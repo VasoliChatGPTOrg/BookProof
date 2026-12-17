@@ -49,9 +49,8 @@ public sealed partial class FindingsSuite
     [ Fact( DisplayName = "A report destination cannot be reused for another session" ) ]
     public async Task ProtectsDestination()
     {
-        var session = await RegistrySession();
         using var analysis = new ReviewAnalysis( _ => [] );
-        Assert.True( await analysis.PrepareAsync( session.Project, session.ChangeVersion, true, ct: TestContext.Current.CancellationToken ) );
+        var session = await PreparedReportSessionAsync( analysis );
         var reports = new ValidationReports( analysis, () => session );
         string? status = null;
         await reports.ChooseAsync( "report-html",
@@ -64,6 +63,97 @@ public sealed partial class FindingsSuite
             file => throw new CheckFailedException( file ),
             message => status = message );
         Assert.True( status == FindingsText.ValidationReportSourceChanged );
+    }
+
+    // #681. A native picker can outlive a write permission, and an asynchronous write can outlive its window.
+    [ Theory ]
+    [ InlineData( "report", ".json" ) ]
+    [ InlineData( "report-html", ".html" ) ]
+    [ InlineData( "report-text", ".txt" ) ]
+    public async Task ExportsOnlyForCurrentWindow( string command, string extension )
+    {
+        using var analysis = new ReviewAnalysis( _ => [] );
+        var session = await PreparedReportSessionAsync( analysis );
+        EditingSession? current = session;
+        var reports = new ValidationReports( analysis, () => current );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        var input = Path.GetFullPath( "protected" + extension );
+        var path = "output" + extension;
+        List<string> calls = [];
+        var close = false;
+        ValidationReportOutput output = new( "test-version",
+            () => null,
+            requested =>
+            {
+                Assert.Equal( extension, requested );
+                return Task.FromResult<string?>( path );
+            },
+            () => [ input ],
+            async write =>
+            {
+                calls.Add( "begin" );
+                await write();
+                calls.Add( "end" );
+            },
+            ( report, destination, inputs ) =>
+            {
+                Assert.Equal( "test-version", report.ApplicationVersion );
+                Assert.Equal( session.ChangeVersion, report.CapturedProjectVersion );
+                Assert.Equal( Path.GetFullPath( path ), destination );
+                Assert.Equal( input, Assert.Single( inputs ) );
+                calls.Add( "write" );
+                if ( close )
+                {
+                    current = null;
+                }
+                return Task.CompletedTask;
+            },
+            message =>
+            {
+                Assert.False( string.IsNullOrWhiteSpace( message ) );
+                calls.Add( "confirmed" );
+            } );
+        reports.Register( router, output );
+        Assert.Null( await router.ExecuteAsync( command ) );
+        Assert.Equal( [ "begin", "write", "confirmed", "end" ], calls );
+        calls.Clear();
+        close = true;
+        Assert.Null( await router.ExecuteAsync( command ) );
+        Assert.Equal( [ "begin", "write", "end" ], calls );
+    }
+
+    // #681. A protected path or a busy output must be rejected before acquiring the shared write gate.
+    [ Fact ]
+    public async Task RejectsReportBeforeWrite()
+    {
+        using var analysis = new ReviewAnalysis( _ => [] );
+        var session = await PreparedReportSessionAsync( analysis );
+        var reports = new ValidationReports( analysis, () => session );
+        const string input = "protected.json";
+        string? busy = null;
+        ValidationReportOutput output = new( "test-version",
+            () => busy,
+            extension =>
+            {
+                busy = "write pending";
+                return Task.FromResult<string?>( "output" + extension );
+            },
+            () => [ input ],
+            _ => throw new CheckFailedException( "Unexpected write gate" ),
+            ( _, _, _ ) => throw new CheckFailedException( "Unexpected write" ),
+            _ => throw new CheckFailedException( "Unexpected confirmation" ) );
+        await Assert.ThrowsAsync<BookOperationRefusedException>( () => reports.ExportAsync( input, output ) );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        reports.Register( router, output );
+        var refused = await Assert.ThrowsAsync<BookOperationRefusedException>( () => router.ExecuteAsync( ValidationReportCommands.Report ) );
+        Assert.Equal( "write pending", refused.Message );
+    }
+
+    private static async Task<EditingSession> PreparedReportSessionAsync( ReviewAnalysis analysis )
+    {
+        var session = await RegistrySession();
+        Assert.True( await analysis.PrepareAsync( session.Project, session.ChangeVersion, true, ct: TestContext.Current.CancellationToken ) );
+        return session;
     }
 
     [ Fact( DisplayName = "Validation reports freeze semantic findings profile scope versions and unvalidated draft metadata" ) ]

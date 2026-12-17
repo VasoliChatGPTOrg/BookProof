@@ -85,6 +85,7 @@ The original counts later in this inventory describe the migration baseline.
 | Interaction | Package responsibility | Adapter responsibility |
 | --- | --- | --- |
 | Open, save, replace or close a project | Shell checks the active session, pending writes and the revision after confirmation | File pickers, storage access and window handover |
+| Export a validation report (#681) | Findings rechecks availability after the picker, protects inputs, captures the report and confirms a successful write only for the same session | Supply the native picker, current input paths, shared write gate, storage and status display |
 | Navigate a book | Navigation owns contents history and note traversal. Reading follows page markers and clean view | Open the target and report the current reading position |
 | Split, float or annotate a pane | DocumentSurfaces owns pane transitions and ink mode. EditorSurfaces supplies linked editor selections | Place native windows and relay the active document |
 | Change type or check spelling | Formatting owns font actions. Proofing publishes only current results | Present the selection and refresh command availability on publication |

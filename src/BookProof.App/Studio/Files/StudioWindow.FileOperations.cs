@@ -213,6 +213,7 @@ public sealed partial class StudioWindow
     private sealed class ProjectInputHost( StudioWindow window ) : IProjectInputHost<PdfSourceInfo>
     {
         public EditingSession Session => window.Session;
+
         public bool Closed => window._closed;
 
         public void ScheduleClose( Func<bool> stillCurrent ) => Dispatcher.UIThread.Post( () =>
@@ -227,7 +228,9 @@ public sealed partial class StudioWindow
             window._files.ReadProjectAsync( path, ct );
 
         public Task<ConfirmationChoice> UnsavedProjectAsync() => window.Choices.UnsavedProjectAsync( window );
+
         public Task<ConfirmationChoice> ConfirmPdfAsync() => window.Choices.ReplacePdfAsync( window );
+
         public Task SaveAsync() => window.SaveLiveAsync();
 
         public Task PresentProjectAsync( ReviewProject project, string path, PdfSourceInfo? pdf, Action finish ) =>
@@ -239,8 +242,11 @@ public sealed partial class StudioWindow
             window.LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
 
         public void RestoreProjectPath( string? path ) => window._liveProjectPath = path;
+
         public void UpdateFileCommands() => window.UpdateFileCommands();
+
         public void Remember( RecentFileKind kind, string path ) => window._runtime.RecentFiles.Remember( kind, path );
+
         public void Status( string message ) => window.GlobalStatus.Text = message;
     }
 
@@ -316,35 +322,18 @@ public sealed partial class StudioWindow
 
     private ValidationReports Reports => field ??= new( _analysis, () => _closed ? null : Session );
 
-    internal ValidationReportDocument CreateValidationReport()
-    {
-        var version = typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown";
-        return Reports.Create( Session, version );
-    }
+    private ValidationReportOutput ReportOutput => field ??= new(
+        typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown",
+        () => _closed || WorkspaceSession is null ? ShellText.WorkspaceNotIncluded : ReportUnavailable(),
+        extension => SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) ),
+        ProtectedFileInputs,
+        write => Writes.WriteFileAsync( FileWrite.Report, write ),
+        ( report, path, inputs ) => Storage.WriteReportAsync( report, path, inputs ),
+        message => GlobalStatus.Text = message );
 
-    private Task ExportValidationReportAsync( string id ) => Refused( ReportUnavailable() )
-        ? Task.CompletedTask
-        : Reports.ChooseAsync( id,
-            extension => SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) ),
-            ExportValidationReportToAsync,
-            message => GlobalStatus.Text = message );
+    internal ValidationReportDocument CreateValidationReport() => Reports.Create( Session, ReportOutput.ApplicationVersion );
 
-    internal async Task ExportValidationReportToAsync( string path )
-    {
-        if ( ReportUnavailable() is { } reason )
-        {
-            throw new BookOperationRefusedException( reason );
-        }
-        var report = CreateValidationReport();
-        var inputs = ProtectedFileInputs();
-        ValidationReportExport.ValidateDestination( path, inputs );
-        await Writes.WriteFileAsync( FileWrite.Report,
-            async () =>
-            {
-                await Storage.WriteReportAsync( report, path, inputs );
-                GlobalStatus.Text = ValidationReports.Confirmation( path, report );
-            } );
-    }
+    internal Task ExportValidationReportToAsync( string path ) => Reports.ExportAsync( path, ReportOutput );
 
     private async Task PickAndOpenAsync( string title, string[] patterns, Func<string, Task> open )
     {
@@ -369,8 +358,7 @@ public sealed partial class StudioWindow
         ProjectFileCommands files = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules );
         files.Register( _commandRouter, new( ChooseBookSourceAsync, RemoveBookAsync, ChoosePdfAsync, ChooseProjectAsync,
             SaveLiveAsync, ExportLiveAsync, AttachPublishing(), ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
-        ValidationReportCommands reports = new( () => _closed || WorkspaceSession is null ? ShellText.WorkspaceNotIncluded : ReportUnavailable() );
-        reports.Register( _commandRouter, ExportValidationReportAsync );
+        Reports.Register( _commandRouter, ReportOutput );
     }
 
     private Task ChoosePdfAsync() => OperatingSystem.IsBrowser()

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Findings;
@@ -5,6 +6,35 @@ namespace Vipl.BookProof.Findings;
 /// <summary>Reports describe one validation snapshot. The destination picker can outlive its book or check.</summary>
 public sealed class ValidationReports( ReviewAnalysis analysis, Func<EditingSession?> current )
 {
+    public void Register<T>( CommandRegistry<T> router, ValidationReportOutput output ) where T : ICommandDeclaration
+    {
+        ValidationReportCommands commands = new( output.Unavailable );
+        commands.Register( router, id => ChooseAsync( id, output.Choose, path => ExportAsync( path, output ), output.Status ) );
+    }
+
+    /// <summary>Recheck the write gate after the picker and capture the report before the first asynchronous write.</summary>
+    public async Task ExportAsync( string path, ValidationReportOutput output )
+    {
+        if ( output.Unavailable() is { } reason )
+        {
+            throw new BookOperationRefusedException( reason );
+        }
+        if ( current() is not { } session )
+            return;
+
+        var report = Create( session, output.ApplicationVersion );
+        var inputs = output.ProtectedInputs();
+        var destination = ValidationReportExport.ValidateDestination( path, inputs );
+        await output.BeginWrite( async () =>
+        {
+            await output.Write( report, destination, inputs );
+            if ( ReferenceEquals( session, current() ) )
+            {
+                output.Status( Confirmation( destination, report ) );
+            }
+        } );
+    }
+
     public ValidationReportDocument Create( EditingSession session, string version )
     {
         var report = analysis.Validation.Report ?? throw new BookOperationRefusedException( FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst );
