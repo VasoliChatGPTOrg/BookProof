@@ -87,11 +87,11 @@ public sealed partial class ReadingSuite
             answer.SetResult( new( " First note ", "green" ) );
             var added = await pending;
             Assert.True( added is { Kind: AnnotationKind.Note, Note: "First note", Color: "green" } && session.HistoryCount == 1 );
-            var edited = await view.EditAsync( added!, _ => Task.FromResult<AnnotationNoteChoice?>( new( "Revised", "pink" ) ) );
+            var edited = await view.EditAsync( added, _ => Task.FromResult<AnnotationNoteChoice?>( new( "Revised", "pink" ) ) );
             Assert.True( edited is { Note: "Revised", Color: "pink" } && session.HistoryCount == 2 );
-            Assert.True( !view.Remove( added! ) && view.Remove( edited! ) && session.HistoryCount == 3 );
+            Assert.True( !view.Remove( added ) && view.Remove( edited ) && session.HistoryCount == 3 );
             await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-            Assert.True( view.Owns( edited! ) && other.Draft == "<html" && !source.Modified );
+            Assert.True( view.Owns( edited ) && other.Draft == "<html" && !source.Modified );
         } );
     }
 

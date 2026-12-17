@@ -35,7 +35,10 @@ public sealed partial class ReadingSuite
         var mark = session.Workspace.Annotations.Single();
         Assert.True( bookmark.Side == BookSide.Original && bookmark.Offset == start && bookmark.Excerpt == Passage );
         Assert.True( mark.Side == bookmark.Side && mark.Offset == bookmark.Offset && mark.Length == bookmark.Length && mark.Excerpt == Passage );
-        Assert.True( buffer.ReadOnly && !buffer.Modified && buffer.Draft == text && host.Redraws == 1 );
+        Assert.True( buffer.ReadOnly );
+        Assert.False( buffer.Modified );
+        Assert.Equal( text, buffer.Draft );
+        Assert.Equal( 1, host.Redraws );
     }
 
     private sealed class ReaderHost( EditingSession session, SessionScope<EditingSession> scope, ReadingSelection selection ) : IReadingToolsHost

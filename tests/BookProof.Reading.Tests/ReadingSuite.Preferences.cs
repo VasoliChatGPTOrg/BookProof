@@ -20,7 +20,7 @@ public sealed partial class ReadingSuite
             var path = Path.Combine( directory.FullName, "reading.json" );
             var services = new ServiceCollection();
             services.AddSingleton<IWorkspacePreferences>( new Preferences( Path.Combine( directory.FullName, "settings.json" ) ) );
-            using var host = ModuleComposition.Build( services, [ new ReadingModule() ] );
+            await using var host = ModuleComposition.Build( services, [ new ReadingModule() ] );
             var settings = host.GetRequiredService<ReadingPreferenceStore>();
             var preferences = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42 );
             settings.Choose( preferences );
@@ -47,7 +47,8 @@ public sealed partial class ReadingSuite
             },
                 ( current, paper ) =>
             {
-                Assert.True( current == settings.Current && ReferenceEquals( paper, original ) );
+                Assert.Equal( settings.Current, current );
+                Assert.Same( original, paper );
                 return Task.FromResult( choice );
             } );
             commands.Register( router, presentation );

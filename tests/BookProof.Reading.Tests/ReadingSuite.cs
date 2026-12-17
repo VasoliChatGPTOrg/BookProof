@@ -62,15 +62,15 @@ public sealed partial class ReadingSuite() : ModuleBookFixture<ServiceProvider>(
         var source = session.Buffers.Single();
         Assert.True( !source.Modified && session.ChangeVersion == version );
         session.UpdateDraft( source, source.Draft.Replace( "Opening words", "Revised words", StringComparison.Ordinal ) );
-        Assert.False( chapter!.IsCurrent );
+        Assert.False( chapter.IsCurrent );
         using var revised = ReadingChapter.Open( session, new( Revision, Start ) );
         Assert.True( revised is { IsCurrent: true } && source.Modified );
         source.Discard();
-        Assert.False( revised!.IsCurrent );
+        Assert.False( revised.IsCurrent );
         using var restored = ReadingChapter.Open( session, new( Revision, Start ) );
         Assert.True( restored is { IsCurrent: true } );
         session.RemoveBook( Revision );
-        Assert.False( restored!.IsCurrent );
+        Assert.False( restored.IsCurrent );
     }
 
     // #648 (58d71cb6). A shared editing session can be viewed with or without a reading participant.
