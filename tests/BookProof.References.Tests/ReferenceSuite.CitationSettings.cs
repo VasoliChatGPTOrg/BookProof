@@ -33,7 +33,7 @@ public sealed partial class ReferenceSuite
         },
             CancellationToken.None );
         Assert.True( changed == ReferenceUiText.BibliographySettingsChanged && session.HistoryCount == history + 2 );
-        Assert.True( session.Project.Citations.Bibliography?.Heading == "Izvori" );
+        Assert.Equal( "Izvori", session.Project.Citations.Bibliography?.Heading );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.Citations.HasSameContent( styled ) );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );

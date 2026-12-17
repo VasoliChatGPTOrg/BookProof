@@ -368,7 +368,7 @@ public sealed partial class ReferenceSuite
         SameTexts( german.Findings.Select( finding => $"{finding.Kind} {finding.Subject}" ), "LocaleFallback de-DE → en-US", "UnresolvedItem unknown", "MissingTerm no-such-term (long)", "EmptyOutput pravopis" );
         SameText( german.Findings[ 1 ].Message, ErrorText.Format( ReferenceUiText.CslFindingUnresolvedItem, "unknown" ) );
         Assert.True( RenderCsl( style, [], "en-GB" ).Findings.Any( finding => finding is { Kind: CslFindingKind.LocaleFallback, Subject: "en-GB → en-US" } ) );
-        Assert.True( !RenderCsl( style, [], "sr" ).Findings.Any( finding => finding.Kind == CslFindingKind.LocaleFallback ) );
+        Assert.False( RenderCsl( style, [], "sr" ).Findings.Any( finding => finding.Kind == CslFindingKind.LocaleFallback ) );
         Assert.True( CslLocale.BundledLanguages.SequenceEqual( [ "en-US", "sr-Cyrl-RS", "sr-Latn-RS" ] ) );
         var supplied = CslLocale.Parse( """
                                                 <locale xmlns="http://purl.org/net/xbiblio/csl" version="1.0" xml:lang="de-DE"><terms><term name="and">und</term></terms></locale>

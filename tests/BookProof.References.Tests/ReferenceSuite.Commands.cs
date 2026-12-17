@@ -10,7 +10,7 @@ public sealed partial class ReferenceSuite
     {
         var session = new EditingSession();
         var commands = new OfflineCommands( session );
-        Assert.True( commands.Unavailable( "refresh-citations" ) == "sr OpenARevisionEPUBFirst" );
+        Assert.Equal( "sr OpenARevisionEPUBFirst", commands.Unavailable( "refresh-citations" ) );
         session.SetBook( BookSide.Revision, await CitationBook() );
         Assert.True( commands.Unavailable( "refresh-citations" ) is null );
         session.SetBook( BookSide.Original, await CitationBook() );
@@ -18,7 +18,7 @@ public sealed partial class ReferenceSuite
         session.Workspace.ActiveSide = BookSide.Revision;
         commands.Pdf = true;
         Assert.True( commands.Unavailable( "refresh-citations" ) == ReferenceUiText.RefreshCitationsRevisionOnly );
-        Assert.True( session.Buffers.Count == 0 );
+        Assert.Empty( session.Buffers );
         commands.Current = null;
         foreach ( var id in commands.Ids )
         {
@@ -37,7 +37,7 @@ public sealed partial class ReferenceSuite
         Assert.True( new OfflineCommands( session, true ).Unavailable( "import-references" ) == ReferenceUiText.ReferenceImportDesktopOnly );
         Assert.True( commands.Unavailable( "reference-usage" ) is null );
         Assert.True( commands.Unavailable( "add-citation" ) is null );
-        Assert.True( commands.Unavailable( "source-coordinates" ) == "pdf" );
+        Assert.Equal( "pdf", commands.Unavailable( "source-coordinates" ) );
         Assert.True( commands.Unavailable( "compare-editions" ) == ReferenceUiText.ReferenceLocatorsNoSchemes );
         commands.EditorError = "selection";
         Assert.True( commands.Unavailable( "edit-citation" ) == "selection" && commands.Unavailable( "link-citation" ) == "selection" );

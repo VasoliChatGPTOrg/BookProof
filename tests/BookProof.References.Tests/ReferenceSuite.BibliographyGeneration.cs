@@ -254,7 +254,7 @@ public sealed partial class ReferenceSuite
         var applied = session.Project.After!;
         Assert.True( BibliographyGeneration.GeneratedIn( applied, TestContext.Current.CancellationToken ) is not null
             && applied.GetDocumentSource( InsertionChapter ).Contains( BibliographySemantics.LeftMarginClass, StringComparison.Ordinal ), "The IEEE bibliography with its CSL display classes was not applied" );
-        Assert.True( !Inspector.Inspect( applied, session.Project.Profile, cancellationToken: TestContext.Current.CancellationToken ).Any( row => row.Name is UnapprovedClassFinding or UnapprovedAttributeFinding ), "The generated bibliography's own markup was reported as unapproved" );
+        Assert.False( Inspector.Inspect( applied, session.Project.Profile, cancellationToken: TestContext.Current.CancellationToken ).Any( row => row.Name is UnapprovedClassFinding or UnapprovedAttributeFinding ), "The generated bibliography's own markup was reported as unapproved" );
         var handwritten = await Html( $"<p class=\"{BibliographySemantics.EntryClass}\">Entry</p><div {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\">Not a section</div>" );
         var findings = Inspector.Inspect( handwritten, new ValidationProfile(), cancellationToken: TestContext.Current.CancellationToken );
         Assert.True( findings.Any( row => row is { Name: UnapprovedClassFinding, Value: "." + BibliographySemantics.EntryClass } )

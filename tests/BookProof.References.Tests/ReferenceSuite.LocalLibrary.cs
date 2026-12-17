@@ -52,7 +52,7 @@ public sealed partial class ReferenceSuite
         var incoming = ParseReferences( "works.json", CslImportFixture ).Preview( snapshot, ct: TestContext.Current.CancellationToken ).Apply( snapshot );
         var competing = ParseReferences( "works.ris", RisImportFixture ).Preview( snapshot, ct: TestContext.Current.CancellationToken ).Apply( snapshot );
         store.OnLock = () => store.Saved = competing;
-        Assert.True( !await library.TryReplaceAsync( snapshot, incoming, CancellationToken.None ) );
+        Assert.False( await library.TryReplaceAsync( snapshot, incoming, CancellationToken.None ) );
         Assert.True( store.Saved == competing && store is { Writes: 0, Locked: false } );
         using var cancellation = new CancellationTokenSource();
         store.OnLock = cancellation.Cancel;

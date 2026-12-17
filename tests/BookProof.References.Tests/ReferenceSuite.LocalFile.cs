@@ -33,10 +33,10 @@ public sealed partial class ReferenceSuite
             Assert.True( !edit.Suppressed && await local.ReadAsync( CancellationToken.None ) == records );
             var saved = await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             using var json = JsonDocument.Parse( saved );
-            Assert.True( json.RootElement.GetProperty( "SchemaVersion" ).GetInt32() == 1 );
+            Assert.Equal( 1, json.RootElement.GetProperty( "SchemaVersion" ).GetInt32() );
             Assert.True( json.RootElement.GetProperty( "Items" ).GetArrayLength() == records.Items.Length );
-            Assert.True( json.RootElement.GetProperty( "Occurrences" ).GetArrayLength() == 0 );
-            Assert.True( !await local.TryReplaceAsync( empty, empty, CancellationToken.None ) );
+            Assert.Equal( 0, json.RootElement.GetProperty( "Occurrences" ).GetArrayLength() );
+            Assert.False( await local.TryReplaceAsync( empty, empty, CancellationToken.None ) );
             var unchanged = await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( !edit.Suppressed && unchanged.SequenceEqual( saved ) );
         }

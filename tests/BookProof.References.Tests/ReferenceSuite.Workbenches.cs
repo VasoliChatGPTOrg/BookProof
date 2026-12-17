@@ -88,7 +88,7 @@ public sealed partial class ReferenceSuite
             () => active,
             page =>
         {
-            Assert.True( page == 3 );
+            Assert.Equal( 3, page );
             session.ShowPdfPage( page );
             active = new( session.Project );
             return Task.CompletedTask;
@@ -123,11 +123,11 @@ public sealed partial class ReferenceSuite
             {
                 Coordinates = library.Coordinates.Remove( target )
             } );
-            Assert.True( !current() );
+            Assert.False( current() );
             return Task.FromResult( false );
         } );
         Assert.True( message == ReferenceUiText.SourceCoordinatesContextChanged );
-        Assert.True( !session.Project.References.Coordinates.Contains( target ) );
+        Assert.DoesNotContain( target, session.Project.References.Coordinates );
     }
 
     // #608 and #659 (9db97e3e, 367149f9). Applying drafts belongs to the actual export.
@@ -189,7 +189,7 @@ public sealed partial class ReferenceSuite
             {
                 Coordinates = library.Coordinates.Remove( target )
             } );
-            Assert.True( !current() );
+            Assert.False( current() );
             return Task.FromResult( true );
         },
             _ => throw new InvalidOperationException(),
@@ -208,16 +208,16 @@ public sealed partial class ReferenceSuite
         var original = session.Project.References;
         SourceCoordinateWorkbench coordinates = new( session, PrivateScan, "edition.pdf", null, 1 );
         Assert.True( coordinates.Define( " ", "A" ).Scheme is null );
-        Assert.True( session.HistoryCount == 0 );
+        Assert.Equal( 0, session.HistoryCount );
         var defined = coordinates.Define( "Kant A", "A" );
         var scheme = coordinates.Schemes.Single().Id;
         Assert.True( scheme == defined.Scheme );
         Assert.True( await coordinates.ImportAsync( scheme, ct: TestContext.Current.CancellationToken ) == ReferenceUiText.SourceCoordinatesNoText );
-        Assert.True( session.HistoryCount == 1 );
+        Assert.Equal( 1, session.HistoryCount );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.References == original );
         Assert.True( await coordinates.ImportAsync( scheme, ct: TestContext.Current.CancellationToken ) == ErrorText.ReferenceSchemeNotFound );
-        Assert.True( !session.CanUndo );
+        Assert.False( session.CanUndo );
         Assert.True( session.CanRedo );
     }
 
@@ -301,7 +301,7 @@ public sealed partial class ReferenceSuite
         List<string> copied = [];
         ReferenceLocatorWorkbench locators = new( book, systems, selection, Copy );
         var found = await locators.SearchAsync( "A19–20", KantA.Id, ct: TestContext.Current.CancellationToken );
-        Assert.True( found.Rows.Single().Lookup.Status == ReferenceLookupStatus.Found );
+        Assert.Equal( ReferenceLookupStatus.Found, found.Rows.Single().Lookup.Status );
         await locators.CopyQuotationAsync( KantA.Id );
         var expected = string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceQuotationFormat, "über Raum. Zweiter", "A19–20" );
         Assert.True( copied.Single() == expected );
@@ -311,7 +311,7 @@ public sealed partial class ReferenceSuite
         }, Copy );
         Assert.True( stale.AtSelection() == ReferenceUiText.ReferenceLocatorAtNothing );
         Assert.True( await stale.CopyQuotationAsync( KantA.Id ) == ErrorText.ReferenceQuotationDraftPending );
-        Assert.True( copied.Count == 1 );
+        Assert.Single( copied );
         return;
         Task Copy( string text )
         {
@@ -339,18 +339,18 @@ public sealed partial class ReferenceSuite
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
             var result = await editions.CompareAsync( "1094a1", Bekker.Id, [ ReferenceWitnessKind.Original, ReferenceWitnessKind.Revision, ReferenceWitnessKind.Original ], ct: TestContext.Current.CancellationToken );
-            Assert.True( result.Rows.Length == 2 );
+            Assert.Equal( 2, result.Rows.Length );
             Assert.True( result.Rows.All( row => row.Match.Status == ReferenceMatchStatus.Exact ) );
             var captions = result.Rows.ToDictionary( row => row.Match.Witness.Kind, row => row.Text );
             Assert.Contains( "Оригинал", captions[ ReferenceWitnessKind.Original ], StringComparison.Ordinal );
             Assert.Contains( "Ревизија", captions[ ReferenceWitnessKind.Revision ], StringComparison.Ordinal );
-            Assert.True( EditionComparisonWorkbench.Targets( result.Rows[ 0 ].Comparison, editions.Library )?.Matches.Length == 2 );
+            Assert.Equal( 2, EditionComparisonWorkbench.Targets( result.Rows[ 0 ].Comparison, editions.Library )?.Matches.Length );
         }
         finally
         {
             CultureInfo.CurrentUICulture = initial;
         }
 
-        Assert.True( session.HistoryCount == 1 );
+        Assert.Equal( 1, session.HistoryCount );
     }
 }

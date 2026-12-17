@@ -374,7 +374,7 @@ public sealed partial class ReferenceSuite
     {
         var ( session, buffer, _ ) = await BibliographySettingsSession();
         await InsertRefreshBibliography( session, buffer );
-        Assert.True( !CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.Any( change => change.Target == CitationRefreshTarget.BibliographyHeading ),
+        Assert.False( CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.Any( change => change.Target == CitationRefreshTarget.BibliographyHeading ),
             "Refresh changed the heading without saved settings" );
         SaveBibliographySettings( session, new( SettingsHeading, 3 ) );
         var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );

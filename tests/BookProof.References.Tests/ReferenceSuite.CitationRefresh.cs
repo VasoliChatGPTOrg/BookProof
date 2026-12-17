@@ -44,7 +44,7 @@ public sealed partial class ReferenceSuite
         return;
         Task<bool?> Preview( CitationRefreshPlan plan )
         {
-            Assert.True( plan.Changes.Single().After == "[1]" );
+            Assert.Equal( "[1]", plan.Changes.Single().After );
             previews ++;
             change();
             return Task.FromResult<bool?>( true );

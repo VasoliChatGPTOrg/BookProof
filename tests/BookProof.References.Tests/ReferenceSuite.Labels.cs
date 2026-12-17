@@ -15,7 +15,7 @@ public sealed partial class ReferenceSuite
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
             var choices = CitationRecordText.Locators();
             Assert.True( choices[ 0 ].Type is null );
-            Assert.True( choices[ 0 ].Label == "Bez lokatora" );
+            Assert.Equal( "Bez lokatora", choices[ 0 ].Label );
             Assert.True( choices.Skip( 1 ).Select( choice => choice.Type ).SequenceEqual( CitationLinks.LocatorTypes ) );
             Assert.True( choices.Skip( 1 ).Select( choice => choice.Label ).SequenceEqual( [ "Strana", "Poglavlje", "Odeljak", "Pasus", "Tom" ] ) );
             var record = new BibliographicItem( new( "bibtex", "library", "alpha" ), new()
@@ -23,7 +23,7 @@ public sealed partial class ReferenceSuite
                 Title = "Kritika",
                 Edition = "2"
             } );
-            Assert.True( CitationRecordText.Describe( record ) == "Kritika · izdanje 2" );
+            Assert.Equal( "Kritika · izdanje 2", CitationRecordText.Describe( record ) );
             CitationOccurrence citation = new( Guid.NewGuid(),
                 CitationOwnership.LinkedExisting,
                 new( "a.xhtml", "p1", "Kant" ),
@@ -34,7 +34,7 @@ public sealed partial class ReferenceSuite
             Assert.EndsWith( "Tom 3", rows[ 1 ], StringComparison.Ordinal );
             Assert.EndsWith( "folio 7", rows[ 2 ], StringComparison.Ordinal );
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-            Assert.True( CitationRecordText.Describe( record ) == "Kritika · издање 2" );
+            Assert.Equal( "Kritika · издање 2", CitationRecordText.Describe( record ) );
         }
         finally
         {

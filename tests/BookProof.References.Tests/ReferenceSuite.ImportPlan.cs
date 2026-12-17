@@ -37,7 +37,7 @@ public sealed partial class ReferenceSuite
         Assert.True( canceled is null );
         TaskCompletionSource<ImmutableArray<byte>> read = new( TaskCreationOptions.RunContinuationsAsynchronously );
         var pending = workflow.RunAsync( PickReferences, ( _, _ ) => read.Task, UnexpectedPreview, ct: TestContext.Current.CancellationToken );
-        Assert.True( !pending.IsCompleted );
+        Assert.False( pending.IsCompleted );
         session.SetBook( BookSide.Revision, await LocatorBook() );
         read.SetResult( [ .. Encoding.UTF8.GetBytes( CslImportFixture ) ] );
         Assert.True( await pending is null && ReferenceEquals( session.Project.Citations, original ) );
@@ -59,7 +59,7 @@ public sealed partial class ReferenceSuite
         }
         catch ( IOException error ) when ( ReferenceEquals( error, failure ) )
         {
-            Assert.True( store.Writes == 0 );
+            Assert.Equal( 0, store.Writes );
         }
 
         var retired = await workflow.RunAsync( PickReferences, ( _, _ ) =>
@@ -103,17 +103,17 @@ public sealed partial class ReferenceSuite
         var plan = await PrepareImport( session, store );
         Assert.True( plan.Project is null );
         Assert.True( plan.Local.CanImport );
-        Assert.True( await plan.ApplyAsync( null, CancellationToken.None ) == 0 );
-        Assert.True( await plan.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) == 0 );
-        Assert.True( store.Writes == 0 );
-        Assert.True( await plan.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) == 1 );
+        Assert.Equal( 0, await plan.ApplyAsync( null, CancellationToken.None ) );
+        Assert.Equal( 0, await plan.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) );
+        Assert.Equal( 0, store.Writes );
+        Assert.Equal( 1, await plan.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) );
         Assert.True( store.Saved.Items.Single() == plan.Local.Added.Single() );
         var again = await PrepareImport( session, store );
-        Assert.True( again.Local.Duplicates == 1 );
-        Assert.True( !again.Local.CanImport );
-        Assert.True( await again.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) == 0 );
-        Assert.True( store.Writes == 1 );
-        Assert.True( !session.CanUndo );
+        Assert.Equal( 1, again.Local.Duplicates );
+        Assert.False( again.Local.CanImport );
+        Assert.Equal( 0, await again.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) );
+        Assert.Equal( 1, store.Writes );
+        Assert.False( session.CanUndo );
     }
 
     // #386 and #659. Share the unmodified project and device setup from 4323b0db across
@@ -138,10 +138,10 @@ public sealed partial class ReferenceSuite
         session.SetBook( BookSide.Revision, await LocatorBook() );
         var version = session.ChangeVersion;
         Assert.True( ReferenceEquals( original, session.Project.Citations ) );
-        Assert.True( await plan.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) == 0 );
+        Assert.Equal( 0, await plan.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) );
         Assert.True( session.ChangeVersion == version && session.HistoryCount == 0 );
         Assert.True( ReferenceEquals( original, session.Project.Citations ) && store.Writes == 0 );
-        Assert.True( await plan.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) == 1 );
+        Assert.Equal( 1, await plan.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) );
         Assert.True( store.Writes == 1 && session.ChangeVersion == version );
     }
 
@@ -160,12 +160,12 @@ public sealed partial class ReferenceSuite
         catch ( InvalidDataException error ) when ( error.Message == ReferenceUiText.LocalReferenceLibraryChanged )
         {
             Assert.True( store.Saved == competing );
-            Assert.True( store.Writes == 0 );
-            Assert.True( !session.CanUndo );
+            Assert.Equal( 0, store.Writes );
+            Assert.False( session.CanUndo );
         }
 
         var second = await PrepareImport( session, store );
-        Assert.True( await second.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) == 1 );
+        Assert.Equal( 1, await second.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) );
         var committed = session.Project.Citations;
         Assert.True( committed.Items.Single() == second.Project?.Added.Single() );
         try
@@ -176,8 +176,8 @@ public sealed partial class ReferenceSuite
         catch ( BookOperationRefusedException error ) when ( error.Message == ErrorText.CitationLibraryChanged )
         {
             Assert.True( session.Project.Citations == committed );
-            Assert.True( store.Writes == 0 );
-            Assert.True( session.HistoryCount == 1 );
+            Assert.Equal( 0, store.Writes );
+            Assert.Equal( 1, session.HistoryCount );
         }
 
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
@@ -200,7 +200,7 @@ public sealed partial class ReferenceSuite
         };
         ReferenceImportPreview preview = new( [ .. Enumerable.Repeat( longTitle, 9 ) ], 0, 0, 0 );
         var titles = preview.Titles.Split( Environment.NewLine );
-        Assert.True( titles.Length == 8 );
+        Assert.Equal( 8, titles.Length );
         Assert.True( titles.All( title => title == prefix + "…" ) );
     }
 }

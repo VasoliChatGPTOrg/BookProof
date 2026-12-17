@@ -147,7 +147,7 @@ public sealed partial class ReferenceSuite
         {
             Assert.True( current() && range.Path == buffer.Path );
             active = new( session.Project );
-            Assert.True( !current() );
+            Assert.False( current() );
             return Task.FromResult( true );
         },
             ( _, _ ) => throw new InvalidOperationException(),

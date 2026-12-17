@@ -69,7 +69,7 @@ public sealed partial class ReferenceSuite
     {
         PdfTextLayer scan = new( [ "ii\nVorrede der Herausgeber.", "Einleitung in die Kritik.\n1", "2 Einleitung\nDie reine Vernunft fragt.", "Eine Seite ohne gedruckte Zahl.", "4\nDie Ästhetik beginnt.", "", "Nach der Tafel.\n7", "8\nDie Logik.\n9", "l0\nDie Analytik.", "Fußnoten folgen.\n1 Eine Anmerkung, keine Seitenzahl." ] );
         var reading = ScanMarkerReader.Read( scan, MeinerPages, ct: TestContext.Current.CancellationToken );
-        Assert.True( reading.Mode == ScanMarkerMode.PrintedPage );
+        Assert.Equal( ScanMarkerMode.PrintedPage, reading.Mode );
         Assert.True( reading.Markers.Select( marker => ( marker.PdfPage, marker.Label.Values[ 0 ], marker.Certainty ) ).SequenceEqual( [ ( 1, "ii", ReferenceCertainty.Observed ),
             ( 2, "1", ReferenceCertainty.Observed ),
             ( 3, "2", ReferenceCertainty.Observed ),

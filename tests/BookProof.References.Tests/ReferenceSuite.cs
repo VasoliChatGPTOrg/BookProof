@@ -60,8 +60,8 @@ public sealed partial class ReferenceSuite : BookFixtureSuite
     public void ImportLabels()
     {
         const string key = nameof( ReferenceUiText.ReferenceImportProject );
-        Assert.True( ReferenceUiText.Resources.GetString( key, CultureInfo.GetCultureInfo( "sr-Latn" ) ) == "Biblioteka projekta" );
-        Assert.True( ReferenceUiText.Resources.GetString( key, CultureInfo.GetCultureInfo( "sr-Cyrl" ) ) == "Библиотека пројекта" );
+        Assert.Equal( "Biblioteka projekta", ReferenceUiText.Resources.GetString( key, CultureInfo.GetCultureInfo( "sr-Latn" ) ) );
+        Assert.Equal( "Библиотека пројекта", ReferenceUiText.Resources.GetString( key, CultureInfo.GetCultureInfo( "sr-Cyrl" ) ) );
     }
 
     [ Fact( DisplayName = "Bibliographic file import maps Unicode, metadata and identifiers in each format" ) ]
@@ -94,15 +94,15 @@ public sealed partial class ReferenceSuite : BookFixtureSuite
     {
         Assert.True( Throws<InvalidDataException>( () => ParseReferences( "works.json", "[{" ) ), "Malformed JSON was accepted" );
         Assert.True( Throws<InvalidDataException>( () => ReferenceImport.Parse( "works.bib", "fixture", new byte[] { 0xff }, ct: TestContext.Current.CancellationToken ) ), "Invalid UTF-8 was accepted" );
-        Assert.True( ParseReferences( "works.bib", "Garbage" ).Invalid == 1 );
-        Assert.True( ParseReferences( "works.ris", "TI  - No record" ).Invalid == 1 );
+        Assert.Equal( 1, ParseReferences( "works.bib", "Garbage" ).Invalid );
+        Assert.Equal( 1, ParseReferences( "works.ris", "TI  - No record" ).Invalid );
         var imported = ParseReferences( "works.json", CslImportFixture );
         var existing = imported.Preview( new(), ct: TestContext.Current.CancellationToken ).Apply( new() );
         var repeated = ParseReferences( "works.json", CslImportFixture ).Preview( existing, ct: TestContext.Current.CancellationToken );
         Assert.True( repeated is { Duplicates: 1, Conflicts: 0, Added.IsEmpty: true } );
         var changed = ParseReferences( "works.json", CslImportFixture.Replace( "Читање", "Ново", StringComparison.Ordinal ) ).Preview( existing, ct: TestContext.Current.CancellationToken );
         Assert.True( changed is { Conflicts: 1, Duplicates: 0 } && changed.Apply( existing ).HasSameContent( existing ) );
-        Assert.True( ReferenceImport.Parse( "works.json", "other", Encoding.UTF8.GetBytes( CslImportFixture ), ct: TestContext.Current.CancellationToken ).Preview( existing, ct: TestContext.Current.CancellationToken ).Added.Length == 1 );
+        Assert.Single( ReferenceImport.Parse( "works.json", "other", Encoding.UTF8.GetBytes( CslImportFixture ), ct: TestContext.Current.CancellationToken ).Preview( existing, ct: TestContext.Current.CancellationToken ).Added );
     }
 
     [ Fact( DisplayName = "Imported snapshots support a linked offline citation without altering book content" ) ]
@@ -124,7 +124,7 @@ public sealed partial class ReferenceSuite : BookFixtureSuite
         {
             Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( item.Key ) ] ) ]
         } );
-        Assert.True( CitationAnchors.Resolve( revision, anchor ).Status == CitationAnchorStatus.Resolved );
+        Assert.Equal( CitationAnchorStatus.Resolved, CitationAnchors.Resolve( revision, anchor ).Status );
         Assert.True( revision.GetDocumentSource( CitationChapter ) == before && session.HistoryCount == 2 );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( project.Citations.Items.Single() == item && project.Citations.Occurrences.IsEmpty );
