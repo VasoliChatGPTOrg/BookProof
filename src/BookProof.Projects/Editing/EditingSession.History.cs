@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Undo and redo of revision transactions through bounded book snapshots.</summary>

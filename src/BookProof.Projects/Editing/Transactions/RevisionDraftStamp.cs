@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Identifies the exact revision and set of open drafts used to prepare a proposed edit.</summary>

@@ -1,5 +1,6 @@
 using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Shared document, draft and transaction model; rendering never owns book data.</summary>

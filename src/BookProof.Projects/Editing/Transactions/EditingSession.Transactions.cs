@@ -1,5 +1,6 @@
-using Vipl.BookProof.SourceModel.Localization;
 using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession

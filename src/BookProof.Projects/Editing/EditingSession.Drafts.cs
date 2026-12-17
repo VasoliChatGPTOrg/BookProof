@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Draft updates, draft application and change correction as revision transactions.</summary>
