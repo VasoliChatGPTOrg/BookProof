@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
         public Task SaveLiveAsync() => window.SaveLiveAsync();
         public void StopLiveProofing() => window.StopLiveProofing();
         public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
-        public void RestoreDocumentFocus() => window._focusRestoredDocument = true;
+        public void RestoreDocumentFocus() => window.Positions.FocusDocument = true;
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
         public void ReportFailure( Exception failure, string message ) => window.ShowOperationFailure( failure, ShellText.Document, message );
 

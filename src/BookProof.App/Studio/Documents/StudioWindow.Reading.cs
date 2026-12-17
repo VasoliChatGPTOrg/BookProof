@@ -3,7 +3,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private readonly SuppressionScope _restoringLocations = new();
-    private bool _focusRestoredDocument;
     private readonly SuppressionScope _capturingWorkspaceReading = new();
 
     private ReadingPositions Positions => field ??= new( new ReadingPositionHost( this ) );
@@ -35,8 +34,6 @@ public sealed partial class StudioWindow
         public bool PdfFocused => window.PdfFocused;
 
         public bool Closed => window._closed;
-
-        public bool FocusDocument => window._focusRestoredDocument;
 
         public void UpdateLayout() => window.UpdateLayout();
 

@@ -11,7 +11,6 @@ public interface IReadingPositionHost
     bool Rendering { get; }
     bool PdfFocused { get; }
     bool Closed { get; }
-    bool FocusDocument { get; }
 
     void UpdateLayout();
 

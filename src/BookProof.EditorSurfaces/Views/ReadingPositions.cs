@@ -14,6 +14,39 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private LinkedEditors Linked => host.Linked;
 
+    public bool FocusDocument { get; set; }
+
+    /// <summary>Draft edits already hold the current caret. Only structural edits need a fresh reading snapshot (#639).</summary>
+    public void Rebuild( bool captureLocations, SuppressionScope restoring, SuppressionScope rendering, Action rebuild )
+    {
+        if ( captureLocations )
+        {
+            CaptureWorkspaceReading();
+        }
+
+        try
+        {
+            using ( restoring.Enter() )
+            {
+                using ( rendering.Enter() )
+                {
+                    rebuild();
+                }
+                RestoreWorkspaceReading();
+            }
+        }
+        finally
+        {
+            FocusDocument = false;
+        }
+
+        // Linked selections must be applied after the position callbacks are enabled again.
+        foreach ( var buffer in Session.Buffers )
+        {
+            Linked.RestoreLinkedSelection( buffer );
+        }
+    }
+
     /// <summary>Reading probes sit slightly below the top edge so a partly hidden first line is skipped.</summary>
     private const double ReadingProbeFraction = .1;
 
@@ -242,12 +275,12 @@ public sealed class ReadingPositions( IReadingPositionHost host )
                 continue;
             DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
             var designFocused = State.Editor == EditorView.Design || State.Editor == EditorView.Split && State.ViewFor( key.Side, key.Path ).ActiveSubview == EditorView.Design;
-            if ( host.FocusDocument && State.ActiveSide == key.Side && State.ActivePath == key.Path && designFocused && target is EditableDesignParagraph cell )
+            if ( FocusDocument && State.ActiveSide == key.Side && State.ActivePath == key.Path && designFocused && target is EditableDesignParagraph cell )
             {
                 cell.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset, selection.Anchor.SourceOffset, selection.Active.SourceOffset );
             }
         }
-        if ( host.FocusDocument && State.ActivePath is { } selected && ( State.Editor == EditorView.Code || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, selected ).ActiveSubview == EditorView.Code ) && Views[ State.ActiveSide ].Editors.TryGetValue( selected, out var activeCode ) )
+        if ( FocusDocument && State.ActivePath is { } selected && ( State.Editor == EditorView.Code || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, selected ).ActiveSubview == EditorView.Code ) && Views[ State.ActiveSide ].Editors.TryGetValue( selected, out var activeCode ) )
         {
             activeCode.TextArea.Focus();
         }

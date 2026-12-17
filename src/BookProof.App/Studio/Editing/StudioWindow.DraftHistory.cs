@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
 
     private Task RefreshHistoryDesignAsync( bool focused )
     {
-        _focusRestoredDocument = focused;
+        Positions.FocusDocument = focused;
         return RefreshAfterDraftEditAsync();
     }
 

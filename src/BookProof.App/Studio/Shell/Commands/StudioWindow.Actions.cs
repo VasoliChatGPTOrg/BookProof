@@ -209,7 +209,7 @@ public sealed partial class StudioWindow
         }
 
         State.Editor = editor;
-        _focusRestoredDocument = true;
+        Positions.FocusDocument = true;
         await RefreshAfterDraftEditAsync();
     }
 

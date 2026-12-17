@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
 
         public Task RefreshLayoutAsync()
         {
-            window._focusRestoredDocument = true;
+            window.Positions.FocusDocument = true;
             return window.RefreshAfterDraftEditAsync();
         }
 

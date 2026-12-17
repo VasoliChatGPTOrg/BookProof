@@ -76,19 +76,7 @@ public sealed partial class StudioWindow
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, ComparisonSelection previous )
     {
-        if ( captureLocations )
-        {
-            CaptureWorkspaceReading();
-        }
-
-        using ( var restoring = _restoringLocations.Enter() )
-        {
-            using ( _rendering.Enter() )
-            {
-                RebuildWorkspace( previous );
-            }
-            RestoreRefreshedReading( restoring );
-        }
+        Positions.Rebuild( captureLocations, _restoringLocations, _rendering, () => RebuildWorkspace( previous ) );
         PositionIndicator.Queue();
         await FollowLivePdfAsync();
     }
@@ -98,12 +86,12 @@ public sealed partial class StudioWindow
     {
         UpdateWorkModeControls();
         CleanupLiveViews();
-        var triple = State is { ThreeWay: true, Mode: WorkMode.Compare };
-        PdfFocused &= triple;
+        var columns = new DocumentColumns( State, Session.Project.After is not null, PrintPreviewOffered );
+        PdfFocused &= columns.Scan;
         ApplyResponsiveWorkspace();
-        if ( !triple )
+        if ( !columns.Scan )
         {
-            ReleaseLivePdfControls();
+            PdfPages.Detach();
         }
 
         var after = Session.Project.After;
@@ -117,8 +105,12 @@ public sealed partial class StudioWindow
         RefreshBookExplorer();
         ReconcileActiveDocument( before, after );
         UpdateActiveDocumentTabs();
-        var panes = WorkspacePanes( triple, after is not null );
-        EditorHost.Content = panes.Count == 0 ? EmptyWorkspace() : ComparisonColumns( panes );
+        EditorHost.Content = columns.Count == 0 ? EmptyWorkspace()
+            : Panes.Compose( columns, PdfPages.LivePdfPane, UiText.PDF, PrintPreviewPane, UiText.PrintPreviewCaption, AlignmentMenu.Divider, AlignmentMenu.ClearDividers );
+        if ( !columns.Preview )
+        {
+            QueuePrintPreview();
+        }
         UpdateDocumentStatus();
         UpdateLiveCorrection();
         UpdateEditorContext();
@@ -129,52 +121,6 @@ public sealed partial class StudioWindow
         UpdateLivePdfControls();
         UpdateFileCommands();
         Panes.AttachLiveBooks( before, after );
-    }
-
-    /// <summary>Forgets the PDF pane controls of a layout without the scan column.</summary>
-    private void ReleaseLivePdfControls() => PdfPages.Detach();
-
-    /// <summary>Restores reading positions, ends the <paramref name="restoring"/> scope the rebuild began, then restores linked selections.</summary>
-    private void RestoreRefreshedReading( IDisposable restoring )
-    {
-        try
-        {
-            RestoreWorkspaceReading();
-        }
-        finally
-        {
-            restoring.Dispose();
-            _focusRestoredDocument = false;
-        }
-        foreach ( var buffer in Session.Buffers )
-        {
-            Linked.RestoreLinkedSelection( buffer );
-        }
-    }
-
-    /// <summary>The PDF in three-way Compare, then each book side the mode shows; Edit shows only an open revision.</summary>
-    private List<Control> WorkspacePanes( bool triple, bool hasRevision )
-    {
-        var panes = new List<Control>();
-        if ( triple )
-        {
-            panes.Add( PdfPages.LivePdfPane() );
-        }
-        panes.AddRange( DocumentPanes.VisibleSides( State, hasRevision ).Select( Panes.LivePane ) );
-
-        // The Print workspace shows the print of the revision beside it.
-        _printPreviewPaneShown = PrintPreviewOffered && panes.Count == 1;
-        if ( _printPreviewPaneShown )
-        {
-            panes.Add( PrintPreviewPane() );
-        }
-        else
-        {
-            // Outside the Print workspace nobody looks at the print: work on it stops.
-            QueuePrintPreview();
-        }
-
-        return panes;
     }
 
     private StackPanel EmptyWorkspace() => new()
