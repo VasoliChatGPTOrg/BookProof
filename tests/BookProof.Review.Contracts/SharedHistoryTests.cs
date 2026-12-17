@@ -1,5 +1,4 @@
 using System.Text;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Markup;
 using Vipl.BookProof.RichContent;

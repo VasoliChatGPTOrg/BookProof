@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.Review.Tests;

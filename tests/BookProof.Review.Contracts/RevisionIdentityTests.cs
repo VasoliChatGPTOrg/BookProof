@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Projection;
 using Vipl.BookProof.StyleEngine;
 
 namespace Vipl.BookProof.Review.Contracts;

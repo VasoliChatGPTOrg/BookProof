@@ -1,8 +1,6 @@
-using Vipl.BookProof.StyleEngine;
+namespace Vipl.BookProof.StyleEngine.Tests;
 
-namespace Vipl.BookProof.TestFixtures;
-
-public abstract class StyleFixtureSuite : BookFixtureSuite
+public abstract class StyleFixtureSuite : Vipl.BookProof.TestFixtures.BookFixtureSuite
 {
     static StyleFixtureSuite() => ManagedStyles.Register();
     /// <summary>The computed value of a property on the first element the selector finds.</summary>

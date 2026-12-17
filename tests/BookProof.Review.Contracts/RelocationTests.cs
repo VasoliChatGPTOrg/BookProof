@@ -1,6 +1,5 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.EpubNavigation;
-using Vipl.BookProof.Projection;
+using Vipl.BookProof.ReviewEngine.Tests;
 
 namespace Vipl.BookProof.Review.Contracts;
 

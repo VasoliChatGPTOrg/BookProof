@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
-using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.Review.Tests;

@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.StyleEngine.Localization;
-using Vipl.BookProof.TestFixtures;
 using Xunit;
 using CultureInfo = System.Globalization.CultureInfo;
 

@@ -2,7 +2,7 @@ using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.StyleEngine.Tests;
 using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;
