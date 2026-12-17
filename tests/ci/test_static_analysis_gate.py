@@ -107,7 +107,7 @@ class WorkflowGateTests(unittest.TestCase):
     def test_required_checks_and_publication_dependencies(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         self.assertIn('needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql]', workflow)
-        self.assertIn('needs: [checks, desktop, prepare-release, android, ios]', workflow)
+        self.assertIn('needs: [prepare, checks, desktop, prepare-release, android, ios]', workflow)
         self.assertIn('needs: [prepare, prepare-release, desktop, quality-gate]', workflow)
         self.assertIn('needs: [prepare, quality-gate]', workflow)
         self.assertIn('PACKAGES_RESULT: ${{ needs.quality-gate.result }}', workflow)

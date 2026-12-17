@@ -2,6 +2,7 @@
 """Package an RID-specific dotnet publish directory; no third-party dependencies."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import plistlib
 import re
@@ -16,7 +17,7 @@ import zipfile
 import bundled_notices
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNTIMES = ("win-x64", "win-arm64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64")
+RUNTIMES = tuple(json.loads((ROOT / "build/desktop-runtimes.json").read_text()))
 MACOS_INTEGRITY_MANIFEST = "BookProof.app.sha256"
 MAC_LAUNCH_MESSAGES = ("MacLaunchPermissionPrompt", "MacLaunchNeedsTerminal", "MacLaunchCanceled",
                        "MacLaunchPreparationFailed", "MacLaunchIntegrityFailed", "MacLaunchReadme")
