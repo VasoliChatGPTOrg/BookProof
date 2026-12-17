@@ -1,6 +1,6 @@
-using Vipl.BookProof.Modules;
 using System.Xml.Linq;
 using Vipl.BookProof.BlockEditing;
+using Vipl.BookProof.Modules;
 using Xunit;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
@@ -21,8 +21,12 @@ public sealed partial class SourceEditingSuite
         var prompted = false;
         SourcePasteCommands paste = new( edits, Read, _ => throw new InvalidOperationException(),
             _ => false, () => false, _ => throw new InvalidOperationException(), host.Report, key => key );
-        paste.Register( router, () => null, ( item, _ ) => item.Text!, Preview,
-            ( _, _, _, _, _, _, _ ) => throw new InvalidOperationException(), () => "updated" );
+        paste.Register( router,
+            () => null,
+            ( item, _ ) => item.Text!,
+            Preview,
+            ( _, _, _, _, _, _, _ ) => throw new InvalidOperationException(),
+            () => "updated" );
         await router.ExecuteAsync( "table-from-clipboard" );
         Assert.Equal( !duringRead, prompted );
         Assert.Equal( duringRead ? null : "PasteContextChanged", host.Status );

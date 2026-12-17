@@ -1,5 +1,4 @@
 using System.Xml;
-using Vipl.BookProof.Core.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.SourceEditing.Tests;

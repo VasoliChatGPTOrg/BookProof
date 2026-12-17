@@ -36,7 +36,9 @@ public sealed partial class SourceEditingSuite
         public bool PdfFocused { get; set; }
 
         public SourceSelectionState Selections => field ??= new( this );
+
         public bool CanEdit => CanApply;
+
         public string? Status { get; private set; }
         public int Refreshes { get; private set; }
 
@@ -45,11 +47,15 @@ public sealed partial class SourceEditingSuite
         public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => null;
 
         public void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
-            Selections.SetResult( buffer, result, ( source, offset ) => new( source.Side, source.Path ) { SourceOffset = offset, BlockIndex = 0 } );
+            Selections.SetResult( buffer, result, ( source, offset ) => new( source.Side, source.Path )
+            {
+                SourceOffset = offset,
+                BlockIndex = 0
+            } );
 
         public Task RefreshAfterDraftEditAsync()
         {
-            Refreshes++;
+            Refreshes ++;
             return Task.CompletedTask;
         }
 
@@ -72,7 +78,10 @@ public sealed partial class SourceEditingSuite
     {
         var ( session, buffer, view ) = await DesignSelectionAsync();
         var start = buffer.Draft.IndexOf( "After", StringComparison.Ordinal );
-        view.Position = new( buffer.Side, Path ) { SourceOffset = start };
+        view.Position = new( buffer.Side, Path )
+        {
+            SourceOffset = start
+        };
         using var host = new SelectionHost( session );
         var edits = host.Edits;
         var input = host.Selections.Capture();
@@ -99,7 +108,13 @@ public sealed partial class SourceEditingSuite
         using var host = new SelectionHost( session );
         var edits = host.Edits;
         Assert.Null( edits.Unavailable( true, key => key ) );
-        await edits.RemoveAsync( "delete", "confirm", "stale", "done", ( _, _, _, _ ) => throw new InvalidOperationException(), null, detail =>
+        await edits.RemoveAsync( "delete",
+            "confirm",
+            "stale",
+            "done",
+            ( _, _, _, _ ) => throw new InvalidOperationException(),
+            null,
+            detail =>
         {
             Assert.Equal( "confirm", detail );
             view.Position = new( buffer.Side, Path, TextOffset: 2 );
