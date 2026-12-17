@@ -33,7 +33,7 @@ The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
 
-**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and on retention-policy changes. Deletion is the default. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
+**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
 To keep an existing run, copy the numeric ID at the end of its Actions URL.
 In **Settings → Secrets and variables → Actions → Variables**, add that ID to
@@ -52,7 +52,7 @@ The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.
 
 The architecture and build policy suites use xUnit and VSTest. The registry
-marks migrated module suites with `"kind": "test"`. List those projects with
+marks all 49 module suites with `"kind": "test"`. List those projects with
 `jq -r '.modules[].tests[] | select(.kind == "test") | .project' build/modules.json`.
 Run a single project with
 `dotnet test tests/BookProof.Build.Tests -c Release` or
@@ -77,8 +77,7 @@ GitHubActionsTestLogger. The integration source checks retain their TRX in
 `build-policy-tests`. A fresh module package job retains TRX and Cobertura
 files in `module-inspections-<module ID>`. ReportGenerator filters the coverage
 summary to the tested package's assemblies. Interpret percentages together
-with coverable line counts. Other package hosts still use their existing
-console runners until migrated.
+with coverable line counts.
 
 InspectCode, Qodana and CodeQL report source and test findings separately.
 An absent report means the job lacks evidence for that phase. An invalid
