@@ -150,6 +150,9 @@
   MSBuild, Roslyn, xUnit and GitHub Actions capabilities before writing custom
   tooling. Use GitHub Script for Actions API and job summaries. Preserve test
   provenance and negative cases, and verify equivalent coverage before removal.
+- Run `dotnet test` on the affected project during development. The shared test
+  host promotes xUnit2022, xUnit2024 and xUnit2025 to compiler diagnostics so
+  assertion mistakes from #670 surface locally before CI inspection.
 
 - Use [the module inventory](docs/design/MODULE-INVENTORY-644.md) and
   [CI and composition guide](docs/CI-ARTIFACTS.md) to identify owners.

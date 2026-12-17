@@ -9,6 +9,7 @@
     <RunSettingsFilePath>$(MSBuildThisFileDirectory)Tests.runsettings</RunSettingsFilePath>
   </PropertyGroup>
   <ItemGroup>
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)Assertions.globalconfig" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" PrivateAssets="all" />
     <PackageReference Include="GitHubActionsTestLogger" ExcludeAssets="compile;build;buildTransitive" Version="3.0.6" PrivateAssets="all" />
     <PackageReference Include="xunit.v3" Version="3.2.2" PrivateAssets="all" />
