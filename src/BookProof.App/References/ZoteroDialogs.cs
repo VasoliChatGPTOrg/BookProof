@@ -5,7 +5,7 @@ using Vipl.BookProof.Zotero.Desktop;
 
 namespace Vipl.BookProof.App.References;
 
-internal sealed class ZoteroDialogs( ReferenceProviders providers ) : IZoteroDialogs<Window>
+internal sealed class ZoteroDialogs( ReferenceProviders providers ) : ReferenceDialogPresenter, IZoteroDialogs<Window>
 {
     internal static void Register( IServiceCollection services )
     {
@@ -13,10 +13,6 @@ internal sealed class ZoteroDialogs( ReferenceProviders providers ) : IZoteroDia
         services.AddSingleton( _ => PlatformCredentialStores.Create() );
         services.AddSingleton<IZoteroDialogs<Window>, ZoteroDialogs>();
     }
-
-    public string Title( string key ) => UiText.Lookup( key );
-
-    public Task<TResult> ShowAsync<TResult>( Window owner, DialogView view ) => DialogViewWindow.ShowAsync<TResult>( owner, view );
 
     public ReferenceProviders Providers => providers;
 }

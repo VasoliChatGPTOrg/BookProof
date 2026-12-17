@@ -545,18 +545,13 @@ public static partial class BookStyles
             Managed( BodyId,
                 DefaultName( BodyId, CultureInfo.InvariantCulture ),
                 HtmlTags.Paragraph,
-                new()
+                ParagraphSpacing( new()
             {
                 [ CssProperties.FontFamily ] = "Georgia, serif",
                 [ CssProperties.FontSize ] = "1em",
                 [ CssProperties.FontWeight ] = "normal",
-                [ CssProperties.FontStyle ] = "normal",
-                [ CssProperties.TextAlign ] = "justify",
-                [ CssProperties.LineHeight ] = "1.4",
-                [ CssProperties.TextIndent ] = "1.25em",
-                [ CssProperties.MarginTop ] = "0",
-                [ CssProperties.MarginBottom ] = "0.5em"
-            } )
+                [ CssProperties.FontStyle ] = "normal"
+            }, "justify", "1.4", "1.25em", "0" ) )
         };
         var sizes = new[]
         {
@@ -572,16 +567,11 @@ public static partial class BookStyles
             styles.Add( Managed( HeadingId( i ),
                 DefaultName( HeadingId( i ), CultureInfo.InvariantCulture ),
                 HtmlGrammar.Headings[ i - 1 ],
-                new()
+                ParagraphSpacing( new()
                 {
                     [ CssProperties.FontSize ] = sizes[ i - 1 ],
-                    [ CssProperties.FontWeight ] = "bold",
-                    [ CssProperties.TextAlign ] = "left",
-                    [ CssProperties.LineHeight ] = "1.2",
-                    [ CssProperties.TextIndent ] = "0",
-                    [ CssProperties.MarginTop ] = "1em",
-                    [ CssProperties.MarginBottom ] = "0.5em"
-                } ) );
+                    [ CssProperties.FontWeight ] = "bold"
+                }, "left", "1.2", "0", "1em" ) ) );
         }
 
         styles.Add( Managed( QuoteId,
@@ -608,6 +598,16 @@ public static partial class BookStyles
                 [ CssProperties.MarginBottom ] = "1em"
             } ) );
         return styles;
+
+        static Dictionary<string, string> ParagraphSpacing( Dictionary<string, string> properties, string alignment, string height, string indent, string marginTop )
+        {
+            properties.Add( CssProperties.TextAlign, alignment );
+            properties.Add( CssProperties.LineHeight, height );
+            properties.Add( CssProperties.TextIndent, indent );
+            properties.Add( CssProperties.MarginTop, marginTop );
+            properties.Add( CssProperties.MarginBottom, "0.5em" );
+            return properties;
+        }
 
         static NamedStyle Managed( string id, string name, string tag, Dictionary<string, string> properties ) => new( id, name, tag, ManagedClassPrefix + id, properties );
     }

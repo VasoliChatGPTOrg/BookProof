@@ -7,14 +7,21 @@ namespace Vipl.BookProof.Navigation;
 public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuffer, DesignDocument> source,
     Func<DocumentLocation, Func<bool>, Task> open, Action<string> report )
 {
+    private ( EditingSession Session, SourceBuffer Buffer, Book Book )? ActiveDocument()
+    {
+        if ( current() is not { } session )
+            return null;
+        var state = session.Workspace;
+        return session.FindBuffer( state.ActiveSide, state.ActivePath ) is { } buffer && session.BookFor( buffer.Side ) is { } book
+            ? ( session, buffer, book ) : null;
+    }
+
     /// <summary>Follow an enclosing link or the first semantic return link of the selected note.</summary>
     public async Task FollowAsync( IElement? element, bool backlink, Func<string> missing )
     {
-        if ( current() is not { } session )
+        if ( ActiveDocument() is not { } active )
             return;
-        var state = session.Workspace;
-        if ( session.FindBuffer( state.ActiveSide, state.ActivePath ) is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
-            return;
+        var ( session, buffer, book ) = active;
         IElement? anchor = null;
         for ( var current = element; current is not null && anchor is null; current = current.ParentElement )
         {
@@ -46,13 +53,11 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
     /// </summary>
     public async Task MoveAsync( bool forward )
     {
-        if ( current() is not { } session )
+        if ( ActiveDocument() is not { } active )
             return;
-        var state = session.Workspace;
-        if ( session.FindBuffer( state.ActiveSide, state.ActivePath ) is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
-            return;
+        var ( session, buffer, book ) = active;
         var model = source( buffer );
-        var view = state.ViewFor( buffer.Side, buffer.Path );
+        var view = session.Workspace.ViewFor( buffer.Side, buffer.Path );
         var here = NoteReferences( model.Blocks is [ var first, .. ] ? first.Owner : null )
             .Select( reference => ( Reference: reference, Offset: model.CurrentSourceOffset( reference ) ) )
             .Where( entry => entry.Offset is not null )

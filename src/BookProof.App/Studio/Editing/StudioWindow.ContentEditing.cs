@@ -92,7 +92,7 @@ public sealed partial class StudioWindow : IContentCommandHost
         string message,
         string stale,
         string status,
-        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
+        SourceRemoval remove,
         Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) =>
         ContentEdits.RemoveAsync( command, message, stale, status, remove, describe, async detail =>
         {

@@ -22,6 +22,8 @@ public interface ISourceEditHost
     void UpdateDocumentStatus();
 }
 
+public delegate Task<SourceStructureResult> SourceRemoval( SourceBuffer buffer, int anchor, int active, CancellationToken cancellation );
+
 /// <summary>Runs content dialogs and applies their edits to the originating Code or Design selection.</summary>
 public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkflows commands, LatestOperation transforms )
 {
@@ -64,7 +66,7 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
 
     /// <summary>Preview and confirm a removal against the same document version and selection.</summary>
     public Task RemoveAsync( string command, string message, string stale, string status,
-        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
+        SourceRemoval remove,
         Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe,
         Func<string, Task<bool>> confirm ) => RunDialogAsync( command, async ( context, work ) =>
     {
