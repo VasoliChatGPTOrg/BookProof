@@ -137,7 +137,8 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
         } );
 
         // #661 and GuiSuite.ProofingIssuesPanel. Navigation starts at the selected row even when it no longer counts as open.
-        await Test( "Resolved findings remain selectable and navigation wraps only through open findings", () =>
+        await Test( "Resolved findings remain selectable and navigation wraps only through open findings",
+            () =>
         {
             ProofingDiagnostic first = new( Chapter, new( 2, 1 ), "x" );
             ProofingDiagnostic accepted = new( Chapter, new( 4, 1 ), "y" );
