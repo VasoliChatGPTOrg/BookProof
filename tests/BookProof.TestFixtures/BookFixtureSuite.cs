@@ -4,7 +4,7 @@ using CultureInfo = System.Globalization.CultureInfo;
 namespace Vipl.BookProof.TestFixtures;
 
 /// <summary>Provides shared book fixtures for domain and inter-module tests.</summary>
-public abstract partial class BookFixtureSuite : DocumentFixtures
+public abstract partial class BookFixtureSuite : PortableBookFixtures
 {
     /// <summary>Distinguishes a failed assertion from an exception raised by the operation under test (#512).</summary>
     protected sealed class CheckFailedException( string message ) : Exception( message );

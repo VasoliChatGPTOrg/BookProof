@@ -3,7 +3,7 @@ using System.IO.Compression;
 namespace Vipl.BookProof.TestFixtures;
 
 // #667. These archive and refusal helpers also run in isolated suites without a project session.
-public abstract partial class BookFixtureSuite
+public abstract class PortableBookFixtures : DocumentFixtures
 {
     /// <summary>
     /// The bytes of an EPUB that holds its mimetype, a container that names the package document at <paramref name="package"/>

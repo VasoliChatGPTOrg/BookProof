@@ -24,7 +24,7 @@ public sealed class SolutionLayoutTests
                 Assert.Contains( link, new[]
                 {
                     "../BookProof.TestFixtures/DocumentFixtures.cs",
-                    "../BookProof.TestFixtures/BookFixtureSuite.Portable.cs",
+                    "../BookProof.TestFixtures/PortableBookFixtures.cs",
                     "../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs",
                     "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"
                 } );
