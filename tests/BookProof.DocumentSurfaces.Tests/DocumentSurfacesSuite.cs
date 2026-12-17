@@ -185,7 +185,8 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
     public async Task AlignsUniqueBlocks()
     {
         const string chapter = "<p>Unique opening</p><p>Repeated</p><p>Repeated</p><p>Unique ending</p>";
-        var ( _, _, comparison ) = await ComparedChapters( chapter, chapter );
+        var ( original, revision ) = await ChapterPair( chapter, chapter );
+        var comparison = ComparisonEngine.Compare( original, revision, new(), TestContext.Current.CancellationToken );
         var pairs = ReadingBlockMatches.Find( comparison, ct: TestContext.Current.CancellationToken );
         Assert.Equal( 2, pairs.Count );
         Assert.True( pairs.All( pair => pair.Original.Start == pair.Revision.Start ) );

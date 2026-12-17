@@ -154,14 +154,14 @@ public sealed partial class DocumentNavigationSuite
         var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup, name: "a.html" );
         var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup.Replace( "Tekst", "Changed" ), name: "b.html" );
         using var map = MapBooks( original, revision );
-        var comparison = Compare( original, revision );
+        var comparison = ComparisonEngine.Compare( original, revision, new(), TestContext.Current.CancellationToken );
         var change = comparison.Changes.Single();
         var range = map.RangeAt( comparison.After, BookSide.Revision, change.AfterStart, change.AfterLength )!;
         Assert.True( range is { Start: { ElementId: "p", TextOffset: 6 }, End.TextOffset: 15, Truncated: false } );
         var source = revision.Documents[ 0 ].OriginalHtml;
         var selected = source[ range.Start.SourceOffset!.Value .. range.End.SourceOffset!.Value ];
         Assert.True( selected == "corrected", $"Selected source: {selected}; range: {range}" );
-        var notes = Compare( original, revision, TextScope.Footnotes );
+        var notes = ComparisonEngine.Compare( original, revision, new( Scope: TextScope.Footnotes ), TestContext.Current.CancellationToken );
         change = notes.Changes.Single();
         range = map.RangeAt( notes.After, BookSide.Revision, change.AfterStart, change.AfterLength )!;
         Assert.True( range.Start is { BlockIndex: 2, TextOffset: 0 } && source[ range.Start.SourceOffset!.Value .. range.End.SourceOffset!.Value ] == "Changed" );
