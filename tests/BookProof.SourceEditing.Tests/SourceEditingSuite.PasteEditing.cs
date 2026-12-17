@@ -31,6 +31,7 @@ public sealed partial class SourceEditingSuite
         Assert.Equal( !duringRead, prompted );
         Assert.Equal( duringRead ? null : "PasteContextChanged", host.Status );
         Assert.False( buffer.Modified );
+        return;
 
         Task<ClipboardContent> Read( CancellationToken token )
         {

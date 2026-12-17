@@ -76,7 +76,7 @@ public sealed partial class PreparationSuite
     // removed element takes the changes inside it along, an accepted subset writes exactly those changes, and a
     // change cannot be written without the earlier change of the same element it builds on.
     [ Fact( DisplayName = "Nested elements are changed independently, a removal takes the changes inside it along, and a subset writes only its changes" ) ]
-    public async Task HandlesNestedElements()
+    public void HandlesNestedElements()
     {
         const string body = "<div><div><span>a</span></div><span>b</span></div>";
         HtmlTransformRule[] rules = [ HtmlRule( "div", "section" ), HtmlRule( "span", "em" ), HtmlRule( "div > div", "remove" ), HtmlRule( "span", "set class=x" ) ];
@@ -102,7 +102,7 @@ public sealed partial class PreparationSuite
     // same or in another document, is listed as one that cannot be accepted and is never written; renaming keeps the
     // id, and a change that builds on a blocked change cannot be accepted either.
     [ Fact( DisplayName = "A change that would break a link in any document is listed as blocked and refused, while renaming a link target keeps it" ) ]
-    public async Task PreservesIncomingLinks()
+    public void PreservesIncomingLinks()
     {
         TransformSource[] documents = [ new( "text/a.xhtml", HtmlChapter( "<h2 id='t'>Title</h2><div id='box'><p id='inner'>x</p></div><p id='free'>y</p><a href='#t'>up</a>" ) ), new( "text/b.xhtml", HtmlChapter( "<a href='a.xhtml#inner'>there</a><a href='https://example.com/#free'>out</a>" ) ) ];
         var preview = HtmlTransformPipeline.Preview( new( [ HtmlRule( "h2", "h1" ), HtmlRule( "div#box", "remove" ), HtmlRule( "#free", "unwrap" ), HtmlRule( "h2", "unset id" ), HtmlRule( "h2", "set class=c" ) ] ),

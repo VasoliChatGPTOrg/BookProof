@@ -68,12 +68,14 @@ public sealed partial class SourceEditingSuite
         // #684. A single match may still be replaced in an incomplete result, but only from this search.
         ReplacementQuery query = new( hits, false, hits.Single() );
         Assert.True( await RefusalAsync( replacements, query, true ) == SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
+        List<int> previews = [];
         var message = await replacements.PreviewAsync( query, "Before", false, plan =>
         {
-            Assert.Equal( 1, plan.Matches );
+            previews.Add( plan.Matches );
             scope.Dispose();
             return Task.FromResult( true );
         } );
+        Assert.Equal( 1, Assert.Single( previews ) );
         Assert.True( message is null && !session.HasDrafts && !replacements.CanUndo );
     }
 

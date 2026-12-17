@@ -23,8 +23,6 @@ public sealed partial class SourceEditingSuite
             Targets = [ new( "Text/notes.xhtml", "note-č" ) ]
         };
         const string header = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>";
-        void AssertOnlyCompletion( string markup, string expected ) => Assert.Equal( expected, Assert.Single( At( markup )!.Entries ).Text );
-
         Assert.True( At( "<ul><|>" )!.Entries.Select( e => e.Text ).SequenceEqual( new[] { "li" } ) );
         AssertOnlyCompletion( "<p><st|rong>", "strong" );
         var range = At( "<p><st|rong>" )!;
@@ -89,6 +87,8 @@ public sealed partial class SourceEditingSuite
         var bounded = SourceCompletion.Suggest( many, large, "Text/chapter.xhtml", large.Length, cancellationToken: TestContext.Current.CancellationToken )!;
         Assert.True( bounded is { Total: 250, Entries.Count: 200 } );
         return;
+        void AssertOnlyCompletion( string markup, string expected ) => Assert.Equal( expected, Assert.Single( At( markup )!.Entries ).Text );
+
         SourceCompletionResult? At( string fragment )
         {
             var mark = fragment.IndexOf( '|' );

@@ -139,7 +139,7 @@ public sealed partial class PreparationSuite
     // a change that reads an earlier change of the same declaration cannot be written without it, and the same input
     // gives the same findings every time.
     [ Fact( DisplayName = "An accepted subset of CSS changes writes only those changes, refuses a change without the one it reads and previews the same every time" ) ]
-    public async Task AppliesAcceptedSubset()
+    public void AppliesAcceptedSubset()
     {
         const string body = "<p>One</p>\n<p>Two</p>";
         CssTransformRule[] rules = [ CssRule( "p", "color: red" ), CssRule( "p:first-child", "replace color: red with green; margin: 0" ) ];

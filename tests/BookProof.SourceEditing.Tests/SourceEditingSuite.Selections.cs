@@ -108,6 +108,7 @@ public sealed partial class SourceEditingSuite
         using var host = new SelectionHost( session );
         var edits = host.Edits;
         Assert.Null( edits.Unavailable( true, key => key ) );
+        List<string> prompts = [];
         await edits.RemoveAsync( "delete",
             "confirm",
             "stale",
@@ -116,10 +117,11 @@ public sealed partial class SourceEditingSuite
             null,
             detail =>
         {
-            Assert.Equal( "confirm", detail );
+            prompts.Add( detail );
             view.Position = new( buffer.Side, Path, TextOffset: 2 );
             return Task.FromResult( true );
         } );
+        Assert.Equal( "confirm", Assert.Single( prompts ) );
         Assert.Equal( "stale", host.Status );
         Assert.Equal( 0, host.Refreshes );
         session.Workspace.Editor = EditorView.Code;
