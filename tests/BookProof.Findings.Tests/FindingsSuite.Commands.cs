@@ -49,7 +49,7 @@ public sealed partial class FindingsSuite
         var ids = ValidationRunCommands.Register( router, () => running, Cancel, key => $"{language} {key}" );
         Assert.True( ids.SequenceEqual( [ "validation-epubcheck", "validation-cancel" ] ) );
         Assert.True( !router.HasHandler( "validation-cancel-all" ) && !router.HasHandler( "validation-epubcheck-extra" ) );
-        Assert.True( await router.ExecuteAsync( ids[ 0 ] ) == "first EpubCheckUnavailable" );
+        Assert.Equal( "first EpubCheckUnavailable", await router.ExecuteAsync( ids[ 0 ] ) );
         Assert.True( await router.ExecuteAsync( ids[ 1 ] ) == "first NoValidationRunning" && cancelled == 0 );
         language = "second";
         running = true;
@@ -78,7 +78,7 @@ public sealed partial class FindingsSuite
         ValidationRunCommands.Register( available, () => !finished.Task.IsCompleted, () => cancelled ++, key => key, RunAsync );
         var checking = available.ExecuteAsync( ValidationRunCommands.EpubCheck );
         Assert.True( calls == 1 && !checking.IsCompleted && available.CurrentId == ValidationRunCommands.EpubCheck );
-        Assert.True( await absent.ExecuteAsync( ValidationRunCommands.EpubCheck ) == "EpubCheckUnavailable" );
+        Assert.Equal( "EpubCheckUnavailable", await absent.ExecuteAsync( ValidationRunCommands.EpubCheck ) );
         Assert.True( await available.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && cancelled == 1 );
         Assert.True( available.CurrentId == ValidationRunCommands.EpubCheck && ReferenceEquals( available.LastExecution, checking ) );
         finished.SetResult();
@@ -99,7 +99,7 @@ public sealed partial class FindingsSuite
         var original = 0;
         router.Register( ValidationRunCommands.CancelValidation, () => original ++ );
         Assert.True( Throws<InvalidOperationException>( () => ValidationRunCommands.Register( router, () => true, () => original --, key => key ) ) );
-        Assert.True( !router.HasHandler( ValidationRunCommands.EpubCheck ) );
+        Assert.False( router.HasHandler( ValidationRunCommands.EpubCheck ) );
         Assert.True( await router.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && original == 1 );
     }
 
@@ -127,15 +127,15 @@ public sealed partial class FindingsSuite
         Assert.True( ids.SequenceEqual( [ "problem-previous", "problem-next" ] ) && !router.HasHandler( "problem-next-extra" ) );
         Assert.True( await router.ExecuteAsync( ids[ 0 ] ) is null );
         Assert.True( registry.Publish( Validated( registry.Begin( FindingSource.Validation, input ), "same" ) ) );
-        Assert.True( await router.ExecuteAsync( ids[ 1 ] ) == "localized ValidationProblemIsStaleRunValidationAndSelectThe" );
+        Assert.Equal( "localized ValidationProblemIsStaleRunValidationAndSelectThe", await router.ExecuteAsync( ids[ 1 ] ) );
         rows = new( results, null, null, false, finding => finding.Source == FindingSource.Accessibility );
-        Assert.True( await router.ExecuteAsync( ids[ 1 ] ) == "localized NoValidationProblemsListed" );
+        Assert.Equal( "localized NoValidationProblemsListed", await router.ExecuteAsync( ids[ 1 ] ) );
         rows = new( results, null, null, true, null );
         Assert.True( await router.ExecuteAsync( ids[ 1 ] ) is null );
         Assert.True( registry.Publish( ImageAudit( registry, input ).Snapshot ) );
-        Assert.True( await router.ExecuteAsync( ids[ 0 ] ) == "localized AccessibilityFindingsStale" );
+        Assert.Equal( "localized AccessibilityFindingsStale", await router.ExecuteAsync( ids[ 0 ] ) );
         rows = new( results, null, null, true, _ => false );
-        Assert.True( await router.ExecuteAsync( ids[ 0 ] ) == "localized NoAccessibilityProblemsListed" );
+        Assert.Equal( "localized NoAccessibilityProblemsListed", await router.ExecuteAsync( ids[ 0 ] ) );
         Assert.True( steps.SequenceEqual( [ - 1, 1 ] ) );
     }
 
@@ -154,7 +154,7 @@ public sealed partial class FindingsSuite
         }
         catch ( InvalidOperationException )
         {
-            Assert.True( !router.HasHandler( ProblemNavigationCommands.Previous ) );
+            Assert.False( router.HasHandler( ProblemNavigationCommands.Previous ) );
         }
 
         Assert.True( await router.ExecuteAsync( ProblemNavigationCommands.Next ) is null && calls == 1 );
@@ -179,7 +179,7 @@ public sealed partial class FindingsSuite
             Assert.True( target is { AccessibilityOnly: true, Filter: null } );
         }
 
-        Assert.True( ProblemFilterCommands.IsSelected( ValidationCategoryCommands.All, target ) == false );
+        Assert.False( ProblemFilterCommands.IsSelected( ValidationCategoryCommands.All, target ) );
         Assert.True( ProblemFilterCommands.IsSelected( "problem-filter-errors-extra", target ) is null );
         Assert.True( !router.HasHandler( "problem-filter-errors-extra" ) && !router.HasHandler( "problem-category-" ) );
         reason = null;

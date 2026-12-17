@@ -102,7 +102,7 @@ public sealed partial class FindingsSuite
         await navigation.AuditAsync( () => true, CancellationToken.None );
         Assert.True( host is { Presentations: 2, Revealed: null } );
         Assert.True( host.Message == FindingsText.AccessibilityFindingsStale );
-        Assert.True( host.Current?.Invoke() == false );
+        Assert.False( host.Current?.Invoke() );
     }
 
     private sealed class NavigationHost( EditingSession session ) : IFindingNavigationHost

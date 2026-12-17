@@ -67,7 +67,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         registry.Changed += ( _, _ ) => changes ++;
         var older = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         var newer = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
-        Assert.True( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Running );
+        Assert.Equal( FindingsRunState.Running, registry.RunState( session, FindingSource.Validation ) );
         var current = Validated( newer, "newer" );
         Assert.True( registry.Publish( current ) && changes == 1 );
         Assert.True( !registry.Publish( Validated( older, "late older" ) )
@@ -136,10 +136,10 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         session.UpdateDraft( buffer, "<html" );
         var committed = Validated( validation, "committed" );
-        Assert.True( !registry.Publish( FindingsSnapshot.ForProofing( proofing, [], [] ) ) );
-        Assert.True( !registry.Publish( FindingsSnapshot.ForAccessibility( audit, [] ) ) );
-        Assert.True( registry.RunState( session, FindingSource.Proofing ) == FindingsRunState.Superseded );
-        Assert.True( registry.RunState( session, FindingSource.Accessibility ) == FindingsRunState.Superseded );
+        Assert.False( registry.Publish( FindingsSnapshot.ForProofing( proofing, [], [] ) ) );
+        Assert.False( registry.Publish( FindingsSnapshot.ForAccessibility( audit, [] ) ) );
+        Assert.Equal( FindingsRunState.Superseded, registry.RunState( session, FindingSource.Proofing ) );
+        Assert.Equal( FindingsRunState.Superseded, registry.RunState( session, FindingSource.Accessibility ) );
         Assert.True( registry.Publish( committed ), "Editing a draft prevented validation of the committed book" );
         // Issue #602: a changed draft makes existing proofing ranges stale while validation still describes the committed book.
         var finding = publishedProofing.Findings.Single();
@@ -161,20 +161,20 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         buffer.Discard();
         var pending = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-        Assert.True( !registry.Publish( Validated( pending, "previous book" ) ) );
+        Assert.False( registry.Publish( Validated( pending, "previous book" ) ) );
         Assert.True( ReferenceEquals( registry.Current( session, FindingSource.Validation ), comparisonResult ) );
         var beforeOriginal = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         session.SetBook( BookSide.Original, await Sample( "original.html" ) );
-        Assert.True( !registry.Publish( Validated( beforeOriginal, "without original" ) ), "Validation published after its original changed" );
+        Assert.False( registry.Publish( Validated( beforeOriginal, "without original" ) ), "Validation published after its original changed" );
         var beforeProfile = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         session.ChangeValidationProfile( session.Project.Profile with
         {
             AllowInlineStyles = !session.Project.Profile.AllowInlineStyles
         } );
-        Assert.True( !registry.Publish( Validated( beforeProfile, "previous profile" ) ), "Validation published after its profile changed" );
+        Assert.False( registry.Publish( Validated( beforeProfile, "previous profile" ) ), "Validation published after its profile changed" );
         var beforeResource = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         session.Project.After!.Resources[ "new.txt" ] = [ ( byte ) 'a' ];
-        Assert.True( !registry.Publish( Validated( beforeResource, "previous resources" ) ), "Validation published after an in-place resource change" );
+        Assert.False( registry.Publish( Validated( beforeResource, "previous resources" ) ), "Validation published after an in-place resource change" );
         Assert.True( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Superseded
             && ReferenceEquals( registry.Current( session, FindingSource.Validation ), comparisonResult ), "An outdated result replaced the last published validation" );
         var current = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
@@ -211,7 +211,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         Assert.True( registry.Revise( proofing, resolved ) && registry.Counts( first, FindingSource.Proofing ) == new FindingCounts( 0, 0, 2 ) );
         // Issue #602 (shared counts): open totals agree while resolved findings stay in the snapshot for review.
         Assert.True( resolved.Counts == registry.Counts( first, FindingSource.Proofing ) && resolved.Findings.Length == 3 );
-        Assert.True( !registry.Revise( proofing, proofing.Resolve( [ proofing.Findings[ 0 ].Id ], FindingResolution.Accepted ) ), "A decision about a replaced snapshot was recorded" );
+        Assert.False( registry.Revise( proofing, proofing.Resolve( [ proofing.Findings[ 0 ].Id ], FindingResolution.Accepted ) ), "A decision about a replaced snapshot was recorded" );
         // Previous and next skip the resolved finding, wrap at either end and start at an end without a selection.
         Assert.True( FindingNavigation.Step( 3, - 1, 1, Open ) == 0
             && FindingNavigation.Step( 3, - 1, - 1, Open ) == 2
@@ -453,7 +453,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         release.Set();
         var completed = await pending;
         Assert.True( published && analysis.ValidationRuns == 1 );
-        Assert.True( !completed, "A superseded analysis reported success after the registry refused its result" );
+        Assert.False( completed, "A superseded analysis reported success after the registry refused its result" );
         Assert.True( ReferenceEquals( winner, registry.Current( session, FindingSource.Validation ) ) );
         Assert.True( await registry.PrepareValidationAsync( analysis, session, false, ct: TestContext.Current.CancellationToken ) );
         Assert.True( analysis.ValidationRuns == 2 && registry.Current( session, FindingSource.Validation ) is { Findings.IsEmpty: true } );
@@ -468,7 +468,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         var registry = new FindingsRegistry();
         using var analysis = new ReviewAnalysis( _ => [] );
         registry.Changed += Replace;
-        Assert.True( !await registry.PrepareValidationAsync( analysis, session, true, ct: TestContext.Current.CancellationToken ) );
+        Assert.False( await registry.PrepareValidationAsync( analysis, session, true, ct: TestContext.Current.CancellationToken ) );
         Assert.True( analysis.Validation.Issues.IsEmpty && registry.Counts( session, FindingSource.Validation ).Errors == 1 );
         Assert.True( await registry.PrepareValidationAsync( analysis, session, false, ct: TestContext.Current.CancellationToken ) );
         Assert.True( analysis.ValidationRuns == 2 && registry.Counts( session ) == default );
@@ -492,7 +492,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         using var analysis = new ReviewAnalysis( _ => ++ attempts == 1 ? throw new InvalidOperationException( "inspection failed" ) : [] );
         Assert.True( await registry.PrepareValidationAsync( analysis, session, true, ct: TestContext.Current.CancellationToken ) );
         Assert.True( registry.Current( session, FindingSource.Validation ) is { Failure: "inspection failed" } );
-        Assert.True( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Failed );
+        Assert.Equal( FindingsRunState.Failed, registry.RunState( session, FindingSource.Validation ) );
         Assert.True( await registry.PrepareValidationAsync( analysis, session, false, ct: TestContext.Current.CancellationToken ) );
         Assert.True( attempts == 2 && registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Completed );
     }
@@ -524,7 +524,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         }
         catch ( OperationCanceledException ) when ( cancelled.IsCanceled )
         {
-            Assert.True( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Cancelled );
+            Assert.Equal( FindingsRunState.Cancelled, registry.RunState( session, FindingSource.Validation ) );
         }
 
         Assert.True( cancelled.IsCanceled && changes == 2 && ReferenceEquals( updated, registry.Current( session, FindingSource.Validation ) ) );
@@ -545,15 +545,15 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         var families = Enum.GetValues<ValidationRuleFamily>().Where( family => family != ValidationRuleFamily.Other ).ToArray();
         Assert.True( ValidationCategoryCommands.Families.SequenceEqual( families ) && expected.Length == families.Length + 1 );
         Assert.True( ValidationCategoryCommands.TryFind( expected[ 0 ], out var all ) && all is null );
-        Assert.True( !ValidationCategoryCommands.TryFind( "problem-category-css-extra", out _ ) );
-        Assert.True( !ValidationCategoryCommands.TryFind( "problem-category-", out _ ) );
+        Assert.False( ValidationCategoryCommands.TryFind( "problem-category-css-extra", out _ ) );
+        Assert.False( ValidationCategoryCommands.TryFind( "problem-category-", out _ ) );
         var session = await RegistrySession();
         var run = new FindingsRegistry().Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         var audit = new InspectionRow( InspectionRow.ChangeCategory, "Audit", "changed", "book.xhtml" );
         var other = new InspectionRow( InspectionRow.IssueCategory, "External", "external", "book.xhtml" );
         var validation = FindingsSnapshot.ForValidation( run, new( version: run.Input.DraftVersion, findings: [ audit, other ] ) );
         var problems = new ProblemFindings( validation, null );
-        Assert.True( problems.Listed( null, all, false, null ).Count() == 2 );
+        Assert.Equal( 2, problems.Listed( null, all, false, null ).Count() );
         for ( var index = 0; index < families.Length; index ++ )
         {
             Assert.True( ValidationCategoryCommands.TryFind( expected[ index + 1 ], out var selected ) && selected == families[ index ] );
@@ -617,7 +617,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         Assert.True( problems.Listed( null, null, false, null ).SequenceEqual( [ first, second ] ) );
         Assert.True( ReferenceEquals( problems.Listed( FindingLevel.Error, first.Row.Family, false, null ).Single(), first ) );
         Assert.True( ReferenceEquals( problems.Listed( null, null, true, finding => finding.Message == audit.Evidence ).Single(), second ) );
-        Assert.True( !problems.Listed( FindingLevel.Warning, null, false, null ).Any() );
+        Assert.False( problems.Listed( FindingLevel.Warning, null, false, null ).Any() );
         var next = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" ), accessibility );
         Assert.True( next.CanKeepSelectionFrom( problems ) );
         var other = await RegistrySession();
@@ -626,7 +626,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         Assert.True( foreign.Listed( null, null, false, null ).Single() is ValidationFinding );
         session.SetBook( BookSide.Revision, other.Project.After! );
         var replaced = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" ), null );
-        Assert.True( !replaced.CanKeepSelectionFrom( problems ) );
+        Assert.False( replaced.CanKeepSelectionFrom( problems ) );
     }
 
     // #648 and #634: only the latest valid draft can update the validation status, with no committed edit.
@@ -745,7 +745,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         var changes = 0;
         registry.Changed += ( _, _ ) => changes ++;
         var stale = current.Resolve( [ old.Findings[ 0 ].Id ], FindingResolution.Ignored );
-        Assert.True( !registry.Revise( current, stale ), "An obsolete finding was reported as resolved" );
+        Assert.False( registry.Revise( current, stale ), "An obsolete finding was reported as resolved" );
         Assert.True( changes == 0 && ReferenceEquals( current, registry.Current( session, FindingSource.Validation ) ) );
         var ignored = current.Resolve( [ current.Findings[ 0 ].Id ], FindingResolution.Ignored );
         Assert.True( registry.Revise( current, ignored ) && changes == 1 );

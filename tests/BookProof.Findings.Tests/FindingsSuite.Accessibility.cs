@@ -50,7 +50,7 @@ public sealed partial class FindingsSuite
         }
         catch ( OperationCanceledException ) when ( pending.IsCanceled )
         {
-            Assert.True( registry.RunState( session, FindingSource.Accessibility ) == FindingsRunState.Cancelled );
+            Assert.Equal( FindingsRunState.Cancelled, registry.RunState( session, FindingSource.Accessibility ) );
         }
 
         Assert.True( pending.IsCanceled && ReferenceEquals( previous, registry.Current( session, FindingSource.Accessibility ) ) );

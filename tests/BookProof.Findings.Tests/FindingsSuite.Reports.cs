@@ -27,15 +27,15 @@ public sealed partial class FindingsSuite
             calls.Add( id );
             return Task.CompletedTask;
         } );
-        Assert.True( !router.HasHandler( "report-html-more" ) );
+        Assert.False( router.HasHandler( "report-html-more" ) );
         foreach ( var id in new[] { "report", "report-html", "report-text" }
 
         )
         {
-            Assert.True( await router.ExecuteAsync( id ) == "OpenARevisionAndRunValidationBeforeExportingIts" );
+            Assert.Equal( "OpenARevisionAndRunValidationBeforeExportingIts", await router.ExecuteAsync( id ) );
         }
 
-        Assert.True( calls.Count == 0 );
+        Assert.Empty( calls );
         ready.SetResult();
         foreach ( var ( id, title ) in ValidationReportCommands.Formats() )
         {
@@ -131,7 +131,7 @@ public sealed partial class FindingsSuite
             Failure = null
         };
         Assert.Contains( ErrorText.ValidationReportNoFindings, ValidationReportExport.ToText( empty ), StringComparison.Ordinal );
-        Assert.True( !ValidationReportExport.ToText( failed ).Contains( ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+        Assert.False( ValidationReportExport.ToText( failed ).Contains( ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
     }
 
     // Issue #499 (TD-52): validation reports are written through a generated JSON contract instead of reflection. The text
@@ -212,7 +212,7 @@ public sealed partial class FindingsSuite
             {
             }
 
-            Assert.True( await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) == "Original input" );
+            Assert.Equal( "Original input", await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) );
             try
             {
                 ValidationReportExport.ValidateDestination( Path.Combine( directory, "report.epub" ), [] );
@@ -235,7 +235,7 @@ public sealed partial class FindingsSuite
                 {
                 }
 
-                Assert.True( await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) == "Original input" );
+                Assert.Equal( "Original input", await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) );
             }
 
             await ValidationReportExport.WriteAsync( report, path, [ input ], ct: TestContext.Current.CancellationToken );

@@ -17,7 +17,7 @@ public sealed partial class FindingsSuite
         ValidationCheck check = new( version: 8 );
         FindingCounts counts = new( 1, 1, 0 );
         var current = ValidationStatusText.Describe( new( check, true, false, false, 0, 0 ), counts );
-        Assert.True( current.Detail == "Committed revision · project version 8 · 1 errors · 1 warnings · BookProof internal checks · EPUBCheck not run" );
+        Assert.Equal( "Committed revision · project version 8 · 1 errors · 1 warnings · BookProof internal checks · EPUBCheck not run", current.Detail );
         Assert.True( current.Summary == "1 errors · 1 warnings" && current.Global == current.Summary && !current.Stale );
         var drafts = ValidationStatusText.Describe( new( check, true, true, true, 2, 1 ), counts );
         Assert.True( drafts.Detail.Contains( "Drafts not validated (2 pending, 1 invalid)" )
