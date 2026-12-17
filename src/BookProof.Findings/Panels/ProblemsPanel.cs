@@ -6,6 +6,8 @@ namespace Vipl.BookProof.Findings;
 
 public sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
 {
+    private readonly Action<InspectionRow> _navigate;
+    private readonly Action<AccessibilityAuditFinding>? _navigateAccessibility;
     private readonly ListBox _list;
     private readonly ComboBox _filter;
     private readonly ComboBox _category;
@@ -45,6 +47,8 @@ public sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
         Action<AccessibilityAuditFinding>? navigateAccessibility = null ) : base( names )
     {
         _listed = listed;
+        _navigate = navigate;
+        _navigateAccessibility = navigateAccessibility;
         RowDefinitions = new( "Auto,Auto,*" );
         Classes.Add( StudioClasses.Problems );
         _list = Named( "StudioProblems",
@@ -77,7 +81,7 @@ public sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
         {
             Classes = { StudioClasses.Muted, StudioClasses.ProblemsCounts }
         } );
-        AttachNavigation( navigate, navigateAccessibility );
+        AttachNavigation();
         Children.Add( new WrapPanel
         {
             Orientation = Orientation.Horizontal,
@@ -146,7 +150,7 @@ public sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
         return filter;
     }
 
-    private void AttachNavigation( Action<InspectionRow> navigate, Action<AccessibilityAuditFinding>? navigateAccessibility )
+    private void AttachNavigation()
     {
         _list.KeyDown += ( _, args ) =>
         {
@@ -170,19 +174,27 @@ public sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
                 UpdateOpenButton();
             }
         };
-        return;
+    }
 
-        void Navigate()
+    /// <summary>Stepping alone only selects. A navigation command also opens the selected row, just like Enter.</summary>
+    public bool OpenStep( int direction )
+    {
+        if ( Step( direction ) is null )
+            return false;
+        Navigate();
+        return true;
+    }
+
+    private void Navigate()
+    {
+        switch ( _list.SelectedItem )
         {
-            switch ( _list.SelectedItem )
-            {
-                case InspectionRow row:
-                    navigate( row );
-                    break;
-                case AccessibilityAuditFinding audit:
-                    navigateAccessibility?.Invoke( audit );
-                    break;
-            }
+            case InspectionRow row:
+                _navigate( row );
+                break;
+            case AccessibilityAuditFinding audit:
+                _navigateAccessibility?.Invoke( audit );
+                break;
         }
     }
 

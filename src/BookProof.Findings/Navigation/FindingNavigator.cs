@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Findings.Navigation;
@@ -25,6 +26,42 @@ public interface IFindingNavigationHost : IProblemNavigationHost
 /// <summary>Only the check that published a selected row can authorize following its source in the same session.</summary>
 public sealed class FindingNavigator( FindingsRegistry registry, ReviewAnalysis analysis, IFindingNavigationHost host )
 {
+    public const string Audit = "accessibility-audit";
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> AuditDefinitions { get; } =
+        [ ( Audit, nameof( FindingsText.RibbonAccessibilityAudit ), "eye" ) ];
+
+    /// <summary>The shared source-command slot can change the active revision while canceling its previous owner.</summary>
+    public void RegisterAudit<T>( CommandRegistry<T> router, Func<Func<LatestOperation.Ticket, Task>, Task> run, Func<string?> unavailable )
+        where T : ICommandDeclaration
+    {
+        router.Register( Audit, StartAsync, unavailable );
+        return;
+
+        Task StartAsync()
+        {
+            if ( host.AvailableSession is not { } session )
+                return Task.CompletedTask;
+            var revision = session.Project.After;
+            return run( work =>
+            {
+                if ( !work.IsCurrent || !ReferenceEquals( host.AvailableSession, session ) )
+                    return Task.CompletedTask;
+                if ( router.Unavailable( Audit ) is { } reason )
+                {
+                    host.Report( reason );
+                    return Task.CompletedTask;
+                }
+                if ( !ReferenceEquals( session.Project.After, revision ) )
+                {
+                    host.Report( FindingsText.AccessibilityFindingsStale );
+                    return Task.CompletedTask;
+                }
+                return AuditAsync( () => work.IsCurrent, work.Token );
+            } );
+        }
+    }
+
     public async Task AuditAsync( Func<bool> active, CancellationToken ct )
     {
         if ( host.AvailableSession is not { } session )

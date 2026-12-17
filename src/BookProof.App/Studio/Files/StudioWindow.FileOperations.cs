@@ -97,7 +97,7 @@ public sealed partial class StudioWindow
         RegisterDraftActions();
         RegisterWorkspaceActivation();
         RegisterMetadataCommands();
-        _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
+        ProblemNavigation.RegisterAudit( _commandRouter, _sourceEdits.RunAsync, RevisionUnavailable );
     }
 
     private void UpdateFileCommands()

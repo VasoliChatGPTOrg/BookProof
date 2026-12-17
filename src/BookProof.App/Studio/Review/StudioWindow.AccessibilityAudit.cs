@@ -2,10 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task AuditAccessibilityAsync() => _sourceEdits.RunAsync( work => CommandRefused( "accessibility-audit" )
-        ? Task.CompletedTask
-        : ProblemNavigation.AuditAsync( () => work.IsCurrent, work.Token ) );
-
     private void ShowAccessibilityProblems()
     {
         var result = CurrentFindings( FindingSource.Accessibility );

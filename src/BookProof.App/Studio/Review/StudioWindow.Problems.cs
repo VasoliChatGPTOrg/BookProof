@@ -54,16 +54,7 @@ public sealed partial class StudioWindow
         RegisterValidationRibbonCommands();
     }
 
-    /// <summary>
-    /// Selects the next or previous problem for the selected check and opens its source as Enter does in the list.
-    /// The steps follow the table filters and wrap at either end.
-    /// </summary>
-    private Task StepProblemAsync( int direction ) => ProblemNavigationTask = _problems.Step( direction ) switch
-    {
-        InspectionRow row => NavigateProblemAsync( row ),
-        AccessibilityAuditFinding audit => NavigateAccessibilityFindingAsync( audit ),
-        _ => Task.CompletedTask
-    };
+    private Task StepProblemAsync( int direction ) => _problems.OpenStep( direction ) ? ProblemNavigationTask : Task.CompletedTask;
 
     internal Task NavigateProblemAsync( InspectionRow row ) => ProblemNavigation.NavigateAsync( row );
 

@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
-using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Synchronization;
@@ -120,7 +119,7 @@ internal static class StudioCommandCatalog
         new( "list-of-figures", UiText.RibbonListOfFigures, UiText.RibbonReferences, Icon: "list" ),
         .. FeatureEntries( ApparatusCommands.Indexes, UiText.RibbonReferences, true ),
         .. ReferenceCommands.Definitions,
-        new( "accessibility-audit", FindingsText.RibbonAccessibilityAudit, ControlsText.Validation, Icon: "eye" ),
+        .. FeatureEntries( FindingNavigator.AuditDefinitions, ControlsText.Validation ),
         .. FeatureEntries( DraftCommands.Selection, UiText.EPUB, true ),
         .. FeatureEntries( ImageCommands.Layout, UiText.Image ),
         .. FeatureEntries( ApparatusCommands.Footnotes, UiText.Edit, true ),

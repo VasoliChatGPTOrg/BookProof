@@ -1,6 +1,7 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 using Xunit;
 
@@ -8,6 +9,56 @@ namespace Vipl.BookProof.Findings.Tests;
 
 public sealed partial class FindingsSuite
 {
+    // #681, #646. Taking the shared command slot cancels its owner synchronously, before the audit starts.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public async Task AuditKeepsItsOriginalTarget( bool replaceSession )
+    {
+        var session = await RegistrySession();
+        var other = await RegistrySession();
+        var host = new NavigationHost( session );
+        using var analysis = new ReviewAnalysis();
+        var registry = new FindingsRegistry();
+        var navigation = new FindingNavigator( registry, analysis, host );
+        using var work = new LatestOperation();
+        using var previous = work.Begin();
+        using var registration = previous.Token.Register( () =>
+        {
+            if ( replaceSession )
+            {
+                host.AvailableSession = other;
+            }
+            else
+            {
+                session.SetBook( BookSide.Revision, other.Project.After! );
+            }
+        } );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        navigation.RegisterAudit( router, work.RunAsync, () => null );
+        Assert.Null( await router.ExecuteAsync( FindingNavigator.Audit ) );
+        Assert.True( previous.Token.IsCancellationRequested );
+        Assert.Equal( 0, host.Presentations );
+        Assert.Null( registry.Current( host.AvailableSession!, FindingSource.Accessibility ) );
+        Assert.Equal( replaceSession ? null : FindingsText.AccessibilityFindingsStale, host.Message );
+    }
+
+    // #681. A refused audit cannot cancel an unrelated pending source operation.
+    [ Fact ]
+    public async Task DisabledAuditPreservesSourceWork()
+    {
+        var host = new NavigationHost( new() );
+        using var analysis = new ReviewAnalysis();
+        var navigation = new FindingNavigator( new(), analysis, host );
+        using var work = new LatestOperation();
+        using var previous = work.Begin();
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        navigation.RegisterAudit( router, work.RunAsync, () => "revision required" );
+        Assert.Equal( "revision required", await router.ExecuteAsync( FindingNavigator.Audit ) );
+        Assert.True( previous.IsCurrent );
+        Assert.False( router.HasHandler( "accessibility-audit-more" ) );
+    }
+
     // #681, #648 and 0ef5d224. GuiSuite.FileCommands keeps the keyboard, Code selection and no-write checks.
     [ Fact( DisplayName = "Blocked writes follow the original draft error only while its session and revision survive" ) ]
     public async Task FollowBlockedWrite()
