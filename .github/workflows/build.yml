@@ -122,7 +122,7 @@ jobs:
         with:
           script: require('./scripts/module-plan.cjs').prepare(core)
       - name: Restore previously inspected archives
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/module-cache/*.nupkg*
           key: bookproof-batch-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -153,7 +153,7 @@ jobs:
           if-no-files-found: error
           overwrite: true
       - name: Restore the last complete package plan for comparison
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/last-composition.json
           key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -402,7 +402,7 @@ jobs:
           merge-multiple: true
       - name: Retain independently verified archives even after a partial run
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request' && fromJSON(needs.prepare.outputs.schedule).count > 0
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/module-cache/*.nupkg*
           key: bookproof-batch-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -457,7 +457,7 @@ jobs:
               JSON.parse(process.env.SNAPSHOT), lock, context.sha);
       - name: Retain the comparison baseline for the next batch
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/last-composition.json
           key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -520,7 +520,7 @@ jobs:
             core.setOutput('key', evidenceKey(JSON.parse(process.env.CONTRACT), modules));
       - name: Restore exact verified contract-test evidence
         id: contract-cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/contract-reports/${{ matrix.contract.id }}
           key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
@@ -598,7 +598,7 @@ jobs:
           if-no-files-found: error
       - name: Save passing contract evidence
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/contract-reports/${{ matrix.contract.id }}
           key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
@@ -692,7 +692,7 @@ jobs:
             core.setOutput('key', [process.env.RUNNER_OS, process.env.RUNNER_ARCH, image, nativeKey(process.env.MODULE_ID, modules)].join('-'));
       - name: Restore verified native module test evidence
         id: evidence
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/module-macos.pass
           key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
@@ -730,7 +730,7 @@ jobs:
           if-no-files-found: error
       - name: Save verified native module test evidence
         if: steps.evidence.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/module-macos.pass
           key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
@@ -1189,7 +1189,7 @@ jobs:
           INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs', 'src/BookProof.UI/Themes/StudioClasses.cs', 'build/modules.json', '.bookproof/modules/composition.lock.json') }}
         run: echo "prefix=inspectcode-2026.3.0.2-v2-$INPUT_HASH-" >> "$GITHUB_OUTPUT"
       - name: Restore the inspection caches
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/inspectcode-caches
           key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
@@ -1202,7 +1202,7 @@ jobs:
           "$RUNNER_TEMP/resharper/jb" inspectcode "${{ needs.prepare.outputs.solution }}" --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --caches-home="$RUNNER_TEMP/inspectcode-caches" --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
       - name: Save the inspection caches
         if: ${{ always() && steps.inspect.outcome != 'skipped' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/inspectcode-caches
           key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
