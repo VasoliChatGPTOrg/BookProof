@@ -1028,9 +1028,13 @@ jobs:
         id: native
         env:
           MODULE_ID: ${{ matrix.module }}
-        run: |
-          packages=$(python3 scripts/module_build.py package-set-key --module "$MODULE_ID")
-          echo "key=$RUNNER_OS-$RUNNER_ARCH-${ImageVersion:-$(sw_vers -buildVersion)}-$packages" >> "$GITHUB_OUTPUT"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {nativeKey} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            const image = process.env.ImageVersion || (await exec.getExecOutput('sw_vers', ['-buildVersion'])).stdout.trim();
+            core.setOutput('key', [process.env.RUNNER_OS, process.env.RUNNER_ARCH, image, nativeKey(process.env.MODULE_ID, modules)].join('-'));
       - name: Restore verified native module test evidence
         id: evidence
         uses: actions/cache/restore@v5

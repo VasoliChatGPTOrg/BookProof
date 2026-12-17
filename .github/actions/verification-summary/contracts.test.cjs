@@ -2,7 +2,7 @@
 
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {evidenceKey, checkoutFixtures} = require('./contracts.cjs');
+const {evidenceKey, nativeKey, checkoutFixtures} = require('./contracts.cjs');
 
 // #667. The old contract receipt covered all tested packages, including indirect dependencies.
 test('contract cache follows source and direct and indirect package bytes only', () => {
@@ -34,4 +34,14 @@ test('only the declared fixture paths are passed to git', async () => {
   await checkoutFixtures(exec, []);
   await checkoutFixtures(exec, ['external/Fixtures']);
   assert.deepEqual(calls, [['git', ['submodule', 'update', '--init', '--recursive', '--', 'external/Fixtures']]]);
+});
+
+// #667. Native tests can reuse the previous canonical package-set keys after the runner migration.
+test('native keys match the sorted package map and follow indirect changes', () => {
+  const modules = [{id: 'B', sha256: 'second', tested_dependencies: {C: 'third', A: 'first'}}];
+  const expected = require('node:crypto').createHash('sha256').update('{"A":"first","B":"second","C":"third"}').digest('hex');
+  assert.equal(nativeKey('b', modules), expected);
+  modules[0].tested_dependencies.C = 'new';
+  assert.notEqual(nativeKey('B', modules), expected);
+  assert.throws(() => nativeKey('missing', modules), /Missing contract package/);
 });

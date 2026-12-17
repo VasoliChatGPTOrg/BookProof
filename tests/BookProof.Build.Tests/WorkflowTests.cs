@@ -46,6 +46,14 @@ public sealed partial class WorkflowTests
     public void NativeChecksUseTheRegisteredTestHost()
     {
         var steps = Steps( Jobs[ "module-macos" ] ).ToList();
+        var restore = Assert.Single( steps, step => Field( step, "uses" ) == "./.github/actions/restore-module-composition" );
+        var native = Assert.Single( steps, step => Field( step, "id" ) == "native" );
+        var evidence = Assert.Single( steps, step => Field( step, "id" ) == "evidence" );
+        Assert.True( steps.IndexOf( restore ) < steps.IndexOf( native ) && steps.IndexOf( native ) < steps.IndexOf( evidence ) );
+        Assert.Contains( "nativeKey(process.env.MODULE_ID, modules)", Field( native[ "with" ], "script" ) );
+        Assert.Contains( "steps.native.outputs.key", Field( evidence[ "with" ], "key" ) );
+        var checkout = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        Assert.Null( Field( checkout[ "with" ], "submodules" ) );
         var inputs = Assert.Single( steps, step => Field( step, "id" ) == "native-inputs" );
         var tests = Assert.Single( steps, step => Field( step, "name" ) == "Test the exact module package" );
         Assert.True( steps.IndexOf( inputs ) < steps.IndexOf( tests ) );

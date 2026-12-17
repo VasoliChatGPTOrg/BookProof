@@ -1204,16 +1204,6 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertNotIn('QODANA_TOKEN', prefetch)
         self.assertIn('module_matrix.py build', tools)
 
-    def test_native_module_jobs_fetch_owned_fixtures_only_after_a_cache_miss(self):
-        # #667: a native suite uses the verified packages and only fetches its own checkout inputs.
-        workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        job = workflow.split('\n  module-macos:\n', 1)[1].split('\n  prebuild-quality:\n', 1)[0]
-        self.assertNotIn('submodules: true', job)
-        # #667: native evidence includes the locked package and all of its runtime dependencies.
-        package_key = job.index('module_build.py package-set-key --module "$MODULE_ID"')
-        self.assertLess(job.index('uses: ./.github/actions/restore-module-composition'), package_key)
-        self.assertLess(package_key, job.index('uses: actions/cache/restore@'))
-
 
 if __name__ == '__main__':
     unittest.main()
