@@ -1,10 +1,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Preferences;
 using Xunit;
-using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.Shell.Tests;
 

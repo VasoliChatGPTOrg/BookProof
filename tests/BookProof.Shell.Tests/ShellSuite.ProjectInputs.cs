@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
+using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.UI.Dialogs;
 using Xunit;
-using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.Shell.Tests;
 

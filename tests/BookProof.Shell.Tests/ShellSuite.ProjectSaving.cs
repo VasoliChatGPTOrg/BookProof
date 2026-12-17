@@ -1,9 +1,9 @@
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Status;
 using Xunit;
-using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.Shell.Tests;
 

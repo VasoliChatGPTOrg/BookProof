@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Text;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
@@ -17,7 +18,6 @@ using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Xunit;
-using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.Shell.Tests;
 

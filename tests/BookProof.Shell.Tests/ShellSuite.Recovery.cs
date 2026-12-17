@@ -1,7 +1,7 @@
+using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Dialogs;
 using Xunit;
-using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.Shell.Tests;
 

@@ -1,7 +1,6 @@
 using AngleSharp.Html.Parser;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Pages;
 using Vipl.BookProof.Ribbon.Workspaces;
 using Xunit;
