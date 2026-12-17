@@ -5,14 +5,6 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite : BookFixtureSuite
 {
-    // #667. These scenarios verify the state after two consecutive project edits have been undone.
-    private static async Task UndoTwoEditsAsync( EditingSession session )
-    {
-        var token = TestContext.Current.CancellationToken;
-        await session.UndoAsync( ct: token );
-        await session.UndoAsync( ct: token );
-    }
-
     // #654 and #667. Check both the history operation and the full source after each transition.
     private static void AssertDraftHistory( EditingSession session, SourceBuffer buffer, string before, string after )
     {

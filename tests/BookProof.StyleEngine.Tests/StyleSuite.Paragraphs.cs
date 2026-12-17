@@ -41,7 +41,7 @@ public sealed partial class StyleSuite
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( Detail() is { Name.LocalName: "p" }
             && ( string? ) Detail().Attribute( "class" ) == justified, "Undo did not restore the paragraph tag alone" );
-        await UndoTwoEditsAsync( session );
+        await UndoTwoEditsAsync( session, TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter, "Undo did not restore the document" );
         return;
         ParagraphSelection Selected() => new( BookSide.Revision, "a.xhtml", 1, session.Open( BookSide.Revision, "a.xhtml" ).Revision );

@@ -37,7 +37,7 @@ public sealed partial class StyleSuite
         await session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken );
         Assert.True( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
         asset[ 0 ] ^= 255;
-        await UndoTwoEditsAsync( session );
+        await UndoTwoEditsAsync( session, TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
     }
 }

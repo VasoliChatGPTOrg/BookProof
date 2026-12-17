@@ -27,7 +27,7 @@ public sealed partial class ReferenceSuite
         Assert.True( session.Project.Citations.Occurrences.Length == 2, "The same text could not also cite a second record" );
         await Assert.ThrowsAnyAsync<BookOperationRefusedException>( () => session.LinkExistingCitationAsync( buffer, start, end, [ new( records[ 0 ].Key ) ], ct: TestContext.Current.CancellationToken ) );
         Assert.True( session.Project.Citations.Occurrences.Length == 2, "The same records were linked to the same text twice" );
-        await UndoTwoEditsAsync( session );
+        await UndoTwoEditsAsync( session, TestContext.Current.CancellationToken );
         Assert.True( session.Project.Citations.Occurrences.IsEmpty
             && session.Project.Citations.Items.Length == 2
             && session.Project.After!.GetDocumentSource( CitationChapter ) == source, "Undo did not remove exactly the links" );

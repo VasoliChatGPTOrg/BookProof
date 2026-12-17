@@ -250,7 +250,7 @@ public sealed partial class ProjectSuite
         var buffer = await CommitThreeChanges( session, "round" );
 
         Assert.True( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
-        await UndoTwoEditsAsync( session );
+        await UndoTwoEditsAsync( session, TestContext.Current.CancellationToken );
         Assert.True( session is { CanUndo: false, CanRedo: true } && buffer.Draft.Contains( "round0" ) && !buffer.Draft.Contains( "round1" ) );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );

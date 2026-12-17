@@ -14,7 +14,7 @@ public sealed partial class ReferenceSuite
     // Issue #606: "scheme and ordered structured labels, single/range locators". Protects parsing, formatting, ordering and containment
     // of the five motivating systems, abbreviated range ends as scholars write them, and NFC normalization of Unicode labels.
     [ Fact( DisplayName = "Reference schemes read, write and order Kant A/B, Stephanus, Bekker, Bible and source page labels and ranges" ) ]
-    public void ReferenceLabels()
+    public void StructuredCoordinateLabels()
     {
         foreach ( var ( scheme, text, values ) in new ( ReferenceScheme, string, string[] )[]
         {

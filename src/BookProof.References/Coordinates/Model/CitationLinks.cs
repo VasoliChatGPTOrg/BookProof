@@ -1,5 +1,5 @@
 using Vipl.BookProof.References.Localization;
-using System.Globalization;
+using Vipl.BookProof.EpubNavigation;
 using System.Net;
 using System.Text.RegularExpressions;
 
@@ -58,26 +58,8 @@ public static partial class CitationLinks
     /// <summary>The first citation element ID that no spine document of the book and no element of the edited source uses.</summary>
     public static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
 
-    /// <summary>
-    /// Gives new element IDs from a stem: the first numbered ID that no spine document of the book, no element of the edited source and no
-    /// ID given before uses.
-    /// </summary>
-    public static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source )
-    {
-        var ids = revision.Documents
-            .SelectMany( document => document.Dom.All.Select( element => element.Id ) )
-            .Concat( source.Select( element => element.Id ) )
-            .OfType<string>()
-            .ToHashSet( StringComparer.Ordinal );
-        return stem =>
-        {
-            var id = Enumerable.Range( 1, int.MaxValue )
-                .Select( number => stem + "-" + number.ToString( CultureInfo.InvariantCulture ) )
-                .First( candidate => !ids.Contains( candidate ) );
-            ids.Add( id );
-            return id;
-        };
-    }
+    /// <inheritdoc cref="EpubElementIds.Create"/>
+    public static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source ) => EpubElementIds.Create( revision, source );
 
     /// <summary>Gives new citation element IDs, as <see cref="ElementIds"/> does.</summary>
     public static string NewElementId( Func<string, string> ids ) => ids( LinkIdStem );

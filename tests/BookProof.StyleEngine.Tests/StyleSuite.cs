@@ -48,13 +48,6 @@ public sealed partial class StyleSuite : StyleFixtureSuite
 
     [ JsonSerializable( typeof( string ) ) ]
     private sealed partial class FixtureJson : JsonSerializerContext;
-    // #667. These scenarios verify the state after two consecutive project edits have been undone.
-    private static async Task UndoTwoEditsAsync( EditingSession session )
-    {
-        var token = TestContext.Current.CancellationToken;
-        await session.UndoAsync( ct: token );
-        await session.UndoAsync( ct: token );
-    }
 
     private static TextProjection DefaultProjection( Book book ) =>
         TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );

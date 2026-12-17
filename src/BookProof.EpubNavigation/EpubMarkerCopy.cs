@@ -22,7 +22,7 @@ public sealed class EpubMarkerCopy
         }
 
         _snapshot = BookSnapshot.Capture( revision, ct );
-        _nextId = CitationLinks.ElementIds( revision, [] );
+        _nextId = EpubElementIds.Create( revision, [] );
         _hasPagination = new( () => _snapshot.NavigationPath is { } navigation &&
             ( PageList.Exists( revision.GetDocumentSource( navigation ) ) || SourcePages.Read( revision ).Pages.Length > 0 ) );
     }

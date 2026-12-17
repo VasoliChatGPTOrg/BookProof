@@ -13,6 +13,13 @@ namespace Vipl.BookProof.TestFixtures;
 /// </summary>
 public abstract partial class BookFixtureSuite
 {
+    // #667. These scenarios verify the state after two consecutive project edits have been undone.
+    protected static async Task UndoTwoEditsAsync( EditingSession session, CancellationToken token )
+    {
+        await session.UndoAsync( ct: token );
+        await session.UndoAsync( ct: token );
+    }
+
     // #654. Both editors start with the supplied XHTML as the committed revision.
     protected static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> EditingSampleAsync( string path, string source, CancellationToken token )
     {
