@@ -512,11 +512,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.Proofing.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Findings", "BookProof.Module.Typography", "BookProof.Module.Preferences", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Proofing.Tests/BookProof.Proofing.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
