@@ -1,5 +1,5 @@
-using Vipl.BookProof.Validation.Localization;
 using AngleSharp.Dom;
+using Vipl.BookProof.Validation.Localization;
 using static Vipl.BookProof.Validation.InspectionRow;
 
 namespace Vipl.BookProof.ReviewEngine;

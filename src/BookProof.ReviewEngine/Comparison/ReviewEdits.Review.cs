@@ -1,4 +1,5 @@
 using Vipl.BookProof.ReviewEngine.Localization;
+
 namespace Vipl.BookProof.ReviewEngine;
 
 public enum ChangeReviewAction

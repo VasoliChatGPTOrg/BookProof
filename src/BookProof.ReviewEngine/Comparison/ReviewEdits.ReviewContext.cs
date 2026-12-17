@@ -1,5 +1,6 @@
-using Vipl.BookProof.ReviewEngine.Localization;
 using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.ReviewEngine.Localization;
+
 namespace Vipl.BookProof.ReviewEngine;
 
 public static partial class ReviewEdits
