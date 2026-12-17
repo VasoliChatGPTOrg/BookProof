@@ -1,4 +1,5 @@
 using Vipl.BookProof.BlockEditing.Localization;
+
 namespace Vipl.BookProof.RichContent;
 
 public sealed record ListTransform( ListEdit Operation, Func<bool> IsCurrent )

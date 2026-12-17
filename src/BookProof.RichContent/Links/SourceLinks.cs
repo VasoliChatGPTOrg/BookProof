@@ -1,4 +1,5 @@
 using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.RichContent;
 
 public sealed record SourceLinkTarget( bool Existing, string Href );

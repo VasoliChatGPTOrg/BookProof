@@ -1,5 +1,5 @@
-using Vipl.BookProof.BlockEditing.Localization;
 using AngleSharp.Html.Parser;
+using Vipl.BookProof.BlockEditing.Localization;
 
 namespace Vipl.BookProof.RichContent;
 

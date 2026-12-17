@@ -4,9 +4,14 @@ namespace Vipl.BookProof.RichContent;
 public sealed record RichContentTarget( EditingSession Session, Book Book, SourceBuffer Buffer, string Text, int Anchor, int Active, ValidationProfile Profile );
 
 /// <summary>Previews rich content against a snapshot and rechecks its owner before applying a draft or project change.</summary>
-public sealed class RichContentWorkflow<TOwner>( RichContentTarget input, TOwner owner, IRichContentDialogs<TOwner> dialogs,
-    Func<bool> current, Action<string> report, Func<SourceStructureResult, string, Task> present,
-    Func<Func<string, int, int, CancellationToken, SourceStructureResult>, string, Task> transform, CancellationToken cancellation )
+public sealed class RichContentWorkflow<TOwner>( RichContentTarget input,
+    TOwner owner,
+    IRichContentDialogs<TOwner> dialogs,
+    Func<bool> current,
+    Action<string> report,
+    Func<SourceStructureResult, string, Task> present,
+    Func<Func<string, int, int, CancellationToken, SourceStructureResult>, string, Task> transform,
+    CancellationToken cancellation )
 {
     public ApparatusEdits Apparatus => new( input.Session, input.Buffer, input.Anchor, input.Active, current, report, present, cancellation );
 

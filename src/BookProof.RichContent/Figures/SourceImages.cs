@@ -1,6 +1,6 @@
+using System.Globalization;
 using Vipl.BookProof.SourceModel.Localization;
 using Vipl.BookProof.StyleEngine.Localization;
-using System.Globalization;
 
 namespace Vipl.BookProof.RichContent;
 

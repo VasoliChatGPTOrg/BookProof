@@ -1,4 +1,5 @@
 using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>Renames links to a marker in XML resources while retaining the original path, query and surrounding bytes.</summary>

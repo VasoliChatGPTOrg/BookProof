@@ -1,4 +1,5 @@
 using Vipl.BookProof.Notes.Localization;
+
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>One note or index request, bound to the original selection until the user confirms or cancels.</summary>

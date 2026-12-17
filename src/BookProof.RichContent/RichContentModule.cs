@@ -13,7 +13,10 @@ public sealed class RichContentModule : IBookProofModule, ILocalizedModule, ISty
     public IEnumerable<string> EditorContextCommands =>
     [
         .. ListCommands.Definitions.Select( command => command.Id ),
-        LinkCommands.Link, ImageCommands.Edit, ApparatusCommands.Footnote, MarkerCommands.Page,
+        LinkCommands.Link,
+        ImageCommands.Edit,
+        ApparatusCommands.Footnote,
+        MarkerCommands.Page,
         .. TableCommands.Actions.Select( action => action.Id )
     ];
 
