@@ -158,10 +158,15 @@ jobs:
           name: module-cleanup-${{ inputs.module }}
           path: ${{ runner.temp }}/cleanup/${{ inputs.module }}
       - name: Push this module's verified corrections
+        uses: actions/github-script@v9
         env:
           MODULE_ID: ${{ inputs.module }}
           GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-        run: |
-          : "${GH_TOKEN:?AUTOFIX_TOKEN is required to push verified cleanup}"
-          gh auth setup-git
-          python3 scripts/publish_module_cleanup.py "$RUNNER_TEMP/cleanup" --module "$MODULE_ID" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+        with:
+          script: |
+            if (!process.env.GH_TOKEN) throw new Error('AUTOFIX_TOKEN is required to push verified cleanup');
+            await exec.exec('gh', ['auth', 'setup-git']);
+            const {publish} = require('./scripts/publish-module-cleanup.cjs');
+            const result = publish(process.cwd(), process.env.RUNNER_TEMP + '/cleanup', process.env.MODULE_ID, context.ref, context.sha);
+            core.info(result);
+            await core.summary.addRaw(result, true).write();

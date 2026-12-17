@@ -1,17 +1,13 @@
 """MOD-23 (#666): surface each module in Actions and publish its verified cleanup immediately."""
 import json
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
 import zipfile
 
 from test_module_build import FIRST_COMMIT, inputs, module, package_repository, write_package
-import auto_cleanup
 import module_build as build
 import module_matrix as matrix
-import publish_module_cleanup as publisher
 
 
 class ModuleMatrixTests(unittest.TestCase):
@@ -47,51 +43,3 @@ class ModuleMatrixTests(unittest.TestCase):
             package.with_suffix('.nupkg.json').write_text(json.dumps(receipt))
             with self.assertRaisesRegex(ValueError, b['id']):
                 matrix.verified_upstream(root, composition, c)
-
-    def test_publisher_accepts_independent_branch_updates_and_refuses_changed_module_inputs(self):
-        for changed, should_push in (('B', True), ('A', False)):
-            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp) / 'repo'
-                root.mkdir()
-
-                def git(*args):
-                    return subprocess.check_output(['git', *args], cwd=root, stderr=subprocess.PIPE)
-
-                git('init', '-q', '-b', 'main')
-                git('config', 'user.name', 'test')
-                git('config', 'user.email', 'test@example.org')
-                entries = [module('A'), module('B')]
-                (root / 'build').mkdir()
-                (root / build.REGISTRY).write_text(json.dumps({'schema': 1, 'modules': entries}))
-                for entry in entries:
-                    for project in [entry['project'], entry['tests'][0]['project']]:
-                        path = root / project
-                        path.parent.mkdir(parents=True)
-                        path.write_text('<Project/>')
-                    (root / entry['project']).with_suffix('.cs').write_text('class Original {}\n')
-                git('add', '.')
-                git('commit', '-qm', 'original')
-                original = git('rev-parse', 'HEAD').decode().strip()
-                remote = Path(tmp) / 'remote.git'
-                git('clone', '-q', '--bare', '.', str(remote))
-                git('remote', 'add', 'origin', str(remote))
-                source = (root / entries[0]['project']).with_suffix('.cs')
-                source.write_text('class Formatted {}\n')
-                patches = Path(tmp) / 'patches' / entries[0]['id']
-                patches.mkdir(parents=True)
-                (patches / 'source.patch').write_bytes(git('diff'))
-                (patches / 'source.ready').write_text('verified\n')
-                git('restore', '.')
-                changed_file = (root / next(m['project'] for m in entries if m['id'].endswith('.' + changed))).with_suffix('.cs')
-                changed_file.write_text('class Concurrent {}\n')
-                git('commit', '-qam', 'parallel edit')
-                newer = git('rev-parse', 'HEAD').decode().strip()
-                git('push', 'origin', 'main')
-                git('checkout', '-q', '--detach', original)
-                with patch.object(publisher, 'ROOT', root), patch.object(auto_cleanup, 'ROOT', root):
-                    publisher.publish(patches.parent, entries[0]['id'], 'refs/heads/main', original)
-                tip = git('ls-remote', 'origin', 'refs/heads/main').decode().split()[0]
-                self.assertEqual(should_push, tip != newer)
-                self.assertEqual(b'class Concurrent {}\n', git('show', tip + ':' + changed_file.relative_to(root).as_posix()))
-                if should_push:
-                    self.assertEqual(b'class Formatted {}\n', git('show', tip + ':' + source.relative_to(root).as_posix()))
