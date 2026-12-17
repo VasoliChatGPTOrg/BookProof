@@ -19,6 +19,26 @@ public sealed class BoundaryTests
     [ MemberData( nameof( Owners ) ) ]
     public void ProjectsMatchRegistry( string owner ) => Graph.Verify( owner );
 
+    // #667. Every package must use the shared test SDK and invalidate its evidence when the host changes.
+    [ Fact ]
+    public void AllModuleSuitesUseTheSharedHost()
+    {
+        var host = Path.GetFullPath( Path.Combine( Root, "build", "test-host", "Tests.props" ) );
+        foreach ( var module in Registry.GetProperty( "modules" ).EnumerateArray() )
+        {
+            Assert.Contains( module.GetProperty( "inputs" ).EnumerateArray(), input => input.GetString() == "build/test-host" );
+            var suites = module.GetProperty( "tests" ).EnumerateArray();
+            Assert.NotEmpty( suites );
+            foreach ( var suite in suites )
+            {
+                Assert.Equal( "test", suite.GetProperty( "kind" ).GetString() );
+                var project = Path.GetFullPath( suite.GetProperty( "project" ).GetString()!, Path.GetFullPath( Root ) );
+                var imports = XDocument.Load( project ).Descendants( "Import" ).Attributes( "Project" );
+                Assert.Contains( imports, item => Path.GetFullPath( item.Value, Path.GetDirectoryName( project )! ) == host );
+            }
+        }
+    }
+
     // #647. The shell consumes shared contracts and primitives. Feature selection belongs to the host.
     [ Fact ]
     public void ShellDoesNotChooseFeatures()

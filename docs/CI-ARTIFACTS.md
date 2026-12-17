@@ -68,7 +68,7 @@ Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Rel
 checks each package and contract against the registry, including fixtures,
 edition imports and test host inputs. The preparation job retains the
 `module-boundaries` TRX even when a dependency violates the graph.
-On macOS the workflow selects the registered test host after a cache miss.
+After a macOS cache miss the workflow runs the same registered project via `dotnet test`.
 VSTest results survive test failures in `native-tests-<module ID>`.
 A cache hit reuses the previous pass without producing new results.
 

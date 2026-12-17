@@ -1023,26 +1023,20 @@ jobs:
           script: |
             const owner = require('./build/modules.json').modules.find(item => item.id === process.env.MODULE_ID);
             const suite = owner.tests.find(item => item.macos && item.project === process.env.TEST_PROJECT);
-            if (!['test', 'run'].includes(suite?.kind)) throw new Error('Unknown native test project');
+            if (suite?.kind !== 'test') throw new Error('Unknown native test project');
             const paths = JSON.parse(process.env.MODULE_SUBMODULES);
             if (paths.length) await exec.exec('git', ['submodule', 'update', '--init', '--recursive', '--', ...paths]);
-            core.setOutput('kind', suite.kind);
       - name: Test the exact module package
         if: steps.evidence.outputs.cache-hit != 'true'
         env:
           BookProofBuildingModule: ${{ matrix.module }}
           TEST_PROJECT: ${{ matrix.project }}
-          TEST_KIND: ${{ steps.native-inputs.outputs.kind }}
           BookProofModulePackageTest: 'true'
         run: |
-          case "$TEST_KIND" in
-            test) dotnet test "$TEST_PROJECT" -c Release ;;
-            run) dotnet run --project "$TEST_PROJECT" -c Release ;;
-            *) exit 1 ;;
-          esac
+          dotnet test "$TEST_PROJECT" -c Release
           touch .bookproof/module-macos.pass
       - name: Retain native test results
-        if: ${{ !cancelled() && steps.native-inputs.outputs.kind == 'test' }}
+        if: ${{ !cancelled() && steps.native-inputs.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: native-tests-${{ matrix.module }}

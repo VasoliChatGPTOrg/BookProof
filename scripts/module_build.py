@@ -153,7 +153,7 @@ def plan(registry, files):
             raise ValueError(f'Module {name} must declare package-level tests')
         for test in tests:
             path = safe_path(test['project'])
-            if (path not in files or not path.endswith('.csproj') or test['kind'] not in ('test', 'run')
+            if (path not in files or not path.endswith('.csproj') or test['kind'] != 'test'
                     or 'macos' in test and not isinstance(test['macos'], bool)
                     or path in test_projects or path in INTEGRATION_TESTS):
                 raise ValueError(f'Invalid or shared test project for {name}: {test}')
@@ -520,12 +520,8 @@ def build_one(root, module, jb, report_dir, codeql=None, *, source_commit):
                 invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
                        '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
             with module_stage(module['id'], 'Run tests', f'test project {index}'):
-                if test['kind'] == 'run':
-                    invoke(root, 'env', 'BookProofBuildingModule=' + module['id'], 'BookProofModulePackageTest=true',
-                           'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
-                else:
-                    invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
-                           '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
+                invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
+                       '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
     return destination
 
 

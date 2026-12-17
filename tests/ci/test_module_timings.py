@@ -40,7 +40,7 @@ class ModuleTimingTests(unittest.TestCase):
 
     # #670 and #667: packaging and test builds cannot be billed as test execution, even with multiple hosts.
     def test_package_and_each_binary_test_host_have_distinct_rows(self):
-        self.candidate['tests'].append({'kind': 'run', 'project': 'tests/Headless/Checks.csproj'})
+        self.candidate['tests'].append({'kind': 'test', 'project': 'tests/Headless/Checks.csproj'})
         package = self.root / build.WORK / 'feed' / build.package_name(self.candidate)
         package.touch()
         with (patch.object(build, 'invoke'), patch.object(build, 'inspect_projects'),

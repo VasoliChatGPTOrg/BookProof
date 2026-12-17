@@ -36,11 +36,12 @@ public sealed partial class WorkflowTests
         Assert.All( new[] { inputs, tests }, step => Assert.Equal( "steps.evidence.outputs.cache-hit != 'true'", Field( step, "if" ) ) );
         Assert.Equal( "${{ toJSON(matrix.submodules) }}", Field( inputs[ "env" ], "MODULE_SUBMODULES" ) );
         Assert.Contains( "exec.exec('git', ['submodule', 'update'", Field( inputs[ "with" ], "script" ) );
-        Assert.Equal( "${{ steps.native-inputs.outputs.kind }}", Field( tests[ "env" ], "TEST_KIND" ) );
-        Assert.Contains( "test) dotnet test", Field( tests, "run" ) );
-        Assert.Contains( "run) dotnet run", Field( tests, "run" ) );
+        Assert.Contains( "suite?.kind !== 'test'", Field( inputs[ "with" ], "script" ) );
+        Assert.Contains( "dotnet test \"$TEST_PROJECT\" -c Release", Field( tests, "run" ) );
+        Assert.DoesNotContain( "dotnet run", Field( tests, "run" ) );
         var results = Assert.Single( steps, step => Field( step, "name" ) == "Retain native test results" );
         Assert.Contains( "!cancelled()", Field( results, "if" ) );
+        Assert.Contains( "steps.native-inputs.outcome == 'success'", Field( results, "if" ) );
         Assert.Equal( "error", Field( results[ "with" ], "if-no-files-found" ) );
     }
 
