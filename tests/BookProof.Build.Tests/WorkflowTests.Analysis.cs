@@ -5,6 +5,19 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
+    // #666 and #673. Pushes displaced pending rehearsals 2107, 2109, 2113, 2115 and 2117.
+    [ Fact ]
+    public void VerificationQueueSurvivesPushesWithoutReplacingTheBranchBaseline()
+    {
+        Assert.Contains( "inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && ' [verify-only]'", Field( Workflow, "run-name" ) );
+        var concurrency = Workflow[ "concurrency" ];
+        Assert.Equal( "${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && 'verification-' || '' }}${{ github.workflow }}-${{ github.ref }}", Field( concurrency, "group" ) );
+        Assert.Equal( "false", Field( concurrency, "cancel-in-progress" ) );
+        var saves = Steps( Jobs[ "module-builds" ] ).Where( step => Field( step, "uses" ) == "actions/cache/save@v5" ).ToArray();
+        Assert.Equal( 2, saves.Length );
+        Assert.All( saves, step => Assert.Contains( "!inputs.verify_only", Field( step, "if" ) ) );
+    }
+
     private static string Commands( YamlNode job ) => string.Join( '\n', Steps( job ).Select( step => Field( step, "run" ) ) );
 
     private static void RequiresReport( YamlNode job, string report )

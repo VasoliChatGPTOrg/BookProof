@@ -9,7 +9,7 @@ checks native dependencies. The other architectures are cross-published.
 
 ## Download a build
 
-Every successful main build and explicit `vM.m.p` build publishes a
+During migration, pushes verify modules only. A successful publishing integration on main creates a
 [GitHub Release](https://github.com/VasoliChatGPTOrg/BookProof/releases). Download the
 versioned Windows EXE directly, or the Linux/macOS archive and checksum.
 The version is `major.minor.modification.build`. The first three components come
@@ -33,7 +33,7 @@ The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
 
-**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
+**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review and manual `[verify-only]` integration each have their own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
 To keep an existing run, copy the numeric ID at the end of its Actions URL.
 In **Settings → Secrets and variables → Actions → Variables**, add that ID to
@@ -254,8 +254,8 @@ the transitive packages they consume.
 During the migration a push stops after the module stage. A maintainer can run
 the integration and distribution stages for the current main with
 `gh workflow run build.yml --ref main -f run_integration=true`. The dispatch is
-eligible to publish when all gates pass. A newer pending push replaces a pending
-dispatch. Always inspect the event SHA and the integration input on the running
+eligible to publish when all gates pass. A newer push can replace a pending
+publishing dispatch. Check the event SHA and integration input on the running
 workflow. The cleanup review option generates a review patch only.
 
 For a full rehearsal without publishing, use
@@ -265,6 +265,13 @@ CycloneDX inventory run. Download the packages and the Full composition from
 Actions artifacts. No draft, public Windows preview, release or Pages deployment
 is created. A failed check still permits the verified Windows x64 fallback artifact.
 The verification option alone does not enable integration.
+
+Verification-only integration has a separate queue per ref. Pushes cannot replace
+it. A newer verification request can replace a pending verification request.
+The active run in each queue finishes on its own SHA. These runs can overlap
+and may repeat work for packages that have yet to pass. Verification reads the
+branch cache and writes individually verified packages, while the regular queue
+owns the batch cache and the comparison baseline.
 
 On an integration dispatch, `source-checks` verifies repository policy and
 duplicated code alongside the module jobs. It checks out submodules and uses

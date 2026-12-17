@@ -1,4 +1,4 @@
-// #666. Retain a useful success and any newer failure for main and cleanup reviews independently.
+// #666. Retain a useful success and any newer failure for main, integration rehearsals and cleanup reviews independently.
 const {globSync, readFileSync} = require('node:fs');
 const {setTimeout: delay} = require('node:timers/promises');
 const failures = new Set(['failure', 'timed_out', 'startup_failure', 'action_required']);
@@ -29,7 +29,9 @@ function candidates(runs, keep, active) {
   const groups = Map.groupBy(finished, run => {
     const path = run.path?.split('@')[0];
     if (path?.startsWith('.github/workflows/') && !active.has(path)) return null;
-    return run.workflow_id + ':' + /\[cleanup-review\]/i.test(run.display_title);
+    const kind = /\[cleanup-review\]/i.test(run.display_title) ? 'cleanup'
+      : run.event === 'workflow_dispatch' && /\[verify-only\]/i.test(run.display_title) ? 'verification' : 'regular';
+    return run.workflow_id + ':' + kind;
   });
   groups.delete(null);
   const retained = new Set(keep);

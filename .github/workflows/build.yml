@@ -1,5 +1,5 @@
 name: Build BookProof
-run-name: BookProof ${{ github.ref_name }} build ${{ github.run_number }}${{ inputs.full_cleanup_review && ' [cleanup-review]' || '' }}${{ inputs.keep && ' [keep]' || '' }}
+run-name: BookProof ${{ github.ref_name }} build ${{ github.run_number }}${{ inputs.full_cleanup_review && ' [cleanup-review]' || '' }}${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && ' [verify-only]' || '' }}${{ inputs.keep && ' [keep]' || '' }}
 
 on:
   push:
@@ -28,12 +28,10 @@ on:
 permissions:
   contents: read
 
-# One active run finishes. GitHub replaces the single pending run with the newest
-# arrival, whose commit contains the accumulated changes. Every job checks out the
-# run's event commit (github.sha) on its branch, so all jobs build the same SHA
-# on fresh GitHub-hosted runner workspaces.
+# Keep one active run and the newest pending request per ref in each group.
+# A push must not replace a pending integration rehearsal (#666, #673).
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && 'verification-' || '' }}${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -166,7 +164,7 @@ jobs:
         run: |
           echo "## BookProof $BUILD_VERSION" >> "$GITHUB_STEP_SUMMARY"
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-          echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
+          echo "Pushes share one queue per ref. Verification-only integration has its own queue." >> "$GITHUB_STEP_SUMMARY"
       - name: Compare planned versions with the last verified batch
         id: impact
         uses: actions/github-script@v9
@@ -403,7 +401,7 @@ jobs:
           path: .bookproof/module-cache
           merge-multiple: true
       - name: Retain independently verified archives even after a partial run
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && fromJSON(needs.prepare.outputs.schedule).count > 0
+        if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request' && fromJSON(needs.prepare.outputs.schedule).count > 0
         uses: actions/cache/save@v5
         with:
           path: .bookproof/module-cache/*.nupkg*
@@ -448,7 +446,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
       - name: Record the complete verified module plan
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request'
         uses: actions/github-script@v9
         env:
           SNAPSHOT: ${{ needs.prepare.outputs.snapshot }}
@@ -458,7 +456,7 @@ jobs:
             require('./.github/actions/verification-summary/impact.cjs').record(
               JSON.parse(process.env.SNAPSHOT), lock, context.sha);
       - name: Retain the comparison baseline for the next batch
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
         with:
           path: .bookproof/last-composition.json

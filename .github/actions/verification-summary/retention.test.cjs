@@ -21,6 +21,14 @@ test('Keep main evidence, separate review results, current run, pins, live runs 
   assert.deepEqual(candidates([], new Set(), activeWorkflows()), []);
 });
 
+// #673. A later module-only success must not remove the latest integration evidence.
+test('Keep the last rehearsal and a newer failure independently of regular builds', () => {
+  const rehearsal = {event: 'workflow_dispatch', display_title: 'BookProof main build [verify-only]'};
+  const runs = [run(1, rehearsal), run(2, rehearsal), run(3, {...rehearsal, conclusion: 'failure'}),
+    run(4), run(5, {display_title: '[cleanup-review]'})];
+  assert.deepEqual(candidates(runs, new Set(), activeWorkflows()).map(item => item.id), [1]);
+});
+
 test('Only completed unpinned runs of retired and callable-only workflows expire', () => {
   const active = activeWorkflows();
   assert.ok(active.has('.github/workflows/build.yml'));
