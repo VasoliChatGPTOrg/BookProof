@@ -4,7 +4,7 @@ var root = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../.
 
 var captures = Path.Combine( root, "artifacts", "gui-captures" );
 
-var baselines = Path.Combine( root, "tests", "BookProof.App.Tests", "Baselines" );
+var baselines = Path.Combine( root, "tests/BookProof.App.Tests/Baselines" );
 
 return args switch
 {
