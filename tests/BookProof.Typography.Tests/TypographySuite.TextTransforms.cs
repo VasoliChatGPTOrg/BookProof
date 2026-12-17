@@ -10,9 +10,9 @@ public sealed partial class TypographySuite
     [ Fact( DisplayName = "Serbian dictionary queries preserve capitalization and digraphs across scripts" ) ]
     public void PreservesSerbianCapitalization()
     {
-        Assert.True( SerbianScript.OtherScript( "љубав" ) == "ljubav" );
-        Assert.True( SerbianScript.OtherScript( "knjiga" ) == "књига" );
-        Assert.True( SerbianScript.OtherScript( "БЕОГРАД" ) == "BEOGRAD" );
+        Assert.Equal( "ljubav", SerbianScript.OtherScript( "љубав" ) );
+        Assert.Equal( "књига", SerbianScript.OtherScript( "knjiga" ) );
+        Assert.Equal( "BEOGRAD", SerbianScript.OtherScript( "БЕОГРАД" ) );
     }
 
     [ Fact( DisplayName = "Ligature proofing accepts untagged text without book metadata and preserves explicit language exceptions" ) ]
@@ -20,7 +20,7 @@ public sealed partial class TypographySuite
     {
         var source = XhtmlSource( "<p>Oﬃce <span lang='fr'>ﬂeur</span> <span lang='bad_tag'>ﬁ</span></p>" );
         var preview = SourceTextTransform.PreviewProofingLigatures( source, 0, source.Length, null, ct: TestContext.Current.CancellationToken );
-        Assert.True( preview.Changes.Count == 1 );
+        Assert.Single( preview.Changes );
         Assert.True( preview.After == source.Replace( "Oﬃce", "Office", StringComparison.Ordinal ) );
     }
 
@@ -76,7 +76,7 @@ public sealed partial class TypographySuite
         var source = XhtmlSource( $"<p>{passage}</p><p>An adjacent <em>duplicate</em> passage</p><p>Different text</p><p>{passage}</p><pre>{passage}\n{passage}</pre>" );
         var match = RepeatedText.Inspect( source, 0, source.Length, ct: TestContext.Current.CancellationToken ).Single();
         Assert.True( match.Preview == passage && source.Substring( match.First.Offset, match.First.Length ) == passage );
-        Assert.True( source.Substring( match.Repeated.Offset, match.Repeated.Length ) == "An adjacent <em>duplicate</em> passage" );
+        Assert.Equal( "An adjacent <em>duplicate</em> passage", source.Substring( match.Repeated.Offset, match.Repeated.Length ) );
     }
 
     [ Fact( DisplayName = "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched" ) ]
@@ -93,7 +93,7 @@ public sealed partial class TypographySuite
     {
         var source = XhtmlSource( "<p lang='en'>pаssage tеxt id_pаssage <span lang='el'>pаssage</span><code>pаssage</code></p>" );
         var preview = ScriptDiagnostics.PreviewConfusables( source, 0, source.Length, ct: TestContext.Current.CancellationToken );
-        Assert.True( preview.Changes.Count == 2 );
+        Assert.Equal( 2, preview.Changes.Count );
         var approved = preview.SelectChanges( new HashSet<int> { preview.Changes[ 1 ].Start } );
         Assert.True( approved.After.Contains( "pаssage text id_pаssage <span lang='el'>pаssage</span><code>pаssage</code>", StringComparison.Ordinal ) );
     }

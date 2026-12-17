@@ -57,7 +57,7 @@ public sealed partial class TypographySuite
         var xml = XDocument.Parse( preview.After );
         Assert.True( preview.Changes.Length == 3 && preview.Changes.All( change => change.After == "\u00A0" ) );
         Assert.True( ListElement( xml, "word" ).Value == "gradu" && ListElement( xml, "ref" ).Value == "u label" );
-        Assert.True( ListElement( xml, "note" ).Value == "u\u00A0belešciu label" );
+        Assert.Equal( "u\u00A0belešciu label", ListElement( xml, "note" ).Value );
         Assert.True( preview.After.Contains( "<code>u kodu</code><span lang='en'>u town</span>", StringComparison.Ordinal ) );
         Assert.True( preview.After.Contains( "<span id='page' role='doc-pagebreak' aria-label='3'></span>", StringComparison.Ordinal ) );
     }
