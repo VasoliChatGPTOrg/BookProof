@@ -1,15 +1,33 @@
 namespace Vipl.BookProof.PrintModel;
 
-/// <summary>The group a paper format is listed under in the catalog.</summary>
+/// <summary>The group a paper format is listed under in the catalog; each group names its source (#415).</summary>
 public enum PaperFamily
 {
-    IsoA, IsoB, JisB, Envelope, NorthAmerican, BookTrim, Custom
+    IsoA, IsoB, JisB, IsoUntrimmed, Envelope, NorthAmerican, Architectural, Canadian, Chinese, Swedish, BookTrim, Photo, Card, Custom
+}
+
+/// <summary>
+/// Whether a format is defined by a current standard, by a withdrawn one, only by trade convention, or by a person's own
+/// dimensions (#415). A trade name is a convention: printers and publishers do not all cut it to one size.
+/// </summary>
+public enum PaperStatus
+{
+    Standard, Withdrawn, Convention, Custom
+}
+
+/// <summary>
+/// What a sheet of a format is used as (#415): a sheet or page at its final size, untrimmed stock that is cut to a
+/// smaller trim after printing and leaves room for bleed, or an envelope rather than book stock.
+/// </summary>
+public enum PaperUse
+{
+    Sheet, UntrimmedStock, Envelope
 }
 
 /// <summary>
 /// One physical format: a trim or sheet size in whole micrometers, portrait (the width is the shorter edge), with the
-/// standard that defines it and the other names it is known by. A historical format is defined by a withdrawn standard
-/// and stays listed under that label.
+/// standard that defines it and the other names it is known by. A withdrawn format stays listed under its standard, and
+/// <see cref="CurrentStandard"/> names a national standard that still specifies it where one is verified.
 /// </summary>
 public sealed record PaperFormat( string Id,
     string Name,
@@ -18,10 +36,21 @@ public sealed record PaperFormat( string Id,
     long HeightMicrometers,
     string Standard,
     ImmutableArray<string> Aliases,
-    bool Historical )
+    PaperStatus Status,
+    PaperUse Use = PaperUse.Sheet,
+    string CurrentStandard = "" )
 {
     public bool IsCustom => Family == PaperFamily.Custom;
+
+    /// <summary>Whether the standard that defines the format is withdrawn.</summary>
+    public bool Historical => Status == PaperStatus.Withdrawn;
 }
+
+/// <summary>
+/// A group of catalog formats and where its dimensions come from (#415): the source with its version, the reference the
+/// dimensions were verified against, and the terms the data is used under.
+/// </summary>
+public sealed record PaperFormatGroup( PaperFamily Family, PaperUse Use, string Source, string Reference, string License );
 
 /// <summary>The physical units a size is shown and typed in. Device pixels are not one of them: they need a device.</summary>
 public enum PaperUnit

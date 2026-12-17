@@ -508,17 +508,8 @@ public sealed partial class CoreSuite
                     IsEpub = false
                 }
             };
-            var failed = false;
-            try
-            {
-                await broken.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            }
-            catch ( ArgumentOutOfRangeException )
-            {
-                failed = true;
-            }
-
-            Assert.True( failed && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( previous ) );
+            await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>( () => broken.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+            Assert.Equal( previous, await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
             Assert.Empty( Directory.GetFiles( Path.GetDirectoryName( path )!, Path.GetFileName( path ) + ".*.tmp" ) );
         }
         finally
@@ -616,17 +607,7 @@ public sealed partial class CoreSuite
 
                 )
                 {
-                    var rejected = false;
-                    try
-                    {
-                        await EpubExport.WriteCopyAsync( book, path, [], ct: TestContext.Current.CancellationToken );
-                    }
-                    catch ( InvalidOperationException )
-                    {
-                        rejected = true;
-                    }
-
-                    Assert.True( rejected );
+                    await Assert.ThrowsAnyAsync<InvalidOperationException>( () => EpubExport.WriteCopyAsync( book, path, [], ct: TestContext.Current.CancellationToken ) );
                 }
 
                 Directory.Delete( linkedDirectory );
@@ -638,32 +619,15 @@ public sealed partial class CoreSuite
             using ( var cancelled = new CancellationTokenSource() )
             {
                 await cancelled.CancelAsync();
-                var rejected = false;
-                try
-                {
-                    await EpubExport.WriteCopyAsync( book, destination, [], cancelled.Token );
-                }
-                catch ( OperationCanceledException )
-                {
-                    rejected = true;
-                }
-
-                Assert.True( rejected && await File.ReadAllTextAsync( destination, CancellationToken.None ) == "Existing reviewed output" );
+                await Assert.ThrowsAnyAsync<OperationCanceledException>( () => EpubExport.WriteCopyAsync( book, destination, [], cancelled.Token ) );
+                Assert.Equal( "Existing reviewed output", await File.ReadAllTextAsync( destination, CancellationToken.None ) );
             }
 
             var blocked = Path.Combine( directory, "blocked.epub" );
             Directory.CreateDirectory( blocked );
-            var failed = false;
-            try
-            {
-                await EpubExport.WriteCopyAsync( book, blocked, [], ct: TestContext.Current.CancellationToken );
-            }
-            catch ( IOException )
-            {
-                failed = true;
-            }
-
-            Assert.True( failed && Directory.Exists( blocked ) && Directory.GetFiles( directory, "*.tmp" ).Length == 0 );
+            await Assert.ThrowsAnyAsync<IOException>( () => EpubExport.WriteCopyAsync( book, blocked, [], ct: TestContext.Current.CancellationToken ) );
+            Assert.True( Directory.Exists( blocked ) );
+            Assert.Empty( Directory.GetFiles( directory, "*.tmp" ) );
             Assert.True( ( await File.ReadAllBytesAsync( input, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( previous ) );
         }
         finally
@@ -765,17 +729,7 @@ public sealed partial class CoreSuite
         book.Documents[ 0 ].Edit( dom => dom.Body!.SetAttribute( MarkupAttributes.Lang, "sr-Latn" ) );
         Assert.True( book.Documents[ 0 ].Serialize().StartsWith( "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n", StringComparison.Ordinal ), "Edited markup lost its UTF-8 XML declaration" );
         Assert.Single( ( await Html( "<p>Legacy</p>", name: "legacy.htm" ) ).Documents );
-        var rejected = false;
-        try
-        {
-            await Html( "<p>Plain</p>", name: "notes.txt" );
-        }
-        catch ( InvalidDataException )
-        {
-            rejected = true;
-        }
-
-        Assert.True( rejected, "A non-HTML standalone extension was accepted" );
+        await Assert.ThrowsAnyAsync<InvalidDataException>( () => Html( "<p>Plain</p>", name: "notes.txt" ) );
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><!-- <p id='x'> --><![CDATA[<p id='x'>]]><?note <p id='x'> ?><p id='x'>Text</p></body></html>";
         var target = SourceNavigation.FindId( source, "x", ct: TestContext.Current.CancellationToken );
         Assert.True( target == new SourceSpan( source.LastIndexOf( "<p id='x'>", StringComparison.Ordinal ), "<p id='x'>".Length ), "Comment, CDATA or processing instruction markers hid the element: " + target );

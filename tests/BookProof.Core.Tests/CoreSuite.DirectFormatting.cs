@@ -118,17 +118,7 @@ public sealed partial class CoreSuite
             var session = await DirectFixture( "<p class='bp-body'><span id='word' class='keep'" + attribute + ">word</span></p>", css );
             var revision = session.Project.After!;
             var before = await HistoryResourcesAsync( revision );
-            var refused = false;
-            try
-            {
-                await session.ApplyCharacterStyleAsync( DirectTarget( session ), CssProperties.FontFamily, CssFontFamilies.Monospace, ct: TestContext.Current.CancellationToken );
-            }
-            catch ( InvalidDataException )
-            {
-                refused = true;
-            }
-
-            Assert.True( refused, "A stronger author declaration became a silent direct-formatting no-op" );
+            await Assert.ThrowsAnyAsync<InvalidDataException>( () => session.ApplyCharacterStyleAsync( DirectTarget( session ), CssProperties.FontFamily, CssFontFamilies.Monospace, ct: TestContext.Current.CancellationToken ) );
             Assert.True( ReferenceEquals( revision, session.Project.After ) && !session.CanUndo, "A refused style changed the live book or its history" );
             Assert.True( await HistoryMatchesAsync( revision, before ), "A refused style partially changed resources" );
         }

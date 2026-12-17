@@ -25,17 +25,8 @@ public sealed partial class CoreSuite
             && session.HistoryCount == history + 1, "Linking changed the chapter or did not make one Undo step" );
         await session.LinkExistingCitationAsync( buffer, start, end, [ new( records[ 1 ].Key ) ], ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.Citations.Occurrences.Length == 2, "The same text could not also cite a second record" );
-        var refused = false;
-        try
-        {
-            await session.LinkExistingCitationAsync( buffer, start, end, [ new( records[ 0 ].Key ) ], ct: TestContext.Current.CancellationToken );
-        }
-        catch ( BookOperationRefusedException )
-        {
-            refused = true;
-        }
-
-        Assert.True( refused && session.Project.Citations.Occurrences.Length == 2, "The same records were linked to the same text twice" );
+        await Assert.ThrowsAnyAsync<BookOperationRefusedException>( () => session.LinkExistingCitationAsync( buffer, start, end, [ new( records[ 0 ].Key ) ], ct: TestContext.Current.CancellationToken ) );
+        Assert.True( session.Project.Citations.Occurrences.Length == 2, "The same records were linked to the same text twice" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.Citations.Occurrences.IsEmpty
