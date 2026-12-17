@@ -43,7 +43,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         session.Workspace.AnnotationDisplay = new( Shown: false );
         Assert.True( document.AnnotationSpans( session ).IsEmpty );
         session.Workspace.AnnotationDisplay = new();
-        Assert.True( document.AnnotationSpans( session ).Length == 2 );
+        Assert.Equal( 2, document.AnnotationSpans( session ).Length );
         session.ChangeAnnotations( session.Workspace.Annotations, [] );
         Assert.True( document.AnnotationSpans( session ).IsEmpty );
     }
@@ -100,8 +100,8 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         ReadingPosition source = new( First, 0.25 );
         ReadingPosition page = new( Second, 0.5 );
         Assert.True( DocumentViewport.Store( state, page, EditorView.Design, true ) );
-        Assert.True( !DocumentViewport.Store( state, new( Second, 0.5000001 ), EditorView.Design, true ) );
-        Assert.True( !DocumentViewport.Store( state, source, EditorView.Code, false ) );
+        Assert.False( DocumentViewport.Store( state, new( Second, 0.5000001 ), EditorView.Design, true ) );
+        Assert.False( DocumentViewport.Store( state, source, EditorView.Code, false ) );
         Assert.True( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Code, true ) == source );
         Assert.True( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Code )?.Location == Second );
         state.ViewFor( Side, First.Path ).Position = First;
@@ -133,7 +133,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         state.ReadingResources[ Side ] = Third.Path;
         DocumentViewport.ChangeScope( session, BookViewScope.CurrentHtml, reading );
         Assert.True( state.ActivePath == Second.Path );
-        Assert.True( !DocumentViewport.RememberDocument( state, BookSide.Original, First.Path ) );
+        Assert.False( DocumentViewport.RememberDocument( state, BookSide.Original, First.Path ) );
         Assert.True( state.ActiveResources[ BookSide.Original ] == First.Path && state.ActivePath == Second.Path );
     }
 
@@ -185,7 +185,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         const string chapter = "<p>Unique opening</p><p>Repeated</p><p>Repeated</p><p>Unique ending</p>";
         var ( _, _, comparison ) = await ComparedChapters( chapter, chapter );
         var pairs = ReadingBlockMatches.Find( comparison, ct: TestContext.Current.CancellationToken );
-        Assert.True( pairs.Count == 2 );
+        Assert.Equal( 2, pairs.Count );
         Assert.True( pairs.All( pair => pair.Original.Start == pair.Revision.Start ) );
         Assert.True( pairs[ 0 ].Original.Start < pairs[ 1 ].Original.Start );
     }
@@ -298,11 +298,11 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             DocumentFlowCommands commands = new( () => view, () => pdf, () => design, key => "sr " + key );
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             commands.Register( router, new( Refresh, SelectScope, () => repaints ++, () => repaints ++, messages.Add ) );
-            Assert.True( await router.ExecuteAsync( "pages" ) == "sr PagesAreAvailableInDesignOrSplitViewCode" );
-            Assert.True( await router.ExecuteAsync( "ruler" ) == "sr TheRulerIsAvailableInDesignOrSplit" );
-            Assert.True( await router.ExecuteAsync( "show-blocks" ) == "sr BlockBoundariesRequireDesign" );
-            Assert.True( await router.ExecuteAsync( "show-formatting" ) == "sr DirectFormattingRequiresDesign" );
-            Assert.True( await router.ExecuteAsync( "show-ocr-diffs" ) == "sr OcrDifferencesRequireCompare" );
+            Assert.Equal( "sr PagesAreAvailableInDesignOrSplitViewCode", await router.ExecuteAsync( "pages" ) );
+            Assert.Equal( "sr TheRulerIsAvailableInDesignOrSplit", await router.ExecuteAsync( "ruler" ) );
+            Assert.Equal( "sr BlockBoundariesRequireDesign", await router.ExecuteAsync( "show-blocks" ) );
+            Assert.Equal( "sr DirectFormattingRequiresDesign", await router.ExecuteAsync( "show-formatting" ) );
+            Assert.Equal( "sr OcrDifferencesRequireCompare", await router.ExecuteAsync( "show-ocr-diffs" ) );
             Assert.True( repaints == 0 && refreshes == 0 );
             Assert.True( await router.ExecuteAsync( "continuous" ) is null && state.Flow == DocumentFlow.Continuous );
             foreach ( var ( id, display ) in DocumentFlowCommands.Breaks )
@@ -328,7 +328,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             Assert.True( await router.ExecuteAsync( "show-ocr-diffs" ) is null && state.ShowOcrDifferences != differenceMarks );
             pdf = true;
             Assert.True( DocumentFlowCommands.Layout.All( command => router.Unavailable( command.Id ) is not null ) );
-            Assert.True( await router.ExecuteAsync( "current-html" ) == "sr SelectAnEPUBSourceToChangeItsEditorOr" );
+            Assert.Equal( "sr SelectAnEPUBSourceToChangeItsEditorOr", await router.ExecuteAsync( "current-html" ) );
             Assert.True( refreshes == 7 && repaints == 3 );
             return;
             Task Refresh()
@@ -356,14 +356,14 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         {
             DocumentLocation?[] tabs = [ First, Second, Third ];
             state.ActivePath = Third.Path;
-            Assert.True( view.Adjacent( tabs, 0, 1 ) == 0 );
-            Assert.True( view.Adjacent( tabs, 0, - 1 ) == 1 );
+            Assert.Equal( 0, view.Adjacent( tabs, 0, 1 ) );
+            Assert.Equal( 1, view.Adjacent( tabs, 0, - 1 ) );
             state.ActivePath = First.Path;
-            Assert.True( view.Adjacent( tabs, 2, - 1 ) == 2 );
+            Assert.Equal( 2, view.Adjacent( tabs, 2, - 1 ) );
             state.Mode = WorkMode.Compare;
-            Assert.True( view.Adjacent( [ null, null ], 1, 1 ) == 0 );
+            Assert.Equal( 0, view.Adjacent( [ null, null ], 1, 1 ) );
             Assert.True( view.Adjacent( [ null ], 0, 1 ) is null );
-            Assert.True( !view.CanMove( First, 1 ) );
+            Assert.False( view.CanMove( First, 1 ) );
             return Task.CompletedTask;
         } );
     }
@@ -381,11 +381,11 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             state.ActivePath = null;
             Assert.True( !view.CanMove( Second, - 1 ) && !state.OpenDocuments.ContainsKey( Side ) );
             state.Mode = WorkMode.Compare;
-            Assert.True( view.Reorder( Second, 0, false, () => Assert.True( state.OpenDocuments[ Side ].Count == 3 ) ) == 0 );
+            Assert.Equal( 0, view.Reorder( Second, 0, false, () => Assert.Equal( 3, state.OpenDocuments[ Side ].Count ) ) );
             Assert.True( state.OpenDocuments[ Side ].SequenceEqual( [ Second.Path, First.Path, Third.Path ] ) );
             state.OpenDocuments[ Side ].Clear();
             Assert.True( view.Reorder( Second, 0, false, () => Assert.Fail() ) is null );
-            Assert.True( state.OpenDocuments[ Side ].Count == 0 );
+            Assert.Empty( state.OpenDocuments[ Side ] );
             return Task.CompletedTask;
         } );
     }
@@ -405,7 +405,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             Assert.True( view.Reorder( Third, 0, false, Capture ) is null );
             Assert.True( view.Reorder( Second, - 1, true, Capture ) is null );
             Assert.True( captures == 0 && view.CanMove( Second, 1 ) );
-            Assert.True( view.Reorder( Second, 1, true, Capture ) == 2 );
+            Assert.Equal( 2, view.Reorder( Second, 1, true, Capture ) );
             Assert.True( state.OpenDocuments[ Side ].SequenceEqual( [ First.Path, Third.Path, Second.Path ] ) );
             Assert.True( view.Reorder( Second, 1, false, Capture ) == 1 && captures == 2 );
             Assert.True( state.PinnedDocuments[ Side ].Single() == First.Path );
@@ -462,7 +462,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             Assert.True( await router.ExecuteAsync( "split-document-right" ) is not null && captured == 0 );
             pdf = false;
             Assert.True( await router.ExecuteAsync( "split-document-down" ) is null );
-            Assert.True( state.SplitOf( Side, First.Path )?.Orientation == DocumentSplitOrientation.Down );
+            Assert.Equal( DocumentSplitOrientation.Down, state.SplitOf( Side, First.Path )?.Orientation );
             Assert.True( await router.ExecuteAsync( "float-document" ) is null && captured == 2 );
             Assert.True( state.SplitOf( Side, First.Path ) is null && state.FloatingDocument?.Path == First.Path );
             Assert.True( await router.ExecuteAsync( DocumentPaneCommands.Close ) is not null );
@@ -493,7 +493,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
                 Assert.True( router.HasHandler( entry.Id ) && !router.HasHandler( entry.Id + "-unknown" ) );
             }
 
-            Assert.True( await router.ExecuteAsync( "next-document-tab" ) == "sr OpenAnotherDocumentToSwitchTabs" );
+            Assert.Equal( "sr OpenAnotherDocumentToSwitchTabs", await router.ExecuteAsync( "next-document-tab" ) );
             count = 3;
             Assert.True( await router.ExecuteAsync( "previous-document-tab" ) is null && directions is [ - 1 ] );
             Assert.True( await router.ExecuteAsync( "next-document-tab" ) is null && directions is [ - 1, 1 ] );
@@ -504,14 +504,14 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             state.PinnedDocuments[ Side ] = [ First.Path ];
             Assert.True( await router.ExecuteAsync( "move-tab-left" ) == "sr MoveOnlyBetweenUnpinnedTabs" && directions.Count == 4 );
             pdf = true;
-            Assert.True( await router.ExecuteAsync( "pin-document-tab" ) == "sr SelectAnOpenBookDocumentToReorder" );
-            Assert.True( await router.ExecuteAsync( "close-document" ) == "sr SelectAnOpenBookDocumentToClose" );
+            Assert.Equal( "sr SelectAnOpenBookDocumentToReorder", await router.ExecuteAsync( "pin-document-tab" ) );
+            Assert.Equal( "sr SelectAnOpenBookDocumentToClose", await router.ExecuteAsync( "close-document" ) );
             pdf = false;
             Assert.True( await router.ExecuteAsync( "pin-document-tab" ) is null && pinned.Single() == Second );
             state.ActivePath = Third.Path;
             Assert.True( await router.ExecuteAsync( "close-document" ) is null && closed.Single() == Third );
             view.Dispose();
-            Assert.True( router.Unavailable( "next-document-tab" ) == "sr WorkspaceNotIncluded" );
+            Assert.Equal( "sr WorkspaceNotIncluded", router.Unavailable( "next-document-tab" ) );
             Assert.True( view.Reorder( Second, 1, true, () => Assert.Fail() ) is null );
             return;
             Task Select( int direction )
