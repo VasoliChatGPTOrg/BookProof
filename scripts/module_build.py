@@ -14,7 +14,6 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 import zipfile
-from auto_cleanup import integration_format_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'build/modules.json'
@@ -239,7 +238,7 @@ def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
     if kind == 'tests':
         env_args.append('BookProofModulePackageTest=true')
     with module_stage(module['id'], 'Cleanup and Debug build', kind):
-        invoke(root, 'env', *env_args, 'python3', 'scripts/auto_cleanup.py', '--jb', jb,
+        invoke(root, 'env', *env_args, 'node', 'scripts/cleanup.cjs', '--jb', jb,
                '--patch', str(patch), '--solution', str(solution.relative_to(root)),
                '--owner', module['id'], '--part', kind)
         if patch.stat().st_size:
@@ -580,9 +579,6 @@ def main():
             parser.error('A real module build requires the CodeQL executable')
         source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         materialize(ROOT, composition, args.jb, args.workers, args.codeql, cache_only=args.cache_only, source_commit=source_commit)
-        paths = [p for p in files if p.startswith(('src/', 'tests/', 'tools/'))]
-        filelist = ROOT / WORK / 'integration-format.txt'
-        filelist.write_text('\n'.join(integration_format_paths(paths, composition)), encoding='utf-8')
 
 
 if __name__ == '__main__':

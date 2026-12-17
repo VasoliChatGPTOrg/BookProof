@@ -1101,14 +1101,14 @@ class ModuleBuildTests(unittest.TestCase):
             (root / WORK).mkdir(parents=True)
 
             def fake_invoke(cwd, *args):
-                if 'scripts/auto_cleanup.py' in args:
+                if 'scripts/cleanup.cjs' in args:
                     Path(args[args.index('--patch') + 1]).write_bytes(b'')
 
             with patch('module_build.invoke', side_effect=fake_invoke) as invoke:
                 inspect_projects(root, candidate, ['tests/A/Tests.csproj'], 'tests', 'jb', root / 'reports', 'codeql')
             commands = [call.args[1:] for call in invoke.call_args_list]
             self.assertEqual(4, len(commands))
-            self.assertIn('scripts/auto_cleanup.py', commands[0])
+            self.assertIn('scripts/cleanup.cjs', commands[0])
             self.assertIn('BookProofModulePackageTest=true', commands[0])
             self.assertEqual(('jb', 'inspectcode'), commands[1][:2])
             self.assertIn('--no-build', commands[1])

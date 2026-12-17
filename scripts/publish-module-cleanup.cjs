@@ -5,16 +5,7 @@ const {execFileSync} = require('node:child_process');
 const {readFileSync, readdirSync, lstatSync} = require('node:fs');
 const {join, posix} = require('node:path');
 const {snapshot} = require('./module-plan.cjs');
-const policy = require('../tools/BookProof.CodeMetrics/cleanup.json');
-
-function eligible(path) {
-  const parts = path.split('/');
-  const name = parts.at(-1);
-  if (!['src', 'tests', 'tools'].includes(parts[0]) || parts.some(part => ['external', 'bin', 'obj'].includes(part))) return false;
-  if (parts[0] === 'src' && name.endsWith('.axaml')) return true;
-  return name.endsWith('.cs') && !policy.sharedExceptions.includes(name) &&
-    !policy.generatedSuffixes.some(suffix => name.toLowerCase().endsWith(suffix));
-}
+const {eligible} = require("./cleanup.cjs");
 
 function stage(git, directory, entry) {
   const markers = readdirSync(directory).filter(file => file.endsWith('.ready'));

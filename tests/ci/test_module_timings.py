@@ -53,7 +53,7 @@ class ModuleTimingTests(unittest.TestCase):
     # #670: failures in the SARIF gate are part of inspection and must still prevent packaging.
     def test_inspection_failure_identifies_its_phase_and_stops_the_build(self):
         def invoke(root, *args):
-            if 'scripts/auto_cleanup.py' in args:
+            if 'scripts/cleanup.cjs' in args:
                 Path(args[args.index('--patch') + 1]).write_bytes(b'')
             if '.github/actions/verification-summary/sarif.cjs' in args:
                 raise RuntimeError('inspection refused')
