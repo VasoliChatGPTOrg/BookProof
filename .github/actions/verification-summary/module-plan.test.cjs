@@ -33,16 +33,47 @@ test('macOS jobs receive their own fixtures and deterministic keys', () => {
   assert.equal(empty.solution, 'BookProof.slnx');
 });
 
-// #666. The remaining worker and GitHub preparation must produce the same composition.
-test('planning the same index through stdin is deterministic', () => {
+// #666. The command line and GitHub preparation must produce the same composition.
+test('planning the index is deterministic and invalid graphs are rejected', () => {
   const files = {'src/A/A.csproj': ['100644', 'a'], 'tests/A/T.csproj': ['100644', 'b']};
   const entry = {id: 'BookProof.Module.A', version: '1.0.0', project: 'src/A/A.csproj',
     tests: [{project: 'tests/A/T.csproj', kind: 'test'}]};
   const registry = {schema: 1, modules: [entry]};
-  const raw = execFileSync(process.execPath, ['scripts/module-plan.cjs', '--stdin'], {input: JSON.stringify({registry, files})});
-  assert.deepEqual(JSON.parse(raw), plan(registry, files));
+  const raw = execFileSync(process.execPath, ["scripts/module-plan.cjs"]);
+  assert.deepEqual(JSON.parse(raw), snapshot(process.cwd()));
   assert.throws(() => plan({...registry, modules: [{...entry, dependencies: [entry.id]}]}, files), /Cycle/);
   assert.throws(() => plan({...registry, modules: [{...entry, inputs: ['../files']}]}, files), /Unsafe/);
   assert.throws(() => plan({...registry, modules: [{...entry, project: 'tests/A/T.csproj'}]}, files), /Overlapping/);
   assert.equal(digest({z: 0, a: 'č'}), digest({a: 'č', z: 0}));
+});
+
+// #667. Reject shared and non-project test hosts before producing a matrix.
+test('package tests cannot be borrowed from another package or integration', () => {
+  const a = {id: 'BookProof.Module.A', version: '1.0.0', project: 'src/A/A.csproj',
+    tests: [{project: 'tests/A/Tests.csproj', kind: 'test'}]};
+  const b = {...a, id: 'BookProof.Module.B', project: 'src/B/B.csproj'};
+  const files = Object.fromEntries([a.project, b.project, a.tests[0].project, 'tests/B/input.txt',
+    'tests/BookProof.App.Tests/BookProof.App.Tests.csproj'].map(path => [path, ['100644', 'a']]));
+  assert.throws(() => plan({schema: 1, modules: [a, b]}, files), /Overlapping/);
+  for (const project of ['tests/B/input.txt', 'tests/BookProof.App.Tests/BookProof.App.Tests.csproj']) {
+    assert.throws(() => plan({schema: 1, modules: [{...b, tests: [{project, kind: 'test'}]}]}, files), /Invalid or shared/);
+  }
+  assert.throws(() => plan({schema: 1, modules: [{...a, dependencies: [b.id]}]}, files), /unknown module/);
+});
+
+// #667. Normalize explicit shared input roots for both kinds of host, including nested submodule inputs.
+test('contract fixtures invalidate only their own contract, package fixtures propagate to consumers', () => {
+  const module = {id: 'BookProof.Module.A', project: 'src/A/Source.csproj', version: '1.0.0',
+    tests: [{project: 'tests/A/Checks.csproj', kind: 'test'}], inputs: ['./shared/A', 'external/Renderer/src']};
+  const contract = {id: 'contract', project: 'tests/C/C.csproj', dependencies: [module.id], kind: 'test', inputs: ['./shared/C']};
+  const files = Object.fromEntries([module.project, module.tests[0].project, contract.project].map(path => [path, ['100644', 'a']]));
+  const build = extra => plan({schema: 1, modules: [module], contracts: [contract]}, {...files, ...extra});
+  const initial = build({});
+  const edit = build({'shared/C/input': ['100644', 'c']});
+  assert.equal(edit.key, initial.key);
+  assert.notEqual(edit.contracts[0].key, initial.contracts[0].key);
+  assert.notEqual(build({'shared/A/input': ['100644', 'a']}).key, initial.key);
+  assert.deepEqual(build({'external/Renderer': ['160000', 'r']}).modules[0].submodules, ['external/Renderer']);
+  contract.inputs = ['../secrets'];
+  assert.throws(() => build({}), /Unsafe/);
 });

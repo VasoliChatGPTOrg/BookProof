@@ -162,11 +162,4 @@ function prepare(core) {
 }
 
 module.exports = {plan, snapshot, outputs, prepare, selector, digest};
-if (require.main === module) {
-  if (process.argv[2] === '--stdin') {
-    const {registry, files} = JSON.parse(readFileSync(0, 'utf8'));
-    console.log(JSON.stringify(plan(registry, files)));
-  } else {
-    console.log(JSON.stringify(snapshot(process.cwd())));
-  }
-}
+if (require.main === module) console.log(JSON.stringify(snapshot(process.cwd())));

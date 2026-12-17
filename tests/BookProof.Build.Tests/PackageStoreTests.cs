@@ -9,7 +9,7 @@ namespace Vipl.BookProof.Build.Tests;
 // #663, #666. Exercise actual NuGet archives, the composition lock and regenerated MSBuild inputs.
 public sealed class PackageStoreTests : IDisposable
 {
-    private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory( "module-composition-" );
+    private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory( "module composition " );
     private const string Commit = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     private const string Version = "1.0.0-ci.h1234";
     private readonly Module _producer = CreateModule( "Producer", [] );
@@ -26,7 +26,7 @@ public sealed class PackageStoreTests : IDisposable
     public PackageStoreTests()
     {
         Directory.CreateDirectory( Cache );
-        foreach ( var file in PackageVerifier.Documents.Append( "Directory.Build.props" ) )
+        foreach ( var file in PackageVerifier.Documents.Concat( [ "Directory.Build.props", "Directory.Build.targets", "global.json" ] ) )
         {
             var destination = Path.Combine( _root.FullName, file );
             Directory.CreateDirectory( Path.GetDirectoryName( destination )! );
@@ -45,6 +45,45 @@ public sealed class PackageStoreTests : IDisposable
     }
 
     public void Dispose() => _root.Delete( true );
+
+    // #663. Build metadata applies to the producer alone even if the solution references an external fork.
+    [ Fact ]
+    public async Task SdkPacksTheExpectedDocumentsAndLeavesReferencedProjectsAlone()
+    {
+        var plan = new ModulePlan( [ _producer ], [] );
+        ModuleFiles.Write( _root.FullName, Work, plan );
+        var property = "-p:BookProofBuildingModule=" + _producer.Id;
+        var fork = WriteProject( "external/Fork/Fork.csproj" );
+        var producer = WriteProject( _producer.Project );
+        Assert.Equal( "Fork", ( await Repository.RunAsync( _root.FullName, 0, "dotnet", "msbuild", fork, "-getProperty:PackageId", property ) ).Trim() );
+        Assert.Equal( _producer.Id, ( await Repository.RunAsync( _root.FullName, 0, "dotnet", "msbuild", producer, "-getProperty:PackageId", property ) ).Trim() );
+        await Repository.RunAsync( _root.FullName, 0, "dotnet", "pack", producer, "-o", Cache, property,
+            "-p:RepositoryType=git", "-p:RepositoryCommit=" + Commit, "-p:IsTrimmable=false", "-p:EnableTrimAnalyzer=false",
+            "-p:EnableSingleFileAnalyzer=false", "-p:EnableAotAnalyzer=false" );
+        new PackageVerifier( _root.FullName ).Verify( Path.Combine( Cache, _producer.FileName ), _producer, Commit );
+    }
+
+    // #664, #667. A direct project or NuGet reference cannot bypass the generated lock, even in a path with spaces.
+    [ Theory ]
+    [ InlineData( "ProjectReference", "instead of ProjectReference" ) ]
+    [ InlineData( "PackageReference", "Use the locked BookProofModuleReference" ) ]
+    public async Task BinaryModeRejectsDirectReferences( string kind, string expected )
+    {
+        ModuleFiles.Write( _root.FullName, Work, new ModulePlan( [ _producer ], [] ) );
+        var item = new XElement( kind, new XAttribute( "Include", kind == "ProjectReference" ? _producer.Project : _producer.Id ) );
+        var consumer = WriteProject( "Consumer.csproj", new XElement( "ItemGroup", item ) );
+        var output = await Repository.RunAsync( _root.FullName, 1, "dotnet", "msbuild", consumer, "-t:BookProofValidateModuleReferences" );
+        Assert.Contains( expected, output );
+    }
+
+    private string WriteProject( string path, XElement? items = null )
+    {
+        var project = Path.Combine( _root.FullName, path );
+        Directory.CreateDirectory( Path.GetDirectoryName( project )! );
+        new XElement( "Project", new XAttribute( "Sdk", "Microsoft.NET.Sdk" ),
+            new XElement( "PropertyGroup", new XElement( "TargetFramework", "net11.0" ) ), items ).Save( project );
+        return project;
+    }
     // #666. A cache hit is valid only for the package actually tested against the current upstream bytes.
     [ Fact ]
     public void PromotionRequiresUnchangedCandidateAndUpstream()
