@@ -12,8 +12,10 @@ using Xunit;
 
 namespace Vipl.BookProof.Review.Tests;
 
-public sealed partial class ReviewSuite : BookFixtureSuite
+public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     // #656 and TD-67. A delayed automatic alignment must not replace a command result on the status bar.
     [ Fact( DisplayName = "Synchronization reports only manual results and updates the selected group without a PDF host" ) ]
     public void ReportsManualSynchronization()
@@ -44,10 +46,9 @@ public sealed partial class ReviewSuite : BookFixtureSuite
 
     // #647 and #656. Keep the Studio comparison check and verify the optional field without Shell.
     [ Fact( DisplayName = "Review progress disappears when the comparison is no longer active" ) ]
-    public async Task RetiresReviewProgress()
+    public void RetiresReviewProgress()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var field = host.GetServices<StatusContribution>().Single( item => item.Id == "StudioStatusReviewed" );
+        var field = Services.GetServices<StatusContribution>().Single( item => item.Id == "StudioStatusReviewed" );
         Assert.Equal( StatusPosition.BeforeMessage, field.Position );
         Assert.True( field.Read( new( null, ( 2, 7 ) ) ) == ControlsText.Format( ReviewText.StatusReviewedOfTotal, 2, 7 ) );
         Assert.True( field.Read( new( "sr", null ) ) is null );
@@ -57,10 +58,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Review restores a change or reports the lost original anchor only in the same book" ) ]
     public async Task RestoresSelectedChange()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( _, session, queue ) =>
+        await WithQueue( async ( _, session, queue ) =>
         {
             var current = queue.Comparison!;
             ComparisonSelection initial = new( null, null, null );
@@ -81,10 +79,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Committed evidence identifies excluded drafts and stale verification" ) ]
     public async Task ExcludesCommittedEvidence()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            ( _, _, queue ) =>
+        await WithQueue( ( _, _, queue ) =>
         {
             var evidence = ChangeEvidenceText.Describe( queue.Focus!, queue.Comparison!, true, null, true, "navigation" );
             Assert.Contains( ReviewText.CommittedChangeDraftsExcluded, evidence, StringComparison.Ordinal );
@@ -98,10 +93,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "An approval cannot outlive its visible targets, filter, correction or comparison" ) ]
     public async Task ExpiresStaleApproval()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, queue ) =>
+        await WithQueue( async ( decisions, session, queue ) =>
         {
             var approval = decisions.Prepare( queue, ReviewBatchScope.VisibleQueue )!;
             Assert.Equal( 2, approval.Preview.Targets.Length );
@@ -158,10 +150,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "A selected file and a selection never absorb hidden differences" ) ]
     public async Task LimitsSelectedScope()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, queue ) =>
+        await WithQueue( async ( decisions, session, queue ) =>
         {
             var first = queue.Visible.First();
             var last = queue.Visible.Last();
@@ -193,10 +182,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Whole book ignores the empty queue but refuses a retired scope" ) ]
     public async Task RetiresWholeBookScope()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, queue ) =>
+        await WithQueue( async ( decisions, session, queue ) =>
         {
             var empty = queue with
             {
@@ -207,7 +193,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
             Assert.True( decisions.Prepare( empty, ReviewBatchScope.VisibleQueue ) is null );
             var approval = decisions.Prepare( empty, ReviewBatchScope.WholeBook )!;
             Assert.True( approval.Preview is { NewDecisions: 2, ExcludedChanges: 0 } );
-            using var second = new SessionScope<EditingSession>( factory, session );
+            using var second = new SessionScope<EditingSession>( Factory, session );
             Assert.True( await second.Find<ReviewSession>()!.AcceptAsync( approval, queue, token: TestContext.Current.CancellationToken ) is null );
             decisions.Dispose();
             Assert.True( await decisions.AcceptAsync( approval, empty, token: TestContext.Current.CancellationToken ) is null );
@@ -219,10 +205,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Exact review commands distinguish decisions, corrections and selected scopes" ) ]
     public async Task RoutesReviewCommands()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, queue ) =>
+        await WithQueue( async ( decisions, session, queue ) =>
         {
             List<ChangeReviewAction> actions = [];
             List<ReviewBatchScope> scopes = [];
@@ -276,10 +259,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Comparison scope, granularity and normalization share the live settings and preserve the draft" ) ]
     public async Task PreservesComparisonDraft()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, _ ) =>
+        await WithQueue( async ( decisions, session, _ ) =>
         {
             var buffer = session.Open( BookSide.Revision, "a.xhtml" );
             session.UpdateDraft( buffer, "<pending" );
@@ -350,10 +330,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "A retired comparison cannot publish an old options message after refresh" ) ]
     public async Task RetiresOptionsMessage()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, _ ) =>
+        await WithQueue( async ( decisions, session, _ ) =>
         {
             TaskCompletionSource refresh = new( TaskCreationOptions.RunContinuationsAsynchronously );
             var current = decisions;
@@ -373,10 +350,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Visible navigation respects both endpoints and refuses an empty queue" ) ]
     public async Task NavigatesVisibleEndpoints()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, _, view ) =>
+        await WithQueue( async ( decisions, _, view ) =>
         {
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             ChangeQueueCommands commands = new( () => decisions, () => view, key => key );
@@ -432,10 +406,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Skipping and reopening a difference publish one consistent decision at a time" ) ]
     public async Task PublishesConsistentDecisions()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, view ) =>
+        await WithQueue( async ( decisions, session, view ) =>
         {
             var key = view.Focus!.Fingerprint;
             List<( bool Reviewed, bool Skipped )> changes = [];
@@ -471,10 +442,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Typography requires Compare and a delayed edit cannot overwrite newer settings" ) ]
     public async Task RejectsDelayedTypographyEdits()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, view ) =>
+        await WithQueue( async ( decisions, session, view ) =>
         {
             session.Workspace.Mode = WorkMode.Compare;
             var initial = session.Workspace.UniformComparison;
@@ -512,10 +480,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     [ Fact( DisplayName = "Comparison tools distinguish stale evidence, active writes and source-only comparisons" ) ]
     public async Task ValidatesComparisonTools()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithQueue( factory,
-            async ( decisions, session, view ) =>
+        await WithQueue( async ( decisions, session, view ) =>
         {
             var writing = true;
             var shown = 0;
@@ -582,7 +547,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
         return router;
     }
 
-    private static async Task WithQueue( IServiceScopeFactory factory, Func<ReviewSession, EditingSession, ReviewQueue, Task> verify )
+    private async Task WithQueue( Func<ReviewSession, EditingSession, ReviewQueue, Task> verify )
     {
         var before = await QueueBook( "before", "before" );
         var after = await QueueBook( "revised", "new" );
@@ -591,7 +556,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
         session.SetBook( BookSide.Revision, after );
         var comparison = Compare( before, after, session.Project.Options.Scope );
         var first = comparison.Changes.First();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         await verify( scope.Find<ReviewSession>()!,
             session,
             new( comparison, true, first, first.AfterText, 0, "", comparison.Changes.Count, comparison.Changes, [] ) );
