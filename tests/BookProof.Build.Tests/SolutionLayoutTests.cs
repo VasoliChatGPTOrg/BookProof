@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Xml.Linq;
 using Xunit;
 
@@ -14,7 +13,7 @@ public sealed class SolutionLayoutTests
         var projects = solution.Descendants( "Project" ).Select( node => ( string ) node.Attribute( "Path" )! ).ToArray();
         Assert.NotEmpty( projects );
         // #643. Isolated suites may share test fixtures only when they invalidate the consuming package.
-        using var registry = JsonDocument.Parse( File.ReadAllBytes( Path.Combine( Repository.Root, "build/modules.json" ) ) );
+        using var registry = Repository.OpenModuleRegistry();
         var modules = registry.RootElement.GetProperty( "modules" ).EnumerateArray()
             .Concat( registry.RootElement.GetProperty( "contracts" ).EnumerateArray() ).ToArray();
         foreach ( var project in projects )

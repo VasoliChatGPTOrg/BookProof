@@ -18,6 +18,10 @@ internal static class Repository
         Trees.SelectMany( tree => Directory.EnumerateFiles( Path.Combine( Root, tree ), pattern, SearchOption.AllDirectories ) )
             .Where( path => !Path.GetRelativePath( Root, path ).Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" ) );
 
+    // #643. Each policy owns the lifetime of the registry it inspects.
+    internal static JsonDocument OpenModuleRegistry() =>
+        JsonDocument.Parse( File.ReadAllBytes( Path.Combine( Root, "build", "modules.json" ) ) );
+
     internal static string Source( string project, string file ) => Path.Combine( Root, "src", "BookProof." + project, file );
 
     internal static CompilationUnitSyntax Parse( string project, string file ) =>

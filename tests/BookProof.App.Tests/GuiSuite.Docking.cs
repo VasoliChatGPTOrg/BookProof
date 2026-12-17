@@ -545,6 +545,12 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html", "view-code" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            void CheckOrder( string first, string second )
+            {
+                Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { first, second } ) );
+                Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
+            }
+
             source.Text += "<!-- reorder draft -->";
             source.Select( 18, 4 );
             source.TextArea.Focus();
@@ -559,11 +565,13 @@ internal sealed partial class GuiSuite
                     };
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs.Reverse() ) );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source is { SelectionStart: 18, SelectionLength: 4, IsKeyboardFocusWithin: true } && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
+            CheckOrder( "second.xhtml", "book.xhtml" );
+            Check( source is { SelectionStart: 18, SelectionLength: 4, IsKeyboardFocusWithin: true } && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
             studio.KeyPress( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             studio.KeyRelease( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             Pump( studio.WhenIdleAsync() );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
+            CheckOrder( "book.xhtml", "second.xhtml" );
+            Check( Preserved( book, bytes ) );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().First();
             tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.WhenIdleAsync() );

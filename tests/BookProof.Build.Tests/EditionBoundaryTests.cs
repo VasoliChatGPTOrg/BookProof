@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Xml.Linq;
 using Xunit;
 
@@ -17,7 +16,7 @@ public sealed class EditionBoundaryTests
     [ Fact ]
     public void ReaderHasOnlyReadingDependencies()
     {
-        using var registry = JsonDocument.Parse( File.ReadAllBytes( Path.Combine( Repository.Root, "build/modules.json" ) ) );
+        using var registry = Repository.OpenModuleRegistry();
         var modules = registry.RootElement.GetProperty( "modules" ).EnumerateArray().ToDictionary( item => item.GetProperty( "id" ).GetString()! );
         var contract = registry.RootElement.GetProperty( "contracts" ).EnumerateArray().Single( item =>
             item.GetProperty( "id" ).GetString() == "reading-edition" );

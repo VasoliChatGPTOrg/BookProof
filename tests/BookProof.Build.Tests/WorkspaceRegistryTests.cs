@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xunit;
 
@@ -13,7 +12,7 @@ public sealed class WorkspaceRegistryTests
         var catalog = Repository.Parse( "WorkspaceModel", "Surfaces/WorkspaceCatalog.cs" );
         var workspace = Assert.Single( catalog.DescendantNodes().OfType<EnumDeclarationSyntax>(),
             declaration => declaration.Identifier.ValueText == "WorkspaceKind" );
-        using var registry = JsonDocument.Parse( File.ReadAllText( Path.Combine( Repository.Root, "build", "modules.json" ) ) );
+        using var registry = Repository.OpenModuleRegistry();
         var entries = registry.RootElement.GetProperty( "workspaces" ).EnumerateObject().ToArray();
         Assert.Equal( workspace.Members.Select( member => member.Identifier.ValueText ), entries.Select( entry => entry.Name ) );
         Assert.All( entries, entry => Assert.False( string.IsNullOrWhiteSpace( entry.Value.GetString() ) ) );
