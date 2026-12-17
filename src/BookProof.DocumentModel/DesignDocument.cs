@@ -273,7 +273,7 @@ public sealed partial class DesignDocument : IDisposable
             }
             if ( count >= wanted )
                 return i;
-            var ( length, characters ) = TextUnitAt( i, end );
+            var ( length, characters ) = SourceText.TextUnitAt( _source, i, end );
             count += characters;
             i += length;
             last = i;
@@ -307,13 +307,6 @@ public sealed partial class DesignDocument : IDisposable
             }
         }
         return i;
-    }
-
-    /// <summary>Source length and rendered character count of the entity, CRLF pair or single character at <paramref name="i"/>.</summary>
-    private ( int Length, int Characters ) TextUnitAt( int i, int end )
-    {
-        var unit = SourceCharacterUnits.At( _source, i, end );
-        return ( unit.Length, unit.Characters );
     }
 
     private static Dictionary<int, int> ReadSourceEnds( string source, out DesignXhtmlSource? xhtml )

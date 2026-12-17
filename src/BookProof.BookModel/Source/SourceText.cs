@@ -12,6 +12,13 @@ public static class SourceText
 {
     private const int CancellationPollMask = 4095;
 
+    /// <summary>Source length and rendered UTF-16 width of one entity, CRLF pair or character within the range.</summary>
+    public static ( int Length, int Characters ) TextUnitAt( string source, int index, int end )
+    {
+        var unit = SourceCharacterUnits.At( source, index, end );
+        return ( unit.Length, unit.Characters );
+    }
+
     public static SourceSpan ChangedRange( string before, string after )
     {
         var start = 0;

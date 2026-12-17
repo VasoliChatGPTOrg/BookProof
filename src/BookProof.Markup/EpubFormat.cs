@@ -13,10 +13,10 @@ public static class EpubFormat
     public const string SvgExtension = ".svg";
     public const string PackageExtension = ".opf";
     public const string NcxExtension = ".ncx";
-    internal const string XmlExtension = ".xml";
+    public const string XmlExtension = ".xml";
     public const string JsonExtension = ".json";
     public const string ContainerDirectory = "META-INF/";
-    internal const string ContainerPath = ContainerDirectory + "container.xml";
+    public const string ContainerPath = ContainerDirectory + "container.xml";
     public const string MimetypePath = "mimetype";
     public const string MimeType = "application/epub+zip";
     public const string Html = "text/html";
@@ -25,9 +25,9 @@ public static class EpubFormat
     public const string Svg = "image/svg+xml";
     private const string Xml = "application/xml";
     public const string Json = "application/json";
-    internal const string Utf8Parameter = "; charset=utf-8";
-    internal const string ImageMediaPrefix = "image/";
-    internal const string FontMediaPrefix = "font/";
+    public const string Utf8Parameter = "; charset=utf-8";
+    public const string ImageMediaPrefix = "image/";
+    public const string FontMediaPrefix = "font/";
     private const string TextMediaPrefix = "text/";
     private const string XmlMediaSuffix = "+xml";
     private const string OctetStream = "application/octet-stream";
@@ -60,11 +60,11 @@ public static class EpubFormat
     /// <summary>Infers a media type from a lowercase extension when the manifest does not declare one.</summary>
     public static string MediaTypeFor( string extension ) => MediaTypes.GetValueOrDefault( extension, OctetStream );
 
-    internal static bool IsStandaloneDocument( string extension ) => extension is HtmlExtension or LegacyHtmlExtension or XhtmlExtension;
+    public static bool IsStandaloneDocument( string extension ) => extension is HtmlExtension or LegacyHtmlExtension or XhtmlExtension;
 
-    internal static bool IsPackageDocument( string extension ) => extension is PackageExtension or NcxExtension or XmlExtension;
+    public static bool IsPackageDocument( string extension ) => extension is PackageExtension or NcxExtension or XmlExtension;
 
-    internal static bool IsTextMediaType( string media ) => media.StartsWith( TextMediaPrefix, StringComparison.OrdinalIgnoreCase )
+    public static bool IsTextMediaType( string media ) => media.StartsWith( TextMediaPrefix, StringComparison.OrdinalIgnoreCase )
         || media.EndsWith( XmlMediaSuffix, StringComparison.OrdinalIgnoreCase )
         || media == Xml;
 

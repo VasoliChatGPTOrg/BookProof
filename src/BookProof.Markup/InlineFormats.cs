@@ -37,5 +37,5 @@ public static class InlineFormats
         _ => throw new ArgumentOutOfRangeException( nameof( format ) )
     };
 
-    internal static InlineFormat VisualForTag( string tag ) => tag is HtmlTags.Strong or HtmlTags.Emphasis ? InlineFormat.None : ForTag( tag );
+    public static InlineFormat VisualForTag( string tag ) => tag is HtmlTags.Strong or HtmlTags.Emphasis ? InlineFormat.None : ForTag( tag );
 }

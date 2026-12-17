@@ -8,9 +8,9 @@ public static class CssRules
 {
     public static readonly ImmutableArray<string> BasicColorFunctions = [ "rgb(", "rgba(", "hsl(", "hsla(" ];
     public const string ImportRule = "@import";
-    internal const string FontFaceRule = "@font-face";
-    internal const string NamespaceRule = "@namespace";
-    internal const string CharsetRule = "@charset";
+    public const string FontFaceRule = "@font-face";
+    public const string NamespaceRule = "@namespace";
+    public const string CharsetRule = "@charset";
     public const string UrlFunctionName = "url";
     public const string UrlFunction = UrlFunctionName + "(";
     public const string RootPseudoClass = ":root";
@@ -19,7 +19,7 @@ public static class CssRules
 
     public static bool GeneratesContent( string selector ) => selector.Contains( BeforePseudoElement, StringComparison.Ordinal ) || selector.Contains( AfterPseudoElement, StringComparison.Ordinal );
 
-    internal static bool HidesContent( ICssStyleDeclaration? style )
+    public static bool HidesContent( ICssStyleDeclaration? style )
         => CssProperties.HidesContent( style?.GetPropertyValue( CssProperties.Display ), style?.GetPropertyValue( CssProperties.Visibility ) );
 
     public static string SerializeRule( string selector, IReadOnlyDictionary<string, string> properties ) => selector + " {\n" +
@@ -41,7 +41,7 @@ public static class CssRules
     /// text and its one-based line there. A rule is found by its first selector followed by a comma or its block, after
     /// the previous rule; a rule that cannot be found keeps the place the search had reached.
     /// </summary>
-    internal static IEnumerable<( ICssStyleRule Rule, int Offset, int Line )> Located( ICssStyleSheet sheet, string text )
+    public static IEnumerable<( ICssStyleRule Rule, int Offset, int Line )> Located( ICssStyleSheet sheet, string text )
     {
         var cursor = 0;
         foreach ( var rule in sheet.Rules.OfType<ICssStyleRule>().Where( Parsed ) )

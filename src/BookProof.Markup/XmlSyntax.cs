@@ -11,11 +11,11 @@ public static partial class XmlSyntax
     public const string CDataStart = "<![CDATA[";
     public const string CDataEnd = "]]>";
     public const string ProcessingInstructionStart = "<?";
-    internal const string ProcessingInstructionEnd = "?>";
+    public const string ProcessingInstructionEnd = "?>";
     public const string DeclarationStart = "<!";
-    internal const string Utf8Declaration = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
+    public const string Utf8Declaration = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
 
-    internal static string NormalizeEncoding( string source ) => XmlEncodingValue().Replace( source, "${1}utf-8" );
+    public static string NormalizeEncoding( string source ) => XmlEncodingValue().Replace( source, "${1}utf-8" );
 
     [ GeneratedRegex( """(\A\uFEFF?<\?xml\s+[^>]*\bencoding\s*=\s*['"])[^'"]+""", RegexOptions.IgnoreCase ) ]
     private static partial Regex XmlEncodingValue();

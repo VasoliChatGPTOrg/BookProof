@@ -21,4 +21,16 @@ public sealed partial class BookSuite : Vipl.BookProof.TestFixtures.DocumentFixt
         var reopened = await Book.LoadBytesAsync( "edited.epub", bytes, ct: token );
         Assert.Contains( "Independent edit", reopened.GetDocumentSource( "book.xhtml" ), StringComparison.Ordinal );
     }
+
+    // #643. Design caret mapping needs the same bounded source units as document decoding.
+    [ Theory ]
+    [ InlineData( "x&amp;", 6, 5, 1 ) ]
+    [ InlineData( "x&amp;", 5, 1, 1 ) ]
+    [ InlineData( "x&#x1F600;", 10, 9, 2 ) ]
+    [ InlineData( "x\r\n", 3, 2, 1 ) ]
+    [ InlineData( "x\r\n", 2, 1, 1 ) ]
+    public void BoundedTextUnit( string source, int end, int length, int characters )
+    {
+        Assert.Equal( ( length, characters ), SourceText.TextUnitAt( source, 1, end ) );
+    }
 }
