@@ -19,7 +19,6 @@ public sealed partial class StudioWindow
     {
 #if BOOKPROOF_PUBLISHING
         ContentRefreshing += ShowPublicationPanel;
-        Closed += ( _, _ ) => _publicationPanel?.Dispose();
         return ShowPublicationReadinessAsync;
 #else
         return null;

@@ -33,10 +33,15 @@ public sealed partial class StudioWindow
     private sealed class SplitHost( StudioWindow window ) : IDocumentSplitHost
     {
         public EditingSession Session => window.Session;
+
         public DocumentViews Views => window.Views;
+
         public Button CloseButton() => window.IconCommand( DocumentPaneCommands.Close, DocumentSurfacesText.CloseSecondView, "close" );
+
         public NativeCodeEditor CreateCodeView( SourceBuffer buffer, Action<Action> releaseWith ) => window.SecondCodeView( buffer, releaseWith );
-        public DesignTextRenderer RendererFor( BookSide side ) => window.NewDesignRenderer( side, window._runtime.Reading.Current.ApplyTo( window.State.PresentationFor( side ) ), null );
+
+        public DesignTextRenderer RendererFor( BookSide side ) => window.DesignView.RendererFor( side );
+
         public void Refresh() => window.Events.Start( window.RefreshAfterStructureChangeAsync );
     }
 }

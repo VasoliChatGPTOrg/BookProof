@@ -35,9 +35,13 @@ public sealed partial class StudioWindow
     private sealed class LinkedHost( StudioWindow window ) : ILinkedEditorHost
     {
         public EditingSession Session => window.Session;
+
         public DocumentViews Views => window.Views;
+
         public bool Rendering => window._rendering.Suppressed;
+
         public SuppressionScope Restoring => window._restoringLocations;
+
         public bool ScrollBlocked => window._capturingWorkspaceReading.Suppressed || window._closed || window.FileWriteInProgress || window.PdfFocused ||
             !window.SelectedChangeTask.IsCompleted && window._changeNavigator?.IsRunning == true;
 
@@ -68,6 +72,6 @@ public sealed partial class StudioWindow
             window.NavigationChanged( side, false );
         }
 
-        public void Store( ReadingPosition reading, EditorView renderer, bool logical ) => window.StoreRendererReading( reading, renderer, logical );
+        public void Store( ReadingPosition reading, EditorView renderer, bool logical ) => DocumentViewport.Store( window.State, reading, renderer, logical );
     }
 }

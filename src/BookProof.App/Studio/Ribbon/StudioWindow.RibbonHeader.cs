@@ -1,14 +1,21 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Chrome;
+using Avalonia.Input;
 using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private RibbonTabHeader TabHeader => field ??= new( Ribbon, _ribbon.DocumentTitle, _ribbon.Save, App.DrawsWindowChrome,
-        () => ClientSize.Width > 0 ? ClientSize.Width : Width, () => ActiveWorkspace, tab => CustomTabs.Contains( tab ),
-        SelectRibbonTab, RevealRibbon );
+    private RibbonTabHeader TabHeader => field ??= new( Ribbon,
+        _ribbon.DocumentTitle,
+        _ribbon.Save,
+        App.DrawsWindowChrome,
+        () => ClientSize.Width > 0 ? ClientSize.Width : Width,
+        () => ActiveWorkspace,
+        tab => CustomTabs.Contains( tab ),
+        SelectRibbonTab,
+        RevealRibbon );
 
     private void RevealRibbon()
     {
