@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using System.Xml.Linq;
 using Vipl.BookProof.BlockEditing;
 using Xunit;
@@ -7,6 +8,52 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 // #650 and #667. Preserve the original CoreSuite.PasteEditing cases and assertions with their owner.
 public sealed partial class SourceEditingSuite
 {
+    // #654 and #22. A delayed table preview must not open over, or insert into, a later selection.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public async Task RetiresTablePasteWhenSelectionChanges( bool duringRead )
+    {
+        var session = await CodeSession();
+        var buffer = session.Open( BookSide.Revision, Path );
+        session.Workspace.Editor = EditorView.Design;
+        var view = session.Workspace.ViewFor( buffer.Side, Path );
+        view.Position = new( buffer.Side, Path, TextOffset: 1 );
+        var host = new SelectionHost( session );
+        using SourceCommandWorkflows commands = new();
+        using LatestOperation transforms = new();
+        SourceContentEdits edits = new( host, commands, transforms );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        var prompted = false;
+        SourcePasteCommands paste = new( edits, Read, _ => throw new InvalidOperationException(),
+            _ => false, () => false, _ => throw new InvalidOperationException(), host.Report, key => key );
+        paste.Register( router, () => null, ( item, _ ) => item.Text!, Preview,
+            ( _, _, _, _, _, _, _ ) => throw new InvalidOperationException(), () => "updated" );
+        await router.ExecuteAsync( "table-from-clipboard" );
+        Assert.Equal( !duringRead, prompted );
+        Assert.Equal( duringRead ? null : "PasteContextChanged", host.Status );
+        Assert.False( buffer.Modified );
+
+        Task<ClipboardContent> Read( CancellationToken token )
+        {
+            if ( duringRead )
+            {
+                Move();
+            }
+            return Task.FromResult( new ClipboardContent( "A\tB", null ) );
+        }
+
+        Task<bool?> Preview( string table )
+        {
+            Assert.Equal( "A\tB", table );
+            prompted = true;
+            Move();
+            return Task.FromResult<bool?>( true );
+        }
+
+        void Move() => view.Position = new( buffer.Side, Path, TextOffset: 2 );
+    }
+
     // Issue #22 (EDIT-11): paste sanitizes clipboard content without executing it; this protects semantic
     // formatting and safe links while scripts, objects, events, CSS and imported IDs are discarded.
     [ Fact( DisplayName = "Clipboard HTML keeps semantic formatting and safe links while discarding scripts objects events CSS and imported IDs" ) ]

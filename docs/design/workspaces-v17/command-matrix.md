@@ -65,7 +65,7 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 | `insert-anchor` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `page-auto-increment` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `page-from-pdf` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `paste` | Edit | `StudioWindow.Paste.cs` | `EditRibbon.cs`<br>`SourceContextMenu.cs` | `CustomWorkspaceSuite.cs`<br>`GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`Program.cs`<br>`RibbonTests.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `paste` | Edit | `SourcePasteCommands.cs` | `EditRibbon.cs`<br>`SourceContextMenu.cs` | `CustomWorkspaceSuite.cs`<br>`GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`Program.cs`<br>`RibbonTests.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `clear-formatting` | Edit | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`SourceFormattingMenu.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `font-size-increase` | Font | `FontCommands.cs` | `EditRibbon.cs`<br>`PrintRibbonCommands.cs` | `FormattingSuite.cs`<br>`GuiSuite.BookContents.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `font-size-decrease` | Font | `FontCommands.cs` | `EditRibbon.cs`<br>`PrintRibbonCommands.cs` | `FormattingSuite.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
@@ -304,7 +304,7 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 | `rename-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `export-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `import-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `table-from-clipboard` | Insert | `StudioWindow.Paste.cs` | `EditRibbon.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `table-from-clipboard` | Insert | `SourcePasteCommands.cs` | `EditRibbon.cs` | `GuiSuite.TableSpans.cs`<br>`SourceEditingSuite.PasteEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-endnote` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `next-note` | References | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
 | `previous-note` | References | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |

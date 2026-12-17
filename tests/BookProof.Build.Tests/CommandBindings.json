@@ -34,9 +34,7 @@
     "RegisterClipboardCommands -> ClipboardCommands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Editing/Clipboard/StudioWindow.Paste.cs": [
-    "RegisterPasteCommands -> _commandRouter.Register(\"paste\")",
-    "RegisterPasteCommands -> _commandRouter.Register(\"paste-plain\")",
-    "RegisterPasteCommands -> _commandRouter.Register(\"table-from-clipboard\")"
+    "RegisterPasteCommands -> commands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs": [
     "RegisterDraftActions -> drafts.Register(_commandRouter)"
@@ -849,5 +847,10 @@
   ],
   "src/BookProof.EditorSurfaces/Editing/EditorClipboard.cs": [
     "Register -> router.Register([\"cut\", \"copy\"])"
+  ],
+  "src/BookProof.SourceEditing/Clipboard/SourcePasteCommands.cs": [
+    "Register -> router.Register(\"paste\")",
+    "Register -> router.Register(\"paste-plain\")",
+    "Register -> router.Register(\"table-from-clipboard\")"
   ]
 }
