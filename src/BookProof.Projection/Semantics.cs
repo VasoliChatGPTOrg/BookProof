@@ -89,5 +89,5 @@ public sealed class PageMapping
         Anchors.Add( new PageCalibration( marker.Key, Math.Max( 1, pdfPage ) ) );
     }
 
-    internal bool RemoveAnchors( string markerKey ) => Anchors.RemoveAll( anchor => anchor.MarkerKey == markerKey ) > 0;
+    public bool RemoveAnchors( string markerKey ) => Anchors.RemoveAll( anchor => anchor.MarkerKey == markerKey ) > 0;
 }
