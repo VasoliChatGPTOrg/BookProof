@@ -14,15 +14,15 @@ const define = (owners, uses) => {
 };
 
 // #644, #646, #648 and #649. Keep the package boundaries explicit. The runtime registry must not be its own oracle.
-define('Automation', 'BookModel Composition Core Generators Markup Preferences Preparation PrintModel Projects ReviewEngine Ribbon.Contracts SourceModel TextComparison Typography UI Validation WorkspaceModel');
+define('Automation', 'BookModel Composition Core Generators Markup Preferences Preparation PrintModel Projects ReviewEngine Ribbon.Contracts SourceModel Typography UI Validation WorkspaceModel');
 define('BlockEditing', 'BookModel Core DocumentModel Generators Markup Projects SourceModel Validation WorkspaceModel');
 define('BookModel', 'Core Generators Markup PortableStorage');
 define('Composition', 'Generators');
 define('Core', '');
 define('DocumentModel', 'BookModel Core Generators Markup Projection Projects SourceModel Validation WorkspaceModel');
 define('DocumentNavigation', 'BookModel Core DocumentModel Generators Markup Projection Projects SourceModel TextComparison Validation WorkspaceModel');
-define('DocumentSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects StyleEngine TextComparison UI Validation WorkspaceModel');
-define('EditorSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation DocumentSurfaces Markup Projection Projects ReviewEngine SourceModel TextComparison UI Validation WorkspaceModel');
+define('DocumentSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects TextComparison UI Validation WorkspaceModel');
+define('EditorSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation DocumentSurfaces Markup Projection Projects SourceModel TextComparison UI Validation WorkspaceModel');
 define('EpubNavigation', 'BookModel Core Generators Markup Projection Projects Validation WorkspaceModel');
 define('EpubStructure', 'BookModel Composition Core DocumentModel EpubNavigation Generators Markup Projects SourceModel UI Validation WorkspaceModel');
 define('Findings', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine TextComparison UI Validation WorkspaceModel');
@@ -32,13 +32,13 @@ define('Lexicon', 'Composition Generators Preferences Ribbon.Contracts Shell Sou
 define('Markup', 'Generators');
 define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects ReviewEngine Ribbon.Contracts SourceModel TextComparison UI Validation WorkspaceModel');
 define('Notes', 'BlockEditing BookModel Core Generators Markup Projects SourceModel Validation WorkspaceModel');
-define('PdfEvidence', 'BookModel Composition Core DocumentNavigation Generators Markup Projection Projects ReviewEngine TextComparison UI Validation WorkspaceModel');
+define('PdfEvidence', 'BookModel Composition Core DocumentNavigation Generators Markup Projection Projects TextComparison UI Validation WorkspaceModel');
 define('PortableStorage', 'Core Generators');
 define('Preferences', 'PortableStorage');
 define('Preparation', 'BlockEditing BookModel Core DocumentModel EpubNavigation Generators Markup PortableStorage PrintModel Projects SourceModel StyleEngine Typography Validation WorkspaceModel');
 define('Print', 'BookModel Core DocumentModel EpubNavigation Generators Markup Notes Preparation PrintModel Projection Projects SourceModel Validation WorkspaceModel');
-define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableStorage Projects SourceModel StyleEngine Validation WorkspaceModel');
-define('PrintSetup', 'BookModel Composition Core Generators PdfEvidence Preferences PrintModel Projects StyleEngine UI WorkspaceModel');
+define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableStorage Projects SourceModel Validation WorkspaceModel');
+define('PrintSetup', 'BookModel Composition Core Generators PdfEvidence Preferences PrintModel Projects UI WorkspaceModel');
 define('Projection', 'BookModel Core Generators Markup');
 define('Projects', 'BookModel Core Generators Markup PortableStorage Projection SourceModel Validation WorkspaceModel');
 define('Proofing', 'BookModel Composition Core Findings Generators Markup PortableStorage Preferences Projects Ribbon.Contracts SourceModel Typography UI Validation WorkspaceModel');
@@ -52,7 +52,7 @@ define('Ribbon', 'Composition Core Markup Projects Ribbon.Contracts UI Validatio
 define('Ribbon.Contracts', 'BookModel Core Generators Markup PortableStorage Projects SourceModel Validation WorkspaceModel');
 define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Notes Projection Projects ReviewEngine SourceModel StyleEngine TextComparison UI Validation WorkspaceModel');
 define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projects Ribbon.Contracts UI Validation WorkspaceModel');
-define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
+define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
 define('SourceModel', 'BookModel Core Generators Markup');
 define('StyleEngine', 'BookModel Core DocumentModel Generators Markup PortableStorage Projection Projects SourceModel Validation WorkspaceModel');
 define('Synchronization', 'BookModel Composition Core DocumentNavigation Markup Projection Projects Validation WorkspaceModel');
