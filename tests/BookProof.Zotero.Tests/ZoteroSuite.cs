@@ -24,9 +24,9 @@ public sealed partial class ZoteroSuite : BookFixtureSuite
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
-            Assert.True( ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "Ana" ) == "Zotero veb API je povezan kao Ana." );
+            Assert.Equal( "Zotero veb API je povezan kao Ana.", ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "Ana" ) );
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-            Assert.True( ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "Ana" ) == "Zotero веб API је повезан као Ana." );
+            Assert.Equal( "Zotero веб API је повезан као Ana.", ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "Ana" ) );
         }
         finally
         {

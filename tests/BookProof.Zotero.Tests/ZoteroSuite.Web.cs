@@ -155,7 +155,7 @@ public sealed partial class ZoteroSuite
         }
         catch ( ReferenceProviderException error )
         {
-            Assert.True( !error.ToString().Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ), "A provider error repeats the key" );
+            Assert.False( error.ToString().Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ), "A provider error repeats the key" );
             return error.Status;
         }
     }
@@ -271,7 +271,7 @@ public sealed partial class ZoteroSuite
             "A key that may read no library is connected or asked again" );
         using var revokedKey = new ZoteroWebFixture();
         var ( revoked, revokedApi ) = ( revokedKey.Provider, revokedKey.Api );
-        Assert.True( ( await revoked.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Connected );
+        Assert.Equal( ReferenceProviderStatus.Connected, ( await revoked.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status );
         revokedApi.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Unauthorized );
         Assert.True( await ProviderFailure( () => revoked.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Unauthorized, "A revoked key is not reported while reading" );
         var sent = revokedApi.Requests.Count;

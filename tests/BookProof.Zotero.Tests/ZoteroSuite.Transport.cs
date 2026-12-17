@@ -9,13 +9,13 @@ public sealed partial class ZoteroSuite
     public void TransportPolicies()
     {
         using var local = ZoteroTransport.Handler( ZoteroSource.Desktop );
-        Assert.True( !local.UseProxy );
-        Assert.True( !local.AllowAutoRedirect );
-        Assert.True( !local.UseCookies );
+        Assert.False( local.UseProxy );
+        Assert.False( local.AllowAutoRedirect );
+        Assert.False( local.UseCookies );
         using var web = ZoteroTransport.Handler( ZoteroSource.Web );
         Assert.True( web.UseProxy );
-        Assert.True( !web.AllowAutoRedirect );
-        Assert.True( !web.UseCookies );
+        Assert.False( web.AllowAutoRedirect );
+        Assert.False( web.UseCookies );
     }
 
     // #659. Requests from a connection share one owner and must not race to open independent transports.
@@ -28,10 +28,10 @@ public sealed partial class ZoteroSuite
             Interlocked.Increment( ref opened );
             return new( new SimulatedZoteroWeb() );
         } );
-        Assert.True( opened == 0 );
+        Assert.Equal( 0, opened );
         var requests = Enumerable.Range( 0, 8 ).Select( _ => Task.Run( () => transport.Current ) );
         var clients = await Task.WhenAll( requests );
-        Assert.True( opened == 1 );
+        Assert.Equal( 1, opened );
         Assert.True( clients.All( client => ReferenceEquals( client, clients[ 0 ] ) ) );
     }
 

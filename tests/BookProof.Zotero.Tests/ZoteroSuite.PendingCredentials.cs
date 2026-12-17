@@ -18,7 +18,7 @@ public sealed partial class ZoteroSuite
         Assert.True( await refresh is null && store.Api.Requests.Count == 0 );
         store.Removed.SetResult();
         Assert.True( await disconnect && store.Web is { HasKey: false, Reader: null, Status: null } );
-        Assert.True( !store.Remembered );
+        Assert.False( store.Remembered );
     }
 
     [ Fact( DisplayName = "A cancelled credential read leaves the remembered choice available for an explicit retry" ) ]
@@ -31,7 +31,7 @@ public sealed partial class ZoteroSuite
         store.Read.SetResult( SimulatedZoteroWeb.ValidKey );
         Assert.True( await RefusedAsync<OperationCanceledException>( () => refresh ) );
         Assert.True( store.Web is { KeyRemembered: true, Reader: null, Status: null } );
-        Assert.True( store.Api.Requests.Count == 0 );
+        Assert.Empty( store.Api.Requests );
         Assert.True( await store.Web.RefreshAsync( CancellationToken.None ) == ReferenceProviderStatus.Connected && store.ReadCount == 2 );
     }
 
@@ -61,7 +61,7 @@ public sealed partial class ZoteroSuite
         {
             using var store = new PendingCredentialStore();
             var refresh = store.Web.RefreshAsync( CancellationToken.None );
-            Assert.True( await store.Web.ConnectAsync( SimulatedZoteroWeb.AllGroupsKey, true, CancellationToken.None ) == ReferenceProviderStatus.Connected );
+            Assert.Equal( ReferenceProviderStatus.Connected, await store.Web.ConnectAsync( SimulatedZoteroWeb.AllGroupsKey, true, CancellationToken.None ) );
             var reader = store.Web.Reader;
             var count = store.Api.Requests.Count;
             store.Read.SetResult( answer );
@@ -148,7 +148,7 @@ public sealed partial class ZoteroSuite
         Assert.True( store.Removing.Task.IsCompleted && !replacement.IsCompleted && !store.Remembered );
         store.Removed.SetResult();
         Assert.True( await disconnect && await RefusedAsync<OperationCanceledException>( () => first ) );
-        Assert.True( await replacement == ReferenceProviderStatus.Connected );
+        Assert.Equal( ReferenceProviderStatus.Connected, await replacement );
         Assert.True( store is { Stored: true, Remembered: true, Web.KeyKept: ZoteroWebKeyKept.OnDevice } );
     }
 

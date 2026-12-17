@@ -28,7 +28,7 @@ public sealed partial class ZoteroSuite
         closed = true;
         choice.SetResult( true );
         await pending;
-        Assert.True( !connected );
+        Assert.False( connected );
         Assert.True( changes == 0 && messages.Count == 0 );
         closed = false;
         await bindings[ "zotero-connect" ]();
@@ -123,7 +123,7 @@ public sealed partial class ZoteroSuite
         await store.Web.RefreshAsync( CancellationToken.None );
         Assert.True( commands.WebConnectUnavailable() == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "reader" ) );
         Assert.True( commands.StorageNotice == ZoteroUiText.ZoteroWebKeyKeptOnDevice && commands.LibraryUnavailable() is null );
-        Assert.True( !commands.WebDescription.Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ) );
+        Assert.False( commands.WebDescription.Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ) );
         store.Api.Offline = true;
         await store.Web.RefreshAsync( CancellationToken.None );
         Assert.True( commands.WebDescription == ZoteroUiText.ZoteroWebStatusUnreachable && commands.LibraryUnavailable() is null );

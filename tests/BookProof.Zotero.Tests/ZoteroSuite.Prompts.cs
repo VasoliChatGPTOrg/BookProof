@@ -25,9 +25,9 @@ public sealed partial class ZoteroSuite
         var calls = 0;
         var prompt = new ZoteroWebPrompt( CredentialStoreAvailability.NoPlatformStore, Refuse );
         Assert.True( !prompt.CanRemember && prompt.StorageNote == ZoteroUiText.ZoteroWebSessionOnlyNote );
-        Assert.True( !await prompt.ConnectAsync( "bad input", true, CancellationToken.None ) );
+        Assert.False( await prompt.ConnectAsync( "bad input", true, CancellationToken.None ) );
         Assert.True( calls == 0 && !prompt.CanConnect && prompt.Message == ZoteroUiText.ZoteroWebKeyMalformedHint );
-        Assert.True( !await prompt.ConnectAsync( $" {SimulatedZoteroWeb.NoAccessKey} ", true, CancellationToken.None ) );
+        Assert.False( await prompt.ConnectAsync( $" {SimulatedZoteroWeb.NoAccessKey} ", true, CancellationToken.None ) );
         Assert.True( calls == 1 && prompt.CanConnect && prompt.Message == ZoteroUiText.ZoteroWebStatusRefused );
         prompt.Edit( SimulatedZoteroWeb.ValidKey );
         Assert.True( calls == 1 && prompt is { CanConnect: true, Message: "" } );

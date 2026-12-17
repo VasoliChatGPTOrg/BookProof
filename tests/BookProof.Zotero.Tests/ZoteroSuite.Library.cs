@@ -56,7 +56,7 @@ public sealed partial class ZoteroSuite
         } );
         Assert.True( await import.RunAsync( CancellationToken.None ) is null );
         Assert.True( ReferenceEquals( replacement, session.Project.After ) && ReferenceEquals( original, session.Project.Citations ) );
-        Assert.True( session.HistoryCount == 0 );
+        Assert.Equal( 0, session.HistoryCount );
         current = null;
         Assert.True( await import.RunAsync( CancellationToken.None ) is null );
         Assert.True( await RefusedAsync<OperationCanceledException>( () => import.RunAsync( new( canceled: true ) ) ) );

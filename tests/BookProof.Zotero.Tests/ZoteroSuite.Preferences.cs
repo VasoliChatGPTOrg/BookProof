@@ -10,8 +10,8 @@ public sealed partial class ZoteroSuite
     [ Fact( DisplayName = "Device and session choices keep their numeric format and separate file names" ) ]
     public void StoredChoices()
     {
-        Assert.True( ZoteroPreferenceJson.DesktopSettingsFile == "zotero.json" );
-        Assert.True( ZoteroPreferenceJson.WebSettingsFile == "zotero-web.json" );
+        Assert.Equal( ZoteroPreferenceJson.DesktopSettingsFile, "zotero.json" );
+        Assert.Equal( ZoteroPreferenceJson.WebSettingsFile, "zotero-web.json" );
         var format = ZoteroPreferenceJson.Default;
         VerifyChoice( format.ZoteroLink, ZoteroLink.Disconnected, ZoteroLink.Connected );
         VerifyChoice( format.ZoteroWebKeyStorage, ZoteroWebKeyStorage.Session, ZoteroWebKeyStorage.Device );
@@ -21,10 +21,10 @@ public sealed partial class ZoteroSuite
         where T : struct, Enum
     {
         Assert.True( EqualityComparer<T>.Default.Equals( default, fallback ) );
-        Assert.True( JsonSerializer.Serialize( fallback, format ) == "0" );
-        Assert.True( JsonSerializer.Serialize( enabled, format ) == "1" );
+        Assert.Equal( "0", JsonSerializer.Serialize( fallback, format ) );
+        Assert.Equal( "1", JsonSerializer.Serialize( enabled, format ) );
         Assert.True( EqualityComparer<T>.Default.Equals( JsonSerializer.Deserialize( "0", format ), fallback ) );
         Assert.True( EqualityComparer<T>.Default.Equals( JsonSerializer.Deserialize( "1", format ), enabled ) );
-        Assert.True( !Enum.IsDefined( JsonSerializer.Deserialize( "2", format ) ) );
+        Assert.False( Enum.IsDefined( JsonSerializer.Deserialize( "2", format ) ) );
     }
 }
