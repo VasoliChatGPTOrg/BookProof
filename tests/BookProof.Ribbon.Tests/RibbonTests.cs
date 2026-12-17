@@ -159,7 +159,7 @@ public sealed class RibbonTests
         Assert.True( layout.Sections( source.Tab ).Select( section => section.Id ).SequenceEqual( [ "before", "tools", "editing" ] ), "Placement order takes precedence over group IDs and insertion order" );
         Assert.True( layout.Sections( source.Tab ).Last().Create() is { Caption: "After", Items: [ RibbonColumn { Items: [ RibbonRow { Items: [ RibbonButton { Size: RibbonCommandSize.Icon, Id: "source-find" } ] }, RibbonButton { Label: "After", Checkable: true, Id: "source-word-wrap" } ] } ] },
             "A feature can contribute nested commands without UI or handler dependencies" );
-        Assert.True( !layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
+        Assert.False( layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
     }
 
     // #647 (#239, #354, #355). The shared groups from bf8cd0d6 and 020c6c0d also serve
