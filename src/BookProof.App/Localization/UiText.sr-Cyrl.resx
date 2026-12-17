@@ -1717,12 +1717,6 @@
   <data name="NoSelectedText" xml:space="preserve">
     <value>Нема изабраног текста</value>
   </data>
-  <data name="ToolSourceContext" xml:space="preserve">
-    <value>Контекст извора</value>
-  </data>
-  <data name="ToolSelection" xml:space="preserve">
-    <value>Изабрани текст</value>
-  </data>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Подвлачи текст форматиран директно, атрибутом style или генерисаном класом форматирања, за разлику од текста који само наслеђује именоване стилове. Ознаке никада не улазе у књигу.</value>
   </data>

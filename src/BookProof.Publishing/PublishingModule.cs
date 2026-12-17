@@ -17,7 +17,8 @@ public sealed class PublishingModule : IBookProofModule, ILocalizedModule, IStyl
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( new PanelDefinition( "publication", () => PublishingText.RibbonPublication ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<PublicationPanel, Control>( "publication", () => PublishingText.RibbonPublication,
+            panel => new( panel.Build() ) ) );
         // The host supplies its live session and command capabilities when it builds the panel.
     }
 }

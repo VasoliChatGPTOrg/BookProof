@@ -26,7 +26,8 @@ public sealed class ProofingModule : IBookProofModule, ILocalizedModule, IStyled
 
     private static void RegisterPanels( IServiceCollection services )
     {
-        services.AddSingleton( new PanelDefinition( "issues", () => ProofingText.RibbonIssues ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<ProofingIssuesPanel, Control>( "issues", () => ProofingText.RibbonIssues,
+            panel => new( panel.Content ) ) );
         services.AddSingleton( new PanelPlacement( "issues", "proof-check", 10 ) );
         services.AddSingleton( new PanelPlacement( "issues", "replace-proof-issue", 20 ) );
         services.AddSingleton( new PanelPlacement( "issues", "replace-all-proof", 30 ) );
