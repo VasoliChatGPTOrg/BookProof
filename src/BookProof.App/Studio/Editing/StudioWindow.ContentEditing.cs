@@ -22,24 +22,9 @@ public sealed partial class StudioWindow : IContentCommandHost
     } )
         .ToArray() );
 
-    private string? ContentEditingUnavailable()
-    {
-        if ( PdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } )
-            return UiText.SelectAWritableRevisionXHTMLResourceFirst;
-        return ContentSelectionUnavailable();
-    }
+    private string? ContentEditingUnavailable() => ContentEdits.Unavailable( true, UiText.Lookup );
 
-    private string? ContentSelectionUnavailable()
-    {
-        if ( PdfFocused || !HtmlSourceSelected || ActiveBuffer is not { } buffer )
-            return UiText.SelectXhtmlForFormatting;
-        if ( buffer.Error is not null )
-            return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
-        if ( Selections.UsesCode )
-            return Views[ buffer.Side ].Editors.ContainsKey( buffer.Path ) ? null : UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        return view.Selection is not null || view.Position is not null ? null : UiText.SelectARevisionParagraphInDesignOrCodeFirst;
-    }
+    private string? ContentSelectionUnavailable() => ContentEdits.Unavailable( false, UiText.Lookup );
 
     private void RegisterEditingCommands()
     {
@@ -108,49 +93,15 @@ public sealed partial class StudioWindow : IContentCommandHost
         string stale,
         string status,
         Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
-        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) => ContentEdits.RunDialogAsync( command,
-            async ( context, work ) =>
-    {
-        var detail = describe is null ? message : await describe( context.Selection, work );
-        if ( !work.IsCurrent )
-            return;
-        var dialog = new DialogViewWindow( new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
-            return;
-        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
+        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) =>
+        ContentEdits.RemoveAsync( command, message, stale, status, remove, describe, async detail =>
         {
-            GlobalStatus.Text = stale;
-            return;
-        }
-        var input = context.Selection;
-        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
-        await ShowContentTransactionAsync( input, change, status );
-    } );
+            var dialog = new DialogViewWindow( new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) ) );
+            return await dialog.ShowDialog<ConfirmationChoice>( this ) == ConfirmationChoice.Discard;
+        } );
 
-    private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )
-    {
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        view.Selection = new( Linked.SourceLocation( buffer, result.Anchor ), Linked.SourceLocation( buffer, result.Active ) );
-        view.Position = view.Selection.Active;
-        view.SelectionStart = Math.Min( result.Anchor, result.Active );
-        view.SelectionEnd = Math.Max( result.Anchor, result.Active );
-        StyleSelection = view.Position.BlockIndex is { } index ? new( buffer.Side, buffer.Path, index, buffer.Revision ) : null;
-    }
-
-    private async Task ShowContentTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
-    {
-        var buffer = input.Source.Buffer;
-        if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
-        {
-            SetContentSelection( buffer, result );
-        }
-        await RefreshAfterDraftEditAsync();
-        if ( Selections.UsesCode && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
-        {
-            new SourceSelection( result.Anchor, result.Active ).Restore( code, true );
-        }
-        GlobalStatus.Text = status;
-    }
+    private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
+        StyleSelection = Selections.SetResult( buffer, result, ( source, offset ) => Linked.SourceLocation( source, offset ) );
 
     private void ResumeContentParagraph( SourceBuffer buffer )
     {

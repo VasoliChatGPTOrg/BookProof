@@ -14,6 +14,8 @@ public sealed partial class StudioWindow
     {
         public SourceSelectionState Selections => window.Selections;
 
+        public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => window.Views[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path );
+
         public bool CanEdit => window.ContentEditingUnavailable() is null;
 
         public bool CommandRefused( string command ) => window.CommandRefused( command );

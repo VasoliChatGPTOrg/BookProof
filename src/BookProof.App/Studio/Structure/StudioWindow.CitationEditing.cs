@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             var result = await edit( workflow, input, work.Token );
             if ( result?.Source is { } source )
             {
-                await ShowContentTransactionAsync( selection, source, result.Message );
+                await ContentEdits.ShowTransactionAsync( selection, source, result.Message );
                 return;
             }
             ReportCitationEdit( result );

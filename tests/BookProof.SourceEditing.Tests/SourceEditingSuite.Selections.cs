@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using Xunit;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
@@ -6,11 +7,33 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 public sealed partial class SourceEditingSuite
 {
     // #654 and #581. The window owns controls, so this host rejects any attempt to use a Code editor in Design.
-    private sealed class SelectionHost( EditingSession session ) : ISourceSelectionHost
+    private sealed class SelectionHost( EditingSession session ) : ISourceSelectionHost, ISourceEditHost
     {
         public EditingSession Session { get; } = session;
         public bool CanApply { get; set; } = true;
         public bool PdfFocused { get; set; }
+
+        public SourceSelectionState Selections => field ??= new( this );
+        public bool CanEdit => CanApply;
+        public string? Status { get; private set; }
+        public int Refreshes { get; private set; }
+
+        public bool CommandRefused( string command ) => false;
+
+        public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => null;
+
+        public void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
+            Selections.SetResult( buffer, result, ( source, offset ) => new( source.Side, source.Path ) { SourceOffset = offset, BlockIndex = 0 } );
+
+        public Task RefreshAfterDraftEditAsync()
+        {
+            Refreshes++;
+            return Task.CompletedTask;
+        }
+
+        public void Report( string message ) => Status = message;
+
+        public void UpdateDocumentStatus() => throw new InvalidOperationException();
 
         public void BeginCodeEdit() => throw new InvalidOperationException();
 
@@ -19,6 +42,62 @@ public sealed partial class SourceEditingSuite
         public bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor ) => throw new InvalidOperationException();
 
         public int Offset( SourceBuffer buffer, DocumentLocation location ) => location.SourceOffset ?? location.TextOffset;
+    }
+
+    // #654 and #643. A committed revision has a new book instance but keeps its open buffer and selection direction.
+    [ Fact ]
+    public async Task RestoresCommittedSelectionOnlyInOriginalBuffer()
+    {
+        var session = await CodeSession();
+        var buffer = session.Open( BookSide.Revision, Path );
+        session.Workspace.Editor = EditorView.Design;
+        var view = session.Workspace.ViewFor( buffer.Side, Path );
+        var start = buffer.Draft.IndexOf( "After", StringComparison.Ordinal );
+        view.Position = new( buffer.Side, Path ) { SourceOffset = start };
+        var host = new SelectionHost( session );
+        using SourceCommandWorkflows commands = new();
+        using LatestOperation transforms = new();
+        SourceContentEdits edits = new( host, commands, transforms );
+        var input = host.Selections.Capture();
+        var result = await session.EditSelectedXhtmlAsync( buffer,
+            ( source, _, _ ) => new( source.Replace( "After", "Edited", StringComparison.Ordinal ), start + 6, start ), CancellationToken.None );
+        await edits.ShowTransactionAsync( input, result, "saved" );
+        Assert.Equal( start + 6, view.Selection?.Anchor.SourceOffset );
+        Assert.Equal( start, view.Position?.SourceOffset );
+        Assert.Equal( start, view.SelectionStart );
+        Assert.Equal( start + 6, view.SelectionEnd );
+        Assert.Equal( 1, host.Refreshes );
+        session.SetBook( buffer.Side, await ChapterBook( ( Path, "<p>Replacement</p>" ) ) );
+        session.Open( buffer.Side, Path );
+        await edits.ShowTransactionAsync( input, result, "late" );
+        Assert.Equal( "saved", host.Status );
+        Assert.Equal( 1, host.Refreshes );
+    }
+
+    // #654. A confirmation belongs to the selection that opened it, even when the same document stays active.
+    [ Fact ]
+    public async Task RejectsRemovalAfterSelectionMoves()
+    {
+        var session = await CodeSession();
+        var buffer = session.Open( BookSide.Revision, Path );
+        session.Workspace.Editor = EditorView.Design;
+        var view = session.Workspace.ViewFor( buffer.Side, Path );
+        view.Position = new( buffer.Side, Path, TextOffset: 1 );
+        var host = new SelectionHost( session );
+        using SourceCommandWorkflows commands = new();
+        using LatestOperation transforms = new();
+        SourceContentEdits edits = new( host, commands, transforms );
+        Assert.Null( edits.Unavailable( true, key => key ) );
+        await edits.RemoveAsync( "delete", "confirm", "stale", "done", ( _, _, _, _ ) => throw new InvalidOperationException(), null, detail =>
+        {
+            Assert.Equal( "confirm", detail );
+            view.Position = new( buffer.Side, Path, TextOffset: 2 );
+            return Task.FromResult( true );
+        } );
+        Assert.Equal( "stale", host.Status );
+        Assert.Equal( 0, host.Refreshes );
+        session.Workspace.Editor = EditorView.Code;
+        Assert.Equal( "SelectWritableRevisionXHTMLInCodeOrSplitFirst", edits.Unavailable( true, key => key ) );
     }
 
     // #654. A viewport update while a dialog has focus must not steal a backwards Design selection.

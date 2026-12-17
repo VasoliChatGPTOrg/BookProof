@@ -45,6 +45,19 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
     public bool UsesCode => State.Editor == EditorView.Code ||
         State is { Editor: EditorView.Split, ActivePath: { } path } && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
 
+    /// <summary>Keep the direction of the semantic selection and the ordered offsets the Code view restores.</summary>
+    public ParagraphSelection? SetResult( SourceBuffer buffer, SourceStructureResult result, Func<SourceBuffer, int, DocumentLocation> locate )
+    {
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        view.Selection = new( locate( buffer, result.Anchor ), locate( buffer, result.Active ) );
+        view.Position = view.Selection.Active;
+        view.SelectionStart = Math.Min( result.Anchor, result.Active );
+        view.SelectionEnd = Math.Max( result.Anchor, result.Active );
+        return view.Position.BlockIndex is { } index ? new( buffer.Side, buffer.Path, index, buffer.Revision ) : null;
+    }
+
+    public bool ActiveHtml => !host.PdfFocused && Session.BookFor( State.ActiveSide )?.FindDocument( State.ActivePath ) is not null;
+
     public SourceSnapshot CaptureSource( SourceBuffer buffer ) => new( Session, Session.BookFor( buffer.Side )!, buffer, buffer.Draft, buffer.Revision );
 
     /// <summary>Captures the active Code source for an edit, which supersedes pending synchronization and change navigation.</summary>

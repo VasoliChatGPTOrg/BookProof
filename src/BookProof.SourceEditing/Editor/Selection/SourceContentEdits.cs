@@ -1,3 +1,5 @@
+using NativeCodeEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Supplies the live edit guards and the Design view updates for a source transformation.</summary>
@@ -6,6 +8,8 @@ public interface ISourceEditHost
     EditingSession Session { get; }
     SourceSelectionState Selections { get; }
     bool CanEdit { get; }
+
+    NativeCodeEditor? FindEditor( SourceBuffer buffer );
 
     bool CommandRefused( string command );
 
@@ -23,6 +27,24 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
 {
     private SourceSelectionState Selections => host.Selections;
 
+    public string? Unavailable( bool writable, Func<string, string> text )
+    {
+        var session = host.Session;
+        var state = session.Workspace;
+        var buffer = session.FindBuffer( state.ActiveSide, state.ActivePath );
+        var html = Selections.ActiveHtml;
+        if ( writable && ( !html || state.ActiveSide != BookSide.Revision || buffer is not { ReadOnly: false } ) )
+            return text( "SelectAWritableRevisionXHTMLResourceFirst" );
+        if ( !html || buffer is null )
+            return text( "SelectXhtmlForFormatting" );
+        if ( buffer.Error is not null )
+            return text( "FixTheInvalidSourceDraftBeforeTransformingIt" );
+        if ( Selections.UsesCode )
+            return host.FindEditor( buffer ) is null ? text( "SelectWritableRevisionXHTMLInCodeOrSplitFirst" ) : null;
+        var view = state.ViewFor( buffer.Side, buffer.Path );
+        return view.Selection is not null || view.Position is not null ? null : text( "SelectARevisionParagraphInDesignOrCodeFirst" );
+    }
+
     public bool OwnsSource( SourceSnapshot source ) => Selections.OwnsSource( source );
 
     public ContentSelection? Capture( string command ) => host.CommandRefused( command ) ? null : Selections.Capture();
@@ -39,6 +61,49 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
     } );
 
     public bool IsCurrent( ContentDialogContext context ) => IsCurrent( context.Selection ) && context.Version == host.Session.ChangeVersion;
+
+    /// <summary>Preview and confirm a removal against the same document version and selection.</summary>
+    public Task RemoveAsync( string command, string message, string stale, string status,
+        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
+        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe,
+        Func<string, Task<bool>> confirm ) => RunDialogAsync( command, async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var detail = describe is null ? message : await describe( input, work );
+        if ( !work.IsCurrent || !await confirm( detail ) )
+            return;
+        if ( !work.IsCurrent || !IsCurrent( context ) )
+        {
+            host.Report( stale );
+            return;
+        }
+        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
+        await ShowTransactionAsync( input, change, status );
+    } );
+
+    /// <summary>A transaction already wrote its result. Restore the range only in the originating resource.</summary>
+    public async Task ShowTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
+    {
+        // A commit replaces the Book but retains open buffers. Opening another book at the same path retires them.
+        var buffer = input.Source.Buffer;
+        if ( !ReferenceEquals( host.Session, input.Source.Session ) || !ReferenceEquals( host.Session.FindBuffer( buffer.Side, buffer.Path ), buffer ) )
+            return;
+        var source = Selections.CaptureSource( buffer );
+        if ( !Selections.IsLive( source ) )
+            return;
+        if ( OwnsSource( source ) )
+        {
+            host.SetContentSelection( source.Buffer, result );
+        }
+        await host.RefreshAfterDraftEditAsync();
+        if ( !Selections.IsLive( source ) || !source.DraftUnchanged )
+            return;
+        if ( OwnsSource( source ) && Selections.UsesCode && host.FindEditor( source.Buffer ) is { } editor )
+        {
+            new SourceSelection( result.Anchor, result.Active ).Restore( editor, true );
+        }
+        host.Report( status );
+    }
 
     public static Task<T> DescribeAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<string, int, int, CancellationToken, T> describe )
         => Task.Run( () => describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );

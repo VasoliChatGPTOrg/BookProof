@@ -39,6 +39,6 @@ public sealed partial class StudioWindow
             ShowOperationFailure( error, DocumentSurfacesText.Font, FormattingText.CharacterFormattingCouldNotBeApplied );
             return;
         }
-        await ShowContentTransactionAsync( input, result, FormattingText.CharacterFormattingApplied );
+        await ContentEdits.ShowTransactionAsync( input, result, FormattingText.CharacterFormattingApplied );
     } );
 }
