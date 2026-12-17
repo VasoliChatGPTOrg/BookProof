@@ -2,12 +2,15 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.ReviewEngine;
+using Xunit;
 
 namespace Vipl.BookProof.Findings.Tests;
 
-internal sealed partial class FindingsSuite
+public sealed partial class FindingsSuite
 {
-    private static async Task FollowBlockedWrite()
+    // #681, #648 and 0ef5d224. GuiSuite.FileCommands keeps the keyboard, Code selection and no-write checks.
+    [ Fact( DisplayName = "Blocked writes follow the original draft error only while its session and revision survive" ) ]
+    public async Task FollowBlockedWrite()
     {
         const string path = "book.xhtml";
         const string invalid = "<p>draft</wrong>";
@@ -15,23 +18,22 @@ internal sealed partial class FindingsSuite
         session.SetBook( BookSide.Revision, await ChapterBook( ( path, "<p>Original</p>" ) ) );
         var buffer = session.Open( BookSide.Revision, path );
         session.UpdateDraft( buffer, invalid );
-        Check( buffer.Diagnostic is not null );
+        Assert.True( buffer.Diagnostic is not null );
         var host = new BlockHost( session );
         FileBlockNavigator navigation = new( host );
         // #681 and #648. A busy command may report its refusal without moving the user to another pane.
         await navigation.ShowAsync( "busy", false );
-        Check( host is { Message: "busy", Visits: 0 } );
-        Check( await navigation.OpenAsync( "save" ) is not null && host.Visits == 1 );
+        Assert.True( host is { Message: "busy", Visits: 0 } );
+        Assert.True( await navigation.OpenAsync( "save" ) is not null && host.Visits == 1 );
         host.OnFocus = () =>
         {
             session.UpdateDraft( buffer, buffer.Baseline );
             session.UpdateDraft( buffer, invalid );
         };
-        Check( await navigation.OpenAsync( "save" ) == FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave );
-        Check( host.Visits == 1 && buffer is { Modified: true, Draft: invalid } );
+        Assert.True( await navigation.OpenAsync( "save" ) == FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave );
+        Assert.True( host.Visits == 1 && buffer is { Modified: true, Draft: invalid } );
         host.OnFocus = () => host.AvailableSession = new EditingSession();
-        Check( await navigation.OpenAsync( "save" ) is null && host.Visits == 1 );
-
+        Assert.True( await navigation.OpenAsync( "save" ) is null && host.Visits == 1 );
         // #681. A delayed failure belongs only to the window session that requested the diagnostic.
         var failure = new InvalidOperationException();
         host.OnFocus = () =>
@@ -40,10 +42,10 @@ internal sealed partial class FindingsSuite
             throw failure;
         };
         await navigation.ShowAsync( "replaced", true );
-        Check( host is { Message: "replaced", Failure: null } );
+        Assert.True( host is { Message: "replaced", Failure: null } );
         host.OnFocus = () => throw failure;
         await navigation.ShowAsync( "current", true );
-        Check( host.Failure == failure );
+        Assert.True( host.Failure == failure );
     }
 
     private sealed class BlockHost( EditingSession session ) : IFileBlockHost
@@ -67,7 +69,7 @@ internal sealed partial class FindingsSuite
 
         public Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic )
         {
-            Check( source == buffer.Draft && diagnostic == buffer.Diagnostic );
+            Assert.True( source == buffer.Draft && diagnostic == buffer.Diagnostic );
             Visits ++;
             return Task.FromResult<string?>( diagnostic.Message );
         }
@@ -78,7 +80,8 @@ internal sealed partial class FindingsSuite
     }
 
     // #681 and #602: a selection is scoped to the published run, even if the replacement book has identical text.
-    private static async Task FollowAudit()
+    [ Fact( DisplayName = "Audit navigation stops when a different session takes over the selected document" ) ]
+    public async Task FollowAudit()
     {
         const string path = "chapter.xhtml";
         const string image = "<img src='diagram.png'/>";
@@ -89,17 +92,17 @@ internal sealed partial class FindingsSuite
         using var analysis = new ReviewAnalysis();
         var navigation = new FindingNavigator( new(), analysis, host );
         await navigation.AuditAsync( () => true, CancellationToken.None );
-        Check( host.Revealed is { Path: path } location && location.SourceOffset == book.GetDocumentSource( path ).IndexOf( image, StringComparison.Ordinal ) );
-        Check( host.Length == image.Length && host.Current?.Invoke() == true );
-
+        Assert.True( host.Revealed is { Path: path } location
+            && location.SourceOffset == book.GetDocumentSource( path ).IndexOf( image, StringComparison.Ordinal ) );
+        Assert.True( host.Length == image.Length && host.Current?.Invoke() == true );
         var other = new EditingSession();
         other.SetBook( BookSide.Revision, book );
         host.BeforeChoice = () => host.AvailableSession = other;
         host.Revealed = null;
         await navigation.AuditAsync( () => true, CancellationToken.None );
-        Check( host is { Presentations: 2, Revealed: null } );
-        Check( host.Message == FindingsText.AccessibilityFindingsStale );
-        Check( host.Current?.Invoke() == false );
+        Assert.True( host is { Presentations: 2, Revealed: null } );
+        Assert.True( host.Message == FindingsText.AccessibilityFindingsStale );
+        Assert.True( host.Current?.Invoke() == false );
     }
 
     private sealed class NavigationHost( EditingSession session ) : IFindingNavigationHost
@@ -117,8 +120,7 @@ internal sealed partial class FindingsSuite
         public Task<AccessibilityAuditFinding?> ChooseAsync( FindingsSnapshot result )
         {
             BeforeChoice?.Invoke();
-            return Task.FromResult<AccessibilityAuditFinding?>( result.Findings.OfType<AccessibilityAuditFinding>()
-                .Single( finding => finding.Audit.Rule == AccessibilityRule.ImageWithoutAlternative ) );
+            return Task.FromResult<AccessibilityAuditFinding?>( result.Findings.OfType<AccessibilityAuditFinding>().Single( finding => finding.Audit.Rule == AccessibilityRule.ImageWithoutAlternative ) );
         }
 
         public Task RevealAsync( DocumentLocation location, int length, Func<bool> current )

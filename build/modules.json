@@ -785,11 +785,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.Findings.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.ReviewEngine", "BookProof.Module.Generators", "BookProof.Module.UI"],
-      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
