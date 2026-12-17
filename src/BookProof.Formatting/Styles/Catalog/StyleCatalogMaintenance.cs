@@ -1,4 +1,5 @@
 using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>Owned user styles that nothing in the book references, and the resources whose references are uncertain.</summary>

@@ -1,4 +1,5 @@
 using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>

@@ -1,5 +1,5 @@
-using Vipl.BookProof.Typography.Localization;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Typography.Localization;
 using TypographyEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.Formatting;

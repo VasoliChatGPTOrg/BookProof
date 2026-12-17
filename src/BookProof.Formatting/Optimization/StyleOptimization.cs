@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>Explicit style optimization is applied only to the revision that produced the preview.</summary>

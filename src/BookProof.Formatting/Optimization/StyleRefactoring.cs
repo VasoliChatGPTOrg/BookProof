@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>Suggestions promote complete repeated paragraph patterns only after an explicit name approval.</summary>
