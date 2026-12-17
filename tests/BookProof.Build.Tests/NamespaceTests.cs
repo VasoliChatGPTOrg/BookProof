@@ -14,6 +14,15 @@ public sealed partial class NamespaceTests
     // #659 (build 1182), #655 and #660 (build 1805). Responsibility folders must not create extra namespaces.
     [ Theory ]
     // #681. The validation workflow stays in the public Findings namespace.
+    // #643, build 2182. Extracted domains keep their public namespace as source folders change.
+    [ InlineData( "App" ) ]
+    [ InlineData( "BookModel" ) ]
+    [ InlineData( "Markup" ) ]
+    [ InlineData( "Projects" ) ]
+    [ InlineData( "ReviewEngine" ) ]
+    [ InlineData( "SourceModel" ) ]
+    [ InlineData( "StyleEngine" ) ]
+    [ InlineData( "WorkspaceModel" ) ]
     [ InlineData( "Findings" ) ]
     [ InlineData( "References" ) ]
     [ InlineData( "Reading" ) ]

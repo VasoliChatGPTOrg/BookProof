@@ -4,6 +4,7 @@
     <Description>Project persistence, revision transactions, draft editing and undo history.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/ProjectsErrors.resx" CatalogNamespace="Vipl.BookProof.Projects.Localization" CatalogAccess="public" CatalogResourceManager="true" />

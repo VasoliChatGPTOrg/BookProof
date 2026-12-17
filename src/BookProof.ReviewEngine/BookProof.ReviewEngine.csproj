@@ -4,6 +4,7 @@
     <Description>Book comparison analysis, semantic audit, footnote pairing and draft validation without desktop controls.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/ReviewEngineErrors.resx" CatalogNamespace="Vipl.BookProof.ReviewEngine.Localization" CatalogAccess="public" CatalogResourceManager="true" />
