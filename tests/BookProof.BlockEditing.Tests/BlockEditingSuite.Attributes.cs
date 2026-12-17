@@ -40,7 +40,7 @@ public sealed partial class BlockEditingSuite
             Assert.True( refusal == message, $"Expected the refusal '{message}' but got '{refusal}'" );
         }
 
-        Assert.True( ( await AttributeEditRefusal( target, [ new( "id", "detail" ), new( "onclick", "run()" ) ] ) )?.Contains( "onclick", StringComparison.Ordinal ) == true, "An unpermitted event handler attribute was written" );
+        Assert.True( ( await AttributeEditRefusal( target, [ new( "id", "detail" ), new( "onclick", "run()" ) ] ) )?.Contains( "onclick", StringComparison.Ordinal ), "An unpermitted event handler attribute was written" );
         Assert.True( await AttributeEditRefusal( target with
         {
             Start = target.Start + 1

@@ -23,15 +23,15 @@ public sealed partial class BlockEditingSuite
             var list = xml.Descendants().Single( element => element.Name.LocalName == ( edit == ListEdit.Ordered ? "ol" : "ul" ) );
             Assert.True( list.Elements().Count() == 2 && list.Elements().All( element => element.Name.LocalName == "li" ) );
             Assert.True( ListElement( xml, "a" ).Name.LocalName == "p" && ListElement( xml, "a" ).Attribute( "lang" )?.Value == "sr" );
-            Assert.True( ListElement( xml, "b" ).Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value == "#outside" );
-            Assert.True( list.DescendantNodes().OfType<XComment>().Single().Value == " exact " );
+            Assert.Equal( "#outside", ListElement( xml, "b" ).Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value );
+            Assert.Equal( " exact ", list.DescendantNodes().OfType<XComment>().Single().Value );
             Assert.True( result.Text.Contains( "<p id='outside' data-keep='exact'>Untouched</p>", StringComparison.Ordinal ) );
             Assert.True( result.Anchor > result.Active );
             Assert.True( result.Active == result.Text.IndexOf( "Alpha", StringComparison.Ordinal ), "The range must start at the original selected text" );
             Assert.True( result.Anchor == result.Text.IndexOf( "Beta", StringComparison.Ordinal ) + 4, "The range must end at the original selected text" );
             using var model = new DesignDocument( result.Text );
-            Assert.True( model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Active ).ElementId == "a" );
-            Assert.True( model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Anchor ).ElementId == "b" );
+            Assert.Equal( "a", model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Active ).ElementId );
+            Assert.Equal( "b", model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Anchor ).ElementId );
             var removed = SourceLists.Apply( result.Text, result.Anchor, result.Active, edit, ct: TestContext.Current.CancellationToken );
             var unlisted = XDocument.Parse( removed.Text, LoadOptions.PreserveWhitespace );
             Assert.True( ListElement( unlisted, "a" ).Parent == ListElement( unlisted, "b" ).Parent );
@@ -54,7 +54,7 @@ public sealed partial class BlockEditingSuite
         Assert.True( lists[ 0 ].Attribute( "start" )?.Value == "5" && lists[ 2 ].Attribute( "start" )?.Value == "10" );
         Assert.True( lists[ 0 ].Attribute( "type" )?.Value == "A" && lists[ 2 ].Attribute( "type" )?.Value == "A" );
         Assert.True( ListElement( xml, "b" ).Attribute( "value" ) is null && ListElement( xml, "em" ).Name.LocalName == "em" );
-        Assert.True( xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Distinct().Count() == 5 );
+        Assert.Equal( 5, xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Distinct().Count() );
         result = SourceLists.Apply( result.Text, result.Anchor, result.Active, ListEdit.Unordered, ct: TestContext.Current.CancellationToken );
         xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         Assert.True( ListElement( xml, "b" ).Name.LocalName == "p" && xml.Descendants().All( element => element.Name.LocalName != "ul" ) );
@@ -68,8 +68,8 @@ public sealed partial class BlockEditingSuite
         var indented = SourceLists.Apply( source, caret, caret, ListEdit.Indent, ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( indented.Text, LoadOptions.PreserveWhitespace );
         Assert.True( ListElement( xml, "b" ).Parent?.Parent == ListElement( xml, "a" ) );
-        Assert.True( ListElement( xml, "a" ).Elements().First().Name.LocalName == "p" );
-        Assert.True( ListElement( xml, "mark" ).Value == "emphasis" );
+        Assert.Equal( "p", ListElement( xml, "a" ).Elements().First().Name.LocalName );
+        Assert.Equal( "emphasis", ListElement( xml, "mark" ).Value );
         var outdented = SourceLists.Apply( indented.Text, indented.Anchor, indented.Active, ListEdit.Outdent, ct: TestContext.Current.CancellationToken );
         xml = XDocument.Parse( outdented.Text, LoadOptions.PreserveWhitespace );
         Assert.True( ListElement( xml, "b" ).Parent == ListElement( xml, "list" ) );
@@ -87,7 +87,7 @@ public sealed partial class BlockEditingSuite
         Assert.True( ListElement( xml, "b" ).Parent == ListElement( xml, "main" ) );
         Assert.True( ListElement( xml, "c" ).Parent?.Parent == ListElement( xml, "b" ) );
         Assert.True( ListElement( xml, "d" ).Parent == ListElement( xml, "deep" ) );
-        Assert.True( ListElement( xml, "nested" ).Name.LocalName == "div" );
+        Assert.Equal( "div", ListElement( xml, "nested" ).Name.LocalName );
         Assert.True( ListElement( xml, "a" ).Value == "Alpha" && ListElement( xml, "b" ).Value == "BetaGammaDeep" );
     }
 
