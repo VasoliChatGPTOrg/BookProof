@@ -38,14 +38,14 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.True( view.Session.Project.PdfPage == 3 && view.Moves is [ ( 3, true ) ] );
         Assert.True( view.BookPosition == ( "one.xhtml", 0.25, true ) );
         view.Scan.SetResult();
-        Assert.True( !result.IsCompleted );
+        Assert.False( result.IsCompleted );
         view.Book.SetResult();
         Assert.True( await result == view.Aligned );
         Assert.True( await plan.ApplyAsync( view, 0.25, true, CancellationToken.None ) == view.Aligned );
-        Assert.True( view.Moves.Count == 1 );
+        Assert.Single( view.Moves );
         view.Session.Workspace.SmoothSync = false;
         SyncPlan next = new( [], 4, [ SyncNotice.NoOriginalAnchor, SyncNotice.NoRevisionAnchor ] );
-        Assert.True( await next.ApplyAsync( view, 0, false, CancellationToken.None ) == "NoOriginalAnchor · NoRevisionAnchor" );
+        Assert.Equal( "NoOriginalAnchor · NoRevisionAnchor", await next.ApplyAsync( view, 0, false, CancellationToken.None ) );
         Assert.True( view.Moves is [ ( 3, true ), ( 4, false ) ] );
     }
 
@@ -86,10 +86,10 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.True( ReferenceEquals( first, await maps.GetAsync( CancellationToken.None ) ) && ReferenceEquals( build, maps.Build ) );
         layer = new( [ "One passage" ] );
         var second = await maps.GetAsync( CancellationToken.None );
-        Assert.True( !ReferenceEquals( first, second ) );
+        Assert.False( ReferenceEquals( first, second ) );
         var buffer = session.Open( BookSide.Revision, "one.xhtml" );
         session.UpdateDraft( buffer, buffer.Draft.Replace( "One passage", "Another passage", StringComparison.Ordinal ) );
-        Assert.True( !ReferenceEquals( second, await maps.GetAsync( CancellationToken.None ) ) );
+        Assert.False( ReferenceEquals( second, await maps.GetAsync( CancellationToken.None ) ) );
         maps.Retire();
         Assert.True( maps.Build is null );
     }
@@ -138,11 +138,11 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         }
 
         await router.ExecuteAsync( "sync-manual" );
-        Assert.True( mode == SynchronizationMode.Manual );
+        Assert.Equal( SynchronizationMode.Manual, mode );
         await router.ExecuteAsync( "sync-locked" );
-        Assert.True( mode == SynchronizationMode.Locked );
+        Assert.Equal( SynchronizationMode.Locked, mode );
         await router.ExecuteAsync( "sync-books" );
-        Assert.True( group == SyncPanes.Books );
+        Assert.Equal( SyncPanes.Books, group );
         await router.ExecuteAsync( "sync-pdf-original" );
         Assert.True( group == ( SyncPanes.Original | SyncPanes.Pdf ) );
         await router.ExecuteAsync( "sync-pdf-revision" );
@@ -176,12 +176,12 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         using var scope = new SessionScope<EditingSession>( factory, session );
         var sync = scope.Find<SynchronizationSession>()!;
         sync.SelectGroup( SyncPanes.Revision | SyncPanes.Pdf );
-        Assert.True( sync.Unavailable( SyncPanes.Original, SyncPanes.All, key => "sr " + key ) == "sr TheActivePaneIsOutsideTheVisibleSynchronizationGroup" );
-        Assert.True( sync.Unavailable( SyncPanes.Revision, SyncPanes.Books, key => key ) == "ShowAndLoadAtLeastTwoSelectedSourcesTo" );
+        Assert.Equal( "sr TheActivePaneIsOutsideTheVisibleSynchronizationGroup", sync.Unavailable( SyncPanes.Original, SyncPanes.All, key => "sr " + key ) );
+        Assert.Equal( "ShowAndLoadAtLeastTwoSelectedSourcesTo", sync.Unavailable( SyncPanes.Revision, SyncPanes.Books, key => key ) );
         Assert.True( sync.Unavailable( SyncPanes.Revision, SyncPanes.All, key => key ) is null );
         Assert.True( sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) is null );
         sync.SelectGroup( SyncPanes.Books );
-        Assert.True( sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) == "TheActivePaneIsOutsideTheVisibleSynchronizationGroup" );
+        Assert.Equal( "TheActivePaneIsOutsideTheVisibleSynchronizationGroup", sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) );
     }
 
     // #646 and TD-67 (#523). Keep the semantic target even when the PDF lacks a resolvable marker or text.
