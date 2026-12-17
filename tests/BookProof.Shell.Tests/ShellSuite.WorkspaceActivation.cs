@@ -42,6 +42,7 @@ public sealed partial class ShellSuite
         await router.ExecuteAsync( "layout-source" );
         Assert.Equal( [ "layout-edit" ], actions );
         Assert.Equal( EditingArrangement.Validation, session.Workspace.EditingArrangement );
+        return;
 
         Task Change( string id )
         {

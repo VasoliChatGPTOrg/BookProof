@@ -31,6 +31,7 @@ public sealed partial class ShellSuite
         Assert.Equal( original + "\n", draft.Draft );
         Assert.Equal( [ "design" ], refresh );
         Assert.Single( status );
+        return;
 
         Task Step( bool redo ) => controls.StepAsync( draft,
             redo,
