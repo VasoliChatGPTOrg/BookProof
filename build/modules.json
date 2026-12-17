@@ -747,11 +747,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.Publishing.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.EpubNavigation", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Publishing.Tests/BookProof.Publishing.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]

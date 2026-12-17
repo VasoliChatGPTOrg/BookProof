@@ -51,7 +51,7 @@ The prepare job runs the GitHub reporting tests with Node's test runner.
 The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.
 
-The generator, Composition, Preferences, twelve workspace test projects and repository build policy tests
+The generator, Composition, Preferences, Publishing, twelve workspace test projects and repository build policy tests
 use xUnit and VSTest. Run a single project with
 `dotnet test tests/BookProof.Build.Tests -c Release` or
 `dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
