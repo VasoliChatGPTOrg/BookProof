@@ -313,11 +313,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.UI.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Generators"],
-      "inputs": ["tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.UI.Tests/BookProof.UI.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
