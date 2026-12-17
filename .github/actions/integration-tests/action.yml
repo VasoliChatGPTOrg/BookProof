@@ -1,0 +1,19 @@
+name: Run integration tests
+description: Run a built Release test project and keep its VSTest results on failure.
+inputs:
+  project:
+    description: Test project directory
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PROJECT: ${{ inputs.project }}
+      run: dotnet test "tests/$PROJECT" -c Release --no-build --results-directory "artifacts/test-results/$PROJECT"
+    - uses: actions/upload-artifact@v7
+      if: ${{ !cancelled() }}
+      with:
+        name: ${{ inputs.project }}-${{ github.job }}
+        path: artifacts/test-results/${{ inputs.project }}/*.trx
+        if-no-files-found: error

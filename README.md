@@ -166,6 +166,6 @@ listed in [third-party notices](THIRD-PARTY-NOTICES.md).
 
 Read [AGENTS.md](AGENTS.md), [new-chat/runner handoff](docs/RUNNER-HANDOFF.md) and
 [current verification checkpoint](docs/design/LOOP-STATUS.md). The handoff describes
-the GitHub verification and release workflow. Core tests optionally accept an external
-book: `dotnet run --project tests/BookProof.Tests -- /path/to/Kant.epub`; it is not
-bundled. Native GUI tests use Avalonia Headless with real Skia drawing/fonts.
+the GitHub verification and release workflow. Run the optional private book test with
+`BOOKPROOF_KANT_EPUB=/path/to/Kant.epub dotnet test tests/BookProof.Core.Tests`.
+The book is supplied locally. Native GUI tests use Avalonia Headless with real Skia drawing and fonts.

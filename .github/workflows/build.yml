@@ -1150,7 +1150,9 @@ jobs:
           ${{ needs.prepare.outputs.has_modules == 'true' && '--files-from .bookproof/modules/integration-format.txt' || '' }}
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.Tests
       # The single-view build that browser, Android and iOS hosts share, at tablet, phone and browser sizes.
       - name: Run single-view tests
         if: ${{ !cancelled() && steps.single-view-build.outcome == 'success' }}
@@ -1318,7 +1320,9 @@ jobs:
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.Tests
 
   gui-macos:
     name: GUI tests (macOS ${{ matrix.shard }})

@@ -817,9 +817,6 @@ class ModuleBuildTests(unittest.TestCase):
         print_project = ET.parse(ROOT / 'tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj')
         self.assertEqual({'BookProof.Module.Core', 'BookProof.Module.Print'},
                          {item.get('Include') for item in print_project.iter('BookProofModuleReference')})
-        integrated = ET.parse(ROOT / 'tests/BookProof.Tests/BookProof.Tests.csproj')
-        self.assertEqual(['BookProof.Module.Core'],
-                         [item.get('Include') for item in integrated.iter('BookProofModuleReference')])
 
     @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
     def test_module_package_metadata_does_not_leak_to_project_references(self):

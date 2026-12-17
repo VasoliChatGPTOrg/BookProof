@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Xml.Linq;
 using Xunit;
 using YamlDotNet.RepresentationModel;
 
@@ -24,6 +25,21 @@ public sealed partial class WorkflowTests
 
     private static IEnumerable<YamlNode> Steps( YamlNode job ) =>
         ( ( YamlSequenceNode ) job[ "steps" ] ).Children;
+
+    // #521 and #667. Catalog parity crosses packages. It needs the generator without a second Core test suite.
+    [ Fact ]
+    public void CatalogIntegrationRunsWithTheSharedHostOnBothPlatforms()
+    {
+        var project = XDocument.Load( Path.Combine( Repository.Root, "tests", "BookProof.Tests", "BookProof.Tests.csproj" ) );
+        Assert.Empty( project.Descendants( "BookProofModuleReference" ) );
+        Assert.EndsWith( "/BookProof.Catalogs.csproj", ( string? ) Assert.Single( project.Descendants( "ProjectReference" ) ).Attribute( "Include" ) );
+        Assert.EndsWith( "/test-host/Tests.props", ( string? ) Assert.Single( project.Descendants( "Import" ) ).Attribute( "Project" ) );
+        foreach ( var job in new[] { "linux-checks", "macos-checks" } )
+        {
+            Assert.Contains( Steps( Jobs[ job ] ), step => Field( step, "uses" ) == "./.github/actions/integration-tests"
+                && Field( step[ "with" ], "project" ) == "BookProof.Tests" );
+        }
+    }
 
     // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
     [ Fact ]
