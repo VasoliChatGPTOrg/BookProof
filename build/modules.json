@@ -219,10 +219,13 @@
       "dependencies": [
         "BookProof.Module.Generators"
       ],
+      "inputs": [
+        "build/test-host"
+      ],
       "tests": [
         {
           "project": "tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
