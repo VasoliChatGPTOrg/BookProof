@@ -5,8 +5,8 @@ using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.View.TestFixtures;
-using TextEditor = AvaloniaEdit.TextEditor;
 using Xunit;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
 

@@ -18,7 +18,7 @@ public sealed partial class NavigationSuite
         var provider = Comparisons( review );
         var project = session.Project;
         var options = project.Options;
-        Assert.Empty( ( await Find( "1792" ) ) );
+        Assert.Empty( await Find( "1792" ) );
         Assert.True( await review.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         var revised = ( await Find( "1792" ) ).Single();
         var original = ( await Find( "1791" ) ).Single();

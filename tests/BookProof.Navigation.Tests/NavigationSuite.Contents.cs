@@ -1,6 +1,6 @@
 using Vipl.BookProof.EpubNavigation;
-using NavigationRules = Vipl.BookProof.Navigation.ContentsNavigation;
 using Xunit;
+using NavigationRules = Vipl.BookProof.Navigation.ContentsNavigation;
 
 namespace Vipl.BookProof.Navigation.Tests;
 

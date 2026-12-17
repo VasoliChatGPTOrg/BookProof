@@ -192,7 +192,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         var text = DocumentPlaceProviders.Text( ( _, _, _ ) => throw new InvalidOperationException( "Unexpected scan" ), _ => Chapter );
         foreach ( var find in providers.Values.Append( text ).Append( Comparisons( review ) ).Select( provider => provider.FindAsync ) )
         {
-            Assert.Empty( ( await find( session, Query( "book" ), 0, CancellationToken.None ) ) );
+            Assert.Empty( await find( session, Query( "book" ), 0, CancellationToken.None ) );
             try
             {
                 await find( session, Query( "book" ), 10, cancelled.Token );
