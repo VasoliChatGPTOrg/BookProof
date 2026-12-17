@@ -56,6 +56,7 @@ function jobs(modules) {
 // A fresh worker needs all of its transitive receipts, even through a cached parent.
 function schedule(modules, selection = {}) {
   const graph = jobs(modules);
+  const fingerprints = new Map(modules.map(entry => [entry.id, entry.fingerprint]));
   const levels = new Map();
   const workers = new Map();
   const waves = [];
@@ -79,7 +80,11 @@ function schedule(modules, selection = {}) {
     const {parents, pattern} = workers.get(module);
     const index = Math.max(-1, ...parents.map(assign)) + 1;
     levels.set(module, index);
-    (waves[index] ??= []).push({module, pattern});
+    const worker = {module, pattern};
+    // The offline registry has no fingerprints. Only the immutable Actions plan supplies them.
+    const fingerprint = fingerprints.get(module);
+    if (fingerprint) worker.fingerprint = fingerprint;
+    (waves[index] ??= []).push(worker);
     return index;
   }
   for (const id of workers.keys()) assign(id);
@@ -151,6 +156,9 @@ function render(modules) {
       fail-fast: false
       matrix:
         include: \${{ ${include} }}
+    concurrency:
+      group: module-\${{ matrix.module }}-\${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
     uses: ./.github/workflows/module.yml
     with:
       module: \${{ matrix.module }}

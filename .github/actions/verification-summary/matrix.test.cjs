@@ -115,3 +115,28 @@ test('Actions recovery reports blocked workers without producing an empty matrix
   assert.deepEqual(outputs, [['workers', [ready]]]);
   assert.ok(notices.every(message => message.endsWith('block: D')));
 });
+
+// #666. Verification and push can overlap on main. Only matching package inputs share a worker queue.
+test('module queues follow the verified input fingerprint through normal and recovery waves', () => {
+  const parent = 'BookProof.Module.Parent';
+  const child = 'BookProof.Module.Child';
+  const plan = fingerprint => [
+    {id: parent, fingerprint: '1'.repeat(64)},
+    {id: child, fingerprint, dependencies: [parent]}
+  ];
+  const first = plan('2'.repeat(64));
+  const cold = schedule(first).waves;
+  const warm = schedule(first, {[parent]: 'verified'}).waves;
+  assert.equal(cold[1][0].fingerprint, first[1].fingerprint);
+  assert.equal(warm[0][0].fingerprint, cold[1][0].fingerprint);
+  assert.deepEqual(availableWorkers(cold[1], [{name: 'module-package-' + parent}]), cold[1]);
+  const changed = schedule(plan('3'.repeat(64))).waves;
+  assert.deepEqual(changed[0], cold[0]);
+  assert.notEqual(changed[1][0].fingerprint, cold[1][0].fingerprint);
+  const workflow = readFileSync('.github/workflows/build.yml', 'utf8');
+  const queues = workflow.split('    uses: ./.github/workflows/module.yml').slice(0, -1);
+  assert.ok(queues.length > 0);
+  for (const queue of queues) {
+    assert.ok(queue.endsWith("    concurrency:\n      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}\n      cancel-in-progress: false\n"));
+  }
+});
