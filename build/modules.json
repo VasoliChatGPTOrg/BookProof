@@ -294,12 +294,12 @@
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.Contracts.dll"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "dependencies": ["BookProof.Module.Core"],
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Contracts.Tests/BookProof.Ribbon.Contracts.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
