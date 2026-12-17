@@ -2,10 +2,17 @@
 const suffix = ' / Cleanup, quality, tests and package';
 const verification = 'Clean, inspect, build and test the module';
 const receipt = 'Verify cached package and its tested dependencies';
+const elapsed = seconds => `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
+
+// #670. Parallel job time adds up across runners. The elapsed window includes scheduling gaps.
+function timing(job) {
+  const start = Date.parse(job?.started_at), end = Date.parse(job?.completed_at);
+  return Number.isFinite(start) && end >= start ? {start, end, seconds: (end - start) / 1000} : null;
+}
 
 function outcome(job) {
   if (!job) return 'Not scheduled';
-  if (job.conclusion !== 'success') return job.conclusion ?? job.status;
+  if (job.conclusion !== 'success') return job.conclusion || job.status || 'Unknown';
   const step = name => job.steps?.find(item => item.name === name)?.conclusion;
   if (step(verification) === 'success') return 'Passed';
   if (step(verification) === 'skipped' && step(receipt) === 'success') return 'Verified cache';
@@ -22,17 +29,26 @@ module.exports = async ({github, context, core}, ids, results) => {
   });
   const byId = new Map(jobs.filter(job => job.name.endsWith(suffix))
     .map(job => [job.name.slice(0, -suffix.length), job]));
-  const rows = ids.map(id => {
+  const entries = ids.map(id => {
     const job = byId.get(id);
     const state = outcome(job);
     const link = job ? `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}/job/${job.id}` : '';
-    const duration = job?.completed_at && job.started_at ? (Date.parse(job.completed_at) - Date.parse(job.started_at)) / 1000 : null;
+    const time = timing(job);
     const label = id.replace(/^BookProof\.Module\./, '');
-    return [link ? `<a href="${link}">${label}</a>` : label, state,
-      duration == null ? '—' : `${Math.floor(duration / 60)}m ${duration % 60}s`];
+    return {time, label, row: [link ? `<a href="${link}">${label}</a>` : label, state, time ? elapsed(time.seconds) : '—']};
   });
+  entries.sort((a, b) => (b.time?.seconds ?? -1) - (a.time?.seconds ?? -1));
+  const rows = entries.map(entry => entry.row);
   const states = Map.groupBy(rows, row => row[1]);
   const totals = Array.from(states, ([state, entries]) => `${state} · ${entries.length}`);
-  await core.summary.addHeading('Module verification', 2).addRaw(totals.join(' | '), true)
-    .addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();
+  const summary = core.summary.addHeading('Module verification', 2).addRaw(totals.join(' | '), true);
+  const times = entries.map(entry => entry.time).filter(Boolean);
+  if (times.length) {
+    const first = Math.min(...times.map(time => time.start));
+    const last = Math.max(...times.map(time => time.end));
+    const minutes = times.reduce((total, time) => total + time.seconds, 0) / 60;
+    summary.addRaw(`\nMeasured ${times.length}/${ids.length} module jobs · Window ${elapsed((last - first) / 1000)} · ` +
+      `${minutes.toFixed(1)} runner-minutes · Longest job ${entries[0].label} (${elapsed(times[0].seconds)})`, true);
+  }
+  await summary.addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();
 };
