@@ -222,9 +222,6 @@
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Fit PDF width</value>
   </data>
-  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
-    <value>Fix or discard the invalid source draft before navigating to a heading. The outline describes the last valid preview.</value>
-  </data>
   <data name="FixTheActiveXHTMLDraftBeforeChangingItsLanguage" xml:space="preserve">
     <value>Fix the active XHTML draft before changing its language.</value>
   </data>
@@ -713,9 +710,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>This finding describes committed content; its source has a pending draft. Apply or discard that draft and run Validation, or use its current source syntax diagnostics.</value>
-  </data>
-  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
-    <value>This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again.</value>
   </data>
   <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
     <value>This marker has no explicit anchor.</value>

@@ -455,4 +455,10 @@
   <data name="ShowBookContents" xml:space="preserve">
     <value>Book contents</value>
   </data>
+  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
+    <value>Fix or discard the invalid source draft before navigating to a heading. The outline describes the last valid preview.</value>
+  </data>
+  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
+    <value>This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again.</value>
+  </data>
 </root>

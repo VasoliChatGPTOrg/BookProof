@@ -222,9 +222,6 @@
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Uklopi širinu PDF-a</value>
   </data>
-  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
-    <value>Ispravite ili odbacite neispravan nacrt izvora pre prelaska na naslov. Pregled strukture opisuje poslednji ispravan pregled.</value>
-  </data>
   <data name="FixTheActiveXHTMLDraftBeforeChangingItsLanguage" xml:space="preserve">
     <value>Ispravite aktivni XHTML nacrt pre promene njegovog jezika.</value>
   </data>
@@ -713,9 +710,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>Ovaj nalaz opisuje potvrđeni sadržaj; njegov izvor ima nacrt na čekanju. Primenite ili odbacite taj nacrt i pokrenite Validaciju, ili koristite trenutnu dijagnostiku sintakse izvora.</value>
-  </data>
-  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
-    <value>Ovaj naslov se promenio ili je višeznačan u trenutnom nacrtu. Struktura knjige je osvežena; ponovo izaberite trenutni naslov.</value>
   </data>
   <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
     <value>Ova oznaka nema eksplicitno sidro.</value>

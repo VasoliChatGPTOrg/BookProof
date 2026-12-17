@@ -223,9 +223,6 @@
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Уклопи ширину PDF-а</value>
   </data>
-  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
-    <value>Исправите или одбаците неисправан нацрт извора пре преласка на наслов. Преглед структуре описује последњи исправан преглед.</value>
-  </data>
   <data name="FixTheActiveXHTMLDraftBeforeChangingItsLanguage" xml:space="preserve">
     <value>Исправите активни XHTML нацрт пре промене његовог језика.</value>
   </data>
@@ -714,9 +711,6 @@
   </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>Овај налаз описује потврђени садржај; његов извор има нацрт на чекању. Примените или одбаците тај нацрт и покрените Валидацију, или користите тренутну дијагностику синтаксе извора.</value>
-  </data>
-  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
-    <value>Овај наслов се променио или је вишезначан у тренутном нацрту. Структура књиге је освежена; поново изаберите тренутни наслов.</value>
   </data>
   <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
     <value>Ова ознака нема експлицитно сидро.</value>

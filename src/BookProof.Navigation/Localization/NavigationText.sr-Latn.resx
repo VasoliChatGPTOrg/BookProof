@@ -455,4 +455,10 @@
   <data name="ShowBookContents" xml:space="preserve">
     <value>Sadržaj knjige</value>
   </data>
+  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
+    <value>Ispravite ili odbacite neispravan nacrt izvora pre prelaska na naslov. Pregled strukture opisuje poslednji ispravan pregled.</value>
+  </data>
+  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
+    <value>Ovaj naslov se promenio ili je višeznačan u trenutnom nacrtu. Struktura knjige je osvežena; ponovo izaberite trenutni naslov.</value>
+  </data>
 </root>
