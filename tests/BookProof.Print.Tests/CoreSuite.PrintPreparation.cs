@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
