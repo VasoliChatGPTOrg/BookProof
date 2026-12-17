@@ -260,4 +260,7 @@
   <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
     <value>Датотеке профила штампе верзије {0} нису подржане.</value>
   </data>
+  <data name="CustomMarginRange" xml:space="preserve">
+    <value>Свака прилагођена маргина мора бити између 0 и {0} микрометара.</value>
+  </data>
 </root>

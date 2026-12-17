@@ -81,14 +81,21 @@ public static class PrintMargins
     /// </summary>
     public static string Custom( long top, long right, long bottom, long left, bool mirrored )
     {
-        long[] edges = [ top, right, bottom, left ];
-        if ( edges.Any( edge => edge is < 0 or > MaximumCustomEdgeMicrometers ) )
-        {
-            throw new ArgumentOutOfRangeException( nameof( top ), "A custom margin edge lies outside 0 to " + MaximumCustomEdgeMicrometers + " micrometers." );
-        }
-
-        var value = CustomPrefix + string.Join( CustomSeparator, edges.Select( edge => edge.ToString( CultureInfo.InvariantCulture ) ) );
+        var value = CustomPrefix + string.Join( CustomSeparator,
+            Edge( top, nameof( top ) ),
+            Edge( right, nameof( right ) ),
+            Edge( bottom, nameof( bottom ) ),
+            Edge( left, nameof( left ) ) );
         return mirrored ? value + CustomSeparator + MirroredSuffix : value;
+
+        static string Edge( long edge, string parameter )
+        {
+            if ( edge is < 0 or > MaximumCustomEdgeMicrometers )
+            {
+                throw new ArgumentOutOfRangeException( parameter, edge, ErrorText.Format( PrintModelText.CustomMarginRange, MaximumCustomEdgeMicrometers ) );
+            }
+            return edge.ToString( CultureInfo.InvariantCulture );
+        }
     }
 
     /// <summary>The margins a custom value states, or null for any other text or an edge outside the limits.</summary>

@@ -259,4 +259,7 @@ Ove datoteke sadrže podešavanja štampe, provere upisanog PDF-a, njegove fonto
   <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
     <value>Datoteke profila štampe verzije {0} nisu podržane.</value>
   </data>
+  <data name="CustomMarginRange" xml:space="preserve">
+    <value>Svaka prilagođena margina mora biti između 0 i {0} mikrometara.</value>
+  </data>
 </root>

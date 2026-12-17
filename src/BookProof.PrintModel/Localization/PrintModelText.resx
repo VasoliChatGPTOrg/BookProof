@@ -259,4 +259,7 @@ These files hold the print settings, the checks of the written PDF, its fonts, p
   <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
     <value>Print profile files of version {0} are not supported.</value>
   </data>
+  <data name="CustomMarginRange" xml:space="preserve">
+    <value>Each custom margin must be between 0 and {0} micrometers.</value>
+  </data>
 </root>

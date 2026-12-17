@@ -6,6 +6,25 @@ namespace Vipl.BookProof.PrintModel.Tests;
 /// <summary>Issue #416 (margin presets, mirrored book margins, gutter and page setup): the documented presets and editable custom margins.</summary>
 public sealed partial class PrintModelSuite
 {
+    // #416, #670. Invalid custom margins must identify the actual edge and report the localized limit.
+    [ Theory ]
+    [ InlineData( 0, "top" ) ]
+    [ InlineData( 1, "right" ) ]
+    [ InlineData( 2, "bottom" ) ]
+    [ InlineData( 3, "left" ) ]
+    public void IdentifiesInvalidMargin( int index, string parameter )
+    {
+        var edges = new long[ 4 ];
+        foreach ( var invalid in new[] { - 1L, PrintMargins.MaximumCustomEdgeMicrometers + 1 } )
+        {
+            edges[ index ] = invalid;
+            var failure = Assert.Throws<ArgumentOutOfRangeException>( parameter,
+                () => PrintMargins.Custom( edges[ 0 ], edges[ 1 ], edges[ 2 ], edges[ 3 ], false ) );
+            Assert.Equal( invalid, failure.ActualValue );
+            Assert.Contains( ErrorText.Format( PrintModelText.CustomMarginRange, PrintMargins.MaximumCustomEdgeMicrometers ), failure.Message );
+        }
+    }
+
     // #416: "Word-compatible Normal (1 in each), Narrow (0.5 in each), Moderate (1 in top/bottom, .75 in sides), Wide
     // (1 in top/bottom, 2 in sides), Mirrored and legacy Office-style where verified; explicit metric symmetric presets
     // (5/10/15/20/25/30 mm)". Values are those of Word's margin gallery; the presets are conventions, not ISO standards.
@@ -15,8 +34,14 @@ public sealed partial class PrintModelSuite
         Assert.Equal( PrintMargins.All.Length, PrintMargins.All.Select( preset => preset.Id ).Distinct( StringComparer.Ordinal ).Count() );
         Assert.Equal( new PrintMarginPreset( "office-2003", 25_400, 31_750, 25_400, 31_750, false ), PrintMargins.Find( "office-2003" ) );
         Assert.Equal( new PrintMarginPreset( "word-mirrored", 25_400, 25_400, 25_400, 31_750, true ), PrintMargins.Find( "word-mirrored" ) );
-        Assert.True( new[] { 5, 10, 15, 20, 25, 30 }.All( millimeters => PrintMargins.Find( "metric-" + millimeters ) is { Mirrored: false } preset
-            && new[] { preset.Top, preset.Right, preset.Bottom, preset.Left }.All( edge => edge == millimeters * 1_000L ) ),
+        Assert.True( new[]
+        {
+            5, 10, 15, 20, 25, 30
+        }.All( millimeters => PrintMargins.Find( "metric-" + millimeters ) is { Mirrored: false } preset
+            && new[]
+            {
+                preset.Top, preset.Right, preset.Bottom, preset.Left
+            }.All( edge => edge == millimeters * 1_000L ) ),
             "A metric preset is not symmetric at the millimeters it names" );
     }
 
