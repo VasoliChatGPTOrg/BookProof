@@ -1,3 +1,4 @@
+using Xunit;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.StyleEngine.Tests;
@@ -19,13 +20,8 @@ public abstract class StyleFixtureSuite : BookFixtureSuite
         await session.UndoAsync();
         Check( await HistoryMatchesAsync( session.Project.After!, before ) && ( !onlyEdit || !session.CanUndo ), "One Undo did not restore the complete preceding book" );
         await session.RedoAsync();
-        CheckDirectValue( session.Project.After!, selector, CssProperties.FontFamily, CssFontFamilies.Monospace, "Redo lost the requested font" );
+        Assert.Equal( CssFontFamilies.Monospace, DirectValue( session.Project.After!, selector, CssProperties.FontFamily ) );
     }
-
-    /// <summary>Checks the computed value of a property on the first element the selector finds.</summary>
-    protected static void CheckDirectValue( Book book, string selector, string property, string expected, string message )
-        => Check( DirectValue( book, selector, property ) == expected, message );
-
 
     /// <summary>A session on a two-chapter revision that already has the managed named-styles stylesheet, with the same book as the original.</summary>
     protected static async Task<EditingSession> DirectFixture( string? body = null, string css = "", ( string Path, string Body )[]? additional = null )
@@ -65,12 +61,5 @@ public abstract class StyleFixtureSuite : BookFixtureSuite
         var source = session.Project.After!.GetDocumentSource( path );
         var start = source.IndexOf( text + "<", StringComparison.Ordinal );
         return new( path, source, start, start + text.Length );
-    }
-
-    /// <summary>A current selection of one paragraph of the fixture's first chapter.</summary>
-    protected static ParagraphSelection PromotionParagraph( EditingSession session, int index = 0 )
-    {
-        var buffer = session.Open( BookSide.Revision, "a.xhtml" );
-        return new( buffer.Side, buffer.Path, index, buffer.Revision );
     }
 }

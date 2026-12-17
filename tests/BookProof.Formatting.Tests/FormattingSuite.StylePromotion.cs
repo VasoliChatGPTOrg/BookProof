@@ -9,6 +9,13 @@ namespace Vipl.BookProof.Formatting.Tests;
 // module took over the style domain (#677); their assertions are unchanged.
 public sealed partial class FormattingSuite
 {
+    /// <summary>A current selection of one paragraph of the fixture's first chapter.</summary>
+    private static ParagraphSelection PromotionParagraph( EditingSession session, int index = 0 )
+    {
+        var buffer = session.Open( BookSide.Revision, "a.xhtml" );
+        return new( buffer.Side, buffer.Path, index, buffer.Revision );
+    }
+
     // #667. Dialog and direct promotion both start with an explicit font and independent color.
     private static async Task<EditingSession> LocallyFormattedParagraphAsync()
     {
@@ -105,7 +112,7 @@ public sealed partial class FormattingSuite
 
         Assert.True( ReferenceEquals( revision, session.Project.After ), "An unsupported promotion replaced the book" );
         await session.UpdateStyleFromSelectionAsync( preview, PromotedFont, ct: TestContext.Current.CancellationToken );
-        CheckDirectValue( session.Project.After!, "#two", CssProperties.FontFamily, CssFontFamilies.Monospace, "The explicit choice for a mixed value was not honored" );
+        Assert.Equal( CssFontFamilies.Monospace, DirectValue( session.Project.After!, "#two", CssProperties.FontFamily ) );
     }
 
     [ Fact( DisplayName = "A relative declaration remains local when removing it would change inherited computed appearance" ) ]
