@@ -4,6 +4,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
+using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Review.Tests;
@@ -12,6 +13,36 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        // #656 and TD-67. A delayed automatic alignment must not replace a command result on the status bar.
+        await Test( "Synchronization reports only manual results and updates the selected group without a PDF host",
+            () =>
+        {
+            var session = new EditingSession();
+            using var services = ModuleComposition.Build( new ServiceCollection(), [ new SynchronizationModule() ] );
+            using var scope = new SessionScope<EditingSession>( services.GetRequiredService<IServiceScopeFactory>(), session );
+            var cancellations = 0;
+            var refreshes = 0;
+            var companionUpdates = 0;
+            var stops = 0;
+            var status = "saved";
+            var feedback = new SyncPresentation( scope.Find<SynchronizationSession>, () => cancellations ++, () => refreshes ++,
+                () => companionUpdates ++, () => stops ++, message => status = message );
+            feedback.ShowResult( "followed", false );
+            Check( feedback.Detail == "followed" && status == "saved" );
+            feedback.ShowResult( "aligned", true );
+            Check( feedback.Detail == "aligned" && status == "aligned" );
+            feedback.SelectMode( SynchronizationMode.Locked );
+            Check( feedback.Detail == ReviewText.SyncAutomaticNavigation && session.Workspace.SyncScrolling );
+            feedback.SelectGroup( SyncPanes.Books, _ => "books" );
+            Check( cancellations == 2 && companionUpdates == 1 && !session.Workspace.FollowPdf );
+            session.Workspace.SmoothSync = true;
+            feedback.ToggleSmoothing( session.Workspace );
+            Check( stops == 1 && refreshes == 5 && status == ReviewText.SmoothSyncOff );
+            feedback.Clear();
+            Check( feedback.Detail is null );
+            return Task.CompletedTask;
+        } );
+
         await SplitComparison();
 
         await SourceComparisons();

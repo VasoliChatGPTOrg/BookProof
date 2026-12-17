@@ -587,4 +587,22 @@ Revision: {5}</value>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>The selected change no longer has a unique original anchor. Select a current change.</value>
   </data>
+  <data name="SyncAutomaticNavigation" xml:space="preserve">
+    <value>Navigation in a selected source follows automatically.</value>
+  </data>
+  <data name="SyncIndependentPositions" xml:space="preserve">
+    <value>Positions remain independent until Sync now.</value>
+  </data>
+  <data name="Sync2" xml:space="preserve">
+    <value>{0} sync · {1}</value>
+  </data>
+  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
+    <value>Sync group: {0} · excluded panes remain independent</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Synchronized panes glide to the passage of the leading pane.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Synchronized panes show the passage of the leading pane at once.</value>
+  </data>
 </root>
