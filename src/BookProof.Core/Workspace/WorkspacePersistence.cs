@@ -87,7 +87,7 @@ public sealed partial class WorkspaceState
         CssTransformRules = saved?.CssTransformRules,
         HtmlTransformRules = saved?.HtmlTransformRules,
         AutomationPlan = saved?.AutomationPlan,
-        Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
+        Bookmarks = BookmarkStorage.Restore( saved?.Bookmarks ),
         Annotations = ReadingAnnotations.Restore( saved?.Annotations is { IsDefault: false } annotations ? annotations : null ),
         Ink = ReadingInk.Restore( saved?.Ink is { IsDefault: false } ink ? ink : null ),
         AnnotationDisplay = AnnotationDisplay.Restore( saved?.AnnotationDisplay ),

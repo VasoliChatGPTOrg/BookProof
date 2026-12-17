@@ -88,7 +88,7 @@ public sealed partial class WorkspaceState
             Documents[ ViewKey( side, to ) ] = view;
         }
 
-        BookBookmarks.Rename( Bookmarks, side, from, to );
+        BookmarkStorage.Rename( Bookmarks, side, from, to );
         Annotations = ReadingAnnotations.Rename( Annotations, side, from, to );
         Ink = ReadingInk.Rename( Ink, side, from, to );
     }

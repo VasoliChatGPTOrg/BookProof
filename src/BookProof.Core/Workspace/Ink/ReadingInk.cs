@@ -73,7 +73,7 @@ public static class ReadingInk
     /// Where a stroke's block is now, with the same certainty states as bookmarks. A stroke whose block text is gone is
     /// an orphan: it is reported as missing and never drawn over other text.
     /// </summary>
-    public static BookmarkPlace Resolve( InkStroke stroke, string? source ) => BookBookmarks.ResolveText( stroke.Offset, stroke.Length, stroke.Excerpt, source );
+    public static BookmarkPlace Resolve( InkStroke stroke, string? source ) => BookmarkPlace.ResolveText( stroke.Offset, stroke.Length, stroke.Excerpt, source );
 
     /// <summary>The strokes of one resource in one book, in the order they were drawn.</summary>
     public static IEnumerable<InkStroke> In( IEnumerable<InkStroke> strokes, BookSide side, string path, string? book ) =>

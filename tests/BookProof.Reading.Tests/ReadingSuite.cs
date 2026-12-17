@@ -33,6 +33,7 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await BookmarkChecks();
         await ReadingToolsWithoutEditor( factory );
         await ReadingSettings();
 

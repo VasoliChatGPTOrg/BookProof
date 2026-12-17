@@ -70,7 +70,7 @@ public static class ReadingAnnotations
 
     /// <summary>Where an annotation's text is now, with the same certainty states as bookmarks.</summary>
     public static BookmarkPlace Resolve( ReadingAnnotation annotation, string? source ) =>
-        BookBookmarks.ResolveText( annotation.Offset, annotation.Length, annotation.Excerpt, source );
+        BookmarkPlace.ResolveText( annotation.Offset, annotation.Length, annotation.Excerpt, source );
 
     /// <summary>The annotations of one resource in one book, in source order of their recorded ranges.</summary>
     public static IEnumerable<ReadingAnnotation> In( IEnumerable<ReadingAnnotation> annotations, BookSide side, string path, string? book ) =>

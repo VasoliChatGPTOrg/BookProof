@@ -1195,7 +1195,7 @@ internal sealed partial class CoreSuite
                 {
                     var book = await Html( body );
                     var document = book.Documents.Single().Path;
-                    var mark = BookBookmarks.Create( BookSide.Revision, document, book.Documents.Single().Serialize(), 0, 4 );
+                    BookBookmark mark = new( "saved", BookSide.Revision, document, 0, 4, Path.GetFileName( document ), book.Documents.Single().Serialize()[ .. 4 ] );
                     await new ReviewProject
                     {
                         After = book,
