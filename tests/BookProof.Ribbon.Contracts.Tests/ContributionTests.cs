@@ -1,5 +1,4 @@
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Ribbon;
 using Xunit;
 
 namespace Vipl.BookProof.Ribbon.Contracts.Tests;
