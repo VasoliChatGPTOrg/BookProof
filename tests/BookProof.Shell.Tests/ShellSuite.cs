@@ -705,17 +705,18 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             CommandRouter router = new( () => null, () => [] );
             const string pane = "module-glossary";
             string? selected = null;
-            Task Select( string id )
-            {
-                selected = id;
-                return Task.CompletedTask;
-            }
-
             PanelToggles.Register( router, Select, _ => null, [ pane ] );
             DockCommands.Register( router, [ pane ], ( action, id ) => Select( action + ":" + id ), () => null );
             Check( await router.ExecuteAsync( "toggle-panel:module-glossary" ) is null && selected == pane );
             Check( await router.ExecuteAsync( "tool:hide:module-glossary" ) is null && selected == "hide:" + pane );
             Check( !router.HasHandler( "toggle-panel:module-other" ) && !router.HasHandler( "tool:hide:module-other" ) );
+            return;
+
+            Task Select( string id )
+            {
+                selected = id;
+                return Task.CompletedTask;
+            }
         } );
 
         // #646 and #632 (31a8580e). A pane name needs an explicit focus command in one of the two original groups.
