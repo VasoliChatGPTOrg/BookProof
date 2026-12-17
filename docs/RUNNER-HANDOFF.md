@@ -6,6 +6,31 @@ checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are Englis
 Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
 StudioWindow is the only production UI. Commit and push each completed change.
 
+## Work released to other runners at c53f2713
+
+The following open issues are available for independent work after the handoff.
+Each link points to prior evidence. Check live assignment and the latest issue
+comments before claiming work. Existing acceptance criteria still apply.
+The modularization runner retains #643, the StudioWindow extraction in #581
+and the PrintModel and PrintSetup boundaries in #699 and #700.
+
+| Issue | Area | First check |
+| --- | --- | --- |
+| [#393](https://github.com/VasoliChatGPTOrg/BookProof/issues/393#issuecomment-7658967258) | Bibliography | Exercise insertion and replacement with a real cited subset, explicit uncited items and a manually authored bibliography. |
+| [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444#issuecomment-7645887770) | Print profiles | Recheck typed assets and rule execution on an output copy against current PrintModel and PrintSetup. |
+| [#464](https://github.com/VasoliChatGPTOrg/BookProof/issues/464#issuecomment-7644882849) | Review table | Run keyboard and narrow-panel regressions against the current Findings package. |
+| [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470#issuecomment-7674063909) | Validation ribbon | Verify cancellation, counters and next/previous targets when switching contexts during inspection. |
+| [#516](https://github.com/VasoliChatGPTOrg/BookProof/issues/516#issuecomment-7643956079) | Native graphics | Verify all seven desktop packages on a common descendant with the current pins. |
+| [#518](https://github.com/VasoliChatGPTOrg/BookProof/issues/518#issuecomment-7436943275) | Mobile and browser runtimes | Read current platform targets before changing minima. |
+| [#543](https://github.com/VasoliChatGPTOrg/BookProof/issues/543#issuecomment-7643329170) | Rider inspection policy | Compare the pinned Rider settings, InspectCode and Qodana on the same current revision. |
+| [#575](https://github.com/VasoliChatGPTOrg/BookProof/issues/575#issuecomment-7644650998) | Mobile execution | Run the demo on Android and iPhone/iPad simulators. |
+| [#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588#issuecomment-7666856960) | Print columns and anchors | Run current Print tests with long multiline and hyphenated content across columns. |
+| [#602](https://github.com/VasoliChatGPTOrg/BookProof/issues/602#issuecomment-7674063939) | Versioned findings | Verify provider identity, versions, workspace isolation and cancellation across review, proofing and accessibility. |
+| [#617](https://github.com/VasoliChatGPTOrg/BookProof/issues/617#issuecomment-7665990092) | macOS narrow header | Run the hosted macOS dark-theme 980 DIP case. |
+| [#669](https://github.com/VasoliChatGPTOrg/BookProof/issues/669#issuecomment-7807589972) | Accessibility announcements | Verify both the expired continuation and the selection/save/caret/zoom sequence on a hosted desktop GUI job containing the fix. |
+| [#696](https://github.com/VasoliChatGPTOrg/BookProof/issues/696#issuecomment-7615460999) | Required analyzers | Check the current integrated workflow when optional ancestors skip. |
+| [#698](https://github.com/VasoliChatGPTOrg/BookProof/issues/698#issuecomment-7807589310) | Print comparison availability | Reproduce starting without an Original and then making comparison available. |
+
 ## Verification for agents
 
 The GitHub **Build BookProof** workflow is the verification environment. Push,
