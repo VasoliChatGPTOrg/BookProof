@@ -28,7 +28,6 @@
     <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Projection/BookProof.Projection.csproj" />
     <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentModel" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
   </ItemGroup>
   <Import Project="GenerateStudioModules.targets" />
 </Project>

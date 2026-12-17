@@ -114,3 +114,22 @@ test('private test edits preserve the binary dependency graph', () => {
   files['src/A/Impl.cs'] = ['100644', 'changed'];
   assert.notEqual(snapshot()[1].version, downstream.version);
 });
+
+// #643 and #671. Editing and review engines must not invalidate the read-only edition.
+test('reader packages and the reading contract survive style and review engine changes', () => {
+  const registry = require('../../../build/modules.json');
+  const projects = registry.modules.flatMap(entry => [entry, ...entry.tests]).concat(registry.contracts);
+  const files = Object.fromEntries(projects.map(entry => [entry.project, ['100644', 'original']]));
+  const initial = plan(registry, files);
+  const reader = result => result.contracts.find(entry => entry.id === 'reading-edition').key;
+  const fingerprint = (result, name) => result.modules.find(entry => entry.id === 'BookProof.Module.' + name).fingerprint;
+  for (const engine of ['StyleEngine', 'ReviewEngine']) {
+    const project = registry.modules.find(entry => entry.id === 'BookProof.Module.' + engine).project;
+    const changed = plan(registry, {...files, [project]: ['100644', 'edited']});
+    assert.notEqual(fingerprint(changed, engine), fingerprint(initial, engine));
+    for (const name of ['DocumentSurfaces', 'EditorSurfaces', 'Reading', 'Workspaces.Reading']) {
+      assert.equal(fingerprint(changed, name), fingerprint(initial, name), engine + ' invalidated ' + name);
+    }
+    assert.equal(reader(changed), reader(initial), engine);
+  }
+});

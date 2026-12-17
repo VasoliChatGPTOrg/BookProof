@@ -5,7 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
@@ -17,7 +16,6 @@
     <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../BookProof.PrintModel/BookProof.PrintModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />

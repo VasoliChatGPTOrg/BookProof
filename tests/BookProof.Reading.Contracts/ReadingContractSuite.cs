@@ -328,7 +328,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         foreach ( var excluded in new[]
             {
                 "BookProof.App", "BookProof.EditorSurfaces", "BookProof.SourceEditing", "BookProof.BlockEditing", "BookProof.Review", "BookProof.ReviewEngine",
-                "BookProof.Print", "BookProof.PrintModel", "BookProof.PrintSetup", "BookProof.PdfEvidence",
+                "BookProof.StyleEngine", "BookProof.Print", "BookProof.PrintModel", "BookProof.PrintSetup", "BookProof.PdfEvidence",
                 "BookProof.Zotero", "BookProof.Zotero.Desktop", "AvaloniaEdit", "PDFtoImage", "PeachPDF"
             } )
         {

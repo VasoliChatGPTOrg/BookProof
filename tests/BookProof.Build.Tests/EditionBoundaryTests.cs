@@ -25,7 +25,7 @@ public sealed class EditionBoundaryTests
         var studio = References( "src/BookProof.App/Startup/StudioModules.targets" );
         string[] names = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Ribbon", "DocumentNavigation",
             "EpubNavigation", "DocumentSurfaces", "Preferences", "Shell", "Reading", "Workspaces.Reading",
-            "PortableStorage", "BookModel", "SourceModel", "Projects", "WorkspaceModel", "Markup", "Validation", "Projection", "TextComparison", "DocumentModel", "StyleEngine" ];
+            "PortableStorage", "BookModel", "SourceModel", "Projects", "WorkspaceModel", "Markup", "Validation", "Projection", "TextComparison", "DocumentModel" ];
         Assert.Equal( names.Select( name => Prefix + name ).Order(), reader.Keys.Order() );
         Assert.Equal( reader.Keys.Order(), contract.GetProperty( "dependencies" ).EnumerateArray().Select( item => item.GetString() ).Order() );
         foreach ( var ( id, reference ) in reader )

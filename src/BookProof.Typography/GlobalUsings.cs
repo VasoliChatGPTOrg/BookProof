@@ -1,5 +1,4 @@
 global using System.Collections.Immutable;
-global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Markup;
 global using Vipl.BookProof.DocumentModel;

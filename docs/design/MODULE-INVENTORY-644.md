@@ -106,7 +106,7 @@ Removing 17 direct production references, including all 12 workspace
 projects, leaves 40 direct Core dependencies in the combined test and
 production graph. Publishing still tests with shared document fixtures.
 Following reverse dependencies including tests reaches 56 packages from
-Core, 35 from Composition, 17 from TextComparison and 11 from ReviewEngine,
+Core, 35 from Composition, 17 from TextComparison, 7 from StyleEngine and 7 from ReviewEngine,
 counting each owner. The review-transactions contract tests revision identity
 and undo after EPUB moves, style changes and review corrections against the
 combined packages. Changing review commands invalidates the contract while
@@ -120,8 +120,9 @@ The generated Reading composition includes Core, Composition, UI, Preferences,
 Shell, DocumentSurfaces, DocumentNavigation, EpubNavigation, Ribbon.Contracts,
 Ribbon, Reading and Workspaces.Reading. It also includes PortableStorage,
 BookModel, SourceModel, Projects, WorkspaceModel, Markup, Validation,
-Projection, TextComparison, DocumentModel and StyleEngine. The reader uses
-text alignment without ReviewEngine. Its contract checks the package list,
+Projection, TextComparison and DocumentModel. The reader uses
+text alignment without ReviewEngine and displays documents without the
+StyleEngine editing package. Its contract checks the package list,
 output assemblies, profile paths, opening, search and bookmarks. The edition
 manifest selects the profile directory. Shell applies that directory to
 appearance, language and recent files. Feature packages use IWorkspacePreferences
