@@ -1288,7 +1288,7 @@ took 455 seconds. Qodana ran for 132.86 seconds on production code and
 62.75 seconds on tests. Executing all eight checks against the package
 took 1.43 seconds. These measurements describe the observed jobs and
 include runner variability. The remaining 22 packages needed no new
-inspections. Use `scripts/module_timings.py --split-scopes` with the saved
+inspections. Use `node scripts/module-timings.cjs --split-scopes` with the saved
 job records and logs to reproduce the matrix and phase measurements.
 
 ### Tracking the cost of a shared dependency

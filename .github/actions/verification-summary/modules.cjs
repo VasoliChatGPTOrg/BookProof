@@ -15,11 +15,23 @@ function outcome(job) {
   if (job.conclusion !== 'success') return job.conclusion || job.status || 'Unknown';
   const step = name => job.steps?.find(item => item.name === name)?.conclusion;
   if (step(verification) === 'success') return 'Passed';
-  if (step(verification) === 'skipped' && step(receipt) === 'success') return 'Verified cache';
+  if (step(verification) === 'skipped' && step(receipt) === 'success' &&
+      step('Publish verified package for dependent modules') === 'success') return 'Verified cache';
   return 'No fresh evidence';
 }
 
-module.exports = async ({github, context, core}, ids, results) => {
+function verifiedOwners(registry, jobs) {
+  const verified = new Set(registry.modules.map(m => m.id)
+    .filter(id => ['Passed', 'Verified cache'].includes(outcome(jobs.get(id)))));
+  const areas = Object.entries(registry.functional_owners);
+  const covered = areas.filter(([, ids]) => ids.length && ids.every(id => verified.has(id))).map(([area]) => area);
+  return {
+    covered,
+    summary: `Verified packages ${verified.size}/${registry.modules.length} · Functional areas with all package checks green ${covered.length}/${areas.length}. Scope and integration require separate evidence.`
+  };
+}
+
+module.exports = async ({github, context, core}, ids, results, registry) => {
   // A missing, skipped or failed dependency must stop promotion even when the reporting API is unavailable.
   if (results.length < 2 || results.some(result => result !== 'success')) {
     core.setFailed('Module verification is incomplete. The package composition cannot be promoted.');
@@ -42,6 +54,7 @@ module.exports = async ({github, context, core}, ids, results) => {
   const states = Map.groupBy(rows, row => row[1]);
   const totals = Array.from(states, ([state, entries]) => `${state} · ${entries.length}`);
   const summary = core.summary.addHeading('Module verification', 2).addRaw(totals.join(' | '), true);
+  if (registry) summary.addRaw('\n' + verifiedOwners(registry, byId).summary, true);
   const times = entries.map(entry => entry.time).filter(Boolean);
   if (times.length) {
     const first = Math.min(...times.map(time => time.start));
@@ -52,3 +65,5 @@ module.exports = async ({github, context, core}, ids, results) => {
   }
   await summary.addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();
 };
+
+Object.assign(module.exports, {outcome, suffix, timing, verifiedOwners});

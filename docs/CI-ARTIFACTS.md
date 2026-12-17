@@ -175,9 +175,9 @@ Pass additional pages as separate JSON files when the response reports more jobs
 gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
 mkdir -p timings
 gh api "repos/{owner}/{repo}/actions/jobs/$JOB_ID/logs" > "timings/$JOB_ID.log"
-python3 scripts/module_timings.py jobs.json --logs timings
-python3 scripts/module_timings.py jobs.json --logs timings --split-scopes
-python3 scripts/module_timings.py jobs.json --owners
+node scripts/module-timings.cjs jobs.json --logs timings
+node scripts/module-timings.cjs jobs.json --logs timings --split-scopes
+node scripts/module-timings.cjs jobs.json --owners
 ```
 
 The optional `--owners` view reads the manifest from the tested Git commit.

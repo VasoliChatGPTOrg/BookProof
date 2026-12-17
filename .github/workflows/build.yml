@@ -764,9 +764,9 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
         with:
           script: |
-            const ids = require('./build/modules.json').modules.map(item => item.id);
+            const registry = require('./build/modules.json');
             await require('./.github/actions/verification-summary/modules.cjs')(
-              {github, context, core}, ids, JSON.parse(process.env.RESULTS));
+              {github, context, core}, registry.modules.map(item => item.id), JSON.parse(process.env.RESULTS), registry);
       - name: Collect this run's verified packages
         uses: actions/download-artifact@v7
         with:

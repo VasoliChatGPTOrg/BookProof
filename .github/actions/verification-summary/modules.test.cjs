@@ -6,7 +6,8 @@ const report = require('./modules.cjs');
 const job = (id, conclusion, verification) => ({
   id: 17, name: id + ' / Cleanup, quality, tests and package', conclusion,
   steps: [{name: 'Clean, inspect, build and test the module', conclusion: verification},
-    {name: 'Verify cached package and its tested dependencies', conclusion: 'success'}]
+    {name: 'Verify cached package and its tested dependencies', conclusion: 'success'},
+    {name: 'Publish verified package for dependent modules', conclusion: 'success'}]
 });
 
 async function summary(jobs, results) {
