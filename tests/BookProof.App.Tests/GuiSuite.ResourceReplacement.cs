@@ -128,7 +128,7 @@ internal sealed partial class GuiSuite
             void SettlePreview()
             {
                 Dispatcher.UIThread.RunJobs();
-                Pump( studio.ResourcePreviewTask );
+                Pump( studio.WhenIdleAsync() );
                 Dispatcher.UIThread.RunJobs();
             }
 

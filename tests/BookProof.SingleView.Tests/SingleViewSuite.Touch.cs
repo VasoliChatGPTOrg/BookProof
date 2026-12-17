@@ -179,7 +179,8 @@ internal sealed partial class SingleViewSuite
         var finger = new Pointer( Pointer.GetNextFreeId(), PointerType.Touch, true );
         var point = new PointerPointProperties( RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed );
         host.RaiseEvent( new PointerPressedEventArgs( host, finger, view, new( 10, 10 ), 0, point, KeyModifiers.None ) );
-        Wait( () => studio.FormFactorRefreshTask );
+        var idle = studio.WhenIdleAsync();
+        Wait( () => idle );
         Settle( view );
         Assert.True( host.FormFactor == WorkspaceFormFactor.Tablet && studio.Classes.Contains( StudioClasses.Touch ), "A touch did not choose the tablet layout" );
         Assert.True( StudioLayout.Number( "Ribbon.SmallCommandSize", studio ) > StudioLayout.Number( "Ribbon.SmallCommandSize" ), "The tablet layout kept the desktop ribbon metrics" );

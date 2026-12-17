@@ -4,9 +4,8 @@ public sealed partial class StudioWindow
 {
     private ExplorerResource? _inspectedResource;
     private ResourcePreviewPresenter? _resourcePreview;
-    private ResourcePreviewPresenter PreviewPresenter => _resourcePreview ??= new( _inspector.ResourcePreview, _inspector.ResourceStatus );
 
-    internal Task ResourcePreviewTask => _resourcePreview?.Loading ?? Task.CompletedTask;
+    private ResourcePreviewPresenter PreviewPresenter => _resourcePreview ??= new( _inspector.ResourcePreview, _inspector.ResourceStatus );
 
     private void RegisterResourceCommands() => _commandRouter.Register( "replace-resource", ReplaceInspectedResourceAsync, ResourceReplacementUnavailable );
 
@@ -51,6 +50,7 @@ public sealed partial class StudioWindow
         }
 
         PreviewPresenter.Show( selected.Side, resource, book.Resources[ resource.Path ] );
+        _ = TrackStarted( PreviewPresenter.Loading );
         if ( !reveal )
             return;
         State.InspectorHidden = false;

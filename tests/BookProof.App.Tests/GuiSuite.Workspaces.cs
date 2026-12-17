@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
             WorkspaceFormFactors.Apply( studio.Resources, WorkspaceFormFactor.Phone );
             studio.Classes.Add( StudioClasses.Touch );
             studio.ApplyFormFactor( WorkspaceFormFactor.Phone );
-            Pump( studio.FormFactorRefreshTask );
+            Pump( studio.WhenIdleAsync() );
             CheckChoices( 480 );
             CheckChoices( 320 );
         }

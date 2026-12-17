@@ -25,6 +25,19 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-17 (midnight) — TD-87: resource preview and form factor
+
+- **Two more hooks retire.** `ResourcePreviewTask`: the window tracks the preview that `ShowResourceInspection` starts
+  (`TrackStarted( PreviewPresenter.Loading )`), so the replacement check waits with `WhenIdleAsync`.
+  `FormFactorRefreshTask` only stored the rebuild that `Events.Start` already counts; the property is gone and the App
+  and SingleView touch checks wait for the idle window. No assertion changed.
+- **Kept on purpose:** `PreviewUpdateTask` and `PdfTextTask` start inside modules from buffer and PDF events and are
+  also used by SingleView startup and source coordinates; `BackgroundStyleTask` follows every command, so waiting for
+  it everywhere would change the timing of all checks; `DraftReviewTask`, `PositionStatusTask`, `SelectedChangeTask`
+  and `SearchTask` are compared by reference to check intermediate states.
+- **Other open items without an owner checked:** TD-79/81/83/84/85/86 (#632–#639) are on main and only wait for
+  closure evidence; #669 waits for a hosted GUI job containing ce1d929b, like TD-87.
+
 ## 2026-12-17 (late night) — TD-87: DOM inspector and CSS rule links
 
 - **Two more hooks retire.** `DomStructureTask` (EpubStructure's `DomInspector.Navigation`) and `CssSourceTask`
