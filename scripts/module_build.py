@@ -778,7 +778,7 @@ def main():
                    'has_contract_tests': 'true' if composition['contracts'] else 'false',
                    'contract_matrix': json.dumps([{'id': t['id']} for t in composition['contracts']]),
                    'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}
-        print(f"{len(composition['modules'])} registered modules")
+        print(json.dumps(composition))
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
                 for name, value in outputs.items():

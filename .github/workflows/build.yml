@@ -75,6 +75,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
       module_key: ${{ steps.module-plan.outputs.key }}
+      snapshot: ${{ steps.impact.outputs.snapshot }}
       has_macos_module_tests: ${{ steps.module-plan.outputs.has_macos_module_tests }}
       macos_module_matrix: ${{ steps.module-plan.outputs.macos_module_matrix }}
       has_contract_tests: ${{ steps.module-plan.outputs.has_contract_tests }}
@@ -116,7 +117,7 @@ jobs:
         id: module-plan
         run: |
           python3 scripts/module_matrix.py workflow
-          python3 scripts/module_build.py plan
+          python3 scripts/module_build.py plan > "$RUNNER_TEMP/module-plan.json"
       - name: Restore the last complete package plan for comparison
         uses: actions/cache/restore@v5
         with:
@@ -130,7 +131,13 @@ jobs:
           echo "## BookProof $BUILD_VERSION" >> "$GITHUB_STEP_SUMMARY"
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
-          python3 scripts/module_impact.py compare >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare planned versions with the last verified batch
+        id: impact
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const plan = require(process.env.RUNNER_TEMP + '/module-plan.json');
+            await require('./.github/actions/verification-summary/impact.cjs').compare(core, plan);
       - name: Report tracked source ownership
         uses: actions/github-script@v9
         with:
@@ -784,7 +791,14 @@ jobs:
           if-no-files-found: error
       - name: Record the complete verified module plan
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: python3 scripts/module_impact.py record
+        uses: actions/github-script@v9
+        env:
+          SNAPSHOT: ${{ needs.prepare.outputs.snapshot }}
+        with:
+          script: |
+            const lock = require('./.bookproof/modules/composition.lock.json');
+            require('./.github/actions/verification-summary/impact.cjs').record(
+              JSON.parse(process.env.SNAPSHOT), lock, context.sha);
       - name: Retain the comparison baseline for the next batch
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
