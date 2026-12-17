@@ -1,6 +1,6 @@
-using static Vipl.BookProof.Core.XmlVocabulary;
+using static Vipl.BookProof.SourceEditing.XmlVocabulary;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>The SVG and MathML elements an EPUB content document or image commonly uses.</summary>
 internal static class GraphicsVocabulary

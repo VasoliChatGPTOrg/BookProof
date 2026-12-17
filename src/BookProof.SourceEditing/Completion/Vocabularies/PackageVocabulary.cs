@@ -1,6 +1,6 @@
-using static Vipl.BookProof.Core.XmlVocabulary;
+using static Vipl.BookProof.SourceEditing.XmlVocabulary;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>The EPUB package document (OPF) and the Dublin Core elements its metadata holds.</summary>
 internal static class PackageVocabulary

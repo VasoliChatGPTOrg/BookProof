@@ -1,15 +1,15 @@
-using static Vipl.BookProof.Core.XmlVocabulary;
+using static Vipl.BookProof.SourceEditing.XmlVocabulary;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>The EPUB 2 navigation document (NCX) and the structural semantics <c>epub:type</c> names in content documents.</summary>
-public static class NavigationVocabulary
+internal static class NavigationVocabulary
 {
     private static readonly string[] Label = [ "text", "audio", "img" ];
     private static readonly XmlAttributeRule[] Ordered = [ Attribute( "class" ), Attribute( "playOrder" ) ];
 
     /// <summary>The EPUB Structural Semantics Vocabulary terms a content document names in <c>epub:type</c>.</summary>
-    public static readonly string[] StructuralSemantics =
+    internal static readonly string[] StructuralSemantics =
     [
         "abstract",
         "acknowledgments",

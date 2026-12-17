@@ -10,8 +10,8 @@ public static class EpubFormat
     private const string LegacyHtmlExtension = ".htm";
     public const string XhtmlExtension = ".xhtml";
     public const string CssExtension = ".css";
-    internal const string SvgExtension = ".svg";
-    internal const string PackageExtension = ".opf";
+    public const string SvgExtension = ".svg";
+    public const string PackageExtension = ".opf";
     public const string NcxExtension = ".ncx";
     internal const string XmlExtension = ".xml";
     public const string JsonExtension = ".json";
@@ -22,7 +22,7 @@ public static class EpubFormat
     public const string Html = "text/html";
     public const string Xhtml = "application/xhtml+xml";
     public const string Css = "text/css";
-    internal const string Svg = "image/svg+xml";
+    public const string Svg = "image/svg+xml";
     private const string Xml = "application/xml";
     public const string Json = "application/json";
     internal const string Utf8Parameter = "; charset=utf-8";

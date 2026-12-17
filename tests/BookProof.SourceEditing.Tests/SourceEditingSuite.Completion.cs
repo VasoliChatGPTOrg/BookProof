@@ -165,6 +165,11 @@ internal sealed partial class SourceEditingSuite
                 const string package = "<package xmlns=\"http://www.idpf.org/2007/opf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"3.0\">";
                 const string manifest = package + "<manifest><item id=\"chapter\" href=\"Text/chapter.xhtml\"/><item id='ncx' href=\"toc.ncx\"/>";
 
+                // #408 and #660. Before a namespace is typed, the extension selects the root even with mixed casing.
+                Check( Offered( "<|", "OEBPS/contents.OpF" ) is [ "package" ] );
+                Check( Offered( "<|", "OEBPS/toc.NCX" ) is [ "ncx" ] );
+                Check( Offered( "<|", "OEBPS/Images/cover.Svg" ) is [ "svg" ] );
+
                 // Elements follow the package structure; Dublin Core is offered under the prefix that is in scope, or not at all.
                 Check( Offered( "<|", opf )!.SequenceEqual( [ "package" ] ), "An empty package document does not offer its root element" );
                 Check( Offered( package + "<|", opf )!.SequenceEqual( [ "collection", "guide", "manifest", "metadata", "spine" ] ), "The package children are wrong" );

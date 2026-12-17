@@ -1,7 +1,7 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Where the values an attribute may take come from.</summary>
-public enum XmlValueSource
+internal enum XmlValueSource
 {
     /// <summary>The values the format defines.</summary>
     Fixed,
@@ -17,19 +17,19 @@ public enum XmlValueSource
 }
 
 /// <summary>An attribute of a vocabulary and the values it takes; <paramref name="TokenList"/> values are separated by spaces.</summary>
-public sealed record XmlAttributeRule( string Name, string[] Values, XmlValueSource Source = XmlValueSource.Fixed, bool TokenList = false );
+internal sealed record XmlAttributeRule( string Name, string[] Values, XmlValueSource Source = XmlValueSource.Fixed, bool TokenList = false );
 
 /// <summary>
 /// The children and attributes of one element. <paramref name="ForeignNamespace"/> names another vocabulary whose
 /// elements are children too, as Dublin Core elements are inside package metadata.
 /// </summary>
-public sealed record XmlElementRule( string[] Children, XmlAttributeRule[] Attributes, string? ForeignNamespace = null );
+internal sealed record XmlElementRule( string[] Children, XmlAttributeRule[] Attributes, string? ForeignNamespace = null );
 
 /// <summary>
 /// The elements one XML namespace defines for an EPUB resource, as a writing aid for completion: a name it does not
 /// list is not thereby invalid. A <paramref name="Flat"/> vocabulary offers every element inside every element.
 /// </summary>
-public sealed record XmlVocabulary( string Namespace, string Root, IReadOnlyDictionary<string, XmlElementRule> Elements, XmlAttributeRule[] CommonAttributes, bool Flat = false )
+internal sealed record XmlVocabulary( string Namespace, string Root, IReadOnlyDictionary<string, XmlElementRule> Elements, XmlAttributeRule[] CommonAttributes, bool Flat = false )
 {
     /// <summary>The known vocabularies, built on first use: each vocabulary is itself built with this type's helpers.</summary>
     private static class Known
