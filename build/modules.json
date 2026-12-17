@@ -391,11 +391,11 @@
       "project": "src/BookProof.EpubNavigation/BookProof.EpubNavigation.csproj",
       "assets": ["lib/net11.0/BookProof.EpubNavigation.dll"],
       "dependencies": ["BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.EpubNavigation.Tests/BookProof.EpubNavigation.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
