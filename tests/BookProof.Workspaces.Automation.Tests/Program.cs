@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
@@ -11,6 +12,14 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
     new( WorkspaceKind.Automation, WorkMode.Edit, StudioRibbonTab.Automation,
         [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] ) )
 {
+    private ImmutableArray<RibbonItem> SectionItems( int index, string caption )
+    {
+        var group = CreateRibbon().Sections[ index ].Create();
+        Assert.Equal( caption, group.Caption );
+        Assert.Equal( 0, group.Priority );
+        return group.Items;
+    }
+
     // #647 and #598. GuiSuite.AutomationWorkspace still checks actual editing and Undo.
     [ Fact ]
     public void PlanPrecedesRun()
@@ -26,23 +35,17 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
     [ Fact ]
     public void PlanOffersImportAndExportBesideThePanel()
     {
-        Assert.True( CreateRibbon().Sections[ 0 ].Create() is
-        {
-            Caption: "RibbonAutomationPlan", Priority: 0, Items: [
+        Assert.True( SectionItems( 0, "RibbonAutomationPlan" ) is [
                 RibbonButton { Id: "panel-automation", Size: RibbonCommandSize.Large },
-                RibbonColumn { Items: [ RibbonButton { Id: "automation-import", Icon: "download" }, RibbonButton { Id: "automation-export", Icon: "upload" } ] } ]
-        } );
+                RibbonColumn { Items: [ RibbonButton { Id: "automation-import", Icon: "download" }, RibbonButton { Id: "automation-export", Icon: "upload" } ] } ] );
     }
 
     [ Fact ]
     public void DryRunIsPrimaryAndApplyIsSeparate()
     {
-        Assert.True( CreateRibbon().Sections[ 1 ].Create() is
-        {
-            Caption: "RibbonAutomationRun", Priority: 0, Items: [
+        Assert.True( SectionItems( 1, "RibbonAutomationRun" ) is [
                 RibbonButton { Id: "automation-dry-run", Size: RibbonCommandSize.Large, Primary: true },
-                RibbonColumn { Items: [ RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Small, Primary: false } ] } ]
-        } );
+                RibbonColumn { Items: [ RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Small, Primary: false } ] } ] );
     }
 
     private WorkspaceRibbon CreateRibbon()

@@ -38,8 +38,6 @@ public sealed partial class EpubNavigationSuite
         var edited = PageList.Read( session.Project.After! );
         await session.EditPageListAsync( edited, [ markers[ 2 ] ], ct: TestContext.Current.CancellationToken );
         Assert.True( PageList.Read( session.Project.After! ).Entries.SequenceEqual( [ markers[ 2 ] ] ), "Editing the existing list failed" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.GetDocumentSource( "nav.xhtml" ) == navigation, "Undo did not restore the navigation document" );
+        await UndoNavigationEditsAsync( session, navigation );
     }
 }

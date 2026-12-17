@@ -18,6 +18,15 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #667. Refresh the active editor before checking language-specific folds and indentation preferences.
+    private static SourceEditorFeatures RefreshSourceFeatures( StudioWindow studio, TextEditor editor )
+    {
+        var features = studio.CodeView.Tools[ editor ].Features;
+        Pump( features.UpdateNow() );
+        Check( features.HasCurrentAnalysis );
+        return features;
+    }
+
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private ( StudioWindow Studio, TextEditor Editor ) OpenRevisionNavigationCode()
     {
@@ -418,9 +427,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var features = studio.CodeView.Tools[ editor ].Features;
-            Pump( features.UpdateNow() );
-            Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() >= 3 && editor.WordWrap && editor.Options.IndentationSize == 2 && editor.Options.ConvertTabsToSpaces );
+            var features = RefreshSourceFeatures( studio, editor );
+            Check( features.Manager!.AllFoldings.Count() >= 3 && editor.WordWrap && editor.Options.IndentationSize == 2 && editor.Options.ConvertTabsToSpaces );
             Check( !studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].WordWrap && studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 );
             editor.CaretOffset = text.IndexOf( "<section", StringComparison.Ordinal ) + 2;
             Execute( studio, "source-toggle-fold" );
@@ -514,9 +522,8 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "source-view-preferences" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
-            var features = studio.CodeView.Tools[ editor ].Features;
-            Pump( features.UpdateNow() );
-            Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() == 2 && !editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
+            var features = RefreshSourceFeatures( studio, editor );
+            Check( features.Manager!.AllFoldings.Count() == 2 && !editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
             var opening = css.IndexOf( "calc(", StringComparison.Ordinal ) + 4;
             editor.Select( opening, 0 );
             editor.TextArea.Focus();

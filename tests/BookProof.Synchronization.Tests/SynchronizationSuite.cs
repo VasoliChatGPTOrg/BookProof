@@ -14,8 +14,8 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     public async Task OnlyLeaderInputChangesThePendingAlignment()
     {
         WaitingView view = new();
-        using NavigationMapCache maps = new( () => view.Session, () => null, () => false );
-        using SyncCoordinator coordinator = new( view, maps );
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
         coordinator.BookMoved( BookSide.Original, true, false, false );
         coordinator.BookMoved( BookSide.Revision, true, false, true );
         Assert.Empty( coordinator.Reading );
@@ -44,8 +44,8 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     public async Task ManualAlignmentOverridesLock()
     {
         WaitingView view = new();
-        using NavigationMapCache maps = new( () => view.Session, () => null, () => false );
-        using SyncCoordinator coordinator = new( view, maps );
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
         Assert.True( coordinator.ShouldFollow );
         var automatic = coordinator.Start( false );
         Assert.True( !automatic.IsCompleted && !coordinator.ShouldFollow );
@@ -268,6 +268,8 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     private sealed class WaitingView : ISyncHost
     {
         public EditingSession Session { get; } = new();
+
+        public NavigationMapCache CreateMaps() => new( () => Session, () => null, () => false );
 
         public SyncPanes Active { get; private set; } = SyncPanes.Revision;
 

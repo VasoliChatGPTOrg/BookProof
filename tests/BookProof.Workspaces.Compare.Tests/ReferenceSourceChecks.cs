@@ -15,6 +15,13 @@ public sealed class ReferenceSourceTests
 
     public ReferenceSourceTests() => _commands = new( () => _current, Apply, key => _language + key );
 
+    private async Task AssertLastSourceAsync( string visible, string missing, string attach )
+    {
+        Assert.Equal( attach, _commands.Unavailable( missing ) );
+        Assert.Equal( "sr-KeepOneReferenceVisible", _commands.Unavailable( visible ) );
+        await _commands.ExecuteAsync( visible );
+    }
+
     [ Fact ]
     public async Task SwitchingSourcesUsesTheActiveLanguage()
     {
@@ -45,17 +52,13 @@ public sealed class ReferenceSourceTests
         }, HasOriginal: false, HasPdf: true );
         Assert.False( _current.IsChecked( Original ) );
         Assert.True( _current.IsChecked( Pdf ) );
-        Assert.Equal( "sr-AttachOriginalToShowIt", _commands.Unavailable( Original ) );
-        Assert.Equal( "sr-KeepOneReferenceVisible", _commands.Unavailable( Pdf ) );
-        await _commands.ExecuteAsync( Pdf );
+        await AssertLastSourceAsync( Pdf, Original, "sr-AttachOriginalToShowIt" );
         _current = new( new()
         {
             ThreeWay = true
         }, HasOriginal: true, HasPdf: false );
         Assert.False( _current.IsChecked( Pdf ) );
-        Assert.Equal( "sr-KeepOneReferenceVisible", _commands.Unavailable( Original ) );
-        Assert.Equal( "sr-AttachPdfToShowIt", _commands.Unavailable( Pdf ) );
-        await _commands.ExecuteAsync( Original );
+        await AssertLastSourceAsync( Original, Pdf, "sr-AttachPdfToShowIt" );
         _current = new( new()
         {
             Mode = WorkMode.Edit

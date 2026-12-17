@@ -23,7 +23,7 @@ public sealed partial class ProofingSuite
         commands.Register( router, Run, Unexpected, Unexpected );
         var ids = ProofingScanCommands.Cleanup.Concat( ProofingScanCommands.Providers ).Concat( ProofingScanCommands.Combined ).Select( entry => entry.Id ).ToArray();
         Assert.True( ids is [ "cleanup-ligatures", "proof-ocr", "proof-spelling", "proof-grammar", "proof-typography", "proof-check" ] );
-        Assert.True( ids.All( id => router.Unavailable( id ) == "sr WorkspaceNotIncluded" ) && !router.HasHandler( "proof-check-other" ) );
+        AssertUnavailable( router, ids, "sr WorkspaceNotIncluded", "proof-check-other" );
         current = view.Find<ProofingSession>();
         kind = ProofingScopeKind.Selection;
         Assert.True( ids.All( id => router.Unavailable( id ) == "selection" ) );

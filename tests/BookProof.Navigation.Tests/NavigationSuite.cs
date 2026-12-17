@@ -11,6 +11,13 @@ namespace Vipl.BookProof.Navigation.Tests;
 
 public sealed partial class NavigationSuite : BookFixtureSuite
 {
+    // #654. Resolve both navigation providers from the same host as the active search.
+    private static ( FindPlaces Outlines, FindPlaces Files ) DocumentProviders( IServiceProvider available )
+    {
+        var providers = available.GetServices<PlaceSearchProvider>().ToDictionary( provider => provider.Category );
+        return ( providers[ SearchCategory.Structure ].FindAsync, providers[ SearchCategory.Files ].FindAsync );
+    }
+
     private const string Chapter = "book.xhtml";
     private const BookSide Revision = BookSide.Revision;
 
@@ -116,8 +123,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
     public async Task PreservesOutlineOrder()
     {
         await using var available = NavigationHost();
-        var providers = available.GetServices<PlaceSearchProvider>().ToDictionary( provider => provider.Category );
-        var outlines = providers[ SearchCategory.Structure ].FindAsync;
+        var ( outlines, _ ) = DocumentProviders( available );
         var session = await SearchBooksAsync();
         var query = Query( "EDITORIAL" );
         var matches = await outlines( session, query, 100, CancellationToken.None );
@@ -135,9 +141,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
     public async Task ValidatesHeadingDraft()
     {
         await using var available = NavigationHost();
-        var providers = available.GetServices<PlaceSearchProvider>().ToDictionary( provider => provider.Category );
-        var outlines = providers[ SearchCategory.Structure ].FindAsync;
-        var files = providers[ SearchCategory.Files ].FindAsync;
+        var ( outlines, files ) = DocumentProviders( available );
         var session = await SearchBooksAsync();
         var book = session.Project.After!;
         var matches = await outlines( session, Query( "editorial" ), 20, CancellationToken.None );
@@ -168,9 +172,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
     public async Task RetiresReplacedBook()
     {
         await using var available = NavigationHost();
-        var providers = available.GetServices<PlaceSearchProvider>().ToDictionary( provider => provider.Category );
-        var outlines = providers[ SearchCategory.Structure ].FindAsync;
-        var files = providers[ SearchCategory.Files ].FindAsync;
+        var ( outlines, files ) = DocumentProviders( available );
         var session = await SearchBooksAsync();
         var file = ( await files( session, Query( Chapter ), 1, CancellationToken.None ) ).Single();
         var heading = ( await outlines( session, Query( "editorial" ), 1, CancellationToken.None ) ).Single();

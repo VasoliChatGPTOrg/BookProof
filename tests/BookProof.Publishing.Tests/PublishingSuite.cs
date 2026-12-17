@@ -7,6 +7,16 @@ namespace Vipl.BookProof.Publishing.Tests;
 // The publication dashboard of a revision: metadata, cover, contents, drafts and validation as export readiness (#465).
 public sealed class PublishingSuite : BookFixtureSuite
 {
+    // #667. Start each readiness scenario with a fresh complete publication and clean validation.
+    private static async Task<( Book Book, ValidationProfile Profile, ValidationCheck Clean )> ReadyPublicationAsync()
+    {
+        const string complete = "<dc:title>Zapisi</dc:title><dc:language>sr</dc:language><dc:identifier id='id'>urn:isbn:9780000000002</dc:identifier><dc:creator>Ana Anić</dc:creator>";
+        var profile = new ValidationProfile();
+        var clean = new ValidationCheck( version: 1 );
+        var book = await PublicationBook( complete, cover: true, navigation: true );
+        return ( book, profile, clean );
+    }
+
     // #683, #465 and #600. Missing output and validation providers leave no action and never alter the book.
     [ Fact( DisplayName = "Publishing resolves only installed targets and corrections without touching the revision" ) ]
     public async Task ResolvesInstalledTargets()
@@ -55,10 +65,7 @@ public sealed class PublishingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Publication readiness names the title, language, identifier, creator, cover and contents of a revision and lists what is missing as attention" ) ]
     public async Task ReportsPublicationMetadata()
     {
-        const string complete = "<dc:title>Zapisi</dc:title><dc:language>sr</dc:language><dc:identifier id='id'>urn:isbn:9780000000002</dc:identifier><dc:creator>Ana Anić</dc:creator>";
-        var profile = new ValidationProfile();
-        var clean = new ValidationCheck( version: 1 );
-        var book = await PublicationBook( complete, cover: true, navigation: true );
+        var ( book, profile, clean ) = await ReadyPublicationAsync();
         var before = ResourceBytes( book );
         var ready = PublicationReadiness.Read( book, State( clean ), profile );
         Assert.True( ready is { CanExport: true, Blocking: 0, Attention: 0 } && ready.Checks.Select( check => check.Kind ).SequenceEqual( Enum.GetValues<PublicationCheckKind>() ),
@@ -80,10 +87,7 @@ public sealed class PublishingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Publication readiness blocks exactly where the export refuses and marks pending drafts and unsettled validation as attention" ) ]
     public async Task RefusesBlockedExport()
     {
-        const string complete = "<dc:title>Zapisi</dc:title><dc:language>sr</dc:language><dc:identifier id='id'>urn:isbn:9780000000002</dc:identifier><dc:creator>Ana Anić</dc:creator>";
-        var profile = new ValidationProfile();
-        var clean = new ValidationCheck( version: 1 );
-        var book = await PublicationBook( complete, cover: true, navigation: true );
+        var ( book, profile, clean ) = await ReadyPublicationAsync();
         var errors = new ValidationCheck( version: 1, findings: [ Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.WarningSeverity ) ] );
         var warnings = new ValidationCheck( version: 1, findings: [ Finding( InspectionRow.WarningSeverity ) ] );
         var failed = new ValidationCheck( version: 1, failure: "epubcheck stopped" );

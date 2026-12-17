@@ -82,12 +82,11 @@ public sealed partial class EpubStructureSuite
             && replaced.GetResource( "images/cover.png" ).MediaType == "image/png",
             "A replacement did not keep its path, media type and manifest" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( trueType )
-            && session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( otherPng ),
-            "Undo did not restore only the latest replacement" );
+        Assert.Equal<byte>( trueType, session.Project.After!.Resources[ "fonts/body.ttf" ] );
+        Assert.Equal<byte>( otherPng, session.Project.After.Resources[ "images/cover.png" ] );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( png ), "Undo did not restore the previous image bytes" );
+        Assert.Equal<byte>( png, session.Project.After!.Resources[ "images/cover.png" ] );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( otherPng ), "Redo did not repeat the replacement" );
+        Assert.Equal<byte>( otherPng, session.Project.After!.Resources[ "images/cover.png" ] );
     }
 }

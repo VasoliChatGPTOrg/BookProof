@@ -62,7 +62,9 @@ public sealed partial class BlockEditingSuite
             }
             catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
             {
-                Assert.True( session.ChangeVersion == version && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter && session.Project.After!.GetDocumentSource( "nav.xhtml" ) == navigation, "A refused attribute edit changed the book" );
+                Assert.Equal( version, session.ChangeVersion );
+                Assert.Equal( chapter, session.Project.After!.GetDocumentSource( "a.xhtml" ) );
+                Assert.Equal( navigation, session.Project.After.GetDocumentSource( "nav.xhtml" ) );
                 return error.Message;
             }
 

@@ -8,6 +8,12 @@ namespace Vipl.BookProof.BlockEditing.Tests;
 // #650 and #667. Preserve the original CoreSuite.ListEditing cases and assertions with their owner.
 public sealed partial class BlockEditingSuite
 {
+    private static SourceStructureResult EditBeta( string source, int offset, ListEdit edit )
+    {
+        var caret = source.IndexOf( "Beta", StringComparison.Ordinal ) + offset;
+        return SourceLists.Apply( source, caret, caret, edit, ct: TestContext.Current.CancellationToken );
+    }
+
     [ Fact( DisplayName = "List creation wraps selected paragraphs while retaining inline markup anchors comments and outside source" ) ]
     public void WrapsParagraphs()
     {
@@ -44,8 +50,7 @@ public sealed partial class BlockEditingSuite
     public void RetainsCounters()
     {
         var source = XhtmlSource( "<ol id='list' class='author' start='5' type='A'><li id='a'>Alpha</li><li id='b' value='9'>Beta <em id='em'>marked</em></li><li id='c'>Gamma</li></ol>" );
-        var caret = source.IndexOf( "Beta", StringComparison.Ordinal ) + 1;
-        var result = SourceLists.Apply( source, caret, caret, ListEdit.Unordered, ct: TestContext.Current.CancellationToken );
+        var result = EditBeta( source, 1, ListEdit.Unordered );
         var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         var container = ListElement( xml, "list" );
         Assert.True( container.Name.LocalName == "div" && container.Attribute( "class" )?.Value == "author" );
@@ -72,8 +77,8 @@ public sealed partial class BlockEditingSuite
         Assert.Equal( "emphasis", ListElement( xml, "mark" ).Value );
         var outdented = SourceLists.Apply( indented.Text, indented.Anchor, indented.Active, ListEdit.Outdent, ct: TestContext.Current.CancellationToken );
         xml = XDocument.Parse( outdented.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "b" ).Parent == ListElement( xml, "list" ) );
-        Assert.True( ListElement( xml, "list" ).Elements().Select( element => ( string? ) element.Attribute( "id" ) ).SequenceEqual( new[] { "a", "b", "c" } ) );
+        Assert.Same( ListElement( xml, "list" ), ListElement( xml, "b" ).Parent );
+        Assert.Equal( [ "a", "b", "c" ], ListElement( xml, "list" ).Elements().Select( element => ( string? ) element.Attribute( "id" ) ) );
         Assert.True( ListElement( xml, "mark" ).Parent == ListElement( xml, "b" ) );
     }
 
@@ -81,11 +86,10 @@ public sealed partial class BlockEditingSuite
     public void KeepsFollowingSiblings()
     {
         var source = XhtmlSource( "<ul id='main'><li id='a'>Alpha<ul id='nested'><li id='b'>Beta</li><li id='c'>Gamma<ul id='deep'><li id='d'>Deep</li></ul></li></ul></li><li id='e'>Last</li></ul>" );
-        var caret = source.IndexOf( "Beta", StringComparison.Ordinal ) + 2;
-        var result = SourceLists.Apply( source, caret, caret, ListEdit.Outdent, ct: TestContext.Current.CancellationToken );
+        var result = EditBeta( source, 2, ListEdit.Outdent );
         var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "b" ).Parent == ListElement( xml, "main" ) );
-        Assert.True( ListElement( xml, "c" ).Parent?.Parent == ListElement( xml, "b" ) );
+        Assert.Same( ListElement( xml, "main" ), ListElement( xml, "b" ).Parent );
+        Assert.Same( ListElement( xml, "b" ), ListElement( xml, "c" ).Parent?.Parent );
         Assert.True( ListElement( xml, "d" ).Parent == ListElement( xml, "deep" ) );
         Assert.Equal( "div", ListElement( xml, "nested" ).Name.LocalName );
         Assert.True( ListElement( xml, "a" ).Value == "Alpha" && ListElement( xml, "b" ).Value == "BetaGammaDeep" );

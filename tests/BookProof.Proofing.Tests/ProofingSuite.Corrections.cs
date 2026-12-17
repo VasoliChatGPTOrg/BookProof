@@ -6,6 +6,13 @@ namespace Vipl.BookProof.Proofing.Tests;
 
 public sealed partial class ProofingSuite
 {
+    // #646. Registration must preserve the group's refusal reason and reject unknown command suffixes.
+    private static void AssertUnavailable( CommandRegistry<ICommandDeclaration> router, IEnumerable<string> ids, string reason, string unknown )
+    {
+        Assert.All( ids, id => Assert.Equal( reason, router.Unavailable( id ) ) );
+        Assert.False( router.HasHandler( unknown ) );
+    }
+
     // #646 and #464. Exclusion acts on text, bulk acceptance acts on the filtered list, and individual actions require a finding.
     [ Fact( DisplayName = "Proofing corrections resolve selection, pane, open suggestions and registry permissions independently" ) ]
     public async Task ResolvesCorrection()
@@ -36,7 +43,7 @@ public sealed partial class ProofingSuite
                 () => listed ) );
         var ids = ProofingCorrectionCommands.Actions.Select( item => item.Id ).ToArray();
         Assert.True( ids is [ "ignore-once", "ignore-all", "replace-proof-issue", "replace-all-proof", "replace-listed-proof" ] );
-        Assert.True( ids.All( id => router.Unavailable( id ) == "ProofingQueueRequiresCheck" ) && !router.HasHandler( "ignore-all-more" ) );
+        AssertUnavailable( router, ids, "ProofingQueueRequiresCheck", "ignore-all-more" );
         Assert.True( await router.ExecuteAsync( "proof-no-language" ) == selection );
         selection = null;
         Assert.True( await router.ExecuteAsync( "proof-no-language" ) is null );

@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -7,16 +8,25 @@ namespace Vipl.BookProof.EpubNavigation.Tests;
 // #650 and #667. Preserve the original CoreSuite.TableOfContentsEditing cases and assertions with their owner.
 public sealed partial class EpubNavigationSuite
 {
+    private static ( EditingSession Session, TocForm Form, ImmutableArray<TocRow> Rows ) OpenContents( Book book )
+    {
+        var session = RevisionSession( book );
+        var form = TableOfContents.Read( book );
+        return ( session, form, TableOfContents.Rows( book, form, form.Entries ) );
+    }
+
+    private static async Task UndoNavigationEditsAsync( EditingSession session, string expected )
+    {
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.Equal( expected, session.Project.After!.GetDocumentSource( "nav.xhtml" ) );
+    }
+
     [ Fact( DisplayName = "The table of contents reads hierarchy, targets and spine order, rewrites only the toc list with original attributes and markup, refuses new broken entries and undoes as one step" ) ]
     public async Task ReadsContents()
     {
         var book = await ContentsBook( ContentsNavigation );
-        var session = new EditingSession( new ReviewProject
-        {
-            After = book
-        } );
-        var form = TableOfContents.Read( book );
-        var rows = TableOfContents.Rows( book, form, form.Entries );
+        var ( session, form, rows ) = OpenContents( book );
         Assert.True( form.NavigationPath == "nav.xhtml" && form.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) ).SequenceEqual( new[]
         {
             ( "First chapter", "a.xhtml", 0 ), ( "Detail", "a.xhtml#detail", 1 ), ( "Second chapter", "b.xhtml", 0 )
@@ -74,9 +84,7 @@ public sealed partial class EpubNavigationSuite
             Entries = [ reread.Entries[ 0 ], reread.Entries[ 1 ], reread.Entries[ 2 ] ]
         }, ct: TestContext.Current.CancellationToken );
         Assert.True( TableOfContents.Read( session.Project.After! ).Entries.Length == 3, "An entry was not removed" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.GetDocumentSource( "nav.xhtml" ) == form.Source, "Undo did not restore the navigation document" );
+        await UndoNavigationEditsAsync( session, form.Source );
         var stale = form with
         {
             Source = form.Source + " "
@@ -98,12 +106,7 @@ public sealed partial class EpubNavigationSuite
     public async Task PreservesExistingProblems()
     {
         var book = await ContentsBook( ContentsNavigation.Replace( "b.xhtml\">Second chapter", "missing.xhtml\">Second chapter", StringComparison.Ordinal ) );
-        var session = new EditingSession( new ReviewProject
-        {
-            After = book
-        } );
-        var form = TableOfContents.Read( book );
-        var rows = TableOfContents.Rows( book, form, form.Entries );
+        var ( session, form, rows ) = OpenContents( book );
         Assert.True( rows[ 2 ].Problem is not null && !rows[ 2 ].Blocking, "An existing broken entry blocked the table" );
         await session.EditTableOfContentsAsync( form with
         {
