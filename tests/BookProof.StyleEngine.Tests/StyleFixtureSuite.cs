@@ -1,5 +1,5 @@
-using Xunit;
 using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.StyleEngine.Tests;
 
