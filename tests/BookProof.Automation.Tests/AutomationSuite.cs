@@ -136,7 +136,7 @@ public sealed partial class AutomationSuite : BookFixtureSuite
                 Assert.True( newer is { IsCurrent: false, Token.IsCancellationRequested: true } );
                 return Task.CompletedTask;
             } );
-            Assert.True( !older.IsCurrent );
+            Assert.False( older.IsCurrent );
         } );
     }
 

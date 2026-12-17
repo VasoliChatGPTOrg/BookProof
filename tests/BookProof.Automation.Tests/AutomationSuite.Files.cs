@@ -24,7 +24,7 @@ public sealed partial class AutomationSuite
             using SessionScope<EditingSession> next = new( factory, session );
             TaskCompletionSource<ImmutableArray<byte>> read = new( TaskCreationOptions.RunContinuationsAsynchronously );
             var pending = reader.ImportPlanAsync( PickPlan, ( _, _ ) => read.Task );
-            Assert.True( !pending.IsCompleted );
+            Assert.False( pending.IsCompleted );
             next.Find<AutomationSession>()!.Keep( Plan( "newer" ) );
             session.MarkSaved();
             var saved = session.Workspace.AutomationPlan;

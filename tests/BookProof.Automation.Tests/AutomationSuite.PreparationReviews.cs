@@ -20,7 +20,7 @@ public sealed partial class AutomationSuite
             Assert.True( request is { ForStage: true, AddRule: true, Files: not null, Tabs: null } );
             Assert.Contains( "book.xhtml", request.Documents );
             var preview = await request.Preview( rules, CancellationToken.None );
-            Assert.True( !preview.Findings.IsEmpty );
+            Assert.False( preview.Findings.IsEmpty );
             return new( rules, TextTransformSelection.All( preview ) );
         };
         var stage = await host.Reviews().ChooseStageRulesAsync( AutomationStageKind.Text, null, 0 );
@@ -50,7 +50,7 @@ public sealed partial class AutomationSuite
         Assert.True( host.Status == ErrorText.SourceTransformationChanged );
         host.Edit = _ => Task.FromResult<TransformRulesChoice?>( null );
         await reviews.EditTextAsync();
-        Assert.True( host.CssVisits == 0 );
+        Assert.Equal( 0, host.CssVisits );
     }
 
     // #682, #585. The chosen tab opens once. A tab change must not write the proposed edits into the book.
@@ -83,7 +83,7 @@ public sealed partial class AutomationSuite
         host.Edit = async request =>
         {
             var preview = await request.Preview( rules, CancellationToken.None );
-            Assert.True( !preview.Findings.IsEmpty );
+            Assert.False( preview.Findings.IsEmpty );
             session.UpdateDraft( buffer, original + " " );
             return new( rules, TextTransformSelection.All( preview ) );
         };

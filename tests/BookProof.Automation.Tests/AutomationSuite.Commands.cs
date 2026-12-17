@@ -51,15 +51,15 @@ public sealed partial class AutomationSuite
             () => Run( AutomationCommands.Export ) );
         Assert.True( registered.SequenceEqual( AutomationCommands.Definitions.Select( command => command.Id ) ) );
         Assert.True( await router.ExecuteAsync( AutomationCommands.Import ) is null );
-        Assert.True( await router.ExecuteAsync( AutomationCommands.Export ) == "localized/AutomationPlanEmpty" );
+        Assert.Equal( "localized/AutomationPlanEmpty", await router.ExecuteAsync( AutomationCommands.Export ) );
         active!.Keep( Plan( "scent" ) );
         Assert.True( await router.ExecuteAsync( AutomationCommands.Export ) is null );
-        Assert.True( await router.ExecuteAsync( AutomationCommands.DryRun ) == "revision" );
-        Assert.True( await router.ExecuteAsync( AutomationCommands.Apply ) == "revision" );
+        Assert.Equal( "revision", await router.ExecuteAsync( AutomationCommands.DryRun ) );
+        Assert.Equal( "revision", await router.ExecuteAsync( AutomationCommands.Apply ) );
         active = null;
         foreach ( var id in registered )
         {
-            Assert.True( await router.ExecuteAsync( id ) == "localized/WorkspaceNotIncluded" );
+            Assert.Equal( "localized/WorkspaceNotIncluded", await router.ExecuteAsync( id ) );
         }
 
         Assert.True( executed is [ AutomationCommands.Import, AutomationCommands.Export ] );
@@ -86,11 +86,11 @@ public sealed partial class AutomationSuite
         var router = Router();
         var applications = 0;
         commands.Register( router, Preview, Apply, Unexpected, Unexpected );
-        Assert.True( await router.ExecuteAsync( AutomationCommands.DryRun ) == "AutomationPlanEmpty" );
-        Assert.True( await router.ExecuteAsync( AutomationCommands.Apply ) == "AutomationDryRunFirst" );
+        Assert.Equal( "AutomationPlanEmpty", await router.ExecuteAsync( AutomationCommands.DryRun ) );
+        Assert.Equal( "AutomationDryRunFirst", await router.ExecuteAsync( AutomationCommands.Apply ) );
         active.Keep( Plan( "flavour" ) );
         Assert.True( await router.ExecuteAsync( AutomationCommands.DryRun ) is null );
-        Assert.True( await router.ExecuteAsync( AutomationCommands.Apply ) == "AutomationNoStageChosen" );
+        Assert.Equal( "AutomationNoStageChosen", await router.ExecuteAsync( AutomationCommands.Apply ) );
         chosen = true;
         Assert.True( await router.ExecuteAsync( AutomationCommands.Apply ) is null && applications == 1 );
         active.Keep( Plan( "scent" ) );
@@ -106,8 +106,8 @@ public sealed partial class AutomationSuite
 
         void Started()
         {
-            Assert.True( router.Unavailable( AutomationCommands.DryRun ) == "AutomationDryRunRunning" );
-            Assert.True( router.Unavailable( AutomationCommands.Apply ) == "AutomationDryRunRunning" );
+            Assert.Equal( "AutomationDryRunRunning", router.Unavailable( AutomationCommands.DryRun ) );
+            Assert.Equal( "AutomationDryRunRunning", router.Unavailable( AutomationCommands.Apply ) );
             Assert.True( router.Unavailable( AutomationCommands.Export ) is null );
         }
 
