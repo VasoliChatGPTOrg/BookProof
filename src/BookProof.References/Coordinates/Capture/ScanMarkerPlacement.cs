@@ -29,6 +29,7 @@ public sealed record ScanMarkerPlacement( ScanMarkerPlacementStatus Status, Cita
 /// Places a scan marker in the revision by the words that follow it on the scan page (#607). The words are matched in order, ignoring
 /// case, punctuation and line breaks, in the text of the innermost elements with an ID; the anchor quotes the matched text exactly as
 /// the revision has it. An unmatched, repeated or unnamed place is reported and left unplaced rather than guessed. Nothing is written.
+/// Placing many markers goes through one <see cref="ScanMarkerIndex"/>, which reads the revision once (#686).
 /// </summary>
 public static partial class ScanMarkerPlacements
 {
@@ -44,36 +45,79 @@ public static partial class ScanMarkerPlacements
     [ GeneratedRegex( @"[\p{L}\p{N}]+" ) ]
     private static partial Regex Word();
 
-    public static ScanMarkerPlacement Place( Book revision, string context, CancellationToken ct = default )
+    /// <summary>Places one marker; reads the whole revision, so an import of many markers places them through one index instead.</summary>
+    public static ScanMarkerPlacement Place( Book revision, string context, CancellationToken ct = default ) => new ScanMarkerIndex( revision, ct ).Place( context, ct );
+
+    /// <summary>The pattern the words of a context are matched by, or null when the context has too few words to be placed.</summary>
+    internal static Regex? Pattern( string context )
+    {
+        ArgumentNullException.ThrowIfNull( context );
+        string[] words = [ .. Word().Matches( context ).Take( PlacementWords ).Select( word => word.Value ) ];
+        return words.Length < MinimumWords ? null
+            : new( string.Join( @"[^\p{L}\p{N}]+", words.Select( Regex.Escape ) ), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout );
+    }
+}
+
+/// <summary>
+/// The text of a committed revision as marker placement reads it (#686): for each spine document its whole text, its body text and the
+/// text of every element with an ID with the nearest named element around it. It is read once, so an import places each marker without
+/// walking the documents again, skips a document whose text cannot hold the context and finds the innermost named elements through their
+/// named ancestors instead of comparing every pair. The answers are those of <see cref="ScanMarkerPlacements.Place"/>; nothing is written.
+/// </summary>
+public sealed class ScanMarkerIndex
+{
+    /// <summary>An element with an ID, its text, and the index of the nearest element with an ID around it (-1 when there is none).</summary>
+    private readonly record struct NamedText( string Id, string Text, int Container );
+
+    /// <summary>A spine document: the text of all of it, of its body when it has one, and of its named elements in document order.</summary>
+    private sealed record IndexedDocument( string Path, string Text, string? Body, ImmutableArray<NamedText> Named );
+
+    private readonly Book _revision;
+    private readonly ImmutableArray<IndexedDocument> _documents;
+
+    public ScanMarkerIndex( Book revision, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( revision );
-        string[] words = [ .. Word().Matches( context ).Take( PlacementWords ).Select( word => word.Value ) ];
-        if ( words.Length < MinimumWords )
-            return new( ScanMarkerPlacementStatus.TooFewWords );
-
-        var pattern = new Regex( string.Join( @"[^\p{L}\p{N}]+", words.Select( Regex.Escape ) ), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout );
-        List<( string Path, IElement Element, Match Match )> found = [];
-        var unnamed = 0;
+        _revision = revision;
+        var documents = ImmutableArray.CreateBuilder<IndexedDocument>( revision.Documents.Count );
         foreach ( var document in revision.Documents )
         {
             ct.ThrowIfCancellationRequested();
-            var named = document.Dom.All
-                .Where( element => !string.IsNullOrEmpty( element.Id ) && pattern.IsMatch( element.TextContent ) )
-                .ToList();
+            documents.Add( new( document.Path, document.Dom.DocumentElement?.TextContent ?? "", document.Dom.Body?.TextContent, Named( document.Dom.DocumentElement ) ) );
+        }
 
-            // The innermost named elements decide: an element whose named descendant also matches is only its container.
+        _documents = documents.MoveToImmutable();
+    }
+
+    /// <summary>Places a marker by the words of its context, as <see cref="ScanMarkerPlacements.Place"/> does.</summary>
+    public ScanMarkerPlacement Place( string context, CancellationToken ct = default )
+    {
+        if ( ScanMarkerPlacements.Pattern( context ) is not { } pattern )
+            return new( ScanMarkerPlacementStatus.TooFewWords );
+
+        List<( string Path, string Id, Match Match )> found = [];
+        var unnamed = 0;
+        foreach ( var document in _documents )
+        {
+            ct.ThrowIfCancellationRequested();
+
+            // Every element's text is part of the document's text, so a document without the words has no place for them.
+            if ( !pattern.IsMatch( document.Text ) )
+                continue;
+
             var inNamed = 0;
-            foreach ( var element in named.Where( element => !named.Any( other => other != element && element.Contains( other ) ) ) )
+            foreach ( var index in Innermost( document.Named, pattern ) )
             {
-                var matches = pattern.Matches( element.TextContent );
+                var named = document.Named[ index ];
+                var matches = pattern.Matches( named.Text );
                 inNamed += matches.Count;
-                found.AddRange( matches.Select( occurrence => ( document.Path, element, occurrence ) ) );
+                found.AddRange( matches.Select( occurrence => ( document.Path, named.Id, occurrence ) ) );
             }
 
             // Occurrences outside every named element are places that no anchor can name.
-            if ( document.Dom.Body is { } body )
+            if ( document.Body is { } body )
             {
-                unnamed += Math.Max( 0, pattern.Count( body.TextContent ) - inNamed );
+                unnamed += Math.Max( 0, pattern.Count( body ) - inNamed );
             }
         }
 
@@ -82,8 +126,59 @@ public static partial class ScanMarkerPlacements
         if ( found.Count == 0 )
             return new( unnamed == 1 ? ScanMarkerPlacementStatus.NoElementId : ScanMarkerPlacementStatus.NotFound );
 
-        var ( path, target, match ) = found[ 0 ];
-        CitationAnchor anchor = new( path, target.Id!, match.Value, match.Index );
-        return CitationAnchors.ResolvesAsSaved( revision, anchor ) ? new( ScanMarkerPlacementStatus.Placed, anchor ) : new( ScanMarkerPlacementStatus.Ambiguous );
+        var ( path, id, match ) = found[ 0 ];
+        CitationAnchor anchor = new( path, id, match.Value, match.Index );
+        return CitationAnchors.ResolvesAsSaved( _revision, anchor ) ? new( ScanMarkerPlacementStatus.Placed, anchor ) : new( ScanMarkerPlacementStatus.Ambiguous );
+    }
+
+    /// <summary>
+    /// The named elements whose text holds the words and none of whose named descendants does: an element with such a descendant is only
+    /// its container. Each matching element marks the named elements around it once.
+    /// </summary>
+    private static IEnumerable<int> Innermost( ImmutableArray<NamedText> named, Regex pattern )
+    {
+        var matching = new bool[ named.Length ];
+        var containers = new bool[ named.Length ];
+        for ( var index = 0; index < named.Length; index ++ )
+        {
+            if ( !pattern.IsMatch( named[ index ].Text ) )
+                continue;
+
+            matching[ index ] = true;
+            for ( var container = named[ index ].Container; container >= 0 && !containers[ container ]; container = named[ container ].Container )
+            {
+                containers[ container ] = true;
+            }
+        }
+
+        return Enumerable.Range( 0, named.Length ).Where( index => matching[ index ] && !containers[ index ] );
+    }
+
+    /// <summary>The elements with an ID under and including the root in document order, each with the nearest named element around it.</summary>
+    private static ImmutableArray<NamedText> Named( IElement? root )
+    {
+        if ( root is null )
+            return [];
+
+        var named = ImmutableArray.CreateBuilder<NamedText>();
+        Stack<( IElement Element, int Container )> pending = new();
+        pending.Push( ( root, - 1 ) );
+        while ( pending.TryPop( out var entry ) )
+        {
+            var container = entry.Container;
+            if ( !string.IsNullOrEmpty( entry.Element.Id ) )
+            {
+                named.Add( new( entry.Element.Id, entry.Element.TextContent, container ) );
+                container = named.Count - 1;
+            }
+
+            // Children are pushed last first, so they are visited in document order.
+            for ( var child = entry.Element.LastElementChild; child is not null; child = child.PreviousElementSibling )
+            {
+                pending.Push( ( child, container ) );
+            }
+        }
+
+        return named.ToImmutable();
     }
 }

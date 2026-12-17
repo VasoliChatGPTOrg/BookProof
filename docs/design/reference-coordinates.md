@@ -173,7 +173,9 @@ read.
 - **Placement** (`ScanMarkerPlacements`): a marker is anchored by the first six words after it (at least three; markers directly
   following it, such as B33 after A19, are skipped), matched in order ignoring case, punctuation and line breaks in the innermost
   elements with an ID. Text that is not found, occurs more than once or lies in no named element leaves the coordinate unplaced
-  and the reason is reported; capture does not add IDs.
+  and the reason is reported; capture does not add IDs. An import reads the revision once (`ScanMarkerIndex`, #686): each document's
+  text, body text and named elements with their named ancestors, so a document without the words is skipped and the innermost named
+  elements are found without comparing every pair.
 - **Import** (`ReferenceCapture.Import`): each marker becomes a coordinate with its provenance unless a coordinate already records
   the same scan page and evidence (`AlreadyCaptured`), or a coordinate of the scheme already stands at the same place: with the same
   reading it is `Confirmed` (as after a replacement scan of the same edition), with another it is a `Conflict` left for a person;
@@ -261,6 +263,9 @@ scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced
 Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
 caret in the status bar (beside the source page and the rendered sheet; off by default and not persisted), and export the copy with
 or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
+`ReferenceLocatorRequest.OpenAsync` (and `ReferenceLocatorWorkbench.PrepareAsync`) places every scheme's coordinates off the UI thread
+once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
+remain and build their maps per operation.
 
 ## Edition comparison (#609)
 

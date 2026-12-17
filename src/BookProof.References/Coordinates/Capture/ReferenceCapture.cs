@@ -38,7 +38,7 @@ public static class ReferenceCapture
     /// <summary>
     /// Records the markers read from the scan with identity <paramref name="scan"/> as coordinates of their scheme, placed by their context
     /// where it is unique. A marker that is already recorded, or that agrees or disagrees with a coordinate at the same place, adds
-    /// nothing and is reported. <paramref name="source"/> names the edition the scan shows.
+    /// nothing and is reported. <paramref name="source"/> names the edition the scan shows. The revision is read once for all markers.
     /// </summary>
     public static ReferenceCaptureResult Import( ReferenceSystemLibrary library, Book revision, IReadOnlyList<ScanMarker> markers, string scan, string? source,
         CancellationToken ct = default )
@@ -47,6 +47,9 @@ public static class ReferenceCapture
         ArgumentNullException.ThrowIfNull( markers );
         var coordinates = library.Coordinates.ToBuilder();
         var results = ImmutableArray.CreateBuilder<ScanMarkerResult>( markers.Count );
+
+        // The revision is read once for the whole import, and only when a marker needs a place (#686).
+        ScanMarkerIndex? index = null;
         foreach ( var marker in markers )
         {
             ct.ThrowIfCancellationRequested();
@@ -63,7 +66,8 @@ public static class ReferenceCapture
                 continue;
             }
 
-            var placement = ScanMarkerPlacements.Place( revision, marker.Context, ct );
+            index ??= new( revision, ct );
+            var placement = index.Place( marker.Context, ct );
             var there = placement.Anchor is { } anchor
                 ? coordinates.FirstOrDefault( coordinate => coordinate.Side == BookSide.Revision && coordinate.Scheme == marker.Scheme && SamePlace( coordinate.Anchor, anchor ) )
                 : null;
