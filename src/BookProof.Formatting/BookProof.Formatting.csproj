@@ -8,6 +8,7 @@
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentModel" ProjectPath="../BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="../BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />

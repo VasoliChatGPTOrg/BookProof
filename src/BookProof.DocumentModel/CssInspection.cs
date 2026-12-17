@@ -3,7 +3,7 @@ using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentModel;
 
 /// <summary>
 /// One declaration that matches an element: its value, the selector and resource that set it, the offset and line of

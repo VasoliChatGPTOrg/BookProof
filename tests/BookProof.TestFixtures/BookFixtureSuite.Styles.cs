@@ -42,14 +42,6 @@ public abstract partial class BookFixtureSuite
     protected static string DirectSheet( Book book ) => book.StylesheetPaths.Single( path =>
         Book.Decode( book.Resources[ path ] ).StartsWith( "/* BookProof direct formatting v1\n", StringComparison.Ordinal ) );
 
-    /// <summary>The computed value of a property on the first element the selector finds.</summary>
-    protected static string? DirectValue( Book book, string selector, string property, string path = "a.xhtml" )
-    {
-        using var model = new DesignDocument( book.GetDocumentSource( path ), book, path );
-        var target = model.Body!.QuerySelector( selector )!;
-        return DesignDocument.ComputedValue( target, property );
-    }
-
     /// <summary>The author stylesheet of the stylesheet fixture.</summary>
     protected const string CssSheet = "styles/book.css";
 
@@ -75,19 +67,6 @@ public abstract partial class BookFixtureSuite
             return EpubBook( "css.epub", "package.opf", files );
         }
     }
-
-    /// <summary>Checks that one Undo restores the whole preceding book and Redo brings the requested font back.</summary>
-    protected static async Task StyleHistoryRoundtripAsync( EditingSession session, Dictionary<string, byte[]> before, string selector, bool onlyEdit = false )
-    {
-        await session.UndoAsync();
-        Check( await HistoryMatchesAsync( session.Project.After!, before ) && ( !onlyEdit || !session.CanUndo ), "One Undo did not restore the complete preceding book" );
-        await session.RedoAsync();
-        CheckDirectValue( session.Project.After!, selector, CssProperties.FontFamily, CssFontFamilies.Monospace, "Redo lost the requested font" );
-    }
-
-    /// <summary>Checks the computed value of a property on the first element the selector finds.</summary>
-    protected static void CheckDirectValue( Book book, string selector, string property, string expected, string message )
-        => Check( DirectValue( book, selector, property ) == expected, message );
 
     /// <summary>The element of a parsed document that carries the given ID.</summary>
     protected static XElement ListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );

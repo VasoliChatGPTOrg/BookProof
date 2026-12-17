@@ -17,18 +17,6 @@ public sealed partial class CoreSuite
         return ( book, project, project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ) );
     }
 
-    // Issue #109 (EPUB-02): selecting a heading or ID navigates to its actual location; this protects duplicate
-    // headings, inline IDs and containers without inventing hidden blocks.
-    [ Fact( DisplayName = "Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks" ) ]
-    public void DesignAnchors()
-    {
-        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Anchors</title></head><body><section id='chapter'><h1 id='duplicate'>Title</h1><p>Inline <span id='inline'>anchor</span>.</p><h2 id='duplicate'>Title</h2><div hidden='hidden'><p id='hidden'>Hidden</p></div></section></body></html>";
-        using var model = new DesignDocument( source );
-        Assert.Equal( 2, model.BlockAtAnchor( "duplicate", source.IndexOf( "<h2", StringComparison.Ordinal ) ) );
-        Assert.True( model.BlockAtAnchor( "inline", null ) == 1 && model.BlockAtAnchor( "chapter", null ) == 0 );
-        Assert.True( model.BlockAtAnchor( "hidden", null ) is null && model.BlockAtAnchor( "missing", null ) is null );
-    }
-
     [ Fact( DisplayName = "Source overview preferences persist by source and resource and default off in older workspace JSON" ) ]
     public async Task SourceOverview()
     {
@@ -88,27 +76,6 @@ public sealed partial class CoreSuite
         Assert.True( Inspector.Inspect( book, new ValidationProfile(), cancellationToken: TestContext.Current.CancellationToken ).All( r => r.Severity != "Error" ) );
     }
 
-    // Issue #112 (MODE-05): a location holds the source, resource, element and text offset and the selection
-    // direction; this protects those parts instead of lines or pixels.
-    [ Fact( DisplayName = "Document locations retain semantic offsets, source positions and directional selection" ) ]
-    public void DocumentLocationMapping()
-    {
-        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Positions</title></head><body><p id='p'>A &amp; <em>😀 Ж</em> tail.</p><p>Second.</p></body></html>";
-        using var model = new DesignDocument( source );
-        var offset = source.IndexOf( "Ж", StringComparison.Ordinal ) + 1;
-        var active = model.LocationAtSource( BookSide.Original, "text.xhtml", offset );
-        Assert.True( active is { Side: BookSide.Original, Path: "text.xhtml", ElementId: "p", BlockIndex: 0 }
-            && active.SourceOffset == offset
-            && active.TextOffset == "A & 😀 Ж".Length );
-        var anchor = model.LocationAtSource( BookSide.Original, "text.xhtml", source.IndexOf( "tail", StringComparison.Ordinal ) + 4 );
-        Assert.True( new DocumentSelection( anchor, active ).Direction == SelectionDirection.Backward
-            && new DocumentSelection( active, anchor ).Direction == SelectionDirection.Forward );
-        Assert.Equal( SelectionDirection.None, new DocumentSelection( active, active ).Direction );
-        var second = model.LocationAtSource( BookSide.Revision, "text.xhtml", source.IndexOf( "Second", StringComparison.Ordinal ) + 3 );
-        Assert.True( second is { BlockIndex: 1, ElementId: null, TextOffset: 3 } );
-        Assert.True( model.LocationAtSource( BookSide.Original, "text.xhtml", 0 ) is { SourceOffset: 0, BlockIndex: null } );
-    }
-
     [ Fact( DisplayName = "Portable workspace preserves reverse selections and sanitizes malformed selection locations" ) ]
     public async Task PortableWorkspace()
     {
@@ -139,31 +106,6 @@ public sealed partial class CoreSuite
             Assert.True( clean.Selection is { Direction: SelectionDirection.Backward, Anchor.SourceOffset: 15, Active.SourceOffset: 10 }
                 && clean.Position?.BlockIndex is null );
         } );
-    }
-
-    // Issue #113 (MODE-06): changing views keeps the selection and reading location; this protects semantic
-    // locations that resolve back to entity-aware source boundaries, including in original HTML.
-    [ Fact( DisplayName = "Semantic locations resolve back to entity-aware source boundaries including original HTML" ) ]
-    public void SemanticLocations()
-    {
-        const string source = "<html><head><title>Positions</title></head><body><p id='p'>A &amp; <em data-x='a>b'>😀 Ж</em> tail.<br>End.</p></body></html>";
-        using var model = new DesignDocument( source );
-        foreach ( var textOffset in new[] { 0, 4, 6, 8 }
-
-        )
-        {
-            var location = new DocumentLocation( BookSide.Original, "original.html", "p", textOffset )
-            {
-                BlockIndex = 0
-            };
-            var resolved = model.SourceOffsetAtLocation( location );
-            Assert.True( resolved is not null && model.LocationAtSource( BookSide.Original, "original.html", resolved.Value ).TextOffset == textOffset );
-        }
-
-        var raw = source.IndexOf( "a>b", StringComparison.Ordinal ) + 1;
-        var exact = model.LocationAtSource( BookSide.Original, "original.html", raw );
-        Assert.True( model.SourceOffsetAtLocation( exact ) == raw
-            && model.SourceOffsetAtLocation( new( BookSide.Original, "original.html", "missing" ) ) is null );
     }
 
     [ Fact( DisplayName = "Reading and PDF view preferences restore safely and replacing one book retains its peer" ) ]
@@ -257,32 +199,6 @@ public sealed partial class CoreSuite
         {
             SyncMode = ( SynchronizationMode ) 99
         }, null, null, false ).EffectiveSyncMode );
-    }
-
-    // Issue #120 (CODE-12): a source element selection maps to its Design element and DOM inspection; this protects
-    // inline IDs and the exact enclosing tag ranges.
-    [ Fact( DisplayName = "Source element inspection resolves inline IDs and exact enclosing tag ranges" ) ]
-    public void ElementIdentity()
-    {
-        const string source = "<html><head><title>Elements</title></head><body><p id='p'>A <span id='inline' style='color:blue'>word <em>inside</em></span> tail.</p></body></html>";
-        using var model = new DesignDocument( source );
-        Assert.Equal( "inline", model.ElementAtSourceOffset( source.IndexOf( "word", StringComparison.Ordinal ) )?.Id );
-        Assert.Equal( "em", model.ElementAtSourceOffset( source.IndexOf( "inside", StringComparison.Ordinal ) )?.LocalName );
-        Assert.True( model.ElementAtSourceOffset( source.IndexOf( "tail", StringComparison.Ordinal ) )?.Id == "p" && model.ElementAtSourceOffset( - 1 ) is null );
-    }
-
-    // Issue #120 (CODE-12): element selection links source and Design; this protects duplicate block IDs, which use
-    // an explicit structural location instead of a guessed ID.
-    [ Fact( DisplayName = "Duplicate block IDs use an explicit structural location and never guess an ambiguous ID" ) ]
-    public void DuplicateBlocks()
-    {
-        const string source = "<html><head><title>Duplicates</title></head><body><p id='same'>First</p><p id='same'>Second</p></body></html>";
-        using var model = new DesignDocument( source );
-        Assert.True( model.SourceOffsetAtLocation( new( BookSide.Revision, "text.xhtml", "same", 3 )
-        {
-            BlockIndex = 1
-        } ) == source.IndexOf( "Second", StringComparison.Ordinal ) + 3 );
-        Assert.True( model.SourceOffsetAtLocation( new( BookSide.Revision, "text.xhtml", "same", 3 ) ) is null );
     }
 
     [ Fact( DisplayName = "Split scroll settings and separate viewport anchors persist and sanitize safely" ) ]

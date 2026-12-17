@@ -13,6 +13,16 @@ namespace Vipl.BookProof.TestFixtures;
 /// </summary>
 public abstract partial class BookFixtureSuite
 {
+    // #654. Both editors start with the supplied XHTML as the committed revision.
+    protected static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> EditingSampleAsync( string path, string source, CancellationToken token )
+    {
+        var book = await LoadSourceSample( "revision.epub", token );
+        await book.ReplaceDocumentSourceAsync( path, source, ct: token );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        var buffer = session.Open( BookSide.Revision, path );
+        return ( book, session, buffer );
+    }
     // #650, #667. Core and the link and clipboard modules exercise the same source books and buffers.
     protected static string SamplesDirectory { get; } = Path.Combine( AppContext.BaseDirectory, "Samples" );
 

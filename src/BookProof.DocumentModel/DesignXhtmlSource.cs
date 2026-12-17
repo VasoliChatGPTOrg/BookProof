@@ -1,7 +1,7 @@
 using System.Net;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentModel;
 
 /// <summary>Maps rendered text to literal XHTML ranges without rewriting the surrounding XML.</summary>
 internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElement> elements )
@@ -69,7 +69,7 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
         if ( element.SourceReference?.Position.Index is not { } opening || !_elements.TryGetValue( opening, out var bounds ) )
             return null;
 
-        using var nodes = DesignDocument.TextNodes( element ).GetEnumerator();
+        using var nodes = DocumentBlocks.TextNodes( element ).GetEnumerator();
         var ranges = new Dictionary<IText, TextRange>( ReferenceEqualityComparer.Instance );
         var offset = bounds.OpenEnd;
         while ( offset < bounds.CloseStart )

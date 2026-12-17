@@ -68,7 +68,7 @@ public sealed partial class CoreSuite
     public async Task InlineFormatHistory()
     {
         const string source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head><h:title>Test</h:title></h:head><h:body><h:p id='a'>First</h:p><!-- exact --><h:p id='b'>Second</h:p></h:body></h:html>";
-        var ( book, session, buffer ) = await EditingSampleAsync( "book.xhtml", source );
+        var ( book, session, buffer ) = await EditingSampleAsync( "book.xhtml", source, TestContext.Current.CancellationToken );
         var result = SourceInlineFormatting.Toggle( source, source.IndexOf( "First", StringComparison.Ordinal ), source.IndexOf( "Second", StringComparison.Ordinal ) + 6, InlineFormat.Bold, ct: TestContext.Current.CancellationToken );
         session.UpdateDraft( buffer, result.Text );
         Assert.True( buffer.Error is null && buffer.Modified && book.GetDocumentSource( buffer.Path ) == source );

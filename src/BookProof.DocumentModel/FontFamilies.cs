@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentModel;
 
 /// <summary>Parses CSS family lists shared by print and document display.</summary>
 public static class FontFamilies

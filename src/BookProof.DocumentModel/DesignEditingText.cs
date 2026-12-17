@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentModel;
 
 public sealed partial class DesignDocument
 {

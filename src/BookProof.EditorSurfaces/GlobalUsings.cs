@@ -12,3 +12,4 @@ global using Vipl.BookProof.UI.Themes;
 global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using Vipl.BookProof.Modules;
 global using Vipl.BookProof.UI.Diagnostics;
+global using Vipl.BookProof.DocumentModel;

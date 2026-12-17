@@ -10,13 +10,13 @@ namespace Vipl.BookProof.Core;
 /// against a render device and throws without one, so every document gets a nominal reading viewport and base font size.
 /// Design lays out text by its own width; these values only make lengths such as <c>90vh</c> or <c>5vw</c> computable.
 /// </summary>
-internal static class CssEnvironment
+public static class CssEnvironment
 {
     private const int ViewportWidth = 1280;
     private const int ViewportHeight = 1024;
     private const int BaseFontSize = 16;
 
-    internal static readonly IConfiguration Configuration = AngleSharp.Configuration.Default.WithCss().WithRenderDevice( new DefaultRenderDevice
+    public static readonly IConfiguration Configuration = AngleSharp.Configuration.Default.WithCss().WithRenderDevice( new DefaultRenderDevice
     {
         ViewPortWidth = ViewportWidth,
         ViewPortHeight = ViewportHeight,
@@ -29,7 +29,7 @@ internal static class CssEnvironment
     /// The element's computed style, or null when it cannot be computed. AngleSharp computes eagerly and rejects lengths it
     /// cannot resolve with <see cref="ArgumentException"/>; formatting views then show specified values without computed ones.
     /// </summary>
-    internal static ICssStyleDeclaration? ComputedStyle( IElement element )
+    public static ICssStyleDeclaration? ComputedStyle( IElement element )
     {
         try
         {

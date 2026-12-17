@@ -37,7 +37,7 @@ public static class PrintedPageBreaks
     }
 
     /// <summary>The length of the block's text that precedes the marker in document order.</summary>
-    private static int TextBefore( IElement block, IElement marker ) => DesignDocument.TextNodes( block )
+    private static int TextBefore( IElement block, IElement marker ) => DocumentBlocks.TextNodes( block )
         .TakeWhile( text => Follows( text, marker ) )
         .Sum( text => text.Data.Length );
 

@@ -226,7 +226,7 @@ public sealed partial class WorkspaceState
     {
         var document = book.FindDocument( path );
         var source = document?.Serialize() ?? Book.Decode( book.Resources[ path ] );
-        var blocks = document is null ? [] : DesignDocument.GetBlocks( document.Dom );
+        var blocks = document is null ? [] : DocumentBlocks.GetBlocks( document.Dom );
         var restore = new DocumentViewRestore( side, path, source, document, blocks );
         var position = restore.Location( view.Position );
         var selection = restore.Selection( view, position );

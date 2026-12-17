@@ -49,6 +49,7 @@
   <Project Path="src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
   <Project Path="src/BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
   <Project Path="src/BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
+  <Project Path="src/BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
   <Project Path="src/BookProof.BlockEditing/BookProof.BlockEditing.csproj" />
   <Project Path="src/BookProof.Notes/BookProof.Notes.csproj" />
   <Project Path="src/BookProof.PrintModel/BookProof.PrintModel.csproj" />
@@ -106,6 +107,7 @@
   <Project Path="tests/BookProof.DocumentNavigation.Tests/BookProof.DocumentNavigation.Tests.csproj" />
   <Project Path="tests/BookProof.EpubNavigation.Tests/BookProof.EpubNavigation.Tests.csproj" />
   <Project Path="tests/BookProof.StyleEngine.Tests/BookProof.StyleEngine.Tests.csproj" />
+  <Project Path="tests/BookProof.DocumentModel.Tests/BookProof.DocumentModel.Tests.csproj" />
   <Project Path="tests/BookProof.BlockEditing.Tests/BookProof.BlockEditing.Tests.csproj" />
   <Project Path="tests/BookProof.Notes.Tests/BookProof.Notes.Tests.csproj" />
   <Project Path="tests/BookProof.PrintModel.Tests/BookProof.PrintModel.Tests.csproj" />

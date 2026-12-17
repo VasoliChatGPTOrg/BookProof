@@ -331,7 +331,7 @@ public static partial class FootnotePairing
     }
 
     /// <summary>The note's text without the backlinks that return to its reference.</summary>
-    private static string NoteText( IElement body ) => string.Concat( DesignDocument.TextNodes( body )
+    private static string NoteText( IElement body ) => string.Concat( DocumentBlocks.TextNodes( body )
         .Where( text => !text.Ancestors<IElement>().TakeWhile( element => !ReferenceEquals( element, body ) ).Any( IsBacklink ) )
         .Select( text => text.Data ) );
 

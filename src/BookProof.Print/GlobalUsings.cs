@@ -7,3 +7,4 @@ global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.Preparation;
 global using Vipl.BookProof.PrintModel;
+global using Vipl.BookProof.DocumentModel;

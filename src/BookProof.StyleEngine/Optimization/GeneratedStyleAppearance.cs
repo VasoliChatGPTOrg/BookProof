@@ -41,7 +41,7 @@ internal static class GeneratedStyleAppearance
         var runs = new List<TextRun>();
         var pending = new StringBuilder();
         string? pendingFormatting = null;
-        foreach ( var text in roots.SelectMany( DesignDocument.TextNodes ) )
+        foreach ( var text in roots.SelectMany( DocumentBlocks.TextNodes ) )
         {
             ct.ThrowIfCancellationRequested();
             if ( text.ParentElement is not { } parent || text.Data.Length == 0 )

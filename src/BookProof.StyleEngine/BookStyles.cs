@@ -105,7 +105,7 @@ public static partial class BookStyles
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
         var classes = book.AllDocuments
-            .SelectMany( document => DesignDocument.GetBlocks( document.Dom ) )
+            .SelectMany( document => DocumentBlocks.GetBlocks( document.Dom ) )
             .SelectMany( element => element.ClassList.Select( token => ( Token: token, Tag: element.LocalName ) ) )
             .GroupBy( entry => entry.Token, StringComparer.Ordinal )
             .OrderBy( group => group.Key, StringComparer.Ordinal );
@@ -379,7 +379,7 @@ public static partial class BookStyles
     internal static ( ContentDocument Document, IElement[] Blocks ) SelectedBlocks( Book book, string path, IEnumerable<int> indices )
     {
         var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
-        var blocks = DesignDocument.GetBlocks( document.Dom );
+        var blocks = DocumentBlocks.GetBlocks( document.Dom );
         return ( document, DesignDocument.RequireBlocks( blocks, indices ) );
     }
 

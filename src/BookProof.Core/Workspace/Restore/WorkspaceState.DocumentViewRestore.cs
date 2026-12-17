@@ -15,7 +15,7 @@ public sealed partial class WorkspaceState
             int? index = value.BlockIndex is { } candidate and >= 0 && candidate < Blocks.Count && ( id is null || target is not null ) ? candidate : null;
             if ( index is null && target is not null )
             {
-                index = DesignDocument.BlockContaining( Blocks, target );
+                index = DocumentBlocks.BlockContaining( Blocks, target );
             }
 
             var length = target?.TextContent.Length ?? ( index is { } block ? Blocks[ block ].TextContent.Length : Document?.Dom.Body?.TextContent.Length ?? Source.Length );

@@ -151,7 +151,7 @@ public sealed partial class NavigationMap : IDisposable
         var text = 0;
         int? nearest = null;
         var segments = source.Projection.Segments.Where( s => s.Document.Path == location.Path ).ToDictionary( s => s.Node );
-        foreach ( var node in DesignDocument.TextNodes( element ) )
+        foreach ( var node in DocumentBlocks.TextNodes( element ) )
         {
             if ( segments.TryGetValue( node, out var segment ) )
             {
@@ -174,13 +174,13 @@ public sealed partial class NavigationMap : IDisposable
             return null;
         for ( var earlier = index - 1; earlier >= 0; earlier -- )
         {
-            if ( DesignDocument.TextNodes( model.Blocks[ earlier ] ).LastOrDefault( segments.ContainsKey ) is { } last )
+            if ( DocumentBlocks.TextNodes( model.Blocks[ earlier ] ).LastOrDefault( segments.ContainsKey ) is { } last )
                 return segments[ last ].Start + segments[ last ].Length;
         }
 
         for ( var later = index + 1; later < model.Blocks.Count; later ++ )
         {
-            if ( DesignDocument.TextNodes( model.Blocks[ later ] ).FirstOrDefault( segments.ContainsKey ) is { } first )
+            if ( DocumentBlocks.TextNodes( model.Blocks[ later ] ).FirstOrDefault( segments.ContainsKey ) is { } first )
                 return segments[ first ].Start;
         }
 
@@ -206,7 +206,7 @@ public sealed partial class NavigationMap : IDisposable
             return null;
         var blocks = ReferenceEquals( segment.Document.Dom, model.Document )
             ? model.Blocks
-            : DesignDocument.GetBlocks( segment.Document.Dom );
+            : DocumentBlocks.GetBlocks( segment.Document.Dom );
         var block = BlockOf( segment, blocks );
         if ( block is null )
         {
@@ -219,7 +219,7 @@ public sealed partial class NavigationMap : IDisposable
             ( segment, block, approximate ) = ( nearest, BlockOf( nearest, blocks )!, true );
             offset = nearest.Start;
         }
-        var textOffset = DesignDocument.TextNodes( block )
+        var textOffset = DocumentBlocks.TextNodes( block )
             .TakeWhile( node => node != segment.Node )
             .Sum( node => node.Data.Length );
         textOffset += Math.Clamp( offset - segment.Start, 0, segment.Length );

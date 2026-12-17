@@ -86,7 +86,7 @@ internal static class StyleReplacement
         {
             document.Edit( dom =>
             {
-                foreach ( var element in Replaceable( DesignDocument.GetBlocks( dom ), preview.Source, preview.Target ).Select( entry => entry.Element ) )
+                foreach ( var element in Replaceable( DocumentBlocks.GetBlocks( dom ), preview.Source, preview.Target ).Select( entry => entry.Element ) )
                 {
                     element.ClassList.Remove( preview.Source.ClassName );
                     element.ClassList.Add( preview.Target.ClassName );
@@ -101,7 +101,7 @@ internal static class StyleReplacement
 
     private static IEnumerable<StyleReplacementMatch> Matches( ContentDocument document, NamedStyle source, NamedStyle target )
     {
-        var blocks = DesignDocument.GetBlocks( document.Dom );
+        var blocks = DocumentBlocks.GetBlocks( document.Dom );
         var replaceable = Replaceable( blocks, source, target ).Select( entry => entry.Element ).ToHashSet();
         return Carriers( blocks, source ).Select( entry => new StyleReplacementMatch( document.Path, entry.Block, entry.Element.LocalName,
             StyleUsage.Excerpt( entry.Element ), replaceable.Contains( entry.Element ) ) );

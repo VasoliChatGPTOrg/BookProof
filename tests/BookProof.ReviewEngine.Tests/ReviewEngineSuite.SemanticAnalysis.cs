@@ -145,12 +145,6 @@ public sealed partial class ReviewEngineSuite
         Assert.True( applied.Title == "Edited package" && applied.GetResourceSource( css.Path ) == editedCss );
         Assert.StartsWith( "<?xml version='1.0' encoding='utf-8'?>", package.Draft, StringComparison.Ordinal );
         Assert.True( session is { HasDrafts: false, HistoryCount: 1 } );
-        using ( var design = new DesignDocument( applied.GetDocumentSource( content.Path ), applied, content.Path ) )
-        {
-            var paragraph = design.Blocks.First( element => element.LocalName == "p" );
-            Assert.True( DesignDocument.Formatting( paragraph )[ "font-size" ] == "22px", "Applied CSS was absent from Design" );
-        }
-
         var reloaded = await ReloadExportAsync( "edited.epub", applied, TestContext.Current.CancellationToken );
         Assert.True( reloaded.Title == "Edited package" && reloaded.GetResourceSource( css.Path ) == editedCss );
         Assert.Contains( "Staged paragraph", reloaded.GetDocumentSource( content.Path ), StringComparison.Ordinal );

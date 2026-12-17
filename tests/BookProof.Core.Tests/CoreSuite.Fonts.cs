@@ -4,18 +4,6 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
-    // #650 and #654. Preserve the CSS parsing shared by print and the document renderer.
-    [ Fact( DisplayName = "Font-family lists keep quoted and unquoted names in order" ) ]
-    public void FontFamilyList()
-    {
-        Assert.True( FontFamilies.Parse( "\"Book Serif\", Georgia ,  Times   New Roman,'Noto, Sans',serif" ).SequenceEqual( new[]
-        {
-            "Book Serif", "Georgia", "Times New Roman", "Noto, Sans", "serif"
-        } ), "The font-family list was not parsed in order" );
-        Assert.True( FontFamilies.Parse( "  " ).IsEmpty && FontFamilies.Parse( null ).IsEmpty, "An empty font-family value produced families" );
-        Assert.True( CssFontFamilies.IsGeneric( "Sans-Serif" ) && !CssFontFamilies.IsGeneric( "Georgia" ), "Generic families were not recognized" );
-    }
-
     [ Fact( DisplayName = "A font class wraps each selected text run inside its marks, and replaces only the earlier font class of a span the selection covers exactly" ) ]
     public void WrapFontClass()
     {

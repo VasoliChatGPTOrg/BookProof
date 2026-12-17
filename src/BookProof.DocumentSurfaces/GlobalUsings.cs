@@ -14,3 +14,4 @@ global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.Modules;
 global using Vipl.BookProof.UI.Diagnostics;
 global using Vipl.BookProof.StyleEngine;
+global using Vipl.BookProof.DocumentModel;

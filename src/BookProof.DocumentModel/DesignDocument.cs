@@ -1,9 +1,10 @@
+using static Vipl.BookProof.Core.DocumentBlocks;
 using System.Xml;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentModel;
 
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
 public sealed partial class DesignDocument : IDisposable
@@ -81,19 +82,6 @@ public sealed partial class DesignDocument : IDisposable
             _sourceEnds[ opening ] = Math.Clamp( Math.Min( end, next ), opening, _source.Length );
         }
     }
-
-    private static readonly string ContextBlockSelector = string.Join( ",",
-        HtmlGrammar.ContextTextBlocks.Concat( HtmlGrammar.ContextParagraphContainers ).Distinct( StringComparer.Ordinal ) );
-
-    public static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( ContextBlockSelector )
-        .Where( RenderedBlock )
-        .Where( element => !element.QuerySelectorAll( ContextBlockSelector ).Any( RenderedBlock ) )
-        .Where( element => !element.Ancestors<IElement>().Any( parent => HtmlGrammar.DesignExcludedContainers.Contains( parent.LocalName ) ||
-            parent.HasAttribute( MarkupAttributes.Hidden ) ) )
-        .ToList() ?? [];
-
-    private static bool RenderedBlock( IElement element ) => element.NamespaceUri == XmlNamespaces.Xhtml &&
-        ( HtmlGrammar.ContextTextBlocks.Contains( element.LocalName ) || !string.IsNullOrWhiteSpace( element.TextContent ) );
 
     public static IElement[] RequireBlocks( IReadOnlyList<IElement> blocks, IEnumerable<int> indices )
     {
@@ -191,19 +179,6 @@ public sealed partial class DesignDocument : IDisposable
             return sourceBlock;
         var target = string.IsNullOrEmpty( elementId ) ? null : Document.GetElementById( elementId );
         return BlockContaining( Blocks, target );
-    }
-
-    internal static int? BlockContaining( IReadOnlyList<IElement> blocks, IElement? target )
-    {
-        if ( target is null )
-            return null;
-        for ( var i = 0; i < blocks.Count; i ++ )
-        {
-            if ( blocks[ i ] == target || target.Ancestors<IElement>().Contains( blocks[ i ] ) || blocks[ i ].Ancestors<IElement>().Contains( target ) )
-                return i;
-        }
-
-        return null;
     }
 
     public DocumentLocation LocationAtSource( BookSide side, string path, int sourceOffset )
@@ -355,24 +330,6 @@ public sealed partial class DesignDocument : IDisposable
         catch ( XmlException )
         {
             return [];
-        }
-    }
-
-    public static IEnumerable<IText> TextNodes( INode node )
-    {
-        foreach ( var child in node.ChildNodes )
-        {
-            if ( child is IText text )
-            {
-                yield return text;
-            }
-            else
-            {
-                foreach ( var descendant in TextNodes( child ) )
-                {
-                    yield return descendant;
-                }
-            }
         }
     }
 
