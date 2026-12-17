@@ -112,7 +112,6 @@ public sealed partial class StudioWindow
         RegisterAutomationCommands();
         RegisterPresentationCommands();
         _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
-        AttachSourcePanel();
         RegisterBookmarkCommands();
         RegisterRibbonLayouts();
         RegisterColorCommands();

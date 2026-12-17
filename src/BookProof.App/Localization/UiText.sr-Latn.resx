@@ -664,20 +664,11 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="Structure" xml:space="preserve">
     <value>Struktura</value>
   </data>
-  <data name="Sync2" xml:space="preserve">
-    <value>Sinhronizacija {0} · {1}</value>
-  </data>
   <data name="SyncAllLabel" xml:space="preserve">
     <value>PDF + Original + Revizija</value>
   </data>
-  <data name="SyncAutomaticNavigation" xml:space="preserve">
-    <value>Navigacija u izabranom izvoru se prati automatski.</value>
-  </data>
   <data name="SyncBooksLabel" xml:space="preserve">
     <value>Original + Revizija</value>
-  </data>
-  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
-    <value>Grupa sinhronizacije: {0} · isključena okna ostaju nezavisna</value>
   </data>
   <data name="SyncGroupOriginalRevision" xml:space="preserve">
     <value>Grupa sinhronizacije: Original + Revizija</value>
@@ -690,9 +681,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="SyncGroupPDFRevision" xml:space="preserve">
     <value>Grupa sinhronizacije: PDF + Revizija</value>
-  </data>
-  <data name="SyncIndependentPositions" xml:space="preserve">
-    <value>Pozicije ostaju nezavisne do komande Sinhronizuj sada.</value>
   </data>
   <data name="SyncLockedMenu" xml:space="preserve">
     <value>Zaključano — prati navigaciju</value>
@@ -729,12 +717,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="SmoothSynchronizedScrolling" xml:space="preserve">
     <value>Glatko sinhronizovano pomeranje</value>
-  </data>
-  <data name="SmoothSyncOn" xml:space="preserve">
-    <value>Sinhronizovani panoi klize do odlomka vodećeg panoa.</value>
-  </data>
-  <data name="SmoothSyncOff" xml:space="preserve">
-    <value>Sinhronizovani panoi odmah prikazuju odlomak vodećeg panoa.</value>
   </data>
   <data name="SyncScrolling" xml:space="preserve">
     <value>Sinhronizuj pomeranje</value>
@@ -1733,12 +1715,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="NoSelectedText" xml:space="preserve">
     <value>Nema izabranog teksta</value>
-  </data>
-  <data name="ToolSourceContext" xml:space="preserve">
-    <value>Kontekst izvora</value>
-  </data>
-  <data name="ToolSelection" xml:space="preserve">
-    <value>Izabrani tekst</value>
   </data>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Podvlači tekst formatiran direktno, atributom style ili generisanom klasom formatiranja, za razliku od teksta koji samo nasleđuje imenovane stilove. Oznake nikada ne ulaze u knjigu.</value>

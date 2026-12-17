@@ -664,20 +664,11 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="Structure" xml:space="preserve">
     <value>Structure</value>
   </data>
-  <data name="Sync2" xml:space="preserve">
-    <value>{0} sync · {1}</value>
-  </data>
   <data name="SyncAllLabel" xml:space="preserve">
     <value>PDF + Original + Revision</value>
   </data>
-  <data name="SyncAutomaticNavigation" xml:space="preserve">
-    <value>Navigation in a selected source follows automatically.</value>
-  </data>
   <data name="SyncBooksLabel" xml:space="preserve">
     <value>Original + Revision</value>
-  </data>
-  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
-    <value>Sync group: {0} · excluded panes remain independent</value>
   </data>
   <data name="SyncGroupOriginalRevision" xml:space="preserve">
     <value>Sync group: Original + Revision</value>
@@ -690,9 +681,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SyncGroupPDFRevision" xml:space="preserve">
     <value>Sync group: PDF + Revision</value>
-  </data>
-  <data name="SyncIndependentPositions" xml:space="preserve">
-    <value>Positions remain independent until Sync now.</value>
   </data>
   <data name="SyncLockedMenu" xml:space="preserve">
     <value>Locked — follow navigation</value>
@@ -729,12 +717,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SmoothSynchronizedScrolling" xml:space="preserve">
     <value>Smooth synchronized scrolling</value>
-  </data>
-  <data name="SmoothSyncOn" xml:space="preserve">
-    <value>Synchronized panes glide to the passage of the leading pane.</value>
-  </data>
-  <data name="SmoothSyncOff" xml:space="preserve">
-    <value>Synchronized panes show the passage of the leading pane at once.</value>
   </data>
   <data name="SyncScrolling" xml:space="preserve">
     <value>Sync scrolling</value>
@@ -1733,12 +1715,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="NoSelectedText" xml:space="preserve">
     <value>No selected text</value>
-  </data>
-  <data name="ToolSourceContext" xml:space="preserve">
-    <value>Source context</value>
-  </data>
-  <data name="ToolSelection" xml:space="preserve">
-    <value>Selected text</value>
   </data>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Underlines text formatted directly, by a style attribute or a generated formatting class, apart from text that only inherits named styles. The marks never enter the book.</value>

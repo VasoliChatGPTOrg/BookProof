@@ -141,8 +141,11 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( studio.State.Annotations.Single().Excerpt == "beautiful", "Undo did not remove the note" );
+            // #438 and #655. A filtered panel follows undo and redo without reopening or losing its query.
+            Check( list.Items.Count == 0 );
             Execute( studio, "redo" );
             Check( studio.State.Annotations.Length == 2, "Redo did not restore the note" );
+            Check( list.Items.Cast<ViewChoice<ReadingAnnotation>>().Single().Value.Excerpt == "sublime" );
             ReopenProject( studio, "annotations.bookproof" );
             Check( studio.State.Annotations.Length == 2 && studio.State.AnnotationDisplay.Margin == AnnotationMargin.Left && Preserved( studio.Session.Project.After!, bytes ),
                 "The annotations or their margin did not survive reopening, or the book changed" );

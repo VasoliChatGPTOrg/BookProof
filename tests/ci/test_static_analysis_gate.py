@@ -228,6 +228,35 @@ class AnalyzerPolicyTests(unittest.TestCase):
                 self.assertNotIn('EnableTrimAnalyzer', project)
                 self.assertNotIn('EnableAotAnalyzer', project)
 
+    # TD-75 (#621), same acceptance ("no blanket suppressions"): the modular split (#644) turned a handful of projects into
+    # more than a hundred, and the check above names only three of them. A project file or shared MSBuild file that turned
+    # an analyzer off, marked a library untrimmable or lowered an IL diagnostic would silence every site in that package,
+    # and a source file outside tests is held to the same named, justified suppression as the test helpers.
+    def test_no_first_party_project_or_source_turns_the_trim_single_file_or_aot_analysis_off(self):
+        switch_off = re.compile(r'<(EnableTrimAnalyzer|EnableSingleFileAnalyzer|EnableAotAnalyzer|IsTrimmable|IsAotCompatible)'
+                                r'(?:\s[^>]*)?>\s*false\s*</\1>', re.IGNORECASE)
+        lowered = re.compile(r'<(NoWarn|WarningsNotAsErrors|WarningsAsMessages)(?:\s[^>]*)?>[^<]*\bIL\d{4}', re.IGNORECASE)
+        projects = [ROOT / 'Directory.Build.props', ROOT / 'Directory.Build.targets',
+                    *(path for root in ('src', 'tools', 'tests') for pattern in ('*.csproj', '*.props', '*.targets')
+                      for path in (ROOT / root).rglob(pattern) if not {'bin', 'obj'} & set(path.parts))]
+        self.assertGreater(len(projects), 100)
+        for path in projects:
+            text = path.read_text(encoding='utf-8')
+            with self.subTest(project=str(path.relative_to(ROOT))):
+                self.assertIsNone(switch_off.search(text))
+                self.assertIsNone(lowered.search(text))
+                self.assertNotIn('SuppressTrimAnalysisWarnings', text)
+        suppression = re.compile(r'UnconditionalSuppressMessage\(\s*"[^"]+",\s*"IL\d+:[A-Za-z]+",\s*Justification\s*=')
+        for root in ('src', 'tools'):
+            for path in sorted((ROOT / root).rglob('*.cs')):
+                if {'bin', 'obj'} & set(path.parts):
+                    continue
+                text = path.read_text(encoding='utf-8')
+                with self.subTest(path=str(path.relative_to(ROOT))):
+                    self.assertNotRegex(text, r'#pragma warning disable\s+IL\d+')
+                    self.assertNotRegex(text, r'assembly:\s*(?:System\.Diagnostics\.CodeAnalysis\.)?UnconditionalSuppressMessage')
+                    self.assertEqual(text.count('UnconditionalSuppressMessage('), len(suppression.findall(text)))
+
     # Issue #576 (restored #406), acceptance "the browser build publishes with full trimming and zero trim warnings":
     # the browser head trims every assembly, the application's own included, and roots none of them by hand. With
     # warnings as errors a single trim warning fails the publish, and the browser build of the shared sources runs the

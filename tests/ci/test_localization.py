@@ -53,6 +53,8 @@ SERBIAN_CYRILLIC = 'sr-Cyrl'
 AUTONYMS = {'SerbianCyrillicLanguageName'}
 GENERATED_HEADER = '<!-- Generated from '
 PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:[,:][^{}]*)?\}')
+# #626. The rest of a .NET format item after its opening brace: index, alignment and a format without braces.
+FORMAT_ITEM = re.compile(r'(\d+) *(?:, *-?\d+ *)?(?::[^{}]*)?\}')
 CYRILLIC = re.compile('[Ѐ-ӿ]')
 SHORTCUT_TEXT = re.compile(r'\b(?:Ctrl|Cmd|Alt)\+\w|Ctrl/Cmd')
 # Brand names, file names, formats and symbols that read the same in both languages.
@@ -65,6 +67,37 @@ BUILD_OUTPUT = {'bin', 'obj', '__pycache__'}
 
 def entries(path):
     return {item.attrib['name']: item.findtext('value') or '' for item in ET.parse(path).getroot().findall('data')}
+
+
+def satellites(catalog):
+    """#521. Every translated catalog of any culture, so a new locale is checked without a list of its own."""
+    return sorted(catalog.parent.glob(f'{catalog.name}.*.resx'))
+
+
+def composite_format_items(text):
+    """#626. The argument indices of a .NET composite format, or ValueError where CompositeFormat.Parse throws.
+
+    Follows the .NET parser: doubled braces are literal, an item is an ASCII index, optional spaces, an optional
+    alignment and an optional format that ends at the first closing brace and may not open another one.
+    """
+    indices = []
+    position = 0
+    while position < len(text):
+        brace = text[position]
+        position += 1
+        if brace not in '{}':
+            continue
+        if text[position:position + 1] == brace:
+            position += 1
+            continue
+        if brace == '}':
+            raise ValueError(f'unescaped closing brace at offset {position - 1}')
+        item = FORMAT_ITEM.match(text, position)
+        if item is None:
+            raise ValueError(f'malformed format item at offset {position - 1}')
+        indices.append(int(item[1]))
+        position = item.end()
+    return sorted(indices)
 
 
 def interface_keys():
@@ -924,6 +957,38 @@ class SerbianCatalogTests(unittest.TestCase):
         for catalog in CATALOGS:
             for key, value in entries(catalog.with_suffix('.resx')).items():
                 self.assertFalse(len(key) > 8 and value == key and re.fullmatch(r'(?:[A-Z][a-z]+){2,}', value), key)
+
+
+class CompositeFormatTests(unittest.TestCase):
+    """#626: build 828 failed in the GUI suite only, because a help text named {section} without escaping its braces.
+
+    Every entry of every catalog is filled by a .NET formatter (UiText.Format, ControlsText.Format and the generated
+    accessors), so the source checks parse each one in every culture without building the application.
+    """
+
+    def test_every_entry_of_every_culture_parses_with_the_arguments_of_the_neutral_text(self):
+        # #626 acceptance: fix the neutral and translated templates and add targeted coverage. #521: every satellite
+        # culture, present or added later, takes the same arguments as English.
+        for catalog in CATALOGS:
+            neutral = {key: composite_format_items(value) for key, value in entries(catalog.with_suffix('.resx')).items()}
+            for path in satellites(catalog):
+                for key, value in entries(path).items():
+                    with self.subTest(catalog=path.name, key=key):
+                        self.assertEqual(neutral[key], composite_format_items(value))
+
+    def test_literal_template_tokens_are_refused_unless_their_braces_are_doubled(self):
+        # #626 root cause (d747c58a): PrintSettingPageMapHelp wrote {section}, {title}, {page}, {physical} and
+        # {historical}; CompositeFormat.Parse refused them ("Expected an ASCII digit"). The page map help keeps them
+        # doubled, and PrintSettingText.Help formats the help so the interface shows them with single braces.
+        for malformed in ('odd header = {section}', 'a } b', '{0', '{0:{1}}', '{-1}', '{0,}', '{ 0}'):
+            with self.subTest(malformed=malformed), self.assertRaises(ValueError):
+                composite_format_items(malformed)
+        self.assertEqual([0, 1, 2, 2], composite_format_items('{{page}} {1:N0} {0,-4:0.0} {2 , 3} {2:yyyy-MM-dd HH:mm} }}'))
+        catalog = ROOT / 'src/BookProof.PrintSetup/Localization/PrintSetupText'
+        for path in (catalog.with_suffix('.resx'), *satellites(catalog)):
+            help_text = entries(path)['PrintSettingPageMapHelp']
+            for token in ('section', 'title', 'page', 'physical', 'historical'):
+                self.assertIn(f'{{{{{token}}}}}', help_text, path.name)
 
 
 if __name__ == '__main__':

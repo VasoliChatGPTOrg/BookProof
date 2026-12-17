@@ -549,9 +549,25 @@ PanelDefinition<string, List<string>> glossaryView = new( glossary.Id, glossary.
 
 var views = ToolLayout( [ glossaryView ] );
 
-var firstPanel = views.CreateView<string, List<string>>( glossary.Id, "First" )!;
+// #647. A missing adapter must not silently turn an installed view into an empty pane.
+Check( panelLayout.Views<List<string>>().Create( sourcePane.Id ) is null, "Actions alone need no view adapter" );
+Check( InvalidPanelBinding( glossary.Id, () => views.Views<List<string>>().Create( glossary.Id ) ), "A view requires its declared context" );
 
-var secondPanel = views.CreateView<string, List<string>>( glossary.Id, "Second" )!;
+var firstWindow = views.Views<List<string>>();
+var secondWindow = views.Views<List<string>>();
+var contexts = 0;
+firstWindow.Bind( () =>
+{
+    contexts++;
+    return "First";
+} );
+secondWindow.Bind( () => "Second" );
+Check( InvalidPanelBinding( glossary.Id, () => secondWindow.Bind( () => "Duplicate" ) ), "One window provides each context once" );
+Check( firstWindow.Create( indexPane.Id ) is null && contexts == 0, "An omitted panel never requests a window service" );
+
+var firstPanel = firstWindow.Create( glossary.Id )!;
+
+var secondPanel = secondWindow.Create( glossary.Id )!;
 
 firstPanel.Refresh( new()
 {
@@ -566,7 +582,7 @@ firstPanel.Refresh( new()
 Check( firstPanel.Content.SequenceEqual( [ "First", "one.xhtml", "two.xhtml" ] ) && secondPanel.Content.SequenceEqual( [ "Second" ] ),
     "A module panel follows its window's workspace without sharing controls" );
 
-Check( views.CreateView<string, List<string>>( indexPane.Id, "Absent" ) is null, "Omitted panels construct no view" );
+Check( contexts == 1, "Only the owning window supplies the requested context" );
 
 // #647/#412: status providers can be supplied without the desktop assembly. Order ties use ordinal IDs.
 StatusContribution language = new( "language", StatusPosition.BeforePosition, 20, "language", state => state.Language );
@@ -671,16 +687,19 @@ bool InvalidField( StatusContribution field )
 static ToolPanelLayout ToolLayout( PanelDefinition[] panels, params PanelPlacement[] actions ) =>
     new( panels, actions, new HashSet<string>( StringComparer.Ordinal ) { "view-code", "drafts" }, id => id );
 
-static bool InvalidPanel( PanelDefinition[] panels, params PanelPlacement[] actions )
+static bool InvalidPanel( PanelDefinition[] panels, params PanelPlacement[] actions ) =>
+    InvalidPanelBinding( panels[ 0 ].Id, () => ToolLayout( panels, actions ) );
+
+static bool InvalidPanelBinding( string id, Action bind )
 {
     try
     {
-        _ = ToolLayout( panels, actions );
+        bind();
         return false;
     }
     catch ( InvalidOperationException error )
     {
-        return error.Message == panels[ 0 ].Id;
+        return error.Message == id;
     }
 }
 

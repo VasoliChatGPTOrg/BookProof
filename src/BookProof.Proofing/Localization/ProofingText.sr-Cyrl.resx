@@ -301,4 +301,10 @@
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Примени предлог исправке</value>
   </data>
+  <data name="ToolSourceContext" xml:space="preserve">
+    <value>Контекст извора</value>
+  </data>
+  <data name="ToolSelection" xml:space="preserve">
+    <value>Изабрани текст</value>
+  </data>
 </root>

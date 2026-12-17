@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         public bool ActionsAttached => window._actionsAttached;
         public bool UniformComparison => window.ActiveUniformComparison is not null;
         public bool HasSplit => window.SplitScrollingUnavailable() is null;
-        public string? Detail => window._syncDetail;
+        public string? Detail => window.SyncFeedback.Detail;
 
         public string? SyncUnavailable() => window.SyncUnavailable();
 
@@ -35,35 +35,10 @@ public sealed partial class StudioWindow
 
     private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
 
-    private void SelectSyncGroup( SyncPanes group )
-    {
-        CancelSynchronization();
-        SyncSession?.SelectGroup( group );
-        AlignmentMenu.Refresh();
-        UpdateLivePdfControls();
-        GlobalStatus.Text = UiText.Format( UiText.SyncGroupExcludedPanesRemainIndependent, AlignmentMenu.GroupCaption( group ) );
-    }
+    private SyncPresentation SyncFeedback => field ??= new( () => SyncSession, CancelSynchronization,
+        AlignmentMenu.Refresh, UpdateLivePdfControls, _syncScroll.StopAll, message => GlobalStatus.Text = message );
 
-    private void ToggleSmoothSync()
-    {
-        SyncSession?.ToggleSmoothing();
-        if ( !State.SmoothSync )
-        {
-            _syncScroll.StopAll();
-        }
-
-        AlignmentMenu.Refresh();
-        GlobalStatus.Text = State.SmoothSync ? UiText.SmoothSyncOn : UiText.SmoothSyncOff;
-    }
-
-    private void SetSyncMode( SynchronizationMode mode )
-    {
-        CancelSynchronization();
-        SyncSession?.SelectMode( mode );
-        _syncDetail = mode == SynchronizationMode.Locked ? UiText.SyncAutomaticNavigation : UiText.SyncIndependentPositions;
-        AlignmentMenu.Refresh();
-        GlobalStatus.Text = UiText.Format( UiText.Sync2, SyncControls.SyncModeCaption( mode ), _syncDetail );
-    }
+    private void SelectSyncGroup( SyncPanes group ) => SyncFeedback.SelectGroup( group, AlignmentMenu.GroupCaption );
 
     private SyncPanes VisibleSyncPanes =>
         ( Views[ BookSide.Original ].Host is not null ? SyncPanes.Original : 0 ) | ( Views[ BookSide.Revision ].Host is not null ? SyncPanes.Revision : 0 ) |
@@ -79,7 +54,6 @@ public sealed partial class StudioWindow
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
 
-    private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
     private NavigationMapCache? _maps;
     private NavigationMapCache Maps => _maps ??= new( () => Session, () => ScanText.Text, () => _closed );
@@ -101,7 +75,7 @@ public sealed partial class StudioWindow
         ResetUniformMatches();
         _syncReading.Clear();
         Positions.ClearReveals();
-        _syncDetail = null;
+        SyncFeedback.Clear();
     }
 
     private void NavigationChanged( BookSide side, bool reading, bool explicitReveal = false )
@@ -189,7 +163,7 @@ public sealed partial class StudioWindow
             _ => throw new ArgumentOutOfRangeException( nameof( status ) )
         };
 
-        public void Report( string message, bool manual ) => window.SetSyncResult( message, manual );
+        public void Report( string message, bool manual ) => window.SyncFeedback.ShowResult( message, manual );
 
         public string? Failure( Exception exception ) => window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
 
@@ -214,22 +188,6 @@ public sealed partial class StudioWindow
             : window.RenderLivePdfAsync();
     }
 
-    /// <summary>
-    /// Records a synchronization result in the synchronization control's detail. Only a synchronization the reader asked for
-    /// also writes the global status: automatic synchronization runs an interval after a caret or text change, and writing
-    /// there would replace the message of a command that finished a moment earlier.
-    /// </summary>
-    private void SetSyncResult( string text, bool manual )
-    {
-        _syncDetail = text;
-        if ( manual )
-        {
-            GlobalStatus.Text = text;
-        }
-
-        AlignmentMenu.Refresh();
-    }
-
     private void RegisterSynchronizationCommands()
     {
         _commandRouter.Register( "sync",
@@ -238,7 +196,7 @@ public sealed partial class StudioWindow
             var sync = Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
             sync.ContextMenu!.Open( sync );
         } );
-        SyncCommands commands = new( SetSyncMode, SelectSyncGroup );
-        commands.Register( _commandRouter, () => StartSynchronization( true ), SyncUnavailable, ToggleSmoothSync );
+        SyncCommands commands = new( SyncFeedback.SelectMode, SelectSyncGroup );
+        commands.Register( _commandRouter, () => StartSynchronization( true ), SyncUnavailable, () => SyncFeedback.ToggleSmoothing( State ) );
     }
 }

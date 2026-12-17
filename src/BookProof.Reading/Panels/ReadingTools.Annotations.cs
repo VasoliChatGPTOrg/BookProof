@@ -9,6 +9,7 @@ public sealed partial class ReadingTools
 {
     private ListBox? _annotationList;
     private TextBox? _annotationFilter;
+    private ImmutableArray<ReadingAnnotation> _listedAnnotations;
 
     private ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
 
@@ -100,7 +101,15 @@ public sealed partial class ReadingTools
         return true;
     }
 
-    public StackPanel AnnotationsPanelContent()
+    internal void RefreshAnnotations( WorkspaceState state )
+    {
+        if ( state.Annotations != _listedAnnotations )
+        {
+            ShowAnnotationList();
+        }
+    }
+
+    internal StackPanel AnnotationsPanelContent()
     {
         _annotationFilter = RegisterControl( host.Names, "StudioAnnotationFilter", new TextBox
         {
@@ -138,7 +147,9 @@ public sealed partial class ReadingTools
         if ( _annotationList is null )
             return;
         var filter = _annotationFilter?.Text;
-        var rows = State.Annotations
+        // Updating ItemsSource can raise SelectionChanged and synchronously request another refresh.
+        _listedAnnotations = State.Annotations;
+        var rows = _listedAnnotations
             .Where( annotation => ReadingAnnotations.Matches( annotation, filter ) )
             .Take( ReadingAnnotations.MaximumListed )
             .Select( annotation => new ViewChoice<ReadingAnnotation>( annotation, AnnotationCaption( annotation ) ) )
