@@ -21,9 +21,11 @@ public sealed partial class ReviewEngineSuite
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         session.UpdateDraft( buffer, source.Replace( "universal", "restricted" ) );
         var preview = await analysis.PreviewDraftsAsync( session, ct: TestContext.Current.CancellationToken );
-        Assert.True( preview?.Version == session.ChangeVersion );
-        Assert.True( preview?.Comparison?.After.Text.Contains( "restricted", StringComparison.Ordinal ) );
-        Assert.True( preview?.Validation.Version == session.ChangeVersion );
+        Assert.NotNull( preview );
+        Assert.Equal( session.ChangeVersion, preview.Version );
+        Assert.NotNull( preview.Comparison );
+        Assert.Contains( "restricted", preview.Comparison.After.Text, StringComparison.Ordinal );
+        Assert.Equal( session.ChangeVersion, preview.Validation.Version );
         Assert.True( ReferenceEquals( analysis.Comparison, committed ) && ReferenceEquals( analysis.Validation, validation ) );
         Assert.True( book.GetDocumentSource( buffer.Path ) == source, "Draft analysis changed committed XHTML" );
         session.UpdateDraft( buffer, "<html" );

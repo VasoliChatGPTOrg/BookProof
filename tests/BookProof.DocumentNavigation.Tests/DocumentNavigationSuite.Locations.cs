@@ -103,7 +103,7 @@ public sealed partial class DocumentNavigationSuite
         var target = map.Map( new( BookSide.Original, "original.html", "first", 8 ), BookSide.Revision );
         Assert.True( target is { Location: { Path: "two.html", ElementId: "different" }, Approximate: false } );
         using var model = new DesignDocument( revision.Documents[ 1 ].OriginalHtml );
-        Assert.True( model.LocationAtSource( BookSide.Revision, "two.html", target!.Location.SourceOffset!.Value ).TextOffset == target.Location.TextOffset );
+        Assert.True( model.LocationAtSource( BookSide.Revision, "two.html", target.Location.SourceOffset!.Value ).TextOffset == target.Location.TextOffset );
         Assert.True( map.Map( target.Location, BookSide.Original )?.Location is { Path: "original.html", TextOffset: 8 } );
         var comparison = map.Comparison!;
         var raw = comparison.Before.Text.IndexOf( "old", StringComparison.Ordinal );
@@ -203,7 +203,8 @@ public sealed partial class DocumentNavigationSuite
         {
             BlockIndex = 1
         }, BookSide.Original );
-        Assert.True( note?.Location is { BlockIndex: 0 or 1 }, $"A shown footnote did not synchronize to the nearest compared text: {note?.Location}" );
+        Assert.NotNull( note );
+        Assert.True( note.Location is { BlockIndex: 0 or 1 }, $"A shown footnote did not synchronize to the nearest compared text: {note.Location}" );
     }
 
     // Issue #132 (FLOW-12): heading, ID, page and change navigation work in every layout and scope; this protects

@@ -723,7 +723,7 @@ public sealed partial class PrintModelSuite
             && copy == preset
             && PrintProfileFile.Findings( copy ).Length == 2,
             "Replacing or removing the preset changed the project's copy, or the project dropped a field of a newer application" );
-        var edited = PrintProfiles.Set( copy!, "gutter", Of( 10m ) );
+        var edited = PrintProfiles.Set( copy, "gutter", Of( 10m ) );
         Assert.True( kept[ 0 ].Values[ "gutter" ] == Of( 6m )
             && edited.UnknownFields.Count == 1
             && PrintProfileLibrary.Add( kept, edited, PrintProfileCollision.KeepBoth ) is [ { Name: "Novel" }, { Name: "Novel 2" } ] added
