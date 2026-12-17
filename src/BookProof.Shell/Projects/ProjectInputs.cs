@@ -39,6 +39,12 @@ public interface IProjectInputHost<TScan> where TScan : class
 /// <summary>Coordinates project, book and scan replacement. Only the latest request can replace its original session.</summary>
 public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWriteState writes ) where TScan : class
 {
+    /// <summary>
+    /// A read that finishes before its await still continues in a later dispatcher turn, so the status bar's Cancel, or a newer
+    /// request, always retires an input whose worker was fast, before it replaces the workspace (#640).
+    /// </summary>
+    private const ConfigureAwaitOptions ReadReturnsInLaterTurn = ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding;
+
     private EditingSession Session => host.Session;
 
     private EditingSession? _closeAfterWrite;
@@ -140,7 +146,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         }
 
         var currentSession = Session;
-        var ( project, pdf ) = await host.ReadProjectAsync( path, request.Token );
+        var ( project, pdf ) = await host.ReadProjectAsync( path, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
         if ( confirmReplacement && !await ConfirmReplacementAsync( request ) || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
@@ -179,7 +185,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         if ( writes.InProgress )
             return;
         var session = Session;
-        var candidate = await read( request.Token );
+        var candidate = await read( request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent )
             return;
         if ( side == BookSide.Revision && !candidate.IsEpub )
@@ -206,7 +212,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         if ( writes.InProgress )
             return;
         var session = Session;
-        var ( bytes, prepared ) = await read( request.Token );
+        var ( bytes, prepared ) = await read( request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
         if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )

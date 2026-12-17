@@ -23,7 +23,10 @@ internal static class RevisionTransforms
         }
 
         int[]? numbers = accepted is null ? null : [ .. accepted ];
-        var files = await Task.Run( () => numbers is null ? preview.AcceptAll( ct ) : preview.Accept( numbers, ct ), ct );
+        // A worker that finishes before the await must not commit within the dispatcher turn that started it. The await yields,
+        // so a plan replaced or a request canceled after the command started always retires this commit (#640).
+        var files = await Task.Run( () => numbers is null ? preview.AcceptAll( ct ) : preview.Accept( numbers, ct ), ct )
+            .ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );
         ct.ThrowIfCancellationRequested();
         if ( files.IsEmpty )
             return [];
