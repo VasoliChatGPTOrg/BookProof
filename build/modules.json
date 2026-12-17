@@ -887,7 +887,7 @@
     {
       "id": "command-routing",
       "project": "tests/BookProof.Command.Contracts/BookProof.Command.Contracts.csproj",
-      "kind": "run",
+      "kind": "test",
       "dependencies": [
         "BookProof.Module.Composition",
         "BookProof.Module.Core",
@@ -897,7 +897,7 @@
         "BookProof.Module.Shell",
         "BookProof.Module.UI"
       ],
-      "inputs": ["tests/BookProof.TestFixtures"]
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"]
     },
     {
       "id": "core-print",
