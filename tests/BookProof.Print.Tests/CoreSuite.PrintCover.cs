@@ -77,8 +77,7 @@ public sealed partial class CoreSuite
         try
         {
             var ( image, text, missing ) = await CoverFilesAsync( folder );
-            var withCover = await PrintMatterBook( PrintCoverMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
-            var coverless = await PrintMatterBook( PrintCoverMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
+            var ( withCover, coverless ) = await CoverBooksAsync();
             var before = ResourceBytes( withCover );
             var coverlessBefore = ResourceBytes( coverless );
             var source = PrintPageTexts( ( await PrintCoverBook( withCover ) ).Layout );
@@ -141,6 +140,42 @@ public sealed partial class CoreSuite
             Assert.True( PrintLeftBook( withCover, before )
                 && PrintLeftBook( coverless, coverlessBefore )
                 && withCover.Resources.Keys.All( path => !path.EndsWith( "нова корица.png", StringComparison.Ordinal ) ), "Printing with a replacement cover changed the book or added the image to it" );
+        }
+        finally
+        {
+            Directory.Delete( folder, true );
+        }
+    }
+
+    // Issue #689 (transferred #593 open point "the running header can still print on the cover page"; #590 "blank pages"):
+    // the cover page that opens a print, the book's own or the replacement, carries no header or footer even where a
+    // blank variant of the page map gives picture-only pages running text, keeps its label in the numbering, and the
+    // page after it carries the running text as before. A print that omits the cover has no cover page to spare.
+    [ Fact( DisplayName = "The cover page that opens a print carries no running text under any page map variant and keeps its label" ) ]
+    public async Task CoverRunningText()
+    {
+        var folder = Directory.CreateTempSubdirectory( "bookproof-cover" ).FullName;
+        try
+        {
+            var ( image, _, _ ) = await CoverFilesAsync( folder );
+            var ( withCover, coverless ) = await CoverBooksAsync();
+            var before = ResourceBytes( withCover );
+            ( string Key, object Value )[] running = [ ( "header", "custom" ), ( "headerText", "{title}" ), ( "footer", "custom" ), ( "footerText", "{page}" ), ( "pageMap", "blank footer = — {page} —" ) ];
+            var own = await PrintCoverBook( withCover, running );
+            var replaced = await PrintCoverBook( coverless, [ .. running, ( "coverFile", image ) ] );
+            foreach ( var ( name, output ) in new[] { ( "book's own cover", own ), ( "replacement cover", replaced ) } )
+            {
+                var pages = output.Layout.Pages;
+                Assert.True( pages[ 0 ] is { TextRuns.IsEmpty: true, Running: { Label: "1", Header: "", Footer: "" } }
+                    && RunningPdfPages( output )[ 0 ].Trim().Length == 0
+                    && pages[ 1 ].Running is { Label: "2", Header: "Štampa i „korice“", Footer: "2" },
+                    $"The {name} carried running text or lost its label: " + RunningCarried( pages.Select( page => page.Running ) ) );
+            }
+
+            var omitted = ( await PrintCoverBook( withCover, [ .. running, ( "coverMode", "omit" ) ] ) ).Layout.Pages;
+            Assert.True( omitted[ 0 ].Running is { Label: "1", Header: "Štampa i „korice“", Footer: "1" },
+                "A print without its cover page lost the running text of its first page: " + RunningCarried( omitted.Select( page => page.Running ) ) );
+            Assert.True( PrintLeftBook( withCover, before ), "Printing the running text around the cover changed the book" );
         }
         finally
         {
@@ -338,6 +373,11 @@ public sealed partial class CoreSuite
         var to = text.IndexOf( end, from, StringComparison.Ordinal ) + end.Length;
         return XElement.Parse( Encoding.UTF8.GetString( Encoding.Latin1.GetBytes( text[ from .. to ] ) ) );
     }
+
+    // #593, #689: the #457 book with its own cover page and the same book without one, created for each scenario.
+    private static async Task<( Book WithCover, Book Coverless )> CoverBooksAsync() =>
+        ( await PrintMatterBook( PrintCoverMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ),
+            await PrintMatterBook( PrintCoverMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ) );
 
     // #667. Create a fresh cover sample for each isolated print scenario.
     private static async Task<( string Image, string Text, string Missing )> CoverFilesAsync( string folder )

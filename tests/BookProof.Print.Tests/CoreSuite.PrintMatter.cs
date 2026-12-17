@@ -109,12 +109,39 @@ public sealed partial class CoreSuite
 
         return;
         PrintFrontMatter Matter( params ( string Key, object Value )[] values ) => PrintFrontMatter.Read( PrintProfileStating( values ), output );
-        PrintTitleLine[] Details( string language )
+        PrintTitleLine[] Details( string language ) => TitlePageDetails( withCover, language );
+    }
+
+    // Issue #689 (transferred #593 open point "No Cyrillic (sr-Cyrl) title page labels"; #593 "title page order/labels",
+    // "output-language vs layout semantics"; "Unicode/Serbian labels"): the details of the metadata page are labelled in
+    // the script of a Serbian output language. A tag without a script takes CLDR's likely script, as the generated
+    // headings do: Cyrillic, and Latin in Montenegro. The printed page shows the Cyrillic labels with the values as stated.
+    [ Fact( DisplayName = "The metadata page labels its details in the script of a Serbian output language, and in its likely script where the tag states none" ) ]
+    public async Task SerbianTitlePageLabels()
+    {
+        var withCover = await PrintMatterBook( PrintMatterMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
+        string[] cyrillic = [ "Издавач", "Језик", "ISBN", "Едиција", "Датум издања", "Опис" ];
+        string[] latin = [ "Izdavač", "Jezik", "ISBN", "Edicija", "Datum izdanja", "Opis" ];
+        foreach ( var ( language, expected ) in new[]
         {
-            var profile = PrintProfileStating( ( "metaPage", true ), ( "metaLanguage", language ) );
-            var stated = PrintOutputMetadata.Read( profile, BookSnapshot.Capture( withCover, ct: TestContext.Current.CancellationToken ).Metadata, "knjiga.epub" );
-            return [ .. PrintFrontMatter.Read( profile, stated ).TitlePage.Where( line => line.Kind == PrintTitleLineKind.Detail ) ];
+            ( "sr-Cyrl", cyrillic ), ( "sr-Cyrl-RS", cyrillic ), ( "sr", cyrillic ), ( "sr-RS", cyrillic ), ( "sr-ME", latin ), ( "sr-Latn-RS", latin )
+        } )
+        {
+            string[] labels = [ .. TitlePageDetails( withCover, language ).Select( line => line.Label ) ];
+            Assert.True( labels.SequenceEqual( expected ), $"The metadata page of {language} is not labelled in its script: " + string.Join( ", ", labels ) );
         }
+
+        var printed = PageTexts( ( await PrintMatterBook( withCover, ( "metaPage", true ), ( "metaLanguage", "sr-Cyrl" ) ) ).Layout );
+        Assert.True( printed[ 1 ].Contains( "Издавач: Издавач д.о.о. Језик: sr-Cyrl ISBN: 9788652100001 Едиција: Edicija, 3 Датум издања: 2026-05-01 Опис:", StringComparison.Ordinal ),
+            "The printed metadata page does not show the Cyrillic labels: " + printed[ 1 ] );
+    }
+
+    // The detail lines of the metadata page of a book printed with the output language stated (#593, #689).
+    private static PrintTitleLine[] TitlePageDetails( Book book, string language )
+    {
+        var profile = PrintProfileStating( ( "metaPage", true ), ( "metaLanguage", language ) );
+        var stated = PrintOutputMetadata.Read( profile, BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ).Metadata, "knjiga.epub" );
+        return [ .. PrintFrontMatter.Read( profile, stated ).TitlePage.Where( line => line.Kind == PrintTitleLineKind.Detail ) ];
     }
 
     [ Fact( DisplayName = "A print shows the book's cover page, a generated title page or neither as the profile says, puts the metadata page after the cover and carries the output metadata into the PDF" ) ]

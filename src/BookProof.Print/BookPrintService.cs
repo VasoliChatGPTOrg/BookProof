@@ -149,6 +149,7 @@ public static class BookPrintService
         var runningSource = new PrintRunningLayer.Source( running, page, output, laidOut.Listed, context, fonts.Css, language )
         {
             BlankPages = PrintRunningLayer.BlankPageIndexes( pages ),
+            OpensWithCover = flow.OpensWithCover,
             PageBreaks = PrintContentsPages.Locate( document, flow.PageBreaks, flow.ElementOrder )
         };
         using var layer = await PrintRunningLayer.LayOutAsync( runningSource, pages.Length, findings );

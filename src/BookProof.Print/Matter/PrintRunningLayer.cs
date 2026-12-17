@@ -40,6 +40,9 @@ internal sealed class PrintRunningLayer : IDisposable
     {
         public IReadOnlySet<int> BlankPages { get; init; } = new HashSet<int>();
 
+        /// <summary>Whether the first page is a cover page, which carries no running text (#689).</summary>
+        public bool OpensWithCover { get; init; }
+
         public ImmutableArray<PrintContentsLine> PageBreaks { get; init; } = [];
     }
 
@@ -102,7 +105,7 @@ internal sealed class PrintRunningLayer : IDisposable
     /// <summary>
     /// What the layout says about every page. Its section is the last entry of the first level that starts on the page or
     /// before it, numbered by the entries before it; its source page is the last page-break marker that landed on the page
-    /// or before it, as its section is.
+    /// or before it, as its section is. The first page is the cover where the flow opens with one.
     /// </summary>
     private static PrintRunningPageFacts[] Facts( Source source, int pageCount )
     {
@@ -115,7 +118,8 @@ internal sealed class PrintRunningLayer : IDisposable
                 number,
                 sections.Any( entry => entry.PageIndex == index ),
                 source.BlankPages.Contains( index ),
-                breaks.LastOrDefault( marker => marker.PageIndex <= index )?.Label ?? "" );
+                breaks.LastOrDefault( marker => marker.PageIndex <= index )?.Label ?? "",
+                index == 0 && source.OpensWithCover );
         } ) ];
     }
 

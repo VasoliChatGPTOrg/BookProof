@@ -57,8 +57,8 @@ public readonly record struct PrintCoverArrangement( bool PrintsSourceCover, boo
 /// <item><c>metaPage</c> adds the publisher, language, ISBN, series, publication date and description of the output
 /// metadata to the title page. The page stands after the cover, as a printed book's title page follows its cover; without
 /// a cover it opens the print. Each detail is labelled in the language of the output where the application has the words
-/// for it (English and Serbian Latin), and is printed as a value alone otherwise, so no label is ever in another language
-/// than the page.</item>
+/// for it (English, and Serbian in either script, #689), and is printed as a value alone otherwise, so no label is ever in
+/// another language or script than the page.</item>
 /// <item>The cover page of a book is its first document when all it shows is one image.</item>
 /// </list>
 /// </summary>
@@ -67,11 +67,8 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
     public const string CoverModeKey = "coverMode", CoverAspectKey = "coverAspect", PreferSourceCoverKey = "preferSourceCover", CoverFileKey = "coverFile", MetadataPageKey = "metaPage";
     private const string GeneratedTitlePage = "generated-title-page", Omit = "omit", IsbnPrefix = "ISBN ", SeriesSeparator = ", ";
 
-    /// <summary>The language subtag of English and the script subtag of Serbian Latin, the output languages whose labels the application has.</summary>
-    private const string English = "en", Serbian = "sr", LatinScript = "latn", SubtagSeparator = "-";
-
-    /// <summary>The culture of the Serbian Latin labels.</summary>
-    private static readonly CultureInfo SerbianLatin = CultureInfo.GetCultureInfo( "sr-Latn" );
+    /// <summary>The language subtags of English and Serbian, the output languages whose labels the application has.</summary>
+    private const string English = "en", Serbian = "sr";
 
     /// <summary>The elements that show an image: one of them alone makes a cover page.</summary>
     private const string Images = HtmlTags.Image + ", svg image";
@@ -157,14 +154,17 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
         return document.Body is { } body && string.IsNullOrWhiteSpace( body.TextContent ) && body.QuerySelectorAll( Images ).Length == 1;
     }
 
-    /// <summary>The culture whose labels the metadata page prints for an output language, or null where the application has none in that language.</summary>
+    /// <summary>
+    /// The culture whose labels the metadata page prints for an output language, or null where the application has none in
+    /// that language. Serbian labels follow the script of the output language, or its likely script where it states none (#689).
+    /// </summary>
     private static CultureInfo? LabelCulture( string language )
     {
-        var subtags = language.ToLowerInvariant().Split( SubtagSeparator );
-        return subtags[ 0 ] switch
+        var culture = PrintOutputMetadata.Culture( language );
+        return culture.TwoLetterISOLanguageName switch
         {
             English => CultureInfo.InvariantCulture,
-            Serbian when subtags.Contains( LatinScript ) => SerbianLatin,
+            Serbian => culture,
             _ => null
         };
     }
