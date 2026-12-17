@@ -99,13 +99,6 @@ public sealed partial class ReferenceSuite
         var again = ReferencePageMarkers.Capture( captured.Library, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
         Assert.True( again.Library == captured.Library && again.Count( ScanMarkerOutcome.AlreadyCaptured ) == 1, "Capturing the markers again changed the library" );
 
-        ReferenceSystemLibrary Existing( string label ) => definitions with
-        {
-            Coordinates = [ Coordinate( MeinerPages, Label( label ), LocatorChapterTwo, "d", "Vierter Absatz der zweiten Auflage" ) with
-            {
-                Provenance = new( ReferenceCertainty.Verified )
-            } ]
-        };
         var agreeing = Existing( "93" );
         var disagreeing = Existing( "94" );
         var confirmed = ReferencePageMarkers.Capture( agreeing, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
@@ -129,6 +122,15 @@ public sealed partial class ReferenceSuite
         Assert.True( session.HistoryCount == 2 && book.GetDocumentSource( LocatorChapterTwo ) == before, "The capture was not one step or changed the book" );
         await session.UndoAsync( TestContext.Current.CancellationToken );
         Assert.Empty( session.Project.References.Coordinates );
+        return;
+
+        ReferenceSystemLibrary Existing( string label ) => definitions with
+        {
+            Coordinates = [ Coordinate( MeinerPages, Label( label ), LocatorChapterTwo, "d", "Vierter Absatz der zweiten Auflage" ) with
+            {
+                Provenance = new( ReferenceCertainty.Verified )
+            } ]
+        };
     }
 
     // Issue #686 (from #609's open point "confirming a co-located label pair with one action"): "original-side and co-located labels".
