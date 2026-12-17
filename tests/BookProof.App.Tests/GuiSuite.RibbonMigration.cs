@@ -158,6 +158,20 @@ internal sealed partial class GuiSuite
 
     private void RibbonRegistrations()
     {
+        // #647 and #432. A feature supplies a workspace without writing the person's library or extending WorkspaceKind.
+        Test( "An installed workspace template opens by exact ID without an import",
+            () =>
+        {
+            CustomWorkspace template = new( "proof-desk", "Proof desk", WorkspaceKind.Edit, [ StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+                [], nameof( StudioRibbonTab.Proofing ), [], EditingArrangement.Editing, WorkspaceLayoutKind.Edit, null );
+            var studio = OpenComposedStudio( services => services.AddSingleton( template ) );
+            var kept = studio.KeptWorkspaceNames().ToArray();
+            Check( !studio.HandlesCommand( "workspace-template:absent" ) );
+            Execute( studio, "workspace-template:proof-desk" );
+            Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Proofing, IsVisible: true } );
+            Check( studio.KeptWorkspaceNames().SequenceEqual( kept ) );
+        } );
+
         // #647 and #648. An optional module adds a complete pane without a Studio or Core slot.
         Test( "A contributed panel receives a window host and a routed toggle",
             () =>

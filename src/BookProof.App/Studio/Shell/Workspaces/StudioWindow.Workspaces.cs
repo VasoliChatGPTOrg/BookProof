@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
 using Vipl.BookProof.Shell;
 
@@ -32,17 +33,25 @@ public sealed partial class StudioWindow
             grid.Children.Add( row );
         }
 
-        // Workspaces the person keeps follow the built-in ones; each opens over the built-in workspace it was defined on.
+        foreach ( var template in _runtime.WorkspaceTemplates )
+        {
+            AddChoice( template, TemplatePrefix, ReferenceEquals( template, CustomTabs.Workspace ) );
+        }
         foreach ( var kept in KeptWorkspaces() )
         {
-            var row = WorkspaceChoice( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
-            row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
-            row.Classes.Set( StudioClasses.Selected, kept.Id == CustomTabs.Workspace?.Id );
-            row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
-            ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
-            grid.Children.Add( row );
+            AddChoice( kept, CustomWorkspacePrefix, !TemplateSelected && kept.Id == CustomTabs.Workspace?.Id );
         }
         return grid;
+
+        void AddChoice( CustomWorkspace workspace, string prefix, bool selected )
+        {
+            var row = WorkspaceChoice( prefix + workspace.Id, workspace.Name, "panels", flyout );
+            row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
+            row.Classes.Set( StudioClasses.Selected, selected );
+            row.IsEnabled = WorkspaceUnavailable( workspace.Base ) is null;
+            ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, workspace.Name, StudioWorkspaces.Title( workspace.Base ) ) );
+            grid.Children.Add( row );
+        }
     }
 
     private Button WorkspaceChoice( string command, string title, string icon, Flyout flyout )

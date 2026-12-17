@@ -2559,6 +2559,20 @@ and exact bindings. The window supplies the operation that selects the
 panel. The matrix checks both the binding loop and the host registration.
 The Source editor keeps its own Find shortcut scope.
 
+### Workspace templates (#647, #432)
+
+Register a localized `CustomWorkspace` as a singleton in the contributing
+module. Studio offers installed templates in ordinal ID order after the
+built-in choices. Each template uses the existing workspace's editor and
+session. Its tabs, groups, commands and optional layout come from the same
+validated format as a portable workspace. Each available template has an
+exact `workspace-template:<id>` command. Duplicate IDs fail composition
+and a missing base removes the template from both picker and router.
+
+Opening a template leaves the person's saved list alone. Customizing it
+starts a separate definition with a fresh ID. A saved workspace uses its
+own command namespace even when its ID matches an installed template.
+
 ### Optional dock panels and saved layouts (#647)
 
 The ten built-in slots keep their project IDs and regions. A new panel

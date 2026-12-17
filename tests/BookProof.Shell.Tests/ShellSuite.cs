@@ -349,6 +349,30 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
+        // #647 and #432. Installed templates have stable IDs independent of the user's saved definitions.
+        await Test( "Workspace templates require a unique ID and an installed base",
+            () =>
+        {
+            CustomWorkspace desk = new( "desk", "Desk", WorkspaceKind.Edit, [ StudioRibbonTab.Home ], [],
+                nameof( StudioRibbonTab.Home ), [], EditingArrangement.Editing, WorkspaceLayoutKind.Edit, null );
+            Check( WorkspaceLibrary.Templates( [ desk ], _ => false ).IsEmpty );
+            var other = desk with
+            {
+                Id = "alternate"
+            };
+            Check( WorkspaceLibrary.Templates( [ desk, other ], _ => true ) is [ { Id: "alternate" }, { Id: "desk" } ] );
+            try
+            {
+                _ = WorkspaceLibrary.Templates( [ desk, desk ], _ => true );
+                Check( false, "Duplicate workspace template was accepted" );
+            }
+            catch ( InvalidDataException error )
+            {
+                Check( error.Message.Contains( desk.Id, StringComparison.Ordinal ) );
+            }
+            return Task.CompletedTask;
+        } );
+
         // #647 and #412. Prior to this extraction fdbeb901 accepted undefined tabs in both lists.
         await Test( "Composition rejects unknown tabs, invalid arrangements and duplicate or missing layouts",
             () =>
