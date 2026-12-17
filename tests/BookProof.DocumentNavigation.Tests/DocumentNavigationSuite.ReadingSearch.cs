@@ -20,7 +20,8 @@ public sealed partial class DocumentNavigationSuite
         var version = session.ChangeVersion;
         var search = Assert.IsType<RenderedBookSearch>( await RenderedBookSearch.FindAsync( session, side, "Read this", ct: TestContext.Current.CancellationToken ) );
         Assert.Equal( new[] { first, second }, search.Result.Matches.Select( hit => hit.Document.Path ) );
-        Assert.All( search.Result.Matches, hit =>
+        Assert.All( search.Result.Matches,
+            hit =>
         {
             Assert.True( hit.Document.ReadOnly );
             var selection = Assert.IsType<DocumentSelection>( search.SelectionFor( session, hit ) );
@@ -30,7 +31,10 @@ public sealed partial class DocumentNavigationSuite
         Assert.Equal( buffers, session.Buffers );
         Assert.Equal( version, session.ChangeVersion );
         var saved = search.Result.Matches[ 0 ];
-        Assert.Null( search.SelectionFor( session, saved with { Offset = 0 } ) );
+        Assert.Null( search.SelectionFor( session, saved with
+        {
+            Offset = 0
+        } ) );
         session.SetBook( side, await ChapterBook( ( first, "<p>Read <em>this</em>.</p>" ) ) );
         Assert.Null( search.SelectionFor( session, saved ) );
     }
