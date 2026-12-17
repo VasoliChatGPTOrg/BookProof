@@ -985,4 +985,25 @@
   <data name="CslTooManyItems" xml:space="preserve">
     <value>Више од {0} библиографских јединица не може се приказати одједном.</value>
   </data>
+  <data name="SourceCoordinatesAssignedAtCaret" xml:space="preserve">
+    <value>{0} је додата код „{1}” на PDF страни {2}.</value>
+  </data>
+  <data name="SourceCoordinatesPageMarkersImported" xml:space="preserve">
+    <value>Преузето из ознака страна књиге: додато {0}, већ преузето {1}, слаже се са постојећим местима {2}, у сукобу са њима {3}, непостављено {4}, нису ознаке схеме {5}.</value>
+  </data>
+  <data name="SourceCoordinatesNoSideText" xml:space="preserve">
+    <value>Овај текст није учитан.</value>
+  </data>
+  <data name="SourceCoordinatesCaretInsideMarkup" xml:space="preserve">
+    <value>Поставите курсор у текст документа из редоследа читања, а не унутар ознаке.</value>
+  </data>
+  <data name="SourceCoordinatesCaretNoText" xml:space="preserve">
+    <value>После курсора у овом документу нема текста.</value>
+  </data>
+  <data name="SourceCoordinatesCaretNoElementId" xml:space="preserve">
+    <value>Текст после курсора није ни у једном елементу са ID-ом; прво дајте пасусу ID.</value>
+  </data>
+  <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
+    <value>ID елемента код курсора се понавља, па се место не може усидрити.</value>
+  </data>
 </root>
