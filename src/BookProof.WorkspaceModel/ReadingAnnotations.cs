@@ -1,4 +1,5 @@
 using Vipl.BookProof.WorkspaceModel.Localization;
+
 namespace Vipl.BookProof.WorkspaceModel;
 
 /// <summary>How an annotation marks its text: a background color, an underline, or a highlight with a note.</summary>

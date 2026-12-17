@@ -1,4 +1,5 @@
 using Vipl.BookProof.WorkspaceModel.Localization;
+
 namespace Vipl.BookProof.WorkspaceModel;
 
 public enum ProofingDiagnosticKind

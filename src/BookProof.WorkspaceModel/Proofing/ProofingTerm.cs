@@ -1,5 +1,5 @@
-using Vipl.BookProof.WorkspaceModel.Localization;
 using System.Text;
+using Vipl.BookProof.WorkspaceModel.Localization;
 
 namespace Vipl.BookProof.WorkspaceModel;
 

@@ -1,6 +1,6 @@
-using Vipl.BookProof.WorkspaceModel.Localization;
 using System.Text;
 using System.Xml;
+using Vipl.BookProof.WorkspaceModel.Localization;
 
 namespace Vipl.BookProof.WorkspaceModel;
 
