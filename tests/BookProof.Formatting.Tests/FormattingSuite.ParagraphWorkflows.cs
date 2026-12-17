@@ -72,8 +72,7 @@ public sealed partial class FormattingSuite
     /// <summary>The direct formatting fixture with a local font and color on its first paragraph, and a workspace that selects it.</summary>
     private static async Task<( EditingSession Session, ParagraphHost Host, ParagraphDialogs Dialogs, ParagraphPropertyWorkflows Workflows )> ParagraphWorkspace()
     {
-        var session = await DirectFixture();
-        await session.ApplyParagraphPropertiesAsync( PromotionParagraph( session ), [ 0 ], PromotedFont.Add( CssProperties.Color, "#123456" ), ct: TestContext.Current.CancellationToken );
+        var session = await LocallyFormattedParagraphAsync();
         ParagraphHost host = new( session );
         ParagraphDialogs dialogs = new();
         return ( session, host, dialogs, new( host, dialogs ) );

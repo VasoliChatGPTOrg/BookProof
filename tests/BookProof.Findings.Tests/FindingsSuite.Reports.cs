@@ -203,39 +203,20 @@ public sealed partial class FindingsSuite
 
             Assert.True( await File.ReadAllTextAsync( path, cancellationToken: TestContext.Current.CancellationToken ) == "Previous report"
                 && !Directory.EnumerateFiles( directory, "*.tmp" ).Any() );
-            try
+            async Task AssertInputProtectedAsync( string destination )
             {
-                await ValidationReportExport.WriteAsync( report, input, [ input ], ct: TestContext.Current.CancellationToken );
-                throw new CheckFailedException( "Known input overwritten" );
-            }
-            catch ( InvalidOperationException )
-            {
+                await Assert.ThrowsAnyAsync<InvalidOperationException>( () => ValidationReportExport.WriteAsync( report, destination, [ input ], ct: TestContext.Current.CancellationToken ) );
+                Assert.Equal( "Original input", await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) );
             }
 
-            Assert.Equal( "Original input", await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) );
-            try
-            {
-                ValidationReportExport.ValidateDestination( Path.Combine( directory, "report.epub" ), [] );
-                throw new CheckFailedException( "Non-JSON output accepted" );
-            }
-            catch ( InvalidDataException )
-            {
-            }
+            await AssertInputProtectedAsync( input );
+            Assert.ThrowsAny<InvalidDataException>( () => ValidationReportExport.ValidateDestination( Path.Combine( directory, "report.epub" ), [] ) );
 
             if ( !OperatingSystem.IsWindows() )
             {
                 var alias = Path.Combine( directory, "alias.json" );
                 File.CreateSymbolicLink( alias, input );
-                try
-                {
-                    await ValidationReportExport.WriteAsync( report, alias, [ input ], ct: TestContext.Current.CancellationToken );
-                    throw new CheckFailedException( "Input alias overwritten" );
-                }
-                catch ( InvalidOperationException )
-                {
-                }
-
-                Assert.Equal( "Original input", await File.ReadAllTextAsync( input, cancellationToken: TestContext.Current.CancellationToken ) );
+                await AssertInputProtectedAsync( alias );
             }
 
             await ValidationReportExport.WriteAsync( report, path, [ input ], ct: TestContext.Current.CancellationToken );

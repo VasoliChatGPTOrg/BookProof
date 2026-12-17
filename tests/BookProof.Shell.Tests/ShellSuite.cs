@@ -575,8 +575,10 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         commands.Register( router, Arrange, () => Task.FromResult( true ), Enter );
         Assert.Equal( "OpenARevisionEPUBFirst", await router.ExecuteAsync( "mode-edit" ) );
         Assert.Equal( "OpenARevisionEPUBForTheEditLayout", await router.ExecuteAsync( "layout-edit" ) );
-        Assert.Equal( "OpenABookSourceBeforeUsingOrSavingA", await router.ExecuteAsync( "layout-compare" ) );
-        Assert.Equal( "OpenABookSourceBeforeUsingOrSavingA", await router.ExecuteAsync( "layout-save" ) );
+        foreach ( var command in new[] { "layout-compare", "layout-save" } )
+        {
+            Assert.Equal( "OpenABookSourceBeforeUsingOrSavingA", await router.ExecuteAsync( command ) );
+        }
         Assert.True( applied.Count == 0 && !router.HasHandler( "layout-edit-other" ) );
         session.SetBook( BookSide.Revision, await BookAsync() );
         Assert.Equal( "OpenOriginalRevisionAndPDFSourcesForThePDF", await router.ExecuteAsync( "layout-pdf" ) );

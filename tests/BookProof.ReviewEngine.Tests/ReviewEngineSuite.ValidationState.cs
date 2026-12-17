@@ -9,11 +9,12 @@ public sealed partial class ReviewEngineSuite
     [ Fact( DisplayName = "Draft review analyzes a private valid snapshot without changing committed analysis or books" ) ]
     public async Task PreviewsPrivateDraft()
     {
+        var cancellation = TestContext.Current.CancellationToken;
         var session = new EditingSession();
-        session.SetBook( BookSide.Original, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
-        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        session.SetBook( BookSide.Original, await LoadSourceSample( "revision.epub", cancellation ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", cancellation ) );
         var analysis = new ReviewAnalysis();
-        await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken );
+        await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: cancellation );
         var committed = analysis.Comparison;
         var validation = analysis.Validation;
         var book = session.Project.After!;

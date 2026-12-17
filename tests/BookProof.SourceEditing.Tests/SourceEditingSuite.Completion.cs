@@ -23,22 +23,24 @@ public sealed partial class SourceEditingSuite
             Targets = [ new( "Text/notes.xhtml", "note-č" ) ]
         };
         const string header = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>";
+        void AssertOnlyCompletion( string markup, string expected ) => Assert.Equal( expected, Assert.Single( At( markup )!.Entries ).Text );
+
         Assert.True( At( "<ul><|>" )!.Entries.Select( e => e.Text ).SequenceEqual( new[] { "li" } ) );
-        Assert.Equal( "strong", At( "<p><st|rong>" )!.Entries.Single().Text );
+        AssertOnlyCompletion( "<p><st|rong>", "strong" );
         var range = At( "<p><st|rong>" )!;
         Assert.Equal( 6, range.End - range.Start );
-        Assert.Equal( "p", At( "<p></|>" )!.Entries.Single().Text );
-        Assert.Equal( "class", At( "<p id='p' cl|ass='x'>" )!.Entries.Single().Text );
+        AssertOnlyCompletion( "<p></|>", "p" );
+        AssertOnlyCompletion( "<p id='p' cl|ass='x'>", "class" );
         Assert.DoesNotContain( At( "<p id='p' |>" )!.Entries, e => e.Text == "id" );
         Assert.Contains( At( "<p class='bo|'>" )!.Entries, e => e.Text == "book-class" );
-        Assert.Equal( "style-only", At( "<p class='body-text style-|'>" )!.Entries.Single().Text );
+        AssertOnlyCompletion( "<p class='body-text style-|'>", "style-only" );
         Assert.DoesNotContain( At( "<p class='|'>" )!.Entries, e => e.Text is "svg" or "ghost" or "fake" );
-        Assert.Equal( "nested", At( "<p class='nested|'>" )!.Entries.Single().Text );
-        Assert.Equal( "#here", At( "<p id='here'>Text</p><a href='#he|'>" )!.Entries.Single().Text );
+        AssertOnlyCompletion( "<p class='nested|'>", "nested" );
+        AssertOnlyCompletion( "<p id='here'>Text</p><a href='#he|'>", "#here" );
         Assert.Contains( At( "<a href='notes|'>" )!.Entries, e => e.Text == "notes.xhtml#note-%C4%8D" );
-        Assert.Equal( "../Images/cover%20%26%20page.png", At( "<img src='../Images/co|'/>" )!.Entries.Single().Text );
+        AssertOnlyCompletion( "<img src='../Images/co|'/>", "../Images/cover%20%26%20page.png" );
         Assert.True( At( "<p id='item'/><p id='item|'>" )!.Entries.All( e => e.Text != "item" ) );
-        Assert.Equal( "label", At( "<p id='label'/><p aria-labelledby='la|'>" )!.Entries.Single().Text );
+        AssertOnlyCompletion( "<p id='label'/><p aria-labelledby='la|'>", "label" );
         Assert.True( At( "<!-- <p cl| -->" ) is null && At( "<![CDATA[<p cl|]]>" ) is null && At( "<p>Plain |text" ) is null && At( "<p onclick='|'>" ) is null );
         Assert.True( At( "<p xmlns:c='urn:custom'><c:box cl|>" ) is null );
         const string qualified = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";

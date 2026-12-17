@@ -5,6 +5,15 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite
 {
+    // #667. Authored CSS needs to be part of the document before capturing the optimization preview.
+    private static async Task AddEmbeddedStyleAsync( EditingSession session, string css )
+    {
+        var book = session.Project.After!;
+        const string path = "a.xhtml";
+        var source = book.GetDocumentSource( path ).Replace( "</head>", "<style>" + css + "</style></head>", StringComparison.Ordinal );
+        await book.ReplaceDocumentSourceAsync( path, source, ct: TestContext.Current.CancellationToken );
+    }
+
     private const string OptimizationNamespace = "bp-d-1234abcd-";
     private const string OptimizationHeader = "/* BookProof direct formatting v1\n";
     // TD-75 (#621): the direct formatting metadata the fixture writes into its stylesheet, with generated metadata instead
@@ -284,8 +293,7 @@ public sealed partial class FormattingSuite
         )
         {
             var session = await OptimizationFixture( $"<p><span class='{OptimizationClasses( 1 )}'>word</span><span class='{OptimizationClasses( 1 )}'> tail</span></p>" );
-            var book = session.Project.After!;
-            await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>", "<style>" + css + "</style></head>", StringComparison.Ordinal ), ct: TestContext.Current.CancellationToken );
+            await AddEmbeddedStyleAsync( session, css );
             var preview = await OptimizationPreview( session );
             Assert.True( preview.Files.IsEmpty && preview.Notices.Any() && preview.Summary.Skipped > 0, "Uncertain authored CSS was silently rewritten" );
         }
@@ -301,8 +309,7 @@ public sealed partial class FormattingSuite
     public async Task RefactorProposal()
     {
         var session = await OptimizationFixture( $"<p id='one' class='bp-body {OptimizationClasses( 1 )}'>word</p><p id='two' class='bp-body {OptimizationClasses( 1 )}'>Čitanje</p>" );
-        var book = session.Project.After!;
-        await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>", "<style>[lang|='sr'] { white-space: normal; }</style></head>", StringComparison.Ordinal ), ct: TestContext.Current.CancellationToken );
+        await AddEmbeddedStyleAsync( session, "[lang|='sr'] { white-space: normal; }" );
         var before = await HistoryResourcesAsync( session.Project.After! );
         var preview = await OptimizationPreview( session, StyleOptimizationMode.RefactorSuggestions );
         var suggestion = preview.Suggestions.Single();

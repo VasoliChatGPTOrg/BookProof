@@ -9,6 +9,17 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite : BookFixtureSuite
 {
+    // #648. Each scenario owns a provider and a scheduler so teardown cannot affect another editor.
+    private static ServiceProvider DraftHost( out Schedule schedule, out IServiceScopeFactory factory )
+    {
+        schedule = new Schedule();
+        var services = new ServiceCollection();
+        services.AddSingleton<IDraftStyleScheduler>( schedule );
+        var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
+        factory = host.GetRequiredService<IServiceScopeFactory>();
+        return host;
+    }
+
     private const string Chapter = "text.xhtml";
     private const BookSide Revision = BookSide.Revision;
     /// <summary>Control the editor handoff without a dispatcher thread or a timing assumption.</summary>
@@ -138,11 +149,7 @@ public sealed partial class FormattingSuite : BookFixtureSuite
     [ Fact( DisplayName = "A declined cleanup is offered again without modifying the book or history" ) ]
     public async Task DeferredCleanup()
     {
-        var schedule = new Schedule();
-        var services = new ServiceCollection();
-        services.AddSingleton<IDraftStyleScheduler>( schedule );
-        await using var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await using var host = DraftHost( out var schedule, out var factory );
         await WithDraft( schedule,
             factory,
             async ( session, buffer, worker ) =>
@@ -167,11 +174,7 @@ public sealed partial class FormattingSuite : BookFixtureSuite
     [ Fact( DisplayName = "A newer edit cannot inherit a previous draft's elapsed delay" ) ]
     public async Task NewerEdit()
     {
-        var schedule = new Schedule();
-        var services = new ServiceCollection();
-        services.AddSingleton<IDraftStyleScheduler>( schedule );
-        await using var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await using var host = DraftHost( out var schedule, out var factory );
         await CheckNewerDraft( schedule, factory, edit => schedule.Delay = _ =>
         {
             edit();
@@ -183,11 +186,7 @@ public sealed partial class FormattingSuite : BookFixtureSuite
     [ Fact( DisplayName = "A late cleanup never enters the editor callback after a newer draft" ) ]
     public async Task DelayedCleanup()
     {
-        var schedule = new Schedule();
-        var services = new ServiceCollection();
-        services.AddSingleton<IDraftStyleScheduler>( schedule );
-        await using var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await using var host = DraftHost( out var schedule, out var factory );
         await CheckNewerDraft( schedule, factory, edit => schedule.BeforeApply = edit );
     }
 
@@ -195,11 +194,7 @@ public sealed partial class FormattingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Closing one window during dispatch leaves a second window able to clean the draft" ) ]
     public async Task WindowClosed()
     {
-        var schedule = new Schedule();
-        var services = new ServiceCollection();
-        services.AddSingleton<IDraftStyleScheduler>( schedule );
-        await using var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await using var host = DraftHost( out var schedule, out var factory );
         await WithDraft( schedule,
             factory,
             async ( session, buffer, worker ) =>
@@ -220,11 +215,7 @@ public sealed partial class FormattingSuite : BookFixtureSuite
     [ Fact( DisplayName = "A removed book releases tracked buffers before the next editor request" ) ]
     public async Task RemovedBook()
     {
-        var schedule = new Schedule();
-        var services = new ServiceCollection();
-        services.AddSingleton<IDraftStyleScheduler>( schedule );
-        await using var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await using var host = DraftHost( out var schedule, out var factory );
         var ( session, buffer ) = await Draft();
         using var scope = new SessionScope<EditingSession>( factory, session );
         var worker = scope.Find<DraftStyleOptimizer>()!;

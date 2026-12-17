@@ -9,6 +9,14 @@ namespace Vipl.BookProof.Formatting.Tests;
 // module took over the style domain (#677); their assertions are unchanged.
 public sealed partial class FormattingSuite
 {
+    // #667. Dialog and direct promotion both start with an explicit font and independent color.
+    private static async Task<EditingSession> LocallyFormattedParagraphAsync()
+    {
+        var session = await DirectFixture();
+        await session.ApplyParagraphPropertiesAsync( PromotionParagraph( session ), [ 0 ], PromotedFont.Add( CssProperties.Color, "#123456" ), ct: TestContext.Current.CancellationToken );
+        return session;
+    }
+
     private static StyleUpdatePreview PromotionPreview( EditingSession session, DocumentSelection? range = null ) => session.PreviewStyleUpdate( PromotionParagraph( session ), BookStyles.BodyId, range, ct: TestContext.Current.CancellationToken );
 
     private static readonly ImmutableDictionary<string, string> PromotedFont = new Dictionary<string, string>
@@ -20,8 +28,7 @@ public sealed partial class FormattingSuite
     [ Fact( DisplayName = "Explicit named style promotion propagates chosen local properties and keeps independent color with one complete Undo" ) ]
     public async Task NamedStylePromotion()
     {
-        var session = await DirectFixture();
-        await session.ApplyParagraphPropertiesAsync( PromotionParagraph( session ), [ 0 ], PromotedFont.Add( CssProperties.Color, "#123456" ), ct: TestContext.Current.CancellationToken );
+        var session = await LocallyFormattedParagraphAsync();
         var locallyFormatted = session.Project.After!;
         var localColor = DirectValue( locallyFormatted, "#one", CssProperties.Color );
         Assert.True( DirectValue( locallyFormatted, "#two", CssProperties.FontFamily ) != CssFontFamilies.Monospace, "A local edit already changed another style consumer" );
