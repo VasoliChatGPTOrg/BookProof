@@ -50,7 +50,7 @@ public sealed class DictionaryLookupView : DialogView
             .ToArray();
         var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( DictionaryUiText.DictionaryLookupResults, _results ), ( DictionaryUiText.DictionaryLookupDictionaries, _dictionaries ) );
 
-        var close = Forms.ActionButton( "DictionaryLookupClose", ControlsText.CloseDialog, () => Close( null ) );
+        var close = Forms.ActionButton( "DictionaryLookupClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
         var add = Forms.ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Query.Choose( DictionaryLookupAction.AddDictionary ) ) );
         var remove = Forms.ActionButton( "DictionaryLookupRemove", DictionaryUiText.DictionaryLookupRemove,
