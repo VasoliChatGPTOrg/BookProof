@@ -868,6 +868,7 @@
         "BookProof.Module.Generators"
       ],
       "inputs": [
+        "build/test-host",
         "external/PeachPDF",
         "tests/BookProof.PrintModel.TestFixtures",
         "tests/BookProof.TestFixtures"
@@ -875,7 +876,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
