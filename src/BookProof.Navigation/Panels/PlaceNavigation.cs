@@ -67,8 +67,6 @@ public sealed class PlaceNavigation( IPlaceNavigationHost host, SearchGroups gro
 
     public async Task OpenAsync( PlaceMatch place )
     {
-        bool Current() => _owner is not null && ReferenceEquals( host.AvailableSession, _owner ) && place.CanOpen?.Invoke( _owner ) != false;
-
         if ( !Current() )
         {
             host.Unavailable();
@@ -90,6 +88,9 @@ public sealed class PlaceNavigation( IPlaceNavigationHost host, SearchGroups gro
                 host.Unavailable();
                 break;
         }
+        return;
+
+        bool Current() => _owner is not null && ReferenceEquals( host.AvailableSession, _owner ) && place.CanOpen?.Invoke( _owner ) != false;
     }
 
     internal static async Task OpenChangeAsync( ISearchResultHost host, TextChange change, Func<bool> current, Action hidden, Action? clearQuery = null )

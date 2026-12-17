@@ -22,15 +22,15 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
             return;
         var ( session, buffer, book ) = active;
         IElement? anchor = null;
-        for ( var current = element; current is not null && anchor is null; current = current.ParentElement )
+        for ( var candidate = element; candidate is not null && anchor is null; candidate = candidate.ParentElement )
         {
-            if ( current.LocalName == HtmlTags.Anchor )
+            if ( candidate.LocalName == HtmlTags.Anchor )
             {
-                anchor = current;
+                anchor = candidate;
             }
-            else if ( backlink && NoteSemantics.IsNote( current.GetAttribute( MarkupAttributes.EpubType ), current.GetAttribute( MarkupAttributes.Role ) ) )
+            else if ( backlink && NoteSemantics.IsNote( candidate.GetAttribute( MarkupAttributes.EpubType ), candidate.GetAttribute( MarkupAttributes.Role ) ) )
             {
-                anchor = current.QuerySelectorAll( HtmlTags.Anchor ).FirstOrDefault( a =>
+                anchor = candidate.QuerySelectorAll( HtmlTags.Anchor ).FirstOrDefault( a =>
                     NoteSemantics.IsBacklink( a.GetAttribute( MarkupAttributes.EpubType ), a.GetAttribute( MarkupAttributes.Role ) ) );
             }
         }

@@ -22,6 +22,7 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
         router.Register( "table-from-clipboard", PasteTableAsync, unavailable );
         router.Register( "paste", () => PasteAsync( null ), unavailable );
         router.Register( "paste-plain", () => PasteAsync( PasteMode.PlainText ), unavailable );
+        return;
 
         Task PasteTableAsync() => RunAsync( "table-from-clipboard",
             false,
@@ -72,6 +73,7 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
         {
             resume( context.Selection.Source.Buffer );
         }
+        return;
 
         bool Current() => work.IsCurrent && edits.IsCurrent( context );
     } );
