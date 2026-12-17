@@ -17,7 +17,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
     {
         var pages = Pages();
         Assert.True( pages is [ { Page: { Tab: StudioRibbonTab.Reading, Order: 120 } },
-            { Page: { Tab: StudioRibbonTab.Annotations, Order: 130 } } ] );
+        { Page: { Tab: StudioRibbonTab.Annotations, Order: 130 } } ] );
         Assert.Equal( "RibbonReading", pages[ 0 ].Page.Title() );
         Assert.Equal( "RibbonAnnotations", pages[ 1 ].Page.Title() );
         Ordered( pages[ 0 ], "navigation", "chapters", "typography", "flow", "source-pages" );
