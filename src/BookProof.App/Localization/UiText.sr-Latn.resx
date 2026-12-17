@@ -1773,9 +1773,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Izaberite originalnu knjigu ili PDF sa kojim se revizija poredi</value>
   </data>
-  <data name="CommandTipWithShortcut" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
   <data name="CommandStateOn" xml:space="preserve">
     <value>Uključeno</value>
   </data>

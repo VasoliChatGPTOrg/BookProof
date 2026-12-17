@@ -1773,9 +1773,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Choose an original book or PDF to compare the revision with</value>
   </data>
-  <data name="CommandTipWithShortcut" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
   <data name="CommandStateOn" xml:space="preserve">
     <value>On</value>
   </data>

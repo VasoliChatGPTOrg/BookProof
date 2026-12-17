@@ -555,7 +555,7 @@ internal sealed partial class GuiSuite
         SelectRibbonPage( studio, StudioRibbonTab.Home );
         var bold = studio.Commands[ "bold" ].OfType<Button>().First( button => button.IsVisible );
         var shortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.ToString();
-        Check( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( UiText.CommandTipWithShortcut, FormattingText.Bold, shortcut ),
+        Check( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( ShellText.CommandWithShortcut, FormattingText.Bold, shortcut ),
             "Bold does not name its shortcut in its tip: " + ToolTip.GetTip( bold ) );
         var grow = studio.Commands[ "font-size-increase" ].OfType<Button>().First();
         Check( ToolTip.GetTip( grow ) as string == FormattingText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );

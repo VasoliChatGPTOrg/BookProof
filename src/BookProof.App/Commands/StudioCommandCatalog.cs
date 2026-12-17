@@ -282,8 +282,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( PdfCommands.RemoveAnchors, UiText.PDF ),
     ];
 
-    /// <summary>The emphasis of every control placed for a command; commands outside the catalog are neutral.</summary>
-    internal static CommandTone ToneOf( string id ) => Definitions.FirstOrDefault( definition => definition.Id == id )?.Tone ?? CommandTone.Neutral;
+    internal static CommandDefinition? Find( string id ) => Definitions.FirstOrDefault( definition => definition.Id == id );
 
     /// <summary>
     /// Ribbon, header and inspector controls placed for features that are not implemented yet. Startup verification

@@ -1774,9 +1774,6 @@
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Изаберите оригиналну књигу или PDF са којим се ревизија пореди</value>
   </data>
-  <data name="CommandTipWithShortcut" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
   <data name="CommandStateOn" xml:space="preserve">
     <value>Укључено</value>
   </data>

@@ -1,5 +1,4 @@
 using Avalonia.Controls.Primitives;
-using Avalonia.Layout;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
@@ -374,54 +373,13 @@ public sealed partial class StudioWindow : Window
         return button;
     }
 
-    internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
-    {
-        var button = checkable ? new ToggleButton() : new Button();
-        button.Tag = id;
-        button.VerticalAlignment = VerticalAlignment.Center;
-        button.Classes.Add( StudioClasses.CommandSurface );
-        button.Classes.Add( primary ? StudioClasses.Primary : StudioClasses.Command );
-        var tone = StudioCommandCatalog.ToneOf( id ) switch
-        {
-            CommandTone.Accent => StudioClasses.AccentCommand,
-            CommandTone.Success => StudioClasses.SuccessCommand,
-            CommandTone.Danger => StudioClasses.DangerCommand,
-            _ => null
-        };
-        if ( tone is not null )
-        {
-            button.Classes.Add( tone );
-        }
+    private CommandControls Buttons => field ??= new( Commands, StudioCommandCatalog.Find, _panelToggles.Absent, UiText.PanelNotInstalled,
+        () => _actionsAttached, StartCommand, Views.Register );
 
-        button.Content = icon is null ? Text( label ) : Row( Glyph( icon ), Text( label ) );
-        Describe( button, label );
-        ToolTip.SetTip( button, CommandTip( id, label ) );
-        Track( id, button );
-        if ( !_actionsAttached )
-            return button;
-        CommandPlacements.Attach( id, button, StartCommand );
-        Views.Register( () => Commands[ id ].Remove( button ) );
-        return button;
-    }
+    internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false ) =>
+        Buttons.Create( id, label, icon, primary, checkable );
 
-    /// <summary>A command's tooltip: its name and, where it has one, the shortcut that runs it.</summary>
-    private static string CommandTip( string id, string label ) =>
-        StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Shortcut?.ToString() is { Length: > 0 } shortcut
-            ? UiText.Format( UiText.CommandTipWithShortcut, label, shortcut )
-            : label;
+    private static string CommandTip( string id, string label ) => CommandControls.Tip( StudioCommandCatalog.Find( id ), label );
 
-    private void Track( string id, Control control )
-    {
-        if ( !Commands.TryGetValue( id, out var list ) )
-        {
-            Commands[ id ] = list = [];
-        }
-
-        list.Add( control );
-        if ( _panelToggles.Absent.Contains( id ) )
-        {
-            control.IsEnabled = false;
-            ToolTip.SetTip( control, UiText.PanelNotInstalled );
-        }
-    }
+    private void Track( string id, Control control ) => Buttons.Track( id, control );
 }
