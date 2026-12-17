@@ -76,6 +76,38 @@ public sealed partial class WorkflowTests
         Assert.All( paths, path => Assert.True( Path.Exists( Path.Combine( Repository.Root, path ) ), path ) );
     }
 
+    // #673, #675. An integration rehearsal must verify the release composition and keep packages without publishing them.
+    [ Fact ]
+    public void VerificationOnlyKeepsPackagingAndSkipsPublication()
+    {
+        AssertOptIn( Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "verify_only" ] );
+        foreach ( var name in new[] { "prepare-release", "release", "publish-pages" } )
+        {
+            Assert.Contains( "&& !inputs.verify_only &&", Field( Jobs[ name ], "if" ) );
+        }
+
+        var desktop = Jobs[ "desktop" ];
+        Assert.Contains( "needs.prepare-release.result != 'failure'", Field( desktop, "if" ) );
+        var preview = Assert.Single( Steps( desktop ), step => Field( step, "id" ) == "preview" );
+        Assert.Contains( "&& !inputs.verify_only &&", Field( preview, "if" ) );
+        var artifact = Assert.Single( Steps( desktop ), step => Field( step, "uses" ) == "actions/upload-artifact@v7"
+            && Field( step[ "with" ], "path" ) == "artifacts/downloads/*" );
+        Assert.Contains( "steps.preview.outcome == 'skipped'", Field( artifact, "if" ) );
+        Assert.Contains( "steps.verify-windows.outcome == 'success'", Field( artifact, "if" ) );
+
+        var gate = Steps( Jobs[ "quality-gate" ] ).ToArray();
+        Assert.Contains( "!inputs.verify_only &&", Field( gate[ 0 ][ "env" ], "EXPECT_DRAFT" ) );
+        Assert.Contains( "test \"$DRAFT\" = skipped", Field( gate[ 0 ], "run" ) );
+        Assert.Collection( gate.Skip( 1 ).Select( step => Field( step, "uses" ) ),
+            checkout => Assert.Equal( "actions/checkout@v7", checkout ),
+            download => Assert.Equal( "actions/download-artifact@v7", download ),
+            verify => Assert.Equal( "actions/github-script@v9", verify ),
+            upload => Assert.Equal( "actions/upload-artifact@v7", upload ) );
+        Assert.All( gate.Skip( 1 ), step => Assert.Equal( "inputs.verify_only || needs.prepare-release.outputs.release_id != ''", Field( step, "if" ) ) );
+        Assert.Contains( "verification-summary/release.cjs", Field( gate[ 3 ][ "with" ], "script" ) );
+        Assert.Equal( "BookProof-Full-release-composition", Field( gate[ 4 ][ "with" ], "name" ) );
+    }
+
     // #667. Publication must observe both the native and the shared package results.
     [ Theory ]
     [ InlineData( "prebuild-quality", "prepare", "module-builds", "module-macos", "intermodule-tests", "autofix", "qodana", "inspectcode", "codeql" ) ]

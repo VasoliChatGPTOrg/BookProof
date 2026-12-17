@@ -12,6 +12,10 @@ on:
         description: Run integration checks and distribution after module verification
         type: boolean
         default: false
+      verify_only:
+        description: With run_integration, verify packages and keep artifacts without publishing a release, preview or Pages
+        type: boolean
+        default: false
       full_cleanup_review:
         description: Generate a Full Cleanup review patch only
         type: boolean
@@ -1393,7 +1397,7 @@ jobs:
 
   prepare-release:
     needs: [prepare, checks]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.checks.result == 'success' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.checks.result == 'success' && !inputs.verify_only && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     permissions:
       contents: write
     runs-on: &linux-runner ubuntu-latest
@@ -1512,7 +1516,7 @@ jobs:
             await require('./.github/actions/verification-summary/distribution.cjs').distribute('upload', {github, context, core});
       - name: Publish Windows x64 download for manual testing
         id: preview
-        if: needs.checks.result == 'failure' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        if: needs.checks.result == 'failure' && !inputs.verify_only && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
@@ -1548,7 +1552,7 @@ jobs:
           ANDROID: ${{ needs.android.result }}
           IOS: ${{ needs.ios.result }}
           EXPECT_MOBILE: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
-          EXPECT_DRAFT: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+          EXPECT_DRAFT: ${{ !inputs.verify_only && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
         run: |
           test "$CHECKS" = success
           test "$PACKAGES" = success
@@ -1565,25 +1569,25 @@ jobs:
             test "$DRAFT" = skipped
           fi
       - uses: actions/checkout@v7
-        if: needs.prepare-release.outputs.release_id != ''
+        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
         with:
           persist-credentials: false
-      - name: Gather the verified Full targets for the draft
-        if: needs.prepare-release.outputs.release_id != ''
+      - name: Gather the verified Full targets for verification
+        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
         uses: actions/download-artifact@v7
         with:
           pattern: BookProof-Full-composition-*
           path: artifacts/release-composition
           merge-multiple: true
       - name: Require one locked composition before promotion
-        if: needs.prepare-release.outputs.release_id != ''
+        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
         uses: actions/github-script@v9
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         with:
           script: await require('./.github/actions/verification-summary/release.cjs').record({context, core}, process.env.BUILD_VERSION);
       - name: Retain the platform manifests, first-party module inventory and checksums
-        if: needs.prepare-release.outputs.release_id != ''
+        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
         uses: actions/upload-artifact@v7
         with:
           name: BookProof-Full-release-composition
@@ -1592,7 +1596,7 @@ jobs:
 
   publish-pages:
     needs: [prepare, quality-gate]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.quality-gate.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.quality-gate.result == 'success' && !inputs.verify_only && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -1630,7 +1634,7 @@ jobs:
   release:
     needs: [prepare, prepare-release, desktop, quality-gate]
     # Also runs after a failed package so the incomplete draft is discarded.
-    if: ${{ !cancelled() && needs.prepare-release.result == 'success' }}
+    if: ${{ !cancelled() && !inputs.verify_only && needs.prepare-release.result == 'success' }}
     permissions:
       contents: write
     runs-on: *linux-runner

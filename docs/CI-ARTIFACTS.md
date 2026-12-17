@@ -258,6 +258,14 @@ eligible to publish when all gates pass. A newer pending push replaces a pending
 dispatch. Always inspect the event SHA and the integration input on the running
 workflow. The cleanup review option generates a review patch only.
 
+For a full rehearsal without publishing, use
+`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=true`.
+The same platform checks, desktop packaging, composition lock verification and
+CycloneDX inventory run. Download the packages and the Full composition from
+Actions artifacts. No draft, public Windows preview, release or Pages deployment
+is created. A failed check still permits the verified Windows x64 fallback artifact.
+The verification option alone does not enable integration.
+
 On an integration dispatch, `source-checks` verifies repository policy and
 duplicated code alongside the module jobs. It checks out submodules and uses
 the pinned SDK. It runs once without a package restore and the Linux `test`
