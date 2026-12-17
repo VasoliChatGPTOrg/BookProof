@@ -17,6 +17,7 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
         await TextDirectionChecks();
+        await InkHitTesting();
 
         // #654 and #650. Keep CoreSuite.Fonts discovery coverage with the display module.
         await Test( "Declared font families collect local sources across stylesheets and inline rules",

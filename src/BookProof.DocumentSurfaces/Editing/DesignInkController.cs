@@ -190,7 +190,7 @@ public sealed class DesignInkController( Func<EditingSession> current, Action mo
     public bool EraseInkAt( DesignTextBlock block, InkPoint at )
     {
         if ( !_inkTargets.TryGetValue( block, out var target ) || !target.Document.IsOpen
-            || ReadingInk.Hit( InkOn( target ), at, block.Bounds.Width, block.Bounds.Height, InkEraserTolerance ) is not { } stroke )
+            || InkEraser.Hit( InkOn( target ), at, block.Bounds.Width, block.Bounds.Height, InkEraserTolerance ) is not { } stroke )
         {
             report( DocumentSurfacesText.InkNothingToErase );
             return false;

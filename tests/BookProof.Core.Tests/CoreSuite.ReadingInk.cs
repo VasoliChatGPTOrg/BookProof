@@ -10,7 +10,7 @@ internal sealed partial class CoreSuite
     // block's source text with points as fractions of the block's box, each stroke is its own Undo step, the eraser
     // removes the whole stroke it touches at any block size, a stroke whose block is gone is an orphan, and ink is
     // restored with the project without touching the book.
-    private Task ReadingInkChecks() => Test( "Ink strokes are anchored to a block with normalized points, change as one Undo step each, are erased whole by hit testing, follow edits and renames and never touch the book",
+    private Task ReadingInkChecks() => Test( "Ink strokes are anchored to a block with normalized points, change as one Undo step each, are erased whole by identity, follow edits and renames and never touch the book",
         async () =>
     {
         var book = await ChapterBook( ( "a.xhtml", "<p>Kant writes about the beautiful.</p><p>The sublime follows.</p>" ) );
@@ -64,23 +64,7 @@ internal sealed partial class CoreSuite
         Check( session.Workspace.Ink.SequenceEqual( [ underline, margin, dot ] ), "Redo did not draw the stroke again" );
         Check( Throws<BookOperationRefusedException>( () => session.ChangeInk( [ underline ], [] ) ) && session.Workspace.Ink.Length == 3, "A change against older ink was accepted" );
 
-        // The eraser removes the whole stroke it touches, the same at any block size, and the one drawn last where two cross.
-        var inSecond = ReadingInk.In( session.Workspace.Ink, BookSide.Revision, "a.xhtml", null ).Where( stroke => stroke.Offset == second.Start ).ToArray();
-        foreach ( var ( width, height ) in new[]
-        {
-            ( 400.0, 40.0 ), ( 1200.0, 20.0 ), ( 40.0, 400.0 )
-        } )
-        {
-            Check( ReadingInk.Hits( underline, new( 0.3, 0.9 ), width, height, 4 ) && ReadingInk.Hits( underline, new( 0.9, 0.9 ), width, height, 0 )
-                && !ReadingInk.Hits( underline, new( 0.3, 0.9 - 8 / height ), width, height, 4 ) && !ReadingInk.Hits( underline, new( 0.9 + 8 / width, 0.9 ), width, height, 4 ),
-                $"The eraser does not hit the line within its tolerance in a {width} by {height} block" );
-            Check( ReadingInk.Hit( inSecond, new( 0.5, 0.5 ), width, height, 4 ) == dot && ReadingInk.Hit( inSecond, new( - 0.5, 0.5 ), width, height, 4 ) == margin
-                && ReadingInk.Hit( inSecond, new( 0.5, 0.5 + 60 / height ), width, height, 4 ) is null,
-                $"The eraser does not choose the stroke it touches in a {width} by {height} block" );
-        }
-
-        var crossing = Draw( InkTool.Pen, "#000000", 2, second, new( 0.5, 0 ), new( 0.5, 1 ) );
-        Check( ReadingInk.Hit( [ .. inSecond, crossing ], new( 0.5, 0.5 ), 400, 40, 4 ) == crossing, "Where strokes cross the eraser did not take the one drawn last" );
+        // #439. DocumentSurfaces verifies hit testing. Core removes the selected stroke in one undoable change.
         session.ChangeInk( session.Workspace.Ink, ReadingInk.Erase( session.Workspace.Ink, margin.Id ) );
         Check( session.Workspace.Ink.SequenceEqual( [ underline, dot ] ) && session.HistoryCount == history + 4, "Erasing did not remove exactly one whole stroke as one step" );
         await session.UndoAsync();
