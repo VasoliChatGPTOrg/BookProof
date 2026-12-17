@@ -4,7 +4,6 @@ public sealed partial class StudioWindow
 {
     private readonly ( string Id, string Title, TabItem Tab, DockRegion Region )[] _ribbonToolPanes;
     private ProofingIssuesPanel? _proofingIssuesPanel;
-    private ProofingDictionariesPanel? _proofingDictionariesPanel;
     private readonly TextBlock _proofContext = ChromeText( string.Empty );
     private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
     private readonly TextBlock _proofSelection = ChromeText( string.Empty );
@@ -28,7 +27,7 @@ public sealed partial class StudioWindow
         {
             Classes = { StudioClasses.DialogForm }
         };
-        foreach ( var control in PanelControls( pane ) )
+        foreach ( var control in CreatePanelControls( pane ) )
         {
             actions.Children.Add( control );
         }
@@ -47,13 +46,20 @@ public sealed partial class StudioWindow
         };
     }
 
-    // Only document-bound controls need the host. Panel titles, ordering and command placements come from registration.
+    private Control[] CreatePanelControls( string pane )
+    {
+        if ( _runtime.Panels.CreateView<INameScope, Control>( pane, _names ) is not { } view )
+            return PanelControls( pane );
+        ContentControlsChanged += () => view.Refresh( State );
+        return [ view.Content ];
+    }
+
+    // Panels that still need window-specific editing services use their adapters here.
     private Control[] PanelControls( string pane ) => pane switch
     {
         "styles" => [ StylesPanelList ],
         "issues" => ProofingPanelControls(),
         PanelToggles.SourceToolPane => [ SourcePanelEditor ],
-        "dictionaries" => [ ( _proofingDictionariesPanel = new( _names ) ).Content ],
         "bookmarks" => [ Reader.BookmarksPanelContent() ],
         PanelToggles.AnnotationsPane => [ Reader.AnnotationsPanelContent() ],
         PanelToggles.NotesPane => [ Notes.Build() ],

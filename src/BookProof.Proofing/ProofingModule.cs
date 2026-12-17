@@ -35,7 +35,15 @@ public sealed class ProofingModule : IBookProofModule, ILocalizedModule, IStyled
         services.AddSingleton( new PanelPlacement( "issues", "ignore-all", 60 ) );
         services.AddSingleton( new PanelPlacement( "issues", "add-project-word", 70 ) );
         services.AddSingleton( new PanelPlacement( "issues", "add-personal-word", 80 ) );
-        services.AddSingleton( new PanelDefinition( "dictionaries", () => ProofingText.RibbonDictionaries ) );
+        services.AddSingleton<PanelDefinition>( provider =>
+        {
+            var personal = provider.GetRequiredService<PersonalProofingDictionary>();
+            return new PanelDefinition<INameScope, Control>( "dictionaries", () => ProofingText.RibbonDictionaries, names =>
+            {
+                var panel = new ProofingDictionariesPanel( names );
+                return new( panel.Content, state => panel.Show( state.ProjectDictionary, personal.Current ) );
+            } );
+        } );
         services.AddSingleton( new PanelPlacement( "dictionaries", "manage-dictionaries", 10, () => ProofingText.RibbonManageDictionaries, "dictionary" ) );
         services.AddSingleton( new PanelPlacement( "dictionaries", "import-dictionary", 20, () => ControlsText.RibbonImport, "download" ) );
         services.AddSingleton( new PanelPlacement( "dictionaries", "export-dictionary", 30, () => ControlsText.RibbonExport, "upload" ) );

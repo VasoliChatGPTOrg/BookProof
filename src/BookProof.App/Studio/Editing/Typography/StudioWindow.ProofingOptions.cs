@@ -21,7 +21,6 @@ public sealed partial class StudioWindow
     {
         ContentRefreshing += UpdateProofingFilterContext;
         ContentControlsChanged += UpdateProofingCounter;
-        ContentControlsChanged += ShowProofingDictionaries;
         ProofingSettingsCommands commands = new( () => ActiveProofing, () => FileWriteInProgress, InlineFormattingUnavailable, UiText.Lookup );
         commands.Register( _commandRouter,
             new(

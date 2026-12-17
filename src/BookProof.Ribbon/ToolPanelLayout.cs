@@ -48,6 +48,9 @@ public sealed class ToolPanelLayout
 
     public bool Contains( string id ) => _panels.ContainsKey( id );
 
+    public PanelView<TControl>? CreateView<TContext, TControl>( string id, TContext context ) =>
+        _panels.GetValueOrDefault( id ) is PanelDefinition<TContext, TControl> panel ? panel.Create( context ) : null;
+
     public string? Title( string id ) => _panels.GetValueOrDefault( id )?.Title();
 
     public IEnumerable<PanelPlacement> Actions( string id ) => _actions[ id ];

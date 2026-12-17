@@ -537,6 +537,37 @@ Check( InvalidPanel( [ glossary, glossary ] ) && InvalidPanel( [ glossary with
     Id = "unknown"
 } ] ), "Only one owner may declare a module slot with a default region" );
 
+// #647 and #648. Factories construct independent views and receive the replacement workspace at refresh time.
+PanelDefinition<string, List<string>> glossaryView = new( glossary.Id, glossary.Title, name =>
+{
+    List<string> content = [ name ];
+    return new( content, workspace => content.Add( workspace.ActivePath! ) );
+} )
+{
+    DefaultRegion = glossary.DefaultRegion
+};
+
+var views = ToolLayout( [ glossaryView ] );
+
+var firstPanel = views.CreateView<string, List<string>>( glossary.Id, "First" )!;
+
+var secondPanel = views.CreateView<string, List<string>>( glossary.Id, "Second" )!;
+
+firstPanel.Refresh( new()
+{
+    ActivePath = "one.xhtml"
+} );
+
+firstPanel.Refresh( new()
+{
+    ActivePath = "two.xhtml"
+} );
+
+Check( firstPanel.Content.SequenceEqual( [ "First", "one.xhtml", "two.xhtml" ] ) && secondPanel.Content.SequenceEqual( [ "Second" ] ),
+    "A module panel follows its window's workspace without sharing controls" );
+
+Check( views.CreateView<string, List<string>>( indexPane.Id, "Absent" ) is null, "Omitted panels construct no view" );
+
 // #647/#412: status providers can be supplied without the desktop assembly. Order ties use ordinal IDs.
 StatusContribution language = new( "language", StatusPosition.BeforePosition, 20, "language", state => state.Language );
 
