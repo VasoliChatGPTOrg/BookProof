@@ -21,7 +21,11 @@ public interface ISyncHost
     int PageCount { get; }
     int Interval { get; }
 
-    bool Reading( BookSide side );
+    void CancelChangeNavigation();
+
+    void EndReveal( BookSide side );
+
+    void ActivatePdfSource();
 
     string? Unavailable();
 
@@ -36,7 +40,47 @@ public interface ISyncHost
 public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) : IDisposable
 {
     private readonly LatestOperation _syncWork = new();
+    private readonly Dictionary<BookSide, bool> _reading = [];
     private bool _syncWaiting;
+
+    public IReadOnlyDictionary<BookSide, bool> Reading => _reading;
+
+    public void UseCaret( BookSide side ) => _reading[ side ] = false;
+
+    public void Reset()
+    {
+        Cancel();
+        _reading.Clear();
+    }
+
+    public void BookMoved( BookSide side, bool reading, bool explicitReveal, bool revealing )
+    {
+        // Layout and caret visibility may scroll during an explicit jump. Keep that jump in charge.
+        if ( host.Active != SyncPlanner.PaneFor( side ) || reading && revealing )
+            return;
+        if ( !reading && !explicitReveal )
+        {
+            host.EndReveal( side );
+        }
+        host.CancelChangeNavigation();
+        _reading[ side ] = reading;
+        FollowIfLocked();
+    }
+
+    public void PdfMoved()
+    {
+        host.CancelChangeNavigation();
+        host.ActivatePdfSource();
+        FollowIfLocked();
+    }
+
+    private void FollowIfLocked()
+    {
+        if ( ShouldFollow )
+        {
+            Start( false );
+        }
+    }
 
     public Task Completion { get; private set; } = Task.CompletedTask;
 
@@ -54,6 +98,10 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
 
     public Task Start( bool manual )
     {
+        if ( manual )
+        {
+            host.CancelChangeNavigation();
+        }
         Cancel();
         return Completion = SynchronizeAsync( manual, _syncWork.Begin() );
     }
@@ -95,7 +143,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             var side = state.ActiveSide;
             var group = state.EffectiveSyncGroup & host.Visible;
             var resource = leader == SyncPanes.Pdf ? null : state.ResourceFor( side, session.BookFor( side )! );
-            var reading = leader != SyncPanes.Pdf && host.Reading( side );
+            var reading = leader != SyncPanes.Pdf && _reading.GetValueOrDefault( side );
             var ( path, location, fraction ) = DocumentPosition.Resolve( state, side, resource, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {

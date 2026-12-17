@@ -14,10 +14,15 @@ public sealed partial class StudioWindow
     private sealed class SyncControlsHost( StudioWindow window ) : ISyncControlsHost
     {
         public WorkspaceState State => window.State;
+
         public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
+
         public bool ActionsAttached => window._actionsAttached;
+
         public bool UniformComparison => window.ActiveUniformComparison is not null;
+
         public bool HasSplit => window.SplitScrollingUnavailable() is null;
+
         public string? Detail => window.SyncFeedback.Detail;
 
         public string? SyncUnavailable() => window.SyncUnavailable();
@@ -50,12 +55,14 @@ public sealed partial class StudioWindow
 
     // Session: reset by CancelSynchronization.
     private SyncCoordinator? _coordinator;
+
     private SyncCoordinator Synchronizer => _coordinator ??= new( SyncAdapter, Maps );
+
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
 
-    private readonly Dictionary<BookSide, bool> _syncReading = [];
     private NavigationMapCache? _maps;
+
     private NavigationMapCache Maps => _maps ??= new( () => Session, () => ScanText.Text, () => _closed );
 
     internal Task SynchronizationTask => _coordinator?.Completion ?? Task.CompletedTask;
@@ -68,57 +75,29 @@ public sealed partial class StudioWindow
 
     private void DisposeSynchronization()
     {
-        CancelSynchronization();
+        _coordinator?.Reset();
+        CancelChangeNavigation();
         _syncScroll.StopAll();
         PositionIndicator.Cancel();
         RetireNavigationMap();
         ResetUniformMatches();
-        _syncReading.Clear();
         Positions.ClearReveals();
         SyncFeedback.Clear();
     }
 
     private void NavigationChanged( BookSide side, bool reading, bool explicitReveal = false )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _synchronizing.Suppressed || _applyingChangeNavigation.Suppressed || _closed || FileWriteInProgress || ActiveSyncPane != PaneFor( side ) )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _synchronizing.Suppressed || _applyingChangeNavigation.Suppressed || _closed || FileWriteInProgress )
             return;
-        switch ( reading )
-        {
-            case false when !explicitReveal:
-                Positions.EndReveal( side );
-                break;
-            case true when Positions.Revealing( side ):
-            // Reflow/caret visibility can emit scroll events while an explicit change is loading.
-            // Actual pointer input cancels that navigation at the source pane boundary instead.
-            case true when !SelectedChangeTask.IsCompleted && _changeNavigator?.IsRunning == true:
-                return;
-        }
-        CancelChangeNavigation();
-        _syncReading[ side ] = reading;
-        SynchronizeIfLocked();
+        Synchronizer.BookMoved( side, reading, explicitReveal,
+            reading && ( Positions.Revealing( side ) || !SelectedChangeTask.IsCompleted && _changeNavigator?.IsRunning == true ) );
     }
 
     private void PdfNavigationChanged()
     {
         if ( _rendering.Suppressed || _restoringLocations.Suppressed || _synchronizing.Suppressed || _closed || FileWriteInProgress )
             return;
-        CancelChangeNavigation();
-        ActivatePdfSource();
-        SynchronizeIfLocked();
-    }
-
-    private void SynchronizeIfLocked()
-    {
-        if ( Synchronizer.ShouldFollow )
-        {
-            StartSynchronization( false );
-        }
-    }
-
-    private Task StartSynchronization( bool manual )
-    {
-        CancelChangeNavigation();
-        return Synchronizer.Start( manual );
+        Synchronizer.PdfMoved();
     }
 
     private Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null ) => Maps.GetAsync( ct, waiting );
@@ -132,9 +111,13 @@ public sealed partial class StudioWindow
     private sealed class SyncHost( StudioWindow window ) : ISyncHost, ISyncFollowers, ISynchronizedBookHost
     {
         public EditingSession Session => window.Session;
+
         public SyncPanes Active => window.ActiveSyncPane;
+
         public SyncPanes Visible => window.VisibleSyncPanes;
+
         public int PageCount => window._scan.PageCount;
+
         public int Interval => window.Options.Timing.SynchronizationMilliseconds;
 
         internal SynchronizedBooks Books => field ??= new( this, window.Views, window._syncScroll, window._synchronizing, window._restoringLocations );
@@ -151,7 +134,11 @@ public sealed partial class StudioWindow
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
 
-        public bool Reading( BookSide side ) => window._syncReading.GetValueOrDefault( side );
+        public void EndReveal( BookSide side ) => window.Positions.EndReveal( side );
+
+        public void CancelChangeNavigation() => window.CancelChangeNavigation();
+
+        public void ActivatePdfSource() => window.ActivatePdfSource();
 
         public string? Unavailable() => window.SyncUnavailable();
 
@@ -168,6 +155,7 @@ public sealed partial class StudioWindow
         public string? Failure( Exception exception ) => window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
 
         public ISyncFollowers Followers => this;
+
         public string Aligned => UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors;
 
         public string Describe( SyncNotice notice ) => notice switch
@@ -197,6 +185,6 @@ public sealed partial class StudioWindow
             sync.ContextMenu!.Open( sync );
         } );
         SyncCommands commands = new( SyncFeedback.SelectMode, SelectSyncGroup );
-        commands.Register( _commandRouter, () => StartSynchronization( true ), SyncUnavailable, () => SyncFeedback.ToggleSmoothing( State ) );
+        commands.Register( _commandRouter, () => Synchronizer.Start( true ), SyncUnavailable, () => SyncFeedback.ToggleSmoothing( State ) );
     }
 }

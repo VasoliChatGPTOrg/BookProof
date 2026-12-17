@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
 
         public void SelectionChanged( DocumentLocation location )
         {
-            window._syncReading[ location.Side ] = false;
+            window.Synchronizer.UseCaret( location.Side );
             if ( window.State.ActiveSide != location.Side || PdfFocused || location.BlockIndex is not { } index )
                 return;
             window.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );

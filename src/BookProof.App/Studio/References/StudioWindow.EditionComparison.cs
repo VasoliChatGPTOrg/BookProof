@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
                 } );
                 view.SelectionStart = offset;
                 view.SelectionEnd = end;
-                _syncReading[ side ] = false;
+                Synchronizer.UseCaret( side );
                 if ( Views[ side ].Editors.TryGetValue( buffer.Path, out var code ) )
                 {
                     code.Select( offset, end - offset );

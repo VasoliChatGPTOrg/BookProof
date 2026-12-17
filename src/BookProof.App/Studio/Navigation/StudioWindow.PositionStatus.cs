@@ -12,15 +12,25 @@ public sealed partial class StudioWindow
     private sealed class PositionHost( StudioWindow window ) : IPositionStatusHost
     {
         public EditingSession Session => window.Session;
+
         public WorkspaceState State => window.State;
+
         public bool Suspended => window._closed || window._rendering.Suppressed || window._restoringLocations.Suppressed || window._capturingWorkspaceReading.Suppressed;
+
         public bool Writing => window.FileWriteInProgress;
+
         public bool PdfFocused => window.PdfFocused;
+
         public int PageCount => window._scan.PageCount;
+
         public int DelayMilliseconds => window.Options.Timing.PositionMilliseconds;
+
         public string NoPdf => PdfEvidenceText.NoPDFLoaded2;
+
         public bool UsesCode( BookSide side ) => window.Linked.ReadingInput( side ) == EditorView.Code;
-        public bool Reading( BookSide side ) => window._syncReading.GetValueOrDefault( side );
+
+        public bool Reading( BookSide side ) => window.Synchronizer.Reading.GetValueOrDefault( side );
+
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => window.GetNavigationMapAsync( ct );
 
         public Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct )

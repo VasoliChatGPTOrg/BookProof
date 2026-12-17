@@ -9,6 +9,36 @@ namespace Vipl.BookProof.Synchronization.Tests;
 
 public sealed class SynchronizationSuite : BookFixtureSuite
 {
+    // #656 and #523. Layout scrolls must not interrupt an explicit jump or turn the follower into the leader.
+    [ Fact ]
+    public async Task OnlyLeaderInputChangesThePendingAlignment()
+    {
+        WaitingView view = new();
+        using NavigationMapCache maps = new( () => view.Session, () => null, () => false );
+        using SyncCoordinator coordinator = new( view, maps );
+        coordinator.BookMoved( BookSide.Original, true, false, false );
+        coordinator.BookMoved( BookSide.Revision, true, false, true );
+        Assert.Empty( coordinator.Reading );
+        Assert.Equal( 0, view.Cancellations );
+        coordinator.BookMoved( BookSide.Revision, true, false, false );
+        var pending = coordinator.Completion;
+        Assert.False( pending.IsCompleted );
+        Assert.True( coordinator.Reading[ BookSide.Revision ] );
+        coordinator.BookMoved( BookSide.Revision, false, true, false );
+        Assert.False( coordinator.Reading[ BookSide.Revision ] );
+        Assert.Null( view.Ended );
+        coordinator.BookMoved( BookSide.Revision, false, false, false );
+        Assert.Equal( BookSide.Revision, view.Ended );
+        coordinator.PdfMoved();
+        Assert.Equal( SyncPanes.Pdf, view.Active );
+        Assert.Equal( 4, view.Cancellations );
+        Assert.Same( pending, coordinator.Completion );
+        coordinator.Reset();
+        await pending;
+        Assert.Empty( coordinator.Reading );
+        Assert.Null( maps.Build );
+    }
+
     // #656 and #523. A manual request takes precedence over a waiting scroll without losing the next locked update.
     [ Fact( DisplayName = "A manual alignment supersedes the locked interval and reports the current refusal" ) ]
     public async Task ManualAlignmentOverridesLock()
@@ -21,6 +51,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.True( !automatic.IsCompleted && !coordinator.ShouldFollow );
         view.Reason = "unavailable";
         await coordinator.Start( true );
+        Assert.Equal( 1, view.Cancellations );
         await automatic;
         Assert.True( view.Last == ( view.Reason, true ) && maps.Build is null );
         view.Reason = null;
@@ -238,7 +269,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     {
         public EditingSession Session { get; } = new();
 
-        public SyncPanes Active => SyncPanes.Revision;
+        public SyncPanes Active { get; private set; } = SyncPanes.Revision;
 
         public SyncPanes Visible => SyncPanes.Books;
 
@@ -249,7 +280,14 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         public string? Reason { get; set; }
         public ( string? Message, bool Manual ) Last { get; private set; }
 
-        public bool Reading( BookSide side ) => true;
+        public int Cancellations { get; private set; }
+        public BookSide? Ended { get; private set; }
+
+        public void CancelChangeNavigation() => Cancellations ++;
+
+        public void EndReveal( BookSide side ) => Ended = side;
+
+        public void ActivatePdfSource() => Active = SyncPanes.Pdf;
 
         public string? Unavailable() => Reason;
 
