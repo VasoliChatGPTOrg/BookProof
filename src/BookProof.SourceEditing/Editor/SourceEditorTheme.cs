@@ -1,3 +1,4 @@
+using Avalonia.Controls.Primitives;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
@@ -11,14 +12,14 @@ public static class SourceEditorTheme
     {
         var bindings = new[]
         {
-            editor.Bind( TextEditor.BackgroundProperty, owner.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.Bind( TextEditor.ForegroundProperty, owner.GetResourceObservable( "Studio.Editor.Foreground" ) ),
+            editor.Bind( TemplatedControl.BackgroundProperty, owner.GetResourceObservable( "Studio.Editor.Background" ) ),
+            editor.Bind( TemplatedControl.ForegroundProperty, owner.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.Bind( TextEditor.LineNumbersForegroundProperty, owner.GetResourceObservable( "Studio.Muted" ) ),
             editor.Bind( TextEditor.SearchResultsBrushProperty, owner.GetResourceObservable( "Studio.Editor.Search" ) ),
             editor.TextArea.TextView.Bind( TextView.LinkTextForegroundBrushProperty, owner.GetResourceObservable( "Studio.Syntax.Keyword" ) ),
             editor.TextArea.TextView.Bind( TextView.NonPrintableCharacterBrushProperty, owner.GetResourceObservable( "Studio.Muted" ) ),
-            editor.TextArea.Bind( TextEditor.BackgroundProperty, owner.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.TextArea.Bind( TextEditor.ForegroundProperty, owner.GetResourceObservable( "Studio.Editor.Foreground" ) ),
+            editor.TextArea.Bind( TemplatedControl.BackgroundProperty, owner.GetResourceObservable( "Studio.Editor.Background" ) ),
+            editor.TextArea.Bind( TemplatedControl.ForegroundProperty, owner.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.TextArea.Bind( TextArea.CaretBrushProperty, owner.GetResourceObservable( "Studio.Editor.Caret" ) ),
             editor.TextArea.Bind( TextArea.SelectionBrushProperty, owner.GetResourceObservable( "Studio.Editor.Selection" ) ),
             editor.TextArea.Bind( TextArea.SelectionForegroundProperty, owner.GetResourceObservable( "Studio.Editor.SelectionInk" ) ),
