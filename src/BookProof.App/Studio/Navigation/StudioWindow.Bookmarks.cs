@@ -50,11 +50,7 @@ public sealed partial class StudioWindow
         public Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current ) =>
             window.RevealSourceRangeAsync( location, length, current );
 
-        public Task RefreshAnnotationsAsync()
-        {
-            window._annotationSpans.Clear();
-            return window.RefreshAfterDraftEditAsync();
-        }
+        public Task RefreshAnnotationsAsync() => window.RefreshAfterDraftEditAsync();
 
         public void RedrawAnnotations() => window.RedrawSourceAnnotations();
         public void UpdateAnnotationToggles() => window.UpdateAnnotationToggles();

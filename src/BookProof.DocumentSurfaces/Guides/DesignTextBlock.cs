@@ -22,6 +22,9 @@ public sealed partial class DesignTextBlock : SelectableTextBlock
         }
     } = [];
 
+    public static IBrush AnnotationBrush( Control theme, string color ) =>
+        theme.FindResource( theme.ActualThemeVariant, "Studio.Annotation." + char.ToUpperInvariant( color[ 0 ] ) + color[ 1 .. ] ) as IBrush ?? Brushes.Yellow;
+
     /// <summary>Gives a Design block the marks of the annotations on its text, in display offsets.</summary>
     public void ShowAnnotations( int index, IEnumerable<AnnotationSpan> spans, Func<string, IBrush> brush )
     {

@@ -59,8 +59,6 @@ public sealed partial class StudioWindow
         public void AttachTouchZoom( Control surface ) => window.AttachTouchZoom( surface );
         public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => window.ActivateRenderedSubview( side, path, renderer );
         public TextBlock ResourceBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer, design: true );
-        public void AddAnnotationNotes( DocumentFlowPanel flow, RenderedDesignDocument document ) => window.AddAnnotationNotes( flow, document );
-        public void ApplyAnnotationMarks( RenderedDesignDocument document, int index, SelectableTextBlock display ) => window.ApplyAnnotationMarks( document, index, display );
         public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
         public Task SetActiveEditorAsync( EditorView editor ) => window.SetActiveEditorAsync( editor );
         public void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer ) => window.NavigateToBookLocation( location, buffer );

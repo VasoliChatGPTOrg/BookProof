@@ -40,9 +40,6 @@ public sealed record AnnotationDisplay( bool Shown = true, AnnotationMargin Marg
     };
 }
 
-/// <summary>The part of an annotation shown in one Design block, as offsets in the block's text.</summary>
-public readonly record struct AnnotationSpan( ReadingAnnotation Annotation, int BlockIndex, int Start, int End );
-
 /// <summary>Creates, finds, edits and maintains reading annotations without touching the book.</summary>
 public static class ReadingAnnotations
 {
@@ -77,33 +74,6 @@ public static class ReadingAnnotations
         annotations
             .Where( annotation => annotation.Side == side && annotation.Path == path && ( annotation.Book is null || book is null || annotation.Book == book ) )
             .OrderBy( annotation => annotation.Offset );
-
-    /// <summary>
-    /// The block ranges of a resource's annotations in a Design model built from its current source. An annotation whose text is
-    /// gone has no span; one that crosses blocks has a span in each.
-    /// </summary>
-    public static IEnumerable<AnnotationSpan> Spans( DesignDocument model, BookSide side, string path, IEnumerable<ReadingAnnotation> annotations )
-    {
-        foreach ( var annotation in annotations )
-        {
-            var place = Resolve( annotation, model.Source );
-            if ( place.State == BookmarkState.Missing )
-                continue;
-            var start = model.LocationAtSource( side, path, place.Offset );
-            var end = model.LocationAtSource( side, path, place.Offset + place.Length );
-            if ( start.BlockIndex is not { } first || end.BlockIndex is not { } last )
-                continue;
-            for ( var block = first; block <= last; block ++ )
-            {
-                var from = block == first ? start.TextOffset : 0;
-                var to = block == last ? end.TextOffset : model.Blocks[ block ].TextContent.Length;
-                if ( to > from )
-                {
-                    yield return new( annotation, block, from, to );
-                }
-            }
-        }
-    }
 
     /// <summary>Whether an annotation's text, note, resource or color contains the filter; an empty filter matches all.</summary>
     public static bool Matches( ReadingAnnotation annotation, string? filter ) => string.IsNullOrWhiteSpace( filter ) ||

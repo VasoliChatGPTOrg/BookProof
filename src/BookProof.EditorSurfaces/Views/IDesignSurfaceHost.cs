@@ -32,10 +32,6 @@ public interface IDesignSurfaceHost
 
     TextBlock ResourceBoundary( SourceBuffer buffer );
 
-    void AddAnnotationNotes( DocumentFlowPanel flow, RenderedDesignDocument document );
-
-    void ApplyAnnotationMarks( RenderedDesignDocument document, int index, SelectableTextBlock display );
-
     void ActivateBookSource( BookSide side, string path );
 
     Task SetActiveEditorAsync( EditorView editor );

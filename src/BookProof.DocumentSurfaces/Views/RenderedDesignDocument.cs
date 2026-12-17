@@ -21,7 +21,33 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
 
     public bool IsCurrent => IsOpen && _revision == Buffer.Revision;
 
-    public void AcceptRevision() => _revision = Buffer.Revision;
+    private sealed record Projection( ImmutableArray<ReadingAnnotation> Annotations, string? BookName, ImmutableArray<AnnotationSpan> Spans );
+
+    private Projection? _projection;
+
+    public void AcceptRevision()
+    {
+        _revision = Buffer.Revision;
+        _projection = null;
+    }
+
+    /// <summary>Deferred paragraphs and margin notes share the same projection until the draft or annotation list changes.</summary>
+    public ImmutableArray<AnnotationSpan> AnnotationSpans( EditingSession session )
+    {
+        var workspace = session.Workspace;
+        if ( !workspace.AnnotationDisplay.Shown || workspace.Annotations.IsEmpty )
+        {
+            _projection = null;
+            return [];
+        }
+
+        var name = session.BookFor( Buffer.Side )?.Name;
+        if ( _projection is { } cached && cached.Annotations == workspace.Annotations && cached.BookName == name )
+            return cached.Spans;
+        var marks = ReadingAnnotations.In( workspace.Annotations, Buffer.Side, Buffer.Path, name );
+        _projection = new( workspace.Annotations, name, [ .. AnnotationSpan.Project( Model, Buffer.Side, Buffer.Path, marks ) ] );
+        return _projection.Spans;
+    }
 
     public bool OwnsControl( int index, Control control )
     {
@@ -39,6 +65,7 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         if ( !IsOpen )
             return;
         IsOpen = false;
+        _projection = null;
         Images.Dispose();
         Model.Dispose();
     }

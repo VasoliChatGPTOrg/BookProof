@@ -19,6 +19,35 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await TextDirectionChecks();
         await InkHitTesting();
 
+        // #654 and #650. A deferred paragraph must see current highlights without reopening the document.
+        await Test( "Design spans follow annotation changes across blocks and disappear when hidden or removed",
+            () =>
+            {
+                const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Marks</title></head><body><p>First</p><p>Next</p></body></html>";
+                var start = source.IndexOf( "irst", StringComparison.Ordinal );
+                var end = source.IndexOf( "Next", StringComparison.Ordinal ) + 2;
+                var mark = ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", Side, First.Path, source, start, end, null, null );
+                EditingSession session = new();
+                using var document = new RenderedDesignDocument( new( Side, First.Path, source, false ), null );
+                session.ChangeAnnotations( session.Workspace.Annotations, [ mark ] );
+                var spans = document.AnnotationSpans( session );
+                Check( spans is [ { BlockIndex: 0, Start: 1, End: 5 }, { BlockIndex: 1, Start: 0, End: 2 } ] );
+                Check( document.AnnotationSpans( session ) == spans );
+                var edited = mark with
+                {
+                    Color = "blue"
+                };
+                session.ChangeAnnotations( session.Workspace.Annotations, [ edited ] );
+                Check( document.AnnotationSpans( session ) is [ { Annotation.Color: "blue" }, _ ] );
+                session.Workspace.AnnotationDisplay = new( Shown: false );
+                Check( document.AnnotationSpans( session ).IsEmpty );
+                session.Workspace.AnnotationDisplay = new();
+                Check( document.AnnotationSpans( session ).Length == 2 );
+                session.ChangeAnnotations( session.Workspace.Annotations, [] );
+                Check( document.AnnotationSpans( session ).IsEmpty );
+                return Task.CompletedTask;
+            } );
+
         // #654 and #650. Keep CoreSuite.Fonts discovery coverage with the display module.
         await Test( "Declared font families collect local sources across stylesheets and inline rules",
             async () =>

@@ -131,13 +131,18 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
             element => SelectDesignImage( document, element ) ) )
         {
-            host.AddAnnotationNotes( flow, document );
+            flow.AddNotes( document, document.AnnotationSpans( Session ), State.AnnotationDisplay, AnnotationBrush );
         }
         return;
 
+        IBrush AnnotationBrush( string color ) => DesignTextBlock.AnnotationBrush( host.Theme, color );
+
         Control Decorate( int index, SelectableTextBlock display, IReadOnlyDictionary<IText, int>? positions )
         {
-            host.ApplyAnnotationMarks( document, index, display );
+            if ( display is DesignTextBlock block )
+            {
+                block.ShowAnnotations( index, document.AnnotationSpans( Session ), AnnotationBrush );
+            }
             host.InkInput.Attach( document, index, display, zoom );
             var paragraph = BindDesignParagraph( document, index, document.Model.Blocks[ index ], display, renderer, positions );
             RestoreDesignSelection( buffer, index, display );
