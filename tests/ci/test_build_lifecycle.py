@@ -1,5 +1,4 @@
-"""Build history retention and all-or-nothing public releases."""
-from contextlib import redirect_stdout
+"""All-or-nothing public releases."""
 import hashlib
 import io
 from pathlib import Path
@@ -9,102 +8,9 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
-from clean_build_runs import candidates, clean, clean_artifacts, clean_releases, keep_ids, old_releases, retained, standalone_workflows
 from publish_release import asset_names, discard, prepare, publish, publish_preview, release_tag, upload
 from package import RUNTIMES
 from build_github import GitHub
-
-
-def run(number, *, status='completed', result='success', title='BookProof main', workflow=22):
-    return dict(id=number, run_number=number, run_attempt=1, workflow_id=workflow, name=f'workflow {workflow}',
-                status=status, conclusion=result, display_title=title)
-
-
-def release(number, tag, *, draft=False):
-    return dict(id=number, tag_name=tag, draft=draft, created_at=f'2026-01-{number:02d}T00:00:00Z')
-
-
-class RetentionTests(unittest.TestCase):
-    def test_each_workflow_keeps_its_newest_success_a_newer_failure_keeps_and_active_runs(self):
-        runs = [run(1), run(2, result='failure'), run(3), run(4, result='failure'), run(5, result='cancelled'),
-                run(6, result='failure'), run(7, status='in_progress'), run(8, title='Old [keep]', result='failure'),
-                # A second workflow whose newest run succeeded keeps no failure.
-                run(21, workflow=30, result='failure'), run(22, workflow=30), run(23, workflow=30),
-                # A workflow that never succeeded keeps its newest failure.
-                run(41, workflow=40, result='failure'), run(42, workflow=40, result='failure'), run(43, workflow=40, result='skipped'),
-                # The cleanup workflow itself: older runs go, the run in progress and an explicit keep stay.
-                run(61, workflow=50), run(62, workflow=50), run(63, workflow=50, status='in_progress'), run(60, workflow=50)]
-        # Run 8 is the newest failure after the success, so the older failures go even though it is also an explicit keep.
-        self.assertEqual([6, 5, 4, 2, 1, 22, 21, 43, 41, 61], [r['id'] for r in candidates(runs, keep_ids('60, 41000\n88'))])
-        self.assertEqual({3, 8}, retained([r for r in runs if r['workflow_id'] == 22]))
-        self.assertEqual({23}, retained([r for r in runs if r['workflow_id'] == 30]))
-        self.assertEqual({42}, retained([r for r in runs if r['workflow_id'] == 40]))
-        self.assertEqual([], candidates([], set()))
-        with self.assertRaises(ValueError):
-            keep_ids('3, oops')
-
-    def test_retired_workflows_do_not_keep_completed_runs(self):
-        active = {'.github/workflows/build.yml'}
-        runs = [run(1) | {'path': '.github/workflows/build.yml', 'head_branch': 'main'},
-                run(2) | {'path': '.github/workflows/build.yml', 'head_branch': 'feature'},
-                run(3, workflow=30) | {'path': '.github/workflows/mobile.yml'},
-                run(4, workflow=30, status='in_progress') | {'path': '.github/workflows/mobile.yml'},
-                run(5, workflow=30, title='[keep]') | {'path': '.github/workflows/mobile.yml'}]
-        self.assertEqual({2, 3}, {item['id'] for item in candidates(runs, set(), active)})
-
-    def test_current_workflows_exclude_callable_only_qodana(self):
-        active = standalone_workflows(Path(__file__).resolve().parents[2])
-        self.assertIn('.github/workflows/build.yml', active)
-        self.assertIn('.github/workflows/clean-builds.yml', active)
-        self.assertNotIn('.github/workflows/qodana.yml', active)
-        self.assertNotIn('.github/workflows/mobile.yml', active)
-        self.assertNotIn('.github/workflows/verify-macos.yml', active)
-
-    def test_artifact_cleanup_protects_listed_active_and_kept_runs(self):
-        api = Mock()
-        api.pages.side_effect = [[run(1), run(2, status='in_progress')],
-                                 [{'id': i, 'name': 'artifact', 'workflow_run': {'id': i}}
-                                  for i in range(1, 6)]]
-        api.find.side_effect = [run(4), None]
-        with redirect_stdout(io.StringIO()), patch('clean_build_runs.time.sleep'):
-            clean_artifacts(api, {3}, apply=True)
-        api.request.assert_called_once_with('actions/artifacts/5', 'DELETE')
-
-    def test_dry_run_and_reruns_do_not_delete_protected_builds(self):
-        api = Mock()
-        api.pages.return_value = [run(n) for n in range(1, 7)]
-        api.find.side_effect = [None, run(4) | {'workflow_id': 23}, run(3, status='queued'),
-                                run(2) | {'run_attempt': 2}, run(1)]
-        with redirect_stdout(io.StringIO()), patch('clean_build_runs.time.sleep'):
-            clean(api, set(), apply=False)
-            api.find.assert_not_called()
-            clean(api, set(), apply=True)
-        api.pages.assert_called_with('actions/runs', 'workflow_runs')
-        deletes = [entry.args[0] for entry in api.request.call_args_list if entry.args[-1] == 'DELETE']
-        self.assertEqual(['actions/runs/1'], deletes)
-
-    def test_old_automated_releases_never_reach_three_while_drafts_and_versions_stay(self):
-        releases = [release(1, 'build-0.1.0.1'), release(2, 'v0.1.0'), release(3, 'windows-test-0.1.0.3'), release(4, 'build-0.1.0.4'),
-                    release(5, 'build-0.1.0.5'), release(6, 'build-0.1.0.6'), release(7, 'build-0.1.0.7', draft=True)]
-        self.assertEqual([3, 1], [item['id'] for item in old_releases(releases)])
-        self.assertEqual([], old_releases(releases[3:]))
-        api = Mock()
-        api.pages.return_value = releases
-        api.find.side_effect = [release(3, 'windows-test-0.1.0.3', draft=True), release(1, 'build-0.1.0.1')]
-        with redirect_stdout(io.StringIO()), patch('clean_build_runs.time.sleep'):
-            clean_releases(api, apply=False)
-            api.request.assert_not_called()
-            clean_releases(api, apply=True)
-        api.request.assert_called_once_with('releases/1', 'DELETE')
-
-    def test_cleanup_workflow_may_delete_runs_and_releases_and_protects_its_own_run(self):
-        root = Path(__file__).resolve().parents[2]
-        workflow = (root / '.github/workflows/clean-builds.yml').read_text(encoding='utf-8')
-        self.assertIn('contents: write', workflow)
-        self.assertIn('actions: write', workflow)
-        self.assertIn('default: true', workflow)
-        self.assertIn('workflow_run:', workflow)
-        self.assertIn("os.environ.get('GITHUB_RUN_ID', '')", (root / 'scripts/clean_build_runs.py').read_text(encoding='utf-8'))
 
 
 class ReleaseTests(unittest.TestCase):

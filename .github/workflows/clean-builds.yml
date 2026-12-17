@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/clean-builds.yml'
-      - 'scripts/clean_build_runs.py'
+      - '.github/actions/verification-summary/retention.cjs'
   workflow_run:
     workflows: ['Build BookProof', 'Open code quality review']
     types: [completed]
@@ -35,7 +35,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Apply repository-wide CI retention
+        uses: actions/github-script@v9
         env:
-          GH_TOKEN: ${{ github.token }}
           BOOKPROOF_KEEP_RUNS: ${{ vars.BOOKPROOF_KEEP_RUNS }}
-        run: python3 scripts/clean_build_runs.py ${{ (github.event_name != 'workflow_dispatch' || inputs.apply) && '--apply' || '' }}
+          APPLY: ${{ github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.apply) }}
+        with:
+          script: |
+            const {clean} = require('./.github/actions/verification-summary/retention.cjs');
+            await clean({github, context, core}, process.env.APPLY === 'true', process.env.BOOKPROOF_KEEP_RUNS);
