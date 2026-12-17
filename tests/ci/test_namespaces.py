@@ -26,9 +26,14 @@ def first_party(pattern):
 class NamespaceTests(unittest.TestCase):
     # #659, build 1182: a moved file can keep a valid public namespace but
     # trigger CheckNamespace when its responsibility folder is a namespace provider.
-    def test_references_root_types_keep_their_namespace_in_responsibility_folders(self):
-        project = ROOT / 'src' / 'BookProof.References'
-        settings = ET.parse(project / 'BookProof.References.csproj.DotSettings')
+    # #655 and #660, build 1805. Protect reading navigation and completion vocabularies too.
+    def test_root_types_keep_their_namespace_in_responsibility_folders(self):
+        for module in ('References', 'Reading', 'SourceEditing'):
+            with self.subTest(module=module):
+                self.check_namespace_folders(ROOT / 'src' / f'BookProof.{module}')
+
+    def check_namespace_folders(self, project):
+        settings = ET.parse(project / f'{project.name}.csproj.DotSettings')
         key = '{http://schemas.microsoft.com/winfx/2006/xaml}Key'
         enabled = {entry.get(key) for entry in settings.getroot() if entry.text == 'True'}
         for source in project.rglob('*.cs'):
