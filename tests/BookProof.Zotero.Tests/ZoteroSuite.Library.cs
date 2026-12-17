@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.References;
 using Vipl.BookProof.Zotero.Presentation;
 using Xunit;
 
@@ -16,7 +17,7 @@ public sealed partial class ZoteroSuite
         using var desktop = ConnectedDesktop();
         var session = await EmptyLibrarySession();
         var original = session.Project.Citations;
-        var record = CitationRecords().Items[ 0 ];
+        var record = LibraryRecord( "personal" );
         BibliographicItem[]? selection = null;
         List<( bool DesktopOnly, CitationLibrary Expected, CitationLibrary Actual )> prompts = [];
         var import = new ZoteroLibraryWorkflow( new( desktop, store.Web ),
@@ -59,7 +60,7 @@ public sealed partial class ZoteroSuite
             ( _, _ ) =>
         {
             session.SetBook( BookSide.Revision, replacement );
-            return Task.FromResult<BibliographicItem[]?>( [ .. CitationRecords().Items ] );
+            return Task.FromResult<BibliographicItem[]?>( [ LibraryRecord( "personal" ), LibraryRecord( "shared" ) ] );
         } );
         Assert.True( await import.RunAsync( CancellationToken.None ) is null );
         Assert.True( ReferenceEquals( replacement, session.Project.After ) && ReferenceEquals( original, session.Project.Citations ) );
@@ -68,6 +69,12 @@ public sealed partial class ZoteroSuite
         Assert.True( await import.RunAsync( CancellationToken.None ) is null );
         Assert.True( await RefusedAsync<OperationCanceledException>( () => import.RunAsync( new( canceled: true ) ) ) );
     }
+
+    private static BibliographicItem LibraryRecord( string library ) => new( new( "zotero", library, "A" ), new()
+    {
+        Title = "О читању",
+        Type = "book"
+    }, "7" );
 
     private static async Task<EditingSession> EmptyLibrarySession() => new( new()
     {
