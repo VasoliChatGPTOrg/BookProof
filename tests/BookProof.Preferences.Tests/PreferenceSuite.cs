@@ -80,7 +80,7 @@ public sealed class PreferenceSuite : IDisposable
             release.Set();
             await Task.WhenAll( writing, holding );
         }
-        Assert.Equal( "other", Assert.Single( other.Read() ) );
-        Assert.Equal( "held", Assert.Single( held.Read() ) );
+        Assert.Equal( "other", Assert.Single( await other.ReadAsync( token ) ) );
+        Assert.Equal( "held", Assert.Single( await held.ReadAsync( token ) ) );
     }
 }
