@@ -1,10 +1,12 @@
+using Xunit;
+
 namespace Vipl.BookProof.Tests;
 
-internal sealed partial class CoreSuite
+public sealed partial class CoreSuite
 {
     // #650 and #439. Sharing the write path must keep ink and annotations independently undoable.
-    private Task ReadingMarkHistory() => Test( "Reading marks preserve redo on equal writes and reject stale lists even when their contents match",
-        async () =>
+    [ Fact( DisplayName = "Reading marks preserve redo on equal writes and reject stale lists even when their contents match" ) ]
+    public async Task ReadingMarkHistory()
     {
         const string path = "a.xhtml";
         const string text = "Chapter";
@@ -13,22 +15,21 @@ internal sealed partial class CoreSuite
         EditingSession empty = new();
         empty.ChangeAnnotations( empty.Workspace.Annotations, [ note ] );
         empty.ChangeInk( empty.Workspace.Ink, [ stroke ] );
-        Check( !empty.CanUndo && empty.Workspace.Annotations.Single() == note && empty.Workspace.Ink.Single() == stroke );
-
+        Assert.True( !empty.CanUndo && empty.Workspace.Annotations.Single() == note && empty.Workspace.Ink.Single() == stroke );
         var session = new EditingSession( new ReviewProject
         {
             After = await ChapterBook( ( path, "<p>Chapter</p>" ) )
         } );
         session.ChangeAnnotations( session.Workspace.Annotations, [ note ] );
         session.ChangeInk( session.Workspace.Ink, [ stroke ] );
-        Check( Throws<BookOperationRefusedException>( () => session.ChangeInk( [ stroke ], [ stroke ] ) ) );
-        await session.UndoAsync();
-        Check( session.Workspace.Ink.IsEmpty && session.Workspace.Annotations.Single() == note );
+        Assert.True( Throws<BookOperationRefusedException>( () => session.ChangeInk( [ stroke ], [ stroke ] ) ) );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session.Workspace.Ink.IsEmpty && session.Workspace.Annotations.Single() == note );
         var version = session.ChangeVersion;
         session.ChangeAnnotations( session.Workspace.Annotations, [ note ] );
-        Check( Throws<BookOperationRefusedException>( () => session.ChangeAnnotations( [ note ], [ note ] ) ) );
-        Check( session.ChangeVersion == version && session.CanRedo );
-        await session.RedoAsync();
-        Check( session.Workspace.Ink.Single() == stroke && session.Workspace.Annotations.Single() == note );
-    } );
+        Assert.True( Throws<BookOperationRefusedException>( () => session.ChangeAnnotations( [ note ], [ note ] ) ) );
+        Assert.True( session.ChangeVersion == version && session.CanRedo );
+        await session.RedoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session.Workspace.Ink.Single() == stroke && session.Workspace.Annotations.Single() == note );
+    }
 }

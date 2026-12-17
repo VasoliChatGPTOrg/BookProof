@@ -5,6 +5,8 @@ namespace Vipl.BookProof.Ribbon;
 /// <summary>One optional panel. Its ID is shared with the saved project and named workspace layouts.</summary>
 public record PanelDefinition( string Id, Func<string> Title )
 {
+    public virtual bool HasView => false;
+
     /// <summary>New module panels declare a default region. Built-in slots keep their project defaults.</summary>
     public ToolDockRegion? DefaultRegion { get; init; }
 }
@@ -15,7 +17,10 @@ public sealed record PanelHost<TNames, TButton>( TNames Names, Func<string, stri
 
 /// <summary>Each window supplies its own view context. The module owns controls and receives the latest workspace on refresh.</summary>
 public sealed record PanelDefinition<TContext, TControl>( string Id, Func<string> Title, Func<TContext, PanelView<TControl>> Create )
-    : PanelDefinition( Id, Title );
+    : PanelDefinition( Id, Title )
+{
+    public override bool HasView => true;
+}
 
 public sealed record PanelView<TControl>( TControl Content, Action<WorkspaceState>? OnRefresh = null )
 {

@@ -139,7 +139,7 @@ Rendering, Infrastructure, the document model), that is 18 to 20 % of the source
 2. Move the files with their namespace, add the module reference, move the keys with
    `python3 scripts/move_catalog_keys.py [--source <catalog>] <target catalog> <namespace> <keys…>`, regenerate the
    Cyrillic catalogs with `dotnet run --project tools/BookProof.Catalogs -c Release`, state the dependency in
-   `build/modules.json` and run `python3 scripts/module_matrix.py workflow --write`.
+   `build/modules.json` and run `node scripts/module-matrix.cjs --write`.
 3. Move the tests with their classes and keep their assertions; record every change of test mechanics in the
    commit message with the issue it traces to.
 4. Check the changed module and its dependents: Debug build, InspectCode at HINT on source and tests, Release

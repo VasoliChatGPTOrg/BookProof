@@ -9,7 +9,7 @@ Last checked: 3 December 2026.
 
 ## Keeping it current
 
-- `python3 scripts/dependency_report.py` lists every restored NuGet package, direct and transitive, with its latest
+- `node scripts/dependency-report.cjs` lists every restored NuGet package, direct and transitive, with its latest
   stable version, NuGet's vulnerability and deprecation findings, the pins, the workflow actions and toolchains, and the
   browser check packages. `--offline` skips the lookups of actions and npm packages; `--fail-on-findings` exits with 1
   for a vulnerable or deprecated package.
@@ -37,13 +37,12 @@ Last checked: 3 December 2026.
 | PDFtoImage | 5.4.0 | 5.4.0 | MIT | NuGet `PDFtoImage` |
 | PDFium (Linux, Windows, macOS) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `bblanchon.PDFium.*` |
 | PDFium (browser WebAssembly archive) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `Sungaila.PDFium.BlazorWebAssembly` |
-| actions/checkout, setup-dotnet, setup-python, upload-artifact | v7, v6, v7, v7 | v7.0.1, v6.1.0, v7.1.0, v7.0.2 | MIT | github.com/actions |
+| actions/checkout, setup-dotnet, upload-artifact | v7, v6, v7 | v7.0.1, v6.1.0, v7.0.2 | MIT | github.com/actions |
 | actions/setup-java, setup-node | v6, v7 | v6.3.0, v7.2.0 | MIT | github.com/actions |
 | JetBrains/qodana-action and the `jetbrains/qodana-dotnet` linter image (CI inspection only, not distributed) | v2026.3, 2026.3 | v2026.3.2 | Apache-2.0 action; the linter is a licensed JetBrains product that needs the `QODANA_TOKEN` secret | github.com/JetBrains/qodana-action |
 | JetBrains.ReSharper.GlobalTools (CI InspectCode only) | 2026.3.0.2 | 2026.3.0.2 | JetBrains CLI license; not distributed | nuget.org/packages/JetBrains.ReSharper.GlobalTools |
 | github/codeql-action (CI only) | v4 | v4 | MIT action; CodeQL CLI license applies | github.com/github/codeql-action |
 | Node.js (browser checks) | 26 | 26.14.0 LTS | MIT | nodejs.org |
-| Python (Windows packaging) | 3.15 | 3.15.2 | PSF-2.0 | actions/python-versions |
 | Java (Android build) | 21 (Microsoft OpenJDK) | 25 LTS | GPL-2.0 with Classpath Exception | setup-java |
 | Playwright | 1.65.2 | 1.65.2 | Apache-2.0 | npm |
 | fflate | 0.8.3 | 0.8.3 | MIT | npm |

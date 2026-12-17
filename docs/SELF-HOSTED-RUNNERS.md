@@ -27,7 +27,7 @@ Its evaluation expires after 180 days and must activate online within the first 
 days; apply Windows Updates. This is not a permanent Windows license. An optional
 `-WindowsIsoSha256` verifies an owner-supplied expected ISO hash. Ubuntu's download
 is checked against Canonical's HTTPS SHA256SUMS. GitHub release installers/runner
-archives require their published SHA-256 digest; Python and Visual C++ installers
+archives require their published SHA-256 digest. Visual C++ installers
 also receive Windows signature checks. No GitHub PAT or runner registration token
 is embedded in either setup ISO.
 
@@ -99,7 +99,7 @@ In the former self-hosted mode prepare/tests and Linux/macOS cross-publishes use
 publishes and x64/x86 executable checks run on any self-hosted Windows X64 runner
 available to the repository: the Windows VM or the organization runner `BP-WIN-RUNNER`
 that replaces it while the VM is offline. Such a runner needs the guest's preinstalled
-.NET SDKs, Python and PowerShell 7, which replace hosted setup actions. Only trusted main/tag runs are eligible;
+.NET SDKs and PowerShell 7, which replace hosted setup actions. Only trusted main/tag runs are eligible;
 pull requests and arbitrary branch pushes do not execute on personal VMs.
 One active workflow still finishes while the newest pending run batches pushes.
 

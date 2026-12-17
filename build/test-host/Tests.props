@@ -1,0 +1,33 @@
+<Project>
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <!-- The shared runner is VSTest. xUnit also references MTP for its optional standalone runner. -->
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <IsPackable>false</IsPackable>
+    <VSTestLogger>trx</VSTestLogger>
+    <VSTestLogger Condition="'$(GITHUB_ACTIONS)' == 'true'">trx;GitHubActions</VSTestLogger>
+    <VSTestResultsDirectory Condition="'$(BookProofModulePackageTest)' == 'true'">$(MSBuildThisFileDirectory)../../.bookproof/module-reports/$(BookProofBuildingModule)/tests</VSTestResultsDirectory>
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)Tests.runsettings</RunSettingsFilePath>
+    <RunSettingsFilePath Condition="'$(BookProofModulePackageTest)' == 'true'">$(MSBuildThisFileDirectory)Modules.runsettings</RunSettingsFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)Assertions.globalconfig" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" PrivateAssets="all" />
+    <PackageReference Include="GitHubActionsTestLogger" ExcludeAssets="compile;build;buildTransitive" Version="3.0.6" PrivateAssets="all" />
+    <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" PrivateAssets="all" />
+    <!-- #667. Keep the xUnit adapter on supported Microsoft Testing Platform dependencies. -->
+    <PackageReference Include="Microsoft.Testing.Platform.MSBuild;Microsoft.Testing.Extensions.Telemetry;Microsoft.Testing.Extensions.TrxReport.Abstractions" Version="2.5.3" PrivateAssets="all" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- #667. NuGet ships the candidate assembly without its portable PDB. Give
+       VSTest only the matching symbols from this job's Release build. -->
+  <Target Name="CopyCandidateSymbols" AfterTargets="Build"
+          Condition="'$(BookProofModulePackageTest)' == 'true' And '$(BookProofUsePrebuiltModules)' == 'true'">
+    <ItemGroup>
+      <CandidateProject Include="%(BookProofModuleReference.ProjectPath)"
+                        Condition="'%(BookProofModuleReference.Identity)' == '$(BookProofBuildingModule)'" />
+      <CandidateSymbols Include="%(CandidateProject.RootDir)%(CandidateProject.Directory)bin/$(Configuration)/*/%(CandidateProject.Filename).pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CandidateSymbols)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

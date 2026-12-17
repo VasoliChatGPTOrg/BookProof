@@ -1,10 +1,10 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Xunit;
 
 namespace Vipl.BookProof.Reading.Tests;
 
-internal sealed partial class ReadingSuite
+public sealed partial class ReadingSuite
 {
     private sealed record ReadingDeclaration( string Id ) : ICommandDeclaration
     {
@@ -16,52 +16,52 @@ internal sealed partial class ReadingSuite
     }
 
     private static CommandRegistry<ReadingDeclaration> ReadingRouter() => new( () => null,
-        () => [ .. BookmarkCommands.Definitions.Concat( AnnotationCommands.Creation )
-            .Concat( AnnotationCommands.Selection )
-            .Select( entry => new ReadingDeclaration( entry.Id ) ) ] );
-
-    private async Task Commands( IServiceScopeFactory factory )
+        () => [ .. BookmarkCommands.Definitions.Concat( AnnotationCommands.Creation ).Concat( AnnotationCommands.Selection ).Select( entry => new ReadingDeclaration( entry.Id ) ) ] );
+    // #435, #648 and #655. Identical markers in a replacement EPUB cannot satisfy an older page picker.
+    [ Fact( DisplayName = "Page choices are scoped to the book even when the replacement repeats the same page" ) ]
+    public async Task PageChoices()
     {
-        // #435, #648 and #655. Identical markers in a replacement EPUB cannot satisfy an older page picker.
-        await Test( "Page choices are scoped to the book even when the replacement repeats the same page",
-            async () =>
+        const string chapter = "<p>Opening <span id='p1' role='doc-pagebreak' aria-label='1'></span>words</p>";
+        var session = new EditingSession();
+        session.SetBook( Revision, await ChapterBook( ( Start, chapter ) ) );
+        session.Open( Revision, Start );
+        var replacement = await ChapterBook( ( Start, chapter ) );
+        var router = ReadingRouter();
+        var choice = new TaskCompletionSource<int?>( TaskCreationOptions.RunContinuationsAsynchronously );
+        var prompts = 0;
+        List<DocumentLocation> opened = [];
+        List<string> messages = [];
+        SourcePageCommands commands = new( () => session,
+            () => 0,
+            _ =>
         {
-            const string chapter = "<p>Opening <span id='p1' role='doc-pagebreak' aria-label='1'></span>words</p>";
-            var session = new EditingSession();
-            session.SetBook( Revision, await ChapterBook( ( Start, chapter ) ) );
-            session.Open( Revision, Start );
-            var replacement = await ChapterBook( ( Start, chapter ) );
-            var router = ReadingRouter();
-            var choice = new TaskCompletionSource<int?>( TaskCreationOptions.RunContinuationsAsynchronously );
-            var prompts = 0;
-            List<DocumentLocation> opened = [];
-            List<string> messages = [];
-            SourcePageCommands commands = new( () => session, () => 0, _ =>
-            {
-                prompts ++;
-                return choice.Task;
-            },
-                ( location, current ) =>
-            {
-                Check( current() );
-                opened.Add( location );
-                return Task.CompletedTask;
-            }, messages.Add );
-            commands.Register( router, () => null );
-            Check( SourcePageCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
-            var pending = router.ExecuteAsync( "source-page-go" );
-            Check( prompts == 1 );
-            session.SetBook( Revision, replacement );
-            session.Open( Revision, Start );
-            choice.SetResult( 0 );
-            Check( await pending is null && opened.Count == 0 && messages.Count == 1 );
-            Check( await router.ExecuteAsync( "source-page-go" ) is null && prompts == 2 );
-            Check( opened is [ { Side: Revision, Path: Start, ElementId: "p1" } ] );
-        } );
+            prompts ++;
+            return choice.Task;
+        },
+            ( location, current ) =>
+        {
+            Assert.True( current() );
+            opened.Add( location );
+            return Task.CompletedTask;
+        },
+            messages.Add );
+        commands.Register( router, () => null );
+        Assert.True( SourcePageCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
+        var pending = router.ExecuteAsync( "source-page-go" );
+        Assert.Equal( 1, prompts );
+        session.SetBook( Revision, replacement );
+        session.Open( Revision, Start );
+        choice.SetResult( 0 );
+        Assert.True( await pending is null && opened.Count == 0 && messages.Count == 1 );
+        Assert.True( await router.ExecuteAsync( "source-page-go" ) is null && prompts == 2 );
+        Assert.True( opened is [ { Side: Revision, Path: Start, ElementId: "p1" } ] );
+    }
 
-        // #646, #438 and #632. Only supported swatches may change a saved project. Replaying a limit must not make it dirty.
-        await WithView( "Note margins stop at both limits and only a supported color can change the next mark",
-            async ( session, scope, router ) =>
+    // #646, #438 and #632. Only supported swatches may change a saved project. Replaying a limit must not make it dirty.
+    [ Fact( DisplayName = "Note margins stop at both limits and only a supported color can change the next mark" ) ]
+    public async Task NoteMargins()
+    {
+        await WithView( async ( session, scope, router ) =>
         {
             AnnotationSession? view = null;
             AnnotationDisplayCommands display = new( () => view, key => key );
@@ -73,46 +73,50 @@ internal sealed partial class ReadingSuite
                 return pending.Task;
             } );
             var state = session.Workspace;
-            Check( await router.ExecuteAsync( "annotations-show" ) == "WorkspaceNotIncluded" && state.AnnotationDisplay.Shown );
+            Assert.True( await router.ExecuteAsync( "annotations-show" ) == "WorkspaceNotIncluded" && state.AnnotationDisplay.Shown );
             view = scope.Find<AnnotationSession>()!;
             var toggle = router.ExecuteAsync( "annotations-show" );
-            Check( !toggle.IsCompleted && !state.AnnotationDisplay.Shown );
+            Assert.True( !toggle.IsCompleted && !state.AnnotationDisplay.Shown );
             pending.SetResult();
-            Check( await toggle is null && refreshes == 1 );
+            Assert.True( await toggle is null && refreshes == 1 );
             foreach ( var margin in Enum.GetValues<AnnotationMargin>() )
             {
                 var id = "annotation-margin-" + margin.ToString().ToLowerInvariant();
-                Check( await router.ExecuteAsync( id ) is null && state.AnnotationDisplay.Margin == margin );
+                Assert.True( await router.ExecuteAsync( id ) is null && state.AnnotationDisplay.Margin == margin );
             }
-            Check( !router.HasHandler( "annotation-margin-other" ) && !router.HasHandler( "annotation-color:purple" ) );
+
+            Assert.True( !router.HasHandler( "annotation-margin-other" ) && !router.HasHandler( "annotation-color:purple" ) );
             foreach ( var color in ReadingAnnotations.Colors )
             {
-                Check( await router.ExecuteAsync( "annotation-color:" + color ) is null && state.AnnotationDisplay.Color == color );
+                Assert.True( await router.ExecuteAsync( "annotation-color:" + color ) is null && state.AnnotationDisplay.Color == color );
             }
 
             var initial = state.AnnotationDisplay.MarginWidth;
-            Check( await router.ExecuteAsync( "annotation-margin-wider" ) is null && state.AnnotationDisplay.MarginWidth == initial + 40 );
+            Assert.True( await router.ExecuteAsync( "annotation-margin-wider" ) is null && state.AnnotationDisplay.MarginWidth == initial + 40 );
             await AtLimit( "annotation-margin-wider", AnnotationDisplay.MaximumMarginWidth );
             await AtLimit( "annotation-margin-narrower", AnnotationDisplay.MinimumMarginWidth );
             scope.Dispose();
-            Check( !view.ChangeDisplay( _ => new() ) );
+            Assert.False( view.ChangeDisplay( _ => new() ) );
             return;
-
             async Task AtLimit( string id, double limit )
             {
                 for ( var count = 0; count < 12 && state.AnnotationDisplay.MarginWidth != limit; count ++ )
                 {
-                    Check( await router.ExecuteAsync( id ) is null );
+                    Assert.True( await router.ExecuteAsync( id ) is null );
                 }
-                Check( state.AnnotationDisplay.MarginWidth == limit );
+
+                Assert.True( state.AnnotationDisplay.MarginWidth == limit );
                 var before = ( session.ChangeVersion, refreshes );
-                Check( await router.ExecuteAsync( id ) is null && ( session.ChangeVersion, refreshes ) == before );
+                Assert.True( await router.ExecuteAsync( id ) is null && ( session.ChangeVersion, refreshes ) == before );
             }
         } );
+    }
 
-        // #646 and #441. A delayed chapter open must not scroll a replacement project that happens to share its path.
-        await WithView( "Reading follows the current spine and retires an old boundary request on project replacement",
-            async ( session, _, router ) =>
+    // #646 and #441. A delayed chapter open must not scroll a replacement project that happens to share its path.
+    [ Fact( DisplayName = "Reading follows the current spine and retires an old boundary request on project replacement" ) ]
+    public async Task CurrentSpine()
+    {
+        await WithView( async ( session, _, router ) =>
         {
             EditingSession? current = null;
             ReadingNavigationCommands commands = new( () => current, key => key );
@@ -124,34 +128,33 @@ internal sealed partial class ReadingSuite
             var clean = false;
             ReadingActions actions = new( Toggle, OpenChapter, ( _, first ) => edges.Add( first ), Scroll, message => status = message, () => clean = !clean );
             router.RegisterContentGroup( () => commands.Register( router, actions ) );
-            Check( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
-            Check( await router.ExecuteAsync( "read-first" ) == "WorkspaceNotIncluded" );
+            Assert.True( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
+            Assert.Equal( "WorkspaceNotIncluded", await router.ExecuteAsync( "read-first" ) );
             current = new();
-            Check( await router.ExecuteAsync( "read-last" ) == "OpenARevisionEPUBFirst" );
+            Assert.Equal( "OpenARevisionEPUBFirst", await router.ExecuteAsync( "read-last" ) );
             current = session;
-            Check( await router.ExecuteAsync( "reading-justify" ) is null && justified );
+            Assert.True( await router.ExecuteAsync( "reading-justify" ) is null && justified );
             // #434 and #655. Clean view toggles independently of the saved text alignment.
-            Check( await router.ExecuteAsync( "reading-clean" ) is null && clean && justified );
-            Check( await router.ExecuteAsync( "reading-clean" ) is null && !clean && justified );
+            Assert.True( await router.ExecuteAsync( "reading-clean" ) is null && clean && justified );
+            Assert.True( await router.ExecuteAsync( "reading-clean" ) is null && !clean && justified );
             var old = router.ExecuteAsync( "read-last" );
-            Check( !old.IsCompleted && session.Workspace.ActivePath == End );
+            Assert.True( !old.IsCompleted && session.Workspace.ActivePath == End );
             current = await Open( BookSide.Original );
             var state = current.Workspace;
             state.ActiveSide = BookSide.Original;
             state.ActivePath = End;
             pending.SetResult();
-            Check( await old is null && edges.Count == 0 );
-            Check( await router.ExecuteAsync( "read-first" ) is null && state.ActivePath == Start && edges is [ true ] );
-            Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == "ReadAtFirstChapter" );
-            Check( await router.ExecuteAsync( "read-next-chapter" ) is null && state.ActivePath == End );
-            Check( await router.ExecuteAsync( "read-next-chapter" ) is null && status == "ReadAtLastChapter" );
-            Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && state.ActivePath == Start );
-            Check( await router.ExecuteAsync( "read-last" ) is null && state.ActivePath == End && edges is [ true, false ] );
-            Check( await router.ExecuteAsync( "read-previous-screen" ) is null && direction == - 1 && status == "ReadOpenDesignFirst" );
+            Assert.True( await old is null && edges.Count == 0 );
+            Assert.True( await router.ExecuteAsync( "read-first" ) is null && state.ActivePath == Start && edges is [ true ] );
+            Assert.True( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == "ReadAtFirstChapter" );
+            Assert.True( await router.ExecuteAsync( "read-next-chapter" ) is null && state.ActivePath == End );
+            Assert.True( await router.ExecuteAsync( "read-next-chapter" ) is null && status == "ReadAtLastChapter" );
+            Assert.True( await router.ExecuteAsync( "read-previous-chapter" ) is null && state.ActivePath == Start );
+            Assert.True( await router.ExecuteAsync( "read-last" ) is null && state.ActivePath == End && edges is [ true, false ] );
+            Assert.True( await router.ExecuteAsync( "read-previous-screen" ) is null && direction == - 1 && status == "ReadOpenDesignFirst" );
             status = null;
-            Check( await router.ExecuteAsync( "read-next-screen" ) is null && direction == 1 && status is null );
+            Assert.True( await router.ExecuteAsync( "read-next-screen" ) is null && direction == 1 && status is null );
             return;
-
             Task Toggle()
             {
                 justified = !justified;
@@ -161,7 +164,7 @@ internal sealed partial class ReadingSuite
             Task OpenChapter( DocumentLocation location )
             {
                 var workspace = current!.Workspace;
-                Check( location.Side == workspace.ActiveSide );
+                Assert.Equal( workspace.ActiveSide, location.Side );
                 workspace.ActivePath = location.Path;
                 workspace.ReadingResources[ location.Side ] = location.Path;
                 return pending.Task;
@@ -173,33 +176,22 @@ internal sealed partial class ReadingSuite
                 return side == BookSide.Original && step > 0;
             }
         } );
+    }
 
-        // #646 and #471. These ten declarations predate the move from the shell in 8ee967aa.
-        await Test( "Reading keeps the stable palette identities, resource keys and icon names",
-            () =>
-        {
-            Check( BookmarkCommands.Definitions is [
-                ( "bookmark-add", "RibbonAddBookmark", "plus" ),
-                ( "bookmark-remove", "RibbonRemoveBookmark", "trash" ),
-                ( "bookmark-go", "RibbonGoToBookmark", "next" ),
-                ( "bookmark-rename", "RenameBookmark", "edit" )
-            ] );
-            Check( AnnotationCommands.Creation is [
-                ( "annotate-highlight", "RibbonHighlightText", "text-color" ),
-                ( "annotate-underline", "RibbonUnderlineText", "underline" ),
-                ( "annotate-note", "RibbonAnnotationNote", "plus" )
-            ] );
-            Check( AnnotationCommands.Selection is [
-                ( "annotation-edit", "RibbonEditAnnotation", "edit" ),
-                ( "annotation-remove", "RibbonRemoveAnnotation", "trash" ),
-                ( "annotation-go", "RibbonGoToAnnotation", "next" )
-            ] );
-            return Task.CompletedTask;
-        } );
+    // #646 and #471. These ten declarations predate the move from the shell in 8ee967aa.
+    [ Fact( DisplayName = "Reading keeps the stable palette identities, resource keys and icon names" ) ]
+    public void PaletteIdentity()
+    {
+        Assert.True( BookmarkCommands.Definitions is [ ( "bookmark-add", "RibbonAddBookmark", "plus" ), ( "bookmark-remove", "RibbonRemoveBookmark", "trash" ), ( "bookmark-go", "RibbonGoToBookmark", "next" ), ( "bookmark-rename", "RenameBookmark", "edit" ) ] );
+        Assert.True( AnnotationCommands.Creation is [ ( "annotate-highlight", "RibbonHighlightText", "text-color" ), ( "annotate-underline", "RibbonUnderlineText", "underline" ), ( "annotate-note", "RibbonAnnotationNote", "plus" ) ] );
+        Assert.True( AnnotationCommands.Selection is [ ( "annotation-edit", "RibbonEditAnnotation", "edit" ), ( "annotation-remove", "RibbonRemoveAnnotation", "trash" ), ( "annotation-go", "RibbonGoToAnnotation", "next" ) ] );
+    }
 
-        // #646, #648 and #437 (8ee06a55). Ownership can change between a palette refresh and execution.
-        await WithView( "A bookmark command checks the active participant, current row and language on every invocation",
-            async ( session, scope, router ) =>
+    // #646, #648 and #437 (8ee06a55). Ownership can change between a palette refresh and execution.
+    [ Fact( DisplayName = "A bookmark command checks the active participant, current row and language on every invocation" ) ]
+    public async Task BookmarkParticipant()
+    {
+        await WithView( async ( session, scope, router ) =>
         {
             BookmarkSession? view = null;
             BookBookmark? selected = null;
@@ -208,28 +200,32 @@ internal sealed partial class ReadingSuite
             var calls = 0;
             BookmarkCommands commands = new( () => view, () => selected, () => position, key => language + key );
             var ids = commands.Register( router, () => calls ++, () => calls ++, Unexpected, Unexpected );
-            Check( ids.Length == 4 && ids.All( id => router.Unavailable( id ) == "enWorkspaceNotIncluded" ) );
+            Assert.True( ids.Length == 4 && ids.All( id => router.Unavailable( id ) == "enWorkspaceNotIncluded" ) );
             view = scope.Find<BookmarkSession>()!;
-            Check( await router.ExecuteAsync( "bookmark-add" ) == "enOpenATextResourceToAddABookmark" );
+            Assert.Equal( "enOpenATextResourceToAddABookmark", await router.ExecuteAsync( "bookmark-add" ) );
             position = true;
-            Check( await router.ExecuteAsync( "bookmark-add" ) is null && calls == 1 );
+            Assert.True( await router.ExecuteAsync( "bookmark-add" ) is null && calls == 1 );
             selected = Mark( view, session.Open( Revision, End ) );
-            Check( ids.All( id => router.Unavailable( id ) is null ) );
+            Assert.True( ids.All( id => router.Unavailable( id ) is null ) );
             session.Workspace.Bookmarks[ 0 ] = selected with
             {
             };
             language = "sr";
             foreach ( var id in ids.Skip( 1 ) )
             {
-                Check( await router.ExecuteAsync( id ) == "srSelectABookmark" );
+                Assert.Equal( "srSelectABookmark", await router.ExecuteAsync( id ) );
             }
-            selected = session.Workspace.Bookmarks.Single();
-            Check( await router.ExecuteAsync( "bookmark-remove" ) is null && calls == 2 );
-        } );
 
-        // #646 and #438 (bff53c85). Creating marks and acting on the selected annotation have distinct prerequisites.
-        await WithView( "Annotation tools use their own kind and reject a replaced row even when the ID is unchanged",
-            async ( session, scope, router ) =>
+            selected = session.Workspace.Bookmarks.Single();
+            Assert.True( await router.ExecuteAsync( "bookmark-remove" ) is null && calls == 2 );
+        } );
+    }
+
+    // #646 and #438 (bff53c85). Creating marks and acting on the selected annotation have distinct prerequisites.
+    [ Fact( DisplayName = "Annotation tools use their own kind and reject a replaced row even when the ID is unchanged" ) ]
+    public async Task AnnotationRow()
+    {
+        await WithView( async ( session, scope, router ) =>
         {
             AnnotationSession? view = null;
             ReadingAnnotation? selected = null;
@@ -241,63 +237,63 @@ internal sealed partial class ReadingSuite
                 created.Add( kind );
                 return Task.CompletedTask;
             }, Unexpected, Unexpected, Unexpected );
-            Check( ids.Length == 6 && ids.All( id => router.Unavailable( id ) == "WorkspaceNotIncluded" ) );
+            Assert.True( ids.Length == 6 && ids.All( id => router.Unavailable( id ) == "WorkspaceNotIncluded" ) );
             view = scope.Find<AnnotationSession>()!;
-            Check( await router.ExecuteAsync( "annotate-note" ) == "SelectTextToAnnotate" );
+            Assert.Equal( "SelectTextToAnnotate", await router.ExecuteAsync( "annotate-note" ) );
             source = true;
             foreach ( var id in ids.Take( 3 ) )
             {
-                Check( await router.ExecuteAsync( id ) is null );
+                Assert.True( await router.ExecuteAsync( id ) is null );
             }
-            Check( created.SequenceEqual( [ AnnotationKind.Highlight, AnnotationKind.Underline, AnnotationKind.Note ] ) );
+
+            Assert.True( created.SequenceEqual( [ AnnotationKind.Highlight, AnnotationKind.Underline, AnnotationKind.Note ] ) );
             selected = await Annotate( view, session.Open( Revision, End ), AnnotationKind.Highlight );
-            Check( ids.All( id => router.Unavailable( id ) is null ) );
+            Assert.True( ids.All( id => router.Unavailable( id ) is null ) );
             session.ChangeAnnotations( session.Workspace.Annotations, [ selected! with
             {
                 Note = "Revised"
             } ] );
             foreach ( var id in ids.Skip( 3 ) )
             {
-                Check( await router.ExecuteAsync( id ) == "SelectAnAnnotation" );
+                Assert.Equal( "SelectAnAnnotation", await router.ExecuteAsync( id ) );
             }
+
             selected = session.Workspace.Annotations.Single();
-            Check( ids.All( id => router.Unavailable( id ) is null ) );
+            Assert.True( ids.All( id => router.Unavailable( id ) is null ) );
         } );
-
-        // #646 and #632 (914ca121). A duplicate exact ID rolls back this group and keeps the existing binding.
-        await Test( "A duplicate reading handler leaves the previous command available",
-            async () =>
-        {
-            var router = ReadingRouter();
-            var called = false;
-            router.Register( BookmarkCommands.Rename, () => called = true );
-            BookmarkCommands commands = new( () => null, () => null, () => false, key => key );
-            try
-            {
-                commands.Register( router, () =>
-                {
-                }, () =>
-                {
-                }, Unexpected, Unexpected );
-                Check( false );
-            }
-            catch ( InvalidOperationException )
-            {
-                Check( !router.HasHandler( BookmarkCommands.Add ) && !router.HasHandler( BookmarkCommands.Go ) );
-            }
-            Check( await router.ExecuteAsync( "bookmark-rename" ) is null && called );
-        } );
-        return;
-
-        Task WithView( string name, Func<EditingSession, SessionScope<EditingSession>, CommandRegistry<ReadingDeclaration>, Task> exercise ) =>
-            Test( name,
-                async () =>
-        {
-            var session = await Open();
-            using var scope = new SessionScope<EditingSession>( factory, session );
-            await exercise( session, scope, ReadingRouter() );
-        } );
-
-        static Task Unexpected() => throw new InvalidOperationException();
     }
+
+    // #646 and #632 (914ca121). A duplicate exact ID rolls back this group and keeps the existing binding.
+    [ Fact( DisplayName = "A duplicate reading handler leaves the previous command available" ) ]
+    public async Task DuplicateHandler()
+    {
+        var router = ReadingRouter();
+        var called = false;
+        router.Register( BookmarkCommands.Rename, () => called = true );
+        BookmarkCommands commands = new( () => null, () => null, () => false, key => key );
+        try
+        {
+            commands.Register( router, () =>
+            {
+            }, () =>
+            {
+            }, Unexpected, Unexpected );
+            Assert.Fail();
+        }
+        catch ( InvalidOperationException )
+        {
+            Assert.True( !router.HasHandler( BookmarkCommands.Add ) && !router.HasHandler( BookmarkCommands.Go ) );
+        }
+
+        Assert.True( await router.ExecuteAsync( "bookmark-rename" ) is null && called );
+    }
+
+    private async Task WithView( Func<EditingSession, SessionScope<EditingSession>, CommandRegistry<ReadingDeclaration>, Task> exercise )
+    {
+        var session = await Open();
+        using var scope = new SessionScope<EditingSession>( Factory, session );
+        await exercise( session, scope, ReadingRouter() );
+    }
+
+    private static Task Unexpected() => throw new InvalidOperationException();
 }

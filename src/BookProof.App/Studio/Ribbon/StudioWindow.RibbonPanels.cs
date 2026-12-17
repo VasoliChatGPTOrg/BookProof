@@ -6,15 +6,17 @@ public sealed partial class StudioWindow
 {
     private readonly ( string Id, string Title, TabItem Tab, DockRegion Region )[] _ribbonToolPanes;
     private ProofingIssuesPanel? _proofingIssuesPanel;
-    private readonly TextBlock _proofContext = ChromeText( string.Empty );
-    private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
-    private readonly TextBlock _proofSelection = ChromeText( string.Empty );
 
     private ( string Id, string Title, TabItem Tab, DockRegion Region )[] BuildRibbonToolPanes()
     {
         var views = _runtime.Panels.Views<Control>();
         views.Bind<PanelHost<INameScope, Button>>( () => new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer ) );
         views.Bind( CreateSourceTool );
+        views.Bind( () => Galleries );
+        views.Bind( CreateProofingPanel );
+#if BOOKPROOF_PUBLISHING
+        views.Bind( CreatePublicationPanel );
+#endif
         views.Bind( () => Reader );
         views.Bind( () => Notes );
         views.Bind( () => PlanPanel );
@@ -27,10 +29,6 @@ public sealed partial class StudioWindow
         }, ( DockRegion ) pane.Region ) ) ];
     }
 
-    /// <summary>What a proofing finding offers where it is listed: go to it, correct or ignore it, then the dictionaries.</summary>
-    private static readonly string?[] ProofingIssueMenuCommands =
-        [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ];
-
     private ScrollViewer RibbonToolContent( string pane, PanelView<Control>? view )
     {
         var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
@@ -42,10 +40,9 @@ public sealed partial class StudioWindow
         {
             ContentControlsChanged += () => refresh( State );
         }
-        Control[] controls = view is null ? PanelControls( pane ) : [ view.Content ];
-        foreach ( var control in controls )
+        if ( view is not null )
         {
-            actions.Children.Add( control );
+            actions.Children.Add( view.Content );
         }
         foreach ( var placement in _runtime.Panels.Actions( pane ) )
         {
@@ -62,29 +59,15 @@ public sealed partial class StudioWindow
         };
     }
 
-    // Panels that still need window-specific editing services use their adapters here.
-    private Control[] PanelControls( string pane ) => pane switch
-    {
-        "styles" => [ StylesPanelList ],
-        "issues" => ProofingPanelControls(),
-#if BOOKPROOF_PUBLISHING
-        PanelToggles.PublicationPane => [ PublicationPanelContent() ],
-#endif
-        _ => []
-    };
-
     private string PanelCommandTitle( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
 
-    private Control[] ProofingPanelControls()
+    private ProofingIssuesPanel CreateProofingPanel()
     {
         _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", ControlsText.StyleUsageGoTo, "edit" ),
             () => StartCommand( "proof-issue-reveal" ), ShowSelectedProofingIssue, SetProofingSearch, ProofingIssueContext, ChooseProofingReplacement );
         // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
-        _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ) );
-        return [ Row( Text( UiText.ToolSourceContext ), _proofContext ),
-            Row( Text( UiText.ToolSelection ), _proofSelection ),
-            Row( Text( ControlsText.Language ), _proofLanguage ),
-            _proofingIssuesPanel.Content ];
+        _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssuesPanel.MenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ) );
+        return _proofingIssuesPanel;
     }
 
     private Button PanelButton( string name, string label, Action run ) => PanelAction( _names, name, label, run );

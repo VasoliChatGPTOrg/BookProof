@@ -121,12 +121,6 @@ try {
     Invoke-Installer "$setupRoot\git.exe" '/VERYSILENT /NORESTART /SP-'
     Get-VerifiedAsset 'PowerShell/PowerShell' '^PowerShell-[0-9.]+-win-x64\.zip$' "$setupRoot\powershell.zip"
     Expand-Archive "$setupRoot\powershell.zip" 'C:\Tools\PowerShell'
-    $listing = (Invoke-WebRequest 'https://www.python.org/ftp/python/' -UseBasicParsing).Content
-    $pythonVersion = @([regex]::Matches($listing,'href="(3\.15\.\d+)/"') | ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object -Descending)[0].ToString()
-    if (-not $pythonVersion) { throw 'Could not select a maintained Python 3.14 installer.' }
-    Invoke-WebRequest "https://www.python.org/ftp/python/$pythonVersion/python-$pythonVersion-amd64.exe" -UseBasicParsing -OutFile "$setupRoot\python.exe"
-    if ((Get-AuthenticodeSignature "$setupRoot\python.exe").Status -ne 'Valid') { throw 'Python installer signature validation failed.' }
-    Invoke-Installer "$setupRoot\python.exe" '/quiet InstallAllUsers=1 TargetDir=C:\Tools\Python PrependPath=1 Include_test=0'
     Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -UseBasicParsing -OutFile "$setupRoot\dotnet-install.ps1"
     & "$setupRoot\dotnet-install.ps1" -Version '11.0.100' -InstallDir 'C:\Tools\dotnet'
     if (-not (Test-Path 'C:\Tools\dotnet\dotnet.exe')) { throw '.NET SDK installation failed.' }
@@ -138,14 +132,14 @@ try {
         Invoke-Installer $redist '/install /quiet /norestart'
     }
     Get-VerifiedAsset 'actions/runner' '^actions-runner-win-x64-[0-9.]+\.zip$' "$setupRoot\runner.zip"
-    New-Item -ItemType Directory -Force 'C:\actions-runner','C:\ci-work','C:\Tools\dotnet','C:\Tools\Python' | Out-Null
+    New-Item -ItemType Directory -Force 'C:\actions-runner','C:\ci-work','C:\Tools\dotnet' | Out-Null
     Expand-Archive "$setupRoot\runner.zip" 'C:\actions-runner'
     foreach ($directory in @('C:\actions-runner','C:\ci-work')) {
         & icacls.exe $directory /grant '*S-1-5-20:(OI)(CI)M' | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "Could not grant the runner service access to $directory" }
     }
     $path = [Environment]::GetEnvironmentVariable('Path','Machine')
-    [Environment]::SetEnvironmentVariable('Path',"C:\Tools\dotnet;C:\Tools\Python;C:\Tools\Python\Scripts;C:\Program Files\Git\cmd;C:\Tools\PowerShell;$path",'Machine')
+    [Environment]::SetEnvironmentVariable('Path',"C:\Tools\dotnet;C:\Program Files\Git\cmd;C:\Tools\PowerShell;$path",'Machine')
     [Environment]::SetEnvironmentVariable('DOTNET_ROOT','C:\Tools\dotnet','Machine')
     Set-Content "$setupRoot\READY.txt" 'Preparation complete. Run C:\RunnerSetup\Register-Windows.ps1 as Administrator after restarting.'
     $shell = New-Object -ComObject WScript.Shell
@@ -188,7 +182,7 @@ set -euo pipefail
 exec > >(tee -a /var/log/bookproof-runner-setup.log) 2>&1
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 apt-get update
-apt-get install -y ca-certificates curl git python3 python3-venv python-is-python3 jq unzip tar gzip open-vm-tools libicu74 libssl3t64 libfontconfig1 libx11-6 libice6 libsm6 libxrandr2 libxi6 libxcursor1 libxrender1 libxext6 fonts-dejavu-core
+apt-get install -y ca-certificates curl git jq unzip tar gzip open-vm-tools libicu74 libssl3t64 libfontconfig1 libx11-6 libice6 libsm6 libxrandr2 libxi6 libxcursor1 libxrender1 libxext6 fonts-dejavu-core
 mkdir -p /srv/tmp
 export TMPDIR=/srv/tmp
 mkdir -p /srv/tools/dotnet /srv/actions-runner /srv/ci-work /srv/runner-setup

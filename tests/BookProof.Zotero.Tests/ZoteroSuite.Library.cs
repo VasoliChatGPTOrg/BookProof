@@ -1,14 +1,16 @@
 using System.Globalization;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Zotero.Presentation;
+using Xunit;
 
 namespace Vipl.BookProof.Zotero.Tests;
 
-internal sealed partial class ZoteroSuite
+public sealed partial class ZoteroSuite
 {
     // #387 and #659. A modal choice belongs to the original revision and its library snapshot.
     // One confirmation adds a single Undo step. Closing or choosing a duplicate adds none.
-    private static async Task LibraryConfirmation()
+    [ Fact( DisplayName = "Zotero library imports require confirmation and keep one Undo step for each change" ) ]
+    public async Task LibraryConfirmation()
     {
         using var store = new PendingCredentialStore();
         using var desktop = ConnectedDesktop();
@@ -20,23 +22,24 @@ internal sealed partial class ZoteroSuite
             () => session,
             ( sources, snapshot ) =>
         {
-            Check( sources is [ { Source: ZoteroSource.Desktop } ] && ReferenceEquals( session.Project.Citations, snapshot ) );
+            Assert.True( sources is [ { Source: ZoteroSource.Desktop } ] && ReferenceEquals( session.Project.Citations, snapshot ) );
             return Task.FromResult( selection );
         } );
-        Check( await import.RunAsync( CancellationToken.None ) is null && !session.Dirty );
+        Assert.True( await import.RunAsync( CancellationToken.None ) is null && !session.Dirty );
         selection = [ record ];
-        Check( await import.RunAsync( CancellationToken.None ) == string.Format( CultureInfo.CurrentCulture, ZoteroUiText.ZoteroRecordsAdded, 1, 0, 0 ) );
+        Assert.True( await import.RunAsync( CancellationToken.None ) == string.Format( CultureInfo.CurrentCulture, ZoteroUiText.ZoteroRecordsAdded, 1, 0, 0 ) );
         var version = session.ChangeVersion;
-        Check( session.Project.Citations.Items.SequenceEqual( selection ) && session.HistoryCount == 1 );
-        Check( await import.RunAsync( CancellationToken.None ) == string.Format( CultureInfo.CurrentCulture, ZoteroUiText.ZoteroRecordsAdded, 0, 1, 0 ) );
-        Check( session.ChangeVersion == version && session.HistoryCount == 1 );
-        await session.UndoAsync();
-        Check( session.Project.Citations.HasSameContent( original ) );
+        Assert.True( session.Project.Citations.Items.SequenceEqual( selection ) && session.HistoryCount == 1 );
+        Assert.True( await import.RunAsync( CancellationToken.None ) == string.Format( CultureInfo.CurrentCulture, ZoteroUiText.ZoteroRecordsAdded, 0, 1, 0 ) );
+        Assert.True( session.ChangeVersion == version && session.HistoryCount == 1 );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session.Project.Citations.HasSameContent( original ) );
     }
 
     // #648 and #659. A late choice must not reach a different revision, even when the exact
     // same EditingSession and CitationLibrary survive the replacement.
-    private static async Task SupersededLibrary()
+    [ Fact( DisplayName = "A Zotero library choice cannot change another revision of the same session" ) ]
+    public async Task SupersededLibrary()
     {
         using var store = new PendingCredentialStore();
         using var desktop = ConnectedDesktop();
@@ -51,13 +54,12 @@ internal sealed partial class ZoteroSuite
             session.SetBook( BookSide.Revision, replacement );
             return Task.FromResult<BibliographicItem[]?>( [ .. CitationRecords().Items ] );
         } );
-        Check( await import.RunAsync( CancellationToken.None ) is null );
-        Check( ReferenceEquals( replacement, session.Project.After ) && ReferenceEquals( original, session.Project.Citations ) );
-        Check( session.HistoryCount == 0 );
-
+        Assert.True( await import.RunAsync( CancellationToken.None ) is null );
+        Assert.True( ReferenceEquals( replacement, session.Project.After ) && ReferenceEquals( original, session.Project.Citations ) );
+        Assert.Equal( 0, session.HistoryCount );
         current = null;
-        Check( await import.RunAsync( CancellationToken.None ) is null );
-        Check( await RefusedAsync<OperationCanceledException>( () => import.RunAsync( new( canceled: true ) ) ) );
+        Assert.True( await import.RunAsync( CancellationToken.None ) is null );
+        Assert.True( await RefusedAsync<OperationCanceledException>( () => import.RunAsync( new( canceled: true ) ) ) );
     }
 
     private static async Task<EditingSession> EmptyLibrarySession() => new( new()
@@ -65,6 +67,5 @@ internal sealed partial class ZoteroSuite
         After = await CitationBook()
     } );
 
-    private static ZoteroConnection ConnectedDesktop() => new( () => true, _ => throw new InvalidOperationException(),
-        () => new( new ScriptedTransport( _ => ZoteroAnswer( "[]" ) ) ) );
+    private static ZoteroConnection ConnectedDesktop() => new( () => true, _ => throw new InvalidOperationException(), () => new( new ScriptedTransport( _ => ZoteroAnswer( "[]" ) ) ) );
 }

@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vipl.BookProof.Reading;
 
 /// <summary>
@@ -139,7 +141,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
             case BookmarkState.Ambiguous:
                 break;
             default:
-                throw new System.Runtime.CompilerServices.SwitchExpressionException( range.State );
+                throw new SwitchExpressionException( range.State );
         }
 
         var location = new DocumentLocation( bookmark.Side, bookmark.Path )

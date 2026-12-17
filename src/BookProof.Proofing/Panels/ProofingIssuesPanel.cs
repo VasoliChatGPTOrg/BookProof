@@ -8,6 +8,14 @@ public sealed record ProofingFindingRow( ProofingDiagnostic Finding, FindingReso
 
 public sealed class ProofingIssuesPanel
 {
+    /// <summary>What a proofing finding offers where it is listed: go to it, correct or ignore it, then the dictionaries.</summary>
+    public static ImmutableArray<string?> MenuCommands { get; } =
+        [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ];
+
+    private readonly TextBlock _proofContext = ChromeText( string.Empty );
+    private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
+    private readonly TextBlock _proofSelection = ChromeText( string.Empty );
+
     private readonly TextBox _search;
     private readonly TextBlock _count;
     private readonly TextBlock _basis;
@@ -92,9 +100,27 @@ public sealed class ProofingIssuesPanel
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                _count, _basis, _search, FindingsTable.Header(), Findings, _detail, _suggestionsCaption, _suggestions, reveal
+                StudioControls.Row( Text( ProofingText.ToolSourceContext ), _proofContext ),
+                StudioControls.Row( Text( ProofingText.ToolSelection ), _proofSelection ),
+                StudioControls.Row( Text( ControlsText.Language ), _proofLanguage ),
+                _count,
+                _basis,
+                _search,
+                FindingsTable.Header(),
+                Findings,
+                _detail,
+                _suggestionsCaption,
+                _suggestions,
+                reveal
             }
         };
+    }
+
+    public void ShowContext( string path, string? language, string? selection )
+    {
+        _proofContext.Text = path;
+        _proofLanguage.Text = language ?? ControlsText.NotSpecified;
+        _proofSelection.Text = selection;
     }
 
     /// <param name="rows">The findings of the current check in queue order.</param>

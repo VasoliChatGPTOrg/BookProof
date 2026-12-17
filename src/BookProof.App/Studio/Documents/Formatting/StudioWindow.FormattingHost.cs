@@ -31,12 +31,19 @@ public sealed partial class StudioWindow
     private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost
     {
         public LinkedEditors Linked => window.Linked;
+
         public IParagraphFields Fields => window._inspector;
+
         public bool Rendering => window._rendering.Suppressed;
+
         public bool PdfFocused => window.PdfFocused;
+
         public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
+
         public IEnumerable<Control> AlignmentControls => window.AlignmentControls;
+
         public string FormattingHelp => ShellText.ParagraphFormattingValuesHelp;
+
         public string RevisionParagraphRequired => UiText.SelectARevisionParagraphInDesignOrCodeFirst;
 
         public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
@@ -74,15 +81,25 @@ public sealed partial class StudioWindow
         }
 
         public EditingSession Session => window.Session;
+
         public bool DesignFocused => !window.Selections.UsesCode && window._activeText?.IsKeyboardFocusWithin == true;
+
         public void ResumeParagraph( SourceBuffer buffer ) => window.ResumeContentParagraph( buffer );
+
         public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
+
         public Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request ) => window.Dialogs.TypographyAsync( window, request );
+
         public Task NavigateAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
+
         public DocumentViews Views => window.Views;
+
         public bool CanChangeDesign => window.RevisionUnavailable() is null;
+
         public bool Available( string command ) => window.CommandUnavailable( command ) is null;
+
         public Task RunAsync( string command ) => window.ExecuteAsync( command );
+
         public void RefreshDesignCommands() => window.UpdateCommandAvailability( window._bookDesignCommands );
 
         public bool CanApplyStyle => window.CanApplyNamedStyle();
@@ -213,7 +230,7 @@ public sealed partial class StudioWindow
         public Task<bool> ImportDesignAsync( BookDesignImport import ) => window.Dialogs.ImportBookDesignAsync( window, import );
 
         public Task PreviewDesignAsync( BookTheme design ) =>
-            new DialogViewWindow( new RibbonNoticeDialog( FormattingText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) ) ).ShowDialog( window );
+            DialogViewWindow.ShowAsync<object?>( window, new RibbonNoticeDialog( FormattingText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) ) );
 
         public Task<BookDesignPalette?> CustomPaletteAsync( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames ) =>
             window.Dialogs.CustomBookPaletteAsync( window, initial, takenNames );

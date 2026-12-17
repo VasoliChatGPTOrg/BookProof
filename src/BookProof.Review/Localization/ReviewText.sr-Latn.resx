@@ -605,4 +605,7 @@ Revizija: {5}</value>
   <data name="SmoothSyncOff" xml:space="preserve">
     <value>Sinhronizovani panoi odmah prikazuju odlomak vodećeg panoa.</value>
   </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Pregledano {0} / {1}</value>
+  </data>
 </root>

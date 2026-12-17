@@ -1,32 +1,33 @@
 using System.Globalization;
+using Xunit;
 
 namespace Vipl.BookProof.References.Tests;
 
-internal sealed partial class ReferenceSuite
+public sealed partial class ReferenceSuite
 {
     // #392 and #659. Importing files only changes the available choices and keeps the saved version identifiable.
-    private static async Task ReimportStyle()
+    [ Fact( DisplayName = "Style search keeps the saved style and offers one replacement per imported ID" ) ]
+    public async Task ReimportStyle()
     {
         const string locale = "de-AT";
         var revision = await LocatorBook();
         var saved = ImportStyle( "First" );
         var library = CitationStyleCatalog.Choose( new(), new( saved, locale ) );
         var options = CitationStyleOptions.Read( library, revision, CancellationToken.None );
-        Check( options.Locales.Count( name => name == locale ) == 1 );
-        Check( options.Search( "  FIRST  " ).Single() == options.Saved.Option );
+        Assert.Equal( 1, options.Locales.Count( name => name == locale ) );
+        Assert.True( options.Search( "  FIRST  " ).Single() == options.Saved.Option );
         var reread = options.Offer( ImportStyle( "First" ) );
-        Check( ReferenceEquals( reread, options.Saved.Option ) );
-        Check( !options.CanChoose( new( reread, locale ) ) );
-        Check( options.CanChoose( new( reread, "en-US" ) ) );
-
+        Assert.True( ReferenceEquals( reread, options.Saved.Option ) );
+        Assert.False( options.CanChoose( new( reread, locale ) ) );
+        Assert.True( options.CanChoose( new( reread, "en-US" ) ) );
         options.Offer( ImportStyle( "Second" ) );
         var replacement = options.Offer( ImportStyle( "Third" ) );
-        Check( options.Search( "URN:TEST:ALPHA" ).SequenceEqual( [ reread, replacement ] ) );
-        Check( options.CanChoose( new( replacement, locale ) ) );
-        Check( !options.CanChoose( null ) );
-        Check( library.CustomStyle == saved.Source );
-        Check( options.Offer( saved ) == reread );
-        Check( options.Search( saved.Id ).Single() == reread );
+        Assert.True( options.Search( "URN:TEST:ALPHA" ).SequenceEqual( [ reread, replacement ] ) );
+        Assert.True( options.CanChoose( new( replacement, locale ) ) );
+        Assert.False( options.CanChoose( null ) );
+        Assert.True( library.CustomStyle == saved.Source );
+        Assert.True( options.Offer( saved ) == reread );
+        Assert.True( options.Search( saved.Id ).Single() == reread );
     }
 
     private static CitationStyleOption ImportStyle( string title )
@@ -37,17 +38,17 @@ internal sealed partial class ReferenceSuite
               <citation><layout><text variable="title"/></layout></citation>
             </style>
             """;
-        return CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( source ) );
+        return CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( source ), ct: TestContext.Current.CancellationToken );
     }
 
     // #392, #393, #394. Display the total even when the list of processor messages is truncated.
-    private static Task PreviewFindings()
+    [ Fact( DisplayName = "Style, bibliography and refresh previews share the finding count and first five messages" ) ]
+    public void PreviewFindings()
     {
-        Check( CitationStyleText.Findings( [] ) == ReferenceUiText.CitationStyleAllRendered );
+        Assert.True( CitationStyleText.Findings( [] ) == ReferenceUiText.CitationStyleAllRendered );
         ImmutableArray<CslFinding> findings = [ .. Enumerable.Range( 1, 6 ).Select( line => new CslFinding( CslFindingKind.UnsupportedElement, $"field-{line}", line ) ) ];
         var lines = CitationStyleText.Findings( findings ).Split( Environment.NewLine );
-        Check( lines[ 0 ] == string.Format( CultureInfo.CurrentCulture, ReferenceUiText.CitationStyleFindings, 6 ) );
-        Check( lines.Skip( 1 ).SequenceEqual( findings.Take( 5 ).Select( finding => "• " + finding.Message ) ) );
-        return Task.CompletedTask;
+        Assert.True( lines[ 0 ] == string.Format( CultureInfo.CurrentCulture, ReferenceUiText.CitationStyleFindings, 6 ) );
+        Assert.True( lines.Skip( 1 ).SequenceEqual( findings.Take( 5 ).Select( finding => "• " + finding.Message ) ) );
     }
 }

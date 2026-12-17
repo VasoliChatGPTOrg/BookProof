@@ -25,16 +25,14 @@ public sealed partial class StudioWindow
         {
             text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
-        _proofContext.Text = path ?? UiText.NoDocumentSelected;
         _sourceTool?.Refresh();
-        _proofLanguage.Text = language ?? ControlsText.NotSpecified;
-        _proofSelection.Text = SelectedTextControl() switch
+        _proofingIssuesPanel?.ShowContext( path ?? UiText.NoDocumentSelected, language, SelectedTextControl() switch
         {
             TextEditor editor => editor.SelectedText,
             TextBox box => box.SelectedText,
             SelectableTextBlock display => display.SelectedText,
             _ => UiText.NoSelectedText
-        };
+        } );
         var drafts = Session.Buffers.Count( source => source.Modified );
         if ( drafts > 0 )
         {
@@ -71,7 +69,7 @@ public sealed partial class StudioWindow
             !Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) || Session.BookFor( State.ActiveSide ) is not { } book )
             return;
 
-        var feature = SourceFeatures.GetValueOrDefault( editor );
+        var feature = CodeView.Tools.GetValueOrDefault( editor )?.Features;
         var ( text, detail ) = DocumentStatusText.Source( book, path, buffer, editor.TextArea.Caret.Line, editor.TextArea.Caret.Column, feature?.Truncated == true, feature?.AnalysisError );
 
         SourcePositionStatus.Text = text;

@@ -114,15 +114,15 @@ from density, renaming or moving data.
 - The measured application scope is committed `src/**` C#, AXAML, RESX and
   JSON; `bin`, `obj` and `Assets` are excluded. Generated files are counted
   only when they are committed.
-- Locally, `python3 scripts/measure_codebase.py --baseline <commit>` gives the
+- Locally, `dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline <commit>` gives the
   same report but needs the .NET SDK; follow `AGENTS.md`, which reserves local
   builds for an explicit request, and read the CI step instead.
-- The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It
+- The **Check duplicated code blocks** step runs `dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones`. It
   fails when a run of 40 or more syntax tokens in `src` appears in two places,
   comparing identifiers exactly and literals as placeholders, so a copy with
   changed messages or numbers still counts. Existing clones are listed in
   `scripts/clone-allowlist.json`. When one disappears or shrinks, run
-  `python3 scripts/check_clones.py --write`; it never records a new clone.
+  `dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones --write`; it never records a new clone.
   Fix a new clone by giving the behavior one owner. `--accept-new` is for a
   clone that must stay, with the reason recorded among the established owners.
 - The established owners section of `docs/ARCHITECTURE-REVIEW.md` lists the

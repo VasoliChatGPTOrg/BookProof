@@ -1,0 +1,145 @@
+'use strict';
+
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {spawnSync} = require('node:child_process');
+const {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
+const {tmpdir} = require('node:os');
+const {join} = require('node:path');
+
+// #575. Run the packaging smoke script against the SDK command protocol without a device.
+const commands = {
+  adb: String.raw`#!/usr/bin/env bash
+case "$*" in
+  'devices') printf 'List of devices attached\n' ;;
+  'shell getprop sys.boot_completed')
+    if [[ $BOOKPROOF_SMOKE_TEST != 'emulator-exited' ]]; then
+      printf '1\r\n'
+    fi ;;
+  'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
+  'shell cmd package list packages --user 0 com.google.android.gms')
+    if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
+      printf 'package:com.google.android.gms\r\n'
+    elif [[ $BOOKPROOF_SMOKE_TEST == 'unavailable-package-list' ]]; then
+      printf 'adb: device offline\n' >&2
+      exit 1
+    else
+      printf 'package:com.google.android.gms.test\r\n'
+    fi ;;
+  install*)
+    if [[ $BOOKPROOF_SMOKE_TEST == 'install-failed' ]]; then
+      printf 'adb: install failed\n' >&2
+      exit 1
+    fi
+    printf 'Success\n' ;;
+  'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
+  'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.demo true')
+    printf 'Status: ok\n' ;;
+  'shell am start'*) printf 'Error: demo launch was not requested\n' ;;
+  'shell pidof -s org.bookproof.app')
+    if [[ $BOOKPROOF_SMOKE_TEST == 'exited' ]]; then
+      exit 1
+    fi
+    printf '42\n' ;;
+  'shell dumpsys activity activities')
+    printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.MainActivity}\n' ;;
+  'logcat -d --pid=42')
+    if [[ $BOOKPROOF_SMOKE_TEST != 'demo-not-ready' ]]; then
+      printf 'I mono-stdout: BookProof demo loaded.\n'
+    fi ;;
+  'exec-out screencap -p')
+    if [[ $BOOKPROOF_SMOKE_TEST == 'bad-screenshot' ]]; then
+      printf 'no framebuffer';
+    else
+      printf '\211PNG\r\n\032\nscreenshot fixture';
+    fi ;;
+  'logcat -d -t 600') printf 'application logs\n' ;;
+esac
+`,
+  avdmanager: String.raw`#!/usr/bin/env bash
+printf '%s\n' "$*"
+if [[ $* == *'--device pixel'* && $* == *"--path $ANDROID_AVD_HOME/bookproof-smoke.avd"* &&
+      $BOOKPROOF_SMOKE_TEST != 'missing-avd' ]]; then
+  touch "$ANDROID_AVD_HOME/bookproof-smoke.ini"
+fi
+`,
+  emulator: String.raw`#!/usr/bin/env bash
+if [[ $1 == '-list-avds' ]]; then
+  if [[ -f $ANDROID_AVD_HOME/bookproof-smoke.ini ]]; then
+    printf 'bookproof-smoke\n'
+  fi
+else
+  printf 'emulator started\n'
+fi
+`,
+  sdkmanager: '#!/usr/bin/env bash\necho "$*"\n',
+  sleep: '#!/usr/bin/env bash\nexit 0\n'
+};
+
+function smoke(t, scenario) {
+  const root = mkdtempSync(join(tmpdir(), 'android-smoke-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  for (const [tool, body] of Object.entries(commands)) {
+    writeFileSync(join(root, tool), body, {mode: 0o755});
+  }
+  const apk = join(root, 'BookProof.apk');
+  writeFileSync(apk, '');
+  const output = join(root, 'evidence');
+  const result = spawnSync('bash', [join(__dirname, '../../../scripts/smoke_android.sh'), apk, output], {
+    env: {...process.env, TMPDIR: root, ANDROID_HOME: '', PATH: root + ':' + process.env.PATH, BOOKPROOF_SMOKE_TEST: scenario},
+    timeout: 15000, encoding: 'utf8'
+  });
+  assert.ifError(result.error);
+  assert.equal(result.signal, null);
+  return {
+    status: result.status, error: result.stderr,
+    has: name => existsSync(join(output, name)),
+    read: name => readFileSync(join(output, name), 'latin1')
+  };
+}
+
+test('Android 12 AOSP starts the demo without Play services and captures evidence', t => {
+  const {status, error, read} = smoke(t, 'running');
+  assert.equal(status, 0, error);
+  for (const file of ['sdk.log', 'avd.log']) assert.match(read(file), /system-images;android-31;default;x86_64/);
+  assert.match(read('avd.log'), /--device pixel/);
+  assert.equal(read('avd-list.log').trim(), 'bookproof-smoke');
+  assert.ok(read('play-services.txt').includes('package:com.google.android.gms.test'));
+  assert.match(read('launch.log'), /Status: ok/);
+  assert.ok(read('demo.log').includes('BookProof demo loaded.'));
+  assert.ok(read('activities.txt').includes('org.bookproof.app/.MainActivity'));
+  assert.match(read('logcat.txt'), /application logs/);
+  assert.ok(read('workspace.png').startsWith('\x89PNG\r\n\x1a\n'));
+});
+
+// #575. Preserve diagnostics and reject incomplete evidence at each startup stage.
+for (const [scenario, message, file, detail] of [
+  ['install-failed', 'failed to install', 'install.log', 'adb: install failed'],
+  ['demo-not-ready', 'demo did not finish opening', 'launch.log', 'Status: ok'],
+  ['bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer'],
+  ['google-play', 'Google Play services'],
+  ['exited', 'exited'],
+  ['unavailable-package-list', 'Could not verify whether Google Play services are installed', 'play-services.txt', 'adb: device offline'],
+  ['missing-avd', 'cannot find'],
+  ['emulator-exited', 'did not boot']
+]) {
+  test('Android rejects ' + scenario, t => {
+    const {status, error, has, read} = smoke(t, scenario);
+    assert.notEqual(status, 0);
+    assert.ok(error.includes(message), error);
+    if (file) assert.ok(read(file).includes(detail));
+    if (scenario !== 'missing-avd') assert.ok(has('logcat.txt'));
+    if (['missing-avd', 'emulator-exited', 'unavailable-package-list', 'google-play'].includes(scenario)) {
+      assert.ok(has('avd-list.log'));
+      assert.ok(!has('install.log'));
+    }
+    assert.ok(!has('workspace.png'));
+  });
+}
+
+// #575. Runs 101 and 102 passed both the unsigned package and its signed copy.
+test('Android launches only the signed package', () => {
+  const workflow = readFileSync(join(__dirname, '../../workflows/build.yml'), 'utf8');
+  assert.ok(workflow.includes('scripts/smoke_android.sh artifacts/android/*-Signed.apk '));
+  assert.ok(!workflow.includes('scripts/smoke_android.sh artifacts/android/*.apk '));
+});

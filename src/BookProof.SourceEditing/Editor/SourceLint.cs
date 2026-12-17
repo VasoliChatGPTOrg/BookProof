@@ -31,6 +31,14 @@ public sealed record SourceFindings( string Draft, ImmutableArray<SourceDiagnost
 /// </summary>
 public static class SourceLint
 {
+    /// <summary>Only findings for the exact draft supersede the buffer's authoritative syntax error.</summary>
+    public static ImmutableArray<SourceDiagnostic> Current( SourceBuffer buffer, SourceFindings? findings )
+    {
+        if ( findings?.Draft == buffer.Draft )
+            return findings.Items;
+        return buffer.Diagnostic is { } diagnostic ? [ diagnostic ] : [];
+    }
+
     /// <summary>Findings shown for one draft before the rest are reported as cut off.</summary>
     public const int MaximumFindings = 200;
 

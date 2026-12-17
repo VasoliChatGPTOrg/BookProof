@@ -209,11 +209,11 @@ exact member counts, and are context rather than targets.
 | `tests/BookProof.Tests` | net11.0 | Core and Print suite (144 files, 27.7k lines) | Core, Print, Generators | Microsoft.CodeAnalysis.CSharp | — |
 | `tests/BookProof.App.Tests` | net11.0 | Headless GUI suite (209 files, 34.9k lines) | App | Avalonia.Headless | — |
 | `tests/BookProof.SingleView.Tests` | net11.0 | Single-view checks | SingleView (and two linked App test files) | Avalonia.Headless, Avalonia.Skia | — |
-| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics` | net11.0 | Localization catalogs; token and style tool | Core / none | — | — |
+| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics`, `tools/BookProof.CodeStyle` | net11.0 | Localization catalogs, metrics and formatting | Core / none / none | — | — |
 
 `BookProof.slnx` contains Core, App, Generators, Print and the two main test
 projects. The single-view projects are built by path (TD-45).
-`tests/ci/test_architecture.py` already enforces three rules: Core references
+`ProjectPolicyTests` enforces the following rules. Core references
 no UI or native rendering package, every generator edge is analyzer-only, and
 no source folder has more than 12 files.
 
@@ -1050,7 +1050,7 @@ snapshot, render and PDF inspection path against both locked packages.
 StudioWindow and its native workflow suite remain integration-owned.
 
 The table records changes to fingerprints when substituting one file hash in
-the tracked inputs to `scripts/module_build.py plan`. It measures selection
+the tracked inputs to `node scripts/module-plan.cjs`. It measures selection
 and evidence reuse. The same integrated workflow can still run after each of
 these changes.
 
@@ -1288,12 +1288,12 @@ took 455 seconds. Qodana ran for 132.86 seconds on production code and
 62.75 seconds on tests. Executing all eight checks against the package
 took 1.43 seconds. These measurements describe the observed jobs and
 include runner variability. The remaining 22 packages needed no new
-inspections. Use `scripts/module_timings.py --split-scopes` with the saved
+inspections. Use `node scripts/module-timings.cjs --split-scopes` with the saved
 job records and logs to reproduce the matrix and phase measurements.
 
 ### Tracking the cost of a shared dependency
 
-The preparation summary from `python3 scripts/module_report.py scope`
+The preparation summary from `node .github/actions/verification-summary/ownership.cjs`
 counts packages without downstream consumers. For each shared package
 it reports how many versions change when an input belongs exclusively
 to that package. The total includes the producer and counts each direct
@@ -1310,7 +1310,7 @@ actual package provenance separately.
 
 ### Tracking the remaining application code
 
-The preparation job and `python3 scripts/module_report.py scope` count the
+The preparation job and `node .github/actions/verification-summary/ownership.cjs` count the
 tracked C# sources outside registered packages. At `f3839b32` the 54,166
 nonblank application lines include 25,697 in Studio, 10,859 in Dialogs,
 16,116 in other desktop folders and 1,494 in the desktop project root,
@@ -1397,7 +1397,7 @@ falls from 28 to 24 tokens per line. Only Findings changes version.
 
 ### Tracking the split in each build
 
-Run `python3 scripts/module_report.py scope` to reproduce the Actions
+Run `node .github/actions/verification-summary/ownership.cjs` to reproduce the Actions
 preparation summary. When registering an application package, add its ID
 to the corresponding `functional_owners` entry in `build/modules.json`.
 The list follows section 5. Several producers can serve one owner. The
@@ -1406,15 +1406,15 @@ counts that owner once. Platform heads, the generator and tests contribute
 no additional owners. The mapping is outside the package build inputs.
 
 When a producer or dependency changes, regenerate the Actions jobs with
-`python3 scripts/module_matrix.py workflow --write` and stage the workflow
+`node scripts/module-matrix.cjs --write` and stage the workflow
 alongside the registry. Before pushing, run both preparation checks and
 the matrix tests together. A valid plan alone can still leave a producer
 out of the workflow, as happened with Navigation in run 1328.
 
 ```sh
-python3 scripts/module_matrix.py workflow &&
-python3 scripts/module_build.py plan &&
-python3 -m unittest discover -s tests/ci -p test_module_matrix.py
+node scripts/module-matrix.cjs &&
+node scripts/module-plan.cjs &&
+node --test .github/actions/verification-summary/module-*.test.cjs
 ```
 
 The preparation summary lists the areas and layouts that still lack
@@ -2559,12 +2559,37 @@ and exact bindings. The window supplies the operation that selects the
 panel. The matrix checks both the binding loop and the host registration.
 The Source editor keeps its own Find shortcut scope.
 
+### Workspace templates (#647, #432)
+
+Register a localized `CustomWorkspace` as a singleton in the contributing
+module. Studio offers installed templates in ordinal ID order after the
+built-in choices. Each template uses the existing workspace's editor and
+session. Its tabs, groups, commands and optional layout come from the same
+validated format as a portable workspace. Each available template has an
+exact `workspace-template:<id>` command. Duplicate IDs fail composition
+and a missing base removes the template from both picker and router.
+
+Opening a template leaves the person's saved list alone. Customizing it
+starts a separate definition with a fresh ID. A saved workspace uses its
+own command namespace even when its ID matches an installed template.
+
 ### Optional dock panels and saved layouts (#647)
 
-Each additional dock slot has at most one `PanelDefinition` with a
-localized title. The ten slots follow the project's persisted panel IDs
-and default regions. The host still constructs the stateful document
-controls. Features register `PanelPlacement` actions independently, ordered
+The ten built-in slots keep their project IDs and regions. A new panel
+supplies a stable `module-` ID, a default docking region and a localized
+title. Register a `PanelDefinition<PanelHost<INameScope, Button>, Control>`
+as a singleton `PanelDefinition` from the feature's module. Its factory
+receives the window's name scope, command button factory and accessors for
+the current session and draft. Return a fresh control and an optional
+workspace refresh callback. This path requires no new Studio branch,
+workspace edit or Core declaration.
+
+A feature needing a specialized editor can bind a typed adapter per
+window. Duplicate bindings and missing contexts for installed views fail
+with the panel ID. An action-only definition needs no adapter. An omitted
+feature requests no services and creates no controls.
+
+Features register `PanelPlacement` actions independently, ordered
 by number and then ordinal command ID. The same command can appear on
 several panels. Duplicate placements in one panel fail composition.
 
@@ -2810,9 +2835,8 @@ before its code can leave Core and App.
   `IStudioDialogs` in App. The smallest shared UI set is about 1,010
   lines: `StudioDialog`, `StudioControls`, `StudioClasses`,
   `StudioLayout` and `EventWork`.
-- `Themes/StudioClasses.cs` is pinned to App by AGENTS.md and
-  `tests/ci/test_architecture.py` (TD-30 #529). Moving it is a
-  specification change that needs the owner's approval.
+- The shared UI package owns `Themes/StudioClasses.cs`.
+  `StudioPolicyTests` verifies its selectors, markers and prefixes (TD-30 #529).
 
 **Size.** The App side is 35 files and 3,638 lines that use 77
 `StudioWindow` members. 280 of 3,699 `UiText` entries are read only by
@@ -3302,9 +3326,9 @@ the view in `DialogViewWindow`. The checks that build a workbench dialog
 without the window (reference usage, locators, source coordinates,
 edition comparison) can move to the package suites once those have a
 headless dialog fixture; they stay in the application suite for now.
-`tests/packaging/test_zotero_edition.py` checks that no host compiles the
-dialogs and that the provider's dialogs ship in the Zotero package; its
-two edition builds are what caught command titles that had left the host.
+`tests/BookProof.Build.Tests/DesktopEditionTests.cs` checks that no host compiles the
+dialogs and that the provider’s dialogs ship in the Zotero package. The
+SingleView edition tests also exercise command titles that have left the host.
 
 ### Transform, proofing and typography dialogs move (#649)
 
@@ -3751,7 +3775,8 @@ records ownership. Issue completion still requires the applicable GitHub checks.
 
 ```sh
 # Commands (#471 matrix rows) and print ribbon IDs
-python3 scripts/command_matrix.py --check
+dotnet run --project tests/BookProof.App.Tests -c Release -- --command-catalog artifacts/commands.json
+dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix artifacts/commands.json --check
 sed -n '/Commands { get; } =/,/ById =/p' src/BookProof.Core/Print/PrintRibbons.cs | grep -oE '\( "[a-z0-9-]+"' | sort -u | wc -l
 
 # Projects and packages

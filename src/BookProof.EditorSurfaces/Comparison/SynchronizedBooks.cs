@@ -75,7 +75,7 @@ public sealed class SynchronizedBooks( ISynchronizedBookHost host, DocumentViews
     /// Positions a follower book; a smooth Design follower returns the motion that brings it onto the target, which stops where
     /// it is when <paramref name="operation"/> is cancelled.
     /// </summary>
-    private Task? PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection, CancellationToken operation )
+    public Task? PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection, CancellationToken operation )
     {
         var side = location.Side;
         var path = location.Path;

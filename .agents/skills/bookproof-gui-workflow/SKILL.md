@@ -9,7 +9,7 @@ Apply the general, C#, Avalonia and BookProof coding-style skills first. This sk
 
 ## Before the first change
 
-- Run `python3 scripts/preflight.py --task gui` in every new workspace, worktree, container or runner session, and again when the environment changes. Ask the user for each item it lists under USER ACTION REQUIRED, with the request text it prints. Report optional missing capabilities; request them only when the assigned work needs them. Never claim a capability that the report marks unverified or unavailable.
+- Run `node scripts/preflight.cjs --task gui` in every new workspace, worktree, container or runner session, and again when the environment changes. Ask the user for each item it lists under USER ACTION REQUIRED, with the request text it prints. Report optional missing capabilities; request them only when the assigned work needs them. Never claim a capability that the report marks unverified or unavailable.
 - Read the current design reference in `docs/design/README.md` and the issue's own reference. The latest accepted reference is the authority; do not introduce a competing design.
 - Read `docs/AGENT-TOOLING.md` for the tools that exist, their cost and what each can and cannot verify.
 
@@ -27,7 +27,7 @@ Apply the general, C#, Avalonia and BookProof coding-style skills first. This sk
 1. Make a localized AXAML or C# change.
 2. Build with warnings as errors: `dotnet build BookProof.slnx -c Release` and `dotnet build tests/BookProof.SingleView.Tests -c Release`, because the single-view build compiles the same sources outside the solution.
 3. Run the GUI checks that cover the change: `BOOKPROOF_TEST_FILTER="<part of a test name>" dotnet run --project tests/BookProof.App.Tests -c Release --no-build`. Add or extend a regression in `tests/BookProof.App.Tests` for the changed behavior.
-4. Render the real window: `python3 scripts/capture_gui.py --no-build`. It writes `artifacts/gui-captures/` with one PNG and one `.tree.json` per capture and a `manifest.json`.
+4. Render the real window: `dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --capture-gui`. It writes `artifacts/gui-captures/` with one PNG and one `.tree.json` per capture and a `manifest.json`.
 5. Inspect the result yourself. Open the PNGs of the surfaces you changed in every theme and at the narrow, normal and wide widths. Read the control report: `clipped` marks a control cut off by an ancestor that does not scroll, `scrolledOut` one that a scroll viewport hides on purpose, and `unnamed` an interactive control without an accessible name.
 6. Compare with the design reference and with the previous capture of the same name. Correct the defects and repeat from step 2.
 7. Attach the final captures and the test result to the issue or pull request. State which checks ran, which were skipped and which capabilities were unavailable.

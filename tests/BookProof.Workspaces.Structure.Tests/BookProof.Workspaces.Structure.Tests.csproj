@@ -2,7 +2,9 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Vipl.BookProof.Workspaces.BookStructure.Tests</RootNamespace>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
     <ProjectReference Include="../BookProof.Workspaces.TestFixtures/BookProof.Workspaces.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Structure" ProjectPath="../../src/BookProof.Workspaces.Structure/BookProof.Workspaces.Structure.csproj" />

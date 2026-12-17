@@ -3,1438 +3,1421 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml;
 using Vipl.BookProof.Core.Localization;
+using Xunit;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.Tests;
 
-internal sealed partial class CoreSuite
+public sealed partial class CoreSuite
 {
-    private async Task WorkspaceAndSource()
+    // #648: the current session may already describe a later edit when its dispatcher runs.
+    // Save changes Dirty without advancing the version. Preserve both facts and legacy event counts.
+    [ Fact( DisplayName = "Queued session changes retain the published cause, path, version and save state" ) ]
+    public async Task QueuedSessionChanges()
     {
-        // #648: the current session may already describe a later edit when its dispatcher runs.
-        // Save changes Dirty without advancing the version. Preserve both facts and legacy event counts.
-        await Test( "Queued session changes retain the published cause, path, version and save state",
-            async () =>
-            {
-                EditingSession session = new();
-                Queue<Action> pending = new();
-                List<SessionChangedEventArgs> delivered = [];
-                var legacy = 0;
-                session.Changed += ( _, _ ) => legacy ++;
-                using var observer = session.ObserveChanges( pending.Enqueue, ( current, change ) =>
-                {
-                    Check( ReferenceEquals( current, session ) );
-                    delivered.Add( change );
-                } );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                ReplaceRevisionDraftText( session, "book.xhtml", "universal", "revised" );
-                var draftVersion = session.ChangeVersion;
-                Check( !session.MarkSaved( draftVersion ) );
-                await session.ApplyDraftsAsync();
-                var committed = session.ChangeVersion;
-                Check( session.MarkSaved( committed ) && !session.Dirty );
-                Check( pending.Count == 4 && legacy == 4 && delivered.Count == 0 );
-                while ( pending.TryDequeue( out var deliver ) )
-                {
-                    deliver();
-                }
-                Check( delivered is
-                [
-                { Kind: SessionChangeKind.BookReplaced, Side: BookSide.Revision },
-                { Kind: SessionChangeKind.DraftChanged, Side: BookSide.Revision, Path: "book.xhtml", Dirty: true },
-                { Kind: SessionChangeKind.RevisionCommitted, Side: BookSide.Revision, Dirty: true },
-                { Kind: SessionChangeKind.Saved, Dirty: false }
-                ] );
-                Check( delivered[ 1 ].Version == draftVersion && delivered[ 2 ].Version == committed && delivered[ 3 ].Version == committed );
-                Check( draftVersion < committed && session.HistoryCount == 1 );
-            } );
+        EditingSession session = new();
+        Queue<Action> pending = new();
+        List<SessionChangedEventArgs> delivered = [];
+        List<EditingSession> senders = [];
+        var legacy = 0;
+        session.Changed += ( _, _ ) => legacy ++;
+        using var observer = session.ObserveChanges( pending.Enqueue, ( current, change ) =>
+        {
+            senders.Add( current );
+            delivered.Add( change );
+        } );
+        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        ReplaceRevisionDraftText( session, "book.xhtml", "universal", "revised" );
+        var draftVersion = session.ChangeVersion;
+        Assert.False( session.MarkSaved( draftVersion ) );
+        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        var committed = session.ChangeVersion;
+        Assert.True( session.MarkSaved( committed ) && !session.Dirty );
+        Assert.True( pending.Count == 4 && legacy == 4 && delivered.Count == 0 );
+        while ( pending.TryDequeue( out var deliver ) )
+        {
+            deliver();
+        }
 
-        // #648 and #639: settings and history notifications must preserve the single document undo stack.
-        await Test( "Settings and Undo publish their own session change without an extra transaction",
-            async () =>
-            {
-                EditingSession session = new();
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                var buffer = ReplaceRevisionDraftText( session, "book.xhtml", "universal", "updated" );
-                var source = buffer.Baseline;
-                await session.ApplyDraftsAsync();
-                List<SessionChangeKind> changes = [];
-                using var observer = session.ObserveChanges( deliver => deliver(), ( _, change ) => changes.Add( change.Kind ) );
-                Check( !session.ChangeComparisonOptions( session.Project.Options ) && changes.Count == 0 );
-                session.ChangeValidationProfile( session.Project.Profile with
-                {
-                    AllowInlineStyles = true
-                } );
-                Check( changes is [ SessionChangeKind.SettingsChanged ] && session.HistoryCount == 1 );
-                await session.UndoAsync();
-                Check( changes is [ SessionChangeKind.SettingsChanged, SessionChangeKind.HistoryChanged ] );
-                Check( session.Project.After!.GetDocumentSource( buffer.Path ) == source );
-                Check( session is { CanRedo: true, CanUndo: false } );
-            } );
+        Assert.All( senders, sender => Assert.Same( session, sender ) );
+        Assert.True( delivered is [ { Kind: SessionChangeKind.BookReplaced, Side: BookSide.Revision }, { Kind: SessionChangeKind.DraftChanged, Side: BookSide.Revision, Path: "book.xhtml", Dirty: true }, { Kind: SessionChangeKind.RevisionCommitted, Side: BookSide.Revision, Dirty: true }, { Kind: SessionChangeKind.Saved, Dirty: false } ] );
+        Assert.True( delivered[ 1 ].Version == draftVersion && delivered[ 2 ].Version == committed && delivered[ 3 ].Version == committed );
+        Assert.True( draftVersion < committed && session.HistoryCount == 1 );
+    }
 
-        // #648: removing a listener does not remove work already posted by a background change.
-        // The replacement window may even adopt the same editing session during a language change.
-        await Test( "Detaching a session observer drops queued updates without interrupting another window",
-            async () =>
-            {
-                EditingSession session = new();
-                Queue<Action> pending = new();
-                var oldCalls = 0;
-                var otherCalls = 0;
-                using var old = session.ObserveChanges( pending.Enqueue, _ => oldCalls ++ );
-                using var other = session.ObserveChanges( pending.Enqueue, _ => otherCalls ++ );
-                await Task.Run( session.Touch );
-                Check( pending.Count == 2 && oldCalls == 0 && otherCalls == 0 );
-                old.Dispose();
-                var adoptedCalls = 0;
-                using var adopted = session.ObserveChanges( deliver => deliver(), current =>
-                {
-                    Check( ReferenceEquals( session, current ) && !current.Dirty );
-                    adoptedCalls ++;
-                } );
-                while ( pending.TryDequeue( out var deliver ) )
-                {
-                    deliver();
-                }
-                Check( oldCalls == 0 && adoptedCalls == 0 && otherCalls == 1 );
-                session.MarkSaved();
-                Check( adoptedCalls == 1 && pending.Count == 1 );
-                other.Dispose();
-                pending.Dequeue()();
-                Check( otherCalls == 1 && oldCalls == 0 );
-            } );
+    // #648 and #639: settings and history notifications must preserve the single document undo stack.
+    [ Fact( DisplayName = "Settings and Undo publish their own session change without an extra transaction" ) ]
+    public async Task SettingsHistory()
+    {
+        EditingSession session = new();
+        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var buffer = ReplaceRevisionDraftText( session, "book.xhtml", "universal", "updated" );
+        var source = buffer.Baseline;
+        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        List<SessionChangeKind> changes = [];
+        using var observer = session.ObserveChanges( deliver => deliver(), ( _, change ) => changes.Add( change.Kind ) );
+        Assert.True( !session.ChangeComparisonOptions( session.Project.Options ) && changes.Count == 0 );
+        session.ChangeValidationProfile( session.Project.Profile with
+        {
+            AllowInlineStyles = true
+        } );
+        Assert.True( changes is [ SessionChangeKind.SettingsChanged ] && session.HistoryCount == 1 );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( changes is [ SessionChangeKind.SettingsChanged, SessionChangeKind.HistoryChanged ] );
+        Assert.True( session.Project.After!.GetDocumentSource( buffer.Path ) == source );
+        Assert.True( session is { CanRedo: true, CanUndo: false } );
+    }
 
-        await Test( "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format",
-            async () =>
-            {
-                foreach ( var ( region, panes ) in new[]
-                         {
-                             ( ToolDockRegion.Left, Enum.GetValues<NavigatorTool>().Select( WorkspaceTabs.PaneId ).ToArray() ),
-                             ( ToolDockRegion.Bottom, Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ).ToArray() )
-                         } )
-                {
-                    Check( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region && !WorkspaceDockingState.StartsHidden( pane.Id ) ).Select( pane => pane.Id ).SequenceEqual( panes ),
-                        region + " tool order diverged from the dock defaults" );
-                }
+    // #648: removing a listener does not remove work already posted by a background change.
+    // The replacement window may even adopt the same editing session during a language change.
+    [ Fact( DisplayName = "Detaching a session observer drops queued updates without interrupting another window" ) ]
+    public async Task DetachSession()
+    {
+        EditingSession session = new();
+        Queue<Action> pending = new();
+        var oldCalls = 0;
+        var otherCalls = 0;
+        using var old = session.ObserveChanges( pending.Enqueue, _ => oldCalls ++ );
+        using var other = session.ObserveChanges( pending.Enqueue, _ => otherCalls ++ );
+        await Task.Run( session.Touch, TestContext.Current.CancellationToken );
+        Assert.True( pending.Count == 2 && oldCalls == 0 && otherCalls == 0 );
+        old.Dispose();
+        List<( EditingSession Sender, bool Dirty )> adoptedCalls = [];
+        using var adopted = session.ObserveChanges( deliver => deliver(), current => adoptedCalls.Add( ( current, current.Dirty ) ) );
+        while ( pending.TryDequeue( out var deliver ) )
+        {
+            deliver();
+        }
 
-                Check( Enum.GetValues<NavigatorTool>().All( tool => WorkspaceTabs.NavigatorFor( WorkspaceTabs.PaneId( tool ) ) == tool ) && WorkspaceTabs.NavigatorFor( WorkspaceDockingState.FindPane ) is null );
-                Check( Enum.GetValues<BottomTool>().All( tool => WorkspaceTabs.BottomFor( WorkspaceTabs.PaneId( tool ) ) == tool ) && WorkspaceTabs.BottomFor( WorkspaceDockingState.BookPane ) is null );
-                Check( WorkspaceTabs.DefaultRibbon( WorkMode.Edit ) == StudioRibbonTab.Home && WorkspaceTabs.DefaultRibbon( WorkMode.Compare ) == StudioRibbonTab.Compare );
-                Check( WorkspaceTabs.DefaultNavigator( WorkMode.Edit ) == NavigatorTool.Book && WorkspaceTabs.DefaultBottom( WorkMode.Compare ) == BottomTool.Correction );
-                Check( WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Edit ) == BottomTool.Validation && WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Compare ) == BottomTool.Correction );
-                Check( WorkspaceTabs.Clamp( ( BottomTool ) 99 ) == BottomTool.PdfAlignment && WorkspaceTabs.Clamp( ( StudioRibbonTab ) ( - 3 ) ) == StudioRibbonTab.File );
-                Check( WorkspaceState.ForPreview( "split" ).RibbonTab == StudioRibbonTab.Home && WorkspaceState.ForPreview( "pdf" ).RibbonTab == StudioRibbonTab.Compare );
+        Assert.True( oldCalls == 0 && otherCalls == 1 );
+        Assert.Empty( adoptedCalls );
+        session.MarkSaved();
+        var saved = Assert.Single( adoptedCalls );
+        Assert.Same( session, saved.Sender );
+        Assert.False( saved.Dirty );
+        Assert.Single( pending );
+        other.Dispose();
+        pending.Dequeue()();
+        Assert.True( otherCalls == 1 && oldCalls == 0 );
+    }
 
-                var json = JsonSerializer.Serialize( new WorkspaceState
-                {
-                    RibbonTab = StudioRibbonTab.Epub,
-                    ToolLayout = new()
-                    {
-                        NavigatorTab = NavigatorTool.Book,
-                        InspectorTab = InspectorTab.Css,
-                        ToolTab = BottomTool.Find
-                    }
-                }, WorkspaceJson );
-                Check( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal ) && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal ) && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal ) && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
-                    "Typed tabs changed the persisted numeric workspace format: " + json );
-                var legacy = JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
-                Check( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
-                var oldReview = JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
-                Check( WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab == StudioRibbonTab.Compare );
-                Check( WorkspaceLayouts.Normalize( new()
-                {
-                    RibbonTab = oldReview.RibbonTab
-                }, WorkspaceLayoutKind.Compare ).RibbonTab == StudioRibbonTab.Compare );
+    [ Fact( DisplayName = "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format" ) ]
+    public async Task WorkspaceTabState()
+    {
+        foreach ( var ( region, panes ) in new[]
+        {
+            ( ToolDockRegion.Left, Enum.GetValues<NavigatorTool>().Select( WorkspaceTabs.PaneId ).ToArray() ),
+            ( ToolDockRegion.Bottom, Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ).ToArray() )
+        }
 
-                Check( DocumentViewState.NormalizeZoom( double.NaN ) == DocumentViewState.DefaultZoom && DocumentViewState.NormalizeZoom( 9 ) == DocumentViewState.MaximumZoom && PdfViewState.NormalizeZoom( 9 ) == PdfViewState.MaximumZoom );
-                Check( DocumentViewState.NormalizeFontSize( 1 ) == DocumentViewState.MinimumFontSize && DocumentViewState.NormalizeFontSize( double.PositiveInfinity ) == DocumentViewState.DefaultFontSize );
-                Check( DocumentViewState.NormalizeIndentation( 99 ) == DocumentViewState.MaximumIndentation && DocumentViewState.NormalizeIndentation( 0 ) == DocumentViewState.MinimumIndentation );
-                Check( PdfReferenceRegion.Default( new string( 'a', 64 ), 3 ).IsValid( 3 ) && !PdfReferenceRegion.Default( new string( 'a', 64 ), 4 ).IsValid( 3 ) );
+        )
+        {
+            Assert.True( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region
+                && !WorkspaceDockingState.StartsHidden( pane.Id ) ).Select( pane => pane.Id ).SequenceEqual( panes ),
+                region + " tool order diverged from the dock defaults" );
+        }
 
-                Check( Rejection( () => LanguageTag.Normalize( new string( 'a', 256 ) ) ).Contains( "255", StringComparison.Ordinal ) );
-                Check( Rejection( () => BookStyles.Validate( BookStyles.Defaults[ 0 ] with
-                {
-                    Name = new string( 'n', 101 )
-                } ) ).Contains( "100", StringComparison.Ordinal ) );
-                await Task.CompletedTask;
-                return;
+        Assert.True( Enum.GetValues<NavigatorTool>().All( tool => WorkspaceTabs.NavigatorFor( WorkspaceTabs.PaneId( tool ) ) == tool )
+            && WorkspaceTabs.NavigatorFor( WorkspaceDockingState.FindPane ) is null );
+        Assert.True( Enum.GetValues<BottomTool>().All( tool => WorkspaceTabs.BottomFor( WorkspaceTabs.PaneId( tool ) ) == tool )
+            && WorkspaceTabs.BottomFor( WorkspaceDockingState.BookPane ) is null );
+        Assert.True( WorkspaceTabs.DefaultRibbon( WorkMode.Edit ) == StudioRibbonTab.Home
+            && WorkspaceTabs.DefaultRibbon( WorkMode.Compare ) == StudioRibbonTab.Compare );
+        Assert.True( WorkspaceTabs.DefaultNavigator( WorkMode.Edit ) == NavigatorTool.Book
+            && WorkspaceTabs.DefaultBottom( WorkMode.Compare ) == BottomTool.Correction );
+        Assert.True( WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Edit ) == BottomTool.Validation
+            && WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Compare ) == BottomTool.Correction );
+        Assert.True( WorkspaceTabs.Clamp( ( BottomTool ) 99 ) == BottomTool.PdfAlignment && WorkspaceTabs.Clamp( ( StudioRibbonTab ) ( - 3 ) ) == StudioRibbonTab.File );
+        Assert.True( WorkspaceState.ForPreview( "split" ).RibbonTab == StudioRibbonTab.Home
+            && WorkspaceState.ForPreview( "pdf" ).RibbonTab == StudioRibbonTab.Compare );
+        var json = JsonSerializer.Serialize( new WorkspaceState
+        {
+            RibbonTab = StudioRibbonTab.Epub,
+            ToolLayout = new()
+            {
+                NavigatorTab = NavigatorTool.Book,
+                InspectorTab = InspectorTab.Css,
+                ToolTab = BottomTool.Find
+            }
+        }, WorkspaceJson );
+        Assert.True( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal )
+            && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal )
+            && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal )
+            && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
+            "Typed tabs changed the persisted numeric workspace format: " + json );
+        var legacy = JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
+        Assert.True( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
+        var oldReview = JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
+        Assert.Equal( StudioRibbonTab.Compare, WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab );
+        Assert.Equal( StudioRibbonTab.Compare, WorkspaceLayouts.Normalize( new()
+        {
+            RibbonTab = oldReview.RibbonTab
+        }, WorkspaceLayoutKind.Compare ).RibbonTab );
+        Assert.True( DocumentViewState.NormalizeZoom( double.NaN ) == DocumentViewState.DefaultZoom
+            && DocumentViewState.NormalizeZoom( 9 ) == DocumentViewState.MaximumZoom
+            && PdfViewState.NormalizeZoom( 9 ) == PdfViewState.MaximumZoom );
+        Assert.True( DocumentViewState.NormalizeFontSize( 1 ) == DocumentViewState.MinimumFontSize
+            && DocumentViewState.NormalizeFontSize( double.PositiveInfinity ) == DocumentViewState.DefaultFontSize );
+        Assert.True( DocumentViewState.NormalizeIndentation( 99 ) == DocumentViewState.MaximumIndentation
+            && DocumentViewState.NormalizeIndentation( 0 ) == DocumentViewState.MinimumIndentation );
+        Assert.True( PdfReferenceRegion.Default( new string( 'a', 64 ), 3 ).IsValid( 3 ) && !PdfReferenceRegion.Default( new string( 'a', 64 ), 4 ).IsValid( 3 ) );
+        Assert.Contains( "255", Rejection( () => LanguageTag.Normalize( new string( 'a', 256 ) ) ), StringComparison.Ordinal );
+        Assert.Contains( "100", Rejection( () => BookStyles.Validate( BookStyles.Defaults[ 0 ] with
+        {
+            Name = new string( 'n', 101 )
+        } ) ), StringComparison.Ordinal );
+        await Task.CompletedTask;
+        return;
+        string Rejection( Action action )
+        {
+            try
+            {
+                action();
+            }
+            catch ( InvalidDataException error )
+            {
+                return error.Message;
+            }
 
-                string Rejection( Action action )
-                {
-                    try
-                    {
-                        action();
-                    }
-                    catch ( InvalidDataException error )
-                    {
-                        return error.Message;
-                    }
+            return "";
+        }
+    }
 
-                    return "";
-                }
-            } );
-        // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
-        // cited): resources expose immutable content, and revisions track every observable change across all read paths.
-        // Issue #501 (TD-54): the step that wrote to an array from ToArray and never read it is removed; ToArray always
-        // returns a new array, so that write could not reach the resource.
-        await Test( "Resources expose immutable content and revisions track observable changes across every read path",
-            () =>
+    // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
+    // cited): resources expose immutable content, and revisions track every observable change across all read paths.
+    // Issue #501 (TD-54): the step that wrote to an array from ToArray and never read it is removed; ToArray always
+    // returns a new array, so that write could not reach the resource.
+    [ Fact( DisplayName = "Resources expose immutable content and revisions track observable changes across every read path" ) ]
+    public void ResourceState()
+    {
+        var resources = new ResourceMap();
+        byte[] input = [ 1, 2, 3 ];
+        resources.Add( "asset.bin", [ .. input ] );
+        var original = resources[ "asset.bin" ];
+        var snapshot = resources.Snapshot();
+        input[ 0 ] = 99;
+        Assert.True( original.SequenceEqual( new byte[] { 1, 2, 3 } ) && resources.Revision == 1 );
+        var reads = new[]
+        {
+            original,
+            resources.Values.Single(),
+            resources.Single().Value
+        };
+        Assert.True( resources.TryGetValue( "asset.bin", out var found ) && found == original );
+        foreach ( var read in reads )
+        {
+            try
             {
-                var resources = new ResourceMap();
-                byte[] input = [ 1, 2, 3 ];
-                resources.Add( "asset.bin", [ .. input ] );
-                var original = resources[ "asset.bin" ];
-                var snapshot = resources.Snapshot();
-                input[ 0 ] = 99;
-                Check( original.SequenceEqual( new byte[] { 1, 2, 3 } ) && resources.Revision == 1 );
-                var reads = new[]
-                {
-                    original, resources.Values.Single(), resources.Single().Value
-                };
-                Check( resources.TryGetValue( "asset.bin", out var found ) && found == original );
-                foreach ( var read in reads )
-                {
-                    try
-                    {
-                        ( ( IList<byte> ) read )[ 0 ] = 8;
-                        throw new CheckFailedException( "Resource storage was writable through a collection interface." );
-                    }
-                    catch ( NotSupportedException )
-                    {
-                    }
-                }
-                resources[ "asset.bin" ] = [ 1, 2, 3 ];
-                Check( resources.Revision == 1 && resources[ "asset.bin" ] == original && ReferenceEquals( snapshot, resources.Snapshot() ) );
-                resources[ "asset.bin" ] = original.SetItem( 1, 7 );
-                Check( resources.Revision == 2 && original[ 1 ] == 2 && snapshot[ "asset.bin" ][ 1 ] == 2 && resources[ "asset.bin" ][ 1 ] == 7 );
-                try
-                {
-                    resources[ "asset.bin" ] = default;
-                    throw new CheckFailedException( "Uninitialized immutable content was accepted." );
-                }
-                catch ( ArgumentException )
-                {
-                }
-                Check( resources.Revision == 2 && !resources.Remove( "missing" ) );
-                resources.Clear();
-                resources.Clear();
-                Check( resources is { Revision: 3, Count: 0 } );
-                return Task.CompletedTask;
-            } );
-        await Test( "Committed snapshots share unchanged assets and retain independent bytes after caller mutation",
-            async () =>
+                ( ( IList<byte> ) read )[ 0 ] = 8;
+                throw new CheckFailedException( "Resource storage was writable through a collection interface." );
+            }
+            catch ( NotSupportedException )
             {
-                var book = await Sample( "revision.epub" );
-                var asset = new byte[ 1024 * 1024 ];
-                new Random( 47 ).NextBytes( asset );
-                book.Resources[ "large.bin" ] = [ .. asset ];
-                var session = new EditingSession();
-                session.SetBook( BookSide.Revision, book );
-                var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-                for ( var round = 0; round < 3; round ++ )
-                {
-                    session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>asset{round}</p></body>" ) );
-                    await session.ApplyDraftsAsync();
-                }
-                var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
-                style.Properties[ "color" ] = "#334455";
-                await session.ModifyStyleAsync( style );
-                Check( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
-                asset[ 0 ] ^= 255;
-                await session.UndoAsync();
-                await session.UndoAsync();
-                Check( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
-            } );
-        await Test( "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot",
-            async () =>
+            }
+        }
+
+        resources[ "asset.bin" ] = [ 1, 2, 3 ];
+        Assert.True( resources.Revision == 1 && resources[ "asset.bin" ] == original && ReferenceEquals( snapshot, resources.Snapshot() ) );
+        resources[ "asset.bin" ] = original.SetItem( 1, 7 );
+        Assert.True( resources.Revision == 2 && original[ 1 ] == 2 && snapshot[ "asset.bin" ][ 1 ] == 2 && resources[ "asset.bin" ][ 1 ] == 7 );
+        try
+        {
+            resources[ "asset.bin" ] = default;
+            throw new CheckFailedException( "Uninitialized immutable content was accepted." );
+        }
+        catch ( ArgumentException )
+        {
+        }
+
+        Assert.True( resources.Revision == 2 && !resources.Remove( "missing" ) );
+        resources.Clear();
+        resources.Clear();
+        Assert.True( resources is { Revision: 3, Count: 0 } );
+    }
+
+    [ Fact( DisplayName = "Committed snapshots share unchanged assets and retain independent bytes after caller mutation" ) ]
+    public async Task CommittedSnapshot()
+    {
+        var book = await Sample( "revision.epub" );
+        var asset = new byte[ 1024 * 1024 ];
+        new Random( 47 ).NextBytes( asset );
+        book.Resources[ "large.bin" ] = [ .. asset ];
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        var buffer = await CommitThreeChanges( session, "asset" );
+
+        var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
+        style.Properties[ "color" ] = "#334455";
+        await session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken );
+        Assert.True( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
+        asset[ 0 ] ^= 255;
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
+    }
+
+    [ Fact( DisplayName = "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot" ) ]
+    public async Task CommittedHistory()
+    {
+        var session = new EditingSession( historyLimit: 2 );
+        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var buffer = await CommitThreeChanges( session, "round" );
+
+        Assert.True( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session is { CanUndo: false, CanRedo: true } && buffer.Draft.Contains( "round0" ) && !buffer.Draft.Contains( "round1" ) );
+        await session.RedoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );
+        var bounded = new EditingSession( historyByteLimit: 1 );
+        bounded.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var draft = bounded.Open( BookSide.Revision, "book.xhtml" );
+        for ( var round = 0; round < 3; round ++ )
+        {
+            bounded.UpdateDraft( draft, draft.Draft.Replace( "</body>", $"<p>budget{round}</p></body>" ) );
+            await bounded.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        }
+
+        Assert.True( bounded is { HistoryCount: 1, TrimmedHistoryCount: 2 } );
+        await bounded.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( bounded is { CanUndo: false, CanRedo: true } && !draft.Draft.Contains( "budget2" ) );
+        var growing = new EditingSession( historyByteLimit: 50_000 );
+        growing.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var current = growing.Open( BookSide.Revision, "book.xhtml" );
+        for ( var round = 0; round < 2; round ++ )
+        {
+            growing.UpdateDraft( current, current.Draft.Replace( "</body>", $"<p>growth{round}</p></body>" ) );
+            await growing.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        }
+
+        Assert.Equal( 2, growing.HistoryCount );
+        growing.Project.After!.Resources[ "oversize.bin" ] = [ .. new byte[ 100_000 ] ];
+        await growing.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( growing is { CanRedo: true, CanUndo: false, HistoryCount: 1, HistoryBytes: > 50_000 }, "Oversize Undo must preserve its immediate Redo instead of a more distant Undo." );
+        await growing.RedoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( current.Draft.Contains( "growth1" ) && growing.Project.After!.Resources[ "oversize.bin" ].Length == 100_000 );
+        var invalid = false;
+        try
+        {
+            _ = new EditingSession( historyByteLimit: 0 );
+        }
+        catch ( ArgumentOutOfRangeException error )
+        {
+            invalid = error.ParamName == "historyByteLimit";
+        }
+
+        Assert.True( invalid );
+    }
+
+    [ Fact( DisplayName = "Session tracks direct buffer discard and exposes a read-only buffer collection" ) ]
+    public async Task DirtyState()
+    {
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        session.MarkSaved();
+        var original = buffer.Draft;
+        buffer.Update( original + "<!-- direct -->" );
+        Assert.True( session is { Dirty: true, HasDrafts: true } );
+        var version = session.ChangeVersion;
+        buffer.Discard();
+        Assert.True( session.ChangeVersion == version + 1 && !session.HasDrafts && buffer.Draft == original );
+        Assert.True( session.Buffers is ICollection<SourceBuffer> { IsReadOnly: true } );
+        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var detachedVersion = session.ChangeVersion;
+        buffer.Update( original + "<!-- detached -->" );
+        Assert.True( session.ChangeVersion == detachedVersion && !session.HasDrafts );
+    }
+
+    // #647 and #650. Preserve optional panels without trusting arbitrary pane names in a project.
+    [ Fact( DisplayName = "A saved module pane survives normalization without its owner" ) ]
+    public void SavedModule()
+    {
+        var docking = new WorkspaceDockingState();
+        const string pane = "module-glossary";
+        docking.Panes[ pane ] = new()
+        {
+            Region = ToolDockRegion.Left,
+            Pinned = true
+        };
+        docking.Selected[ ToolDockRegion.Left ] = pane;
+        docking.Panes[ "module-" ] = new();
+        docking.Panes[ "module-../x" ] = new();
+        docking.Panes[ "unknown" ] = new();
+        var restored = WorkspaceDockingState.Normalize( WorkspaceDockingState.Normalize( docking ) );
+        Assert.True( restored.Panes.Count == WorkspaceDockingState.Defaults.Length + 1 );
+        Assert.True( restored.Panes[ pane ] is { Pinned: true, Region: ToolDockRegion.Left } );
+        Assert.True( restored.Selected[ ToolDockRegion.Left ] == pane && WorkspaceDockingState.StartsHidden( pane ) );
+    }
+
+    [ Fact( DisplayName = "Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities" ) ]
+    public void DockState()
+    {
+        var state = WorkspaceDockingState.Normalize( null );
+        state.Panes[ "find" ] = new()
+        {
+            Region = ToolDockRegion.Right,
+            Order = 999,
+            Floating = true,
+            Pinned = true,
+            Bounds = new()
             {
-                var session = new EditingSession( historyLimit: 2 );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-                for ( var round = 0; round < 3; round ++ )
-                {
-                    session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>round{round}</p></body>" ) );
-                    await session.ApplyDraftsAsync();
-                }
-                Check( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
-                await session.UndoAsync();
-                await session.UndoAsync();
-                Check( session is { CanUndo: false, CanRedo: true } && buffer.Draft.Contains( "round0" ) && !buffer.Draft.Contains( "round1" ) );
-                await session.RedoAsync();
-                Check( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );
-                var bounded = new EditingSession( historyByteLimit: 1 );
-                bounded.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                var draft = bounded.Open( BookSide.Revision, "book.xhtml" );
-                for ( var round = 0; round < 3; round ++ )
-                {
-                    bounded.UpdateDraft( draft, draft.Draft.Replace( "</body>", $"<p>budget{round}</p></body>" ) );
-                    await bounded.ApplyDraftsAsync();
-                }
-                Check( bounded is { HistoryCount: 1, TrimmedHistoryCount: 2 } );
-                await bounded.UndoAsync();
-                Check( bounded is { CanUndo: false, CanRedo: true } && !draft.Draft.Contains( "budget2" ) );
-                var growing = new EditingSession( historyByteLimit: 50_000 );
-                growing.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                var current = growing.Open( BookSide.Revision, "book.xhtml" );
-                for ( var round = 0; round < 2; round ++ )
-                {
-                    growing.UpdateDraft( current, current.Draft.Replace( "</body>", $"<p>growth{round}</p></body>" ) );
-                    await growing.ApplyDraftsAsync();
-                }
-                Check( growing.HistoryCount == 2 );
-                growing.Project.After!.Resources[ "oversize.bin" ] = [ .. new byte[ 100_000 ] ];
-                await growing.UndoAsync();
-                Check( growing is { CanRedo: true, CanUndo: false, HistoryCount: 1, HistoryBytes: > 50_000 }, "Oversize Undo must preserve its immediate Redo instead of a more distant Undo." );
-                await growing.RedoAsync();
-                Check( current.Draft.Contains( "growth1" ) && growing.Project.After!.Resources[ "oversize.bin" ].Length == 100_000 );
-                var invalid = false;
-                try
-                {
-                    _ = new EditingSession( historyByteLimit: 0 );
-                }
-                catch ( ArgumentOutOfRangeException error )
-                {
-                    invalid = error.ParamName == "historyByteLimit";
-                }
-                Check( invalid );
-            } );
-        await Test( "Session tracks direct buffer discard and exposes a read-only buffer collection",
-            async () =>
+                HasPosition = true,
+                X = double.NaN,
+                Y = - 99999999,
+                Width = double.PositiveInfinity,
+                Height = - 1,
+                Scale = 99
+            }
+        };
+        state.Panes[ "future-tool" ] = new();
+        state.Selected[ ToolDockRegion.Right ] = "find";
+        state.Selected[ ToolDockRegion.Left ] = "book";
+        var restored = WorkspaceDockingState.Normalize( state );
+        Assert.True( WorkspaceDockingState.AdditionalPanes.All( pane => restored.Panes[ pane.Id ].Hidden )
+            && restored.Panes.Count == WorkspaceDockingState.Defaults.Length
+            && restored.Panes[ "find" ].Region == ToolDockRegion.Right
+            && restored.Panes[ "find" ].Order == 100
+            && restored.Panes[ "find" ].Floating
+            && restored.Panes[ "find" ].Pinned
+            && restored.Panes[ "find" ].Bounds is { X: 0, Width: 850, Height: 250, Scale: 8 }
+            && !restored.Selected.ContainsKey( ToolDockRegion.Right )
+            && restored.Selected[ ToolDockRegion.Left ] == "book" );
+        restored.Panes[ "find" ].Bounds.X = 40;
+        Assert.True( double.IsNaN( state.Panes[ "find" ].Bounds.X ) );
+        Assert.Equal( ToolDockRegion.Bottom, WorkspaceDockingState.Normalize( new()
+        {
+            Version = 999
+        } ).Panes[ "find" ].Region );
+    }
+
+    [ Fact( DisplayName = "Floating tool bounds remain reachable after monitor removal negative origins and DPI changes without mutating saved coordinates" ) ]
+    public void FloatingTools()
+    {
+        var saved = new FloatingToolBounds
+        {
+            HasPosition = true,
+            X = 6000,
+            Y = - 4000,
+            Width = 1800,
+            Height = 1400,
+            Scale = 1
+        };
+        var fitted = WorkspaceDockingState.KeepReachable( saved, [ new( 0, 40, 1600, 860, 2 ) ] );
+        Assert.True( fitted is { X: 0, Y: 40, Width: 800, Height: 430, Scale: 2 } && saved is { X: 6000, Width: 1800 } );
+        var left = WorkspaceDockingState.KeepReachable( new()
+        {
+            HasPosition = true,
+            X = - 1200,
+            Y = 20,
+            Width = 600,
+            Height = 400
+        },
+            [ new( 0, 0, 1920, 1080 ), new( - 1280, 0, 1280, 1024 ) ] );
+        Assert.True( left is { X: - 1200, Y: 20 } );
+        var fallback = WorkspaceDockingState.KeepReachable( new()
+        {
+            X = double.NaN,
+            Y = double.PositiveInfinity
+        }, [] );
+        Assert.True( double.IsFinite( fallback.X ) && double.IsFinite( fallback.Y ) && fallback is { Width: <= 1920, Height: <= 1080 } );
+    }
+
+    // Introduced by a75a91bf "Persist dock layouts and keep floating tools reachable across displays" (no issue cited):
+    // a future docking version restores safe tool defaults and requires a compatibility copy, so the original project
+    // bytes stay unchanged. Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson
+    // fixture.
+    [ Fact( DisplayName = "Future docking versions retain protected original project bytes and restore safe tool defaults" ) ]
+    public async Task FutureDockVersion()
+    {
+        var project = new ReviewProject
+        {
+            Workspace =
             {
-                var session = new EditingSession();
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-                session.MarkSaved();
-                var original = buffer.Draft;
-                buffer.Update( original + "<!-- direct -->" );
-                Check( session is { Dirty: true, HasDrafts: true } );
-                var version = session.ChangeVersion;
-                buffer.Discard();
-                Check( session.ChangeVersion == version + 1 && !session.HasDrafts && buffer.Draft == original );
-                Check( session.Buffers is ICollection<SourceBuffer> { IsReadOnly: true } );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-                var detachedVersion = session.ChangeVersion;
-                buffer.Update( original + "<!-- detached -->" );
-                Check( session.ChangeVersion == detachedVersion && !session.HasDrafts );
-            } );
-        // #647 and #650. Preserve optional panels without trusting arbitrary pane names in a project.
-        await Test( "A saved module pane survives normalization without its owner",
-            () =>
+                Docking = WorkspaceDockingState.Normalize( null )
+            }
+        };
+        var loaded = await ReopenFutureWorkspace( project, workspace => workspace[ "Docking" ]![ "Version" ] = 999 );
+        Assert.Contains( loaded.LoadWarnings, warning => warning.Contains( "docking" ) );
+        Assert.Equal( WorkspaceDockingState.CurrentVersion, loaded.Workspace.Docking!.Version );
+    }
+
+    // Issue #502 (TD-55): saved docking and layout members are init-only, set by initializers and the project reader;
+    // this protects saved panes, tool selections and a layout preset that reopen with their values, and a null pane
+    // map that reopens with default docking and the invalid workspace warning while the project file stays unchanged.
+    [ Fact( DisplayName = "Saved docking panes tool selections and layout presets reopen through init-only members and a null pane map is reported" ) ]
+    public async Task SavedDock()
+    {
+        var docking = WorkspaceDockingState.Normalize( null );
+        docking.Panes[ WorkspaceDockingState.FindPane ] = new()
+        {
+            Region = ToolDockRegion.Left,
+            Order = 3,
+            Pinned = true,
+            Bounds = new()
             {
-                var docking = new WorkspaceDockingState();
-                const string pane = "module-glossary";
-                docking.Panes[ pane ] = new()
-                {
-                    Region = ToolDockRegion.Left,
-                    Pinned = true
-                };
-                docking.Selected[ ToolDockRegion.Left ] = pane;
-                docking.Panes[ "module-" ] = new();
-                docking.Panes[ "module-../x" ] = new();
-                docking.Panes[ "unknown" ] = new();
-                var restored = WorkspaceDockingState.Normalize( WorkspaceDockingState.Normalize( docking ) );
-                Check( restored.Panes.Count == WorkspaceDockingState.Defaults.Length + 1 );
-                Check( restored.Panes[ pane ] is { Pinned: true, Region: ToolDockRegion.Left } );
-                Check( restored.Selected[ ToolDockRegion.Left ] == pane && WorkspaceDockingState.StartsHidden( pane ) );
-                return Task.CompletedTask;
-            } );
-        await Test( "Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities",
-            () =>
+                HasPosition = true,
+                X = 120,
+                Width = 600,
+                Height = 400,
+                Scale = 1.5
+            }
+        };
+        docking.Selected[ ToolDockRegion.Left ] = WorkspaceDockingState.FindPane;
+        var state = new WorkspaceState
+        {
+            Docking = docking,
+            LayoutPresets =
             {
-                var state = WorkspaceDockingState.Normalize( null );
-                state.Panes[ "find" ] = new()
+                [ WorkspaceLayoutKind.Edit ] = new()
                 {
-                    Region = ToolDockRegion.Right,
-                    Order = 999,
-                    Floating = true,
-                    Pinned = true,
-                    Bounds = new()
-                    {
-                        HasPosition = true,
-                        X = double.NaN,
-                        Y = - 99999999,
-                        Width = double.PositiveInfinity,
-                        Height = - 1,
-                        Scale = 99
-                    }
-                };
-                state.Panes[ "future-tool" ] = new();
-                state.Selected[ ToolDockRegion.Right ] = "find";
-                state.Selected[ ToolDockRegion.Left ] = "book";
-                var restored = WorkspaceDockingState.Normalize( state );
-                Check( WorkspaceDockingState.AdditionalPanes.All( pane => restored.Panes[ pane.Id ].Hidden ) && restored.Panes.Count == WorkspaceDockingState.Defaults.Length && restored.Panes[ "find" ].Region == ToolDockRegion.Right && restored.Panes[ "find" ].Order == 100 && restored.Panes[ "find" ].Floating && restored.Panes[ "find" ].Pinned && restored.Panes[ "find" ].Bounds is { X: 0, Width: 850, Height: 250, Scale: 8 } && !restored.Selected.ContainsKey( ToolDockRegion.Right ) && restored.Selected[ ToolDockRegion.Left ] == "book" );
-                restored.Panes[ "find" ].Bounds.X = 40;
-                Check( double.IsNaN( state.Panes[ "find" ].Bounds.X ) );
-                Check( WorkspaceDockingState.Normalize( new()
-                {
-                    Version = 999
-                } ).Panes[ "find" ].Region == ToolDockRegion.Bottom );
-                return Task.CompletedTask;
-            } );
-        await Test( "Floating tool bounds remain reachable after monitor removal negative origins and DPI changes without mutating saved coordinates",
-            () =>
-            {
-                var saved = new FloatingToolBounds
-                {
-                    HasPosition = true,
-                    X = 6000,
-                    Y = - 4000,
-                    Width = 1800,
-                    Height = 1400,
-                    Scale = 1
-                };
-                var fitted = WorkspaceDockingState.KeepReachable( saved, [ new( 0, 40, 1600, 860, 2 ) ] );
-                Check( fitted is { X: 0, Y: 40, Width: 800, Height: 430, Scale: 2 } && saved is { X: 6000, Width: 1800 } );
-                var left = WorkspaceDockingState.KeepReachable( new()
-                {
-                    HasPosition = true,
-                    X = - 1200,
-                    Y = 20,
-                    Width = 600,
-                    Height = 400
-                },
-                    [ new( 0, 0, 1920, 1080 ), new( - 1280, 0, 1280, 1024 ) ] );
-                Check( left is { X: - 1200, Y: 20 } );
-                var fallback = WorkspaceDockingState.KeepReachable( new()
-                {
-                    X = double.NaN,
-                    Y = double.PositiveInfinity
-                }, [] );
-                Check( double.IsFinite( fallback.X ) && double.IsFinite( fallback.Y ) && fallback is { Width: <= 1920, Height: <= 1080 } );
-                return Task.CompletedTask;
-            } );
-        // Introduced by a75a91bf "Persist dock layouts and keep floating tools reachable across displays" (no issue cited):
-        // a future docking version restores safe tool defaults and requires a compatibility copy, so the original project
-        // bytes stay unchanged. Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson
-        // fixture.
-        await Test( "Future docking versions retain protected original project bytes and restore safe tool defaults",
-            async () =>
-            {
-                var project = new ReviewProject
-                {
-                    Workspace =
-                    {
-                        Docking = WorkspaceDockingState.Normalize( null )
-                    }
-                };
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                try
-                {
-                    await project.SaveAsync( path );
-                    var bytes = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "Docking" ]![ "Version" ] = 999 );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Any( warning => warning.Contains( "docking" ) ) && loaded.Workspace.Docking!.Version == WorkspaceDockingState.CurrentVersion );
-                    var rejected = false;
-                    try
-                    {
-                        await loaded.SaveAsync( path );
-                    }
-                    catch ( InvalidOperationException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ) );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-        // Issue #502 (TD-55): saved docking and layout members are init-only, set by initializers and the project reader;
-        // this protects saved panes, tool selections and a layout preset that reopen with their values, and a null pane
-        // map that reopens with default docking and the invalid workspace warning while the project file stays unchanged.
-        await Test( "Saved docking panes tool selections and layout presets reopen through init-only members and a null pane map is reported",
-            async () =>
-            {
-                var docking = WorkspaceDockingState.Normalize( null );
-                docking.Panes[ WorkspaceDockingState.FindPane ] = new()
-                {
-                    Region = ToolDockRegion.Left,
-                    Order = 3,
-                    Pinned = true,
-                    Bounds = new()
-                    {
-                        HasPosition = true,
-                        X = 120,
-                        Width = 600,
-                        Height = 400,
-                        Scale = 1.5
-                    }
-                };
-                docking.Selected[ ToolDockRegion.Left ] = WorkspaceDockingState.FindPane;
-                var state = new WorkspaceState
-                {
+                    InspectorPinned = true,
+                    RibbonCollapsed = true,
+                    RibbonTab = StudioRibbonTab.Styles,
+                    ThreeWayWeights = [ .5, .25, .25 ],
                     Docking = docking,
-                    LayoutPresets =
+                    Tools = new()
                     {
-                        [ WorkspaceLayoutKind.Edit ] = new()
+                        BottomVisible = false,
+                        NavigatorTab = NavigatorTool.Book,
+                        InspectorTab = InspectorTab.Css
+                    },
+                    Sources =
+                    {
+                        [ BookSide.Revision ] = new()
                         {
-                            InspectorPinned = true,
-                            RibbonCollapsed = true,
-                            RibbonTab = StudioRibbonTab.Styles,
-                            ThreeWayWeights = [ .5, .25, .25 ],
-                            Docking = docking,
-                            Tools = new()
-                            {
-                                BottomVisible = false,
-                                NavigatorTab = NavigatorTool.Book,
-                                InspectorTab = InspectorTab.Css
-                            },
-                            Sources =
-                            {
-                                [ BookSide.Revision ] = new()
-                                {
-                                    Stacked = true,
-                                    SplitRatio = .7
-                                }
-                            }
+                            Stacked = true,
+                            SplitRatio = .7
                         }
                     }
-                };
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                try
-                {
-                    await new ReviewProject
-                    {
-                        Workspace = state
-                    }.SaveAsync( path );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded.LoadWarnings.Count == 0 && loaded.Workspace.Docking is { } reopened
-                                                          && reopened.Panes[ WorkspaceDockingState.FindPane ] is { Region: ToolDockRegion.Left, Order: 3, Hidden: false, Pinned: true, Bounds: { HasPosition: true, X: 120, Width: 600, Height: 400, Scale: 1.5 } }
-                                                          && reopened.Selected[ ToolDockRegion.Left ] == WorkspaceDockingState.FindPane,
-                        "The saved docking did not reopen" );
-                    var preset = loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ];
-                    Check( preset is { InspectorPinned: true, RibbonCollapsed: true, RibbonTab: StudioRibbonTab.Styles, Tools: { BottomVisible: false, NavigatorTab: NavigatorTool.Book, InspectorTab: InspectorTab.Css } }
-                           && preset.ThreeWayWeights.SequenceEqual( [ .5, .25, .25 ] ) && preset.Sources[ BookSide.Revision ] is { Stacked: true, SplitRatio: .7 }
-                           && preset.Docking?.Panes[ WorkspaceDockingState.FindPane ].Pinned == true,
-                        "The saved layout preset did not reopen" );
-
-                    var damaged = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "Docking" ]![ "Panes" ] = null );
-                    Check( damaged.Workspace.Docking is null, "A null pane map was restored instead of reported" );
                 }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-
-        await Test( "Explicit empty document lists preserve closed views while retaining resources and inactive editor context",
-            async () =>
+            }
+        };
+        await WithTemporaryProjectAsync( async path =>
+        {
+            await new ReviewProject
             {
-                var book = await Html( "<p>Retained book.</p>", name: "closed.html" );
-                var state = new WorkspaceState
+                Workspace = state
+            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded.LoadWarnings.Count == 0
+                && loaded.Workspace.Docking is { } reopened
+                && reopened.Panes[ WorkspaceDockingState.FindPane ] is { Region: ToolDockRegion.Left, Order: 3, Hidden: false, Pinned: true, Bounds: { HasPosition: true, X: 120, Width: 600, Height: 400, Scale: 1.5 } }
+                && reopened.Selected[ ToolDockRegion.Left ] == WorkspaceDockingState.FindPane,
+                "The saved docking did not reopen" );
+            var preset = loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ];
+            Assert.True( preset is { InspectorPinned: true, RibbonCollapsed: true, RibbonTab: StudioRibbonTab.Styles, Tools: { BottomVisible: false, NavigatorTab: NavigatorTool.Book, InspectorTab: InspectorTab.Css } }
+                && preset.ThreeWayWeights.SequenceEqual( [ .5, .25, .25 ] )
+                && preset.Sources[ BookSide.Revision ] is { Stacked: true, SplitRatio: .7 }
+                && preset.Docking?.Panes[ WorkspaceDockingState.FindPane ].Pinned == true,
+                "The saved layout preset did not reopen" );
+            var damaged = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "Docking" ]![ "Panes" ] = null );
+            Assert.True( damaged.Workspace.Docking is null, "A null pane map was restored instead of reported" );
+        } );
+    }
+
+    [ Fact( DisplayName = "Explicit empty document lists preserve closed views while retaining resources and inactive editor context" ) ]
+    public async Task EmptyDock()
+    {
+        var book = await Html( "<p>Retained book.</p>", name: "closed.html" );
+        var state = new WorkspaceState
+        {
+            Mode = WorkMode.Compare,
+            ActiveSide = BookSide.Original,
+            ActivePath = null,
+            OpenDocuments =
+            {
+                [ BookSide.Original ] = []
+            }
+        };
+        state.ViewFor( BookSide.Original, "closed.html" ).SelectionStart = 4;
+        state.ViewFor( BookSide.Original, "closed.html" ).SelectionEnd = 10;
+        await WithReopenedProjectAsync( new ReviewProject
+        {
+            Before = book,
+            Workspace = state
+        },
+            loaded =>
+        {
+            Assert.True( loaded.Workspace.ActivePath is null
+                && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0
+                && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) is null
+                && loaded.Workspace.ViewFor( BookSide.Original, "closed.html" ).SelectionStart == 4
+                && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
+            loaded.Workspace.ActivePath = "closed.html";
+            Assert.True( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
+        } );
+    }
+
+    // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
+    // a versioned manifest keeps the review, proof calibration, profile and independent editor locations together.
+    [ Fact( DisplayName = "Versioned project manifests retain review proof calibration profile and independent editor locations together" ) ]
+    public async Task ProjectVersion()
+    {
+        var before = await Sample( "original.html" );
+        var after = await Sample( "revision.epub" );
+        var pdf = await File.ReadAllBytesAsync( Path.Combine( SamplesDirectory, "source.pdf" ), cancellationToken: TestContext.Current.CancellationToken );
+        var options = new CompareOptions( false, false, true, TextScope.All );
+        var comparison = ComparisonEngine.Compare( before, after, options, ct: TestContext.Current.CancellationToken );
+        var change = comparison.Changes.First();
+        var marker = comparison.Before.Pages.First();
+        var region = new PdfReferenceRegion( Convert.ToHexString( SHA256.HashData( pdf ) ), 2, .1, .2, .3, .4 );
+        var proof = new PdfVerification( change.Fingerprint,
+            region.SourceHash,
+            2,
+            change.BeforeStart,
+            change.BeforeLength,
+            change.AfterStart,
+            change.AfterLength,
+            "original.html",
+            "book.xhtml",
+            "versioned-calibration",
+            region,
+            DateTimeOffset.Parse( "2026-11-16T12:00:00Z", CultureInfo.InvariantCulture ),
+            TextScope.All );
+        var defaults = new ValidationProfile();
+        var project = new ReviewProject
+        {
+            Before = before,
+            After = after,
+            PdfContent = [ .. pdf ],
+            PdfName = "versioned-scan.pdf",
+            PdfPage = 2,
+            Options = options,
+            Reviewed = [ change.Fingerprint ],
+            PdfRegions = [ region ],
+            PdfVerifications = [ proof ],
+            PageMapping = new()
+            {
+                Offset = 3,
+                Anchors = [ new( marker.Key, 2 ) ]
+            },
+            Profile = defaults with
+            {
+                AllowedClasses = ValidationProfile.Set( defaults.AllowedClasses.Append( "editorial-note" ) ),
+                AllowedCssProperties = ValidationProfile.Set( defaults.AllowedCssProperties.Where( name => name != "letter-spacing" ) ),
+                AllowInlineStyles = true
+            }
+        };
+        var state = project.Workspace;
+        state.Mode = WorkMode.Compare;
+        state.ThreeWay = true;
+        state.ActiveSide = BookSide.Revision;
+        state.ActivePath = "book.xhtml";
+        state.Editor = EditorView.Split;
+        state.ViewFor( BookSide.Original, "original.html" ).Editor = EditorView.Code;
+        var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
+        view.Editor = EditorView.Split;
+        view.ActiveSubview = EditorView.Code;
+        view.Selection = new( new( BookSide.Revision, "book.xhtml" )
+        {
+            SourceOffset = 20
+        }, new( BookSide.Revision, "book.xhtml" )
+        {
+            SourceOffset = 8
+        } );
+        view.CodeReading = new( new( BookSide.Revision, "book.xhtml" )
+        {
+            SourceOffset = 8
+        }, .25 );
+        view.DesignReading = new( new( BookSide.Revision, "book.xhtml", "page1" ), .5 );
+        state.ViewFor( BookSide.Revision, "nav.xhtml" ).Editor = EditorView.Code;
+        state.OpenDocuments[ BookSide.Revision ] = [ "nav.xhtml", "book.xhtml", "nav.xhtml", "missing.xhtml" ];
+        state.PdfView = new()
+        {
+            Page = 2,
+            Zoom = 1.3,
+            FitWidth = false,
+            ViewportX = .2,
+            ViewportY = .4
+        };
+        await WithTemporaryProjectAsync( async path =>
+        {
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            await using ( var zip = await ZipFile.OpenReadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) )
+            {
+                using ( var json = await JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken ), cancellationToken: TestContext.Current.CancellationToken ) )
                 {
-                    Mode = WorkMode.Compare,
-                    ActiveSide = BookSide.Original,
-                    ActivePath = null,
-                    OpenDocuments =
+                    Assert.True( json.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion
+                        && json.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == WorkspaceState.CurrentVersion );
+                }
+            }
+
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 }
+                && loaded.Reviewed.SetEquals( project.Reviewed )
+                && loaded.PdfVerifications.Single() == proof
+                && loaded.PdfRegions.Single() == region
+                && loaded.PageMapping.Offset == 3
+                && loaded.PageMapping.Anchors.SequenceEqual( project.PageMapping.Anchors )
+                && loaded.Profile.AllowedClasses.SetEquals( project.Profile.AllowedClasses )
+                && loaded.Profile.AllowedCssProperties.SetEquals( project.Profile.AllowedCssProperties )
+                && loaded.Profile.AllowInlineStyles
+                && loaded.Options == options );
+            var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
+            Assert.True( restored is { Editor: EditorView.Split, ActiveSubview: EditorView.Code }
+                && restored.Selection!.Anchor.SourceOffset == 20
+                && restored.Selection.Active.SourceOffset == 8
+                && restored.CodeReading?.Fraction == .25
+                && restored.DesignReading?.Fraction == .5
+                && loaded.Workspace.Documents.ContainsKey( "Revision:nav.xhtml" )
+                && loaded.Workspace.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "nav.xhtml", "book.xhtml" } )
+                && loaded.Workspace.PdfView is { ViewportY: .4, Zoom: 1.3 } );
+            Assert.True( loaded.PdfContent.SequenceEqual( pdf )
+                && before.Resources.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) )
+                && after.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) )
+                && ComparisonEngine.Compare( loaded.Before!, loaded.After!, loaded.Options, ct: TestContext.Current.CancellationToken ).Changes.Select( item => item.Fingerprint ).SequenceEqual( comparison.Changes.Select( item => item.Fingerprint ) ) );
+        } );
+    }
+
+    // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
+    // invalid profile collections, calibration entries and comparison scope are rejected before any file changes.
+    // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
+    [ Fact( DisplayName = "Versioned review state rejects invalid profile collections calibration entries and comparison scope before changing files" ) ]
+    public async Task ReviewVersion()
+    {
+        foreach ( var field in new[]
+        {
+            "AllowedElements",
+            "AllowedAttributes",
+            "AllowedClasses",
+            "AllowedCssProperties",
+            "AllowedMetadata",
+            "AllowedMetadataProperties",
+            "null-anchor",
+            "unknown-scope"
+        }
+
+        )
+        {
+            await WithTemporaryProjectAsync( async path =>
+            {
+                await new ReviewProject().SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+                var bytes = await RewriteProjectJson( path,
+                    json =>
+                {
+                    switch ( field )
                     {
-                        [ BookSide.Original ] = []
+                        case "null-anchor":
+                            json[ "Mapping" ]![ "Anchors" ] = new JsonArray( ( JsonNode? ) null );
+                            break;
+                        case "unknown-scope":
+                            json[ "Options" ]![ "Scope" ] = 999;
+                            break;
+                        default:
+                            json[ "Profile" ]![ field ] = null;
+                            break;
                     }
-                };
-                state.ViewFor( BookSide.Original, "closed.html" ).SelectionStart = 4;
-                state.ViewFor( BookSide.Original, "closed.html" ).SelectionEnd = 10;
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+                } );
+                var rejected = false;
                 try
                 {
-                    await new ReviewProject
-                    {
-                        Before = book,
-                        Workspace = state
-                    }.SaveAsync( path );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded.Workspace.ActivePath is null && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0 && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) is null && loaded.Workspace.ViewFor( BookSide.Original, "closed.html" ).SelectionStart == 4 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
-                    loaded.Workspace.ActivePath = "closed.html";
-                    Check( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
+                    await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 }
-                finally
+                catch ( InvalidDataException ex )
                 {
-                    File.Delete( path );
+                    rejected = ex.Message.Contains( field switch
+                    {
+                        "null-anchor" => "calibration anchor",
+                        "unknown-scope" => "comparison scope",
+                        _ => field
+                    } ) && ex.Message.Contains( "not been opened or changed" );
                 }
-            } );
 
-        // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
-        // a versioned manifest keeps the review, proof calibration, profile and independent editor locations together.
-        await Test( "Versioned project manifests retain review proof calibration profile and independent editor locations together",
-            async () =>
+                Assert.True( rejected
+                    && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), field );
+            } );
+        }
+    }
+
+    [ Fact( DisplayName = "Workspace layout slots normalize and isolate sizes tabs source renderers and defaults without touching document state" ) ]
+    public async Task WorkspaceLayout()
+    {
+        var state = new WorkspaceState
+        {
+            Mode = WorkMode.Compare,
+            Flow = DocumentFlow.Continuous,
+            Scope = BookViewScope.EntireEpub
+        };
+        var preset = WorkspaceLayouts.Default( WorkspaceLayoutKind.Compare );
+        preset.NavigatorPinned = true;
+        preset.Tools.NavigatorWidth = 999;
+        preset.Tools.InspectorWidth = double.NaN;
+        preset.Tools.BottomHeight = - 5;
+        preset.Tools.ToolTab = ( BottomTool ) 99;
+        preset.TwoWayWeights = [ 1, 3 ];
+        preset.Sources[ BookSide.Revision ] = new()
+        {
+            Editor = EditorView.Split,
+            Stacked = true,
+            SplitRatio = 99
+        };
+        state.LayoutPresets[ WorkspaceLayoutKind.Compare ] = preset;
+        var normal = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
+        var copy = normal[ WorkspaceLayoutKind.Compare ];
+        Assert.True( copy.Tools is { NavigatorWidth: 520, InspectorWidth: 250, BottomHeight: 90, ToolTab: BottomTool.PdfAlignment }
+            && copy.TwoWayWeights.SequenceEqual( new[] { .25, .75 } )
+            && copy.Sources[ BookSide.Revision ].SplitRatio == .85 );
+        copy.Tools.NavigatorWidth = 200;
+        copy.Sources[ BookSide.Revision ].Editor = EditorView.Code;
+        Assert.True( preset.Tools.NavigatorWidth == 999 && preset.Sources[ BookSide.Revision ].Editor == EditorView.Split );
+        Assert.True( !WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.BottomVisible
+            && WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.NavigatorTab == NavigatorTool.Book
+            && WorkspaceLayouts.Default( WorkspaceLayoutKind.PdfCompare ).InspectorHidden
+            && WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.Compare );
+        state.ThreeWay = true;
+        Assert.Equal( WorkspaceLayoutKind.PdfCompare, WorkspaceLayouts.Current( state ) );
+        state.Mode = WorkMode.Edit;
+        Assert.Equal( WorkspaceLayoutKind.Edit, WorkspaceLayouts.Current( state ) );
+        var book = await Sample( "revision.epub" );
+        var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        state.ToolLayout = new()
+        {
+            NavigatorWidth = 310,
+            InspectorWidth = 280,
+            BottomHeight = 230,
+            NavigatorTab = NavigatorTool.Book,
+            InspectorTab = InspectorTab.Css,
+            ToolTab = BottomTool.Find
+        };
+        state.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom = 1.7;
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+        // Serialize normalized values: nonfinite view inputs are never written into a project.
+        state.LayoutPresets = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
+        try
+        {
+            await new ReviewProject
             {
-                var before = await Sample( "original.html" );
-                var after = await Sample( "revision.epub" );
-                var pdf = await File.ReadAllBytesAsync( Path.Combine( SamplesDirectory, "source.pdf" ) );
-                var options = new CompareOptions( false, false, true, TextScope.All );
-                var comparison = ComparisonEngine.Compare( before, after, options );
-                var change = comparison.Changes.First();
-                var marker = comparison.Before.Pages.First();
-                var region = new PdfReferenceRegion( Convert.ToHexString( SHA256.HashData( pdf ) ), 2, .1, .2, .3, .4 );
-                var proof = new PdfVerification( change.Fingerprint,
-                    region.SourceHash,
-                    2,
-                    change.BeforeStart,
-                    change.BeforeLength,
-                    change.AfterStart,
-                    change.AfterLength,
-                    "original.html",
-                    "book.xhtml",
-                    "versioned-calibration",
-                    region,
-                    DateTimeOffset.Parse( "2026-11-16T12:00:00Z", CultureInfo.InvariantCulture ),
-                    TextScope.All );
-                var defaults = new ValidationProfile();
+                After = book,
+                Workspace = state
+            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( !loaded.RequiresCompatibilityCopy
+                && loaded.Workspace.ToolLayout!.NavigatorWidth == 310
+                && loaded.Workspace.ToolLayout.ToolTab == BottomTool.Find
+                && loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Compare ].Sources[ BookSide.Revision ].Stacked
+                && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.7
+                && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+        }
+        finally
+        {
+            File.Delete( path );
+        }
+    }
+
+    // Introduced by 921241d4 "Add project-scoped Edit Compare and PDF workspace layouts" (no issue cited): a future
+    // saved layout version recovers safe defaults, and saving over the unmodified original project is refused.
+    // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
+    [ Fact( DisplayName = "Future saved layout versions recover safely and protect the unmodified original project" ) ]
+    public async Task FutureLayout()
+    {
+        var project = new ReviewProject
+        {
+            After = await Sample( "revision.epub" )
+        };
+        project.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ] = WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit );
+        var loaded = await ReopenFutureWorkspace( project, workspace => workspace[ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 );
+        Assert.Contains( loaded.LoadWarnings, message => message.Contains( "saved workspace layout" ) );
+        Assert.False( loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ].Tools.BottomVisible );
+    }
+
+    [ Fact( DisplayName = "Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture" ) ]
+    public void LanguageTags()
+    {
+        var culture = CultureInfo.CurrentCulture;
+        var ui = CultureInfo.CurrentUICulture;
+        foreach ( var ( input, expected ) in new[]
+        {
+            ( "SR-latn-rs", "sr-Latn-RS" ),
+            ( "sr-CYRL", "sr-Cyrl" ),
+            ( "zh-hant-tw", "zh-Hant-TW" ),
+            ( "es-419", "es-419" ),
+            ( "sl-rozaj-biske-1994", "sl-rozaj-biske-1994" ),
+            ( "EN-us-U-CA-gregory-X-PROOF", "en-US-u-ca-gregory-x-proof" ),
+            ( "x-Editor", "x-editor" ),
+            ( "I-KLINGON", "i-klingon" ),
+            ( "SGN-be-fr", "sgn-BE-FR" ),
+            ( "de-CH-1901", "de-CH-1901" ),
+            ( "ZH-yue-hk", "zh-yue-HK" ),
+            ( "ABCD-latn", "abcd-Latn" ),
+            ( "sr-X-A-b", "sr-x-a-b" )
+        }
+
+        )
+        {
+            Assert.True( LanguageTag.Normalize( input ) == expected, input );
+        }
+
+        foreach ( var input in new[]
+        {
+            "",
+            "sr_RS",
+            "sr--Latn",
+            "en-",
+            " sr-Latn",
+            "sr-Latn ",
+            "en-ＵＳ",
+            "e",
+            "x",
+            "en-u",
+            "en-u-ca-u-nu",
+            "sl-rozaj-ROZAJ",
+            "en-x",
+            "x-editorial",
+            "en-x-editorial",
+            "en-a-1",
+            "en-US-a-foo-a-bar",
+            "zh-yue-yue-yue-yue",
+            "en-Latn-Latn",
+            "1en",
+            new string ( 'a', 256 )
+        }
+
+        )
+        {
+            var rejected = false;
+            try
+            {
+                LanguageTag.Normalize( input );
+            }
+            catch ( InvalidDataException )
+            {
+                rejected = true;
+            }
+
+            Assert.True( rejected, input );
+        }
+
+        Assert.True( ReferenceEquals( culture, CultureInfo.CurrentCulture ) && ReferenceEquals( ui, CultureInfo.CurrentUICulture ) );
+    }
+
+    // Issue #173 (CODE-02): Code and Split keep resource-local folding, guide, indentation and word-wrap preferences;
+    // this protects the preferences restored from saved and older workspaces. The bounds of the fold analysis that
+    // this check also covered moved with the analysis to the SourceEditing package (#644, SourceEditingSuite.Layout.cs).
+    [ Fact( DisplayName = "Workspaces restore resource-local source editing preferences" ) ]
+    public async Task RestoredWorkspace()
+    {
+        var book = await Sample( "revision.epub" );
+        var state = new WorkspaceState();
+        var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
+        view.SourceWordWrap = true;
+        view.SourceIndentationSize = 999;
+        view.SourceTabsToSpaces = false;
+        view.SourceFolding = true;
+        view.SourceIndentationGuides = true;
+        view.SourceMatchBrackets = false;
+        var restored = WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
+        Assert.True( restored is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
+        Assert.Equal( 999, view.SourceIndentationSize );
+        var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
+        var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
+        Assert.True( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
+        await WithReopenedProjectAsync( new ReviewProject
+        {
+            After = book,
+            Workspace = state
+        },
+            project =>
+        {
+            var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
+            Assert.True( !project.RequiresCompatibilityCopy
+                && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
+        } );
+    }
+
+    // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
+    // project reopens moved HTML, EPUB, optional PDF and Edit-only sessions after all its input files are removed.
+    [ Fact( DisplayName = "Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed" ) ]
+    public async Task PortableProject()
+    {
+        var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
+        var inputs = Path.Combine( directory, "inputs" );
+        var packages = Path.Combine( directory, "packages" );
+        var moved = Path.Combine( directory, "moved" );
+        Directory.CreateDirectory( Path.Combine( inputs, "assets" ) );
+        Directory.CreateDirectory( packages );
+        Directory.CreateDirectory( moved );
+        try
+        {
+            await File.WriteAllTextAsync( Path.Combine( inputs, "baseline.html" ), "<html><head><title>Portable baseline</title><link rel='stylesheet' href='assets/book.css'/></head><body><p class='hidden'>Hidden original</p><p id='text'>Portable čćж original</p><img src='assets/pixel.png' alt='Pixel'/></body></html>", cancellationToken: TestContext.Current.CancellationToken );
+            await File.WriteAllTextAsync( Path.Combine( inputs, "assets/book.css" ), ".hidden { display:none; }", cancellationToken: TestContext.Current.CancellationToken );
+            await File.WriteAllBytesAsync( Path.Combine( inputs, "assets/pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ), cancellationToken: TestContext.Current.CancellationToken );
+            File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "baseline.epub" ) );
+            File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "revision.epub" ) );
+            File.Copy( Path.Combine( SamplesDirectory, "source.pdf" ), Path.Combine( inputs, "scan.pdf" ) );
+            var html = await Book.LoadAsync( Path.Combine( inputs, "baseline.html" ), ct: TestContext.Current.CancellationToken );
+            var epub = await Book.LoadAsync( Path.Combine( inputs, "baseline.epub" ), ct: TestContext.Current.CancellationToken );
+            var revision = await Book.LoadAsync( Path.Combine( inputs, "revision.epub" ), ct: TestContext.Current.CancellationToken );
+            var pdf = await File.ReadAllBytesAsync( Path.Combine( inputs, "scan.pdf" ), cancellationToken: TestContext.Current.CancellationToken );
+            var cases = new[]
+            {
+                ( "html-compare", html, true, false ),
+                ( "html-pdf", html, true, true ),
+                ( "epub-compare", epub, true, false ),
+                ( "epub-pdf", epub, true, true ),
+                ( "edit-only", null, true, false ),
+                ( "edit-pdf", null, true, true ),
+                ( "original-only", html, false, false )
+            };
+            var expected = new Dictionary<string, ReviewProject>();
+            foreach ( var ( name, before, hasRevision, hasPdf ) in cases )
+            {
                 var project = new ReviewProject
                 {
                     Before = before,
-                    After = after,
-                    PdfContent = [ .. pdf ],
-                    PdfName = "versioned-scan.pdf",
-                    PdfPage = 2,
-                    Options = options,
-                    Reviewed = [ change.Fingerprint ],
-                    PdfRegions = [ region ],
-                    PdfVerifications = [ proof ],
-                    PageMapping = new()
+                    After = hasRevision ? revision : null,
+                    PdfContent = hasPdf ? [ .. pdf ] : default,
+                    PdfName = hasPdf ? "scan.pdf" : null,
+                    Workspace = new()
                     {
-                        Offset = 3,
-                        Anchors = [ new( marker.Key, 2 ) ]
+                        Mode = before is null ? WorkMode.Edit : WorkMode.Compare,
+                        ActiveSide = hasRevision ? BookSide.Revision : BookSide.Original
                     },
-                    Profile = defaults with
-                    {
-                        AllowedClasses = ValidationProfile.Set( defaults.AllowedClasses.Append( "editorial-note" ) ),
-                        AllowedCssProperties = ValidationProfile.Set( defaults.AllowedCssProperties.Where( name => name != "letter-spacing" ) ),
-                        AllowInlineStyles = true
-                    }
+                    Reviewed = [ "proof-state" ]
                 };
-                var state = project.Workspace;
-                state.Mode = WorkMode.Compare;
-                state.ThreeWay = true;
-                state.ActiveSide = BookSide.Revision;
-                state.ActivePath = "book.xhtml";
-                state.Editor = EditorView.Split;
-                state.ViewFor( BookSide.Original, "original.html" ).Editor = EditorView.Code;
-                var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
-                view.Editor = EditorView.Split;
-                view.ActiveSubview = EditorView.Code;
-                view.Selection = new( new( BookSide.Revision, "book.xhtml" )
-                {
-                    SourceOffset = 20
-                }, new( BookSide.Revision, "book.xhtml" )
-                {
-                    SourceOffset = 8
-                } );
-                view.CodeReading = new( new( BookSide.Revision, "book.xhtml" )
-                {
-                    SourceOffset = 8
-                }, .25 );
-                view.DesignReading = new( new( BookSide.Revision, "book.xhtml", "page1" ), .5 );
-                state.ViewFor( BookSide.Revision, "nav.xhtml" ).Editor = EditorView.Code;
-                state.OpenDocuments[ BookSide.Revision ] = [ "nav.xhtml", "book.xhtml", "nav.xhtml", "missing.xhtml" ];
-                state.PdfView = new()
-                {
-                    Page = 2,
-                    Zoom = 1.3,
-                    FitWidth = false,
-                    ViewportX = .2,
-                    ViewportY = .4
-                };
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                try
-                {
-                    await project.SaveAsync( path );
-                    await using ( var zip = await ZipFile.OpenReadAsync( path ) )
-                    {
-                        using ( var json = await JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() ) )
-                        {
-                            Check( json.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && json.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == WorkspaceState.CurrentVersion );
-                        }
-                    }
+                expected.Add( name, project );
+                await project.SaveAsync( Path.Combine( packages, name + ".bookproof" ), cancellationToken: TestContext.Current.CancellationToken );
+            }
 
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } && loaded.Reviewed.SetEquals( project.Reviewed ) && loaded.PdfVerifications.Single() == proof && loaded.PdfRegions.Single() == region && loaded.PageMapping.Offset == 3 && loaded.PageMapping.Anchors.SequenceEqual( project.PageMapping.Anchors ) && loaded.Profile.AllowedClasses.SetEquals( project.Profile.AllowedClasses ) && loaded.Profile.AllowedCssProperties.SetEquals( project.Profile.AllowedCssProperties ) && loaded.Profile.AllowInlineStyles && loaded.Options == options );
-                    var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
-                    Check( restored is { Editor: EditorView.Split, ActiveSubview: EditorView.Code } && restored.Selection!.Anchor.SourceOffset == 20 && restored.Selection.Active.SourceOffset == 8 && restored.CodeReading?.Fraction == .25 && restored.DesignReading?.Fraction == .5 && loaded.Workspace.Documents.ContainsKey( "Revision:nav.xhtml" ) && loaded.Workspace.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "nav.xhtml", "book.xhtml" } ) && loaded.Workspace.PdfView is { ViewportY: .4, Zoom: 1.3 } );
-                    Check( loaded.PdfContent.SequenceEqual( pdf ) && before.Resources.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && after.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && ComparisonEngine.Compare( loaded.Before!, loaded.After!, loaded.Options ).Changes.Select( item => item.Fingerprint ).SequenceEqual( comparison.Changes.Select( item => item.Fingerprint ) ) );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-        // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
-        // invalid profile collections, calibration entries and comparison scope are rejected before any file changes.
-        // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
-        await Test( "Versioned review state rejects invalid profile collections calibration entries and comparison scope before changing files",
-            async () =>
+            Directory.Delete( inputs, true );
+            foreach ( var ( name, project ) in expected )
             {
-                foreach ( var field in new[]
-                         {
-                             "AllowedElements",
-                             "AllowedAttributes",
-                             "AllowedClasses",
-                             "AllowedCssProperties",
-                             "AllowedMetadata",
-                             "AllowedMetadataProperties",
-                             "null-anchor",
-                             "unknown-scope"
-                         } )
+                var path = Path.Combine( moved, name + ".bookproof" );
+                File.Move( Path.Combine( packages, name + ".bookproof" ), path );
+                var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+                Assert.True( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } && loaded.Reviewed.Contains( "proof-state" ), name );
+                foreach ( var pair in new[]
                 {
-                    var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                    try
-                    {
-                        await new ReviewProject().SaveAsync( path );
-                        var bytes = await RewriteProjectJson( path,
-                            json =>
-                            {
-                                switch ( field )
-                                {
-                                    case "null-anchor":
-                                        json[ "Mapping" ]![ "Anchors" ] = new JsonArray( ( JsonNode? ) null );
-                                        break;
-                                    case "unknown-scope":
-                                        json[ "Options" ]![ "Scope" ] = 999;
-                                        break;
-                                    default:
-                                        json[ "Profile" ]![ field ] = null;
-                                        break;
-                                }
-                            } );
-                        var rejected = false;
-                        try
-                        {
-                            await ReviewProject.LoadAsync( path );
-                        }
-                        catch ( InvalidDataException ex )
-                        {
-                            rejected = ex.Message.Contains( field switch
-                            {
-                                "null-anchor" => "calibration anchor",
-                                "unknown-scope" => "comparison scope",
-                                _ => field
-                            } ) && ex.Message.Contains( "not been opened or changed" );
-                        }
-                        Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ), field );
-                    }
-                    finally
-                    {
-                        File.Delete( path );
-                    }
-                }
-            } );
-
-        await Test( "Workspace layout slots normalize and isolate sizes tabs source renderers and defaults without touching document state",
-            async () =>
-            {
-                var state = new WorkspaceState
-                {
-                    Mode = WorkMode.Compare,
-                    Flow = DocumentFlow.Continuous,
-                    Scope = BookViewScope.EntireEpub
-                };
-                var preset = WorkspaceLayouts.Default( WorkspaceLayoutKind.Compare );
-                preset.NavigatorPinned = true;
-                preset.Tools.NavigatorWidth = 999;
-                preset.Tools.InspectorWidth = double.NaN;
-                preset.Tools.BottomHeight = - 5;
-                preset.Tools.ToolTab = ( BottomTool ) 99;
-                preset.TwoWayWeights = [ 1, 3 ];
-                preset.Sources[ BookSide.Revision ] = new()
-                {
-                    Editor = EditorView.Split,
-                    Stacked = true,
-                    SplitRatio = 99
-                };
-                state.LayoutPresets[ WorkspaceLayoutKind.Compare ] = preset;
-                var normal = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
-                var copy = normal[ WorkspaceLayoutKind.Compare ];
-                Check( copy.Tools is { NavigatorWidth: 520, InspectorWidth: 250, BottomHeight: 90, ToolTab: BottomTool.PdfAlignment } && copy.TwoWayWeights.SequenceEqual( new[] { .25, .75 } ) && copy.Sources[ BookSide.Revision ].SplitRatio == .85 );
-                copy.Tools.NavigatorWidth = 200;
-                copy.Sources[ BookSide.Revision ].Editor = EditorView.Code;
-                Check( preset.Tools.NavigatorWidth == 999 && preset.Sources[ BookSide.Revision ].Editor == EditorView.Split );
-                Check( !WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.BottomVisible && WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.NavigatorTab == NavigatorTool.Book && WorkspaceLayouts.Default( WorkspaceLayoutKind.PdfCompare ).InspectorHidden && WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.Compare );
-                state.ThreeWay = true;
-                Check( WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.PdfCompare );
-                state.Mode = WorkMode.Edit;
-                Check( WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.Edit );
-                var book = await Sample( "revision.epub" );
-                var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-                state.ToolLayout = new()
-                {
-                    NavigatorWidth = 310,
-                    InspectorWidth = 280,
-                    BottomHeight = 230,
-                    NavigatorTab = NavigatorTool.Book,
-                    InspectorTab = InspectorTab.Css,
-                    ToolTab = BottomTool.Find
-                };
-                state.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom = 1.7;
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                // Serialize normalized values: nonfinite view inputs are never written into a project.
-                state.LayoutPresets = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
-                try
-                {
-                    await new ReviewProject
-                    {
-                        After = book,
-                        Workspace = state
-                    }.SaveAsync( path );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( !loaded.RequiresCompatibilityCopy && loaded.Workspace.ToolLayout!.NavigatorWidth == 310 && loaded.Workspace.ToolLayout.ToolTab == BottomTool.Find && loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Compare ].Sources[ BookSide.Revision ].Stacked && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.7 && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-        // Introduced by 921241d4 "Add project-scoped Edit Compare and PDF workspace layouts" (no issue cited): a future
-        // saved layout version recovers safe defaults, and saving over the unmodified original project is refused.
-        // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
-        await Test( "Future saved layout versions recover safely and protect the unmodified original project",
-            async () =>
-            {
-                var project = new ReviewProject
-                {
-                    After = await Sample( "revision.epub" )
-                };
-                project.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ] = WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit );
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                try
-                {
-                    await project.SaveAsync( path );
-                    var original = await RewriteProjectJson( path, json => json[ "Workspace" ]![ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Any( message => message.Contains( "saved workspace layout" ) ) && !loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ].Tools.BottomVisible );
-                    var rejected = false;
-                    try
-                    {
-                        await loaded.SaveAsync( path );
-                    }
-                    catch ( InvalidOperationException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( original ) );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-        await Test( "Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture",
-            () =>
-            {
-                var culture = CultureInfo.CurrentCulture;
-                var ui = CultureInfo.CurrentUICulture;
-                foreach ( var ( input, expected ) in new[]
-                         {
-                             ( "SR-latn-rs", "sr-Latn-RS" ),
-                             ( "sr-CYRL", "sr-Cyrl" ),
-                             ( "zh-hant-tw", "zh-Hant-TW" ),
-                             ( "es-419", "es-419" ),
-                             ( "sl-rozaj-biske-1994", "sl-rozaj-biske-1994" ),
-                             ( "EN-us-U-CA-gregory-X-PROOF", "en-US-u-ca-gregory-x-proof" ),
-                             ( "x-Editor", "x-editor" ),
-                             ( "I-KLINGON", "i-klingon" ),
-                             ( "SGN-be-fr", "sgn-BE-FR" ),
-                             ( "de-CH-1901", "de-CH-1901" ),
-                             ( "ZH-yue-hk", "zh-yue-HK" ),
-                             ( "ABCD-latn", "abcd-Latn" ),
-                             ( "sr-X-A-b", "sr-x-a-b" )
-                         } )
-                {
-                    Check( LanguageTag.Normalize( input ) == expected, input );
+                    ( project.Before, loaded.Before ),
+                    ( project.After, loaded.After )
                 }
 
-                foreach ( var input in new[]
-                         {
-                             "",
-                             "sr_RS",
-                             "sr--Latn",
-                             "en-",
-                             " sr-Latn",
-                             "sr-Latn ",
-                             "en-ＵＳ",
-                             "e",
-                             "x",
-                             "en-u",
-                             "en-u-ca-u-nu",
-                             "sl-rozaj-ROZAJ",
-                             "en-x",
-                             "x-editorial",
-                             "en-x-editorial",
-                             "en-a-1",
-                             "en-US-a-foo-a-bar",
-                             "zh-yue-yue-yue-yue",
-                             "en-Latn-Latn",
-                             "1en",
-                             new string( 'a', 256 )
-                         } )
+                )
                 {
-                    var rejected = false;
-                    try
-                    {
-                        LanguageTag.Normalize( input );
-                    }
-                    catch ( InvalidDataException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected, input );
+                    Assert.True( pair.Item1 is null == pair.Item2 is null, name );
+                    if ( pair.Item1 is null )
+                        continue;
+                    Assert.True( pair.Item2!.Name == pair.Item1.Name
+                        && pair.Item2.IsEpub == pair.Item1.IsEpub
+                        && pair.Item2.SourcePath is null
+                        && pair.Item1.Resources.Count == pair.Item2.Resources.Count
+                        && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
+                        name + " resource bytes" );
                 }
-                Check( ReferenceEquals( culture, CultureInfo.CurrentCulture ) && ReferenceEquals( ui, CultureInfo.CurrentUICulture ) );
-                return Task.CompletedTask;
-            } );
-        // Issue #173 (CODE-02): Code and Split keep resource-local folding, guide, indentation and word-wrap preferences;
-        // this protects the preferences restored from saved and older workspaces. The bounds of the fold analysis that
-        // this check also covered moved with the analysis to the SourceEditing package (#644, SourceEditingSuite.Layout.cs).
-        await Test( "Workspaces restore resource-local source editing preferences",
-            async () =>
-            {
-                var book = await Sample( "revision.epub" );
-                var state = new WorkspaceState();
-                var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
-                view.SourceWordWrap = true;
-                view.SourceIndentationSize = 999;
-                view.SourceTabsToSpaces = false;
-                view.SourceFolding = true;
-                view.SourceIndentationGuides = true;
-                view.SourceMatchBrackets = false;
-                var restored = WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
-                Check( restored is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
-                Check( view.SourceIndentationSize == 999 );
-                var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
-                var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
-                Check( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                try
-                {
-                    await new ReviewProject
-                    {
-                        After = book,
-                        Workspace = state
-                    }.SaveAsync( path );
-                    var project = await ReviewProject.LoadAsync( path );
-                    var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
-                    Check( !project.RequiresCompatibilityCopy && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-        // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
-        // project reopens moved HTML, EPUB, optional PDF and Edit-only sessions after all its input files are removed.
-        await Test( "Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed",
-            async () =>
-            {
-                var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
-                var inputs = Path.Combine( directory, "inputs" );
-                var packages = Path.Combine( directory, "packages" );
-                var moved = Path.Combine( directory, "moved" );
-                Directory.CreateDirectory( Path.Combine( inputs, "assets" ) );
-                Directory.CreateDirectory( packages );
-                Directory.CreateDirectory( moved );
-                try
-                {
-                    await File.WriteAllTextAsync( Path.Combine( inputs, "baseline.html" ), "<html><head><title>Portable baseline</title><link rel='stylesheet' href='assets/book.css'/></head><body><p class='hidden'>Hidden original</p><p id='text'>Portable čćж original</p><img src='assets/pixel.png' alt='Pixel'/></body></html>" );
-                    await File.WriteAllTextAsync( Path.Combine( inputs, "assets/book.css" ), ".hidden { display:none; }" );
-                    await File.WriteAllBytesAsync( Path.Combine( inputs, "assets/pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ) );
-                    File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "baseline.epub" ) );
-                    File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "revision.epub" ) );
-                    File.Copy( Path.Combine( SamplesDirectory, "source.pdf" ), Path.Combine( inputs, "scan.pdf" ) );
-                    var html = await Book.LoadAsync( Path.Combine( inputs, "baseline.html" ) );
-                    var epub = await Book.LoadAsync( Path.Combine( inputs, "baseline.epub" ) );
-                    var revision = await Book.LoadAsync( Path.Combine( inputs, "revision.epub" ) );
-                    var pdf = await File.ReadAllBytesAsync( Path.Combine( inputs, "scan.pdf" ) );
-                    var cases = new[]
-                    {
-                        ( "html-compare", html, true, false ),
-                        ( "html-pdf", html, true, true ),
-                        ( "epub-compare", epub, true, false ),
-                        ( "epub-pdf", epub, true, true ),
-                        ( "edit-only", null, true, false ),
-                        ( "edit-pdf", null, true, true ),
-                        ( "original-only", html, false, false )
-                    };
-                    var expected = new Dictionary<string, ReviewProject>();
-                    foreach ( var ( name, before, hasRevision, hasPdf ) in cases )
-                    {
-                        var project = new ReviewProject
-                        {
-                            Before = before,
-                            After = hasRevision ? revision : null,
-                            PdfContent = hasPdf ? [ .. pdf ] : default,
-                            PdfName = hasPdf ? "scan.pdf" : null,
-                            Workspace = new()
-                            {
-                                Mode = before is null ? WorkMode.Edit : WorkMode.Compare,
-                                ActiveSide = hasRevision ? BookSide.Revision : BookSide.Original
-                            },
-                            Reviewed = [ "proof-state" ]
-                        };
-                        expected.Add( name, project );
-                        await project.SaveAsync( Path.Combine( packages, name + ".bookproof" ) );
-                    }
-                    Directory.Delete( inputs, true );
-                    foreach ( var ( name, project ) in expected )
-                    {
-                        var path = Path.Combine( moved, name + ".bookproof" );
-                        File.Move( Path.Combine( packages, name + ".bookproof" ), path );
-                        var loaded = await ReviewProject.LoadAsync( path );
-                        Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } && loaded.Reviewed.Contains( "proof-state" ), name );
-                        foreach ( var pair in new[]
-                                 {
-                                     ( project.Before, loaded.Before ),
-                                     ( project.After, loaded.After )
-                                 } )
-                        {
-                            Check( pair.Item1 is null == pair.Item2 is null, name );
-                            if ( pair.Item1 is null )
-                                continue;
-                            Check( pair.Item2!.Name == pair.Item1.Name && pair.Item2.IsEpub == pair.Item1.IsEpub && pair.Item2.SourcePath is null && pair.Item1.Resources.Count == pair.Item2.Resources.Count && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
-                                name + " resource bytes" );
-                        }
-                        Check( project.PdfContent.IsDefault ? loaded.PdfContent.IsDefault : loaded.PdfContent.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
-                        if ( project.Before == html )
-                        {
-                            Check( !TextProjection.Build( loaded.Before!, new CompareOptions() ).Text.Contains( "Hidden original" ) && loaded.Before!.Resources.ContainsKey( "assets/pixel.png" ) );
-                        }
 
-                        if ( project.Before is null )
-                        {
-                            Check( loaded is { Workspace: { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision }, Before: null } );
-                        }
+                Assert.True( project.PdfContent.IsDefault ? loaded.PdfContent.IsDefault : loaded.PdfContent.SequenceEqual( pdf )
+                    && loaded.PdfName == "scan.pdf", name + " PDF" );
+                if ( project.Before == html )
+                {
+                    Assert.True( !DefaultProjection( loaded.Before! ).Text.Contains( "Hidden original" )
+                        && loaded.Before!.Resources.ContainsKey( "assets/pixel.png" ) );
+                }
 
-                        await using var zip = await ZipFile.OpenReadAsync( path );
-                        Check( zip.GetEntry( "before.bin" ) is not null == project.Before is not null && zip.GetEntry( "after.bin" ) is not null == project.After is not null && zip.GetEntry( "source.pdf" ) is not null != project.PdfContent.IsDefault,
-                            name + " payloads" );
-                    }
-                }
-                finally
+                if ( project.Before is null )
                 {
-                    Directory.Delete( directory, true );
+                    Assert.True( loaded is { Workspace: { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision }, Before: null } );
                 }
-            } );
-        // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
-        // unsupported, ambiguous and malformed manifests are rejected without changing the file. Issue #512 (TD-65): the
-        // manifest is rewritten through the asynchronous RewriteProjectJson fixture.
-        await Test( "Project compatibility rejects unsupported ambiguous and malformed manifests without changing files",
-            async () =>
+
+                await using var zip = await ZipFile.OpenReadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+                Assert.True( zip.GetEntry( "before.bin" ) is not null == project.Before is not null
+                    && zip.GetEntry( "after.bin" ) is not null == project.After is not null
+                    && zip.GetEntry( "source.pdf" ) is not null != project.PdfContent.IsDefault,
+                    name + " payloads" );
+            }
+        }
+        finally
+        {
+            Directory.Delete( directory, true );
+        }
+    }
+
+    // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
+    // unsupported, ambiguous and malformed manifests are rejected without changing the file. Issue #512 (TD-65): the
+    // manifest is rewritten through the asynchronous RewriteProjectJson fixture.
+    [ Fact( DisplayName = "Project compatibility rejects unsupported ambiguous and malformed manifests without changing files" ) ]
+    public async Task ProjectCompatibility()
+    {
+        var project = new ReviewProject
+        {
+            After = await Html( "<p>Book</p>" )
+        };
+        await WithTemporaryProjectAsync( async path =>
+        {
+            foreach ( var kind in new[]
             {
-                var project = new ReviewProject
+                "future",
+                "zero",
+                "missing",
+                "string",
+                "null-state",
+                "unknown-state",
+                "null-citations",
+                "missing-citation-schema",
+                "future-citation-schema",
+                "malformed",
+                "duplicate-field",
+                "duplicate-nested",
+                "duplicate-entry",
+                "unsafe-entry"
+            }
+
+            )
+            {
+                await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+                var original = await RewriteProjectJson( path,
+                    node =>
                 {
-                    After = await Html( "<p>Book</p>" )
-                };
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+                    switch ( kind )
+                    {
+                        case "future":
+                            node[ "Version" ] = 999;
+                            break;
+                        case "zero":
+                            node[ "Version" ] = 0;
+                            break;
+                        case "missing":
+                            node.Remove( "Version" );
+                            break;
+                        case "string":
+                            node[ "Version" ] = "2";
+                            break;
+                        case "null-state":
+                            node[ "Profile" ] = null;
+                            break;
+                        case "unknown-state":
+                            node[ "Profile" ]![ "FutureRule" ] = true;
+                            break;
+                        case "null-citations":
+                            node[ "Citations" ] = null;
+                            break;
+                        case "missing-citation-schema":
+                            node[ "Citations" ]!.AsObject().Remove( "SchemaVersion" );
+                            break;
+                        case "future-citation-schema":
+                            node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
+                            break;
+                    }
+                },
+                    json => kind switch
+                {
+                    "malformed" => "{",
+                    "duplicate-field" => json.Insert( 1, "\"version\":2," ),
+                    "duplicate-nested" => json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," ),
+                    _ => json
+                },
+                    zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask );
+                var rejected = false;
                 try
                 {
-                    foreach ( var kind in new[]
-                             {
-                                 "future",
-                                 "zero",
-                                 "missing",
-                                 "string",
-                                 "null-state",
-                                 "unknown-state",
-                                 "null-citations",
-                                 "missing-citation-schema",
-                                 "future-citation-schema",
-                                 "malformed",
-                                 "duplicate-field",
-                                 "duplicate-nested",
-                                 "duplicate-entry",
-                                 "unsafe-entry"
-                             } )
-                    {
-                        await project.SaveAsync( path );
-                        var original = await RewriteProjectJson( path,
-                            node =>
-                            {
-                                switch ( kind )
-                                {
-                                    case "future":
-                                        node[ "Version" ] = 999;
-                                        break;
-                                    case "zero":
-                                        node[ "Version" ] = 0;
-                                        break;
-                                    case "missing":
-                                        node.Remove( "Version" );
-                                        break;
-                                    case "string":
-                                        node[ "Version" ] = "2";
-                                        break;
-                                    case "null-state":
-                                        node[ "Profile" ] = null;
-                                        break;
-                                    case "unknown-state":
-                                        node[ "Profile" ]![ "FutureRule" ] = true;
-                                        break;
-                                    case "null-citations":
-                                        node[ "Citations" ] = null;
-                                        break;
-                                    case "missing-citation-schema":
-                                        node[ "Citations" ]!.AsObject().Remove( "SchemaVersion" );
-                                        break;
-                                    case "future-citation-schema":
-                                        node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
-                                        break;
-                                }
-                            },
-                            json => kind switch
-                            {
-                                "malformed" => "{",
-                                "duplicate-field" => json.Insert( 1, "\"version\":2," ),
-                                "duplicate-nested" => json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," ),
-                                _ => json
-                            },
-                            zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask );
-                        var rejected = false;
-                        try
-                        {
-                            await ReviewProject.LoadAsync( path );
-                        }
-                        catch ( InvalidDataException ex )
-                        {
-                            rejected = true;
-                            Check( ex.Message.Length > 30 && ( kind != "future" || ex.Message.Contains( "999" ) && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
-                        }
-                        Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( original ), kind );
-                    }
+                    await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 }
-                finally
+                catch ( InvalidDataException ex )
                 {
-                    File.Delete( path );
+                    rejected = true;
+                    Assert.True( ex.Message.Length > 30
+                        && ( kind != "future"
+                        || ex.Message.Contains( "999" )
+                        && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
                 }
-            } );
-        // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
-        // unknown top-level settings and attachments survive repeated saves. Issue #512 (TD-65): the manifest is rewritten
-        // through the asynchronous RewriteProjectJson fixture.
-        await Test( "Project compatibility retains unknown top-level settings and attachments through repeated saves",
-            async () =>
+
+                Assert.True( rejected
+                    && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ), kind );
+            }
+        } );
+    }
+
+    // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
+    // unknown top-level settings and attachments survive repeated saves. Issue #512 (TD-65): the manifest is rewritten
+    // through the asynchronous RewriteProjectJson fixture.
+    [ Fact( DisplayName = "Project compatibility retains unknown top-level settings and attachments through repeated saves" ) ]
+    public async Task ProjectCompatibilityWarning()
+    {
+        var project = new ReviewProject
+        {
+            After = await Html( "<p id='x'>Book</p>" ),
+            Reviewed = [ "reviewed" ],
+            PageMapping = new()
             {
-                var project = new ReviewProject
-                {
-                    After = await Html( "<p id='x'>Book</p>" ),
-                    Reviewed = [ "reviewed" ],
-                    PageMapping = new()
-                    {
-                        Offset = 4
-                    }
-                };
-                var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
-                Directory.CreateDirectory( directory );
-                var path = Path.Combine( directory, "input.bookproof" );
-                var copy = Path.Combine( directory, "copy.bookproof" );
-                var attachment = new byte[] { 0, 1, 255, 17 };
+                Offset = 4
+            }
+        };
+        var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
+        Directory.CreateDirectory( directory );
+        var path = Path.Combine( directory, "input.bookproof" );
+        var copy = Path.Combine( directory, "copy.bookproof" );
+        var attachment = new byte[] { 0, 1, 255, 17 };
+        try
+        {
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ), changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } );
+            await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            loaded = await ReviewProject.LoadAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            await using var saved = await ZipFile.OpenReadAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            using var document = await JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken ), cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( document.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion
+                && document.RootElement.GetProperty( "FutureOptionalData" ).GetProperty( "nested" )[ 1 ].GetString() == "Unicode čćж" );
+            await using var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken );
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync( memory, TestContext.Current.CancellationToken );
+            Assert.True( memory.ToArray().SequenceEqual( attachment ) );
+            Assert.True( loaded.Reviewed.Contains( "reviewed" )
+                && loaded.PageMapping.Offset == 4
+                && loaded.After!.Resources.All( r => project.After.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+        }
+        finally
+        {
+            Directory.Delete( directory, true );
+        }
+    }
+
+    // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited): a
+    // recovered project refuses saving over its input or a symlink alias of it and allows an explicit copy. Issue #512
+    // (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
+    [ Fact( DisplayName = "Project compatibility recovery protects its input and symlink aliases while allowing an explicit copy" ) ]
+    public async Task ProjectCompatibilityRefusal()
+    {
+        var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
+        Directory.CreateDirectory( directory );
+        var path = Path.Combine( directory, "future-workspace.bookproof" );
+        var copy = Path.Combine( directory, "copy.bookproof" );
+        try
+        {
+            var project = new ReviewProject
+            {
+                After = await Html( "<p>Book</p>" ),
+                Reviewed = [ "retained" ]
+            };
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17 );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded.RequiresCompatibilityCopy
+                && loaded.LoadWarnings.Last().Contains( "different filename" )
+                && loaded.Reviewed.Contains( "retained" ) );
+            var destinations = new List<string>
+            {
+                path,
+                Path.Combine( directory, ".", Path.GetFileName( path ) )
+            };
+            if ( !OperatingSystem.IsWindows() )
+            {
+                var alias = Path.Combine( directory, "alias.bookproof" );
+                File.CreateSymbolicLink( alias, path );
+                destinations.Add( alias );
+            }
+
+            foreach ( var destination in destinations )
+            {
+                var rejected = false;
                 try
                 {
-                    await project.SaveAsync( path );
-                    await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ),
-                        changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } );
-                    await loaded.SaveAsync( copy );
-                    loaded = await ReviewProject.LoadAsync( copy );
-                    await loaded.SaveAsync( copy );
-                    await using var saved = await ZipFile.OpenReadAsync( copy );
-                    using var document = await JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync() );
-                    Check( document.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && document.RootElement.GetProperty( "FutureOptionalData" ).GetProperty( "nested" )[ 1 ].GetString() == "Unicode čćж" );
-                    await using var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync();
-                    using var memory = new MemoryStream();
-                    await stream.CopyToAsync( memory );
-                    Check( memory.ToArray().SequenceEqual( attachment ) );
-                    Check( loaded.Reviewed.Contains( "reviewed" ) && loaded.PageMapping.Offset == 4 && loaded.After!.Resources.All( r => project.After.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+                    await loaded.SaveAsync( destination, cancellationToken: TestContext.Current.CancellationToken );
                 }
-                finally
+                catch ( InvalidOperationException ex )
                 {
-                    Directory.Delete( directory, true );
+                    rejected = ex.Message.Contains( "compatibility copy" );
                 }
-            } );
-        // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited): a
-        // recovered project refuses saving over its input or a symlink alias of it and allows an explicit copy. Issue #512
-        // (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
-        await Test( "Project compatibility recovery protects its input and symlink aliases while allowing an explicit copy",
-            async () =>
-            {
-                var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
-                Directory.CreateDirectory( directory );
-                var path = Path.Combine( directory, "future-workspace.bookproof" );
-                var copy = Path.Combine( directory, "copy.bookproof" );
-                try
-                {
-                    var project = new ReviewProject
-                    {
-                        After = await Html( "<p>Book</p>" ),
-                        Reviewed = [ "retained" ]
-                    };
-                    await project.SaveAsync( path );
-                    var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17 );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Last().Contains( "different filename" ) && loaded.Reviewed.Contains( "retained" ) );
-                    var destinations = new List<string>
-                    {
-                        path,
-                        Path.Combine( directory, ".", Path.GetFileName( path ) )
-                    };
-                    if ( !OperatingSystem.IsWindows() )
-                    {
-                        var alias = Path.Combine( directory, "alias.bookproof" );
-                        File.CreateSymbolicLink( alias, path );
-                        destinations.Add( alias );
-                    }
-                    foreach ( var destination in destinations )
-                    {
-                        var rejected = false;
-                        try
-                        {
-                            await loaded.SaveAsync( destination );
-                        }
-                        catch ( InvalidOperationException ex )
-                        {
-                            rejected = ex.Message.Contains( "compatibility copy" );
-                        }
-                        Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( original ) && !Directory.GetFiles( directory, "*.tmp" ).Any() );
-                    }
-                    await loaded.SaveAsync( copy );
-                    var restored = await ReviewProject.LoadAsync( copy );
-                    Check( !restored.RequiresCompatibilityCopy && restored.Reviewed.Contains( "retained" ) && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( original ) );
-                }
-                finally
-                {
-                    Directory.Delete( directory, true );
-                }
-            } );
-        // Issue #498 (TD-51): saved workspaces are read against their nullable annotations. Optional members default, an
-        // unreadable list entry is dropped alone, and a required member that is null makes the workspace settings invalid
-        // without changing the saved bytes. Issue #512 (TD-65): RewriteWorkspace rewrites the manifest through the
-        // asynchronous RewriteProjectJson fixture. Issue #502 (TD-55): ReopenWithInvalidWorkspace owns the invalid
-        // settings check that the saved docking check shares.
-        await Test( "A saved workspace that omits optional members restores their defaults, drops only unreadable entries and is invalid when a member its annotation requires is null",
-            async () =>
-            {
-                const string body = "<p>First mark</p>";
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-                try
-                {
-                    var book = await Html( body );
-                    var document = book.Documents.Single().Path;
-                    BookBookmark mark = new( "saved", BookSide.Revision, document, 0, 4, Path.GetFileName( document ), book.Documents.Single().Serialize()[ .. 4 ] );
-                    await new ReviewProject
-                    {
-                        After = book,
-                        Reviewed = [ "kept" ]
-                    }.SaveAsync( path );
 
-                    JsonObject Entry( Action<JsonObject> change )
-                    {
-                        var entry = JsonSerializer.SerializeToNode( mark, ValidationProfile.JsonOptions.GetTypeInfo<BookBookmark>() )!.AsObject();
-                        change( entry );
-                        return entry;
-                    }
+                Assert.True( rejected
+                    && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original )
+                    && !Directory.GetFiles( directory, "*.tmp" ).Any() );
+            }
 
-                    await RewriteWorkspace( path,
-                        workspace =>
-                        {
-                            foreach ( var optional in new[]
-                                     {
-                                         "TypographyCorrections", "Docking", "ToolLayout", "Annotations", "ProofingExclusions", "PinnedDocuments", "PrintProfile"
-                                     } )
-                            {
-                                workspace.Remove( optional );
-                            }
+            await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            var restored = await ReviewProject.LoadAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( !restored.RequiresCompatibilityCopy
+                && restored.Reviewed.Contains( "retained" )
+                && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ) );
+        }
+        finally
+        {
+            Directory.Delete( directory, true );
+        }
+    }
 
-                            workspace[ "Bookmarks" ] = new JsonArray( Entry( _ =>
-                                {
-                                } ),
-                                null,
-                                Entry( entry => entry.Remove( "Excerpt" ) ),
-                                Entry( entry => entry[ "Path" ] = null ),
-                                Entry( entry => entry[ "Unknown" ] = 1 ) );
-                        } );
-                    var loaded = await ReviewProject.LoadAsync( path );
-                    Check( loaded.LoadWarnings.Count == 0 && loaded.Workspace.Bookmarks is [ { } restored ] && restored.Id == mark.Id && restored.Excerpt == mark.Excerpt
-                           && loaded.Workspace.Annotations.IsEmpty && loaded.Workspace.TypographyCorrections is { Language: "" } && loaded.Reviewed.Contains( "kept" ),
-                        "Omitted optional members or unreadable entries changed the restored workspace: " + string.Join( "; ", loaded.LoadWarnings ) );
+    // Issue #498 (TD-51): saved workspaces are read against their nullable annotations. Optional members default, an
+    // unreadable list entry is dropped alone, and a required member that is null makes the workspace settings invalid
+    // without changing the saved bytes. Issue #512 (TD-65): RewriteWorkspace rewrites the manifest through the
+    // asynchronous RewriteProjectJson fixture. Issue #502 (TD-55): ReopenWithInvalidWorkspace owns the invalid
+    // settings check that the saved docking check shares.
+    [ Fact( DisplayName = "A saved workspace that omits optional members restores their defaults, drops only unreadable entries and is invalid when a member its annotation requires is null" ) ]
+    public async Task SavedWorkspace()
+    {
+        const string body = "<p>First mark</p>";
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+        try
+        {
+            var book = await Html( body );
+            var document = book.Documents.Single().Path;
+            BookBookmark mark = new( "saved", BookSide.Revision, document, 0, 4, Path.GetFileName( document ), book.Documents.Single().Serialize()[ .. 4 ] );
+            await new ReviewProject
+            {
+                After = book,
+                Reviewed = [ "kept" ]
+            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            JsonObject Entry( Action<JsonObject> change )
+            {
+                var entry = JsonSerializer.SerializeToNode( mark, ValidationProfile.JsonOptions.GetTypeInfo<BookBookmark>() )!.AsObject();
+                change( entry );
+                return entry;
+            }
 
-                    loaded = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
-                    Check( loaded.Workspace.Bookmarks.Count == 0 && loaded.After is not null && loaded.Reviewed.Contains( "kept" ),
-                        "Invalid workspace settings kept their bookmarks or lost the book and its review decisions" );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
-        // Issue #170 (CODE-08): the source editor goes to a line and a matching tag; this protects exact lines, Unicode
-        // and paired XML tags without modifying the source.
-        await Test( "Source navigation resolves exact lines Unicode and paired XML tags without modifying source",
-            () =>
+            await RewriteWorkspace( path,
+                workspace =>
             {
-                const string text = "<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
-                Check( SourceNavigation.AtLine( text, 2 ).Offset == 5 );
-                Check( SourceNavigation.AtLine( text, 2, 15 ).Column == 14, "Caret must not split an emoji scalar" );
-                Check( SourceNavigation.AtLine( text, 3 ).Offset == text.IndexOf( "<x/>", StringComparison.Ordinal ) );
-                foreach ( var position in new[]
-                         {
-                             ( 0, 1 ),
-                             ( 5, 1 ),
-                             ( 1, 99 )
-                         } )
+                foreach ( var optional in new[]
                 {
-                    var rejected = false;
-                    try
-                    {
-                        SourceNavigation.AtLine( text, position.Item1, position.Item2 );
-                    }
-                    catch ( InvalidDataException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected );
+                    "TypographyCorrections",
+                    "Docking",
+                    "ToolLayout",
+                    "Annotations",
+                    "ProofingExclusions",
+                    "PinnedDocuments",
+                    "PrintProfile"
                 }
-                var open = text.IndexOf( "<p", StringComparison.Ordinal );
-                var close = text.IndexOf( "</p>", StringComparison.Ordinal );
-                var paired = SourceNavigation.MatchingTag( text, open + 3 );
-                Check( paired.Range == new SourceSpan( close, 4 ) && paired.Name == "p" );
-                Check( SourceNavigation.MatchingTag( text, close ).Range == new SourceSpan( open, text.IndexOf( "😀", StringComparison.Ordinal ) - open ) );
-                var empty = SourceNavigation.MatchingTag( text, text.IndexOf( "<x/>", StringComparison.Ordinal ) );
-                Check( empty.Empty && text.Substring( empty.Range.Offset, empty.Range.Length ) == "<x/>" );
-                const string nested = "<q:r xmlns:q='urn:test'><!-- <bad/> --><![CDATA[<bad/>]]><q:r>x</q:r></q:r>";
-                var target = SourceNavigation.MatchingTag( nested, nested.IndexOf( ">x<", StringComparison.Ordinal ) + 1 );
-                Check( target.Name == "q:r" && nested.Substring( target.Range.Offset, target.Range.Length ) == "</q:r>" );
-                var invalid = false;
-                try
+
+                )
                 {
-                    SourceNavigation.MatchingTag( "<r><b></r>", 3 );
+                    workspace.Remove( optional );
                 }
-                catch ( XmlException )
+
+                workspace[ "Bookmarks" ] = new JsonArray( Entry( _ =>
                 {
-                    invalid = true;
-                }
-                Check( invalid );
-                Canceled( () => SourceNavigation.MatchingTag( text, 0, new CancellationToken( true ) ) );
-                return Task.CompletedTask;
+                } ),
+                    null,
+                    Entry( entry => entry.Remove( "Excerpt" ) ),
+                    Entry( entry => entry[ "Path" ] = null ),
+                    Entry( entry => entry[ "Unknown" ] = 1 ) );
             } );
-        // Issue #170 (CODE-08): the source editor navigates to referenced resources; this protects parsed XML, HTML and
-        // CSS references instead of lookalikes in comments or strings.
-        await Test( "Source navigation parses XML HTML and CSS references rather than comment or string lookalikes",
-            () =>
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded.LoadWarnings.Count == 0
+                && loaded.Workspace.Bookmarks is [ { } restored ]
+                && restored.Id == mark.Id
+                && restored.Excerpt == mark.Excerpt
+                && loaded.Workspace.Annotations.IsEmpty
+                && loaded.Workspace.TypographyCorrections is { Language: "" }
+                && loaded.Reviewed.Contains( "kept" ),
+                "Omitted optional members or unreadable entries changed the restored workspace: " + string.Join( "; ", loaded.LoadWarnings ) );
+            loaded = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
+            Assert.True( loaded.Workspace.Bookmarks.Count == 0
+                && loaded.After is not null
+                && loaded.Reviewed.Contains( "kept" ), "Invalid workspace settings kept their bookmarks or lost the book and its review decisions" );
+        }
+        finally
+        {
+            File.Delete( path );
+        }
+    }
+
+    // Issue #170 (CODE-08): navigation goes to referenced resources across tabs; this protects targets limited to
+    // loaded book resources and unambiguous current IDs.
+    [ Fact( DisplayName = "Source navigation resolves only loaded book resources and unambiguous current IDs" ) ]
+    public async Task NavigateMissingSource()
+    {
+        var book = await Html( "<p id='a'>Text</p>" );
+        var path = book.AllDocuments.Single().Path;
+        book.Resources[ "folder/other file.xhtml" ] = [ .. "<r id='a b'/>"u8 ];
+        Assert.True( SourceNavigation.Resolve( book, path, "#a" ) == new LocalSourceTarget( path, "a" ) );
+        Assert.True( SourceNavigation.Resolve( book, path, "folder/other%20file.xhtml#a%20b" ) == new LocalSourceTarget( "folder/other file.xhtml", "a b" ) );
+        foreach ( var value in new[]
+        {
+            "https://example.com/",
+            "//example.com/x",
+            "data:text/plain,x",
+            "javascript:alert(1)",
+            "file:///tmp/a",
+            "../escape.xhtml",
+            "/root.xhtml",
+            "missing.xhtml",
+            " #a",
+            "folder%2F..%2F..%2Fescape"
+        }
+
+        )
+        {
+            var rejected = false;
+            try
             {
-                const string xml = "<r>\r\n<a href = 'next.xhtml?x=1&amp;y=2#n' title='>'>go</a><!-- href='fake' --></r>";
-                var link = SourceNavigation.ReferenceAt( xml, xml.IndexOf( "next", StringComparison.Ordinal ) );
-                Check( link.Value == "next.xhtml?x=1&y=2#n" && xml.Substring( link.Range.Offset, link.Range.Length ) == "next.xhtml?x=1&amp;y=2#n" );
-                const string html = "<HTML><body><A HREF=next.xhtml#p>next<script>const x=\"href='fake'\";</script>";
-                Check( SourceNavigation.ReferenceAt( html, html.IndexOf( "next.xhtml", StringComparison.Ordinal ), html: true ).Value == "next.xhtml#p" );
-                const string css = "/* url(fake) */ a{content:'url(fake)';background:url( '../images/a b.png' )} @import \"theme.css\";";
-                Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "../images", StringComparison.Ordinal ), css: true ).Value == "../images/a b.png" );
-                Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "theme.css", StringComparison.Ordinal ), css: true ).Value == "theme.css" );
-                foreach ( var tuple in new[]
-                         {
-                             ( "<r xml:base='other/'><a href='next'/></r>", "next", false, false ),
-                             ( "<a href='one' href='two'>x", "one", false, true ),
-                             ( css, "fake", true, false ),
-                             ( html, "fake", false, true ),
-                             ( "a{background:url(a\\20 b.png)}", "a\\20", true, false )
-                         } )
-                {
-                    var rejected = false;
-                    try
-                    {
-                        SourceNavigation.ReferenceAt( tuple.Item1, tuple.Item1.IndexOf( tuple.Item2, StringComparison.Ordinal ), tuple.Item3, tuple.Item4 );
-                    }
-                    catch ( InvalidDataException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected, tuple.Item1 );
-                }
-                return Task.CompletedTask;
-            } );
-        // Issue #170 (CODE-08): navigation goes to referenced resources across tabs; this protects targets limited to
-        // loaded book resources and unambiguous current IDs.
-        await Test( "Source navigation resolves only loaded book resources and unambiguous current IDs",
-            async () =>
+                SourceNavigation.Resolve( book, path, value );
+            }
+            catch ( InvalidDataException )
             {
-                var book = await Html( "<p id='a'>Text</p>" );
-                var path = book.AllDocuments.Single().Path;
-                book.Resources[ "folder/other file.xhtml" ] = [ .. "<r id='a b'/>"u8 ];
-                Check( SourceNavigation.Resolve( book, path, "#a" ) == new LocalSourceTarget( path, "a" ) );
-                Check( SourceNavigation.Resolve( book, path, "folder/other%20file.xhtml#a%20b" ) == new LocalSourceTarget( "folder/other file.xhtml", "a b" ) );
-                foreach ( var value in new[]
-                         {
-                             "https://example.com/",
-                             "//example.com/x",
-                             "data:text/plain,x",
-                             "javascript:alert(1)",
-                             "file:///tmp/a",
-                             "../escape.xhtml",
-                             "/root.xhtml",
-                             "missing.xhtml",
-                             " #a",
-                             "folder%2F..%2F..%2Fescape"
-                         } )
-                {
-                    var rejected = false;
-                    try
-                    {
-                        SourceNavigation.Resolve( book, path, value );
-                    }
-                    catch ( InvalidDataException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected, value );
-                }
-                const string text = "<r>\r\n<p id='a b' title='>'>Text</p></r>";
-                var range = SourceNavigation.FindId( text, "a b" );
-                Check( text.Substring( range.Offset, range.Length ) == "<p id='a b' title='>'>" );
-                Check( SourceNavigation.FindId( "<HTML><P ID=foo>hello", "foo", html: true ).Offset == 6 );
-                foreach ( var source in new[] { "<r/>", "<r><p id='a'/><p id='a'/></r>" } )
-                {
-                    var rejected = false;
-                    try
-                    {
-                        SourceNavigation.FindId( source, "a" );
-                    }
-                    catch ( InvalidDataException )
-                    {
-                        rejected = true;
-                    }
-                    Check( rejected );
-                }
-            } );
-        await Test( "Workspace axes and source locations stay independent",
-            () =>
+                rejected = true;
+            }
+
+            Assert.True( rejected, value );
+        }
+
+        const string text = "<r>\r\n<p id='a b' title='>'>Text</p></r>";
+        var range = SourceNavigation.FindId( text, "a b", ct: TestContext.Current.CancellationToken );
+        Assert.Equal( "<p id='a b' title='>'>", text.Substring( range.Offset, range.Length ) );
+        Assert.Equal( 6, SourceNavigation.FindId( "<HTML><P ID=foo>hello", "foo", html: true, ct: TestContext.Current.CancellationToken ).Offset );
+        foreach ( var source in new[] { "<r/>", "<r><p id='a'/><p id='a'/></r>" }
+
+        )
+        {
+            var rejected = false;
+            try
             {
-                var state = WorkspaceState.ForPreview( "pdf" );
-                var original = state.ViewFor( BookSide.Original, "a.xhtml" );
-                original.Position = new( BookSide.Original, "a.xhtml", "p12", 8 );
-                original.SelectionStart = 9;
-                state.Editor = EditorView.Code;
-                Check( state is { Mode: WorkMode.Compare, ThreeWay: true } );
-                Check( state is { Scope: BookViewScope.EntireEpub, Flow: DocumentFlow.Continuous } );
-                state.Mode = WorkMode.Edit;
-                state.Scope = BookViewScope.CurrentHtml;
-                Check( ReferenceEquals( original, state.ViewFor( BookSide.Original, "a.xhtml" ) ) );
-                Check( state.ViewFor( BookSide.Revision, "a.xhtml" ).SelectionStart == 0 );
-                Check( original.Position.ElementId == "p12" && original.SelectionStart == 9 );
-                Check( WorkspaceState.ForPreview( "split" ).Editor == EditorView.Split );
-                return Task.CompletedTask;
-            } );
-        await Test( "Markup and chapter splits do not create lexical changes",
-            async () =>
+                SourceNavigation.FindId( source, "a", ct: TestContext.Current.CancellationToken );
+            }
+            catch ( InvalidDataException )
             {
-                var a = await Html( "<p>Ovo je <i>isti</i> tekst.</p>" );
-                var b = await Html( "<section class='chapter'><h1>Ovo je <em>isti</em> tekst.</h1></section>" );
-                Check( Compare( a, b ).Changes.Count == 0 );
-            } );
-        await Test( "Inline tag boundaries do not split words", async () => Check( Compare( await Html( "<p>filo<i>zofija</i></p>" ), await Html( "<p>filozofija</p>" ) ).Changes.Count == 0 ) );
-        await Test( "NFC and decomposed Unicode compare equal", async () => Check( Compare( await Html( "<p>c\u0301</p>" ), await Html( "<p>ć</p>" ) ).Changes.Count == 0 ) );
-        await Test( "NBSP, wrapping and ordinary spaces compare equal", async () => Check( Compare( await Html( "<p>Ovo&nbsp;je\n tekst.</p>" ), await Html( "<p>Ovo je tekst.</p>" ) ).Changes.Count == 0 ) );
+                rejected = true;
+            }
+
+            Assert.True( rejected );
+        }
+    }
+
+    [ Fact( DisplayName = "Workspace axes and source locations stay independent" ) ]
+    public void WorkspaceAxes()
+    {
+        var state = WorkspaceState.ForPreview( "pdf" );
+        var original = state.ViewFor( BookSide.Original, "a.xhtml" );
+        original.Position = new( BookSide.Original, "a.xhtml", "p12", 8 );
+        original.SelectionStart = 9;
+        state.Editor = EditorView.Code;
+        Assert.True( state is { Mode: WorkMode.Compare, ThreeWay: true } );
+        Assert.True( state is { Scope: BookViewScope.EntireEpub, Flow: DocumentFlow.Continuous } );
+        state.Mode = WorkMode.Edit;
+        state.Scope = BookViewScope.CurrentHtml;
+        Assert.True( ReferenceEquals( original, state.ViewFor( BookSide.Original, "a.xhtml" ) ) );
+        Assert.Equal( 0, state.ViewFor( BookSide.Revision, "a.xhtml" ).SelectionStart );
+        Assert.True( original.Position.ElementId == "p12" && original.SelectionStart == 9 );
+        Assert.Equal( EditorView.Split, WorkspaceState.ForPreview( "split" ).Editor );
+    }
+
+    [ Fact( DisplayName = "Markup and chapter splits do not create lexical changes" ) ]
+    public async Task MarkupBoundaries()
+    {
+        var a = await Html( "<p>Ovo je <i>isti</i> tekst.</p>" );
+        var b = await Html( "<section class='chapter'><h1>Ovo je <em>isti</em> tekst.</h1></section>" );
+        Assert.Empty( Compare( a, b ).Changes );
+    }
+
+    [ Fact( DisplayName = "Inline tag boundaries do not split words" ) ]
+    public async Task InlineBoundaries()
+    {
+        Assert.Empty( Compare( await Html( "<p>filo<i>zofija</i></p>" ), await Html( "<p>filozofija</p>" ) ).Changes );
+    }
+
+    [ Fact( DisplayName = "NFC and decomposed Unicode compare equal" ) ]
+    public async Task NormalizedUnicode()
+    {
+        Assert.Empty( Compare( await Html( "<p>c\u0301</p>" ), await Html( "<p>ć</p>" ) ).Changes );
+    }
+
+    [ Fact( DisplayName = "NBSP, wrapping and ordinary spaces compare equal" ) ]
+    public async Task NonBreakingSpace()
+    {
+        Assert.Empty( Compare( await Html( "<p>Ovo&nbsp;je\n tekst.</p>" ), await Html( "<p>Ovo je tekst.</p>" ) ).Changes );
     }
 
     /// <summary>Rewrites the workspace of the project saved at <paramref name="path"/> and returns the bytes of the rewritten file.</summary>
-    private static Task<byte[]> RewriteWorkspace( string path, Action<JsonObject> change ) =>
-        RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
-
+    private static Task<byte[]> RewriteWorkspace( string path, Action<JsonObject> change ) => RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
     /// <summary>
     /// Reopens the project saved at <paramref name="path"/> after <paramref name="damage"/> changed its workspace, checking that the
     /// project reports invalid workspace settings and needs a compatibility copy while the damaged file keeps its bytes.
@@ -1442,10 +1425,42 @@ internal sealed partial class CoreSuite
     private static async Task<ReviewProject> ReopenWithInvalidWorkspace( string path, Action<JsonObject> damage )
     {
         var bytes = await RewriteWorkspace( path, damage );
-        var loaded = await ReviewProject.LoadAsync( path );
-        Check( loaded.LoadWarnings.Contains( ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
-            && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ),
-            "Damaged workspace settings were restored instead of reported" );
+        var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+        Assert.True( loaded.LoadWarnings.Contains( ErrorText.InvalidWorkspaceSettings )
+            && loaded.RequiresCompatibilityCopy
+            && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
         return loaded;
+    }
+
+    // #667. Both history budgets use three consecutive committed edits with distinct revision markers.
+    private static async Task<SourceBuffer> CommitThreeChanges( EditingSession session, string marker )
+    {
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        for ( var round = 0; round < 3; round ++ )
+        {
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>{marker}{round}</p></body>" ) );
+            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        }
+        return buffer;
+    }
+
+    // #512, #667. Loading a newer workspace must preserve the original bytes even after an attempted overwrite.
+    private static async Task<ReviewProject> ReopenFutureWorkspace( ReviewProject project, Action<JsonObject> upgrade )
+    {
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
+        try
+        {
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var original = await RewriteWorkspace( path, upgrade );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded.RequiresCompatibilityCopy );
+            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => loaded.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+            Assert.Equal( original, await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+            return loaded;
+        }
+        finally
+        {
+            File.Delete( path );
+        }
     }
 }

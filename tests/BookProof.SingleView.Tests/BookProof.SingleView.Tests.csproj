@@ -3,16 +3,26 @@
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <PropertyGroup Condition="'$(BookProofIncludeReferences)' == 'false'">
     <DefineConstants>$(DefineConstants);BOOKPROOF_WITHOUT_REFERENCES</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(BookProofIncludeLexicon)' == 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_WITHOUT_LEXICON</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BookProofIncludePublishing)' == 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_WITHOUT_PUBLISHING</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BookProofIncludeZotero)' == 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_WITHOUT_ZOTERO</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BookProof.SingleView/BookProof.SingleView.csproj" />
-    <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
     <Compile Include="../BookProof.App.Tests/GuiCaptureReport.cs" Link="GuiCaptureReport.cs" />
-    <Compile Include="../BookProof.App.Tests/HeadlessApplication.cs" Link="HeadlessApplication.cs" />
     <Compile Include="../BookProof.App.Tests/WorkspacePickerProbe.cs" Link="WorkspacePickerProbe.cs" />
+    <Using Include="Xunit" />
     <Using Include="Avalonia" />
     <Using Include="Avalonia.Controls" />
     <Using Include="Avalonia.Headless" />

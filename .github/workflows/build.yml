@@ -55,7 +55,7 @@ jobs:
         run: |
           dotnet build BookProof.slnx -c Debug -m:1
           "$RUNNER_TEMP/resharper/jb" cleanupcode BookProof.slnx --profile="Built-in: Full Cleanup" --include='src/**/*.cs;tests/**/*.cs' --exclude='**/external/**;**/obj/**;**/bin/**;**/*.g.cs;**/*.generated.cs;**/*.designer.cs' --no-updates
-          python3 scripts/format_code.py --write
+          dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --write
       - name: Export review patch (never publish or change the baseline)
         if: ${{ !cancelled() }}
         run: |
@@ -75,6 +75,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
       module_key: ${{ steps.module-plan.outputs.key }}
+      snapshot: ${{ steps.impact.outputs.snapshot }}
       has_macos_module_tests: ${{ steps.module-plan.outputs.has_macos_module_tests }}
       macos_module_matrix: ${{ steps.module-plan.outputs.macos_module_matrix }}
       has_contract_tests: ${{ steps.module-plan.outputs.has_contract_tests }}
@@ -84,17 +85,39 @@ jobs:
       solution: ${{ steps.module-plan.outputs.solution }}
     steps:
       - uses: actions/checkout@v7
+      - name: Verify GitHub reporting rules
+        uses: actions/github-script@v9
+        with:
+          script: await require('./.github/actions/verification-summary/policy-tests.cjs')(core);
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
       - name: Generate major.minor.modification.build
         id: version
-        run: |
-          python3 scripts/build_version.py
-          PYTHONPATH=scripts python3 -c 'import json; from package import RUNTIMES; print("runtimes=" + json.dumps(RUNTIMES))' >> "$GITHUB_OUTPUT"
+        env:
+          DOTNET_NOLOGO: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {stdout} = await exec.getExecOutput("dotnet", ["msbuild", "src/BookProof.App", "-getProperty:Version", "-nologo"]);
+            const version = require("./.github/actions/verification-summary/version.cjs");
+            core.setOutput("version", version(stdout.trim(), context.ref, context.runNumber));
+            core.setOutput("runtimes", require("./build/desktop-runtimes.json"));
+      - name: Check package and contract boundaries
+        id: boundaries
+        run: dotnet test tests/BookProof.Architecture.Tests -c Release --results-directory artifacts/boundaries
+      - name: Retain boundary test results
+        if: ${{ !cancelled() && steps.boundaries.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-boundaries
+          path: artifacts/boundaries/*.trx
+          if-no-files-found: error
       - name: Plan immutable module composition
         id: module-plan
-        run: |
-          python3 scripts/module_boundaries.py
-          python3 scripts/module_matrix.py workflow
-          python3 scripts/module_build.py plan
+        uses: actions/github-script@v9
+        with:
+          script: require('./scripts/module-plan.cjs').prepare(core)
       - name: Restore the last complete package plan for comparison
         uses: actions/cache/restore@v5
         with:
@@ -108,10 +131,21 @@ jobs:
           echo "## BookProof $BUILD_VERSION" >> "$GITHUB_STEP_SUMMARY"
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
-          python3 scripts/module_report.py scope >> "$GITHUB_STEP_SUMMARY"
-          python3 scripts/module_impact.py compare >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare planned versions with the last verified batch
+        id: impact
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const plan = require(process.env.RUNNER_TEMP + '/module-plan.json');
+            await require('./.github/actions/verification-summary/impact.cjs').compare(core, plan);
+      - name: Report tracked source ownership
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {trackedReport} = require('./.github/actions/verification-summary/ownership.cjs');
+            await core.summary.addRaw(trackedReport(), true).write();
 
-  # Generated module jobs (scripts/module_matrix.py workflow --write).
+  # Generated module jobs (node scripts/module-matrix.cjs --write).
   build-bookproof-module-automation:
     name: ${{ matrix.module }}
     needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-preferences, build-bookproof-module-preparation, build-bookproof-module-printmodel, build-bookproof-module-reviewengine, build-bookproof-module-ribbon-contracts, build-bookproof-module-typography, build-bookproof-module-ui]
@@ -489,7 +523,7 @@ jobs:
 
   build-bookproof-module-review:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-reviewengine, build-bookproof-module-synchronization, build-bookproof-module-ui]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-reviewengine, build-bookproof-module-ribbon-contracts, build-bookproof-module-synchronization, build-bookproof-module-ui]
     strategy:
       fail-fast: false
       matrix:
@@ -497,7 +531,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
-      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.DocumentNavigation,BookProof.Module.Generators,BookProof.Module.ReviewEngine,BookProof.Module.Synchronization,BookProof.Module.UI}'
+      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.DocumentNavigation,BookProof.Module.Generators,BookProof.Module.ReviewEngine,BookProof.Module.Ribbon.Contracts,BookProof.Module.Synchronization,BookProof.Module.UI}'
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
@@ -716,32 +750,61 @@ jobs:
     name: Verified module composition
     needs: [prepare, build-bookproof-module-automation, build-bookproof-module-blockediting, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-documentnavigation, build-bookproof-module-documentsurfaces, build-bookproof-module-editorsurfaces, build-bookproof-module-epubnavigation, build-bookproof-module-epubstructure, build-bookproof-module-findings, build-bookproof-module-formatting, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-navigation, build-bookproof-module-notes, build-bookproof-module-pdfevidence, build-bookproof-module-preferences, build-bookproof-module-preparation, build-bookproof-module-print, build-bookproof-module-printmodel, build-bookproof-module-printsetup, build-bookproof-module-proofing, build-bookproof-module-publishing, build-bookproof-module-reading, build-bookproof-module-references, build-bookproof-module-review, build-bookproof-module-reviewengine, build-bookproof-module-ribbon, build-bookproof-module-ribbon-contracts, build-bookproof-module-richcontent, build-bookproof-module-shell, build-bookproof-module-sourceediting, build-bookproof-module-synchronization, build-bookproof-module-typography, build-bookproof-module-ui, build-bookproof-module-workspaces-accessibility, build-bookproof-module-workspaces-automation, build-bookproof-module-workspaces-print, build-bookproof-module-zotero, build-bookproof-module-zotero-desktop]
   # End generated module jobs.
-    if: needs.prepare.outputs.has_modules == 'true'
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_modules == 'true' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Summarize this attempt and require all module jobs
+        uses: actions/github-script@v9
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        with:
+          script: |
+            const registry = require('./build/modules.json');
+            await require('./.github/actions/verification-summary/modules.cjs')(
+              {github, context, core}, registry.modules.map(item => item.id), JSON.parse(process.env.RESULTS), registry);
       - name: Collect this run's verified packages
         uses: actions/download-artifact@v7
         with:
           pattern: module-package-*
           path: .bookproof/module-cache
           merge-multiple: true
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
       - name: Verify receipts and lock the complete composition
-        run: python3 scripts/module_build.py build --cache-only
+        shell: bash
+        run: node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- lock
       - name: Show the source of each verified package
-        run: python3 scripts/module_report.py packages >> "$GITHUB_STEP_SUMMARY"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const lock = require("./.bookproof/modules/composition.lock.json");
+            await require("./.github/actions/verification-summary/packages.cjs")({context, core}, lock.modules);
       - name: Publish the exact package composition for platform jobs
         uses: actions/upload-artifact@v7
         with:
           name: bookproof-module-composition
-          path: .bookproof/modules/
+          path: |
+            .bookproof/modules/composition.lock.json
+            .bookproof/modules/feed/*.nupkg
           include-hidden-files: true
           if-no-files-found: error
       - name: Record the complete verified module plan
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: python3 scripts/module_impact.py record
+        uses: actions/github-script@v9
+        env:
+          SNAPSHOT: ${{ needs.prepare.outputs.snapshot }}
+        with:
+          script: |
+            const lock = require('./.bookproof/modules/composition.lock.json');
+            require('./.github/actions/verification-summary/impact.cjs').record(
+              JSON.parse(process.env.SNAPSHOT), lock, context.sha);
       - name: Retain the comparison baseline for the next batch
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
@@ -763,13 +826,20 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'
-      - name: Run CI policy tests
+      - name: Run .NET build policy tests
         if: ${{ !cancelled() }}
-        run: python3 -m unittest discover -s tests/ci -v
-      # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
+        run: dotnet test tests/BookProof.Build.Tests -c Release --results-directory artifacts/build-policy
+      - name: Retain build policy test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-policy-tests
+          path: artifacts/build-policy/*.trx
+          if-no-files-found: error
+      # Fails for a new duplicated block in src or tests and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
       - name: Check duplicated code blocks
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_clones.py
+        run: dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones
 
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
@@ -784,38 +854,91 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'
+      - uses: ./.github/actions/restore-module-composition
       - name: Identify the exact contract package inputs
         id: contract-key
+        uses: actions/github-script@v9
         env:
-          CONTRACT_ID: ${{ matrix.contract.id }}
-        run: |
-          key=$(python3 scripts/module_build.py contract-key --contract "$CONTRACT_ID")
-          echo "key=$key" >> "$GITHUB_OUTPUT"
+          CONTRACT: ${{ toJSON(matrix.contract) }}
+        with:
+          script: |
+            const {evidenceKey} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            core.setOutput('key', evidenceKey(JSON.parse(process.env.CONTRACT), modules));
       - name: Restore exact verified contract-test evidence
         id: contract-cache
         uses: actions/cache/restore@v5
         with:
-          path: .bookproof/contract-results/${{ matrix.contract.id }}.json
-          key: bookproof-contract-v2-${{ steps.contract-key.outputs.key }}
-      - name: Verify or run the declared contract against locked packages
+          path: .bookproof/contract-reports/${{ matrix.contract.id }}
+          key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
+      - name: Fetch declared contract fixtures
+        if: steps.contract-cache.outputs.cache-hit != 'true'
+        uses: actions/github-script@v9
+        env:
+          FIXTURES: ${{ toJSON(matrix.contract.submodules) }}
+        with:
+          script: |
+            const {checkoutFixtures} = require('./.github/actions/verification-summary/contracts.cjs');
+            await checkoutFixtures(exec, JSON.parse(process.env.FIXTURES));
+      - name: Test the declared contract against locked packages
+        id: contract-test
+        if: steps.contract-cache.outputs.cache-hit != 'true'
         env:
           CONTRACT_ID: ${{ matrix.contract.id }}
-        run: python3 scripts/module_build.py contract --contract "$CONTRACT_ID"
-      - name: Publish and launch the trimmed Reading contract
+          PROJECT: ${{ matrix.contract.project }}
+        run: |
+          dotnet test "$PROJECT" -c Release -m:1 "-p:BookProofBuildingModule=contract.$CONTRACT_ID" \
+            --results-directory ".bookproof/contract-reports/$CONTRACT_ID"
+      - name: Retain contract results
+        if: ${{ !cancelled() && (steps.contract-test.outcome == 'success' || steps.contract-test.outcome == 'failure' || steps.contract-cache.outputs.cache-hit == 'true') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: contract-results-${{ matrix.contract.id }}
+          path: .bookproof/contract-reports/${{ matrix.contract.id }}/*.trx
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Publish the trimmed Reading contract
         if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           dotnet publish tests/BookProof.Reading.Contracts -c Release -r linux-x64 --self-contained true \
             -p:BookProofBuildingModule=contract.reading-edition -p:BuildVersion="$BUILD_VERSION" \
-            -p:PublishTrimmed=true -p:TrimMode=full -o artifacts/reading
-          python3 scripts/product_composition.py Reading.Contracts --version "$BUILD_VERSION" --runtime linux-x64 \
-            --output artifacts/reading-composition.json
-          python3 tests/BookProof.Reading.Contracts/check_publish.py artifacts/reading
+            -p:BookProofTrimReader=true -o artifacts/reading
+      - uses: ./.github/actions/product-composition
+        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        with:
+          platform: Reading.Contracts
+          runtime: linux-x64
+          version: ${{ needs.prepare.outputs.version }}
+      - name: Verify notices and launch the trimmed Reading contract
+        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        working-directory: artifacts/reading
+        shell: bash
+        run: |
+          for notice in LICENSE THIRD-PARTY-NOTICES.md FONT-LICENSE.txt; do
+            [[ -f "$notice" && -s "$notice" ]] || { echo "::error::Missing or empty $notice"; exit 1; }
+          done
+          bytes=$(find . -type f -printf '%s\n' | awk '{total += $1} END {printf "%.0f", total}')
+          libraries=$(find . -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.dylib' \) -printf '%f\n' | sort | paste -sd, -)
+          start=$(date +%s%3N)
+          status=0
+          timeout --kill-after=5s 120s ./BookProof.Reading.Contracts || status=$?
+          elapsed=$(( $(date +%s%3N) - start ))
+          outcome=Passed
+          if (( status )); then outcome="Failed (exit $status)"; fi
+          {
+            echo '### Trimmed Reading contract (Linux x64)'
+            echo "| Outcome | Launch through last assertion | Self-contained bytes |"
+            echo "| --- | ---: | ---: |"
+            echo "| $outcome | $elapsed ms | $bytes |"
+            echo
+            echo "Native libraries — $libraries"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Retain the trimmed Reading composition
         if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
         uses: actions/upload-artifact@v7
@@ -827,8 +950,8 @@ jobs:
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
         with:
-          path: .bookproof/contract-results/${{ matrix.contract.id }}.json
-          key: bookproof-contract-v2-${{ steps.contract-key.outputs.key }}
+          path: .bookproof/contract-reports/${{ matrix.contract.id }}
+          key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
 
   # Mandatory integrated cleanup after verified module and contract tests.
   autofix:
@@ -844,18 +967,18 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
           dotnet-version: '11.0.100'
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Install pinned ReSharper command line tools
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
       - name: Apply and verify deterministic cleanup
-        run: python3 scripts/auto_cleanup.py --jb "$RUNNER_TEMP/resharper/jb" --patch "$RUNNER_TEMP/autofix.patch" --solution '${{ needs.prepare.outputs.solution }}' --owner integration
+        run: node scripts/cleanup.cjs --jb "$RUNNER_TEMP/resharper/jb" --patch "$RUNNER_TEMP/autofix.patch" --solution '${{ needs.prepare.outputs.solution }}' --owner integration
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -902,35 +1025,59 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
       - uses: ./.github/actions/restore-module-composition
       - name: Identify the native test environment
         id: native
         env:
           MODULE_ID: ${{ matrix.module }}
-        run: |
-          packages=$(python3 scripts/module_build.py package-set-key --module "$MODULE_ID")
-          echo "key=$RUNNER_OS-$RUNNER_ARCH-${ImageVersion:-$(sw_vers -buildVersion)}-$packages" >> "$GITHUB_OUTPUT"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {nativeKey} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            const image = process.env.ImageVersion || (await exec.getExecOutput('sw_vers', ['-buildVersion'])).stdout.trim();
+            core.setOutput('key', [process.env.RUNNER_OS, process.env.RUNNER_ARCH, image, nativeKey(process.env.MODULE_ID, modules)].join('-'));
       - name: Restore verified native module test evidence
         id: evidence
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/module-macos.pass
           key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
-      - uses: actions/setup-dotnet@v6
+      - name: Prepare native test inputs
+        id: native-inputs
         if: steps.evidence.outputs.cache-hit != 'true'
+        uses: actions/github-script@v9
+        env:
+          MODULE_ID: ${{ matrix.module }}
+          TEST_PROJECT: ${{ matrix.project }}
+          MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}
         with:
-          dotnet-version: '11.0.100'
+          script: |
+            const owner = require('./build/modules.json').modules.find(item => item.id === process.env.MODULE_ID);
+            const suite = owner.tests.find(item => item.macos && item.project === process.env.TEST_PROJECT);
+            if (suite?.kind !== 'test') throw new Error('Unknown native test project');
+            const paths = JSON.parse(process.env.MODULE_SUBMODULES);
+            if (paths.length) await exec.exec('git', ['submodule', 'update', '--init', '--recursive', '--', ...paths]);
       - name: Test the exact module package
         if: steps.evidence.outputs.cache-hit != 'true'
         env:
           BookProofBuildingModule: ${{ matrix.module }}
           TEST_PROJECT: ${{ matrix.project }}
-          MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}
           BookProofModulePackageTest: 'true'
         run: |
-          python3 -c 'import json, os; from pathlib import Path; from scripts.module_build import checkout_submodules; checkout_submodules(Path.cwd(), json.loads(os.environ["MODULE_SUBMODULES"]))'
-          dotnet run --project "$TEST_PROJECT" -c Release
+          dotnet test "$TEST_PROJECT" -c Release
           touch .bookproof/module-macos.pass
+      - name: Retain native test results
+        if: ${{ !cancelled() && steps.native-inputs.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-tests-${{ matrix.module }}
+          path: .bookproof/module-reports/${{ matrix.module }}/tests/
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Save verified native module test evidence
         if: steps.evidence.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
@@ -985,13 +1132,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       # Every check below runs even when an earlier one fails, so one run reports
       # all failures; any failed step still fails the job. The integration suite and the
       # captures need the solution build and run whenever it succeeded.
@@ -1005,24 +1152,50 @@ jobs:
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Check integration formatting
         if: ${{ !cancelled() }}
-        run: python3 scripts/format_code.py --integration
+        run: >-
+          dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --check
+          ${{ needs.prepare.outputs.has_modules == 'true' && '--files-from .bookproof/modules/integration-format.txt' || '' }}
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.Tests
       # The single-view build that browser, Android and iOS hosts share, at tablet, phone and browser sizes.
       - name: Run single-view tests
         if: ${{ !cancelled() && steps.single-view-build.outcome == 'success' }}
-        run: dotnet run --project tests/BookProof.SingleView.Tests -c Release --no-build -- --capture artifacts/single-view-captures
+        uses: ./.github/actions/integration-tests
+        env:
+          BOOKPROOF_SINGLE_VIEW_CAPTURES: ${{ github.workspace }}/artifacts/single-view-captures
+        with:
+          project: BookProof.SingleView.Tests
       - name: Verify the edition without Lexicon
         if: ${{ !cancelled() }}
-        run: |
-          dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 --artifacts-path "$PWD/artifacts/without-lexicon" -p:BookProofIncludeLexicon=false -p:BuildVersion=${{ needs.prepare.outputs.version }}
-          dotnet "$PWD/artifacts/without-lexicon/bin/BookProof.SingleView.Tests/release/BookProof.SingleView.Tests.dll" --without-lexicon
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: Lexicon
+          version: ${{ needs.prepare.outputs.version }}
       - name: Verify the edition without Publishing
         if: ${{ !cancelled() }}
-        run: |
-          dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 --artifacts-path "$PWD/artifacts/without-publishing" -p:BookProofIncludePublishing=false -p:BuildVersion=${{ needs.prepare.outputs.version }}
-          dotnet "$PWD/artifacts/without-publishing/bin/BookProof.SingleView.Tests/release/BookProof.SingleView.Tests.dll" --without-publishing
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: Publishing
+          version: ${{ needs.prepare.outputs.version }}
+      - name: Verify the edition without Zotero
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: Zotero
+          version: ${{ needs.prepare.outputs.version }}
+      - name: Verify the edition without References
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: References
+          version: ${{ needs.prepare.outputs.version }}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         continue-on-error: true
@@ -1033,7 +1206,17 @@ jobs:
       # The same real-window captures an agent renders locally: PNG, control report and manifest per surface.
       - name: Render GUI captures
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: python3 scripts/capture_gui.py --no-build --output artifacts/gui-captures
+        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --capture-gui "$PWD/artifacts/gui-captures"
+      - name: Summarize GUI captures
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          jq -er '
+            .captures | if type != "array" or length == 0 then error("No GUI captures") else . end |
+            "### GUI captures (\(length))",
+            "| Capture | Clipped controls | Unnamed interactive controls |",
+            "| --- | ---: | ---: |",
+            (.[] | "| \(.name | @html) | \(.clippedControls) | \(.unnamedInteractiveControls) |")
+          ' artifacts/gui-captures/manifest.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         continue-on-error: true
@@ -1055,21 +1238,34 @@ jobs:
           name: gui-differences
           path: artifacts/gui-differences
           if-no-files-found: warn
-      - name: Run packaging tests
-        if: ${{ !cancelled() }}
-        run: python3 -m unittest discover -s tests/packaging -v
       # Reports application syntax tokens against 5c2a070 as a signal for repetition; growth from features is expected.
       - name: Measure application syntax tokens
+        id: metrics
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           SIZE_BASELINE: 5c2a070c99a73a69aab975f05ba7a781feaec808
         run: |
           git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
-          python3 scripts/measure_codebase.py --baseline "$SIZE_BASELINE"
+          dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline "$SIZE_BASELINE" | tee "$RUNNER_TEMP/metrics.json"
+        shell: bash
+      - name: Summarize code size and density
+        if: ${{ !cancelled() && steps.metrics.outcome == 'success' }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const report = require(process.env.RUNNER_TEMP + '/metrics.json');
+            const rows = Object.entries(report).map(([name, {before, after}]) => {
+              const delta = key => before[key].toLocaleString('en-US') + ' → ' + after[key].toLocaleString('en-US');
+              const syntax = key => name === 'documentation' ? '—' : delta(key);
+              return [name, syntax('syntax_tokens'), delta('nonblank_lines'), syntax('p95_tokens_per_line')];
+            });
+            const headers = ['Scope', 'Syntax tokens', 'Nonblank lines', 'P95 tokens per line'];
+            await core.summary.addHeading('Code size and density', 3)
+              .addTable([headers.map(data => ({data, header: true})), ...rows]).write();
 
   # The headless GUI suite in parallel shards (#676). BOOKPROOF_TEST_SHARD names this job's part as index/count; the
   # shards of a matrix partition the suite's top-level checks exactly, so the matrix lists 1 to its own job total
-  # (tests/ci/test_gui_shards.py). Each shard builds the GUI test project and what it references, nothing else.
+  # (BookProof.Build.Tests/WorkflowTests.cs). Each shard builds the GUI test project and what it references, nothing else.
   gui-linux:
     name: GUI tests (Linux ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]
@@ -1083,13 +1279,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Build the GUI tests
         run: dotnet build tests/BookProof.App.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run GUI tests
@@ -1113,9 +1309,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require repository policies, Linux checks and every GUI shard
+        uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+        with: &requiredChecks
+          script: |
+            const jobs = Object.entries(JSON.parse(process.env.RESULTS));
+            const failed = jobs.filter(([, v]) => v["result"] != "success");
+            if (!jobs.length || failed.length) core.setFailed('Required checks did not pass: ' + failed.map(([id]) => id).join(', '));
+            await core.summary.addHeading(process.env.GITHUB_JOB, 3)
+              .addTable(jobs.map(([id, job]) => [id, job.result])).write();
 
   # The same Release build and the Core and headless GUI suites on macOS, so every push is checked on the Mac as on Linux:
   # the Cmd shortcut convention, macOS-only chrome and clipboard formats run their real branches here.
@@ -1128,13 +1331,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Build the solution
         id: build
         run: dotnet build "${{ needs.prepare.outputs.solution }}" -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
@@ -1143,7 +1346,9 @@ jobs:
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.Tests
 
   gui-macos:
     name: GUI tests (macOS ${{ matrix.shard }})
@@ -1159,13 +1364,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Build the GUI tests
         run: dotnet build tests/BookProof.App.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run GUI tests
@@ -1179,9 +1384,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require the macOS checks and every GUI shard
+        uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+        with: *requiredChecks
 
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
   # It publishes from its own build, so it starts with the tests instead of after them (#676); a source that does not
@@ -1193,12 +1399,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require all integrated test suites
+        uses: actions/github-script@v9
         env:
-          LINUX: ${{ needs.test.result }}
-          MACOS: ${{ needs.test-macos.result }}
-        run: |
-          test "$LINUX" = success
-          test "$MACOS" = success
+          RESULTS: ${{ toJSON(needs) }}
+        with: *requiredChecks
 
   browser:
     needs: [prepare, prebuild-quality, integration-tests]
@@ -1209,20 +1413,22 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Install the WebAssembly workloads
         run: dotnet workload install wasm-tools
       - name: Publish the static site and its archive
         id: browser-package
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
-        run: python3 scripts/publish_browser.py --version "$BUILD_VERSION" --output artifacts/browser
+        run: |
+          dotnet publish src/BookProof.Browser -c Release -o artifacts/browser/publish -p:BuildVersion="$BUILD_VERSION"
+          dotnet msbuild build/Browser.proj -p:BuildVersion="$BUILD_VERSION"
       - name: Verify restored platform packages
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/product-composition
@@ -1299,16 +1505,16 @@ jobs:
         with:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
           persist-credentials: false
-      - name: Restore verified prebuilt modules for integrated inspection
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
-      # The runner image also carries older runtimes in its shared .NET directory, and the inspection tool started there
-      # fails to load System.Runtime 10. A directory of its own holds only the pinned SDK and the current LTS runtime.
       - uses: actions/setup-dotnet@v6
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
           dotnet-version: '11.0.100'
+      - name: Restore verified prebuilt modules for integrated inspection
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
+      # The runner image also carries older runtimes in its shared .NET directory, and the inspection tool started there
+      # fails to load System.Runtime 10. A directory of its own holds only the pinned SDK and the current LTS runtime.
       - name: Report the .NET runtimes the inspection tool can start on
         run: dotnet --list-runtimes
       - name: Install pinned ReSharper command line tools
@@ -1365,7 +1571,10 @@ jobs:
           category: inspectcode
       - name: Fail for any finding, hints included
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
+        uses: ./.github/actions/verification-summary
+        with:
+          analyzer: InspectCode
+          report: artifacts/inspectcode/inspectcode.sarif
 
   codeql:
     needs: [prepare, autofix]
@@ -1381,12 +1590,12 @@ jobs:
         with:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
           persist-credentials: false
-      - name: Restore verified prebuilt modules for integrated CodeQL
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'
+      - name: Restore verified prebuilt modules for integrated CodeQL
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
@@ -1409,7 +1618,10 @@ jobs:
           if-no-files-found: error
       - name: Fail for any CodeQL finding
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_sarif.py artifacts/codeql/*.sarif
+        uses: ./.github/actions/verification-summary
+        with:
+          analyzer: CodeQL
+          report: artifacts/codeql/*.sarif
 
   # Native mobile heads are independent jobs in the same immutable build, not a second workflow.
   android:
@@ -1422,13 +1634,13 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-java@v6
         with:
           distribution: microsoft
@@ -1478,13 +1690,13 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Select Xcode 27.2
         run: sudo xcode-select --switch /Applications/Xcode_27.2.app
       - name: Install the iOS workload
@@ -1507,10 +1719,11 @@ jobs:
           path: src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app
           if-no-files-found: error
       - name: Launch the demo on iPhone and iPad simulators
-        run: >-
-          python3 scripts/smoke_ios.py
-          src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app
-          --output artifacts/ios-simulator-smoke
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const report = require("./.github/actions/verification-summary/policy-tests.cjs");
+            await report(core, ["scripts/ios-simulator.cjs"], "iOS simulator tests");
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -1525,9 +1738,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require every dependency to succeed
+        uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+        with: *requiredChecks
 
   prepare-release:
     needs: [prepare, checks]
@@ -1544,9 +1758,11 @@ jobs:
       - name: Open a draft for this tested build
         id: draft
         env:
-          GH_TOKEN: ${{ github.token }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
-        run: python3 scripts/publish_release.py prepare
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await require('./.github/actions/verification-summary/distribution.cjs').distribute('prepare', {github, context, core});
 
   desktop:
     needs: [prepare, prebuild-quality, test, checks, prepare-release]
@@ -1566,16 +1782,13 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Restore verified prebuilt modules
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.15'
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - name: Verify runner image checksums with Windows PowerShell
         if: matrix.rid == 'win-x64'
         shell: powershell
@@ -1590,7 +1803,7 @@ jobs:
           platform: App
           runtime: ${{ matrix.rid }}
       - name: Package versioned download
-        run: python scripts/package.py --runtime ${{ matrix.rid }} --publish-dir artifacts/publish/${{ matrix.rid }} --output-dir artifacts/downloads --version ${{ needs.prepare.outputs.version }}
+        run: dotnet run --project tools/BookProof.Packaging -c Release -- ${{ matrix.rid }} ${{ needs.prepare.outputs.version }} artifacts/publish/${{ matrix.rid }} artifacts/downloads
       - name: Verify the standalone Windows executable
         id: verify-windows
         if: matrix.rid == 'win-x64' || matrix.rid == 'win-x86'
@@ -1642,18 +1855,23 @@ jobs:
       - name: Upload the verified package to the draft release
         if: needs.prepare-release.outputs.release_id != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          RUNTIME: ${{ matrix.rid }}
           RELEASE_ID: ${{ needs.prepare-release.outputs.release_id }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
-        run: python scripts/publish_release.py upload --runtime ${{ matrix.rid }} --directory artifacts/downloads
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await require('./.github/actions/verification-summary/distribution.cjs').distribute('upload', {github, context, core});
       - name: Publish Windows x64 download for manual testing
         id: preview
         if: needs.checks.result == 'failure' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         env:
-          GH_TOKEN: ${{ github.token }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: python scripts/publish_release.py preview
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await require('./.github/actions/verification-summary/distribution.cjs').distribute('preview', {github, context, core});
       - uses: actions/upload-artifact@v7
         # A release API refusal must still leave a verified Windows download on the run.
         if: >-
@@ -1670,7 +1888,7 @@ jobs:
 
   quality-gate:
     name: Quality Gate
-    needs: [checks, desktop, prepare-release, android, ios]
+    needs: [prepare, checks, desktop, prepare-release, android, ios]
     if: ${{ inputs.run_integration && !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
@@ -1711,9 +1929,11 @@ jobs:
           merge-multiple: true
       - name: Require one locked composition before promotion
         if: needs.prepare-release.outputs.release_id != ''
-        run: |
-          python3 scripts/release_composition.py artifacts/release-composition \
-            --version "$(python3 scripts/build_version.py)" --commit "$GITHUB_SHA"
+        uses: actions/github-script@v9
+        env:
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        with:
+          script: await require('./.github/actions/verification-summary/release.cjs').record({context, core}, process.env.BUILD_VERSION);
       - name: Retain the platform manifests, first-party module inventory and checksums
         if: needs.prepare-release.outputs.release_id != ''
         uses: actions/upload-artifact@v7
@@ -1772,8 +1992,10 @@ jobs:
           persist-credentials: false
       - name: Publish the complete release or discard an incomplete draft
         env:
-          GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ needs.prepare-release.outputs.release_id }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
           PACKAGES_RESULT: ${{ needs.quality-gate.result }}
-        run: python3 scripts/publish_release.py publish
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await require('./.github/actions/verification-summary/distribution.cjs').distribute('publish', {github, context, core});

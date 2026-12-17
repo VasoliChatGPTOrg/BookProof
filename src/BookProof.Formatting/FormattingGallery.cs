@@ -14,15 +14,25 @@ public interface IFormattingGalleryHost
     string SelectedStyleId { get; }
     DocumentViews Views { get; }
     bool CanChangeDesign { get; }
+
     bool Available( string command );
+
     Task RunAsync( string command );
+
     void RefreshDesignCommands();
+
     bool CanApplyStyle { get; }
+
     Button StyleButton( string id, string title );
+
     void TrackStyleItem( string id, MenuItem item );
+
     void UntrackStyleControl( string id, Control control );
+
     IEnumerable<( string Id, string Title )> DesignActions { get; }
+
     Button ListAction( string id, string title, string icon, Flyout flyout );
+
     Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false );
 }
 
@@ -38,7 +48,9 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
     private readonly List<IDisposable> _galleryPreview = [];
     private Button? _previewOwner;
     private readonly ContentControl _designGallery = new();
+
     public string? CandidateDesign { get; set; }
+
     private Book? _designBook;
 
     public void ClearPreview()

@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Dialogs;
@@ -11,6 +12,27 @@ namespace Vipl.BookProof.Shell;
 public sealed class WorkspaceLibrary( Func<ImmutableArray<CustomWorkspace>> readKept,
     Func<ImmutableArray<CustomWorkspace>, bool> write, Func<string, bool> known, Func<bool> closed )
 {
+    /// <summary>Installed templates remain independent of the person's kept workspaces and preferences.</summary>
+    public static ImmutableArray<CustomWorkspace> Templates( IEnumerable<CustomWorkspace> definitions, Func<WorkspaceKind, bool> installed )
+    {
+        var ids = new HashSet<string>( StringComparer.Ordinal );
+        var templates = ImmutableArray.CreateBuilder<CustomWorkspace>();
+        foreach ( var definition in definitions.OrderBy( workspace => workspace.Id, StringComparer.Ordinal ) )
+        {
+            if ( !ids.Add( definition.Id ) )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, definition.Id ) );
+            }
+            // The window checks placed commands against its live router when opening the template.
+            var workspace = CustomWorkspaces.Validate( definition, _ => true ).Workspace;
+            if ( installed( workspace.Base ) )
+            {
+                templates.Add( workspace );
+            }
+        }
+        return templates.ToImmutable();
+    }
+
     /// <summary>
     /// The open workspace as a definition: the open custom workspace with the arrangement it has now, or the built-in one
     /// with its tabs, the tab it shows and its arrangement of panels and views.

@@ -1,7 +1,7 @@
 <Solution>
   <!-- The single-view projects compile the desktop sources and two desktop test files as linked items, so the
        solution leaves them out and every file is inspected once, in the project that owns it (TD-45). CI and
-       scripts/dependency_report.py build and list them by project path. -->
+       scripts/dependency-report.cjs build and list them by project path. -->
   <Project Path="src/BookProof.Core/BookProof.Core.csproj" />
   <Project Path="src/BookProof.Modules/BookProof.Modules.csproj" />
   <Project Path="src/BookProof.Ribbon/BookProof.Ribbon.csproj" />
@@ -52,6 +52,8 @@
   <Project Path="src/BookProof.Notes/BookProof.Notes.csproj" />
   <Project Path="src/BookProof.PrintModel/BookProof.PrintModel.csproj" />
   <Project Path="src/BookProof.PrintSetup/BookProof.PrintSetup.csproj" />
+  <Project Path="tests/BookProof.Architecture.Tests/BookProof.Architecture.Tests.csproj" />
+  <Project Path="tests/BookProof.Build.Tests/BookProof.Build.Tests.csproj" />
   <Project Path="tests/BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
   <Project Path="tests/BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
@@ -113,4 +115,6 @@
   <Project Path="tests/BookProof.Tests/BookProof.Tests.csproj" />
   <Project Path="tests/BookProof.App.Tests/BookProof.App.Tests.csproj" />
   <Project Path="tools/BookProof.Catalogs/BookProof.Catalogs.csproj" />
+  <Project Path="tools/BookProof.ModuleBuild/BookProof.ModuleBuild.csproj" />
+  <Project Path="tools/BookProof.Packaging/BookProof.Packaging.csproj" />
 </Solution>

@@ -1,0 +1,69 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const report = require('./modules.cjs');
+
+// #666, #670. A skipped matrix produces no named package jobs (run 1848).
+const job = (id, conclusion, verification) => ({
+  id: 17, name: id + ' / Cleanup, quality, tests and package', conclusion,
+  steps: [{name: 'Clean, inspect, build and test the module', conclusion: verification},
+    {name: 'Verify cached package and its tested dependencies', conclusion: 'success'},
+    {name: 'Publish verified package for dependent modules', conclusion: 'success'}]
+});
+
+async function summary(jobs, results) {
+  const record = {};
+  const core = {
+    setFailed: message => { record.failure = message; },
+    summary: {
+      addHeading() { return this; },
+      addRaw(text) { record.text = (record.text ?? '') + text; return this; },
+      addTable(rows) { record.rows = rows.slice(1); return this; },
+      write() {}
+    }
+  };
+  const github = {rest: {actions: {}}, paginate: async () => jobs};
+  const context = {repo: {owner: 'owner', repo: 'repo'}, runId: 1848, serverUrl: 'https://github.com'};
+  await report({github, core, context}, ['A', 'B'], results);
+  return record;
+}
+
+test('Fresh verification and a verified cache hit are distinct', async () => {
+  const data = await summary([job('A', 'success', 'success'), job('B', 'success', 'skipped')], ['success', 'success']);
+  assert.deepEqual(data.rows.map(row => row[1]), ['Passed', 'Verified cache']);
+  assert.match(data.rows[0][0], /actions\/runs\/1848\/job\/17/);
+  assert.equal(data.failure, undefined);
+});
+
+test('Failed dependencies block promotion and missing modules get no credit', async () => {
+  const data = await summary([job('A', 'failure', 'failure')], ['success', 'failure', 'skipped']);
+  assert.deepEqual(data.rows.map(row => row[1]), ['failure', 'Not scheduled']);
+  assert.ok(data.failure);
+});
+
+test('Missing, cancelled and skipped dependency results fail closed', async () => {
+  for (const results of [[], ['success'], ['success', 'cancelled'], ['success', 'skipped']]) {
+    assert.ok((await summary([], results)).failure);
+  }
+});
+
+// #670. Two overlapping jobs use five runner-minutes in a four-minute window.
+test('the longest jobs come first and overlap only counts towards runner time', async () => {
+  const data = await summary([
+    {...job('A', 'success', 'success'), started_at: '2026-12-17T05:00:00Z', completed_at: '2026-12-17T05:02:00Z'},
+    {...job('B', 'failure', 'failure'), started_at: '2026-12-17T05:01:00Z', completed_at: '2026-12-17T05:04:00Z'}
+  ], ['success', 'failure']);
+  assert.ok(data.failure);
+  assert.match(data.text, /Measured 2\/2 module jobs · Window 4m 0s · 5.0 runner-minutes · Longest job B \(3m 0s\)/);
+  assert.deepEqual(data.rows.map(row => row[2]), ['3m 0s', '2m 0s']);
+});
+
+// #666. Unscheduled owners and malformed timestamps cannot produce invented durations.
+test('incomplete job timings report only the measured subset', async () => {
+  const invalid = {...job('A', 'success', 'skipped'), started_at: '2026-12-17T05:01:00Z', completed_at: '2026-12-17T05:00:00Z'};
+  const missing = await summary([invalid], ['success', 'failure']);
+  assert.doesNotMatch(missing.text, /runner-minutes/);
+  const partial = await summary([invalid, {...job('B', 'success', 'skipped'),
+    started_at: '2026-12-17T05:00:00Z', completed_at: '2026-12-17T05:00:06Z'}], ['success', 'success']);
+  assert.match(partial.text, /Measured 1\/2 module jobs · Window 0m 6s · 0.1 runner-minutes/);
+  assert.deepEqual(partial.rows.map(row => row[2]), ['0m 6s', '—']);
+});
