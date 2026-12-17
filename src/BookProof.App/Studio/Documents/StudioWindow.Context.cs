@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Vipl.BookProof.Review.Localization;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
@@ -26,13 +25,7 @@ public sealed partial class StudioWindow
             text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
         _sourceTool?.Refresh();
-        _proofingIssuesPanel?.ShowContext( path ?? UiText.NoDocumentSelected, language, SelectedTextControl() switch
-        {
-            TextEditor editor => editor.SelectedText,
-            TextBox box => box.SelectedText,
-            SelectableTextBlock display => display.SelectedText,
-            _ => UiText.NoSelectedText
-        } );
+        _proofingIssuesPanel?.ShowContext( path ?? UiText.NoDocumentSelected, language, ClipboardCommands.SelectedText ?? UiText.NoSelectedText );
         var drafts = Session.Buffers.Count( source => source.Modified );
         if ( drafts > 0 )
         {

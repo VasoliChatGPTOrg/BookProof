@@ -31,7 +31,7 @@
     "RegisterDocumentPaneCommands -> PaneCommands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Editing/Clipboard/StudioWindow.ClipboardCommands.cs": [
-    "RegisterClipboardCommands -> _commandRouter.Register([\"cut\", \"copy\"])"
+    "RegisterClipboardCommands -> ClipboardCommands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Editing/Clipboard/StudioWindow.Paste.cs": [
     "RegisterPasteCommands -> _commandRouter.Register(\"paste\")",
@@ -846,5 +846,8 @@
   ],
   "src/BookProof.Shell/Sessions/WorkspaceActivation.cs": [
     "Register -> router.Register([\"layout-reading\", \"layout-source\", \"layout-proofreading\", \"layout-validation\", \"layout-custom\"])"
+  ],
+  "src/BookProof.EditorSurfaces/Editing/EditorClipboard.cs": [
+    "Register -> router.Register([\"cut\", \"copy\"])"
   ]
 }

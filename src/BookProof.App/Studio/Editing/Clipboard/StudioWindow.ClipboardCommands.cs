@@ -1,66 +1,28 @@
-using NativeCodeEditor = AvaloniaEdit.TextEditor;
+using Avalonia.Input;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterClipboardCommands() => _commandRouter.Register( [ "cut", "copy" ], id => CopySelectedTextAsync( id == "cut" ), id => ClipboardSelectionUnavailable( id == "cut" ) );
+    private EditorClipboard ClipboardCommands => field ??= new( new DesignRangeHost( this ), Views, DesignRanges,
+        CommandRefused, ContentEditingUnavailable, UiText.Lookup, WriteDesignRangeAsync );
 
-    /// <summary>
-    /// The control that holds the active text selection: the Code editor, or the Design paragraph's open editor or its display.
-    /// Ribbon buttons take focus when clicked, so the selection is found from the workspace rather than from the focused control.
-    /// </summary>
-    private Control? SelectedTextControl()
+    private void RegisterClipboardCommands() => ClipboardCommands.Register( _commandRouter );
+
+    private void AttachPasteShortcuts() => ClipboardCommands.AttachPasteShortcuts( this, Events );
+
+    private async Task WriteDesignRangeAsync( SourceBuffer buffer, string selected, int? start, int? end )
     {
-        if ( ActiveBuffer is not { } buffer )
-            return null;
-        if ( Selections.UsesCode )
-            return Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0 ? editor : null;
-        if ( State.ViewFor( buffer.Side, buffer.Path ).Selection?.Active.BlockIndex is not { } index
-            || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var block ) || block is not EditableDesignParagraph paragraph )
-            return null;
-        if ( paragraph.Editor.IsVisible )
-            return paragraph.Editor.SelectionStart != paragraph.Editor.SelectionEnd ? paragraph.Editor : null;
-        return paragraph.Display.SelectionStart != paragraph.Display.SelectionEnd ? paragraph.Display : null;
-    }
-
-    /// <summary>Why the selection cannot be copied or cut: nothing is selected, or Cut would change a read-only source or a closed paragraph.</summary>
-    private string? ClipboardSelectionUnavailable( bool cut ) =>
-        DesignRanges.Current is not null ? cut ? ContentEditingUnavailable() : null : SelectedTextControl() switch
+        var clipboard = Clipboard ?? throw new InvalidOperationException( UiText.ClipboardUnavailable );
+        var item = new DataTransferItem();
+        item.SetText( selected );
+        if ( buffer.Error is null && start is { } anchor && end is { } active &&
+            SourceParagraphKeys.CopyBlockMarkup( buffer.Draft, anchor, active ) is { } html )
         {
-            null => UiText.SelectTextToCopyOrCut,
-            _ when cut && ActiveBuffer is { ReadOnly: true } => UiText.SelectAWritableRevisionXHTMLResourceFirst,
-            SelectableTextBlock when cut => UiText.OpenTheParagraphToCutText,
-            _ => null
-        };
-
-    private async Task CopySelectedTextAsync( bool cut )
-    {
-        if ( CommandRefused( cut ? "cut" : "copy" ) )
-            return;
-        if ( DesignRanges.Current is { } range && ActiveBuffer is { } buffer )
-        {
-            await CopyDesignRangeAsync( buffer, range, cut );
-            return;
+            item.Set( DataFormat.CreateStringPlatformFormat( OperatingSystem.IsMacOS() ? "public.html" : "text/html" ), html );
         }
-        switch ( SelectedTextControl() )
-        {
-            case NativeCodeEditor editor when cut:
-                editor.Cut();
-                break;
-            case NativeCodeEditor editor:
-                editor.Copy();
-                break;
-            case TextBox box when cut:
-                box.Cut();
-                break;
-            case TextBox box:
-                box.Copy();
-                break;
-            case SelectableTextBlock display:
-                display.Copy();
-                break;
-        }
-        GlobalStatus.Text = cut ? UiText.SelectionCut : UiText.SelectionCopied;
+        var data = new DataTransfer();
+        data.Add( item );
+        await clipboard.SetDataAsync( data );
     }
 }

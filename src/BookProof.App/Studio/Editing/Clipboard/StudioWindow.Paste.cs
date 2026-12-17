@@ -1,6 +1,3 @@
-using Avalonia.Input;
-using Avalonia.Interactivity;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -78,29 +75,5 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "table-from-clipboard", InsertClipboardTableAsync, ContentEditingUnavailable );
         _commandRouter.Register( "paste", () => PasteContentAsync(), ContentEditingUnavailable );
         _commandRouter.Register( "paste-plain", () => PasteContentAsync( PasteMode.PlainText ), ContentEditingUnavailable );
-    }
-
-    private void AttachPasteShortcuts()
-    {
-        AddHandler( KeyDownEvent,
-            ( _, args ) => Events.Start( async () =>
-        {
-            var paste = args.Key == Key.V && ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Alt ) ||
-                args is { Key: Key.Insert, KeyModifiers: KeyModifiers.Shift };
-            if ( !paste || Selections.UsesCode || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
-                return;
-            args.Handled = true;
-            await ExecuteAsync( "paste" );
-        } ),
-            RoutingStrategies.Tunnel );
-        AddHandler( TextBox.PastingFromClipboardEvent,
-            ( _, args ) => Events.Start( async () =>
-        {
-            if ( args.Source is not DesignParagraphTextBox )
-                return;
-            args.Handled = true;
-            await ExecuteAsync( "paste" );
-        } ),
-            RoutingStrategies.Bubble );
     }
 }
