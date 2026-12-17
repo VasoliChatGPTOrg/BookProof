@@ -15,4 +15,8 @@ public sealed partial class ReviewEngineSuite : BookFixtureSuite
         Assert.True( comparison.Lines.Where( line => line.Kind != SourceLineKind.Same ).Select( line => ( line.Kind, line.BeforeLine, line.AfterLine, line.Text ) ).SequenceEqual( [ ( SourceLineKind.Removed, 2, null, "<p>Two</p>" ), ( SourceLineKind.Added, null, 2, "<p>2</p>" ), ( SourceLineKind.Added, null, 4, "<p>Four</p>" ) ] ),
             "The changed source did not compare by its lines" );
     }
+
+    // #667. Rebuild after each edit so no projection survives a revision change.
+    private static TextProjection DefaultProjection( Book book ) =>
+        TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
 }

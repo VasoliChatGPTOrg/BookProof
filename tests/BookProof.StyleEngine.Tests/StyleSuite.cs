@@ -51,12 +51,4 @@ public sealed partial class StyleSuite : StyleFixtureSuite
 
     private static TextProjection DefaultProjection( Book book ) =>
         TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
-    // #13. Each resource draft needs a fresh revision without an undo checkpoint.
-    private static async Task<( Book Book, EditingSession Session )> ResourceSessionAsync()
-    {
-        var book = await ResourceBook();
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        return ( book, session );
-    }
 }

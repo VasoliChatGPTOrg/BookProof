@@ -44,19 +44,22 @@ public sealed partial class SourceSuite
         var result = SourceInlineFormatting.Clear( source, end, start, ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( result.Text );
         var text = xml.DescendantNodes().OfType<XText>().ToArray();
-        Assert.True( text.Where( node => node.Value is "one " or "1" or " two" ).All( node => DirectMarks( node ) == InlineFormat.None ) );
-        Assert.True( text.Where( node => node.Value is "Left " or " Right" ).All( node => DirectMarks( node ).HasFlag( InlineFormat.Bold ) ) );
+        Assert.True( text.Where( node => node.Value is "one " or "1" or " two" ).All( node => !Marks( node ).Any() ) );
+        Assert.True( text.Where( node => node.Value is "Left " or " Right" ).All( node => Marks( node ).Any( mark => mark.HasFlag( InlineFormat.Bold ) ) ) );
         var reference = ListElement( xml, "ref" );
         Assert.Equal( "a", reference.Name.LocalName );
         Assert.Equal( "#note", reference.Attribute( "href" )?.Value );
         Assert.Equal( "noteref", reference.Attribute( XName.Get( "type", NoteNamespace ) )?.Value );
         Assert.True( ListElement( xml, "back" ).Attribute( "href" )?.Value == "#ref" && ListElement( xml, "page" ).Attribute( "aria-label" )?.Value == "3" );
+        var original = XDocument.Parse( source );
         var ids = xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
-        Assert.True( ids.Distinct( StringComparer.Ordinal ).Count() == ids.Length
-            && ids.Length == XDocument.Parse( source ).Descendants().Attributes( "id" ).Count() );
-        Assert.True( xml.Root!.Value == XDocument.Parse( source ).Root!.Value && result.Anchor > result.Active );
+        Assert.Distinct( ids, StringComparer.Ordinal );
+        Assert.Equal( original.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Order( StringComparer.Ordinal ), ids.Order( StringComparer.Ordinal ) );
+        Assert.Equal( original.Root!.Value, xml.Root!.Value );
+        Assert.True( result.Anchor > result.Active );
         Assert.EndsWith( source[ source.IndexOf( "<aside", StringComparison.Ordinal ) .. ], result.Text, StringComparison.Ordinal );
     }
 
-    private static InlineFormat DirectMarks( XText text ) => text.Ancestors().Aggregate( InlineFormat.None, ( formats, element ) => formats | InlineFormats.ForTag( element.Name.LocalName ) );
+    private static IEnumerable<InlineFormat> Marks( XText text ) =>
+        text.Ancestors().Select( element => InlineFormats.ForTag( element.Name.LocalName ) ).Where( format => format != InlineFormat.None );
 }

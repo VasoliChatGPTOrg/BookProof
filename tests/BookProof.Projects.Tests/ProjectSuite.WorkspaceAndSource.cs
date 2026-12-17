@@ -10,18 +10,6 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite
 {
-    // #667. Both history budgets use three consecutive committed edits with distinct revision markers.
-    private static async Task<SourceBuffer> CommitThreeChanges( EditingSession session, string marker )
-    {
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        for ( var round = 0; round < 3; round ++ )
-        {
-            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>{marker}{round}</p></body>" ) );
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
-        return buffer;
-    }
-
     [ Fact( DisplayName = "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format" ) ]
     public async Task WorkspaceTabState()
     {
@@ -247,7 +235,7 @@ public sealed partial class ProjectSuite
     {
         var session = new EditingSession( historyLimit: 2 );
         session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
-        var buffer = await CommitThreeChanges( session, "round" );
+        var buffer = await CommitThreeChanges( session, "round", TestContext.Current.CancellationToken );
 
         Assert.True( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
         await UndoTwoEditsAsync( session, TestContext.Current.CancellationToken );
@@ -483,7 +471,7 @@ public sealed partial class ProjectSuite
             var loaded = await ReopenAtAsync( new ReviewProject
             {
                 Workspace = state
-            }, path );
+            }, path, TestContext.Current.CancellationToken );
             Assert.True( loaded.LoadWarnings.Count == 0
                 && loaded.Workspace.Docking is { } reopened
                 && reopened.Panes[ WorkspaceDockingState.FindPane ] is { Region: ToolDockRegion.Left, Order: 3, Hidden: false, Pinned: true, Bounds: { HasPosition: true, X: 120, Width: 600, Height: 400, Scale: 1.5 } }
@@ -530,7 +518,7 @@ public sealed partial class ProjectSuite
                 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
             loaded.Workspace.ActivePath = "closed.html";
             Assert.True( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
-        } );
+        }, TestContext.Current.CancellationToken );
     }
 
     // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
@@ -571,24 +559,15 @@ public sealed partial class ProjectSuite
                             json[ "Profile" ]![ field ] = null;
                             break;
                     }
-                } );
-                var rejected = false;
-                try
+                }, token: TestContext.Current.CancellationToken );
+                var ex = await RejectedArchiveAsync( path );
+                Assert.True( ex.Message.Contains( field switch
                 {
-                    await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-                }
-                catch ( InvalidDataException ex )
-                {
-                    rejected = ex.Message.Contains( field switch
-                    {
-                        "null-anchor" => "calibration anchor",
-                        "unknown-scope" => "comparison scope",
-                        _ => field
-                    } ) && ex.Message.Contains( "not been opened or changed" );
-                }
-
-                Assert.True( rejected
-                    && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), field );
+                    "null-anchor" => "calibration anchor",
+                    "unknown-scope" => "comparison scope",
+                    _ => field
+                } ) && ex.Message.Contains( "not been opened or changed" ), field );
+                Assert.True( ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), field );
             } );
         }
     }
@@ -653,7 +632,7 @@ public sealed partial class ProjectSuite
             {
                 After = book,
                 Workspace = state
-            }, path );
+            }, path, TestContext.Current.CancellationToken );
             Assert.True( !loaded.RequiresCompatibilityCopy
                 && loaded.Workspace.ToolLayout!.NavigatorWidth == 310
                 && loaded.Workspace.ToolLayout.ToolTab == BottomTool.Find
@@ -714,7 +693,7 @@ public sealed partial class ProjectSuite
             var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( !project.RequiresCompatibilityCopy
                 && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
-        } );
+        }, TestContext.Current.CancellationToken );
     }
 
     // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
@@ -885,23 +864,13 @@ public sealed partial class ProjectSuite
                     "duplicate-nested" => json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," ),
                     _ => json
                 },
-                    zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask );
-                var rejected = false;
-                try
-                {
-                    await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-                }
-                catch ( InvalidDataException ex )
-                {
-                    rejected = true;
-                    Assert.True( ex.Message.Length > 30
-                        && ( kind != "future"
-                        || ex.Message.Contains( "999" )
-                        && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
-                }
-
-                Assert.True( rejected
-                    && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ), kind );
+                    zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask, token: TestContext.Current.CancellationToken );
+                var ex = await RejectedArchiveAsync( path );
+                Assert.True( ex.Message.Length > 30
+                    && ( kind != "future"
+                    || ex.Message.Contains( "999" )
+                    && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
+                Assert.True( ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ), kind );
             }
         } );
     }
@@ -921,15 +890,14 @@ public sealed partial class ProjectSuite
                 Offset = 4
             }
         };
-        var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
-        Directory.CreateDirectory( directory );
+        var directory = Directory.CreateTempSubdirectory( "bookproof-" ).FullName;
         var path = Path.Combine( directory, "input.bookproof" );
         var copy = Path.Combine( directory, "copy.bookproof" );
         var attachment = new byte[] { 0, 1, 255, 17 };
         try
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ), changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) );
+            await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ), changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ), token: TestContext.Current.CancellationToken );
             var loaded = await LoadCompatibleProjectAsync( path );
             await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
             loaded = await ReviewProject.LoadAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
@@ -955,8 +923,7 @@ public sealed partial class ProjectSuite
     [ Fact( DisplayName = "Project compatibility recovery protects its input and symlink aliases while allowing an explicit copy" ) ]
     public async Task ProjectCompatibilityRefusal()
     {
-        var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
-        Directory.CreateDirectory( directory );
+        var directory = Directory.CreateTempSubdirectory( "bookproof-" ).FullName;
         var path = Path.Combine( directory, "future-workspace.bookproof" );
         var copy = Path.Combine( directory, "copy.bookproof" );
         try
@@ -967,7 +934,7 @@ public sealed partial class ProjectSuite
                 Reviewed = [ "retained" ]
             };
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17 );
+            var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17, token: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( loaded.RequiresCompatibilityCopy
                 && loaded.LoadWarnings.Last().Contains( "different filename" )
@@ -1001,7 +968,7 @@ public sealed partial class ProjectSuite
                     && !Directory.GetFiles( directory, "*.tmp" ).Any() );
             }
 
-            var restored = await ReopenAtAsync( loaded, copy );
+            var restored = await ReopenAtAsync( loaded, copy, TestContext.Current.CancellationToken );
             Assert.True( !restored.RequiresCompatibilityCopy
                 && restored.Reviewed.Contains( "retained" )
                 && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ) );
@@ -1146,7 +1113,7 @@ public sealed partial class ProjectSuite
     }
 
     /// <summary>Rewrites the workspace of the project saved at <paramref name="path"/> and returns the bytes of the rewritten file.</summary>
-    private static Task<byte[]> RewriteWorkspace( string path, Action<JsonObject> change ) => RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
+    private static Task<byte[]> RewriteWorkspace( string path, Action<JsonObject> change ) => RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ), token: TestContext.Current.CancellationToken );
     /// <summary>
     /// Reopens the project saved at <paramref name="path"/> after <paramref name="damage"/> changed its workspace, checking that the
     /// project reports invalid workspace settings and needs a compatibility copy while the damaged file keeps its bytes.
@@ -1160,6 +1127,10 @@ public sealed partial class ProjectSuite
             && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
         return loaded;
     }
+
+    // #512. A rejected archive must fail with a data error before any recovery changes the input.
+    private static Task<InvalidDataException> RejectedArchiveAsync( string path ) =>
+        Assert.ThrowsAnyAsync<InvalidDataException>( () => ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
 
     // #650 and #667. A compatible archive must open directly and produce no warnings.
     private static async Task<ReviewProject> LoadCompatibleProjectAsync( string path )

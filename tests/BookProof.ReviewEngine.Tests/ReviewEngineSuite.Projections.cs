@@ -89,7 +89,7 @@ public sealed partial class ReviewEngineSuite
             Assert.Contains( "test", loaded.Reviewed );
             Assert.Equal( 4, loaded.PageMapping.Offset );
             Assert.Single( Compare( loaded.Before!, loaded.After! ).Changes );
-        } );
+        }, TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "Randomized word edits preserve the unchanged-book invariant" ) ]

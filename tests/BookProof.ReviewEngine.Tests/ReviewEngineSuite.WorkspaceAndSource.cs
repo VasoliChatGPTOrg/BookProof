@@ -104,7 +104,10 @@ public sealed partial class ReviewEngineSuite
                 }
             }
 
-            var loaded = await LoadCompatibleProjectAsync( path );
+            // #656. Legacy projects must load without compatibility warnings.
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.False( loaded.RequiresCompatibilityCopy );
+            Assert.Empty( loaded.LoadWarnings );
             Assert.True( loaded.Reviewed.SetEquals( project.Reviewed )
                 && loaded.PdfVerifications.Single() == proof
                 && loaded.PdfRegions.Single() == region

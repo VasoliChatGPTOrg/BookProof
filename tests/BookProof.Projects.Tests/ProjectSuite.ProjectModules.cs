@@ -24,8 +24,8 @@ public sealed partial class ProjectSuite
         Assert.Same( edited, project.Section<SampleSection>() );
         await WithTemporaryProjectAsync( async path =>
         {
-            var reduced = await ReopenAtAsync( project, path );
-            var full = await ReopenAtAsync( reduced, path );
+            var reduced = await ReopenAtAsync( project, path, TestContext.Current.CancellationToken );
+            var full = await ReopenAtAsync( reduced, path, TestContext.Current.CancellationToken );
             Assert.Equal( edited, full.Section<SampleSection>() );
         } );
     }
@@ -54,10 +54,8 @@ public sealed partial class ProjectSuite
     [ Fact ]
     public async Task UnknownSectionSurvivesSaveWithoutItsOwner()
     {
-        var folder = Directory.CreateTempSubdirectory( "bookproof-section" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
-            var path = Path.Combine( folder.FullName, "project.bookproof" );
             var project = new ReviewProject
             {
                 After = await Html( "<p>Book</p>" )
@@ -68,26 +66,20 @@ public sealed partial class ProjectSuite
             const string entry = "references.json";
             await RewriteProjectJson( path, _ =>
             {
-            }, changeEntries: zip => AddEntry( zip, entry, original ) );
+            }, changeEntries: zip => AddEntry( zip, entry, original ), token: TestContext.Current.CancellationToken );
             var reopened = await ReviewProject.LoadAsync( path, cancellationToken: token );
             await reopened.SaveAsync( path, cancellationToken: token );
             await using var archive = await ZipFile.OpenAsync( path, ZipArchiveMode.Read, cancellationToken: token );
             Assert.Equal( original, await ReadEntryAsync( archive, entry ) );
-        }
-        finally
-        {
-            folder.Delete( true );
-        }
+        } );
     }
 
     // #650: an older edition cannot infer ownership or format from an attachment name alone.
     [ Fact ]
     public async Task UnversionedAttachmentsSurviveModuleInstallation()
     {
-        var folder = Directory.CreateTempSubdirectory( "bookproof-attachments" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
-            var path = Path.Combine( folder.FullName, "project.bookproof" );
             var project = new ReviewProject
             {
                 After = await Html( "<p>Book</p>" )
@@ -97,31 +89,25 @@ public sealed partial class ProjectSuite
             var files = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( "index.bin", original );
             Assert.True( project.TryWriteModule( "notes", 0, section, files ) );
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            await RewriteProjectJson( path, node => node.Remove( "module.notes" ) );
+            await RewriteProjectJson( path, node => node.Remove( "module.notes" ), token: TestContext.Current.CancellationToken );
             var reader = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var replacement = files.SetItem( "index.bin", [ 2 ] );
             Assert.False( reader.TryWriteModule( "notes", 0, section, replacement ) );
             Assert.False( reader.TryReadModule( "notes", 1, out _ ) );
             Assert.False( reader.TryWriteModule( "Notes", 0, section ) );
             Assert.True( reader.TryWriteModule( "note", 0, section, replacement ) );
-            var restored = await ReopenAtAsync( reader, path );
+            var restored = await ReopenAtAsync( reader, path, TestContext.Current.CancellationToken );
             Assert.True( restored.ReadModuleAttachment( "notes", "index.bin" ).SequenceEqual( original ) );
             Assert.False( restored.TryReadModule( "notes", 1, out _ ) );
-        }
-        finally
-        {
-            folder.Delete( true );
-        }
+        } );
     }
 
     // #650: a Reading edition without the optional module saves a Full project without interpreting its payload.
     [ Fact( DisplayName = "Project module sections and attachments survive Full to Reading to Full and explicit migration" ) ]
     public async Task ModuleState()
     {
-        var folder = Directory.CreateTempSubdirectory( "bookproof-module" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
-            var path = Path.Combine( folder.FullName, "project.bookproof" );
             var full = new ReviewProject
             {
                 After = await Html( "<p>Book</p>" )
@@ -131,9 +117,9 @@ public sealed partial class ProjectSuite
             var attachments = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( "source.bin", bytes );
             Assert.True( full.TryReadModule( "sample", 1, out var absent ) && absent is null );
             Assert.True( full.TryWriteModule( "sample", 0, original, attachments ) );
-            var reading = await ReopenAtAsync( full, path );
+            var reading = await ReopenAtAsync( full, path, TestContext.Current.CancellationToken );
             reading.Workspace.ShowFormattingMarks = true;
-            var reopened = await ReopenAtAsync( reading, path );
+            var reopened = await ReopenAtAsync( reading, path, TestContext.Current.CancellationToken );
             Assert.True( reopened.Workspace.ShowFormattingMarks );
             Assert.True( reopened.TryReadModule( "sample", 2, out var restored ) );
             Assert.True( restored is { Version: 1 } && JsonElement.DeepEquals( restored.Data, original.Data ) );
@@ -141,30 +127,24 @@ public sealed partial class ProjectSuite
             var migrated = new ProjectModuleSection( 2, JsonElement.Parse( """{"edition":2}""" ) );
             Assert.False( reopened.TryWriteModule( "sample", 0, migrated ) );
             Assert.True( reopened.TryWriteModule( "sample", 1, migrated ) );
-            var older = await ReopenAtAsync( reopened, path );
+            var older = await ReopenAtAsync( reopened, path, TestContext.Current.CancellationToken );
             Assert.False( older.TryReadModule( "sample", 1, out _ ) );
             Assert.False( older.TryWriteModule( "sample", 2, original ) );
             Assert.True( older.TryReadModule( "sample", 2, out var current ) );
             Assert.True( current is { Version: 2 } && JsonElement.DeepEquals( current.Data, migrated.Data ) );
             Assert.True( older.ReadModuleAttachment( "sample", "source.bin" ).SequenceEqual( bytes ) );
-        }
-        finally
-        {
-            folder.Delete( true );
-        }
+        } );
     }
 
     // #650: an unknown envelope, even with a familiar version, may impose new restrictions.
     [ Fact( DisplayName = "Unsupported module data remains read-only and attachments cannot escape their owner" ) ]
     public async Task UnsupportedModule()
     {
-        var folder = Directory.CreateTempSubdirectory( "bookproof-future" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
-            var path = Path.Combine( folder.FullName, "future.bookproof" );
             await new ReviewProject().SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             const string future = """{"Version":1,"Data":false,"Future":true}""";
-            await RewriteProjectJson( path, node => node[ "module.sample" ] = JsonNode.Parse( future ) );
+            await RewriteProjectJson( path, node => node[ "module.sample" ] = JsonNode.Parse( future ), token: TestContext.Current.CancellationToken );
             var project = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var update = new ProjectModuleSection( 1, JsonElement.Parse( "true" ) );
             Assert.False( project.TryReadModule( "sample", 1, out _ ) );
@@ -179,10 +159,6 @@ public sealed partial class ProjectSuite
             await using var input = await archive.GetEntry( "project.json" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken );
             using var saved = await JsonDocument.ParseAsync( input, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( JsonElement.DeepEquals( saved.RootElement.GetProperty( "module.sample" ), JsonElement.Parse( future ) ) );
-        }
-        finally
-        {
-            folder.Delete( true );
-        }
+        } );
     }
 }

@@ -15,10 +15,10 @@ public sealed class TypographyProjectTests : BookFixtureSuite
         var original = session.Project.Before!.OriginalContent.ToArray();
         var before = session.Project.After!.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
-        session.UpdateDraft( other, "<html" );
         var baseline = buffer.Draft;
         var caret = baseline.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
+        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
+        session.UpdateDraft( other, "<html" );
         foreach ( var character in Enum.GetValues<AuthorCharacter>() )
         {
             var result = SourceCharacters.Insert( baseline, caret, caret, character, ct: TestContext.Current.CancellationToken );

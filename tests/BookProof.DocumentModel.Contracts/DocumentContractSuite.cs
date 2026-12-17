@@ -13,13 +13,9 @@ public sealed partial class DocumentContractSuite : BookFixtureSuite
     [ Fact ]
     public async Task AppliedStylesheetReachesDesign()
     {
-        var book = await ResourceBook();
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        var css = session.Open( BookSide.Revision, "theme.css" );
+        var ( _, session ) = await ResourceSessionAsync();
         var content = session.Open( BookSide.Revision, "book.xhtml" );
-        const string editedCss = "/* Č exact source */\r\np { color: #123456; font-size: 22px; -vendor-rule: retained; }\r\n";
-        session.UpdateDraft( css, editedCss );
+        session.UpdateDraft( session.Open( BookSide.Revision, "theme.css" ), EditedStylesheet );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
         var applied = session.Project.After!;
         using ( var design = new DesignDocument( applied.GetDocumentSource( content.Path ), applied, content.Path ) )

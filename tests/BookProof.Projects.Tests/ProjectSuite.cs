@@ -23,18 +23,6 @@ public sealed partial class ProjectSuite : BookFixtureSuite
         return reloaded;
     }
 
-    // #650, #667. Keep the saved project available during the assertions and clean it up on failure.
-    private static Task WithReopenedProjectAsync( ReviewProject project, Action<ReviewProject> verify ) =>
-        WithTemporaryProjectAsync( async path => verify( await ReopenAtAsync( project, path ) ) );
-
-    // #650 and #667. Some scenarios must reload the same archive across several editions.
-    private static async Task<ReviewProject> ReopenAtAsync( ReviewProject project, string path )
-    {
-        var token = TestContext.Current.CancellationToken;
-        await project.SaveAsync( path, cancellationToken: token );
-        return await ReviewProject.LoadAsync( path, cancellationToken: token );
-    }
-
     // #13 and #667. A refused draft must leave the actual revision object in place.
     private static async Task AssertApplyRefusedAsync( EditingSession session, Book book )
     {

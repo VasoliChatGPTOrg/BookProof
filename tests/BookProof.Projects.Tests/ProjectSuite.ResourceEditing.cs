@@ -4,15 +4,6 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite
 {
-    // #13. Each resource draft needs a fresh revision without an undo checkpoint.
-    private static async Task<( Book Book, EditingSession Session )> ResourceSessionAsync()
-    {
-        var book = await ResourceBook();
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        return ( book, session );
-    }
-
     // Issue #13 (CODE-09): resource drafts are validated before they apply; this protects malformed CSS and XML
     // that stay exact drafts and prevent a partial application.
     [ Fact( DisplayName = "Malformed CSS and XML remain exact drafts and prevent partial resource application" ) ]

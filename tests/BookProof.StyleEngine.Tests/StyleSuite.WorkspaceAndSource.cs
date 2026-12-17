@@ -9,18 +9,6 @@ namespace Vipl.BookProof.StyleEngine.Tests;
 
 public sealed partial class StyleSuite
 {
-    // #667. Both history budgets use three consecutive committed edits with distinct revision markers.
-    private static async Task<SourceBuffer> CommitThreeChanges( EditingSession session, string marker )
-    {
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        for ( var round = 0; round < 3; round ++ )
-        {
-            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>{marker}{round}</p></body>" ) );
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
-        return buffer;
-    }
-
     [ Fact( DisplayName = "Committed snapshots share unchanged assets and retain independent bytes after caller mutation" ) ]
     public async Task CommittedSnapshot()
     {
@@ -30,7 +18,7 @@ public sealed partial class StyleSuite
         book.Resources[ "large.bin" ] = [ .. asset ];
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
-        var buffer = await CommitThreeChanges( session, "asset" );
+        var buffer = await CommitThreeChanges( session, "asset", TestContext.Current.CancellationToken );
 
         var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
         style.Properties[ "color" ] = "#334455";

@@ -6,9 +6,31 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 public sealed partial class SourceEditingSuite
 {
-    // #654 and #581. The window owns controls, so this host rejects any attempt to use a Code editor in Design.
-    private sealed class SelectionHost( EditingSession session ) : ISourceSelectionHost, ISourceEditHost
+    // #654. Paste and removal capture a Design position against the same revision buffer.
+    private static async Task<( EditingSession Session, SourceBuffer Buffer, DocumentViewState View )> DesignSelectionAsync()
     {
+        var session = await CodeSession();
+        var buffer = session.Open( BookSide.Revision, Path );
+        session.Workspace.Editor = EditorView.Design;
+        var view = session.Workspace.ViewFor( buffer.Side, Path );
+        view.Position = new( buffer.Side, Path, TextOffset: 1 );
+        return ( session, buffer, view );
+    }
+
+    // #654 and #581. The window owns controls, so this host rejects any attempt to use a Code editor in Design.
+    private sealed class SelectionHost( EditingSession session ) : ISourceSelectionHost, ISourceEditHost, IDisposable
+    {
+        private readonly SourceCommandWorkflows _commands = new();
+        private readonly LatestOperation _transforms = new();
+
+        public SourceContentEdits Edits => field ??= new( this, _commands, _transforms );
+
+        public void Dispose()
+        {
+            _transforms.Dispose();
+            _commands.Dispose();
+        }
+
         public EditingSession Session { get; } = session;
         public bool CanApply { get; set; } = true;
         public bool PdfFocused { get; set; }
@@ -48,16 +70,11 @@ public sealed partial class SourceEditingSuite
     [ Fact ]
     public async Task RestoresCommittedSelectionOnlyInOriginalBuffer()
     {
-        var session = await CodeSession();
-        var buffer = session.Open( BookSide.Revision, Path );
-        session.Workspace.Editor = EditorView.Design;
-        var view = session.Workspace.ViewFor( buffer.Side, Path );
+        var ( session, buffer, view ) = await DesignSelectionAsync();
         var start = buffer.Draft.IndexOf( "After", StringComparison.Ordinal );
         view.Position = new( buffer.Side, Path ) { SourceOffset = start };
-        var host = new SelectionHost( session );
-        using SourceCommandWorkflows commands = new();
-        using LatestOperation transforms = new();
-        SourceContentEdits edits = new( host, commands, transforms );
+        using var host = new SelectionHost( session );
+        var edits = host.Edits;
         var input = host.Selections.Capture();
         var result = await session.EditSelectedXhtmlAsync( buffer,
             ( source, _, _ ) => new( source.Replace( "After", "Edited", StringComparison.Ordinal ), start + 6, start ), CancellationToken.None );
@@ -78,15 +95,9 @@ public sealed partial class SourceEditingSuite
     [ Fact ]
     public async Task RejectsRemovalAfterSelectionMoves()
     {
-        var session = await CodeSession();
-        var buffer = session.Open( BookSide.Revision, Path );
-        session.Workspace.Editor = EditorView.Design;
-        var view = session.Workspace.ViewFor( buffer.Side, Path );
-        view.Position = new( buffer.Side, Path, TextOffset: 1 );
-        var host = new SelectionHost( session );
-        using SourceCommandWorkflows commands = new();
-        using LatestOperation transforms = new();
-        SourceContentEdits edits = new( host, commands, transforms );
+        var ( session, buffer, view ) = await DesignSelectionAsync();
+        using var host = new SelectionHost( session );
+        var edits = host.Edits;
         Assert.Null( edits.Unavailable( true, key => key ) );
         await edits.RemoveAsync( "delete", "confirm", "stale", "done", ( _, _, _, _ ) => throw new InvalidOperationException(), null, detail =>
         {
@@ -119,7 +130,7 @@ public sealed partial class SourceEditingSuite
             TextOffset = start + 5
         };
         view.Selection = new( last, first );
-        var host = new SelectionHost( session );
+        using var host = new SelectionHost( session );
         var selections = new SourceSelectionState( host );
         var target = selections.Capture();
         Assert.True( target.Range == new SourceSelection( start + 5, start ) );

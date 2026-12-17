@@ -7,13 +7,6 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite
 {
-    // #650. The first project format predates workspace state.
-    private static void UseLegacyManifest( JsonObject json )
-    {
-        json[ "Version" ] = 1;
-        json.Remove( "Workspace" );
-    }
-
     // Introduced by 2c3d0677 "Make project archive and PDF input operations cancellable" (no issue cited): a project
     // archive owns its source bytes and saves the captured version despite later replacement, and a cancelled save or
     // load leaves the file unchanged. Issue #512 (TD-65): the pre-cancelled token source is scoped to the calls that
@@ -124,7 +117,7 @@ public sealed partial class ProjectSuite
         Assert.True( ReferenceEquals( project.Workspace, state ) && ReferenceEquals( session.Workspace, state ) );
         await WithTemporaryProjectAsync( async path =>
         {
-            var loaded = await ReopenAtAsync( project, path );
+            var loaded = await ReopenAtAsync( project, path, TestContext.Current.CancellationToken );
             var restored = loaded.Workspace;
             Assert.True( restored is { Mode: WorkMode.Compare, Editor: EditorView.Code, Flow: DocumentFlow.Continuous, PageBreaks: PageBreakDisplay.Line, Scope: BookViewScope.EntireEpub } );
             Assert.True( restored is { ActiveSide: BookSide.Original, ActivePath: "original.html", ThreeWay: true, PdfFocused: true } );
@@ -244,7 +237,7 @@ public sealed partial class ProjectSuite
                             node[ "Workspace" ]![ "Mode" ] = "unsupported-mode";
                             break;
                     }
-                } );
+                }, token: TestContext.Current.CancellationToken );
                 var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 Assert.True( loaded.After!.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" )
                     && loaded.Reviewed.Contains( "retained" ) );
@@ -358,7 +351,7 @@ public sealed partial class ProjectSuite
                 var loaded = await ReopenAtAsync( new ReviewProject
                 {
                     Before = book
-                }, path );
+                }, path, TestContext.Current.CancellationToken );
                 Assert.True( loaded.Before!.GetDocumentSource( "legacy.html" ) == book.GetDocumentSource( "legacy.html" ) );
                 Assert.True( ( await loaded.Before.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ) && loaded.Before.Resources[ "legacy.html" ].SequenceEqual( bytes ) );
             } );
@@ -392,7 +385,7 @@ public sealed partial class ProjectSuite
                     zip.GetEntry( "before.bin" )!.Delete();
                     await AddEntry( zip, "before.bin", Encoding.UTF8.GetBytes( source ) );
                     await AddEntry( zip, "before-assets/legacy.html", raw );
-                } );
+                }, token: TestContext.Current.CancellationToken );
                 var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 Assert.True( ( await loaded.Before!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( raw ) );
                 Assert.True( loaded.Before.GetDocumentSource( "legacy.html" ) == source );

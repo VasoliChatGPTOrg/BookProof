@@ -54,7 +54,7 @@ public sealed partial class ProjectSuite
             var revision = loaded.After!;
             Assert.Equal( source, revision.GetDocumentSource( "nav.xhtml" ) );
             Assert.Single( revision.AuxiliaryDocuments );
-        } );
+        }, TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "HTML source edits normalize legacy encoding declarations for UTF-8 export" ) ]

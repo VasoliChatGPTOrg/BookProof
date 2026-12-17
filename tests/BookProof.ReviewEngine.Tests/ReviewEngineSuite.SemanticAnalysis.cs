@@ -125,8 +125,7 @@ public sealed partial class ReviewEngineSuite
         var css = session.Open( BookSide.Revision, "theme.css" );
         var package = session.Open( BookSide.Revision, "book.opf" );
         var content = session.Open( BookSide.Revision, "book.xhtml" );
-        const string editedCss = "/* Č exact source */\r\np { color: #123456; font-size: 22px; -vendor-rule: retained; }\r\n";
-        session.UpdateDraft( css, editedCss );
+        session.UpdateDraft( css, EditedStylesheet );
         session.UpdateDraft( package, "<?xml version='1.0' encoding='windows-1252'?>\n" + RetitledPackage( package, "Edited package" ) );
         session.UpdateDraft( content, content.Draft.Replace( "OCR error", "Staged paragraph", StringComparison.Ordinal ) );
         Assert.True( !css.ReadOnly && !package.ReadOnly && css.Error is null && package.Error is null );
@@ -139,22 +138,22 @@ public sealed partial class ReviewEngineSuite
             return ReviewAnalysis.Inspect( project );
         } );
         Assert.True( await analysis.PreviewDraftsAsync( session, ct: TestContext.Current.CancellationToken ) is not null );
-        Assert.True( previewTitle == "Edited package" && previewCss == editedCss );
+        Assert.True( previewTitle == "Edited package" && previewCss == EditedStylesheet );
         Assert.True( book.Title != previewTitle && book.GetResourceSource( css.Path ) == css.Baseline );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
         var applied = session.Project.After!;
-        Assert.True( applied.Title == "Edited package" && applied.GetResourceSource( css.Path ) == editedCss );
+        Assert.True( applied.Title == "Edited package" && applied.GetResourceSource( css.Path ) == EditedStylesheet );
         Assert.StartsWith( "<?xml version='1.0' encoding='utf-8'?>", package.Draft, StringComparison.Ordinal );
         Assert.True( session is { HasDrafts: false, HistoryCount: 1 } );
         var reloaded = await ReloadExportAsync( "edited.epub", applied, TestContext.Current.CancellationToken );
-        Assert.True( reloaded.Title == "Edited package" && reloaded.GetResourceSource( css.Path ) == editedCss );
+        Assert.True( reloaded.Title == "Edited package" && reloaded.GetResourceSource( css.Path ) == EditedStylesheet );
         Assert.Contains( "Staged paragraph", reloaded.GetDocumentSource( content.Path ), StringComparison.Ordinal );
         Assert.True( original.Where( item => item.Key is not ( "theme.css" or "book.opf" or "book.xhtml" ) ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
         Assert.True( applied.OriginalContent.SequenceEqual( book.OriginalContent ), "Source editing changed imported archive bytes" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.Title == book.Title && css.Draft == Book.Decode( original[ css.Path ] ) );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.Title == "Edited package" && css.Draft == editedCss );
+        Assert.True( session.Project.After!.Title == "Edited package" && css.Draft == EditedStylesheet );
     }
 
     // #656 transfers this analysis scenario unchanged from CoreSuite.ReviewDecisions.

@@ -14,15 +14,9 @@ public sealed partial class SourceEditingSuite
     [ InlineData( false ) ]
     public async Task RetiresTablePasteWhenSelectionChanges( bool duringRead )
     {
-        var session = await CodeSession();
-        var buffer = session.Open( BookSide.Revision, Path );
-        session.Workspace.Editor = EditorView.Design;
-        var view = session.Workspace.ViewFor( buffer.Side, Path );
-        view.Position = new( buffer.Side, Path, TextOffset: 1 );
-        var host = new SelectionHost( session );
-        using SourceCommandWorkflows commands = new();
-        using LatestOperation transforms = new();
-        SourceContentEdits edits = new( host, commands, transforms );
+        var ( session, buffer, view ) = await DesignSelectionAsync();
+        using var host = new SelectionHost( session );
+        var edits = host.Edits;
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var prompted = false;
         SourcePasteCommands paste = new( edits, Read, _ => throw new InvalidOperationException(),

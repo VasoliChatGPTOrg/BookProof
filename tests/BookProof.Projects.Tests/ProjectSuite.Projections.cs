@@ -47,7 +47,7 @@ public sealed partial class ProjectSuite
                 Before = b
             };
             var path = Path.Combine( dir, "test.bookproof" );
-            var restored = await ReopenAtAsync( project, path );
+            var restored = await ReopenAtAsync( project, path, TestContext.Current.CancellationToken );
             Assert.True( restored.Before!.Resources.ContainsKey( "style.css" ) );
             Assert.DoesNotContain( "hidden", DefaultProjection( restored.Before ).Text );
         }

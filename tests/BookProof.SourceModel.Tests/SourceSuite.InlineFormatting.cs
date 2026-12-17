@@ -10,8 +10,7 @@ public sealed partial class SourceSuite
         foreach ( var ( format, tag ) in InlineFormatCases )
         {
             var source = XhtmlSource( $"<p id='p'>Before <{tag} id='mark'>A&amp;😀<span lang='sr'>B</span></{tag}> <a id='link' href='#n'>C</a> after</p><p id='n' data-keep='exact'>Untouched</p>" );
-            var start = source.IndexOf( "A&amp;", StringComparison.Ordinal );
-            var end = source.IndexOf( ">C</a>", StringComparison.Ordinal ) + 2;
+            var ( start, end ) = InlineTextSelection( source, "A&amp;", ">C" );
             var applied = SourceInlineFormatting.Toggle( source, end, start, format, ct: TestContext.Current.CancellationToken );
             Assert.True( applied.Anchor > applied.Active, "Formatting reversed the source selection" );
             var xml = XDocument.Parse( applied.Text, LoadOptions.PreserveWhitespace );

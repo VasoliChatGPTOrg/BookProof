@@ -35,7 +35,7 @@ public sealed partial class ProjectSuite
         await WithReopenedProjectAsync( project, loaded =>
         {
             Assert.True( loaded.PdfRegions.Single() == region );
-        } );
+        }, TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "PDF verification records exact change and source context and ignores only its display timestamp" ) ]

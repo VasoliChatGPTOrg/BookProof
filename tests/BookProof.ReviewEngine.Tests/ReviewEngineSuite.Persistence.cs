@@ -29,7 +29,7 @@ public sealed partial class ReviewEngineSuite
             {
                 After = book
             }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            await RewriteProjectJson( path, UseLegacyManifest, changeEntries: zip => AddEntry( zip, "after-assets/legacy.html", bytes ) );
+            await RewriteProjectJson( path, UseLegacyManifest, changeEntries: zip => AddEntry( zip, "after-assets/legacy.html", bytes ), token: TestContext.Current.CancellationToken );
             var restored = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.Contains( "Edited text.", restored.After!.Documents[ 0 ].Dom.Body!.TextContent );
             Assert.True( ( await restored.After.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( edited ) );
