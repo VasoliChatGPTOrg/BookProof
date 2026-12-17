@@ -2,18 +2,28 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private ReviewSession? Decisions => SessionParticipants?.Find<ReviewSession>();
+
     private ReviewWorkflow? _reviewWorkflow;
+
     private ReviewWorkflow ReviewActions => _reviewWorkflow ??= new( new ReviewHost( this ), UiText.Lookup );
 
     private sealed class ReviewHost( StudioWindow window ) : IReviewWorkspaceHost
     {
         public EditingSession Session => window.Session;
+
         public ReviewSession? Decisions => window.Decisions;
+
         public Comparison? Comparison => window.LiveComparison;
+
         public TextChange? Focus => window._liveChange;
+
         public bool Current => window._analysis.IsComparisonCurrent( Session.Project );
+
         public bool Closed => window._closed;
+
         public ChangesPanel Changes => window._navigation.Changes;
+
         public CorrectionPanel Correction => window._correction;
 
         public Task<bool> ConfirmAsync( ReviewBatchRequest request ) => window.Dialogs.ReviewBatchAsync( window, request );
@@ -28,7 +38,11 @@ public sealed partial class StudioWindow
             window.UpdateReviewCommandAvailability();
         }
 
-        public void Refilter() => window.FilterLiveChanges();
+        public void Refilter( bool selectFirst ) => window.FilterLiveChanges( selectFirst );
+
+        public void UpdateFiles() => window.UpdateFileCommands();
+
+        public void RefreshCommands( ImmutableArray<string> ids ) => window.UpdateCommandAvailability( ids );
 
         public void RefreshDecisions()
         {
@@ -41,26 +55,13 @@ public sealed partial class StudioWindow
 
         public Task RevealAsync( bool reselect )
         {
-            if ( !reselect )
-                return window.RevealQueueSelectionAsync();
-            window.QueueSelectedChange();
+            if ( reselect )
+            {
+                window.QueueSelectedChange();
+            }
             return window.SelectedChangeTask;
         }
     }
 
-    private Task RevealQueueSelectionAsync()
-    {
-        var list = _navigation.Changes.Results;
-        if ( list.SelectedItem is not null )
-        {
-            list.ScrollIntoView( list.SelectedItem );
-        }
-        return SelectedChangeTask;
-    }
-
-    private void UpdateReviewCommandAvailability()
-    {
-        UpdateCommandAvailability( _changeNavigationCommands );
-        UpdateCommandAvailability( _decisionCommands );
-    }
+    private void UpdateReviewCommandAvailability() => _reviewWorkflow?.RefreshAvailability();
 }

@@ -22,7 +22,11 @@ public interface IReviewWorkspaceHost
 
     void UpdateAvailability();
 
-    void Refilter();
+    void Refilter( bool selectFirst = true );
+
+    void UpdateFiles();
+
+    void RefreshCommands( ImmutableArray<string> ids );
 
     void RefreshDecisions();
 
@@ -37,13 +41,64 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
     private readonly LatestOperation _reviewActions = new();
     private readonly LatestOperation _reviewBatches = new();
 
+    private ImmutableArray<string> _navigation = [];
+    private ImmutableArray<string> _decisions = [];
+
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
+    {
+        ChangeQueueCommands queue = new( () => host.Decisions, CurrentReviewQueue, text );
+        _navigation = queue.Register( router, SelectAsync, Status, () => host.Refilter(), RefreshAsync );
+        ComparisonCommands options = new( () => host.Decisions, text );
+        options.Register( router, host.RefreshDocumentAsync, ( id, value ) => host.Report( ComparisonOptionsMenu.Applied( id, value ) ) );
+        ReviewCommands decisions = new( () => host.Decisions, CurrentReviewQueue, text );
+        _decisions = decisions.Register( router, ApplyAsync, AcceptBatchAsync );
+        host.Correction.After.TextChanged += DecisionChanged;
+        host.Changes.Results.SelectionChanged += DecisionChanged;
+    }
+
+    private void DecisionChanged( object? sender, EventArgs args ) => host.RefreshCommands( _decisions );
+
+    public void RefreshAvailability()
+    {
+        host.RefreshCommands( _navigation );
+        host.RefreshCommands( _decisions );
+    }
+
+    private Task SelectAsync( int index )
+    {
+        host.Changes.Results.SelectedIndex = index;
+        return RevealSelectionAsync();
+    }
+
+    private void Status( string message, int? number ) =>
+        host.Report( number is { } value ? ControlsText.Format( message, value ) : message );
+
+    private Task RefreshAsync( ReviewQueueCursor? cursor )
+    {
+        host.Refilter( cursor is null );
+        host.UpdateFiles();
+        return cursor is null ? Task.CompletedTask : FollowQueueAsync( cursor );
+    }
+
+    private Task RevealSelectionAsync()
+    {
+        var list = host.Changes.Results;
+        if ( list.SelectedItem is { } selected )
+        {
+            list.ScrollIntoView( selected );
+        }
+        return host.RevealAsync( false );
+    }
+
     public void Dispose()
     {
+        host.Correction.After.TextChanged -= DecisionChanged;
+        host.Changes.Results.SelectionChanged -= DecisionChanged;
         _reviewActions.Dispose();
         _reviewBatches.Dispose();
     }
 
-    public Task ApplyAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
+    private Task ApplyAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
     {
         if ( host.Comparison is not { } comparison || host.Focus is not { } change )
             return;
@@ -94,11 +149,11 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
         }
     } );
 
-    public Task FollowQueueAsync( ReviewQueueCursor cursor )
+    private Task FollowQueueAsync( ReviewQueueCursor cursor )
     {
         var queue = host.Changes.Results;
         queue.SelectedItem = cursor.After( queue.Items.OfType<TextChange>().ToArray(), host.Focus );
-        return host.RevealAsync( false );
+        return RevealSelectionAsync();
     }
 
     public ReviewQueue CurrentReviewQueue()
@@ -116,7 +171,7 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
             changes.Results.SelectedIndex );
     }
 
-    public Task AcceptBatchAsync( ReviewBatchScope scope ) => _reviewBatches.RunAsync( async work =>
+    private Task AcceptBatchAsync( ReviewBatchScope scope ) => _reviewBatches.RunAsync( async work =>
     {
         var queue = CurrentReviewQueue();
         if ( host.Decisions is not { } decisions || decisions.Prepare( queue, scope ) is not { } approval )

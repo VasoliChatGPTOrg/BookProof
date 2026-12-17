@@ -175,12 +175,6 @@
     "RegisterReferenceCommands -> references.RegisterLibrary(_commandRouter.Register)",
     "RegisterReferenceCommands -> references.RegisterTools(_commandRouter.Register)"
   ],
-  "src/BookProof.App/Studio/Review/Decisions/StudioWindow.ReviewBatches.cs": [
-    "RegisterDecisionCommands -> commands.Register(_commandRouter)"
-  ],
-  "src/BookProof.App/Studio/Review/StudioWindow.CompareOptions.cs": [
-    "RegisterComparisonOptionCommands -> commands.Register(_commandRouter)"
-  ],
   "src/BookProof.App/Studio/Review/StudioWindow.Find.cs": [
     "RegisterFindCommands -> commands.Register(_commandRouter)"
   ],
@@ -192,11 +186,8 @@
     "RegisterReferenceSources -> _commandRouter.Register([ReferenceSourceCommands.Original, ReferenceSourceCommands.Pdf])"
   ],
   "src/BookProof.App/Studio/Review/StudioWindow.Review.cs": [
-    "RegisterChangeNavigation -> commands.Register(_commandRouter)",
-    "RegisterComparisonCommands -> RegisterChangeNavigation()",
-    "RegisterComparisonCommands -> RegisterComparisonOptionCommands()",
     "RegisterComparisonCommands -> RegisterComparisonTools()",
-    "RegisterComparisonCommands -> RegisterDecisionCommands()",
+    "RegisterComparisonCommands -> ReviewActions.Register(_commandRouter)",
     "RegisterComparisonCommands -> _commandRouter.RegisterContentGroup(RegisterProblemNavigation)",
     "RegisterComparisonCommands -> validation.Register(_commandRouter)"
   ],
@@ -474,6 +465,7 @@
     "Register -> router.Register(Underline)"
   ],
   "src/BookProof.Formatting/StyleCommands.cs": [
+    "Register -> Register(router)",
     "Register -> router.Register(Delete)",
     "Register -> router.Register(Duplicate)",
     "Register -> router.Register(Export)",
@@ -680,6 +672,11 @@
     "Register -> router.Register(Visible)",
     "Register -> router.Register(WholeBook)",
     "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Review/ReviewWorkflow.cs": [
+    "Register -> decisions.Register(router)",
+    "Register -> options.Register(router)",
+    "Register -> queue.Register(router)"
   ],
   "src/BookProof.RichContent/ApparatusCommands.cs": [
     "Register -> router.Register(Endnote)",

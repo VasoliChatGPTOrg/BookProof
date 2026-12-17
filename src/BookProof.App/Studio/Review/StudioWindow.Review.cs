@@ -158,38 +158,11 @@ public sealed partial class StudioWindow
         }
     }
 
-    private ImmutableArray<string> _changeNavigationCommands = [];
-
-    private void RegisterChangeNavigation()
-    {
-        ChangeQueueCommands commands = new( () => Decisions, ReviewActions.CurrentReviewQueue, UiText.Lookup );
-        _changeNavigationCommands = commands.Register( _commandRouter, SelectAsync, Status, () => FilterLiveChanges(), RefreshAsync );
-        return;
-
-        Task SelectAsync( int index )
-        {
-            _navigation.Changes.Results.SelectedIndex = index;
-            return RevealQueueSelectionAsync();
-        }
-
-        void Status( string message, int? number ) =>
-            GlobalStatus.Text = number is { } value ? UiText.Format( message, value ) : message;
-
-        Task RefreshAsync( ReviewQueueCursor? cursor )
-        {
-            FilterLiveChanges( cursor is null );
-            UpdateFileCommands();
-            return cursor is null ? Task.CompletedTask : ReviewActions.FollowQueueAsync( cursor );
-        }
-    }
-
     private void RegisterComparisonCommands()
     {
-        RegisterChangeNavigation();
-        RegisterComparisonOptionCommands();
+        ReviewActions.Register( _commandRouter );
         RegisterComparisonTools();
         CorrectionPanel.DescribeMergeDirections( Commands );
-        RegisterDecisionCommands();
         ValidationCommands validation = new( () => Session, profile => Dialogs.ValidationProfileAsync( this, profile ), RefreshValidationProfileAsync );
         validation.Register( _commandRouter, ValidateRevisionAsync, RevisionUnavailable );
         _commandRouter.RegisterContentGroup( RegisterProblemNavigation );

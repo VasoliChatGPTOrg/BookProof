@@ -7,10 +7,4 @@ public sealed partial class StudioWindow
     private Menu CompareOptionsMenu() => ComparisonMenu.Build( Session.Project.Options );
 
     private void UpdateCompareScopeControls() => ComparisonMenu.Refresh( Session.Project.Options );
-
-    private void RegisterComparisonOptionCommands()
-    {
-        ComparisonCommands commands = new( () => Decisions, UiText.Lookup );
-        commands.Register( _commandRouter, RefreshAfterStructureChangeAsync, ( id, options ) => GlobalStatus.Text = ComparisonOptionsMenu.Applied( id, options ) );
-    }
 }
