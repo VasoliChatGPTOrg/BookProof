@@ -361,11 +361,11 @@
       "project": "src/BookProof.Notes/BookProof.Notes.csproj",
       "assets": ["lib/net11.0/BookProof.Notes.dll"],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.BlockEditing"],
-      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Notes.Tests/BookProof.Notes.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
