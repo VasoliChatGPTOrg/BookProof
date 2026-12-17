@@ -1,12 +1,10 @@
-using Vipl.BookProof.Zotero.Localization;
 using System.Globalization;
 using System.IO.Compression;
 using System.Net;
 using System.Text;
 using System.Web;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.References;
+using Vipl.BookProof.Zotero.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Zotero.Tests;

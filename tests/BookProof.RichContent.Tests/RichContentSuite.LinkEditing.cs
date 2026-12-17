@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Markup;
 using Xunit;
 
 namespace Vipl.BookProof.RichContent.Tests;

@@ -1,5 +1,4 @@
 using Vipl.BookProof.BlockEditing;
-using Vipl.BookProof.Markup;
 using Xunit;
 
 namespace Vipl.BookProof.RichContent.Tests;
