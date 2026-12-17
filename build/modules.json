@@ -476,8 +476,8 @@
         "lib/net11.0/sr-Latn/BookProof.PrintModel.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.PrintModel.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.Projects"],
-      "inputs": ["build/test-host", "tests/BookProof.PrintModel.TestFixtures", "tests/BookProof.TestFixtures"],
+      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Core", "BookProof.Module.Generators"],
+      "inputs": ["build/test-host", "tests/BookProof.PrintModel.TestFixtures", "tests/BookProof.TestFixtures/BookFixtureSuite.Portable.cs"],
       "tests": [
         {
           "project": "tests/BookProof.PrintModel.Tests/BookProof.PrintModel.Tests.csproj",

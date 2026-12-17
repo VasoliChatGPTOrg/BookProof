@@ -3,7 +3,7 @@ using Xunit;
 namespace Vipl.BookProof.PrintModel.Tests;
 
 // The completion of the print preview (#591): the before and after comparison of two prints, sharp images at high zoom,
-// the numbers a sheet that cannot be imposed is explained with, and the widths of the preview pane.
+// the numbers a sheet that cannot be imposed is explained with.
 public sealed partial class PrintModelSuite
 {
     // Issue #591 ("Implement before/after print comparison"): two prints are compared page by page by the text the
@@ -39,29 +39,6 @@ public sealed partial class PrintModelSuite
             && PrintComparison.BasisFor( false, true ) == PrintComparisonBasis.EarlierProfile
             && PrintComparison.BasisFor( false, false ) is null,
             "The print was not compared with the Original first and the earlier profile second, or something was compared with nothing" );
-    }
-
-    // Issue #591 ("Implement before/after print comparison" from "the same artifact as the PDF"; "Preserve original"): the
-    // before print of the Original is made from an immutable snapshot of the Original as it is, which taking it never
-    // changes, even while the Revision holds an invalid draft; without an Original there is none.
-    [ Fact( DisplayName = "The Original snapshot for the before print reads the Original as it is and changes neither book, draft nor history" ) ]
-    public async Task PreservesOriginalSnapshot()
-    {
-        var session = await CssSession();
-        var invalid = session.Open( BookSide.Revision, "b.xhtml" );
-        invalid.Update( "<html" );
-        var ( books, history ) = ( BookSnapshots( session ), session.ChangeVersion );
-        var original = session.CaptureOriginal( ct: TestContext.Current.CancellationToken ) ?? throw new InvalidOperationException( "No snapshot of the Original was taken" );
-        Assert.True( original.TryGetResource( "a.xhtml", out var bytes )
-            && Encoding.UTF8.GetString( bytes.AsSpan() ).Contains( "Alpha", StringComparison.Ordinal )
-            && !original.TryGetResource( "b.xhtml", out _ ),
-            "The snapshot is not the Original" );
-        Assert.True( SameBooks( session, books.Original, books.Revision )
-            && invalid is { Modified: true, Draft: "<html" }
-            && session.ChangeVersion == history
-            && !session.CanUndo, "Taking the snapshot changed a book, the invalid draft or the history" );
-        Assert.True( new EditingSession( new ReviewProject() ).CaptureOriginal( ct: TestContext.Current.CancellationToken ) is null, "A snapshot was taken without an Original" );
-        await Task.CompletedTask;
     }
 
     // Issue #591 ("high-zoom rerasterization"): beyond the preview's own resolution a zoomed unit is rendered again at a
@@ -106,42 +83,5 @@ public sealed partial class PrintModelSuite
             && room is { Fits: true }
             && PrintPlan( 8, ( "imposition", "booklet" ), ( "hardMargin", 0m ), ( "bleed", 0m ) ).Problems.IsEmpty,
             "The bleed was not added around the block, or a sheet that fits was refused" );
-    }
-
-    // Issue #591 ("independent pane weights"): the widths of the Revision and the print preview are kept apart from the
-    // two book sides of Compare and survive the project file; invalid widths fall back to an even split.
-    [ Fact( DisplayName = "The print preview pane keeps its own widths apart from the Compare panes and restores them from the project" ) ]
-    public async Task RetainsPaneState()
-    {
-        var book = await Html( "<p>Pane widths do not change the book.</p>" );
-        var saved = new WorkspaceState
-        {
-            TwoWayPaneWeights = [ 2, 3 ],
-            PrintPreviewPaneWeights = [ 1, 3 ]
-        };
-        var clean = WorkspaceState.Restore( saved, null, book, false );
-        Assert.True( clean.PrintPreviewWeights().SequenceEqual( [ .25, .75 ] )
-            && Math.Abs( clean.SourcePaneWeights( 2 )[ 0 ] - .4 ) < 1e-9, "The print preview widths are not kept apart from the Compare widths" );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
-        {
-            await new ReviewProject
-            {
-                After = book,
-                Workspace = clean
-            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( loaded.Workspace.PrintPreviewWeights().SequenceEqual( [ .25, .75 ] )
-                && loaded.Workspace.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights ), "The print preview widths did not survive the project file" );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
-
-        saved.PrintPreviewPaneWeights = [ double.PositiveInfinity, 1 ];
-        Assert.True( WorkspaceState.Restore( saved, null, book, false ).PrintPreviewWeights().SequenceEqual( [ .5, .5 ] )
-            && new WorkspaceState().PrintPreviewWeights().SequenceEqual( [ .5, .5 ] ),
-            "Invalid or missing print preview widths did not fall back to an even split" );
     }
 }

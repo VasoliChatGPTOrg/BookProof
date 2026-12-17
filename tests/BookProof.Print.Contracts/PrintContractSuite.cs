@@ -1,13 +1,13 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.PrintModel;
-using Vipl.BookProof.PrintModel.TestFixtures;
+using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.References;
 using Xunit;
 
 namespace Vipl.BookProof.Print.Contracts;
 
-public sealed class PrintContractSuite : PrintFixtureSuite
+public sealed class PrintContractSuite : BookFixtureSuite
 {
     private const string Chapter = "chapter.xhtml", Anchor = "proof", Committed = "Original", Draft = "Drafted";
     // Issues #667, #446 and #596: the draft snapshot, anchored layout and PDF must work across the locked Core and Print packages.

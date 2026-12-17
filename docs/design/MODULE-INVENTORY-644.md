@@ -103,7 +103,7 @@ assemblies remains a separate decision under #674.
 
 After the Core extraction the registry contains 61 technical packages.
 Removing 17 direct production references, including all 12 workspace
-projects, leaves 40 direct Core dependencies in the combined test and
+projects, leaves 41 direct Core dependencies in the combined test and
 production graph. Publishing still tests with shared document fixtures.
 Following reverse dependencies including tests reaches 57 packages from
 Core, 35 from Composition, 17 from TextComparison, 7 from StyleEngine and 7 from ReviewEngine,
@@ -635,8 +635,10 @@ based on these layouts and keep their own tabs and filters.
 
 The Ribbon.Session package owns the live panel bindings and search providers
 that need an editing session (#643, #647). The portable layout contracts have
-no Projects dependency. Session edits now reach 35 packages instead of 40.
-The Print workspace still depends on Projects through PrintModel tests.
+no Projects dependency. Session edits now reach 33 packages instead of 40.
+The Print workspace uses only portable PrintModel fixtures. Projects owns
+the three snapshot and pane persistence cases (#667). Changes to a session
+leave all 12 workspace layout packages reusable.
 
 The shared UI package `BookProof.Module.Ribbon.Contracts` supplies
 portable page, section and item descriptions. The renderer and workspaces

@@ -37,7 +37,7 @@ define('PortableStorage', 'Core Generators');
 define('Preferences', 'PortableStorage');
 define('Preparation', 'BlockEditing BookModel Core DocumentModel EpubNavigation Generators Markup PortableStorage PrintModel Projects SourceModel StyleEngine Typography Validation WorkspaceModel');
 define('Print', 'BookModel Core DocumentModel EpubNavigation Generators Markup Notes Preparation PrintModel Projection Projects SourceModel Validation WorkspaceModel');
-define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableStorage Projects SourceModel Validation WorkspaceModel');
+define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableStorage SourceModel WorkspaceModel');
 define('PrintSetup', 'BookModel Composition Core Generators PdfEvidence Preferences PrintModel Projects UI WorkspaceModel');
 define('Projection', 'BookModel Core Generators Markup');
 define('Projects', 'BookModel Core Generators Markup PortableStorage Projection SourceModel Validation WorkspaceModel');
@@ -170,7 +170,7 @@ test('editing sessions leave portable ribbon layouts reusable', () => {
   const version = (result, name) => result.modules.find(entry => entry.id === id(name)).version;
   assert.notEqual(version(after, 'Ribbon.Session'), version(original, 'Ribbon.Session'));
   for (const name of ['Ribbon.Contracts', 'Workspaces.Edit', 'Workspaces.Compare', 'Workspaces.Reading',
-    'Workspaces.Publishing', 'Workspaces.Automation']) {
+    'Workspaces.Publishing', 'Workspaces.Automation', 'Workspaces.Print']) {
     assert.equal(version(after, name), version(original, name), name);
   }
 });

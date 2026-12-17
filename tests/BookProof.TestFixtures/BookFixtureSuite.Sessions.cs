@@ -181,20 +181,6 @@ public abstract partial class BookFixtureSuite
         }
     }
 
-    /// <summary>The message a model operation is refused with, or an empty text when it is accepted.</summary>
-    protected static string Refusal( Action action )
-    {
-        try
-        {
-            action();
-            return "";
-        }
-        catch ( InvalidDataException refused )
-        {
-            return refused.Message;
-        }
-    }
-
     /// <summary>The message an operation is refused with, or an empty text when it completes.</summary>
     protected static async Task<string> TransformRefusal( Func<Task> operation )
     {
@@ -220,20 +206,6 @@ public abstract partial class BookFixtureSuite
     /// <summary>Both books of a session as they stand, to compare with what later work leaves.</summary>
     protected static ( IReadOnlyDictionary<string, ImmutableArray<byte>> Original, IReadOnlyDictionary<string, ImmutableArray<byte>> Revision ) BookSnapshots( EditingSession session ) =>
         ( session.Project.Before!.Resources.Snapshot(), session.Project.After!.Resources.Snapshot() );
-
-    /// <summary>Whether an evaluation stops because its cancellation was requested.</summary>
-    protected static bool Cancelled( Action evaluation )
-    {
-        try
-        {
-            evaluation();
-            return false;
-        }
-        catch ( OperationCanceledException )
-        {
-            return true;
-        }
-    }
 
     protected static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> RevisionDocumentSession()
     {

@@ -1,4 +1,3 @@
-using Vipl.BookProof.Projects.Localization;
 using System.Globalization;
 using Xunit;
 
@@ -248,33 +247,6 @@ public sealed partial class PrintModelSuite
             "A page with bleed inside the printable area was reported or lost its bleed" );
         var tiny = PrintImpositionPlan.Create( 1, 20_000, 20_000, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 50_000, 50_000, 30_000, 0, 0, false ) );
         Assert.True( PrintPreviewGuides.ForSide( tiny, 0, 20_000, 20_000 ).Problems.SequenceEqual( [ PrintGuideProblem.PrintableAreaIsEmpty ] ), "Hard margins that leave no printable area were not reported" );
-    }
-
-    // Issue #446 ("Use same immutable paginated and imposed artifacts for preview/output"; "Preserve ... canonical
-    // EPUB"): the print is made from an immutable snapshot of the Revision as it reads with its valid drafts, and
-    // taking it changes neither the book, its drafts nor the history; a draft that cannot be staged is refused.
-    [ Fact( DisplayName = "The Revision snapshot for output reads valid drafts, leaves the book, drafts and history untouched, and refuses an invalid draft" ) ]
-    public async Task CapturesValidDrafts()
-    {
-        var session = await CssSession();
-        var before = BookSnapshots( session );
-        Assert.True( Source( await session.CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ), "a.xhtml" ).Contains( "Alpha", StringComparison.Ordinal ), "The snapshot of a Revision without drafts is not the Revision" );
-        var buffer = session.Open( BookSide.Revision, "a.xhtml" );
-        buffer.Update( buffer.Draft.Replace( "Alpha", "Omega", StringComparison.Ordinal ) );
-        var version = session.ChangeVersion;
-        var drafted = Source( await session.CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ), "a.xhtml" );
-        Assert.True( drafted.Contains( "Omega", StringComparison.Ordinal )
-            && !drafted.Contains( "Alpha", StringComparison.Ordinal ), "The snapshot does not read the draft: " + drafted );
-        Assert.True( SameBooks( session, before.Original, before.Revision )
-            && buffer.Modified
-            && session.ChangeVersion == version
-            && !session.CanUndo, "Taking the snapshot changed the book, the draft or the history" );
-        buffer.Update( "<html" );
-        Assert.True( ( await TransformRefusal( () => session.CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ) ) ).Length > 0
-            && SameBooks( session, before.Original, before.Revision ), "An invalid draft was staged into the snapshot" );
-        Assert.True( await TransformRefusal( () => new EditingSession( new ReviewProject() ).CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.OpenARevisionEPUBFirst, "A snapshot was taken without a Revision" );
-        return;
-        static string Source( BookSnapshot snapshot, string path ) => snapshot.TryGetResource( path, out var bytes ) ? Encoding.UTF8.GetString( bytes.AsSpan() ) : "";
     }
 
     // Issue #418 ("Output preflight, cancel/progress, atomic safe save, no source changes"): the PDF and the report of a
