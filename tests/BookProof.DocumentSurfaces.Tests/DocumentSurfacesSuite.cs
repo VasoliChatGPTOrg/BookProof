@@ -6,8 +6,10 @@ using Xunit;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
 
-public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
+public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private const BookSide Side = BookSide.Revision;
     private static readonly DocumentLocation First = new( Side, "first.xhtml" );
     private static readonly DocumentLocation Second = new( Side, "second.xhtml" );
@@ -194,10 +196,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "Document view choices reject a changed path and preserve the PDF refusal for all editors" ) ]
     public async Task RechecksDocumentPath()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            async ( view, state ) =>
+        await WithTabs( async ( view, state ) =>
         {
             state.ActivePath = First.Path;
             state.Editor = EditorView.Code;
@@ -283,10 +282,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "Flow and page markers use the active book while guides repaint without changing scope or flow" ) ]
     public async Task UpdatesPageMarkers()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            async ( view, state ) =>
+        await WithTabs( async ( view, state ) =>
         {
             state.ActivePath = First.Path;
             state.Editor = EditorView.Code;
@@ -349,10 +345,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "Adjacent tabs wrap from the active document and fall back to the selected book in Compare" ) ]
     public async Task WrapsAdjacentTabs()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            ( view, state ) =>
+        await WithTabs( ( view, state ) =>
         {
             DocumentLocation?[] tabs = [ First, Second, Third ];
             state.ActivePath = Third.Path;
@@ -372,10 +365,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "The first move initializes an unseen strip without reopening an explicitly empty one" ) ]
     public async Task InitializesTabStrip()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            ( view, state ) =>
+        await WithTabs( ( view, state ) =>
         {
             state.OpenDocuments.Remove( Side );
             state.ActivePath = null;
@@ -394,10 +384,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "A reordered tab stays in the unpinned part of the strip" ) ]
     public async Task ReordersUnpinnedTabs()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            ( view, state ) =>
+        await WithTabs( ( view, state ) =>
         {
             state.PinnedDocuments[ Side ] = [ First.Path ];
             var captures = 0;
@@ -438,10 +425,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "Split and floating commands share a book tab and leave PDF focus alone" ) ]
     public async Task SharesSplitTabs()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            async ( view, state ) =>
+        await WithTabs( async ( view, state ) =>
         {
             state.ActivePath = First.Path;
             var pdf = true;
@@ -475,10 +459,7 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     [ Fact( DisplayName = "The shared router dispatches document actions only to the current view" ) ]
     public async Task RoutesCurrentView()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithTabs( factory,
-            async ( view, state ) =>
+        await WithTabs( async ( view, state ) =>
         {
             var count = 1;
             var pdf = false;
@@ -534,14 +515,14 @@ public sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         } );
     }
 
-    private static async Task WithTabs( IServiceScopeFactory factory, Func<DocumentSurfacesSession, WorkspaceState, Task> verify )
+    private async Task WithTabs( Func<DocumentSurfacesSession, WorkspaceState, Task> verify )
     {
         var book = await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ), ( Third.Path, "<p>C</p>" ) );
         var session = new EditingSession();
         session.SetBook( Side, book );
         session.Workspace.Mode = WorkMode.Edit;
         session.Workspace.OpenDocumentPathsFor( Side, book );
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         await verify( scope.Find<DocumentSurfacesSession>()!, session.Workspace );
         Assert.True( session is { CanUndo: false, Buffers.Count: 0 } );
     }
