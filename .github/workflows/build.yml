@@ -1722,10 +1722,11 @@ jobs:
           path: src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app
           if-no-files-found: error
       - name: Launch the demo on iPhone and iPad simulators
-        run: >-
-          python3 scripts/smoke_ios.py
-          src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app
-          --output artifacts/ios-simulator-smoke
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const report = require("./.github/actions/verification-summary/policy-tests.cjs");
+            await report(core, ["scripts/ios-simulator.cjs"], "iOS simulator tests");
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
