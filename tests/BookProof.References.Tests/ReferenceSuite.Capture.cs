@@ -215,9 +215,9 @@ internal sealed partial class ReferenceSuite
         ScanMarkerIndex index = new( book );
         ( string Context, ScanMarkerPlacement Expected )[] cases =
         [
-            ( "nested words only", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "inner", "Nested words only", 0 ) ) ),
+            ( "nested words only", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "inner", "Nested words only" ) ) ),
             ( "Section words without", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "s", "Section words without", 23 ) ) ),
-            ( "split words across", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "d", "Split words across", 0 ) ) ),
+            ( "split words across", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "d", "Split words across" ) ) ),
             ( "loose words outside", new( ScanMarkerPlacementStatus.NoElementId ) ),
             ( "twice written words", new( ScanMarkerPlacementStatus.Ambiguous ) ),
             ( "no such words", new( ScanMarkerPlacementStatus.NotFound ) ),

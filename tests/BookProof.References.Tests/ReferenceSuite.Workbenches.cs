@@ -43,7 +43,7 @@ internal sealed partial class ReferenceSuite
 
         Check( prepared.AtSelection() == perOperation.AtSelection() && prepared.AtSelection() != ReferenceUiText.ReferenceLocatorAtNothing,
             "The references at the selection differ with prepared maps: " + prepared.AtSelection() );
-        foreach ( var scheme in new string?[] { null, KantA.Id, KantB.Id, Stephanus.Id } )
+        foreach ( var scheme in new[] { null, KantA.Id, KantB.Id, Stephanus.Id } )
         {
             Check( prepared.Quotation( scheme ) == perOperation.Quotation( scheme ), $"The quotation in {scheme ?? "all schemes"} differs with prepared maps" );
         }
