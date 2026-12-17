@@ -122,7 +122,10 @@ public sealed partial class CoreSuite
         var withCover = await PrintMatterBook( PrintMatterMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
         string[] cyrillic = [ "Издавач", "Језик", "ISBN", "Едиција", "Датум издања", "Опис" ];
         string[] latin = [ "Izdavač", "Jezik", "ISBN", "Edicija", "Datum izdanja", "Opis" ];
-        foreach ( var ( language, expected ) in new[] { ( "sr-Cyrl", cyrillic ), ( "sr-Cyrl-RS", cyrillic ), ( "sr", cyrillic ), ( "sr-RS", cyrillic ), ( "sr-ME", latin ), ( "sr-Latn-RS", latin ) } )
+        foreach ( var ( language, expected ) in new[]
+        {
+            ( "sr-Cyrl", cyrillic ), ( "sr-Cyrl-RS", cyrillic ), ( "sr", cyrillic ), ( "sr-RS", cyrillic ), ( "sr-ME", latin ), ( "sr-Latn-RS", latin )
+        } )
         {
             string[] labels = [ .. TitlePageDetails( withCover, language ).Select( line => line.Label ) ];
             Assert.True( labels.SequenceEqual( expected ), $"The metadata page of {language} is not labelled in its script: " + string.Join( ", ", labels ) );

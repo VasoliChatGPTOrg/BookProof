@@ -77,8 +77,7 @@ public sealed partial class CoreSuite
         try
         {
             var ( image, text, missing ) = await CoverFilesAsync( folder );
-            var withCover = await PrintMatterBook( PrintCoverMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
-            var coverless = await PrintMatterBook( PrintCoverMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
+            var ( withCover, coverless ) = await CoverBooksAsync();
             var before = ResourceBytes( withCover );
             var coverlessBefore = ResourceBytes( coverless );
             var source = PrintPageTexts( ( await PrintCoverBook( withCover ) ).Layout );
@@ -159,8 +158,7 @@ public sealed partial class CoreSuite
         try
         {
             var ( image, _, _ ) = await CoverFilesAsync( folder );
-            var withCover = await PrintMatterBook( PrintCoverMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
-            var coverless = await PrintMatterBook( PrintCoverMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
+            var ( withCover, coverless ) = await CoverBooksAsync();
             var before = ResourceBytes( withCover );
             ( string Key, object Value )[] running = [ ( "header", "custom" ), ( "headerText", "{title}" ), ( "footer", "custom" ), ( "footerText", "{page}" ), ( "pageMap", "blank footer = — {page} —" ) ];
             var own = await PrintCoverBook( withCover, running );
@@ -375,6 +373,11 @@ public sealed partial class CoreSuite
         var to = text.IndexOf( end, from, StringComparison.Ordinal ) + end.Length;
         return XElement.Parse( Encoding.UTF8.GetString( Encoding.Latin1.GetBytes( text[ from .. to ] ) ) );
     }
+
+    // #593, #689: the #457 book with its own cover page and the same book without one, created for each scenario.
+    private static async Task<( Book WithCover, Book Coverless )> CoverBooksAsync() =>
+        ( await PrintMatterBook( PrintCoverMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ),
+            await PrintMatterBook( PrintCoverMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ) );
 
     // #667. Create a fresh cover sample for each isolated print scenario.
     private static async Task<( string Image, string Text, string Missing )> CoverFilesAsync( string folder )
