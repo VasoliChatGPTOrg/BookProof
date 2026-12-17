@@ -261,7 +261,7 @@ public sealed partial class PrintStylePolicy
             }
 
             var name = Normalized( CssSource.PropertyName( declaration.Property ) );
-            var ( stated, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
+            var ( stated, important ) = SourceModel.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
             var value = Reinterpreted( name, stated, counts );
             if ( Rewritten( name, value, counts ) is ( true, var replacement ) )
             {
@@ -387,5 +387,5 @@ public sealed partial class PrintStylePolicy
         public int Reinterpreted { get; set; }
     }
 
-    private static string Importance( bool important ) => important ? " " + Core.InlineStyle.ImportantMark : "";
+    private static string Importance( bool important ) => important ? " " + SourceModel.InlineStyle.ImportantMark : "";
 }
