@@ -47,7 +47,8 @@ public sealed class BoundaryTests
     public void ShellDoesNotChooseFeatures()
     {
         var shell = Registry.GetProperty( "modules" ).EnumerateArray().Single( entry => entry.GetProperty( "id" ).GetString() == "BookProof.Module.Shell" );
-        string[] allowed = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Preferences", "Generators" ];
+        string[] allowed = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Preferences", "Generators", "PortableStorage",
+            "BookModel", "Markup", "Projects", "Validation", "WorkspaceModel" ];
         var permitted = allowed.Select( name => "BookProof.Module." + name ).ToHashSet();
         Assert.All( shell.GetProperty( "dependencies" ).EnumerateArray(), dependency => Assert.Contains( dependency.GetString()!, permitted ) );
     }

@@ -282,6 +282,7 @@ public sealed partial class StudioWindow : Window
     };
 
     private InspectorPanel BuildInspector() => new( _names,
+        BookStyles.Defaults,
         ParagraphFormattingFields,
         [
             ( UiText.ChangeParagraphTag, ParagraphTagChoice() ),

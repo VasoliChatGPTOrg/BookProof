@@ -30,6 +30,7 @@ public sealed class InspectorPanel : IParagraphFields
     public IReadOnlyDictionary<string, TextBlock> Formatting => _formatting;
 
     public InspectorPanel( INameScope names,
+        IEnumerable<object> defaultStyles,
         IEnumerable<( string Property, string Label, string Name )> formatting,
         IEnumerable<( string Label, Control Field )> choices,
         IEnumerable<Control> actions,
@@ -41,7 +42,7 @@ public sealed class InspectorPanel : IParagraphFields
     {
         Style = RegisterControl( names, "StudioInspectorStyle", new ComboBox
         {
-            ItemsSource = BookStyles.Defaults,
+            ItemsSource = defaultStyles,
             PlaceholderText = ShellText.SelectAParagraph,
             IsEnabled = false
         } );
