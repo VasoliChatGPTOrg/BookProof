@@ -30,15 +30,17 @@ public sealed partial class RichContentSuite() : ModuleBookFixture<ServiceProvid
         var before = buffer.Draft;
         var offset = before.IndexOf( "passage", StringComparison.Ordinal );
         var current = true;
+        ( bool Existing, string ReferencePath )? captured = null;
         string? status = null;
         ApparatusEdits edit = new( session, buffer, offset, offset, () => current, message => status = message, ( _, _ ) => throw new CheckFailedException( "A stale note was applied" ), CancellationToken.None );
         await edit.EditNoteAsync( false,
             ( target, _ ) =>
         {
-            Assert.True( target is { Existing: false, ReferencePath: Chapter } );
+            captured = ( target.Existing, target.ReferencePath );
             current = false;
             return Task.FromResult<FootnoteEdit?>( new( "1", "Note" ) );
         } );
+        Assert.True( captured is { Existing: false, ReferencePath: Chapter } );
         Assert.True( status == RichContentText.FootnoteEditContextChanged );
         Assert.True( buffer.Draft == before && !buffer.Modified && !session.CanUndo );
     }
