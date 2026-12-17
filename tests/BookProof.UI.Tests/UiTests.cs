@@ -17,7 +17,7 @@ using Xunit;
 namespace Vipl.BookProof.UI.Tests;
 
 // #677 and #649. The shared package owns the dialog, control, style and layout contracts.
-public sealed class UITests
+public sealed class UiTests
 {
     // #700, #443 (b32a8604) and 82602f03: the print inspector and draft history must agree on the platform command
     // key. An Alt chord or the other platform's modifier must never consume a history entry.
