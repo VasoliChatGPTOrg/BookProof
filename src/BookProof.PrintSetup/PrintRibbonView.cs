@@ -1,8 +1,11 @@
 namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>Renders the print layout with the host's button styles and shortcut descriptions.</summary>
-public sealed class PrintRibbonView( Func<PrintProfileEditor> editor, Action<string, Control> track,
-    Func<PrintRibbonCommand, Button> large, Func<PrintRibbonCommand, Button> small, Func<PrintRibbonCommand, Button> icon,
+public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
+    Action<string, Control> track,
+    Func<PrintRibbonCommand, Button> large,
+    Func<PrintRibbonCommand, Button> small,
+    Func<PrintRibbonCommand, Button> icon,
     Func<string, string, bool?, string> describe )
 {
     public IReadOnlyDictionary<string, PrintRibbonCommand> Commands { get; } =
