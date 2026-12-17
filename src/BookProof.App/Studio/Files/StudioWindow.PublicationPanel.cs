@@ -9,10 +9,10 @@ public sealed partial class StudioWindow
 
     internal PublicationReadiness? ShownPublicationReadiness => _publicationPanel?.ShownPublicationReadiness;
 
-    private StackPanel PublicationPanelContent()
+    private PublicationPanel CreatePublicationPanel()
     {
         _publicationPanel = new( _names, () => Session, ReadPublicationReadiness, OutputTargets, id => CommandUnavailable( id ) is null, ExecuteAsync, Events );
-        return _publicationPanel.Build();
+        return _publicationPanel;
     }
 
     private void ShowPublicationPanel()

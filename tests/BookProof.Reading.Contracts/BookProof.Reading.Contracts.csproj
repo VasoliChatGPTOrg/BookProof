@@ -4,6 +4,16 @@
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+  <!-- #671. Publish a standalone smoke test without test platform dependencies. -->
+  <PropertyGroup Condition="'$(BookProofTrimReader)' == 'true'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+  </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" Condition="'$(PublishTrimmed)' != 'true'" />
+  <ItemGroup>
+    <Compile Remove="ReadingContractTests.cs" Condition="'$(PublishTrimmed)' == 'true'" />
+    <Compile Remove="Program.cs" Condition="'$(PublishTrimmed)' != 'true'" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />

@@ -6,8 +6,11 @@ public sealed partial class StudioWindow
 {
     private readonly SuppressionScope _applyingChangeNavigation = new();
     private ChangeNavigator? _changeNavigator;
+
     private ChangeNavigator ChangeNavigation => _changeNavigator ??= new( new ChangeHost( this ), Views, _applyingChangeNavigation, _restoringLocations );
+
     internal Task SelectedChangeTask => _changeNavigator?.Completion ?? Task.CompletedTask;
+
     internal Task ChangeShortcutTask { get; private set; } = Task.CompletedTask;
 
     private void CancelChangeNavigation() => _changeNavigator?.Cancel();
@@ -48,14 +51,23 @@ public sealed partial class StudioWindow
     private sealed class ChangeHost( StudioWindow window ) : IChangeNavigationHost
     {
         public EditingSession Session => window.Session;
+
         public TextChange? Focus => window._liveChange;
+
         public Comparison? Comparison => window.LiveComparison;
+
         public SyncPanes Active => window.ActiveSyncPane;
+
         public SyncPanes Visible => window.VisibleSyncPanes;
+
         public Control Editor => window.EditorHost;
+
         public int Delay => window.Options.Timing.ChangeNavigationMilliseconds;
+
         public bool PdfFocused => window.PdfFocused;
+
         public int PageCount => window._scan.PageCount;
+
         public IReadOnlyList<PageMarker> Pages => window._liveBaselinePages;
 
         public SyncPanes PaneFor( BookSide side ) => StudioWindow.PaneFor( side );
@@ -67,7 +79,7 @@ public sealed partial class StudioWindow
         public string? Unavailable( DocumentLocation location ) => window.SyncAdapter.Books.Unavailable( location );
 
         public void Position( DocumentLocation location, CancellationToken glides ) =>
-            _ = window.PositionSynchronizedBook( Session.Open( location.Side, location.Path ), location, 0, true, glides );
+            _ = window.SyncAdapter.Books.PositionSynchronizedBook( Session.Open( location.Side, location.Path ), location, 0, true, glides );
 
         public void SelectionChanged( DocumentLocation location )
         {

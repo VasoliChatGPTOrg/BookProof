@@ -1,26 +1,26 @@
 using System.Text.Json.Nodes;
+using Xunit;
 
 namespace Vipl.BookProof.Tests;
 
 // The archives that asynchronous scenarios build or damage on purpose: small EPUBs held in memory and saved projects whose
 // manifest a test rewrites. Each awaits the asynchronous archive and entry streams, so no scenario blocks on archive I/O (#512).
-internal sealed partial class CoreSuite
+public sealed partial class CoreSuite
 {
     /// <summary>
     /// Rewrites the manifest of the project saved at <paramref name="path"/> as an older, newer or damaged file holds it and returns
     /// the bytes of the rewritten file: <paramref name="edit"/> changes its JSON, <paramref name="damage"/> then changes its text and
     /// <paramref name="changeEntries"/> then changes the other entries of the project archive.
     /// </summary>
-    private static async Task<byte[]> RewriteProjectJson( string path, Action<JsonObject> edit, Func<string, string>? damage = null,
-        Func<ZipArchive, Task>? changeEntries = null )
+    private static async Task<byte[]> RewriteProjectJson( string path, Action<JsonObject> edit, Func<string, string>? damage = null, Func<ZipArchive, Task>? changeEntries = null )
     {
-        await using ( var zip = await ZipFile.OpenAsync( path, ZipArchiveMode.Update ) )
+        await using ( var zip = await ZipFile.OpenAsync( path, ZipArchiveMode.Update, cancellationToken: TestContext.Current.CancellationToken ) )
         {
             var manifest = zip.GetEntry( "project.json" )!;
             JsonObject node;
-            await using ( var input = await manifest.OpenAsync() )
+            await using ( var input = await manifest.OpenAsync( cancellationToken: TestContext.Current.CancellationToken ) )
             {
-                node = ( await JsonNode.ParseAsync( input ) )!.AsObject();
+                node = ( await JsonNode.ParseAsync( input, cancellationToken: TestContext.Current.CancellationToken ) )!.AsObject();
             }
 
             edit( node );
@@ -33,6 +33,6 @@ internal sealed partial class CoreSuite
             }
         }
 
-        return await File.ReadAllBytesAsync( path );
+        return await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken );
     }
 }

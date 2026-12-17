@@ -15,8 +15,10 @@ public sealed class ReadingModule : IBookProofModule, ILocalizedModule
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( new PanelDefinition( "bookmarks", () => ReadingText.RibbonBookmarks ) );
-        services.AddSingleton( new PanelDefinition( "annotations", () => ReadingText.RibbonAnnotations ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<ReadingTools, Control>( "bookmarks", () => ReadingText.RibbonBookmarks,
+            reader => new( reader.BookmarksPanelContent(), _ => reader.ShowBookmarks() ) ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<ReadingTools, Control>( "annotations", () => ReadingText.RibbonAnnotations,
+            reader => new( reader.AnnotationsPanelContent(), reader.RefreshAnnotations ) ) );
         services.AddSingleton( provider =>
         {
             var preferences = provider.GetRequiredService<IWorkspacePreferences>();

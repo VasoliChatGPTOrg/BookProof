@@ -1,10 +1,11 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
+using Xunit;
 
 namespace Vipl.BookProof.Findings.Tests;
 
-internal sealed partial class FindingsSuite
+public sealed partial class FindingsSuite
 {
     private sealed record FilterDeclaration( string Id ) : ICommandDeclaration
     {
@@ -32,35 +33,30 @@ internal sealed partial class FindingsSuite
 
     private static CommandRegistry<FilterDeclaration> FilterRouter() => new( () => null, () => [ .. FilterIds.Select( id => new FilterDeclaration( id ) ) ] );
 
-    private static CommandRegistry<FilterDeclaration> NavigationRouter() => new( () => null,
-        () => [ .. ProblemNavigationCommands.Definitions.Select( command => new FilterDeclaration( command.Id ) ) ] );
+    private static CommandRegistry<FilterDeclaration> NavigationRouter() => new( () => null, () => [ .. ProblemNavigationCommands.Definitions.Select( command => new FilterDeclaration( command.Id ) ) ] );
 
-    private static CommandRegistry<FilterDeclaration> RunRouter() => new( () => null,
-        () => [ .. ValidationRunCommands.Definitions.Select( command => new FilterDeclaration( command.Id ) ) ] );
-
-    private static async Task ValidationRunControls()
+    private static CommandRegistry<FilterDeclaration> RunRouter() => new( () => null, () => [ .. ValidationRunCommands.Definitions.Select( command => new FilterDeclaration( command.Id ) ) ] );
+    // #646 and #470 (914ca121). Keep both placements on one live cancellation rule,
+    // and never use the built-in validator to claim a successful EPUBCheck.
+    [ Fact( DisplayName = "Validation run controls reject an absent EPUBCheck and cancel only an active check" ) ]
+    public async Task ValidationRunControls()
     {
-        Check( ValidationRunCommands.Definitions is [
-            ( "validation-epubcheck", "RunEpubCheck", "reviewed" ),
-            ( "validation-cancel", "CancelRunningValidation", "close" )
-        ] );
+        Assert.True( ValidationRunCommands.Definitions is [ ( "validation-epubcheck", "RunEpubCheck", "reviewed" ), ( "validation-cancel", "CancelRunningValidation", "close" ) ] );
         var router = RunRouter();
         var running = false;
         var cancelled = 0;
         var language = "first";
         var ids = ValidationRunCommands.Register( router, () => running, Cancel, key => $"{language} {key}" );
-        Check( ids.SequenceEqual( [ "validation-epubcheck", "validation-cancel" ] ) );
-        Check( !router.HasHandler( "validation-cancel-all" ) && !router.HasHandler( "validation-epubcheck-extra" ) );
-        Check( await router.ExecuteAsync( ids[ 0 ] ) == "first EpubCheckUnavailable" );
-        Check( await router.ExecuteAsync( ids[ 1 ] ) == "first NoValidationRunning" && cancelled == 0 );
-
+        Assert.True( ids.SequenceEqual( [ "validation-epubcheck", "validation-cancel" ] ) );
+        Assert.True( !router.HasHandler( "validation-cancel-all" ) && !router.HasHandler( "validation-epubcheck-extra" ) );
+        Assert.Equal( "first EpubCheckUnavailable", await router.ExecuteAsync( ids[ 0 ] ) );
+        Assert.True( await router.ExecuteAsync( ids[ 1 ] ) == "first NoValidationRunning" && cancelled == 0 );
         language = "second";
         running = true;
-        Check( router.Unavailable( ids[ 0 ] ) == "second EpubCheckUnavailable" && router.Unavailable( ids[ 1 ] ) is null );
-        Check( await router.ExecuteAsync( ids[ 1 ] ) is null && cancelled == 1 );
-        Check( await router.ExecuteAsync( ids[ 1 ] ) == "second NoValidationRunning" && cancelled == 1 );
+        Assert.True( router.Unavailable( ids[ 0 ] ) == "second EpubCheckUnavailable" && router.Unavailable( ids[ 1 ] ) is null );
+        Assert.True( await router.ExecuteAsync( ids[ 1 ] ) is null && cancelled == 1 );
+        Assert.True( await router.ExecuteAsync( ids[ 1 ] ) == "second NoValidationRunning" && cancelled == 1 );
         return;
-
         void Cancel()
         {
             running = false;
@@ -68,7 +64,9 @@ internal sealed partial class FindingsSuite
         }
     }
 
-    private static async Task SuppliedEpubCheck()
+    // #646 and #470. A supplied provider owns the asynchronous result and only its own workspace.
+    [ Fact( DisplayName = "EPUBCheck waits for the bound provider without affecting an independent workspace" ) ]
+    public async Task SuppliedEpubCheck()
     {
         var available = RunRouter();
         var absent = RunRouter();
@@ -79,14 +77,13 @@ internal sealed partial class FindingsSuite
         var cancelled = 0;
         ValidationRunCommands.Register( available, () => !finished.Task.IsCompleted, () => cancelled ++, key => key, RunAsync );
         var checking = available.ExecuteAsync( ValidationRunCommands.EpubCheck );
-        Check( calls == 1 && !checking.IsCompleted && available.CurrentId == ValidationRunCommands.EpubCheck );
-        Check( await absent.ExecuteAsync( ValidationRunCommands.EpubCheck ) == "EpubCheckUnavailable" );
-        Check( await available.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && cancelled == 1 );
-        Check( available.CurrentId == ValidationRunCommands.EpubCheck && ReferenceEquals( available.LastExecution, checking ) );
+        Assert.True( calls == 1 && !checking.IsCompleted && available.CurrentId == ValidationRunCommands.EpubCheck );
+        Assert.Equal( "EpubCheckUnavailable", await absent.ExecuteAsync( ValidationRunCommands.EpubCheck ) );
+        Assert.True( await available.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && cancelled == 1 );
+        Assert.True( available.CurrentId == ValidationRunCommands.EpubCheck && ReferenceEquals( available.LastExecution, checking ) );
         finished.SetResult();
-        Check( await checking is null && calls == 1 && !available.IsExecuting );
+        Assert.True( await checking is null && calls == 1 && !available.IsExecuting );
         return;
-
         Task RunAsync()
         {
             calls ++;
@@ -94,28 +91,29 @@ internal sealed partial class FindingsSuite
         }
     }
 
-    private static async Task ValidationRunCollision()
+    // #646 and #632 (3b1c0de4). An existing cancel binding must roll back the provider command too.
+    [ Fact( DisplayName = "A validation command collision preserves the prior handler and removes the partial group" ) ]
+    public async Task ValidationRunCollision()
     {
         var router = RunRouter();
         var original = 0;
         router.Register( ValidationRunCommands.CancelValidation, () => original ++ );
-        Check( Throws<InvalidOperationException>( () => ValidationRunCommands.Register( router, () => true, () => original --, key => key ) ) );
-        Check( !router.HasHandler( ValidationRunCommands.EpubCheck ) );
-        Check( await router.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && original == 1 );
+        Assert.True( Throws<InvalidOperationException>( () => ValidationRunCommands.Register( router, () => true, () => original --, key => key ) ) );
+        Assert.False( router.HasHandler( ValidationRunCommands.EpubCheck ) );
+        Assert.True( await router.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && original == 1 );
     }
 
-    private static async Task NavigationCommands()
+    // #646 and #470 (ad637116, 2de9b417). A newer publication cannot authorize the previous run's rows.
+    [ Fact( DisplayName = "Previous and Next follow the displayed check and refuse replaced runs before selection changes" ) ]
+    public async Task NavigationCommands()
     {
-        Check( ProblemNavigationCommands.Definitions is [
-            ( "problem-previous", "PreviousValidationProblem", "previous" ),
-            ( "problem-next", "NextValidationProblem", "next" )
-        ] );
+        Assert.True( ProblemNavigationCommands.Definitions is [ ( "problem-previous", "PreviousValidationProblem", "previous" ), ( "problem-next", "NextValidationProblem", "next" ) ] );
         var registry = new FindingsRegistry();
         var session = await RegistrySession();
         var input = FindingsInput.Of( session );
         var validation = Validated( registry.Begin( FindingSource.Validation, input ), "same" );
         var ( _, audit ) = ImageAudit( registry, input );
-        Check( registry.Publish( validation ) && registry.Publish( audit ) );
+        Assert.True( registry.Publish( validation ) && registry.Publish( audit ) );
         ProblemFindings results = new( validation, audit );
         ProblemList rows = new( results, null, null, false, null );
         var router = NavigationRouter();
@@ -126,23 +124,24 @@ internal sealed partial class FindingsSuite
             steps.Add( direction );
             return Task.CompletedTask;
         } );
-        Check( ids.SequenceEqual( [ "problem-previous", "problem-next" ] ) && !router.HasHandler( "problem-next-extra" ) );
-        Check( await router.ExecuteAsync( ids[ 0 ] ) is null );
-        Check( registry.Publish( Validated( registry.Begin( FindingSource.Validation, input ), "same" ) ) );
-        Check( await router.ExecuteAsync( ids[ 1 ] ) == "localized ValidationProblemIsStaleRunValidationAndSelectThe" );
-
+        Assert.True( ids.SequenceEqual( [ "problem-previous", "problem-next" ] ) && !router.HasHandler( "problem-next-extra" ) );
+        Assert.True( await router.ExecuteAsync( ids[ 0 ] ) is null );
+        Assert.True( registry.Publish( Validated( registry.Begin( FindingSource.Validation, input ), "same" ) ) );
+        Assert.Equal( "localized ValidationProblemIsStaleRunValidationAndSelectThe", await router.ExecuteAsync( ids[ 1 ] ) );
         rows = new( results, null, null, false, finding => finding.Source == FindingSource.Accessibility );
-        Check( await router.ExecuteAsync( ids[ 1 ] ) == "localized NoValidationProblemsListed" );
+        Assert.Equal( "localized NoValidationProblemsListed", await router.ExecuteAsync( ids[ 1 ] ) );
         rows = new( results, null, null, true, null );
-        Check( await router.ExecuteAsync( ids[ 1 ] ) is null );
-        Check( registry.Publish( ImageAudit( registry, input ).Snapshot ) );
-        Check( await router.ExecuteAsync( ids[ 0 ] ) == "localized AccessibilityFindingsStale" );
+        Assert.True( await router.ExecuteAsync( ids[ 1 ] ) is null );
+        Assert.True( registry.Publish( ImageAudit( registry, input ).Snapshot ) );
+        Assert.Equal( "localized AccessibilityFindingsStale", await router.ExecuteAsync( ids[ 0 ] ) );
         rows = new( results, null, null, true, _ => false );
-        Check( await router.ExecuteAsync( ids[ 0 ] ) == "localized NoAccessibilityProblemsListed" );
-        Check( steps.SequenceEqual( [ - 1, 1 ] ) );
+        Assert.Equal( "localized NoAccessibilityProblemsListed", await router.ExecuteAsync( ids[ 0 ] ) );
+        Assert.True( steps.SequenceEqual( [ - 1, 1 ] ) );
     }
 
-    private static async Task NavigationCollision()
+    // #646 and #632 (3b1c0de4). Neither direction may leak into another registration on collision.
+    [ Fact( DisplayName = "A duplicate Next handler preserves the original binding and rolls back Previous" ) ]
+    public async Task NavigationCollision()
     {
         var router = NavigationRouter();
         var calls = 0;
@@ -151,82 +150,73 @@ internal sealed partial class FindingsSuite
         try
         {
             commands.Register( router, _ => Task.CompletedTask );
-            Check( false, "An existing Next handler must prevent the group from being registered" );
+            Assert.Fail( "An existing Next handler must prevent the group from being registered" );
         }
         catch ( InvalidOperationException )
         {
-            Check( !router.HasHandler( ProblemNavigationCommands.Previous ) );
+            Assert.False( router.HasHandler( ProblemNavigationCommands.Previous ) );
         }
-        Check( await router.ExecuteAsync( ProblemNavigationCommands.Next ) is null && calls == 1 );
+
+        Assert.True( await router.ExecuteAsync( ProblemNavigationCommands.Next ) is null && calls == 1 );
     }
 
-    private async Task FilterCommandChecks()
+    // #646 and #470 (e271000b, 0615b97b). Both menus act on the same list, even after another revision is opened.
+    [ Fact( DisplayName = "Every severity and category dispatches by exact ID and respects the active revision" ) ]
+    public async Task DispatchesFilters()
     {
-        // #646 and #470 (e271000b, 0615b97b). Both menus act on the same list, even after another revision is opened.
-        await Test( "Every severity and category dispatches by exact ID and respects the active revision",
-            async () =>
+        Assert.True( ProblemFilterCommands.Severities is [ ( "problem-filter-all", null, "ListProblemsOfEverySeverity", "filter" ), ( "problem-filter-errors", FindingLevel.Error, "ListOnlyValidationErrors", "error" ), ( "problem-filter-warnings", FindingLevel.Warning, "ListOnlyValidationWarnings", "warning" ), ( "problem-filter-suggestions", FindingLevel.Suggestion, "ListOnlyValidationSuggestions", "info" ) ] );
+        var router = FilterRouter();
+        FilterTarget target = new()
         {
-            Check( ProblemFilterCommands.Severities is [
-                ( "problem-filter-all", null, "ListProblemsOfEverySeverity", "filter" ),
-                ( "problem-filter-errors", FindingLevel.Error, "ListOnlyValidationErrors", "error" ),
-                ( "problem-filter-warnings", FindingLevel.Warning, "ListOnlyValidationWarnings", "warning" ),
-                ( "problem-filter-suggestions", FindingLevel.Suggestion, "ListOnlyValidationSuggestions", "info" )
-            ] );
-
-            var router = FilterRouter();
-            FilterTarget target = new()
-            {
-                AccessibilityOnly = true
-            };
-            var reason = "no revision";
-            var registered = ProblemFilterCommands.Register( router, target, () => reason );
-            Check( registered.SequenceEqual( FilterIds ) );
-            foreach ( var id in registered )
-            {
-                Check( await router.ExecuteAsync( id ) == reason );
-                Check( target is { AccessibilityOnly: true, Filter: null } );
-            }
-            Check( ProblemFilterCommands.IsSelected( ValidationCategoryCommands.All, target ) == false );
-            Check( ProblemFilterCommands.IsSelected( "problem-filter-errors-extra", target ) is null );
-            Check( !router.HasHandler( "problem-filter-errors-extra" ) && !router.HasHandler( "problem-category-" ) );
-
-            reason = null;
-            foreach ( var ( severityId, level, _, _ ) in ProblemFilterCommands.Severities )
-            {
-                var category = target.Category;
-                Check( await router.ExecuteAsync( severityId ) is null );
-                Check( target.Filter == level && target.Category == category );
-                foreach ( var ( categoryId, family ) in ValidationCategoryCommands.Commands )
-                {
-                    Check( await router.ExecuteAsync( categoryId ) is null );
-                    Check( target.IsCategorySelected( family ) && target.Filter == level );
-                    var selected = registered.Where( id => ProblemFilterCommands.IsSelected( id, target ) == true );
-                    Check( selected.SequenceEqual( [ severityId, categoryId ] ) );
-                }
-            }
-
-            reason = "revision closed";
-            Check( await router.ExecuteAsync( ValidationCategoryCommands.All ) == reason && target.Category == ValidationRuleFamily.OriginalAudit );
-        } );
-
-        // #646 and #632 (3b1c0de4). A collision in the final family must roll back both sets of commands.
-        await Test( "A duplicate category leaves no partial severity or family bindings",
-            () =>
+            AccessibilityOnly = true
+        };
+        var reason = "no revision";
+        var registered = ProblemFilterCommands.Register( router, target, () => reason );
+        Assert.True( registered.SequenceEqual( FilterIds ) );
+        foreach ( var id in registered )
         {
-            var router = FilterRouter();
-            var duplicate = ValidationCategoryCommands.Ids.Last();
-            FilterTarget target = new();
-            router.Register( duplicate, () => target.AccessibilityOnly = true );
-            try
+            Assert.True( await router.ExecuteAsync( id ) == reason );
+            Assert.True( target is { AccessibilityOnly: true, Filter: null } );
+        }
+
+        Assert.False( ProblemFilterCommands.IsSelected( ValidationCategoryCommands.All, target ) );
+        Assert.True( ProblemFilterCommands.IsSelected( "problem-filter-errors-extra", target ) is null );
+        Assert.True( !router.HasHandler( "problem-filter-errors-extra" ) && !router.HasHandler( "problem-category-" ) );
+        reason = null;
+        foreach ( var ( severityId, level, _, _ ) in ProblemFilterCommands.Severities )
+        {
+            var category = target.Category;
+            Assert.True( await router.ExecuteAsync( severityId ) is null );
+            Assert.True( target.Filter == level && target.Category == category );
+            foreach ( var ( categoryId, family ) in ValidationCategoryCommands.Commands )
             {
-                ProblemFilterCommands.Register( router, target, () => null );
-                Check( false, "The last category was registered twice" );
+                Assert.True( await router.ExecuteAsync( categoryId ) is null );
+                Assert.True( target.IsCategorySelected( family ) && target.Filter == level );
+                var selected = registered.Where( id => ProblemFilterCommands.IsSelected( id, target ) == true );
+                Assert.True( selected.SequenceEqual( [ severityId, categoryId ] ) );
             }
-            catch ( InvalidOperationException )
-            {
-                Check( FilterIds.Where( router.HasHandler ).SequenceEqual( [ duplicate ] ) );
-            }
-            return Task.CompletedTask;
-        } );
+        }
+
+        reason = "revision closed";
+        Assert.True( await router.ExecuteAsync( ValidationCategoryCommands.All ) == reason && target.Category == ValidationRuleFamily.OriginalAudit );
+    }
+
+    // #646 and #632 (3b1c0de4). A collision in the final family must roll back both sets of commands.
+    [ Fact( DisplayName = "A duplicate category leaves no partial severity or family bindings" ) ]
+    public void RejectsDuplicateBindings()
+    {
+        var router = FilterRouter();
+        var duplicate = ValidationCategoryCommands.Ids.Last();
+        FilterTarget target = new();
+        router.Register( duplicate, () => target.AccessibilityOnly = true );
+        try
+        {
+            ProblemFilterCommands.Register( router, target, () => null );
+            Assert.Fail( "The last category was registered twice" );
+        }
+        catch ( InvalidOperationException )
+        {
+            Assert.True( FilterIds.Where( router.HasHandler ).SequenceEqual( [ duplicate ] ) );
+        }
     }
 }

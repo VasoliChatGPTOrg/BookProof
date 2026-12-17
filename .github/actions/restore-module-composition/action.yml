@@ -1,14 +1,15 @@
 name: Restore immutable module composition
-description: Download and verify the exact package composition selected for this build
+description: Verify downloaded packages before generating local MSBuild inputs with the pinned SDK
 runs:
   using: composite
   steps:
     - uses: actions/download-artifact@v7
       with:
         name: bookproof-module-composition
-        path: .bookproof/modules
-    - uses: actions/setup-python@v7
+        path: .bookproof/incoming
+    - name: Verify package contents and regenerate references
+      shell: bash
+      run: node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- verify
+    - uses: actions/github-script@v9
       with:
-        python-version: '3.15'
-    - shell: bash
-      run: python scripts/module_build.py verify
+        script: require('./scripts/cleanup.cjs').writeIntegrationFiles(process.cwd());

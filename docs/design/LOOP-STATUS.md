@@ -131,7 +131,7 @@ tested `48a6becc`. Of 49 packages, 32 passed, 13 failed and four were blocked.
 It reused 27 packages and built Ribbon, DocumentSurfaces, PdfEvidence,
 Findings and References. Completed module jobs spanned 1,276 seconds and used
 127.00 runner minutes. Seven of 21 owners had all their packages verified.
-Run `scripts/module_timings.py --owners` against the jobs for the exact SHA
+Run `node scripts/module-timings.cjs --owners` against the jobs for the exact SHA
 to distinguish this number from functional acceptance.
 
 Corrections for 1666 include SourceEditing and Automation `22778f42`,

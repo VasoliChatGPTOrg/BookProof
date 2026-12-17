@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -20,6 +21,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ApplicationMenuLayout ApplicationMenu { get; }
     internal RibbonContributions Ribbons { get; }
     internal StudioWorkspaces Workspaces { get; }
+    internal ImmutableArray<CustomWorkspace> WorkspaceTemplates { get; }
     internal StudioOptions Options { get; }
     internal ReviewAnalysis Analysis { get; }
     internal FindingsRegistry Findings { get; }
@@ -69,6 +71,7 @@ internal sealed class StudioRuntime : IDisposable
         ApplicationMenu = provider.GetRequiredService<ApplicationMenuLayout>();
         Ribbons = provider.GetRequiredService<RibbonContributions>();
         Workspaces = new( provider.GetServices<WorkspaceDescriptor>() );
+        WorkspaceTemplates = WorkspaceLibrary.Templates( provider.GetServices<CustomWorkspace>(), Workspaces.Contains );
         Options = provider.GetRequiredService<IOptions<StudioOptions>>().Value;
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
         Findings = provider.GetRequiredService<FindingsRegistry>();

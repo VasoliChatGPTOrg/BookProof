@@ -1,22 +1,67 @@
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
+using Xunit;
 
 namespace Vipl.BookProof.References.Tests;
 
-internal sealed partial class ReferenceSuite
+public sealed partial class ReferenceSuite
 {
-    private async Task CoordinateWorkbenchChecks()
+    // Issue #686 (from #608's open point "the quotation preview builds maps on the UI thread for very large books"): "background large-book
+    // mapping". Protects that PrepareAsync builds every scheme's map once and that the quotation, the references at the selection and a
+    // search then answer exactly as the synchronous per-operation path does (which keeps its own API and tests), that a cancelled preparation
+    // leaves the workbench on that path, and that OpenAsync gives no workbench when the session changed while the maps were built.
+    [ Fact( DisplayName = "Locator maps prepared off the UI thread give the answers of maps built per operation and a stale opening gives nothing" ) ]
+    public async Task PreparedLocatorMaps()
     {
-        await Test( "Defining a scan scheme is undoable and a missing text layer never creates a second edit", DefineScanScheme );
-        await Test( "A retired scan view stops between opening a page and revealing its text", RetiredCoordinateNavigation );
-        await Test( "A coordinate removed while opening Code can no longer select text", ChangedCoordinateSelection );
-        await Test( "A locator export requires the same session and drafts after choosing a file", PendingLocatorExport );
-        await Test( "A locator no longer selects text after its marker changes while opening the editor", PendingLocatorSelection );
-        // #608 and #659 (2e6525cc). A dialog left open in an old view cannot copy or publish its original locator.
-        await Test( "Locator searches and quotations cannot outlive the originating book and reference systems", RetiredQuotation );
-        await Test( "A pending clipboard operation cannot report an old quotation after session handover", PendingClipboard );
-        await Test( "A backwards selection copies its canonical quotation once and a changed source cannot be quoted", CopySelectedQuotation );
-        await Test( "The same Bekker label finds both editions once and names each source in Serbian", CompareSelectedEditions );
+        var ( session, _, _ ) = await CoordinateNavigation();
+        var book = session.Project.After!;
+        var selection = SelectedQuotation( book );
+        ReferenceLocatorWorkbench perOperation = new( book, session.Project.References, selection, Ignore );
+        ReferenceLocatorWorkbench prepared = new( book, session.Project.References, selection, Ignore );
+        using CancellationTokenSource cancelled = new();
+        await cancelled.CancelAsync();
+        // The preparation checks its token before any work, so the returned task has already ended.
+        Assert.True( Throws<OperationCanceledException>( () => prepared.PrepareAsync( cancelled.Token ).GetAwaiter().GetResult() )
+            && !prepared.Prepared, "A cancelled preparation kept maps" );
+        await prepared.PrepareAsync( ct: TestContext.Current.CancellationToken );
+        await prepared.PrepareAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( prepared.Prepared, "The maps were not prepared" );
+        Assert.True( prepared.AtSelection() == perOperation.AtSelection()
+            && prepared.AtSelection() != ReferenceUiText.ReferenceLocatorAtNothing, "The references at the selection differ with prepared maps: " + prepared.AtSelection() );
+        foreach ( var scheme in new[] { null, KantA.Id, KantB.Id, Stephanus.Id }
+
+        )
+        {
+            Assert.True( prepared.Quotation( scheme ) == perOperation.Quotation( scheme ), $"The quotation in {scheme ?? "all schemes"} differs with prepared maps" );
+        }
+
+        foreach ( var text in new[]
+        {
+            "A19–20",
+            "B76",
+            "A53",
+            "514a–c",
+            "B275",
+            "A999"
+        }
+
+        )
+        {
+            var ( rows, summary ) = await prepared.SearchAsync( text, null, ct: TestContext.Current.CancellationToken );
+            var expected = await perOperation.SearchAsync( text, null, ct: TestContext.Current.CancellationToken );
+            Assert.True( summary == expected.Summary
+                && rows.Select( row => row.Text ).SequenceEqual( expected.Rows.Select( row => row.Text ) ), $"The search for {text} differs with prepared maps" );
+        }
+
+        ReferenceLocatorRequest request = new( session, () => session );
+        Assert.True( await request.OpenAsync( selection, Ignore, true, ct: TestContext.Current.CancellationToken ) is { Prepared: true, ShowStatus: true }, "A current opening did not prepare its maps" );
+        // The session is current when the opening starts and has been handed over once the maps are built.
+        var checks = 0;
+        ReferenceLocatorRequest handedOver = new( session, () => checks ++ == 0 ? session : null );
+        Assert.True( await handedOver.OpenAsync( selection, Ignore, false, ct: TestContext.Current.CancellationToken ) is null
+            && checks == 2, "An opening outlived its session while the maps were built" );
+        return;
+        static Task Ignore( string text ) => Task.CompletedTask;
     }
 
     private static async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench, ReferenceCoordinate Target )> CoordinateNavigation()
@@ -32,7 +77,8 @@ internal sealed partial class ReferenceSuite
 
     // #607 and #659 (5d2cdbfe, ef8aa00c). A PDF page can finish opening after a
     // replacement view adopts the same project. Neither its text nor its status belongs there.
-    private static async Task RetiredCoordinateNavigation()
+    [ Fact( DisplayName = "A retired scan view stops between opening a page and revealing its text" ) ]
+    public async Task RetiredCoordinateNavigation()
     {
         var ( session, workbench, target ) = await CoordinateNavigation();
         var history = session.HistoryCount;
@@ -42,7 +88,7 @@ internal sealed partial class ReferenceSuite
             () => active,
             page =>
         {
-            Check( page == 3 );
+            Assert.Equal( 3, page );
             session.ShowPdfPage( page );
             active = new( session.Project );
             return Task.CompletedTask;
@@ -52,13 +98,14 @@ internal sealed partial class ReferenceSuite
             revealed = true;
             return Task.FromResult( true );
         } );
-        Check( active != session && !revealed && status is null );
-        Check( session.HistoryCount == history && active.HistoryCount == 0 );
+        Assert.True( active != session && !revealed && status is null );
+        Assert.True( session.HistoryCount == history && active.HistoryCount == 0 );
     }
 
     // #607 and #648. The editor rechecks ownership after opening Code. An updated
     // reference library invalidates that selection even if the session itself survives.
-    private static async Task ChangedCoordinateSelection()
+    [ Fact( DisplayName = "A coordinate removed while opening Code can no longer select text" ) ]
+    public async Task ChangedCoordinateSelection()
     {
         var ( session, workbench, target ) = await CoordinateNavigation();
         var library = session.Project.References;
@@ -71,38 +118,38 @@ internal sealed partial class ReferenceSuite
         },
             ( place, current ) =>
         {
-            Check( current() && place.Path == LocatorChapterOne && place.Length == target.Anchor!.Text.Length );
+            Assert.True( current() && place.Path == LocatorChapterOne && place.Length == target.Anchor!.Text.Length );
             session.ChangeReferences( library, library with
             {
                 Coordinates = library.Coordinates.Remove( target )
             } );
-            Check( !current() );
+            Assert.False( current() );
             return Task.FromResult( false );
         } );
-        Check( message == ReferenceUiText.SourceCoordinatesContextChanged );
-        Check( !session.Project.References.Coordinates.Contains( target ) );
+        Assert.True( message == ReferenceUiText.SourceCoordinatesContextChanged );
+        Assert.DoesNotContain( target, session.Project.References.Coordinates );
     }
 
     // #608 and #659 (9db97e3e, 367149f9). Applying drafts belongs to the actual export.
     // Picking its path cannot silently adopt a newer draft or a new view of the same book.
-    private static async Task PendingLocatorExport()
+    [ Fact( DisplayName = "A locator export requires the same session and drafts after choosing a file" ) ]
+    public async Task PendingLocatorExport()
     {
         var ( session, _, _ ) = await CoordinateNavigation();
         var active = session;
         ReferenceLocatorRequest request = new( session, () => active );
         ReferenceLocatorChoice choice = new( ExportScheme: KantA.Id, PageList: true );
         List<( string Path, string Scheme, bool Pages )> writes = [];
-        Check( await Pick( () => null ) is null );
-        Check( await Pick( () => "first.epub" ) is null );
-        Check( writes.Single() == ( "first.epub", KantA.Id, true ) );
-
+        List<Book> destinations = [];
+        Assert.True( await Pick( () => null ) is null );
+        Assert.True( await Pick( () => "first.epub" ) is null );
+        Assert.True( writes.Single() == ( "first.epub", KantA.Id, true ) );
         var retired = await Pick( () =>
         {
             active = new( session.Project );
             return "retired.epub";
         } );
-        Check( retired is null && writes.Count == 1 );
-
+        Assert.True( retired is null && writes.Count == 1 );
         active = session;
         var changed = await Pick( () =>
         {
@@ -110,14 +157,15 @@ internal sealed partial class ReferenceSuite
             session.UpdateDraft( buffer, buffer.Draft + " " );
             return "changed.epub";
         } );
-        Check( changed == ReferenceUiText.ReferenceLocatorsContextChanged && writes.Count == 1 );
+        Assert.Equal( 4, destinations.Count );
+        Assert.All( destinations, book => Assert.Same( session.Project.After, book ) );
+        Assert.True( changed == ReferenceUiText.ReferenceLocatorsContextChanged && writes.Count == 1 );
         return;
-
         Task<string?> Pick( Func<string?> destination ) => request.ApplyAsync( choice,
             ( _, _ ) => throw new InvalidOperationException(),
             book =>
         {
-            Check( ReferenceEquals( book, session.Project.After ) );
+            destinations.Add( book );
             return Task.FromResult( destination() );
         },
             ( path, scheme, pages ) =>
@@ -129,7 +177,8 @@ internal sealed partial class ReferenceSuite
 
     // #608 and #659 (9db97e3e, db64c4db). An editor can reopen asynchronously just like
     // a scan page. Check ownership immediately before selecting and before reporting success.
-    private static async Task PendingLocatorSelection()
+    [ Fact( DisplayName = "A locator no longer selects text after its marker changes while opening the editor" ) ]
+    public async Task PendingLocatorSelection()
     {
         var ( session, _, target ) = await CoordinateNavigation();
         var library = session.Project.References;
@@ -138,21 +187,22 @@ internal sealed partial class ReferenceSuite
         var status = await request.ApplyAsync( choice,
             ( place, current ) =>
         {
-            Check( current() && place == ( LocatorChapterOne, 11, 8 ) );
+            Assert.True( current() && place == ( LocatorChapterOne, 11, 8 ) );
             session.ChangeReferences( library, library with
             {
                 Coordinates = library.Coordinates.Remove( target )
             } );
-            Check( !current() );
+            Assert.False( current() );
             return Task.FromResult( true );
         },
             _ => throw new InvalidOperationException(),
             ( _, _, _ ) => throw new InvalidOperationException() );
-        Check( status == ReferenceUiText.ReferenceLocatorsContextChanged );
+        Assert.True( status == ReferenceUiText.ReferenceLocatorsContextChanged );
     }
 
     // #659, #607. The same session owns the undo history with or without the Studio dialog.
-    private static async Task DefineScanScheme()
+    [ Fact( DisplayName = "Defining a scan scheme is undoable and a missing text layer never creates a second edit" ) ]
+    public async Task DefineScanScheme()
     {
         var session = new EditingSession( new()
         {
@@ -160,18 +210,18 @@ internal sealed partial class ReferenceSuite
         } );
         var original = session.Project.References;
         SourceCoordinateWorkbench coordinates = new( session, PrivateScan, "edition.pdf", null, 1 );
-        Check( coordinates.Define( " ", "A" ).Scheme is null );
-        Check( session.HistoryCount == 0 );
+        Assert.True( coordinates.Define( " ", "A" ).Scheme is null );
+        Assert.Equal( 0, session.HistoryCount );
         var defined = coordinates.Define( "Kant A", "A" );
         var scheme = coordinates.Schemes.Single().Id;
-        Check( scheme == defined.Scheme );
-        Check( await coordinates.ImportAsync( scheme ) == ReferenceUiText.SourceCoordinatesNoText );
-        Check( session.HistoryCount == 1 );
-        await session.UndoAsync();
-        Check( session.Project.References == original );
-        Check( await coordinates.ImportAsync( scheme ) == ErrorText.ReferenceSchemeNotFound );
-        Check( !session.CanUndo );
-        Check( session.CanRedo );
+        Assert.True( scheme == defined.Scheme );
+        Assert.True( await coordinates.ImportAsync( scheme, ct: TestContext.Current.CancellationToken ) == ReferenceUiText.SourceCoordinatesNoText );
+        Assert.Equal( 1, session.HistoryCount );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session.Project.References == original );
+        Assert.True( await coordinates.ImportAsync( scheme, ct: TestContext.Current.CancellationToken ) == ErrorText.ReferenceSchemeNotFound );
+        Assert.False( session.CanUndo );
+        Assert.True( session.CanRedo );
     }
 
     private static ReferenceSelection SelectedQuotation( Book book )
@@ -180,8 +230,10 @@ internal sealed partial class ReferenceSuite
         return new( LocatorChapterOne, source, OffsetOf( source, "Zweiter" ) + "Zweiter".Length, OffsetOf( source, "über Raum." ) );
     }
 
+    // #608 and #659 (2e6525cc). A dialog left open in an old view cannot copy or publish its original locator.
     // #608, #659 and #648. Copying from a retired selection must leave the existing clipboard untouched.
-    private static async Task RetiredQuotation()
+    [ Fact( DisplayName = "Locator searches and quotations cannot outlive the originating book and reference systems" ) ]
+    public async Task RetiredQuotation()
     {
         var ( session, _, target ) = await CoordinateNavigation();
         var active = session;
@@ -189,31 +241,31 @@ internal sealed partial class ReferenceSuite
         var book = session.Project.After!;
         var selection = SelectedQuotation( book );
         ReferenceLocatorRequest request = new( session, () => active );
-        var dialog = request.Open( selection, Copy, false )!;
-        Check( dialog.Quotation( KantA.Id ).Text is not null );
+        var dialog = await request.OpenAsync( selection, Copy, false, TestContext.Current.CancellationToken );
+        Assert.NotNull( dialog );
+        Assert.True( dialog.Quotation( KantA.Id ).Text is not null );
         active = new( session.Project );
         var reason = ReferenceUiText.ReferenceLocatorsContextChanged;
-        Check( await dialog.CopyQuotationAsync( KantA.Id ) == reason && copied == 0, "A retired dialog wrote to the clipboard" );
-        Check( request.Open( selection, Copy, false ) is null );
-        Check( dialog.Quotation( null ) == ( null, reason ) && dialog.AtSelection() == reason );
-        var results = await dialog.SearchAsync( "A19", KantA.Id );
-        Check( results.Rows.IsEmpty && results.Summary == reason );
-
+        Assert.True( await dialog.CopyQuotationAsync( KantA.Id ) == reason && copied == 0, "A retired dialog wrote to the clipboard" );
+        Assert.Null( await request.OpenAsync( selection, Copy, false, TestContext.Current.CancellationToken ) );
+        Assert.True( dialog.Quotation( null ) == ( null, reason ) && dialog.AtSelection() == reason );
+        var results = await dialog.SearchAsync( "A19", KantA.Id, ct: TestContext.Current.CancellationToken );
+        Assert.True( results.Rows.IsEmpty && results.Summary == reason );
         active = session;
         var systems = session.Project.References;
         session.ChangeReferences( systems, systems with
         {
             Coordinates = systems.Coordinates.Remove( target )
         } );
-        Check( await dialog.CopyQuotationAsync( null ) == reason && copied == 0 );
-        await session.UndoAsync();
+        Assert.True( await dialog.CopyQuotationAsync( null ) == reason && copied == 0 );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         ReferenceLocatorRequest reopened = new( session, () => session );
-        var current = reopened.Open( selection, Copy, false )!;
-        Check( current.Quotation( KantA.Id ).Text is not null );
+        var current = await reopened.OpenAsync( selection, Copy, false, TestContext.Current.CancellationToken );
+        Assert.NotNull( current );
+        Assert.True( current.Quotation( KantA.Id ).Text is not null );
         session.SetBook( BookSide.Revision, await LocatorBook() );
-        Check( await current.CopyQuotationAsync( KantA.Id ) == reason && copied == 0 );
+        Assert.True( await current.CopyQuotationAsync( KantA.Id ) == reason && copied == 0 );
         return;
-
         Task Copy( string _ )
         {
             copied ++;
@@ -222,7 +274,8 @@ internal sealed partial class ReferenceSuite
     }
 
     // #659 and #608. The OS can finish writing after a new session takes over the same project.
-    private static async Task PendingClipboard()
+    [ Fact( DisplayName = "A pending clipboard operation cannot report an old quotation after session handover" ) ]
+    public async Task PendingClipboard()
     {
         var ( session, _, _ ) = await CoordinateNavigation();
         var active = session;
@@ -230,42 +283,42 @@ internal sealed partial class ReferenceSuite
         TaskCompletionSource completed = new( TaskCreationOptions.RunContinuationsAsynchronously );
         ReferenceLocatorRequest request = new( session, () => active );
         var copied = new List<string>();
-        var dialog = request.Open( selection, text =>
+        var dialog = await request.OpenAsync( selection, text =>
         {
             copied.Add( text );
             return completed.Task;
-        }, false )!;
+        }, false, TestContext.Current.CancellationToken );
+        Assert.NotNull( dialog );
         var expected = dialog.Quotation( KantA.Id ).Text;
         var pending = dialog.CopyQuotationAsync( KantA.Id );
-        Check( !pending.IsCompleted && copied.Single() == expected );
+        Assert.True( !pending.IsCompleted && copied.Single() == expected );
         active = new( session.Project );
         completed.SetResult();
-        Check( await pending == ReferenceUiText.ReferenceLocatorsContextChanged && copied.Count == 1 );
+        Assert.True( await pending == ReferenceUiText.ReferenceLocatorsContextChanged && copied.Count == 1 );
     }
 
     // #659, #608 (ef8aa00c). A clipboard callback may run only for a selection from the committed revision.
-    private static async Task CopySelectedQuotation()
+    [ Fact( DisplayName = "A backwards selection copies its canonical quotation once and a changed source cannot be quoted" ) ]
+    public async Task CopySelectedQuotation()
     {
         var book = await LocatorBook();
         var selection = SelectedQuotation( book );
         var systems = LocatorSystems();
         List<string> copied = [];
         ReferenceLocatorWorkbench locators = new( book, systems, selection, Copy );
-        var found = await locators.SearchAsync( "A19–20", KantA.Id );
-        Check( found.Rows.Single().Lookup.Status == ReferenceLookupStatus.Found );
+        var found = await locators.SearchAsync( "A19–20", KantA.Id, ct: TestContext.Current.CancellationToken );
+        Assert.Equal( ReferenceLookupStatus.Found, found.Rows.Single().Lookup.Status );
         await locators.CopyQuotationAsync( KantA.Id );
         var expected = string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceQuotationFormat, "über Raum. Zweiter", "A19–20" );
-        Check( copied.Single() == expected );
-
+        Assert.True( copied.Single() == expected );
         ReferenceLocatorWorkbench stale = new( book, systems, selection with
         {
             Source = selection.Source + " "
         }, Copy );
-        Check( stale.AtSelection() == ReferenceUiText.ReferenceLocatorAtNothing );
-        Check( await stale.CopyQuotationAsync( KantA.Id ) == ErrorText.ReferenceQuotationDraftPending );
-        Check( copied.Count == 1 );
+        Assert.True( stale.AtSelection() == ReferenceUiText.ReferenceLocatorAtNothing );
+        Assert.True( await stale.CopyQuotationAsync( KantA.Id ) == ErrorText.ReferenceQuotationDraftPending );
+        Assert.Single( copied );
         return;
-
         Task Copy( string text )
         {
             copied.Add( text );
@@ -274,7 +327,8 @@ internal sealed partial class ReferenceSuite
     }
 
     // #659, #609, #521. A module consumer can compare two witnesses offline with the localized source captions.
-    private static async Task CompareSelectedEditions()
+    [ Fact( DisplayName = "The same Bekker label finds both editions once and names each source in Serbian" ) ]
+    public async Task CompareSelectedEditions()
     {
         var session = new EditingSession( new()
         {
@@ -283,28 +337,26 @@ internal sealed partial class ReferenceSuite
         } );
         session.ChangeReferences( session.Project.References, EthicsSystems() );
         EditionComparisonWorkbench editions = new( session, null );
-        var unavailable = await editions.CompareAsync( "1094a1", Bekker.Id, [ ReferenceWitnessKind.Scan ] );
-        Check( unavailable.Rows.IsEmpty );
-        Check( unavailable.Summary == ReferenceUiText.EditionComparisonNoSources );
-
+        var unavailable = await editions.CompareAsync( "1094a1", Bekker.Id, [ ReferenceWitnessKind.Scan ], ct: TestContext.Current.CancellationToken );
+        Assert.True( unavailable.Rows.IsEmpty );
+        Assert.True( unavailable.Summary == ReferenceUiText.EditionComparisonNoSources );
         var initial = CultureInfo.CurrentUICulture;
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-            var result = await editions.CompareAsync( "1094a1", Bekker.Id,
-                [ ReferenceWitnessKind.Original, ReferenceWitnessKind.Revision, ReferenceWitnessKind.Original ] );
-            Check( result.Rows.Length == 2 );
-            Check( result.Rows.All( row => row.Match.Status == ReferenceMatchStatus.Exact ) );
+            var result = await editions.CompareAsync( "1094a1", Bekker.Id, [ ReferenceWitnessKind.Original, ReferenceWitnessKind.Revision, ReferenceWitnessKind.Original ], ct: TestContext.Current.CancellationToken );
+            Assert.Equal( 2, result.Rows.Length );
+            Assert.True( result.Rows.All( row => row.Match.Status == ReferenceMatchStatus.Exact ) );
             var captions = result.Rows.ToDictionary( row => row.Match.Witness.Kind, row => row.Text );
-            Check( captions[ ReferenceWitnessKind.Original ].Contains( "Оригинал", StringComparison.Ordinal ) );
-            Check( captions[ ReferenceWitnessKind.Revision ].Contains( "Ревизија", StringComparison.Ordinal ) );
-            Check( EditionComparisonWorkbench.Targets( result.Rows[ 0 ].Comparison, editions.Library )?.Matches.Length == 2 );
+            Assert.Contains( "Оригинал", captions[ ReferenceWitnessKind.Original ], StringComparison.Ordinal );
+            Assert.Contains( "Ревизија", captions[ ReferenceWitnessKind.Revision ], StringComparison.Ordinal );
+            Assert.Equal( 2, EditionComparisonWorkbench.Targets( result.Rows[ 0 ].Comparison, editions.Library )?.Matches.Length );
         }
         finally
         {
             CultureInfo.CurrentUICulture = initial;
         }
 
-        Check( session.HistoryCount == 1 );
+        Assert.Equal( 1, session.HistoryCount );
     }
 }

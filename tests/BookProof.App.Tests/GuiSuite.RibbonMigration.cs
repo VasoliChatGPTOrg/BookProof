@@ -158,6 +158,44 @@ internal sealed partial class GuiSuite
 
     private void RibbonRegistrations()
     {
+        // #647 and #432. A feature supplies a workspace without writing the person's library or extending WorkspaceKind.
+        Test( "An installed workspace template opens by exact ID without an import",
+            () =>
+        {
+            CustomWorkspace template = new( "proof-desk", "Proof desk", WorkspaceKind.Edit, [ StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+                [], nameof( StudioRibbonTab.Proofing ), [], EditingArrangement.Editing, WorkspaceLayoutKind.Edit, null );
+            var studio = OpenComposedStudio( services => services.AddSingleton( template ) );
+            var kept = studio.KeptWorkspaceNames().ToArray();
+            Check( !studio.HandlesCommand( "workspace-template:absent" ) );
+            Execute( studio, "workspace-template:proof-desk" );
+            Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Proofing, IsVisible: true } );
+            Check( studio.KeptWorkspaceNames().SequenceEqual( kept ) );
+        } );
+
+        // #647 and #648. An optional module adds a complete pane without a Studio or Core slot.
+        Test( "A contributed panel receives a window host and a routed toggle",
+            () =>
+        {
+            const string pane = "module-glossary";
+            var studio = OpenComposedStudio( services =>
+                services.AddSingleton<PanelDefinition>( new PanelDefinition<PanelHost<INameScope, Button>, Control>( pane, () => "Glossary",
+                    host => new( host.Command( "view-code", "Code", "edit" ) ) )
+                {
+                    DefaultRegion = ToolDockRegion.Right
+                } ) );
+            var dock = studio.ToolDock!;
+            Check( dock.PaneIds.Contains( pane ) && studio.HandlesCommand( "toggle-panel:" + pane ) );
+            var content = ( StackPanel ) ( ( ScrollViewer ) dock.ContentFor( pane ) ).Content!;
+            Check( content.Children.Single() is Button );
+            if ( !dock.IsHidden( pane ) )
+            {
+                Execute( studio, "tool:hide:" + pane );
+            }
+            Check( dock.IsHidden( pane ) );
+            Execute( studio, "toggle-panel:" + pane );
+            Check( !dock.IsHidden( pane ) && dock.IsSelected( pane ) );
+        } );
+
         // #647 and #646: removing the Source tool leaves its Code command available on another panel.
         // The routed button must act on the current editor. Optional slots must not leave a live toggle.
         Test( "Panel registrations share the command router when a dock surface is omitted",

@@ -17,6 +17,10 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
     /// <summary>The buffer whose own synchronous notification should not rebuild the paragraph being typed into.</summary>
     public SourceBuffer? Changing { get; private set; }
 
+    /// <summary>Uses the same reading preferences as the main Design view for a split pane.</summary>
+    public DesignTextRenderer RendererFor( BookSide side ) =>
+        NewDesignRenderer( side, host.Reading.ApplyTo( State.PresentationFor( side ) ), null );
+
     /// <summary>The renderer of a side's Design blocks in the window's paper, reading scheme and fonts.</summary>
     private DesignTextRenderer NewDesignRenderer( BookSide side, DocumentPresentation presentation, UniformComparison? uniform ) => new( host.Theme,
         side,

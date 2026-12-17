@@ -1,78 +1,74 @@
+using Xunit;
+
 namespace Vipl.BookProof.References.Tests;
 
-internal sealed partial class ReferenceSuite
+public sealed partial class ReferenceSuite
 {
-    private async Task LocalLibraryChecks()
+    // #386/#659: project-only data must never enter the device library, even through a valid project snapshot.
+    [ Fact( DisplayName = "Local storage rejects project styles, bibliography settings and citation anchors on both read and write" ) ]
+    public async Task LocalStorage()
     {
-        await Test( "The local reference file preserves its schema, Unicode records and update lock", LocalFileRoundTrip );
-        await Test( "A corrupt local library cannot be mistaken for a missing or empty one", RefuseDamagedLibrary );
-
-        // #386/#659: project-only data must never enter the device library, even through a valid project snapshot.
-        await Test( "Local storage rejects project styles, bibliography settings and citation anchors on both read and write",
-            async () =>
+        var records = ParseReferences( "works.json", CslImportFixture ).Preview( new(), ct: TestContext.Current.CancellationToken ).Apply( new() );
+        var anchor = new CitationAnchor( "book.xhtml", "citation", "[1]" );
+        CitationOccurrence occurrence = new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( records.Items.Single().Key ) ] );
+        foreach ( var project in new[]
         {
-            var records = ParseReferences( "works.json", CslImportFixture ).Preview( new() ).Apply( new() );
-            var anchor = new CitationAnchor( "book.xhtml", "citation", "[1]" );
-            CitationOccurrence occurrence = new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( records.Items.Single().Key ) ] );
-            foreach ( var project in new[]
+            records with
             {
-                records with
-                {
-                    Style = "chicago-author-date"
-                },
-                records with
-                {
-                    Bibliography = new( "Works cited" )
-                },
-                records with
-                {
-                    Occurrences = [ occurrence ]
-                }
-            } )
+                Style = "chicago-author-date"
+            },
+            records with
             {
-                project.Validate();
-                var store = new LocalStore
-                {
-                    Saved = records
-                };
-                var library = new LocalReferenceLibrary( store );
-                await RefusesProject( library.TryReplaceAsync( records, project, CancellationToken.None ) );
-                Check( store.Saved == records && store is { Writes: 0, Locked: false } );
-
-                store.Saved = project;
-                await RefusesProject( library.ReadAsync( CancellationToken.None ) );
+                Bibliography = new( "Works cited" )
+            },
+            records with
+            {
+                Occurrences = [ occurrence ]
             }
-        } );
+        }
 
-        // #659: an import must re-read the device library under its edit lock and preserve a competing writer.
-        await Test( "The local import checks its snapshot under the lock and releases the lock on conflicts and cancellation",
-            async () =>
+        )
         {
-            var store = new LocalStore();
+            project.Validate();
+            var store = new LocalStore
+            {
+                Saved = records
+            };
             var library = new LocalReferenceLibrary( store );
-            var snapshot = await library.ReadAsync( CancellationToken.None );
-            var incoming = ParseReferences( "works.json", CslImportFixture ).Preview( snapshot ).Apply( snapshot );
-            var competing = ParseReferences( "works.ris", RisImportFixture ).Preview( snapshot ).Apply( snapshot );
-            store.OnLock = () => store.Saved = competing;
-            Check( !await library.TryReplaceAsync( snapshot, incoming, CancellationToken.None ) );
-            Check( store.Saved == competing && store is { Writes: 0, Locked: false } );
+            await RefusesProject( library.TryReplaceAsync( records, project, CancellationToken.None ) );
+            Assert.True( store.Saved == records && store is { Writes: 0, Locked: false } );
+            store.Saved = project;
+            await RefusesProject( library.ReadAsync( CancellationToken.None ) );
+        }
+    }
 
-            using var cancellation = new CancellationTokenSource();
-            store.OnLock = cancellation.Cancel;
-            try
-            {
-                await library.TryReplaceAsync( competing, incoming, cancellation.Token );
-                throw new CheckFailedException( "The cancelled import completed" );
-            }
-            catch ( OperationCanceledException error ) when ( error.CancellationToken == cancellation.Token )
-            {
-                Check( store.Saved == competing && store is { Writes: 0, Locked: false } );
-            }
+    // #659: an import must re-read the device library under its edit lock and preserve a competing writer.
+    [ Fact( DisplayName = "The local import checks its snapshot under the lock and releases the lock on conflicts and cancellation" ) ]
+    public async Task ImportScope()
+    {
+        var store = new LocalStore();
+        var library = new LocalReferenceLibrary( store );
+        var snapshot = await library.ReadAsync( CancellationToken.None );
+        var incoming = ParseReferences( "works.json", CslImportFixture ).Preview( snapshot, ct: TestContext.Current.CancellationToken ).Apply( snapshot );
+        var competing = ParseReferences( "works.ris", RisImportFixture ).Preview( snapshot, ct: TestContext.Current.CancellationToken ).Apply( snapshot );
+        store.OnLock = () => store.Saved = competing;
+        Assert.False( await library.TryReplaceAsync( snapshot, incoming, CancellationToken.None ) );
+        Assert.True( store.Saved == competing && store is { Writes: 0, Locked: false } );
+        using var cancellation = new CancellationTokenSource();
+        store.OnLock = cancellation.Cancel;
+        try
+        {
+            await library.TryReplaceAsync( competing, incoming, cancellation.Token );
+            throw new CheckFailedException( "The cancelled import completed" );
+        }
+        catch ( OperationCanceledException error ) when ( error.CancellationToken == cancellation.Token )
+        {
+            Assert.True( store.Saved == competing && store is { Writes: 0, Locked: false } );
+        }
 
-            store.OnLock = null;
-            Check( await library.TryReplaceAsync( competing, incoming, CancellationToken.None ) );
-            Check( store is { Writes: 1, Locked: false } && await library.ReadAsync( CancellationToken.None ) == incoming );
-        } );
+        store.OnLock = null;
+        Assert.True( await library.TryReplaceAsync( competing, incoming, CancellationToken.None ) );
+        Assert.True( store is { Writes: 1, Locked: false } && await library.ReadAsync( CancellationToken.None ) == incoming );
     }
 
     private static async Task RefusesProject( Task operation )
@@ -109,7 +105,7 @@ internal sealed partial class ReferenceSuite
 
         public void Write( CitationLibrary library )
         {
-            Check( Locked );
+            Assert.True( Locked );
             Saved = library;
             Writes ++;
         }

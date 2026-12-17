@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing;
 
@@ -8,6 +9,23 @@ public sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, So
     public BookSide Side => Buffer.Side;
 
     public string Path => Buffer.Path;
+
+    public bool IsCurrent( EditingSession session, Func<SourceBuffer, ImmutableArray<SourceDiagnostic>> findings ) =>
+        MatchesBuffer( session ) && findings( Buffer ).Contains( Diagnostic );
+
+    /// <summary>Opening a document can yield to a draft change or a replacement at the same path.</summary>
+    public bool TrySelect( EditingSession session, TextEditor editor )
+    {
+        if ( !MatchesBuffer( session ) || editor.Text != Source )
+            return false;
+        editor.Select( Diagnostic.Offset, Diagnostic.Length );
+        editor.CaretOffset = Diagnostic.Offset + Diagnostic.Length;
+        editor.TextArea.Focus();
+        return true;
+    }
+
+    private bool MatchesBuffer( EditingSession session ) =>
+        ReferenceEquals( session.FindBuffer( Side, Path ), Buffer ) && Buffer.Draft == Source;
 
     public override string ToString() => ControlsText.Format( SourceEditingText.SourceFindingIdentity,
         Diagnostic.Severity == SourceDiagnosticSeverity.Error ? ControlsText.AccessibilityError : ControlsText.AccessibilityWarning,

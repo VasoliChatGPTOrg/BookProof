@@ -588,4 +588,25 @@
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>
   </data>
+  <data name="SyncAutomaticNavigation" xml:space="preserve">
+    <value>Навигација у изабраном извору се прати аутоматски.</value>
+  </data>
+  <data name="SyncIndependentPositions" xml:space="preserve">
+    <value>Позиције остају независне до команде Синхронизуј сада.</value>
+  </data>
+  <data name="Sync2" xml:space="preserve">
+    <value>Синхронизација {0} · {1}</value>
+  </data>
+  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
+    <value>Група синхронизације: {0} · искључена окна остају независна</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Синхронизовани панои клизе до одломка водећег паноа.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Синхронизовани панои одмах приказују одломак водећег паноа.</value>
+  </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Прегледано {0} / {1}</value>
+  </data>
 </root>

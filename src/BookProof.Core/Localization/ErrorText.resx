@@ -33,9 +33,6 @@
   <data name="BufferBelongsToAnotherSession" xml:space="preserve">
     <value>Buffer belongs to another session.</value>
   </data>
-  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
-    <value>CSS-escaped URLs require explicit resource navigation in Book.</value>
-  </data>
   <data name="CalibrationAnchorAmbiguous" xml:space="preserve">
     <value>Calibration anchor identity is ambiguous.</value>
   </data>
@@ -386,15 +383,6 @@ AFTER
   <data name="PhysicalPdfIndexRequired" xml:space="preserve">
     <value>The mapping does not produce a positive physical PDF index.</value>
   </data>
-  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
-    <value>Place the caret inside a complete CSS url(...) or quoted @import reference.</value>
-  </data>
-  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
-    <value>Place the caret inside a complete href, src, poster or data attribute value.</value>
-  </data>
-  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
-    <value>Place the caret inside a complete local resource reference value.</value>
-  </data>
   <data name="PlaceTheCaretInsideAnXHTMLElementOrSelect" xml:space="preserve">
     <value>Place the caret inside an XHTML element or select its content.</value>
   </data>
@@ -550,9 +538,6 @@ AFTER
   </data>
   <data name="TheProjectManifestMustBeAJSONObject" xml:space="preserve">
     <value>The project manifest must be a JSON object.</value>
-  </data>
-  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
-    <value>The reference attribute is duplicated; use an unambiguous reference.</value>
   </data>
   <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
     <value>The rendered text range is not safely mapped. Run Find again.</value>

@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace Vipl.BookProof.Reading;
 
 /// <summary>
@@ -18,7 +20,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
 
     public BookBookmark? SelectedBookmark => _bookmarksPanel?.Selected;
 
-    public Control BookmarksPanelContent()
+    internal Control BookmarksPanelContent()
     {
         _bookmarksPanel = new( host.Names,
             () => host.StartCommand( BookmarkCommands.Go ),
@@ -31,7 +33,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         return _bookmarksPanel.Content;
     }
 
-    public void ShowBookmarks( string? select = null )
+    internal void ShowBookmarks( string? select = null )
     {
         if ( _bookmarksPanel is null )
             return;
@@ -139,7 +141,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
             case BookmarkState.Ambiguous:
                 break;
             default:
-                throw new System.Runtime.CompilerServices.SwitchExpressionException( range.State );
+                throw new SwitchExpressionException( range.State );
         }
 
         var location = new DocumentLocation( bookmark.Side, bookmark.Path )

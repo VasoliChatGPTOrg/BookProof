@@ -10,7 +10,6 @@ public sealed partial class StudioWindow
 
     private void RegisterBookmarkCommands()
     {
-        ContentControlsChanged += () => Reader.ShowBookmarks();
         Reader.RegisterCommands( _commandRouter, UiText.Lookup );
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         _commandRouter.RegisterContentGroup( RegisterSourcePages );
@@ -20,10 +19,15 @@ public sealed partial class StudioWindow
     private sealed class ReadingToolsHost( StudioWindow window ) : IReadingToolsHost
     {
         public EditingSession Session => window.Session;
+
         public SessionScope<EditingSession>? Scope => window.SessionParticipants;
+
         public SourceBuffer? ActiveBuffer => window.ActiveBuffer;
+
         public bool Closed => window._closed;
+
         public bool UsesCode => window.Selections.UsesCode;
+
         public INameScope Names => window._names;
 
         public ReadingSelection Peek()
@@ -33,11 +37,17 @@ public sealed partial class StudioWindow
         }
 
         public bool HasEditor( SourceBuffer buffer ) => window.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path );
+
         public Button Command( string id, string caption, string icon ) => window.Cmd( id, caption, icon );
+
         public void StartCommand( string id ) => window.StartCommand( id );
+
         public void UpdateContentCommands() => window.UpdateContentCommands();
+
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
+
         public Task<string?> RenameAsync( BookBookmark bookmark ) => window.Dialogs.BookmarkNameAsync( window, bookmark );
+
         public Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>
             window.Dialogs.AnnotationNoteAsync( window, annotation.Excerpt, annotation.Note, annotation.Color );
 
@@ -46,8 +56,10 @@ public sealed partial class StudioWindow
 
         public Task RefreshAnnotationsAsync() => window.RefreshAfterDraftEditAsync();
 
-        public void RedrawAnnotations() => window.RedrawSourceAnnotations();
+        public void RedrawAnnotations() => window.CodeView.RedrawAnnotations();
+
         public void UpdateAnnotationToggles() => window.UpdateAnnotationToggles();
+
         public Control InkTools() => window.InkToolControls();
     }
 }

@@ -1,0 +1,118 @@
+using System.Formats.Tar;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Xml.Linq;
+using Vipl.BookProof.Packaging;
+using Xunit;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed class DesktopPackageTests : IDisposable
+{
+    private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory( "desktop-package-" );
+    private const string Version = "1.2.3.45";
+    private readonly DesktopPackage _package = new( Repository.Root );
+
+    public void Dispose() => _root.Delete( true );
+
+    // #673. Windows downloads are standalone executable files without a sidecar or checksum.
+    [ Theory ]
+    [ InlineData( "win-x64" ) ]
+    [ InlineData( "win-arm64" ) ]
+    [ InlineData( "win-x86" ) ]
+    public void WindowsDownloadsAreStandalone( string runtime )
+    {
+        var publish = _root.CreateSubdirectory( runtime ).FullName;
+        var output = Path.Combine( _root.FullName, "downloads" );
+        File.WriteAllText( Path.Combine( publish, "BookProof.exe" ), "MZapphost" );
+        var file = _package.Create( runtime, Version, publish, output );
+        Assert.Equal( $"BookProof-{Version}-{runtime}.exe", Path.GetFileName( file ) );
+        Assert.Equal( "MZapphost", File.ReadAllText( file ) );
+        Assert.Single( Directory.GetFiles( output ) );
+        File.WriteAllText( Path.Combine( publish, "pdfium.dll" ), "native dependency" );
+        Assert.Throws<InvalidDataException>( () => _package.Create( runtime, Version, publish, output ) );
+    }
+
+    // #673. Fail before creating an unsafe filename or distributing an incomplete publish.
+    [ Fact ]
+    public void InvalidInputsAreRejected()
+    {
+        foreach ( var version in new[] { "../unsafe", "0.3.0", "0.3.0.65535" } )
+        {
+            Assert.Throws<ArgumentException>( "version", () => _package.Create( "win-x64", version, _root.FullName, _root.FullName ) );
+        }
+        Assert.Throws<InvalidDataException>( () => _package.Create( "linux-x64", Version, _root.FullName, _root.FullName ) );
+    }
+
+    // #522 and #673. Check executable permissions and the archive digest for each Unix distribution.
+    [ Theory ]
+    [ InlineData( "linux-x64" ) ]
+    [ InlineData( "linux-arm64" ) ]
+    [ InlineData( "osx-x64" ) ]
+    [ InlineData( "osx-arm64" ) ]
+    public void ArchivesAreCompleteAndLaunchable( string runtime )
+    {
+        Assert.SkipWhen( OperatingSystem.IsWindows(), "Archives require Unix permission bits." );
+        Assert.SkipUnless( File.Exists( Path.Combine( Repository.Root, "external/PeachPDF/LICENSE" ) ), "Check out the PeachPDF submodule first." );
+        var publish = _root.CreateSubdirectory( runtime );
+        publish.CreateSubdirectory( "samples" );
+        foreach ( var file in new[]
+        {
+            "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub",
+            "libhostfxr.so", "libpdfium.so", "libSkiaSharp.so", "libhostfxr.dylib", "libpdfium.dylib", "libSkiaSharp.dylib"
+        } )
+        {
+            File.WriteAllText( Path.Combine( publish.FullName, file ), "payload" );
+        }
+        var fileName = _package.Create( runtime, Version, publish.FullName, _root.FullName );
+        var hash = Convert.ToHexStringLower( SHA256.HashData( File.ReadAllBytes( fileName ) ) );
+        Assert.Equal( $"{hash}  {Path.GetFileName( fileName )}\n", File.ReadAllText( fileName + ".sha256" ) );
+        var directory = _root.CreateSubdirectory( "extracted" );
+        var mac = runtime.StartsWith( "osx-", StringComparison.Ordinal );
+        if ( mac )
+        {
+            ZipFile.ExtractToDirectory( fileName, directory.FullName );
+        }
+        else
+        {
+            using var source = File.OpenRead( fileName );
+            using var gzip = new GZipStream( source, CompressionMode.Decompress );
+            TarFile.ExtractToDirectory( gzip, directory.FullName, false );
+        }
+        var root = Assert.Single( directory.GetDirectories() ).FullName;
+        var readme = File.ReadAllText( Path.Combine( root, "START-HERE.txt" ) );
+        Assert.Contains( "new workspace UI by default", readme );
+        Assert.Contains( "Justin Haygood", File.ReadAllText( Path.Combine( root, "PEACHPDF-LICENSE.txt" ) ) );
+        Assert.Contains( "Hyphenation patterns", File.ReadAllText( Path.Combine( root, "PEACHPDF-THIRD-PARTY-LICENSES.md" ) ) );
+        var launcher = Path.Combine( root, "BookProof.sh" );
+        if ( !OperatingSystem.IsWindows() )
+        {
+            Assert.True( File.GetUnixFileMode( launcher ).HasFlag( UnixFileMode.UserExecute ) );
+            var binary = Path.Combine( root, mac ? "BookProof.app/Contents/MacOS/BookProof" : "BookProof" );
+            Assert.True( File.GetUnixFileMode( binary ).HasFlag( UnixFileMode.UserExecute ) );
+        }
+        if ( mac )
+        {
+            CheckBundle( root, readme, File.ReadAllText( launcher ) );
+        }
+        else
+        {
+            Assert.Contains( "exec \"./BookProof\" \"$@\"", File.ReadAllText( launcher ) );
+        }
+    }
+
+    private static void CheckBundle( string root, string readme, string script )
+    {
+        var plist = XDocument.Load( Path.Combine( root, "BookProof.app/Contents/Info.plist" ) );
+        var properties = plist.Descendants( "key" ).ToDictionary( key => key.Value, key => key.ElementsAfterSelf().First().Value );
+        Assert.Equal( "BookProof", properties[ "CFBundleExecutable" ] );
+        Assert.Equal( Version, properties[ "BookProofBuildVersion" ] );
+        Assert.Contains( MacBundle.Messages( Repository.Root, ".sr-Latn" )[ "MacLaunchReadme" ], readme );
+        Assert.DoesNotContain( "@Mac", script );
+        var manifest = Path.Combine( root, MacBundle.Manifest );
+        Assert.Contains( DesktopPackage.Digest( manifest ), script );
+        var expected = Directory.GetFiles( Path.Combine( root, "BookProof.app" ), "*", SearchOption.AllDirectories )
+            .Order( StringComparer.Ordinal ).Select( file => DesktopPackage.Digest( file ) + "  " + Path.GetRelativePath( root, file ) );
+        Assert.Equal( expected, File.ReadLines( manifest ) );
+    }
+}

@@ -1,24 +1,26 @@
+using Xunit;
+
 namespace Vipl.BookProof.Zotero.Tests;
 
-internal sealed partial class ZoteroSuite
+public sealed partial class ZoteroSuite
 {
     // #384, #385. Both handlers refuse redirects and cookies. The local API never uses a proxy.
-    private static Task TransportPolicies()
+    [ Fact( DisplayName = "Zotero keeps loopback requests local and refuses redirects and cookies on both transports" ) ]
+    public void TransportPolicies()
     {
         using var local = ZoteroTransport.Handler( ZoteroSource.Desktop );
-        Check( !local.UseProxy );
-        Check( !local.AllowAutoRedirect );
-        Check( !local.UseCookies );
-
+        Assert.False( local.UseProxy );
+        Assert.False( local.AllowAutoRedirect );
+        Assert.False( local.UseCookies );
         using var web = ZoteroTransport.Handler( ZoteroSource.Web );
-        Check( web.UseProxy );
-        Check( !web.AllowAutoRedirect );
-        Check( !web.UseCookies );
-        return Task.CompletedTask;
+        Assert.True( web.UseProxy );
+        Assert.False( web.AllowAutoRedirect );
+        Assert.False( web.UseCookies );
     }
 
     // #659. Requests from a connection share one owner and must not race to open independent transports.
-    private static async Task SharedTransport()
+    [ Fact( DisplayName = "Simultaneous Zotero requests share one lazily opened transport" ) ]
+    public async Task SharedTransport()
     {
         var opened = 0;
         using var transport = new ZoteroTransport( ZoteroSource.Web, () =>
@@ -26,21 +28,21 @@ internal sealed partial class ZoteroSuite
             Interlocked.Increment( ref opened );
             return new( new SimulatedZoteroWeb() );
         } );
-        Check( opened == 0 );
+        Assert.Equal( 0, opened );
         var requests = Enumerable.Range( 0, 8 ).Select( _ => Task.Run( () => transport.Current ) );
         var clients = await Task.WhenAll( requests );
-        Check( opened == 1 );
-        Check( clients.All( client => ReferenceEquals( client, clients[ 0 ] ) ) );
+        Assert.Equal( 1, opened );
+        Assert.True( clients.All( client => ReferenceEquals( client, clients[ 0 ] ) ) );
     }
 
     // #659, #384, #385. A delayed request cannot create its first transport after workspace disposal.
-    private static async Task ClosedTransports()
+    [ Fact( DisplayName = "A closed Zotero workspace cannot open a desktop or web transport for late work" ) ]
+    public async Task ClosedTransports()
     {
         var desktop = new ZoteroConnection( () => true, _ =>
         {
         }, UnexpectedTransport );
-        var web = new ZoteroWebConnection( new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore ),
-            () => false, _ => false, UnexpectedTransport );
+        var web = new ZoteroWebConnection( new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore ), () => false, _ => false, UnexpectedTransport );
         desktop.Dispose();
         web.Dispose();
         await ExpectClosed( desktop.CheckAsync( CancellationToken.None ) );

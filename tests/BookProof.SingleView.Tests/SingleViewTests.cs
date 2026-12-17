@@ -1,0 +1,94 @@
+using Avalonia.Headless.XUnit;
+
+namespace Vipl.BookProof.SingleView.Tests;
+
+public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture<SingleViewFixture>
+{
+    private readonly SingleViewSuite _suite = new( fixture.Report );
+
+#if BOOKPROOF_WITHOUT_REFERENCES
+    // #659. Omission must preserve saved citations and their coordinates.
+    [ AvaloniaFact ]
+    public void WithoutReferences() => _suite.WithoutReferences();
+#elif BOOKPROOF_WITHOUT_ZOTERO
+    // #659. Local citations remain editable when the online provider is absent.
+    [ AvaloniaFact ]
+    public void WithoutZotero() => _suite.WithoutZotero();
+#elif BOOKPROOF_WITHOUT_LEXICON
+    // #653: an edition compiled with Dictionary Lookup omitted still opens the book in Reading and Edit. Its module
+    // binary, resources, command handler, catalog entry and UI placements must all be absent.
+    [ AvaloniaFact( DisplayName = "The edition without Lexicon opens the demo in Edit and Reading without Dictionary Lookup" ) ]
+    public void WithoutLexicon() => _suite.WithoutLexicon();
+
+#elif BOOKPROOF_WITHOUT_PUBLISHING
+    // #662 and #683. Export belongs to the file host and works independently of the readiness dashboard.
+    [ AvaloniaFact( DisplayName = "The edition without Publishing keeps the revision and export command" ) ]
+    public void WithoutPublishing() => _suite.WithoutPublishing();
+
+#else
+    // #522, #667 and build 1163: single-view heads ship the PeachPDF notices in the app without loading the desktop Print module.
+    [ AvaloniaFact( DisplayName = "Single-view reads both PeachPDF notices from its own resources" ) ]
+    public void BundledNotices() => _suite.BundledNotices();
+
+    // #399 and #573. Check every supported form factor with its own input mode.
+    [ AvaloniaTheory ]
+    [ InlineData( "tablet-landscape", 1280, 800, true ) ]
+    [ InlineData( "tablet-portrait", 800, 1280, true ) ]
+    [ InlineData( "phone-portrait", 390, 844, true ) ]
+    [ InlineData( "phone-landscape", 844, 390, true ) ]
+    [ InlineData( "browser-desktop", 1440, 900, false ) ]
+    public void WorkspaceSize( string name, int width, int height, bool touch ) => _suite.WorkspaceSize( name, width, height, touch );
+
+    // #399. Cover this behavior in the shared single-view host.
+    [ AvaloniaFact( DisplayName = "A dialog opens inside the view above a scrim, stays within its bounds and returns its result" ) ]
+    public void InViewDialog() => _suite.InViewDialog();
+
+    // Issue #610 (single-view build regression from the explicit online dictionary lookup of #440): on the browser,
+    // Android and iOS heads the shared StudioWindow is a view inside the host's top level, not a TopLevel itself, so the
+    // explicit "open online" action must reach the host's launcher through the asking view, and a launcher that cannot
+    // open the address is reported as false rather than failing the lookup.
+    [ AvaloniaFact( DisplayName = "An explicitly opened external link reaches the launcher of the view's host top level" ) ]
+    public void ExternalLinks() => _suite.ExternalLinks();
+
+    // Issue #572, criteria 1 and 3: the demo opens with its scan on every single-view head, and the scan's text layer
+    // is read there. The browser smoke test (tests/browser/scan-workflow.mjs) checks the same inside a browser tab.
+    [ AvaloniaFact( DisplayName = "The demo opens with its scan, whose text layer the single view reads" ) ]
+    public void DemoScan() => _suite.DemoScan();
+
+    // Issue #572, criterion 1: replacing a scan while the project has unsaved changes asks through a confirmation
+    // dialog that names itself in its constructor. The single-view window joined the view, and was styled, before that
+    // constructor ran, so Avalonia refused the name and the browser reported an unexpected error instead of asking.
+    [ AvaloniaFact( DisplayName = "A dialog that names itself in its constructor opens in the view and returns its choice" ) ]
+    public void Confirmation() => _suite.Confirmation();
+
+    // Issue #573, criterion 2: the phone's ribbon moves the groups that do not fit into More groups, each of which still
+    // opens its own commands, instead of running past the edge of the view.
+    [ AvaloniaFact( DisplayName = "A phone ribbon moves the groups that do not fit into More groups" ) ]
+    public void RibbonOverflow() => _suite.RibbonOverflow();
+
+    // #647 and #573: the phone picker must fit its view and list only installed
+    // workspaces, in catalog order, even when the edition omits layout modules.
+    [ AvaloniaFact( DisplayName = "The phone workspace picker fits the view and follows the installed layouts" ) ]
+    public void WorkspacePicker() => _suite.WorkspacePicker();
+
+    // Issue #573, criterion 2: a phone shows one tool panel at a time; the panel chosen last keeps the place and the
+    // bottom tools fold away without forgetting that they are open or how tall they are.
+    [ AvaloniaFact( DisplayName = "A phone shows one tool panel at a time" ) ]
+    public void PhonePanels() => _suite.PhonePanels();
+
+    // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
+    [ AvaloniaFact( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
+    public void PhoneStatus() => _suite.PhoneStatus();
+
+    // Issue #573, criterion 1: a browser tablet starts with the desktop layout and changes to the touch layout at the
+    // first touch, through the same metrics and without rebuilding the workspace.
+    [ AvaloniaFact( DisplayName = "The first touch gives a desktop-sized view the tablet layout" ) ]
+    public void FirstTouch() => _suite.FirstTouch();
+
+    // Issue #573, criterion 3: pinching Design or Code zooms the active document through the status zoom, both
+    // surfaces scroll by touch, and the on-screen keyboard of Code neither capitalizes nor suggests words.
+    [ AvaloniaFact( DisplayName = "Pinching Design and Code zooms the document; both scroll by touch" ) ]
+    public void TouchZoom() => _suite.TouchZoom();
+
+#endif
+}

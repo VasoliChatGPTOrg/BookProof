@@ -6,6 +6,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private const string TemplatePrefix = "workspace-template:";
     private const string CustomWorkspacePrefix = "workspace-custom:";
     private const string ExportWorkspaceCommand = "workspace-export";
     private const string ImportWorkspaceCommand = "workspace-import";
@@ -65,6 +66,11 @@ public sealed partial class StudioWindow
             return;
         }
 
+        await OpenWorkspaceDefinitionAsync( workspace );
+    }
+
+    private async Task OpenWorkspaceDefinitionAsync( CustomWorkspace workspace )
+    {
         if ( workspace.Base != ActiveWorkspace.Kind )
         {
             await SwitchWorkspaceAsync( workspace.Base );
@@ -112,17 +118,30 @@ public sealed partial class StudioWindow
                 Name = UiText.NewWorkspaceName
             };
         }
+        else if ( TemplateSelected )
+        {
+            start = start with
+            {
+                Id = CustomWorkspaces.NewId()
+            };
+        }
 
         return Library.EditAsync( start, Workspaces.For( start.Base ), Ribbon, StudioCommandCatalog.Definitions,
             new( CustomTabs.Draw, CustomTabs.Release ), request => Dialogs.WorkspaceDesignAsync( this, request ),
             ShowCustomWorkspace, message => GlobalStatus.Text = message );
     }
 
+    private bool TemplateSelected => _runtime.WorkspaceTemplates.Any( template => ReferenceEquals( template, CustomTabs.Workspace ) );
+
     private void RegisterCustomWorkspaces()
     {
         _commandRouter.Register( CustomizeWorkspaceCommand, CustomizeWorkspaceAsync );
         _commandRouter.Register( ExportWorkspaceCommand, ExportWorkspaceAsync );
         _commandRouter.Register( ImportWorkspaceCommand, ImportWorkspaceAsync );
+        foreach ( var template in _runtime.WorkspaceTemplates )
+        {
+            _commandRouter.Register( TemplatePrefix + template.Id, () => OpenWorkspaceDefinitionAsync( template ), () => WorkspaceUnavailable( template.Base ) );
+        }
         _commandRouter.RegisterPrefix( CustomWorkspacePrefix, id => OpenCustomWorkspaceAsync( id[ CustomWorkspacePrefix.Length .. ] ) );
     }
 }

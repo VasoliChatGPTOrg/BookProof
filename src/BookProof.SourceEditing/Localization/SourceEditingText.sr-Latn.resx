@@ -544,4 +544,67 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="CodeAndSplitPreferences" xml:space="preserve">
     <value>Podešavanja Koda i Podeljenog prikaza…</value>
   </data>
+  <data name="MissingSourceSyntaxColor" xml:space="preserve">
+    <value>Nedostaje boja sintakse izvora: {0}</value>
+  </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>URL-ovi sa CSS izbegavanjem zahtevaju eksplicitnu navigaciju do resursa u Knjizi.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Postavite kursor unutar potpune CSS url(...) reference ili @import reference pod navodnicima.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Postavite kursor unutar potpune vrednosti atributa href, src, poster ili data.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Postavite kursor unutar potpune vrednosti lokalne reference na resurs.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>Atribut reference je dupliran; koristite jednoznačnu referencu.</value>
+  </data>
+  <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
+    <value>Traženje uparene oznake ili zagrade u izvoru…</value>
+  </data>
+  <data name="ResolvingALocalSourceReference" xml:space="preserve">
+    <value>Razrešavanje lokalne reference izvora…</value>
+  </data>
+  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili; ponovite Idi na red iz trenutnog uređivača.</value>
+  </data>
+  <data name="SourcePositionStatus" xml:space="preserve">
+    <value>{0} · {1} · izvor {2}:{3}</value>
+  </data>
+  <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
+    <value>Indeksiranje CSS zagrada je dostiglo ograničenje oblasti. Koristite eksplicitne koordinate izvora.</value>
+  </data>
+  <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
+    <value>Postavite kursor na upareni CSS graničnik.</value>
+  </data>
+  <data name="PairedCSSBracket" xml:space="preserve">
+    <value>Uparena CSS zagrada</value>
+  </data>
+  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili; uparena navigacija kroz izvor nije primenjena.</value>
+  </data>
+  <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
+    <value>Samozatvarajuća oznaka · nema zasebne zatvarajuće oznake</value>
+  </data>
+  <data name="PairedXMLTag" xml:space="preserve">
+    <value>Uparena XML oznaka · {0}</value>
+  </data>
+  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili; navigacija do reference nije primenjena.</value>
+  </data>
+  <data name="ReadOnlyResourceMetadata" xml:space="preserve">
+    <value>{0} · {1} · metapodaci resursa samo za čitanje</value>
+  </data>
+  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
+    <value>Ciljni izvor ima neispravan nacrt. Ispravite ga pre prelaska na fragment.</value>
+  </data>
+  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Izvor ili cilj su se promenili; navigacija do reference nije primenjena.</value>
+  </data>
+  <data name="LocalReferenceOpened" xml:space="preserve">
+    <value>{0} · {1}{2} · lokalna referenca je otvorena</value>
+  </data>
 </root>

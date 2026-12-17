@@ -71,8 +71,8 @@ authoritative implementation assets.
 ## Regenerate and validate
 
 ```sh
-python3 scripts/generate_icons.py
-python3 scripts/generate_icons.py --check
+dotnet run --file scripts/GenerateIcons.cs
+dotnet run --file scripts/GenerateIcons.cs -- --check
 ```
 
 No dependencies or network access. Edit the manifest, not the generated SVG,

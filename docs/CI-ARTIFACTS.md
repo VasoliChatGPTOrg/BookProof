@@ -33,7 +33,7 @@ The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
 
-**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and on retention-policy changes. Deletion is the default. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
+**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
 To keep an existing run, copy the numeric ID at the end of its Actions URL.
 In **Settings → Secrets and variables → Actions → Variables**, add that ID to
@@ -44,6 +44,46 @@ An invalid ID stops cleanup before it can delete anything.
 
 For a preview, select **Actions → Clean build history and old releases → Run workflow**
 and uncheck deletion. A normal manual run applies the policy immediately.
+
+## Test and analysis results
+
+The prepare job runs the GitHub reporting tests with Node's test runner.
+The module summary links each package to its job and distinguishes freshly
+tested packages, verified cache hits and work that never started.
+
+The architecture and build policy suites use xUnit and VSTest. The registry
+marks all 49 module suites with `"kind": "test"`. List those projects with
+`jq -r '.modules[].tests[] | select(.kind == "test") | .project' build/modules.json`.
+Run a single project with
+`dotnet test tests/BookProof.Build.Tests -c Release` or
+`dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
+Use `--list-tests` to discover cases or `--filter` to select them. A filter
+that selects no tests fails. Shared settings live in `build/test-host`.
+The Core suite also discovers an optional private EPUB round trip. Set
+`BOOKPROOF_KANT_EPUB` to its full path and run
+`dotnet test tests/BookProof.Core.Tests -c Release --filter FullyQualifiedName~RealBookRoundTrip`.
+Without that variable, the report marks the case as skipped.
+Include that directory in the registered inputs of each package using them.
+Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Release`
+checks each package and contract against the registry, including fixtures,
+edition imports and test host inputs. The preparation job retains the
+`module-boundaries` TRX even when a dependency violates the graph.
+After a macOS cache miss the workflow runs the same registered project via `dotnet test`.
+VSTest results survive test failures in `native-tests-<module ID>`.
+A cache hit reuses the previous pass without producing new results.
+
+In Actions, these tests report passed, failed and skipped cases through
+GitHubActionsTestLogger. The integration source checks retain their TRX in
+`build-policy-tests`. A fresh module package job retains TRX and Cobertura
+files in `module-inspections-<module ID>`. ReportGenerator filters the coverage
+summary to the tested package's assemblies. Interpret percentages together
+with coverable line counts.
+
+InspectCode, Qodana and CodeQL report source and test findings separately.
+An absent report means the job lacks evidence for that phase. An invalid
+report or unsuccessful invocation also blocks promotion. Every finding,
+including a hint, fails the module gate. The separate full-source Qodana
+review retains its decreasing threshold.
 
 ## Prebuilt modules (MOD-22 / MOD-23)
 
@@ -56,7 +96,7 @@ and `tests` (objects with project and kind: test or run). Include all non-module
 references, generators, native assets and shared inputs that affect the package in inputs.
 Module source and tests stay in the full source solution for global analysis.
 
-Run `python3 scripts/module_matrix.py workflow --write` after changing the graph.
+Run `node scripts/module-matrix.cjs --write` after changing the graph.
 The planner checks the generated job dependencies. It also compares each module's
 production references, test references and shared fixtures with its declared
 dependencies. The same check follows edition imports in contract projects.
@@ -78,7 +118,7 @@ on each change to the unnecessary upstream package.
    Lexicon's `DictionaryModule` contributes definitions and placements.
    `DictionaryLookupCommand` receives the captured selection and a lifetime
    ticket from Shell. The `command-routing` contract exercises both document
-   scopes and omission. Use `python3 scripts/command_matrix.py` to refresh
+   scopes and omission. Follow the [Full host export instructions](design/workspaces-v17/command-matrix.md) to refresh
    the generated command inventory.
 4. Push to the branch. The module job publishes an immutable package and
    receipt to the current workflow after cleanup, inspections and component
@@ -135,9 +175,9 @@ Pass additional pages as separate JSON files when the response reports more jobs
 gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
 mkdir -p timings
 gh api "repos/{owner}/{repo}/actions/jobs/$JOB_ID/logs" > "timings/$JOB_ID.log"
-python3 scripts/module_timings.py jobs.json --logs timings
-python3 scripts/module_timings.py jobs.json --logs timings --split-scopes
-python3 scripts/module_timings.py jobs.json --owners
+node scripts/module-timings.cjs jobs.json --logs timings
+node scripts/module-timings.cjs jobs.json --logs timings --split-scopes
+node scripts/module-timings.cjs jobs.json --owners
 ```
 
 The optional `--owners` view reads the manifest from the tested Git commit.

@@ -11,7 +11,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, code, _ ) = OpenSourceAt( LintedSource, "<body>", 0 );
-            var markers = studio.SourceMarkers[ code ];
+            var markers = studio.CodeView.Tools[ code ].Markers;
             Pump( markers.UpdateNow() );
             Check( Ranges() == "colr | a | #gone", "The draft's findings were not the unknown property, the duplicate ID and the missing target: " + Ranges() );
             code.TextArea.TextView.InvalidateLayer( markers.Layer );
@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite
             Pump( studio.NavigateSourceDiagnosticAsync( rows[ 2 ] ) );
             Dispatcher.UIThread.RunJobs();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            markers = studio.SourceMarkers[ code ];
+            markers = studio.CodeView.Tools[ code ].Markers;
             Check( code.SelectedText == "#gone", "Problems did not select the exact range: " + code.SelectedText );
             code.Document.Replace( code.Text.IndexOf( "<p id='a'>Two", StringComparison.Ordinal ) + 7, 1, "b" );
             Check( markers.Current.IsEmpty, "The edit did not immediately hide the previous draft's markers" );

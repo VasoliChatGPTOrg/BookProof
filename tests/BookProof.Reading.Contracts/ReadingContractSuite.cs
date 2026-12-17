@@ -21,23 +21,6 @@ namespace Vipl.BookProof.Reading.Contracts;
 
 internal sealed class ReadingContractSuite : BookFixtureSuite
 {
-    internal async Task<int> RunAsync()
-    {
-        // #671 and #672: use the generated static composition, including its real scoped registrations.
-        await Test( "The Reading edition opens a book, finds rendered text and bookmarks it without an editor", ReadAsync );
-        // #650 and #671. Run the archive compatibility check inside the reduced and trimmed product as well.
-        await Test( "Adding a bookmark in Reading preserves an absent workspace and newer project attachments", RoundTripAsync );
-        // #660 and #684. Note navigation is available even when the note and block editors are omitted.
-        await Test( "Reading follows an endnote in another chapter without an editing package", FollowNoteAsync );
-        // #435, #655 and #671. A trimmed reader needs only the command router and the book to follow repeated page labels.
-        await Test( "Reading follows printed pages across chapters without an editor", FollowPageAsync );
-        // #671: hiding a workspace does not remove its assemblies or the native libraries delivered with it.
-        await Test( "The reader output omits authoring, review, print and PDF implementations", CheckOutput );
-        // #672 and #521. Loading the actual satellite assemblies must work after trimming, with no Full application catalog.
-        await Test( "Reading and shared controls keep both Serbian scripts", CheckTranslations );
-        return Complete();
-    }
-
     private static ServiceProvider OpenReader( EditionText text )
     {
         var registrations = new ServiceCollection();
@@ -97,7 +80,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         return layout;
     }
 
-    private static async Task ReadAsync()
+    internal static async Task ReadAsync()
     {
         var text = new EditionText( () => ReadingStudioModules.Modules );
         await using var services = OpenReader( text );
@@ -151,7 +134,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( !buffer.Modified && session.Project.After == book );
     }
 
-    private static async Task RoundTripAsync()
+    internal static async Task RoundTripAsync()
     {
         const string chapter = "desk.xhtml";
         const string module = "optional";
@@ -163,13 +146,19 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         {
             var archive = Path.Combine( folder.FullName, "desk.bookproof" );
             var book = await ChapterBook( ( chapter, $"<p>{passage}</p>" ) );
-            var full = new ReviewProject { After = book };
+            var full = new ReviewProject
+            {
+                After = book
+            };
             full.Workspace.Mode = WorkMode.Edit;
             full.Workspace.Workspace = WorkspaceKind.Print;
             full.Workspace.Surfaces[ WorkspaceKind.Print ] = new()
             {
                 Layout = WorkspaceLayoutKind.Edit,
-                Preset = new() { NavigatorPinned = true }
+                Preset = new()
+                {
+                    NavigatorPinned = true
+                }
             };
             var data = JsonElement.Parse( """{"label":"Штампа","pages":[1,2]}""" );
             var attachments = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( attachment, bytes );
@@ -231,7 +220,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == ReadingText.ReadAtFirstChapter );
         Check( await router.ExecuteAsync( "read-next-chapter" ) is null && status == ReadingText.ReadAtLastChapter );
         Check( await router.ExecuteAsync( "read-next-screen" ) is null && status == ReadingText.ReadOpenDesignFirst );
-        var titles = BookmarkCommands.Definitions.Select( command => command.TitleKey )
+        var titles = BookmarkCommands.Definitions
+            .Select( command => command.TitleKey )
             .Concat( AnnotationCommands.Creation.Select( command => command.TitleKey ) )
             .Concat( AnnotationCommands.Selection.Select( command => command.TitleKey ) )
             .Concat( AnnotationDisplayCommands.Margins.Select( command => command.TitleKey ) )
@@ -245,7 +235,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         }
     }
 
-    private static async Task FollowNoteAsync()
+    internal static async Task FollowNoteAsync()
     {
         const string chapter = "chapter.xhtml";
         const string notes = "notes.xhtml";
@@ -261,7 +251,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( !session.HasDrafts && !session.CanUndo );
     }
 
-    private static async Task FollowPageAsync()
+    internal static async Task FollowPageAsync()
     {
         const string chapter = "chapter.xhtml";
         const string second = "second.xhtml";
@@ -296,7 +286,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         }
     }
 
-    private static Task CheckTranslations()
+    internal static Task CheckTranslations()
     {
         var latin = CultureInfo.GetCultureInfo( "sr-Latn" );
         var cyrillic = CultureInfo.GetCultureInfo( "sr-Cyrl" );
@@ -307,7 +297,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         return Task.CompletedTask;
     }
 
-    private static Task CheckOutput()
+    internal static Task CheckOutput()
     {
         var files = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
             .Select( Path.GetFileName ).ToHashSet( StringComparer.OrdinalIgnoreCase );

@@ -1,0 +1,38 @@
+using System.Text.Json;
+using Vipl.BookProof.ModuleBuild;
+
+var root = Directory.GetCurrentDirectory();
+
+var plan = JsonSerializer.Deserialize( Console.OpenStandardInput(), BuildJson.Default.ModulePlan ) ?? throw new InvalidDataException();
+
+var store = new PackageStore( root, plan );
+
+if ( args is [ "lock" or "verify" ] )
+{
+    var composition = store.Materialize( args[ 0 ] == "verify" ? Path.Combine( root, ".bookproof", "incoming" ) : null );
+    Console.WriteLine( $"Verified {composition.Modules.Length} packages." );
+    return;
+}
+
+var module = plan.Modules.Single( item => item.Id == args[ 1 ] );
+
+switch ( args )
+{
+    case [ "upstream", _ ]:
+        Console.WriteLine( JsonSerializer.Serialize( store.Upstream( module, false ), BuildJson.Default.PackageHashes ) );
+        break;
+    case [ "status", _ ]:
+        Console.WriteLine( store.Cached( module ) ? "true" : "false" );
+        break;
+    case [ "prepare", _ ]:
+        store.Upstream( module, true );
+        break;
+    case [ "candidate", _, var commit ]:
+        Console.WriteLine( store.Candidate( module, commit ) );
+        break;
+    case [ "promote", _, var revision, var hash ]:
+        store.Promote( module, revision, hash );
+        break;
+    default:
+        throw new ArgumentException( "Unknown module build command." );
+}

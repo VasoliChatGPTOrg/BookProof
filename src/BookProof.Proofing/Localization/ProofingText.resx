@@ -300,4 +300,10 @@ Suggestion: {4}</value>
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Replace proofing suggestion</value>
   </data>
+  <data name="ToolSourceContext" xml:space="preserve">
+    <value>Source context</value>
+  </data>
+  <data name="ToolSelection" xml:space="preserve">
+    <value>Selected text</value>
+  </data>
 </root>

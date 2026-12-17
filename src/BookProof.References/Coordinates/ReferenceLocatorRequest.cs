@@ -18,6 +18,19 @@ public sealed class ReferenceLocatorRequest( EditingSession session, Func<Editin
         };
 
     /// <summary>
+    /// Opens the workbench with the reference maps of every scheme built off the UI thread (#686), so the dialog's quotation and the
+    /// references at the selection read them instead of placing every coordinate while it opens. Null when the context changed meanwhile.
+    /// </summary>
+    public async Task<ReferenceLocatorWorkbench?> OpenAsync( ReferenceSelection? selection, Func<string, Task> copy, bool showStatus, CancellationToken ct = default )
+    {
+        if ( Open( selection, copy, showStatus ) is not { } workbench )
+            return null;
+
+        await workbench.PrepareAsync( ct );
+        return Current() ? workbench : null;
+    }
+
+    /// <summary>
     /// Returns the status for the originating view. Once a write starts the exporter owns its
     /// completion message, including any warning about changes made during the write.
     /// </summary>

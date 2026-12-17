@@ -1,0 +1,928 @@
+{
+  "catalogs": [
+    "UiText",
+    "ErrorText",
+    "ModuleText",
+    "DictionaryUiText",
+    "StarDictText",
+    "ReferenceUiText",
+    "ZoteroUiText",
+    "FormattingText",
+    "ControlsText",
+    "PrintText",
+    "SourceEditingText",
+    "AutomationText",
+    "ProofingText",
+    "PreparationText",
+    "PrintModelText",
+    "EpubStructureText",
+    "RichContentText",
+    "ReadingText",
+    "PrintSetupText",
+    "PublishingText",
+    "ShellText",
+    "DocumentSurfacesText",
+    "PdfEvidenceText",
+    "ReviewText",
+    "FindingsText",
+    "NavigationText"
+  ],
+  "interfaceCatalogs": [
+    "UiText",
+    "ControlsText",
+    "FormattingText",
+    "AutomationText",
+    "ProofingText",
+    "EpubStructureText",
+    "RichContentText",
+    "ReadingText",
+    "PrintSetupText",
+    "PublishingText",
+    "ShellText",
+    "SourceEditingText",
+    "DocumentSurfacesText",
+    "PdfEvidenceText",
+    "ReviewText",
+    "FindingsText",
+    "NavigationText"
+  ],
+  "groups": {
+    "DocumentPaneCommands": {
+      "sources": [
+        "BookProof.DocumentSurfaces/DocumentPaneCommands.cs"
+      ],
+      "required": [
+        "SplitRight",
+        "SplitDown",
+        "CloseSecondView",
+        "FloatDocument",
+        "RedockDocument"
+      ]
+    },
+    "InkCommands": {
+      "sources": [
+        "BookProof.DocumentSurfaces/InkCommands.cs"
+      ],
+      "required": [
+        "InkPenCommandTitle",
+        "InkPencilCommandTitle",
+        "InkMarkerCommandTitle",
+        "InkEraserCommandTitle"
+      ]
+    },
+    "FontCommands": {
+      "sources": [
+        "BookProof.Formatting/FontCommands.cs"
+      ],
+      "required": [
+        "RibbonIncreaseFontSize",
+        "RibbonDecreaseFontSize",
+        "RibbonSmallCaps"
+      ]
+    },
+    "BookNavigationCommands": {
+      "sources": [
+        "BookProof.Navigation/BookNavigationCommands.cs"
+      ],
+      "required": [
+        "ContentsBack",
+        "ContentsForward",
+        "RibbonNextNote",
+        "RibbonPreviousNote",
+        "ShowBookContents",
+        "RibbonShowNotes"
+      ]
+    },
+    "ProjectLifecycleCommands": {
+      "sources": [
+        "BookProof.Shell/Projects/ProjectLifecycleCommands.cs"
+      ],
+      "required": [
+        "NewProject",
+        "CloseProject",
+        "SaveProjectAs",
+        "RevertProject",
+        "ProjectProperties"
+      ]
+    },
+    "PdfCommand": {
+      "sources": [
+        "BookProof.PdfEvidence/PdfCommands.cs",
+        "BookProof.PdfEvidence/PdfEvidenceSession.cs"
+      ],
+      "allowAdditional": true,
+      "required": [
+        "CalibratePDFPageAnchor",
+        "ClearPDFReferenceRectangle",
+        "ContinuousPdfView",
+        "FitPDFPage",
+        "FitPDFWidth",
+        "NextPDFPage",
+        "NoExplicitAnchorsToReset",
+        "OpenAnOriginalPDFFirst",
+        "PdfRegionNeedsSinglePage",
+        "PreviousPDFPage",
+        "RemovePDFPageAnchor",
+        "RenderThisPDFPageAgain",
+        "ResetPDFPageAnchors",
+        "RibbonRemoveScannedPdf",
+        "SetPDFReferenceRectangle",
+        "ToggleManualVerificationOfSelectedChangeAgainstPDF",
+        "TogglePDFNightColorsDisplayOnly",
+        "WaitForTheFileWriteBeforeReplacingTheSource",
+        "ZoomInPDF",
+        "ZoomOutPDF"
+      ]
+    },
+    "ChangeQueue": {
+      "sources": [
+        "BookProof.Review/ChangeQueueCommands.cs"
+      ],
+      "required": [
+        "ChangeAlreadyUnresolved",
+        "ChangeMarkedUnresolved",
+        "ChangeSkipped",
+        "FirstVisibleChange",
+        "LastVisibleChange",
+        "NextChange",
+        "NoChangesMatchTheCurrentFilters",
+        "PreviousChange",
+        "RibbonMarkUnresolved",
+        "RibbonSkipChange",
+        "SelectAVisibleChangeFirst",
+        "ToggleChangesGroupingByFile",
+        "ToggleReviewedStatus"
+      ]
+    },
+    "ReferenceBinding": {
+      "sources": [
+        "BookProof.References/ReferenceCommandBindings.cs"
+      ],
+      "required": [
+        "OpenARevisionEPUBFirst",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "TypographyCommand": {
+      "sources": [
+        "BookProof.Formatting/TypographyCommands.cs"
+      ],
+      "required": [
+        "InsertNonbreakingSpace",
+        "InsertSoftHyphen",
+        "NonbreakingSpaceInserted",
+        "RibbonChangeCase",
+        "RibbonDash",
+        "RibbonDashVariants",
+        "RibbonLowercase",
+        "RibbonQuotePairs",
+        "RibbonSentenceCase",
+        "RibbonSpecialCharacter",
+        "RibbonUppercase",
+        "SelectTextForInlineFormatting",
+        "SoftHyphenInserted",
+        "TypographyCorrections"
+      ]
+    },
+    "InlineFormatting": {
+      "sources": [
+        "BookProof.Formatting/InlineFormattingCommands.cs"
+      ],
+      "required": [
+        "ApplyCopiedInlineFormatting",
+        "Bold",
+        "ClearInlineFormatting",
+        "CopyInlineFormatting",
+        "CopyInlineFormattingFirst",
+        "Italic",
+        "RibbonSubscript",
+        "RibbonSuperscript",
+        "SelectTextForInlineFormatting",
+        "Strikethrough",
+        "Underline"
+      ]
+    },
+    "DraftCommand": {
+      "sources": [
+        "BookProof.Shell/DraftCommands.cs"
+      ],
+      "required": [
+        "ApplyAllSourceDrafts",
+        "DiscardActiveDraft",
+        "NoActiveDraftEditToRedoApplyDiscardDrafts",
+        "NoActiveDraftEditToUndoApplyDiscardDrafts",
+        "NoPendingDrafts",
+        "OpenARevisionEPUBFirst",
+        "PendingDrafts",
+        "RedoActiveDraftOrCommittedTransaction",
+        "RibbonApplySelectedDrafts",
+        "TheActiveResourceHasNoDraftToDiscard",
+        "UndoActiveDraftOrCommittedTransaction",
+        "WaitForTheCurrentFileWriteToFinish"
+      ]
+    },
+    "ProjectFile": {
+      "sources": [
+        "BookProof.Shell/Projects/ProjectFileCommands.cs",
+        "BookProof.Shell/Projects/FileCommandRules.cs",
+        "BookProof.Findings/Reports/ValidationReportCommands.cs"
+      ],
+      "required": [
+        "ApplyOrDiscardTheBookDraftsBeforeRemovingIt",
+        "BeforeApplyingFragment",
+        "BeforeExportingFragment",
+        "BeforeSavingFragment",
+        "ExportEPUB",
+        "ExportValidationJSONReport",
+        "FixOrDiscardTheInvalidDraftInBefore",
+        "GoToBlockingSaveOrExportError",
+        "NoBlockingSourceOrValidationErrorIsAvailable",
+        "NoBookSelected",
+        "OpenABookOrSourcePDFBeforeSavingA",
+        "OpenARevisionAndRunValidationBeforeExportingIts",
+        "OpenARevisionEPUBFirst",
+        "OpenEpub",
+        "OpenOriginalBook",
+        "OpenOriginalPDF",
+        "OpenProject",
+        "PublicationReadinessCommandTitle",
+        "RibbonRemoveCurrentEpubSource",
+        "RibbonRemoveOriginalOcrSource",
+        "SaveProject",
+        "ThereAreNoModifiedDrafts",
+        "ValidationExportBlocked",
+        "ValidationExportRetryRequired",
+        "WaitForTheCurrentFileWriteToFinish",
+        "WaitForTheEPUBExportToFinish",
+        "WaitForTheProjectSaveToFinish",
+        "WaitForTheReportExportToFinish",
+        "WaitForTheStyleLibraryExportToFinish",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "PanelCommand": {
+      "sources": [
+        "BookProof.Shell/PanelFocusCommands.cs",
+        "BookProof.Shell/PanelLayoutCommands.cs"
+      ],
+      "required": [
+        "AutomaticPanelLayout",
+        "AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands",
+        "BalanceSourceColumns",
+        "BookExplorerPanel",
+        "BookOutlineRefreshedFromCurrentDrafts",
+        "ChangesPanel",
+        "CollapseOrExpandRibbon",
+        "CorrectionPanel",
+        "DockFloatPinOrHideWorkspaceTools",
+        "FindInEPUBPanel",
+        "HideInspector",
+        "InspectorPanel",
+        "PDFAlignmentPanel",
+        "RefreshBookOutline",
+        "ResizeSourceColumnsWithKeyboard",
+        "ShowAtLeastTwoSourceColumnsFirst",
+        "ValidationPanel",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "LayoutCommand": {
+      "sources": [
+        "BookProof.Shell/LayoutCommands.cs"
+      ],
+      "required": [
+        "CompareMode",
+        "EditMode",
+        "LoadSavedCompareWorkspaceLayout",
+        "LoadSavedEditWorkspaceLayout",
+        "LoadSavedPDF3WayWorkspaceLayout",
+        "OpenABookSourceBeforeUsingOrSavingA",
+        "OpenARevisionEPUBFirst",
+        "OpenARevisionEPUBForTheEditLayout",
+        "OpenOriginalRevisionAndPDFSourcesForThePDF",
+        "ResetCurrentWorkspaceLayoutToDefaults",
+        "SaveCurrentWorkspaceLayoutInThisProject",
+        "ThreeWayPDFComparison",
+        "TwoWayComparison",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ComparisonTool": {
+      "sources": [
+        "BookProof.Review/ComparisonTools.cs"
+      ],
+      "required": [
+        "ChangeTypes",
+        "ChangeTypesStale",
+        "ChangeTypesUnavailable",
+        "CompareBothBooksBeforeExportingTheReviewReport",
+        "CompareXhtmlAndCssSources",
+        "OpenAnOriginalAndARevisionToCompareTheirSources",
+        "OpenAnOriginalAndRevisionToCompareContent",
+        "RibbonComparisonReviewReport",
+        "UniformTypography",
+        "UniformTypographyRequiresCompare",
+        "UniformTypographySettings",
+        "WaitForTheCurrentFileWriteToFinish"
+      ]
+    },
+    "ComparisonSetting": {
+      "sources": [
+        "BookProof.Review/ComparisonCommands.cs"
+      ],
+      "required": [
+        "CompareFootnotesAndEndnotes",
+        "CompareMainText",
+        "CompareMainTextAndFootnotes",
+        "OpenAnOriginalAndRevisionToCompareContent",
+        "RibbonTextGranularity",
+        "ToggleIgnoringSoftHyphensInComparison",
+        "ToggleIgnoringWhitespaceInComparison",
+        "ToggleIncludingHiddenTextInComparison"
+      ]
+    },
+    "ReviewDecision": {
+      "sources": [
+        "BookProof.Review/ReviewCommands.cs",
+        "BookProof.Review/ReviewSession.cs"
+      ],
+      "required": [
+        "AcceptSelectedRevision",
+        "AcceptVisibleInFile",
+        "AcceptVisibleQueue",
+        "ApplyCorrectionAndNext",
+        "NoChangesMatchTheCurrentFilters",
+        "RestoreOriginalTextForSelectedChange",
+        "ReviewBatchChanged",
+        "ReviewBatchPendingCorrection",
+        "ReviewBatchSelectChanges",
+        "ReviewBatchSelectFile",
+        "RibbonReviewSelectedChanges",
+        "SelectAVisibleChangeFirst"
+      ]
+    },
+    "Synchronization": {
+      "sources": [
+        "BookProof.Synchronization/SyncCommands.cs",
+        "BookProof.Synchronization/SynchronizationSession.cs"
+      ],
+      "allowAdditional": true,
+      "required": [
+        "OpenADocumentInEachSelectedBookSourceBefore",
+        "ShowAndLoadAtLeastTwoSelectedSourcesTo",
+        "SyncAllLabel",
+        "SyncBooksLabel",
+        "SyncLockedMenu",
+        "SyncManualMenu",
+        "SyncPdfOriginalLabel",
+        "SyncPdfRevisionLabel",
+        "TheActivePaneIsOutsideTheVisibleSynchronizationGroup"
+      ]
+    },
+    "EpubFileCommand": {
+      "sources": [
+        "BookProof.EpubStructure/EpubFileCommands.cs"
+      ],
+      "required": [
+        "AddADocumentAfterTheSelection",
+        "FindReferencesToTheSelectedFile",
+        "MoveTheSelectedDocumentEarlier",
+        "MoveTheSelectedDocumentLater",
+        "OpenAnEPUBRevisionToChangeItsFiles",
+        "RemoveTheSelectedFile",
+        "RenameTheSelectedFile",
+        "RibbonSectionBreak",
+        "SelectARevisionFileInBook"
+      ]
+    },
+    "FlowCommand": {
+      "sources": [
+        "BookProof.DocumentSurfaces/DocumentFlowCommands.cs"
+      ],
+      "required": [
+        "BlockBoundariesRequireDesign",
+        "CompareReadsWholeBooks",
+        "ContinuousLayout",
+        "CurrentHTMLFile",
+        "DirectFormattingRequiresDesign",
+        "EntireEPUBView",
+        "FormattingMarks",
+        "FormattingMarksHidden",
+        "FormattingMarksShown",
+        "OcrDifferencesRequireCompare",
+        "OcrDifferencesRequireDesign",
+        "PageBreaksHidden",
+        "PageBreaksLine",
+        "PageBreaksZigzag",
+        "Pages",
+        "PagesAreAvailableInDesignOrSplitViewCode",
+        "SelectABookSourceFirst",
+        "SelectAnEPUBSourceToChangeItsEditorOr",
+        "TheRulerIsAvailableInDesignOrSplit",
+        "ToggleDocumentRuler",
+        "UseDesignOrSplitInABookSource",
+        "Whitespace",
+        "WhitespaceHidden",
+        "WhitespaceShown"
+      ]
+    },
+    "DocumentView": {
+      "sources": [
+        "BookProof.DocumentSurfaces/DocumentViewCommands.cs"
+      ],
+      "required": [
+        "CodeAndSplitPreferences2",
+        "CodeAndSplitViewPreferencesUpdated",
+        "CodeViewHTMLXMLCSS",
+        "DesignView",
+        "DocumentPaperAndZoomReset",
+        "DocumentViewPreferences2",
+        "DocumentViewPreferencesUpdatedEPUBContentUnchanged",
+        "ResetDocumentPaperAndZoom",
+        "SelectABookSourceFirst",
+        "SelectATextualBookResourceFirst",
+        "SelectAnEPUBSourceToChangeItsEditorOr",
+        "SelectAnHTMLXHTMLBookDocumentFirst",
+        "SelectAnHTMLXHTMLBookSourceFirst",
+        "SourceWordWrapCommand",
+        "SplitViewCodeAndDesign",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "DocumentTab": {
+      "sources": [
+        "BookProof.DocumentSurfaces/DocumentTabCommands.cs"
+      ],
+      "required": [
+        "CloseCurrentDocumentTab",
+        "MoveCurrentDocumentTabLeft",
+        "MoveCurrentDocumentTabRight",
+        "MoveOnlyBetweenUnpinnedTabs",
+        "NextDocumentTab",
+        "OpenAnotherDocumentToSwitchTabs",
+        "PinTab",
+        "PreviousDocumentTab",
+        "SelectAnOpenBookDocumentToClose",
+        "SelectAnOpenBookDocumentToReorder",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "SourceLanguage": {
+      "sources": [
+        "BookProof.SourceEditing/SourceLanguageCommands.cs"
+      ],
+      "required": [
+        "FixTheActiveXHTMLDraftBeforeChangingItsLanguage",
+        "OpenARevisionEPUBFirst",
+        "RibbonDetectLanguage",
+        "SelectARevisionParagraphInDesignOrPlaceThe",
+        "SelectAWritableRevisionXHTMLResourceFirst",
+        "SetCurrentHTMLDocumentLanguage",
+        "SetSelectedXHTMLElementLanguage",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "SourceCompletion": {
+      "sources": [
+        "BookProof.SourceEditing/SourceCompletionCommands.cs"
+      ],
+      "required": [
+        "CompleteWhileTypingCommand",
+        "CompleteXHTMLNamesClassesIDsLinksAndResources",
+        "CompletionOfferedWhileTyping",
+        "CompletionOnRequestOnly",
+        "OpenStylesheetSource",
+        "SelectWritableRevisionXHTMLInCodeOrSplitFirst",
+        "ThisRevisionHasNoStylesheetResource",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "SourceTransform": {
+      "sources": [
+        "BookProof.SourceEditing/SourceTransformCommands.cs"
+      ],
+      "required": [
+        "FixTheInvalidSourceDraftBeforeChangingStructure",
+        "FixTheInvalidSourceDraftBeforeTransformingIt",
+        "FormatXHTMLAttributesWithoutChangingText",
+        "PreviewCleanHTMLTransformations",
+        "RenameContainingSourceTag",
+        "RibbonSourceOperationScope",
+        "SelectAWritableRevisionXHTMLResourceFirst",
+        "SelectWritableRevisionXHTMLInCodeOrSplitFirst",
+        "SourceFormattingOptions",
+        "UnwrapContainingSourceInlineElement",
+        "WorkspaceNotIncluded",
+        "WrapSourceSelectionInAnInlineTag"
+      ]
+    },
+    "SourceCommand": {
+      "sources": [
+        "BookProof.SourceEditing/SourceCommands.cs",
+        "BookProof.SourceEditing/SourceEditingSession.cs"
+      ],
+      "required": [
+        "CollapseSourceFolds",
+        "EnableFoldingInCodeAndSplitPreferencesForThis",
+        "ExpandSourceFolds",
+        "FindInCurrentRawSource",
+        "GoToMatchingXMLTag",
+        "GoToMatchingXMLTagOrCSSBracket",
+        "GoToSourceLineAndColumn",
+        "MatchingTagsRequiresXMLOrXHTMLSource",
+        "OpenLocalSourceReference",
+        "ReplaceInCurrentRawSource",
+        "SourceFoldingIsRefreshingRetryShortly",
+        "ThisSourceHasNoCompleteMultilineFoldableRegions",
+        "ThisSourceIsReadOnlyUseFindToInspect",
+        "ToggleCurrentSourceFolding",
+        "UseCodeOrSplitInATextualBookResource",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "WorkspaceCommand": {
+      "sources": [
+        "BookProof.Shell/Sessions/ShellSession.cs"
+      ],
+      "required": [
+        "OpenABookSourceBeforeUsingOrSavingA",
+        "OpenARevisionEPUBFirst",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ApparatusCommand": {
+      "sources": [
+        "BookProof.RichContent/ApparatusCommands.cs"
+      ],
+      "required": [
+        "InsertOrEditFootnote",
+        "RibbonEndnote",
+        "RibbonIndexEntry",
+        "RibbonInsertIndex",
+        "RibbonRemoveFootnote",
+        "RibbonRenumberFootnotes"
+      ]
+    },
+    "MarkerCommand": {
+      "sources": [
+        "BookProof.RichContent/MarkerCommands.cs"
+      ],
+      "required": [
+        "InsertOrEditPageMarker",
+        "PageFromPdfRequiresScan",
+        "RibbonAnchor",
+        "RibbonAutoIncrementPrintedPage",
+        "RibbonThematicBreak",
+        "RibbonUsePdfPageForMarker"
+      ]
+    },
+    "ContentsCommand": {
+      "sources": [
+        "BookProof.EpubStructure/ContentsCommands.cs"
+      ],
+      "required": [
+        "EditTableOfContents",
+        "RibbonGenerateToc",
+        "RibbonPageList",
+        "StructureOverviewCommandTitle"
+      ]
+    },
+    "PackageCommand": {
+      "sources": [
+        "BookProof.EpubStructure/PackageCommands.cs"
+      ],
+      "required": [
+        "ApplyOrDiscardThePackageDraftFirst",
+        "EditBookMetadata",
+        "OpenAnEPUBRevisionToEditItsMetadata",
+        "RibbonBookCover",
+        "RibbonManifest"
+      ]
+    },
+    "ObjectCommand": {
+      "sources": [
+        "BookProof.RichContent/LinkCommands.cs",
+        "BookProof.RichContent/ImageCommands.cs"
+      ],
+      "required": [
+        "InsertOrEditImage",
+        "InsertOrEditLink",
+        "RibbonCrossReference",
+        "RibbonImageAlignment",
+        "SelectMatchingDocumentObject"
+      ]
+    },
+    "StyleCommand": {
+      "sources": [
+        "BookProof.Formatting/StyleCommands.cs"
+      ],
+      "required": [
+        "BookThemes",
+        "CreateNamedStyle",
+        "DeleteStyle",
+        "DuplicateStyle",
+        "ModifyNamedStyle",
+        "OptimizeStyles",
+        "SelectAWritableRevisionParagraphFirst",
+        "UpdateStyleFromSelection"
+      ]
+    },
+    "ListCommand": {
+      "sources": [
+        "BookProof.RichContent/ListCommands.cs"
+      ],
+      "required": [
+        "BulletedList",
+        "IndentListItems",
+        "NumberedList",
+        "OutdentListItems",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "TableCommand": {
+      "sources": [
+        "BookProof.RichContent/TableCommands.cs"
+      ],
+      "required": [
+        "AddTableColumnAfter",
+        "AddTableColumnBefore",
+        "AddTableRowAbove",
+        "AddTableRowBelow",
+        "DeleteTableColumn",
+        "DeleteTableRow",
+        "EditTableCaption",
+        "InsertOrEditTable",
+        "RibbonMergeCells",
+        "RibbonSplitCell",
+        "SelectMatchingDocumentObject",
+        "ToggleTableHeaderColumn",
+        "ToggleTableHeaderRow",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ProofingCorrection": {
+      "sources": [
+        "BookProof.Proofing/ProofingCorrectionCommands.cs"
+      ],
+      "required": [
+        "NoProofingReplacement",
+        "RibbonAcceptListedSuggestions",
+        "RibbonExcludeSelectionFromProofing",
+        "RibbonIgnoreAll",
+        "RibbonIgnoreOnce",
+        "RibbonReplaceAllMatchingFindings",
+        "RibbonReplaceProofingSuggestion"
+      ]
+    },
+    "ProofingScan": {
+      "sources": [
+        "BookProof.Proofing/ProofingScanCommands.cs",
+        "BookProof.Proofing/ProofingSession.cs"
+      ],
+      "required": [
+        "FixTheInvalidSourceDraftBeforeTransformingIt",
+        "OcrProofingProviderUnavailable",
+        "OpenARevisionEPUBFirst",
+        "RibbonCheck",
+        "RibbonCleanUpLigaturesInScope",
+        "RibbonGrammar",
+        "RibbonOcrChecks",
+        "RibbonSpelling",
+        "RibbonTypographyChecks",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ProofingSettings": {
+      "sources": [
+        "BookProof.Proofing/ProofingSettingsCommands.cs",
+        "BookProof.Proofing/ProofingSession.cs"
+      ],
+      "required": [
+        "OpenARevisionEPUBFirst",
+        "RibbonAutocorrectOptions",
+        "RibbonAutocorrectReplacementLists",
+        "RibbonExport",
+        "RibbonImport",
+        "RibbonLiveCheck",
+        "RibbonManageDictionaries",
+        "RibbonManageIgnoreList",
+        "RibbonManageLanguages",
+        "RibbonPersonalDictionary",
+        "RibbonProjectDictionary",
+        "RibbonProofingOptions",
+        "RibbonProofingRules",
+        "WaitForTheCurrentFileWriteToFinish",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ProofingCommand": {
+      "sources": [
+        "BookProof.Proofing/ProofingCommands.cs",
+        "BookProof.Proofing/ProofingSession.cs"
+      ],
+      "required": [
+        "OpenARevisionEPUBFirst",
+        "ProofingQueueRequiresCheck",
+        "RibbonNavigateProofingIssues",
+        "RibbonNextIssue",
+        "RibbonPreviousIssue",
+        "SelectProofingIssueFirst",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ReadingCommand": {
+      "sources": [
+        "BookProof.Reading/ReadingAvailability.cs",
+        "BookProof.Reading/BookmarkCommands.cs",
+        "BookProof.Reading/AnnotationCommands.cs",
+        "BookProof.Reading/AnnotationDisplayCommands.cs",
+        "BookProof.Reading/ReadingNavigationCommands.cs",
+        "BookProof.Reading/SourcePageCommands.cs"
+      ],
+      "required": [
+        "AnnotationMarginBoth",
+        "AnnotationMarginLeft",
+        "AnnotationMarginNarrower",
+        "AnnotationMarginNone",
+        "AnnotationMarginRight",
+        "AnnotationMarginWider",
+        "GoToSourcePage",
+        "Justify",
+        "NextSourcePage",
+        "OpenARevisionEPUBFirst",
+        "OpenATextResourceToAddABookmark",
+        "PreviousSourcePage",
+        "ReadAtFirstChapter",
+        "ReadAtLastChapter",
+        "ReadFirst",
+        "ReadLast",
+        "ReadNextChapter",
+        "ReadNextScreen",
+        "ReadOpenDesignFirst",
+        "ReadPreviousChapter",
+        "ReadPreviousScreen",
+        "RenameBookmark",
+        "RibbonAddBookmark",
+        "RibbonAnnotationNote",
+        "RibbonCleanScreen",
+        "RibbonEditAnnotation",
+        "RibbonGoToAnnotation",
+        "RibbonGoToBookmark",
+        "RibbonHighlightText",
+        "RibbonRemoveAnnotation",
+        "RibbonRemoveBookmark",
+        "RibbonShowAnnotations",
+        "RibbonUnderlineText",
+        "SelectABookmark",
+        "SelectAnAnnotation",
+        "SelectTextToAnnotate",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "BookSearch": {
+      "sources": [
+        "BookProof.Navigation/BookNavigationCommands.cs",
+        "BookProof.Navigation/BookPlaces.cs",
+        "BookProof.Navigation/ContentsNavigation.cs",
+        "BookProof.Navigation/DocumentPlaceProviders.cs",
+        "BookProof.Navigation/FindCommands.cs",
+        "BookProof.Navigation/FindSession.cs",
+        "BookProof.Navigation/GlobalUsings.cs",
+        "BookProof.Navigation/NavigationModule.cs",
+        "BookProof.Navigation/NoteNavigator.cs",
+        "BookProof.Navigation/PositionStatusPresenter.cs",
+        "BookProof.Navigation/SearchInputCapture.cs"
+      ],
+      "required": [
+        "CurrentDocumentSelectAnOriginalRevisionBookSourceFirst",
+        "FindCurrentDocumentTarget",
+        "FindNotIncluded",
+        "FindRevisionTarget",
+        "FindSkippedResource",
+        "NoReplacementToUndo",
+        "RenderedSearchInvalidDraft",
+        "RenderedSearchRequiresContent",
+        "RevisionEPUBOpenARevisionFirst",
+        "SearchLoadedBooks",
+        "SearchStructureDetail",
+        "TwoPartDetail"
+      ]
+    },
+    "ValidationRun": {
+      "sources": [
+        "BookProof.Findings/Navigation/ValidationRunCommands.cs"
+      ],
+      "required": [
+        "CancelRunningValidation",
+        "EpubCheckUnavailable",
+        "NoValidationRunning",
+        "RunEpubCheck"
+      ]
+    },
+    "Severity": {
+      "sources": [
+        "BookProof.Findings/ProblemFilterCommands.cs"
+      ],
+      "required": [
+        "ListOnlyValidationErrors",
+        "ListOnlyValidationSuggestions",
+        "ListOnlyValidationWarnings",
+        "ListProblemsOfEverySeverity"
+      ]
+    },
+    "Automation": {
+      "sources": [
+        "BookProof.Automation/AutomationCommands.cs"
+      ],
+      "required": [
+        "AutomationApply",
+        "AutomationDryRun",
+        "AutomationDryRunFirst",
+        "AutomationDryRunRunning",
+        "AutomationExport",
+        "AutomationImport",
+        "AutomationNoStageChosen",
+        "AutomationPlanEmpty",
+        "WorkspaceNotIncluded"
+      ]
+    },
+    "ReferenceSource": {
+      "sources": [
+        "BookProof.Workspaces.Compare/ReferenceSourceCommands.cs"
+      ],
+      "allowAdditional": true,
+      "required": [
+        "KeepOneReferenceVisible",
+        "OriginalReferenceHiddenStatus",
+        "ShowPdfReference"
+      ]
+    },
+    "WorkspaceRibbon": {
+      "sources": [
+        "BookProof.Ribbon.Contracts/Workspaces/WorkspaceLayoutChoice.cs",
+        "BookProof.PrintModel/PrintRibbons.cs",
+        "BookProof.Ribbon/Workspaces/WorkspaceLayoutPicker.cs",
+        "BookProof.Ribbon/ContextRibbons.cs",
+        "BookProof.Ribbon/Pages/ProofingRibbon.cs",
+        "BookProof.Ribbon/Pages/ViewRibbon.cs",
+        "BookProof.Ribbon/ReferencesRibbon.cs",
+        "BookProof.Ribbon/RibbonContext.cs",
+        "BookProof.Ribbon/RibbonContributions.cs",
+        "BookProof.Ribbon/RibbonLayout.cs",
+        "BookProof.Ribbon/RibbonModule.cs",
+        "BookProof.Ribbon/RibbonTypeForwards.cs",
+        "BookProof.Ribbon/ValidationRibbons.cs",
+        "BookProof.Workspaces.Automation/AutomationRibbon.cs",
+        "BookProof.Workspaces.Compare/CompareRibbon.cs",
+        "BookProof.Workspaces.Edit/EditRibbon.cs",
+        "BookProof.Workspaces.Print/PrintRibbon.cs",
+        "BookProof.Workspaces.Publishing/PublishingRibbon.cs",
+        "BookProof.Workspaces.Reading/ReadingRibbon.cs"
+      ],
+      "allowAdditional": true,
+      "required": [
+        "Cancel",
+        "CancelRunningValidation",
+        "EPUB",
+        "Link",
+        "PageBreaksZigzag",
+        "PrintGroupPageSetup",
+        "PrintGroupPreflight",
+        "PrintTabTypesetting",
+        "RibbonActiveStyle",
+        "RibbonAnnotations",
+        "RibbonApplySelected",
+        "RibbonAutoIncrement",
+        "RibbonAutomation",
+        "RibbonBookLanguage",
+        "RibbonDiffOptions",
+        "RibbonEditing",
+        "RibbonExportReport",
+        "RibbonFullComparison",
+        "RibbonIdentifiers",
+        "RibbonIgnoreOnce",
+        "RibbonIncreaseFontSize",
+        "RibbonLiveCheck",
+        "RibbonMergeSimilar",
+        "RibbonProofreading",
+        "RibbonPublishing",
+        "RibbonReading",
+        "RibbonReplace",
+        "RibbonReplacementLists",
+        "RibbonSearch",
+        "RibbonSearchPanel",
+        "RibbonSourceEditing",
+        "RibbonSourceEditor",
+        "RibbonSourceScope",
+        "RibbonTableProperties",
+        "RibbonThreeWayComparison",
+        "RibbonTransliterate",
+        "RibbonUseDesignColors",
+        "RibbonValidationProfiles",
+        "Source",
+        "Validation",
+        "VisibleReferenceSources"
+      ]
+    }
+  }
+}

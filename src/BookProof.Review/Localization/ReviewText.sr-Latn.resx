@@ -587,4 +587,25 @@ Revizija: {5}</value>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Izabrana izmena više nema jedinstveno originalno sidro. Izaberite trenutnu izmenu.</value>
   </data>
+  <data name="SyncAutomaticNavigation" xml:space="preserve">
+    <value>Navigacija u izabranom izvoru se prati automatski.</value>
+  </data>
+  <data name="SyncIndependentPositions" xml:space="preserve">
+    <value>Pozicije ostaju nezavisne do komande Sinhronizuj sada.</value>
+  </data>
+  <data name="Sync2" xml:space="preserve">
+    <value>Sinhronizacija {0} · {1}</value>
+  </data>
+  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
+    <value>Grupa sinhronizacije: {0} · isključena okna ostaju nezavisna</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Sinhronizovani panoi klize do odlomka vodećeg panoa.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Sinhronizovani panoi odmah prikazuju odlomak vodećeg panoa.</value>
+  </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Pregledano {0} / {1}</value>
+  </data>
 </root>

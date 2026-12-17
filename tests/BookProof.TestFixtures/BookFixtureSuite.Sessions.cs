@@ -14,8 +14,31 @@ namespace Vipl.BookProof.TestFixtures;
 public abstract partial class BookFixtureSuite
 {
     // #650, #667. Core and the link and clipboard modules exercise the same source books and buffers.
+    protected static string SamplesDirectory { get; } = Path.Combine( AppContext.BaseDirectory, "Samples" );
+
+    // #667. Persistence scenarios each own a new project path, including when an assertion fails.
+    protected static async Task WithTemporaryProjectAsync( Func<string, Task> scenario )
+    {
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
+        try
+        {
+            await scenario( path );
+        }
+        finally
+        {
+            File.Delete( path );
+        }
+    }
+
+    // #667. Keep the scenario's file name and cancellation token across both halves of the export round trip.
+    protected static async Task<Book> ReloadExportAsync( string name, Book book, CancellationToken cancellationToken )
+    {
+        var bytes = await book.ExportBytesAsync( ct: cancellationToken );
+        return await Book.LoadBytesAsync( name, bytes, ct: cancellationToken );
+    }
+
     protected static Task<Book> LoadSourceSample( string name ) =>
-        Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples", name ) ) );
+        Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
 
     protected static async Task<EditingSession> SourceSession()
     {

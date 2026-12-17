@@ -25,7 +25,8 @@ public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyl
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( new PanelDefinition( "styles", () => FormattingText.Styles ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<FormattingGallery, Control>( "styles", () => FormattingText.Styles,
+            panel => new( panel.StylesPanelList ) ) );
         services.AddSingleton( new PanelPlacement( "styles", "new-style", 10, () => FormattingText.NewStyle, "plus" ) );
         services.AddSingleton( new PanelPlacement( "styles", "modify-style", 20, () => FormattingText.ModifyStyle, "edit" ) );
         services.AddSingleton( new PanelPlacement( "styles", "stylesheet", 30, () => FormattingText.Stylesheet, "stylesheet" ) );

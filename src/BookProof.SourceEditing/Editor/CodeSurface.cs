@@ -18,7 +18,16 @@ public interface ICodeSurfaceHost
 
     void OnDetach( Action cleanup );
 
-    void Configure( NativeCodeEditor editor, SourceBuffer buffer, SourceGrammar syntax );
+    Control ThemeHost { get; }
+    TimeSpan AnalysisDelay { get; }
+
+    IBrush AnnotationBrush( string color );
+
+    void ApplyGuides( NativeCodeEditor editor );
+
+    void UpdateFeatureContext( NativeCodeEditor editor );
+
+    void UpdateDiagnostics();
 
     void AttachHistory( NativeCodeEditor editor, SourceBuffer buffer );
 
@@ -45,9 +54,50 @@ public interface ICodeSurfaceHost
     void ShowStatus( string message );
 }
 
+public sealed record SourceEditorTools( SourceEditorFeatures Features, SourceDiagnosticMarkers Markers, SourceAnnotationMarkers Annotations );
+
 /// <summary>Keeps a Code editor, its overview, draft and caret synchronized for the lifetime of a document pane.</summary>
 public sealed class CodeSurface( ICodeSurfaceHost host )
 {
+    private readonly Dictionary<NativeCodeEditor, SourceEditorTools> _tools = [];
+
+    public IReadOnlyDictionary<NativeCodeEditor, SourceEditorTools> Tools => _tools;
+
+    public void RedrawAnnotations()
+    {
+        foreach ( var editor in _tools.Keys )
+        {
+            editor.TextArea.TextView.InvalidateLayer( SourceAnnotationMarkers.DrawLayer );
+        }
+    }
+
+    private void AttachTools( NativeCodeEditor editor, SourceBuffer buffer, SourceGrammar syntax )
+    {
+        var delay = host.AnalysisDelay;
+        var features = new SourceEditorFeatures( host.ThemeHost, editor, State.ViewFor( buffer.Side, buffer.Path ), syntax, Current, () => host.UpdateFeatureContext( editor ), delay );
+        var markers = new SourceDiagnosticMarkers( host.ThemeHost,
+            editor,
+            () => Current() ? ( SourceLint.Capture( buffer ), Session.BookFor( buffer.Side ) ) : null,
+            host.UpdateDiagnostics,
+            delay );
+        var annotations = new SourceAnnotationMarkers( editor,
+            () => State.AnnotationDisplay.Shown
+            ? ReadingAnnotations.In( State.Annotations, buffer.Side, buffer.Path, Session.BookFor( buffer.Side )?.Name ).Select( annotation => ( annotation, host.AnnotationBrush( annotation.Color ) ) )
+            : [] );
+        editor.TextArea.TextView.BackgroundRenderers.Add( annotations );
+        _tools.Add( editor, new( features, markers, annotations ) );
+        host.OnDetach( () =>
+        {
+            _tools.Remove( editor );
+            editor.TextArea.TextView.BackgroundRenderers.Remove( annotations );
+            features.Dispose();
+            markers.Dispose();
+        } );
+        return;
+
+        bool Current() => !host.Closed && Session.Buffers.Contains( buffer ) && host.IsCurrent( buffer, editor );
+    }
+
     private EditingSession Session => host.Session;
 
     private WorkspaceState State => Session.Workspace;
@@ -104,7 +154,9 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
         var resource = Session.BookFor( buffer.Side )!.GetResource( buffer.Path );
         var syntax = SourceEditingSession.GrammarFor( resource );
         var source = CreateEditor( buffer, state );
-        host.Configure( source, buffer, syntax );
+        SourceEditorTheme.Attach( host.ThemeHost, source, syntax, host.OnDetach );
+        host.ApplyGuides( source );
+        AttachTools( source, buffer, syntax );
         source.Document.UndoStack.SizeLimit = 0;
         host.AttachHistory( source, buffer );
         source.AddHandler( InputElement.PointerWheelChangedEvent, ( _, _ ) => host.Activate( buffer ), RoutingStrategies.Tunnel, true );

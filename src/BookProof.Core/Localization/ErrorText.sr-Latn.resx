@@ -33,9 +33,6 @@
   <data name="BufferBelongsToAnotherSession" xml:space="preserve">
     <value>Bafer pripada drugoj sesiji.</value>
   </data>
-  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
-    <value>URL-ovi sa CSS izbegavanjem zahtevaju eksplicitnu navigaciju do resursa u Knjizi.</value>
-  </data>
   <data name="CalibrationAnchorAmbiguous" xml:space="preserve">
     <value>Identitet kalibracionog sidra je višeznačan.</value>
   </data>
@@ -386,15 +383,6 @@ POSLE
   <data name="PhysicalPdfIndexRequired" xml:space="preserve">
     <value>Mapiranje ne daje pozitivan fizički PDF indeks.</value>
   </data>
-  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
-    <value>Postavite kursor unutar potpune CSS url(...) reference ili @import reference pod navodnicima.</value>
-  </data>
-  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
-    <value>Postavite kursor unutar potpune vrednosti atributa href, src, poster ili data.</value>
-  </data>
-  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
-    <value>Postavite kursor unutar potpune vrednosti lokalne reference na resurs.</value>
-  </data>
   <data name="PlaceTheCaretInsideAnXHTMLElementOrSelect" xml:space="preserve">
     <value>Postavite kursor unutar XHTML elementa ili izaberite njegov sadržaj.</value>
   </data>
@@ -550,9 +538,6 @@ POSLE
   </data>
   <data name="TheProjectManifestMustBeAJSONObject" xml:space="preserve">
     <value>Manifest projekta mora biti JSON objekat.</value>
-  </data>
-  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
-    <value>Atribut reference je dupliran; koristite jednoznačnu referencu.</value>
   </data>
   <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
     <value>Opseg iscrtanog teksta nije bezbedno mapiran. Ponovo pokrenite Pronađi.</value>

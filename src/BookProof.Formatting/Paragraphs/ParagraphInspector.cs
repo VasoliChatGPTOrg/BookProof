@@ -164,10 +164,10 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         host.Fields.Selection.Text = FormattingText.SelectAParagraphInDesignOrPlaceTheCode;
         foreach ( var value in host.Fields.Formatting.Values )
         {
-            value.Text = StudioControls.NoValue;
+            value.Text = NoValue;
             ShowValueSource( value, null, false );
         }
-        host.Fields.Tag.Text = StudioControls.NoValue;
+        host.Fields.Tag.Text = NoValue;
         host.ClearSelection();
 
         host.Fields.ParagraphStructure.Text = FormattingText.NoParagraphSelected;
@@ -215,7 +215,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         host.Fields.Tag.Text = element.LocalName;
         host.Fields.ParagraphStructure.Text = ControlsText.Format( FormattingText.IDClass,
             string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-            inspected.Id ?? StudioControls.NoValue,
+            inspected.Id ?? NoValue,
             inspected.ClassName );
         host.Fields.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
         host.ShowStructure( selection.Side, selection.Path, model, inspected );
@@ -257,7 +257,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         {
             if ( formatting.Count == 0 )
             {
-                control.Text = StudioControls.NoValue;
+                control.Text = NoValue;
                 ShowValueSource( control, null, false );
                 continue;
             }

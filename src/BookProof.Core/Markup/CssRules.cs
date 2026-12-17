@@ -7,7 +7,7 @@ namespace Vipl.BookProof.Core.Markup;
 public static class CssRules
 {
     internal static readonly ImmutableArray<string> BasicColorFunctions = [ "rgb(", "rgba(", "hsl(", "hsla(" ];
-    internal const string ImportRule = "@import";
+    public const string ImportRule = "@import";
     internal const string FontFaceRule = "@font-face";
     internal const string NamespaceRule = "@namespace";
     internal const string CharsetRule = "@charset";

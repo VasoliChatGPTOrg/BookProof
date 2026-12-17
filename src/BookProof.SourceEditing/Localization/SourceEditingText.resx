@@ -544,4 +544,67 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="CodeAndSplitPreferences" xml:space="preserve">
     <value>Code and Split preferences…</value>
   </data>
+  <data name="MissingSourceSyntaxColor" xml:space="preserve">
+    <value>Missing source syntax color: {0}</value>
+  </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>CSS-escaped URLs require explicit resource navigation in Book.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Place the caret inside a complete CSS url(...) or quoted @import reference.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Place the caret inside a complete href, src, poster or data attribute value.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Place the caret inside a complete local resource reference value.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>The reference attribute is duplicated; use an unambiguous reference.</value>
+  </data>
+  <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
+    <value>Finding the paired source tag or bracket…</value>
+  </data>
+  <data name="ResolvingALocalSourceReference" xml:space="preserve">
+    <value>Resolving a local source reference…</value>
+  </data>
+  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
+    <value>Source or caret changed; retry Go to line from the current editor.</value>
+  </data>
+  <data name="SourcePositionStatus" xml:space="preserve">
+    <value>{0} · {1} · source {2}:{3}</value>
+  </data>
+  <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
+    <value>CSS bracket indexing reached its region limit. Use explicit source coordinates.</value>
+  </data>
+  <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
+    <value>Place the caret on a paired CSS delimiter.</value>
+  </data>
+  <data name="PairedCSSBracket" xml:space="preserve">
+    <value>Paired CSS bracket</value>
+  </data>
+  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
+    <value>Source or caret changed; paired source navigation was not applied.</value>
+  </data>
+  <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
+    <value>Self-closing tag · no separate closing tag</value>
+  </data>
+  <data name="PairedXMLTag" xml:space="preserve">
+    <value>Paired XML tag · {0}</value>
+  </data>
+  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Source or caret changed; reference navigation was not applied.</value>
+  </data>
+  <data name="ReadOnlyResourceMetadata" xml:space="preserve">
+    <value>{0} · {1} · read-only resource metadata</value>
+  </data>
+  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
+    <value>The target source has an invalid draft. Fix it before navigating to a fragment.</value>
+  </data>
+  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Source or target changed; reference navigation was not applied.</value>
+  </data>
+  <data name="LocalReferenceOpened" xml:space="preserve">
+    <value>{0} · {1}{2} · local reference opened</value>
+  </data>
 </root>

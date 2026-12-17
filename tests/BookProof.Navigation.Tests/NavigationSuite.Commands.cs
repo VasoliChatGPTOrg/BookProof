@@ -2,88 +2,94 @@ using System.Collections.Immutable;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
+using Xunit;
 
 namespace Vipl.BookProof.Navigation.Tests;
 
-internal sealed partial class NavigationSuite
+public sealed partial class NavigationSuite
 {
-    private async Task CommandBindings( IServiceScopeFactory factory )
+    public sealed class CommandTests
     {
-        string[] ids = [ "find", "find-run", "find-next", "find-previous", "find-selected", "replace", "replace-all", "undo-replacement" ];
-        List<string> calls = [];
-        FindSession? active = null;
-        FindSession? replacementOwner = null;
-        Action? undo = null;
-        var language = "first";
-        FindCommands commands = new( () => active, key => language + "/" + key );
+        private static readonly string[] Ids = [ "find", "find-run", "find-next", "find-previous", "find-selected", "replace", "replace-all", "undo-replacement" ];
+        private readonly List<string> _calls = [];
+        private FindSession? _active;
+        private FindSession? _replacementOwner;
+        private Action? _undo;
+        private string _language = "first";
+        private readonly FindCommands _commands;
+
+        public CommandTests()
+        {
+            _commands = new( () => _active, key => _language + "/" + key );
+        }
 
         // #684. A read-only workspace can bind all navigation commands without an editor.
-        await Test( "Find without editing omits replacement and undo handlers",
-            () =>
+        [ Fact( DisplayName = "Find without editing omits replacement and undo handlers" ) ]
+        public void BindsReadOnlyFind()
         {
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-            var readOnly = commands.Register( router, () => Record( "focus" ), () => Record( "run" ), _ => Record( "move" ), () => Record( "selected" ) );
-            Check( readOnly.SequenceEqual( ids.Take( 5 ) ) );
-            Check( !ids.Skip( 5 ).Any( router.HasHandler ) );
-            Check( router.ContentChangeCommands.IsEmpty );
-            return Task.CompletedTask;
-        } );
+            var readOnly = _commands.Register( router, () => Record( "focus" ), () => Record( "run" ), _ => Record( "move" ), () => Record( "selected" ) );
+            Assert.True( readOnly.SequenceEqual( Ids.Take( 5 ) ) );
+            Assert.DoesNotContain( Ids.Skip( 5 ), router.HasHandler );
+            Assert.True( router.ContentChangeCommands.IsEmpty );
+        }
 
         // #646, #471 and #632. Panel commands are exact bindings. A collision on the final ID must roll back the group.
-        await Test( "Find rejects an incomplete or conflicting group and never consumes neighboring commands",
-            () =>
+        [ Fact( DisplayName = "Find rejects an incomplete or conflicting group and never consumes neighboring commands" ) ]
+        public void RejectsCommandCollisions()
         {
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             router.Register( FindCommands.Undo, () => Record( "existing" ) );
-            Check( Throws<InvalidOperationException>( () => Bind( router ) ) );
-            Check( router.HasHandler( FindCommands.Undo ) && router.ContentChangeCommands.IsEmpty );
-            Check( !ids.SkipLast( 1 ).Any( router.HasHandler ) );
-            Check( Throws<InvalidOperationException>( () => router.VerifyHandlers( ids, [] ) ) );
-            return Task.CompletedTask;
-        } );
+            Assert.True( Throws<InvalidOperationException>( () => Bind( router ) ) );
+            Assert.True( router.HasHandler( FindCommands.Undo ) && router.ContentChangeCommands.IsEmpty );
+            Assert.DoesNotContain( Ids.SkipLast( 1 ), router.HasHandler );
+            Assert.True( Throws<InvalidOperationException>( () => router.VerifyHandlers( Ids, [] ) ) );
+        }
 
         // #646 and #159 (44c49c41). Forward navigation direction and preview scope without bypassing the active view.
-        await Test( "The shared router controls Find navigation, both previews and the current view's Undo",
-            async () =>
+        [ Fact( DisplayName = "The shared router controls Find navigation, both previews and the current view's Undo" ) ]
+        public async Task RoutesFindAndUndo()
         {
+            await using var host = NavigationHost();
+            var factory = host.GetRequiredService<IServiceScopeFactory>();
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-            Check( Bind( router ).SequenceEqual( ids ) );
-            router.VerifyHandlers( ids, [] );
-            Check( router.ContentChangeCommands.SequenceEqual( [ FindCommands.Undo ] ) );
-            Check( !router.HasHandler( "find-other" ) && !router.HasHandler( "replace-all-proof" ) );
-            foreach ( var id in ids )
+            Assert.True( Bind( router ).SequenceEqual( Ids ) );
+            router.VerifyHandlers( Ids, [] );
+            Assert.True( router.ContentChangeCommands.SequenceEqual( [ FindCommands.Undo ] ) );
+            Assert.True( !router.HasHandler( "find-other" ) && !router.HasHandler( "replace-all-proof" ) );
+            foreach ( var id in Ids )
             {
-                Check( await router.ExecuteAsync( id ) == "first/FindNotIncluded" );
+                Assert.Equal( "first/FindNotIncluded", await router.ExecuteAsync( id ) );
             }
-            Check( calls.Count == 0 );
 
+            Assert.Empty( _calls );
             var session = await OpenRevisionAsync();
             using var first = OpenView( factory, session, out var owner );
             using var second = OpenView( factory, session, out var peer );
-            active = owner;
-            foreach ( var id in ids.SkipLast( 1 ) )
+            _active = owner;
+            foreach ( var id in Ids.SkipLast( 1 ) )
             {
-                Check( await router.ExecuteAsync( id ) is null );
+                Assert.True( await router.ExecuteAsync( id ) is null );
             }
-            Check( calls.SequenceEqual( [ "focus", "run", "forward", "back", "selected", "one", "all" ] ) );
-            calls.Clear();
+
+            Assert.True( _calls.SequenceEqual( [ "focus", "run", "forward", "back", "selected", "one", "all" ] ) );
+            _calls.Clear();
             var batch = session.PreviewReplacement( Snapshot( session, "judgement" ).Result.Matches, "verdict" );
             var inverse = session.ApplyReplacement( batch );
-            replacementOwner = owner;
-            undo = () => session.ApplyReplacement( inverse );
-            Check( router.Unavailable( FindCommands.Undo ) is null );
-            active = peer;
-            language = "second";
-            Check( await router.ExecuteAsync( FindCommands.Undo ) == "second/NoReplacementToUndo" );
-            Check( undo is not null && session.HasDrafts && calls.Count == 0 );
-            active = owner;
-            Check( await router.ExecuteAsync( FindCommands.Undo ) is null );
-            Check( !session.HasDrafts && undo is null && calls.SequenceEqual( [ "refresh" ] ) );
-            Check( await router.ExecuteAsync( FindCommands.Undo ) == "second/NoReplacementToUndo" && calls.Count == 1 );
-        } );
-        return;
+            _replacementOwner = owner;
+            _undo = () => session.ApplyReplacement( inverse );
+            Assert.True( router.Unavailable( FindCommands.Undo ) is null );
+            _active = peer;
+            _language = "second";
+            Assert.Equal( "second/NoReplacementToUndo", await router.ExecuteAsync( FindCommands.Undo ) );
+            Assert.True( _undo is not null && session.HasDrafts && _calls.Count == 0 );
+            _active = owner;
+            Assert.True( await router.ExecuteAsync( FindCommands.Undo ) is null );
+            Assert.True( !session.HasDrafts && _undo is null && _calls.SequenceEqual( [ "refresh" ] ) );
+            Assert.True( await router.ExecuteAsync( FindCommands.Undo ) == "second/NoReplacementToUndo" && _calls.Count == 1 );
+        }
 
-        ImmutableArray<string> Bind( CommandRegistry<ICommandDeclaration> router ) => commands.Register( router,
+        private ImmutableArray<string> Bind( CommandRegistry<ICommandDeclaration> router ) => _commands.Register( router,
             () => Record( "focus" ),
             () => Record( "run" ),
             step => Record( step switch
@@ -93,20 +99,20 @@ internal sealed partial class NavigationSuite
                 _ => "invalid"
             } ),
             () => Record( "selected" ),
-            new( all => Record( all ? "all" : "one" ), () => undo is not null && active == replacementOwner, Undo, () => Record( "refresh" ) ) );
+            new( all => Record( all ? "all" : "one" ), () => _undo is not null && _active == _replacementOwner, Undo, () => Record( "refresh" ) ) );
 
-        bool Undo()
+        private bool Undo()
         {
-            if ( undo is null || active != replacementOwner )
+            if ( _undo is null || _active != _replacementOwner )
                 return false;
-            undo();
-            undo = null;
+            _undo();
+            _undo = null;
             return true;
         }
 
-        Task Record( string name )
+        private Task Record( string name )
         {
-            calls.Add( name );
+            _calls.Add( name );
             return Task.CompletedTask;
         }
     }

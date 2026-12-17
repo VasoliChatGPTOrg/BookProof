@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
             }
             else
             {
-                await new DialogViewWindow( new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ) ).ShowDialog( this );
+                await DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ) );
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
@@ -112,14 +112,13 @@ public sealed partial class StudioWindow
         RegisterAutomationCommands();
         RegisterPresentationCommands();
         _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
-        AttachSourcePanel();
         RegisterBookmarkCommands();
         RegisterRibbonLayouts();
         RegisterColorCommands();
     }
 
-    private Task ShowRibbonGapAsync( RibbonGap gap ) => new DialogViewWindow( new RibbonNoticeDialog( UiText.FeatureNotImplemented,
-        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ) ).ShowDialog( this );
+    private Task ShowRibbonGapAsync( RibbonGap gap ) => DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( UiText.FeatureNotImplemented,
+        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ) );
 
     private string? ContextUnavailable( StudioRibbonTab tab ) => TabHeader.ContextAvailable( tab ) ? null : UiText.SelectMatchingDocumentObject;
 

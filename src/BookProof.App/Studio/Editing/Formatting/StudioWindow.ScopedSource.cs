@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
             return;
         var options = SourceScopes;
         var current = _sourceScope ?? CurrentSourceScope;
-        var dialog = new DialogViewWindow( new TextChoiceDialog( UiText.RibbonSourceOperationScope,
+        using var dialog = new DialogViewWindow( new TextChoiceDialog( UiText.RibbonSourceOperationScope,
             [ options.Single( option => option.Value == current ), .. options.Where( option => option.Value != current ) ], ControlsText.Apply ) );
         if ( await dialog.ShowDialog<string?>( this ) is { } choice && !CommandRefused( "source-scope" ) )
         {
