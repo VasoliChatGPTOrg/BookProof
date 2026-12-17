@@ -25,6 +25,7 @@ internal sealed record Composition( int Schema, LockedModule[] Modules );
 
 [ JsonSourceGenerationOptions( PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true,
     RespectRequiredConstructorParameters = true, RespectNullableAnnotations = true ) ]
+[ JsonSerializable( typeof( Dictionary<string, string> ), TypeInfoPropertyName = "PackageHashes" ) ]
 [ JsonSerializable( typeof( ModulePlan ) ) ]
 [ JsonSerializable( typeof( Evidence ) ) ]
 [ JsonSerializable( typeof( Composition ) ) ]

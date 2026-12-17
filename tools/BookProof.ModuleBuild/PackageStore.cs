@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Vipl.BookProof.ModuleBuild;
 
-internal sealed class PackageStore( string root, ModulePlan plan )
+internal sealed partial class PackageStore( string root, ModulePlan plan )
 {
     private const string LockName = "composition.lock.json";
     private readonly PackageVerifier _verifier = new( root );
@@ -31,10 +31,8 @@ internal sealed class PackageStore( string root, ModulePlan plan )
             var source = incoming is null ? _cache : Path.Combine( incoming, "feed" );
             var package = Path.Combine( source, module.FileName );
             var evidence = locked is null ? Receipt( package ) : FromLock( locked.Modules[ packages.Count ], module );
-            Verify( module, package, evidence, dependencies );
+            packages.Add( module.Id, Verify( module, package, evidence, dependencies ) );
             File.Copy( package, Path.Combine( feed, module.FileName ), true );
-            packages.Add( module.Id, new LockedModule( module.Id, module.Version, module.ResolvedDependencies, module.FileName,
-                module.Fingerprint, evidence.Sha256, evidence.SourceCommit, dependencies ) );
         }
 
         ModuleFiles.Write( root, _work, plan );
@@ -79,7 +77,7 @@ internal sealed class PackageStore( string root, ModulePlan plan )
         JsonSerializer.Deserialize( File.ReadAllBytes( package + ".json" ), BuildJson.Default.Evidence )
         ?? throw new InvalidDataException( $"Missing receipt for {package}" );
 
-    private void Verify( Module module, string package, Evidence evidence, Dictionary<string, string> dependencies )
+    private LockedModule Verify( Module module, string package, Evidence evidence, Dictionary<string, string> dependencies )
     {
         if ( evidence.Fingerprint != module.Fingerprint || !Same( evidence.TestedDependencies, dependencies ) ||
             evidence.Sha256 != PackageVerifier.Hash( package ) )
@@ -87,5 +85,7 @@ internal sealed class PackageStore( string root, ModulePlan plan )
             throw new InvalidDataException( $"Invalid package evidence for {module.Id}" );
         }
         _verifier.Verify( package, module, evidence.SourceCommit );
+        return new LockedModule( module.Id, module.Version, module.ResolvedDependencies, module.FileName,
+            module.Fingerprint, evidence.Sha256, evidence.SourceCommit, dependencies );
     }
 }

@@ -45,6 +45,30 @@ public sealed class PackageStoreTests : IDisposable
     }
 
     public void Dispose() => _root.Delete( true );
+    // #666. A cache hit is valid only for the package actually tested against the current upstream bytes.
+    [ Fact ]
+    public void PromotionRequiresUnchangedCandidateAndUpstream()
+    {
+        PackagePair();
+        File.Copy( Path.Combine( Repository.Root, "BookProof.slnx.DotSettings" ), Path.Combine( _root.FullName, "BookProof.slnx.DotSettings" ) );
+        var upstream = Path.Combine( _root.FullName, ".bookproof", "module-upstream" );
+        Directory.Move( Cache, upstream );
+        var hashes = _store.Upstream( _consumer, true );
+        Assert.Equal( _producer.Id, Assert.Single( hashes ).Key );
+        Assert.False( _store.Cached( _consumer ) );
+        var path = Path.Combine( Work, "feed", _consumer.FileName );
+        File.Copy( Path.Combine( upstream, _consumer.FileName ), path );
+        var hash = _store.Candidate( _consumer, Commit );
+        Assert.Throws<InvalidDataException>( () => _store.Promote( _consumer, Commit, "other" ) );
+        Assert.False( _store.Cached( _consumer ) );
+        _store.Promote( _consumer, Commit, hash );
+        Assert.True( _store.Cached( _consumer ) );
+        File.AppendAllText( Path.Combine( Cache, _consumer.FileName ), "tampered" );
+        Assert.False( _store.Cached( _consumer ) );
+        File.AppendAllText( Path.Combine( Work, "feed", _producer.FileName ), "tampered" );
+        Assert.Throws<InvalidDataException>( () => _store.Promote( _consumer, Commit, hash ) );
+        Assert.False( _store.Cached( _consumer ) );
+    }
 
     [ Fact ]
     public void RestoreIgnoresDownloadedBuildLogicAndLocksTheExactTestedPackages()
