@@ -92,7 +92,7 @@ internal static class StudioCommandCatalog
         .. Groups.Entries( InlineFormattingCommands.Scripts, DocumentSurfacesText.Font ),
         .. Groups.Entries( TypographyCommands.Tools, ProofingText.TypographyGroup ),
         .. Groups.Entries( TypographyCommands.Characters, UiText.Edit ),
-        .. TableEditingCommands.Definitions,
+        .. TableCommands.Actions.Select( action => new CommandDefinition( action.Id, action.Title, UiText.Table, Icon: "table" ) ),
         .. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),
         .. Groups.Entries( SourceLanguageCommands.Selection, ControlsText.Language ),

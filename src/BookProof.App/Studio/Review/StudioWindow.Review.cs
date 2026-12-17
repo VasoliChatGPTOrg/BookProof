@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
         "insert-image",
         "insert-footnote",
         "insert-page",
-        .. TableEditingCommands.Ids,
+        .. TableCommands.Actions.Select( action => action.Id ),
         "language",
         "element-language",
         "document-language",

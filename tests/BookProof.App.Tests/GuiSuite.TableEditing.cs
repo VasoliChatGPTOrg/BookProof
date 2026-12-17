@@ -113,7 +113,7 @@ internal sealed partial class GuiSuite
         Check( !actions.IsVisible, "Table actions are offered outside a table" );
         // #646 and #471 (3b1c0de4). The palette must agree with the Inspector even after a stale search result is invoked.
         Check( studio.CommandUnavailable( "insert-table" ) is null );
-        var existing = TableEditingCommands.Actions.Where( action => action.Operation != TableOperation.Insert ).ToArray();
+        var existing = TableCommands.Actions.Where( action => action.Operation != TableOperation.Insert ).ToArray();
         Check( existing.Length == 11 && existing.All( action => studio.CommandUnavailable( action.Id ) == UiText.SelectMatchingDocumentObject ) );
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell text", 2 );
         Settle( studio );
@@ -182,9 +182,9 @@ internal sealed partial class GuiSuite
 
         static void CheckAction( string id, TableOperation operation, string caption )
         {
-            var action = TableEditingCommands.Actions.Single( candidate => candidate.Id == id );
+            var action = TableCommands.Actions.Single( candidate => candidate.Id == id );
             var command = StudioCommandCatalog.Definitions.Single( candidate => candidate.Id == id );
-            Check( action.Operation == operation && action.ToString() == caption && command.Title == caption && command.Category == UiText.Table,
+            Check( action.Operation == operation && action.Title == caption && command.Title == caption && command.Category == UiText.Table,
                 "An earlier interface language leaked into the table dialog or its catalog" );
         }
     }

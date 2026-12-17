@@ -357,7 +357,7 @@ unneeded implementations and native assets rather than hide buttons".
 | Built-in workspaces | 12 (Edit, Compare, Reading, Print, Structure, Review, Publishing, Styles, References, Accessibility, Automation, Designer), plus user-defined custom workspaces | `BookProof.Workspaces.*` and `Core/Workspace/Surfaces/WorkspaceCatalog.cs` |
 | Ribbon tabs | 26 (`StudioRibbonTab`) | `Core/Workspace/WorkspaceTabs.cs` |
 | Catalog commands, literal | 352 IDs. 83 have no placement, 6 are composed at run time from a prefix, and every one is named by a test | `scripts/command_matrix.py` |
-| Catalog commands from tables | 12 table-editing and 8 validation-category definitions, including the reset command (`TableEditingCommands`, `ValidationCategoryCommands`) | included in the 372 IDs in the command matrix (#646) |
+| Catalog commands from tables | 12 table-editing and 8 validation-category definitions, including the reset command (`TableCommands.Actions`, `ValidationCategoryCommands`) | included in the 372 IDs in the command matrix (#646) |
 | Print ribbon commands | 103 IDs registered from Core `PrintRibbons.Commands`, outside the catalog | `Core/Print/PrintRibbons.cs`, `Studio/Print/StudioWindow.PrintSettings.cs` |
 | Command prefixes | 21 `RegisterPrefix` families (fonts, styles, colors, layouts, recent files and others) | `rg RegisterPrefix` |
 | Router IDs in total | about 475 (352 + 20 + 103), plus prefix families | derived; **unverified at run time** |
@@ -2504,7 +2504,8 @@ RichContent declares twelve table commands and registers them on the
 shared editing router. Insert and Caption open a dialog. The other ten
 prepare a Core transform for the current view. The same declarations
 drive the palette titles and the operation choices in the table dialog.
-Studio translates the keys, captures the selection and applies the
+RichContent resolves each title in the current interface language. Studio
+uses the same actions to refresh editor commands and applies the
 result to the draft. Delete Table retains its own confirmation.
 
 The active participant and editing permissions are checked before the
@@ -3966,7 +3967,7 @@ first match wins.
   dialogs.
 - `richcontent`: Editing `TableEditing`, `ImageEditing`, `LinkEditing`,
   `ListEditing`, `Footnotes` and `Pages`, `Navigation/Notes`,
-  `NoteNavigation`, `Commands/TableEditingCommands`, `Dialogs/` Anchors,
+  `NoteNavigation`, `BookProof.RichContent/TableCommands`, `Dialogs/` Anchors,
   Notes, Tables, Images and Pages, `SourceLinkDialog`.
 - `structure`: `Studio/Structure/*` (except the references files),
   `Navigation/Contents`, `Navigation/StudioWindow.Explorer`,
