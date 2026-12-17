@@ -489,7 +489,7 @@ jobs:
 
   build-bookproof-module-review:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-reviewengine, build-bookproof-module-synchronization, build-bookproof-module-ui]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-reviewengine, build-bookproof-module-ribbon-contracts, build-bookproof-module-synchronization, build-bookproof-module-ui]
     strategy:
       fail-fast: false
       matrix:
@@ -497,7 +497,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
-      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.DocumentNavigation,BookProof.Module.Generators,BookProof.Module.ReviewEngine,BookProof.Module.Synchronization,BookProof.Module.UI}'
+      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.DocumentNavigation,BookProof.Module.Generators,BookProof.Module.ReviewEngine,BookProof.Module.Ribbon.Contracts,BookProof.Module.Synchronization,BookProof.Module.UI}'
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}

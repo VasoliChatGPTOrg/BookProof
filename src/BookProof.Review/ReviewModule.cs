@@ -3,6 +3,7 @@ using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Review.Themes;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Review;
 
@@ -15,5 +16,10 @@ public sealed class ReviewModule : IBookProofModule, ILocalizedModule, IStyledMo
 
     public Styles CreateStyles() => new ReviewLayout();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, ReviewSession>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddScoped<ISessionParticipant<EditingSession>, ReviewSession>();
+        services.AddSingleton( new StatusContribution( "StudioStatusReviewed", StatusPosition.BeforeMessage, 10, StudioClasses.StatusReviewed,
+            context => context.Progress is { } counts ? ControlsText.Format( ReviewText.StatusReviewedOfTotal, counts.Reviewed, counts.Total ) : null ) );
+    }
 }

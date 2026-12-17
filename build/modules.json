@@ -666,7 +666,7 @@
         "lib/net11.0/sr-Latn/BookProof.Review.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Review.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.ReviewEngine", "BookProof.Module.Synchronization", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.ReviewEngine", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Synchronization", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {

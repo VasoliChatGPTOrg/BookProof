@@ -4,7 +4,9 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Synchronization;
+using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Review.Tests;
@@ -55,6 +57,17 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
 
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+
+        // #647 and #656. Keep the Studio comparison check and verify the optional field without Shell.
+        await Test( "Review progress disappears when the comparison is no longer active",
+            () =>
+        {
+            var field = host.GetServices<StatusContribution>().Single( item => item.Id == "StudioStatusReviewed" );
+            Check( field.Position == StatusPosition.BeforeMessage );
+            Check( field.Read( new( null, ( 2, 7 ) ) ) == ControlsText.Format( ReviewText.StatusReviewedOfTotal, 2, 7 ) );
+            Check( field.Read( new( "sr", null ) ) is null );
+            return Task.CompletedTask;
+        } );
 
         // #656. A refresh can lose an anchor in the same original. Opening another original is a new comparison.
         await WithQueue( "Review restores a change or reports the lost original anchor only in the same book",

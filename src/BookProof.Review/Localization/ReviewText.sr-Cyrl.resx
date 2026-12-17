@@ -606,4 +606,7 @@
   <data name="SmoothSyncOff" xml:space="preserve">
     <value>Синхронизовани панои одмах приказују одломак водећег паноа.</value>
   </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Прегледано {0} / {1}</value>
+  </data>
 </root>
