@@ -65,7 +65,7 @@ public sealed partial class ReadingSuite
 
         public void RedrawAnnotations() => Redraws ++;
 
-        public void ShowStatus( string message ) => Assert.True( !string.IsNullOrWhiteSpace( message ) );
+        public void ShowStatus( string message ) => Assert.False( string.IsNullOrWhiteSpace( message ) );
 
         public void UpdateContentCommands()
         {

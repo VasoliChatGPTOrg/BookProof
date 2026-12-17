@@ -51,7 +51,7 @@ public sealed partial class ReadingSuite
                 return Task.FromResult( choice );
             } );
             commands.Register( router, presentation );
-            Assert.True( !router.HasHandler( "reading-fit-width" ) );
+            Assert.False( router.HasHandler( "reading-fit-width" ) );
             Assert.True( await router.ExecuteAsync( "reading-dark" ) is null );
             Assert.True( settings.Current == preferences with
             {

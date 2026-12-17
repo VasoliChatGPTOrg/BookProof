@@ -43,7 +43,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
         Assert.True( ReadingProgress.Percent( .999 ) == 99
             && ReadingProgress.Percent( 1 ) == 100
             && ReadingProgress.Percent( 0 ) == 0, "Only the end of the book may read as one hundred percent" );
-        Assert.True( ReadingProgress.Fraction( spine, "b.xhtml", - 1 ) == .25 );
+        Assert.Equal( .25, ReadingProgress.Fraction( spine, "b.xhtml", - 1 ) );
         Assert.True( ReadingProgress.Fraction( [ ( Start, 0 ) ], Start, 0 ) is null );
     }
 
@@ -54,21 +54,21 @@ public sealed partial class ReadingSuite : BookFixtureSuite
         var session = await Open();
         var version = session.ChangeVersion;
         Assert.True( ReadingChapter.Open( session, new( Revision, "missing.xhtml" ) ) is null );
-        Assert.True( session.Buffers.Count == 0 );
+        Assert.Empty( session.Buffers );
         using var chapter = ReadingChapter.Open( session, new( Revision, Start ) );
         Assert.True( chapter is { IsCurrent: true, BlockCount: 1 } );
         var source = session.Buffers.Single();
         Assert.True( !source.Modified && session.ChangeVersion == version );
         session.UpdateDraft( source, source.Draft.Replace( "Opening words", "Revised words", StringComparison.Ordinal ) );
-        Assert.True( !chapter!.IsCurrent );
+        Assert.False( chapter!.IsCurrent );
         using var revised = ReadingChapter.Open( session, new( Revision, Start ) );
         Assert.True( revised is { IsCurrent: true } && source.Modified );
         source.Discard();
-        Assert.True( !revised!.IsCurrent );
+        Assert.False( revised!.IsCurrent );
         using var restored = ReadingChapter.Open( session, new( Revision, Start ) );
         Assert.True( restored is { IsCurrent: true } );
         session.RemoveBook( Revision );
-        Assert.True( !restored!.IsCurrent );
+        Assert.False( restored!.IsCurrent );
     }
 
     // #648 (58d71cb6). A shared editing session can be viewed with or without a reading participant.
@@ -82,7 +82,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
         using var absent = new SessionScope<EditingSession>( empty.GetRequiredService<IServiceScopeFactory>(), session );
         using var present = new SessionScope<EditingSession>( factory, session );
         Assert.True( absent.Find<BookmarkSession>() is null && present.Find<BookmarkSession>() is not null );
-        Assert.True( session.Buffers.Count == 0 );
+        Assert.Empty( session.Buffers );
     }
 
     // #648 and #437 (8ee06a55). The project and its records survive opening another window.
@@ -159,7 +159,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
             answer.SetResult( "Wrong book" );
             Assert.True( await pending is null && !target.IsCurrent() && session.ChangeVersion == version );
             Assert.True( view.Add( buffer, buffer.Draft, 0, 0 ) is null );
-            Assert.True( view.Locate( mark )?.Place.State == BookmarkState.Exact );
+            Assert.Equal( BookmarkState.Exact, view.Locate( mark )?.Place.State );
         } );
     }
 

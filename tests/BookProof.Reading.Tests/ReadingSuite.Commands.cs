@@ -49,7 +49,7 @@ public sealed partial class ReadingSuite
         commands.Register( router, () => null );
         Assert.True( SourcePageCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
         var pending = router.ExecuteAsync( "source-page-go" );
-        Assert.True( prompts == 1 );
+        Assert.Equal( 1, prompts );
         session.SetBook( Revision, replacement );
         session.Open( Revision, Start );
         choice.SetResult( 0 );
@@ -100,7 +100,7 @@ public sealed partial class ReadingSuite
             await AtLimit( "annotation-margin-wider", AnnotationDisplay.MaximumMarginWidth );
             await AtLimit( "annotation-margin-narrower", AnnotationDisplay.MinimumMarginWidth );
             scope.Dispose();
-            Assert.True( !view.ChangeDisplay( _ => new() ) );
+            Assert.False( view.ChangeDisplay( _ => new() ) );
             return;
             async Task AtLimit( string id, double limit )
             {
@@ -136,9 +136,9 @@ public sealed partial class ReadingSuite
             ReadingActions actions = new( Toggle, OpenChapter, ( _, first ) => edges.Add( first ), Scroll, message => status = message, () => clean = !clean );
             router.RegisterContentGroup( () => commands.Register( router, actions ) );
             Assert.True( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
-            Assert.True( await router.ExecuteAsync( "read-first" ) == "WorkspaceNotIncluded" );
+            Assert.Equal( "WorkspaceNotIncluded", await router.ExecuteAsync( "read-first" ) );
             current = new();
-            Assert.True( await router.ExecuteAsync( "read-last" ) == "OpenARevisionEPUBFirst" );
+            Assert.Equal( "OpenARevisionEPUBFirst", await router.ExecuteAsync( "read-last" ) );
             current = session;
             Assert.True( await router.ExecuteAsync( "reading-justify" ) is null && justified );
             // #434 and #655. Clean view toggles independently of the saved text alignment.
@@ -171,7 +171,7 @@ public sealed partial class ReadingSuite
             Task OpenChapter( DocumentLocation location )
             {
                 var workspace = current!.Workspace;
-                Assert.True( location.Side == workspace.ActiveSide );
+                Assert.Equal( workspace.ActiveSide, location.Side );
                 workspace.ActivePath = location.Path;
                 workspace.ReadingResources[ location.Side ] = location.Path;
                 return pending.Task;
@@ -212,7 +212,7 @@ public sealed partial class ReadingSuite
             var ids = commands.Register( router, () => calls ++, () => calls ++, Unexpected, Unexpected );
             Assert.True( ids.Length == 4 && ids.All( id => router.Unavailable( id ) == "enWorkspaceNotIncluded" ) );
             view = scope.Find<BookmarkSession>()!;
-            Assert.True( await router.ExecuteAsync( "bookmark-add" ) == "enOpenATextResourceToAddABookmark" );
+            Assert.Equal( "enOpenATextResourceToAddABookmark", await router.ExecuteAsync( "bookmark-add" ) );
             position = true;
             Assert.True( await router.ExecuteAsync( "bookmark-add" ) is null && calls == 1 );
             selected = Mark( view, session.Open( Revision, End ) );
@@ -223,7 +223,7 @@ public sealed partial class ReadingSuite
             language = "sr";
             foreach ( var id in ids.Skip( 1 ) )
             {
-                Assert.True( await router.ExecuteAsync( id ) == "srSelectABookmark" );
+                Assert.Equal( "srSelectABookmark", await router.ExecuteAsync( id ) );
             }
 
             selected = session.Workspace.Bookmarks.Single();
@@ -252,7 +252,7 @@ public sealed partial class ReadingSuite
             }, Unexpected, Unexpected, Unexpected );
             Assert.True( ids.Length == 6 && ids.All( id => router.Unavailable( id ) == "WorkspaceNotIncluded" ) );
             view = scope.Find<AnnotationSession>()!;
-            Assert.True( await router.ExecuteAsync( "annotate-note" ) == "SelectTextToAnnotate" );
+            Assert.Equal( "SelectTextToAnnotate", await router.ExecuteAsync( "annotate-note" ) );
             source = true;
             foreach ( var id in ids.Take( 3 ) )
             {
@@ -268,7 +268,7 @@ public sealed partial class ReadingSuite
             } ] );
             foreach ( var id in ids.Skip( 3 ) )
             {
-                Assert.True( await router.ExecuteAsync( id ) == "SelectAnAnnotation" );
+                Assert.Equal( "SelectAnAnnotation", await router.ExecuteAsync( id ) );
             }
 
             selected = session.Workspace.Annotations.Single();
