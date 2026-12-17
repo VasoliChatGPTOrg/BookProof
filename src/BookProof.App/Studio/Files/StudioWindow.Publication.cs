@@ -15,17 +15,13 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Func<Task>? AttachPublishing()
-    {
 #if BOOKPROOF_PUBLISHING
+    private Func<Task> AttachPublishing()
+    {
         ContentRefreshing += ShowPublicationPanel;
         return ShowPublicationReadinessAsync;
-#else
-        return null;
-#endif
     }
 
-#if BOOKPROOF_PUBLISHING
     /// <summary>The readiness of the committed revision with the validation state of the live session.</summary>
     internal PublicationReadiness ReadPublicationReadiness() => PublicationReadiness.Read( Session.Project.After, _analysis.StateFor( Session ), Session.Project.Profile );
 
@@ -43,5 +39,7 @@ public sealed partial class StudioWindow
             FollowUpCommandTask = RunAfterCurrentCommandAsync( command );
         }
     }
+#else
+    private static Func<Task>? AttachPublishing() => null;
 #endif
 }

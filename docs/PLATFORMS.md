@@ -171,8 +171,11 @@ python3 scripts/publish_browser.py --output artifacts/browser      # static site
 python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
 npm ci --prefix tests/browser                                      # the pinned Playwright and fflate
 node tests/browser/smoke.mjs artifacts/browser/site
-dotnet run --project tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
+dotnet test tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
+
+Set `BOOKPROOF_SINGLE_VIEW_CAPTURES` to an absolute directory to keep the six PNG files, control trees and manifest.
+The Linux job also runs separate tests with Lexicon, Publishing, References and Zotero omitted one at a time.
 
 The Android mobile job installs the built APK on an Android 12 x64 AOSP emulator without Google Play services.
 It checks that BookProof starts and stays in the foreground. The workspace screenshot and log are published as

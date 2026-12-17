@@ -3327,9 +3327,9 @@ the view in `DialogViewWindow`. The checks that build a workbench dialog
 without the window (reference usage, locators, source coordinates,
 edition comparison) can move to the package suites once those have a
 headless dialog fixture; they stay in the application suite for now.
-`tests/packaging/test_zotero_edition.py` checks that no host compiles the
-dialogs and that the provider's dialogs ship in the Zotero package; its
-two edition builds are what caught command titles that had left the host.
+`tests/BookProof.Build.Tests/DesktopEditionTests.cs` checks that no host compiles the
+dialogs and that the provider’s dialogs ship in the Zotero package. The
+SingleView edition tests also exercise command titles that have left the host.
 
 ### Transform, proofing and typography dialogs move (#649)
 

@@ -1156,17 +1156,39 @@ jobs:
       # The single-view build that browser, Android and iOS hosts share, at tablet, phone and browser sizes.
       - name: Run single-view tests
         if: ${{ !cancelled() && steps.single-view-build.outcome == 'success' }}
-        run: dotnet run --project tests/BookProof.SingleView.Tests -c Release --no-build -- --capture artifacts/single-view-captures
+        uses: ./.github/actions/integration-tests
+        env:
+          BOOKPROOF_SINGLE_VIEW_CAPTURES: ${{ github.workspace }}/artifacts/single-view-captures
+        with:
+          project: BookProof.SingleView.Tests
       - name: Verify the edition without Lexicon
         if: ${{ !cancelled() }}
-        run: |
-          dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 --artifacts-path "$PWD/artifacts/without-lexicon" -p:BookProofIncludeLexicon=false -p:BuildVersion=${{ needs.prepare.outputs.version }}
-          dotnet "$PWD/artifacts/without-lexicon/bin/BookProof.SingleView.Tests/release/BookProof.SingleView.Tests.dll" --without-lexicon
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: Lexicon
+          version: ${{ needs.prepare.outputs.version }}
       - name: Verify the edition without Publishing
         if: ${{ !cancelled() }}
-        run: |
-          dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 --artifacts-path "$PWD/artifacts/without-publishing" -p:BookProofIncludePublishing=false -p:BuildVersion=${{ needs.prepare.outputs.version }}
-          dotnet "$PWD/artifacts/without-publishing/bin/BookProof.SingleView.Tests/release/BookProof.SingleView.Tests.dll" --without-publishing
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: Publishing
+          version: ${{ needs.prepare.outputs.version }}
+      - name: Verify the edition without Zotero
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: Zotero
+          version: ${{ needs.prepare.outputs.version }}
+      - name: Verify the edition without References
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: References
+          version: ${{ needs.prepare.outputs.version }}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         continue-on-error: true
