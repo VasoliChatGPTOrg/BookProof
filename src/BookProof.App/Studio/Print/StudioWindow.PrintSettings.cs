@@ -6,13 +6,7 @@ public sealed partial class StudioWindow
 {
     private PrintProfileEditor ProfileEditor => field ??= new( PrintSettings, message => GlobalStatus.Text = message, ShowPrintRibbonFields, ShowPrintRibbonState );
 
-    private PrintRibbonFields ProfileFields => field ??= new( () => ProfileEditor, ( id, control ) =>
-    {
-        Track( id, control );
-        Titled( control );
-    } );
-
-    private void ShowPrintRibbonFields() => ProfileFields.Refresh( _printCommands.Values, Commands );
+    private void ShowPrintRibbonFields() => PrintRibbon.RefreshFields( Commands );
 
     internal PrintSettingsPanel PrintSettings => field ??= BuildPrintSettings();
 
@@ -70,7 +64,7 @@ public sealed partial class StudioWindow
     {
         ShowPrintInspectorTab();
         ShowPrintBookStyle();
-        UpdateCommandAvailability( _printCommands.Keys );
+        UpdateCommandAvailability( PrintRibbon.Commands.Keys );
         ProfileEditor.ShowProjectProfile( State );
     }
 
@@ -82,30 +76,9 @@ public sealed partial class StudioWindow
     internal void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null ) => PrintSettings.Change( profile, description, mergeKey );
 
     /// <summary>Shows the profile in the print ribbons: the toggles and choices checked, and each field's resolved value.</summary>
-    private void ShowPrintRibbonState()
-    {
-        foreach ( var command in _printCommands.Values.Where( command => command.Checkable ) )
-        {
-            var state = PrintCommandState( command.Id );
-            ShowCommandToggle( command.Id, state, PrintSettingTip( command, state ) );
-        }
+    private void ShowPrintRibbonState() => PrintRibbon.Refresh( Printing, Commands, ShowCommandToggle );
 
-        ShowPrintRibbonFields();
-    }
-
-    /// <summary>
-    /// Issue #443 (engine-not-applied status, no fake effect) and #442 (tooltips): a command whose setting the print does not
-    /// apply yet says so beside its name, and beside its state where it shows one; null for any other command.
-    /// </summary>
-    private static string? PrintSettingTip( PrintRibbonCommand command, bool? state = null )
-    {
-        if ( command.Waiting is not null || command.Binding.Setting is not { } definition || PrintSettingText.Effect( definition ) is not { } effect )
-            return null;
-        var named = CommandTip( command.Id, command.Title );
-        return UiText.Format( ControlsText.TwoPartDetail, state is { } on ? UiText.Format( ControlsText.TwoPartDetail, named, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : named, effect );
-    }
-
-    private bool? PrintCommandState( string id ) => _printCommands.TryGetValue( id, out var command ) ? Printing.CommandState( command ) : null;
+    private bool? PrintCommandState( string id ) => PrintRibbon.Commands.TryGetValue( id, out var command ) ? Printing.CommandState( command ) : null;
 
     private void RevealPrintSettings( PrintSettingCategory category, string? key )
     {
@@ -131,7 +104,7 @@ public sealed partial class StudioWindow
     private void RegisterPrintCommands()
     {
         ContentControlsChanged += ShowProjectPrintProfile;
-        Printing.RegisterCommands( _commandRouter, _printCommands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
+        Printing.RegisterCommands( _commandRouter, PrintRibbon.Commands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
         RegisterTransformRuleCommands();
         RegisterPreparationReviewCommands();
     }

@@ -1658,10 +1658,12 @@ when Lexicon is absent. Reading has no dependency on Lexicon.
 
 Print supplies one `RibbonPage<PrintRibbonLayout>` for each setting group.
 The page carries the layout the inspector follows. Each visual group
-preserves the large actions and compact rows of the Core registry.
-Studio binds each `RibbonControl<PrintRibbonPlacement>` to its existing
-field or command, including the disabled reason, tooltip and accessible
-name. The workspace package requires neither Avalonia nor the print engine.
+preserves the large actions and compact rows defined in PrintModel.
+Studio passes each `RibbonControl<PrintRibbonPlacement>` to PrintSetup.
+Its per-window `PrintRibbonView` selects a field or button, applies the accessible
+name and explains disabled commands and settings the engine ignores.
+The host supplies button factories, placement tracking and shortcut text.
+The workspace package requires neither Avalonia nor the print engine.
 Omitting it removes the five pages and leaves the command router intact.
 
 Compare supplies Sources, Comparison, Typography, Changes, Review and

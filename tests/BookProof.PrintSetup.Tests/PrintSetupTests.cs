@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -96,6 +97,33 @@ public sealed class PrintSetupTests
             Assert.True( commands.Select( command => command.Binding ).SequenceEqual( PrintRibbons.Commands ), $"Ribbon bindings in {language}" );
             Assert.True( commands.Single( command => command.Id == "print-profile" ).Title == _module.Texts.GetString( "PrintCommandProfile", CultureInfo.CurrentUICulture ), $"Current profile command language in {language}" );
         }
+    }
+
+    // #442, #443, #700. Print placements keep accessible titles and refusal details without a desktop window.
+    [ AvaloniaFact ]
+    public void PrintRibbonUsesHostButtonsAndExplainsUnavailableSettings()
+    {
+        LoadPrintStyles();
+        Dictionary<string, Control> fields = new();
+        Button large = new();
+        Button small = new();
+        Button icon = new();
+        PrintRibbonView ribbon = new( () => throw new InvalidOperationException(), fields.Add,
+            _ => large, _ => small, _ => icon, ( _, title, _ ) => title );
+        Assert.Same( large, ribbon.Create( new( "print-contents", PrintRibbonSize.Large ) ) );
+        Assert.Same( small, ribbon.Create( new( "print-toc-detection", PrintRibbonSize.Small ) ) );
+        Assert.Equal( ribbon.Commands[ "print-toc-detection" ].Title, AutomationProperties.GetName( small ) );
+        Assert.Same( icon, ribbon.Create( new( "print-document", PrintRibbonSize.Icon ) ) );
+        Assert.Equal( ribbon.Commands[ "print-document" ].Waiting, ToolTip.GetTip( icon ) );
+        Assert.True( ToolTip.GetShowOnDisabled( icon ) );
+
+        ribbon.Create( new( "print-copies", PrintRibbonSize.Field ) );
+        var copies = Assert.IsType<NumericUpDown>( fields[ "print-copies" ] );
+        var command = ribbon.Commands[ "print-copies" ];
+        Assert.Equal( command.Title, AutomationProperties.GetName( copies ) );
+        Assert.EndsWith( PrintSettingText.Effect( command.Binding.Setting! ), Assert.IsType<string>( ToolTip.GetTip( copies ) ), StringComparison.Ordinal );
+        Assert.Same( small, ribbon.Decorate( "unrelated", small ) );
+        Assert.Equal( ribbon.Commands[ "print-toc-detection" ].Title, AutomationProperties.GetName( small ) );
     }
 
     // #700, #658. Layout changes must reuse the portable preview even without a desktop print engine.

@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
         List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle, ShellText.Panels ),
             .. _panelToggles.Aliases( ToolTitle, ShellText.View ),
             .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ),
-            .. _printCommands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];
+            .. PrintRibbon.Commands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];
         if ( Session.Project.After is { } book )
         {
             extra.AddRange( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );

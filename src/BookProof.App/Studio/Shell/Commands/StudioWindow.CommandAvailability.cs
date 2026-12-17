@@ -8,7 +8,13 @@ public sealed partial class StudioWindow
     internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
 
     private CommandPlacements PlacedCommands => field ??= new( _commandRouter, Commands,
-        ( id, name, active ) => UiText.Format( ControlsText.TwoPartDetail, CommandTip( id, name ), active ? UiText.CommandStateOn : UiText.CommandStateOff ) );
+        ( id, name, active ) => DescribeCommandState( id, name, active ) );
+
+    private static string DescribeCommandState( string id, string name, bool? active )
+    {
+        var tip = CommandTip( id, name );
+        return active is { } on ? UiText.Format( ControlsText.TwoPartDetail, tip, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : tip;
+    }
 
     private void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string>? help = null ) => PlacedCommands.Refresh( ids, help );
 

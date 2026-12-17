@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     }
 
     private void ShowPrintPreviewState() =>
-        Printing.RefreshPreviewCommands( _printCommands.Values,
+        Printing.RefreshPreviewCommands( PrintRibbon.Commands.Values,
             ( id, active ) => ShowCommandToggle( id, active ),
             command => UpdateCommandAvailability( [ command.Id ], id => CommandTip( id, command.Title ) ) );
 }

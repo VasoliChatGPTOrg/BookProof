@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
 
         public Button Named( string name, Button button ) => window.Named( name, button );
 
-        public Button Decorate( string id, Button button ) => window._printCommands.ContainsKey( id ) ? window.Titled( button ) : button;
+        public Button Decorate( string id, Button button ) => window.PrintRibbon.Decorate( id, button );
 
         public string? Help( string id ) => id == "accept" ? ReviewText.AcceptKeepsTheRevision : null;
 
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
         RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.IssueCount } => _proofingCounter,
         RibbonControl<ViewRibbonField> { Placement: ViewRibbonField.Appearance } => AppearanceGallery(),
         RibbonControl<ViewRibbonField> { Placement: ViewRibbonField.PanelToggles } => PanelToggleControls(),
-        RibbonControl<PrintRibbonPlacement> print => PrintPlaced( print.Placement ),
+        RibbonControl<PrintRibbonPlacement> print => PrintRibbon.Create( print.Placement ),
         RibbonField { Kind: RibbonFieldKind.ComparisonOptions } => CompareOptionsMenu(),
         RibbonField { Kind: RibbonFieldKind.ChangePosition } => _changePosition,
         RibbonField field => CreateReadingField( field.Kind ),
