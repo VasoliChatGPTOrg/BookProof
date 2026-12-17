@@ -1682,8 +1682,16 @@ owning thread, keeps invalid drafts available to raw search, and skips
 them for rendered search. Outline matching runs on immutable inputs
 without copying a book's image and font resources. The host still owns
 the rendered search queue, result presentation and editing operations.
-The remaining migration of Find, indexing and cross-workspace history
-is tracked in #684.
+
+The shell opens the palette, runs commands and supplies the installed
+provider stream. Navigation owns the document query and the lifetime
+of its results. A provider failure preserves completed groups only in
+the originating session. Find and Search Everywhere both resolve a
+comparison row again after moving focus to Changes. Only Search
+Everywhere can clear the Changes text filter to reveal a hidden row.
+The editor supplies replacement preview and undo independently, so a
+read-only host can navigate without installing an editor. See #684
+for the remaining indexing and cross-workspace history checks.
 
 Against `90fc174f`, the affected host files fall from 3,087 to 2,021
 syntax tokens and 366 to 247 code lines. Their 95th percentile falls

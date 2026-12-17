@@ -5,7 +5,7 @@ using Vipl.BookProof.Ribbon;
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>The active document, comparison panel and navigation operations shared by search hosts.</summary>
-public interface IFindPanelHost
+public interface IFindPanelHost : ISearchResultHost
 {
     EditingSession Session { get; }
     ReviewAnalysis Analysis { get; }
@@ -13,7 +13,6 @@ public interface IFindPanelHost
     bool Closed { get; }
     bool Writing { get; }
     bool PanelSelected { get; }
-    int DelayMilliseconds { get; }
 
     IDisposable ReportSearch( Action cancel );
 
@@ -21,18 +20,11 @@ public interface IFindPanelHost
 
     void FilterChanges( string query );
 
-    IEnumerable<TextChange> Changes { get; }
     object? ChangeFilter { get; }
 
     ( string Title, string Detail ) Describe( TextChange change );
 
-    Task FocusChangesAsync();
-
-    void SelectChange( TextChange change );
-
     void Report( string message );
-
-    Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books );
 }
 
 /// <summary>Coordinates query changes, cancellation and navigation for one Find panel.</summary>
@@ -225,18 +217,11 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
                     await host.OpenMatchAsync( hit, snapshot.Books );
                     return;
                 case TextChange change:
-                    var current = host.Changes.FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
-                    if ( current is null )
+                    await PlaceNavigation.OpenChangeAsync( host, change, () => ReferenceEquals( ActiveFind?.Current, snapshot ), () =>
                     {
                         Queue( true );
                         host.Report( NavigationText.SearchResultsChangedRunFindAgain );
-                        return;
-                    }
-                    await host.FocusChangesAsync();
-                    if ( ReferenceEquals( ActiveFind?.Current, snapshot ) )
-                    {
-                        host.SelectChange( current );
-                    }
+                    } );
                     break;
             }
         }

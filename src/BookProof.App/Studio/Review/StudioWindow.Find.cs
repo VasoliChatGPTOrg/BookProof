@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
 
     private void QueueFind( bool force = false ) => FindController.Queue( force );
 
-    private sealed class FindHost( StudioWindow window ) : IFindPanelHost
+    private sealed class FindHost( StudioWindow window ) : IFindPanelHost, IPlaceNavigationHost
     {
         public EditingSession Session => window.Session;
 
@@ -94,7 +94,25 @@ public sealed partial class StudioWindow
 
         public void Report( string message ) => window.GlobalStatus.Text = message;
 
-        public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books ) => window.NavigateSourceMatchAsync( hit, books );
+        public EditingSession? AvailableSession => Closed ? null : Session;
+
+        public void ClearChangeQuery()
+        {
+            if ( string.IsNullOrEmpty( window._navigation.Changes.Query.Text ) )
+                return;
+            window._navigation.Changes.Query.Text = "";
+            window.FilterLiveChanges( false );
+        }
+
+        public void SearchFailed( Exception exception ) => Report( window.OperationFailure( exception, NavigationText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed );
+
+        public void Unavailable() => Report( UiText.SearchEverywherePlaceUnavailable );
+
+        public void ChangeHidden() => Report( UiText.SearchEverywhereChangeHidden );
+
+        public Task OpenLocationAsync( DocumentLocation location, Func<bool> current ) => window.OpenExplorerLocationAsync( location, current );
+
+        public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books ) => window.NavigateSourceMatchAsync( hit, books );
     }
 
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )
