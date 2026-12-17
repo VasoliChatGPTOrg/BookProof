@@ -1,9 +1,9 @@
-using Vipl.BookProof.Notes.Localization;
 using System.Globalization;
 using System.Net;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.Notes.Localization;
 
 namespace Vipl.BookProof.Notes;
 

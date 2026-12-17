@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Notes;
 
 /// <summary>Immutable source and resource identities for describing a note without touching live books or drafts.</summary>

@@ -1,4 +1,5 @@
 using Vipl.BookProof.Notes.Localization;
+
 namespace Vipl.BookProof.Notes;
 
 /// <summary>Stages reciprocal note and index edits through the shared undoable revision transaction.</summary>
