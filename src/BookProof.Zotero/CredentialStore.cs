@@ -1,4 +1,5 @@
 using Vipl.BookProof.Zotero.Localization;
+
 namespace Vipl.BookProof.Zotero;
 
 /// <summary>Whether a credential store can keep a secret after the application closes, and if not, why.</summary>

@@ -1,5 +1,5 @@
-using Vipl.BookProof.Zotero.Localization;
 using System.Globalization;
+using Vipl.BookProof.Zotero.Localization;
 
 namespace Vipl.BookProof.Zotero;
 

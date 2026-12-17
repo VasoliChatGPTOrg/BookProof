@@ -1,7 +1,6 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
-using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Review;
 

@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
-using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Review;
 

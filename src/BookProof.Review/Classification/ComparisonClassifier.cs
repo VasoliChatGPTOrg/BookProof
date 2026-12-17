@@ -1,5 +1,3 @@
-using Vipl.BookProof.ReviewEngine;
-
 namespace Vipl.BookProof.Review;
 
 /// <summary>Describes observable differences separately from the editable text-hunk queue.</summary>

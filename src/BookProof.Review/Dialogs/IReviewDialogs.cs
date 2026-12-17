@@ -1,5 +1,3 @@
-using Vipl.BookProof.ReviewEngine;
-
 namespace Vipl.BookProof.Review;
 
 /// <summary>Creates the Review views and requests their typed results from the current platform.</summary>
