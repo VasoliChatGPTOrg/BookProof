@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Reflection;
 using System.Text.Json;
 using Xunit;
@@ -22,25 +21,8 @@ public sealed partial class MetricsTests : IDisposable
         return path;
     }
 
-    private async Task<string> Run( int expected, string command, params string[] arguments )
-    {
-        var start = new ProcessStartInfo( command )
-        {
-            WorkingDirectory = _root.FullName,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true
-        };
-        foreach ( var argument in arguments )
-        {
-            start.ArgumentList.Add( argument );
-        }
-        using var process = Process.Start( start )!;
-        var output = process.StandardOutput.ReadToEndAsync();
-        var error = process.StandardError.ReadToEndAsync();
-        await process.WaitForExitAsync( TestContext.Current.CancellationToken );
-        Assert.True( expected == process.ExitCode, await error + await output );
-        return await output;
-    }
+    private Task<string> Run( int expected, string command, params string[] arguments ) =>
+        Repository.RunAsync( _root.FullName, expected, command, arguments );
 
     private async Task Baseline()
     {

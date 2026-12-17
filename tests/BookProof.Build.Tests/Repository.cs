@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using System.Reflection;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Xunit;
 
 namespace Vipl.BookProof.Build.Tests;
 
@@ -13,4 +15,24 @@ internal static class Repository
 
     internal static CompilationUnitSyntax Parse( string project, string file ) =>
         SyntaxFactory.ParseCompilationUnit( File.ReadAllText( Source( project, file ) ) );
+
+    internal static async Task<string> RunAsync( string directory, int expected, string command, params string[] arguments )
+    {
+        var start = new ProcessStartInfo( command )
+        {
+            WorkingDirectory = directory,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        foreach ( var argument in arguments )
+        {
+            start.ArgumentList.Add( argument );
+        }
+        using var process = Process.Start( start )!;
+        var output = process.StandardOutput.ReadToEndAsync();
+        var error = process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync( TestContext.Current.CancellationToken );
+        Assert.True( expected == process.ExitCode, await error + await output );
+        return await output;
+    }
 }
