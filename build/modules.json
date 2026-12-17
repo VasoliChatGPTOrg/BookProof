@@ -823,11 +823,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.Zotero.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.References", "BookProof.Module.Preferences", "BookProof.Module.Generators", "BookProof.Module.UI"],
-      "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
