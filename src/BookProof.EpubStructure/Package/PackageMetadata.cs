@@ -1,6 +1,6 @@
-using Vipl.BookProof.EpubNavigation.Localization;
 using System.Xml;
 using System.Xml.Linq;
+using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.EpubStructure;
 
