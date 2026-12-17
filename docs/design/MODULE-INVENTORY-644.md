@@ -213,7 +213,7 @@ exact member counts, and are context rather than targets.
 
 `BookProof.slnx` contains Core, App, Generators, Print and the two main test
 projects. The single-view projects are built by path (TD-45).
-`tests/ci/test_architecture.py` already enforces three rules: Core references
+`ProjectPolicyTests` enforces the following rules. Core references
 no UI or native rendering package, every generator edge is analyzer-only, and
 no source folder has more than 12 files.
 
@@ -2835,9 +2835,8 @@ before its code can leave Core and App.
   `IStudioDialogs` in App. The smallest shared UI set is about 1,010
   lines: `StudioDialog`, `StudioControls`, `StudioClasses`,
   `StudioLayout` and `EventWork`.
-- `Themes/StudioClasses.cs` is pinned to App by AGENTS.md and
-  `tests/ci/test_architecture.py` (TD-30 #529). Moving it is a
-  specification change that needs the owner's approval.
+- The shared UI package owns `Themes/StudioClasses.cs`.
+  `StudioPolicyTests` verifies its selectors, markers and prefixes (TD-30 #529).
 
 **Size.** The App side is 35 files and 3,638 lines that use 77
 `StudioWindow` members. 280 of 3,699 `UiText` entries are read only by

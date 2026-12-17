@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xunit;
@@ -70,6 +71,22 @@ public sealed class PrintEngineTests
         Assert.Equal( "'$(BookProofBuildingModule)' == 'BookProof.Module.Print'", group.Attribute( "Condition" )?.Value );
         Assert.Equal( [ "MimeKit.Core", "PeachImage", "System.Security.Cryptography.Pkcs" ],
             project.Descendants( "PackageReference" ).Select( item => item.Attribute( "Include" )?.Value ).Order( StringComparer.Ordinal ) );
+    }
+
+    // #663. Evaluate the fork's conditional package pins for the target that the Print module actually builds.
+    [ Fact ]
+    public async Task PrintResolvesTheSameVersionsAsTheFork()
+    {
+        var project = Project( "Print" );
+        var target = project.Descendants( "TargetFramework" ).Single().Value;
+        var output = await RunAsync( Root, 0, "dotnet", "msbuild", $"{Fork}/src/Directory.Packages.props", "-nologo",
+            $"-p:TargetFramework={target}", "-getItem:PackageVersion" );
+        var pins = JsonElement.Parse( output ).GetProperty( "Items" ).GetProperty( "PackageVersion" ).EnumerateArray()
+            .ToDictionary( item => item.GetProperty( "Identity" ).GetString()!, item => item.GetProperty( "Version" ).GetString() );
+        foreach ( var package in project.Descendants( "PackageReference" ) )
+        {
+            Assert.Equal( pins[ package.Attribute( "Include" )!.Value ], package.Attribute( "Version" )?.Value );
+        }
     }
 
     [ Fact ]

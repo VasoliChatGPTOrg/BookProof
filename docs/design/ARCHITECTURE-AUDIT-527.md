@@ -145,7 +145,7 @@ These boundaries already meet the principle. Findings should not erode them.
   revision transaction. For example,
   `Core/Editing/Transactions/EditingSession.PageMarkers.cs` composes
   `SourcePageMarkers` and `PageMarkerReferences` inside
-  `RevisionTransactionAsync`. `tests/ci/test_architecture.py` enforces the
+  `RevisionTransactionAsync`. `StudioPolicyTests` enforces the
   Core dependency direction.
 - **Immutable plans across the worker boundary.** `RefreshCitationsAsync`
   (`References/StudioWindow.CitationRefresh.cs`) prepares a

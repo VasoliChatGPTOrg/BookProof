@@ -65,7 +65,7 @@ public sealed class UiTests
     }
 
     // TD-30 (#529): each style class, marker and prefix is one distinct lowercase name, so two members never ask for the
-    // same selector under different purposes. tests/ci/test_architecture.py checks the selectors and readers of each name.
+    // same selector under different purposes. StudioPolicyTests checks the selectors and readers of each name.
     [ Fact ]
     public void DistinctStyleClasses()
     {
