@@ -1,14 +1,17 @@
+using Xunit;
+
 namespace Vipl.BookProof.BlockEditing.Tests;
 
 // #650 and #667. The original #351 cases and selection directions now run with the block editing engine.
-internal sealed partial class BlockEditingSuite
+public sealed partial class BlockEditingSuite
 {
-    private async Task DesignBreaks()
+    [ Fact( DisplayName = "Contextual Design breaks preserve local XHTML structure and whitespace" ) ]
+    public void PreservesBreakContext()
     {
         // Issue #351 (context decision matrix), introduced by 34e72858: Enter and Shift-Enter in headings, links, lists, quotes,
         // definition lists, table cells, containers, captions and pre keep the local XHTML structure and whitespace. Issue #500
         // (TD-53): its unchanged cases run through DesignBreakTest, which it shares with the selection test after it.
-        await DesignBreakTest( "Contextual Design breaks preserve local XHTML structure and whitespace",
+        DesignBreakTest(
             [
                 ( "<h2 id='a'>|Text</h2>", false, "<p></p><h2 id='a'>Text</h2>" ),
                 ( "<h2 id='a'>Text|</h2>", false, "<h2 id='a'>Text</h2><p></p>" ),
@@ -26,11 +29,16 @@ internal sealed partial class BlockEditingSuite
                 ( "<figure><figcaption>A|B</figcaption></figure>", false, "<figure><figcaption>A<br/>B</figcaption></figure>" ),
                 ( "<pre> A|B</pre>", false, "<pre> A\nB</pre>" )
         ] );
+    }
+
+    [ Fact( DisplayName = "A Design break replaces a selection inside one block or across two blocks and leaves the caret after the break" ) ]
+    public void ReplacesSelections()
+    {
         // Issue #351: Enter and Shift-Enter first delete a selection, across blocks through the range edit of #348, and then
         // break at the caret that remains. Issue #500 (TD-53): the break reads the source again after each deletion in a loop
         // instead of calling itself; this pins a selection inside one block and one across two blocks, in both directions, to
         // the results of the recursive version.
-        await DesignBreakTest( "A Design break replaces a selection inside one block or across two blocks and leaves the caret after the break",
+        DesignBreakTest(
             [
                 ( "<p id='a'>Alpha [Beta ]Gamma</p>", false, "<p id='a'>Alpha </p><p >Gamma</p>" ),
                 ( "<p id='a'>Alpha [Beta] Gamma</p>", true, "<p id='a'>Alpha <br/> Gamma</p>" ),
@@ -39,12 +47,11 @@ internal sealed partial class BlockEditingSuite
     }
 
     /// <summary>
-    /// Registers a test that wraps each fragment in an XHTML document, breaks the document at the marks of the fragment and
+    /// Wraps each fragment in an XHTML document, breaks the document at the marks of the fragment and
     /// checks the broken source and a collapsed caret before its end. A '|' marks a caret; '[' and ']' mark a selection, which
     /// is broken from each end. Issue #500 (TD-53): it owns the checks that the contextual and the selection break tests repeated.
     /// </summary>
-    private Task DesignBreakTest( string name, ( string Fragment, bool Soft, string Expected )[] cases ) => Test( name,
-        () =>
+    private static void DesignBreakTest( ( string Fragment, bool Soft, string Expected )[] cases )
     {
         const string begin = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contexts</title></head><body>";
         const string finish = "</body></html>";
@@ -54,13 +61,12 @@ internal sealed partial class BlockEditingSuite
             ( int Anchor, int Active )[] directions = start == end ? [ ( start, end ) ] : [ ( start, end ), ( end, start ) ];
             foreach ( var ( anchor, active ) in directions )
             {
-                var result = SourceParagraphKeys.Break( clean, anchor, active, soft );
-                Check( result.Text == begin + expected + finish, result.Text );
-                Check( result.Anchor == result.Active && result.Active < result.Text.Length, result.Text );
+                var result = SourceParagraphKeys.Break( clean, anchor, active, soft, ct: TestContext.Current.CancellationToken );
+                Assert.Equal( begin + expected + finish, result.Text );
+                Assert.True( result.Anchor == result.Active && result.Active < result.Text.Length, result.Text );
             }
         }
-        return Task.CompletedTask;
-    } );
+    }
 
     /// <summary>Removes the caret mark '|', or the selection marks '[' and ']', and returns the text with the marked range.</summary>
     private static ( string Text, int Start, int End ) WithoutBreakMarks( string marked )

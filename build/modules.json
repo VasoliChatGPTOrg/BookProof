@@ -376,11 +376,11 @@
       "project": "src/BookProof.BlockEditing/BookProof.BlockEditing.csproj",
       "assets": ["lib/net11.0/BookProof.BlockEditing.dll"],
       "dependencies": ["BookProof.Module.Core"],
-      "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.BlockEditing.Tests/BookProof.BlockEditing.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
