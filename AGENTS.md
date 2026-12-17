@@ -114,6 +114,8 @@
 
 ## Semantic C# investigation and refactoring
 
+- Follow the repository-local [semantic-tooling-first skill](.agents/skills/semantic-tooling-first/SKILL.md) throughout development, including languages and tooling beyond C#.
+
 - Prefer symbol-aware IDE/LSP tools and Roslyn-based queries to reading large
   sets of C# files into agent context. Start from the owning module/project and
   relevant specification, then obtain declarations, references, implementations,
