@@ -1,8 +1,8 @@
-using Vipl.BookProof.BookModel.Localization;
-using System.Xml.Linq;
 using System.Globalization;
 using System.Text;
 using System.Xml;
+using System.Xml.Linq;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.BookModel;
 
@@ -38,7 +38,7 @@ public static class SourceText
 
     public static void ValidateXhtml( string source )
     {
-        using var reader = SourceText.ReadXml( source );
+        using var reader = ReadXml( source );
         var document = XDocument.Load( reader );
         if ( document.Root?.Name != XName.Get( HtmlTags.Html, XmlNamespaces.Xhtml ) )
         {
@@ -97,7 +97,7 @@ public static class SourceText
     public static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
     {
         var updated = Splice( source, ordered, cancellationToken );
-        SourceText.ValidateXhtml( updated );
+        ValidateXhtml( updated );
         return updated;
     }
 

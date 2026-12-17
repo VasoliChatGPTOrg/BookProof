@@ -1,8 +1,8 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.BookModel;
 

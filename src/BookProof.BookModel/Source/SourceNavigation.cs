@@ -1,5 +1,5 @@
-using Vipl.BookProof.BookModel.Localization;
 using AngleSharp.Html.Parser;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.BookModel;
 

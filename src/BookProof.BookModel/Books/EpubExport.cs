@@ -1,4 +1,5 @@
 using Vipl.BookProof.BookModel.Localization;
+
 namespace Vipl.BookProof.BookModel;
 
 /// <summary>Writes a reviewed EPUB copy without replacing a known input or project.</summary>

@@ -1,4 +1,3 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -6,6 +5,7 @@ using System.Xml;
 using System.Xml.Linq;
 using AngleSharp;
 using AngleSharp.Dom;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.BookModel;
 
