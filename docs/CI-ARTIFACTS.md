@@ -143,7 +143,16 @@ have their own inspection before test execution. The Debug bootstrap exists only
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate
 to downstream module fingerprints. On a full verified cache hit, each module job skips the SDK and inspection tools, and a final job verifies the complete composition. Receipts and the composition lock record the
 source commit, input fingerprint and SHA-256 of the tested package. Cache reuse retains the package's
-original source commit. The package must contain each declared runtime or analyzer asset at its
+original source commit.
+
+Edits to tests, shared fixtures and the test host invalidate verification for their declared consumers while keeping package versions stable.
+The worker can reuse the binary only after checking the source fingerprint, upstream package hashes,
+archive hash, metadata and contents. It then reruns cleanup, InspectCode, Qodana, CodeQL and the tests
+against that archive. The summary identifies the earlier source commit. Promotion records the new
+verification fingerprint only after the checks pass. Shared production inputs and policy changes still invalidate
+the binary and its downstream consumers.
+
+The package must contain each declared runtime or analyzer asset at its
 expected NuGet path. Each package must also carry exactly one root copy of the module README,
 license and third-party notices. Package promotion, cache reuse and platform restore compare
 their bytes with the checkout and check the NuGet readme and license expression. The three

@@ -106,10 +106,14 @@ function plan(registry, files) {
     visiting.add(key);
     const entry = modules.get(key);
     const resolved = dependencies(entry);
-    const source = select([posix.dirname(entry.project), ...entry.tests.map(test => posix.dirname(test.project)),
-      ...(entry.inputs ?? []).map(safe), ...globalInputs]);
+    const inputs = (entry.inputs ?? []).map(safe);
+    const shared = [posix.dirname(entry.project), ...globalInputs];
+    const source = select([...shared, ...inputs, ...entry.tests.map(test => posix.dirname(test.project))]);
     const fingerprint = digest({module: entry, files: source, dependencies: resolved});
-    const item = {...entry, fingerprint, version: entry.version + '-ci.h' + fingerprint.slice(0, 32),
+    // #670. Fixtures and the test host are consumed only by test projects.
+    const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
+    const binary = digest({module: entry, files: select([...shared, ...production]), dependencies: resolved});
+    const item = {...entry, fingerprint, binary, version: entry.version + '-ci.h' + binary.slice(0, 32),
       resolved_dependencies: resolved, submodules: pins(source)};
     result.set(key, item);
     visiting.delete(key);

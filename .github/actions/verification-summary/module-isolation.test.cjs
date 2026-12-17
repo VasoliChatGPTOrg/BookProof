@@ -68,7 +68,8 @@ function change(path, data, expected) {
   const changed = after.modules.filter((entry, index) => entry.version !== original.modules[index].version).map(item => item.id);
   assert.deepEqual(new Set(changed), expected, path);
   for (const [index, contract] of after.contracts.entries()) {
-    assert.equal(contract.key !== original.contracts[index].key, contract.dependencies.some(name => expected.has(name)), contract.id);
+    assert.equal(contract.key !== original.contracts[index].key, contract.dependencies.some(name => expected.has(name)) ||
+      (contract.inputs ?? []).includes(posix.dirname(path)), contract.id);
   }
   return after;
 }
@@ -86,16 +87,26 @@ for (const entry of registry.modules) {
     assert.equal(entry.project, 'src/' + project + '/' + project + '.csproj');
     assert.deepEqual(entry.tests.map(test => test.project), ['tests/' + project + '.Tests/' + project + '.Tests.csproj']);
     const expected = consumers([name]);
-    for (const item of [entry, ...entry.tests]) {
-      change(posix.dirname(item.project) + '/Nested/Change.cs', ['100644', 'changed'], expected);
+    change(posix.dirname(entry.project) + '/Nested/Change.cs', ['100644', 'changed'], expected);
+    // #670. Only the owner's test evidence expires. Downstream versions stay pinned.
+    for (const item of entry.tests) {
+      const after = change(posix.dirname(item.project) + '/Nested/Change.cs', ['100644', 'changed'], new Set());
+      const expired = after.modules.filter((m, i) => m.fingerprint !== original.modules[i].fingerprint);
+      assert.deepEqual(expired.map(m => m.id), [entry.id]);
     }
   });
 }
 
 // #659 and #663. Shared fixtures only invalidate their consumers. A changed notice affects all packages.
 test('fixtures, shared notices and submodule pins have separate scopes', () => {
-  change('tests/BookProof.Zotero.TestFixtures/ZoteroTestResponse.cs', ['100644', 'changed'], consumers(['Zotero']));
-  change('tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs', ['100644', 'changed'], consumers(['UI']));
+  for (const path of ['tests/BookProof.Zotero.TestFixtures/ZoteroTestResponse.cs',
+    'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs', 'build/test-host/Test.props']) {
+    const after = change(path, ['100644', 'changed'], new Set());
+    const expired = after.modules.filter((m, i) => m.fingerprint !== original.modules[i].fingerprint);
+    const owners = registry.modules.filter(m => m.inputs?.includes(posix.dirname(path)));
+    assert.ok(owners.length);
+    assert.deepEqual(new Set(expired.map(m => m.id)), new Set(owners.map(m => m.id)));
+  }
   change('THIRD-PARTY-NOTICES.md', ['100644', 'changed'], new Set(dependencies.keys()));
   change('Directory.Build.targets', ['100644', 'changed'], new Set(dependencies.keys()));
   const print = change('external/PeachPDF', ['160000', 'changed'], consumers(['Print']));

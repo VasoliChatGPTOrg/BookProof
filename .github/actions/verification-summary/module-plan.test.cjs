@@ -97,3 +97,20 @@ test('contract fixtures invalidate only their own contract, package fixtures pro
   contract.inputs = ['../secrets'];
   assert.throws(() => build({}), /Unsafe/);
 });
+
+// #670. Editing private tests invalidates their receipt without changing dependent package versions.
+test('private test edits preserve the binary dependency graph', () => {
+  const modules = ['A', 'B'].map(name => ({id: 'BookProof.Module.' + name, version: '1.0.0',
+    project: 'src/' + name + '/Library.csproj', tests: [{project: 'tests/' + name + '/Test.csproj', kind: 'test'}]}));
+  modules[1].dependencies = [modules[0].id];
+  const files = Object.fromEntries(modules.flatMap(m => [m.project, m.tests[0].project]).map(file => [file, ['100644', 'a']]));
+  const snapshot = () => plan({schema: 1, modules}, files).modules;
+  const [original, downstream] = snapshot();
+  files['tests/A/Case.cs'] = ['100644', 'changed'];
+  const [edited, consumer] = snapshot();
+  assert.notEqual(edited.fingerprint, original.fingerprint);
+  assert.equal(edited.version, original.version);
+  assert.deepEqual(consumer, downstream);
+  files['src/A/Impl.cs'] = ['100644', 'changed'];
+  assert.notEqual(snapshot()[1].version, downstream.version);
+});

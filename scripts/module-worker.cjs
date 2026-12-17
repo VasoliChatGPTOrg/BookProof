@@ -62,16 +62,25 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       '### ' + owner + ' timings', '', 'Each phase runs on one runner. Setup and cache operations are excluded.', '',
       '| Scope | Phase | Seconds | Runner minutes | Outcome |', '| --- | --- | ---: | ---: | --- |', ''
     ].join('\n'));
-    inspect('source');
+    const reused = store('retest');
     const flags = ['-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + owner];
-    time('source', 'Release build', () => run('dotnet', 'build', entry.project, ...flags));
     let hash;
-    time('source', 'Pack and verify', () => {
-      run('dotnet', 'pack', entry.project, '--no-build', '-p:BuildProjectReferences=false',
+    if (reused) {
+      if (!/^[a-f0-9]{40}$/.test(reused)) throw new Error('Invalid package source revision');
+      time('source', 'Verify cached binary', () => {
+        hash = store('candidate', reused);
+      });
+      if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, 'retested_source=' + reused + '\n');
+    } else {
+      inspect('source');
+      time('source', 'Release build', () => run('dotnet', 'build', entry.project, ...flags));
+      time('source', 'Pack and verify', () => {
+        run('dotnet', 'pack', entry.project, '--no-build', '-p:BuildProjectReferences=false',
         '-p:RepositoryUrl=' + repository, '-p:RepositoryType=git', '-p:RepositoryCommit=' + commit,
         '-o', join(work, 'feed'), ...flags);
-      hash = store('candidate', commit);
-    });
+        hash = store('candidate', commit);
+      });
+    }
     inspect('tests');
     for (const [index, test] of entry.tests.entries()) {
       const scope = 'test project ' + (index + 1);
@@ -79,13 +88,13 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       time(scope, 'Release build', () => run('dotnet', 'build', test.project, ...flags, packageTest));
       time(scope, 'Run tests', () => run('dotnet', 'test', test.project, '-c', 'Release', '--no-build', flags.at(-1), packageTest));
     }
-    store('promote', commit, hash);
+    store('promote', reused || commit, hash);
   }
 
   function key(core) {
     const upstream = JSON.parse(store('upstream'));
     core.setOutput('filename', entry.id + '.' + entry.version + '.nupkg');
-    core.setOutput('key', digest({fingerprint: entry.fingerprint, upstream}));
+    core.setOutput('key', digest({binary: entry.binary, upstream}));
   }
 
   async function status(core) {

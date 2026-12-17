@@ -37,6 +37,7 @@ function fixture(t, defect) {
     calls.push([file, ...args]);
     if (file === 'git') return env.GITHUB_SHA;
     if (args[0].endsWith('.dll')) {
+      if (args[1] === 'retest') return defect === 'retest' ? 'b'.repeat(40) : '';
       if (args[1] === 'status') return String(defect === 'hit');
       return 'candidate-hash';
     }
@@ -106,3 +107,15 @@ for (const defect of ['patch', 'hint', 'failure']) {
     assert.match(readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8'), /failed \|/);
   });
 }
+
+// #670. Source reuse must leave the full test pipeline intact.
+test('a verified binary is retested without changing its origin', t => {
+  const {job, calls, env, root} = fixture(t, 'retest');
+  env.GITHUB_OUTPUT = join(root, 'output');
+  job.build();
+  assert.equal(readFileSync(env.GITHUB_OUTPUT, 'utf8').trim(), 'retested_source=' + 'b'.repeat(40));
+  assert.equal(calls.filter(call => call[1] === 'inspectcode').length, 1);
+  assert.equal(calls.filter(call => call[1] === 'test').length, 2);
+  assert.ok(!calls.some(call => call[1] === 'pack'));
+  assert.deepEqual(calls.at(-1).slice(-2), ['b'.repeat(40), 'candidate-hash']);
+});

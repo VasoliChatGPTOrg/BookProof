@@ -57,23 +57,39 @@ internal sealed partial class PackageStore
         File.Copy( Path.Combine( root, "BookProof.slnx.DotSettings" ), path + ".DotSettings", true );
     }
 
-    internal bool Cached( Module module )
+    internal bool Cached( Module module ) => CachedPackage( module, false ) is not null;
+
+    internal string? Retest( Module module ) => CachedPackage( module, true );
+
+    private string? CachedPackage( Module module, bool retest )
     {
         var path = Path.Combine( _cache, module.FileName );
         if ( !File.Exists( path ) || !File.Exists( path + ".json" ) )
         {
-            return false;
+            return null;
         }
         var dependencies = Upstream( module, false );
         try
         {
-            Verify( module, path, Receipt( path ), dependencies );
-            return true;
+            var receipt = Receipt( path );
+            if ( retest )
+            {
+                if ( module.Binary is not { Length: 64 } || module.Binary != receipt.Binary )
+                    return null;
+                // A prior test run can qualify only the immutable package for a fresh test run.
+                VerifyBinary( module, path, receipt, dependencies );
+                File.Copy( path, Path.Combine( Feed, module.FileName ), true );
+            }
+            else
+            {
+                Verify( module, path, receipt, dependencies );
+            }
+            return receipt.SourceCommit;
         }
         catch ( Exception error ) when ( error is JsonException or InvalidDataException or IOException or InvalidOperationException or System.Xml.XmlException )
         {
             Console.Error.WriteLine( $"Rejected cached package {module.Id}: {error.Message}" );
-            return false;
+            return null;
         }
     }
 
@@ -103,7 +119,7 @@ internal sealed partial class PackageStore
         Directory.CreateDirectory( _cache );
         var path = Path.Combine( _cache, module.FileName );
         File.Copy( Path.Combine( Feed, module.FileName ), path, true );
-        var receipt = new Evidence( module.Fingerprint, candidate, commit, dependencies );
+        var receipt = new Evidence( module.Fingerprint, candidate, commit, dependencies, module.Binary );
         File.WriteAllBytes( path + ".json", JsonSerializer.SerializeToUtf8Bytes( receipt, BuildJson.Default.Evidence ) );
     }
 }

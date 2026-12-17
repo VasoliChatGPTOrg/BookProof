@@ -6,7 +6,7 @@ const {parseArgs} = require('node:util');
 const {suffix, timing, outcome, verifiedOwners} = require('../.github/actions/verification-summary/modules.cjs');
 
 const quality = ['Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis'];
-const phases = new Set([...quality, 'Release build', 'Pack and verify', 'Run tests']);
+const phases = new Set([...quality, 'Release build', 'Pack and verify', 'Verify cached binary', 'Run tests']);
 const stage = /^(\S+Z) (BookProof\.Module\.[\w.-]+): (finished|failed) (source|tests|test project \d+) (.+) (?:in|after) (\d+\.\d+)s$/;
 const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '');
 
@@ -24,8 +24,9 @@ function events(log, owner) {
 }
 
 function complete(records) {
-  const required = new Set(['source Release build', 'source Pack and verify']);
-  for (const scope of ['source', 'tests']) for (const phase of quality) required.add(scope + ' ' + phase);
+  const retest = records.some(row => row.scope === 'source' && row.phase === 'Verify cached binary');
+  const required = new Set(retest ? ['source Verify cached binary'] : ['source Release build', 'source Pack and verify']);
+  for (const scope of retest ? ['tests'] : ['source', 'tests']) for (const phase of quality) required.add(scope + ' ' + phase);
   const projects = new Set(records.map(row => row.scope).filter(scope => scope.startsWith('test project ')));
   for (let i = 1; i <= projects.size; ++i) {
     required.add('test project ' + i + ' Release build');

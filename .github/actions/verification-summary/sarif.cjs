@@ -48,6 +48,10 @@ async function publish(core, inputs) {
   const header = ['Scope', 'Analyzer', 'Errors', 'Warnings', 'Notes / other', 'Total', 'Outcome'];
   const rows = [header.map(data => ({data, header: true}))];
   for (const [scope, name, file] of reports(inputs)) {
+    if (scope === 'source' && /^[a-f0-9]{40}$/.test(inputs.RETESTED_SOURCE)) {
+      rows.push([scope, name, '—', '—', '—', '—', 'Reused ' + inputs.RETESTED_SOURCE.slice(0, 12)]);
+      continue;
+    }
     if (!file || !fs.existsSync(file)) {
       rows.push([scope, name, '—', '—', '—', '—', 'No report']);
       continue;
@@ -61,7 +65,7 @@ async function publish(core, inputs) {
       rows.push([scope, name, '—', '—', '—', '—', 'Invalid']);
     }
   }
-  if (rows.slice(1).some(row => row.at(-1) !== 'Passed'))
+  if (rows.slice(1).some(row => row.at(-1) !== 'Passed' && !row.at(-1).startsWith('Reused ')))
     core.setFailed('Required analysis has findings or incomplete evidence.');
   await core.summary.addHeading('Static analysis', 2).addTable(rows).write();
 }

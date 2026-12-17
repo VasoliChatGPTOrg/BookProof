@@ -76,6 +76,7 @@ jobs:
         with:
           languages: csharp
       - name: Clean, inspect, build and test the module
+        id: worker
         if: steps.receipt.outputs.verified == 'false'
         env:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -86,6 +87,7 @@ jobs:
         uses: ./.github/actions/verification-summary
         with:
           module: ${{ inputs.module }}
+          retested-source: ${{ steps.worker.outputs.retested_source }}
       - name: Report coverage of the tested package
         if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' && hashFiles(format('.bookproof/module-reports/{0}/tests/*.trx', inputs.module)) != '' }}
         run: |
