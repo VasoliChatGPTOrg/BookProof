@@ -52,6 +52,12 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   GUI `Execute` helper fails at once on an identifier without a handler.
 - **Verification.** With these changes (main at 9236ff2b) the full four-shard GUI suite passed 885 of 885 top-level
   checks, so no other check executes an unregistered command.
+- **#427 Calibre parity matrix (8c4d9475).** `docs/design/CALIBRE-PARITY-427.md` maps all 113 `OptionRecommendation`
+  options of Calibre 9.19.0 (read from the Ubuntu package source, Calibre not run) to the 149-entry print settings
+  registry and its ribbon commands: 75 direct, 23 adapted, 13 superseded, 1 not applicable (`--timestamp`) and 1 gap.
+  Each row gives Calibre's default and source line. The gap is `--read-metadata-from-opf`: nothing imports an OPF
+  file into the output-only metadata overrides; it needs a follow-up issue in the Print area, which other runners are
+  changing today. The rest of #427 (six-ribbon workspace, inspector, previews) is not touched by this slice.
 
 The owner resumed this runner on issues after the modularization handoff. TD-87 was unassigned and not `active`.
 VasoliChatGPT asked on 2026-12-15 to reproduce each of the three load-sensitive checks before changing mechanics.
