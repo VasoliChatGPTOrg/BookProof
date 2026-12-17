@@ -44,11 +44,18 @@ public sealed partial class WorkflowTests
                         Assert.Equal( "needs.prepare.outputs.has_modules == 'true'", Field( steps[ restore ], "if" ) );
                         break;
                     case "intermodule-tests":
-                        var contract = Array.FindIndex( commands, command => command.Contains( "module_build.py contract --contract" ) );
-                        Assert.True( restore >= 0 && restore < contract && contract < build );
-                        Assert.Equal( 1, count );
-                        Assert.Contains( "dotnet publish tests/BookProof.Reading.Contracts", commands[ build ] );
-                        Assert.Contains( "-p:BookProofBuildingModule=contract.reading-edition", commands[ build ] );
+                        // #667. Exercise the locked packages before publishing the trimmed reader.
+                        var publish = Array.FindIndex( commands, command => command.Contains( "dotnet publish tests/BookProof.Reading.Contracts" ) );
+                        Assert.True( restore >= 0 && restore < build && build < publish );
+                        Assert.Equal( 2, count );
+                        Assert.Contains( "dotnet test", commands[ build ] );
+                        Assert.Contains( "-p:BookProofBuildingModule=contract.$CONTRACT_ID", commands[ build ] );
+                        Assert.Contains( "-p:BookProofBuildingModule=contract.reading-edition", commands[ publish ] );
+                        Assert.Contains( "-p:BookProofTrimReader=true", commands[ publish ] );
+                        var results = steps.FindIndex( step => Field( step, "name" ) == "Retain contract results" );
+                        Assert.True( build < results && results < publish );
+                        Assert.Contains( "steps.contract-test.outcome == 'failure'", Field( steps[ results ], "if" ) );
+                        Assert.EndsWith( "/*.trx", Field( steps[ results ][ "with" ], "path" ) );
                         break;
                     case "module-macos":
                         Assert.True( restore >= 0 && restore < build );

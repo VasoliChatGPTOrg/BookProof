@@ -857,21 +857,46 @@ jobs:
           dotnet-version: '11.0.100'
       - name: Identify the exact contract package inputs
         id: contract-key
+        uses: actions/github-script@v9
         env:
-          CONTRACT_ID: ${{ matrix.contract.id }}
-        run: |
-          key=$(python3 scripts/module_build.py contract-key --contract "$CONTRACT_ID")
-          echo "key=$key" >> "$GITHUB_OUTPUT"
+          CONTRACT: ${{ toJSON(matrix.contract) }}
+        with:
+          script: |
+            const {evidenceKey} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            core.setOutput('key', evidenceKey(JSON.parse(process.env.CONTRACT), modules));
       - name: Restore exact verified contract-test evidence
         id: contract-cache
         uses: actions/cache/restore@v5
         with:
-          path: .bookproof/contract-results/${{ matrix.contract.id }}.json
-          key: bookproof-contract-v2-${{ steps.contract-key.outputs.key }}
-      - name: Verify or run the declared contract against locked packages
+          path: .bookproof/contract-reports/${{ matrix.contract.id }}
+          key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
+      - name: Fetch declared contract fixtures
+        if: steps.contract-cache.outputs.cache-hit != 'true'
+        uses: actions/github-script@v9
+        env:
+          FIXTURES: ${{ toJSON(matrix.contract.submodules) }}
+        with:
+          script: |
+            const {checkoutFixtures} = require('./.github/actions/verification-summary/contracts.cjs');
+            await checkoutFixtures(exec, JSON.parse(process.env.FIXTURES));
+      - name: Test the declared contract against locked packages
+        id: contract-test
+        if: steps.contract-cache.outputs.cache-hit != 'true'
         env:
           CONTRACT_ID: ${{ matrix.contract.id }}
-        run: python3 scripts/module_build.py contract --contract "$CONTRACT_ID"
+          PROJECT: ${{ matrix.contract.project }}
+        run: |
+          dotnet test "$PROJECT" -c Release -m:1 "-p:BookProofBuildingModule=contract.$CONTRACT_ID" \
+            --results-directory ".bookproof/contract-reports/$CONTRACT_ID"
+      - name: Retain contract results
+        if: ${{ !cancelled() && (steps.contract-test.outcome == 'success' || steps.contract-test.outcome == 'failure' || steps.contract-cache.outputs.cache-hit == 'true') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: contract-results-${{ matrix.contract.id }}
+          path: .bookproof/contract-reports/${{ matrix.contract.id }}/*.trx
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Publish the trimmed Reading contract
         if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
         env:
@@ -879,7 +904,7 @@ jobs:
         run: |
           dotnet publish tests/BookProof.Reading.Contracts -c Release -r linux-x64 --self-contained true \
             -p:BookProofBuildingModule=contract.reading-edition -p:BuildVersion="$BUILD_VERSION" \
-            -p:PublishTrimmed=true -p:TrimMode=full -o artifacts/reading
+            -p:BookProofTrimReader=true -o artifacts/reading
           python3 scripts/product_composition.py Reading.Contracts --version "$BUILD_VERSION" --runtime linux-x64 \
             --output artifacts/reading-composition.json
       - name: Verify notices and launch the trimmed Reading contract
@@ -918,8 +943,8 @@ jobs:
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
         with:
-          path: .bookproof/contract-results/${{ matrix.contract.id }}.json
-          key: bookproof-contract-v2-${{ steps.contract-key.outputs.key }}
+          path: .bookproof/contract-reports/${{ matrix.contract.id }}
+          key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
 
   # Mandatory integrated cleanup after verified module and contract tests.
   autofix:

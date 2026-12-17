@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import InputIndex, plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
+from module_build import InputIndex, plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, native_test_matrix, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
 from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
@@ -166,50 +166,12 @@ class ModuleBuildTests(unittest.TestCase):
         second = plan(registry, files)
         self.assertTrue(all(a['version'] != b['version'] for a, b in zip(first['modules'], second['modules'])))
 
-    def test_contract_checks_out_only_declared_submodules_on_a_cache_miss(self):
-        # #667: contract evidence covers the exact direct and transitive dependency bytes.
-        # Only an evidence miss requires fetching the contract's declared fixtures.
-        module_a, module_b, module_c = module('A', ['B']), module('B'), module('C')
-        contract = {'id': 'AB', 'project': 'tests/Contracts/AB.csproj', 'kind': 'run',
-                    'dependencies': [module_a['id']], 'inputs': ['external/Fixtures/assets']}
-        modules = [module_a, module_b, module_c]
-        files = inputs(modules)
-        files[contract['project']] = ('100644', 'a')
-        files['external/Fixtures'] = ('160000', 'fixtures')
-        files['external/PeachPDF'] = ('160000', 'source')
-        composition = plan({'schema': 1, 'modules': modules, 'contracts': [contract]}, files)
-        planned = composition['contracts'][0]
-        with tempfile.TemporaryDirectory() as tmp, patch('module_build.invoke') as invoke:
-            root = Path(tmp)
-            lock = root / WORK / 'composition.lock.json'
-            lock.parent.mkdir(parents=True)
-            packages = [{'id': m['id'], 'sha256': 'a' * 64, 'dependencies': m['resolved_dependencies']}
-                        for m in composition['modules']]
-
-            def lock_packages():
-                lock.write_text(json.dumps({'modules': packages}))
-
-            lock_packages()
-            run_contract(root, planned)
-            first, *_ = invoke.call_args_list
-            self.assertEqual((root, 'git', 'submodule', 'update', '--init', '--recursive', '--', 'external/Fixtures'), first.args)
-            self.assertEqual(3, invoke.call_count)
-            invoke.reset_mock()
-            next(p for p in packages if p['id'] == module_c['id'])['sha256'] = 'b' * 64
-            lock_packages()
-            run_contract(root, planned)
-            invoke.assert_not_called()
-            next(p for p in packages if p['id'] == module_b['id'])['sha256'] = 'c' * 64
-            lock_packages()
-            run_contract(root, planned)
-            self.assertEqual(3, invoke.call_count)
-
     def test_module_and_contract_fingerprints_track_normalized_shared_inputs(self):
         # #667: changing a declared fixture invalidates its module or contract
         # evidence, including paths written with a leading ./.
         modules = [module('A'), module('B')]
         modules[0]['inputs'] = ['./tests/Fixtures/Module']
-        contract = {'id': 'AB', 'project': 'tests/Contracts/AB.csproj', 'kind': 'run',
+        contract = {'id': 'AB', 'project': 'tests/Contracts/AB.csproj', 'kind': 'test',
                     'dependencies': ['BookProof.Module.A', 'BookProof.Module.B'],
                     'inputs': ['./tests/Fixtures/Contract']}
         registry = {'schema': 1, 'modules': modules, 'contracts': [contract]}

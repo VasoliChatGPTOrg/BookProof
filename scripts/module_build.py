@@ -198,7 +198,7 @@ def plan(registry, files):
         if (not re.fullmatch(r'[A-Za-z0-9_-]+', name) or name in contract_ids
                 or project not in files or project in test_projects or project in INTEGRATION_TESTS
                 or not project.endswith('.csproj') or not deps or len(set(d.lower() for d in deps)) != len(deps)
-                or test['kind'] not in ('test', 'run')
+                or test['kind'] != 'test'
                 or any(d.lower() not in result for d in deps)):
             raise ValueError(f'Invalid inter-module contract: {name}')
         claim(project)
@@ -698,33 +698,6 @@ def locked_package_hashes(root, dependencies):
     return packages
 
 
-def contract_evidence_key(root, contract):
-    return digest({'contract': contract['key'], 'packages': locked_package_hashes(root, contract['dependencies'])})
-
-
-def run_contract(root, contract):
-    name = contract['id']
-    key = contract_evidence_key(root, contract)
-    receipt = root / '.bookproof/contract-results' / (name + '.json')
-    if receipt.is_file():
-        try:
-            if json.loads(receipt.read_text()) == {'key': key}:
-                print(f'Reused verified contract {name}')
-                return
-        except (OSError, ValueError):
-            pass
-    project = contract['project']
-    owner = 'BookProofBuildingModule=contract.' + name
-    checkout_submodules(root, contract['submodules'])
-    invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1', '-p:' + owner)
-    if contract['kind'] == 'run':
-        invoke(root, 'env', owner, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
-    else:
-        invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build', '-p:' + owner)
-    receipt.parent.mkdir(parents=True, exist_ok=True)
-    receipt.write_text(json.dumps({'key': key}))
-
-
 def native_test_matrix(composition):
     """Carries the owned external inputs alongside each native package test."""
     return [{'module': module['id'], 'project': test['project'], 'submodules': module['submodules'],
@@ -734,10 +707,9 @@ def native_test_matrix(composition):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'contract-key', 'package-set-key', 'cache-status'))
+    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'package-set-key', 'cache-status'))
     parser.add_argument('--jb', default='jb')
     parser.add_argument('--codeql')
-    parser.add_argument('--contract')
     parser.add_argument('--module')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--cache-only', action='store_true', help='Materialize only verified cached packages')
@@ -754,16 +726,6 @@ def main():
         return
     files = tracked(ROOT)
     composition = plan(json.loads((ROOT / REGISTRY).read_text()), files)
-    if args.mode in ('contract', 'contract-key'):
-        contract = next((test for test in composition['contracts'] if test['id'] == args.contract), None)
-        if contract is None:
-            parser.error('--contract must name a declared contract')
-        if args.mode == 'contract-key':
-            print(contract_evidence_key(ROOT, contract))
-        else:
-            verify(ROOT)
-            run_contract(ROOT, contract)
-        return
     if args.mode == 'plan':
         macos = native_test_matrix(composition)
         outputs = {'has_modules': 'true' if composition['modules'] else 'false',
@@ -772,7 +734,7 @@ def main():
                    'has_macos_module_tests': 'true' if macos else 'false',
                    'macos_module_matrix': json.dumps(macos),
                    'has_contract_tests': 'true' if composition['contracts'] else 'false',
-                   'contract_matrix': json.dumps([{'id': t['id']} for t in composition['contracts']]),
+                   'contract_matrix': json.dumps(composition['contracts']),
                    'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}
         print(json.dumps(composition))
         if os.environ.get('GITHUB_OUTPUT'):

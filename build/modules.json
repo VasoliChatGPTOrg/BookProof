@@ -918,7 +918,7 @@
     {
       "id": "reading-edition",
       "project": "tests/BookProof.Reading.Contracts/BookProof.Reading.Contracts.csproj",
-      "kind": "run",
+      "kind": "test",
       "dependencies": [
         "BookProof.Module.Core",
         "BookProof.Module.Composition",
@@ -935,6 +935,7 @@
       ],
       "inputs": [
         "build/editions",
+        "build/test-host",
         "scripts/product_composition.py",
         "src/BookProof.UI/Assets/Fonts/LICENSE.txt",
         "tests/BookProof.TestFixtures"

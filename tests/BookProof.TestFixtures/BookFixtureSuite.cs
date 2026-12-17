@@ -5,28 +5,11 @@ using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.TestFixtures;
 
-/// <summary>Runs independent domain and print scenarios with the same fixtures and reports every failure.</summary>
+/// <summary>Provides shared book fixtures for domain and inter-module tests.</summary>
 public abstract partial class BookFixtureSuite
 {
-    private int _passed, _failed;
-
     /// <summary>Distinguishes a failed assertion from an exception raised by the operation under test (#512).</summary>
     protected sealed class CheckFailedException( string message ) : Exception( message );
-
-    protected async Task Test( string name, Func<Task> body )
-    {
-        try
-        {
-            await body();
-            Console.WriteLine( "PASS " + name );
-            _passed ++;
-        }
-        catch ( Exception e )
-        {
-            Console.WriteLine( "FAIL " + name + ": " + e );
-            _failed ++;
-        }
-    }
 
     protected static void Check( bool condition, string message = "Assertion failed" )
     {
@@ -34,12 +17,6 @@ public abstract partial class BookFixtureSuite
         {
             throw new CheckFailedException( message );
         }
-    }
-
-    protected int Complete()
-    {
-        Console.WriteLine( $"\n{_passed} passed; {_failed} failed." );
-        return _failed == 0 ? 0 : 1;
     }
 
     /// <summary>

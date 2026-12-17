@@ -19,15 +19,18 @@ public sealed class BoundaryTests
     [ MemberData( nameof( Owners ) ) ]
     public void ProjectsMatchRegistry( string owner ) => Graph.Verify( owner );
 
-    // #667. Every package must use the shared test SDK and invalidate its evidence when the host changes.
+    // #667. Packages and contracts must invalidate their evidence when the shared test host changes.
     [ Fact ]
     public void AllModuleSuitesUseTheSharedHost()
     {
         var host = Path.GetFullPath( Path.Combine( Root, "build", "test-host", "Tests.props" ) );
-        foreach ( var module in Registry.GetProperty( "modules" ).EnumerateArray() )
+        var modules = Registry.GetProperty( "modules" ).EnumerateArray();
+        var contracts = Registry.GetProperty( "contracts" ).EnumerateArray();
+        Assert.NotEmpty( contracts );
+        foreach ( var module in modules.Concat( contracts ) )
         {
             Assert.Contains( module.GetProperty( "inputs" ).EnumerateArray(), input => input.GetString() == "build/test-host" );
-            var suites = module.GetProperty( "tests" ).EnumerateArray();
+            IEnumerable<JsonElement> suites = module.TryGetProperty( "tests", out var tests ) ? tests.EnumerateArray() : [ module ];
             Assert.NotEmpty( suites );
             foreach ( var suite in suites )
             {
