@@ -1,8 +1,8 @@
-using Vipl.BookProof.EpubNavigation.Localization;
 using System.Net;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.EpubNavigation;
 

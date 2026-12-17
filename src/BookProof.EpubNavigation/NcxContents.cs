@@ -1,7 +1,7 @@
-using Vipl.BookProof.EpubNavigation.Localization;
 using System.Globalization;
 using System.Numerics;
 using System.Security;
+using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.EpubNavigation;
 

@@ -1,4 +1,5 @@
 using Vipl.BookProof.EpubNavigation.Localization;
+
 namespace Vipl.BookProof.EpubNavigation;
 
 public static class NavigationEdits

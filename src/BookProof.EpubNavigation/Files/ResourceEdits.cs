@@ -1,4 +1,5 @@
 using Vipl.BookProof.EpubNavigation.Localization;
+
 namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>EPUB resource edits use the same staged revision and history as changes to open documents.</summary>

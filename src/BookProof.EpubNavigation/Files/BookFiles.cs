@@ -1,10 +1,10 @@
-using Vipl.BookProof.EpubNavigation.Localization;
-using Vipl.BookProof.BookModel.Localization;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
+using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.EpubNavigation;
 
