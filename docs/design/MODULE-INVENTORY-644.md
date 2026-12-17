@@ -146,6 +146,18 @@ EditorSurfaces adds linked Code and Design panes, the split preview and the
 synchronization followers. It owns the AvaloniaEdit dependency for those panes.
 Formatting uses that package. Reading omits it and SourceEditing.
 
+In the editing composition, `ActiveDocument` changes the active side, resource
+and editor together. `DocumentColumns` determines visible source order and
+which dividers separate two books. `ReadingPositions` restores reading anchors
+before linked selections. A structural edit captures positions before the
+rebuild. A draft edit uses the latest caret already recorded by the editor.
+
+Shell composes navigator and bottom tool tabs by their persisted IDs.
+It also manages the reading snapshot during dock moves, ribbon selection
+and expansion, and command button lifetimes. Studio supplies the installed
+controls, the active session and the native window events. Desktop and
+SingleView still compile the Studio adapters separately.
+
 ## Host boundary for Full and Reading (#645, #647, #651, #671)
 
 The Full edition manifest generates 17 common module registrations, 12 workspace

@@ -1,8 +1,6 @@
-using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
-using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
 
@@ -208,12 +206,6 @@ public sealed partial class StudioWindow : Window
     private Border BuildNavigation()
     {
         var tabs = _navigation.Tabs;
-        tabs.Items.Add( new TabItem
-        {
-            Header = ControlsText.Changes,
-            Tag = ChangesPane,
-            Content = _navigation.Changes
-        } );
         AttachChangeMenu();
         var tree = _navigation.Tree;
         tree.ContextMenu = ContextMenuCommands.Explorer( StudioCommandCatalog.Definitions, EpubFileCommands.ExplorerMenu(), Track );
@@ -227,13 +219,7 @@ public sealed partial class StudioWindow : Window
                 PreviewTree( UiText.Fonts ),
                 PreviewTree( UiText.PackageOpf ) ) );
         }
-        tabs.Items.Add( new TabItem
-        {
-            Header = ControlsText.Contents,
-            Tag = BookPane,
-            Content = BookNavigation( tree )
-        } );
-        SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultNavigator( State.Mode ) ) );
+        WorkspaceToolTabs.Navigator( tabs, State.Mode, _navigation.Changes, BookNavigation( tree ) );
         return Surface( ToolsDocking.Frame( DockRegion.Left, tabs ) );
     }
 
@@ -315,35 +301,8 @@ public sealed partial class StudioWindow : Window
     private TabControl BuildBottom()
     {
         var tabs = _document.Tools;
-        tabs.Items.Add( _correction.Tab );
-        tabs.Items.Add( new TabItem
-        {
-            Header = ControlsText.Validation,
-            Tag = ValidationPane,
-            Content = Named( "StudioValidationScroll",
-                new ScrollViewer
-                {
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                    Content = new StackPanel
-                    {
-                        Children = { _validation.Scope, _sourceDiagnostics.Content, _problems }
-                    }
-                } )
-        } );
-        tabs.Items.Add( new TabItem
-        {
-            Header = ShellText.FindInEPUB,
-            Tag = FindPane,
-            Content = _findPanel
-        } );
-        tabs.Items.Add( new TabItem
-        {
-            Header = UiText.PDFAlignment,
-            Tag = PdfAlignmentPane,
-            Content = _pdfAlignment.Root
-        } );
-        SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultBottom( State.Mode ) ) );
+        var validation = WorkspaceToolTabs.Validation( _names, _validation.Scope, _sourceDiagnostics.Content, _problems );
+        WorkspaceToolTabs.Bottom( tabs, State.Mode, _correction.Tab, validation, _findPanel, UiText.PDFAlignment, _pdfAlignment.Root );
         return tabs;
     }
 
