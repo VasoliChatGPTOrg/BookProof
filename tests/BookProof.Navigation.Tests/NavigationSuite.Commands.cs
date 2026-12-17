@@ -30,7 +30,7 @@ public sealed partial class NavigationSuite
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             var readOnly = _commands.Register( router, () => Record( "focus" ), () => Record( "run" ), _ => Record( "move" ), () => Record( "selected" ) );
             Assert.True( readOnly.SequenceEqual( Ids.Take( 5 ) ) );
-            Assert.True( !Ids.Skip( 5 ).Any( router.HasHandler ) );
+            Assert.DoesNotContain( Ids.Skip( 5 ), router.HasHandler );
             Assert.True( router.ContentChangeCommands.IsEmpty );
         }
 
@@ -42,7 +42,7 @@ public sealed partial class NavigationSuite
             router.Register( FindCommands.Undo, () => Record( "existing" ) );
             Assert.True( Throws<InvalidOperationException>( () => Bind( router ) ) );
             Assert.True( router.HasHandler( FindCommands.Undo ) && router.ContentChangeCommands.IsEmpty );
-            Assert.True( !Ids.SkipLast( 1 ).Any( router.HasHandler ) );
+            Assert.DoesNotContain( Ids.SkipLast( 1 ), router.HasHandler );
             Assert.True( Throws<InvalidOperationException>( () => router.VerifyHandlers( Ids, [] ) ) );
         }
 
@@ -59,10 +59,10 @@ public sealed partial class NavigationSuite
             Assert.True( !router.HasHandler( "find-other" ) && !router.HasHandler( "replace-all-proof" ) );
             foreach ( var id in Ids )
             {
-                Assert.True( await router.ExecuteAsync( id ) == "first/FindNotIncluded" );
+                Assert.Equal( "first/FindNotIncluded", await router.ExecuteAsync( id ) );
             }
 
-            Assert.True( _calls.Count == 0 );
+            Assert.Empty( _calls );
             var session = await OpenRevisionAsync();
             using var first = OpenView( factory, session, out var owner );
             using var second = OpenView( factory, session, out var peer );
@@ -81,7 +81,7 @@ public sealed partial class NavigationSuite
             Assert.True( router.Unavailable( FindCommands.Undo ) is null );
             _active = peer;
             _language = "second";
-            Assert.True( await router.ExecuteAsync( FindCommands.Undo ) == "second/NoReplacementToUndo" );
+            Assert.Equal( "second/NoReplacementToUndo", await router.ExecuteAsync( FindCommands.Undo ) );
             Assert.True( _undo is not null && session.HasDrafts && _calls.Count == 0 );
             _active = owner;
             Assert.True( await router.ExecuteAsync( FindCommands.Undo ) is null );

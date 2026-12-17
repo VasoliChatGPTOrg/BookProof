@@ -18,7 +18,7 @@ public sealed partial class NavigationSuite
         var provider = Comparisons( review );
         var project = session.Project;
         var options = project.Options;
-        Assert.True( ( await Find( "1792" ) ).Count == 0 );
+        Assert.Empty( ( await Find( "1792" ) ) );
         Assert.True( await review.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         var revised = ( await Find( "1792" ) ).Single();
         var original = ( await Find( "1791" ) ).Single();
@@ -57,7 +57,7 @@ public sealed partial class NavigationSuite
         var result = ( await ready ).Single();
         Assert.True( result is { Category: SearchCategory.Text, Detail: Chapter } );
         Assert.True( ReferenceEquals( result.Target, snapshot.Result.Matches[ 0 ] ) && ReferenceEquals( result.SearchedBooks, snapshot.Books ) );
-        Assert.True( result.CanOpen?.Invoke( session ) == true );
+        Assert.True( result.CanOpen?.Invoke( session ) );
         pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
         var late = provider.FindAsync( session, request, 1, CancellationToken.None );
         session.SetBook( Revision, await Load( "revision.epub" ) );

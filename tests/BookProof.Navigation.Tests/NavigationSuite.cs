@@ -52,7 +52,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
             Assert.True( current() );
             opened.Add( location );
             reading.SetBook( Revision, replacement );
-            Assert.True( !current() );
+            Assert.False( current() );
             return Task.CompletedTask;
         },
             status.Add );
@@ -70,12 +70,12 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         link.Apply( "draft", query =>
         {
             applied = query == "draft";
-            Assert.True( !link.Accept( FindScope.Changes, "intermediate" ) );
+            Assert.False( link.Accept( FindScope.Changes, "intermediate" ) );
         } );
         Assert.True( applied && !link.Accept( FindScope.Changes, "draft" ) );
-        Assert.True( !link.Accept( FindScope.CurrentDocument, "revision" ) );
+        Assert.False( link.Accept( FindScope.CurrentDocument, "revision" ) );
         Assert.True( link.Accept( FindScope.Changes, "revision" ) );
-        Assert.True( !link.Accept( FindScope.Changes, "revision" ) );
+        Assert.False( link.Accept( FindScope.Changes, "revision" ) );
         link.Reset();
         Assert.True( link.Accept( FindScope.Changes, "revision" ) );
     }
@@ -86,10 +86,10 @@ public sealed partial class NavigationSuite : BookFixtureSuite
     {
         var gesture = new DoubleShiftGesture( TimeSpan.FromMilliseconds( 300 ) );
         Assert.True( !Tap( 0 ) && !Tap( 301 ) && Tap( 601 ) );
-        Assert.True( !Tap( 602 ) );
+        Assert.False( Tap( 602 ) );
         gesture.KeyDown( Key.LeftShift );
         gesture.KeyDown( Key.A );
-        Assert.True( !gesture.KeyUp( Key.LeftShift, TimeSpan.FromMilliseconds( 603 ) ) );
+        Assert.False( gesture.KeyUp( Key.LeftShift, TimeSpan.FromMilliseconds( 603 ) ) );
         Assert.True( !Tap( 604 ) && Tap( 605 ) );
         return;
         bool Tap( int milliseconds )
@@ -106,9 +106,9 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         await using var available = NavigationHost();
         var providers = available.GetServices<PlaceSearchProvider>().ToDictionary( provider => provider.Category );
         await using var empty = ModuleComposition.Build( new ServiceCollection(), [] );
-        Assert.True( !empty.GetServices<PlaceSearchProvider>().Any() );
+        Assert.False( empty.GetServices<PlaceSearchProvider>().Any() );
         Assert.True( providers.Keys.Order().SequenceEqual( [ SearchCategory.Structure, SearchCategory.Files ] ) );
-        Assert.True( typeof( PlaceSearchProvider ).Assembly.GetName().Name == "BookProof.Ribbon.Contracts" );
+        Assert.Equal( "BookProof.Ribbon.Contracts", typeof( PlaceSearchProvider ).Assembly.GetName().Name );
     }
 
     // #223 (84bf36b9). Both books contribute, with the revision first and a per-category preview limit.
@@ -149,7 +149,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         var source = buffer.Draft;
         session.UpdateDraft( buffer, "<html" );
         Assert.True( heading.CanOpen?.Invoke( session ) == false && original.CanOpen?.Invoke( session ) == true );
-        Assert.True( file.CanOpen?.Invoke( session ) == true );
+        Assert.True( file.CanOpen?.Invoke( session ) );
         var skipped = CapturedSearch.Capture( session, Query( "editorial" ), Caption, CancellationToken.None );
         Assert.True( skipped.Skipped.Any( reason => reason.Contains( "RenderedSearchInvalidDraft", StringComparison.Ordinal ) ) );
         Assert.True( skipped.Inputs.All( item => item.Side != Revision || item.Path != Chapter ) );
@@ -160,7 +160,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         Assert.True( raw.Inputs.Any( item => item is { Path: Chapter, Side: Revision, Source: "<html" } ) );
         Assert.True( buffer.Draft == "<html" && book.GetDocumentSource( Chapter ) == source );
         session.UpdateDraft( buffer, source );
-        Assert.True( heading.CanOpen?.Invoke( session ) == true );
+        Assert.True( heading.CanOpen?.Invoke( session ) );
     }
 
     // #647. Two copies can share every path and byte. A location in one must never open in its replacement.
@@ -192,7 +192,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         var text = DocumentPlaceProviders.Text( ( _, _, _ ) => throw new InvalidOperationException( "Unexpected scan" ), _ => Chapter );
         foreach ( var find in providers.Values.Append( text ).Append( Comparisons( review ) ).Select( provider => provider.FindAsync ) )
         {
-            Assert.True( ( await find( session, Query( "book" ), 0, CancellationToken.None ) ).Count == 0 );
+            Assert.Empty( ( await find( session, Query( "book" ), 0, CancellationToken.None ) ) );
             try
             {
                 await find( session, Query( "book" ), 10, cancelled.Token );

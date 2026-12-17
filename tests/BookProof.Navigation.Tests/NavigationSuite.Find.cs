@@ -93,7 +93,7 @@ public sealed partial class NavigationSuite
         {
             Assert.True( location.SourceOffset == hit.Offset );
             session.UpdateDraft( buffer, buffer.Draft + "<!-- edited -->" );
-            Assert.True( !current() );
+            Assert.False( current() );
             return Task.CompletedTask;
         } );
         var message = await navigation.OpenAsync( hit, snapshot.Books, _ => selected = true, ( _, _, _ ) => throw new InvalidOperationException() );
