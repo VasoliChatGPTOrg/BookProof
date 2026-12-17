@@ -15,6 +15,6 @@
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="../../src/BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
-    <None Include="../../samples/revision.epub" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/revision.epub;../../samples/original.html" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

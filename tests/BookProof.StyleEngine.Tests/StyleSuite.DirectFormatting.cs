@@ -78,7 +78,8 @@ public sealed partial class StyleSuite
         Assert.True( DirectValue( after, "#two", CssProperties.MarginTop ) == DirectValue( session.Project.Before!, "#two", CssProperties.MarginTop ), "Spacing propagated to another paragraph" );
         Assert.True( XDocument.Parse( after.GetDocumentSource( "a.xhtml" ) ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "meaning" ).Name.LocalName == "strong",
             "Paragraph formatting removed author semantics" );
-        await CheckStyleUndoAsync( session, before );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( await HistoryMatchesAsync( session.Project.After!, before ) );
     }
 
     [ Fact( DisplayName = "Replacing one local property retains independent properties classes IDs and author attributes on the same span" ) ]

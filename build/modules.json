@@ -494,7 +494,7 @@
       "project": "src/BookProof.StyleEngine/BookProof.StyleEngine.csproj",
       "assets": ["lib/net11.0/BookProof.StyleEngine.dll"],
       "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.DocumentModel", "BookProof.Module.Core", "BookProof.Module.Projection", "BookProof.Module.ReviewEngine", "BookProof.Module.WorkspaceModel"],
-      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.StyleEngine.Tests/BookProof.StyleEngine.Tests.csproj",

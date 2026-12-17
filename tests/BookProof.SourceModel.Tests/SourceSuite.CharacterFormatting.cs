@@ -4,13 +4,6 @@ namespace Vipl.BookProof.SourceModel.Tests;
 
 public sealed partial class SourceSuite
 {
-    private static SourceStructureResult InlineTextSelection( string source, string first, string last )
-    {
-        var start = source.IndexOf( first, StringComparison.Ordinal );
-        var finish = source.IndexOf( last, start, StringComparison.Ordinal ) + last.Length;
-        return new( source, start, finish );
-    }
-
     [ Fact( DisplayName = "Superscript replaces subscript only in the selected text and preserves author links and IDs" ) ]
     public void SuperscriptReplacement()
     {

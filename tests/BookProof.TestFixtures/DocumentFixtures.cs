@@ -10,6 +10,13 @@ public abstract class DocumentFixtures
 {
     protected const string NoteNamespace = "http://www.idpf.org/2007/ops";
 
+    protected static ( int Anchor, int Active ) InlineTextSelection( string source, string first, string last )
+    {
+        var start = source.IndexOf( first, StringComparison.Ordinal );
+        var finish = source.IndexOf( last, start, StringComparison.Ordinal ) + last.Length;
+        return ( start, finish );
+    }
+
     protected static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
 
     protected static string NoteSource( string body ) => XhtmlSource( body ).Replace( "<html ", "<html xmlns:epub='" + NoteNamespace + "' ", StringComparison.Ordinal );
