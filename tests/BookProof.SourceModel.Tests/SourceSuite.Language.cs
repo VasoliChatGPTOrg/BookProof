@@ -1,5 +1,5 @@
-using CultureInfo = System.Globalization.CultureInfo;
 using Xunit;
+using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.SourceModel.Tests;
 
