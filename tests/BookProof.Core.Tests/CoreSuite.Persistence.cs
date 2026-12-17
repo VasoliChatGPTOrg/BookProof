@@ -115,8 +115,7 @@ public sealed partial class CoreSuite
         state.ActiveResources[ BookSide.Revision ] = "nav.xhtml";
         var session = new EditingSession( project, state );
         Assert.True( ReferenceEquals( project.Workspace, state ) && ReferenceEquals( session.Workspace, state ) );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -134,11 +133,7 @@ public sealed partial class CoreSuite
             using var manifest = await JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken ), cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( manifest.RootElement.GetProperty( "Version" ).GetInt32() == 2
                 && manifest.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == 1 );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // TD-75 (#621): the project manifest, workspace settings and validation profile (recovery now in Shell, #651) are
@@ -223,8 +218,7 @@ public sealed partial class CoreSuite
 
         )
         {
-            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-            try
+            await WithTemporaryProjectAsync( async path =>
             {
                 await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 await RewriteProjectJson( path,
@@ -251,11 +245,7 @@ public sealed partial class CoreSuite
                 Assert.True( loaded.Workspace is { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision, ActivePath: "book.xhtml" } );
                 Assert.True( loaded.Citations.Items.IsEmpty && loaded.Citations.Occurrences.IsEmpty );
                 Assert.True( loaded.LoadWarnings.Count == ( kind == "legacy" ? 0 : 2 ) && loaded.RequiresCompatibilityCopy == ( kind != "legacy" ) );
-            }
-            finally
-            {
-                File.Delete( path );
-            }
+            } );
         }
     }
 
@@ -370,8 +360,7 @@ public sealed partial class CoreSuite
             var bytes = encoding.GetPreamble().Concat( encoding.GetBytes( text ) ).ToArray();
             var book = await Book.LoadBytesAsync( "legacy.html", bytes, ct: TestContext.Current.CancellationToken );
             Assert.True( ( await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ) );
-            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-            try
+            await WithTemporaryProjectAsync( async path =>
             {
                 await new ReviewProject
                 {
@@ -380,11 +369,7 @@ public sealed partial class CoreSuite
                 var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 Assert.True( loaded.Before!.GetDocumentSource( "legacy.html" ) == book.GetDocumentSource( "legacy.html" ) );
                 Assert.True( ( await loaded.Before.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ) && loaded.Before.Resources[ "legacy.html" ].SequenceEqual( bytes ) );
-            }
-            finally
-            {
-                File.Delete( path );
-            }
+            } );
         }
     }
 
@@ -403,8 +388,7 @@ public sealed partial class CoreSuite
         var edited = await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken );
         var reloaded = await Book.LoadBytesAsync( "legacy.html", edited, ct: TestContext.Current.CancellationToken );
         Assert.True( reloaded.Documents[ 0 ].Dom.Body!.TextContent.Contains( "Edited text." ) && Book.SourceEncodingName( edited ) == "utf-8" );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await new ReviewProject
             {
@@ -418,11 +402,7 @@ public sealed partial class CoreSuite
             var restored = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.Contains( "Edited text.", restored.After!.Documents[ 0 ].Dom.Body!.TextContent );
             Assert.True( ( await restored.After.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( edited ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // Issue #101 (SAVE-06): legacy HTML encodings recover; a version one project restores re-encoded unchanged HTML
@@ -442,8 +422,7 @@ public sealed partial class CoreSuite
             {
                 Before = await Book.LoadBytesAsync( "legacy.html", raw, ct: TestContext.Current.CancellationToken )
             };
-            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-            try
+            await WithTemporaryProjectAsync( async path =>
             {
                 await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 await RewriteProjectJson( path,
@@ -461,11 +440,7 @@ public sealed partial class CoreSuite
                 var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 Assert.True( ( await loaded.Before!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( raw ) );
                 Assert.True( loaded.Before.GetDocumentSource( "legacy.html" ) == source );
-            }
-            finally
-            {
-                File.Delete( path );
-            }
+            } );
         }
     }
 

@@ -116,8 +116,7 @@ public sealed partial class CoreSuite
             SourceOffset = 100
         } );
         view.Position = view.Selection.Active;
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -135,11 +134,7 @@ public sealed partial class CoreSuite
             var clean = WorkspaceState.Restore( project.Workspace, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( clean.Selection is { Direction: SelectionDirection.Backward, Anchor.SourceOffset: 15, Active.SourceOffset: 10 }
                 && clean.Position?.BlockIndex is null );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // Issue #113 (MODE-06): changing views keeps the selection and reading location; this protects semantic
@@ -207,8 +202,7 @@ public sealed partial class CoreSuite
     public async Task SyncNavigation()
     {
         var book = await Sample( "revision.epub" );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             foreach ( var group in new[]
             {
@@ -242,11 +236,7 @@ public sealed partial class CoreSuite
             {
                 SyncGroup = ( SyncPanes ) 99
             }, null, book, false ).EffectiveSyncGroup );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Synchronization mode copies safely and migrates an unlocked legacy workspace" ) ]
@@ -313,8 +303,7 @@ public sealed partial class CoreSuite
             BlockIndex = 2
         }, .6 );
         project.Workspace.CodeReadingResources[ BookSide.Revision ] = project.Workspace.DesignReadingResources[ BookSide.Revision ] = "book.xhtml";
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -335,11 +324,7 @@ public sealed partial class CoreSuite
             Assert.True( clean.ViewFor( BookSide.Revision, "book.xhtml" ).CodeReading is { Fraction: 0, Location.BlockIndex: null }
                 && clean.ViewFor( BookSide.Revision, "book.xhtml" ).DesignReading?.Fraction == 0 );
             Assert.True( !clean.CodeReadingResources.ContainsKey( BookSide.Original ) && new WorkspaceState().IsSplitScrollLinked( BookSide.Revision ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities" ) ]
@@ -412,8 +397,7 @@ public sealed partial class CoreSuite
             After = book,
             Workspace = clean
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -429,11 +413,7 @@ public sealed partial class CoreSuite
             saved.ThreeWayPaneWeights = [ 1 ];
             clean = WorkspaceState.Restore( saved, null, book, false );
             Assert.True( clean.SourcePaneWeights( 2 ).All( v => v == .5 ) && clean.SourcePaneWeights( 1 ).Single() == 1 );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Document reading geometry normalizes and persists independently for each source" ) ]
@@ -461,8 +441,7 @@ public sealed partial class CoreSuite
             After = book,
             Workspace = workspace
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -478,11 +457,7 @@ public sealed partial class CoreSuite
                 Top = - 5
             } );
             Assert.True( bad is { Width: 740, Height: 240, Left: 25, Right: 222, Top: 0 } );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Code appearance and Split orientation persist independently of reading zoom" ) ]
@@ -501,8 +476,7 @@ public sealed partial class CoreSuite
             After = book,
             Workspace = state
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -512,10 +486,6 @@ public sealed partial class CoreSuite
                 && loaded.Workspace.StackedSplits[ BookSide.Revision ] );
             view.SourceZoom = double.NaN;
             Assert.Equal( 1, WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, book.Documents[ 0 ].Path ).SourceZoom );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 }

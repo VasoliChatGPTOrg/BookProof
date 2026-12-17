@@ -92,17 +92,12 @@ public sealed partial class CoreSuite
         {
             PdfRegions = [ region ]
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( loaded.PdfRegions.Single() == region );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "PDF verification records exact change and source context and ignores only its display timestamp" ) ]
@@ -137,16 +132,11 @@ public sealed partial class CoreSuite
         {
             PdfVerifications = [ proof ]
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( ( await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).PdfVerifications.Single() == proof );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "PDF scans rectangles verifications anchors offset and comparison options change only through the session and each edit advances its version" ) ]

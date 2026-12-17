@@ -57,8 +57,7 @@ public sealed partial class CoreSuite
             && session.HistoryCount == history + 1, "Only the paragraph should have received a new, unused ID in one step: " + linked );
         var resolved = CitationAnchors.Resolve( session.Project.After!, session.Project.Citations.Occurrences.Single().Anchor );
         Assert.True( resolved is { Status: CitationAnchorStatus.Resolved, Start: 11, Length: 12 }, "The new anchor does not resolve to the citation: " + resolved );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await session.Project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var saved = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -70,11 +69,7 @@ public sealed partial class CoreSuite
                 && CitationAnchors.Resolve( exported, saved.Citations.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved
                 && exported.GetDocumentSource( UnmarkedCitationChapter ).Contains( UnmarkedCitation, StringComparison.Ordinal ),
                 "The link did not survive saving or the exported EPUB lost the citation text" );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
 
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.GetDocumentSource( UnmarkedCitationChapter ) == source

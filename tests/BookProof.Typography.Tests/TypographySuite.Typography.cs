@@ -169,8 +169,7 @@ public sealed partial class TypographySuite
         };
         session.Workspace.TypographyCorrections = preferences;
         var source = session.Project.After!.GetDocumentSource( "book.xhtml" );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await session.Project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -184,11 +183,7 @@ public sealed partial class TypographySuite
             };
             var restored = WorkspaceState.Restore( loaded.Workspace, null, loaded.After, false );
             Assert.True( restored.TypographyCorrections is { SmartQuotes: false, Substitutions.IsEmpty: true } );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Typography rejects ambiguous options entity and surrogate boundaries semantic character targets and cancelled work" ) ]

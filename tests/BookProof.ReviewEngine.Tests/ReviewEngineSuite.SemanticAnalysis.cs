@@ -216,8 +216,7 @@ public sealed partial class ReviewEngineSuite
             After = session.Project.After,
             Reviewed = [ selected.Fingerprint, "obsolete identity" ]
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var loaded = new EditingSession( await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
@@ -227,11 +226,7 @@ public sealed partial class ReviewEngineSuite
             Assert.True( analysis.ReconcileReviewDecisions( loaded ) && loaded.Project.Reviewed.SetEquals( [ selected.Fingerprint ] ), "Current analysis did not retain the saved matching identity" );
             await loaded.Project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( ( await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).Reviewed.SetEquals( [ selected.Fingerprint ] ), "The reconciled decision did not survive another round trip" );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // #656 transfers this analysis scenario unchanged from CoreSuite.WorkspaceAndSource.

@@ -493,8 +493,7 @@ public sealed partial class CoreSuite
                 }
             }
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await new ReviewProject
             {
@@ -514,11 +513,7 @@ public sealed partial class CoreSuite
                 "The saved layout preset did not reopen" );
             var damaged = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "Docking" ]![ "Panes" ] = null );
             Assert.True( damaged.Workspace.Docking is null, "A null pane map was restored instead of reported" );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Explicit empty document lists preserve closed views while retaining resources and inactive editor context" ) ]
@@ -537,8 +532,7 @@ public sealed partial class CoreSuite
         };
         state.ViewFor( BookSide.Original, "closed.html" ).SelectionStart = 4;
         state.ViewFor( BookSide.Original, "closed.html" ).SelectionEnd = 10;
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await new ReviewProject
             {
@@ -553,11 +547,7 @@ public sealed partial class CoreSuite
                 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
             loaded.Workspace.ActivePath = "closed.html";
             Assert.True( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
@@ -642,8 +632,7 @@ public sealed partial class CoreSuite
             ViewportX = .2,
             ViewportY = .4
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             await using ( var zip = await ZipFile.OpenReadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) )
@@ -679,11 +668,7 @@ public sealed partial class CoreSuite
                 && before.Resources.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) )
                 && after.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) )
                 && ComparisonEngine.Compare( loaded.Before!, loaded.After!, loaded.Options, ct: TestContext.Current.CancellationToken ).Changes.Select( item => item.Fingerprint ).SequenceEqual( comparison.Changes.Select( item => item.Fingerprint ) ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
@@ -706,8 +691,7 @@ public sealed partial class CoreSuite
 
         )
         {
-            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-            try
+            await WithTemporaryProjectAsync( async path =>
             {
                 await new ReviewProject().SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 var bytes = await RewriteProjectJson( path,
@@ -743,11 +727,7 @@ public sealed partial class CoreSuite
 
                 Assert.True( rejected
                     && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), field );
-            }
-            finally
-            {
-                File.Delete( path );
-            }
+            } );
         }
     }
 
@@ -933,8 +913,7 @@ public sealed partial class CoreSuite
         var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
         var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
         Assert.True( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await new ReviewProject
             {
@@ -945,11 +924,7 @@ public sealed partial class CoreSuite
             var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( !project.RequiresCompatibilityCopy
                 && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
@@ -1068,8 +1043,7 @@ public sealed partial class CoreSuite
         {
             After = await Html( "<p>Book</p>" )
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             foreach ( var kind in new[]
             {
@@ -1151,11 +1125,7 @@ public sealed partial class CoreSuite
                 Assert.True( rejected
                     && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ), kind );
             }
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):

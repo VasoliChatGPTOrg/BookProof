@@ -57,8 +57,7 @@ public sealed partial class CoreSuite
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( project.Citations.Items.IsEmpty && project.Citations.Occurrences.IsEmpty, "Undo left citation metadata behind" );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
-        try
+        await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var saved = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
@@ -89,11 +88,7 @@ public sealed partial class CoreSuite
             Assert.True( result.Status == CitationAnchorStatus.Resolved && result.Start == CitationLead.Length && result.Length == CitationQuote.Length );
             Assert.True( revision.Resources.All( entry => entry.Value.SequenceEqual( exported.Resources[ entry.Key ] ) ), "Recording a citation changed the exported EPUB's XHTML or its other resources" );
             Assert.True( saved.Before!.OriginalContent.SequenceEqual( original.OriginalContent ) && saved.PdfContent.SequenceEqual( project.PdfContent ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Invalid citation updates and pending drafts keep the previous library and history" ) ]
