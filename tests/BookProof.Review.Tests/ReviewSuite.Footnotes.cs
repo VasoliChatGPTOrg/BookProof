@@ -23,7 +23,7 @@ public sealed partial class ReviewSuite
         var before = await ChapterBook( ( "one.xhtml", $"<p>Kant begins{Reference( "r1", "#n1", "1" )} the critique.</p>{Note( "n1", FirstNote )}<p>He continues{Reference( "r2", "#n2", "2" )} with taste.</p>{Note( "n2", SecondNote )}<p>Closing words of the chapter here.</p>" ) );
         var after = await ChapterBook( ( "one.xhtml", $"<p>Kant begins{Reference( "r1", "#n1", "1" )} the critique.</p><p>He continues{Reference( "r2", "notes.xhtml#n2", "3" )} with taste.</p><p>Closing words of the chapter here.</p>{Note( "n1", FirstNote.Replace( "judgement", "judgment" ) )}" ),
             ( "notes.xhtml", Note( "n2", SecondNote ) ) );
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var comparison = CompareBooks( before, after );
         Assert.True( comparison.Changes.Count == 0, "Moved or renumbered footnotes changed the running text" );
         var pairs = FootnotePairing.Of( comparison, ct: TestContext.Current.CancellationToken );
         Assert.True( pairs.Count == 2

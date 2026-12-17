@@ -48,6 +48,29 @@ public abstract partial class BookFixtureSuite
         return RevisionSession( book );
     }
 
+    // #667, #678. Capture the original immutable resource values before edits replace them in the live book.
+    protected static Dictionary<string, ImmutableArray<byte>> SnapshotResources( Book book ) =>
+        book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+
+    protected static async Task<( EditingSession Session, Book Book, Dictionary<string, ImmutableArray<byte>> Resources )> SourceWithBaselineAsync()
+    {
+        var session = await SourceSession();
+        var book = session.Project.After!;
+        return ( session, book, SnapshotResources( book ) );
+    }
+
+    // #678. The same pair of open drafts exercises refusal before a multi-resource edit.
+    protected static ( SourceBuffer Main, SourceBuffer Other ) OpenSourceBuffers( EditingSession session ) =>
+        ( session.Open( BookSide.Revision, "book.xhtml" ), session.Open( BookSide.Revision, "chapters/next.xhtml" ) );
+
+    // #667. Image and footnote insertion commit the pending draft and the inserted content separately.
+    protected static async Task<Book> ReplayAndExportAsync( EditingSession session, string name, CancellationToken ct )
+    {
+        await session.RedoAsync( ct );
+        await session.RedoAsync( ct );
+        return await ReloadExportAsync( name, session.Project.After!, ct );
+    }
+
     // #678. Notes, history and page markers share a registered second document.
     protected static async Task<EditingSession> NoteSession( string? markup = null )
     {

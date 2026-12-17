@@ -10,8 +10,8 @@ public sealed partial class ReviewEngineSuite
     public async Task PreviewsPrivateDraft()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Original, await LoadSourceSample( "revision.epub" ) );
-        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
+        session.SetBook( BookSide.Original, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var analysis = new ReviewAnalysis();
         await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken );
         var committed = analysis.Comparison;
@@ -113,7 +113,7 @@ public sealed partial class ReviewEngineSuite
         var session = new EditingSession();
         var analysis = new ReviewAnalysis();
         Assert.Equal( ValidationPhase.NoRevision, analysis.StateFor( session ).Phase );
-        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         Assert.Equal( ValidationPhase.Pending, analysis.StateFor( session ).Phase );
         Assert.True( await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         var version = analysis.Validation.Version;
@@ -144,7 +144,7 @@ public sealed partial class ReviewEngineSuite
     {
         var project = new ReviewProject
         {
-            After = await LoadSourceSample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         };
         var session = new EditingSession( project );
         var analysis = new ReviewAnalysis( _ => [ new( "Issues", "Test rule", "Finding", "book.xhtml", "Warning" ) ] );
@@ -169,16 +169,19 @@ public sealed partial class ReviewEngineSuite
         Assert.True( state is { Phase: ValidationPhase.Stale, ContentChanged: true, ProfileChanged: false } && !analysis.IsFindingCurrent( project, finding ) );
         var report = state.Check.Report!.Export( "test", session.ChangeVersion, state.ContentChanged, state.ProfileChanged, session.Buffers );
         Assert.True( report.AtExport is { CommittedResultsStale: true, ContentChanged: true, HasUnvalidatedDrafts: false } );
-        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
-        book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
-        Assert.False( analysis.IsContentCurrent( project ) );
-        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
-        book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
-        Assert.True( analysis.IsContentCurrent( project ) );
+        await WriteExtraResourceAsync( false );
+        await WriteExtraResourceAsync( true );
+
+        async Task WriteExtraResourceAsync( bool expectedCurrent )
+        {
+            Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
+            book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
+            Assert.Equal( expectedCurrent, analysis.IsContentCurrent( project ) );
+        }
         book.ReplaceMetadata( [] );
         Assert.False( analysis.IsContentCurrent( project ) );
         Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
-        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         Assert.True( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
     }
 
@@ -188,8 +191,7 @@ public sealed partial class ReviewEngineSuite
     [ Fact( DisplayName = "Independent draft previews share a worker and discard only superseded inputs" ) ]
     public async Task ConcurrentDraftPreviews()
     {
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
+        var session = RevisionSession( await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var original = buffer.Draft;
         session.UpdateDraft( buffer, original.Replace( "universal", "updated", StringComparison.Ordinal ) );

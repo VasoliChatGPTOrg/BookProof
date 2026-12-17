@@ -7,17 +7,25 @@ namespace Vipl.BookProof.Notes.Tests;
 // #650 and #667. Preserve the original CoreSuite.FootnoteEditing cases and assertions with their owner.
 public sealed partial class NotesSuite
 {
+    // #678. Editing the note or adding its first body text preserves the return target.
+    private static void AssertReturnLink( XDocument xml )
+    {
+        var link = ListElement( xml, "back" );
+        Assert.Equal( "return", link.Value );
+        Assert.Equal( "#ref", link.Attribute( "href" )?.Value );
+    }
+
     private const string ExistingNote = "<p id='paragraph'>Text <a id='ref' epub:type='noteref' href='#note'>[<em id='label'>1</em>]</a> continues.</p>" + "<!-- exact boundary --><aside id='note' epub:type='footnote' class='author'><p id='note-text'>Old <em id='word'>word</em></p><a id='back' epub:type='backlink' href='#ref'>back</a></aside>";
 
     [ Fact( DisplayName = "Footnote creation keeps exact surrounding source and preceding drafts as separate Undo checkpoints and exports reciprocal links" ) ]
     public async Task CreatesFootnote()
     {
         var session = await NoteSession();
-        var original = await LoadSourceSample( "original.html" );
+        var original = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
         session.SetBook( BookSide.Original, original );
-        var originalBytes = original.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+        var originalBytes = SnapshotResources( original );
         var book = session.Project.After!;
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+        var baseline = SnapshotResources( book );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var source = buffer.Draft;
         session.UpdateDraft( buffer, source + "<!-- preceding draft -->" );
@@ -41,9 +49,7 @@ public sealed partial class NotesSuite
         Assert.True( buffer.Draft == pending && other.Draft == otherDraft );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft == source && other.Draft == other.Baseline );
-        await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await ReloadExportAsync( "notes.epub", session.Project.After!, TestContext.Current.CancellationToken );
+        var reloaded = await ReplayAndExportAsync( session, "notes.epub", TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text && reloaded.GetDocumentSource( other.Path ) == otherDraft );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path && entry.Key != other.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
         Assert.True( originalBytes.All( entry => original.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
@@ -87,13 +93,13 @@ public sealed partial class NotesSuite
             var xml = XDocument.Parse( result.Text );
             Assert.True( ListElement( xml, "ref" ).Value == "[2]" && ListElement( xml, "label" ).Value == "2" );
             Assert.True( ListElement( xml, "note-text" ).Value == "New word" && ListElement( xml, "word" ).Value == "word" );
-            Assert.True( ListElement( xml, "back" ).Value == "return" && ListElement( xml, "back" ).Attribute( "href" )?.Value == "#ref" );
+            AssertReturnLink( xml );
             Assert.True( ListElement( xml, "note" ).Attribute( "class" )?.Value == "author" && result.Anchor > result.Active );
             Assert.True( result.Text.Contains( "<!-- exact boundary -->", StringComparison.Ordinal ) );
             await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-            Assert.True( buffer.Draft == source );
+            Assert.Equal( source, buffer.Draft );
             await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-            Assert.True( buffer.Draft == result.Text );
+            Assert.Equal( result.Text, buffer.Draft );
         }
     }
 
@@ -105,7 +111,7 @@ public sealed partial class NotesSuite
         var caret = buffer.Draft.IndexOf( ">back<", StringComparison.Ordinal ) + 1;
         var result = await session.EditFootnoteAsync( buffer, caret, caret, new( "1", "New text", "return" ), ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( result.Text );
-        Assert.True( ListElement( xml, "back" ).Value == "return" && ListElement( xml, "back" ).Attribute( "href" )?.Value == "#ref" );
+        AssertReturnLink( xml );
         Assert.True( ListElement( xml, "note" ).Value.Contains( "New text", StringComparison.Ordinal ) );
         Assert.Equal( "New text", SourceFootnotes.Describe( FootnoteCatalog.Capture( session ), buffer.Path, result.Anchor, result.Active, ct: TestContext.Current.CancellationToken ).Text );
     }
@@ -115,8 +121,7 @@ public sealed partial class NotesSuite
     {
         var session = await NoteSession( "<p>Text <a epub:type='noteref' href='chapters/next.xhtml#note'>1</a></p>" );
         await session.Project.After!.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p><a id='second-ref' role='doc-noteref' href='#note'>2</a></p><aside id='note' role='doc-endnote'><p id='body-text'>Old</p></aside>" ), ct: TestContext.Current.CancellationToken );
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
+        var ( buffer, other ) = OpenSourceBuffers( session );
         var before = buffer.Draft;
         var otherBefore = other.Draft;
         var caret = before.IndexOf( ">1<", StringComparison.Ordinal ) + 1;
@@ -156,11 +161,8 @@ public sealed partial class NotesSuite
 
         )
         {
-            var session = await SourceSession();
-            var book = session.Project.After!;
-            var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
-            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-            var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
+            var ( session, book, baseline ) = await SourceWithBaselineAsync();
+            var ( buffer, other ) = OpenSourceBuffers( session );
             var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );
             switch ( refusal )
             {

@@ -17,8 +17,8 @@ public sealed partial class ShellSuite
         {
             var project = new ReviewProject
             {
-                Before = await LoadSourceSample( "original.html" ),
-                After = await LoadSourceSample( "revision.epub" )
+                Before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ),
+                After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
             };
             var committed = project.After.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
             var session = new EditingSession( project );

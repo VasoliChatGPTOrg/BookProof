@@ -116,7 +116,7 @@ public sealed partial class TypographySuite
     public async Task SharesDraftHistory()
     {
         var session = await SourceSession();
-        session.SetBook( BookSide.Original, await LoadSourceSample( "original.html" ) );
+        session.SetBook( BookSide.Original, await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ) );
         session.ReplacePdf( [ 1, 2, 3 ], null, 1, preserveAlignment: false );
         var original = session.Project.Before!.OriginalContent.ToArray();
         var before = session.Project.After!.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );

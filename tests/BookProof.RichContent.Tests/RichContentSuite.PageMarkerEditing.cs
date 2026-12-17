@@ -78,8 +78,7 @@ public sealed partial class RichContentSuite
         Assert.True( marker.Attribute( "aria-label" )?.Value == "18 & verso" && marker.Attribute( "title" )?.Value == "17" );
         Assert.True( marker.Attribute( "class" )?.Value == "author" && ListElement( xml, "child" ).Value == "caption" );
         Assert.True( xml.Root!.Value == XDocument.Parse( source ).Root!.Value && result.Anchor > result.Active );
-        Assert.True( result.Text.StartsWith( source[ .. start ], StringComparison.Ordinal )
-            && result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) );
+        AssertOutsideSelection( source, start, end, result.Text );
     }
 
     [ Fact( DisplayName = "Renaming a page ID atomically updates local XHTML and navigation XML links while preserving queries external links and unrelated resources" ) ]
@@ -89,7 +88,7 @@ public sealed partial class RichContentSuite
         var book = session.Project.After!;
         await book.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p><a href='../book.xhtml?x=1&amp;y=2#old-page'>Go</a><a href='https://example.org/book.xhtml#old-page'>External</a></p>" ), ct: TestContext.Current.CancellationToken );
         book.Resources[ "navigation.xml" ] = [ .. "<nav><content src='book.xhtml#old-page'/><a xmlns:xlink='http://www.w3.org/1999/xlink' xlink:href='book.xhtml#old-page'/></nav>"u8 ];
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+        var baseline = SnapshotResources( book );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
         var before = buffer.Draft;
@@ -166,7 +165,7 @@ public sealed partial class RichContentSuite
                 session.UpdateDraft( other, "<html" );
             }
 
-            var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+            var baseline = SnapshotResources( book );
             var count = session.HistoryCount;
             var caret = buffer.Draft.IndexOf( "<span", StringComparison.Ordinal );
             var rejected = false;

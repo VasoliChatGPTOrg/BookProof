@@ -225,7 +225,7 @@ public sealed partial class DocumentNavigationSuite
     [ Fact( DisplayName = "Replacement previews validate all files and undo a whole draft batch without touching committed content" ) ]
     public async Task UndoesDraftBatch()
     {
-        var book = await LoadSourceSample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var session = RevisionSession( book );
         const string body = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>NeedleNeedle čć</p></body></html>";
         var a = session.Open( BookSide.Revision, "book.xhtml" );

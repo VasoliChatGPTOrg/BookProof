@@ -28,7 +28,7 @@ public sealed partial class EpubStructureSuite
             && BinaryFormat.ImageExtension( trueType ) is null
             && BinaryFormat.FontExtension( png ) is null,
             "Image and font signatures were not recognized" );
-        var book = await LoadSourceSample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         book.Resources[ "images/cover.png" ] = [ .. png ];
         book.Resources[ "fonts/body.ttf" ] = [ .. trueType ];
         book.Resources[ "images/logo.svg" ] = [ .. "<svg xmlns='http://www.w3.org/2000/svg'/>"u8 ];

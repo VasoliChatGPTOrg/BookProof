@@ -14,6 +14,13 @@ public sealed partial class RichContentSuite() : ModuleBookFixture<ServiceProvid
 {
     private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
 
+    // #678. The command may change only the selected range.
+    private static void AssertOutsideSelection( string source, int start, int end, string edited )
+    {
+        Assert.StartsWith( source[ .. start ], edited, StringComparison.Ordinal );
+        Assert.EndsWith( source[ end .. ], edited, StringComparison.Ordinal );
+    }
+
     // #654, #678. A link or table edit has its own draft history and leaves all other EPUB resources intact.
     private static async Task<Book> RoundTripDraftAsync( EditingSession session, SourceBuffer buffer, string source, string edited,
         IReadOnlyDictionary<string, ImmutableArray<byte>> baseline, string name )

@@ -21,7 +21,7 @@ public sealed partial class RichContentSuite
         var package = ImagePackage( book );
         package.Descendants().First( element => element.Name.LocalName == "title" ).SetAttributeValue( "id", "bookproof-image" );
         book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+        var baseline = SnapshotResources( book );
         var metadata = book.Metadata;
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var source = buffer.Draft;
@@ -38,8 +38,10 @@ public sealed partial class RichContentSuite
         var image = xml.Descendants().Single( element => element.Name.LocalName == "img" );
         var imagePath = Book.ResolvePath( buffer.Path, image.Attribute( "src" )!.Value );
         Assert.True( imagePath == "images/photo.png" && edited.Resources[ imagePath ].SequenceEqual( asset.Bytes ) );
-        Assert.True( image.Attribute( "alt" )?.Value == "A diagram" && image.Attribute( "title" )?.Value == "Scene & detail" );
-        Assert.True( image.Attribute( "width" )?.Value == "20" && image.Attribute( "height" )?.Value == "30" );
+        Assert.Equal( "A diagram", image.Attribute( "alt" )?.Value );
+        Assert.Equal( "Scene & detail", image.Attribute( "title" )?.Value );
+        Assert.Equal( "20", image.Attribute( "width" )?.Value );
+        Assert.Equal( "30", image.Attribute( "height" )?.Value );
         package = XDocument.Parse( Book.Decode( edited.Resources[ edited.PackagePath! ] ) );
         var entry = package.Descendants().Single( element => ( string? ) element.Attribute( "href" ) == imagePath );
         Assert.True( entry.Attribute( "media-type" )?.Value == "image/png" && entry.Attribute( "id" )?.Value != "bookproof-image" );
@@ -49,9 +51,7 @@ public sealed partial class RichContentSuite
         Assert.True( buffer.Draft == pending && other.Draft == otherDraft && !session.Project.After!.Resources.ContainsKey( imagePath ) );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft == source && session.Project.After!.Resources[ other.Path ].SequenceEqual( baseline[ other.Path ] ) );
-        await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await ReloadExportAsync( "image.epub", session.Project.After!, TestContext.Current.CancellationToken );
+        var reloaded = await ReplayAndExportAsync( session, "image.epub", TestContext.Current.CancellationToken );
         Assert.True( reloaded.Resources[ imagePath ].SequenceEqual( asset.Bytes ) && reloaded.GetDocumentSource( buffer.Path ) == result.Text );
         Assert.True( baseline.Where( item => item.Key != buffer.Path
             && item.Key != other.Path
@@ -91,9 +91,12 @@ public sealed partial class RichContentSuite
         var request = new ImageEdit( resource.Path, "", 20, null, "A & <scene>" );
         var result = SourceImages.Apply( source, end, start, request, resource, "book.xhtml", new(), ct: TestContext.Current.CancellationToken );
         var image = XDocument.Parse( result.Text ).Descendants().Single( element => element.Name.LocalName == "img" );
-        Assert.True( image.Attribute( "id" )?.Value == "art" && image.Attribute( "class" )?.Value == "author" );
-        Assert.True( image.Attribute( "alt" )?.Value == "" && image.Attribute( "height" ) is null );
-        Assert.True( image.Attribute( "width" )?.Value == "20" && image.Attribute( "title" )?.Value == request.Description );
+        Assert.Equal( "art", image.Attribute( "id" )?.Value );
+        Assert.Equal( "author", image.Attribute( "class" )?.Value );
+        Assert.Equal( "", image.Attribute( "alt" )?.Value );
+        Assert.Null( image.Attribute( "height" ) );
+        Assert.Equal( "20", image.Attribute( "width" )?.Value );
+        Assert.Equal( request.Description, image.Attribute( "title" )?.Value );
         Assert.True( result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) && result.Anchor > result.Active );
         Assert.True( SourceImages.Describe( result.Text, result.Active, result.Active, ct: TestContext.Current.CancellationToken ).Existing );
         SourceRejected( () => SourceImages.Apply( source, start, start, request with
@@ -110,11 +113,8 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "Invalid drafts and profile refusal leave imports resources and history unchanged" ) ]
     public async Task InvalidImageDrafts()
     {
-        var session = await SourceSession();
-        var book = session.Project.After!;
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
+        var ( session, book, baseline ) = await SourceWithBaselineAsync();
+        var ( buffer, other ) = OpenSourceBuffers( session );
         session.UpdateDraft( other, "<html" );
         var asset = ImageAsset.Create( "photo.png", Convert.FromBase64String( ImagePng ) );
         var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );

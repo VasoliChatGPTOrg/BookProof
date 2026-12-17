@@ -30,7 +30,7 @@ public sealed partial class ReviewSuite
             && files[ 0 ].Changes.SequenceEqual( new[] { 2 } )
             && files[ 1 ].Lines.Single() is { Kind: SourceLineKind.Added, AfterLine: 1 },
             "The lines were not aligned and numbered on each side" );
-        var original = BookSourceComparison.Compare( await LoadSourceSample( "original.html" ), await LoadSourceSample( "revision.epub" ), ct: TestContext.Current.CancellationToken );
+        var original = BookSourceComparison.Compare( await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ), await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
         Assert.True( original.Length > 0
             && original[ 0 ] is { BeforePath: "original.html", AfterPath: "book.xhtml" }
             && original.All( file => file.Lines.Where( line => line.BeforeLine is not null ).Select( line => line.BeforeLine!.Value ).SequenceEqual( Enumerable.Range( 1, file.Lines.Count( line => line.BeforeLine is not null ) ) ) ),
@@ -43,8 +43,8 @@ public sealed partial class ReviewSuite
     [ Fact( DisplayName = "Comparing the same sources again gives equal file comparisons, and a changed line makes them differ" ) ]
     public async Task ComparesSourcesDeterministically()
     {
-        var before = await LoadSourceSample( "original.html" );
-        var after = await LoadSourceSample( "revision.epub" );
+        var before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var first = BookSourceComparison.Compare( before, after, ct: TestContext.Current.CancellationToken );
         var second = BookSourceComparison.Compare( before, after, ct: TestContext.Current.CancellationToken );
         Assert.True( first.Length > 0

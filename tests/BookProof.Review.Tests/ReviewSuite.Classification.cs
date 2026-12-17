@@ -86,7 +86,7 @@ public sealed partial class ReviewSuite
     {
         var before = await ChapterBook( ( "whole.xhtml", "<p class='alpha beta'><span>a</span>bc one two three</p>" ) );
         var after = await ChapterBook( ( "renamed.xhtml", "<p class='beta alpha'>abc\n one</p>" ), ( "part.xhtml", "<p class='alpha beta'>two three</p>" ) );
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var comparison = CompareBooks( before, after );
         Assert.True( comparison.Changes.Count == 0, "Source wrapping or splitting changed the semantic comparison" );
         var rows = ComparisonClassifier.Classify( comparison, ct: TestContext.Current.CancellationToken ).Observations;
         Assert.True( rows.Length == 0, "Inert wrappers, class order or a resource boundary invented an observation" );
@@ -100,7 +100,7 @@ public sealed partial class ReviewSuite
         var ( before, after ) = await ChapterPair( "<style>p { color:red }</style><p>Same text</p>", "<style>p { color:blue }</style><p>Same text</p>" );
         before.Resources[ "style.css" ] = [ .. "p { margin:0 }"u8 ];
         after.Resources[ "style.css" ] = [ .. "p { margin: 0 }"u8 ];
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var comparison = CompareBooks( before, after );
         var rows = ComparisonClassifier.Classify( comparison, ct: TestContext.Current.CancellationToken ).Observations;
         Assert.True( comparison.Changes.Count == 0, "Stylesheet bytes became an editable text hunk" );
         Assert.True( rows.Count( row => row.Evidence == ChangeEvidence.StylesheetSource ) == 1, "The CSS source change was not observed" );
@@ -112,10 +112,10 @@ public sealed partial class ReviewSuite
     [ Fact( DisplayName = "Semantic audit observations retain immutable source snapshots and are explicitly review suggestions" ) ]
     public async Task PreservesEvidenceSnapshots()
     {
-        var before = await LoadSourceSample( "original.html" );
-        var after = await LoadSourceSample( "revision.epub" );
+        var before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var original = before.OriginalContent;
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var comparison = CompareBooks( before, after );
         var rows = ComparisonClassifier.Classify( comparison, ct: TestContext.Current.CancellationToken ).Observations;
         var findings = rows.Where( row => row.Evidence == ChangeEvidence.SemanticFinding ).ToArray();
         Assert.True( findings.Length > 0

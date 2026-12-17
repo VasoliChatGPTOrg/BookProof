@@ -56,7 +56,8 @@ public sealed partial class RichContentSuite
             return Task.CompletedTask;
         } );
         Assert.True( ListCommands.Definitions is [ ( "list", "BulletedList", "list" ), ( "ordered-list", "NumberedList", "ordered-list" ), ( "indent-list", "IndentListItems", "indent" ), ( "outdent-list", "OutdentListItems", "outdent" ) ] );
-        Assert.True( ids.SequenceEqual( ListCommands.Definitions.Select( entry => entry.Id ) ) && !router.HasHandler( "indent-list-more" ) );
+        Assert.Equal( ids, ListCommands.Definitions.Select( entry => entry.Id ) );
+        Assert.False( router.HasHandler( "indent-list-more" ) );
         Assert.True( ids.All( id => router.Unavailable( id ) == "sr WorkspaceNotIncluded" ) );
         view = scope.Find<RichContentSession>();
         refusal = "ReadOnly";

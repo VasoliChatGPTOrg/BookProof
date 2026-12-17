@@ -59,7 +59,7 @@ public sealed partial class SourceEditingSuite
         const BookSide revision = BookSide.Revision;
         const string chapter = "book.xhtml";
         var session = new EditingSession();
-        var book = await LoadSourceSample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         session.SetBook( revision, book );
         using var first = new SessionScope<EditingSession>( Factory, session );
         using var second = new SessionScope<EditingSession>( Factory, session );
@@ -84,7 +84,7 @@ public sealed partial class SourceEditingSuite
         Assert.True( find.UndoReplacement() && buffer.Draft == original && !find.CanUndo );
         Assert.True( find.ApplyReplacement( plan ) );
         buffer.Discard();
-        session.SetBook( revision, await LoadSourceSample( "revision.epub" ) );
+        session.SetBook( revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         Assert.True( !find.CanUndo && !find.UndoReplacement() );
         first.OnChanged();
         session.SetBook( revision, book );

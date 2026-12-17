@@ -11,7 +11,7 @@ public sealed partial class EpubStructureSuite
     [ Fact( DisplayName = "Metadata editing writes changed title, author, language, identifier and existing values into the package, keeps unknown fields, refuses invalid values and undoes as one step" ) ]
     public async Task EditsMetadataAtomically()
     {
-        var book = await LoadSourceSample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var path = book.PackagePath!;
         var package = Book.Decode( book.Resources[ path ] ).Replace( "<dc:language>en</dc:language>", "<dc:language>EN</dc:language>", StringComparison.Ordinal ).Replace( "<meta property=\"dcterms:modified\">", "<dc:publisher>Old House</dc:publisher><meta name=\"cover\" content=\"cover-image\"/><x:custom xmlns:x=\"urn:example\" x:keep=\"yes\">Unknown field</x:custom><meta property=\"dcterms:modified\">", StringComparison.Ordinal );
         book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( package ) ];

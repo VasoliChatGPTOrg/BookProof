@@ -14,6 +14,22 @@ namespace Vipl.BookProof.Review.Tests;
 
 public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] ) )
 {
+    // #656, #667. Review observations and footnote pairing read the same default comparison.
+    private static Comparison CompareBooks( Book before, Book after ) =>
+        ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+
+    private static void AssertNoReviewHistory( EditingSession session )
+    {
+        Assert.False( session.CanUndo );
+        Assert.Empty( session.Project.Reviewed );
+    }
+
+    private static async Task AssertDisposedCommandAsync( ReviewSession decisions, CommandRegistry<ICommandDeclaration> router, string command, string expected )
+    {
+        decisions.Dispose();
+        Assert.Equal( expected, await router.ExecuteAsync( command ) );
+    }
+
     private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
 
     // #656 and TD-67. A delayed automatic alignment must not replace a command result on the status bar.
@@ -138,11 +154,11 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
                 Assert.True( await decisions.AcceptAsync( approval, stale, token: TestContext.Current.CancellationToken ) is null );
             }
 
-            Assert.True( session is { CanUndo: false, Project.Reviewed.Count: 0 } );
+            AssertNoReviewHistory( session );
             Assert.True( await decisions.AcceptAsync( approval, queue, token: TestContext.Current.CancellationToken ) is { NewDecisions: 2 } );
             await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-            Assert.True( session is { CanUndo: false, Project.Reviewed.Count: 0 } );
-            Assert.True( await decisions.AcceptAsync( approval, queue, token: TestContext.Current.CancellationToken ) is null );
+            AssertNoReviewHistory( session );
+            Assert.Null( await decisions.AcceptAsync( approval, queue, token: TestContext.Current.CancellationToken ) );
         } );
     }
 
@@ -471,8 +487,7 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             Assert.True( await pending is null && session.Workspace.UniformComparison == zoomed );
             session.Workspace.Mode = WorkMode.Edit;
             Assert.Equal( "UniformTypographyRequiresCompare", await router.ExecuteAsync( "uniform-typography" ) );
-            decisions.Dispose();
-            Assert.Equal( "OpenAnOriginalAndRevisionToCompareContent", await router.ExecuteAsync( "uniform-typography-settings" ) );
+            await AssertDisposedCommandAsync( decisions, router, "uniform-typography-settings", "OpenAnOriginalAndRevisionToCompareContent" );
         } );
     }
 
@@ -520,8 +535,7 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
                 Comparison = null
             };
             Assert.Equal( "ChangeTypesUnavailable", await router.ExecuteAsync( "change-types" ) );
-            decisions.Dispose();
-            Assert.Equal( "OpenAnOriginalAndARevisionToCompareTheirSources", await router.ExecuteAsync( "source-diff" ) );
+            await AssertDisposedCommandAsync( decisions, router, "source-diff", "OpenAnOriginalAndARevisionToCompareTheirSources" );
         } );
     }
 

@@ -126,7 +126,7 @@ public sealed partial class BlockEditingSuite
     [ Fact( DisplayName = "List edits share draft Undo history and export valid XHTML without changing unrelated EPUB resources" ) ]
     public async Task SharesDraftHistory()
     {
-        var book = await LoadSourceSample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var source = XhtmlSource( "<p id='a'>Alpha</p><p id='b'>Beta</p>" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
         var original = book.Resources.ToDictionary( item => item.Key, item => item.Value );

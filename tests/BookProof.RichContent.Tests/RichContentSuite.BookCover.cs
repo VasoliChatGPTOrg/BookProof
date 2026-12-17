@@ -14,10 +14,7 @@ public sealed partial class RichContentSuite
         var book = await ContentsBook( ContentsNavigation );
         book.Resources[ "shared.png" ] = [ .. Convert.FromBase64String( ImagePng ) ];
         await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>A</h1><img src='shared.png' alt='Shared'/></body></html>", ct: TestContext.Current.CancellationToken );
-        var session = new EditingSession( new ReviewProject
-        {
-            After = book
-        } );
+        var session = RevisionSession( book );
         var chapter = book.GetDocumentSource( "a.xhtml" );
         var package = book.Resources[ book.PackagePath! ].ToArray();
         Assert.True( BookCover.Read( book ) is { Path: null } state
@@ -35,20 +32,10 @@ public sealed partial class RichContentSuite
             && revision.Resources.ContainsKey( "shared.png" )
             && opf.Split( BookCover.CoverProperty ).Length == 2,
             "Replacing the cover did not move the single cover-image property: " + opf );
-        var refused = false;
-        try
-        {
-            await session.SetCoverAsync( "nav.xhtml", null, ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidDataException )
-        {
-            refused = true;
-        }
-
-        Assert.True( refused
-            && BookCover.Read( session.Project.After! ).Path == BookCover.Read( revision ).Path, "A document was accepted as the cover" );
+        await Assert.ThrowsAsync<InvalidDataException>( () => session.SetCoverAsync( "nav.xhtml", null, ct: TestContext.Current.CancellationToken ) );
+        Assert.Equal( BookCover.Read( revision ).Path, BookCover.Read( session.Project.After! ).Path );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.Resources[ book.PackagePath! ].SequenceEqual( package ), "Undo did not restore the package" );
+        Assert.Equal<byte>( package, session.Project.After!.Resources[ book.PackagePath! ] );
     }
 }

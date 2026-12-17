@@ -14,7 +14,7 @@ public sealed partial class ReviewSuite
         var before = await Html( body, name: "original.html" );
         var text = body.Replace( "gamma20", "changed20" ).Replace( "gamma80", "changed80" );
         var after = await Html( text, name: "revision.html" );
-        var previous = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var previous = CompareBooks( before, after );
         var selected = previous.Changes.Last();
         var selection = new ComparisonSelection( previous, selected, before );
         var project = new ReviewProject

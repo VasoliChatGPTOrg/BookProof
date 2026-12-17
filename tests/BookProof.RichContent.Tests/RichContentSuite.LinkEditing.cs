@@ -22,8 +22,7 @@ public sealed partial class RichContentSuite
         var link = xml.Descendants().Single( element => element.Name.LocalName == "a" );
         Assert.True( link.Attribute( "href" )?.Value == "#target" && link.Value == "Alpha č&😀" );
         Assert.True( link.Descendants().Single().Name.LocalName == "em" && link.Descendants().Single().Attribute( "id" )?.Value == "word" );
-        Assert.True( result.Text.StartsWith( source[ .. start ], StringComparison.Ordinal )
-            && result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) );
+        AssertOutsideSelection( source, start, end, result.Text );
         Assert.True( result.Anchor > result.Active && result.Text[ result.Active .. result.Anchor ] == source[ start .. end ] );
         Assert.Equal( "#target", SourceLinks.Describe( result.Text, result.Active, result.Active, ct: TestContext.Current.CancellationToken ).Href );
     }
@@ -177,10 +176,8 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "Link edits share draft history and export valid XHTML while Original and unrelated resources retain their bytes" ) ]
     public async Task LinkHistory()
     {
-        var session = await SourceSession();
-        var book = session.Project.After!;
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
-        var original = await LoadSourceSample( "original.html" );
+        var ( session, book, baseline ) = await SourceWithBaselineAsync();
+        var original = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
         session.SetBook( BookSide.Original, original );
         var originalBytes = original.OriginalContent;
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );

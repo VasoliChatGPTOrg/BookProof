@@ -62,7 +62,7 @@ public sealed partial class DocumentNavigationSuite
         return;
         async Task<Book> StrayEndTagBook()
         {
-            var book = await LoadSourceSample( "revision.epub" );
+            var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
             await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
             return book;
         }

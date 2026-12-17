@@ -7,6 +7,14 @@ namespace Vipl.BookProof.RichContent.Tests;
 // #650 and #667. Preserve the original CoreSuite.TableEditing cases and assertions with their owner.
 public sealed partial class RichContentSuite
 {
+    // #678. Both table axes need a header cell with the matching scope.
+    private static void AssertTableHeader( XDocument xml, string id, string scope )
+    {
+        var header = ListElement( xml, id );
+        Assert.Equal( "th", header.Name.LocalName );
+        Assert.Equal( scope, header.Attribute( "scope" )?.Value );
+    }
+
     private const string TableMarkup = """
         <table id='table' class='author'>
           <caption id='caption'>Old <em id='caption-word'>title</em></caption>
@@ -65,7 +73,7 @@ public sealed partial class RichContentSuite
         Assert.True( SourceTables.Describe( added.Text, added.Anchor, added.Active, ct: TestContext.Current.CancellationToken ) is { Columns: 4, Row: 1, Column: 1 } );
         var removed = SourceTables.Apply( added.Text, added.Anchor, added.Active, new( TableOperation.DeleteColumn ), new(), ct: TestContext.Current.CancellationToken );
         xml = XDocument.Parse( removed.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "columns" ).Elements().Select( element => ( string? ) element.Attribute( "id" ) ).SequenceEqual( new[] { "col-a", "col-b" } ) );
+        Assert.Equal( [ "col-a", "col-b" ], ListElement( xml, "columns" ).Elements().Select( element => ( string? ) element.Attribute( "id" ) ) );
         Assert.Equal( "2", ListElement( xml, "col-b" ).Attribute( "span" )?.Value );
         Assert.True( ListElement( xml, "a" ).Value == "Alpha č&😀" && ListElement( xml, "mark" ).Name.LocalName == "em" );
         Assert.Equal( 3, SourceTables.Describe( removed.Text, removed.Anchor, removed.Active, ct: TestContext.Current.CancellationToken ).Columns );
@@ -91,7 +99,7 @@ public sealed partial class RichContentSuite
         var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
         var result = SourceTables.Apply( source, start + 5, start, new( TableOperation.HeaderRow ), new(), ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "a" ).Name.LocalName == "th" && ListElement( xml, "a" ).Attribute( "scope" )?.Value == "col" );
+        AssertTableHeader( xml, "a", "col" );
         Assert.True( ListElement( xml, "a" ).Attribute( "headers" )?.Value == "h23 row-header" && ListElement( xml, "mark" ).Name.LocalName == "em" );
         Assert.True( result.Anchor > result.Active );
         result = SourceTables.Apply( result.Text, result.Anchor, result.Active, new( TableOperation.Caption, Caption: "New title" ), new(), ct: TestContext.Current.CancellationToken );
@@ -100,7 +108,7 @@ public sealed partial class RichContentSuite
         Assert.Equal( "title", ListElement( xml, "caption-word" ).Value );
         result = TableAt( result.Text, "Gamma", TableOperation.HeaderColumn );
         xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "c" ).Name.LocalName == "th" && ListElement( xml, "c" ).Attribute( "scope" )?.Value == "row" );
+        AssertTableHeader( xml, "c", "row" );
         Assert.True( xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Distinct().Count() == xml.Descendants().Attributes( "id" ).Count() );
     }
 
@@ -130,7 +138,7 @@ public sealed partial class RichContentSuite
         var session = await SourceSession();
         var book = session.Project.After!;
         await book.ReplaceDocumentSourceAsync( "book.xhtml", valid, ct: TestContext.Current.CancellationToken );
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+        var baseline = SnapshotResources( book );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var result = TableAt( valid, "Alpha", TableOperation.ColumnAfter );
         var reloaded = await RoundTripDraftAsync( session, buffer, valid, result.Text, baseline, "tables.epub" );

@@ -9,6 +9,10 @@ namespace Vipl.BookProof.ReviewEngine.Tests;
 
 public sealed partial class ReviewEngineSuite
 {
+    // #656. Keep the semantic audit separate from lexical comparison.
+    private static List<InspectionRow> SemanticChanges( Book before, Book after ) =>
+        SemanticInspector.CompareSemantics( before, after, cancellationToken: TestContext.Current.CancellationToken );
+
     [ JsonSerializable( typeof( InspectionRow ) ) ]
     private sealed partial class FixtureJson : JsonSerializerContext;
     // #656 transfers this analysis scenario unchanged from CoreSuite.NavigationAndValidation.
@@ -104,7 +108,7 @@ public sealed partial class ReviewEngineSuite
         Assert.Empty( c.Changes );
         Assert.Single( c.Before.Pages );
         Assert.Equal( "12", c.Before.Pages[ 0 ].Label );
-        Assert.Contains( SemanticInspector.CompareSemantics( a, b, cancellationToken: TestContext.Current.CancellationToken ), x => x is { Name: "Page marker removed", Severity: "Error" } );
+        Assert.Contains( SemanticChanges( a, b ), x => x is { Name: "Page marker removed", Severity: "Error" } );
     }
 
     // Introduced with the imported source in commit f19c93bd ("Import BookProof source from supplied archive"); no
@@ -116,7 +120,7 @@ public sealed partial class ReviewEngineSuite
         var a = await Html( "<p>one " + marker + "two three four five six seven eight nine ten eleven twelve</p>" );
         var b = await Html( "<p>one two three four five six seven " + marker + "eight nine ten eleven twelve</p>" );
         Assert.Empty( Compare( a, b ).Changes );
-        Assert.Contains( SemanticInspector.CompareSemantics( a, b, cancellationToken: TestContext.Current.CancellationToken ), x => x.Name == "Page context changed" );
+        Assert.Contains( SemanticChanges( a, b ), x => x.Name == "Page context changed" );
     }
 
     // #656 transfers this analysis scenario unchanged from CoreSuite.Projections.
@@ -125,7 +129,7 @@ public sealed partial class ReviewEngineSuite
     {
         var a = await Html( "<p>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup );
         var b = await Html( "<p>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup.Replace( "Tekst", "Drugi tekst" ) );
-        Assert.Contains( SemanticInspector.CompareSemantics( a, b, cancellationToken: TestContext.Current.CancellationToken ), x => x.Name == "Footnote text changed" );
+        Assert.Contains( SemanticChanges( a, b ), x => x.Name == "Footnote text changed" );
     }
 
     // Issue #13 (CODE-09): CSS and textual EPUB resources are editable with validation; this protects drafts of
@@ -235,7 +239,7 @@ public sealed partial class ReviewEngineSuite
         var calls = 0;
         var project = new ReviewProject
         {
-            After = await LoadSourceSample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         };
         var source = project.After.GetDocumentSource( "book.xhtml" );
         var analysis = new ReviewAnalysis( snapshot =>
@@ -263,8 +267,8 @@ public sealed partial class ReviewEngineSuite
     {
         var project = new ReviewProject
         {
-            Before = await LoadSourceSample( "original.html" ),
-            After = await LoadSourceSample( "revision.epub" )
+            Before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ),
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         };
         byte[] input = [ 1, 2, 3 ];
         var book = project.After;
@@ -290,8 +294,8 @@ public sealed partial class ReviewEngineSuite
     {
         var project = new ReviewProject
         {
-            Before = await LoadSourceSample( "original.html" ),
-            After = await LoadSourceSample( "revision.epub" )
+            Before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ),
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         };
         var analysis = new ReviewAnalysis();
         await analysis.PrepareAsync( project, 1, ct: TestContext.Current.CancellationToken );
