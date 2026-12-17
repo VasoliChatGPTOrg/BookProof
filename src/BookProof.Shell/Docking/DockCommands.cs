@@ -8,9 +8,14 @@ public static class DockCommands
 {
     public static void Register( CommandRouter router, Func<string, bool> contains, Func<string, string, Task> change, Func<string?> unavailable )
     {
+        Register( router, WorkspaceDockingState.AdditionalPanes.Select( slot => slot.Id ).Where( contains ), change, unavailable );
+    }
+
+    public static void Register( CommandRouter router, IEnumerable<string> installed, Func<string, string, Task> change, Func<string?> unavailable )
+    {
         var actions = DockAction.All;
-        var installed = WorkspaceDockingState.Defaults.Where( slot => !WorkspaceDockingState.StartsHidden( slot.Id ) || contains( slot.Id ) );
-        foreach ( var ( pane, _ ) in installed )
+        var permanent = WorkspaceDockingState.Defaults.Select( slot => slot.Id ).Where( id => !WorkspaceDockingState.StartsHidden( id ) );
+        foreach ( var pane in permanent.Concat( installed.Where( WorkspaceDockingState.StartsHidden ) ) )
         {
             foreach ( var action in actions )
             {

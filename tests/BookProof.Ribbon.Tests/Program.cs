@@ -508,6 +508,35 @@ Check( !panelLayout.Actions( "history" ).Any() && panelLayout.Title( "history" )
 Check( InvalidPanel( [ sourcePane, sourcePane ] ) && InvalidPanel( [ sourcePane ], edit, edit ) &&
     InvalidPanel( [ new( "unknown", () => "Unknown" ) ] ), "Reject panel conflicts before constructing the host" );
 
+// #647 and #650. An explicit module slot extends the persisted order without licensing arbitrary unknown IDs.
+PanelDefinition glossary = new( "module-glossary", () => "Glossary" )
+{
+    DefaultRegion = ToolDockRegion.Bottom
+};
+
+PanelDefinition indexPane = new( "module-index", () => "Index" )
+{
+    DefaultRegion = ToolDockRegion.Left
+};
+
+PanelPlacement glossaryAction = new( glossary.Id, "drafts", 0 );
+
+var extended = ToolLayout( [ indexPane, sourcePane, glossary ], glossaryAction );
+
+Check( extended.Panes is [ ( "source", ToolDockRegion.Bottom ), ( "module-glossary", ToolDockRegion.Bottom ), ( "module-index", ToolDockRegion.Left ) ],
+    "Module panels follow built-ins in stable ID order" );
+
+Check( extended.Actions( glossary.Id ).Single() == glossaryAction && !ToolLayout( [ sourcePane ], glossaryAction ).Actions( glossary.Id ).Any(),
+    "An absent module leaves no live actions" );
+
+Check( InvalidPanel( [ glossary, glossary ] ) && InvalidPanel( [ glossary with
+{
+    DefaultRegion = null
+} ] ) && InvalidPanel( [ glossary with
+{
+    Id = "unknown"
+} ] ), "Only one owner may declare a module slot with a default region" );
+
 // #647/#412: status providers can be supplied without the desktop assembly. Order ties use ordinal IDs.
 StatusContribution language = new( "language", StatusPosition.BeforePosition, 20, "language", state => state.Language );
 

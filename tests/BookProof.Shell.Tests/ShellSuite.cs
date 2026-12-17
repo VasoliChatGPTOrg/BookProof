@@ -623,6 +623,26 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( await router.ExecuteAsync( "panel-issues" ) == "absent" );
             Check( selected is [ "history", "history" ] );
         } );
+        // #647 and #632. Only IDs supplied by installed modules receive exact toggle and docking commands.
+        await Test( "A contributed pane can be shown and docked without an open command prefix",
+            async () =>
+        {
+            CommandRouter router = new( () => null, () => [] );
+            const string pane = "module-glossary";
+            string? selected = null;
+            Task Select( string id )
+            {
+                selected = id;
+                return Task.CompletedTask;
+            }
+
+            PanelToggles.Register( router, Select, _ => null, [ pane ] );
+            DockCommands.Register( router, [ pane ], ( action, id ) => Select( action + ":" + id ), () => null );
+            Check( await router.ExecuteAsync( "toggle-panel:module-glossary" ) is null && selected == pane );
+            Check( await router.ExecuteAsync( "tool:hide:module-glossary" ) is null && selected == "hide:" + pane );
+            Check( !router.HasHandler( "toggle-panel:module-other" ) && !router.HasHandler( "tool:hide:module-other" ) );
+        } );
+
         // #646 and #632 (31a8580e). A pane name needs an explicit focus command in one of the two original groups.
         await Test( "Focus dispatch awaits exactly the seven default panes and ignores hidden panels",
             async () =>

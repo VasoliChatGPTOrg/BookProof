@@ -15,18 +15,24 @@ public sealed class ToolPanelLayout
         var slots = WorkspaceDockingState.AdditionalPanes.Select( pane => pane.Id ).ToHashSet( StringComparer.Ordinal );
         foreach ( var panel in panels )
         {
-            if ( !slots.Contains( panel.Id ) || !_panels.TryAdd( panel.Id, panel ) )
+            var valid = panel.DefaultRegion is { } region
+                ? WorkspaceDockingState.IsModulePane( panel.Id ) && Enum.IsDefined( region )
+                : slots.Contains( panel.Id );
+            if ( !valid || !_panels.TryAdd( panel.Id, panel ) )
             {
                 throw new InvalidOperationException( invalid( panel.Id ) );
             }
         }
 
-        Panes = [ .. WorkspaceDockingState.AdditionalPanes.Where( pane => Contains( pane.Id ) ) ];
+        var extensions = _panels.Values.Where( panel => panel.DefaultRegion.HasValue )
+            .OrderBy( panel => panel.Id, StringComparer.Ordinal )
+            .Select( panel => ( panel.Id, panel.DefaultRegion.GetValueOrDefault() ) );
+        Panes = [ .. WorkspaceDockingState.AdditionalPanes.Where( pane => Contains( pane.Id ) ), .. extensions ];
         var seen = new HashSet<( string Pane, string Command )>();
         var installed = new List<PanelPlacement>();
         foreach ( var action in actions )
         {
-            if ( !slots.Contains( action.Pane ) || string.IsNullOrWhiteSpace( action.Command ) || !seen.Add( ( action.Pane, action.Command ) ) )
+            if ( ( !slots.Contains( action.Pane ) && !WorkspaceDockingState.IsModulePane( action.Pane ) ) || string.IsNullOrWhiteSpace( action.Command ) || !seen.Add( ( action.Pane, action.Command ) ) )
             {
                 throw new InvalidOperationException( invalid( action.Pane ) );
             }

@@ -78,7 +78,12 @@ public sealed class PanelToggles
 
     public static void Register( CommandRouter router, Func<string, Task> toggle, Func<string, string?> unavailable )
     {
-        foreach ( var ( pane, _ ) in Defaults )
+        Register( router, toggle, unavailable, [] );
+    }
+
+    public static void Register( CommandRouter router, Func<string, Task> toggle, Func<string, string?> unavailable, IEnumerable<string> installed )
+    {
+        foreach ( var pane in Defaults.Select( slot => slot.Id ).Concat( installed.Where( IsModulePane ) ) )
         {
             RegisterToggle( TogglePanelPrefix + pane, pane );
         }

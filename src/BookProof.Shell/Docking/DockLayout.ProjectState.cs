@@ -130,6 +130,15 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
             foreach ( var pane in _panes.Values )
             {
                 Detach( pane );
+                if ( WorkspaceDockingState.IsModulePane( pane.Id ) && !state.Panes.ContainsKey( pane.Id ) )
+                {
+                    state.Panes[ pane.Id ] = new()
+                    {
+                        Region = ( ToolDockRegion ) pane.DefaultRegion,
+                        Hidden = true,
+                        Order = state.Panes.Count
+                    };
+                }
             }
 
             _absentPanes.Clear();

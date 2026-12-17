@@ -503,6 +503,7 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
         public string Id { get; } = id;
         public string Title { get; } = title;
         public Control Content { get; } = content;
+        public DockRegion DefaultRegion { get; } = region;
         public DockRegion Region { get; set; } = region;
         public FloatingToolBounds? Bounds { get; set; }
         public bool Pinned { get; set; }

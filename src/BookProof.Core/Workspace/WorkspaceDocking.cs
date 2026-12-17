@@ -71,7 +71,14 @@ public sealed class WorkspaceDockingState
         ( "publication", ToolDockRegion.Right ),
         ( "automation", ToolDockRegion.Right ) ];
 
-    public static bool StartsHidden( string id ) => AdditionalPanes.Any( pane => pane.Id == id );
+    /// <summary>Reserved project IDs allow an absent module to recover its saved slot on the next open.</summary>
+    public static bool IsModulePane( string id )
+    {
+        const string prefix = "module-";
+        return PortableIdentifier.IsValid( id ) && id.Length > prefix.Length && id.StartsWith( prefix, StringComparison.Ordinal );
+    }
+
+    public static bool StartsHidden( string id ) => IsModulePane( id ) || AdditionalPanes.Any( pane => pane.Id == id );
 
     public static ImmutableArray<( string Id, ToolDockRegion Region )> Defaults { get; } = [ ( ChangesPane, ToolDockRegion.Left ),
         ( BookPane, ToolDockRegion.Left ),
@@ -82,7 +89,7 @@ public sealed class WorkspaceDockingState
         ( PdfAlignmentPane, ToolDockRegion.Bottom ),
         .. AdditionalPanes ];
 
-    public static bool KnownPane( string id ) => Defaults.Any( pane => pane.Id == id );
+    public static bool KnownPane( string id ) => IsModulePane( id ) || Defaults.Any( pane => pane.Id == id );
 
     public static WorkspaceDockingState Normalize( WorkspaceDockingState? saved )
     {
@@ -93,7 +100,8 @@ public sealed class WorkspaceDockingState
 
         var result = new WorkspaceDockingState();
         var counts = new Dictionary<ToolDockRegion, int>();
-        foreach ( var ( id, region ) in Defaults )
+        var extensions = saved?.Panes?.Keys.Where( IsModulePane ).Order( StringComparer.Ordinal ) ?? Enumerable.Empty<string>();
+        foreach ( var ( id, region ) in Defaults.Concat( extensions.Select( id => ( id, ToolDockRegion.Right ) ) ) )
         {
             var source = saved?.Panes?.GetValueOrDefault( id );
             var order = counts.GetValueOrDefault( region );

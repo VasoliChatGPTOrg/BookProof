@@ -324,10 +324,11 @@ public sealed partial class StudioWindow
         PanelLayoutCommands layout = new( () => _closed ? null : WorkspaceSession, () => ActiveSourceColumns is not null, UiText.Lookup );
         layout.Register( _commandRouter, new( SetRibbonCollapsed, ApplyResponsiveWorkspace, OpenToolDockOptions,
             HideInspectorAsync, BalanceSourceColumns, FocusSourceDivider, RefreshBookOutline, status => GlobalStatus.Text = status ) );
-        DockCommands.Register( _commandRouter, _runtime.Panels.Contains, ChangeToolDockAsync,
+        var installed = _runtime.Panels.Panes.Select( panel => panel.Id ).ToArray();
+        DockCommands.Register( _commandRouter, installed, ChangeToolDockAsync,
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         PanelFocusCommands.Register( _commandRouter, FocusToolAsync );
-        PanelToggles.Register( _commandRouter, TogglePanelAsync, PanelUnavailable );
+        PanelToggles.Register( _commandRouter, TogglePanelAsync, PanelUnavailable, installed );
     }
 
     private Task HideInspectorAsync()

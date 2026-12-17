@@ -317,6 +317,27 @@ internal sealed partial class CoreSuite
                 buffer.Update( original + "<!-- detached -->" );
                 Check( session.ChangeVersion == detachedVersion && !session.HasDrafts );
             } );
+        // #647 and #650. Preserve optional panels without trusting arbitrary pane names in a project.
+        await Test( "A saved module pane survives normalization without its owner",
+            () =>
+            {
+                var docking = new WorkspaceDockingState();
+                const string pane = "module-glossary";
+                docking.Panes[ pane ] = new()
+                {
+                    Region = ToolDockRegion.Left,
+                    Pinned = true
+                };
+                docking.Selected[ ToolDockRegion.Left ] = pane;
+                docking.Panes[ "module-" ] = new();
+                docking.Panes[ "module-../x" ] = new();
+                docking.Panes[ "unknown" ] = new();
+                var restored = WorkspaceDockingState.Normalize( WorkspaceDockingState.Normalize( docking ) );
+                Check( restored.Panes.Count == WorkspaceDockingState.Defaults.Length + 1 );
+                Check( restored.Panes[ pane ] is { Pinned: true, Region: ToolDockRegion.Left } );
+                Check( restored.Selected[ ToolDockRegion.Left ] == pane && WorkspaceDockingState.StartsHidden( pane ) );
+                return Task.CompletedTask;
+            } );
         await Test( "Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities",
             () =>
             {
