@@ -129,17 +129,27 @@ internal sealed partial class CoreSuite
             } );
 
         // Issue #522 (footnotes): a footnote of the document becomes a float: footnote next to its call, so the engine sets it
-        // in the footnote area of the call's page, which its text runs leave out, instead of after the chapter; the text
-        // after the call keeps following it.
+        // in the footnote area of the call's page instead of after the chapter; the text after the call keeps following it.
+        // Issue #689 (transferred #594 open point "footnote text is missing from the layout text runs"; PeachPDF cffc968f
+        // reports it): the text runs used to leave the note out, which this check relied on. The note is now read in a footnote
+        // area - the last runs of its page, below that page's content - so the check finds it there and reads the main flow
+        // without it; the #522 invariant (the note leaves the flow, the call stays in place) is unchanged. In this A6 fixture the
+        // engine keeps the note on the page before its call, which the print reports as FootnoteOnDifferentPage (#594).
         await Test( "A footnote leaves the main flow for the footnote area of its call's page",
             async () =>
             {
-                var main = ( await BookPrintService.RenderAsync( snapshot, a6 ) ).Layout.Pages
+                var pages = ( await BookPrintService.RenderAsync( snapshot, a6 ) ).Layout.Pages;
+                var notePage = pages.Single( page => page.TextRuns.Any( run => run.Text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ) ).TextRuns;
+                PrintTextRun[] note = [ .. notePage.Where( run => run.Text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ) ];
+                var content = notePage.Except( note ).ToArray();
+                var main = pages
                     .SelectMany( page => page.TextRuns )
+                    .Except( note )
                     .Select( run => run.Text.Trim() )
                     .ToArray();
                 var call = Array.IndexOf( main, "1" );
-                Check( !main.Any( text => text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ), "The footnote stayed in the main flow" );
+                Check( notePage.TakeLast( note.Length ).SequenceEqual( note ) && content.All( run => run.Bounds.Top + run.Bounds.Height <= note[ 0 ].Bounds.Top + 0.01 ),
+                    "The footnote stayed in the main flow instead of a footnote area: " + string.Join( " | ", notePage.Select( run => $"{run.Text}@{run.Bounds.Top:0.#}" ) ) );
                 Check( call > 0 && call + 1 < main.Length && Array.LastIndexOf( main, "1" ) == call, "The author's footnote call is missing or duplicated" );
                 // Font metrics can wrap the last word before the call. Join its printed fragments across a discretionary hyphen.
                 var beforeCall = string.Concat( main.Take( call ).Select( text => text.TrimEnd( '-' ) ) );

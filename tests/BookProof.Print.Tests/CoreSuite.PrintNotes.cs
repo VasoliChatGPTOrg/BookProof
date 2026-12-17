@@ -103,9 +103,13 @@ internal sealed partial class CoreSuite
                 Check( PrintFlowText( atSource ) == "Prva glava Tekst prve 1 i dalje 2 . Prva napomena. Druga napomena. Kraj prve glave a . Završna napomena. | Druga glava Трећа напомена. Tekst druge 3 i opet 3 . Kraj druge glave.",
                     "Notes printed at their source are not where the book has them: " + PrintFlowText( atSource ) );
 
+                // Issue #689 (transferred #594 open point "footnote text is missing from the layout text runs"): the page text now
+                // holds the footnotes too, after the page's content where the footnote area sets them, not between the paragraphs
+                // as at their source; the endnote still stays in the text.
                 var unstated = ( await Print( book, null ) ).Layout;
                 var bottom = ( await Print( book, "bottom-of-page" ) ).Layout;
-                Check( PrintFlowText( bottom ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave." && PrintPagesText( unstated ) == PrintPagesText( bottom ),
+                Check( PrintFlowText( bottom ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. Prva napomena. Druga napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. Трећа напомена."
+                       && PrintPagesText( unstated ) == PrintPagesText( bottom ),
                     "Footnotes at the foot of the page did not leave the text with the endnote in place, or an unstated profile did otherwise: " + PrintFlowText( bottom ) );
 
                 var chapter = ( await Print( book, "end-of-chapter" ) ).Layout;
