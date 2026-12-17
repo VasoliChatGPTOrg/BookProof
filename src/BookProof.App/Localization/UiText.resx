@@ -48,9 +48,6 @@
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
   </data>
-  <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
-    <value>CSS bracket indexing reached its region limit. Use explicit source coordinates.</value>
-  </data>
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Calibrate PDF page anchor</value>
   </data>
@@ -219,9 +216,6 @@
   <data name="FindSkippedResource" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
-    <value>Finding the paired source tag or bracket…</value>
-  </data>
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>First visible change</value>
   </data>
@@ -315,9 +309,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Linked preview · editable</value>
   </data>
-  <data name="LocalReferenceOpened" xml:space="preserve">
-    <value>{0} · {1}{2} · local reference opened</value>
-  </data>
   <data name="LocationSelected" xml:space="preserve">
     <value>{0} · {1}{2} · location selected</value>
   </data>
@@ -405,20 +396,11 @@
   <data name="PageMarker" xml:space="preserve">
     <value>Page marker</value>
   </data>
-  <data name="PairedCSSBracket" xml:space="preserve">
-    <value>Paired CSS bracket</value>
-  </data>
-  <data name="PairedXMLTag" xml:space="preserve">
-    <value>Paired XML tag · {0}</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Read-only · PDF page {1} of {2} · {3}</value>
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF 3-way</value>
-  </data>
-  <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
-    <value>Place the caret on a paired CSS delimiter.</value>
   </data>
   <data name="Presentation" xml:space="preserve">
     <value>Presentation</value>
@@ -437,9 +419,6 @@
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
-  </data>
-  <data name="ReadOnlyResourceMetadata" xml:space="preserve">
-    <value>{0} · {1} · read-only resource metadata</value>
   </data>
   <data name="Redid" xml:space="preserve">
     <value>Redid</value>
@@ -494,9 +473,6 @@
   </data>
   <data name="ResizeVisibleSourcesHelp" xml:space="preserve">
     <value>Resize the visible sources without replacing their editors.</value>
-  </data>
-  <data name="ResolvingALocalSourceReference" xml:space="preserve">
-    <value>Resolving a local source reference…</value>
   </data>
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resource opened; no exact range reported</value>
@@ -555,9 +531,6 @@
   <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
     <value>Selected sources aligned · PDF linkage uses page anchors</value>
   </data>
-  <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
-    <value>Self-closing tag · no separate closing tag</value>
-  </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Interface language: Srpski (latinica)</value>
   </data>
@@ -597,9 +570,6 @@
   <data name="Source" xml:space="preserve">
     <value>Source</value>
   </data>
-  <data name="Source2" xml:space="preserve">
-    <value>{0} · {1} · source {2}:{3}</value>
-  </data>
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · folding/matching unavailable</value>
   </data>
@@ -623,18 +593,6 @@
   </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>
-  </data>
-  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
-    <value>Source or caret changed; paired source navigation was not applied.</value>
-  </data>
-  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
-    <value>Source or caret changed; reference navigation was not applied.</value>
-  </data>
-  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
-    <value>Source or caret changed; retry Go to line from the current editor.</value>
-  </data>
-  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
-    <value>Source or target changed; reference navigation was not applied.</value>
   </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Source {2}:{3}</value>
@@ -741,9 +699,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>The BookProof mark must use its canonical 24-unit view box.</value>
-  </data>
-  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
-    <value>The target source has an invalid draft. Fix it before navigating to a fragment.</value>
   </data>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>The Serbian interface catalog is missing from this build.</value>

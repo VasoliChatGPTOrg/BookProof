@@ -563,4 +563,49 @@
   <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
     <value>Атрибут референце је дуплиран; користите једнозначну референцу.</value>
   </data>
+  <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
+    <value>Тражење упарене ознаке или заграде у извору…</value>
+  </data>
+  <data name="ResolvingALocalSourceReference" xml:space="preserve">
+    <value>Разрешавање локалне референце извора…</value>
+  </data>
+  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
+    <value>Извор или курсор су се променили; поновите Иди на ред из тренутног уређивача.</value>
+  </data>
+  <data name="SourcePositionStatus" xml:space="preserve">
+    <value>{0} · {1} · извор {2}:{3}</value>
+  </data>
+  <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
+    <value>Индексирање CSS заграда је достигло ограничење области. Користите експлицитне координате извора.</value>
+  </data>
+  <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
+    <value>Поставите курсор на упарени CSS граничник.</value>
+  </data>
+  <data name="PairedCSSBracket" xml:space="preserve">
+    <value>Упарена CSS заграда</value>
+  </data>
+  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
+    <value>Извор или курсор су се променили; упарена навигација кроз извор није примењена.</value>
+  </data>
+  <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
+    <value>Самозатварајућа ознака · нема засебне затварајуће ознаке</value>
+  </data>
+  <data name="PairedXMLTag" xml:space="preserve">
+    <value>Упарена XML ознака · {0}</value>
+  </data>
+  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Извор или курсор су се променили; навигација до референце није примењена.</value>
+  </data>
+  <data name="ReadOnlyResourceMetadata" xml:space="preserve">
+    <value>{0} · {1} · метаподаци ресурса само за читање</value>
+  </data>
+  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
+    <value>Циљни извор има неисправан нацрт. Исправите га пре преласка на фрагмент.</value>
+  </data>
+  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Извор или циљ су се променили; навигација до референце није примењена.</value>
+  </data>
+  <data name="LocalReferenceOpened" xml:space="preserve">
+    <value>{0} · {1}{2} · локална референца је отворена</value>
+  </data>
 </root>

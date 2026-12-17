@@ -48,9 +48,6 @@
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Priložene knjige nisu dale očekivane uredničke razlike.</value>
   </data>
-  <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
-    <value>Indeksiranje CSS zagrada je dostiglo ograničenje oblasti. Koristite eksplicitne koordinate izvora.</value>
-  </data>
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Kalibriši sidro PDF strane</value>
   </data>
@@ -219,9 +216,6 @@
   <data name="FindSkippedResource" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
-    <value>Traženje uparene oznake ili zagrade u izvoru…</value>
-  </data>
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>Prva vidljiva izmena</value>
   </data>
@@ -315,9 +309,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Povezani pregled · može se uređivati</value>
   </data>
-  <data name="LocalReferenceOpened" xml:space="preserve">
-    <value>{0} · {1}{2} · lokalna referenca je otvorena</value>
-  </data>
   <data name="LocationSelected" xml:space="preserve">
     <value>{0} · {1}{2} · lokacija je izabrana</value>
   </data>
@@ -405,20 +396,11 @@
   <data name="PageMarker" xml:space="preserve">
     <value>Oznaka strane</value>
   </data>
-  <data name="PairedCSSBracket" xml:space="preserve">
-    <value>Uparena CSS zagrada</value>
-  </data>
-  <data name="PairedXMLTag" xml:space="preserve">
-    <value>Uparena XML oznaka · {0}</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Samo za čitanje · PDF strana {1} od {2} · {3}</value>
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF trosmerno</value>
-  </data>
-  <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
-    <value>Postavite kursor na upareni CSS graničnik.</value>
   </data>
   <data name="Presentation" xml:space="preserve">
     <value>Prezentacija</value>
@@ -437,9 +419,6 @@
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Original samo za čitanje</value>
-  </data>
-  <data name="ReadOnlyResourceMetadata" xml:space="preserve">
-    <value>{0} · {1} · metapodaci resursa samo za čitanje</value>
   </data>
   <data name="Redid" xml:space="preserve">
     <value>Ponovljeno</value>
@@ -494,9 +473,6 @@
   </data>
   <data name="ResizeVisibleSourcesHelp" xml:space="preserve">
     <value>Menja veličinu vidljivih izvora bez zamene njihovih uređivača.</value>
-  </data>
-  <data name="ResolvingALocalSourceReference" xml:space="preserve">
-    <value>Razrešavanje lokalne reference izvora…</value>
   </data>
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resurs je otvoren; tačan opseg nije prijavljen</value>
@@ -555,9 +531,6 @@
   <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
     <value>Izabrani izvori su poravnati · PDF veza koristi sidra strana</value>
   </data>
-  <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
-    <value>Samozatvarajuća oznaka · nema zasebne zatvarajuće oznake</value>
-  </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: Srpski (latinica)</value>
   </data>
@@ -597,9 +570,6 @@
   <data name="Source" xml:space="preserve">
     <value>Izvor</value>
   </data>
-  <data name="Source2" xml:space="preserve">
-    <value>{0} · {1} · izvor {2}:{3}</value>
-  </data>
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · sklapanje/uparivanje nije dostupno</value>
   </data>
@@ -623,18 +593,6 @@
   </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Navigacija kroz izvor nije dostupna: {0}</value>
-  </data>
-  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
-    <value>Izvor ili kursor su se promenili; uparena navigacija kroz izvor nije primenjena.</value>
-  </data>
-  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
-    <value>Izvor ili kursor su se promenili; navigacija do reference nije primenjena.</value>
-  </data>
-  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
-    <value>Izvor ili kursor su se promenili; ponovite Idi na red iz trenutnog uređivača.</value>
-  </data>
-  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
-    <value>Izvor ili cilj su se promenili; navigacija do reference nije primenjena.</value>
   </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Izvor {2}:{3}</value>
@@ -741,9 +699,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>Znak BookProof-a mora koristiti svoj kanonski viewBox od 24 jedinice.</value>
-  </data>
-  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
-    <value>Ciljni izvor ima neispravan nacrt. Ispravite ga pre prelaska na fragment.</value>
   </data>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>Srpski katalog interfejsa nedostaje u ovoj verziji.</value>
