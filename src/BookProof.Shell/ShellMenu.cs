@@ -1,3 +1,4 @@
+using Vipl.BookProof.Shell.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Ribbon;
 
@@ -36,10 +37,8 @@ internal static class ShellMenu
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "theme-light", 10, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.Theme, ControlsText.Light ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "theme-dark", 20, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.Theme, ControlsText.Dark ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "theme-system", 30, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.Theme, ShellText.System ) ) );
-        services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "interface-language-system", 40, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.InterfaceLanguageTitle, ShellText.System ) ) );
-        services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "interface-language-english", 50, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.InterfaceLanguageTitle, ShellText.EnglishLanguageName ) ) );
-        services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "interface-language-serbian", 60, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.InterfaceLanguageTitle, ShellText.SerbianLanguageName ) ) );
-        services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "interface-language-serbian-cyrillic", 70, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.InterfaceLanguageTitle, ShellText.SerbianCyrillicLanguageName ) ) );
+        foreach ( var placement in AppearanceCommands.LanguageMenu )
+            services.AddSingleton( placement );
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "document-view-preferences", 80, () => ShellText.DocumentViewPreferences ) );
     }
 }

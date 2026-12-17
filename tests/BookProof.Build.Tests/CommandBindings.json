@@ -291,13 +291,8 @@
   "src/BookProof.App/Studio/Shell/StudioWindow.cs": [
     "Named -> RegisterControl(_names)"
   ],
-  "src/BookProof.App/Studio/Shell/StudioWindow.InterfaceLanguage.cs": [
-    "RegisterInterfaceLanguageCommands -> _commandRouter.Register([\"interface-language-system\", \"interface-language-english\", \"interface-language-serbian\", \"interface-language-serbian-cyrillic\"])"
-  ],
   "src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs": [
-    "RegisterAppearanceCommands -> RegisterInterfaceLanguageCommands()",
-    "RegisterAppearanceCommands -> _commandRouter.Register(\"paper-theme\")",
-    "RegisterAppearanceCommands -> _commandRouter.Register([..StudioThemes.Choices.Select(choice => choice.Command)])",
+    "RegisterAppearanceCommands -> AppearanceCommands.Register(_commandRouter)",
     "RegisterLayoutCommands -> commands.Register(_commandRouter)",
     "RegisterPanelCommands -> DockCommands.Register(_commandRouter)",
     "RegisterPanelCommands -> PanelFocusCommands.Register(_commandRouter)",
@@ -839,5 +834,10 @@
     "Register -> register(DisconnectWeb)",
     "Register -> register(Library)",
     "Register -> register(RefreshWeb)"
+  ],
+  "src/BookProof.Shell/Routing/AppearanceCommands.cs": [
+    "Register -> foreach choice in Languages router.Register(choice.Id)",
+    "Register -> foreach theme in StudioThemes.Choices router.Register(theme.Command)",
+    "Register -> router.Register(Paper)"
   ]
 }

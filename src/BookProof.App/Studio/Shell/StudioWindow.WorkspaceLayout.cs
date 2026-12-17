@@ -271,16 +271,12 @@ public sealed partial class StudioWindow
 
     private void RegisterAppearanceCommands()
     {
-        _commandRouter.Register( [ .. StudioThemes.Choices.Select( choice => choice.Command ) ],
-            id =>
+        AppearanceCommands.Register( _commandRouter, theme =>
         {
-            var theme = StudioThemes.Choices.Single( choice => choice.Command == id ).Preference;
             Appearance.Choose( theme );
             _ribbonChoices.Refresh();
             Announcer.Announce( AnnouncementTopic.Appearance, UiText.Format( UiText.AppearanceLocalProcessing, UiText.Caption( theme ) ) );
-        } );
-        RegisterInterfaceLanguageCommands();
-        _commandRouter.Register( "paper-theme", async () =>
+        }, ChooseInterfaceLanguage, async () =>
         {
             State.DarkPaper = !State.DarkPaper;
             await RefreshAfterStructureChangeAsync();

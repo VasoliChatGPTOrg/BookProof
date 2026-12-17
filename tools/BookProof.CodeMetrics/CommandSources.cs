@@ -213,7 +213,15 @@ internal sealed class CommandSources
                         }
                     }
                 }
-                if ( access.ToString() == "StudioThemes.Choices" && file == "StudioWindow.WorkspaceLayout.cs" )
+                if ( file == "AppearanceCommands.cs" && access.ToString() == "Languages.Select" &&
+                    _tables.TryGetValue( "AppearanceCommands.Languages", out var languages ) )
+                {
+                    foreach ( var language in languages )
+                        Place( file, language );
+                }
+                if ( access.ToString() == "StudioThemes.Choices" && file == "AppearanceCommands.cs" &&
+                    access.Parent is ForEachStatementSyntax loop && loop.Statement.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>()
+                        .Any( call => call.Expression.ToString() == "router.Register" && call.ArgumentList.Arguments.First().Expression.ToString() == loop.Identifier.ValueText + ".Command" ) )
                 {
                     _handlers[ file ].UnionWith( Literals( _files[ "StudioThemes.cs" ] ).Where( value => value.StartsWith( "theme-", StringComparison.Ordinal ) ) );
                 }

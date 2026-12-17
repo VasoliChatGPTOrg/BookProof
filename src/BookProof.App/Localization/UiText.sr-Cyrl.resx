@@ -133,9 +133,6 @@
   <data name="DarkDocumentPaper" xml:space="preserve">
     <value>Тамни папир документа</value>
   </data>
-  <data name="DarkTheme" xml:space="preserve">
-    <value>Тамна тема</value>
-  </data>
   <data name="Demo" xml:space="preserve">
     <value>Демонстрација</value>
   </data>
@@ -189,9 +186,6 @@
   </data>
   <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
     <value>Укључите склапање у подешавањима Кода и Подељеног приказа за овај XML/CSS ресурс.</value>
-  </data>
-  <data name="EnglishInterfaceLanguage" xml:space="preserve">
-    <value>Језик интерфејса: English</value>
   </data>
   <data name="EntireEpub" xml:space="preserve">
     <value>Цео EPUB</value>
@@ -297,9 +291,6 @@
   </data>
   <data name="LightDocumentPaper" xml:space="preserve">
     <value>Светли папир документа</value>
-  </data>
-  <data name="LightTheme" xml:space="preserve">
-    <value>Светла тема</value>
   </data>
   <data name="Link" xml:space="preserve">
     <value>Веза</value>
@@ -529,12 +520,6 @@
   <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
     <value>Изабрани извори су поравнати · PDF веза користи сидра страна</value>
   </data>
-  <data name="SerbianInterfaceLanguage" xml:space="preserve">
-    <value>Језик интерфејса: Српски (латиница)</value>
-  </data>
-  <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
-    <value>Језик интерфејса: Српски (ћирилица)</value>
-  </data>
   <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
     <value>Постави језик тренутног HTML документа</value>
   </data>
@@ -680,12 +665,6 @@
   <data name="SynchronizationFailed" xml:space="preserve">
     <value>Синхронизација није успела: {0}</value>
   </data>
-  <data name="SystemInterfaceLanguage" xml:space="preserve">
-    <value>Језик интерфејса: Систем</value>
-  </data>
-  <data name="SystemTheme" xml:space="preserve">
-    <value>Системска тема</value>
-  </data>
   <data name="Table" xml:space="preserve">
     <value>Табела</value>
   </data>
@@ -732,9 +711,6 @@
   </data>
   <data name="ToggleCurrentSourceFolding" xml:space="preserve">
     <value>Укључи или искључи склапање тренутног извора</value>
-  </data>
-  <data name="ToggleDarkDocumentPaper" xml:space="preserve">
-    <value>Укључи или искључи тамни папир документа</value>
   </data>
   <data name="ToggleIgnoringSoftHyphensInComparison" xml:space="preserve">
     <value>Укључи или искључи занемаривање меких цртица у поређењу</value>
@@ -1080,12 +1056,6 @@
   </data>
   <data name="MacLaunchIntegrityFailed" xml:space="preserve">
     <value>Пакет BookProof није прошао проверу интегритета датотека. Проверите детаље изнад, па преузмите и распакујте нову копију са званичне GitHub странице издања.</value>
-  </data>
-  <data name="Graphite" xml:space="preserve">
-    <value>Графитна</value>
-  </data>
-  <data name="WarmLight" xml:space="preserve">
-    <value>Топла светла</value>
   </data>
   <data name="ApplicationTheme" xml:space="preserve">
     <value>Тема апликације</value>

@@ -876,4 +876,34 @@
   <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
     <value>The recovery version is damaged and cannot be restored.</value>
   </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light theme</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark theme</value>
+  </data>
+  <data name="Graphite" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="WarmLight" xml:space="preserve">
+    <value>Warm Light</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>System theme</value>
+  </data>
+  <data name="ToggleDarkDocumentPaper" xml:space="preserve">
+    <value>Toggle dark document paper</value>
+  </data>
+  <data name="SystemInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: System</value>
+  </data>
+  <data name="EnglishInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: English</value>
+  </data>
+  <data name="SerbianInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: Srpski (latinica)</value>
+  </data>
+  <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: Српски (ћирилица)</value>
+  </data>
 </root>

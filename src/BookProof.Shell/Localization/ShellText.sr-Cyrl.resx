@@ -877,4 +877,34 @@
   <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
     <value>Верзија за опоравак је оштећена и не може да се врати.</value>
   </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Светла тема</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Тамна тема</value>
+  </data>
+  <data name="Graphite" xml:space="preserve">
+    <value>Графитна</value>
+  </data>
+  <data name="WarmLight" xml:space="preserve">
+    <value>Топла светла</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>Системска тема</value>
+  </data>
+  <data name="ToggleDarkDocumentPaper" xml:space="preserve">
+    <value>Укључи или искључи тамни папир документа</value>
+  </data>
+  <data name="SystemInterfaceLanguage" xml:space="preserve">
+    <value>Језик интерфејса: Систем</value>
+  </data>
+  <data name="EnglishInterfaceLanguage" xml:space="preserve">
+    <value>Језик интерфејса: English</value>
+  </data>
+  <data name="SerbianInterfaceLanguage" xml:space="preserve">
+    <value>Језик интерфејса: Српски (латиница)</value>
+  </data>
+  <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
+    <value>Језик интерфејса: Српски (ћирилица)</value>
+  </data>
 </root>

@@ -417,14 +417,14 @@ internal sealed partial class GuiSuite
             {
                 services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => ShellText.MenuApplication ) );
                 services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => DocumentSurfacesText.MaximizeEditor ) );
-                services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => UiText.Graphite ) );
+                services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => ShellText.Graphite ) );
             } );
             Execute( studio, "application-menu" );
             Dispatcher.UIThread.RunJobs();
             var settings = studio.Commands[ "settings" ].OfType<Button>().Single();
             var choices = settings.ContextMenu!.Items.OfType<MenuItem>().ToArray();
             Check( studio.Commands[ "theme-graphite" ].Contains( choices[ 1 ] ) );
-            Check( Equals( choices[ 1 ].Header, UiText.Graphite ) );
+            Check( Equals( choices[ 1 ].Header, ShellText.Graphite ) );
             var action = ( ( StackPanel ) settings.Parent! ).Children.OfType<Button>().First();
             Check( Equals( action.Tag, "maximize-editor" ) && !studio.EditorMaximized );
             action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
