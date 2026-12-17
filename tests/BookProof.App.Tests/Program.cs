@@ -25,6 +25,7 @@ int RunSuite( string temp )
     using var suite = new GuiSuite( root, temp );
     return args switch
     {
+        [ "--command-catalog", var path ] => suite.ExportCommandCatalog( path ),
         [ "--capture-ribbon", _ ] => suite.RenderRibbonCaptures( args[ 1 ] ),
         [ "--capture-gui" ] => suite.RenderGuiCaptures( captures ),
         [ "--capture-gui", _ ] => suite.RenderGuiCaptures( args[ 1 ] ),

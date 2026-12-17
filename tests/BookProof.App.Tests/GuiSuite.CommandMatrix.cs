@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Modules.Localization;
 using Vipl.BookProof.Ribbon;
@@ -6,6 +7,49 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #471, #667. Export the Full host after startup, including module projections and optional providers.
+    internal int ExportCommandCatalog( string path )
+    {
+        var studio = OpenStudio( "edit" );
+        try
+        {
+            using var file = File.Create( path );
+            using var writer = new Utf8JsonWriter( file );
+            writer.WriteStartArray();
+            var definitions = StudioCommandCatalog.Definitions;
+            foreach ( var definition in definitions )
+            {
+                writer.WriteStartObject();
+                writer.WriteString( "Id", definition.Id );
+                writer.WriteString( "Category", definition.Category );
+                writer.WriteBoolean( "Registered", studio.HandlesCommand( definition.Id ) );
+                writer.WriteBoolean( "Placed", studio.Commands.ContainsKey( definition.Id ) );
+                writer.WriteBoolean( "RefreshOnContentChange", definition.RefreshOnContentChange );
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+            return definitions.Length > 0 && definitions.All( definition => studio.HandlesCommand( definition.Id ) ) ? 0 : 1;
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    }
+
+    private void CheckCatalogRows( StudioWindow studio )
+    {
+        var ids = StudioCommandCatalog.Definitions.Select( definition => definition.Id ).ToArray();
+        var path = Path.Combine( _repositoryRoot, "docs/design/workspaces-v17/command-matrix.md" );
+        var rows = File.ReadLines( path )
+            .Where( line => line.StartsWith( "| `", StringComparison.Ordinal ) )
+            .Select( line => line.Split( '`' )[ 1 ] )
+            .ToArray();
+        var missing = ids.Where( id => !studio.HandlesCommand( id ) ).ToArray();
+        Check( missing.Length == 0, $"Commands without a handler in Full: {string.Join( ", ", missing )}" );
+        Check( ids.SequenceEqual( rows ),
+            $"The command matrix does not match Full. Missing [{string.Join( ", ", ids.Except( rows ) )}], extra [{string.Join( ", ", rows.Except( ids ) )}]. Check the order as well." );
+    }
+
     // #646 and #471: the empty workspace used to offer unavailable actions on several pages.
     // Walk every installed tab, including those reachable from the overflow menu.
     private void EmptyProjectCommandAvailability() => Test( "An empty project never offers a refused command on any installed ribbon page",
@@ -189,6 +233,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio( "edit" );
         var definitions = StudioCommandCatalog.Definitions;
+        CheckCatalogRows( studio );
         Check( definitions.Select( definition => definition.Id ).Distinct().Count() == definitions.Length && definitions.All( definition => definition.Title.Trim().Length > 0 && definition.Category.Trim().Length > 0 ),
             "A catalog command repeats an identifier or has no title or category" );
         var unsearchable = definitions
