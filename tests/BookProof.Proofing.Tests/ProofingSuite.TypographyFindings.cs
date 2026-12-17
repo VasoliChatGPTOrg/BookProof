@@ -57,9 +57,12 @@ public sealed partial class ProofingSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body>\n<p>Prvi pasus.</p>\n<p>Ovo je <b>pogresna</b> rec &amp; kraj.</p></body></html>";
         var offset = source.IndexOf( "pogresna", StringComparison.Ordinal );
         var context = ProofingFindingContext.Of( source, new( offset, "pogresna".Length ) );
-        Assert.True( context is { Match: "pogresna", Line: 3 } && context.Column == offset - source.LastIndexOf( '\n', offset ), $"The finding was not located: {context}" );
-        Assert.True( context!.Before.EndsWith( "Prvi pasus. Ovo je ", StringComparison.Ordinal ) && context.After.StartsWith( " rec & kraj. ", StringComparison.Ordinal ),
-            $"The context kept markup or lost the block boundary: '{context.Before}' '{context.After}'" );
+        Assert.NotNull( context );
+        Assert.Equal( "pogresna", context.Match );
+        Assert.Equal( 3, context.Line );
+        Assert.Equal( offset - source.LastIndexOf( '\n', offset ), context.Column );
+        Assert.EndsWith( "Prvi pasus. Ovo je ", context.Before, StringComparison.Ordinal );
+        Assert.StartsWith( " rec & kraj. ", context.After, StringComparison.Ordinal );
         var padded = "<p>" + new string( 'a', 500 ) + " <span class='x'>" + new string( 'b', 500 ) + " cilj " + new string( 'c', 500 ) + "</span></p>";
         var far = ProofingFindingContext.Of( padded, new( padded.IndexOf( "cilj", StringComparison.Ordinal ), 4 ) );
         Assert.True( far is { Before.Length: ProofingFindingContext.ContextCharacters, After.Length: ProofingFindingContext.ContextCharacters } && !far.Before.Contains( '<' ) && !far.After.Contains( '<' ) && !far.Before.Contains( '>' ),
