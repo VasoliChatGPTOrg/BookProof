@@ -11,11 +11,33 @@ internal sealed partial class SourceEditingSuite
 {
     private async Task ViewChecks()
     {
+        var initialSession = await CodeSession();
+        var nextSession = await CodeSession();
+        ViewTestHost.Start( new SourceEditingModule().CreateStyles );
+
+        // #654 and #647. Keep the original Studio dock check and exercise draft ownership without a window.
+        await Test( "The source tool detaches the previous draft and follows the replacement session",
+            () =>
+        {
+            var session = initialSession;
+            var original = session.Open( BookSide.Revision, Path );
+            var panel = new SourceToolPanel( () => session, _ => null );
+            panel.Show( original );
+            var saved = original.Draft;
+            session = nextSession;
+            var replacement = session.Open( BookSide.Revision, Path );
+            panel.Show( replacement );
+            panel.Editor.Text = "<p>unfinished";
+            Check( original.Draft == saved && replacement.Draft == panel.Editor.Text );
+            panel.Show( null );
+            Check( panel.Editor.IsReadOnly && panel.Editor.Text.Length == 0 );
+            return Task.CompletedTask;
+        } );
+
         // #654 and #667: GuiSuite.AttributeChecks keeps Studio integration. These original dialog assertions run with SourceEditing.
         await Test( "The attributes dialog edits, removes and adds attributes and yields the written attributes when unchanged",
             () =>
         {
-            ViewTestHost.Start( new SourceEditingModule().CreateStyles );
             // #649: The dialog must find its sizing resources even when Studio is absent.
             Check( StudioLayout.Number( "SourceTagDialog.Width" ) > 0 );
             var target = new AttributeTarget( "book.xhtml", 0, "p", [ new( "id", "first" ), new( "class", "body-text" ) ] );

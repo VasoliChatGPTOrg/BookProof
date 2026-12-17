@@ -14,6 +14,7 @@ public sealed partial class StudioWindow
     {
         var views = _runtime.Panels.Views<Control>();
         views.Bind<PanelHost<INameScope, Button>>( () => new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer ) );
+        views.Bind( CreateSourceTool );
         views.Bind( () => Reader );
         views.Bind( () => Notes );
         views.Bind( () => PlanPanel );
@@ -66,7 +67,6 @@ public sealed partial class StudioWindow
     {
         "styles" => [ StylesPanelList ],
         "issues" => ProofingPanelControls(),
-        PanelToggles.SourceToolPane => [ SourcePanelEditor ],
 #if BOOKPROOF_PUBLISHING
         PanelToggles.PublicationPane => [ PublicationPanelContent() ],
 #endif

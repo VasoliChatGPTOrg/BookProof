@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
         _proofContext.Text = path ?? UiText.NoDocumentSelected;
-        UpdateSourcePanel();
+        _sourceTool?.Refresh();
         _proofLanguage.Text = language ?? ControlsText.NotSpecified;
         _proofSelection.Text = SelectedTextControl() switch
         {

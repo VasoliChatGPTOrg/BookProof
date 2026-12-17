@@ -116,6 +116,7 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) =>
         {
             _closed = true;
+            _sourceTool?.Show( null );
             StopObservingFileSession();
             CancelSourceWork();
             DisposeSynchronization();
