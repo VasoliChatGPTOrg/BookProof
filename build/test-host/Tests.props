@@ -14,4 +14,15 @@
     <PackageReference Include="xunit.v3" Version="3.2.2" PrivateAssets="all" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
   </ItemGroup>
+  <!-- #667. NuGet ships the candidate assembly without its portable PDB. Give
+       VSTest only the matching symbols from this job's Release build. -->
+  <Target Name="CopyCandidateSymbols" AfterTargets="Build"
+          Condition="'$(BookProofModulePackageTest)' == 'true' And '$(BookProofUsePrebuiltModules)' == 'true'">
+    <ItemGroup>
+      <CandidateProject Include="%(BookProofModuleReference.ProjectPath)"
+                        Condition="'%(BookProofModuleReference.Identity)' == '$(BookProofBuildingModule)'" />
+      <CandidateSymbols Include="%(CandidateProject.RootDir)%(CandidateProject.Directory)bin/$(Configuration)/*/%(CandidateProject.Filename).pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CandidateSymbols)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
