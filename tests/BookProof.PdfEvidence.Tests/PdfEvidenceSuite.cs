@@ -6,15 +6,15 @@ using Xunit;
 
 namespace Vipl.BookProof.PdfEvidence.Tests;
 
-public sealed partial class PdfEvidenceSuite : BookFixtureSuite
+public sealed partial class PdfEvidenceSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     // #646, #471 and #632. The palette uses exact IDs and the existing shared router, independent of native PDF support.
     [ Fact( DisplayName = "The scan view routes exact page, fit, scale, retry and appearance actions" ) ]
     public async Task RoutesViewActions()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using Scan scan = new( factory );
+        using Scan scan = new( Factory );
         foreach ( var id in new[]
         {
             "pdf-next",
@@ -48,9 +48,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
     [ Fact( DisplayName = "Alignment validates marker identity and removes the selected anchor or every anchor for a marker" ) ]
     public async Task ValidatesAlignment()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using Scan scan = new( factory );
+        using Scan scan = new( Factory );
         scan.Load();
         var project = scan.Session.Project;
         Assert.Equal( "sr NoExplicitAnchorsToReset", await scan.Router.ExecuteAsync( "reset-anchors" ) );
@@ -79,9 +77,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
     [ Fact( DisplayName = "Verification needs a committed change, the resolved page, a successful render and no revision draft" ) ]
     public async Task RequiresRenderedPage()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using Scan scan = new( factory );
+        using Scan scan = new( Factory );
         scan.Session.SetBook( BookSide.Revision, await ChapterBook( ( "a.xhtml", "<p>A</p>" ) ) );
         scan.Load();
         var state = scan.Session.Workspace;
@@ -112,9 +108,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
     [ Fact( DisplayName = "Detach checks the scan again after confirmation and releases the display before removing its bytes" ) ]
     public async Task RechecksDetach()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using Scan scan = new( factory );
+        using Scan scan = new( Factory );
         Assert.Equal( "sr NoPDFLoaded2", await scan.Router.ExecuteAsync( "remove-pdf-source" ) );
         scan.Load();
         var state = scan.Session.Workspace;
@@ -144,9 +138,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
     [ Fact( DisplayName = "A retired scan view ignores confirmation and refuses navigation" ) ]
     public async Task RetiresView()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using Scan scan = new( factory );
+        using Scan scan = new( Factory );
         scan.Load();
         scan.Confirm = () =>
         {
