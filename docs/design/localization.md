@@ -137,6 +137,33 @@ Latin), and Latin when neither tells. Satellite catalogs are ordinary embedded r
 fully trimmed browser builds ([#576](https://github.com/VasoliChatGPTOrg/BookProof/issues/576)) carry them without a
 culture list of their own.
 
+`InterfaceLanguage` and `InterfaceLanguageSetting` live in the Shell package (src/BookProof.Shell/Preferences), which owns
+the interface-language preference. The selector's captions are in `ShellText`, and the commands that choose a language are
+in the application's command catalog.
+
+## Adding an interface locale (#521)
+
+A satellite catalog is found by its file name (`Catalog.<culture>.resx`), so the source checks in
+`tests/ci/test_localization.py` (`SatelliteCultureTests`, `CompositeFormatTests`) check every culture by the same rules as
+Serbian, without a list of their own:
+
+- **All or nothing.** `ResourceManager` reads a satellite whenever the interface culture matches it, including when *System*
+  follows the operating system. A culture that only some catalogs ship would show a window in two languages, so a culture
+  is shipped by all of the catalogs listed in the test (26 today: about 5,000 entries and 33,000 English words) or by none.
+  That includes the application's `UiText` and Shell's `ShellText`.
+- **One key schema.** Each satellite has exactly the neutral keys, and has text wherever English has text.
+- **Same arguments.** Every entry of every culture parses as a .NET composite format and takes the same arguments as English
+  ([#626](https://github.com/VasoliChatGPTOrg/BookProof/issues/626)). Literal braces, such as the page map's `{{page}}`, are
+  doubled.
+- **Translated, not copied.** At most 12% of a translated culture's entries may equal English. A generated culture (Serbian
+  Cyrillic) is checked through its source, and a culture is either generated in every catalog or translated in every one.
+- **Well-formed tags.** A culture name is a BCP 47 language tag with an optional script, region and private-use part, such as
+  `zh-Hans`, `pnb-Arab` or `la-x-classic`. Neither Serbian culture may be removed.
+
+A new locale also needs an `InterfaceLanguage` member, appended so that saved numbers keep their meaning, together with its
+culture in `InterfaceLanguageSetting.Culture`, its caption in `ShellText` and its command. The runtime checks of the five
+package hosts (`SerbianCatalogChecks`) still name the two Serbian cultures.
+
 ## Serbian Cyrillic is generated from Serbian Latin (#521)
 
 Serbian has one spelling in two scripts with a one-to-one letter mapping, so the Cyrillic catalogs are a deterministic

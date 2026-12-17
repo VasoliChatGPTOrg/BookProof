@@ -1,4 +1,4 @@
-"""Keep every interface catalog translated into Serbian Latin and Serbian Cyrillic with the same entries and placeholders."""
+"""Keep every interface catalog translated into Serbian Latin, Serbian Cyrillic and any further culture with the same entries and placeholders."""
 from pathlib import Path
 import re
 import unittest
@@ -72,6 +72,24 @@ def entries(path):
 def satellites(catalog):
     """#521. Every translated catalog of any culture, so a new locale is checked without a list of its own."""
     return sorted(catalog.parent.glob(f'{catalog.name}.*.resx'))
+
+
+def satellite_culture(catalog, path):
+    """The culture name of a satellite catalog: Catalog.sr-Latn.resx gives sr-Latn."""
+    return path.name.removeprefix(f'{catalog.name}.').removesuffix('.resx')
+
+
+def satellite_cultures():
+    """#521. Each culture that any catalog ships, with the catalogs that ship it."""
+    cultures = {}
+    for catalog in CATALOGS:
+        for path in satellites(catalog):
+            cultures.setdefault(satellite_culture(catalog, path), set()).add(catalog)
+    return cultures
+
+
+def is_generated(path):
+    return GENERATED_HEADER in path.read_text(encoding='utf-8')[:300]
 
 
 def composite_format_items(text):
@@ -957,6 +975,63 @@ class SerbianCatalogTests(unittest.TestCase):
         for catalog in CATALOGS:
             for key, value in entries(catalog.with_suffix('.resx')).items():
                 self.assertFalse(len(key) > 8 and value == key and re.fullmatch(r'(?:[A-Z][a-z]+){2,}', value), key)
+
+
+class SatelliteCultureTests(unittest.TestCase):
+    """#521: the catalog checks hold for every interface culture, not only for the two Serbian scripts.
+
+    A catalog's satellites are found by their file names, so a culture added for a further locale is checked by the same
+    rules as Serbian without a list of its own. ResourceManager reads a satellite whenever the interface culture matches
+    it, including a System choice that follows the operating system, so a culture that only some catalogs ship would show
+    a window that mixes two languages. A culture is therefore complete in every catalog or absent from all of them.
+    """
+
+    def test_the_supported_serbian_cultures_stay_and_every_culture_is_a_well_formed_language_tag(self):
+        # #521: "Do not remove existing supported locales"; the private-use tags it suggests (la-x-classic) are well formed.
+        cultures = satellite_cultures()
+        self.assertLessEqual({SERBIAN_LATIN, SERBIAN_CYRILLIC}, set(cultures))
+        tag = re.compile(r'[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?(?:-x(?:-[a-z0-9]{1,8})+)?')
+        self.assertEqual([], sorted(culture for culture in cultures if not tag.fullmatch(culture)))
+
+    def test_every_culture_is_shipped_by_every_catalog(self):
+        # #521 acceptance: "exact key parity across all full locales" and "no silent English fallback for supported UI text".
+        for culture, catalogs in satellite_cultures().items():
+            with self.subTest(culture=culture):
+                self.assertEqual([], sorted(catalog.name for catalog in set(CATALOGS) - catalogs))
+
+    def test_every_satellite_has_the_neutral_keys_with_text_wherever_english_has_text(self):
+        # #521 acceptance: "one canonical resource-key schema" and "no untranslated placeholder catalogs".
+        for catalog in CATALOGS:
+            english = entries(catalog.with_suffix('.resx'))
+            for path in satellites(catalog):
+                translated = entries(path)
+                with self.subTest(catalog=path.name):
+                    self.assertEqual(sorted(english), sorted(translated))
+                    self.assertEqual([], sorted(key for key, value in english.items() if bool(value.strip()) != bool(translated[key].strip())))
+
+    def test_every_translated_culture_is_translated_rather_than_copied(self):
+        # #521 acceptance: no untranslated catalogs. A generated culture (Serbian Cyrillic) is checked as its source.
+        for catalog in CATALOGS:
+            english = entries(catalog.with_suffix('.resx'))
+            for path in satellites(catalog):
+                if is_generated(path):
+                    continue
+                translated = entries(path)
+                unchanged = [key for key, value in english.items() if translated.get(key) == value]
+                with self.subTest(catalog=path.name):
+                    self.assertLessEqual(len(unchanged) / len(english), MAXIMUM_UNCHANGED_SHARE, unchanged[:20])
+
+    def test_a_generated_culture_is_generated_in_every_catalog_and_text_names_shortcuts_by_convention(self):
+        # #521: a culture is written by translators or by the catalog tool, never partly both. The platform convention for
+        # shortcuts applies to every culture's text, as it does to English and Serbian.
+        generated = {}
+        for catalog in CATALOGS:
+            for path in satellites(catalog):
+                generated.setdefault(satellite_culture(catalog, path), set()).add(is_generated(path))
+                for key, value in entries(path).items():
+                    self.assertIsNone(SHORTCUT_TEXT.search(value), f'{path.name}: {key}')
+        self.assertEqual({culture: 1 for culture in generated}, {culture: len(kinds) for culture, kinds in generated.items()})
+        self.assertEqual({True}, generated[SERBIAN_CYRILLIC])
 
 
 class CompositeFormatTests(unittest.TestCase):
