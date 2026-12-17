@@ -79,13 +79,11 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
     [ Fact( DisplayName = "Add follows the selected spine item and moving, renaming and removing each undo separately" ) ]
     public async Task EditsSpineWithSeparateUndo()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithRevision( factory,
-            async ( view, session ) =>
+        await WithRevision( async ( view, session ) =>
         {
             var path = First;
             var reply = Extra;
+            List<string?> prompts = [];
             Assert.True( await Change( EpubFileAction.Add ) == new EpubFileChange( Extra ) );
             Assert.True( Spine() is [ First, Extra, Last ] );
             path = Extra;
@@ -97,6 +95,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
             Assert.True( await Change( EpubFileAction.Rename ) == new EpubFileChange( reply, Extra ) );
             path = reply;
             await Change( EpubFileAction.Remove );
+            Assert.Equal( [ null, Extra ], prompts );
             Assert.True( Spine() is [ First, Last ] && !session.Project.After!.Resources.ContainsKey( reply ) );
             await session.UndoAsync( ct: TestContext.Current.CancellationToken );
             Assert.True( Spine() is [ First, "middle.xhtml", Last ] );
@@ -108,7 +107,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
                 () => path,
                 name =>
             {
-                Assert.True( name == ( action == EpubFileAction.Add ? null : path ) );
+                prompts.Add( name );
                 return Task.FromResult<( string, string? )?>( ( reply, "Appendix" ) );
             } );
         } );
@@ -118,10 +117,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
     [ Fact( DisplayName = "A delayed name cannot edit a different revision, selection or draft" ) ]
     public async Task RejectsStaleNames()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithRevision( factory,
-            async ( view, session ) =>
+        await WithRevision( async ( view, session ) =>
         {
             var path = First;
             var revision = await TwoChapters();
@@ -160,10 +156,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
     [ Fact( DisplayName = "Cancellation and view disposal leave history and resources alone" ) ]
     public async Task PreservesCancelledState()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithRevision( factory,
-            async ( view, session ) =>
+        await WithRevision( async ( view, session ) =>
         {
             var version = session.ChangeVersion;
             Assert.True( await view.ChangeAsync( EpubFileAction.Add, () => null, _ => Task.FromResult<( string, string? )?>( null ) ) is null );
@@ -182,10 +175,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
     [ Fact( DisplayName = "File and insert actions use exact bindings and localized current refusals" ) ]
     public async Task BindsLocalizedCommands()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithRevision( factory,
-            async ( view, _ ) =>
+        await WithRevision( async ( view, _ ) =>
         {
             string? selected = null;
             var blocked = "read-only";
@@ -240,8 +230,10 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
         } );
     }
 
-    private static async Task WithRevision( IServiceScopeFactory factory, Func<EpubStructureSession, EditingSession, Task> verify )
+    private static async Task WithRevision( Func<EpubStructureSession, EditingSession, Task> verify )
     {
+        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
+        var factory = host.GetRequiredService<IServiceScopeFactory>();
         EditingSession session = new();
         session.SetBook( BookSide.Revision, await TwoChapters() );
         using var scope = new SessionScope<EditingSession>( factory, session );
