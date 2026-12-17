@@ -87,6 +87,8 @@ public sealed class BoundaryTests
             Reject( """<ProjectReference Include="../../src/A/A.csproj" />""", "bypasses" );
             Reject( target.Replace( "/A/A.csproj", "/B/B.csproj" ), "targets differ" );
             Reject( target + """<ProjectReference Include="../Fixtures/Fixtures.csproj" />""", "untracked fixture" );
+            // #667. A copied book must invalidate the package test cache when its bytes change.
+            Reject( target + """<None Include="../../samples/revision.epub" />""", "untracked sample" );
             Reject( target + """<Import Project="../../build/test-host/Tests.props" />""", "missing test host" );
             Reject( "", "tests must reference" );
             Reject( target, "unused dependencies", "\"BookProof.Module.UI\"" );

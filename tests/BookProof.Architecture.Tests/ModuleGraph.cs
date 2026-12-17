@@ -75,6 +75,16 @@ internal sealed class ModuleGraph
                 var include = ( string? ) element.Attribute( "Include" );
                 switch ( element.Name.LocalName )
                 {
+                    case "None" or "Content" when include?.Contains( "samples/", StringComparison.Ordinal ) == true:
+                        foreach ( var sample in include.Split( ';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries ) )
+                        {
+                            var samplePath = Relative( Resolve( directory, sample ) );
+                            if ( samplePath.StartsWith( "samples/", StringComparison.Ordinal ) && !inputs.Contains( "samples" ) && !inputs.Contains( samplePath ) )
+                            {
+                                throw new InvalidDataException( $"{file} untracked sample {samplePath}" );
+                            }
+                        }
+                        break;
                     case "BookProofModuleReference" when !string.IsNullOrEmpty( include ):
                         var path = ( string? ) element.Attribute( "ProjectPath" );
                         if ( path is null || !_projects.TryGetValue( include, out var project ) || Resolve( directory, path ) != project )

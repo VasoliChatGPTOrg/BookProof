@@ -231,7 +231,7 @@ public sealed partial class CoreSuite
         Assert.True( buffer.Diagnostic is { Rule: "XHTML root", Line: 2, Column: 1 } root && buffer.Draft.Substring( root.Offset, root.Length ) == "<html>" );
         buffer.Discard();
         Assert.True( buffer is { Draft: valid, Error: null, Diagnostic: null } );
-        var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ), ct: TestContext.Current.CancellationToken );
+        var book = await Sample( "revision.epub" );
         book.Resources[ "book.xhtml" ] = [ .. Encoding.UTF8.GetBytes( bad ) ];
         var imported = await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
         var session = new EditingSession();

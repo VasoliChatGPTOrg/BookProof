@@ -22,7 +22,7 @@ public sealed partial class CoreSuite
     public async Task SourceOverview()
     {
         var before = await Html( "<p>Original</p>" );
-        var after = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ), ct: TestContext.Current.CancellationToken );
+        var after = await Sample( "revision.epub" );
         var project = new ReviewProject
         {
             Before = before,

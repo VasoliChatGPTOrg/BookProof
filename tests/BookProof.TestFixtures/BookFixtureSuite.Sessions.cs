@@ -14,8 +14,10 @@ namespace Vipl.BookProof.TestFixtures;
 public abstract partial class BookFixtureSuite
 {
     // #650, #667. Core and the link and clipboard modules exercise the same source books and buffers.
+    protected static string SamplesDirectory { get; } = Path.Combine( AppContext.BaseDirectory, "Samples" );
+
     protected static Task<Book> LoadSourceSample( string name ) =>
-        Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples", name ) ) );
+        Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
 
     protected static async Task<EditingSession> SourceSession()
     {

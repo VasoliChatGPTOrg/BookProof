@@ -5,8 +5,6 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite : BookFixtureSuite
 {
-    private static readonly string SamplesDirectory = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
-
     private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ), TestContext.Current.CancellationToken );
 
     // #667. The optional real-book round trip from the Core console runner uses a private local EPUB.
