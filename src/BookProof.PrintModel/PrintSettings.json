@@ -69,7 +69,7 @@
   {"key": "chapterXpath", "category": "StructureDetection", "kind": "Text", "default": "//h1 | //h2"},
   {"key": "chapterMark", "category": "StructureDetection", "kind": "Choice", "default": "none", "choices": ["none", "page-break", "rule", "both", "recto", "verso"]},
   {"key": "breakXpath", "category": "StructureDetection", "kind": "Text", "default": ""},
-  {"key": "startXpath", "category": "StructureDetection", "kind": "Text", "default": "", "notApplied": 453},
+  {"key": "startXpath", "category": "StructureDetection", "kind": "Text", "default": ""},
   {"key": "fakeMargins", "category": "StructureDetection", "kind": "Toggle", "default": false},
   {"key": "altFromMetadata", "category": "StructureDetection", "kind": "Toggle", "default": false},
   {"key": "removeFirstImage", "category": "StructureDetection", "kind": "Toggle", "default": false},

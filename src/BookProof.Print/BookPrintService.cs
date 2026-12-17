@@ -166,7 +166,8 @@ public static class BookPrintService
             position += target.ElementIds.Length;
             return new PrintIndexLine( target.Term, occurrences );
         } ).ToImmutableArray();
-        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
+        var readingStart = PrintContentsPages.Locate( document, flow.ReadingStart, flow.ElementOrder ).FirstOrDefault();
+        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages, readingStart ), cancellationToken );
         findings.AddRange( PrintFootnotes.PlacementFindings( flow.Footnotes, document, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( PrintText.PrintPdfSettingNotApplied, key ) ) ) );
         if ( pdfSettings.Format == PrintPdfFormat.PdfUa1 && !ClaimsAccessibility( output, pdfSettings ) )
@@ -372,12 +373,13 @@ public static class BookPrintService
         return pages.MoveToImmutable();
     }
 
-    /// <summary>What a PDF is written with: its document information, its PDF settings, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, and whether each page states its label.</summary>
-    private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels );
+    /// <summary>What a PDF is written with: its document information, its PDF settings, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, whether each page states its label, and where reading starts, which the file opens at.</summary>
+    private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels,
+        PrintContentsLine? ReadingStart );
 
     private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PdfContent content, CancellationToken cancellationToken )
     {
-        var ( metadata, settings, outline, running, writesPageLabels ) = content;
+        var ( metadata, settings, outline, running, writesPageLabels, readingStart ) = content;
 
         var options = new PdfComposerOptions
         {
@@ -445,6 +447,12 @@ public static class BookPrintService
         {
             // Each page states its own label, so a viewer shows the numbers the profile gives rather than the positions of the pages.
             composer.AddPageLabels( running.Pages.Select( ( page, index ) => new PdfPageLabelRange( index, PdfPageLabelStyle.None, page.Label ) ) );
+        }
+
+        // The file opens where reading starts (startXpath, #690), at the line the outline would lead to for an entry there.
+        if ( readingStart is { PageIndex: { } startPage } )
+        {
+            composer.SetOpenDestination( startPage, readingStart.TopPoints );
         }
 
         composer.AddBookmarks( outline

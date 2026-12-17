@@ -542,11 +542,12 @@ internal sealed partial class GuiSuite
             && AutomationProperties.GetItemStatus( panel.Editor( "heuristics" )! ) == panel.StateOf( "heuristics" ),
             "The heuristic fields do not say how the print applies them: " + panel.StateOf( "unwrap" ) );
         // Issue #690 (#453 structure items), changing this check: PrintOutputFakeMargins applies fakeMargins to the print copy,
-        // so the structure field that still waits for #453 is the reading start, startXpath.
+        // so the structure field that still waited for #453 was the reading start, startXpath. Issue #690 then applied startXpath
+        // as well (the PDF opens at the element it selects), so the field now states only its inherited value, without a notice.
         panel.Reveal( PrintSettingCategory.StructureDetection );
         Dispatcher.UIThread.RunJobs();
         var start = PrintSettingRegistry.Find( "startXpath" )!;
-        Check( panel.StateOf( start.Key ) == Joined( UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSettingText.Value( start, start.Default ) ), NotApplied( 453 ) )
+        Check( panel.StateOf( start.Key ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSettingText.Value( start, start.Default ) )
             && AutomationProperties.GetItemStatus( panel.Editor( start.Key )! ) == panel.StateOf( start.Key )
             && panel.StateOf( "fakeMargins" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOff ),
             "A structure field does not say whether the print applies it: " + panel.StateOf( "startXpath" ) );

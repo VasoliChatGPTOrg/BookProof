@@ -163,4 +163,7 @@
   <data name="PrintGeneratedNotesHeading" xml:space="preserve">
     <value>Напомене</value>
   </data>
+  <data name="PrintReadingStartNotFound" xml:space="preserve">
+    <value>Израз почетка читања „{0}” не бира ниједан елемент; PDF се отвара на првој страни.</value>
+  </data>
 </root>

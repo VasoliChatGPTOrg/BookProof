@@ -1,3 +1,6 @@
+using System.Text;
+using System.Text.RegularExpressions;
+using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Preparation.Localization;
 using Vipl.BookProof.Print;
@@ -32,6 +35,32 @@ internal sealed partial class CoreSuite
                     && Book.Decode( rectoBytes ).Contains( $"<h1 class=\"{PrintOutputStructure.RectoBreakClass}\">Two</h1>", StringComparison.Ordinal )
                     && refused.Refusals.Length == 1 && PrintOutputStructure.Css.Contains( "break-before: recto", StringComparison.Ordinal ),
                     "A recto mark or a refused expression was not handled: " + string.Join( " ", refused.Refusals ) );
+            } );
+        // Issue #690 (transferred #453 setting startXpath, "initial reading location"; the 2026-12-14 note that it waited for an
+        // open action in PeachPDF, added in the fork as PdfComposer.SetOpenDestination): the PDF opens at the page and line of the
+        // first element the expression selects, which needs no ID of its own and keeps its text; an expression that selects
+        // nothing is reported and the PDF opens at its first page as before, and the book stays unchanged.
+        await Test( "Print opens the PDF at the first element the reading start expression selects and reports one that selects nothing",
+            async () =>
+            {
+                var filler = string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<p>Uvodni pasus {number} koji puni prve strane knjige.</p>" ) );
+                var book = await PrintBodyBook( "", "", filler + "<p class='start'>Ovde počinje čitanje.</p><p>Kraj.</p>" );
+                var before = ResourceBytes( book );
+                var started = await PrintOnA6( book, PrintProfileStating( ( "startXpath", "//h:p[@class='start']" ), ( "pdfCompress", false ) ) );
+                var pdf = PdfPageSource.Open( [ .. started.Pdf ] );
+                var page = Enumerable.Range( 0, pdf.PageCount ).First( index => pdf.GetText( index ).Text.Contains( "Ovde počinje čitanje.", StringComparison.Ordinal ) );
+                var raw = Encoding.Latin1.GetString( started.Pdf.AsSpan() );
+                var open = Regex.Match( raw, @"/OpenAction\s*\[\s*(\d+) 0 R\s*/XYZ null ([\d.]+) null\s*\]" );
+                var kids = Regex.Matches( Regex.Match( raw, @"/Kids\s*\[([^\]]*)\]" ).Groups[ 1 ].Value, @"(\d+) 0 R" ).Select( kid => kid.Groups[ 1 ].Value ).ToArray();
+                Check( page > 0 && open.Success && kids[ page ] == open.Groups[ 1 ].Value && started.Layout.Findings.All( finding => finding.Kind != PrintFindingKind.PreparationNotApplied )
+                       && PrintLeftBook( book, before ),
+                    $"The PDF does not open at page {page} of the reading start: {open.Value}" );
+
+                var missing = await PrintOnA6( book, PrintProfileStating( ( "startXpath", "//h:p[@class='none']" ), ( "pdfCompress", false ) ) );
+                Check( missing.Layout.Findings.Any( finding => finding is { Kind: PrintFindingKind.PreparationNotApplied }
+                           && finding.Message == ErrorText.Format( PrintText.PrintReadingStartNotFound, "//h:p[@class='none']" ) )
+                       && !Encoding.Latin1.GetString( missing.Pdf.AsSpan() ).Contains( "/OpenAction", StringComparison.Ordinal ),
+                    "A reading start that selects nothing was not reported, or the PDF still opens elsewhere" );
             } );
         // Issue #690 (transferred #453 acceptance "no fabricated alt text"; setting altFromMetadata "Populate missing alt from
         // image metadata"): the output copy gives an image without alternate text the description its own file states, keeps

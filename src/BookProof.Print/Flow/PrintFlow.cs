@@ -69,6 +69,7 @@ internal sealed class PrintFlow
         Footnotes = contents.Footnotes;
         ElementOrder = contents.ElementOrder;
         PageBreaks = contents.PageBreaks;
+        ReadingStart = contents.ReadingStart;
         Xhtml = xhtml;
         BaseUri = baseUri;
         Stylesheets = stylesheets;
@@ -102,6 +103,9 @@ internal sealed class PrintFlow
     /// <summary>The page-break markers of the book in the flow, each with the label of its source page, which the running matter names as historical labels (#590).</summary>
     internal ImmutableArray<PrintContentsTarget> PageBreaks { get; }
 
+    /// <summary>The element where reading starts (<c>startXpath</c>, #690), which the PDF opens at; empty where the profile names none or it selects nothing.</summary>
+    internal ImmutableArray<PrintContentsTarget> ReadingStart { get; }
+
     /// <summary>
     /// What a print adds to the documents of the book: front matter, where the footnotes go, the contents and the printed
     /// index, with the page label each entry of the printed contents shows where the labels are not the engine's page
@@ -131,7 +135,7 @@ internal sealed class PrintFlow
     }
 
     private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder, ImmutableArray<PrintPlacedFootnote> Footnotes,
-        ImmutableArray<PrintContentsTarget> PageBreaks );
+        ImmutableArray<PrintContentsTarget> PageBreaks, ImmutableArray<PrintContentsTarget> ReadingStart );
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
@@ -299,11 +303,26 @@ internal sealed class PrintFlow
 
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
+        var start = MarkReadingStart( flow, ids );
         var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
         ImmutableArray<PrintContentsTarget> pageBreaks = [ .. flow.Body.Descendants<IElement>()
             .Where( element => Semantics.IsPage( element ) && element.Id is { Length: > 0 } id && order.ContainsKey( id ) )
             .Select( element => new PrintContentsTarget( Semantics.PageLabel( element ), 0, element.Id ) ) ];
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, printedIndex, order, notes.Placed, pageBreaks ) );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, printedIndex, order, notes.Placed, pageBreaks, start ) );
+    }
+
+    /// <summary>The element the output copy marks as where reading starts, given an ID of the flow when it has none, or nothing.</summary>
+    private static ImmutableArray<PrintContentsTarget> MarkReadingStart( IDocument flow, PrintIds ids )
+    {
+        if ( flow.Body?.QuerySelector( "." + PrintOutputStructure.ReadingStartClass ) is not { } element )
+            return [];
+
+        if ( string.IsNullOrEmpty( element.Id ) )
+        {
+            element.Id = ids.Next( GeneratedIdPrefix );
+        }
+
+        return [ new( "", 0, element.Id ) ];
     }
 
     /// <summary>
