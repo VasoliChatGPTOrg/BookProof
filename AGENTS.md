@@ -26,7 +26,7 @@
   independent work with the free headless alternatives while a request is pending.
 - For GUI changes follow the `bookproof-gui-workflow` skill and
   [agent tooling](docs/AGENT-TOOLING.md): build, run the relevant GUI checks, render
-  with `python3 scripts/capture_gui.py`, inspect the captures and control reports,
+  with `dotnet run --project tests/BookProof.App.Tests -c Release -- --capture-gui`, inspect the captures and control reports,
   correct and repeat. Compiling is not completion; a person approves subjective design.
 
 ## C# conventions

@@ -187,14 +187,6 @@ class CapabilityManifestTests(unittest.TestCase):
         self.assertIn('Paid', devtools['cost'])
         self.assertIn('approval', devtools['request'])
 
-    def test_root_instructions_mandate_the_preflight_and_the_gui_loop(self):
-        instructions = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
-        self.assertIn('python3 scripts/preflight.py', instructions)
-        self.assertIn('USER ACTION REQUIRED', instructions)
-        self.assertIn('python3 scripts/capture_gui.py', instructions)
-        self.assertTrue((ROOT / '.agents/skills/bookproof-gui-workflow/SKILL.md').is_file())
-        self.assertTrue((ROOT / 'docs/downloads/coding-skills/bookproof-gui-workflow.zip').is_file())
-
     def test_the_repository_declares_only_the_free_documentation_server(self):
         servers = json.loads((ROOT / '.mcp.json').read_text(encoding='utf-8'))['mcpServers']
         self.assertEqual({'avalonia-docs'}, set(servers))

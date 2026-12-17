@@ -80,6 +80,16 @@ internal sealed class GuiCaptureReport
             [ "captures" ] = _captures
         };
         File.WriteAllText( Path.Combine( _directory, ManifestName ), manifest.ToJsonString( Indented ) );
+        Console.WriteLine( $"{_captures.Count} captures in {_directory}" );
+        foreach ( var frame in _captures )
+        {
+            var clipped = frame![ "clippedControls" ]!.GetValue<int>();
+            var unnamed = frame[ "unnamedInteractiveControls" ]!.GetValue<int>();
+            if ( clipped > 0 || unnamed > 0 )
+            {
+                Console.WriteLine( $"{frame[ "name" ]}: {clipped} clipped, {unnamed} unnamed interactive controls" );
+            }
+        }
     }
 
     private static int Count( JsonArray controls, string flag ) => controls.Count( control => control![ flag ]?.GetValue<bool>() == true );

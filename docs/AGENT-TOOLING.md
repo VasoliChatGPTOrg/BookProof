@@ -63,7 +63,7 @@ Never commit per-machine status, licence keys or credentials.
 
 ### Headless rendering (free, the default)
 
-`python3 scripts/capture_gui.py` builds the GUI test program and renders the real `StudioWindow` with
+`dotnet run --project tests/BookProof.App.Tests -c Release -- --capture-gui` builds the GUI test program and renders the real `StudioWindow` with
 the bundled demo book. It needs no display, licence or network access beyond NuGet restore, and runs
 on Linux, Windows and macOS. Output in `artifacts/gui-captures/`:
 
@@ -81,7 +81,7 @@ clipped command and an unlabeled input and accepts scrolled content.
 
 ### Visual regression baselines
 
-`python3 scripts/capture_gui.py --compare` compares the captures with the approved baselines in
+`dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --compare-gui` compares the captures with the approved baselines in
 `tests/BookProof.App.Tests/Baselines/<platform>/`. A pixel differs when a channel moves by more than
 24. A capture matches when at most 0.1% of its pixels differ and no 64 × 64 region contains more
 than 204 differing pixels. Regions overlap by 32 pixels to detect localized changes across their
@@ -89,7 +89,7 @@ boundaries. On a mismatch, the `linux-checks` job publishes the actual, expected
 images along with `comparison.json` as the `gui-differences` artifact.
 
 A baseline changes only after a person has reviewed the new capture:
-`python3 scripts/capture_gui.py --approve <name> [<name> ...]`, committed with the change that caused
+`dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --approve-gui <name> [<name> ...]`, committed with the change that caused
 it. Baselines are per platform because fonts and rasterization differ between operating systems;
 only `linux` baselines exist, so Windows and macOS runs report the comparison as skipped. The initial
 baselines record the production state of 2 December 2026, not an approval of its design.
