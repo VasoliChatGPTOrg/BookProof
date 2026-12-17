@@ -424,11 +424,16 @@ internal sealed partial class GuiSuite : IDisposable
         AllowedAttributes = With( profile.AllowedAttributes, attribute )
     } );
 
+    /// <summary>
+    /// Runs each command and waits until the window is idle (TD-87, #640): the command returned and every operation the status
+    /// bar reports has ended. A check of an intermediate state starts the command with <c>ExecuteAsync</c> instead.
+    /// </summary>
     private static void Execute( StudioWindow studio, params string[] commands )
     {
         foreach ( var command in commands )
         {
             Pump( studio.ExecuteAsync( command ) );
+            Pump( studio.WhenIdleAsync() );
         }
     }
 
@@ -761,7 +766,7 @@ internal sealed partial class GuiSuite : IDisposable
     private static void Settle( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
-        Pump( studio.CommandTask );
+        Pump( studio.WhenIdleAsync() );
         Pump( studio.PreviewUpdateTask );
         Pump( () => studio.SynchronizationTask );
         PumpPosition( studio );

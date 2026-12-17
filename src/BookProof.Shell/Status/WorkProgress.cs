@@ -16,6 +16,7 @@ public sealed class WorkProgress
 {
     private readonly Dictionary<WorkKind, ( long Run, WorkActivity Activity )> _running = [];
     private long _runs;
+    private TaskCompletionSource? _idle;
 
     public event Action? Changed;
 
@@ -33,6 +34,12 @@ public sealed class WorkProgress
         return new Report( this, kind, run );
     }
 
+    /// <summary>
+    /// Completes once no run is reported: at once when none is, otherwise when the last reported run ends or is cancelled (TD-87,
+    /// #640). Continuations run asynchronously, so a waiter never runs inside the report that ended.
+    /// </summary>
+    public Task WhenIdle() => _running.Count == 0 ? Task.CompletedTask : ( _idle ??= new( TaskCreationOptions.RunContinuationsAsynchronously ) ).Task;
+
     /// <summary>Whether a run of <paramref name="kind"/> is reported now.</summary>
     public bool IsRunning( WorkKind kind ) => _running.ContainsKey( kind );
 
@@ -43,6 +50,7 @@ public sealed class WorkProgress
             return false;
         entry.Activity.Cancel();
         Changed?.Invoke();
+        ReleaseIdleWaiters();
         return true;
     }
 
@@ -56,6 +64,7 @@ public sealed class WorkProgress
             activity.Cancel();
         }
         Changed?.Invoke();
+        ReleaseIdleWaiters();
     }
 
     private void End( WorkKind kind, long run )
@@ -64,6 +73,15 @@ public sealed class WorkProgress
             return;
         _running.Remove( kind );
         Changed?.Invoke();
+        ReleaseIdleWaiters();
+    }
+
+    private void ReleaseIdleWaiters()
+    {
+        if ( _running.Count > 0 || _idle is not { } idle )
+            return;
+        _idle = null;
+        idle.SetResult();
     }
 
     private sealed class Report( WorkProgress owner, WorkKind kind, long run ) : IDisposable

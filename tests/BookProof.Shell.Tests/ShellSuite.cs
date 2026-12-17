@@ -328,6 +328,31 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.True( cancelled == 1 && !progress.IsRunning( WorkKind.Searching ) );
     }
 
+    // TD-87 (#640): one idle wait replaces the feature hooks GUI tests awaited. It completes only when the last reported run
+    // ends or is cancelled, never while a run of another kind, or a newer run of the same kind, is still reported.
+    [ AvaloniaFact( DisplayName = "The idle wait completes only after the last reported run ends or is cancelled" ) ]
+    public void StatusIdleWait()
+    {
+        WorkProgress progress = new();
+        var cancels = 0;
+        Assert.True( progress.WhenIdle().IsCompleted );
+        var opening = progress.Begin( WorkKind.Opening, "Opening", () => cancels ++ );
+        var search = progress.Begin( WorkKind.Searching, "Search", () => cancels ++ );
+        var idle = progress.WhenIdle();
+        var replaced = progress.Begin( WorkKind.Opening, "Newer opening", () => cancels ++ );
+        opening.Dispose();
+        search.Dispose();
+        Assert.False( idle.IsCompleted );
+        replaced.Dispose();
+        Assert.True( idle.IsCompletedSuccessfully && progress.WhenIdle().IsCompleted );
+
+        using var running = progress.Begin( WorkKind.Validating, "Validating", () => cancels ++ );
+        var canceled = progress.WhenIdle();
+        Assert.False( canceled.IsCompleted );
+        progress.CancelAll();
+        Assert.True( canceled.IsCompletedSuccessfully && cancels == 1 );
+    }
+
     // #647 and #432. Installed templates have stable IDs independent of the user's saved definitions.
     [ AvaloniaFact( DisplayName = "Workspace templates require a unique ID and an installed base" ) ]
     public void TemplateIdentity()
