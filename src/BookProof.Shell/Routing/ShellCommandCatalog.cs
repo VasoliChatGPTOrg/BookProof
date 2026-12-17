@@ -8,26 +8,43 @@ namespace Vipl.BookProof.Shell.Routing;
 public sealed class ShellCommandCatalog( Func<string, string> text, bool publishing )
 {
     public IEnumerable<CommandDefinition> DraftSelection => Entries( DraftCommands.Selection, text( "EPUB" ), true );
+
     public IEnumerable<CommandDefinition> DraftHistory => Entries( DraftCommands.History, text( "Edit" ), shortcut: DraftShortcut );
+
     public IEnumerable<CommandDefinition> DraftList => Entries( DraftCommands.List, text( "Source" ) );
+
     public IEnumerable<CommandDefinition> DraftCommit => Entries( DraftCommands.Commit, text( "EPUB" ), shortcut: DraftShortcut );
+
     public IEnumerable<CommandDefinition> DraftReset => Entries( DraftCommands.Reset, text( "EPUB" ), true );
 
     public IEnumerable<CommandDefinition> FileErrors => Files( ProjectFileCommands.Errors, ControlsText.Validation );
+
     public IEnumerable<CommandDefinition> OpenOriginal => Files( ProjectFileCommands.Before, text( "Compare" ) );
+
     public IEnumerable<CommandDefinition> OpenRevision => Files( ProjectFileCommands.After, text( "File" ), CommandTone.Accent );
+
     public IEnumerable<CommandDefinition> OpenReference => Files( ProjectFileCommands.Reference, text( "Compare" ), CommandTone.Danger );
+
     public IEnumerable<CommandDefinition> Project => Files( ProjectFileCommands.Project, text( "File" ) );
+
     public IEnumerable<CommandDefinition> RemoveSources => Files( ProjectFileCommands.Remove, text( "Compare" ) );
 
     public IEnumerable<CommandDefinition> Presets => Entries( LayoutCommands.Presets, text( "Workspace" ) );
+
     public IEnumerable<CommandDefinition> Editing => Entries( LayoutCommands.Editing, text( "Workspace" ) );
+
     public IEnumerable<CommandDefinition> Comparison => Entries( LayoutCommands.Comparison, text( "Workspace" ) );
+
     public IEnumerable<CommandDefinition> TwoSources => Entries( LayoutCommands.TwoSources, text( "Compare" ) );
+
     public IEnumerable<CommandDefinition> ThreeSources => Entries( LayoutCommands.ThreeSources, text( "Compare" ) );
+
     public IEnumerable<CommandDefinition> Docking => Panels( PanelLayoutCommands.Docking, ShellText.Panels );
+
     public IEnumerable<CommandDefinition> Inspector => Panels( PanelLayoutCommands.Inspector, ShellText.Panels );
+
     public IEnumerable<CommandDefinition> Columns => Panels( PanelLayoutCommands.Columns, text( "Workspace" ) );
+
     public IEnumerable<CommandDefinition> Navigation => Panels( PanelFocusCommands.Navigation, ShellText.Panels );
 
     public IEnumerable<CommandDefinition> PanelActions => [

@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Text.Json;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Ribbon;
 

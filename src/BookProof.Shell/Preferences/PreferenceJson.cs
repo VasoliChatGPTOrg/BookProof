@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell.Preferences;
 

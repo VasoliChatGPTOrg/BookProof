@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Shell.Dialogs;
 
 /// <summary>The text the History dialog and the History panel show for one history snapshot.</summary>

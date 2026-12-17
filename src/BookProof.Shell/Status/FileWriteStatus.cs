@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Shell.Status;
 
 /// <summary>The status label and the save and export commands share the active write and its last failure.</summary>

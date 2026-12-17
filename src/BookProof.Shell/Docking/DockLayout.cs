@@ -2,7 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell.Docking;
 

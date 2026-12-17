@@ -5,7 +5,8 @@ namespace Vipl.BookProof.Shell.Docking;
 public sealed partial class DockTools<TWindow> where TWindow : ContentControl, IFloatingTool
 {
     /// <summary>Keep existing navigator and bottom tabs, and give the inspector its own movable tab.</summary>
-    public void Initialize( ContentControl inspectorHost, ( string Id, string Title, TabItem Tab, DockRegion Region )[] contributed,
+    public void Initialize( ContentControl inspectorHost,
+        ( string Id, string Title, TabItem Tab, DockRegion Region )[] contributed,
         Func<IReadOnlyDictionary<DockRegion, TabControl>, ( string Id, string Title, TabItem Tab, DockRegion Region )[], DockLayout<TWindow>> create,
         Action selectionChanged )
     {

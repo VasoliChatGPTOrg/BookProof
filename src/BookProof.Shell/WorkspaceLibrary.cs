@@ -1,10 +1,9 @@
-using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using System.Text;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Localization;
 using Vipl.BookProof.Shell.Dialogs;
 
 namespace Vipl.BookProof.Shell;

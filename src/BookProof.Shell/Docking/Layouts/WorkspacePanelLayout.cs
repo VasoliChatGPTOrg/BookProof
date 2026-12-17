@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Panels;
 using static Vipl.BookProof.Shell.Panels.DocumentSurface;
 

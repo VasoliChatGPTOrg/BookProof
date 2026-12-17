@@ -4,8 +4,13 @@ using Avalonia.Layout;
 namespace Vipl.BookProof.Shell.Routing;
 
 /// <summary>Creates consistent command placements before startup and during editor rebuilds.</summary>
-public sealed class CommandControls( Dictionary<string, List<Control>> placements, Func<string, CommandDefinition?> definition,
-    IReadOnlySet<string> absent, string notInstalled, Func<bool> attached, Action<string> execute, Action<Action> onRetire )
+public sealed class CommandControls( Dictionary<string, List<Control>> placements,
+    Func<string, CommandDefinition?> definition,
+    IReadOnlySet<string> absent,
+    string notInstalled,
+    Func<bool> attached,
+    Action<string> execute,
+    Action<Action> onRetire )
 {
     public Button Create( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
     {

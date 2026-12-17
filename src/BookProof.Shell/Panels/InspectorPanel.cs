@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Markup;
-
 namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>Owns the inspector's permanent controls before any document or selection handler can use them.</summary>

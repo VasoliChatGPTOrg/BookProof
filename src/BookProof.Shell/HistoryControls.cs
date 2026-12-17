@@ -112,9 +112,14 @@ public sealed class HistoryControls( Func<EditingSession> current, EventWork eve
     }
 
     /// <summary>Draft history belongs to the active document. Committed history rebuilds the entire workspace.</summary>
-    public async Task StepAsync( SourceBuffer? buffer, bool redo, Func<string, bool> refused,
-        Func<bool> prepare, Action<SourceBuffer> captureCode, Func<bool, Task> refreshDesign,
-        Action refreshCommands, Func<Task> refreshStructure )
+    public async Task StepAsync( SourceBuffer? buffer,
+        bool redo,
+        Func<string, bool> refused,
+        Func<bool> prepare,
+        Action<SourceBuffer> captureCode,
+        Func<bool, Task> refreshDesign,
+        Action refreshCommands,
+        Func<Task> refreshStructure )
     {
         if ( refused( redo ? "redo" : "undo" ) )
             return;

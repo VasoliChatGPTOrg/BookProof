@@ -1,5 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Routing;
 
 namespace Vipl.BookProof.Shell.Docking;

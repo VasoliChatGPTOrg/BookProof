@@ -1,8 +1,7 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
+using Vipl.BookProof.Shell.Docking;
 
 namespace Vipl.BookProof.Shell;
 

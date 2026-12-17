@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Shell;
 

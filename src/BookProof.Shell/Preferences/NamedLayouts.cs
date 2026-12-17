@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Shell.Preferences;

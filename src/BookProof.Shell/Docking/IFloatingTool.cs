@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Shell.Docking;
 
 /// <summary>Operations on a detached panel supplied by the desktop or single-view host.</summary>

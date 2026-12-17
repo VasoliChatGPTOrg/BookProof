@@ -40,16 +40,22 @@ public static class AppearanceCommands
         }
         yield return new( Paper, ShellText.ToggleDarkDocumentPaper, ShellText.Appearance );
         foreach ( var choice in Languages )
+        {
             yield return new( choice.Id, choice.Title(), ShellText.InterfaceLanguageTitle );
+        }
     }
 
     public static void Register( CommandRouter router, Action<AppearancePreference> chooseTheme,
         Action<InterfaceLanguage> chooseLanguage, Func<Task> togglePaper )
     {
         foreach ( var theme in StudioThemes.Choices )
+        {
             router.Register( theme.Command, () => chooseTheme( theme.Preference ) );
+        }
         foreach ( var choice in Languages )
+        {
             router.Register( choice.Id, () => chooseLanguage( choice.Language ) );
+        }
         router.Register( Paper, togglePaper );
     }
 }
