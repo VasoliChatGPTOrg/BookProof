@@ -7,63 +7,51 @@ public sealed partial class StudioWindow
     private ProofingSession? ActiveProofing => SessionParticipants?.Find<ProofingSession>();
 
     private ProofingCommands ProofingTools => _proofingCommands ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
-        () => CurrentProofingQueue is not null, HasListedProofingIssue, UiText.Lookup );
+        () => CurrentProofingQueue is not null, ReviewIssues.HasSelection, UiText.Lookup );
 
-    private ProofingResults ProofingChecks => field ??= new( Findings, ProofingPublished );
-    private ProofingDiagnostic? ActiveProofingIssue => ActiveProofing?.ActiveFinding;
+    private ProofingResults ProofingChecks => ReviewIssues.Results;
+    private ProofingDiagnostic? ActiveProofingIssue => ReviewIssues.Active;
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
-    private ProofingQueue? CurrentProofingQueue => _closed ? null : ProofingChecks.Current( Session );
+    private ProofingQueue? CurrentProofingQueue => ReviewIssues.Queue;
 
-    private void RegisterProofingNavigation() => ProofingTools.Register( _commandRouter, ShowProofingIssuesAsync, MoveProofingIssueAsync,
-        RevealSelectedProofingIssueAsync, RefreshFilteredProofingIssues );
+    private void RegisterProofingNavigation() => ProofingTools.Register( _commandRouter, ReviewIssues.ShowAsync, ReviewIssues.MoveAsync,
+        ReviewIssues.RevealSelectedAsync, ReviewIssues.RefreshFilters );
 
-    private ProofingFilters CurrentProofingFilters => ActiveProofing?.Filters( CustomTabs.Workspace?.Id ) ?? default;
+    private ProofingReview ReviewIssues => field ??= new( new ProofingReviewHost( this ), Findings, _runtime.SpellingDictionaries );
 
-    private void SetProofingSearch( string text )
+    private sealed class ProofingReviewHost( StudioWindow window ) : IProofingReviewHost
     {
-        ActiveProofing?.SetSearch( CustomTabs.Workspace?.Id, text );
-        RefreshFilteredProofingIssues();
-    }
+        public EditingSession? Current => window._closed ? null : window.Session;
+        public ProofingSession? Participant => window.ActiveProofing;
+        public string? WorkspaceId => window.CustomTabs.Workspace?.Id;
+        public string IgnoreAllTitle => UiText.RibbonIgnoreAll;
 
-    /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
-    private ProofingFindingContext? ProofingIssueContext( ProofingDiagnostic finding ) =>
-        CurrentProofingQueue?.Request.Sources.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } source
-            ? ProofingFindingContext.Of( source.Text, finding.Range ) : null;
+        public bool Refused( string command ) => window.CommandRefused( command );
+
+        public bool Known( ProofingDiagnostic finding ) => window.IsKnownProofingTerm( finding );
+
+        public Task<T> ShowAsync<T>( DialogView dialog ) => DialogViewWindow.ShowAsync<T>( window, dialog );
+
+        public Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding ) => window.RevealProofingIssueAsync( queue, finding );
+
+        public void Report( string message ) => window.GlobalStatus.Text = message;
+
+        public void Refresh() => window.UpdateContentCommands();
+    }
 
     private void UpdateProofingFilterContext() => ActiveProofing?.EnterWorkspace( CustomTabs.Workspace?.Id );
 
-    private void RefreshFilteredProofingIssues()
-    {
-        if ( ActiveProofingIssue is not null && !HasListedProofingIssue() )
-        {
-            ActiveProofing?.SelectFinding( null );
-        }
-        UpdateContentCommands();
-    }
-
-    private ProofingList ProofingRows() => new( CurrentProofingQueue?.Listed( CurrentProofingFilters, IsKnownProofingTerm ) ?? [], ActiveProofingIssue );
-
-    private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues() => ProofingRows().Unresolved;
-
-    private bool HasListedProofingIssue() => ActiveProofingIssue is not null && ProofingRows().ContainsActive;
-
     private void UpdateProofingCounter()
     {
-        var list = ProofingRows();
+        var list = ReviewIssues.Rows;
         var count = list.Unresolved.Length;
         _proofingCounter.Text = UiText.Format( ReviewText.ChangeIndexTotal, list.Position, count );
         Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( count );
         var chosen = ActiveProofingIssue is { } finding ? ChosenProofingReplacement( finding ) : null;
-        _proofingIssuesPanel?.Show( list.Rows, ActiveProofingIssue, chosen, _proofingCounter.Text, CurrentProofingFilters.Search ?? "", CurrentProofingQueue?.Request.Label );
+        _proofingIssuesPanel?.Show( list.Rows, ActiveProofingIssue, chosen, _proofingCounter.Text, ReviewIssues.Filters.Search ?? "", CurrentProofingQueue?.Request.Label );
         _status.ShowIssues( count );
-    }
-
-    private void ProofingPublished()
-    {
-        ActiveProofing?.SelectFinding( null );
-        UpdateContentCommands();
     }
 
     /// <summary>Forgets the proofing queue and withdraws its registry result.</summary>
@@ -71,42 +59,6 @@ public sealed partial class StudioWindow
     {
         ActiveProofing?.SelectFinding( null );
         ProofingChecks.Clear( Session );
-    }
-
-    private async Task ShowProofingIssuesAsync()
-    {
-        if ( CommandRefused( ProofingCommands.Show ) || CurrentProofingQueue is not { } queue )
-            return;
-        var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues(), queue.Providers, _runtime.SpellingDictionaries.Root );
-        if ( await DialogViewWindow.ShowAsync<ProofingDiagnostic?>( this, dialog ) is { } finding )
-        {
-            await RevealProofingIssueAsync( queue, finding );
-        }
-    }
-
-    private async Task MoveProofingIssueAsync( int direction )
-    {
-        if ( CommandRefused( direction < 0 ? ProofingCommands.Previous : ProofingCommands.Next ) || CurrentProofingQueue is not { } queue )
-            return;
-        if ( ProofingRows().Next( direction ) is not { } next )
-        {
-            GlobalStatus.Text = UiText.ProofingFilterEmpty;
-            return;
-        }
-        await RevealProofingIssueAsync( queue, next );
-    }
-
-    private void ShowSelectedProofingIssue( ProofingDiagnostic? issue )
-    {
-        ActiveProofing?.SelectFinding( issue );
-        UpdateContentCommands();
-    }
-
-    private Task RevealSelectedProofingIssueAsync()
-    {
-        if ( CommandRefused( ProofingCommands.Reveal ) || CurrentProofingQueue is not { } queue || ActiveProofingIssue is not { } finding )
-            return Task.CompletedTask;
-        return RevealProofingIssueAsync( queue, finding );
     }
 
     private async Task RevealProofingIssueAsync( ProofingQueue queue, ProofingDiagnostic finding )
@@ -141,8 +93,7 @@ public sealed partial class StudioWindow
             SetContentSelection( source, new( source.Draft, finding.Range.Offset, end ) );
             Linked.RevealCodeCaret( BookSide.Revision, editor );
         }
-        ActiveProofing?.SelectFinding( finding );
-        UpdateContentCommands();
+        ReviewIssues.Select( finding );
         return;
 
         bool CurrentTarget() => ReferenceEquals( queue, CurrentProofingQueue ) && !PdfFocused &&

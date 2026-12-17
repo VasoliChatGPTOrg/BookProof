@@ -1686,9 +1686,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Language applied to the selected range.</value>
   </data>
-  <data name="ProofingFilterEmpty" xml:space="preserve">
-    <value>No proofing findings match this filter.</value>
-  </data>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Select a proofing finding first.</value>
   </data>
@@ -1697,15 +1694,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ProofingReadOnlyPane" xml:space="preserve">
     <value>The original and the PDF are read-only. Go to the finding in the revision to correct or ignore it.</value>
-  </data>
-  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
-    <value>This occurrence was ignored for this session.</value>
-  </data>
-  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
-    <value>Ignore matching findings for “{0}” in {1} within {2}?</value>
-  </data>
-  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
-    <value>The ignore rule was saved to this project.</value>
   </data>
   <data name="ProofingExcludeRange" xml:space="preserve">
     <value>Exclude this range from checks</value>
@@ -1718,9 +1706,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>This range follows inherited proofing again.</value>
-  </data>
-  <data name="LiveProofingChangedSource" xml:space="preserve">
-    <value>Live check of the changed source</value>
   </data>
   <data name="LiveProofingInvalidDraft" xml:space="preserve">
     <value>Live check is paused because the draft is invalid.</value>

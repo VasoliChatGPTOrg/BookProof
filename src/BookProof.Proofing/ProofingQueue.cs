@@ -10,6 +10,15 @@ public sealed record ProofingScope( EditingSession Session, Book Book, long Vers
     public bool IsCurrent( EditingSession session ) =>
         ReferenceEquals( Session, session ) && ReferenceEquals( Book, session.Project.After ) && Version == session.ChangeVersion;
 
+    public ProofingIgnoreRule? IgnoreRule( ProofingDiagnostic issue )
+    {
+        if ( issue.MatchText is not { } text )
+            return null;
+        int? start = Selection is { } selected ? Math.Min( selected.Anchor, selected.Active ) : null;
+        int? end = Selection is { } selection ? Math.Max( selection.Anchor, selection.Active ) : null;
+        return new( issue.OcrArtifact, text, issue.Language, Kind, Kind == ProofingScopeKind.Book ? null : issue.Path, start, end, issue.Kind );
+    }
+
     public ProofingScan Scan => new( Sources, Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value );
 }
 

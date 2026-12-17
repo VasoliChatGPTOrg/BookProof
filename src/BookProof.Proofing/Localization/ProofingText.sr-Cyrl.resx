@@ -376,4 +376,19 @@
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Размак испред интерпункције</value>
   </data>
+  <data name="ProofingFilterEmpty" xml:space="preserve">
+    <value>Нема налаза који одговарају овом филтеру.</value>
+  </data>
+  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
+    <value>Ова појава је занемарена у овој сесији.</value>
+  </data>
+  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
+    <value>Занемарити одговарајуће налазе за „{0}“ на језику {1} у опсегу {2}?</value>
+  </data>
+  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
+    <value>Правило занемаривања је сачувано у пројекту.</value>
+  </data>
+  <data name="LiveProofingChangedSource" xml:space="preserve">
+    <value>Провера измењеног извора уживо</value>
+  </data>
 </root>

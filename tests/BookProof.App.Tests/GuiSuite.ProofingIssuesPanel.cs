@@ -184,7 +184,7 @@ internal sealed partial class GuiSuite
         Check( enter.Handled && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ffi" && studio.Session.HistoryCount == history,
             "Enter did not reveal the accepted finding's correction without editing" );
         Execute( studio, "proof-issue-next" );
-        Check( studio.GlobalStatus.Text == UiText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
+        Check( studio.GlobalStatus.Text == ProofingText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
 
         // Issue #464: filtering keeps an accepted row selected while it is visible, and discards the selection when hidden.
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );

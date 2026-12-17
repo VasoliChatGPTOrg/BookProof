@@ -1687,9 +1687,6 @@
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Језик је уписан за означени опсег.</value>
   </data>
-  <data name="ProofingFilterEmpty" xml:space="preserve">
-    <value>Нема налаза који одговарају овом филтеру.</value>
-  </data>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Прво изаберите налаз провере.</value>
   </data>
@@ -1698,15 +1695,6 @@
   </data>
   <data name="ProofingReadOnlyPane" xml:space="preserve">
     <value>Оригинал и PDF су само за читање. Идите на налаз у ревизији да бисте га исправили или занемарили.</value>
-  </data>
-  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
-    <value>Ова појава је занемарена у овој сесији.</value>
-  </data>
-  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
-    <value>Занемарити одговарајуће налазе за „{0}“ на језику {1} у опсегу {2}?</value>
-  </data>
-  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
-    <value>Правило занемаривања је сачувано у пројекту.</value>
   </data>
   <data name="ProofingExcludeRange" xml:space="preserve">
     <value>Изузми овај опсег из провера</value>
@@ -1719,9 +1707,6 @@
   </data>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>Овај опсег поново користи наслеђену проверу.</value>
-  </data>
-  <data name="LiveProofingChangedSource" xml:space="preserve">
-    <value>Провера измењеног извора уживо</value>
   </data>
   <data name="LiveProofingInvalidDraft" xml:space="preserve">
     <value>Провера уживо је паузирана јер нацрт није исправан.</value>

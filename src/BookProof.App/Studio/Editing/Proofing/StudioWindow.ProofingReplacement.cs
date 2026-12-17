@@ -10,14 +10,14 @@ public sealed partial class StudioWindow
                 () => _sourceEdits.RunAsync( ReplacementActions.ReplaceAsync ),
                 () => _sourceEdits.RunAsync( ReplacementActions.ReplaceMatchingAsync ),
                 () => _sourceEdits.RunAsync( ReplacementActions.ReplaceListedAsync ),
-                IgnoreProofingOccurrence,
-                IgnoreMatchingProofingIssuesAsync,
+                ReviewIssues.IgnoreOnce,
+                ReviewIssues.IgnoreMatchingAsync,
                 EditProofingExclusionAsync,
                 () => ProofingActionUnavailable( FindingAction.Correct ),
                 () => ProofingActionUnavailable( FindingAction.Ignore ),
                 ProofingCorrectionPaneUnavailable,
                 InlineFormattingUnavailable,
-                () => VisibleProofingIssues().Any( finding => finding.Suggestion is not null ) ) );
+                () => ReviewIssues.Rows.Unresolved.Any( finding => finding.Suggestion is not null ) ) );
     }
 
     private string? ChosenProofingReplacement( ProofingDiagnostic finding ) => ActiveProofing?.Replacement( finding );
@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
 
         public string? Replacement( ProofingDiagnostic finding ) => window.ChosenProofingReplacement( finding );
 
-        public ImmutableArray<ProofingDiagnostic> Visible() => window.VisibleProofingIssues();
+        public ImmutableArray<ProofingDiagnostic> Visible() => window.ReviewIssues.Rows.Unresolved;
 
         public Task<T> ShowAsync<T>( DialogView dialog ) => DialogViewWindow.ShowAsync<T>( window, dialog );
 

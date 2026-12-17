@@ -7,14 +7,7 @@ public sealed partial class StudioWindow
         if ( CommandRefused( ProofingScanCommands.Ocr ) )
             return;
         var request = CaptureProofingScope();
-        var disabled = State.DisabledProofingRules.ToArray();
-        var excluded = State.DisabledProofingLanguages.ToArray();
-        var scan = request.Scan;
-        var findings = await Task.Run( () => scan.InspectOcr( disabled, excluded, work.Token ), work.Token );
-        if ( !Current() )
-            return;
-        var dialog = new OcrFindingsDialog( request.Label, findings );
-        if ( await DialogViewWindow.ShowAsync<DocumentLocation?>( this, dialog ) is not { } target || !Current() )
+        if ( await ReviewIssues.ReviewOcrAsync( request, Current, work.Token ) is not { } target )
             return;
         if ( Selections.UsesCode )
         {

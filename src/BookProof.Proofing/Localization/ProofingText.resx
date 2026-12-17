@@ -375,4 +375,19 @@ Suggestion: {4}</value>
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Space before punctuation</value>
   </data>
+  <data name="ProofingFilterEmpty" xml:space="preserve">
+    <value>No proofing findings match this filter.</value>
+  </data>
+  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
+    <value>This occurrence was ignored for this session.</value>
+  </data>
+  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
+    <value>Ignore matching findings for “{0}” in {1} within {2}?</value>
+  </data>
+  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
+    <value>The ignore rule was saved to this project.</value>
+  </data>
+  <data name="LiveProofingChangedSource" xml:space="preserve">
+    <value>Live check of the changed source</value>
+  </data>
 </root>

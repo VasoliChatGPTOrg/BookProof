@@ -1686,9 +1686,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Jezik je upisan za označeni opseg.</value>
   </data>
-  <data name="ProofingFilterEmpty" xml:space="preserve">
-    <value>Nema nalaza koji odgovaraju ovom filteru.</value>
-  </data>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Prvo izaberite nalaz provere.</value>
   </data>
@@ -1697,15 +1694,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ProofingReadOnlyPane" xml:space="preserve">
     <value>Original i PDF su samo za čitanje. Idite na nalaz u reviziji da biste ga ispravili ili zanemarili.</value>
-  </data>
-  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
-    <value>Ova pojava je zanemarena u ovoj sesiji.</value>
-  </data>
-  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
-    <value>Zanemariti odgovarajuće nalaze za „{0}“ na jeziku {1} u opsegu {2}?</value>
-  </data>
-  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
-    <value>Pravilo zanemarivanja je sačuvano u projektu.</value>
   </data>
   <data name="ProofingExcludeRange" xml:space="preserve">
     <value>Izuzmi ovaj opseg iz provera</value>
@@ -1718,9 +1706,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>Ovaj opseg ponovo koristi nasleđenu proveru.</value>
-  </data>
-  <data name="LiveProofingChangedSource" xml:space="preserve">
-    <value>Provera izmenjenog izvora uživo</value>
   </data>
   <data name="LiveProofingInvalidDraft" xml:space="preserve">
     <value>Provera uživo je pauzirana jer nacrt nije ispravan.</value>

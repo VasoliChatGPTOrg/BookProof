@@ -17,15 +17,21 @@ changes no source code, tests or workflows.
 Proofing owns the ten settings editors, their dialog workflows and the
 matching rules for dictionary terms, ignored diagnostics and disabled
 checks. It merges and splits source exclusions and checks fingerprints
-before using them. Core retains the persisted records and recovery
-validation so an edition without Proofing can still reopen the project.
+before using them. WorkspaceModel retains the persisted proofing records so an edition
+without Proofing can still reopen the project.
 
 The window provides live source snapshots, the cancellable edit queue,
 dialog presentation and protected file access through IProofingSettingsHost.
 Proofing checks the project again after an editor or file picker returns.
 The personal dictionary stays independent of the project dictionary.
 Changing the active revision must discard a pending project edit.
-Live checks, typed input and result navigation still have host callbacks.
+
+ProofingReview runs manual checks, live draft checks and OCR inspection.
+It owns the published queue, its filters, next and previous navigation,
+and the scope and confirmation of ignore rules. A superseded scan cannot
+replace the current results. The host provides the active editor snapshot,
+window lifetime, dialog presentation and the final Code or Design selection.
+Typed input still uses editor callbacks.
 
 ## Full and Reading ownership decisions (#644, #671, #699)
 

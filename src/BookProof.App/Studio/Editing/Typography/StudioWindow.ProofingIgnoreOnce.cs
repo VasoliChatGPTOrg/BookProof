@@ -19,15 +19,4 @@ public sealed partial class StudioWindow
     /// </summary>
     private string? ProofingCorrectionPaneUnavailable() =>
         FindingCapability.TargetRefusal( CorrectionTarget ) is { } refusal ? ProofingRefusalText( refusal ) : null;
-
-    private void IgnoreProofingOccurrence()
-    {
-        if ( CommandRefused( ProofingCorrectionCommands.IgnoreOnce ) || CurrentProofingQueue is not { } queue || ActiveProofingIssue is not { } finding )
-            return;
-        if ( !ProofingChecks.IgnoreOnce( queue, finding ) )
-            return;
-        ActiveProofing?.SelectFinding( null );
-        GlobalStatus.Text = UiText.ProofingOccurrenceIgnored;
-        UpdateContentCommands();
-    }
 }

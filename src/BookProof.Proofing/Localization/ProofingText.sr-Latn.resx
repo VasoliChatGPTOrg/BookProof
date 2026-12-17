@@ -375,4 +375,19 @@ Predlog: {4}</value>
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Razmak ispred interpunkcije</value>
   </data>
+  <data name="ProofingFilterEmpty" xml:space="preserve">
+    <value>Nema nalaza koji odgovaraju ovom filteru.</value>
+  </data>
+  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
+    <value>Ova pojava je zanemarena u ovoj sesiji.</value>
+  </data>
+  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
+    <value>Zanemariti odgovarajuće nalaze za „{0}“ na jeziku {1} u opsegu {2}?</value>
+  </data>
+  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
+    <value>Pravilo zanemarivanja je sačuvano u projektu.</value>
+  </data>
+  <data name="LiveProofingChangedSource" xml:space="preserve">
+    <value>Provera izmenjenog izvora uživo</value>
+  </data>
 </root>
