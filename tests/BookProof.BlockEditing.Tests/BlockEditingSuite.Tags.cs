@@ -1,7 +1,6 @@
-using Vipl.BookProof.BlockEditing.Localization;
 using System.Globalization;
 using System.Xml;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.BlockEditing.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.BlockEditing.Tests;
