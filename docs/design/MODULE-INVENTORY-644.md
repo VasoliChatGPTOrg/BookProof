@@ -12,6 +12,33 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Full and Reading ownership decisions (#644, #671, #699)
+
+At `76caf97c` the edition selects the dependency set. Both Full hosts import
+[StudioModules.targets](../../src/BookProof.App/Startup/StudioModules.targets).
+Keep PrintModel there for print setup, preparation and the Print workspace.
+The [Reading manifest](../../build/editions/Reading.targets) selects twelve
+runtime packages including Ribbon. Its dependency closure excludes PrintModel,
+Print, Preparation and PdfEvidence. A platform that builds PdfEvidence need
+not install it in Reading. Platform support for a native renderer still
+requires a check on that platform.
+
+Keep `PrintRibbonPlacement` and its group layout in PrintModel. Workspaces.Print
+adapts the placement to the generic control in Ribbon.Contracts. The Full host
+renders it. Adding print types to the shared contract would expose print
+semantics to every reader. Keep the renderer migration under #658.
+[EditionBoundaryTests](../../tests/BookProof.Build.Tests/EditionBoundaryTests.cs)
+checks the reader list and every runtime edge against the registry. Package
+omission in published artifacts remains a separate check under #671.
+
+| Concern from the handoff | Owner and integration point |
+| --- | --- |
+| Language editing | SourceEditing owns its dialogs and SourceContextMenu. Proofing owns its language preferences and publishes through Findings. |
+| Book preparation | Preparation owns headless operations. UI consumers supply progress and present the results. |
+| Shared typography | DocumentSurfaces owns StylePresentation and FontCatalog. PrintModel owns font handling for printed output. |
+| Review search | Review owns CorrectionPanel and ChangeDescriptions. The Full host wires the change label and ReviewAnalysis into DocumentPlaceSearch so Navigation can stay independent of Review. |
+| Layout | Each package declares its own dialog geometry in its theme. Shared controls and host dialogs use StudioLayout.axaml. Saved sizes take precedence over defaults. |
+
 ## Stable dependencies and optional behavior (#643, #645–#652)
 
 Core owns document identity, book resources, source locations, atomic edits,
