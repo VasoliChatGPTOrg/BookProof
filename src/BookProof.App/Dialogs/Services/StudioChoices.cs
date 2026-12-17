@@ -27,7 +27,7 @@ internal sealed class StudioChoices : IStudioChoices
             ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ) );
 
     public Task<ConfirmationChoice> WorkspaceCollisionAsync( Window owner, string name ) =>
-        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, UiText.ImportWorkspaceCommand,
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, ShellText.ImportWorkspaceCommand,
             UiText.Format( UiText.WorkspaceCollisionQuestion, name ),
             ( UiText.ReplaceWorkspace, ConfirmationChoice.Replace ), ( UiText.KeepBothWorkspaces, ConfirmationChoice.Save ) ) );
 }

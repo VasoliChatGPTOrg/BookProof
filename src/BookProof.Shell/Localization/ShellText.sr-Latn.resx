@@ -933,4 +933,22 @@
   <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
     <value>Neočekivana greška prekinula je „{0}”. Dijagnostički izveštaj nije mogao da bude sačuvan.</value>
   </data>
+  <data name="RibbonResetLayout" xml:space="preserve">
+    <value>Vrati početni raspored</value>
+  </data>
+  <data name="ManageLayoutsCommand" xml:space="preserve">
+    <value>Upravljaj rasporedima…</value>
+  </data>
+  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
+    <value>Sačuvaj trenutni raspored…</value>
+  </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Uvezi radni prostor…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Izvezi radni prostor…</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Prilagodi radni prostor i traku…</value>
+  </data>
 </root>

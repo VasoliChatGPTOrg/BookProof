@@ -933,4 +933,22 @@
   <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
     <value>An unexpected error interrupted {0}. The diagnostic report could not be saved.</value>
   </data>
+  <data name="RibbonResetLayout" xml:space="preserve">
+    <value>Reset layout</value>
+  </data>
+  <data name="ManageLayoutsCommand" xml:space="preserve">
+    <value>Manage layouts…</value>
+  </data>
+  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
+    <value>Save current layout…</value>
+  </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Import workspace…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Export workspace…</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Customize workspace and ribbon…</value>
+  </data>
 </root>

@@ -8,9 +8,6 @@ public sealed partial class StudioWindow
 {
     private const string TemplatePrefix = WorkspaceLayoutPicker.TemplatePrefix;
     private const string CustomWorkspacePrefix = WorkspaceLayoutPicker.CustomWorkspacePrefix;
-    private const string ExportWorkspaceCommand = "workspace-export";
-    private const string ImportWorkspaceCommand = "workspace-import";
-    private const string CustomizeWorkspaceCommand = "workspace-customize";
 
     private CustomRibbonTabs CustomTabs => field ??= new( CreatePlacedCommand,
         ( id, control ) => Commands.GetValueOrDefault( id )?.Remove( control ),
@@ -48,7 +45,7 @@ public sealed partial class StudioWindow
 
     private async Task ImportWorkspaceAsync()
     {
-        if ( await PickLiveAsync( UiText.ImportWorkspaceCommand, [ FilePatterns.WorkspacePattern ] ) is not { } path || _closed )
+        if ( await PickLiveAsync( ShellText.ImportWorkspaceCommand, [ FilePatterns.WorkspacePattern ] ) is not { } path || _closed )
             return;
         GlobalStatus.Text = await Library.ImportAsync( path, file => Storage.ReadResourceAsync( file, CancellationToken.None ),
             name => Choices.WorkspaceCollisionAsync( this, name ) );
@@ -121,9 +118,7 @@ public sealed partial class StudioWindow
 
     private void RegisterCustomWorkspaces()
     {
-        _commandRouter.Register( CustomizeWorkspaceCommand, CustomizeWorkspaceAsync );
-        _commandRouter.Register( ExportWorkspaceCommand, ExportWorkspaceAsync );
-        _commandRouter.Register( ImportWorkspaceCommand, ImportWorkspaceAsync );
+        WorkspaceManagementMenu.RegisterWorkspaces( _commandRouter, CustomizeWorkspaceAsync, ExportWorkspaceAsync, ImportWorkspaceAsync );
         foreach ( var template in _runtime.WorkspaceTemplates )
         {
             _commandRouter.Register( TemplatePrefix + template.Id, () => OpenWorkspaceDefinitionAsync( template ), () => WorkspaceUnavailable( template.Base ) );

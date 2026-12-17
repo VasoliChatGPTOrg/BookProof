@@ -1434,9 +1434,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonLayoutPreset" xml:space="preserve">
     <value>Layout preset</value>
   </data>
-  <data name="RibbonResetLayout" xml:space="preserve">
-    <value>Reset layout</value>
-  </data>
   <data name="RibbonInsertRow" xml:space="preserve">
     <value>Insert row</value>
   </data>
@@ -1749,12 +1746,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="CurrentLayoutFormat" xml:space="preserve">
     <value>{0} · current</value>
   </data>
-  <data name="ManageLayoutsCommand" xml:space="preserve">
-    <value>Manage layouts…</value>
-  </data>
-  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
-    <value>Save current layout…</value>
-  </data>
   <data name="RibbonThreeWayComparison" xml:space="preserve">
     <value>Three-way comparison</value>
   </data>
@@ -1860,12 +1851,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Find lists {1} places where the Revision names {0}.</value>
   </data>
-  <data name="ImportWorkspaceCommand" xml:space="preserve">
-    <value>Import workspace…</value>
-  </data>
-  <data name="ExportWorkspaceCommand" xml:space="preserve">
-    <value>Export workspace…</value>
-  </data>
   <data name="WorkspaceExported" xml:space="preserve">
     <value>Workspace {0} exported to {1}.</value>
   </data>
@@ -1892,9 +1877,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Keep both</value>
-  </data>
-  <data name="CustomizeRibbonCommand" xml:space="preserve">
-    <value>Customize workspace and ribbon…</value>
   </data>
   <data name="NewWorkspaceName" xml:space="preserve">
     <value>My workspace</value>

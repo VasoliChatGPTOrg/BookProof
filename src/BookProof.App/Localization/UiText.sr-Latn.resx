@@ -1434,9 +1434,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonLayoutPreset" xml:space="preserve">
     <value>Izbor rasporeda</value>
   </data>
-  <data name="RibbonResetLayout" xml:space="preserve">
-    <value>Vrati početni raspored</value>
-  </data>
   <data name="RibbonInsertRow" xml:space="preserve">
     <value>Umetni red</value>
   </data>
@@ -1749,12 +1746,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="CurrentLayoutFormat" xml:space="preserve">
     <value>{0} · trenutni</value>
   </data>
-  <data name="ManageLayoutsCommand" xml:space="preserve">
-    <value>Upravljaj rasporedima…</value>
-  </data>
-  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
-    <value>Sačuvaj trenutni raspored…</value>
-  </data>
   <data name="RibbonThreeWayComparison" xml:space="preserve">
     <value>Trostrano poređenje</value>
   </data>
@@ -1860,12 +1851,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Pretraga navodi {1} mesta na kojima Revizija pominje {0}.</value>
   </data>
-  <data name="ImportWorkspaceCommand" xml:space="preserve">
-    <value>Uvezi radni prostor…</value>
-  </data>
-  <data name="ExportWorkspaceCommand" xml:space="preserve">
-    <value>Izvezi radni prostor…</value>
-  </data>
   <data name="WorkspaceExported" xml:space="preserve">
     <value>Radni prostor {0} je izvezen u {1}.</value>
   </data>
@@ -1892,9 +1877,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Zadrži oba</value>
-  </data>
-  <data name="CustomizeRibbonCommand" xml:space="preserve">
-    <value>Prilagodi radni prostor i traku…</value>
   </data>
   <data name="NewWorkspaceName" xml:space="preserve">
     <value>Moj radni prostor</value>

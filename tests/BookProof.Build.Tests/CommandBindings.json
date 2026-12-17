@@ -279,8 +279,7 @@
     "RegisterCommandMenus -> _commandRouter.Register([\"settings\", \"line-spacing\", \"heading\", \"text-color\", \"highlight\"])"
   ],
   "src/BookProof.App/Studio/Shell/Docking/StudioWindow.NamedLayouts.cs": [
-    "RegisterNamedLayouts -> _commandRouter.Register(ManageLayoutsCommand)",
-    "RegisterNamedLayouts -> _commandRouter.Register(SaveLayoutAsCommand)",
+    "RegisterNamedLayouts -> WorkspaceManagementMenu.RegisterLayouts(_commandRouter)",
     "RegisterNamedLayouts -> _commandRouter.RegisterPrefix(NamedLayoutPrefix)"
   ],
   "src/BookProof.App/Studio/Shell/StudioWindow.cs": [
@@ -302,9 +301,7 @@
     "RegisterWorkspaceCommands -> RegisterReferenceSources()"
   ],
   "src/BookProof.App/Studio/Shell/Workspaces/StudioWindow.CustomWorkspaces.cs": [
-    "RegisterCustomWorkspaces -> _commandRouter.Register(CustomizeWorkspaceCommand)",
-    "RegisterCustomWorkspaces -> _commandRouter.Register(ExportWorkspaceCommand)",
-    "RegisterCustomWorkspaces -> _commandRouter.Register(ImportWorkspaceCommand)",
+    "RegisterCustomWorkspaces -> WorkspaceManagementMenu.RegisterWorkspaces(_commandRouter)",
     "RegisterCustomWorkspaces -> _commandRouter.RegisterPrefix(CustomWorkspacePrefix)",
     "RegisterCustomWorkspaces -> foreach template in _runtime.WorkspaceTemplates _commandRouter.Register(TemplatePrefix + template.Id)"
   ],
@@ -841,6 +838,13 @@
     "Register -> foreach choice in Languages router.Register(choice.Id)",
     "Register -> foreach theme in StudioThemes.Choices router.Register(theme.Command)",
     "Register -> router.Register(Paper)"
+  ],
+  "src/BookProof.Shell/Routing/WorkspaceManagementMenu.cs": [
+    "RegisterLayouts -> router.Register(ManageLayoutsCommand)",
+    "RegisterLayouts -> router.Register(SaveLayoutAsCommand)",
+    "RegisterWorkspaces -> router.Register(CustomizeWorkspaceCommand)",
+    "RegisterWorkspaces -> router.Register(ExportWorkspaceCommand)",
+    "RegisterWorkspaces -> router.Register(ImportWorkspaceCommand)"
   ],
   "src/BookProof.Shell/Sessions/WorkspaceActivation.cs": [
     "Register -> router.Register([\"layout-reading\", \"layout-source\", \"layout-proofreading\", \"layout-validation\", \"layout-custom\"])"

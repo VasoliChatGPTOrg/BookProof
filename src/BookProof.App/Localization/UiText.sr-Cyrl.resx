@@ -1435,9 +1435,6 @@
   <data name="RibbonLayoutPreset" xml:space="preserve">
     <value>Избор распореда</value>
   </data>
-  <data name="RibbonResetLayout" xml:space="preserve">
-    <value>Врати почетни распоред</value>
-  </data>
   <data name="RibbonInsertRow" xml:space="preserve">
     <value>Уметни ред</value>
   </data>
@@ -1750,12 +1747,6 @@
   <data name="CurrentLayoutFormat" xml:space="preserve">
     <value>{0} · тренутни</value>
   </data>
-  <data name="ManageLayoutsCommand" xml:space="preserve">
-    <value>Управљај распоредима…</value>
-  </data>
-  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
-    <value>Сачувај тренутни распоред…</value>
-  </data>
   <data name="RibbonThreeWayComparison" xml:space="preserve">
     <value>Тространо поређење</value>
   </data>
@@ -1861,12 +1852,6 @@
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Претрага наводи {1} места на којима Ревизија помиње {0}.</value>
   </data>
-  <data name="ImportWorkspaceCommand" xml:space="preserve">
-    <value>Увези радни простор…</value>
-  </data>
-  <data name="ExportWorkspaceCommand" xml:space="preserve">
-    <value>Извези радни простор…</value>
-  </data>
   <data name="WorkspaceExported" xml:space="preserve">
     <value>Радни простор {0} је извезен у {1}.</value>
   </data>
@@ -1893,9 +1878,6 @@
   </data>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Задржи оба</value>
-  </data>
-  <data name="CustomizeRibbonCommand" xml:space="preserve">
-    <value>Прилагоди радни простор и траку…</value>
   </data>
   <data name="NewWorkspaceName" xml:space="preserve">
     <value>Мој радни простор</value>

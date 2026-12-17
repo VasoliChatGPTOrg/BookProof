@@ -5,8 +5,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private const string NamedLayoutPrefix = WorkspaceLayoutPicker.NamedLayoutPrefix;
-    private const string SaveLayoutAsCommand = "layout-save-as";
-    private const string ManageLayoutsCommand = "layout-manage";
 
     private LayoutLibrary LayoutsByName => field ??= new( _runtime.NamedLayouts, () => _closed ? null : Session, UiText.Lookup );
 
@@ -30,8 +28,7 @@ public sealed partial class StudioWindow
 
     private void RegisterNamedLayouts()
     {
-        _commandRouter.Register( SaveLayoutAsCommand, SaveLayoutAsAsync, () => WorkspaceLayoutUnavailable( "layout-save" ) );
-        _commandRouter.Register( ManageLayoutsCommand, ManageLayoutsAsync );
+        WorkspaceManagementMenu.RegisterLayouts( _commandRouter, SaveLayoutAsAsync, ManageLayoutsAsync, () => WorkspaceLayoutUnavailable( "layout-save" ) );
         _commandRouter.RegisterPrefix( NamedLayoutPrefix, id => ApplyNamedLayoutAsync( id[ NamedLayoutPrefix.Length .. ] ) );
     }
 }

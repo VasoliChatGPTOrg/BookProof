@@ -934,4 +934,22 @@
   <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
     <value>Неочекивана грешка прекинула је „{0}”. Дијагностички извештај није могао да буде сачуван.</value>
   </data>
+  <data name="RibbonResetLayout" xml:space="preserve">
+    <value>Врати почетни распоред</value>
+  </data>
+  <data name="ManageLayoutsCommand" xml:space="preserve">
+    <value>Управљај распоредима…</value>
+  </data>
+  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
+    <value>Сачувај тренутни распоред…</value>
+  </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Увези радни простор…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Извези радни простор…</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Прилагоди радни простор и траку…</value>
+  </data>
 </root>

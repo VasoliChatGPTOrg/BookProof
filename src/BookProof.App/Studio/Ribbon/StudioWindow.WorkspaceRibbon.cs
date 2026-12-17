@@ -34,12 +34,9 @@ public sealed partial class StudioWindow
 
         public IEnumerable<( string Command, string Title, string Icon )> Actions =>
         [
-            ( SaveLayoutAsCommand, UiText.SaveCurrentLayoutCommand, "save" ),
-            ( ManageLayoutsCommand, UiText.ManageLayoutsCommand, "settings" ),
-            ( "layout-reset", UiText.RibbonResetLayout, "reset-layout" ),
-            ( CustomizeWorkspaceCommand, UiText.CustomizeRibbonCommand, "panels" ),
-            ( ImportWorkspaceCommand, UiText.ImportWorkspaceCommand, "open" ),
-            ( ExportWorkspaceCommand, UiText.ExportWorkspaceCommand, "save" ),
+            .. WorkspaceManagementMenu.Layouts,
+            ( "layout-reset", ShellText.RibbonResetLayout, "reset-layout" ),
+            .. WorkspaceManagementMenu.Workspaces,
             ( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "document" )
         ];
     }
