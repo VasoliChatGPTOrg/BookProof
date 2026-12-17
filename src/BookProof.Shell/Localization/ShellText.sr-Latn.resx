@@ -915,4 +915,13 @@
   <data name="Undid" xml:space="preserve">
     <value>Opozvano</value>
   </data>
+  <data name="CollapseRibbon" xml:space="preserve">
+    <value>Skupi traku</value>
+  </data>
+  <data name="CommandWithShortcut" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ExpandRibbon" xml:space="preserve">
+    <value>Proširi traku</value>
+  </data>
 </root>

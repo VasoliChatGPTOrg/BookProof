@@ -916,4 +916,13 @@
   <data name="Undid" xml:space="preserve">
     <value>Опозвано</value>
   </data>
+  <data name="CollapseRibbon" xml:space="preserve">
+    <value>Скупи траку</value>
+  </data>
+  <data name="CommandWithShortcut" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ExpandRibbon" xml:space="preserve">
+    <value>Прошири траку</value>
+  </data>
 </root>

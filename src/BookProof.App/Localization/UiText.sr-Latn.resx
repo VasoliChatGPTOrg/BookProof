@@ -81,9 +81,6 @@
   <data name="CodeComparisonHelp" xml:space="preserve">
     <value>Prikaz sirovog izvora. Semantičke izmene su navedene u Izmenama; za vizuelne oznake razlika koristite Dizajn ili Podeljeno.</value>
   </data>
-  <data name="CollapseRibbon" xml:space="preserve">
-    <value>Skupi traku</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Poređenje</value>
   </data>
@@ -119,9 +116,6 @@
   </data>
   <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
     <value>Dijagnostiku izvora nije moguće otvoriti: {0}</value>
-  </data>
-  <data name="CommandWithShortcut" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Trenutni dokument · prvo izaberite izvor originalne ili revidirane knjige. PDF nije cilj pretrage teksta.</value>
@@ -185,9 +179,6 @@
   </data>
   <data name="EntireEpub" xml:space="preserve">
     <value>Ceo EPUB</value>
-  </data>
-  <data name="ExpandRibbon" xml:space="preserve">
-    <value>Proširi traku</value>
   </data>
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Nazad u uređivač</value>

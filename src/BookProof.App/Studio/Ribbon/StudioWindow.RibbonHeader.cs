@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
     {
         if ( State.RibbonCollapsed )
         {
-            PeekRibbon( true );
+            RibbonInput.PeekRibbon( true );
         }
     }
 

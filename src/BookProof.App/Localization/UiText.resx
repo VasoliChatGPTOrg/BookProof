@@ -81,9 +81,6 @@
   <data name="CodeComparisonHelp" xml:space="preserve">
     <value>Raw source view. Semantic changes are named in Changes; use Design or Split for visual difference marks.</value>
   </data>
-  <data name="CollapseRibbon" xml:space="preserve">
-    <value>Collapse ribbon</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Compare</value>
   </data>
@@ -119,9 +116,6 @@
   </data>
   <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
     <value>Could not open source diagnostic: {0}</value>
-  </data>
-  <data name="CommandWithShortcut" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Current document · select an original/revision book source first. PDF is not a text search target.</value>
@@ -185,9 +179,6 @@
   </data>
   <data name="EntireEpub" xml:space="preserve">
     <value>Entire EPUB</value>
-  </data>
-  <data name="ExpandRibbon" xml:space="preserve">
-    <value>Expand ribbon</value>
   </data>
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Return to editor</value>
