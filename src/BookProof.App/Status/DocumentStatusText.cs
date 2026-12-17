@@ -37,7 +37,7 @@ internal static class DocumentStatusText
     internal static ( string Text, string Detail ) Source( Book book, string path, SourceBuffer? buffer, int line, int column, bool truncated, string? analysisError )
     {
         var document = book.FindDocument( path );
-        var encoding = buffer?.Modified == true ? UiText.Utf8OnApply : document?.Dirty == true ? UiText.Utf8 : Core.Book.SourceEncodingName( book.Resources[ path ] ).ToUpperInvariant();
+        var encoding = buffer?.Modified == true ? UiText.Utf8OnApply : document?.Dirty == true ? UiText.Utf8 : BookModel.Book.SourceEncodingName( book.Resources[ path ] ).ToUpperInvariant();
         var text = UiText.Format( UiText.SourcePosition, ResourceKind( book, path, document is not null ), encoding, line, column );
         if ( truncated )
         {
