@@ -168,11 +168,31 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             var source = session.Open( BookSide.Revision, chapter );
             var start = OffsetOf( source.Draft, passage );
             var mark = scope.Find<BookmarkSession>()!.Add( source, source.Draft, start, start + passage.Length );
-            Check( mark is not null && !session.HasDrafts );
+            Check( mark is not null );
+            // #655 and #671. The reduced edition owns these changes even when the saved Print workspace is unavailable.
+            var annotations = scope.Find<AnnotationSession>()!;
+            var note = await annotations.AddAsync( AnnotationKind.Note, source, source.Draft, start + passage.Length, start,
+                _ => Task.FromResult<AnnotationNoteChoice?>( new( "Белешка", "blue" ) ) );
+            Check( note is { Excerpt: passage, Note: "Белешка", Color: "blue" } );
+            Check( annotations.ChangeDisplay( display => display with
+            {
+                Margin = AnnotationMargin.Left
+            } ) );
+            var paper = session.Workspace.PresentationFor( source.Side );
+            paper.Font = ReadingFont.SansSerif;
+            paper.Columns = 2;
+            var position = new ReadingPosition( new( source.Side, chapter, TextOffset: 3 ), 0.5 );
+            Check( DocumentViewport.Store( session.Workspace, position, EditorView.Design, true ) );
+            Check( !session.HasDrafts );
             await project.SaveAsync( archive );
 
             var reopened = await ReviewProject.LoadAsync( archive );
             Check( reopened.Workspace.Bookmarks.Single().Id == mark!.Id );
+            Check( reopened.Workspace.Annotations.Single() == note );
+            Check( reopened.Workspace.AnnotationDisplay.Margin == AnnotationMargin.Left );
+            Check( reopened.Workspace.PresentationFor( source.Side ) is { Font: ReadingFont.SansSerif, Columns: 2 } );
+            Check( DocumentViewport.Restore( reopened.Workspace, source.Side, reopened.After!, chapter, EditorView.Design ) == position );
+            Check( new EditingSession( reopened ).Open( source.Side, chapter ).Draft == source.Draft );
             Check( reopened.Workspace.Workspace == WorkspaceKind.Print );
             Check( reopened.Workspace.Surfaces[ WorkspaceKind.Print ].Preset is { NavigatorPinned: true } );
             Check( reopened.TryReadModule( module, 2, out var restored ) && restored is { Version: 2 } && JsonElement.DeepEquals( data, restored.Data ) );
