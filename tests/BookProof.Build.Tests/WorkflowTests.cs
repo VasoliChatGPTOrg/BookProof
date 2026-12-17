@@ -48,7 +48,8 @@ public sealed partial class WorkflowTests
     [ Fact ]
     public void OnlyVerifiedCompositionReportsPackageProvenance()
     {
-        Assert.Contains( Steps( Jobs[ "prepare" ] ), step => Field( step, "run" )?.Contains( "module_report.py scope" ) == true );
+        Assert.Contains( Steps( Jobs[ "prepare" ] ), step => Field( step, "uses" ) == "actions/github-script@v9"
+            && Field( step[ "with" ], "script" )?.Contains( "verification-summary/ownership.cjs" ) == true );
         var steps = Steps( Jobs[ "module-builds" ] ).ToList();
         var verify = steps.FindIndex( step => Field( step, "run" )?.Contains( "module_build.py build --cache-only" ) == true );
         var report = Assert.Single( steps, step => Field( step, "uses" ) == "actions/github-script@v9"

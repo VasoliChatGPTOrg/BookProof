@@ -1293,7 +1293,7 @@ job records and logs to reproduce the matrix and phase measurements.
 
 ### Tracking the cost of a shared dependency
 
-The preparation summary from `python3 scripts/module_report.py scope`
+The preparation summary from `node .github/actions/verification-summary/ownership.cjs`
 counts packages without downstream consumers. For each shared package
 it reports how many versions change when an input belongs exclusively
 to that package. The total includes the producer and counts each direct
@@ -1310,7 +1310,7 @@ actual package provenance separately.
 
 ### Tracking the remaining application code
 
-The preparation job and `python3 scripts/module_report.py scope` count the
+The preparation job and `node .github/actions/verification-summary/ownership.cjs` count the
 tracked C# sources outside registered packages. At `f3839b32` the 54,166
 nonblank application lines include 25,697 in Studio, 10,859 in Dialogs,
 16,116 in other desktop folders and 1,494 in the desktop project root,
@@ -1397,7 +1397,7 @@ falls from 28 to 24 tokens per line. Only Findings changes version.
 
 ### Tracking the split in each build
 
-Run `python3 scripts/module_report.py scope` to reproduce the Actions
+Run `node .github/actions/verification-summary/ownership.cjs` to reproduce the Actions
 preparation summary. When registering an application package, add its ID
 to the corresponding `functional_owners` entry in `build/modules.json`.
 The list follows section 5. Several producers can serve one owner. The

@@ -13,12 +13,9 @@ MAX_CLEANUP_PASSES = 4
 STYLE = ('dotnet', 'run', '--project', 'tools/BookProof.CodeMetrics', '-c', 'Release', '--', 'style', '--root', '.')
 # These linked desktop sources require the explicit TopLevel qualifier for the
 # single-view head, even where the desktop compilation sees it as redundant.
-SHARED_EXCEPTIONS = (
-    'StudioWindow.DictionaryLookup.cs', 'StudioWindow.UniformComparison.cs',
-    'StudioWindow.CommandMenus.cs', 'StudioWindow.WorkspaceLayout.cs',
-    'StudioWindow.CitationStyle.cs', 'GlobalUsings.cs',
-)
-GENERATED_SUFFIXES = ('.g.cs', '.g.i.cs', '.generated.cs', '.designer.cs')
+POLICY = json.loads((ROOT / 'tools/BookProof.CodeMetrics/cleanup.json').read_text(encoding='utf-8'))
+SHARED_EXCEPTIONS = POLICY['sharedExceptions']
+GENERATED_SUFFIXES = tuple(POLICY['generatedSuffixes'])
 
 
 def eligible(name):
