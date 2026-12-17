@@ -32,9 +32,9 @@ public sealed class UITests
         Assert.True( platform.IsHistoryKey( command, Key.Z, out var redo ) && !redo, $"Undo with {command}" );
         Assert.True( platform.IsHistoryKey( command | KeyModifiers.Shift, Key.Z, out redo ) && redo, $"Redo with {command} and Shift" );
         Assert.True( platform.IsHistoryKey( command, Key.Y, out redo ) && redo, $"Redo with {command} and Y" );
-        Assert.True( !platform.IsHistoryKey( other, Key.Z, out _ ), $"Ignore {other} in history" );
-        Assert.True( !platform.IsHistoryKey( command | KeyModifiers.Alt, Key.Y, out _ ), $"Ignore {command} with Alt in history" );
-        Assert.True( !platform.IsHistoryKey( command, Key.S, out _ ), $"Leave {command} and S to the router" );
+        Assert.False( platform.IsHistoryKey( other, Key.Z, out _ ), $"Ignore {other} in history" );
+        Assert.False( platform.IsHistoryKey( command | KeyModifiers.Alt, Key.Y, out _ ), $"Ignore {command} with Alt in history" );
+        Assert.False( platform.IsHistoryKey( command, Key.S, out _ ), $"Leave {command} and S to the router" );
     }
 
     // #495 (0339a6bd): work an event starts is observed; a failure before or after its first await reaches the owner's
