@@ -1,8 +1,9 @@
+using Vipl.BookProof.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.Projection.Tests;
 
-public sealed partial class ProjectionSuite : Vipl.BookProof.TestFixtures.DocumentFixtures
+public sealed partial class ProjectionSuite : DocumentFixtures
 {
     private static TextProjection DefaultProjection( Book book ) =>
         TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
