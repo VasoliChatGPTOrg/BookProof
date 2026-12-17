@@ -1,7 +1,7 @@
-using Vipl.BookProof.Projection.Localization;
 using System.Collections.ObjectModel;
 using System.Text;
 using AngleSharp.Dom;
+using Vipl.BookProof.Projection.Localization;
 
 namespace Vipl.BookProof.Projection;
 

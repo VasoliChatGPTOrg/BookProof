@@ -1,5 +1,5 @@
-using Vipl.BookProof.Projection.Localization;
 using AngleSharp.Dom;
+using Vipl.BookProof.Projection.Localization;
 
 namespace Vipl.BookProof.Projection;
 
