@@ -1,6 +1,5 @@
-using Vipl.BookProof.Validation.Localization;
 using System.Globalization;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Validation.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Validation.Tests;
