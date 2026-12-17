@@ -228,23 +228,17 @@ public sealed class ReadingFields( IReadingFieldHost host )
         {
             Content = panel
         };
-        foreach ( var ( id, scheme ) in Schemes )
+        foreach ( var ( id, scheme ) in ReadingPreferenceCommands.Schemes )
         {
             var button = host.Cmd( id, ReadingCaption( scheme ) );
             button.Click += ( _, _ ) => flyout.Hide();
             panel.Children.Add( button );
         }
-        var settings = host.Cmd( "reading-settings", DocumentSurfacesText.ReadingSettings, "settings" );
+        var settings = host.Cmd( ReadingPreferenceCommands.Settings, DocumentSurfacesText.ReadingSettings, "settings" );
         settings.Click += ( _, _ ) => flyout.Hide();
         panel.Children.Add( settings );
         return host.ChoiceTrigger( DocumentSurfacesText.RibbonReadingStyle, flyout, () => ReadingCaption( host.Preferences.Scheme ) );
     }
-
-    public static ImmutableArray<( string Id, ReadingScheme Scheme )> Schemes { get; } =
-    [
-        ( "reading-book", ReadingScheme.Book ), ( "reading-light", ReadingScheme.Light ),
-        ( "reading-sepia", ReadingScheme.Sepia ), ( "reading-dark", ReadingScheme.Dark )
-    ];
 
     private static string ReadingCaption( ReadingScheme scheme ) => scheme switch
     {

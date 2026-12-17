@@ -9,30 +9,10 @@ public sealed partial class StudioWindow
     private Button AppearanceGallery() => _ribbonChoices.Appearance( UiText.ApplicationTheme, UiText.Caption,
         () => StudioAppearance.Current, ( id, title ) => Cmd( id, title ) );
 
-    private void RegisterRibbonAppearance()
-    {
-        foreach ( var ( id, scheme ) in ReadingFields.Schemes )
-        {
-            _commandRouter.Register( id, () => ChooseReadingAsync( _runtime.Reading.Current with
-            {
-                Scheme = scheme
-            } ) );
-        }
-        _commandRouter.Register( "reading-settings",
-            async () =>
-        {
-            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current, State.PresentationFor( State.ActiveSide ) ) is { } choice )
-            {
-                await ChooseReadingAsync( choice );
-            }
-        } );
-    }
+    private ReadingPreferenceCommands ReadingChoices => field ??= new( _runtime.Reading, RefreshAfterStructureChangeAsync );
 
-    private async Task ChooseReadingAsync( ReadingPreferences reading )
-    {
-        _runtime.Reading.Choose( reading );
-        await RefreshAfterStructureChangeAsync();
-    }
+    private void RegisterRibbonAppearance() => ReadingChoices.Register( _commandRouter,
+        current => Dialogs.ReadingAsync( this, current, State.PresentationFor( State.ActiveSide ) ) );
 
     private void RegisterColorCommands()
     {

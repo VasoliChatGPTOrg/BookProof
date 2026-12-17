@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
 
         public void RegisterRefresh( Action refresh ) => window._ribbonChoices.OnRefresh( refresh );
         public ScrollViewer? Scroll( BookSide side ) => window.Views[ side ].DesignScroll;
-        public Task ChooseReadingAsync( ReadingPreferences reading ) => window.ChooseReadingAsync( reading );
+        public Task ChooseReadingAsync( ReadingPreferences reading ) => window.ReadingChoices.ChooseAsync( reading );
         public Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change ) => window.Reader.ChangeAnnotationDisplayAsync( change );
         public void ShowCommandToggle( string id, bool active ) => window.ShowCommandToggle( id, active );
         public IBrush AnnotationBrush( string color ) => window.AnnotationBrush( color );

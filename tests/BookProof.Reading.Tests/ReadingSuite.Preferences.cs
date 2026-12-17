@@ -14,7 +14,7 @@ internal sealed partial class ReadingSuite
     {
         // #655 and #671: GuiSuite.RibbonMigration's persistence and reflow assertions now run without the application.
         await Test( "Reading settings survive reopening independently of the document presentation",
-            () =>
+            async () =>
         {
             var directory = Directory.CreateTempSubdirectory( "bookproof-reading" );
             try
@@ -35,6 +35,29 @@ internal sealed partial class ReadingSuite
                 var display = preferences.ApplyTo( original );
                 Check( display is { Width: 760, Font: ReadingFont.Serif, Left: 42 } );
                 Check( original is { Width: 980, Font: ReadingFont.Book } );
+                // #655 and #671. The reader gallery and settings dialog share a store even without Studio.
+                var reflows = 0;
+                var router = ReadingRouter();
+                ReadingPreferences? choice = null;
+                var commands = new ReadingPreferenceCommands( settings, () =>
+                {
+                    reflows ++;
+                    return Task.CompletedTask;
+                } );
+                commands.Register( router, current =>
+                {
+                    Check( current == settings.Current );
+                    return Task.FromResult( choice );
+                } );
+                Check( await router.ExecuteAsync( "reading-dark" ) is null );
+                Check( settings.Current == preferences with
+                {
+                    Scheme = ReadingScheme.Dark
+                } );
+                Check( await router.ExecuteAsync( "reading-settings" ) is null && reflows == 1 );
+                choice = preferences;
+                Check( await router.ExecuteAsync( "reading-settings" ) is null && reflows == 2 );
+                Check( new ReadingPreferenceStore( path ).Current == preferences );
                 settings.Choose( new() );
                 Check( settings.Current == new ReadingPreferences() );
             }
@@ -42,7 +65,6 @@ internal sealed partial class ReadingSuite
             {
                 directory.Delete( true );
             }
-            return Task.CompletedTask;
         } );
     }
 }
