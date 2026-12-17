@@ -11,6 +11,8 @@ from module_build import ROOT, REGISTRY, module_stage, tracked
 from auto_cleanup import owned_paths
 
 
+QODANA_IMAGE = 'jetbrains/qodana-dotnet:2026.3'
+
 # These inspections require downstream callers, which are outside an isolated
 # module's source solution (builds 939, 940 and 961, #670). Full-source Qodana keeps them.
 DOWNSTREAM_USAGE_RULES = (
@@ -82,10 +84,9 @@ def run_qodana(config_path, out):
     baseline = config_path.with_name('qodana-empty-baseline.sarif.json')
     baseline.write_text(json.dumps({'version': '2.1.0',
                                     'runs': [{'tool': {'driver': {'name': 'QDNET'}}, 'results': []}]}))
-    image = 'jetbrains/qodana-dotnet:2026.3'
     scan = ('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
             '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
-            image, '--config', str(config_path.relative_to(ROOT)),
+            QODANA_IMAGE, '--config', str(config_path.relative_to(ROOT)),
             '--baseline', '/data/project/' + baseline.relative_to(ROOT).as_posix(),
             '--results-dir', '/data/results')
     try:
@@ -97,7 +98,7 @@ def run_qodana(config_path, out):
             if error.returncode != 125 or os.environ.get('GITHUB_ACTIONS') != 'true':
                 raise
             with tempfile.TemporaryDirectory() as clean_config:
-                run('docker', '--config', clean_config, 'pull', image)
+                run('docker', '--config', clean_config, 'pull', QODANA_IMAGE)
             run(*scan)
     finally:
         if os.environ.get('GITHUB_ACTIONS') == 'true':

@@ -1317,6 +1317,19 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertIn("if: steps.receipt.outputs.verified == 'false'", job.split(step, 1)[1].split('\n      - ', 1)[0])
         self.assertIn('python3 scripts/module_matrix.py build', job)
 
+    # #666, build 1799. Overlap only the image download with setup, never the required scan.
+    def test_qodana_prefetch_starts_after_a_miss_before_tool_setup(self):
+        workflow = (ROOT / '.github/workflows/module.yml').read_text()
+        before, after = workflow.split('- name: Prefetch Qodana during tool installation')
+        self.assertIn('module_matrix.py status', before)
+        prefetch, tools = after.split('- uses: actions/setup-dotnet@', 1)
+        self.assertIn("if: steps.receipt.outputs.verified == 'false'", prefetch)
+        self.assertIn('from scoped_quality import QODANA_IMAGE', prefetch)
+        self.assertIn('docker pull --quiet "$image"', prefetch)
+        self.assertTrue(prefetch.rstrip().endswith('&'))
+        self.assertNotIn('QODANA_TOKEN', prefetch)
+        self.assertIn('module_matrix.py build', tools)
+
     def test_native_module_jobs_fetch_owned_fixtures_only_after_a_cache_miss(self):
         # #667: a native suite uses the verified packages and only fetches its own checkout inputs.
         registry = json.loads((ROOT / 'build/modules.json').read_text())
