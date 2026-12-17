@@ -16,6 +16,7 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 import zipfile
+from auto_cleanup import integration_format_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'build/modules.json'
@@ -35,7 +36,7 @@ GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'scripts/module_build.py', '.github/actions/verification-summary/sarif.cjs',
                  '.github/actions/verification-summary/action.yml',
                  'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module_matrix.py',
-                 'scripts/auto_cleanup.py', 'scripts/format_code.py', 'tools/BookProof.CodeMetrics',
+                 'scripts/auto_cleanup.py', 'tools/BookProof.CodeMetrics',
                  'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml', *PACKAGE_DOCUMENTS)
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
 BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
@@ -755,7 +756,8 @@ def main():
             parser.error('--module is required for the package set key')
         print(digest(locked_package_hashes(ROOT, [args.module])))
         return
-    composition = plan(json.loads((ROOT / REGISTRY).read_text()), tracked(ROOT))
+    files = tracked(ROOT)
+    composition = plan(json.loads((ROOT / REGISTRY).read_text()), files)
     if args.mode in ('contract', 'contract-key'):
         contract = next((test for test in composition['contracts'] if test['id'] == args.contract), None)
         if contract is None:
@@ -795,6 +797,9 @@ def main():
             parser.error('A real module build requires the CodeQL executable')
         source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         materialize(ROOT, composition, args.jb, args.workers, args.codeql, cache_only=args.cache_only, source_commit=source_commit)
+        paths = [p for p in files if p.startswith(('src/', 'tests/', 'tools/'))]
+        filelist = ROOT / WORK / 'integration-format.txt'
+        filelist.write_text('\n'.join(integration_format_paths(paths, composition)), encoding='utf-8')
 
 
 if __name__ == '__main__':

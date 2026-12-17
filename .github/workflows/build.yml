@@ -55,7 +55,7 @@ jobs:
         run: |
           dotnet build BookProof.slnx -c Debug -m:1
           "$RUNNER_TEMP/resharper/jb" cleanupcode BookProof.slnx --profile="Built-in: Full Cleanup" --include='src/**/*.cs;tests/**/*.cs' --exclude='**/external/**;**/obj/**;**/bin/**;**/*.g.cs;**/*.generated.cs;**/*.designer.cs' --no-updates
-          python3 scripts/format_code.py --write
+          dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --write
       - name: Export review patch (never publish or change the baseline)
         if: ${{ !cancelled() }}
         run: |
@@ -1054,7 +1054,9 @@ jobs:
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Check integration formatting
         if: ${{ !cancelled() }}
-        run: python3 scripts/format_code.py --integration
+        run: >-
+          dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --check
+          ${{ needs.prepare.outputs.has_modules == 'true' && '--files-from .bookproof/modules/integration-format.txt' || '' }}
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.Tests -c Release --no-build

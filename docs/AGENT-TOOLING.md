@@ -5,6 +5,28 @@ Avalonia GUI, what each costs and how to enable it. It is development infrastruc
 in the application. The capability list that `scripts/preflight.py` probes is
 [`.agents/capabilities.json`](../.agents/capabilities.json).
 
+## Project-level checks
+
+Use the SDK selected by `global.json`. Inspect the configuration the compiler will see
+before launching a solution build. For example, to check the Designer workspace test host,
+run these commands from the repository root.
+
+```sh
+dotnet msbuild tests/BookProof.Workspaces.Designer.Tests -getProperty:IsTestProject,VSTestLogger,RunSettingsFilePath
+dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release
+dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --check --files-from paths.txt
+```
+
+The optional formatter list contains one repository-relative path per line. Omit
+`--files-from paths.txt` for a full check. CI passes the list from the verified
+composition so that integration retains files excluded from module cleanup.
+
+For semantic diagnostics, run `csharp-ls diagnose` from a restored project directory
+when the language server is available. A single local measurement with csharp-ls 0.30
+and SDK 11.0.100 took 8.9 seconds for the Designer test project. This measurement
+covers that project configuration only. Use the matching platform build to verify
+linked sources and the module job to verify consumption of a packaged dependency.
+
 ## Workspace preflight
 
 Run this in every new workspace, worktree, container, VM or cloud session before starting work, and

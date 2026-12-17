@@ -5,12 +5,12 @@ import json
 import tempfile
 from pathlib import Path, PurePosixPath
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOLUTION = 'BookProof.slnx'
 DIAGNOSTICS = ('IDE0001', 'IDE0002', 'IDE0004', 'IDE0005', 'IDE0047')
 MAX_CLEANUP_PASSES = 4
+STYLE = ('dotnet', 'run', '--project', 'tools/BookProof.CodeMetrics', '-c', 'Release', '--', 'style', '--root', '.')
 # These linked desktop sources require the explicit TopLevel qualifier for the
 # single-view head, even where the desktop compilation sees it as redundant.
 SHARED_EXCEPTIONS = (
@@ -60,7 +60,7 @@ def cleanup(jb, paths, solution=SOLUTION, formatted=None):
             '--severity', 'info', '--diagnostics', *DIAGNOSTICS,
             '--include', *(str(ROOT / p) for p in solution_paths))
     # This repository-specific formatter owns the final layout/brace policy.
-    run(sys.executable, 'scripts/format_code.py', '--write', *(['--files-from', formatted] if formatted else []))
+    run(*STYLE, '--write', *(['--files-from', formatted] if formatted else []))
 
 
 def converge(jb, paths, solution, filelist, allowed):
@@ -144,7 +144,7 @@ def main():
             run('dotnet', 'build', args.solution, '-c', 'Release', '-m:1')
             if args.owner == 'integration':
                 run('dotnet', 'build', 'tests/BookProof.SingleView.Tests', '-c', 'Release', '-m:1')
-            run(sys.executable, 'scripts/format_code.py', '--files-from', filelist)
+            run(*STYLE, '--check', '--files-from', filelist)
             if check_changes(allowed) != candidate:
                 raise RuntimeError('Verification changed the candidate patch')
     finally:
