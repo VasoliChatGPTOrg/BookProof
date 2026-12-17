@@ -114,20 +114,25 @@ public sealed class ContentDocument
 
         if ( normalizeEncoding )
         {
-            foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.CharsetMetadata ) )
-            {
-                meta.SetAttribute( MarkupAttributes.Charset, "utf-8" );
-            }
-
-            foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.HttpEquivMetadata ) )
-            {
-                if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
-                {
-                    meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
-                }
-            }
+            NormalizeCharsetMetadata( clone );
         }
 
         return XmlSyntax.Utf8Declaration + clone.DocumentElement.ToHtml( Formatter );
+    }
+
+    private static void NormalizeCharsetMetadata( IDocument document )
+    {
+        foreach ( var meta in document.QuerySelectorAll( HtmlGrammar.CharsetMetadata ) )
+        {
+            meta.SetAttribute( MarkupAttributes.Charset, "utf-8" );
+        }
+
+        foreach ( var meta in document.QuerySelectorAll( HtmlGrammar.HttpEquivMetadata ) )
+        {
+            if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
+            {
+                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
+            }
+        }
     }
 }
