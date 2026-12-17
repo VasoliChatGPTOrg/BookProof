@@ -346,11 +346,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.PrintModel.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.Generators"],
-      "inputs": ["tests/BookProof.PrintModel.TestFixtures", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.PrintModel.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.PrintModel.Tests/BookProof.PrintModel.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
