@@ -70,6 +70,14 @@ public sealed class FindSession : ISessionParticipant<EditingSession>
     private bool SameBooks( EditingSession session ) =>
         ReferenceEquals( _original, session.Project.Before ) && ReferenceEquals( _revision, session.Project.After );
 
+    /// <summary>A queued command belongs to the query it started with, even when another query finishes first.</summary>
+    public async Task<SearchSnapshot?> ResultAsync()
+    {
+        var pending = Pending;
+        await pending;
+        return ReferenceEquals( pending, Pending ) ? Current : null;
+    }
+
     public void Cancel() => _work.Cancel();
 
     public void Queue( Func<CancellationToken, Task<SearchSnapshot?>> search, Action<SearchSnapshot> display )

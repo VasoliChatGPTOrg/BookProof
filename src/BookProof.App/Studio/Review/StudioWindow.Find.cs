@@ -59,13 +59,21 @@ public sealed partial class StudioWindow
     private sealed class FindHost( StudioWindow window ) : IFindPanelHost
     {
         public EditingSession Session => window.Session;
+
         public ReviewAnalysis Analysis => window._analysis;
+
         public FindSession? ActiveFind => window.ActiveFind;
+
         public bool Closed => window._closed;
+
         public bool Writing => window.FileWriteInProgress;
+
         public bool PanelSelected => window.ToolPaneSelected( "find" );
+
         public int DelayMilliseconds => window.Options.Timing.FindMilliseconds;
+
         public IDisposable ReportSearch( Action cancel ) => window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
+
         public string? Failure( Exception exception ) => window.OperationFailure( exception, NavigationText.Find, UiText.SearchFailed );
 
         public void FilterChanges( string query )
@@ -75,11 +83,17 @@ public sealed partial class StudioWindow
         }
 
         public IEnumerable<TextChange> Changes => window._navigation.Changes.Results.Items.OfType<TextChange>();
+
         public object? ChangeFilter => window._navigation.Changes.Filter.SelectedItem;
+
         public ( string Title, string Detail ) Describe( TextChange change ) => ChangeDescriptions.SearchLabel( change, window.Session.Project.Options.Scope );
+
         public Task FocusChangesAsync() => window.FocusToolAsync( WorkspaceDockingState.ChangesPane );
+
         public void SelectChange( TextChange change ) => window._navigation.Changes.Results.SelectedItem = change;
+
         public void Report( string message ) => window.GlobalStatus.Text = message;
+
         public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books ) => window.NavigateSourceMatchAsync( hit, books );
     }
 
@@ -110,8 +124,8 @@ public sealed partial class StudioWindow
 
     private async Task PreviewFindReplacementAsync( bool all )
     {
-        await FindTask;
-        if ( ActiveFind?.Current is not { } snapshot || Replacements is not { } replacements )
+        if ( ActiveFind is not { } find || Replacements is not { } replacements ||
+             await find.ResultAsync() is not { } snapshot || !ReferenceEquals( ActiveFind, find ) || !ReferenceEquals( Replacements, replacements ) )
         {
             throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
         }
@@ -141,22 +155,9 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RegisterFindCommands()
-    {
-        FindCommands commands = new( () => ActiveFind, UiText.Lookup );
-        commands.Register( _commandRouter,
-            () => FocusToolAsync( WorkspaceDockingState.FindPane ),
-            RunPanelSearch,
-            FindController.MoveAsync,
-            FindController.NavigateAsync,
-            new( PreviewFindReplacementAsync, () => Replacements?.CanUndo == true,
-                () => Replacements?.UndoReplacement() == true, RefreshAfterReplacementUndoAsync ) );
-        return;
+    private Task FocusFindAsync() => FocusToolAsync( WorkspaceDockingState.FindPane );
 
-        Task RunPanelSearch()
-        {
-            QueueFind( true );
-            return FindTask;
-        }
-    }
+    private void RegisterFindCommands() => FindController.Register( _commandRouter, UiText.Lookup, FocusFindAsync,
+        new( PreviewFindReplacementAsync, () => Replacements?.CanUndo == true,
+            () => Replacements?.UndoReplacement() == true, RefreshAfterReplacementUndoAsync ) );
 }

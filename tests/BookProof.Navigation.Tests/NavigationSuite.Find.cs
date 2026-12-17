@@ -134,11 +134,15 @@ public sealed partial class NavigationSuite
             return slow.Task;
         }, result => displayed.Add( result.Target ) );
         var pending = find.Pending;
+        // #654. A delayed Replace All must not inherit the results of the newer query.
+        var replacement = find.ResultAsync();
         find.Queue( _ => Task.FromResult<SearchSnapshot?>( current ), result => displayed.Add( result.Target ) );
         await find.Pending;
         Assert.True( token.IsCancellationRequested && ReferenceEquals( find.Current, current ) && peer.Current is null );
         slow.SetResult( old );
         await pending;
+        Assert.Null( await replacement );
+        Assert.Same( current, await find.ResultAsync() );
         Assert.True( displayed.SequenceEqual( [ "judgement" ] ) && ReferenceEquals( find.Current, current ) );
         TaskCompletionSource<SearchSnapshot?> late = new( TaskCreationOptions.RunContinuationsAsynchronously );
         find.Queue( ct =>

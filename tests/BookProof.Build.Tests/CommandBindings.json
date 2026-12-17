@@ -176,7 +176,7 @@
     "RegisterReferenceCommands -> references.RegisterTools(_commandRouter.Register)"
   ],
   "src/BookProof.App/Studio/Review/StudioWindow.Find.cs": [
-    "RegisterFindCommands -> commands.Register(_commandRouter)"
+    "RegisterFindCommands -> FindController.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Review/StudioWindow.Problems.cs": [
     "RegisterProblemNavigation -> RegisterValidationRibbonCommands()",
@@ -513,6 +513,21 @@
     "Register -> router.Register(Notes)",
     "Register -> router.Register(Previous)",
     "Register -> router.RegisterContentGroup(lambda)"
+  ],
+  "src/BookProof.Navigation/FindCommands.cs": [
+    "Register -> router.Register(Focus)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.Register(Replace)",
+    "Register -> router.Register(ReplaceAll)",
+    "Register -> router.Register(Run)",
+    "Register -> router.Register(Selected)",
+    "Register -> router.Register(Undo)",
+    "Register -> router.RegisterContentGroup(lambda)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Navigation/Panels/Find/FindPanelController.cs": [
+    "Register -> commands.Register(router)"
   ],
   "src/BookProof.PdfEvidence/PdfCommands.cs": [
     "Register -> router.Register(ClearRegion)",

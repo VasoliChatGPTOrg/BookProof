@@ -65,21 +65,10 @@ public sealed partial class StudioWindow
     private async Task FindSelectedFileReferencesAsync( string path )
     {
         var name = Path.GetFileName( path );
-        await FocusToolAsync( WorkspaceDockingState.FindPane );
-        _findPanel.FocusRevisionSource( name );
-        QueueFind( true );
-        // Changing the panel's scope and query queues searches of its own; the count belongs to the last one.
-        Task search;
-        do
+        if ( await FindController.ListReferencesAsync( name, FocusFindAsync ) is { } count )
         {
-            search = FindTask;
-            await search;
+            GlobalStatus.Text = UiText.Format( UiText.FileReferencesListed, name, count );
         }
-        while ( !ReferenceEquals( search, FindTask ) );
-
-        if ( _closed )
-            return;
-        GlobalStatus.Text = UiText.Format( UiText.FileReferencesListed, name, _findPanel.Results.ItemCount );
     }
 
     private async Task<( string Name, string? Title )?> ChooseRevisionFileNameAsync( string? original )

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
 
@@ -53,6 +54,43 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
     private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, panel.Scope, panel.Rendered, panel.Settings );
 
     public Task Pending => ActiveFind?.Pending ?? Task.CompletedTask;
+
+    public void Register<T>( CommandRegistry<T> router, Func<string, string> text, Func<Task> focus,
+        FindReplacementActions? editing = null ) where T : ICommandDeclaration
+    {
+        FindCommands commands = new( () => ActiveFind, text );
+        commands.Register( router, focus, RunAsync, MoveAsync, NavigateAsync, editing );
+    }
+
+    private Task RunAsync()
+    {
+        Queue( true );
+        return Pending;
+    }
+
+    public async Task<int?> ListReferencesAsync( string name, Func<Task> focus )
+    {
+        if ( ActiveFind is not { } find || Session.Project.After is not { } book )
+            return null;
+        await focus();
+        if ( !Current() )
+            return null;
+        panel.FocusRevisionSource( name );
+        Queue( true );
+        // Changing scope and representation can queue another pass for this same file.
+        Task pending;
+        do
+        {
+            pending = find.Pending;
+            await pending;
+        }
+        while ( Current() && !ReferenceEquals( pending, find.Pending ) );
+
+        return Current() && find.Current is not null && panel.Query == name && panel.Scope == FindScope.Revision && !panel.Rendered
+            ? panel.Results.ItemCount : null;
+
+        bool Current() => !host.Closed && ReferenceEquals( ActiveFind, find ) && ReferenceEquals( Session.Project.After, book );
+    }
 
     public void Attach( ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
     {
@@ -152,20 +190,24 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         panel.ShowResults( rows, status, details );
     }
 
-    public async Task MoveAsync( int direction )
+    private async Task MoveAsync( int direction )
     {
-        await Pending;
-        if ( ActiveFind?.Current is null || !panel.MoveSelection( direction ) )
+        if ( ActiveFind is not { } find )
+            return;
+        var pending = find.Pending;
+        await pending;
+        if ( host.Closed || !ReferenceEquals( ActiveFind, find ) || !ReferenceEquals( pending, find.Pending ) )
+            return;
+        if ( find.Current is null || !panel.MoveSelection( direction ) )
         {
             Queue( true );
-            await Pending;
-            if ( !panel.MoveSelection( direction ) )
+            if ( await find.ResultAsync() is null || host.Closed || !ReferenceEquals( ActiveFind, find ) || !panel.MoveSelection( direction ) )
                 return;
         }
         await NavigateAsync();
     }
 
-    public async Task NavigateAsync()
+    private async Task NavigateAsync()
     {
         if ( host.Writing || panel.Selected is not { } result )
             return;
