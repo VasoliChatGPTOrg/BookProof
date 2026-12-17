@@ -79,24 +79,30 @@ internal sealed class DesktopStoreSuite : BookFixtureSuite
         // #659. A user-writable directory containing a client must never intercept the Zotero key.
         Check( SecretServiceCredentialStore.FindTool( path => path == tool ) is null,
             "An untrusted secret-tool was selected" );
-        Check( SecretServiceCredentialStore.FindTool( _ => true ) == "/usr/bin/secret-tool",
+        Check( SecretServiceCredentialStore.FindTool( _ => true )?.Invoke().FileName == "/usr/bin/secret-tool",
             "The system secret-tool lost priority" );
-        Check( SecretServiceCredentialStore.FindTool( path => path == "/bin/secret-tool" ) == "/bin/secret-tool",
+        Check( SecretServiceCredentialStore.FindTool( path => path == "/bin/secret-tool" )?.Invoke().FileName == "/bin/secret-tool",
             "The system fallback was ignored" );
+        // #659. Probes and requests must never share a mutable argument list.
+        var client = SecretServiceCredentialStore.FindTool( path => path == "/usr/local/bin/secret-tool" )!;
+        var probe = client();
+        probe.ArgumentList.Add( "lookup" );
+        var request = client();
+        Check( request is { FileName: "/usr/local/bin/secret-tool", ArgumentList.Count: 0 } );
         var withoutTool = new SecretServiceCredentialStore( null );
         Check( await withoutTool.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.SecretServiceMissing, "A store without secret-tool reports itself available" );
         Check( await RefusedAsync( withoutTool.WriteAsync( key, Secret, CancellationToken.None ) ), "A store without secret-tool accepted a secret" );
 
         // A session without a Secret Service is reported as such and keeps nothing.
         File.WriteAllText( Path.Combine( directory, "mode" ), "no-service" );
-        var noService = new SecretServiceCredentialStore( tool );
+        var noService = new SecretServiceCredentialStore( () => new( tool ) );
         Check( await noService.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.SecretServiceMissing && await RefusedAsync( noService.WriteAsync( key, Secret, CancellationToken.None ) )
                && !Directory.EnumerateFiles( directory, "item-*" ).Any(),
             "A session without a Secret Service reported itself available or kept a secret" );
 
         // With a service, secrets round-trip per identity, a write replaces, and removal leaves other identities alone.
         File.WriteAllText( Path.Combine( directory, "mode" ), "ok" );
-        var store = new SecretServiceCredentialStore( tool );
+        var store = new SecretServiceCredentialStore( () => new( tool ) );
         Check( await store.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.Available, "A running Secret Service is not available" );
         Check( await store.ReadAsync( key, CancellationToken.None ) is null, "A missing item was read" );
         await store.WriteAsync( key, Secret, CancellationToken.None );

@@ -27,21 +27,29 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
 
     private static readonly UTF8Encoding SecretEncoding = new( encoderShouldEmitUTF8Identifier: false );
 
-    private readonly string? _tool;
+    private readonly Func<ProcessStartInfo>? _createClient;
     private readonly Lazy<Task<CredentialStoreAvailability>> _availability;
 
-    /// <param name="tool">The <c>secret-tool</c> executable, or null when none is installed.</param>
-    internal SecretServiceCredentialStore( string? tool )
+    /// <param name="createClient">Fresh launch settings for the selected <c>secret-tool</c> client, or null when none is installed.</param>
+    internal SecretServiceCredentialStore( Func<ProcessStartInfo>? createClient )
     {
-        _tool = tool;
+        _createClient = createClient;
         _availability = new( CheckAvailabilityAsync );
     }
 
     /// <summary>Only system clients may receive secrets. A user-controlled PATH must never select the executable.</summary>
-    internal static string? FindTool( Func<string, bool> exists )
+    internal static Func<ProcessStartInfo>? FindTool( Func<string, bool> exists )
     {
-        string[] clients = [ "/usr/bin/" + ToolName, "/bin/" + ToolName, "/usr/local/bin/" + ToolName ];
-        return clients.FirstOrDefault( exists );
+        const string primary = "/usr/bin/" + ToolName;
+        const string fallback = "/bin/" + ToolName;
+        const string local = "/usr/local/bin/" + ToolName;
+        if ( exists( primary ) )
+            return static () => new( primary );
+        if ( exists( fallback ) )
+            return static () => new( fallback );
+        if ( exists( local ) )
+            return static () => new( local );
+        return null;
     }
 
     /// <summary>Asks the Secret Service once per store whether it answers; the answer stands for the rest of the session.</summary>
@@ -83,11 +91,11 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
     /// </summary>
     private async Task<CredentialStoreAvailability> CheckAvailabilityAsync()
     {
-        if ( _tool is null )
+        if ( _createClient is null )
             return CredentialStoreAvailability.SecretServiceMissing;
         try
         {
-            var answer = await RunAsync( _tool, AvailabilityProbe, null, AvailabilityTimeout, CancellationToken.None );
+            var answer = await RunAsync( _createClient(), AvailabilityProbe, null, AvailabilityTimeout, CancellationToken.None );
             return answer.ExitCode is 0 or 1 && !answer.Complained ? CredentialStoreAvailability.Available : CredentialStoreAvailability.SecretServiceMissing;
         }
         catch ( CredentialStoreException )
@@ -98,11 +106,11 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
 
     private async Task<ToolAnswer> RequestAsync( string[] arguments, string? input, CancellationToken ct )
     {
-        if ( _tool is null || await AvailabilityAsync( ct ) != CredentialStoreAvailability.Available )
+        if ( _createClient is null || await AvailabilityAsync( ct ) != CredentialStoreAvailability.Available )
         {
             throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable );
         }
-        return await RunAsync( _tool, arguments, input, RequestTimeout, ct );
+        return await RunAsync( _createClient(), arguments, input, RequestTimeout, ct );
     }
 
     /// <summary>What the client printed on its standard output, and whether it wrote anything to its error output.</summary>
@@ -113,65 +121,65 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
     /// not finish within <paramref name="timeout"/> or whose request is cancelled is stopped. Its error output is only
     /// tested for content, never kept, so no message of the client reaches a log.
     /// </summary>
-    private static async Task<ToolAnswer> RunAsync( string tool, IEnumerable<string> arguments, string? input, TimeSpan timeout, CancellationToken ct )
+    private static async Task<ToolAnswer> RunAsync( ProcessStartInfo start, IEnumerable<string> arguments, string? input, TimeSpan timeout, CancellationToken ct )
     {
-        var start = new ProcessStartInfo( tool )
-        {
-            UseShellExecute = false,
-            RedirectStandardInput = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            StandardInputEncoding = SecretEncoding,
-            StandardOutputEncoding = SecretEncoding,
-            CreateNoWindow = true
-        };
+        start.UseShellExecute = false;
+        start.RedirectStandardInput = true;
+        start.RedirectStandardOutput = true;
+        start.RedirectStandardError = true;
+        start.StandardInputEncoding = SecretEncoding;
+        start.StandardOutputEncoding = SecretEncoding;
+        start.CreateNoWindow = true;
         foreach ( var argument in arguments )
         {
             start.ArgumentList.Add( argument );
         }
 
-        Process process;
+        using Process process = new()
+        {
+            StartInfo = start
+        };
         try
         {
-            process = Process.Start( start ) ?? throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable );
+            if ( !process.Start() )
+            {
+                throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable );
+            }
         }
         catch ( Win32Exception error )
         {
             throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable, innerException: error );
         }
 
-        using ( process )
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource( ct );
+        limit.CancelAfter( timeout );
+        try
         {
-            using var limit = CancellationTokenSource.CreateLinkedTokenSource( ct );
-            limit.CancelAfter( timeout );
-            try
+            var output = process.StandardOutput.ReadToEndAsync( limit.Token );
+            var errors = process.StandardError.ReadToEndAsync( limit.Token );
+            if ( input is not null )
             {
-                var output = process.StandardOutput.ReadToEndAsync( limit.Token );
-                var errors = process.StandardError.ReadToEndAsync( limit.Token );
-                if ( input is not null )
-                {
-                    await process.StandardInput.WriteAsync( input.AsMemory(), limit.Token );
-                }
+                await process.StandardInput.WriteAsync( input.AsMemory(), limit.Token );
+            }
 
-                process.StandardInput.Close();
-                await process.WaitForExitAsync( limit.Token );
-                return new( process.ExitCode, await output, ( await errors ).Length > 0 );
-            }
-            catch ( OperationCanceledException ) when ( !ct.IsCancellationRequested )
-            {
-                Stop( process );
-                throw new CredentialStoreException( ErrorText.CredentialStoreTimedOut );
-            }
-            catch ( OperationCanceledException )
-            {
-                Stop( process );
-                throw;
-            }
-            catch ( IOException error )
-            {
-                Stop( process );
-                throw new CredentialStoreException( ErrorText.CredentialStoreRefused, innerException: error );
-            }
+            process.StandardInput.Close();
+            await process.WaitForExitAsync( limit.Token );
+            return new( process.ExitCode, await output, ( await errors ).Length > 0 );
+        }
+        catch ( OperationCanceledException ) when ( !ct.IsCancellationRequested )
+        {
+            Stop( process );
+            throw new CredentialStoreException( ErrorText.CredentialStoreTimedOut );
+        }
+        catch ( OperationCanceledException )
+        {
+            Stop( process );
+            throw;
+        }
+        catch ( IOException error )
+        {
+            Stop( process );
+            throw new CredentialStoreException( ErrorText.CredentialStoreRefused, innerException: error );
         }
     }
 
