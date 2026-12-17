@@ -22,7 +22,7 @@ public sealed partial class ReviewEngineSuite
         session.UpdateDraft( buffer, source.Replace( "universal", "restricted" ) );
         var preview = await analysis.PreviewDraftsAsync( session, ct: TestContext.Current.CancellationToken );
         Assert.True( preview?.Version == session.ChangeVersion );
-        Assert.True( preview?.Comparison?.After.Text.Contains( "restricted", StringComparison.Ordinal ) == true );
+        Assert.True( preview?.Comparison?.After.Text.Contains( "restricted", StringComparison.Ordinal ) );
         Assert.True( preview?.Validation.Version == session.ChangeVersion );
         Assert.True( ReferenceEquals( analysis.Comparison, committed ) && ReferenceEquals( analysis.Validation, validation ) );
         Assert.True( book.GetDocumentSource( buffer.Path ) == source, "Draft analysis changed committed XHTML" );
@@ -110,9 +110,9 @@ public sealed partial class ReviewEngineSuite
     {
         var session = new EditingSession();
         var analysis = new ReviewAnalysis();
-        Assert.True( analysis.StateFor( session ).Phase == ValidationPhase.NoRevision );
+        Assert.Equal( ValidationPhase.NoRevision, analysis.StateFor( session ).Phase );
         session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
-        Assert.True( analysis.StateFor( session ).Phase == ValidationPhase.Pending );
+        Assert.Equal( ValidationPhase.Pending, analysis.StateFor( session ).Phase );
         Assert.True( await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         var version = analysis.Validation.Version;
         session.ShowPdfPage( session.Project.PdfPage + 1 );
@@ -128,7 +128,7 @@ public sealed partial class ReviewEngineSuite
         var draft = analysis.StateFor( session );
         Assert.True( draft is { Phase: ValidationPhase.Drafts, PendingDrafts: 1, InvalidDrafts: 1, ProfileChanged: true, ContentChanged: false } );
         session.UpdateDraft( buffer, source );
-        Assert.True( analysis.StateFor( session ).Phase == ValidationPhase.Stale );
+        Assert.Equal( ValidationPhase.Stale, analysis.StateFor( session ).Phase );
         session.ChangeValidationProfile( session.Project.Profile with
         {
             AllowedElements = null!
@@ -149,7 +149,7 @@ public sealed partial class ReviewEngineSuite
         Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         var finding = analysis.Validation.Issues.Single();
         Assert.True( analysis.IsFindingCurrent( project, finding ) );
-        Assert.True( !analysis.IsFindingCurrent( project, finding with
+        Assert.False( analysis.IsFindingCurrent( project, finding with
         {
         } ) );
         var book = project.After!;
@@ -169,12 +169,12 @@ public sealed partial class ReviewEngineSuite
         Assert.True( report.AtExport is { CommittedResultsStale: true, ContentChanged: true, HasUnvalidatedDrafts: false } );
         Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
-        Assert.True( !analysis.IsContentCurrent( project ) );
+        Assert.False( analysis.IsContentCurrent( project ) );
         Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
         Assert.True( analysis.IsContentCurrent( project ) );
         book.ReplaceMetadata( [] );
-        Assert.True( !analysis.IsContentCurrent( project ) );
+        Assert.False( analysis.IsContentCurrent( project ) );
         Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
         session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
         Assert.True( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );

@@ -31,7 +31,8 @@ public sealed partial class ReviewEngineSuite
         Assert.True( rows.Single( row => row.Name == "Hidden content" ).Source!.Offset == source.IndexOf( "<p hidden", StringComparison.Ordinal ) );
         var css = rows.Single( row => row.Name == "CSS hides content" ).Source!;
         Assert.True( css is { Path: "rules.css", Offset: null, Text: "p{display:none;position:absolute}" } );
-        Assert.True( Inspector.Inspect( book, new ValidationProfile(), BookSide.Original, cancellationToken: TestContext.Current.CancellationToken ).Single( row => row.Name == "Duplicate ID" ).Source!.Side == BookSide.Original );
+        Assert.Equal( BookSide.Original,
+            Inspector.Inspect( book, new ValidationProfile(), BookSide.Original, cancellationToken: TestContext.Current.CancellationToken ).Single( row => row.Name == "Duplicate ID" ).Source!.Side );
         var doc = book.Documents[ 0 ];
         doc.Dom.QuerySelector( "p" )!.SetAttribute( "data-dirty", "yes" );
         Assert.True( doc.Dirty );
@@ -86,8 +87,8 @@ public sealed partial class ReviewEngineSuite
         }
 
         const string import = "@import \"base.css\";\np { background: url(paper.png) }";
-        Assert.True( SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Kind == "@import" );
-        Assert.True( SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Kind == "url" );
+        Assert.Equal( "@import", SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Kind );
+        Assert.Equal( "url", SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Kind );
         var book = await Html( "<p>x</p>", "<meta name='author' content='Ana'/>" );
         Assert.True( book.Metadata.Any( item => item is { Name: "title", Attributes: "title" } ) && book.Metadata.Any( item => item is { Name: "author", Value: "Ana", Attributes: "meta[name]" } ),
             "Standalone metadata provenance used prose instead of markup names" );
@@ -104,9 +105,9 @@ public sealed partial class ReviewEngineSuite
         var a = await Html( "<p>filo<a id='page12' role='doc-pagebreak' aria-label='12'></a>zofija</p>" );
         var b = await Html( "<p>filozofija</p>" );
         var c = Compare( a, b );
-        Assert.True( c.Changes.Count == 0 );
-        Assert.True( c.Before.Pages.Count == 1 );
-        Assert.True( c.Before.Pages[ 0 ].Label == "12" );
+        Assert.Empty( c.Changes );
+        Assert.Single( c.Before.Pages );
+        Assert.Equal( "12", c.Before.Pages[ 0 ].Label );
         Assert.Contains( SemanticInspector.CompareSemantics( a, b, cancellationToken: TestContext.Current.CancellationToken ), x => x is { Name: "Page marker removed", Severity: "Error" } );
     }
 
@@ -118,7 +119,7 @@ public sealed partial class ReviewEngineSuite
         const string marker = "<a id='p1' role='doc-pagebreak' aria-label='1'></a>";
         var a = await Html( "<p>one " + marker + "two three four five six seven eight nine ten eleven twelve</p>" );
         var b = await Html( "<p>one two three four five six seven " + marker + "eight nine ten eleven twelve</p>" );
-        Assert.True( Compare( a, b ).Changes.Count == 0 );
+        Assert.Empty( Compare( a, b ).Changes );
         Assert.Contains( SemanticInspector.CompareSemantics( a, b, cancellationToken: TestContext.Current.CancellationToken ), x => x.Name == "Page context changed" );
     }
 
@@ -322,7 +323,7 @@ public sealed partial class ReviewEngineSuite
             AllowInlineStyles = !project.Profile.AllowInlineStyles
         } );
         await analysis.PrepareAsync( project, 5, ct: TestContext.Current.CancellationToken );
-        Assert.True( analysis.ValidationRuns == 4 );
+        Assert.Equal( 4, analysis.ValidationRuns );
         await analysis.PrepareAsync( project, 6, true, ct: TestContext.Current.CancellationToken );
         Assert.True( analysis is { ValidationRuns: 5, Validation.Version: 6 } );
         analysis.Clear();
