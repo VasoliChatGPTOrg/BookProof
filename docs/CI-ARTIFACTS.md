@@ -51,8 +51,10 @@ The prepare job runs the GitHub reporting tests with Node's test runner.
 The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.
 
-The generator, Composition, Preferences, Publishing, Zotero Desktop, twelve workspace test projects and repository build policy tests
-use xUnit and VSTest. Run a single project with
+The architecture and build policy suites use xUnit and VSTest. The registry
+marks migrated module suites with `"kind": "test"`. List those projects with
+`jq -r '.modules[].tests[] | select(.kind == "test") | .project' build/modules.json`.
+Run a single project with
 `dotnet test tests/BookProof.Build.Tests -c Release` or
 `dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
 Use `--list-tests` to discover cases or `--filter` to select them. A filter

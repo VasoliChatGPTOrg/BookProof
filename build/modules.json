@@ -652,11 +652,11 @@
       "project": "src/BookProof.Synchronization/BookProof.Synchronization.csproj",
       "assets": ["lib/net11.0/BookProof.Synchronization.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Synchronization.Tests/BookProof.Synchronization.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
