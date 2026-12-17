@@ -106,7 +106,7 @@ the application's dialogs both show (*Close*, *Preview*, *Save*, *Inherited*, *G
 `UiText.Lookup` reads it directly, after the application's catalog and before the module catalogs: the validation
 ribbon names `Cancel` by key.
 
-`scripts/move_catalog_keys.py <catalog> <namespace> KEY...` moves entries from `UiText` and its Serbian Latin
+`dotnet run --project tools/BookProof.CodeMetrics -c Release -- move-catalog [--source <catalog>] <catalog> <namespace> KEY...` moves entries from `UiText` and its Serbian Latin
 satellite into a module catalog and rewrites the typed accessors. Run the catalog tool afterwards to regenerate
 the Cyrillic satellites.
 

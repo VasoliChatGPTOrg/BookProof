@@ -182,15 +182,7 @@ internal static class CloneCheck
     private static Source Read( string root, string path, Dictionary<string, int> ids )
     {
         var text = SourceText.From( File.ReadAllText( Path.Combine( root, path ) ) );
-        var tree = CSharpSyntaxTree.ParseText( text ).GetRoot();
-        // Include all editions. Keep source line boundaries while lifting conditional compilation.
-        if ( tree.ContainsDirectives )
-        {
-            var changes = tree.DescendantTrivia().Where( trivia => trivia.IsDirective )
-                .Select( trivia => new TextChange( trivia.Span, "" ) );
-            text = text.WithChanges( changes );
-            tree = CSharpSyntaxTree.ParseText( text ).GetRoot();
-        }
+        var tree = EditionSyntax.Parse( text );
         var reader = new Tokens( text, ids );
         reader.Visit( tree );
         return new Source( path, reader.Values.ToArray(), reader.Lines.ToArray() );
