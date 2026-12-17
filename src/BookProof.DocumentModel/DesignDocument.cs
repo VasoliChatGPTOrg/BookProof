@@ -137,16 +137,7 @@ public sealed partial class DesignDocument : IDisposable
         ImmutableArray<int> SingleBlock() => fallback >= 0 && fallback < Blocks.Count ? [ fallback ] : [];
     }
 
-    public string Source
-    {
-        get
-        {
-            if ( _xhtml is not null )
-                return _xhtml.Source;
-
-            return ContentDocument.SerializeXhtml( Document, normalizeEncoding: false );
-        }
-    }
+    public string Source => _xhtml?.Source ?? ContentDocument.SerializeXhtml( Document, normalizeEncoding: false );
 
     /// <summary>The source range of a block, from its start tag to the end of its element, or null for a block the parser implied.</summary>
     public ( int Start, int End )? BlockSourceRange( int index ) =>
