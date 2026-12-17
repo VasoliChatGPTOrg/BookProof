@@ -54,18 +54,17 @@ public sealed class GeneratedStyleSheet
     public async Task<( ImmutableArray<SourceFileTransformation> Files, StyleOptimizationSummary Summary, ImmutableArray<StyleOptimizationNotice> Notices )>
         NormalizeAsync( IReadOnlyList<string> paths, StyleSourceRange? range, StyleOptimizationMode mode, ValidationProfile profile, CancellationToken ct )
     {
-        var book = _book;
         var layer = _layer;
-        var beforeResources = book.CaptureSourceResources( ct );
-        var existing = EditConformance.Findings( book, profile, ct );
+        var beforeResources = _book.CaptureSourceResources( ct );
+        var existing = EditConformance.Findings( _book, profile, ct );
         var files = ImmutableArray.CreateBuilder<SourceFileTransformation>();
         var notices = ImmutableArray.CreateBuilder<StyleOptimizationNotice>();
         var summary = new StyleOptimizationSummary();
         foreach ( var path in paths )
         {
             ct.ThrowIfCancellationRequested();
-            var source = book.GetDocumentSource( path );
-            var inputs = new GeneratedStyleNormalization.Inputs( source, path, book.CaptureSourceResources( ct ), range, null, mode,
+            var source = _book.GetDocumentSource( path );
+            var inputs = new GeneratedStyleNormalization.Inputs( source, path, _book.CaptureSourceResources( ct ), range, null, mode,
                 AllowedElements: profile.AllowedElements.ToImmutableHashSet( StringComparer.Ordinal ) );
             var result = GeneratedStyleNormalization.Preview( inputs, layer, ct );
             layer = result.Layer;
@@ -74,20 +73,20 @@ public sealed class GeneratedStyleSheet
             if ( result.Source.Text == source )
                 continue;
             files.Add( new( path, source, result.Source.Text, result.Source.Stages ) );
-            await book.ReplaceDocumentSourceAsync( path, result.Source.Text, ct ).ConfigureAwait( false );
-            layer.Save( book );
+            await _book.ReplaceDocumentSourceAsync( path, result.Source.Text, ct ).ConfigureAwait( false );
+            layer.Save( _book );
         }
-        var references = book.ClassReferences( ct );
+        var references = _book.ClassReferences( ct );
         summary = summary.Add( new( Rules: layer.RemoveUnused( references ) ) );
         notices.AddRange( references.UncertainResources.Select( path => new StyleOptimizationNotice( path, ErrorText.OptimizationUncertainReferences ) ) );
-        layer.Save( book );
+        layer.Save( _book );
         var beforeCss = Book.Decode( beforeResources[ layer.Path ] );
-        var afterCss = Book.Decode( book.Resources[ layer.Path ] );
+        var afterCss = Book.Decode( _book.Resources[ layer.Path ] );
         if ( beforeCss != afterCss )
         {
             files.Add( new( layer.Path, beforeCss, afterCss, [ SourceOffsetMapping.Between( beforeCss, afterCss, ct ) ] ) );
         }
-        EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
+        EditConformance.ThrowIfIntroduced( existing, _book, profile, ct );
         return ( files.ToImmutable(), summary, notices.ToImmutable() );
     }
 }

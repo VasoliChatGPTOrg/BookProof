@@ -110,27 +110,18 @@ public static class ReferenceCorrespondences
             return [];
 
         HashSet<( ReferenceLocator, ReferenceLocator )> recorded = [ .. library.Correspondences.Select( existing => existing.Pair ) ];
-        List<( ReferenceLocator From, ReferenceLocator To )> pairs = [];
-        foreach ( var coordinate in library.Find( locator ).Where( Certain ) )
-        {
-            ReferenceLocator from = new( scheme.Id, coordinate.Label );
-            foreach ( var other in library.Coordinates.Where( other => other.Scheme != scheme.Id && Certain( other ) && other.Side == coordinate.Side &&
-                library.FindScheme( other.Scheme )?.Work == scheme.Work && SamePlace( other.Anchor!, coordinate.Anchor! ) ) )
-            {
-                ReferenceLocator to = new( other.Scheme, other.Label );
-                var pair = new ReferenceCorrespondence( Guid.Empty, from, to, new( ReferenceCertainty.Verified ) ).Pair;
-                if ( recorded.Add( pair ) )
-                {
-                    pairs.Add( ( from, to ) );
-                }
-            }
-        }
-
-        return [ .. pairs ];
+        var candidates = library.Coordinates.Where( other => other.Scheme != scheme.Id && Certain( other )
+            && library.FindScheme( other.Scheme )?.Work == scheme.Work );
+        var pairs = library.Find( locator ).Where( Certain ).Join( candidates,
+            Place,
+            Place,
+            ( coordinate, other ) => ( From: new ReferenceLocator( scheme.Id, coordinate.Label ), To: new ReferenceLocator( other.Scheme, other.Label ) ) );
+        return [ .. pairs.Where( pair => recorded.Add( new ReferenceCorrespondence( Guid.Empty, pair.From, pair.To, new( ReferenceCertainty.Verified ) ).Pair ) ) ];
 
         static bool Certain( ReferenceCoordinate coordinate ) => coordinate.Anchor is not null && coordinate.Alternatives.IsDefaultOrEmpty;
 
-        static bool SamePlace( CitationAnchor first, CitationAnchor second ) => first.Path == second.Path && first.ElementId == second.ElementId && first.Start == second.Start;
+        static ( BookSide Side, string Path, string ElementId, int Start ) Place( ReferenceCoordinate coordinate ) =>
+            ( coordinate.Side, coordinate.Anchor!.Path, coordinate.Anchor.ElementId, coordinate.Anchor.Start );
     }
 
     /// <summary>Removes a recorded correspondence; one that is no longer recorded is refused as a stale library.</summary>
