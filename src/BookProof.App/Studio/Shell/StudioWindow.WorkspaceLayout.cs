@@ -24,67 +24,22 @@ public sealed partial class StudioWindow
 
     private void InitializeToolDocking()
     {
-        var right = new TabControl
+        _dockReading = new DockReading( _restoringLocations,
+            () => !_rendering.Suppressed && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed && !_closed,
+            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, RestoreWorkspaceReading );
+        ToolsDocking.Initialize( InspectorHost, _ribbonToolPanes, ( regions, panes ) =>
         {
-            Classes = { StudioClasses.ToolTabs }
-        };
-        ToolDock = new DockWorkspace( this,
-            Body,
-            new Dictionary<DockRegion, TabControl>
-        {
+            ToolDock = new DockWorkspace( this, Body, regions, panes )
             {
-                DockRegion.Left,
-                _navigation.Tabs
-            },
-            {
-                DockRegion.Right,
-                right
-            },
-            {
-                DockRegion.Bottom,
-                _document.Tools
-            }
-        },
-            DockPanes( right ) )
-        {
-            CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed
-        };
-        ToolsDocking.Attach( ToolDock, right );
-        foreach ( var region in new[] { _navigation.Tabs, right, _document.Tools } )
-        {
-            region.SelectionChanged += ( _, _ ) => UpdatePanelToggles();
-        }
-        ToolDock.LayoutChanging += BeginDockReadingScope;
-        ToolDock.LayoutMutationCompleted += EndDockReadingScope;
+                CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed
+            };
+            return ToolDock;
+        }, UpdatePanelToggles );
+        ToolDock!.LayoutChanging += _dockReading.Begin;
+        ToolDock.LayoutMutationCompleted += _dockReading.End;
         ToolDock.FloatingKeyDown += ( _, e ) => Events.Start( () => ExecuteFloatingShortcutAsync( e ) );
         ToolsDocking.UpdateDockRegions();
         StartDockScreenTracking();
-    }
-
-    /// <summary>Navigator and bottom tool tabs keep their pane IDs; the Inspector moves into its own right-hand tab.</summary>
-    private ( string Id, string Title, TabItem Tab, DockRegion Region )[] DockPanes( TabControl right )
-    {
-        var navTabs = _navigation.Tabs.Items.OfType<TabItem>().ToArray();
-        var bottomTabs = _document.Tools.Items.OfType<TabItem>().ToArray();
-        var inspectorContent = InspectorHost.Content;
-        InspectorHost.Content = null;
-        var inspector = new TabItem
-        {
-            Header = UiText.Inspector,
-            Content = inspectorContent
-        };
-        InspectorHost.Content = Surface( ToolsDocking.Frame( DockRegion.Right, right ) );
-        right.Items.Add( inspector );
-        return [ .. navTabs.Select( tab => Pane( tab, DockRegion.Left ) ),
-            ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ),
-            .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ),
-            .. _ribbonToolPanes ];
-
-        ( string Id, string Title, TabItem Tab, DockRegion Region ) Pane( TabItem tab, DockRegion region )
-        {
-            var id = ( string ) tab.Tag!;
-            return ( id, ToolTitle( id ), tab, region );
-        }
     }
 
     /// <summary>Command shortcuts keep working while a floating tool window has keyboard focus.</summary>
@@ -112,34 +67,10 @@ public sealed partial class StudioWindow
     private void OpenToolDockOptions() => ToolsDocking.OpenOptions( Commands[ "tool-docking" ], GlobalStatus );
 
     /// <summary>The reading restore a dock drag holds open from its start until its regions settle.</summary>
-    private IDisposable? _dockReading;
+    private DockReading? _dockReading;
 
     private DispatcherTimer? _dockScreenTimer;
     private string? _dockScreenSignature;
-
-    private void BeginDockReadingScope()
-    {
-        if ( _dockReading is not null || _rendering.Suppressed || ToolsDocking.Restoring || _restoringToolLayout.Suppressed || _closed )
-            return;
-        CaptureWorkspaceReading();
-        _dockReading = _restoringLocations.Enter();
-    }
-
-    private void EndDockReadingScope()
-    {
-        if ( _dockReading is null )
-            return;
-        try
-        {
-            ToolsDocking.UpdateDockRegions();
-            RestoreWorkspaceReading();
-        }
-        finally
-        {
-            _dockReading.Dispose();
-            _dockReading = null;
-        }
-    }
 
     private void CaptureToolDockState()
     {

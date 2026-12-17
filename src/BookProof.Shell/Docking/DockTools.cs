@@ -50,7 +50,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public BottomTool Bottom => Layout is null ? WorkspaceTabs.BottomFor( SelectedPane( document.Tools ) ) ?? _lastBottomTool : _lastBottomTool;
 
-    public void Attach( DockLayout<TWindow> dock, TabControl right )
+    private void Attach( DockLayout<TWindow> dock, TabControl right )
     {
         Layout = dock;
         _rightDockTabs = right;
