@@ -47,6 +47,7 @@ public sealed partial class StudioWindow
             ( location, current ) => OpenExplorerLocationAsync( location, current ), message => GlobalStatus.Text = message );
         BookNavigationCommands commands = new( ContentsPanel, navigator );
         commands.Register( _commandRouter, ShowBookContentsAsync, ShowNotesAsync, () => PanelUnavailable( PanelToggles.NotesPane ), BookViewUnavailable );
+        commands.RegisterLinks( _commandRouter, RibbonElement, ContextUnavailable, () => UiText.SelectMatchingDocumentObject );
         NavigationHost.HistoryChanged();
     }
 

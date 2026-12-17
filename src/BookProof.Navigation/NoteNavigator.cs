@@ -7,6 +7,39 @@ namespace Vipl.BookProof.Navigation;
 public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuffer, DesignDocument> source,
     Func<DocumentLocation, Func<bool>, Task> open, Action<string> report )
 {
+    /// <summary>Follow an enclosing link or the first semantic return link of the selected note.</summary>
+    public async Task FollowAsync( IElement? element, bool backlink, Func<string> missing )
+    {
+        if ( current() is not { } session )
+            return;
+        var state = session.Workspace;
+        if ( session.FindBuffer( state.ActiveSide, state.ActivePath ) is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
+            return;
+        IElement? anchor = null;
+        for ( var current = element; current is not null && anchor is null; current = current.ParentElement )
+        {
+            if ( current.LocalName == HtmlTags.Anchor )
+            {
+                anchor = current;
+            }
+            else if ( backlink && NoteSemantics.IsNote( current.GetAttribute( MarkupAttributes.EpubType ), current.GetAttribute( MarkupAttributes.Role ) ) )
+            {
+                anchor = current.QuerySelectorAll( HtmlTags.Anchor ).FirstOrDefault( a =>
+                    NoteSemantics.IsBacklink( a.GetAttribute( MarkupAttributes.EpubType ), a.GetAttribute( MarkupAttributes.Role ) ) );
+            }
+        }
+        if ( anchor?.GetAttribute( MarkupAttributes.Href ) is not { } href )
+        {
+            report( missing() );
+            return;
+        }
+        var target = SourceNavigation.Resolve( book, buffer.Path, href );
+        await open( new DocumentLocation( buffer.Side, target.Path )
+        {
+            ElementId = target.Fragment
+        }, () => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( buffer.Side ), book ) );
+    }
+
     /// <summary>
     /// Moves to the next or previous note reference of the active book, in reading order across its documents. It reads the
     /// current DOM only and changes neither a draft nor the history.

@@ -1,5 +1,3 @@
-using AngleSharp.Dom;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -70,8 +68,6 @@ public sealed partial class StudioWindow
             State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
             await RefreshAfterStructureChangeAsync();
         } );
-        _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
-        _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
         _commandRouter.RegisterContentGroup( RegisterActiveDocumentActions );
         _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
         _commandRouter.Register( "swap-text-panes",
@@ -133,35 +129,5 @@ public sealed partial class StudioWindow
                 caption.Text = UiText.Format( UiText.RibbonDraftCount, count );
             }
         }
-    }
-
-    private async Task FollowRibbonLinkAsync( bool backlink )
-    {
-        if ( ActiveBuffer is not { } buffer || Session.BookFor( buffer.Side ) is not { } book )
-            return;
-        var element = RibbonElement();
-        IElement? anchor = null;
-        for ( var current = element; current is not null && anchor is null; current = current.ParentElement )
-        {
-            if ( current.LocalName == HtmlTags.Anchor )
-            {
-                anchor = current;
-            }
-            else if ( backlink && NoteSemantics.IsNote( current.GetAttribute( MarkupAttributes.EpubType ), current.GetAttribute( MarkupAttributes.Role ) ) )
-            {
-                anchor = current.QuerySelectorAll( HtmlTags.Anchor ).FirstOrDefault( a =>
-                    NoteSemantics.IsBacklink( a.GetAttribute( MarkupAttributes.EpubType ), a.GetAttribute( MarkupAttributes.Role ) ) );
-            }
-        }
-        if ( anchor?.GetAttribute( MarkupAttributes.Href ) is not { } href )
-        {
-            GlobalStatus.Text = UiText.SelectMatchingDocumentObject;
-            return;
-        }
-        var target = SourceNavigation.Resolve( book, buffer.Path, href );
-        await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
-        {
-            ElementId = target.Fragment
-        } );
     }
 }

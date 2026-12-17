@@ -1,3 +1,4 @@
+using AngleSharp.Dom;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Navigation;
@@ -29,6 +30,13 @@ public sealed class BookNavigationCommands( BookContentsPanel contents, NoteNavi
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> NotesPanel { get; } = [
         ( Notes, nameof( NavigationText.RibbonShowNotes ), "list" )
     ];
+
+    public void RegisterLinks<T>( CommandRegistry<T> router, Func<IElement?> selected, Func<StudioRibbonTab, string?> unavailable,
+        Func<string> missing ) where T : ICommandDeclaration
+    {
+        router.Register( "open-link-target", () => navigator.FollowAsync( selected(), false, missing ), () => unavailable( StudioRibbonTab.Link ) );
+        router.Register( "footnote-go-reference", () => navigator.FollowAsync( selected(), true, missing ), () => unavailable( StudioRibbonTab.Footnote ) );
+    }
 
     public void Register<T>( CommandRegistry<T> router, Func<Task> showBook, Func<Task> showNotes, Func<string?> notesUnavailable,
         Func<string?> bookUnavailable ) where T : ICommandDeclaration

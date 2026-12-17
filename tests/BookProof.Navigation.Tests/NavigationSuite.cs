@@ -42,6 +42,34 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         return session;
     }
 
+    // #643 and #684. A note can contain ordinary links before its return link and nested text inside both.
+    [ Fact ]
+    public async Task FollowsSelectedAnchorOrSemanticBacklink()
+    {
+        EditingSession session = new();
+        var book = await ChapterBook( ( Chapter, "<aside role='doc-footnote'><span id='body'>Note</span><a href='#body'><b id='inner'>Link</b></a><a role='doc-backlink' href='second.xhtml#ref'>Back</a></aside>" ),
+            ( "second.xhtml", "<p id='ref'>Source</p>" ) );
+        session.SetBook( Revision, book );
+        session.Open( Revision, Chapter );
+        var document = book.FindDocument( Chapter )!.Dom;
+        List<DocumentLocation> opened = [];
+        List<string> status = [];
+        NoteNavigator notes = new( () => session, _ => throw new InvalidOperationException(), ( location, current ) =>
+        {
+            Assert.True( current() );
+            opened.Add( location );
+            return Task.CompletedTask;
+        }, status.Add );
+        var body = document.GetElementById( "body" );
+        await notes.FollowAsync( body, false, () => "missing" );
+        await notes.FollowAsync( body, true, () => "missing" );
+        await notes.FollowAsync( document.GetElementById( "inner" ), false, () => "missing" );
+        Assert.Equal( [ "missing" ], status );
+        Assert.Equal( [ "second.xhtml", Chapter ], opened.Select( target => target.Path ) );
+        Assert.Equal( [ "ref", "body" ], opened.Select( target => target.ElementId ) );
+        Assert.All( opened, target => Assert.Equal( Revision, target.Side ) );
+    }
+
     // #381, #648 and #684. A note in the next chapter must not update the status of a replacement book.
     [ Fact( DisplayName = "Navigating to another chapter abandons the note status if the book changes" ) ]
     public async Task RetiresNoteStatus()

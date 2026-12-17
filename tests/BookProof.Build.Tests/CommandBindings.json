@@ -136,7 +136,8 @@
     "RegisterBookmarkCommands -> _commandRouter.RegisterContentGroup(RegisterSourcePages)"
   ],
   "src/BookProof.App/Studio/Navigation/StudioWindow.Explorer.cs": [
-    "RegisterBookNavigation -> commands.Register(_commandRouter)"
+    "RegisterBookNavigation -> commands.Register(_commandRouter)",
+    "RegisterBookNavigation -> commands.RegisterLinks(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Navigation/StudioWindow.SourcePages.cs": [
     "RegisterSourcePages -> commands.Register(_commandRouter)"
@@ -234,9 +235,7 @@
     "RegisterRibbonCommands -> RegisterPresentationCommands()",
     "RegisterRibbonCommands -> RegisterPrintCommands()",
     "RegisterRibbonCommands -> RegisterRibbonChoices()",
-    "RegisterRibbonCommands -> _commandRouter.Register(\"footnote-go-reference\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"maximize-editor\")",
-    "RegisterRibbonCommands -> _commandRouter.Register(\"open-link-target\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"swap-text-panes\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"toggle-page-markers\")",
     "RegisterRibbonCommands -> _commandRouter.RegisterContentGroup(RegisterActiveDocumentActions)",
@@ -511,7 +510,9 @@
     "Register -> router.Register(Next)",
     "Register -> router.Register(Notes)",
     "Register -> router.Register(Previous)",
-    "Register -> router.RegisterContentGroup(lambda)"
+    "Register -> router.RegisterContentGroup(lambda)",
+    "RegisterLinks -> router.Register(\"footnote-go-reference\")",
+    "RegisterLinks -> router.Register(\"open-link-target\")"
   ],
   "src/BookProof.Navigation/FindCommands.cs": [
     "Register -> router.Register(Focus)",
