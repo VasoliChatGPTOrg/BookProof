@@ -1,6 +1,6 @@
-using Vipl.BookProof.ReviewEngine.Localization;
-using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.ReviewEngine.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.ReviewEngine.Tests;

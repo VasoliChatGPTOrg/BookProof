@@ -1,6 +1,4 @@
-using System.Text.Json;
 using System.Xml;
-using AngleSharp.Css.Parser;
 using Xunit;
 
 namespace Vipl.BookProof.ReviewEngine.Tests;

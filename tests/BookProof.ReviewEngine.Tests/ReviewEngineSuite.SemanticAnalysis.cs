@@ -1,8 +1,6 @@
-using Vipl.BookProof.Validation.Localization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Validation.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.ReviewEngine.Tests;

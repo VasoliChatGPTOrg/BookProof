@@ -1,4 +1,3 @@
-using Vipl.BookProof.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.ReviewEngine.Tests;

@@ -1,7 +1,5 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using System.Text.Json.Nodes;
-using Vipl.BookProof.Core.Localization;
 using Xunit;
 using CultureInfo = System.Globalization.CultureInfo;
 
