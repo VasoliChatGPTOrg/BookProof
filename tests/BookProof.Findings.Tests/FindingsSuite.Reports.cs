@@ -57,9 +57,9 @@ public sealed partial class FindingsSuite
         await reports.ChooseAsync( "report-html",
             async extension =>
         {
-            Assert.True( extension == ValidationReportExport.HtmlExtension );
+            Assert.Equal( ValidationReportExport.HtmlExtension, extension );
             session = await RegistrySession();
-            return "report.html";
+            return "report" + extension;
         },
             file => throw new CheckFailedException( file ),
             message => status = message );

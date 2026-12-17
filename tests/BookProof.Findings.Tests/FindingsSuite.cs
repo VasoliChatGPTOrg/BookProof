@@ -514,7 +514,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         Assert.True( await registry.PrepareValidationAsync( analysis, session, true, ct: TestContext.Current.CancellationToken ) );
         var updated = registry.Current( session, FindingSource.Validation );
         Assert.True( changes == 2 && analysis.ValidationRuns == 2 && !ReferenceEquals( initial, updated ) );
-        Assert.True( !registry.IsCurrent( session, initial!.Findings[ 0 ] ) && registry.IsCurrent( session, updated!.Findings[ 0 ] ) );
+        Assert.True( !registry.IsCurrent( session, initial.Findings[ 0 ] ) && registry.IsCurrent( session, updated!.Findings[ 0 ] ) );
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync();
         var cancelled = registry.PrepareValidationAsync( analysis, session, true, cancellation.Token );

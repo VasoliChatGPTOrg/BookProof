@@ -23,7 +23,7 @@ public sealed partial class FindingsSuite
         var registry = new FindingsRegistry();
         var result = await registry.AuditAccessibilityAsync( session, () => true, ct: TestContext.Current.CancellationToken );
         Assert.True( result is { ExcludedDrafts: 1 } && registry.IsCurrent( session, result ) );
-        var findings = result!.Findings.Cast<AccessibilityAuditFinding>().ToArray();
+        var findings = result.Findings.Cast<AccessibilityAuditFinding>().ToArray();
         Assert.True( findings.Select( finding => finding.Audit.Rule ).SequenceEqual( [ AccessibilityRule.MissingBookLanguage, AccessibilityRule.SkippedHeadingLevel, AccessibilityRule.ImageWithoutAlternative ] ) );
         Assert.True( findings[ 2 ].Anchor == new FindingAnchor( BookSide.Revision, "a.xhtml", OffsetOf( draft, image ), image.Length ) );
         Assert.True( invalid is { Draft: "<html", Error: not null } && book.GetDocumentSource( "a.xhtml" ) == first );
