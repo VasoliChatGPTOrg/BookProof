@@ -143,7 +143,7 @@ internal sealed partial class GuiSuite
             var open = studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).ToArray();
             Check( open.Length == 2, "The fixture does not have two open tabs: " + string.Join( ",", open ) );
             tab.ContextMenu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, DocumentSurfacesText.CloseOtherTabs ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Settle( studio );
             Check( studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).SequenceEqual( [ "second.xhtml" ] ), "Close others did not leave exactly the chosen tab" );
         } );

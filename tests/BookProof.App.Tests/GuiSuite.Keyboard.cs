@@ -97,12 +97,12 @@ internal sealed partial class GuiSuite
             var first = studio.State.ActivePath;
             Check( studio.DocumentTabs.ItemCount >= 2 && first is not null, "The navigation book did not open two document tabs" );
             KeyStroke( studio, Key.PageDown, command, PhysicalKey.PageDown, null );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             var second = studio.State.ActivePath;
             Check( second is not null && second != first && studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Path: var shown } } && shown == second,
                 "The command key with Page Down did not open the next document tab" );
             KeyStroke( studio, Key.PageUp, command, PhysicalKey.PageUp, null );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ActivePath == first, "The command key with Page Up did not return to the previous document tab" );
 
             var ribbonIndex = studio.Ribbon.SelectedIndex;

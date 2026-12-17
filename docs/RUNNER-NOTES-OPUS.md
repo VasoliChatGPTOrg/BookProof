@@ -25,6 +25,23 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-17 (night) — TD-87: the idle wait covers event handlers
+
+- **`EventWork.WhenIdle()`.** The one place that starts work from void event handlers now counts the work it started
+  and completes once none runs (`BookProof.UI`). `StudioWindow.WhenIdleAsync` waits for the window's `Events` too, so
+  any handler a test raises (tab clicks, drags, context menus, shortcuts) is covered without a hook.
+- **`DocumentTabActionTask` is gone** from `DocumentTabController` and the window: every tab action runs inside
+  `Events.Start`. Its nine test waits now call `WhenIdleAsync`; no assertion changed.
+- **New check** `UiTests.EventWorkReportsIdle` (TD-87, #640): idle without work, pending while a second handler runs
+  after the first ended, idle after the last handler's failure is reported.
+- **CI:** build 2224 contains 4c9ac1767 but failed in TextComparison, Validation and WorkspaceModel module jobs
+  (other work), so `test` was skipped again.
+- **Verification:** UI.Tests 7/7, DocumentSurfaces.Tests 20/20, App.Tests build, full GUI suite 885/885 in four
+  shards, style clean for the changed files.
+- **#427 OPF import stays a documented gap:** it needs either a new File setting in the approved V17 inspector, with
+  help text in every localization catalog (#521), or a one-shot import command. Both are owner decisions in areas
+  other agents own.
+
 ## 2026-12-17 (evening) — GUI suite under load, six more TD-87 hooks retired
 
 - **Load run.** The full GUI suite (885 checks, four shards) beside two busy processes on four CPUs passed 885/885

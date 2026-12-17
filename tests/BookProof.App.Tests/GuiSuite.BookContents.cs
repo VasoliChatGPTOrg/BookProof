@@ -455,7 +455,7 @@ internal sealed partial class GuiSuite
         void Choose( string path, params string[] headers )
         {
             Menu( path, headers ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Settle( studio );
         }
     } );

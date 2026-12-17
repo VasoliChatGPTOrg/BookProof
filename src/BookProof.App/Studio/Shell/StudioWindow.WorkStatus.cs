@@ -55,18 +55,19 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// Completes once every tracked command or navigation has returned and no operation the status bar reports is running
-    /// (TD-87, #640). A command can start a reported operation and an operation can run a command, so both are checked again
-    /// until neither runs. Whoever awaited a command observes its failure; this wait only waits.
+    /// Completes once every tracked command or navigation and every event handler has returned and no operation the status
+    /// bar reports is running (TD-87, #640). A command can start a reported operation and an operation can run a command, so
+    /// all are checked again until none runs. Whoever awaited a command observes its failure; this wait only waits.
     /// </summary>
     internal async Task WhenIdleAsync()
     {
         while ( true )
         {
             _started.RemoveAll( work => work.IsCompleted );
-            if ( _started.Count == 0 && CommandTask.IsCompleted && Work.WhenIdle().IsCompleted )
+            if ( _started.Count == 0 && CommandTask.IsCompleted && Events.WhenIdle().IsCompleted && Work.WhenIdle().IsCompleted )
                 return;
             await Task.WhenAll( [ .. _started, CommandTask ] ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing );
+            await Events.WhenIdle();
             await Work.WhenIdle();
         }
     }

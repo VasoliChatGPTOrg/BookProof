@@ -562,11 +562,11 @@ internal sealed partial class GuiSuite
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source is { SelectionStart: 18, SelectionLength: 4, IsKeyboardFocusWithin: true } && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
             studio.KeyPress( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             studio.KeyRelease( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().First();
             tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.OpenDocuments[ BookSide.Revision ][ 1 ] == "book.xhtml" && source.Text == draft && sibling.Draft == "<invalid" );
         } );
         Test( "Document tab title dragging changes order without changing the active document or applying content",
@@ -584,7 +584,7 @@ internal sealed partial class GuiSuite
             studio.MouseDown( from, MouseButton.Left );
             studio.MouseMove( to );
             studio.MouseUp( to, MouseButton.Left );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
         } );
         // Introduced by ce1b8628 "Reorder source tabs by drag keyboard and context commands" (no issue cited):
@@ -641,7 +641,7 @@ internal sealed partial class GuiSuite
             var close = tab.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
             Check( close.IsVisible && ControlAutomationPeer.CreatePeerForElement( close ).GetName().Contains( "Revision document second.xhtml" ) );
             close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );
             studio.CloseTestSession();
         } );
@@ -702,7 +702,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
             studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
             var path = Path.Combine( TempDirectory, "closed-document-view.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );

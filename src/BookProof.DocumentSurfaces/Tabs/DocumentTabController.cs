@@ -20,8 +20,6 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     private EventWork Events => host.Events;
 
-    public Task DocumentTabActionTask { get; private set; } = Task.CompletedTask;
-
     public void UpdateActiveDocumentTabs()
     {
         if ( State.Mode == WorkMode.Compare )
@@ -101,8 +99,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
                 !DocumentTabCommands.Navigation.Any( entry => entry.Id == id ) )
                 return;
             e.Handled = true;
-            DocumentTabActionTask = host.ExecuteAsync( id );
-            await DocumentTabActionTask;
+            await host.ExecuteAsync( id );
         } ),
             RoutingStrategies.Tunnel,
             true );
@@ -118,8 +115,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         close.Click += ( _, e ) => Events.Start( async () =>
         {
             e.Handled = true;
-            DocumentTabActionTask = CloseDocumentTabAsync( location );
-            await DocumentTabActionTask;
+            await CloseDocumentTabAsync( location );
         } );
         tab.ContextMenu = new ContextMenu
         {
@@ -147,7 +143,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         void CloseButtonClicked( object? sender, RoutedEventArgs args )
         {
             args.Handled = true;
-            Events.Start( () => DocumentTabActionTask = CloseDocumentTabAsync( location ) );
+            Events.Start( () => CloseDocumentTabAsync( location ) );
         }
     }
 
@@ -283,8 +279,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
             };
             item.Click += ( _, _ ) => Events.Start( async () =>
             {
-                DocumentTabActionTask = MoveDocumentTabAsync( location, direction );
-                await DocumentTabActionTask;
+                await MoveDocumentTabAsync( location, direction );
             } );
             return item;
         }
@@ -328,8 +323,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
             };
             item.Click += ( _, _ ) => Events.Start( async () =>
             {
-                DocumentTabActionTask = action();
-                await DocumentTabActionTask;
+                await action();
             } );
             return item;
         }
@@ -400,14 +394,12 @@ public sealed class DocumentTabController( IDocumentTabHost host )
             e.Handled = true;
             if ( !moved )
             {
-                DocumentTabActionTask = OpenDocumentTabAsync( location );
-                await DocumentTabActionTask;
+                await OpenDocumentTabAsync( location );
                 return;
             }
             if ( !new Rect( DocumentTabs.Bounds.Size ).Contains( point ) )
                 return;
-            DocumentTabActionTask = ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
-            await DocumentTabActionTask;
+            await ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
         } );
         handle.PointerCaptureLost += ( _, _ ) => EndDrag();
         return;

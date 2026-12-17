@@ -64,6 +64,32 @@ public sealed class UiTests
         Assert.True( reported is [ _, InvalidOperationException { Message: "early" } ], "Event work reports a failure before its first await to the owner" );
     }
 
+    // TD-87 (#640): a window's idle wait covers the work its event handlers start, so GUI tests need no hook per
+    // handler. The wait stays pending while any started work runs, including work that failed or finished first.
+    [ Fact ]
+    public async Task EventWorkReportsIdle()
+    {
+        List<Exception> reported = [];
+        EventWork events = new( reported.Add );
+        Assert.True( events.WhenIdle().IsCompleted, "Event work without started work is idle" );
+        TaskCompletionSource first = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource second = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        events.Start( () => first.Task );
+        events.Start( async () =>
+        {
+            await second.Task;
+            throw new InvalidOperationException( "late" );
+        } );
+        var idle = events.WhenIdle();
+        first.SetResult();
+        await Task.Delay( 50, TestContext.Current.CancellationToken );
+        Assert.False( idle.IsCompleted, "Event work is not idle while another started handler runs" );
+        second.SetResult();
+        await idle.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        Assert.True( reported is [ InvalidOperationException { Message: "late" } ] && events.WhenIdle().IsCompleted,
+            "Event work becomes idle once its last handler ends, after its failure is reported" );
+    }
+
     // TD-30 (#529): each style class, marker and prefix is one distinct lowercase name, so two members never ask for the
     // same selector under different purposes. StudioPolicyTests checks the selectors and readers of each name.
     [ Fact ]
