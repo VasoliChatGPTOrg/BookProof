@@ -188,4 +188,21 @@ public sealed partial class CoreSuite
         var unfiltered = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating(), cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
         Assert.DoesNotContain( unfiltered.Findings, finding => finding.Kind is PrintFindingKind.LineHeightNotCompared or PrintFindingKind.ColorShorthandNotFiltered );
     }
+
+    // Issue #689 (transferred #587 open point "exact line height still applies only to body, p"): runner decision of
+    // 2026-12-18, recorded on #689, keeps the documented rule of PrintParagraphStyle ("The override covers the body and
+    // the paragraph element; an element with a line height of its own in the book keeps it"). The override is declared
+    // on the body and the paragraph, so every element without a line height of its own, such as a div or a list
+    // item, inherits it, and a paragraph gets it whatever its class states; any other element whose stylesheet states a
+    // line height keeps the author's.
+    [ Fact( DisplayName = "An exact line height reaches every element without a line height of its own and every paragraph, and another element that states one keeps it" ) ]
+    public async Task ExactLineHeightReach()
+    {
+        var book = await PrintBodyBook( ".own { line-height: 30pt }", "", "<div>Prvi1<br/>Prvi2</div><ul><li>Drugi1<br/>Drugi2</li></ul><p class='own'>Treci1<br/>Treci2</p><div class='own'>Cetvrti1<br/>Cetvrti2</div>" );
+        var runs = ( await PrintOnA6( book, PrintProfileStating( ( "exactLine", 18m ) ) ) ).Layout.Pages[ 0 ].TextRuns;
+        Assert.Equal( [ 18d, 18d, 18d, 30d ], new[] { "Prvi", "Drugi", "Treci", "Cetvrti" }.Select( name => Math.Round( Baseline( name + "2" ) - Baseline( name + "1" ), 1 ) ) );
+        return;
+
+        double Baseline( string text ) => runs.Single( run => run.Text.Trim() == text ).Baseline;
+    }
 }
