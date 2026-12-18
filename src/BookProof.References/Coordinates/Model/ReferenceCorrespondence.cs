@@ -52,7 +52,7 @@ public sealed record ReferenceCorrespondence( Guid Id, ReferenceLocator From, Re
     // Deserialized input can contain nulls before the library validates it.
     private static bool AcceptsLocators( ReferenceLocator? from, ReferenceLocator? to, Func<string, ReferenceScheme?> schemes, bool parallel ) =>
         from is not null && to is not null && schemes( from.Scheme ) is { } first && schemes( to.Scheme ) is { } second &&
-        first.Id != second.Id && ( first.Work == second.Work ) != parallel && first.Accepts( from ) && second.Accepts( to );
+        first.Id != second.Id && first.Work == second.Work != parallel && first.Accepts( from ) && second.Accepts( to );
 
     private static long LocatorBytes( ReferenceLocator? locator ) => locator is null ? 0 :
         CitationLibrary.TextBytes( locator.Scheme ) + LabelBytes( locator.Start ) + LabelBytes( locator.End );
