@@ -11,9 +11,13 @@ public static class PrintEngine
 
     /// <summary>Lays out the pages and imposes the sheets of a snapshot with a profile, off the caller's thread; the snapshot and profile are only read.</summary>
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
-    public static async Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
+    public static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsync( book, profile, [], cancellationToken );
+
+    /// <summary>Lays out and imposes a print like <see cref="RenderAsync(BookSnapshot, PrintProfile, CancellationToken)"/> with the fonts a host bundles for a platform without installed fonts (#567).</summary>
+    /// <exception cref="OperationCanceledException">The token was canceled.</exception>
+    public static async Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintBundledFont> bundledFonts, CancellationToken cancellationToken )
     {
-        var output = await BookPrintService.RenderAsync( book, profile, cancellationToken ).ConfigureAwait( false );
+        var output = await BookPrintService.RenderAsync( book, profile, bundledFonts, cancellationToken ).ConfigureAwait( false );
         var imposed = await PrintImposer.ImposeAsync( output, profile, cancellationToken ).ConfigureAwait( false );
         var pages = output.Layout.Pages;
         return new( output.Pdf,

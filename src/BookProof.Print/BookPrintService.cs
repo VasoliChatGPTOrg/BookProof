@@ -27,11 +27,16 @@ public static class BookPrintService
     /// layout steps and between pages; the engine's own layout of the flow runs to its end once it has started.
     /// </summary>
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
-    public static Task<PrintOutput> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken = default )
+    public static Task<PrintOutput> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken = default ) =>
+        RenderAsync( book, profile, [], cancellationToken );
+
+    /// <summary>Renders the snapshot with the profile and the fonts a host bundles for a platform without installed fonts (#567).</summary>
+    /// <exception cref="OperationCanceledException">The token was canceled.</exception>
+    public static Task<PrintOutput> RenderAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintBundledFont> bundledFonts, CancellationToken cancellationToken = default )
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
-        return Task.Run( () => RenderOnWorkerAsync( book, profile, cancellationToken ), cancellationToken );
+        return Task.Run( () => RenderOnWorkerAsync( book, profile, bundledFonts.IsDefault ? [] : bundledFonts, cancellationToken ), cancellationToken );
     }
 
     /// <summary>
@@ -51,7 +56,7 @@ public static class BookPrintService
         return prepared.Book;
     }
 
-    private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
+    private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintBundledFont> bundledFonts, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         book = await PrepareAsync( book, profile, findings, cancellationToken );
@@ -140,7 +145,7 @@ public static class BookPrintService
         };
         page.Apply( options );
 
-        var context = new BookRenderContext( book, flow.BaseUri, styles, fonts.GenericFonts );
+        var context = await BookRenderContext.CreateAsync( book, flow.BaseUri, styles, fonts.GenericFonts, bundledFonts );
         var laidOut = await LabelGeneratedPagesAsync( new( book, styles, additions, running, context, options ), flow, findings, cancellationToken );
         flow = laidOut.Flow;
         using var document = laidOut.Document;
