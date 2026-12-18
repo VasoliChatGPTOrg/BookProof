@@ -44,11 +44,26 @@ public sealed partial class ProofingSuite
         var rule = request.IgnoreRule( issue );
         Assert.NotNull( rule );
         Assert.True( rule.Matches( issue ) );
-        Assert.True( rule.Matches( issue with { Range = new( 13, 3 ) } ) );
-        Assert.False( rule.Matches( issue with { Range = new( 14, 3 ) } ) );
-        Assert.False( rule.Matches( issue with { Path = "second.xhtml" } ) );
-        Assert.False( rule.Matches( issue with { Language = "fr" } ) );
-        Assert.Null( request.IgnoreRule( issue with { MatchText = null } ) );
+        Assert.True( rule.Matches( issue with
+        {
+            Range = new( 13, 3 )
+        } ) );
+        Assert.False( rule.Matches( issue with
+        {
+            Range = new( 14, 3 )
+        } ) );
+        Assert.False( rule.Matches( issue with
+        {
+            Path = "second.xhtml"
+        } ) );
+        Assert.False( rule.Matches( issue with
+        {
+            Language = "fr"
+        } ) );
+        Assert.Null( request.IgnoreRule( issue with
+        {
+            MatchText = null
+        } ) );
     }
 
     // #680. The module owns range edits while Core preserves their stored coordinates and fingerprint.

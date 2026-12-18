@@ -1,7 +1,6 @@
-using Vipl.BookProof.Proofing.Localization;
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Proofing.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Proofing.Tests;
