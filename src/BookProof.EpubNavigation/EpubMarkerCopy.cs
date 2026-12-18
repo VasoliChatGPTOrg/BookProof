@@ -104,13 +104,10 @@ public sealed class EpubMarkerCopy
         if ( elements.FirstOrDefault( element => element.Local == EpubElements.Metadata ) is not { } metadata )
             return;
 
-        var stated = elements
-            .Where( element => element.Local == EpubElements.Meta && element.Attribute( MarkupAttributes.Property, "" ) is not null && !element.Empty )
-            .Select( element => ( element.Attribute( MarkupAttributes.Property, "" )!, package[ element.OpenEnd .. element.CloseStart ].Trim() ) )
-            .ToHashSet();
         var written = string.Concat( _metadata
-            .Distinct()
-            .Where( item => !stated.Contains( item ) )
+            .Except( elements
+                .Where( element => element.Local == EpubElements.Meta && element.Attribute( MarkupAttributes.Property, "" ) is not null && !element.Empty )
+                .Select( element => ( Property: element.Attribute( MarkupAttributes.Property, "" )!, Value: package[ element.OpenEnd .. element.CloseStart ].Trim() ) ) )
             .Select( item => $"<{EpubElements.Meta} {MarkupAttributes.Property}=\"{XmlSyntax.EscapeAttribute( item.Property )}\">{XmlSyntax.EscapeText( item.Value )}</{EpubElements.Meta}>\n" ) );
         if ( written.Length == 0 )
             return;
@@ -123,8 +120,7 @@ public sealed class EpubMarkerCopy
     private static string Opened( string emptyTag, string content )
     {
         var open = emptyTag[ .. ^ 2 ].TrimEnd();
-        var name = open[ 1 .. ].Split( [ ' ', '\t', '\r', '\n' ], 2 )[ 0 ];
-        return $"{open}>{content}</{name}>";
+        return $"{open}>{content}</{open[ 1 .. ].Split( [ ' ', '\t', '\r', '\n' ], 2 )[ 0 ]}>";
     }
 
     private string PackageSource( IReadOnlyDictionary<string, string>? sources ) => _packagePath is not { } path ? ""
