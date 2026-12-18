@@ -1015,4 +1015,10 @@
   <data name="EditionComparisonColocatedBasis" xml:space="preserve">
     <value>Обе ознаке стоје на истом месту у тексту.</value>
   </data>
+  <data name="SourceCoordinatesOcrPages" xml:space="preserve">
+    <value>OCR је прочитао {0} страна без текстуалног слоја; {1} није могло да се прочита.</value>
+  </data>
+  <data name="SourceCoordinatesOcrUnavailable" xml:space="preserve">
+    <value>Тессерацт OCR није инсталиран, па стране без текстуалног слоја не могу да се прочитају.</value>
+  </data>
 </root>

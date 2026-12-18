@@ -199,6 +199,17 @@ read.
   evidence and place, verifies, corrects and adds labels, and opens a coordinate on its scan page with its anchored text selected in
   Code.
 
+
+### OCR for image-only scans (#686)
+
+The owner chose Tesseract (2026-12-18). `TesseractOcr` runs the `tesseract` command-line program found only in a system location
+(`/usr/bin`, `/usr/local/bin`, `/opt/homebrew/bin`, or `Program Files\Tesseract-OCR` on Windows; never through PATH) with the page image on
+standard input and hOCR on standard output, under a two-minute limit per page. `HocrReader` reads the hOCR without resolving its DTD into
+the page text and every word with its box as fractions of the page image and its confidence: the scan rectangle evidence of an image-only
+page. `ScanOcrFallback.CompleteAsync` reads only pages without a text layer and lists the pages it could not read; a page with text keeps
+it. `SourceCoordinateWorkbench.Ocr` gives scan import the engine, a page renderer and the Tesseract languages (`deu+lat`); its status says
+how many pages OCR read, and without Tesseract an image-only scan is refused with that reason. The host still has to pass a page renderer
+and the language choice from its dialog.
 ## Navigation and export (#608)
 
 Issue [#608](https://github.com/VasoliChatGPTOrg/BookProof/issues/608) finds locators in the revision, cites selections by them and

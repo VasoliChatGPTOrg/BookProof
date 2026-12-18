@@ -9,6 +9,12 @@ public sealed record SourceCoordinateRow( ReferenceCoordinateState State, string
 }
 
 /// <summary>
+/// What OCR needs to read a scan's pages that have no text layer (#686): the engine, a renderer of one PDF page as a PNG image (null when
+/// the page cannot be rendered) and the Tesseract languages of the scan, such as <c>deu+lat</c>.
+/// </summary>
+public sealed record ScanOcrSource( IScanOcr Engine, Func<int, CancellationToken, Task<ImmutableArray<byte>?>> PageImage, string Languages );
+
+/// <summary>
 /// The capture and verification operations of the source coordinates dialog (#607) on one session and one loaded scan. Every change is
 /// one <see cref="ReferenceProject.ChangeReferences"/> transaction against the library it was prepared from, so it is one Undo step and a
 /// stale library is refused; the scan bytes and its text layer are only read. Each operation answers with the status to show.
@@ -17,6 +23,12 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 {
     private readonly Book? _revision = session.Project.After;
     private readonly ImmutableArray<byte> _pdf = session.Project.PdfContent;
+
+    /// <summary>
+    /// The OCR fallback for pages without a text layer (#686), or null for none: then an image-only scan is refused as before. A page
+    /// that already has text keeps it.
+    /// </summary>
+    public ScanOcrSource? Ocr { get; init; }
 
     /// <summary>
     /// A page change can notify other editors and replace the chosen marker before text is revealed.
@@ -116,8 +128,9 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
             return ReferencesErrors.ReferenceSchemeNotFound;
         if ( ScanMarkerReader.ModeOf( definition ) == ScanMarkerMode.Unsupported )
             return ReferenceUiText.SourceCoordinatesUnsupported;
-        if ( text is not { HasText: true } layer )
-            return ReferenceUiText.SourceCoordinatesNoText;
+        var ( layer, ocrStatus ) = await TextLayerAsync( ct );
+        if ( layer is not { HasText: true } )
+            return string.Join( " ", new[] { ReferenceUiText.SourceCoordinatesNoText, ocrStatus }.Where( part => part.Length > 0 ) );
 
         var current = Library;
         var source = ReferenceCapture.SourceTitled( current, scanName ) ?? definition.Source;
@@ -130,7 +143,21 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
                 result.Count( ScanMarkerOutcome.AlreadyCaptured ),
                 result.Count( ScanMarkerOutcome.Confirmed ),
                 result.Count( ScanMarkerOutcome.Conflict ),
-                result.Markers.Count( marker => marker.Outcome == ScanMarkerOutcome.Added && marker.Placement != ScanMarkerPlacementStatus.Placed ) ) );
+                result.Markers.Count( marker => marker.Outcome == ScanMarkerOutcome.Added && marker.Placement != ScanMarkerPlacementStatus.Placed ) )
+                + ( ocrStatus.Length > 0 ? " " + ocrStatus : "" ) );
+    }
+
+    /// <summary>
+    /// The text layer to read markers from, with pages that have none read by <see cref="Ocr"/> where it is given and available, and the
+    /// status of that reading (empty when OCR did not run).
+    /// </summary>
+    private async Task<( PdfTextLayer? Layer, string Status )> TextLayerAsync( CancellationToken ct )
+    {
+        if ( text is null || Ocr is not { Engine.IsAvailable: true } ocr || text.Pages.All( page => !string.IsNullOrWhiteSpace( page ) ) )
+            return ( text, text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
+
+        var read = await ScanOcrFallback.CompleteAsync( text, ocr.PageImage, ocr.Engine, ocr.Languages, ct );
+        return ( read.Layer, ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
     }
 
     public string Verify( ReferenceCoordinate coordinate ) => Commit( Library, library => ReferenceCapture.Verify( library, coordinate.Id ),

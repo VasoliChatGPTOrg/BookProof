@@ -1,0 +1,141 @@
+using Vipl.BookProof.Core.Localization;
+using Xunit;
+
+namespace Vipl.BookProof.References.Tests;
+
+/// <summary>
+/// Issue #686 ("OCR fallback for image-only scans", "scan rectangle evidence"; owner decision of 2026-12-18: Tesseract): a scan page with
+/// no text layer is read by the Tesseract command-line program through its hOCR output, which also gives every word its box on the page.
+/// A page with text keeps it, a page that cannot be read stays empty and is reported, and without Tesseract capture says so.
+/// </summary>
+public sealed partial class ReferenceSuite
+{
+    private const string HocrPage = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+        <html xmlns="http://www.w3.org/1999/xhtml"><body>
+        <div class="ocr_page" id="page_1" title="image &quot;stdin&quot;; bbox 0 0 1000 2000; ppageno 0">
+        <span class="ocr_line" id="line_1_1" title="bbox 100 100 400 140">
+        <span class="ocrx_word" id="word_1_1" title="bbox 100 100 160 140; x_wconf 96">12</span></span>
+        <span class="ocr_line" id="line_1_2" title="bbox 100 200 900 240">
+        <span class="ocrx_word" id="word_1_2" title="bbox 100 200 140 240; x_wconf 91">A</span>
+        <span class="ocrx_word" id="word_1_3" title="bbox 150 200 220 240; x_wconf 88">19</span>
+        <span class="ocrx_word" id="word_1_4" title="bbox 240 200 400 240">Die</span></span>
+        </div></body></html>
+        """;
+
+    // hOCR is read without resolving its DTD: lines become lines of text, and every word keeps its box as fractions of the page and its
+    // confidence where stated; a document without a page box or words, and one that is not XML, read as nothing rather than as a page.
+    [ Fact( DisplayName = "Tesseract hOCR is read into the page text with each word's box as fractions of the page and its confidence" ) ]
+    public void HocrWords()
+    {
+        var page = Assert.IsType<OcrPage>( HocrReader.Read( HocrPage ) );
+        Assert.Equal( "12\nA 19 Die", page.Text );
+        Assert.Equal( new OcrWord( "19", 0.15, 0.1, 0.07, 0.02, 88 ), page.Words[ 2 ] );
+        Assert.Null( page.Words[ 3 ].Confidence );
+        Assert.Null( HocrReader.Read( "<html><body><div class=\"ocr_page\" title=\"bbox 0 0 10 10\"></div></body></html>" ) );
+        Assert.Null( HocrReader.Read( "not hOCR" ) );
+    }
+
+    // Only pages without text are read: a page with a text layer is never sent to OCR, a page the renderer cannot produce or the engine
+    // cannot read stays empty and is listed, and the language list must be Tesseract codes.
+    [ Fact( DisplayName = "OCR fills only the pages without a text layer and lists the pages it could not read" ) ]
+    public async Task OcrFillsEmptyPages()
+    {
+        var engine = new ScriptedOcr( new Dictionary<int, string>
+        {
+            [ 10 ] = "13\nA 34l Text"
+        } );
+        PdfTextLayer layer = new( [ "12\nA 19 Die", "", " ", "" ] );
+        var result = await ScanOcrFallback.CompleteAsync( layer,
+            ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 3 ? null : ImmutableArray.Create( ( byte ) ( page * 10 ) ) ),
+            engine,
+            "deu+lat",
+            TestContext.Current.CancellationToken );
+        Assert.Equal( [ "12\nA 19 Die", "13\nA 34l Text", " ", "" ], result.Layer.Pages );
+        Assert.Equal( [ 10, 20 ], engine.Read );
+        Assert.Equal( [ 2, 3 ], result.Unreadable );
+        Assert.True( result.Recognized[ 1 ] is { Text: "13\nA 34l Text" } && result.Recognized[ 0 ] is null );
+        await Assert.ThrowsAsync<ArgumentException>( () => ScanOcrFallback.CompleteAsync( layer, ( _, _ ) => Task.FromResult<ImmutableArray<byte>?>( null ), engine, "German",
+            TestContext.Current.CancellationToken ) );
+    }
+
+    // Tesseract is looked up only in system locations, never on PATH, and an engine without the program reads nothing.
+    [ Fact( DisplayName = "Tesseract is found only in system locations, and without it no page is read" ) ]
+    public async Task TesseractLocation()
+    {
+        if ( !OperatingSystem.IsWindows() )
+        {
+            Assert.Equal( "/usr/local/bin/tesseract", TesseractOcr.FindTool( path => path == "/usr/local/bin/tesseract" ) );
+        }
+
+        Assert.Null( TesseractOcr.FindTool( _ => false ) );
+        var missing = new TesseractOcr( null );
+        Assert.False( missing.IsAvailable );
+        Assert.Null( await missing.RecognizeAsync( [ 1, 2, 3 ], "eng", TestContext.Current.CancellationToken ) );
+    }
+
+    // Capture with OCR: an image-only first page read by OCR yields the same coordinates as the same page with a text layer, the status
+    // says how many pages OCR read; without Tesseract an image-only scan is refused with the reason.
+    [ Fact( DisplayName = "Scan import reads image-only pages through OCR as it reads a text layer, and says when Tesseract is missing" ) ]
+    public async Task OcrScanImport()
+    {
+        var scan = ScanIdentity( CaptureScanBytes );
+        var ocrText = KantScan.Pages[ 0 ];
+        var withText = await ImportedCoordinates( KantScan, null );
+        var engine = new ScriptedOcr( new Dictionary<int, string>
+        {
+            [ 7 ] = ocrText
+        } );
+        var withOcr = await ImportedCoordinates( new( [ "", .. KantScan.Pages[ 1 .. ] ] ),
+            new( engine, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" ) );
+        Assert.Equal( withText.Coordinates, withOcr.Coordinates );
+        Assert.EndsWith( ErrorText.Format( ReferenceUiText.SourceCoordinatesOcrPages, 1, 0 ), withOcr.Status, StringComparison.Ordinal );
+
+        var unavailable = await ImportedCoordinates( new( [ "", "" ] ), new( new TesseractOcr( null ), ( _, _ ) => Task.FromResult<ImmutableArray<byte>?>( null ), "deu" ) );
+        Assert.Equal( $"{ReferenceUiText.SourceCoordinatesNoText} {ReferenceUiText.SourceCoordinatesOcrUnavailable}", unavailable.Status );
+        return;
+
+        async Task<( ImmutableArray<ReferenceCoordinate> Coordinates, string Status )> ImportedCoordinates( PdfTextLayer layer, ScanOcrSource? ocr )
+        {
+            var session = new EditingSession( new()
+            {
+                After = await ReferenceBook()
+            } );
+            session.ChangeReferences( session.Project.References, CaptureDefinitions() );
+            SourceCoordinateWorkbench workbench = new( session, scan, "meiner.pdf", layer, 1 )
+            {
+                Ocr = ocr
+            };
+            var status = await workbench.ImportAsync( KantA.Id, ct: TestContext.Current.CancellationToken );
+            return ( [ .. session.Project.References.Coordinates.Select( coordinate => coordinate with
+            {
+                Id = Guid.Empty
+            } ) ], status );
+        }
+    }
+
+    // A real Tesseract run where the program is installed: bytes that are no image make the program fail, which the engine reports as an
+    // unread page instead of throwing. Skipped where Tesseract is absent (it is not installed in the CI images yet).
+    [ Fact( DisplayName = "An installed Tesseract reports an unreadable image as an unread page" ) ]
+    public async Task InstalledTesseract()
+    {
+        var engine = TesseractOcr.Installed();
+        Assert.SkipUnless( engine.IsAvailable, "Tesseract is not installed in a system location." );
+        Assert.Null( await engine.RecognizeAsync( [ 0, 1, 2 ], "eng", TestContext.Current.CancellationToken ) );
+    }
+
+    /// <summary>An OCR engine that answers from a table keyed by the first byte of the page image and records the pages it was asked to read.</summary>
+    private sealed class ScriptedOcr( IReadOnlyDictionary<int, string> pages ) : IScanOcr
+    {
+        public List<int> Read { get; } = [];
+
+        public bool IsAvailable => true;
+
+        public Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default )
+        {
+            Read.Add( image[ 0 ] );
+            return Task.FromResult( pages.TryGetValue( image[ 0 ], out var text ) ? new OcrPage( text, [] ) : null );
+        }
+    }
+}
