@@ -45,4 +45,33 @@ public sealed partial class ReferenceSuite
         Assert.Empty( style.Findings );
         Assert.Equal( [ "Jovanović, Ilić, and Ђорђевић", "Jovanović et al.", "Petrović and Žić", "Nikolić", "Jovanović et al." ], rendering.Citations.Select( citation => citation.Text ) );
     }
+
+    private const string CslYearSuffixFixture = """
+        [{"id":"A1","type":"book","title":"A","issued":{"date-parts":[[2000]]},"author":[{"family":"Doe","given":"John"}]},
+         {"id":"A2","type":"book","title":"B","issued":{"date-parts":[[2000]]},"author":[{"family":"Doe","given":"John"}]},
+         {"id":"A3","type":"book","title":"C","issued":{"date-parts":[[2000]]},"author":[{"family":"Doe","given":"John"}]},
+         {"id":"A4","type":"book","title":"D","issued":{"date-parts":[[2001]]},"author":[{"family":"Doe","given":"John"}]},
+         {"id":"R1","type":"book","title":"E","issued":{"date-parts":[[2000]]},"author":[{"family":"Roe","given":"Richard"}]}]
+        """;
+
+    // Issue #687 (transferred #391 open point "collapse=\"year-suffix\" is still reported as a finding"; CSL 1.0.2 "Cite Collapsing"):
+    // year-suffix renders only the suffix of a cite whose year repeats the cite before it in a group, joined by the
+    // year-suffix delimiter, year-suffix-ranged joins three or more consecutive suffixes with an en dash while two stay apart
+    // (suffixes go to the cited items only, so A1 and A3 are a and b), and a cite with a
+    // locator is never shortened, with the after-collapse delimiter after it.
+    [ Theory( DisplayName = "collapse year-suffix renders repeated years as their suffixes, and year-suffix-ranged joins consecutive ones" ) ]
+    [ InlineData( "year-suffix", "A1 A2 A3 A4 R1", "(Doe 2000a, b, c, 2001; Roe 2000)" ) ]
+    [ InlineData( "year-suffix-ranged", "A1 A2 A3 A4 R1", "(Doe 2000a–c, 2001; Roe 2000)" ) ]
+    [ InlineData( "year-suffix-ranged", "A1 A3 R1", "(Doe 2000a, b; Roe 2000)" ) ]
+    [ InlineData( "year-suffix", "A1 A2:5 A3", "(Doe 2000a, 2000b, 5; 2000c)" ) ]
+    public void YearSuffixCollapsing( string collapse, string cited, string expected )
+    {
+        const string layout = """<group delimiter=" "><names variable="author"><name form="short"/></names><date variable="issued"><date-part name="year"/></date></group><text variable="locator" prefix=", "/>""";
+        var style = CslStyle.Parse( CslStyleSource( layout, citationAttributes: $"""disambiguate-add-year-suffix="true" collapse="{collapse}" year-suffix-delimiter=", " """ )
+            .Replace( "<layout>", """<layout prefix="(" suffix=")" delimiter="; ">""", StringComparison.Ordinal ), ct: TestContext.Current.CancellationToken );
+        CslCite[] cites = [ .. cited.Split( ' ' ).Select( cite => cite.Split( ':' ) is [ var id, var locator ] ? new CslCite( id, locator, "page" ) : new CslCite( cite ) ) ];
+        var rendering = RenderCsl( style, [ new CslCluster( "c", [ .. cites ] ) ], json: CslYearSuffixFixture );
+        Assert.Empty( style.Findings );
+        Assert.Equal( expected, rendering.Citations.Single().Text );
+    }
 }

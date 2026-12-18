@@ -60,6 +60,8 @@ internal static class CslVocabulary
 
     /// <summary>The citation collapse value that suppresses repeated names in a cite group, keeping each cite's year.</summary>
     internal const string YearCollapse = "year";
+    internal const string YearSuffixCollapse = "year-suffix";
+    internal const string YearSuffixRangedCollapse = "year-suffix-ranged";
 
     /// <summary>The givenname-disambiguation-rule that expands names only in ambiguous cites; the default rule.</summary>
     internal const string ByCiteRule = "by-cite";
@@ -175,7 +177,7 @@ internal static class CslVocabulary
         [ "disambiguate-add-names" ] = [ "true", "false" ],
         [ "disambiguate-add-givenname" ] = [ "true", "false" ],
         [ "givenname-disambiguation-rule" ] = [ "all-names", "all-names-with-initials", .. PrimaryNameRules, ByCiteRule ],
-        [ "collapse" ] = [ CitationNumber, YearCollapse ],
+        [ "collapse" ] = [ CitationNumber, YearCollapse, YearSuffixCollapse, YearSuffixRangedCollapse ],
         [ "subsequent-author-substitute-rule" ] = [ .. CslAuthorSubstitution.Rules ],
         [ "hanging-indent" ] = [ "true", "false" ],
         [ "second-field-align" ] = [ "flush", "margin" ],

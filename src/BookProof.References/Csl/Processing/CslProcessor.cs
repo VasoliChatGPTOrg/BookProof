@@ -271,7 +271,7 @@ public static class CslProcessor
                 {
                     states = SortCites( states, sort );
                 }
-                var segments = CslCiteGrouping.Join( _style.Citation, layout[ "delimiter" ], [ .. states.Select( ClusterCite ) ], _evaluator.Numbers );
+                var segments = CslCiteGrouping.Join( _style.Citation, layout[ "delimiter" ], [ .. states.Select( ClusterCite ) ], _evaluator.Numbers, _evaluator.YearSuffixes );
                 if ( states.Count > 0 && CslOutput.IsEmpty( segments ) )
                 {
                     _findings.Add( CslFindingKind.EmptyOutput, cluster.Id );

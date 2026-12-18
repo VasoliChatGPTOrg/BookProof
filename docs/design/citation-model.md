@@ -256,8 +256,12 @@ match; partial-each replaces the leading matching names and partial-first only t
 et-al-subsequent-use-first options of the style or the citation replace et-al-min and et-al-use-first in every cite of an
 item cited before, ibid included.
 
-Not supported, and reported as findings when a style uses them: year-suffix and year-suffix-ranged collapsing and any
-element or attribute outside CSL 1.0.2. The
+Collapsing by year suffix (#687) renders, in a group of cites with the same names, only the year suffix of a cite whose
+year repeats the cite before it, joined by the year-suffix delimiter (the layout delimiter by default);
+year-suffix-ranged joins three or more consecutive suffixes with an en dash, as citation numbers are. A cite with a
+locator or affixes is never shortened.
+
+Not supported, and reported as findings when a style uses them: any element or attribute outside CSL 1.0.2. The
 processor does not generate the citation-label variable, renders the disambiguate condition all at once rather than one
 element at a time, and keeps page numbers with letter prefixes and roman ranges in the format they are written in. The cases of
 the official CSL test suite that the Core tests transcribe are named in `CoreSuite.CslDisambiguation.cs`. A dependent

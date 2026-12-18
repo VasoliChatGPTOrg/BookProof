@@ -331,16 +331,17 @@ public sealed partial class ReferenceSuite
     // Issue #391 (report unsupported CSL instead of dropping output silently; document processor limitations): each element,
     // attribute and value outside the supported vocabulary is a finding with its style line, while the supported parts of the
     // same layout still render. Given-name disambiguation, year collapsing and the Chicago page ranges are supported now, so
-    // the style asks for year-suffix-ranged collapsing, which the processor still reports. Issue #687 (transferred #391 open
-    // point) made subsequent-author-substitute supported, so the bibliography now states a rule value CSL does not define,
-    // which is reported instead of the attribute; et-al-subsequent-min stays unsupported on cs:name, where CSL does not allow it.
+    // the style asked for year-suffix-ranged collapsing. Issue #687 (transferred #391 open point) made year-suffix-ranged
+    // collapsing and subsequent-author-substitute supported, so the citation and the bibliography now state values CSL does
+    // not define (collapse="year-ranged", an unknown substitute rule), which are reported on the same lines instead;
+    // et-al-subsequent-min stays unsupported on cs:name, where CSL does not allow it.
     [ Fact( DisplayName = "CSL reports unsupported style elements, attributes and values with their lines and renders the rest" ) ]
     public void UnsupportedFeatures()
     {
         var style = CslStyle.Parse( """
                                             <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" page-range-format="chicago">
                                               <info><title>Unsupported</title></info>
-                                              <citation disambiguate-add-givenname="true" collapse="year-suffix-ranged">
+                                              <citation disambiguate-add-givenname="true" collapse="year-ranged">
                                                 <layout delimiter="; ">
                                                   <text variable="title" vertical-align="sup" text-case="reverse"/>
                                                   <intext/>
@@ -350,7 +351,7 @@ public sealed partial class ReferenceSuite
                                               <bibliography subsequent-author-substitute="———" subsequent-author-substitute-rule="partial-all"><layout><text variable="title"/></layout></bibliography>
                                             </style>
                                             """, ct: TestContext.Current.CancellationToken );
-        SameTexts( style.Findings.Select( finding => $"{finding.Kind} {finding.Subject} {finding.Line}" ), "UnsupportedValue citation/@collapse=year-suffix-ranged 3", "UnsupportedValue text/@text-case=reverse 5", "UnsupportedElement intext 6", "UnsupportedAttribute name/@et-al-subsequent-min 7", "UnsupportedValue bibliography/@subsequent-author-substitute-rule=partial-all 10" );
+        SameTexts( style.Findings.Select( finding => $"{finding.Kind} {finding.Subject} {finding.Line}" ), "UnsupportedValue citation/@collapse=year-ranged 3", "UnsupportedValue text/@text-case=reverse 5", "UnsupportedElement intext 6", "UnsupportedAttribute name/@et-al-subsequent-min 7", "UnsupportedValue bibliography/@subsequent-author-substitute-rule=partial-all 10" );
         SameText( style.Findings[ 2 ].Message, ErrorText.Format( ReferenceUiText.CslFindingUnsupportedElement, "intext", 6 ) );
         var rendering = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "nikolic2020a" ) ) ] );
         Assert.True( rendering.Findings.Take( style.Findings.Length ).SequenceEqual( style.Findings ) );
