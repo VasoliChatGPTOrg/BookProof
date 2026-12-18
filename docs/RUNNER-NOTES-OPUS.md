@@ -25,6 +25,21 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (morning, later) — #393 handoff checks mapped to existing tests
+
+- The c53f2713 handoff on #393 asks for insertion and replacement with a cited subset, explicit uncited items and a
+  manual bibliography, stable IDs, deduplication, default validation, undo, and atomic spine, manifest and navigation
+  updates. The References suite already states each of these at f144499c6:
+  - cited subset, uncited records and no duplicate: `ReferenceSuite.BibliographyGeneration.cs:96` (`CitedSources`,
+    `GeneratedList`), stable and reserved IDs: `ReservedIds`, default validation: `DefaultValidation`;
+  - manual bibliography: `ImportedBibliography`, `BibliographyDetection`, refused generation: `RefusedGeneration`;
+  - undo and duplicate placement: `ReferenceSuite.Bibliography.cs:127`;
+  - new resource, spine, manifest and navigation: `ReferenceSuite.BibliographySettings.cs` (`SeparateDocument`,
+    `EpubNavigationAndUndo`, `SynchronizedXhtmlAndNcx`, `LegacyNcxIdentity`).
+- What remains is the integrated GUI job on a SHA that contains them, which this runner cannot start.
+  The issues with a c53f2713 handoff (#393, #444, #464, #470, #588, #602) and the TD items TD-81, TD-83, TD-85, TD-86
+  are in the same state: implemented on main and waiting for a dispatched integration run.
+
 ## 2026-12-18 (morning) — Integration InspectCode findings fixed ahead of the next dispatch
 
 - **Why.** No completed run has reached the integration InspectCode job (hint severity, zero findings) since the
