@@ -1,5 +1,5 @@
-using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.StyleEngine.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;

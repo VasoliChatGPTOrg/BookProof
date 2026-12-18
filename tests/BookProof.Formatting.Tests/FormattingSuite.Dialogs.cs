@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -9,7 +10,7 @@ using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 using Xunit;
 
-[ assembly: Avalonia.Headless.AvaloniaTestIsolation( Avalonia.Headless.AvaloniaTestIsolationLevel.PerTest ) ]
+[ assembly: AvaloniaTestIsolation( AvaloniaTestIsolationLevel.PerTest ) ]
 
 namespace Vipl.BookProof.Formatting.Tests;
 
