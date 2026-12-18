@@ -19,8 +19,8 @@ public sealed record ProofingScope( EditingSession Session, Book Book, long Vers
             issue.Language,
             Kind,
             Kind == ProofingScopeKind.Book ? null : issue.Path,
-            Selection is { } selected ? Math.Min( selected.Anchor, selected.Active ) : null,
-            Selection is { } selection ? Math.Max( selection.Anchor, selection.Active ) : null,
+            Selection is null ? null : Math.Min( Selection.Anchor, Selection.Active ),
+            Selection is null ? null : Math.Max( Selection.Anchor, Selection.Active ),
             issue.Kind );
     }
 

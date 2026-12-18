@@ -99,12 +99,11 @@ public sealed partial class FormattingGallery
     private ContextMenu StyleContextMenu( NamedStyle style, List<( string Id, Control Control )> commands )
     {
         var menu = new ContextMenu();
-        foreach ( var definition in StyleActions( style ) )
+        foreach ( var ( command, title ) in StyleActions( style ) )
         {
-            var command = definition.Id;
             var item = new MenuItem
             {
-                Header = definition.Title,
+                Header = title,
                 Tag = command
             };
             host.TrackStyleItem( command, item );

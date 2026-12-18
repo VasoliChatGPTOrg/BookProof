@@ -18,18 +18,6 @@ public sealed class StyleOptimizationWorkflow( IStyleLibraryHost host,
         if ( settings is null || !work.IsCurrent || !_targets.IsCurrent( context ) )
             return;
 
-        bool CanContinue()
-        {
-            if ( !work.IsCurrent )
-                return false;
-            if ( _targets.IsCurrent( context )
-                && ( settings.Scope == StyleOptimizationScope.EntireEpub || path is not null && path == host.ActiveRevisionPath )
-                && ( settings.Scope != StyleOptimizationScope.Selection || selected && selectionCurrent() ) )
-                return true;
-            host.Report( FormattingText.BookStyleTargetChanged );
-            return false;
-        }
-
         if ( !CanContinue() )
             return;
         StyleOptimizationPreview preview;
@@ -48,6 +36,19 @@ public sealed class StyleOptimizationWorkflow( IStyleLibraryHost host,
         if ( work.IsCurrent )
         {
             await _targets.CompleteAsync( context, ControlsText.Format( FormattingText.OptimizationApplied, files.Length ), structureChanged: false );
+        }
+        return;
+
+        bool CanContinue()
+        {
+            if ( !work.IsCurrent )
+                return false;
+            if ( _targets.IsCurrent( context )
+                && ( settings.Scope == StyleOptimizationScope.EntireEpub || path is not null && path == host.ActiveRevisionPath )
+                && ( settings.Scope != StyleOptimizationScope.Selection || selected && selectionCurrent() ) )
+                return true;
+            host.Report( FormattingText.BookStyleTargetChanged );
+            return false;
         }
     } );
 }

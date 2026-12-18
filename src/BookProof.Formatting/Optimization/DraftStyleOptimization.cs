@@ -16,30 +16,33 @@ public sealed class DraftStyleOptimization
 
 public static partial class StyleOptimization
 {
-    /// <summary>Analyzes one changed paragraph range on a worker. Only already persisted generated rules may be reused.</summary>
-    public static async Task<DraftStyleOptimization?> PreviewDraftStyleOptimizationAsync( this EditingSession session, SourceBuffer buffer, CancellationToken ct = default )
+    extension( EditingSession session )
     {
-        if ( buffer.Side != BookSide.Revision || buffer.ReadOnly || !buffer.Modified || buffer.Error is not null
-            || !session.Buffers.Contains( buffer ) || buffer.LatestDraftChange is not { } change || session.Project.After is not { IsEpub: true } book
-            || book.FindDocument( buffer.Path ) is null || session.Buffers.Any( entry => entry.Modified && entry.Path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) ) )
-            return null;
-        GeneratedStyleSheet? layer;
-        try
+        /// <summary>Analyzes one changed paragraph range on a worker. Only already persisted generated rules may be reused.</summary>
+        public async Task<DraftStyleOptimization?> PreviewDraftStyleOptimizationAsync( SourceBuffer buffer, CancellationToken ct = default )
         {
-            layer = GeneratedStyleSheet.Existing( book, ct );
+            if ( buffer.Side != BookSide.Revision || buffer.ReadOnly || !buffer.Modified || buffer.Error is not null
+                || !session.Buffers.Contains( buffer ) || buffer.LatestDraftChange is not { } change || session.Project.After is not { IsEpub: true } book
+                || book.FindDocument( buffer.Path ) is null || session.Buffers.Any( entry => entry.Modified && entry.Path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) ) )
+                return null;
+            GeneratedStyleSheet? layer;
+            try
+            {
+                layer = GeneratedStyleSheet.Existing( book, ct );
+            }
+            catch ( InvalidDataException )
+            {
+                // Edited catalog metadata remains author source; only the explicit command reports the refusal.
+                return null;
+            }
+            if ( layer is null )
+                return null;
+            var stamp = new RevisionDraftStamp( session );
+            var file = await layer.PreviewDraftAsync( buffer.Path, buffer.Draft, change, session.Project.Profile, ct ).ConfigureAwait( false );
+            return file is null ? null : new( file, stamp, buffer );
         }
-        catch ( InvalidDataException )
-        {
-            // Edited catalog metadata remains author source; only the explicit command reports the refusal.
-            return null;
-        }
-        if ( layer is null )
-            return null;
-        var stamp = new RevisionDraftStamp( session );
-        var file = await layer.PreviewDraftAsync( buffer.Path, buffer.Draft, change, session.Project.Profile, ct ).ConfigureAwait( false );
-        return file is null ? null : new( file, stamp, buffer );
-    }
 
-    public static bool ApplyDraftStyleOptimization( this EditingSession session, DraftStyleOptimization result )
-        => result.Stamp.TryNormalizeDraft( session, result.Buffer, result.File );
+        public bool ApplyDraftStyleOptimization( DraftStyleOptimization result )
+            => result.Stamp.TryNormalizeDraft( session, result.Buffer, result.File );
+    }
 }
