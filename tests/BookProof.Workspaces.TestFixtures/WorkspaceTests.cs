@@ -44,7 +44,7 @@ public abstract class WorkspaceTests( IBookProofModule module, WorkspaceDescript
         Assert.Equal( offersValidation, layout.Optional.Contains( StudioRibbonTab.Validation ) );
     }
 
-    public static TheoryData<StudioRibbonTab> SavedTabs => new( Enum.GetValues<StudioRibbonTab>() );
+    public static TheoryData<StudioRibbonTab> SavedTabs => [ .. Enum.GetValues<StudioRibbonTab>() ];
 
     // #647. Preserve every saved tab including aliases and the fallback for unavailable pages.
     [ Theory ]

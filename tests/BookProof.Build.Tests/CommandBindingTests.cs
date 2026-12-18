@@ -29,11 +29,13 @@ public sealed class CommandBindingTests
     [ InlineData( "Log( \"router.Register( command.Id, Run );\" );" ) ]
     public void ALookalikeDoesNotProveRegistration( string body )
     {
-        static string Host( string code, string table = "Commands" ) =>
-            $"class Host {{ void Install() {{ foreach (var command in {table}) {{ {code} }} }} }}";
         const string bind = "router.Register( command.Id, Run );";
         var expected = Assert.Single( CommandBindings.Registrations( Host( bind ) ) );
         Assert.DoesNotContain( expected, CommandBindings.Registrations( Host( body ) ) );
         Assert.DoesNotContain( expected, CommandBindings.Registrations( Host( bind, "Commands.Skip(1)" ) ) );
+        return;
+
+        static string Host( string code, string table = "Commands" ) =>
+            $"class Host {{ void Install() {{ foreach (var command in {table}) {{ {code} }} }} }}";
     }
 }

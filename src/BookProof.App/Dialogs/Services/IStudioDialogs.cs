@@ -17,6 +17,4 @@ internal interface IStudioDialogs :
     IReviewDialogs<Window>,
     IRichContentDialogs<Window>,
     IShellDialogs<Window>,
-    ISourceEditingDialogs<Window>
-{
-}
+    ISourceEditingDialogs<Window>;

@@ -66,7 +66,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         // #647 and #671. The shared settings survive without Code and Compare. Absent owners contribute no actions.
         var menu = services.GetServices<MenuPlacement>().Select( entry => entry.Command ).ToArray();
         Check( menu.Contains( "document-view-preferences" ) && !menu.Contains( "source-view-preferences" ) );
-        Check( !services.GetServices<MenuPlacementFactory>().Select( create => create( text.Lookup ) ).Any( entry => entry.Command == "mode-compare" ) );
+        Check( services.GetServices<MenuPlacementFactory>().Select( create => create( text.Lookup ) ).All( entry => entry.Command != "mode-compare" ) );
         var registry = new WorkspaceRegistry( services.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), manifest.StartWorkspace );
         Check( registry.Choices.Single().Kind == WorkspaceKind.Reading );
         var saved = new WorkspaceState
@@ -75,7 +75,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         };
         var layout = registry.Current( saved );
         Check( saved.Workspace == WorkspaceKind.Print );
-        Check( layout.Kind == WorkspaceKind.Reading && layout.First == StudioRibbonTab.Reading );
+        Check( layout is { Kind: WorkspaceKind.Reading, First: StudioRibbonTab.Reading } );
         Check( layout.Arrangement == EditingArrangement.Reading && layout.Offers( StudioRibbonTab.Annotations ) );
         return layout;
     }
@@ -141,16 +141,22 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             var book = await ChapterBook( ( chapter, $"<p>{passage}</p>" ) );
             var full = new ReviewProject
             {
-                After = book
-            };
-            full.Workspace.Mode = WorkMode.Edit;
-            full.Workspace.Workspace = WorkspaceKind.Print;
-            full.Workspace.Surfaces[ WorkspaceKind.Print ] = new()
-            {
-                Layout = WorkspaceLayoutKind.Edit,
-                Preset = new()
+                After = book,
+                Workspace =
                 {
-                    NavigatorPinned = true
+                    Mode = WorkMode.Edit,
+                    Workspace = WorkspaceKind.Print,
+                    Surfaces =
+                    {
+                        [ WorkspaceKind.Print ] = new()
+                        {
+                            Layout = WorkspaceLayoutKind.Edit,
+                            Preset = new()
+                            {
+                                NavigatorPinned = true
+                            }
+                        }
+                    }
                 }
             };
             var data = JsonElement.Parse( """{"label":"Штампа","pages":[1,2]}""" );
@@ -261,7 +267,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( note is { ReferencePath: chapter, ReferenceId: "ref", NotePath: notes, NoteId: "note", Kind: NoteKind.Endnote, Problem: NoteProblem.None } );
         var buffer = session.Open( BookSide.Original, note.NotePath! );
         Check( buffer is { ReadOnly: true, Modified: false } && buffer.Draft.Contains( note.Text, StringComparison.Ordinal ) );
-        Check( !session.HasDrafts && !session.CanUndo );
+        Check( session is { HasDrafts: false, CanUndo: false } );
     }
 
     internal static async Task FollowPageAsync()
@@ -334,7 +340,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         {
             Check( !files.Contains( excluded + ".dll" ), excluded );
         }
-        Check( !files.Any( file => file?.Contains( "pdfium", StringComparison.OrdinalIgnoreCase ) == true ) );
+        Check( files.All( file => file?.Contains( "pdfium", StringComparison.OrdinalIgnoreCase ) != true ) );
         return Task.CompletedTask;
     }
 }

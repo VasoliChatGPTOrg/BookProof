@@ -44,15 +44,15 @@ public sealed partial class StudioWindow
 
         public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )
         {
-            ImageAsset? asset = null;
-            if ( choice.Import )
+            if ( !choice.Import )
             {
-                var file = await window.Storage.PickAsync( window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
-                if ( file is null )
-                    return null;
-                asset = await window.Storage.ReadImageAsync( file, CancellationToken.None );
+                return () => session.SetCoverAsync( choice.Path, null );
             }
 
+            var file = await window.Storage.PickAsync( window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
+            if ( file is null )
+                return null;
+            var asset = await window.Storage.ReadImageAsync( file, CancellationToken.None );
             return () => session.SetCoverAsync( choice.Path, asset );
         }
     }

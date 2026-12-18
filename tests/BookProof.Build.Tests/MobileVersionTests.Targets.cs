@@ -58,6 +58,7 @@ public sealed partial class MobileVersionTests
         var manifest = Value( plist.Root!.Element( "dict" )!, "UIApplicationSceneManifest" );
         Assert.Equal( "dict", manifest.Name.LocalName );
         Assert.Equal( "false", Value( manifest, "UIApplicationSupportsMultipleScenes" ).Name.LocalName );
+        return;
 
         static XElement Value( XElement dictionary, string key ) =>
             dictionary.Elements( "key" ).Single( entry => entry.Value == key ).ElementsAfterSelf().First();

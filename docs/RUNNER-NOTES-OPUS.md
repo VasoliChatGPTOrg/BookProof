@@ -25,6 +25,30 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (morning) — Integration InspectCode findings fixed ahead of the next dispatch
+
+- **Why.** No completed run has reached the integration InspectCode job (hint severity, zero findings) since the
+  module split. A local full-solution run (`--no-swea`, so solution-wide findings such as unused public members are
+  not covered) reported 151 findings. The integrated cleanup only removes redundancies (usings, qualifiers,
+  parentheses, casts, IDE0001/2/4/5/47), so every other finding would fail that job.
+- **Fixed by hand** in App, Build.Tests, Architecture.Tests, the Reading and DocumentModel contract suites,
+  Preparation.Tests, Workspaces.TestFixtures and the Catalogs, ModuleBuild and Packaging tools: async overloads with
+  the test cancellation token, single enumeration, local functions after an explicit `return`/`yield break`,
+  collection expressions, patterns, switch statements, method groups, inverted guards, `field` storage, an empty
+  interface body, an unused ribbon helper and a member that hid the outer `PaneFor` (now an explicit interface
+  implementation). No assertion changed; tests only had their mechanics restructured.
+- **#686 wiring.** The reference locator command now opens the workbench through `ReferenceLocatorRequest.OpenAsync`,
+  so the reference maps are built off the UI thread before the dialog opens. 5036bdf63 left this to the App owner.
+- **Kept on purpose.** `ZoomTarget.Path` (NotAccessedPositionalProperty) stays: `DocumentCommand` compares the
+  focused target by record equality, and the path is what makes a target from another document stale. Two CS8602
+  reports at `StudioWindow.cs:113/179` are not compiler diagnostics (the Release build is clean) and were not changed.
+  The xUnit1051 reports in Lexicon.Tests and ReviewEngine.Tests need an internal or private overload; both module
+  jobs passed in build 2345, so they were left.
+- **Verification.** Release build of `BookProof.slnx` with no warnings; Build.Tests 524/524, Architecture.Tests
+  71/71, Preparation.Tests 90/90, Reading.Contracts 6/6, DocumentModel.Contracts 4/4, the twelve Workspaces test
+  projects all pass, the GUI suite passes 886/886 in four local shards, the duplicate code check is unchanged
+  (224 test blocks, 12,468 tokens) and the style tool formatted the changed files.
+
 ## 2026-12-18 (01:00) — Build 2345 findings and the duplicate code check
 
 - **Build 2345** (`c08ff441`) failed only in Formatting and Proofing analysis (InspectCode, tests) and the composition

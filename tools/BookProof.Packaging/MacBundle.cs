@@ -66,7 +66,7 @@ internal sealed class MacBundle( string root, string staging )
     private string Checksum( string file )
     {
         var name = Path.GetRelativePath( staging, file );
-        var escaped = name.Replace( "\\", "\\\\", StringComparison.Ordinal ).Replace( "\n", "\\n", StringComparison.Ordinal );
+        var escaped = name.Replace( "\\", @"\\", StringComparison.Ordinal ).Replace( "\n", "\\n", StringComparison.Ordinal );
         return ( name == escaped ? "" : "\\" ) + DesktopPackage.Digest( file ) + "  " + escaped;
     }
 }

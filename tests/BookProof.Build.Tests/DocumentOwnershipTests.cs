@@ -27,13 +27,14 @@ public sealed class DocumentOwnershipTests
 
                 foreach ( var node in Statements( Repository.Parse( module, relative ) ) )
                 {
-                    if ( node is AssignmentExpressionSyntax assignment && WritesSelection( assignment ) )
+                    switch ( node )
                     {
-                        writers.Add( module + "/" + relative );
-                    }
-                    if ( node is InvocationExpressionSyntax invocation && CallsRefresh( invocation ) )
-                    {
-                        callers.Add( module + "/" + relative );
+                        case AssignmentExpressionSyntax assignment when WritesSelection( assignment ):
+                            writers.Add( module + "/" + relative );
+                            break;
+                        case InvocationExpressionSyntax invocation when CallsRefresh( invocation ):
+                            callers.Add( module + "/" + relative );
+                            break;
                     }
                 }
             }

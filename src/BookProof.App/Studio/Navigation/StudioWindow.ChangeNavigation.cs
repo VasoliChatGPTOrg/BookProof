@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
 
         public IReadOnlyList<PageMarker> Pages => window._liveBaselinePages;
 
-        public SyncPanes PaneFor( BookSide side ) => StudioWindow.PaneFor( side );
+        SyncPanes IChangeNavigationHost.PaneFor( BookSide side ) => StudioWindow.PaneFor( side );
 
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => window.GetNavigationMapAsync( ct );
 

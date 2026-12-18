@@ -39,12 +39,12 @@ public sealed partial class StudioPolicyTests
         var owners = files.SelectMany( file => SyntaxFactory.ParseCompilationUnit( File.ReadAllText( file ) ).DescendantNodes()
             .OfType<FieldDeclarationSyntax>().Where( field => field.Declaration.Type.GetLastToken().ValueText == "SourceCommandWorkflows" )
             .SelectMany( field => field.Declaration.Variables.Select( variable => ( file, variable ) ) ) );
-        var ( file, variable ) = Assert.Single( owners );
-        Assert.Equal( Path.Combine( studio, "Editing", "StudioWindow.SourceEditing.cs" ).Replace( '\\', '/' ), file.Replace( '\\', '/' ) );
-        Assert.Equal( "_sourceEdits", variable.Identifier.ValueText );
-        Assert.NotNull( variable.Initializer );
-        var editor = File.ReadAllText( file );
-        Assert.DoesNotContain( File.ReadLines( file ),
+        var ( owner, declaration ) = Assert.Single( owners );
+        Assert.Equal( Path.Combine( studio, "Editing", "StudioWindow.SourceEditing.cs" ).Replace( '\\', '/' ), owner.Replace( '\\', '/' ) );
+        Assert.Equal( "_sourceEdits", declaration.Identifier.ValueText );
+        Assert.NotNull( declaration.Initializer );
+        var editor = File.ReadAllText( owner );
+        Assert.DoesNotContain( File.ReadLines( owner ),
             line => line.Contains( "_sourceEdits", StringComparison.Ordinal )
             && ( line.Contains( "Completion", StringComparison.Ordinal ) || line.Contains( "CompleteSource", StringComparison.Ordinal ) ) );
         Assert.Contains( "SourceCompletionPresenter Completion => field ??= new( SourceHost, _sourceCompletion )", editor );
@@ -138,18 +138,18 @@ public sealed partial class StudioPolicyTests
                 var name = variable.Identifier.ValueText;
                 var value = variable.Initializer!.Value.GetFirstToken().ValueText;
                 Assert.Contains( group == "StudioClasses" ? $"StudioClasses.{name}" : $"StudioClasses.{group}.{name}", uses );
-                if ( group == "Markers" )
+                switch ( group )
                 {
-                    Assert.DoesNotContain( value, selectors );
-                    Assert.True( readers.Contains( name ) || readers.Contains( value ), name );
-                }
-                else if ( group == "Prefixes" )
-                {
-                    Assert.Contains( selectors, selector => selector.StartsWith( value, StringComparison.Ordinal ) );
-                }
-                else
-                {
-                    Assert.Contains( value, selectors );
+                    case "Markers":
+                        Assert.DoesNotContain( value, selectors );
+                        Assert.True( readers.Contains( name ) || readers.Contains( value ), name );
+                        break;
+                    case "Prefixes":
+                        Assert.Contains( selectors, selector => selector.StartsWith( value, StringComparison.Ordinal ) );
+                        break;
+                    default:
+                        Assert.Contains( value, selectors );
+                        break;
                 }
             }
         }
@@ -164,7 +164,7 @@ public sealed partial class StudioPolicyTests
         {
             Assert.False( assignment.Left.ToString() == "Classes", file );
         }
-        if ( literal.Parent is not ArgumentSyntax argument || argument.Parent is not ArgumentListSyntax { Parent: InvocationExpressionSyntax invocation } list )
+        if ( literal.Parent is not ArgumentSyntax { Parent: ArgumentListSyntax { Parent: InvocationExpressionSyntax invocation } list } argument )
             return;
         if ( invocation.Expression is MemberAccessExpressionSyntax member && member.Expression.GetLastToken().ValueText == "Classes"
             && member.Name.Identifier.ValueText is "Add" or "Set" or "Remove" or "Contains" )

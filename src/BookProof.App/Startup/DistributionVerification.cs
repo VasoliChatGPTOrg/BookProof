@@ -130,11 +130,11 @@ internal static partial class DistributionVerification
     // Issue #516: check pixels from the packaged SVG renderer without a window or platform font.
     private static void VerifySvgRaster()
     {
-        using var source = new MemoryStream( """
+        using var source = new MemoryStream( [ .. """
             <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8">
               <rect x="2" y="2" width="4" height="4" fill="#ff0000"/>
             </svg>
-            """u8.ToArray() );
+            """u8 ] );
         using var svg = new SKSvg();
         var picture = svg.Load( source );
         if ( picture is null )

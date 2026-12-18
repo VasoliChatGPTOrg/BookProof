@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
 
         public EditingSession Session => window.Session;
 
-        public bool CanApply => !window._closed && !window.FileWriteInProgress;
+        public bool CanApply => window is { _closed: false, FileWriteInProgress: false };
 
         public bool PdfFocused => window.PdfFocused;
 

@@ -17,21 +17,21 @@ public sealed class BrowserPackageTests
         {
             var web = output.CreateSubdirectory( "publish/wwwroot" );
             var framework = web.CreateSubdirectory( "_framework" );
-            File.WriteAllText( Path.Combine( web.FullName, "index.html" ), "index" );
+            await File.WriteAllTextAsync( Path.Combine( web.FullName, "index.html" ), "index", TestContext.Current.CancellationToken );
             foreach ( var suffix in new[] { "", ".gz", ".br" } )
             {
-                File.WriteAllText( Path.Combine( framework.FullName, "app.wasm" + suffix ), "module" );
+                await File.WriteAllTextAsync( Path.Combine( framework.FullName, "app.wasm" + suffix ), "module", TestContext.Current.CancellationToken );
             }
-            File.WriteAllText( Path.Combine( output.CreateSubdirectory( "site" ).FullName, "stale" ), "old" );
+            await File.WriteAllTextAsync( Path.Combine( output.CreateSubdirectory( "site" ).FullName, "stale" ), "old", TestContext.Current.CancellationToken );
             await Repository.RunAsync( Repository.Root, 0, "dotnet", "msbuild", "build/Browser.proj", "-nologo",
                 "-p:BrowserOutput=" + output.FullName, "-p:BuildVersion=0.3.0.12", "-p:SourceCommit=abc123" );
-            using var archive = ZipFile.OpenRead( Path.Combine( output.FullName, "BookProof-0.3.0.12-browser.zip" ) );
+            await using var archive = await ZipFile.OpenReadAsync( Path.Combine( output.FullName, "BookProof-0.3.0.12-browser.zip" ), TestContext.Current.CancellationToken );
             Assert.Equal( [ ".nojekyll", "LICENSE.txt", "PEACHPDF-LICENSE.txt", "PEACHPDF-THIRD-PARTY-LICENSES.md",
                 "SOURCE.txt", "THIRD-PARTY-NOTICES.md", "_framework/app.wasm", "index.html" ],
                 archive.Entries.Select( entry => entry.FullName ).Order( StringComparer.Ordinal ) );
             Assert.Equal( "module", Read( archive, "_framework/app.wasm" ) );
             Assert.Contains( "https://github.com/VasoliChatGPTOrg/BookProof/tree/abc123", Read( archive, "SOURCE.txt" ) );
-            Assert.Equal( File.ReadAllText( Path.Combine( fork, "LICENSE" ) ), Read( archive, "PEACHPDF-LICENSE.txt" ) );
+            Assert.Equal( await File.ReadAllTextAsync( Path.Combine( fork, "LICENSE" ), TestContext.Current.CancellationToken ), Read( archive, "PEACHPDF-LICENSE.txt" ) );
             var parts = XDocument.Load( Repository.Source( "Print", "PeachPDF.Notices.props" ) ).Descendants( "EmbeddedResource" )
                 .Where( item => item.Attribute( "LogicalName" )!.Value.Contains( '#' ) )
                 .OrderBy( item => item.Attribute( "LogicalName" )!.Value, StringComparer.Ordinal )

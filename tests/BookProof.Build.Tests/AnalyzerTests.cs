@@ -11,9 +11,9 @@ public sealed class AnalyzerTests
 {
     private static readonly XElement Targets = XElement.Load( Path.Combine( Root, "Directory.Build.targets" ) );
 
-    public static TheoryData<string> ModulesWithSettings => new( Directory.EnumerateDirectories( Path.Combine( Root, "src" ), "BookProof.*" )
+    public static TheoryData<string> ModulesWithSettings => [ .. Directory.EnumerateDirectories( Path.Combine( Root, "src" ), "BookProof.*" )
         .Where( directory => File.Exists( Path.Combine( directory, Path.GetFileName( directory ) + ".csproj.DotSettings" ) ) )
-        .Select( directory => Path.GetFileName( directory )[ "BookProof.".Length .. ] ) );
+        .Select( directory => Path.GetFileName( directory )[ "BookProof.".Length .. ] ) ];
 
     // #670, run 1161. Qodana must read IDE settings without treating them as application XML.
     [ Theory ]

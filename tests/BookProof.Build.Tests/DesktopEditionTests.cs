@@ -49,7 +49,7 @@ public sealed class DesktopEditionTests
     {
         var items = await Repository.ItemsAsync( "App", "Compile,AdditionalFiles,EmbeddedResource,BookProofModuleReference", properties );
         var files = new[] { "Compile", "AdditionalFiles", "EmbeddedResource" }.SelectMany( kind => Identities( items, kind ) );
-        return ( Identities( items, "BookProofModuleReference" ).ToHashSet(), files.ToHashSet() );
+        return ( [ .. Identities( items, "BookProofModuleReference" ) ], [ .. files ] );
     }
 
     private static IEnumerable<string> Identities( JsonElement items, string kind ) =>

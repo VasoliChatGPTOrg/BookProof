@@ -116,7 +116,7 @@ public sealed partial class StudioWindow
 
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )
     {
-        SearchMatchNavigation navigation = new( () => _closed ? null : Session, ( location, current ) => OpenExplorerLocationAsync( location, current ) );
+        SearchMatchNavigation navigation = new( () => _closed ? null : Session, OpenExplorerLocationAsync );
         if ( await navigation.OpenAsync( hit, searchedBooks, Linked.SelectCodeMatch, SelectRenderedMatch ) is { } message )
         {
             GlobalStatus.Text = message;

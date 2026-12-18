@@ -230,7 +230,7 @@ internal static class StudioCommandCatalog
         .. Groups.Entries( PdfCommands.Pages, UiText.PDF ),
         .. Groups.Entries( SyncCommands.Scrolling, ReviewText.Sync ),
         .. Groups.Entries( PdfCommands.Tools, UiText.PDF ),
-        .. Groups.Entries( PdfCommands.RemoveAnchors, UiText.PDF ),
+        .. Groups.Entries( PdfCommands.RemoveAnchors, UiText.PDF )
     ];
 
     internal static CommandDefinition? Find( string id ) => Definitions.FirstOrDefault( definition => definition.Id == id );

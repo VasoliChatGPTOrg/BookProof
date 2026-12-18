@@ -12,6 +12,7 @@ public sealed partial class StudioWindow : IContentCommandHost
 
     // Subscribers belong to this window and attach once, alongside their commands.
     private event Action? ContentRefreshing;
+
     private event Action? ContentControlsChanged;
 
     private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
@@ -64,19 +65,19 @@ public sealed partial class StudioWindow : IContentCommandHost
                 ( context, work ) =>
         {
             var input = context.Selection;
-            if ( commands.Resolve( id, ContentScope( input.Source.Buffer ) ) is not { } command )
+            if ( commands.Resolve( id, ContentScope( input.Source.Buffer ) ) is { } command )
             {
-                GlobalStatus.Text = UiText.ContentCommandUnavailableForSource;
-                return Task.CompletedTask;
+                return command.ExecuteAsync( new( this,
+                    input.Source.Text,
+                    input.Range.Anchor,
+                    input.Range.Active,
+                    work,
+                    () => Selections.OwnsSource( input.Source ) && input.Source.DraftUnchanged,
+                    status => GlobalStatus.Text = status ) );
             }
 
-            return command.ExecuteAsync( new( this,
-                input.Source.Text,
-                input.Range.Anchor,
-                input.Range.Active,
-                work,
-                () => Selections.OwnsSource( input.Source ) && input.Source.DraftUnchanged,
-                status => GlobalStatus.Text = status ) );
+            GlobalStatus.Text = UiText.ContentCommandUnavailableForSource;
+            return Task.CompletedTask;
         } ),
             id => ContentSelectionUnavailable() ??
             ( commands.Resolve( id, ContentScope( ActiveBuffer! ) ) is null ? UiText.ContentCommandUnavailableForSource : null ) );
@@ -94,7 +95,13 @@ public sealed partial class StudioWindow : IContentCommandHost
         string status,
         SourceRemoval remove,
         Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) =>
-        ContentEdits.RemoveAsync( command, message, stale, status, remove, describe, async detail =>
+        ContentEdits.RemoveAsync( command,
+            message,
+            stale,
+            status,
+            remove,
+            describe,
+            async detail =>
         {
             var dialog = new DialogViewWindow( new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) ) );
             return await dialog.ShowDialog<ConfirmationChoice>( this ) == ConfirmationChoice.Discard;

@@ -79,7 +79,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task PreservesOnlyApprovedOccurrences()
     {
-        var pair = $"class A {{ {Copy} }} struct B {{ {Copy} }}";
+        const string pair = $"class A {{ {Copy} }} struct B {{ {Copy} }}";
         Write( pair );
         await Clones( 0, "--write", "--accept-new" );
         Write( pair + $" interface C {{ {Copy} }}" );

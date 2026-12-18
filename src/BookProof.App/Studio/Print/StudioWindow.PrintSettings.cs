@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
 
     private void ShowPrintBookStyle()
     {
-        if ( _inspector.Tabs.Items.OfType<TabItem>().Any( tab => tab.Tag is InspectorTab.Print && tab.IsVisible ) )
+        if ( _inspector.Tabs.Items.OfType<TabItem>().Any( tab => tab is { Tag: InspectorTab.Print, IsVisible: true } ) )
         {
             ProfileEditor.ShowBookStyle( Session.BookFor( BookSide.Revision ) );
         }

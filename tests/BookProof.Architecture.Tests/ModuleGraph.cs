@@ -63,6 +63,9 @@ internal sealed class ModuleGraph
         {
             throw new InvalidDataException( $"{owner} missing dependencies [{string.Join( ", ", actual.Except( expected ) )}], unused dependencies [{string.Join( ", ", expected.Except( actual ) )}]" );
         }
+
+        return;
+
         void Inspect( string file )
         {
             if ( !visited.Add( file ) )

@@ -26,9 +26,9 @@ public sealed partial class MetricsTests
         }
         var code = Write( "class View { string Caption => UiText.Open; }" );
         await MoveKey( 1 );
-        Assert.Equal( Entry, File.ReadAllText( neutral ) );
+        Assert.Equal( Entry, await File.ReadAllTextAsync( neutral, TestContext.Current.CancellationToken ) );
         Assert.False( File.Exists( Path.Combine( _root.FullName, Destination + ".resx" ) ) );
-        Assert.Contains( "UiText.Open", File.ReadAllText( code ) );
+        Assert.Contains( "UiText.Open", await File.ReadAllTextAsync( code, TestContext.Current.CancellationToken ) );
     }
 
     // #649. Move the typed references in inactive editions too. Comments, test strings and intermediates stay intact.
@@ -55,9 +55,9 @@ public sealed partial class MetricsTests
         var generated = Write( example, "tests/obj/Generated.cs" );
         await MoveKey( 0 );
         var updated = example.Replace( "=> UiText.Open;", "=> FeatureText.Open;" );
-        Assert.Equal( updated, File.ReadAllText( tests ) );
-        Assert.Equal( "using Feature.Localization;\n" + updated, File.ReadAllText( file ).ReplaceLineEndings( "\n" ) );
-        Assert.Equal( example, File.ReadAllText( generated ) );
+        Assert.Equal( updated, await File.ReadAllTextAsync( tests, TestContext.Current.CancellationToken ) );
+        Assert.Equal( "using Feature.Localization;\n" + updated, ( await File.ReadAllTextAsync( file, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" ) );
+        Assert.Equal( example, await File.ReadAllTextAsync( generated, TestContext.Current.CancellationToken ) );
         Assert.Empty( XElement.Load( neutral ).Elements( "data" ) );
         var entry = XElement.Load( Path.Combine( _root.FullName, Destination + ".sr-Latn.resx" ) ).Element( "data" )!;
         Assert.Equal( " Slovo & B ", entry.Element( "value" )!.Value );

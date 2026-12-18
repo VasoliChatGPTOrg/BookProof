@@ -140,7 +140,7 @@ internal sealed class StudioRuntime : IDisposable
         ManagedStyles.Register();
         ReviewEdits.Register();
         var services = new ServiceCollection();
-        services.AddSingleton<IConfiguration>( configuration );
+        services.AddSingleton( configuration );
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )
             .Validate( options => options.IsValid, UiText.InvalidConfiguration );
         if ( analysis is not null )

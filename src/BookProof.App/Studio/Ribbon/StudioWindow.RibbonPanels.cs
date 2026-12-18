@@ -69,6 +69,4 @@ public sealed partial class StudioWindow
         _proofingIssuesPanel.Findings.ContextMenu = RibbonRenderer.CommandMenu( ProofingIssuesPanel.MenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ), () => _closed );
         return _proofingIssuesPanel;
     }
-
-    private Button PanelButton( string name, string label, Action run ) => PanelAction( _names, name, label, run );
 }

@@ -2,15 +2,15 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ProofingCommands? _proofingCommands;
-
     private ProofingSession? ActiveProofing => SessionParticipants?.Find<ProofingSession>();
 
-    private ProofingCommands ProofingTools => _proofingCommands ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
+    private ProofingCommands ProofingTools => field ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
         () => CurrentProofingQueue is not null, ReviewIssues.HasSelection, UiText.Lookup );
 
     private ProofingResults ProofingChecks => ReviewIssues.Results;
+
     private ProofingDiagnostic? ActiveProofingIssue => ReviewIssues.Active;
+
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
     private ProofingQueue? CurrentProofingQueue => ReviewIssues.Queue;
@@ -23,8 +23,11 @@ public sealed partial class StudioWindow
     private sealed class ProofingReviewHost( StudioWindow window ) : IProofingReviewHost
     {
         public EditingSession? Current => window._closed ? null : window.Session;
+
         public ProofingSession? Participant => window.ActiveProofing;
+
         public string? WorkspaceId => window.CustomTabs.Workspace?.Id;
+
         public string IgnoreAllTitle => UiText.RibbonIgnoreAll;
 
         public bool Refused( string command ) => window.CommandRefused( command );

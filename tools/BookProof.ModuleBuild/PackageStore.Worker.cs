@@ -41,12 +41,12 @@ internal sealed partial class PackageStore
             }
         }
         var hashes = Dependencies( module, verified );
-        if ( prepare )
-        {
-            ModuleFiles.Write( root, _work, plan );
-            WriteScope( "source", [ module.Project ] );
-            WriteScope( "tests", module.Tests.Select( item => item.Project ) );
-        }
+        if ( !prepare )
+            return hashes;
+
+        ModuleFiles.Write( root, _work, plan );
+        WriteScope( "source", [ module.Project ] );
+        WriteScope( "tests", module.Tests.Select( item => item.Project ) );
         return hashes;
     }
 

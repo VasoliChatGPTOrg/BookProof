@@ -100,7 +100,7 @@ public sealed class StudioCompositionTests
                 .. disabled.Select( feature => $"-p:BookProofInclude{feature}=false" ) ] );
         var file = Path.Combine( directory, "FullStudioModules.g.cs" );
         Assert.Single( items.GetProperty( "Compile" ).EnumerateArray(), item => item.GetProperty( "FullPath" ).GetString() == file );
-        var syntax = SyntaxFactory.ParseCompilationUnit( File.ReadAllText( file ) );
+        var syntax = SyntaxFactory.ParseCompilationUnit( await File.ReadAllTextAsync( file, TestContext.Current.CancellationToken ) );
         var modules = syntax.DescendantNodes().OfType<ObjectCreationExpressionSyntax>().Select( creation => QualifiedName( creation.Type ) ).ToArray();
         var references = items.GetProperty( "BookProofModuleReference" ).EnumerateArray();
         Assert.Equal( references.Where( item => item.TryGetProperty( "StudioModule", out _ ) ).Select( item => item.GetProperty( "StudioModule" ).GetString() ), modules );

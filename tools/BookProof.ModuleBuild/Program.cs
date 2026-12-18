@@ -7,17 +7,15 @@ var plan = JsonSerializer.Deserialize( Console.OpenStandardInput(), BuildJson.De
 
 var store = new PackageStore( root, plan );
 
-if ( args is [ "lock" or "verify" ] )
+switch ( args )
 {
-    var composition = store.Materialize( args[ 0 ] == "verify" ? Path.Combine( root, ".bookproof", "incoming" ) : null );
-    Console.WriteLine( $"Verified {composition.Modules.Length} packages." );
-    return;
-}
-
-if ( args is [ "select" ] )
-{
-    Console.WriteLine( JsonSerializer.Serialize( store.SelectPackages(), BuildJson.Default.PackageHashes ) );
-    return;
+    case [ "lock" or "verify" ]:
+        var composition = store.Materialize( args[ 0 ] == "verify" ? Path.Combine( root, ".bookproof", "incoming" ) : null );
+        Console.WriteLine( $"Verified {composition.Modules.Length} packages." );
+        return;
+    case [ "select" ]:
+        Console.WriteLine( JsonSerializer.Serialize( store.SelectPackages(), BuildJson.Default.PackageHashes ) );
+        return;
 }
 
 var module = plan.Modules.Single( item => item.Id == args[ 1 ] );

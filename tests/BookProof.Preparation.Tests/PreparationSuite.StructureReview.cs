@@ -20,15 +20,11 @@ public sealed partial class PreparationSuite
         var defaults = StructureReviewOptions.Read( profile );
         Assert.True( defaults == new StructureReviewOptions( new( "//h1 | //h2", ChapterMark.None, "", "", false ), [ "//h1", "//h2", "//h3" ] ) && ReferenceEquals( defaults.WriteTo( profile ), profile ),
             "The review did not start from the profile's resolved settings, or an unchanged review edited the profile" );
-        var edited = defaults with
+        StructureReviewOptions edited = new( defaults.Detection with
         {
-            Detection = defaults.Detection with
-            {
-                ChapterMark = ChapterMark.Recto,
-                BreakXpath = "//h:hr"
-            },
-            LevelXPaths = [ "//h1", "", "//h3" ]
-        };
+            ChapterMark = ChapterMark.Recto,
+            BreakXpath = "//h:hr"
+        }, [ "//h1", "", "//h3" ] );
         var stored = edited.WriteTo( profile );
         Assert.True( stored.Values.Keys.Order( StringComparer.Ordinal ).SequenceEqual( [ "breakXpath", "chapterMark", "tocLevel2" ] ) && PrintProfiles.Value( stored, "chapterMark" ).Text == "recto" && StructureReviewOptions.Read( stored ) == edited && edited.GetHashCode() == StructureReviewOptions.Read( stored ).GetHashCode(),
             "The review did not store exactly the changed settings: " + string.Join( ", ", stored.Values.Keys ) );
@@ -85,14 +81,10 @@ public sealed partial class PreparationSuite
         // A contents level, like a chapter or break expression, must keep every entry the output would list.
         ImmutableArray<StructureSource> crowded = [ new( "crowded.xhtml", StructureXhtml( string.Concat( Enumerable.Repeat( "<h2/>", StructureDetection.MaximumMatchesPerDocument + 1 ) ) ) ) ];
         var limit = ErrorText.Format( PreparationText.XPathMatchLimitReached, "//h2", StructureDetection.MaximumMatchesPerDocument, StructureDetection.MaximumMatches );
-        Assert.True( Refusal( () => StructureReview.Preview( crowded, ReviewedStructure, ct: TestContext.Current.CancellationToken ) ) == limit && Refusal( () => StructureReview.Preview( crowded, ReviewedStructure with
+        Assert.True( Refusal( () => StructureReview.Preview( crowded, ReviewedStructure, ct: TestContext.Current.CancellationToken ) ) == limit && Refusal( () => StructureReview.Preview( crowded, new StructureReviewOptions( ReviewedStructure.Detection with
         {
-            Detection = ReviewedStructure.Detection with
-            {
-                ChapterXpath = "//h2"
-            },
-            LevelXPaths = []
-        }, ct: TestContext.Current.CancellationToken ) ) == limit,
+            ChapterXpath = "//h2"
+        }, [] ), ct: TestContext.Current.CancellationToken ) ) == limit,
             "An expression over the match limit was not refused" );
         var unreadable = StructureReview.Preview( [ .. sources, new( "broken.xhtml", "<p>broken" ) ], ReviewedStructure, ct: TestContext.Current.CancellationToken );
         Assert.True( unreadable.Unreadable is [ { Path: "broken.xhtml" } ] && unreadable.Entries.All( entry => entry.Match.Anchor.Path == "a.xhtml" ), "A document that cannot be read was not listed exactly once" );

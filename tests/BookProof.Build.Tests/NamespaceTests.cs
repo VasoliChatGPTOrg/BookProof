@@ -88,9 +88,8 @@ public sealed partial class NamespaceTests
             {
                 Assert.DoesNotContain( unit.Members, member => member is BaseTypeDeclarationSyntax or DelegateDeclarationSyntax );
             }
-            foreach ( var line in unit.GetText().Lines )
+            foreach ( var text in unit.GetText().Lines.Select( line => line.ToString() ) )
             {
-                var text = line.ToString();
                 if ( !text.Contains( "InternalsVisibleTo", StringComparison.Ordinal ) )
                 {
                     Assert.DoesNotMatch( StaleReference(), text );

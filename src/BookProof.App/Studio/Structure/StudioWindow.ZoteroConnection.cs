@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
         new( () => _runtime.ZoteroDialogs.DesktopAsync( this ),
             storage => _runtime.ZoteroDialogs.WebAsync( this, storage ),
             () => _closed,
-            () => UpdateContentCommands(),
+            UpdateContentCommands,
             message => GlobalStatus.Text = message ),
         OperatingSystem.IsBrowser() );
 

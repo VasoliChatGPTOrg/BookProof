@@ -12,7 +12,7 @@ public sealed class BoundaryTests
     private static readonly JsonElement Registry = JsonElement.Parse( File.ReadAllBytes( Path.Combine( Root, "build", "modules.json" ) ) );
     private static readonly ModuleGraph Graph = new( Root, Registry );
 
-    public static TheoryData<string> Owners => new( Graph.Owners );
+    public static TheoryData<string> Owners => [ .. Graph.Owners ];
 
     // MOD-31, #675. Include fixtures, editions and contract projects in each owner's exact dependency set.
     [ Theory ]
@@ -30,7 +30,7 @@ public sealed class BoundaryTests
         foreach ( var module in modules.Concat( contracts ) )
         {
             Assert.Contains( module.GetProperty( "inputs" ).EnumerateArray(), input => input.GetString() == "build/test-host" );
-            IEnumerable<JsonElement> suites = module.TryGetProperty( "tests", out var tests ) ? tests.EnumerateArray() : [ module ];
+            JsonElement[] suites = module.TryGetProperty( "tests", out var tests ) ? [ .. tests.EnumerateArray() ] : [ module ];
             Assert.NotEmpty( suites );
             foreach ( var suite in suites )
             {

@@ -36,7 +36,7 @@ internal sealed partial class PackageStore( string root, ModulePlan plan )
         }
 
         ModuleFiles.Write( root, _work, plan );
-        var result = new Composition( 1, packages.Values.ToArray() );
+        var result = new Composition( 1, [ .. packages.Values ] );
         File.WriteAllBytes( destination, JsonSerializer.SerializeToUtf8Bytes( result, BuildJson.Default.Composition ) );
         return result;
     }

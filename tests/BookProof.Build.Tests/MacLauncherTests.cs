@@ -58,7 +58,7 @@ public sealed class MacLauncherTests : IDisposable
         var ( code, output ) = await LaunchAsync( answer, answer is not null, suffix );
         Assert.Equal( 0, code );
         Assert.Contains( "--demo\nsource with spaces.xhtml\n", output );
-        var log = File.ReadAllLines( _log );
+        var log = await File.ReadAllLinesAsync( _log, TestContext.Current.CancellationToken );
         if ( answer is null )
         {
             Assert.Equal( [ "app" ], log );
@@ -80,10 +80,10 @@ public sealed class MacLauncherTests : IDisposable
         var ( code, output ) = await LaunchAsync( answer, true, fail: true );
         Assert.NotEqual( 0, code );
         Assert.Contains( MacBundle.Messages( Repository.Root, "" )[ key ], output );
-        Assert.DoesNotContain( "app", File.ReadAllLines( _log ) );
+        Assert.DoesNotContain( "app", await File.ReadAllLinesAsync( _log, TestContext.Current.CancellationToken ) );
         if ( answer != "y" )
         {
-            Assert.Empty( File.ReadAllText( _log ) );
+            Assert.Empty( await File.ReadAllTextAsync( _log, TestContext.Current.CancellationToken ) );
         }
     }
 
@@ -111,16 +111,16 @@ public sealed class MacLauncherTests : IDisposable
                 File.Delete( _manifest );
                 break;
             case "empty":
-                File.WriteAllText( _manifest, "" );
+                await File.WriteAllTextAsync( _manifest, "", TestContext.Current.CancellationToken );
                 break;
             case "truncated":
-                File.WriteAllText( _manifest, File.ReadLines( _manifest ).First() + "\n" );
+                await File.WriteAllTextAsync( _manifest, ( await File.ReadAllLinesAsync( _manifest, TestContext.Current.CancellationToken ) )[ 0 ] + "\n", TestContext.Current.CancellationToken );
                 break;
             case "malformed":
-                File.AppendAllText( _manifest, "not a checksum\n" );
+                await File.AppendAllTextAsync( _manifest, "not a checksum\n", TestContext.Current.CancellationToken );
                 break;
             default:
-                File.AppendAllText( Path.Combine( contents, change ), "changed" );
+                await File.AppendAllTextAsync( Path.Combine( contents, change ), "changed", TestContext.Current.CancellationToken );
                 break;
         }
         var ( code, output ) = await LaunchAsync( "y", true );
@@ -130,7 +130,7 @@ public sealed class MacLauncherTests : IDisposable
         {
             Assert.Contains( Path.GetFileName( change ), output );
         }
-        Assert.Empty( File.ReadAllText( _log ) );
+        Assert.Empty( await File.ReadAllTextAsync( _log, TestContext.Current.CancellationToken ) );
     }
 
     private static void Executable( string file, string text )
@@ -166,8 +166,8 @@ public sealed class MacLauncherTests : IDisposable
         using var process = Process.Start( start )!;
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource( TestContext.Current.CancellationToken );
         timeout.CancelAfter( TimeSpan.FromSeconds( 10 ) );
-        var output = process.StandardOutput.ReadToEndAsync();
-        var error = process.StandardError.ReadToEndAsync();
+        var output = process.StandardOutput.ReadToEndAsync( timeout.Token );
+        var error = process.StandardError.ReadToEndAsync( timeout.Token );
         if ( answer is not null )
         {
             await process.StandardInput.WriteLineAsync( answer );

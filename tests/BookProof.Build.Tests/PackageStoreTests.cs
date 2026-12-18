@@ -146,14 +146,13 @@ public sealed class PackageStoreTests : IDisposable
     public void RetestRequiresTheSameBinaryAndUnchangedPackageBytes()
     {
         var upstream = PrepareUpstream();
-        var package = _consumer;
-        _store.Upstream( package, true );
-        var feed = Path.Combine( Work, "feed", package.FileName );
-        File.Copy( Path.Combine( upstream, package.FileName ), feed );
-        var hash = _store.Candidate( package, Commit );
-        _store.Promote( package, Commit, hash );
+        _store.Upstream( _consumer, true );
+        var feed = Path.Combine( Work, "feed", _consumer.FileName );
+        File.Copy( Path.Combine( upstream, _consumer.FileName ), feed );
+        var hash = _store.Candidate( _consumer, Commit );
+        _store.Promote( _consumer, Commit, hash );
         File.Delete( feed );
-        var edited = package with
+        var edited = _consumer with
         {
             Fingerprint = "new-tests"
         };
@@ -168,7 +167,7 @@ public sealed class PackageStoreTests : IDisposable
         Assert.False( _store.Cached( edited ) );
         _store.Promote( edited, Commit, hash );
         Assert.True( _store.Cached( edited ) );
-        File.AppendAllText( Path.Combine( Cache, package.FileName ), "tampered" );
+        File.AppendAllText( Path.Combine( Cache, _consumer.FileName ), "tampered" );
         Assert.Null( _store.Retest( edited ) );
     }
 

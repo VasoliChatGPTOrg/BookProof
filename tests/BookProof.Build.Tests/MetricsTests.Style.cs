@@ -20,7 +20,7 @@ public sealed partial class MetricsTests
             var ( before, after ) = await Application();
             Assert.Equal( Number( before ), Number( after ) );
         }
-        return File.ReadAllText( path ).ReplaceLineEndings( "\n" );
+        return ( await File.ReadAllTextAsync( path, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" );
     }
 
     // #670. Preserve the formatter's original brace and increment rules.
@@ -56,7 +56,7 @@ public sealed partial class MetricsTests
         var markup = Write( "<Panel><Caption>Literal text</Caption></Panel>", "src/Sample.axaml" );
         var text = await Format( """class Sample{string Value="a+(b)=>c:[]{}";}""" );
         Assert.Contains( "\"a+(b)=>c:[]{}\"", text );
-        Assert.Contains( "<Caption>Literal text</Caption>", File.ReadAllText( markup ) );
+        Assert.Contains( "<Caption>Literal text</Caption>", await File.ReadAllTextAsync( markup, TestContext.Current.CancellationToken ) );
     }
 
     // #670. Multiline child collections align their braces with the member.
@@ -72,6 +72,7 @@ public sealed partial class MetricsTests
                 Assert.Equal( Indent( lines[ index ] ), Indent( lines[ index + 1 ] ) );
             }
         }
+        return;
         static int Indent( string value ) => value.Length - value.TrimStart().Length;
     }
 
@@ -112,7 +113,7 @@ public sealed partial class MetricsTests
         Assert.Contains( "Ready( bool value ) => !value", text );
         Assert.Contains( "value => value + 1", text );
         Assert.Contains( "node->Read();", text );
-        Assert.Matches( "get\\s*\\n\\s*\\{\\s*return 1;", text );
+        Assert.Matches( @"get\s*\n\s*\{\s*return 1;", text );
         Assert.Contains( "// Preserve this accessor comment.", text );
     }
 
@@ -155,8 +156,8 @@ public sealed partial class MetricsTests
             """, true );
         Assert.Contains( "new List<int> { 0 };", text );
         Assert.Contains( "new int[] { 0, 1, 2, 3 };", text );
-        Assert.Matches( "Larger = new\\(\\)\\s*\\n\\s*\\{", text );
-        Assert.Matches( "if \\( true \\)\\s*\\n\\s*\\{\\s*Call\\(\\);", text );
+        Assert.Matches( @"Larger = new\(\)\s*\n\s*\{", text );
+        Assert.Matches( @"if \( true \)\s*\n\s*\{\s*Call\(\);", text );
         Assert.Contains( "// Preserve this element comment.", text );
     }
 
@@ -175,11 +176,11 @@ public sealed partial class MetricsTests
             void Finish(){Call();}
             }
             """, true );
-        Assert.Matches( "InkProperty;\\n\\n    public object Ink", text );
-        Assert.Matches( "get => GetValue\\( InkProperty \\);\\n\\s+set => SetValue\\( InkProperty, value \\);", text );
+        Assert.Matches( @"InkProperty;\n\n    public object Ink", text );
+        Assert.Matches( @"get => GetValue\( InkProperty \);\n\s+set => SetValue\( InkProperty, value \);", text );
         Assert.Contains( "field = value;", text );
         Assert.Contains( "public int Count { get; set; }\n    public int Limit { get; set; }", text );
-        Assert.Matches( "\\n    }\\n\\n    void Finish", text );
+        Assert.Matches( @"\n    }\n\n    void Finish", text );
     }
 
     // #670. Wrapped arguments and parameters retain continuation indentation.

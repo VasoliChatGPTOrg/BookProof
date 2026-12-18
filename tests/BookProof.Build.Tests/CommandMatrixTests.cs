@@ -39,10 +39,9 @@ public sealed class CommandMatrixTests
 
     private static readonly Lazy<CommandEvidence> Evidence = new( () => new( Repository.Root ) );
 
-    private static string[] CatalogIds() => File.ReadLines( Path.Combine( Repository.Root, CommandMatrix.Snapshot ) )
+    private static string[] CatalogIds() => [ .. File.ReadLines( Path.Combine( Repository.Root, CommandMatrix.Snapshot ) )
         .Where( line => line.StartsWith( "| `", StringComparison.Ordinal ) )
-        .Select( line => line.Split( '`' )[ 1 ] )
-        .ToArray();
+        .Select( line => line.Split( '`' )[ 1 ] ) ];
 
     // #471. The desktop host checks the exact row sequence against its composed catalog during startup tests.
     [ Fact ]

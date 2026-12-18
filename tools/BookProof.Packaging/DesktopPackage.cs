@@ -12,7 +12,7 @@ internal sealed class DesktopPackage( string root )
     internal string Create( string runtime, string version, string publish, string output )
     {
         using var platforms = JsonDocument.Parse( File.ReadAllBytes( Path.Combine( root, "build/desktop-runtimes.json" ) ) );
-        if ( !platforms.RootElement.EnumerateArray().Any( item => item.GetString() == runtime ) )
+        if ( platforms.RootElement.EnumerateArray().All( item => item.GetString() != runtime ) )
         {
             throw new ArgumentException( "Unknown desktop runtime.", nameof( runtime ) );
         }

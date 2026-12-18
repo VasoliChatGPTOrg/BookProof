@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     {
         EpubFileCommands commands = new( () => StructureSession, SelectedRevisionFile, UiText.Lookup );
         commands.Register( _commandRouter, ChangeRevisionFileAsync, FindSelectedFileReferencesAsync, InsertSectionBreakAsync,
-            () => ContentEditingUnavailable() );
+            ContentEditingUnavailable );
     }
 
     private const int MaximumSectionNameNumber = 1000;

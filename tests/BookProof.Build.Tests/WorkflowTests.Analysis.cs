@@ -130,16 +130,17 @@ public sealed partial class WorkflowTests
     public void InspectionGatesReachRelease( string job, params string[] needs )
     {
         AssertDependencies( job, needs );
-        if ( job == "prebuild-quality" )
+        switch ( job )
         {
-            var script = Commands( Jobs[ job ] );
-            Assert.Contains( "test \"$NATIVE_RESULT\" = success", script );
-            Assert.Contains( "test \"$MODULE_RESULT\" = skipped", script );
-        }
-        if ( job == "release" )
-        {
-            Assert.Contains( Steps( Jobs[ job ] ), step => Field( step, "env" ) != null
-                && Field( step[ "env" ], "PACKAGES_RESULT" ) == "${{ needs.quality-gate.result }}" );
+            case "prebuild-quality":
+                var script = Commands( Jobs[ job ] );
+                Assert.Contains( "test \"$NATIVE_RESULT\" = success", script );
+                Assert.Contains( "test \"$MODULE_RESULT\" = skipped", script );
+                break;
+            case "release":
+                Assert.Contains( Steps( Jobs[ job ] ), step => Field( step, "env" ) != null
+                    && Field( step[ "env" ], "PACKAGES_RESULT" ) == "${{ needs.quality-gate.result }}" );
+                break;
         }
     }
 

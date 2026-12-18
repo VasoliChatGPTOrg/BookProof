@@ -9,18 +9,19 @@ public sealed partial class CatalogTests
 {
     private const string Latin = "sr-Latn";
     private const string Cyrillic = "sr-Cyrl";
-    private static readonly string[] Resources = Repository.Files( "*.resx" )
-        .Where( file => Path.GetRelativePath( Repository.Root, file ).Split( Path.DirectorySeparatorChar )[ 0 ] == "src" ).ToArray();
+    private static readonly string[] Resources = [ .. Repository.Files( "*.resx" )
+        .Where( file => Path.GetRelativePath( Repository.Root, file ).Split( Path.DirectorySeparatorChar )[ 0 ] == "src" ) ];
     private static readonly Dictionary<string, string> Catalogs = Resources.Where( file => !Path.GetFileNameWithoutExtension( file ).Contains( '.' ) )
         .ToDictionary( file => Path.GetFileNameWithoutExtension( file ), file => file[ .. ^ 5 ] );
-    private static readonly string[] Cultures = Resources
+    private static readonly string[] Cultures = [ .. Resources
         .Select( Path.GetFileNameWithoutExtension )
         .Select( name => name!.Split( '.', 2 ) )
         .Where( parts => parts.Length == 2 )
         .Select( parts => parts[ 1 ] )
-        .Distinct().Order( StringComparer.Ordinal ).ToArray();
+        .Distinct()
+        .Order( StringComparer.Ordinal ) ];
 
-    public static TheoryData<string> CatalogNames => new( Catalogs.Keys.Order( StringComparer.Ordinal ) );
+    public static TheoryData<string> CatalogNames => [ .. Catalogs.Keys.Order( StringComparer.Ordinal ) ];
 
     private static Dictionary<string, string> Entries( string path ) => XElement.Load( path ).Elements( "data" )
         .ToDictionary( entry => entry.Attribute( "name" )!.Value, entry => entry.Element( "value" )?.Value ?? "" );
@@ -73,7 +74,7 @@ public sealed partial class CatalogTests
             var reader = new Arguments();
             var values = Enumerable.Range( 0, template.MinimumArgumentCount ).Cast<object>().ToArray();
             _ = string.Format( reader, template, values );
-            return reader._indices.Order().ToArray();
+            return [ .. reader._indices.Order() ];
         }
     }
 

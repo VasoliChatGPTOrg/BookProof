@@ -57,9 +57,8 @@ public sealed class PrintEngineTests
 
         var projects = project.Descendants( "ProjectReference" ).ToList();
         Assert.NotEmpty( projects.Attributes( "Include" ) );
-        foreach ( var item in projects )
+        foreach ( var paths in projects.Select( item => item.Attribute( "Include" ) ?? item.Attribute( "Update" ) ) )
         {
-            var paths = item.Attribute( "Include" ) ?? item.Attribute( "Update" );
             Assert.NotNull( paths );
             foreach ( var path in paths.Value.Split( ';' ) )
             {
@@ -100,7 +99,7 @@ public sealed class PrintEngineTests
         Assert.Contains( Project( "Print" ).Descendants( "Import" ), item => item.Attribute( "Project" )?.Value == "PeachPDF.Notices.props" && item.Attribute( "Condition" ) is null );
         var names = Assert.Single( Parse( "App", "Startup/BundledAssets.cs" ).DescendantNodes().OfType<VariableDeclaratorSyntax>(),
             variable => variable.Identifier.ValueText == "LicenseNames" );
-        var declared = names.Initializer!.DescendantNodes().OfType<LiteralExpressionSyntax>().Select( literal => literal.Token.ValueText );
+        var declared = names.Initializer!.DescendantNodes().OfType<LiteralExpressionSyntax>().Select( literal => literal.Token.ValueText ).ToArray();
         Assert.Contains( License, declared );
         Assert.Contains( Notices, declared );
     }

@@ -10,7 +10,7 @@ public sealed partial class CatalogTests
 {
     private static readonly JsonElement Contract = JsonElement.Parse( File.ReadAllBytes( Path.Combine( Repository.Root, "tests/BookProof.Build.Tests/CommandKeys.json" ) ) );
     private static readonly JsonElement Groups = Contract.GetProperty( "groups" );
-    private static readonly HashSet<string> Interfaces = Names( Contract, "interfaceCatalogs" ).ToHashSet();
+    private static readonly HashSet<string> Interfaces = [ .. Names( Contract, "interfaceCatalogs" ) ];
     private static readonly Lazy<Dictionary<string, string>> Owners = new( DiscoverOwners );
 
     private static Dictionary<string, string> DiscoverOwners() => Interfaces
@@ -23,7 +23,7 @@ public sealed partial class CatalogTests
     private static IEnumerable<string> Names( JsonElement element, string property ) =>
         element.GetProperty( property ).EnumerateArray().Select( value => value.GetString()! );
 
-    public static TheoryData<string> CommandGroups => new( Groups.EnumerateObject().Select( group => group.Name ) );
+    public static TheoryData<string> CommandGroups => [ .. Groups.EnumerateObject().Select( group => group.Name ) ];
 
     // #649. Host lookup must not depend on registration order.
     [ Fact ]
@@ -52,12 +52,12 @@ public sealed partial class CatalogTests
             Assert.Equal( 17, actual.Count );
         }
         Assert.Empty( actual.Except( Owners.Value.Keys ) );
-        if ( group is "TypographyCommand" or "InlineFormatting" or "StyleCommand" )
+        if ( group is not ( "TypographyCommand" or "InlineFormatting" or "StyleCommand" ) )
+            return;
+
+        foreach ( var key in actual )
         {
-            foreach ( var key in actual )
-            {
-                Assert.Equal( key == "DuplicateStyle" ? "ShellText" : "FormattingText", Owners.Value[ key ] );
-            }
+            Assert.Equal( key == "DuplicateStyle" ? "ShellText" : "FormattingText", Owners.Value[ key ] );
         }
     }
 

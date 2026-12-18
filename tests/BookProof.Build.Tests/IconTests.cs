@@ -27,9 +27,8 @@ public sealed class IconTests
             Assert.True( themes.TryGetProperty( required, out _ ), required );
         }
         var scale = string.Create( CultureInfo.InvariantCulture, $"scale({size / 24d:F4})" );
-        foreach ( var theme in themes.EnumerateObject() )
+        foreach ( var sheet in themes.EnumerateObject().Select( theme => XDocument.Load( Path.Combine( Repository.Root, "docs", "design", "icons", $"contact-sheet-{theme.Name}.svg" ) ) ) )
         {
-            var sheet = XDocument.Load( Path.Combine( Repository.Root, "docs", "design", "icons", $"contact-sheet-{theme.Name}.svg" ) );
             Assert.Equal( count, sheet.Descendants().Attributes( "transform" ).Count( transform => transform.Value.EndsWith( scale, StringComparison.Ordinal ) ) );
         }
     }

@@ -17,14 +17,14 @@ public sealed partial class CatalogTests
     public void EveryEntryHasAConsumer( string catalog )
     {
         var keys = Entries( Catalogs[ catalog ] + ".resx" ).Keys;
-        var dynamicKeys = catalog switch
+        var dynamicKeys = ( catalog switch
         {
             "ValidationErrors" => EnumKeys( "Validation", "InspectionRow.cs", "InspectionRule", "InspectionRule" ),
             "PrintSetupText" => PrintKeys(),
             "StarDictText" => DictionaryKeys(),
             "UiText" => LauncherKeys(),
             _ => []
-        };
+        } ).ToArray();
         if ( catalog == "StarDictText" )
         {
             Assert.Equal( keys.Order(), dynamicKeys.Distinct().Order() );
@@ -82,7 +82,6 @@ public sealed partial class CatalogTests
 
     private static IEnumerable<string> PrintKeys()
     {
-        static string Title( string value ) => char.ToUpperInvariant( value[ 0 ] ) + value[ 1 .. ];
         foreach ( var category in EnumKeys( "PrintModel", "PrintSettings.cs", "PrintSettingCategory", "PrintSettingsCategory" ) )
         {
             yield return category;
@@ -103,5 +102,8 @@ public sealed partial class CatalogTests
                 yield return "PrintChoice" + string.Concat( choice.GetString()!.Split( '-' ).Select( Title ) );
             }
         }
+        yield break;
+
+        static string Title( string value ) => char.ToUpperInvariant( value[ 0 ] ) + value[ 1 .. ];
     }
 }

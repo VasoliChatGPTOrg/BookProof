@@ -23,7 +23,8 @@ public sealed partial class StudioWindow
             selection = new( buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
         }
 
-        var workbench = request.Open( selection, text => ClipboardService.WriteTextAsync( this, text ), ReferenceStatusVisible );
+        // #686: the workbench builds every scheme's reference map off the UI thread before the dialog opens.
+        var workbench = await request.OpenAsync( selection, text => ClipboardService.WriteTextAsync( this, text ), ReferenceStatusVisible );
         if ( workbench is null )
             return;
         var choice = await _runtime.ReferenceDialogs.ReferenceLocatorsAsync( this, workbench );

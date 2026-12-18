@@ -18,10 +18,8 @@ public sealed partial class DocumentContractSuite : BookFixtureSuite
         session.UpdateDraft( session.Open( BookSide.Revision, "theme.css" ), EditedStylesheet );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
         var applied = session.Project.After!;
-        using ( var design = new DesignDocument( applied.GetDocumentSource( content.Path ), applied, content.Path ) )
-        {
-            var paragraph = design.Blocks.First( element => element.LocalName == "p" );
-            Assert.True( DesignDocument.Formatting( paragraph )[ "font-size" ] == "22px", "Applied CSS was absent from Design" );
-        }
+        using var design = new DesignDocument( applied.GetDocumentSource( content.Path ), applied, content.Path );
+        var paragraph = design.Blocks.First( element => element.LocalName == "p" );
+        Assert.True( DesignDocument.Formatting( paragraph )[ "font-size" ] == "22px", "Applied CSS was absent from Design" );
     }
 }
