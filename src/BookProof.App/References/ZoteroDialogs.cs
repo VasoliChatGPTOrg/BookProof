@@ -15,4 +15,6 @@ internal sealed class ZoteroDialogs( ReferenceProviders providers ) : ReferenceD
     }
 
     public ReferenceProviders Providers => providers;
+
+    public string Title( string key ) => UiText.Lookup( key );
 }

@@ -2,10 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Vipl.BookProof.App.References;
 
-internal abstract class ReferenceDialogPresenter
+/// <summary>Shows the reference and Zotero dialog views over the desktop window.</summary>
+internal abstract class ReferenceDialogPresenter : IDialogPresenter<Window>
 {
-    public string Title( string key ) => UiText.Lookup( key );
-
     public Task<TResult> ShowAsync<TResult>( Window owner, DialogView view ) => DialogViewWindow.ShowAsync<TResult>( owner, view );
 }
 
@@ -17,6 +16,8 @@ internal sealed class ReferenceDialogs( IWorkspaceStorage storage ) : ReferenceD
     }
 
     private const string CitationStylePattern = "*.csl";
+
+    public string Title( string key ) => UiText.Lookup( key );
 
     /// <summary>The bytes of a CSL file picked from the dialog, within the resource size limit; null when the reader cancels.</summary>
     public async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Visual owner, CancellationToken ct )
