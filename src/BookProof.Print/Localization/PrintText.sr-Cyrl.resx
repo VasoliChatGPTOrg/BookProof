@@ -127,6 +127,15 @@
   <data name="PrintShorthandsNotExpanded" xml:space="preserve">
     <value>Скраћених декларација задржаних како су написане у {1}: {0}, јер се њихова вредност не може поуздано разложити.</value>
   </data>
+  <data name="PrintLineHeightsNotCompared" xml:space="preserve">
+    <value>Висина реда у {1} које се не могу упоредити са најмањом висином реда и задржане су како су написане: {0}.</value>
+  </data>
+  <data name="PrintColorShorthandsNotFiltered" xml:space="preserve">
+    <value>Скраћених декларација у {1} које задржавају боју: {0}, јер филтер боја не уклања боје из скраћеница које не разлаже.</value>
+  </data>
+  <data name="PrintStyleSourceLines" xml:space="preserve">
+    <value>{0}, редови {1}</value>
+  </data>
   <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
     <value>{0} не повезује исте стилове као први документ; у прелому за штампу сваки стил важи за целу књигу.</value>
   </data>

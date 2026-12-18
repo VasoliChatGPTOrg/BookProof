@@ -1,5 +1,7 @@
 using System.Globalization;
+using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Tests;
@@ -160,5 +162,30 @@ public sealed partial class CoreSuite
         return;
 
         Task<PrintOutput> Print( PrintProfile profile, Book? source = null ) => PrintOnA6( source ?? book, PrintProfiles.Set( profile, "sourceCss", PrintSettingValue.Of( true ) ) );
+    }
+
+    // Issue #689 (transferred #587 open points "uncompared line heights and colour shorthands are reported only in the
+    // inspector, not as print layout findings" and "the counts are per book, not per rule"): the print reports, for each
+    // stylesheet and each document with a style element, the line heights the minimum could not compare and the
+    // shorthands that keep a filtered colour, naming the lines of a stylesheet file; a stylesheet the engine reads more
+    // than once counts once, and the book is not changed.
+    [ Fact( DisplayName = "Line heights the minimum cannot compare and shorthands that keep a filtered colour are layout findings by source, with the lines of a stylesheet file" ) ]
+    public async Task StyleSourceFindings()
+    {
+        const string stylesheet = "p { line-height: 12pt }\nh1 { color: red }\nh1 { background: red }\np.x { font: 10pt/1 serif }";
+        var book = await PrintStyleBook( stylesheet, "p { line-height: 10px }", "" );
+        var before = ResourceBytes( book );
+        var profile = PrintProfiles.Set( PrintProfiles.Set( PrintProfileStating( ( "minLeading", 150 ) ), "filterColors", PrintSettingValue.Of( true ) ), "paper", PrintSettingValue.Of( "A6" ) );
+        var layout = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), profile, cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
+        ( PrintFindingKind, string, string? )[] expected =
+        [
+            ( PrintFindingKind.LineHeightNotCompared, ErrorText.Format( PrintText.PrintLineHeightsNotCompared, 1, PrintStyleChapter ), PrintStyleChapter ),
+            ( PrintFindingKind.LineHeightNotCompared, ErrorText.Format( PrintText.PrintLineHeightsNotCompared, 2, ErrorText.Format( PrintText.PrintStyleSourceLines, PrintStyleSheet, "1, 4" ) ), PrintStyleSheet ),
+            ( PrintFindingKind.ColorShorthandNotFiltered, ErrorText.Format( PrintText.PrintColorShorthandsNotFiltered, 1, ErrorText.Format( PrintText.PrintStyleSourceLines, PrintStyleSheet, "3" ) ), PrintStyleSheet )
+        ];
+        Assert.Equal( expected, layout.Findings.Select( finding => ( finding.Kind, finding.Message, finding.DocumentPath ) ) );
+        Assert.True( SameResources( book, before ), "Reporting the styles changed the book" );
+        var unfiltered = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating(), cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
+        Assert.DoesNotContain( unfiltered.Findings, finding => finding.Kind is PrintFindingKind.LineHeightNotCompared or PrintFindingKind.ColorShorthandNotFiltered );
     }
 }
