@@ -154,7 +154,12 @@ public sealed partial class CoreSuite
     // reference, a web link, a link without text and one that leaves the reading order give none; a link whose label
     // is listed is added only when equal labels for distinct places are allowed; the book's own navigation never gets
     // links, and the filter applies to them as to any entry.
-    [ Fact( DisplayName = "Generated contents below the threshold are followed by a bounded number of the documents' links, with equal labels only where the profile allows them" ) ]
+    // Issue #689 (transferred #589 open point "fallback links are added at level 1 after the generated entries"; runner
+    // decision of 2026-12-18 recorded on #689): the links are chosen in the order they appear, as before, but each stands
+    // at level 1 where it leads in the reading order, so the printed page numbers never run backwards. A link to a
+    // document stands before what the document lists. The tocDuplicate expectation changed from "after the generated
+    // entries" to that place: the link to druga.xhtml#e now stands after Drugo poglavlje and before treca.xhtml.
+    [ Fact( DisplayName = "Generated contents below the threshold are joined, where they lead in reading order, by a bounded number of the documents' links, with equal labels only where the profile allows them" ) ]
     public async Task GeneratedContentsNavigation()
     {
         string[] linked = [ "<h1 id='p'>Početak</h1><p>Vidi <a href='druga.xhtml#d'>Drugo poglavlje</a>, <a href='#p'>Početak</a>, <a href='treca.xhtml'>Kraj</a>, <a href='druga.xhtml#e'>Kraj</a>" + "<a epub:type='noteref' href='druga.xhtml#n1'>1</a>, <a href='https://example.com/'>Veb</a>, <a href='druga.xhtml#d'>Isto mesto</a>, <a href='nav.xhtml'>Navigacija</a>, <a href='#p'> </a>.</p>", "<h2 id='d'>Drugo poglavlje</h2><p id='e'>Tekst.</p><aside epub:type='footnote' id='n1'><p>Napomena.</p></aside>", "<p>Kraj.</p>" ];
@@ -162,7 +167,7 @@ public sealed partial class CoreSuite
         const string generated = "1 Početak > prva.xhtml#p | 2 Drugo poglavlje > druga.xhtml#d";
         var headings = ( "tocMode", ( object ) "generate-from-headings" );
         Assert.True( ListedEntries( Read( source, headings ) ) == generated + " | 1 Kraj > treca.xhtml#", "The links of the documents were not added below the threshold as stated: " + ListedEntries( Read( source, headings ) ) );
-        Assert.True( ListedEntries( Read( source, headings, ( "tocDuplicate", true ) ) ) == generated + " | 1 Kraj > treca.xhtml# | 1 Kraj > druga.xhtml#e"
+        Assert.True( ListedEntries( Read( source, headings, ( "tocDuplicate", true ) ) ) == generated + " | 1 Kraj > druga.xhtml#e | 1 Kraj > treca.xhtml#"
             && ListedEntries( Read( source, headings, ( "tocDuplicate", true ), ( "tocMaxLinks", 1m ) ) ) == generated + " | 1 Kraj > treca.xhtml#",
             "Equal labels for distinct places were not added where allowed, or more links than the limit were: " + ListedEntries( Read( source, headings, ( "tocDuplicate", true ) ) ) );
         Assert.True( ListedEntries( Read( source, headings, ( "tocThreshold", 2m ) ) ) == generated
@@ -170,6 +175,9 @@ public sealed partial class CoreSuite
             && ListedEntries( Read( source, headings, ( "tocFilter", "^Kraj$" ) ) ) == generated,
             "Links were added at the threshold, with no links allowed, or past the filter" );
         Assert.True( ListedEntries( Read( source, ( "tocThreshold", 100m ) ) ) == "1 Početak > prva.xhtml#", "The book's own navigation got links added: " + ListedEntries( Read( source, ( "tocThreshold", 100m ) ) ) );
+        string[] backwards = [ "<h1 id='a'>Prva glava</h1><p>Tekst.</p>", "<p id='m'>Međutekst.</p>", "<h1 id='c'>Treća glava</h1><p>Vidi <a href='druga.xhtml'>Druga strana</a> i <a href='druga.xhtml#m'>Međutekst</a> i <a href='#nema'>Nepoznato</a>.</p>" ];
+        var back = await PrintContentsBook( null, backwards );
+        Assert.Equal( "1 Prva glava > prva.xhtml#a | 1 Druga strana > druga.xhtml# | 1 Međutekst > druga.xhtml#m | 1 Treća glava > treca.xhtml#c | 1 Nepoznato > treca.xhtml#nema", ListedEntries( Read( back, headings ) ) );
     }
 
     // Issue #589 ("actual final logical page labels, not physical page numbers for nondefault numbering", "leader

@@ -18,8 +18,9 @@ public sealed record PrintContentsEntry( string Label, int Level, string Path, s
 /// entries always nest.</item>
 /// <item>Entries with the same label stay separate entries; each leads to its own place.</item>
 /// <item>The book's own contents are those of its navigation document or, without entries there, of its NCX (#589).</item>
-/// <item>Generated entries fewer than the profile's threshold are followed by the links of the documents (#589),
-/// bounded and with the duplicate policy of <see cref="PrintContentsLinks"/>.</item>
+/// <item>Generated entries fewer than the profile's threshold are joined by the links of the documents (#589),
+/// bounded and with the duplicate policy of <see cref="PrintContentsLinks"/>, each at level 1 where it leads in the
+/// reading order, so that the printed page numbers never run backwards.</item>
 /// <item>When the chosen source gives no entry, the detected chapter starts are listed at level 1 where the profile
 /// allows it.</item>
 /// <item>A label made from the text of an element is its excerpt, at most
@@ -33,6 +34,9 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
 
     private static readonly ImmutableArray<string> HeadingXPaths = [ .. HtmlGrammar.Headings.Select( heading => "//" + heading ) ];
 
+    /// <summary>The XPath of every element with an ID, the places a fallback link can lead to inside a document.</summary>
+    private const string IdentifiedElements = "//*[@id]";
+
     private static PrintContents None { get; } = new( [], [] );
 
     public static PrintContents Read( BookSnapshot book, PrintContentsSettings settings, CancellationToken ct = default )
@@ -44,24 +48,27 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
 
         var problems = ImmutableArray.CreateBuilder<string>();
         var sources = new Lazy<ImmutableArray<StructureSource>>( () => Sources( book ) );
-        var entries = settings.Source switch
+        if ( settings.Source == PrintContentsSource.ExistingNavigation && BookNavigation( book ) is { Count: > 0 } navigation )
+            return new( Nested( Filtered( navigation, settings.Filter, problems ) ), problems.ToImmutable() );
+
+        var generated = settings.Source switch
         {
             PrintContentsSource.Headings => Selected( sources.Value, HeadingXPaths, problems, ct ),
             PrintContentsSource.XPathRules => Selected( sources.Value, settings.LevelXPaths, problems, ct ),
-            _ => BookNavigation( book )
+            _ => []
         };
-        var generated = settings.Source != PrintContentsSource.ExistingNavigation || entries.Count == 0;
-        if ( entries.Count == 0 && settings.ListsDetectedChapters )
+        if ( generated.Count == 0 && settings.ListsDetectedChapters )
         {
-            entries = Selected( sources.Value, [ settings.ChapterXPath ], problems, ct );
+            generated = Selected( sources.Value, [ settings.ChapterXPath ], problems, ct );
         }
 
-        if ( generated && settings.Links.AreAddedTo( entries.Count ) )
+        if ( settings.Links.AreAddedTo( generated.Count ) )
         {
-            entries.AddRange( FallbackLinks( entries, PrintContentsSources.Links( book, sources.Value, ct ), settings.Links ) );
+            var links = FallbackLinks( generated.Select( entry => entry.Entry ), PrintContentsSources.Links( book, sources.Value, ct ), settings.Links );
+            generated = InReadingOrder( generated, links, sources.Value, ct );
         }
 
-        return new( Nested( Filtered( entries, settings.Filter, problems ) ), problems.ToImmutable() );
+        return new( Nested( Filtered( [ .. generated.Select( entry => entry.Entry ) ], settings.Filter, problems ) ), problems.ToImmutable() );
     }
 
     /// <summary>The book's own contents: those of its EPUB 3 navigation document, or of its EPUB 2 NCX where the navigation document gives none (#589).</summary>
@@ -72,8 +79,9 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
     /// link to a place already listed is left out, and so is a link whose label is already listed unless the profile
     /// allows equal labels for distinct places. Entries the source gave are never merged or dropped.
     /// </summary>
-    private static IEnumerable<PrintContentsEntry> FallbackLinks( List<PrintContentsEntry> entries, IEnumerable<PrintContentsEntry> links, PrintContentsLinks policy )
+    private static PrintContentsEntry[] FallbackLinks( IEnumerable<PrintContentsEntry> generated, IEnumerable<PrintContentsEntry> links, PrintContentsLinks policy )
     {
+        var entries = generated.ToArray();
         var places = entries.Select( entry => ( entry.Path, entry.Fragment ) ).ToHashSet();
         var labels = entries.Select( entry => entry.Label ).ToHashSet( StringComparer.Ordinal );
         return links
@@ -81,6 +89,33 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
             .Take( policy.MaxLinks )
             .ToArray();
     }
+
+    /// <summary>
+    /// The generated entries with the fallback links among them where they lead (#589): by the document in the reading order and
+    /// the place in its source. A link to a document stands before what the document lists, a link to an element that is
+    /// not found after it, and a generated entry before a link to the same place.
+    /// </summary>
+    private static List<PlacedEntry> InReadingOrder( List<PlacedEntry> generated, PrintContentsEntry[] links, ImmutableArray<StructureSource> sources, CancellationToken ct )
+    {
+        if ( links.Length == 0 )
+            return generated;
+
+        var documents = DocumentIndexes( sources );
+        var identified = StructureDetection.Preview( sources, IdentifiedElements, ct ).Matches
+            .Where( match => match.Anchor.ElementId is not null )
+            .DistinctBy( match => ( match.Anchor.Path, match.Anchor.ElementId ) )
+            .ToDictionary( match => ( match.Anchor.Path, match.Anchor.ElementId! ), match => match.SourceOffset );
+        var placed = links
+            .Where( link => documents.ContainsKey( link.Path ) )
+            .Select( link => new PlacedEntry( link, documents[ link.Path ], link.Fragment is null ? - 1 : identified.GetValueOrDefault( ( link.Path, link.Fragment ), int.MaxValue ) ) );
+        return [ .. generated
+            .Concat( placed )
+            .OrderBy( entry => entry.Document )
+            .ThenBy( entry => entry.Offset ) ];
+    }
+
+    private static Dictionary<string, int> DocumentIndexes( ImmutableArray<StructureSource> sources ) =>
+        sources.Select( ( source, index ) => ( source.Path, index ) ).ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
 
     /// <summary>The content documents in reading order; the layout reports a document it cannot read, and the contents have nothing to list from it.</summary>
     private static ImmutableArray<StructureSource> Sources( BookSnapshot book ) =>
@@ -91,10 +126,10 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
     ];
 
     /// <summary>The elements the expressions select, one level for each expression, in reading order; an element several select takes its first level.</summary>
-    private static List<PrintContentsEntry> Selected( ImmutableArray<StructureSource> sources, ImmutableArray<string> levelXPaths, ImmutableArray<string>.Builder problems, CancellationToken ct )
+    private static List<PlacedEntry> Selected( ImmutableArray<StructureSource> sources, ImmutableArray<string> levelXPaths, ImmutableArray<string>.Builder problems, CancellationToken ct )
     {
         List<( int Document, StructureMatch Match, int Level )> selected = [];
-        var documents = sources.Select( ( source, index ) => ( source.Path, index ) ).ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
+        var documents = DocumentIndexes( sources );
         for ( var level = 1; level <= levelXPaths.Length; level ++ )
         {
             try
@@ -115,7 +150,7 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
             .ThenBy( item => item.Match.SourceOffset )
             .ThenBy( item => item.Level )
             .DistinctBy( item => ( item.Document, item.Match.SourceOffset ) )
-            .Select( item => new PrintContentsEntry( item.Match.Excerpt, item.Level, item.Match.Anchor.Path, item.Match.Anchor.Fragment ) ) ];
+            .Select( item => new PlacedEntry( new( item.Match.Excerpt, item.Level, item.Match.Anchor.Path, item.Match.Anchor.Fragment ), item.Document, item.Match.SourceOffset ) ) ];
     }
 
     private static List<PrintContentsEntry> Filtered( List<PrintContentsEntry> entries, string filter, ImmutableArray<string>.Builder problems )
@@ -150,4 +185,7 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
 
         return nested.MoveToImmutable();
     }
+
+    /// <summary>A generated entry with its place in the reading order: the index of its document and its offset in the document's source.</summary>
+    private sealed record PlacedEntry( PrintContentsEntry Entry, int Document, int Offset );
 }
