@@ -87,4 +87,7 @@
   <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
     <value>Referentni sistemi projekta koriste verziju formata {0}; ovaj BookProof čita verziju {1}. Otvorite projekat u novijem BookProof-u.</value>
   </data>
+  <data name="ReferenceParallelSameWork" xml:space="preserve">
+    <value>Paralela povezuje odlomke dva različita dela. Za dve šeme istog dela potvrdite korespondenciju.</value>
+  </data>
 </root>

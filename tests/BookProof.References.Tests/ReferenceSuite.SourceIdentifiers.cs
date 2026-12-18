@@ -39,17 +39,11 @@ public sealed partial class ReferenceSuite
     [ Fact( DisplayName = "A source identifier survives save and reopen in version 4, version 3 migrates, and an earlier or malformed identifier is refused" ) ]
     public async Task SourceIdentifierPersistence()
     {
-        var session = new EditingSession( new()
-        {
-            After = await LocatorBook()
-        } );
         var library = WithFirstEditionIdentifier( LocatorSystems() );
         var directory = Directory.CreateTempSubdirectory( "bookproof-source-identifier-" ).FullName;
         try
         {
-            session.ChangeReferences( session.Project.References, library );
-            var ( path, _ ) = await SavedAndReopened( session.Project, directory, "identified", library );
-            var json = await ReadReferenceEntry( path );
+            var ( session, path, json ) = await SavedLocatorEntry( library, directory, "identified" );
             Assert.Contains( $"\"identifier\": \"{FirstEditionIsbn}\"", json, StringComparison.Ordinal );
             Assert.Contains( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", json, StringComparison.Ordinal );
 

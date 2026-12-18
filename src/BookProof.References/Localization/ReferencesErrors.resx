@@ -87,4 +87,7 @@
   <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
     <value>The project's reference systems use format version {0}; this BookProof reads version {1}. Open the project in a newer BookProof.</value>
   </data>
+  <data name="ReferenceParallelSameWork" xml:space="preserve">
+    <value>A parallel links passages of two different works. For two schemes of one work, confirm a correspondence instead.</value>
+  </data>
 </root>

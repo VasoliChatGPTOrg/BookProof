@@ -319,6 +319,16 @@ its sources are the panes that workspace shows, each keeps its own role and stat
   records an offered pair as a correspondence in one Undo step, with the reader's basis or the stated basis that both labels stand at one
   place. Nothing is recorded without that confirmation, so the decision below stands.
 
+
+### Parallels between works (#686)
+
+A correspondence relates two schemes of **one** work (#609); a correspondence between works is still refused. A *parallel* (owner left
+the design to the runner, decision of 2026-12-18) is the separate relation for two works: a commentary passage and the text it explains,
+a translation of another work. `ReferenceCorrespondences.ConfirmParallel` records it with `Relation = Parallel`, its verified provenance
+and stated basis, only on an explicit confirmation; nothing infers it, and a parallel within one work is refused. It never maps one work's
+locators into the other: `ReferenceComparisons.Compare` lists it in `ReferenceComparison.Parallels`, apart from the equivalents, so it is
+neither matched in the witnesses nor counted as one-to-many. The `relation` member is part of version 4 of the entry; an earlier entry
+that states it is refused.
 ### Design decisions
 
 - **Correspondences are their own data referring to locators**, as reserved by #606, not coordinates and not a crosswalk table: a

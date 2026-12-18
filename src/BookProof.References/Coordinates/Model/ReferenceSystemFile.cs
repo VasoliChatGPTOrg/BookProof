@@ -20,6 +20,7 @@ internal static partial class ReferenceSystemFile
     private const string CorrespondencesMember = "correspondences";
     private const string SourcesMember = "sources";
     private const string IdentifierMember = "identifier";
+    private const string RelationMember = "relation";
 
     internal static byte[] Write( ReferenceSystemLibrary library ) => JsonSerializer.SerializeToUtf8Bytes( library, ReferenceSystemJson.Default.ReferenceSystemLibrary );
 
@@ -72,7 +73,8 @@ internal static partial class ReferenceSystemFile
 
     /// <summary>
     /// The format version, read before the members so a newer format is reported as newer rather than as malformed, and the latest
-    /// version that introduced a member the entry writes: a source identifier (4), or a coordinate's side or the correspondences (3).
+    /// version that introduced a member the entry writes: a source identifier or a correspondence's relation (4), or a coordinate's side or
+    /// the correspondences (3).
     /// </summary>
     private static ( int Version, int IntroducedIn ) ReadVersion( byte[] json )
     {
@@ -84,7 +86,7 @@ internal static partial class ReferenceSystemFile
             } );
             if ( document.RootElement is { ValueKind: JsonValueKind.Object } root && root.TryGetProperty( VersionMember, out var member ) &&
                 member.ValueKind == JsonValueKind.Number && member.TryGetInt32( out var version ) )
-                return ( version, HasIdentifiers( root ) ? ReferenceSystemLibrary.CurrentVersion
+                return ( version, HasIdentifiers( root ) || HasMember( root, CorrespondencesMember, RelationMember ) ? ReferenceSystemLibrary.CurrentVersion
                     : root.TryGetProperty( CorrespondencesMember, out _ ) || HasSides( root ) ? ReferenceSystemLibrary.CorrespondenceVersion
                     : ReferenceSystemLibrary.FirstVersion );
         }

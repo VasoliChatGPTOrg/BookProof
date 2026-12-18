@@ -106,6 +106,12 @@ public sealed record ReferenceEquivalent( ReferenceLocator Locator, ReferenceCor
 /// </summary>
 public sealed record ReferenceComparison( ReferenceLocator Query, ImmutableArray<ReferenceWitness> Witnesses, ImmutableArray<ReferenceEquivalent> Equivalents )
 {
+    /// <summary>
+    /// The confirmed parallels of the compared locator in other works (#686), listed apart: they lead to another work's passage, never to
+    /// an equivalent of this one, so they are neither matched in the witnesses nor counted as equivalents.
+    /// </summary>
+    public ImmutableArray<ReferenceCorrespondence> Parallels { get; init; } = [];
+
     /// <summary>The schemes into which confirmed correspondences lead the compared locator more than once, as when a passage was split.</summary>
     public ImmutableArray<string> OneToMany => [ .. Equivalents
         .Where( equivalent => equivalent.Correspondence is not null )
@@ -168,18 +174,27 @@ public static class ReferenceComparisons
         Dictionary<BookSide, ReferenceMap.Builder> maps = [];
         var own = new ReferenceEquivalent( query, null, false, [ .. witnesses.Select( witness => Match( witness, query ) ) ] );
         List<ReferenceEquivalent> equivalents = [ own ];
+        List<ReferenceCorrespondence> parallels = [];
         foreach ( var correspondence in library.Correspondences )
         {
             ct.ThrowIfCancellationRequested();
             if ( correspondence.In( query.Scheme ) is not { } near || !ReferenceSystemLibrary.Overlap( scheme, near, query ) )
                 continue;
+            if ( !correspondence.MapsEditions )
+            {
+                parallels.Add( correspondence );
+                continue;
+            }
 
             var opposite = correspondence.Opposite( query.Scheme )!;
             ImmutableArray<ReferenceWitnessMatch> matches = [ .. witnesses.Select( ( witness, index ) => Contradicted( Match( witness, opposite ), own.Matches[ index ] ) ) ];
             equivalents.Add( new( opposite, correspondence, near != query, matches ) );
         }
 
-        return new( query, [ .. witnesses ], [ .. equivalents ] );
+        return new( query, [ .. witnesses ], [ .. equivalents ] )
+        {
+            Parallels = [ .. parallels ]
+        };
 
         ReferenceWitnessMatch Match( ReferenceWitness witness, ReferenceLocator locator )
         {

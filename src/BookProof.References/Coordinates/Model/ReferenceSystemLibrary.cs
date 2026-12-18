@@ -19,7 +19,8 @@ public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLib
     byte[]? IProjectSection.Write() => IsEmpty ? null : ReferenceSystemFile.Write( this );
 
     /// <summary>
-    /// Version 4 (#686) adds the identifier of a source; versions 1 (#606), 2 (#607) and 3 (#609) are read and migrated.
+    /// Version 4 (#686) adds the identifier of a source and the parallel relation of a correspondence between two works; versions 1 (#606),
+    /// 2 (#607) and 3 (#609) are read and migrated.
     /// </summary>
     public const int CurrentVersion = 4;
 

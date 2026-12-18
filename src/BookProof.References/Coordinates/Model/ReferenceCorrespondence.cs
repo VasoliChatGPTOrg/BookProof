@@ -4,14 +4,31 @@ using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>
+/// What a correspondence between two works records (#686, runner decision of 2026-12-18). It exists only for a cross-work correspondence;
+/// a correspondence without one is an edition mapping between two schemes of one work (#609).
+/// </summary>
+public enum ReferenceRelation
+{
+    /// <summary>A passage of one work that a person confirmed runs parallel to a passage of another: a commentary and its text, a translation of a different work.</summary>
+    Parallel = 1
+}
+
+/// <summary>
 /// A correspondence a person confirmed between locators of two different schemes of one work (#609, docs/design/reference-coordinates.md):
 /// Kant A19 is B33, a passage of one versification is a verse of another. It is symmetric, refers to locators rather than to places, so it
 /// holds in every text that carries either scheme, and is never derived: BookProof records it only when a person confirms it.
 /// <paramref name="Provenance"/> is verified, may name the edition consulted (Source) and records the person's stated basis, such as a
-/// concordance entry, as Evidence. Two correspondences are equal when every field is equal.
+/// concordance entry, as Evidence. Two correspondences are equal when every field is equal. A correspondence whose <see cref="Relation"/>
+/// is <see cref="ReferenceRelation.Parallel"/> (#686, version 4) links schemes of two different works instead: it is recorded only on an
+/// explicit confirmation, never maps one work's locators into the other and is listed apart from edition equivalents.
 /// </summary>
 public sealed record ReferenceCorrespondence( Guid Id, ReferenceLocator From, ReferenceLocator To, ReferenceProvenance Provenance )
 {
+    public ReferenceRelation? Relation { get; init; }
+
+    /// <summary>Whether the correspondence maps between editions of one work, as opposed to a parallel between two works.</summary>
+    internal bool MapsEditions => Relation is null;
+
     /// <summary>The locator in <paramref name="scheme"/>, or null when the correspondence names no locator of that scheme.</summary>
     public ReferenceLocator? In( string scheme ) => From.Scheme == scheme ? From : To.Scheme == scheme ? To : null;
 
@@ -24,16 +41,18 @@ public sealed record ReferenceCorrespondence( Guid Id, ReferenceLocator From, Re
     internal long HistoryBytes => Unsafe.SizeOf<Guid>() + LocatorBytes( From ) + LocatorBytes( To ) + ProvenanceBytes( Provenance );
 
     /// <summary>
-    /// A nonempty identity; two locators that their known schemes accept, of different schemes of the same work; and well-formed verified
-    /// provenance. A correspondence within one scheme would contradict its labels, and one between works is not an edition mapping.
+    /// A nonempty identity; two locators that their known schemes accept, of different schemes of the same work, or of two works for a
+    /// parallel; and well-formed verified provenance. A correspondence within one scheme would contradict its labels, one between works
+    /// without the parallel relation is not an edition mapping, and a parallel within one work would be an edition mapping.
     /// </summary>
     internal bool IsValid( Func<string, ReferenceScheme?> schemes, Func<string, bool> knownSource ) => Id != Guid.Empty &&
-        AcceptsLocators( From, To, schemes ) && Provenance is { Certainty: ReferenceCertainty.Verified } && Provenance.IsValid( knownSource );
+        Relation is null or ReferenceRelation.Parallel && AcceptsLocators( From, To, schemes, Relation is ReferenceRelation.Parallel ) &&
+        Provenance is { Certainty: ReferenceCertainty.Verified } && Provenance.IsValid( knownSource );
 
     // Deserialized input can contain nulls before the library validates it.
-    private static bool AcceptsLocators( ReferenceLocator? from, ReferenceLocator? to, Func<string, ReferenceScheme?> schemes ) =>
+    private static bool AcceptsLocators( ReferenceLocator? from, ReferenceLocator? to, Func<string, ReferenceScheme?> schemes, bool parallel ) =>
         from is not null && to is not null && schemes( from.Scheme ) is { } first && schemes( to.Scheme ) is { } second &&
-        first.Id != second.Id && first.Work == second.Work && first.Accepts( from ) && second.Accepts( to );
+        first.Id != second.Id && ( first.Work == second.Work ) != parallel && first.Accepts( from ) && second.Accepts( to );
 
     private static long LocatorBytes( ReferenceLocator? locator ) => locator is null ? 0 :
         CitationLibrary.TextBytes( locator.Scheme ) + LabelBytes( locator.Start ) + LabelBytes( locator.End );
@@ -56,7 +75,18 @@ public static class ReferenceCorrespondences
     /// already recorded in either direction are refused.
     /// </summary>
     public static ( ReferenceSystemLibrary Library, Guid Correspondence ) Confirm( ReferenceSystemLibrary library, ReferenceLocator from, ReferenceLocator to,
-        string? source = null, string? basis = null )
+        string? source = null, string? basis = null ) => Record( library, from, to, null, source, basis );
+
+    /// <summary>
+    /// Records that <paramref name="from"/> and <paramref name="to"/>, locators of two different works, run parallel, as a person confirmed
+    /// it (#686), with the edition consulted and the stated basis when given. It maps no locator of one work into the other. Locators of
+    /// one work, a label a scheme does not accept and a pair already recorded in either direction are refused.
+    /// </summary>
+    public static ( ReferenceSystemLibrary Library, Guid Correspondence ) ConfirmParallel( ReferenceSystemLibrary library, ReferenceLocator from, ReferenceLocator to,
+        string? source = null, string? basis = null ) => Record( library, from, to, ReferenceRelation.Parallel, source, basis );
+
+    private static ( ReferenceSystemLibrary Library, Guid Correspondence ) Record( ReferenceSystemLibrary library, ReferenceLocator from, ReferenceLocator to,
+        ReferenceRelation? relation, string? source, string? basis )
     {
         ArgumentNullException.ThrowIfNull( library );
         ArgumentNullException.ThrowIfNull( from );
@@ -73,9 +103,13 @@ public static class ReferenceCorrespondences
         {
             throw new BookOperationRefusedException( ReferencesErrors.ReferenceCorrespondenceSameScheme );
         }
-        if ( first.Work != second.Work )
+        if ( first.Work != second.Work && relation is null )
         {
             throw new BookOperationRefusedException( ReferencesErrors.ReferenceCorrespondenceOtherWork );
+        }
+        if ( first.Work == second.Work && relation is ReferenceRelation.Parallel )
+        {
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceParallelSameWork );
         }
 
         ReferenceCorrespondence confirmed = new( Guid.NewGuid(),
@@ -85,7 +119,10 @@ public static class ReferenceCorrespondences
             {
                 Source = string.IsNullOrWhiteSpace( source ) ? null : source,
                 Evidence = string.IsNullOrWhiteSpace( basis ) ? null : basis.Trim()
-            } );
+            } )
+        {
+            Relation = relation
+        };
         if ( library.Correspondences.Any( existing => existing.Pair == confirmed.Pair ) )
         {
             throw new BookOperationRefusedException( ReferencesErrors.ReferenceCorrespondenceExists );
