@@ -314,31 +314,46 @@ public static class CslProcessor
             var bibliography = _style.Bibliography!;
             var layout = bibliography.Child( Elements.Layout )!;
             var entries = ImmutableArray.CreateBuilder<CslBibliographyEntry>();
-            foreach ( var id in order )
+            _evaluator.AuthorSubstitution = CslAuthorSubstitution.For( bibliography );
+            try
             {
-                _ct.ThrowIfCancellationRequested();
-                var scope = new CslScope( _items[ id ], null, bibliography, _ct );
-                List<CslSegment> segments;
-                if ( bibliography[ "second-field-align" ] is not null && layout.Children.Length > 0 )
+                foreach ( var id in order )
                 {
-                    var field = _evaluator.Render( layout.Children[ 0 ], scope ).Segments;
-                    var rest = _evaluator.Children( layout.Children.Skip( 1 ), scope ).Segments;
-                    CslOutput.Display( field, "left-margin" );
-                    CslOutput.Display( rest, "right-inline" );
-                    segments = [ .. field, .. rest ];
+                    entries.Add( RenderEntry( id, bibliography, layout ) );
+                    _evaluator.AuthorSubstitution?.NextEntry();
                 }
-                else
-                {
-                    segments = _evaluator.Children( layout.Children, scope ).Segments;
-                }
-                if ( CslOutput.IsEmpty( segments ) )
-                {
-                    _findings.Add( CslFindingKind.EmptyOutput, id );
-                }
-                var number = _evaluator.Numbers[ id ];
-                entries.Add( Finish( id, layout, segments, ( item, xhtml, text ) => new CslBibliographyEntry( item, number, xhtml, text ) ) );
+            }
+            finally
+            {
+                _evaluator.AuthorSubstitution = null;
             }
             return entries.ToImmutable();
+        }
+
+        /// <summary>One bibliography entry, rendered after the entry before it so that subsequent-author-substitute can compare their names.</summary>
+        private CslBibliographyEntry RenderEntry( string id, CslElement bibliography, CslElement layout )
+        {
+            _ct.ThrowIfCancellationRequested();
+            var scope = new CslScope( _items[ id ], null, bibliography, _ct );
+            List<CslSegment> segments;
+            if ( bibliography[ "second-field-align" ] is not null && layout.Children.Length > 0 )
+            {
+                var field = _evaluator.Render( layout.Children[ 0 ], scope ).Segments;
+                var rest = _evaluator.Children( layout.Children.Skip( 1 ), scope ).Segments;
+                CslOutput.Display( field, "left-margin" );
+                CslOutput.Display( rest, "right-inline" );
+                segments = [ .. field, .. rest ];
+            }
+            else
+            {
+                segments = _evaluator.Children( layout.Children, scope ).Segments;
+            }
+            if ( CslOutput.IsEmpty( segments ) )
+            {
+                _findings.Add( CslFindingKind.EmptyOutput, id );
+            }
+            var number = _evaluator.Numbers[ id ];
+            return Finish( id, layout, segments, ( item, xhtml, text ) => new CslBibliographyEntry( item, number, xhtml, text ) );
         }
 
         /// <summary>Applies the layout's formatting and affixes, then finishes punctuation and serializes the output.</summary>

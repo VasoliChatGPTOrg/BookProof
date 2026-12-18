@@ -331,7 +331,9 @@ public sealed partial class ReferenceSuite
     // Issue #391 (report unsupported CSL instead of dropping output silently; document processor limitations): each element,
     // attribute and value outside the supported vocabulary is a finding with its style line, while the supported parts of the
     // same layout still render. Given-name disambiguation, year collapsing and the Chicago page ranges are supported now, so
-    // the style asks for year-suffix-ranged collapsing, which the processor still reports.
+    // the style asks for year-suffix-ranged collapsing, which the processor still reports. Issue #687 (transferred #391 open
+    // point) made subsequent-author-substitute supported, so the bibliography now states a rule value CSL does not define,
+    // which is reported instead of the attribute; et-al-subsequent-min stays unsupported on cs:name, where CSL does not allow it.
     [ Fact( DisplayName = "CSL reports unsupported style elements, attributes and values with their lines and renders the rest" ) ]
     public void UnsupportedFeatures()
     {
@@ -345,10 +347,10 @@ public sealed partial class ReferenceSuite
                                                   <names variable="author"><name et-al-subsequent-min="2"/></names>
                                                 </layout>
                                               </citation>
-                                              <bibliography subsequent-author-substitute="———"><layout><text variable="title"/></layout></bibliography>
+                                              <bibliography subsequent-author-substitute="———" subsequent-author-substitute-rule="partial-all"><layout><text variable="title"/></layout></bibliography>
                                             </style>
                                             """, ct: TestContext.Current.CancellationToken );
-        SameTexts( style.Findings.Select( finding => $"{finding.Kind} {finding.Subject} {finding.Line}" ), "UnsupportedValue citation/@collapse=year-suffix-ranged 3", "UnsupportedValue text/@text-case=reverse 5", "UnsupportedElement intext 6", "UnsupportedAttribute name/@et-al-subsequent-min 7", "UnsupportedAttribute bibliography/@subsequent-author-substitute 10" );
+        SameTexts( style.Findings.Select( finding => $"{finding.Kind} {finding.Subject} {finding.Line}" ), "UnsupportedValue citation/@collapse=year-suffix-ranged 3", "UnsupportedValue text/@text-case=reverse 5", "UnsupportedElement intext 6", "UnsupportedAttribute name/@et-al-subsequent-min 7", "UnsupportedValue bibliography/@subsequent-author-substitute-rule=partial-all 10" );
         SameText( style.Findings[ 2 ].Message, ErrorText.Format( ReferenceUiText.CslFindingUnsupportedElement, "intext", 6 ) );
         var rendering = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "nikolic2020a" ) ) ] );
         Assert.True( rendering.Findings.Take( style.Findings.Length ).SequenceEqual( style.Findings ) );

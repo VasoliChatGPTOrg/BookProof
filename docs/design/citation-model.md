@@ -249,8 +249,15 @@ affixes, a cite that no added name tells apart keeps the names of the last step 
 disambiguate condition and year suffix also apply to the bibliography entry. `CslLimits.MaximumDisambiguationRenders`
 bounds the renderings. The bundled APA 7, Chicago 18 and IEEE styles use nothing the processor reports.
 
-Not supported, and reported as findings when a style uses them: year-suffix and year-suffix-ranged collapsing,
-subsequent-author-substitute, the et-al-subsequent options and any element or attribute outside CSL 1.0.2. The
+The bibliography's subsequent-author-substitute (#687) replaces the names of an entry's first names element that
+repeat the entry before, compared as rendered with that entry's own names: complete-all, the default, replaces the
+whole output of the names element once and keeps its affixes; complete-each replaces each name on the same complete
+match; partial-each replaces the leading matching names and partial-first only the first. The et-al-subsequent-min and
+et-al-subsequent-use-first options of the style or the citation replace et-al-min and et-al-use-first in every cite of an
+item cited before, ibid included.
+
+Not supported, and reported as findings when a style uses them: year-suffix and year-suffix-ranged collapsing and any
+element or attribute outside CSL 1.0.2. The
 processor does not generate the citation-label variable, renders the disambiguate condition all at once rather than one
 element at a time, and keeps page numbers with letter prefixes and roman ranges in the format they are written in. The cases of
 the official CSL test suite that the Core tests transcribe are named in `CoreSuite.CslDisambiguation.cs`. A dependent
