@@ -200,7 +200,8 @@ public sealed partial class CoreSuite
     {
         var book = await PrintBodyBook( ".own { line-height: 30pt }", "", "<div>Prvi1<br/>Prvi2</div><ul><li>Drugi1<br/>Drugi2</li></ul><p class='own'>Treci1<br/>Treci2</p><div class='own'>Cetvrti1<br/>Cetvrti2</div>" );
         var runs = ( await PrintOnA6( book, PrintProfileStating( ( "exactLine", 18m ) ) ) ).Layout.Pages[ 0 ].TextRuns;
-        Assert.Equal( [ 18d, 18d, 18d, 30d ], new[] { "Prvi", "Drugi", "Treci", "Cetvrti" }.Select( name => Math.Round( Baseline( name + "2" ) - Baseline( name + "1" ), 1 ) ) );
+        Assert.Equal( [ 18d, 18d, 18d, 30d ],
+            new[] { "Prvi", "Drugi", "Treci", "Cetvrti" }.Select( name => Math.Round( Baseline( name + "2" ) - Baseline( name + "1" ), 1 ) ) );
         return;
 
         double Baseline( string text ) => runs.Single( run => run.Text.Trim() == text ).Baseline;
