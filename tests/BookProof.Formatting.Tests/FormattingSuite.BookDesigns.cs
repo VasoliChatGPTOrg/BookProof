@@ -118,7 +118,8 @@ public sealed partial class FormattingSuite
         await designs.Workflows.EditAsync( BookDesignEdit.Modify );
         Assert.True( designs.Dialogs.Offered is ( { } offeredCopy, true )
             && offeredCopy.Id != preset.Id
-            && offeredCopy.Name == ControlsText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( preset ) ), "A built-in design was not offered as a named copy" );
+            && offeredCopy.Name == ControlsText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( preset ) ),
+            "A built-in design was not offered as a named copy" );
         designs.Dialogs.Rename = _ => "Press style";
         await RefusedAsync( designs.Workflows.RenameAsync, FormattingText.BuiltinBookThemesAreReadOnly );
         designs.Host.CandidateDesign = saved.Id;
