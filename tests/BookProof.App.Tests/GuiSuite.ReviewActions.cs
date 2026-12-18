@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 2, "The review fixture did not contain two hunks" );
             var following = list.Items.OfType<TextChange>().Last().Fingerprint;
             list.SelectedIndex = 0;
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "final wording";
             Execute( studio, "apply-next" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "final wording", StringComparison.Ordinal ), "Selection advanced before correction was committed" );
@@ -71,7 +71,7 @@ internal sealed partial class GuiSuite
             var visible = list.Items.OfType<TextChange>().ToArray();
             Check( visible.Length == 2 && visible[ 0 ].BeforeStart > visible[ 1 ].BeforeStart, "The fixture did not reverse comparison order through grouping" );
             list.SelectedIndex = 0;
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "changed";
             Execute( studio, "apply-next" );
             Check( ( list.SelectedItem as TextChange )?.Fingerprint == visible[ 1 ].Fingerprint, "Next ignored the displayed queue order" );

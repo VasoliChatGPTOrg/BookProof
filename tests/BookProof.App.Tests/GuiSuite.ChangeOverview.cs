@@ -35,19 +35,19 @@ internal sealed partial class GuiSuite
             Check( map.Data.Entries.Length == list.ItemCount && list.ItemCount > 1, "The overview omitted visible changes" );
             map.Focus();
             OverviewKey( map, Key.End );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             var last = map.Data.Entries[ ^ 1 ].Change;
             Check( ReferenceEquals( list.SelectedItem, last ), "End did not select the last visible change" );
             Check( Find<TextBox>( studio, "StudioAfterChange" ).Text == last.AfterText, "The overview bypassed the correction selection" );
             var before = studio.SelectedChangeTask;
             OverviewKey( map, Key.Enter );
             Check( !ReferenceEquals( before, studio.SelectedChangeTask ), "Returning to the selected mark did not navigate again" );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             OverviewKey( map, Key.Home );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 0 ].Change ), "Home did not select the first visible change" );
             OverviewKey( map, Key.Right );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 1 ].Change ), "Arrow navigation skipped a visible change" );
             Check( map.IsKeyboardFocusWithin, "Change navigation took keyboard focus away from the overview" );
         } );
@@ -60,7 +60,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioChanges" );
             // Start from a middle hunk, so each click has to change the selection to its own hunk.
             list.SelectedItem = map.Data.Entries[ 1 ].Change;
-            Pump( () => studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             foreach ( var original in new[] { true, false } )
             {
                 var entry = original ? map.Data.Entries[ 0 ] : map.Data.Entries[ ^ 1 ];
@@ -71,7 +71,7 @@ internal sealed partial class GuiSuite
                 studio.MouseMove( point );
                 studio.MouseDown( point, MouseButton.Left );
                 studio.MouseUp( point, MouseButton.Left );
-                Pump( () => studio.SelectedChangeTask );
+                Pump( studio.WhenIdleAsync() );
                 Check( ReferenceEquals( list.SelectedItem, entry.Change ), "A track selected the wrong hunk" );
                 var peer = ControlAutomationPeer.CreatePeerForElement( map );
                 Check( peer.GetName().Contains( "Original:" ) && peer.GetName().Contains( "Revision:" ), "The overview hid a source location from assistive technology" );
@@ -95,7 +95,7 @@ internal sealed partial class GuiSuite
             Check( map.Data.Entries.All( entry => !entry.Reviewed ), "The pending filter retained a reviewed hunk" );
             Check( map.Data.Entries.Select( entry => entry.Change ).ToHashSet().SetEquals( list.Items.OfType<TextChange>() ), "The map and filtered queue disagreed" );
             OverviewKey( map, Key.End );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !ReferenceEquals( list.SelectedItem, reviewed ), "Keyboard navigation selected a hidden reviewed hunk" );
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
@@ -124,7 +124,7 @@ internal sealed partial class GuiSuite
             var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
             map.Focus();
             OverviewKey( map, Key.End );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( buffer.Draft == draft && buffer.Error is not null, "Overview navigation changed the invalid draft" );
             Check( SourceSelection.Capture( code ) == selection, "Committed navigation moved the pending draft selection" );
             Check( Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ), "Overview navigation wrote source bytes" );

@@ -25,6 +25,17 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (night) — TD-87: change navigation is an idle participant
+
+- **#648 handoff item:** latest-wins module work needed a registered idle participant. `SelectedChangeTask` stays,
+  because review actions, linked scrolling and synchronization read it in production and two checks compare it by
+  reference, but the document owner now registers it with `WaitWhenIdle`. Its 23 plain test waits (change overview,
+  configuration, editing, merge directions, review actions, synchronization) wait with `WhenIdleAsync`; the reference
+  comparisons and `await studio.SelectedChangeTask` in the selected batch check are unchanged.
+- **Session retirement:** each registration reads the current owner (`_changeNavigator`, `FindController`,
+  `SplitView`) when the wait runs, so a replaced session's cancelled work completes and is not waited for twice.
+- **Verification:** full GUI suite 886/886 in four shards; style clean.
+
 ## 2026-12-18 (early) — #696: analyzer guards checked against current runs (no change)
 
 - **Workflow:** `qodana` and `inspectcode` in `build.yml` still carry the #696 guards (`!cancelled()`, prepare and

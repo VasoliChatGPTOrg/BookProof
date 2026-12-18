@@ -165,7 +165,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 2 );
             list.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             var selected = ( TextChange ) list.SelectedItem!;
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Execute( studio, "group-changes-file" );
@@ -202,7 +202,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             var selected = ( TextChange ) list.SelectedItem!;
             Execute( studio, "reviewed" );
             RewriteDraft( studio, "second.xhtml", "Paragraph twenty:", "Paragraph thirty:" );
@@ -369,7 +369,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedItem = list.Items.OfType<TextChange>().Single( c => c.Fingerprint == selected );
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
         } );
 

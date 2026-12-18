@@ -32,7 +32,7 @@ internal sealed partial class GuiSuite
 
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedItem = list.Items.OfType<TextChange>().First( change => change.BeforeText.Contains( "eror", StringComparison.Ordinal ) );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Execute( studio, "restore" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR eror", StringComparison.Ordinal ) && Preserved( studio.Session.Project.Before!, originalBytes ),
                 "Restore did not copy the Original text into the revision, or it changed the Original" );

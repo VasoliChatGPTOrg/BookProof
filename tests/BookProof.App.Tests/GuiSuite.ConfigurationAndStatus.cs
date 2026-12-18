@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
                 changes.SelectedIndex = step % 2 == 0 ? next : initial;
             }
 
-            Pump( () => studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             SettleAnnouncer();
             var caption = Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text;
             Check( changes.SelectedIndex == next && !string.IsNullOrEmpty( caption ) && announcer.SpokenCount == settled + 1

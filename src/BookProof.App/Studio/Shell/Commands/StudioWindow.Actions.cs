@@ -56,6 +56,7 @@ public sealed partial class StudioWindow
     private void AttachDocumentAndReviewEvents()
     {
         WaitWhenIdle( () => SplitView.PreviewUpdateTask );
+        WaitWhenIdle( () => SelectedChangeTask );
         Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
         _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
         {

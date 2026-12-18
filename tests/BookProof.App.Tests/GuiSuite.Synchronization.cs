@@ -325,7 +325,7 @@ internal sealed partial class GuiSuite
             list.SelectedIndex = list.ItemCount - 1;
             list.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             var change = ( TextChange ) list.SelectedItem!;
             var original = studio.Views[ BookSide.Original ].Editors[ "original.html" ];
             Check( original.SelectedText == change.BeforeText && leader.SelectedText == change.AfterText, studio.GlobalStatus.Text! );
@@ -335,7 +335,7 @@ internal sealed partial class GuiSuite
             var before = studio.State.ViewFor( BookSide.Original, "original.html" ).Position;
             var page = studio.Session.Project.PdfPage;
             Execute( studio, "sync-manual", "next" );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position == before && studio.Session.Project.PdfPage == page && leader.IsKeyboardFocusWithin );
         } );
         Test( "Selected change navigates cross-file Design anchors in both flows and both book scopes",
@@ -353,7 +353,7 @@ internal sealed partial class GuiSuite
                     list.SelectedIndex = - 1;
                     list.SelectedIndex = 0;
                     Dispatcher.UIThread.RunJobs();
-                    Pump( studio.SelectedChangeTask );
+                    Pump( studio.WhenIdleAsync() );
                     studio.UpdateLayout();
                     Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "second.xhtml", studio.GlobalStatus.Text! );
                     var flows = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().ToArray();
@@ -374,7 +374,7 @@ internal sealed partial class GuiSuite
             editor.Select( 10, 4 );
             var caret = editor.CaretOffset;
             Execute( studio, "next" );
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( buffer.Draft == draft && buffer.Modified && editor.CaretOffset == caret && editor is { SelectionLength: 4, IsKeyboardFocusWithin: true } );
             Check( studio.GlobalStatus.Text!.Contains( "drafts retained" ) && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "revision drafts not located" ) );
             buffer.Discard();
@@ -385,7 +385,7 @@ internal sealed partial class GuiSuite
             list.SelectedIndex = - 1;
             list.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "may" && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin,
                 studio.GlobalStatus.Text! );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 5 );
@@ -401,7 +401,7 @@ internal sealed partial class GuiSuite
             list.SelectedIndex = - 1;
             list.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision is { IsKeyboardFocusWithin: true, SelectedText: "twenty" }, studio.GlobalStatus.Text! );
             Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
@@ -441,7 +441,7 @@ internal sealed partial class GuiSuite
                         list.SelectedIndex = - 1;
                         list.SelectedIndex = 0;
                         Dispatcher.UIThread.RunJobs();
-                        Pump( studio.SelectedChangeTask );
+                        Pump( studio.WhenIdleAsync() );
                         Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
                             $"{editor}/{flow}/{scope}: {studio.GlobalStatus.Text}; original={studio.State.ActiveResources[ BookSide.Original ]}, revision={studio.State.ActiveResources[ BookSide.Revision ]}" );
                         Check( studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Selection?.Active.BlockIndex == 0 );
@@ -460,7 +460,7 @@ internal sealed partial class GuiSuite
             changes.SelectedIndex = - 1;
             changes.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( invalid.Draft == "<html" && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position == before && studio.GlobalStatus.Text!.Contains( "Revision drafts retained" ) );
             Check( bytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             return;
