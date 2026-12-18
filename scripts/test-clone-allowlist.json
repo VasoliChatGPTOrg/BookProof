@@ -911,26 +911,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 43,
-    "code": ") ; var list = Find < ListBox > ( studio , L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 54,
-    "code": "var list = Find < ListBox > ( studio , L ) ; Check ( list . ItemCount == L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ; Check ( studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 43,
-    "code": ") ; var list = Find < ListBox > ( studio , L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 54,
-    "code": "var list = Find < ListBox > ( studio , L ) ; Check ( list . ItemCount == L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ; Check ( studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 81,
     "code": ". Text ! . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . TextArea . Focus ( ) ; var"
   },

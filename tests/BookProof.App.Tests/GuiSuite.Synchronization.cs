@@ -349,11 +349,7 @@ internal sealed partial class GuiSuite
                 {
                     Pump( studio.ExecuteAsync( flow ) );
                     Pump( studio.ExecuteAsync( scope ) );
-                    var list = Find<ListBox>( studio, "StudioChanges" );
-                    list.SelectedIndex = - 1;
-                    list.SelectedIndex = 0;
-                    Dispatcher.UIThread.RunJobs();
-                    Pump( studio.WhenIdleAsync() );
+                    SelectFirstChange( studio );
                     studio.UpdateLayout();
                     Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "second.xhtml", studio.GlobalStatus.Text! );
                     var flows = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().ToArray();
@@ -380,12 +376,8 @@ internal sealed partial class GuiSuite
             buffer.Discard();
             Execute( studio, "compare-notes" );
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].TextArea.Focus();
-            var list = Find<ListBox>( studio, "StudioChanges" );
-            Check( list.ItemCount == 1 );
-            list.SelectedIndex = - 1;
-            list.SelectedIndex = 0;
-            Dispatcher.UIThread.RunJobs();
-            Pump( studio.WhenIdleAsync() );
+            Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount == 1 );
+            SelectFirstChange( studio );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "may" && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin,
                 studio.GlobalStatus.Text! );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 5 );
@@ -397,11 +389,7 @@ internal sealed partial class GuiSuite
             var studio = OpenNavigationComparison( ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ) );
             ShowSources( studio, "book.xhtml", "book.xhtml" );
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].TextArea.Focus();
-            var list = Find<ListBox>( studio, "StudioChanges" );
-            list.SelectedIndex = - 1;
-            list.SelectedIndex = 0;
-            Dispatcher.UIThread.RunJobs();
-            Pump( studio.WhenIdleAsync() );
+            SelectFirstChange( studio );
             Check( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision is { IsKeyboardFocusWithin: true, SelectedText: "twenty" }, studio.GlobalStatus.Text! );
             Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
@@ -436,12 +424,8 @@ internal sealed partial class GuiSuite
                             Pump( studio.ExecuteAsync( flow ) );
                         }
 
-                        var list = Find<ListBox>( studio, "StudioChanges" );
-                        Check( list.ItemCount == 1 );
-                        list.SelectedIndex = - 1;
-                        list.SelectedIndex = 0;
-                        Dispatcher.UIThread.RunJobs();
-                        Pump( studio.WhenIdleAsync() );
+                        Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount == 1 );
+                        SelectFirstChange( studio );
                         Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
                             $"{editor}/{flow}/{scope}: {studio.GlobalStatus.Text}; original={studio.State.ActiveResources[ BookSide.Original ]}, revision={studio.State.ActiveResources[ BookSide.Revision ]}" );
                         Check( studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Selection?.Active.BlockIndex == 0 );
@@ -762,5 +746,18 @@ internal sealed partial class GuiSuite
         scroll.Offset = new( 0, candidate.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
         studio.UpdateLayout();
         Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>
+    /// Selects the first change in the Changes list again, as a reader does, and waits for its navigation. Four selected
+    /// change checks shared these steps once their waits became the idle wait (TD-87, #640).
+    /// </summary>
+    private static void SelectFirstChange( StudioWindow studio )
+    {
+        var list = Find<ListBox>( studio, "StudioChanges" );
+        list.SelectedIndex = - 1;
+        list.SelectedIndex = 0;
+        Dispatcher.UIThread.RunJobs();
+        Pump( studio.WhenIdleAsync() );
     }
 }
