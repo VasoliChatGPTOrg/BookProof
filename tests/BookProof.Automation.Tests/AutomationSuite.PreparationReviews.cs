@@ -1,9 +1,8 @@
-using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
 using Vipl.BookProof.PrintModel;
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Automation.Tests;

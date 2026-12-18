@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Text;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
 using Vipl.BookProof.Preparation.Localization;
