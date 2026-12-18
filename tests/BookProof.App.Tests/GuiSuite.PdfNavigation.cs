@@ -165,7 +165,7 @@ internal sealed partial class GuiSuite
                     }
                     else
                     {
-                        Pump( studio.SynchronizationTask );
+                        Pump( studio.WhenIdleAsync() );
                     }
 
                     PumpPosition( studio );

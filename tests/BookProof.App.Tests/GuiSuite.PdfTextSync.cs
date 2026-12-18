@@ -21,11 +21,11 @@ internal sealed partial class GuiSuite
             Pump( () => studio.PdfTextTask );
             Execute( studio, "three-way", "sync-pdf-original", "sync-locked" );
             PlaceCodeCaret( studio, BookSide.Original, "original.html", "Numbers matter", 3 );
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Session.Project.PdfPage == 3, $"The scan did not follow the markerless book to the page with its text: page {studio.Session.Project.PdfPage} · {studio.GlobalStatus.Text}" );
 
             Execute( studio, "pdf-previous" );
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Session.Project.PdfPage == 2 && studio.State.ViewFor( BookSide.Original, "original.html" ).Position is { BlockIndex: 2 },
                 $"The markerless book did not follow the scan's page by its text: {studio.State.ViewFor( BookSide.Original, "original.html" ).Position} · {studio.GlobalStatus.Text}" );
         } );

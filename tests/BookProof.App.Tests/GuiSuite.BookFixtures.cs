@@ -302,7 +302,7 @@ internal sealed partial class GuiSuite
     {
         studio.UpdateLayout();
         Dispatcher.UIThread.RunJobs();
-        Pump( () => studio.SynchronizationTask );
+        Pump( studio.WhenIdleAsync() );
     }
 
     /// <summary>Selects text of the Design paragraph with <paramref name="id"/> in its display.</summary>

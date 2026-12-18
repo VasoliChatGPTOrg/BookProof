@@ -50,7 +50,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             sync.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
-            Pump( studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5, "Sync now did not align the other pane: " + studio.GlobalStatus.Text );
 
             locked.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -83,7 +83,7 @@ internal sealed partial class GuiSuite
             leader.TextArea.Focus();
             leader.CaretOffset = leader.Text.IndexOf( "Paragraph 12", StringComparison.Ordinal );
             Dispatcher.UIThread.RunJobs();
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             var first = studio.NavigationMapBuild;
             Check( first is { IsCompletedSuccessfully: true }, "Locked synchronization did not build the navigation map" );
 
@@ -93,7 +93,7 @@ internal sealed partial class GuiSuite
             Check( rebuilt is not null && !ReferenceEquals( rebuilt, first ), "A new draft did not replace the navigation map build" );
             Execute( studio, "sync-now" );
             Check( ReferenceEquals( studio.NavigationMapBuild, rebuilt ), "The next synchronization started another map build instead of waiting for the current one" );
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( rebuilt!.IsCompletedSuccessfully && ReferenceEquals( studio.NavigationMapBuild, rebuilt ) && studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is not null,
                 $"The cancelled synchronization stopped the shared map build: {rebuilt.Status} · {studio.GlobalStatus.Text}" );
             studio.CloseTestSession();
@@ -120,7 +120,7 @@ internal sealed partial class GuiSuite
 
             // Synchronizing on request reports its result in the global status and in the detail.
             Execute( studio, "sync-now" );
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.GlobalStatus.Text != SourceEditingText.ContentSelectionUnchanged && SyncDetail().EndsWith( studio.GlobalStatus.Text!, StringComparison.Ordinal ),
                 $"Sync now did not report its result in both places: {studio.GlobalStatus.Text} · detail {SyncDetail()}" );
             studio.CloseTestSession();

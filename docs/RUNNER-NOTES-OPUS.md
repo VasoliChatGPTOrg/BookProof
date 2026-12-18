@@ -25,6 +25,18 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (night, later) — App Release build fixed; synchronization is an idle participant
+
+- **Main build:** the user asked this runner to repair what fails the build. b11af533 fixes the CA1822 break from
+  b26a76e8 (#675): `ReferenceDialogPresenter` implements `IDialogPresenter<Window>` (which owns `ShowAsync`) and each
+  presenter implements `Title` for its own interface. App and SingleView Release builds have 0 warnings without the
+  local workaround; Zotero 12, citation 20, bibliography 14 and reference 44 GUI checks and SingleView.Tests 16/16 pass.
+  The module failures of builds 2341/2342 (Formatting, Proofing, Automation) were test cleanup patches that the
+  AutoFix bot already applied (f7975ec0, adcc1f03, c08ff441); Print passed in 2341.
+- **TD-87:** `SynchronizationTask` is registered with `WaitWhenIdle` by the synchronization owner; its 19 plain test
+  waits use `WhenIdleAsync`, and `Settle` lost the duplicate wait. The property stays for the Kant corpus waits, the
+  capture tool's quiescence comparison and one failure message. Full GUI suite 886/886 in four shards.
+
 ## 2026-12-18 (night) — TD-87: change navigation is an idle participant
 
 - **#648 handoff item:** latest-wins module work needed a registered idle participant. `SelectedChangeTask` stays,
