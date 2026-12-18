@@ -25,6 +25,18 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (01:00) — Build 2345 findings and the duplicate code check
+
+- **Build 2345** (`c08ff441`) failed only in Formatting and Proofing analysis (InspectCode, tests) and the composition
+  summary that follows from them. f471fb5a/ceae5b16 clear them: the scripted design dialog records its last request
+  (`Offered`) and the same #239/#259 assertions run after the workflow (a flipped expectation fails), a redundant `!`
+  and an unused local go, and a nullable string local uses `var`. Formatting.Tests 99/99, Proofing.Tests 21/21.
+- **Repository policies:** Build.Tests 524/524. The clone check failed on four selected change blocks that the TD-87
+  idle waits made identical; 9840811f shares them as `SelectFirstChange` and refreshes the allowlist (224 blocks,
+  12,468 tokens; was 228 and 12,682). Eight selected change GUI checks pass.
+- **Next:** a local full-solution InspectCode run (HINT, `--no-swea`, like the module jobs) looks for findings in the
+  modules that build 2345 skipped. No build has run on these commits yet: this runner's pushes start none.
+
 ## 2026-12-18 (night, later) — App Release build fixed; synchronization is an idle participant
 
 - **Main build:** the user asked this runner to repair what fails the build. b11af533 fixes the CA1822 break from
