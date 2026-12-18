@@ -96,7 +96,7 @@ public sealed class EpubMarkerCopy
     /// <summary>Writes the staged package metadata before the end of the package's metadata element, leaving the rest of the package as written.</summary>
     private void AddMetadata( Dictionary<string, string> sources, CancellationToken ct )
     {
-        if ( _metadata.Count == 0 || _packagePath is not { } path )
+        if ( _metadata.Count == 0 || _packagePath is null )
             return;
 
         var package = PackageSource( sources );
@@ -112,7 +112,7 @@ public sealed class EpubMarkerCopy
         if ( written.Length == 0 )
             return;
 
-        sources[ path ] = metadata.Empty ? package[ .. metadata.Start ] + Opened( package[ metadata.Start .. metadata.End ], written ) + package[ metadata.End .. ]
+        sources[ _packagePath ] = metadata.Empty ? package[ .. metadata.Start ] + Opened( package[ metadata.Start .. metadata.End ], written ) + package[ metadata.End .. ]
             : package.Insert( metadata.CloseStart, written );
     }
 
@@ -123,9 +123,9 @@ public sealed class EpubMarkerCopy
         return $"{open}>{content}</{open[ 1 .. ].Split( [ ' ', '\t', '\r', '\n' ], 2 )[ 0 ]}>";
     }
 
-    private string PackageSource( IReadOnlyDictionary<string, string>? sources ) => _packagePath is not { } path ? ""
-        : sources is not null && sources.TryGetValue( path, out var edited ) ? edited
-        : Source( path );
+    private string PackageSource( IReadOnlyDictionary<string, string>? sources ) => _packagePath is null ? ""
+        : sources is not null && sources.TryGetValue( _packagePath, out var edited ) ? edited
+        : Source( _packagePath );
 
     private static string? PackageVersion( string package ) => package.Length == 0 ? null
         : SourceXml.Read( package, CancellationToken.None ).FirstOrDefault( element => element.Local == EpubElements.Package )?.Attribute( MarkupAttributes.Version, "" );
