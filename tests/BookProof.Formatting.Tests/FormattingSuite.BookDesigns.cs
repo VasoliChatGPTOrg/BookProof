@@ -15,7 +15,14 @@ public sealed partial class FormattingSuite
         internal Func<IReadOnlyList<BookPaletteOption>, string?>? ChoosePalette { get; set; }
         internal List<BookTheme> Previewed { get; } = [];
 
-        public Task<BookTheme?> DefineDesignAsync( BookTheme initial, bool create ) => Task.FromResult( Scripted( Define )( initial, create ) );
+        // The arguments of the last definition request, checked after the workflow returns.
+        internal ( BookTheme Initial, bool Create )? Offered { get; private set; }
+
+        public Task<BookTheme?> DefineDesignAsync( BookTheme initial, bool create )
+        {
+            Offered = ( initial, create );
+            return Task.FromResult( Scripted( Define )( initial, create ) );
+        }
 
         public Task<string?> RenameDesignAsync( BookTheme design ) => Task.FromResult( Scripted( Rename )( design ) );
 
@@ -90,37 +97,28 @@ public sealed partial class FormattingSuite
             && designs.Host.CandidateDesign is null, "A cancelled or outdated definition changed the book" );
         designs.Session.UpdateDraft( buffer, source );
         steps = designs.Session.HistoryCount;
-        designs.Dialogs.Define = ( initial, create ) =>
+        designs.Dialogs.Define = ( initial, _ ) => initial with
         {
-            Assert.True( create && initial.Name == FormattingText.NewBookTheme, "New did not offer a capture of the book under the default name" );
-            return initial with
-            {
-                Name = "House style"
-            };
+            Name = "House style"
         };
         await designs.Workflows.EditAsync( BookDesignEdit.New );
+        Assert.True( designs.Dialogs.Offered is ( { } offeredNew, true ) && offeredNew.Name == FormattingText.NewBookTheme,
+            "New did not offer a capture of the book under the default name" );
         var saved = BookThemes.Catalog( designs.Book ).Single( theme => theme.Name == "House style" );
         Assert.True( designs.Host.CandidateDesign == saved.Id
             && designs.Workflows.Current().Id == saved.Id
             && designs.Session.HistoryCount == steps + 1
             && designs.LastReport == FormattingText.BookThemeSaved,
             "The confirmed definition was not saved and selected in one step" );
-        designs.Dialogs.Define = ( initial, create ) =>
-        {
-            Assert.True( !create && initial.Id == saved.Id, "Modify did not offer the saved design itself" );
-            return null;
-        };
+        designs.Dialogs.Define = ( _, _ ) => null;
         await designs.Workflows.EditAsync( BookDesignEdit.Modify );
+        Assert.True( designs.Dialogs.Offered is ( { } offeredSaved, false ) && offeredSaved.Id == saved.Id, "Modify did not offer the saved design itself" );
         var preset = BookThemes.Presets[ 0 ];
         designs.Host.CandidateDesign = preset.Id;
-        designs.Dialogs.Define = ( initial, create ) =>
-        {
-            Assert.True( create
-                && initial.Id != preset.Id
-                && initial.Name == ControlsText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( preset ) ), "A built-in design was not offered as a named copy" );
-            return null;
-        };
         await designs.Workflows.EditAsync( BookDesignEdit.Modify );
+        Assert.True( designs.Dialogs.Offered is ( { } offeredCopy, true )
+            && offeredCopy.Id != preset.Id
+            && offeredCopy.Name == ControlsText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( preset ) ), "A built-in design was not offered as a named copy" );
         designs.Dialogs.Rename = _ => "Press style";
         await RefusedAsync( designs.Workflows.RenameAsync, FormattingText.BuiltinBookThemesAreReadOnly );
         designs.Host.CandidateDesign = saved.Id;

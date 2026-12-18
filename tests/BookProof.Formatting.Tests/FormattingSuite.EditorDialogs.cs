@@ -28,7 +28,7 @@ public sealed partial class FormattingSuite
         Application.Current!.Styles.Add( new FormattingModule().CreateStyles() );
         var book = await ChapterBook( ( "book.xhtml", "<p>Alpha</p><p>Beta</p>" ) );
         // The font and color pickers open flyouts, which need the overlay layer of a templated window.
-        Application.Current!.Styles.Insert( 0, new FluentTheme() );
+        Application.Current.Styles.Insert( 0, new FluentTheme() );
         var body = BookStyles.Catalog( book ).Single( style => style.Id == BookStyles.BodyId );
         StyleEditorDialog dialog = new( BookStyles.Copy( body ), false, new( book, 3 ) );
         var host = Hosted( dialog );
@@ -139,7 +139,7 @@ public sealed partial class FormattingSuite
     public async Task BookDesignEditor()
     {
         Application.Current!.Styles.Add( new FormattingModule().CreateStyles() );
-        var book = await ChapterBook( ( "book.xhtml", "<p>Alpha</p><p>Beta</p>" ) );
+        await ChapterBook( ( "book.xhtml", "<p>Alpha</p><p>Beta</p>" ) );
         var initial = BookThemes.Duplicate( BookThemes.Presets[ 0 ], "Roles" );
         DesignDefinitionDialog dialog = new( initial, true );
         var closed = Results( dialog );

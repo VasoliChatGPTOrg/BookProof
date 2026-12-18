@@ -15,7 +15,7 @@ public sealed partial class ProofingSuite
         var commands = new ProofingScopeCommands();
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var refreshed = 0;
-        string? refusal = "selection";
+        var refusal = "selection";
         commands.Register( router, () => state, () => refreshed ++, () => refusal, () => null );
         Assert.Equal( refusal, await router.ExecuteAsync( "proof-scope-selection" ) );
         Assert.Equal( 0, refreshed );
