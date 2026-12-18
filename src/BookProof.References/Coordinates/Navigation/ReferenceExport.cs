@@ -35,6 +35,12 @@ public sealed record ReferenceExportReport( string Scheme, int Markers, int Page
     /// <summary>The explicit ranges whose end got a marker of its own (#686); a milestone's end is the next marker and gets none.</summary>
     public int RangeEnds { get; init; }
 
+    /// <summary>
+    /// The identifier of the source edition written as the copy's page break source (#686), or null where no page list was written, the
+    /// scheme's source states no identifier or the package is not EPUB 3.
+    /// </summary>
+    public string? PageBreakSource { get; init; }
+
     /// <summary>Describes the markers, omissions and page list of this exported copy in the current interface language.</summary>
     public string Describe( ReferenceSystemLibrary library )
     {
@@ -104,6 +110,14 @@ public static class ReferenceExport
     private const string MarkerIdStem = "bookproof-reference";
 
     /// <summary>
+    /// The EPUB Accessibility 1.1 page source property and the schema.org accessibility features a page list with page-break markers
+    /// adds (#686); <c>a11y</c> and <c>schema</c> are reserved prefixes of the EPUB 3 package document.
+    /// </summary>
+    private const string PageBreakSourceProperty = "a11y:pageBreakSource", AccessibilityFeatureProperty = "schema:accessibilityFeature";
+
+    private static readonly string[] PageListFeatures = [ "pageNavigation", "pageBreakMarkers" ];
+
+    /// <summary>
     /// Writes the EPUB copy with the scheme's markers and, when <paramref name="pageList"/> is asked and allowed, its page list. Call it
     /// on the thread that owns the book; the copy is built from a snapshot of it.
     /// </summary>
@@ -131,6 +145,7 @@ public static class ReferenceExport
             rangeEnds ++;
         }
 
+        var pageBreakSource = PageBreakSource( copy, library, definition, outcome );
         var report = new ReferenceExportReport( definition.Id,
             map.Extents.Length,
             copy.PageListEntries,
@@ -139,7 +154,8 @@ public static class ReferenceExport
             map.Extents.Count( extent => !extent.Exact ),
             outcome )
         {
-            RangeEnds = rangeEnds
+            RangeEnds = rangeEnds,
+            PageBreakSource = pageBreakSource
         };
         return new( await copy.ExportAsync( ct ).ConfigureAwait( false ), report );
     }
@@ -193,6 +209,26 @@ public static class ReferenceExport
 
         span.Add( new XAttribute( SchemeAttribute, scheme.Id ), new XAttribute( LabelAttribute, label ), new XText( OpeningBracket + visible + ClosingBracket ) );
         return span;
+    }
+
+    /// <summary>
+    /// Names the source edition of a written page list in the copy's package (#686, runner decision of 2026-12-18): its identifier as the
+    /// page break source and the page navigation and page-break marker features. Nothing is written without a page list, a source with
+    /// an identifier or an EPUB 3 package, so no page source is claimed that the library cannot back.
+    /// </summary>
+    private static string? PageBreakSource( EpubMarkerCopy copy, ReferenceSystemLibrary library, ReferenceScheme scheme, ReferencePageListOutcome outcome )
+    {
+        if ( outcome != ReferencePageListOutcome.Written || copy.PageListEntries == 0 )
+            return null;
+        if ( library.Sources.FirstOrDefault( source => source.Id == scheme.Source ) is not { Identifier: { } identifier } || !copy.AddPackageMetadata( PageBreakSourceProperty, identifier ) )
+            return null;
+
+        foreach ( var feature in PageListFeatures )
+        {
+            copy.AddPackageMetadata( AccessibilityFeatureProperty, feature );
+        }
+
+        return identifier;
     }
 
     /// <summary>The empty marker after an explicit range's last characters, naming the scheme and the label it ends; written with a closing tag so that an HTML parser does not open it over the following text.</summary>

@@ -181,6 +181,7 @@ public static class BibliographySemantics
 
 public static class EpubElements
 {
+    public const string Package = "package";
     public const string Rootfile = "rootfile";
     public const string Manifest = "manifest";
     public const string Metadata = "metadata";

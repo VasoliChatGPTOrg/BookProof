@@ -19,10 +19,12 @@ public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLib
     byte[]? IProjectSection.Write() => IsEmpty ? null : ReferenceSystemFile.Write( this );
 
     /// <summary>
-    /// Version 3 (#609) adds the side of coordinates and the confirmed correspondences; versions 1 (#606) and 2 (#607) are read and
-    /// migrated.
+    /// Version 4 (#686) adds the identifier of a source; versions 1 (#606), 2 (#607) and 3 (#609) are read and migrated.
     /// </summary>
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 4;
+
+    /// <summary>The format of #609, with sides and correspondences but without source identifiers.</summary>
+    public const int CorrespondenceVersion = 3;
 
     /// <summary>The first format (#606), without provenance.</summary>
     public const int FirstVersion = 1;

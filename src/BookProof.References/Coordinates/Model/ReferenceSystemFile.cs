@@ -8,8 +8,8 @@ namespace Vipl.BookProof.References;
 /// The project archive entry that holds the reference systems (docs/design/reference-coordinates.md). It is written only for a library
 /// that defines something, with a source-generated serializer, so the same library always writes the same bytes. Reading is strict:
 /// an unsupported version, a malformed or duplicate member and an invalid library fail loading the project with a localized error.
-/// Version 1 (#606) and version 2 (#607) entries are migrated to the current version (#609) when they are read and written as the
-/// current version.
+/// Version 1 (#606), version 2 (#607) and version 3 (#609) entries are migrated to the current version (#686) when they are read and
+/// written as the current version.
 /// </summary>
 internal static partial class ReferenceSystemFile
 {
@@ -18,13 +18,16 @@ internal static partial class ReferenceSystemFile
     private const string CoordinatesMember = "coordinates";
     private const string SideMember = "side";
     private const string CorrespondencesMember = "correspondences";
+    private const string SourcesMember = "sources";
+    private const string IdentifierMember = "identifier";
 
     internal static byte[] Write( ReferenceSystemLibrary library ) => JsonSerializer.SerializeToUtf8Bytes( library, ReferenceSystemJson.Default.ReferenceSystemLibrary );
 
     internal static ReferenceSystemLibrary Read( byte[] json )
     {
-        var ( version, laterMembers ) = ReadVersion( json );
-        if ( version is not ( ReferenceSystemLibrary.FirstVersion or ReferenceSystemLibrary.ProvenanceVersion or ReferenceSystemLibrary.CurrentVersion ) )
+        var ( version, introducedIn ) = ReadVersion( json );
+        if ( version is not ( ReferenceSystemLibrary.FirstVersion or ReferenceSystemLibrary.ProvenanceVersion or ReferenceSystemLibrary.CorrespondenceVersion
+            or ReferenceSystemLibrary.CurrentVersion ) )
         {
             throw new InvalidDataException( ErrorText.Format( ReferencesErrors.UnsupportedReferenceSystemsVersion, version, ReferenceSystemLibrary.CurrentVersion ) );
         }
@@ -39,16 +42,17 @@ internal static partial class ReferenceSystemFile
             throw new InvalidDataException( ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, error.Path ?? "$" ), error );
         }
 
-        library = Migrate( library, laterMembers );
+        library = Migrate( library, introducedIn > version );
         library.Validate();
         return library;
     }
 
     /// <summary>
-    /// A version 1 library (#606) has the members of version 2 without provenance, and a version 2 library (#607) those of version 3
-    /// without sides and correspondences: either is read as the current version with every coordinate on the revision, which was the
-    /// only text an anchor could name, and no correspondence. A member of a later version in an earlier entry is malformed rather than
-    /// adopted.
+    /// A version 1 library (#606) has the members of version 2 without provenance, a version 2 library (#607) those of version 3
+    /// without sides and correspondences, and a version 3 library (#609) those of version 4 without source identifiers: each is read as
+    /// the current version with every coordinate on the revision where it states no side, which was the only text an anchor could name,
+    /// no correspondence where it states none and no source identifier. A member of a later version in an earlier entry is malformed
+    /// rather than adopted.
     /// </summary>
     private static ReferenceSystemLibrary Migrate( ReferenceSystemLibrary library, bool laterMembers )
     {
@@ -67,10 +71,10 @@ internal static partial class ReferenceSystemFile
     }
 
     /// <summary>
-    /// The format version, read before the members so a newer format is reported as newer rather than as malformed, and whether the entry
-    /// writes a member that version 3 introduced: a coordinate's side or the correspondences.
+    /// The format version, read before the members so a newer format is reported as newer rather than as malformed, and the latest
+    /// version that introduced a member the entry writes: a source identifier (4), or a coordinate's side or the correspondences (3).
     /// </summary>
-    private static ( int Version, bool LaterMembers ) ReadVersion( byte[] json )
+    private static ( int Version, int IntroducedIn ) ReadVersion( byte[] json )
     {
         try
         {
@@ -80,7 +84,9 @@ internal static partial class ReferenceSystemFile
             } );
             if ( document.RootElement is { ValueKind: JsonValueKind.Object } root && root.TryGetProperty( VersionMember, out var member ) &&
                 member.ValueKind == JsonValueKind.Number && member.TryGetInt32( out var version ) )
-                return ( version, root.TryGetProperty( CorrespondencesMember, out _ ) || HasSides( root ) );
+                return ( version, HasIdentifiers( root ) ? ReferenceSystemLibrary.CurrentVersion
+                    : root.TryGetProperty( CorrespondencesMember, out _ ) || HasSides( root ) ? ReferenceSystemLibrary.CorrespondenceVersion
+                    : ReferenceSystemLibrary.FirstVersion );
         }
         catch ( JsonException error )
         {
@@ -90,8 +96,13 @@ internal static partial class ReferenceSystemFile
         throw new InvalidDataException( ReferencesErrors.InvalidReferenceSystems );
     }
 
-    private static bool HasSides( JsonElement root ) => root.TryGetProperty( CoordinatesMember, out var coordinates ) && coordinates.ValueKind == JsonValueKind.Array &&
-        coordinates.EnumerateArray().Any( coordinate => coordinate.ValueKind == JsonValueKind.Object && coordinate.TryGetProperty( SideMember, out _ ) );
+    private static bool HasSides( JsonElement root ) => HasMember( root, CoordinatesMember, SideMember );
+
+    private static bool HasIdentifiers( JsonElement root ) => HasMember( root, SourcesMember, IdentifierMember );
+
+    /// <summary>Whether an item of the array <paramref name="array"/> states <paramref name="member"/>.</summary>
+    private static bool HasMember( JsonElement root, string array, string member ) => root.TryGetProperty( array, out var items ) && items.ValueKind == JsonValueKind.Array &&
+        items.EnumerateArray().Any( item => item.ValueKind == JsonValueKind.Object && item.TryGetProperty( member, out _ ) );
 
     [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, UseStringEnumConverter = true,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,

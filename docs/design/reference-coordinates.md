@@ -102,7 +102,9 @@ unplaces every coordinate: the anchors described the previous text and are not r
 The library is stored in the project archive (and therefore in the recovery copy) as `references.json`, written with a
 source-generated `System.Text.Json` context: camelCase members, enums as names, indented, null members left out, arrays in
 library order. The same library always writes the same bytes. Format version 1 is the first (#606); version 2 (#607) adds the
-optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`.
+optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`;
+version 4 (#686) adds the optional `identifier` of a source. A version 3 entry is read as version 4 without identifiers, and a version 1,
+2 or 3 entry that writes an `identifier` is refused as invalid rather than adopted.
 A version 1 or 2 entry is read as version 3, every coordinate on the revision (the only text an anchor could name then) and no
 correspondence, and written as version 3; a version 1 entry with a `provenance` member, and a version 1 or 2 entry with a `side` or
 `correspondences` member, is refused as invalid rather than adopted. `schemaVersion` is read first,
@@ -246,10 +248,13 @@ Standards assessed:
   A canonical scheme (Stephanus, Bekker, a versification) is never a page list (`NotAPagination`); a book without a navigation
   document gets markers only (`NoNavigation`). Repeated or uncertain labels are written as readable markers without page semantics,
   an uncertain one showing every reading (`[B76 / B78]`), and coordinates that do not resolve are left out and counted.
-- `pageBreakSource` would identify the source by a unique identifier such as an ISBN; `ReferenceSource` holds no such identifier,
-  the Page Source Identification report is a Community Group report rather than a Recommendation, and its prefixed and unprefixed
-  forms are still disputed. Writing a guessed or free-text value would make an accessibility claim BookProof cannot back. A later
-  issue can add a source identifier and then write the property (and `pageNavigation`/`pageBreakMarkers` accessibility features).
+- **Page break source (#686, runner decision of 2026-12-18).** A source may state an `identifier`: a URN of the form `urn:isbn:`
+  (an ISBN-10 or ISBN-13 with a valid check digit, stored as ISBN-13 digits), `urn:oclc:` or `urn:uuid:` (`ReferenceSourceIdentifier`);
+  free text is refused. A reference export that writes the page list of a scheme whose source states one, into an EPUB 3 package, adds
+  `<meta property="a11y:pageBreakSource">` with that URN and the `schema:accessibilityFeature` values `pageNavigation` and
+  `pageBreakMarkers` (EPUB Accessibility 1.1), each once and before the end of the package metadata, leaving the rest of the package as
+  written. Without a page list, an identifier or an EPUB 3 package nothing of it is written, so no page source is claimed that the
+  library cannot back; `ReferenceExportReport.PageBreakSource` says which identifier was written.
 - Other schemes have no standard EPUB representation; TEI `milestone`/`refsDecl` and CTS URNs are not EPUB vocabulary. The visible
   bracketed label is the portable part; the two data attributes are BookProof's own, documented here, and only used to read the
   markers back. A marker's `title` names its scheme for readers that show titles.

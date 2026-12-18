@@ -448,8 +448,11 @@ public sealed partial class ReferenceSuite
     // Issue #609: "user-confirmed correspondences ... where persisted", with the AGENTS.md rule that a format change raises the version
     // and reads the previous ones. Protects that sides and correspondences are written in version 3 and reopen byte for byte, that version
     // 2 (#607) and version 1 (#606) entries open as version 3 with every coordinate on the revision and no correspondence, and that an
-    // earlier entry that writes a side or correspondences is refused instead of being adopted.
-    [ Fact( DisplayName = "Sides and correspondences survive save and reopen in version 3, versions 1 and 2 migrate, and later members in them are refused" ) ]
+    // earlier entry that writes a side or correspondences is refused instead of being adopted. Issue #686 (runner decision of 2026-12-18,
+    // source identifiers in version 4) raised the current version: the sides and correspondences are now written in version 4, a version 3
+    // entry migrates like versions 2 and 1, and the refused-member check names the current version instead of the literal 3. Every #609
+    // assertion is kept.
+    [ Fact( DisplayName = "Sides and correspondences survive save and reopen in the current version, versions 1 to 3 migrate, and later members in them are refused" ) ]
     public async Task CorrespondencePersistence()
     {
         var project = new ReviewProject
@@ -464,10 +467,10 @@ public sealed partial class ReferenceSuite
         {
             var json = await DeterministicReferenceEntry( session, directory, library );
             using var exported = JsonDocument.Parse( json );
-            Assert.True( exported.RootElement.GetProperty( "schemaVersion" ).GetInt32() == 3
+            Assert.True( exported.RootElement.GetProperty( "schemaVersion" ).GetInt32() == ReferenceSystemLibrary.CurrentVersion
                 && json.Contains( "\"side\": \"Original\"", StringComparison.Ordinal )
                 && json.Contains( $"\"evidence\": \"{ConcordanceBasis}\"", StringComparison.Ordinal ),
-                "Sides and correspondences were not written in version 3" );
+                "Sides and correspondences were not written in the current version" );
             // Entries of #607 and #606: the same coordinates, all on the revision, without correspondences.
             var revisionOnly = library with
             {
@@ -501,7 +504,7 @@ public sealed partial class ReferenceSuite
 
             await RefusedReferenceEntries( legacy,
                 current,
-                [ ( current.Replace( "\"schemaVersion\": 3", "\"schemaVersion\": 2", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ),
+                [ ( current.Replace( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", "\"schemaVersion\": 2", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ),
                     ( Regex.Replace( EarlierReferenceEntry( current, ReferenceSystemLibrary.ProvenanceVersion ), "\\n}$", ",\n  \"correspondences\": []\n}" ), ReferencesErrors.InvalidReferenceSystems ),
                     ( current.Replace( "\"side\": \"Revision\"", "\"side\": \"Margin\"", StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, "$" ) ),
                     ( json.Replace( "\"certainty\": \"Verified\"", "\"certainty\": \"Observed\"", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ) ] );
