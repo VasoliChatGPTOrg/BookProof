@@ -25,6 +25,19 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (noon) — Build 2363 module findings
+
+- **Build 2363** ([run 50281118323](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50281118323), `80f06229`,
+  contains f144499c6) failed only in the References and Print module jobs on InspectCode findings from the recent CSL,
+  coordinate and print contents commits; every integration job was skipped behind them.
+  - References: a verbatim regex (`ScanOcr`), an unused deconstructed `cite` and an inverted range collapse
+    (`CslCiteGrouping`), an inverted OCLC guard (`ReferenceSourceIdentifier`), the `Ocr` property used directly after
+    its pattern check (`SourceCoordinateWorkbench`) and braces on a multi-line `if` (`ReferenceSystemFile`).
+  - Print: the fallback links became the `WithFallbackLinks` guard method and `FallbackLinks` returns a collection
+    expression (`PrintContents`).
+- **Verification.** References.Tests 193/193 (1 skipped as before), Print.Tests 125/125, the style tool clean, and a
+  local InspectCode at hint severity on both projects reports 0 findings.
+
 ## 2026-12-18 (morning, later) — #393 handoff checks mapped to existing tests
 
 - The c53f2713 handoff on #393 asks for insertion and replacement with a cited subset, explicit uncited items and a

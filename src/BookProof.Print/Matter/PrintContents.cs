@@ -62,13 +62,19 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
             generated = Selected( sources.Value, [ settings.ChapterXPath ], problems, ct );
         }
 
-        if ( settings.Links.AreAddedTo( generated.Count ) )
-        {
-            var links = FallbackLinks( generated.Select( entry => entry.Entry ), PrintContentsSources.Links( book, sources.Value, ct ), settings.Links );
-            generated = InReadingOrder( generated, links, sources.Value, ct );
-        }
-
+        generated = WithFallbackLinks( book, generated, sources, settings.Links, ct );
         return new( Nested( Filtered( [ .. generated.Select( entry => entry.Entry ) ], settings.Filter, problems ) ), problems.ToImmutable() );
+    }
+
+    /// <summary>The generated entries with the fallback links among them when the profile adds links to this many entries (#589).</summary>
+    private static List<PlacedEntry> WithFallbackLinks( BookSnapshot book, List<PlacedEntry> generated, Lazy<ImmutableArray<StructureSource>> sources,
+        PrintContentsLinks policy, CancellationToken ct )
+    {
+        if ( !policy.AreAddedTo( generated.Count ) )
+            return generated;
+
+        var links = FallbackLinks( generated.Select( entry => entry.Entry ), PrintContentsSources.Links( book, sources.Value, ct ), policy );
+        return InReadingOrder( generated, links, sources.Value, ct );
     }
 
     /// <summary>The book's own contents: those of its EPUB 3 navigation document, or of its EPUB 2 NCX where the navigation document gives none (#589).</summary>
@@ -84,10 +90,12 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
         var entries = generated.ToArray();
         var places = entries.Select( entry => ( entry.Path, entry.Fragment ) ).ToHashSet();
         var labels = entries.Select( entry => entry.Label ).ToHashSet( StringComparer.Ordinal );
-        return links
-            .Where( link => places.Add( ( link.Path, link.Fragment ) ) && ( labels.Add( link.Label ) || policy.AllowsDuplicateLabels ) )
-            .Take( policy.MaxLinks )
-            .ToArray();
+        return
+        [
+            .. links
+                .Where( link => places.Add( ( link.Path, link.Fragment ) ) && ( labels.Add( link.Label ) || policy.AllowsDuplicateLabels ) )
+                .Take( policy.MaxLinks )
+        ];
     }
 
     /// <summary>

@@ -153,10 +153,10 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// </summary>
     private async Task<( PdfTextLayer? Layer, string Status )> TextLayerAsync( CancellationToken ct )
     {
-        if ( text is null || Ocr is not { Engine.IsAvailable: true } ocr || text.Pages.All( page => !string.IsNullOrWhiteSpace( page ) ) )
+        if ( text is null || Ocr is not { Engine.IsAvailable: true } || text.Pages.All( page => !string.IsNullOrWhiteSpace( page ) ) )
             return ( text, text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
 
-        var read = await ScanOcrFallback.CompleteAsync( text, ocr.PageImage, ocr.Engine, ocr.Languages, ct );
+        var read = await ScanOcrFallback.CompleteAsync( text, Ocr.PageImage, Ocr.Engine, Ocr.Languages, ct );
         return ( read.Layer, ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
     }
 

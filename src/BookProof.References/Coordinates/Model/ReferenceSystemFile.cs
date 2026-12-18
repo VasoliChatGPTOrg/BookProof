@@ -86,9 +86,11 @@ internal static partial class ReferenceSystemFile
             } );
             if ( document.RootElement is { ValueKind: JsonValueKind.Object } root && root.TryGetProperty( VersionMember, out var member ) &&
                 member.ValueKind == JsonValueKind.Number && member.TryGetInt32( out var version ) )
+            {
                 return ( version, HasIdentifiers( root ) || HasMember( root, CorrespondencesMember, RelationMember ) ? ReferenceSystemLibrary.CurrentVersion
                     : root.TryGetProperty( CorrespondencesMember, out _ ) || HasSides( root ) ? ReferenceSystemLibrary.CorrespondenceVersion
                     : ReferenceSystemLibrary.FirstVersion );
+            }
         }
         catch ( JsonException error )
         {

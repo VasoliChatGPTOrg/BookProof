@@ -22,15 +22,15 @@ public static class ReferenceSourceIdentifier
             return null;
         if ( value.StartsWith( IsbnPrefix, StringComparison.OrdinalIgnoreCase ) )
             return Isbn13( value[ IsbnPrefix.Length .. ] ) is { } isbn ? IsbnPrefix + isbn : null;
-        if ( value.StartsWith( OclcPrefix, StringComparison.OrdinalIgnoreCase ) )
+        if ( !value.StartsWith( OclcPrefix, StringComparison.OrdinalIgnoreCase ) )
         {
-            var number = value[ OclcPrefix.Length .. ];
-            return number.Length is > 0 and <= MaximumOclcDigits && number.All( char.IsAsciiDigit ) ? OclcPrefix + number : null;
+            return value.StartsWith( UuidPrefix, StringComparison.OrdinalIgnoreCase ) && Guid.TryParseExact( value[ UuidPrefix.Length .. ], "D", out var uuid )
+                ? UuidPrefix + uuid.ToString( "D", CultureInfo.InvariantCulture )
+                : null;
         }
 
-        return value.StartsWith( UuidPrefix, StringComparison.OrdinalIgnoreCase ) && Guid.TryParseExact( value[ UuidPrefix.Length .. ], "D", out var uuid )
-            ? UuidPrefix + uuid.ToString( "D", CultureInfo.InvariantCulture )
-            : null;
+        var number = value[ OclcPrefix.Length .. ];
+        return number.Length is > 0 and <= MaximumOclcDigits && number.All( char.IsAsciiDigit ) ? OclcPrefix + number : null;
     }
 
     /// <summary>Whether the text is an identifier in its stored form, as a library entry must state it.</summary>

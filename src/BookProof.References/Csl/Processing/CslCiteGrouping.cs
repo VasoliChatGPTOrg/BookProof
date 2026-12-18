@@ -78,18 +78,21 @@ internal static class CslCiteGrouping
             var piece = new List<CslSegment>();
             for ( var index = 0; index < grouped.Count; index ++ )
             {
-                var ( cite, segments, suffixOnly ) = grouped[ index ];
+                var ( _, segments, suffixOnly ) = grouped[ index ];
                 if ( piece.Count > 0 )
                 {
                     Delimit( piece, suffixOnly ? suffixes!.Delimiter : collapseYears && grouped[ index - 1 ].Cite.State.Cite.Locator is not null ? afterCollapse : groupDelimiter );
                 }
                 piece.AddRange( segments );
-                if ( suffixes is { Ranged: true } && RangeEnd( grouped, index, suffixes ) is var end && end - index + 1 >= MinimumCollapsedRun )
-                {
-                    piece.Add( new( CollapsedRangeDelimiter ) );
-                    piece.Add( new( suffixes.Suffixes[ grouped[ end ].Cite.State.Cite.ItemId ] ) );
-                    index = end;
-                }
+                if ( suffixes is not { Ranged: true } )
+                    continue;
+                var end = RangeEnd( grouped, index, suffixes );
+                if ( end - index + 1 < MinimumCollapsedRun )
+                    continue;
+
+                piece.Add( new( CollapsedRangeDelimiter ) );
+                piece.Add( new( suffixes.Suffixes[ grouped[ end ].Cite.State.Cite.ItemId ] ) );
+                index = end;
             }
             if ( piece.Count == 0 )
                 continue;

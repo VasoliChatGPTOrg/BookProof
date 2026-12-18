@@ -95,7 +95,7 @@ public static partial class HocrReader
 {
     private const string PageClass = "ocr_page", LineClass = "ocr_line", WordClass = "ocrx_word", TitleAttribute = "title", ClassAttribute = "class";
 
-    [ GeneratedRegex( "bbox (\\d+) (\\d+) (\\d+) (\\d+)", RegexOptions.CultureInvariant ) ]
+    [ GeneratedRegex( @"bbox (\d+) (\d+) (\d+) (\d+)", RegexOptions.CultureInvariant ) ]
     private static partial Regex Box();
 
     [ GeneratedRegex( "x_wconf (\\d+)", RegexOptions.CultureInvariant ) ]
