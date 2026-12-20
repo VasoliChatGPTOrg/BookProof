@@ -34,7 +34,7 @@ internal sealed partial class GuiSuite
     }
 
     // Issue #388 (undo restores exact prior markup and citation state): one Undo must remove the citation text and its record together.
-    private void UndoCitationAndClose( StudioWindow studio, string original, string message )
+    private static void UndoCitationAndClose( StudioWindow studio, string original, string message )
     {
         Execute( studio, "undo" );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == original && studio.Session.Project.Citations.Occurrences.IsEmpty, message );

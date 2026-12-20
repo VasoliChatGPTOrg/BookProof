@@ -113,12 +113,12 @@ internal sealed partial class GuiSuite
         search.Text = "ﬃ";
         list.SelectedIndex = 0;
         Execute( studio, "workspace-review" );
-        Check( search.Text == "ﬀ" && list.ItemCount == 0 && list.SelectedIndex == - 1,
+        Check( search.Text == "ﬀ" && list is { ItemCount: 0, SelectedIndex: - 1 },
             "Review did not restore both filters or kept Structure's selection" );
         Execute( studio, "proof-filter-all" );
         Check( list.ItemCount == 1, "Clearing the category did not keep the Review search" );
         Execute( studio, "workspace-structure" );
-        Check( search.Text == "ﬃ" && list.ItemCount == 1 && list.SelectedIndex == - 1 &&
+        Check( search.Text == "ﬃ" && list is { ItemCount: 1, SelectedIndex: - 1 } &&
             ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Proofing ), snapshot ),
             "Structure did not restore its search of the shared proofing result" );
         studio.CloseTestSession();

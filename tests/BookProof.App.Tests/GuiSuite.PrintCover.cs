@@ -88,7 +88,7 @@ internal sealed partial class GuiSuite
         field = panel.FileFieldOf( "coverFile" )!;
         Check( offered.Contains( "*.png" ) && offered.Contains( "*.jpg" ) && PrintProfiles.Value( panel.Profile, "coverFile" ).Text == image && field.Path.Text == image,
             "Browse did not offer image files or state the picked one: " + string.Join( ", ", offered ) );
-        Check( field.Preview.IsVisible && field.Preview.Source is Bitmap { PixelSize: var shown } && shown == PrintCoverPixels
+        Check( field.Preview is { IsVisible: true, Source: Bitmap { PixelSize: var shown } } && shown == PrintCoverPixels
             && field.Details.Text == UiText.Format( PrintSetupText.PrintCoverPreviewDetails, PrintCoverPixels.Width, PrintCoverPixels.Height, "image/png" )
             && panel.ProblemsOf( "coverFile" ) is null
             && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( "coverFile" )! ) ) ),
@@ -171,6 +171,8 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && File.Exists( image ),
             "Picking, previewing or printing the replacement cover changed the book, a draft or the image" );
         studio.CloseTestSession();
+
+        return;
 
         static void Press( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
     } );

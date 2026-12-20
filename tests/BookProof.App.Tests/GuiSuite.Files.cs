@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
                 Check( !ReferenceEquals( previous, active ) );
                 Check( Preserved( active, original ) );
                 Check( active.Resources.ContainsKey( "second.xhtml" ) && !active.Resources.ContainsKey( "appendix.xhtml" ) );
-                Check( !studio.Session.CanUndo && !studio.Session.HasDrafts );
+                Check( studio.Session is { CanUndo: false, HasDrafts: false } );
             } );
         }
 
@@ -108,7 +108,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActivePath == "appendix.xhtml" && studio.State.ActiveResources.GetValueOrDefault( BookSide.Revision ) == "appendix.xhtml",
                 "The added document was not remembered for the Revision: " + studio.State.ActiveResources.GetValueOrDefault( BookSide.Revision ) );
             Execute( studio, "mode-edit" );
-            Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "appendix.xhtml" && studio.State.ResourceFor( BookSide.Revision, revision ) == "appendix.xhtml",
+            Check( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "appendix.xhtml" } && studio.State.ResourceFor( BookSide.Revision, revision ) == "appendix.xhtml",
                 "Returning to the Revision in Edit mode lost the added document: " + studio.State.ActivePath );
             studio.CloseTestSession();
         } );

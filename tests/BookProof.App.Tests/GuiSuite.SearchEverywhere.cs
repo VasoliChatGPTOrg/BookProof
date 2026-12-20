@@ -175,12 +175,13 @@ internal sealed partial class GuiSuite
                 services.AddSingleton( new PlaceSearchProvider( SearchCategory.Structure,
                     async ( _, request, _, _ ) =>
                 {
-                    if ( request.Query == "previous" )
-                    {
-                        entered.SetResult();
-                        await release.Task;
-                    }
-                    return [ new( SearchCategory.Structure, request.Query, "chapter", new DocumentLocation( BookSide.Revision, "book.xhtml" ) ) ];
+                    IReadOnlyList<PlaceMatch> found = [ new( SearchCategory.Structure, request.Query, "chapter", new DocumentLocation( BookSide.Revision, "book.xhtml" ) ) ];
+                    if ( request.Query != "previous" )
+                        return found;
+
+                    entered.SetResult();
+                    await release.Task;
+                    return found;
                 } ) );
             } );
 

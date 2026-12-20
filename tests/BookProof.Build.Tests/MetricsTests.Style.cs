@@ -15,11 +15,11 @@ public sealed partial class MetricsTests
         await Run( 1, "dotnet", StyleTool, "--root", _root.FullName, "--check" );
         await Run( 0, "dotnet", StyleTool, "--root", _root.FullName, "--write" );
         await Run( 0, "dotnet", StyleTool, "--root", _root.FullName, "--check" );
-        if ( preserveTokens )
-        {
-            var ( before, after ) = await Application();
-            Assert.Equal( Number( before ), Number( after ) );
-        }
+        if ( !preserveTokens )
+            return ( await File.ReadAllTextAsync( path, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" );
+
+        var ( before, after ) = await Application();
+        Assert.Equal( Number( before ), Number( after ) );
         return ( await File.ReadAllTextAsync( path, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" );
     }
 

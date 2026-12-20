@@ -84,9 +84,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "workspace-references", "workspace-reading", "workspace-edit" );
             Check( ScriptedZoteroWeb.Requests.Count == 0 && web.Status is null && StoredKey() is null, "The web API was asked before the reader connected it" );
             var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
-            Control Placed( string id ) => studio.Commands[ id ].Single( control => control.GetVisualAncestors().Contains( references ) );
-            Check( AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == ZoteroUiText.ZoteroWebNotConnected && Placed( "zotero-web-connect" ).IsEnabled
-                && !Placed( "zotero-web-refresh" ).IsEnabled && !Placed( "zotero-web-disconnect" ).IsEnabled,
+            Control PlacedOnRibbon( string id ) => studio.Commands[ id ].Single( control => control.GetVisualAncestors().Contains( references ) );
+            Check( AutomationProperties.GetHelpText( PlacedOnRibbon( "zotero-web-connect" ) ) == ZoteroUiText.ZoteroWebNotConnected && PlacedOnRibbon( "zotero-web-connect" ).IsEnabled
+                && !PlacedOnRibbon( "zotero-web-refresh" ).IsEnabled && !PlacedOnRibbon( "zotero-web-disconnect" ).IsEnabled,
                 "The References ribbon does not show the disconnected state" );
             Check( studio.CommandUnavailable( "zotero-web-refresh" ) == ZoteroUiText.ZoteroWebConnectFirst && studio.CommandUnavailable( "zotero-web-disconnect" ) == ZoteroUiText.ZoteroWebConnectFirst
                 && studio.CommandUnavailable( "citation-library" ) == ZoteroUiText.ZoteroConnectFirst,
@@ -124,10 +124,10 @@ internal sealed partial class GuiSuite
             Pump( command );
             Status();
             var connected = ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "reader" );
-            Check( studio.GlobalStatus.Text == connected && web.Status == ReferenceProviderStatus.Connected && web.HasKey && !web.KeyRemembered
+            Check( studio.GlobalStatus.Text == connected && web is { Status: ReferenceProviderStatus.Connected, HasKey: true, KeyRemembered: false }
                 && StoredKey() is null && ScriptedZoteroWeb.Credentials.Requests == 0,
                 "An accepted key was not connected for the session only: " + studio.GlobalStatus.Text );
-            Check( AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == connected && !Placed( "zotero-web-connect" ).IsEnabled && Placed( "zotero-web-refresh" ).IsEnabled && Placed( "zotero-web-disconnect" ).IsEnabled
+            Check( AutomationProperties.GetHelpText( PlacedOnRibbon( "zotero-web-connect" ) ) == connected && !PlacedOnRibbon( "zotero-web-connect" ).IsEnabled && PlacedOnRibbon( "zotero-web-refresh" ).IsEnabled && PlacedOnRibbon( "zotero-web-disconnect" ).IsEnabled
                 && studio.CommandUnavailable( "zotero-web-connect" ) == connected && studio.CommandUnavailable( "citation-library" ) is null,
                 "The ribbon does not show the connected state" );
             Check( ScriptedZoteroWeb.Requests.All( request => request.Method == HttpMethod.Get && request.Address.Host == "api.zotero.org" && !request.Address.AbsoluteUri.Contains( ScriptedZoteroWeb.ValidKey, StringComparison.Ordinal ) ),
@@ -169,7 +169,7 @@ internal sealed partial class GuiSuite
             ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Offline;
             Execute( studio, "zotero-web-refresh" );
             Status();
-            Check( studio.GlobalStatus.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.NotRunning ) && web.Status == ReferenceProviderStatus.NotRunning && web.HasKey,
+            Check( studio.GlobalStatus.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.NotRunning ) && web is { Status: ReferenceProviderStatus.NotRunning, HasKey: true },
                 "An unreachable API was not reported: " + studio.GlobalStatus.Text );
             ( browse, library ) = OpenZoteroLibrary( studio );
             Check( Find<ListBox>( library, "ZoteroLibraryRecords" ).ItemCount == 2 && Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text == UiText.Format( ZoteroUiText.ZoteroLibraryOffline, 2, 2 ),
@@ -190,7 +190,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "zotero-web-disconnect" );
             Status();
             Check( studio.GlobalStatus.Text == ZoteroUiText.ZoteroWebDisconnected && web.Status is null && !web.HasKey && studio.CommandUnavailable( "citation-library" ) == ZoteroUiText.ZoteroConnectFirst
-                && AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == ZoteroUiText.ZoteroWebNotConnected,
+                && AutomationProperties.GetHelpText( PlacedOnRibbon( "zotero-web-connect" ) ) == ZoteroUiText.ZoteroWebNotConnected,
                 "Disconnect left the key, the state or the library behind" );
             Check( ReferenceEquals( studio.Session.Project.Citations, citations ) && studio.Session.ChangeVersion == version && !studio.Session.HasDrafts, "Refreshing or disconnecting changed the project" );
 

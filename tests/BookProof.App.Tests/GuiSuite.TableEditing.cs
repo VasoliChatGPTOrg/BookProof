@@ -24,10 +24,10 @@ internal sealed partial class GuiSuite
             var rows = XDocument.Parse( buffer.Draft ).Descendants().Where( element => element.Name.LocalName == "tr" ).ToArray();
             Check( rows.Length == 2 && !rows[ 0 ].Value.Contains( "Anchor cell", StringComparison.Ordinal ) );
             var cells = rows[ 1 ].Elements().ToArray();
-            Check( cells.Length == 3 && cells[ 1 ].Value == "Anchor cell" && cells[ 2 ].Value == "Neighbour" );
+            Check( cells is [ _, { Value: "Anchor cell" }, { Value: "Neighbour" } ] );
             Check( cells.All( cell => cell.Name.LocalName == "th" && cell.Attribute( "scope" )?.Value == "col" ) );
             Execute( studio, "undo" );
-            Check( !XDocument.Parse( buffer.Draft ).Descendants().Any( element => element.Name.LocalName == "th" ) );
+            Check( XDocument.Parse( buffer.Draft ).Descendants().All( element => element.Name.LocalName != "th" ) );
             studio.CloseTestSession();
         } );
         // #646: table actions are shared by the dialog and catalog. Opening either in a second language must not

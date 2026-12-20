@@ -40,7 +40,7 @@ public sealed partial class CatalogTests
     private static Dictionary<string, HashSet<string>> ReadAccessors()
     {
         var reads = Catalogs.Keys.ToDictionary( name => name, _ => new HashSet<string>() );
-        var catalogNames = SearchValues.Create( Catalogs.Keys.ToArray(), StringComparison.Ordinal );
+        var catalogNames = SearchValues.Create( [ .. Catalogs.Keys ], StringComparison.Ordinal );
         foreach ( var file in Repository.Files( "*.cs" ) )
         {
             var source = File.ReadAllText( file );

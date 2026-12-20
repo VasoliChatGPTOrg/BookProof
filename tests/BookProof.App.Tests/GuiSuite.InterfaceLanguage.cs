@@ -39,7 +39,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Runs a language command and returns the window that took over the workspace once it has adopted it.</summary>
-    private StudioWindow HandOver( StudioWindow studio, string command )
+    private static StudioWindow HandOver( StudioWindow studio, string command )
     {
         Execute( studio, command );
         Check( studio.Successor is not null, "Choosing a language did not hand the workspace to a window in that language" );

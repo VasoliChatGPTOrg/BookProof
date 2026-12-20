@@ -155,7 +155,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.CommandUnavailable( "accessibility-audit" ) is null );
             Check( studio.CommandUnavailable( "workspace-accessibility" ) == ShellText.WorkspaceNotIncluded );
             Execute( studio, "workspace-accessibility" );
-            Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && !runtime.Workspaces.Choices.Any( item => item.Kind == WorkspaceKind.Accessibility ) );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && runtime.Workspaces.Choices.All( item => item.Kind != WorkspaceKind.Accessibility ) );
             var saved = new WorkspaceState
             {
                 Mode = WorkMode.Edit,

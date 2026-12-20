@@ -8,7 +8,7 @@ public sealed class CommandBindingTests
 {
     private static readonly JsonElement Expected = JsonElement.Parse( File.ReadAllBytes( Path.Combine( Repository.Root, "tests/BookProof.Build.Tests/CommandBindings.json" ) ) );
 
-    public static TheoryData<string> Files => new( Expected.EnumerateObject().Select( item => item.Name ) );
+    public static TheoryData<string> Files => [ .. Expected.EnumerateObject().Select( item => item.Name ) ];
 
     // #471, #632, #646. Preserve each startup link and exact registration separately, even in files with multiple routers.
     [ Theory, MemberData( nameof( Files ) ) ]

@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>" ];
         for ( var index = 0; index < pages.Length; index ++ )
         {
-            var lines = string.Concat( pages[ index ].Select( line => $"({line.Replace( "\\", "\\\\" ).Replace( "(", "\\(" ).Replace( ")", "\\)" )}) Tj T* " ) );
+            var lines = string.Concat( pages[ index ].Select( line => $"({line.Replace( "\\", @"\\" ).Replace( "(", "\\(" ).Replace( ")", "\\)" )}) Tj T* " ) );
             var content = $"BT /F1 11 Tf 16 TL 56 760 Td {lines}ET";
             objects.Add( $"<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 612 792 ] /Resources << /Font << /F1 3 0 R >> >> /Contents {5 + index * 2} 0 R >>" );
             objects.Add( $"<< /Length {content.Length} >>\nstream\n{content}\nendstream" );
@@ -133,7 +133,7 @@ internal sealed partial class GuiSuite
         var session = studio.Session;
         var history = session.HistoryCount;
         var workbench = OfferedWorkbench( studio );
-        Check( workbench.ScanName == CoordinateScanName && workbench.Schemes.IsEmpty && session.HistoryCount == history, "Opening the source coordinates changed the project" );
+        Check( workbench is { ScanName: CoordinateScanName, Schemes.IsEmpty: true } && session.HistoryCount == history, "Opening the source coordinates changed the project" );
 
         var dialog = new DialogViewWindow( new SourceCoordinatesDialog( UiText.SourceCoordinatesTitle, workbench ) );
         dialog.Show( studio );
@@ -176,7 +176,7 @@ internal sealed partial class GuiSuite
             ReferenceUiText.SourceCoordinatesUnplaced ),
             "The ambiguous marker does not show its other reading and missing place: " + uncertain );
         var coordinates = session.Project.References.Coordinates;
-        Check( coordinates[ 0 ].Anchor == coordinates[ 2 ].Anchor && coordinates[ 2 ].Provenance is { Scan: { Length: 64 }, Source: not null, Evidence: "B 33" },
+        Check( coordinates[ 0 ].Anchor == coordinates[ 2 ].Anchor && coordinates[ 2 ].Provenance is { Scan.Length: 64, Source: not null, Evidence: "B 33" },
             "Parallel A and B markers do not share their passage, or B33 lost its provenance" );
 
         // Import again: nothing changes and no step is recorded.

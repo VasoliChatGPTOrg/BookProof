@@ -92,14 +92,14 @@ internal sealed partial class GuiSuite
         // A session-only key never touches the store, and a restart has nothing to reconnect with.
         var first = device.Start();
         Check( Completed( first.ConnectAsync( ScriptedZoteroWeb.ValidKey, false, CancellationToken.None ) ) == ReferenceProviderStatus.Connected
-               && first.KeyKept == ZoteroWebKeyKept.ForSession && !first.KeyRemembered && store.Requests == 0 && device.StoredKey is null,
+               && first is { KeyKept: ZoteroWebKeyKept.ForSession, KeyRemembered: false } && store.Requests == 0 && device.StoredKey is null,
             "A key the reader did not ask to remember reached the store" );
         var restarted = device.Start();
         Check( !restarted.HasKey && Completed( restarted.RefreshAsync( CancellationToken.None ) ) is null && store.Requests == 0, "A restart reconnected without a remembered key" );
 
         // Remembering keeps the key under its own identity only; the preference file records the choice, not the key.
         Check( Completed( restarted.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) ) == ReferenceProviderStatus.Connected
-               && restarted.KeyKept == ZoteroWebKeyKept.OnDevice && restarted.KeyRemembered && device.StoredKey == ScriptedZoteroWeb.ValidKey,
+               && restarted is { KeyKept: ZoteroWebKeyKept.OnDevice, KeyRemembered: true } && device.StoredKey == ScriptedZoteroWeb.ValidKey,
             "A key the reader asked to remember was not kept" );
         Check( !AnyFileContains( device.Directory, ScriptedZoteroWeb.ValidKey ), "The remembered key was written to a file" );
 
@@ -107,7 +107,7 @@ internal sealed partial class GuiSuite
         var sent = ScriptedZoteroWeb.Requests.Count;
         var asked = store.Requests;
         var later = device.Start();
-        Check( later.HasKey && later.KeyRemembered && later.Status is null && later.Reader is null && ScriptedZoteroWeb.Requests.Count == sent && store.Requests == asked,
+        Check( later is { HasKey: true, KeyRemembered: true, Status: null, Reader: null } && ScriptedZoteroWeb.Requests.Count == sent && store.Requests == asked,
             "Startup read the store or contacted the API" );
         Check( Completed( later.RefreshAsync( CancellationToken.None ) ) == ReferenceProviderStatus.Connected && later.Reader is not null && later.AccountName == "reader"
                && ScriptedZoteroWeb.Requests.Skip( sent ).All( request => request.Key == ScriptedZoteroWeb.ValidKey ),
@@ -134,7 +134,7 @@ internal sealed partial class GuiSuite
         Check( Completed( offline.RefreshAsync( CancellationToken.None ) ) == ReferenceProviderStatus.Connected, "The remembered key did not reconnect once the API answered" );
 
         // Disconnect removes the remembered key and the choice; a restart has nothing to use.
-        Check( Completed( offline.DisconnectAsync() ) && device.StoredKey is null && !offline.KeyRemembered && !offline.HasKey && !device.Start().HasKey,
+        Check( Completed( offline.DisconnectAsync() ) && device.StoredKey is null && offline is { KeyRemembered: false, HasKey: false } && !device.Start().HasKey,
             "Disconnect left the remembered key behind" );
 
         // A key the API revoked is removed from the store when a refresh after a restart learns it.
@@ -166,7 +166,7 @@ internal sealed partial class GuiSuite
         var session = device.Start();
         var status = Completed( session.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) );
         Check( status == ReferenceProviderStatus.Connected && session.Reader is not null, "An unsaved preference discarded the live session" );
-        Check( session.KeyKept == ZoteroWebKeyKept.StoreRefused && !session.KeyRemembered, "An unsaved preference was reported as remembered" );
+        Check( session is { KeyKept: ZoteroWebKeyKept.StoreRefused, KeyRemembered: false }, "An unsaved preference was reported as remembered" );
         Check( device.StoredKey is null && !device.Start().HasKey, "An unsaved preference left a key in protected storage" );
     } );
 
@@ -186,7 +186,7 @@ internal sealed partial class GuiSuite
         var connection = device.Start();
         Check( Completed( connection.StorageAsync( CancellationToken.None ) ) == CredentialStoreAvailability.SecretServiceMissing
                && Completed( connection.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) ) == ReferenceProviderStatus.Connected
-               && connection.KeyKept == ZoteroWebKeyKept.StoreRefused && !connection.KeyRemembered && !device.Start().HasKey,
+               && connection is { KeyKept: ZoteroWebKeyKept.StoreRefused, KeyRemembered: false } && !device.Start().HasKey,
             "A device without a store remembered the key or refused the connection" );
 
         // The platform store of a head without one keeps nothing and refuses to write.
@@ -195,7 +195,7 @@ internal sealed partial class GuiSuite
         using ( platformless )
         {
             Check( Completed( platformless.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) ) == ReferenceProviderStatus.Connected
-                   && platformless.KeyKept == ZoteroWebKeyKept.StoreRefused && !platformless.KeyRemembered,
+                   && platformless is { KeyKept: ZoteroWebKeyKept.StoreRefused, KeyRemembered: false },
                 "The store of a head without protected storage kept the key" );
         }
 
@@ -275,7 +275,7 @@ internal sealed partial class GuiSuite
             Check( Find<CheckBox>( dialog, "ZoteroWebRemember" ).IsChecked == true, "The option does not start from the reader's earlier choice" );
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ReplacementKey );
             Pump( command );
-            Check( studio.GlobalStatus.Text == UiText.Format( ControlsText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyStoreRefused ) && !web.KeyRemembered && web.Status == ReferenceProviderStatus.Connected,
+            Check( studio.GlobalStatus.Text == UiText.Format( ControlsText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyStoreRefused ) && web is { KeyRemembered: false, Status: ReferenceProviderStatus.Connected },
                 "A refused store was not reported: " + studio.GlobalStatus.Text );
             store.RefuseWrites = false;
 

@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             var preview = studio.PrintPreview;
             var print = preview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + preview.Message );
-            Check( studio.CommandUnavailable( "print-compare" ) is null && !PrintCommandChecked( studio, "print-compare" ) && !preview.Comparing && preview.Captions.Count == 0,
+            Check( studio.CommandUnavailable( "print-compare" ) is null && !PrintCommandChecked( studio, "print-compare" ) && preview is { Comparing: false, Captions.Count: 0 },
                 "Before and after is not offered with an Original, or compares before it is asked to" );
 
             // The real control of the Typography ribbon starts the comparison.
@@ -166,7 +166,7 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             Execute( studio, "print-compare" );
             studio.UpdateLayout();
-            Check( !preview.Comparing && preview.ShownBeforeUnits.Count == 0 && preview.Captions.Count == 0 && !PrintCommandChecked( studio, "print-compare" ) && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1,
+            Check( preview is { Comparing: false, ShownBeforeUnits.Count: 0, Captions.Count: 0 } && !PrintCommandChecked( studio, "print-compare" ) && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1,
                 "Before and after did not stop comparing" );
             Check( Preserved( studio.Session.Project.Before!, originalBytes ) && Preserved( studio.Session.Project.After!, revisionBytes ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo,
                 "Comparing prints changed a book, a draft or the history" );

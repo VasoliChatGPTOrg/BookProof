@@ -64,7 +64,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             var shown = studio.GetVisualDescendants().OfType<Control>()
-                .Where( control => control.IsEffectivelyVisible && control.IsEffectivelyEnabled && control.Bounds is { Width: > 0, Height: > 0 } )
+                .Where( control => control is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, Bounds: { Width: > 0, Height: > 0 } } )
                 .ToHashSet();
             foreach ( var ( id, controls ) in studio.Commands )
             {
@@ -142,7 +142,7 @@ internal sealed partial class GuiSuite
         Check( demo.State.PdfFocused );
         CheckContentPlacements( demo );
         Execute( demo, "mode-edit" );
-        Check( !demo.State.PdfFocused && demo.State.ActiveSide == BookSide.Revision );
+        Check( demo.State is { PdfFocused: false, ActiveSide: BookSide.Revision } );
         CheckContentPlacements( demo );
         demo.CloseTestSession();
     } );

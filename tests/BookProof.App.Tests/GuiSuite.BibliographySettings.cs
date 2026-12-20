@@ -74,7 +74,7 @@ internal sealed partial class GuiSuite
                     Pump( studio.RefreshLiveAsync() );
                     Execute( studio, "book-contents" );
                     var list = Find<ListBox>( studio, "StudioContentsList" );
-                    var entry = list.Items.OfType<ListBoxItem>().Single( row => row.Tag is ContentsTarget target && target.Label == heading );
+                    var entry = list.Items.OfType<ListBoxItem>().Single( row => row.Tag is ContentsTarget { Label: heading } );
                     Check( entry.Tag is ContentsTarget target && target.Location.Path == path && target.Location.Side == BookSide.Revision,
                         "The bibliography contents entry did not point to its revision chapter" );
                     Check( !ReferenceEquals( list.SelectedItem, entry ), "The contents already marked the bibliography while the source chapter was active" );

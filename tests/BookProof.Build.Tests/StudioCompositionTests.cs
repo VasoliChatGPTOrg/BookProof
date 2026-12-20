@@ -24,9 +24,9 @@ public sealed class StudioCompositionTests
         "References", "Accessibility", "Automation", "Designer"
     ];
 
-    private static readonly string[] Required = Services.Select( name => $"Vipl.BookProof.{name}.{name}Module" ).ToArray();
-    private static readonly string[] Layouts = Workspaces.Select( name =>
-        $"Vipl.BookProof.Workspaces.{( name == "Structure" ? "BookStructure" : name )}.{name}WorkspaceModule" ).ToArray();
+    private static readonly string[] Required = [ .. Services.Select( name => $"Vipl.BookProof.{name}.{name}Module" ) ];
+    private static readonly string[] Layouts = [ .. Workspaces.Select( name =>
+        $"Vipl.BookProof.Workspaces.{( name == "Structure" ? "BookStructure" : name )}.{name}WorkspaceModule" ) ];
     private static readonly string[] Full = [ .. Required, .. Layouts, Lexicon, References, Zotero ];
 
     // #645 and #646. The offline command inventory follows imports in order. Handwritten startup only uses contracts.
@@ -64,7 +64,7 @@ public sealed class StudioCompositionTests
             Assert.Equal( Required.Concat( Layouts.Take( 2 ) ), await ManifestAsync( [ "References", "Lexicon", .. switches ] ) );
             for ( var index = 0; index < switches.Length; index ++ )
             {
-                var expected = index < 2 ? Full : Full.Where( module => module != Layouts[ index ] ).ToArray();
+                var expected = index < 2 ? Full : [ .. Full.Where( module => module != Layouts[ index ] ) ];
                 Assert.Equal( expected, await ManifestAsync( switches[ index ] ) );
             }
             Assert.Equal( Full, await ManifestAsync() );

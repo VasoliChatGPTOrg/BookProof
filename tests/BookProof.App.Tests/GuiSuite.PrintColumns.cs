@@ -101,8 +101,7 @@ internal sealed partial class GuiSuite
         {
             SettlePrintPreview( studio );
             var preview = studio.PrintPreview;
-            Check( !preview.Stale && preview.Artifacts is { PageCount: > 1, Findings.IsEmpty: true, SheetsPdf.IsEmpty: false }
-                && preview.ShownUnits is [ { Unit: 0, Image: not null } ]
+            Check( preview is { Stale: false, Artifacts: { PageCount: > 1, Findings.IsEmpty: true, SheetsPdf.IsEmpty: false }, ShownUnits: [ { Unit: 0, Image: not null } ] }
                 && PrintProfiles.Value( studio.PrintSettings.Profile, "columns" ).Number == 2m
                 && PrintProfiles.Value( studio.PrintSettings.Profile, "columnGap" ).Number == 8m,
                 "The capture did not show the first page of the current two-column print" );

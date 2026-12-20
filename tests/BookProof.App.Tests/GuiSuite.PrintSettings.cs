@@ -491,7 +491,7 @@ internal sealed partial class GuiSuite
         () =>
     {
         var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-footnotes" );
-        Check( panel.Editor( "footnotePlacement" ) is ComboBox { SelectedItem: ViewChoice<string> { Value: "bottom-of-page" } } placement && placement.IsKeyboardFocusWithin
+        Check( panel.Editor( "footnotePlacement" ) is ComboBox { SelectedItem: ViewChoice<string> { Value: "bottom-of-page" }, IsKeyboardFocusWithin: true }
                && panel.StateOf( "footnotePlacement" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintChoiceBottomOfPage ),
             "The footnote placement is not revealed with the default at the foot of the page: " + panel.StateOf( "footnotePlacement" ) );
         foreach ( var key in PrintNoteSettings.SettingKeys )

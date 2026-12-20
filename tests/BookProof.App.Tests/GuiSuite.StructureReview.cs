@@ -115,7 +115,7 @@ internal sealed partial class GuiSuite
     private StudioWindow OpenStructureBooks( bool crowded = false ) => OpenBooks( StructureBook(), StructureBook( crowded ) );
 
     /// <summary>The navigation book whose chapters hold Latin and Cyrillic headings, an image, a reading start, a scene break and a subheading.</summary>
-    private Book StructureBook( bool crowded = false )
+    private Book StructureBook( bool crowded )
     {
         var book = NavigationBook();
         var spans = crowded ? "\n<p>" + string.Concat( Enumerable.Repeat( "<span/>", StructureDetection.MaximumMatchesPerDocument + 1 ) ) + "</p>" : "";

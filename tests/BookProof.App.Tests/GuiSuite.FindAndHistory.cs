@@ -319,7 +319,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             RunFind( studio, "stepHere", 0 );
             var results = Find<ListBox>( studio, "StudioFindResults" );
-            Check( results.ItemCount == 3 && results.SelectedIndex == - 1 );
+            Check( results is { ItemCount: 3, SelectedIndex: - 1 } );
             Step( RawInputModifiers.None, 0 );
             Step( RawInputModifiers.Shift, 2 );
             Step( RawInputModifiers.None, 0 );
@@ -398,7 +398,7 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "undo-replacement" ) == reason );
             Execute( studio, "undo-replacement" );
             Check( studio.GlobalStatus.Text == reason );
-            Check( !studio.Session.HasDrafts && !studio.Session.CanUndo && previous.HasDrafts );
+            Check( studio.Session is { HasDrafts: false, CanUndo: false } && previous.HasDrafts );
         } );
 
         // #159 and 44c49c41. Preserve unrelated and invalid drafts and the original while undoing a confirmed batch.

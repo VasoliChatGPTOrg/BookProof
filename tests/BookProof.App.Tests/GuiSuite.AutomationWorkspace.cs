@@ -79,7 +79,7 @@ internal sealed partial class GuiSuite
             Pump( applying );
             Settle( studio );
             Check( Preserved( studio.Session.Project.After!, before ), "The replaced plan wrote its chosen stages into the book" );
-            Check( studio.Session.ChangeVersion == saved && !studio.Session.Dirty && !studio.Session.CanUndo );
+            Check( studio.Session.ChangeVersion == saved && studio.Session is { Dirty: false, CanUndo: false } );
         }
         finally
         {
@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
             var saved = studio.State.AutomationPlan;
             var original = studio.Session;
             var read = new TaskCompletionSource<ImmutableArray<byte>>( TaskCreationOptions.RunContinuationsAsynchronously );
-            CancellationToken token = default;
+            CancellationToken token = CancellationToken.None;
             studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( "late.bpautomation" );
             studio.Files.ReadResource = ( _, cancellation ) =>
             {
@@ -165,7 +165,7 @@ internal sealed partial class GuiSuite
 
             // #648. Changing a stage supersedes an import within the same session, including a late I/O error.
             read = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            token = default;
+            token = CancellationToken.None;
             import = studio.ExecuteAsync( "automation-import" );
             Check( !import.IsCompleted );
             Find<ListBox>( studio, "StudioAutomationStages" ).SelectedIndex = 0;

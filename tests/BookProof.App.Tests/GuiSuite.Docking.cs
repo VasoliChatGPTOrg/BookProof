@@ -166,29 +166,37 @@ internal sealed partial class GuiSuite
         Test( "Absent dock panels retain saved placement and selection across editions",
             () =>
         {
-            var original = new WorkspaceDockingState();
-            original.Panes[ "source" ] = new()
+            var original = new WorkspaceDockingState
             {
-                Region = ToolDockRegion.Left,
-                Order = 1,
-                Pinned = true
-            };
-            original.Panes[ "book" ] = new()
-            {
-                Region = ToolDockRegion.Left,
-                Order = 2
-            };
-            original.Panes[ "history" ] = new()
-            {
-                Region = ToolDockRegion.Right,
-                Floating = true,
-                Bounds = new()
+                Panes =
                 {
-                    Width = 710,
-                    Height = 490
+                    [ "source" ] = new()
+                    {
+                        Region = ToolDockRegion.Left,
+                        Order = 1,
+                        Pinned = true
+                    },
+                    [ "book" ] = new()
+                    {
+                        Region = ToolDockRegion.Left,
+                        Order = 2
+                    },
+                    [ "history" ] = new()
+                    {
+                        Region = ToolDockRegion.Right,
+                        Floating = true,
+                        Bounds = new()
+                        {
+                            Width = 710,
+                            Height = 490
+                        }
+                    }
+                },
+                Selected =
+                {
+                    [ ToolDockRegion.Left ] = "source"
                 }
             };
-            original.Selected[ ToolDockRegion.Left ] = "source";
 
             var owner = Track( new Window() );
             var root = new Grid();
@@ -316,7 +324,7 @@ internal sealed partial class GuiSuite
             var commands = items.Select( item => ( string ) item.Tag! ).ToHashSet( StringComparer.Ordinal );
             Check( commands.Count == items.Length && commands.All( studio.HandlesCommand ) );
             Check( commands.All( id => studio.SearchCommandsFor( id ).Any( match => match.Id == id ) ) );
-            Check( !studio.SearchCommandsFor( "tool:show:source" ).Any( match => match.Id == "tool:show:source" ) );
+            Check( studio.SearchCommandsFor( "tool:show:source" ).All( match => match.Id != "tool:show:source" ) );
             var move = items.Single( item => Equals( item.Tag, "tool:right:find" ) );
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -543,11 +551,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html", "view-code" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            void CheckOrder( string first, string second )
-            {
-                Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { first, second } ) );
-                Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
-            }
 
             source.Text += "<!-- reorder draft -->";
             source.Select( 18, 4 );
@@ -574,6 +577,14 @@ internal sealed partial class GuiSuite
             tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.WhenIdleAsync() );
             Check( studio.State.OpenDocuments[ BookSide.Revision ][ 1 ] == "book.xhtml" && source.Text == draft && sibling.Draft == "<invalid" );
+
+            return;
+
+            void CheckOrder( string first, string second )
+            {
+                Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { first, second } ) );
+                Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
+            }
         } );
         Test( "Document tab title dragging changes order without changing the active document or applying content",
             () =>

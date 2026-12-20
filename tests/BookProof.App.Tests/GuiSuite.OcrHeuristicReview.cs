@@ -212,7 +212,7 @@ internal sealed partial class GuiSuite
             inSecond );
 
     /// <summary>Opens the OCR heuristics review with only the given rule switched on and previews it.</summary>
-    private ( Window Dialog, Task Command ) PreviewHeuristic( StudioWindow studio, HeuristicRule rule )
+    private static ( Window Dialog, Task Command ) PreviewHeuristic( StudioWindow studio, HeuristicRule rule )
     {
         var ( _, dialog, command ) = OpenReview<OcrHeuristicsDialog>( studio, "print-heuristics" );
         Find<CheckBox>( dialog, "Heuristic" + rule ).IsChecked = true;

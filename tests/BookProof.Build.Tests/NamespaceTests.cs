@@ -44,7 +44,7 @@ public sealed partial class NamespaceTests
         foreach ( var file in Files( "*.cs" ).Where( path => Path.GetDirectoryName( path )!.StartsWith( directory, StringComparison.Ordinal ) ) )
         {
             var relative = Path.GetRelativePath( directory, file );
-            if ( !Parse( module, relative ).Members.OfType<BaseNamespaceDeclarationSyntax>().Any( item => item.Name.ToString() == Prefix + project ) )
+            if ( Parse( module, relative ).Members.OfType<BaseNamespaceDeclarationSyntax>().All( item => item.Name.ToString() != Prefix + project ) )
                 continue;
             for ( var folder = Path.GetDirectoryName( relative ); !string.IsNullOrEmpty( folder ); folder = Path.GetDirectoryName( folder ) )
             {

@@ -47,12 +47,12 @@ internal static class GuiBaselineComparison
             .Select( item => item.GetProperty( "name" ).GetString() ).ToHashSet( StringComparer.Ordinal );
         foreach ( var name in names )
         {
-            if ( string.IsNullOrWhiteSpace( name ) || name.IndexOfAny( [ '/', '\\', ':' ] ) >= 0 || !available.Contains( name )
-                || !File.Exists( Path.Combine( captures, name + ".png" ) ) )
-            {
-                Console.Error.WriteLine( $"Unknown capture: {name}" );
-                return 1;
-            }
+            if ( !string.IsNullOrWhiteSpace( name ) && name.IndexOfAny( [ '/', '\\', ':' ] ) < 0 && available.Contains( name )
+                && File.Exists( Path.Combine( captures, name + ".png" ) ) )
+                continue;
+
+            Console.Error.WriteLine( $"Unknown capture: {name}" );
+            return 1;
         }
         var target = Directory.CreateDirectory( Path.Combine( baselines, Platform ) );
         foreach ( var name in names )

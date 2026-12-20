@@ -152,7 +152,7 @@ internal sealed partial class GuiSuite
             Filter( FindingsText.RibbonAccessibilityAudit );
             list.SelectedItem = audit;
             Execute( studio, "problem-filter-suggestions" );
-            Check( list.ItemCount == 0 && list.SelectedItem is null && !open.IsEnabled, "A filtered-out result stayed available to open" );
+            Check( list is { ItemCount: 0, SelectedItem: null } && !open.IsEnabled, "A filtered-out result stayed available to open" );
             Execute( studio, "problem-filter-all" );
             Filter( "" );
             // Issue #464: the shared table can list just the native accessibility results by category.

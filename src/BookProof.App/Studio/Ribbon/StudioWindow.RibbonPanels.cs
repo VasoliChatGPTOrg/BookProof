@@ -64,9 +64,14 @@ public sealed partial class StudioWindow
     private ProofingIssuesPanel CreateProofingPanel()
     {
         _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", ControlsText.StyleUsageGoTo, "edit" ),
-            () => StartCommand( "proof-issue-reveal" ), ReviewIssues.Select, ReviewIssues.Search, ReviewIssues.Context, ChooseProofingReplacement );
-        // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
-        _proofingIssuesPanel.Findings.ContextMenu = RibbonRenderer.CommandMenu( ProofingIssuesPanel.MenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ), () => _closed );
+            () => StartCommand( "proof-issue-reveal" ), ReviewIssues.Select, ReviewIssues.Search, ReviewIssues.Context, ChooseProofingReplacement )
+        {
+            Findings =
+            {
+                // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
+                ContextMenu = RibbonRenderer.CommandMenu( ProofingIssuesPanel.MenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ), () => _closed )
+            }
+        };
         return _proofingIssuesPanel;
     }
 }
