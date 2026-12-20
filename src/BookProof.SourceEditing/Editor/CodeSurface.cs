@@ -23,6 +23,12 @@ public interface ICodeSurfaceHost
 
     IBrush AnnotationBrush( string color );
 
+    /// <summary>
+    /// The labels a module places in the buffer's text as the editor shows it now (#686); none unless a host supplies them. A host
+    /// returns none for a text whose offsets it cannot vouch for, such as a draft.
+    /// </summary>
+    IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => [];
+
     void ApplyGuides( NativeCodeEditor editor );
 
     void UpdateFeatureContext( NativeCodeEditor editor );
@@ -54,7 +60,7 @@ public interface ICodeSurfaceHost
     void ShowStatus( string message );
 }
 
-public sealed record SourceEditorTools( SourceEditorFeatures Features, SourceDiagnosticMarkers Markers, SourceAnnotationMarkers Annotations );
+public sealed record SourceEditorTools( SourceEditorFeatures Features, SourceDiagnosticMarkers Markers, SourceAnnotationMarkers Annotations, SourceMarkLabels Labels );
 
 /// <summary>Keeps a Code editor, its overview, draft and caret synchronized for the lifetime of a document pane.</summary>
 public sealed class CodeSurface( ICodeSurfaceHost host )
@@ -71,6 +77,15 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
         }
     }
 
+    /// <summary>Draws the hosts' source marks again in every Code editor, after the marks or the choice to show them changed.</summary>
+    public void RedrawSourceMarks()
+    {
+        foreach ( var tools in _tools.Values )
+        {
+            tools.Labels.InvalidateVisual();
+        }
+    }
+
     private void AttachTools( NativeCodeEditor editor, SourceBuffer buffer, SourceGrammar syntax )
     {
         var delay = host.AnalysisDelay;
@@ -84,12 +99,16 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
             () => State.AnnotationDisplay.Shown
             ? ReadingAnnotations.In( State.Annotations, buffer.Side, buffer.Path, Session.BookFor( buffer.Side )?.Name ).Select( annotation => ( annotation, host.AnnotationBrush( annotation.Color ) ) )
             : [] );
+        var labels = new SourceMarkLabels( editor,
+            () => Current() ? host.SourceMarks( buffer ) : [],
+            () => host.ThemeHost.FindResource( host.ThemeHost.ActualThemeVariant, SourceMarkLabels.InkResource ) as IBrush ?? Brushes.Gray );
         editor.TextArea.TextView.BackgroundRenderers.Add( annotations );
-        _tools.Add( editor, new( features, markers, annotations ) );
+        _tools.Add( editor, new( features, markers, annotations, labels ) );
         host.OnDetach( () =>
         {
             _tools.Remove( editor );
             editor.TextArea.TextView.BackgroundRenderers.Remove( annotations );
+            labels.Detach();
             features.Dispose();
             markers.Dispose();
         } );

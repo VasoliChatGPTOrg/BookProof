@@ -356,17 +356,42 @@ Standards assessed:
 The `reference-locators` command (command search; a revision with at least one scheme) opens the Reference locators dialog: choose a
 scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced and missing results, show a found locator selected in
 Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
-caret in the status bar (beside the source page and the rendered sheet; off by default), and export the copy with
+caret in the status bar (beside the source page and the rendered sheet; off by default), turn on the labels beside the text in Code
+and Design (off by default; see below), and export the copy with
 or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
 `ReferenceLocatorRequest.OpenAsync` (and `ReferenceLocatorWorkbench.PrepareAsync`) places every scheme's coordinates off the UI thread
 once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
 remain and build their maps per operation.
 
-The status bar choice is kept in the project and saved with it (#686). `ReferenceViewChoices` reads and writes it as the module
-section `References.View` of the project manifest, version 1, `{ "status": true }`. It is view state like the displayed scan page:
-choosing adds no Undo step and does not count as a change of the book, and each project has its own choice. A section of a later
-version, or one of an unfamiliar shape, is left as it is: the status bar then shows no references, and a choice made in the dialog is
-reported as not kept.
+The status bar choice and the inline label choice are kept in the project and saved with it (#686). `ReferenceViewChoices` reads
+and writes them as the module section `References.View` of the project manifest, version 1, `{ "status": true, "inline": true }`;
+recording one keeps the other, and a section written before the inline choice existed reads it as off. They are view state like the
+displayed scan page: choosing adds no Undo step and does not count as a change of the book, and each project has its own choices.
+A section of a later version, or one of an unfamiliar shape, is left as it is: the status bar and the views then show no references,
+and a choice made in the dialog is reported as not kept.
+
+### Inline labels in Code and Design (#686)
+
+With the inline choice on, the revision's canonical labels are drawn beside its text. They are view decoration only: the text, the
+caret, the selection, the line layout of Code and the block layout of Design stay as they are, and nothing is written to the book.
+
+- **Model.** `ReferencePositionStatus` owns one set of reference maps per committed revision and reference library, shared with the
+  status bar. `ReferenceInlineMarker` is one label of a document: the source offset where its text begins, its scheme, the formatted
+  label and whether the place is uncertain (a repeated or ambiguous label). An unplaced coordinate gives no label. Drawing cannot
+  wait, so `TryPreparedMarkers` answers at once and `PrepareAsync` builds missing maps off the UI thread; the views draw again when
+  they are ready. A draft typed in one document does not discard the labels of the others.
+- **Currency.** Labels describe the committed revision. A document with a pending or invalid draft shows none, because the draft's
+  offsets are not the committed text; they return when the draft is undone or applied. Applied text, edited references, Undo and
+  Redo replace the maps, and labels of an earlier state are never handed to drawing. The original shows none.
+- **Contracts.** The editors do not know References. `SourceMark( Offset, Label, Uncertain )` in `BookProof.DocumentModel` is the
+  neutral value, and `ICodeSurfaceHost.SourceMarks` and `IDesignSurfaceHost.SourceMarks` are optional host members that default to
+  none. The application answers both from `StudioWindow.ReferenceMarks` and redraws on session changes.
+- **Code.** `SourceMarkLabels` is a layer above the editor's text: a tick at each place and the labels of a text line after its
+  end, or at the right edge of the view on the editor's background when the line runs past it, so the labels of a long line stay in
+  sight (they then cover the last characters shown of that line until it is scrolled).
+- **Design.** `DocumentFlowPanel` draws a tick at the place and the labels of the line in the left margin, like the marginal
+  numbers of a printed edition; parallel labels the margin cannot hold side by side stand one above the other.
+- **Appearance.** Ticks and labels use the theme's accent brush. An uncertain label ends in `?` and has a dashed tick.
 
 ## Edition comparison (#609)
 
@@ -455,9 +480,9 @@ step), and shows the selected match in its own pane or each source's target in i
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
   The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
   OCR or from the scan's text layer, shown as evidence in the scan view, are covered under #686 (above).
-- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view and export from the browser build. The page
-  break source of a source with an identifier, the end marker of an explicit range and reading exported markers back into coordinates
-  are covered under #686 (above).
+- **#608** (above). Not yet covered: export from the browser build. The page
+  break source of a source with an identifier, the end marker of an explicit range, reading exported markers back into coordinates
+  and the labels drawn beside the text in Code and Design are covered under #686 (above).
 - **#609** (above). Not yet covered: a docked comparison pane instead of the dialog, and comparing more than the three project
   sources. Placing coordinates on the original from the GUI (page markers and the caret), confirming a co-located label pair with one
   action and parallels between works are covered under #686 (above).
@@ -489,7 +514,11 @@ revision. `ReferenceSuite.BookMarkers` (#686) covers reading an export's markers
 the returned places, repeated capture, another scheme's markers, an occupied place, exported page breaks taken once, edited
 markers without an anchorable place, ID or readable label, reported and committed as one Undo step, and a second export of a read-back
 copy, with and without a page list, that keeps the carried markers and writes only a coordinate added since. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
-`reference-locators-<theme>` captures render the dialog.
+`reference-locators-<theme>` captures render the dialog. `ReferenceSuite.InlineMarkers` (#686) covers the labels of a document with
+their offsets, scheme order, uncertain and unplaced cases, their currency across edited references, Undo, drafts and stale maps, and
+the saved choice beside the status bar choice; `GuiSuite.ReferenceInlineMarkers` draws them in Code and Design through the dialog's
+option, with the feature off, unchanged layout and selection, drafts, applied text, Undo, edited references and a reopened project,
+and `reference-inline-labels-<theme>` captures render both views.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a

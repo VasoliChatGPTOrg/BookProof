@@ -11,6 +11,9 @@ namespace Vipl.BookProof.EditorSurfaces;
 /// <summary>Builds the Design viewport and owns its deferred blocks, editing controls and selection lifetime.</summary>
 public sealed class DesignSurface( IDesignSurfaceHost host )
 {
+    /// <summary>The theme brush the hosts' source marks are drawn with in Design, the same as in Code.</summary>
+    private const string SourceMarkInk = "Studio.Accent";
+
     private EditingSession Session => host.Session;
 
     private WorkspaceState State => Session.Workspace;
@@ -137,6 +140,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             element => SelectDesignImage( document, element ) ) )
         {
             flow.AddNotes( document, document.AnnotationSpans( Session ), State.AnnotationDisplay, AnnotationBrush );
+            flow.ShowSourceMarks( document, () => host.SourceMarks( buffer ), host.Theme.FindResource( host.Theme.ActualThemeVariant, SourceMarkInk ) as IBrush );
         }
         return;
 

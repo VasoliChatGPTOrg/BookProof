@@ -18,7 +18,8 @@ public sealed record ReferenceLocatorChoice( ReferencePlace? Start = null, Refer
 /// The locator search, quotation and caret operations of the reference locators dialog (#608) on one committed revision and its
 /// reference systems as they were when the dialog opened. Nothing here changes the book or the project; searches read the book off the
 /// UI thread while the modal dialog keeps it from being edited. <see cref="ShowStatus"/> is the reader's choice to show the canonical
-/// references at the caret in the status bar. <see cref="PrepareAsync"/> places every scheme's coordinates once off the UI thread (#686);
+/// references at the caret in the status bar, <see cref="ShowInline"/> the choice to draw the labels beside the text in Code and Design
+/// (#686). <see cref="PrepareAsync"/> places every scheme's coordinates once off the UI thread (#686);
 /// until it has, each operation places the coordinates it needs itself.
 /// </summary>
 public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLibrary library, ReferenceSelection? selection, Func<string, Task> copy )
@@ -34,6 +35,8 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
     public bool HasSelection => selection is not null;
 
     public bool ShowStatus { get; set; }
+
+    public bool ShowInline { get; set; }
 
     /// <summary>Whether the maps are built, so the quotation and the references at the selection no longer place coordinates.</summary>
     public bool Prepared => _maps is not null;

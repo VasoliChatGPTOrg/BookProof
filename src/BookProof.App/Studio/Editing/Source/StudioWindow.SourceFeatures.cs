@@ -50,6 +50,8 @@ public sealed partial class StudioWindow
 
         public IBrush AnnotationBrush( string color ) => window.AnnotationBrush( color );
 
+        public IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => window.ReferenceMarks( buffer );
+
         public void ApplyGuides( TextEditor editor ) => window.ApplyCodeGuides( editor );
 
         public void UpdateFeatureContext( TextEditor editor ) => window.UpdateSourceFeatureContext( editor );

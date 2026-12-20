@@ -34,6 +34,7 @@ internal sealed partial class GuiSuite
         CaptureZoteroWebConnection();
         CaptureSourceCoordinates();
         CaptureReferenceLocators();
+        CaptureReferenceInlineMarkers();
         CaptureEditionComparison();
         CapturePrintPageSetup();
         CapturePrintColumns();
