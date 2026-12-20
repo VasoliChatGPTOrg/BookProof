@@ -1,10 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using AvaloniaEdit.Editing;
-using Vipl.BookProof.Findings.Localization;
-using Vipl.BookProof.Navigation;
-using Vipl.BookProof.Navigation.Localization;
-using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.App.Tests;
 

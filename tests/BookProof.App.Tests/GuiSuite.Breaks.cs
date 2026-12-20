@@ -1,7 +1,7 @@
-using Vipl.BookProof.EpubNavigation.Localization;
-using Vipl.BookProof.BlockEditing.Localization;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;

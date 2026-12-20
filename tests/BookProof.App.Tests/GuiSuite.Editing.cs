@@ -5,7 +5,6 @@ using Avalonia.Input.Platform;
 using Avalonia.Media;
 using Avalonia.Platform;
 using AvaloniaEdit.Editing;
-using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 

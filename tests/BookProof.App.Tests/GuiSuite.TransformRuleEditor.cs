@@ -1,7 +1,5 @@
-using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Automation.Localization;
-
-
+using Vipl.BookProof.Projects.Localization;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;

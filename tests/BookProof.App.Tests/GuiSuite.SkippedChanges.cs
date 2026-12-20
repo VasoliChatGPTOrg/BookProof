@@ -1,5 +1,4 @@
 using Avalonia.LogicalTree;
-using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

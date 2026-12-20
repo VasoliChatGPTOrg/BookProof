@@ -8,11 +8,8 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
-using TextEditor = AvaloniaEdit.TextEditor;
-using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Navigation.Localization;
-using Vipl.BookProof.Review.Localization;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 

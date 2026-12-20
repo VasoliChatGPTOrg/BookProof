@@ -1,6 +1,5 @@
 using System.Text;
 using Avalonia.Automation;
-using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

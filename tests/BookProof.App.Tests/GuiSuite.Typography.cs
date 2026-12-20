@@ -1,8 +1,7 @@
-using Vipl.BookProof.Typography.Localization;
 using System.Xml.Linq;
 using Avalonia.Automation;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Typography.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

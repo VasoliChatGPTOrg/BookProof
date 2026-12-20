@@ -1,14 +1,13 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Proofing.Localization;
-using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.Review;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
+using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.Workspaces.Compare;
 
 namespace Vipl.BookProof.App.Commands;

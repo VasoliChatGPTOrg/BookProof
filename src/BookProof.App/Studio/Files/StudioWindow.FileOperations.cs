@@ -2,7 +2,6 @@ using System.Reflection;
 using Avalonia.Threading;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;

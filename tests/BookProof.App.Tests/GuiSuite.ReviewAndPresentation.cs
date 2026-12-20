@@ -4,7 +4,6 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

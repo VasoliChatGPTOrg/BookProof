@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Markup;
-
 namespace Vipl.BookProof.TestFixtures;
 
 public abstract partial class BookFixtureSuite

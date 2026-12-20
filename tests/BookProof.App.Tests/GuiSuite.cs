@@ -4,7 +4,6 @@ using System.Xml.Linq;
 using Avalonia.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
-using Vipl.BookProof.ReviewEngine;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;

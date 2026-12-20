@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
-using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 

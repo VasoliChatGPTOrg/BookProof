@@ -2,7 +2,6 @@ using System.Text;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 using SkiaSharp;
-using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

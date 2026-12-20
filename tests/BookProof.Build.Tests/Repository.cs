@@ -1,6 +1,6 @@
-using System.Text.Json;
 using System.Diagnostics;
 using System.Reflection;
+using System.Text.Json;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xunit;

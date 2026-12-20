@@ -1,5 +1,4 @@
 using Vipl.BookProof.Notes.Localization;
-using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
 

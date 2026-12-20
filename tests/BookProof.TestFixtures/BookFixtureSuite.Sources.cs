@@ -1,5 +1,4 @@
 using System.Xml;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.TestFixtures;
 

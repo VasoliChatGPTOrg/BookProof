@@ -1,5 +1,5 @@
-using Vipl.BookProof.Ribbon.Rendering;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App;
 

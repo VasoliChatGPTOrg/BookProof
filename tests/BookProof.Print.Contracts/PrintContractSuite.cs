@@ -1,8 +1,8 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.PrintModel;
-using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.References;
+using Vipl.BookProof.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.Print.Contracts;

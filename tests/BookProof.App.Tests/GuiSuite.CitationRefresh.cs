@@ -1,6 +1,6 @@
-using Vipl.BookProof.References.Localization;
-using Vipl.BookProof.Projects.Localization;
 using Avalonia.Automation;
+using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.References.Localization;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;

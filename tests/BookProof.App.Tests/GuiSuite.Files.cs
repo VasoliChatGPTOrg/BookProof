@@ -1,5 +1,5 @@
-using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

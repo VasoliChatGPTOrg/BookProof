@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

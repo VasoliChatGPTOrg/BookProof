@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.TestFixtures;
 
 /// <summary>Shared document inputs for transactional editing and independent comparison analysis (#650, #656).</summary>

@@ -1,8 +1,5 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Vipl.BookProof.Navigation;
-using Vipl.BookProof.Navigation.Localization;
-using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.App;
 

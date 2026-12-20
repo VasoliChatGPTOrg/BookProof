@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using CultureInfo = System.Globalization.CultureInfo;
-
 namespace Vipl.BookProof.TestFixtures;
 
 /// <summary>Provides shared book fixtures for domain and inter-module tests.</summary>

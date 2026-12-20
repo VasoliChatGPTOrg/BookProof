@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

@@ -1,5 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.PrintModel;
 
 namespace Vipl.BookProof.PrintModel.TestFixtures;
 

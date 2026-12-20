@@ -2,7 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;

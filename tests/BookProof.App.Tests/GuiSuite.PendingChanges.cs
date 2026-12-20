@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

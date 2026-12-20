@@ -1,6 +1,6 @@
-using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

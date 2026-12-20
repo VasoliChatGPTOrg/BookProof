@@ -1,6 +1,6 @@
-using Vipl.BookProof.Projects.Localization;
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Projects.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

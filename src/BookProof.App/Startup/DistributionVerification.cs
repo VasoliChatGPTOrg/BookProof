@@ -1,4 +1,3 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
@@ -8,7 +7,7 @@ using HarfBuzzSharp;
 using PDFtoImage;
 using SkiaSharp;
 using Svg.Skia;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using Buffer = HarfBuzzSharp.Buffer;
 using RenderOptions = PDFtoImage.RenderOptions;
 

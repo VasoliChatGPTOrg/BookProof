@@ -194,7 +194,7 @@ internal sealed partial class GuiSuite
 
         void Verify( string id, bool enabled )
         {
-            Check( ( studio.CommandUnavailable( id ) is null ) == enabled );
+            Check( studio.CommandUnavailable( id ) is null == enabled );
             var controls = studio.Commands[ id ];
             Check( controls.Count > 0 && controls.All( control => control.IsEnabled == enabled ),
                 $"Placements for {id} did not follow the command router" );
@@ -258,7 +258,7 @@ internal sealed partial class GuiSuite
                     Check( reason == expected );
                 }
                 Check( offered.DisabledReason == reason && ( expected is null || reason is not null ) );
-                Check( controls.Count > 0 && controls.All( control => control.IsEnabled == ( reason is null ) ),
+                Check( controls.Count > 0 && controls.All( control => control.IsEnabled == reason is null ),
                     $"References controls did not follow availability for {id}" );
             }
         }

@@ -1,6 +1,6 @@
-using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;

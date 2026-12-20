@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 

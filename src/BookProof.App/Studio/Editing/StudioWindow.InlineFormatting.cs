@@ -1,7 +1,6 @@
-using Vipl.BookProof.Validation.Localization;
 using Avalonia.Interactivity;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Validation.Localization;
 
 namespace Vipl.BookProof.App;
 

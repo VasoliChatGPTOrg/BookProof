@@ -1,7 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;

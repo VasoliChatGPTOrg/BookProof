@@ -1,6 +1,5 @@
-using Vipl.BookProof.Typography.Localization;
 using Vipl.BookProof.Automation.Localization;
-
+using Vipl.BookProof.Typography.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

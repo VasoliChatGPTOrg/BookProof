@@ -1,9 +1,8 @@
-using Vipl.BookProof.Zotero.Localization;
 using System.IO.Compression;
 using System.Text;
 using Avalonia.Automation;
 using Vipl.BookProof.Ribbon.Rendering;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Zotero.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

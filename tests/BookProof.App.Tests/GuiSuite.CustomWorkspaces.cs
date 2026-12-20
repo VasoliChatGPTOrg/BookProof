@@ -1,7 +1,7 @@
-using Vipl.BookProof.Ribbon.Localization;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

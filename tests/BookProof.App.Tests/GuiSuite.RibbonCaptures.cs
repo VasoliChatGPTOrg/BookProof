@@ -3,8 +3,8 @@ using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using PeachDrawing.PDF;
-using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
 

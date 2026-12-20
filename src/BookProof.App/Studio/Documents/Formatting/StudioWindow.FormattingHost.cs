@@ -1,7 +1,7 @@
 using System.Text;
 using AngleSharp.Dom;
-using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;

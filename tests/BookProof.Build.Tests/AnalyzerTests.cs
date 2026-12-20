@@ -1,7 +1,8 @@
 using System.Xml.Linq;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 using Xunit;
 using static Vipl.BookProof.Build.Tests.Repository;
 
@@ -106,7 +107,7 @@ public sealed class AnalyzerTests
             var root = SyntaxFactory.ParseCompilationUnit( text );
             var directives = root.DescendantTrivia().Where( item => item.IsDirective ).Select( item => item.GetStructure() ).ToArray();
             var branches = directives.OfType<DirectiveTriviaSyntax>().Where( item => item is ConditionalDirectiveTriviaSyntax or ElseDirectiveTriviaSyntax or EndIfDirectiveTriviaSyntax );
-            var source = root.GetText().WithChanges( branches.Select( item => new Microsoft.CodeAnalysis.Text.TextChange( item.Span, "" ) ) );
+            var source = root.GetText().WithChanges( branches.Select( item => new TextChange( item.Span, "" ) ) );
             var unit = SyntaxFactory.ParseCompilationUnit( source.ToString() );
             foreach ( var pragma in unit.DescendantTrivia().Where( item => item.IsDirective ).Select( item => item.GetStructure() ).OfType<PragmaWarningDirectiveTriviaSyntax>().Where( item => item.DisableOrRestoreKeyword.IsKind( SyntaxKind.DisableKeyword ) ) )
             {

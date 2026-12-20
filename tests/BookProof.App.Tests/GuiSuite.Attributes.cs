@@ -1,5 +1,5 @@
-using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.BlockEditing;
+using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
