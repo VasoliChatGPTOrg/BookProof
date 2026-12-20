@@ -48,6 +48,13 @@ exclude:
   - name: csharp_injection_rule-CommandInjection
     paths:
       - tests/BookProof.App.Tests
+  # The repository checks start fixed tools (git, dotnet, and /bin/sh or script for the launcher under test) with
+  # arguments the tests write themselves and temporary paths they created; no command line is built from outside
+  # data (run 2376).
+  - name: csharp_injection_rule-CommandInjection
+    paths:
+      - tests/BookProof.Build.Tests/Repository.cs
+      - tests/BookProof.Build.Tests/MacLauncherTests.cs
   # Scan capture (#686) runs the installed Tesseract program to read image-only pages. The executable comes from a
   # fixed list of system locations and never from PATH or a setting, it starts without a shell and with a fixed
   # argument list, the page image goes to its standard input, and the only variable argument is the language list,

@@ -6,7 +6,7 @@ const {execFileSync} = require('node:child_process');
 const {copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
 const {tmpdir} = require('node:os');
 const {join, posix} = require('node:path');
-const {analyze, config, downstream, inputs} = require('../../../scripts/scoped-quality.cjs');
+const {analyze, config, downstream, fixtures, inputs} = require('../../../scripts/scoped-quality.cjs');
 const {read} = require('./sarif.cjs');
 
 const source = {owner: 'BookProof.Module.Core', solution: '.bookproof/modules/Inspect.source.slnx', part: 'source'};
@@ -37,7 +37,9 @@ test('each package and its tests have disjoint Qodana scopes, distinct from inte
     for (const rule of downstream) {
       const exclusion = '  - name: ' + rule;
       assert.ok(code.includes(exclusion + '\n    paths:\n      - ' + directory));
-      for (const other of [checks, host, data.policy]) assert.ok(!other.includes(exclusion));
+      for (const other of [checks, data.policy]) assert.ok(!other.includes(exclusion));
+      // Runs 2372 and 2376: integration scopes these rules for its shared fixtures only (the test below).
+      assert.ok(!host.includes(exclusion + '\n    paths:\n      - "src/'));
     }
     assert.ok(!code.includes('  - name: LocalizableElement'));
   }
@@ -50,8 +52,21 @@ test('init-only suggestions require consumers and remain enabled in whole-soluti
   const rule = '  - name: PropertyCanBeMadeInitOnly.Global';
   assert.ok(config(data, {...source, owner}).includes(rule + '\n    paths:\n      - "src/BookProof.WorkspaceModel"'));
   assert.ok(!config(data, {...tests, owner}).includes(rule));
-  assert.ok(!config(data, integrated).includes(rule));
+  assert.ok(!config(data, integrated).includes(rule + '\n    paths:\n      - "src/'));
   assert.ok(!data.policy.includes(rule));
+});
+
+// #670, runs 2372 and 2376 (the first integrated analyzers after the module split of #649 and #677). The rule above,
+// that usage rules need downstream callers, also covers the shared fixture projects: module tests consume them and the
+// integrated solution holds only the fixtures, so integrated Qodana reported 88 of their members as unused or
+// over-visible. The exclusion lists exactly those producers: the application, its tests and the tools keep the rules.
+test('integration drops usage rules only for the shared fixtures that module tests consume', () => {
+  const data = inputs('.');
+  const shared = fixtures(data);
+  assert.ok(shared.length > 0);
+  const host = config(data, integrated);
+  const paths = shared.map(path => '      - ' + JSON.stringify(path) + '\n').join('');
+  for (const rule of downstream) assert.ok(host.includes('\n  - name: ' + rule + '\n    paths:\n' + paths + '\n  - name: '), rule);
 });
 
 function fixture(t) {

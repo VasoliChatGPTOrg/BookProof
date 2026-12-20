@@ -24,36 +24,50 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
-## 2026-12-20 (early morning) — Run 2372: the first integrated analyzers after the module split
+## 2026-12-20 (early morning) — Runs 2372 and 2376: the first integrated analyzers after the module split
 
 - **[Run 2372](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50579995620)** (verification only,
   `c13c9649e`) confirmed the #696 guards: the inter-module tests (5/5) and the macOS module tests ran with every
   module wave cached, "Integrated source cleanup" passed without corrections and CodeQL reported 0 findings.
   Qodana and InspectCode failed, so the test, platform and release-gate jobs did not start.
-- **Integrated Qodana: 10 findings.** Seven redundant global usings, one redundant using and two
-  `ReplaceWithFieldKeyword` were already fixed by 3fe7cb1a4 and bc102c150 on the local rehearsal's evidence. The
-  tenth, `LocalizableElement` for "BookProof demo loaded." in `App.axaml.cs`, is the line `scripts/smoke_android.sh`
-  reads from the emulator log; it is now a named constant like the crash report labels in Shell (bc102c150). Qodana
-  cannot run here, so only the next run proves that fix.
-- **Integrated InspectCode: 101 findings**, the same list as the local run on the generated integrated solution.
-  - 13 are the findings above plus a redundant type argument, an explicit simple type and a using in
-    `tools/BookProof.ModuleBuild` (3fe7cb1a4).
+- **Reading a failed analyzer job.** GitHub shows at most ten annotations per step, so the annotations of a check
+  run are a sample. The totals are in the job log (`##[error]<rule>` lines and "Analysis results: N problems").
+  The first reading of run 2372 took the ten Qodana annotations for the whole report and concluded that Qodana had
+  no fixture findings; 62ba46465 and its commit message repeat that mistake. Run 2376 corrected it.
+- **Integrated InspectCode, run 2372: 101 findings**, the same list as the local run on the generated solution.
+  - 13 were real: seven redundant global usings, two redundant usings, two `ReplaceWithFieldKeyword`, a redundant
+    type argument and an explicit simple type (3fe7cb1a4, bc102c150).
   - **88 are usage rules in the shared fixture projects** (`UnusedMember.Global` 54, `MemberCanBePrivate.Global` 29,
     `UnusedType.Global` 5). Module tests consume those projects and the integrated solution holds only the fixtures,
-    so the members are neither unused nor over-visible. Qodana reported none of them.
-  - **Fix.** `scripts/integrated-inspection.cjs` finds the integration-owned projects that module packages declare as
-    test inputs (six `*TestFixtures` projects) and writes a project settings layer that turns off the usage rules of
-    `scripts/scoped-quality.cjs` (#670) for them; the inspection job runs it before InspectCode. The files exist for
-    that run only, and the whole-solution review in `code-quality-review.yml` keeps the rules for every project.
-    The script is not an input of module verification, so changing it does not rebuild the module packages.
+    so the members are neither unused nor over-visible.
+- **[Run 2376](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50594454676)** (verification only,
+  `62ba46465`): cleanup and CodeQL passed again. **Qodana reported 90 problems**: the same 88 fixture findings and
+  two `CommandInjection` findings in Build.Tests (`Repository.RunAsync` and the macOS launcher test). The
+  `LocalizableElement` finding of run 2372 ("BookProof demo loaded.", now a named constant, bc102c150) is gone.
+- **Fix for the fixtures.** `scripts/scoped-quality.cjs` names the producers without consumers in integration: the
+  integration-owned projects that module packages declare as test inputs (six `*TestFixtures` projects). The
+  generated integrated Qodana configuration excludes its usage rules (#670) for them, as it already does for
+  isolated module source scans. InspectCode has no path-scoped exclusion, so `scripts/integrated-inspection.cjs`
+  writes a project settings layer with the same rules before the inspection; the files exist for that run only.
+  The whole-solution review in `code-quality-review.yml` keeps the rules for every project.
+  - **Test change, traced.** `scoped-quality.test.cjs` asserted that the integrated configuration carries no
+    usage-rule exclusion at all. Its stated rule (#667, #670) is that usage rules need downstream callers and only
+    isolated producer scans lack them; after the module split the fixtures are such producers. The assertion now
+    requires the exclusion to list exactly the shared fixtures and nothing under `src/`.
   - **Checked.** A solution of the six fixture projects reports 90 findings under `--swea` and 0 with the generated
-    settings. Two policy tests and `WorkflowTests.IntegratedInspectionScopesUsageRulesBeforeItRuns` cover the scope.
-- **Cost noted.** 3fe7cb1a4 removed one using in `tools/BookProof.ModuleBuild`, which is an input of every module, so
-  push build 2373 verifies every module again. The finding had to be fixed, but a tool change should travel with
-  other shared-input changes.
+    settings. A complete local InspectCode run of the integrated solution on `62ba46465` reports 0 findings, and
+    **the InspectCode job of run 2376 passed with zero findings** on that commit.
+- **Fix for the process starts.** `qodana.yaml` excludes `CommandInjection` for the two Build.Tests files, with the
+  reason beside it: fixed tools and arguments the tests write themselves, as for the GUI suite's crash probe.
+- **Cost noted.** `tools/BookProof.ModuleBuild`, `scripts/scoped-quality.cjs` and `qodana.yaml` are inputs of every
+  module, so 3fe7cb1a4 (build 2373) and this change each verify all 61 modules again, about two hours each. Pushing
+  the progress branch also starts a full build of its own; build 2375 was cancelled as a duplicate of main.
 - **Verification.** Release build of `BookProof.slnx` and of SingleView.Tests with no warnings; Build.Tests 527/527,
   Architecture.Tests 71/71, BookProof.Tests 9/9, SingleView.Tests 16/16, the four reduced editions, the GUI suite
-  886/886 in four shards, 232 GUI captures with all 17 baselines matching, the style check, and 207 policy tests.
+  886/886 in four shards, 232 GUI captures with all 17 baselines matching, the style check, and 208 policy tests.
+- **Seen once.** `MacLauncherTests.TamperingBlocksPreparation( "MacOS/BookProof.dll" )` failed in one of about ten
+  local runs of the whole Build.Tests suite and passed in every rerun, alone and in the suite. The message was not
+  captured. If the source checks fail on it in CI, read the message before rerunning the job.
 
 ## 2026-12-20 (night) — Integration cleanup and inspection rehearsed locally; run 2370 dispatched
 

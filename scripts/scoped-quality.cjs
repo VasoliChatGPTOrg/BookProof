@@ -29,7 +29,21 @@ function inputs(root) {
 }
 
 const directory = item => posix.dirname(item.project);
-function config({policy, modules, paths}, {solution, owner, part}) {
+
+// #670, runs 2372 and 2376. Module tests consume the shared fixture projects, but the integrated solution holds only
+// the fixtures: for these directories its scans lack the downstream consumers too (88 usage findings from Qodana and
+// the same 88 from InspectCode). These are the integration-owned projects that module packages declare as test inputs.
+function fixtures({modules, paths}) {
+  const owned = new Set(modules.flatMap(item => [item, ...item.tests]).map(directory));
+  const shared = modules.flatMap(item => item.inputs ?? [])
+    .filter(path => path.startsWith('tests/'))
+    .map(path => path.split('/').slice(0, 2).join('/'))
+    .filter(path => !owned.has(path) && paths.includes(path + '/' + posix.basename(path) + '.csproj'));
+  return [...new Set(shared)].sort();
+}
+
+function config(data, {solution, owner, part}) {
+  const {policy, modules, paths} = data;
   const integrated = owner === 'integration';
   const entry = modules.find(item => item.id === owner);
   if (integrated ? part !== 'all' : !entry || !['source', 'tests'].includes(part)) throw new Error('Invalid analysis scope');
@@ -62,7 +76,8 @@ function config({policy, modules, paths}, {solution, owner, part}) {
   function exclude(rule, paths) {
     source += '\n  - name: ' + rule + '\n    paths:\n' + paths.map(path => '      - ' + JSON.stringify(path) + '\n').join('');
   }
-  if (part === 'source') for (const rule of downstream) exclude(rule, [directory(entry)]);
+  const producers = integrated ? fixtures(data) : part === 'source' ? [directory(entry)] : [];
+  if (producers.length) for (const rule of downstream) exclude(rule, producers);
   if (omit.size) exclude('All', [...omit].sort());
   return source;
 }
@@ -142,7 +157,7 @@ function analyze(root, scope, run, env = process.env) {
   });
 }
 
-module.exports = {inputs, config, configure, downstream, analyze, stage, gate};
+module.exports = {inputs, config, configure, downstream, fixtures, analyze, stage, gate};
 if (require.main === module) {
   const options = Object.fromEntries(['solution', 'owner', 'part', 'output', 'codeql'].map(key => [key, {type: 'string'}]));
   const {values} = parseArgs({options});
