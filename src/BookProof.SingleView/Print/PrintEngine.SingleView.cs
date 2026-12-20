@@ -1,5 +1,6 @@
 using Vipl.BookProof.PrintModel;
 #if BROWSER_PRINT
+using PeachDrawing.Text.Brotli;
 using Vipl.BookProof.Print;
 #else
 using Vipl.BookProof.PrintSetup.Localization;
@@ -19,12 +20,25 @@ internal static class PrintEngine
 
     private static readonly Lazy<ImmutableArray<PrintBundledFont>> BundledFonts = new( ReadBundledFonts );
 
+    /// <summary>
+    /// The browser has no Brotli decoder (<c>BrotliStream</c> throws in WebAssembly), and the engine's Unicode tables and WOFF2
+    /// fonts are Brotli-compressed, so the engine's managed decoder is registered before the first print.
+    /// </summary>
+    private static readonly Lazy<bool> ManagedBrotli = new( () =>
+    {
+        ManagedBrotliDecompressor.Register();
+        return true;
+    } );
+
     internal static bool IsSupported => true;
 
     internal static PrintFontCatalog InstalledFonts => Vipl.BookProof.Print.PrintEngine.InstalledFonts;
 
-    internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) =>
-        Vipl.BookProof.Print.PrintEngine.RenderAsync( book, profile, BundledFonts.Value, cancellationToken );
+    internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
+    {
+        _ = ManagedBrotli.Value;
+        return Vipl.BookProof.Print.PrintEngine.RenderAsync( book, profile, BundledFonts.Value, cancellationToken );
+    }
 
     private static ImmutableArray<PrintBundledFont> ReadBundledFonts()
     {

@@ -77,6 +77,10 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-browser'">
     <BookProofModuleReference Include="BookProof.Module.Print" ProjectPath="../BookProof.Print/BookProof.Print.csproj" />
+    <!-- BrotliStream throws in WebAssembly, and the engine's Unicode data and WOFF2 fonts are Brotli-compressed: the
+         engine's managed decoder, registered by the browser PrintEngine, reads them instead (PeachPDF's Blazor demo does the same).
+         BookProof.Browser references the fork again without runtime-async for the binaries it ships. -->
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.Text.Brotli/PeachDrawing.Text.Brotli.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
   </ItemGroup>
   <Import Project="$(AppSources)Startup/StudioModules.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />

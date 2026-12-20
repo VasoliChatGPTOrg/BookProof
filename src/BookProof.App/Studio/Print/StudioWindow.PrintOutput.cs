@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 
 namespace Vipl.BookProof.App;
 
@@ -49,7 +50,7 @@ public sealed partial class StudioWindow
         public Task WriteProfileAsync( PrintProfile profile, string path ) =>
             window.Storage.WritePrintProfileAsync( profile, path, window.ProtectedFileInputs() );
 
-        public Task<string?> SavePathAsync( PrintDestination destination ) => destination switch
+        public Task<string?> SavePathAsync( PrintDestination destination ) => OperatingSystem.IsBrowser() ? BrowserPathAsync( destination ) : destination switch
         {
             PrintDestination.Pdf => window.SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ),
             PrintDestination.Report => window.SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ),
@@ -57,10 +58,25 @@ public sealed partial class StudioWindow
             _ => throw new UnreachableException()
         };
 
-        public Task WritePdfAsync( ImmutableArray<byte> pdf, string path ) => window.Storage.WritePrintPdfAsync( pdf, path, window.ProtectedFileInputs() );
+        public Task WritePdfAsync( ImmutableArray<byte> pdf, string path ) => OperatingSystem.IsBrowser()
+            ? window.WriteBrowserPrintFileAsync( path, pdf.IsDefault ? ReadOnlyMemory<byte>.Empty : pdf.AsMemory() )
+            : window.Storage.WritePrintPdfAsync( pdf, path, window.ProtectedFileInputs() );
 
-        public Task WriteReportAsync( string report, string path ) => window.Storage.WritePrintReportAsync( report, path, window.ProtectedFileInputs() );
+        public Task WriteReportAsync( string report, string path ) => OperatingSystem.IsBrowser()
+            ? window.WriteBrowserPrintFileAsync( path, Encoding.UTF8.GetBytes( report ) )
+            : window.Storage.WritePrintReportAsync( report, path, window.ProtectedFileInputs() );
 
-        public Task WriteDiagnosticsAsync( byte[] diagnostics, string path ) => window.Storage.WritePrintDiagnosticsAsync( diagnostics, path, window.ProtectedFileInputs() );
+        public Task WriteDiagnosticsAsync( byte[] diagnostics, string path ) => OperatingSystem.IsBrowser()
+            ? window.WriteBrowserPrintFileAsync( path, diagnostics )
+            : window.Storage.WritePrintDiagnosticsAsync( diagnostics, path, window.ProtectedFileInputs() );
+
+        /// <summary>Issue #567: the browser head chooses its print output with the browser's save picker, which gives no local path.</summary>
+        private Task<string?> BrowserPathAsync( PrintDestination destination ) => destination switch
+        {
+            PrintDestination.Pdf => window.ChooseBrowserPrintFileAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf, PrintSetupText.PrintCommandExportPdf ),
+            PrintDestination.Report => window.ChooseBrowserPrintFileAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern, PrintSetupText.PrintCommandPreflight ),
+            PrintDestination.Diagnostics => window.ChooseBrowserPrintFileAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern, PrintSetupText.PrintCommandDiagnostics ),
+            _ => throw new UnreachableException()
+        };
     }
 }

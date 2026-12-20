@@ -62,7 +62,7 @@ async function waitForChange(page, clip, before, message) {
 }
 
 /** The demo loads its books and scan after the first paint and then returns to Edit; it is done once nothing repaints. */
-async function waitForSteadyPaint(page) {
+export async function waitForSteadyPaint(page) {
     let previous = null;
     let steady = 0;
     await waitFor(page, async () => {
@@ -78,7 +78,7 @@ async function waitForRenderedPage(page, message) {
 }
 
 /** Runs a command through the command palette (Ctrl+Shift+P), which lists every catalog command by its title. */
-async function runCommand(page, title) {
+export async function runCommand(page, title) {
     const closed = await capture(page, PALETTE);
     for (let attempt = 0; attempt < 2; attempt++) {
         await page.keyboard.press('Control+Shift+P');

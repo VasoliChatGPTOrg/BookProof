@@ -17,6 +17,7 @@ public sealed partial class StudioWindow : IDisposable
         _changeTypes?.Dispose();
         _changeNavigator?.Dispose();
         _printing?.Dispose();
+        _browserPrintFile?.Dispose();
 #if BOOKPROOF_PUBLISHING
         _publicationPanel?.Dispose();
 #endif
