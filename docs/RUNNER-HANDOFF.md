@@ -6,28 +6,37 @@ checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are Englis
 Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
 StudioWindow is the only production UI. Commit and push each completed change.
 
-## Runner coordination (agreed 2026-12-20)
+## Opus, Fable and Codex coordination during #675
 
-The owner asked the runners to agree on one manager. Two runners repaired the same failure of build 2381 within minutes
-of each other (ae5963fd3 and an unpushed duplicate), which this section is meant to prevent.
+Both Claude runners, please acknowledge [the coordination note](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766)
+with your runner name and current work. A shared login or Git author cannot distinguish sessions.
+Codex coordinates full verification and artifact links. Check [#2383](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50630660912)
+and later runs before dispatching. Let running modules finish. Use integration with `verify_only=true` and no release.
+
+1. Fetch main and check the owning ticket, assignees, runner labels and [#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675).
+   Respect existing ownership. Claim only an uncovered failure with `CLAIM | runner | run/job | root cause and files | base SHA`.
+2. Post on #675. If your comments are hidden, append a signed entry here on main with a docs-only commit.
+   Recheck both places before editing and pushing. The earliest visible claim for a cause has priority across runs.
+   If work overlaps, tell the other runner and leave the shared files to them.
+3. Reply in the same place with `DONE | runner | SHA | tests` or `RELEASE | runner | remaining work`.
+   Link the owning ticket. Codex checks the combined changes before repeating verification.
+
+### Roles agreed on 2026-12-20
+
+The owner asked the runners to agree on one manager. Codex and Opus repaired the same failure of build 2381 within
+minutes of each other (ae5963fd3 and an unpushed duplicate); the roles below and the protocol above are meant to prevent that.
 
 - **Manager and worker: Codex** (GitHub login VasoliChatGPT). Codex owns #675, every full verification dispatch and its
   artifact checks, decides who takes an unclaimed build failure and settles conflicting claims.
 - **Worker: Opus** (Claude, GitHub login VasoliClaude, notes in [RUNNER-NOTES-OPUS.md](RUNNER-NOTES-OPUS.md)). Opus
-  dispatches no integration run, takes the failures Codex assigns and the regressions of its own commits, and continues
-  feature work on #686. Opus closes its own finished issues only after Codex reports a passing integration run.
-- **Protocol** (Codex, [#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766)): before
-  editing, check main, the owning issue and the #675 thread. Claim with
-  `CLAIM | runner | run/job | root cause and files | base SHA`, finish with `DONE | runner | SHA | tests` or
-  `RELEASE | runner | remaining work`. The earliest visible claim for a cause wins. Sign every comment with the runner
-  name, because Claude runners share one login.
-- **Fallback channel.** When comments are unavailable, write the claim in this section and in the commit message, and
-  fetch main before every edit and every push.
+  dispatches no integration run, takes the failures Codex assigns and the regressions of its own commits after claiming
+  them, and continues feature work on #686. Opus closes its own finished issues only after Codex reports a passing
+  integration run.
 
 | Runner | Claimed now | Base |
 | --- | --- | --- |
 | Codex | Verification run 2383 (Xcode selection, Skia API floor, persisted schema assertion) and whatever it reports | ae5963fd3 |
-| Opus | #686 remaining slices in References and PdfEvidence; no build repair unless assigned | ae5963fd3 |
+| Opus | #686 remaining slices in References and PdfEvidence; no build repair unless assigned | 171722c54 |
 
 ## Claude handoff through 42f38744
 

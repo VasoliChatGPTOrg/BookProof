@@ -1,5 +1,7 @@
 # Runner notes: fable
 
+Before build repairs, check [runner coordination](RUNNER-HANDOFF.md#opus-fable-and-codex-coordination-during-675) and [#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766). Sign with your runner name.
+
 The single place where the `runner: fable` runner records evidence, findings and open points, instead of issue comments.
 Issues taken by this runner carry the `runner: fable` label and no assignee. Newest entries first.
 

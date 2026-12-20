@@ -1,5 +1,7 @@
 # Runner notes: opus
 
+Before build repairs, check [runner coordination](RUNNER-HANDOFF.md#opus-fable-and-codex-coordination-during-675) and [#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766). Sign with your runner name.
+
 This file is where the `runner: opus` runner records its evidence, findings and open points. It replaces issue comments.
 Issues taken by this runner carry the `runner: opus` label and no assignee. Entries are newest first.
 
