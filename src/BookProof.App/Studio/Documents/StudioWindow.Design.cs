@@ -37,6 +37,8 @@ public sealed partial class StudioWindow
 
         public Control CodeEditor( SourceBuffer buffer ) => window.CodeView.Render( buffer );
 
+        public IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => window.ReferenceMarks( buffer );
+
         public TextBlock CodeBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer );
 
         public Border CodePane( string path, Control content ) => window.Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );

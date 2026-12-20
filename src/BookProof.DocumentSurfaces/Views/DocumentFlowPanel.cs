@@ -435,6 +435,7 @@ public sealed partial class DocumentFlowPanel : Panel
             _columnRight,
             Ink );
         DrawMarginNotes( context, _papers.Count > 0 ? _papers[ 0 ].Left : _columnLeft, _papers.Count > 0 ? _papers[ 0 ].Right : _columnRight );
+        DrawSourceMarks( context );
         if ( ChangeAccent is not null && BoundsInPaper( SelectedChangeBlock ) is { } bounds )
         {
             context.DrawRectangle( ChangeAccent, null, new Rect( bounds.X - 10, bounds.Y, 3, Math.Max( 12, bounds.Height ) ), 1, 1 );
@@ -452,12 +453,12 @@ public sealed partial class DocumentFlowPanel : Panel
     /// Where a printed page break falls: in the paragraph gap above a block it opens, otherwise at the top of the rendered line
     /// that holds its text offset. A paragraph that is not realized places it by its share of the paragraph's text.
     /// </summary>
-    public PrintedBreakPosition? BreakPosition( PrintedPageMark mark ) => InColumn( mark, TextBreakPosition( mark ) );
+    public PrintedBreakPosition? BreakPosition( PrintedPageMark mark ) => InColumn( mark.Item, TextBreakPosition( mark ) );
 
     /// <summary>In reading columns a break spans the column of the flow item that holds it.</summary>
-    private PrintedBreakPosition? InColumn( PrintedPageMark mark, PrintedBreakPosition? position )
+    private PrintedBreakPosition? InColumn( Control item, PrintedBreakPosition? position )
     {
-        if ( position is not { } found || _columnLayout is not { Count: > 1 } || Children.IndexOf( mark.Item ) - DecoratorCount is var index && ( index < 0 || index >= _positions.Count ) )
+        if ( position is not { } found || _columnLayout is not { Count: > 1 } || Children.IndexOf( item ) - DecoratorCount is var index && ( index < 0 || index >= _positions.Count ) )
             return position;
         return found with
         {
@@ -470,12 +471,18 @@ public sealed partial class DocumentFlowPanel : Panel
     {
         if ( mark.Block.TranslatePoint( default, this ) is not { } origin )
             return null;
-        var offset = mark.Break.TextOffset;
-        if ( offset == 0 )
-            return new( origin.Y - _paragraphGap / 2, null, 0 );
-        var block = mark.Block is DeferredDesignParagraph deferred ? deferred.Child : mark.Block;
+        return mark.Break.TextOffset == 0 ? new( origin.Y - _paragraphGap / 2, null, 0 ) : LinePosition( mark.Block, origin, mark.Break.TextOffset, mark.BlockTextLength );
+    }
+
+    /// <summary>
+    /// The rendered line of a block that holds a text offset, with the offset's place in it. A paragraph that is not realized places
+    /// the offset by its share of the paragraph's text. Shared by the printed page breaks and the source marks (#686).
+    /// </summary>
+    private PrintedBreakPosition LinePosition( Control source, Point origin, int offset, int textLength )
+    {
+        var block = source is DeferredDesignParagraph deferred ? deferred.Child : source;
         if ( EditableDesignParagraph.DisplayOf( block ) is not { } display || display.TranslatePoint( default, this ) is not { } text )
-            return new( origin.Y + mark.Block.Bounds.Height * Math.Clamp( offset / ( double ) Math.Max( 1, mark.BlockTextLength ), 0, 1 ), null, 0 );
+            return new( origin.Y + source.Bounds.Height * Math.Clamp( offset / ( double ) Math.Max( 1, textLength ), 0, 1 ), null, 0 );
 
         var length = DesignTextSelection.Length( display );
         var line = display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, Math.Clamp( offset, 0, length ) ) );

@@ -26,6 +26,27 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — test-only: the review, history, Design structure and content command GUI checks share their repeated steps; clone reduction stops here
+
+- **Coordination.** Claimed on #675 (comment 7893643008). Local commit 943df7b1b, held with the others. Codex's
+  `ASSIGN` (7893815399) makes #686 my one active issue, so this is the last batch of the clone reduction; the
+  remaining 54 blocks stay listed.
+- **Change.** Owners for the repeated steps of `ChangeOverview`, `ChangeTypes`, `ReviewBatches`, `PendingChanges`,
+  `DesignStructure`, `TransactionalHistory` and, in `LinkEditing`, for the footnote, page marker, table, link and
+  image command checks (`HeldAnswer`, `RestrictedCommandKeepsDraft`, `ExecuteOnLinkBook`, `ParsedDraft`,
+  `UndoThenRedoInSplit`, `KeepsEmphasisAndOldLink`). `IdentityAndLayouts` and `PasteEditing` change by one call
+  each. No `src` change, no check renamed or removed. Two combined assertions were split without losing a term (the
+  redone draft is checked inside `UndoThenRedoInSplit`, the preserved Original in the next statement); the history
+  overview answers now name the overview instead of the default message.
+- **Measured, without minification (CodeMetrics against 02f8461d6).**
+  - Allowed test clones: 89 blocks / 4617 tokens become 54 / 2677. Over the five commits: 224 / 12468 to 54 / 2677.
+  - Test syntax tokens: 984196 become 983971 (225 fewer; 2401 fewer over the five commits). Code lines 88405 become
+    88399, nonblank lines 95748 become 95781 (the owners carry provenance comments). Lines above the 40-token limit
+    stay at 1418. Application numbers are unchanged.
+- **Local checks.** Release build of `BookProof.App.Tests` without warnings; style check 0; clone check at the new
+  baseline; full GUI suite in four shards 891 of 891 (Tesseract hidden for the run and restored; nothing heavy ran
+  beside it). Not inspected by InspectCode locally.
+
 ## 2026-12-20 (late night) — test-only: the paste, review, find, layout and docking GUI checks share their repeated steps
 
 - **Coordination.** Claimed on #675 (comment 7893317624). Local commit 489f1de49, held with the others.

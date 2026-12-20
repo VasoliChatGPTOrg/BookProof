@@ -53,4 +53,10 @@ public interface IDesignSurfaceHost
     void ActivateEditor( TextBox editor );
 
     void ShowStatus( string message );
+
+    /// <summary>
+    /// The labels a module places in the buffer's text as Design shows it now (#686); none unless a host supplies them. A host returns
+    /// none for a text whose offsets it cannot vouch for, such as a draft.
+    /// </summary>
+    IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => [];
 }
