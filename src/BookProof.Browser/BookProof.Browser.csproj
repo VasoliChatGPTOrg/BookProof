@@ -17,4 +17,23 @@
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
     <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
   </ItemGroup>
+  <!-- #567: the print engine runs in the browser interpreter, which throws InvalidProgramException on the PeachPDF fork's
+       runtime-async methods. References that arrive transitively drop AdditionalProperties, so this head names every fork
+       project it ships with PeachRuntimeAsync=false, as the fork's own Blazor demo does; the SDK then adds no runtime-async
+       copy of them. -->
+  <ItemGroup>
+    <ProjectReference Include="../../external/PeachPDF/src/engine/PeachBrackets/PeachBrackets.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.PDF/PeachDrawing.PDF.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing/PeachDrawing.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.Core/PeachDrawing.Core.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.Text/PeachDrawing.Text.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.Text.Brotli/PeachDrawing.Text.Brotli.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
+  </ItemGroup>
+  <!-- The same fork projects also arrive transitively through BookProof.Print, without the property; those copies are dropped. -->
+  <Target Name="DropRuntimeAsyncForkReferences" AfterTargets="IncludeTransitiveProjectReferences">
+    <ItemGroup>
+      <_RuntimeAsyncForkReference Include="@(ProjectReference)" Condition="'%(ProjectReference.NuGetPackageId)' != '' And '%(ProjectReference.AdditionalProperties)' == '' And $([System.String]::Copy('%(ProjectReference.FullPath)').Contains('external/PeachPDF/')) And '%(ProjectReference.Filename)' != 'PeachDrawing.Text.Data'" />
+      <ProjectReference Remove="@(_RuntimeAsyncForkReference)" />
+    </ItemGroup>
+  </Target>
 </Project>

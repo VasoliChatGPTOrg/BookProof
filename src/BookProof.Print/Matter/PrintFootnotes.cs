@@ -142,11 +142,21 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     /// The letters and digits of a text in lower case, with ligatures and other compatibility forms decomposed, which a
     /// printed text holds whatever its line breaks, hyphens, spaces and letter case.
     /// </summary>
-    internal static string LettersAndDigits( string text )
+    internal static string LettersAndDigits( string text ) => LettersAndDigits( text, !OperatingSystem.IsBrowser() );
+
+    /// <summary>
+    /// Issue #567: the browser runtime has no compatibility normalization and throws for it, so there the Unicode ligatures are
+    /// spelled out from the print's own table and the text is composed instead. A printed text and the notes it is compared with
+    /// both go through the same folding.
+    /// </summary>
+    internal static string LettersAndDigits( string text, bool compatibilityNormalization )
     {
         var letters = new StringBuilder( text.Length );
         Span<char> utf16 = stackalloc char[ 2 ];
-        foreach ( var rune in text.Normalize( NormalizationForm.FormKC ).AsSpan().EnumerateRunes() )
+        var folded = compatibilityNormalization
+            ? text.Normalize( NormalizationForm.FormKC )
+            : PrintFontStyle.DecomposeLigatures( text ).Normalize( NormalizationForm.FormC );
+        foreach ( var rune in folded.AsSpan().EnumerateRunes() )
         {
             if ( !Rune.IsLetterOrDigit( rune ) )
                 continue;

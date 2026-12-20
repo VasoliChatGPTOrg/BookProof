@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { exerciseDocuments } from './document-workflow.mjs';
 import { exerciseScan } from './scan-workflow.mjs';
+import { exercisePrint } from './print-workflow.mjs';
 
 // CommonJS resolution also finds a globally installed Playwright.
 const { chromium, firefox, webkit, devices } = createRequire(import.meta.url)('playwright');
@@ -125,8 +126,23 @@ if (requestedEngines.has('chromium')) {
         await browser?.close();
     }
 }
+// Issue #567: the browser head prints; Export PDF must download a PDF the engine laid out in the tab (Chromium only, as the scan run).
+let printRun = { engine: 'chromium', status: 'skipped', reason: 'Chromium unavailable or not selected' };
+if (requestedEngines.has('chromium')) {
+    let browser;
+    try {
+        browser = await chromium.launch();
+        printRun = { status: 'passed', ...await exercisePrint(browser, 'chromium', `${origin}${BASE}`, shots) };
+        console.log(`PASS chromium print: ${JSON.stringify(printRun)}`);
+    } catch (error) {
+        failures.push(`chromium print: ${error.stack ?? error}`);
+        printRun = { engine: 'chromium', status: 'failed' };
+    } finally {
+        await browser?.close();
+    }
+}
 server.close();
-await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, scanRun, failures }, null, 2));
+await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, scanRun, printRun, failures }, null, 2));
 for (const failure of failures) console.error('FAIL ' + failure);
 console.log(`${results.length} browser layouts visited; ${failures.length} failures.`);
 process.exit(failures.length ? 1 : 0);

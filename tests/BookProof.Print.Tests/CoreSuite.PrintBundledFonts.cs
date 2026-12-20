@@ -40,4 +40,14 @@ public sealed partial class CoreSuite
             BookPrintService.RenderAsync( BookSnapshot.Capture( source, ct: TestContext.Current.CancellationToken ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ), fonts,
                 TestContext.Current.CancellationToken );
     }
+
+    // Issue #567 (browser print): the WebAssembly runtime throws for compatibility normalization (FormKC), which footnote
+    // placement used to fold a printed text. The browser folding spells out the print's Unicode ligatures and composes the
+    // text instead, and gives the same letters for ligatures, decomposed accents, case, spacing and Cyrillic.
+    [ Theory( DisplayName = "Footnote text folds to the same letters without compatibility normalization, as the browser runtime needs" ) ]
+    [ InlineData( "\uFB01rst \uFB02oor" ) ]
+    [ InlineData( "Cafe\u0301 \u010Cokolada" ) ]
+    [ InlineData( "Друго ПОГЛАВЉЕ, 1790." ) ]
+    public void BrowserNoteFolding( string text ) =>
+        Assert.Equal( PrintFootnotes.LettersAndDigits( text, compatibilityNormalization: true ), PrintFootnotes.LettersAndDigits( text, compatibilityNormalization: false ) );
 }
