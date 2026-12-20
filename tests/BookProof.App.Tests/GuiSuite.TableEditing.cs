@@ -191,11 +191,7 @@ internal sealed partial class GuiSuite
 
     private void CheckTableWorkflow( string mode )
     {
-        var studio = OpenStudio( "edit" );
-        var original = LinkBook();
-        var baseline = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-        Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+        var ( studio, original, baseline ) = OpenLinkBooks();
         PlaceLinkBookCaret( studio, mode, 1 );
         studio.DialogAnswers.Table = ( target, _ ) =>
         {

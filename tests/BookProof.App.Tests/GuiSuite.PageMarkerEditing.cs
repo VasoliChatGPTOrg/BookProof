@@ -69,11 +69,7 @@ internal sealed partial class GuiSuite
 
     private void CheckPageMarkerWorkflow( string mode )
     {
-        var studio = OpenStudio( "edit" );
-        var original = LinkBook();
-        var baseline = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-        Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+        var ( studio, original, baseline ) = OpenLinkBooks();
         var before = TextProjection.Build( studio.Session.Project.After!, new() ).Text;
         PlaceLinkBookCaret( studio, mode, 2 );
         studio.DialogAnswers.PageMarker = ( target, canSet ) =>

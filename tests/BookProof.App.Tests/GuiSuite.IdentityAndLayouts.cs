@@ -85,10 +85,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
             Check( ControlAutomationPeer.CreatePeerForElement( studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ] ).GetName().Contains( "Read-only" ) );
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
-            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "accessible-scan.pdf" ) );
-            Execute( studio, "three-way" );
-            studio.ActivatePdfSource();
+            ShowSampleScanThreeWay( studio, "accessible-scan.pdf" );
             Check( new[] { "view-code", "view-design", "view-split" }.SelectMany( id => studio.Commands[ id ] ).All( control => !control.IsVisible && !AutomationProperties.GetName( control )!.Contains( "(active)" ) ) );
         } );
         Test( "Accessible icon commands retain meaningful automation peer names with tooltips removed across ribbon panels and live PDF controls",
@@ -138,17 +135,13 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, source + "<!-- visible draft -->" );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Revision );
             Check( tab.Classes.Contains( "studio-draft" ) && ( ( TextBlock ) tab.Header! ).Text!.EndsWith( " ●", StringComparison.Ordinal ) && AutomationProperties.GetHelpText( tab )!.Contains( "Unapplied draft" ) );
-            var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( sibling, "<invalid" );
+            var sibling = WriteDraft( studio, "second.xhtml", "<invalid" );
             Check( Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Revision ).BorderThickness.Bottom == 2 && !Header( BookSide.Revision ).Classes.Contains( "studio-read-only" ),
                 $"Active revision classes {string.Join( ",", Header( BookSide.Revision ).Classes )}, border {Header( BookSide.Revision ).BorderThickness}" );
             Check( tab.Classes.Contains( "studio-draft" ) && AutomationProperties.GetHelpText( tab )!.Contains( "Invalid unapplied draft" ) );
             Execute( studio, "undo" );
             Check( buffer.Draft == source && sibling.Draft == "<invalid" && tab.Classes.Contains( "studio-draft" ) && editor is { SelectionStart: 12, SelectionLength: 4 } );
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
-            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "state-scan.pdf" ) );
-            Execute( studio, "three-way" );
-            studio.ActivatePdfSource();
+            ShowSampleScanThreeWay( studio, "state-scan.pdf" );
             var pdf = studio.EditorHost.GetVisualDescendants().OfType<Border>().Single( item => item.Name == "StudioPdfSourceHeader" );
             Check( pdf.Classes.Contains( "studio-active-source" ) && pdf.Classes.Contains( "studio-read-only" ) && !Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) );
             Check( Preserved( original, bytes ) && sibling.Draft == "<invalid" && buffer.Draft == source );
@@ -294,10 +287,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             Check( list.ItemCount == 0 );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- options preserve draft -->" );
-            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( other, "<invalid" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- options preserve draft -->" );
+            var other = WriteDraft( studio, "second.xhtml", "<invalid" );
             var draft = buffer.Draft;
             SelectRevisionCode( studio, "book.xhtml", 12, 4 );
             var scope = studio.State.Scope;
@@ -491,10 +482,8 @@ internal sealed partial class GuiSuite
             var ( studio, original, book, bytes ) = OpenNavigationPair();
             ShowOriginalBookInCode( studio );
             Execute( studio, "view-split" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- layout draft -->" );
-            var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( sibling, "<invalid" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- layout draft -->" );
+            var sibling = WriteDraft( studio, "second.xhtml", "<invalid" );
             var draft = buffer.Draft;
             var version = studio.Session.ChangeVersion;
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -630,9 +619,7 @@ internal sealed partial class GuiSuite
         Test( "Shared UI palette themes primary actions and style errors while preserving author colors preview paper and CSS",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditNavigationRevision();
             var buffer = AppendToDraft( studio, "book.xhtml", "<!-- keep draft -->" );
             var draft = buffer.Draft;
             var bytes = Snapshot( book );
