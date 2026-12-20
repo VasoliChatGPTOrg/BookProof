@@ -358,7 +358,9 @@ scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced
 Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
 caret in the status bar (beside the source page and the rendered sheet; off by default), turn on the labels beside the text in Code
 and Design (off by default; see below), and export the copy with
-or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
+or without the page list through the same checks as Export EPUB. Where the application saves to no path, as in the browser build,
+the copy goes into the file the save picker gives (a download where the browser has no picker), as Export EPUB does there (#686);
+a cancelled save, or one chosen after the references changed, writes nothing.
 `ReferenceLocatorRequest.OpenAsync` (and `ReferenceLocatorWorkbench.PrepareAsync`) places every scheme's coordinates off the UI thread
 once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
 remain and build their maps per operation.
@@ -480,9 +482,9 @@ step), and shows the selected match in its own pane or each source's target in i
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
   The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
   OCR or from the scan's text layer, shown as evidence in the scan view, are covered under #686 (above).
-- **#608** (above). Not yet covered: export from the browser build. The page
-  break source of a source with an identifier, the end marker of an explicit range, reading exported markers back into coordinates
-  and the labels drawn beside the text in Code and Design are covered under #686 (above).
+- **#608** (above). The page
+  break source of a source with an identifier, the end marker of an explicit range, reading exported markers back into coordinates,
+  the labels drawn beside the text in Code and Design and the export from the browser build are covered under #686 (above).
 - **#609** (above). Not yet covered: a docked comparison pane instead of the dialog, and comparing more than the three project
   sources. Placing coordinates on the original from the GUI (page markers and the caret), confirming a co-located label pair with one
   action and parallels between works are covered under #686 (above).
@@ -518,7 +520,10 @@ copy, with and without a page list, that keeps the carried markers and writes on
 their offsets, scheme order, uncertain and unplaced cases, their currency across edited references, Undo, drafts and stale maps, and
 the saved choice beside the status bar choice; `GuiSuite.ReferenceInlineMarkers` draws them in Code and Design through the dialog's
 option, with the feature off, unchanged layout and selection, drafts, applied text, Undo, edited references and a reopened project,
-and `reference-inline-labels-<theme>` captures render both views.
+and `reference-inline-labels-<theme>` captures render both views. `GuiSuite.ReferenceLocators` also drives the export where there
+is no path (#686): the copy written once into the save picker's file with its markers and page list, a cancelled save, a save chosen
+after the references changed, the released file and Export EPUB through the same picker; `tests/browser/document-workflow.mjs`
+downloads an EPUB through that picker in each installed browser engine.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a
