@@ -65,6 +65,8 @@ public sealed partial class ReferenceSuite
             Directory.Delete( directory, true );
         }
 
+        return;
+
         static string AsVersion( string json, int version ) =>
             json.Replace( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", $"\"schemaVersion\": {version}", StringComparison.Ordinal );
     }
