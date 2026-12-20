@@ -54,7 +54,7 @@ internal sealed partial class GuiSuite
 
         RunAndSettle( "close-document" );
         Check( Tabs().SequenceEqual( [ "book.xhtml" ] ) && studio.State.ActivePath == "book.xhtml", "Close did not close the active tab: " + string.Join( ", ", Tabs() ) );
-        Check( studio.CommandUnavailable( "next-document-tab" ) == UiText.OpenAnotherDocumentToSwitchTabs, "One tab does not say why it cannot switch" );
+        Check( studio.CommandUnavailable( "next-document-tab" ) == DocumentSurfacesText.OpenAnotherDocumentToSwitchTabs, "One tab does not say why it cannot switch" );
         Check( BookUntouched( studio, revision ), "A tab command changed the book or left a draft" );
         studio.CloseTestSession();
 

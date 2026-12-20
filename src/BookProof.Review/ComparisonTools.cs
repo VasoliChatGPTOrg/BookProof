@@ -103,7 +103,7 @@ public sealed class ComparisonTools( Func<ReviewSession?> current, Func<ReviewQu
         var before = session.Project.Before;
         var after = session.Project.After;
         var version = session.ChangeVersion;
-        var files = await Task.Run( () => SourceComparison.Compare( before, after ) );
+        var files = await Task.Run( () => BookSourceComparison.Compare( before, after ) );
         if ( ReferenceEquals( session, current()?.ComparisonSession ) && session.ChangeVersion == version )
         {
             await show( files );

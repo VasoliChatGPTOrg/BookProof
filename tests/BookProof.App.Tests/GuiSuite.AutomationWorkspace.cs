@@ -79,7 +79,7 @@ internal sealed partial class GuiSuite
             Pump( applying );
             Settle( studio );
             Check( Preserved( studio.Session.Project.After!, before ), "The replaced plan wrote its chosen stages into the book" );
-            Check( studio.Session.ChangeVersion == saved && !studio.Session.Dirty && !studio.Session.CanUndo );
+            Check( studio.Session.ChangeVersion == saved && studio.Session is { Dirty: false, CanUndo: false } );
         }
         finally
         {
@@ -105,13 +105,13 @@ internal sealed partial class GuiSuite
                 studio.State.AutomationPlan = null;
                 studio.Session.Touch();
                 studio.Session.MarkSaved();
-                studio.GlobalStatus.Text = UiText.AutomationDryRunRequired;
+                studio.GlobalStatus.Text = AutomationText.AutomationDryRunRequired;
             };
 
             Execute( studio, "automation-export" );
             Check( File.ReadAllText( path ) == saved, "The file lost the original stages" );
             Check( studio.AutomationPlan.Stages.IsEmpty && !studio.Session.Dirty );
-            Check( studio.GlobalStatus.Text == UiText.AutomationDryRunRequired, "The old export replaced the new plan's status" );
+            Check( studio.GlobalStatus.Text == AutomationText.AutomationDryRunRequired, "The old export replaced the new plan's status" );
         }
         finally
         {
@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
             var saved = studio.State.AutomationPlan;
             var original = studio.Session;
             var read = new TaskCompletionSource<ImmutableArray<byte>>( TaskCreationOptions.RunContinuationsAsynchronously );
-            CancellationToken token = default;
+            var token = CancellationToken.None;
             studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( "late.bpautomation" );
             studio.Files.ReadResource = ( _, cancellation ) =>
             {
@@ -165,7 +165,7 @@ internal sealed partial class GuiSuite
 
             // #648. Changing a stage supersedes an import within the same session, including a late I/O error.
             read = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            token = default;
+            token = CancellationToken.None;
             import = studio.ExecuteAsync( "automation-import" );
             Check( !import.IsCompleted );
             Find<ListBox>( studio, "StudioAutomationStages" ).SelectedIndex = 0;
@@ -206,7 +206,7 @@ internal sealed partial class GuiSuite
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma", "Delta" );
-        string[] names = [ UiText.Format( UiText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( UiText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
+        string[] names = [ UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
         Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "The stage editors did not keep two stages, or they changed the book" );
@@ -215,7 +215,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "automation-dry-run" );
         Settle( studio );
         var results = Find<ListBox>( studio, "StudioAutomationResults" );
-        Check( Rows( results ).SequenceEqual( [ UiText.Format( UiText.AutomationResultRan, 1, names[ 0 ], 1, 1 ), UiText.Format( UiText.AutomationResultRan, 2, names[ 1 ], 1, 1 ) ] )
+        Check( Rows( results ).SequenceEqual( [ UiText.Format( AutomationText.AutomationResultRan, 1, names[ 0 ], 1, 1 ), UiText.Format( AutomationText.AutomationResultRan, 2, names[ 1 ], 1, 1 ) ] )
             && Rows( Find<ListBox>( studio, "StudioAutomationFiles" ) ).SequenceEqual( [ "book.xhtml" ] )
             && Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Text
             == UiText.Format( AutomationText.AutomationLineRemoved, 2, "<p>Alpha one</p>" ) + "\n" + UiText.Format( AutomationText.AutomationLineAdded, 2, "<p>Delta one</p>" )
@@ -227,7 +227,7 @@ internal sealed partial class GuiSuite
         results.Selection.Deselect( 1 );
         Check( studio.CommandUnavailable( "automation-apply" ) is null, "Apply is not offered for a chosen stage" );
         Check( AppliesPlanAsOneStep( studio, "<p>Gamma one</p>" )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationApplied, 1, 1 ) && studio.ShownAutomationPreview is null,
+            && studio.GlobalStatus.Text == UiText.Format( AutomationText.AutomationApplied, 1, 1 ) && studio.ShownAutomationPreview is null,
             "Apply did not write only the chosen stage as one step: " + studio.GlobalStatus.Text );
         Execute( studio, "undo" );
         Check( !studio.Session.CanUndo && Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );
@@ -238,7 +238,7 @@ internal sealed partial class GuiSuite
         ClickNamed( studio, "StudioAutomationUp" );
         ClickNamed( studio, "StudioAutomationToggle" );
         Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.Enabled ) ).SequenceEqual( [ ( names[ 1 ], false ), ( names[ 0 ], true ) ] )
-            && Rows( stages )[ 0 ] == UiText.Format( UiText.AutomationStageRowOff, 1, names[ 1 ], AutomationText.AutomationKindText, 1 )
+            && Rows( stages )[ 0 ] == UiText.Format( AutomationText.AutomationStageRowOff, 1, names[ 1 ], AutomationText.AutomationKindText, 1 )
             && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
             "Moving or turning off a stage did not change the plan or left Apply offered: " + string.Join( " | ", Rows( stages ) ) );
 
@@ -254,7 +254,7 @@ internal sealed partial class GuiSuite
         Check( File.Exists( path ) && studio.AutomationPlan.Stages.IsEmpty, "The plan was not exported or its stages were not removed" );
         studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.bpautomation" ) ? path : null );
         Execute( studio, "automation-import" );
-        Check( AutomationPlanFile.Serialize( studio.AutomationPlan ) == exported && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationImported, 2, "plan.bpautomation" ),
+        Check( AutomationPlanFile.Serialize( studio.AutomationPlan ) == exported && studio.GlobalStatus.Text == UiText.Format( AutomationText.AutomationImported, 2, "plan.bpautomation" ),
             "The imported plan is not the exported one: " + studio.GlobalStatus.Text );
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Dirty, "Editing, exporting or importing the plan changed the book, or the project was not marked unsaved" );
 

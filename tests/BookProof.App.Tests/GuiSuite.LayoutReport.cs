@@ -71,6 +71,24 @@ internal sealed partial class GuiSuite
             bool Flag( JsonNode control, string flag ) => control[ flag ]!.GetValue<bool>();
         } );
 
+        // #667. Exercise approval only in the isolated case directory. A bad name must reject the entire list.
+        Test( "Baseline approval copies only explicitly reviewed frames from the manifest",
+            () =>
+        {
+            var captures = Directory.CreateDirectory( Path.Combine( TempDirectory, "captures" ) ).FullName;
+            var baselines = Path.Combine( TempDirectory, "baselines" );
+            File.WriteAllText( Path.Combine( captures, "manifest.json" ), """{"captures":[{"name":"editor"},{"name":"ribbon"}]}""" );
+            File.WriteAllBytes( Path.Combine( captures, "editor.png" ), [ 1, 2 ] );
+            File.WriteAllBytes( Path.Combine( captures, "ribbon.png" ), [ 3, 4 ] );
+            File.WriteAllBytes( Path.Combine( captures, "stale.png" ), [ 5, 6 ] );
+            Check( GuiBaselineComparison.Approve( captures, baselines, [ "editor", "stale" ] ) != 0 && !Directory.Exists( baselines ),
+                "A stale image allowed partial approval" );
+            Check( GuiBaselineComparison.Approve( captures, baselines, [ "editor" ] ) == 0, "Approval failed for a reviewed frame" );
+            var target = Path.Combine( baselines, GuiBaselineComparison.Platform );
+            Check( File.ReadAllBytes( Path.Combine( target, "editor.png" ) ) is [ 1, 2 ] && Directory.GetFiles( target ).Length == 1,
+                "Approval changed the selected image or copied another frame" );
+        } );
+
         // #670 and #399 (be802d7a). Equal storage is conclusive only with the same pixel layout.
         // Exchanging the red and blue channels must still produce the original marked difference.
         Test( "Baseline comparison distinguishes different colors stored as identical bytes",

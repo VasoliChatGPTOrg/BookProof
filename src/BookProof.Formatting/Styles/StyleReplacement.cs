@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.Formatting;
 
@@ -46,8 +47,8 @@ internal static class StyleReplacement
     internal static StyleReplacementPreview Preview( Book book, string sourceId, string targetId, string? path, IEnumerable<string> draftPaths, long version )
     {
         var catalog = BookStyles.Catalog( book );
-        var source = catalog.FirstOrDefault( style => style.Id == sourceId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
-        var target = catalog.FirstOrDefault( style => style.Id == targetId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+        var source = catalog.FirstOrDefault( style => style.Id == sourceId ) ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
+        var target = catalog.FirstOrDefault( style => style.Id == targetId ) ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
         if ( source.ClassName == target.ClassName )
         {
             throw new BookOperationRefusedException( FormattingText.ChooseADifferentReplacementStyle );
@@ -86,7 +87,7 @@ internal static class StyleReplacement
         {
             document.Edit( dom =>
             {
-                foreach ( var element in Replaceable( DesignDocument.GetBlocks( dom ), preview.Source, preview.Target ).Select( entry => entry.Element ) )
+                foreach ( var element in Replaceable( DocumentBlocks.GetBlocks( dom ), preview.Source, preview.Target ).Select( entry => entry.Element ) )
                 {
                     element.ClassList.Remove( preview.Source.ClassName );
                     element.ClassList.Add( preview.Target.ClassName );
@@ -97,11 +98,11 @@ internal static class StyleReplacement
 
     private static IEnumerable<ContentDocument> Scope( Book book, string? path ) => path is null
         ? book.AllDocuments
-        : [ book.FindDocument( path ) ?? throw new BookOperationRefusedException( ErrorText.SelectAnXHTMLParagraph ) ];
+        : [ book.FindDocument( path ) ?? throw new BookOperationRefusedException( StyleEngineErrors.SelectAnXHTMLParagraph ) ];
 
     private static IEnumerable<StyleReplacementMatch> Matches( ContentDocument document, NamedStyle source, NamedStyle target )
     {
-        var blocks = DesignDocument.GetBlocks( document.Dom );
+        var blocks = DocumentBlocks.GetBlocks( document.Dom );
         var replaceable = Replaceable( blocks, source, target ).Select( entry => entry.Element ).ToHashSet();
         return Carriers( blocks, source ).Select( entry => new StyleReplacementMatch( document.Path, entry.Block, entry.Element.LocalName,
             StyleUsage.Excerpt( entry.Element ), replaceable.Contains( entry.Element ) ) );

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Print.Localization;
+
 namespace Vipl.BookProof.Print;
 
 /// <summary>
@@ -19,26 +21,29 @@ public static class PrintOutputStructure
     /// <summary>A chapter start drawn below a horizontal rule.</summary>
     public const string ChapterRuleClass = "bookproof-chapter-rule";
 
-    /// <summary>The settings applied here; <c>startXpath</c> is read by the review only.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ "chapterMark", "breakXpath", "removeFirstImage" ];
+    /// <summary>The element where reading starts (<c>startXpath</c>), which the PDF opens at (#690, transferred from #453).</summary>
+    public const string ReadingStartClass = "bookproof-reading-start";
+
+    private const string StartXPathKey = "startXpath";
+
+    /// <summary>The settings applied here.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } = [ "chapterMark", "breakXpath", StartXPathKey, "removeFirstImage" ];
 
     /// <summary>The print stylesheet of the structure classes.</summary>
     public const string Css = $".{PageBreakClass} {{ break-before: page }} .{RectoBreakClass} {{ break-before: recto }} "
         + $".{VersoBreakClass} {{ break-before: verso }} .{ChapterRuleClass} {{ border-top: 0.5pt solid currentColor; padding-top: 0.5em }}";
 
     /// <summary>
-    /// The output copy with the profile's chapter marks, breaks and first-image removal applied, and how many elements changed.
-    /// An expression the detection refuses is a refusal, and the copy is returned unchanged.
+    /// The output copy with the profile's chapter marks, breaks, reading start and first-image removal applied, and how many
+    /// elements changed. An expression the detection refuses is a refusal, and the copy is returned unchanged; a reading start
+    /// expression that selects nothing is a refusal too, and the PDF then opens at its first page.
     /// </summary>
     public static ( BookSnapshot Book, int Changed ) Apply( BookSnapshot book, PrintProfile profile, ICollection<string> refusals, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
         ArgumentNullException.ThrowIfNull( refusals );
-        var detection = StructureReviewOptions.Read( profile ).Detection with
-        {
-            StartXpath = ""
-        };
+        var detection = StructureReviewOptions.Read( profile ).Detection;
         var sources = ReadingDocuments( book ).ToDictionary( document => document.Path, document => document.Source, StringComparer.Ordinal );
 
         OutputStructure structure;
@@ -52,8 +57,15 @@ public static class PrintOutputStructure
             return ( book, 0 );
         }
 
+        if ( structure.Start is null && !StructureXPath.Parse( detection.StartXpath ).IsOff )
+        {
+            refusals.Add( ErrorText.Format( PrintText.PrintReadingStartNotFound, detection.StartXpath.Trim() ) );
+        }
+
+        ImmutableArray<string> start = [ ReadingStartClass ];
         var changes = structure.Marks
             .Select( mark => ( mark.Element, Remove: false, Classes: Classes( mark ) ) )
+            .Concat( structure.Start is { } reading ? [ ( reading, Remove: false, Classes: start ) ] : [] )
             .Where( item => item.Classes.Length > 0 )
             .Concat( structure.RemovedImage is { } image ? [ ( image.Image, Remove: true, Classes: ImmutableArray<string>.Empty ) ] : [] )
             .GroupBy( item => item.Element.Anchor.Path, StringComparer.Ordinal );
@@ -64,10 +76,14 @@ public static class PrintOutputStructure
             var source = sources[ document.Key ];
             var elements = SourceXml.Read( source, ct ).ToDictionary( element => element.Start );
             var edits = new List<( int Start, int Length, string After )>();
-            foreach ( var ( match, remove, classes ) in document )
+            // An element can be both a chapter start and the reading start: one edit gives it every class, and removal wins.
+            foreach ( var same in document.GroupBy( item => item.Element.SourceOffset ) )
             {
-                if ( !elements.TryGetValue( match.SourceOffset, out var element ) )
+                if ( !elements.TryGetValue( same.Key, out var element ) )
                     continue;
+
+                var remove = same.Any( item => item.Remove );
+                var classes = same.SelectMany( item => item.Classes );
                 if ( remove )
                 {
                     edits.Add( ( element.Start, element.End - element.Start, "" ) );

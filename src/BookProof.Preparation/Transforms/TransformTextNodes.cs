@@ -55,7 +55,7 @@ internal static class TransformTextNodes
             return new( source[ start .. end ], start, null );
         var text = new StringBuilder( end - start );
         var origins = ImmutableArray.CreateBuilder<SourceTextRange>( end - start );
-        TypographyText.Decode( source, start, end, text, origins, ct );
+        SourceText.Decode( source, start, end, text, origins, ct );
         int[] offsets = [ .. origins.Select( origin => origin.Offset ), end ];
         return new( text.ToString(), start, offsets );
     }

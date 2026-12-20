@@ -1232,12 +1232,6 @@ ID: {1}
   <data name="FontStyle" xml:space="preserve">
     <value>Стил фонта</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Лева маргина</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Проред</value>
-  </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Тренутни XHTML</value>
   </data>
@@ -1247,13 +1241,103 @@ ID: {1}
   <data name="RibbonNewTheme" xml:space="preserve">
     <value>Нови дизајн</value>
   </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Десна маргина</value>
-  </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Стилски лист</value>
   </data>
   <data name="RibbonSpecialCharacters" xml:space="preserve">
     <value>Посебни знакови…</value>
+  </data>
+  <data name="RibbonClearFormatting" xml:space="preserve">
+    <value>Уклони директно форматирање</value>
+  </data>
+  <data name="RibbonColors" xml:space="preserve">
+    <value>Боје</value>
+  </data>
+  <data name="RibbonCustomizeColors" xml:space="preserve">
+    <value>Прилагоди боје</value>
+  </data>
+  <data name="RibbonUseDesignColors" xml:space="preserve">
+    <value>Користи боје дизајна</value>
+  </data>
+  <data name="RibbonConfusableCharacters" xml:space="preserve">
+    <value>Заменљиви знакови</value>
+  </data>
+  <data name="RibbonCyrillicLatin" xml:space="preserve">
+    <value>Ћирилица → латиница</value>
+  </data>
+  <data name="RibbonDehyphenate" xml:space="preserve">
+    <value>Уклони преломне цртице</value>
+  </data>
+  <data name="RibbonLatinCyrillic" xml:space="preserve">
+    <value>Латиница → ћирилица</value>
+  </data>
+  <data name="RibbonLigatures" xml:space="preserve">
+    <value>Лигатуре</value>
+  </data>
+  <data name="RibbonQuotes" xml:space="preserve">
+    <value>Наводници</value>
+  </data>
+  <data name="RibbonTransliterate" xml:space="preserve">
+    <value>Преслови</value>
+  </data>
+  <data name="RibbonUnicodeNormalization" xml:space="preserve">
+    <value>Уникод нормализација</value>
+  </data>
+  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
+    <value>Сређивање размака</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>Извор, избор или профил се променио док су корекције биле отворене. Новије измене су сачуване.</value>
+  </data>
+  <data name="CssDeclarationApplied" xml:space="preserve">
+    <value>примењено: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssDeclarationOverridden" xml:space="preserve">
+    <value>надјачано: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssPropertyAccessibleName" xml:space="preserve">
+    <value>{0}, израчунато {1}, задато {2} {3}</value>
+  </data>
+  <data name="OpenCssRule" xml:space="preserve">
+    <value>Отвори правило: {0}</value>
+  </data>
+  <data name="ModifyStyle" xml:space="preserve">
+    <value>Измени стил…</value>
+  </data>
+  <data name="ApplyBookColors" xml:space="preserve">
+    <value>Примени боје</value>
+  </data>
+  <data name="RibbonApplyBookColors" xml:space="preserve">
+    <value>Примени боје књиге</value>
+  </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Смањи величину фонта</value>
+  </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Повећај величину фонта</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Мала верзална слова</value>
+  </data>
+  <data name="OptimizationPromotePattern" xml:space="preserve">
+    <value>Промовиши одобрен поновљен образац пасуса</value>
+  </data>
+  <data name="OptimizationSuggestionCount" xml:space="preserve">
+    <value>{0} одговарајућих пасуса</value>
+  </data>
+  <data name="OptimizationSuggestedName" xml:space="preserve">
+    <value>Оптимизован стил</value>
+  </data>
+  <data name="OptimizationNoSafePatterns" xml:space="preserve">
+    <value>У овом опсегу нема поновљеног обрасца пасуса који се може безбедно промовисати.</value>
+  </data>
+  <data name="OptimizationChooseScope" xml:space="preserve">
+    <value>Изаберите важећи опсег и режим оптимизације.</value>
+  </data>
+  <data name="OptimizationApproveName" xml:space="preserve">
+    <value>Изаберите понуђен образац и одобрите име његовог новог стила.</value>
+  </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Изаберите текст унутар једног елемента или поставите курсор у текст тела да бисте додали наводнике.</value>
   </data>
 </root>

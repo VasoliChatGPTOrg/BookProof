@@ -85,7 +85,7 @@ available the key lasts until BookProof closes and the dialog says so.
 |---|---|---|---|
 | Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet |
 | macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | Compiles; not run on macOS yet. macOS may ask to allow access; a refusal is reported |
-| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is on an absolute `PATH` entry and a Secret Service answers on the session bus |
+| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is in `/usr/bin`, `/bin` or `/usr/local/bin` and a Secret Service answers on the session bus |
 | Browser, Android, iOS | none | `UnavailableCredentialStore` (`src/BookProof.SingleView/Startup`) | Session-only by construction; the Zotero web API is desktop-only |
 
 No new package or native library is needed: the Windows and macOS stores call system libraries, and the Linux store
@@ -167,12 +167,15 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
 
 ```sh
 dotnet workload install wasm-tools
-python3 scripts/publish_browser.py --output artifacts/browser      # static site and versioned ZIP
-python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
+dotnet publish src/BookProof.Browser -c Release -o artifacts/browser/publish
+dotnet msbuild build/Browser.proj                                 # static site and versioned ZIP
 npm ci --prefix tests/browser                                      # the pinned Playwright and fflate
 node tests/browser/smoke.mjs artifacts/browser/site
-dotnet run --project tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
+dotnet test tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
+
+Set `BOOKPROOF_SINGLE_VIEW_CAPTURES` to an absolute directory to keep the six PNG files, control trees and manifest.
+The Linux job also runs separate tests with Lexicon, Publishing, References and Zotero omitted one at a time.
 
 The Android mobile job installs the built APK on an Android 12 x64 AOSP emulator without Google Play services.
 It checks that BookProof starts and stays in the foreground. The workspace screenshot and log are published as
@@ -306,7 +309,7 @@ by hand; every choice below is the SDK default unless the table names the projec
 | Head | Runtime | Code generation | Trimming | Packaging |
 |---|---|---|---|---|
 | Desktop (`src/BookProof.App`) | CoreCLR | JIT with tiered compilation; no ReadyToRun or Native AOT | None | `dotnet publish -r <rid> --self-contained true` (build.yml, `scripts/publish.sh`); Windows is one compressed single-file executable that extracts its native libraries, Linux and macOS a folder |
-| Browser (`src/BookProof.Browser`) | Mono WebAssembly (`UseMonoRuntime=true`, `browser-wasm`) | Interpreter; no WebAssembly AOT (`RunAOTCompilation` unset). SIMD and WebAssembly exceptions on, one thread | `TrimMode=full`, any trim warning fails the publish | Static site from `scripts/publish_browser.py`; `dotnet.native.wasm` is relinked with Emscripten because PDFium is linked into it |
+| Browser (`src/BookProof.Browser`) | Mono WebAssembly (`UseMonoRuntime=true`, `browser-wasm`) | Interpreter; no WebAssembly AOT (`RunAOTCompilation` unset). SIMD and WebAssembly exceptions on, one thread | `TrimMode=full`, any trim warning fails the publish | Static site from `build/Browser.proj`; `dotnet.native.wasm` is relinked with Emscripten because PDFium is linked into it |
 | Android (`src/BookProof.Android`) | CoreCLR (`_AndroidRuntime=CoreCLR`), the .NET 11 Android default | Composite partial ReadyToRun (`PublishReadyToRun=true` because the Release publish is trimmed); the JIT compiles the rest | `TrimMode=partial` (project setting) | APK (`AndroidPackageFormat=apk`), `android-arm64` and `android-x64`, zip alignment 16 KB |
 | iOS (`src/BookProof.iOS`) | CoreCLR, per the .NET 11 documentation: Mono is no longer supported for `net11.0-ios` | Per the same documentation, composite ReadyToRun plus the CoreCLR interpreter, since Apple platforms forbid a JIT. **Unverified** for this app: the build log does not name the runtime or code generation | Simulator build not linked (`MtouchLink=None`, project setting); device build unknown | Unsigned `iossimulator-arm64` app only; no device build |
 

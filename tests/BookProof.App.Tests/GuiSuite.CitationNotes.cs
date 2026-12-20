@@ -1,7 +1,9 @@
+using Vipl.BookProof.EpubNavigation;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
+// #659 and #684. Inspect inserted citations through the shared EPUB note reader.
 internal sealed partial class GuiSuite
 {
     private const string ChicagoNotesStyleId = "http://www.zotero.org/styles/chicago-notes-bibliography";
@@ -90,9 +92,7 @@ internal sealed partial class GuiSuite
 
             var plan = RefreshThroughDialog( studio );
             var refreshed = RevisionCode( studio );
-            Check( plan.Changes.Length == 2 && plan.Changes[ 0 ] is { Target: CitationRefreshTarget.Citation, ElementId: "bookproof-citation-1", Position: 2 } &&
-                plan.Changes[ 0 ].After == "Kant, “Kritik Der Urteilskraft.”" &&
-                plan.Changes[ 1 ] is { Target: CitationRefreshTarget.NoteNumber, ElementId: "bookproof-citation-1", Before: "1", After: "2" } &&
+            Check( plan.Changes is [ { Target: CitationRefreshTarget.Citation, ElementId: "bookproof-citation-1", Position: 2, After: "Kant, “Kritik Der Urteilskraft.”" }, { Target: CitationRefreshTarget.NoteNumber, ElementId: "bookproof-citation-1", Before: "1", After: "2" } ] &&
                 refreshed.Contains( "1790)" + CitationNoteReference( 1, "2" ), StringComparison.Ordinal ) &&
                 refreshed.Contains( CitationFootnoteStart( 1, 1 ) + plan.Changes[ 0 ].After + "</span>", StringComparison.Ordinal ) &&
                 studio.Session.HistoryCount == history + 3 && studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.RefreshCitationsApplied, 2, 1 ),

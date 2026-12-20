@@ -215,7 +215,7 @@ provider. Set `BookProofIncludeReferences=false` to omit both features. Existing
 workspaces retain the command IDs and show a localized explanation for disabled
 commands. Saving a book in either edition preserves its library, citation anchors
 and style settings. The two editions are exercised by
-`tests/packaging/test_zotero_edition.py` (#659).
+`tests/BookProof.Build.Tests/DesktopEditionTests.cs` and `tests/BookProof.SingleView.Tests` (#659).
 
 ### Zotero Web connection (#385, #603, #659)
 

@@ -1,4 +1,6 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.References.Localization;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -145,13 +147,13 @@ internal sealed partial class GuiSuite
                 StyleLocale = "sr-Latn-RS"
             } );
             InvokeTextDialogButton( stale, ReferenceUiText.RefreshCitationsApply, changing );
-            Check( buffer.Draft == before && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == CoreErrorText.CitationLibraryChanged,
+            Check( buffer.Draft == before && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == ReferencesErrors.CitationLibraryChanged,
                 "A refresh previewed before the library changed was applied: " + studio.GlobalStatus.Text );
 
             code.Text = "<html><p>";
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "refresh-citations" );
-            Check( buffer is { Draft: "<html><p>", Error: not null } && studio.GlobalStatus.Text == CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) &&
+            Check( buffer is { Draft: "<html><p>", Error: not null } && studio.GlobalStatus.Text == CoreErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) &&
                    studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before && Preserved( original, originalBytes ),
                 "An invalid draft was replaced or the refresh ran: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();

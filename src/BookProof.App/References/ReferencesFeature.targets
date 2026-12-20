@@ -3,10 +3,10 @@
     <DefineConstants>$(DefineConstants);BOOKPROOF_REFERENCES</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false'">
-    <BookProofModuleReference Include="BookProof.Module.References" StudioModule="Vipl.BookProof.App.References.ReferencesModule" ProjectPath="../BookProof.References/BookProof.References.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.References" StudioModule="Vipl.BookProof.References.ReferencesModule" StudioHost="Vipl.BookProof.App.References.ReferenceDialogs" ProjectPath="../BookProof.References/BookProof.References.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false'">
-    <Compile Remove="$(AppSources)References/ReferencesModule.cs;$(AppSources)References/ReferenceDialogs.cs" />
+    <Compile Remove="$(AppSources)References/ReferenceDialogs.cs" />
     <Compile Remove="$(AppSources)Studio/References/**/*.cs;$(AppSources)Studio/Structure/StudioWindow.Citation*.cs;$(AppSources)Studio/Structure/StudioWindow.ReferenceImport.cs" />
   </ItemGroup>
   <Import Project="ZoteroFeature.targets" />

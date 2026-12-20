@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 
@@ -29,7 +30,7 @@ public sealed record ReferenceCaptureResult( ReferenceSystemLibrary Library, Imm
 
 /// <summary>
 /// Capture and verification of reference coordinates against a scan (#607, docs/design/reference-coordinates.md). Each operation returns
-/// a new library for <see cref="EditingSession.ChangeReferences"/>, which commits it as one Undo step; the scan itself is only read.
+/// a new library for <see cref="ReferenceProject.ChangeReferences"/>, which commits it as one Undo step; the scan itself is only read.
 /// Imported labels are observed or inferred and keep their evidence; only an explicit verification or correction makes them verified,
 /// and an existing coordinate is never overwritten by a reading.
 /// </summary>
@@ -38,7 +39,7 @@ public static class ReferenceCapture
     /// <summary>
     /// Records the markers read from the scan with identity <paramref name="scan"/> as coordinates of their scheme, placed by their context
     /// where it is unique. A marker that is already recorded, or that agrees or disagrees with a coordinate at the same place, adds
-    /// nothing and is reported. <paramref name="source"/> names the edition the scan shows.
+    /// nothing and is reported. <paramref name="source"/> names the edition the scan shows. The revision is read once for all markers.
     /// </summary>
     public static ReferenceCaptureResult Import( ReferenceSystemLibrary library, Book revision, IReadOnlyList<ScanMarker> markers, string scan, string? source,
         CancellationToken ct = default )
@@ -47,12 +48,15 @@ public static class ReferenceCapture
         ArgumentNullException.ThrowIfNull( markers );
         var coordinates = library.Coordinates.ToBuilder();
         var results = ImmutableArray.CreateBuilder<ScanMarkerResult>( markers.Count );
+
+        // The revision is read once for the whole import, and only when a marker needs a place (#686).
+        ScanMarkerIndex? index = null;
         foreach ( var marker in markers )
         {
             ct.ThrowIfCancellationRequested();
             if ( library.FindScheme( marker.Scheme ) is null )
             {
-                throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+                throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
             }
 
             var recorded = coordinates.FirstOrDefault( coordinate => coordinate.Side == BookSide.Revision && coordinate.Scheme == marker.Scheme &&
@@ -63,7 +67,8 @@ public static class ReferenceCapture
                 continue;
             }
 
-            var placement = ScanMarkerPlacements.Place( revision, marker.Context, ct );
+            index ??= new( revision, ct );
+            var placement = index.Place( marker.Context, ct );
             var there = placement.Anchor is { } anchor
                 ? coordinates.FirstOrDefault( coordinate => coordinate.Side == BookSide.Revision && coordinate.Scheme == marker.Scheme && SamePlace( coordinate.Anchor, anchor ) )
                 : null;
@@ -110,7 +115,7 @@ public static class ReferenceCapture
     {
         if ( !library.FindScheme( existing.Scheme )!.Accepts( label ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceLabelNotInScheme );
         }
 
         return existing with
@@ -131,11 +136,11 @@ public static class ReferenceCapture
     {
         if ( library.FindScheme( scheme ) is not { } definition )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
         }
         if ( !definition.Accepts( label ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceLabelNotInScheme );
         }
 
         ReferenceCoordinate assigned = new( Guid.NewGuid(), scheme, label, anchor )
@@ -197,7 +202,7 @@ public static class ReferenceCapture
         }
         catch ( InvalidDataException )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotDefinable );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotDefinable );
         }
 
         return ( defined, id );
@@ -208,7 +213,7 @@ public static class ReferenceCapture
 
     private static ReferenceSystemLibrary Change( ReferenceSystemLibrary library, Guid coordinate, Func<ReferenceCoordinate, ReferenceCoordinate> change )
     {
-        var existing = library.Coordinates.FirstOrDefault( candidate => candidate.Id == coordinate ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSystemsChanged );
+        var existing = library.Coordinates.FirstOrDefault( candidate => candidate.Id == coordinate ) ?? throw new BookOperationRefusedException( ReferencesErrors.ReferenceSystemsChanged );
         return library with
         {
             Coordinates = library.Coordinates.Replace( existing, change( existing ) )
@@ -228,7 +233,7 @@ public static class ReferenceCapture
         page == marker.PdfPage && string.Equals( provenance.Scan, scan, StringComparison.OrdinalIgnoreCase ) &&
         provenance.Evidence == marker.Evidence;
 
-    private static bool SamePlace( CitationAnchor? existing, CitationAnchor anchor ) => existing is not null && existing.Path == anchor.Path &&
+    internal static bool SamePlace( CitationAnchor? existing, CitationAnchor anchor ) => existing is not null && existing.Path == anchor.Path &&
         existing.ElementId == anchor.ElementId && existing.Start == anchor.Start;
 
     private static string FreeIdentifier( string stem, IEnumerable<string> taken )

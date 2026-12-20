@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="BrokenLinkMessage" xml:space="preserve">
+    <value>Veza „{0}“ upućuje na resurs ili fragment kojeg nema u knjizi.</value>
+  </data>
+  <data name="BrokenLinkRule" xml:space="preserve">
+    <value>Pokidana veza</value>
+  </data>
+  <data name="CannotLocateTheExactSourceTagCleanupWasCancelled" xml:space="preserve">
+    <value>Tačna oznaka u izvoru nije pronađena; čišćenje je otkazano.</value>
+  </data>
+  <data name="ChooseAnXHTMLElementOrTheCurrentXHTMLDocument" xml:space="preserve">
+    <value>Izaberite XHTML element ili trenutni XHTML dokument.</value>
+  </data>
+  <data name="ChooseTagInheritOrUnknownLanguage" xml:space="preserve">
+    <value>Izaberite Oznaku, Nasledi ili Nepoznat jezik.</value>
+  </data>
+  <data name="CleanupWouldChangeTextContentSourceWasRetained" xml:space="preserve">
+    <value>Čišćenje bi promenilo tekstualni sadržaj; izvor je zadržan.</value>
+  </data>
+  <data name="CssLintRule" xml:space="preserve">
+    <value>CSS provera</value>
+  </data>
+  <data name="DuplicateIdMessage" xml:space="preserve">
+    <value>ID „{0}“ je već upotrebljen u ovom dokumentu.</value>
+  </data>
+  <data name="DuplicateIdRule" xml:space="preserve">
+    <value>Ponovljen ID</value>
+  </data>
+  <data name="FormattingWouldChangeCssContent" xml:space="preserve">
+    <value>CSS nije moguće bezbedno formatirati. Izvor je sačuvan.</value>
+  </data>
+  <data name="FormattingWouldChangeXMLContentSourceWasRetained" xml:space="preserve">
+    <value>Formatiranje bi promenilo XML sadržaj; izvor je zadržan.</value>
+  </data>
+  <data name="InheritSourceLanguage" xml:space="preserve">
+    <value>Nasledi jezik</value>
+  </data>
+  <data name="LanguageEditingRequiresOneXHTMLDocumentRoot" xml:space="preserve">
+    <value>Uređivanje jezika zahteva jedan koren XHTML dokumenta.</value>
+  </data>
+  <data name="LanguageTargetAtOffset" xml:space="preserve">
+    <value>{0} na pomeraju izvora {1}</value>
+  </data>
+  <data name="PasteRequiresParagraphText" xml:space="preserve">
+    <value>Izaberite tekst u jednom podržanom pasusu. Zadržite postojeće oznake stranica, veze fusnota i cele elemente sa ID-jem izvan zamenjenog raspona.</value>
+  </data>
+  <data name="RemoveEmptyClass" xml:space="preserve">
+    <value>Ukloni prazan atribut class (selektori atributa se mogu promeniti)</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Ukloni ponovljene tokene klase (selektori tačne vrednosti se mogu promeniti)</value>
+  </data>
+  <data name="SemanticEmphasisRename" xml:space="preserve">
+    <value>Preimenuj {0} u {1} (semantički naglasak; CSS selektori se mogu promeniti)</value>
+  </data>
+  <data name="SetSourceLanguage" xml:space="preserve">
+    <value>Postavi jezik</value>
+  </data>
+  <data name="SourceTagAttributesFormatted" xml:space="preserve">
+    <value>Formatiranje atributa oznake</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitBothLanguageAttributes" xml:space="preserve">
+    <value>Aktivni profil ne dozvoljava oba atributa jezika na ovom elementu. Nasledi može ukloniti postojeće atribute jezika.</value>
+  </data>
+  <data name="TheDocumentLanguageTargetIsOutOfDate" xml:space="preserve">
+    <value>Cilj jezika dokumenta je zastareo.</value>
+  </data>
+  <data name="TheLanguageTargetIsNoLongerAvailable" xml:space="preserve">
+    <value>Cilj jezika više nije dostupan.</value>
+  </data>
+  <data name="TheSourceChangedReopenTheLanguageDialogForThe" xml:space="preserve">
+    <value>Izvor se promenio. Ponovo otvorite dijalog jezika za trenutni cilj.</value>
+  </data>
+  <data name="UnknownCssProperty" xml:space="preserve">
+    <value>Nepoznato CSS svojstvo „{0}“.</value>
+  </data>
+</root>

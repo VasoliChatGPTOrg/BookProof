@@ -111,6 +111,9 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     /// <summary>The names, given names and disambiguate conditions that disambiguation chose; null when the style asks for none.</summary>
     internal CslDisambiguation? Disambiguation { get; set; }
 
+    /// <summary>The bibliography's subsequent-author-substitute while its entries render (#687); null otherwise.</summary>
+    internal CslAuthorSubstitution? AuthorSubstitution { get; set; }
+
     /// <summary>A CSL "numeric" value: numbers with optional letter affixes, separated by hyphens, commas or ampersands.</summary>
     [ GeneratedRegex( @"^\s*[\p{L}]*\d+[\p{L}]*(?:\s*(?:[-–‐,&]|and)\s*[\p{L}]*\d+[\p{L}]*)*\s*$", RegexOptions.CultureInvariant ) ]
     private static partial Regex Numeric();

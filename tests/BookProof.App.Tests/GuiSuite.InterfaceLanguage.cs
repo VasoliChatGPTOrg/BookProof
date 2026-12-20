@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
-using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -39,7 +39,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Runs a language command and returns the window that took over the workspace once it has adopted it.</summary>
-    private StudioWindow HandOver( StudioWindow studio, string command )
+    private static StudioWindow HandOver( StudioWindow studio, string command )
     {
         Execute( studio, command );
         Check( studio.Successor is not null, "Choosing a language did not hand the workspace to a window in that language" );
@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
                     "The open workspace did not switch to Serbian: " + Home( translated ) );
                 Check( ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state ) && buffer.Draft == draft && buffer.Modified,
                     "The workspace or its draft did not survive the language change" );
-                Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
+                Check( translated.GlobalStatus.Text?.Contains( ShellText.SerbianLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
                 // #486 (0669ab42): a preset palette caption follows the language handoff. #649 and #677 (323b19c9) moved the
                 // caption to the Formatting catalog, so the expected text is read from the catalog that owns it.
                 var serbianOcean = FormattingText.Resources.GetString( nameof( FormattingText.BookPaletteOcean ), serbian );
@@ -212,7 +212,7 @@ internal sealed partial class GuiSuite
                     && home == UiText.Resources.GetString( nameof( UiText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
                     "The open workspace did not switch to Serbian Cyrillic: " + home );
                 Check( ReferenceEquals( translated.Session, session ) && buffer.Draft == draft && buffer.Modified, "The workspace or its draft did not survive the change to Cyrillic" );
-                Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianCyrillicLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
+                Check( translated.GlobalStatus.Text?.Contains( ShellText.SerbianCyrillicLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
                 Check( new InterfaceLanguageSetting( setting.SettingsPath ).Saved == InterfaceLanguage.SerbianCyrillic, "The Cyrillic choice was not saved for the next start" );
                 translated.CloseTestSession();
             } );
@@ -227,7 +227,7 @@ internal sealed partial class GuiSuite
         {
             // The catalog culture itself without parents, so a missing satellite assembly cannot pass by falling back to English.
             var cyrillic = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-            foreach ( var resources in new[] { UiText.Resources, CoreErrorText.Resources } )
+            foreach ( var resources in new[] { UiText.Resources, BookModelErrors.Resources } )
             {
                 var english = resources.GetResourceSet( CultureInfo.InvariantCulture, true, false )!;
                 var translated = resources.GetResourceSet( cyrillic, true, false );
@@ -275,9 +275,10 @@ internal sealed partial class GuiSuite
             {
                 setting.Apply();
                 var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-                var englishSaved = UiText.Resources.GetString( nameof( UiText.Saved ), CultureInfo.InvariantCulture );
-                Check( CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag && UiText.Saved != englishSaved
-                    && UiText.Saved == UiText.Resources.GetString( nameof( UiText.Saved ), serbian ) );
+                // #651 and #521: the save state comes from the shell and Home still checks the host satellite.
+                var englishSaved = ShellText.Resources.GetString( nameof( ShellText.Saved ), CultureInfo.InvariantCulture );
+                Check( CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag && ShellText.Saved != englishSaved
+                    && ShellText.Saved == ShellText.Resources.GetString( nameof( ShellText.Saved ), serbian ) );
                 var translated = OpenStudio();
                 var homeTab = translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home );
                 Check( UiText.Home != UiText.Resources.GetString( nameof( UiText.Home ), CultureInfo.InvariantCulture ) && Equals( homeTab.Header, UiText.Home ),

@@ -51,4 +51,251 @@
   <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
     <value>Select an existing anchor to adjust or remove it. Selection retains all document positions.</value>
   </data>
+  <data name="EnterPercentagesOfTheScannedPageMeasuredFromIts" xml:space="preserve">
+    <value>Enter percentages of the scanned page measured from its top-left corner. This is a manual reference, not OCR or proof of textual equivalence.</value>
+  </data>
+  <data name="PDFReferenceRegion" xml:space="preserve">
+    <value>PDF reference region</value>
+  </data>
+  <data name="ReferenceRectanglePDFPage" xml:space="preserve">
+    <value>Reference rectangle · PDF page {0}</value>
+  </data>
+  <data name="RegionHeight" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="RegionPercentLabel" xml:space="preserve">
+    <value>{0} (%)</value>
+  </data>
+  <data name="RegionPercentOfImage" xml:space="preserve">
+    <value>{0} percent of PDF image</value>
+  </data>
+  <data name="RegionWidth" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="RegionX" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="RegionY" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="SetReferenceRectangle" xml:space="preserve">
+    <value>Set reference rectangle</value>
+  </data>
+  <data name="UseANonemptyRectangleCompletelyInsideThePage" xml:space="preserve">
+    <value>Use a nonempty rectangle completely inside the page.</value>
+  </data>
+  <data name="ClearReferenceRectangle" xml:space="preserve">
+    <value>Clear reference rectangle</value>
+  </data>
+  <data name="ContinuousPdfView" xml:space="preserve">
+    <value>Continuous PDF view</value>
+  </data>
+  <data name="FitPDFPage" xml:space="preserve">
+    <value>Fit PDF page</value>
+  </data>
+  <data name="NextPDFPage" xml:space="preserve">
+    <value>Next PDF page</value>
+  </data>
+  <data name="NoPDFLoaded2" xml:space="preserve">
+    <value>No PDF loaded</value>
+  </data>
+  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
+    <value>Open the original scanned PDF to compare all three sources.</value>
+  </data>
+  <data name="PDFPage" xml:space="preserve">
+    <value>PDF page</value>
+  </data>
+  <data name="PdfContinuousShown" xml:space="preserve">
+    <value>PDF pages are shown in one continuous column.</value>
+  </data>
+  <data name="PdfNightColors" xml:space="preserve">
+    <value>Night colors (display only)</value>
+  </data>
+  <data name="PdfPageCount" xml:space="preserve">
+    <value>/ {0}</value>
+  </data>
+  <data name="PdfPageRenderFailed" xml:space="preserve">
+    <value>PDF page {0} could not be rendered. Use Render this PDF page again to retry.
+{1}</value>
+  </data>
+  <data name="PdfSinglePageShown" xml:space="preserve">
+    <value>The PDF is shown one page at a time.</value>
+  </data>
+  <data name="PreviousPDFPage" xml:space="preserve">
+    <value>Previous PDF page</value>
+  </data>
+  <data name="RenderingPDFPage" xml:space="preserve">
+    <value>Rendering PDF page {0}…</value>
+  </data>
+  <data name="RetryPage" xml:space="preserve">
+    <value>Retry page</value>
+  </data>
+  <data name="SetReferenceRectangleEllipsis" xml:space="preserve">
+    <value>Set reference rectangle…</value>
+  </data>
+  <data name="ZoomInPDF" xml:space="preserve">
+    <value>Zoom in PDF</value>
+  </data>
+  <data name="ZoomOutPDF" xml:space="preserve">
+    <value>Zoom out PDF</value>
+  </data>
+  <data name="ClearPdfVerificationCaption" xml:space="preserve">
+    <value>Clear PDF verification</value>
+  </data>
+  <data name="ClearPdfVerificationHelp" xml:space="preserve">
+    <value>Remove the manual verification against PDF page {0}.</value>
+  </data>
+  <data name="CreatePdfVerificationHelp" xml:space="preserve">
+    <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
+  </data>
+  <data name="FitPage" xml:space="preserve">
+    <value>Fit page</value>
+  </data>
+  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
+    <value>Manual PDF reference rectangle set · no review verification recorded</value>
+  </data>
+  <data name="ManualPDFVerificationRecordedForChangePhysicalPDFPage" xml:space="preserve">
+    <value>Manual PDF verification recorded for change {0} · physical PDF page {1}</value>
+  </data>
+  <data name="NoPdfRegionHelp" xml:space="preserve">
+    <value>No coordinate-backed reference region.</value>
+  </data>
+  <data name="OpenAPDFFirst" xml:space="preserve">
+    <value>Open a PDF first.</value>
+  </data>
+  <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
+    <value>PDF night colors · display only · original PDF unchanged</value>
+  </data>
+  <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
+    <value>PDF original colors restored · original PDF unchanged</value>
+  </data>
+  <data name="PDFVerificationCleared" xml:space="preserve">
+    <value>PDF verification cleared</value>
+  </data>
+  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
+    <value> {0}.</value>
+  </data>
+  <data name="PdfInspectorEmpty" xml:space="preserve">
+    <value>No PDF loaded. Open the source scan for a read-only reference.</value>
+  </data>
+  <data name="PdfInspectorHelp" xml:space="preserve">
+    <value>Read-only PDF preview · physical page {0} of {1}. {2}. </value>
+  </data>
+  <data name="PdfInspectorNoRegion" xml:space="preserve">
+    <value>No reference rectangle.</value>
+  </data>
+  <data name="PdfInspectorRegion" xml:space="preserve">
+    <value>Manual reference rectangle; no review verification recorded.</value>
+  </data>
+  <data name="PdfInspectorStatus" xml:space="preserve">
+    <value>{0} · PDF page {1} of {2} · {3}</value>
+  </data>
+  <data name="PdfInspectorUnavailable" xml:space="preserve">
+    <value>No PDF preview available.</value>
+  </data>
+  <data name="PdfNightColorsHelp" xml:space="preserve">
+    <value>Night colors (display only; turn off to inspect original scan colors)</value>
+  </data>
+  <data name="PdfOriginalColors" xml:space="preserve">
+    <value>Original scan colors</value>
+  </data>
+  <data name="PdfRegionHelp" xml:space="preserve">
+    <value>Manual reference rectangle. This does not mark any change verified.</value>
+  </data>
+  <data name="PdfTextUnreadable" xml:space="preserve">
+    <value>The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.</value>
+  </data>
+  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
+    <value>Read-only PDF page {0}. </value>
+  </data>
+  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
+    <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
+  </data>
+  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
+    <value>Verify selected change against PDF</value>
+  </data>
+  <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
+    <value>{0} explicit anchors. Select a row to adjust or remove it.</value>
+  </data>
+  <data name="FallbackOffsetForNumericEPUBLabels" xml:space="preserve">
+    <value>Fallback offset for numeric EPUB labels</value>
+  </data>
+  <data name="MissingOrAmbiguousOriginalMarker" xml:space="preserve">
+    <value>Missing or ambiguous original marker · {0}</value>
+  </data>
+  <data name="NoExplicitAnchorsNumericLabelsUseTheFallbackOffset" xml:space="preserve">
+    <value>No explicit anchors. Numeric labels use the fallback offset.</value>
+  </data>
+  <data name="NoSourcePageMarkerAtThisLocationChangeChoose" xml:space="preserve">
+    <value>No source page marker at this location/change. Choose an original EPUB marker.</value>
+  </data>
+  <data name="PDFRenderingFailedMessage" xml:space="preserve">
+    <value>PDF rendering failed: {0}</value>
+  </data>
+  <data name="PdfAnchorFollowSelection" xml:space="preserve">
+    <value>From current original location / selected change</value>
+  </data>
+  <data name="PdfAnchorLabel" xml:space="preserve">
+    <value>EPUB p. {0} → PDF {1} · {2}{3}</value>
+  </data>
+  <data name="PdfAnchorMarkerAmbiguous" xml:space="preserve">
+    <value> · ambiguous marker</value>
+  </data>
+  <data name="PdfAnchorMarkerMissing" xml:space="preserve">
+    <value> · missing marker</value>
+  </data>
+  <data name="PdfAnchorPageOutOfRange" xml:space="preserve">
+    <value> · outside PDF</value>
+  </data>
+  <data name="PdfAnchorRemoveHelp" xml:space="preserve">
+    <value>Remove this explicit calibration; fallback mapping may apply.</value>
+  </data>
+  <data name="PdfAnchorResetHelp" xml:space="preserve">
+    <value>Remove all explicit calibrations; retain the numeric fallback offset.</value>
+  </data>
+  <data name="PdfAnchorSetHelp" xml:space="preserve">
+    <value>Link the selected EPUB marker to the current physical PDF page.</value>
+  </data>
+  <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
+    <value>Based on EPUB p. {0} · {1} → PDF {2}.</value>
+  </data>
+  <data name="PdfMappingExplicit" xml:space="preserve">
+    <value>Direct calibrated anchor.</value>
+  </data>
+  <data name="PdfMappingNeedsCalibration" xml:space="preserve">
+    <value>→ calibration required</value>
+  </data>
+  <data name="PdfMappingNumeric" xml:space="preserve">
+    <value>Numeric label difference from calibrated anchor.</value>
+  </data>
+  <data name="PdfMappingOffset" xml:space="preserve">
+    <value>Numeric EPUB label + fallback offset {0:+0;-0;0}.</value>
+  </data>
+  <data name="PdfMappingOrdinal" xml:space="preserve">
+    <value>Marker-order continuation from calibrated anchor; printed labels are nonnumeric.</value>
+  </data>
+  <data name="PdfMappingOutOfRange" xml:space="preserve">
+    <value> · outside the loaded PDF</value>
+  </data>
+  <data name="PdfMappingPhysicalPage" xml:space="preserve">
+    <value>→ Physical PDF page {0}</value>
+  </data>
+  <data name="PdfMappingUnresolved" xml:space="preserve">
+    <value>No unambiguous effective mapping.</value>
+  </data>
+  <data name="PdfMarkerLabel" xml:space="preserve">
+    <value>EPUB p. {0} · {1}</value>
+  </data>
+  <data name="PdfMarkerMissing" xml:space="preserve">
+    <value>Missing marker · {0}</value>
+  </data>
+  <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
+    <value>Physical PDF page for calibration</value>
+  </data>
+  <data name="PDFExceedsTheMiBLimit" xml:space="preserve">
+    <value>PDF exceeds the {0} MiB limit.</value>
+  </data>
+  <data name="PDFHasNoReadablePages" xml:space="preserve">
+    <value>PDF has no readable pages.</value>
+  </data>
 </root>

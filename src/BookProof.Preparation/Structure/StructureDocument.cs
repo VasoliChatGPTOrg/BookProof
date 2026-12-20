@@ -107,11 +107,13 @@ internal sealed class StructureDocument
     private HashSet<string> UniqueIds()
     {
         var uses = new Dictionary<string, int>( StringComparer.Ordinal );
-        var elements = Root.SelectDescendants( XPathNodeType.Element, false );
-        while ( elements.MoveNext() )
+        using var elements = Root.ReadSubtree();
+        while ( elements.Read() )
         {
-            var id = elements.Current!.GetAttribute( MarkupAttributes.Id, "" );
-            if ( IsName( id ) )
+            if ( elements.NodeType != XmlNodeType.Element )
+                continue;
+            var id = elements.GetAttribute( MarkupAttributes.Id, "" );
+            if ( id is not null && IsName( id ) )
             {
                 uses[ id ] = uses.GetValueOrDefault( id ) + 1;
             }
@@ -170,12 +172,12 @@ internal sealed class StructureDocument
     {
         var text = new StringBuilder( StructureMatch.ExcerptCharacters + 1 );
         var pendingSpace = false;
-        var nodes = element.SelectDescendants( XPathNodeType.All, false );
-        while ( text.Length <= StructureMatch.ExcerptCharacters && nodes.MoveNext() )
+        using var nodes = element.ReadSubtree();
+        while ( text.Length <= StructureMatch.ExcerptCharacters && nodes.Read() )
         {
-            if ( nodes.Current!.NodeType is not ( XPathNodeType.Text or XPathNodeType.Whitespace or XPathNodeType.SignificantWhitespace ) )
+            if ( nodes.NodeType is not ( XmlNodeType.Text or XmlNodeType.CDATA or XmlNodeType.Whitespace or XmlNodeType.SignificantWhitespace ) )
                 continue;
-            foreach ( var character in nodes.Current.Value )
+            foreach ( var character in nodes.Value )
             {
                 if ( XmlConvert.IsWhitespaceChar( character ) )
                 {

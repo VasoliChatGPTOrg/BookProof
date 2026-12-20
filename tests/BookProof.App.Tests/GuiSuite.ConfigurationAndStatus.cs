@@ -13,6 +13,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #651. Keep the project status checks against the same localized keys now owned by Shell.
     private sealed class StartupDisposalFailure( Exception failure ) : IModuleStartup
     {
         public void Start()
@@ -35,15 +36,15 @@ internal sealed partial class GuiSuite
             try
             {
                 SynchronizationContext.SetSynchronizationContext( context );
-                announcer.Announce( AnnouncementTopic.Save, UiText.Unsaved );
+                announcer.Announce( AnnouncementTopic.Save, ShellText.Unsaved );
                 var expired = context.Take();
-                announcer.Announce( AnnouncementTopic.Save, UiText.ProjectSaved );
+                announcer.Announce( AnnouncementTopic.Save, ShellText.ProjectSaved );
                 expired();
                 Check( announcer.SpokenCount == 0, "A superseded continuation announced the new message early" );
 
                 var latest = context.Take();
                 latest();
-                Check( announcer.SpokenCount == 1 && announcer.Region.Text == UiText.ProjectSaved );
+                Check( announcer.SpokenCount == 1 && announcer.Region.Text == ShellText.ProjectSaved );
             }
             finally
             {
@@ -75,7 +76,7 @@ internal sealed partial class GuiSuite
                 changes.SelectedIndex = step % 2 == 0 ? next : initial;
             }
 
-            Pump( () => studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             SettleAnnouncer();
             var caption = Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text;
             Check( changes.SelectedIndex == next && !string.IsNullOrEmpty( caption ) && announcer.SpokenCount == settled + 1
@@ -95,7 +96,7 @@ internal sealed partial class GuiSuite
             Check( announcer.SpokenCount == selected, "Caret and zoom changes reached the screen reader" );
 
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "announced.bookproof" ) ) );
-            WaitForUi( () => announcer.Region.Text?.Contains( UiText.ProjectSaved, StringComparison.Ordinal ) == true );
+            WaitForUi( () => announcer.Region.Text?.Contains( ShellText.ProjectSaved, StringComparison.Ordinal ) == true );
             SettleAnnouncer();
             var saved = announcer.SpokenCount;
             Execute( studio, "view-split", "view-code" );
@@ -288,7 +289,7 @@ internal sealed partial class GuiSuite
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
                 Check( UiText.NoDocumentSelected == noDocument && ControlsText.CurrentHtml == currentHtml );
-                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == pdfStatus );
+                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, PdfEvidenceText.PdfOriginalColors ) == pdfStatus );
             }
         } );
 

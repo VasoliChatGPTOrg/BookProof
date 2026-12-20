@@ -1,3 +1,5 @@
+using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>Finds the linked citation at a selection and changes its cited records and locators while it keeps its identity and anchor.</summary>
@@ -28,13 +30,13 @@ public static class CitationEditing
         var index = library.Occurrences.Select( occurrence => occurrence.Id ).ToList().IndexOf( id );
         if ( index < 0 || CitationAnchors.Resolve( revision, library.Occurrences[ index ].Anchor ).Status != CitationAnchorStatus.Resolved )
         {
-            throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged );
+            throw new BookOperationRefusedException( ReferencesErrors.CitationAnchorChanged );
         }
 
         if ( items.IsDefaultOrEmpty || items.Any( item => !library.Items.Any( record => record.Key == item.Key ) ) ||
             items.Select( item => item.Key ).Distinct().Count() != items.Length )
         {
-            throw new InvalidDataException( ErrorText.ChooseABibliographicRecord );
+            throw new InvalidDataException( ReferencesErrors.ChooseABibliographicRecord );
         }
 
         return library with

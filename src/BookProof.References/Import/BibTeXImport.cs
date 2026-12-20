@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 
@@ -210,7 +211,7 @@ internal static class BibTeXImport
                 return value;
             if ( token.All( char.IsAsciiDigit ) || Months.Contains( token, StringComparer.OrdinalIgnoreCase ) )
                 return token;
-            throw new InvalidDataException( ErrorText.ReferenceImportMalformed );
+            throw new InvalidDataException( ReferencesErrors.ReferenceImportMalformed );
         }
 
         private string Delimited( char opening, char closing )
@@ -236,7 +237,7 @@ internal static class BibTeXImport
                     depth --;
                 }
             }
-            throw new InvalidDataException( ErrorText.ReferenceImportMalformed );
+            throw new InvalidDataException( ReferencesErrors.ReferenceImportMalformed );
         }
 
         private int NextLineEntry( int start )
@@ -312,7 +313,7 @@ internal static class BibTeXImport
         {
             if ( !valid )
             {
-                throw new InvalidDataException( ErrorText.ReferenceImportMalformed );
+                throw new InvalidDataException( ReferencesErrors.ReferenceImportMalformed );
             }
         }
     }

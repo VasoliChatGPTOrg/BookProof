@@ -154,4 +154,94 @@
   <data name="Changes" xml:space="preserve">
     <value>Измене</value>
   </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Премести елементе</value>
+  </data>
+  <data name="PrintCommandCssRules" xml:space="preserve">
+    <value>Правила трансформације CSS-а</value>
+  </data>
+  <data name="PrintCommandHtmlRules" xml:space="preserve">
+    <value>Правила трансформације HTML-а</value>
+  </data>
+  <data name="PrintCommandTextRules" xml:space="preserve">
+    <value>Правила трансформације текста</value>
+  </data>
+  <data name="Css" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="Element" xml:space="preserve">
+    <value>Елемент</value>
+  </data>
+  <data name="Formatting" xml:space="preserve">
+    <value>Форматирање</value>
+  </data>
+  <data name="Paragraph" xml:space="preserve">
+    <value>Пасус</value>
+  </data>
+  <data name="Style" xml:space="preserve">
+    <value>Стил</value>
+  </data>
+  <data name="Typography" xml:space="preserve">
+    <value>Типографија</value>
+  </data>
+  <data name="MoreRibbonGroups" xml:space="preserve">
+    <value>Још група</value>
+  </data>
+  <data name="RibbonNextGalleryItems" xml:space="preserve">
+    <value>Следеће ставке галерије</value>
+  </data>
+  <data name="RibbonPreviousGalleryItems" xml:space="preserve">
+    <value>Претходне ставке галерије</value>
+  </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Величина увлачења у колонама</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Лева маргина</value>
+  </data>
+  <data name="LineSpacing" xml:space="preserve">
+    <value>Проред</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Десна маргина</value>
+  </data>
+  <data name="NumberedName" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Искључено</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Укључено</value>
+  </data>
+  <data name="CombinedPositions" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PdfPositionLabel" xml:space="preserve">
+    <value>EPUB стр. {0}</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
+  <data name="ResourceEditingHelp" xml:space="preserve">
+    <value>Сваки HTML ресурс има сопствени уређивач и нацрт. Избор, куцање, лепљење и измене пасуса остају у тој датотеци. Спајање или дељење EPUB датотека захтева засебну структурну команду и овде није доступно.</value>
+  </data>
+  <data name="MoreTabs" xml:space="preserve">
+    <value>Још картица</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Тамна</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Светла</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>књига није изабрана</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Уклопи ширину</value>
+  </data>
 </root>

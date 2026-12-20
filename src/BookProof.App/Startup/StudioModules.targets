@@ -1,10 +1,29 @@
 <Project>
+  <PropertyGroup Condition="'$(BookProofIncludePublishing)' != 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_PUBLISHING</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <!-- The headless preparation domain: both hosts read its rules, previews and saved files; its dialogs come with Automation. -->
     <BookProofModuleReference Include="BookProof.Module.Preparation" ProjectPath="../BookProof.Preparation/BookProof.Preparation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../BookProof.Projection/BookProof.Projection.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../BookProof.Validation/BookProof.Validation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../BookProof.TextComparison/BookProof.TextComparison.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentModel" ProjectPath="../BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="../BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Notes" ProjectPath="../BookProof.Notes/BookProof.Notes.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.BlockEditing" ProjectPath="../BookProof.BlockEditing/BookProof.BlockEditing.csproj" />
     <!-- The headless print model: both hosts read profiles, settings and paper; only the desktop host carries the print engine. -->
     <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../BookProof.PrintModel/BookProof.PrintModel.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.App.Shell.Ribbon.RibbonModule" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.Ribbon.RibbonModule" StudioHost="Vipl.BookProof.App.Shell.Ribbon.RibbonHost" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Automation" StudioModule="Vipl.BookProof.Automation.AutomationModule" ProjectPath="../BookProof.Automation/BookProof.Automation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Navigation" StudioModule="Vipl.BookProof.Navigation.NavigationModule" ProjectPath="../BookProof.Navigation/BookProof.Navigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Proofing" StudioModule="Vipl.BookProof.Proofing.ProofingModule" ProjectPath="../BookProof.Proofing/BookProof.Proofing.csproj" />
@@ -13,8 +32,12 @@
     <BookProofModuleReference Include="BookProof.Module.Synchronization" StudioModule="Vipl.BookProof.Synchronization.SynchronizationModule" ProjectPath="../BookProof.Synchronization/BookProof.Synchronization.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubStructure" StudioModule="Vipl.BookProof.EpubStructure.EpubStructureModule" ProjectPath="../BookProof.EpubStructure/BookProof.EpubStructure.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PdfEvidence" StudioModule="Vipl.BookProof.PdfEvidence.PdfEvidenceModule" ProjectPath="../BookProof.PdfEvidence/BookProof.PdfEvidence.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.PrintSetup" StudioModule="Vipl.BookProof.PrintSetup.PrintSetupModule" ProjectPath="../BookProof.PrintSetup/BookProof.PrintSetup.csproj" />
+    <BookProofModuleReference Condition="'$(BookProofIncludePublishing)' != 'false'" Include="BookProof.Module.Publishing" StudioModule="Vipl.BookProof.Publishing.PublishingModule" ProjectPath="../BookProof.Publishing/BookProof.Publishing.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" StudioModule="Vipl.BookProof.DocumentSurfaces.DocumentSurfacesModule" ProjectPath="../BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.EditorSurfaces" ProjectPath="../BookProof.EditorSurfaces/BookProof.EditorSurfaces.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceEditing" StudioModule="Vipl.BookProof.SourceEditing.SourceEditingModule" ProjectPath="../BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Shell" StudioModule="Vipl.BookProof.Shell.ShellModule" ProjectPath="../BookProof.Shell/BookProof.Shell.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Formatting" StudioModule="Vipl.BookProof.Formatting.FormattingModule" ProjectPath="../BookProof.Formatting/BookProof.Formatting.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Reading" StudioModule="Vipl.BookProof.Reading.ReadingModule" ProjectPath="../BookProof.Reading/BookProof.Reading.csproj" />
@@ -25,7 +48,7 @@
     <BookProofModuleReference Condition="'$(BookProofIncludePrintWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Print" StudioModule="Vipl.BookProof.Workspaces.Print.PrintWorkspaceModule" ProjectPath="../BookProof.Workspaces.Print/BookProof.Workspaces.Print.csproj" />
     <BookProofModuleReference Condition="'$(BookProofIncludeStructureWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Structure" StudioModule="Vipl.BookProof.Workspaces.BookStructure.StructureWorkspaceModule" ProjectPath="../BookProof.Workspaces.Structure/BookProof.Workspaces.Structure.csproj" />
     <BookProofModuleReference Condition="'$(BookProofIncludeReviewWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Review" StudioModule="Vipl.BookProof.Workspaces.Review.ReviewWorkspaceModule" ProjectPath="../BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj" />
-    <BookProofModuleReference Condition="'$(BookProofIncludePublishingWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Publishing" StudioModule="Vipl.BookProof.Workspaces.Publishing.PublishingWorkspaceModule" ProjectPath="../BookProof.Workspaces.Publishing/BookProof.Workspaces.Publishing.csproj" />
+    <BookProofModuleReference Condition="'$(BookProofIncludePublishing)' != 'false' And '$(BookProofIncludePublishingWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Publishing" StudioModule="Vipl.BookProof.Workspaces.Publishing.PublishingWorkspaceModule" ProjectPath="../BookProof.Workspaces.Publishing/BookProof.Workspaces.Publishing.csproj" />
     <BookProofModuleReference Condition="'$(BookProofIncludeStylesWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Styles" StudioModule="Vipl.BookProof.Workspaces.Styles.StylesWorkspaceModule" ProjectPath="../BookProof.Workspaces.Styles/BookProof.Workspaces.Styles.csproj" />
     <BookProofModuleReference Condition="'$(BookProofIncludeReferencesWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.References" StudioModule="Vipl.BookProof.Workspaces.References.ReferencesWorkspaceModule" ProjectPath="../BookProof.Workspaces.References/BookProof.Workspaces.References.csproj" />
     <BookProofModuleReference Condition="'$(BookProofIncludeAccessibilityWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Accessibility" StudioModule="Vipl.BookProof.Workspaces.Accessibility.AccessibilityWorkspaceModule" ProjectPath="../BookProof.Workspaces.Accessibility/BookProof.Workspaces.Accessibility.csproj" />
@@ -35,28 +58,9 @@
   <Import Project="../Lexicon/LexiconFeature.targets" />
   <Import Project="../References/ReferencesFeature.targets" />
 
-  <!-- Use the same edition switches for project and package references. Direct constructor calls are safe for trimming. -->
-  <Target Name="GenerateStudioModules" BeforeTargets="BeforeCompile">
-    <ItemGroup>
-      <_StudioModule Include="@(BookProofModuleReference->HasMetadata('StudioModule'))" />
-    </ItemGroup>
-    <PropertyGroup>
-      <_StudioManifest>$(IntermediateOutputPath)FullStudioModules.g.cs</_StudioManifest>
-      <_StudioSource><![CDATA[// <auto-generated/>
-using Vipl.BookProof.Modules%3B
-
-namespace Vipl.BookProof.App.Startup%3B
-
-internal static class FullStudioModules
-{
-    internal static ImmutableArray<IBookProofModule> Modules { get%3B } =
-        [ @(_StudioModule->'new global::%(StudioModule)()', ', ') ]%3B
-}]]></_StudioSource>
-    </PropertyGroup>
-    <WriteLinesToFile File="$(_StudioManifest)" Lines="$(_StudioSource)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <ItemGroup>
-      <Compile Include="$(_StudioManifest)" />
-      <FileWrites Include="$(_StudioManifest)" />
-    </ItemGroup>
-  </Target>
+  <PropertyGroup>
+    <BookProofEdition>Full</BookProofEdition>
+    <BookProofProduct>BookProof</BookProofProduct>
+  </PropertyGroup>
+  <Import Project="../../../build/editions/GenerateStudioModules.targets" />
 </Project>

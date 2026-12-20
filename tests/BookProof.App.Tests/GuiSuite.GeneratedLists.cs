@@ -105,14 +105,14 @@ internal sealed partial class GuiSuite
             var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
             Execute( studio, "two-way" );
 
-            Check( Title( BookSide.Revision ) == UiText.CurrentEpubSourceHeader && Title( BookSide.Original ) == UiText.OriginalEpubSourceHeader,
+            Check( Title( BookSide.Revision ) == DocumentSurfacesText.CurrentEpubSourceHeader && Title( BookSide.Original ) == DocumentSurfacesText.OriginalEpubSourceHeader,
                 $"Pane titles: {Title( BookSide.Original )} / {Title( BookSide.Revision )}" );
             Check( File( BookSide.Revision ).Contains( studio.Session.Project.After!.Name, StringComparison.Ordinal ) && File( BookSide.Revision ).Contains( "book.xhtml", StringComparison.Ordinal ),
                 "The pane does not name its file and resource: " + File( BookSide.Revision ) );
             Check( Left( BookSide.Original ) < Left( BookSide.Revision ), "The original does not start on the left" );
 
             Execute( studio, "swap-text-panes" );
-            Check( Left( BookSide.Revision ) < Left( BookSide.Original ) && Title( BookSide.Revision ) == UiText.CurrentEpubSourceHeader && Header( BookSide.Original ).Classes.Contains( "studio-read-only" ),
+            Check( Left( BookSide.Revision ) < Left( BookSide.Original ) && Title( BookSide.Revision ) == DocumentSurfacesText.CurrentEpubSourceHeader && Header( BookSide.Original ).Classes.Contains( "studio-read-only" ),
                 "Swapping changed a role instead of only the order" );
             Execute( studio, "swap-text-panes" );
             Check( Left( BookSide.Original ) < Left( BookSide.Revision ) && booksPreserved(), "Swapping twice did not restore the order or changed a book" );
@@ -136,13 +136,14 @@ internal sealed partial class GuiSuite
             var studio = OpenTwoDocumentTabs();
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation { Path: "second.xhtml" } );
             var headers = tab.ContextMenu!.Items.OfType<MenuItem>().Select( item => item.Header as string ).ToArray();
-            string[] expected = [ UiText.CloseOtherTabs, UiText.PinTab, UiText.SplitRight, UiText.SplitDown, UiText.FloatDocument, UiText.MaximizeEditor, UiText.RevealInResources ];
+            // #654. The tab controller owns the context menu and its localized labels.
+            string[] expected = [ DocumentSurfacesText.CloseOtherTabs, DocumentSurfacesText.PinTab, DocumentSurfacesText.SplitRight, DocumentSurfacesText.SplitDown, DocumentSurfacesText.FloatDocument, DocumentSurfacesText.MaximizeEditor, DocumentSurfacesText.RevealInResources ];
             Check( expected.All( headers.Contains ), "The tab menu lacks: " + string.Join( ", ", expected.Except( headers ) ) );
 
             var open = studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).ToArray();
             Check( open.Length == 2, "The fixture does not have two open tabs: " + string.Join( ",", open ) );
-            tab.ContextMenu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.CloseOtherTabs ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            tab.ContextMenu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, DocumentSurfacesText.CloseOtherTabs ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Pump( studio.WhenIdleAsync() );
             Settle( studio );
             Check( studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).SequenceEqual( [ "second.xhtml" ] ), "Close others did not leave exactly the chosen tab" );
         } );

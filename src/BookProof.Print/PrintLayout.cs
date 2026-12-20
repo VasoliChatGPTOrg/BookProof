@@ -67,6 +67,12 @@ public enum PrintFindingKind
     /// <summary>Shorthand declarations were kept as written although the profile expands shorthands, because their value cannot be split with certainty.</summary>
     ShorthandNotExpanded,
 
+    /// <summary>Line heights the profile's minimum could not compare, such as absolute lengths or those in a <c>font</c> shorthand, were kept as written (#689, from #587).</summary>
+    LineHeightNotCompared,
+
+    /// <summary>Shorthands that may hold a colour were kept as written although the profile filters colours, so their colour stays (#689, from #587).</summary>
+    ColorShorthandNotFiltered,
+
     /// <summary>The profile switches on both paragraph spacing modes, which exclude each other; neither applies.</summary>
     ParagraphSpacingModesConflict,
 

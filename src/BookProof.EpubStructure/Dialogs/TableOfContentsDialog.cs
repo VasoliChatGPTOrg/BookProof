@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.EpubStructure;
 

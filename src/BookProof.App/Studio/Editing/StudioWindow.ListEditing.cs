@@ -8,10 +8,10 @@ public sealed partial class StudioWindow
 
     private async Task EditListAsync( ListTransform edit )
     {
-        var input = CaptureContentSelection();
-        if ( await TransformContentAsync( input, edit.Apply, UiText.ListStructureUpdatedDraft, edit.IsCurrent ) && input.Design is not null )
+        var input = Selections.Capture();
+        if ( await ContentEdits.TransformAsync( input, edit.Apply, UiText.ListStructureUpdatedDraft, edit.IsCurrent ) && input.Design is not null )
         {
-            HighlightDesignSelection( input.Source.Buffer, expandCaretElement: false );
+            Linked.HighlightDesignSelection( input.Source.Buffer, expandCaretElement: false );
         }
     }
 
@@ -28,12 +28,13 @@ public sealed partial class StudioWindow
             return ListSelectionState.Empty;
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var range = view.Selection ?? ( view.Position is { } caret ? new DocumentSelection( caret, caret ) : null );
-        return range is null ? ListSelectionState.Empty : ListSelectionState.Read( SourceLocationModel( buffer ), range );
+        return range is null ? ListSelectionState.Empty : ListSelectionState.Read( Linked.SourceLocationModel( buffer ), range );
     }
 
     private void RegisterListCommands()
     {
-        ListCommands commands = new( () => _sessionScope?.Find<RichContentSession>(), ContentEditingUnavailable,
+        ContentControlsChanged += UpdateListToggleState;
+        ListCommands commands = new( () => SessionParticipants?.Find<RichContentSession>(), ContentEditingUnavailable,
             () => ActiveListSelection().ItemsOnly, ProfileElementsUnavailable, UiText.Lookup );
         commands.Register( _commandRouter, EditListAsync );
     }

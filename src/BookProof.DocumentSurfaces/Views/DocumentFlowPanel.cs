@@ -222,8 +222,29 @@ public sealed partial class DocumentFlowPanel : Panel
     private ( int Index, double Fraction )? _pendingAnchor;
     private ( Control Block, double Fraction )? _restoredColumn;
 
+    /// <summary>Read the leading column or the first visible block in a scrolling chapter.</summary>
+    public ReadingPosition? ReadPosition( double offset, IEnumerable<( ( string Path, int Index ) Key, Control Value )> blocks )
+    {
+        if ( ReadColumn() is { } column )
+            return column;
+        var target = blocks
+            .Where( entry => entry.Value.GetVisualAncestors().Contains( this ) )
+            .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, this )?.Y ?? 0 ) )
+            .Where( entry => entry.Top + entry.Control.Bounds.Height >= offset )
+            .OrderBy( entry => entry.Top ).FirstOrDefault();
+        if ( target.Control is null )
+            return null;
+        var location = ( DocumentLocation ) target.Control.Tag!;
+        return new( location with
+        {
+            BlockIndex = target.Key.Index,
+            SourceOffset = null
+        },
+            Math.Clamp( ( offset - target.Top ) / Math.Max( 1, target.Control.Bounds.Height ), 0, 1 ) );
+    }
+
     /// <summary>Use the same paragraph for resize and zoom. A later column can start higher than the first one.</summary>
-    public ReadingPosition? ReadColumn()
+    private ReadingPosition? ReadColumn()
     {
         if ( _columnLayout is not { Count: > 1 } || ReadingAnchor() is not { } anchor )
             return null;

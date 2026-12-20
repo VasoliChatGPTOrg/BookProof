@@ -4,8 +4,9 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>Vipl.BookProof.Tests</RootNamespace>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
-    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <EmbeddedResource Include="../../src/BookProof.Core/BookProof.Core.csproj" LogicalName="CoreProject" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
   </ItemGroup>
 </Project>

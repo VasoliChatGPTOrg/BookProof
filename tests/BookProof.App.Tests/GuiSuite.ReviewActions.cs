@@ -1,10 +1,12 @@
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Projects.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #656. Verify the labels provided by the Review module on the registered Studio controls.
     private ( Book Original, Book Revision ) ReviewBooks( string first = "OCR mistake", string second = "Paragraph twenty:" )
     {
         var original = NavigationBook();
@@ -37,7 +39,7 @@ internal sealed partial class GuiSuite
             var labels = studio.Commands[ "accept" ].OfType<Button>().Select( button => button.Content ).OfType<Panel>()
                 .SelectMany( panel => panel.Children.OfType<TextBlock>() );
             Check( labels.Any( label => label.Text == UiText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
-            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => AutomationProperties.GetHelpText( button ) == UiText.AcceptKeepsTheRevision ) );
+            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => AutomationProperties.GetHelpText( button ) == ReviewText.AcceptKeepsTheRevision ) );
         } );
 
         Test( "Apply plus Next commits a correction before advancing even when that hunk still differs from Original",
@@ -49,7 +51,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 2, "The review fixture did not contain two hunks" );
             var following = list.Items.OfType<TextChange>().Last().Fingerprint;
             list.SelectedIndex = 0;
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "final wording";
             Execute( studio, "apply-next" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "final wording", StringComparison.Ordinal ), "Selection advanced before correction was committed" );
@@ -69,7 +71,7 @@ internal sealed partial class GuiSuite
             var visible = list.Items.OfType<TextChange>().ToArray();
             Check( visible.Length == 2 && visible[ 0 ].BeforeStart > visible[ 1 ].BeforeStart, "The fixture did not reverse comparison order through grouping" );
             list.SelectedIndex = 0;
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "changed";
             Execute( studio, "apply-next" );
             Check( ( list.SelectedItem as TextChange )?.Fingerprint == visible[ 1 ].Fingerprint, "Next ignored the displayed queue order" );
@@ -97,7 +99,7 @@ internal sealed partial class GuiSuite
             var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             Execute( studio, "restore" );
-            Check( studio.GlobalStatus.Text == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ), "The blocked correction did not explain the pending draft policy" );
+            Check( studio.GlobalStatus.Text == ErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ), "The blocked correction did not explain the pending draft policy" );
             Check( buffer.Draft == draft && ( list.SelectedItem as TextChange )?.Fingerprint == selected.Fingerprint, "A blocked Restore lost the source draft or current hunk" );
             Execute( studio, "accept" );
             Check( buffer.Draft == draft && studio.Session.Project.Reviewed.Contains( selected.Fingerprint ), "Accept did not retain the unapplied source draft" );

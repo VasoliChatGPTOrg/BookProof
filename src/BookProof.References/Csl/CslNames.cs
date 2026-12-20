@@ -49,31 +49,17 @@ internal static class CslNames
         var labelFirst = label is not null && nameElement is not null && owner.Children.IndexOf( label ) < owner.Children.IndexOf( nameElement );
         var options = Options( evaluator, nameElement, scope );
 
-        var parts = new List<List<CslSegment>>();
-        var count = 0;
+        var lists = new List<( CslNameList Names, ( int Shown, bool Truncated ) Rule )>();
         foreach ( var variable in names.List( "variable" ) )
         {
             if ( scope.Suppressed.Contains( variable ) || !scope.Item.Names.TryGetValue( variable, out var list ) || list.IsEmpty )
                 continue;
             scope.Rendered( variable );
-            var shown = Shown( evaluator, list.Length, options, scope );
-            if ( options.Form == "count" )
-            {
-                count += shown.Shown;
-                continue;
-            }
-            var rendered = NameList( evaluator, new( variable, list ), shown, options, nameElement, etAl, scope );
-            if ( label is not null && LabelFor( evaluator, label, variable, list.Length, scope ) is { IsEmpty: false } text )
-            {
-                rendered = labelFirst ? [ .. text.Segments, .. rendered ] : [ .. rendered, .. text.Segments ];
-            }
-            parts.Add( rendered );
+            lists.Add( ( new( variable, list ), Shown( evaluator, list.Length, options, scope ) ) );
         }
 
         var delimiter = names[ "delimiter" ] ?? scope.Context[ "names-delimiter" ] ?? evaluator.Style.Root[ "names-delimiter" ] ?? "";
-        var segments = options.Form == "count"
-            ? count > 0 ? [ new CslSegment( count.ToString( CultureInfo.InvariantCulture ) ) ] : []
-            : CslOutput.Join( parts, delimiter );
+        var segments = options.Form == "count" ? Count( lists.Sum( list => list.Rule.Shown ) ) : NameLists( evaluator, lists, options, nameElement, etAl, label, labelFirst, delimiter, scope );
         var substituted = inheritedFrom is not null;
         if ( !CslOutput.IsEmpty( segments ) )
             return Finish( evaluator, names, CslResult.Of( segments, called: true, hasContent: true ), scope, substituted );
@@ -113,6 +99,58 @@ internal static class CslNames
         return CslResult.Empty( called: true );
     }
 
+    private static List<CslSegment> Count( int count ) => count > 0 ? [ new( count.ToString( CultureInfo.InvariantCulture ) ) ] : [];
+
+    /// <summary>
+    /// The name lists of the variables with their labels, joined by the names delimiter. In the first names element of a
+    /// bibliography entry, subsequent-author-substitute (#687) replaces the names that repeat the entry before: the whole output
+    /// once for complete-all, each replaced name otherwise.
+    /// </summary>
+    private static List<CslSegment> NameLists( CslEvaluator evaluator,
+        List<( CslNameList Names, ( int Shown, bool Truncated ) Rule )> lists,
+        CslNameOptions options,
+        CslElement? nameElement,
+        CslElement? etAl,
+        CslElement? label,
+        bool labelFirst,
+        string delimiter,
+        CslScope scope )
+    {
+        var replaced = Replaced( evaluator, lists, options, nameElement, scope );
+        if ( replaced > 0 && evaluator.AuthorSubstitution is { ReplacesWholeList: true } whole )
+            return CslOutput.RichText( whole.Substitute );
+
+        var parts = new List<List<CslSegment>>();
+        foreach ( var ( list, shown ) in lists )
+        {
+            var rendered = NameList( evaluator, list, shown, options, nameElement, etAl, scope, Math.Clamp( replaced, 0, shown.Shown ) );
+            replaced -= shown.Shown;
+            if ( label is not null && LabelFor( evaluator, label, list.Variable, list.Names.Length, scope ) is { IsEmpty: false } text )
+            {
+                rendered = labelFirst ? [ .. text.Segments, .. rendered ] : [ .. rendered, .. text.Segments ];
+            }
+            parts.Add( rendered );
+        }
+        return CslOutput.Join( parts, delimiter );
+    }
+
+    /// <summary>
+    /// How many rendered names, from the first, subsequent-author-substitute replaces: only in the first names element of a
+    /// bibliography entry with names, compared by their rendered text.
+    /// </summary>
+    private static int Replaced( CslEvaluator evaluator, List<( CslNameList Names, ( int Shown, bool Truncated ) Rule )> lists, CslNameOptions options,
+        CslElement? nameElement, CslScope scope )
+    {
+        if ( evaluator.AuthorSubstitution is not { } substitution || scope.Cite is not null || scope.SortKey is not null || lists.Count == 0 )
+            return 0;
+        ImmutableArray<string> rendered =
+        [
+            .. lists.SelectMany( list => Enumerable.Range( 0, list.Rule.Shown )
+                .Select( index => CslOutput.PlainText( Name( evaluator, list.Names, index, options, nameElement, false, scope ) ) ) )
+        ];
+        return substitution.Replaced( rendered );
+    }
+
     private static CslNameOptions Options( CslEvaluator evaluator, CslElement? name, CslScope scope )
     {
         var context = scope.Context;
@@ -123,8 +161,8 @@ internal static class CslNames
             Inherited( "delimiter", "name-delimiter" ) ?? DefaultDelimiter,
             Inherited( "delimiter-precedes-et-al" ) ?? "contextual",
             Inherited( "delimiter-precedes-last" ) ?? "contextual",
-            int.TryParse( Inherited( "et-al-min" ), NumberStyles.None, CultureInfo.InvariantCulture, out var minimum ) ? minimum : 0,
-            int.TryParse( Inherited( "et-al-use-first" ), NumberStyles.None, CultureInfo.InvariantCulture, out var first ) ? first : 1,
+            int.TryParse( Subsequent( "et-al-subsequent-min" ) ?? Inherited( "et-al-min" ), NumberStyles.None, CultureInfo.InvariantCulture, out var minimum ) ? minimum : 0,
+            int.TryParse( Subsequent( "et-al-subsequent-use-first" ) ?? Inherited( "et-al-use-first" ), NumberStyles.None, CultureInfo.InvariantCulture, out var first ) ? first : 1,
             Inherited( "et-al-use-last" ) == "true",
             Inherited( "initialize" ) != "false",
             Inherited( "initialize-with" ),
@@ -136,6 +174,10 @@ internal static class CslNames
 
         string? Inherited( string attribute, string? contextAttribute = null ) =>
             name?[ attribute ] ?? context[ contextAttribute ?? attribute ] ?? root[ contextAttribute ?? attribute ];
+
+        // Issue #687 (transferred #391 open point): in a cite of an item cited before, the citation's or the style's et-al-subsequent
+        // options replace et-al-min and et-al-use-first, as CSL 1.0.2 states for subsequent cites.
+        string? Subsequent( string attribute ) => IsCitation( scope ) && scope.Cite!.Position != CslPosition.First ? context[ attribute ] ?? root[ attribute ] : null;
     }
 
     /// <summary>
@@ -158,7 +200,7 @@ internal static class CslNames
     private static bool IsCitation( CslScope scope ) => scope.Cite is not null && scope.SortKey is null;
 
     private static List<CslSegment> NameList( CslEvaluator evaluator, CslNameList names, ( int Shown, bool Truncated ) rule, CslNameOptions options,
-        CslElement? nameElement, CslElement? etAl, CslScope scope )
+        CslElement? nameElement, CslElement? etAl, CslScope scope, int substituted )
     {
         var ( shown, truncated ) = rule;
 
@@ -179,7 +221,7 @@ internal static class CslNames
                     output.Add( new( options.Delimiter ) );
                 }
             }
-            output.AddRange( Name( evaluator, names, index, options, nameElement, Inverted( index ), scope ) );
+            output.AddRange( index < substituted ? CslOutput.RichText( evaluator.AuthorSubstitution!.Substitute ) : Name( evaluator, names, index, options, nameElement, Inverted( index ), scope ) );
         }
 
         if ( truncated )

@@ -1,0 +1,299 @@
+using System.IO.Compression;
+using System.Text.Json;
+using System.Xml.Linq;
+using Vipl.BookProof.ModuleBuild;
+using Xunit;
+
+namespace Vipl.BookProof.Build.Tests;
+
+// #663, #666. Exercise actual NuGet archives, the composition lock and regenerated MSBuild inputs.
+public sealed class PackageStoreTests : IDisposable
+{
+    private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory( "module composition " );
+    private const string Commit = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+    private const string Version = "1.0.0-ci.h1234";
+    private readonly Module _producer = CreateModule( "Producer", [] );
+    private readonly Module _consumer = CreateModule( "Consumer", new Dictionary<string, string>
+    {
+        [ "BookProof.Module.Producer" ] = Version
+    } );
+    private readonly PackageStore _store;
+
+    private string Work => Path.Combine( _root.FullName, ".bookproof", "modules" );
+
+    private string Cache => Path.Combine( _root.FullName, ".bookproof", "module-cache" );
+
+    public PackageStoreTests()
+    {
+        Directory.CreateDirectory( Cache );
+        foreach ( var file in PackageVerifier.Documents.Concat( [ "Directory.Build.props", "Directory.Build.targets", "global.json" ] ) )
+        {
+            var destination = Path.Combine( _root.FullName, file );
+            Directory.CreateDirectory( Path.GetDirectoryName( destination )! );
+            File.Copy( Path.Combine( Repository.Root, file ), destination );
+        }
+        var contract = new Contract( "bridge", "tests/Contract/Tests.csproj", [ _producer.Id, _consumer.Id ] );
+        var solution = new XElement( "Solution",
+            new[]
+{
+    _producer.Project, _consumer.Project, contract.Project,
+    _producer.Tests.Single().Project, _consumer.Tests.Single().Project, "src/App/App.csproj"
+}
+            .Select( project => new XElement( "Project", new XAttribute( "Path", project ) ) ) );
+        solution.Save( Path.Combine( _root.FullName, "BookProof.slnx" ) );
+        _store = new PackageStore( _root.FullName, new ModulePlan( [ _producer, _consumer ], [ contract ] ) );
+    }
+
+    public void Dispose() => _root.Delete( true );
+
+    // #663. Build metadata applies to the producer alone even if the solution references an external fork.
+    [ Fact ]
+    public async Task SdkPacksTheExpectedDocumentsAndLeavesReferencedProjectsAlone()
+    {
+        var plan = new ModulePlan( [ _producer ], [] );
+        ModuleFiles.Write( _root.FullName, Work, plan );
+        var property = "-p:BookProofBuildingModule=" + _producer.Id;
+        var fork = WriteProject( "external/Fork/Fork.csproj" );
+        var producer = WriteProject( _producer.Project );
+        Assert.Equal( "Fork", ( await Repository.RunAsync( _root.FullName, 0, "dotnet", "msbuild", fork, "-getProperty:PackageId", property ) ).Trim() );
+        Assert.Equal( _producer.Id, ( await Repository.RunAsync( _root.FullName, 0, "dotnet", "msbuild", producer, "-getProperty:PackageId", property ) ).Trim() );
+        await Repository.RunAsync( _root.FullName, 0, "dotnet", "pack", producer, "-o", Cache, property,
+            "-p:RepositoryType=git", "-p:RepositoryCommit=" + Commit, "-p:IsTrimmable=false", "-p:EnableTrimAnalyzer=false",
+            "-p:EnableSingleFileAnalyzer=false", "-p:EnableAotAnalyzer=false" );
+        new PackageVerifier( _root.FullName ).Verify( Path.Combine( Cache, _producer.FileName ), _producer, Commit );
+    }
+
+    // #664, #667. A direct project or NuGet reference cannot bypass the generated lock, even in a path with spaces.
+    [ Theory ]
+    [ InlineData( "ProjectReference", "instead of ProjectReference" ) ]
+    [ InlineData( "PackageReference", "Use the locked BookProofModuleReference" ) ]
+    public async Task BinaryModeRejectsDirectReferences( string kind, string expected )
+    {
+        ModuleFiles.Write( _root.FullName, Work, new ModulePlan( [ _producer ], [] ) );
+        var item = new XElement( kind, new XAttribute( "Include", kind == "ProjectReference" ? _producer.Project : _producer.Id ) );
+        var consumer = WriteProject( "Consumer.csproj", new XElement( "ItemGroup", item ) );
+        var output = await Repository.RunAsync( _root.FullName, 1, "dotnet", "msbuild", consumer, "-t:BookProofValidateModuleReferences" );
+        Assert.Contains( expected, output );
+    }
+
+    private string WriteProject( string path, XElement? items = null )
+    {
+        var project = Path.Combine( _root.FullName, path );
+        Directory.CreateDirectory( Path.GetDirectoryName( project )! );
+        new XElement( "Project", new XAttribute( "Sdk", "Microsoft.NET.Sdk" ),
+            new XElement( "PropertyGroup", new XElement( "TargetFramework", "net11.0" ) ), items ).Save( project );
+        return project;
+    }
+
+    // #670. Core test changes must not schedule binary consumers. Tampering must invalidate both.
+    [ Fact ]
+    public void SelectionSeparatesTestChangesFromBrokenDependencies()
+    {
+        PackagePair();
+        var edited = _producer with
+        {
+            Fingerprint = "changed-tests"
+        };
+        var store = new PackageStore( _root.FullName, new ModulePlan( [ edited, _consumer ], [] ) );
+        var selection = store.SelectPackages();
+        Assert.Equal( "retest", selection[ edited.Id ] );
+        Assert.Equal( "verified", selection[ _consumer.Id ] );
+        var ready = Path.Combine( _root.FullName, ".bookproof", "ready" );
+        Assert.True( File.Exists( Path.Combine( ready, "candidates", edited.FileName ) ) );
+        Assert.False( File.Exists( Path.Combine( ready, edited.FileName ) ) );
+        Assert.True( File.Exists( Path.Combine( ready, _consumer.FileName ) ) );
+        File.AppendAllText( Path.Combine( Cache, edited.FileName ), "tampered" );
+        Assert.Empty( store.SelectPackages() );
+    }
+
+    // #666, #670. Run 2138 restored a valid Core archive from another build. Preferences had tested different bytes.
+    [ Fact ]
+    public void TestOnlyChangesKeepThePackageUsedByConsumers()
+    {
+        var upstream = PrepareUpstream();
+        var candidate = Path.Combine( upstream, "candidates", _producer.FileName );
+        Directory.CreateDirectory( Path.GetDirectoryName( candidate )! );
+        var original = Path.Combine( upstream, _producer.FileName );
+        File.Move( original, candidate );
+        File.Move( original + ".json", candidate + ".json" );
+        var pinned = PackageVerifier.Hash( candidate );
+        var edited = _producer with
+        {
+            Fingerprint = "revised tests"
+        };
+        Directory.CreateDirectory( Cache );
+        var competing = Package( edited, [], "", "another build" );
+        Assert.NotEqual( pinned, competing );
+        Assert.False( _store.Cached( edited ) );
+        _store.Upstream( edited, true );
+        Assert.Equal( Commit, _store.Retest( edited ) );
+        Assert.Equal( pinned, _store.Candidate( edited, Commit ) );
+        _store.Promote( edited, Commit, pinned );
+        Assert.True( _store.Cached( edited ) );
+    }
+
+    private string PrepareUpstream()
+    {
+        PackagePair();
+        File.Copy( Path.Combine( Repository.Root, "BookProof.slnx.DotSettings" ), Path.Combine( _root.FullName, "BookProof.slnx.DotSettings" ) );
+        var upstream = Path.Combine( _root.FullName, ".bookproof", "module-upstream" );
+        Directory.Move( Cache, upstream );
+        return upstream;
+    }
+
+    // #670. A previous run proves only the binary when private test sources change.
+    [ Fact ]
+    public void RetestRequiresTheSameBinaryAndUnchangedPackageBytes()
+    {
+        var upstream = PrepareUpstream();
+        _store.Upstream( _consumer, true );
+        var feed = Path.Combine( Work, "feed", _consumer.FileName );
+        File.Copy( Path.Combine( upstream, _consumer.FileName ), feed );
+        var hash = _store.Candidate( _consumer, Commit );
+        _store.Promote( _consumer, Commit, hash );
+        File.Delete( feed );
+        var edited = _consumer with
+        {
+            Fingerprint = "new-tests"
+        };
+        Assert.False( _store.Cached( edited ) );
+        Assert.Null( _store.Retest( edited with
+        {
+            Binary = new string( 'b', 64 )
+        } ) );
+        Assert.False( File.Exists( feed ) );
+        Assert.Equal( Commit, _store.Retest( edited ) );
+        Assert.Equal( hash, _store.Candidate( edited, Commit ) );
+        Assert.False( _store.Cached( edited ) );
+        _store.Promote( edited, Commit, hash );
+        Assert.True( _store.Cached( edited ) );
+        File.AppendAllText( Path.Combine( Cache, _consumer.FileName ), "tampered" );
+        Assert.Null( _store.Retest( edited ) );
+    }
+
+    // #666. A cache hit is valid only for the package actually tested against the current upstream bytes.
+    [ Fact ]
+    public void PromotionRequiresUnchangedCandidateAndUpstream()
+    {
+        var upstream = PrepareUpstream();
+        var hashes = _store.Upstream( _consumer, true );
+        Assert.Equal( _producer.Id, Assert.Single( hashes ).Key );
+        Assert.False( _store.Cached( _consumer ) );
+        var path = Path.Combine( Work, "feed", _consumer.FileName );
+        File.Copy( Path.Combine( upstream, _consumer.FileName ), path );
+        var hash = _store.Candidate( _consumer, Commit );
+        Assert.Throws<InvalidDataException>( () => _store.Promote( _consumer, Commit, "other" ) );
+        Assert.False( _store.Cached( _consumer ) );
+        _store.Promote( _consumer, Commit, hash );
+        Assert.True( _store.Cached( _consumer ) );
+        File.AppendAllText( Path.Combine( Cache, _consumer.FileName ), "tampered" );
+        Assert.False( _store.Cached( _consumer ) );
+        File.AppendAllText( Path.Combine( Work, "feed", _producer.FileName ), "tampered" );
+        Assert.Throws<InvalidDataException>( () => _store.Promote( _consumer, Commit, hash ) );
+        Assert.False( _store.Cached( _consumer ) );
+    }
+
+    [ Fact ]
+    public void RestoreIgnoresDownloadedBuildLogicAndLocksTheExactTestedPackages()
+    {
+        PackagePair();
+        var result = _store.Materialize();
+        var incoming = Path.Combine( _root.FullName, ".bookproof", "incoming" );
+        Directory.Move( Work, incoming );
+        File.WriteAllText( Path.Combine( incoming, "ModuleVersions.props" ), "untrusted" );
+        var restored = _store.Materialize( incoming );
+        Assert.Equal( result.Modules.Select( item => item.Sha256 ), restored.Modules.Select( item => item.Sha256 ) );
+        var props = XElement.Load( Path.Combine( Work, "ModuleVersions.props" ) );
+        Assert.Equal( [ _producer.Id, _consumer.Id ], props.Descendants( "PackageId" ).Select( element => element.Value ) );
+        var targets = XElement.Load( Path.Combine( Work, "ModuleReferences.targets" ) );
+        var producer = Assert.Single( targets.Descendants( "BookProofModuleReference" ), node => ( string? ) node.Attribute( "Update" ) == _producer.Id );
+        Assert.Equal( $"[{Version}]", producer.Element( "Version" )?.Value );
+        var condition = ( string? ) producer.Element( "BookProofAllowedDependency" )?.Attribute( "Condition" );
+        Assert.Contains( "contract.bridge", condition );
+        Assert.Contains( _consumer.Id, condition );
+        var solution = XElement.Load( Path.Combine( Work, "BookProof.Integrated.slnx" ) );
+        Assert.Equal( "../../src/App/App.csproj", ( string? ) Assert.Single( solution.Descendants( "Project" ) ).Attribute( "Path" ) );
+        File.AppendAllText( Path.Combine( incoming, "feed", _consumer.FileName ), "tampered" );
+        Assert.Throws<InvalidDataException>( () => _store.Materialize( incoming ) );
+        Assert.False( File.Exists( Path.Combine( Work, "composition.lock.json" ) ) );
+    }
+
+    [ Theory ]
+    [ InlineData( "commit" ) ]
+    [ InlineData( "license" ) ]
+    [ InlineData( "notice" ) ]
+    [ InlineData( "asset" ) ]
+    [ InlineData( "dependency" ) ]
+    [ InlineData( "tested" ) ]
+    [ InlineData( "duplicate" ) ]
+    public void MatchingArchiveHashCannotOverrideInvalidEvidence( string defect )
+    {
+        PackagePair( defect );
+        Assert.Throws<InvalidDataException>( () => _store.Materialize() );
+        Assert.False( File.Exists( Path.Combine( Work, "composition.lock.json" ) ) );
+    }
+
+    private static Module CreateModule( string name, Dictionary<string, string> dependencies ) =>
+        new( "BookProof.Module." + name,
+            Version,
+            name,
+            $"src/{name}/Library.csproj",
+            [ "lib/net11.0/Library.dll" ],
+            [ new TestProject( $"tests/{name}/Tests.csproj" ) ],
+            dependencies,
+            new string( 'a', 64 ) );
+
+    private void PackagePair( string defect = "" )
+    {
+        var hash = Package( _producer, [], "" );
+        Package( _consumer, new Dictionary<string, string>
+        {
+            [ _producer.Id ] = defect == "tested" ? "other" : hash
+        }, defect );
+    }
+
+    private string Package( Module module, Dictionary<string, string> tested, string defect, string comment = "" )
+    {
+        var path = Path.Combine( Cache, module.FileName );
+        using ( var zip = ZipFile.Open( path, ZipArchiveMode.Create ) )
+        {
+            zip.Comment = comment;
+            foreach ( var file in PackageVerifier.Documents )
+            {
+                var name = Path.GetFileName( file );
+                if ( defect == "notice" && name == "THIRD-PARTY-NOTICES.md" )
+                {
+                    continue;
+                }
+                zip.CreateEntryFromFile( Path.Combine( _root.FullName, file ), name );
+            }
+            if ( defect == "duplicate" )
+            {
+                zip.CreateEntry( "readme.md" );
+            }
+            if ( defect != "asset" )
+            {
+                using var binary = zip.CreateEntry( module.Assets.Single() ).Open();
+                binary.WriteByte( 1 );
+            }
+            var metadata = new XElement( "metadata",
+                new XElement( "id", module.Id ),
+                new XElement( "version", module.Version ),
+                new XElement( "license", new XAttribute( "type", "expression" ), defect == "license" ? "MIT" : "AGPL-3.0-only" ),
+                new XElement( "readme", "README.md" ),
+                new XElement( "repository", new XAttribute( "type", "git" ), new XAttribute( "url", PackageVerifier.RepositoryUrl ),
+                    new XAttribute( "commit", defect == "commit" ? "other" : Commit ) ),
+                new XElement( "dependencies",
+                    new XElement( "group",
+                        module.ResolvedDependencies.Select( item =>
+                    new XElement( "dependency", new XAttribute( "id", item.Key ),
+                        new XAttribute( "version", defect == "dependency" ? item.Value : $"[{item.Value}]" ) ) ) ) ) );
+            using var manifest = zip.CreateEntry( module.Id + ".nuspec" ).Open();
+            new XElement( "package", metadata ).Save( manifest );
+        }
+        var hash = PackageVerifier.Hash( path );
+        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested, module.Binary );
+        File.WriteAllBytes( path + ".json", JsonSerializer.SerializeToUtf8Bytes( receipt, BuildJson.Default.Evidence ) );
+        return hash;
+    }
+}

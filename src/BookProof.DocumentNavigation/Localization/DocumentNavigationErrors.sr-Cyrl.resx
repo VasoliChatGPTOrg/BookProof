@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from DocumentNavigationErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AReplacementCannotCrossXHTMLFileBoundariesReplaceEach" xml:space="preserve">
+    <value>Замена не може прелазити границе XHTML датотека. Замените сваку датотеку засебно.</value>
+  </data>
+  <data name="EpubPageLandmark" xml:space="preserve">
+    <value>EPUB страна {0}</value>
+  </data>
+  <data name="LandmarkIdSuffix" xml:space="preserve">
+    <value> · #{0}</value>
+  </data>
+  <data name="OpenAnEditableRevisionEPUBFirst" xml:space="preserve">
+    <value>Прво отворите EPUB ревизије који се може уређивати.</value>
+  </data>
+  <data name="OverlappingOrInvalidReplacementRangesIn" xml:space="preserve">
+    <value>Преклопљени или неисправни опсези замене у {0}</value>
+  </data>
+  <data name="OverlappingRenderedTextRangesIn" xml:space="preserve">
+    <value>Преклопљени опсези исцртаног текста у {0}</value>
+  </data>
+  <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
+    <value>Замене захваћених група и контекста регуларног израза нису подржане у тексту замене. Користите дословну замену без $1, ${{name}}, $&amp;, $$ или сродне синтаксе замене.</value>
+  </data>
+  <data name="RenderedSearchSource" xml:space="preserve">
+    <value>Претрага исцртаног текста</value>
+  </data>
+  <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
+    <value>Замена не може поделити Unicode скалар. Прилагодите регуларни израз тако да поклапа целе знакове.</value>
+  </data>
+  <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
+    <value>Замена је доступна само за садржај ревизије који се може уређивати.</value>
+  </data>
+  <data name="SelectARevisionSearchResultFirst" xml:space="preserve">
+    <value>Прво изаберите резултат претраге ревизије.</value>
+  </data>
+  <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
+    <value>Опсег исцртаног текста није безбедно мапиран. Поново покрените Пронађи.</value>
+  </data>
+  <data name="TheRevisionChangedPreviewReplacementAgain" xml:space="preserve">
+    <value>Ревизија се променила. Поново прегледајте замену.</value>
+  </data>
+  <data name="TheSourceChangedNothingWasReplacedPreviewAgain" xml:space="preserve">
+    <value>Извор се променио. Ништа није замењено; поново прегледајте: {0}</value>
+  </data>
+  <data name="TheSourceChangedSinceSearchRunFindAgain" xml:space="preserve">
+    <value>Извор се променио од претраге. Поново покрените Пронађи: {0}</value>
+  </data>
+  <data name="ThisRenderedMatchIncludesAGeneratedSeparatorOrAn" xml:space="preserve">
+    <value>Ово поклапање исцртаног текста обухвата генерисани раздвајач или неподржану или делимичну границу текста. Изаберите цео текст унутар једне датотеке и покушајте поново.</value>
+  </data>
+</root>

@@ -1,7 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -10,18 +8,6 @@ internal sealed partial class GuiSuite
 {
     private void Docking()
     {
-        Test( "Dock drops choose the tab strip under the pointer or the nearest workspace edge and insert before the next header center",
-            () =>
-        {
-            var size = new Size( 1000, 800 );
-            ( DockRegion, Rect )[] strips = [ ( DockRegion.Left, new Rect( 0, 0, 200, 600 ) ), ( DockRegion.Right, new Rect( 800, 0, 200, 600 ) ) ];
-            Check( DockDropTargets.RegionAt( new Point( 100, 100 ), size, strips ) == DockRegion.Left && DockDropTargets.RegionAt( new Point( 900, 100 ), size, strips ) == DockRegion.Right );
-            Check( DockDropTargets.RegionAt( new Point( 500, 700 ), size, strips ) == DockRegion.Bottom );
-            Check( DockDropTargets.RegionAt( new Point( 150, 500 ), size, [] ) == DockRegion.Left && DockDropTargets.RegionAt( new Point( 750, 100 ), size, [] ) == DockRegion.Right );
-            Check( DockDropTargets.RegionAt( new Point( 500, 100 ), size, [] ) == DockRegion.Bottom );
-            Rect?[] headers = [ new Rect( 0, 0, 100, 20 ), null, new Rect( 200, 0, 100, 20 ) ];
-            Check( DockDropTargets.InsertionIndex( 10, headers ) == 0 && DockDropTargets.InsertionIndex( 60, headers ) == 2 && DockDropTargets.InsertionIndex( 260, headers ) == 3 );
-        } );
         Test( "View panel toggles follow each panel's visibility, hide visible panels where they are docked and show hidden ones",
             () =>
         {
@@ -36,7 +22,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
             Check( !studio.InspectorHost.IsVisible && !Marked( "inspector" ) && dock.RegionFor( "inspector" ) == DockRegion.Right
-                && AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( UiText.Show, StringComparison.Ordinal ) == true,
+                && AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( ShellText.Show, StringComparison.Ordinal ) == true,
                 "Hiding the Inspector did not unmark its toggle or lost its dock region" );
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
@@ -180,34 +166,42 @@ internal sealed partial class GuiSuite
         Test( "Absent dock panels retain saved placement and selection across editions",
             () =>
         {
-            var original = new WorkspaceDockingState();
-            original.Panes[ "source" ] = new()
+            var original = new WorkspaceDockingState
             {
-                Region = ToolDockRegion.Left,
-                Order = 1,
-                Pinned = true
-            };
-            original.Panes[ "book" ] = new()
-            {
-                Region = ToolDockRegion.Left,
-                Order = 2
-            };
-            original.Panes[ "history" ] = new()
-            {
-                Region = ToolDockRegion.Right,
-                Floating = true,
-                Bounds = new()
+                Panes =
                 {
-                    Width = 710,
-                    Height = 490
+                    [ "source" ] = new()
+                    {
+                        Region = ToolDockRegion.Left,
+                        Order = 1,
+                        Pinned = true
+                    },
+                    [ "book" ] = new()
+                    {
+                        Region = ToolDockRegion.Left,
+                        Order = 2
+                    },
+                    [ "history" ] = new()
+                    {
+                        Region = ToolDockRegion.Right,
+                        Floating = true,
+                        Bounds = new()
+                        {
+                            Width = 710,
+                            Height = 490
+                        }
+                    }
+                },
+                Selected =
+                {
+                    [ ToolDockRegion.Left ] = "source"
                 }
             };
-            original.Selected[ ToolDockRegion.Left ] = "source";
 
             var owner = Track( new Window() );
             var root = new Grid();
             owner.Content = root;
-            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", UiText.Contents, new TextBox() ) );
+            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", ControlsText.Contents, new TextBox() ) );
             owner.Show();
             reduced.RestoreProjectState( original );
             Check( !reduced.PaneIds.Contains( "source" ) && !reduced.PaneIds.Contains( "history" ) );
@@ -330,12 +324,12 @@ internal sealed partial class GuiSuite
             var commands = items.Select( item => ( string ) item.Tag! ).ToHashSet( StringComparer.Ordinal );
             Check( commands.Count == items.Length && commands.All( studio.HandlesCommand ) );
             Check( commands.All( id => studio.SearchCommandsFor( id ).Any( match => match.Id == id ) ) );
-            Check( !studio.SearchCommandsFor( "tool:show:source" ).Any( match => match.Id == "tool:show:source" ) );
+            Check( studio.SearchCommandsFor( "tool:show:source" ).All( match => match.Id != "tool:show:source" ) );
             var move = items.Single( item => Equals( item.Tag, "tool:right:find" ) );
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.Panel, UiText.FindInEPUB, UiText.DockRight ) );
+            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.Panel, ShellText.FindInEPUB, ShellText.DockRight ) );
             menu.Close();
             studio.CloseTestSession();
         } );
@@ -390,17 +384,17 @@ internal sealed partial class GuiSuite
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
             field.Text = "judgement";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount > 0 && studio.ToolDock!.FloatingWindow( "find" )!.GetVisualDescendants().Contains( field ) );
             field.Text = "new-hidden-needle";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Pump( studio.ChangeToolDockAsync( "hide", "find" ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- new-hidden-needle -->" );
             Execute( studio, "focus-find" );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 1 && buffer.Modified && buffer.Draft.Contains( "unique-floating-needle" ) && Preserved( original, bytes ),
-                $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, complete={studio.FindTask.IsCompleted}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
+                $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
             studio.CloseTestSession();
         } );
         Test( "Visible floating Find refreshes after project replacement with identical paths and unchanged session version",
@@ -436,9 +430,13 @@ internal sealed partial class GuiSuite
             RunFind( studio, "first-project-needle", 0 );
             var list = Find<ListBox>( studio, "StudioFindResults" );
             Check( list.ItemCount > 0 );
+            // #651. A maximized editor must not keep the first project's panel sizes in the next one.
+            Execute( studio, "maximize-editor" );
+            Check( studio.EditorMaximized );
             var version = studio.Session.ChangeVersion;
             Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement: true ) );
-            Pump( studio.FindTask );
+            Check( !studio.EditorMaximized );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Session.ChangeVersion == version && studio.ToolDock!.IsFloating( "find" ) && list.ItemCount == 0 );
         } );
 
@@ -462,7 +460,7 @@ internal sealed partial class GuiSuite
             var window = studio.ToolDock.FloatingWindow( "validation" )!;
             window.KeyPress( Key.S, CommandKey, PhysicalKey.S, "s" );
             window.KeyRelease( Key.S, CommandKey, PhysicalKey.S, "s" );
-            Pump( studio.FloatingToolCommandTask );
+            Pump( studio.WhenIdleAsync() );
             var reading = ReviewProject.LoadAsync( path );
             Pump( reading );
             Check( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window is { IsVisible: true, IsEnabled: true } && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
@@ -553,6 +551,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html", "view-code" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+
             source.Text += "<!-- reorder draft -->";
             source.Select( 18, 4 );
             source.TextArea.Focus();
@@ -567,15 +566,25 @@ internal sealed partial class GuiSuite
                     };
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs.Reverse() ) );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source is { SelectionStart: 18, SelectionLength: 4, IsKeyboardFocusWithin: true } && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
+            CheckOrder( "second.xhtml", "book.xhtml" );
+            Check( source is { SelectionStart: 18, SelectionLength: 4, IsKeyboardFocusWithin: true } && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
             studio.KeyPress( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             studio.KeyRelease( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
-            Pump( studio.DocumentTabActionTask );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
+            Pump( studio.WhenIdleAsync() );
+            CheckOrder( "book.xhtml", "second.xhtml" );
+            Check( Preserved( book, bytes ) );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().First();
             tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.OpenDocuments[ BookSide.Revision ][ 1 ] == "book.xhtml" && source.Text == draft && sibling.Draft == "<invalid" );
+
+            return;
+
+            void CheckOrder( string first, string second )
+            {
+                Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { first, second } ) );
+                Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
+            }
         } );
         Test( "Document tab title dragging changes order without changing the active document or applying content",
             () =>
@@ -592,7 +601,7 @@ internal sealed partial class GuiSuite
             studio.MouseDown( from, MouseButton.Left );
             studio.MouseMove( to );
             studio.MouseUp( to, MouseButton.Left );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
         } );
         // Introduced by ce1b8628 "Reorder source tabs by drag keyboard and context commands" (no issue cited):
@@ -649,7 +658,7 @@ internal sealed partial class GuiSuite
             var close = tab.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
             Check( close.IsVisible && ControlAutomationPeer.CreatePeerForElement( close ).GetName().Contains( "Revision document second.xhtml" ) );
             close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );
             studio.CloseTestSession();
         } );
@@ -710,7 +719,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
             studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
             var path = Path.Combine( TempDirectory, "closed-document-view.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );

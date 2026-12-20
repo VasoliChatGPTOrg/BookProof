@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AStyleNeedsASingleValidClassToken" xml:space="preserve">
+    <value>A style needs a single valid class token.</value>
+  </data>
+  <data name="AnotherNamedStyleAlreadyOwnsThisClass" xml:space="preserve">
+    <value>Another named style already owns this class.</value>
+  </data>
+  <data name="BodyTextStyle" xml:space="preserve">
+    <value>Body text</value>
+  </data>
+  <data name="DirectFormattingCascadeConflict" xml:space="preserve">
+    <value>Cannot apply {0} in {1}: the declaration in {2} ({3}) controls the selected content. Adjust that rule or choose another value.</value>
+  </data>
+  <data name="DirectFormattingRequiresRevision" xml:space="preserve">
+    <value>Direct formatting requires an editable Revision EPUB.</value>
+  </data>
+  <data name="DirectFormattingUnresolvedValue" xml:space="preserve">
+    <value>The requested value for {0} in {1} cannot be resolved in the supported CSS model. Nothing was changed.</value>
+  </data>
+  <data name="DirectStylesheetChanged" xml:space="preserve">
+    <value>The generated direct-formatting stylesheet '{0}' was changed outside the formatting commands. Its existing CSS has been preserved.</value>
+  </data>
+  <data name="DirectStylesheetDamaged" xml:space="preserve">
+    <value>The generated direct-formatting stylesheet '{0}' is damaged. Repair it in Code or restore it before applying more direct formatting.</value>
+  </data>
+  <data name="DirectStylesheetLinkChange" xml:space="preserve">
+    <value>Link the direct-formatting stylesheet after the book's other head styles.</value>
+  </data>
+  <data name="FixTheXHTMLDraftBeforeApplyingAParagraphStyle" xml:space="preserve">
+    <value>Fix the XHTML draft before applying a paragraph style.</value>
+  </data>
+  <data name="HeadingStyle" xml:space="preserve">
+    <value>Heading {0}</value>
+  </data>
+  <data name="ImageContextChanged" xml:space="preserve">
+    <value>The Revision changed while importing an image. Your current book and drafts have been retained.</value>
+  </data>
+  <data name="NamedStylesCanOnlyChangeTheRevisionEPUB" xml:space="preserve">
+    <value>Named styles can only change the revision EPUB.</value>
+  </data>
+  <data name="NeedsAnXHTMLHeadForItsStylesheetLink" xml:space="preserve">
+    <value>{0} needs an XHTML head for its stylesheet link.</value>
+  </data>
+  <data name="OptimizationAppearanceChanged" xml:space="preserve">
+    <value>Skipped transformations whose computed appearance could not be preserved.</value>
+  </data>
+  <data name="OptimizationMergeSpans" xml:space="preserve">
+    <value>Merge equivalent adjacent generated spans</value>
+  </data>
+  <data name="OptimizationRemoveSpan" xml:space="preserve">
+    <value>Remove a redundant generated span</value>
+  </data>
+  <data name="OptimizationUncertainReferences" xml:space="preserve">
+    <value>Unused rules were retained because scripts or unreadable XML may reference generated classes.</value>
+  </data>
+  <data name="OptimizationUnsupportedCss" xml:space="preserve">
+    <value>Skipped: source markup, authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.</value>
+  </data>
+  <data name="OptimizationVisualEmphasis" xml:space="preserve">
+    <value>Share a generated base with visual bold or italic markup</value>
+  </data>
+  <data name="PlaceImageCaretOrSelectImage" xml:space="preserve">
+    <value>Place the caret in body text to insert an image, or select an existing image to edit its attributes.</value>
+  </data>
+  <data name="QuoteStyle" xml:space="preserve">
+    <value>Quote</value>
+  </data>
+  <data name="SelectAnXHTMLParagraph" xml:space="preserve">
+    <value>Select an XHTML paragraph.</value>
+  </data>
+  <data name="SelectDirectFormattingProperties" xml:space="preserve">
+    <value>Select at least one supported direct-formatting property with a value.</value>
+  </data>
+  <data name="StyleNameAlreadyUsed" xml:space="preserve">
+    <value>Another style is already named {0}.</value>
+  </data>
+  <data name="StyleNameAndIdLimits" xml:space="preserve">
+    <value>A style needs a name of at most {0} characters and a stable ID.</value>
+  </data>
+  <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
+    <value>The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.</value>
+  </data>
+  <data name="StyleUpdateTargetChanged" xml:space="preserve">
+    <value>The selected content or named style changed while its update was being prepared. Preview the current selection again.</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Subtitle</value>
+  </data>
+  <data name="TheDocumentChangedWhileApplyingTheStyleYourDrafts" xml:space="preserve">
+    <value>The document changed while applying the style. Your drafts are retained; select the paragraph and retry.</value>
+  </data>
+  <data name="TheGeneratedNamedStylesheetWasChangedOutsideTheStyle" xml:space="preserve">
+    <value>The generated named stylesheet was changed outside the style editor; preserve and review it in source before editing styles: {0}</value>
+  </data>
+  <data name="TheNamedStyleNoLongerExists" xml:space="preserve">
+    <value>The named style no longer exists.</value>
+  </data>
+  <data name="TheNamedStylesCatalogIsDamaged" xml:space="preserve">
+    <value>The named styles catalog is damaged: {0}</value>
+  </data>
+  <data name="TheParagraphSelectionIsStaleSelectItAgain" xml:space="preserve">
+    <value>The paragraph selection is stale; select it again.</value>
+  </data>
+  <data name="TheTextChangedBeforeItsCharacterFormattingWasApplied" xml:space="preserve">
+    <value>The text changed before its character formatting was applied. Select it again.</value>
+  </data>
+  <data name="UnsupportedParagraphStyleTag" xml:space="preserve">
+    <value>Unsupported paragraph style tag.</value>
+  </data>
+  <data name="UnsupportedValue" xml:space="preserve">
+    <value>Unsupported {0} value: {1}</value>
+  </data>
+</root>

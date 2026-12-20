@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation;
+using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -94,7 +95,7 @@ internal sealed partial class GuiSuite
                 Entries = [ .. request.Current.Entries, new( "Missing", "missing.xhtml", 0 ) ]
             } );
             Execute( studio, "toc" );
-            Check( studio.GlobalStatus.Text?.StartsWith( UiText.Format( UiText.TableOfContentsCouldNotBeChanged, "" ), StringComparison.Ordinal ) == true && Navigation() == ContentsNavigation,
+            Check( studio.GlobalStatus.Text?.StartsWith( UiText.Format( EpubStructureText.TableOfContentsCouldNotBeChanged, "" ), StringComparison.Ordinal ) == true && Navigation() == ContentsNavigation,
                 "An entry to a missing document was applied: " + studio.GlobalStatus.Text );
 
             studio.DialogAnswers.Contents = request => Task.FromResult<TocForm?>( request.Current with
@@ -106,7 +107,7 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "toc" );
             var written = Navigation();
-            Check( studio.GlobalStatus.Text == UiText.TableOfContentsChanged && studio.Session.Dirty
+            Check( studio.GlobalStatus.Text == EpubStructureText.TableOfContentsChanged && studio.Session.Dirty
                 && TableOfContents.Read( studio.Session.Project.After! ).Entries.Select( entry => ( entry.Label, entry.Depth ) ).SequenceEqual( new[]
                 {
                     ( "Book", 0 ), ( "Start", 0 ), ( "Second chapter", 1 )
@@ -118,7 +119,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( draft, draft.Draft + "<!-- pending -->" );
             studio.DialogAnswers.Contents = _ => throw new CheckFailedException( "Contents must not open over a pending navigation draft" );
             Execute( studio, "toc" );
-            Check( studio.GlobalStatus.Text == UiText.ApplyOrDiscardTheNavigationDraftFirst && Navigation() == written, "Contents opened over a pending navigation draft" );
+            Check( studio.GlobalStatus.Text == EpubStructureText.ApplyOrDiscardTheNavigationDraftFirst && Navigation() == written, "Contents opened over a pending navigation draft" );
             draft.Discard();
 
             UndoRestoresContents( studio, "Undo did not restore the navigation document" );
@@ -147,7 +148,7 @@ internal sealed partial class GuiSuite
             Check( view.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
 
             Click( "ContentsAdd" );
-            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
+            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( EpubNavigationErrors.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
                 "A new empty entry did not block Apply: " + problem.Text );
             label.Text = "Start";
             target.Text = "second.xhtml#start";

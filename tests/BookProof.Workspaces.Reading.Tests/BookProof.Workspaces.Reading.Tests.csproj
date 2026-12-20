@@ -3,7 +3,9 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <ProjectReference Include="../BookProof.Workspaces.TestFixtures/BookProof.Workspaces.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Reading" ProjectPath="../../src/BookProof.Workspaces.Reading/BookProof.Workspaces.Reading.csproj" />
   </ItemGroup>

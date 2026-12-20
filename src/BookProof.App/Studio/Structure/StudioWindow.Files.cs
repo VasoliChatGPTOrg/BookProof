@@ -1,16 +1,18 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
     private const string NewDocumentName = "new-document.xhtml";
 
-    private EpubStructureSession? StructureSession => _sessionScope?.Find<EpubStructureSession>();
+    private EpubStructureSession? StructureSession => SessionParticipants?.Find<EpubStructureSession>();
 
     private void RegisterFileStructureCommands()
     {
         EpubFileCommands commands = new( () => StructureSession, SelectedRevisionFile, UiText.Lookup );
         commands.Register( _commandRouter, ChangeRevisionFileAsync, FindSelectedFileReferencesAsync, InsertSectionBreakAsync,
-            () => ContentEditingUnavailable() );
+            ContentEditingUnavailable );
     }
 
     private const int MaximumSectionNameNumber = 1000;
@@ -19,7 +21,7 @@ public sealed partial class StudioWindow
     /// Splits the active document at the caret into a new spine document after it, named by the user, and opens the new
     /// document. The caret and source are rechecked after the name is chosen; the split and link updates are one Undo step.
     /// </summary>
-    private Task InsertSectionBreakAsync() => RunContentDialogAsync( EpubFileCommands.SectionBreak,
+    private Task InsertSectionBreakAsync() => ContentEdits.RunDialogAsync( EpubFileCommands.SectionBreak,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -33,7 +35,7 @@ public sealed partial class StudioWindow
         var choice = await Dialogs.FileNameAsync( this, new( UiText.Format( UiText.SectionBreakHeading, path ), suggested ) );
         if ( choice is null )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = UiText.SectionBreakTargetChanged;
             return;
@@ -42,7 +44,7 @@ public sealed partial class StudioWindow
         var caret = Math.Max( input.Range.Anchor, input.Range.Active );
         if ( await RunFileStructureAsync( () => Session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
             return;
-        SelectDocumentForRebuild( BookSide.Revision, created );
+        ActiveDocument.SelectForRebuild( BookSide.Revision, created );
         await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.SectionBreakInserted, path, created );
     } );
@@ -63,26 +65,15 @@ public sealed partial class StudioWindow
     private async Task FindSelectedFileReferencesAsync( string path )
     {
         var name = Path.GetFileName( path );
-        await FocusToolAsync( WorkspaceDockingState.FindPane );
-        _findPanel.FocusRevisionSource( name );
-        QueueFind( true );
-        // Changing the panel's scope and query queues searches of its own; the count belongs to the last one.
-        Task search;
-        do
+        if ( await FindController.ListReferencesAsync( name, FocusFindAsync ) is { } count )
         {
-            search = FindTask;
-            await search;
+            GlobalStatus.Text = UiText.Format( UiText.FileReferencesListed, name, count );
         }
-        while ( !ReferenceEquals( search, FindTask ) );
-
-        if ( _closed )
-            return;
-        GlobalStatus.Text = UiText.Format( UiText.FileReferencesListed, name, _findPanel.Results.ItemCount );
     }
 
     private async Task<( string Name, string? Title )?> ChooseRevisionFileNameAsync( string? original )
     {
-        FileNameRequest request = original is null ? new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) : new( UiText.RenameFile, original );
+        FileNameRequest request = original is null ? new( EpubStructureText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) : new( EpubStructureText.RenameFile, original );
         var choice = await Dialogs.FileNameAsync( this, request );
         return choice is null || _closed ? null : ( choice.Name, choice.DocumentTitle );
     }
@@ -97,7 +88,7 @@ public sealed partial class StudioWindow
         var path = changed.Path;
         if ( action == EpubFileAction.Add )
         {
-            SelectDocumentForRebuild( BookSide.Revision, path );
+            ActiveDocument.SelectForRebuild( BookSide.Revision, path );
         }
         await RefreshAfterStructureChangeAsync();
         if ( !ReferenceEquals( view, StructureSession ) )

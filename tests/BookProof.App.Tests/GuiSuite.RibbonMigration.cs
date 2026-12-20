@@ -3,8 +3,8 @@ using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Proofing.Localization;
-using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -34,7 +34,8 @@ internal sealed partial class GuiSuite
                 {
                     var close = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.WindowClose );
                     var right = close.TranslatePoint( default, studio )!.Value.X + close.Bounds.Width;
-                    Check( close.IsEffectivelyVisible && close.Bounds.Width > 0 && right <= studio.Bounds.Width, $"Close extends to {right} at {studio.Bounds.Width} DIP in {language}" );
+                    Check( close is { IsEffectivelyVisible: true, Bounds.Width: > 0 } && right <= studio.Bounds.Width,
+                        $"Close extends to {right} at {studio.Bounds.Width} DIP in {language}" );
                     var caption = active.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Text == UiText.RibbonAutomation );
                     Check( ToolTip.GetTip( caption ) as string == UiText.RibbonAutomation );
                 }
@@ -69,11 +70,11 @@ internal sealed partial class GuiSuite
                 var work = Bounds( processing );
                 Check( validation.Right <= work.Left || validation.Bottom <= work.Top, $"Status messages overlap processing at {width} DIP" );
                 Check( Bounds( studio.ZoomLabel ).Right <= studio.Bounds.Width, $"Zoom runs outside {width} DIP" );
-                if ( width == 480 )
-                {
-                    Check( !studio.SaveLabel.IsEffectivelyVisible && work.Bottom <= Bounds( studio.ZoomSlider ).Top );
-                    SaveCapture( studio, "automation-compact.png" );
-                }
+                if ( width != 480 )
+                    continue;
+
+                Check( !studio.SaveLabel.IsEffectivelyVisible && work.Bottom <= Bounds( studio.ZoomSlider ).Top );
+                SaveCapture( studio, "automation-compact.png" );
             }
 
             Check( studio.SaveLabel.IsEffectivelyVisible && Math.Abs( Bounds( save ).Center.Y - Bounds( processing ).Center.Y ) < 1 );
@@ -134,26 +135,6 @@ internal sealed partial class GuiSuite
             bool Has( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Any( tab => Equals( tab.Tag, kind ) );
         } );
 
-        Test( "Reading settings survive reopening independently of the document presentation",
-            () =>
-        {
-            var path = Path.Combine( TempDirectory, "reading.json" );
-            var settings = new ReadingPreferenceStore( path );
-            var preferences = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42 );
-            settings.Choose( preferences );
-            Check( new ReadingPreferenceStore( path ).Current == preferences );
-            var original = new DocumentPresentation
-            {
-                Width = 980,
-                Font = ReadingFont.Book
-            };
-            var display = preferences.ApplyTo( original );
-            Check( display is { Width: 760, Font: ReadingFont.Serif, Left: 42 } );
-            Check( original is { Width: 980, Font: ReadingFont.Book } );
-            settings.Choose( new() );
-            Check( settings.Current == new ReadingPreferences() );
-        } );
-
         Test( "Recent projects and source roles survive reopening and repeated opens move the actual path to the front",
             () =>
         {
@@ -177,6 +158,44 @@ internal sealed partial class GuiSuite
 
     private void RibbonRegistrations()
     {
+        // #647 and #432. A feature supplies a workspace without writing the person's library or extending WorkspaceKind.
+        Test( "An installed workspace template opens by exact ID without an import",
+            () =>
+        {
+            CustomWorkspace template = new( "proof-desk", "Proof desk", WorkspaceKind.Edit, [ StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+                [], nameof( StudioRibbonTab.Proofing ), [], EditingArrangement.Editing, WorkspaceLayoutKind.Edit, null );
+            var studio = OpenComposedStudio( services => services.AddSingleton( template ) );
+            var kept = studio.KeptWorkspaceNames().ToArray();
+            Check( !studio.HandlesCommand( "workspace-template:absent" ) );
+            Execute( studio, "workspace-template:proof-desk" );
+            Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Proofing, IsVisible: true } );
+            Check( studio.KeptWorkspaceNames().SequenceEqual( kept ) );
+        } );
+
+        // #647 and #648. An optional module adds a complete pane without a Studio or Core slot.
+        Test( "A contributed panel receives a window host and a routed toggle",
+            () =>
+        {
+            const string pane = "module-glossary";
+            var studio = OpenComposedStudio( services =>
+                services.AddSingleton<PanelDefinition>( new PanelDefinition<PanelHost<INameScope, Button>, Control>( pane, () => "Glossary",
+                    host => new( host.Command( "view-code", "Code", "edit" ) ) )
+                {
+                    DefaultRegion = ToolDockRegion.Right
+                } ) );
+            var dock = studio.ToolDock!;
+            Check( dock.PaneIds.Contains( pane ) && studio.HandlesCommand( "toggle-panel:" + pane ) );
+            var content = ( StackPanel ) ( ( ScrollViewer ) dock.ContentFor( pane ) ).Content!;
+            Check( content.Children.Single() is Button );
+            if ( !dock.IsHidden( pane ) )
+            {
+                Execute( studio, "tool:hide:" + pane );
+            }
+            Check( dock.IsHidden( pane ) );
+            Execute( studio, "toggle-panel:" + pane );
+            Check( !dock.IsHidden( pane ) && dock.IsSelected( pane ) );
+        } );
+
         // #647 and #646: removing the Source tool leaves its Code command available on another panel.
         // The routed button must act on the current editor. Optional slots must not leave a live toggle.
         Test( "Panel registrations share the command router when a dock surface is omitted",
@@ -225,14 +244,14 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, () =>
-                    new( UiText.View, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
+                    new( ShellText.View, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
                 services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, () =>
-                    new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
+                    new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
             } );
             var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
             var strip = ( RibbonStrip ) tab.Content!;
             var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
-            Check( labels.SequenceEqual( [ UiText.RibbonNotes, UiText.Workspace, UiText.View, UiText.RibbonCitations ] ) );
+            Check( labels.SequenceEqual( [ NavigationText.RibbonNotes, UiText.Workspace, ShellText.View, UiText.RibbonCitations ] ) );
             // The portable declaration has no control references. Exercise the button rendered in its actual group.
             var content = OpenRibbonGroup( tab, UiText.Workspace );
             var action = content.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "maximize-editor" ) );
@@ -252,7 +271,7 @@ internal sealed partial class GuiSuite
         {
             const StudioRibbonTab tab = StudioRibbonTab.Typesetting;
             var studio = OpenComposedStudio( services => services.AddRibbonGroup( tab, "styles", 15, () =>
-                new( UiText.Workspace, 1, new RibbonButton( "panel-styles", UiText.View, "panels", RibbonCommandSize.Small ) ) ) );
+                new( UiText.Workspace, 1, new RibbonButton( "panel-styles", ShellText.View, "panels", RibbonCommandSize.Small ) ) ) );
             Execute( studio, "workspace-print" );
             var strip = ( RibbonStrip ) SelectRibbonPage( studio, tab ).Content!;
             Settle( studio );
@@ -265,34 +284,15 @@ internal sealed partial class GuiSuite
         // must fit between their built-in groups without replacing either validation command.
         Test( "Structure accepts one ordered contribution on EPUB and Validation",
             () => CheckOrderedGroups( "workspace-structure",
-                ( StudioRibbonTab.Epub, [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
-                ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, UiText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
+                ( StudioRibbonTab.Epub, [ UiText.Source, NavigationText.RibbonNotes, SourceEditingText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
+                ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, NavigationText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
 
         // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement
         // on Proofing and View while keeping the dictionaries and panels in their original order.
         Test( "Review accepts one ordered contribution on Proofing and View",
             () => CheckOrderedGroups( "workspace-review",
-                ( StudioRibbonTab.Proofing, [ UiText.Proofing, UiText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
-                ( StudioRibbonTab.View, [ UiText.Document, UiText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
-
-        void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )
-        {
-            var studio = OpenComposedStudio( services =>
-            {
-                foreach ( var ( page, _ ) in pages )
-                {
-                    services.AddRibbonGroup( page, "notes", 15,
-                        () => new( UiText.RibbonNotes, 1, new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
-                }
-            } );
-            Execute( studio, workspace );
-            foreach ( var ( page, expected ) in pages )
-            {
-                var strip = ( RibbonStrip ) SelectRibbonPage( studio, page ).Content!;
-                var names = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-                Check( names.SequenceEqual( expected ) );
-            }
-        }
+                ( StudioRibbonTab.Proofing, [ UiText.Proofing, NavigationText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, ProofingText.RibbonIssues ] ),
+                ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Appearance, ShellText.RibbonDisplay, ShellText.Panels ] ) ) );
 
         // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
         // used to be appended after every Home group, regardless of its order.
@@ -302,12 +302,12 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddRibbonGroup( StudioRibbonTab.Home, "proof", 25,
-                    () => new( ControlsText.Preview, 2, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
+                    () => new( ControlsText.Preview, 2, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
             } );
             var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
             var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
             Check( groups.Select( AutomationProperties.GetName ).SequenceEqual(
-                [ UiText.Clipboard, UiText.Font, ControlsText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
+                [ UiText.Clipboard, DocumentSurfacesText.Font, ControlsText.Preview, ControlsText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
             var preview = OpenRibbonGroup( home, ControlsText.Preview );
             var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
             Check( studio.Commands[ "maximize-editor" ].Contains( button ) );
@@ -320,13 +320,13 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenComposedStudio( services => services.AddRibbonGroup( StudioRibbonTab.Compare, "search", 15, () =>
-                new( UiText.FindInEPUB, 1, new RibbonButton( "focus-find", UiText.FindInEPUB, "search", RibbonCommandSize.Small ) ) ) );
+                new( ShellText.FindInEPUB, 1, new RibbonButton( "focus-find", ShellText.FindInEPUB, "search", RibbonCommandSize.Small ) ) ) );
             Execute( studio, "mode-compare" );
             var page = SelectRibbonPage( studio, StudioRibbonTab.Compare );
             var strip = ( RibbonStrip ) page.Content!;
             var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-            Check( captions.SequenceEqual( [ UiText.Sources, UiText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, ControlsText.Changes, UiText.Review, UiText.RibbonBatch ] ) );
-            var search = OpenRibbonGroup( page, UiText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
+            Check( captions.SequenceEqual( [ UiText.Sources, ShellText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, ControlsText.Changes, ControlsText.Review, UiText.RibbonBatch ] ) );
+            var search = OpenRibbonGroup( page, ShellText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
             Check( studio.Commands[ "focus-find" ].Contains( search ) );
         } );
 
@@ -376,19 +376,6 @@ internal sealed partial class GuiSuite
             Check( saved.InitialTab == desk.InitialTab && saved.Tabs.SequenceEqual( desk.Tabs ) );
         } );
 
-        // #647, 9a429d0c. Omit just the header and retain every group and command.
-        StudioWindow WithoutPage( StudioRibbonTab page ) => OpenComposedStudio( services =>
-        {
-            var ( registration, ribbon ) = services
-                .Select( entry => ( Entry: entry, Ribbon: ( entry.ImplementationInstance as WorkspaceRibbonFactory )?.Invoke( UiText.Lookup ) ) )
-                .Single( item => item.Ribbon?.Page.Tab == page );
-            services.Remove( registration );
-            foreach ( var section in ribbon!.Sections )
-            {
-                services.AddSingleton( section );
-            }
-        } );
-
         // #647 and the V8.2 application menu (2ff77b26): localized captions are not identities.
         // An extra section with the same heading cannot duplicate Settings or bypass command routing.
         Test( "Application menu registrations preserve one Settings menu when two captions match",
@@ -396,16 +383,16 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenComposedStudio( services =>
             {
-                services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => UiText.MenuApplication ) );
-                services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => UiText.MaximizeEditor ) );
-                services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => UiText.Graphite ) );
+                services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => ShellText.MenuApplication ) );
+                services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => DocumentSurfacesText.MaximizeEditor ) );
+                services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => ShellText.Graphite ) );
             } );
             Execute( studio, "application-menu" );
             Dispatcher.UIThread.RunJobs();
             var settings = studio.Commands[ "settings" ].OfType<Button>().Single();
             var choices = settings.ContextMenu!.Items.OfType<MenuItem>().ToArray();
             Check( studio.Commands[ "theme-graphite" ].Contains( choices[ 1 ] ) );
-            Check( Equals( choices[ 1 ].Header, UiText.Graphite ) );
+            Check( Equals( choices[ 1 ].Header, ShellText.Graphite ) );
             var action = ( ( StackPanel ) settings.Parent! ).Children.OfType<Button>().First();
             Check( Equals( action.Tag, "maximize-editor" ) && !studio.EditorMaximized );
             action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -427,10 +414,22 @@ internal sealed partial class GuiSuite
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
                 Refused( [ table, table ], [ section ], table.Tab );
-                Refused( [ table ], [ section, new( table.Tab, section.Id, 20, section.Create ) ], table.Tab );
-                Refused( [ table ], [ new( table.Tab, " ", section.Order, section.Create ) ], table.Tab );
-                Refused( [ table ], [ new( StudioRibbonTab.File, section.Id, section.Order, section.Create ) ], StudioRibbonTab.File );
-                Refused( [ new( StudioRibbonTab.Home, table.Order, table.Title ) ], [], StudioRibbonTab.Home );
+                Refused( [ table ], [ section, section with
+                {
+                    Order = 20
+                } ], table.Tab );
+                Refused( [ table ], [ section with
+                {
+                    Id = " "
+                } ], table.Tab );
+                Refused( [ table ], [ section with
+                {
+                    Tab = StudioRibbonTab.File
+                } ], StudioRibbonTab.File );
+                Refused( [ table with
+                {
+                    Tab = StudioRibbonTab.Home
+                } ], [], StudioRibbonTab.Home );
             }
             return;
 
@@ -438,7 +437,7 @@ internal sealed partial class GuiSuite
             {
                 try
                 {
-                    _ = RibbonModule.Compose( tabs, sections );
+                    _ = RibbonHost.Catalog.Compose( tabs, sections );
                 }
                 catch ( InvalidOperationException error )
                 {
@@ -448,5 +447,39 @@ internal sealed partial class GuiSuite
                 Check( false );
             }
         } ) );
+
+        return;
+
+        void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )
+        {
+            var studio = OpenComposedStudio( services =>
+            {
+                foreach ( var ( page, _ ) in pages )
+                {
+                    services.AddRibbonGroup( page, "notes", 15,
+                        () => new( NavigationText.RibbonNotes, 1, new RibbonButton( "show-notes", NavigationText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
+                }
+            } );
+            Execute( studio, workspace );
+            foreach ( var ( page, expected ) in pages )
+            {
+                var strip = ( RibbonStrip ) SelectRibbonPage( studio, page ).Content!;
+                var names = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
+                Check( names.SequenceEqual( expected ) );
+            }
+        }
+
+        // #647, 9a429d0c. Omit just the header and retain every group and command.
+        StudioWindow WithoutPage( StudioRibbonTab page ) => OpenComposedStudio( services =>
+        {
+            var ( registration, ribbon ) = services
+                .Select( entry => ( Entry: entry, Ribbon: ( entry.ImplementationInstance as WorkspaceRibbonFactory )?.Invoke( UiText.Lookup ) ) )
+                .Single( item => item.Ribbon?.Page.Tab == page );
+            services.Remove( registration );
+            foreach ( var section in ribbon!.Sections )
+            {
+                services.AddSingleton( section );
+            }
+        } );
     }
 }

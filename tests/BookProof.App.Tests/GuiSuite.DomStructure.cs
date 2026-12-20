@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
             void ChoosingSelects( Action choose, string start, string end, string[] path, string chosen )
             {
                 choose();
-                Pump( studio.DomStructureTask );
+                Pump( studio.WhenIdleAsync() );
                 Dispatcher.UIThread.RunJobs();
                 code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
                 Check( Selects( start, end ) && Crumbs().SequenceEqual( path ),

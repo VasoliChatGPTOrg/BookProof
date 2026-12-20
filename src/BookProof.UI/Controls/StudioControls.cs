@@ -16,6 +16,28 @@ public sealed record ViewChoice<T>( T Value, string Caption )
 
 public static class StudioControls
 {
+    /// <summary>
+    /// Makes a choice field as wide as its longest choice in its current font, in the interface language, so
+    /// that no choice is cut off and choosing another one does not move nearby controls.
+    /// </summary>
+    public static void FitChoice( ComboBox choice )
+    {
+        const double choiceButtonWidth = 32;
+        var probe = new TextBlock
+        {
+            FontSize = choice.FontSize,
+            FontFamily = choice.FontFamily,
+            FontWeight = choice.FontWeight
+        };
+        var widest = choice.Items.Select( option => option?.ToString() ?? "" ).Max( caption =>
+        {
+            probe.Text = caption;
+            probe.Measure( Size.Infinity );
+            return probe.DesiredSize.Width;
+        } );
+        choice.MinWidth = Math.Ceiling( widest + choice.Padding.Left + choice.Padding.Right + choice.BorderThickness.Left + choice.BorderThickness.Right + choiceButtonWidth );
+    }
+
     public static T RegisterControl<T>( INameScope names, string name, T control ) where T : Control
     {
         control.Name = name;
@@ -249,6 +271,17 @@ public static class StudioControls
         return s;
     }
 
+    /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>
+    public static StackPanel Column( params Control[] controls )
+    {
+        var panel = new StackPanel
+        {
+            Classes = { StudioClasses.RibbonStack }
+        };
+        panel.Children.AddRange( controls );
+        return panel;
+    }
+
     public static Border Surface( Control control ) => new()
     {
         Classes = { StudioClasses.Surface },
@@ -328,5 +361,18 @@ public static class StudioControls
         var geometries = root.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
             i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
         return new( geometries, root.GetProperty( "grid" ).GetDouble(), root.GetProperty( "strokeWidth" ).GetDouble() );
+    }
+
+    /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>
+    public static Button PanelAction( INameScope names, string name, string label, Action run )
+    {
+        var button = RegisterControl( names, name, new Button
+        {
+            Content = label,
+            Classes = { StudioClasses.Command }
+        } );
+        Describe( button, label );
+        button.Click += ( _, _ ) => run();
+        return button;
     }
 }

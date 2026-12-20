@@ -1,477 +1,76 @@
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
 using Vipl.BookProof.Automation.Localization;
 
 namespace Vipl.BookProof.App;
 
-/// <summary>
-/// The Automation panel of the Automation workspace (#598, the UI of the #469 plan): the ordered stages of the window's plan,
-/// each one set of text, CSS or HTML rules edited in its own rule editor; a dry run over copies of the Revision with its
-/// progress and Cancel; what each stage did, the documents the plan changes and each one's exact line comparison; and Apply
-/// of the chosen stages as one undoable step through the session's guarded automation path. The plan is saved with the project
-/// and exported or imported as a plan file; nothing changes the book before Apply.
-/// </summary>
 public sealed partial class StudioWindow
 {
-    private const string AutomationPane = "automation";
+    private AutomationPanel PlanPanel => field ??= new( new AutomationPanelHost( this ), _names, Events );
 
-    private ListBox? _automationStages;
-    private ListBox? _automationResults;
-    private ListBox? _automationScope;
-    private TextBlock? _automationScopeHeading;
+    private AutomationSession? Automation => SessionParticipants?.Find<AutomationSession>();
 
-    /// <summary>Entered while the panel shows the chosen stage's scope, so showing it is not read back as an edit.</summary>
-    private readonly SuppressionScope _showingAutomationScope = new();
-    private ListBox? _automationFiles;
-    private TextBlock? _automationState;
-    private SelectableTextBlock? _automationComparison;
-    private Control[] _automationStageButtons = [];
-    private Button? _automationCancel;
+    internal AutomationPlan AutomationPlan => PlanPanel.AutomationPlan;
 
-    private AutomationSession? Automation => _sessionScope?.Find<AutomationSession>();
+    internal AutomationPreview? ShownAutomationPreview => PlanPanel.ShownAutomationPreview;
 
-    internal AutomationPlan AutomationPlan => Automation?.Plan ?? new( [] );
+    private sealed class AutomationPanelHost( StudioWindow window ) : IAutomationPanelHost
+    {
+        public AutomationSession? Current => window.Automation;
 
-    internal AutomationPreview? ShownAutomationPreview => Automation?.Preview;
+        public EditingSession Editing => window.Session;
+
+        public bool IsClosed => window._closed;
+
+        public Button Command( string id, string label, string icon ) => window.Cmd( id, label, icon );
+
+        public void UpdateCommands() => window.UpdateAutomationCommands();
+
+        public bool CommandRefused( string id ) => window.CommandRefused( id );
+
+        public string? RevisionUnavailable() => window.RevisionUnavailable();
+
+        public void Report( string message ) => window.GlobalStatus.Text = message;
+
+        public PreparationReviews Reviews => window.Reviews;
+
+        public Task<string?> PickPlanAsync() => window.PickLiveAsync( AutomationText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] );
+
+        public Task<ImmutableArray<byte>> ReadPlanAsync( string path, CancellationToken cancellation ) => window.Storage.ReadResourceAsync( path, cancellation );
+
+        public Task<string?> SavePlanPathAsync() => window.SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern );
+
+        public Task WritePlanAsync( AutomationPlan plan, string path ) => window.Storage.WriteAutomationPlanAsync( plan, path, window.ProtectedFileInputs() );
+
+        public Task RefreshEditorsAsync() => window.RefreshAfterDraftEditAsync();
+    }
 
     private void ResetAutomationPanel()
     {
-        if ( !_actionsAttached )
-            return;
-        _automationState?.Text = "";
-        ShowAutomationPanel();
+        if ( _actionsAttached )
+        {
+            PlanPanel.Reset();
+        }
     }
+
+    private void RefreshAutomation()
+    {
+        if ( PanelVisible( PanelToggles.AutomationPane ) )
+        {
+            PlanPanel.Refresh();
+        }
+        else
+        {
+            UpdateAutomationCommands();
+        }
+    }
+
+    private void UpdateAutomationCommands() => UpdateCommandAvailability( _automationCommands );
 
     private ImmutableArray<string> _automationCommands = [];
 
     private void RegisterAutomationCommands()
     {
-        AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => Automation?.ChosenStages( SelectedResultRows ).Length > 0, UiText.Lookup );
-        _automationCommands = commands.Register( _commandRouter, RunAutomationDryRunAsync, ApplyAutomationPlanAsync, ImportAutomationPlanAsync, ExportAutomationPlanAsync );
-    }
-
-    private StackPanel AutomationPanelContent()
-    {
-        _automationStages = RegisterControl( _names, "StudioAutomationStages", RowList() );
-        Describe( _automationStages, UiText.AutomationStages );
-        _automationStages.SelectionChanged += ( _, _ ) => ShowAutomationPanel();
-        _automationStageButtons =
-        [
-            PanelButton( "StudioAutomationAddText", UiText.AutomationAddTextStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Text ) ),
-            PanelButton( "StudioAutomationAddCss", UiText.AutomationAddCssStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Css ) ),
-            PanelButton( "StudioAutomationAddHtml", UiText.AutomationAddHtmlStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Html ) ),
-            PanelButton( "StudioAutomationAddMove", UiText.AutomationAddMoveStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Move ) ),
-            PanelButton( "StudioAutomationEdit", UiText.AutomationEditStage, () => _ = EditChosenAutomationStageAsync() ),
-            PanelButton( "StudioAutomationUp", AutomationText.TransformRuleMoveUp, () => MoveChosenAutomationStage( - 1 ) ),
-            PanelButton( "StudioAutomationDown", AutomationText.TransformRuleMoveDown, () => MoveChosenAutomationStage( 1 ) ),
-            PanelButton( "StudioAutomationToggle", UiText.AutomationToggleStage, ToggleChosenAutomationStage ),
-            PanelButton( "StudioAutomationRemove", UiText.AutomationRemoveStage, RemoveChosenAutomationStage )
-        ];
-        _automationScope = RegisterControl( _names, "StudioAutomationScope", new ListBox
-        {
-            SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle
-        } );
-        Describe( _automationScope, UiText.AutomationStageScope );
-        _automationScope.SelectionChanged += ( _, _ ) => ScopeChosenAutomationStage();
-        _automationScopeHeading = Heading( UiText.AutomationStageScope );
-        _automationState = RegisterControl( _names, "StudioAutomationState", new TextBlock
-        {
-            TextWrapping = TextWrapping.Wrap,
-            Classes = { StudioClasses.Muted }
-        } );
-        _automationCancel = PanelButton( "StudioAutomationCancel", ControlsText.Cancel, CancelAutomationRun );
-        _automationResults = RegisterControl( _names, "StudioAutomationResults", RowList() );
-        _automationResults.SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle;
-        Describe( _automationResults, UiText.AutomationStageResults );
-        _automationResults.SelectionChanged += ( _, _ ) => UpdateAutomationCommands();
-        _automationFiles = RegisterControl( _names, "StudioAutomationFiles", RowList() );
-        Describe( _automationFiles, UiText.AutomationChangedDocuments );
-        _automationFiles.SelectionChanged += ( _, _ ) => ShowAutomationComparison();
-        _automationComparison = RegisterControl( _names, "StudioAutomationComparison", new SelectableTextBlock
-        {
-            FontFamily = Mono,
-            TextWrapping = TextWrapping.NoWrap
-        } );
-        Describe( _automationComparison, UiText.AutomationComparison );
-        var ( changesHeading, changes, noLongerProposed ) = AutomationChangeControls();
-        var panel = new StackPanel
-        {
-            Children =
-            {
-                // The buttons wrap in the narrow panel rather than being cut off.
-                Heading( UiText.AutomationStages ),
-                _automationStages,
-                Wrap( _automationStageButtons ),
-                _automationScopeHeading,
-                _automationScope,
-                Wrap( Cmd( AutomationCommands.DryRun, UiText.AutomationDryRun, "skip" ), _automationCancel, Cmd( AutomationCommands.Apply, UiText.AutomationApply, "apply-next" ) ),
-                _automationState,
-                Heading( UiText.AutomationResultsHeading ),
-                _automationResults,
-                changesHeading,
-                changes,
-                noLongerProposed,
-                Heading( UiText.AutomationChangedDocuments ),
-                _automationFiles,
-                new ScrollViewer
-                {
-                    Content = _automationComparison,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-                    MaxHeight = StudioLayout.Number( "Automation.ComparisonHeight" )
-                },
-                Wrap( Cmd( AutomationCommands.Import, UiText.AutomationImport, "download" ), Cmd( AutomationCommands.Export, UiText.AutomationExport, "upload" ) )
-            }
-        };
-        panel.AttachedToVisualTree += ( _, _ ) => ShowAutomationPanel();
-        return panel;
-
-        static ListBox RowList() => new()
-        {
-            ItemTemplate = new FuncDataTemplate<ViewChoice<int>?>( ( option, _ ) => new TextBlock
-            {
-                Text = option?.Caption ?? "",
-                TextWrapping = TextWrapping.Wrap
-            } )
-        };
-    }
-
-    /// <summary>Shows the plan, the last dry run and which stage buttons apply to the chosen stage.</summary>
-    private void ShowAutomationPanel()
-    {
-        if ( _automationStages is null || _automationResults is null || _automationFiles is null || _automationState is null )
-            return;
-        var chosen = _automationStages.SelectedIndex;
-        var stages = AutomationPlan.Stages;
-        if ( !stages.Select( AutomationStageRow ).SequenceEqual( _automationStages.Items.OfType<ViewChoice<int>>() ) )
-        {
-            _automationStages.ItemsSource = stages.Select( ( stage, index ) => new ViewChoice<int>( index, AutomationStageRow( stage, index ).Caption ) ).ToArray();
-            _automationStages.SelectedIndex = Math.Min( chosen, stages.Length - 1 );
-        }
-
-        var selected = _automationStages.SelectedIndex;
-        var running = Automation?.Running == true;
-        var room = Automation?.CanAddStage == true;
-        bool[] enabled = [ room, room, room, room, selected >= 0, selected > 0, selected >= 0 && selected < stages.Length - 1, selected >= 0, selected >= 0 ];
-        foreach ( var ( button, on ) in _automationStageButtons.Zip( enabled ) )
-        {
-            button.IsEnabled = on && !running;
-        }
-
-        _automationCancel!.IsEnabled = running;
-        ShowAutomationScope( selected >= 0 ? stages[ selected ] : null );
-        var preview = ShownAutomationPreview;
-        var results = preview?.Stages.Select( stage => new ViewChoice<int>( stage.Number, AutomationResultRow( stage ) ) ).ToArray() ?? [];
-        if ( !results.SequenceEqual( _automationResults.Items.OfType<ViewChoice<int>>() ) )
-        {
-            _automationResults.ItemsSource = results;
-            foreach ( var row in results.Where( row => preview!.Stages[ row.Value - 1 ] is { Ran: true, Changes: > 0 } ) )
-            {
-                _automationResults.Selection.Select( row.Value - 1 );
-            }
-
-            ShowAutomationFiles( preview );
-        }
-
-        ShowAutomationChanges( preview );
-        ShowAutomationComparison();
-        UpdateAutomationCommands();
-    }
-
-    /// <summary>Enables each automation command wherever it is placed while it is available.</summary>
-    private void UpdateAutomationCommands() => UpdateCommandAvailability( _automationCommands );
-
-    private static ViewChoice<int> AutomationStageRow( AutomationStage stage, int index ) => new( index,
-        UiText.Format( stage.Enabled ? UiText.AutomationStageRow : UiText.AutomationStageRowOff,
-            index + 1,
-            stage.Name,
-            AutomationKindTitle( stage.Kind ),
-            stage.Kind switch
-            {
-                AutomationStageKind.Css => stage.CssRules!.Rules.Length,
-                AutomationStageKind.Html => stage.HtmlRules!.Rules.Length,
-                AutomationStageKind.Move => 1,
-                _ => stage.TextRules!.Rules.Length
-            } ) );
-
-    private static string AutomationResultRow( AutomationStageResult stage ) => stage switch
-    {
-        { Refusal: { } refusal } => UiText.Format( UiText.AutomationResultRefused, stage.Number, stage.Name, refusal ),
-        { Ran: false } => UiText.Format( UiText.AutomationResultSkipped, stage.Number, stage.Name ),
-        _ => UiText.Format( UiText.AutomationResultRan, stage.Number, stage.Name, stage.Changes, stage.ChangedPaths.Length )
-    };
-
-    private static string AutomationKindTitle( AutomationStageKind kind ) => kind switch
-    {
-        AutomationStageKind.Css => AutomationText.AutomationKindCss,
-        AutomationStageKind.Html => AutomationText.AutomationKindHtml,
-        AutomationStageKind.Move => UiText.AutomationKindMove,
-        _ => AutomationText.AutomationKindText
-    };
-
-    /// <summary>The changed lines of the chosen document as the whole plan leaves it, with their line numbers before and after.</summary>
-    private void ShowAutomationComparison()
-    {
-        if ( _automationComparison is null )
-            return;
-        if ( ShownAutomationPreview is not { } preview || _automationFiles?.SelectedItem is not ViewChoice<int> row || row.Value >= preview.Files.Length )
-        {
-            _automationComparison.Text = "";
-            return;
-        }
-
-        _automationComparison.Text = ChangedLines.Of( preview.Files[ row.Value ] );
-    }
-
-    private IReadOnlyList<int> SelectedResultRows => _automationResults?.Selection.SelectedIndexes ?? [];
-
-    private int SelectedAutomationStage => _automationStages?.SelectedIndex ?? - 1;
-
-    private void ShowAutomationChange( AutomationPlan plan, int selected, string status )
-    {
-        if ( _closed || !ReferenceEquals( Automation?.Plan, plan ) )
-            return;
-        _automationState?.Text = UiText.AutomationDryRunRequired;
-        ShowAutomationPanel();
-        _automationStages?.SelectedIndex = selected;
-        GlobalStatus.Text = status;
-    }
-
-    private Task EditChosenAutomationStageAsync() => SelectedAutomationStage is >= 0 and var index && index < AutomationPlan.Stages.Length
-        ? EditAutomationStageAsync( index, AutomationPlan.Stages[ index ].Kind )
-        : Task.CompletedTask;
-
-    /// <summary>
-    /// Edits the rules of a stage, or of a new stage of a kind, in that kind's rule editor. Its dry run reads the Revision as it
-    /// stands; the rules it returns replace the stage's and nothing is applied.
-    /// </summary>
-    private async Task EditAutomationStageAsync( int? index, AutomationStageKind kind )
-    {
-        if ( RevisionUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
-            return;
-        }
-
-        if ( Automation is not { } automation )
-            return;
-        var change = await automation.EditStageAsync( index, stage => ChooseStageRulesAsync( kind, stage ) );
-        if ( change is not null )
-        {
-            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( UiText.AutomationStageKept, change.Stage.Name ) );
-        }
-    }
-
-    private async Task<AutomationStage?> ChooseStageRulesAsync( AutomationStageKind kind, AutomationStage? stage )
-    {
-        var session = Session;
-        ImmutableArray<string> documents = [ .. session.Project.After!.AllDocuments.Select( document => document.Path ) ];
-        var name = stage?.Name ?? UiText.Format( UiText.NumberedName, AutomationKindTitle( kind ), AutomationPlan.Stages.Length + 1 );
-        return kind switch
-        {
-            AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles,
-                !session.Project.Profile.AllowInlineStyles ) ) is { } css
-                ? AutomationStage.Of( name, css.Rules )
-                : null,
-            AutomationStageKind.Move => await Dialogs.MoveElementsAsync( this, new( session.PreviewHtmlMoveAsync, stage?.MoveRule, true ) ) is { } move
-                ? AutomationStage.Of( name, move.Rule with
-                {
-                    Name = name
-                } )
-                : null,
-            AutomationStageKind.Html => await Dialogs.HtmlRulesAsync( this, new( stage?.HtmlRules ?? HtmlTransformRuleSet.Empty, documents, session.PreviewHtmlTransformsAsync, true, RuleFiles ) ) is { } html
-                ? AutomationStage.Of( name, html.Rules )
-                : null,
-            _ => await Dialogs.TransformRulesAsync( this, new( stage?.TextRules ?? TransformRuleSet.Empty, stage is null, documents, session.PreviewTextTransformsAsync, true, RuleFiles ) ) is { } text
-                ? AutomationStage.Of( name, text.Rules )
-                : null
-        };
-    }
-
-    private void MoveChosenAutomationStage( int step )
-    {
-        if ( Automation?.MoveStage( SelectedAutomationStage, step ) is { } change )
-        {
-            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( UiText.AutomationStageMoved, change.Stage.Name, change.Selected + 1 ) );
-        }
-    }
-
-    /// <summary>
-    /// Lists the content documents the chosen stage may be limited to (#598), its scope chosen; none chosen means every content
-    /// document. The list is hidden while no stage is chosen.
-    /// </summary>
-    private void ShowAutomationScope( AutomationStage? stage )
-    {
-        _automationScope!.IsVisible = _automationScopeHeading!.IsVisible = stage is not null;
-        if ( stage is null )
-            return;
-        using ( _showingAutomationScope.Enter() )
-        {
-            string[] documents = [ .. Session.Project.After?.Documents.Select( document => document.Path ) ?? [] ];
-            if ( !documents.SequenceEqual( _automationScope.Items.OfType<string>() ) )
-            {
-                _automationScope.ItemsSource = documents;
-            }
-
-            _automationScope.SelectedItems!.Clear();
-            foreach ( var path in stage.Scope.Where( documents.Contains ) )
-            {
-                _automationScope.SelectedItems.Add( path );
-            }
-        }
-    }
-
-    /// <summary>Limits the chosen stage to the documents chosen in its scope list, or to every content document when none is chosen.</summary>
-    private void ScopeChosenAutomationStage()
-    {
-        if ( _showingAutomationScope.Suppressed || _automationScope?.SelectedItems is not { } selected )
-            return;
-        if ( Automation?.ScopeStage( SelectedAutomationStage, selected.OfType<string>() ) is not { } change )
-            return;
-        var stage = change.Stage;
-        ShowAutomationChange( change.Plan,
-            change.Selected,
-            stage.Scope.IsEmpty ? UiText.Format( UiText.AutomationStageEveryDocument, stage.Name )
-            : UiText.Format( UiText.AutomationStageScoped, stage.Name, stage.Scope.Length ) );
-    }
-
-    private void ToggleChosenAutomationStage()
-    {
-        if ( Automation?.ToggleStage( SelectedAutomationStage ) is { } change )
-        {
-            var stage = change.Stage;
-            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( stage.Enabled ? UiText.AutomationStageOn : UiText.AutomationStageOff, stage.Name ) );
-        }
-    }
-
-    private void RemoveChosenAutomationStage()
-    {
-        if ( Automation?.RemoveStage( SelectedAutomationStage ) is { } change )
-        {
-            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( UiText.AutomationStageRemoved, change.Stage.Name ) );
-        }
-    }
-
-    /// <summary>
-    /// Runs the enabled stages over copies of the Revision with its valid drafts, reporting each stage as it starts; Cancel stops
-    /// the run between stages or inside one. The book, its drafts and the history stay as they were whatever the outcome.
-    /// </summary>
-    private async Task RunAutomationDryRunAsync()
-    {
-        if ( CommandRefused( AutomationCommands.DryRun ) || Automation is not { } automation )
-            return;
-        string outcome;
-        try
-        {
-            var preview = await automation.PreviewAsync( Started, step =>
-                _automationState!.Text = UiText.Format( UiText.AutomationDryRunStage, step.Stage, step.StageCount, step.Name ) );
-            if ( preview is null || !ReferenceEquals( preview, ShownAutomationPreview ) )
-                return;
-            outcome = preview.Refusal is { } refusal ? UiText.Format( UiText.AutomationDryRunRefused, refusal )
-                : UiText.Format( UiText.AutomationDryRunSummary, preview.Stages.Count( stage => stage.Ran ), preview.Stages.Sum( stage => stage.Changes ), preview.Files.Length );
-        }
-        catch ( BookOperationRefusedException refused )
-        {
-            outcome = refused.Message;
-        }
-
-        if ( ReferenceEquals( automation, Automation ) )
-        {
-            ShowAutomationOutcome( outcome );
-        }
-        return;
-
-        void Started()
-        {
-            _automationState!.Text = UiText.AutomationDryRunStarting;
-            ShowAutomationPanel();
-        }
-    }
-
-    private void CancelAutomationRun()
-    {
-        if ( Automation is not { Running: true } automation )
-            return;
-        automation.Cancel();
-        ShowAutomationOutcome( UiText.AutomationDryRunCanceled );
-    }
-
-    private void ShowAutomationOutcome( string outcome )
-    {
-        _automationState!.Text = outcome;
-        GlobalStatus.Text = outcome;
-        ShowAutomationPanel();
-    }
-
-    /// <summary>
-    /// Writes the chosen stages of the shown dry run as one undoable step. The session reruns a choice that leaves stages out,
-    /// and refuses a preview of another session or of a Revision changed since, writing nothing.
-    /// </summary>
-    private Task ApplyAutomationPlanAsync() => _sourceEdits.RunAsync( async work =>
-    {
-        if ( CommandRefused( AutomationCommands.Apply ) || Automation is not { } automation )
-            return;
-        try
-        {
-            var result = await automation.ApplyAsync( SelectedResultRows, work.Token );
-            if ( result is not { } applied || !work.IsCurrent || !ReferenceEquals( automation, Automation ) )
-                return;
-            _automationState!.Text = UiText.AutomationDryRunRequired;
-            if ( applied.Files == 0 )
-            {
-                GlobalStatus.Text = UiText.TransformRulesNothingWritten;
-                return;
-            }
-
-            // Rebuilding the editors cancels the completed source workflow. The document view
-            // still owns the confirmation unless it or the plan was replaced during refresh.
-            await RefreshAfterDraftEditAsync();
-            if ( ReferenceEquals( automation, Automation ) && ReferenceEquals( applied.Plan, automation.Plan ) )
-            {
-                GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, applied.Stages, applied.Files );
-            }
-        }
-        catch ( BookOperationRefusedException refused )
-        {
-            if ( work.IsCurrent && ReferenceEquals( automation, Automation ) )
-            {
-                GlobalStatus.Text = refused.Message;
-            }
-        }
-        finally
-        {
-            if ( ReferenceEquals( automation, Automation ) )
-            {
-                ShowAutomationPanel();
-            }
-        }
-    } );
-
-    private async Task ImportAutomationPlanAsync()
-    {
-        if ( Automation is not { } automation )
-            return;
-        var result = await automation.ImportPlanAsync( () => PickLiveAsync( UiText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] ), Storage.ReadResourceAsync );
-        if ( result is null )
-            return;
-        if ( result.Refusal is { } refusal )
-        {
-            GlobalStatus.Text = UiText.Format( UiText.AutomationNotImported, result.FileName, refusal );
-            return;
-        }
-
-        var plan = result.Plan;
-        ShowAutomationChange( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, result.FileName ) );
-    }
-
-    private async Task ExportAutomationPlanAsync()
-    {
-        if ( CommandRefused( AutomationCommands.Export ) || Automation is not { } automation )
-            return;
-        var result = await automation.ExportPlanAsync( () => SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern ),
-            ( plan, path ) => Storage.WriteAutomationPlanAsync( plan, path, ProtectedFileInputs() ) );
-        if ( result is not null )
-        {
-            GlobalStatus.Text = result.Refusal ?? UiText.Format( UiText.AutomationExported, result.Plan.Stages.Length, result.FileName );
-        }
+        ContentRefreshing += RefreshAutomation;
+        AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => Automation?.ChosenStages( PlanPanel.SelectedResultRows ).Length > 0, UiText.Lookup );
+        _automationCommands = commands.Register( _commandRouter, PlanPanel.DryRunAsync, () => _sourceEdits.RunAsync( PlanPanel.ApplyAsync ), PlanPanel.ImportPlanAsync, PlanPanel.ExportPlanAsync );
     }
 }

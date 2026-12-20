@@ -44,7 +44,7 @@ public sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Html
         {
             Operation = HtmlElementOperations.Parse( text )
         } );
-        Compose( AutomationText.PrintCommandHtmlRules,
+        Compose( ControlsText.PrintCommandHtmlRules,
             AutomationText.HtmlRulesHelp,
             request.Rules.Rules.IsEmpty,
             Labeled( AutomationText.TransformRuleName, NameField ),

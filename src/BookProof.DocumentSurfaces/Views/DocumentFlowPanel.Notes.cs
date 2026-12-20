@@ -26,6 +26,20 @@ public sealed partial class DocumentFlowPanel
         }
     } = ( AnnotationMargin.None, 0 );
 
+    /// <summary>Places each note of a rendered document beside the first block of its text and sizes the note margins.</summary>
+    public void AddNotes( RenderedDesignDocument document, IEnumerable<AnnotationSpan> spans, AnnotationDisplay display, Func<string, IBrush> brush )
+    {
+        foreach ( var span in spans.Where( span => !string.IsNullOrWhiteSpace( span.Annotation.Note ) ).DistinctBy( span => span.Annotation.Id ) )
+        {
+            if ( document.Blocks.GetValueOrDefault( span.BlockIndex ) is { } block )
+            {
+                MarginNotes.Add( new( block, span.Annotation.Note!, brush( span.Annotation.Color ) ) );
+            }
+        }
+
+        NoteMargin = ( display.Shown ? display.Margin : AnnotationMargin.None, display.MarginWidth );
+    }
+
     public int NotesDrawn { get; private set; }
 
     private double LeftNoteMargin => MarginNotes.Count > 0 && NoteMargin.Side is AnnotationMargin.Left or AnnotationMargin.Both ? NoteMargin.Width : 0;

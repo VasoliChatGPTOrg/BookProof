@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Navigation;
@@ -91,10 +92,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
                     break;
             }
 
-            _inputs.Add( new( side, path, buffer?.Draft ?? book.GetResourceSource( path ), !session.CanEditSource( side, path ) )
-            {
-                RequireXhtml = book.IsEpub && document is not null
-            } );
+            _inputs.Add( SourceSearch.CaptureInput( session, side, path, readOnly: false ) );
         }
         catch ( Exception error ) when ( error is ArgumentException or DecoderFallbackException or InvalidDataException )
         {

@@ -18,10 +18,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(AppSources)**/*.cs" Exclude="$(AppSources)bin/**;$(AppSources)obj/**;$(AppSources)Program.cs;$(AppSources)App.Desktop.cs;$(AppSources)Startup/DistributionVerification.cs" Link="App/%(RecursiveDir)%(Filename)%(Extension)" />
-    <!-- No single-view head keeps secrets across sessions; Startup/PlatformCredentialStores.SingleView.cs says so. -->
-    <Compile Remove="$(AppSources)Startup/Credentials/**" />
-    <!-- No single-view head carries the print engine; Print/PrintEngine.SingleView.cs says so. -->
-    <Compile Remove="$(AppSources)Print/PrintEngine.cs" />
     <AvaloniaXaml Include="$(AppSources)**/*.axaml" Exclude="$(AppSources)bin/**;$(AppSources)obj/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <AvaloniaResource Include="$(AppSources)Assets/**" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(AppSources)Localization/*.resx" Link="Localization/%(Filename)%(Extension)" />

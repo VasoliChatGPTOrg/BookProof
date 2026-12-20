@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../../src/BookProof.Projection/BookProof.Projection.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
+    <Compile Include="../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs" Link="ComparisonFixtures.cs" />
+    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../../src/BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="../../src/BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.RichContent" ProjectPath="../../src/BookProof.RichContent/BookProof.RichContent.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <None Include="../../samples/revision.epub;../../samples/original.html" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

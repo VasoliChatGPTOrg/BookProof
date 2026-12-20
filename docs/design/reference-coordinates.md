@@ -102,7 +102,9 @@ unplaces every coordinate: the anchors described the previous text and are not r
 The library is stored in the project archive (and therefore in the recovery copy) as `references.json`, written with a
 source-generated `System.Text.Json` context: camelCase members, enums as names, indented, null members left out, arrays in
 library order. The same library always writes the same bytes. Format version 1 is the first (#606); version 2 (#607) adds the
-optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`.
+optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`;
+version 4 (#686) adds the optional `identifier` of a source. A version 3 entry is read as version 4 without identifiers, and a version 1,
+2 or 3 entry that writes an `identifier` is refused as invalid rather than adopted.
 A version 1 or 2 entry is read as version 3, every coordinate on the revision (the only text an anchor could name then) and no
 correspondence, and written as version 3; a version 1 entry with a `provenance` member, and a version 1 or 2 entry with a `side` or
 `correspondences` member, is refused as invalid rather than adopted. `schemaVersion` is read first,
@@ -173,7 +175,9 @@ read.
 - **Placement** (`ScanMarkerPlacements`): a marker is anchored by the first six words after it (at least three; markers directly
   following it, such as B33 after A19, are skipped), matched in order ignoring case, punctuation and line breaks in the innermost
   elements with an ID. Text that is not found, occurs more than once or lies in no named element leaves the coordinate unplaced
-  and the reason is reported; capture does not add IDs.
+  and the reason is reported; capture does not add IDs. An import reads the revision once (`ScanMarkerIndex`, #686): each document's
+  text, body text and named elements with their named ancestors, so a document without the words is skipped and the innermost named
+  elements are found without comparing every pair.
 - **Import** (`ReferenceCapture.Import`): each marker becomes a coordinate with its provenance unless a coordinate already records
   the same scan page and evidence (`AlreadyCaptured`), or a coordinate of the scheme already stands at the same place: with the same
   reading it is `Confirmed` (as after a replacement scan of the same edition), with another it is a `Conflict` left for a person;
@@ -181,12 +185,31 @@ read.
 - **Verification and correction**: `Verify` makes a coordinate verified and dismisses its alternatives; `Correct` replaces its label
   with one the scheme accepts and makes it verified; `Assign` adds a verified label by hand on a scan page, unplaced or at an anchor.
   Each is one Undo step through `ChangeReferences`; the evidence that was read always stays.
+- **Caret and page markers (#686)**: `ReferenceCaretAnchors.At` anchors a place of a committed source (the editor caret) by the first
+  words of the visible text after it in the innermost element with an ID, at their offset in that element's text; a caret inside a tag,
+  without following text, outside named elements or in a repeated ID is reported, and a pending draft is refused. `ReferencePageMarkers
+  .Capture` turns the page-break markers and page-list targets a book already carries (#435 `SourcePages`) into observed coordinates of
+  a chosen scheme on the revision or the original, anchored after each marker, with the label as written as evidence; it adds nothing
+  twice, confirms or reports a conflict at an occupied place, keeps unplaceable pages unplaced and reports labels the scheme cannot read.
+  `SourceCoordinateWorkbench.AssignAtCaret` (either side, on the shown scan page) and `ImportPageMarkersAsync` commit them as one Undo
+  step; the dialog does not offer them yet.
 - **GUI**: the `source-coordinates` command (command search, a revision with a loaded scan) opens the Source coordinates dialog. It
   defines a scheme for the scan's edition (a prefix such as A or B, or no prefix for printed page numbers), imports the chosen
   scheme's markers off the UI thread, lists each coordinate with its certainty, other readings, PDF and printed page, misread
   evidence and place, verifies, corrects and adds labels, and opens a coordinate on its scan page with its anchored text selected in
   Code.
 
+
+### OCR for image-only scans (#686)
+
+The owner chose Tesseract (2026-12-18). `TesseractOcr` runs the `tesseract` command-line program found only in a system location
+(`/usr/bin`, `/usr/local/bin`, `/opt/homebrew/bin`, or `Program Files\Tesseract-OCR` on Windows; never through PATH) with the page image on
+standard input and hOCR on standard output, under a two-minute limit per page. `HocrReader` reads the hOCR without resolving its DTD into
+the page text and every word with its box as fractions of the page image and its confidence: the scan rectangle evidence of an image-only
+page. `ScanOcrFallback.CompleteAsync` reads only pages without a text layer and lists the pages it could not read; a page with text keeps
+it. `SourceCoordinateWorkbench.Ocr` gives scan import the engine, a page renderer and the Tesseract languages (`deu+lat`); its status says
+how many pages OCR read, and without Tesseract an image-only scan is refused with that reason. The host still has to pass a page renderer
+and the language choice from its dialog.
 ## Navigation and export (#608)
 
 Issue [#608](https://github.com/VasoliChatGPTOrg/BookProof/issues/608) finds locators in the revision, cites selections by them and
@@ -236,10 +259,13 @@ Standards assessed:
   A canonical scheme (Stephanus, Bekker, a versification) is never a page list (`NotAPagination`); a book without a navigation
   document gets markers only (`NoNavigation`). Repeated or uncertain labels are written as readable markers without page semantics,
   an uncertain one showing every reading (`[B76 / B78]`), and coordinates that do not resolve are left out and counted.
-- `pageBreakSource` would identify the source by a unique identifier such as an ISBN; `ReferenceSource` holds no such identifier,
-  the Page Source Identification report is a Community Group report rather than a Recommendation, and its prefixed and unprefixed
-  forms are still disputed. Writing a guessed or free-text value would make an accessibility claim BookProof cannot back. A later
-  issue can add a source identifier and then write the property (and `pageNavigation`/`pageBreakMarkers` accessibility features).
+- **Page break source (#686, runner decision of 2026-12-18).** A source may state an `identifier`: a URN of the form `urn:isbn:`
+  (an ISBN-10 or ISBN-13 with a valid check digit, stored as ISBN-13 digits), `urn:oclc:` or `urn:uuid:` (`ReferenceSourceIdentifier`);
+  free text is refused. A reference export that writes the page list of a scheme whose source states one, into an EPUB 3 package, adds
+  `<meta property="a11y:pageBreakSource">` with that URN and the `schema:accessibilityFeature` values `pageNavigation` and
+  `pageBreakMarkers` (EPUB Accessibility 1.1), each once and before the end of the package metadata, leaving the rest of the package as
+  written. Without a page list, an identifier or an EPUB 3 package nothing of it is written, so no page source is claimed that the
+  library cannot back; `ReferenceExportReport.PageBreakSource` says which identifier was written.
 - Other schemes have no standard EPUB representation; TEI `milestone`/`refsDecl` and CTS URNs are not EPUB vocabulary. The visible
   bracketed label is the portable part; the two data attributes are BookProof's own, documented here, and only used to read the
   markers back. A marker's `title` names its scheme for readers that show titles.
@@ -247,6 +273,12 @@ Standards assessed:
   annotation; only the scheme ID, the labels and the scheme name. Marker IDs are new `bookproof-reference-N` IDs unused in the book.
 - `ReferenceExport.Read` reads the markers of an exported (or any) EPUB back in reading order with their page-break state; the page
   list reads back through `SourcePages` like any other.
+- **Range ends (#686).** An explicit range whose end anchor is written in the source as it reads gets an empty end marker right after
+  its last characters: a span with `data-reference-scheme` and `data-reference-end` (the label it ends), written as a tag pair, with no
+  visible text, label attribute or page-break semantics, since printed editions mark where a passage starts, not where it stops. The
+  report counts them (`RangeEnds`); a milestone gets none, because its end is the next marker. `Read` pairs each end marker with the
+  nearest earlier start of its scheme and label that has no end yet (`EndPath`, `EndId`), so the gap after a range survives a reopen;
+  an end marker without such a start is ignored.
 
 ### Application
 
@@ -255,6 +287,9 @@ scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced
 Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
 caret in the status bar (beside the source page and the rendered sheet; off by default and not persisted), and export the copy with
 or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
+`ReferenceLocatorRequest.OpenAsync` (and `ReferenceLocatorWorkbench.PrepareAsync`) places every scheme's coordinates off the UI thread
+once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
+remain and build their maps per operation.
 
 ## Edition comparison (#609)
 
@@ -290,6 +325,21 @@ its sources are the panes that workspace shows, each keeps its own role and stat
   synchronization held back, so no other pane follows and every pane keeps its own position, selection, zoom and mode. A source that
   changed since the comparison, a hidden pane or a document with a pending draft is reported and left as it is.
 
+- **Co-located labels (#686).** `ReferenceCorrespondences.Colocated` offers, for a locator, the certain labels of other schemes of the
+  same work anchored at the same place of the same text (A19 and B33 at one paragraph start); `EditionComparisonWorkbench.ConfirmColocated`
+  records an offered pair as a correspondence in one Undo step, with the reader's basis or the stated basis that both labels stand at one
+  place. Nothing is recorded without that confirmation, so the decision below stands.
+
+
+### Parallels between works (#686)
+
+A correspondence relates two schemes of **one** work (#609); a correspondence between works is still refused. A *parallel* (owner left
+the design to the runner, decision of 2026-12-18) is the separate relation for two works: a commentary passage and the text it explains,
+a translation of another work. `ReferenceCorrespondences.ConfirmParallel` records it with `Relation = Parallel`, its verified provenance
+and stated basis, only on an explicit confirmation; nothing infers it, and a parallel within one work is refused. It never maps one work's
+locators into the other: `ReferenceComparisons.Compare` lists it in `ReferenceComparison.Parallels`, apart from the equivalents, so it is
+neither matched in the witnesses nor counted as one-to-many. The `relation` member is part of version 4 of the entry; an earlier entry
+that states it is refused.
 ### Design decisions
 
 - **Correspondences are their own data referring to locators**, as reserved by #606, not coordinates and not a crosswalk table: a

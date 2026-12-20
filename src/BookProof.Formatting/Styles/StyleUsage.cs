@@ -23,7 +23,7 @@ public static class StyleUsage
         var counts = catalog.ToDictionary( style => style.Id, _ => 0, StringComparer.Ordinal );
         foreach ( var document in book.AllDocuments )
         {
-            foreach ( var ( id, _, _ ) in Uses( DesignDocument.GetBlocks( document.Dom ), catalog ) )
+            foreach ( var ( id, _, _ ) in Uses( DocumentBlocks.GetBlocks( document.Dom ), catalog ) )
             {
                 counts[ id ] ++;
             }

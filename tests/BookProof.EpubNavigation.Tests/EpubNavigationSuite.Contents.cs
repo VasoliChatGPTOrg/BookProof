@@ -1,0 +1,183 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
+using Xunit;
+
+namespace Vipl.BookProof.EpubNavigation.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.TableOfContentsEditing cases and assertions with their owner.
+public sealed partial class EpubNavigationSuite
+{
+    private static ( EditingSession Session, TocForm Form, ImmutableArray<TocRow> Rows ) OpenContents( Book book )
+    {
+        var session = RevisionSession( book );
+        var form = TableOfContents.Read( book );
+        return ( session, form, TableOfContents.Rows( book, form, form.Entries ) );
+    }
+
+    private static async Task UndoNavigationEditsAsync( EditingSession session, string expected )
+    {
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.Equal( expected, session.Project.After!.GetDocumentSource( "nav.xhtml" ) );
+    }
+
+    [ Fact( DisplayName = "The table of contents reads hierarchy, targets and spine order, rewrites only the toc list with original attributes and markup, refuses new broken entries and undoes as one step" ) ]
+    public async Task ReadsContents()
+    {
+        var book = await ContentsBook( ContentsNavigation );
+        var ( session, form, rows ) = OpenContents( book );
+        Assert.True( form.NavigationPath == "nav.xhtml" && form.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) ).SequenceEqual( new[]
+        {
+            ( "First chapter", "a.xhtml", 0 ), ( "Detail", "a.xhtml#detail", 1 ), ( "Second chapter", "b.xhtml", 0 )
+        } ) && rows.Select( row => row.SpineIndex ).SequenceEqual( new int?[] { 1, 1, 2 } ) && rows.All( row => row.Problem is null && !row.BeforePreviousInSpine ),
+            "The table of contents was not read with its hierarchy, targets and spine order" );
+        var reordered = TableOfContents.Rows( book, form, [ form.Entries[ 2 ], form.Entries[ 0 ] ] );
+        Assert.True( !reordered[ 0 ].BeforePreviousInSpine && reordered[ 1 ].BeforePreviousInSpine && reordered.All( row => !row.Blocking ), "An entry before the previous one in reading order was not marked" );
+        foreach ( var ( entries, problem ) in new ( TocEntry[], string )[]
+        {
+            ( [ .. form.Entries, new( "Missing", "missing.xhtml", 0 ) ], ErrorText.Format( BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded, "missing.xhtml" ) ),
+            ( [ .. form.Entries, new( "Fragment", "b.xhtml#nowhere", 0 ) ], ErrorText.Format( EpubNavigationErrors.TableOfContentsFragmentIsMissing, "nowhere", "b.xhtml" ) ),
+            ( [ .. form.Entries, new( "Extra", "extra.xhtml", 0 ) ], ErrorText.Format( EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine, "extra.xhtml" ) ),
+            ( [ .. form.Entries, new( "Remote", "https://example.com/", 0 ) ], BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan ),
+            ( [ .. form.Entries, new( " ", "b.xhtml", 0 ) ], EpubNavigationErrors.EnterATableOfContentsLabel ),
+            ( [ .. form.Entries, new( "Deep", "b.xhtml#section", 2 ) ], EpubNavigationErrors.TableOfContentsEntrySkipsALevel )
+        }
+
+        )
+        {
+            var version = session.ChangeVersion;
+            string? refusal = null;
+            try
+            {
+                await session.EditTableOfContentsAsync( form with
+                {
+                    Entries = [ .. entries ]
+                }, ct: TestContext.Current.CancellationToken );
+            }
+            catch ( InvalidDataException error )
+            {
+                refusal = error.Message;
+            }
+
+            Assert.True( refusal?.EndsWith( problem, StringComparison.Ordinal ) == true && session.ChangeVersion == version && session.Project.After!.GetDocumentSource( "nav.xhtml" ) == form.Source,
+                $"Expected the refusal '{problem}' but got '{refusal}'" );
+        }
+
+        await session.EditTableOfContentsAsync( form with
+        {
+            Entries = [ form.Entries[ 0 ], form.Entries[ 1 ], form.Entries[ 2 ] with
+        {
+            Label = "Chapter two"
+        }, new( "Section", "b.xhtml#section", 1 ) ]
+        },
+            ct: TestContext.Current.CancellationToken );
+        var written = session.Project.After!.GetDocumentSource( "nav.xhtml" );
+        var reread = TableOfContents.Read( session.Project.After! );
+        Assert.True( reread.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) ).SequenceEqual( new[]
+        {
+            ( "First chapter", "a.xhtml", 0 ), ( "Detail", "a.xhtml#detail", 1 ), ( "Chapter two", "b.xhtml", 0 ), ( "Section", "b.xhtml#section", 1 )
+        } ) && written.Contains( "<li class=\"part\"><a class=\"chapter-link\" href=\"a.xhtml\">First <em>chapter</em></a>", StringComparison.Ordinal ) && written.Contains( "<nav epub:type=\"toc\" id=\"toc\"><h1>Contents</h1>", StringComparison.Ordinal ) && written.Contains( "<ol class=\"toc-list\">", StringComparison.Ordinal ) && written.Contains( "<nav epub:type=\"landmarks\"><ol><li><a epub:type=\"bodymatter\" href=\"a.xhtml\">Start</a></li></ol></nav>", StringComparison.Ordinal ) && session.Dirty,
+            "The toc list was not rewritten with the original attributes, markup and other navs: " + written );
+        await session.EditTableOfContentsAsync( reread with
+        {
+            Entries = [ reread.Entries[ 0 ], reread.Entries[ 1 ], reread.Entries[ 2 ] ]
+        }, ct: TestContext.Current.CancellationToken );
+        Assert.True( TableOfContents.Read( session.Project.After! ).Entries.Length == 3, "An entry was not removed" );
+        await UndoNavigationEditsAsync( session, form.Source );
+        var stale = form with
+        {
+            Source = form.Source + " "
+        };
+        var staleRefusal = "";
+        try
+        {
+            await session.EditTableOfContentsAsync( stale, ct: TestContext.Current.CancellationToken );
+        }
+        catch ( InvalidOperationException error )
+        {
+            staleRefusal = error.Message;
+        }
+
+        Assert.True( staleRefusal == EpubNavigationErrors.TheTableOfContentsChangedBeforeItWasApplied, "A table of contents read from another source was applied" );
+    }
+
+    [ Fact( DisplayName = "A table of contents keeps problems it already had out of the way of unrelated changes" ) ]
+    public async Task PreservesExistingProblems()
+    {
+        var book = await ContentsBook( ContentsNavigation.Replace( "b.xhtml\">Second chapter", "missing.xhtml\">Second chapter", StringComparison.Ordinal ) );
+        var ( session, form, rows ) = OpenContents( book );
+        Assert.True( rows[ 2 ].Problem is not null && !rows[ 2 ].Blocking, "An existing broken entry blocked the table" );
+        await session.EditTableOfContentsAsync( form with
+        {
+            Entries = [ form.Entries[ 0 ] with
+        {
+            Label = "Renamed"
+        }, form.Entries[ 1 ], form.Entries[ 2 ] ]
+        },
+            ct: TestContext.Current.CancellationToken );
+        Assert.True( TableOfContents.Read( session.Project.After! ).Entries[ 0 ].Label == "Renamed", "An unrelated change was blocked by an existing problem" );
+    }
+
+    // Issue #435: source pages come from the EPUB page list and the page markers in reading order with the book's
+    // own labels; this protects Roman and repeated labels, entries that lead nowhere and locating a reading place.
+    [ Fact( DisplayName = "Source pages come from the page list and the page markers in reading order, keep Roman and repeated labels, count entries that lead nowhere and locate a reading place" ) ]
+    public async Task ResolvesSourcePages()
+    {
+        const string navigation = """
+                                          <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body>
+                                          <nav epub:type="toc" id="toc"><ol><li><a href="a.xhtml">First</a></li></ol></nav>
+                                          <nav epub:type="page-list"><ol>
+                                            <li><a href="b.xhtml#section">12</a></li>
+                                            <li><a href="a.xhtml#detail">xii</a></li>
+                                            <li><a href="a.xhtml#gone">13</a></li>
+                                            <li><a href="extra.xhtml#x">14</a></li>
+                                          </ol></nav>
+                                          </body></html>
+                                          """;
+        var book = await ContentsBook( navigation );
+        var set = SourcePages.Read( book );
+        Assert.True( set is { Origin: SourcePageOrigin.PageList, Unresolved: 2 } && set.Pages.Select( page => ( page.Label, page.Path, page.ElementId, page.Document ) ).SequenceEqual( [ ( "xii", "a.xhtml", "detail", 0 ), ( "12", "b.xhtml", "section", 1 ) ] ),
+            "The page list was not read in reading order: " + string.Join( "; ", set.Pages ) + " unresolved " + set.Unresolved );
+        // Markers the list does not name are pages too, with their own labels; a marker inside a paragraph keeps its exact place.
+        const string marked = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>A</title></head><body><h1>A</h1>" + "<p id='detail'>Detail <span epub:type='pagebreak' role='doc-pagebreak' id='p13' aria-label='xii'></span>continues <span role='doc-pagebreak' title='15'></span>here</p></body></html>";
+        var drafted = SourcePages.Read( book, path => path == "a.xhtml" ? marked : book.GetDocumentSource( path ) );
+        Assert.True( drafted.Pages.Select( page => page.Label ).SequenceEqual( [ "xii", "xii", "15", "12" ] ) && drafted.Pages[ 1 ].Offset == marked.IndexOf( "<span epub", StringComparison.Ordinal ) && drafted.Pages[ 2 ].ElementId is null && drafted.Pages[ 1 ].Offset < drafted.Pages[ 2 ].Offset,
+            "Markers of a draft were not read with repeated and nonconsecutive labels: " + string.Join( "; ", drafted.Pages ) );
+        Assert.True( SourcePages.Find( drafted.Pages, " XII " ).SequenceEqual( [ 0, 1 ] ) && SourcePages.Find( drafted.Pages, "13" ).IsEmpty && SourcePages.Find( drafted.Pages, " " ).IsEmpty,
+            "Pages are not found by their own labels" );
+        var pages = drafted.Pages;
+        Assert.True( SourcePages.Current( pages, 0, 0 ) == - 1 && SourcePages.Current( pages, 0, pages[ 1 ].Offset ) == 1 && SourcePages.Current( pages, 0, pages[ 2 ].Offset - 1 ) == 1 && SourcePages.Current( pages, 1, 0 ) == 2 && SourcePages.Current( pages, 2, 0 ) == 3,
+            "The page of a reading place is wrong" );
+        Assert.True( SourcePages.Neighbour( pages, 0, pages[ 1 ].Offset, true ) == 2 && SourcePages.Neighbour( pages, 0, pages[ 1 ].Offset, false ) == 0 && SourcePages.Neighbour( pages, 0, pages[ 0 ].Offset, false ) == - 1 && SourcePages.Neighbour( pages, 1, pages[ 3 ].Offset, true ) == - 1 && SourcePages.Neighbour( pages, - 1, - 1, true ) == 0,
+            "The next or previous page is wrong" );
+        // A book with neither a page list nor markers has no source pages; none are invented.
+        var none = SourcePages.Read( await ContentsBook( ContentsNavigation ) );
+        Assert.True( none is { Origin: SourcePageOrigin.None, Pages.IsEmpty: true, Unresolved: 0 }, "Source pages were invented for a book without any" );
+        var markersOnly = await ContentsBook( ContentsNavigation );
+        Assert.True( SourcePages.Read( markersOnly, path => path == "a.xhtml" ? marked : markersOnly.GetDocumentSource( path ) ) is { Origin: SourcePageOrigin.Markers, Pages.Length: 2 }, "Markers alone are not read as source pages" );
+    }
+
+    // #684 and #659. Preserve NavigationSuite.NotesOfABook, including all broken and cross-document references.
+    [ Fact( DisplayName = "The notes of a book list every reference with its note across documents, name missing notes and unidentified references, and add unreferenced notes" ) ]
+    public async Task ListsNoteReferences()
+    {
+        var book = await ContentsBook( ContentsNavigation );
+        const string open = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body>";
+        await book.ReplaceDocumentSourceAsync( "a.xhtml", open + "<p>One<a id='r1' epub:type='noteref' href='#n1'>1</a> lost<a id='r2' epub:type='noteref' href='#gone'>2</a> far<a id='r3' role='doc-noteref' href='b.xhtml#e1'>3</a> bare<a epub:type='noteref' href='#n1'>4</a></p>" + "<aside id='n1' epub:type='footnote'><p>First   note\n text</p></aside><aside id='alone' epub:type='footnote'><p>Nobody refers here</p></aside></body></html>", ct: TestContext.Current.CancellationToken );
+        await book.ReplaceDocumentSourceAsync( "b.xhtml", open + "<section epub:type='endnotes'><ol><li id='e1' epub:type='endnote'><p>" + new string( 'x', 200 ) + "</p></li></ol></section></body></html>", ct: TestContext.Current.CancellationToken );
+        var notes = BookNotes.Read( book );
+        Assert.True( notes.Select( note => ( note.Kind, note.Label, note.ReferenceId, note.NotePath, note.NoteId, note.Problem ) ).SequenceEqual( new[]
+        {
+            ( NoteKind.Footnote, "1", "r1", "a.xhtml", "n1", NoteProblem.None ),
+            ( NoteKind.Unknown, "2", "r2", null, null, NoteProblem.MissingNote ),
+            ( NoteKind.Endnote, "3", "r3", "b.xhtml", "e1", NoteProblem.None ),
+            ( NoteKind.Footnote, "4", null, "a.xhtml", "n1", NoteProblem.UnidentifiedReference ),
+            ( NoteKind.Footnote, "", null, "a.xhtml", "alone", NoteProblem.Unreferenced )
+        } ),
+            "Notes: " + string.Join( "; ", notes ) );
+        Assert.True( notes[ 0 ].Text == "First note text" && notes[ 0 ].ReferencePath == "a.xhtml" && notes[ 2 ].Text.Length == 141 && notes[ 2 ].Text.EndsWith( '…' ) && notes[ 4 ].ReferencePath is null,
+            "Note excerpts or positions are wrong" );
+    }
+}

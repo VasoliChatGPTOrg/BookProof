@@ -4,10 +4,17 @@
     <Description>Session-scoped bookmark actions and draft-aware reading progress for BookProof.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" ProjectPath="../BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />

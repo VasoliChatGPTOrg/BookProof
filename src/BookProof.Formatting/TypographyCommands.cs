@@ -1,4 +1,5 @@
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Typography.Localization;
 using TypographyEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.Formatting;
@@ -65,5 +66,5 @@ public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<b
 
     private string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : FormattingText.SelectTextForInlineFormatting );
 
-    private string? CaretUnavailable() => editingUnavailable() ?? ( hasSelection() ? ErrorText.PlaceCaretForAuthorCharacter : null );
+    private string? CaretUnavailable() => editingUnavailable() ?? ( hasSelection() ? TypographyErrors.PlaceCaretForAuthorCharacter : null );
 }

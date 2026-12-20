@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from BookModelErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnEPUBContentDocumentMustHaveAnHtmlRoot" xml:space="preserve">
+    <value>Садржајни документ EPUB-а мора имати корен html у XHTML именском простору.</value>
+  </data>
+  <data name="AnXMLTagIsIncomplete" xml:space="preserve">
+    <value>XML ознака је непотпуна.</value>
+  </data>
+  <data name="ChooseAColumnWithinTheSelectedSourceLine" xml:space="preserve">
+    <value>Изаберите колону унутар изабраног реда извора.</value>
+  </data>
+  <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
+    <value>Изаберите ред унутар тренутног извора.</value>
+  </data>
+  <data name="ChooseAnEPUBHTMLOrXHTMLFile" xml:space="preserve">
+    <value>Изаберите EPUB, HTML или XHTML датотеку.</value>
+  </data>
+  <data name="ChooseAnEpubDestinationForTheReviewedCopy" xml:space="preserve">
+    <value>Изаберите .epub одредиште за прегледану копију.</value>
+  </data>
+  <data name="CssSyntaxRule" xml:space="preserve">
+    <value>CSS синтакса</value>
+  </data>
+  <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
+    <value>Документ премашује ограничење од 64 MiB.</value>
+  </data>
+  <data name="DuplicateEPUBResource" xml:space="preserve">
+    <value>Дупли EPUB ресурс: {0}</value>
+  </data>
+  <data name="DuplicateResource" xml:space="preserve">
+    <value>Дупли ресурс: {0}</value>
+  </data>
+  <data name="EPUBExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>EPUB премашује ограничење величине после распакивања.</value>
+  </data>
+  <data name="EPUBHasNoReadableXHTMLDocumentsInItsSpine" xml:space="preserve">
+    <value>EPUB нема читљивих XHTML докумената у кичми.</value>
+  </data>
+  <data name="EPUBIsMissingMETAINFContainerXml" xml:space="preserve">
+    <value>EPUB-у недостаје META-INF/container.xml.</value>
+  </data>
+  <data name="EPUBPackageFileIsMissing" xml:space="preserve">
+    <value>Недостаје датотека EPUB пакета.</value>
+  </data>
+  <data name="EPUBPackagePathIsMissing" xml:space="preserve">
+    <value>Недостаје путања EPUB пакета.</value>
+  </data>
+  <data name="EPUBSourceRequiresAnHtmlRootInTheXHTML" xml:space="preserve">
+    <value>EPUB извор захтева корен html у XHTML именском простору.</value>
+  </data>
+  <data name="ExportEPUBRequiresARevisionEPUB" xml:space="preserve">
+    <value>Извоз EPUB-а захтева EPUB ревизије.</value>
+  </data>
+  <data name="ExportMustCreateASeparateReviewedCopyChooseA" xml:space="preserve">
+    <value>Извоз мора направити засебну прегледану копију. Изаберите путању различиту од оригинала, ревизије, PDF-а и улаза пројекта.</value>
+  </data>
+  <data name="FileExceedsThe512MiBInputLimit" xml:space="preserve">
+    <value>Датотека премашује ограничење улаза од 512 MiB.</value>
+  </data>
+  <data name="InvalidAbsoluteEPUBPath" xml:space="preserve">
+    <value>Неисправна апсолутна EPUB путања.</value>
+  </data>
+  <data name="InvalidCssSyntax" xml:space="preserve">
+    <value>Неисправна CSS синтакса.</value>
+  </data>
+  <data name="LineColumn" xml:space="preserve">
+    <value>Ред {0}, колона {1}: {2}</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MissingSpineDocument" xml:space="preserve">
+    <value>Недостаје документ кичме: {0}</value>
+  </data>
+  <data name="OnlyHTMLXHTMLContentDocumentsCanBeEdited" xml:space="preserve">
+    <value>Могу се уређивати само HTML/XHTML садржајни документи.</value>
+  </data>
+  <data name="OnlyReferencesToResourcesInThisLoadedBookCan" xml:space="preserve">
+    <value>Овде се могу отворити само референце на ресурсе у овој учитаној књизи.</value>
+  </data>
+  <data name="ReferenceTargetIsNotAResourceInThisLoaded" xml:space="preserve">
+    <value>Циљ референце није ресурс у овој учитаној књизи: {0}</value>
+  </data>
+  <data name="ResourceCannotBeRegistered" xml:space="preserve">
+    <value>Овај ресурс не може да се региструје у манифесту EPUB-а ревизије.</value>
+  </data>
+  <data name="ResourceContentMustBeInitialized" xml:space="preserve">
+    <value>Садржај ресурса мора бити иницијализован.</value>
+  </data>
+  <data name="ResourceManifestConflict" xml:space="preserve">
+    <value>Манифест има сукобљене регистрације за овај ресурс. Разрешите их у Коду пре уређивања.</value>
+  </data>
+  <data name="ResourceNoLongerExists" xml:space="preserve">
+    <value>Ресурс више не постоји: {0}</value>
+  </data>
+  <data name="ResourcePathEscapesTheBook" xml:space="preserve">
+    <value>Путања ресурса излази ван књиге.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLContentDocument" xml:space="preserve">
+    <value>Изаберите HTML/XHTML садржајни документ.</value>
+  </data>
+  <data name="TheFragmentIDIsAmbiguousInTheCurrentTarget" xml:space="preserve">
+    <value>ID фрагмента је вишезначан у тренутном циљном извору: {0}</value>
+  </data>
+  <data name="TheFragmentIDIsMissingInTheCurrentTarget" xml:space="preserve">
+    <value>ID фрагмента недостаје у тренутном циљном извору: {0}</value>
+  </data>
+  <data name="ThisResourceIsReadOnly" xml:space="preserve">
+    <value>Овај ресурс је само за читање: {0}</value>
+  </data>
+  <data name="UnknownDeclaredEncoding" xml:space="preserve">
+    <value>Извор наводи кодну страну „{0}“, коју BookProof не може да прочита. Сачувајте датотеку као UTF-8 или наведите подржану кодну страну. Ништа није увезено.</value>
+  </data>
+  <data name="UseAnExplicitLocalReferenceWithoutLeadingOrTrailing" xml:space="preserve">
+    <value>Користите експлицитну локалну референцу без белина на почетку или крају.</value>
+  </data>
+  <data name="XhtmlRootRule" xml:space="preserve">
+    <value>XHTML корен</value>
+  </data>
+  <data name="XhtmlSyntaxRule" xml:space="preserve">
+    <value>XHTML синтакса</value>
+  </data>
+  <data name="XmlSyntaxRule" xml:space="preserve">
+    <value>XML синтакса</value>
+  </data>
+</root>

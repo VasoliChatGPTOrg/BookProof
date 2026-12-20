@@ -1,4 +1,4 @@
-using static Vipl.BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
 
@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         switch ( pane )
         {
             case BookPane:
-                ShowBookView( true );
+                ContentsPanel.ShowBookView( true );
                 break;
             case FindPane:
                 EnsureFindPaneSpace();

@@ -1,0 +1,207 @@
+using Avalonia.VisualTree;
+using Vipl.BookProof.DocumentNavigation;
+
+namespace Vipl.BookProof.EditorSurfaces;
+
+/// <summary>Supplies the live selection, pane geometry and optional scan to comparison navigation.</summary>
+public interface IChangeNavigationHost
+{
+    EditingSession Session { get; }
+    TextChange? Focus { get; }
+    Comparison? Comparison { get; }
+    SyncPanes Active { get; }
+    SyncPanes Visible { get; }
+    Control Editor { get; }
+    int Delay { get; }
+    bool PdfFocused { get; }
+    int PageCount { get; }
+    IReadOnlyList<PageMarker> Pages { get; }
+
+    SyncPanes PaneFor( BookSide side );
+
+    Task<NavigationMap> MapAsync( CancellationToken ct );
+
+    Task RenderPdfAsync();
+
+    string? Unavailable( DocumentLocation location );
+
+    void Position( DocumentLocation location, CancellationToken glides );
+
+    void SelectionChanged( DocumentLocation location );
+
+    void Layout();
+
+    void Report( string message );
+
+    void Fail( Exception exception );
+}
+
+/// <summary>Follows a committed difference in the visible editor panes and keeps the original typing focus.</summary>
+public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews views, SuppressionScope applying, SuppressionScope restoring ) : IDisposable
+{
+    private readonly LatestOperation _changeWork = new();
+    private CancellationTokenSource? _changeGlides;
+
+    public Task Completion { get; private set; } = Task.CompletedTask;
+
+    public bool IsRunning => _changeWork.IsRunning;
+
+    public void Dispose()
+    {
+        Cancel();
+        _changeWork.Dispose();
+    }
+
+    public void Cancel()
+    {
+        _changeWork.Cancel();
+        _changeGlides?.Cancel();
+        _changeGlides?.Dispose();
+        _changeGlides = null;
+    }
+
+    public static ( SyncPanes Panes, bool Linked ) Targets( WorkspaceState state, SyncPanes leader, SyncPanes visible )
+    {
+        var linked = state is { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } && state.EffectiveSyncGroup.HasFlag( leader );
+        return ( ( leader | ( linked ? state.EffectiveSyncGroup : 0 ) ) & visible, linked );
+    }
+
+    public void Navigate( TextChange change, bool designFocused )
+    {
+        Cancel();
+        var code = views.Editors.FirstOrDefault( editor => editor.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
+        Completion = NavigateAsync( host.Session, change, code, designFocused, _changeWork.Begin() );
+    }
+
+    private async Task NavigateAsync( EditingSession session, TextChange change, DocumentLocation? codeFocused, bool designFocused, LatestOperation.Ticket operation )
+    {
+        using var lifetime = operation;
+        var ct = operation.Token;
+        try
+        {
+            await Task.Delay( host.Delay, ct );
+            if ( !ReferenceEquals( session, host.Session ) )
+                return;
+            var leader = host.Active;
+            var visible = host.Visible;
+            var ( targets, linked ) = Targets( session.Workspace, leader, visible );
+            var map = await host.MapAsync( ct );
+            ct.ThrowIfCancellationRequested();
+            // A reflow can replace the comparison while the same change stays selected.
+            if ( !ReferenceEquals( session, host.Session ) || host.Focus is not { } selected || selected.Fingerprint != change.Fingerprint ||
+                host.Comparison is not { } comparison || leader != host.Active || ( targets, linked ) != Targets( session.Workspace, leader, host.Visible ) )
+                return;
+            change = selected;
+            var messages = new List<string>();
+            var glides = ( _changeGlides ??= new() ).Token;
+            using ( applying.Enter() )
+            {
+                using ( restoring.Enter() )
+                {
+                    foreach ( var flow in host.Editor.GetVisualDescendants().OfType<DocumentFlowPanel>() )
+                    {
+                        flow.SelectChangeBlock( null );
+                    }
+
+                    foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( host.PaneFor( side ) ) ) )
+                    {
+                        var focusCode = leader == host.PaneFor( side ) && codeFocused?.Side == side;
+                        var focusDesign = designFocused && host.Session.Workspace.ActiveSide == side && !host.PdfFocused;
+                        if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign, glides ) is { } message )
+                        {
+                            messages.Add( message );
+                        }
+                    }
+                    host.Layout();
+                }
+            }
+            if ( targets.HasFlag( SyncPanes.Pdf ) && !host.Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )
+            {
+                messages.Add( DocumentSurfacesText.ChangeNavigationPdfUnmapped );
+            }
+            if ( ct.IsCancellationRequested )
+                return;
+            var result = messages.Count > 0 ? string.Join( " · ", messages ) :
+                linked ? DocumentSurfacesText.ChangeLocatedInGroup : DocumentSurfacesText.ChangeLocatedInActivePane;
+            if ( ReferenceEquals( session, host.Session ) && host.Focus?.Fingerprint == change.Fingerprint )
+            {
+                host.Report( result );
+            }
+        }
+        catch ( OperationCanceledException )
+        {
+        }
+        catch ( Exception ex )
+        {
+            if ( !ct.IsCancellationRequested )
+            {
+                host.Fail( ex );
+            }
+        }
+    }
+
+    /// <summary>
+    /// Positions and selects the change in one book, gliding until <paramref name="glides"/> is cancelled; returns why it
+    /// could not, or a truncation note.
+    /// </summary>
+    private string? LocateChangeInBook( Comparison comparison, TextChange change, NavigationMap map, BookSide side, bool focusCode, bool focusDesign, CancellationToken glides )
+    {
+        if ( side == BookSide.Revision && host.Session.Buffers.Any( b => b.Side == side && b.Modified ) )
+            return DocumentSurfacesText.ChangeNavigationDraftsRetained;
+        var original = side == BookSide.Original;
+        var range = map.RangeAt( original ? comparison.Before : comparison.After, side, original ? change.BeforeStart : change.AfterStart, original ? change.BeforeLength : change.AfterLength );
+        if ( range is null )
+            return ControlsText.Format( DocumentSurfacesText.ChangeNavigationNoAnchor, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision );
+        if ( host.Unavailable( range.Start ) is { } unavailable )
+            return unavailable;
+        host.Position( range.Start, glides );
+        SelectChangeRange( range, focusCode, focusDesign );
+        return range.Truncated ? ControlsText.Format( DocumentSurfacesText.ChangeNavigationTruncated, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision ) : null;
+    }
+
+    /// <summary>Shows the scan page mapped from the change's printed page; false when the page does not map into the scan.</summary>
+    private async Task<bool> FollowChangeInPdfAsync( Comparison comparison, TextChange change )
+    {
+        var marker = comparison.Before.PageAt( change.BeforeStart );
+        var page = marker is null ? null : host.Session.Project.PageMapping.Resolve( marker, host.Pages );
+        if ( page is not ( >= 1 and var mapped ) || mapped > host.PageCount )
+            return false;
+        if ( mapped == host.Session.Project.PdfPage )
+            return true;
+        host.Session.ShowPdfPage( mapped );
+        await host.RenderPdfAsync();
+        return true;
+    }
+
+    private void SelectChangeRange( NavigationRange range, bool focusCode, bool focusDesign )
+    {
+        var location = range.Start;
+        var view = host.Session.Workspace.ViewFor( location.Side, location.Path );
+        view.Selection = new( range.Start, range.End );
+        view.SelectionStart = range.Start.SourceOffset ?? 0;
+        view.SelectionEnd = range.End.SourceOffset ?? view.SelectionStart;
+        view.Position = range.End;
+        host.SelectionChanged( location );
+        if ( views[ location.Side ].Editors.TryGetValue( location.Path, out var code ) )
+        {
+            code.Select( view.SelectionStart, Math.Max( 0, view.SelectionEnd - view.SelectionStart ) );
+            if ( focusCode )
+            {
+                code.TextArea.Focus();
+            }
+        }
+        if ( location.BlockIndex is not { } block || !views[ location.Side ].TryGetDesignBlock( ( location.Path, block ), out var target ) )
+            return;
+        var display = EditableDesignParagraph.DisplayOf( target );
+        var end = range.End.BlockIndex == block ? range.End.TextOffset : display is null ? location.TextOffset : DesignTextSelection.Length( display );
+        if ( display is not null )
+        {
+            DesignTextSelection.Select( display, location.TextOffset, end );
+        }
+        target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectChangeBlock( target );
+        if ( focusDesign && target is EditableDesignParagraph cell )
+        {
+            cell.OpenEditor( location.TextOffset, end );
+        }
+    }
+}

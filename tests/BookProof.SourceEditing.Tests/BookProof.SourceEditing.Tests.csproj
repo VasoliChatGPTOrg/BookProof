@@ -3,8 +3,18 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../../src/BookProof.Markup/BookProof.Markup.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../../src/BookProof.Validation/BookProof.Validation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
+    <None Include="../../samples/revision.epub" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceEditing" ProjectPath="../../src/BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
   </ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.References;
 
@@ -31,6 +32,15 @@ public enum ReferencePageListOutcome
 /// </summary>
 public sealed record ReferenceExportReport( string Scheme, int Markers, int PageListEntries, int Unresolved, int Ambiguous, int Approximate, ReferencePageListOutcome PageList )
 {
+    /// <summary>The explicit ranges whose end got a marker of its own (#686); a milestone's end is the next marker and gets none.</summary>
+    public int RangeEnds { get; init; }
+
+    /// <summary>
+    /// The identifier of the source edition written as the copy's page break source (#686), or null where no page list was written, the
+    /// scheme's source states no identifier or the package is not EPUB 3.
+    /// </summary>
+    public string? PageBreakSource { get; init; }
+
     /// <summary>Describes the markers, omissions and page list of this exported copy in the current interface language.</summary>
     public string Describe( ReferenceSystemLibrary library )
     {
@@ -55,8 +65,18 @@ public sealed record ReferenceExportReport( string Scheme, int Markers, int Page
 /// <summary>An exported EPUB with reference markers and its report.</summary>
 public sealed record ReferenceExportResult( byte[] Bytes, ReferenceExportReport Report );
 
-/// <summary>A readable reference marker found in an EPUB, as a reference export wrote it.</summary>
-public sealed record ExportedReference( string Scheme, string Label, string Path, string Id, bool PageBreak );
+/// <summary>
+/// A readable reference marker found in an EPUB, as a reference export wrote it. An explicit range also names the end marker after its
+/// last characters (#686); without one the passage runs to the next marker of its scheme.
+/// </summary>
+public sealed record ExportedReference( string Scheme, string Label, string Path, string Id, bool PageBreak )
+{
+    /// <summary>The document of the range's end marker, or null for a milestone.</summary>
+    public string? EndPath { get; init; }
+
+    /// <summary>The ID of the range's end marker, or null for a milestone.</summary>
+    public string? EndId { get; init; }
+}
 
 /// <summary>
 /// Writes a copy of the revision whose text carries one scheme's labels for readers without BookProof (#608), and reads them back.
@@ -74,6 +94,12 @@ public static class ReferenceExport
     /// <summary>The label of a written marker as its scheme formats it.</summary>
     public const string LabelAttribute = "data-reference-label";
 
+    /// <summary>
+    /// Marks the end of an explicit range with the label it ends (#686). The marker is empty, since printed editions show where a passage
+    /// starts, not where it stops; other readers ignore it, and it carries neither the label attribute nor page-break semantics.
+    /// </summary>
+    public const string EndAttribute = "data-reference-end";
+
     /// <summary>Surrounds the visible label, the form printed editions use for marginal and inline references.</summary>
     private const string OpeningBracket = "[";
     private const string ClosingBracket = "]";
@@ -82,6 +108,14 @@ public static class ReferenceExport
     private const string ReadingSeparator = " / ";
 
     private const string MarkerIdStem = "bookproof-reference";
+
+    /// <summary>
+    /// The EPUB Accessibility 1.1 page source property and the schema.org accessibility features a page list with page-break markers
+    /// adds (#686); <c>a11y</c> and <c>schema</c> are reserved prefixes of the EPUB 3 package document.
+    /// </summary>
+    private const string PageBreakSourceProperty = "a11y:pageBreakSource", AccessibilityFeatureProperty = "schema:accessibilityFeature";
+
+    private static readonly string[] PageListFeatures = [ "pageNavigation", "pageBreakMarkers" ];
 
     /// <summary>
     /// Writes the EPUB copy with the scheme's markers and, when <paramref name="pageList"/> is asked and allowed, its page list. Call it
@@ -97,35 +131,67 @@ public static class ReferenceExport
             : !copy.HasNavigation ? ReferencePageListOutcome.NoNavigation
             : copy.HasPagination ? ReferencePageListOutcome.ExistingPagination
             : ReferencePageListOutcome.Written;
+        var rangeEnds = 0;
         foreach ( var extent in map.Extents )
         {
             ct.ThrowIfCancellationRequested();
             var label = definition.Format( extent.Coordinate.Label );
             var pageBreak = outcome == ReferencePageListOutcome.Written && !extent.Ambiguous;
             copy.Insert( extent.Start.Path, extent.MarkerOffset, MarkerIdStem, Marker( definition, extent, label, pageBreak ), pageBreak ? label : null );
+            if ( extent.EndMarkerOffset is not { } end )
+                continue;
+
+            copy.Insert( extent.End.Path, end, MarkerIdStem, EndMarker( definition, label ), null );
+            rangeEnds ++;
         }
 
+        var pageBreakSource = PageBreakSource( copy, library, definition, outcome );
         var report = new ReferenceExportReport( definition.Id,
             map.Extents.Length,
             copy.PageListEntries,
             map.Unresolved.Length,
             map.Extents.Count( extent => extent.Ambiguous ),
             map.Extents.Count( extent => !extent.Exact ),
-            outcome );
+            outcome )
+        {
+            RangeEnds = rangeEnds,
+            PageBreakSource = pageBreakSource
+        };
         return new( await copy.ExportAsync( ct ).ConfigureAwait( false ), report );
     }
 
-    /// <summary>The markers an exported book carries, in reading order.</summary>
+    /// <summary>
+    /// The markers an exported book carries, in reading order. An end marker closes the nearest earlier marker of its scheme and label
+    /// that has no end yet; an end marker without such a start is not a reference and is left out.
+    /// </summary>
     public static ImmutableArray<ExportedReference> Read( Book book )
     {
         ArgumentNullException.ThrowIfNull( book );
-        return [ .. book.Documents.SelectMany( document => document.Dom.All
-            .Where( element => element.HasAttribute( SchemeAttribute ) && element.HasAttribute( LabelAttribute ) )
-            .Select( element => new ExportedReference( element.GetAttribute( SchemeAttribute )!,
-                element.GetAttribute( LabelAttribute )!,
-                document.Path,
-                element.Id ?? "",
-                PageSemantics.IsMarker( element.GetAttribute( MarkupAttributes.EpubType ), element.GetAttribute( MarkupAttributes.Role ) ) ) ) ) ];
+        List<ExportedReference> references = [];
+        foreach ( var document in book.Documents )
+        {
+            foreach ( var element in document.Dom.All.Where( element => element.HasAttribute( SchemeAttribute ) ) )
+            {
+                var scheme = element.GetAttribute( SchemeAttribute )!;
+                if ( element.GetAttribute( LabelAttribute ) is { } label )
+                {
+                    references.Add( new( scheme, label, document.Path, element.Id ?? "",
+                        PageSemantics.IsMarker( element.GetAttribute( MarkupAttributes.EpubType ), element.GetAttribute( MarkupAttributes.Role ) ) ) );
+                    continue;
+                }
+
+                if ( element.GetAttribute( EndAttribute ) is { } ended && references.FindLastIndex( start => start.Scheme == scheme && start.Label == ended && start.EndId is null ) is var index and >= 0 )
+                {
+                    references[ index ] = references[ index ] with
+                    {
+                        EndPath = document.Path,
+                        EndId = element.Id ?? ""
+                    };
+                }
+            }
+        }
+
+        return [ .. references ];
     }
 
     /// <summary>
@@ -144,4 +210,28 @@ public static class ReferenceExport
         span.Add( new XAttribute( SchemeAttribute, scheme.Id ), new XAttribute( LabelAttribute, label ), new XText( OpeningBracket + visible + ClosingBracket ) );
         return span;
     }
+
+    /// <summary>
+    /// Names the source edition of a written page list in the copy's package (#686, runner decision of 2026-12-18): its identifier as the
+    /// page break source and the page navigation and page-break marker features. Nothing is written without a page list, a source with
+    /// an identifier or an EPUB 3 package, so no page source is claimed that the library cannot back.
+    /// </summary>
+    private static string? PageBreakSource( EpubMarkerCopy copy, ReferenceSystemLibrary library, ReferenceScheme scheme, ReferencePageListOutcome outcome )
+    {
+        if ( outcome != ReferencePageListOutcome.Written || copy.PageListEntries == 0 )
+            return null;
+        if ( library.Sources.FirstOrDefault( source => source.Id == scheme.Source ) is not { Identifier: { } identifier } || !copy.AddPackageMetadata( PageBreakSourceProperty, identifier ) )
+            return null;
+
+        foreach ( var feature in PageListFeatures )
+        {
+            copy.AddPackageMetadata( AccessibilityFeatureProperty, feature );
+        }
+
+        return identifier;
+    }
+
+    /// <summary>The empty marker after an explicit range's last characters, naming the scheme and the label it ends; written with a closing tag so that an HTML parser does not open it over the following text.</summary>
+    private static XElement EndMarker( ReferenceScheme scheme, string label ) =>
+        new( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ), new XAttribute( SchemeAttribute, scheme.Id ), new XAttribute( EndAttribute, label ), string.Empty );
 }

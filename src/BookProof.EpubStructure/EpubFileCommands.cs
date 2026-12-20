@@ -29,6 +29,17 @@ public sealed class EpubFileCommands( Func<EpubStructureSession?> current, Func<
         ( MoveDown, "MoveTheSelectedDocumentLater", "next" )
     ];
 
+    /// <summary>Short captions for actions on the selected file, in the explorer's display order.</summary>
+    public static IEnumerable<( string Id, string Title )> ExplorerMenu()
+    {
+        yield return ( Add, EpubStructureText.AddDocument );
+        yield return ( Rename, EpubStructureText.RenameFile );
+        yield return ( Remove, EpubStructureText.RemoveFile );
+        yield return ( References, EpubStructureText.FindReferences );
+        yield return ( MoveUp, EpubStructureText.MoveEarlierInSpine );
+        yield return ( MoveDown, EpubStructureText.MoveLaterInSpine );
+    }
+
     public void Register<T>( CommandRegistry<T> router, Func<EpubFileAction, Task> change,
         Func<string, Task> references, Func<Task> split, Func<string?> editingUnavailable ) where T : ICommandDeclaration
     {

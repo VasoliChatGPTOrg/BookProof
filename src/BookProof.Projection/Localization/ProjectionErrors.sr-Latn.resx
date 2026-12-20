@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CalibrationAnchorAmbiguous" xml:space="preserve">
+    <value>Identitet kalibracionog sidra je višeznačan.</value>
+  </data>
+  <data name="FootnoteBlockLabel" xml:space="preserve">
+    <value>Fusnota {0}</value>
+  </data>
+  <data name="NonnumericLabelRequiresCalibration" xml:space="preserve">
+    <value>Nenumerička odštampana oznaka zahteva kalibraciju.</value>
+  </data>
+  <data name="PhysicalPdfIndexRequired" xml:space="preserve">
+    <value>Mapiranje ne daje pozitivan fizički PDF indeks.</value>
+  </data>
+  <data name="ProjectionTraversalRequiresADocument" xml:space="preserve">
+    <value>Obilazak projekcije zahteva dokument.</value>
+  </data>
+  <data name="SourceMarkerAmbiguous" xml:space="preserve">
+    <value>Identitet oznake izvora je višeznačan.</value>
+  </data>
+  <data name="SourceMarkerMissing" xml:space="preserve">
+    <value>Nedostaje oznaka izvora.</value>
+  </data>
+  <data name="UnreferencedNoteLabel" xml:space="preserve">
+    <value>Napomena bez reference {0}</value>
+  </data>
+</root>

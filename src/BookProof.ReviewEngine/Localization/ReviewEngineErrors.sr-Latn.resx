@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ReviewBatchIsStale" xml:space="preserve">
+    <value>Odobrena grupa pregleda se promenila. Ponovo pregledajte njen trenutni opseg.</value>
+  </data>
+  <data name="ReviewBatchNeedsFile" xml:space="preserve">
+    <value>Izaberite izvornu datoteku za ovu grupu pregleda.</value>
+  </data>
+  <data name="ReviewNeedsBothBooks" xml:space="preserve">
+    <value>Otvorite Original i Reviziju pre pregleda promene.</value>
+  </data>
+  <data name="TheSessionChangedWhileCorrectingTheDifferenceYourCurrent" xml:space="preserve">
+    <value>Sesija se promenila tokom ispravljanja razlike. Vaš trenutni rad je zadržan; ponovo uporedite.</value>
+  </data>
+  <data name="ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected" xml:space="preserve">
+    <value>Ova izmena prelazi granice XHTML dokumenata. Uredite pogođene dokumente zasebno.</value>
+  </data>
+  <data name="ThisChangeIsStaleCompareAgain" xml:space="preserve">
+    <value>Ova izmena je zastarela; ponovo uporedite.</value>
+  </data>
+  <data name="ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe" xml:space="preserve">
+    <value>Ova izmena utiče samo na generisane razdvajače blokova. Umesto toga uredite okolni tekst.</value>
+  </data>
+</root>

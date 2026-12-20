@@ -54,7 +54,7 @@ public static class BookFontFaces
     private static IReadOnlyDictionary<string, FontFamily> Register( Book book )
     {
         var faces = new Dictionary<string, FontFamily>( StringComparer.OrdinalIgnoreCase );
-        foreach ( var font in FontFamilies.Declared( book ) )
+        foreach ( var font in BookFontDiscovery.Declared( book ) )
         {
             ImmutableArray<byte>[] files = [ .. font.Resources.Select( path => book.Resources[ path ] ) ];
             if ( files.Length > 0 && Collection( font.Family, files ) is { } family )

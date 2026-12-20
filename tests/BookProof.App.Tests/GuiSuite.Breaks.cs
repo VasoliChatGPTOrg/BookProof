@@ -1,5 +1,7 @@
 using System.Text.RegularExpressions;
+using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -34,7 +36,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Title", 2 );
             Execute( studio, "insert-thematic-break" );
-            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.ThematicBreaksBelongBetweenBlocks ),
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( BlockEditingErrors.ThematicBreaksBelongBetweenBlocks ),
                 "A thematic break went into a heading: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
@@ -91,13 +93,13 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "first" );
             Execute( studio, "insert-anchor" );
-            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.AnchorIdAlreadyUsed, "first" ) ),
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.Format( BlockEditingErrors.AnchorIdAlreadyUsed, "first" ) ),
                 "A duplicate anchor ID was accepted: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
             studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "intro-mark" );
             Execute( studio, "insert-anchor" );
-            Check( buffer.Draft.Contains( "<p id='first'>Before<span id=\"intro-mark\"></span> after.</p>", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( UiText.AnchorInserted, "intro-mark" ),
+            Check( buffer.Draft.Contains( "<p id='first'>Before<span id=\"intro-mark\"></span> after.</p>", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( RichContentText.AnchorInserted, "intro-mark" ),
                 "The anchor was not inserted at the caret: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the anchor" );
@@ -117,6 +119,11 @@ internal sealed partial class GuiSuite
 
             offered = OfferedPageMarker( studio, "after", "page-auto-increment", _ => null );
             Check( offered is { Label: "" }, "A nonnumeric label was guessed: " + offered );
+
+            // #643. The module must keep an existing marker even if the preceding page has a numeric successor.
+            offered = OfferedPageMarker( studio, "aria-label='Plate A'", "page-auto-increment", _ => null );
+            Check( offered is { Existing: true, Label: "Plate A", Id: "p2" } );
+            Check( buffer.Draft == chapter );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " three", 0 );
             studio.DialogAnswers.PageMarker = ( target, _ ) => Task.FromResult<PageMarkerEdit?>( new( "XIV", target.Id ) );
@@ -169,7 +176,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "book-part.xhtml", null ) );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Second", 3 );
             Execute( studio, "insert-section-break" );
-            Check( studio.GlobalStatus.Text!.Contains( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
+            Check( studio.GlobalStatus.Text!.Contains( EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
                 "A section break inside paragraph text was not refused: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='second'>", 0 );

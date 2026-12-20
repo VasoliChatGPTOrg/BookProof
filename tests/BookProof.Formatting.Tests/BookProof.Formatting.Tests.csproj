@@ -3,12 +3,19 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../../src/BookProof.Markup/BookProof.Markup.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <Compile Include="../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs" Link="StyleFixtureSuite.cs" />
     <BookProofModuleReference Include="BookProof.Module.Formatting" ProjectPath="../../src/BookProof.Formatting/BookProof.Formatting.csproj" />
-    <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
-    <None Include="../../samples/revision.epub" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/revision.epub;../../samples/original.html" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

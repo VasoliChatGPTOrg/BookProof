@@ -1,77 +1,68 @@
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Workspaces.Publishing;
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
+
+namespace Vipl.BookProof.Workspaces.Publishing.Tests;
 
 // #647, #430 and #470 preserve the publishing entry tab and shared validation (#600).
-var module = new PublishingWorkspaceModule();
-
-var result = WorkspaceChecks.Run( module,
-    new( WorkspaceKind.Publishing,
-        WorkMode.Edit,
-        StudioRibbonTab.Publishing,
+public sealed class PublishingTests() : WorkspaceTests( new PublishingWorkspaceModule(),
+    new( WorkspaceKind.Publishing, WorkMode.Edit, StudioRibbonTab.Publishing,
         [ StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-        [ StudioRibbonTab.Proofing ] ) );
-
-if ( result != 0 )
-    return result;
-
-// #647 and #600. Extend 44dd63a6 with the V17 order, labels and primary action of the
-// Publishing ribbon from 9a429d0c. The original Studio test still drives the real handlers.
-using var enabled = ModuleComposition.Build( new ServiceCollection(), [ module ] );
-
-var create = enabled.GetServices<WorkspaceRibbonFactory>().Single();
-
-var prefix = "en-";
-
-var page = create( key => prefix + key );
-
-const StudioRibbonTab publishing = StudioRibbonTab.Publishing;
-
-if ( page.Page.Tab != publishing || page.Page.Order != 140 || page.Page.Title() != "en-RibbonPublishing" ||
-    page.Sections.Any( section => section.Tab != publishing ) ||
-    !page.Sections.Select( section => ( section.Id, section.Order ) ).SequenceEqual( [ ( "publication", 10 ), ( "preflight", 20 ), ( "export", 30 ) ] ) )
-    return 1;
-
-Console.WriteLine( "PASS Publishing contributes its page and three groups in the original order" );
-
-prefix = "sr-";
-
-var groups = page.Sections.Select( section => section.Create() ).ToArray();
-
-var buttons = groups.SelectMany( group => group.Items ).SelectMany( Buttons ).ToArray();
-
-string[] commands = [ "metadata", "book-cover", "manage-languages", "panel-publication", "validation-epubcheck",
-    "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ];
-
-if ( page.Page.Title() != "sr-RibbonPublishing" || !groups.Select( group => group.Caption ).SequenceEqual( [ "sr-RibbonPublication", "sr-RibbonPreflight", "sr-RibbonExportGroup" ] ) ||
-    !groups.Select( group => group.Priority ).SequenceEqual( [ 0, 1, 0 ] ) || !buttons.Select( button => button.Id ).SequenceEqual( commands ) ||
-    buttons.Any( button => !button.Label.StartsWith( prefix, StringComparison.Ordinal ) ) ||
-    buttons.Single( button => button.Primary ) is not { Id: "export", Size: RibbonCommandSize.Large, Label: "sr-ExportEPUB" } )
-    return 1;
-
-Console.WriteLine( "PASS Publishing keeps ten stable commands and localizes the page, groups and buttons at creation" );
-
-// #647. A reduced edition keeps independently registered pages.
-var services = new ServiceCollection();
-
-services.AddSingleton<WorkspaceRibbonFactory>( text => new( new( StudioRibbonTab.Automation, 150, () => text( "RibbonAutomation" ) ) ) );
-
-using var reduced = ModuleComposition.Build( services, [ module ], disabled: new HashSet<ModuleId> { module.Descriptor.Id } );
-
-if ( reduced.GetServices<WorkspaceRibbonFactory>().Single()( key => key ).Page.Tab != StudioRibbonTab.Automation )
-    return 1;
-
-Console.WriteLine( "PASS Omitting Publishing keeps the other workspace's ribbon contribution" );
-
-return 0;
-
-static IEnumerable<RibbonButton> Buttons( RibbonItem item ) => item switch
+        [ StudioRibbonTab.Proofing ] ) )
 {
-    RibbonButton button => [ button ],
-    RibbonColumn column => column.Items.SelectMany( Buttons ),
-    RibbonRow row => row.Items.SelectMany( Buttons ),
-    _ => throw new ArgumentOutOfRangeException( nameof( item ) )
-};
+    // #647 and #600. Extend 44dd63a6 with the V17 page and order from 9a429d0c.
+    [ Fact ]
+    public void PagePreservesTheThreeGroupsInOrder()
+    {
+        using var provider = Compose();
+        var page = Assert.Single( provider.GetServices<WorkspaceRibbonFactory>() )( key => "en-" + key );
+        Assert.Equal( StudioRibbonTab.Publishing, page.Page.Tab );
+        Assert.Equal( 140, page.Page.Order );
+        Assert.Equal( "en-RibbonPublishing", page.Page.Title() );
+        Assert.All( page.Sections, section => Assert.Equal( StudioRibbonTab.Publishing, section.Tab ) );
+        Assert.Equal( [ ( "publication", 10 ), ( "preflight", 20 ), ( "export", 30 ) ], page.Sections.Select( section => ( section.Id, section.Order ) ) );
+    }
+
+    // #600. The Studio test continues to drive the real handlers.
+    [ Fact ]
+    public void TenStableCommandsUseCurrentLabelsAndPrimaryExport()
+    {
+        using var provider = Compose();
+        var prefix = "en-";
+        var page = Assert.Single( provider.GetServices<WorkspaceRibbonFactory>() )( key => prefix + key );
+        Assert.Equal( "en-RibbonPublishing", page.Page.Title() );
+        prefix = "sr-";
+        var groups = page.Sections.Select( section => section.Create() ).ToArray();
+        var buttons = groups.SelectMany( group => group.Items ).SelectMany( Buttons ).ToArray();
+        string[] commands = [ "metadata", "book-cover", "manage-languages", "panel-publication", "validation-epubcheck",
+            "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ];
+        Assert.Equal( "sr-RibbonPublishing", page.Page.Title() );
+        Assert.Equal( [ "sr-RibbonPublication", "sr-RibbonPreflight", "sr-RibbonExportGroup" ], groups.Select( group => group.Caption ) );
+        Assert.Equal( [ 0, 1, 0 ], groups.Select( group => group.Priority ) );
+        Assert.Equal( commands, buttons.Select( button => button.Id ) );
+        Assert.All( buttons, button => Assert.StartsWith( prefix, button.Label, StringComparison.Ordinal ) );
+        Assert.True( Assert.Single( buttons, button => button.Primary ) is { Id: "export", Size: RibbonCommandSize.Large, Label: "sr-ExportEPUB" } );
+    }
+
+    // #647. A reduced edition keeps independently registered pages.
+    [ Fact ]
+    public void RemovingPublishingPreservesAutomation()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<WorkspaceRibbonFactory>( text => new( new( StudioRibbonTab.Automation, 150, () => text( "RibbonAutomation" ) ) ) );
+        var module = new PublishingWorkspaceModule();
+        using var reduced = ModuleComposition.Build( services, [ module ], disabled: new HashSet<ModuleId> { module.Descriptor.Id } );
+        var factory = Assert.Single( reduced.GetServices<WorkspaceRibbonFactory>() );
+        Assert.Equal( StudioRibbonTab.Automation, factory( key => key ).Page.Tab );
+    }
+
+    private static IEnumerable<RibbonButton> Buttons( RibbonItem item ) => item switch
+    {
+        RibbonButton button => [ button ],
+        RibbonColumn column => column.Items.SelectMany( Buttons ),
+        RibbonRow row => row.Items.SelectMany( Buttons ),
+        _ => throw new ArgumentOutOfRangeException( nameof( item ) )
+    };
+}

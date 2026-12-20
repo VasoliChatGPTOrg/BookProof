@@ -1,5 +1,6 @@
 using System.Text;
 using System.Xml;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Preparation;
 
@@ -120,7 +121,7 @@ public static class HtmlMovePipeline
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.Message, document.Path, error.Message ), error );
+            throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, document.Path, error.Message ), error );
         }
 
         var byStart = elements.ToDictionary( element => element.Start );

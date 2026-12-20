@@ -35,7 +35,7 @@ public static class FontCatalog
     /// <summary>The book's declared families, then the generic families, then every installed family, each family once.</summary>
     public static ImmutableArray<FontChoice> Choices( Book? book )
     {
-        var declared = book is null ? [] : FontFamilies.Declared( book ).Select( font => new FontChoice( font.Family, FontSource.Book ) );
+        var declared = book is null ? [] : BookFontDiscovery.Declared( book ).Select( font => new FontChoice( font.Family, FontSource.Book ) );
         var generic = CssFontFamilies.Generic.Select( family => new FontChoice( family, FontSource.Generic ) );
         var installed = Installed.Select( family => new FontChoice( family, FontSource.Installed ) );
         return [ .. declared.Concat( generic ).Concat( installed ).DistinctBy( choice => choice.Family, StringComparer.OrdinalIgnoreCase ) ];

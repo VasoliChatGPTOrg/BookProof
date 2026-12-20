@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from PublishingText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="PublicationCheckContents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="PublicationCheckCover" xml:space="preserve">
+    <value>Корице</value>
+  </data>
+  <data name="PublicationCheckCreator" xml:space="preserve">
+    <value>Аутор</value>
+  </data>
+  <data name="PublicationCheckDrafts" xml:space="preserve">
+    <value>Нацрти</value>
+  </data>
+  <data name="PublicationCheckIdentifier" xml:space="preserve">
+    <value>Идентификатор</value>
+  </data>
+  <data name="PublicationCheckRevision" xml:space="preserve">
+    <value>Ревизија</value>
+  </data>
+  <data name="PublicationCheckTitle" xml:space="preserve">
+    <value>Наслов</value>
+  </data>
+  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
+    <value>неисправни нацрти: {0}; исправите их или одбаците</value>
+  </data>
+  <data name="PublicationFindingListed" xml:space="preserve">
+    <value>наведен у навигационом документу</value>
+  </data>
+  <data name="PublicationFindingMissing" xml:space="preserve">
+    <value>недостаје</value>
+  </data>
+  <data name="PublicationFindingNoDrafts" xml:space="preserve">
+    <value>све измене су примењене</value>
+  </data>
+  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
+    <value>измењени нацрти: {0}; извоз их примењује</value>
+  </data>
+  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
+    <value>резултати описују потврђену ревизију, а не измењене нацрте: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
+    <value>грешке које блокирају извоз: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
+    <value>актуелна, без грешака и упозорења</value>
+  </data>
+  <data name="PublicationFindingValidationErrors" xml:space="preserve">
+    <value>грешке: {0}; профил дозвољава извоз</value>
+  </data>
+  <data name="PublicationFindingValidationFailed" xml:space="preserve">
+    <value>није успела: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
+    <value>још није покренута</value>
+  </data>
+  <data name="PublicationFindingValidationStale" xml:space="preserve">
+    <value>застарела; покрените је поново</value>
+  </data>
+  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
+    <value>актуелна, упозорења: {0}</value>
+  </data>
+  <data name="PublicationLevelAttention" xml:space="preserve">
+    <value>Пажња</value>
+  </data>
+  <data name="PublicationLevelBlocking" xml:space="preserve">
+    <value>Блокира извоз</value>
+  </data>
+  <data name="PublicationLevelReady" xml:space="preserve">
+    <value>Спремно</value>
+  </data>
+  <data name="PublicationReadinessAttention" xml:space="preserve">
+    <value>Извоз је могућ. Ставке које траже пажњу: {0}.</value>
+  </data>
+  <data name="PublicationReadinessBlocked" xml:space="preserve">
+    <value>Извоз је блокиран. Блокирајуће ставке: {0}.</value>
+  </data>
+  <data name="PublicationReadinessChecks" xml:space="preserve">
+    <value>Провере публикације</value>
+  </data>
+  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
+    <value>Спремност публикације</value>
+  </data>
+  <data name="PublicationReadinessHelp" xml:space="preserve">
+    <value>Шта ревизија има и шта њеном извозу још треба. Блокирајуће ставке заустављају извоз EPUB-а; остале вреди погледати пре објављивања. Овде се ништа не мења.</value>
+  </data>
+  <data name="PublicationReadinessReady" xml:space="preserve">
+    <value>Публикација је спремна за извоз.</value>
+  </data>
+  <data name="PublicationReadinessRow" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="PublicationReadinessSettle" xml:space="preserve">
+    <value>Реши изабрано</value>
+  </data>
+  <data name="PublicationPanel" xml:space="preserve">
+    <value>Панел публикације</value>
+  </data>
+  <data name="PublicationPanelState" xml:space="preserve">
+    <value>{0} · {1} · поглавља: {2}. Приказано из потврђене ревизије; нацрта на чекању: {3}. {4}</value>
+  </data>
+  <data name="PublicationReadinessShown" xml:space="preserve">
+    <value>Спремност публикације: {0}</value>
+  </data>
+  <data name="RibbonPublication" xml:space="preserve">
+    <value>Публикација</value>
+  </data>
+</root>

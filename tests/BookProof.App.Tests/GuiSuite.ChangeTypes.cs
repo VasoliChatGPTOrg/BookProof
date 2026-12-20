@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.Review.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -164,7 +163,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<InspectionSource?>( null );
             };
             Execute( studio, "change-types" );
-            Check( !called && studio.GlobalStatus.Text == UiText.ChangeTypesUnavailable, "An unavailable comparison opened an evidence dialog" );
+            Check( !called && studio.GlobalStatus.Text == ReviewText.ChangeTypesUnavailable, "An unavailable comparison opened an evidence dialog" );
             Check( CommandMenuItems( studio, "change-types" ).All( item => !item.IsEnabled ), "The comparison menu offered unavailable analysis" );
         } );
     }

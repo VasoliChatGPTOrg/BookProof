@@ -1,9 +1,11 @@
 global using System.Collections.Immutable;
-global using System.IO.Compression;
 global using System.Text;
 global using System.Xml.Linq;
 global using Vipl.BookProof.Core;
+global using Vipl.BookProof.Typography;
 global using Vipl.BookProof.Core.Localization;
-global using Vipl.BookProof.Core.Markup;
-global using Vipl.BookProof.Preparation;
 global using Vipl.BookProof.Preparation.Localization;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.WorkspaceModel;
+global using Vipl.BookProof.SourceModel;
+global using Vipl.BookProof.BookModel;

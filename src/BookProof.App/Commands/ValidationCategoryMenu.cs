@@ -1,5 +1,3 @@
-using Vipl.BookProof.Findings.Localization;
-
 namespace Vipl.BookProof.App.Commands;
 
 /// <summary>Localizes the Findings commands for the current catalog and ribbon.</summary>

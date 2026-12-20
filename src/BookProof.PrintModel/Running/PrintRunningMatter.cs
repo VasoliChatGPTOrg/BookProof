@@ -15,9 +15,10 @@ public readonly record struct PrintRunningPage( string Label, string Header, str
 /// <summary>
 /// What the layout says about one physical page (#590): the section it belongs to with that section's number counted from
 /// one (zero for none), whether the section starts on it, whether it is blank (holds no line of text), and the label of
-/// the source page it holds.
+/// the source page it holds. <see cref="Cover"/> marks the cover page that opens the print (#689, from the #593 open point
+/// "the running header can still print on the cover page"), which carries no running text under any variant.
 /// </summary>
-public readonly record struct PrintRunningPageFacts( string Section, int SectionNumber, bool OpensSection, bool Blank, string Historical );
+public readonly record struct PrintRunningPageFacts( string Section, int SectionNumber, bool OpensSection, bool Blank, string Historical, bool Cover = false );
 
 /// <summary>
 /// The labels and running texts of the pages of a print (#459), worked out from the settings and the page count alone,
@@ -33,7 +34,7 @@ public readonly record struct PrintRunningPageFacts( string Section, int Section
 /// <see cref="UnknownTokens"/>.</item>
 /// <item>A page takes the template of the most specific variant of the page map that applies to it: blank, first page
 /// of a section, a numbered section, odd or even; else the template of the settings. A blank page without a blank
-/// variant, and a page without a label, carry no header and no footer. A text that is left with nothing but separators
+/// variant, a cover page and a page without a label carry no header and no footer. A text that is left with nothing but separators
 /// once its tokens are filled in is empty.</item>
 /// </list>
 /// </summary>
@@ -128,8 +129,8 @@ public static partial class PrintRunningMatter
         return [ .. labels.Select( ( label, index ) =>
         {
             var page = facts[ index ];
-            return label.Length == 0
-                ? new PrintRunningPage( "", "", "", page.Historical )
+            return label.Length == 0 || page.Cover
+                ? new PrintRunningPage( label, "", "", page.Historical )
                 : new( label, Filled( Template( true ) ), Filled( Template( false ) ), page.Historical );
 
             string Template( bool header ) => settings.PageMap.Variant( header, page.Blank, page.OpensSection, page.SectionNumber, index ) is { } variant ? variant.Template

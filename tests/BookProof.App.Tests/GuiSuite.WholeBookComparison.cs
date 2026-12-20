@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite
             Check( studio.DocumentTabs.ItemCount == 2 && studio.DocumentTabs.Items.OfType<TabItem>().All( tab => tab.Tag is BookSide ), "Returning to Compare restored resource tabs" );
             Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "second.xhtml" ) && restored is { SelectionStart: 12, SelectionLength: 4 }, "Compare lost a source or its selection" );
             Check( buffer.Draft == draft && buffer.Error is not null, "Switching modes overwrote an inactive invalid draft" );
-            Check( studio.SearchCommandsFor( UiText.CurrentHTMLFile ).Single( match => match.Id == "current-html" ).DisabledReason == UiText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
+            Check( studio.SearchCommandsFor( DocumentSurfacesText.CurrentHTMLFile ).Single( match => match.Id == "current-html" ).DisabledReason == DocumentSurfacesText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
         } );
 
         Test( "Book tabs switch active sources and explicit stylesheet navigation stays available in Compare",

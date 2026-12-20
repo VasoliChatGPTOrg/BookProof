@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Workspace layouts, saved views, reading marks and workspace preferences.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
+    <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/WorkspaceModelErrors.resx" CatalogNamespace="Vipl.BookProof.WorkspaceModel.Localization" CatalogAccess="public" CatalogResourceManager="true" />
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+  </ItemGroup>
+</Project>

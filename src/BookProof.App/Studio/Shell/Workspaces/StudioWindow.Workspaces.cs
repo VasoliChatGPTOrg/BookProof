@@ -1,120 +1,46 @@
-using Avalonia.Controls.Primitives;
-using Vipl.BookProof.Ribbon.Workspaces;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const int WorkspaceChoiceColumns = 2;
-
     private StudioWorkspaces Workspaces => _runtime.Workspaces;
 
-    private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? Workspaces.Current( State );
+    private WorkspaceDescriptor ActiveWorkspace => CustomTabs.Descriptor ?? Workspaces.Current( State );
 
-    private ShellSession? WorkspaceSession => _sessionScope?.Find<ShellSession>();
+    private ShellSession? WorkspaceSession => SessionParticipants?.Find<ShellSession>();
 
     private string? WorkspaceUnavailable( WorkspaceKind kind ) => Workspaces.Contains( kind ) && WorkspaceSession is { } view
-        ? view.Unavailable( kind, UiText.Lookup ) : UiText.WorkspaceNotIncluded;
+        ? view.Unavailable( kind, UiText.Lookup ) : ShellText.WorkspaceNotIncluded;
 
-    /// <summary>The picker's workspace section: every built-in workspace, the open one marked.</summary>
-    private UniformGrid WorkspaceChoices( Flyout flyout )
-    {
-        var grid = new UniformGrid
-        {
-            Columns = WorkspaceChoiceColumns
-        };
-        foreach ( var ( kind, command, icon ) in Workspaces.Choices )
-        {
-            var row = WorkspaceChoice( command, StudioWorkspaces.Title( kind ), icon, flyout );
-            row.Name = "StudioWorkspace" + kind;
-            row.Classes.Set( StudioClasses.Selected, kind == ActiveWorkspace.Kind );
-            grid.Children.Add( row );
-        }
+    private WorkspaceActivation Activation => field ??= new( () => _closed ? null : WorkspaceSession, ComparisonSourcesReadyAsync,
+        Layouts, () => SelectedRibbonTab, ChangeWorkspaceLayoutAsync, SetActiveEditorAsync, SelectRibbonTab, FocusToolAsync,
+        () => LayoutPicker.Refresh(), ShowCustomWorkspace );
 
-        // Workspaces the person keeps follow the built-in ones; each opens over the built-in workspace it was defined on.
-        foreach ( var kept in KeptWorkspaces() )
-        {
-            var row = WorkspaceChoice( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
-            row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
-            row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
-            row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
-            ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
-            grid.Children.Add( row );
-        }
-        return grid;
-    }
-
-    private Button WorkspaceChoice( string command, string title, string icon, Flyout flyout )
-    {
-        var label = Text( title );
-        label.TextWrapping = TextWrapping.Wrap;
-        var content = new Grid
-        {
-            ColumnDefinitions = new( "Auto,*" ),
-            ColumnSpacing = StudioLayout.Number( "Panel.InlineGap", this ),
-            Children = { Glyph( icon ), At( label, 0, 1 ) }
-        };
-        var row = GalleryListAction( command, title, flyout, content );
-        row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
-        return row;
-    }
-
-    /// <summary>
-    /// Opens a workspace over the same session. The workspace being left keeps its ribbon tab and arrangement, and the one
-    /// being opened gets its own back; drafts, history, selections and the sources' roles are not part of either.
-    /// </summary>
     private async Task SwitchWorkspaceAsync( WorkspaceKind kind )
     {
-        var current = ActiveWorkspace.Kind;
-        if ( kind == current )
+        if ( kind == ActiveWorkspace.Kind )
         {
             GlobalStatus.Text = UiText.Format( UiText.WorkspaceAlreadyOpen, StudioWorkspaces.Title( kind ) );
             return;
         }
-        if ( Refused( WorkspaceUnavailable( kind ) ) )
-            return;
-        var descriptor = Workspaces.For( kind );
-        var change = WorkspaceSession?.Prepare( descriptor );
-        if ( change is null || descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync() || !change.IsCurrent )
-            return;
-
-        CaptureWorkspaceReading();
-        CancelSynchronization();
-        ActiveSourceCompletion?.Close();
-        ShowCustomWorkspace( null );
-        WorkspaceSurfaceState outgoing = new()
+        if ( await ActivateWorkspaceAsync( kind ) )
         {
-            RibbonTab = SelectedRibbonTab,
-            Layout = WorkspaceLayouts.Current( State ),
-            Arrangement = State.EditingArrangement,
-            Preset = CaptureLayoutPreset()
-        };
-        if ( !change.TryEnter( current, outgoing, out var saved ) )
-            return;
-        if ( WorkspaceCatalog.Restorable( descriptor, saved ) && WorkspaceLayoutUnavailable( LayoutCommand( saved!.Layout ) ) is null )
-        {
-            State.EditingArrangement = saved.Arrangement;
-            await ApplyLayoutPresetAsync( saved.Layout, WorkspaceLayouts.Normalize( saved.Preset, saved.Layout ) );
+            GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
         }
-        else
-        {
-            await OpenDefaultSurfaceAsync( descriptor );
-        }
-
-        if ( !change.IsCurrent )
-            return;
-        _problems.SetContext( State, null );
-        SelectRibbonTab( WorkspaceCatalog.Ribbon( descriptor, saved?.RibbonTab ) );
-        FitRibbonHeader();
-        ShowActiveLayoutName();
-        UpdateRibbonAvailability();
-        GlobalStatus.Text = UiText.Format( UiText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
     }
 
-    /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>
-    private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor ) =>
-        descriptor.Mode == WorkMode.Compare
-            ? ChangeWorkspaceLayoutAsync( State.ThreeWay && CanUsePdfLayout ? "layout-pdf" : "layout-compare" )
-            : OpenEditingArrangementAsync( WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, descriptor.Arrangement ).Id );
+    private async Task<bool> ActivateWorkspaceAsync( WorkspaceKind kind )
+    {
+        var previous = ActiveWorkspace.Kind;
+        if ( kind == previous )
+            return true;
+        if ( Refused( WorkspaceUnavailable( kind ) ) || !await Activation.SwitchAsync( previous, Workspaces.For( kind ) ) )
+            return false;
+        _problems.SetContext( State, null );
+        TabHeader.Fit();
+        LayoutPicker.Refresh();
+        UpdateRibbonAvailability();
+        return true;
+    }
 }

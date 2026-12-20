@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using IPointer = Avalonia.Input.IPointer;
 
 namespace Vipl.BookProof.DocumentSurfaces;
@@ -17,11 +18,80 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
 
     public Dictionary<int, Control> Blocks { get; } = [];
 
+    public IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => Blocks.Select( block => ( ( Buffer.Path, block.Key ),
+        block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) );
+
+    public Control? RealizeBlock( int index )
+    {
+        var block = Blocks.GetValueOrDefault( index );
+        if ( block is not DeferredDesignParagraph deferred )
+            return block;
+        var unloaded = deferred.Child is null;
+        block = deferred.Realize();
+        if ( unloaded )
+        {
+            deferred.UpdateLayout();
+        }
+        return block;
+    }
+
+    public Control? ScrollDesignBlock( ScrollViewer? scroll, int index, double fraction )
+    {
+        if ( scroll is null || DesignBlockOffset( scroll, index, fraction ) is not { } offset )
+            return null;
+        scroll.Offset = new( scroll.Offset.X, offset );
+        var target = RealizeBlock( index );
+        if ( target is not null && scroll.Content is DocumentFlowPanel flow && offset < scroll.Extent.Height - scroll.Viewport.Height )
+        {
+            flow.RememberColumnBlock( target, fraction );
+        }
+        return target;
+    }
+
+    /// <summary>
+    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable
+    /// range; it realizes a deferred paragraph so the offset is measured on its laid-out height.
+    /// </summary>
+    public double? DesignBlockOffset( ScrollViewer? scroll, int index, double fraction )
+    {
+        if ( scroll is not { Content: DocumentFlowPanel flow } ||
+             RealizeBlock( index ) is not { } target || !target.GetVisualAncestors().Contains( flow ) )
+            return null;
+        var offset = ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height;
+        return Math.Clamp( offset, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
+    }
+
     public bool IsOpen { get; private set; } = true;
 
     public bool IsCurrent => IsOpen && _revision == Buffer.Revision;
 
-    public void AcceptRevision() => _revision = Buffer.Revision;
+    private sealed record Projection( ImmutableArray<ReadingAnnotation> Annotations, string? BookName, ImmutableArray<AnnotationSpan> Spans );
+
+    private Projection? _projection;
+
+    public void AcceptRevision()
+    {
+        _revision = Buffer.Revision;
+        _projection = null;
+    }
+
+    /// <summary>Deferred paragraphs and margin notes share the same projection until the draft or annotation list changes.</summary>
+    public ImmutableArray<AnnotationSpan> AnnotationSpans( EditingSession session )
+    {
+        var workspace = session.Workspace;
+        if ( !workspace.AnnotationDisplay.Shown || workspace.Annotations.IsEmpty )
+        {
+            _projection = null;
+            return [];
+        }
+
+        var name = session.BookFor( Buffer.Side )?.Name;
+        if ( _projection is { } cached && cached.Annotations == workspace.Annotations && cached.BookName == name )
+            return cached.Spans;
+        var marks = ReadingAnnotations.In( workspace.Annotations, Buffer.Side, Buffer.Path, name );
+        _projection = new( workspace.Annotations, name, [ .. AnnotationSpan.Project( Model, Buffer.Side, Buffer.Path, marks ) ] );
+        return _projection.Spans;
+    }
 
     public bool OwnsControl( int index, Control control )
     {
@@ -39,6 +109,7 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         if ( !IsOpen )
             return;
         IsOpen = false;
+        _projection = null;
         Images.Dispose();
         Model.Dispose();
     }
@@ -95,6 +166,18 @@ public sealed class EditableDesignParagraph : Grid
             var caret = DesignTextSelection.EditorOffset( display, display.SelectionEnd );
             OpenAtOffsets( anchor, caret );
             args.Handled = true;
+        }
+    }
+
+    /// <summary>The display and the in-place editor share the same guides when the user changes a view option.</summary>
+    public static void ShowGuides( Control block, bool whitespace, bool formatting )
+    {
+        if ( DisplayOf( block ) is not DesignTextBlock display )
+            return;
+        display.Guides = new( whitespace, formatting, display.Guides?.Ink ?? display.Foreground ?? Brushes.Black );
+        if ( block is EditableDesignParagraph { Editor: DesignParagraphTextBox editor } )
+        {
+            editor.Guides = display.Guides;
         }
     }
 

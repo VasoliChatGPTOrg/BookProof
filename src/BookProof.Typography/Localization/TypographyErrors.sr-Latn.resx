@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ApplyTypographyCorrection" xml:space="preserve">
+    <value>Primeni pregledanu tipografsku korekciju</value>
+  </data>
+  <data name="AsciiFoldingChange" xml:space="preserve">
+    <value>Zapis u ASCII znacima</value>
+  </data>
+  <data name="AsciiFoldingLossy" xml:space="preserve">
+    <value>Sa gubitkom: zapis u ASCII znacima izostavlja znake ili slova koja iz njega ne mogu da se vrate.</value>
+  </data>
+  <data name="AsciiFoldingNoSpelling" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: reč sadrži slova koja nemaju zapis u ASCII znacima.</value>
+  </data>
+  <data name="CanonicalNormalizationChange" xml:space="preserve">
+    <value>Kanonska Unicode normalizacija</value>
+  </data>
+  <data name="ConfusableScriptChange" xml:space="preserve">
+    <value>{0} · {1} u {2}</value>
+  </data>
+  <data name="ExpandPresentationLigature" xml:space="preserve">
+    <value>Razloži tipografsku ligaturu</value>
+  </data>
+  <data name="JoinOcrLineWrap" xml:space="preserve">
+    <value>Spoji verovatan OCR prelom reda</value>
+  </data>
+  <data name="PlaceCaretForAuthorCharacter" xml:space="preserve">
+    <value>Postavite kursor u tekst XHTML sadržaja da umetnete ovaj znak.</value>
+  </data>
+  <data name="PlainPunctuationChange" xml:space="preserve">
+    <value>Obična interpunkcija</value>
+  </data>
+  <data name="PunctuationUnknownQuoteConvention" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: navodnici jezika ovog teksta nisu poznati. Navedite jezik ili izaberite običnu interpunkciju.</value>
+  </data>
+  <data name="PunctuationUnpairedQuote" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: ovaj navodnik nema para ili bi mogao i da otvara i da zatvara navod.</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
+    <value>Ukloni meku crticu</value>
+  </data>
+  <data name="SelectQuoteConvention" xml:space="preserve">
+    <value>Izaberite eksplicitnu konvenciju navodnika za ovaj jezik.</value>
+  </data>
+  <data name="SelectTypographyTextOrCurrentHtml" xml:space="preserve">
+    <value>Izaberite autorski tekst ili trenutni HTML resurs kao opseg korekcije.</value>
+  </data>
+  <data name="SerbianTransliterationChange" xml:space="preserve">
+    <value>Transliteracija srpskog teksta</value>
+  </data>
+  <data name="TextCaseChange" xml:space="preserve">
+    <value>Promena velikih i malih slova</value>
+  </data>
+  <data name="TextChangeNeedsWellFormedXhtml" xml:space="preserve">
+    <value>Tekst ne može da se promeni jer XHTML nije ispravno formiran u redu {0}, koloni {1}. Ništa nije promenjeno.</value>
+  </data>
+  <data name="TextChangeSplitByMarkup" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: izmena bi morala da pomeri oznake unutar ovog teksta.</value>
+  </data>
+  <data name="TransliterationAmbiguousDigraph" xml:space="preserve">
+    <value>Proverite ovu reč: prefiks se možda završava unutar njenog lj, nj ili dž, koje je pročitano kao jedno slovo.</value>
+  </data>
+  <data name="TransliterationOutsideAlphabet" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: reč sadrži znake van srpske azbuke i abecede, na primer strana reč, formula ili naziv sa ciframa.</value>
+  </data>
+  <data name="TransliterationPossibleRomanNumeral" xml:space="preserve">
+    <value>Proverite ovu reč: možda je rimski broj, koji ostaje napisan latinicom.</value>
+  </data>
+  <data name="TypographyChangeLimit" xml:space="preserve">
+    <value>Pregled premašuje ograničenje broja korekcija. Izaberite manji raspon.</value>
+  </data>
+  <data name="TypographyHyphenAsDash" xml:space="preserve">
+    <value>Crtica umesto crte</value>
+  </data>
+  <data name="TypographyStraightApostrophe" xml:space="preserve">
+    <value>Ravni apostrof</value>
+  </data>
+  <data name="TypographyStraightQuote" xml:space="preserve">
+    <value>Ravni navodnik</value>
+  </data>
+  <data name="TypographyThreeDots" xml:space="preserve">
+    <value>Tri tačke</value>
+  </data>
+  <data name="UnsupportedAuthorCharacter" xml:space="preserve">
+    <value>Izaberite nerastavljivi razmak ili uslovnu crticu za rastavljanje.</value>
+  </data>
+  <data name="WhitespaceNormalizationChange" xml:space="preserve">
+    <value>Normalizuj razmake</value>
+  </data>
+</root>

@@ -1,6 +1,4 @@
 using AngleSharp.Dom;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
 
 namespace Vipl.BookProof.Ribbon;
 

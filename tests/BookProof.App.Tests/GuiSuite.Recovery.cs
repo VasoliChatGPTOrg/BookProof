@@ -1,7 +1,10 @@
+using Vipl.BookProof.Shell;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #651. Keep the project status checks against the same localized keys now owned by Shell.
     private const string RecoveryLockFile = "session.lock";
 
     private void RecoveryChecks()
@@ -24,7 +27,7 @@ internal sealed partial class GuiSuite
             Pump( studio.WriteRecoveryVersionAsync() );
             Pump( studio.WriteRecoveryVersionAsync() );
             Check( Directory.EnumerateDirectories( running ).Count() == 1, "An unchanged workspace wrote another recovery version" );
-            Check( studio.SaveLabel.Text == UiText.Unsaved && studio.Session.HasDrafts && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
+            Check( studio.SaveLabel.Text == ShellText.Unsaved && studio.Session.HasDrafts && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
                 "Writing a recovery version saved the project or changed its saved state" );
             Check( RecoverySession.FindAbandoned( root ).Count == 0, "A running workspace offered its own recovery versions" );
 
@@ -44,7 +47,7 @@ internal sealed partial class GuiSuite
             Pump( next.OfferRecoveryAsync() );
             Check( next.Session.FindBuffer( BookSide.Revision, "book.xhtml" )?.Draft == valid && next.Session.FindBuffer( BookSide.Revision, "second.xhtml" )?.Draft == "<invalid",
                 "Restoring lost a valid or invalid draft" );
-            Check( next.Session.Dirty && next.SaveLabel.Text == UiText.Unsaved && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
+            Check( next.Session.Dirty && next.SaveLabel.Text == ShellText.Unsaved && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
                 "Restoring a recovery version saved the project or claimed it was saved" );
             Check( RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.Exists( Path.Combine( root, "crashed" ) ), "Restored versions were offered again" );
 
@@ -56,7 +59,7 @@ internal sealed partial class GuiSuite
             Pump( third.OfferRecoveryAsync() );
             Check( third.DialogAnswers.RecoveryOffers.Single().Count == 1 && RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.Exists( Path.Combine( root, "crashed-again" ) ),
                 "Discarding kept recovery versions" );
-            Check( third.Session.Project.After is null && third.GlobalStatus.Text == UiText.RecoveryVersionsDiscarded );
+            Check( third.Session.Project.After is null && third.GlobalStatus.Text == ShellText.RecoveryVersionsDiscarded );
             third.CloseTestSession();
         } );
     }

@@ -1,13 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>EPUB editing, rendering, validation and optional source comparison.</Description>
+    <Description>Shared document locations, selection contracts and value helpers.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />
-    <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
-    <PackageReference Include="DiffPlex" Version="$(DiffPlexVersion)" />
-    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
-    <AdditionalFiles Include="Localization/ErrorText.resx" CatalogNamespace="Vipl.BookProof.Core.Localization" CatalogAccess="public" />
-  </ItemGroup>
 </Project>

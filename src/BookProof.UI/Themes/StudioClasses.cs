@@ -4,7 +4,7 @@ namespace Vipl.BookProof.UI.Themes;
 /// The style classes that code applies to controls (TD-30, #529). Every name in this class is declared by a selector in
 /// the AXAML themes, so a control asks for a style by member and a misspelt name fails to compile. Names that only
 /// identify a control live in <see cref="Markers"/>, stems completed at run time in <see cref="Prefixes"/>.
-/// tests/ci/test_architecture.py checks that the code applies no other class literal and that each member keeps its purpose.
+/// StudioPolicyTests checks that the code applies no other class literal and that each member keeps its purpose.
 /// </summary>
 public static class StudioClasses
 {

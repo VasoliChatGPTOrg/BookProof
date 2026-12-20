@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
             return;
         var session = Session;
         var version = session.ChangeVersion;
-        var sources = CaptureRevisionTextSources( book );
+        var sources = Selections.ReadRevision( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).Distinct( StringComparer.OrdinalIgnoreCase ).ToArray();
         var excluded = session.Buffers.Count( buffer => buffer is { Side: BookSide.Revision, Error: not null } );
         var uses = await Task.Run( () => sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, work.Token ) ).ToArray(), work.Token );

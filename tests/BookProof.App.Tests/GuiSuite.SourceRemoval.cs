@@ -71,9 +71,10 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-reference-region" );
             Check( first != project.PdfContent && page == project.PdfPage );
             Check( project.PdfRegions.Count == 0 && project.PdfVerifications.Count == 0 );
-            Check( studio.GlobalStatus.Text == UiText.ThePDFChangedOrTheRectangleIsInvalidSelect );
+            Check( studio.GlobalStatus.Text == PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect );
         } );
 
+        // #316 and #651. Removing Original preserves the revision, its file and the remaining edit workspace.
         Test( "Remove original source detaches the original and its decisions, switches to editing the revision and keeps the revision and files",
             () =>
         {
@@ -87,13 +88,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "remove-original-source" );
             Check( studio.Session.Project.Before is null && studio.State is { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision }
                                                          && studio.Session.Project.Reviewed.Count == 0 && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts
-                                                         && studio.GlobalStatus.Text == UiText.Format( UiText.BookSourceRemoved, ControlsText.Original ),
+                                                         && studio.GlobalStatus.Text == UiText.Format( ShellText.BookSourceRemoved, ControlsText.Original ),
                 "Removing the original did not leave a valid revision workspace: " + studio.GlobalStatus.Text );
-            Check( RemovalUnavailable( studio, "remove-original-source" ) == UiText.NoBookSelected, "Remove stayed available without an original" );
+            Check( RemovalUnavailable( studio, "remove-original-source" ) == ControlsText.NoBookSelected, "Remove stayed available without an original" );
 
             ReopenedWithout( studio, BookSide.Original, revision );
         } );
 
+        // #317 and #651. Only confirmation may discard the named revision drafts, and the original stays intact.
         Test( "Remove current EPUB source confirms its pending drafts, keeps them on cancel and leaves the original with its file",
             () =>
         {
@@ -108,16 +110,16 @@ internal sealed partial class GuiSuite
             Check( RemovalUnavailable( studio, "remove-revision-source" ) is null, "Pending drafts blocked removing the revision" );
             Execute( studio, "remove-revision-source" );
             Check( studio.Session.Project.After is not null && draft.Draft == edited && draft.Modified && studio.Session.Project.Reviewed.Contains( first.Fingerprint )
-                && consequence!.Contains( UiText.Format( UiText.RemoveRevisionDiscardsDrafts, 1 ) ),
+                && consequence!.Contains( UiText.Format( ShellText.RemoveRevisionDiscardsDrafts, 1 ) ),
                 "Cancelling changed the revision, its draft or decisions: " + consequence );
 
             studio.Answers.RemoveSource = _ => Task.FromResult( ConfirmationChoice.Discard );
             Execute( studio, "remove-revision-source" );
             Check( studio.Session.Project.After is null && studio.State is { Mode: WorkMode.Compare, ActiveSide: BookSide.Original }
                                                         && studio.Session.Project.Reviewed.Count == 0 && !studio.Session.HasDrafts && !studio.State.ThreeWay && Preserved( studio.Session.Project.Before!, original )
-                                                        && studio.GlobalStatus.Text == UiText.Format( UiText.BookSourceRemoved, ControlsText.Revision ),
+                                                        && studio.GlobalStatus.Text == UiText.Format( ShellText.BookSourceRemoved, ControlsText.Revision ),
                 "Removing the revision did not leave a valid original workspace: " + studio.GlobalStatus.Text );
-            Check( RemovalUnavailable( studio, "remove-revision-source" ) == UiText.NoBookSelected, "Remove stayed available without a revision" );
+            Check( RemovalUnavailable( studio, "remove-revision-source" ) == ControlsText.NoBookSelected, "Remove stayed available without a revision" );
 
             ReopenedWithout( studio, BookSide.Revision, original );
         } );

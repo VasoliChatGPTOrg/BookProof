@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -92,7 +91,7 @@ internal sealed partial class GuiSuite
                 }
                 choice.SetResult( new( new( "", "Image" ), GuiImageAsset() ) );
                 Pump( editing );
-                Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.ImageEditContextChanged, change );
+                Check( buffer.Draft == expected && studio.GlobalStatus.Text == RichContentText.ImageEditContextChanged, change );
                 Check( studio.Session.Project.After!.Resources.Count == resourceCount );
             }
         } );
@@ -113,7 +112,7 @@ internal sealed partial class GuiSuite
             var import = dialog.FindControl<Button>( "ImageImport" )!;
             var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, RichContentText.ApplyImage ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == ErrorText.ImageFormatNotSupported ) );
+            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == RichContentText.ImageFormatNotSupported ) );
             Check( !apply.IsEnabled && dialog.IsVisible );
             File.WriteAllBytes( path, Convert.FromBase64String( GuiImagePng ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

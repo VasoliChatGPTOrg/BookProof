@@ -3,13 +3,14 @@ using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using PeachDrawing.PDF;
-using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>Ribbon widths that exercise the collapsed, default and fully expanded group layouts.</summary>
     private static readonly ( string Name, double Width )[] CaptureWidths = [ ( "narrow", 1040 ), ( "normal", 1440 ), ( "wide", 1920 ) ];
 
@@ -148,7 +149,7 @@ internal sealed partial class GuiSuite
         studio =>
         {
             Execute( studio, "print-inspector" );
-            studio.PrintSettings.Change( PrintProfileFile.Parse( RefusedPrintProfile ), UiText.PrintProfileImport );
+            studio.PrintSettings.Change( PrintProfileFile.Parse( RefusedPrintProfile ), PrintSetupText.PrintProfileImport );
         },
         studio =>
         {
@@ -170,7 +171,7 @@ internal sealed partial class GuiSuite
     {
         Execute( studio, "print-paragraph-settings" );
         var profile = PrintProfiles.Edit( PrintProfiles.Edit( studio.PrintSettings.Profile, "minLeading", PrintSettingValue.Of( 160m ) ), "blankLine", PrintSettingValue.Of( true ) );
-        studio.PrintSettings.Change( profile, UiText.PrintProfileImport );
+        studio.PrintSettings.Change( profile, PrintSetupText.PrintProfileImport );
     }
 
     // Issue #587 (effective computed preview; GUI captures): the spacing fields of the same profile, where the blank line
@@ -187,7 +188,7 @@ internal sealed partial class GuiSuite
         studio =>
         {
             Execute( studio, "print-font-options" );
-            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), UiText.PrintProfileImport );
+            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), PrintSetupText.PrintProfileImport );
         },
         studio => studio.PrintSettings.Reveal( PrintSettingCategory.Fonts, "font", false ) );
 
@@ -202,7 +203,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "print-page-numbering" );
             var map = PrintSettingRegistry.Find( "pageMap" )!;
             studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, map.Key, PrintSettingValue.Of( "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}" ) ),
-                UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( map ) ),
+                UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( map ) ),
                 map.Key );
         },
         studio =>
@@ -573,13 +574,13 @@ internal sealed partial class GuiSuite
             layouts.Hide();
             OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, FormattingText.RibbonMoreStyles, "styles-expanded" );
             OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, FormattingText.RibbonMoreThemes, "design-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
-            OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
+            OpenGallery( StudioRibbonTab.Design, FormattingText.RibbonColors, FormattingText.RibbonColors, "book-colors" );
+            OpenGallery( StudioRibbonTab.View, ShellText.Appearance, UiText.ApplicationTheme, "appearance" );
             DialogFrame( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ), "style-editor" );
             DialogFrame( new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ), "design-editor" );
-            var reading = Track( new ReadingSettingsDialog( new() ) );
+            var reading = Track( new DialogViewWindow( new ReadingSettingsDialog( new() ) ) );
             reading.Show( studio );
-            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
+            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == DocumentSurfacesText.RibbonReadingStyle );
             choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
             Frame( reading, "reading-settings" );
             var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
@@ -594,7 +595,7 @@ internal sealed partial class GuiSuite
             // #239 and #647. The capture from 4bbc4b5e must show the position for this layout.
             // A dispatcher pass alone can still show the previous two-way status while the map loads.
             PumpPosition( studio );
-            var pdf = UiText.Format( UiText.PhysicalPdfIndex, studio.Session.Project.PdfPage, studio.LivePdfCount );
+            var pdf = UiText.Format( NavigationText.PhysicalPdfIndex, studio.Session.Project.PdfPage, studio.LivePdfCount );
             Check( studio.PositionStatus.Text?.Contains( pdf, StringComparison.Ordinal ) == true );
             Frame( studio, "compare-three-way" );
             Check( Preserved( studio.Session.Project.After!, initial ) );

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Shared HTML, CSS and EPUB vocabulary and grammar.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/MarkupErrors.resx" CatalogNamespace="Vipl.BookProof.Markup.Localization" CatalogAccess="public" CatalogResourceManager="true" />
+    <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />
+    <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
+  </ItemGroup>
+</Project>

@@ -35,3 +35,9 @@ public interface IModuleStartup : IDisposable
 {
     void Start();
 }
+
+/// <summary>Commands whose availability follows the active editor, independently of changes to the book.</summary>
+public interface IEditorCommandSource
+{
+    IEnumerable<string> EditorContextCommands { get; }
+}

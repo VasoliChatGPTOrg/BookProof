@@ -21,10 +21,10 @@ internal sealed partial class GuiSuite
         };
 
         // Without a revision the one check is the blocking one, and the dashboard still opens to say so.
-        Check( studio.SearchCommandsFor( EpubStructureText.PublicationReadinessCommandTitle ).Any( match => match is { Id: "publication-readiness", DisabledReason: null } ), "The dashboard is not a searchable, available command" );
+        Check( studio.SearchCommandsFor( PublishingText.PublicationReadinessCommandTitle ).Any( match => match is { Id: "publication-readiness", DisabledReason: null } ), "The dashboard is not a searchable, available command" );
         Show();
         Check( offered is { CanExport: false, Checks: [ { Finding: PublicationFinding.NotAnEpub } ] } && studio.CommandUnavailable( "export" ) is not null
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PublicationReadinessShown, UiText.Format( EpubStructureText.PublicationReadinessBlocked, 1 ) ),
+            && studio.GlobalStatus.Text == UiText.Format( PublishingText.PublicationReadinessShown, UiText.Format( PublishingText.PublicationReadinessBlocked, 1 ) ),
             "The dashboard does not state that there is no EPUB revision: " + studio.GlobalStatus.Text );
 
         // The sample has a title, language and identifier but no author; the dashboard names that and nothing is changed.
@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
         } );
         var history = studio.Session.HistoryCount;
         Show( PublicationCheckCommands.For( missing ) );
-        Check( studio.GlobalStatus.Text == UiText.MetadataChanged && studio.Session.HistoryCount == history + 1
+        Check( studio.GlobalStatus.Text == EpubStructureText.MetadataChanged && studio.Session.HistoryCount == history + 1
             && studio.ReadPublicationReadiness()[ PublicationCheckKind.Creator ] is { Level: PublicationCheckLevel.Ready, Value: "Ana Autor" },
             "The dashboard did not settle the author through the Metadata command: " + studio.GlobalStatus.Text );
 
@@ -79,7 +79,7 @@ internal sealed partial class GuiSuite
         dialog.UpdateLayout();
         var rows = Find<ListBox>( dialog, "PublicationReadinessChecks" );
         Check( rows.ItemCount == invalid.Checks.Length && rows.SelectedItem?.ToString() == PublicationReadinessText.Row( broken ) && !Find<Button>( dialog, "PublicationReadinessExport" ).IsEnabled
-            && Find<Button>( dialog, "PublicationReadinessSettle" ).IsEnabled && Find<TextBlock>( dialog, "PublicationReadinessSummary" ).Text == UiText.Format( EpubStructureText.PublicationReadinessBlocked, invalid.Blocking ),
+            && Find<Button>( dialog, "PublicationReadinessSettle" ).IsEnabled && Find<TextBlock>( dialog, "PublicationReadinessSummary" ).Text == UiText.Format( PublishingText.PublicationReadinessBlocked, invalid.Blocking ),
             "The dialog does not show the blocked publication" );
         rows.SelectedIndex = 0;
         Check( !Find<Button>( dialog, "PublicationReadinessSettle" ).IsEnabled, "The revision row offers a command although nothing settles it" );
@@ -100,7 +100,6 @@ internal sealed partial class GuiSuite
         {
             answer = command;
             Execute( studio, "publication-readiness" );
-            Pump( studio.FollowUpCommandTask );
         }
     } );
 }

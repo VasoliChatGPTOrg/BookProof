@@ -13,8 +13,8 @@ public static class AutomationSessionEdits
         public async Task<AutomationPreview> PreviewAutomationAsync( AutomationPlan plan, IProgress<AutomationProgress>? progress = null, CancellationToken ct = default )
         {
             ArgumentNullException.ThrowIfNull( plan );
-            return await session.PreviewRevisionAsync( staged => AutomationPipeline.Run( plan, RevisionTransforms.ContentSources( staged, TableOfContents.NavigationPath( staged ) ),
-                staged.Resources.Snapshot(), session, progress, ct, TableOfContents.NcxPath( staged ) ),
+            return await session.PreviewRevisionAsync( staged => AutomationPipeline.Run( plan, RevisionTransforms.ContentSources( staged, EpubNavigationFiles.NavigationPath( staged ) ),
+                staged.Resources.Snapshot(), session, progress, ct, EpubNavigationFiles.NcxPath( staged ) ),
                 ct );
         }
 

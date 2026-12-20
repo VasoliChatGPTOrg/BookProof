@@ -378,4 +378,241 @@
   <data name="Correction" xml:space="preserve">
     <value>Исправка</value>
   </data>
+  <data name="AnalyzingChangeTypes" xml:space="preserve">
+    <value>Анализа врста потврђених промена…</value>
+  </data>
+  <data name="ChangeTypesStale" xml:space="preserve">
+    <value>Поређење се променило. Поново отворите врсте промена пре навигације.</value>
+  </data>
+  <data name="ComparisonContentCommittedSources" xml:space="preserve">
+    <value>Садржај поређења: {0} · потврђени извори</value>
+  </data>
+  <data name="ComparisonOptions" xml:space="preserve">
+    <value>Опције поређења</value>
+  </data>
+  <data name="ComparisonOptionsSummary" xml:space="preserve">
+    <value>Садржај поређења: {0}. Занемари белине: {1}. Занемари меке цртице: {2}. Скривени текст: {3}. Потврђени извори; нацрти на чекању се не пореде. Тренутни HTML / цео EPUB одређује само приказ документа.</value>
+  </data>
+  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
+    <value>Опције поређења су ажуриране · потврђени извори · нацрти су задржани</value>
+  </data>
+  <data name="CustomOptionsSuffix" xml:space="preserve">
+    <value> · Прилагођено</value>
+  </data>
+  <data name="DiffGranularityChanged" xml:space="preserve">
+    <value>Разлике у тексту сада се пореде по {0}; потврђени извори и нацрти су задржани.</value>
+  </data>
+  <data name="DiffGranularityCharacters" xml:space="preserve">
+    <value>знаковима</value>
+  </data>
+  <data name="DiffGranularityWords" xml:space="preserve">
+    <value>речима</value>
+  </data>
+  <data name="Excluded" xml:space="preserve">
+    <value>Искључено</value>
+  </data>
+  <data name="FootnotesAndEndnotes" xml:space="preserve">
+    <value>Фусноте/завршне напомене</value>
+  </data>
+  <data name="GroupChangesByFile" xml:space="preserve">
+    <value>Групиши измене по датотеци</value>
+  </data>
+  <data name="IgnoreSoftHyphens" xml:space="preserve">
+    <value>Занемари меке цртице</value>
+  </data>
+  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
+    <value>При поређењу текста занемарује меке цртице U+00AD. Обичне цртице остају значајне. Меке цртице у извору се чувају.</value>
+  </data>
+  <data name="IgnoreWhitespace" xml:space="preserve">
+    <value>Занемари белине</value>
+  </data>
+  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
+    <value>Пореди семантичке текстуалне токене без токена белина. Границе речи, велика и мала слова, интерпункција и бројеви остају значајни. Текст књиге и извезене белине се не мењају.</value>
+  </data>
+  <data name="IncludeHiddenText" xml:space="preserve">
+    <value>Укључи скривени текст</value>
+  </data>
+  <data name="IncludeHiddenTextHelp" xml:space="preserve">
+    <value>Укључује текст сакривен подржаним CSS и HTML правилима видљивости. Скрипте и код стилова остају искључени; ресурси се никада не извршавају нити преузимају.</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Укључено</value>
+  </data>
+  <data name="OptionsAllText" xml:space="preserve">
+    <value>Опције · Сав текст</value>
+  </data>
+  <data name="OptionsNotes" xml:space="preserve">
+    <value>Опције · Напомене</value>
+  </data>
+  <data name="SemanticText" xml:space="preserve">
+    <value>Семантички текст</value>
+  </data>
+  <data name="SourceDiff" xml:space="preserve">
+    <value>Разлике извора</value>
+  </data>
+  <data name="TextContent" xml:space="preserve">
+    <value>Текстуални садржај</value>
+  </data>
+  <data name="ChangeTypesUnavailable" xml:space="preserve">
+    <value>Отворите Оригинал и Ревизију да прегледате врсте промена.</value>
+  </data>
+  <data name="CorrectionApplied" xml:space="preserve">
+    <value>Исправка је примењена на Ревизију.</value>
+  </data>
+  <data name="CorrectionUnchanged" xml:space="preserve">
+    <value>Исправка је једнака Ревизији; књига није промењена.</value>
+  </data>
+  <data name="OriginalTextRestored" xml:space="preserve">
+    <value>Текст промене из Оригинала је враћен у Ревизију.</value>
+  </data>
+  <data name="ProcessingReviewAction" xml:space="preserve">
+    <value>Обрада изабране радње прегледа…</value>
+  </data>
+  <data name="ReviewBatchAccepted" xml:space="preserve">
+    <value>Забележене одлуке о Ревизији: {0}; већ прегледане: {1}. Једно поништавање враћа одлуке групе.</value>
+  </data>
+  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
+    <value>Промене из прегледа су већ прегледане. Није додат нови корак поништавања.</value>
+  </data>
+  <data name="ReviewBatchFilters" xml:space="preserve">
+    <value>Филтер прегледа: {0}; претрага: {1}; опсег текста: {2}.</value>
+  </data>
+  <data name="ReviewBatchNoSearch" xml:space="preserve">
+    <value>без претраге</value>
+  </data>
+  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
+    <value>Садржај поређења: {0}. Тренутни ред приказује {1} измена. Група укључује и измене скривене филтерима реда.</value>
+  </data>
+  <data name="RevisionAccepted" xml:space="preserve">
+    <value>Ревизија је задржана; одлука прегледа је забележена.</value>
+  </data>
+  <data name="RevisionAlreadyReviewed" xml:space="preserve">
+    <value>Ова промена Ревизије је већ прегледана.</value>
+  </data>
+  <data name="ChangePdfVerificationDetails" xml:space="preserve">
+    <value>Ручно проверено према PDF страни {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
+  </data>
+  <data name="ChangePdfVerificationStale" xml:space="preserve">
+    <value>Претходна PDF провера је застарела за ову измену и контекст. Проверите поново после прегледа скена.</value>
+  </data>
+  <data name="ChangeSourceAnchor" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
+    <value>Потврђено поређење · нацрти ревизије нису пронађени</value>
+  </data>
+  <data name="CommittedChangeHeader" xml:space="preserve">
+    <value>Измена {0} · {1} · Потврђено</value>
+  </data>
+  <data name="AcceptKeepsTheRevision" xml:space="preserve">
+    <value>Задржава текст ревизије и означава измену као прегледану; ништа се не копира ни у једном смеру.</value>
+  </data>
+  <data name="ApplyNext" xml:space="preserve">
+    <value>Примени и следеће</value>
+  </data>
+  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
+    <value>Уписује исправљени текст у ревизију и бира следећу измену (исправка → ревизија); оригинал се никада не мења.</value>
+  </data>
+  <data name="ChangeIndexTotal" xml:space="preserve">
+    <value>{0} од {1}</value>
+  </data>
+  <data name="ChangeOf" xml:space="preserve">
+    <value>Измена {0} од {1} · {2} · {3} · {4}</value>
+  </data>
+  <data name="MarkPending" xml:space="preserve">
+    <value>Означи као непрегледано</value>
+  </data>
+  <data name="MarkReviewed" xml:space="preserve">
+    <value>Означи као прегледано</value>
+  </data>
+  <data name="MergeCommandWithDirection" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NextVisibleChange" xml:space="preserve">
+    <value>Следећа видљива измена ({0})</value>
+  </data>
+  <data name="NoSelectedChange2" xml:space="preserve">
+    <value>Није изабрана ниједна измена</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>На чекању</value>
+  </data>
+  <data name="PreviousVisibleChange" xml:space="preserve">
+    <value>Претходна видљива измена ({0})</value>
+  </data>
+  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
+    <value>Копира текст оригинала у ревизију (оригинал → ревизија); оригинал се никада не мења.</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Врати оригинал</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Прегледано</value>
+  </data>
+  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
+    <value>Повежи померање Кода и Дизајна</value>
+  </data>
+  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
+    <value>Повезује приказе унутар овог извора. Промена овог подешавања задржава обе позиције.</value>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Синхронизација</value>
+  </data>
+  <data name="SyncGroupHelp" xml:space="preserve">
+    <value>{0} · {1}. {2}</value>
+  </data>
+  <data name="SyncIndependenceHelp" xml:space="preserve">
+    <value>Синхронизуј сада поравнава из активног окна. Искључена окна остају независна.</value>
+  </data>
+  <data name="SyncLocked" xml:space="preserve">
+    <value>Закључано</value>
+  </data>
+  <data name="SyncManual" xml:space="preserve">
+    <value>Ручно</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Синхронизуј сада</value>
+  </data>
+  <data name="SyncNowHelp" xml:space="preserve">
+    <value>Поравнава изабране изворе из активног окна.</value>
+  </data>
+  <data name="SynchronizationOptions" xml:space="preserve">
+    <value>Опције синхронизације</value>
+  </data>
+  <data name="UniformTypographyMark" xml:space="preserve">
+    <value>A=A</value>
+  </data>
+  <data name="ChangesLocalProcessing" xml:space="preserve">
+    <value>{0} измена · локална обрада</value>
+  </data>
+  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
+    <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>
+  </data>
+  <data name="SyncAutomaticNavigation" xml:space="preserve">
+    <value>Навигација у изабраном извору се прати аутоматски.</value>
+  </data>
+  <data name="SyncIndependentPositions" xml:space="preserve">
+    <value>Позиције остају независне до команде Синхронизуј сада.</value>
+  </data>
+  <data name="Sync2" xml:space="preserve">
+    <value>Синхронизација {0} · {1}</value>
+  </data>
+  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
+    <value>Група синхронизације: {0} · искључена окна остају независна</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Синхронизовани панои клизе до одломка водећег паноа.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Синхронизовани панои одмах приказују одломак водећег паноа.</value>
+  </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Прегледано {0} / {1}</value>
+  </data>
+  <data name="ChooseComparisonReviewReportDestination" xml:space="preserve">
+    <value>Изаберите .json одредиште за извештај о прегледу поређења.</value>
+  </data>
+  <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
+    <value>Извештај о прегледу поређења мора користити другу путању од оригинала, ревизије, PDF-а или пројекта.</value>
+  </data>
 </root>

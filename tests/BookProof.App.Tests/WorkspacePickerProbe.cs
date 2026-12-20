@@ -1,5 +1,4 @@
 using Avalonia.LogicalTree;
-using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -13,7 +12,7 @@ internal sealed class WorkspacePickerProbe : IDisposable
         var button = studio.GetVisualDescendants().OfType<Button>().Single( control => control.Classes.Contains( StudioClasses.LayoutPicker ) );
         _panel = ( Flyout ) button.Flyout!;
         _panel.ShowAt( button );
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Dispatcher.UIThread.RunJobs();
     }
 
     internal Control Content => ( Control ) _panel.Content!;

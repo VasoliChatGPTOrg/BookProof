@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.PrintModel;
-
 namespace Vipl.BookProof.Ribbon;
 
 /// <summary>The host supplies the document language, available categories and counts from the current report.</summary>
@@ -75,7 +72,7 @@ public static class ValidationRibbons
             tools.Large( "validation", "ValidateCommittedRevision", "validation" ),
             tools.Pair( ( "validation-cancel", "Cancel", "close" ), ( "validate-active-source", "RibbonValidateSource", "code" ) ),
             tools.Pair( ( "accessibility-audit", "RibbonAccessibilityAudit", "eye" ), ( "validation-epubcheck", "RibbonEpubCheck", "reviewed" ) ),
-            new RibbonColumn( new RibbonControl<PrintRibbonPlacement>( new( "print-preflight", PrintRibbonSize.Small ) ) ) );
+            new RibbonColumn( tools.Small( "print-preflight", "PrintCommandPreflight", "print-preflight" ) ) );
 
         RibbonGroupContent Findings() => tools.Group( "RibbonFindings",
             0,

@@ -88,7 +88,7 @@ public sealed class CssTransformPreview : ElementTransformPreview<CssTransformRu
     {
         var styled = _elements[ _steps[ number - 1 ].Element ];
         var source = Resources[ styled.Resource ].Before;
-        var tag = source[ styled.Offset .. SourceFormatting.TagEnd( source, styled.Offset ) ];
+        var tag = source[ styled.Offset .. SourceXml.TagEnd( source, styled.Offset ) ];
         var declarations = styled.Original.ToList();
         for ( var change = 0; change < _steps.Length; change ++ )
         {
@@ -156,22 +156,22 @@ internal static class XhtmlStyleAttribute
     {
         if ( opening < 0 || opening >= source.Length || source[ opening ] != '<' )
             return null;
-        var end = SourceFormatting.TagEnd( source, opening );
+        var end = SourceXml.TagEnd( source, opening );
         var index = NameEnd( source, opening + 1, end );
         var insertion = index;
         while ( index < end )
         {
             var gap = index;
-            index = SourceNavigation.SkipWhiteSpace( source, index, end );
+            index = SkipWhiteSpace( source, index, end );
             if ( index >= end || source[ index ] is '>' or '/' )
                 break;
             var nameStart = index;
             index = NameEnd( source, index, end );
             var name = source[ nameStart .. index ];
-            index = SourceNavigation.SkipWhiteSpace( source, index, end );
+            index = SkipWhiteSpace( source, index, end );
             if ( index >= end || source[ index ] != '=' )
                 continue;
-            index = SourceNavigation.SkipWhiteSpace( source, index + 1, end );
+            index = SkipWhiteSpace( source, index + 1, end );
             if ( index >= end || source[ index ] is not ( '"' or '\'' ) )
                 return null;
             var quote = source[ index ];
@@ -189,6 +189,10 @@ internal static class XhtmlStyleAttribute
 
         return style.Length == 0 ? null : ( insertion, 0, " " + MarkupAttributes.Style + "=\"" + XmlSyntax.EscapeQuoted( style, '"' ) + "\"" );
     }
+
+    /// <summary>The offset of the first character at or after <paramref name="index"/> that is no white space, or <paramref name="end"/>.</summary>
+    private static int SkipWhiteSpace( string source, int index, int end ) =>
+        Enumerable.Range( index, Math.Max( end - index, 0 ) ).FirstOrDefault( offset => !char.IsWhiteSpace( source[ offset ] ), Math.Max( index, end ) );
 
     private static int NameEnd( string source, int index, int end )
     {

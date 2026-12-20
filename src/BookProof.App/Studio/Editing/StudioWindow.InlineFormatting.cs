@@ -1,6 +1,6 @@
 using Avalonia.Interactivity;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Validation.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     private bool HasInlineSelection()
     {
         var buffer = ActiveBuffer!;
-        if ( ContentUsesCode )
+        if ( Selections.UsesCode )
             return Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0;
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
         return selection is not null && selection.Anchor != selection.Active;
@@ -25,9 +25,9 @@ public sealed partial class StudioWindow
             return;
         if ( format is InlineFormat.Superscript or InlineFormat.Subscript && !Session.Project.Profile.AllowedElements.Contains( format == InlineFormat.Superscript ? HtmlTags.Superscript : HtmlTags.Subscript ) )
         {
-            throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
+            throw new InvalidDataException( ValidationErrors.ProfileDisallowsInlineFormatting );
         }
-        await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
+        await ContentEdits.TransformAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
     }
 
     private void UpdateScriptFormattingState()
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
         ( InlineFormat Common, InlineFormat Present ) state = default;
         if ( InlineFormattingUnavailable() is null )
         {
-            var input = PeekContentSelection();
+            var input = Selections.Peek();
             try
             {
                 state = SourceInlineFormatting.Inspect( input.Source.Text, input.Range.Anchor, input.Range.Active );
@@ -62,6 +62,7 @@ public sealed partial class StudioWindow
 
     private void RegisterInlineFormattingCommands()
     {
+        ContentControlsChanged += UpdateScriptFormattingState;
         InlineFormattingCommands formatting = new( ContentEditingUnavailable, ContentSelectionUnavailable, HasInlineSelection, () => _copiedInlineFormatting is not null );
         formatting.Register( _commandRouter, new( ToggleInlineFormattingAsync, ClearInlineFormattingAsync, CopyInlineFormattingAsync, ApplyCopiedFormattingAsync ) );
     }
@@ -71,7 +72,7 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, args ) => Events.Start( async () =>
         {
-            var id = CommandRouter.Shortcut( args );
+            var id = _commandRouter.Shortcut( args );
             if ( id is null || !InlineFormattingCommands.ToggleIds.Contains( id ) || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;

@@ -22,20 +22,10 @@ public sealed partial class StudioWindow
         var state = _analysis.StateFor( Session );
         var counts = CurrentFindings( FindingSource.Validation )?.Counts ?? default;
         var status = ValidationStatusText.Describe( state, counts, CurrentDraftReview );
-        ApplyValidationLabel( _validation.Scope, status.Detail, status.Stale );
-        ApplyValidationLabel( _validation.Summary, status.Summary, status.Stale );
-        ApplyValidationLabel( _status.ValidationText, status.Global, status.Stale );
-        ApplyValidationLabel( _validationCounter, status.Global, status.Stale );
+        _validation.Show( status, _status.ValidationText, _validationCounter );
         ShowValidationFamilyCounts( state, status.Stale );
         _problems.MarkStale( status.Stale );
         ShowAccessibilityProblems();
         Describe( ValidationStatus, UiText.Format( UiText.ValidationStatusName, status.Global ), status.Help );
-    }
-
-    private static void ApplyValidationLabel( TextBlock label, string text, bool stale )
-    {
-        label.Text = text;
-        Describe( label, text );
-        label.Classes.Set( StudioClasses.ValidationStale, stale );
     }
 }

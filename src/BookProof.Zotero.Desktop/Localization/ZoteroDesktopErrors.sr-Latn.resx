@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CredentialStoreRefused" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo zahtev ili nije uspelo da ga izvrši.</value>
+  </data>
+  <data name="CredentialStoreTimedOut" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva nije odgovorilo na vreme.</value>
+  </data>
+</root>

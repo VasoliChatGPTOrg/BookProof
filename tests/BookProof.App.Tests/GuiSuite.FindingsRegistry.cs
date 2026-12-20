@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Shell.Panels;
-using Vipl.BookProof.Findings.Localization;
 using InputPointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;
@@ -32,7 +30,7 @@ internal sealed partial class GuiSuite
                 Check( studio.Findings.Publish( FindingsSnapshot.ForValidation( run, check ) ) );
                 var selection = list.SelectedIndex;
                 var navigation = studio.ProblemNavigationTask;
-                var stale = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
+                var stale = FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe;
                 Check( studio.CommandUnavailable( next.Id ) == stale && studio.CommandUnavailable( previous.Id ) == stale,
                     "A replacement run authorized navigation through the old list" );
                 Execute( studio, next.Id );
@@ -154,7 +152,7 @@ internal sealed partial class GuiSuite
             Filter( FindingsText.RibbonAccessibilityAudit );
             list.SelectedItem = audit;
             Execute( studio, "problem-filter-suggestions" );
-            Check( list.ItemCount == 0 && list.SelectedItem is null && !open.IsEnabled, "A filtered-out result stayed available to open" );
+            Check( list is { ItemCount: 0, SelectedItem: null } && !open.IsEnabled, "A filtered-out result stayed available to open" );
             Execute( studio, "problem-filter-all" );
             Filter( "" );
             // Issue #464: the shared table can list just the native accessibility results by category.
@@ -224,7 +222,7 @@ internal sealed partial class GuiSuite
             {
                 AllowInlineStyles = !profile.AllowInlineStyles
             } );
-            var stale = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
+            var stale = FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe;
             Check( list.Items.Contains( expected ) && studio.CommandUnavailable( "problem-previous" ) == stale &&
                 studio.CommandUnavailable( "problem-next" ) == stale && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ),
                 "The Validation ribbon could still step through the old profile's findings" );
@@ -488,17 +486,17 @@ internal sealed partial class GuiSuite
             list.SelectedItem = finding;
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.ProblemNavigationTask );
-            Check( studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale && code.CaretOffset == caret,
+            Check( studio.GlobalStatus.Text == FindingsText.AccessibilityFindingsStale && code.CaretOffset == caret,
                 "The shared table navigated to a stale accessibility finding" );
 
             // Issue #470 (stale validation ribbon navigation): audit rows stay listed, but stepping cannot move through obsolete ranges.
             SelectAccessibilityProblemCategory( studio );
-            Check( ReferenceEquals( list.Items.Single(), finding ) && studio.CommandUnavailable( "problem-previous" ) == UiText.AccessibilityFindingsStale &&
-                studio.CommandUnavailable( "problem-next" ) == UiText.AccessibilityFindingsStale && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ),
+            Check( ReferenceEquals( list.Items.Single(), finding ) && studio.CommandUnavailable( "problem-previous" ) == FindingsText.AccessibilityFindingsStale &&
+                studio.CommandUnavailable( "problem-next" ) == FindingsText.AccessibilityFindingsStale && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ),
                 "Ribbon navigation stayed available for the stale audit" );
             list.SelectedItem = null;
             Execute( studio, "problem-next" );
-            Check( list.SelectedItem is null && code.CaretOffset == caret && studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale,
+            Check( list.SelectedItem is null && code.CaretOffset == caret && studio.GlobalStatus.Text == FindingsText.AccessibilityFindingsStale,
                 "The refused ribbon command selected or navigated to a stale audit row" );
             Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Audit navigation applied or lost the invalid draft" );
             studio.CloseTestSession();

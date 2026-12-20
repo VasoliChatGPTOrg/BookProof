@@ -14,7 +14,7 @@ public sealed partial class TypographyDialog
             {
                 if ( args.Property != TextBox.TextProperty && args.Property != ToggleButton.IsCheckedProperty && args.Property != SelectingItemsControl.SelectedItemProperty )
                     return;
-                _work.Cancel();
+                Operation.Cancel();
                 _result = null;
                 _apply.IsEnabled = false;
                 _changes.ItemsSource = null;
@@ -36,7 +36,7 @@ public sealed partial class TypographyDialog
         Substitutions = SourceTypography.ParseSubstitutions( _substitutions.Text ?? "" )
     };
 
-    private Task PreviewAsync() => _work.RunAsync( async operation =>
+    private Task PreviewAsync() => Operation.RunAsync( async operation =>
     {
         _apply.IsEnabled = false;
         _error.Text = "";

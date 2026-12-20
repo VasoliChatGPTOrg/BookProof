@@ -44,8 +44,8 @@ internal sealed partial class GuiSuite
                         studio.Files.Pick = ( _, _ ) => Task.FromException<string?>( error );
                         Execute( studio, "open-revision" );
                         var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "open-revision" ).Title;
-                        Check( title == UiText.OpenEpub, "The command catalog retained another interface language" );
-                        Check( studio.GlobalStatus.Text == UiText.Format( UiText.CommandFailedMessage, title, error.Message ), "An expected failure lost localized command context" );
+                        Check( title == ShellText.OpenEpub, "The command catalog retained another interface language" );
+                        Check( studio.GlobalStatus.Text == UiText.Format( ShellText.CommandFailedMessage, title, error.Message ), "An expected failure lost localized command context" );
                     }
 
                     Check( reports.Items.Count == 0, "An expected command refusal produced a crash report" );
@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
                 var text = File.ReadAllText( report.Path! );
                 Check( text.Contains( error.ToString(), StringComparison.Ordinal ) && text.Contains( "Process terminating: False", StringComparison.Ordinal ), "The report lost the stack/inner cause or incorrectly marked a handled command fatal" );
                 var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "open-revision" ).Title;
-                Check( report.Origin.Contains( title, StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( UiText.UnexpectedCommandFailureWithReport, title, report.Path ), "The unexpected failure did not identify its command and report" );
+                Check( report.Origin.Contains( title, StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( ShellText.UnexpectedCommandFailureWithReport, title, report.Path ), "The unexpected failure did not identify its command and report" );
             }
 
             Check( reports.Items.Count == 2, "An unexpected command was reported more than once" );
@@ -126,7 +126,7 @@ internal sealed partial class GuiSuite
                 WaitForUi( () => reports.Items.Count > 0 && ReferenceEquals( reports.Items.Last().Error, error ), () => studio.GlobalStatus.Text ?? "" );
                 var report = reports.Items.Last();
                 Check( report.Path is not null && report.Origin.Contains( UiText.InterfaceEventOperation, StringComparison.Ordinal )
-                    && studio.GlobalStatus.Text == UiText.Format( UiText.UnexpectedCommandFailureWithReport, UiText.InterfaceEventOperation, report.Path ),
+                    && studio.GlobalStatus.Text == UiText.Format( ShellText.UnexpectedCommandFailureWithReport, UiText.InterfaceEventOperation, report.Path ),
                     "An event failure did not identify the interface action and its report" );
             }
 
@@ -190,7 +190,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "open-revision" );
             Check( studio.GlobalStatus.Text == "Fixture status before cancellation" && studio.Session.ChangeVersion == version && studio.Session.Project.After is null,
                 "Cancellation changed the status or loaded book" );
-            Check( reports.Items.Count == 0 && studio.SearchCommandsFor( UiText.OpenEpub ).Any( match => match is { Id: "open-revision", DisabledReason: null } ), "Cancellation reported a crash or left the command disabled" );
+            Check( reports.Items.Count == 0 && studio.SearchCommandsFor( ShellText.OpenEpub ).Any( match => match is { Id: "open-revision", DisabledReason: null } ), "Cancellation reported a crash or left the command disabled" );
         } );
     }
 

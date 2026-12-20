@@ -238,7 +238,14 @@ public static partial class CitationRefresh
 
         if ( bibliography is not null )
         {
-            BibliographyGeneration.PlanRefresh( Document( bibliography ), rendering, library.Bibliography, changes, kept );
+            var holder = Document( bibliography );
+            var language = BibliographyGeneration.Language( choice, revision, holder.Elements );
+            var listed = citations.Languages.TryGetValue( language, out var known ) ? known : scope.Render( choice, language, ct );
+            rendering = rendering with
+            {
+                Findings = [ .. rendering.Findings.Concat( listed.Findings ).Distinct() ]
+            };
+            BibliographyGeneration.PlanRefresh( holder, listed, library.Bibliography, changes, kept );
         }
 
         ImmutableArray<CitationRefreshDocument> edited = [ .. documents.Values.Where( document => document.Edits.Count > 0 ).Select( document => document.Edited() ) ];
@@ -267,7 +274,7 @@ public static partial class CitationRefresh
     /// time with all its citations, as Add citation (#388) renders a new one, so a refresh right after an add finds the added text
     /// current. <paramref name="rendering"/> is the rendering without a language, which serves the style's default language.
     /// </summary>
-    private static ( CslRenderedCitation[] Citations, IEnumerable<CslRendering> Renderings ) CitationRenderings( CitationReadingOrder order, CitationScope scope,
+    private static ( CslRenderedCitation[] Citations, IEnumerable<CslRendering> Renderings, IReadOnlyDictionary<string, CslRendering> Languages ) CitationRenderings( CitationReadingOrder order, CitationScope scope,
         CitationStyleChoice choice, CslRendering rendering, Book revision, Func<string, RefreshedDocument> document, CancellationToken ct )
     {
         var renderings = new Dictionary<string, CslRendering>( StringComparer.Ordinal )
@@ -290,7 +297,7 @@ public static partial class CitationRefresh
             var clusterId = occurrence.Id.ToString( "D" );
             citations[ position ] = rendered.Citations.Single( citation => citation.ClusterId == clusterId );
         }
-        return ( citations, renderings.Values );
+        return ( citations, renderings.Values, renderings );
     }
 
     /// <summary>

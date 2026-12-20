@@ -1,8 +1,8 @@
 global using System.Collections.Immutable;
-global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
 global using Vipl.BookProof.Core;
+global using Vipl.BookProof.Typography;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Automation.Localization;
 global using Vipl.BookProof.UI.Controls;
@@ -13,3 +13,7 @@ global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using static Vipl.BookProof.UI.Dialogs.DialogForms;
 global using Vipl.BookProof.Modules;
 global using Vipl.BookProof.Preparation;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.WorkspaceModel;
+global using Vipl.BookProof.SourceModel;
+global using Vipl.BookProof.BookModel;

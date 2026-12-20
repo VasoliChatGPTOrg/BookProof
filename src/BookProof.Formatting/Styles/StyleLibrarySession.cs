@@ -1,3 +1,6 @@
+using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>
@@ -18,7 +21,7 @@ public static class StyleLibrarySession
         {
             return preview.Version == session.ChangeVersion
                 ? EditAsync( session, book => StyleReplacement.Apply( book, preview ), ct )
-                : throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+                : throw new BookOperationRefusedException( StyleEngineErrors.StyleUpdateTargetChanged );
         }
 
         /// <summary>Groups of styles that define the same tag with the same properties.</summary>
@@ -33,7 +36,7 @@ public static class StyleLibrarySession
         {
             return preview.Version == session.ChangeVersion
                 ? EditAsync( session, book => StyleMerge.Apply( book, preview ), ct )
-                : throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+                : throw new BookOperationRefusedException( StyleEngineErrors.StyleUpdateTargetChanged );
         }
 
         /// <summary>Compares a style library with the book's catalog without changing anything.</summary>
@@ -50,7 +53,7 @@ public static class StyleLibrarySession
     }
 
     private static Book Revision( EditingSession session )
-        => session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        => session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
 
     private static IEnumerable<string> DraftPaths( EditingSession session )
         => session.Buffers
@@ -58,5 +61,5 @@ public static class StyleLibrarySession
             .Select( buffer => buffer.Path );
 
     private static Task EditAsync( EditingSession session, Action<Book> edit, CancellationToken ct )
-        => session.EditRevisionAsync( edit, ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+        => session.EditRevisionAsync( edit, StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
 }

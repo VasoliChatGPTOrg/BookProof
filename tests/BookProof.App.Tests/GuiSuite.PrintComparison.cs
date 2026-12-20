@@ -1,6 +1,5 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Print;
-using Vipl.BookProof.UI.Themes;
+using Vipl.BookProof.Print;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -44,7 +43,7 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             var preview = studio.PrintPreview;
             var print = preview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + preview.Message );
-            Check( studio.CommandUnavailable( "print-compare" ) is null && !PrintCommandChecked( studio, "print-compare" ) && !preview.Comparing && preview.Captions.Count == 0,
+            Check( studio.CommandUnavailable( "print-compare" ) is null && !PrintCommandChecked( studio, "print-compare" ) && preview is { Comparing: false, Captions.Count: 0 },
                 "Before and after is not offered with an Original, or compares before it is asked to" );
 
             // The real control of the Typography ribbon starts the comparison.
@@ -53,7 +52,7 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             var before = preview.Before ?? throw new InvalidOperationException( "Nothing was compared: " + preview.BeforeNote + " " + preview.StatusText );
             Check( preview.Comparing && PrintCommandChecked( studio, "print-compare" ) && before.Basis == PrintComparisonBasis.Original && preview.Artifacts == print
-                && preview.Captions.SequenceEqual( [ UiText.PrintCompareBeforeOriginal, UiText.PrintCompareAfter ] ),
+                && preview.Captions.SequenceEqual( [ PrintSetupText.PrintCompareBeforeOriginal, PrintSetupText.PrintCompareAfter ] ),
                 "Before and after did not put the print of the Original before the unchanged print of the Revision" );
 
             // The before print is the engine's print of the Original with the same profile, byte for byte.
@@ -69,8 +68,8 @@ internal sealed partial class GuiSuite
                 && BothFit() && beforeUnit.GuidesShown && beforeUnit.Guides.Length == afterUnit.Guides.Length,
                 $"The two prints are not shown at one scale inside the viewport: {beforeUnit.Bounds.Size} and {afterUnit.Bounds.Size} in {preview.ViewportSize}" );
             var changed = before.Pages.ChangedPages;
-            Check( changed.Length > 0 && !before.Pages.Differs( 0 ) && preview.StatusText.Contains( UiText.Format( UiText.PrintCompareDiffers, changed.Length, print.PageCount ), StringComparison.Ordinal )
-                && preview.StatusText.Contains( UiText.PrintCompareShownSame, StringComparison.Ordinal ),
+            Check( changed.Length > 0 && !before.Pages.Differs( 0 ) && preview.StatusText.Contains( UiText.Format( PrintSetupText.PrintCompareDiffers, changed.Length, print.PageCount ), StringComparison.Ordinal )
+                && preview.StatusText.Contains( PrintSetupText.PrintCompareShownSame, StringComparison.Ordinal ),
                 "The status does not say how many pages differ and that the first page is the same: " + preview.StatusText );
             SaveCapture( studio, "print-compare-single.png" );
 
@@ -80,7 +79,7 @@ internal sealed partial class GuiSuite
                 Execute( studio, "print-next-page" );
             }
 
-            Check( preview.ShownBeforeUnits.Single().Unit == changed[ 0 ] && preview.StatusText.Contains( UiText.PrintCompareShownDiffer, StringComparison.Ordinal ) && studio.GlobalStatus.Text == preview.StatusText,
+            Check( preview.ShownBeforeUnits.Single().Unit == changed[ 0 ] && preview.StatusText.Contains( PrintSetupText.PrintCompareShownDiffer, StringComparison.Ordinal ) && studio.GlobalStatus.Text == preview.StatusText,
                 "Stepping did not move both prints to the first changed page: " + preview.StatusText );
 
             // Facing spreads of both prints.
@@ -98,8 +97,8 @@ internal sealed partial class GuiSuite
             }
 
             Check( preview.ShownBeforeUnits.Single() is { Image: null, Guides.IsEmpty: true } missing
-                && AutomationProperties.GetName( missing ) == UiText.Format( UiText.PrintCompareBeforeUnit, UiText.PrintCompareNoUnit )
-                && preview.ShownUnits.Single().Unit == print.PageCount - 1 && preview.StatusText.Contains( UiText.PrintCompareShownDiffer, StringComparison.Ordinal ),
+                && AutomationProperties.GetName( missing ) == UiText.Format( PrintSetupText.PrintCompareBeforeUnit, PrintSetupText.PrintCompareNoUnit )
+                && preview.ShownUnits.Single().Unit == print.PageCount - 1 && preview.StatusText.Contains( PrintSetupText.PrintCompareShownDiffer, StringComparison.Ordinal ),
                 "A page the Original does not have was not shown as an empty place" );
 
             // Narrow windows still fit both prints.
@@ -167,7 +166,7 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             Execute( studio, "print-compare" );
             studio.UpdateLayout();
-            Check( !preview.Comparing && preview.ShownBeforeUnits.Count == 0 && preview.Captions.Count == 0 && !PrintCommandChecked( studio, "print-compare" ) && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1,
+            Check( preview is { Comparing: false, ShownBeforeUnits.Count: 0, Captions.Count: 0 } && !PrintCommandChecked( studio, "print-compare" ) && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1,
                 "Before and after did not stop comparing" );
             Check( Preserved( studio.Session.Project.Before!, originalBytes ) && Preserved( studio.Session.Project.After!, revisionBytes ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo,
                 "Comparing prints changed a book, a draft or the history" );
@@ -189,7 +188,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "workspace-print" );
             SettlePrintComparison( studio );
             var preview = studio.PrintPreview;
-            var needs = UiText.Format( UiText.PrintCompareNeedsBasis, UiText.PrintCommandCompare );
+            var needs = UiText.Format( PrintSetupText.PrintCompareNeedsBasis, PrintSetupText.PrintCommandCompare );
             Check( studio.CommandUnavailable( "print-compare" ) == needs && studio.Commands[ "print-compare" ].All( control => !control.IsEnabled && Equals( ToolTip.GetTip( control ), needs ) ),
                 "Before and after is offered with nothing to compare with, or does not say what it needs" );
             Execute( studio, "print-compare" );
@@ -201,12 +200,12 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             Check( studio.CommandUnavailable( "print-compare" ) is null && studio.Commands[ "print-compare" ].All( control => control.IsEnabled ), "A changed profile did not offer Before and after" );
             // Issue #698: enabling comparison restores the regular tooltip on every placed control.
-            Check( studio.Commands[ "print-compare" ].All( control => Equals( ToolTip.GetTip( control ), UiText.PrintCommandCompare ) ),
+            Check( studio.Commands[ "print-compare" ].All( control => Equals( ToolTip.GetTip( control ), PrintSetupText.PrintCommandCompare ) ),
                 "The available print comparison still described a missing basis" );
             Execute( studio, "print-compare" );
             SettlePrintComparison( studio );
             var before = preview.Before ?? throw new InvalidOperationException( "Nothing was compared: " + preview.BeforeNote );
-            Check( before.Basis == PrintComparisonBasis.EarlierProfile && before.Profile == earlier && preview.Captions[ 0 ] == UiText.Format( UiText.PrintCompareBeforeProfile, "test" )
+            Check( before.Basis == PrintComparisonBasis.EarlierProfile && before.Profile == earlier && preview.Captions[ 0 ] == UiText.Format( PrintSetupText.PrintCompareBeforeProfile, "test" )
                 && !before.Pages.Same && before.Artifacts.PageCount < preview.Artifacts!.PageCount && preview.ShownBeforeUnits.Single().Image is not null,
                 $"The print was not compared with the profile before the change: {before.Basis}, {before.Artifacts.PageCount} pages" );
 

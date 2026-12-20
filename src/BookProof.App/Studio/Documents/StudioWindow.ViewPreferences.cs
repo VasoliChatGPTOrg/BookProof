@@ -1,70 +1,58 @@
-using System.Globalization;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly SuppressionScope _updatingZoom = new();
+    private sealed record ZoomTarget( ModuleCapability Capability, EditingSession Session, BookSide Side, string? Path );
 
-    private void AttachZoomActions()
-    {
-        ZoomSlider.PropertyChanged += ( _, e ) => Events.Start( async () =>
-        {
-            if ( e.Property == RangeBase.ValueProperty && !_updatingZoom.Suppressed )
-            {
-                await ExecuteAsync( "zoom-active" );
-            }
-        } );
-    }
+    private DocumentCommand<ZoomTarget, double> ZoomCommand => field ??= CreateZoomCommand();
+
+    private void AttachZoomActions() => _status.OnZoomChanged( () => Events.Start( () => ExecuteAsync( "zoom-active" ) ) );
 
     private void UpdateZoomStatus()
     {
-        using ( _updatingZoom.Enter() )
+        var zoom = State.PdfFocused ? State.PdfView.Zoom :
+            State.ActivePath is { } path ? UniformZoomFor( State.ActiveSide, path ) ?? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
+        _status.ShowZoom( zoom,
+            State.PdfFocused ? PdfViewState.MaximumZoom : DocumentViewState.MaximumZoom,
+            State.PdfFocused ? UiText.PDF : UiText.Caption( State.ActiveSide ),
+            ZoomCommand.Unavailable() is null && !FileWriteInProgress );
+    }
+
+    private ZoomTarget? FocusedZoomTarget()
+    {
+        if ( _closed )
+            return null;
+        if ( State.PdfFocused )
+            return Session.Project.PdfContent.IsDefault ? null : new( PdfZoom.Capability, Session, State.ActiveSide, null );
+        return State.ActivePath is { } path && Session.BookFor( State.ActiveSide ) is not null
+            ? new( BookZoom.Capability, Session, State.ActiveSide, path )
+            : null;
+    }
+
+    private DocumentCommand<ZoomTarget, double> CreateZoomCommand()
+    {
+        var command = new DocumentCommand<ZoomTarget, double>( FocusedZoomTarget, target => target.Capability, () => ShellText.SelectSourceToZoom );
+        command.Register( PdfZoom.Capability, new( ( _, scale, _ ) =>
         {
-            var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
-            var zoom = State.PdfFocused ? State.PdfView.Zoom :
-                State.ActivePath is { } path ? UniformZoomFor( State.ActiveSide, path ) ?? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
-            ZoomSlider.IsEnabled = available && !FileWriteInProgress;
-            var maximum = State.PdfFocused ? PdfViewState.MaximumZoom : DocumentViewState.MaximumZoom;
-            ZoomSlider.Maximum = Math.Max( maximum * DocumentViewState.PercentScale, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
-            ZoomSlider.Value = zoom * DocumentViewState.PercentScale;
-            ZoomLabel.Text = Math.Round( zoom * DocumentViewState.PercentScale ).ToString( CultureInfo.InvariantCulture ) + "%";
-            var label = UiText.Format( UiText.ZoomDescription, State.PdfFocused ? UiText.PDF : UiText.Caption( State.ActiveSide ), ZoomLabel.Text );
-            Describe( ZoomSlider, label );
-            AutomationProperties.SetName( ZoomLabel, label );
-        }
+            PdfPages.ZoomAtReadingPosition( scale );
+            return Task.CompletedTask;
+        } ) );
+        command.Register( BookZoom.Capability,
+            new( ( target, scale, _ ) =>
+        {
+            // The comparison shares one zoom while the captured document takes part in it; otherwise the book takes the zoom.
+            BookZoom.Apply( target.Session, target.Side, scale, target.Path is { } path && UniformZoomFor( target.Side, path ) is not null );
+            return RefreshAfterDraftEditAsync();
+        } ) );
+        return command;
     }
 
     private async Task SetActiveZoomAsync( double zoom )
     {
         CaptureWorkspaceReading();
-        if ( State.PdfFocused )
-        {
-            SetManualPdfZoom( zoom );
-            RestorePdfReading();
-        }
-        else if ( State.ActivePath is { } path && Session.BookFor( State.ActiveSide ) is { } book )
-        {
-            var normalized = DocumentViewState.NormalizeZoom( zoom );
-            if ( UniformZoomFor( State.ActiveSide, path ) is not null )
-            {
-                State.UniformComparison = State.UniformComparison with
-                {
-                    Zoom = normalized
-                };
-            }
-            else
-            {
-                foreach ( var resource in book.GetResourceCatalog().Where( r => r.IsText ) )
-                {
-                    State.ViewFor( State.ActiveSide, resource.Path ).Zoom = normalized;
-                }
-            }
-
-            await RefreshAfterDraftEditAsync();
-        }
+        await ZoomCommand.ExecuteAsync( zoom );
         UpdateZoomStatus();
     }
 
@@ -84,19 +72,19 @@ public sealed partial class StudioWindow
         flow.Register( _commandRouter, new( RefreshAfterStructureChangeAsync, SetBookScopeAsync, ApplyBoundaries, ApplyEditingGuides,
             message => GlobalStatus.Text = message ) );
         _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
-        _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
-        _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
+        _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ), ZoomCommand.Unavailable );
+        _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ), ZoomCommand.Unavailable );
     }
 
     private Book? SelectedSourceBook => PdfFocused ? null : Session.BookFor( State.ActiveSide );
 
     private bool BookSourceSelected => SelectedSourceBook is not null;
 
-    private bool HtmlSourceSelected => SelectedSourceBook?.FindDocument( State.ActivePath ) is not null;
+    private bool HtmlSourceSelected => Selections.ActiveHtml;
 
-    private string? BookViewUnavailable() => BookSourceSelected ? null : UiText.SelectABookSourceFirst;
+    private string? BookViewUnavailable() => BookSourceSelected ? null : DocumentSurfacesText.SelectABookSourceFirst;
 
-    private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
+    private string? DesignViewUnavailable() => HtmlSourceSelected ? null : DocumentSurfacesText.SelectAnHTMLXHTMLBookDocumentFirst;
 
     private void ApplyWrap( BookSide side, string path, bool wrap )
     {

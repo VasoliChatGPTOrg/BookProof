@@ -1,7 +1,6 @@
-using System.Diagnostics;
 using System.Reflection;
-using Avalonia.Automation;
 using Avalonia.Threading;
+using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Shell;
 
@@ -18,13 +17,15 @@ public sealed partial class StudioWindow
         await replace( request );
     } );
 
-    private IDisposable? _fileSessionChanges;
-    private SessionScope<EditingSession>? _sessionScope;
+    private SessionObservation? _observation;
+
+    private SessionScope<EditingSession>? SessionParticipants => _observation?.Participants;
+
     private readonly InputGate _inputGate = new();
 
-    private static readonly FileCommandRules FileRules = new( UiText.Lookup, UiText.Format );
+    private static readonly FileCommandRules FileRules = new();
     private readonly FileWriteState _fileWrites = new();
-    private bool _closed, _closeAfterWrite;
+    private bool _closed;
 
     private bool FileWriteInProgress => _fileWrites.InProgress;
 
@@ -35,8 +36,8 @@ public sealed partial class StudioWindow
     private void ObserveFileSession()
     {
         StopObservingFileSession();
-        _sessionScope = _runtime.OpenSession( Session );
-        _fileSessionChanges = Session.ObserveChanges( DispatchSessionChange, OnFileSessionChanged );
+        _observation = new( Session, _runtime.OpenSession, DispatchSessionChange,
+            session => !_closed && ReferenceEquals( Session, session ), _ => RefreshSession() );
         ObserveDraftStyles();
         _fileWrites.ClearFailures();
         _analysis.Clear();
@@ -51,10 +52,9 @@ public sealed partial class StudioWindow
 
     private void StopObservingFileSession()
     {
-        _fileSessionChanges?.Dispose();
-        _fileSessionChanges = null;
-        _sessionScope?.Dispose();
-        _sessionScope = null;
+        var previous = _observation;
+        _observation = null;
+        previous?.Dispose();
     }
 
     private static void DispatchSessionChange( Action deliver )
@@ -69,33 +69,21 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void OnFileSessionChanged( EditingSession session, SessionChangedEventArgs change )
+    private void RefreshSession()
     {
-        if ( _closed || !ReferenceEquals( Session, session ) || _sessionScope is not { } scope )
-            return;
-        // A queued edit can arrive after a newer edit or a save at the same version.
-        if ( !IsCurrent() )
-            return;
-        scope.OnChanged();
-        // A participant may have replaced the view or published a newer change inline.
-        if ( !ReferenceEquals( scope, _sessionScope ) || !IsCurrent() )
-            return;
         CancelSynchronization();
         UpdateSelectedChangeDetails();
         UpdateComparisonFreshness();
         UpdateValidationStatus();
         UpdateFileCommands();
-        ScheduleRecovery();
-        QueuePositionStatus();
+        _recovery?.Schedule();
+        PositionIndicator.Queue();
         QueueLiveProofing();
         QueuePrintPreview();
         if ( ToolPaneSelected( "find" ) )
         {
             QueueFind( true );
         }
-        return;
-
-        bool IsCurrent() => change.Version == session.ChangeVersion && change.Dirty == session.Dirty;
     }
 
     private string? FileCommandUnavailable( string id ) => FileRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );
@@ -108,7 +96,7 @@ public sealed partial class StudioWindow
         RegisterDraftActions();
         RegisterWorkspaceActivation();
         RegisterMetadataCommands();
-        _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
+        ProblemNavigation.RegisterAudit( _commandRouter, _sourceEdits.RunAsync, RevisionUnavailable );
     }
 
     private void UpdateFileCommands()
@@ -131,54 +119,11 @@ public sealed partial class StudioWindow
         UpdateCommandAvailability( _styleManagementCommands );
         UpdateContentCommands();
         UpdateCommandAvailability( _sessionCommands );
-        UpdateReportCommand();
-        var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
-        var dirty = Session.Dirty || Session.HasDrafts;
-        var compatibilityCopy = Session.Project.RequiresCompatibilityCopy;
-        SaveLabel.Text = _fileWrites.Active == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
-            : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
-        SaveLabel.Classes.Set( StudioClasses.FileError, saveFailure is not null );
-        if ( saveFailure is not null )
-        {
-            Announcer.Announce( AnnouncementTopic.Save, UiText.SaveFailed );
-        }
-
-        var changes = Session.CaptureChanges();
-        var saveHelp = saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
-            : changes.Drafts.Length > 0 ? UiText.Format( UiText.ProjectHasPendingDraftsHelp, changes.Drafts.Length, changes.InvalidDrafts )
-            : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp );
-        ToolTip.SetTip( SaveLabel, saveHelp );
-        AutomationProperties.SetHelpText( SaveLabel, saveHelp );
-        UpdateWriteButtons( "save", FileWrite.Project,
-            ControlsText.Save, UiText.Saving, UiText.RetryProjectSave,
-            compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );
-        UpdateWriteButtons( "export", FileWrite.Revision, ControlsText.ExportEPUB, UiText.ExportingEPUB, UiText.RetryEpubExport, UiText.EpubExportHelp );
+        ValidationReportCommands.Refresh( Commands, ReportUnavailable(), _fileWrites.FailureFor( FileWrite.Report ) );
+        WriteStatus.Refresh( Session, _liveProjectPath is not null, SaveLabel, Announcer );
     }
 
-    private void UpdateWriteButtons( string id, FileWrite kind, string ready, string writing, string retry, string instructions )
-    {
-        var reason = FileCommandUnavailable( id );
-        var error = _fileWrites.FailureFor( kind );
-        var busy = _fileWrites.Active == kind;
-        var label = busy ? writing : error is not null ? retry : ready;
-        var help = reason ?? ( error is not null ? UiText.Format( UiText.FileWriteRetryHelp, error ) : instructions );
-        var name = kind == FileWrite.Project ? UiText.Format( UiText.ProjectSaveCommandName, label ) : label;
-        foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-        {
-            control.IsEnabled = reason is null;
-            control.Classes.Set( StudioClasses.FileError, error is not null && !busy );
-            Describe( control, name, help );
-            var caption = ( control as Button )?.Content switch
-            {
-                TextBlock text => text,
-                StackPanel row => row.Children.OfType<TextBlock>().LastOrDefault(),
-                // A menu row keeps its icon and name beside the shortcut.
-                Grid row => row.Children.OfType<StackPanel>().FirstOrDefault()?.Children.OfType<TextBlock>().LastOrDefault(),
-                _ => null
-            };
-            caption?.Text = label;
-        }
-    }
+    private FileWriteStatus WriteStatus => field ??= new( _fileWrites, Commands, FileCommandUnavailable );
 
     private string?[] ProtectedFileInputs() => [
         Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, _scan.SourcePath,
@@ -193,202 +138,119 @@ public sealed partial class StudioWindow
             editor.TextArea.Focus();
         }
 
-        if ( !_closeAfterWrite || _closed )
-            return;
-        _closeAfterWrite = false;
-        Dispatcher.UIThread.Post( Close );
+        ProjectReader.ResumeClose();
     }
 
     internal Task ExportRevisionToAsync( string path )
-        => ExportRevisionAsync(
+        => Writes.ExportRevisionAsync(
             ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
             ( book, protectedPaths ) => Storage.WriteRevisionAsync( book, path, protectedPaths ) );
 
-    private async Task ExportRevisionAsync( Action<Book, string?[]> validateDestination, Func<Book, string?[], Task> export, Func<string?>? completion = null )
+    internal Task SaveProjectToAsync( string path ) => Writes.SaveProjectToAsync( path );
+
+    private ProjectWrites Writes => field ??= new( new ProjectWriteHost( this ), _fileWrites, FileRules );
+
+    private sealed class ProjectWriteHost( StudioWindow window ) : IProjectWriteHost
     {
-        if ( FileWriteInProgress )
+        public EditingSession Session => window.Session;
+
+        public ValidationCheck Validation => window._analysis.Validation;
+
+        public bool Closed => window._closed;
+
+        public string?[] ProtectedFileInputs() => window.ProtectedFileInputs();
+
+        public void CaptureReading() => window.CaptureWorkspaceReading();
+
+        public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();
+
+        public Task SaveAsync( ReviewProject project, string path ) => window.Storage.SaveProjectAsync( project, path );
+
+        public void RememberProject( string path )
         {
-            throw new BookOperationRefusedException( UiText.WaitForTheCurrentFileWriteBeforeExporting );
+            window._liveProjectPath = path;
+            window._runtime.RecentFiles.Remember( RecentFileKind.Project, path );
         }
 
-        await WriteFileAsync( FileWrite.Revision,
-            async () =>
+        public Task ClearRecoveryAsync() => window._recovery?.ClearAfterSaveAsync() ?? Task.CompletedTask;
+
+        public void ReportSave( bool current )
+        {
+            window.SaveLabel.Text = current ? ShellText.Saved : ShellText.Unsaved;
+            window.GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
+            window.Announcer.Announce( AnnouncementTopic.Save, window.GlobalStatus.Text );
+        }
+
+        public void ReportExport( string message ) => window.GlobalStatus.Text = message;
+
+        public void ReportFailure( Exception failure, string operation, string message ) => window.ShowOperationFailure( failure, operation, message );
+
+        public IDisposable SuspendInput()
+        {
+            window.CancelSynchronization();
+            if ( !window.PositionStatusTask.IsCompleted )
             {
-                var book = Session.Project.After ?? throw new BookOperationRefusedException( ControlsText.OpenARevisionEPUBFirst );
-                var protectedPaths = ProtectedFileInputs();
-                validateDestination( book, protectedPaths );
-                await Session.ApplyDraftsAsync();
-                book = Session.Project.After!;
-                await RefreshAfterStructureChangeAsync();
-                var check = _analysis.Validation;
-                if ( check.Failure is not null )
-                {
-                    throw new BookOperationRefusedException( UiText.Format( UiText.ValidationFailedError, check.Failure ) );
-                }
+                window.PositionIndicator.Defer();
+            }
 
-                if ( check.BlocksExport( Session.Project.Profile ) )
-                {
-                    throw new BookOperationRefusedException( UiText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe );
-                }
+            return window._inputGate.Lock( window.DocumentHost, window.LeftHost, window.InspectorHost );
+        }
 
-                var version = Session.ChangeVersion;
-                await export( book, protectedPaths );
-                GlobalStatus.Text = version == Session.ChangeVersion
-                    ? completion?.Invoke() ?? UiText.ReviewedEPUBExportedProjectSaveIsSeparate
-                    : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
-            } );
+        public void ResumeInput( bool restoreFocus )
+        {
+            if ( restoreFocus )
+            {
+                window.ResumeAfterFileWrite();
+            }
+
+            window.PositionIndicator.Resume();
+        }
     }
 
-    internal async Task SaveProjectToAsync( string path )
+    private ProjectInputs<PdfSourceInfo> ProjectReader => field ??= new( new ProjectInputHost( this ), _fileWrites );
+
+    private sealed class ProjectInputHost( StudioWindow window ) : IProjectInputHost<PdfSourceInfo>
     {
-        switch ( _fileWrites.Active )
+        public EditingSession Session => window.Session;
+
+        public bool Closed => window._closed;
+
+        public void ScheduleClose( Func<bool> stillCurrent ) => Dispatcher.UIThread.Post( () =>
         {
-            case null:
-                // No other file write is running, so the save starts now.
-                break;
-            case FileWrite.Project:
-                await ( _fileWrites.Pending ?? Task.CompletedTask );
-                return;
-            case FileWrite.Revision:
-                throw new BookOperationRefusedException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
-            case FileWrite.Report:
-                throw new BookOperationRefusedException( UiText.WaitForTheReportExportBeforeSavingAProject );
-            case FileWrite.ProofingDictionary:
-                throw new BookOperationRefusedException( UiText.WaitForTheCurrentFileWriteToFinish );
-            case FileWrite.StyleLibrary:
-                throw new BookOperationRefusedException( UiText.WaitForTheStyleLibraryExportToFinish );
-            default:
-                // Every file write kind is listed above.
-                throw new UnreachableException();
-        }
-
-        Session.Project.ValidateSaveDestination( path );
-        CaptureWorkspaceReading();
-        var session = Session;
-        await WriteFileAsync( FileWrite.Project,
-            async () =>
+            if ( stillCurrent() )
             {
-                await session.ApplyDraftsAsync();
-                var version = session.ChangeVersion;
-                await Storage.SaveProjectAsync( session.Project, path );
-                var current = ReferenceEquals( Session, session ) && session.MarkSaved( version );
-                if ( ReferenceEquals( Session, session ) )
-                {
-                    _liveProjectPath = path;
-                    _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
-                }
-
-                if ( current )
-                {
-                    await ClearRecoveryAfterSaveAsync();
-                }
-
-                if ( _closed )
-                    return;
-                await RefreshAfterStructureChangeAsync();
-                SaveLabel.Text = current ? UiText.Saved : UiText.Unsaved;
-                GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
-                Announcer.Announce( AnnouncementTopic.Save, GlobalStatus.Text );
-            } );
-    }
-
-    private Task WriteFileAsync( FileWrite kind, Func<Task> write ) => _fileWrites.Begin( kind, () => CompleteFileWriteAsync( kind, write ) );
-
-    private async Task CompleteFileWriteAsync( FileWrite kind, Func<Task> write )
-    {
-        IDisposable? inputs = null;
-        try
-        {
-            CancelSynchronization();
-            if ( !PositionStatusTask.IsCompleted )
-            {
-                DeferPositionStatus();
+                window.Close();
             }
+        } );
 
-            inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-            await write();
-        }
-        catch ( OperationCanceledException )
-        {
-            throw;
-        }
-        catch ( Exception error ) when ( kind != FileWrite.Project || !_closed )
-        {
-            _fileWrites.RecordFailure( kind, error.Message );
-            if ( kind == FileWrite.Project )
-            {
-                await RefreshAfterStructureChangeAsync();
-            }
-            var message = kind switch
-            {
-                FileWrite.Project => UiText.ProjectSaveFailedMessage,
-                FileWrite.Revision => UiText.EPUBExportFailedMessage,
-                FileWrite.StyleLibrary => UiText.StyleLibraryExportFailedMessage,
-                FileWrite.ProofingDictionary => UiText.ProofingDictionaryExportFailed,
-                _ => UiText.ReportExportFailedMessage
-            };
-            ShowOperationFailure( error, kind == FileWrite.Project ? ControlsText.Save : ControlsText.ExportEPUB, message );
-            throw;
-        }
-        finally
-        {
-            using ( inputs )
-            {
-                _fileWrites.End();
-            }
+        public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) =>
+            window._files.ReadProjectAsync( path, ct );
 
-            if ( inputs is not null )
-            {
-                ResumeAfterFileWrite();
-            }
+        public Task<ConfirmationChoice> UnsavedProjectAsync() => window.Choices.UnsavedProjectAsync( window );
 
-            ResumePositionStatus();
-        }
+        public Task<ConfirmationChoice> ConfirmPdfAsync() => window.Choices.ReplacePdfAsync( window );
+
+        public Task SaveAsync() => window.SaveLiveAsync();
+
+        public Task PresentProjectAsync( ReviewProject project, string path, PdfSourceInfo? pdf, Action finish ) =>
+            window.PresentWorkspaceAsync( () => window.AdoptProject( project, path ), () => window.ShowProjectAsync( project, pdf ), finish );
+
+        public Task LoadBookAsync( BookSide side, Book book ) => window.LoadBookAsync( side, book );
+
+        public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, PdfSourceInfo prepared ) =>
+            window.LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
+
+        public void RestoreProjectPath( string? path ) => window._liveProjectPath = path;
+
+        public void UpdateFileCommands() => window.UpdateFileCommands();
+
+        public void Remember( RecentFileKind kind, string path ) => window._runtime.RecentFiles.Remember( kind, path );
+
+        public void Status( string message ) => window.GlobalStatus.Text = message;
     }
 
     internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
-        => ReplaceInputAsync( request => LoadProjectAsync( path, confirmReplacement, request ) );
-
-    /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>
-    private async Task<bool> LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request, RecoveryRestore? recovery = null )
-    {
-        if ( FileWriteInProgress )
-        {
-            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeOpeningAnotherProject );
-        }
-
-        var currentSession = Session;
-        var ( project, pdf ) = await _files.ReadProjectAsync( path, request.Token );
-        if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return false;
-        if ( confirmReplacement && !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return false;
-
-        await PresentWorkspaceAsync( () => AdoptProject( project, path ),
-            () => ShowProjectAsync( project, pdf ),
-            () =>
-            {
-                if ( recovery is null )
-                {
-                    Session.MarkSaved();
-                }
-                else
-                {
-                    RestoreRecoveredDrafts( recovery );
-                }
-
-                UpdateFileCommands();
-                if ( project.LoadWarnings.Count > 0 )
-                {
-                    GlobalStatus.Text = string.Join( " ", project.LoadWarnings );
-                }
-            } );
-        if ( recovery is null )
-        {
-            _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
-        }
-        return true;
-    }
+        => ReplaceInputAsync( request => ProjectReader.LoadProjectAsync( path, confirmReplacement, request ) );
 
     /// <summary>
     /// Retires the current views, makes another workspace current and shows it with its saved mode, docking, ribbon, PDF focus,
@@ -397,49 +259,13 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task PresentWorkspaceAsync( Action adopt, Func<Task> show, Action finish )
     {
-        // The inputs open before the focus moves into the restored workspace; the finally block covers a failure before that.
-        var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        try
+        // The lease also covers failure before the Shell has restored input and focus.
+        using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
+        RetireLiveWorkspace();
+        using ( _restoringToolLayout.Enter() )
         {
-            RetireLiveWorkspace();
-            using ( _restoringToolLayout.Enter() )
-            {
-                adopt();
-                var savedTools = State.ToolLayout;
-                var savedDocking = State.Docking;
-                var ribbon = State.RibbonTab;
-                var collapsed = State.RibbonCollapsed;
-                var pdfFocus = State.PdfFocused;
-                var follow = State.FollowPdf;
-                State.FollowPdf = false;
-                SetWorkMode( State.Mode );
-                RestoreToolDockState( savedDocking );
-                await show();
-                State.FollowPdf = follow;
-                UpdateLivePdfControls();
-                State.PdfFocused = pdfFocus;
-                if ( pdfFocus )
-                {
-                    ActivatePdfSource();
-                }
-
-                SelectRibbonTab( ribbon );
-                SetRibbonCollapsed( collapsed );
-                ApplyToolLayout( savedTools );
-                ToolDock?.RestoreProjectSelections( savedDocking );
-                RestoreDockReading();
-                inputs.Dispose();
-                if ( !pdfFocus )
-                {
-                    FocusActiveCode();
-                }
-
-                finish();
-            }
-        }
-        finally
-        {
-            inputs.Dispose();
+            adopt();
+            await Arrangement.PresentAsync( show, inputs.Dispose, finish );
         }
     }
 
@@ -447,7 +273,7 @@ public sealed partial class StudioWindow
     private void RetireLiveWorkspace()
     {
         CleanupLiveViews();
-        _bookRevealReads.Clear();
+        Positions.ClearReveals();
         ClearLivePdfData();
         StyleSelection = null;
         _scan.SourcePath = null;
@@ -476,227 +302,35 @@ public sealed partial class StudioWindow
         editor.TextArea.Focus();
     }
 
-    private bool ReplacementSessionCurrent( EditingSession session )
-    {
-        if ( !_closed && !FileWriteInProgress && ReferenceEquals( session, Session ) )
-            return true;
-        GlobalStatus.Text = UiText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr;
-        return false;
-    }
-
     internal Task OpenBookFromPathAsync( BookSide side, string path )
-        => ReplaceInputAsync( request => OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) );
-
-    private async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )
-    {
-        if ( FileWriteInProgress )
-            return;
-        var session = Session;
-        var candidate = await read( request.Token );
-        if ( !request.IsCurrent )
-            return;
-        if ( side == BookSide.Revision && !candidate.IsEpub )
-        {
-            throw new InvalidDataException( UiText.TheRevisionMustBeAnEPUBTheCurrentSession );
-        }
-
-        if ( !ReplacementSessionCurrent( session ) )
-            return;
-        if ( !session.CanAttachWithoutReplacement( side ) && !await ConfirmLiveReplacementAsync() )
-            return;
-        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
-            return;
-        await LoadBookAsync( side, candidate );
-        if ( path is not null )
-        {
-            _runtime.RecentFiles.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
-        }
-    }
+        => ReplaceInputAsync( request => ProjectReader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) );
 
     internal Task OpenPdfFromPathAsync( string path )
-        => ReplaceInputAsync( request => OpenPdfAsync( token => _files.ReadPdfAsync( path, token ), Path.GetFileName( path ), path, request ) );
+        => ReplaceInputAsync( request => ProjectReader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) );
 
-    private async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )>> read, string name, string? path,
-        LatestOperation.Ticket request )
-    {
-        if ( FileWriteInProgress )
-            return;
-        var session = Session;
-        var ( bytes, prepared ) = await read( request.Token );
-        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
-            return;
-        if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
-        {
-            var version = session.ChangeVersion;
-            var choice = await Choices.ReplacePdfAsync( this );
-            if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
-            {
-                GlobalStatus.Text = UiText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain;
-                return;
-            }
-            if ( choice == ConfirmationChoice.Save )
-            {
-                await SaveLiveAsync();
-                if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.Dirty || session.HasDrafts )
-                    return;
-            }
-            else if ( choice != ConfirmationChoice.Replace )
-                return;
-        }
-        if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
-        {
-            await LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
-            if ( path is not null )
-            {
-                _runtime.RecentFiles.Remember( RecentFileKind.Pdf, path );
-            }
-        }
-    }
-
-    private readonly SuppressionScope _openingFileBlock = new();
-
-    internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
+    private FileBlockNavigator FileBlocks => field ??= new( new ProblemNavigationHost( this ) );
 
     private string? BlockingFileIssue() => FileRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
 
-    private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask = ShowFileBlockCoreAsync( reason );
-
-    private async Task ShowFileBlockCoreAsync( string reason )
-    {
-        GlobalStatus.Text = reason;
-        if ( _openingFileBlock.Suppressed || CommandExecuting && _commandRouter.CurrentId != "show-blocking-error" || _closed || FileWriteInProgress )
-            return;
-        var opening = _openingFileBlock.Enter();
-        var session = Session;
-        try
-        {
-            var invalid = Session.Buffers.FirstOrDefault( buffer => buffer is { Modified: true, Diagnostic: not null } );
-            await FocusToolAsync( WorkspaceDockingState.ValidationPane );
-            if ( invalid?.Diagnostic is { } diagnostic )
-            {
-                var source = invalid.Draft;
-                DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( new( invalid, source, diagnostic, true ) );
-                await DiagnosticNavigationTask;
-                if ( ReferenceEquals( session, Session ) && invalid.Draft == source && invalid.Diagnostic == diagnostic )
-                {
-                    GlobalStatus.Text = UiText.Format( UiText.NoFilesWereWrittenAllDraftsRemainPending, reason, GlobalStatus.Text );
-                }
-                else
-                {
-                    GlobalStatus.Text = UiText.TheDraftChangedWhileOpeningItsErrorRetrySave;
-                }
-            }
-            else if ( _analysis.Validation.FirstError is { } problem )
-            {
-                _problems.SelectError( problem );
-                if ( problem.Source is not null )
-                {
-                    ProblemNavigationTask = NavigateProblemAsync( problem );
-                    await ProblemNavigationTask;
-                    GlobalStatus.Text = UiText.Format( UiText.NoFilesWereWritten, reason, GlobalStatus.Text );
-                }
-                else
-                {
-                    GlobalStatus.Text = UiText.Format( UiText.ReviewTheSelectedBookWideValidationProblemNoFiles, reason );
-                }
-            }
-            else
-            {
-                GlobalStatus.Text = reason;
-            }
-        }
-        catch ( Exception ex )
-        {
-            ShowOperationFailure( ex, ControlsText.Validation, UiText.CouldNotOpenValidationProblemMessage );
-        }
-        finally
-        {
-            opening.Dispose();
-        }
-    }
+    private Task ShowFileBlockAsync( string reason ) =>
+        FileBlocks.ShowAsync( reason, !CommandExecuting || _commandRouter.CurrentId == "show-blocking-error" );
 
     private string? ReportUnavailable() => FileRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
 
-    internal ValidationReportDocument CreateValidationReport()
-    {
-        if ( _analysis.Validation.Report is null )
-        {
-            throw new BookOperationRefusedException( UiText.NoValidationSnapshotIsAvailableRunValidationFirst );
-        }
+    private ValidationReports Reports => field ??= new( _analysis, () => _closed ? null : Session );
 
-        var version = typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown";
-        var state = _analysis.StateFor( Session );
-        return _analysis.Validation.Report.Export( version, Session.ChangeVersion, state.ContentChanged, state.ProfileChanged, Session.Buffers );
-    }
+    private ValidationReportOutput ReportOutput => field ??= new(
+        typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown",
+        () => _closed || WorkspaceSession is null ? ShellText.WorkspaceNotIncluded : ReportUnavailable(),
+        extension => SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) ),
+        ProtectedFileInputs,
+        write => Writes.WriteFileAsync( FileWrite.Report, write ),
+        ( report, path, inputs ) => Storage.WriteReportAsync( report, path, inputs ),
+        message => GlobalStatus.Text = message );
 
-    private async Task ExportValidationReportAsync( string id )
-    {
-        if ( Refused( ReportUnavailable() ) )
-            return;
-        var session = Session;
-        var ( original, revision ) = ( session.Project.Before, session.Project.After );
-        var report = _analysis.Validation.Report;
-        var extension = id switch
-        {
-            "report-html" => ValidationReportExport.HtmlExtension,
-            "report-text" => ValidationReportExport.TextExtension,
-            _ => ValidationReportExport.FileExtension
-        };
-        var path = await SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) );
-        if ( path is null || _closed )
-            return;
-        if ( !ReferenceEquals( session, Session ) || !ReferenceEquals( original, session.Project.Before ) ||
-             !ReferenceEquals( revision, session.Project.After ) || !ReferenceEquals( report, _analysis.Validation.Report ) )
-        {
-            GlobalStatus.Text = UiText.ValidationReportSourceChanged;
-            return;
-        }
-        await ExportValidationReportToAsync( path );
-    }
+    internal ValidationReportDocument CreateValidationReport() => Reports.Create( Session, ReportOutput.ApplicationVersion );
 
-    internal async Task ExportValidationReportToAsync( string path )
-    {
-        if ( ReportUnavailable() is { } reason )
-        {
-            throw new BookOperationRefusedException( reason );
-        }
-
-        var report = CreateValidationReport();
-        var inputs = ProtectedFileInputs();
-        ValidationReportExport.ValidateDestination( path, inputs );
-        await WriteFileAsync( FileWrite.Report,
-            async () =>
-            {
-                await Storage.WriteReportAsync( report, path, inputs );
-                GlobalStatus.Text = Path.GetExtension( path ).ToLowerInvariant() switch
-                {
-                    ValidationReportExport.HtmlExtension => UiText.ValidationHtmlReportExported,
-                    ValidationReportExport.TextExtension => UiText.ValidationTextReportExported,
-                    _ => UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
-                        report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
-                        report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" )
-                };
-            } );
-    }
-
-    private void UpdateReportCommand()
-    {
-        var reason = ReportUnavailable();
-        var failure = _fileWrites.FailureFor( FileWrite.Report );
-        var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
-        foreach ( var ( id, title ) in new[]
-        {
-            ( "report", UiText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport ), ( "report-text", UiText.ExportValidationTextReport )
-        } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = reason is null;
-                control.Classes.Set( StudioClasses.FileError, failure is not null );
-                Describe( control, title, help );
-            }
-        }
-    }
+    internal Task ExportValidationReportToAsync( string path ) => Reports.ExportAsync( path, ReportOutput );
 
     private async Task PickAndOpenAsync( string title, string[] patterns, Func<string, Task> open )
     {
@@ -709,7 +343,7 @@ public sealed partial class StudioWindow
     /// <summary>Asks for the book of one source and opens it; cancelling the choice changes nothing.</summary>
     private Task ChooseBookSourceAsync( BookSide side )
     {
-        var title = side == BookSide.Revision ? UiText.OpenEpub : UiText.OpenOriginalBook;
+        var title = side == BookSide.Revision ? ShellText.OpenEpub : ShellText.OpenOriginalBook;
         var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
         return OperatingSystem.IsBrowser()
             ? OpenBrowserBookAsync( side, title, patterns )
@@ -720,12 +354,13 @@ public sealed partial class StudioWindow
     {
         ProjectFileCommands files = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules );
         files.Register( _commandRouter, new( ChooseBookSourceAsync, RemoveBookAsync, ChoosePdfAsync, ChooseProjectAsync,
-            SaveLiveAsync, ExportLiveAsync, ShowPublicationReadinessAsync, ExportValidationReportAsync, ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
+            SaveLiveAsync, ExportLiveAsync, AttachPublishing(), ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
+        Reports.Register( _commandRouter, ReportOutput );
     }
 
     private Task ChoosePdfAsync() => OperatingSystem.IsBrowser()
         ? OpenBrowserPdfAsync()
         : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync );
 
-    private Task ChooseProjectAsync() => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ], path => LoadProjectLiveAsync( path, confirmReplacement: true ) );
+    private Task ChooseProjectAsync() => PickAndOpenAsync( ShellText.OpenProject, [ FilePatterns.Project ], path => LoadProjectLiveAsync( path, confirmReplacement: true ) );
 }

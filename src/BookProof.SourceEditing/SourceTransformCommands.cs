@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing;
+
 namespace Vipl.BookProof.SourceEditing;
 
 public enum SourceTagPrompt
@@ -10,11 +12,11 @@ public sealed record SourceTagEdit( string Id, SourceTagPrompt Prompt )
     public SourceStructureResult Apply( string draft, int anchor, int caret, string? tag )
     {
         if ( Prompt == SourceTagPrompt.None )
-            return SourceStructure.Unwrap( draft, anchor, caret );
+            return SourceTags.Unwrap( draft, anchor, caret );
         ArgumentNullException.ThrowIfNull( tag );
         return Prompt == SourceTagPrompt.Wrap
-            ? SourceStructure.Wrap( draft, anchor, caret, tag )
-            : SourceStructure.Rename( draft, anchor, caret, tag );
+            ? SourceTags.Wrap( draft, anchor, caret, tag )
+            : SourceTags.Rename( draft, anchor, caret, tag );
     }
 }
 
@@ -32,6 +34,8 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
     private const string Unwrap = "source-unwrap";
     private const string Rename = "source-rename";
     private const string Configure = "source-format-options";
+
+    internal static IEnumerable<string> EditorContextCommands => [ Format, Configure, Clean ];
 
     public const string Chapter = "scope-current-xhtml";
     public const string Book = "scope-source-book";

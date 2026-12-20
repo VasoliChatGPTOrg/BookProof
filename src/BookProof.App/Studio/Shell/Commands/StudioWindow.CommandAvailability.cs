@@ -7,26 +7,18 @@ public sealed partial class StudioWindow
 
     internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
 
-    /// <summary>Evaluate each action once for all of its current placements, including controls outside the ribbon.</summary>
-    private void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string>? help = null )
-    {
-        foreach ( var id in ids )
-        {
-            if ( !Commands.TryGetValue( id, out var controls ) )
-                continue;
+    private CommandPlacements PlacedCommands => field ??= new( _commandRouter, Commands,
+        ( id, name, active ) => DescribeCommandState( id, name, active ) );
 
-            var reason = CommandUnavailable( id );
-            var tip = help is null ? null : reason ?? help( id );
-            foreach ( var control in controls )
-            {
-                control.IsEnabled = reason is null;
-                if ( tip is not null )
-                {
-                    ToolTip.SetTip( control, tip );
-                }
-            }
-        }
+    private static string DescribeCommandState( string id, string name, bool? active )
+    {
+        var tip = CommandTip( id, name );
+        return active is { } on ? UiText.Format( ControlsText.TwoPartDetail, tip, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : tip;
     }
+
+    private void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string>? help = null ) => PlacedCommands.Refresh( ids, help );
+
+    private void ShowCommandToggle( string id, bool? isChecked, string? tip = null ) => PlacedCommands.ShowToggle( id, isChecked, tip );
 
     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
     private bool Refused( string? reason )

@@ -1,11 +1,250 @@
 # Verification and architecture checkpoint
 
-## Modularization checkpoint — 2026-12-15
+## Functional redistribution on main — 2026-12-16
+
+Through [5a3fd74c](https://github.com/VasoliChatGPTOrg/BookProof/commit/5a3fd74c),
+all 21 functional areas have registered owners across 49 packages, including
+the generator and 12 workspace layouts. Registration alone does not establish
+completion. Count a finished area only after its scope and GitHub job are
+confirmed. The four platform entry points remain outside the denominator.
+
+| Tracked sources | At the handoff | At 5a3fd74c |
+| --- | ---: | ---: |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 22.72% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 10,609 |
+| StudioWindow files under App/Studio | 172 | 160 |
+
+The latest source count is 128,946, including App 12,836 and Core 16,456.
+Shell now owns project replacement, confirmation and command routing
+(`423588d7`, `6553ce71`, `b1fb92eb`, `69969a4e`). The router keeps active
+operations intact during cancellation and picker requests (`8d26f185`).
+The explorer uses EPUB-owned commands and the installed keyboard shortcuts
+(`e6dc2942`). Navigation rejects stale raw matches and supplies contents
+history and note traversal (`8fb25dd4`, `13b8b316`). Review restores the
+selected change after comparison (`258e2ad2`). DocumentSurfaces owns the
+sample book, split and floating view operations and guide updates
+(`03e60b7d`, `2ce1a73d`, `cca7f604`). Reading supplies printed source pages
+and clean view. DocumentSurfaces supplies the ink tools. Formatting applies
+the font commands (`94639446`, `5a3fd74c`, `986f538b`).
+
+Shell restores project arrangements and named layouts (`bef21bf7`, `fffb6204`,
+`8a1a3424`). DocumentSurfaces renders flow, page markers and images in both the
+read-only and editable views (`f148f26e`). Reading can now open an independent
+chapter (`d11da37b`). Its package contract saves a bookmark in a project whose
+Print workspace and newer optional data are unavailable (`2db71263`).
+Findings owns the validation report commands (`b1c506e7`). Tab activation,
+resource selection, change filtering and button dispatch moved to their
+respective controls and Shell (`e13632eb`).
+
+The package graph now includes Publishing (#683), PrintSetup (#700),
+Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
+the resource tree and the notes browser. SourceEditing owns selection snapshots
+and the checks before a command applies its result. Find is read-only in Navigation until the
+editor provides replacement and undo (#684). EpubStructure owns metadata,
+resource and package edits (#679). Zotero owns account access, References
+owns citation actions (#659), and Shell owns responsive panel layout (#651).
+PrintSetup owns the shared settings, preview and output selection (#700).
+Review owns comparison evidence, source pairing, the report, correction labels
+and their tests. Synchronization owns map caching and scheduling.
+EditorSurfaces owns linked Code and Design selections and synchronized
+followers (#656). DocumentSurfaces owns common view state and tabs.
+SourceEditing owns language commands and draft completion (#654).
+Reading owns positions, clean view and its read-only actions (#655).
+PdfEvidence owns presentation, alignment, calibration, scan text and marker
+selection (#657). Shell owns recovery, draft restoration, workspace import
+and design. Ribbon.Contracts owns portable workspace definitions and
+Ribbon shares one renderer between preview and live tabs (#647, #651).
+ReviewEngine owns analysis, draft validation and semantic comparison
+without UI dependencies (#656). EpubNavigation owns table of contents,
+NCX, page lists, source pages and marker export (#679). DocumentNavigation
+owns source and rendered search, location maps and scan alignment (#684).
+These three packages have their own test executables and matrix jobs. Core
+locates protected navigation files and preserves optional module data
+across editions (#650). BlockEditing owns XHTML joins, anchors and breaks.
+SourceEditing applies edits to the original selection, Formatting owns typography
+previews, and Automation owns preparation reviews and rule tab switches.
+Shell now owns docking headers, region actions, presets and maximization.
+Project saves and revision exports share the Shell write gate (#651). PdfEvidence
+bounds scan input even without a stream length. Review owns the sync menu and
+divider controls. EditorSurfaces owns split preview refresh. SourceEditing
+owns both Code views, source lint and XHTML and CSS formatting. Typography owns
+author text groups, Unicode scripts and Serbian transliteration. The catalog
+generator runs from tools, outside the application. Proofing captures dictionary
+terms and applies corrections at typed boundaries (#650, #654, #677, #680).
+The Reading contract composes twelve packages with separate settings and checks
+the excluded features. EditorSurfaces keeps AvaloniaEdit out of the reader.
+Preferences supplies storage to Shell, Reading, Proofing, Automation and PrintSetup.
+Shell applies the edition profile to the language, appearance and recent files.
+BlockEditing owns tag edits. Proofing owns the scan queue and filters. Desktop credentials ship with the optional Zotero provider
+only on desktop. Findings owns validation reports and audit navigation.
+All 32 Full module constructors now belong to packages. The host registers
+platform dialog and credential adapters. Ribbon owns contextual headers,
+standard controls, galleries and the layout picker. Shell owns the quick
+access menu, panel aliases, dock commands and placed command search. Proofing
+rejects a pending correction after a rescan, even for the same finding.
+PrintSetup registers the profile, preview and output actions.
+The window still coordinates document lifetime, parts of editing and ribbon,
+review and print.
+
+The dictionary now ships its commands, editor and reading placements, dialog
+and source list in Lexicon (#653). Shell provides preferences and routes
+the active catalog's commands (#646). Navigation owns Search Everywhere (#684).
+Formatting owns galleries and paragraph inspection (#677). DocumentSurfaces
+owns the role, order, buffers, source header and mode commands of a book pane.
+Zoom dispatch uses the active book or PDF through document capabilities (#652).
+Shell owns project inputs and recent files. UI supplies the palette, shared
+metrics and theme selection. Six packages contribute dialog geometry (#649).
+Lexicon, Navigation and SourceEditing run dialog checks in a headless module
+host. Studio retains the corresponding cross-module interactions (#667).
+
+DocumentSurfaces applies live guides, highlights and margin notes.
+Proofing owns row selection, filtering and stepping. Automation opens its
+own stage editors. The Publishing dashboard can be omitted independently
+of EPUB export. The [CI guide](../CI-ARTIFACTS.md) describes dependency
+checks, the source and package modes, contracts, promotion and recovery.
+
+[Build 1610](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49737438956)
+tested `858c5779`. Of 49 packages, 26 passed, 11 failed and 12 remained
+blocked. Completed module jobs spanned 3,556 seconds and consumed 303.37
+runner minutes. This failed run cannot establish a speedup. Corrections
+include Preferences `ba6481e5`, PdfEvidence `23988b07`, EpubStructure `90127d45`,
+Navigation `399d644a`, Ribbon `e8f75cbd`, Findings `e71d10cb`, SourceEditing
+`166a3d94`, DocumentSurfaces `b281a87b`, Preparation `8eaaa0a6`, Review
+`ce2288be` and RichContent `357a20de`.
+
+[Build 1645](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237)
+tested `ce2288be`. It passed the graph check, reused 25 packages and passed
+[Preferences](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247549130),
+[Preparation](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247747642),
+[Review](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247786069)
+and [Workspaces.Print](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247747726)
+on fresh builds. The final count was 29 verified, 12 failed and eight blocked.
+Completed jobs spanned 1,590 seconds and used 128.58 runner minutes.
+Corrections include EpubStructure `4af25919`, Navigation `24e3c6b4`,
+RichContent `daa9a17b`, Ribbon `5f423e78`, SourceEditing `3b50d2a5`,
+PdfEvidence `8407dc57`, DocumentSurfaces `9883585b`, Findings `4b8bf318`,
+Shell `4363a359` and `7caafbc2`, Automation `f0cea0f2`, References `e66cde24`
+and Print `1e0060a2`.
+
+[Build 1666](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49750328260)
+tested `48a6becc`. Of 49 packages, 32 passed, 13 failed and four were blocked.
+It reused 27 packages and built Ribbon, DocumentSurfaces, PdfEvidence,
+Findings and References. Completed module jobs spanned 1,276 seconds and used
+127.00 runner minutes. Seven of 21 owners had all their packages verified.
+Run `node scripts/module-timings.cjs --owners` against the jobs for the exact SHA
+to distinguish this number from functional acceptance.
+
+Corrections for 1666 include SourceEditing and Automation `22778f42`,
+Synchronization `c20be8c0`, EpubStructure `7bc68803`, Navigation and RichContent
+`b50626eb`, Shell `05e043c4`, Reading and EditorSurfaces `85a2ae13`, Proofing
+and PrintSetup `233f353f`, Print `1e0060a2` and Zotero `d0956967`.
+[Build 1679](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631)
+tested `af4f0c35`. It reused 23 packages and built
+[Print](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631/job/153274195369)
+and [Workspaces.Reading](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631/job/153273907398).
+Of 49 packages, 25 passed, two failed cleanup and 22 could not start.
+Completed jobs spanned 1,578 seconds and used 54.05 runner minutes.
+Print alone took 1,507 seconds. The shorter runner time reflects blocked
+work and cannot establish a speedup. The cleanup commits were `22a4cae5`
+and `c0e12444`. [Build 1694](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351)
+at `f148f26e` verified
+[DocumentNavigation](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351/job/153289032440),
+[UI](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351/job/153288848971)
+and [Ribbon.Contracts](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351/job/153289032283).
+This run verified 34/49 packages (16 built, 18 reused). Nine failed
+and six were blocked. Eight functional areas had every package verified.
+Completed jobs spanned 2,007 seconds and used 201.52 runner minutes.
+The corrections were Findings `456a06fc`, Automation `8811da80`, PrintSetup
+`91081e2e`, DocumentSurfaces `e2e090c5`, Ribbon `458a9412`, SourceEditing
+`7bc38d46`, Navigation `b79cbd72`, Shell `d2980447` and Zotero `74d8b5c0`.
+
+[Build 1714](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753)
+at `8fb25dd4` verified the [Composition package](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753/job/153309766780)
+with command execution modes and the [EPUB structure package](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753/job/153314753183)
+with the explorer menu. It verified 34/49 packages, with 20 builds and
+14 cache hits. Nine failed and six did not run. The jobs spanned 1,948
+seconds and used 250.60 runner minutes.
+
+[Build 1733](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355)
+requested integration at `7853a44d`. The module gate verified 36/49 packages
+and covered all the packages of nine functional areas. It reused 33 and built
+[Ribbon](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355/job/153330782229),
+[Review](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355/job/153330956102)
+and [Zotero](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355/job/153330998062).
+Eight failed and five could not run. The jobs spanned 952 seconds and used
+85.15 runner minutes. These incomplete runs had different cache hits and
+dependency graphs. Neither gives a full build duration.
+
+| Failed package | Correction on main |
+| --- | --- |
+| Navigation | `7d142e69` separates the local currency check |
+| PrintSetup | `f91fd2be` binds preview commands to the selected actions and simplifies cache and preflight guards |
+| Shell | `df321deb` applies the project lifecycle cleanup |
+| Findings | `5e88107f` checks the unchanged invalid draft in one pattern |
+| Automation | `a5494566` applies the preparation review fixture cleanup |
+| DocumentSurfaces | `a9c15b61` applies the surface fixture cleanup |
+| SourceEditing | `9d719abb` supplies the XHTML document required by the language selection test |
+| Zotero.Desktop | `6b755d2e` handles Keychain update and insertion statuses explicitly |
+
+[Build 1748](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49774084680)
+at `efe26e77` includes the first seven corrections and the shared View tab.
+The next integration dispatch must include the Keychain change and the
+fixture changes through `32996207`. The duplicate inventory now retains
+325 test regions and two production regions. No new duplicates were accepted.
+
+With `5db0d5ad` the Reading contract resolves the controls on all three
+pages with the reader's actual installed catalogs. DocumentNavigation
+uses one position resolver for the status bar and synchronized scrolling.
+Fourteen features create 73 dialog requests through IDialogPresenter.
+The platform presents and disposes the views. The host supplies storage,
+print settings labels and installed publication targets. See `d9edbd8d`,
+`38b048b8` and `af4f0c35`.
+
+Synchronization now joins book and scan motions and drops results from
+retired sessions. Navigation coordinates the Changes filter with Find.
+SourceEditing verifies selected search rows and builds the replacement
+batch from the captured search. PrintSetup owns the profile menu.
+The host still supplies the live views and the shared command router.
+The edition check compares each restore target to its full runtime set,
+including the desktop-only exceptions. Integrated evidence remains pending.
+
+[Core passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830/job/153134985621)
+in build 1514 at `87c46da6`. EpubNavigation and Proofing needed compiler
+fixes (`e2376c0c`, `b9ea1831`). The DocumentNavigation, PdfEvidence and
+Ribbon.Contracts cleanup patches landed in `e484fba8` and `d13815b3`.
+[Build 1532](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49717406135)
+covers `21e5490e`, before the Proofing fix and latest pane commands.
+[Build 1557](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49723183635)
+passed Core, ReviewEngine, EpubNavigation, DocumentNavigation and Ribbon.Contracts.
+The fixes for UI, Composition, BlockEditing and Typography landed in
+`45b31bc7`, `53da4d0f`, `18d2eb48` and `1a9ab842`.
+[Build 1574](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49728174618)
+tested `efdaafd1` and published the Composition cleanup in `139f0950`.
+The remaining BlockEditing cleanup and Ribbon inspection fixes landed in
+`57f80f14` and `eec32253`. [Build 1588](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49733191865)
+tested `8760b03e`. The Preferences timeout fix is in `bd5a38e9`, both host
+parameter fixes in `9f19aa35`, the DocumentSurfaces and PDF changes in
+`786ce316`, the ribbon property fix in `b39c4ea8`, and synchronization in
+`1e89a988`. The reviewed XPath and locale paths follow their source packages
+in `dcf45dd3` and `e75c7554`. EpubStructure and SourceEditing cleanup landed
+in `1c111f17` and `da7d54f7`. Verify these changes on a later SHA.
+See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
+and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
+
+## Resumed modularization — 2026-12-15
+
+[Opus handoff and work queue](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
+The new PrintSetup package (#700) shares the inspector, preview and preflight across the two hosts.
+App and Core together hold 50.9% of nonblank source lines after this move. The denominator remains
+21 functional areas. Print still has host coordination and pending verification in #658 and #699.
+Check GitHub for the exact SHA, module jobs and integrated verification before closing tickets.
+
+## Earlier modularization checkpoint — 2026-12-15
 
 The domain redistribution under #643 (owner direction of 2026-12-15: a module owns its whole domain) stopped at
-the owner's request with main at the review and findings panel move (`dbc68f57`). The App and Core hold 58.4 % of
-124.7k source lines; the print model move that brings it to 52.9 % waits unverified on the progress branch
-`claude/wizardly-darwin-2rw82a`. The state, the remaining steps and the plan are in
+the owner's request. Main holds every step, the last one being the print model move (`56f22480`), which was merged
+before its full verification: the App and Core hold 52.9 % of 124.7k source lines (58.4 % at the last fully
+verified step, `dbc68f57`). The state, the owed verification, the remaining steps and the plan are in
 [the opus runner notes](../RUNNER-NOTES-OPUS.md) and summarized in [the handoff](../RUNNER-HANDOFF.md). All of it is
 verified locally only; no GitHub run covers these commits yet.
 

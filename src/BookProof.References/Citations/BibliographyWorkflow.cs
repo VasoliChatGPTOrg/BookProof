@@ -1,3 +1,5 @@
+using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The editor owns selection tracking and the final draft edit at its retained caret.</summary>
@@ -15,7 +17,7 @@ public sealed class BibliographyWorkflow( Func<EditingSession?> currentSession, 
         if ( currentSession() is not { } session )
             return default;
         if ( CitationEditTarget.Capture( session ) is not { } target )
-            return new( ErrorText.OpenARevisionEPUBFirst );
+            return new( ProjectsErrors.OpenARevisionEPUBFirst );
 
         var placement = BibliographyPreview.Settings( target.Library ).Placement;
         var needsCaret = placement == BibliographyPlacement.Caret;

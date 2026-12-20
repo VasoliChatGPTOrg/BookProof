@@ -5,15 +5,14 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 
 ## Standing limitations
 
-- **The account this runner pushes with is flagged by GitHub.**
-  - Its profile returns HTTP 404.
-  - Its pushes start no workflow ("Actions has been disabled for this user"), and it cannot dispatch one.
-  - Its issue comments are probably hidden from other users, so the evidence is recorded here instead.
-  - Another account copies these notes into the issues.
-- **Verification is local.** It uses the same commands as CI: build, format, clones, `tests/ci`, the Core suite, the
-  single-view checks, the full GUI suite and `scripts/capture_gui.py --compare`.
-  - CI evidence arrives only with the next push or dispatch from another account.
-  - Nobody should close an issue on these local runs alone.
+- **Account (since 2026-12-20).** The runner works as `VasoliClaude`, shared with another runner. Its pushes start the
+  main build, and it can comment, dispatch and close. Keep API use light, because the account is shared.
+  - Until 2026-12-19 the runner's account was flagged: its pushes started no workflow and its comments were hidden,
+    so older evidence is only in these notes.
+- **Verification is local first.** It uses the same commands as CI: build, format, clones, Build.Tests, the catalog
+  and single-view checks, the reduced editions, the full GUI suite, the GUI captures against the baselines,
+  InspectCode and CodeQL. Qodana needs the licensed linter and macOS jobs need a hosted runner.
+  - An issue closes on a passing GitHub job that contains its commits, not on local runs alone.
 - **Desktop tooling.** `native-desktop` and `avalonia-devtools` are unavailable in the cloud container. The GUI
   evidence is the headless suite and the captures.
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
@@ -25,26 +24,396 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (early morning) — Run 2372: the first integrated analyzers after the module split
+
+- **[Run 2372](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50579995620)** (verification only,
+  `c13c9649e`) confirmed the #696 guards: the inter-module tests (5/5) and the macOS module tests ran with every
+  module wave cached, "Integrated source cleanup" passed without corrections and CodeQL reported 0 findings.
+  Qodana and InspectCode failed, so the test, platform and release-gate jobs did not start.
+- **Integrated Qodana: 10 findings.** Seven redundant global usings, one redundant using and two
+  `ReplaceWithFieldKeyword` were already fixed by 3fe7cb1a4 and bc102c150 on the local rehearsal's evidence. The
+  tenth, `LocalizableElement` for "BookProof demo loaded." in `App.axaml.cs`, is the line `scripts/smoke_android.sh`
+  reads from the emulator log; it is now a named constant like the crash report labels in Shell (bc102c150). Qodana
+  cannot run here, so only the next run proves that fix.
+- **Integrated InspectCode: 101 findings**, the same list as the local run on the generated integrated solution.
+  - 13 are the findings above plus a redundant type argument, an explicit simple type and a using in
+    `tools/BookProof.ModuleBuild` (3fe7cb1a4).
+  - **88 are usage rules in the shared fixture projects** (`UnusedMember.Global` 54, `MemberCanBePrivate.Global` 29,
+    `UnusedType.Global` 5). Module tests consume those projects and the integrated solution holds only the fixtures,
+    so the members are neither unused nor over-visible. Qodana reported none of them.
+  - **Fix.** `scripts/integrated-inspection.cjs` finds the integration-owned projects that module packages declare as
+    test inputs (six `*TestFixtures` projects) and writes a project settings layer that turns off the usage rules of
+    `scripts/scoped-quality.cjs` (#670) for them; the inspection job runs it before InspectCode. The files exist for
+    that run only, and the whole-solution review in `code-quality-review.yml` keeps the rules for every project.
+    The script is not an input of module verification, so changing it does not rebuild the module packages.
+  - **Checked.** A solution of the six fixture projects reports 90 findings under `--swea` and 0 with the generated
+    settings. Two policy tests and `WorkflowTests.IntegratedInspectionScopesUsageRulesBeforeItRuns` cover the scope.
+- **Cost noted.** 3fe7cb1a4 removed one using in `tools/BookProof.ModuleBuild`, which is an input of every module, so
+  push build 2373 verifies every module again. The finding had to be fixed, but a tool change should travel with
+  other shared-input changes.
+- **Verification.** Release build of `BookProof.slnx` and of SingleView.Tests with no warnings; Build.Tests 527/527,
+  Architecture.Tests 71/71, BookProof.Tests 9/9, SingleView.Tests 16/16, the four reduced editions, the GUI suite
+  886/886 in four shards, 232 GUI captures with all 17 baselines matching, the style check, and 207 policy tests.
+
+## 2026-12-20 (night) — Integration cleanup and inspection rehearsed locally; run 2370 dispatched
+
+- **Build 2367** ([run 50559630739](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50559630739),
+  `0f30a137`, dispatched by VasoliChatGPT) failed only in References, on one test inspection
+  (`SeparateLocalFunctionsWithJumpStatement`, `ReferenceSuite.SourceIdentifiers.cs:68`). Its source InspectCode,
+  Qodana and CodeQL stages reported 0 findings, so the Tesseract exception of 5c6b2cf3b holds. Fixed in def953a31;
+  push build 2368 on that commit passed every module job.
+- **Integrated cleanup.** `scripts/cleanup.cjs --owner integration` (the step of the "Integrated source cleanup" job)
+  had corrections for 98 integration-owned files, and its own verification then failed: the cleaned
+  `WorkspacePickerProbe.cs` is also compiled into `BookProof.SingleView.Tests`, which lacked two imports the App tests
+  declare globally. ade7f3091 applies the cleanup and declares the two global imports there. Left to CI, the job
+  would have failed or published corrections instead of letting the analyzers start.
+- **Solution-wide inspection.** A local full-solution InspectCode run (`--swea`, hint severity) reported 199 findings
+  in integration-owned projects; the cleanup removes about 95 of them. 1366c5fb4 fixes 75 by hand in App.Tests and
+  Build.Tests (patterns, collection expressions, local functions after an explicit jump, `with` copies, guards); no
+  assertion, input or expected value changed. 53086bd17 fixes the host findings: unused dialog form helpers and
+  an unused public window constructor are removed, two members are private, and two properties read by the window
+  constructor use an explicit backing field because the inspection reports CS8602 for `field`-backed ones there.
+  - **Ribbon gaps kept.** Removing the empty gap list looked like dead-code removal, but `CommandBindingTests` and
+    `CommandMatrixTests` record its registration as evidence, so the mechanism stays. `RibbonGap` became a value type,
+    which is what clears "class is never instantiated".
+  - **Not trusted.** The same run called shared fixture helpers (`DocumentFixtures.XhtmlSource`, `ListElement`)
+    unused although module suites call them, and the integrated solution leaves those suites out altogether. Nothing
+    was removed from the fixture projects on that evidence; the job's own report decides.
+  - **Noted, not changed.** `GuiSuite.StructureReview.cs:110/115` calls the parameterless `StructureBook()` of the
+    overview fixture, not the review fixture below it. It did so before these edits.
+- **Verification.** Release build of `BookProof.slnx` and of SingleView.Tests with no warnings; Build.Tests 524/524,
+  Architecture.Tests 71/71, BookProof.Tests 9/9, SingleView.Tests 16/16, the four reduced editions pass, the GUI suite
+  passes 886/886 in four shards, the style check reports 0 files, clones are unchanged (224 test blocks, 12,468
+  tokens) and the browser smoke test passes on Chromium against a local publish.
+- **CI.** Push build 2369 and the verification-only integration
+  [run 2370](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50575669714) are on `53086bd17`.
+- **Run 2370 failed in the workflow itself (#696).** Every module had already been verified, so the unused module
+  waves were skipped. "Inter-module tests" and the macOS module tests had no explicit status guard, the implicit
+  `success()` check skipped them, and cleanup, the analyzers and every test job were skipped after them; the
+  pre-build gate then failed on `CLEANUP_RESULT: skipped`. Both jobs now start with `!cancelled()` and name their
+  direct gates, and `WorkflowTests.DirectChecksControlPublication` covers them. Workflow tests 41/41, the 204 Node
+  tests of the workflow scripts pass.
+
+## 2026-12-20 (later) — Local rehearsal of the integration jobs
+
+The owner asked for the GitHub build to become green. Pushes from `VasoliClaude` now start the module build (2365 on
+`5c6b2cf3`), and the integration jobs still need a dispatch, so their steps were run locally first.
+
+- **Formatting.** `BookProof.CodeStyle --check` over the whole tree reported 29 integration-owned files (App,
+  App.Tests, Build.Tests, CodeMetrics). The style tool formatted them: blank lines between members and wrapped
+  argument lists only.
+- **Catalog integration tests.** `SerbianCatalogTests.CheckedInCyrillicMatchesGeneratedCatalogs` (#521) failed: the
+  generated header of `StorageErrors.sr-Cyrl.resx` still named `ErrorText.sr-Latn.resx` after 116ae9d1e renamed the
+  catalog. `tools/BookProof.Catalogs` regenerated it; only the header comment changed. BookProof.Tests 9/9.
+- **Edition without References.** `SingleViewSuite.Zotero.cs` did not compile in that edition: `CitationAnchor` and
+  `CitationAnchors` live in `Vipl.BookProof.Projection` since a2fb5c1f3, and only the References package imported that
+  namespace. The reduced-edition branch now imports it. The assertion (MOD-16, #659: a reduced edition keeps the saved
+  citation anchor resolvable) is unchanged. All four reduced editions pass.
+- **Other steps.** Build.Tests 524/524, clones unchanged, SingleView.Tests 16/16, 232 GUI captures rendered and 17 of
+  17 baselines match. CodeQL 2.27.7 (the Action's version) on the References module build reports 0 findings.
+- **Pending locally (then).** The full-solution InspectCode run with solution-wide analysis; see the entry above.
+
+## 2026-12-20 — Build 2364: the References Qodana finding
+
+- **Build 2364** ([run 50546418185](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50546418185), `93407a74`):
+  the References InspectCode stage now reports 0 findings and Print passes. References then failed in Qodana with one
+  new finding, `csharp_injection_rule-CommandInjection` at `ScanOcr.cs:232`, the `Process.Start` that runs Tesseract
+  (ff0e8153a, #686). The integration jobs were skipped behind it again.
+- **Resolution.** The launch is by design and already constrained: the executable comes from a fixed list of system
+  locations, there is no shell, the argument list is fixed and the language list must match the language-code pattern.
+  `TesseractOcr` moved unchanged into its own file, and `qodana.yaml` excepts that rule for that one file with the
+  reasons stated, like the existing XPath and GUI crash probe exceptions.
+- **Verification.** References.Tests 193/193, Build.Tests 524/524 (`QodanaUsesExistingPathsAndReleaseReferences`
+  checks that excluded paths exist). Qodana itself needs the licensed linter and was not run here.
+
+## 2026-12-18 (noon) — Build 2363 module findings
+
+- **Build 2363** ([run 50281118323](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50281118323), `80f06229`,
+  contains f144499c6) failed only in the References and Print module jobs on InspectCode findings from the recent CSL,
+  coordinate and print contents commits; every integration job was skipped behind them.
+  - References: a verbatim regex (`ScanOcr`), an unused deconstructed `cite` and an inverted range collapse
+    (`CslCiteGrouping`), an inverted OCLC guard (`ReferenceSourceIdentifier`), the `Ocr` property used directly after
+    its pattern check (`SourceCoordinateWorkbench`) and braces on a multi-line `if` (`ReferenceSystemFile`).
+  - Print: the fallback links became the `WithFallbackLinks` guard method and `FallbackLinks` returns a collection
+    expression (`PrintContents`).
+- **Verification.** References.Tests 193/193 (1 skipped as before), Print.Tests 125/125, the style tool clean, and a
+  local InspectCode at hint severity on both projects reports 0 findings.
+
+## 2026-12-18 (morning, later) — #393 handoff checks mapped to existing tests
+
+- The c53f2713 handoff on #393 asks for insertion and replacement with a cited subset, explicit uncited items and a
+  manual bibliography, stable IDs, deduplication, default validation, undo, and atomic spine, manifest and navigation
+  updates. The References suite already states each of these at f144499c6:
+  - cited subset, uncited records and no duplicate: `ReferenceSuite.BibliographyGeneration.cs:96` (`CitedSources`,
+    `GeneratedList`), stable and reserved IDs: `ReservedIds`, default validation: `DefaultValidation`;
+  - manual bibliography: `ImportedBibliography`, `BibliographyDetection`, refused generation: `RefusedGeneration`;
+  - undo and duplicate placement: `ReferenceSuite.Bibliography.cs:127`;
+  - new resource, spine, manifest and navigation: `ReferenceSuite.BibliographySettings.cs` (`SeparateDocument`,
+    `EpubNavigationAndUndo`, `SynchronizedXhtmlAndNcx`, `LegacyNcxIdentity`).
+- What remains is the integrated GUI job on a SHA that contains them, which this runner cannot start.
+  The issues with a c53f2713 handoff (#393, #444, #464, #470, #588, #602) and the TD items TD-81, TD-83, TD-85, TD-86
+  are in the same state: implemented on main and waiting for a dispatched integration run.
+
+## 2026-12-18 (morning) — Integration InspectCode findings fixed ahead of the next dispatch
+
+- **Why.** No completed run has reached the integration InspectCode job (hint severity, zero findings) since the
+  module split. A local full-solution run (`--no-swea`, so solution-wide findings such as unused public members are
+  not covered) reported 151 findings. The integrated cleanup only removes redundancies (usings, qualifiers,
+  parentheses, casts, IDE0001/2/4/5/47), so every other finding would fail that job.
+- **Fixed by hand** in App, Build.Tests, Architecture.Tests, the Reading and DocumentModel contract suites,
+  Preparation.Tests, Workspaces.TestFixtures and the Catalogs, ModuleBuild and Packaging tools: async overloads with
+  the test cancellation token, single enumeration, local functions after an explicit `return`/`yield break`,
+  collection expressions, patterns, switch statements, method groups, inverted guards, `field` storage, an empty
+  interface body, an unused ribbon helper and a member that hid the outer `PaneFor` (now an explicit interface
+  implementation). No assertion changed; tests only had their mechanics restructured.
+- **#686 wiring.** The reference locator command now opens the workbench through `ReferenceLocatorRequest.OpenAsync`,
+  so the reference maps are built off the UI thread before the dialog opens. 5036bdf63 left this to the App owner.
+- **Kept on purpose.** `ZoomTarget.Path` (NotAccessedPositionalProperty) stays: `DocumentCommand` compares the
+  focused target by record equality, and the path is what makes a target from another document stale. Two CS8602
+  reports at `StudioWindow.cs:113/179` are not compiler diagnostics (the Release build is clean) and were not changed.
+  The xUnit1051 reports in Lexicon.Tests and ReviewEngine.Tests need an internal or private overload; both module
+  jobs passed in build 2345, so they were left.
+- **Verification.** Release build of `BookProof.slnx` with no warnings; Build.Tests 524/524, Architecture.Tests
+  71/71, Preparation.Tests 90/90, Reading.Contracts 6/6, DocumentModel.Contracts 4/4, the twelve Workspaces test
+  projects all pass, the GUI suite passes 886/886 in four local shards, the duplicate code check is unchanged
+  (224 test blocks, 12,468 tokens) and the style tool formatted the changed files.
+
+## 2026-12-18 (01:00) — Build 2345 findings and the duplicate code check
+
+- **Build 2345** (`c08ff441`) failed only in Formatting and Proofing analysis (InspectCode, tests) and the composition
+  summary that follows from them. f471fb5a/ceae5b16 clear them: the scripted design dialog records its last request
+  (`Offered`) and the same #239/#259 assertions run after the workflow (a flipped expectation fails), a redundant `!`
+  and an unused local go, and a nullable string local uses `var`. Formatting.Tests 99/99, Proofing.Tests 21/21.
+- **Repository policies:** Build.Tests 524/524. The clone check failed on four selected change blocks that the TD-87
+  idle waits made identical; 9840811f shares them as `SelectFirstChange` and refreshes the allowlist (224 blocks,
+  12,468 tokens; was 228 and 12,682). Eight selected change GUI checks pass.
+- **Next:** a local full-solution InspectCode run (HINT, `--no-swea`, like the module jobs) looks for findings in the
+  modules that build 2345 skipped. No build has run on these commits yet: this runner's pushes start none.
+
+## 2026-12-18 (night, later) — App Release build fixed; synchronization is an idle participant
+
+- **Main build:** the user asked this runner to repair what fails the build. b11af533 fixes the CA1822 break from
+  b26a76e8 (#675): `ReferenceDialogPresenter` implements `IDialogPresenter<Window>` (which owns `ShowAsync`) and each
+  presenter implements `Title` for its own interface. App and SingleView Release builds have 0 warnings without the
+  local workaround; Zotero 12, citation 20, bibliography 14 and reference 44 GUI checks and SingleView.Tests 16/16 pass.
+  The module failures of builds 2341/2342 (Formatting, Proofing, Automation) were test cleanup patches that the
+  AutoFix bot already applied (f7975ec0, adcc1f03, c08ff441); Print passed in 2341.
+- **TD-87:** `SynchronizationTask` is registered with `WaitWhenIdle` by the synchronization owner; its 19 plain test
+  waits use `WhenIdleAsync`, and `Settle` lost the duplicate wait. The property stays for the Kant corpus waits, the
+  capture tool's quiescence comparison and one failure message. Full GUI suite 886/886 in four shards.
+
+## 2026-12-18 (night) — TD-87: change navigation is an idle participant
+
+- **#648 handoff item:** latest-wins module work needed a registered idle participant. `SelectedChangeTask` stays,
+  because review actions, linked scrolling and synchronization read it in production and two checks compare it by
+  reference, but the document owner now registers it with `WaitWhenIdle`. Its 23 plain test waits (change overview,
+  configuration, editing, merge directions, review actions, synchronization) wait with `WhenIdleAsync`; the reference
+  comparisons and `await studio.SelectedChangeTask` in the selected batch check are unchanged.
+- **Session retirement:** each registration reads the current owner (`_changeNavigator`, `FindController`,
+  `SplitView`) when the wait runs, so a replaced session's cancelled work completes and is not waited for twice.
+- **Verification:** full GUI suite 886/886 in four shards; style clean.
+
+## 2026-12-18 (early) — #696: analyzer guards checked against current runs (no change)
+
+- **Workflow:** `qodana` and `inspectcode` in `build.yml` still carry the #696 guards (`!cancelled()`, prepare and
+  `autofix` succeeded, `autofix.outputs.pushed != 'true'`); `autofix` itself needs successful module builds and
+  contract tests when the composition has them.
+- **Runs:** in every main build from 2261 to 2332 the module builds failed or the run was cancelled by the next push,
+  so `autofix` never ran and the three analyzers were skipped or cancelled before starting (2331: Qodana skipped and
+  InspectCode/CodeQL cancelled at the run's cancellation, 23:30:10Z). That is the required blocking, not the #696
+  defect, but no run since has shown the analyzers starting after a successful cleanup of the same SHA.
+- **Blocking modules in 2332** (`be97cb9e`): Print, Automation, Proofing, Formatting, Zotero.Desktop and the verified
+  composition; 2325 failed in RichContent's analysis. These are areas other runners are changing, so this runner did
+  not touch them. #696, #669, #626 and TD-87 all wait for the first main build whose modules pass.
+
+## 2026-12-17 (midnight) — TD-87: resource preview, form factor, Find and split preview
+
+- **Two more hooks retire.** `ResourcePreviewTask`: the window tracks the preview that `ShowResourceInspection` starts
+  (`TrackStarted( PreviewPresenter.Loading )`), so the replacement check waits with `WhenIdleAsync`.
+  `FormFactorRefreshTask` only stored the rebuild that `Events.Start` already counts; the property is gone and the App
+  and SingleView touch checks wait for the idle window. No assertion changed.
+- **Find waits through a background registration.** A search is queued again by document and pane changes, outside
+  commands and event handlers. The Find partial now registers `FindController.Pending` once (`WaitWhenIdle`), and
+  `WhenIdleAsync` waits for registered background work too, so `FindTask` and its 16 test waits are gone; no check
+  compared it by reference. The Docking check's failure message no longer prints the find's completion.
+- **Split preview the same way.** `SplitView.PreviewUpdateTask` is registered with `WaitWhenIdle`, so the window's
+  `PreviewUpdateTask` and its App and SingleView waits are gone (`Settle` had a second idle wait in its place).
+- **Kept on purpose:** `PdfTextTask` is awaited by source coordinates in production; `BackgroundStyleTask` follows
+  every command, so waiting for it everywhere would change the timing of all checks; `DraftReviewTask`, `PositionStatusTask`, `SelectedChangeTask`
+  and `SearchTask` are compared by reference to check intermediate states.
+- **Other open items without an owner checked:** TD-79/81/83/84/85/86 (#632–#639) are on main and only wait for
+  closure evidence; #669 waits for a hosted GUI job containing ce1d929b, like TD-87. #626 waits for its test jobs.
+- **Verification:** resource preview step full GUI suite 886/886 in four shards, SingleView.Tests 16/16, workspace
+  picker and touch checks; Find step 45 Find checks and full GUI suite 886/886; split preview step full GUI suite
+  886/886 and SingleView.Tests 16/16. Style clean. Local builds still need
+  the uncommitted `ReferenceDialogPresenter` workaround described below.
+- **CI:** build 2325 (contains a7a9f96e) failed in RichContent's analysis (`UnusedVariable` local `book`, not this
+  runner's change) and cancelled its GUI shards, so TD-87 still has no hosted GUI evidence.
+
+## 2026-12-17 (late night) — TD-87: DOM inspector and CSS rule links
+
+- **Two more hooks retire.** `DomStructureTask` (EpubStructure's `DomInspector.Navigation`) and `CssSourceTask`
+  (Formatting's `ParagraphInspector.CssSourceTask`) were set from breadcrumb, tree and cascade link events without
+  `EventWork`. The window now tracks the navigation it hands to each inspector (`TrackStarted` returns the task), so
+  the module properties are gone and their two test waits call `WhenIdleAsync`. No assertion changed.
+- **Verification:** Formatting.Tests 99/99, EpubStructure.Tests 11/11, DOM, cascade, readiness and overview GUI
+  checks, style clean. Full GUI suite 885/886 in four shards: the one failure, "Locked synchronization moves the
+  follower while the leader keeps scrolling", is a wall-clock check (16 leader steps of 40 ms, no idle wait inside the
+  loop) that passed alone 5 of 5 times on the same build; it is load-sensitive and does not touch the changed code.
+- **Main does not build the App at the moment** (not this change): b26a76e8 (#675) moved `Title` and `ShowAsync`
+  into `ReferenceDialogPresenter`, a base class that implements no interface, so CA1822 asks for static members.
+  Local verification used a temporary, uncommitted workaround (the base implements `IDialogPresenter<Window>` and
+  `Title` is virtual); the owner of #675 should pick the real fix.
+- **CI:** builds 2256–2273 that contain 42f38744 were cancelled or skipped their GUI shards; 2282/2283 were running.
+
+## 2026-12-17 (night) — TD-87: the idle wait covers event handlers
+
+- **`EventWork.WhenIdle()`.** The one place that starts work from void event handlers now counts the work it started
+  and completes once none runs (`BookProof.UI`). `StudioWindow.WhenIdleAsync` waits for the window's `Events` too, so
+  any handler a test raises (tab clicks, drags, context menus, shortcuts) is covered without a hook.
+- **`DocumentTabActionTask` is gone** from `DocumentTabController` and the window: every tab action runs inside
+  `Events.Start`. Its nine test waits now call `WhenIdleAsync`; no assertion changed.
+- **New check** `UiTests.EventWorkReportsIdle` (TD-87, #640): idle without work, pending while a second handler runs
+  after the first ended, idle after the last handler's failure is reported.
+- **CI:** build 2224 contains 4c9ac1767 but failed in TextComparison, Validation and WorkspaceModel module jobs
+  (other work), so `test` was skipped again.
+- **Verification:** UI.Tests 7/7, DocumentSurfaces.Tests 20/20, App.Tests build, full GUI suite 885/885 in four
+  shards, style clean for the changed files.
+- **#427 OPF import stays a documented gap:** it needs either a new File setting in the approved V17 inspector, with
+  help text in every localization catalog (#521), or a one-shot import command. Both are owner decisions in areas
+  other agents own.
+
+## 2026-12-17 (evening) — GUI suite under load, six more TD-87 hooks retired
+
+- **Load run.** The full GUI suite (885 checks, four shards) beside two busy processes on four CPUs passed 885/885
+  with the typing clock, the `Execute` handler guard and the `mode-edit` repair. No further load-sensitive check
+  appeared.
+- **TD-87: the idle wait covers every command and navigation the interface starts.** `StudioWindow.TrackStarted` remembers
+  work until it returns, and `WhenIdleAsync` waits for it as well as for the router's `LastExecution` and `Work`.
+  `ExecuteAsync` tracks every dispatch, so commands a shortcut, a floating tool window or the file block reveal
+  starts are covered; follow-up commands of the publication dashboard and the structure overview and the source
+  diagnostic rows are tracked too. Six hooks are gone: `ChangeShortcutTask`, `FloatingToolCommandTask`,
+  `SourceNavigationTask`, `FileBlockNavigationTask`, `FollowUpCommandTask` and `DiagnosticNavigationTask`. Their
+  test waits now call `WhenIdleAsync`, or are removed where `Execute` already waits. No assertion changed.
+  `ProblemNavigationTask` and `LiveProofingTask` stay because checks compare them by reference to prove that no
+  navigation or proofing run started; `AdoptionTask` belongs to a successor window; `FormFactorRefreshTask` is read
+  by the single-view suite. Verification: App.Tests build, the full GUI suite 885/885 in four shards for both
+  steps, style and clone checks clean for the changed files.
+- **Pushed:** 72100235 (TD-87 idle wait). CI: builds 2177 and 2182 contain it, but they failed in the Markup and
+  PortableStorage module jobs (InspectCode findings in other work), so `test` and `test-macos` were skipped. No CI
+  GUI evidence yet. `Track( Task )` was later renamed `TrackStarted`, because `Track( id, control )` already names
+  command-control tracking in the same window.
+- **Next TD-87 slices are blocked by ownership, not by design.** `DocumentTabActionTask` lives in DocumentSurfaces
+  (#650/#654/#655 are changing it). `BackgroundStyleTask`, `CssSourceTask` (Formatting, #677), `PrintPreviewTask`
+  (Print, #415–#419/#689) and `DomStructureTask` wait for those areas to settle. The remaining preview, PDF,
+  synchronization and position hooks are latest-wins background operations; retiring them needs the idle-participant
+  contract described in the 2026-12-09 coordination note on #640, which belongs to #648/#667.
+- **#427:** the parity matrix's only gap (`--read-metadata-from-opf`, OPF import into the `meta*` overrides) is a
+  PrintSetup command and a PrintModel reader; both modules are under active change by other agents today.
+
+## 2026-12-17 (later) — #567 locl golden check, typing completion load race, the unregistered `edit` command
+
+- **TD-87 hook retirement.** `LanguageTask` had no reader in any test and is gone (04ceaadf); 31 language GUI checks
+  pass. `FileBlockNavigationTask` stays: the reveal runs in `CommandRouter.DispatchAsync` after `ExecuteAsync`
+  returns, so the router's `LastExecution` does not contain it. `FindTask` stays: Find reports through `Work`, but
+  its search starts after a queued delay that the idle wait does not see.
+- **#567 open point 2 (af3223b5).** New Print check "Italic Serbian Cyrillic reaches the PDF in its Serbian letter
+  forms while its text layer keeps the letters of the book". DejaVu Serif Italic (the application's bundled font,
+  now a test resource) has SRB `locl` for б г д п т and maps those forms to U+F6C4–U+F6C8. The check prints the
+  five letters in italic as sr-Cyrl, as Russian and as the U+F6xx code points, uncompressed: the sr-Cyrl text
+  content equals the drawn forms, Russian differs, and the text layer of both reads "бгдпт". Print suite 122/122.
+  Open points 3 (no fixed page count; the sample uses the platform's default serif, so a fixed count would differ
+  between Linux and macOS) and 4 (A6 footnote placement is engine behavior in the pinned fork) are unchanged;
+  point 1 still needs the owner's decision 6.
+- **Typing completion load race (9236ff2b).** "Manual completion cancels an already queued typing popup…" failed
+  10 of 20 runs beside six busy processes. Diagnosis: the typing task had run to completion and the popup was open
+  ("Element name · 47 local suggestions") right after `KeyTextInput`, because the headless input pumped the
+  dispatcher past the real 120 ms pause. The pause now uses a `TimeProvider` from the source host
+  (`TimeProvider.System` in the application); the test holds it, switches to manual-only completion, then
+  releases it. Assertions unchanged; 20 of 20 under the same load.
+- **"Content commands follow both books, PDF focus and the return to editing" (#646, TD-82).** It ran
+  `Execute( demo, "edit" )`. No version since the test's commit 1c634b58 registers `edit` (the layout presets are
+  `layout-edit`, the Edit mode is `mode-edit`, captioned "Return to editor" in Compare), so the command was a
+  silent no-op and PDF focus stayed. The check now runs `mode-edit` and passes; its assertions are unchanged. The
+  GUI `Execute` helper fails at once on an identifier without a handler.
+- **Verification.** With these changes (main at 9236ff2b) the full four-shard GUI suite passed 885 of 885 top-level
+  checks, so no other check executes an unregistered command.
+- **#427 Calibre parity matrix (8c4d9475).** `docs/design/CALIBRE-PARITY-427.md` maps all 113 `OptionRecommendation`
+  options of Calibre 9.19.0 (read from the Ubuntu package source, Calibre not run) to the 149-entry print settings
+  registry and its ribbon commands: 75 direct, 23 adapted, 13 superseded, 1 not applicable (`--timestamp`) and 1 gap.
+  Each row gives Calibre's default and source line. The gap is `--read-metadata-from-opf`: nothing imports an OPF
+  file into the output-only metadata overrides; it needs a follow-up issue in the Print area, which other runners are
+  changing today. The rest of #427 (six-ribbon workspace, inspector, previews) is not touched by this slice.
+
+The owner resumed this runner on issues after the modularization handoff. TD-87 was unassigned and not `active`.
+VasoliChatGPT asked on 2026-12-15 to reproduce each of the three load-sensitive checks before changing mechanics.
+
+- **Automation partial Apply (reproduced, fixed).** "Automation discards a pending partial Apply when another view
+  replaces the plan" protects #648 and #598: a plan saved before the partial Apply's worker returns retires the
+  transaction. The check replaces the plan right after `ExecuteAsync` returns. When the main thread is preempted
+  between `Task.Run` and its `await`, the worker in `RevisionTransforms.ApplyAcceptedAsync` (and the one in the Core
+  transaction) can finish first; the continuations then run synchronously inside `ExecuteAsync` and commit before
+  the test replaces the plan. Reproduction: a temporary spin until each worker completed, placed before both awaits,
+  made the check fail every time with the CI message "The replaced plan wrote its chosen stages into the book".
+  Fix: the accept worker's result returns in a later dispatcher turn
+  (`ConfigureAwaitOptions.ContinueOnCapturedContext | ForceYielding`, as `EditingSession.Drafts` already does), so a
+  plan replaced or a request cancelled after the command started always reaches `ct.ThrowIfCancellationRequested()`
+  first. With the injection still present the check passed.
+- **Status bar Cancel (reproduced, fixed).** "The status bar reports a running operation and its Cancel stops it…"
+  protects the status bar contract: Cancel stops an opening without replacing the book. The 1.7 KB sample reads so fast
+  that the same preemption lets `ProjectInputs.OpenBookAsync` continue synchronously, replace the book and start
+  presenting it before Cancel. The same injection reproduced "UI task did not complete" every time. Fix: the project,
+  book and scan reads in `ProjectInputs` return in a later turn (`ReadReturnsInLaterTurn`); the injected check passed.
+- **Reading columns (not reproduced, unchanged).** "Reading columns follow the pane width…" passed 30 of 30 runs
+  beside a concurrent three-shard GUI run, and with a 1.5 s delay injected into the review analysis worker. Its one
+  failure (offset 1335, block at 2055, partial run at 1a6fb912) stays an observation; no mechanics were changed.
+- **One idle wait.** `WorkProgress.WhenIdle()` completes when the last reported run ends or is cancelled (Shell test
+  "The idle wait completes only after the last reported run ends or is cancelled"). `StudioWindow.WhenIdleAsync()`
+  waits for the router's last command and that idle state until neither runs. The GUI helpers `Execute` and `Settle`
+  wait on it; `Settle` previously pumped `CommandTask`, which the idle wait includes. No assertion changed. The 29 feature
+  hooks stay; they retire one by one as later slices show that the idle wait covers each use.
+- **Verification.** A full four-shard GUI run with the idle wait (885 top-level checks at 8a457236 plus these changes)
+  passed 881. Two of the four failures were regressions on main, fixed in this batch (below). The other two also fail
+  without the idle wait. Findings, Shell, Preparation and Automation tests pass; the style check is clean; the clone check
+  reports no clone in a changed file (its 182 new entries elsewhere predate this work).
+- **Regressions on main fixed here.** "Blocked semantic Export navigates committed errors…" failed alone: 5b0f2cf3 (#681)
+  moved blocked-write navigation into Findings and dropped the branch that restored the refusal when nothing could be
+  selected, so "Opened Validation" replaced "Validation failed". `FileBlockNavigator.OpenAsync` returns the refusal again
+  (new Findings test). "Every supplied icon geometry represents a command…" reported `float`: 1f621c62 (#651) gave the
+  dock actions ShellText captions, which the check's source pattern did not recognize; the pattern accepts any catalog.
+- **Still failing, not caused here, left to their owners.** "Content commands follow both books, PDF focus and the return
+  to editing" fails alone with and without these changes, also at f42d6d02, at its check after `Execute( demo, "edit" )`:
+  no source registers a command with the ID `edit`, and PDF focus stays (#646, TD-82, an area under active change).
+  "Manual completion cancels an already queued typing popup…" fails under load at its first check, before the test runs a
+  command: 3 of 15 loaded runs without the idle wait, 1 of 15 with it. The typing request was not pending right after the
+  keystroke; it is not yet reproduced deterministically.
+- **Commits.** e04d307f (load races), ce50b5be (blocked write refusal), f42d6d02 (dock icon pattern) and 0e568a56 (idle
+  wait), pushed to main. Next TD-87 slices: retire feature hooks whose uses the idle wait covers.
+
 ## 2026-12-15 — Handoff: modularization stopped at the owner's request (#649, #677, epic #643)
 
-The owner asked for a full stop and a complete handoff. Nothing is running. This section says what is done, what
-is in flight, what is left and how it is planned. The per-step evidence is in the next section.
+The owner asked for a full stop and a complete handoff, and then for everything to be merged to main and the
+working branches to be deleted. Nothing is running. This section says what is done, what is owed, what is left and
+how it is planned. The per-step evidence is in the next section.
 
 ### State of the branches
 
-- **main** holds every verified step up to the review, findings, find and scan panels (`dbc68f57`), the record of
-  its checks (`ae61ade7`) and this handoff.
-- **`claude/wizardly-darwin-2rw82a`** (progress branch) holds main plus one unverified commit: batch 7, the print
-  model out of Core. That commit is the second parent of the branch tip and its parent is the main commit with this
-  handoff:
-
-  ```bash
-  git fetch origin claude/wizardly-darwin-2rw82a
-  git log -1 --format=%H FETCH_HEAD^2
-  ```
-
-  `git merge --ff-only <that commit>` applies it while main has not moved; otherwise cherry-pick it.
-- The PeachPDF submodule pointer is `3b3c0713` and was not changed.
+- **main** holds everything: every verified step up to the review, findings, find and scan panels (`dbc68f57`)
+  and batch 7, the print model out of Core (`56f22480`), which the owner had merged before its full verification.
+- The progress branch `claude/wizardly-darwin-2rw82a` is merged: its tip differs from main only by this handoff.
+  No work of this runner exists outside main. The session's credentials may not delete a remote branch (both
+  `git push --delete` and the API were refused), so the owner deletes it; `claude/focused-pascal-dhscce` has no
+  commit that main lacks and can go with it.
+- `claude/focused-newton-aq9i6x` (one draft commit, the #543 shrinking baseline) and
+  `claude/td82-availability-1796912058` (one unverified draft commit, TD-82) are merged at the owner's request with
+  main's content kept (`dea4142f`, `33d664c0`): main delivered both differently since (the zero-finding gate of
+  2026-12-07; the router's content-sensitive commands of 2026-12-13, #646), and the drafts conflict with that. The
+  TD-82 draft's GUI check, that every placed control is enabled exactly when its command is available, was not
+  carried over; whoever closes #635 decides whether main should assert it. Both branches can be deleted.
+- Two remote branches of VasoliChatGPT hold commits that main lacks and were not touched:
+  `ci/deterministic-autofix` (seven commits) and `maintenance/native-subissues-20261209` (four commits, one of
+  which deletes 1773 files and must not reach main). The dependabot branches back open pull requests and
+  `gh-pages` is the published site.
 
 ### What is done (owner direction of 2026-12-15: a module owns its whole domain)
 
@@ -59,14 +428,14 @@ is in flight, what is left and how it is planned. The per-step evidence is in th
 | Publication, rich content, reading and source dialogs | `2d8fa3a9` | to EpubStructure, RichContent, Reading and SourceEditing |
 | Document views, PDF display, source editor | `ef4e3bab` | to DocumentSurfaces, PdfEvidence and SourceEditing |
 | Review, findings, find and scan panels | `dbc68f57` | to Review, Findings, Navigation, PdfEvidence, Proofing and Reading |
-| Print model (batch 7, **not on main**) | progress branch | Core/Print to the headless `BookProof.PrintModel` |
+| Print model (batch 7, **full verification owed**) | `56f22480` | Core/Print to the headless `BookProof.PrintModel` |
 
 Every module that received interface code owns its localization catalog, its layout file and the tests that moved
 with its classes. Twenty package catalogs exist on main beside the host's `UiText` and Core's `ErrorText`.
 
 ### Measured distribution (nonblank `.cs` and `.axaml` lines)
 
-| | main (`dbc68f57`) | with batch 7 |
+| | before batch 7 (`dbc68f57`) | main with batch 7 (`56f22480`) |
 |---|---|---|
 | Source total | 124.7k | 124.7k |
 | App | 36.6k (29.4 %) | 36.6k |
@@ -77,29 +446,14 @@ The share was 72.0 % before the Preparation move (`519f80c3`). The largest modul
 7.1k, PrintModel 6.9k (batch 7), Formatting 4.8k, Print 4.6k, DocumentSurfaces 3.9k and SourceEditing 2.6k; no
 module dominates. The tests lag: the application's suite holds 38.7k and Core's 13.4k of 82.1k lines (63.5 %).
 
-### Batch 7 in flight: the print model to `BookProof.PrintModel`
+### Batch 7 on main, full verification owed: the print model to `BookProof.PrintModel`
 
 The entry "Print model to its own headless package" below and the inventory section "Print model move (#649)"
-describe the step; both are in the batch 7 commit, not on main. The notes entry still has the placeholders
-`SHA_B7`, `CHECKS_B7` and `DIST_B7`.
+describe the step. Its *Checks* line states exactly what was run on the final tree and what was not.
 
-- *Done and checked before the stop.* Release builds with 0 errors of PrintModel, Preparation, Print, Ribbon,
-  Workspaces.Print, the App, SingleView and the test projects PrintModel.Tests, Print.Tests, Print.Contracts,
-  Core.Tests, Preparation.Tests, Formatting.Tests, References.Tests, Ribbon.Tests, Workspaces.Print.Tests,
-  App.Tests, SingleView.Tests and BookProof.Tests. Package tests: PrintModel 50 passed (all 50 moved checks),
-  Preparation 87, Print 114, Ribbon 70, Workspaces.Print passed. InspectCode at HINT with zero findings: PrintModel
-  source and tests, Preparation source and tests, Print source, Ribbon and Workspaces.Print source and tests, Core
-  source. The clone gate passes (2 blocks in `src`, 341 in `tests`, allowlist unchanged);
-  `tests.ci.test_module_build` passes (53). The Serbian Cyrillic catalogs and the module workflow matrix are
-  regenerated.
-- *Edited after those checks and not compiled or inspected again.* `ErrorText.Lookup( catalog, key, culture )` in
-  Core and `PrintModelText.Lookup` calling it (the clone gate asked for one owner); one redundant `using` removed
-  from `tests/BookProof.Print.Tests/CoreSuite.cs`; two dependency expectations in `tests/ci/test_module_build.py`.
-- *Not run.* Core.Tests and its InspectCode; the Formatting and References module checks; the format check and
-  the full `tests/ci` run after the last edits (the run before them had exactly the two failures that are fixed);
-  the full verification in a clean worktree (solution build, GUI suite, single view, Core Serbian, Zotero edition).
-- *To finish.* Build, run those checks, fill the three placeholders (distribution: App 36.6k and Core 29.3k hold
-  52.9 % of 124.7k), commit with the message of the batch 7 commit, push to main, update the progress branch.
+- *Owed.* Core.Tests, Formatting.Tests and References.Tests; InspectCode of the Core tests, Formatting, References
+  and the Print tests; the full `tests/ci` run; the verification in a clean worktree (solution build, GUI suite in
+  four shards, single view, Core Serbian, Zotero edition). A failure there is a defect of `56f22480` to fix on main.
 - *Decision to confirm.* The ribbon renderer names PrintModel because the validation ribbon places the print
   preflight control with `PrintRibbonPlacement`. The alternative is to move the two placement types to
   `BookProof.Ribbon.Contracts` and let PrintModel reference the contracts.
@@ -110,7 +464,7 @@ Priority stays the owner's: redistribute what exists before writing anything new
 block and prefer the specialized module over a core one; keep any module from becoming dominant; report the
 distribution after every step.
 
-1. **Batch 7**, as above.
+1. **The owed verification of batch 7**, as above.
 2. **Batch 8, print interface (about 2.4k lines).** `App/Print` (6 files), `App/Shell/Panels/Print` (5 files),
    `Localization/PrintSettingText`, `Dialogs/Output/PrintPreflightDialog`, `Commands/Print/PrintRibbonCommands` and
    119 `UiText` keys to a new session module that both hosts always reference (working name
@@ -150,7 +504,7 @@ Rendering, Infrastructure, the document model), that is 18 to 20 % of the source
 2. Move the files with their namespace, add the module reference, move the keys with
    `python3 scripts/move_catalog_keys.py [--source <catalog>] <target catalog> <namespace> <keys…>`, regenerate the
    Cyrillic catalogs with `dotnet run --project tools/BookProof.Catalogs -c Release`, state the dependency in
-   `build/modules.json` and run `python3 scripts/module_matrix.py workflow --write`.
+   `build/modules.json` and run `node scripts/module-matrix.cjs --write`.
 3. Move the tests with their classes and keep their assertions; record every change of test mechanics in the
    commit message with the issue it traces to.
 4. Check the changed module and its dependents: Debug build, InspectCode at HINT on source and tests, Release
@@ -159,7 +513,7 @@ Rendering, Infrastructure, the document model), that is 18 to 20 % of the source
 5. Before pushing, verify the commit in a clean worktree: Release build of `BookProof.slnx`, the single-view tests,
    the GUI suite in four shards (`BOOKPROOF_TEST_SHARD=index/4`), the Core Serbian check and the Zotero edition.
    A GUI failure counts as timing only when the same binaries pass the check alone three times.
-6. Push to main, record the commit, the checks and the distribution here, update the progress branch.
+6. Push to main and record the commit, the checks and the distribution here.
 
 A source folder holds at most twelve `.cs` files; style classes go through `StudioClasses`; a module suite may
 reference only the declared dependencies of its module, so an assertion that spans two modules is either split
@@ -756,7 +1110,7 @@ with both halves kept or placed in a contract project of `build/modules.json`.
 - **Distribution after this step:** App 36.6k and Core 36.1k hold 58.4 % of 124.7k source lines (60.7 % before). The largest
   module is still References (10.1k, 8.1 %); Review, Findings and Navigation hold 1.7k, 1.9k and 0.9k. Tests: the
   application's and Core's suites hold 65.7 % of 82.0k lines.
-- **Print model to its own headless package (SHA_B7, #649, owner direction of 2026-12-15).** 47 files (6.9k nonblank lines)
+- **Print model to its own headless package (56f22480, #649, owner direction of 2026-12-15).** 47 files (6.9k nonblank lines)
   left Core for `BookProof.PrintModel`: profiles and their files, the settings registry, paper and device tables,
   sheets, running heads, front and back matter, print styles, fonts, preview data and PDF inspection data. Core has
   no `Print` folder now. Preparation, the engine, Ribbon, the Print workspace and both hosts consume the package. The
@@ -790,8 +1144,20 @@ with both halves kept or placed in a contract project of `build/modules.json`.
     `ReferenceSuite.Navigation` (#608, 9db97e3e) built the label "ii" with `PrintPageNumbering.Label( 2 )` and
     asserted that a canonical locator search does not match it; the search half stays with the literal "ii", and the
     label generation is asserted by the engine's `PrintPageMap` and `PrintRunning` checks.
-  - *Checks.* CHECKS_B7
-- **Distribution after this step:** DIST_B7
+  - *Checks.* Merged to main at the owner's request before the full verification. Checked on the final tree: Release
+    builds with 0 errors of PrintModel, Preparation, Print, Ribbon, Workspaces.Print, the App, SingleView and the
+    test projects PrintModel.Tests, Print.Tests, Print.Contracts, Core.Tests, Preparation.Tests, Formatting.Tests,
+    References.Tests, Ribbon.Tests, Workspaces.Print.Tests, App.Tests, SingleView.Tests and BookProof.Tests (the App,
+    PrintModel.Tests, Print.Tests and Core.Tests again after the last edit); package tests PrintModel 50 (all moved
+    checks), Preparation 87, Print 114, Ribbon 70, Workspaces.Print; InspectCode at HINT with zero findings on
+    PrintModel, Preparation, Ribbon and Workspaces.Print (source and tests), Print source and Core source; format
+    0; clones 0 (2 blocks in `src`, 341 in `tests`); `tests.ci.test_module_build` 53 OK. **Not run:** Core.Tests,
+    Formatting.Tests and References.Tests; InspectCode of Core tests, Formatting, References and the Print tests
+    after one removed `using`; the full `tests/ci` run after its two failing expectations were corrected; the
+    clean-worktree verification (solution build, GUI suite, single view, Core Serbian, Zotero edition). No GitHub
+    run covers the commit.
+- **Distribution after this step:** App 36.6k and Core 29.3k hold 52.9 % of 124.7k source lines (58.4 % before).
+  PrintModel (6.9k) is the third-largest module after References (10.1k) and Preparation (7.1k).
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core

@@ -48,7 +48,8 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( other, newer );
             choice.SetResult( new( "1", "Note" ) );
             Pump( editing );
-            Check( buffer.Draft == before && other.Draft == newer && studio.GlobalStatus.Text == UiText.FootnoteEditContextChanged );
+            // #678. The stale-context refusal now belongs to the shared note workflow.
+            Check( buffer.Draft == before && other.Draft == newer && studio.GlobalStatus.Text == RichContentText.FootnoteEditContextChanged );
             Check( Preserved( original, baseline ) );
         } );
 

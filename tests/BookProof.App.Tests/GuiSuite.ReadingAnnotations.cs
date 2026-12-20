@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
                 gate.Blocked = true;
                 var opening = studio.ExecuteAsync( "annotation-go" );
                 gate.WhilePaused( opening, () => studio.Session.UpdateDraft( buffer, draft ) );
-                Check( buffer.Draft == draft && buffer.Modified && studio.GlobalStatus.Text != UiText.Format( UiText.AnnotationOpened, word ),
+                Check( buffer.Draft == draft && buffer.Modified && studio.GlobalStatus.Text != UiText.Format( ReadingText.AnnotationOpened, word ),
                     "An outdated annotation reported that it opened or changed the draft" );
                 studio.CloseTestSession();
             } );
@@ -120,7 +120,7 @@ internal sealed partial class GuiSuite
                 && studio.Session.HistoryCount == history + 2 && Preserved( book, bytes ),
                 "The annotations were not recorded as two Undo steps without changing the book" );
             RenderFrame( studio );
-            Check( studio.SourceAnnotations[ code ].Drawn >= 2, "Code did not draw both annotations" );
+            Check( studio.CodeView.Tools[ code ].Annotations.Drawn >= 2, "Code did not draw both annotations" );
 
             Execute( studio, "view-design", "annotation-margin-left" );
             RenderFrame( studio );
@@ -141,8 +141,11 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( studio.State.Annotations.Single().Excerpt == "beautiful", "Undo did not remove the note" );
+            // #438 and #655. A filtered panel follows undo and redo without reopening or losing its query.
+            Check( list.Items.Count == 0 );
             Execute( studio, "redo" );
             Check( studio.State.Annotations.Length == 2, "Redo did not restore the note" );
+            Check( list.Items.Cast<ViewChoice<ReadingAnnotation>>().Single().Value.Excerpt == "sublime" );
             ReopenProject( studio, "annotations.bookproof" );
             Check( studio.State.Annotations.Length == 2 && studio.State.AnnotationDisplay.Margin == AnnotationMargin.Left && Preserved( studio.Session.Project.After!, bytes ),
                 "The annotations or their margin did not survive reopening, or the book changed" );

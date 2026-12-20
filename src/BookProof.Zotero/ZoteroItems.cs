@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Vipl.BookProof.Zotero.Localization;
 using static Vipl.BookProof.References.JsonFields;
 
 namespace Vipl.BookProof.Zotero;
@@ -45,14 +46,14 @@ internal static class ZoteroItems
         var separator = library.IndexOf( ':' );
         if ( separator <= 0 || !long.TryParse( library.AsSpan( separator + 1 ), NumberStyles.None, CultureInfo.InvariantCulture, out var id ) )
         {
-            throw new ArgumentException( ErrorText.ReferenceProviderUnknownLibrary, nameof( library ) );
+            throw new ArgumentException( ZoteroErrors.ReferenceProviderUnknownLibrary, nameof( library ) );
         }
 
         return library[ .. separator ] switch
         {
             UserLibrary => "users/" + ( local ? 0 : id ).ToString( CultureInfo.InvariantCulture ),
             GroupLibrary => "groups/" + id.ToString( CultureInfo.InvariantCulture ),
-            _ => throw new ArgumentException( ErrorText.ReferenceProviderUnknownLibrary, nameof( library ) )
+            _ => throw new ArgumentException( ZoteroErrors.ReferenceProviderUnknownLibrary, nameof( library ) )
         };
     }
 
@@ -180,7 +181,7 @@ internal static class ZoteroItems
         }
         catch ( JsonException error )
         {
-            throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ErrorText.ReferenceProviderInvalidResponse, error );
+            throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ZoteroErrors.ReferenceProviderInvalidResponse, error );
         }
     }
 

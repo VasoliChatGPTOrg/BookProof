@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from EpubNavigationErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AFileWithThatNameExists" xml:space="preserve">
+    <value>{0} већ постоји у овој књизи.</value>
+  </data>
+  <data name="ANewDocumentMustBeXhtml" xml:space="preserve">
+    <value>Нови документ мора да има наставак .xhtml.</value>
+  </data>
+  <data name="BibliographyNeedsNcxNavigationMap" xml:space="preserve">
+    <value>NCX документ мора да садржи навигациону мапу да би могао да повеже поглавље библиографије.</value>
+  </data>
+  <data name="CoverMediaTypeNotSupported" xml:space="preserve">
+    <value>Насловна страна мора бити JPEG, PNG, GIF, WebP или SVG слика из ове књиге.</value>
+  </data>
+  <data name="EnterADocumentTitle" xml:space="preserve">
+    <value>Унесите наслов новог документа.</value>
+  </data>
+  <data name="EnterAFileName" xml:space="preserve">
+    <value>Унесите име датотеке без фасцикли, користећи слова, цифре, цртице, доње црте и тачке.</value>
+  </data>
+  <data name="EnterAPageListLabel" xml:space="preserve">
+    <value>Унесите ознаку штампане стране.</value>
+  </data>
+  <data name="EnterATableOfContentsLabel" xml:space="preserve">
+    <value>Унесите назив ставке.</value>
+  </data>
+  <data name="EnterATableOfContentsTarget" xml:space="preserve">
+    <value>Изаберите документ или фрагмент на који ставка води.</value>
+  </data>
+  <data name="KeepTheFileExtension" xml:space="preserve">
+    <value>Задржите наставак {0} да би датотека задржала свој тип.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Отворите EPUB ревизију да бисте додали, преименовали, уклонили или преуредили њене датотеке.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Отворите EPUB ревизију да бисте уредили метаподатке пакета.</value>
+  </data>
+  <data name="PageListCreationUnavailable" xml:space="preserve">
+    <value>За додавање листе страна потребни су навигациони документ и књига без постојеће пагинације.</value>
+  </data>
+  <data name="PageListEntryCannotBeApplied" xml:space="preserve">
+    <value>Страна {0} не може да се примени: {1}</value>
+  </data>
+  <data name="PageListLabelRepeated" xml:space="preserve">
+    <value>Страна {0} је наведена више пута.</value>
+  </data>
+  <data name="PageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>#{0} у {1} није ознака стране.</value>
+  </data>
+  <data name="PageListTargetRepeated" xml:space="preserve">
+    <value>{0} је одредиште више страна.</value>
+  </data>
+  <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
+    <value>Прелом одељка иде између блокова највишег нивоа у телу, или на почетак или крај једног од њих, са садржајем са обе стране.</value>
+  </data>
+  <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
+    <value>Ставка {0} ({1}): {2}</value>
+  </data>
+  <data name="TableOfContentsEntrySkipsALevel" xml:space="preserve">
+    <value>Ставка је више од једног нивоа дубље од ставке пре ње.</value>
+  </data>
+  <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
+    <value>{1} нема елемент са ID-јем {0}.</value>
+  </data>
+  <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
+    <value>{0}: „{1}” нема ID на који би се повезало</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotADocument" xml:space="preserve">
+    <value>{0} није документ са садржајем.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotInTheSpine" xml:space="preserve">
+    <value>{0} није у редоследу читања (spine), па читачи не могу да га досегну редом.</value>
+  </data>
+  <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
+    <value>{0} не може даље да се помери у редоследу читања.</value>
+  </data>
+  <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
+    <value>{0} није у редоследу читања.</value>
+  </data>
+  <data name="TheFileBelongsToTheContainer" xml:space="preserve">
+    <value>{0} припада EPUB контејнеру и не може да се преименује или уклони.</value>
+  </data>
+  <data name="TheFileIsStillReferenced" xml:space="preserve">
+    <value>На {0} се и даље упућује {1} пута, на пример из {2}. Прво промените или уклоните те референце.</value>
+  </data>
+  <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
+    <value>Датотеке књиге су се промениле пре него што је операција примењена. Покушајте поново.</value>
+  </data>
+  <data name="TheNavigationDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} је навигациони документ, који је потребан EPUB 3 књизи.</value>
+  </data>
+  <data name="TheNavigationDocumentHasNoTableOfContents" xml:space="preserve">
+    <value>Навигациони документ нема toc nav са листом ставки.</value>
+  </data>
+  <data name="TheOnlyDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} је једини документ у редоследу читања.</value>
+  </data>
+  <data name="ThePackageHasNoSection" xml:space="preserve">
+    <value>Документ пакета нема елемент {0}.</value>
+  </data>
+  <data name="ThePageListChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Навигациони документ се променио пре примене листе страна; поново отворите листу страна.</value>
+  </data>
+  <data name="ThePageListHasNoList" xml:space="preserve">
+    <value>Навигација листе страна нема уређену листу за уређивање.</value>
+  </data>
+  <data name="TheTableOfContentsChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Навигациони документ се променио пре него што је садржај примењен. Поново отворите Садржај.</value>
+  </data>
+  <data name="ThisEPUBHasNoNavigationDocument" xml:space="preserve">
+    <value>Овај EPUB нема EPUB 3 навигациони документ који може да се уреди.</value>
+  </data>
+</root>

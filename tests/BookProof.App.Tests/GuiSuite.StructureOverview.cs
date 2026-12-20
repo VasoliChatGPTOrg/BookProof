@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core.Localization;
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -84,12 +82,12 @@ internal sealed partial class GuiSuite
             && structure.Contents.Where( node => node.Problem is not null ).Select( node => node.Label ).SequenceEqual( [ "Lost", "Missing" ] ) && structure.Problems == 3,
             "The overview does not show the revision's contents, spine, manifest and broken references" );
 
-        var openedSecond = UiText.Format( UiText.StructureOverviewOpened, "second.xhtml" );
+        var openedSecond = UiText.Format( EpubStructureText.StructureOverviewOpened, "second.xhtml" );
         Opens( Entry( "Target" ), "second.xhtml", openedSecond, "A contents node was not opened" );
         Check( offered.ActivePath == "book.xhtml", "The overview was not opened on the document that was active" );
-        Opens( shown => shown.Spine[ 0 ], "book.xhtml", UiText.Format( UiText.StructureOverviewOpened, "book.xhtml" ), "A spine node was not opened" );
+        Opens( shown => shown.Spine[ 0 ], "book.xhtml", UiText.Format( EpubStructureText.StructureOverviewOpened, "book.xhtml" ), "A spine node was not opened" );
         Opens( Entry( "Lost" ), "second.xhtml", openedSecond, "An entry with a missing anchor did not open its document" );
-        Opens( Entry( "Missing" ), "second.xhtml", UiText.StructureOverviewContextChanged, "A node without a file was opened" );
+        Opens( Entry( "Missing" ), "second.xhtml", EpubStructureText.StructureOverviewContextChanged, "A node without a file was opened" );
 
         // Editing stays with the existing command: the manifest editor is shown after the overview closed.
         ManifestForm? manifest = null;
@@ -120,7 +118,7 @@ internal sealed partial class GuiSuite
         Check( spine.SelectedIndex == - 1 && items.SelectedIndex == - 1 && !go.IsEnabled && note.Text == structure.Contents[ 4 ].Problem && contents.SelectedItem!.ToString()!.Contains( note.Text!, StringComparison.Ordinal ),
             "An entry to a missing file does not state its problem, or still links to other nodes" );
         items.SelectedIndex = structure.Manifest.Length - 1;
-        Check( contents.SelectedIndex == - 1 && spine.SelectedIndex == - 1 && !go.IsEnabled && note.Text == ErrorText.StructureFileNotInManifest, "A file the manifest does not name is not stated" );
+        Check( contents.SelectedIndex == - 1 && spine.SelectedIndex == - 1 && !go.IsEnabled && note.Text == EpubStructureErrors.StructureFileNotInManifest, "A file the manifest does not name is not stated" );
         Check( studio.Session.ChangeVersion == version, "The structure overview changed the session" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The structure overview changed the book or the draft" );
         return;
@@ -129,7 +127,6 @@ internal sealed partial class GuiSuite
         {
             answer = choose;
             Execute( studio, "structure-overview" );
-            Pump( studio.FollowUpCommandTask );
         }
 
         // A contents node opens its document in the real editor; a broken anchor opens the document, a missing file opens nothing.

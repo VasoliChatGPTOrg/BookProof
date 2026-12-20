@@ -1,0 +1,1725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="DeviceListed" xml:space="preserve">
+    <value>{0} · {1} × {2} px at {3:0.###} ppi</value>
+  </data>
+  <data name="DeviceListedWithoutScreen" xml:space="preserve">
+    <value>{0} · {1:0.###} ppi, no fixed screen</value>
+  </data>
+  <data name="LabelWithUnit" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MoveElementsLabel" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="PaperCustomName" xml:space="preserve">
+    <value>Custom {0}</value>
+  </data>
+  <data name="PaperListed" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="PaperListedFavorite" xml:space="preserve">
+    <value>★ {0}</value>
+  </data>
+  <data name="PaperListedHistorical" xml:space="preserve">
+    <value>{0} · {1} · {2}, historical</value>
+  </data>
+  <data name="PaperPickerApplyCustom" xml:space="preserve">
+    <value>Use size</value>
+  </data>
+  <data name="PaperPickerBy" xml:space="preserve">
+    <value>×</value>
+  </data>
+  <data name="PaperPickerCustomHeight" xml:space="preserve">
+    <value>Custom height</value>
+  </data>
+  <data name="PaperPickerCustomWidth" xml:space="preserve">
+    <value>Custom width</value>
+  </data>
+  <data name="PaperPickerFavorite" xml:space="preserve">
+    <value>Favorite paper</value>
+  </data>
+  <data name="PaperPickerFormats" xml:space="preserve">
+    <value>Paper format</value>
+  </data>
+  <data name="PaperPickerSearch" xml:space="preserve">
+    <value>Find paper by name, standard or size</value>
+  </data>
+  <data name="PaperSize" xml:space="preserve">
+    <value>{0:0.###} × {1:0.###} {2}</value>
+  </data>
+  <data name="PrintChoice2Up" xml:space="preserve">
+    <value>2-up</value>
+  </data>
+  <data name="PrintChoiceAllPages" xml:space="preserve">
+    <value>All pages</value>
+  </data>
+  <data name="PrintChoiceAsciiLossy" xml:space="preserve">
+    <value>ASCII (lossy)</value>
+  </data>
+  <data name="PrintChoiceAtSource" xml:space="preserve">
+    <value>At source</value>
+  </data>
+  <data name="PrintChoiceBeginning" xml:space="preserve">
+    <value>Beginning</value>
+  </data>
+  <data name="PrintChoiceBookTitle" xml:space="preserve">
+    <value>Book title</value>
+  </data>
+  <data name="PrintChoiceBooklet" xml:space="preserve">
+    <value>Booklet</value>
+  </data>
+  <data name="PrintChoiceBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="PrintChoiceBottomOfPage" xml:space="preserve">
+    <value>Bottom of page</value>
+  </data>
+  <data name="PrintChoiceCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="PrintChoiceChapterTitle" xml:space="preserve">
+    <value>Chapter title</value>
+  </data>
+  <data name="PrintChoiceCicero" xml:space="preserve">
+    <value>cicero</value>
+  </data>
+  <data name="PrintChoiceCm" xml:space="preserve">
+    <value>cm</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="PrintChoiceCurrentPage" xml:space="preserve">
+    <value>Current page</value>
+  </data>
+  <data name="PrintChoiceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="PrintChoiceDeclaredAutomatic" xml:space="preserve">
+    <value>Declared / automatic</value>
+  </data>
+  <data name="PrintChoiceDetailed" xml:space="preserve">
+    <value>Detailed</value>
+  </data>
+  <data name="PrintChoiceDevicePx" xml:space="preserve">
+    <value>device px</value>
+  </data>
+  <data name="PrintChoiceDidot" xml:space="preserve">
+    <value>didot</value>
+  </data>
+  <data name="PrintChoiceEnd" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="PrintChoiceEndOfBook" xml:space="preserve">
+    <value>End of book</value>
+  </data>
+  <data name="PrintChoiceEndOfChapter" xml:space="preserve">
+    <value>End of chapter</value>
+  </data>
+  <data name="PrintChoiceForceXpathRules" xml:space="preserve">
+    <value>Force XPath rules</value>
+  </data>
+  <data name="PrintChoiceGenerateFromHeadings" xml:space="preserve">
+    <value>Generate from headings</value>
+  </data>
+  <data name="PrintChoiceGeneratedTitlePage" xml:space="preserve">
+    <value>Generated title page</value>
+  </data>
+  <data name="PrintChoiceIn" xml:space="preserve">
+    <value>in</value>
+  </data>
+  <data name="PrintChoiceIso88592" xml:space="preserve">
+    <value>ISO-8859-2</value>
+  </data>
+  <data name="PrintChoiceIso88595" xml:space="preserve">
+    <value>ISO-8859-5</value>
+  </data>
+  <data name="PrintChoiceJustify" xml:space="preserve">
+    <value>Justify</value>
+  </data>
+  <data name="PrintChoiceLandscape" xml:space="preserve">
+    <value>Landscape</value>
+  </data>
+  <data name="PrintChoiceLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="PrintChoiceLongEdge" xml:space="preserve">
+    <value>Long edge</value>
+  </data>
+  <data name="PrintChoiceManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="PrintChoiceMm" xml:space="preserve">
+    <value>mm</value>
+  </data>
+  <data name="PrintChoiceNUp" xml:space="preserve">
+    <value>N-up grid</value>
+  </data>
+  <data name="PrintChoiceNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="PrintChoiceNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PrintChoiceOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="PrintChoiceOmit" xml:space="preserve">
+    <value>Omit</value>
+  </data>
+  <data name="PrintChoicePageBreak" xml:space="preserve">
+    <value>Page break</value>
+  </data>
+  <data name="PrintChoicePageNumber" xml:space="preserve">
+    <value>Page number</value>
+  </data>
+  <data name="PrintChoicePc" xml:space="preserve">
+    <value>pc</value>
+  </data>
+  <data name="PrintChoicePdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="PrintChoicePdfA2b" xml:space="preserve">
+    <value>PDF/A-2b</value>
+  </data>
+  <data name="PrintChoicePdfA2u" xml:space="preserve">
+    <value>PDF/A-2u</value>
+  </data>
+  <data name="PrintChoicePdfUa1" xml:space="preserve">
+    <value>PDF/UA-1</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Restart each chapter</value>
+  </data>
+  <data name="PrintChoicePlainPunctuation" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="PrintChoicePortrait" xml:space="preserve">
+    <value>Portrait</value>
+  </data>
+  <data name="PrintChoicePreserve" xml:space="preserve">
+    <value>Preserve</value>
+  </data>
+  <data name="PrintChoicePt" xml:space="preserve">
+    <value>pt</value>
+  </data>
+  <data name="PrintChoiceRecto" xml:space="preserve">
+    <value>Recto</value>
+  </data>
+  <data name="PrintChoiceRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="PrintChoiceRule" xml:space="preserve">
+    <value>Rule</value>
+  </data>
+  <data name="PrintChoiceSelection" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="PrintChoiceSequential" xml:space="preserve">
+    <value>Sequential</value>
+  </data>
+  <data name="PrintChoiceSerbianCyrillicLatin" xml:space="preserve">
+    <value>Serbian Cyrillic → Latin</value>
+  </data>
+  <data name="PrintChoiceShortEdge" xml:space="preserve">
+    <value>Short edge</value>
+  </data>
+  <data name="PrintChoiceSignature16" xml:space="preserve">
+    <value>Signature 16</value>
+  </data>
+  <data name="PrintChoiceSignature32" xml:space="preserve">
+    <value>Signature 32</value>
+  </data>
+  <data name="PrintChoiceSignatureCustom" xml:space="preserve">
+    <value>Custom signature</value>
+  </data>
+  <data name="PrintChoiceSmartPunctuation" xml:space="preserve">
+    <value>Smart punctuation</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>As in the book</value>
+  </data>
+  <data name="PrintChoiceSourceExisting" xml:space="preserve">
+    <value>Source / existing</value>
+  </data>
+  <data name="PrintChoiceTrace" xml:space="preserve">
+    <value>Trace</value>
+  </data>
+  <data name="PrintChoiceUseExisting" xml:space="preserve">
+    <value>Use existing</value>
+  </data>
+  <data name="PrintChoiceUtf16" xml:space="preserve">
+    <value>UTF-16</value>
+  </data>
+  <data name="PrintChoiceUtf8" xml:space="preserve">
+    <value>UTF-8</value>
+  </data>
+  <data name="PrintChoiceVerso" xml:space="preserve">
+    <value>Verso</value>
+  </data>
+  <data name="PrintChoiceWindows1250" xml:space="preserve">
+    <value>Windows-1250</value>
+  </data>
+  <data name="PrintChoiceWindows1251" xml:space="preserve">
+    <value>Windows-1251</value>
+  </data>
+  <data name="PrintChoiceWindows1252" xml:space="preserve">
+    <value>Windows-1252</value>
+  </data>
+  <data name="PrintCommandActualSize" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
+  <data name="PrintCommandAddRule" xml:space="preserve">
+    <value>Add transform rule</value>
+  </data>
+  <data name="PrintCommandAdvancedPdf" xml:space="preserve">
+    <value>Advanced PDF settings</value>
+  </data>
+  <data name="PrintCommandAlignCenter" xml:space="preserve">
+    <value>Print alignment: center</value>
+  </data>
+  <data name="PrintCommandAlignJustify" xml:space="preserve">
+    <value>Print alignment: justify</value>
+  </data>
+  <data name="PrintCommandAlignLeft" xml:space="preserve">
+    <value>Print alignment: left</value>
+  </data>
+  <data name="PrintCommandAlignRight" xml:space="preserve">
+    <value>Print alignment: right</value>
+  </data>
+  <data name="PrintCommandAllRules" xml:space="preserve">
+    <value>All transform rules</value>
+  </data>
+  <data name="PrintCommandBindingEdge" xml:space="preserve">
+    <value>Binding edge</value>
+  </data>
+  <data name="PrintCommandBleed" xml:space="preserve">
+    <value>Bleed and printer margins</value>
+  </data>
+  <data name="PrintCommandBreakLongWords" xml:space="preserve">
+    <value>Break long words</value>
+  </data>
+  <data name="PrintCommandColumnGap" xml:space="preserve">
+    <value>Column gap</value>
+  </data>
+  <data name="PrintCommandColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="PrintCommandCompare" xml:space="preserve">
+    <value>Before and after</value>
+  </data>
+  <data name="PrintCommandCompareChanges" xml:space="preserve">
+    <value>Compare preparation changes</value>
+  </data>
+  <data name="PrintCommandContents" xml:space="preserve">
+    <value>Printed contents</value>
+  </data>
+  <data name="PrintCommandConversionReport" xml:space="preserve">
+    <value>Conversion report</value>
+  </data>
+  <data name="PrintCommandCopies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="PrintCommandCover" xml:space="preserve">
+    <value>Print cover</value>
+  </data>
+  <data name="PrintCommandCoverMode" xml:space="preserve">
+    <value>Cover mode</value>
+  </data>
+  <data name="PrintCommandCropMarks" xml:space="preserve">
+    <value>Crop marks</value>
+  </data>
+  <data name="PrintCommandCss" xml:space="preserve">
+    <value>Print CSS</value>
+  </data>
+  <data name="PrintCommandDehyphenate" xml:space="preserve">
+    <value>Remove line-end hyphens</value>
+  </data>
+  <data name="PrintCommandDetectChapters" xml:space="preserve">
+    <value>Detect chapters</value>
+  </data>
+  <data name="PrintCommandDetectHeadings" xml:space="preserve">
+    <value>Detect headings</value>
+  </data>
+  <data name="PrintCommandDiagnostics" xml:space="preserve">
+    <value>Conversion diagnostics</value>
+  </data>
+  <data name="PrintCommandDocument" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="PrintCommandDuplex" xml:space="preserve">
+    <value>Duplex</value>
+  </data>
+  <data name="PrintCommandExportPdf" xml:space="preserve">
+    <value>Export PDF</value>
+  </data>
+  <data name="PrintCommandFakeMargins" xml:space="preserve">
+    <value>Remove fake margins</value>
+  </data>
+  <data name="PrintCommandFilterStyles" xml:space="preserve">
+    <value>Filter styles</value>
+  </data>
+  <data name="PrintCommandFirstImage" xml:space="preserve">
+    <value>First image and alternative text</value>
+  </data>
+  <data name="PrintCommandFirstLineIndent" xml:space="preserve">
+    <value>Print first-line indent</value>
+  </data>
+  <data name="PrintCommandFitPage" xml:space="preserve">
+    <value>Fit page</value>
+  </data>
+  <data name="PrintCommandFontFamily" xml:space="preserve">
+    <value>Print font</value>
+  </data>
+  <data name="PrintCommandFontGrow" xml:space="preserve">
+    <value>Increase print font size</value>
+  </data>
+  <data name="PrintCommandFontOptions" xml:space="preserve">
+    <value>Font scale, families and embedding</value>
+  </data>
+  <data name="PrintCommandFontShrink" xml:space="preserve">
+    <value>Decrease print font size</value>
+  </data>
+  <data name="PrintCommandFontSize" xml:space="preserve">
+    <value>Print font size</value>
+  </data>
+  <data name="PrintCommandFooter" xml:space="preserve">
+    <value>Running footer</value>
+  </data>
+  <data name="PrintCommandFootnotes" xml:space="preserve">
+    <value>Print footnotes</value>
+  </data>
+  <data name="PrintCommandGutter" xml:space="preserve">
+    <value>Gutter</value>
+  </data>
+  <data name="PrintCommandHeader" xml:space="preserve">
+    <value>Running header</value>
+  </data>
+  <data name="PrintCommandHeuristics" xml:space="preserve">
+    <value>Heuristic processing</value>
+  </data>
+  <data name="PrintCommandHeuristicsEnable" xml:space="preserve">
+    <value>Enable heuristic processing</value>
+  </data>
+  <data name="PrintCommandHyphenation" xml:space="preserve">
+    <value>Hyphenation</value>
+  </data>
+  <data name="PrintCommandImposition" xml:space="preserve">
+    <value>Imposition</value>
+  </data>
+  <data name="PrintCommandIndex" xml:space="preserve">
+    <value>Printed index</value>
+  </data>
+  <data name="PrintCommandInputEncoding" xml:space="preserve">
+    <value>Input encoding</value>
+  </data>
+  <data name="PrintCommandInspectChanges" xml:space="preserve">
+    <value>Inspect preparation changes</value>
+  </data>
+  <data name="PrintCommandInspector" xml:space="preserve">
+    <value>Print settings inspector</value>
+  </data>
+  <data name="PrintCommandKeepTogether" xml:space="preserve">
+    <value>Keep together</value>
+  </data>
+  <data name="PrintCommandKeepWithNext" xml:space="preserve">
+    <value>Keep with next</value>
+  </data>
+  <data name="PrintCommandLineHeight" xml:space="preserve">
+    <value>Print line height</value>
+  </data>
+  <data name="PrintCommandMarginGuides" xml:space="preserve">
+    <value>Margin guides</value>
+  </data>
+  <data name="PrintCommandMargins" xml:space="preserve">
+    <value>Margins</value>
+  </data>
+  <data name="PrintCommandMarkLinks" xml:space="preserve">
+    <value>Mark PDF links</value>
+  </data>
+  <data name="PrintCommandMetadataOverrides" xml:space="preserve">
+    <value>Metadata overrides</value>
+  </data>
+  <data name="PrintCommandMetadataPage" xml:space="preserve">
+    <value>Metadata page</value>
+  </data>
+  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
+    <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
+  </data>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
+  </data>
+  <data name="PrintCommandNextPage" xml:space="preserve">
+    <value>Next printed page</value>
+  </data>
+  <data name="PrintCommandNormalizeText" xml:space="preserve">
+    <value>Normalize book text</value>
+  </data>
+  <data name="PrintCommandOrientation" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="PrintCommandPageBreakRules" xml:space="preserve">
+    <value>Page break rules</value>
+  </data>
+  <data name="PrintCommandPageNumbering" xml:space="preserve">
+    <value>Page numbering</value>
+  </data>
+  <data name="PrintCommandPageOffsets" xml:space="preserve">
+    <value>Page offsets</value>
+  </data>
+  <data name="PrintCommandPageRange" xml:space="preserve">
+    <value>Page range</value>
+  </data>
+  <data name="PrintCommandPageSetup" xml:space="preserve">
+    <value>Advanced page setup</value>
+  </data>
+  <data name="PrintCommandPaper" xml:space="preserve">
+    <value>Paper size</value>
+  </data>
+  <data name="PrintCommandParagraphSettings" xml:space="preserve">
+    <value>Print paragraph settings</value>
+  </data>
+  <data name="PrintCommandPdfFormat" xml:space="preserve">
+    <value>PDF format</value>
+  </data>
+  <data name="PrintCommandPdfOptions" xml:space="preserve">
+    <value>PDF options</value>
+  </data>
+  <data name="PrintCommandPreflight" xml:space="preserve">
+    <value>Preflight</value>
+  </data>
+  <data name="PrintCommandPreviousPage" xml:space="preserve">
+    <value>Previous printed page</value>
+  </data>
+  <data name="PrintCommandPrinterOffsets" xml:space="preserve">
+    <value>Printer calibration</value>
+  </data>
+  <data name="PrintCommandProfile" xml:space="preserve">
+    <value>Print profile</value>
+  </data>
+  <data name="PrintCommandProfileDuplicate" xml:space="preserve">
+    <value>Duplicate print profile</value>
+  </data>
+  <data name="PrintCommandProfileExport" xml:space="preserve">
+    <value>Export print profile</value>
+  </data>
+  <data name="PrintCommandProfileNew" xml:space="preserve">
+    <value>New print profile</value>
+  </data>
+  <data name="PrintCommandProfileSave" xml:space="preserve">
+    <value>Save print profile</value>
+  </data>
+  <data name="PrintCommandPunctuation" xml:space="preserve">
+    <value>Punctuation normalization</value>
+  </data>
+  <data name="PrintCommandResetPreparation" xml:space="preserve">
+    <value>Reset conversion options</value>
+  </data>
+  <data name="PrintCommandRunningTemplates" xml:space="preserve">
+    <value>Header and footer templates</value>
+  </data>
+  <data name="PrintCommandSections" xml:space="preserve">
+    <value>Chapter and section breaks</value>
+  </data>
+  <data name="PrintCommandSheetOrientation" xml:space="preserve">
+    <value>Sheet orientation</value>
+  </data>
+  <data name="PrintCommandSheetSettings" xml:space="preserve">
+    <value>Sheet settings</value>
+  </data>
+  <data name="PrintCommandSheetSize" xml:space="preserve">
+    <value>Sheet size</value>
+  </data>
+  <data name="PrintCommandSourceStyles" xml:space="preserve">
+    <value>Preserve source styles</value>
+  </data>
+  <data name="PrintCommandSpaceAfter" xml:space="preserve">
+    <value>Print space after</value>
+  </data>
+  <data name="PrintCommandSpaceBefore" xml:space="preserve">
+    <value>Print space before</value>
+  </data>
+  <data name="PrintCommandTocDetection" xml:space="preserve">
+    <value>Contents detection</value>
+  </data>
+  <data name="PrintCommandTocPlacement" xml:space="preserve">
+    <value>Contents placement</value>
+  </data>
+  <data name="PrintCommandTransliterate" xml:space="preserve">
+    <value>Transliteration</value>
+  </data>
+  <data name="PrintCommandUnwrapLines" xml:space="preserve">
+    <value>Unwrap lines</value>
+  </data>
+  <data name="PrintCommandViewFacing" xml:space="preserve">
+    <value>Facing pages</value>
+  </data>
+  <data name="PrintCommandViewLogical" xml:space="preserve">
+    <value>Logical pages</value>
+  </data>
+  <data name="PrintCommandViewMultiple" xml:space="preserve">
+    <value>Multiple pages</value>
+  </data>
+  <data name="PrintCommandViewSheet" xml:space="preserve">
+    <value>Sheet preview</value>
+  </data>
+  <data name="PrintCommandViewSingle" xml:space="preserve">
+    <value>Single page</value>
+  </data>
+  <data name="PrintCommandWidowsOrphans" xml:space="preserve">
+    <value>Widow and orphan control</value>
+  </data>
+  <data name="PrintCompareAfter" xml:space="preserve">
+    <value>After: Revision</value>
+  </data>
+  <data name="PrintCompareBeforeUnit" xml:space="preserve">
+    <value>Before: {0}</value>
+  </data>
+  <data name="PrintCompareDiffers" xml:space="preserve">
+    <value>{0} of {1} pages differ</value>
+  </data>
+  <data name="PrintCompareNoUnit" xml:space="preserve">
+    <value>Not in this print</value>
+  </data>
+  <data name="PrintCompareSame" xml:space="preserve">
+    <value>no page differs</value>
+  </data>
+  <data name="PrintCompareShownDiffer" xml:space="preserve">
+    <value>the pages shown differ</value>
+  </data>
+  <data name="PrintCompareShownSame" xml:space="preserve">
+    <value>the pages shown are the same</value>
+  </data>
+  <data name="PrintCoverEmbedded" xml:space="preserve">
+    <value>Embedded cover · {0}</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Replacement cover preview</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
+  </data>
+  <data name="PrintLabelAddRule" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="PrintLabelBindingEdge" xml:space="preserve">
+    <value>Edge</value>
+  </data>
+  <data name="PrintLabelCompareChanges" xml:space="preserve">
+    <value>Compare changes</value>
+  </data>
+  <data name="PrintLabelContents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="PrintLabelCover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="PrintLabelCssRules" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="PrintLabelDehyphenate" xml:space="preserve">
+    <value>Dehyphenate</value>
+  </data>
+  <data name="PrintLabelDetectChapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="PrintLabelDetectHeadings" xml:space="preserve">
+    <value>Headings</value>
+  </data>
+  <data name="PrintLabelFirstLineIndent" xml:space="preserve">
+    <value>Indent</value>
+  </data>
+  <data name="PrintLabelFontFamily" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="PrintLabelFontOptions" xml:space="preserve">
+    <value>Font options</value>
+  </data>
+  <data name="PrintLabelFontSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="PrintLabelFooter" xml:space="preserve">
+    <value>Footer</value>
+  </data>
+  <data name="PrintLabelHeader" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="PrintLabelHeuristics" xml:space="preserve">
+    <value>Heuristics</value>
+  </data>
+  <data name="PrintLabelHeuristicsEnable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="PrintLabelHtmlRules" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="PrintLabelHyphenation" xml:space="preserve">
+    <value>Hyphenation</value>
+  </data>
+  <data name="PrintLabelInspector" xml:space="preserve">
+    <value>Inspector</value>
+  </data>
+  <data name="PrintLabelKeepWithNext" xml:space="preserve">
+    <value>Keep next</value>
+  </data>
+  <data name="PrintLabelLineHeight" xml:space="preserve">
+    <value>Line height</value>
+  </data>
+  <data name="PrintLabelMetadataOverrides" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="PrintLabelPageBreakRules" xml:space="preserve">
+    <value>Breaks</value>
+  </data>
+  <data name="PrintLabelPageOffsets" xml:space="preserve">
+    <value>Offsets</value>
+  </data>
+  <data name="PrintLabelPaper" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="PrintLabelPunctuation" xml:space="preserve">
+    <value>Punctuation</value>
+  </data>
+  <data name="PrintLabelRunningTemplates" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="PrintLabelSections" xml:space="preserve">
+    <value>Sections</value>
+  </data>
+  <data name="PrintLabelSheetOrientation" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="PrintLabelSourceStyles" xml:space="preserve">
+    <value>Source styles</value>
+  </data>
+  <data name="PrintLabelTextRules" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="PrintLabelTocDetection" xml:space="preserve">
+    <value>Detection</value>
+  </data>
+  <data name="PrintLabelTocPlacement" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="PrintLabelTransliterate" xml:space="preserve">
+    <value>Transliterate</value>
+  </data>
+  <data name="PrintLabelUnwrapLines" xml:space="preserve">
+    <value>Unwrap</value>
+  </data>
+  <data name="PrintPdfNotExported" xml:space="preserve">
+    <value>The PDF was not written: {0}</value>
+  </data>
+  <data name="PrintPreflightBlocking" xml:space="preserve">
+    <value>Blocks the output: {0}</value>
+  </data>
+  <data name="PrintPreflightClean" xml:space="preserve">
+    <value>Nothing stands in the way of this print.</value>
+  </data>
+  <data name="PrintPreflightFindings" xml:space="preserve">
+    <value>Preflight findings</value>
+  </data>
+  <data name="PrintPreflightHelp" xml:space="preserve">
+    <value>What the print of this revision with the current profile holds, and what could not be printed as the book and the profile state it. Nothing is changed.</value>
+  </data>
+  <data name="PrintPreflightIncludeBookText" xml:space="preserve">
+    <value>Include the book's text in the diagnostics</value>
+  </data>
+  <data name="PrintPreflightNote" xml:space="preserve">
+    <value>Note: {0}</value>
+  </data>
+  <data name="PrintPreflightOutputPages" xml:space="preserve">
+    <value>Export PDF writes the pages of the book.</value>
+  </data>
+  <data name="PrintPreflightOutputSheets" xml:space="preserve">
+    <value>Export PDF writes the imposed sheet sides.</value>
+  </data>
+  <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
+    <value>Save diagnostics…</value>
+  </data>
+  <data name="PrintPreflightSaveReport" xml:space="preserve">
+    <value>Save report…</value>
+  </data>
+  <data name="PrintPreflightSummary" xml:space="preserve">
+    <value>Profile {0}: {1} pages on {2} sheets ({3} sheet sides).</value>
+  </data>
+  <data name="PrintPreflightTitle" xml:space="preserve">
+    <value>Print preflight</value>
+  </data>
+  <data name="PrintPreflightWarning" xml:space="preserve">
+    <value>Warning: {0}</value>
+  </data>
+  <data name="PrintPreviewActualSizeNote" xml:space="preserve">
+    <value>Actual size assumes the display reports its density truthfully.</value>
+  </data>
+  <data name="PrintPreviewBack" xml:space="preserve">
+    <value>back</value>
+  </data>
+  <data name="PrintPreviewBookMargins" xml:space="preserve">
+    <value>The book’s own page margins decide, so the text may stand outside the margin guides.</value>
+  </data>
+  <data name="PrintPreviewFindings" xml:space="preserve">
+    <value>The layout has findings: {0}.</value>
+  </data>
+  <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
+    <value>Folded sheets need both sides, but the profile prints one side only.</value>
+  </data>
+  <data name="PrintPreviewFront" xml:space="preserve">
+    <value>front</value>
+  </data>
+  <data name="PrintPreviewNoPages" xml:space="preserve">
+    <value>The print has no pages.</value>
+  </data>
+  <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
+    <value>The printer margins leave no printable area on the sheet.</value>
+  </data>
+  <data name="PrintPreviewNoTextArea" xml:space="preserve">
+    <value>The margins leave no area for the text.</value>
+  </data>
+  <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
+    <value>The printer offsets move the pages and their bleed into the printer margin of the sheet: with the offsets the pages need {0} × {1} mm, but the printable area is {2} × {3} mm. Reduce the offsets or the printer margins; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewPageOf" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="PrintPreviewPageOutsidePrintable" xml:space="preserve">
+    <value>A page with its bleed reaches outside the printable area of the sheet.</value>
+  </data>
+  <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
+    <value>The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewPreparing" xml:space="preserve">
+    <value>Preparing the print preview…</value>
+  </data>
+  <data name="PrintPreviewScale" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="PrintPreviewSheetsDoNotFit" xml:space="preserve">
+    <value>Sheet sides cannot be shown: the pages of one side need {0} × {1} mm with their bleed, but the sheet prints {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPreviewSideOf" xml:space="preserve">
+    <value>Sheet {0} of {1}, {2}</value>
+  </data>
+  <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
+    <value>A signature of {0} pages cannot be made of whole folded sheets of four pages each. Choose a multiple of four.</value>
+  </data>
+  <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
+    <value>The odd/even shift moves the text area past the edge of the page.</value>
+  </data>
+  <data name="PrintPreviewThumbnails" xml:space="preserve">
+    <value>Pages of the print</value>
+  </data>
+  <data name="PrintPreviewUpdating" xml:space="preserve">
+    <value>updating…</value>
+  </data>
+  <data name="PrintProfileDefaultName" xml:space="preserve">
+    <value>Book profile</value>
+  </data>
+  <data name="PrintSettingAlign" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="PrintSettingAltFromMetadata" xml:space="preserve">
+    <value>Populate missing alt from image metadata</value>
+  </data>
+  <data name="PrintSettingBackOffsetX" xml:space="preserve">
+    <value>Back offset across</value>
+  </data>
+  <data name="PrintSettingBackOffsetXHelp" xml:space="preserve">
+    <value>Printer calibration of the back: print a test sheet, measure how far the back stands from the front and enter the opposite distance. Positive values move right and down as the back is printed.</value>
+  </data>
+  <data name="PrintSettingBackOffsetY" xml:space="preserve">
+    <value>Back offset down</value>
+  </data>
+  <data name="PrintSettingBinding" xml:space="preserve">
+    <value>Binding edge</value>
+  </data>
+  <data name="PrintSettingBlankLine" xml:space="preserve">
+    <value>Insert blank line between paragraphs</value>
+  </data>
+  <data name="PrintSettingBlankLineSize" xml:space="preserve">
+    <value>Blank line height</value>
+  </data>
+  <data name="PrintSettingBlankParas" xml:space="preserve">
+    <value>Remove redundant empty paragraphs</value>
+  </data>
+  <data name="PrintSettingBleed" xml:space="preserve">
+    <value>Bleed</value>
+  </data>
+  <data name="PrintSettingBreakXpath" xml:space="preserve">
+    <value>Insert breaks before (XPath)</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Choose a file for {0}</value>
+  </data>
+  <data name="PrintSettingChapterMark" xml:space="preserve">
+    <value>Chapter separator</value>
+  </data>
+  <data name="PrintSettingChapterXpath" xml:space="preserve">
+    <value>Detect chapters (XPath)</value>
+  </data>
+  <data name="PrintSettingColumnGap" xml:space="preserve">
+    <value>Column gap</value>
+  </data>
+  <data name="PrintSettingColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>In the print: a blank line of {0} em between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>In the print: the book's own line height, {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>In the print: lines exactly {0} pt apart</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size, raised to the minimum</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>In the print: no space between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Shorthand declarations of the book that keep their colour, because the print does not split them: {0}</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Line heights of the book not compared with the minimum, because they are not relative to the font size: {0}</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Line heights of the book's own rules and styles raised to the minimum: {0}; the book keeps them</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>In the print: the space before and after each paragraph</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Style attributes of the book that the print leaves out: {0}; the book keeps them</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Not used in the print while {0} is on</value>
+  </data>
+  <data name="PrintSettingCopies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="PrintSettingCoverAspect" xml:space="preserve">
+    <value>Preserve cover aspect ratio</value>
+  </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Fits the replacement image into the text area with its proportions; off, the image fills the area. The book’s own cover page prints as the book styles it.</value>
+  </data>
+  <data name="PrintSettingCoverFile" xml:space="preserve">
+    <value>Replacement cover image</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>A PNG, JPEG, GIF or WebP file on this computer, used only in the print: the profile keeps its path, and the image is copied neither into the project nor into the EPUB. Book cover in the Publishing workspace changes the book’s own cover.</value>
+  </data>
+  <data name="PrintSettingCoverMode" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="PrintSettingCreep" xml:space="preserve">
+    <value>Creep per sheet</value>
+  </data>
+  <data name="PrintSettingCropMarks" xml:space="preserve">
+    <value>Crop &amp; fold marks</value>
+  </data>
+  <data name="PrintSettingDebugLinks" xml:space="preserve">
+    <value>Mark links in preview</value>
+  </data>
+  <data name="PrintSettingDebugStages" xml:space="preserve">
+    <value>Retain intermediate conversion stages</value>
+  </data>
+  <data name="PrintSettingDebugUncompressed" xml:space="preserve">
+    <value>Uncompressed PDF</value>
+  </data>
+  <data name="PrintSettingDehyphenate" xml:space="preserve">
+    <value>Repair OCR line-end hyphens</value>
+  </data>
+  <data name="PrintSettingDehyphenateHelp" xml:space="preserve">
+    <value>Joins words split by a hyphen at a line end.</value>
+  </data>
+  <data name="PrintSettingDetectHeadings" xml:space="preserve">
+    <value>Detect unformatted headings</value>
+  </data>
+  <data name="PrintSettingDocMargins" xml:space="preserve">
+    <value>Use document @page margins</value>
+  </data>
+  <data name="PrintSettingDocMarginsHelp" xml:space="preserve">
+    <value>The book's own @page margins win; the profile's margins are the fallback.</value>
+  </data>
+  <data name="PrintSettingDuplex" xml:space="preserve">
+    <value>Duplex</value>
+  </data>
+  <data name="PrintSettingEmbedAll" xml:space="preserve">
+    <value>Embed all referenced fonts</value>
+  </data>
+  <data name="PrintSettingEmbedFamily" xml:space="preserve">
+    <value>Embed specified font family</value>
+  </data>
+  <data name="PrintSettingEmbedFamilyHelp" xml:space="preserve">
+    <value>Embedding is subject to the font's license.</value>
+  </data>
+  <data name="PrintSettingEncoding" xml:space="preserve">
+    <value>Source character encoding</value>
+  </data>
+  <data name="PrintSettingEncodingHelp" xml:space="preserve">
+    <value>Used when a source is imported; text of an open EPUB is never decoded again.</value>
+  </data>
+  <data name="PrintSettingEntityIndent" xml:space="preserve">
+    <value>Replace entity indents with CSS</value>
+  </data>
+  <data name="PrintSettingExactLine" xml:space="preserve">
+    <value>Exact line height (0 = automatic)</value>
+  </data>
+  <data name="PrintSettingExpandCss" xml:space="preserve">
+    <value>Expand CSS shorthand in intermediate output</value>
+  </data>
+  <data name="PrintSettingExtraCss" xml:space="preserve">
+    <value>Extra CSS (print only)</value>
+  </data>
+  <data name="PrintSettingExtraCssHelp" xml:space="preserve">
+    <value>Applies to the printed output only; the book's stylesheets are not changed.</value>
+  </data>
+  <data name="PrintSettingFakeMargins" xml:space="preserve">
+    <value>Remove repeated fake margins</value>
+  </data>
+  <data name="PrintSettingFallback" xml:space="preserve">
+    <value>Default generic family</value>
+  </data>
+  <data name="PrintSettingFilterColors" xml:space="preserve">
+    <value>Filter colors</value>
+  </data>
+  <data name="PrintSettingFilterFloats" xml:space="preserve">
+    <value>Filter floats</value>
+  </data>
+  <data name="PrintSettingFilterFonts" xml:space="preserve">
+    <value>Filter font declarations</value>
+  </data>
+  <data name="PrintSettingFilterMargins" xml:space="preserve">
+    <value>Filter margins</value>
+  </data>
+  <data name="PrintSettingFilterPadding" xml:space="preserve">
+    <value>Filter padding</value>
+  </data>
+  <data name="PrintSettingFont" xml:space="preserve">
+    <value>Body font</value>
+  </data>
+  <data name="PrintSettingFontLigatures" xml:space="preserve">
+    <value>Font shaping ligatures</value>
+  </data>
+  <data name="PrintSettingFooter" xml:space="preserve">
+    <value>Footer preset</value>
+  </data>
+  <data name="PrintSettingFooterOffset" xml:space="preserve">
+    <value>Footer distance</value>
+  </data>
+  <data name="PrintSettingFooterText" xml:space="preserve">
+    <value>Footer template</value>
+  </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Footnote numbering</value>
+  </data>
+  <data name="PrintSettingFootnotePlacement" xml:space="preserve">
+    <value>Footnotes</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Notes heading</value>
+  </data>
+  <data name="PrintSettingFrontOffsetX" xml:space="preserve">
+    <value>Front offset across</value>
+  </data>
+  <data name="PrintSettingFrontOffsetXHelp" xml:space="preserve">
+    <value>Printer calibration: moves the front of every sheet as it is printed, to make up for where the printer puts it. Positive values move right and down.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetY" xml:space="preserve">
+    <value>Front offset down</value>
+  </data>
+  <data name="PrintSettingFrontRoman" xml:space="preserve">
+    <value>Roman front matter</value>
+  </data>
+  <data name="PrintSettingGridColumns" xml:space="preserve">
+    <value>Pages across</value>
+  </data>
+  <data name="PrintSettingGridColumnsHelp" xml:space="preserve">
+    <value>Used by the N-up imposition: how many pages stand beside each other on each side of a sheet.</value>
+  </data>
+  <data name="PrintSettingGridRows" xml:space="preserve">
+    <value>Pages down</value>
+  </data>
+  <data name="PrintSettingGridRowsHelp" xml:space="preserve">
+    <value>Used by the N-up imposition: how many rows of pages stand on each side of a sheet.</value>
+  </data>
+  <data name="PrintSettingGutter" xml:space="preserve">
+    <value>Binding gutter</value>
+  </data>
+  <data name="PrintSettingHardMargin" xml:space="preserve">
+    <value>Printer hard margin</value>
+  </data>
+  <data name="PrintSettingHeader" xml:space="preserve">
+    <value>Header preset</value>
+  </data>
+  <data name="PrintSettingHeaderOffset" xml:space="preserve">
+    <value>Header distance</value>
+  </data>
+  <data name="PrintSettingHeaderText" xml:space="preserve">
+    <value>Header template</value>
+  </data>
+  <data name="PrintSettingHeuristics" xml:space="preserve">
+    <value>Enable heuristic processing</value>
+  </data>
+  <data name="PrintSettingHyphenation" xml:space="preserve">
+    <value>Language-aware hyphenation</value>
+  </data>
+  <data name="PrintSettingImposition" xml:space="preserve">
+    <value>Imposition</value>
+  </data>
+  <data name="PrintSettingIndent" xml:space="preserve">
+    <value>First line indent</value>
+  </data>
+  <data name="PrintSettingIndexTitle" xml:space="preserve">
+    <value>Index heading</value>
+  </data>
+  <data name="PrintSettingIndexTitleHelp" xml:space="preserve">
+    <value>The heading of a printed index that has no index section of its own in the book and stands behind the last document. An index in the book's section keeps that section's heading. Left unset, the heading is the word for index in the output language. Empty prints no heading.</value>
+  </data>
+  <data name="PrintSettingInheritedBookCss" xml:space="preserve">
+    <value>{0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingInheritedDefault" xml:space="preserve">
+    <value>default {0}</value>
+  </data>
+  <data name="PrintSettingInheritedDevice" xml:space="preserve">
+    <value>{0} from the output device</value>
+  </data>
+  <data name="PrintSettingInputProfile" xml:space="preserve">
+    <value>Input device profile</value>
+  </data>
+  <data name="PrintSettingInputProfileHelp" xml:space="preserve">
+    <value>How device-relative units of the source are interpreted.</value>
+  </data>
+  <data name="PrintSettingItalicize" xml:space="preserve">
+    <value>Recognize italic patterns</value>
+  </data>
+  <data name="PrintSettingKeepLigatures" xml:space="preserve">
+    <value>Preserve Unicode ligatures</value>
+  </data>
+  <data name="PrintSettingKeepNext" xml:space="preserve">
+    <value>Keep headings with next paragraph</value>
+  </data>
+  <data name="PrintSettingKeepTogether" xml:space="preserve">
+    <value>Keep paragraphs together</value>
+  </data>
+  <data name="PrintSettingLeading" xml:space="preserve">
+    <value>Line spacing</value>
+  </data>
+  <data name="PrintSettingLinearizeTables" xml:space="preserve">
+    <value>Linearize layout tables</value>
+  </data>
+  <data name="PrintSettingLinearizeTablesHelp" xml:space="preserve">
+    <value>Data tables are never flattened without an explicit choice.</value>
+  </data>
+  <data name="PrintSettingLongWords" xml:space="preserve">
+    <value>Break long words</value>
+  </data>
+  <data name="PrintSettingMargin" xml:space="preserve">
+    <value>Margin preset</value>
+  </data>
+  <data name="PrintSettingMetaAuthor" xml:space="preserve">
+    <value>Author override</value>
+  </data>
+  <data name="PrintSettingMetaAuthorHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaAuthorSort" xml:space="preserve">
+    <value>Author sort override</value>
+  </data>
+  <data name="PrintSettingMetaAuthorSortHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaDescription" xml:space="preserve">
+    <value>Description override</value>
+  </data>
+  <data name="PrintSettingMetaDescriptionHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaISBN" xml:space="preserve">
+    <value>ISBN override</value>
+  </data>
+  <data name="PrintSettingMetaISBNHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaLanguage" xml:space="preserve">
+    <value>Language override</value>
+  </data>
+  <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
+    <value>Empty inherits the book’s metadata. Names the language of the PDF and of the generated title page; the book’s text is laid out and hyphenated in its own language.</value>
+  </data>
+  <data name="PrintSettingMetaPage" xml:space="preserve">
+    <value>Insert metadata page</value>
+  </data>
+  <data name="PrintSettingMetaProducer" xml:space="preserve">
+    <value>Producer override</value>
+  </data>
+  <data name="PrintSettingMetaProducerHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaPublicationDate" xml:space="preserve">
+    <value>Publication date override</value>
+  </data>
+  <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
+    <value>Empty inherits the book’s metadata. A date such as 2026-05-01, 2026-05 or 2026, which the PDF states as its creation date.</value>
+  </data>
+  <data name="PrintSettingMetaPublisher" xml:space="preserve">
+    <value>Publisher override</value>
+  </data>
+  <data name="PrintSettingMetaPublisherHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaRating" xml:space="preserve">
+    <value>Rating override</value>
+  </data>
+  <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
+    <value>Empty inherits the book’s Calibre rating. Stars from 0 to 5, such as 4.5.</value>
+  </data>
+  <data name="PrintSettingMetaSeries" xml:space="preserve">
+    <value>Series override</value>
+  </data>
+  <data name="PrintSettingMetaSeriesHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaSeriesIndex" xml:space="preserve">
+    <value>Series index override</value>
+  </data>
+  <data name="PrintSettingMetaSeriesIndexHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaTags" xml:space="preserve">
+    <value>Tags override</value>
+  </data>
+  <data name="PrintSettingMetaTagsHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaTitle" xml:space="preserve">
+    <value>Title override</value>
+  </data>
+  <data name="PrintSettingMetaTitleHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMetaTitleSort" xml:space="preserve">
+    <value>Title sort override</value>
+  </data>
+  <data name="PrintSettingMetaTitleSortHelp" xml:space="preserve">
+    <value>Empty inherits the book's metadata.</value>
+  </data>
+  <data name="PrintSettingMinLeading" xml:space="preserve">
+    <value>Minimum line height</value>
+  </data>
+  <data name="PrintSettingMono" xml:space="preserve">
+    <value>Monospace family</value>
+  </data>
+  <data name="PrintSettingMonoSize" xml:space="preserve">
+    <value>Monospace size</value>
+  </data>
+  <data name="PrintSettingNoParaSpace" xml:space="preserve">
+    <value>Remove paragraph spacing</value>
+  </data>
+  <data name="PrintSettingNumberStart" xml:space="preserve">
+    <value>First printed number</value>
+  </data>
+  <data name="PrintSettingOddEven" xml:space="preserve">
+    <value>Odd / even shift</value>
+  </data>
+  <data name="PrintSettingOddEvenHelp" xml:space="preserve">
+    <value>Positive values move odd pages right and even pages left.</value>
+  </data>
+  <data name="PrintSettingOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="PrintSettingOn" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="PrintSettingOrientation" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="PrintSettingOrphans" xml:space="preserve">
+    <value>Minimum orphan lines</value>
+  </data>
+  <data name="PrintSettingOtherCss" xml:space="preserve">
+    <value>Additional CSS properties to remove</value>
+  </data>
+  <data name="PrintSettingOutputProfile" xml:space="preserve">
+    <value>Output device profile</value>
+  </data>
+  <data name="PrintSettingPageMap" xml:space="preserve">
+    <value>Advanced page number map</value>
+  </data>
+  <data name="PrintSettingPageMapHelp" xml:space="preserve">
+    <value>One statement on each line or between semicolons; # starts a comment. Numbering by physical page: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variants: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Mirroring: align = outside, inside or center. Templates may also name {{physical}} and {{historical}}. Nothing in the map is run.</value>
+  </data>
+  <data name="PrintSettingPaper" xml:space="preserve">
+    <value>Trim size</value>
+  </data>
+  <data name="PrintSettingPdfCompress" xml:space="preserve">
+    <value>Compress output</value>
+  </data>
+  <data name="PrintSettingPdfFormat" xml:space="preserve">
+    <value>Output conformance</value>
+  </data>
+  <data name="PrintSettingPdfImageDpi" xml:space="preserve">
+    <value>Image target DPI (0 = original)</value>
+  </data>
+  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
+    <value>JPEG quality of resampled images</value>
+  </data>
+  <data name="PrintSettingPdfLinks" xml:space="preserve">
+    <value>Preserve hyperlinks</value>
+  </data>
+  <data name="PrintSettingPdfOutline" xml:space="preserve">
+    <value>PDF outline / bookmarks</value>
+  </data>
+  <data name="PrintSettingPdfPretty" xml:space="preserve">
+    <value>Readable intermediate markup</value>
+  </data>
+  <data name="PrintSettingPdfTagged" xml:space="preserve">
+    <value>Tagged PDF</value>
+  </data>
+  <data name="PrintSettingPreferSourceCover" xml:space="preserve">
+    <value>Prefer source cover image</value>
+  </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>On, the replacement image is printed only for a book without a cover page of its own; off, it takes the place of the book’s cover page.</value>
+  </data>
+  <data name="PrintSettingPreserveSize" xml:space="preserve">
+    <value>Preserve source font sizes</value>
+  </data>
+  <data name="PrintSettingPrintIndex" xml:space="preserve">
+    <value>Generate printed index</value>
+  </data>
+  <data name="PrintSettingProfileSize" xml:space="preserve">
+    <value>Use output device dimensions</value>
+  </data>
+  <data name="PrintSettingProfileSizeHelp" xml:space="preserve">
+    <value>For a PDF meant for a device, not for physical print.</value>
+  </data>
+  <data name="PrintSettingPunctuation" xml:space="preserve">
+    <value>Punctuation</value>
+  </data>
+  <data name="PrintSettingRange" xml:space="preserve">
+    <value>Page range</value>
+  </data>
+  <data name="PrintSettingRangeCustom" xml:space="preserve">
+    <value>Custom page range</value>
+  </data>
+  <data name="PrintSettingRemoveFirstImage" xml:space="preserve">
+    <value>Remove first image</value>
+  </data>
+  <data name="PrintSettingRenumberHeadings" xml:space="preserve">
+    <value>Repair sequential heading levels</value>
+  </data>
+  <data name="PrintSettingSans" xml:space="preserve">
+    <value>Sans-serif family</value>
+  </data>
+  <data name="PrintSettingSceneBreaks" xml:space="preserve">
+    <value>Normalize scene breaks</value>
+  </data>
+  <data name="PrintSettingSceneReplacement" xml:space="preserve">
+    <value>Scene break replacement</value>
+  </data>
+  <data name="PrintSettingSerif" xml:space="preserve">
+    <value>Serif family</value>
+  </data>
+  <data name="PrintSettingSheetOrientation" xml:space="preserve">
+    <value>Sheet orientation</value>
+  </data>
+  <data name="PrintSettingSheetPaper" xml:space="preserve">
+    <value>Physical sheet</value>
+  </data>
+  <data name="PrintSettingSignaturePages" xml:space="preserve">
+    <value>Pages per signature</value>
+  </data>
+  <data name="PrintSettingSignaturePagesHelp" xml:space="preserve">
+    <value>Used by the custom signature: a multiple of four, since every folded sheet carries four pages.</value>
+  </data>
+  <data name="PrintSettingSize" xml:space="preserve">
+    <value>Base size</value>
+  </data>
+  <data name="PrintSettingSizeMap" xml:space="preserve">
+    <value>Font size scale</value>
+  </data>
+  <data name="PrintSettingSizeMapHelp" xml:space="preserve">
+    <value>Sizes the logical font steps map to.</value>
+  </data>
+  <data name="PrintSettingSkipNumber" xml:space="preserve">
+    <value>Unnumbered opening pages</value>
+  </data>
+  <data name="PrintSettingSourceCss" xml:space="preserve">
+    <value>Preserve source inline styles</value>
+  </data>
+  <data name="PrintSettingSourcePageRule" xml:space="preserve">
+    <value>@page rule</value>
+  </data>
+  <data name="PrintSettingSourceParagraphRule" xml:space="preserve">
+    <value>rule for p</value>
+  </data>
+  <data name="PrintSettingSourceStyleRule" xml:space="preserve">
+    <value>rule for html or body</value>
+  </data>
+  <data name="PrintSettingSpaceAfter" xml:space="preserve">
+    <value>Paragraph after</value>
+  </data>
+  <data name="PrintSettingSpaceBefore" xml:space="preserve">
+    <value>Paragraph before</value>
+  </data>
+  <data name="PrintSettingStartXpath" xml:space="preserve">
+    <value>Initial reading location (XPath)</value>
+  </data>
+  <data name="PrintSettingStateChanged" xml:space="preserve">
+    <value>Changed from {0}</value>
+  </data>
+  <data name="PrintSettingStateConflict" xml:space="preserve">
+    <value>Excludes {0}, which is also on: the print applies neither</value>
+  </data>
+  <data name="PrintSettingStateExplicitEmpty" xml:space="preserve">
+    <value>Explicitly empty or zero in the profile; replaces {0}</value>
+  </data>
+  <data name="PrintSettingStateFromBookCss" xml:space="preserve">
+    <value>From the book's CSS ({1}): {0}</value>
+  </data>
+  <data name="PrintSettingStateFromDevice" xml:space="preserve">
+    <value>From the output device: {0}</value>
+  </data>
+  <data name="PrintSettingStateInherited" xml:space="preserve">
+    <value>Inherited (default {0})</value>
+  </data>
+  <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
+    <value>Changes only how the interface shows values; the print does not use it</value>
+  </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Not applied by the print yet (issue #{0})</value>
+  </data>
+  <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
+    <value>Set in the profile; replaces {0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingStateRefused" xml:space="preserve">
+    <value>The profile's value {0} is not accepted and has no effect. {1}</value>
+  </data>
+  <data name="PrintSettingStateStated" xml:space="preserve">
+    <value>Set in the profile</value>
+  </data>
+  <data name="PrintSettingStateWaitsFor" xml:space="preserve">
+    <value>Takes effect only while {0} is on</value>
+  </data>
+  <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
+    <value>From the book's CSS: {0}, because “{1}” is on. The profile's {2} does not apply.</value>
+  </data>
+  <data name="PrintSettingStateYieldsToDevice" xml:space="preserve">
+    <value>From the output device: {0}, because “{1}” is on. The profile's {2} does not apply.</value>
+  </data>
+  <data name="PrintSettingStored" xml:space="preserve">
+    <value>{0}: {1}. Stored in the print profile; the print of the revision uses it.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Stored in the print profile; the print does not apply it yet (issue #{2}).</value>
+  </data>
+  <data name="PrintSettingSubsetFonts" xml:space="preserve">
+    <value>Subset embedded fonts</value>
+  </data>
+  <data name="PrintSettingTocAutoChapters" xml:space="preserve">
+    <value>Include detected chapters</value>
+  </data>
+  <data name="PrintSettingTocDuplicate" xml:space="preserve">
+    <value>Allow duplicate labels, distinct targets</value>
+  </data>
+  <data name="PrintSettingTocFilter" xml:space="preserve">
+    <value>Exclude titles (regex)</value>
+  </data>
+  <data name="PrintSettingTocLevel1" xml:space="preserve">
+    <value>Level 1 XPath</value>
+  </data>
+  <data name="PrintSettingTocLevel2" xml:space="preserve">
+    <value>Level 2 XPath</value>
+  </data>
+  <data name="PrintSettingTocLevel3" xml:space="preserve">
+    <value>Level 3 XPath</value>
+  </data>
+  <data name="PrintSettingTocMaxLinks" xml:space="preserve">
+    <value>Maximum fallback TOC links</value>
+  </data>
+  <data name="PrintSettingTocMode" xml:space="preserve">
+    <value>TOC source</value>
+  </data>
+  <data name="PrintSettingTocPlacement" xml:space="preserve">
+    <value>Printable contents</value>
+  </data>
+  <data name="PrintSettingTocThreshold" xml:space="preserve">
+    <value>Fallback link threshold</value>
+  </data>
+  <data name="PrintSettingTocTitle" xml:space="preserve">
+    <value>Contents heading</value>
+  </data>
+  <data name="PrintSettingTransliterate" xml:space="preserve">
+    <value>Transliteration</value>
+  </data>
+  <data name="PrintSettingUnit" xml:space="preserve">
+    <value>Display units</value>
+  </data>
+  <data name="PrintSettingUnwrap" xml:space="preserve">
+    <value>Unwrap broken lines</value>
+  </data>
+  <data name="PrintSettingUnwrapFactor" xml:space="preserve">
+    <value>Line unwrap factor</value>
+  </data>
+  <data name="PrintSettingVerbose" xml:space="preserve">
+    <value>Log level</value>
+  </data>
+  <data name="PrintSettingWidows" xml:space="preserve">
+    <value>Minimum widow lines</value>
+  </data>
+  <data name="PrintSettingsBookCssNone" xml:space="preserve">
+    <value>The book's CSS states none of these print settings.</value>
+  </data>
+  <data name="PrintSettingsBookCssStates" xml:space="preserve">
+    <value>The book's CSS states {0}. A setting the profile does not set inherits it.</value>
+  </data>
+  <data name="PrintSettingsBookCssTooLarge" xml:space="preserve">
+    <value>Stylesheets longer than {1} characters take no part: {0}.</value>
+  </data>
+  <data name="PrintSettingsCategoryContentsAndIndex" xml:space="preserve">
+    <value>Contents and index</value>
+  </data>
+  <data name="PrintSettingsCategoryCoverAndMetadata" xml:space="preserve">
+    <value>Cover and metadata</value>
+  </data>
+  <data name="PrintSettingsCategoryCss" xml:space="preserve">
+    <value>CSS and styles</value>
+  </data>
+  <data name="PrintSettingsCategoryDiagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="PrintSettingsCategoryFonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="PrintSettingsCategoryHeuristics" xml:space="preserve">
+    <value>Heuristics</value>
+  </data>
+  <data name="PrintSettingsCategoryLabel" xml:space="preserve">
+    <value>Print settings category</value>
+  </data>
+  <data name="PrintSettingsCategoryPageSetup" xml:space="preserve">
+    <value>Page setup</value>
+  </data>
+  <data name="PrintSettingsCategoryParagraphs" xml:space="preserve">
+    <value>Paragraphs</value>
+  </data>
+  <data name="PrintSettingsCategoryPdfSettings" xml:space="preserve">
+    <value>PDF settings</value>
+  </data>
+  <data name="PrintSettingsCategoryRunningMatter" xml:space="preserve">
+    <value>Running matter</value>
+  </data>
+  <data name="PrintSettingsCategorySheetAndBinding" xml:space="preserve">
+    <value>Sheet and binding</value>
+  </data>
+  <data name="PrintSettingsCategoryStructureDetection" xml:space="preserve">
+    <value>Structure detection</value>
+  </data>
+  <data name="PrintSettingsCategoryTextNormalization" xml:space="preserve">
+    <value>Text normalization</value>
+  </data>
+  <data name="PrintSettingsCategoryTransformRules" xml:space="preserve">
+    <value>Transform rules</value>
+  </data>
+  <data name="PrintSettingsChangeField" xml:space="preserve">
+    <value>Change {0}</value>
+  </data>
+  <data name="PrintSettingsFindingRefusedValue" xml:space="preserve">
+    <value>{0} ({1}): the value {2} is not accepted, so the field inherits</value>
+  </data>
+  <data name="PrintSettingsFindingUnsupportedSetting" xml:space="preserve">
+    <value>{0}: setting not supported, kept unchanged</value>
+  </data>
+  <data name="PrintSettingsFindingsExplained" xml:space="preserve">
+    <value>These fields have no effect here and are written back unchanged on export. Select a refused value to show its field; Enter moves to it.</value>
+  </data>
+  <data name="PrintSettingsFindingsHeading" xml:space="preserve">
+    <value>Profile findings ({0})</value>
+  </data>
+  <data name="PrintSettingsGroupLabel" xml:space="preserve">
+    <value>Print settings group</value>
+  </data>
+  <data name="PrintSettingsKeepCategory" xml:space="preserve">
+    <value>Keep this category when another print ribbon opens</value>
+  </data>
+  <data name="PrintSettingsModifiedOnly" xml:space="preserve">
+    <value>Changed settings only</value>
+  </data>
+  <data name="PrintSettingsNoBook" xml:space="preserve">
+    <value>No book is open, so settings inherit only from the device and the defaults.</value>
+  </data>
+  <data name="PrintSettingsNoMatch" xml:space="preserve">
+    <value>No print setting matches.</value>
+  </data>
+  <data name="PrintSettingsRedo" xml:space="preserve">
+    <value>Redo print setting change</value>
+  </data>
+  <data name="PrintSettingsRedoNamed" xml:space="preserve">
+    <value>Redo print setting change: {0}</value>
+  </data>
+  <data name="PrintSettingsResetCategory" xml:space="preserve">
+    <value>Reset category</value>
+  </data>
+  <data name="PrintSettingsResetField" xml:space="preserve">
+    <value>Reset {0}</value>
+  </data>
+  <data name="PrintSettingsResetGroup" xml:space="preserve">
+    <value>Reset group</value>
+  </data>
+  <data name="PrintSettingsRulesSummary" xml:space="preserve">
+    <value>{0} transform rules are stored in the profile. They are edited by the Text, CSS and HTML rule commands (issues #454–#456).</value>
+  </data>
+  <data name="PrintSettingsSearch" xml:space="preserve">
+    <value>Find print setting</value>
+  </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>The profile states {0} settings that the print does not apply yet: {1}.</value>
+  </data>
+  <data name="PrintSettingsStored" xml:space="preserve">
+    <value>Stored in the print profile "{0}". The print of the revision is laid out with these settings, except those whose field says the print does not apply them yet.</value>
+  </data>
+  <data name="PrintSettingsUndo" xml:space="preserve">
+    <value>Undo print setting change</value>
+  </data>
+  <data name="PrintSettingsUndoNamed" xml:space="preserve">
+    <value>Undo print setting change: {0}</value>
+  </data>
+  <data name="PrintSettingsUnsupportedField" xml:space="preserve">
+    <value>{0}: not supported, kept unchanged</value>
+  </data>
+  <data name="PrintTabBookMatter" xml:space="preserve">
+    <value>Book Matter</value>
+  </data>
+  <data name="PrintTabPageLayout" xml:space="preserve">
+    <value>Page Layout</value>
+  </data>
+  <data name="PrintTabPreparation" xml:space="preserve">
+    <value>Preparation</value>
+  </data>
+  <data name="PrintTabPrintOutput" xml:space="preserve">
+    <value>Print Output</value>
+  </data>
+  <data name="PrintTabTypesetting" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="PrintPreparationReset" xml:space="preserve">
+    <value>Text normalization, heuristics and structure detection inherit again.</value>
+  </data>
+  <data name="PrintProfileApplied" xml:space="preserve">
+    <value>The project uses the kept print profile "{0}".</value>
+  </data>
+  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
+    <value>The print profile could not be stored.</value>
+  </data>
+  <data name="PrintProfileDuplicated" xml:space="preserve">
+    <value>Print profile "{0}" is a copy of the previous one.</value>
+  </data>
+  <data name="PrintProfileKept" xml:space="preserve">
+    <value>Print profile "{0}" is kept with your presets.</value>
+  </data>
+  <data name="PrintProfileNewName" xml:space="preserve">
+    <value>Print profile</value>
+  </data>
+  <data name="PrintProfileStarted" xml:space="preserve">
+    <value>New print profile "{0}": every setting inherits.</value>
+  </data>
+  <data name="PrintSettingRefused" xml:space="preserve">
+    <value>{0} was not changed: {1}</value>
+  </data>
+  <data name="PrintSettingRevealed" xml:space="preserve">
+    <value>{0} is in the print settings inspector.</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Use profile “{0}”</value>
+  </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Before: Original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Before: profile before “{0}”</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>The print to compare with could not be made: {0}</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>{0} needs the Original, or a print setting changed in this project, to compare the print with.</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>There is nothing to compare the print with: the project has no Original and no earlier profile.</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Saved the print diagnostics to {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>The print diagnostics were not saved: {0}</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Laying out the print…</value>
+  </data>
+  <data name="PrintOutputSourceChanged" xml:space="preserve">
+    <value>The book, drafts, print profile or print view changed. Try again.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Preflight lists {0} warnings.</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>Exported the PDF of {0} pages to {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>Exported the PDF of {0} sheet sides to {1}.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>The print preview could not be made: {0}</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>Printing needs the desktop application; this build has no print engine.</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Saved the print report to {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>The print report was not saved: {0}</value>
+  </data>
+  <data name="PrintProfileCoverAdded" xml:space="preserve">
+    <value>Embedded {0} in the print profile.</value>
+  </data>
+  <data name="PrintProfileCoverNotAdded" xml:space="preserve">
+    <value>The cover could not be embedded. {0}</value>
+  </data>
+  <data name="PrintProfileEmbedCover" xml:space="preserve">
+    <value>Embed cover from file…</value>
+  </data>
+  <data name="PrintProfileExported" xml:space="preserve">
+    <value>Print profile "{0}" exported to {1}.</value>
+  </data>
+  <data name="PrintProfileImport" xml:space="preserve">
+    <value>Import profile file…</value>
+  </data>
+  <data name="PrintProfileImported" xml:space="preserve">
+    <value>Print profile "{0}" imported from {1}.</value>
+  </data>
+  <data name="PrintProfileNotImported" xml:space="preserve">
+    <value>{0} could not be imported: {1}</value>
+  </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
+  </data>
+</root>

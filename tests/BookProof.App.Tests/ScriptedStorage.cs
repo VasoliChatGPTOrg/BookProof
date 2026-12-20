@@ -1,4 +1,5 @@
 using Avalonia.Platform.Storage;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 

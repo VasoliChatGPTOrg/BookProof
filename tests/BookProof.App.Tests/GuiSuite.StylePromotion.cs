@@ -1,5 +1,6 @@
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -56,7 +57,7 @@ internal sealed partial class GuiSuite
                 [ CssProperties.Color ] = "#123456"
             }.ToImmutableDictionary() ) );
             Execute( studio, "style-from-selection" );
-            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, body ) ),
+            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.GlobalStatus.Text!.Contains( ErrorText.Format( StyleEngineErrors.StyleNameAlreadyUsed, body ) ),
                 "A new style could take an existing style's name: " + studio.GlobalStatus.Text );
 
             studio.DialogAnswers.StyleFromSelection = _ => Task.FromResult<StyleFromSelectionChoice?>( new( "Accent", new Dictionary<string, string>

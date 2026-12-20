@@ -54,7 +54,7 @@ public sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssTra
         {
             Operations = Read( rule.Id, text )
         } );
-        Compose( AutomationText.PrintCommandCssRules,
+        Compose( ControlsText.PrintCommandCssRules,
             AutomationText.CssRulesHelp,
             request.Rules.Rules.IsEmpty,
             Labeled( AutomationText.TransformRuleName, NameField ),

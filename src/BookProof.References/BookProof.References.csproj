@@ -4,15 +4,26 @@
     <Description>Offline bibliographic import, library previews, cited locations and reference provider contracts.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <AdditionalFiles Include="Localization/ReferencesErrors.resx" CatalogNamespace="Vipl.BookProof.References.Localization" CatalogAccess="public" CatalogResourceManager="true" />
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../BookProof.Projection/BookProof.Projection.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../BookProof.Validation/BookProof.Validation.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.BlockEditing" ProjectPath="../BookProof.BlockEditing/BookProof.BlockEditing.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <!-- Unmodified CSL locale files (CC BY-SA 3.0, https://citationstyles.org/); see THIRD-PARTY-NOTICES.md. -->
-    <EmbeddedResource Include="Csl/Locales/locales-*.xml" LogicalName="BookProof.Csl.%(Filename)%(Extension)" />
+    <!-- Store locale data as CSL alongside the styles. Preserve the original .xml names in the assembly. -->
+    <EmbeddedResource Include="Csl/Locales/locales-*.csl" LogicalName="BookProof.Csl.%(Filename).xml" />
     <!-- CSL styles offered by the citation style settings: unmodified CSL styles (CC BY-SA 3.0, https://citationstyles.org/) and the
          BookProof author-date default; see THIRD-PARTY-NOTICES.md. -->
     <EmbeddedResource Include="Csl/Styles/*.csl" LogicalName="BookProof.Csl.Styles.%(Filename)%(Extension)" />

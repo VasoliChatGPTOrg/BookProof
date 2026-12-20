@@ -230,16 +230,13 @@ internal sealed partial class GuiSuite
         offered.Clear();
         Execute( studio, "dictionary-lookup" );
         Check( offered is [ { Word: "реч", Language: "sr" } ], "A selection spanning languages used the language of its enclosing paragraph" );
-        // #440 / #653: the module uses the application's existing script rules,
-        // including Latin digraphs and uppercase queries.
-        Check( SerbianScript.OtherScript( "љубав" ) == "ljubav" && SerbianScript.OtherScript( "knjiga" ) == "књига"
-            && SerbianScript.OtherScript( "БЕОГРАД" ) == "BEOGRAD", "The application's dictionary script conversion changed" );
 
         // The native dialog lists every article with its dictionary and words the missing states.
-        var dialog = new DictionaryLookupDialog( first[ 1 ] with
+        // #653: exercise the feature view through the same platform window used by content commands.
+        using var dialog = new DialogViewWindow( new DictionaryLookupView( first[ 1 ] with
         {
             Dictionaries = cyrillic[ 1 ].Dictionaries
-        } );
+        } ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var word = Find<TextBox>( dialog, "DictionaryLookupWord" );

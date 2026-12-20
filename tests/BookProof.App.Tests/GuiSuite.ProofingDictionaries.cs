@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -44,9 +46,10 @@ internal sealed partial class GuiSuite
         Find<Button>( stale, "DictionaryRemove" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         var settings = Path.Combine( Path.GetDirectoryName( second.Appearance.SettingsPath )!, "proofing-dictionary.json" );
         ImmutableArray<ProofingTerm> external = [ new( "fr", "café" ), new( "fr", "livre" ) ];
-        PreferenceFile.WriteJson( settings, external, PreferenceJson.Default.ImmutableArrayProofingTerm );
+        var competing = new PersonalProofingDictionary( settings );
+        Pump( competing.ReplaceAsync( competing.Current, external, CancellationToken.None ) );
         InvokeTextDialogButton( stale, ControlsText.Apply, editing );
-        Check( second.GlobalStatus.Text?.Contains( UiText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
+        Check( second.GlobalStatus.Text?.Contains( ProofingText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
         Check( File.ReadAllText( settings ).Contains( "livre", StringComparison.Ordinal ) && second.State.ProjectDictionary.Count == 0 );
         Check( buffer is { Draft: draft, Error: not null } && second.Session.ChangeVersion == version &&
                second.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );

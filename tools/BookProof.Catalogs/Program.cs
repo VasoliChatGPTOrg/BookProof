@@ -1,4 +1,4 @@
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Catalogs;
 
 // Rewrites every generated Serbian Cyrillic catalog under src/ from its Serbian Latin catalog, issue #521:
 //     dotnet run --project tools/BookProof.Catalogs -c Release             rewrite the catalogs that differ
@@ -14,10 +14,9 @@ while ( !File.Exists( Path.Combine( root, "BookProof.slnx" ) ) )
 
 var stale = 0;
 
-foreach ( var catalog in SerbianCyrillicCatalog.Generate( Path.Combine( root, "src" ) ) )
+foreach ( var catalog in SerbianCyrillicCatalog.Generate( Path.Combine( root, "src" ) )
+    .Where( generated => !File.Exists( generated.CyrillicPath ) || File.ReadAllText( generated.CyrillicPath ) != generated.Text ) )
 {
-    if ( File.Exists( catalog.CyrillicPath ) && File.ReadAllText( catalog.CyrillicPath ) == catalog.Text )
-        continue;
     stale ++;
     Console.WriteLine( ( check ? "Out of date: " : "Wrote " ) + Path.GetRelativePath( root, catalog.CyrillicPath ) );
     if ( !check )

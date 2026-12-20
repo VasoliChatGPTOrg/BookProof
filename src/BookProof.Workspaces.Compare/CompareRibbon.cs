@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Compare;

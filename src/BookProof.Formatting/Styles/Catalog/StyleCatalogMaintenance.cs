@@ -1,3 +1,5 @@
+using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>Owned user styles that nothing in the book references, and the resources whose references are uncertain.</summary>
@@ -39,7 +41,7 @@ public static class StyleCatalogMaintenance
     public static NamedStyle Rename( Book book, string id, string name )
     {
         var catalog = BookStyles.Catalog( book );
-        var style = catalog.FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+        var style = catalog.FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
         if ( BookStyles.IsBookClassStyle( style ) )
         {
             throw new BookOperationRefusedException( ControlsText.Format( FormattingText.BookClassStylesCannotBeRenamed, style.ClassName ) );

@@ -47,9 +47,9 @@ internal static class BundledAssets
     private static Assembly LicenseSource( string name )
     {
 #if !SINGLE_VIEW
-        if ( name.StartsWith( "PEACHPDF-", StringComparison.Ordinal ) )
-            return typeof( BookPrintService ).Assembly;
-#endif
+        return name.StartsWith( "PEACHPDF-", StringComparison.Ordinal ) ? typeof( BookPrintService ).Assembly : typeof( App ).Assembly;
+#else
         return typeof( App ).Assembly;
+#endif
     }
 }

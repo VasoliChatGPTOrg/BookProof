@@ -1,0 +1,40 @@
+using System.Text;
+using Vipl.BookProof.EpubNavigation;
+using Xunit;
+
+namespace Vipl.BookProof.RichContent.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.BookCoverChecks cases and assertions with their owner.
+public sealed partial class RichContentSuite
+{
+    [ Fact( DisplayName = "Book cover names one image with cover-image, keeps a shared image and its references, moves the property on replacement and refuses other media types" ) ]
+    public async Task CoverIdentity()
+    {
+        var book = await ContentsBook( ContentsNavigation );
+        book.Resources[ "shared.png" ] = [ .. Convert.FromBase64String( ImagePng ) ];
+        await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>A</h1><img src='shared.png' alt='Shared'/></body></html>", ct: TestContext.Current.CancellationToken );
+        var session = RevisionSession( book );
+        var chapter = book.GetDocumentSource( "a.xhtml" );
+        var package = book.Resources[ book.PackagePath! ].ToArray();
+        Assert.True( BookCover.Read( book ) is { Path: null } state
+            && state.Candidates.Contains( "shared.png" ), "The shared image was not offered as a cover" );
+        await session.SetCoverAsync( "shared.png", null, ct: TestContext.Current.CancellationToken );
+        var revision = session.Project.After!;
+        Assert.True( BookCover.Read( revision ).Path == "shared.png"
+            && revision.GetDocumentSource( "a.xhtml" ) == chapter
+            && revision.Resources[ "shared.png" ].SequenceEqual( Convert.FromBase64String( ImagePng ) ), "Choosing the shared image changed its bytes or references" );
+        await session.SetCoverAsync( null, ImageAsset.Create( "cover.png", Convert.FromBase64String( ImagePng ) ), ct: TestContext.Current.CancellationToken );
+        revision = session.Project.After!;
+        var opf = Encoding.UTF8.GetString( [ .. revision.Resources[ revision.PackagePath! ] ] );
+        Assert.True( BookCover.Read( revision ).Path is { } cover
+            && cover != "shared.png"
+            && revision.Resources.ContainsKey( "shared.png" )
+            && opf.Split( BookCover.CoverProperty ).Length == 2,
+            "Replacing the cover did not move the single cover-image property: " + opf );
+        await Assert.ThrowsAsync<InvalidDataException>( () => session.SetCoverAsync( "nav.xhtml", null, ct: TestContext.Current.CancellationToken ) );
+        Assert.Equal( BookCover.Read( revision ).Path, BookCover.Read( session.Project.After! ).Path );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.Equal( package, session.Project.After!.Resources[ book.PackagePath! ] );
+    }
+}

@@ -1,0 +1,10 @@
+global using System.IO.Compression;
+global using System.Text;
+global using Vipl.BookProof.Core;
+global using static Vipl.BookProof.ReviewEngine.Tests.ComparisonFixtures;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.Validation;
+global using Vipl.BookProof.WorkspaceModel;
+global using Vipl.BookProof.Projection;
+global using Vipl.BookProof.BookModel;
+global using Vipl.BookProof.TextComparison;

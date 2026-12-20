@@ -5,7 +5,7 @@ internal enum RibbonEligibility
     Book, Revision, Editable, Selection, Comparison, Table, Image, Footnote
 }
 
-internal sealed record RibbonGap( string Id, string Title, string Category, RibbonEligibility Eligibility, int Issue );
+internal readonly record struct RibbonGap( string Id, string Title, string Category, RibbonEligibility Eligibility, int Issue );
 
 /// <summary>
 /// Commands that the V8.2 ribbon places before their behavior exists. Each opens the shared notice with its tracked issue;

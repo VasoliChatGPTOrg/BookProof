@@ -1,138 +1,88 @@
-using System.Diagnostics;
-using Vipl.BookProof.TestFixtures;
+using System.Xml.Linq;
+using Xunit;
 
 namespace Vipl.BookProof.Tests;
 
-internal sealed partial class CoreSuite : BookFixtureSuite
+public sealed class CoreSuite
 {
-    private static readonly string SamplesDirectory = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
-
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
-
-    private const string FootnoteMarkup = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
-    private const string NoteReferenceMarkup = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
-
-    internal async Task<int> Run( string[] args )
+    // #643. Selection order must remain stable without an editor, DOM or book loader.
+    [ Theory ]
+    [ InlineData( 4, 6, 2, 1, SelectionDirection.Forward ) ]
+    [ InlineData( 6, 4, 1, 2, SelectionDirection.Backward ) ]
+    [ InlineData( null, null, 1, 2, SelectionDirection.Forward ) ]
+    [ InlineData( null, null, 2, 1, SelectionDirection.Backward ) ]
+    [ InlineData( null, null, 2, 2, SelectionDirection.None ) ]
+    public void SelectionOrder( int? start, int? end, int first, int last, SelectionDirection expected )
     {
-        await WorkspaceAndSource();
-        await ValidationStateChecks();
-        await MarkupAndErrors();
-        await Projections();
-        await Editing();
-        await ResourceEditing();
-        await InlineFormatting();
-        await ListEditing();
-        await LinkEditing();
-        await ImageEditing();
-        await TableEditing();
-        await TableRemoval();
-        await FootnoteEditing();
-        await PageMarkerEditing();
-        await PasteEditing();
-        await CharacterFormatting();
-        await TextTransforms();
-        await TypographyEditing();
-        await TransactionalHistory();
-        await PendingChangeStates();
-        await Persistence();
-        await CitationChecks();
-        await ReferenceCoordinateChecks();
-        await CitationLinkChecks();
-        await AccessibilityAuditChecks();
-        await SourceLintChecks();
-        await ReadingAnnotationChecks();
-        await ReadingInkChecks();
-        await CredentialStoreChecks();
-        await CitationEqualityChecks();
-        await Recovery();
-        await ProfileChanges();
-        await ResourceReplacements();
-        await MetadataEditing();
-        await TableOfContentsEditing();
-        await ReadingContents();
-        await ImageDescriptionChecks();
-        await NotesOfABook();
-        await AttributeEditing();
-        await FileOperations();
-        await DomStructure();
-        await CssCascade();
-        await RelativeCssUnits();
-        await FontFamilyChecks();
-        await CharacterStyleChecks();
-        await DirectFormattingChecks();
-        await StyleOptimizationChecks();
-        await SuppressionScopeChecks();
-        await CultureIndependenceChecks();
-        await ParagraphCommandChecks();
-        await DraftPolicyChecks();
-        await LargeBookChecks();
-        await ChangeLocations();
-        await SourceComparisons();
-        await ChangeClassification();
-        await DiffGranularityChecks();
-        await ReviewReportChecks();
-        await FootnoteRemovalChecks();
-        await FootnoteNumberingChecks();
-        await TableSpanChecks();
-        await PageListChecks();
-        await BookCoverChecks();
-        await ManifestChecks();
-        await CustomWorkspaceChecks();
-        await PublicationReadinessChecks();
-        await BookStructureChecks();
-        await ClipboardTableChecks();
-        await EndnoteChecks();
-        await CrossReferenceChecks();
-        await IndexEntryChecks();
-        await TypographyFindingChecks();
-        await BookmarkChecks();
-        await WorkspaceCatalogChecks();
-        await FootnoteComparison();
-        await StyleUsageChecks();
-        await ReviewActions();
-        await ReviewBatches();
-        await ReviewDecisions();
-        await SplitComparison();
-        await DocumentSplitChecks();
-        await TextDirectionChecks();
-        await NavigationAndValidation();
-        await SourceTransforms();
-        await SearchAndHistory();
-        await ReportsAndPdf();
-        if ( args.Length > 0 )
+        var anchor = new DocumentLocation( BookSide.Revision, "chapter.xhtml" )
         {
-            await Test( "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",
-                async () =>
-                {
-                    var watch = Stopwatch.StartNew();
-                    var book = await Book.LoadAsync( args[ 0 ] );
-                    var inspection = Inspector.Inspect( book, new ValidationProfile() );
-                    Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
-                    Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
-                    Check( inspection.All( x => x.Name != "Broken footnote reference" ) );
-                    Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ) ).Changes.Count == 0 );
-                    var bytes = await book.ExportBytesAsync();
-                    var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
-                    Check( book.Resources.All( x => reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
-                    Console.WriteLine( $"  Real book: {book.Documents.Count} spine documents; {watch.ElapsedMilliseconds:N0} ms." );
-                } );
-        }
-
-        return Complete();
+            SourceOffset = start,
+            BlockIndex = first
+        };
+        var active = anchor with
+        {
+            SourceOffset = end,
+            BlockIndex = last
+        };
+        Assert.Equal( expected, new DocumentSelection( anchor, active ).Direction );
     }
 
-    // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
-    // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
-    // request as above.
-    private static void CheckComparedFiles( IReadOnlyList<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
-        Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( expected ),
-            message + string.Join( ", ", files.Select( file => file.Path ) ) );
-
-    private static async Task<EditingSession> SourceSession()
+    // #643. Offsets from separate resources or revisions cannot be compared.
+    [ Theory ]
+    [ InlineData( BookSide.Original, "chapter.xhtml" ) ]
+    [ InlineData( BookSide.Revision, "next.xhtml" ) ]
+    public void SeparateDocuments( BookSide side, string path )
     {
-        var book = await Sample( "revision.epub" );
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
-        book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
-        return RevisionSession( book );
+        var anchor = new DocumentLocation( BookSide.Revision, "chapter.xhtml" );
+        var active = new DocumentLocation( side, path, TextOffset: 10 );
+        Assert.Equal( SelectionDirection.None, new DocumentSelection( anchor, active ).Direction );
+    }
+
+    // #643. Portable identifiers are shared between independent configuration readers.
+    [ Theory ]
+    [ InlineData( "en-US_2", true ) ]
+    [ InlineData( "../book", false ) ]
+    [ InlineData( "", false ) ]
+    [ InlineData( null, false ) ]
+    public void PortableNames( string? name, bool valid ) => Assert.Equal( valid, PortableIdentifier.IsValid( name ) );
+
+    // #643. A feature dependency or embedded catalog would make feature edits rebuild the shared assembly.
+    [ Fact ]
+    public void ContractsStayIndependent()
+    {
+        var assembly = typeof( DocumentLocation ).Assembly;
+        Assert.Empty( assembly.GetManifestResourceNames() );
+        using var source = typeof( CoreSuite ).Assembly.GetManifestResourceStream( "CoreProject" )!;
+        var project = XElement.Load( source );
+        Assert.Empty( project.Descendants( "BookProofModuleReference" ) );
+        Assert.Empty( project.Descendants( "ProjectReference" ) );
+        Assert.Empty( project.Descendants( "PackageReference" ) );
+    }
+
+    // #643. Immutable values from separate modules must hash alike regardless of backing storage.
+    [ Fact ]
+    public void ContentBasedEquality()
+    {
+        ImmutableArray<int> first = [ 3, 7 ];
+        ImmutableArray<int> second = [ 3, 7 ];
+        Assert.True( ContentEquality.Same( first, second ) );
+        Assert.Equal( ContentEquality.Hash( first ), ContentEquality.Hash( second ) );
+        Assert.False( ContentEquality.Same( default, ImmutableArray<int>.Empty ) );
+        Assert.False( ContentEquality.Same( first, [ 7, 3 ] ) );
+    }
+
+    // #643. Disposing a nested callback guard twice must leave its outer owner suppressed.
+    [ Fact ]
+    public void NestedSuppression()
+    {
+        var scope = new SuppressionScope();
+        using ( scope.Enter() )
+        {
+            var nested = scope.Enter();
+            nested.Dispose();
+            nested.Dispose();
+            Assert.True( scope.Suppressed );
+        }
+        Assert.False( scope.Suppressed );
     }
 }

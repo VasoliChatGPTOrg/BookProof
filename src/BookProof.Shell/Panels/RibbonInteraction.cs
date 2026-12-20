@@ -1,0 +1,118 @@
+using Avalonia.Automation;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using Vipl.BookProof.Shell.Routing;
+
+namespace Vipl.BookProof.Shell.Panels;
+
+/// <summary>Handles ribbon selection and temporary expansion without depending on a native window.</summary>
+public sealed class RibbonInteraction( Control owner, Grid shell, TabControl ribbon, Func<WorkspaceState> current, Func<IEnumerable<Button>> toggles )
+{
+    private WorkspaceState State => current();
+
+    public void Select( StudioRibbonTab tab, StudioRibbonTab first, Func<TabItem, bool> available )
+    {
+        tab = WorkspaceTabs.NormalizeRibbon( tab );
+        // An edition can keep the workspace layout and omit the feature that supplied its first tab.
+        var selected = FindAvailableTab( tab ) ?? FindAvailableTab( first ) ?? FindAvailableTab( StudioRibbonTab.View );
+        if ( selected is null )
+            return;
+        selected.IsVisible = true;
+        ribbon.SelectedItem = selected;
+        return;
+
+        TabItem? FindAvailableTab( StudioRibbonTab id ) =>
+            ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, id ) && available( item ) );
+    }
+
+    public void Attach( Action selected )
+    {
+        ribbon.SelectionChanged += ( _, e ) =>
+        {
+            if ( !ReferenceEquals( e.Source, ribbon ) )
+                return;
+            selected();
+            if ( State.RibbonCollapsed && ribbon.IsKeyboardFocusWithin )
+            {
+                PeekRibbon( true );
+            }
+        };
+        ribbon.AddHandler( InputElement.PointerPressedEvent,
+            ( _, e ) =>
+        {
+            var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault( t => ribbon.Items.Contains( t ) );
+            if ( header is null )
+                return;
+            switch ( e.ClickCount )
+            {
+                case 1 when State.RibbonCollapsed:
+                    PeekRibbon( true );
+                    break;
+                case 2:
+                    SetRibbonCollapsed( !State.RibbonCollapsed );
+                    e.Handled = true;
+                    break;
+            }
+        },
+            RoutingStrategies.Tunnel,
+            true );
+        owner.AddHandler( InputElement.KeyDownEvent,
+            ( _, e ) =>
+        {
+            if ( e.Key == Key.Escape && ribbon.Classes.Contains( StudioClasses.Peeking ) )
+            {
+                PeekRibbon( false );
+                e.Handled = true;
+                return;
+            }
+            if ( e.Key != Key.F1 || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
+                return;
+            e.Handled = true;
+            SetRibbonCollapsed( !State.RibbonCollapsed );
+        },
+            RoutingStrategies.Tunnel,
+            true );
+        owner.AddHandler( InputElement.PointerPressedEvent,
+            ( _, e ) =>
+        {
+            if ( e.Source is Visual target && !target.GetSelfAndVisualAncestors().Contains( ribbon ) )
+            {
+                PeekRibbon( false );
+            }
+        },
+            RoutingStrategies.Tunnel,
+            true );
+        SetRibbonCollapsed( State.RibbonCollapsed );
+    }
+
+    public void PeekRibbon( bool open )
+    {
+        ribbon.Classes.Set( StudioClasses.Peeking, open && State.RibbonCollapsed );
+        Grid.SetRowSpan( ribbon, open && State.RibbonCollapsed ? 2 : 1 );
+    }
+
+    public void ApplyRibbonHeight() =>
+        shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight", owner ) + ( State.RibbonCollapsed ? 0 : StudioLayout.Number( "Ribbon.Height", owner ) ) );
+
+    public void SetRibbonCollapsed( bool collapsed )
+    {
+        State.RibbonCollapsed = collapsed;
+        PeekRibbon( false );
+        ApplyRibbonHeight();
+        ribbon.Classes.Set( StudioClasses.Collapsed, collapsed );
+        var label = collapsed ? ShellText.ExpandRibbon : ShellText.CollapseRibbon;
+        foreach ( var button in toggles() )
+        {
+            var icon = Glyph( "chevron-down" );
+            if ( !collapsed )
+            {
+                icon.RenderTransform = new RotateTransform( 180 );
+            }
+
+            button.Content = button.Classes.Contains( StudioClasses.Markers.RibbonToggle ) ? icon : Row( icon, Text( label ) );
+            AutomationProperties.SetName( button, label );
+            ToolTip.SetTip( button, ControlsText.Format( ShellText.CommandWithShortcut, label, ShortcutConvention.Current.Describe( Key.F1, ShortcutKeys.Command ) ) );
+        }
+    }
+}

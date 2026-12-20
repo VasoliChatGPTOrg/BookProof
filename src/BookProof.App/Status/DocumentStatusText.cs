@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App.Status;
 internal static class DocumentStatusText
 {
     internal static string Pdf( ReviewProject project, int count, bool nightColors ) => UiText.Format( UiText.PdfDocumentStatus,
-        project.PdfName ?? UiText.NoPdf, project.PdfPage, count, nightColors ? UiText.PdfNightColors : UiText.PdfOriginalColors );
+        project.PdfName ?? UiText.NoPdf, project.PdfPage, count, nightColors ? PdfEvidenceText.PdfNightColors : PdfEvidenceText.PdfOriginalColors );
 
     internal static string Book( BookSide side, string path, SourceBuffer? buffer, EditorView editor, BookViewScope scope )
     {
@@ -37,7 +37,7 @@ internal static class DocumentStatusText
     internal static ( string Text, string Detail ) Source( Book book, string path, SourceBuffer? buffer, int line, int column, bool truncated, string? analysisError )
     {
         var document = book.FindDocument( path );
-        var encoding = buffer?.Modified == true ? UiText.Utf8OnApply : document?.Dirty == true ? UiText.Utf8 : Core.Book.SourceEncodingName( book.Resources[ path ] ).ToUpperInvariant();
+        var encoding = buffer?.Modified == true ? UiText.Utf8OnApply : document?.Dirty == true ? UiText.Utf8 : BookModel.Book.SourceEncodingName( book.Resources[ path ] ).ToUpperInvariant();
         var text = UiText.Format( UiText.SourcePosition, ResourceKind( book, path, document is not null ), encoding, line, column );
         if ( truncated )
         {
@@ -58,6 +58,6 @@ internal static class DocumentStatusText
         var extension = Path.GetExtension( path ).TrimStart( '.' ).ToUpperInvariant();
         if ( extension.Length != 0 )
             return extension;
-        return book.GetResource( path ).Group == ResourceGroup.Styles ? UiText.Css : ControlsText.Text;
+        return book.GetResource( path ).Group == ResourceGroup.Styles ? ControlsText.Css : ControlsText.Text;
     }
 }

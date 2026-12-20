@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ZoteroDesktopErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CredentialStoreRefused" xml:space="preserve">
+    <value>Системско складиште акредитива је одбило захтев или није успело да га изврши.</value>
+  </data>
+  <data name="CredentialStoreTimedOut" xml:space="preserve">
+    <value>Системско складиште акредитива није одговорило на време.</value>
+  </data>
+</root>

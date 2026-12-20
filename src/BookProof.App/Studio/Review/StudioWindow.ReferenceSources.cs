@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         }
         if ( change.HideOriginal && State.ActiveSide == BookSide.Original )
         {
-            SelectSideForRebuild( BookSide.Revision );
+            ActiveDocument.SelectSideForRebuild( BookSide.Revision );
         }
         await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = change.Status;

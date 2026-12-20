@@ -87,7 +87,7 @@ internal sealed partial class GuiSuite
         var studio = OpenFirstProofingCandidate( source, 2 );
         foreach ( var answer in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
-            var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+            var ( dialog, command ) = OpenViewDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
             InvokeTextDialogButton( dialog, answer, command );
             var expected = answer == ControlsText.Apply ? source.Replace( 'ﬀ'.ToString(), "ff", StringComparison.Ordinal ) : source;
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected );
@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
             var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
             var offset = editor.CaretOffset;
             new SourceSelection( offset, offset + 1 ).Restore( editor, true );
-            var ( dialog, command ) = OpenTextDialog<TextChoiceDialog>( studio, "proof-no-language" );
+            var ( dialog, command ) = OpenViewDialog<TextChoiceDialog>( studio, "proof-no-language" );
             dialog.GetVisualDescendants().OfType<ComboBox>().Single().SelectedIndex = option;
             InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         }
@@ -168,8 +168,8 @@ internal sealed partial class GuiSuite
         {
             var ( dialog, task ) = OpenViewDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
             dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, command ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => studio.OwnedWindows.OfType<ConfirmationDialog>().Any() || task.IsCompleted );
-            InvokeTextDialogButton( studio.OwnedWindows.OfType<ConfirmationDialog>().Single(), confirmation, task );
+            WaitForUi( () => ViewWindows<ConfirmationDialog>( studio ).Any() || task.IsCompleted );
+            InvokeTextDialogButton( ViewWindows<ConfirmationDialog>( studio ).Single(), confirmation, task );
         }
     }
 
@@ -191,7 +191,7 @@ internal sealed partial class GuiSuite
         var studio = OpenFirstProofingCandidate( source, 3 );
         foreach ( var choice in new[] { ControlsText.Cancel, UiText.RibbonIgnoreAll } )
         {
-            var ( confirmation, command ) = OpenTextDialog<ConfirmationDialog>( studio, "ignore-all" );
+            var ( confirmation, command ) = OpenViewDialog<ConfirmationDialog>( studio, "ignore-all" );
             InvokeTextDialogButton( confirmation, choice, command );
             Check( studio.State.ProofingIgnoreRules.Count == ( choice == ControlsText.Cancel ? 0 : 1 ) );
         }
@@ -438,13 +438,6 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, operation );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == expected && !studio.Session.HasDrafts );
         studio.CloseTestSession();
-    }
-
-    private static ( T Dialog, Task Operation ) OpenTextDialog<T>( StudioWindow studio, string command ) where T : Window
-    {
-        var operation = studio.ExecuteAsync( command );
-        WaitForUi( () => studio.OwnedWindows.OfType<T>().Any() || operation.IsCompleted );
-        return ( studio.OwnedWindows.OfType<T>().Single(), operation );
     }
 
     // #649, #677 and the owner direction of 2026-12-15 under #644: a dialog that a module owns is a view shown in the

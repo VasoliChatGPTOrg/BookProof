@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
         Settle( studio );
         var status = studio.GlobalStatus.Text;
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<section id='s1'><h2 id='t'>Title</h2><p id='a'>Alpha</p><p id='b'>Beta</p></section>", StringComparison.Ordinal )
-            && status == UiText.Format( UiText.MoveElementsApplied, 2, 1 ) && studio.Session.HistoryCount == 1,
+            && status == UiText.Format( AutomationText.MoveElementsApplied, 2, 1 ) && studio.Session.HistoryCount == 1,
             $"The move was not written as one step ({status})" );
         Execute( studio, "undo" );
         Check( !studio.Session.CanUndo && Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );

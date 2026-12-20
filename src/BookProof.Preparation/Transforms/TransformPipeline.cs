@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Xml;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Preparation;
 
@@ -110,6 +111,8 @@ public static class TransformPipeline
         {
             if ( accept ? !accepted.Add( change ) : !accepted.Remove( change ) )
                 continue;
+            if ( accepted.Count == ( accept ? count : 0 ) )
+                break;
             foreach ( var next in linked( change ) )
             {
                 pending.Push( next );
@@ -243,7 +246,7 @@ public static class TransformPipeline
                 }
                 catch ( XmlException error )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, error.Message ), error );
+                    throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, path, error.Message ), error );
                 }
 
                 _sources[ document ].Apply( edits );

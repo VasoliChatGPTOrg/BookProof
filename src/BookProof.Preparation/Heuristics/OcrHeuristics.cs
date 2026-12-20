@@ -1,4 +1,5 @@
 using System.Xml;
+using Vipl.BookProof.Projects.Localization;
 
 namespace Vipl.BookProof.Preparation;
 
@@ -20,7 +21,7 @@ public sealed record OcrHeuristicInput( ImmutableArray<HeuristicDocument> Docume
     /// <summary>The revision's spine documents with their current drafts, valid or not, and its other documents as link sources.</summary>
     public static OcrHeuristicInput Capture( EditingSession session )
     {
-        var book = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var book = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         var drafts = session.CaptureRevisionSources();
         return Capture( book, path => drafts.GetValueOrDefault( path ) ?? book.GetResourceSource( path ) );
     }
@@ -122,7 +123,7 @@ public static class OcrHeuristics
 
             if ( edit.Offset < 0 || edit.Length < 0 || edit.End > source.Length || !source.AsSpan( edit.Offset, edit.Length ).SequenceEqual( edit.Before ) )
             {
-                throw new InvalidDataException( ErrorText.SourceTransformationChanged );
+                throw new InvalidDataException( ProjectsErrors.SourceTransformationChanged );
             }
 
             if ( index > 0 && edits[ index - 1 ].Overlaps( edit ) )

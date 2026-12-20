@@ -1,10 +1,11 @@
 using Avalonia.Automation;
-using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #651. Keep the project status checks against the same localized keys now owned by Shell.
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void PendingChangeStates()
     {
         Test( "Applying selected drafts leaves unselected invalid drafts intact through Cancel, Apply and Undo", ApplySelectedPendingDrafts );
@@ -28,9 +29,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( !buffer.Modified && !PendingTab( studio, buffer.Path ).Classes.Contains( "studio-draft" )
                 && studio.Views[ BookSide.Revision ].Header!.Role.Text == ControlsText.Editable );
-            Check( studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
+            Check( studio.Session.Dirty && studio.SaveLabel.Text == ShellText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
-            Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == UiText.Saved
+            Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == ShellText.Saved
                 && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
         } );
 
@@ -57,7 +58,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ css.Path ];
             Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css is { Modified: true, Error: not null } );
             Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == DocumentSurfacesText.InvalidDraft && Preserved( book, baseline ) );
-            var help = UiText.Format( UiText.ProjectHasPendingDraftsHelp, 3, 1 );
+            var help = UiText.Format( ShellText.ProjectHasPendingDraftsHelp, 3, 1 );
             Check( Equals( ToolTip.GetTip( studio.SaveLabel ), help ) && AutomationProperties.GetHelpText( studio.SaveLabel ) == help );
         } );
 
@@ -82,7 +83,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.ApplyAll ) );
             };
             Execute( studio, "drafts" );
-            Check( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == UiText.Unsaved );
+            Check( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == ShellText.Unsaved );
             Check( studio.Session.Project.After!.GetResourceSource( first.Path ) == sourceDraft
                 && studio.Session.Project.After.GetResourceSource( css.Path ) == styleDraft && Preserved( original, originalBytes ) );
             Execute( studio, "undo" );
@@ -125,13 +126,13 @@ internal sealed partial class GuiSuite
             var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
             studio.Session.UpdateDraft( first, first.Draft + "<!-- pending -->" );
             studio.Session.UpdateDraft( css, "p {\ncontent: \"unfinished\n}" );
-            var dialog = Track( new PendingDraftsDialog( studio.Session.CaptureChanges(), first.Path ) );
+            var dialog = Track( new DialogViewWindow( new PendingDraftsDialog( studio.Session.CaptureChanges(), first.Path ) ) );
             var shown = dialog.ShowDialog<PendingDraftChoice?>( studio );
             Dispatcher.UIThread.RunJobs();
             var list = Find<ListBox>( dialog, "PendingDrafts" );
             Check( list.ItemCount == 2 && !Find<Button>( dialog, "PendingDraftApply" ).IsEnabled
-                && Find<TextBlock>( dialog, "PendingDraftDetail" ).Text == UiText.NoSyntaxErrorsDraftStillRequiresApply );
-            Check( AutomationProperties.GetName( list ) == UiText.PendingDrafts );
+                && Find<TextBlock>( dialog, "PendingDraftDetail" ).Text == ShellText.NoSyntaxErrorsDraftStillRequiresApply );
+            Check( AutomationProperties.GetName( list ) == ShellText.PendingDrafts );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.PendingDraftsDialog.Width" )!
                 && list.Height == ( double ) dialog.FindResource( "Studio.Layout.PendingDraftsDialog.ListHeight" )! );
             list.SelectedItem = list.Items.Cast<object>().Single( item => item.ToString()!.Contains( css.Path, StringComparison.Ordinal ) );
@@ -156,11 +157,11 @@ internal sealed partial class GuiSuite
         var untouched = other.CaptureEditState();
         var invalid = other.Draft;
         var history = studio.Session.HistoryCount;
-        var ( cancelled, preview ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
+        var ( cancelled, preview ) = OpenViewDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
         InvokeTextDialogButton( cancelled, ControlsText.Cancel, preview );
         Check( first.Draft == edited && studio.Session.HistoryCount == history && other.CaptureEditState() == untouched );
 
-        var ( dialog, command ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
+        var ( dialog, command ) = OpenViewDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
         var drafts = Find<ListBox>( dialog, "PendingDrafts" );
         var apply = Find<Button>( dialog, "PendingDraftApply" );
         var invalidRow = drafts.Items.Cast<object>().Single( row => row.ToString()!.Contains( other.Path, StringComparison.Ordinal ) );
@@ -168,7 +169,7 @@ internal sealed partial class GuiSuite
         drafts.SelectedItems!.Add( invalidRow );
         Check( !apply.IsEnabled );
         drafts.SelectedItems!.Remove( invalidRow );
-        InvokeTextDialogButton( dialog, UiText.RibbonApplySelectedDrafts, command );
+        InvokeTextDialogButton( dialog, ShellText.RibbonApplySelectedDrafts, command );
         Check( !first.Modified && studio.Session.HistoryCount == history + 1 );
         CheckSources( edited );
 

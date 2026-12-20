@@ -1,15 +1,13 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
-using Vipl.BookProof.Findings.Localization;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Proofing.Localization;
-using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.Review;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
+using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.Workspaces.Compare;
 
 namespace Vipl.BookProof.App.Commands;
@@ -19,6 +17,9 @@ internal static class StudioCommandCatalog
     private static readonly ConditionalWeakTable<CultureInfo, CommandDefinition[]> Catalogs = new();
     private static readonly ImmutableArray<( StudioCommandSurface Surface, string Id )> ModulePlacements =
         [ .. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Placements ) ];
+
+    internal static ImmutableArray<string> EditorContextCommands { get; } =
+        [ .. FullStudioModules.Modules.OfType<IEditorCommandSource>().SelectMany( source => source.EditorContextCommands ) ];
 
     internal static CommandDefinition[] Definitions => Catalogs.GetValue( CultureInfo.CurrentUICulture, _ => CreateDefinitions() );
 
@@ -35,40 +36,11 @@ internal static class StudioCommandCatalog
         CommandCatalog.VerifyPlacements( definitions, placements );
     }
 
-    private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category,
-        bool refreshOnContentChange = false ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: refreshOnContentChange ) );
+    private static readonly ShellCommandCatalog Groups = new( UiText.Lookup,
+        FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "publishing" ) );
 
-    private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey )> entries, string category ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category ) );
-
-    private static IEnumerable<CommandDefinition> FileEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
-        string category, CommandTone tone = CommandTone.Neutral ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id,
-            UiText.Lookup( entry.TitleKey ),
-            category,
-            ProjectFileCommands.Shortcut( entry.Id ) is { } key ? new( Enum.Parse<Key>( key.ToString() ), ShortcutKeys.Command ) : null,
-            tone,
-            entry.Icon ) );
-
-    private static IEnumerable<CommandDefinition> FormatEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category ) =>
-        ShortcutEntries( entries, category, id => InlineFormattingCommands.Shortcut( id ) is { } key ? CommandKey( ( key, false ) ) : null );
-
-    private static IEnumerable<CommandDefinition> ShortcutEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
-        string category,
-        Func<string, CommandShortcut?> shortcut ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, shortcut( entry.Id ), Icon: entry.Icon ) );
-
-    private static IEnumerable<CommandDefinition> PanelEntries( ImmutableArray<PanelCommand> entries, string category ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, PanelShortcut( entry ), Icon: entry.Icon ) );
-
-    private static CommandShortcut? PanelShortcut( PanelCommand entry )
-    {
-        if ( entry.Key is not { } key )
-            return null;
-        var native = Enum.Parse<Key>( key.ToString() );
-        return entry.ExplorerOnly ? new( native, Scope: ShortcutScope.Explorer ) : new( native, ShortcutKeys.Command );
-    }
+    private static CommandShortcut? FormattingShortcut( string id ) =>
+        InlineFormattingCommands.Shortcut( id ) is { } key ? ShellCommandCatalog.CommandKey( ( key, false ) ) : null;
 
     private static CommandShortcut? ChangeShortcut( string id ) => id switch
     {
@@ -79,18 +51,6 @@ internal static class StudioCommandCatalog
 
     private static CommandShortcut? SyncShortcut( string id ) =>
         id == SyncCommands.Now ? new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ) : null;
-
-    private static IEnumerable<CommandDefinition> DraftEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
-        string category ) => ShortcutEntries( entries, category, id => CommandKey( DraftCommands.Shortcut( id ) ) );
-
-    private static CommandShortcut TabShortcut( string id ) => CommandKey( DocumentTabCommands.Shortcut( id ) );
-
-    private static CommandShortcut CommandKey( ( ConsoleKey Key, bool Shift ) shortcut )
-    {
-        var ( key, shift ) = shortcut;
-        var modifiers = shift ? ShortcutKeys.Command | ShortcutKeys.Shift : ShortcutKeys.Command;
-        return new( Enum.Parse<Key>( key.ToString() ), modifiers );
-    }
 
     private static CommandShortcut? EditorShortcut( SourceShortcut? shortcut )
     {
@@ -108,158 +68,140 @@ internal static class StudioCommandCatalog
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
     private static CommandDefinition[] CreateDefinitions() => [
-        .. FormatEntries( InlineFormattingCommands.Toggles, UiText.Font ),
-        .. FeatureEntries( ListCommands.Definitions, UiText.Paragraph ),
-        .. FeatureEntries( LinkCommands.Editing, UiText.Edit ),
-        .. FeatureEntries( ImageCommands.Editing, UiText.Edit ),
+        .. Groups.Entries( InlineFormattingCommands.Toggles, DocumentSurfacesText.Font, shortcut: FormattingShortcut ),
+        .. Groups.Entries( ListCommands.Definitions, ControlsText.Paragraph ),
+        .. Groups.Entries( LinkCommands.Editing, UiText.Edit ),
+        .. Groups.Entries( ImageCommands.Editing, UiText.Edit ),
         new( "insert-caption", UiText.RibbonInsertCaption, ControlsText.Insert, Icon: "comment" ),
         new( "list-of-figures", UiText.RibbonListOfFigures, UiText.RibbonReferences, Icon: "list" ),
-        .. FeatureEntries( ApparatusCommands.Indexes, UiText.RibbonReferences, true ),
+        .. Groups.Entries( ApparatusCommands.Indexes, UiText.RibbonReferences, true ),
         .. ReferenceCommands.Definitions,
-        new( "accessibility-audit", FindingsText.RibbonAccessibilityAudit, ControlsText.Validation, Icon: "eye" ),
-        .. FeatureEntries( DraftCommands.Selection, UiText.EPUB, true ),
-        .. FeatureEntries( ImageCommands.Layout, UiText.Image ),
-        .. FeatureEntries( ApparatusCommands.Footnotes, UiText.Edit, true ),
-        .. FeatureEntries( MarkerCommands.Pages, UiText.Edit, true ),
-        .. FeatureEntries( MarkerCommands.Breaks, ControlsText.Insert, true ),
-        .. FeatureEntries( EpubFileCommands.Insert, ControlsText.Insert, true ),
+        .. Groups.Entries( FindingNavigator.AuditDefinitions, ControlsText.Validation ),
+        .. Groups.DraftSelection,
+        .. Groups.Entries( ImageCommands.Layout, UiText.Image ),
+        .. Groups.Entries( ApparatusCommands.Footnotes, UiText.Edit, true ),
+        .. Groups.Entries( MarkerCommands.Pages, UiText.Edit, true ),
+        .. Groups.Entries( MarkerCommands.Breaks, ControlsText.Insert, true ),
+        .. Groups.Entries( EpubFileCommands.Insert, ControlsText.Insert, true ),
         new( "insert-page-break", UiText.RibbonPageBreak, ControlsText.Insert, Icon: "page-break" ),
-        .. FeatureEntries( MarkerCommands.Targets, ControlsText.Insert, true ),
+        .. Groups.Entries( MarkerCommands.Targets, ControlsText.Insert, true ),
         new( "paste", ControlsText.PasteWithOptions, UiText.Edit, Icon: "paste", RefreshOnContentChange: true ),
-        .. FeatureEntries( InlineFormattingCommands.Removal, UiText.Edit ),
-        new( "font-size-increase", UiText.RibbonIncreaseFontSize, UiText.Font, Icon: "font-size-increase" ),
-        new( "font-size-decrease", UiText.RibbonDecreaseFontSize, UiText.Font, Icon: "font-size-decrease" ),
-        new( "small-caps", UiText.RibbonSmallCaps, UiText.Font, Icon: "change-case" ),
-        .. FeatureEntries( InlineFormattingCommands.Painter, UiText.Edit ),
-        .. FeatureEntries( TypographyCommands.Corrections, UiText.Edit ),
-        .. FeatureEntries( ProofingScanCommands.Cleanup, UiText.Review ),
-        .. FeatureEntries( InlineFormattingCommands.Scripts, UiText.Font ),
-        .. FeatureEntries( TypographyCommands.Tools, ProofingText.TypographyGroup ),
-        .. FeatureEntries( TypographyCommands.Characters, UiText.Edit ),
-        .. TableEditingCommands.Definitions,
+        .. Groups.Entries( InlineFormattingCommands.Removal, UiText.Edit ),
+        .. Groups.Entries( FontCommands.Definitions, DocumentSurfacesText.Font ),
+        .. Groups.Entries( InlineFormattingCommands.Painter, UiText.Edit ),
+        .. Groups.Entries( TypographyCommands.Corrections, UiText.Edit ),
+        .. Groups.Entries( ProofingScanCommands.Cleanup, ControlsText.Review ),
+        .. Groups.Entries( InlineFormattingCommands.Scripts, DocumentSurfacesText.Font ),
+        .. Groups.Entries( TypographyCommands.Tools, ProofingText.TypographyGroup ),
+        .. Groups.Entries( TypographyCommands.Characters, UiText.Edit ),
+        .. TableCommands.Actions.Select( action => new CommandDefinition( action.Id, action.Title, UiText.Table, Icon: "table" ) ),
         .. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),
-        .. FeatureEntries( SourceLanguageCommands.Selection, ControlsText.Language ),
-        .. FeatureEntries( SourceLanguageCommands.Detection, UiText.Review, true ),
-        .. FeatureEntries( ProofingCorrectionCommands.Exclusions, UiText.Review ),
-        .. FeatureEntries( ProofingScanCommands.Providers, UiText.Review ),
-        .. FeatureEntries( ProofingSettingsCommands.Preferences, UiText.Review ),
+        .. Groups.Entries( SourceLanguageCommands.Selection, ControlsText.Language ),
+        .. Groups.Entries( SourceLanguageCommands.Detection, ControlsText.Review, true ),
+        .. Groups.Entries( ProofingCorrectionCommands.Exclusions, ControlsText.Review ),
+        .. Groups.Entries( ProofingScanCommands.Providers, ControlsText.Review ),
+        .. Groups.Entries( ProofingSettingsCommands.Preferences, ControlsText.Review ),
         .. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Definitions ),
-        .. FeatureEntries( ProofingSettingsCommands.Files, ProofingText.RibbonDictionaries ),
-        .. FeatureEntries( ProofingSettingsCommands.Terms, UiText.Review ),
+        .. Groups.Entries( ProofingSettingsCommands.Files, ProofingText.RibbonDictionaries ),
+        .. Groups.Entries( ProofingSettingsCommands.Terms, ControlsText.Review ),
         .. ProofingScanCommands.Combined.Select( command => new CommandDefinition( command.Id,
-            UiText.Lookup( command.TitleKey ), UiText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),
-        .. FeatureEntries( ProofingCommands.Panel, UiText.Review ),
-        .. FeatureEntries( ProofingCorrectionCommands.Actions, UiText.Review ),
-        .. FeatureEntries( ProofingSettingsCommands.Exceptions, UiText.Review ),
-        .. FeatureEntries( ProofingCommands.Steps, UiText.Review ),
-        .. FeatureEntries( SourceLanguageCommands.Root, ControlsText.Language ),
-        .. FeatureEntries( LayoutCommands.Presets, UiText.Workspace ),
+            UiText.Lookup( command.TitleKey ), ControlsText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),
+        .. Groups.Entries( ProofingCommands.Panel, ControlsText.Review ),
+        .. Groups.Entries( ProofingCorrectionCommands.Actions, ControlsText.Review ),
+        .. Groups.Entries( ProofingSettingsCommands.Exceptions, ControlsText.Review ),
+        .. Groups.Entries( ProofingCommands.Steps, ControlsText.Review ),
+        .. Groups.Entries( SourceLanguageCommands.Root, ControlsText.Language ),
+        .. Groups.Presets,
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
-            UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
-        .. PanelEntries( PanelLayoutCommands.Docking, UiText.Panels ),
-        .. FileEntries( ProjectFileCommands.Reports, UiText.EPUB ),
-        .. FileEntries( ProjectFileCommands.Errors, ControlsText.Validation ),
-        .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
+            UiText.Lookup( command.TitleKey ), UiText.Documents, ShellCommandCatalog.CommandKey( DocumentTabCommands.Shortcut( command.Id ) ), Icon: command.Icon ) ),
+        .. Groups.Docking,
+        .. Groups.Entries( ValidationReportCommands.Definitions, UiText.EPUB ),
+        .. Groups.FileErrors,
+        .. Groups.Entries( PdfCommands.Appearance, UiText.PDF ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),
-        .. FeatureEntries( SourceTransformCommands.Formatting, UiText.EPUB ),
+        .. Groups.Entries( SourceTransformCommands.Formatting, UiText.EPUB ),
         .. SourceCompletionCommands.Manual.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.EPUB, EditorShortcut( SourceCompletionCommands.Shortcut ), Icon: command.Icon ) ),
-        .. FeatureEntries( SourceTransformCommands.Tags, UiText.EPUB ),
-        .. FeatureEntries( PdfCommands.Verification, UiText.Compare ),
-        .. FeatureEntries( PdfCommands.Reference, UiText.PDF ),
-        .. FeatureEntries( PdfCommands.Clear, UiText.PDF ),
-        .. FeatureEntries( ChangeQueueCommands.Grouping, UiText.Compare ),
-        .. FeatureEntries( ComparisonTools.Analysis, UiText.Compare ),
-        .. FeatureEntries( SourceTransformCommands.Options, UiText.Source ),
-        .. FeatureEntries( DocumentViewCommands.Wrap, UiText.Source ),
-        .. FeatureEntries( SourceCompletionCommands.Typing, UiText.Source ),
-        .. FeatureEntries( DocumentViewCommands.Preferences, UiText.View ),
-        .. FeatureEntries( DocumentViewCommands.Defaults, UiText.View ),
-        .. FeatureEntries( BookmarkCommands.Definitions, UiText.View, true ),
-        .. FeatureEntries( AnnotationCommands.Creation, UiText.RibbonAnnotations, true ),
-        new( "ink-pen", UiText.InkPenCommandTitle, UiText.RibbonAnnotations, Icon: "edit" ),
-        new( "ink-pencil", UiText.InkPencilCommandTitle, UiText.RibbonAnnotations, Icon: "edit" ),
-        new( "ink-marker", UiText.InkMarkerCommandTitle, UiText.RibbonAnnotations, Icon: "text-color" ),
-        new( "ink-eraser", UiText.InkEraserCommandTitle, UiText.RibbonAnnotations, Icon: "trash" ),
-        .. FeatureEntries( AnnotationCommands.Selection, UiText.RibbonAnnotations, true ),
-        .. FeatureEntries( AnnotationDisplayCommands.Visibility, UiText.RibbonAnnotations ),
-        .. FeatureEntries( AnnotationDisplayCommands.Margins, UiText.RibbonAnnotations ),
-        new( "source-page-previous", UiText.PreviousSourcePage, UiText.View, Icon: "previous" ),
-        new( "source-page-next", UiText.NextSourcePage, UiText.View, Icon: "next" ),
-        new( "source-page-go", ReadingText.GoToSourcePage, UiText.View, Icon: "page-anchor" ),
-        new( "contents-back", UiText.ContentsBack, UiText.View, Icon: "previous" ),
-        new( "contents-forward", UiText.ContentsForward, UiText.View, Icon: "next" ),
-        new( "reading-clean", UiText.RibbonCleanScreen, UiText.RibbonReading, Icon: "fit-width" ),
-        .. FeatureEntries( ReadingNavigationCommands.Definitions, UiText.RibbonReading ),
-        .. PanelEntries( PanelLayoutCommands.Inspector, UiText.Panels ),
-        .. PanelEntries( PanelLayoutCommands.Columns, UiText.Workspace ),
+        .. Groups.Entries( SourceTransformCommands.Tags, UiText.EPUB ),
+        .. Groups.Entries( PdfCommands.Verification, UiText.Compare ),
+        .. Groups.Entries( PdfCommands.Reference, UiText.PDF ),
+        .. Groups.Entries( PdfCommands.Clear, UiText.PDF ),
+        .. Groups.Entries( ChangeQueueCommands.Grouping, UiText.Compare ),
+        .. Groups.Entries( ComparisonTools.Analysis, UiText.Compare ),
+        .. Groups.Entries( SourceTransformCommands.Options, UiText.Source ),
+        .. Groups.Entries( DocumentViewCommands.Wrap, UiText.Source ),
+        .. Groups.Entries( SourceCompletionCommands.Typing, UiText.Source ),
+        .. Groups.Entries( DocumentViewCommands.Preferences, ShellText.View ),
+        .. Groups.Entries( DocumentViewCommands.Defaults, ShellText.View ),
+        .. Groups.Entries( BookmarkCommands.Definitions, ShellText.View, true ),
+        .. Groups.Entries( AnnotationCommands.Creation, ReadingText.RibbonAnnotations, true ),
+        .. Groups.Entries( InkCommands.Definitions, ReadingText.RibbonAnnotations ),
+        .. Groups.Entries( AnnotationCommands.Selection, ReadingText.RibbonAnnotations, true ),
+        .. Groups.Entries( AnnotationDisplayCommands.Visibility, ReadingText.RibbonAnnotations ),
+        .. Groups.Entries( AnnotationDisplayCommands.Margins, ReadingText.RibbonAnnotations ),
+        .. Groups.Entries( SourcePageCommands.Definitions, ShellText.View ),
+        .. Groups.Entries( BookNavigationCommands.History, ShellText.View ),
+        .. Groups.Entries( ReadingNavigationCommands.Definitions, ReadingText.RibbonReading ),
+        .. Groups.Inspector,
+        .. Groups.Columns,
         new( "split-scroll-link", UiText.ToggleCodeAndDesignLinkedScrolling, UiText.Synchronization, Icon: "link" ),
         .. SyncCommands.Alignment.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Synchronization, SyncShortcut( command.Id ), Icon: command.Icon ) ),
-        .. FileEntries( ProjectFileCommands.Before, UiText.Compare ),
-        .. FileEntries( ProjectFileCommands.After, UiText.File, CommandTone.Accent ),
-        .. FileEntries( ProjectFileCommands.Reference, UiText.Compare, CommandTone.Danger ),
-        new( "application-menu", UiText.ApplicationMenu, UiText.File, new( Key.F, ShortcutKeys.Alt ), Icon: "folder" ),
-        new( "new-project", UiText.NewProject, UiText.File, Icon: "plus" ),
-        new( "close-project", UiText.CloseProject, UiText.File, Icon: "close" ),
-        new( "save-project-as", UiText.SaveProjectAs, UiText.File, Icon: "save" ),
-        new( "revert-project", UiText.RevertProject, UiText.File, Icon: "restore" ),
-        new( "project-properties", UiText.ProjectProperties, UiText.File, Icon: "metadata" ),
-        .. FileEntries( ProjectFileCommands.Project, UiText.File ),
+        .. Groups.OpenOriginal,
+        .. Groups.OpenRevision,
+        .. Groups.OpenReference,
+        new( "application-menu", ShellText.ApplicationMenu, UiText.File, new( Key.F, ShortcutKeys.Alt ), Icon: "folder" ),
+        .. Groups.Entries( ProjectLifecycleCommands.Definitions, UiText.File ),
+        .. Groups.Project,
         .. AutomationCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.WorkspaceAutomationTitle, Icon: command.Icon ) ),
-        .. FeatureEntries( LayoutCommands.Editing, UiText.Workspace ),
-        new( "maximize-editor", UiText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
-        new( "split-document-right", UiText.SplitRight, UiText.Workspace, Icon: "split" ),
-        new( "split-document-down", UiText.SplitDown, UiText.Workspace, Icon: "split" ),
-        new( "close-document-split", UiText.CloseSecondView, UiText.Workspace, Icon: "close" ),
-        new( "float-document", UiText.FloatDocument, UiText.Workspace, Icon: "document" ),
-        new( "redock-document", UiText.RedockDocument, UiText.Workspace, Icon: "dock" ),
-        .. FeatureEntries( LayoutCommands.Comparison, UiText.Workspace ),
+        .. Groups.Editing,
+        new( "maximize-editor", DocumentSurfacesText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
+        .. Groups.Entries( DocumentPaneCommands.Definitions, UiText.Workspace ),
+        .. Groups.Comparison,
         .. StudioWorkspaces.Definitions,
-        .. FeatureEntries( LayoutCommands.TwoSources, UiText.Compare ),
+        .. Groups.TwoSources,
         new( "swap-text-panes", UiText.SwapTextPanes, UiText.Compare, Icon: "sync", RefreshOnContentChange: true ),
         .. ReferenceSourceCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.Compare, Icon: "layers" ) ),
-        .. FeatureEntries( LayoutCommands.ThreeSources, UiText.Compare ),
-        .. FeatureEntries( ComparisonTools.Appearance, UiText.Compare ),
-        .. FeatureEntries( DocumentViewCommands.Editors, UiText.View ),
-        .. FeatureEntries( DocumentFlowCommands.Layout, UiText.View ),
-        .. FeatureEntries( ComparisonCommands.Normalization, UiText.Compare ),
-        .. FeatureEntries( ComparisonCommands.Content, UiText.Compare ),
+        .. Groups.ThreeSources,
+        .. Groups.Entries( ComparisonTools.Appearance, UiText.Compare ),
+        .. Groups.Entries( DocumentViewCommands.Editors, ShellText.View ),
+        .. Groups.Entries( DocumentFlowCommands.Layout, ShellText.View ),
+        .. Groups.Entries( ComparisonCommands.Normalization, UiText.Compare ),
+        .. Groups.Entries( ComparisonCommands.Content, UiText.Compare ),
         .. ChangeQueueCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Compare, ChangeShortcut( command.Id ), Tone: CommandTone.Accent, Icon: command.Icon ) ),
-        .. FeatureEntries( ChangeQueueCommands.Skipping, UiText.Compare ),
-        .. FeatureEntries( PdfCommands.Sources, UiText.Compare ),
-        .. FileEntries( ProjectFileCommands.Remove, UiText.Compare ),
-        .. FeatureEntries( ComparisonCommands.Differences, UiText.Compare ),
-        .. FeatureEntries( ReviewCommands.Selection, UiText.Compare ),
-        .. FeatureEntries( ComparisonTools.Reports, UiText.Compare ),
-        .. FeatureEntries( ApparatusCommands.Removal, UiText.Footnote, true ),
-        .. FeatureEntries( ApparatusCommands.Numbering, UiText.Footnote ),
-        .. FeatureEntries( ContentsCommands.Pages, UiText.EPUB, true ),
-        .. FeatureEntries( PackageCommands.Assets, UiText.EPUB ),
+        .. Groups.Entries( ChangeQueueCommands.Skipping, UiText.Compare ),
+        .. Groups.Entries( PdfCommands.Sources, UiText.Compare ),
+        .. Groups.RemoveSources,
+        .. Groups.Entries( ComparisonCommands.Differences, UiText.Compare ),
+        .. Groups.Entries( ReviewCommands.Selection, UiText.Compare ),
+        .. Groups.Entries( ComparisonTools.Reports, UiText.Compare ),
+        .. Groups.Entries( ApparatusCommands.Removal, UiText.Footnote, true ),
+        .. Groups.Entries( ApparatusCommands.Numbering, UiText.Footnote ),
+        .. Groups.Entries( ContentsCommands.Pages, UiText.EPUB, true ),
+        .. Groups.Entries( PackageCommands.Assets, UiText.EPUB ),
         new( "rename-book-design", UiText.RibbonRenameBookDesign, UiText.Design, Icon: "edit" ),
         new( "export-book-design", UiText.RibbonExportBookDesign, UiText.Design, Icon: "upload" ),
         new( "import-book-design", FormattingText.RibbonImportBookDesign, UiText.Design, Icon: "download" ),
         new( "table-from-clipboard", RichContentText.RibbonTableFromClipboard, ControlsText.Insert, Icon: "table", RefreshOnContentChange: true ),
-        .. FeatureEntries( ApparatusCommands.Endnotes, ControlsText.Insert, true ),
-        new( "next-note", UiText.RibbonNextNote, UiText.RibbonReferences, Icon: "next", RefreshOnContentChange: true ),
-        new( "previous-note", UiText.RibbonPreviousNote, UiText.RibbonReferences, Icon: "previous", RefreshOnContentChange: true ),
-        .. FeatureEntries( LinkCommands.References, ControlsText.Insert ),
-        .. FeatureEntries( ApparatusCommands.Entries, ControlsText.Insert, true ),
-        new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
-        new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, Icon: "restore" ),
+        .. Groups.Entries( ApparatusCommands.Endnotes, ControlsText.Insert, true ),
+        .. Groups.Entries( BookNavigationCommands.References, UiText.RibbonReferences, true ),
+        .. Groups.Entries( LinkCommands.References, ControlsText.Insert ),
+        .. Groups.Entries( ApparatusCommands.Entries, ControlsText.Insert, true ),
+        new( "book-colors", FormattingText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
+        new( "use-design-colors", FormattingText.RibbonUseDesignColors, UiText.Design, Icon: "restore" ),
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, Icon: "edit" ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, Icon: "restore" ),
-        .. FeatureEntries( ChangeQueueCommands.Reset, UiText.Compare ),
+        .. Groups.Entries( ChangeQueueCommands.Reset, UiText.Compare ),
         .. ReviewCommands.Acceptance.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Compare, Tone: CommandTone.Success, Icon: command.Icon ) ),
-        .. FeatureEntries( ReviewCommands.Corrections, UiText.Compare ),
-        .. DraftEntries( DraftCommands.History, UiText.Edit ),
-        new( "history", UiText.History, UiText.Edit, Icon: "history" ),
-        .. FeatureEntries( DraftCommands.List, UiText.Source ),
-        .. DraftEntries( DraftCommands.Commit, UiText.EPUB ),
-        .. FeatureEntries( DraftCommands.Reset, UiText.EPUB, true ),
+        .. Groups.Entries( ReviewCommands.Corrections, UiText.Compare ),
+        .. Groups.DraftHistory,
+        new( "history", ShellText.History, UiText.Edit, Icon: "history" ),
+        .. Groups.DraftList,
+        .. Groups.DraftCommit,
+        .. Groups.DraftReset,
         new( "validation", UiText.ValidateCommittedRevision, UiText.EPUB, Tone: CommandTone.Success, Icon: "validation" ),
         new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
         .. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( command.Id,
@@ -268,51 +210,33 @@ internal static class StudioCommandCatalog
         .. ValidationCategoryMenu.Definitions(),
         .. ValidationRunCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), ControlsText.Validation, Icon: command.Icon ) ),
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
-        .. FeatureEntries( PackageCommands.Description, UiText.EPUB ),
-        .. FeatureEntries( ContentsCommands.Editing, UiText.EPUB, true ),
-        .. FeatureEntries( ContentsCommands.Structure, UiText.EPUB ),
-        .. FeatureEntries( ContentsCommands.Generation, UiText.EPUB, true ),
+        .. Groups.Entries( PackageCommands.Description, UiText.EPUB ),
+        .. Groups.Entries( ContentsCommands.Editing, UiText.EPUB, true ),
+        .. Groups.Entries( ContentsCommands.Structure, UiText.EPUB ),
+        .. Groups.Entries( ContentsCommands.Generation, UiText.EPUB, true ),
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
-        .. FeatureEntries( EpubFileCommands.Files, UiText.EPUB ),
-        .. FeatureEntries( StyleCommands.Editing, FormattingText.Styles ),
-        new( "paragraph-properties", FormattingText.DirectParagraphFormatting, UiText.Paragraph, Icon: "settings" ),
-        .. FeatureEntries( StyleCommands.Library, FormattingText.Styles ),
-        .. FeatureEntries( SourceCompletionCommands.Styles, UiText.EPUB, true ),
-        .. PanelEntries( PanelFocusCommands.Navigation, UiText.Panels ),
-        new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),
-        new( "show-notes", UiText.RibbonShowNotes, UiText.RibbonReferences, Icon: "list" ),
-        .. FeatureEntries( DocumentTabCommands.Pinning, UiText.Workspace ),
-        new( "layout-save-as", UiText.SaveCurrentLayoutCommand, UiText.Workspace, Icon: "save" ),
-        new( "layout-manage", UiText.ManageLayoutsCommand, UiText.Workspace, Icon: "settings" ),
-        new( "workspace-customize", UiText.CustomizeRibbonCommand, UiText.Workspace, Icon: "panels" ),
-        new( "workspace-import", UiText.ImportWorkspaceCommand, UiText.Workspace, Icon: "open" ),
-        new( "workspace-export", UiText.ExportWorkspaceCommand, UiText.Workspace, Icon: "save" ),
-        .. PanelEntries( PanelLayoutCommands.Outline, UiText.Panels ),
-        .. PanelEntries( PanelFocusCommands.Tools, UiText.Panels ),
-        .. PanelEntries( PanelLayoutCommands.Panels, UiText.Panels ),
-        new( "theme-light", UiText.LightTheme, UiText.Appearance, Icon: "light" ),
-        new( "theme-dark", UiText.DarkTheme, UiText.Appearance, Icon: "dark" ),
-        new( "theme-graphite", UiText.Graphite, UiText.Appearance, Icon: "dark" ),
-        new( "theme-warm-light", UiText.WarmLight, UiText.Appearance, Icon: "light" ),
-        new( "theme-system", UiText.SystemTheme, UiText.Appearance, Icon: "system-theme" ),
-        new( "paper-theme", UiText.ToggleDarkDocumentPaper, UiText.Appearance ),
-        new( "interface-language-system", UiText.SystemInterfaceLanguage, UiText.InterfaceLanguageTitle ),
-        new( "interface-language-english", UiText.EnglishInterfaceLanguage, UiText.InterfaceLanguageTitle ),
-        new( "interface-language-serbian", UiText.SerbianInterfaceLanguage, UiText.InterfaceLanguageTitle ),
-        new( "interface-language-serbian-cyrillic", UiText.SerbianCyrillicInterfaceLanguage, UiText.InterfaceLanguageTitle ),
-        .. PanelEntries( PanelLayoutCommands.Ribbon, UiText.View ),
-        .. FeatureEntries( PdfCommands.Pages, UiText.PDF ),
-        .. FeatureEntries( SyncCommands.Scrolling, UiText.Sync ),
-        .. FeatureEntries( PdfCommands.Tools, UiText.PDF ),
-        .. FeatureEntries( PdfCommands.RemoveAnchors, UiText.PDF ),
+        .. Groups.Entries( EpubFileCommands.Files, UiText.EPUB ),
+        .. Groups.Entries( StyleCommands.Editing, FormattingText.Styles ),
+        new( "paragraph-properties", FormattingText.DirectParagraphFormatting, ControlsText.Paragraph, Icon: "settings" ),
+        .. Groups.Entries( StyleCommands.Library, FormattingText.Styles ),
+        .. Groups.Entries( SourceCompletionCommands.Styles, UiText.EPUB, true ),
+        .. Groups.Navigation,
+        .. Groups.Entries( BookNavigationCommands.BookPanel, ShellText.Panels ),
+        .. Groups.Entries( BookNavigationCommands.NotesPanel, UiText.RibbonReferences ),
+        .. Groups.Entries( DocumentTabCommands.Pinning, UiText.Workspace ),
+        .. WorkspaceManagementMenu.Definitions( UiText.Workspace ),
+        .. Groups.PanelActions,
+        .. Groups.Entries( PdfCommands.Pages, UiText.PDF ),
+        .. Groups.Entries( SyncCommands.Scrolling, ReviewText.Sync ),
+        .. Groups.Entries( PdfCommands.Tools, UiText.PDF ),
+        .. Groups.Entries( PdfCommands.RemoveAnchors, UiText.PDF )
     ];
 
-    /// <summary>The emphasis of every control placed for a command; commands outside the catalog are neutral.</summary>
-    internal static CommandTone ToneOf( string id ) => Definitions.FirstOrDefault( definition => definition.Id == id )?.Tone ?? CommandTone.Neutral;
+    internal static CommandDefinition? Find( string id ) => Definitions.FirstOrDefault( definition => definition.Id == id );
 
     /// <summary>
     /// Ribbon, header and inspector controls placed for features that are not implemented yet. Startup verification
     /// rejects any other placement without a handler and requires removing an ID here once its feature registers one.
     /// </summary>
-    internal static readonly ImmutableHashSet<string> PendingPlacements = [];
+    internal static ImmutableHashSet<string> PendingPlacements => [];
 }

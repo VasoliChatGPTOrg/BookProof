@@ -1,0 +1,272 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
+
+namespace Vipl.BookProof.Navigation;
+
+/// <summary>Finds the places of one Search Everywhere category, or of all of them, for a query; it owns its own debounce.</summary>
+public delegate Task<IReadOnlyList<PlaceMatch>> PlaceSearch( string query, SearchCategory category, CancellationToken ct );
+
+/// <summary>
+/// Command search, and with a place search Search Everywhere: one query lists commands first and then text, structure, file and
+/// change matches, filtered by a category strip that keeps the query. Enter runs a command or returns the chosen place.
+/// </summary>
+public sealed class SearchPalette : DialogView
+{
+    public TextBox Query { get; }
+    public ListBox Results { get; }
+    public TabStrip? Categories { get; }
+
+    /// <summary>The place search started by the latest query or category change.</summary>
+    public Task SearchTask { get; private set; } = Task.CompletedTask;
+
+    private readonly TextBlock _hint;
+    private readonly Func<string, IReadOnlyList<CommandMatch>> _commands;
+    private readonly PlaceSearch? _places;
+    private readonly LatestOperation _placeWork = new();
+
+    public SearchPalette( Func<string, IReadOnlyList<CommandMatch>> commands, PlaceSearch? places = null, SearchCategory category = SearchCategory.Actions, ImmutableArray<SearchCategory> categories = default )
+    {
+        _commands = commands;
+        _places = places;
+        CanResize = true;
+        Classes.Add( StudioClasses.CommandPaletteWindow );
+        Title = places is null ? NavigationText.SearchCommands2 : NavigationText.SearchEverywhere;
+
+        Query = Forms.Register( "CommandQuery", new TextBox
+        {
+            PlaceholderText = places is null ? NavigationText.SearchByCommandPanelOrStyle : NavigationText.SearchEverywherePrompt,
+            Classes = { StudioClasses.CommandPaletteQuery }
+        } );
+        AutomationProperties.SetName( Query, Title );
+        Results = Forms.Register( "CommandResults", new ListBox
+        {
+            ItemTemplate = new FuncDataTemplate<object>( BuildRow )
+        } );
+        AutomationProperties.SetName( Results, places is null ? NavigationText.MatchingCommands : NavigationText.SearchEverywhereResults );
+        _hint = Forms.Register( "CommandHint", new TextBlock
+        {
+            Classes = { StudioClasses.Muted },
+            TextWrapping = TextWrapping.Wrap
+        } );
+        var root = new Grid
+        {
+            RowDefinitions = new( "Auto,Auto,*,Auto" ),
+            Classes = { StudioClasses.CommandPaletteLayout }
+        };
+        root.Children.Add( Query );
+        if ( places is not null )
+        {
+            Categories = Forms.Register( "SearchCategories", CategoryStrip( category, categories.IsDefault ? [ .. Enum.GetValues<SearchCategory>() ] : categories ) );
+            Categories.SelectionChanged += ( _, _ ) => Refresh();
+            Place( root, Categories, 1 );
+        }
+
+        Place( root, Results, 2 );
+        Place( root, _hint, 3 );
+        Content = root;
+        Query.TextChanged += ( _, _ ) => Refresh();
+        Results.DoubleTapped += ( _, _ ) => Choose();
+        Opened += ( _, _ ) =>
+        {
+            Query.Focus();
+            Query.SelectAll();
+        };
+        Refresh();
+    }
+
+    public SearchCategory Category => ( Categories?.SelectedItem as TabStripItem )?.Tag is SearchCategory category ? category : SearchCategory.Actions;
+
+    private static TabStrip CategoryStrip( SearchCategory selected, ImmutableArray<SearchCategory> categories )
+    {
+        var strip = new TabStrip();
+        AutomationProperties.SetName( strip, NavigationText.SearchCategories );
+        foreach ( var category in categories )
+        {
+            strip.Items.Add( new TabStripItem
+            {
+                Content = SearchEverywhere.CategoryName( category ),
+                Tag = category
+            } );
+        }
+
+        strip.SelectedIndex = Math.Max( 0, categories.IndexOf( selected ) );
+        return strip;
+    }
+
+    public void HandleKeyDown( KeyEventArgs e )
+    {
+        switch ( e )
+        {
+            case { Key: Key.Escape }:
+                e.Handled = true;
+                Close();
+                break;
+            case { Key: Key.Enter }:
+                e.Handled = true;
+                Choose();
+                break;
+            case { Key: Key.Tab } when Categories is not null && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
+                // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
+                e.Handled = true;
+                var count = Categories.ItemCount;
+                Categories.SelectedIndex = ( Categories.SelectedIndex + ( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? count - 1 : 1 ) ) % count;
+                break;
+            case { Key: Key.Down or Key.Up } when Query.IsKeyboardFocusWithin:
+                e.Handled = true;
+                Results.Focus();
+                Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+                break;
+        }
+    }
+
+    /// <summary>Lists matching commands at once and starts the place search of the query; a later query cancels it.</summary>
+    private void Refresh()
+    {
+        if ( IsClosed )
+            return;
+        var query = Query.Text ?? "";
+        var category = Category;
+        var commands = category switch
+        {
+            SearchCategory.Actions => _commands( query ),
+            SearchCategory.All when query.Length == 0 => _commands( query ),
+            SearchCategory.All => [ .. _commands( query ).Take( SearchEverywhere.GroupPreviewLimit ) ],
+            _ => []
+        };
+        Show( commands, [] );
+        _placeWork.Cancel();
+        if ( _places is null || category == SearchCategory.Actions || string.IsNullOrWhiteSpace( query ) )
+        {
+            SearchTask = Task.CompletedTask;
+            return;
+        }
+
+        _hint.Text = NavigationText.SearchEverywhereSearching;
+        SearchTask = LoadPlacesAsync( commands, query, category, _placeWork.Begin() );
+    }
+
+    private async Task LoadPlacesAsync( IReadOnlyList<CommandMatch> commands, string query, SearchCategory category, LatestOperation.Ticket operation )
+    {
+        using var lifetime = operation;
+        try
+        {
+            var places = await _places!( query, category, operation.Token );
+            if ( operation.IsCurrent )
+            {
+                Show( commands, places );
+            }
+        }
+        catch ( OperationCanceledException )
+        {
+        }
+    }
+
+    private void Show( IReadOnlyList<CommandMatch> commands, IReadOnlyList<PlaceMatch> places )
+    {
+        object[] results = [ .. commands, .. places ];
+        Results.ItemsSource = results;
+        Results.SelectedIndex = Results.ItemCount > 0 ? 0 : - 1;
+        _hint.Text = ( Results.ItemCount, _places ) switch
+        {
+            ( 0, null ) => NavigationText.NoMatchingCommands,
+            ( 0, _ ) => NavigationText.SearchEverywhereNoResults,
+            ( _, null ) => NavigationText.EnterRunsTheSelectedCommandEscCloses,
+            _ => NavigationText.SearchEverywhereHint
+        };
+    }
+
+    private void Choose()
+    {
+        switch ( Results.SelectedItem )
+        {
+            case CommandMatch { DisabledReason: { } reason }:
+                _hint.Text = reason;
+                break;
+            case CommandMatch command:
+                Close( command.Id );
+                break;
+            case PlaceMatch place:
+                Close( place );
+                break;
+        }
+    }
+
+    private static Control BuildRow( object? item, INameScope _ ) => item switch
+    {
+        CommandMatch command => ResultRow( command.Icon,
+            command.Title,
+            command.DisabledReason ?? command.Category,
+            command.Checked is { } enabled ? enabled ? ControlsText.On : ControlsText.Off : command.Shortcut,
+            command.DisabledReason is not null ),
+        PlaceMatch place => ResultRow( PlaceIcon( place.Category ), place.Title, place.Detail, SearchEverywhere.CategoryName( place.Category ), false ),
+        _ => new TextBlock()
+    };
+
+    private static string PlaceIcon( SearchCategory category ) => category switch
+    {
+        SearchCategory.Structure => "outline",
+        SearchCategory.Files => "folder",
+        SearchCategory.Changes => "compare",
+        _ => "document"
+    };
+
+    private static Grid ResultRow( string? icon, string title, string detail, string? trailing, bool unavailable )
+    {
+        var row = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*,Auto" ),
+            Classes = { StudioClasses.CommandPaletteRow }
+        };
+        var glyph = icon is not null ? Glyph( icon ) : new Viewbox();
+        glyph.Classes.Add( StudioClasses.CommandPaletteIcon );
+        row.Children.Add( glyph );
+        row.Classes.Set( StudioClasses.CommandUnavailable, unavailable );
+
+        // An unavailable command stays listed with its reason but is disabled, so it reads and is announced as such.
+        row.IsEnabled = !unavailable;
+        Place( row,
+            new StackPanel
+            {
+                Classes = { StudioClasses.CommandPaletteText },
+                Children =
+                {
+                    new TextBlock
+                {
+                    Text = title,
+                    FontWeight = FontWeight.SemiBold,
+                    TextTrimming = TextTrimming.CharacterEllipsis
+                },
+                    new TextBlock
+                {
+                    Text = detail,
+                    Classes = { StudioClasses.Muted },
+                    TextWrapping = TextWrapping.Wrap
+                }
+                }
+            },
+            0,
+            1 );
+        Place( row, new TextBlock
+        {
+            Text = trailing ?? "",
+            Classes = { StudioClasses.Muted, StudioClasses.CommandPaletteShortcut },
+            VerticalAlignment = VerticalAlignment.Center
+        }, 0, 2 );
+        return row;
+    }
+
+    protected override void Dispose( bool disposing )
+    {
+        if ( disposing && !IsClosed )
+        {
+            _placeWork.Dispose();
+        }
+
+        base.Dispose( disposing );
+    }
+}

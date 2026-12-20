@@ -31,7 +31,7 @@ public sealed class ResourcePreview : IDisposable
     private static ResourcePreview ImagePreview( ImmutableArray<byte> bytes )
     {
         // The preview owns the image once it exists; until then a failure releases it.
-        var image = DesignImages.Decode( bytes );
+        var image = DisplayImage.Decode( bytes );
         try
         {
             if ( image is null )

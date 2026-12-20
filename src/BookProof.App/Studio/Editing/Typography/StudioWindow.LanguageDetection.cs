@@ -2,11 +2,11 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task DetectLanguageAsync() => RunContentDialogAsync( SourceLanguageCommands.Detect,
+    private Task DetectLanguageAsync() => ContentEdits.RunDialogAsync( SourceLanguageCommands.Detect,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var candidate = await DescribeContentAsync( input, work, SourceLanguageDetection.Inspect );
+        var candidate = await SourceContentEdits.DescribeAsync( input, work, SourceLanguageDetection.Inspect );
         if ( !Current() )
             return;
         var canApply = context.Profile.AllowedElements.Contains( HtmlTags.Span ) && SourceLanguage.AllowsAttributes( context.Profile );
@@ -14,14 +14,14 @@ public sealed partial class StudioWindow
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
+            GlobalStatus.Text = SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
             return;
         }
         var range = input.Range;
         var result = await Session.ApplyDetectedLanguageAsync( input.Source.Buffer, range.Anchor, range.Active, tag, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.DetectedLanguageApplied );
+        await ContentEdits.ShowTransactionAsync( input, result, UiText.DetectedLanguageApplied );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 }

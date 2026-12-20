@@ -97,12 +97,12 @@ internal sealed partial class GuiSuite
             var first = studio.State.ActivePath;
             Check( studio.DocumentTabs.ItemCount >= 2 && first is not null, "The navigation book did not open two document tabs" );
             KeyStroke( studio, Key.PageDown, command, PhysicalKey.PageDown, null );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             var second = studio.State.ActivePath;
             Check( second is not null && second != first && studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Path: var shown } } && shown == second,
                 "The command key with Page Down did not open the next document tab" );
             KeyStroke( studio, Key.PageUp, command, PhysicalKey.PageUp, null );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ActivePath == first, "The command key with Page Up did not return to the previous document tab" );
 
             var ribbonIndex = studio.Ribbon.SelectedIndex;
@@ -140,8 +140,9 @@ internal sealed partial class GuiSuite
             Check( windows.IsCommand( KeyModifiers.Control ) && !windows.IsCommand( KeyModifiers.Meta ) && mac.IsCommand( KeyModifiers.Meta ) && !mac.IsCommand( KeyModifiers.Control ) );
 
             var native = ShortcutConvention.Current;
-            Check( CommandRouter.Shortcut( Press( Key.S, native.CommandKey ) ) == "save", "The platform command key with S does not save" );
-            Check( CommandRouter.Shortcut( Press( Key.S, native.MacOS ? KeyModifiers.Control : KeyModifiers.Meta ) ) is null, "The non-command modifier with S still runs a command" );
+            var router = new CommandRouter( () => null, () => StudioCommandCatalog.Definitions );
+            Check( router.Shortcut( Press( Key.S, native.CommandKey ) ) == "save", "The platform command key with S does not save" );
+            Check( router.Shortcut( Press( Key.S, native.MacOS ? KeyModifiers.Control : KeyModifiers.Meta ) ) is null, "The non-command modifier with S still runs a command" );
             var saveShortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "save" ).Shortcut!.ToString();
             Check( saveShortcut == native.Describe( Key.S, ShortcutKeys.Command ) && !saveShortcut.Contains( '/' ), saveShortcut );
 

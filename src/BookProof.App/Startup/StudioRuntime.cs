@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -19,6 +20,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ApplicationMenuLayout ApplicationMenu { get; }
     internal RibbonContributions Ribbons { get; }
     internal StudioWorkspaces Workspaces { get; }
+    internal ImmutableArray<CustomWorkspace> WorkspaceTemplates { get; }
     internal StudioOptions Options { get; }
     internal ReviewAnalysis Analysis { get; }
     internal FindingsRegistry Findings { get; }
@@ -33,6 +35,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IExternalLinks ExternalLinks { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
+    internal IReadOnlyList<IPresentationCommands> PresentationCommands { get; }
     internal ReadingPreferenceStore Reading { get; }
     internal RecentWorkspaceFiles RecentFiles { get; }
     internal NamedLayoutStore NamedLayouts { get; }
@@ -44,10 +47,10 @@ internal sealed class StudioRuntime : IDisposable
     internal PaperFavorites PaperFavorites { get; }
 #if BOOKPROOF_REFERENCES
     internal LocalReferenceLibrary LocalReferences { get; }
-    internal IReferenceDialogs ReferenceDialogs { get; }
+    internal IReferenceDialogs<Window> ReferenceDialogs { get; }
 #endif
 #if BOOKPROOF_ZOTERO
-    internal IZoteroDialogs ZoteroDialogs { get; }
+    internal IZoteroDialogs<Window> ZoteroDialogs { get; }
     internal ReferenceProviders ReferenceProviders { get; }
 #endif
     internal PersonalProofingDictionary PersonalDictionary { get; }
@@ -67,6 +70,7 @@ internal sealed class StudioRuntime : IDisposable
         ApplicationMenu = provider.GetRequiredService<ApplicationMenuLayout>();
         Ribbons = provider.GetRequiredService<RibbonContributions>();
         Workspaces = new( provider.GetServices<WorkspaceDescriptor>() );
+        WorkspaceTemplates = WorkspaceLibrary.Templates( provider.GetServices<CustomWorkspace>(), Workspaces.Contains );
         Options = provider.GetRequiredService<IOptions<StudioOptions>>().Value;
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
         Findings = provider.GetRequiredService<FindingsRegistry>();
@@ -80,6 +84,7 @@ internal sealed class StudioRuntime : IDisposable
         ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
         ExternalLinks = provider.GetRequiredService<IExternalLinks>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
+        PresentationCommands = [ .. provider.GetServices<IPresentationCommands>() ];
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
@@ -89,10 +94,10 @@ internal sealed class StudioRuntime : IDisposable
         PaperFavorites = provider.GetRequiredService<PaperFavorites>();
 #if BOOKPROOF_REFERENCES
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
-        ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs>();
+        ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs<Window>>();
 #endif
 #if BOOKPROOF_ZOTERO
-        ZoteroDialogs = provider.GetRequiredService<IZoteroDialogs>();
+        ZoteroDialogs = provider.GetRequiredService<IZoteroDialogs<Window>>();
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
 #endif
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
@@ -131,8 +136,10 @@ internal sealed class StudioRuntime : IDisposable
 
     private static ServiceProvider Compose( IConfiguration configuration, ReviewAnalysis? analysis, Action<IServiceCollection>? configure )
     {
+        ManagedStyles.Register();
+        ReviewEdits.Register();
         var services = new ServiceCollection();
-        services.AddSingleton<IConfiguration>( configuration );
+        services.AddSingleton( configuration );
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )
             .Validate( options => options.IsValid, UiText.InvalidConfiguration );
         if ( analysis is not null )
@@ -141,8 +148,7 @@ internal sealed class StudioRuntime : IDisposable
         }
         services.AddSingleton<DocumentSearch>();
         DocumentPlaceSearch.Register( services );
-        DocumentStatusFields.Register( services );
-        services.AddSingleton<ICrashReports, LocalCrashReports>();
+        services.AddSingleton<ICrashReports>( CrashReporting.Reports );
         services.AddSingleton<CommandFailurePolicy>();
         services.AddSingleton<IDraftStyleScheduler, StudioDraftStyleScheduler>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
@@ -152,18 +158,12 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IStudioDialogs, StudioDialogs>();
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton<IExternalLinks, ExternalLinks>();
-        services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
-        services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
-        services.AddSingleton( provider => new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "reading.json" ) ) );
-        services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
-        services.AddSingleton( provider => new NamedLayoutStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "layouts.json" ) ) );
-        services.AddSingleton( provider => new CustomWorkspaceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "workspaces.json" ) ) );
-        services.AddSingleton( provider => new PrintProfileStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PrintProfileStore.SettingsFileName ) ) );
-        services.AddSingleton( provider => new RuleLibraryStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, RuleLibraryStore.SettingsFileName ) ) );
-        services.AddSingleton( provider => new PaperFavorites( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PaperFavorites.SettingsFileName ) ) );
-        services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
-        services.AddSingleton<InstalledSpellingDictionaries>();
+        FullStudioModules.Manifest.RegisterPreferences( services, Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
+        foreach ( var register in FullStudioModules.HostRegistrations )
+        {
+            register( services );
+        }
         return ModuleComposition.Build( services, FullStudioModules.Modules, configure );
     }
 

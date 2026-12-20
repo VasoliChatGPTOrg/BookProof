@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.Formatting;
 
@@ -53,7 +54,7 @@ internal static class StyleSeeds
         var indices = model.SelectedBlockIndices( range, paragraph.Index );
         if ( indices.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+            throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         }
 
         var catalog = BookStyles.Catalog( book );

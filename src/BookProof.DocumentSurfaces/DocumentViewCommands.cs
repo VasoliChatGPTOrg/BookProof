@@ -73,6 +73,15 @@ public sealed class DocumentViewCommands( Func<DocumentSurfacesSession?> current
         ( Design, "DesignView", "design" )
     ];
 
+    /// <summary>The editor a pane selects for one of the registered mode commands.</summary>
+    public static EditorView EditorFor( string id ) => id switch
+    {
+        Code => EditorView.Code,
+        Split => EditorView.Split,
+        Design => EditorView.Design,
+        _ => throw new ArgumentOutOfRangeException( nameof( id ) )
+    };
+
     public void Register<T>( CommandRegistry<T> router, DocumentViewActions actions ) where T : ICommandDeclaration
     {
         router.Register( Code, () => actions.SelectEditor( EditorView.Code ), () => EditorUnavailable( false ) );

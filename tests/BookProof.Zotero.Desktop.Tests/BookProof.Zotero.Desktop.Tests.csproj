@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../../src/BookProof.Zotero/BookProof.Zotero.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Zotero.Desktop" ProjectPath="../../src/BookProof.Zotero.Desktop/BookProof.Zotero.Desktop.csproj" />
+  </ItemGroup>
+</Project>

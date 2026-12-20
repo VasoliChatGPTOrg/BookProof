@@ -1,119 +1,304 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Synchronization.Tests;
 
-internal sealed class SynchronizationSuite : BookFixtureSuite
+public sealed class SynchronizationSuite : BookFixtureSuite
 {
-    internal async Task<int> RunAsync()
+    // #656 and #523. Layout scrolls must not interrupt an explicit jump or turn the follower into the leader.
+    [ Fact ]
+    public async Task OnlyLeaderInputChangesThePendingAlignment()
+    {
+        WaitingView view = new();
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
+        coordinator.BookMoved( BookSide.Original, true, false, false );
+        coordinator.BookMoved( BookSide.Revision, true, false, true );
+        Assert.Empty( coordinator.Reading );
+        Assert.Equal( 0, view.Cancellations );
+        coordinator.BookMoved( BookSide.Revision, true, false, false );
+        var pending = coordinator.Completion;
+        Assert.False( pending.IsCompleted );
+        Assert.True( coordinator.Reading[ BookSide.Revision ] );
+        coordinator.BookMoved( BookSide.Revision, false, true, false );
+        Assert.False( coordinator.Reading[ BookSide.Revision ] );
+        Assert.Null( view.Ended );
+        coordinator.BookMoved( BookSide.Revision, false, false, false );
+        Assert.Equal( BookSide.Revision, view.Ended );
+        coordinator.PdfMoved();
+        Assert.Equal( SyncPanes.Pdf, view.Active );
+        Assert.Equal( 4, view.Cancellations );
+        Assert.Same( pending, coordinator.Completion );
+        coordinator.Reset();
+        await pending;
+        Assert.Empty( coordinator.Reading );
+        Assert.Null( maps.Build );
+    }
+
+    // #656 and #523. A manual request takes precedence over a waiting scroll without losing the next locked update.
+    [ Fact( DisplayName = "A manual alignment supersedes the locked interval and reports the current refusal" ) ]
+    public async Task ManualAlignmentOverridesLock()
+    {
+        WaitingView view = new();
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
+        Assert.True( coordinator.ShouldFollow );
+        var automatic = coordinator.Start( false );
+        Assert.True( !automatic.IsCompleted && !coordinator.ShouldFollow );
+        view.Reason = "unavailable";
+        await coordinator.Start( true );
+        Assert.Equal( 1, view.Cancellations );
+        await automatic;
+        Assert.True( view.Last == ( view.Reason, true ) && maps.Build is null );
+        view.Reason = null;
+        Assert.True( coordinator.ShouldFollow );
+    }
+
+    // #656 and #523. The live Studio used to schedule these motions. Keep both in flight and
+    // report success only after the slower view settles, even if the PDF finished first.
+    [ Fact( DisplayName = "The plan waits for both followers and never renders an unchanged PDF page" ) ]
+    public async Task AwaitsBothFollowers()
+    {
+        FollowerView view = new();
+        SyncPlan plan = new( [ new( new( BookSide.Original, "one.xhtml" ), false ) ], 3, [] );
+        var result = plan.ApplyAsync( view, 0.25, true, CancellationToken.None );
+        Assert.True( view.Session.Project.PdfPage == 3 && view.Moves is [ ( 3, true ) ] );
+        Assert.True( view.BookPosition == ( "one.xhtml", 0.25, true ) );
+        view.Scan.SetResult();
+        Assert.False( result.IsCompleted );
+        view.Book.SetResult();
+        Assert.True( await result == view.Aligned );
+        Assert.True( await plan.ApplyAsync( view, 0.25, true, CancellationToken.None ) == view.Aligned );
+        Assert.Single( view.Moves );
+        view.Session.Workspace.SmoothSync = false;
+        SyncPlan next = new( [], 4, [ SyncNotice.NoOriginalAnchor, SyncNotice.NoRevisionAnchor ] );
+        Assert.Equal( "NoOriginalAnchor · NoRevisionAnchor", await next.ApplyAsync( view, 0, false, CancellationToken.None ) );
+        Assert.True( view.Moves is [ ( 3, true ), ( 4, false ) ] );
+    }
+
+    // #656 and #648. A book rebuild can replace the project synchronously. A later replacement
+    // during animation must also prevent an obsolete success message.
+    [ Fact( DisplayName = "Replacing the session while following a plan cannot move a new PDF or publish stale alignment" ) ]
+    public async Task RejectsStalePlan()
+    {
+        SyncPlan plan = new( [], 3, [] );
+        FollowerView rebuilt = new( true );
+        var original = rebuilt.Session;
+        rebuilt.Book.SetResult();
+        rebuilt.Scan.SetResult();
+        Assert.True( await plan.ApplyAsync( rebuilt, 0, false, CancellationToken.None ) is null );
+        Assert.True( !ReferenceEquals( original, rebuilt.Session ) && original.Project.PdfPage == 1 );
+        Assert.True( rebuilt.Session.Project.PdfPage == 1 && rebuilt.Moves.Count == 0 );
+        FollowerView moving = new();
+        var result = plan.ApplyAsync( moving, 0, false, CancellationToken.None );
+        moving.Session = new();
+        moving.Scan.SetResult();
+        moving.Book.SetResult();
+        Assert.True( await result is null && moving.Session.Project.PdfPage == 1 );
+    }
+
+    // #656 and #523. A second consumer shares the build, while changed PDF text or an explicit retirement replaces it.
+    [ Fact( DisplayName = "Navigation reuses the map until its book or PDF inputs change" ) ]
+    public async Task ReusesNavigationMap()
+    {
+        var book = await ChapterBook( ( "one.xhtml", "<p>One passage</p>" ) );
+        EditingSession session = new( new ReviewProject
+        {
+            After = book
+        } );
+        PdfTextLayer? layer = null;
+        using NavigationMapCache maps = new( () => session, () => layer, () => false );
+        var first = await maps.GetAsync( CancellationToken.None );
+        var build = maps.Build;
+        Assert.True( ReferenceEquals( first, await maps.GetAsync( CancellationToken.None ) ) && ReferenceEquals( build, maps.Build ) );
+        layer = new( [ "One passage" ] );
+        var second = await maps.GetAsync( CancellationToken.None );
+        Assert.False( ReferenceEquals( first, second ) );
+        var buffer = session.Open( BookSide.Revision, "one.xhtml" );
+        session.UpdateDraft( buffer, buffer.Draft.Replace( "One passage", "Another passage", StringComparison.Ordinal ) );
+        Assert.False( ReferenceEquals( second, await maps.GetAsync( CancellationToken.None ) ) );
+        maps.Retire();
+        Assert.True( maps.Build is null );
+    }
+
+    // #646 and #648. The workspace retains explicit and legacy settings together. Retirement stops all later writes.
+    [ Fact( DisplayName = "Modes and groups follow the active session and preserve legacy preferences" ) ]
+    public async Task PreservesLegacyPreferences()
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SynchronizationModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+        EditingSession session = new();
+        using var scope = new SessionScope<EditingSession>( factory, session );
+        var sync = scope.Find<SynchronizationSession>()!;
+        var state = session.Workspace;
+        sync.SelectMode( SynchronizationMode.Manual );
+        sync.SelectGroup( SyncPanes.Books );
+        Assert.True( state is { SyncMode: SynchronizationMode.Manual, SyncScrolling: false, SyncGroup: SyncPanes.Books, FollowPdf: false } );
+        sync.SelectMode( SynchronizationMode.Locked );
+        sync.SelectGroup( SyncPanes.All );
+        sync.ToggleSmoothing();
+        Assert.True( state is { SyncMode: SynchronizationMode.Locked, SyncScrolling: true, SyncGroup: SyncPanes.All, FollowPdf: true, SmoothSync: false } );
+        sync.Dispose();
+        sync.SelectMode( SynchronizationMode.Manual );
+        sync.SelectGroup( SyncPanes.Books );
+        sync.ToggleSmoothing();
+        Assert.True( state is { EffectiveSyncMode: SynchronizationMode.Locked, EffectiveSyncGroup: SyncPanes.All, SmoothSync: false } );
+        Assert.True( sync.Unavailable( SyncPanes.Original, SyncPanes.All, key => key ) is not null );
+    }
 
-        // #646 and #648. The workspace retains explicit and legacy settings together. Retirement stops all later writes.
-        await Test( "Modes and groups follow the active session and preserve legacy preferences",
-            () =>
+    // #646, #471 and #632. All menu choices have exact handlers. A refusal cannot invoke the on-demand task.
+    [ Fact( DisplayName = "Each keyboard and menu action selects its own mode or pane group and manual alignment awaits completion" ) ]
+    public async Task RoutesModeCommands()
+    {
+        SynchronizationMode? mode = null;
+        SyncPanes? group = null;
+        var smooth = false;
+        var calls = 0;
+        var reason = "busy";
+        TaskCompletionSource completion = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        SyncCommands commands = new( selected => mode = selected, panes => group = panes );
+        commands.Register( router, AlignAsync, () => reason, () => smooth = !smooth );
+        foreach ( var command in SyncCommands.Alignment.Concat( SyncCommands.Scrolling ) )
         {
-            EditingSession session = new();
-            using var scope = new SessionScope<EditingSession>( factory, session );
-            var sync = scope.Find<SynchronizationSession>()!;
-            var state = session.Workspace;
-            sync.SelectMode( SynchronizationMode.Manual );
-            sync.SelectGroup( SyncPanes.Books );
-            Check( state is { SyncMode: SynchronizationMode.Manual, SyncScrolling: false, SyncGroup: SyncPanes.Books, FollowPdf: false } );
-            sync.SelectMode( SynchronizationMode.Locked );
-            sync.SelectGroup( SyncPanes.All );
-            sync.ToggleSmoothing();
-            Check( state is { SyncMode: SynchronizationMode.Locked, SyncScrolling: true, SyncGroup: SyncPanes.All, FollowPdf: true, SmoothSync: false } );
-            sync.Dispose();
-            sync.SelectMode( SynchronizationMode.Manual );
-            sync.SelectGroup( SyncPanes.Books );
-            sync.ToggleSmoothing();
-            Check( state is { EffectiveSyncMode: SynchronizationMode.Locked, EffectiveSyncGroup: SyncPanes.All, SmoothSync: false } );
-            Check( sync.Unavailable( SyncPanes.Original, SyncPanes.All, key => key ) is not null );
-            return Task.CompletedTask;
-        } );
+            Assert.True( router.HasHandler( command.Id ) && !router.HasHandler( command.Id + "-next" ) );
+        }
 
-        // #646, #471 and #632. All menu choices have exact handlers. A refusal cannot invoke the on-demand task.
-        await Test( "Each keyboard and menu action selects its own mode or pane group and manual alignment awaits completion",
-            async () =>
+        await router.ExecuteAsync( "sync-manual" );
+        Assert.Equal( SynchronizationMode.Manual, mode );
+        await router.ExecuteAsync( "sync-locked" );
+        Assert.Equal( SynchronizationMode.Locked, mode );
+        await router.ExecuteAsync( "sync-books" );
+        Assert.Equal( SyncPanes.Books, group );
+        await router.ExecuteAsync( "sync-pdf-original" );
+        Assert.True( group == ( SyncPanes.Original | SyncPanes.Pdf ) );
+        await router.ExecuteAsync( "sync-pdf-revision" );
+        Assert.True( group == ( SyncPanes.Revision | SyncPanes.Pdf ) );
+        await router.ExecuteAsync( "sync-all" );
+        await router.ExecuteAsync( "sync-smooth" );
+        Assert.True( group == SyncPanes.All && smooth );
+        Assert.True( await router.ExecuteAsync( "sync-now" ) == reason && calls == 0 );
+        reason = null;
+        var request = router.ExecuteAsync( "sync-now" );
+        Assert.True( calls == 1 && !request.IsCompleted );
+        completion.SetResult();
+        Assert.True( await request is null );
+        return;
+        Task AlignAsync()
         {
-            SynchronizationMode? mode = null;
-            SyncPanes? group = null;
-            var smooth = false;
-            var calls = 0;
-            var reason = "busy";
-            TaskCompletionSource completion = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-            SyncCommands commands = new( selected => mode = selected, panes => group = panes );
-            commands.Register( router, AlignAsync, () => reason, () => smooth = !smooth );
-            foreach ( var command in SyncCommands.Alignment.Concat( SyncCommands.Scrolling ) )
+            calls ++;
+            return completion.Task;
+        }
+    }
+
+    // #646 and #477. Re-evaluate the leader, open panes and localized refusal each time the user changes a group.
+    [ Fact( DisplayName = "Only visible selected peers can follow the active pane" ) ]
+    public async Task ChecksVisiblePeers()
+    {
+        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SynchronizationModule() ] );
+        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        var book = await ChapterBook( ( "main.xhtml", "<p>Paragraph</p>" ) );
+        EditingSession session = new();
+        session.SetBook( BookSide.Revision, book );
+        using var scope = new SessionScope<EditingSession>( factory, session );
+        var sync = scope.Find<SynchronizationSession>()!;
+        sync.SelectGroup( SyncPanes.Revision | SyncPanes.Pdf );
+        Assert.Equal( "sr TheActivePaneIsOutsideTheVisibleSynchronizationGroup", sync.Unavailable( SyncPanes.Original, SyncPanes.All, key => "sr " + key ) );
+        Assert.Equal( "ShowAndLoadAtLeastTwoSelectedSourcesTo", sync.Unavailable( SyncPanes.Revision, SyncPanes.Books, key => key ) );
+        Assert.True( sync.Unavailable( SyncPanes.Revision, SyncPanes.All, key => key ) is null );
+        Assert.True( sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) is null );
+        sync.SelectGroup( SyncPanes.Books );
+        Assert.Equal( "TheActivePaneIsOutsideTheVisibleSynchronizationGroup", sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) );
+    }
+
+    // #646 and TD-67 (#523). Keep the semantic target even when the PDF lacks a resolvable marker or text.
+    [ Fact( DisplayName = "The planner reports missing targets per source without moving excluded panes" ) ]
+    public async Task ReportsUnavailableTargets()
+    {
+        var book = await ChapterBook( ( "source.xhtml", "<p id='anchor'>One passage</p>" ) );
+        var input = NavigationInput.Capture( book, [] );
+        using var map = new NavigationMap( input, input );
+        DocumentLocation leader = new( BookSide.Revision, "source.xhtml", "anchor" );
+        var all = SyncPlanner.Plan( map, SyncPanes.Revision, SyncPanes.All, leader, 1, new(), 2 );
+        Assert.True( all.Targets is [ { Location: { Side: BookSide.Original, Path: "source.xhtml" } } ] );
+        Assert.True( all.PdfPage is null && all.Messages is [ SyncNotice.NoPdfMarker ] );
+        var pair = SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.Pdf | SyncPanes.Revision, null, 1, new(), 2 );
+        Assert.True( pair.Targets.Count == 0 && pair.Messages is [ SyncNotice.NoRevisionAnchor ] );
+    }
+
+    private sealed class FollowerView( bool replaceOnMove = false ) : ISyncFollowers
+    {
+        public EditingSession Session { get; set; } = new();
+
+        public string Aligned => "Aligned";
+
+        internal TaskCompletionSource Book { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        internal TaskCompletionSource Scan { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        internal List<( int Page, bool Smooth )> Moves { get; } = [];
+        internal ( string Path, double Fraction, bool Reading )? BookPosition { get; private set; }
+
+        public string Describe( SyncNotice notice ) => notice.ToString();
+
+        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct )
+        {
+            if ( targets is [ var target ] )
             {
-                Check( router.HasHandler( command.Id ) && !router.HasHandler( command.Id + "-next" ) );
+                BookPosition = ( target.Location.Path, fraction, reading );
             }
 
-            await router.ExecuteAsync( "sync-manual" );
-            Check( mode == SynchronizationMode.Manual );
-            await router.ExecuteAsync( "sync-locked" );
-            Check( mode == SynchronizationMode.Locked );
-            await router.ExecuteAsync( "sync-books" );
-            Check( group == SyncPanes.Books );
-            await router.ExecuteAsync( "sync-pdf-original" );
-            Check( group == ( SyncPanes.Original | SyncPanes.Pdf ) );
-            await router.ExecuteAsync( "sync-pdf-revision" );
-            Check( group == ( SyncPanes.Revision | SyncPanes.Pdf ) );
-            await router.ExecuteAsync( "sync-all" );
-            await router.ExecuteAsync( "sync-smooth" );
-            Check( group == SyncPanes.All && smooth );
-            Check( await router.ExecuteAsync( "sync-now" ) == reason && calls == 0 );
-            reason = null;
-            var request = router.ExecuteAsync( "sync-now" );
-            Check( calls == 1 && !request.IsCompleted );
-            completion.SetResult();
-            Check( await request is null );
-            return;
-
-            Task AlignAsync()
+            if ( replaceOnMove )
             {
-                calls ++;
-                return completion.Task;
+                Session = new();
             }
-        } );
 
-        // #646 and #477. Re-evaluate the leader, open panes and localized refusal each time the user changes a group.
-        await Test( "Only visible selected peers can follow the active pane",
-            async () =>
-        {
-            var book = await ChapterBook( ( "main.xhtml", "<p>Paragraph</p>" ) );
-            EditingSession session = new();
-            session.SetBook( BookSide.Revision, book );
-            using var scope = new SessionScope<EditingSession>( factory, session );
-            var sync = scope.Find<SynchronizationSession>()!;
-            sync.SelectGroup( SyncPanes.Revision | SyncPanes.Pdf );
-            Check( sync.Unavailable( SyncPanes.Original, SyncPanes.All, key => "sr " + key ) == "sr TheActivePaneIsOutsideTheVisibleSynchronizationGroup" );
-            Check( sync.Unavailable( SyncPanes.Revision, SyncPanes.Books, key => key ) == "ShowAndLoadAtLeastTwoSelectedSourcesTo" );
-            Check( sync.Unavailable( SyncPanes.Revision, SyncPanes.All, key => key ) is null );
-            Check( sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) is null );
-            sync.SelectGroup( SyncPanes.Books );
-            Check( sync.Unavailable( SyncPanes.Pdf, SyncPanes.All, key => key ) == "TheActivePaneIsOutsideTheVisibleSynchronizationGroup" );
-        } );
+            return [ Book.Task ];
+        }
 
-        // #646 and TD-67 (#523). Keep the semantic target even when the PDF lacks a resolvable marker or text.
-        await Test( "The planner reports missing targets per source without moving excluded panes",
-            async () =>
+        public Task MovePdfAsync( int page, bool smooth, CancellationToken ct )
         {
-            var book = await ChapterBook( ( "source.xhtml", "<p id='anchor'>One passage</p>" ) );
-            var input = NavigationInput.Capture( book, [] );
-            using var map = new NavigationMap( input, input );
-            DocumentLocation leader = new( BookSide.Revision, "source.xhtml", "anchor" );
-            var all = SyncPlanner.Plan( map, SyncPanes.Revision, SyncPanes.All, leader, 1, new(), 2 );
-            Check( all.Targets is [ { Location: { Side: BookSide.Original, Path: "source.xhtml" } } ] );
-            Check( all.PdfPage is null && all.Messages is [ SyncNotice.NoPdfMarker ] );
-            var pair = SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.Pdf | SyncPanes.Revision, null, 1, new(), 2 );
-            Check( pair.Targets.Count == 0 && pair.Messages is [ SyncNotice.NoRevisionAnchor ] );
-        } );
-        return Complete();
+            Moves.Add( ( page, smooth ) );
+            return Scan.Task;
+        }
+    }
+
+    private sealed class WaitingView : ISyncHost
+    {
+        public EditingSession Session { get; } = new();
+
+        public NavigationMapCache CreateMaps() => new( () => Session, () => null, () => false );
+
+        public SyncPanes Active { get; private set; } = SyncPanes.Revision;
+
+        public SyncPanes Visible => SyncPanes.Books;
+
+        public int PageCount => 0;
+
+        public int Interval => Timeout.Infinite;
+
+        public string? Reason { get; set; }
+        public ( string? Message, bool Manual ) Last { get; private set; }
+
+        public int Cancellations { get; private set; }
+        public BookSide? Ended { get; private set; }
+
+        public void CancelChangeNavigation() => Cancellations ++;
+
+        public void EndReveal( BookSide side ) => Ended = side;
+
+        public void ActivatePdfSource() => Active = SyncPanes.Pdf;
+
+        public string? Unavailable() => Reason;
+
+        public string Describe( SyncStatus status ) => status.ToString();
+
+        public void Report( string message, bool manual ) => Last = ( message, manual );
+        // #656. The fake host reports every failure using the non-null exception message.
+        public string Failure( Exception exception ) => exception.Message;
+
+        public ISyncFollowers Followers => throw new InvalidOperationException();
     }
 }

@@ -52,22 +52,83 @@ public interface IParagraphPropertyHost : IStyleTargetHost
 
     IParagraphDialogTarget CaptureParagraphs();
 
-    /// <summary>
-    /// Applies <paramref name="change"/> to the paragraphs the selection covers as one undoable transaction, shows the
-    /// result and reports <paramref name="status"/>; an expected failure is shown instead.
-    /// </summary>
-    Task ChangeSelectedParagraphsAsync( string command, Func<ParagraphSelection, ImmutableArray<int>, Task> change, string status );
+    /// <summary>Runs the edit and reports expected workspace failures, returning false when the edit failed.</summary>
+    Task<bool> TryEditParagraphsAsync( Func<Task> edit );
 }
 
 /// <summary>
-/// The workflows that ask which paragraph properties to change: direct formatting of the selected paragraphs, updating
-/// a named style from them and creating a style from them. Each asks first and changes the book only when the answer
-/// still belongs to the paragraphs it was asked for.
+/// Applies paragraph commands to the current range. Dialog answers are valid only while their captured
+/// document and selection remain current.
 /// </summary>
 public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IParagraphPropertyDialogs dialogs )
 {
     /// <summary>The command that opens the direct paragraph formatting dialog.</summary>
     public const string PropertiesCommand = "paragraph-properties";
+    public const string TagPrefix = "paragraph-tag:";
+    public const string LineSpacingPrefix = "line-spacing:";
+    private const string PageBreakCommand = "insert-page-break";
+
+    private static readonly ImmutableArray<( string Command, string Alignment )> Alignments =
+    [
+        ( "align-left", "left" ), ( "align-center", "center" ), ( "align-right", "right" ), ( "justify", "justify" )
+    ];
+
+    public static ImmutableArray<string> AlignmentIds { get; } = [ .. Alignments.Select( entry => entry.Command ) ];
+
+    public void Register<T>( CommandRegistry<T> router, Func<bool> canApply ) where T : ICommandDeclaration
+    {
+        router.Register( PropertiesCommand, EditPropertiesAsync, Unavailable );
+        router.Register( [ .. AlignmentIds ], AlignAsync, _ => Unavailable() );
+        router.RegisterPrefix( TagPrefix, RetagAsync, Unavailable );
+        router.RegisterPrefix( LineSpacingPrefix, LineSpacingAsync, Unavailable );
+        router.Register( PageBreakCommand, InsertPageBreakAsync, Unavailable );
+        return;
+
+        string? Unavailable() => canApply() ? null : FormattingText.SelectAWritableRevisionParagraphFirst;
+    }
+
+    private readonly BookStyleTargets _targets = new( host );
+
+    private async Task ChangeSelectedParagraphsAsync( string command, Func<ParagraphSelection, ImmutableArray<int>, Task> change, string status )
+    {
+        if ( host.Refused( command ) )
+            return;
+        var target = _targets.Capture();
+        var paragraphs = host.CaptureParagraphs();
+        var selection = paragraphs.Selection;
+        var indices = paragraphs.Model.SelectedBlockIndices( paragraphs.Range, selection.Index );
+        if ( await host.TryEditParagraphsAsync( () => change( selection, indices ) ) )
+        {
+            await _targets.CompleteAsync( target, status );
+        }
+    }
+
+    private Task AlignAsync( string command ) =>
+        ChangeSelectedParagraphsAsync( command,
+            ( selection, indices ) => host.Session.AlignParagraphsAsync( selection, indices, Alignments.Single( entry => entry.Command == command ).Alignment ),
+            FormattingText.ParagraphAlignmentApplied );
+
+    private Task RetagAsync( string command ) =>
+        ChangeSelectedParagraphsAsync( command,
+            ( selection, indices ) => host.Session.RetagParagraphsAsync( selection, indices, command[ TagPrefix.Length .. ] ), FormattingText.ParagraphTagChanged );
+
+    private Task LineSpacingAsync( string command ) =>
+        ApplyPropertiesAsync( command, new()
+        {
+            [ CssProperties.LineHeight ] = command[ LineSpacingPrefix.Length .. ]
+        }, FormattingText.LineSpacingApplied );
+
+    // EPUB 2 readers use page-break-before. Both properties request the same layout break.
+    private Task InsertPageBreakAsync() =>
+        ApplyPropertiesAsync( PageBreakCommand, new()
+        {
+            [ CssProperties.BreakBefore ] = "page",
+            [ CssProperties.PageBreakBefore ] = "always"
+        }, FormattingText.PageBreakInserted );
+
+    private Task ApplyPropertiesAsync( string command, Dictionary<string, string> properties, string status ) =>
+        ChangeSelectedParagraphsAsync( command,
+            ( selection, indices ) => host.Session.ApplyParagraphPropertiesAsync( selection, indices, properties ), status );
 
     public Task EditPropertiesAsync() => host.RunAsync( async work =>
     {
@@ -81,7 +142,7 @@ public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IPa
         var requested = await dialogs.PropertiesAsync( new( formatting.Count, fields ) );
         if ( requested is null || !work.IsCurrent || !StillAsked( target ) )
             return;
-        await host.ChangeSelectedParagraphsAsync( PropertiesCommand,
+        await ChangeSelectedParagraphsAsync( PropertiesCommand,
             ( selected, indices ) => host.Session.ApplyParagraphPropertiesAsync( selected, indices, requested, work.Token ), FormattingText.DirectParagraphFormattingApplied );
     } );
 

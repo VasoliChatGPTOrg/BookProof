@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Ribbon;
 

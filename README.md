@@ -51,10 +51,10 @@ dotnet run --project src/BookProof.App
 dotnet run --project src/BookProof.App -- --demo
 ```
 
-GitHub checks C# formatting with `python3 scripts/format_code.py` (`--write` applies fixes).
+GitHub checks C# formatting with `dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --check` (replace `--check` with `--write` to apply fixes).
 Short array/collection initializers may stay inline; prefer `List<int> lines = [ 0 ];`
 when the target type is clear. Executable blocks retain the repository brace policy.
-Measure cleanup with `python3 scripts/measure_codebase.py --baseline 9c505b3`;
+Measure cleanup with `dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline 9c505b3`;
 syntax tokens and line density are primary, identifier length is not a size penalty.
 The measurement includes localization RESX and configuration JSON, including generated
 resource accessors; moving text out of C# receives no size-reduction credit.
@@ -69,7 +69,7 @@ UI text lives in [English resources](src/BookProof.App/Localization/UiText.resx)
 domain errors and recovery warnings use [Core resources](src/BookProof.Core/Localization/ErrorText.resx).
 The build generates the typed accessors of either catalog from its RESX file.
 Dialog defaults and shared-control geometry live in
-[theme metrics](src/BookProof.App/Themes/StudioLayout.axaml). Theme definitions can
+[theme metrics](src/BookProof.UI/Themes/StudioLayout.axaml). Theme definitions can
 override `Studio.Layout.*` resources without changing constructors. Constraints and
 control metrics update through DynamicResource; actual user/saved window sizes take
 priority. Light/Dark appearance remains independent of those dimensions.
@@ -135,11 +135,11 @@ See [CI/packages/versioning/quota](docs/CI-ARTIFACTS.md), [dependencies](docs/DE
 
 ```sh
 sh scripts/publish.sh linux-x64
-python3 scripts/package.py --runtime linux-x64 --publish-dir artifacts/linux-x64
+dotnet run --project tools/BookProof.Packaging -c Release -- linux-x64 0.3.0.0 artifacts/linux-x64 artifacts/downloads
 ```
 
-Windows: `./scripts/publish.ps1 -Runtime win-arm64`, then `scripts/package.py`.
-Packaging requires Python 3.11+. Windows x64/x86 EXEs receive native execution
+Windows: `./scripts/publish.ps1 -Runtime win-arm64`, then run the packaging command above with `win-arm64` in both places.
+Use the four-part publish version. Windows x64/x86 EXEs receive native execution
 checks; ARM64 is cross-published without claiming native execution coverage.
 
 ## Local spelling dictionaries
@@ -166,6 +166,6 @@ listed in [third-party notices](THIRD-PARTY-NOTICES.md).
 
 Read [AGENTS.md](AGENTS.md), [new-chat/runner handoff](docs/RUNNER-HANDOFF.md) and
 [current verification checkpoint](docs/design/LOOP-STATUS.md). The handoff describes
-the GitHub verification and release workflow. Core tests optionally accept an external
-book: `dotnet run --project tests/BookProof.Tests -- /path/to/Kant.epub`; it is not
-bundled. Native GUI tests use Avalonia Headless with real Skia drawing/fonts.
+the GitHub verification and release workflow. Run the optional private book test with
+`BOOKPROOF_KANT_EPUB=/path/to/Kant.epub dotnet test tests/BookProof.Core.Tests`.
+The book is supplied locally. Native GUI tests use Avalonia Headless with real Skia drawing and fonts.

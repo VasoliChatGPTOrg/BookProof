@@ -13,7 +13,7 @@
 
 ## Workspace bootstrap
 
-- Run `python3 scripts/preflight.py` before starting work in every new workspace,
+- Run `node scripts/preflight.cjs` before starting work in every new workspace,
   worktree, container, VM or cloud session, and again when the environment changes.
   Use `--task gui` (or `browser`, `android`, `ios`) for that kind of work. Never
   assume a tool from another session or the owner's workstation is available here.
@@ -26,7 +26,7 @@
   independent work with the free headless alternatives while a request is pending.
 - For GUI changes follow the `bookproof-gui-workflow` skill and
   [agent tooling](docs/AGENT-TOOLING.md): build, run the relevant GUI checks, render
-  with `python3 scripts/capture_gui.py`, inspect the captures and control reports,
+  with `dotnet run --project tests/BookProof.App.Tests -c Release -- --capture-gui`, inspect the captures and control reports,
   correct and repeat. Compiling is not completion; a person approves subjective design.
 
 ## C# conventions
@@ -84,7 +84,7 @@
   Directory.Build.props sets `RootNamespace` to `Vipl.$(MSBuildProjectName)`; a new project, namespace
   or generator inherits or states the prefix. Assembly, package, executable and project file names,
   `avares://BookProof/` URIs and embedded resource names keep the product name. Only top-level program
-  files stay in the global namespace. `tests/ci/test_namespaces.py` enforces this.
+  files stay in the global namespace. Run `dotnet test tests/BookProof.Build.Tests --filter FullyQualifiedName~NamespaceTests` to check this.
 - Split long LINQ chains into one operation per line with one continuation indent.
   Keep short chains inline when they are easy to read.
 - Apply .editorconfig when editing C#. GitHub runs the repository style check.
@@ -111,6 +111,58 @@
   diagnosis, correction and verification within finite human and AI resources.
   Prefer evidence-backed, incremental improvements over perfection or blanket
   rewrites. Audit this principle in periodic quality reviews (initial audit #527).
+
+## Semantic C# investigation and refactoring
+
+- Follow the repository-local [semantic-tooling-first skill](.agents/skills/semantic-tooling-first/SKILL.md) throughout development, including languages and tooling beyond C#.
+
+- Prefer symbol-aware IDE/LSP tools and Roslyn-based queries to reading large
+  sets of C# files into agent context. Start from the owning module/project and
+  relevant specification, then obtain declarations, references, implementations,
+  callers, overrides, type/dependency relationships and diagnostics as needed.
+  Use concise results with symbol names, paths and line ranges; read the relevant
+  bodies and surrounding contracts rather than dumping unrelated files. Text search
+  is useful for discovery, but is not a substitute for symbol resolution.
+- When a supported semantic rename, reference update, move or code fix is
+  available, use it instead of manually replacing text across files. Prefer
+  existing IDE/LSP refactoring, standard compiler analyzers and code fixes;
+  use Roslyn's syntax and semantic models for otherwise unsupported mechanical
+  transformations. Verify the diff, resolved symbols, affected project/target
+  configurations, diagnostics and relevant tests. Preserve unrelated source,
+  trivia, comments, formatting, behavior and test provenance.
+- Reuse version-compatible, free, existing tooling. If no semantic tool is
+  available, continue with focused source reads/edits and record the limitation;
+  implement only the missing reusable capabilities under #670, not a new
+  general-purpose framework, regex C# parser or Python script. A repository tool
+  must support project/module-scoped queries, bounded output and reviewable
+  changes, and must not silently modify generated or external sources.
+- Semantic results guide, but do not replace, reasoning about domain behavior,
+  reflection, DI, XAML bindings, generated code, conditional configurations,
+  external consumers and runtime contracts. Inspect the relevant non-C# sources
+  where static C# references cannot establish correctness. No full-solution load
+  or compilation per trivial query when a narrower, reusable workspace suffices.
+  Measure the effect on agent context, tool latency and correctness.
+
+## Module changes
+
+- #643, #666, #667 and #670 prohibit new first-party Python, including temporary
+  CI glue. Retire existing scripts as their checks migrate. Use standard SDK,
+  MSBuild, Roslyn, xUnit and GitHub Actions capabilities before writing custom
+  tooling. Use GitHub Script for Actions API and job summaries. Preserve test
+  provenance and negative cases, and verify equivalent coverage before removal.
+- Run `dotnet test` on the affected project during development. The shared test
+  host promotes xUnit2022, xUnit2024 and xUnit2025 to compiler diagnostics so
+  assertion mistakes from #670 surface locally before CI inspection.
+
+- Use [the module inventory](docs/design/MODULE-INVENTORY-644.md) and
+  [CI and composition guide](docs/CI-ARTIFACTS.md) to identify owners.
+  Keep feature implementation dependencies out of Shell. Register installed
+  capabilities through the shared command and session contracts.
+- Declare production and test package dependencies in `build/modules.json`.
+  Refresh the generated workflow with `node scripts/module-matrix.cjs --write`
+  after graph changes. Record the exact tested SHA. A package job verifies
+  its own scope. Full application and platform behavior require integration
+  evidence from a run that actually executed those stages.
 
 ## Continuous execution and stopping conditions
 

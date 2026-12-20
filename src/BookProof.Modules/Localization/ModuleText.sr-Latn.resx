@@ -66,4 +66,10 @@
   <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
     <value>Moduli postavljaju komandu „{0}“ više puta na „{1}“.</value>
   </data>
+  <data name="DocumentCapabilityRequired" xml:space="preserve">
+    <value>Izaberite mogućnost dokumenta za komandu.</value>
+  </data>
+  <data name="DuplicateDocumentHandler" xml:space="preserve">
+    <value>Za ovu komandu više izvršilaca prijavljuje mogućnost dokumenta „{0}“.</value>
+  </data>
 </root>

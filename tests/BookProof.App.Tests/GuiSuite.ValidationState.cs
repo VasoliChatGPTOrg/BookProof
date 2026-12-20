@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             var report = studio.CreateValidationReport();
             Check( report.AtExport is { ContentChanged: true, CommittedResultsStale: true, ProfileChanged: false } );
             Pump( studio.NavigateProblemAsync( finding ) );
-            Check( studio.GlobalStatus.Text == UiText.ValidationProblemIsStaleRunValidationAndSelectThe );
+            Check( studio.GlobalStatus.Text == FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe );
 
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, "<html" );

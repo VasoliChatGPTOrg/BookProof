@@ -5,19 +5,20 @@ using Avalonia.Input.Platform;
 using Avalonia.Media;
 using Avalonia.Platform;
 using AvaloniaEdit.Editing;
-using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>Supplied icons that a feature reserves before it places them, by the feature that will; every icon is placed now.</summary>
     private static readonly ImmutableDictionary<string, string> ReservedIcons = ImmutableDictionary<string, string>.Empty;
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly. Issues
     // #647 and #646: the ribbon pages that modules contribute name their icons through the ribbon tools (Small, Large,
-    // Icon), menus and toggles with catalog captions, and the dock actions name theirs as the third record value.
-    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Small|Large|Icon)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
+    // Icon), menus and toggles with catalog captions, and the dock actions name theirs as the third record value. #651
+    // (1f621c62) moved the dock actions into Shell, so their captions come from any module catalog, not only UiText.
+    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Small|Large|Icon)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*\\w*Text\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
     private static partial Regex PlacedIconSource();
 
     private void Editing()
@@ -31,7 +32,7 @@ internal sealed partial class GuiSuite
                 Left = 40,
                 FitToPane = false
             };
-            var dialog = new PresentationDialog( paper, 1.5 );
+            var dialog = new DialogViewWindow( new PresentationDialog( paper, 1.5 ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Find<NumericUpDown>( dialog, "PresentationLeft" ).Value = 500;
@@ -163,7 +164,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 2 );
             list.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             var selected = ( TextChange ) list.SelectedItem!;
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Execute( studio, "group-changes-file" );
@@ -200,7 +201,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             var selected = ( TextChange ) list.SelectedItem!;
             Execute( studio, "reviewed" );
             RewriteDraft( studio, "second.xhtml", "Paragraph twenty:", "Paragraph thirty:" );
@@ -282,7 +283,7 @@ internal sealed partial class GuiSuite
         Test( "PDF region dialog rejects empty and out-of-page coordinates",
             () =>
         {
-            var dialog = new PdfRegionDialog( new( new string( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 );
+            var dialog = new DialogViewWindow( new PdfRegionDialog( new( new string( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Check( Find<Button>( dialog, "RegionApply" ).IsEnabled );
@@ -367,7 +368,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedItem = list.Items.OfType<TextChange>().Single( c => c.Fingerprint == selected );
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SelectedChangeTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
         } );
 

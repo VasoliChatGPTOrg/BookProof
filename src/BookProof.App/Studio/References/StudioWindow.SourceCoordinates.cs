@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         if ( _closed || !ReferenceEquals( session, Session ) || _scan.Identity is not { } scan || session.Project.After is null )
             return;
 
-        SourceCoordinateWorkbench workbench = new( session, scan, session.Project.PdfName ?? PdfEvidenceText.PDFSource, _pdfText, session.Project.PdfPage );
+        SourceCoordinateWorkbench workbench = new( session, scan, session.Project.PdfName ?? PdfEvidenceText.PDFSource, ScanText.Text, session.Project.PdfPage );
         var chosen = await _runtime.ReferenceDialogs.SourceCoordinatesAsync( this, workbench );
         UpdateContentCommands();
         if ( chosen is not { } id || _closed )
@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
 
         var message = await workbench.ShowAsync( id,
             () => _closed ? null : Session,
-            page => SetLivePdfPageAsync( page, false ),
+            page => PdfPages.SetLivePdfPageAsync( page, false ),
             RevealReferenceRangeAsync );
         if ( message is not null )
         {

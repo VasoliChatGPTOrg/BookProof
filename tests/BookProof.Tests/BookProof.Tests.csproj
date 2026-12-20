@@ -3,8 +3,9 @@
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
-    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <AssemblyMetadata Include="SourceDirectory" Value="$(MSBuildThisFileDirectory)../../src" />
+    <ProjectReference Include="../../tools/BookProof.Catalogs/BookProof.Catalogs.csproj" />
   </ItemGroup>
 </Project>

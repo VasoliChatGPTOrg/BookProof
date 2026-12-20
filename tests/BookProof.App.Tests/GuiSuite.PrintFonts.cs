@@ -1,5 +1,5 @@
-using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Print;
 using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;

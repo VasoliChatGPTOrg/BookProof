@@ -30,7 +30,7 @@ internal sealed partial class GuiSuite
 
             var malformed = editedCss + "p { content: \"unfinished\n}";
             editor.Text = malformed;
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             Check( buffer.Draft == malformed && buffer.ValidPreview == editedCss && buffer.Error is not null );
             studio.ActivateBookSource( BookSide.Revision, "book.opf" );
             Execute( studio, "view-code" );

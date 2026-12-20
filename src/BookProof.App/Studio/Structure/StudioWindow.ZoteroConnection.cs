@@ -5,103 +5,38 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ZoteroCommandState ZoteroState => field ??= new( _runtime.ReferenceProviders, OperatingSystem.IsBrowser() );
+    // Session: kept. The Zotero connections belong to the application.
+    private ZoteroConnectionWorkflow? _zoteroWorkflow;
 
-    partial void RegisterZoteroCommands() =>
-        ZoteroState.Register( _commandRouter.Register, RevisionUnavailable,
-            new( BrowseZoteroLibraryAsync, ConnectZoteroAsync, ConnectZoteroWebAsync, RefreshZoteroWebAsync, DisconnectZoteroWebAsync ) );
-
-    /// <summary>
-    /// Shows the state of Zotero Desktop and saves the reader's choice to connect or disconnect. Nothing in the project
-    /// changes: a connection only allows later commands to read the library, and disconnecting keeps saved citations.
-    /// </summary>
-    private async Task ConnectZoteroAsync()
-    {
-        if ( await _runtime.ZoteroDialogs.DesktopAsync( this ) is not { } connect || _closed )
-            return;
-        _runtime.ReferenceProviders.Desktop.Remember( connect );
-        UpdateContentCommands();
-        GlobalStatus.Text = connect ? ZoteroUiText.ZoteroConnected : ZoteroUiText.ZoteroDisconnected;
-    }
-
-    /// <summary>The background work of the web API commands; closing the window or a newer request cancels it.</summary>
-    // Session: kept, the Zotero web connection belongs to the application, not to a session.
-    private readonly LatestOperation _zoteroWebWork = new();
+    private ZoteroConnectionWorkflow ZoteroWorkflow => _zoteroWorkflow ??= new( _runtime.ReferenceProviders,
+        new( () => _runtime.ZoteroDialogs.DesktopAsync( this ),
+            storage => _runtime.ZoteroDialogs.WebAsync( this, storage ),
+            () => _closed,
+            UpdateContentCommands,
+            message => GlobalStatus.Text = message ),
+        OperatingSystem.IsBrowser() );
 
     internal ZoteroWebConnection ZoteroWeb => _runtime.ReferenceProviders.Web;
+
+    partial void RegisterZoteroCommands()
+    {
+        ZoteroWorkflow.Register( _commandRouter.Register, RevisionUnavailable, BrowseZoteroLibraryAsync );
+        ContentControlsChanged += ShowZoteroWebState;
+    }
 
     /// <summary>
     /// Shows the web API's true state on its ribbon command, as help text and in the tooltip, which also appears while
     /// the command is unavailable because a key is connected.
     /// </summary>
-    partial void ShowZoteroWebState()
+    private void ShowZoteroWebState()
     {
-        var state = ZoteroState.WebDescription;
+        var state = ZoteroWorkflow.State.WebDescription;
         foreach ( var control in Commands.GetValueOrDefault( ZoteroCommandState.ConnectWeb ) ?? [] )
         {
             AutomationProperties.SetHelpText( control, state );
             ToolTip.SetShowOnDisabled( control, true );
             ToolTip.SetTip( control, UiText.Format( ControlsText.TwoPartDetail, CommandTip( ZoteroCommandState.ConnectWeb, UiText.ZoteroWebConnectionTitle ), state ) );
         }
-    }
-
-    /// <summary>
-    /// Asks for a web API key and connects once the API accepted it, keeping the key on this device only when the reader
-    /// asked and the device can. Nothing in the project changes, and the key appears in no message: the status line names
-    /// the account and, unless the key lasts for the session as chosen, where it is kept.
-    /// </summary>
-    private async Task ConnectZoteroWebAsync()
-    {
-        var web = ZoteroWeb;
-        var storage = await web.StorageAsync( CancellationToken.None );
-        if ( _closed || !await _runtime.ZoteroDialogs.WebAsync( this, storage ) || _closed )
-            return;
-        UpdateContentCommands();
-        var connected = ZoteroState.WebDescription;
-        GlobalStatus.Text = ZoteroState.StorageNotice is { } notice ? UiText.Format( ControlsText.TwoPartDetail, connected, notice ) : connected;
-    }
-
-    /// <summary>
-    /// Asks the API again what the key may read and reports its true state; records read earlier stay available. A key
-    /// remembered on this device is read from the credential store here, and a refusal of the store is reported.
-    /// </summary>
-    private Task RefreshZoteroWebAsync() => _zoteroWebWork.RunAsync( async work =>
-    {
-        var web = ZoteroWeb;
-        ReferenceProviderStatus? status;
-        try
-        {
-            status = await web.RefreshAsync( work.Token );
-        }
-        catch ( CredentialStoreException )
-        {
-            if ( work.IsCurrent && !_closed )
-            {
-                GlobalStatus.Text = ZoteroUiText.ZoteroWebKeyUnreadable;
-            }
-
-            return;
-        }
-
-        if ( !work.IsCurrent || _closed )
-            return;
-        UpdateContentCommands();
-        GlobalStatus.Text = status is { } answer ? ZoteroUiText.DescribeWebStatus( answer, web.AccountName ) : ZoteroUiText.ZoteroWebNoStoredKey;
-    } );
-
-    /// <summary>
-    /// Removes the connection state at once and the stored key after it; records and citations already in the project
-    /// stay. A key the credential store refused to remove is named, so the reader can remove it there.
-    /// </summary>
-    private async Task DisconnectZoteroWebAsync()
-    {
-        _zoteroWebWork.Cancel();
-        var removal = ZoteroWeb.DisconnectAsync();
-        UpdateContentCommands();
-        GlobalStatus.Text = ZoteroUiText.ZoteroWebDisconnected;
-        if ( await removal || _closed )
-            return;
-        GlobalStatus.Text = UiText.Format( ZoteroUiText.ZoteroWebKeyNotRemoved, ZoteroWebConnection.KeyIdentity.QualifiedName );
     }
 
     /// <summary>

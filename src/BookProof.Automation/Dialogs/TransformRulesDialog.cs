@@ -60,7 +60,7 @@ public sealed class TransformRulesDialog : OrderedRulesDialog<TextTransformRule,
         {
             Kind = Chosen<TextMatchKind>( _kind )
         } );
-        Compose( AutomationText.PrintCommandTextRules,
+        Compose( ControlsText.PrintCommandTextRules,
             AutomationText.TransformRulesHelp,
             request.AddRule,
             Pair( AutomationText.TransformRuleName, NameField, AutomationText.TransformRuleKind, _kind ),

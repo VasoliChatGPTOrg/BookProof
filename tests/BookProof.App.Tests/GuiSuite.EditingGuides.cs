@@ -1,7 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -147,7 +146,7 @@ internal sealed partial class GuiSuite
         {
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Blocks</title></head><body>"
                 + "<ul><li><p>Outer</p><ul><li>Inner</li></ul></li></ul><table><tr><td><p>Cell</p></td></tr></table></body></html>";
-            var studio = OpenDesignOnlyGuide( source, "show-blocks", UiText.BlockBoundariesRequireDesign );
+            var studio = OpenDesignOnlyGuide( source, "show-blocks", DocumentSurfacesText.BlockBoundariesRequireDesign );
             var pane = studio.Views[ BookSide.Revision ];
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );
@@ -175,7 +174,7 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Direct</title></head><body>"
                 + "<p class='bp-body'>Named only.</p><p><span style='color:red'>local</span> inherited</p>"
                 + "<p><span class='bp-d-1234abcd bp-d-1234abcd-1'>generated</span> rest</p></body></html>";
-            var studio = OpenDesignOnlyGuide( source, "show-formatting", UiText.DirectFormattingRequiresDesign );
+            var studio = OpenDesignOnlyGuide( source, "show-formatting", DocumentSurfacesText.DirectFormattingRequiresDesign );
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );
             Execute( studio, "show-formatting" );

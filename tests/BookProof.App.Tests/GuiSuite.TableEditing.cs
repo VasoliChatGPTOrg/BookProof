@@ -24,10 +24,10 @@ internal sealed partial class GuiSuite
             var rows = XDocument.Parse( buffer.Draft ).Descendants().Where( element => element.Name.LocalName == "tr" ).ToArray();
             Check( rows.Length == 2 && !rows[ 0 ].Value.Contains( "Anchor cell", StringComparison.Ordinal ) );
             var cells = rows[ 1 ].Elements().ToArray();
-            Check( cells.Length == 3 && cells[ 1 ].Value == "Anchor cell" && cells[ 2 ].Value == "Neighbour" );
+            Check( cells is [ _, { Value: "Anchor cell" }, { Value: "Neighbour" } ] );
             Check( cells.All( cell => cell.Name.LocalName == "th" && cell.Attribute( "scope" )?.Value == "col" ) );
             Execute( studio, "undo" );
-            Check( !XDocument.Parse( buffer.Draft ).Descendants().Any( element => element.Name.LocalName == "th" ) );
+            Check( XDocument.Parse( buffer.Draft ).Descendants().All( element => element.Name.LocalName != "th" ) );
             studio.CloseTestSession();
         } );
         // #646: table actions are shared by the dialog and catalog. Opening either in a second language must not
@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
             var newer = code.Text;
             choice.SetResult( new( TableOperation.Insert ) );
             Pump( editing );
-            Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.TableEditContextChanged );
+            Check( buffer.Draft == newer && studio.GlobalStatus.Text == RichContentText.TableEditContextChanged );
             Check( Preserved( original, baseline ) );
         } );
         Test( "The native table dialog exposes accessible dimensions caption and operation choices and rejects invalid creation sizes",
@@ -113,7 +113,7 @@ internal sealed partial class GuiSuite
         Check( !actions.IsVisible, "Table actions are offered outside a table" );
         // #646 and #471 (3b1c0de4). The palette must agree with the Inspector even after a stale search result is invoked.
         Check( studio.CommandUnavailable( "insert-table" ) is null );
-        var existing = TableEditingCommands.Actions.Where( action => action.Operation != TableOperation.Insert ).ToArray();
+        var existing = TableCommands.Actions.Where( action => action.Operation != TableOperation.Insert ).ToArray();
         Check( existing.Length == 11 && existing.All( action => studio.CommandUnavailable( action.Id ) == UiText.SelectMatchingDocumentObject ) );
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell text", 2 );
         Settle( studio );
@@ -182,9 +182,9 @@ internal sealed partial class GuiSuite
 
         static void CheckAction( string id, TableOperation operation, string caption )
         {
-            var action = TableEditingCommands.Actions.Single( candidate => candidate.Id == id );
+            var action = TableCommands.Actions.Single( candidate => candidate.Id == id );
             var command = StudioCommandCatalog.Definitions.Single( candidate => candidate.Id == id );
-            Check( action.Operation == operation && action.ToString() == caption && command.Title == caption && command.Category == UiText.Table,
+            Check( action.Operation == operation && action.Title == caption && command.Title == caption && command.Category == UiText.Table,
                 "An earlier interface language leaked into the table dialog or its catalog" );
         }
     }

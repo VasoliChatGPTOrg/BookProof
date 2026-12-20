@@ -5,6 +5,11 @@
     <Description>Portable page, section and command descriptions for BookProof ribbon contributors.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
+    <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/RibbonContractsErrors.resx" CatalogNamespace="Vipl.BookProof.Ribbon.Localization" CatalogAccess="public" CatalogResourceManager="true" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
   </ItemGroup>
 </Project>

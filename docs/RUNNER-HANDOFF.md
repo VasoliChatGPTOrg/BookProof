@@ -6,6 +6,38 @@ checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are Englis
 Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
 StudioWindow is the only production UI. Commit and push each completed change.
 
+## Claude handoff through 42f38744
+
+The [handoff index on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7816562396)
+links to the reproduction steps, verification evidence and remaining checks on each owning issue.
+The OPF import decision is tracked separately in [#701](https://github.com/VasoliChatGPTOrg/BookProof/issues/701) under #427.
+The four GUI shards were verified locally. Check GitHub Actions before closing the corresponding issues.
+
+## Work released to other runners at c53f2713
+
+The following open issues are available for independent work after the handoff.
+Each link points to prior evidence. Check live assignment and the latest issue
+comments before claiming work. Existing acceptance criteria still apply.
+The modularization runner retains #643, the StudioWindow extraction in #581
+and the PrintModel and PrintSetup boundaries in #699 and #700.
+
+| Issue | Area | First check |
+| --- | --- | --- |
+| [#393](https://github.com/VasoliChatGPTOrg/BookProof/issues/393#issuecomment-7658967258) | Bibliography | Exercise insertion and replacement with a real cited subset, explicit uncited items and a manually authored bibliography. |
+| [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444#issuecomment-7645887770) | Print profiles | Recheck typed assets and rule execution on an output copy against current PrintModel and PrintSetup. |
+| [#464](https://github.com/VasoliChatGPTOrg/BookProof/issues/464#issuecomment-7644882849) | Review table | Run keyboard and narrow-panel regressions against the current Findings package. |
+| [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470#issuecomment-7674063909) | Validation ribbon | Verify cancellation, counters and next/previous targets when switching contexts during inspection. |
+| [#516](https://github.com/VasoliChatGPTOrg/BookProof/issues/516#issuecomment-7643956079) | Native graphics | Verify all seven desktop packages on a common descendant with the current pins. |
+| [#518](https://github.com/VasoliChatGPTOrg/BookProof/issues/518#issuecomment-7436943275) | Mobile and browser runtimes | Read current platform targets before changing minima. |
+| [#543](https://github.com/VasoliChatGPTOrg/BookProof/issues/543#issuecomment-7643329170) | Rider inspection policy | Compare the pinned Rider settings, InspectCode and Qodana on the same current revision. |
+| [#575](https://github.com/VasoliChatGPTOrg/BookProof/issues/575#issuecomment-7644650998) | Mobile execution | Run the demo on Android and iPhone/iPad simulators. |
+| [#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588#issuecomment-7666856960) | Print columns and anchors | Run current Print tests with long multiline and hyphenated content across columns. |
+| [#602](https://github.com/VasoliChatGPTOrg/BookProof/issues/602#issuecomment-7674063939) | Versioned findings | Verify provider identity, versions, workspace isolation and cancellation across review, proofing and accessibility. |
+| [#617](https://github.com/VasoliChatGPTOrg/BookProof/issues/617#issuecomment-7665990092) | macOS narrow header | Run the hosted macOS dark-theme 980 DIP case. |
+| [#669](https://github.com/VasoliChatGPTOrg/BookProof/issues/669#issuecomment-7807589972) | Accessibility announcements | Verify both the expired continuation and the selection/save/caret/zoom sequence on a hosted desktop GUI job containing the fix. |
+| [#696](https://github.com/VasoliChatGPTOrg/BookProof/issues/696#issuecomment-7615460999) | Required analyzers | Check the current integrated workflow when optional ancestors skip. |
+| [#698](https://github.com/VasoliChatGPTOrg/BookProof/issues/698#issuecomment-7807589310) | Print comparison availability | Reproduce starting without an Original and then making comparison available. |
+
 ## Verification for agents
 
 The GitHub **Build BookProof** workflow is the verification environment. Push,
@@ -13,9 +45,9 @@ record the SHA, and work on the next independent task while the run is queued or
 executing. Core and Print run their own suites against locked packages in the
 module job and the native macOS matrix. Use the Actions test job for integrated
 compilation, formatting, catalog tests, GUI, packaging and CI checks.
-It passes only when the `linux-checks` job and
-every `GUI tests (Linux n)` shard pass (#676); a failure is in one of those
-jobs. Each check runs even after an earlier one fails,
+It requires `source-checks`, `linux-checks` and
+every `GUI tests (Linux n)` shard (#675, #676). Check `source-checks` for
+policy and duplicate code failures even when a package blocks integration. Each check runs even after an earlier one fails,
 so read every failed step of a run before pushing a fix; the .NET suites are
 skipped only when their build fails. A GUI check runs in exactly one shard;
 `BOOKPROOF_TEST_SHARD=index/count` reproduces a shard locally. When GitHub combines pushes,
@@ -25,7 +57,7 @@ The test job also measures application syntax tokens; read that report as a
 signal for repetition, not a size target, as the
 [repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
 explains. Its clone check rejects new duplicated blocks independently in `src` and `tests`; give the
-behavior one owner, and run `python3 scripts/check_clones.py --write` when a
+behavior one owner, and run `dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones --write` when a
 listed clone disappears or shrinks.
 
 Track each release through publication and check its download page. Use the
@@ -42,6 +74,71 @@ Use standard GitHub-hosted runners. Keep personal runner registrations and organ
 All handover entries through `4e2968c2` have been transferred into their tracked GitHub issues. Full verbatim archive: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641). Original snapshot remains in Git history.
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
+
+## 2026-12-16 — Redistribution in progress on main
+
+[Checkpoint](design/LOOP-STATUS.md) through `5a3fd74c`. The Opus handoff is indexed
+[on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
+The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
+behavior (#581), feature edits out of the kernel (#650), and window-independent
+tests (#667). Editor ownership and stale command checks now live in SourceEditing
+(#654). Keep the shared command router. The original architecture and counts in
+the older runner notes are historical.
+
+Run 1455 passed Core through `bf7a253d` and reported fifteen module failures.
+The historical run is outside GitHub retention. Subsequent compiler,
+inspection and cleanup changes include `058d6aa4`, `e510b6e1`, `c2e355a6`,
+`254222bf`, `054d11bb`, `ffc7d0e5`, `b9659921`, `50af3daa` and `d8620d15`.
+Run 1485 flagged a nested branch in Core, corrected in `eae6662a`.
+[Run 1490](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343)
+covers `0d324418`. Core passed 283 checks. Later commits fix the PDF presenter
+lifetime, Findings imports, legacy workspace metadata, publishing patterns
+and CSL locale resource names. The four cleanup commits are `ffe00947`,
+`7254210c`, `c5006a71` and `df47e206`. Check ReviewEngine (`76dace8e`),
+EpubNavigation (`78839c25`), DocumentNavigation (`f0ffd954`) and the new
+preparation and docking workflows. The Core inspector retained its excerpt
+helper in `3b96aaaa` and the workflow applied SourceText cleanup in `87c46da6`.
+[Build 1514](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830)
+passed Core and reported five failures. Fixes are in `e2376c0c`, `e484fba8`,
+`d13815b3` and `b9ea1831`. The last is newer than build 1532. Check Lexicon
+(`810cd542`) with the package both present and omitted, Shell routing, Navigation
+and DocumentSurfaces on a descendant of `e61c1fea`. [Build 1532](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49717406135)
+reported five failures addressed in `5b1f3545`, `ec4b9236`, `e3c7285b`, `4831f535`
+and `eaf20454`. [Build 1557](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49723183635)
+flagged UI links and Composition test setup, addressed by `45b31bc7` and
+`53da4d0f`. The BlockEditing and Typography cleanup patches landed in
+`18d2eb48` and `1a9ab842`. [Build 1574](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49728174618)
+passed UI at `efdaafd1` and published the Composition cleanup in `139f0950`.
+[Build 1588](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49733191865)
+tested `8760b03e`. The [checkpoint](design/LOOP-STATUS.md) lists the module
+fixes through `61ad6629`. Check a descendant for Preferences, EditorSurfaces, the edition
+profile and the shared theme. Reading should now contain twelve packages
+and omit AvaloniaEdit. Check the shared theme resources and view fixtures
+introduced in `a337b68e`, `f0b7f770`, `01d5e023` and `e61c1fea`.
+The catalog comparison suite uses the same
+generator as the command-line tool in tools/BookProof.Catalogs.
+[Build 1610](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49737438956)
+tested `858c5779`. [Build 1645](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237)
+tested `ce2288be`. [Build 1666](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49750328260)
+tested `48a6becc`. The checkpoint lists the fixes for 1610, 1645 and 1666.
+[Build 1679](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631)
+on `af4f0c35` verified 25 packages including Print. The two cleanup failures
+were fixed by `22a4cae5` and `c0e12444`. [Build 1694](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351)
+on `f148f26e` verified 34 of 49 packages and failed nine.
+[Build 1714](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753)
+on `8fb25dd4` passed Composition and EpubStructure. See the checkpoint for
+the corrections, including the two automatic commits `b9409b4e` and `6ae88a46`.
+[Build 1733](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355)
+requested integration at `7853a44d`. It verified 36/49 packages. The
+[checkpoint](design/LOOP-STATUS.md) maps all eight failures to corrections.
+[Build 1748](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49774084680)
+at `efe26e77` predates the Keychain fix in `6b755d2e` and the isolated fixture
+changes through `32996207`. Continue stabilizing the package graph, then check
+the Reading contract and Studio integration through a manual dispatch with
+`run_integration=true`. A pending push can replace a pending dispatch. Inspect
+the event SHA and the actual jobs. A verified package set alone cannot establish
+functional completion. Keep #675 open until the combined checks and platform
+evidence are available.
 
 ## 2026-12-15 — Opus runner pause (print conformance, integrated GUI blocked)
 
@@ -66,23 +163,42 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - Closures that wait for a green integrated GUI job: #585, #595, #596, #598, #626 and TD-81/83/85/86.
 - Next: re-dispatch `run_integration` once main passes its module jobs, then close or fix from the result.
 
+## 2026-12-15 — Modularization resumed on main
+
+The [handoff index on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000)
+links the outstanding work and verification evidence. The [original Opus notes](https://github.com/VasoliChatGPTOrg/BookProof/blob/433e79c9/docs/RUNNER-NOTES-OPUS.md)
+remain the historical record. Use the tickets for current status.
+
+- #649 tracks the dialog cleanup failure and the fix in `2bdb9adb`. #699 tracks missing evidence for
+  PrintModel (`56f22480`), including the integration checks that are deferred during modularization.
+- #700 tracks the shared print interface and its package tests. The platform command key moved to UI
+  in `0e8f4162`. Desktop rendering and the single-view fallback stay in their respective hosts.
+- Continue with shell panels (#651), ribbon presentation (#647), dialogs (#649), window adapters
+  (#581), Core domains (#650) and test ownership (#667). Check current assignees before taking work.
+  Keep the default module-only verification mode until the owner resumes integration (#675).
+
 ## 2026-12-15 — Opus runner stop (modularization, #649, #677)
 
-The owner asked for a full stop. The complete handoff (done, in flight, left, plan, procedure, decisions to
+The owner asked for a full stop and then for everything to be merged to main. The complete handoff (done,
+owed, left, plan, procedure, decisions to
 confirm) is the first section of [the opus runner notes](RUNNER-NOTES-OPUS.md). In short:
 
 - **On main and verified locally:** the module moves through `dbc68f57` (Formatting, UI, References, Preparation,
   the dialogs, the document views, the PDF display, the source editor and the review, findings, find and scan
-  panels). The App and Core hold 58.4 % of 124.7k source lines (72.0 % before the Preparation move); the largest
-  module is References with 10.1k.
-- **In flight, not on main:** batch 7, the print model from Core to the headless `BookProof.PrintModel` (6.9k
-  lines; App and Core then hold 52.9 %). It is the second parent of the tip of `claude/wizardly-darwin-2rw82a`.
-  It builds and its package suites pass; the last small edits, Core.Tests, the format and CI checks after them and
-  the full GUI verification are not run. The notes list exactly what is checked and what is not.
+  panels). At that commit the App and Core held 58.4 % of 124.7k source lines (72.0 % before the Preparation
+  move); the largest module is References with 10.1k.
+- **On main at the owner's request, full verification owed:** batch 7 (`56f22480`), the print model from Core to
+  the headless `BookProof.PrintModel` (6.9k lines; the App and Core now hold 52.9 %). Everything builds and its
+  package suites pass; Core.Tests, the Formatting and References checks, the full `tests/ci` run and the full GUI
+  verification are not run. The notes list exactly what is checked and what is not.
+- **Branches:** all of this runner's work is on main. The progress branch `claude/wizardly-darwin-2rw82a` is
+  merged, and so are the two superseded draft branches `claude/focused-newton-aq9i6x` and
+  `claude/td82-availability-1796912058` (history only; main's content is unchanged). This session may not delete
+  remote branches; the owner deletes them. Two branches of VasoliChatGPT were not touched; see the notes.
 - **Left:** the print interface, the shell panels, the remaining dialogs, the studio window partials (23.4k), the
   Core domains Source, Editing and Review (20k) and the tests that still sit in the application's and Core's
   suites (63.5 % of the test lines). About 20 steps, 35 to 45 hours of runner time; the end state is about 18 to
   20 % in the host and the Core kernel.
-- **No CI evidence:** this runner's pushes start no workflow. Every step was verified locally with the CI
-  commands; an integrated run has to be dispatched by another account.
+- **No CI evidence:** this runner's pushes start no workflow. Every step through `dbc68f57` was verified locally
+  with the CI commands; an integrated run has to be dispatched by another account.
 - **Labels:** `active` is removed from #649 and #677; `runner: opus` stays.

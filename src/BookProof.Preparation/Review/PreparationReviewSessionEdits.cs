@@ -1,3 +1,5 @@
+using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>Reviewed preparations over the Revision: a preview that changes nothing, then an explicit apply of chosen changes.</summary>
@@ -55,7 +57,7 @@ public static class PreparationReviewSessionEdits
             ArgumentNullException.ThrowIfNull( accepted );
             if ( !ReferenceEquals( ( ( ITransformPreview ) preview ).Owner, session ) )
             {
-                throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+                throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
             }
 
             int[] numbers = [ .. accepted ];

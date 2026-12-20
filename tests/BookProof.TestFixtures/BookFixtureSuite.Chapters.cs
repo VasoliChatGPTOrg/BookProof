@@ -1,11 +1,12 @@
-using System.Xml.Linq;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
-
 namespace Vipl.BookProof.TestFixtures;
 
 public abstract partial class BookFixtureSuite
 {
+    // #650 and #667. Core and Review compare the same in-memory chapter fixtures.
+    /// <summary>Original and revision one-chapter books with the given bodies.</summary>
+    protected static async Task<( Book Before, Book After )> ChapterPair( string before, string after )
+        => ( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ) );
+
     /// <summary>
     /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
     /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.

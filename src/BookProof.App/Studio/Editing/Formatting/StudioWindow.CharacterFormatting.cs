@@ -10,9 +10,9 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( InlineFormattingCommands.Copy ) )
             return;
-        var input = CaptureContentSelection();
-        var formats = await DescribeContentAsync( input, work, SourceInlineFormatting.Capture );
-        if ( !work.IsCurrent || !CurrentContentSourceSelection( input ) )
+        var input = Selections.Capture();
+        var formats = await SourceContentEdits.DescribeAsync( input, work, SourceInlineFormatting.Capture );
+        if ( !work.IsCurrent || !Selections.IsCurrent( input ) )
             return;
         _copiedInlineFormatting = formats;
         GlobalStatus.Text = FormattingText.InlineFormattingCopied;
@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( InlineFormattingCommands.Clear ) )
             return;
-        await TransformContentAsync( SourceInlineFormatting.Clear, FormattingText.InlineFormattingCleared );
+        await ContentEdits.TransformAsync( SourceInlineFormatting.Clear, FormattingText.InlineFormattingCleared );
     }
 
     private async Task ApplyCopiedFormattingAsync()
@@ -33,8 +33,8 @@ public sealed partial class StudioWindow
         var formats = _copiedInlineFormatting!.Value;
         var profile = Session.Project.Profile;
         var version = Session.ChangeVersion;
-        await TransformContentAsync( CaptureContentSelection(),
-            ( source, anchor, active, ct ) => SourceInlineFormatting.Paint( source, anchor, active, formats, profile, ct ),
+        await ContentEdits.TransformAsync( Selections.Capture(),
+            ( source, anchor, active, ct ) => ProfileFormatting.Paint( source, anchor, active, formats, profile, ct ),
             FormattingText.CopiedFormattingApplied,
             () => Session.ChangeVersion == version );
     }

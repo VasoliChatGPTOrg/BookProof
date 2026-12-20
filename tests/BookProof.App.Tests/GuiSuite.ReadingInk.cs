@@ -8,6 +8,7 @@ internal sealed partial class GuiSuite
     // zoom/rotation, restart"): while a drawing tool is on, dragging over a Design block adds one stroke anchored to
     // that block and selects nothing; the eraser removes the whole stroke under it; each is one Undo step; the strokes
     // are drawn again after reopening the project and never on a block whose text was rewritten; the book is unchanged.
+    // #581: the Design surface owns the ink modes and their pointer interactions.
     private void ReadingInkChecks() => Test( "Ink is drawn on Design blocks with the pointer while a tool is on, erased whole, undone, restored with the project and never changes the book",
         () =>
     {
@@ -29,8 +30,8 @@ internal sealed partial class GuiSuite
         Execute( studio, "ink-pen" );
         var selection = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
         Drag( Blocks()[ 0 ], ( 0.1, 0.9 ), ( 0.5, 0.9 ), ( 0.9, 0.9 ) );
-        Check( studio is { ActiveInkMode: StudioWindow.InkMode.Pen, State.Ink: [ { Tool: InkTool.Pen, Excerpt: "<p>Kant writes about the beautiful.</p>", Path: "book.xhtml", Points: [ { Y: > 0.8 and < 1 }, .., { X: > 0.8 and < 1 } ] } ] }
-               && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.InkStrokeDrawn && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection == selection,
+        Check( studio is { ActiveInkMode: DesignInkController.InkMode.Pen, State.Ink: [ { Tool: InkTool.Pen, Excerpt: "<p>Kant writes about the beautiful.</p>", Path: "book.xhtml", Points: [ { Y: > 0.8 and < 1 }, .., { X: > 0.8 and < 1 } ] } ] }
+               && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == DocumentSurfacesText.InkStrokeDrawn && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection == selection,
             "Dragging with the pen did not add one anchored stroke without selecting: " + studio.GlobalStatus.Text );
         Execute( studio, "ink-marker" );
         Drag( Blocks()[ 1 ], ( 0.05, 0.5 ), ( 0.6, 0.5 ) );
@@ -49,9 +50,9 @@ internal sealed partial class GuiSuite
         // The eraser takes the whole stroke under it and nothing elsewhere.
         Execute( studio, "ink-eraser" );
         Drag( Blocks()[ 0 ], ( 0.5, 0.15 ) );
-        Check( studio.State.Ink.Length == 2 && studio.GlobalStatus.Text == UiText.InkNothingToErase, "The eraser removed a stroke it did not touch" );
+        Check( studio.State.Ink.Length == 2 && studio.GlobalStatus.Text == DocumentSurfacesText.InkNothingToErase, "The eraser removed a stroke it did not touch" );
         Drag( Blocks()[ 0 ], ( 0.3, 0.9 ) );
-        Check( studio.State.Ink is [ { Tool: InkTool.Marker } ] && studio.Session.HistoryCount == history + 3 && studio.GlobalStatus.Text == UiText.InkStrokeErased && Blocks()[ 0 ].Strokes.Count == 0,
+        Check( studio.State.Ink is [ { Tool: InkTool.Marker } ] && studio.Session.HistoryCount == history + 3 && studio.GlobalStatus.Text == DocumentSurfacesText.InkStrokeErased && Blocks()[ 0 ].Strokes.Count == 0,
             "The eraser did not remove exactly the stroke under it" );
         Execute( studio, "ink-eraser", "undo" );
         RenderFrame( studio );

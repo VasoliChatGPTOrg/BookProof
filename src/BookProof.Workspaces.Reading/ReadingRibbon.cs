@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Reading;
@@ -14,8 +13,7 @@ internal static class ReadingRibbon
             new RibbonSection( tab, "chapters", 20, Chapters ),
             new RibbonSection( tab, "typography", 30, Typography ),
             new RibbonSection( tab, "flow", 40, Flow ),
-            new RibbonSection( tab, "source-pages", 50, SourcePages ),
-            new RibbonSection( tab, "dictionaries", 60, Dictionaries ) );
+            new RibbonSection( tab, "source-pages", 50, SourcePages ) );
 
         RibbonGroupContent Navigation() => WithMainAction( text( "RibbonNavigation" ),
             "reading-clean",
@@ -55,11 +53,6 @@ internal static class ReadingRibbon
                 new RibbonRow( Icon( "source-page-previous", text( "PreviousSourcePage" ), "previous" ),
                     Icon( "source-page-go", text( "GoToSourcePage" ), "page-anchor" ),
                     Icon( "source-page-next", text( "NextSourcePage" ), "next" ) ) ) );
-
-        RibbonGroupContent Dictionaries() => new( text( "RibbonDictionaries" ), 3 )
-        {
-            CommandSurface = StudioCommandSurface.ReadingDictionaries
-        };
     }
 
     internal static WorkspaceRibbon Annotations( Func<string, string> text )

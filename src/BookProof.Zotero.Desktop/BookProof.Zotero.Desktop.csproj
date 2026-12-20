@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Desktop credential storage for the optional Zotero provider.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/ZoteroDesktopErrors.resx" CatalogNamespace="Vipl.BookProof.Zotero.Desktop.Localization" CatalogAccess="public" CatalogResourceManager="true" />
+    <InternalsVisibleTo Include="BookProof.Zotero.Desktop.Tests" />
+    <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
+  </ItemGroup>
+</Project>

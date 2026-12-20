@@ -16,7 +16,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = ComparisonWorkspace();
-            Check( studio.SearchCommandsFor( "show-ocr-diffs" ).Single( match => match.Id == "show-ocr-diffs" ).DisabledReason == UiText.OcrDifferencesRequireDesign,
+            Check( studio.SearchCommandsFor( "show-ocr-diffs" ).Single( match => match.Id == "show-ocr-diffs" ).DisabledReason == DocumentSurfacesText.OcrDifferencesRequireDesign,
                 "Code offered OCR difference marks it does not draw" );
             Execute( studio, "view-design" );
             var original = Snapshot( studio.Session.Project.Before! );
@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
                 "OCR difference marks changed a book" );
 
             Execute( studio, "mode-edit" );
-            Check( studio.SearchCommandsFor( "show-ocr-diffs" ).Single( match => match.Id == "show-ocr-diffs" ).DisabledReason == UiText.OcrDifferencesRequireCompare,
+            Check( studio.SearchCommandsFor( "show-ocr-diffs" ).Single( match => match.Id == "show-ocr-diffs" ).DisabledReason == DocumentSurfacesText.OcrDifferencesRequireCompare,
                 "Edit offered OCR difference marks without a comparison" );
         } );
     }

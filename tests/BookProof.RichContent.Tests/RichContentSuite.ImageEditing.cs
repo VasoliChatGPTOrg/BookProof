@@ -1,0 +1,207 @@
+using System.Text;
+using System.Xml.Linq;
+using Vipl.BookProof.BlockEditing.Localization;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
+using Xunit;
+
+namespace Vipl.BookProof.RichContent.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.ImageEditing cases and assertions with their owner.
+public sealed partial class RichContentSuite
+{
+    private const string ImagePng = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==";
+    // #667. Read the actual manifest both before seeding the collision and after importing the images.
+    private static XDocument ImagePackage( Book book ) => XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
+
+    [ Fact( DisplayName = "Image import registers one safe resource and unique manifest identity with separate draft and image Undo checkpoints" ) ]
+    public async Task SafeImageImport()
+    {
+        var session = await SourceSession();
+        var book = session.Project.After!;
+        var package = ImagePackage( book );
+        package.Descendants().First( element => element.Name.LocalName == "title" ).SetAttributeValue( "id", "bookproof-image" );
+        book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
+        var baseline = SnapshotResources( book );
+        var metadata = book.Metadata;
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var source = buffer.Draft;
+        session.UpdateDraft( buffer, source + "<!-- preceding draft -->" );
+        var pending = buffer.Draft;
+        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
+        session.UpdateDraft( other, other.Draft + "<!-- other draft -->" );
+        var otherDraft = other.Draft;
+        var asset = ImageAsset.Create( "../../photo.png", Convert.FromBase64String( ImagePng ) );
+        var caret = pending.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
+        var result = await session.ImportImageAsync( buffer, caret, caret, new( "", "A diagram", 20, 30, "Scene & detail" ), asset, ct: TestContext.Current.CancellationToken );
+        var edited = session.Project.After!;
+        var xml = XDocument.Parse( result.Text );
+        var image = xml.Descendants().Single( element => element.Name.LocalName == "img" );
+        var imagePath = Book.ResolvePath( buffer.Path, image.Attribute( "src" )!.Value );
+        Assert.True( imagePath == "images/photo.png" && edited.Resources[ imagePath ].SequenceEqual( asset.Bytes ) );
+        Assert.Equal( "A diagram", image.Attribute( "alt" )?.Value );
+        Assert.Equal( "Scene & detail", image.Attribute( "title" )?.Value );
+        Assert.Equal( "20", image.Attribute( "width" )?.Value );
+        Assert.Equal( "30", image.Attribute( "height" )?.Value );
+        package = XDocument.Parse( Book.Decode( edited.Resources[ edited.PackagePath! ] ) );
+        var entry = package.Descendants().Single( element => ( string? ) element.Attribute( "href" ) == imagePath );
+        Assert.True( entry.Attribute( "media-type" )?.Value == "image/png" && entry.Attribute( "id" )?.Value != "bookproof-image" );
+        Assert.True( !session.HasDrafts && buffer.Draft == result.Text && other.Draft == otherDraft );
+        Assert.True( edited.Metadata.SequenceEqual( metadata ) );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( buffer.Draft == pending && other.Draft == otherDraft && !session.Project.After!.Resources.ContainsKey( imagePath ) );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( buffer.Draft == source && session.Project.After!.Resources[ other.Path ].SequenceEqual( baseline[ other.Path ] ) );
+        var reloaded = await ReplayAndExportAsync( session, "image.epub", TestContext.Current.CancellationToken );
+        Assert.True( reloaded.Resources[ imagePath ].SequenceEqual( asset.Bytes ) && reloaded.GetDocumentSource( buffer.Path ) == result.Text );
+        Assert.True( baseline.Where( item => item.Key != buffer.Path
+            && item.Key != other.Path
+            && item.Key != book.PackagePath ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
+    }
+
+    [ Fact( DisplayName = "Repeated image filenames never replace existing bytes or duplicate manifest IDs" ) ]
+    public async Task DuplicateFileNames()
+    {
+        var session = await SourceSession();
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var asset = ImageAsset.Create( "photo.png", Convert.FromBase64String( ImagePng ) );
+        foreach ( var offset in new[] { 5, 1 }
+
+        )
+        {
+            var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal ) + offset;
+            await session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset, ct: TestContext.Current.CancellationToken );
+        }
+
+        var book = session.Project.After!;
+        Assert.True( book.Resources[ "images/photo.png" ].SequenceEqual( asset.Bytes )
+            && book.Resources[ "images/photo-2.png" ].SequenceEqual( asset.Bytes ) );
+        var package = ImagePackage( book );
+        var ids = package.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
+        Assert.True( ids.Distinct().Count() == ids.Length );
+        Assert.Equal( 2, XDocument.Parse( buffer.Draft ).Descendants().Count( element => element.Name.LocalName == "img" ) );
+    }
+
+    [ Fact( DisplayName = "Image attribute edits preserve IDs classes inline source and explicit decorative alternative text" ) ]
+    public void ImageAttributes()
+    {
+        var source = XhtmlSource( "<p><img id='art' class='author' src='images/photo.png' alt='Old' width='4' height='5' title='Old title'/> exact <em>text</em></p>" );
+        var resource = new BookResource( "images/photo.png", ResourceGroup.Images, "image/png", 10, null, false, false );
+        var start = source.IndexOf( "<img", StringComparison.Ordinal );
+        var end = source.IndexOf( "/> exact", StringComparison.Ordinal ) + 2;
+        var request = new ImageEdit( resource.Path, "", 20, null, "A & <scene>" );
+        var result = SourceImages.Apply( source, end, start, request, resource, "book.xhtml", new(), ct: TestContext.Current.CancellationToken );
+        var image = XDocument.Parse( result.Text ).Descendants().Single( element => element.Name.LocalName == "img" );
+        Assert.Equal( "art", image.Attribute( "id" )?.Value );
+        Assert.Equal( "author", image.Attribute( "class" )?.Value );
+        Assert.Equal( "", image.Attribute( "alt" )?.Value );
+        Assert.Null( image.Attribute( "height" ) );
+        Assert.Equal( "20", image.Attribute( "width" )?.Value );
+        Assert.Equal( request.Description, image.Attribute( "title" )?.Value );
+        Assert.True( result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) && result.Anchor > result.Active );
+        Assert.True( SourceImages.Describe( result.Text, result.Active, result.Active, ct: TestContext.Current.CancellationToken ).Existing );
+        SourceRejected( () => SourceImages.Apply( source, start, start, request with
+        {
+            Width = 0
+        }, resource, "book.xhtml", new(), ct: TestContext.Current.CancellationToken ) );
+        SourceRejected( () => SourceImages.Apply( source, start, start, request, resource, "book.xhtml", new()
+        {
+            AllowedElements = ValidationProfile.Set( [] )
+        }, ct: TestContext.Current.CancellationToken ) );
+        SourceRejected( () => SourceImages.Apply( source, 0, 0, request, resource, "book.xhtml", new(), ct: TestContext.Current.CancellationToken ) );
+    }
+
+    [ Fact( DisplayName = "Invalid drafts and profile refusal leave imports resources and history unchanged" ) ]
+    public async Task InvalidImageDrafts()
+    {
+        var ( session, book, baseline ) = await SourceWithBaselineAsync();
+        var ( buffer, other ) = OpenSourceBuffers( session );
+        session.UpdateDraft( other, "<html" );
+        var asset = ImageAsset.Create( "photo.png", Convert.FromBase64String( ImagePng ) );
+        var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );
+        await Assert.ThrowsAsync<BookOperationRefusedException>( ImportAsync );
+        Assert.Equal( "<html", other.Draft );
+        AssertUnchanged();
+        session.UpdateDraft( other, other.Baseline );
+        session.ChangeValidationProfile( session.Project.Profile with
+        {
+            AllowedElements = ValidationProfile.Set( [] )
+        } );
+        await Assert.ThrowsAsync<InvalidDataException>( ImportAsync );
+        Assert.Equal( baseline.Count, book.Resources.Count );
+        AssertUnchanged();
+        return;
+
+        Task ImportAsync() => session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset, ct: TestContext.Current.CancellationToken );
+
+        void AssertUnchanged()
+        {
+            Assert.Equal( 0, session.HistoryCount );
+            Assert.Same( book, session.Project.After );
+            Assert.All( baseline, entry => Assert.True( entry.Value == book.Resources[ entry.Key ], entry.Key ) );
+        }
+    }
+
+    [ Fact( DisplayName = "Image removal refuses linked IDs and preserves shared resources and captions" ) ]
+    public async Task LinkedImageRemoval()
+    {
+        var session = await SourceSession();
+        var asset = ImageAsset.Create( "diagram.png", Convert.FromBase64String( ImagePng ) );
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var selection = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );
+        await session.ImportImageAsync( buffer, selection, selection, new( "", "Diagram" ), asset, ct: TestContext.Current.CancellationToken );
+        const string assetPath = "images/diagram.png";
+        var reference = SourceNavigation.Relative( buffer.Path, assetPath );
+        var xhtml = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Image</title></head><body>" + $"<figure><img id='target' src='{reference}' alt='Selected'/><figcaption>Caption</figcaption></figure>" + $"<p><img src='{reference}' alt='Shared'/></p>";
+        var linked = xhtml + "<p><a href='#target'>See diagram</a></p></body></html>";
+        session.UpdateDraft( buffer, linked );
+        var target = linked.IndexOf( "Selected", StringComparison.Ordinal );
+        var history = session.HistoryCount;
+        var refused = false;
+        try
+        {
+            await session.RemoveImageAsync( buffer, target, target, ct: TestContext.Current.CancellationToken );
+        }
+        catch ( InvalidDataException error )
+        {
+            refused = error.Message == ErrorText.Format( BlockEditingErrors.TheIDIsStillReferenced, "target", 1 );
+        }
+
+        Assert.True( refused && buffer.Draft == linked && session.HistoryCount == history );
+        session.UpdateDraft( buffer, xhtml + "</body></html>" );
+        var result = await session.RemoveImageAsync( buffer, target, target, ct: TestContext.Current.CancellationToken );
+        var document = XDocument.Parse( result.Text );
+        Assert.Equal( "Shared", document.Descendants().Single( element => element.Name.LocalName == "img" ).Attribute( "alt" )?.Value );
+        Assert.Equal( "Caption", document.Descendants().Single( element => element.Name.LocalName == "figcaption" ).Value );
+        Assert.True( session.Project.After!.Resources[ assetPath ].SequenceEqual( asset.Bytes ) );
+    }
+
+    // Introduced by f3a1882a "Import image resources and edit accessible XHTML image properties" (no issue cited):
+    // image payloads own their input, normalize file names and refuse unsupported formats and cancellation.
+    [ Fact( DisplayName = "Image payloads own their input and normalize filenames while refusing unsupported formats and cancellation" ) ]
+    public async Task ImagePayloadOwnership()
+    {
+        var bytes = Convert.FromBase64String( ImagePng );
+        var asset = ImageAsset.Create( @"C:\outside\..\a # %.jpeg", bytes );
+        var first = asset.Bytes[ 0 ];
+        bytes[ 0 ] = 0;
+        Assert.True( asset.Bytes[ 0 ] == first && asset is { Name: "a.png", MediaType: "image/png" } );
+        SourceRejected( () => ImageAsset.Create( "script.svg", "<svg/>"u8 ) );
+        var session = await SourceSession();
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var book = session.Project.After;
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+        var canceled = false;
+        try
+        {
+            await session.ImportImageAsync( buffer, 0, 0, new( "", "Image" ), asset, cancellation.Token );
+        }
+        catch ( OperationCanceledException )
+        {
+            canceled = true;
+        }
+
+        Assert.True( canceled && ReferenceEquals( book, session.Project.After ) && session.HistoryCount == 0 && !buffer.Modified );
+    }
+}

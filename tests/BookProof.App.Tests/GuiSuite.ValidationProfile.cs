@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "validation" );
             var problems = Find<ListBox>( studio, "StudioProblems" );
-            Check( MarkReported() && ExportRefusal() == UiText.ValidationExportBlocked, "The default profile did not report the element or block Export on the duplicate ID" );
+            Check( MarkReported() && ExportRefusal() == ShellText.ValidationExportBlocked, "The default profile did not report the element or block Export on the duplicate ID" );
 
             var original = studio.Session.Project.Profile;
             var version = studio.Session.ChangeVersion;
@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation-profile" );
             Check( studio.Session.Project.Profile.AllowedElements.Contains( "mark" ) && studio.Session.ChangeVersion > version && studio.Session.Dirty
                 && studio.GlobalStatus.Text == UiText.ValidationProfileChanged, "Applying a profile was not recorded as an unsaved change" );
-            Check( !MarkReported() && ExportRefusal() == UiText.ValidationExportBlocked, "Validation did not run again under the active profile" );
+            Check( !MarkReported() && ExportRefusal() == ShellText.ValidationExportBlocked, "Validation did not run again under the active profile" );
 
             studio.DialogAnswers.Profile = current => Task.FromResult<ValidationProfile?>( current with
             {
@@ -64,10 +64,11 @@ internal sealed partial class GuiSuite
             editor.Select( editor.Text.IndexOf( "OCR error", StringComparison.Ordinal ), "OCR".Length );
             studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( HtmlTags.Superscript );
             Execute( studio, "source-wrap" );
-            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<sup>" ), "Wrapping in an unpermitted element was not refused: " + studio.GlobalStatus.Text );
+            // #654. Both source edits and list commands use the profile refusal from SourceEditing.
+            CheckRefusal( "<sup>" );
             editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
             Execute( studio, "list" );
-            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ul>" ), "A bulleted list was not refused: " + studio.GlobalStatus.Text );
+            CheckRefusal( "<ul>" );
 
             var typed = draft.Replace( "</body>", "<ul><li>Typed list</li></ul></body>", StringComparison.Ordinal );
             studio.Session.UpdateDraft( buffer, typed );
@@ -75,6 +76,13 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( buffer.Draft == typed && Preserved( studio.Session.Project.After!, committed ) && studio.GlobalStatus.Text?.Contains( "<ul>", StringComparison.Ordinal ) == true,
                 "Apply did not refuse a typed element by name: " + studio.GlobalStatus.Text );
+            return;
+
+            void CheckRefusal( string element )
+            {
+                Check( buffer.Draft == draft, $"Refusing {element} changed the draft" );
+                Check( studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, element ), $"Unexpected refusal for {element} in {studio.GlobalStatus.Text}" );
+            }
         } );
 
         Test( "The validation profile dialog lists every allowed set, refuses names with whitespace and yields an equal profile when unchanged",

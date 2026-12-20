@@ -1231,12 +1231,6 @@ A named style keeps your book consistent.</value>
   <data name="FontStyle" xml:space="preserve">
     <value>Font style</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Left margin</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Line spacing</value>
-  </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Current XHTML</value>
   </data>
@@ -1246,13 +1240,103 @@ A named style keeps your book consistent.</value>
   <data name="RibbonNewTheme" xml:space="preserve">
     <value>New theme</value>
   </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Right margin</value>
-  </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Stylesheet</value>
   </data>
   <data name="RibbonSpecialCharacters" xml:space="preserve">
     <value>Special characters…</value>
+  </data>
+  <data name="RibbonClearFormatting" xml:space="preserve">
+    <value>Clear formatting</value>
+  </data>
+  <data name="RibbonColors" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="RibbonCustomizeColors" xml:space="preserve">
+    <value>Customize colors</value>
+  </data>
+  <data name="RibbonUseDesignColors" xml:space="preserve">
+    <value>Use design colors</value>
+  </data>
+  <data name="RibbonConfusableCharacters" xml:space="preserve">
+    <value>Confusable characters</value>
+  </data>
+  <data name="RibbonCyrillicLatin" xml:space="preserve">
+    <value>Cyrillic → Latin</value>
+  </data>
+  <data name="RibbonDehyphenate" xml:space="preserve">
+    <value>Dehyphenate</value>
+  </data>
+  <data name="RibbonLatinCyrillic" xml:space="preserve">
+    <value>Latin → Cyrillic</value>
+  </data>
+  <data name="RibbonLigatures" xml:space="preserve">
+    <value>Ligatures</value>
+  </data>
+  <data name="RibbonQuotes" xml:space="preserve">
+    <value>Quotes</value>
+  </data>
+  <data name="RibbonTransliterate" xml:space="preserve">
+    <value>Transliterate</value>
+  </data>
+  <data name="RibbonUnicodeNormalization" xml:space="preserve">
+    <value>Unicode normalization</value>
+  </data>
+  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
+    <value>Whitespace cleanup</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
+  </data>
+  <data name="CssDeclarationApplied" xml:space="preserve">
+    <value>applied: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssDeclarationOverridden" xml:space="preserve">
+    <value>overridden: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssPropertyAccessibleName" xml:space="preserve">
+    <value>{0}, computed {1}, specified {2} {3}</value>
+  </data>
+  <data name="OpenCssRule" xml:space="preserve">
+    <value>Open the rule: {0}</value>
+  </data>
+  <data name="ModifyStyle" xml:space="preserve">
+    <value>Modify style…</value>
+  </data>
+  <data name="ApplyBookColors" xml:space="preserve">
+    <value>Apply colors</value>
+  </data>
+  <data name="RibbonApplyBookColors" xml:space="preserve">
+    <value>Apply book colors</value>
+  </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Decrease font size</value>
+  </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Increase font size</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Small caps</value>
+  </data>
+  <data name="OptimizationPromotePattern" xml:space="preserve">
+    <value>Promote an approved repeated paragraph pattern</value>
+  </data>
+  <data name="OptimizationSuggestionCount" xml:space="preserve">
+    <value>{0} matching paragraphs</value>
+  </data>
+  <data name="OptimizationSuggestedName" xml:space="preserve">
+    <value>Optimized style</value>
+  </data>
+  <data name="OptimizationNoSafePatterns" xml:space="preserve">
+    <value>No repeated paragraph pattern can be safely promoted in this scope.</value>
+  </data>
+  <data name="OptimizationChooseScope" xml:space="preserve">
+    <value>Choose a valid optimization scope and mode.</value>
+  </data>
+  <data name="OptimizationApproveName" xml:space="preserve">
+    <value>Select an offered pattern and approve a name for its new style.</value>
+  </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Select text inside one element, or place the caret in body text, to add quotation marks.</value>
   </data>
 </root>

@@ -51,4 +51,251 @@
   <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
     <value>Izaberite postojeće sidro da ga podesite ili uklonite. Izbor zadržava sve pozicije u dokumentu.</value>
   </data>
+  <data name="EnterPercentagesOfTheScannedPageMeasuredFromIts" xml:space="preserve">
+    <value>Unesite procente skenirane strane mereno od njenog gornjeg levog ugla. Ovo je ručna referenca, ne OCR niti dokaz tekstualne podudarnosti.</value>
+  </data>
+  <data name="PDFReferenceRegion" xml:space="preserve">
+    <value>Referentna oblast PDF-a</value>
+  </data>
+  <data name="ReferenceRectanglePDFPage" xml:space="preserve">
+    <value>Referentni pravougaonik · PDF strana {0}</value>
+  </data>
+  <data name="RegionHeight" xml:space="preserve">
+    <value>Visina</value>
+  </data>
+  <data name="RegionPercentLabel" xml:space="preserve">
+    <value>{0} (%)</value>
+  </data>
+  <data name="RegionPercentOfImage" xml:space="preserve">
+    <value>{0} procenata PDF slike</value>
+  </data>
+  <data name="RegionWidth" xml:space="preserve">
+    <value>Širina</value>
+  </data>
+  <data name="RegionX" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="RegionY" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="SetReferenceRectangle" xml:space="preserve">
+    <value>Postavi referentni pravougaonik</value>
+  </data>
+  <data name="UseANonemptyRectangleCompletelyInsideThePage" xml:space="preserve">
+    <value>Koristite neprazan pravougaonik potpuno unutar strane.</value>
+  </data>
+  <data name="ClearReferenceRectangle" xml:space="preserve">
+    <value>Ukloni referentni pravougaonik</value>
+  </data>
+  <data name="ContinuousPdfView" xml:space="preserve">
+    <value>Kontinuirani prikaz PDF-a</value>
+  </data>
+  <data name="FitPDFPage" xml:space="preserve">
+    <value>Uklopi PDF stranu</value>
+  </data>
+  <data name="NextPDFPage" xml:space="preserve">
+    <value>Sledeća PDF strana</value>
+  </data>
+  <data name="NoPDFLoaded2" xml:space="preserve">
+    <value>Nijedan PDF nije učitan</value>
+  </data>
+  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
+    <value>Otvorite originalni skenirani PDF da uporedite sva tri izvora.</value>
+  </data>
+  <data name="PDFPage" xml:space="preserve">
+    <value>PDF strana</value>
+  </data>
+  <data name="PdfContinuousShown" xml:space="preserve">
+    <value>Strane PDF-a su prikazane u jednoj neprekidnoj koloni.</value>
+  </data>
+  <data name="PdfNightColors" xml:space="preserve">
+    <value>Noćne boje (samo prikaz)</value>
+  </data>
+  <data name="PdfPageCount" xml:space="preserve">
+    <value>/ {0}</value>
+  </data>
+  <data name="PdfPageRenderFailed" xml:space="preserve">
+    <value>PDF stranu {0} nije moguće iscrtati. Za ponovni pokušaj koristite Ponovo iscrtaj ovu PDF stranu.
+{1}</value>
+  </data>
+  <data name="PdfSinglePageShown" xml:space="preserve">
+    <value>PDF je prikazan stranu po stranu.</value>
+  </data>
+  <data name="PreviousPDFPage" xml:space="preserve">
+    <value>Prethodna PDF strana</value>
+  </data>
+  <data name="RenderingPDFPage" xml:space="preserve">
+    <value>Iscrtavanje PDF strane {0}…</value>
+  </data>
+  <data name="RetryPage" xml:space="preserve">
+    <value>Ponovi stranu</value>
+  </data>
+  <data name="SetReferenceRectangleEllipsis" xml:space="preserve">
+    <value>Postavi referentni pravougaonik…</value>
+  </data>
+  <data name="ZoomInPDF" xml:space="preserve">
+    <value>Uvećaj PDF</value>
+  </data>
+  <data name="ZoomOutPDF" xml:space="preserve">
+    <value>Umanji PDF</value>
+  </data>
+  <data name="ClearPdfVerificationCaption" xml:space="preserve">
+    <value>Ukloni PDF proveru</value>
+  </data>
+  <data name="ClearPdfVerificationHelp" xml:space="preserve">
+    <value>Uklanja ručnu proveru prema PDF strani {0}.</value>
+  </data>
+  <data name="CreatePdfVerificationHelp" xml:space="preserve">
+    <value>Izričito zabeležite ručno poređenje ove potvrđene izmene sa vidljivom stranom skena. Ovo ne prihvata reviziju.</value>
+  </data>
+  <data name="FitPage" xml:space="preserve">
+    <value>Uklopi stranu</value>
+  </data>
+  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
+    <value>Ručni referentni pravougaonik PDF-a je postavljen · provera pregleda nije zabeležena</value>
+  </data>
+  <data name="ManualPDFVerificationRecordedForChangePhysicalPDFPage" xml:space="preserve">
+    <value>Ručna PDF provera je zabeležena za izmenu {0} · fizička PDF strana {1}</value>
+  </data>
+  <data name="NoPdfRegionHelp" xml:space="preserve">
+    <value>Nema referentne oblasti zasnovane na koordinatama.</value>
+  </data>
+  <data name="OpenAPDFFirst" xml:space="preserve">
+    <value>Prvo otvorite PDF.</value>
+  </data>
+  <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
+    <value>Noćne boje PDF-a · samo prikaz · originalni PDF je nepromenjen</value>
+  </data>
+  <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
+    <value>Originalne boje PDF-a su vraćene · originalni PDF je nepromenjen</value>
+  </data>
+  <data name="PDFVerificationCleared" xml:space="preserve">
+    <value>PDF provera je uklonjena</value>
+  </data>
+  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
+    <value> {0}.</value>
+  </data>
+  <data name="PdfInspectorEmpty" xml:space="preserve">
+    <value>Nijedan PDF nije učitan. Otvorite izvorni sken kao referencu samo za čitanje.</value>
+  </data>
+  <data name="PdfInspectorHelp" xml:space="preserve">
+    <value>PDF pregled samo za čitanje · fizička strana {0} od {1}. {2}. </value>
+  </data>
+  <data name="PdfInspectorNoRegion" xml:space="preserve">
+    <value>Nema referentnog pravougaonika.</value>
+  </data>
+  <data name="PdfInspectorRegion" xml:space="preserve">
+    <value>Ručni referentni pravougaonik; provera pregleda nije zabeležena.</value>
+  </data>
+  <data name="PdfInspectorStatus" xml:space="preserve">
+    <value>{0} · PDF strana {1} od {2} · {3}</value>
+  </data>
+  <data name="PdfInspectorUnavailable" xml:space="preserve">
+    <value>PDF pregled nije dostupan.</value>
+  </data>
+  <data name="PdfNightColorsHelp" xml:space="preserve">
+    <value>Noćne boje (samo prikaz; isključite ih da pregledate originalne boje skena)</value>
+  </data>
+  <data name="PdfOriginalColors" xml:space="preserve">
+    <value>Originalne boje skena</value>
+  </data>
+  <data name="PdfRegionHelp" xml:space="preserve">
+    <value>Ručni referentni pravougaonik. Ovo ne označava nijednu izmenu kao proverenu.</value>
+  </data>
+  <data name="PdfTextUnreadable" xml:space="preserve">
+    <value>Tekstualni sloj PDF-a nije mogao da se pročita; sken se sinhronizuje samo preko kalibrisanih oznaka strana.</value>
+  </data>
+  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
+    <value>PDF strana {0} samo za čitanje. </value>
+  </data>
+  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
+    <value>PDF se promenio ili pravougaonik nije ispravan. Ponovo izaberite referentnu oblast.</value>
+  </data>
+  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
+    <value>Proveri izabranu izmenu prema PDF-u</value>
+  </data>
+  <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
+    <value>{0} eksplicitnih sidara. Izaberite red da ga podesite ili uklonite.</value>
+  </data>
+  <data name="FallbackOffsetForNumericEPUBLabels" xml:space="preserve">
+    <value>Rezervni pomeraj za numeričke EPUB oznake</value>
+  </data>
+  <data name="MissingOrAmbiguousOriginalMarker" xml:space="preserve">
+    <value>Originalna oznaka nedostaje ili je višeznačna · {0}</value>
+  </data>
+  <data name="NoExplicitAnchorsNumericLabelsUseTheFallbackOffset" xml:space="preserve">
+    <value>Nema eksplicitnih sidara. Numeričke oznake koriste rezervni pomeraj.</value>
+  </data>
+  <data name="NoSourcePageMarkerAtThisLocationChangeChoose" xml:space="preserve">
+    <value>Na ovoj lokaciji ili izmeni nema oznake strane izvora. Izaberite oznaku originalnog EPUB-a.</value>
+  </data>
+  <data name="PDFRenderingFailedMessage" xml:space="preserve">
+    <value>Iscrtavanje PDF-a nije uspelo: {0}</value>
+  </data>
+  <data name="PdfAnchorFollowSelection" xml:space="preserve">
+    <value>Sa trenutne originalne lokacije / izabrane izmene</value>
+  </data>
+  <data name="PdfAnchorLabel" xml:space="preserve">
+    <value>EPUB str. {0} → PDF {1} · {2}{3}</value>
+  </data>
+  <data name="PdfAnchorMarkerAmbiguous" xml:space="preserve">
+    <value> · višeznačna oznaka</value>
+  </data>
+  <data name="PdfAnchorMarkerMissing" xml:space="preserve">
+    <value> · oznaka nedostaje</value>
+  </data>
+  <data name="PdfAnchorPageOutOfRange" xml:space="preserve">
+    <value> · van PDF-a</value>
+  </data>
+  <data name="PdfAnchorRemoveHelp" xml:space="preserve">
+    <value>Uklanja ovu eksplicitnu kalibraciju; može se primeniti rezervno mapiranje.</value>
+  </data>
+  <data name="PdfAnchorResetHelp" xml:space="preserve">
+    <value>Uklanja sve eksplicitne kalibracije; zadržava numerički rezervni pomeraj.</value>
+  </data>
+  <data name="PdfAnchorSetHelp" xml:space="preserve">
+    <value>Povezuje izabranu EPUB oznaku sa trenutnom fizičkom PDF stranom.</value>
+  </data>
+  <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
+    <value>Na osnovu EPUB str. {0} · {1} → PDF {2}.</value>
+  </data>
+  <data name="PdfMappingExplicit" xml:space="preserve">
+    <value>Direktno kalibrisano sidro.</value>
+  </data>
+  <data name="PdfMappingNeedsCalibration" xml:space="preserve">
+    <value>→ potrebna je kalibracija</value>
+  </data>
+  <data name="PdfMappingNumeric" xml:space="preserve">
+    <value>Numerička razlika oznake u odnosu na kalibrisano sidro.</value>
+  </data>
+  <data name="PdfMappingOffset" xml:space="preserve">
+    <value>Numerička EPUB oznaka + rezervni pomeraj {0:+0;-0;0}.</value>
+  </data>
+  <data name="PdfMappingOrdinal" xml:space="preserve">
+    <value>Nastavak po redosledu oznaka od kalibrisanog sidra; odštampane oznake nisu numeričke.</value>
+  </data>
+  <data name="PdfMappingOutOfRange" xml:space="preserve">
+    <value> · van učitanog PDF-a</value>
+  </data>
+  <data name="PdfMappingPhysicalPage" xml:space="preserve">
+    <value>→ Fizička PDF strana {0}</value>
+  </data>
+  <data name="PdfMappingUnresolved" xml:space="preserve">
+    <value>Nema jednoznačnog efektivnog mapiranja.</value>
+  </data>
+  <data name="PdfMarkerLabel" xml:space="preserve">
+    <value>EPUB str. {0} · {1}</value>
+  </data>
+  <data name="PdfMarkerMissing" xml:space="preserve">
+    <value>Oznaka nedostaje · {0}</value>
+  </data>
+  <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
+    <value>Fizička PDF strana za kalibraciju</value>
+  </data>
+  <data name="PDFExceedsTheMiBLimit" xml:space="preserve">
+    <value>PDF premašuje ograničenje od {0} MiB.</value>
+  </data>
+  <data name="PDFHasNoReadablePages" xml:space="preserve">
+    <value>PDF nema čitljivih strana.</value>
+  </data>
 </root>

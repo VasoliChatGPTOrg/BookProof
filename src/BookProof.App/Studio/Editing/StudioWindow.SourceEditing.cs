@@ -1,64 +1,35 @@
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using AvaloniaEdit.CodeCompletion;
-using AvaloniaEdit.Document;
-using AvaloniaEdit.Editing;
+using Vipl.BookProof.Formatting.Localization;
 using NativeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private async Task FormatSourceAsync()
-    {
-        if ( CommandRefused( "format-source" ) )
-            return;
-        var buffer = ActiveBuffer ?? Session.Open( BookSide.Revision, State.ActivePath! );
-        var settings = State.ViewFor( buffer.Side, buffer.Path ).SourceFormat;
-        if ( ActiveSourceIsCss )
-        {
-            await FormatConfiguredSourceAsync( buffer, settings ?? new(), true );
-            return;
-        }
-        if ( _sourceScope is not null )
-        {
-            await TransformScopedSourceAsync( "format-source", UiText.FormatSource, false );
-            return;
-        }
-        if ( settings is not null )
-        {
-            await FormatConfiguredSourceAsync( buffer, settings, false );
-            return;
-        }
-        var result = SourceFormatting.FormatXhtml( buffer.Draft );
-        if ( result.Edits.Count == 0 )
-        {
-            GlobalStatus.Text = UiText.SourceAttributesAreAlreadyFormatted;
-            return;
-        }
-        await ReplaceSourceAsync( buffer, result.Text, result.MapOffset );
-        GlobalStatus.Text = UiText.Format( UiText.SourceTagAttributesFormattedTextWhitespacePreserved, UndoShortcut );
-    }
+    /// <summary>The source-changing command workflows: one at a time, newest wins (see <see cref="SourceCommandWorkflows"/>).</summary>
+    private readonly SourceCommandWorkflows _sourceEdits = new();
 
-    /// <summary>Refuses a command that would add elements the active profile does not permit, before the draft changes.</summary>
-    private bool ProfileRefusesElements( params string[] tags )
-    {
-        if ( ProfileElementsUnavailable( tags ) is not { } reason )
-            return false;
-        GlobalStatus.Text = reason;
-        return true;
-    }
+    /// <summary>Completion by command or while typing; it supersedes only an earlier completion, never a command workflow (TD-80).</summary>
+    // Session: reset by CleanupLiveViews, which retires the editor it completes in.
+    private readonly LatestOperation _sourceCompletion = new();
 
-    private string? ProfileElementsUnavailable( string[] tags )
-    {
-        var allowed = Session.Project.Profile.AllowedElements;
-        if ( allowed is not null && Array.TrueForAll( tags, allowed.Contains ) )
-            return null;
-        var refused = tags.Where( tag => allowed?.Contains( tag ) != true ).Select( tag => "<" + tag + ">" );
-        return UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, string.Join( ", ", refused ) );
-    }
+    private SourceCommandHost SourceHost => field ??= new( this );
 
-    private static string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
+    private SourceDraftCommands SourceDraftActions => field ??= new( SourceHost );
+
+    private SourceCompletionPresenter Completion => field ??= new( SourceHost, _sourceCompletion );
+
+    private SourceLanguageEditor LanguageEditor => field ??= new( SourceHost );
+
+    internal CompletionWindow? ActiveSourceCompletion => Completion.ActiveSourceCompletion;
+
+    internal Task TypingCompletionTask => Completion.TypingCompletionTask;
+
+    /// <summary>The clock of the typing pause. A GUI test holds it to act while a keystroke's completion is still queued (#640).</summary>
+    internal TimeProvider SourceTypingClock { get; set; } = TimeProvider.System;
+
+    private string? ProfileElementsUnavailable( string[] tags ) => SourceDraftActions.ProfileElementsUnavailable( tags );
 
     private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
     {
@@ -71,248 +42,20 @@ public sealed partial class StudioWindow
         SourceSelection.Replace( editors[ buffer.Path ], text, map );
     }
 
-    private async Task CleanSourceAsync()
-    {
-        if ( CommandRefused( "clean-html" ) )
-            return;
-        if ( _sourceScope is not null )
-        {
-            await TransformScopedSourceAsync( "clean-html", SourceEditingText.PreviewCleanHTML, true );
-            return;
-        }
-        var snapshot = CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );
-        var preview = await Dialogs.CleanupAsync( this, snapshot.Text );
-        if ( preview is null || _closed )
-            return;
-        if ( !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
-        {
-            GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
-            return;
-        }
-        if ( preview.Before != snapshot.Text )
-        {
-            throw new InvalidDataException( UiText.TheCleanupPreviewDoesNotMatchThisDraft );
-        }
-
-        SourceBuffer.ValidateXhtml( preview.After );
-        if ( preview.Before == preview.After )
-        {
-            GlobalStatus.Text = UiText.NoCleanupChangesSelected;
-            return;
-        }
-        await ReplaceSourceAsync( snapshot.Buffer, preview.After, preview.MapOffset );
-        GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraft, preview.Changes.Count, UndoShortcut );
-    }
-
-    private async Task EditSourceStructureAsync( SourceTagEdit edit )
-    {
-        var command = edit.Id;
-        if ( CommandRefused( command ) )
-            return;
-        var context = CaptureSourceContext();
-        var buffer = context.Buffer;
-        var editor = context.Editor;
-        string? tag = null;
-        if ( edit.Prompt != SourceTagPrompt.None )
-        {
-            var wrap = edit.Prompt == SourceTagPrompt.Wrap;
-            tag = await Dialogs.SourceTagAsync( this, wrap );
-            if ( tag is null || _closed )
-                return;
-        }
-        if ( !CurrentSourceContext( context ) || CommandUnavailable( command ) is not null )
-        {
-            GlobalStatus.Text = UiText.SourceOrSelectionChangedRetryTheStructuralCommandFrom;
-            return;
-        }
-        if ( tag is not null && ProfileRefusesElements( tag ) )
-            return;
-        var result = edit.Apply( buffer.Draft, context.Anchor, context.Caret, tag );
-        if ( result.Text == buffer.Draft )
-        {
-            GlobalStatus.Text = UiText.SourceStructureIsUnchanged;
-            return;
-        }
-        editor.Document.Replace( 0, editor.Document.TextLength, result.Text );
-        new SourceSelection( result.Anchor, result.Active ).Restore( editor, true );
-        GlobalStatus.Text = UiText.Format( UiText.SourceStructureUpdatedInTheActiveDraft, UndoShortcut );
-    }
-
     private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
-            menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
+            menu => DraftHistory.AddMenu( menu, buffer, EditorView.Code ),
             () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
             CommandUnavailable,
-            StartCommand );
-
-    internal CompletionWindow? ActiveSourceCompletion { get; private set; }
-
-    private sealed class SourceCompletionData( SourceCompletionEntry entry, Action<ISegment, SourceCompletionEntry> insert ) : ICompletionData
-    {
-        public IImage? Image => null;
-
-        public string Text => entry.Text;
-
-        public object Content => new TextBlock
-        {
-            Text = entry.Text
-        };
-
-        public object Description => entry.Description;
-
-        public double Priority => 0;
-
-        public void Complete( TextArea textArea, ISegment completionSegment, EventArgs args ) => insert( completionSegment, entry );
-    }
-
-    /// <summary>The source-changing command workflows: one at a time, newest wins (see <see cref="SourceCommandWorkflows"/>).</summary>
-    private readonly SourceCommandWorkflows _sourceEdits = new();
-
-    /// <summary>Completion by command or while typing; it supersedes only an earlier completion, never a command workflow (TD-80).</summary>
-    // Session: reset by CleanupLiveViews, which retires the editor it completes in.
-    private readonly LatestOperation _sourceCompletion = new();
-
-    /// <summary>How long typing must pause before completion is offered, so a burst of keys starts one computation.</summary>
-    private static readonly TimeSpan TypingCompletionDelay = TimeSpan.FromMilliseconds( 120 );
-
-    /// <summary>The completion that typing last asked for; it ends when the popup is shown, nothing is offered or newer work replaced it.</summary>
-    internal Task TypingCompletionTask { get; private set; } = Task.CompletedTask;
-
-    private Task CompleteSourceAsync() => _sourceCompletion.RunAsync( work => CompleteSourceAsync( work, false ) );
+            StartCommand,
+            SourceFormattingMenu.Entries( UiText.Lookup ) );
 
     private void CompletionPreferenceChanged( string status )
     {
         UpdateEditorContext();
         GlobalStatus.Text = status;
     }
-
-    /// <summary>
-    /// Offers completion after a typed character that opens a tag, a closing tag or an attribute name or value. Typing
-    /// in prose, comments or a read-only source, composed input and an open popup (which filters itself) start nothing.
-    /// </summary>
-    private void OfferCompletionWhileTyping( NativeEditor editor, SourceBuffer buffer, string? typed )
-    {
-        if ( _sessionScope?.Find<SourceEditingSession>() is not { } view || State.ManualCompletionOnly ||
-            typed is not { Length: 1 } || ActiveSourceCompletion is not null || editor.IsReadOnly )
-            return;
-        var caret = editor.CaretOffset;
-        var start = Math.Max( 0, caret - SourceCompletion.TypingLookback );
-        var stylesheet = Session.BookFor( buffer.Side ) is { } book && SourceCompletionCatalog.IsStylesheet( book, buffer.Path );
-        if ( !SourceCompletion.TypingOffersCompletion( editor.Document.GetText( start, caret - start ), stylesheet ) || CommandUnavailable( SourceCompletionCommands.Complete ) is not null )
-            return;
-        TypingCompletionTask = _sourceCompletion.RunAsync( async work =>
-        {
-            view.TrackTyping( work );
-            await Task.Delay( TypingCompletionDelay, work.Token );
-            if ( work.IsCurrent && editor.CaretOffset == caret && ActiveSourceCompletion is null && CommandUnavailable( SourceCompletionCommands.Complete ) is null )
-            {
-                await CompleteSourceAsync( work, true );
-            }
-        } );
-    }
-
-    /// <summary>Shows the completion popup at the caret. When typing asked for it, it stays silent unless there is something to offer.</summary>
-    private async Task CompleteSourceAsync( LatestOperation.Ticket work, bool whileTyping )
-    {
-        if ( !whileTyping && CommandRefused( SourceCompletionCommands.Complete ) )
-            return;
-        ActiveSourceCompletion?.Close();
-        var context = CaptureSourceContext();
-        var buffer = context.Buffer;
-        var path = buffer.Path;
-        var editor = context.Editor;
-        var source = context.Text;
-        var caret = context.Caret;
-        var book = context.Book;
-        var profile = ValidationProfileKey();
-        var catalog = SourceCompletionCatalog.Capture( book, Session.Project.Profile, path );
-        if ( !whileTyping )
-        {
-            GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
-        }
-
-        var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token );
-        if ( !work.IsCurrent || !CurrentSourceOwner( context ) || !context.DraftUnchanged || profile != ValidationProfileKey() || editor.CaretOffset != caret || CommandUnavailable( SourceCompletionCommands.Complete ) is not null )
-            return;
-        if ( result is null || result.Entries.Count == 0 )
-        {
-            if ( !whileTyping )
-            {
-                GlobalStatus.Text = UiText.NoLocalXHTMLCompletionsInThisSourceContext;
-            }
-
-            return;
-        }
-        var before = source[ .. result.Start ];
-        var after = source[ result.End .. ];
-        var window = new CompletionWindow( editor.TextArea )
-        {
-            StartOffset = result.Start,
-            EndOffset = result.End
-        };
-        ActiveSourceCompletion = window;
-        foreach ( var entry in result.Entries )
-        {
-            window.CompletionList.CompletionData.Add( new SourceCompletionData( entry, Insert ) );
-        }
-
-        window.Closed += ( _, _ ) =>
-        {
-            if ( ReferenceEquals( ActiveSourceCompletion, window ) )
-            {
-                ActiveSourceCompletion = null;
-            }
-        };
-        editor.TextArea.Focus();
-        window.Show();
-        GlobalStatus.Text = UiText.Format( UiText.LocalSuggestionsEnterTabInsertsEscapeCancels, result.Context, result.Entries.Count, result.Total > result.Entries.Count ? UiText.Format( UiText.SourceCompletionTruncated, result.Total ) : "" );
-        return;
-
-        void Insert( ISegment segment, SourceCompletionEntry entry )
-        {
-            if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || CommandUnavailable( SourceCompletionCommands.Complete ) is not null || segment.Offset < 0 || segment.EndOffset > buffer.Draft.Length || buffer.Draft[ .. segment.Offset ] != before || buffer.Draft[ segment.EndOffset .. ] != after )
-            {
-                GlobalStatus.Text = UiText.SourceContextChangedRequestCompletionAgain;
-                return;
-            }
-            editor.Document.Replace( segment.Offset, segment.Length, entry.Text );
-            editor.CaretOffset = segment.Offset + entry.Text.Length;
-        }
-    }
-
-    private void AttachSourceCompletion( NativeEditor editor, SourceBuffer buffer )
-    {
-        editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, buffer, e.Text );
-        editor.AddHandler( KeyDownEvent,
-            ( _, e ) => Events.Start( async () =>
-        {
-            if ( e.Key != Key.Space || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
-                return;
-            e.Handled = true;
-            ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-            await ExecuteAsync( SourceCompletionCommands.Complete );
-        } ),
-            RoutingStrategies.Tunnel,
-            true );
-    }
-
-    internal Task LanguageTask { get; private set; } = Task.CompletedTask;
-
-    private sealed record LanguageContext( EditingSession Session,
-        Book Book,
-        SourceBuffer Buffer,
-        string Text,
-        int Revision,
-        string Profile,
-        EditorView Editor,
-        int Anchor,
-        int Active,
-        NativeEditor? Code,
-        int Caret,
-        int Start,
-        int Length,
-        ParagraphSelection? Paragraph ) : SourceSnapshot( Session, Book, Buffer, Text, Revision );
 
     private void OpenLanguageMenu()
     {
@@ -343,137 +86,25 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private bool CurrentLanguageContext( LanguageContext context, bool document ) => OwnsSource( context ) && context.DraftUnchanged && State.Editor == context.Editor && ValidationProfileKey() == context.Profile &&
-        ( document || ( context.Code is not null ? ContentUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && SameSelection( context.Code, context.Caret, context.Start, context.Length ) : !ContentUsesCode && StyleSelection == context.Paragraph ) );
-
-    private Task EditLanguageAsync( bool document ) => _sourceEdits.RunAsync( work => EditLanguageAsync( document, work ) );
-
-    private async Task EditLanguageAsync( bool document, LatestOperation.Ticket work )
-    {
-        if ( CommandRefused( document ? SourceLanguageCommands.Document : SourceLanguageCommands.Element ) )
-            return;
-        CancelSynchronization();
-        var context = CaptureLanguageContext();
-        GlobalStatus.Text = UiText.ReadingTheLanguageTarget;
-        var target = await Task.Run( () => DescribeLanguageTarget( context, document, work.Token ), work.Token );
-        if ( !work.IsCurrent )
-            return;
-        if ( !CurrentLanguageContext( context, document ) )
-        {
-            GlobalStatus.Text = UiText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
-            return;
-        }
-        var profile = ValidationProfile.FromJson( context.Profile );
-        var canSet = profile.AllowedElements.Contains( target.LocalName ) && SourceLanguage.AllowsAttributes( profile );
-        var choice = await Dialogs.LanguageAsync( this, context.Buffer.Path, target, canSet );
-        if ( choice is null )
-        {
-            GlobalStatus.Text = UiText.LanguageEditCanceled;
-            return;
-        }
-        if ( !work.IsCurrent )
-            return;
-        if ( !CurrentLanguageContext( context, document ) )
-        {
-            GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;
-            return;
-        }
-        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile, work.Token ), work.Token );
-        if ( !work.IsCurrent )
-            return;
-        if ( !CurrentLanguageContext( context, document ) )
-        {
-            GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;
-            return;
-        }
-        if ( preview.Changes.Count == 0 )
-        {
-            GlobalStatus.Text = UiText.TargetLanguageIsUnchanged;
-            return;
-        }
-        ApplyLanguagePreview( context, preview );
-        GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, document ? UiText.LanguageDocumentTarget : UiText.Format( UiText.LanguageElementTarget, target.Name ) );
-    }
-
-    /// <summary>The active revision draft, Code selection or Design paragraph and profile that a language edit targets.</summary>
-    private LanguageContext CaptureLanguageContext()
-    {
-        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
-        var code = ContentUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
-        var selection = code is null ? default : SourceSelection.Capture( code );
-        return new LanguageContext( Session,
-            Session.Project.After!,
-            buffer,
-            buffer.Draft,
-            buffer.Revision,
-            ValidationProfileKey(),
-            State.Editor,
-            selection.Anchor,
-            selection.Active,
-            code,
-            code?.CaretOffset ?? 0,
-            code?.SelectionStart ?? 0,
-            code?.SelectionLength ?? 0,
-            StyleSelection );
-    }
-
-    /// <summary>The document root, the Code selection's element, or the Design paragraph's exact source element.</summary>
-    private static SourceLanguageTarget DescribeLanguageTarget( LanguageContext context, bool document, CancellationToken token )
-    {
-        if ( document || context.Code is not null )
-        {
-            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document, token );
-        }
-
-        using var model = new DesignDocument( context.Text );
-        if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || DesignDocument.SourceStart( model.Blocks[ context.Paragraph.Index ] ) is not { } offset )
-        {
-            throw new InvalidDataException( UiText.TheSelectedParagraphHasNoExactSourceTarget );
-        }
-
-        return SourceLanguage.Describe( context.Text, offset, offset, ct: token );
-    }
-
-    /// <summary>Writes the language preview into the draft and keeps the Code selection and Design paragraph on the same target.</summary>
-    private void ApplyLanguagePreview( LanguageContext context, SourceCleanupPreview preview )
-    {
-        var buffer = context.Buffer;
-        Session.UpdateDraft( buffer, preview.After );
-        if ( context.Code is { } editor && Views.IsCurrent( buffer, editor ) )
-        {
-            new SourceSelection( preview.MapOffset( context.Anchor ), preview.MapOffset( context.Active ) ).Restore( editor, true );
-        }
-
-        if ( context.Paragraph is not null )
-        {
-            StyleSelection = context.Paragraph with
-            {
-                Revision = buffer.Revision
-            };
-        }
-
-        UpdateDocumentStatus();
-        UpdateStyleInspector();
-    }
+    private Task EditLanguageAsync( bool document ) => _sourceEdits.RunAsync( work => LanguageEditor.EditLanguageAsync( document, work ) );
 
     private void RegisterSourceCommands()
     {
-        SourceLanguageCommands languages = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
-            () => ContentUsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
-        languages.Register( _commandRouter, OpenLanguageMenu, document => LanguageTask = EditLanguageAsync( document ), DetectLanguageAsync );
-        SourceTransformCommands transforms = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
+        SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
+            () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
+        languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, DetectLanguageAsync );
+        SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
-        transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, CleanSourceAsync,
-            SelectSourceScopeAsync, SetSourceScope, EditSourceStructureAsync ) );
-        SourceCommands commands = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
-        commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
-        SourceCompletionCommands completion = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
-        completion.Register( _commandRouter, CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
+        transforms.Register( _commandRouter, SourceDraftActions.Actions );
+        SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
+        commands.Register( _commandRouter, ChangeSourceFolding, NavigateSourceAsync, FindSourceAsync );
+        SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
+        completion.Register( _commandRouter, Completion.CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
     }
 
     private Task OpenStylesheetEditorAsync( string css )
     {
-        SelectDocumentForRebuild( BookSide.Revision, css );
+        ActiveDocument.SelectForRebuild( BookSide.Revision, css );
         State.Scope = BookViewScope.CurrentHtml;
         State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
         State.Editor = EditorView.Code;
@@ -485,4 +116,78 @@ public sealed partial class StudioWindow
     private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && HtmlSourceSelected;
 
     private bool HasSourceEditor( BookSide side, string path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path );
+
+    private sealed class SourceCommandHost( StudioWindow window ) : ISourceCommandHost
+    {
+        public EditingSession Session => window.Session;
+
+        public SourceEditingSession? SourceSession => window.SessionParticipants?.Find<SourceEditingSession>();
+
+        public SourceSelectionState Selections => window.Selections;
+
+        public EventWork Events => window.Events;
+
+        public ParagraphSelection? StyleSelection
+        {
+            get => window.StyleSelection;
+            set => window.StyleSelection = value;
+        }
+
+        public SourceBuffer? ActiveBuffer => window.ActiveBuffer;
+
+        public bool Closed => window._closed;
+
+        public ViewChoice<string>[] SourceScopes => [ new( SourceTransformCommands.Chapter, FormattingText.OptimizationCurrentHtml ),
+            new( SourceTransformCommands.Book, UiText.RibbonWholeBook ), new( SourceTransformCommands.Selection, ControlsText.OptimizationSelection ) ];
+
+        public SourceCommandWorkflows SourceEdits => window._sourceEdits;
+
+        public SourceContentEdits ContentEdits => window.ContentEdits;
+
+        public bool ActiveSourceIsCss => !window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
+
+        public string FormatTitle => UiText.FormatSource;
+
+        public string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
+
+        public TimeProvider TypingClock => window.SourceTypingClock;
+
+        public bool CommandRefused( string id ) => window.CommandRefused( id );
+
+        public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
+
+        public string ValidationProfileKey() => window.ValidationProfileKey();
+
+        public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
+
+        public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => window.ActivateRenderedSubview( side, path, renderer );
+
+        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
+
+        public void CancelSynchronization() => window.CancelSynchronization();
+
+        public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
+
+        public void UpdateStyleInspector() => window.UpdateStyleInspector();
+
+        public NativeEditor? RevisionEditor( string path ) => window.Views[ BookSide.Revision ].Editors.GetValueOrDefault( path );
+
+        public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => window.Views.IsCurrent( buffer, editor );
+
+        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
+
+        public string Text( string key ) => UiText.Lookup( key );
+
+        public void CaptureWorkspaceReading() => window.CaptureWorkspaceReading();
+
+        public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
+
+        public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => window.ReplaceSourceAsync( buffer, text, map );
+
+        public Task<SourceCleanupPreview?> CleanupAsync( string source ) => window.Dialogs.CleanupAsync( window, source );
+
+        public Task<string?> SourceTagAsync( bool wrap ) => window.Dialogs.SourceTagAsync( window, wrap );
+
+        public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => window.Dialogs.LanguageAsync( window, path, target, canSet );
+    }
 }

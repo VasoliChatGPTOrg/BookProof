@@ -4,7 +4,16 @@
     <Description>Offline dictionaries and language-aware lexical lookup.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
+    <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../BookProof.Preferences/BookProof.Preferences.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Shell" ProjectPath="../BookProof.Shell/BookProof.Shell.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <AdditionalFiles Include="Localization/DictionaryUiText.resx" CatalogNamespace="Vipl.BookProof.Lexicon.Localization" CatalogAccess="public" />
   </ItemGroup>
 </Project>

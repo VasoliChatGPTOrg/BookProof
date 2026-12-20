@@ -2,16 +2,18 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App;
 
-public sealed partial class StudioWindow
+public sealed partial class StudioWindow : IContentCommandHost
 {
-    partial void ShowZoteroWebState();
+    Task<T> IContentCommandHost.ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( this, view );
 
-    private sealed record ContentSelection( SourceSnapshot Source, SourceSelection Range, DocumentSelection? Design, DocumentLocation? Position );
+    Task<string?> IContentCommandHost.PickAsync( string title, string[] patterns ) => _runtime.Storage.PickAsync( StorageProvider, title, patterns );
 
-    private sealed record ContentDialogContext( ContentSelection Selection, long Version, ValidationProfile Profile );
+    Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
 
-    private bool ContentUsesCode => State.Editor == EditorView.Code ||
-        State is { Editor: EditorView.Split, ActivePath: { } path } && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
+    // Subscribers belong to this window and attach once, alongside their commands.
+    private event Action? ContentRefreshing;
+
+    private event Action? ContentControlsChanged;
 
     private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
         .Select( id =>
@@ -21,24 +23,9 @@ public sealed partial class StudioWindow
     } )
         .ToArray() );
 
-    private string? ContentEditingUnavailable()
-    {
-        if ( PdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } )
-            return UiText.SelectAWritableRevisionXHTMLResourceFirst;
-        return ContentSelectionUnavailable();
-    }
+    private string? ContentEditingUnavailable() => ContentEdits.Unavailable( true, UiText.Lookup );
 
-    private string? ContentSelectionUnavailable()
-    {
-        if ( PdfFocused || !HtmlSourceSelected || ActiveBuffer is not { } buffer )
-            return UiText.SelectXhtmlForFormatting;
-        if ( buffer.Error is not null )
-            return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
-        if ( ContentUsesCode )
-            return Views[ buffer.Side ].Editors.ContainsKey( buffer.Path ) ? null : UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        return view.Selection is not null || view.Position is not null ? null : UiText.SelectARevisionParagraphInDesignOrCodeFirst;
-    }
+    private string? ContentSelectionUnavailable() => ContentEdits.Unavailable( false, UiText.Lookup );
 
     private void RegisterEditingCommands()
     {
@@ -59,108 +46,14 @@ public sealed partial class StudioWindow
 
     private void UpdateContentCommands()
     {
-        UpdateProofingFilterContext();
         if ( !_actionsAttached )
             return;
-        if ( PanelVisible( PublicationPane ) )
-        {
-            ShowPublicationPanel();
-        }
-
-        if ( PanelVisible( AutomationPane ) )
-        {
-            ShowAutomationPanel();
-        }
-        else
-        {
-            UpdateAutomationCommands();
-        }
-
-        UpdateCommandAvailability( _commandRouter.ContentChangeCommands );
-        UpdateScriptFormattingState();
-        UpdateListToggleState();
-        ShowZoteroWebState();
-        UpdateProofingCounter();
-        _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
-        ShowBookmarks();
-        ShowProjectPrintProfile();
+        ContentRefreshing?.Invoke();
+        UpdateCommandAvailability( ContentChangeCommands );
+        ContentControlsChanged?.Invoke();
     }
 
-    private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );
-
-    private ( string Path, string Text )[] CaptureRevisionTextSources( Book book, string? path = null )
-    {
-        var drafts = Session.Buffers.Where( buffer => buffer.Side == BookSide.Revision ).ToDictionary( buffer => buffer.Path, StringComparer.Ordinal );
-        return
-        [
-            .. book.AllDocuments
-                .Where( document => ( path is null || document.Path == path ) && drafts.GetValueOrDefault( document.Path )?.Error is null )
-                .Select( document => ( document.Path, drafts.GetValueOrDefault( document.Path )?.Draft ?? book.GetDocumentSource( document.Path ) ) )
-        ];
-    }
-
-    /// <summary>The content selection for presentation only: reading it leaves pending navigation running.</summary>
-    private ContentSelection PeekContentSelection() => ReadContentSelection( ReadSourceContext );
-
-    private ContentSelection ReadContentSelection( Func<SourceContext> code )
-    {
-        var buffer = ActiveBuffer!;
-        if ( ContentUsesCode )
-        {
-            var context = code();
-            return new( context, new( context.Anchor, context.Caret ), null, null );
-        }
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        var selection = view.Selection ?? new( view.Position!, view.Position! );
-        return new( CaptureSource( buffer ), DesignSourceRange( buffer, selection ), view.Selection, view.Position );
-    }
-
-    private bool CurrentContentSelection( ContentSelection input )
-        => ContentEditingUnavailable() is null && CurrentContentSourceSelection( input );
-
-    private bool CurrentContentSourceSelection( ContentSelection input )
-    {
-        if ( !OwnsSource( input.Source ) || !input.Source.DraftUnchanged )
-            return false;
-        if ( input.Source is SourceContext code )
-            return ContentUsesCode && CurrentSourceContext( code );
-        return CurrentDesignSourceRange( input );
-    }
-
-    private SourceSelection DesignSourceRange( SourceBuffer buffer, DocumentSelection selection ) =>
-        new( ResolveSourceOffset( buffer, selection.Anchor, 0 ), ResolveSourceOffset( buffer, selection.Active, 0 ) );
-
-    private bool CurrentDesignSourceRange( ContentSelection input )
-    {
-        if ( ContentUsesCode )
-            return false;
-        var buffer = input.Source.Buffer;
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        // The viewport can publish a new position while a dialog owns focus. An explicit selection still owns the edit.
-        var selection = DesignSelection( view.Selection, view.Position );
-        var captured = DesignSelection( input.Design, input.Position );
-        return selection is not null && captured is not null && SameDesignPoint( buffer, captured.Anchor, selection.Anchor ) &&
-            SameDesignPoint( buffer, captured.Active, selection.Active );
-    }
-
-    private static DocumentSelection? DesignSelection( DocumentSelection? selection, DocumentLocation? position ) =>
-        selection ?? ( position is not null ? new( position, position ) : null );
-
-    private bool SameDesignPoint( SourceBuffer buffer, DocumentLocation captured, DocumentLocation current )
-    {
-        if ( captured.SourceOffset is not null && current.SourceOffset is not null )
-            return ResolveSourceOffset( buffer, captured, 0 ) == ResolveSourceOffset( buffer, current, 0 );
-
-        // A rendered paragraph can report its text position without the raw offset restored from Code.
-        return ResolveSourceOffset( buffer, captured with
-        {
-            SourceOffset = null
-        }, 0 ) ==
-            ResolveSourceOffset( buffer, current with
-            {
-                SourceOffset = null
-            }, 0 );
-    }
+    internal ImmutableArray<string> ContentChangeCommands => _commandRouter.ContentChangeCommands;
 
     internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands.Handlers;
 
@@ -168,24 +61,23 @@ public sealed partial class StudioWindow
     {
         var commands = _runtime.ContentCommands;
         _commandRouter.Register( [ .. commands.Ids ],
-            id => RunContentDialogAsync( id,
+            id => ContentEdits.RunDialogAsync( id,
                 ( context, work ) =>
         {
             var input = context.Selection;
-            if ( commands.Resolve( id, ContentScope( input.Source.Buffer ) ) is not { } command )
+            if ( commands.Resolve( id, ContentScope( input.Source.Buffer ) ) is { } command )
             {
-                GlobalStatus.Text = UiText.ContentCommandUnavailableForSource;
-                return Task.CompletedTask;
+                return command.ExecuteAsync( new( this,
+                    input.Source.Text,
+                    input.Range.Anchor,
+                    input.Range.Active,
+                    work,
+                    () => Selections.OwnsSource( input.Source ) && input.Source.DraftUnchanged,
+                    status => GlobalStatus.Text = status ) );
             }
 
-            return command.ExecuteAsync( new( this,
-                input.Source.Text,
-                input.Range.Anchor,
-                input.Range.Active,
-                work,
-                () => OwnsSource( input.Source ) && input.Source.DraftUnchanged,
-                () => StorageProvider,
-                status => GlobalStatus.Text = status ) );
+            GlobalStatus.Text = UiText.ContentCommandUnavailableForSource;
+            return Task.CompletedTask;
         } ),
             id => ContentSelectionUnavailable() ??
             ( commands.Resolve( id, ContentScope( ActiveBuffer! ) ) is null ? UiText.ContentCommandUnavailableForSource : null ) );
@@ -194,14 +86,6 @@ public sealed partial class StudioWindow
     private static ContentCommandScope ContentScope( SourceBuffer buffer ) =>
         buffer.ReadOnly ? ContentCommandScope.ReadOnly : ContentCommandScope.Writable;
 
-    private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
-    {
-        if ( CommandRefused( command ) )
-            return;
-        var context = new ContentDialogContext( CaptureContentSelection(), Session.ChangeVersion, Session.Project.Profile );
-        await edit( context, work );
-    } );
-
     /// <summary>Confirms and commits a removal at the content selection; <paramref name="describe"/> may replace the message with a preview of the target.</summary>
     private Task RemoveContentAsync( string command,
         string name,
@@ -209,130 +93,22 @@ public sealed partial class StudioWindow
         string message,
         string stale,
         string status,
-        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
-        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) => RunContentDialogAsync( command,
-            async ( context, work ) =>
-    {
-        var detail = describe is null ? message : await describe( context.Selection, work );
-        if ( !work.IsCurrent )
-            return;
-        var dialog = new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
-            return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        SourceRemoval remove,
+        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) =>
+        ContentEdits.RemoveAsync( command,
+            message,
+            stale,
+            status,
+            remove,
+            describe,
+            async detail =>
         {
-            GlobalStatus.Text = stale;
-            return;
-        }
-        var input = context.Selection;
-        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
-        await ShowContentTransactionAsync( input, change, status );
-    } );
+            var dialog = new DialogViewWindow( new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) ) );
+            return await dialog.ShowDialog<ConfirmationChoice>( this ) == ConfirmationChoice.Discard;
+        } );
 
-    private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;
-
-    private static Task<T> DescribeContentAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<string, int, int, CancellationToken, T> describe )
-        => Task.Run( () => describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
-
-    private Task<bool> TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
-        => TransformContentAsync( CaptureContentSelection(), transform, status );
-
-    private async Task<bool> TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
-    {
-        using var work = _sourceWork.Begin();
-        SourceStructureResult result;
-        try
-        {
-            result = await Task.Run( () => transform( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
-        }
-        catch ( OperationCanceledException ) when ( work.Token.IsCancellationRequested )
-        {
-            return false;
-        }
-        if ( !work.IsCurrent || !CurrentContentSelection( input ) || stillCurrent?.Invoke() == false )
-            return false;
-        if ( result.Text == input.Source.Text )
-        {
-            RestoreContentResultSelection( input, result );
-            GlobalStatus.Text = UiText.ContentSelectionUnchanged;
-            return true;
-        }
-        if ( !await ApplyContentResultAsync( input, result ) )
-            return false;
-        GlobalStatus.Text = status;
-        UpdateDocumentStatus();
-        return true;
-    }
-
-    private async Task<bool> ApplyContentResultAsync( ContentSelection input, SourceStructureResult result )
-    {
-        var buffer = input.Source.Buffer;
-        if ( input.Source is SourceContext code )
-        {
-            if ( !ContentUsesCode || !CurrentSourceContext( code ) )
-                return false;
-            code.Editor.Document.Replace( 0, code.Editor.Document.TextLength, result.Text );
-            RestoreContentResultSelection( input, result );
-        }
-        else
-        {
-            if ( !CurrentDesignSourceRange( input ) )
-                return false;
-            Session.UpdateDraft( buffer, result.Text );
-            RestoreContentResultSelection( input, result );
-            await RefreshAfterDraftEditAsync();
-        }
-        return true;
-    }
-
-    private void RestoreContentResultSelection( ContentSelection input, SourceStructureResult result )
-    {
-        if ( input.Source is SourceContext code )
-        {
-            new SourceSelection( result.Anchor, result.Active ).Restore( code.Editor, true );
-        }
-        else
-        {
-            SetContentSelection( input.Source.Buffer, result );
-        }
-    }
-
-    private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )
-    {
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        view.Selection = new( SourceLocation( buffer, result.Anchor ), SourceLocation( buffer, result.Active ) );
-        view.Position = view.Selection.Active;
-        view.SelectionStart = Math.Min( result.Anchor, result.Active );
-        view.SelectionEnd = Math.Max( result.Anchor, result.Active );
-        StyleSelection = view.Position.BlockIndex is { } index ? new( buffer.Side, buffer.Path, index, buffer.Revision ) : null;
-    }
-
-    private async Task ShowContentTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
-    {
-        var buffer = input.Source.Buffer;
-        if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
-        {
-            SetContentSelection( buffer, result );
-        }
-        await RefreshAfterDraftEditAsync();
-        if ( ContentUsesCode && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
-        {
-            new SourceSelection( result.Anchor, result.Active ).Restore( code, true );
-        }
-        GlobalStatus.Text = status;
-    }
-
-    private static SourceSelection ContentTextRange( ContentSelection input )
-    {
-        if ( input.Source is SourceContext || input.Range.Anchor != input.Range.Active || ( input.Design?.Active ?? input.Position ) is not { } location )
-            return input.Range;
-        using var model = new DesignDocument( input.Source.Text );
-        var offset = model.SourceOffsetAtLocation( location with
-        {
-            SourceOffset = null
-        }, preferPrevious: true );
-        return offset is { } caret ? new( caret, caret ) : input.Range;
-    }
+    private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
+        StyleSelection = Selections.SetResult( buffer, result, ( source, offset ) => Linked.SourceLocation( source, offset ) );
 
     private void ResumeContentParagraph( SourceBuffer buffer )
     {

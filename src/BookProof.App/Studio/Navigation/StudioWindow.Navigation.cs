@@ -2,62 +2,17 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private async Task OpenExplorerLocationAsync( object? selected, Func<bool>? mayRestore = null )
-    {
-        var location = selected switch
-        {
-            DocumentLocation direct => direct,
-            ExplorerHeading heading => heading.Location,
-            _ => null
-        };
-        if ( location is null )
-            return;
-        var buffer = Session.Open( location.Side, location.Path );
-        var view = State.ViewFor( location.Side, location.Path );
-        if ( selected is ExplorerHeading landmark )
-        {
-            if ( buffer.Error is not null && view.Editor is EditorView.Code or EditorView.Split )
-            {
-                throw new BookOperationRefusedException( UiText.FixOrDiscardTheInvalidSourceDraftBeforeNavigating );
-            }
+    private BookLocationNavigator BookLocations => field ??= new( () => _closed ? null : Session,
+        RefreshBookOutline, CaptureWorkspaceReading, ActivateBookSource, Linked.SourceLocation, RefreshAfterDraftEditAsync, NavigateToBookLocation );
 
-            if ( buffer.Revision != landmark.Revision )
-            {
-                var matches = Book.GetSourceOutline( buffer.ValidPreview ).Where( m => location.ElementId is not null ? m.Id == location.ElementId : m.Label == landmark.Label ).ToArray();
-                if ( matches.Length != 1 )
-                {
-                    RefreshBookOutline();
-                    throw new BookOperationRefusedException( UiText.ThisHeadingChangedOrIsAmbiguousInTheCurrent );
-                }
-                location = location with
-                {
-                    ElementId = matches[ 0 ].Id,
-                    SourceOffset = matches[ 0 ].Offset
-                };
-            }
-        }
-        CaptureWorkspaceReading();
-        ActivateBookSource( location.Side, location.Path );
-        if ( location.SourceOffset is { } offset )
-        {
-            var target = SourceLocation( buffer, offset );
-            view.Position = target;
-            view.Selection = new( target, target );
-            view.SelectionStart = view.SelectionEnd = offset;
-        }
-        await RefreshAfterDraftEditAsync();
-        if ( ( location.SourceOffset is not null || location.ElementId is not null ) && mayRestore?.Invoke() != false )
-        {
-            NavigateToBookLocation( location, buffer );
-        }
-    }
+    private Task OpenExplorerLocationAsync( object? selected, Func<bool>? mayRestore = null ) => BookLocations.OpenAsync( selected, mayRestore );
 
     private void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer )
     {
         var restoring = _restoringLocations.Enter();
         SuppressBookRevealReads( location.Side );
         var found = false;
-        var reading = SourceLocation( buffer, ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
+        var reading = Linked.SourceLocation( buffer, Linked.ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
         try
         {
             UpdateLayout();
@@ -71,7 +26,7 @@ public sealed partial class StudioWindow
 
                 editor.TextArea.Focus();
                 found = true;
-                RevealCodeCaret( location.Side, editor );
+                Linked.RevealCodeCaret( location.Side, editor );
             }
             if ( State.Editor is EditorView.Design or EditorView.Split )
             {
@@ -102,6 +57,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = found ? UiText.Format( UiText.LocationSelected, location.Side, location.Path, location.ElementId is not null ? " #" + location.ElementId : "" ) :
                     UiText.ThisElementHasNoVisibleDesignBlockUseCode;
         NavigationChanged( location.Side, false, true );
-        QueuePositionStatus();
+        PositionIndicator.Queue();
     }
 }

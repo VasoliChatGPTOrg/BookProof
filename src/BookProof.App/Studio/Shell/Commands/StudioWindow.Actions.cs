@@ -1,9 +1,8 @@
 using System.Globalization;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -19,7 +18,6 @@ public sealed partial class StudioWindow
     internal Task CommandTask => _commandRouter.LastExecution;
 
     private bool _liveClosingApproved;
-    private readonly SuppressionScope _confirmingClose = new();
     internal Task StartupTask = Task.CompletedTask;
 
     internal void CloseTestSession()
@@ -35,25 +33,10 @@ public sealed partial class StudioWindow
         ObserveFileSession();
         _inputGate.Changed += UpdateFileCommands;
         Appearance.Load();
-        foreach ( var ( id, controls ) in Commands )
-        {
-            foreach ( var control in controls )
-            {
-                switch ( control )
-                {
-                    case Button button:
-                        button.Click += ( _, _ ) => StartCommand( id );
-                        break;
-                    case MenuItem menu:
-                        menu.Click += ( _, _ ) => StartCommand( id );
-                        break;
-                }
-            }
-        }
-
+        PlacedCommands.Attach( StartCommand );
         RegisterCommands();
         _actionsAttached = true;
-        AttachStyleActions();
+        StyleInspector.Attach();
         AttachFindActions();
         AttachZoomActions();
         AttachPdfAlignmentActions();
@@ -61,7 +44,7 @@ public sealed partial class StudioWindow
         AttachDocumentTabActions();
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
-        AttachPdfInputEvents();
+        PdfPages.AttachPdfInputEvents();
         AttachWorkspaceShortcuts();
         AttachInlineFormattingShortcuts();
         AttachPasteShortcuts();
@@ -72,105 +55,14 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentAndReviewEvents()
     {
-        DocumentTabs.SelectionChanged += ( _, _ ) => Events.Start( async () =>
+        WaitWhenIdle( () => SplitView.PreviewUpdateTask );
+        WaitWhenIdle( () => SelectedChangeTask );
+        Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
+        _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
         {
-            if ( _rendering.Suppressed )
-                return;
-            if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
-            {
-                if ( State.ResourceFor( side, book ) is { } path )
-                {
-                    ActivateBookSource( side, path );
-                }
-
-                return;
-            }
-
-            if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
-                return;
-            if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
-                return;
-            ActivateBookSource( location.Side, location.Path );
-            await RefreshAfterStructureChangeAsync();
-        } );
-        _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( _rendering.Suppressed )
-                return;
-            if ( _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
-            {
-                ShowResourceInspection( resource );
-                return;
-            }
-            try
-            {
-                await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag );
-            }
-            catch ( Exception ex )
-            {
-                ShowOperationFailure( ex, UiText.Book, UiText.CouldNotOpenResourceMessage );
-            }
-        } );
-        _navigation.Changes.Results.SelectionChanged += ( _, _ ) =>
-        {
-            if ( _rendering.Suppressed )
-                return;
-            _liveChange = _navigation.Changes.Results.SelectedItem as TextChange;
+            _liveChange = change;
             UpdateLiveCorrection();
-            QueueSelectedChange();
-        };
-        _navigation.Changes.OverviewInvoked += QueueSelectedChange;
-        _navigation.Changes.Query.TextChanged += ( _, _ ) =>
-        {
-            if ( !_rendering.Suppressed )
-            {
-                FilterLiveChanges();
-            }
-        };
-        _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_rendering.Suppressed )
-            {
-                _navigation.Changes.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
-            }
-        };
-    }
-
-    private void AttachPdfInputEvents()
-    {
-        _pdfAlignment.Page.ValueChanged += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( !_settingPdfAlignment.Suppressed )
-            {
-                await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
-            }
-        } );
-        _pdfAlignment.Offset.ValueChanged += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( _settingPdfAlignment.Suppressed )
-                return;
-            var offset = ( int ) ( _pdfAlignment.Offset.Value ?? 0 );
-            if ( offset == Session.Project.PageMapping.Offset )
-                return;
-            CancelSynchronization();
-            Session.SetPdfPageOffset( offset );
-            SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
-        } );
-        _pdfAlignment.Follow.IsCheckedChanged += ( _, _ ) =>
-        {
-            if ( _settingPdfAlignment.Suppressed )
-                return;
-            State.FollowPdf = _pdfAlignment.Follow.IsChecked == true;
-            if ( !State.FollowPdf )
-            {
-                SelectSyncGroup( SyncPanes.Books );
-            }
-            else
-            {
-                SelectSyncGroup( State.EffectiveSyncGroup | SyncPanes.Pdf );
-            }
-        };
+        }, QueueSelectedChange, () => FilterLiveChanges() );
     }
 
     private void AttachWorkspaceShortcuts()
@@ -183,23 +75,24 @@ public sealed partial class StudioWindow
                 return;
             if ( e.Source is Control origin && ( origin is ComboBox || origin.GetVisualAncestors().OfType<ComboBox>().Any() ) )
                 return;
+            if ( _commandRouter.Shortcut( e ) is not { } command )
+                return;
             e.Handled = true;
-            ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next" : "previous" );
-            await ChangeShortcutTask;
+            await ExecuteAsync( command );
         } ),
             RoutingStrategies.Tunnel,
             true );
         KeyDown += ( _, e ) => Events.Start( async () =>
         {
-            if ( e.Key == Key.F5 && _navigation.Tree.IsKeyboardFocusWithin )
+            if ( _navigation.Tree.IsKeyboardFocusWithin && _commandRouter.ExplorerShortcut( e ) is { } refresh )
             {
                 e.Handled = true;
-                await ExecuteAsync( "refresh-outline" );
+                await ExecuteAsync( refresh );
                 return;
             }
             if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
                 return;
-            var id = CommandRouter.Shortcut( e );
+            var id = _commandRouter.Shortcut( e );
             if ( id is not null && !InlineFormattingCommands.ToggleIds.Contains( id ) )
             {
                 e.Handled = true;
@@ -212,46 +105,25 @@ public sealed partial class StudioWindow
     {
         Closing += ( _, e ) => Events.Start( async () =>
         {
-            if ( FileWriteInProgress )
-            {
-                e.Cancel = true;
-                _closeAfterWrite = true;
-                GlobalStatus.Text = UiText.FinishingTheFileWriteBeforeClosing;
-                return;
-            }
-            if ( _liveClosingApproved || Session is { Dirty: false, HasDrafts: false } )
-                return;
-            e.Cancel = true;
-            if ( _confirmingClose.Suppressed )
-                return;
-            var confirming = _confirmingClose.Enter();
             try
             {
-                if ( await ConfirmLiveReplacementAsync() )
-                {
-                    _liveClosingApproved = true;
-                    Dispatcher.UIThread.Post( Close );
-                }
+                await ProjectReader.RequestCloseAsync( () => e.Cancel = true, _liveClosingApproved );
             }
             catch ( Exception ex )
             {
-                ShowOperationFailure( ex, UiText.Project );
-            }
-            finally
-            {
-                confirming.Dispose();
+                ShowOperationFailure( ex, ShellText.Project );
             }
         } );
         Closed += ( _, _ ) =>
         {
             _closed = true;
+            _sourceTool?.Show( null );
             StopObservingFileSession();
             CancelSourceWork();
             DisposeSynchronization();
             CleanupLiveViews();
             DisposeLivePdf();
-            _printPreviewRefresh.Cancel();
-            _printOutput.Cancel();
+            _printing?.Cancel();
             // A successor window shows the same comparison; it clears it when it closes.
             if ( !_handedOver )
             {
@@ -260,12 +132,18 @@ public sealed partial class StudioWindow
         };
     }
 
-    internal async Task ExecuteAsync( string id )
+    /// <summary>Dispatches a command; <see cref="WhenIdleAsync"/> waits for it wherever it was started (TD-87, #640).</summary>
+    internal Task ExecuteAsync( string id ) => TrackStarted( DispatchCommandAsync( id ) );
+
+    private async Task DispatchCommandAsync( string id )
     {
         CultureInfo.CurrentUICulture = _interfaceCulture;
         try
         {
-            await ExecuteCommandAsync( id );
+            if ( await _commandRouter.DispatchAsync( id, _fileWrites, _inputGate, BlockingFileIssue, ShowFileBlockAsync ) is { } reason )
+            {
+                GlobalStatus.Text = reason;
+            }
         }
         catch ( Exception error )
         {
@@ -277,57 +155,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private async Task ExecuteCommandAsync( string id )
-    {
-        if ( FileWriteInProgress || _inputGate.IsLocked )
-        {
-            GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
-            return;
-        }
-        switch ( id )
-        {
-            case "command-search" or "search-everywhere":
-                await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
-                return;
-            case "save" or "export" when FileCommandUnavailable( id ) is { } unavailable:
-                if ( BlockingFileIssue() is not null )
-                {
-                    await ShowFileBlockAsync( unavailable );
-                }
-                else
-                {
-                    GlobalStatus.Text = unavailable;
-                }
-
-                return;
-            // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
-            case ValidationRunCommands.CancelValidation when CommandExecuting:
-                if ( !CommandRefused( id ) )
-                {
-                    CancelValidation();
-                }
-
-                return;
-        }
-        if ( CommandExecuting )
-            return;
-        if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
-        }
-    }
-
     private void RegisterCommands()
     {
         RegisterFileCommands();
         _sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );
         RegisterApplicationMenu();
-        RegisterBookContents();
-        RegisterContentsHistory();
+        RegisterBookNavigation();
         RegisterNamedLayouts();
-        RegisterDocumentSplitCommands();
-        RegisterFloatingDocumentCommands();
-        RegisterNotesPanel();
+        RegisterDocumentPaneCommands();
         RegisterRibbonCommands();
         RegisterSourceCommands();
         _commandRouter.RegisterContentGroup( RegisterEditingCommands );
@@ -348,9 +183,9 @@ public sealed partial class StudioWindow
         RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", ShowLicensesAsync );
         RegisterReferenceCommands();
-        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
-        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
-        _commandRouter.VerifyCatalog( Commands.Keys );
+        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync(), CommandExecutionMode.Picker );
+        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ), CommandExecutionMode.Picker );
+        _commandRouter.VerifyCatalog( Commands.Keys, StudioCommandCatalog.PendingPlacements );
     }
 
     private async Task SetActiveEditorAsync( EditorView editor )
@@ -371,7 +206,7 @@ public sealed partial class StudioWindow
         }
 
         State.Editor = editor;
-        _focusRestoredDocument = true;
+        Positions.FocusDocument = true;
         await RefreshAfterDraftEditAsync();
     }
 
@@ -385,7 +220,7 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project ), FilePatterns.Project );
-        if ( path is null || !ReplacementSessionCurrent( session ) )
+        if ( path is null || !ProjectReader.ReplacementSessionCurrent( session ) )
             return;
         await SaveProjectToAsync( path );
     }
@@ -417,35 +252,5 @@ public sealed partial class StudioWindow
         await RefreshAfterStructureChangeAsync();
         SaveLabel.Text = UiText.Demo;
         GlobalStatus.Text = UiText.DemoLoadedLocalProcessing;
-    }
-
-    private async Task<bool> ConfirmLiveReplacementAsync()
-    {
-        if ( _closed || FileWriteInProgress )
-            return false;
-        var session = Session;
-        var version = session.ChangeVersion;
-        if ( session is { Dirty: false, HasDrafts: false } )
-            return true;
-        var result = await Choices.UnsavedProjectAsync( this );
-        if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
-        {
-            GlobalStatus.Text = UiText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe;
-            return false;
-        }
-        if ( result == ConfirmationChoice.Save )
-        {
-            await SaveLiveAsync();
-            return ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
-        }
-        if ( result != ConfirmationChoice.Discard )
-            return false;
-        foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
-        {
-            buffer.Discard();
-        }
-
-        session.MarkSaved();
-        return true;
     }
 }

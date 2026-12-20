@@ -285,4 +285,109 @@ Predlog: {4}</value>
   <data name="RibbonUnresolved" xml:space="preserve">
     <value>Nerešeno</value>
   </data>
+  <data name="PersonalDictionaryChanged" xml:space="preserve">
+    <value>Lični rečnik je promenjen. Ponovo ga otvorite pre čuvanja izmena.</value>
+  </data>
+  <data name="RibbonIssues" xml:space="preserve">
+    <value>Nalazi</value>
+  </data>
+  <data name="ProofingReplacementsApplied" xml:space="preserve">
+    <value>Broj primenjenih zamena: {0}.</value>
+  </data>
+  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
+    <value>Prihvati sve prikazane predloge</value>
+  </data>
+  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
+    <value>Primeni predlog ispravke</value>
+  </data>
+  <data name="ToolSourceContext" xml:space="preserve">
+    <value>Kontekst izvora</value>
+  </data>
+  <data name="ToolSelection" xml:space="preserve">
+    <value>Izabrani tekst</value>
+  </data>
+  <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
+    <value>Uvezena lista zamena mora biti u UTF-8 kodiranju.</value>
+  </data>
+  <data name="ConfirmRemoveAllProofingIgnores" xml:space="preserve">
+    <value>Ukloniti sva prikazana zanemarivanja?</value>
+  </data>
+  <data name="ConfirmRemoveOneProofingIgnore" xml:space="preserve">
+    <value>Ukloniti ovo zanemarivanje? {0}</value>
+  </data>
+  <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
+    <value>Nije pronađena trenutna lokacija izvora za ovo zanemarivanje.</value>
+  </data>
+  <data name="ProofingDictionaryExported" xml:space="preserve">
+    <value>Rečnik je izvezen u {0}.</value>
+  </data>
+  <data name="ProofingDictionaryImported" xml:space="preserve">
+    <value>Broj uvezenih unosa: {0}.</value>
+  </data>
+  <data name="ProofingDictionaryTermAdded" xml:space="preserve">
+    <value>Termin je dodat u rečnik.</value>
+  </data>
+  <data name="ProofingIgnoresRemoved" xml:space="preserve">
+    <value>Uklonjeni nalazi se mogu ponovo prikazati pri sledećoj proveri.</value>
+  </data>
+  <data name="ProofingSavedIgnore" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="ProofingTemporaryIgnore" xml:space="preserve">
+    <value>Sesija · {0} · {1} na poziciji {2}</value>
+  </data>
+  <data name="AutocorrectTypedWord" xml:space="preserve">
+    <value>Ispravi ukucanu reč</value>
+  </data>
+  <data name="ChooseProofingDictionaryFile" xml:space="preserve">
+    <value>Izaberite odredište čiji je nastavak .bookproofdict.</value>
+  </data>
+  <data name="GrammarAgreement" xml:space="preserve">
+    <value>Slaganje subjekta i glagola u „{0}“. Predloženi glagol „{1}“.</value>
+  </data>
+  <data name="InvalidProofingDictionaryFile" xml:space="preserve">
+    <value>Izaberite podržanu BookProof datoteku rečnika.</value>
+  </data>
+  <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
+    <value>Izaberite odredište različito od projekta i njegovih izvora.</value>
+  </data>
+  <data name="ProofingDictionaryFileSize" xml:space="preserve">
+    <value>Datoteka rečnika je prazna ili prelazi ograničenje veličine.</value>
+  </data>
+  <data name="ProofingTextProposal" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="SelectOneProofingTerm" xml:space="preserve">
+    <value>Označite jedan termin unutar jednog jezika.</value>
+  </data>
+  <data name="SpellingUnknownWord" xml:space="preserve">
+    <value>„{0}“ nije pronađeno u instaliranom rečniku za pravopis.</value>
+  </data>
+  <data name="TypographyDoubleSpace" xml:space="preserve">
+    <value>Dvostruki razmak</value>
+  </data>
+  <data name="TypographyFinding" xml:space="preserve">
+    <value>{0}: „{1}” → „{2}”</value>
+  </data>
+  <data name="TypographyMissingHardSpace" xml:space="preserve">
+    <value>Nedostaje tvrdi razmak ispred interpunkcije</value>
+  </data>
+  <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
+    <value>Razmak ispred interpunkcije</value>
+  </data>
+  <data name="ProofingFilterEmpty" xml:space="preserve">
+    <value>Nema nalaza koji odgovaraju ovom filteru.</value>
+  </data>
+  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
+    <value>Ova pojava je zanemarena u ovoj sesiji.</value>
+  </data>
+  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
+    <value>Zanemariti odgovarajuće nalaze za „{0}“ na jeziku {1} u opsegu {2}?</value>
+  </data>
+  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
+    <value>Pravilo zanemarivanja je sačuvano u projektu.</value>
+  </data>
+  <data name="LiveProofingChangedSource" xml:space="preserve">
+    <value>Provera izmenjenog izvora uživo</value>
+  </data>
 </root>

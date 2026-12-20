@@ -1,14 +1,10 @@
-using System.Text;
 using System.Xml;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.TestFixtures;
 
 /// <summary>Source builders and refusal checks shared by the domain suites of every module.</summary>
 public abstract partial class BookFixtureSuite
 {
-    protected static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
-
     protected static string HtmlChapter( string body ) =>
         $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>t</title></head><body>\n{body}\n</body></html>";
 

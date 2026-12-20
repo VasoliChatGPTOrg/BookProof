@@ -36,10 +36,11 @@ public static partial class BibliographyGeneration
     /// <summary>
     /// Renders the bibliography of the selected scope. No cited or included records, a style without a bibliography, or a
     /// bibliography whose every entry is empty are refused, so no empty section is inserted. The heading is written at
-    /// <paramref name="headingLevel"/>, h2 unless the project's bibliography settings (#392) choose another level.
+    /// <paramref name="headingLevel"/>, h2 unless the project's bibliography settings (#392) choose another level. It renders in
+    /// <paramref name="language"/> where given (<see cref="Language"/>), else in the saved locale or the style's default.
     /// </summary>
     public static GeneratedBibliography Prepare( CitationScope scope, CitationStyleChoice choice, string heading,
-        int headingLevel = BibliographySettings.DefaultHeadingLevel, CancellationToken ct = default )
+        int headingLevel = BibliographySettings.DefaultHeadingLevel, string? language = null, CancellationToken ct = default )
     {
         var trimmed = BibliographySettings.ValidHeading( heading );
         ArgumentOutOfRangeException.ThrowIfLessThan( headingLevel, BibliographySettings.MinimumHeadingLevel );
@@ -53,11 +54,24 @@ public static partial class BibliographyGeneration
             throw new BookOperationRefusedException( ReferenceUiText.Format( ReferenceUiText.BibliographyStyleHasNone, choice.Option.Title ) );
         }
 
-        var rendering = scope.Render( choice, ct );
+        var rendering = language is null ? scope.Render( choice, ct ) : scope.Render( choice, language, ct );
         ImmutableArray<CslBibliographyEntry> entries = [ .. rendering.Bibliography.Where( entry => entry.Text.Length > 0 ) ];
         return entries.IsEmpty
             ? throw new BookOperationRefusedException( ReferenceUiText.BibliographyIsEmpty )
             : new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings, headingLevel );
+    }
+
+    /// <summary>
+    /// The language a generated bibliography renders in (#687, locale consistency with #388): the saved project locale; without one, as
+    /// a citation takes the language at its place, the language of the body of the document that holds the bibliography, else the
+    /// book's, else the style's default or en-US. The section's own <c>lang</c> is the rendering's, so it is not read; the body's is the
+    /// same at insertion and at every refresh.
+    /// </summary>
+    public static string Language( CitationStyleChoice choice, Book revision, IEnumerable<SourceElement>? document )
+    {
+        ArgumentNullException.ThrowIfNull( choice );
+        ArgumentNullException.ThrowIfNull( revision );
+        return choice.LanguageIn( document?.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ), revision );
     }
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>

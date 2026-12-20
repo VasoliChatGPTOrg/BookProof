@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CalibrationAnchorAmbiguous" xml:space="preserve">
+    <value>Calibration anchor identity is ambiguous.</value>
+  </data>
+  <data name="FootnoteBlockLabel" xml:space="preserve">
+    <value>Footnote {0}</value>
+  </data>
+  <data name="NonnumericLabelRequiresCalibration" xml:space="preserve">
+    <value>A nonnumeric printed label requires calibration.</value>
+  </data>
+  <data name="PhysicalPdfIndexRequired" xml:space="preserve">
+    <value>The mapping does not produce a positive physical PDF index.</value>
+  </data>
+  <data name="ProjectionTraversalRequiresADocument" xml:space="preserve">
+    <value>Projection traversal requires a document.</value>
+  </data>
+  <data name="SourceMarkerAmbiguous" xml:space="preserve">
+    <value>Source marker identity is ambiguous.</value>
+  </data>
+  <data name="SourceMarkerMissing" xml:space="preserve">
+    <value>Source marker is missing.</value>
+  </data>
+  <data name="UnreferencedNoteLabel" xml:space="preserve">
+    <value>Unreferenced note {0}</value>
+  </data>
+</root>

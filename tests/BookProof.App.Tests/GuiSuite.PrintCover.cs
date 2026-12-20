@@ -2,8 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.App.Print;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -90,10 +88,10 @@ internal sealed partial class GuiSuite
         field = panel.FileFieldOf( "coverFile" )!;
         Check( offered.Contains( "*.png" ) && offered.Contains( "*.jpg" ) && PrintProfiles.Value( panel.Profile, "coverFile" ).Text == image && field.Path.Text == image,
             "Browse did not offer image files or state the picked one: " + string.Join( ", ", offered ) );
-        Check( field.Preview.IsVisible && field.Preview.Source is Bitmap { PixelSize: var shown } && shown == PrintCoverPixels
-            && field.Details.Text == UiText.Format( UiText.PrintCoverPreviewDetails, PrintCoverPixels.Width, PrintCoverPixels.Height, "image/png" )
+        Check( field.Preview is { IsVisible: true, Source: Bitmap { PixelSize: var shown } } && shown == PrintCoverPixels
+            && field.Details.Text == UiText.Format( PrintSetupText.PrintCoverPreviewDetails, PrintCoverPixels.Width, PrintCoverPixels.Height, "image/png" )
             && panel.ProblemsOf( "coverFile" ) is null
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( "coverFile" )! ) ) ),
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( "coverFile" )! ) ) ),
             "The picked cover is not previewed with its size and type: " + field.Details.Text );
         var covered = SettledPrint( studio );
         Check( covered.PageCount == plain.PageCount + 1 && covered.Findings.IsEmpty, $"The replacement cover did not add one page to the print: {plain.PageCount} and {covered.PageCount} pages" );
@@ -135,7 +133,7 @@ internal sealed partial class GuiSuite
         Pump( studio.ImportPrintProfileAsync() );
         var portablePrint = SettledPrint( studio );
         field = panel.FileFieldOf( "coverFile" )!;
-        Check( field.Path.Text == "" && field.Preview.IsVisible && panel.StateOf( "coverFile" ) == UiText.Format( UiText.PrintCoverEmbedded, embeddedName ) &&
+        Check( field.Path.Text == "" && field.Preview.IsVisible && panel.StateOf( "coverFile" ) == UiText.Format( PrintSetupText.PrintCoverEmbedded, embeddedName ) &&
                portablePrint.PageCount == covered.PageCount,
             $"Import did not show and print the embedded cover independently of a local file path: {studio.GlobalStatus.Text}, path {field.Path.Text}, preview {field.Preview.IsVisible}, state {panel.StateOf( "coverFile" )}, pages {portablePrint.PageCount}/{covered.PageCount}" );
         Press( panel.ResetOf( "coverFile" )! );
@@ -144,8 +142,8 @@ internal sealed partial class GuiSuite
         Check( panel.Profile == portable && panel.FileFieldOf( "coverFile" )!.Preview.IsVisible, "Undo did not restore the embedded cover and its preview" );
 
         // Issue #444: the print profile menu can create a portable cover from an ordinary image file.
-        studio.Files.Pick = ( title, _ ) => Task.FromResult( title == UiText.PrintProfileEmbedCover ? image : null );
-        studio.PrintProfileChoices().Single( choice => choice.Label == UiText.PrintProfileEmbedCover ).Run();
+        studio.Files.Pick = ( title, _ ) => Task.FromResult( title == PrintSetupText.PrintProfileEmbedCover ? image : null );
+        studio.PrintProfileChoices().Single( choice => choice.Label == PrintSetupText.PrintProfileEmbedCover ).Run();
         WaitForUi( () => panel.Profile.EmbeddedCover?.Name == Path.GetFileName( image ) );
         Check( panel.Profile.EmbeddedCover!.Bytes.SequenceEqual( File.ReadAllBytes( image ) ) &&
                panel.FileFieldOf( "coverFile" ) is { Path.Text: "", Preview.IsVisible: true } &&
@@ -173,6 +171,8 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && File.Exists( image ),
             "Picking, previewing or printing the replacement cover changed the book, a draft or the image" );
         studio.CloseTestSession();
+
+        return;
 
         static void Press( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
     } );

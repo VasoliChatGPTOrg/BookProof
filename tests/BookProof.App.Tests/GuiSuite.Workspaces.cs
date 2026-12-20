@@ -1,7 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.UI.Themes;
+using Vipl.BookProof.Shell.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
             WorkspaceFormFactors.Apply( studio.Resources, WorkspaceFormFactor.Phone );
             studio.Classes.Add( StudioClasses.Touch );
             studio.ApplyFormFactor( WorkspaceFormFactor.Phone );
-            Pump( studio.FormFactorRefreshTask );
+            Pump( studio.WhenIdleAsync() );
             CheckChoices( 480 );
             CheckChoices( 320 );
         }
@@ -124,7 +124,7 @@ internal sealed partial class GuiSuite
             {
                 opened = kind;
                 return Task.CompletedTask;
-            }, kind => blocked == kind ? UiText.WorkspaceNotIncluded : null );
+            }, kind => blocked == kind ? ShellText.WorkspaceNotIncluded : null );
             var kinds = Enum.GetValues<WorkspaceKind>();
             Check( definitions.Length == kinds.Length );
             foreach ( var ( definition, kind ) in definitions.Zip( kinds ) )
@@ -132,7 +132,7 @@ internal sealed partial class GuiSuite
                 Check( definition.Id == "workspace-" + kind.ToString().ToLowerInvariant() && router.HasHandler( definition.Id ) );
                 Check( StudioCommandCatalog.Definitions.Single( item => item.Id == definition.Id ) == definition );
                 blocked = kind;
-                Check( router.Unavailable( definition.Id ) == UiText.WorkspaceNotIncluded );
+                Check( router.Unavailable( definition.Id ) == ShellText.WorkspaceNotIncluded );
                 blocked = null;
                 Pump( router.ExecuteAsync( definition.Id ) );
                 Check( opened == kind );
@@ -153,9 +153,9 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadDemoLiveAsync() );
             Execute( studio, "workspace-review" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.CommandUnavailable( "accessibility-audit" ) is null );
-            Check( studio.CommandUnavailable( "workspace-accessibility" ) == UiText.WorkspaceNotIncluded );
+            Check( studio.CommandUnavailable( "workspace-accessibility" ) == ShellText.WorkspaceNotIncluded );
             Execute( studio, "workspace-accessibility" );
-            Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && !runtime.Workspaces.Choices.Any( item => item.Kind == WorkspaceKind.Accessibility ) );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && runtime.Workspaces.Choices.All( item => item.Kind != WorkspaceKind.Accessibility ) );
             var saved = new WorkspaceState
             {
                 Mode = WorkMode.Edit,
@@ -230,7 +230,7 @@ internal sealed partial class GuiSuite
             Check( studio.State is { ActiveWorkspace: WorkspaceKind.Review, Mode: WorkMode.Edit, EditingArrangement: EditingArrangement.Proofreading }
                 && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Proofing ),
                 "Review did not open with its own arrangement and ribbon: " + studio.GlobalStatus.Text );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceOpened, UiText.WorkspaceReviewTitle ), "Review did not announce itself: " + studio.GlobalStatus.Text );
+            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceOpened, UiText.WorkspaceReviewTitle ), "Review did not announce itself: " + studio.GlobalStatus.Text );
             Check( Tab( StudioRibbonTab.View ).IsVisible && !Tab( StudioRibbonTab.Home ).IsVisible && !Tab( StudioRibbonTab.Design ).IsVisible && !Tab( StudioRibbonTab.Compare ).IsVisible,
                 "Review shows ribbons that are not its own" );
             Check( Kept(), "Opening Review changed the draft or the book" );

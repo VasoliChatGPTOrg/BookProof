@@ -64,4 +64,250 @@
   <data name="RibbonBookmarks" xml:space="preserve">
     <value>Обележивачи</value>
   </data>
+  <data name="AnnotationAdded" xml:space="preserve">
+    <value>Анотирано „{0}“; књига је непромењена.</value>
+  </data>
+  <data name="AnnotationAmbiguous" xml:space="preserve">
+    <value>Анотирани текст се јавља више пута; изабрано је најближе појављивање.</value>
+  </data>
+  <data name="AnnotationEdited" xml:space="preserve">
+    <value>Анотација на „{0}“ је измењена.</value>
+  </data>
+  <data name="AnnotationFilter" xml:space="preserve">
+    <value>Претражи анотације</value>
+  </data>
+  <data name="AnnotationOpened" xml:space="preserve">
+    <value>Отворена је анотација на „{0}“.</value>
+  </data>
+  <data name="AnnotationRemoved" xml:space="preserve">
+    <value>Анотација на „{0}“ је уклоњена.</value>
+  </data>
+  <data name="AnnotationTextMissing" xml:space="preserve">
+    <value>Анотирани текст „{0}“ више није у {1}.</value>
+  </data>
+  <data name="BookmarkAdded" xml:space="preserve">
+    <value>Обележивач је додат: {0}</value>
+  </data>
+  <data name="BookmarkAmbiguous" xml:space="preserve">
+    <value>више поклапања</value>
+  </data>
+  <data name="BookmarkAmbiguousTarget" xml:space="preserve">
+    <value>Више места у {1} одговара тексту „{0}“; изабрано је најближе, а обележивач није промењен.</value>
+  </data>
+  <data name="BookmarkFromBook" xml:space="preserve">
+    <value>{0}, из {1}</value>
+  </data>
+  <data name="BookmarkListDetail" xml:space="preserve">
+    <value>{0} — {1} · {2}</value>
+  </data>
+  <data name="BookmarkListEntry" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="BookmarkMissing" xml:space="preserve">
+    <value>текст недостаје</value>
+  </data>
+  <data name="BookmarkMoved" xml:space="preserve">
+    <value>померен</value>
+  </data>
+  <data name="BookmarkRemoved" xml:space="preserve">
+    <value>Обележивач је уклоњен: {0}</value>
+  </data>
+  <data name="BookmarkRenamed" xml:space="preserve">
+    <value>Обележивач је преименован: {0}</value>
+  </data>
+  <data name="BookmarkTargetMissing" xml:space="preserve">
+    <value>Обележени текст „{0}“ више није у {1}.</value>
+  </data>
+  <data name="ProgressPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="ReadingProgressStatus" xml:space="preserve">
+    <value>Напредак читања: {0}% књиге · {1}</value>
+  </data>
+  <data name="ReadingProgressUnknown" xml:space="preserve">
+    <value>Напредак читања: отворите документ из редоследа читања</value>
+  </data>
+  <data name="RibbonAddBookmark" xml:space="preserve">
+    <value>Додај обележивач</value>
+  </data>
+  <data name="RibbonAnnotations" xml:space="preserve">
+    <value>Анотације</value>
+  </data>
+  <data name="RibbonEditAnnotation" xml:space="preserve">
+    <value>Уреди анотацију</value>
+  </data>
+  <data name="RibbonGoToAnnotation" xml:space="preserve">
+    <value>Иди на анотацију</value>
+  </data>
+  <data name="RibbonGoToBookmark" xml:space="preserve">
+    <value>Иди на обележивач</value>
+  </data>
+  <data name="RibbonRemoveAnnotation" xml:space="preserve">
+    <value>Уклони анотацију</value>
+  </data>
+  <data name="RibbonRemoveBookmark" xml:space="preserve">
+    <value>Уклони обележивач</value>
+  </data>
+  <data name="RibbonShowAnnotations" xml:space="preserve">
+    <value>Прикажи анотације</value>
+  </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>Радни простор је поново приказан.</value>
+  </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Чист екран: померите показивач до горње ивице за траку; Escape враћа радни простор.</value>
+  </data>
+  <data name="AnnotationMarginBoth" xml:space="preserve">
+    <value>Белешке на обе маргине</value>
+  </data>
+  <data name="AnnotationMarginLeft" xml:space="preserve">
+    <value>Белешке на левој маргини</value>
+  </data>
+  <data name="AnnotationMarginNone" xml:space="preserve">
+    <value>Без маргине за белешке</value>
+  </data>
+  <data name="AnnotationMarginRight" xml:space="preserve">
+    <value>Белешке на десној маргини</value>
+  </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Маргине за белешке</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Ширина маргине за белешке</value>
+  </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Колоне</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Аутоматске колоне</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>Колона: {0}</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>Једна колона</value>
+  </data>
+  <data name="ContentsBack" xml:space="preserve">
+    <value>Назад кроз садржај</value>
+  </data>
+  <data name="ContentsForward" xml:space="preserve">
+    <value>Напред кроз садржај</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Бриши потезе мастила</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Цртај маркером</value>
+  </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Цртај оловком за мастило</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Цртај графитном оловком</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Следећа изворна страна</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Претходна изворна страна</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Почетак књиге</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>Крај књиге</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Следеће поглавље</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Следећи екран</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Претходно поглавље</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Претходни екран</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Поглавља</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Чист екран</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Цртање</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Ток текста</value>
+  </data>
+  <data name="RibbonHighlightText" xml:space="preserve">
+    <value>Истакни</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Маргине</value>
+  </data>
+  <data name="RibbonNavigation" xml:space="preserve">
+    <value>Навигација</value>
+  </data>
+  <data name="RibbonReading" xml:space="preserve">
+    <value>Читање</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Стране извора</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Ознаке текста</value>
+  </data>
+  <data name="RibbonUnderlineText" xml:space="preserve">
+    <value>Подвуци</value>
+  </data>
+  <data name="AnnotationMarginNarrower" xml:space="preserve">
+    <value>Ужа маргина за белешке</value>
+  </data>
+  <data name="AnnotationMarginWider" xml:space="preserve">
+    <value>Шира маргина за белешке</value>
+  </data>
+  <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
+    <value>Отворите текстуални ресурс да бисте додали обележивач.</value>
+  </data>
+  <data name="ReadAtFirstChapter" xml:space="preserve">
+    <value>Ово је прво поглавље књиге.</value>
+  </data>
+  <data name="ReadAtLastChapter" xml:space="preserve">
+    <value>Ово је последње поглавље књиге.</value>
+  </data>
+  <data name="ReadOpenDesignFirst" xml:space="preserve">
+    <value>Најпре отворите приказ за читање неког документа.</value>
+  </data>
+  <data name="SelectABookmark" xml:space="preserve">
+    <value>Изаберите обележивач.</value>
+  </data>
+  <data name="SelectAnAnnotation" xml:space="preserve">
+    <value>Изаберите анотацију.</value>
+  </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Најпре изаберите текст за анотацију.</value>
+  </data>
+  <data name="NoNextSourcePage" xml:space="preserve">
+    <value>У књизи нема касније изворне стране.</value>
+  </data>
+  <data name="NoPreviousSourcePage" xml:space="preserve">
+    <value>У књизи нема раније изворне стране.</value>
+  </data>
+  <data name="NoSourcePages" xml:space="preserve">
+    <value>Ова књига нема листу страна ни ознаке страна.</value>
+  </data>
+  <data name="SourcePageLabelShared" xml:space="preserve">
+    <value>{0} страна носи ознаку {1}</value>
+  </data>
+  <data name="SourcePagePlace" xml:space="preserve">
+    <value>Изворна страна {0} · {1} од {2}</value>
+  </data>
+  <data name="SourcePagesChanged" xml:space="preserve">
+    <value>Изворне стране су се промениле; изаберите страну поново.</value>
+  </data>
 </root>

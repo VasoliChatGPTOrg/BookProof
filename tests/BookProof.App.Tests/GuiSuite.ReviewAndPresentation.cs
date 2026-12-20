@@ -4,7 +4,6 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -129,7 +128,7 @@ internal sealed partial class GuiSuite
             source.CaretOffset = 7;
             var offset = source.Text.IndexOf( "OCR error", StringComparison.Ordinal );
             source.Document.Replace( offset, "OCR error".Length, "linked preview" );
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             studio.UpdateLayout();
             Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.CaretOffset == 7 );
             var visible = string.Concat( studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines!.OfType<Run>() ).Select( r => r.Text ) );
@@ -137,10 +136,12 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var lastValid = buffer.ValidPreview;
             source.Text = "<html><broken>";
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             studio.UpdateLayout();
             Check( buffer is { Draft: "<html><broken>", Error: not null } && buffer.ValidPreview == lastValid );
-            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.Text?.Contains( "last valid XHTML" ) == true ) );
+            // #654: the split surface names the invalid draft and keeps its last valid preview.
+            var warning = UiText.Format( DocumentSurfacesText.DesignShowsLastValidXHTMLInvalidCode, buffer.Path );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.Text == warning ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
         } );
 
@@ -202,7 +203,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( buffer.Modified && source.Text == buffer.Draft && source.Text.Contains( "Design in Split" ) && studio.Session.Buffers.Count( b => b is { Side: BookSide.Revision, Path: "book.xhtml" } ) == 1 );
             source.Text = source.Text.Replace( "Design in Split", "Source in Split" );
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             studio.UpdateLayout();
             Check( split.GetVisualDescendants().OfType<TextBox>().Any( t => t.Text?.Contains( "Source in Split" ) == true ) && buffer.Draft == source.Text );
             var path = Path.Combine( TempDirectory, "linked-split.bookproof" );
@@ -296,7 +297,7 @@ internal sealed partial class GuiSuite
             var picked = false;
             studio.Files.Pick = ( title, patterns ) =>
             {
-                picked = title == UiText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
+                picked = title == ShellText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
                 return Task.FromResult<string?>( Path.Combine( _repositoryRoot, "samples", "revision.epub" ) );
             };
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -368,7 +369,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ThreeWay && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 && !studio.InspectorHost.IsVisible );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Image>().Any( i => i.Source is not null && i.Bounds.Width > 100 ) );
             var headers = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Select( t => t.Text ).ToArray();
-            Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader ) && headers.Contains( UiText.CurrentEpubSourceHeader ) );
+            Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? DocumentSurfacesText.OriginalEpubSourceHeader : DocumentSurfacesText.OriginalOcrSourceHeader ) && headers.Contains( DocumentSurfacesText.CurrentEpubSourceHeader ) );
             SaveCapture( studio, "live-three-way.png" );
             var currentPage = studio.Session.Project.PdfPage;
             var zoom = studio.State.PdfView.Zoom;

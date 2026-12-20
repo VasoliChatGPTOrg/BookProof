@@ -436,6 +436,9 @@
   <data name="CitationInsertionContextChanged" xml:space="preserve">
     <value>Курсор, нацрт или библиотека су се променили док је цитат састављан. Ништа није уметнуто; додајте га поново.</value>
   </data>
+  <data name="CitationLinkContextChanged" xml:space="preserve">
+    <value>Избор, нацрт или библиотека су се променили. Поново изаберите цитат да бисте га повезали.</value>
+  </data>
   <data name="CitationInserted" xml:space="preserve">
     <value>Уметнут је цитат „{0}“ у {1}.</value>
   </data>
@@ -981,5 +984,41 @@
   </data>
   <data name="CslTooManyItems" xml:space="preserve">
     <value>Више од {0} библиографских јединица не може се приказати одједном.</value>
+  </data>
+  <data name="SourceCoordinatesAssignedAtCaret" xml:space="preserve">
+    <value>{0} је додата код „{1}” на PDF страни {2}.</value>
+  </data>
+  <data name="SourceCoordinatesPageMarkersImported" xml:space="preserve">
+    <value>Преузето из ознака страна књиге: додато {0}, већ преузето {1}, слаже се са постојећим местима {2}, у сукобу са њима {3}, непостављено {4}, нису ознаке схеме {5}.</value>
+  </data>
+  <data name="SourceCoordinatesNoSideText" xml:space="preserve">
+    <value>Овај текст није учитан.</value>
+  </data>
+  <data name="SourceCoordinatesCaretInsideMarkup" xml:space="preserve">
+    <value>Поставите курсор у текст документа из редоследа читања, а не унутар ознаке.</value>
+  </data>
+  <data name="SourceCoordinatesCaretNoText" xml:space="preserve">
+    <value>После курсора у овом документу нема текста.</value>
+  </data>
+  <data name="SourceCoordinatesCaretNoElementId" xml:space="preserve">
+    <value>Текст после курсора није ни у једном елементу са ID-ом; прво дајте пасусу ID.</value>
+  </data>
+  <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
+    <value>ID елемента код курсора се понавља, па се место не може усидрити.</value>
+  </data>
+  <data name="EditionComparisonColocatedPair" xml:space="preserve">
+    <value>{0} = {1} (исто место)</value>
+  </data>
+  <data name="EditionComparisonNotColocated" xml:space="preserve">
+    <value>Ове ознаке више не стоје на истом месту или је подударност већ забележена.</value>
+  </data>
+  <data name="EditionComparisonColocatedBasis" xml:space="preserve">
+    <value>Обе ознаке стоје на истом месту у тексту.</value>
+  </data>
+  <data name="SourceCoordinatesOcrPages" xml:space="preserve">
+    <value>OCR је прочитао {0} страна без текстуалног слоја; {1} није могло да се прочита.</value>
+  </data>
+  <data name="SourceCoordinatesOcrUnavailable" xml:space="preserve">
+    <value>Тессерацт OCR није инсталиран, па стране без текстуалног слоја не могу да се прочитају.</value>
   </data>
 </root>

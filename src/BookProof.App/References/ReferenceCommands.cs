@@ -34,6 +34,6 @@ internal static class ReferenceCommands
         new( "compare-editions", UiText.EditionComparisonTitle, UiText.RibbonReferences, Icon: "compare", MissingHandlerReason: MissingReason, RefreshOnContentChange: true ),
         new( "zotero-web-connect", UiText.ZoteroWebConnectionTitle, UiText.RibbonReferences, Icon: "globe", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true ),
         new( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, UiText.RibbonReferences, Icon: "refresh", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true ),
-        new( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, UiText.RibbonReferences, Icon: "close", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true ),
+        new( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, UiText.RibbonReferences, Icon: "close", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true )
     ];
 }

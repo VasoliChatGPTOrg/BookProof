@@ -1,0 +1,237 @@
+using System.Globalization;
+using System.Xml.Linq;
+using Xunit;
+using YamlDotNet.RepresentationModel;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed partial class WorkflowTests
+{
+    private const string Gui = "dotnet run --project tests/BookProof.App.Tests -c Release --no-build";
+    private static readonly YamlNode Workflow = Load();
+    private static readonly Dictionary<string, YamlNode> Jobs = ( ( YamlMappingNode ) Workflow[ "jobs" ] ).Children
+        .ToDictionary( pair => pair.Key.ToString(), pair => pair.Value );
+
+    private static void AssertOptIn( YamlNode input )
+    {
+        Assert.Equal( "boolean", Field( input, "type" ) );
+        Assert.Equal( "false", Field( input, "default" ) );
+    }
+
+    private static YamlNode Load( string name = "build.yml" ) => ReadYaml( Path.Combine( Repository.Root, ".github", "workflows", name ) );
+
+    private static YamlNode ReadYaml( string path )
+    {
+        using var reader = File.OpenText( path );
+        var stream = new YamlStream();
+        stream.Load( reader );
+        return stream.Documents.Single().RootNode;
+    }
+
+    private static string? Field( YamlNode node, string key ) =>
+        ( ( YamlMappingNode ) node ).Children.TryGetValue( key, out var value ) ? value.ToString() : null;
+
+    private static IEnumerable<YamlNode> Steps( YamlNode job ) =>
+        ( ( YamlSequenceNode ) job[ "steps" ] ).Children;
+
+    // #521 and #667. Catalog parity crosses packages. It needs the generator without a second Core test suite.
+    [ Fact ]
+    public void CatalogIntegrationRunsWithTheSharedHostOnBothPlatforms()
+    {
+        var project = XDocument.Load( Path.Combine( Repository.Root, "tests", "BookProof.Tests", "BookProof.Tests.csproj" ) );
+        Assert.Empty( project.Descendants( "BookProofModuleReference" ) );
+        Assert.EndsWith( "/BookProof.Catalogs.csproj", ( string? ) Assert.Single( project.Descendants( "ProjectReference" ) ).Attribute( "Include" ) );
+        Assert.EndsWith( "/test-host/Tests.props", ( string? ) Assert.Single( project.Descendants( "Import" ) ).Attribute( "Project" ) );
+        foreach ( var job in new[] { "linux-checks", "macos-checks" } )
+        {
+            Assert.Contains( Steps( Jobs[ job ] ), step => Field( step, "uses" ) == "./.github/actions/integration-tests"
+                && Field( step[ "with" ], "project" ) == "BookProof.Tests" );
+        }
+    }
+
+    // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
+    [ Fact ]
+    public void NativeChecksUseTheRegisteredTestHost()
+    {
+        var steps = Steps( Jobs[ "module-macos" ] ).ToList();
+        var restore = Assert.Single( steps, step => Field( step, "uses" ) == "./.github/actions/restore-module-composition" );
+        var native = Assert.Single( steps, step => Field( step, "id" ) == "native" );
+        var evidence = Assert.Single( steps, step => Field( step, "id" ) == "evidence" );
+        Assert.True( steps.IndexOf( restore ) < steps.IndexOf( native ) && steps.IndexOf( native ) < steps.IndexOf( evidence ) );
+        Assert.Contains( "nativeKey(process.env.MODULE_ID, modules)", Field( native[ "with" ], "script" ) );
+        Assert.Contains( "steps.native.outputs.key", Field( evidence[ "with" ], "key" ) );
+        var checkout = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        Assert.Null( Field( checkout[ "with" ], "submodules" ) );
+        var inputs = Assert.Single( steps, step => Field( step, "id" ) == "native-inputs" );
+        var tests = Assert.Single( steps, step => Field( step, "name" ) == "Test the exact module package" );
+        Assert.True( steps.IndexOf( inputs ) < steps.IndexOf( tests ) );
+        Assert.All( new[] { inputs, tests }, step => Assert.Equal( "steps.evidence.outputs.cache-hit != 'true'", Field( step, "if" ) ) );
+        Assert.Equal( "${{ toJSON(matrix.submodules) }}", Field( inputs[ "env" ], "MODULE_SUBMODULES" ) );
+        Assert.Contains( "exec.exec('git', ['submodule', 'update'", Field( inputs[ "with" ], "script" ) );
+        Assert.Contains( "suite?.kind !== 'test'", Field( inputs[ "with" ], "script" ) );
+        Assert.Contains( "dotnet test \"$TEST_PROJECT\" -c Release", Field( tests, "run" ) );
+        Assert.DoesNotContain( "dotnet run", Field( tests, "run" ) );
+        var results = Assert.Single( steps, step => Field( step, "name" ) == "Retain native test results" );
+        Assert.Contains( "!cancelled()", Field( results, "if" ) );
+        Assert.Contains( "steps.native-inputs.outcome == 'success'", Field( results, "if" ) );
+        Assert.Equal( "error", Field( results[ "with" ], "if-no-files-found" ) );
+    }
+
+    // #666. The verifier uses the pinned SDK before a consumer can import package references.
+    [ Fact ]
+    public void ConsumersInstallTheSdkBeforeVerifyingPackages()
+    {
+        var consumers = Jobs.Values
+            .Where( job => Field( job, "uses" ) is null )
+            .Select( job => Steps( job ).ToList() )
+            .Where( steps => steps.Any( step => Field( step, "uses" ) == RestoreComposition ) )
+            .ToArray();
+        Assert.True( consumers.Length >= 12 );
+        foreach ( var steps in consumers )
+        {
+            var sdk = steps.FindIndex( step => Field( step, "uses" )?.StartsWith( "actions/setup-dotnet@", StringComparison.Ordinal ) == true );
+            Assert.True( sdk >= 0 && sdk < steps.FindIndex( step => Field( step, "uses" ) == RestoreComposition ) );
+        }
+    }
+
+    // MOD-23, #666. A prepared plan alone cannot prove that the package tests ran.
+    [ Fact ]
+    public void OnlyVerifiedCompositionReportsPackageProvenance()
+    {
+        Assert.Contains( Steps( Jobs[ "prepare" ] ), step => Field( step, "uses" ) == "actions/github-script@v9"
+            && Field( step[ "with" ], "script" )?.Contains( "verification-summary/ownership.cjs" ) == true );
+        var steps = Steps( Jobs[ "module-builds" ] ).ToList();
+        var verify = steps.FindIndex( step => Field( step, "run" )?.Contains( "tools/BookProof.ModuleBuild -c Release -- lock" ) == true );
+        var report = Assert.Single( steps, step => Field( step, "uses" ) == "actions/github-script@v9"
+            && Field( step[ "with" ], "script" )?.Contains( "verification-summary/packages.cjs" ) == true );
+        Assert.True( verify >= 0 && steps.IndexOf( report ) > verify );
+        Assert.Null( Field( report, "if" ) );
+        Assert.Contains( "composition.lock.json", Field( report[ "with" ], "script" ) );
+    }
+
+    // #666. A failed wave may only trigger read-only artifact selection before the next module matrix.
+    private static void AssertModuleRecovery( YamlNode job )
+    {
+        Assert.Contains( "contains(needs.*.result, 'failure')", Field( job, "if" ) );
+        var permissions = ( YamlMappingNode ) job[ "permissions" ];
+        Assert.Equal( "read", Field( permissions, "actions" ) );
+        Assert.All( permissions.Children.Values, value => Assert.Equal( "read", value.ToString() ) );
+        Assert.Collection( Steps( job ),
+            checkout => Assert.Equal( "actions/checkout@v7", Field( checkout, "uses" ) ),
+            select =>
+            {
+                Assert.Equal( "actions/github-script@v9", Field( select, "uses" ) );
+                Assert.Equal( "await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))",
+                    Field( select[ "with" ], "script" ) );
+            } );
+    }
+
+    // MOD-23, #666. Module builds run by default. Downstream work requires the owner's explicit integration input.
+    [ Fact ]
+    public void OnlyExplicitDispatchEnablesIntegration()
+    {
+        var input = Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "run_integration" ];
+        AssertOptIn( input );
+        Assert.False( string.IsNullOrWhiteSpace( Field( input, "description" ) ) );
+        foreach ( var id in new[] { "prepare", "module-builds" } )
+        {
+            Assert.DoesNotContain( Jobs[ id ].AllNodes.OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
+        }
+        Assert.All( Steps( Jobs[ "module-builds" ] ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
+        Assert.Null( Field( Jobs[ "module-builds" ], "continue-on-error" ) );
+
+        var recovery = Jobs.Where( job => job.Key.StartsWith( "independent-", StringComparison.Ordinal ) ).ToDictionary();
+        Assert.NotEmpty( recovery );
+        Assert.All( recovery.Values, AssertModuleRecovery );
+        var remaining = Jobs.Where( job => !recovery.ContainsKey( job.Key ) && job.Key is not ( "prepare" or "module-builds" or "cleanup-review" )
+                && Field( job.Value, "uses" ) != "./.github/workflows/module.yml" )
+            .ToDictionary( job => job.Key, job => Field( job.Value, "if" ) ?? "" );
+        var gated = new HashSet<string>();
+        while ( remaining.Count > 0 )
+        {
+            var ready = remaining
+                .Where( job => job.Value.Contains( "inputs.run_integration && " )
+                || gated.Any( parent => job.Value.Split( " && (", 2 )[ 0 ].Contains( $"needs.{parent}.result == 'success'" ) ) )
+                .Select( job => job.Key )
+                .ToArray();
+            Assert.True( ready.Length > 0, string.Join( ", ", remaining.Keys ) );
+            foreach ( var name in ready )
+            {
+                remaining.Remove( name );
+                gated.Add( name );
+            }
+        }
+    }
+
+    // #675. Package failures must not hide repository checks, which run once and participate in the Linux result.
+    [ Fact ]
+    public void SourceChecksOnlyDependOnPreparation()
+    {
+        var source = Jobs[ "source-checks" ];
+        Assert.Equal( "prepare", Field( source, "needs" ) );
+        Assert.Contains( "inputs.run_integration && !inputs.full_cleanup_review && !cancelled()", Field( source, "if" ) );
+        Assert.Contains( "needs.prepare.result == 'success'", Field( source, "if" ) );
+        Assert.Null( Field( source, "continue-on-error" ) );
+        Assert.All( Steps( source ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
+        Assert.Contains( Steps( source ), step => Field( step, "uses" )?.StartsWith( "actions/setup-dotnet@", StringComparison.Ordinal ) == true );
+        Assert.DoesNotContain( Steps( source ), step => Field( step, "uses" ) == "./.github/actions/restore-module-composition" );
+        var checkout = Assert.Single( Steps( source ), step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        Assert.Equal( "true", Field( checkout[ "with" ], "submodules" ) );
+    }
+
+    // #675 and #667. Keep repository policy checks independent of package reuse.
+    [ Theory ]
+    [ InlineData( "dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones" ) ]
+    [ InlineData( "dotnet test tests/BookProof.Build.Tests" ) ]
+    public void PolicyRunsOnceEvenAfterFailure( string command )
+    {
+        var steps = Jobs.Values.Where( job => Field( job, "uses" ) is null ).SelectMany( Steps );
+        var match = Assert.Single( steps, step => Field( step, "run" )?.Contains( command ) == true );
+        Assert.Contains( match, Steps( Jobs[ "source-checks" ] ) );
+        Assert.Equal( "${{ !cancelled() }}", Field( match, "if" ) );
+    }
+
+    // #676. A standalone GUI run must be a shard and every shard number must occur exactly once.
+    [ Fact ]
+    public void OnlyGuiJobsRunTheSuiteAndUseCompleteShardMatrices()
+    {
+        foreach ( var ( name, job ) in Jobs.Where( pair => Field( pair.Value, "uses" ) is null ) )
+        {
+            var sharded = Steps( job ).Where( step => Field( step, "run" )?.Split( '\n', StringSplitOptions.TrimEntries ).Contains( Gui ) == true
+                || step is YamlMappingNode map && map.Children.TryGetValue( "env", out var env ) && Field( env, "BOOKPROOF_TEST_SHARD" ) != null ).ToArray();
+            if ( name is not ( "gui-linux" or "gui-macos" ) )
+            {
+                Assert.Empty( sharded );
+                continue;
+            }
+            var run = Assert.Single( sharded );
+            Assert.Equal( Gui, Field( run, "run" ) );
+            Assert.Equal( "${{ matrix.shard }}/${{ strategy.job-total }}", Field( run[ "env" ], "BOOKPROOF_TEST_SHARD" ) );
+            var strategy = job[ "strategy" ];
+            Assert.Equal( "false", Field( strategy, "fail-fast" ) );
+            var shards = ( YamlSequenceNode ) strategy[ "matrix" ][ "shard" ];
+            Assert.NotEmpty( shards.Children );
+            var indices = Enumerable.Range( 1, shards.Children.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );
+            Assert.Equal( indices, shards.Children.Select( node => node.ToString() ) );
+        }
+    }
+
+    // #675, #676. GitHub resolves the YAML alias to the same required-success gate for both OS aggregates.
+    [ Theory ]
+    [ InlineData( "test", "linux-checks", "gui-linux", "source-checks" ) ]
+    [ InlineData( "test-macos", "macos-checks", "gui-macos" ) ]
+    public void AggregatesRequireAllJobs( string name, params string[] dependencies )
+    {
+        var job = Jobs[ name ];
+        AssertDependencies( name, dependencies );
+        Assert.Equal( "${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}", Field( job, "if" ) );
+        var gate = Assert.Single( Steps( job ) );
+        Assert.Equal( "${{ toJSON(needs) }}", Field( gate[ "env" ], "RESULTS" ) );
+        Assert.Contains( "v[\"result\"] != \"success\"", Field( gate[ "with" ], "script" ) );
+        Assert.Contains( "core.setFailed", Field( gate[ "with" ], "script" ) );
+        if ( name == "test" )
+        {
+            Assert.Equal( "${{ needs.linux-checks.outputs.compiled }}", Field( job[ "outputs" ], "compiled" ) );
+        }
+    }
+}

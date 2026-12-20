@@ -1,5 +1,4 @@
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.App.Print;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -64,7 +63,7 @@ internal sealed partial class GuiSuite
 
         var first = preview.ShownUnits.FirstOrDefault() ?? throw new InvalidOperationException( "No page is shown: " + preview.Message );
         Check( preview.Message is null && preview.ShownUnits is [ { Unit: 0 } ] && first.Image is not null && preview.SelectedThumbnail == 0
-            && preview.StatusText.Contains( UiText.Format( UiText.PrintPreviewPageOf, 1, print.PageCount ), StringComparison.Ordinal ),
+            && preview.StatusText.Contains( UiText.Format( PrintSetupText.PrintPreviewPageOf, 1, print.PageCount ), StringComparison.Ordinal ),
             "The first page is not shown with its image and its place: " + preview.StatusText );
 
         // Every preview command runs, and the ones that state the view show it.
@@ -88,7 +87,7 @@ internal sealed partial class GuiSuite
         // Stepping moves by group and the status, the thumbnails and the commands follow.
         Execute( studio, "print-next-page" );
         Check( preview.View.Page == 1 && preview is { ShownUnits: [ { Unit: 1 } ], SelectedThumbnail: 1 } && studio.GlobalStatus.Text == preview.StatusText
-               && preview.StatusText.Contains( UiText.Format( UiText.PrintPreviewPageOf, 2, print.PageCount ), StringComparison.Ordinal ),
+               && preview.StatusText.Contains( UiText.Format( PrintSetupText.PrintPreviewPageOf, 2, print.PageCount ), StringComparison.Ordinal ),
             "Next page did not show the second page: " + preview.StatusText );
         Execute( studio, "print-view-facing" );
         studio.UpdateLayout();
@@ -111,7 +110,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "print-actual-size" );
         studio.UpdateLayout();
         Check( preview.ShownPercent == PrintPreviewScale.ActualSizePercent && Math.Abs( preview.ShownUnits[ 0 ].Bounds.Width - print.PageWidthPoints * PrintPreviewScale.PixelsPerPoint ) < 1
-            && preview.ProblemText.Contains( UiText.PrintPreviewActualSizeNote, StringComparison.Ordinal ) && PrintCommandChecked( studio, "print-actual-size" ) && !PrintCommandChecked( studio, "print-fit-page" ),
+            && preview.ProblemText.Contains( PrintSetupText.PrintPreviewActualSizeNote, StringComparison.Ordinal ) && PrintCommandChecked( studio, "print-actual-size" ) && !PrintCommandChecked( studio, "print-fit-page" ),
             "Actual size is not the size of the paper with its limitation stated: " + preview.ShownPercent );
         Execute( studio, "print-fit-page" );
         studio.UpdateLayout();
@@ -136,11 +135,11 @@ internal sealed partial class GuiSuite
             // Issue #591 ("review default unimposable-sheet message"): the warning states what the two A5 pages need side by
             // side (296 × 210 mm) and what the A4 sheet within its 3 mm printer margins offers (291 × 204 mm), instead of the
             // bare statement 3f59a5c0 (#446) checked here; beside the pages the same numbers are a short note without the remedies.
-            Check( booklet.SheetsPdf.IsEmpty && preview.Message == UiText.Format( UiText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ) && preview.ShownUnits.Count == 0,
+            Check( booklet.SheetsPdf.IsEmpty && preview.Message == UiText.Format( PrintSetupText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ) && preview.ShownUnits.Count == 0,
                 "Sheets that cannot be printed were shown instead of the warning: " + preview.Message );
             Execute( studio, "print-view-logical" );
-            Check( preview.Message is null && preview.ProblemText.Contains( UiText.Format( UiText.PrintPreviewSheetsDoNotFit, 296, 210, 291, 204 ), StringComparison.Ordinal )
-                && !preview.ProblemText.Contains( UiText.Format( UiText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ), StringComparison.Ordinal ),
+            Check( preview.Message is null && preview.ProblemText.Contains( UiText.Format( PrintSetupText.PrintPreviewSheetsDoNotFit, 296, 210, 291, 204 ), StringComparison.Ordinal )
+                && !preview.ProblemText.Contains( UiText.Format( PrintSetupText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ), StringComparison.Ordinal ),
                 "The page view does not note the sheets with their numbers, or repeats the whole warning" );
             StatePrint( studio, ( "hardMargin", PrintSettingValue.Of( 0m ) ) );
             Pump( () => studio.PrintPreviewTask );

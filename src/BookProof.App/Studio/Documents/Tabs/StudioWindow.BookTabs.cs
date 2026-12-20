@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
             Header = ChromeText( "", StudioClasses.DocumentTabTitle ),
             Tag = side
         };
-        Describe( tab, UiText.Format( UiText.BookTabIdentity, UiText.Caption( side ), book.Name ) );
+        Describe( tab, UiText.Format( DocumentSurfacesText.BookTabIdentity, UiText.Caption( side ), book.Name ) );
         return tab;
     }
 
@@ -44,8 +44,8 @@ public sealed partial class StudioWindow
                 if ( tab.Tag is not BookSide side || Session.BookFor( side ) is not { } book )
                     continue;
                 var drafts = Session.Buffers.Where( buffer => buffer.Side == side && buffer.Modified ).ToArray();
-                var title = UiText.Format( UiText.BookTabIdentity, UiText.Caption( side ), book.Name );
-                SetDocumentTabState( tab, title, side == BookSide.Original, drafts.Length > 0, drafts.Any( buffer => buffer.Error is not null ) );
+                var title = UiText.Format( DocumentSurfacesText.BookTabIdentity, UiText.Caption( side ), book.Name );
+                DocumentTabController.SetDocumentTabState( tab, title, side == BookSide.Original, drafts.Length > 0, drafts.Any( buffer => buffer.Error is not null ) );
                 tab.IsSelected = !PdfFocused && State.ActiveSide == side;
             }
         }

@@ -1,5 +1,4 @@
 using Avalonia.LogicalTree;
-using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -103,7 +102,7 @@ internal sealed partial class GuiSuite
             Check( changes.Length == 3 );
             list.SelectedIndex = 0;
             Execute( studio, "skip-change" );
-            Check( list.ItemCount == 2 && list.SelectedItem is TextChange next && next.Fingerprint == changes[ 1 ].Fingerprint );
+            Check( list is { ItemCount: 2, SelectedItem: TextChange next } && next.Fingerprint == changes[ 1 ].Fingerprint );
             Check( studio.State.SkippedChanges.SequenceEqual( [ changes[ 0 ].Fingerprint ] ) );
         } );
 

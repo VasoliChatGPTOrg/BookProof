@@ -156,9 +156,6 @@
   <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
     <value>Postojeći lang i xml:lang se ne slažu; primena oznake postavlja oba na izabranu vrednost.</value>
   </data>
-  <data name="IndentationSizeInColumns" xml:space="preserve">
-    <value>Veličina uvlačenja u kolonama</value>
-  </data>
   <data name="InheritFromParent" xml:space="preserve">
     <value>Nasledi od roditelja</value>
   </data>
@@ -359,5 +356,264 @@
   </data>
   <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
     <value> · sintaksna greška u redu {0}</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Nalepi</value>
+  </data>
+  <data name="PasteMatchTargetStyle" xml:space="preserve">
+    <value>Uskladi sa stilom odredišta</value>
+  </data>
+  <data name="PasteMode" xml:space="preserve">
+    <value>Način lepljenja</value>
+  </data>
+  <data name="PastePlainText" xml:space="preserve">
+    <value>Običan tekst</value>
+  </data>
+  <data name="PastePreview" xml:space="preserve">
+    <value>Pregled teksta iz ostave</value>
+  </data>
+  <data name="PasteSanitizationHelp" xml:space="preserve">
+    <value>Običan tekst koristi stil pasusa. Podržano formatiranje čuva semantičko isticanje i bezbedne spoljne veze. Usklađivanje sa odredištem zadržava trenutni stil teksta. Skripte, događaji, ugrađeni objekti, ID-jevi iz ostave i uvezeni CSS se uklanjaju. Nalepite u jedan pasus; postojeće oznake stranica, veze fusnota i ID-jevi ostaju zaštićeni.</value>
+  </data>
+  <data name="PasteSupportedFormatting" xml:space="preserve">
+    <value>Podržano formatiranje</value>
+  </data>
+  <data name="RenameElement" xml:space="preserve">
+    <value>Preimenuj element</value>
+  </data>
+  <data name="RenameElementHelp" xml:space="preserve">
+    <value>Preimenuje element koji sadrži izbor u izvoru. Inline oznake mogu postati druge podržane inline oznake; pasusi i naslovi mogu postati druge oznake pasusa ili naslova. ID-ovi i svi atributi se zadržavaju. CSS podudaranje i semantika se mogu promeniti.</value>
+  </data>
+  <data name="RenameSourceElement" xml:space="preserve">
+    <value>Preimenuj element izvora</value>
+  </data>
+  <data name="WrapSelection" xml:space="preserve">
+    <value>Obuhvati izbor</value>
+  </data>
+  <data name="WrapSelectionHelp" xml:space="preserve">
+    <value>Obuhvata potpun frazni sadržaj unutar XHTML tela. Tekst i postojeće oznake se zadržavaju. Nova semantička oznaka može promeniti stil.</value>
+  </data>
+  <data name="WrapSourceSelection" xml:space="preserve">
+    <value>Obuhvati izbor u izvoru</value>
+  </data>
+  <data name="XHTMLTag" xml:space="preserve">
+    <value>XHTML oznaka</value>
+  </data>
+  <data name="After" xml:space="preserve">
+    <value>Posle</value>
+  </data>
+  <data name="After2" xml:space="preserve">
+    <value>Posle · {0}</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Pre</value>
+  </data>
+  <data name="Before2" xml:space="preserve">
+    <value>Pre · {0}</value>
+  </data>
+  <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
+    <value>{0} poklapanja · {1} datoteka · Pre / Posle · doslovni tekst zamene (bez zamene regularnim izrazom)
+Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nacrte je potvrđuje.</value>
+  </data>
+  <data name="PreviewReplacement" xml:space="preserve">
+    <value>Pregled zamene</value>
+  </data>
+  <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
+    <value>Zamena svega zahteva potpune rezultate bez skraćivanja, preskočenih resursa i poklapanja preko datoteka ili bez mapiranja. Suzite pretragu i pokušajte ponovo.</value>
+  </data>
+  <data name="ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores" xml:space="preserve">
+    <value>Zamenjeno je {0} poklapanja u {1} datoteka nacrta revizije · Poništi zamenu vraća grupu</value>
+  </data>
+  <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
+    <value>Grupa zamena je poništena · ostali nacrti su zadržani</value>
+  </data>
+  <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
+    <value>Pokrenite Pronađi u trenutnoj sesiji pre zamene.</value>
+  </data>
+  <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
+    <value>{0} izmena čišćenja je upisano u aktivni nacrt · {1} poništava ovu izmenu</value>
+  </data>
+  <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
+    <value>Prikupljanje lokalnih XHTML predloga…</value>
+  </data>
+  <data name="LanguageDocumentTarget" xml:space="preserve">
+    <value>Trenutni HTML dokument</value>
+  </data>
+  <data name="LanguageEditCanceled" xml:space="preserve">
+    <value>Izmena jezika je otkazana.</value>
+  </data>
+  <data name="LanguageElementTarget" xml:space="preserve">
+    <value>Element &lt;{0}&gt;</value>
+  </data>
+  <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
+    <value>Cilj jezika se promenio; izaberite trenutni cilj i pokušajte ponovo.</value>
+  </data>
+  <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
+    <value>Jezik za {0} je ažuriran u aktivnom nacrtu · Opozovi ga vraća</value>
+  </data>
+  <data name="LocalSuggestionsEnterTabInsertsEscapeCancels" xml:space="preserve">
+    <value>{0} · {1} lokalnih predloga{2} · Enter/Tab umeće, Escape otkazuje</value>
+  </data>
+  <data name="NoCleanupChangesSelected" xml:space="preserve">
+    <value>Nije izabrana nijedna izmena čišćenja</value>
+  </data>
+  <data name="NoLocalXHTMLCompletionsInThisSourceContext" xml:space="preserve">
+    <value>Nema lokalnih XHTML dovršavanja u ovom kontekstu izvora</value>
+  </data>
+  <data name="ReadingTheLanguageTarget" xml:space="preserve">
+    <value>Čitanje cilja jezika…</value>
+  </data>
+  <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
+    <value>Atributi izvora su već formatirani</value>
+  </data>
+  <data name="SourceCompletionTruncated" xml:space="preserve">
+    <value> od {0}; kucajte dalje da suzite</value>
+  </data>
+  <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
+    <value>Kontekst izvora se promenio; ponovo zatražite dovršavanje.</value>
+  </data>
+  <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
+    <value>Izvor ili kontekst su se promenili dok je pregled čišćenja bio otvoren; napravite novi pregled.</value>
+  </data>
+  <data name="SourceOrSelectionChangedRetryTheStructuralCommandFrom" xml:space="preserve">
+    <value>Izvor ili izbor su se promenili; ponovite strukturnu komandu iz trenutnog izbora.</value>
+  </data>
+  <data name="SourceProfileOrSelectionChangedTheLanguageEditWas" xml:space="preserve">
+    <value>Izvor, profil ili izbor su se promenili; izmena jezika nije primenjena.</value>
+  </data>
+  <data name="SourceStructureIsUnchanged" xml:space="preserve">
+    <value>Struktura izvora je nepromenjena</value>
+  </data>
+  <data name="SourceStructureUpdatedInTheActiveDraft" xml:space="preserve">
+    <value>Struktura izvora je ažurirana u aktivnom nacrtu · {0} poništava ovu izmenu</value>
+  </data>
+  <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
+    <value>Atributi oznaka izvora su formatirani · beline teksta su sačuvane · {0} poništava ovu izmenu</value>
+  </data>
+  <data name="TargetLanguageIsUnchanged" xml:space="preserve">
+    <value>Jezik cilja je nepromenjen.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava {0}. Izričito promenite profil da biste ga dodali.</value>
+  </data>
+  <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
+    <value>Pregled čišćenja ne odgovara ovom nacrtu.</value>
+  </data>
+  <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
+    <value>Izabrani pasus nema tačan cilj u izvoru.</value>
+  </data>
+  <data name="ContentSelectionUnchanged" xml:space="preserve">
+    <value>Izabrani sadržaj nije promenjen.</value>
+  </data>
+  <data name="EditableDraft" xml:space="preserve">
+    <value>Nacrt koji se može uređivati</value>
+  </data>
+  <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
+    <value>Izvor samo za čitanje. Izaberite i kopirajte tekst; sadržaj knjige se ovde ne može uređivati. </value>
+  </data>
+  <data name="SourceEditorIdentity" xml:space="preserve">
+    <value>{0} izvorni kod · {1} · {2}</value>
+  </data>
+  <data name="SourceLineOverviewNavigation" xml:space="preserve">
+    <value>{0} · {1} · red izvora {2} · navigacija kroz pregled</value>
+  </data>
+  <data name="CommittedSource" xml:space="preserve">
+    <value>Potvrđeni izvor</value>
+  </data>
+  <data name="SourceDiagnosticIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
+  </data>
+  <data name="SourceFindingIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
+    <value>Dijagnostika sintakse izvora</value>
+  </data>
+  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
+    <value>Greške i upozorenja izvora · izaberite da otvorite tačan opseg. Oznake nacrt/potvrđeno identifikuju provereni tekst; provere profila ostaju zasebne.</value>
+  </data>
+  <data name="RibbonDrafts" xml:space="preserve">
+    <value>Nacrti</value>
+  </data>
+  <data name="RibbonEditHtml" xml:space="preserve">
+    <value>Uredi HTML</value>
+  </data>
+  <data name="RibbonSourceEditor" xml:space="preserve">
+    <value>Uređivač izvora</value>
+  </data>
+  <data name="CodeAndSplitPreferences" xml:space="preserve">
+    <value>Podešavanja Koda i Podeljenog prikaza…</value>
+  </data>
+  <data name="MissingSourceSyntaxColor" xml:space="preserve">
+    <value>Nedostaje boja sintakse izvora: {0}</value>
+  </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>URL-ovi sa CSS izbegavanjem zahtevaju eksplicitnu navigaciju do resursa u Knjizi.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Postavite kursor unutar potpune CSS url(...) reference ili @import reference pod navodnicima.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Postavite kursor unutar potpune vrednosti atributa href, src, poster ili data.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Postavite kursor unutar potpune vrednosti lokalne reference na resurs.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>Atribut reference je dupliran; koristite jednoznačnu referencu.</value>
+  </data>
+  <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
+    <value>Traženje uparene oznake ili zagrade u izvoru…</value>
+  </data>
+  <data name="ResolvingALocalSourceReference" xml:space="preserve">
+    <value>Razrešavanje lokalne reference izvora…</value>
+  </data>
+  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili; ponovite Idi na red iz trenutnog uređivača.</value>
+  </data>
+  <data name="SourcePositionStatus" xml:space="preserve">
+    <value>{0} · {1} · izvor {2}:{3}</value>
+  </data>
+  <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
+    <value>Indeksiranje CSS zagrada je dostiglo ograničenje oblasti. Koristite eksplicitne koordinate izvora.</value>
+  </data>
+  <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
+    <value>Postavite kursor na upareni CSS graničnik.</value>
+  </data>
+  <data name="PairedCSSBracket" xml:space="preserve">
+    <value>Uparena CSS zagrada</value>
+  </data>
+  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili; uparena navigacija kroz izvor nije primenjena.</value>
+  </data>
+  <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
+    <value>Samozatvarajuća oznaka · nema zasebne zatvarajuće oznake</value>
+  </data>
+  <data name="PairedXMLTag" xml:space="preserve">
+    <value>Uparena XML oznaka · {0}</value>
+  </data>
+  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili; navigacija do reference nije primenjena.</value>
+  </data>
+  <data name="ReadOnlyResourceMetadata" xml:space="preserve">
+    <value>{0} · {1} · metapodaci resursa samo za čitanje</value>
+  </data>
+  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
+    <value>Ciljni izvor ima neispravan nacrt. Ispravite ga pre prelaska na fragment.</value>
+  </data>
+  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Izvor ili cilj su se promenili; navigacija do reference nije primenjena.</value>
+  </data>
+  <data name="LocalReferenceOpened" xml:space="preserve">
+    <value>{0} · {1}{2} · lokalna referenca je otvorena</value>
+  </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Prvo označite opseg izvora za izmenu.</value>
+  </data>
+  <data name="SourceFormattingLongLines" xml:space="preserve">
+    <value>Broj redova koji posle formatiranja imaju više od {1} kolona: {0}.</value>
+  </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Formatiraj granicu reda izvora.</value>
   </data>
 </root>

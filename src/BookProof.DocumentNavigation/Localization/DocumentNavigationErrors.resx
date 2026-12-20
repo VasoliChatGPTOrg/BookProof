@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AReplacementCannotCrossXHTMLFileBoundariesReplaceEach" xml:space="preserve">
+    <value>A replacement cannot cross XHTML file boundaries. Replace each file separately.</value>
+  </data>
+  <data name="EpubPageLandmark" xml:space="preserve">
+    <value>EPUB page {0}</value>
+  </data>
+  <data name="LandmarkIdSuffix" xml:space="preserve">
+    <value> · #{0}</value>
+  </data>
+  <data name="OpenAnEditableRevisionEPUBFirst" xml:space="preserve">
+    <value>Open an editable revision EPUB first.</value>
+  </data>
+  <data name="OverlappingOrInvalidReplacementRangesIn" xml:space="preserve">
+    <value>Overlapping or invalid replacement ranges in {0}</value>
+  </data>
+  <data name="OverlappingRenderedTextRangesIn" xml:space="preserve">
+    <value>Overlapping rendered text ranges in {0}</value>
+  </data>
+  <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
+    <value>Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${{name}}, $&amp;, $$ or related substitution syntax.</value>
+  </data>
+  <data name="RenderedSearchSource" xml:space="preserve">
+    <value>Rendered search</value>
+  </data>
+  <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
+    <value>Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters.</value>
+  </data>
+  <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
+    <value>Replacement is available only for editable revision content.</value>
+  </data>
+  <data name="SelectARevisionSearchResultFirst" xml:space="preserve">
+    <value>Select a revision search result first.</value>
+  </data>
+  <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
+    <value>The rendered text range is not safely mapped. Run Find again.</value>
+  </data>
+  <data name="TheRevisionChangedPreviewReplacementAgain" xml:space="preserve">
+    <value>The revision changed. Preview replacement again.</value>
+  </data>
+  <data name="TheSourceChangedNothingWasReplacedPreviewAgain" xml:space="preserve">
+    <value>The source changed. Nothing was replaced; preview again: {0}</value>
+  </data>
+  <data name="TheSourceChangedSinceSearchRunFindAgain" xml:space="preserve">
+    <value>The source changed since search. Run Find again: {0}</value>
+  </data>
+  <data name="ThisRenderedMatchIncludesAGeneratedSeparatorOrAn" xml:space="preserve">
+    <value>This rendered match includes a generated separator or an unsupported/partial text boundary. Select complete text within a file and retry.</value>
+  </data>
+</root>

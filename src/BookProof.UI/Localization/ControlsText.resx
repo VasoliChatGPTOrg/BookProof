@@ -153,4 +153,94 @@
   <data name="Changes" xml:space="preserve">
     <value>Changes</value>
   </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Move elements</value>
+  </data>
+  <data name="PrintCommandCssRules" xml:space="preserve">
+    <value>CSS transform rules</value>
+  </data>
+  <data name="PrintCommandHtmlRules" xml:space="preserve">
+    <value>HTML transform rules</value>
+  </data>
+  <data name="PrintCommandTextRules" xml:space="preserve">
+    <value>Text transform rules</value>
+  </data>
+  <data name="Css" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="Element" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="Formatting" xml:space="preserve">
+    <value>Formatting</value>
+  </data>
+  <data name="Paragraph" xml:space="preserve">
+    <value>Paragraph</value>
+  </data>
+  <data name="Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Typography" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="MoreRibbonGroups" xml:space="preserve">
+    <value>More groups</value>
+  </data>
+  <data name="RibbonNextGalleryItems" xml:space="preserve">
+    <value>Next gallery items</value>
+  </data>
+  <data name="RibbonPreviousGalleryItems" xml:space="preserve">
+    <value>Previous gallery items</value>
+  </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Indentation size in columns</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Left margin</value>
+  </data>
+  <data name="LineSpacing" xml:space="preserve">
+    <value>Line spacing</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Right margin</value>
+  </data>
+  <data name="NumberedName" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="CombinedPositions" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PdfPositionLabel" xml:space="preserve">
+    <value>EPUB p. {0}</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="ResourceEditingHelp" xml:space="preserve">
+    <value>Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.</value>
+  </data>
+  <data name="MoreTabs" xml:space="preserve">
+    <value>More tabs</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>no book selected</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Fit width</value>
+  </data>
 </root>

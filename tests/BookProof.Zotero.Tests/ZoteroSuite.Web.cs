@@ -3,19 +3,19 @@ using System.IO.Compression;
 using System.Net;
 using System.Text;
 using System.Web;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.References;
+using Vipl.BookProof.Zotero.Localization;
+using Xunit;
 
 namespace Vipl.BookProof.Zotero.Tests;
 
-internal sealed partial class ZoteroSuite
+public sealed partial class ZoteroSuite
 {
     /// <summary>
     /// Stands in for the Zotero web API so no test reaches the network. It answers keys/current, group listings, collections
     /// and pages of records the way the documented API does: 403 for an unknown key, <c>Total-Results</c> and
-    /// <c>Link: rel="next"</c> on every listing, and group listings in pages of <see cref="ListingPage"/> whatever limit is
-    /// asked for. <see cref="Override"/> replaces an answer and <see cref="Offline"/> makes every request fail to connect.
+    /// <c>Link: rel="next"</c> on every listing, and group listings in pages of <see cref = "ListingPage"/> whatever limit is
+    /// asked for. <see cref = "Override"/> replaces an answer and <see cref = "Offline"/> makes every request fail to connect.
     /// </summary>
     private sealed class SimulatedZoteroWeb : HttpMessageHandler
     {
@@ -28,9 +28,7 @@ internal sealed partial class ZoteroSuite
         internal sealed record Request( HttpMethod Method, Uri Address, string? Key, bool HasBody );
 
         internal List<Request> Requests { get; } = [];
-
         internal Func<HttpRequestMessage, HttpResponseMessage?>? Override { get; set; }
-
         internal bool Offline { get; set; }
 
         protected override Task<HttpResponseMessage> SendAsync( HttpRequestMessage request, CancellationToken cancellationToken )
@@ -40,8 +38,7 @@ internal sealed partial class ZoteroSuite
                 return Task.FromCanceled<HttpResponseMessage>( cancellationToken );
             var sent = new Request( request.Method, request.RequestUri!, KeyOf( request ), request.Content is not null );
             Requests.Add( sent );
-            return Offline ? Task.FromException<HttpResponseMessage>( new HttpRequestException( "No such host is known." ) )
-                : Task.FromResult( Override?.Invoke( request ) ?? Answer( sent.Address, sent.Key ) );
+            return Offline ? Task.FromException<HttpResponseMessage>( new HttpRequestException( "No such host is known." ) ) : Task.FromResult( Override?.Invoke( request ) ?? Answer( sent.Address, sent.Key ) );
         }
 
         /// <summary>The key a request carries in the API's header, or null.</summary>
@@ -66,7 +63,6 @@ internal sealed partial class ZoteroSuite
         }
 
         private static readonly ( int Id, string Name )[] Groups = [ ( 88, "Seminar" ), ( 99, "Private" ), ( 120, "Archive" ) ];
-
         /// <summary>What keys/current says: the documented answer, which repeats the key itself.</summary>
         private static string KeyDescription( string key ) => key switch
         {
@@ -79,8 +75,7 @@ internal sealed partial class ZoteroSuite
             { "key": "REC{{number:00000}}", "version": {{number}}, "library": { "type": "{{kind}}", "id": {{library}}, "name": "Library" },
               "data": { "key": "REC{{number:00000}}", "itemType": "book", "title": "Record {{number}}", "date": "2001", "creators": [ { "creatorType": "author", "lastName": "Author {{number}}" } ] } }
             """;
-
-        /// <summary>One page of <paramref name="entries"/> with the total and, while more follow, the API's next link.</summary>
+        /// <summary>One page of <paramref name = "entries"/> with the total and, while more follow, the API's next link.</summary>
         private static HttpResponseMessage Page( Uri address, string[] entries, int start, int limit )
         {
             var response = ZoteroAnswer( "[" + string.Join( ",", entries.Skip( start ).Take( limit ) ) + "]", entries.Length );
@@ -102,9 +97,7 @@ internal sealed partial class ZoteroSuite
     private sealed class SteppedClock : TimeProvider
     {
         internal DateTimeOffset Now { get; set; } = new( 2026, 12, 4, 9, 0, 0, TimeSpan.Zero );
-
         internal List<TimeSpan> Waits { get; } = [];
-
         internal bool Frozen { get; set; }
 
         public override DateTimeOffset GetUtcNow() => Now;
@@ -138,11 +131,10 @@ internal sealed partial class ZoteroSuite
         }
     }
 
-    /// <summary>A web provider with <paramref name="key"/> over a new simulated API and a stepped clock; disposing it closes the transport.</summary>
+    /// <summary>A web provider with <paramref name = "key"/> over a new simulated API and a stepped clock; disposing it closes the transport.</summary>
     private sealed class ZoteroWebFixture( string key = SimulatedZoteroWeb.ValidKey, ZoteroWebBackoff? backoff = null ) : IDisposable
     {
         internal SimulatedZoteroWeb Api { get; } = new();
-
         internal SteppedClock Clock { get; } = new();
 
         internal HttpMessageInvoker Transport => field ??= new( Api );
@@ -162,283 +154,303 @@ internal sealed partial class ZoteroSuite
         }
         catch ( ReferenceProviderException error )
         {
-            Check( !error.ToString().Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ), "A provider error repeats the key" );
+            Assert.False( error.ToString().Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ), "A provider error repeats the key" );
             return error.Status;
         }
     }
 
-    private async Task ZoteroWebProviderChecks()
+    // Issue #385 (personal and authorized group libraries, pagination): the web provider must list only what the key may
+    // read and page through listings and records as the documented API pages them, or a reader sees libraries it
+    // cannot open or loses records past the first page.
+    [ Fact( DisplayName = "The Zotero web provider lists the owner's and the authorized group libraries, follows paging links only on the API and reads pages of records with Zotero identities" ) ]
+    public async Task ListsAuthorizedLibraries()
     {
-        // Issue #385 (personal and authorized group libraries, pagination): the web provider must list only what the key may
-        // read and page through listings and records as the documented API pages them, or a reader sees libraries it
-        // cannot open or loses records past the first page.
-        await Test( "The Zotero web provider lists the owner's and the authorized group libraries, follows paging links only on the API and reads pages of records with Zotero identities",
-            async () =>
+        using var web = new ZoteroWebFixture();
+        var ( provider, api ) = ( web.Provider, web.Api );
+        Assert.True( api.Requests.Count == 0, "Creating the provider sent a request" );
+        Assert.True( await provider.CheckAsync( ct: TestContext.Current.CancellationToken ) == new ReferenceProviderState( ReferenceProviderStatus.Connected, "user:7001" )
+            && provider.AccountName == "reader", "A valid key is not connected to its account" );
+        var libraries = await provider.LibrariesAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", ZoteroErrors.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
+            "The libraries are not the owner's and the one authorized group: " + string.Join( ", ", libraries ) );
+        Assert.True( api.Requests.Count( request => request.Address.AbsolutePath == "/users/7001/groups" ) == 2, "The group listing was not followed to its second page" );
+        using var everyGroup = new ZoteroWebFixture( SimulatedZoteroWeb.AllGroupsKey );
+        Assert.True( ( await everyGroup.Provider.LibrariesAsync( ct: TestContext.Current.CancellationToken ) ).Select( library => library.Id ).SequenceEqual( [ "user:7001", "group:88", "group:99", "group:120" ] ),
+            "A key for all groups does not list every group" );
+        // A paging link to another address is not followed, so the key never leaves the API.
+        using var redirected = new ZoteroWebFixture( SimulatedZoteroWeb.AllGroupsKey );
+        redirected.Api.Override = request => request.RequestUri!.AbsolutePath == "/users/7001/groups" ? WithLink( ZoteroAnswer( """[ { "id": 88, "data": { "name": "Seminar" } } ]""", 3 ), "https://elsewhere.example/users/7001/groups?start=1" ) : null;
+        Assert.True( ( await redirected.Provider.LibrariesAsync( ct: TestContext.Current.CancellationToken ) ).Length == 2
+            && redirected.Api.Requests.All( request => request.Address.Host == "api.zotero.org" ),
+            "A paging link to another host was followed" );
+        var page = await SearchPageAtOffset100Async( provider, " Record & co " );
+        var asked = api.Requests[ ^ 1 ].Address;
+        Assert.True( asked.AbsolutePath == "/users/7001/items"
+            && AsksForPage( asked, "start=100&limit=50", "q=Record%20%26%20co" ), "The page, the escaped search or the bibliographic filter were not requested from the owner's library: " + asked );
+        Assert.True( page is { Total: SimulatedZoteroWeb.Records, Start: 100, Items.Length: 50 }
+            && page.Items[ 0 ].Key == new BibliographicKey( "zotero", "user:7001", "REC00101" )
+            && page.Items[ 0 ].Version == "101",
+            "The page does not hold the records with their Zotero identity and version" );
+        var group = await provider.ItemsAsync( new( "group:88" ), ct: TestContext.Current.CancellationToken );
+        Assert.True( group.Items.Select( item => item.Key.Library ).Distinct().SequenceEqual( [ "group:88" ] )
+            && api.Requests[ ^ 1 ].Address.AbsolutePath == "/groups/88/items",
+            "A group's records were not read from the group" );
+        Assert.True( ( await provider.CollectionsAsync( "group:88", ct: TestContext.Current.CancellationToken ) ).Single() == new ReferenceCollection( "group:88", "COLL0001", "Novels", null, 3 ), "A group's collections were not read" );
+        // Every request is a GET to the API that carries the key only in its header and sends no body, so no book text is uploaded.
+        Assert.True( api.Requests.All( request => request.Method == HttpMethod.Get
+            && request is { Address: { Scheme: "https", Host: "api.zotero.org" }, HasBody: false, Key: SimulatedZoteroWeb.ValidKey }
+            && !request.Address.AbsoluteUri.Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ) ),
+            "A request was not a bodiless GET to the API with the key in its header only" );
+    }
+
+    // Issue #385 (bounded page size and item count limits): a page larger than the API's or beyond the readable
+    // records is refused before anything is sent, and an implausible total is capped so paging ends.
+    [ Fact( DisplayName = "The Zotero web provider refuses oversized and out-of-range pages, caps totals and refuses malformed keys without repeating them" ) ]
+    public async Task LimitsPages()
+    {
+        using var web = new ZoteroWebFixture();
+        var provider = web.Provider;
+        Assert.True( await RefusedAsync<ArgumentOutOfRangeException>( () => provider.ItemsAsync( new( "user:7001", Limit: ReferenceQuery.MaximumPage + 1 ), ct: TestContext.Current.CancellationToken ) )
+            && await RefusedAsync<ArgumentOutOfRangeException>( () => provider.ItemsAsync( new( "user:7001", Start: ZoteroWebProvider.MaximumRecords ), ct: TestContext.Current.CancellationToken ) )
+            && await RefusedAsync<ArgumentException>( () => provider.ItemsAsync( new( "elsewhere:1" ), ct: TestContext.Current.CancellationToken ) )
+            && web.Api.Requests.Count == 0,
+            "An oversized, out-of-range or unknown page was requested" );
+        web.Api.Override = _ => ZoteroAnswer( "[]", int.MaxValue );
+        Assert.True( ( await provider.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ).Total == ZoteroWebProvider.MaximumRecords, "An implausible total was not capped" );
+        using var other = new HttpMessageInvoker( new SimulatedZoteroWeb() );
+        foreach ( var malformed in new[]
+        {
+            "",
+            "key with spaces",
+            "line\r\nX-Injected: 1",
+            new string ( 'a', 65 ),
+            "ключ"
+        }
+
+        )
+        {
+            try
             {
-                using var web = new ZoteroWebFixture();
-                var ( provider, api ) = ( web.Provider, web.Api );
-                Check( api.Requests.Count == 0, "Creating the provider sent a request" );
-                Check( await provider.CheckAsync() == new ReferenceProviderState( ReferenceProviderStatus.Connected, "user:7001" ) && provider.AccountName == "reader", "A valid key is not connected to its account" );
-
-                var libraries = await provider.LibrariesAsync();
-                Check( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", ErrorText.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
-                    "The libraries are not the owner's and the one authorized group: " + string.Join( ", ", libraries ) );
-                Check( api.Requests.Count( request => request.Address.AbsolutePath == "/users/7001/groups" ) == 2, "The group listing was not followed to its second page" );
-
-                using var everyGroup = new ZoteroWebFixture( SimulatedZoteroWeb.AllGroupsKey );
-                Check( ( await everyGroup.Provider.LibrariesAsync() ).Select( library => library.Id ).SequenceEqual( [ "user:7001", "group:88", "group:99", "group:120" ] ), "A key for all groups does not list every group" );
-
-                // A paging link to another address is not followed, so the key never leaves the API.
-                using var redirected = new ZoteroWebFixture( SimulatedZoteroWeb.AllGroupsKey );
-                redirected.Api.Override = request => request.RequestUri!.AbsolutePath == "/users/7001/groups"
-                    ? WithLink( ZoteroAnswer( """[ { "id": 88, "data": { "name": "Seminar" } } ]""", 3 ), "https://elsewhere.example/users/7001/groups?start=1" ) : null;
-                Check( ( await redirected.Provider.LibrariesAsync() ).Length == 2 && redirected.Api.Requests.All( request => request.Address.Host == "api.zotero.org" ), "A paging link to another host was followed" );
-
-                var page = await provider.ItemsAsync( new( "user:7001", Search: " Record & co ", Start: 100, Limit: 50 ) );
-                var asked = api.Requests[ ^ 1 ].Address;
-                Check( asked.AbsolutePath == "/users/7001/items" && AsksForPage( asked, "start=100&limit=50", "q=Record%20%26%20co" ),
-                    "The page, the escaped search or the bibliographic filter were not requested from the owner's library: " + asked );
-                Check( page is { Total: SimulatedZoteroWeb.Records, Start: 100, Items.Length: 50 } && page.Items[ 0 ].Key == new BibliographicKey( "zotero", "user:7001", "REC00101" ) && page.Items[ 0 ].Version == "101",
-                    "The page does not hold the records with their Zotero identity and version" );
-                var group = await provider.ItemsAsync( new( "group:88" ) );
-                Check( group.Items.Select( item => item.Key.Library ).Distinct().SequenceEqual( [ "group:88" ] ) && api.Requests[ ^ 1 ].Address.AbsolutePath == "/groups/88/items",
-                    "A group's records were not read from the group" );
-                Check( ( await provider.CollectionsAsync( "group:88" ) ).Single() == new ReferenceCollection( "group:88", "COLL0001", "Novels", null, 3 ), "A group's collections were not read" );
-
-                // Every request is a GET to the API that carries the key only in its header and sends no body, so no book text is uploaded.
-                Check( api.Requests.All( request => request.Method == HttpMethod.Get && request is { Address: { Scheme: "https", Host: "api.zotero.org" }, HasBody: false, Key: SimulatedZoteroWeb.ValidKey } && !request.Address.AbsoluteUri.Contains( SimulatedZoteroWeb.ValidKey, StringComparison.Ordinal ) ),
-                    "A request was not a bodiless GET to the API with the key in its header only" );
-            } );
-
-        // Issue #385 (bounded page size and item count limits): a page larger than the API's or beyond the readable
-        // records is refused before anything is sent, and an implausible total is capped so paging ends.
-        await Test( "The Zotero web provider refuses oversized and out-of-range pages, caps totals and refuses malformed keys without repeating them",
-            async () =>
+                _ = new ZoteroWebProvider( other, malformed );
+                Assert.Fail( "A malformed key was accepted" );
+            }
+            catch ( ArgumentException error )
             {
-                using var web = new ZoteroWebFixture();
-                var provider = web.Provider;
-                Check( await RefusedAsync<ArgumentOutOfRangeException>( () => provider.ItemsAsync( new( "user:7001", Limit: ReferenceQuery.MaximumPage + 1 ) ) )
-                       && await RefusedAsync<ArgumentOutOfRangeException>( () => provider.ItemsAsync( new( "user:7001", Start: ZoteroWebProvider.MaximumRecords ) ) )
-                       && await RefusedAsync<ArgumentException>( () => provider.ItemsAsync( new( "elsewhere:1" ) ) ) && web.Api.Requests.Count == 0,
-                    "An oversized, out-of-range or unknown page was requested" );
-                web.Api.Override = _ => ZoteroAnswer( "[]", int.MaxValue );
-                Check( ( await provider.ItemsAsync( new( "user:7001" ) ) ).Total == ZoteroWebProvider.MaximumRecords, "An implausible total was not capped" );
+                Assert.True( malformed.Length == 0
+                    || !error.Message.Contains( malformed, StringComparison.Ordinal ), "The refusal repeats the malformed key" );
+            }
+        }
 
-                using var other = new HttpMessageInvoker( new SimulatedZoteroWeb() );
-                foreach ( var malformed in new[]
-                         {
-                             "", "key with spaces", "line\r\nX-Injected: 1", new string( 'a', 65 ), "ключ"
-                         } )
-                {
-                    try
-                    {
-                        _ = new ZoteroWebProvider( other, malformed );
-                        Check( false, "A malformed key was accepted" );
-                    }
-                    catch ( ArgumentException error )
-                    {
-                        Check( malformed.Length == 0 || !error.Message.Contains( malformed, StringComparison.Ordinal ), "The refusal repeats the malformed key" );
-                    }
-                }
+        Assert.True( ZoteroWebProvider.IsWellFormedKey( SimulatedZoteroWeb.ValidKey )
+            && !ZoteroWebProvider.IsWellFormedKey( null ), "A real key form is refused" );
+        var nested = "{ \"userID\": 7001, \"access\": " + new string( '[', 64 ) + new string( ']', 64 ) + " }";
+        foreach ( var invalid in new[] { nested, "{ \"userID\": " } )
+        {
+            web.Api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? ZoteroAnswer( invalid ) : null;
+            var client = new ZoteroWebProvider( web.Transport, SimulatedZoteroWeb.ValidKey );
+            var check = await client.CheckAsync( ct: TestContext.Current.CancellationToken );
+            Assert.Equal( ReferenceProviderStatus.InvalidResponse, check.Status );
+        }
+    }
 
-                Check( ZoteroWebProvider.IsWellFormedKey( SimulatedZoteroWeb.ValidKey ) && !ZoteroWebProvider.IsWellFormedKey( null ), "A real key form is refused" );
-                web.Api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? ZoteroAnswer( "{ \"userID\": 7001, \"access\": " + new string( '[', 64 ) + new string( ']', 64 ) + " }" ) : null;
-                Check( ( await new ZoteroWebProvider( web.Transport, SimulatedZoteroWeb.ValidKey ).CheckAsync() ).Status == ReferenceProviderStatus.InvalidResponse, "A key description nested too deeply was not refused as invalid" );
-                web.Api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? ZoteroAnswer( "{ \"userID\": " ) : null;
-                Check( ( await new ZoteroWebProvider( web.Transport, SimulatedZoteroWeb.ValidKey ).CheckAsync() ).Status == ReferenceProviderStatus.InvalidResponse, "A malformed key description was not refused as invalid" );
-            } );
+    // Issue #385 (401/403, key not retried silently): a key the API refuses is reported truthfully and never sent
+    // again, so a revoked key cannot keep hitting the API behind the reader's back.
+    [ Fact( DisplayName = "The Zotero web provider reports a refused or useless key as unauthorized and never sends it again" ) ]
+    public async Task RejectsUselessKeys()
+    {
+        using var wrongKey = new ZoteroWebFixture( "Wrong000000000000000000A" );
+        var ( wrong, wrongApi ) = ( wrongKey.Provider, wrongKey.Api );
+        Assert.True( ( await wrong.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Unauthorized
+            && wrongApi.Requests.Count == 1, "A refused key is not reported as unauthorized" );
+        Assert.True( await ProviderFailure( () => wrong.LibrariesAsync( ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Unauthorized
+            && await ProviderFailure( () => wrong.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Unauthorized
+            && ( await wrong.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Unauthorized
+            && wrongApi.Requests.Count == 1,
+            "A refused key was sent again" );
+        using var useless = new ZoteroWebFixture( SimulatedZoteroWeb.NoAccessKey );
+        Assert.True( ( await useless.Provider.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Unauthorized
+            && await ProviderFailure( () => useless.Provider.LibrariesAsync( ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Unauthorized
+            && useless.Api.Requests.Count == 1,
+            "A key that may read no library is connected or asked again" );
+        using var revokedKey = new ZoteroWebFixture();
+        var ( revoked, revokedApi ) = ( revokedKey.Provider, revokedKey.Api );
+        Assert.Equal( ReferenceProviderStatus.Connected, ( await revoked.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status );
+        revokedApi.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Unauthorized );
+        Assert.True( await ProviderFailure( () => revoked.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Unauthorized, "A revoked key is not reported while reading" );
+        var sent = revokedApi.Requests.Count;
+        revokedApi.Override = null;
+        Assert.True( ( await revoked.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Unauthorized
+            && revokedApi.Requests.Count == sent, "A revoked key was retried silently" );
+    }
 
-        // Issue #385 (401/403, key not retried silently): a key the API refuses is reported truthfully and never sent
-        // again, so a revoked key cannot keep hitting the API behind the reader's back.
-        await Test( "The Zotero web provider reports a refused or useless key as unauthorized and never sends it again",
-            async () =>
+    // Issue #385 (429/503 with Retry-After/Backoff and a named bounded backoff policy): the provider waits what the API
+    // asks within the policy, asks again a bounded number of times and sends nothing while a longer wait lasts.
+    [ Fact( DisplayName = "The Zotero web provider waits out Retry-After and Backoff within its policy, retries a bounded number of times and sends nothing during a longer wait" ) ]
+    public async Task RespectsRateLimits()
+    {
+        using var web = new ZoteroWebFixture();
+        var ( provider, api, clock ) = ( web.Provider, web.Api, web.Clock );
+        var overloaded = 1;
+        api.Override = _ => overloaded -- > 0 ? WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 3 ) : null;
+        Assert.True( ( await provider.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ).Items.Length == ReferenceQuery.MaximumPage
+            && clock.Waits.SequenceEqual( [ TimeSpan.FromSeconds( 3 ) ] )
+            && api.Requests.Count == 2,
+            "A 429 with Retry-After was not waited out and asked once more: " + string.Join( ", ", clock.Waits ) );
+        // Without a named wait the policy's first wait doubles; after its retries the API counts as throttled.
+        clock.Waits.Clear();
+        api.Requests.Clear();
+        api.Override = _ => ZoteroAnswer( "Service unavailable", status: HttpStatusCode.ServiceUnavailable );
+        Assert.True( await ProviderFailure( () => provider.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Throttled
+            && clock.Waits.SequenceEqual( [ ZoteroWebBackoff.Default.FirstWait, ZoteroWebBackoff.Default.FirstWait * 2 ] )
+            && api.Requests.Count == ZoteroWebBackoff.Default.MaximumRetries + 1,
+            "A lasting 503 was not retried within the policy: " + string.Join( ", ", clock.Waits ) );
+        // A wait longer than the policy is not waited and nothing is sent until it has passed.
+        clock.Waits.Clear();
+        api.Requests.Clear();
+        clock.Now += TimeSpan.FromMinutes( 1 );
+        api.Override = _ => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 600 );
+        Assert.True( await ProviderFailure( () => provider.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken ) ) == ReferenceProviderStatus.Throttled
+            && clock.Waits.Count == 0
+            && api.Requests.Count == 1,
+            "A long Retry-After was waited or retried" );
+        api.Override = null;
+        Assert.True( ( await provider.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Throttled
+            && api.Requests.Count == 1, "A request was sent during the API's wait" );
+        clock.Now += TimeSpan.FromSeconds( 601 );
+        Assert.True( ( await provider.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Connected
+            && api.Requests.Count == 2, "The API was not asked again after its wait" );
+        // Backoff on a successful answer delays the next request by that many seconds.
+        clock.Waits.Clear();
+        api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? WithHeader( ZoteroAnswer( """{ "userID": 7001, "access": { "user": { "library": true } } }""" ), "Backoff", "5" ) : null;
+        Assert.True( ( await provider.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Connected
+            && clock.Waits.Count == 0, "A successful answer with Backoff was not accepted" );
+        await provider.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken );
+        Assert.True( clock.Waits.SequenceEqual( [ TimeSpan.FromSeconds( 5 ) ] ), "The Backoff of the previous answer was not waited: " + string.Join( ", ", clock.Waits ) );
+        using var strict = new ZoteroWebFixture( backoff: new( TimeSpan.FromSeconds( 1 ), 0, TimeSpan.FromSeconds( 1 ) ) );
+        strict.Api.Override = _ => ZoteroAnswer( "Busy", status: HttpStatusCode.ServiceUnavailable );
+        Assert.True( ( await strict.Provider.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.Throttled
+            && strict.Api.Requests.Count == 1, "A policy without retries asked again" );
+    }
+
+    // Issue #385 (offline/network errors, cached records stay usable; cancellation): an unreachable API is reported as
+    // such, the records read earlier stay searchable, records in the project stay editable, and cancellation is not
+    // mistaken for being offline.
+    [ Fact( DisplayName = "An unreachable or refusing Zotero web API leaves the records read earlier searchable and the project's records usable, and cancellation stays cancellation" ) ]
+    public async Task KeepsOfflineRecords()
+    {
+        using var web = new ZoteroWebFixture();
+        var reader = new ReferenceLibraryReader( web.Provider );
+        var api = web.Api;
+        var live = await reader.ReadAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken );
+        Assert.True( live is { Offline: false, Status: ReferenceProviderStatus.Connected, Page.Items.Length: ReferenceQuery.MaximumPage }, "A live page was not returned" );
+        api.Offline = true;
+        Assert.True( ( await web.Provider.CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.NotRunning, "An unreachable API is not reported as not answering" );
+        var offline = await reader.ReadAsync( new( "user:7001", Search: "Record 42" ), ct: TestContext.Current.CancellationToken );
+        Assert.True( offline is { Offline: true, Status: ReferenceProviderStatus.NotRunning }
+            && offline.Page.Items.Single().Key.Item == "REC00042", "The records read earlier are not searchable offline" );
+        Assert.True( ( await reader.ReadAsync( new( "user:7001", Search: "Record 142" ), ct: TestContext.Current.CancellationToken ) ).Page.Total == 0, "An offline search invented a record that was never read" );
+        var citations = new ReferenceImport( [ .. live.Page.Items.Take( 2 ) ], 0 ).Preview( new(), ct: TestContext.Current.CancellationToken ).Apply( new() );
+        citations.Validate();
+        Assert.True( citations.Items.Length == 2
+            && citations.Items.All( item => item.Key.Provider == "zotero" ), "Records read before going offline cannot be added to the project" );
+        api.Offline = false;
+        api.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Forbidden );
+        var refused = await reader.ReadAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken );
+        Assert.True( refused is { Offline: true, Status: ReferenceProviderStatus.Unauthorized }
+            && refused.Page.Items.SequenceEqual( live.Page.Items ), "A refused key does not leave the records read earlier available" );
+        using var waited = new ZoteroWebFixture();
+        var ( fresh, freshApi, freshClock ) = ( waited.Provider, waited.Api, waited.Clock );
+        using var cancelled = new CancellationTokenSource();
+        await cancelled.CancelAsync();
+        Assert.True( await RefusedAsync<OperationCanceledException>( () => fresh.ItemsAsync( new( "user:7001" ), cancelled.Token ) ), "A cancelled read was not cancelled" );
+        freshClock.Frozen = true;
+        freshApi.Override = _ => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 2 );
+        using var waiting = new CancellationTokenSource();
+        var read = fresh.ItemsAsync( new( "user:7001" ), waiting.Token );
+        for ( var spin = 0; spin < 200 && freshClock.Waits.Count == 0; spin ++ )
+        {
+            await Task.Delay( 5, CancellationToken.None );
+        }
+
+        await waiting.CancelAsync();
+        Assert.True( await RefusedAsync<OperationCanceledException>( () => read )
+            && freshApi.Requests.Count == 1, "Cancelling during a backoff wait did not cancel the read" );
+    }
+
+    // Issue #385 (identity namespacing, merge only when provably the same item): the web and desktop providers name an
+    // item by Zotero's library and item key, so the same item read from either is one record, while records of other
+    // libraries or imported files are never merged with it by title or creator.
+    [ Fact( DisplayName = "A Zotero item read from the web API is the desktop provider's record for the same library and key, and never merges with another library or an imported file" ) ]
+    public async Task MatchesDesktopRecords()
+    {
+        using var desktopTransport = new HttpMessageInvoker( new ScriptedTransport( _ => ZoteroAnswer( ZoteroItemsPage, 4 ) ) );
+        var desktop = await new ZoteroLocalProvider( desktopTransport ).ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken );
+        using var fixture = new ZoteroWebFixture();
+        fixture.Api.Override = _ => ZoteroAnswer( ZoteroItemsPage, 4 );
+        var web = await fixture.Provider.ItemsAsync( new( "user:7001" ), ct: TestContext.Current.CancellationToken );
+        Assert.True( web.Items.SequenceEqual( desktop.Items )
+            && web.Items[ 0 ].Key == new BibliographicKey( "zotero", "user:7001", "KANT1781" ), "The web API and the desktop name the same items differently" );
+        var project = new ReferenceImport( [ desktop.Items[ 0 ] ], 0 ).Preview( new(), ct: TestContext.Current.CancellationToken ).Apply( new() );
+        var same = new ReferenceImport( [ web.Items[ 0 ] ], 0 ).Preview( project, ct: TestContext.Current.CancellationToken );
+        Assert.True( same is { Added.Length: 0, Duplicates: 1, Conflicts: 0 }, "The same item read from the web API was added twice" );
+        var otherLibrary = web.Items[ 0 ] with
+        {
+            Key = web.Items[ 0 ].Key with
             {
-                using var wrongKey = new ZoteroWebFixture( "Wrong000000000000000000A" );
-                var ( wrong, wrongApi ) = ( wrongKey.Provider, wrongKey.Api );
-                Check( ( await wrong.CheckAsync() ).Status == ReferenceProviderStatus.Unauthorized && wrongApi.Requests.Count == 1, "A refused key is not reported as unauthorized" );
-                Check( await ProviderFailure( () => wrong.LibrariesAsync() ) == ReferenceProviderStatus.Unauthorized && await ProviderFailure( () => wrong.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Unauthorized
-                    && ( await wrong.CheckAsync() ).Status == ReferenceProviderStatus.Unauthorized && wrongApi.Requests.Count == 1,
-                    "A refused key was sent again" );
+                Library = "group:88"
+            }
+        };
+        var imported = ReferenceImport.Parse( "kant.bib", "file", "@book{KANT1781, title = {Kritik der reinen Vernunft}, author = {Kant, Immanuel}, year = {1781}}"u8.ToArray(), ct: TestContext.Current.CancellationToken );
+        var distinct = new ReferenceImport( [ otherLibrary, .. imported.Items ], 0 ).Preview( project, ct: TestContext.Current.CancellationToken );
+        Assert.True( distinct is { Added.Length: 2, Duplicates: 0, Conflicts: 0 }
+            && distinct.Added.Select( item => item.Key.Provider ).SequenceEqual( [ "zotero", "bibtex" ] ),
+            "An item of another library or an imported file with the same title merged with the Zotero record" );
+        var newer = new ReferenceImport( [ web.Items[ 0 ] with
+        {
+            Version = "99"
+        } ], 0 ).Preview( project, ct: TestContext.Current.CancellationToken );
+        Assert.True( newer is { Added.Length: 0, Conflicts: 1 }, "A newer version of the same item overwrote the project's snapshot instead of waiting for Refresh" );
+    }
 
-                using var useless = new ZoteroWebFixture( SimulatedZoteroWeb.NoAccessKey );
-                Check( ( await useless.Provider.CheckAsync() ).Status == ReferenceProviderStatus.Unauthorized && await ProviderFailure( () => useless.Provider.LibrariesAsync() ) == ReferenceProviderStatus.Unauthorized
-                    && useless.Api.Requests.Count == 1,
-                    "A key that may read no library is connected or asked again" );
-
-                using var revokedKey = new ZoteroWebFixture();
-                var ( revoked, revokedApi ) = ( revokedKey.Provider, revokedKey.Api );
-                Check( ( await revoked.CheckAsync() ).Status == ReferenceProviderStatus.Connected );
-                revokedApi.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Unauthorized );
-                Check( await ProviderFailure( () => revoked.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Unauthorized, "A revoked key is not reported while reading" );
-                var sent = revokedApi.Requests.Count;
-                revokedApi.Override = null;
-                Check( ( await revoked.CheckAsync() ).Status == ReferenceProviderStatus.Unauthorized && revokedApi.Requests.Count == sent, "A revoked key was retried silently" );
-            } );
-
-        // Issue #385 (429/503 with Retry-After/Backoff and a named bounded backoff policy): the provider waits what the API
-        // asks within the policy, asks again a bounded number of times and sends nothing while a longer wait lasts.
-        await Test( "The Zotero web provider waits out Retry-After and Backoff within its policy, retries a bounded number of times and sends nothing during a longer wait",
-            async () =>
+    // Issue #385 (never write the key to the project, EPUB or logs): records read with a key carry no trace of it, so
+    // a saved project or an exported book cannot disclose the reader's credential.
+    [ Fact( DisplayName = "Records read with a Zotero web API key leave no trace of the key in the saved project or the exported book" ) ]
+    public async Task ExcludesKeysFromProject()
+    {
+        using var web = new ZoteroWebFixture();
+        var page = await web.Provider.ItemsAsync( new( "user:7001", Limit: 3 ), ct: TestContext.Current.CancellationToken );
+        var project = new ReviewProject
+        {
+            After = await CitationBook()
+        };
+        var session = new EditingSession( project );
+        session.ChangeCitations( project.Citations, new ReferenceImport( page.Items, 0 ).Preview( project.Citations, ct: TestContext.Current.CancellationToken ).Apply( project.Citations ) );
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
+        try
+        {
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var key = Encoding.UTF8.GetBytes( SimulatedZoteroWeb.ValidKey );
+            bool Carries( byte[] archive )
             {
-                using var web = new ZoteroWebFixture();
-                var ( provider, api, clock ) = ( web.Provider, web.Api, web.Clock );
-                var overloaded = 1;
-                api.Override = _ => overloaded -- > 0 ? WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 3 ) : null;
-                Check( ( await provider.ItemsAsync( new( "user:7001" ) ) ).Items.Length == ReferenceQuery.MaximumPage && clock.Waits.SequenceEqual( [ TimeSpan.FromSeconds( 3 ) ] ) && api.Requests.Count == 2,
-                    "A 429 with Retry-After was not waited out and asked once more: " + string.Join( ", ", clock.Waits ) );
-
-                // Without a named wait the policy's first wait doubles; after its retries the API counts as throttled.
-                clock.Waits.Clear();
-                api.Requests.Clear();
-                api.Override = _ => ZoteroAnswer( "Service unavailable", status: HttpStatusCode.ServiceUnavailable );
-                Check( await ProviderFailure( () => provider.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Throttled
-                       && clock.Waits.SequenceEqual( [ ZoteroWebBackoff.Default.FirstWait, ZoteroWebBackoff.Default.FirstWait * 2 ] ) && api.Requests.Count == ZoteroWebBackoff.Default.MaximumRetries + 1,
-                    "A lasting 503 was not retried within the policy: " + string.Join( ", ", clock.Waits ) );
-
-                // A wait longer than the policy is not waited and nothing is sent until it has passed.
-                clock.Waits.Clear();
-                api.Requests.Clear();
-                clock.Now += TimeSpan.FromMinutes( 1 );
-                api.Override = _ => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 600 );
-                Check( await ProviderFailure( () => provider.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Throttled && clock.Waits.Count == 0 && api.Requests.Count == 1,
-                    "A long Retry-After was waited or retried" );
-                api.Override = null;
-                Check( ( await provider.CheckAsync() ).Status == ReferenceProviderStatus.Throttled && api.Requests.Count == 1, "A request was sent during the API's wait" );
-                clock.Now += TimeSpan.FromSeconds( 601 );
-                Check( ( await provider.CheckAsync() ).Status == ReferenceProviderStatus.Connected && api.Requests.Count == 2, "The API was not asked again after its wait" );
-
-                // Backoff on a successful answer delays the next request by that many seconds.
-                clock.Waits.Clear();
-                api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? WithHeader( ZoteroAnswer( """{ "userID": 7001, "access": { "user": { "library": true } } }""" ), "Backoff", "5" ) : null;
-                Check( ( await provider.CheckAsync() ).Status == ReferenceProviderStatus.Connected && clock.Waits.Count == 0, "A successful answer with Backoff was not accepted" );
-                await provider.ItemsAsync( new( "user:7001" ) );
-                Check( clock.Waits.SequenceEqual( [ TimeSpan.FromSeconds( 5 ) ] ), "The Backoff of the previous answer was not waited: " + string.Join( ", ", clock.Waits ) );
-
-                using var strict = new ZoteroWebFixture( backoff: new( TimeSpan.FromSeconds( 1 ), 0, TimeSpan.FromSeconds( 1 ) ) );
-                strict.Api.Override = _ => ZoteroAnswer( "Busy", status: HttpStatusCode.ServiceUnavailable );
-                Check( ( await strict.Provider.CheckAsync() ).Status == ReferenceProviderStatus.Throttled && strict.Api.Requests.Count == 1, "A policy without retries asked again" );
-            } );
-
-        // Issue #385 (offline/network errors, cached records stay usable; cancellation): an unreachable API is reported as
-        // such, the records read earlier stay searchable, records in the project stay editable, and cancellation is not
-        // mistaken for being offline.
-        await Test( "An unreachable or refusing Zotero web API leaves the records read earlier searchable and the project's records usable, and cancellation stays cancellation",
-            async () =>
-            {
-                using var web = new ZoteroWebFixture();
-                var reader = new ReferenceLibraryReader( web.Provider );
-                var api = web.Api;
-                var live = await reader.ReadAsync( new( "user:7001" ) );
-                Check( live is { Offline: false, Status: ReferenceProviderStatus.Connected, Page.Items.Length: ReferenceQuery.MaximumPage }, "A live page was not returned" );
-
-                api.Offline = true;
-                Check( ( await web.Provider.CheckAsync() ).Status == ReferenceProviderStatus.NotRunning, "An unreachable API is not reported as not answering" );
-                var offline = await reader.ReadAsync( new( "user:7001", Search: "Record 42" ) );
-                Check( offline is { Offline: true, Status: ReferenceProviderStatus.NotRunning } && offline.Page.Items.Single().Key.Item == "REC00042", "The records read earlier are not searchable offline" );
-                Check( ( await reader.ReadAsync( new( "user:7001", Search: "Record 142" ) ) ).Page.Total == 0, "An offline search invented a record that was never read" );
-
-                var citations = new ReferenceImport( [ .. live.Page.Items.Take( 2 ) ], 0 ).Preview( new() ).Apply( new() );
-                citations.Validate();
-                Check( citations.Items.Length == 2 && citations.Items.All( item => item.Key.Provider == "zotero" ), "Records read before going offline cannot be added to the project" );
-
-                api.Offline = false;
-                api.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Forbidden );
-                var refused = await reader.ReadAsync( new( "user:7001" ) );
-                Check( refused is { Offline: true, Status: ReferenceProviderStatus.Unauthorized } && refused.Page.Items.SequenceEqual( live.Page.Items ), "A refused key does not leave the records read earlier available" );
-
-                using var waited = new ZoteroWebFixture();
-                var ( fresh, freshApi, freshClock ) = ( waited.Provider, waited.Api, waited.Clock );
-                using var cancelled = new CancellationTokenSource();
-                await cancelled.CancelAsync();
-                Check( await RefusedAsync<OperationCanceledException>( () => fresh.ItemsAsync( new( "user:7001" ), cancelled.Token ) ), "A cancelled read was not cancelled" );
-                freshClock.Frozen = true;
-                freshApi.Override = _ => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 2 );
-                using var waiting = new CancellationTokenSource();
-                var read = fresh.ItemsAsync( new( "user:7001" ), waiting.Token );
-                for ( var spin = 0; spin < 200 && freshClock.Waits.Count == 0; spin ++ )
+                using var zip = new ZipArchive( new MemoryStream( archive ), ZipArchiveMode.Read );
+                return archive.AsSpan().IndexOf( key ) >= 0 || zip.Entries.Any( entry =>
                 {
-                    await Task.Delay( 5, CancellationToken.None );
-                }
+                    using var content = entry.Open();
+                    using var copy = new MemoryStream();
+                    content.CopyTo( copy );
+                    return copy.ToArray().AsSpan().IndexOf( key ) >= 0;
+                } );
+            }
 
-                await waiting.CancelAsync();
-                Check( await RefusedAsync<OperationCanceledException>( () => read ) && freshApi.Requests.Count == 1, "Cancelling during a backoff wait did not cancel the read" );
-            } );
-
-        // Issue #385 (identity namespacing, merge only when provably the same item): the web and desktop providers name an
-        // item by Zotero's library and item key, so the same item read from either is one record, while records of other
-        // libraries or imported files are never merged with it by title or creator.
-        await Test( "A Zotero item read from the web API is the desktop provider's record for the same library and key, and never merges with another library or an imported file",
-            async () =>
-            {
-                using var desktopTransport = new HttpMessageInvoker( new ScriptedTransport( _ => ZoteroAnswer( ZoteroItemsPage, 4 ) ) );
-                var desktop = await new ZoteroLocalProvider( desktopTransport ).ItemsAsync( new( "user:7001" ) );
-                using var fixture = new ZoteroWebFixture();
-                fixture.Api.Override = _ => ZoteroAnswer( ZoteroItemsPage, 4 );
-                var web = await fixture.Provider.ItemsAsync( new( "user:7001" ) );
-                Check( web.Items.SequenceEqual( desktop.Items ) && web.Items[ 0 ].Key == new BibliographicKey( "zotero", "user:7001", "KANT1781" ), "The web API and the desktop name the same items differently" );
-
-                var project = new ReferenceImport( [ desktop.Items[ 0 ] ], 0 ).Preview( new() ).Apply( new() );
-                var same = new ReferenceImport( [ web.Items[ 0 ] ], 0 ).Preview( project );
-                Check( same is { Added.Length: 0, Duplicates: 1, Conflicts: 0 }, "The same item read from the web API was added twice" );
-
-                var otherLibrary = web.Items[ 0 ] with
-                {
-                    Key = web.Items[ 0 ].Key with
-                    {
-                        Library = "group:88"
-                    }
-                };
-                var imported = ReferenceImport.Parse( "kant.bib", "file", "@book{KANT1781, title = {Kritik der reinen Vernunft}, author = {Kant, Immanuel}, year = {1781}}"u8.ToArray() );
-                var distinct = new ReferenceImport( [ otherLibrary, .. imported.Items ], 0 ).Preview( project );
-                Check( distinct is { Added.Length: 2, Duplicates: 0, Conflicts: 0 } && distinct.Added.Select( item => item.Key.Provider ).SequenceEqual( [ "zotero", "bibtex" ] ),
-                    "An item of another library or an imported file with the same title merged with the Zotero record" );
-
-                var newer = new ReferenceImport( [ web.Items[ 0 ] with
-                {
-                    Version = "99"
-                } ], 0 ).Preview( project );
-                Check( newer is { Added.Length: 0, Conflicts: 1 }, "A newer version of the same item overwrote the project's snapshot instead of waiting for Refresh" );
-            } );
-
-        // Issue #385 (never write the key to the project, EPUB or logs): records read with a key carry no trace of it, so
-        // a saved project or an exported book cannot disclose the reader's credential.
-        await Test( "Records read with a Zotero web API key leave no trace of the key in the saved project or the exported book",
-            async () =>
-            {
-                using var web = new ZoteroWebFixture();
-                var page = await web.Provider.ItemsAsync( new( "user:7001", Limit: 3 ) );
-                var project = new ReviewProject
-                {
-                    After = await CitationBook()
-                };
-                var session = new EditingSession( project );
-                session.ChangeCitations( project.Citations, new ReferenceImport( page.Items, 0 ).Preview( project.Citations ).Apply( project.Citations ) );
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
-                try
-                {
-                    await project.SaveAsync( path );
-                    var key = Encoding.UTF8.GetBytes( SimulatedZoteroWeb.ValidKey );
-                    bool Carries( byte[] archive )
-                    {
-                        using var zip = new ZipArchive( new MemoryStream( archive ), ZipArchiveMode.Read );
-                        return archive.AsSpan().IndexOf( key ) >= 0 || zip.Entries.Any( entry =>
-                        {
-                            using var content = entry.Open();
-                            using var copy = new MemoryStream();
-                            content.CopyTo( copy );
-                            return copy.ToArray().AsSpan().IndexOf( key ) >= 0;
-                        } );
-                    }
-
-                    var saved = await File.ReadAllBytesAsync( path );
-                    Check( ( await ReviewProject.LoadAsync( path ) ).Citations.Items.Length == 3, "The project did not keep the records" );
-                    Check( !Carries( saved ) && !Carries( await project.After!.ExportBytesAsync() ), "The saved project or the exported book carries the key" );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
-            } );
+            var saved = await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( ( await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).Citations.Items.Length == 3, "The project did not keep the records" );
+            Assert.True( !Carries( saved )
+                && !Carries( await project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ), "The saved project or the exported book carries the key" );
+        }
+        finally
+        {
+            File.Delete( path );
+        }
     }
 
     private static HttpResponseMessage WithHeader( HttpResponseMessage response, string name, string value )

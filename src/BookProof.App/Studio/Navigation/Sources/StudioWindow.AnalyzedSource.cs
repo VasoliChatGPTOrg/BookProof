@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var snapshot = CaptureSource( buffer );
+        var snapshot = Selections.CaptureSource( buffer );
         State.ViewFor( source.Side, source.Path ).Editor = EditorView.Code;
         await OpenExplorerLocationAsync( new DocumentLocation( source.Side, source.Path )
         {
@@ -34,13 +34,13 @@ public sealed partial class StudioWindow
             return;
         var offset = source.Offset ?? 0;
         new SourceSelection( offset, offset + source.Length ).Restore( editor, true );
-        RevealCodeCaret( source.Side, editor );
+        Linked.RevealCodeCaret( source.Side, editor );
         var location = source.Offset.HasValue
             ? UiText.Format( UiText.AnalyzedSourcePosition, UiText.Caption( source.Side ), source.Path, source.Line, source.Column )
             : UiText.Format( UiText.AnalyzedResourcePosition, UiText.Caption( source.Side ), source.Path );
         GlobalStatus.Text = location + ( source.Offset.HasValue ? UiText.CheckedSourceSelectedSuffix : UiText.ResourceOpenedWithoutRangeSuffix );
         return;
 
-        bool OwnsTarget() => OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.Editor == EditorView.Code && current();
+        bool OwnsTarget() => Selections.OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.Editor == EditorView.Code && current();
     }
 }

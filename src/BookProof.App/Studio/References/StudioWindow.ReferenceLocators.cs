@@ -19,11 +19,12 @@ public sealed partial class StudioWindow
         ReferenceSelection? selection = null;
         if ( ActiveBuffer is { Side: BookSide.Revision } buffer && ContentSelectionUnavailable() is null )
         {
-            var input = PeekContentSelection();
+            var input = Selections.Peek();
             selection = new( buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
         }
 
-        var workbench = request.Open( selection, text => ClipboardService.WriteTextAsync( this, text ), ReferenceStatusVisible );
+        // #686: the workbench builds every scheme's reference map off the UI thread before the dialog opens.
+        var workbench = await request.OpenAsync( selection, text => ClipboardService.WriteTextAsync( this, text ), ReferenceStatusVisible );
         if ( workbench is null )
             return;
         var choice = await _runtime.ReferenceDialogs.ReferenceLocatorsAsync( this, workbench );
@@ -32,7 +33,7 @@ public sealed partial class StudioWindow
         if ( workbench.ShowStatus != ReferenceStatusVisible )
         {
             ReferenceStatusVisible = workbench.ShowStatus;
-            QueuePositionStatus();
+            PositionIndicator.Queue();
         }
 
         var message = await request.ApplyAsync( choice, RevealReferenceRangeAsync, ChooseReferenceExportPathAsync, ExportReferencesToAsync );
@@ -58,7 +59,7 @@ public sealed partial class StudioWindow
     internal Task ExportReferencesToAsync( string path, string scheme, bool pageList )
     {
         ReferenceExportReport? report = null;
-        return ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
+        return Writes.ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
             ( book, protectedPaths ) => Storage.WriteRevisionBytesAsync( book,
                 path,
                 protectedPaths,
@@ -82,7 +83,7 @@ public sealed partial class StudioWindow
             return [];
 
         var buffer = Session.FindBuffer( side, path );
-        var offset = buffer is null ? location.SourceOffset : ResolveSourceOffset( buffer, location, 0 );
+        var offset = buffer is null ? location.SourceOffset : Linked.ResolveSourceOffset( buffer, location, 0 );
         return offset is { } start ? await _referenceStatus.LabelsAsync( Session, path, start, ct ) : [];
     }
 }

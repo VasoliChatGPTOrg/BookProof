@@ -1,5 +1,3 @@
-using Vipl.BookProof.Proofing.Localization;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -9,147 +7,55 @@ public sealed partial class StudioWindow
         ProofingCorrectionCommands commands = new( ProofingTools, UiText.Lookup );
         commands.Register( _commandRouter,
             new(
-                ReplaceProofingIssueAsync,
-                ReplaceMatchingProofingIssuesAsync,
-                ReplaceListedProofingIssuesAsync,
-                IgnoreProofingOccurrence,
-                IgnoreMatchingProofingIssuesAsync,
+                () => _sourceEdits.RunAsync( ReplacementActions.ReplaceAsync ),
+                () => _sourceEdits.RunAsync( ReplacementActions.ReplaceMatchingAsync ),
+                () => _sourceEdits.RunAsync( ReplacementActions.ReplaceListedAsync ),
+                ReviewIssues.IgnoreOnce,
+                ReviewIssues.IgnoreMatchingAsync,
                 EditProofingExclusionAsync,
                 () => ProofingActionUnavailable( FindingAction.Correct ),
                 () => ProofingActionUnavailable( FindingAction.Ignore ),
                 ProofingCorrectionPaneUnavailable,
                 InlineFormattingUnavailable,
-                () => VisibleProofingIssues().Any( finding => finding.Suggestion is not null ) ) );
+                () => ReviewIssues.Rows.Unresolved.Any( finding => finding.Suggestion is not null ) ) );
     }
 
     private string? ChosenProofingReplacement( ProofingDiagnostic finding ) => ActiveProofing?.Replacement( finding );
 
     private void ChooseProofingReplacement( string replacement )
     {
-        if ( _activeProofingIssue is { } finding && ActiveProofing?.Choose( finding, replacement ) == true )
+        if ( ActiveProofingIssue is { } finding && ActiveProofing?.Choose( finding, replacement ) == true )
         {
             UpdateContentCommands();
         }
     }
 
-    private Task ReplaceProofingIssueAsync() => _sourceEdits.RunAsync( async work =>
+    private ProofingReplacements ReplacementActions => field ??= new( new ProofingReplacementHost( this ), Findings );
+
+    private sealed class ProofingReplacementHost( StudioWindow window ) : IProofingReplacementHost
     {
-        if ( CaptureProofingReplacement( ProofingCorrectionCommands.Replace ) is not { } replacement )
-            return;
-        var ( queue, finding, chosen ) = replacement;
-        var suggestion = chosen.Suggestion!;
-        var message = UiText.Format( ProofingText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
-        var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", StudioClasses.ConfirmChangesDialog, UiText.RibbonReplaceProofingSuggestion,
-            message, ( ControlsText.Apply, ConfirmationChoice.Discard ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
-            return;
-        await ApplyConfirmedProofingReplacementsAsync( work, queue, [ chosen ], finding );
-    } );
+        public EditingSession? Current => window._closed ? null : window.Session;
 
-    private Task ReplaceMatchingProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
-    {
-        if ( CaptureProofingReplacement( ProofingCorrectionCommands.ReplaceAll ) is not { } replacement )
-            return;
-        var ( queue, active, chosen ) = replacement;
-        ProofingBatch batch = new( VisibleProofingIssues(), active, chosen.Suggestion!.After );
-        await ApplyChosenProofingReplacementsAsync( work, queue, batch, active );
-    } );
+        public ProofingQueue? Queue => window.CurrentProofingQueue;
 
-    private Task ReplaceListedProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
-    {
-        if ( CommandRefused( ProofingCorrectionCommands.ReplaceListed ) || CurrentProofingQueue is not { } queue )
-            return;
-        await ApplyChosenProofingReplacementsAsync( work, queue, new( VisibleProofingIssues() ), null, UiText.RibbonAcceptListedSuggestions );
-    } );
+        public ProofingDiagnostic? Active => window.ActiveProofingIssue;
 
-    // The dialog names the checked scope and lists every suggestion it would apply, all chosen at first, so accepting
-    // them all is explicit; the chosen replacements commit as one undoable transaction.
-    private async Task ApplyChosenProofingReplacementsAsync( LatestOperation.Ticket work, ProofingQueue queue, ProofingBatch batch,
-        ProofingDiagnostic? startedFrom, string? title = null )
-    {
-        var dialog = new ProofingReplacementSelectionDialog( queue.Request.Label, batch.Choices, title );
-        if ( await DialogViewWindow.ShowAsync<ProofingDiagnostic[]?>( this, dialog ) is not { Length: > 0 } selected )
-            return;
-        await ApplyConfirmedProofingReplacementsAsync( work, queue, selected, startedFrom, batch );
-    }
+        public bool Ready => window.ProofingCorrectionPaneUnavailable() is null;
 
-    /// <summary>Applies confirmed replacements unless the queue, or the finding the command started from, changed while a dialog was open.</summary>
-    private async Task ApplyConfirmedProofingReplacementsAsync( LatestOperation.Ticket work, ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings,
-        ProofingDiagnostic? startedFrom, ProofingBatch? batch = null )
-    {
-        if ( !work.IsCurrent || !ReferenceEquals( queue, CurrentProofingQueue ) || ProofingCorrectionPaneUnavailable() is not null ||
-            ( startedFrom is not null && _activeProofingIssue != startedFrom ) || batch?.StillListed( VisibleProofingIssues() ) == false )
-        {
-            GlobalStatus.Text = ProofingText.ProofingQueueRequiresCheck;
-            return;
-        }
-        await ApplyProofingReplacementsAsync( queue, findings, work.Token );
-    }
+        public bool Refused( string command ) => window.CommandRefused( command );
 
-    /// <summary>The queue, the active finding and that finding with the replacement chosen for it.</summary>
-    private ( ProofingQueue Queue, ProofingDiagnostic Finding, ProofingDiagnostic Chosen )? CaptureProofingReplacement( string command ) =>
-        !CommandRefused( command ) && CurrentProofingQueue is { } queue && _activeProofingIssue is { Suggestion: not null } finding
-            ? ( queue, finding, finding.WithReplacement( ChosenProofingReplacement( finding )! ) ) : null;
+        public string? Replacement( ProofingDiagnostic finding ) => window.ChosenProofingReplacement( finding );
 
-    private async Task ApplyProofingReplacementsAsync( ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings, CancellationToken ct )
-    {
-        var request = queue.Request;
-        var sources = request.Sources.ToDictionary( item => item.Path, item => item.Text, StringComparer.Ordinal );
-        var files = await Task.Run( () => ProofingRun.PrepareReplacements( sources, findings, ct ), ct );
-        if ( files.IsEmpty || !ReferenceEquals( queue, CurrentProofingQueue ) )
-            return;
-        await request.Session.ApplySourceTransformationsAsync( files, ct );
-        if ( _closed || !ReferenceEquals( request.Session, Session ) || Session.Project.After is not { } book )
-            return;
+        public ImmutableArray<ProofingDiagnostic> Visible() => window.ReviewIssues.Rows.Unresolved;
 
-        var byPath = files.ToDictionary( file => file.Path, StringComparer.Ordinal );
-        var updated = request with
-        {
-            Book = book,
-            Version = Session.ChangeVersion,
-            Sources = [ .. request.Sources.Select( source => source.Rebase( byPath.GetValueOrDefault( source.Path ) ) ) ]
-        };
-        var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var remaining = queue.Open.Where( finding => !byPath.ContainsKey( finding.Path ) ).ToArray();
-        var replacedSources = updated.Sources.Where( source => byPath.ContainsKey( source.Path ) ).ToArray();
-        var providers = new ProofingProviders( queue.Providers?.Lexicons );
-        // The recount is a registry run of its own; when it is cancelled or outdated it publishes nothing.
-        var run = Findings.Begin( FindingSource.Proofing, ProofingInput( updated ) );
-        try
-        {
-            var recounted = await Task.Run( () => replacedSources
-                .SelectMany( source => source.Inspect( language, queue.Settings, providers, ct ) )
-                .Concat( remaining )
-                .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
-                ct );
-            if ( !CurrentProofingQueueRequest( updated ) )
-                return;
+        public Task<T> ShowAsync<T>( DialogView dialog ) => DialogViewWindow.ShowAsync<T>( window, dialog );
 
-            // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
-            var resolved = queue.Resolved
-                .Concat( findings.Select( finding => ( Diagnostic: finding, Resolution: FindingResolution.Accepted ) ) )
-                .Select( entry => ( MapRange( entry.Diagnostic, byPath.GetValueOrDefault( entry.Diagnostic.Path ) ), entry.Resolution ) )
-                .ToArray();
-            SetProofingResults( run, updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
-                resolved: resolved );
-        }
-        finally
-        {
-            Findings.Cancel( run );
-        }
-        await RefreshAfterDraftEditAsync();
-        GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
-        return;
+        public void Report( string text ) => window.GlobalStatus.Text = text;
 
-        static ProofingDiagnostic MapRange( ProofingDiagnostic finding, SourceFileTransformation? change )
-        {
-            if ( change is null )
-                return finding;
-            var start = change.MapOffset( finding.Range.Offset );
-            return finding with
-            {
-                Range = new( start, change.MapOffset( finding.Range.Offset + finding.Range.Length ) - start )
-            };
-        }
+        public void Publish( FindingsRun run, ProofingScope scope, ProofingQueue previous, ProofingDiagnostic[] findings,
+            IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> resolved ) =>
+            window.ProofingChecks.Publish( run, scope, previous.Settings, findings, providers: previous.Providers, resolved: resolved );
+
+        public Task RefreshAsync() => window.RefreshAfterDraftEditAsync();
     }
 }

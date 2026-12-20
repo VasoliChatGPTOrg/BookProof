@@ -1,6 +1,5 @@
 using System.Xml.Linq;
 using Avalonia.Media;
-using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -90,7 +89,7 @@ internal sealed partial class GuiSuite
                 foreach ( var theme in new[] { "theme-light", "theme-dark", "theme-system" } )
                 {
                     Execute( studio, theme );
-                    var dialog = TrackView( new ParagraphFormattingDialog( new( 2, [ new( CssProperties.LineHeight, FormattingText.LineSpacing, "1.5", false ) ] ) ) );
+                    var dialog = TrackView( new ParagraphFormattingDialog( new( 2, [ new( CssProperties.LineHeight, ControlsText.LineSpacing, "1.5", false ) ] ) ) );
                     dialog.Show();
                     Dispatcher.UIThread.RunJobs();
                     Find<CheckBox>( dialog, "ParagraphUse_line_height" ).IsChecked = true;

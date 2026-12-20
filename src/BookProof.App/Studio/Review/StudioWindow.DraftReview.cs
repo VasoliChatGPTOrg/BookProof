@@ -1,10 +1,8 @@
-using Vipl.BookProof.Findings.Localization;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private DraftReviewMonitor? DraftMonitor => _sessionScope?.Find<DraftReviewMonitor>();
+    private DraftReviewMonitor? DraftMonitor => SessionParticipants?.Find<DraftReviewMonitor>();
 
     internal Task DraftReviewTask => DraftMonitor?.Pending ?? Task.CompletedTask;
 
@@ -22,7 +20,7 @@ public sealed partial class StudioWindow
         };
         monitor.Failed += error =>
         {
-            if ( OperationFailure( error, UiText.Review, FindingsText.DraftAnalysisFailed ) is { } failure )
+            if ( OperationFailure( error, ControlsText.Review, FindingsText.DraftAnalysisFailed ) is { } failure )
             {
                 GlobalStatus.Text = failure;
             }

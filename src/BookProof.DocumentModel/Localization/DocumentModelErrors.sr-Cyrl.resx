@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from DocumentModelErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
+    <value>Уредите овај пасус у Коду да сачувате његове XHTML ознаке.</value>
+  </data>
+  <data name="TheSelectedParagraphNoLongerExists" xml:space="preserve">
+    <value>Изабрани пасус више не постоји.</value>
+  </data>
+</root>

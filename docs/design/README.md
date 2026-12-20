@@ -123,6 +123,9 @@ these vector paths.
   ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)): measured
   candidates, licence and maintenance facts, and the recommended engine for the
   print preview, PDF export and printer output; the owner makes the final choice.
+- [Calibre EPUB→PDF parity matrix](CALIBRE-PARITY-427.md)
+  ([#427](https://github.com/VasoliChatGPTOrg/BookProof/issues/427)): every Calibre 9.19
+  conversion option with its default and source line, the print setting that covers it and its class.
 
 ## Design epics
 

@@ -4,39 +4,50 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Vipl.BookProof.Generators.Localization;
 using Vipl.BookProof.Generators.Styling;
+using Xunit;
 using RoslynText = Microsoft.CodeAnalysis.Text.SourceText;
 
 namespace Vipl.BookProof.Generators.Tests;
 
-internal static class GeneratorChecks
+public sealed class GeneratorChecks
 {
-    internal static int Run()
+    // 22231631 (#521): generated accessors are stable and reject invalid catalog keys at compile time.
+    [ Fact( DisplayName = "Catalog accessors are generated in key order only for catalogs with namespace and access metadata" ) ]
+    public void OrdersCatalogKeysAndRequiresMetadata()
     {
-        List<Exception> failures = [];
+        var output = GenerateCatalog( Catalog( "<data name='Zeta'><value>z</value></data><data name='Alpha'><value>a</value></data>" ) );
+        Assert.Contains( "namespace Sample.Localization;", output );
+        Assert.Contains( "internal static partial class Strings", output );
+        const string first = "internal static string Alpha => Get();";
+        const string last = "internal static string Zeta => Get();";
+        Assert.Contains( first, output );
+        Assert.Contains( last, output );
+        Assert.True( output.IndexOf( first, StringComparison.Ordinal ) < output.IndexOf( last, StringComparison.Ordinal ) );
+        Assert.DoesNotContain( "#error", output );
+        Assert.Empty( GenerateCatalog( Catalog( "<data name='Alpha'><value>a</value></data>" ), access: null ) );
+    }
 
-        // 22231631 (#521): generated accessors are stable and reject invalid catalog keys at compile time.
-        Test( "Catalog accessors are generated in key order only for catalogs with namespace and access metadata",
-            () =>
-            {
-                var output = GenerateCatalog( Catalog( "<data name='Zeta'><value>z</value></data><data name='Alpha'><value>a</value></data>" ) );
-                Check( output.Contains( "namespace Sample.Localization;" ) && output.Contains( "internal static partial class Strings" ) );
-                Check( output.IndexOf( "internal static string Alpha => Get();", StringComparison.Ordinal ) < output.IndexOf( "internal static string Zeta => Get();", StringComparison.Ordinal ) );
-                Check( !output.Contains( "#error" ) && GenerateCatalog( Catalog( "<data name='Alpha'><value>a</value></data>" ), access: null ).Length == 0 );
-            } );
-        Test( "Catalog generation turns invalid, duplicate, reserved, non-string and malformed entries into compile errors",
-            () =>
-            {
-                var output = GenerateCatalog( Catalog( "<data name='bad key'><value>x</value></data><data name='Get'><value>x</value></data><data name='Same'><value>1</value></data>"
-                                                       + "<data name='Same'><value>2</value></data><data name='Logo' type='System.Byte[], mscorlib'><value>AA==</value></data>" ) );
-                Check( output.Contains( "#error Resource name 'bad key'" ) && output.Contains( "#error Resource name 'Get'" ) && output.Contains( "#error Resource name 'Same'" ) );
-                Check( output.Contains( "#error Resource 'Logo' is not a string" ) && !output.Contains( "bad key =>" ) && !output.Contains( "string Get =>" ) );
-                Check( GenerateCatalog( "<root><data name='Open'>" ).Contains( "#error Strings.resx is not valid XML" ) );
-            } );
-        // eef8f745 and #663: the styled-property generator emits the same registrations from the packaged analyzer.
-        Test( "Styled properties are registered or shared with their declared modifiers, accessors, nullability and default",
-            () =>
-            {
-                var output = GenerateStyledProperties( """
+    [ Fact( DisplayName = "Catalog generation turns invalid, duplicate, reserved, non-string and malformed entries into compile errors" ) ]
+    public void RejectsInvalidCatalogEntries()
+    {
+        const string entries = "<data name='bad key'><value>x</value></data><data name='Get'><value>x</value></data>"
+                               + "<data name='Same'><value>1</value></data><data name='Same'><value>2</value></data>"
+                               + "<data name='Logo' type='System.Byte[], mscorlib'><value>AA==</value></data>";
+        var output = GenerateCatalog( Catalog( entries ) );
+        Assert.Contains( "#error Resource name 'bad key'", output );
+        Assert.Contains( "#error Resource name 'Get'", output );
+        Assert.Contains( "#error Resource name 'Same'", output );
+        Assert.Contains( "#error Resource 'Logo' is not a string", output );
+        Assert.DoesNotContain( "bad key =>", output );
+        Assert.DoesNotContain( "string Get =>", output );
+        Assert.Contains( "#error Strings.resx is not valid XML", GenerateCatalog( "<root><data name='Open'>" ) );
+    }
+
+    // eef8f745 and #663: the styled-property generator emits the same registrations from the packaged analyzer.
+    [ Fact( DisplayName = "Styled properties are registered or shared with their declared modifiers, accessors, nullability and default" ) ]
+    public void GeneratesRegisteredAndSharedProperties()
+    {
+        var output = GenerateStyledProperties( """
                                                        public partial class Owner
                                                        {
                                                            [ StyledProperty( DefaultMember = nameof( Empty ) ) ] public partial IReadOnlyList<int> Items { get; set; }
@@ -49,17 +60,22 @@ internal static class GeneratorChecks
                                                            [ StyledProperty( typeof( Owner ) ) ] public partial IReadOnlyList<int> Items { get; init; }
                                                        }
                                                        """ );
-                const string list = "global::System.Collections.Generic.IReadOnlyList<int>";
-                Check( output.Contains( "namespace Sample;" ) && !output.Contains( "#error" ) );
-                Check( output.Contains( $"public static readonly global::Avalonia.StyledProperty<{list}> ItemsProperty =" )
-                       && output.Contains( $"global::Avalonia.AvaloniaProperty.Register<global::Sample.Owner, {list}>( nameof( Items ), Empty );" ) );
-                Check( output.Contains( "internal partial string? Label" ) && output.Contains( "get => GetValue( LabelProperty );" ) && output.Contains( "private set => SetValue( LabelProperty, value );" ) );
-                Check( output.Contains( "global::Sample.Owner.ItemsProperty.AddOwner<global::Sample.Sharer>();" ) && output.Contains( "init => SetValue( ItemsProperty, value );" ) );
-            } );
-        Test( "Styled properties that are implemented, static, nested or defaulted from a field become compile errors",
-            () =>
-            {
-                var output = GenerateStyledProperties( """
+        const string list = "global::System.Collections.Generic.IReadOnlyList<int>";
+        Assert.Contains( "namespace Sample;", output );
+        Assert.DoesNotContain( "#error", output );
+        Assert.Contains( $"public static readonly global::Avalonia.StyledProperty<{list}> ItemsProperty =", output );
+        Assert.Contains( $"global::Avalonia.AvaloniaProperty.Register<global::Sample.Owner, {list}>( nameof( Items ), Empty );", output );
+        Assert.Contains( "internal partial string? Label", output );
+        Assert.Contains( "get => GetValue( LabelProperty );", output );
+        Assert.Contains( "private set => SetValue( LabelProperty, value );", output );
+        Assert.Contains( "global::Sample.Owner.ItemsProperty.AddOwner<global::Sample.Sharer>();", output );
+        Assert.Contains( "init => SetValue( ItemsProperty, value );", output );
+    }
+
+    [ Fact( DisplayName = "Styled properties that are implemented, static, nested or defaulted from a field become compile errors" ) ]
+    public void RejectsInvalidStyledProperties()
+    {
+        var output = GenerateStyledProperties( """
                                                        public partial class Control
                                                        {
                                                            [ StyledProperty ] public string? Implemented { get => null; set { } }
@@ -73,41 +89,18 @@ internal static class GeneratorChecks
                                                            }
                                                        }
                                                        """ );
-                Check( output.Contains( "#error Styled property 'Implemented' must be a partial instance property" ) && output.Contains( "#error Styled property 'Shared' must be a partial instance property" ) );
-                Check( output.Contains( "#error Default 'Fallback' of styled property 'Text' must be a static property or a constant." ) );
-                Check( output.Contains( "#error Styled property 'Nested' must be declared in a non-nested, non-generic class." ) && !output.Contains( "StyledProperty<" ) );
-            } );
-        // #663: MSBuild must discover the analyzer asset and pass the catalog metadata at compilation time.
-        Test( "MSBuild loads the generator as an analyzer and compiles the generated accessor",
-            () => Check( BuildStrings.Example == "Example" ) );
-        if ( failures.Count == 0 )
-            return 0;
-
-        Console.Error.WriteLine( new AggregateException( "Generator checks failed.", failures ) );
-        return 1;
-
-        void Test( string name, Action body )
-        {
-            try
-            {
-                body();
-            }
-            catch ( Exception error )
-            {
-                failures.Add( new InvalidOperationException( name, error ) );
-                return;
-            }
-
-            Console.WriteLine( "PASS " + name );
-        }
+        Assert.Contains( "#error Styled property 'Implemented' must be a partial instance property", output );
+        Assert.Contains( "#error Styled property 'Shared' must be a partial instance property", output );
+        Assert.Contains( "#error Default 'Fallback' of styled property 'Text' must be a static property or a constant.", output );
+        Assert.Contains( "#error Styled property 'Nested' must be declared in a non-nested, non-generic class.", output );
+        Assert.DoesNotContain( "StyledProperty<", output );
     }
 
-    private static void Check( bool condition )
+    // #663: MSBuild must discover the analyzer asset and pass the catalog metadata at compilation time.
+    [ Fact( DisplayName = "MSBuild loads the generator as an analyzer and compiles the generated accessor" ) ]
+    public void CompilesGeneratedAccessor()
     {
-        if ( !condition )
-        {
-            throw new InvalidOperationException( "The generated source differs from the expected source." );
-        }
+        Assert.Equal( "Example", BuildStrings.Example );
     }
 
     /// <summary>

@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -246,7 +247,7 @@ internal sealed partial class GuiSuite
             var body = BookStyles.DisplayName( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == BookStyles.BodyId ) );
             studio.DialogAnswers.RenameStyle = _ => Task.FromResult<string?>( body.ToUpperInvariant() );
             Execute( studio, "rename-style:" + lead.Id );
-            Check( studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
+            Check( studio.GlobalStatus.Text!.Contains( ErrorText.Format( StyleEngineErrors.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A name collision was not refused: " + studio.GlobalStatus.Text );
             Execute( studio, "rename-style:class:prose" );
@@ -415,7 +416,7 @@ internal sealed partial class GuiSuite
             var undoDepth = studio.Session.HistoryCount;
             File.WriteAllText( path, "{ \"version\": 1, \"styles\": [ { \"id\": \"\" } ] }" );
             Execute( studio, "import-styles" );
-            Check( studio.GlobalStatus.Text!.Contains( FormattingText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( ErrorText.Format( ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
+            Check( studio.GlobalStatus.Text!.Contains( FormattingText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( ErrorText.Format( StyleEngineErrors.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
                 "An invalid library was not refused: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "An invalid library changed the book" );
 

@@ -197,7 +197,7 @@ public static partial class SourceCompletion
     {
         try
         {
-            return SourceFormatting.TagEnd( source, start );
+            return SourceXml.TagEnd( source, start );
         }
         catch ( InvalidDataException )
         {

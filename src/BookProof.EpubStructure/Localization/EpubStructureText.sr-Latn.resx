@@ -144,99 +144,6 @@
   <data name="PageListTarget" xml:space="preserve">
     <value>Veza ka oznaci strane</value>
   </data>
-  <data name="PublicationCheckContents" xml:space="preserve">
-    <value>Sadržaj</value>
-  </data>
-  <data name="PublicationCheckCover" xml:space="preserve">
-    <value>Korice</value>
-  </data>
-  <data name="PublicationCheckCreator" xml:space="preserve">
-    <value>Autor</value>
-  </data>
-  <data name="PublicationCheckDrafts" xml:space="preserve">
-    <value>Nacrti</value>
-  </data>
-  <data name="PublicationCheckIdentifier" xml:space="preserve">
-    <value>Identifikator</value>
-  </data>
-  <data name="PublicationCheckRevision" xml:space="preserve">
-    <value>Revizija</value>
-  </data>
-  <data name="PublicationCheckTitle" xml:space="preserve">
-    <value>Naslov</value>
-  </data>
-  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
-    <value>neispravni nacrti: {0}; ispravite ih ili odbacite</value>
-  </data>
-  <data name="PublicationFindingListed" xml:space="preserve">
-    <value>naveden u navigacionom dokumentu</value>
-  </data>
-  <data name="PublicationFindingMissing" xml:space="preserve">
-    <value>nedostaje</value>
-  </data>
-  <data name="PublicationFindingNoDrafts" xml:space="preserve">
-    <value>sve izmene su primenjene</value>
-  </data>
-  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
-    <value>izmenjeni nacrti: {0}; izvoz ih primenjuje</value>
-  </data>
-  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
-    <value>rezultati opisuju potvrđenu reviziju, a ne izmenjene nacrte: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
-    <value>greške koje blokiraju izvoz: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
-    <value>aktuelna, bez grešaka i upozorenja</value>
-  </data>
-  <data name="PublicationFindingValidationErrors" xml:space="preserve">
-    <value>greške: {0}; profil dozvoljava izvoz</value>
-  </data>
-  <data name="PublicationFindingValidationFailed" xml:space="preserve">
-    <value>nije uspela: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
-    <value>još nije pokrenuta</value>
-  </data>
-  <data name="PublicationFindingValidationStale" xml:space="preserve">
-    <value>zastarela; pokrenite je ponovo</value>
-  </data>
-  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
-    <value>aktuelna, upozorenja: {0}</value>
-  </data>
-  <data name="PublicationLevelAttention" xml:space="preserve">
-    <value>Pažnja</value>
-  </data>
-  <data name="PublicationLevelBlocking" xml:space="preserve">
-    <value>Blokira izvoz</value>
-  </data>
-  <data name="PublicationLevelReady" xml:space="preserve">
-    <value>Spremno</value>
-  </data>
-  <data name="PublicationReadinessAttention" xml:space="preserve">
-    <value>Izvoz je moguć. Stavke koje traže pažnju: {0}.</value>
-  </data>
-  <data name="PublicationReadinessBlocked" xml:space="preserve">
-    <value>Izvoz je blokiran. Blokirajuće stavke: {0}.</value>
-  </data>
-  <data name="PublicationReadinessChecks" xml:space="preserve">
-    <value>Provere publikacije</value>
-  </data>
-  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
-    <value>Spremnost publikacije</value>
-  </data>
-  <data name="PublicationReadinessHelp" xml:space="preserve">
-    <value>Šta revizija ima i šta njenom izvozu još treba. Blokirajuće stavke zaustavljaju izvoz EPUB-a; ostale vredi pogledati pre objavljivanja. Ovde se ništa ne menja.</value>
-  </data>
-  <data name="PublicationReadinessReady" xml:space="preserve">
-    <value>Publikacija je spremna za izvoz.</value>
-  </data>
-  <data name="PublicationReadinessRow" xml:space="preserve">
-    <value>{0} · {1}: {2}</value>
-  </data>
-  <data name="PublicationReadinessSettle" xml:space="preserve">
-    <value>Reši izabrano</value>
-  </data>
   <data name="RemoveContentsEntry" xml:space="preserve">
     <value>Ukloni</value>
   </data>
@@ -314,5 +221,130 @@
   </data>
   <data name="UseAsCover" xml:space="preserve">
     <value>Koristi kao naslovnu</value>
+  </data>
+  <data name="BreadcrumbSeparator" xml:space="preserve">
+    <value>›</value>
+  </data>
+  <data name="MoreDomElements" xml:space="preserve">
+    <value>Još {0} elemenata</value>
+  </data>
+  <data name="SelectElement" xml:space="preserve">
+    <value>Izaberi {0}</value>
+  </data>
+  <data name="ApplyOrDiscardTheNavigationDraftFirst" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt navigacionog dokumenta pre uređivanja sadržaja.</value>
+  </data>
+  <data name="BookCoverChanged" xml:space="preserve">
+    <value>Naslovna strana je postavljena na {0}.</value>
+  </data>
+  <data name="BookCoverContextChanged" xml:space="preserve">
+    <value>Revizija se promenila tokom izbora naslovne strane; izaberite je ponovo.</value>
+  </data>
+  <data name="BookCoverCouldNotBeChanged" xml:space="preserve">
+    <value>Naslovna strana nije mogla da se promeni.</value>
+  </data>
+  <data name="ManifestChanged" xml:space="preserve">
+    <value>Manifest je ažuriran, promenjenih stavki: {0}.</value>
+  </data>
+  <data name="ManifestCouldNotBeChanged" xml:space="preserve">
+    <value>Manifest nije mogao da se promeni.</value>
+  </data>
+  <data name="ManifestUnchanged" xml:space="preserve">
+    <value>Manifest je nepromenjen.</value>
+  </data>
+  <data name="Metadata" xml:space="preserve">
+    <value>Metapodaci</value>
+  </data>
+  <data name="MetadataChanged" xml:space="preserve">
+    <value>Metapodaci su promenjeni. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
+  </data>
+  <data name="MetadataCouldNotBeChanged" xml:space="preserve">
+    <value>Metapodaci nisu mogli da se promene: {0}</value>
+  </data>
+  <data name="MetadataUnchanged" xml:space="preserve">
+    <value>Metapodaci nisu promenjeni.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionWithANavigationDocument" xml:space="preserve">
+    <value>Otvorite EPUB reviziju sa navigacionim dokumentom da biste uredili sadržaj.</value>
+  </data>
+  <data name="PageListChanged" xml:space="preserve">
+    <value>Lista strana je primenjena, strana: {0}.</value>
+  </data>
+  <data name="PageListCouldNotBeChanged" xml:space="preserve">
+    <value>Lista strana nije mogla da se promeni.</value>
+  </data>
+  <data name="PageListUnchanged" xml:space="preserve">
+    <value>Lista strana je nepromenjena.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>Knjiga je promenjena dok je pregled strukture bio otvoren; ništa nije otvoreno.</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Otvoreno {0} iz pregleda strukture.</value>
+  </data>
+  <data name="TableOfContentsChanged" xml:space="preserve">
+    <value>Sadržaj je promenjen. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
+  </data>
+  <data name="TableOfContentsCouldNotBeChanged" xml:space="preserve">
+    <value>Sadržaj nije mogao da se promeni: {0}</value>
+  </data>
+  <data name="TableOfContentsUnchanged" xml:space="preserve">
+    <value>Sadržaj nije promenjen.</value>
+  </data>
+  <data name="TocHeadingsSkipped" xml:space="preserve">
+    <value>{0} Preskočeni naslovi bez ID-a: {1}</value>
+  </data>
+  <data name="CommittedResourceDetails" xml:space="preserve">
+    <value>{0} · {1}
+
+{2}
+
+{3}
+{4}
+{5:N0} potvrđenih bajtova
+
+{6}</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Mogu da se zamene samo PNG, JPEG, GIF i WebP slike i TrueType, OpenType, WOFF i WOFF2 fontovi.</value>
+  </data>
+  <data name="OriginalResourcesAreReadOnly" xml:space="preserve">
+    <value>Resursi originala su samo za čitanje.</value>
+  </data>
+  <data name="ReplaceResourceTitle" xml:space="preserve">
+    <value>Zameni {0}</value>
+  </data>
+  <data name="ReplacementKeepsThePathReferencesAndManifestEntry" xml:space="preserve">
+    <value>Zamena zadržava ovu putanju, njene reference i stavku manifesta; Opozovi vraća prethodne bajtove.</value>
+  </data>
+  <data name="ResourceCouldNotBeReplaced" xml:space="preserve">
+    <value>Resurs nije mogao da se zameni: {0}</value>
+  </data>
+  <data name="ResourceMetadataInInspector" xml:space="preserve">
+    <value>{0} · {1} · metapodaci resursa u Inspektoru</value>
+  </data>
+  <data name="ResourceReplaced" xml:space="preserve">
+    <value>{0} je zamenjen sa {1:N0} bajtova; putanja, reference i stavka manifesta nisu promenjene. Opozovi vraća prethodne bajtove.</value>
+  </data>
+  <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
+    <value>Izaberite sliku ili font revizije u panelu Knjiga da biste ga zamenili.</value>
+  </data>
+  <data name="AddDocument" xml:space="preserve">
+    <value>Dodaj dokument</value>
+  </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Pronađi reference</value>
+  </data>
+  <data name="MoveEarlierInSpine" xml:space="preserve">
+    <value>Pomeri ranije u redosledu čitanja</value>
+  </data>
+  <data name="MoveLaterInSpine" xml:space="preserve">
+    <value>Pomeri kasnije u redosledu čitanja</value>
+  </data>
+  <data name="RemoveFile" xml:space="preserve">
+    <value>Ukloni datoteku</value>
+  </data>
+  <data name="RenameFile" xml:space="preserve">
+    <value>Preimenuj datoteku</value>
   </data>
 </root>

@@ -14,35 +14,33 @@ public sealed partial class StudioWindow : IDisposable
             return;
         _disposed = true;
         StopObservingFileSession();
-        _changeTypesWork.Dispose();
-        _changeWork.Dispose();
-        _printPreviewRefresh.Dispose();
-        _printOutput.Dispose();
-        _printPreview?.Dispose();
+        _changeTypes?.Dispose();
+        _changeNavigator?.Dispose();
+        _printing?.Dispose();
+#if BOOKPROOF_PUBLISHING
+        _publicationPanel?.Dispose();
+#endif
         _inputReplacement.Dispose();
         _liveProofing.Dispose();
         _pdfDisplayOperation.Dispose();
-        _pdfTextWork.Dispose();
-        _positionWork.Dispose();
-        _recoveryWork.Dispose();
-        _resourcePreviewWork.Dispose();
-        _reviewActions.Dispose();
-        _reviewBatches.Dispose();
+        ScanText.Dispose();
+        PositionIndicator.Dispose();
+        _resourcePreview?.Dispose();
+        _reviewWorkflow?.Dispose();
         _reviewRefresh.Dispose();
         _sourceEdits.Dispose();
         _sourceCompletion.Dispose();
 #if BOOKPROOF_ZOTERO
-        _zoteroWebWork.Dispose();
+        _zoteroWorkflow?.Dispose();
 #endif
         _sourceWork.Dispose();
-        _syncWork.Dispose();
-        _uniformMatchWork.Dispose();
-        RetireNavigationMap();
-        _navigationMapWork.Dispose();
+        _coordinator?.Dispose();
+        _uniformLayout?.Dispose();
+        _maps?.Dispose();
         _dockReading?.Dispose();
         _dockReading = null;
         _recovery?.Dispose();
-        _livePdfContinuous?.Dispose();
+        _pdfPages?.Dispose();
         _pdfDisplayGate.Dispose();
         _scan.Dispose();
         Announcer.Dispose();

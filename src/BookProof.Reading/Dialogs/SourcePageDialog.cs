@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.Reading;
 
 /// <summary>The source pages of the book being read and the page the reading place is on, or -1 before the first page.</summary>

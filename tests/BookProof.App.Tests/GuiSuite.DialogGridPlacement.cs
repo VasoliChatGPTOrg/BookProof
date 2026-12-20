@@ -46,17 +46,22 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>
-    /// The names of the dialog types in the application assembly that declare a method named Place. The check finds every
+    /// The names of the host and module dialog types that declare a method named Place. The check finds every
     /// dialog by reflection, so a dialog added later is covered without being listed.
     /// </summary>
     [ UnconditionalSuppressMessage( "Trimming", "IL2026:RequiresUnreferencedCode", Justification = DialogDiscovery ) ]
     [ UnconditionalSuppressMessage( "Trimming", "IL2070:DynamicallyAccessedMembers", Justification = DialogDiscovery ) ]
-    private static string[] DialogsDeclaringPlace() => typeof( StudioDialog ).Assembly.GetTypes()
-        .Where( type => typeof( StudioDialog ).IsAssignableFrom( type ) )
+    private static string[] DialogsDeclaringPlace() => [ .. FullStudioModules.Modules
+        // #649 extends the #616 guard to every installed dialog module, including shared UI and host adapters.
+        .Select( module => module.GetType().Assembly )
+        .Append( typeof( StudioDialog ).Assembly )
+        .Append( typeof( DialogView ).Assembly )
+        .Distinct()
+        .SelectMany( assembly => assembly.GetTypes() )
+        .Where( type => typeof( StudioDialog ).IsAssignableFrom( type ) || typeof( DialogView ).IsAssignableFrom( type ) )
         .Where( type => type.GetMethods( BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance )
             .Any( method => method.Name == "Place" ) )
-        .Select( type => type.Name )
-        .ToArray();
+        .Select( type => type.Name ) ];
 
     private const string DialogDiscovery = "TD-75 (#621): the check enumerates every dialog type and its declared methods by reflection on purpose " +
                                            "(#616); the test executable is never trimmed.";

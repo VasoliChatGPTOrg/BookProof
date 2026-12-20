@@ -22,9 +22,11 @@ jobs:
           persist-credentials: false
       # Opens nothing while the previous review is open; the issue checklist lists what to inspect.
       - name: Open this month's review
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/open_quality_review.py
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const review = await require('./.github/actions/verification-summary/review.cjs')({github, context});
+            await core.summary.addLink(review.title, review.html_url).write();
 
   # The monthly freshness and security report of every restored package, pin, action and browser check package.
   # It fails for a vulnerable or deprecated package; newer releases are listed for the review to decide on.
@@ -45,7 +47,7 @@ jobs:
           node-version: '26'
       - name: Report dependency freshness and findings
         run: |
-          python3 scripts/dependency_report.py --output dependency-report.md --fail-on-findings || status=$?
+          node scripts/dependency-report.cjs --output dependency-report.md --fail-on-findings || status=$?
           cat dependency-report.md >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
       - uses: actions/upload-artifact@v7
@@ -88,7 +90,11 @@ jobs:
           dotnet build BookProof.slnx -c Debug -m:1
           mkdir -p artifacts/inspectcode-global
           "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode-global/inspectcode.sarif
-          python3 scripts/check_sarif.py artifacts/inspectcode-global/inspectcode.sarif
+      - uses: ./.github/actions/verification-summary
+        if: ${{ !cancelled() }}
+        with:
+          analyzer: InspectCode
+          report: artifacts/inspectcode-global/inspectcode.sarif
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -120,4 +126,8 @@ jobs:
           category: codeql-csharp-global
           output: artifacts/codeql-global
           upload: always
-      - run: python3 scripts/check_sarif.py artifacts/codeql-global/*.sarif
+      - uses: ./.github/actions/verification-summary
+        if: ${{ !cancelled() }}
+        with:
+          analyzer: CodeQL
+          report: artifacts/codeql-global/*.sarif

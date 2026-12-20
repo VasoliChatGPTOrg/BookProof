@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from WorkspaceModelErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AutocorrectListNeedsThreeColumns" xml:space="preserve">
+    <value>Сваки ред замене мора имати тачно три колоне раздвојене табулатором.</value>
+  </data>
+  <data name="ConflictingAutocorrectRule" xml:space="preserve">
+    <value>Реч {0} има несагласне замене за језик {1}.</value>
+  </data>
+  <data name="DrawOnTextToAddInk" xml:space="preserve">
+    <value>Цртајте по пасусу да бисте додали мастило.</value>
+  </data>
+  <data name="InvalidAutocorrectRule" xml:space="preserve">
+    <value>Унесите исправан језик, једну изворну реч и исправну замену.</value>
+  </data>
+  <data name="InvalidNonbreakingWord" xml:space="preserve">
+    <value>Речи за везивање морају бити непразни токени без белина.</value>
+  </data>
+  <data name="InvalidProofingTerm" xml:space="preserve">
+    <value>Унесите термин који садржи слова.</value>
+  </data>
+  <data name="InvalidTypographyOptions" xml:space="preserve">
+    <value>Подешавања типографских корекција нису важећа.</value>
+  </data>
+  <data name="InvalidTypographySubstitution" xml:space="preserve">
+    <value>Унесите непразан дослован образац и важећу замену у облику старо =&gt; ново.</value>
+  </data>
+  <data name="ProofingReplacementNotOffered" xml:space="preserve">
+    <value>Налаз не нуди ову замену.</value>
+  </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Најпре изаберите текст за анотацију.</value>
+  </data>
+  <data name="SelectTypographyCorrections" xml:space="preserve">
+    <value>Изаберите бар једну корекцију пре прегледа.</value>
+  </data>
+  <data name="TypographyLanguageRequired" xml:space="preserve">
+    <value>Изаберите важећу језичку ознаку за корекције наводника, везивање речи или OCR замене.</value>
+  </data>
+</root>

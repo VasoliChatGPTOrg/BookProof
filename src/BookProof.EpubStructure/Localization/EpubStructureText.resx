@@ -144,99 +144,6 @@
   <data name="PageListTarget" xml:space="preserve">
     <value>Page marker link</value>
   </data>
-  <data name="PublicationCheckContents" xml:space="preserve">
-    <value>Table of contents</value>
-  </data>
-  <data name="PublicationCheckCover" xml:space="preserve">
-    <value>Cover</value>
-  </data>
-  <data name="PublicationCheckCreator" xml:space="preserve">
-    <value>Author</value>
-  </data>
-  <data name="PublicationCheckDrafts" xml:space="preserve">
-    <value>Drafts</value>
-  </data>
-  <data name="PublicationCheckIdentifier" xml:space="preserve">
-    <value>Identifier</value>
-  </data>
-  <data name="PublicationCheckRevision" xml:space="preserve">
-    <value>Revision</value>
-  </data>
-  <data name="PublicationCheckTitle" xml:space="preserve">
-    <value>Title</value>
-  </data>
-  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
-    <value>invalid drafts: {0}; fix or discard them</value>
-  </data>
-  <data name="PublicationFindingListed" xml:space="preserve">
-    <value>listed in the navigation document</value>
-  </data>
-  <data name="PublicationFindingMissing" xml:space="preserve">
-    <value>missing</value>
-  </data>
-  <data name="PublicationFindingNoDrafts" xml:space="preserve">
-    <value>every change is applied</value>
-  </data>
-  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
-    <value>modified drafts: {0}; the export applies them</value>
-  </data>
-  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
-    <value>the results describe the committed revision, not the modified drafts: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
-    <value>errors that block the export: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
-    <value>current, without errors or warnings</value>
-  </data>
-  <data name="PublicationFindingValidationErrors" xml:space="preserve">
-    <value>errors: {0}; the profile lets the export through</value>
-  </data>
-  <data name="PublicationFindingValidationFailed" xml:space="preserve">
-    <value>failed: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
-    <value>not run yet</value>
-  </data>
-  <data name="PublicationFindingValidationStale" xml:space="preserve">
-    <value>out of date; run it again</value>
-  </data>
-  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
-    <value>current, warnings: {0}</value>
-  </data>
-  <data name="PublicationLevelAttention" xml:space="preserve">
-    <value>Attention</value>
-  </data>
-  <data name="PublicationLevelBlocking" xml:space="preserve">
-    <value>Blocks export</value>
-  </data>
-  <data name="PublicationLevelReady" xml:space="preserve">
-    <value>Ready</value>
-  </data>
-  <data name="PublicationReadinessAttention" xml:space="preserve">
-    <value>The export is possible. Items that need attention: {0}.</value>
-  </data>
-  <data name="PublicationReadinessBlocked" xml:space="preserve">
-    <value>The export is blocked. Blocking items: {0}.</value>
-  </data>
-  <data name="PublicationReadinessChecks" xml:space="preserve">
-    <value>Publication checks</value>
-  </data>
-  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
-    <value>Publication readiness</value>
-  </data>
-  <data name="PublicationReadinessHelp" xml:space="preserve">
-    <value>What the revision has and what its export still needs. Blocking items stop the EPUB export; the others deserve a look before publishing. Nothing is changed here.</value>
-  </data>
-  <data name="PublicationReadinessReady" xml:space="preserve">
-    <value>The publication is ready to export.</value>
-  </data>
-  <data name="PublicationReadinessRow" xml:space="preserve">
-    <value>{0} · {1}: {2}</value>
-  </data>
-  <data name="PublicationReadinessSettle" xml:space="preserve">
-    <value>Settle selected</value>
-  </data>
   <data name="RemoveContentsEntry" xml:space="preserve">
     <value>Remove</value>
   </data>
@@ -314,5 +221,130 @@
   </data>
   <data name="UseAsCover" xml:space="preserve">
     <value>Use as cover</value>
+  </data>
+  <data name="BreadcrumbSeparator" xml:space="preserve">
+    <value>›</value>
+  </data>
+  <data name="MoreDomElements" xml:space="preserve">
+    <value>{0} more elements</value>
+  </data>
+  <data name="SelectElement" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="ApplyOrDiscardTheNavigationDraftFirst" xml:space="preserve">
+    <value>Apply or discard the navigation document draft before editing the table of contents.</value>
+  </data>
+  <data name="BookCoverChanged" xml:space="preserve">
+    <value>Cover set to {0}.</value>
+  </data>
+  <data name="BookCoverContextChanged" xml:space="preserve">
+    <value>The revision changed while choosing the cover; choose it again.</value>
+  </data>
+  <data name="BookCoverCouldNotBeChanged" xml:space="preserve">
+    <value>The cover could not be changed.</value>
+  </data>
+  <data name="ManifestChanged" xml:space="preserve">
+    <value>Manifest updated: {0} items changed.</value>
+  </data>
+  <data name="ManifestCouldNotBeChanged" xml:space="preserve">
+    <value>The manifest could not be changed.</value>
+  </data>
+  <data name="ManifestUnchanged" xml:space="preserve">
+    <value>The manifest is unchanged.</value>
+  </data>
+  <data name="Metadata" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="MetadataChanged" xml:space="preserve">
+    <value>Metadata changed. Undo reverses the change, and Save keeps it in the project.</value>
+  </data>
+  <data name="MetadataCouldNotBeChanged" xml:space="preserve">
+    <value>Metadata could not be changed: {0}</value>
+  </data>
+  <data name="MetadataUnchanged" xml:space="preserve">
+    <value>Metadata unchanged.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionWithANavigationDocument" xml:space="preserve">
+    <value>Open an EPUB revision with a navigation document to edit its table of contents.</value>
+  </data>
+  <data name="PageListChanged" xml:space="preserve">
+    <value>Page list applied with {0} pages.</value>
+  </data>
+  <data name="PageListCouldNotBeChanged" xml:space="preserve">
+    <value>The page list could not be changed.</value>
+  </data>
+  <data name="PageListUnchanged" xml:space="preserve">
+    <value>The page list is unchanged.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>The book changed while the structure overview was open; nothing was opened.</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Opened {0} from the structure overview.</value>
+  </data>
+  <data name="TableOfContentsChanged" xml:space="preserve">
+    <value>Table of contents changed. Undo reverses the change, and Save keeps it in the project.</value>
+  </data>
+  <data name="TableOfContentsCouldNotBeChanged" xml:space="preserve">
+    <value>The table of contents could not be changed: {0}</value>
+  </data>
+  <data name="TableOfContentsUnchanged" xml:space="preserve">
+    <value>Table of contents unchanged.</value>
+  </data>
+  <data name="TocHeadingsSkipped" xml:space="preserve">
+    <value>{0} Skipped headings without an ID: {1}</value>
+  </data>
+  <data name="CommittedResourceDetails" xml:space="preserve">
+    <value>{0} · {1}
+
+{2}
+
+{3}
+{4}
+{5:N0} committed bytes
+
+{6}</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Only PNG, JPEG, GIF and WebP images and TrueType, OpenType, WOFF and WOFF2 fonts can be replaced.</value>
+  </data>
+  <data name="OriginalResourcesAreReadOnly" xml:space="preserve">
+    <value>Original resources are read-only.</value>
+  </data>
+  <data name="ReplaceResourceTitle" xml:space="preserve">
+    <value>Replace {0}</value>
+  </data>
+  <data name="ReplacementKeepsThePathReferencesAndManifestEntry" xml:space="preserve">
+    <value>Replace keeps this path, its references and its manifest entry; Undo restores the previous bytes.</value>
+  </data>
+  <data name="ResourceCouldNotBeReplaced" xml:space="preserve">
+    <value>Could not replace the resource: {0}</value>
+  </data>
+  <data name="ResourceMetadataInInspector" xml:space="preserve">
+    <value>{0} · {1} · resource metadata in Inspector</value>
+  </data>
+  <data name="ResourceReplaced" xml:space="preserve">
+    <value>Replaced {0} with {1:N0} bytes; its path, references and manifest entry are unchanged. Undo restores the previous bytes.</value>
+  </data>
+  <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
+    <value>Select a revision image or font in Book to replace it.</value>
+  </data>
+  <data name="AddDocument" xml:space="preserve">
+    <value>Add document</value>
+  </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Find references</value>
+  </data>
+  <data name="MoveEarlierInSpine" xml:space="preserve">
+    <value>Move earlier in reading order</value>
+  </data>
+  <data name="MoveLaterInSpine" xml:space="preserve">
+    <value>Move later in reading order</value>
+  </data>
+  <data name="RemoveFile" xml:space="preserve">
+    <value>Remove file</value>
+  </data>
+  <data name="RenameFile" xml:space="preserve">
+    <value>Rename file</value>
   </data>
 </root>

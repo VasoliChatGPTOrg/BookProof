@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -57,7 +56,7 @@ internal sealed partial class GuiSuite
                     && action.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ), "A compact clipboard action lost its name or hit target" );
             }
             ResizeStudio( studio, 1440 );
-            OpenRibbonGroup( homeTab, UiText.Font );
+            OpenRibbonGroup( homeTab, DocumentSurfacesText.Font );
             var family = Find<ComboBox>( studio, "StudioFontFamily" );
             var size = Find<ComboBox>( studio, "StudioFontSize" );
             Check( family.Width == StudioLayout.Number( "FontFamilyChoice.Width", studio ) && family.Bounds.Width is >= 190 and <= 220

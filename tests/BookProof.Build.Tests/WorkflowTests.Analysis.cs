@@ -1,0 +1,164 @@
+using Xunit;
+using YamlDotNet.RepresentationModel;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed partial class WorkflowTests
+{
+    // #666 and #673. Pushes displaced pending rehearsals 2107, 2109, 2113, 2115 and 2117.
+    [ Fact ]
+    public void VerificationQueueSurvivesPushesWithoutReplacingTheBranchBaseline()
+    {
+        Assert.Contains( "inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && ' [verify-only]'", Field( Workflow, "run-name" ) );
+        var concurrency = Workflow[ "concurrency" ];
+        Assert.Equal( "${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && 'verification-' || '' }}${{ github.workflow }}-${{ github.ref }}", Field( concurrency, "group" ) );
+        Assert.Equal( "false", Field( concurrency, "cancel-in-progress" ) );
+        var saves = Steps( Jobs[ "module-builds" ] ).Where( step => Field( step, "uses" ) == "actions/cache/save@v5" ).ToArray();
+        Assert.Equal( 2, saves.Length );
+        Assert.All( saves, step => Assert.Contains( "!inputs.verify_only", Field( step, "if" ) ) );
+    }
+
+    private static string Commands( YamlNode job ) => string.Join( '\n', Steps( job ).Select( step => Field( step, "run" ) ) );
+
+    private static void RequiresReport( YamlNode job, string report )
+    {
+        var gate = Assert.Single( Steps( job ), step => Field( step, "uses" ) == "./.github/actions/verification-summary"
+            && Field( step[ "with" ], "report" ) == report );
+        Assert.Equal( "${{ !cancelled() }}", Field( gate, "if" ) );
+        Assert.Null( Field( gate, "continue-on-error" ) );
+        Assert.Null( Field( gate[ "with" ], "baseline" ) );
+    }
+
+    // #543 and #670. Module-only solutions cannot prove global usage. Check the full graph at hint severity.
+    [ Fact ]
+    public void GlobalAndIntegrationReportsRequireZeroFindings()
+    {
+        Assert.False( File.Exists( Path.Combine( Repository.Root, "scripts", "inspectcode-baseline.json" ) ) );
+        var global = Load( "code-quality-review.yml" )[ "jobs" ][ "global-inspectcode" ];
+        Assert.Contains( "inspectcode BookProof.slnx --no-build --swea --severity=HINT", Commands( global ) );
+        RequiresReport( global, "artifacts/inspectcode-global/inspectcode.sarif" );
+        RequiresReport( Jobs[ "inspectcode" ], "artifacts/inspectcode/inspectcode.sarif" );
+        RequiresReport( Jobs[ "codeql" ], "artifacts/codeql/*.sarif" );
+    }
+
+    // #543. Runs 808, 809 and 819 require a serial Debug build and reusable symbol caches.
+    [ Fact ]
+    public void InspectionCachesFollowTheProjectGraph()
+    {
+        var job = Jobs[ "inspectcode" ];
+        Assert.Equal( "180", Field( job, "timeout-minutes" ) );
+        Assert.Contains( "dotnet build BookProof.slnx -c Debug -m:1", Commands( job ) );
+        var steps = Steps( job ).ToArray();
+        var inspect = Assert.Single( steps, step => Field( step, "id" ) == "inspect" );
+        Assert.Equal( "150", Field( inspect, "timeout-minutes" ) );
+        Assert.Contains( "--swea --severity=HINT", Field( inspect, "run" ) );
+        Assert.Contains( "--caches-home=\"$RUNNER_TEMP/inspectcode-caches\"", Field( inspect, "run" ) );
+        var key = Assert.Single( steps, step => Field( step, "id" ) == "inspect-cache" );
+        var inputs = Field( key[ "env" ], "INPUT_HASH" );
+        foreach ( var path in new[]
+        {
+            "BookProof.slnx", "Directory.Build.props", "src/**/*.csproj", "src/**/*.csproj.DotSettings",
+            "src/**/GlobalUsings.cs", "src/BookProof.UI/Themes/StudioClasses.cs"
+        } )
+        {
+            Assert.Contains( $"'{path}'", inputs );
+        }
+        var restore = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true );
+        Assert.Equal( "${{ steps.inspect-cache.outputs.prefix }}", Field( restore[ "with" ], "restore-keys" ) );
+        var save = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/save@", StringComparison.Ordinal ) == true );
+        Assert.Equal( "${{ always() && steps.inspect.outcome != 'skipped' }}", Field( save, "if" ) );
+    }
+
+    // #670, run 2372: 88 of the 101 findings of the first integrated inspection after the module split were usage rules
+    // in shared fixture projects, whose consumers are module tests outside that solution. The integrated inspection
+    // takes the producer scope of scripts/integrated-inspection.cjs before it runs. The whole-solution review has every
+    // consumer and keeps the usage rules for every project.
+    [ Fact ]
+    public void IntegratedInspectionScopesUsageRulesBeforeItRuns()
+    {
+        var steps = Steps( Jobs[ "inspectcode" ] ).ToList();
+        var scope = Assert.Single( steps, step => Field( step, "run" )?.Contains( "integrated-inspection", StringComparison.Ordinal ) == true );
+        Assert.Equal( "node scripts/integrated-inspection.cjs", Field( scope, "run" ) );
+        Assert.Equal( "needs.prepare.outputs.has_modules == 'true'", Field( scope, "if" ) );
+        Assert.True( steps.IndexOf( scope ) < steps.FindIndex( step => Field( step, "id" ) == "inspect" ) );
+        Assert.DoesNotContain( "integrated-inspection", Commands( Load( "code-quality-review.yml" )[ "jobs" ][ "global-inspectcode" ] ) );
+    }
+
+    // #682 and #543. Track moved exclusions and preserve Release through external Print references.
+    [ Fact ]
+    public void QodanaUsesExistingPathsAndReleaseReferences()
+    {
+        Assert.Equal( "./.github/workflows/qodana.yml", Field( Jobs[ "qodana" ], "uses" ) );
+        var triggers = ( YamlMappingNode ) Load( "qodana.yml" )[ "on" ];
+        Assert.True( triggers.Children.ContainsKey( "workflow_call" ) );
+        Assert.False( triggers.Children.ContainsKey( "workflow_dispatch" ) );
+        var policy = ReadYaml( Path.Combine( Repository.Root, "qodana.yaml" ) );
+        Assert.Equal( "Release", Field( policy[ "dotnet" ], "configuration" ) );
+        Assert.Contains( "build /data/project/BookProof.slnx -c Release -m:1 -p:ShouldUnsetParentConfigurationAndPlatform=false", Field( policy, "bootstrap" ) );
+        var paths = ( ( YamlSequenceNode ) policy[ "exclude" ] )
+            .SelectMany( rule => ( YamlSequenceNode ) rule[ "paths" ] )
+            .Select( item => item.ToString() )
+            .Where( path => path.Split( '/' )[ 0 ] is "src" or "tests" )
+            .ToArray();
+        Assert.NotEmpty( paths );
+        Assert.All( paths, path => Assert.True( Path.Exists( Path.Combine( Repository.Root, path ) ), path ) );
+    }
+
+    // #673, #675. An integration rehearsal must verify the release composition and keep packages without publishing them.
+    [ Fact ]
+    public void VerificationOnlyKeepsPackagingAndSkipsPublication()
+    {
+        AssertOptIn( Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "verify_only" ] );
+        foreach ( var name in new[] { "prepare-release", "release", "publish-pages" } )
+        {
+            Assert.Contains( "&& !inputs.verify_only &&", Field( Jobs[ name ], "if" ) );
+        }
+
+        var desktop = Jobs[ "desktop" ];
+        Assert.Contains( "needs.prepare-release.result != 'failure'", Field( desktop, "if" ) );
+        var preview = Assert.Single( Steps( desktop ), step => Field( step, "id" ) == "preview" );
+        Assert.Contains( "&& !inputs.verify_only &&", Field( preview, "if" ) );
+        var artifact = Assert.Single( Steps( desktop ), step => Field( step, "uses" ) == "actions/upload-artifact@v7"
+            && Field( step[ "with" ], "path" ) == "artifacts/downloads/*" );
+        Assert.Contains( "steps.preview.outcome == 'skipped'", Field( artifact, "if" ) );
+        Assert.Contains( "steps.verify-windows.outcome == 'success'", Field( artifact, "if" ) );
+
+        var gate = Steps( Jobs[ "quality-gate" ] ).ToArray();
+        Assert.Contains( "!inputs.verify_only &&", Field( gate[ 0 ][ "env" ], "EXPECT_DRAFT" ) );
+        Assert.Contains( "test \"$DRAFT\" = skipped", Field( gate[ 0 ], "run" ) );
+        Assert.Collection( gate.Skip( 1 ).Select( step => Field( step, "uses" ) ),
+            checkout => Assert.Equal( "actions/checkout@v7", checkout ),
+            download => Assert.Equal( "actions/download-artifact@v7", download ),
+            verify => Assert.Equal( "actions/github-script@v9", verify ),
+            upload => Assert.Equal( "actions/upload-artifact@v7", upload ) );
+        Assert.All( gate.Skip( 1 ), step => Assert.Equal( "inputs.verify_only || needs.prepare-release.outputs.release_id != ''", Field( step, "if" ) ) );
+        Assert.Contains( "verification-summary/release.cjs", Field( gate[ 3 ][ "with" ], "script" ) );
+        Assert.Equal( "BookProof-Full-release-composition", Field( gate[ 4 ][ "with" ], "name" ) );
+    }
+
+    // #667. Publication must observe both the native and the shared package results.
+    [ Theory ]
+    [ InlineData( "prebuild-quality", "prepare", "module-builds", "module-macos", "intermodule-tests", "autofix", "qodana", "inspectcode", "codeql" ) ]
+    [ InlineData( "checks", "prepare", "prebuild-quality", "test", "test-macos", "browser", "qodana", "inspectcode", "codeql" ) ]
+    [ InlineData( "quality-gate", "prepare", "checks", "desktop", "prepare-release", "android", "ios" ) ]
+    [ InlineData( "release", "prepare", "prepare-release", "desktop", "quality-gate" ) ]
+    public void InspectionGatesReachRelease( string job, params string[] needs )
+    {
+        AssertDependencies( job, needs );
+        switch ( job )
+        {
+            case "prebuild-quality":
+                var script = Commands( Jobs[ job ] );
+                Assert.Contains( "test \"$NATIVE_RESULT\" = success", script );
+                Assert.Contains( "test \"$MODULE_RESULT\" = skipped", script );
+                break;
+            case "release":
+                Assert.Contains( Steps( Jobs[ job ] ), step => Field( step, "env" ) != null
+                    && Field( step[ "env" ], "PACKAGES_RESULT" ) == "${{ needs.quality-gate.result }}" );
+                break;
+        }
+    }
+
+    private static void AssertDependencies( string job, string[] expected ) =>
+        Assert.Equal( expected, ( ( YamlSequenceNode ) Jobs[ job ][ "needs" ] ).Children.Select( node => node.ToString() ) );
+}

@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.Reading;
 
 public sealed record ReadingActions( Func<Task> ToggleJustification, Func<DocumentLocation, Task> Open, Action<BookSide, bool> ScrollToBoundary,
-    Func<BookSide, int, bool> ScrollScreen, Action<string> Report );
+    Func<BookSide, int, bool> ScrollScreen, Action<string> Report, Action ToggleClean );
 
 /// <summary>Navigate the active book's spine. A delayed open must not scroll a later document or a replacement session.</summary>
 public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Func<string, string> text )
@@ -12,9 +12,11 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
     private const string ScreenForward = "read-next-screen";
     private const string Previous = "read-previous-chapter";
     private const string Next = "read-next-chapter";
+    public const string Clean = "reading-clean";
     public const string Justify = "reading-justify";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [
+        ( Clean, nameof( ReadingText.RibbonCleanScreen ), "fit-width" ),
         ( First, "ReadFirst", "first" ),
         ( Last, "ReadLast", "last" ),
         ( ScreenBack, "ReadPreviousScreen", "chevron-up" ),
@@ -26,6 +28,7 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
 
     public void Register<T>( CommandRegistry<T> router, ReadingActions actions ) where T : ICommandDeclaration
     {
+        router.Register( Clean, actions.ToggleClean );
         router.Register( Justify, actions.ToggleJustification );
         router.Register( First, () => BoundaryAsync( actions, true ), Unavailable );
         router.Register( Last, () => BoundaryAsync( actions, false ), Unavailable );

@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Ribbon.Workspaces;
 
 /// <summary>Resolve an imported layout against this edition without changing its portable definition.</summary>

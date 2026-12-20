@@ -89,8 +89,8 @@ public sealed class StyleEditorDialog : DialogView
         form.Children.Add( Pair( FormattingText.TextColor, ColorField( CssProperties.Color, "#202020", FormattingText.TextColor ), FormattingText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", FormattingText.Highlight ) ) );
         form.Children.Add( Pair( ControlsText.Alignment,
             Options( CssProperties.TextAlign, "left", "center", "right", "justify", "start", "end" ),
-            FormattingText.LineSpacing,
-            Stepped( CssProperties.LineHeight, "1.4", FormattingText.LineSpacing, ( value, larger ) => CssLengthSteps.Step( value, "1.4", larger, MinimumLineHeight ) ) ) );
+            ControlsText.LineSpacing,
+            Stepped( CssProperties.LineHeight, "1.4", ControlsText.LineSpacing, ( value, larger ) => CssLengthSteps.Step( value, "1.4", larger, MinimumLineHeight ) ) ) );
         form.Children.Add( Pair( FormattingText.SpaceBefore, Length( CssProperties.MarginTop, "0em", FormattingText.SpaceBefore ), FormattingText.SpaceAfter, Length( CssProperties.MarginBottom, "0.5em", FormattingText.SpaceAfter ) ) );
         form.Children.Add( Pair( FormattingText.FirstLineIndent, Length( CssProperties.TextIndent, "1.25em", FormattingText.FirstLineIndent, double.NegativeInfinity ), FormattingText.Decoration,
             Options( CssProperties.TextDecoration, "none", "underline", "line-through", "underline line-through" ) ) );

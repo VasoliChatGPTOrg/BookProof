@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The records a new citation cites, with their locators and affixes, and whether it replaces the selected text.</summary>

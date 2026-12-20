@@ -1,7 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Media;
-using Vipl.BookProof.DocumentSurfaces;
-using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -175,8 +173,8 @@ internal sealed partial class GuiSuite
 
             var mode = StatusViewButton( studio, "view-design" );
             Check( studio.Commands[ "view-design" ].All( command => command.Classes.Contains( "studio-editor-active" ) ) );
-            Check( ToolTip.GetTip( mode ) as string == UiText.DesignViewHelp );
-            Check( AutomationProperties.GetHelpText( mode )?.Contains( UiText.DesignViewHelp, StringComparison.Ordinal ) == true );
+            Check( ToolTip.GetTip( mode ) as string == DocumentSurfacesText.DesignViewHelp );
+            Check( AutomationProperties.GetHelpText( mode )?.Contains( DocumentSurfacesText.DesignViewHelp, StringComparison.Ordinal ) == true );
 
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ path ].Text == source, "Code lost source outside the CSS subset" );

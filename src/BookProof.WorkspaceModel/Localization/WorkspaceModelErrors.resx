@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AutocorrectListNeedsThreeColumns" xml:space="preserve">
+    <value>Each replacement row needs exactly three tab-separated columns.</value>
+  </data>
+  <data name="ConflictingAutocorrectRule" xml:space="preserve">
+    <value>The word {0} has conflicting replacements for {1}.</value>
+  </data>
+  <data name="DrawOnTextToAddInk" xml:space="preserve">
+    <value>Draw on a paragraph to add ink.</value>
+  </data>
+  <data name="InvalidAutocorrectRule" xml:space="preserve">
+    <value>Enter a valid language, one source word and a usable replacement.</value>
+  </data>
+  <data name="InvalidNonbreakingWord" xml:space="preserve">
+    <value>Binding words must be nonempty tokens without whitespace.</value>
+  </data>
+  <data name="InvalidProofingTerm" xml:space="preserve">
+    <value>Enter a nonempty term containing letters.</value>
+  </data>
+  <data name="InvalidTypographyOptions" xml:space="preserve">
+    <value>The typography correction settings are invalid.</value>
+  </data>
+  <data name="InvalidTypographySubstitution" xml:space="preserve">
+    <value>Enter a nonempty literal pattern and a valid replacement using old =&gt; new.</value>
+  </data>
+  <data name="ProofingReplacementNotOffered" xml:space="preserve">
+    <value>The finding does not offer this replacement.</value>
+  </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Select the text to annotate first.</value>
+  </data>
+  <data name="SelectTypographyCorrections" xml:space="preserve">
+    <value>Select at least one explicit correction before previewing.</value>
+  </data>
+  <data name="TypographyLanguageRequired" xml:space="preserve">
+    <value>Choose a valid language tag for quote, word-binding or OCR corrections.</value>
+  </data>
+</root>

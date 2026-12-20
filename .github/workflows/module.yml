@@ -37,9 +37,18 @@ jobs:
           pattern: ${{ inputs.upstream_pattern }}
           path: .bookproof/module-upstream
           merge-multiple: true
+      - uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Compile package verifier
+        run: dotnet build tools/BookProof.ModuleBuild -c Release -m:1
       - name: Verify upstream packages and compute module cache key
         id: cache-key
-        run: python3 scripts/module_matrix.py key --module "$MODULE_ID"
+        uses: actions/github-script@v9
+        with:
+          script: require('./scripts/module-worker.cjs').current().key(core)
       - name: Restore this module's package and receipt
         uses: actions/cache/restore@v5
         with:
@@ -48,13 +57,16 @@ jobs:
           restore-keys: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-
       - name: Verify cached package and its tested dependencies
         id: receipt
-        run: python3 scripts/module_matrix.py status --module "$MODULE_ID"
-      - uses: actions/setup-dotnet@v6
-        if: steps.receipt.outputs.verified == 'false'
-        env:
-          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        uses: actions/github-script@v9
         with:
-          dotnet-version: '11.0.100'
+          script: await require('./scripts/module-worker.cjs').current().status(core)
+      - name: Prefetch Qodana during tool installation
+        if: steps.receipt.outputs.verified == 'false'
+        run: |
+          # A cold pull took 61–63 s per runner in build 1799. Only warm Docker's
+          # cache here. The required scan still pulls on a miss and verifies SARIF.
+          image=$(node -p 'require("./scripts/scoped-quality.cjs").inputs(".").image')
+          nohup timeout 120s docker pull --quiet "$image" </dev/null >"$RUNNER_TEMP/qodana-pull.log" 2>&1 &
       - name: Install module inspection tools
         if: steps.receipt.outputs.verified == 'false'
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
@@ -64,11 +76,36 @@ jobs:
         with:
           languages: csharp
       - name: Clean, inspect, build and test the module
+        id: worker
         if: steps.receipt.outputs.verified == 'false'
         env:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
           CODEQL: ${{ steps.codeql.outputs.codeql-path }}
-        run: python3 scripts/module_matrix.py build --module "$MODULE_ID" --jb "$RUNNER_TEMP/resharper/jb" --codeql "$CODEQL"
+        run: node scripts/module-worker.cjs
+      - name: Summarize source and test analysis
+        if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' }}
+        uses: ./.github/actions/verification-summary
+        with:
+          module: ${{ inputs.module }}
+          retested-source: ${{ steps.worker.outputs.retested_source }}
+      - name: Report coverage of the tested package
+        if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' && hashFiles(format('.bookproof/module-reports/{0}/tests/*.trx', inputs.module)) != '' }}
+        run: |
+          # VSTest also copies attachments under the machine directory. Read only the run-ID copies.
+          reports=".bookproof/module-reports/$MODULE_ID/tests/*/*.cobertura.xml"
+          if ! compgen -G "$reports" >/dev/null; then
+            echo "::warning::VSTest returned results without Cobertura coverage for $MODULE_ID"
+            echo "Coverage unavailable for $MODULE_ID. See the VSTest diagnostics." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          assemblies=$(jq -er --arg id "$MODULE_ID" '
+            .modules[] | select(.id == $id) |
+            [.assets[] | split("/")[-1] | select(startswith("BookProof.") and endswith(".dll")) | "+" + rtrimstr(".dll")]
+            | unique | join(";") | select(length > 0)' build/modules.json)
+          dotnet tool exec dotnet-reportgenerator-globaltool@5.6.3 --allow-roll-forward -- \
+            "-reports:$reports" "-targetdir:$RUNNER_TEMP/coverage" \
+            "-assemblyfilters:$assemblies" -reporttypes:MarkdownSummaryGithub
+          cat "$RUNNER_TEMP/coverage/SummaryGithub.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Identify a verified cleanup patch
         id: patch
         if: failure()
@@ -128,10 +165,15 @@ jobs:
           name: module-cleanup-${{ inputs.module }}
           path: ${{ runner.temp }}/cleanup/${{ inputs.module }}
       - name: Push this module's verified corrections
+        uses: actions/github-script@v9
         env:
           MODULE_ID: ${{ inputs.module }}
           GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-        run: |
-          : "${GH_TOKEN:?AUTOFIX_TOKEN is required to push verified cleanup}"
-          gh auth setup-git
-          python3 scripts/publish_module_cleanup.py "$RUNNER_TEMP/cleanup" --module "$MODULE_ID" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+        with:
+          script: |
+            if (!process.env.GH_TOKEN) throw new Error('AUTOFIX_TOKEN is required to push verified cleanup');
+            await exec.exec('gh', ['auth', 'setup-git']);
+            const {publish} = require('./scripts/publish-module-cleanup.cjs');
+            const result = publish(process.cwd(), process.env.RUNNER_TEMP + '/cleanup', process.env.MODULE_ID, context.ref, context.sha);
+            core.info(result);
+            await core.summary.addRaw(result, true).write();

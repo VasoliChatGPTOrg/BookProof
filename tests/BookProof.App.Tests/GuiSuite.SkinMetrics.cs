@@ -9,6 +9,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void SkinMetrics()
     {
         Test( "Interactive controls keep 24 px targets and status actions grow with larger text instead of clipping",
@@ -93,7 +94,7 @@ internal sealed partial class GuiSuite
             {
                 resources[ key ] = 610d;
                 resources[ minimum ] = 460d;
-                var dialog = Track( new SourceViewDialog( new( 13, 1, false ) ) );
+                var dialog = Track( new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) );
                 dialog.Show( owner );
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog is { Width: 610, MinWidth: 460 } );
@@ -109,7 +110,7 @@ internal sealed partial class GuiSuite
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog.Width == 720, "A skin update must not override local user sizing." );
                 dialog.Close();
-                var next = Track( new SourceViewDialog( new( 13, 1, false ) ) );
+                var next = Track( new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) );
                 next.Show( owner );
                 Dispatcher.UIThread.RunJobs();
                 Check( next is { Width: 680, MinWidth: 480 } );
@@ -133,13 +134,13 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var target = SourceLanguage.Describe( source, source.IndexOf( "Text", StringComparison.Ordinal ), source.IndexOf( "Text", StringComparison.Ordinal ) );
             ( string Role, Func<Window> Create )[] cases = [
-                ( "SourceLineDialog", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
+                ( "SourceLineDialog", () => new DialogViewWindow( new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ) ),
                 ( "SourceCleanupDialog", () => new DialogViewWindow( new SourceCleanupDialog( source ) ) ),
                 ( "StyleEditorDialog", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) ),
-                ( "PresentationDialog", () => new PresentationDialog( new(), 1 ) ),
-                ( "PdfRegionDialog", () => new PdfRegionDialog( new( new string( 'a', 64 ), 1, .1, .1, .5, .5 ), 3 ) ),
-                ( "SourceViewDialog", () => new SourceViewDialog( new( 13, 1, false ) ) ),
-                ( "SourceTagDialog", () => new SourceTagDialog( true ) ),
+                ( "PresentationDialog", () => new DialogViewWindow( new PresentationDialog( new(), 1 ) ) ),
+                ( "PdfRegionDialog", () => new DialogViewWindow( new PdfRegionDialog( new( new string( 'a', 64 ), 1, .1, .1, .5, .5 ), 3 ) ) ),
+                ( "SourceViewDialog", () => new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) ),
+                ( "SourceTagDialog", () => new DialogViewWindow( new SourceTagDialog( true ) ) ),
                 ( "LanguageDialog", () => new DialogViewWindow( new LanguageDialog( "chapter.xhtml", target, true ) ) ),
                 ( "CommandPaletteWindow", () => new CommandPaletteWindow( _ => [] ) )
             ];
@@ -175,12 +176,12 @@ internal sealed partial class GuiSuite
 
             var language = Open( new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) ) );
             Check( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<StackPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
-            var view = Open( new SourceViewDialog( new( 13, 1, false ) ) );
+            var view = Open( new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) );
             var viewFields = Classed<StackPanel>( view, "studio-dialog-form" );
             Check( viewFields.Spacing == StudioLayout.Number( "Dialog.FormGap" ) && Classed<ScrollViewer>( view, "studio-dialog-scroll" ).Padding == Inset( "Dialog.ScrollInset" ) );
-            var tag = Open( new SourceTagDialog( true ) );
+            var tag = Open( new DialogViewWindow( new SourceTagDialog( true ) ) );
             Check( Classed<StackPanel>( tag, "studio-dialog-panel" ).Spacing == StudioLayout.Number( "Dialog.PanelGap" ) && Classed<TextBlock>( tag, "studio-dialog-title" ).FontSize == StudioLayout.Number( "Dialog.Title.FontSize" ) );
-            var presentation = Open( new PresentationDialog( new(), 1 ) );
+            var presentation = Open( new DialogViewWindow( new PresentationDialog( new(), 1 ) ) );
             Check( Classed<Grid>( presentation, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "PresentationDialog.Pair.ColumnGap" ) && Classed<TextBlock>( presentation, "studio-dialog-title-large" ).FontSize == StudioLayout.Number( "Dialog.LargeTitle.FontSize" ) );
             var style = Open( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) );
             Check( Classed<Border>( style, "studio-style-editor-paper-preview" ).Padding == Inset( "StyleEditor.PaperPreview.Padding" ) && Classed<Grid>( style, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "Dialog.Pair.ColumnGap" ) );
@@ -190,7 +191,7 @@ internal sealed partial class GuiSuite
             try
             {
                 Application.Current!.Resources[ titleKey ] = 31d;
-                var region = Open( new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) );
+                var region = Open( new DialogViewWindow( new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ) );
                 Check( Classed<TextBlock>( region, "studio-dialog-title" ).FontSize == 31, "Dialog titles ignored their skin role" );
             }
             finally
@@ -217,12 +218,12 @@ internal sealed partial class GuiSuite
             const string shellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var owner = OpenStudio();
             ( string Role, Func<Window> Create )[] cases = [
-                ( "tag", () => new SourceTagDialog( true ) ),
-                ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
-                ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
-                ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
+                ( "tag", () => new DialogViewWindow( new SourceTagDialog( true ) ) ),
+                ( "view", () => new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) ),
+                ( "line", () => new DialogViewWindow( new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ) ),
+                ( "link", () => new DialogViewWindow( new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ) ),
                 ( "page marker", () => new DialogViewWindow( new PageMarkerDialog( new( false, "12", "page-12" ), true ) ) ),
-                ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
+                ( "PDF region", () => new DialogViewWindow( new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ) ),
                 ( "language", () => new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( shellSource, shellSource.IndexOf( "Text", StringComparison.Ordinal ), shellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ) ),
                 ( "image", () => new DialogViewWindow( new SourceImageDialog( StudioDialogs.ImageFilesOf( owner.Storage ), new( new( false, "", "", "", "", "" ), null, [], true ) ) ) ),
                 ( "validation profile", () => new DialogViewWindow( new ValidationProfileDialog( new() ) ) ),
@@ -244,11 +245,11 @@ internal sealed partial class GuiSuite
 
             // Dialogs with their own set of choices use the same shell: every action is in the right-aligned row.
             ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
-                ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
+                ( "notice", () => new DialogViewWindow( new RibbonNoticeDialog( "Notice", "A command notice." ) ), 1, false ),
                 ( "proofing run", () => new DialogViewWindow( new ProofingRunDialog( "chapter.xhtml", 2 ) ), 1, false ),
-                ( "recovery", () => new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
-                ( "history", () => new HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
-                ( "pending drafts", () => new PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )
+                ( "recovery", () => new DialogViewWindow( new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ) ), 3, true ),
+                ( "history", () => new DialogViewWindow( new HistoryDialog( owner.Session.CaptureHistory( null ) ) ), 3, true ),
+                ( "pending drafts", () => new DialogViewWindow( new PendingDraftsDialog( owner.Session.CaptureChanges(), null ) ), 3, true )
             ];
             foreach ( var ( role, create, count, preview ) in choices )
             {

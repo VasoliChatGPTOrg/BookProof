@@ -13,11 +13,10 @@ public sealed record ImageDialogChoice( ImageEdit Image, ImageAsset? Asset = nul
 /// </summary>
 public sealed record ImageFiles( Func<IStorageProvider, Task<string?>> Pick, Func<string, CancellationToken, Task<ImageAsset>> Read );
 
-public sealed class SourceImageDialog : DialogView
+public sealed class SourceImageDialog : OperationDialogView<LatestOperation>
 {
     private readonly ImageFiles _files;
     private readonly bool _canSet;
-    private readonly LatestOperation _load = new();
     private readonly ComboBox _resources;
     private readonly TextBox _alt, _width, _height, _description;
     private readonly TextBlock _file = new(), _status = new()
@@ -79,7 +78,7 @@ public sealed class SourceImageDialog : DialogView
             _description,
             _status ) );
 
-    private Task ImportAsync() => _load.RunAsync( async work =>
+    private Task ImportAsync() => Operation.RunAsync( async work =>
     {
         _loading = true;
         RefreshActions();
@@ -138,16 +137,6 @@ public sealed class SourceImageDialog : DialogView
             return null;
         if ( int.TryParse( field.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var value ) && value > 0 )
             return value;
-        throw new InvalidDataException( ErrorText.ImageDimensionsMustBePositive );
-    }
-
-    protected override void Dispose( bool disposing )
-    {
-        if ( disposing )
-        {
-            _load.Dispose();
-        }
-
-        base.Dispose( disposing );
+        throw new InvalidDataException( RichContentText.ImageDimensionsMustBePositive );
     }
 }

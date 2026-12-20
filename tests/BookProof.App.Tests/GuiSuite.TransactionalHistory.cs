@@ -4,12 +4,22 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>The History panel's summary, undo and redo targets and draft rows.</summary>
     private static ( string? Summary, string? Undo, string? Redo, string[] Drafts ) HistoryPanelTexts( StudioWindow studio )
     {
         var children = studio.HistoryPanel.Children;
         return ( ( ( TextBlock ) children[ 0 ] ).Text, Target( 1 ), Target( 2 ), [ .. children.OfType<ListBox>().Single().Items.OfType<string>() ] );
         string? Target( int row ) => ( ( StackPanel ) children[ row ] ).Children.OfType<TextBlock>().Last().Text;
+    }
+
+    // #651. Open the real editor menu before looking up the localized undo action on either book side.
+    private static ( ContextMenu Menu, MenuItem Undo ) OpenSourceUndo( Control editor, string caption )
+    {
+        var menu = editor.ContextMenu!;
+        editor.RaiseEvent( new ContextRequestedEventArgs() );
+        Dispatcher.UIThread.RunJobs();
+        return ( menu, menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, caption ) ) );
     }
 
     private void TransactionalHistory()
@@ -59,10 +69,7 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             studio.Session.UpdateDraft( buffer, source + "<!-- committed from source -->" );
             Execute( studio, "apply-drafts" );
-            var menu = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].ContextMenu!;
-            studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].RaiseEvent( new ContextRequestedEventArgs() );
-            Dispatcher.UIThread.RunJobs();
-            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoRevisionTransaction ) );
+            var ( menu, undo ) = OpenSourceUndo( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ], ShellText.UndoRevisionTransaction );
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -98,7 +105,7 @@ internal sealed partial class GuiSuite
             var newer = buffer.Draft;
             answer.SetResult( HistoryDirection.Undo );
             Pump( showing );
-            Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.HistoryContextChanged );
+            Check( buffer.Draft == newer && studio.GlobalStatus.Text == ShellText.HistoryContextChanged );
             entered = new TaskCompletionSource();
             answer = new TaskCompletionSource<HistoryDirection?>();
             showing = studio.ExecuteAsync( "history" );
@@ -108,7 +115,7 @@ internal sealed partial class GuiSuite
             var unchanged = other.Draft;
             answer.SetResult( HistoryDirection.Undo );
             Pump( showing );
-            Check( buffer.Draft == newer && other.Draft == unchanged && studio.GlobalStatus.Text == UiText.HistoryContextChanged );
+            Check( buffer.Draft == newer && other.Draft == unchanged && studio.GlobalStatus.Text == ShellText.HistoryContextChanged );
         } );
 
         Test( "The native history overview lists inactive invalid drafts and keeps committed steps disabled with accessible themed controls",
@@ -120,14 +127,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, "<html" );
-            var dialog = Track( new HistoryDialog( studio.Session.CaptureHistory( active ) ) );
+            var dialog = Track( new DialogViewWindow( new HistoryDialog( studio.Session.CaptureHistory( active ) ) ) );
             var shown = dialog.ShowDialog<HistoryDirection?>( studio );
             Dispatcher.UIThread.RunJobs();
             var drafts = Find<ListBox>( dialog, "HistoryDrafts" );
             Check( !Find<Button>( dialog, "HistoryUndo" ).IsEnabled && !Find<Button>( dialog, "HistoryRedo" ).IsEnabled );
             Check( drafts.ItemCount == 2 && drafts.Items.OfType<string>().Any( row => row.Contains( other.Path, StringComparison.Ordinal )
-                && row.Contains( UiText.HistoryInvalidDraft, StringComparison.Ordinal ) ) );
-            Check( AutomationProperties.GetName( drafts ) == UiText.DraftHistory );
+                && row.Contains( ShellText.HistoryInvalidDraft, StringComparison.Ordinal ) ) );
+            Check( AutomationProperties.GetName( drafts ) == ShellText.DraftHistory );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.HistoryDialog.Width" )!
                 && drafts.Height == ( double ) dialog.FindResource( "Studio.Layout.HistoryDialog.ListHeight" )! );
             dialog.Close();
@@ -146,10 +153,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
-            var menu = code.ContextMenu!;
-            code.RaiseEvent( new ContextRequestedEventArgs() );
-            Dispatcher.UIThread.RunJobs();
-            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoDocumentDraftEdit ) );
+            var ( menu, undo ) = OpenSourceUndo( code, ShellText.UndoDocumentDraftEdit );
             Check( !undo.IsEnabled && studio.Session.CanUndo );
             var version = studio.Session.ChangeVersion;
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
@@ -176,7 +180,7 @@ internal sealed partial class GuiSuite
             ShowPanelByCommand( studio, "history", studio.HistoryPanel );
             var ( summary, undo, redo, drafts ) = HistoryPanelTexts( studio );
             var overview = studio.Session.CaptureHistory( buffer );
-            Check( summary == HistoryPresentation.Summary( overview ) && undo == UiText.Format( UiText.HistoryDraftTarget, buffer.Path ) && redo == HistoryPresentation.Target( overview.Redo )
+            Check( summary == HistoryPresentation.Summary( overview ) && undo == UiText.Format( ShellText.HistoryDraftTarget, buffer.Path ) && redo == HistoryPresentation.Target( overview.Redo )
                 && drafts.SequenceEqual( HistoryPresentation.DraftRows( overview ) ) && drafts.Any( row => row.Contains( buffer.Path ) ),
                 $"The History panel did not show the active draft history: {summary} / {undo} / {redo} / {string.Join( "; ", drafts )}" );
 
@@ -188,7 +192,7 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "apply-drafts" );
             ( _, undo, _, _ ) = HistoryPanelTexts( studio );
-            Check( undo == UiText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
+            Check( undo == ShellText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
             studio.DialogAnswers.History = shown =>
             {
                 Check( shown.Undo.Scope == HistoryScope.Revision && shown.UndoTransactions == 1, "The History dialog no longer showed the committed transaction" );
@@ -196,7 +200,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "history" );
             ( _, undo, redo, _ ) = HistoryPanelTexts( studio );
-            Check( buffer.Draft == source && redo == UiText.HistoryRevisionTarget && undo != UiText.HistoryRevisionTarget,
+            Check( buffer.Draft == source && redo == ShellText.HistoryRevisionTarget && undo != ShellText.HistoryRevisionTarget,
                 $"The History panel did not follow the dialog's undo: {undo} / {redo}" );
         } );
     }

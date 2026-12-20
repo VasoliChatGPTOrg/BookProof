@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.Layout;
 
 namespace Vipl.BookProof.Review;
@@ -49,4 +50,67 @@ public sealed class CorrectionPanel
             IsVisible = visible
         } );
     }
+
+    /// <summary>
+    /// States on every Accept, Restore and Apply control which way text moves: Accept keeps the revision and copies
+    /// nothing, Restore copies the Original into the revision, and Apply writes the correction into the revision. No
+    /// merge command ever writes to the Original.
+    /// </summary>
+    public static void DescribeMergeDirections( IReadOnlyDictionary<string, List<Control>> commands )
+    {
+        foreach ( var ( id, direction ) in new[]
+        {
+            ( "accept", ReviewText.AcceptKeepsTheRevision ),
+            ( "restore", ReviewText.RestoreCopiesTheOriginalIntoTheRevision ),
+            ( "apply-next", ReviewText.ApplyWritesTheCorrectionIntoTheRevision )
+        } )
+        {
+            foreach ( var control in commands.GetValueOrDefault( id ) ?? [] )
+            {
+                var label = AutomationProperties.GetName( control );
+                AutomationProperties.SetName( control, ControlsText.Format( ReviewText.MergeCommandWithDirection, label, direction ) );
+                AutomationProperties.SetHelpText( control, direction );
+                ToolTip.SetTip( control, direction );
+            }
+        }
+    }
+
+    /// <summary>Refreshes the correction and the accessible label on every copy of the review action.</summary>
+    public void ShowChange( TextChange? change, int count, ReviewProject project, IReadOnlyDictionary<string, List<Control>> commands, Action<string> announce )
+    {
+        var reviewed = change is not null && project.Reviewed.Contains( change.Fingerprint );
+        Before.Text = change?.BeforeText ?? "";
+        After.Text = change?.AfterText ?? "";
+        Caption.Text = change is null ? ReviewText.NoSelectedChange2 : ControlsText.Format( ReviewText.ChangeOf,
+            change.Number,
+            count,
+            change.Category,
+            ReviewStateLabel( reviewed ),
+            ChangeTypeText.Scope( project.Options.Scope ) );
+        if ( change is not null )
+        {
+            announce( Caption.Text );
+        }
+        foreach ( var button in ( commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
+        {
+            var label = reviewed ? ReviewText.MarkPending : ReviewText.MarkReviewed;
+            button.Content = Row( Glyph( "reviewed" ), Text( label ) );
+            Describe( button, label );
+        }
+    }
+
+    public static void ShowPosition( ListBox list, TextBlock position, IReadOnlyDictionary<string, List<Control>> commands, Func<string, string?> shortcut )
+    {
+        position.Text = ControlsText.Format( ReviewText.ChangeIndexTotal, list.SelectedIndex + 1, list.ItemCount );
+        foreach ( var id in new[] { "previous", "next" } )
+        {
+            foreach ( var control in commands.GetValueOrDefault( id ) ?? [] )
+            {
+                control.IsEnabled = list.ItemCount > 0;
+                ToolTip.SetTip( control, ControlsText.Format( id == "previous" ? ReviewText.PreviousVisibleChange : ReviewText.NextVisibleChange, shortcut( id ) ) );
+            }
+        }
+    }
+
+    private static string ReviewStateLabel( bool reviewed ) => reviewed ? ReviewText.Reviewed : ReviewText.Pending;
 }

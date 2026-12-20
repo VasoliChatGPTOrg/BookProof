@@ -18,9 +18,9 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Opens a text choice command and returns its choices with the pending operation.</summary>
-    private static ( TextChoiceDialog Dialog, ComboBox Choices, Task Operation ) OpenTextChoices( StudioWindow studio, string command )
+    private static ( Window Dialog, ComboBox Choices, Task Operation ) OpenTextChoices( StudioWindow studio, string command )
     {
-        var ( dialog, operation ) = OpenTextDialog<TextChoiceDialog>( studio, command );
+        var ( dialog, operation ) = OpenViewDialog<TextChoiceDialog>( studio, command );
         return ( dialog, dialog.GetVisualDescendants().OfType<ComboBox>().Single(), operation );
     }
 

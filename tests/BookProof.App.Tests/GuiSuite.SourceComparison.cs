@@ -1,5 +1,3 @@
-using Vipl.BookProof.Review.Localization;
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -17,7 +15,7 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft + "<";
             studio.Session.UpdateDraft( buffer, draft );
             studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
-            var semantic = studio.Commands[ "mode-compare" ].OfType<MenuItem>().Single( item => Equals( item.Header, UiText.SemanticText ) );
+            var semantic = studio.Commands[ "mode-compare" ].OfType<MenuItem>().Single( item => Equals( item.Header, ReviewText.SemanticText ) );
             Check( semantic.IsEnabled && !studio.Commands.ContainsKey( "semantic" ), "Semantic Text remained an unimplemented placement" );
             semantic.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );

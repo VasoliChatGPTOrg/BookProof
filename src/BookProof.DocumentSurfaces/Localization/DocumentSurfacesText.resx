@@ -21,6 +21,9 @@
   <data name="DesignImageOpenInCode" xml:space="preserve">
     <value>See the image reference for {0} in Code.</value>
   </data>
+  <data name="MediaUnavailable" xml:space="preserve">
+    <value>Cannot display {0}.</value>
+  </data>
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
   </data>
@@ -110,5 +113,608 @@
   </data>
   <data name="MissingFontChoice" xml:space="preserve">
     <value>{0} — not installed</value>
+  </data>
+  <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
+    <value>Active book source only. View pixels control reading geometry, not printed page labels or exported CSS.</value>
+  </data>
+  <data name="ApplyView" xml:space="preserve">
+    <value>Apply view</value>
+  </data>
+  <data name="BookFont" xml:space="preserve">
+    <value>Book font</value>
+  </data>
+  <data name="BookTypography" xml:space="preserve">
+    <value>EPUB typography</value>
+  </data>
+  <data name="BottomMargin" xml:space="preserve">
+    <value>Bottom margin</value>
+  </data>
+  <data name="Center" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="CodeAboveDesign" xml:space="preserve">
+    <value>Code above Design</value>
+  </data>
+  <data name="CodeAndSplitPreferences2" xml:space="preserve">
+    <value>Code and Split preferences</value>
+  </data>
+  <data name="CodeBesideDesign" xml:space="preserve">
+    <value>Code beside Design</value>
+  </data>
+  <data name="CodeFontSize" xml:space="preserve">
+    <value>Code font size</value>
+  </data>
+  <data name="CodeFontSizeActiveResource" xml:space="preserve">
+    <value>Code font size · active resource</value>
+  </data>
+  <data name="CodeScaleMultipliesDocumentZoom" xml:space="preserve">
+    <value>Code scale (%) · multiplies document zoom</value>
+  </data>
+  <data name="CodeScalePercent" xml:space="preserve">
+    <value>Code scale percent</value>
+  </data>
+  <data name="ColorCssValue" xml:space="preserve">
+    <value>CSS color (#RRGGBB)</value>
+  </data>
+  <data name="DocumentViewPreferences2" xml:space="preserve">
+    <value>Document view preferences</value>
+  </data>
+  <data name="EachMarginMustBeAtMost30OfIts" xml:space="preserve">
+    <value>Each margin must be at most 30% of its paper dimension.</value>
+  </data>
+  <data name="EnableXMLCSSFolding" xml:space="preserve">
+    <value>Enable XML/CSS folding</value>
+  </data>
+  <data name="FollowBookCss" xml:space="preserve">
+    <value>Follow book CSS</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
+    <value>Highlight matching XML tags / CSS brackets</value>
+  </data>
+  <data name="IndentationColumnsTabShiftTabEditTheDraft" xml:space="preserve">
+    <value>Indentation columns · Tab / Shift+Tab edit the draft</value>
+  </data>
+  <data name="Justify" xml:space="preserve">
+    <value>Justify</value>
+  </data>
+  <data name="MonospaceFontFamily" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="NeutralProofingTypography" xml:space="preserve">
+    <value>Neutral proofing</value>
+  </data>
+  <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
+    <value>Optional line map for this resource. Click or use arrow keys to navigate source lines without changing text.</value>
+  </data>
+  <data name="PaperHeight" xml:space="preserve">
+    <value>Paper height</value>
+  </data>
+  <data name="PaperWidth" xml:space="preserve">
+    <value>Paper width</value>
+  </data>
+  <data name="ProofingTypography" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="ReadingFont" xml:space="preserve">
+    <value>Reading font</value>
+  </data>
+  <data name="ReadingMargins" xml:space="preserve">
+    <value>Reading margins</value>
+  </data>
+  <data name="ReadingMono" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="ReadingSampleFirst" xml:space="preserve">
+    <value>A reader chooses the size, the spacing and the width of the text without changing a single byte of the book.</value>
+  </data>
+  <data name="ReadingSampleNote" xml:space="preserve">
+    <value>1 A footnote is set smaller than the body text.</value>
+  </data>
+  <data name="ReadingSampleSecond" xml:space="preserve">
+    <value>A second paragraph shows the space between paragraphs and how the lines break at the chosen width and alignment.</value>
+  </data>
+  <data name="ReadingSampleTitle" xml:space="preserve">
+    <value>The measure of a page</value>
+  </data>
+  <data name="ReadingSans" xml:space="preserve">
+    <value>Sans-serif</value>
+  </data>
+  <data name="ReadingSepia" xml:space="preserve">
+    <value>Sepia</value>
+  </data>
+  <data name="ReadingSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="ReadingSettings" xml:space="preserve">
+    <value>Reading settings</value>
+  </data>
+  <data name="ReadingZoomPercent" xml:space="preserve">
+    <value>Reading zoom (%)</value>
+  </data>
+  <data name="ReflowPaperToPaneWidth" xml:space="preserve">
+    <value>Reflow paper to pane width</value>
+  </data>
+  <data name="ReflowWrapsTextWithinThePaneFixedPaperWidth" xml:space="preserve">
+    <value>Reflow wraps text within the pane. Fixed paper width allows horizontal scrolling. Code and PDF retain their own layouts.</value>
+  </data>
+  <data name="ResetPaperAndZoom" xml:space="preserve">
+    <value>Reset paper and zoom</value>
+  </data>
+  <data name="RibbonReadingStyle" xml:space="preserve">
+    <value>Reading style</value>
+  </data>
+  <data name="SansFontFamily" xml:space="preserve">
+    <value>Sans</value>
+  </data>
+  <data name="SerifFontFamily" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="ShowIndentationGuides" xml:space="preserve">
+    <value>Show indentation guides</value>
+  </data>
+  <data name="ShowSourceOverview" xml:space="preserve">
+    <value>Show source overview</value>
+  </data>
+  <data name="ShowSourceOverviewLineMap" xml:space="preserve">
+    <value>Show source overview (line map)</value>
+  </data>
+  <data name="SplitLayout" xml:space="preserve">
+    <value>Split layout</value>
+  </data>
+  <data name="SplitLayoutActiveBookSource" xml:space="preserve">
+    <value>Split layout · active book source</value>
+  </data>
+  <data name="TopMargin" xml:space="preserve">
+    <value>Top margin</value>
+  </data>
+  <data name="UniformTypographyColumnWidth" xml:space="preserve">
+    <value>Maximum text width (px)</value>
+  </data>
+  <data name="UniformTypographyHelp" xml:space="preserve">
+    <value>Use the same font, zoom and column width in both Design panes. Dotted margins mark unpaired content. Spaces align the next reliable match. Book styles and the PDF keep their own settings.</value>
+  </data>
+  <data name="UniformTypographyPointSize" xml:space="preserve">
+    <value>Font size (pt)</value>
+  </data>
+  <data name="UniformTypographySettings" xml:space="preserve">
+    <value>Uniform typography settings</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="UseSpacesWhenIndenting" xml:space="preserve">
+    <value>Use spaces when indenting</value>
+  </data>
+  <data name="ViewPixels" xml:space="preserve">
+    <value>View pixels</value>
+  </data>
+  <data name="ViewPreference" xml:space="preserve">
+    <value>{0} view preference</value>
+  </data>
+  <data name="WrapSourceLines" xml:space="preserve">
+    <value>Wrap source lines</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>The selected blocks were edited.</value>
+  </data>
+  <data name="DesignRangeResourceBoundary" xml:space="preserve">
+    <value>This selection must stay in one XHTML resource.</value>
+  </data>
+  <data name="InkDrawingOn" xml:space="preserve">
+    <value>Drawing is on: drag over the text in Design to draw. Choose the tool again to select text as usual.</value>
+  </data>
+  <data name="InkEraserOn" xml:space="preserve">
+    <value>The eraser is on: click a stroke in Design to erase it whole. Choose the eraser again to stop.</value>
+  </data>
+  <data name="InkModeOff" xml:space="preserve">
+    <value>Drawing is off; the pointer selects text.</value>
+  </data>
+  <data name="InkNothingToErase" xml:space="preserve">
+    <value>There is no ink stroke here to erase.</value>
+  </data>
+  <data name="InkStrokeDrawn" xml:space="preserve">
+    <value>Added one ink stroke; the book is unchanged.</value>
+  </data>
+  <data name="InkStrokeErased" xml:space="preserve">
+    <value>Erased one ink stroke.</value>
+  </data>
+  <data name="CloseSecondView" xml:space="preserve">
+    <value>Close second view</value>
+  </data>
+  <data name="DocumentSplitClosed" xml:space="preserve">
+    <value>The second view is closed.</value>
+  </data>
+  <data name="DocumentSplitShown" xml:space="preserve">
+    <value>{0} is shown in a second view of the same draft.</value>
+  </data>
+  <data name="NoDocumentIsSplit" xml:space="preserve">
+    <value>No document is split.</value>
+  </data>
+  <data name="SecondView" xml:space="preserve">
+    <value>Second view</value>
+  </data>
+  <data name="SecondViewCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SecondViewDesign" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="SecondViewIdentity" xml:space="preserve">
+    <value>Second view: {0} {1}, same draft</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
+    <value>Select an open book document to split.</value>
+  </data>
+  <data name="LoadingResourcePreview" xml:space="preserve">
+    <value>Loading preview…</value>
+  </data>
+  <data name="PreviewOfResource" xml:space="preserve">
+    <value>Preview of {0}</value>
+  </data>
+  <data name="ChangeLocatedInActivePane" xml:space="preserve">
+    <value>Selected change located · active pane only</value>
+  </data>
+  <data name="ChangeLocatedInGroup" xml:space="preserve">
+    <value>Selected change located · Locked group</value>
+  </data>
+  <data name="ChangeNavigationDraftsRetained" xml:space="preserve">
+    <value>Revision drafts retained; Apply/discard before locating committed changes</value>
+  </data>
+  <data name="ChangeNavigationNoAnchor" xml:space="preserve">
+    <value>{0}: no visible text anchor</value>
+  </data>
+  <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
+    <value>PDF: no resolved page anchor for this change</value>
+  </data>
+  <data name="ChangeNavigationTruncated" xml:space="preserve">
+    <value>{0}: selection continues beyond this source range</value>
+  </data>
+  <data name="CopySelectedText" xml:space="preserve">
+    <value>Copy selected text</value>
+  </data>
+  <data name="DocumentChangedInAnotherViewReopenThisParagraphBefore" xml:space="preserve">
+    <value>Document changed in another view; reopen this paragraph before editing.</value>
+  </data>
+  <data name="LastValidDesignPreview" xml:space="preserve">
+    <value>{0} · Preview shows last valid XHTML. Fix source errors to resume Design editing.</value>
+  </data>
+  <data name="ReadOnlyOriginalSelectTextToCopy" xml:space="preserve">
+    <value>Read-only original · {0}. Select text to copy with {1} or the context menu. Book content cannot be edited here.</value>
+  </data>
+  <data name="SelectParagraph" xml:space="preserve">
+    <value>Select paragraph</value>
+  </data>
+  <data name="ActiveDocumentHelpPrefix" xml:space="preserve">
+    <value>Active document. </value>
+  </data>
+  <data name="BookTabIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close {0}</value>
+  </data>
+  <data name="CloseDocument" xml:space="preserve">
+    <value>Close document</value>
+  </data>
+  <data name="CloseDocument2" xml:space="preserve">
+    <value>Close {0} document {1}</value>
+  </data>
+  <data name="CloseDocumentCanceled" xml:space="preserve">
+    <value>Close document canceled.</value>
+  </data>
+  <data name="CloseDocumentFailedMessage" xml:space="preserve">
+    <value>Close document failed: {0}</value>
+  </data>
+  <data name="CloseOtherTabs" xml:space="preserve">
+    <value>Close others</value>
+  </data>
+  <data name="ClosedEPUBResourceRetained" xml:space="preserve">
+    <value>Closed {0} · EPUB resource retained</value>
+  </data>
+  <data name="FloatDocument" xml:space="preserve">
+    <value>Float</value>
+  </data>
+  <data name="InvalidDraftTabHelp" xml:space="preserve">
+    <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
+  </data>
+  <data name="MaximizeEditor" xml:space="preserve">
+    <value>Maximize editor</value>
+  </data>
+  <data name="MoveTabLeft" xml:space="preserve">
+    <value>Move tab left</value>
+  </data>
+  <data name="MoveTabRight" xml:space="preserve">
+    <value>Move tab right</value>
+  </data>
+  <data name="MovedToTabDraftsRetained" xml:space="preserve">
+    <value>Moved {0} to tab {1} · drafts retained</value>
+  </data>
+  <data name="PinnedTabHelpPrefix" xml:space="preserve">
+    <value>Pinned. </value>
+  </data>
+  <data name="ReadOnlyTabHelp" xml:space="preserve">
+    <value>Read-only. Select and copy text.</value>
+  </data>
+  <data name="RevealInResources" xml:space="preserve">
+    <value>Reveal in Resources</value>
+  </data>
+  <data name="SplitDown" xml:space="preserve">
+    <value>Split down</value>
+  </data>
+  <data name="SplitRight" xml:space="preserve">
+    <value>Split right</value>
+  </data>
+  <data name="TabPinned" xml:space="preserve">
+    <value>{0} pinned to the start of its tabs</value>
+  </data>
+  <data name="TabUnpinned" xml:space="preserve">
+    <value>{0} is no longer pinned</value>
+  </data>
+  <data name="TheDocumentChangedWhileTheClosePromptWasOpen" xml:space="preserve">
+    <value>The document changed while the close prompt was open. Close canceled.</value>
+  </data>
+  <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
+    <value>The project was not fully saved. The document remains open.</value>
+  </data>
+  <data name="UnappliedDraftTabHelp" xml:space="preserve">
+    <value>Unapplied draft. Apply updates the book; Save also persists the project.</value>
+  </data>
+  <data name="UnpinTab" xml:space="preserve">
+    <value>Unpin tab</value>
+  </data>
+  <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
+    <value>Wait for the current document or file operation.</value>
+  </data>
+  <data name="WritableTabHelp" xml:space="preserve">
+    <value>Editable. No unapplied draft.</value>
+  </data>
+  <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
+    <value>Design shows last valid XHTML · invalid Code: {0}</value>
+  </data>
+  <data name="InvalidDraftDesignHelp" xml:space="preserve">
+    <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
+  </data>
+  <data name="UpdatingDesignPreview" xml:space="preserve">
+    <value>Updating Design preview…</value>
+  </data>
+  <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
+    <value> · Auxiliary HTML · outside the spine</value>
+  </data>
+  <data name="ChapterBoundarySuffix" xml:space="preserve">
+    <value> · Chapter boundary</value>
+  </data>
+  <data name="ChooseADocument" xml:space="preserve">
+    <value>Choose a document</value>
+  </data>
+  <data name="CurrentEpubSourceHeader" xml:space="preserve">
+    <value>CURRENT EPUB</value>
+  </data>
+  <data name="CurrentEpubTitle" xml:space="preserve">
+    <value>Current EPUB</value>
+  </data>
+  <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
+    <value>No document open. Choose a resource from Book.</value>
+  </data>
+  <data name="NoLoaded" xml:space="preserve">
+    <value>No {0} loaded</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open {0}</value>
+  </data>
+  <data name="OriginalEpubSourceHeader" xml:space="preserve">
+    <value>ORIGINAL EPUB</value>
+  </data>
+  <data name="OriginalOcrSourceHeader" xml:space="preserve">
+    <value>ORIGINAL OCR</value>
+  </data>
+  <data name="OriginalSourceName" xml:space="preserve">
+    <value>original</value>
+  </data>
+  <data name="ResourceBoundary" xml:space="preserve">
+    <value>{0} resource boundary: {1}</value>
+  </data>
+  <data name="RevisionSourceName" xml:space="preserve">
+    <value>revision</value>
+  </data>
+  <data name="SourceDocumentSuffix" xml:space="preserve">
+    <value> · Source document</value>
+  </data>
+  <data name="ActiveViewPrefix" xml:space="preserve">
+    <value>Active view. </value>
+  </data>
+  <data name="ActiveViewSuffix" xml:space="preserve">
+    <value> (active)</value>
+  </data>
+  <data name="CodeViewHelp" xml:space="preserve">
+    <value>Show the current resource as source code.</value>
+  </data>
+  <data name="DesignViewHelp" xml:space="preserve">
+    <value>Preview the book with supported typography and colors. Open Code or Split for the full XHTML and CSS. Book scripts remain inert in Design.</value>
+  </data>
+  <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
+    <value> Select an HTML resource first.</value>
+  </data>
+  <data name="SplitViewHelp" xml:space="preserve">
+    <value>Show linked Code and Design for the current HTML.</value>
+  </data>
+  <data name="View2" xml:space="preserve">
+    <value>{0} view{1}</value>
+  </data>
+  <data name="ViewChangesPreserveDrafts" xml:space="preserve">
+    <value>{0}{1} View changes preserve drafts.{2}</value>
+  </data>
+  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
+    <value>{0}: HTML source is unavailable ({1})</value>
+  </data>
+  <data name="SyncApproximateMatch" xml:space="preserve">
+    <value>{0}: nearest matched text boundary</value>
+  </data>
+  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
+    <value>{0}: invalid Code draft retained</value>
+  </data>
+  <data name="BlockBoundariesRequireDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show block boundaries.</value>
+  </data>
+  <data name="CloseCurrentDocumentTab" xml:space="preserve">
+    <value>Close current document tab</value>
+  </data>
+  <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
+    <value>Code and Split view preferences updated</value>
+  </data>
+  <data name="CodeViewHTMLXMLCSS" xml:space="preserve">
+    <value>Code view: HTML XML CSS</value>
+  </data>
+  <data name="CompareReadsWholeBooks" xml:space="preserve">
+    <value>Compare reads whole books across XHTML file boundaries. Switch to Edit to view only the current HTML resource.</value>
+  </data>
+  <data name="ContinuousLayout" xml:space="preserve">
+    <value>Continuous layout</value>
+  </data>
+  <data name="CurrentHTMLFile" xml:space="preserve">
+    <value>Current HTML file</value>
+  </data>
+  <data name="DesignView" xml:space="preserve">
+    <value>Design view · XHTML preview</value>
+  </data>
+  <data name="DirectFormattingRequiresDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show direct formatting.</value>
+  </data>
+  <data name="DocumentPaperAndZoomReset" xml:space="preserve">
+    <value>Document paper and zoom reset</value>
+  </data>
+  <data name="DocumentViewPreferencesUpdatedEPUBContentUnchanged" xml:space="preserve">
+    <value>Document view preferences updated · EPUB content unchanged</value>
+  </data>
+  <data name="EntireEPUBView" xml:space="preserve">
+    <value>Entire EPUB view</value>
+  </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Formatting marks</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Formatting marks hidden; book content unchanged.</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Formatting marks shown; book content unchanged.</value>
+  </data>
+  <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
+    <value>Move current document tab left</value>
+  </data>
+  <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
+    <value>Move current document tab right</value>
+  </data>
+  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
+    <value>Move a tab only between unpinned positions.</value>
+  </data>
+  <data name="NextDocumentTab" xml:space="preserve">
+    <value>Next document tab</value>
+  </data>
+  <data name="OcrDifferencesRequireCompare" xml:space="preserve">
+    <value>OCR difference marks show the comparison; switch to Compare.</value>
+  </data>
+  <data name="OcrDifferencesRequireDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show OCR difference marks.</value>
+  </data>
+  <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
+    <value>Open another document to switch tabs.</value>
+  </data>
+  <data name="PageBreaksHidden" xml:space="preserve">
+    <value>Hide page breaks</value>
+  </data>
+  <data name="PageBreaksLine" xml:space="preserve">
+    <value>Page breaks as plain lines</value>
+  </data>
+  <data name="PageBreaksZigzag" xml:space="preserve">
+    <value>Page breaks as zigzag lines</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="PagesAreAvailableInDesignOrSplitViewCode" xml:space="preserve">
+    <value>Pages are available in Design or Split view. Code uses continuous source lines.</value>
+  </data>
+  <data name="PinTab" xml:space="preserve">
+    <value>Pin tab</value>
+  </data>
+  <data name="PreviousDocumentTab" xml:space="preserve">
+    <value>Previous document tab</value>
+  </data>
+  <data name="ResetDocumentPaperAndZoom" xml:space="preserve">
+    <value>Reset document paper and zoom</value>
+  </data>
+  <data name="SelectABookSourceFirst" xml:space="preserve">
+    <value>Select a book source first.</value>
+  </data>
+  <data name="SelectATextualBookResourceFirst" xml:space="preserve">
+    <value>Select a textual book resource first.</value>
+  </data>
+  <data name="SelectAnEPUBSourceToChangeItsEditorOr" xml:space="preserve">
+    <value>Select an EPUB source to change its editor or document presentation. PDF has its own page controls.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLBookDocumentFirst" xml:space="preserve">
+    <value>Select an HTML/XHTML book document first.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLBookSourceFirst" xml:space="preserve">
+    <value>Select an HTML/XHTML book source first.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
+    <value>Select an open book document to close.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
+    <value>Select an open book document to reorder.</value>
+  </data>
+  <data name="SourceWordWrapCommand" xml:space="preserve">
+    <value>Word Wrap</value>
+  </data>
+  <data name="SplitViewCodeAndDesign" xml:space="preserve">
+    <value>Split view: Code and Design</value>
+  </data>
+  <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
+    <value>The ruler is available in Design or Split.</value>
+  </data>
+  <data name="ToggleDocumentRuler" xml:space="preserve">
+    <value>Toggle document ruler</value>
+  </data>
+  <data name="UseDesignOrSplitInABookSource" xml:space="preserve">
+    <value>Use Design or Split in a book source.</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Whitespace</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Whitespace hidden; book content unchanged.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Whitespace shown; book content unchanged.</value>
+  </data>
+  <data name="PreviewBookDataIsMissing" xml:space="preserve">
+    <value>Preview book data is missing.</value>
+  </data>
+  <data name="PreviewChapterBoundary" xml:space="preserve">
+    <value>──── {0} · Chapter boundary ────</value>
+  </data>
+  <data name="DocumentFloated" xml:space="preserve">
+    <value>{0} is shown in its own window.</value>
+  </data>
+  <data name="DocumentRedocked" xml:space="preserve">
+    <value>{0} is back in the document pane.</value>
+  </data>
+  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
+    <value>{0} is shown in its own window. Redock returns it here.</value>
+  </data>
+  <data name="NoDocumentIsFloating" xml:space="preserve">
+    <value>No document is in its own window.</value>
+  </data>
+  <data name="RedockDocument" xml:space="preserve">
+    <value>Redock</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
+    <value>Select an open book document to float.</value>
   </data>
 </root>

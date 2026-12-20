@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Ribbon.Pages;
 
 public enum ViewRibbonField
@@ -9,15 +7,41 @@ public enum ViewRibbonField
 
 public static class ViewRibbon
 {
-    public static WorkspaceRibbon Create( Func<string, string> text )
+    /// <summary>A standalone reader has neither source editors nor comparison, PDF or proofing panels.</summary>
+    internal static WorkspaceRibbon Reader( Func<string, string> text )
+    {
+        var tools = new RibbonTools( text );
+        return Compose( text, tools,
+            () => tools.Group( "Document", 0, tools.Pair( ( "focus-find", "FindInEPUB", "search" ), ( "reading-fit-width", "FitWidth", "fit-width" ) ) ),
+            Display, Panels );
+
+        RibbonGroupContent Display() => tools.Group( "RibbonDisplay", 2,
+            new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ),
+                tools.Small( "document-view-preferences", "DocumentViewPreferences", "settings" ) ) );
+
+        RibbonGroupContent Panels() => tools.Group( "Panels", 0,
+            tools.Pair( ( "toggle-panel:bookmarks", "RibbonBookmarks", "bookmark" ), ( "panel-annotations", "RibbonAnnotations", "list" ) ),
+            tools.Small( "toggle-panel:history", "History", "history" ) );
+    }
+
+    private static WorkspaceRibbon Compose( Func<string, string> text, RibbonTools tools,
+        Func<RibbonGroupContent> document, Func<RibbonGroupContent> display, Func<RibbonGroupContent> panels )
     {
         const StudioRibbonTab tab = StudioRibbonTab.View;
-        var tools = new RibbonTools( text );
         return new( new( tab, 110, () => text( "View" ) ),
-            new RibbonSection( tab, "document", 10, Document ),
+            new RibbonSection( tab, "document", 10, document ),
             new RibbonSection( tab, "appearance", 20, Appearance ),
-            new RibbonSection( tab, "display", 30, Display ),
-            new RibbonSection( tab, "panels", 40, Panels ) );
+            new RibbonSection( tab, "display", 30, display ),
+            new RibbonSection( tab, "panels", 40, panels ) );
+
+        RibbonGroupContent Appearance() => tools.Group( "Appearance", 1,
+            new RibbonColumn( new RibbonControl<ViewRibbonField>( ViewRibbonField.Appearance ), new RibbonField( RibbonFieldKind.ReadingGallery ) ) );
+    }
+
+    public static WorkspaceRibbon Create( Func<string, string> text )
+    {
+        var tools = new RibbonTools( text );
+        return Compose( text, tools, Document, Display, Panels );
 
         RibbonGroupContent Document() => tools.Group( "Document",
             0,
@@ -28,9 +52,6 @@ public static class ViewRibbon
                     tools.Icon( "view-code", "Html", "code" ),
                     tools.Icon( "reading-fit-width", "FitWidth", "fit-width" ),
                     Presentation() ) ) );
-
-        RibbonGroupContent Appearance() => tools.Group( "Appearance", 1,
-            new RibbonColumn( new RibbonControl<ViewRibbonField>( ViewRibbonField.Appearance ), new RibbonField( RibbonFieldKind.ReadingGallery ) ) );
 
         RibbonGroupContent Display() => tools.Group( "RibbonDisplay",
             1,

@@ -1,6 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Shell.Panels;
-using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -66,7 +64,11 @@ internal sealed partial class GuiSuite
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
         list.SelectedIndex = 0;
 
+        // #661 and #464. Refresh the feature's own counter after the filter invalidates the active command target.
+        var counter = Find<TextBlock>( studio, "StudioProofingIssueCount" );
+        Check( counter.Text == UiText.Format( ReviewText.ChangeIndexTotal, 1, 2 ) );
         search.Text = "ﬃ";
+        Check( counter.Text == UiText.Format( ReviewText.ChangeIndexTotal, 0, 1 ) );
         Check( list is { ItemCount: 1, SelectedIndex: - 1 } && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
             "The search did not hide the other finding or left the hidden finding active" );
 
@@ -111,12 +113,12 @@ internal sealed partial class GuiSuite
         search.Text = "ﬃ";
         list.SelectedIndex = 0;
         Execute( studio, "workspace-review" );
-        Check( search.Text == "ﬀ" && list.ItemCount == 0 && list.SelectedIndex == - 1,
+        Check( search.Text == "ﬀ" && list is { ItemCount: 0, SelectedIndex: - 1 },
             "Review did not restore both filters or kept Structure's selection" );
         Execute( studio, "proof-filter-all" );
         Check( list.ItemCount == 1, "Clearing the category did not keep the Review search" );
         Execute( studio, "workspace-structure" );
-        Check( search.Text == "ﬃ" && list.ItemCount == 1 && list.SelectedIndex == - 1 &&
+        Check( search.Text == "ﬃ" && list is { ItemCount: 1, SelectedIndex: - 1 } &&
             ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Proofing ), snapshot ),
             "Structure did not restore its search of the shared proofing result" );
         studio.CloseTestSession();
@@ -147,7 +149,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "proof-issue-next" );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( list.SelectedIndex == 1 && editor.SelectedText == "ﬃ", "Next did not skip the ignored finding: " + studio.GlobalStatus.Text );
-        var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+        var ( dialog, command ) = OpenViewDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
         InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         var corrected = source.Replace( "ﬃ", "ffi", StringComparison.Ordinal );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );
@@ -181,7 +183,7 @@ internal sealed partial class GuiSuite
         Check( enter.Handled && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ffi" && studio.Session.HistoryCount == history,
             "Enter did not reveal the accepted finding's correction without editing" );
         Execute( studio, "proof-issue-next" );
-        Check( studio.GlobalStatus.Text == UiText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
+        Check( studio.GlobalStatus.Text == ProofingText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
 
         // Issue #464: filtering keeps an accepted row selected while it is visible, and discards the selection when hidden.
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );

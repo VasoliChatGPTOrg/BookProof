@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
             studio.State.Scope = BookViewScope.EntireEpub;
             list.SelectedItem = row;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.DiagnosticNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor is { SelectedText: "wrong", IsKeyboardFocusWithin: true } && studio.State.Scope == BookViewScope.EntireEpub && first.Draft == bad && second.Modified && Preserved( book, bytes ) );
             studio.Session.UpdateDraft( first, valid );
@@ -131,7 +131,7 @@ internal sealed partial class GuiSuite
             studio.State.Scope = BookViewScope.CurrentHtml;
             list.SelectedItem = row;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.DiagnosticNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectionLength == row.Diagnostic.Length && second.Draft == row.Source );
             Execute( studio, "discard-draft" );
             Check( list.ItemCount == 0 && !Find<StackPanel>( studio, "StudioSourceDiagnosticsPanel" ).IsVisible && Preserved( book, bytes ) );
@@ -173,7 +173,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 1 && buffer.Error is not null );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !representation.IsEnabled );
         } );
 
@@ -194,15 +194,15 @@ internal sealed partial class GuiSuite
             Check( results.ItemCount == 3 );
             matchCase.IsChecked = true;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 2 );
             whole.IsChecked = true;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 1 );
             matchCase.IsChecked = false;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 2 );
             regex.IsChecked = true;
             RunFind( studio, "čaj(?:nik)?", 0 );
@@ -219,11 +219,11 @@ internal sealed partial class GuiSuite
             Check( results.Bounds.Height >= 64, "Find options left no readable result area at minimum size" );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !Find<Button>( studio, "StudioFindOptions" ).IsEnabled );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<Button>( studio, "StudioFindOptions" ).IsEnabled && buffer.Draft == draft );
         } );
 
@@ -319,7 +319,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             RunFind( studio, "stepHere", 0 );
             var results = Find<ListBox>( studio, "StudioFindResults" );
-            Check( results.ItemCount == 3 && results.SelectedIndex == - 1 );
+            Check( results is { ItemCount: 3, SelectedIndex: - 1 } );
             Step( RawInputModifiers.None, 0 );
             Step( RawInputModifiers.Shift, 2 );
             Step( RawInputModifiers.None, 0 );
@@ -355,9 +355,9 @@ internal sealed partial class GuiSuite
             var selected = changes.SelectedItem;
             KeyStroke( studio, Key.F3, RawInputModifiers.None, PhysicalKey.F3, null );
             Pump( studio.CommandTask );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( ReferenceEquals( selected, changes.SelectedItem ), "Find selected a change from obsolete comparison settings" );
-            Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == UiText.SearchResultsChangedRunFindAgain );
+            Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == NavigationText.SearchResultsChangedRunFindAgain );
             Check( Find<TextBox>( studio, "StudioChangeSearch" ).Text == "error" && !studio.Session.HasDrafts );
             Check( studio.Session.ChangeComparisonOptions( settings ) );
             Execute( studio, "find-run" );
@@ -392,13 +392,13 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "undo-replacement" ) is null );
 
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !ReferenceEquals( previous, studio.Session ) );
             Check( undo.All( control => !control.IsEnabled ), "The replacement from the previous project still offers Undo" );
             Check( studio.CommandUnavailable( "undo-replacement" ) == reason );
             Execute( studio, "undo-replacement" );
             Check( studio.GlobalStatus.Text == reason );
-            Check( !studio.Session.HasDrafts && !studio.Session.CanUndo && previous.HasDrafts );
+            Check( studio.Session is { HasDrafts: false, CanUndo: false } && previous.HasDrafts );
         } );
 
         // #159 and 44c49c41. Preserve unrelated and invalid drafts and the original while undoing a confirmed batch.
@@ -634,10 +634,16 @@ internal sealed partial class GuiSuite
             studio.Files.WriteReport = ( _, _, _ ) => throw new IOException( "Simulated report disk failure" );
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
             Execute( studio, "report" );
-            Check( studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated report disk failure" ) && studio.Commands[ "report" ].All( control => control.Classes.Contains( "studio-file-error" ) ) );
+            // #681. Findings owns the retry hint and error state of every report command surface.
+            Check( studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated report disk failure" ) );
+            var controls = studio.Commands[ ValidationReportCommands.Report ];
+            Check( controls.Count > 0 && controls.All( control => control.Classes.Contains( StudioClasses.FileError ) ) );
+            Check( controls.All( control => AutomationProperties.GetHelpText( control )?.Contains( "Simulated report disk failure" ) == true ) );
             studio.Files.WriteReport = null;
             Execute( studio, "report" );
-            Check( File.Exists( path ) && studio.Commands[ "report" ].All( control => !control.Classes.Contains( "studio-file-error" ) ) && buffer.Modified );
+            Check( File.Exists( path ) && buffer.Modified );
+            Check( controls.All( control => !control.Classes.Contains( StudioClasses.FileError ) ) );
+            Check( controls.All( control => AutomationProperties.GetHelpText( control ) == FindingsText.ReportExportHelp ) );
             foreach ( var ( extension, command ) in new[] { ( ".html", "report-html" ), ( ".txt", "report-text" ) } )
             {
                 var destination = Path.ChangeExtension( path, extension );
@@ -668,7 +674,7 @@ internal sealed partial class GuiSuite
                     return destination;
                 };
                 Execute( studio, "report" );
-                Check( File.ReadAllText( destination ) == existing && studio.GlobalStatus.Text == UiText.ValidationReportSourceChanged,
+                Check( File.ReadAllText( destination ) == existing && studio.GlobalStatus.Text == FindingsText.ValidationReportSourceChanged,
                     "The export wrote a different validation result into the selected file" );
                 studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( destination );
                 Execute( studio, "report" );

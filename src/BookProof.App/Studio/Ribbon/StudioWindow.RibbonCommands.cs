@@ -1,7 +1,3 @@
-using AngleSharp.Dom;
-using Vipl.BookProof.Review;
-using Vipl.BookProof.Ribbon.Workspaces;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -12,39 +8,16 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonChoices()
     {
-        _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
-            id =>
-            {
-                _proofingScopeOverride = ( State, ProofingScopeForCommand( id )!.Value );
-                UpdateContentCommands();
-            },
-            id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
-        _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
-            id =>
-        {
-            var value = ReviewFilterFor( id );
-            _navigation.Changes.Filter.SelectedItem = _navigation.Changes.Filter.Items.OfType<ViewChoice<ChangeFilter>>().Single( item => item.Value == value );
-        },
-            _ => ComparisonContentUnavailable() );
-        // The status filter's own command opens the same choice the menu entries set.
-        _commandRouter.Register( "change-status-filter", () => _navigation.Changes.Filter.IsDropDownOpen = true, ComparisonContentUnavailable );
+        _proofingScopes.Register( _commandRouter, () => State, UpdateContentCommands, InlineFormattingUnavailable, RevisionUnavailable );
+        ReviewActions.RegisterFilters( _commandRouter, ComparisonContentUnavailable );
     }
-
-    private static ChangeFilter ReviewFilterFor( string id ) => id switch
-    {
-        "review-filter-pending" => ChangeFilter.Pending,
-        "review-filter-reviewed" => ChangeFilter.Reviewed,
-        "review-filter-skipped" => ChangeFilter.Skipped,
-        "review-filter-restored" => ChangeFilter.Restored,
-        _ => ChangeFilter.All
-    };
 
     private bool? RibbonChoiceState( string id )
     {
-        if ( ProofingScopeForCommand( id ) is { } scope )
+        if ( ProofingScopeCommands.ScopeFor( id ) is { } scope )
             return scope == CurrentProofingScopeKind;
-        if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
-            return ReviewFilterFor( id ) == selected.Value;
+        if ( ReviewActions.FilterState( id ) is { } filtered )
+            return filtered;
         if ( id == ComparisonCommands.Granularity )
             return ComparisonCommands.IsChecked( Session.Project.Options, id );
         if ( PrintCommandState( id ) is { } printed )
@@ -54,14 +27,14 @@ public sealed partial class StudioWindow
         return id switch
         {
             "proof-live" => State.Proofing.Live,
-            "small-caps" => SmallCapsShown,
+            "small-caps" => FontControls.SmallCapsShown,
             "maximize-editor" => EditorMaximized,
             "swap-text-panes" => State.TextPanesSwapped,
             _ when IndependentChoice( id ) => CurrentReferences().IsChecked( id ),
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
-            CurrentSourceScope or WholeBookSourceScope or SelectionSourceScope => id == ( _sourceScope ?? CurrentSourceScope ),
+            SourceTransformCommands.Chapter or SourceTransformCommands.Book or SourceTransformCommands.Selection => id == SourceDraftActions.CurrentScope,
             _ => null
         };
     }
@@ -78,17 +51,10 @@ public sealed partial class StudioWindow
             }
             else
             {
-                await new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ).ShowDialog( this );
+                await DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ) );
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
-        _commandRouter.Register( "reading-fit-width",
-            async () =>
-        {
-            State.PresentationFor( State.ActiveSide ).FitToPane = true;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
     }
 
     private void RegisterRibbonCommands()
@@ -102,10 +68,7 @@ public sealed partial class StudioWindow
             State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
             await RefreshAfterStructureChangeAsync();
         } );
-        _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
-        _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
         _commandRouter.RegisterContentGroup( RegisterActiveDocumentActions );
-        RegisterNoteNavigation();
         _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
         _commandRouter.Register( "swap-text-panes",
             async () =>
@@ -118,24 +81,23 @@ public sealed partial class StudioWindow
         RegisterRibbonChoices();
         RegisterPrintCommands();
         RegisterAutomationCommands();
-        RegisterRibbonAppearance();
+        RegisterPresentationCommands();
         _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
-        AttachSourcePanel();
         RegisterBookmarkCommands();
-        RegisterRibbonLayouts();
+        Activation.Register( _commandRouter, RevisionUnavailable, PanelUnavailable );
         RegisterColorCommands();
     }
 
-    private Task ShowRibbonGapAsync( RibbonGap gap ) => new RibbonNoticeDialog( UiText.FeatureNotImplemented,
-        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ).ShowDialog( this );
+    private Task ShowRibbonGapAsync( RibbonGap gap ) => DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( UiText.FeatureNotImplemented,
+        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ) );
 
-    private string? ContextUnavailable( StudioRibbonTab tab ) => _availableContexts.Contains( tab ) ? null : UiText.SelectMatchingDocumentObject;
+    private string? ContextUnavailable( StudioRibbonTab tab ) => TabHeader.ContextAvailable( tab ) ? null : UiText.SelectMatchingDocumentObject;
 
     private string? RibbonGapUnavailable( RibbonGap gap )
     {
         return gap.Eligibility switch
         {
-            RibbonEligibility.Book => PdfFocused || Session.BookFor( State.ActiveSide ) is null ? UiText.NoBookSelected : null,
+            RibbonEligibility.Book => PdfFocused || Session.BookFor( State.ActiveSide ) is null ? ControlsText.NoBookSelected : null,
             RibbonEligibility.Revision => RevisionUnavailable(),
             RibbonEligibility.Comparison => gap.Id is "skip-change" or "mark-unresolved" ? VisibleChangeUnavailable() : ComparisonContentUnavailable(),
             RibbonEligibility.Editable => ContentEditingUnavailable(),
@@ -151,21 +113,12 @@ public sealed partial class StudioWindow
     {
         if ( !_actionsAttached )
             return;
-        ShowActiveLayoutName();
-        foreach ( var gap in _ribbonGaps.Values )
-        {
-            if ( !Commands.TryGetValue( gap.Id, out var controls ) )
-                continue;
-            var enabled = CommandUnavailable( gap.Id ) is null;
-            foreach ( var control in controls )
-            {
-                control.IsEnabled = enabled;
-            }
-        }
+        LayoutPicker.Refresh();
+        UpdateCommandAvailability( _ribbonGaps.Keys );
         ShowCommandToggle( "proof-live", State.Proofing.Live );
-        ShowCommandToggle( "small-caps", SmallCapsShown );
+        ShowCommandToggle( "small-caps", FontControls.SmallCapsShown );
         ShowInspectorTableActions();
-        ShowChoiceValues();
+        _ribbonChoices.Refresh();
         ShowReadingToggles();
         var count = Session.Buffers.Count( b => b.Modified );
         _status.ShowDrafts( count );
@@ -176,59 +129,5 @@ public sealed partial class StudioWindow
                 caption.Text = UiText.Format( UiText.RibbonDraftCount, count );
             }
         }
-    }
-
-    private async Task FollowRibbonLinkAsync( bool backlink )
-    {
-        if ( ActiveBuffer is not { } buffer || Session.BookFor( buffer.Side ) is not { } book )
-            return;
-        var element = RibbonElement();
-        IElement? anchor = null;
-        for ( var current = element; current is not null && anchor is null; current = current.ParentElement )
-        {
-            if ( current.LocalName == HtmlTags.Anchor )
-            {
-                anchor = current;
-            }
-            else if ( backlink && NoteSemantics.IsNote( current.GetAttribute( MarkupAttributes.EpubType ), current.GetAttribute( MarkupAttributes.Role ) ) )
-            {
-                anchor = current.QuerySelectorAll( HtmlTags.Anchor ).FirstOrDefault( a =>
-                    NoteSemantics.IsBacklink( a.GetAttribute( MarkupAttributes.EpubType ), a.GetAttribute( MarkupAttributes.Role ) ) );
-            }
-        }
-        if ( anchor?.GetAttribute( MarkupAttributes.Href ) is not { } href )
-        {
-            GlobalStatus.Text = UiText.SelectMatchingDocumentObject;
-            return;
-        }
-        var target = SourceNavigation.Resolve( book, buffer.Path, href );
-        await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
-        {
-            ElementId = target.Fragment
-        } );
-    }
-
-    private void RegisterRibbonLayouts() =>
-        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ], OpenEditingArrangementAsync,
-            id => RevisionUnavailable() ?? ( id == "layout-proofreading" ? PanelUnavailable( "issues" ) : null ) );
-
-    /// <summary>Opens one arrangement of the editing workspace: its panels, its editor view and the tools the task uses.</summary>
-    private async Task OpenEditingArrangementAsync( string id )
-    {
-        if ( id == "layout-custom" )
-        {
-            await ChangeWorkspaceLayoutAsync( LayoutCommand( WorkspaceLayouts.Current( State ) ) );
-            return;
-        }
-
-        await ChangeWorkspaceLayoutAsync( WorkspaceLayoutChoice.Edit );
-        RememberEditingArrangement( id );
-        await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
-        if ( id is "layout-proofreading" or "layout-validation" )
-        {
-            SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
-            await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
-        }
-        ShowActiveLayoutName();
     }
 }

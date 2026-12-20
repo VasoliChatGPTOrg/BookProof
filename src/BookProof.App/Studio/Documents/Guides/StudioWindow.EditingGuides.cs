@@ -6,10 +6,7 @@ public sealed partial class StudioWindow
 {
     private void ApplyBoundaries()
     {
-        foreach ( var flow in Views.DesignFlows )
-        {
-            flow.ShowBlockBoundaries = State.ShowBlockBoundaries;
-        }
+        DocumentFlowRenderer.ApplyBoundaries( Views.DesignFlows, State );
         UpdateEditorContext();
     }
 
@@ -21,13 +18,7 @@ public sealed partial class StudioWindow
         }
         foreach ( var ( _, block ) in Views.Blocks )
         {
-            if ( EditableDesignParagraph.DisplayOf( block ) is not DesignTextBlock display )
-                continue;
-            display.Guides = new( State.ShowWhitespace, State.ShowFormattingMarks, display.Guides?.Ink ?? display.Foreground ?? Brushes.Black );
-            if ( block is EditableDesignParagraph { Editor: DesignParagraphTextBox editor } )
-            {
-                editor.Guides = display.Guides;
-            }
+            EditableDesignParagraph.ShowGuides( block, State.ShowWhitespace, State.ShowFormattingMarks );
         }
         UpdateEditorContext();
     }

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ReviewEngineErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ReviewBatchIsStale" xml:space="preserve">
+    <value>Одобрена група прегледа се променила. Поново прегледајте њен тренутни опсег.</value>
+  </data>
+  <data name="ReviewBatchNeedsFile" xml:space="preserve">
+    <value>Изаберите изворну датотеку за ову групу прегледа.</value>
+  </data>
+  <data name="ReviewNeedsBothBooks" xml:space="preserve">
+    <value>Отворите Оригинал и Ревизију пре прегледа промене.</value>
+  </data>
+  <data name="TheSessionChangedWhileCorrectingTheDifferenceYourCurrent" xml:space="preserve">
+    <value>Сесија се променила током исправљања разлике. Ваш тренутни рад је задржан; поново упоредите.</value>
+  </data>
+  <data name="ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected" xml:space="preserve">
+    <value>Ова измена прелази границе XHTML докумената. Уредите погођене документе засебно.</value>
+  </data>
+  <data name="ThisChangeIsStaleCompareAgain" xml:space="preserve">
+    <value>Ова измена је застарела; поново упоредите.</value>
+  </data>
+  <data name="ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe" xml:space="preserve">
+    <value>Ова измена утиче само на генерисане раздвајаче блокова. Уместо тога уредите околни текст.</value>
+  </data>
+</root>

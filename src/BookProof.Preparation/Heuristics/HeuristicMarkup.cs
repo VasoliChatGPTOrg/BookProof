@@ -20,7 +20,7 @@ internal static class HeuristicMarkup
         if ( !document.OnlySpaceBetween( first.Element.End, second.Element.Start ) || context.Targets( document.Path, second.Element.Id ) )
             return null;
 
-        return document.Parent( first.Index ) is { } parent && SourceParagraphKeys.CompatibleMerge( document.Elements, parent, first.Element, second.Element ) ? second : null;
+        return document.Parent( first.Index ) is { } parent && ParagraphJoin.CompatibleMerge( document.Elements, parent, first.Element, second.Element ) ? second : null;
 
         static bool Joinable( HeuristicTextBlock block ) => block is { RunningText: true, IsLine: true, IsBlank: false, HasOpaqueMarkup: false };
     }
@@ -46,7 +46,7 @@ internal static class HeuristicMarkup
 
             if ( source.AsSpan( offset ).StartsWith( "</" ) )
             {
-                var tagEnd = SourceFormatting.TagEnd( source, offset );
+                var tagEnd = SourceXml.TagEnd( source, offset );
                 kept.Append( source, offset, tagEnd - offset );
                 offset = tagEnd;
                 continue;
@@ -147,7 +147,7 @@ internal static class HeuristicMarkup
         {
             if ( source[ offset ] == '<' )
             {
-                offset = SourceFormatting.TagEnd( source, offset ) - 1;
+                offset = SourceXml.TagEnd( source, offset ) - 1;
             }
             else if ( !HeuristicDocumentModel.IsXmlSpace( source[ offset ] ) )
             {

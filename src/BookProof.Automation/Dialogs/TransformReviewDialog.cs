@@ -21,10 +21,9 @@ public interface ITransformReview
 /// rather than changes, such as structure detection (#453), lists what its preview selects in the source, offers no decision
 /// and returns the options it previewed.
 /// </summary>
-public abstract class TransformReviewDialog<TSelection> : DialogView, ITransformReview
+public abstract class TransformReviewDialog<TSelection> : OperationDialogView<LatestOperation>, ITransformReview
     where TSelection : class, ITransformSelection<TSelection>
 {
-    private readonly LatestOperation _work = new();
     private readonly Button _accept, _reject, _acceptAll, _rejectAll;
     private readonly TextBlock _status = new()
     {
@@ -240,7 +239,7 @@ public abstract class TransformReviewDialog<TSelection> : DialogView, ITransform
     /// <summary>Runs the rules over copies of the Revision; a refusal is shown with its reason and the book is never changed.</summary>
     private async Task DryRunAsync()
     {
-        var running = _work.RunAsync( RunRulesAsync );
+        var running = Operation.RunAsync( RunRulesAsync );
         ShowReview();
         await running;
         PreviewEnded();
@@ -308,13 +307,13 @@ public abstract class TransformReviewDialog<TSelection> : DialogView, ITransform
             ListChanges();
         }
 
-        _status.Text = _work.IsRunning ? PreviewRunning
+        _status.Text = Operation.IsRunning ? PreviewRunning
             : _refusal ?? ( Selection is null ? PreviewRequired
             : !current ? PreviewStale
             : SummaryNote is { } note ? ControlsText.Format( AutomationText.TransformDryRunNote, Summary, note )
             : Summary );
         _status.Classes.Set( StudioClasses.FileError, _refusal is not null );
-        var reviewing = current && !_work.IsRunning;
+        var reviewing = current && !Operation.IsRunning;
         _acceptedCount.Text = reviewing && ReviewsChanges ? ControlsText.Format( AutomationText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
         _accept.IsEnabled = _reject.IsEnabled = chosen;
@@ -394,15 +393,4 @@ public abstract class TransformReviewDialog<TSelection> : DialogView, ITransform
         .Replace( "\n", AutomationText.TransformLineBreakMarker, StringComparison.Ordinal )
         .Replace( "\t", AutomationText.TransformTabMarker, StringComparison.Ordinal )
         .Replace( SourceCharacters.NonbreakingSpace.ToString(), ControlsText.NonbreakingSpaceMarker, StringComparison.Ordinal );
-
-    /// <summary>Closing abandons the dry run in progress.</summary>
-    protected override void Dispose( bool disposing )
-    {
-        if ( !IsClosed )
-        {
-            _work.Dispose();
-        }
-
-        base.Dispose( disposing );
-    }
 }

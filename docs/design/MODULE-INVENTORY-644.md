@@ -12,6 +12,236 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Proofing settings and source exclusions (#680)
+
+Proofing owns the ten settings editors, their dialog workflows and the
+matching rules for dictionary terms, ignored diagnostics and disabled
+checks. It merges and splits source exclusions and checks fingerprints
+before using them. WorkspaceModel retains the persisted proofing records so an edition
+without Proofing can still reopen the project.
+
+The window provides live source snapshots, the cancellable edit queue,
+dialog presentation and protected file access through IProofingSettingsHost.
+Proofing checks the project again after an editor or file picker returns.
+The personal dictionary stays independent of the project dictionary.
+Changing the active revision must discard a pending project edit.
+
+ProofingReview runs manual checks, live draft checks and OCR inspection.
+It owns the published queue, its filters, next and previous navigation,
+and the scope and confirmation of ignore rules. A superseded scan cannot
+replace the current results. The host provides the active editor snapshot,
+window lifetime, dialog presentation and the final Code or Design selection.
+Proofing handles typed boundaries and language fallback. The host supplies
+editor access and detects input method composition.
+
+## Full and Reading ownership decisions (#644, #671, #699)
+
+At `76caf97c` the edition selects the dependency set. Both Full hosts import
+[StudioModules.targets](../../src/BookProof.App/Startup/StudioModules.targets).
+Keep PrintModel there for print setup, preparation and the Print workspace.
+The [Reading manifest](../../build/editions/Reading.targets) selects twelve
+runtime packages including Ribbon. Its dependency closure excludes PrintModel,
+Print, Preparation and PdfEvidence. A platform that builds PdfEvidence need
+not install it in Reading. Platform support for a native renderer still
+requires a check on that platform.
+
+Keep `PrintRibbonPlacement` and its group layout in PrintModel. Workspaces.Print
+adapts the placement to the generic control in Ribbon.Contracts. The Full host
+renders it. Adding print types to the shared contract would expose print
+semantics to every reader. Keep the renderer migration under #658.
+[EditionBoundaryTests](../../tests/BookProof.Build.Tests/EditionBoundaryTests.cs)
+checks the reader list and every runtime edge against the registry. Package
+omission in published artifacts remains a separate check under #671.
+
+| Concern from the handoff | Owner and integration point |
+| --- | --- |
+| Language editing | SourceEditing owns its dialogs and SourceContextMenu. Proofing owns its language preferences and publishes through Findings. |
+| Book preparation | Preparation owns headless operations. UI consumers supply progress and present the results. |
+| Shared typography | DocumentSurfaces owns StylePresentation and FontCatalog. PrintModel owns font handling for printed output. |
+| Review search | Review owns CorrectionPanel and ChangeDescriptions. The Full host wires the change label and ReviewAnalysis into DocumentPlaceSearch so Navigation can stay independent of Review. |
+| Layout | Each package declares its own dialog geometry in its theme. Shared controls and host dialogs use StudioLayout.axaml. Saved sizes take precedence over defaults. |
+
+## Stable dependencies and optional behavior (#643, #645–#652)
+
+Core supplies document locations, selections and a small set of shared value
+helpers. Its project has no module, package or generator references. The
+Core suite checks this boundary and rejects embedded resources. A new
+feature puts its messages and policy in its own package.
+
+The original Core document services row spans several technical packages.
+The [registry](../../build/modules.json) tracks the direct dependencies and
+the functional owner of each package. The following boundaries supersede the
+original folder inventory for these responsibilities.
+
+| Package | Responsibility |
+| --- | --- |
+| PortableStorage | Protected output paths, atomic file writes and JSON collection converters |
+| Markup | HTML, EPUB and CSS vocabulary and grammar |
+| BookModel | Book resources, EPUB loading and export, document sources and snapshots |
+| Projection | Text projections, anchor resolution and page mapping |
+| TextComparison | Read-only text alignment, token differences and change fingerprints for navigation and review |
+| ReviewEngine | Review decisions, replacement commands and revision matching for editing sessions |
+| SourceModel | Source transformations, text offsets, inline formatting and language tags |
+| Validation | Inspections, profiles, edit conformance and validation reports |
+| WorkspaceModel | Layout state, preferences, annotations and reading positions |
+| Projects | Editing sessions, undo, draft transactions and the project envelope |
+
+A feature prepares a change and the session validates and commits it as one
+operation. Unknown project data must survive when the feature is absent
+(#650, #671). The host registers optional document style policy and review
+matching. Composition owns module discovery, session lifetime and command
+dispatch. It uses the Generators analyzer and has no Core dependency.
+
+| Requirement | Existing extension point | Owner |
+| --- | --- | --- |
+| Open and retire session state (#634, #648) | `ISessionParticipant<TSession>` | Feature module, disposed with its session |
+| Supply a workspace, menu, panel or ribbon (#411, #429, #647) | `WorkspaceDescriptor`, `MenuPlacement`, `PanelDefinition`, `WorkspaceRibbonFactory` | Installed workspace or feature |
+| Route by selection or document (#440, #636, #652) | `IStudioContentCommand`, `DocumentCommand<TContext,TInput>` | Provider for the supported capability |
+| Add view actions (#434, #655, #671) | `IPresentationCommands` in DocumentSurfaces | Surface and Reading providers, bound per window |
+| Add references, proofing or print settings (#415, #605, #680) | Feature-owned stores, scoped participants and versioned project extensions | Owning feature, with round-trip coverage when omitted |
+
+For example, `ReadingModule` contributes settings and schemes while
+`DocumentSurfacesModule` contributes fit width. Each window resolves all
+installed providers and supplies current presentation callbacks. A provider
+must not capture a window in a singleton. A duplicate handler fails during
+registration. Removing Reading leaves the surface action available.
+This works in a statically linked, trimmed edition. Loading external desktop
+assemblies remains a separate decision under #674.
+
+After the Core extraction the registry contains 61 technical packages.
+Removing 17 direct production references, including all 12 workspace
+projects, leaves 41 direct Core dependencies in the combined test and
+production graph. Publishing still tests with shared document fixtures.
+Following reverse dependencies including tests reaches 57 packages from
+Core, 35 from Composition, 16 from TextComparison, 7 from StyleEngine and 6 from ReviewEngine,
+counting each owner. The review-transactions contract tests revision identity
+and undo after EPUB moves, search replacements, style changes, page markers
+and review corrections against the combined packages.
+Changing review commands invalidates the contract while
+leaving the EPUB navigation and style engine builds reusable.
+These counts describe the potential impact of a change. Cache hits and
+parallel scheduling determine the actual elapsed time.
+
+The document-design contract owns four Design scenarios using shared EPUB
+fixtures, draft application, projection and export. Seven document-only cases
+run in DocumentModel. Both sets retain Linux and macOS coverage. With a cold
+cache DocumentModel can start in wave 5 instead of 7. The longest dependency
+chain spans 10 packages instead of 11 (#667).
+
+## Edition and editor dependencies (#651, #654, #656, #671)
+
+The generated Reading composition includes Core, Composition, UI, Preferences,
+Shell, DocumentSurfaces, DocumentNavigation, EpubNavigation, Ribbon.Contracts, Ribbon.Session,
+Ribbon, Reading and Workspaces.Reading. It also includes PortableStorage,
+BookModel, SourceModel, Projects, WorkspaceModel, Markup, Validation,
+Projection, TextComparison and DocumentModel. The reader uses
+text alignment without ReviewEngine and displays documents without the
+StyleEngine editing package. Its contract checks the package list,
+output assemblies, profile paths, opening, search and bookmarks. The edition
+manifest selects the profile directory. Shell applies that directory to
+appearance, language and recent files. Feature packages use IWorkspacePreferences
+to locate their own files without depending on the Shell implementation.
+
+DocumentSurfaces supplies book tabs, shared view state and flowing text.
+EditorSurfaces adds linked Code and Design panes, the split preview and the
+synchronization followers. It owns the AvaloniaEdit dependency for those panes.
+Formatting uses that package. Reading omits it and SourceEditing.
+
+In the editing composition, `ActiveDocument` changes the active side, resource
+and editor together. `DocumentColumns` determines visible source order and
+which dividers separate two books. `ReadingPositions` restores reading anchors
+before linked selections. A structural edit captures positions before the
+rebuild. A draft edit uses the latest caret already recorded by the editor.
+
+Shell composes navigator and bottom tool tabs by their persisted IDs.
+It also manages the reading snapshot during dock moves, ribbon selection
+and expansion, and command button lifetimes. Studio supplies the installed
+controls, the active session and the native window events. Desktop and
+SingleView still compile the Studio adapters separately.
+
+## Host boundary for Full and Reading (#645, #647, #651, #671)
+
+The Full edition manifest generates 17 common module registrations, 12 workspace
+layout registrations and three feature registrations. All 32 constructors
+belong to packages. Only the host adapters for live tabs, dialogs and credentials
+are wired by Studio. Modules contribute menus and tool panels through
+Ribbon.Contracts. Shell uses the installed pane IDs to construct toggle aliases
+and register docking commands. Ribbon renders standard controls from the
+catalog supplied at startup. The Reading contract fixes the allowed panels to
+history, bookmarks and annotations and checks the three available tabs.
+
+## Command and session ownership after extraction (#646, #648, #651, #655)
+
+The host binds installed commands to one router. The declaration, validation
+and action live with the owning package. App still contributes native window
+actions and the remaining literal rows in `StudioCommandCatalog`. Use the
+[command matrix](workspaces-v17/command-matrix.md) for the current mapping.
+The original counts later in this inventory describe the migration baseline.
+
+Formatting, RichContent, SourceEditing, DocumentSurfaces and Review implement
+`IEditorCommandSource`. The host collects the installed providers once and
+refreshes their placements when the editor changes. This includes controls
+outside the searchable palette. The router separately tracks commands that
+follow book, draft and selection changes. The Full GUI suite compares the
+editor IDs with the pre-extraction set and rejects duplicate contributions.
+
+| Interaction | Package responsibility | Adapter responsibility |
+| --- | --- | --- |
+| Open, save, replace or close a project | Shell checks the active session, pending writes and the revision after confirmation | File pickers, storage access and window handover |
+| Export a validation report (#681) | Findings rechecks availability after the picker, protects inputs, captures the report and confirms a successful write only for the same session | Supply the native picker, current input paths, shared write gate, storage and status display |
+| Navigate a book | Navigation owns contents history and note traversal. Reading follows page markers and clean view | Open the target and report the current reading position |
+| Split, float or annotate a pane | DocumentSurfaces owns pane transitions and ink mode. EditorSurfaces supplies linked editor selections | Place native windows and relay the active document |
+| Change type or check spelling | Formatting owns font actions. Proofing publishes only current results | Present the selection and refresh command availability on publication |
+| Review differences (#656) | Review owns status filter choices and the ordered decision menu. Ribbon renders shared list menus and reads availability on opening | Supply the active changes panel, refusal reason and window lifetime |
+
+The session replacement test follows the original 22 background operations.
+Six fields remain in StudioWindow. Seven operations receive explicit reset
+calls in their packages. The session scope disposes the Find and draft review
+participants. Seven operations belong to longer-lived owners, including
+recovery, print output and account access. Completion has its own operation,
+independent of the source-changing command slot.
+
+## Optional publishing dashboard (#662, #683)
+
+Full includes the dashboard by default. Setting `BookProofIncludePublishing=false`
+excludes both Publishing and Workspaces.Publishing from the two Studio hosts.
+The readiness dialog, its command and the contributed panel leave the composition.
+An old panel shortcut receives the normal missing-panel reason. EPUB export still
+uses the file host. The single-view integration check opens the demo with those
+assemblies and the dashboard translations absent. The independent
+`BookProofIncludePublishingWorkspace=false` switch removes only the layout.
+
+## Block editing (#678, #650, #667)
+
+`BookProof.BlockEditing` is the headless XHTML engine shared by Design
+and the rich content commands. Both a break in an empty nested list item
+and the Outdent command use the same list implementation. The block and
+list tests run with it. EditorSurfaces keeps the live range controller
+and RichContent owns the list command bindings. Neither needs the other
+package's user interface.
+
+## Notes and indexes (#678, #650, #667)
+
+Rich content has a headless `BookProof.Notes` package for editing reciprocal
+footnotes, endnotes and indexes. It uses Core's revision transactions and
+XHTML selection mapping. Print reads the same index targets, dropped locators
+and collation without bringing in the RichContent dialogs. The note editor,
+removal, numbering, endnote and index suites belong to `BookProof.Notes.Tests`.
+Navigation lists notes and broken references from the committed book. It also
+owns the resource tree, contents filter, breadcrumbs and history (#581).
+
+## Typography domain (#677, #650, #667)
+
+The Formatting area has a headless package, `BookProof.Typography`, and a
+presentation package, `BookProof.Formatting`. The headless package owns
+author-character insertion, quote pairing, punctuation, text transformations,
+transliteration, OCR diagnostics and their previews. It depends on Core for
+text ranges, shared script and language primitives, preferences and change
+records. Preparation, Proofing, Automation and Formatting use the same rules.
+Document-only tests run in `BookProof.Typography.Tests` without Projects,
+Validation or the session fixtures. `BookProof.Formatting.Tests` exercises
+draft undo, export and preference persistence with a live session. The workspace layout is optional.
+
 ## Reviewed state
 
 | Item | Value |
@@ -85,11 +315,11 @@ exact member counts, and are context rather than targets.
 | `tests/BookProof.Tests` | net11.0 | Core and Print suite (144 files, 27.7k lines) | Core, Print, Generators | Microsoft.CodeAnalysis.CSharp | — |
 | `tests/BookProof.App.Tests` | net11.0 | Headless GUI suite (209 files, 34.9k lines) | App | Avalonia.Headless | — |
 | `tests/BookProof.SingleView.Tests` | net11.0 | Single-view checks | SingleView (and two linked App test files) | Avalonia.Headless, Avalonia.Skia | — |
-| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics` | net11.0 | Localization catalogs; token and style tool | Core / none | — | — |
+| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics`, `tools/BookProof.CodeStyle` | net11.0 | Localization catalogs, metrics and formatting | Core / none / none | — | — |
 
 `BookProof.slnx` contains Core, App, Generators, Print and the two main test
 projects. The single-view projects are built by path (TD-45).
-`tests/ci/test_architecture.py` already enforces three rules: Core references
+`ProjectPolicyTests` enforces the following rules. Core references
 no UI or native rendering package, every generator edge is analyzer-only, and
 no source folder has more than 12 files.
 
@@ -134,7 +364,7 @@ unneeded implementations and native assets rather than hide buttons".
 | Built-in workspaces | 12 (Edit, Compare, Reading, Print, Structure, Review, Publishing, Styles, References, Accessibility, Automation, Designer), plus user-defined custom workspaces | `BookProof.Workspaces.*` and `Core/Workspace/Surfaces/WorkspaceCatalog.cs` |
 | Ribbon tabs | 26 (`StudioRibbonTab`) | `Core/Workspace/WorkspaceTabs.cs` |
 | Catalog commands, literal | 352 IDs. 83 have no placement, 6 are composed at run time from a prefix, and every one is named by a test | `scripts/command_matrix.py` |
-| Catalog commands from tables | 12 table-editing and 8 validation-category definitions, including the reset command (`TableEditingCommands`, `ValidationCategoryCommands`) | included in the 372 IDs in the command matrix (#646) |
+| Catalog commands from tables | 12 table-editing and 8 validation-category definitions, including the reset command (`TableCommands.Actions`, `ValidationCategoryCommands`) | included in the 372 IDs in the command matrix (#646) |
 | Print ribbon commands | 103 IDs registered from Core `PrintRibbons.Commands`, outside the catalog | `Core/Print/PrintRibbons.cs`, `Studio/Print/StudioWindow.PrintSettings.cs` |
 | Command prefixes | 21 `RegisterPrefix` families (fonts, styles, colors, layouts, recent files and others) | `rg RegisterPrefix` |
 | Router IDs in total | about 475 (352 + 20 + 103), plus prefix families | derived; **unverified at run time** |
@@ -432,6 +662,13 @@ mode's default without deleting the saved value. The shared audit
 command remains available in Review. Custom workspaces are user data
 based on these layouts and keep their own tabs and filters.
 
+The Ribbon.Session package owns the live panel bindings and search providers
+that need an editing session (#643, #647). The portable layout contracts have
+no Projects dependency. Session edits now reach 33 packages instead of 40.
+The Print workspace uses only portable PrintModel fixtures. Projects owns
+the three snapshot and pane persistence cases (#667). Changes to a session
+leave all 12 workspace layout packages reusable.
+
 The shared UI package `BookProof.Module.Ribbon.Contracts` supplies
 portable page, section and item descriptions. The renderer and workspaces
 that contribute pages depend on these contracts. The original Ribbon
@@ -487,7 +724,7 @@ never breaks the UI).
 
 | Module (proposed package) | From units | Extraction owner | Required | Optional | Provides (contracts and capabilities) | Platform capabilities | Editions |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Core document services** (`BookProof.Core`, existing) | Core shared folders | MOD-07 #650 | Generators (analyzer) | — | `Book`, `EditingSession` transactions and Undo, project format and extension data, validation needed for save and export | none | all |
+| **Core document services** (Core, BookModel, Markup, PortableStorage, Projects) | Core shared folders | MOD-07 #650 | Core has none. See the registry for each package. | Document style policy and review matching | Document locations, book resources, editing transactions, undo and project persistence | none | all |
 | **Module contracts** (new, no Avalonia) | — | MOD-02 #645, MOD-03 #646, MOD-05 #648, MOD-09 #652 | Core | — | Module descriptor, command definitions and handlers, document capabilities, session participants, typed notifications, background-work and idle registration | none | all |
 | **Shared UI** (new) | `shell` (themes, controls, dialog primitives, icons, localization infrastructure) | MOD-06 #649 | Contracts | — | Avalonia controls, `StudioClasses`, `StudioLayout`, dialog base, catalog generator | Avalonia, SkiaSharp, HarfBuzz | all |
 | **Shell** (new) | `shell` minus Shared UI, plus `session` | MOD-04 #647, MOD-05 #648, MOD-08 #651 | Contracts, Shared UI, Core | every feature, only through contributions | Workspace host, ribbon and palette, docking, status, command router, session host (open, save, recovery, history, drafts) | Windowing, storage, clipboard, preferences, crash reports | all |
@@ -646,7 +883,7 @@ at 34 tokens per line. Only References and Zotero change package version.
 The Formatting package owns the per-view queue for #233 (`1dbdf996`).
 It registers the session participant introduced in `c30f79b4` in both
 hosts, regardless of the optional Styles workspace. Studio supplies the
-configured delay and the editor dispatcher. Core owns the draft and the
+configured delay and the editor dispatcher. Projects owns the draft and the
 transaction. Formatting has no dependency on Avalonia or an editor.
 
 Each keystroke gets its own quiet period. A new revision invalidates
@@ -793,8 +1030,8 @@ order of the Plan and Run groups.
 
 The separate `BookProof.Workspaces.Automation` package supplies the tab and
 its layout. Omitting that workspace leaves the project data intact. The host
-owns pickers, panel controls and localized status. Core owns the plan file
-format, revision checks and the single undoable Apply transaction. The
+owns pickers, panel controls and localized status. Preparation owns the plan file
+format. Automation checks the revision. Projects commits Apply as one undoable transaction. The
 independent `BookProof.Automation.Tests` host exercises the lifetime contract.
 `GuiSuite.AutomationWorkspace` covers the controls and project round trip.
 
@@ -926,7 +1163,7 @@ snapshot, render and PDF inspection path against both locked packages.
 StudioWindow and its native workflow suite remain integration-owned.
 
 The table records changes to fingerprints when substituting one file hash in
-the tracked inputs to `scripts/module_build.py plan`. It measures selection
+the tracked inputs to `node scripts/module-plan.cjs`. It measures selection
 and evidence reuse. The same integrated workflow can still run after each of
 these changes.
 
@@ -1164,12 +1401,12 @@ took 455 seconds. Qodana ran for 132.86 seconds on production code and
 62.75 seconds on tests. Executing all eight checks against the package
 took 1.43 seconds. These measurements describe the observed jobs and
 include runner variability. The remaining 22 packages needed no new
-inspections. Use `scripts/module_timings.py --split-scopes` with the saved
+inspections. Use `node scripts/module-timings.cjs --split-scopes` with the saved
 job records and logs to reproduce the matrix and phase measurements.
 
 ### Tracking the cost of a shared dependency
 
-The preparation summary from `python3 scripts/module_report.py scope`
+The preparation summary from `node .github/actions/verification-summary/ownership.cjs`
 counts packages without downstream consumers. For each shared package
 it reports how many versions change when an input belongs exclusively
 to that package. The total includes the producer and counts each direct
@@ -1186,7 +1423,7 @@ actual package provenance separately.
 
 ### Tracking the remaining application code
 
-The preparation job and `python3 scripts/module_report.py scope` count the
+The preparation job and `node .github/actions/verification-summary/ownership.cjs` count the
 tracked C# sources outside registered packages. At `f3839b32` the 54,166
 nonblank application lines include 25,697 in Studio, 10,859 in Dialogs,
 16,116 in other desktop folders and 1,494 in the desktop project root,
@@ -1273,7 +1510,7 @@ falls from 28 to 24 tokens per line. Only Findings changes version.
 
 ### Tracking the split in each build
 
-Run `python3 scripts/module_report.py scope` to reproduce the Actions
+Run `node .github/actions/verification-summary/ownership.cjs` to reproduce the Actions
 preparation summary. When registering an application package, add its ID
 to the corresponding `functional_owners` entry in `build/modules.json`.
 The list follows section 5. Several producers can serve one owner. The
@@ -1282,15 +1519,15 @@ counts that owner once. Platform heads, the generator and tests contribute
 no additional owners. The mapping is outside the package build inputs.
 
 When a producer or dependency changes, regenerate the Actions jobs with
-`python3 scripts/module_matrix.py workflow --write` and stage the workflow
+`node scripts/module-matrix.cjs --write` and stage the workflow
 alongside the registry. Before pushing, run both preparation checks and
 the matrix tests together. A valid plan alone can still leave a producer
 out of the workflow, as happened with Navigation in run 1328.
 
 ```sh
-python3 scripts/module_matrix.py workflow &&
-python3 scripts/module_build.py plan &&
-python3 -m unittest discover -s tests/ci -p test_module_matrix.py
+node scripts/module-matrix.cjs &&
+node scripts/module-plan.cjs &&
+node --test .github/actions/verification-summary/module-*.test.cjs
 ```
 
 The preparation summary lists the areas and layouts that still lack
@@ -1421,10 +1658,12 @@ when Lexicon is absent. Reading has no dependency on Lexicon.
 
 Print supplies one `RibbonPage<PrintRibbonLayout>` for each setting group.
 The page carries the layout the inspector follows. Each visual group
-preserves the large actions and compact rows of the Core registry.
-Studio binds each `RibbonControl<PrintRibbonPlacement>` to its existing
-field or command, including the disabled reason, tooltip and accessible
-name. The workspace package requires neither Avalonia nor the print engine.
+preserves the large actions and compact rows defined in PrintModel.
+Studio passes each `RibbonControl<PrintRibbonPlacement>` to PrintSetup.
+Its per-window `PrintRibbonView` selects a field or button, applies the accessible
+name and explains disabled commands and settings the engine ignores.
+The host supplies button factories, placement tracking and shortcut text.
+The workspace package requires neither Avalonia nor the print engine.
 Omitting it removes the five pages and leaves the command router intact.
 
 Compare supplies Sources, Comparison, Typography, Changes, Review and
@@ -1557,8 +1796,16 @@ owning thread, keeps invalid drafts available to raw search, and skips
 them for rendered search. Outline matching runs on immutable inputs
 without copying a book's image and font resources. The host still owns
 the rendered search queue, result presentation and editing operations.
-The remaining migration of Find, indexing and cross-workspace history
-is tracked in #684.
+
+The shell opens the palette, runs commands and supplies the installed
+provider stream. Navigation owns the document query and the lifetime
+of its results. A provider failure preserves completed groups only in
+the originating session. Find and Search Everywhere both resolve a
+comparison row again after moving focus to Changes. Only Search
+Everywhere can clear the Changes text filter to reveal a hidden row.
+The editor supplies replacement preview and undo independently, so a
+read-only host can navigate without installing an editor. See #684
+for the remaining indexing and cross-workspace history checks.
 
 Against `90fc174f`, the affected host files fall from 3,087 to 2,021
 syntax tokens and 366 to 247 code lines. Their 95th percentile falls
@@ -2069,7 +2316,7 @@ query. Before committing it, Review also checks the current targets. A
 skipped item can leave the pending queue without changing the filter name.
 The old approval cannot accept that item. File approvals compare only the
 chosen file's visible changes. The explicit whole-book action still works
-with an empty filtered list. Core owns the transaction and its undo step.
+with an empty filtered list. Projects owns the transaction and its undo step.
 
 The host reads controls, presents the confirmation dialog and restores
 focus and navigation after an action. Review and Synchronization share
@@ -2266,7 +2513,8 @@ RichContent declares twelve table commands and registers them on the
 shared editing router. Insert and Caption open a dialog. The other ten
 prepare a Core transform for the current view. The same declarations
 drive the palette titles and the operation choices in the table dialog.
-Studio translates the keys, captures the selection and applies the
+RichContent resolves each title in the current interface language. Studio
+uses the same actions to refresh editor commands and applies the
 result to the draft. Delete Table retains its own confirmation.
 
 The active participant and editing permissions are checked before the
@@ -2435,12 +2683,37 @@ and exact bindings. The window supplies the operation that selects the
 panel. The matrix checks both the binding loop and the host registration.
 The Source editor keeps its own Find shortcut scope.
 
+### Workspace templates (#647, #432)
+
+Register a localized `CustomWorkspace` as a singleton in the contributing
+module. Studio offers installed templates in ordinal ID order after the
+built-in choices. Each template uses the existing workspace's editor and
+session. Its tabs, groups, commands and optional layout come from the same
+validated format as a portable workspace. Each available template has an
+exact `workspace-template:<id>` command. Duplicate IDs fail composition
+and a missing base removes the template from both picker and router.
+
+Opening a template leaves the person's saved list alone. Customizing it
+starts a separate definition with a fresh ID. A saved workspace uses its
+own command namespace even when its ID matches an installed template.
+
 ### Optional dock panels and saved layouts (#647)
 
-Each additional dock slot has at most one `PanelDefinition` with a
-localized title. The ten slots follow the project's persisted panel IDs
-and default regions. The host still constructs the stateful document
-controls. Features register `PanelPlacement` actions independently, ordered
+The ten built-in slots keep their project IDs and regions. A new panel
+supplies a stable `module-` ID, a default docking region and a localized
+title. Register a `PanelDefinition<PanelHost<INameScope, Button>, Control>`
+as a singleton `PanelDefinition` from the feature's module. Its factory
+receives the window's name scope, command button factory and accessors for
+the current session and draft. Return a fresh control and an optional
+workspace refresh callback. This path requires no new Studio branch,
+workspace edit or Core declaration.
+
+A feature needing a specialized editor can bind a typed adapter per
+window. Duplicate bindings and missing contexts for installed views fail
+with the panel ID. An action-only definition needs no adapter. An omitted
+feature requests no services and creates no controls.
+
+Features register `PanelPlacement` actions independently, ordered
 by number and then ordinal command ID. The same command can appear on
 several panels. Duplicate placements in one panel fail composition.
 
@@ -2499,6 +2772,40 @@ with Findings. The owner decides (open question 1).
   contracts, Avalonia and SkiaSharp. It needs native-asset resolution per
   RID. It adds a trust and signing surface. MOD-30 (#674) evaluates it as a
   separate opt-in profile.
+
+#### Desktop evaluation (#674, 2026-12-16)
+
+The [FR17-TEST catalog](https://github.com/VasoliChatGPTOrg/FR17-TEST/blob/ccd5e2fc012e04655ef90ed78cb611d4ba12f6df/src/FineReader.App/Modules/ModuleCatalog.cs)
+loads an ordered list of module folders and discovers one exported implementation
+per assembly. Its [load context](https://github.com/VasoliChatGPTOrg/FR17-TEST/blob/ccd5e2fc012e04655ef90ed78cb611d4ba12f6df/src/FineReader.App/Modules/ModuleLoadContext.cs)
+shares the host assemblies, then earlier module assemblies, then resolves private
+dependencies and native imports from the module's deployment. Linked targets
+disable folder discovery. That design makes it possible to add a desktop
+workspace after installation at the cost of a second distribution profile.
+
+BookProof keeps linked constructors for every head. The NuGet graph already
+provides versioned delivery and optional features. Loading by simple assembly
+name would allow an earlier dependency to control the type identity seen by a
+later module. Composition, Avalonia, shared document types and native rendering
+libraries must be consistent in the process. Separate load contexts cannot
+isolate untrusted code or guarantee that two native versions coexist safely.
+
+A future desktop profile would need an explicit owner decision, a signed
+manifest of permitted packages and hashes, a compatible shared API version,
+a per-RID native dependency check and restart-only activation. Reject missing,
+unexpected or incompatible modules before activating the workspace. Test
+private managed dependency conflicts and native resolution on each supported
+RID. Preserve the default single-file executable and never scan writable user
+folders at startup.
+
+The [Windows x64 preview 0.3.0.854](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/windows-test-0.3.0.854)
+was 71,869,125 bytes at `430a8190`. This historical prerelease predates the
+extraction. The original run has expired. The Windows x64 and x86 jobs now
+record executable bytes and elapsed milliseconds from launching the isolated
+executable through `--verify-distribution` and exit in the step summary.
+This includes bundle extraction and verification. No measurement of time to
+the first interactive window or comparable folder-profile build is available.
+Do not infer a startup improvement from the package count.
 
 ### ADR-4: One transactional session; feature domain logic out of `EditingSession` partials
 
@@ -2652,9 +2959,8 @@ before its code can leave Core and App.
   `IStudioDialogs` in App. The smallest shared UI set is about 1,010
   lines: `StudioDialog`, `StudioControls`, `StudioClasses`,
   `StudioLayout` and `EventWork`.
-- `Themes/StudioClasses.cs` is pinned to App by AGENTS.md and
-  `tests/ci/test_architecture.py` (TD-30 #529). Moving it is a
-  specification change that needs the owner's approval.
+- The shared UI package owns `Themes/StudioClasses.cs`.
+  `StudioPolicyTests` verifies its selectors, markers and prefixes (TD-30 #529).
 
 **Size.** The App side is 35 files and 3,638 lines that use 77
 `StudioWindow` members. 280 of 3,699 `UiText` entries are read only by
@@ -2804,7 +3110,9 @@ only they raise moved to `FormattingText`. The check of the removal
 | `BookStyles`: `NamedStyle`, the catalog, validation and the named-styles stylesheet (`Save`, links) | direct formatting validates through it, inspection reads the approved classes, and designs and the library write through it: it is the storage kernel |
 | `ApplyStyleAsync`, `ModifyStyleAsync`, `RetagParagraphsAsync`, paragraph and character properties on `EditingSession` | Core's own history, persistence, resource and workspace tests use them as the representative revision edit; moving them needs those tests reworked first |
 | `Editing/DirectFormatting` | images and the preparation heuristics format through it too |
-| `Editing/Optimization` (step 9) | the kernel normalizes generated styles after each direct-formatting edit and on draft commit, and the preview stages drafts on a book snapshot inside the session; it needs a transaction seam that returns file transformations before it can move |
+| `Editing/Optimization` (step 9) | Direct formatting and draft commits share the generated CSS normalization kernel. Formatting now owns explicit optimization and background draft cleanup. |
+
+**Step 9 update (#677, #650).** Formatting chooses the scope, prepares the preview, suggests named styles and applies approved changes. It owns the background cleanup policy and the optimization tests. Core exposes private revision previews and transactions that return source offset maps. A revision stamp checks the session, book and drafts before adoption. Background cleanup folds into the latest draft history entry. The host still coordinates editor focus, selection and viewport restoration.
 
 The shared test fixtures gained the helpers both test packages use
 (`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). Step 5
@@ -2924,12 +3232,18 @@ properties to change left the window partials
 direct paragraph formatting, updating a named style from the selection
 and creating a style from it. The window implements
 `IParagraphPropertyHost` (the edit queue, the command refusal, the
-captured paragraphs and the one paragraph transaction) and
+captured paragraphs and expected failure handling) and
 `IParagraphPropertyDialogs` in its Formatting adapter. The
 `paragraph-properties` identity is `ParagraphPropertyWorkflows.PropertiesCommand`.
 The dialog checks that never needed the window left the application's GUI
 suite for the package tests; the application keeps the checks that run a
 command through the window.
+
+Formatting registers alignment, retagging, spacing, page breaks and the
+properties dialog. It resolves the selected block range and completes
+each transaction through BookStyleTargets so a late result cannot
+replace a newer paragraph selection. The host supplies the live source
+model and displays expected workspace errors.
 
 Step 8d is delivered. The last four Formatting dialogs left the
 application as dialog views: the custom palette prompt, the book design
@@ -3144,9 +3458,9 @@ the view in `DialogViewWindow`. The checks that build a workbench dialog
 without the window (reference usage, locators, source coordinates,
 edition comparison) can move to the package suites once those have a
 headless dialog fixture; they stay in the application suite for now.
-`tests/packaging/test_zotero_edition.py` checks that no host compiles the
-dialogs and that the provider's dialogs ship in the Zotero package; its
-two edition builds are what caught command titles that had left the host.
+`tests/BookProof.Build.Tests/DesktopEditionTests.cs` checks that no host compiles the
+dialogs and that the provider’s dialogs ship in the Zotero package. The
+SingleView edition tests also exercise command titles that have left the host.
 
 ### Transform, proofing and typography dialogs move (#649)
 
@@ -3540,6 +3854,43 @@ contract suites share. Two checks of other packages used one print type
 each for half of an assertion; each keeps its own half and the print
 suites keep the other (see the runner notes).
 
+### Print interface move (#700, #658)
+
+`BookProof.Module.PrintSetup` belongs to the existing Print area. The shared Studio manifest supplies
+its controls, layout defaults and captions even when the Print workspace is omitted. It consumes the
+headless PrintModel and the bounded PdfEvidence cache. The desktop engine and its PeachPDF dependency
+stay outside the shared interface. The single-view host retains its unsupported-engine adapter.
+
+The package owns the settings inspector, paper and cover pickers, findings, preview, command
+presentation and preflight view. The host supplies validated options, paper favorites, fonts and file
+selection. The shared UI owns command-key recognition, bitmap decoding and the four titles that
+print commands share with Automation dialogs. PrintSetup owns 538 catalog keys, including the names
+derived from the settings registry. Saved geometry keys stay unchanged.
+
+When a host rebuilds its layout, PrintSetup detaches the current preview from its old parent
+and queues a refresh without replacing the panel. It selects the preview toggles and the comparison
+command from the print bindings. Studio supplies the pane frame and applies the resulting command
+states through the shell router. The package test exercises all three parent types without a desktop engine.
+
+The package suite covers both Serbian scripts, dynamic labels, command bindings, history isolation,
+host layout overrides, preview limits and explicit consent for diagnostic book text. The existing
+desktop tests still check the native dialog and rendered output. Single-view checks cover an
+edition without the workspace. The remaining window coordination and output adapters are tracked
+in #581 and #658. See #699 for the separate PrintModel verification.
+
+### Publishing dashboard and readiness (#683, #600 and #465)
+
+The functional Publishing package owns the committed-book readiness report, check labels, action
+selection, cover preview, panel, dialog and geometry. The workspace layout stays independently
+versioned. Both hosts obtain the same dashboard through the studio manifest. The host supplies
+the active session, validation snapshot and installed commands. The package has no print engine,
+validation service or EPUB editor dependency. Absent corrections and output targets have no action.
+The existing export command still owns confirmation, draft handling and writes.
+
+The package suite runs the original Core readiness scenarios and a provider availability check.
+The App suite retains the publishing ribbon and dashboard interaction checks. A registry entry
+records ownership. Issue completion still requires the applicable GitHub checks.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member
@@ -3561,7 +3912,8 @@ suites keep the other (see the runner notes).
 
 ```sh
 # Commands (#471 matrix rows) and print ribbon IDs
-python3 scripts/command_matrix.py --check
+dotnet run --project tests/BookProof.App.Tests -c Release -- --command-catalog artifacts/commands.json
+dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix artifacts/commands.json --check
 sed -n '/Commands { get; } =/,/ById =/p' src/BookProof.Core/Print/PrintRibbons.cs | grep -oE '\( "[a-z0-9-]+"' | sort -u | wc -l
 
 # Projects and packages
@@ -3629,7 +3981,7 @@ first match wins.
   dialogs.
 - `richcontent`: Editing `TableEditing`, `ImageEditing`, `LinkEditing`,
   `ListEditing`, `Footnotes` and `Pages`, `Navigation/Notes`,
-  `NoteNavigation`, `Commands/TableEditingCommands`, `Dialogs/` Anchors,
+  `NoteNavigation`, `BookProof.RichContent/TableCommands`, `Dialogs/` Anchors,
   Notes, Tables, Images and Pages, `SourceLinkDialog`.
 - `structure`: `Studio/Structure/*` (except the references files),
   `Navigation/Contents`, `Navigation/StudioWindow.Explorer`,

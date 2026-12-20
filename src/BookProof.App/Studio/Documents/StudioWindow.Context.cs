@@ -1,6 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.Review.Localization;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
@@ -25,16 +23,8 @@ public sealed partial class StudioWindow
         {
             text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
-        _proofContext.Text = path ?? UiText.NoDocumentSelected;
-        UpdateSourcePanel();
-        _proofLanguage.Text = language ?? ControlsText.NotSpecified;
-        _proofSelection.Text = SelectedTextControl() switch
-        {
-            TextEditor editor => editor.SelectedText,
-            TextBox box => box.SelectedText,
-            SelectableTextBlock display => display.SelectedText,
-            _ => UiText.NoSelectedText
-        };
+        _sourceTool?.Refresh();
+        _proofingIssuesPanel?.ShowContext( path ?? UiText.NoDocumentSelected, language, ClipboardCommands.SelectedText ?? UiText.NoSelectedText );
         var drafts = Session.Buffers.Count( source => source.Modified );
         if ( drafts > 0 )
         {
@@ -59,9 +49,9 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
         QueueFind();
         UpdateZoomStatus();
-        UpdateSyncControls();
+        AlignmentMenu.Refresh();
         UpdateSourceColumnCommands();
-        QueuePositionStatus();
+        PositionIndicator.Queue();
     }
 
     private void UpdateSourcePositionStatus( string? path, SourceBuffer? buffer )
@@ -71,7 +61,7 @@ public sealed partial class StudioWindow
             !Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) || Session.BookFor( State.ActiveSide ) is not { } book )
             return;
 
-        var feature = SourceFeatures.GetValueOrDefault( editor );
+        var feature = CodeView.Tools.GetValueOrDefault( editor )?.Features;
         var ( text, detail ) = DocumentStatusText.Source( book, path, buffer, editor.TextArea.Caret.Line, editor.TextArea.Caret.Column, feature?.Truncated == true, feature?.AnalysisError );
 
         SourcePositionStatus.Text = text;

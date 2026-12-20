@@ -16,7 +16,8 @@ namespace Vipl.BookProof.Print;
 /// Issue #592 (license-aware embedding): it serves no font file of the book whose license forbids the PDF's subset
 /// embedding, and remembers every face the layout set text in, so the print can report an installed font whose license
 /// forbids it instead of claiming an embedding the license does not grant. A generic family the profile maps to a family
-/// the book itself brings is mapped once the book's font is added.
+/// the book itself brings is mapped once the book's font is added. Issue #567: a host without installed fonts hands it
+/// bundled fonts, which the generic families and the default family fall back to.
 /// </summary>
 internal sealed class BookRenderContext : PdfRenderContext
 {
@@ -38,20 +39,49 @@ internal sealed class BookRenderContext : PdfRenderContext
     private readonly ConcurrentDictionary<string, byte> _unavailableResources = new( StringComparer.Ordinal );
     private readonly ConcurrentDictionary<string, FontEmbeddingRights?> _bookFonts = new( StringComparer.Ordinal );
     private readonly ConcurrentDictionary<Typeface, byte> _usedTypefaces = new();
-    private readonly ImmutableArray<PrintGenericFont> _pendingGenericFonts;
+    private readonly Dictionary<string, FontEmbeddingRights?> _bundledFonts = new( StringComparer.OrdinalIgnoreCase );
+    private ImmutableArray<PrintGenericFont> _pendingGenericFonts = [];
 
-    internal BookRenderContext( BookSnapshot book, Uri documentBase, PrintStyles styles, ImmutableArray<PrintGenericFont> genericFonts )
+    private BookRenderContext( BookSnapshot book, Uri documentBase, PrintStyles styles )
     {
         _book = book;
         _styles = styles;
         BaseUri = documentBase;
+    }
+
+    /// <summary>
+    /// The context of one print layout. The host's bundled fonts are added first (#567), so that a generic family the
+    /// platform cannot resolve, and the engine's default family where it is not installed, fall back to the first of them.
+    /// </summary>
+    internal static async Task<BookRenderContext> CreateAsync( BookSnapshot book, Uri documentBase, PrintStyles styles, ImmutableArray<PrintGenericFont> genericFonts,
+        ImmutableArray<PrintBundledFont> bundledFonts )
+    {
+        var context = new BookRenderContext( book, documentBase, styles );
+        foreach ( var font in bundledFonts )
+        {
+            context._bundledFonts.TryAdd( font.Family, FontEmbeddingRights.Read( font.Data.AsSpan() ) );
+            await context.AddFont( new MemoryStream( [ .. font.Data ], false ), font.Family );
+        }
+
+        context.MapGenericFamilies( genericFonts, bundledFonts.IsEmpty ? null : bundledFonts[ 0 ].Family );
+        return context;
+    }
+
+    private void MapGenericFamilies( ImmutableArray<PrintGenericFont> genericFonts, string? bundledFallback )
+    {
+        var fallback = bundledFallback ?? FontDefaults.DefaultFamily;
         foreach ( var ( keyword, generic ) in FontDefaults.GenericFamilies )
         {
-            AddFontFamilyMapping( keyword, FontSet.ResolveGeneric( generic, IsFontExists ) ?? FontDefaults.DefaultFamily );
+            AddFontFamilyMapping( keyword, FontSet.ResolveGeneric( generic, IsFontExists ) ?? fallback );
+        }
+
+        if ( bundledFallback is not null && !IsFontExists( FontDefaults.DefaultFamily ) )
+        {
+            AddFontFamilyMapping( FontDefaults.DefaultFamily, bundledFallback );
         }
 
         // The profile's family for a generic keyword replaces the engine's choice only where that family is installed (#447)
-        // or, once the book's font of that family is added, where the book brings it (#592).
+        // or bundled (#567) or, once the book's font of that family is added, where the book brings it (#592).
         foreach ( var font in genericFonts.Where( font => IsFontExists( font.Family ) ) )
         {
             AddFontFamilyMapping( font.Keyword, font.Family );
@@ -78,11 +108,14 @@ internal sealed class BookRenderContext : PdfRenderContext
     internal ImmutableArray<PrintFontUse> UsedFonts() =>
     [
         .. _usedTypefaces.Keys
-            .Select( typeface => new PrintFontUse( typeface.FamilyName, typeface.FullName, FontSet.TryGetFontData( typeface.FullName, out var data ) ? FontEmbeddingRights.Read( data.Span ) : null ) )
+            .Select( typeface => new PrintFontUse( typeface.FamilyName, typeface.FullName, FontSet.TryGetFontData( typeface.FullName, out var data ) ? FontEmbeddingRights.Read( data.Span ) : BundledRights( typeface ) ) )
             .Distinct()
             .OrderBy( font => font.Face, StringComparer.Ordinal )
             .ThenBy( font => font.Family, StringComparer.Ordinal )
     ];
+
+    /// <summary>The rights of a bundled face (#567), whose data the engine's installed font set does not hold; null for any other face.</summary>
+    private FontEmbeddingRights? BundledRights( Typeface typeface ) => _bundledFonts.GetValueOrDefault( typeface.FamilyName );
 
     /// <summary>The address a book path is served at.</summary>
     internal static Uri ResourceUri( string path ) => new( BookBase, string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );

@@ -138,4 +138,327 @@
   <data name="WholeWord" xml:space="preserve">
     <value>Whole word</value>
   </data>
+  <data name="Column" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="GoToLine" xml:space="preserve">
+    <value>Go to line</value>
+  </data>
+  <data name="GoToSourceLine" xml:space="preserve">
+    <value>Go to source line</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="SourceColumn" xml:space="preserve">
+    <value>Source column</value>
+  </data>
+  <data name="SourceLine" xml:space="preserve">
+    <value>Source line</value>
+  </data>
+  <data name="AllNotes" xml:space="preserve">
+    <value>All notes</value>
+  </data>
+  <data name="AuxiliaryPrefix" xml:space="preserve">
+    <value>Auxiliary · </value>
+  </data>
+  <data name="Book2" xml:space="preserve">
+    <value>{0} book {1}{2}</value>
+  </data>
+  <data name="ContentsFromHeadings" xml:space="preserve">
+    <value>From headings — the book has no table of contents</value>
+  </data>
+  <data name="ContentsMissingAnchor" xml:space="preserve">
+    <value>{0} (target missing)</value>
+  </data>
+  <data name="EditableRevision" xml:space="preserve">
+    <value>Editable revision</value>
+  </data>
+  <data name="ExplorerResourceDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3} · {4:N0} committed bytes</value>
+  </data>
+  <data name="FilterContents" xml:space="preserve">
+    <value>Filter contents</value>
+  </data>
+  <data name="FontResources" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="GoToNoteReference" xml:space="preserve">
+    <value>Go to reference</value>
+  </data>
+  <data name="GoToNoteText" xml:space="preserve">
+    <value>Go to note</value>
+  </data>
+  <data name="ImageResources" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="NoEarlierContentsPlace" xml:space="preserve">
+    <value>There is no earlier place in the contents history.</value>
+  </data>
+  <data name="NoLaterContentsPlace" xml:space="preserve">
+    <value>There is no later place in the contents history.</value>
+  </data>
+  <data name="NoteProblemMissing" xml:space="preserve">
+    <value>The note is not in the book</value>
+  </data>
+  <data name="NoteProblemUnidentified" xml:space="preserve">
+    <value>The reference has no identifier</value>
+  </data>
+  <data name="NoteProblemUnreferenced" xml:space="preserve">
+    <value>No reference leads to this note</value>
+  </data>
+  <data name="NoteWithoutReference" xml:space="preserve">
+    <value>Note without a reference</value>
+  </data>
+  <data name="NotesDraftsNotListed" xml:space="preserve">
+    <value>unapplied drafts are not listed</value>
+  </data>
+  <data name="NotesFilter" xml:space="preserve">
+    <value>Notes shown</value>
+  </data>
+  <data name="NotesSummary" xml:space="preserve">
+    <value>{0} of {1} notes shown · {2} with problems</value>
+  </data>
+  <data name="NotesWithProblems" xml:space="preserve">
+    <value>With problems</value>
+  </data>
+  <data name="OtherResources" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="PackageAndNavigation" xml:space="preserve">
+    <value>Package and navigation</value>
+  </data>
+  <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
+    <value>Printed EPUB label: {0}. This is not an editor sheet or physical PDF index.
+{1} · source line {2}</value>
+  </data>
+  <data name="ReadOnlyCommaSuffix" xml:space="preserve">
+    <value>, read only</value>
+  </data>
+  <data name="ReadOnlySuffix" xml:space="preserve">
+    <value> · Read-only</value>
+  </data>
+  <data name="ResourceGroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="RibbonEndnotes" xml:space="preserve">
+    <value>Endnotes</value>
+  </data>
+  <data name="RibbonNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="RibbonResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="SearchNotes" xml:space="preserve">
+    <value>Search notes</value>
+  </data>
+  <data name="SourceLine2" xml:space="preserve">
+    <value>{0} · {1} · {2} · source line {3} · {4}</value>
+  </data>
+  <data name="SourceLine3" xml:space="preserve">
+    <value>{0}
+{1} · source line {2}</value>
+  </data>
+  <data name="StyleResources" xml:space="preserve">
+    <value>Styles</value>
+  </data>
+  <data name="TextResources" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="FindChangeExcerptRepresentation" xml:space="preserve">
+    <value>Committed change excerpt</value>
+  </data>
+  <data name="FindChangesNeedComparison" xml:space="preserve">
+    <value>Changes · open an original and revision to compare first.</value>
+  </data>
+  <data name="FindChangesStatus" xml:space="preserve">
+    <value>Changes · {0} filter · {1} results · excerpts from committed comparison</value>
+  </data>
+  <data name="FindCurrentDocumentTarget" xml:space="preserve">
+    <value>Current document · {0} · {1}</value>
+  </data>
+  <data name="FindEnterTextStatus" xml:space="preserve">
+    <value>{0} · enter text. {1} search · {2}</value>
+  </data>
+  <data name="FindRawRepresentation" xml:space="preserve">
+    <value>Raw-source</value>
+  </data>
+  <data name="FindRenderedRepresentation" xml:space="preserve">
+    <value>Rendered proofreading text</value>
+  </data>
+  <data name="RevisionEpubTarget" xml:space="preserve">
+    <value>Revision EPUB</value>
+  </data>
+  <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
+    <value>Search results changed; run Find again.</value>
+  </data>
+  <data name="SearchingLocalProcessing" xml:space="preserve">
+    <value>Searching… · local processing</value>
+  </data>
+  <data name="RenderedTextMatchSource" xml:space="preserve">
+    <value>{0} · {1} · rendered text match · {2} · source {3}:{4}</value>
+  </data>
+  <data name="SourceMatch" xml:space="preserve">
+    <value>{0} · {1} · source match {2}:{3}</value>
+  </data>
+  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
+    <value>The book changed since rendered search. Run Find again.</value>
+  </data>
+  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
+    <value>The source changed since this search. Run Find again.</value>
+  </data>
+  <data name="EnterRunsTheSelectedCommandEscCloses" xml:space="preserve">
+    <value>Enter runs the selected command · Esc closes</value>
+  </data>
+  <data name="MatchingCommands" xml:space="preserve">
+    <value>Matching commands</value>
+  </data>
+  <data name="NoMatchingCommands" xml:space="preserve">
+    <value>No matching commands</value>
+  </data>
+  <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
+    <value>Search by command, panel or style…</value>
+  </data>
+  <data name="SearchCategories" xml:space="preserve">
+    <value>Search categories</value>
+  </data>
+  <data name="SearchCommands2" xml:space="preserve">
+    <value>Search commands</value>
+  </data>
+  <data name="SearchEverywhere" xml:space="preserve">
+    <value>Search Everywhere</value>
+  </data>
+  <data name="SearchEverywhereHint" xml:space="preserve">
+    <value>Enter opens the selected result · the category strip narrows the results · Esc closes</value>
+  </data>
+  <data name="SearchEverywhereNoResults" xml:space="preserve">
+    <value>No matching results</value>
+  </data>
+  <data name="SearchEverywherePrompt" xml:space="preserve">
+    <value>Search text, commands, headings, files and changes…</value>
+  </data>
+  <data name="SearchEverywhereResults" xml:space="preserve">
+    <value>Search results</value>
+  </data>
+  <data name="SearchEverywhereSearching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
+    <value>More than one original EPUB marker resolves to this physical page; no unique source location is claimed.</value>
+  </data>
+  <data name="BookSourcePositionDetail" xml:space="preserve">
+    <value>{0} source: {1}. {2}</value>
+  </data>
+  <data name="CanonicalReferencePosition" xml:space="preserve">
+    <value>Ref. {0}</value>
+  </data>
+  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
+    <value>Canonical references here (independent of source and print pages): {0}</value>
+  </data>
+  <data name="EPUBPResolving" xml:space="preserve">
+    <value>{0} · EPUB p. resolving</value>
+  </data>
+  <data name="EPUBPositionUnavailableInvalidCode" xml:space="preserve">
+    <value>EPUB position unavailable · invalid Code</value>
+  </data>
+  <data name="EPUBPositionUnknown" xml:space="preserve">
+    <value>EPUB position unknown</value>
+  </data>
+  <data name="InvalidCodeDesignPositionDetail" xml:space="preserve">
+    <value>Position describes the last-valid Design preview; its Code draft is invalid.</value>
+  </data>
+  <data name="ManualPhysicalPageDetail" xml:space="preserve">
+    <value>Selected physical PDF page: {0} of {1}; it can remain independent in Manual mode.</value>
+  </data>
+  <data name="MissingOriginalPrintedPage" xml:space="preserve">
+    <value>No original EPUB marker resolves to this physical page.</value>
+  </data>
+  <data name="MissingPrintedPageAtPosition" xml:space="preserve">
+    <value>No printed EPUB page marker at this location.</value>
+  </data>
+  <data name="NoBookPosition" xml:space="preserve">
+    <value>No book position.</value>
+  </data>
+  <data name="OpenAPDFReference" xml:space="preserve">
+    <value>Open a PDF reference.</value>
+  </data>
+  <data name="OriginalPrintedPageDetail" xml:space="preserve">
+    <value>Printed original EPUB label: {0}; source: {1}; marker: {2}</value>
+  </data>
+  <data name="OriginalSourcePositionDetail" xml:space="preserve">
+    <value>Original source: {0}; supported paragraph/block: {1}.</value>
+  </data>
+  <data name="ParagraphNumber" xml:space="preserve">
+    <value>¶{0}</value>
+  </data>
+  <data name="ParagraphPositionUnknown" xml:space="preserve">
+    <value>Paragraph unknown</value>
+  </data>
+  <data name="PdfPositionAmbiguous" xml:space="preserve">
+    <value>EPUB p. ambiguous</value>
+  </data>
+  <data name="PdfPositionNotLoaded" xml:space="preserve">
+    <value>PDF not loaded</value>
+  </data>
+  <data name="PdfPositionUnmapped" xml:space="preserve">
+    <value>EPUB p. unmapped</value>
+  </data>
+  <data name="PhysicalPdfIndex" xml:space="preserve">
+    <value>PDF page {0}/{1}</value>
+  </data>
+  <data name="PhysicalPdfIndexDetail" xml:space="preserve">
+    <value>Physical PDF index: {0} of {1}. {2}</value>
+  </data>
+  <data name="PositionLookupFailed" xml:space="preserve">
+    <value>Position lookup failed: {0}</value>
+  </data>
+  <data name="PositionUnavailable" xml:space="preserve">
+    <value>Position unavailable</value>
+  </data>
+  <data name="PrintedLabelUnknown" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="PrintedPageAtPosition" xml:space="preserve">
+    <value>Printed EPUB label: {0}; marker: {1}.</value>
+  </data>
+  <data name="ReadingPosition" xml:space="preserve">
+    <value>Reading {0}</value>
+  </data>
+  <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
+    <value>Select text or navigate to a supported paragraph.</value>
+  </data>
+  <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
+    <value>The source draft is invalid. Printed-page positions are not guessed from its last-valid preview.</value>
+  </data>
+  <data name="NoNextNote" xml:space="preserve">
+    <value>There is no later note reference in this book.</value>
+  </data>
+  <data name="NoPreviousNote" xml:space="preserve">
+    <value>There is no earlier note reference in this book.</value>
+  </data>
+  <data name="NotePlace" xml:space="preserve">
+    <value>Note reference {0} of {1}</value>
+  </data>
+  <data name="NoteTargetMissing" xml:space="preserve">
+    <value>its note is not in the book</value>
+  </data>
+  <data name="RibbonNextNote" xml:space="preserve">
+    <value>Next note</value>
+  </data>
+  <data name="RibbonPreviousNote" xml:space="preserve">
+    <value>Previous note</value>
+  </data>
+  <data name="RibbonShowNotes" xml:space="preserve">
+    <value>Show notes</value>
+  </data>
+  <data name="ShowBookContents" xml:space="preserve">
+    <value>Book contents</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
+    <value>Fix or discard the invalid source draft before navigating to a heading. The outline describes the last valid preview.</value>
+  </data>
+  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
+    <value>This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again.</value>
+  </data>
 </root>

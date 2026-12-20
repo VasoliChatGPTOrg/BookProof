@@ -223,4 +223,214 @@
   <data name="ToggleTableHeaderRow" xml:space="preserve">
     <value>Укључи или искључи ред заглавља</value>
   </data>
+  <data name="ExistingLinkTargets" xml:space="preserve">
+    <value>Постојећи циљни ID-ови у тренутним нацртима</value>
+  </data>
+  <data name="InsertOrEditLink" xml:space="preserve">
+    <value>Уметни или измени везу</value>
+  </data>
+  <data name="LinkEditingHelp" xml:space="preserve">
+    <value>Изаберите постојећи ID или унесите локалну референцу у књизи или http, https, mailto или tel URL. Интерни циљеви се проверавају према тренутним нацртима. Измене користе заједнички нацрт и историју опозива.</value>
+  </data>
+  <data name="LinkReference" xml:space="preserve">
+    <value>Референца везе</value>
+  </data>
+  <data name="LinkReferencePlaceholder" xml:space="preserve">
+    <value>#postojeci-id, chapter.xhtml#postojeci-id или https://example.com</value>
+  </data>
+  <data name="ProfileDisallowsLinksHelp" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава нове ни измењене везе. Постојећу везу можете уклонити уз чување њеног текста и ауторских атрибута.</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Уклони везу</value>
+  </data>
+  <data name="EndnoteInserted" xml:space="preserve">
+    <value>Енднота је уметнута; њено тело је у {0}.</value>
+  </data>
+  <data name="FootnoteEditContextChanged" xml:space="preserve">
+    <value>Контекст фусноте се променио док је уређивач био отворен. Новије измене су сачуване.</value>
+  </data>
+  <data name="FootnoteUpdated" xml:space="preserve">
+    <value>Референца, текст фусноте и повратне везе су ажурирани.</value>
+  </data>
+  <data name="IndexEntryAdded" xml:space="preserve">
+    <value>„{0}” је додат у индекс у {1}.</value>
+  </data>
+  <data name="IndexGenerated" xml:space="preserve">
+    <value>Индекс је поново направљен: {0} одредница у {1}.</value>
+  </data>
+  <data name="IndexPreview" xml:space="preserve">
+    <value>Индекс у {1} имаће {0} одредница. Додаје се {2} означених појављивања, а уклања {3} локатора без појављивања.</value>
+  </data>
+  <data name="IndexPreviewLine" xml:space="preserve">
+    <value>{0}  ({1})</value>
+  </data>
+  <data name="NoIndexTerms" xml:space="preserve">
+    <value>Књига нема означених одредница индекса. Најпре означите појмове командом „Означи одредницу индекса”.</value>
+  </data>
+  <data name="RemoveFootnoteAndBody" xml:space="preserve">
+    <value>Уклонити референцу {0}? То је последња референца на напомену, па се брише и тело напомене у {1}: „{2}”. Опозив враћа обоје.</value>
+  </data>
+  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
+    <value>Уклонити референцу {0} и њену повратну везу? Тело напомене остаје због осталих референци ({1}).</value>
+  </data>
+  <data name="RibbonInsertIndex" xml:space="preserve">
+    <value>Уметни индекс</value>
+  </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава тражени елемент слике или атрибуте.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе сидра и атрибуте href.</value>
+  </data>
+  <data name="ActiveProfileDisallowsTableEdit" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе или атрибуте табеле које ова команда захтева.</value>
+  </data>
+  <data name="CaptionDisallowedByProfile" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава овај елемент натписа.</value>
+  </data>
+  <data name="CaptionIsAmbiguous" xml:space="preserve">
+    <value>Овај елемент има више натписа. Исправите његов XHTML пре уређивања натписа.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Изаберите ресурс слике у овој учитаној књизи.</value>
+  </data>
+  <data name="ClipboardHasNoTable" xml:space="preserve">
+    <value>Остава не садржи табелу ни текст раздвојен табулаторима.</value>
+  </data>
+  <data name="ClipboardTableHasSpans" xml:space="preserve">
+    <value>Копирана табела има спојене ћелије; копирајте табелу без спајања редова или колона.</value>
+  </data>
+  <data name="EditPageMarker" xml:space="preserve">
+    <value>Измени метаподатке ознаке странице</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Димензије слике морају бити позитивни цели бројеви пиксела или празне за аутоматску величину.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>Увезена слика не сме премашити ограничење ресурса од 64 MiB.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Изаберите PNG, JPEG, GIF или WebP слику.</value>
+  </data>
+  <data name="InsertTableAfterParagraph" xml:space="preserve">
+    <value>Поставите курсор у пасус или наслов у телу документа. Нова табела се умеће после тог блока.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Изаберите једну постојећу везу да је измените или изаберите фразни садржај без везе. Угнежђене и преклопљене везе нису подржане.</value>
+  </data>
+  <data name="PageMarkerCaretRequired" xml:space="preserve">
+    <value>Поставите курсор у текст садржаја или изаберите постојећу ознаку странице.</value>
+  </data>
+  <data name="PageMarkerContextChanged" xml:space="preserve">
+    <value>Ревизија или њени нацрти су промењени током припреме ознаке странице. Покушајте поново са тренутним извором.</value>
+  </data>
+  <data name="PageMarkerIdDuplicate" xml:space="preserve">
+    <value>ID ознаке мора бити јединствен у оквиру њеног XHTML документа.</value>
+  </data>
+  <data name="PageMarkerIdInvalid" xml:space="preserve">
+    <value>Унесите важеће XML име за ID ознаке, без размака.</value>
+  </data>
+  <data name="PageMarkerLabelRequired" xml:space="preserve">
+    <value>Унесите ознаку штампане странице.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarker" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава ову измену ознаке странице.</value>
+  </data>
+  <data name="SelectFigureOrTableForCaption" xml:space="preserve">
+    <value>Означите слику са описом или табелу да бисте уредили натпис.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Изаберите текст за везу или поставите курсор унутар постојеће везе.</value>
+  </data>
+  <data name="SelectSpanningTableCell" xml:space="preserve">
+    <value>Поставите курсор у ћелију која заузима више редова или колона да бисте је поделили.</value>
+  </data>
+  <data name="SelectTableCellFirst" xml:space="preserve">
+    <value>Прво поставите курсор унутар једне ћелије табеле.</value>
+  </data>
+  <data name="SelectTableCellsToMerge" xml:space="preserve">
+    <value>Изаберите текст преко две или више ћелија исте табеле да бисте их спојили.</value>
+  </data>
+  <data name="TableCreationRangeInvalid" xml:space="preserve">
+    <value>Унесите позитивне димензије табеле у оквиру ограничења броја редова, колона и ћелија и поставите курсор без изабраног текста.</value>
+  </data>
+  <data name="TableMergeHeadersConflict" xml:space="preserve">
+    <value>Изабране ћелије се разликују по врсти заглавља, опсегу или референцама заглавља; табела није промењена.</value>
+  </data>
+  <data name="TableMergeNotRectangular" xml:space="preserve">
+    <value>Спајање захтева правоугаоник целих ћелија унутар једне групе редова; табела није промењена.</value>
+  </data>
+  <data name="TableMustRetainRowAndColumn" xml:space="preserve">
+    <value>Табела мора задржати најмање један ред и једну колону.</value>
+  </data>
+  <data name="TableStructureNotEditable" xml:space="preserve">
+    <value>Табела има неподржану или непотпуну структуру редова, колона или спојених ћелија. Уредите је у приказу кода пре употребе команди за табеле.</value>
+  </data>
+  <data name="TheBookHasNoCaptionedFigures" xml:space="preserve">
+    <value>Књига нема ниједну слику са натписом.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Ажурирај слику у извору</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Ажурирај везу у извору</value>
+  </data>
+  <data name="LinkContextChanged" xml:space="preserve">
+    <value>Извор, избор, циљни нацрти или профил су се променили. Поново отворите уређивач веза за тренутни садржај.</value>
+  </data>
+  <data name="LinkUpdatedDraft" xml:space="preserve">
+    <value>Веза је ажурирана у активном нацрту. Опозови враћа претходне ознаке.</value>
+  </data>
+  <data name="ImageEditContextChanged" xml:space="preserve">
+    <value>Извор, избор, ресурси или профил валидације су се променили. Поново отворите уређивач слика за тренутни садржај.</value>
+  </data>
+  <data name="ImageImportedWithManifest" xml:space="preserve">
+    <value>Слика и манифест су ажурирани у једној трансакцији. Опозови враћа претходну тачку извора.</value>
+  </data>
+  <data name="ImageUpdatedDraft" xml:space="preserve">
+    <value>Атрибути слике су ажурирани у активном нацрту. Опозови враћа претходне ознаке.</value>
+  </data>
+  <data name="TableUpdatedDraft" xml:space="preserve">
+    <value>Табела је ажурирана у активном радном нацрту. Поништавање враћа претходни садржај и структуру.</value>
+  </data>
+  <data name="TableEditContextChanged" xml:space="preserve">
+    <value>Извор, избор или профил валидације је промењен. Поново отворите уређивач табеле за тренутни садржај.</value>
+  </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Поравнање слике је примењено.</value>
+  </data>
+  <data name="CrossReferenceInserted" xml:space="preserve">
+    <value>Унакрсна референца на {0} је додата у нацрт.</value>
+  </data>
+  <data name="CaptionApplied" xml:space="preserve">
+    <value>Натпис је примењен.</value>
+  </data>
+  <data name="NoCaptionedFigures" xml:space="preserve">
+    <value>Књига нема ниједну слику са натписом, па нема шта да се наведе.</value>
+  </data>
+  <data name="FigureListPreview" xml:space="preserve">
+    <value>Биће наведено {0} слика са натписом, редоследом читања.</value>
+  </data>
+  <data name="FigureListPreviewUnlinked" xml:space="preserve">
+    <value>Биће наведено {0} слика са натписом, редоследом читања. {1} нема јединствен идентификатор и биће наведено без везе.</value>
+  </data>
+  <data name="FigureListPreviewLine" xml:space="preserve">
+    <value>{0}. {1}  ({2})</value>
+  </data>
+  <data name="FigureListGenerated" xml:space="preserve">
+    <value>Направљен је списак од {0} слика.</value>
+  </data>
+  <data name="PageMarkerEditContextChanged" xml:space="preserve">
+    <value>Контекст ознаке странице се променио док је уређивач био отворен. Новије измене су сачуване.</value>
+  </data>
+  <data name="PageMarkerUpdated" xml:space="preserve">
+    <value>Ознака странице је ажурирана; текст и размаци између речи су сачувани.</value>
+  </data>
+  <data name="AnchorTargetChanged" xml:space="preserve">
+    <value>Извор или курсор су се променили док је сидро именовано; ништа није уметнуто.</value>
+  </data>
+  <data name="AnchorInserted" xml:space="preserve">
+    <value>Сидро {0} је уметнуто у нацрт; везе сада могу да га циљају.</value>
+  </data>
 </root>

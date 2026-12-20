@@ -8,15 +8,23 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
+using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
-using Vipl.BookProof.DocumentSurfaces;
-using Vipl.BookProof.Navigation.Localization;
-using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #667. Refresh the active editor before checking language-specific folds and indentation preferences.
+    private static SourceEditorFeatures RefreshSourceFeatures( StudioWindow studio, TextEditor editor )
+    {
+        var features = studio.CodeView.Tools[ editor ].Features;
+        Pump( features.UpdateNow() );
+        Check( features.HasCurrentAnalysis );
+        return features;
+    }
+
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private ( StudioWindow Studio, TextEditor Editor ) OpenRevisionNavigationCode()
     {
         var studio = OpenRevision( NavigationBook() );
@@ -34,6 +42,7 @@ internal sealed partial class GuiSuite
 
     private void LanguageAndSource()
     {
+        // #654, #677 and #646. Full Studio places formatting actions between paste and Code completion.
         Test( "Code context menu orders history, copy, navigation, folding and transforms and runs commands on the activated surface",
             () =>
         {
@@ -44,12 +53,15 @@ internal sealed partial class GuiSuite
             var executed = new List<string>();
             var activations = 0;
 
-            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution );
+            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution, SourceFormattingMenu.Entries( UiText.Lookup ) );
             var items = menu.Items.OfType<MenuItem>().ToArray();
             Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == SourceEditingText.CopySelectedSource && items[ 2 ].Header as string == SourceEditingText.SelectResourceSource );
             items.Single( item => item.Header as string == SourceEditingText.SourceMatchCssBracketMenu ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( executed.SequenceEqual( [ "source-match-bracket" ] ) && activations == 1 );
+            var paste = Array.FindIndex( items, item => item.Header as string == ControlsText.PasteWithOptions );
+            Check( paste >= 0 && items[ paste + 1 ].Header as string == FormattingText.ClearInlineFormatting &&
+                items[ paste + 6 ].Header as string == FormattingText.InsertSoftHyphen && items[ paste + 7 ].Header as string == SourceEditingText.SourceCompleteXhtmlMenu );
             var folding = items.Single( item => item.Header as string == SourceEditingText.Folding );
             Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == SourceEditingText.SourceRenameMenu ) && items.All( item => item.Header as string != SourceEditingText.GoToMatchingXMLTag ) );
             return;
@@ -281,11 +293,11 @@ internal sealed partial class GuiSuite
             modes.SelectedItem = modes.Items.OfType<ViewChoice<LanguageMode>>().Single( choice => choice.Value == LanguageMode.Unknown );
             Check( AppliedLanguage( dialog, result ) == new LanguageSetting( LanguageMode.Unknown ) );
 
-            var presentation = new PresentationDialog( new DocumentPresentation(), 1 );
+            var presentation = new DialogViewWindow( new PresentationDialog( new DocumentPresentation(), 1 ) );
             presentation.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( UiText.ViewPreference, UiText.PaperWidth ) );
-            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( UiText.ViewPreference, UiText.ReadingZoomPercent ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( DocumentSurfacesText.ViewPreference, DocumentSurfacesText.PaperWidth ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( DocumentSurfacesText.ViewPreference, DocumentSurfacesText.ReadingZoomPercent ) );
             presentation.Close();
 
             Check( FindPanel.DescribeSettings( new SourceSearchOptions() ) == "Ignore case · Any text · Literal · Unicode, no normalization" );
@@ -294,7 +306,7 @@ internal sealed partial class GuiSuite
             Pump( owner.LoadBookAsync( BookSide.Revision, book ) );
             var status = Find<TextBlock>( owner, "StudioFindStatus" );
             RunFind( owner, "", 1 );
-            Check( status.Text == UiText.Format( UiText.FindEnterTextStatus, UiText.RevisionEpubTarget, UiText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
+            Check( status.Text == UiText.Format( NavigationText.FindEnterTextStatus, NavigationText.RevisionEpubTarget, NavigationText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
             RunFind( owner, "judgement", 1 );
             Check( status.Text!.StartsWith( UiText.Format( UiText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
                 && status.Text.Contains( NavigationText.FindRawResultMode, StringComparison.Ordinal )
@@ -309,21 +321,21 @@ internal sealed partial class GuiSuite
             Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, ReviewText.ChangeAdded ),
                 "Templates received invariant enum names" );
             var owner = OpenStudio( "edit" );
-            var dialog = new SourceViewDialog( new( 13, 1, false ) );
+            var dialog = new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) );
             var result = dialog.ShowDialog<SourceViewChoice?>( owner );
             Dispatcher.UIThread.RunJobs();
             var layout = Find<ComboBox>( dialog, "SourceLayout" );
-            Check( layout.Items.Select( item => item?.ToString() ).SequenceEqual( [ UiText.CodeBesideDesign, UiText.CodeAboveDesign ] ) && layout.SelectedItem is ViewChoice<bool> { Value: false } );
+            Check( layout.Items.Select( item => item?.ToString() ).SequenceEqual( [ DocumentSurfacesText.CodeBesideDesign, DocumentSurfacesText.CodeAboveDesign ] ) && layout.SelectedItem is ViewChoice<bool> { Value: false } );
             layout.SelectedItem = layout.Items.OfType<ViewChoice<bool>>().Single( choice => choice.Value );
             Find<Button>( dialog, "SourceViewApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( result );
             Check( result.GetAwaiter().GetResult() is { Stacked: true }, "The stacked layout choice was read by position" );
 
-            var region = new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 );
+            var region = new DialogViewWindow( new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) );
             region.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( UiText.RegionPercentOfImage, UiText.RegionWidth ) );
-            Check( region.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == UiText.Format( UiText.RegionPercentLabel, UiText.RegionHeight ) ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( PdfEvidenceText.RegionPercentOfImage, PdfEvidenceText.RegionWidth ) );
+            Check( region.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == UiText.Format( PdfEvidenceText.RegionPercentLabel, PdfEvidenceText.RegionHeight ) ) );
             region.Close();
             owner.CloseTestSession();
         } );
@@ -347,8 +359,8 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "local-network-probe.html" );
             Execute( studio, "view-code" );
             var originalEditor = studio.Views[ BookSide.Original ].Editors[ "local-network-probe.html" ];
-            Pump( studio.SourceFeatures[ originalEditor ].UpdateNow() );
-            Check( studio.SourceFeatures[ originalEditor ].HasCurrentAnalysis, "XML source analysis must ignore the external DTD without fetching it" );
+            Pump( studio.CodeView.Tools[ originalEditor ].Features.UpdateNow() );
+            Check( studio.CodeView.Tools[ originalEditor ].Features.HasCurrentAnalysis, "XML source analysis must ignore the external DTD without fetching it" );
             studio.State.ViewFor( BookSide.Original, "local-network-probe.html" ).Editor = EditorView.Design;
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-split" );
@@ -412,9 +424,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var features = studio.SourceFeatures[ editor ];
-            Pump( features.UpdateNow() );
-            Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() >= 3 && editor.WordWrap && editor.Options.IndentationSize == 2 && editor.Options.ConvertTabsToSpaces );
+            var features = RefreshSourceFeatures( studio, editor );
+            Check( features.Manager!.AllFoldings.Count() >= 3 && editor.WordWrap && editor.Options.IndentationSize == 2 && editor.Options.ConvertTabsToSpaces );
             Check( !studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].WordWrap && studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 );
             editor.CaretOffset = text.IndexOf( "<section", StringComparison.Ordinal ) + 2;
             Execute( studio, "source-toggle-fold" );
@@ -470,7 +481,7 @@ internal sealed partial class GuiSuite
             Pump( features.UpdateNow() );
             Check( features.AnalysisError is not null && !features.HasCurrentAnalysis && !features.Manager.AllFoldings.Any() && buffer.Diagnostic is not null && buffer.ValidPreview == text && other.Draft == pending && studio.SourcePositionStatus.Text!.Contains( "unavailable" ) );
             Execute( studio, "view-design" );
-            Check( !studio.SourceFeatures.ContainsKey( editor ) );
+            Check( !studio.CodeView.Tools.ContainsKey( editor ) );
             Pump( features.UpdateNow() );
             features.Fold( SourceAction.CollapseFolds );
             Check( buffer.Draft == "<html><broken>" && other.Draft == pending );
@@ -508,15 +519,14 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "source-view-preferences" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
-            var features = studio.SourceFeatures[ editor ];
-            Pump( features.UpdateNow() );
-            Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() == 2 && !editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
+            var features = RefreshSourceFeatures( studio, editor );
+            Check( features.Manager!.AllFoldings.Count() == 2 && !editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
             var opening = css.IndexOf( "calc(", StringComparison.Ordinal ) + 4;
             editor.Select( opening, 0 );
             editor.TextArea.Focus();
             studio.KeyPress( Key.B, CommandKey | RawInputModifiers.Shift, PhysicalKey.B, "b" );
             studio.KeyRelease( Key.B, CommandKey | RawInputModifiers.Shift, PhysicalKey.B, "b" );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( editor.SelectedText == ")" && editor.SelectionStart == css.IndexOf( "));", StringComparison.Ordinal ) + 1 && studio.GlobalStatus.Text == "Paired CSS bracket" );
             Execute( studio, "source-match-bracket" );
             Check( editor.SelectionStart == opening );
@@ -566,7 +576,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split", "source-word-wrap" );
             Check( !state.SourceWordWrap && !studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].WordWrap );
             Execute( studio, "source-word-wrap" );
-            var dialog = new SourceViewDialog( new( 13, 1, false, WordWrap: true, IndentationSize: 8, TabsToSpaces: false, Folding: true, Guides: true, MatchBrackets: false ) );
+            var dialog = new DialogViewWindow( new SourceViewDialog( new( 13, 1, false, WordWrap: true, IndentationSize: 8, TabsToSpaces: false, Folding: true, Guides: true, MatchBrackets: false ) ) );
             dialog.Show( studio );
             Check( Find<CheckBox>( dialog, "SourceWordWrap" ).IsChecked == true && Find<ComboBox>( dialog, "SourceIndentationSize" ).SelectedItem is 8 && Find<CheckBox>( dialog, "SourceFolding" ).IsChecked == true && Find<CheckBox>( dialog, "SourceMatchBrackets" ).IsChecked == false && dialog.GetVisualDescendants().OfType<ScrollViewer>().Any() );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
@@ -597,7 +607,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             using var frame = studio.CaptureRenderedFrame();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var features = studio.SourceFeatures[ editor ];
+            var features = studio.CodeView.Tools[ editor ].Features;
             Check( features.GuideSegmentsDrawn is > 0 and < 100, "Guide draw work must follow the physical viewport, not all 500 document lines: " + features.GuideSegmentsDrawn );
             Check( !studio.Session.HasDrafts && book.GetDocumentSource( "second.xhtml" ) == source );
         } );
@@ -863,11 +873,11 @@ internal sealed partial class GuiSuite
             var navigation = studio.ExecuteAsync( "source-go-line" );
             Check( !navigation.IsCompleted );
             CloseRevisionTabAnswering( studio, path, ConfirmationChoice.Cancel );
-            Check( studio.GlobalStatus.Text == UiText.CloseDocumentCanceled );
+            Check( studio.GlobalStatus.Text == DocumentSurfacesText.CloseDocumentCanceled );
             pending.SetResult( new( 3, 1 ) );
             Pump( navigation );
             Check( SourceSelection.Capture( editor ) == selection );
-            Check( studio.GlobalStatus.Text == UiText.CloseDocumentCanceled );
+            Check( studio.GlobalStatus.Text == DocumentSurfacesText.CloseDocumentCanceled );
             Check( studio.Session.Open( BookSide.Revision, path ).Draft == draft );
             studio.CloseTestSession();
         } );
@@ -882,7 +892,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.G, CommandKey, PhysicalKey.G, "g" );
             studio.KeyRelease( Key.G, CommandKey, PhysicalKey.G, "g" );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( editor.TextArea.Caret.Line == 2 && editor.TextArea.Caret.Column == 1 );
             var pending = new TaskCompletionSource<SourceLineChoice?>();
             studio.DialogAnswers.SourceLine = _ => pending.Task;
@@ -903,7 +913,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.H, CommandKey, PhysicalKey.H, "h" );
             studio.KeyRelease( Key.H, CommandKey, PhysicalKey.H, "h" );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex == 0 && Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex == 0 && Find<TextBox>( studio, "StudioReplace" ).IsFocused );
             editor.Text = "<html><broken>";
             editor.CaretOffset = 8;
@@ -931,7 +941,7 @@ internal sealed partial class GuiSuite
             nav.TextArea.Focus();
             studio.KeyPress( Key.F12, RawInputModifiers.None, PhysicalKey.F12, null );
             studio.KeyRelease( Key.F12, RawInputModifiers.None, PhysicalKey.F12, null );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "second.xhtml", Editor: EditorView.Code } );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( editor.SelectedText.Contains( "target-heading" ) && editor.SelectionStart == draft.IndexOf( "<h2", StringComparison.Ordinal ) && target.Draft == draft );
@@ -968,13 +978,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
             Check( editor is { SelectionStart: 3, SelectionLength: 2 } && editor.Text == before );
-            var dialog = new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) );
-            dialog.Show( studio );
-            var line = Find<NumericUpDown>( dialog, "SourceGoLine" );
-            var column = Find<NumericUpDown>( dialog, "SourceGoColumn" );
-            line.Value = 2;
-            Check( column is { Maximum: 4, Value: <= 4 } );
-            dialog.Close();
+            // #684 and #667: NavigationSuite.ViewChecks now asserts the dialog bounds in the module host.
             Execute( studio, "view-design" );
             Check( studio.SearchCommandsFor( "source-go-line" ).Single().DisabledReason is not null );
         } );

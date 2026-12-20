@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Capabilities an agent workspace needs for BookProof. scripts/preflight.py probes each one; machine-specific results stay in artifacts/preflight/ and are never committed.",
+  "description": "Capabilities an agent workspace needs for BookProof. scripts/preflight.cjs probes each one; machine-specific results stay in artifacts/preflight/ and are never committed.",
   "capabilities": [
     {
       "id": "git",
@@ -69,7 +69,7 @@
       "probe": "headless-rendering",
       "deep": true,
       "purpose": "Render the real StudioWindow to PNG with Avalonia.Headless and Skia, and export the capture manifest and control reports.",
-      "request": "Headless rendering needs only the .NET SDK, the .NET 11 runtime and NuGet restore. Install those, then run `python3 scripts/capture_gui.py`.",
+      "request": "Headless rendering needs only the .NET SDK, the .NET 11 runtime and NuGet restore. Install those, then run `dotnet run --project tests/BookProof.App.Tests -c Release -- --capture-gui`.",
       "cost": "Free."
     },
     {

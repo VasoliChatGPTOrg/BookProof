@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
             return Task.FromResult( ConfirmationChoice.Cancel );
         };
         Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
-        Check( prompts == 1 && studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && buffer.Draft == draft && studio.GlobalStatus.Text == UiText.CloseDocumentCanceled,
+        Check( prompts == 1 && studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && buffer.Draft == draft && studio.GlobalStatus.Text == DocumentSurfacesText.CloseDocumentCanceled,
             "Cancelling the close of a pinned tab with a draft did not keep the tab, the pin and the draft" );
         CloseRevisionTabAnswering( studio, "second.xhtml", ConfirmationChoice.Discard );
         Check( !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && !buffer.Modified

@@ -3,6 +3,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
 using Avalonia.Media;
+using Vipl.BookProof.BlockEditing;
 
 namespace Vipl.BookProof.App.Tests;
 

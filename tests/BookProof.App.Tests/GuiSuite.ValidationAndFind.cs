@@ -1,9 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using AvaloniaEdit.Editing;
-using Vipl.BookProof.Findings.Localization;
-using Vipl.BookProof.Navigation;
-using Vipl.BookProof.Navigation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -11,6 +8,18 @@ internal sealed partial class GuiSuite
 {
     private void ValidationAndFind()
     {
+        // #684. A reading-only host has no replacement fields, even when focus is requested by a shared shortcut.
+        Test( "Read-only Find keeps navigation and omits replacement controls",
+            () =>
+        {
+            var names = new NameScope();
+            var panel = new FindPanel( names, ( _, _, _ ) => new Button(), ( _, _, _ ) => new Button(), editable: false );
+            panel.FocusSource( true );
+            Check( names.Find( "StudioFind" ) is TextBox );
+            Check( names.Find( "StudioReplace" ) is null );
+            Check( names.Find( "StudioReplacementTools" ) is null );
+        } );
+
         // Issue #164 (VALID-03): the Problems panel lists errors, warnings and suggestions with their rule, location and source
         // navigation, and keeps its selection and severity filter without a Studio window; the Find panel half came with the
         // same component extraction (e9e62d57). Issue #470: Step walks the listed problems in order and wraps at either end.
@@ -715,11 +724,11 @@ internal sealed partial class GuiSuite
             studio.Session.MarkReviewed( change, true );
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "Reviewed filter" ) && results.Items.OfType<FindPanelResult>().All( r => r.Target is TextChange c && studio.Session.Project.Reviewed.Contains( c.Fingerprint ) ) );
             Find<TextBox>( studio, "StudioFind" ).Text = "";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( string.IsNullOrEmpty( Find<TextBox>( studio, "StudioChangeSearch" ).Text ) );
             Check( !studio.Session.HasDrafts && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
             studio.CloseTestSession();
@@ -735,7 +744,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             query.Text = "No such needle";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "0 results" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, "<html><broken>needle draft" );

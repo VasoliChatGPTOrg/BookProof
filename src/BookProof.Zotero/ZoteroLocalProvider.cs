@@ -1,4 +1,5 @@
 using System.Net;
+using Vipl.BookProof.Zotero.Localization;
 
 namespace Vipl.BookProof.Zotero;
 
@@ -32,7 +33,7 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
         endpoint ??= DefaultEndpoint;
         if ( !endpoint.IsAbsoluteUri || endpoint.Scheme != Uri.UriSchemeHttp || !endpoint.IsLoopback || endpoint.AbsolutePath != "/" )
         {
-            throw new ArgumentException( ErrorText.ReferenceProviderLoopbackOnly, nameof( endpoint ) );
+            throw new ArgumentException( ZoteroErrors.ReferenceProviderLoopbackOnly, nameof( endpoint ) );
         }
 
         _transport = transport;
@@ -61,7 +62,7 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
         // The account ID of the reader's own library is on its objects; one of them names the library as the web API does.
         var ( sample, _ ) = await ReadAsync( ApiPath + OwnLibraryPath + "/items?format=json&include=data&limit=1" + ZoteroItems.BibliographicOnly(), ct ).ConfigureAwait( false );
         var own = ZoteroItems.ReadItems( sample, 0, 0, ct ).Items.FirstOrDefault()?.Key.Library ?? ZoteroItems.LibraryId( false, 0 );
-        return [ new( own, ErrorText.ReferenceProviderOwnLibrary, false ), .. ZoteroItems.ReadGroups( groups, ct ) ];
+        return [ new( own, ZoteroErrors.ReferenceProviderOwnLibrary, false ), .. ZoteroItems.ReadGroups( groups, ct ) ];
     }
 
     public async Task<ImmutableArray<ReferenceCollection>> CollectionsAsync( string library, CancellationToken ct = default )
@@ -82,8 +83,8 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
         using var response = await SendAsync( path, ct ).ConfigureAwait( false );
         var status = StatusOf( response );
         return status != ReferenceProviderStatus.Connected
-            ? throw new ReferenceProviderException( status, ErrorText.ReferenceProviderInvalidResponse )
-            : ( await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ErrorText.ReferenceProviderNotRunning, ct ).ConfigureAwait( false ), ZoteroHttp.Total( response ) );
+            ? throw new ReferenceProviderException( status, ZoteroErrors.ReferenceProviderInvalidResponse )
+            : ( await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ZoteroErrors.ReferenceProviderNotRunning, ct ).ConfigureAwait( false ), ZoteroHttp.Total( response ) );
     }
 
     /// <summary>What an API response says about the provider: closed to other applications, another API version, or readable.</summary>
@@ -98,5 +99,5 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
 
     /// <summary>One bounded GET; a refused connection or a request that outlasts its time means Zotero is not running.</summary>
     private Task<HttpResponseMessage> SendAsync( string path, CancellationToken ct ) =>
-        ZoteroHttp.SendAsync( _transport, new Uri( _endpoint, path ), [], RequestTimeout, ErrorText.ReferenceProviderNotRunning, ct );
+        ZoteroHttp.SendAsync( _transport, new Uri( _endpoint, path ), [], RequestTimeout, ZoteroErrors.ReferenceProviderNotRunning, ct );
 }

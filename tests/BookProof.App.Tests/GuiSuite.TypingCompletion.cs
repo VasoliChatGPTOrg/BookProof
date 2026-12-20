@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
 
         // Prose, comments and a caret that moved away stay silent, and the status line is left alone.
         Restart( baseline, baseline.IndexOf( "judgement", StringComparison.Ordinal ) );
-        Check( Typed( "a b/ \"" ) is null && studio.GlobalStatus.Text != UiText.NoLocalXHTMLCompletionsInThisSourceContext && studio.GlobalStatus.Text != UiText.CollectingLocalXHTMLSuggestions,
+        Check( Typed( "a b/ \"" ) is null && studio.GlobalStatus.Text != SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext && studio.GlobalStatus.Text != SourceEditingText.CollectingLocalXHTMLSuggestions,
             "Typing prose offered completion or reported on it: " + studio.GlobalStatus.Text );
         Restart( baseline.Insert( bodyEnd, "<!-- note" ), bodyEnd + 9 );
         Check( Typed( " <" ) is null, "Typing inside a comment offered completion" );
@@ -99,12 +99,17 @@ internal sealed partial class GuiSuite
     } );
 
     // #407 and #646. A keystroke queued before manual-only mode must not open suggestions after the switch.
+    // TD-87 (#640) load race: under CPU load KeyTextInput pumped the dispatcher past the real 120 ms typing pause, so the
+    // popup had already opened before the switch (10 of 20 runs beside six busy processes). The test holds the typing
+    // clock instead, so the keystroke is still queued at the switch and its pause ends only after it; assertions unchanged.
     private void PendingTypingCompletion() => Test( "Manual completion cancels an already queued typing popup without cancelling the shortcut",
         () =>
     {
         var ( studio, book, editor ) = OpenNavigationCode();
         var before = editor.Text;
         var end = before.LastIndexOf( "</body>", StringComparison.Ordinal );
+        var clock = new HeldClock();
+        studio.SourceTypingClock = clock;
         editor.CaretOffset = end;
         editor.TextArea.Focus();
         Dispatcher.UIThread.RunJobs();
@@ -112,6 +117,7 @@ internal sealed partial class GuiSuite
         var pending = studio.TypingCompletionTask;
         Check( !pending.IsCompleted );
         Execute( studio, "source-auto-complete" );
+        clock.Release();
         WaitForUi( () => pending.IsCompleted );
         Dispatcher.UIThread.RunJobs();
         Check( studio.State.ManualCompletionOnly && studio.ActiveSourceCompletion is null );
@@ -122,6 +128,51 @@ internal sealed partial class GuiSuite
         studio.ActiveSourceCompletion?.Close();
         studio.CloseTestSession();
     } );
+
+    /// <summary>A clock whose timers wait until the test releases them; the time it reports does not move.</summary>
+    private sealed class HeldClock : TimeProvider
+    {
+        private readonly List<( TimerCallback Callback, object? State )> _held = [];
+
+        public override ITimer CreateTimer( TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period )
+        {
+            var timer = new HeldTimer( this, callback, state );
+            timer.Change( dueTime, period );
+            return timer;
+        }
+
+        /// <summary>Ends every wait started so far.</summary>
+        internal void Release()
+        {
+            var released = _held.ToArray();
+            _held.Clear();
+            foreach ( var ( callback, state ) in released )
+            {
+                callback( state );
+            }
+        }
+
+        private sealed class HeldTimer( HeldClock clock, TimerCallback callback, object? state ) : ITimer
+        {
+            public bool Change( TimeSpan dueTime, TimeSpan period )
+            {
+                if ( dueTime != Timeout.InfiniteTimeSpan )
+                {
+                    clock._held.Add( ( callback, state ) );
+                }
+
+                return true;
+            }
+
+            public void Dispose() => clock._held.Remove( ( callback, state ) );
+
+            public ValueTask DisposeAsync()
+            {
+                Dispose();
+                return ValueTask.CompletedTask;
+            }
+        }
+    }
 
     // TD-80 (proposed in #527, docs/design/ARCHITECTURE-AUDIT-527.md): typing completion took its ticket from the one
     // cancellation slot of the source-changing command workflows, so a keystroke in Code during a workflow's worker phase

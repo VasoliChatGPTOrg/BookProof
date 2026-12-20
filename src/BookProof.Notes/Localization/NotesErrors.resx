@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveProfileDisallowsFootnote" xml:space="preserve">
+    <value>The active validation profile does not allow this footnote structure.</value>
+  </data>
+  <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
+    <value>The active validation profile does not allow the elements an index entry needs.</value>
+  </data>
+  <data name="FootnoteCaretRequired" xml:space="preserve">
+    <value>Place a single caret inside paragraph text, outside an existing link, to insert a footnote.</value>
+  </data>
+  <data name="FootnoteContextChanged" xml:space="preserve">
+    <value>The Revision or its drafts changed while the footnote was prepared. Retry with the current source.</value>
+  </data>
+  <data name="FootnoteReferenceRequired" xml:space="preserve">
+    <value>This note has no incoming reference. Add a valid note reference in Code first.</value>
+  </data>
+  <data name="FootnoteTargetInvalid" xml:space="preserve">
+    <value>Select a valid note reference, footnote body or reciprocal backlink.</value>
+  </data>
+  <data name="FootnoteTargetRequiresContentId" xml:space="preserve">
+    <value>A footnote link must target a unique ID in a local XHTML resource.</value>
+  </data>
+  <data name="FootnoteTextRequired" xml:space="preserve">
+    <value>Enter a reference label, footnote text and backlink label.</value>
+  </data>
+  <data name="NoNumberedFootnotes" xml:space="preserve">
+    <value>The revision has no numbered note references to renumber.</value>
+  </data>
+  <data name="SelectAnIndexTerm" xml:space="preserve">
+    <value>Select the term to index.</value>
+  </data>
+  <data name="TheBookHasNoIndexTerms" xml:space="preserve">
+    <value>The book has no marked index term.</value>
+  </data>
+</root>

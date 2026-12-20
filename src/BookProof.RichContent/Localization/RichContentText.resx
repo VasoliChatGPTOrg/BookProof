@@ -222,4 +222,214 @@
   <data name="ToggleTableHeaderRow" xml:space="preserve">
     <value>Toggle table header row</value>
   </data>
+  <data name="ExistingLinkTargets" xml:space="preserve">
+    <value>Existing ID targets in current drafts</value>
+  </data>
+  <data name="InsertOrEditLink" xml:space="preserve">
+    <value>Insert or edit link</value>
+  </data>
+  <data name="LinkEditingHelp" xml:space="preserve">
+    <value>Choose an existing ID or enter a local book reference or an http, https, mailto or tel URL. Internal targets are validated against current drafts. Changes use the shared draft and Undo history.</value>
+  </data>
+  <data name="LinkReference" xml:space="preserve">
+    <value>Link reference</value>
+  </data>
+  <data name="LinkReferencePlaceholder" xml:space="preserve">
+    <value>#existing-id, chapter.xhtml#existing-id or https://example.com</value>
+  </data>
+  <data name="ProfileDisallowsLinksHelp" xml:space="preserve">
+    <value>The active validation profile does not allow new or changed links. You can remove an existing link while preserving its text and author attributes.</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="EndnoteInserted" xml:space="preserve">
+    <value>Endnote inserted; its body is in {0}.</value>
+  </data>
+  <data name="FootnoteEditContextChanged" xml:space="preserve">
+    <value>The footnote context changed while the editor was open. Your newer edits were preserved.</value>
+  </data>
+  <data name="FootnoteUpdated" xml:space="preserve">
+    <value>Footnote reference, body and backlinks updated.</value>
+  </data>
+  <data name="IndexEntryAdded" xml:space="preserve">
+    <value>“{0}” added to the index in {1}.</value>
+  </data>
+  <data name="IndexGenerated" xml:space="preserve">
+    <value>Index regenerated: {0} entries in {1}.</value>
+  </data>
+  <data name="IndexPreview" xml:space="preserve">
+    <value>The index in {1} will hold {0} entries. {2} marked occurrences are added and {3} locators without an occurrence are removed.</value>
+  </data>
+  <data name="IndexPreviewLine" xml:space="preserve">
+    <value>{0}  ({1})</value>
+  </data>
+  <data name="NoIndexTerms" xml:space="preserve">
+    <value>The book has no marked index term. Mark terms with Mark index entry first.</value>
+  </data>
+  <data name="RemoveFootnoteAndBody" xml:space="preserve">
+    <value>Remove reference {0}? It is the last reference to its note, so the note body in {1} is deleted too: “{2}”. Undo restores both.</value>
+  </data>
+  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
+    <value>Remove reference {0} and its backlink? The note body stays for its {1} other references.</value>
+  </data>
+  <data name="RibbonInsertIndex" xml:space="preserve">
+    <value>Insert index</value>
+  </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>The active validation profile does not permit the requested image element or attributes.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>The active validation profile does not allow anchor elements and href attributes.</value>
+  </data>
+  <data name="ActiveProfileDisallowsTableEdit" xml:space="preserve">
+    <value>The active validation profile does not permit the table elements or attributes requested by this command.</value>
+  </data>
+  <data name="CaptionDisallowedByProfile" xml:space="preserve">
+    <value>The active validation profile does not allow this caption element.</value>
+  </data>
+  <data name="CaptionIsAmbiguous" xml:space="preserve">
+    <value>This figure or table has multiple captions. Correct its XHTML before editing the caption.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Choose an image resource in this loaded book.</value>
+  </data>
+  <data name="ClipboardHasNoTable" xml:space="preserve">
+    <value>The clipboard holds no table or tab-separated text.</value>
+  </data>
+  <data name="ClipboardTableHasSpans" xml:space="preserve">
+    <value>The copied table has merged cells; copy a table without row or column spans.</value>
+  </data>
+  <data name="EditPageMarker" xml:space="preserve">
+    <value>Edit page marker metadata</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Image dimensions must be positive whole pixel counts, or empty for automatic sizing.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>An imported image must not exceed the 64 MiB resource limit.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Choose a PNG, JPEG, GIF or WebP image.</value>
+  </data>
+  <data name="InsertTableAfterParagraph" xml:space="preserve">
+    <value>Place the caret in a body paragraph or heading. The new table is inserted after that block.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Select one existing link to edit it, or select unlinked phrasing content. Nested and overlapping links are not supported.</value>
+  </data>
+  <data name="PageMarkerCaretRequired" xml:space="preserve">
+    <value>Place a single caret in body text or select an existing page marker.</value>
+  </data>
+  <data name="PageMarkerContextChanged" xml:space="preserve">
+    <value>The Revision or its drafts changed while the page marker was prepared. Retry with the current source.</value>
+  </data>
+  <data name="PageMarkerIdDuplicate" xml:space="preserve">
+    <value>The marker ID must be unique within its XHTML document.</value>
+  </data>
+  <data name="PageMarkerIdInvalid" xml:space="preserve">
+    <value>Enter a valid XML name for the marker ID, without spaces.</value>
+  </data>
+  <data name="PageMarkerLabelRequired" xml:space="preserve">
+    <value>Enter the printed page label.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarker" xml:space="preserve">
+    <value>The active validation profile does not allow this page marker edit.</value>
+  </data>
+  <data name="SelectFigureOrTableForCaption" xml:space="preserve">
+    <value>Select a figure or table to edit its caption.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Select text to link, or place the caret inside an existing link.</value>
+  </data>
+  <data name="SelectSpanningTableCell" xml:space="preserve">
+    <value>Place the caret in a cell that spans several rows or columns to split it.</value>
+  </data>
+  <data name="SelectTableCellFirst" xml:space="preserve">
+    <value>Place the caret inside one table cell first.</value>
+  </data>
+  <data name="SelectTableCellsToMerge" xml:space="preserve">
+    <value>Select text across two or more cells of one table to merge them.</value>
+  </data>
+  <data name="TableCreationRangeInvalid" xml:space="preserve">
+    <value>Choose positive table dimensions within the supported row, column and cell limits, with a collapsed insertion caret.</value>
+  </data>
+  <data name="TableMergeHeadersConflict" xml:space="preserve">
+    <value>The selected cells differ in header kind, scope or header references; the table was not changed.</value>
+  </data>
+  <data name="TableMergeNotRectangular" xml:space="preserve">
+    <value>Merge needs a rectangle of whole cells inside one row group; the table was not changed.</value>
+  </data>
+  <data name="TableMustRetainRowAndColumn" xml:space="preserve">
+    <value>A table must retain at least one row and one column.</value>
+  </data>
+  <data name="TableStructureNotEditable" xml:space="preserve">
+    <value>This table has unsupported or incomplete row, column or span structure. Edit it in Code before using table commands.</value>
+  </data>
+  <data name="TheBookHasNoCaptionedFigures" xml:space="preserve">
+    <value>The book has no figure with a caption.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Update source image</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Update source link</value>
+  </data>
+  <data name="LinkContextChanged" xml:space="preserve">
+    <value>The source, selection, target drafts or profile changed. Reopen the link editor for the current content.</value>
+  </data>
+  <data name="LinkUpdatedDraft" xml:space="preserve">
+    <value>Link updated in the active draft. Undo restores the previous markup.</value>
+  </data>
+  <data name="ImageEditContextChanged" xml:space="preserve">
+    <value>The source, selection, resources or validation profile changed. Reopen the image editor for the current content.</value>
+  </data>
+  <data name="ImageImportedWithManifest" xml:space="preserve">
+    <value>Image and manifest updated in one transaction. Undo restores the preceding source checkpoint.</value>
+  </data>
+  <data name="ImageUpdatedDraft" xml:space="preserve">
+    <value>Image attributes updated in the active draft. Undo restores the previous markup.</value>
+  </data>
+  <data name="TableUpdatedDraft" xml:space="preserve">
+    <value>Table updated in the active draft. Undo restores its previous content and structure.</value>
+  </data>
+  <data name="TableEditContextChanged" xml:space="preserve">
+    <value>The source, selection or validation profile changed. Reopen the table editor for the current content.</value>
+  </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Image alignment applied.</value>
+  </data>
+  <data name="CrossReferenceInserted" xml:space="preserve">
+    <value>Cross-reference to {0} added to the draft.</value>
+  </data>
+  <data name="CaptionApplied" xml:space="preserve">
+    <value>Caption applied.</value>
+  </data>
+  <data name="NoCaptionedFigures" xml:space="preserve">
+    <value>The book has no figure with a caption, so there is nothing to list.</value>
+  </data>
+  <data name="FigureListPreview" xml:space="preserve">
+    <value>{0} captioned figures will be listed in reading order.</value>
+  </data>
+  <data name="FigureListPreviewUnlinked" xml:space="preserve">
+    <value>{0} captioned figures will be listed in reading order. {1} have no unique identifier and will be listed without a link.</value>
+  </data>
+  <data name="FigureListPreviewLine" xml:space="preserve">
+    <value>{0}. {1}  ({2})</value>
+  </data>
+  <data name="FigureListGenerated" xml:space="preserve">
+    <value>List of {0} figures generated.</value>
+  </data>
+  <data name="PageMarkerEditContextChanged" xml:space="preserve">
+    <value>The page marker context changed while the editor was open. Your newer edits were preserved.</value>
+  </data>
+  <data name="PageMarkerUpdated" xml:space="preserve">
+    <value>Page marker updated; text and word spacing preserved.</value>
+  </data>
+  <data name="AnchorTargetChanged" xml:space="preserve">
+    <value>The source or caret changed while the anchor was being named; nothing was inserted.</value>
+  </data>
+  <data name="AnchorInserted" xml:space="preserve">
+    <value>Inserted the anchor {0} in the draft; links can now target it.</value>
+  </data>
 </root>

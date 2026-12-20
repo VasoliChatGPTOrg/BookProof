@@ -2,11 +2,14 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Reading.Tests;
 
-internal sealed partial class ReadingSuite : BookFixtureSuite
+public sealed partial class ReadingSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private const string Start = "first.xhtml";
     private const string End = "second.xhtml";
     private const string Passage = "Bookmark here";
@@ -28,77 +31,115 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
     }
 
     private static TaskCompletionSource<string?> Dialog() => new( TaskCreationOptions.RunContinuationsAsynchronously );
-
-    internal async Task<int> RunAsync()
+    // #437 and #655. Preserve CoreSuite.Bookmarks coverage of document offsets and the final percentage.
+    [ Fact( DisplayName = "Reading progress follows the spine and reaches 100 percent only at the end" ) ]
+    public void SpineProgress()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        ( string Path, int Length )[] spine = [ ( "a.xhtml", 100 ), ( "b.xhtml", 300 ) ];
+        Assert.True( ReadingProgress.Fraction( spine, "a.xhtml", 0 ) == 0
+            && ReadingProgress.Fraction( spine, "b.xhtml", 100 ) == .5
+            && ReadingProgress.Fraction( spine, "b.xhtml", 900 ) == 1
+            && ReadingProgress.Fraction( spine, "style.css", 0 ) is null
+            && ReadingProgress.Fraction( [], "a.xhtml", 0 ) is null,
+            "Progress is not measured in the documents of the reading order" );
+        Assert.True( ReadingProgress.Percent( .999 ) == 99
+            && ReadingProgress.Percent( 1 ) == 100
+            && ReadingProgress.Percent( 0 ) == 0, "Only the end of the book may read as one hundred percent" );
+        Assert.Equal( .25, ReadingProgress.Fraction( spine, "b.xhtml", - 1 ) );
+        Assert.True( ReadingProgress.Fraction( [ ( Start, 0 ) ], Start, 0 ) is null );
+    }
 
-        // #648 (58d71cb6). A shared editing session can be viewed with or without a reading participant.
-        await Test( "Reading is optional and does not require a layout or renderer",
-            async () =>
+    // #655 and #671. The standalone reader accepts only book chapters and releases stale previews.
+    [ Fact( DisplayName = "Reading a chapter preserves the draft and invalidates the view when its source changes" ) ]
+    public async Task ChapterView()
+    {
+        var session = await Open();
+        var version = session.ChangeVersion;
+        Assert.True( ReadingChapter.Open( session, new( Revision, "missing.xhtml" ) ) is null );
+        Assert.Empty( session.Buffers );
+        using var chapter = ReadingChapter.Open( session, new( Revision, Start ) );
+        Assert.True( chapter is { IsCurrent: true, BlockCount: 1 } );
+        var source = session.Buffers.Single();
+        Assert.True( !source.Modified && session.ChangeVersion == version );
+        session.UpdateDraft( source, source.Draft.Replace( "Opening words", "Revised words", StringComparison.Ordinal ) );
+        Assert.False( chapter.IsCurrent );
+        using var revised = ReadingChapter.Open( session, new( Revision, Start ) );
+        Assert.True( revised is { IsCurrent: true } && source.Modified );
+        source.Discard();
+        Assert.False( revised.IsCurrent );
+        using var restored = ReadingChapter.Open( session, new( Revision, Start ) );
+        Assert.True( restored is { IsCurrent: true } );
+        session.RemoveBook( Revision );
+        Assert.False( restored.IsCurrent );
+    }
+
+    // #648 (58d71cb6). A shared editing session can be viewed with or without a reading participant.
+    [ Fact( DisplayName = "Reading is optional and does not require a layout or renderer" ) ]
+    public async Task OptionalReading()
+    {
+        await using var empty = ModuleComposition.Build( new ServiceCollection(), [] );
+        var session = await Open();
+        using var absent = new SessionScope<EditingSession>( empty.GetRequiredService<IServiceScopeFactory>(), session );
+        using var present = new SessionScope<EditingSession>( Factory, session );
+        Assert.True( absent.Find<BookmarkSession>() is null && present.Find<BookmarkSession>() is not null );
+        Assert.Empty( session.Buffers );
+    }
+
+    // #648 and #437 (8ee06a55). The project and its records survive opening another window.
+    [ Fact( DisplayName = "Disposing one view retires its dialog and target while the other can still rename" ) ]
+    public async Task ViewDisposal()
+    {
+        var session = await Open();
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        var old = first.Find<BookmarkSession>()!;
+        var buffer = session.Open( Revision, End );
+        var mark = Mark( old, buffer );
+        var target = old.Locate( mark )!;
+        Assert.True( target.Place.State == BookmarkState.Exact && target.IsCurrent() );
+        var answer = Dialog();
+        var pending = old.RenameAsync( mark, _ => answer.Task );
+        var version = session.ChangeVersion;
+        first.Dispose();
+        using var second = new SessionScope<EditingSession>( Factory, session );
+        var current = second.Find<BookmarkSession>()!;
+        answer.SetResult( "Obsolete label" );
+        Assert.True( await pending is null && !target.IsCurrent() );
+        Assert.True( !old.Remove( mark ) && old.Add( buffer, buffer.Draft, 0, 0 ) is null );
+        Assert.True( session.ChangeVersion == version && ReferenceEquals( mark, session.Workspace.Bookmarks.Single() ) );
+        var renamed = await current.RenameAsync( mark, _ => Task.FromResult<string?>( " Updated " ) );
+        Assert.True( renamed == mark with
         {
-            await using var empty = ModuleComposition.Build( new ServiceCollection(), [] );
-            var session = await Open();
-            using var absent = new SessionScope<EditingSession>( empty.GetRequiredService<IServiceScopeFactory>(), session );
-            using var present = new SessionScope<EditingSession>( factory, session );
-            Check( absent.Find<BookmarkSession>() is null && present.Find<BookmarkSession>() is not null );
-            Check( session.Buffers.Count == 0 );
+            Label = "Updated"
         } );
+        Assert.True( session.ChangeVersion == version + 1 && !session.CanUndo );
+    }
 
-        // #648 and #437 (8ee06a55). The project and its records survive opening another window.
-        await Test( "Disposing one view retires its dialog and target while the other can still rename",
-            async () =>
-        {
-            var session = await Open();
-            using var first = new SessionScope<EditingSession>( factory, session );
-            var old = first.Find<BookmarkSession>()!;
-            var buffer = session.Open( Revision, End );
-            var mark = Mark( old, buffer );
-            var target = old.Locate( mark )!;
-            Check( target.Place.State == BookmarkState.Exact && target.IsCurrent() );
-            var answer = Dialog();
-            var pending = old.RenameAsync( mark, _ => answer.Task );
-            var version = session.ChangeVersion;
-            first.Dispose();
-            using var second = new SessionScope<EditingSession>( factory, session );
-            var current = second.Find<BookmarkSession>()!;
-            answer.SetResult( "Obsolete label" );
-            Check( await pending is null && !target.IsCurrent() );
-            Check( !old.Remove( mark ) && old.Add( buffer, buffer.Draft, 0, 0 ) is null );
-            Check( session.ChangeVersion == version && ReferenceEquals( mark, session.Workspace.Bookmarks.Single() ) );
-            var renamed = await current.RenameAsync( mark, _ => Task.FromResult<string?>( " Updated " ) );
-            Check( renamed == mark with
-            {
-                Label = "Updated"
-            } );
-            Check( session.ChangeVersion == version + 1 && !session.CanUndo );
-        } );
+    // #648 (58d71cb6). A second view can replace the record with the very same values.
+    [ Fact( DisplayName = "Renaming back in another window cannot revive a stale answer" ) ]
+    public async Task StaleRename()
+    {
+        var session = await Open();
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
+        var current = first.Find<BookmarkSession>()!;
+        var other = second.Find<BookmarkSession>()!;
+        var mark = Mark( current, session.Open( Revision, End ) );
+        var answer = Dialog();
+        var pending = current.RenameAsync( mark, _ => answer.Task );
+        var changed = await other.RenameAsync( mark, _ => Task.FromResult<string?>( "Temporary" ) );
+        var restored = await other.RenameAsync( changed!, _ => Task.FromResult<string?>( mark.Label ) );
+        Assert.True( restored == mark && !ReferenceEquals( restored, mark ) );
+        var version = session.ChangeVersion;
+        answer.SetResult( "Too late" );
+        Assert.True( await pending is null && current.Locate( mark ) is null && !current.Remove( mark ) );
+        Assert.True( session.ChangeVersion == version && ReferenceEquals( restored, session.Workspace.Bookmarks.Single() ) );
+    }
 
-        // #648 (58d71cb6). A second view can replace the record with the very same values.
-        await Test( "Renaming back in another window cannot revive a stale answer",
-            async () =>
-        {
-            var session = await Open();
-            using var first = new SessionScope<EditingSession>( factory, session );
-            using var second = new SessionScope<EditingSession>( factory, session );
-            var current = first.Find<BookmarkSession>()!;
-            var other = second.Find<BookmarkSession>()!;
-            var mark = Mark( current, session.Open( Revision, End ) );
-            var answer = Dialog();
-            var pending = current.RenameAsync( mark, _ => answer.Task );
-            var changed = await other.RenameAsync( mark, _ => Task.FromResult<string?>( "Temporary" ) );
-            var restored = await other.RenameAsync( changed!, _ => Task.FromResult<string?>( mark.Label ) );
-            Check( restored == mark && !ReferenceEquals( restored, mark ) );
-            var version = session.ChangeVersion;
-            answer.SetResult( "Too late" );
-            Check( await pending is null && current.Locate( mark ) is null && !current.Remove( mark ) );
-            Check( session.ChangeVersion == version && ReferenceEquals( restored, session.Workspace.Bookmarks.Single() ) );
-        } );
-
-        // #648. The same file opened again in the same side is a different book.
-        await CheckView( "Replacing a book retires a pending rename and its resolved range",
-            async ( session, view, scope ) =>
+    // #648. The same file opened again in the same side is a different book.
+    [ Fact( DisplayName = "Replacing a book retires a pending rename and its resolved range" ) ]
+    public async Task BookReplacement()
+    {
+        await CheckView( async ( session, view, scope ) =>
         {
             var buffer = session.Open( Revision, End );
             var mark = Mark( view, buffer );
@@ -109,78 +150,82 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
             scope.OnChanged();
             var version = session.ChangeVersion;
             answer.SetResult( "Wrong book" );
-            Check( await pending is null && !target.IsCurrent() && session.ChangeVersion == version );
-            Check( view.Add( buffer, buffer.Draft, 0, 0 ) is null );
-            Check( view.Locate( mark )?.Place.State == BookmarkState.Exact );
+            Assert.True( await pending is null && !target.IsCurrent() && session.ChangeVersion == version );
+            Assert.True( view.Add( buffer, buffer.Draft, 0, 0 ) is null );
+            Assert.Equal( BookmarkState.Exact, view.Locate( mark )?.Place.State );
         } );
+    }
 
-        // #437 (8ee06a55). Reading a locked source can change project metadata without editing the text.
-        await CheckView( "Cancellation and unchanged labels preserve identity on a read-only original",
-            async ( session, view, _ ) =>
+    // #437 (8ee06a55). Reading a locked source can change project metadata without editing the text.
+    [ Fact( DisplayName = "Cancellation and unchanged labels preserve identity on a read-only original" ) ]
+    public async Task CancelRename()
+    {
+        await CheckView( async ( session, view, _ ) =>
         {
             var buffer = session.Open( BookSide.Original, End );
             var version = session.ChangeVersion;
             var mark = Mark( view, buffer );
-            Check( mark is { Side: BookSide.Original, Excerpt: Passage } && mark.Book == session.Project.Before!.Name );
-            Check( await view.RenameAsync( mark, _ => Task.FromResult<string?>( null ) ) is null );
-            Check( await view.RenameAsync( mark, _ => Task.FromResult<string?>( " " + mark.Label + " " ) ) is null );
-            Check( session.ChangeVersion == version + 1 && ReferenceEquals( mark, session.Workspace.Bookmarks.Single() ) );
-            Check( view.Remove( mark ) && !view.Remove( mark ) );
-            Check( session.ChangeVersion == version + 2 && session is { HasDrafts: false, CanUndo: false } );
+            Assert.True( mark is { Side: BookSide.Original, Excerpt: Passage } && mark.Book == session.Project.Before!.Name );
+            Assert.True( await view.RenameAsync( mark, _ => Task.FromResult<string?>( null ) ) is null );
+            Assert.True( await view.RenameAsync( mark, _ => Task.FromResult<string?>( " " + mark.Label + " " ) ) is null );
+            Assert.True( session.ChangeVersion == version + 1 && ReferenceEquals( mark, session.Workspace.Bookmarks.Single() ) );
+            Assert.True( view.Remove( mark ) && !view.Remove( mark ) );
+            Assert.True( session.ChangeVersion == version + 2 && session is { HasDrafts: false, CanUndo: false } );
         },
             BookSide.Original );
+    }
 
-        // #437 (8ee06a55). Previewing a relocated row does not move it until the user navigates.
-        await CheckView( "Only unique movement updates an anchor and only once",
-            ( session, view, _ ) =>
+    // #437 (8ee06a55). Previewing a relocated row does not move it until the user navigates.
+    [ Fact( DisplayName = "Only unique movement updates an anchor and only once" ) ]
+    public async Task UniqueMovement()
+    {
+        await CheckView( ( session, view, _ ) =>
         {
             var buffer = session.Open( Revision, End );
             var mark = Mark( view, buffer );
             var source = buffer.Draft;
             session.UpdateDraft( buffer, source.Replace( Passage, "text " + Passage, StringComparison.Ordinal ) );
             var version = session.ChangeVersion;
-            Check( view.Describe( mark ).State == BookmarkState.Moved && session.ChangeVersion == version );
+            Assert.True( view.Describe( mark ).State == BookmarkState.Moved && session.ChangeVersion == version );
             var target = view.Locate( mark )!;
             var moved = session.Workspace.Bookmarks.Single();
-            Check( target.IsCurrent() && moved.Offset == mark.Offset + 5 && moved.Id == mark.Id );
-            Check( view.Locate( moved )?.Place.State == BookmarkState.Exact && session.ChangeVersion == version + 1 );
+            Assert.True( target.IsCurrent() && moved.Offset == mark.Offset + 5 && moved.Id == mark.Id );
+            Assert.True( view.Locate( moved )?.Place.State == BookmarkState.Exact && session.ChangeVersion == version + 1 );
             session.UpdateDraft( buffer, source.Replace( Passage, Passage + " " + Passage, StringComparison.Ordinal ) );
             var ambiguous = session.ChangeVersion;
-            Check( view.Locate( moved )?.Place == new BookmarkPlace( BookmarkState.Ambiguous, mark.Offset, mark.Length ) );
-            Check( session.ChangeVersion == ambiguous );
+            Assert.True( view.Locate( moved )?.Place == new BookmarkPlace( BookmarkState.Ambiguous, mark.Offset, mark.Length ) );
+            Assert.True( session.ChangeVersion == ambiguous );
             session.UpdateDraft( buffer, source.Replace( Passage, "Gone", StringComparison.Ordinal ) );
             var missing = session.ChangeVersion;
-            Check( view.Locate( moved )?.Place.State == BookmarkState.Missing && session.ChangeVersion == missing );
-            Check( ReferenceEquals( moved, session.Workspace.Bookmarks.Single() ) );
+            Assert.True( view.Locate( moved )?.Place.State == BookmarkState.Missing && session.ChangeVersion == missing );
+            Assert.True( ReferenceEquals( moved, session.Workspace.Bookmarks.Single() ) );
             return Task.CompletedTask;
         } );
+    }
 
-        // #648 and #437. One view can edit an earlier chapter while another is reading a later one.
-        await CheckView( "Reading progress uses current chapter lengths without opening other drafts",
-            ( session, view, scope ) =>
+    // #648 and #437. One view can edit an earlier chapter while another is reading a later one.
+    [ Fact( DisplayName = "Reading progress uses current chapter lengths without opening other drafts" ) ]
+    public async Task CurrentChapterLengths()
+    {
+        await CheckView( ( session, view, scope ) =>
         {
             var first = session.Project.After!.Documents[ 0 ].OriginalHtml.Length;
             var last = session.Project.After.Documents[ 1 ].OriginalHtml.Length;
-            Check( view.Progress( Revision, End, 0 ) == ( double ) first / ( first + last ) );
-            Check( session.Buffers.Count == 0 && view.Progress( BookSide.Original, Start, 0 ) is null );
+            Assert.True( view.Progress( Revision, End, 0 ) == ( double ) first / ( first + last ) );
+            Assert.True( session.Buffers.Count == 0 && view.Progress( BookSide.Original, Start, 0 ) is null );
             var buffer = session.Open( Revision, Start );
             session.UpdateDraft( buffer, buffer.Draft + "     " );
             scope.OnChanged();
-            Check( view.Progress( Revision, End, 0 ) == ( double ) buffer.Draft.Length / ( buffer.Draft.Length + last ) );
-            Check( view.Progress( Revision, End, last ) == 1 && session.Buffers.Count == 1 );
+            Assert.True( view.Progress( Revision, End, 0 ) == ( double ) buffer.Draft.Length / ( buffer.Draft.Length + last ) );
+            Assert.True( view.Progress( Revision, End, last ) == 1 && session.Buffers.Count == 1 );
             return Task.CompletedTask;
         } );
-        await Annotations( factory );
-        await Commands( factory );
-        return Complete();
+    }
 
-        Task CheckView( string name, Func<EditingSession, BookmarkSession, SessionScope<EditingSession>, Task> run, BookSide side = Revision )
-            => Test( name,
-                async () =>
-        {
-            var session = await Open( side );
-            using var scope = new SessionScope<EditingSession>( factory, session );
-            await run( session, scope.Find<BookmarkSession>()!, scope );
-        } );
+    private async Task CheckView( Func<EditingSession, BookmarkSession, SessionScope<EditingSession>, Task> run, BookSide side = Revision )
+    {
+        var session = await Open( side );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
+        await run( session, scope.Find<BookmarkSession>()!, scope );
     }
 }

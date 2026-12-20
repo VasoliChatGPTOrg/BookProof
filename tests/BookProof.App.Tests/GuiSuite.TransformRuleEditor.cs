@@ -1,6 +1,5 @@
 using Vipl.BookProof.Automation.Localization;
-
-
+using Vipl.BookProof.Projects.Localization;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -172,7 +171,7 @@ internal sealed partial class GuiSuite
             Check( AcceptedChanges( dialog ).SequenceEqual( [ 1, 2, 3, 4, 6, 7, 8, 10 ] ) && CompareMarked( dialog, "TransformCompareAfter" ) == "—",
                 "Single changes were not rejected one by one" );
 
-            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( UiText.TransformRulesApplied, 8, 2 ),
+            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( AutomationText.TransformRulesApplied, 8, 2 ),
                 [ ( "Његош -- песник „Горски вијенац“ (1847) -- крај.", "Његош — песник «Горски вијенац» (1847)\u2009—\u2009крај." ), ( "Djordje -- Đorđe", "Djordje\u2009—\u2009Đorđe" ) ],
                 ( " -- ", "\u2009—\u2009" ) );
             Check( studio.Session.ChangeVersion > baseline.Version && studio.TransformRules.Rules.Length == 4, "Apply did not advance the change version or did not keep the rules" );
@@ -228,7 +227,7 @@ internal sealed partial class GuiSuite
             var broken = draft + "<broken>";
             studio.Session.UpdateDraft( buffer, broken );
             RunTransformDryRun( dialog );
-            Check( status.Text == Refused( CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) ) && !apply.IsEnabled && buffer.Draft == broken && buffer.Error is not null,
+            Check( status.Text == Refused( CoreErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) ) && !apply.IsEnabled && buffer.Draft == broken && buffer.Error is not null,
                 "An invalid draft did not refuse the dry run, or was changed: " + status.Text );
 
             InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
@@ -365,7 +364,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Whether a preparation review marks its kept preview stale after an option changed and offers neither its changes nor Apply.</summary>
-    private static bool PreparationPreviewStale( Window dialog ) => Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewStale
+    private static bool PreparationPreviewStale( Window dialog ) => Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.PreparationPreviewStale
         && !Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == 0;
 
     /// <summary>Cancels a review and checks that both books, the drafts, the dirty state and the history are as they were before it opened.</summary>
@@ -382,7 +381,7 @@ internal sealed partial class GuiSuite
         var broken = buffer.Draft + "<broken>";
         studio.Session.UpdateDraft( buffer, broken );
         RunTransformDryRun( dialog );
-        Check( PreviewRefusedWith( dialog, CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, path ) ) && buffer.Draft == broken && buffer.Error is not null,
+        Check( PreviewRefusedWith( dialog, CoreErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, path ) ) && buffer.Draft == broken && buffer.Error is not null,
             "An invalid draft did not refuse the preview, or was changed: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
         return buffer;
     }
@@ -406,7 +405,7 @@ internal sealed partial class GuiSuite
     {
         var ( buffer, draft ) = EditTransformDraft( studio, edit.Before, edit.After );
         InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
-        Check( studio.GlobalStatus.Text == CoreErrorText.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
+        Check( studio.GlobalStatus.Text == ProjectsErrors.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
             && Preserved( studio.Session.Project.After!, baseline.Revision ) && Preserved( studio.Session.Project.Before!, baseline.Original ),
             "Apply over a document changed since the preview was not refused unwritten: " + studio.GlobalStatus.Text );
     }

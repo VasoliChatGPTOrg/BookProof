@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App.Files;
 
 /// <summary>Storage picker patterns and default names composed from the owners of each file format.</summary>

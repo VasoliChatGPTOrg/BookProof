@@ -10,6 +10,12 @@ public interface ISearchableCommand
     string Category { get; }
 }
 
+/// <summary>One localized command result and its current shortcut, state and availability.</summary>
+public sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason, string? Icon = null )
+{
+    public bool? Checked { get; init; }
+}
+
 /// <summary>Ranks title prefixes first, then orders by localized category and title, preserving ties in catalog order.</summary>
 public static class CommandSearch
 {

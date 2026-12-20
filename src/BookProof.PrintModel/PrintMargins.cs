@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.PrintModel;
 
 /// <summary>
@@ -30,12 +32,37 @@ public static class PrintMargins
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, BindingKey, OddEvenShiftKey ];
 
-    private static ImmutableArray<PrintMarginPreset> Presets { get; } =
+    /// <summary>The prefix of a margin value that states its own edges rather than naming a preset (#416).</summary>
+    public const string CustomPrefix = "custom:";
+
+    /// <summary>The suffix of a custom margin value whose left and right edges are the inside and outside ones.</summary>
+    private const string MirroredSuffix = "mirrored";
+
+    /// <summary>The widest edge a custom margin may state: 200 mm, more than half of an A3 page's width.</summary>
+    public const long MaximumCustomEdgeMicrometers = 200_000;
+
+    private const char CustomSeparator = ',';
+
+    /// <summary>
+    /// The presets (#416). They are conventions, not ISO margin standards. Normal, narrow, moderate and wide are the values
+    /// of Word's margin gallery; office-2003 is its "Office 2003 Default" (1 in top and bottom, 1.25 in sides) and
+    /// word-mirrored its "Mirrored" (1 in top, bottom and outside, 1.25 in inside). The metric presets are symmetric at
+    /// the millimeters they name. The book presets are BookProof's own binding-oriented text blocks.
+    /// </summary>
+    public static ImmutableArray<PrintMarginPreset> All { get; } =
     [
         new( "normal", 25_400, 25_400, 25_400, 25_400, false ),
         new( "narrow", 12_700, 12_700, 12_700, 12_700, false ),
         new( "moderate", 25_400, 19_050, 25_400, 19_050, false ),
         new( "wide", 25_400, 50_800, 25_400, 50_800, false ),
+        new( "office-2003", 25_400, 31_750, 25_400, 31_750, false ),
+        new( "word-mirrored", 25_400, 25_400, 25_400, 31_750, true ),
+        new( "metric-5", 5_000, 5_000, 5_000, 5_000, false ),
+        new( "metric-10", 10_000, 10_000, 10_000, 10_000, false ),
+        new( "metric-15", 15_000, 15_000, 15_000, 15_000, false ),
+        new( "metric-20", 20_000, 20_000, 20_000, 20_000, false ),
+        new( "metric-25", 25_000, 25_000, 25_000, 25_000, false ),
+        new( "metric-30", 30_000, 30_000, 30_000, 30_000, false ),
         new( "mirrored-book", 18_000, 16_000, 22_000, 23_000, true ),
         new( "book-compact", 12_000, 12_000, 16_000, 18_000, true ),
         new( "book-generous", 24_000, 22_000, 30_000, 30_000, true ),
@@ -45,8 +72,45 @@ public static class PrintMargins
     /// <summary>Whether the profile binds the book on its right edge, so that its first page is a left-hand page.</summary>
     public static bool BoundRight( PrintProfile profile ) => PrintProfiles.Value( profile, BindingKey ).Text == RightBinding;
 
-    /// <summary>The preset with this identifier, or null.</summary>
-    private static PrintMarginPreset? Find( string id ) => Presets.FirstOrDefault( preset => preset.Id == id );
+    /// <summary>The preset with this identifier, the margins a custom value states, or null.</summary>
+    public static PrintMarginPreset? Find( string id ) => All.FirstOrDefault( preset => preset.Id == id ) ?? ParseCustom( id );
+
+    /// <summary>
+    /// A margin value with its own edges (#416: "make user presets editable"): <c>custom:top,right,bottom,left</c> in whole
+    /// micrometers of an odd page bound on the left, followed by <c>,mirrored</c> when left and right are inside and outside.
+    /// </summary>
+    public static string Custom( long top, long right, long bottom, long left, bool mirrored )
+    {
+        var value = CustomPrefix + string.Join( CustomSeparator,
+            Edge( top, nameof( top ) ),
+            Edge( right, nameof( right ) ),
+            Edge( bottom, nameof( bottom ) ),
+            Edge( left, nameof( left ) ) );
+        return mirrored ? value + CustomSeparator + MirroredSuffix : value;
+
+        static string Edge( long edge, string parameter ) => edge is < 0 or > MaximumCustomEdgeMicrometers
+            ? throw new ArgumentOutOfRangeException( parameter, edge, ErrorText.Format( PrintModelText.CustomMarginRange, MaximumCustomEdgeMicrometers ) )
+            : edge.ToString( CultureInfo.InvariantCulture );
+    }
+
+    /// <summary>The margins a custom value states, or null for any other text or an edge outside the limits.</summary>
+    private static PrintMarginPreset? ParseCustom( string value )
+    {
+        if ( !value.StartsWith( CustomPrefix, StringComparison.Ordinal ) )
+            return null;
+
+        var parts = value[ CustomPrefix.Length .. ].Split( CustomSeparator );
+        var mirrored = parts is [ _, _, _, _, MirroredSuffix ];
+        if ( parts.Length != 4 && !mirrored )
+            return null;
+
+        var edges = parts.Take( 4 ).Select( Edge ).ToArray();
+        return edges is [ >= 0 and var top, >= 0 and var right, >= 0 and var bottom, >= 0 and var left ] ? new( value, top, right, bottom, left, mirrored ) : null;
+
+        // An edge that is not a whole count of micrometers within the limits reads as -1, which no margin has.
+        static long Edge( string text ) =>
+            long.TryParse( text, NumberStyles.None, CultureInfo.InvariantCulture, out var edge ) && edge <= MaximumCustomEdgeMicrometers ? edge : - 1;
+    }
 
     /// <summary>The preset the profile names, or null when its <c>margin</c> setting names none of the presets.</summary>
     public static PrintMarginPreset? Preset( PrintProfile profile ) => Find( PrintProfiles.Value( profile, SettingKey ).Text );

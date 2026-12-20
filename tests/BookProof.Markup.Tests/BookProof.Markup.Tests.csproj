@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Vipl.BookProof.Markup.Tests</RootNamespace>
+  </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../../src/BookProof.Markup/BookProof.Markup.csproj" />
+  </ItemGroup>
+</Project>

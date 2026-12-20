@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Modules.Localization;
 using Vipl.BookProof.Ribbon;
@@ -6,6 +7,50 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #471, #667. Export the Full host after startup, including module projections and optional providers.
+    internal int ExportCommandCatalog( string path )
+    {
+        var studio = OpenStudio( "edit" );
+        try
+        {
+            Directory.CreateDirectory( Path.GetDirectoryName( Path.GetFullPath( path ) )! );
+            using var file = File.Create( path );
+            using var writer = new Utf8JsonWriter( file );
+            writer.WriteStartArray();
+            var definitions = StudioCommandCatalog.Definitions;
+            foreach ( var definition in definitions )
+            {
+                writer.WriteStartObject();
+                writer.WriteString( "Id", definition.Id );
+                writer.WriteString( "Category", definition.Category );
+                writer.WriteBoolean( "Registered", studio.HandlesCommand( definition.Id ) );
+                writer.WriteBoolean( "Placed", studio.Commands.ContainsKey( definition.Id ) );
+                writer.WriteBoolean( "RefreshOnContentChange", definition.RefreshOnContentChange );
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+            return definitions.Length > 0 && definitions.All( definition => studio.HandlesCommand( definition.Id ) ) ? 0 : 1;
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    }
+
+    private void CheckCatalogRows( StudioWindow studio )
+    {
+        var ids = StudioCommandCatalog.Definitions.Select( definition => definition.Id ).ToArray();
+        var path = Path.Combine( _repositoryRoot, "docs/design/workspaces-v17/command-matrix.md" );
+        var rows = File.ReadLines( path )
+            .Where( line => line.StartsWith( "| `", StringComparison.Ordinal ) )
+            .Select( line => line.Split( '`' )[ 1 ] )
+            .ToArray();
+        var missing = ids.Where( id => !studio.HandlesCommand( id ) ).ToArray();
+        Check( missing.Length == 0, $"Commands without a handler in Full: {string.Join( ", ", missing )}" );
+        Check( ids.SequenceEqual( rows ),
+            $"The command matrix does not match Full. Missing [{string.Join( ", ", ids.Except( rows ) )}], extra [{string.Join( ", ", rows.Except( ids ) )}]. Check the order as well." );
+    }
+
     // #646 and #471: the empty workspace used to offer unavailable actions on several pages.
     // Walk every installed tab, including those reachable from the overflow menu.
     private void EmptyProjectCommandAvailability() => Test( "An empty project never offers a refused command on any installed ribbon page",
@@ -19,7 +64,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             var shown = studio.GetVisualDescendants().OfType<Control>()
-                .Where( control => control.IsEffectivelyVisible && control.IsEffectivelyEnabled && control.Bounds is { Width: > 0, Height: > 0 } )
+                .Where( control => control is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, Bounds: { Width: > 0, Height: > 0 } } )
                 .ToHashSet();
             foreach ( var ( id, controls ) in studio.Commands )
             {
@@ -39,6 +84,84 @@ internal sealed partial class GuiSuite
         }
         studio.CloseTestSession();
     } );
+
+    // #646. Preserve the Full editor refresh set from 3908edf9 independently of module registration order.
+    private void EditorRefreshContributions() => Test( "Installed features supply each editor refresh command exactly once",
+        () =>
+    {
+        string[] expected = [
+            .. InlineFormattingCommands.ToggleIds,
+            .. InlineFormattingCommands.CharacterIds,
+            .. TypographyCommands.Corrections.Select( entry => entry.Id ),
+            .. TypographyCommands.Tools.Select( entry => entry.Id ),
+            .. TypographyCommands.Characters.Select( entry => entry.Id ),
+            "show-blocks",
+            "show-formatting",
+            "show-ocr-diffs",
+            ComparisonTools.Uniform,
+            ComparisonTools.Settings,
+            "formatting-marks",
+            "whitespace",
+            .. ListCommands.Definitions.Select( command => command.Id ),
+            "insert-link",
+            "insert-image",
+            "insert-footnote",
+            "insert-page",
+            .. TableCommands.Actions.Select( action => action.Id ),
+            "language",
+            "element-language",
+            "document-language",
+            "format-source",
+            "source-format-options",
+            "clean-html",
+            "source-view-preferences",
+            SourceViewCommands.SourceWordWrapCommand,
+            "document-view-preferences",
+            "reset-document-view",
+            "current-html",
+            "entire-epub",
+            "continuous",
+            .. DocumentFlowCommands.Breaks.Select( command => command.Id )
+        ];
+        var actual = StudioCommandCatalog.EditorContextCommands;
+        Check( actual.Order( StringComparer.Ordinal ).SequenceEqual( expected.Order( StringComparer.Ordinal ) ) );
+        Check( actual.Distinct( StringComparer.Ordinal ).Count() == actual.Length );
+    } );
+
+    // #646 and TD-82 (#635, fc7acf2f). Every subscribed placement follows the router immediately
+    // across book and PDF focus changes, including actions outside the searchable catalog. The return to editing is the
+    // Edit mode command ("Return to editor"); the original "edit" was never a registered identifier and did nothing.
+    private void ContentPlacementAvailability() => Test( "Content commands follow both books, PDF focus and the return to editing",
+        () =>
+    {
+        var books = OpenBooks( NavigationBook(), NavigationBook() );
+        CheckContentPlacements( books );
+        books.CloseTestSession();
+
+        var demo = PdfFocusedDemo();
+        Check( demo.State.PdfFocused );
+        CheckContentPlacements( demo );
+        Execute( demo, "mode-edit" );
+        Check( demo.State is { PdfFocused: false, ActiveSide: BookSide.Revision } );
+        CheckContentPlacements( demo );
+        demo.CloseTestSession();
+    } );
+
+    private static void CheckContentPlacements( StudioWindow studio )
+    {
+        var checkedControls = 0;
+        foreach ( var id in studio.ContentChangeCommands )
+        {
+            if ( !studio.Commands.TryGetValue( id, out var controls ) )
+                continue;
+
+            var available = studio.CommandUnavailable( id ) is null;
+            Check( controls.All( control => control.IsEnabled == available ), $"Stale content command placement for {id}" );
+            checkedControls += controls.Count;
+        }
+
+        Check( checkedControls > 0 );
+    }
 
     // #646: the initially empty Studio showed enabled style, design and history buttons despite router refusals.
     // Include both searchable and ribbon-only actions. A built-in design must stay protected after opening a book.
@@ -71,7 +194,7 @@ internal sealed partial class GuiSuite
 
         void Verify( string id, bool enabled )
         {
-            Check( ( studio.CommandUnavailable( id ) is null ) == enabled );
+            Check( studio.CommandUnavailable( id ) is null == enabled );
             var controls = studio.Commands[ id ];
             Check( controls.Count > 0 && controls.All( control => control.IsEnabled == enabled ),
                 $"Placements for {id} did not follow the command router" );
@@ -88,13 +211,13 @@ internal sealed partial class GuiSuite
         VerifyReason( null );
         EditPackage( book,
             ( package, ns ) => package.Descendants( ns + "item" ).Single( item => ( string? ) item.Attribute( "properties" ) == "nav" ).Attribute( "properties" )!.Remove() );
-        VerifyReason( UiText.OpenAnEPUBRevisionWithANavigationDocument );
+        VerifyReason( EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument );
         book.Resources[ book.PackagePath! ] = original;
         VerifyReason( null );
 
         var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending -->" );
-        VerifyReason( UiText.ApplyOrDiscardTheNavigationDraftFirst );
+        VerifyReason( EpubStructureText.ApplyOrDiscardTheNavigationDraftFirst );
         buffer.Discard();
         VerifyReason( null );
         studio.CloseTestSession();
@@ -135,7 +258,7 @@ internal sealed partial class GuiSuite
                     Check( reason == expected );
                 }
                 Check( offered.DisabledReason == reason && ( expected is null || reason is not null ) );
-                Check( controls.Count > 0 && controls.All( control => control.IsEnabled == ( reason is null ) ),
+                Check( controls.Count > 0 && controls.All( control => control.IsEnabled == reason is null ),
                     $"References controls did not follow availability for {id}" );
             }
         }
@@ -155,6 +278,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio( "edit" );
         var definitions = StudioCommandCatalog.Definitions;
+        CheckCatalogRows( studio );
         Check( definitions.Select( definition => definition.Id ).Distinct().Count() == definitions.Length && definitions.All( definition => definition.Title.Trim().Length > 0 && definition.Category.Trim().Length > 0 ),
             "A catalog command repeats an identifier or has no title or category" );
         var unsearchable = definitions
@@ -205,7 +329,7 @@ internal sealed partial class GuiSuite
         Test( "Command verification rejects a catalog command answered only by a prefix, such as an open focus prefix",
             () =>
         {
-            var router = new CommandRouter( () => null );
+            var router = new CommandRouter( () => null, () => StudioCommandCatalog.Definitions );
             router.Register( [ .. StudioCommandCatalog.Definitions.Select( definition => definition.Id ).Where( id => id != "focus-book" ) ], _ => Task.CompletedTask );
             router.RegisterPrefix( "focus-", _ => Task.CompletedTask );
             Check( router.HasHandler( "focus-nonexistent" ), "The prefix binding no longer answers for its own identifiers" );
@@ -394,7 +518,7 @@ internal sealed partial class GuiSuite
         Check( studio.State.PdfFocused && studio.State.ActivePath == buffer.Path );
         Execute( studio, discard );
         Check( buffer.Modified && buffer.Draft == pending && studio.State.PdfFocused );
-        Check( studio.CommandUnavailable( discard ) == UiText.TheActiveResourceHasNoDraftToDiscard );
+        Check( studio.CommandUnavailable( discard ) == ShellText.TheActiveResourceHasNoDraftToDiscard );
         studio.ActivateBookSource( BookSide.Revision, buffer.Path );
         Check( studio.CommandUnavailable( discard ) is null );
         Execute( studio, discard );
@@ -416,12 +540,12 @@ internal sealed partial class GuiSuite
         foreach ( var id in presentationCommands )
         {
             var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Title;
-            Check( studio.CommandUnavailable( id ) == UiText.SelectAnEPUBSourceToChangeItsEditorOr
-                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == UiText.SelectAnEPUBSourceToChangeItsEditorOr,
+            Check( studio.CommandUnavailable( id ) == DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr
+                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr,
                 $"{id} gave another reason while the PDF had focus: " + studio.CommandUnavailable( id ) );
             studio.GlobalStatus.Text = "";
             Execute( studio, id );
-            Check( studio.GlobalStatus.Text == UiText.SelectAnEPUBSourceToChangeItsEditorOr && studio.State.PdfFocused
+            Check( studio.GlobalStatus.Text == DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr && studio.State.PdfFocused
                 && studio.State.Editor == editor && studio.State.Flow == flow && studio.State.Scope == scope && studio.State.ShowRuler == ruler,
                 $"{id} ran or reported another reason while the PDF had focus: " + studio.GlobalStatus.Text );
         }

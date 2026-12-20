@@ -138,4 +138,327 @@
   <data name="WholeWord" xml:space="preserve">
     <value>Cela reč</value>
   </data>
+  <data name="Column" xml:space="preserve">
+    <value>Kolona</value>
+  </data>
+  <data name="GoToLine" xml:space="preserve">
+    <value>Idi na red</value>
+  </data>
+  <data name="GoToSourceLine" xml:space="preserve">
+    <value>Idi na red izvora</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="SourceColumn" xml:space="preserve">
+    <value>Kolona izvora</value>
+  </data>
+  <data name="SourceLine" xml:space="preserve">
+    <value>Red izvora</value>
+  </data>
+  <data name="AllNotes" xml:space="preserve">
+    <value>Sve napomene</value>
+  </data>
+  <data name="AuxiliaryPrefix" xml:space="preserve">
+    <value>Pomoćno · </value>
+  </data>
+  <data name="Book2" xml:space="preserve">
+    <value>{0} knjiga {1}{2}</value>
+  </data>
+  <data name="ContentsFromHeadings" xml:space="preserve">
+    <value>Iz naslova — knjiga nema sadržaj</value>
+  </data>
+  <data name="ContentsMissingAnchor" xml:space="preserve">
+    <value>{0} (odredište nedostaje)</value>
+  </data>
+  <data name="EditableRevision" xml:space="preserve">
+    <value>Revizija koja se može uređivati</value>
+  </data>
+  <data name="ExplorerResourceDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3} · {4:N0} potvrđenih bajtova</value>
+  </data>
+  <data name="FilterContents" xml:space="preserve">
+    <value>Filtriraj sadržaj</value>
+  </data>
+  <data name="FontResources" xml:space="preserve">
+    <value>Fontovi</value>
+  </data>
+  <data name="GoToNoteReference" xml:space="preserve">
+    <value>Idi na referencu</value>
+  </data>
+  <data name="GoToNoteText" xml:space="preserve">
+    <value>Idi na napomenu</value>
+  </data>
+  <data name="ImageResources" xml:space="preserve">
+    <value>Slike</value>
+  </data>
+  <data name="NoEarlierContentsPlace" xml:space="preserve">
+    <value>Nema ranijeg mesta u istoriji sadržaja.</value>
+  </data>
+  <data name="NoLaterContentsPlace" xml:space="preserve">
+    <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
+  </data>
+  <data name="NoteProblemMissing" xml:space="preserve">
+    <value>Napomena nije u knjizi</value>
+  </data>
+  <data name="NoteProblemUnidentified" xml:space="preserve">
+    <value>Referenca nema identifikator</value>
+  </data>
+  <data name="NoteProblemUnreferenced" xml:space="preserve">
+    <value>Nijedna referenca ne vodi do ove napomene</value>
+  </data>
+  <data name="NoteWithoutReference" xml:space="preserve">
+    <value>Napomena bez reference</value>
+  </data>
+  <data name="NotesDraftsNotListed" xml:space="preserve">
+    <value>neprimenjeni nacrti nisu uključeni</value>
+  </data>
+  <data name="NotesFilter" xml:space="preserve">
+    <value>Prikazane napomene</value>
+  </data>
+  <data name="NotesSummary" xml:space="preserve">
+    <value>Prikazano {0} od {1} napomena · {2} sa problemima</value>
+  </data>
+  <data name="NotesWithProblems" xml:space="preserve">
+    <value>Sa problemima</value>
+  </data>
+  <data name="OtherResources" xml:space="preserve">
+    <value>Ostalo</value>
+  </data>
+  <data name="PackageAndNavigation" xml:space="preserve">
+    <value>Paket i navigacija</value>
+  </data>
+  <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
+    <value>Odštampana EPUB oznaka: {0}. Ovo nije list uređivača niti fizički PDF indeks.
+{1} · red izvora {2}</value>
+  </data>
+  <data name="ReadOnlyCommaSuffix" xml:space="preserve">
+    <value>, samo za čitanje</value>
+  </data>
+  <data name="ReadOnlySuffix" xml:space="preserve">
+    <value> · Samo za čitanje</value>
+  </data>
+  <data name="ResourceGroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="RibbonEndnotes" xml:space="preserve">
+    <value>Završne napomene</value>
+  </data>
+  <data name="RibbonNotes" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
+  <data name="RibbonResources" xml:space="preserve">
+    <value>Resursi</value>
+  </data>
+  <data name="SearchNotes" xml:space="preserve">
+    <value>Pretraži napomene</value>
+  </data>
+  <data name="SourceLine2" xml:space="preserve">
+    <value>{0} · {1} · {2} · red izvora {3} · {4}</value>
+  </data>
+  <data name="SourceLine3" xml:space="preserve">
+    <value>{0}
+{1} · red izvora {2}</value>
+  </data>
+  <data name="StyleResources" xml:space="preserve">
+    <value>Stilovi</value>
+  </data>
+  <data name="TextResources" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="FindChangeExcerptRepresentation" xml:space="preserve">
+    <value>Isečak potvrđene izmene</value>
+  </data>
+  <data name="FindChangesNeedComparison" xml:space="preserve">
+    <value>Izmene · prvo otvorite original i reviziju za poređenje.</value>
+  </data>
+  <data name="FindChangesStatus" xml:space="preserve">
+    <value>Izmene · filter {0} · {1} rezultata · isečci iz potvrđenog poređenja</value>
+  </data>
+  <data name="FindCurrentDocumentTarget" xml:space="preserve">
+    <value>Trenutni dokument · {0} · {1}</value>
+  </data>
+  <data name="FindEnterTextStatus" xml:space="preserve">
+    <value>{0} · unesite tekst. Pretraga {1} · {2}</value>
+  </data>
+  <data name="FindRawRepresentation" xml:space="preserve">
+    <value>Sirovi izvor</value>
+  </data>
+  <data name="FindRenderedRepresentation" xml:space="preserve">
+    <value>Iscrtani tekst za korekturu</value>
+  </data>
+  <data name="RevisionEpubTarget" xml:space="preserve">
+    <value>EPUB revizije</value>
+  </data>
+  <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
+    <value>Rezultati pretrage su se promenili; ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="SearchingLocalProcessing" xml:space="preserve">
+    <value>Pretraga je u toku… · lokalna obrada</value>
+  </data>
+  <data name="RenderedTextMatchSource" xml:space="preserve">
+    <value>{0} · {1} · poklapanje iscrtanog teksta · {2} · izvor {3}:{4}</value>
+  </data>
+  <data name="SourceMatch" xml:space="preserve">
+    <value>{0} · {1} · poklapanje u izvoru {2}:{3}</value>
+  </data>
+  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
+    <value>Knjiga se promenila od pretrage iscrtanog teksta. Ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
+    <value>Izvor se promenio od ove pretrage. Ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="EnterRunsTheSelectedCommandEscCloses" xml:space="preserve">
+    <value>Enter pokreće izabranu komandu · Esc zatvara</value>
+  </data>
+  <data name="MatchingCommands" xml:space="preserve">
+    <value>Odgovarajuće komande</value>
+  </data>
+  <data name="NoMatchingCommands" xml:space="preserve">
+    <value>Nema odgovarajućih komandi</value>
+  </data>
+  <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
+    <value>Pretraga po komandi, panelu ili stilu…</value>
+  </data>
+  <data name="SearchCategories" xml:space="preserve">
+    <value>Kategorije pretrage</value>
+  </data>
+  <data name="SearchCommands2" xml:space="preserve">
+    <value>Pretraži komande</value>
+  </data>
+  <data name="SearchEverywhere" xml:space="preserve">
+    <value>Pretraži sve</value>
+  </data>
+  <data name="SearchEverywhereHint" xml:space="preserve">
+    <value>Enter otvara izabrani rezultat · traka kategorija sužava rezultate · Esc zatvara</value>
+  </data>
+  <data name="SearchEverywhereNoResults" xml:space="preserve">
+    <value>Nema odgovarajućih rezultata</value>
+  </data>
+  <data name="SearchEverywherePrompt" xml:space="preserve">
+    <value>Pretražite tekst, komande, naslove, datoteke i izmene…</value>
+  </data>
+  <data name="SearchEverywhereResults" xml:space="preserve">
+    <value>Rezultati pretrage</value>
+  </data>
+  <data name="SearchEverywhereSearching" xml:space="preserve">
+    <value>Pretraga je u toku…</value>
+  </data>
+  <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
+    <value>Više od jedne oznake originalnog EPUB-a odgovara ovoj fizičkoj strani; jedinstvena lokacija u izvoru se ne navodi.</value>
+  </data>
+  <data name="BookSourcePositionDetail" xml:space="preserve">
+    <value>{0} izvor: {1}. {2}</value>
+  </data>
+  <data name="CanonicalReferencePosition" xml:space="preserve">
+    <value>Ref. {0}</value>
+  </data>
+  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
+    <value>Kanonske reference ovde (nezavisno od izvornih i štampanih stranica): {0}</value>
+  </data>
+  <data name="EPUBPResolving" xml:space="preserve">
+    <value>{0} · EPUB str. se razrešava</value>
+  </data>
+  <data name="EPUBPositionUnavailableInvalidCode" xml:space="preserve">
+    <value>EPUB pozicija nije dostupna · neispravan Kod</value>
+  </data>
+  <data name="EPUBPositionUnknown" xml:space="preserve">
+    <value>EPUB pozicija je nepoznata</value>
+  </data>
+  <data name="InvalidCodeDesignPositionDetail" xml:space="preserve">
+    <value>Pozicija opisuje poslednji ispravan pregled Dizajna; njegov nacrt u Kodu nije ispravan.</value>
+  </data>
+  <data name="ManualPhysicalPageDetail" xml:space="preserve">
+    <value>Izabrana fizička PDF strana: {0} od {1}; u ručnom režimu može ostati nezavisna.</value>
+  </data>
+  <data name="MissingOriginalPrintedPage" xml:space="preserve">
+    <value>Nijedna oznaka originalnog EPUB-a ne odgovara ovoj fizičkoj strani.</value>
+  </data>
+  <data name="MissingPrintedPageAtPosition" xml:space="preserve">
+    <value>Na ovoj lokaciji nema oznake odštampane EPUB strane.</value>
+  </data>
+  <data name="NoBookPosition" xml:space="preserve">
+    <value>Nema pozicije u knjizi.</value>
+  </data>
+  <data name="OpenAPDFReference" xml:space="preserve">
+    <value>Otvorite PDF referencu.</value>
+  </data>
+  <data name="OriginalPrintedPageDetail" xml:space="preserve">
+    <value>Odštampana oznaka originalnog EPUB-a: {0}; izvor: {1}; oznaka: {2}</value>
+  </data>
+  <data name="OriginalSourcePositionDetail" xml:space="preserve">
+    <value>Originalni izvor: {0}; podržani pasus/blok: {1}.</value>
+  </data>
+  <data name="ParagraphNumber" xml:space="preserve">
+    <value>¶{0}</value>
+  </data>
+  <data name="ParagraphPositionUnknown" xml:space="preserve">
+    <value>Nepoznat pasus</value>
+  </data>
+  <data name="PdfPositionAmbiguous" xml:space="preserve">
+    <value>EPUB str. višeznačna</value>
+  </data>
+  <data name="PdfPositionNotLoaded" xml:space="preserve">
+    <value>PDF nije učitan</value>
+  </data>
+  <data name="PdfPositionUnmapped" xml:space="preserve">
+    <value>EPUB str. nije mapirana</value>
+  </data>
+  <data name="PhysicalPdfIndex" xml:space="preserve">
+    <value>PDF strana {0}/{1}</value>
+  </data>
+  <data name="PhysicalPdfIndexDetail" xml:space="preserve">
+    <value>Fizički PDF indeks: {0} od {1}. {2}</value>
+  </data>
+  <data name="PositionLookupFailed" xml:space="preserve">
+    <value>Traženje pozicije nije uspelo: {0}</value>
+  </data>
+  <data name="PositionUnavailable" xml:space="preserve">
+    <value>Pozicija nije dostupna</value>
+  </data>
+  <data name="PrintedLabelUnknown" xml:space="preserve">
+    <value>nepoznato</value>
+  </data>
+  <data name="PrintedPageAtPosition" xml:space="preserve">
+    <value>Odštampana EPUB oznaka: {0}; oznaka: {1}.</value>
+  </data>
+  <data name="ReadingPosition" xml:space="preserve">
+    <value>Čitanje: {0}</value>
+  </data>
+  <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
+    <value>Izaberite tekst ili pređite na podržani pasus.</value>
+  </data>
+  <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
+    <value>Nacrt izvora nije ispravan. Pozicije odštampanih strana se ne pogađaju iz njegovog poslednjeg ispravnog pregleda.</value>
+  </data>
+  <data name="NoNextNote" xml:space="preserve">
+    <value>U knjizi nema kasnije reference na napomenu.</value>
+  </data>
+  <data name="NoPreviousNote" xml:space="preserve">
+    <value>U knjizi nema ranije reference na napomenu.</value>
+  </data>
+  <data name="NotePlace" xml:space="preserve">
+    <value>Referenca napomene {0} od {1}</value>
+  </data>
+  <data name="NoteTargetMissing" xml:space="preserve">
+    <value>njena napomena nije u knjizi</value>
+  </data>
+  <data name="RibbonNextNote" xml:space="preserve">
+    <value>Sledeća napomena</value>
+  </data>
+  <data name="RibbonPreviousNote" xml:space="preserve">
+    <value>Prethodna napomena</value>
+  </data>
+  <data name="RibbonShowNotes" xml:space="preserve">
+    <value>Prikaži napomene</value>
+  </data>
+  <data name="ShowBookContents" xml:space="preserve">
+    <value>Sadržaj knjige</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
+    <value>Ispravite ili odbacite neispravan nacrt izvora pre prelaska na naslov. Pregled strukture opisuje poslednji ispravan pregled.</value>
+  </data>
+  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
+    <value>Ovaj naslov se promenio ili je višeznačan u trenutnom nacrtu. Struktura knjige je osvežena; ponovo izaberite trenutni naslov.</value>
+  </data>
 </root>

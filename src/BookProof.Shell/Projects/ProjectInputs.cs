@@ -1,0 +1,245 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Preferences;
+
+namespace Vipl.BookProof.Shell;
+
+/// <summary>Platform choices and presentation for a validated input. The host chooses how to prepare a scan.</summary>
+public interface IProjectInputHost<TScan> where TScan : class
+{
+    EditingSession Session { get; }
+    bool Closed { get; }
+
+    Task<( ReviewProject Project, TScan? Pdf )> ReadProjectAsync( string path, CancellationToken ct );
+
+    Task<ConfirmationChoice> UnsavedProjectAsync();
+
+    Task<ConfirmationChoice> ConfirmPdfAsync();
+
+    Task SaveAsync();
+
+    Task PresentProjectAsync( ReviewProject project, string path, TScan? pdf, Action finish );
+
+    Task LoadBookAsync( BookSide side, Book book );
+
+    Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, TScan prepared );
+
+    void RestoreProjectPath( string? path );
+
+    void UpdateFileCommands();
+
+    void Remember( RecentFileKind kind, string path );
+
+    void Status( string message );
+
+    void ScheduleClose( Func<bool> stillCurrent );
+}
+
+/// <summary>Coordinates project, book and scan replacement. Only the latest request can replace its original session.</summary>
+public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWriteState writes ) where TScan : class
+{
+    /// <summary>
+    /// A read that finishes before its await still continues in a later dispatcher turn, so the status bar's Cancel, or a newer
+    /// request, always retires an input whose worker was fast, before it replaces the workspace (#640).
+    /// </summary>
+    private const ConfigureAwaitOptions ReadReturnsInLaterTurn = ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding;
+
+    private EditingSession Session => host.Session;
+
+    private EditingSession? _closeAfterWrite;
+    private readonly SuppressionScope _confirmingClose = new();
+
+    /// <summary>Cancel the native close before waiting. A second request joins the same prompt or file write.</summary>
+    public async Task RequestCloseAsync( Action cancel, bool alreadyApproved )
+    {
+        var session = Session;
+        if ( writes.InProgress )
+        {
+            cancel();
+            _closeAfterWrite = session;
+            host.Status( ShellText.FinishingTheFileWriteBeforeClosing );
+            return;
+        }
+        if ( alreadyApproved || session is { Dirty: false, HasDrafts: false } )
+            return;
+        cancel();
+        if ( _confirmingClose.Suppressed )
+            return;
+        using var confirmation = _confirmingClose.Enter();
+        if ( await ConfirmReplacementAsync() )
+        {
+            ScheduleClose( session );
+        }
+    }
+
+    public void ResumeClose()
+    {
+        if ( _closeAfterWrite is not { } session )
+            return;
+        _closeAfterWrite = null;
+        if ( !_confirmingClose.Suppressed )
+        {
+            ScheduleClose( session );
+        }
+    }
+
+    private void ScheduleClose( EditingSession session )
+    {
+        // The platform posts another normal close. New edits must be checked again when that event arrives.
+        if ( Current() )
+        {
+            host.ScheduleClose( Current );
+        }
+        return;
+
+        bool Current() => !host.Closed && ReferenceEquals( session, Session );
+    }
+
+    public bool ReplacementSessionCurrent( EditingSession session )
+    {
+        if ( !host.Closed && !writes.InProgress && ReferenceEquals( session, Session ) )
+            return true;
+        host.Status( ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr );
+        return false;
+    }
+
+    /// <summary>A superseded open cannot discard drafts or start saving after its prompt returns.</summary>
+    public async Task<bool> ConfirmReplacementAsync( LatestOperation.Ticket? request = null )
+    {
+        if ( host.Closed || writes.InProgress || request is { IsCurrent: false } )
+            return false;
+        var session = Session;
+        var version = session.ChangeVersion;
+        if ( session is { Dirty: false, HasDrafts: false } )
+            return true;
+        var result = await host.UnsavedProjectAsync();
+        if ( request is { IsCurrent: false } )
+            return false;
+        if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
+        {
+            host.Status( ShellText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe );
+            return false;
+        }
+        if ( result == ConfirmationChoice.Save )
+        {
+            await host.SaveAsync();
+            return request is not { IsCurrent: false } && ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
+        }
+        if ( result != ConfirmationChoice.Discard )
+            return false;
+        foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
+        {
+            buffer.Discard();
+        }
+
+        session.MarkSaved();
+        return true;
+    }
+
+    /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>
+    public async Task<bool> LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request, RecoveryRestore? recovery = null )
+    {
+        if ( writes.InProgress )
+        {
+            throw new BookOperationRefusedException( ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject );
+        }
+
+        var currentSession = Session;
+        var ( project, pdf ) = await host.ReadProjectAsync( path, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+        if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
+            return false;
+        if ( confirmReplacement && !await ConfirmReplacementAsync( request ) || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
+            return false;
+
+        await host.PresentProjectAsync( project,
+            path,
+            pdf,
+            () =>
+            {
+                if ( recovery is null )
+                {
+                    Session.MarkSaved();
+                }
+                else
+                {
+                    host.RestoreProjectPath( recovery.Version.ProjectPath );
+                    recovery.ApplyTo( Session );
+                }
+
+                host.UpdateFileCommands();
+                if ( project.LoadWarnings.Count > 0 )
+                {
+                    host.Status( string.Join( " ", project.LoadWarnings ) );
+                }
+            } );
+        if ( recovery is null )
+        {
+            host.Remember( RecentFileKind.Project, path );
+        }
+        return true;
+    }
+
+    public async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )
+    {
+        if ( writes.InProgress )
+            return;
+        var session = Session;
+        var candidate = await read( request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+        if ( !request.IsCurrent )
+            return;
+        if ( side == BookSide.Revision && !candidate.IsEpub )
+        {
+            throw new InvalidDataException( ShellText.TheRevisionMustBeAnEPUBTheCurrentSession );
+        }
+
+        if ( !ReplacementSessionCurrent( session ) )
+            return;
+        if ( !session.CanAttachWithoutReplacement( side ) && !await ConfirmReplacementAsync( request ) )
+            return;
+        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
+            return;
+        await host.LoadBookAsync( side, candidate );
+        if ( path is not null )
+        {
+            host.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
+        }
+    }
+
+    public async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, TScan Pdf )>> read, string name, string? path,
+        LatestOperation.Ticket request )
+    {
+        if ( writes.InProgress )
+            return;
+        var session = Session;
+        var ( bytes, prepared ) = await read( request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
+            return;
+        if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
+        {
+            var version = session.ChangeVersion;
+            var choice = await host.ConfirmPdfAsync();
+            if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
+            {
+                host.Status( ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain );
+                return;
+            }
+            if ( choice == ConfirmationChoice.Save )
+            {
+                await host.SaveAsync();
+                if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.Dirty || session.HasDrafts )
+                    return;
+            }
+            else if ( choice != ConfirmationChoice.Replace )
+                return;
+        }
+        if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
+        {
+            await host.LoadPdfAsync( bytes, name, path, prepared );
+            if ( path is not null )
+            {
+                host.Remember( RecentFileKind.Pdf, path );
+            }
+        }
+    }
+}

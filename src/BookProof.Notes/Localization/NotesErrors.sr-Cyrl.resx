@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from NotesErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveProfileDisallowsFootnote" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава ову структуру фусноте.</value>
+  </data>
+  <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе потребне за ставку индекса.</value>
+  </data>
+  <data name="FootnoteCaretRequired" xml:space="preserve">
+    <value>Поставите курсор унутар текста пасуса, изван постојеће везе, да уметнете фусноту.</value>
+  </data>
+  <data name="FootnoteContextChanged" xml:space="preserve">
+    <value>Ревизија или њени нацрти су промењени током припреме фусноте. Покушајте поново са тренутним извором.</value>
+  </data>
+  <data name="FootnoteReferenceRequired" xml:space="preserve">
+    <value>Ова фуснота нема долазну референцу. Прво додајте важећу референцу фусноте у приказу кода.</value>
+  </data>
+  <data name="FootnoteTargetInvalid" xml:space="preserve">
+    <value>Изаберите важећу референцу фусноте, текст фусноте или узајамну повратну везу.</value>
+  </data>
+  <data name="FootnoteTargetRequiresContentId" xml:space="preserve">
+    <value>Веза фусноте мора да води до јединственог ID-ја у локалном XHTML ресурсу.</value>
+  </data>
+  <data name="FootnoteTextRequired" xml:space="preserve">
+    <value>Унесите ознаку референце, текст фусноте и ознаку повратне везе.</value>
+  </data>
+  <data name="NoNumberedFootnotes" xml:space="preserve">
+    <value>Ревизија нема нумерисане референце напомена за пренумерисање.</value>
+  </data>
+  <data name="SelectAnIndexTerm" xml:space="preserve">
+    <value>Изаберите термин за индекс.</value>
+  </data>
+  <data name="TheBookHasNoIndexTerms" xml:space="preserve">
+    <value>Књига нема ниједну означену одредницу индекса.</value>
+  </data>
+</root>

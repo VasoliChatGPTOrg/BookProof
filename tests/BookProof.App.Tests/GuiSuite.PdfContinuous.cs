@@ -9,7 +9,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-pdf-revision", "sync-locked", "pdf-previous" );
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             var first = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position;
             Execute( studio, "pdf-continuous" );
             studio.UpdateLayout();
@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
             WheelOver( studio, scroll );
             scroll.Offset = new( 0, pages[ 2 ].TranslatePoint( default, column )!.Value.Y );
             Dispatcher.UIThread.RunJobs();
-            Pump( () => studio.SynchronizationTask );
+            Pump( studio.WhenIdleAsync() );
             var followed = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position;
             Check( studio.Session.Project.PdfPage == 3 && followed is not null && followed != first,
                 $"Scrolling to the third page did not show it and lead the Revision: page {studio.Session.Project.PdfPage}, {first} → {followed} · {studio.GlobalStatus.Text}" );

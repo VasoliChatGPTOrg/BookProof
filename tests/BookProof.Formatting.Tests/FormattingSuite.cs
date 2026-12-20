@@ -2,17 +2,26 @@ using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.StyleEngine.Tests;
+using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed partial class FormattingSuite : BookFixtureSuite
+public sealed partial class FormattingSuite : StyleFixtureSuite
 {
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ) );
+    // #648. Each scenario owns a provider and a scheduler so teardown cannot affect another editor.
+    private static ServiceProvider DraftHost( out Schedule schedule, out IServiceScopeFactory factory )
+    {
+        schedule = new Schedule();
+        var services = new ServiceCollection();
+        services.AddSingleton<IDraftStyleScheduler>( schedule );
+        var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
+        factory = host.GetRequiredService<IServiceScopeFactory>();
+        return host;
+    }
 
     private const string Chapter = "text.xhtml";
     private const BookSide Revision = BookSide.Revision;
-
     /// <summary>Control the editor handoff without a dispatcher thread or a timing assumption.</summary>
     private sealed class Schedule : IDraftStyleScheduler
     {
@@ -39,7 +48,7 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         {
             [ CssProperties.FontSize ] = "24pt"
         };
-        await seed.ApplyParagraphPropertiesAsync( new( Revision, Chapter, 0, paragraph.Revision ), [ 0 ], properties );
+        await seed.ApplyParagraphPropertiesAsync( new( Revision, Chapter, 0, paragraph.Revision ), [ 0 ], properties, ct: TestContext.Current.CancellationToken );
         var styled = seed.Project.After!;
         var xml = XDocument.Parse( styled.GetDocumentSource( Chapter ), LoadOptions.PreserveWhitespace );
         var element = xml.Descendants().Single( node => node.Attribute( "id" )?.Value == "sample" );
@@ -47,7 +56,7 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         var span = element.Name.Namespace + "span";
         element.ReplaceNodes( new XElement( span, classes, "before" ), new XElement( span, classes, " two" ) );
         classes.Remove();
-        await styled.ReplaceDocumentSourceAsync( Chapter, xml.ToString( SaveOptions.DisableFormatting ) );
+        await styled.ReplaceDocumentSourceAsync( Chapter, xml.ToString( SaveOptions.DisableFormatting ), ct: TestContext.Current.CancellationToken );
         var session = new EditingSession();
         session.SetBook( Revision, styled );
         var buffer = session.Open( Revision, Chapter );
@@ -63,52 +72,86 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
 
     private static string Serbian( string key ) => Entry( key, CultureInfo.GetCultureInfo( "sr-Latn" ) );
 
-    private static string Entry( string key, CultureInfo language ) =>
-        FormattingText.Resources.GetString( key, language ) ?? throw new InvalidDataException( key );
+    private static string Entry( string key, CultureInfo language ) => FormattingText.Resources.GetString( key, language ) ?? throw new InvalidDataException( key );
 
-    internal async Task<int> RunAsync()
+    private static Task CheckNewerDraft( Schedule schedule, IServiceScopeFactory factory, Action<Action> scheduleEdit ) => WithDraft( schedule,
+        factory,
+        async ( session, buffer, worker ) =>
     {
-        // #649, #521 and #677. Formatting owns its interface text: both Serbian scripts translate every entry with
-        // the same placeholders, and the two languages a test switches between really differ.
-        await Test( "Formatting translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( FormattingText.Resources ) );
-        await Test( "Formatting reads its catalog in the current interface language",
-            () =>
-        {
-            const string key = nameof( FormattingText.SelectTextForInlineFormatting );
-            Speak( "sr-Latn" );
-            Check( FormattingText.SelectTextForInlineFormatting == Serbian( key ) && Serbian( key ) != English( key ) );
-            Speak( "sr-Cyrl" );
-            Check( FormattingText.SelectTextForInlineFormatting != Serbian( key ) && FormattingText.SelectTextForInlineFormatting != English( key ) );
-            Speak( "en" );
-            Check( FormattingText.SelectTextForInlineFormatting == English( key ) );
-            return Task.CompletedTask;
-        } );
-        await CharacterStepsAsync();
-        await ParagraphFormattingAsync();
-        await StyleLibraryAsync();
-        await BookDesignsAsync();
-        await BookThemeChecks();
-        await DesignRenameChecks();
-        await BookDesignFileChecks();
-        await BookPaletteChecks();
-        await DesignOriginChecks();
-        await StyleUsageChecks();
-        await StyleInventoryChecks();
-        await StylePromotionChecks();
-        await ParagraphWorkflowChecks();
-        await TypographyAsync();
-        await InlineFormattingAsync();
-        await StyleCommandsAsync();
-        await DialogChecks();
-        await EditorDialogChecks();
-        var schedule = new Schedule();
-        var services = new ServiceCollection();
-        services.AddSingleton<IDraftStyleScheduler>( schedule );
-        await using var host = ModuleComposition.Build( services, [ new FormattingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        var draft = buffer.Draft.Replace( "one", "updated", StringComparison.Ordinal );
+        scheduleEdit( () => session.UpdateDraft( buffer, draft ) );
+        await worker.QueueAsync( _ => throw new InvalidOperationException() );
+        Assert.True( buffer.Draft == draft && !session.CanUndo );
+        schedule.BeforeApply = null;
+        schedule.Delay = _ => Task.CompletedTask;
+        await worker.QueueAsync( session.ApplyDraftStyleOptimization );
+        Assert.Contains( ">updated two</span>", buffer.Draft, StringComparison.Ordinal );
+    } );
 
-        // #648 (c30f79b4) and #233. A real cleanup stays local and is retried if the editor was busy.
-        await WithDraft( "A declined cleanup is offered again without modifying the book or history",
+    private static async Task WithDraft( Schedule schedule, IServiceScopeFactory factory, Func<EditingSession, SourceBuffer, DraftStyleOptimizer, Task> exercise )
+    {
+        var ( session, buffer ) = await Draft();
+        using var scope = new SessionScope<EditingSession>( factory, session );
+        schedule.BeforeApply = null;
+        schedule.Delay = _ => Task.CompletedTask;
+        await exercise( session, buffer, scope.Find<DraftStyleOptimizer>()! );
+    }
+
+    // #646 and #677. Use the latest selection and CSS values, even if the picker opened before a selection change.
+    [ Fact( DisplayName = "Font actions share availability and preserve the selected value and command" ) ]
+    public async Task FontActions()
+    {
+        var blocked = true;
+        var smallCaps = false;
+        var inspected = 0;
+        List<( string Id, string Property, string Value )> changes = [];
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        FontCommands commands = new( up => up ? "18px" : "14px",
+            () => smallCaps,
+            ( id, property, value ) =>
+        {
+            changes.Add( ( id, property, value ) );
+            return Task.CompletedTask;
+        },
+            () => inspected ++ );
+        commands.Register( router, () => blocked ? "selection" : null );
+        Assert.True( await router.ExecuteAsync( "font-size-increase" ) == "selection" && inspected == 0 );
+        blocked = false;
+        Assert.True( await router.ExecuteAsync( "font-family:Example Book" ) is null );
+        Assert.True( changes.Single() == ( "font-family:Example Book", "font-family", "\"Example Book\"" ) );
+        Assert.True( await router.ExecuteAsync( "font-size-decrease" ) is null && changes.Last().Value == "14px" );
+        Assert.True( await router.ExecuteAsync( "small-caps" ) is null && changes.Last().Value == "small-caps" );
+        smallCaps = true;
+        Assert.True( await router.ExecuteAsync( "small-caps" ) is null && changes.Last().Value == "normal" && inspected == 3 );
+    }
+
+    // #649, #521 and #677. Formatting owns its interface text: both Serbian scripts translate every entry with
+    // the same placeholders, and the two languages a test switches between really differ.
+    [ Fact( DisplayName = "Formatting translates every interface template in both Serbian scripts" ) ]
+    public async Task SerbianCatalog()
+    {
+        await SerbianCatalogChecks.Verify( FormattingText.Resources );
+    }
+
+    [ Fact( DisplayName = "Formatting reads its catalog in the current interface language" ) ]
+    public void CurrentLanguage()
+    {
+        const string key = nameof( FormattingText.SelectTextForInlineFormatting );
+        Speak( "sr-Latn" );
+        Assert.True( FormattingText.SelectTextForInlineFormatting == Serbian( key ) && Serbian( key ) != English( key ) );
+        Speak( "sr-Cyrl" );
+        Assert.True( FormattingText.SelectTextForInlineFormatting != Serbian( key ) && FormattingText.SelectTextForInlineFormatting != English( key ) );
+        Speak( "en" );
+        Assert.True( FormattingText.SelectTextForInlineFormatting == English( key ) );
+    }
+
+    // #648 (c30f79b4) and #233. A real cleanup stays local and is retried if the editor was busy.
+    [ Fact( DisplayName = "A declined cleanup is offered again without modifying the book or history" ) ]
+    public async Task DeferredCleanup()
+    {
+        await using var host = DraftHost( out var schedule, out var factory );
+        await WithDraft( schedule,
+            factory,
             async ( session, buffer, worker ) =>
         {
             var original = session.Project.After!.GetDocumentSource( Chapter );
@@ -119,27 +162,41 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
                 offered ++;
                 return false;
             } );
-            Check( offered == 1 && source == buffer.Draft && worker.TrackedBufferCount == 1 );
+            Assert.True( offered == 1 && source == buffer.Draft && worker.TrackedBufferCount == 1 );
             await worker.QueueAsync( session.ApplyDraftStyleOptimization );
-            Check( buffer.Draft.Contains( ">one two</span>", StringComparison.Ordinal ) );
+            Assert.Contains( ">one two</span>", buffer.Draft, StringComparison.Ordinal );
             await worker.QueueAsync( _ => throw new InvalidOperationException() );
-            Check( !session.CanUndo && session.Project.After.GetDocumentSource( Chapter ) == original );
+            Assert.True( !session.CanUndo && session.Project.After.GetDocumentSource( Chapter ) == original );
         } );
+    }
 
-        // #648 and #233 (1dbdf996). A keystroke arriving during the delay must receive its own quiet period.
-        await CheckNewerDraft( "A newer edit cannot inherit a previous draft's elapsed delay",
-            edit => schedule.Delay = _ =>
+    // #648 and #233 (1dbdf996). A keystroke arriving during the delay must receive its own quiet period.
+    [ Fact( DisplayName = "A newer edit cannot inherit a previous draft's elapsed delay" ) ]
+    public async Task NewerEdit()
+    {
+        await using var host = DraftHost( out var schedule, out var factory );
+        await CheckNewerDraft( schedule, factory, edit => schedule.Delay = _ =>
         {
             edit();
             return Task.CompletedTask;
         } );
+    }
 
-        // #648. Delivery can reach the dispatcher before the host publishes a newer draft's change.
-        await CheckNewerDraft( "A late cleanup never enters the editor callback after a newer draft",
-            edit => schedule.BeforeApply = edit );
+    // #648. Delivery can reach the dispatcher before the host publishes a newer draft's change.
+    [ Fact( DisplayName = "A late cleanup never enters the editor callback after a newer draft" ) ]
+    public async Task DelayedCleanup()
+    {
+        await using var host = DraftHost( out var schedule, out var factory );
+        await CheckNewerDraft( schedule, factory, edit => schedule.BeforeApply = edit );
+    }
 
-        // #648 and #233. A dispatcher callback can outlive its own window, even when its successor shares the project.
-        await WithDraft( "Closing one window during dispatch leaves a second window able to clean the draft",
+    // #648 and #233. A dispatcher callback can outlive its own window, even when its successor shares the project.
+    [ Fact( DisplayName = "Closing one window during dispatch leaves a second window able to clean the draft" ) ]
+    public async Task WindowClosed()
+    {
+        await using var host = DraftHost( out var schedule, out var factory );
+        await WithDraft( schedule,
+            factory,
             async ( session, buffer, worker ) =>
         {
             using var other = new SessionScope<EditingSession>( factory, session );
@@ -147,57 +204,34 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
             schedule.BeforeApply = other.Dispose;
             var source = buffer.Draft;
             await peer.QueueAsync( _ => throw new InvalidOperationException() );
-            Check( peer.TrackedBufferCount == 0 && buffer.Draft == source );
+            Assert.True( peer.TrackedBufferCount == 0 && buffer.Draft == source );
             schedule.BeforeApply = null;
             await worker.QueueAsync( session.ApplyDraftStyleOptimization );
-            Check( buffer.Draft != source && !session.CanUndo );
+            Assert.True( buffer.Draft != source && !session.CanUndo );
         } );
+    }
 
-        // #648 and #634. Dropping a buffer retires delayed work even with no UI refresh subscriber.
-        await Test( "A removed book releases tracked buffers before the next editor request",
-            async () =>
+    // #648 and #634. Dropping a buffer retires delayed work even with no UI refresh subscriber.
+    [ Fact( DisplayName = "A removed book releases tracked buffers before the next editor request" ) ]
+    public async Task RemovedBook()
+    {
+        await using var host = DraftHost( out var schedule, out var factory );
+        var ( session, buffer ) = await Draft();
+        using var scope = new SessionScope<EditingSession>( factory, session );
+        var worker = scope.Find<DraftStyleOptimizer>()!;
+        TaskCompletionSource delay = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var token = CancellationToken.None;
+        schedule.Delay = cancellation =>
         {
-            var ( session, buffer ) = await Draft();
-            using var scope = new SessionScope<EditingSession>( factory, session );
-            var worker = scope.Find<DraftStyleOptimizer>()!;
-            TaskCompletionSource delay = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            var token = CancellationToken.None;
-            schedule.Delay = cancellation =>
-            {
-                token = cancellation;
-                return delay.Task.WaitAsync( cancellation );
-            };
-            var pending = worker.QueueAsync( _ => throw new InvalidOperationException() );
-            Check( !pending.IsCompleted && worker.TrackedBufferCount == 1 );
-            buffer.Discard();
-            session.RemoveBook( Revision );
-            scope.OnChanged();
-            Check( token.IsCancellationRequested && worker.TrackedBufferCount == 0 );
-            await pending;
-        } );
-        return Complete();
-
-        Task CheckNewerDraft( string name, Action<Action> scheduleEdit ) => WithDraft( name,
-            async ( session, buffer, worker ) =>
-        {
-            var draft = buffer.Draft.Replace( "one", "updated", StringComparison.Ordinal );
-            scheduleEdit( () => session.UpdateDraft( buffer, draft ) );
-            await worker.QueueAsync( _ => throw new InvalidOperationException() );
-            Check( buffer.Draft == draft && !session.CanUndo );
-            schedule.BeforeApply = null;
-            schedule.Delay = _ => Task.CompletedTask;
-            await worker.QueueAsync( session.ApplyDraftStyleOptimization );
-            Check( buffer.Draft.Contains( ">updated two</span>", StringComparison.Ordinal ) );
-        } );
-
-        Task WithDraft( string name, Func<EditingSession, SourceBuffer, DraftStyleOptimizer, Task> exercise ) => Test( name,
-            async () =>
-        {
-            var ( session, buffer ) = await Draft();
-            using var scope = new SessionScope<EditingSession>( factory, session );
-            schedule.BeforeApply = null;
-            schedule.Delay = _ => Task.CompletedTask;
-            await exercise( session, buffer, scope.Find<DraftStyleOptimizer>()! );
-        } );
+            token = cancellation;
+            return delay.Task.WaitAsync( cancellation );
+        };
+        var pending = worker.QueueAsync( _ => throw new InvalidOperationException() );
+        Assert.True( !pending.IsCompleted && worker.TrackedBufferCount == 1 );
+        buffer.Discard();
+        session.RemoveBook( Revision );
+        scope.OnChanged();
+        Assert.True( token.IsCancellationRequested && worker.TrackedBufferCount == 0 );
+        await pending;
     }
 }

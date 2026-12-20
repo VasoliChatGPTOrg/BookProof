@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing.Localization;
+
 namespace Vipl.BookProof.RichContent;
 
 public sealed record ListTransform( ListEdit Operation, Func<bool> IsCurrent )
@@ -37,5 +39,5 @@ public sealed class ListCommands( Func<RichContentSession?> current, Func<string
 
     private string? CreationUnavailable( string tag ) => Unavailable() ?? elementsUnavailable( [ tag, HtmlTags.ListItem ] );
 
-    private string? NestingUnavailable() => Unavailable() ?? ( itemsSelected() ? null : ErrorText.SelectListItemsToChangeNesting );
+    private string? NestingUnavailable() => Unavailable() ?? ( itemsSelected() ? null : BlockEditingErrors.SelectListItemsToChangeNesting );
 }

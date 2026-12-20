@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
-using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Localization;
 
@@ -11,23 +10,9 @@ internal static partial class UiText
 
     private static string Get( [ CallerMemberName ] string key = "" ) => Lookup( key );
 
-    /// <summary>
-    /// The catalogs of the installed modules that own their interface text (#649). They are collected on the first key
-    /// the application's catalog lacks, so that creating a module may itself read interface text.
-    /// </summary>
-    private static ImmutableArray<ResourceManager> ModuleCatalogs => field.IsDefault
-        ? field = [ .. FullStudioModules.Modules.OfType<ILocalizedModule>().Select( module => module.Texts ) ]
-        : field;
+    private static EditionText Edition { get; } = new( () => FullStudioModules.Modules );
 
-    /// <summary>
-    /// Reads an entry whose key is chosen at run time, such as a palette name, in the current interface language.
-    /// A command table or a ribbon may name an entry that the shared controls or its owning module keep, so their catalogs
-    /// follow the application's.
-    /// </summary>
-    internal static string Lookup( string key ) => Resources.GetString( key, CultureInfo.CurrentUICulture )
-        ?? ControlsText.Resources.GetString( key, CultureInfo.CurrentUICulture )
-        ?? ModuleCatalogs.Select( catalog => catalog.GetString( key, CultureInfo.CurrentUICulture ) ).FirstOrDefault( text => text is not null )
-        ?? throw new MissingManifestResourceException( key );
+    internal static string Lookup( string key ) => Resources.GetString( key, CultureInfo.CurrentUICulture ) ?? Edition.Lookup( key );
 
     /// <summary>Formats a catalog template, presenting domain enums by their localized captions instead of invariant names.</summary>
     internal static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, [ .. arguments.Select( Present ) ] );
@@ -43,20 +28,20 @@ internal static partial class UiText
 
     internal static string Caption( AppearancePreference preference ) => preference switch
     {
-        AppearancePreference.Light => Light,
-        AppearancePreference.Dark => Dark,
-        AppearancePreference.Graphite => Graphite,
-        AppearancePreference.WarmLight => WarmLight,
-        _ => System
+        AppearancePreference.Light => ControlsText.Light,
+        AppearancePreference.Dark => ControlsText.Dark,
+        AppearancePreference.Graphite => ShellText.Graphite,
+        AppearancePreference.WarmLight => ShellText.WarmLight,
+        _ => ShellText.System
     };
 
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
     private static string Caption( InterfaceLanguage language ) => language switch
     {
-        InterfaceLanguage.English => EnglishLanguageName,
-        InterfaceLanguage.Serbian => SerbianLanguageName,
-        InterfaceLanguage.SerbianCyrillic => SerbianCyrillicLanguageName,
-        _ => System
+        InterfaceLanguage.English => ShellText.EnglishLanguageName,
+        InterfaceLanguage.Serbian => ShellText.SerbianLanguageName,
+        InterfaceLanguage.SerbianCyrillic => ShellText.SerbianCyrillicLanguageName,
+        _ => ShellText.System
     };
 
     private static object? Present( object? argument ) => argument switch

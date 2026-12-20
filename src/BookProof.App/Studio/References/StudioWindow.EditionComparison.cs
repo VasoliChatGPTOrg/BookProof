@@ -21,13 +21,13 @@ public sealed partial class StudioWindow
             side => Views[ side ].Host is not null,
             RevealComparedSpan,
             () => _scan.PageCount == 0 ? null : _scan.Identity,
-            page => SetLivePdfPageAsync( page, false ) );
+            page => PdfPages.SetLivePdfPageAsync( page, false ) );
         var status = await navigation.ShowAsync( choice );
         if ( _closed )
             return;
 
         UpdateDocumentStatus();
-        QueuePositionStatus();
+        PositionIndicator.Queue();
         GlobalStatus.Text = status;
     }
 
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
     private void RevealComparedSpan( SourceBuffer buffer, int offset, int end )
     {
         var side = buffer.Side;
-        var block = SourceLocationModel( buffer ).BlockAtAnchor( null, offset );
+        var block = Linked.SourceLocationModel( buffer ).BlockAtAnchor( null, offset );
         DocumentLocation start = new( side, buffer.Path )
         {
             SourceOffset = offset,
@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
         {
             using ( _restoringLocations.Enter() )
             {
-                _ = PositionSynchronizedBook( buffer, start, 0, true, CancellationToken.None );
+                _ = SyncAdapter.Books.PositionSynchronizedBook( buffer, start, 0, true, CancellationToken.None );
                 var view = State.ViewFor( side, buffer.Path );
                 view.Selection = new( start, start with
                 {
@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
                 } );
                 view.SelectionStart = offset;
                 view.SelectionEnd = end;
-                _syncReading[ side ] = false;
+                Synchronizer.UseCaret( side );
                 if ( Views[ side ].Editors.TryGetValue( buffer.Path, out var code ) )
                 {
                     code.Select( offset, end - offset );

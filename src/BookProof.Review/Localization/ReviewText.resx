@@ -377,4 +377,241 @@ Revision: {5}</value>
   <data name="Correction" xml:space="preserve">
     <value>Correction</value>
   </data>
+  <data name="AnalyzingChangeTypes" xml:space="preserve">
+    <value>Analyzing committed change types…</value>
+  </data>
+  <data name="ChangeTypesStale" xml:space="preserve">
+    <value>The comparison changed. Reopen change types before navigating.</value>
+  </data>
+  <data name="ComparisonContentCommittedSources" xml:space="preserve">
+    <value>Comparison content: {0} · committed sources</value>
+  </data>
+  <data name="ComparisonOptions" xml:space="preserve">
+    <value>Comparison options</value>
+  </data>
+  <data name="ComparisonOptionsSummary" xml:space="preserve">
+    <value>Comparison content: {0}. Ignore whitespace: {1}. Ignore soft hyphens: {2}. Hidden text: {3}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.</value>
+  </data>
+  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
+    <value>Comparison options updated · committed sources · drafts retained</value>
+  </data>
+  <data name="CustomOptionsSuffix" xml:space="preserve">
+    <value> · Custom</value>
+  </data>
+  <data name="DiffGranularityChanged" xml:space="preserve">
+    <value>Text differences now compare {0}; committed sources and drafts are retained.</value>
+  </data>
+  <data name="DiffGranularityCharacters" xml:space="preserve">
+    <value>characters</value>
+  </data>
+  <data name="DiffGranularityWords" xml:space="preserve">
+    <value>words</value>
+  </data>
+  <data name="Excluded" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="FootnotesAndEndnotes" xml:space="preserve">
+    <value>Footnotes/endnotes</value>
+  </data>
+  <data name="GroupChangesByFile" xml:space="preserve">
+    <value>Group changes by file</value>
+  </data>
+  <data name="IgnoreSoftHyphens" xml:space="preserve">
+    <value>Ignore soft hyphens</value>
+  </data>
+  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
+    <value>Ignore U+00AD discretionary hyphens when comparing text. Ordinary hyphens remain significant. Source soft hyphens are preserved.</value>
+  </data>
+  <data name="IgnoreWhitespace" xml:space="preserve">
+    <value>Ignore whitespace</value>
+  </data>
+  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
+    <value>Compare semantic text tokens without whitespace tokens. Word boundaries, case, punctuation and numbers remain significant. Book text and exported whitespace do not change.</value>
+  </data>
+  <data name="IncludeHiddenText" xml:space="preserve">
+    <value>Include hidden text</value>
+  </data>
+  <data name="IncludeHiddenTextHelp" xml:space="preserve">
+    <value>Include text hidden by supported CSS and HTML visibility rules. Scripts and style code remain excluded; resources are never executed or fetched.</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Included</value>
+  </data>
+  <data name="OptionsAllText" xml:space="preserve">
+    <value>Options · All text</value>
+  </data>
+  <data name="OptionsNotes" xml:space="preserve">
+    <value>Options · Notes</value>
+  </data>
+  <data name="SemanticText" xml:space="preserve">
+    <value>Semantic text</value>
+  </data>
+  <data name="SourceDiff" xml:space="preserve">
+    <value>Source diff</value>
+  </data>
+  <data name="TextContent" xml:space="preserve">
+    <value>Text content</value>
+  </data>
+  <data name="ChangeTypesUnavailable" xml:space="preserve">
+    <value>Open an Original and Revision to inspect change types.</value>
+  </data>
+  <data name="CorrectionApplied" xml:space="preserve">
+    <value>The correction was applied to Revision.</value>
+  </data>
+  <data name="CorrectionUnchanged" xml:space="preserve">
+    <value>The correction matches Revision; the book is unchanged.</value>
+  </data>
+  <data name="OriginalTextRestored" xml:space="preserve">
+    <value>The Original hunk text was restored to Revision.</value>
+  </data>
+  <data name="ProcessingReviewAction" xml:space="preserve">
+    <value>Processing the selected review action…</value>
+  </data>
+  <data name="ReviewBatchAccepted" xml:space="preserve">
+    <value>Revision decisions recorded: {0}; already reviewed: {1}. One Undo restores the batch decisions.</value>
+  </data>
+  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
+    <value>The previewed hunks are already reviewed. No new Undo step was added.</value>
+  </data>
+  <data name="ReviewBatchFilters" xml:space="preserve">
+    <value>Review filter: {0}; search: {1}; text scope: {2}.</value>
+  </data>
+  <data name="ReviewBatchNoSearch" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
+    <value>Comparison content: {0}. The current queue shows {1} changes. This batch includes changes hidden by queue filters.</value>
+  </data>
+  <data name="RevisionAccepted" xml:space="preserve">
+    <value>Revision retained; the review decision is recorded.</value>
+  </data>
+  <data name="RevisionAlreadyReviewed" xml:space="preserve">
+    <value>This Revision change is already reviewed.</value>
+  </data>
+  <data name="ChangePdfVerificationDetails" xml:space="preserve">
+    <value>Manually verified against PDF page {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
+  </data>
+  <data name="ChangePdfVerificationStale" xml:space="preserve">
+    <value>Previous PDF verification is stale for this change/context. Verify again after checking the scan.</value>
+  </data>
+  <data name="ChangeSourceAnchor" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
+    <value>Committed comparison · revision drafts not located</value>
+  </data>
+  <data name="CommittedChangeHeader" xml:space="preserve">
+    <value>Change {0} · {1} · Committed</value>
+  </data>
+  <data name="AcceptKeepsTheRevision" xml:space="preserve">
+    <value>Keeps the revision text and marks the change reviewed; nothing is copied in either direction.</value>
+  </data>
+  <data name="ApplyNext" xml:space="preserve">
+    <value>Apply &amp; next</value>
+  </data>
+  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
+    <value>Writes the corrected text into the revision and selects the next change (correction → Revision); the Original never changes.</value>
+  </data>
+  <data name="ChangeIndexTotal" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="ChangeOf" xml:space="preserve">
+    <value>Change {0} of {1} · {2} · {3} · {4}</value>
+  </data>
+  <data name="MarkPending" xml:space="preserve">
+    <value>Mark pending</value>
+  </data>
+  <data name="MarkReviewed" xml:space="preserve">
+    <value>Mark reviewed</value>
+  </data>
+  <data name="MergeCommandWithDirection" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NextVisibleChange" xml:space="preserve">
+    <value>Next visible change ({0})</value>
+  </data>
+  <data name="NoSelectedChange2" xml:space="preserve">
+    <value>No selected change</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="PreviousVisibleChange" xml:space="preserve">
+    <value>Previous visible change ({0})</value>
+  </data>
+  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
+    <value>Copies the Original text into the revision (Original → Revision); the Original never changes.</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Restore original</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
+    <value>Link Code and Design scrolling</value>
+  </data>
+  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
+    <value>Link viewports inside this source. Changing this preference retains both positions.</value>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="SyncGroupHelp" xml:space="preserve">
+    <value>{0} · {1}. {2}</value>
+  </data>
+  <data name="SyncIndependenceHelp" xml:space="preserve">
+    <value>Sync now aligns from the active pane. Excluded panes stay independent.</value>
+  </data>
+  <data name="SyncLocked" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="SyncManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sync now</value>
+  </data>
+  <data name="SyncNowHelp" xml:space="preserve">
+    <value>Align the selected sources from the active pane.</value>
+  </data>
+  <data name="SynchronizationOptions" xml:space="preserve">
+    <value>Synchronization options</value>
+  </data>
+  <data name="UniformTypographyMark" xml:space="preserve">
+    <value>A=A</value>
+  </data>
+  <data name="ChangesLocalProcessing" xml:space="preserve">
+    <value>{0} changes · local processing</value>
+  </data>
+  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
+    <value>The selected change no longer has a unique original anchor. Select a current change.</value>
+  </data>
+  <data name="SyncAutomaticNavigation" xml:space="preserve">
+    <value>Navigation in a selected source follows automatically.</value>
+  </data>
+  <data name="SyncIndependentPositions" xml:space="preserve">
+    <value>Positions remain independent until Sync now.</value>
+  </data>
+  <data name="Sync2" xml:space="preserve">
+    <value>{0} sync · {1}</value>
+  </data>
+  <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
+    <value>Sync group: {0} · excluded panes remain independent</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Synchronized panes glide to the passage of the leading pane.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Synchronized panes show the passage of the leading pane at once.</value>
+  </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>{0} / {1} reviewed</value>
+  </data>
+  <data name="ChooseComparisonReviewReportDestination" xml:space="preserve">
+    <value>Choose a .json destination for the comparison review report.</value>
+  </data>
+  <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
+    <value>The comparison review report must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
 </root>

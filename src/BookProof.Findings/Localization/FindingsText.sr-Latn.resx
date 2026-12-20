@@ -264,4 +264,97 @@
   <data name="WarningsFilter" xml:space="preserve">
     <value>Upozorenja</value>
   </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>Knjiga je izmenjena posle provere; pokrenite je ponovo.</value>
+  </data>
+  <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
+    <value>Problem validacije nije moguće otvoriti: {0}</value>
+  </data>
+  <data name="ThisIsABookWideFindingWithoutOneSource" xml:space="preserve">
+    <value>Ovo je nalaz na nivou knjige bez jedne lokacije u izvoru. Pregledajte njegovo pravilo i detalje.</value>
+  </data>
+  <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
+    <value>Problem validacije je zastareo; pokrenite Validaciju i izaberite trenutni nalaz.</value>
+  </data>
+  <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
+    <value>Izvor validacije se promenio; pokrenite Validaciju pre prelaska na ovaj nalaz.</value>
+  </data>
+  <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
+    <value>Snimak validacije nije dostupan. Prvo pokrenite Validaciju.</value>
+  </data>
+  <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
+    <value> · nacrti su isključeni</value>
+  </data>
+  <data name="ReportStaleResultsSuffix" xml:space="preserve">
+    <value> · zastareli potvrđeni rezultati su označeni</value>
+  </data>
+  <data name="ValidationHtmlReportExported" xml:space="preserve">
+    <value>Izveštaj o validaciji je izvezen kao HTML</value>
+  </data>
+  <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
+    <value>JSON izveštaj validacije je izvezen · {0} · snimljena verzija projekta {1}{2}{3}</value>
+  </data>
+  <data name="ValidationReportSourceChanged" xml:space="preserve">
+    <value>Izvor ili rezultat provere promenio se tokom izbora odredišta. Ponovo izvezite izveštaj.</value>
+  </data>
+  <data name="ValidationTextReportExported" xml:space="preserve">
+    <value>Izveštaj o validaciji je izvezen kao tekst</value>
+  </data>
+  <data name="NoFilesWereWritten" xml:space="preserve">
+    <value>{0} {1}. Nijedna datoteka nije upisana.</value>
+  </data>
+  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
+    <value>{0} {1}. Nijedna datoteka nije upisana; svi nacrti i dalje čekaju.</value>
+  </data>
+  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
+    <value>{0} Pregledajte izabrani problem validacije na nivou knjige. Nijedna datoteka nije upisana.</value>
+  </data>
+  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
+    <value>Nacrt se promenio tokom otvaranja njegove greške. Ponovite čuvanje ili izvoz sa trenutnim izvorom.</value>
+  </data>
+  <data name="ExportValidationHtmlReport" xml:space="preserve">
+    <value>Izvezi HTML izveštaj o validaciji</value>
+  </data>
+  <data name="ExportValidationTextReport" xml:space="preserve">
+    <value>Izvezi tekstualni izveštaj o validaciji</value>
+  </data>
+  <data name="ReportExportHelp" xml:space="preserve">
+    <value>Izvozi snimljeni snimak validacije kao JSON; opseg, verzija, lokacije, zastarelo stanje i isključeni nacrti su eksplicitni. Ovo ne primenjuje nacrte i ne čuva projekat.</value>
+  </data>
+  <data name="ReportExportRetryHelp" xml:space="preserve">
+    <value>Izvoz izveštaja nije uspeo: {0} Pokušajte ponovo kada budete spremni.</value>
+  </data>
+  <data name="ExportValidationJSONReport" xml:space="preserve">
+    <value>Izvezi JSON izveštaj validacije</value>
+  </data>
+  <data name="ChooseReportDestination" xml:space="preserve">
+    <value>Izaberite JSON, HTML ili tekstualno odredište za izveštaj o validaciji.</value>
+  </data>
+  <data name="TheReportMustUseADifferentPathFromThe" xml:space="preserve">
+    <value>Izveštaj mora koristiti putanju različitu od originala, revizije, PDF-a i ulaza projekta.</value>
+  </data>
+  <data name="ValidationHtmlColumns" xml:space="preserve">
+    <value>Ozbiljnost|Pravilo|Lokacija|Poruka|Detalji</value>
+  </data>
+  <data name="ValidationHtmlFindings" xml:space="preserve">
+    <value>Nalazi validacije</value>
+  </data>
+  <data name="ValidationReportDrafts" xml:space="preserve">
+    <value>Nacrti izostavljeni iz validacije</value>
+  </data>
+  <data name="ValidationReportNoFindings" xml:space="preserve">
+    <value>Nema nalaza validacije.</value>
+  </data>
+  <data name="ValidationReportSnapshot" xml:space="preserve">
+    <value>Validirano {0:u} · Proverena verzija projekta {1} · Izvezeno iz verzije {2}</value>
+  </data>
+  <data name="ValidationReportStale" xml:space="preserve">
+    <value>Rezultati validacije sačuvane verzije su zastareli.</value>
+  </data>
+  <data name="ValidationReportSummary" xml:space="preserve">
+    <value>Greške: {0} · Upozorenja: {1}</value>
+  </data>
+  <data name="ValidationReportTitle" xml:space="preserve">
+    <value>BookProof izveštaj o validaciji</value>
+  </data>
 </root>

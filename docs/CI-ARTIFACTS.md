@@ -9,7 +9,7 @@ checks native dependencies. The other architectures are cross-published.
 
 ## Download a build
 
-Every successful main build and explicit `vM.m.p` build publishes a
+During migration, pushes verify modules only. A successful publishing integration on main creates a
 [GitHub Release](https://github.com/VasoliChatGPTOrg/BookProof/releases). Download the
 versioned Windows EXE directly, or the Linux/macOS archive and checksum.
 The version is `major.minor.modification.build`. The first three components come
@@ -33,7 +33,7 @@ The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
 
-**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and on retention-policy changes. Deletion is the default. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
+**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review and manual `[verify-only]` integration each have their own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
 To keep an existing run, copy the numeric ID at the end of its Actions URL.
 In **Settings → Secrets and variables → Actions → Variables**, add that ID to
@@ -45,42 +45,122 @@ An invalid ID stops cleanup before it can delete anything.
 For a preview, select **Actions → Clean build history and old releases → Run workflow**
 and uncheck deletion. A normal manual run applies the policy immediately.
 
+## Test and analysis results
+
+The prepare job runs the GitHub reporting tests with Node's test runner.
+The module summary links each package to its job and distinguishes freshly
+tested packages, verified cache hits and work that never started.
+
+The architecture and build policy suites use xUnit and VSTest. The registry
+marks all 49 module suites with `"kind": "test"`. List those projects with
+`jq -r '.modules[].tests[] | select(.kind == "test") | .project' build/modules.json`.
+Run a single project with
+`dotnet test tests/BookProof.Build.Tests -c Release` or
+`dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
+Use `--list-tests` to discover cases or `--filter` to select them. A filter
+that selects no tests fails. Shared settings live in `build/test-host`.
+The Core suite also discovers an optional private EPUB round trip. Set
+`BOOKPROOF_KANT_EPUB` to its full path and run
+`dotnet test tests/BookProof.Core.Tests -c Release --filter FullyQualifiedName~RealBookRoundTrip`.
+Without that variable, the report marks the case as skipped.
+Include that directory in the registered inputs of each package using them.
+Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Release`
+checks each package and contract against the registry, including fixtures,
+edition imports and test host inputs. The preparation job retains the
+`module-boundaries` TRX even when a dependency violates the graph.
+After a macOS cache miss the workflow runs the same registered project via `dotnet test`.
+VSTest results survive test failures in `native-tests-<module ID>`.
+A cache hit reuses the previous pass without producing new results.
+
+In Actions, these tests report passed, failed and skipped cases through
+GitHubActionsTestLogger. The integration source checks retain their TRX in
+`build-policy-tests`. A fresh module package job retains TRX and Cobertura
+files in `module-inspections-<module ID>`. ReportGenerator filters the coverage
+summary to the tested package's assemblies. Interpret percentages together
+with coverable line counts.
+
+InspectCode, Qodana and CodeQL report source and test findings separately.
+An absent report means the job lacks evidence for that phase. An invalid
+report or unsuccessful invocation also blocks promotion. Every finding,
+including a hint, fails the module gate. The separate full-source Qodana
+review retains its decreasing threshold.
+
 ## Prebuilt modules (MOD-22 / MOD-23)
 
 The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
-`build/modules.json` includes the composition pilot `BookProof.Module.Composition`.
+`build/modules.json` maps 21 functional owners to packages. Its workspace table
+separates layout packages from the services they use.
 An empty registry skips module setup, package cache and module jobs. For registered modules, each entry names its `id` (BookProof.Module.*),
 base `version`, `project`, `dependencies` (package IDs), `inputs` (tracked shared paths/globs)
 and `tests` (objects with project and kind: test or run). Include all non-module project
 references, generators, native assets and shared inputs that affect the package in inputs.
 Module source and tests stay in the full source solution for global analysis.
 
-A workspace service can live in its package. For example, Findings declares
-Core and Composition as build dependencies. The shared
-`src/BookProof.App/Startup/StudioModules.targets` reference names its
-`StudioModule` type. Both desktop and SingleView generate a direct constructor
-call from that reference. Their containers each own one registry and analysis
-worker. A change to the registration in Findings rebuilds Findings alone.
-A change to the underlying Composition contract also rebuilds Findings.
+Run `node scripts/module-matrix.cjs --write` after changing the graph.
+The planner checks the generated job dependencies. It also compares each module's
+production references, test references and shared fixtures with its declared
+dependencies. The same check follows edition imports in contract projects.
+Include a package used only by a module test in that module's dependencies.
+Declare a shared fixture directory in `inputs`. A stale dependency costs builds
+on each change to the unnecessary upstream package.
+
+### Adding a capability
+
+1. Add the package project and its executable tests to the source solution.
+   Use the same module ID for the consumer reference, registry entry and tests.
+   Put runtime assemblies, translations and analyzer files in the expected
+   package assets. Choose the existing functional owner or document a new one.
+2. Register the module in `src/BookProof.App/Startup/StudioModules.targets`
+   with its fully qualified `StudioModule` type. Use `StudioHost` only for
+   platform adapters. Include a Reading dependency in `build/editions/Reading.targets`
+   and in the Reading contract only when it is needed by that edition.
+3. Keep the command ID, required document capabilities and handler together.
+   Lexicon's `DictionaryModule` contributes definitions and placements.
+   `DictionaryLookupCommand` receives the captured selection and a lifetime
+   ticket from Shell. The `command-routing` contract exercises both document
+   scopes and omission. Follow the [Full host export instructions](design/workspaces-v17/command-matrix.md) to refresh
+   the generated command inventory.
+4. Push to the branch. The module job publishes an immutable package and
+   receipt to the current workflow after cleanup, inspections and component
+   tests succeed. A verified cleanup commit starts another run. The original
+   SHA remains failed. A source change in Findings also changes Proofing
+   because its issue panel uses the shared findings table.
+
+### Source and binary references
 
 Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" ProjectPath="../Example/Example.csproj" />`.
 Local and global source inspection builds use its project path; integrated CI resolves it
 into an exact-version PackageReference. Direct ProjectReference to a registered module is
 rejected in integrated mode. Module package tests must consume the package through the
 same reference mechanism. The shared builder rejects undeclared module dependencies
-and direct, unlocked PackageReference entries to registered packages. The planner builds only unavailable fingerprints, in topological
-order. Each module has a named Actions matrix job using the same reusable workflow.
-Only modules with identical prerequisites can share a matrix, and producers get their own
-job so consumers can start as soon as their inputs are ready. Each worker verifies the
-upstream packages from this run before consulting its own cache. After changing the module
-registry, run `python3 scripts/module_matrix.py workflow --write`; the planning job checks
-that the committed job graph matches the registry.
+and direct, unlocked PackageReference entries to registered packages. Before scheduling jobs, the standalone verifier checks archived packages from the previous batch
+in dependency order. It checks package contents, fingerprints and transitive dependency hashes.
+A cache miss or damaged archive schedules that module and affected consumers. Packages needing
+fresh test evidence stay in a separate candidate folder until the worker promotes them.
+
+Only scheduled modules appear in the active matrix. Independent jobs run in parallel within each
+dependency level. The workflow skips unused levels. Each worker verifies its upstream archives
+before consulting its own cache. The composition job checks the full set again before publishing
+a lock. A partially successful batch may seed the next cache but cannot publish a composition.
+If a wave fails, GitHub lists the available artifacts from this run before each remaining level.
+Only workers with all required archives can proceed. Each one still verifies its inputs locally.
+An absent dependency blocks its consumers and the original failure still blocks integration.
+Healthy waves skip the recovery jobs.
 Every new package must pass its own source inspection before Release build, and package tests
 have their own inspection before test execution. The Debug bootstrap exists only for analysis;
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate
 to downstream module fingerprints. On a full verified cache hit, each module job skips the SDK and inspection tools, and a final job verifies the complete composition. Receipts and the composition lock record the
 source commit, input fingerprint and SHA-256 of the tested package. Cache reuse retains the package's
-original source commit. The package must contain each declared runtime or analyzer asset at its
+original source commit.
+
+Edits to tests, shared fixtures and the test host invalidate verification for their declared consumers while keeping package versions stable.
+The worker can reuse the binary only after checking the source fingerprint, upstream package hashes,
+archive hash, metadata and contents. It then reruns cleanup, InspectCode, Qodana, CodeQL and the tests
+against that archive. The summary identifies the earlier source commit. Promotion records the new
+verification fingerprint only after the checks pass. Shared production inputs and policy changes still invalidate
+the binary and its downstream consumers.
+
+The package must contain each declared runtime or analyzer asset at its
 expected NuGet path. Each package must also carry exactly one root copy of the module README,
 license and third-party notices. Package promotion, cache reuse and platform restore compare
 their bytes with the checkout and check the NuGet readme and license expression. The three
@@ -112,9 +192,22 @@ Pass additional pages as separate JSON files when the response reports more jobs
 gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
 mkdir -p timings
 gh api "repos/{owner}/{repo}/actions/jobs/$JOB_ID/logs" > "timings/$JOB_ID.log"
-python3 scripts/module_timings.py jobs.json --logs timings
-python3 scripts/module_timings.py jobs.json --logs timings --split-scopes
+node scripts/module-timings.cjs jobs.json --logs timings
+node scripts/module-timings.cjs jobs.json --logs timings --split-scopes
+node scripts/module-timings.cjs jobs.json --owners
 ```
+
+For a compact matrix, download the `module-evidence-<attempt>` artifact from the
+composition job, including after partial failure. Run `node scripts/module-timings.cjs module-evidence.json --owners`.
+This self-contained file includes preparation and worker jobs from one attempt.
+The report credits preparation only when verification and archive upload passed.
+A raw jobs page alone cannot identify the packages verified in preparation.
+
+The optional `--owners` view reads the manifest from the tested Git commit.
+Fetch that revision if it is absent. The report flags missing package jobs
+and counts a functional area only when each listed package has a passing
+build or verified reuse in that attempt. It cannot establish completion of
+the feature or its end-to-end tests.
 
 The matrix span includes gaps between completed module jobs. Runner minutes count
 each job separately, including setup and cache transfer. They measure work and do
@@ -148,3 +241,78 @@ fixtures, cross-module tests, application checks and distribution run in the ful
 Plan changed modules first. Each missing module version goes through mandatory scoped cleanup, its own quality gates (InspectCode, Qodana and CodeQL), candidate compilation and own tests before the package is promoted. Independent modules may run concurrently. Inter-module contract tests are a separate matrix, keyed by declared input fingerprints and exact dependency versions. Only after they pass does mandatory integrated cleanup run. A changed cleanup patch must be committed to a new SHA; PRs/tags/missing credentials fail closed with a patch. Integrated Qodana, InspectCode and CodeQL analyze the filtered solution with exact binary dependencies, not the module source. Existing monolithic Qodana baseline stays in effect with zero registered modules; once modular, local and integrated scopes use zero findings and the periodic full-source review checks global findings without changing the historical baseline. Candidate test compilation is necessary before tests; final deliverables/releases are gated by successful verification.
 
 Module cleanup publishes only a verified scoped patch to a new immutable commit; the old SHA never passes. The integrated test gate precedes browser and mobile packaging. Platform launch smoke tests run on their candidate binaries, and Android/iOS results are required for release builds (main, explicit version tags or manual builds). The desktop's existing diagnostic Windows preview may still be generated after a failed downstream test, but it is not a passing release.
+
+
+## Integration and release evidence (#664, #665, #672, #673, #675)
+
+The preparation summary compares the accumulated checkout with the last verified
+package composition on main. The summary can be absent on a cold cache. A
+matching version still needs a valid package receipt and matching upstream
+hashes. Contract tests have separate evidence keys for their own inputs and
+the transitive packages they consume.
+
+During the migration a push stops after the module stage. A maintainer can run
+the integration and distribution stages for the current main with
+`gh workflow run build.yml --ref main -f run_integration=true`. The dispatch is
+eligible to publish when all gates pass. A newer push can replace a pending
+publishing dispatch. Check the event SHA and integration input on the running
+workflow. The cleanup review option generates a review patch only.
+
+For a full rehearsal without publishing, use
+`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=true`.
+The same platform checks, desktop packaging, composition lock verification and
+CycloneDX inventory run. Download the packages and the Full composition from
+Actions artifacts. No draft, public Windows preview, release or Pages deployment
+is created. A failed check still permits the verified Windows x64 fallback artifact.
+The verification option alone does not enable integration.
+
+Verification-only integration has a separate queue per ref. Pushes cannot replace
+it. A newer verification request can replace a pending verification request.
+The active run in each queue finishes on its own SHA. These runs can overlap
+and may repeat work for packages that have yet to pass. Verification reads the
+branch cache and writes individually verified packages, while the regular queue
+owns the batch cache and the comparison baseline.
+
+On an integration dispatch, `source-checks` verifies repository policy and
+duplicated code alongside the module jobs. It checks out submodules and uses
+the pinned SDK. It runs once without a package restore and the Linux `test`
+result requires it alongside the application checks and all GUI shards.
+Packaging tests and the syntax token report remain in `linux-checks`.
+
+The `reading-edition` contract uses the static reader profile. On new contract
+inputs it also launches a trimmed Linux x64 test executable. Its reported
+duration includes the tests. It opens an EPUB through the independent reader,
+checks navigation and bookmarks, and saves an archive containing a Print
+workspace, a newer module section and binary data. The GUI suite exercises
+the shared renderer with an actual theme. The test executable supplies no
+end-user Reading download.
+`BookProofIncludePublishing=false`, `BookProofIncludeLexicon=false` and the
+References and Zotero switches exercise omitted features in the Studio hosts.
+
+Each Full target must restore all packages listed under `functional_owners`
+and `workspaces` in `build/modules.json`. Single-view targets exclude the
+`desktop_only` packages, currently the print engine and native Zotero stores.
+They retain PrintSetup and the web provider. Reading uses the dependencies of
+the `reading-edition` contract. The analyzer package can appear in the restore
+without being part of the runtime. Verification checks each target separately.
+
+A Full release candidate has seven desktop manifests and one each for browser,
+Android and the iOS simulator. Each resolves NuGet's SHA-512 against the archive
+pinned by SHA-256 in the composition lock. The quality gate checks one source
+commit, product version and lock across those targets. The
+`BookProof-Full-release-composition` workflow artifact contains the manifests,
+a CycloneDX inventory of first-party modules and `SHA256SUMS`. The inventory
+records the original source commit per package. Third-party notices still
+ship with the product. The separate Windows x64 test preview is outside this
+release set.
+
+For a compatibility regression, identify the last working release and its
+manifest. Compare the affected package hashes and original source commits.
+Revert the incompatible source change on main, preserving later unrelated
+changes. Let the planner reselect all dependents and use the same integration
+gates for the replacement build. For an exact archived release, use the
+retained binaries and verify their published checksums. A rebuild with a new
+run number has a new product version. Never replace a package under an
+existing version or downgrade a user's project in place. Check a copy with
+the previous reader and retain the original if the newer schema cannot be
+opened safely.

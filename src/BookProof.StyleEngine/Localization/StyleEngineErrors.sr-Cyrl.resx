@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from StyleEngineErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AStyleNeedsASingleValidClassToken" xml:space="preserve">
+    <value>Стилу је потребан један исправан токен класе.</value>
+  </data>
+  <data name="AnotherNamedStyleAlreadyOwnsThisClass" xml:space="preserve">
+    <value>Други именовани стил већ поседује ову класу.</value>
+  </data>
+  <data name="BodyTextStyle" xml:space="preserve">
+    <value>Основни текст</value>
+  </data>
+  <data name="DirectFormattingCascadeConflict" xml:space="preserve">
+    <value>Није могуће применити {0} у {1}: декларација из {2} ({3}) одређује изглед изабраног садржаја. Измените то правило или изаберите другу вредност.</value>
+  </data>
+  <data name="DirectFormattingRequiresRevision" xml:space="preserve">
+    <value>Директно форматирање захтева EPUB ревизије који може да се уређује.</value>
+  </data>
+  <data name="DirectFormattingUnresolvedValue" xml:space="preserve">
+    <value>Тражена вредност за {0} у {1} не може се израчунати у подржаном CSS моделу. Ништа није промењено.</value>
+  </data>
+  <data name="DirectStylesheetChanged" xml:space="preserve">
+    <value>Генерисани CSS за директно форматирање „{0}” промењен је ван команди за форматирање. Постојећи CSS је сачуван.</value>
+  </data>
+  <data name="DirectStylesheetDamaged" xml:space="preserve">
+    <value>Генерисани CSS за директно форматирање „{0}” је оштећен. Исправите га у Коду или вратите претходну верзију пре даљег директног форматирања.</value>
+  </data>
+  <data name="DirectStylesheetLinkChange" xml:space="preserve">
+    <value>Повезивање CSS-а за директно форматирање иза осталих стилова у заглављу књиге.</value>
+  </data>
+  <data name="FixTheXHTMLDraftBeforeApplyingAParagraphStyle" xml:space="preserve">
+    <value>Исправите XHTML нацрт пре примене стила пасуса.</value>
+  </data>
+  <data name="HeadingStyle" xml:space="preserve">
+    <value>Наслов {0}</value>
+  </data>
+  <data name="ImageContextChanged" xml:space="preserve">
+    <value>Ревизија се променила током увоза слике. Ваша тренутна књига и нацрти су задржани.</value>
+  </data>
+  <data name="NamedStylesCanOnlyChangeTheRevisionEPUB" xml:space="preserve">
+    <value>Именовани стилови могу мењати само EPUB ревизије.</value>
+  </data>
+  <data name="NeedsAnXHTMLHeadForItsStylesheetLink" xml:space="preserve">
+    <value>{0} захтева XHTML head за везу до стилског листа.</value>
+  </data>
+  <data name="OptimizationAppearanceChanged" xml:space="preserve">
+    <value>Прескочене су измене за које није потврђено очување изгледа.</value>
+  </data>
+  <data name="OptimizationMergeSpans" xml:space="preserve">
+    <value>Споји суседне генерисане span елементе истог изгледа</value>
+  </data>
+  <data name="OptimizationRemoveSpan" xml:space="preserve">
+    <value>Уклони сувишан генерисани span</value>
+  </data>
+  <data name="OptimizationUncertainReferences" xml:space="preserve">
+    <value>Некоришћена правила су сачувана јер скрипте или нечитљив XML могу упућивати на генерисане класе.</value>
+  </data>
+  <data name="OptimizationUnsupportedCss" xml:space="preserve">
+    <value>Прескочено: изворне ознаке, ауторски селектори, условна правила или неподржан CSS спречавају поуздан доказ очувања изгледа.</value>
+  </data>
+  <data name="OptimizationVisualEmphasis" xml:space="preserve">
+    <value>Подели генерисану основу уз визуелне ознаке за подебљано или курзив</value>
+  </data>
+  <data name="PlaceImageCaretOrSelectImage" xml:space="preserve">
+    <value>Поставите курсор у текст тела да уметнете слику или изаберите постојећу слику да измените њене атрибуте.</value>
+  </data>
+  <data name="QuoteStyle" xml:space="preserve">
+    <value>Цитат</value>
+  </data>
+  <data name="SelectAnXHTMLParagraph" xml:space="preserve">
+    <value>Изаберите XHTML пасус.</value>
+  </data>
+  <data name="SelectDirectFormattingProperties" xml:space="preserve">
+    <value>Изаберите бар једно подржано својство директног форматирања и његову вредност.</value>
+  </data>
+  <data name="StyleNameAlreadyUsed" xml:space="preserve">
+    <value>Други стил се већ зове {0}.</value>
+  </data>
+  <data name="StyleNameAndIdLimits" xml:space="preserve">
+    <value>Стилу је потребан назив од највише {0} знакова и стабилан ID.</value>
+  </data>
+  <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
+    <value>Подржани CSS модел није могао да утврди једнак изглед при уклањању локалних својстава. Измене нису потврђене.</value>
+  </data>
+  <data name="StyleUpdateTargetChanged" xml:space="preserve">
+    <value>Изабрани садржај или именовани стил промењен је током припреме ажурирања. Поново прегледајте тренутни избор.</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Поднаслов</value>
+  </data>
+  <data name="TheDocumentChangedWhileApplyingTheStyleYourDrafts" xml:space="preserve">
+    <value>Документ се променио током примене стила. Ваши нацрти су задржани; изаберите пасус и покушајте поново.</value>
+  </data>
+  <data name="TheGeneratedNamedStylesheetWasChangedOutsideTheStyle" xml:space="preserve">
+    <value>Генерисани именовани стилски лист је измењен ван уређивача стилова; сачувајте га и прегледајте у извору пре уређивања стилова: {0}</value>
+  </data>
+  <data name="TheNamedStyleNoLongerExists" xml:space="preserve">
+    <value>Именовани стил више не постоји.</value>
+  </data>
+  <data name="TheNamedStylesCatalogIsDamaged" xml:space="preserve">
+    <value>Каталог именованих стилова је оштећен: {0}</value>
+  </data>
+  <data name="TheParagraphSelectionIsStaleSelectItAgain" xml:space="preserve">
+    <value>Избор пасуса је застарео; изаберите га поново.</value>
+  </data>
+  <data name="TheTextChangedBeforeItsCharacterFormattingWasApplied" xml:space="preserve">
+    <value>Текст се променио пре него што је примењено форматирање знакова. Изаберите га поново.</value>
+  </data>
+  <data name="UnsupportedParagraphStyleTag" xml:space="preserve">
+    <value>Неподржана ознака стила пасуса.</value>
+  </data>
+  <data name="UnsupportedValue" xml:space="preserve">
+    <value>Неподржана вредност {0}: {1}</value>
+  </data>
+</root>

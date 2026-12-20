@@ -49,6 +49,12 @@ public sealed record PrintStyleText( string Text, int Removed, int Expanded, int
     /// </summary>
     public int NotFiltered { get; init; }
 
+    /// <summary>Issue #689 (transferred #587 per-rule findings): where the line heights counted by <see cref="NotRaised"/> stand, as offsets in the text the policy read.</summary>
+    public ImmutableArray<int> NotRaisedAt { get; init; } = [];
+
+    /// <summary>Issue #689 (transferred #587 per-rule findings): where the shorthands counted by <see cref="NotFiltered"/> stand, as offsets in the text the policy read.</summary>
+    public ImmutableArray<int> NotFilteredAt { get; init; } = [];
+
     /// <summary>Issue #417 (input device profile): how many declarations had their pixel lengths read as the source device's pixels.</summary>
     public int Reinterpreted { get; init; }
 
@@ -253,6 +259,7 @@ public sealed partial class PrintStylePolicy
         var counts = new FilterCounts();
         foreach ( var declaration in source.Declarations.Where( declaration => !declaration.Descriptor ).Reverse() )
         {
+            counts.Declaration = declaration.Start;
             if ( Removes( declaration.Property ) )
             {
                 counts.Removed ++;
@@ -261,7 +268,7 @@ public sealed partial class PrintStylePolicy
             }
 
             var name = Normalized( CssSource.PropertyName( declaration.Property ) );
-            var ( stated, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
+            var ( stated, important ) = SourceModel.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
             var value = Reinterpreted( name, stated, counts );
             if ( Rewritten( name, value, counts ) is ( true, var replacement ) )
             {
@@ -275,12 +282,12 @@ public sealed partial class PrintStylePolicy
 
             if ( LineHeightFloor is not null && name == CssProperties.Font && value.Contains( '/' ) )
             {
-                counts.NotRaised ++;
+                counts.CountNotRaised();
             }
 
             if ( Filters.HasFlag( PrintStyleFilters.Colors ) && CssShorthands.HoldsColor( name ) && !( ExpandsShorthands && CssShorthands.IsKnown( name ) ) )
             {
-                counts.NotFiltered ++;
+                counts.CountNotFiltered();
             }
 
             if ( !ExpandsShorthands || !CssShorthands.IsKnown( name ) || CssShorthands.Expand( name, value ) is not { } longhands )
@@ -306,8 +313,10 @@ public sealed partial class PrintStylePolicy
         {
             Rescaled = counts.Rescaled,
             Raised = counts.Raised,
-            NotRaised = counts.NotRaised,
-            NotFiltered = counts.NotFiltered,
+            NotRaised = counts.NotRaisedAt.Count,
+            NotFiltered = counts.NotFilteredAt.Count,
+            NotRaisedAt = [ .. counts.NotRaisedAt.Order() ],
+            NotFilteredAt = [ .. counts.NotFilteredAt.Order() ],
             Reinterpreted = counts.Reinterpreted
         };
     }
@@ -342,7 +351,11 @@ public sealed partial class PrintStylePolicy
         if ( name == CssProperties.Font && FontScale?.RescaleShorthand( value ) is { } shorthand )
         {
             counts.Rescaled ++;
-            counts.NotRaised += LineHeightFloor is not null && value.Contains( '/' ) ? 1 : 0;
+            if ( LineHeightFloor is not null && value.Contains( '/' ) )
+            {
+                counts.CountNotRaised();
+            }
+
             return ( true, shorthand );
         }
 
@@ -355,7 +368,7 @@ public sealed partial class PrintStylePolicy
                 counts.Raised ++;
                 return ( true, raised );
             case PrintLineHeightComparison.NotCompared:
-                counts.NotRaised ++;
+                counts.CountNotRaised();
                 break;
             case PrintLineHeightComparison.Kept:
             default:
@@ -382,10 +395,18 @@ public sealed partial class PrintStylePolicy
         public int NotExpanded { get; set; }
         public int Rescaled { get; set; }
         public int Raised { get; set; }
-        public int NotRaised { get; set; }
-        public int NotFiltered { get; set; }
         public int Reinterpreted { get; set; }
+
+        /// <summary>The offset of the declaration being rewritten, where what it cannot do is recorded.</summary>
+        public int Declaration { get; set; }
+
+        public List<int> NotRaisedAt { get; } = [];
+        public List<int> NotFilteredAt { get; } = [];
+
+        public void CountNotRaised() => NotRaisedAt.Add( Declaration );
+
+        public void CountNotFiltered() => NotFilteredAt.Add( Declaration );
     }
 
-    private static string Importance( bool important ) => important ? " " + Core.InlineStyle.ImportantMark : "";
+    private static string Importance( bool important ) => important ? " " + SourceModel.InlineStyle.ImportantMark : "";
 }

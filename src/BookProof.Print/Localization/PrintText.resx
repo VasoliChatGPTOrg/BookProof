@@ -126,6 +126,15 @@
   <data name="PrintShorthandsNotExpanded" xml:space="preserve">
     <value>{0} shorthand declarations in {1} were kept as written, because their value cannot be split with certainty.</value>
   </data>
+  <data name="PrintLineHeightsNotCompared" xml:space="preserve">
+    <value>{0} line heights in {1} could not be compared with the minimum line height and were kept as written.</value>
+  </data>
+  <data name="PrintColorShorthandsNotFiltered" xml:space="preserve">
+    <value>{0} shorthand declarations in {1} keep their colour, because the colour filter does not take colours out of shorthands it does not expand.</value>
+  </data>
+  <data name="PrintStyleSourceLines" xml:space="preserve">
+    <value>{0}, lines {1}</value>
+  </data>
   <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
     <value>{0} does not link the same stylesheets as the first document; in the print layout every stylesheet applies to the whole book.</value>
   </data>
@@ -152,5 +161,17 @@
   </data>
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>The odd/even shift moves the text {0:0.#} pt past the trim; that margin prints as zero.</value>
+  </data>
+  <data name="PrintGeneratedContentsHeading" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="PrintGeneratedIndexHeading" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="PrintGeneratedNotesHeading" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="PrintReadingStartNotFound" xml:space="preserve">
+    <value>The reading start expression “{0}” selects no element; the PDF opens at its first page.</value>
   </data>
 </root>

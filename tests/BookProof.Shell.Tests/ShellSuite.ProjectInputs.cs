@@ -1,0 +1,147 @@
+using System.Collections.Immutable;
+using Avalonia.Headless.XUnit;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.UI.Dialogs;
+using Xunit;
+
+namespace Vipl.BookProof.Shell.Tests;
+
+public sealed partial class ShellSuite
+{
+    // #648 and #651. The second native close is posted, so it can arrive after a new session is installed.
+    [ AvaloniaFact( DisplayName = "Repeated close requests share a prompt and its answer cannot close the next project" ) ]
+    public async Task ClosePrompt()
+    {
+        InputHost host = new();
+        ProjectInputs<string> reader = new( host, new() );
+        host.Session.SetBook( BookSide.Revision, await BookAsync() );
+        var canceled = 0;
+        var first = reader.RequestCloseAsync( Cancel, false );
+        Assert.True( !first.IsCompleted && canceled == 1 );
+        await reader.RequestCloseAsync( Cancel, false );
+        Assert.True( canceled == 2 && host.Prompts == 1 );
+        host.Answer.SetResult( ConfirmationChoice.Discard );
+        await first;
+        var pending = host.Closures.Single();
+        Assert.True( pending() );
+        host.Session = new();
+        Assert.False( pending() );
+        return;
+        void Cancel() => canceled ++;
+    }
+
+    // #651. Releasing the write gate retries the native close exactly once and honors later edits.
+    [ AvaloniaFact( DisplayName = "A close deferred for a file write still checks for unsaved work on retry" ) ]
+    public async Task DeferredClose()
+    {
+        InputHost host = new();
+        FileWriteState writes = new();
+        ProjectInputs<string> reader = new( host, writes );
+        TaskCompletionSource ready = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var write = writes.Begin( FileWrite.Project, () => ready.Task );
+        var canceled = 0;
+        await reader.RequestCloseAsync( () => canceled ++, false );
+        await reader.RequestCloseAsync( () => canceled ++, false );
+        Assert.True( canceled == 2 && host.Closures.Count == 0 && host.Prompts == 0 );
+        writes.End();
+        ready.SetResult();
+        await write;
+        reader.ResumeClose();
+        reader.ResumeClose();
+        var pending = host.Closures.Single();
+        Assert.True( pending() );
+        host.Session.SetBook( BookSide.Revision, await BookAsync() );
+        host.Answer.SetResult( ConfirmationChoice.Cancel );
+        await reader.RequestCloseAsync( () => canceled ++, false );
+        Assert.True( canceled == 3 && host is { Prompts: 1, Closures.Count: 1 } );
+    }
+
+    // #648 and #651. Discard belongs to one open request, even if two pickers share the same session.
+    [ AvaloniaFact( DisplayName = "A superseded confirmation cannot discard a draft in the same project" ) ]
+    public async Task StaleConfirmation()
+    {
+        var host = new InputHost();
+        var reader = new ProjectInputs<string>( host, new FileWriteState() );
+        var session = host.Session;
+        var ( draft, pending ) = await AddPendingDraftAsync( session );
+        using var operation = new LatestOperation();
+        using var first = operation.Begin();
+        var waiting = reader.ConfirmReplacementAsync( first );
+        Assert.False( waiting.IsCompleted );
+        using var next = operation.Begin();
+        host.Answer.SetResult( ConfirmationChoice.Discard );
+        Assert.True( !await waiting && session.Dirty && draft.Modified && draft.Draft == pending );
+        Assert.True( await reader.ConfirmReplacementAsync( next ) );
+        Assert.True( !session.Dirty && !draft.Modified );
+    }
+
+    // #651 and #648: loading a book can finish after a session switch or a more recent file picker request.
+    [ AvaloniaFact( DisplayName = "A delayed book read cannot replace a new session or enter its recent files" ) ]
+    public async Task DelayedBookRead()
+    {
+        var host = new InputHost();
+        var reader = new ProjectInputs<string>( host, new FileWriteState() );
+        using var operation = new LatestOperation();
+        var book = await BookAsync();
+        using var first = operation.Begin();
+        var delayed = new TaskCompletionSource<Book>( TaskCreationOptions.RunContinuationsAsynchronously );
+        var opening = reader.OpenBookAsync( BookSide.Original, _ => delayed.Task, "old.html", first );
+        host.Session = new EditingSession();
+        delayed.SetResult( book );
+        await opening;
+        Assert.True( host.Session.Project.Before is null && host.Recent is null );
+        using var latest = operation.Begin();
+        await reader.OpenBookAsync( BookSide.Original, _ => Task.FromResult( book ), "old.html", first );
+        Assert.True( host.Session.Project.Before is null && host.Recent is null );
+        await reader.OpenBookAsync( BookSide.Original, _ => Task.FromResult( book ), "current.html", latest );
+        Assert.True( ReferenceEquals( host.Session.Project.Before, book ) );
+        Assert.True( host.Recent is { Kind: RecentFileKind.Original, Path: "current.html" } );
+    }
+
+    private sealed class InputHost : IProjectInputHost<string>
+    {
+        public EditingSession Session { get; set; } = new();
+        internal TaskCompletionSource<ConfirmationChoice> Answer { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+
+        public bool Closed => false;
+
+        internal RecentWorkspaceFile? Recent { get; private set; }
+
+        public Task LoadBookAsync( BookSide side, Book book )
+        {
+            Session.SetBook( side, book );
+            return Task.CompletedTask;
+        }
+
+        public void Remember( RecentFileKind kind, string path ) => Recent = new( kind, path );
+
+        public void Status( string message ) => Assert.False( string.IsNullOrEmpty( message ) );
+
+        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
+
+        internal List<Func<bool>> Closures { get; } = [];
+        internal int Prompts { get; private set; }
+
+        public void ScheduleClose( Func<bool> stillCurrent ) => Closures.Add( stillCurrent );
+
+        public Task<ConfirmationChoice> UnsavedProjectAsync()
+        {
+            Prompts ++;
+            return Answer.Task;
+        }
+
+        public Task<ConfirmationChoice> ConfirmPdfAsync() => throw new NotSupportedException();
+
+        public Task SaveAsync() => throw new NotSupportedException();
+
+        public Task PresentProjectAsync( ReviewProject project, string path, string? pdf, Action finish ) => throw new NotSupportedException();
+
+        public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, string prepared ) => throw new NotSupportedException();
+
+        public void RestoreProjectPath( string? path ) => throw new NotSupportedException();
+
+        public void UpdateFileCommands() => throw new NotSupportedException();
+    }
+}

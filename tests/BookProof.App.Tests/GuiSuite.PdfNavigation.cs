@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Text;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
@@ -165,7 +164,7 @@ internal sealed partial class GuiSuite
                     }
                     else
                     {
-                        Pump( studio.SynchronizationTask );
+                        Pump( studio.WhenIdleAsync() );
                     }
 
                     PumpPosition( studio );

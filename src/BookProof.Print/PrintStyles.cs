@@ -12,7 +12,14 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
 {
     private const string UnicodeLigaturesKey = "keepLigatures";
 
-    private readonly SortedDictionary<string, int> _notExpanded = new( StringComparer.Ordinal );
+    /// <summary>The most lines a finding names; a longer list ends with the count it already states.</summary>
+    private const int NamedLines = 10;
+
+    /// <summary>
+    /// What the readings of each styled text kept as written, by its origin and its text as the book holds it: one stylesheet
+    /// may be read more than once, as a file and as text, and the same text in the same place counts once.
+    /// </summary>
+    private readonly Dictionary<( string Origin, string Source ), StyleSourceNotes> _notes = [];
 
     internal static PrintStyles Read( PrintProfile profile ) =>
         new( PrintStylePolicy.Read( profile ), PrintExtraCss.Read( profile ), !PrintProfiles.Value( profile, UnicodeLigaturesKey ).Flag );
@@ -49,13 +56,14 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     {
         foreach ( var element in document.QuerySelectorAll( "[" + MarkupAttributes.Style + "]" ) )
         {
-            if ( policy.InlineStyle( element.GetAttribute( MarkupAttributes.Style )! ) is not { } kept )
+            var style = element.GetAttribute( MarkupAttributes.Style )!;
+            if ( policy.InlineStyle( style ) is not { } kept )
             {
                 element.RemoveAttribute( MarkupAttributes.Style );
                 continue;
             }
 
-            Count( kept, path );
+            Note( kept, path, style, false );
             if ( kept.Changed )
             {
                 element.SetAttribute( MarkupAttributes.Style, kept.Text );
@@ -66,10 +74,15 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     /// <summary>A stylesheet as the print uses it.</summary>
     /// <param name="css">The stylesheet's text as the book holds it.</param>
     /// <param name="origin">The book path of the stylesheet, or of the document whose style element holds it.</param>
-    internal string Stylesheet( string css, string origin )
+    internal string Stylesheet( string css, string origin ) => Stylesheet( css, origin, false );
+
+    /// <param name="css">The stylesheet's text.</param>
+    /// <param name="origin">The book path the text comes from.</param>
+    /// <param name="isFile">Whether the text is the whole file at <paramref name="origin"/>, so that its lines are the file's lines.</param>
+    private string Stylesheet( string css, string origin, bool isFile )
     {
         var filtered = policy.Stylesheet( css );
-        Count( filtered, origin );
+        Note( filtered, origin, css, isFile );
         return filtered.Text;
     }
 
@@ -80,7 +93,7 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
             return bytes;
         try
         {
-            return [ .. Encoding.UTF8.GetBytes( Stylesheet( Book.Decode( bytes ), path ) ) ];
+            return [ .. Encoding.UTF8.GetBytes( Stylesheet( Book.Decode( bytes ), path, true ) ) ];
         }
         catch ( DecoderFallbackException )
         {
@@ -88,7 +101,11 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
         }
     }
 
-    /// <summary>What the CSS settings could not do as stated: ignored property names, unused print-only CSS and shorthands kept as written.</summary>
+    /// <summary>
+    /// What the CSS settings could not do as stated: ignored property names, unused print-only CSS, shorthands kept as written
+    /// and, by source with the lines of a stylesheet file (#689, transferred from #587), line heights the minimum could not
+    /// compare and shorthands that keep a colour the colour filter takes out.
+    /// </summary>
     internal IEnumerable<PrintFinding> Findings()
     {
         foreach ( var message in policy.UnusablePropertyMessages )
@@ -101,18 +118,53 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
             yield return new( PrintFindingKind.PrintOnlyCssNotUsed, problem.Message );
         }
 
-        foreach ( var ( origin, count ) in _notExpanded )
+        var sources = _notes
+            .GroupBy( note => note.Key.Origin, note => note.Value, StringComparer.Ordinal )
+            .OrderBy( source => source.Key, StringComparer.Ordinal )
+            .ToArray();
+        foreach ( var source in sources.Where( source => source.Sum( note => note.Text.NotExpanded ) > 0 ) )
         {
-            yield return new( PrintFindingKind.ShorthandNotExpanded, ErrorText.Format( PrintText.PrintShorthandsNotExpanded, count, origin ), origin );
+            yield return new( PrintFindingKind.ShorthandNotExpanded, ErrorText.Format( PrintText.PrintShorthandsNotExpanded, source.Sum( note => note.Text.NotExpanded ), source.Key ), source.Key );
+        }
+
+        foreach ( var source in sources )
+        {
+            if ( source.Sum( note => note.Text.NotRaised ) is > 0 and var notRaised )
+            {
+                yield return new( PrintFindingKind.LineHeightNotCompared,
+                    ErrorText.Format( PrintText.PrintLineHeightsNotCompared, notRaised, Place( source.Key, source.SelectMany( note => note.Lines( note.Text.NotRaisedAt ) ) ) ),
+                    source.Key );
+            }
+
+            if ( source.Sum( note => note.Text.NotFiltered ) is > 0 and var notFiltered )
+            {
+                yield return new( PrintFindingKind.ColorShorthandNotFiltered,
+                    ErrorText.Format( PrintText.PrintColorShorthandsNotFiltered, notFiltered, Place( source.Key, source.SelectMany( note => note.Lines( note.Text.NotFilteredAt ) ) ) ),
+                    source.Key );
+            }
         }
     }
 
-    private void Count( PrintStyleText text, string origin )
+    /// <summary>A source as a finding names it: its book path, and the lines of a stylesheet file where they are known.</summary>
+    private static string Place( string origin, IEnumerable<int> lines )
     {
-        if ( text.NotExpanded > 0 )
-        {
-            // The engine may ask for one stylesheet more than once; the count of a source is what one reading of it finds.
-            _notExpanded[ origin ] = Math.Max( _notExpanded.GetValueOrDefault( origin ), text.NotExpanded );
-        }
+        int[] known = [ .. lines.Where( line => line > 0 ).Distinct().Order().Take( NamedLines ) ];
+        return known.Length == 0 ? origin : ErrorText.Format( PrintText.PrintStyleSourceLines, origin, string.Join( ", ", known ) );
+    }
+
+    /// <summary>Notes what a reading of a styled text kept as written; a reading of the whole file makes its lines known.</summary>
+    private void Note( PrintStyleText text, string origin, string source, bool isFile )
+    {
+        if ( text.NotExpanded + text.NotRaised + text.NotFiltered == 0 )
+            return;
+        var known = _notes.TryGetValue( ( origin, source ), out var noted ) && noted.IsFile;
+        _notes[ ( origin, source ) ] = new( text, source, isFile || known );
+    }
+
+    /// <summary>What the readings of one styled text kept as written, and whether the text is the whole file at its origin, so that its lines are the file's lines.</summary>
+    private sealed record StyleSourceNotes( PrintStyleText Text, string Source, bool IsFile )
+    {
+        /// <summary>The lines of the offsets in a file, or zero for each where the text is not a whole file.</summary>
+        public IEnumerable<int> Lines( ImmutableArray<int> offsets ) => offsets.Select( offset => IsFile ? Source.AsSpan( 0, offset ).Count( '\n' ) + 1 : 0 );
     }
 }

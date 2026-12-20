@@ -33,6 +33,36 @@ internal static class GuiBaselineComparison
 
     internal static string Platform => OperatingSystem.IsWindows() ? "windows" : OperatingSystem.IsMacOS() ? "macos" : "linux";
 
+    // #667. Copy only named, reviewed images from this manifest, without rendering a different frame.
+    internal static int Approve( string captures, string baselines, string[] names )
+    {
+        var manifest = Path.Combine( captures, "manifest.json" );
+        if ( names.Length == 0 || !File.Exists( manifest ) )
+        {
+            Console.Error.WriteLine( "Approval requires a capture manifest and explicit capture names." );
+            return 1;
+        }
+        using var document = JsonDocument.Parse( File.ReadAllBytes( manifest ) );
+        var available = document.RootElement.GetProperty( "captures" ).EnumerateArray()
+            .Select( item => item.GetProperty( "name" ).GetString() ).ToHashSet( StringComparer.Ordinal );
+        foreach ( var name in names )
+        {
+            if ( !string.IsNullOrWhiteSpace( name ) && name.IndexOfAny( [ '/', '\\', ':' ] ) < 0 && available.Contains( name )
+                && File.Exists( Path.Combine( captures, name + ".png" ) ) )
+                continue;
+
+            Console.Error.WriteLine( $"Unknown capture: {name}" );
+            return 1;
+        }
+        var target = Directory.CreateDirectory( Path.Combine( baselines, Platform ) );
+        foreach ( var name in names )
+        {
+            File.Copy( Path.Combine( captures, name + ".png" ), Path.Combine( target.FullName, name + ".png" ), true );
+            Console.WriteLine( $"Approved {name} as a {Platform} baseline" );
+        }
+        return 0;
+    }
+
     /// <summary>Returns 0 when every approved baseline of this platform matches its capture.</summary>
     internal static int Run( string captures, string baselines, string output )
     {

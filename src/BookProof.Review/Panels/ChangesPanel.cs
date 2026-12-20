@@ -27,6 +27,33 @@ public sealed class ChangesPanel : ToolPanel
 
     public event Action? OverviewInvoked;
 
+    /// <summary>Only user selections navigate. A filter choice takes effect after its popup closes.</summary>
+    public void Attach( Func<bool> rendering, Action<TextChange?> select, Action navigate, Action filter )
+    {
+        Results.SelectionChanged += ( _, _ ) =>
+        {
+            if ( rendering() )
+                return;
+            select( Results.SelectedItem as TextChange );
+            navigate();
+        };
+        OverviewInvoked += navigate;
+        Query.TextChanged += ( _, _ ) =>
+        {
+            if ( !rendering() )
+            {
+                filter();
+            }
+        };
+        Filter.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !rendering() )
+            {
+                Filter.AfterDropDownCloses( filter );
+            }
+        };
+    }
+
     public ChangesPanel( NameScope names, Func<string, Control> glyph, IReadOnlyList<string>? excerpts ) : base( names )
     {
         var mockup = excerpts is not null;

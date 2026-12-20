@@ -1,3 +1,5 @@
+using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>
@@ -22,5 +24,5 @@ public static class StyleCatalogSession
     }
 
     private static Task EditAsync( EditingSession session, Action<Book> edit, CancellationToken ct )
-        => session.EditRevisionAsync( edit, ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+        => session.EditRevisionAsync( edit, StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
 }

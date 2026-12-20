@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using LayoutEntry = ( string Id, string TitleKey, string Icon );
 

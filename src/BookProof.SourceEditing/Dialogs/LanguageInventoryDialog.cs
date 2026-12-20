@@ -1,3 +1,5 @@
+using Vipl.BookProof.Typography;
+
 namespace Vipl.BookProof.SourceEditing;
 
 public sealed class LanguageInventoryDialog : DialogView

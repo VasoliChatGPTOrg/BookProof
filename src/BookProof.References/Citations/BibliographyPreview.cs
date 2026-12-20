@@ -1,3 +1,5 @@
+using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The project bibliography and its destination as shown before an insertion is confirmed.</summary>
@@ -14,7 +16,7 @@ public sealed record BibliographyPreview( GeneratedBibliography Bibliography, st
     {
         ct.ThrowIfCancellationRequested();
         var library = session.Project.Citations;
-        var revision = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var revision = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         var settings = Settings( library );
         var atCaret = settings.Placement == BibliographyPlacement.Caret;
         var destination = atCaret ? caretDocument : revision.Documents.LastOrDefault( document => revision.CanEditSource( document.Path ) )?.Path;
@@ -36,7 +38,10 @@ public sealed record BibliographyPreview( GeneratedBibliography Bibliography, st
             }
 
             var choice = CitationStyles.Choice( library, ct );
-            var bibliography = BibliographyGeneration.Prepare( scope, choice, settings.Heading, settings.HeadingLevel, ct );
+            // A bibliography in a document of its own goes into a new document, which takes the book's language.
+            var holder = settings.Placement == BibliographyPlacement.OwnDocument ? null : SourceXml.Read( revision.GetDocumentSource( destination ), ct );
+            var language = BibliographyGeneration.Language( choice, revision, holder );
+            var bibliography = BibliographyGeneration.Prepare( scope, choice, settings.Heading, settings.HeadingLevel, language, ct );
             var intro = settings.Placement switch
             {
                 BibliographyPlacement.EndOfBook => ReferenceUiText.BibliographyIntroEndOfBook,

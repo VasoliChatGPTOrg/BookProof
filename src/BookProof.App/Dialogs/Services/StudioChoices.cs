@@ -4,30 +4,32 @@ namespace Vipl.BookProof.App.Dialogs;
 internal sealed class StudioChoices : IStudioChoices
 {
     public Task<ConfirmationChoice> UnsavedProjectAsync( Window owner ) =>
-        new ConfirmationDialog( "StudioUnsavedDialog", StudioClasses.ConfirmChangesDialog, UiText.UnsavedProject,
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioUnsavedDialog", StudioClasses.ConfirmChangesDialog, ShellText.UnsavedProject,
             UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-            ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
+            ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ) );
 
     public Task<ConfirmationChoice> CloseDocumentAsync( Window owner, DocumentLocation location ) =>
-        new ConfirmationDialog( "StudioCloseDocumentDialog",
-            StudioClasses.CloseDocumentDialog,
-            UiText.CloseDocument,
-            UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, UiText.Caption( location.Side ), location.Path ),
-            ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
-            ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
-            fixedHeight: true ).ShowDialog<ConfirmationChoice>( owner );
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner,
+            new ConfirmationDialog( "StudioCloseDocumentDialog",
+                StudioClasses.CloseDocumentDialog,
+                DocumentSurfacesText.CloseDocument,
+                UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, UiText.Caption( location.Side ), location.Path ),
+                ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
+                ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
+                fixedHeight: true ) );
 
     public Task<ConfirmationChoice> ReplacePdfAsync( Window owner ) =>
-        new ConfirmationDialog( "StudioReplacePdfDialog", StudioClasses.ReplacePdfDialog, UiText.ReplaceSourcePDF,
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioReplacePdfDialog", StudioClasses.ReplacePdfDialog, UiText.ReplaceSourcePDF,
             UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
-            ( UiText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ).ShowDialog<ConfirmationChoice>( owner );
+            ( ShellText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ) );
 
     public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence ) =>
-        new ConfirmationDialog( "StudioRemoveSourceDialog", StudioClasses.ConfirmChangesDialog, UiText.Format( UiText.RemoveSourceTitle, source ), consequence,
-            ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioRemoveSourceDialog", StudioClasses.ConfirmChangesDialog, UiText.Format( UiText.RemoveSourceTitle, source ), consequence,
+            ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ) );
 
     public Task<ConfirmationChoice> WorkspaceCollisionAsync( Window owner, string name ) =>
-        new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, UiText.ImportWorkspaceCommand,
-            UiText.Format( UiText.WorkspaceCollisionQuestion, name ),
-            ( UiText.ReplaceWorkspace, ConfirmationChoice.Replace ), ( UiText.KeepBothWorkspaces, ConfirmationChoice.Save ) ).ShowDialog<ConfirmationChoice>( owner );
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner,
+            new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, ShellText.ImportWorkspaceCommand,
+                UiText.Format( UiText.WorkspaceCollisionQuestion, name ),
+                ( UiText.ReplaceWorkspace, ConfirmationChoice.Replace ), ( UiText.KeepBothWorkspaces, ConfirmationChoice.Save ) ) );
 }

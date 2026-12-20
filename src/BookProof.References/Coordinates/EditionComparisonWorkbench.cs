@@ -1,3 +1,5 @@
+using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>One locator equivalent to the compared one as one source has it, with the comparison it belongs to.</summary>
@@ -13,7 +15,7 @@ public sealed record EditionComparisonChoice( ImmutableArray<ReferenceWitnessMat
 /// The operations of the edition comparison dialog (#609) on one session: comparing a locator across the committed revision, the
 /// read-only original and the loaded scan, and confirming or removing a correspondence. Comparisons read the books and the reference
 /// systems as they are when asked, off the UI thread, and change nothing; each confirmation or removal is one
-/// <see cref="EditingSession.ChangeReferences"/> transaction, so one Undo step. Each operation answers with the status to show.
+/// <see cref="ReferenceProject.ChangeReferences"/> transaction, so one Undo step. Each operation answers with the status to show.
 /// </summary>
 public sealed class EditionComparisonWorkbench( EditingSession session, string? scan )
 {
@@ -84,12 +86,39 @@ public sealed class EditionComparisonWorkbench( EditingSession session, string? 
             ReferenceUiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, Format( current, query ), scheme.Format( locator ) ) );
     }
 
+    /// <summary>
+    /// The labels of other schemes standing at the same place as a label of the compared locator, offered to be confirmed in one action
+    /// (#686); each is "A19 = B33" written by its schemes. Nothing is recorded until the reader confirms one.
+    /// </summary>
+    public ImmutableArray<( ReferenceLocator From, ReferenceLocator To, string Text )> Colocated( ReferenceLocator query )
+    {
+        var library = Library;
+        return [ .. ReferenceCorrespondences.Colocated( library, query )
+            .Select( pair => ( pair.From, pair.To, ReferenceUiText.Format( ReferenceUiText.EditionComparisonColocatedPair, Format( library, pair.From ), Format( library, pair.To ) ) ) ) ];
+    }
+
+    /// <summary>
+    /// Confirms an offered co-located pair as a correspondence with the reader's basis, or the localized basis that the labels stand at one
+    /// place; a pair that is no longer offered (the labels moved or it was recorded meanwhile) is refused.
+    /// </summary>
+    public string ConfirmColocated( ReferenceLocator from, ReferenceLocator to, string basis )
+    {
+        var current = Library;
+        if ( !ReferenceCorrespondences.Colocated( current, from ).Contains( ( from, to ) ) )
+            return ReferenceUiText.EditionComparisonNotColocated;
+
+        var stated = string.IsNullOrWhiteSpace( basis ) ? ReferenceUiText.EditionComparisonColocatedBasis : basis;
+        return Commit( current,
+            () => ReferenceCorrespondences.Confirm( current, from, to, null, stated ).Library,
+            ReferenceUiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, Format( current, from ), Format( current, to ) ) );
+    }
+
     /// <summary>Removes a recorded correspondence as one Undo step.</summary>
     public string Remove( ReferenceCorrespondence correspondence )
     {
         var current = Library;
         if ( !current.Correspondences.Contains( correspondence ) )
-            return ErrorText.ReferenceSystemsChanged;
+            return ReferencesErrors.ReferenceSystemsChanged;
         return Commit( current,
             () => ReferenceCorrespondences.Remove( current, correspondence.Id ),
             ReferenceUiText.Format( ReferenceUiText.EditionComparisonRemovedStatus, Format( current, correspondence.From ), Format( current, correspondence.To ) ) );

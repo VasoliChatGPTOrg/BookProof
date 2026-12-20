@@ -97,9 +97,6 @@
   <data name="MoveDestinationSelector" xml:space="preserve">
     <value>Одредиште</value>
   </data>
-  <data name="MoveElements" xml:space="preserve">
-    <value>Премести елементе</value>
-  </data>
   <data name="MoveElementsHelp" xml:space="preserve">
     <value>Премешта елементе које бира изворни селектор испред, иза или унутар једног елемента који бира одредишни селектор у истом документу. Прихвата се CSS селектор или XPath израз који почиње са / или (. Пробни пролаз ништа не мења; ID-ови се премештају са елементима, па везе и даље воде на њих.</value>
   </data>
@@ -162,15 +159,6 @@
   </data>
   <data name="MoveSourceSelector" xml:space="preserve">
     <value>Елементи који се премештају</value>
-  </data>
-  <data name="PrintCommandCssRules" xml:space="preserve">
-    <value>Правила трансформације CSS-а</value>
-  </data>
-  <data name="PrintCommandHtmlRules" xml:space="preserve">
-    <value>Правила трансформације HTML-а</value>
-  </data>
-  <data name="PrintCommandTextRules" xml:space="preserve">
-    <value>Правила трансформације текста</value>
   </data>
   <data name="TransformAccept" xml:space="preserve">
     <value>Прихвати</value>
@@ -348,5 +336,341 @@
   </data>
   <data name="TransformTabMarker" xml:space="preserve">
     <value>⇥</value>
+  </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Докази: {1}</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>висока поузданост</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>ниска поузданост</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>средња поузданост</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Предлаже поправке OCR текста у сваком садржајном документу Ревизије. Свако правило је искључено док га не укључите и предлаже измену само тамо где је докази подржавају. Напомене, везе и смислени празни маркери остају. Преглед чита копије Ревизије и њених исправних нацрта. Прегледајте сваки предлог са доказима, па примените прихваћене као један корак који „Опозови“ поништава. Оригинал се никад не мења.</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>Запис у ASCII знацима (са губитком)</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Пише слова са дијакритичким знацима ASCII знацима, на пример đ као dj и ß као ss. Свака измена губи податке и носи упозорење; реч која нема ASCII запис, као ћирилична реч, остаје како је написана.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Српска ћирилица у латиницу</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Нормализује ауторски текст свих садржајних докумената ревизије, никада њихове ознаке, атрибуте, коментаре, ко̂д или адресе. Преглед чита копије ревизије и њених исправних нацрта; прегледајте сваку измену и примените прихваћене као један корак који „Опозови“ поништава. Оригинал се никада не мења.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Нормализација</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Српска латиница у ћирилицу</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>Измена несумњиво прати документована правила.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Пише све наводнике, три тачке и црте ASCII знацима, за системе који не прихватају ништа друго.</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Обична интерпункција</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Пресловљава целе речи текста чији је језик српски. Текст на другом језику, стране речи, римски бројеви, ко̂д и адресе остају како су написани; двосмислено љ, њ или џ и могући римски број пресловљавају се уз упозорење.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Пише наводнике, апострофе, црте и три тачке онако како их пише језик сваког текста: „…“ на српском, “…” на енглеском. Текст без језика прати језик књиге; знак без пара остаје како је написан.</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Типографска интерпункција</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Преслови и текст који не наводи језик</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Измена {0} ({1}) у {2} је {3}. {4}</value>
+  </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: „{1}“ · {2}</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Остављено како је написано</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Прегледај</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Прегледајте измене да бисте их видели. Ништа се не мења док не примените прихваћене.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Читају се копије ревизије…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>Опције су се промениле после прегледа. Прегледајте поново да бисте видели измене са овим опцијама.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Предложених измена: {0}. Измењених докумената: {1}. Места остављених како су написана: {2}.</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Сачувај подешавања</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>без прелома</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>прелом стране испред</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>почиње на десној страни</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>почиње на левој страни</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Поклапање {0}: {1} у {2}, ред {3}, колона {4}, елемент &lt;{5}&gt;, сидро #{6}. Извор је приказан како је написан; књига се не мења.</value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Прегледајте подешавања да бисте видели шта проналазе. Преглед ништа не мења.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>Подешавања су се променила после прегледа. Прегледајте поново да бисте видели шта ова подешавања проналазе.</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Прегледа где излаз за штампу налази почетке поглавља, преломе стране, почетак читања, прву слику и ставке садржаја у сваком документу редоследа читања ревизије. Преглед чита копије ревизије и њених исправних нацрта и наводи свако поклапање са документом, редом, колоном и елементом. Ништа се у књизи не мења: „Сачувај подешавања“ уписује ова подешавања у профил штампе као један корак који „Опозови“ у инспектору поништава. Оригинал се никад не мења.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Препознавање структуре</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Почетак поглавља ({0})</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Ниво садржаја {0}</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Правило прелома ({0})</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>Прва слика, изостављена из штампе: {0}</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Овде почиње читање</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>линија изнад, {0}</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Почеци поглавља: {0}. Преломи стране: {1}. Ставке садржаја по нивоима: {2}. Непрочитани документи: {3}.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Непрочитани документи</value>
+  </data>
+  <data name="AutomationAddCssStage" xml:space="preserve">
+    <value>Додај CSS фазу</value>
+  </data>
+  <data name="AutomationAddHtmlStage" xml:space="preserve">
+    <value>Додај HTML фазу</value>
+  </data>
+  <data name="AutomationAddMoveStage" xml:space="preserve">
+    <value>Додај фазу премештања</value>
+  </data>
+  <data name="AutomationAddTextStage" xml:space="preserve">
+    <value>Додај текстуалну фазу</value>
+  </data>
+  <data name="AutomationApplied" xml:space="preserve">
+    <value>Примењено фаза плана: {0} на докумената: {1} као један корак.</value>
+  </data>
+  <data name="AutomationApply" xml:space="preserve">
+    <value>Примени изабране фазе</value>
+  </data>
+  <data name="AutomationChangeBuildsOnRejected" xml:space="preserve">
+    <value>{0} (зависи од одбијене измене)</value>
+  </data>
+  <data name="AutomationChangeNew" xml:space="preserve">
+    <value>{0} (ново)</value>
+  </data>
+  <data name="AutomationChangeRow" xml:space="preserve">
+    <value>{0}. {1} · {2}: „{3}” → „{4}”</value>
+  </data>
+  <data name="AutomationChangeSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="AutomationChangedDocuments" xml:space="preserve">
+    <value>Документи које план мења</value>
+  </data>
+  <data name="AutomationChangesHeading" xml:space="preserve">
+    <value>Предложене измене</value>
+  </data>
+  <data name="AutomationChangesNoLongerProposed" xml:space="preserve">
+    <value>Више се не предлаже после ранијег одбијања: {0}</value>
+  </data>
+  <data name="AutomationChangesReconsidered" xml:space="preserve">
+    <value>План је поново покренут: уписује се {0} измена, одбијено {1}, више се не предлаже {2}.</value>
+  </data>
+  <data name="AutomationComparison" xml:space="preserve">
+    <value>Промењени редови изабраног документа</value>
+  </data>
+  <data name="AutomationDryRun" xml:space="preserve">
+    <value>Пробно покрени план</value>
+  </data>
+  <data name="AutomationDryRunCanceled" xml:space="preserve">
+    <value>Пробно покретање је отказано; ништа није промењено.</value>
+  </data>
+  <data name="AutomationDryRunRefused" xml:space="preserve">
+    <value>План не може да се примени: {0}</value>
+  </data>
+  <data name="AutomationDryRunRequired" xml:space="preserve">
+    <value>План је промењен; пробно га покрените пре примене.</value>
+  </data>
+  <data name="AutomationDryRunStage" xml:space="preserve">
+    <value>Фаза {0} од {1}: {2}</value>
+  </data>
+  <data name="AutomationDryRunStarting" xml:space="preserve">
+    <value>Покретање пробног извршавања…</value>
+  </data>
+  <data name="AutomationDryRunSummary" xml:space="preserve">
+    <value>Пробно покретање: покренуто фаза {0}, промена {1} у докумената: {2}. Још ништа није примењено.</value>
+  </data>
+  <data name="AutomationEditStage" xml:space="preserve">
+    <value>Уреди правила</value>
+  </data>
+  <data name="AutomationExport" xml:space="preserve">
+    <value>Извези план</value>
+  </data>
+  <data name="AutomationImport" xml:space="preserve">
+    <value>Увези план</value>
+  </data>
+  <data name="AutomationKindMove" xml:space="preserve">
+    <value>Премештање</value>
+  </data>
+  <data name="AutomationRemoveStage" xml:space="preserve">
+    <value>Уклони фазу</value>
+  </data>
+  <data name="AutomationResultRan" xml:space="preserve">
+    <value>{0}. {1}: промена {2}, докумената {3}</value>
+  </data>
+  <data name="AutomationResultRefused" xml:space="preserve">
+    <value>{0}. {1}: одбијена — {2}</value>
+  </data>
+  <data name="AutomationResultSkipped" xml:space="preserve">
+    <value>{0}. {1}: није покренута</value>
+  </data>
+  <data name="AutomationResultsHeading" xml:space="preserve">
+    <value>Пробно покретање по фазама</value>
+  </data>
+  <data name="AutomationStageEveryDocument" xml:space="preserve">
+    <value>Фаза {0} се извршава на свим документима садржаја.</value>
+  </data>
+  <data name="AutomationStageKept" xml:space="preserve">
+    <value>Правила фазе {0} су задржана; поново покрените план.</value>
+  </data>
+  <data name="AutomationStageMoved" xml:space="preserve">
+    <value>Фаза {0} се сада извршава као фаза {1}.</value>
+  </data>
+  <data name="AutomationStageOff" xml:space="preserve">
+    <value>Фаза {0} је искључена.</value>
+  </data>
+  <data name="AutomationStageOn" xml:space="preserve">
+    <value>Фаза {0} се поново извршава.</value>
+  </data>
+  <data name="AutomationStageRemoved" xml:space="preserve">
+    <value>Фаза {0} је уклоњена из плана.</value>
+  </data>
+  <data name="AutomationStageResults" xml:space="preserve">
+    <value>Шта је свака фаза урадила; примењују се изабране фазе</value>
+  </data>
+  <data name="AutomationStageRow" xml:space="preserve">
+    <value>{0}. {1} · {2} · правила: {3}</value>
+  </data>
+  <data name="AutomationStageRowOff" xml:space="preserve">
+    <value>{0}. {1} · {2} · правила: {3} · искључена</value>
+  </data>
+  <data name="AutomationStageScope" xml:space="preserve">
+    <value>Документи на којима се изабрана фаза извршава (без избора: сви документи садржаја)</value>
+  </data>
+  <data name="AutomationStageScoped" xml:space="preserve">
+    <value>Фаза {0} се извршава на изабраним документима: {1}.</value>
+  </data>
+  <data name="AutomationStages" xml:space="preserve">
+    <value>Фазе плана</value>
+  </data>
+  <data name="AutomationToggleStage" xml:space="preserve">
+    <value>Укључи или искључи</value>
+  </data>
+  <data name="TransformRulesNothingWritten" xml:space="preserve">
+    <value>Прихваћене измене остављају све документе какви су били, па ништа није уписано.</value>
+  </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Прихваћене CSS измене ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Прихваћени хеуристички предлози ({0}) примењени су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Прихваћене HTML измене ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>Премештено елемената: {0}, у докумената: {1}.</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Прихваћене измене нормализације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>Пројекат се променио док је преглед структуре био отворен, па његова подешавања нису сачувана.</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Подешавања структуре сачувана су у профилу штампе; „Опозови“ у инспектору то поништава. Књига није измењена.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>Профил штампе већ садржи ова подешавања структуре, па ништа није сачувано.</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Прихваћене измене трансформације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>План аутоматизације</value>
+  </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Извезено фаза: {0} у {1}.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Увезено фаза: {0} из {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} није увезен: {1}</value>
   </data>
 </root>

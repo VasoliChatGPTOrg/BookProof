@@ -69,7 +69,7 @@ internal sealed class TextRuleMatcher
                 continue;
             }
 
-            if ( Rule.WholeWord && !SourceSearch.WholeWord( text, match.Index, match.Length ) )
+            if ( Rule.WholeWord && !SourceText.WholeWord( text, match.Index, match.Length ) )
                 continue;
             tally.Matches ++;
             if ( tally.Matches > TransformPipeline.MaximumMatchesPerRule )

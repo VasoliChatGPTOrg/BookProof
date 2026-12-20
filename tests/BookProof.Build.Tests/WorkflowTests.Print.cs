@@ -1,0 +1,123 @@
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Xunit;
+using YamlDotNet.RepresentationModel;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed partial class WorkflowTests
+{
+    private const string RestoreComposition = "./.github/actions/restore-module-composition";
+
+    [ GeneratedRegex( @"\bdotnet (?:build|run|publish|restore|test)\b|scripts/dependency-report\.cjs" ) ]
+    private static partial Regex BuildCommand();
+
+    // #664 and #675. Every host must verify its own restore, including each published desktop runtime.
+    [ Fact ]
+    public void PlatformBuildsRecordPackageEvidence()
+    {
+        var inputs = Jobs.Values
+            .Where( job => Field( job, "uses" ) is null )
+            .SelectMany( Steps )
+            .Where( step => Field( step, "uses" ) == "./.github/actions/product-composition" )
+            .Select( step => step[ "with" ] )
+            .ToDictionary( node => Field( node, "platform" )! );
+        Assert.Equal( [ "Android", "App", "Browser", "Reading.Contracts", "iOS" ], inputs.Keys.Order( StringComparer.Ordinal ) );
+        Assert.Equal( "${{ matrix.rid }}", Field( inputs[ "App" ], "runtime" ) );
+        Assert.Equal( "linux-x64", Field( inputs[ "Reading.Contracts" ], "runtime" ) );
+    }
+
+    // #522, #667 and #675. Check every workflow. Only the architecture project runs before the package plan.
+    [ Fact ]
+    public void PrintConsumersHaveSourcesOrVerifiedPackages()
+    {
+        var directory = Path.Combine( Repository.Root, ".github", "workflows" );
+        foreach ( var file in Directory.EnumerateFiles( directory, "*.yml" ) )
+        {
+            var workflow = Path.GetFileName( file );
+            foreach ( var ( key, job ) in ( ( YamlMappingNode ) Load( workflow )[ "jobs" ] ).Children )
+            {
+                if ( Field( job, "uses" ) is not null )
+                    continue;
+                var steps = Steps( job ).ToList();
+                var commands = steps.Select( step => Field( step, "run" ) ?? "" ).ToArray();
+                var count = commands.Sum( command => BuildCommand().Count( command ) );
+                if ( count == 0 )
+                    continue;
+                var restore = steps.FindIndex( step => Field( step, "uses" ) == RestoreComposition );
+                var build = Array.FindIndex( commands, command => BuildCommand().IsMatch( command ) );
+                if ( workflow == "module.yml" && key.ToString() == "verify" )
+                {
+                    Assert.Equal( 1, count );
+                    Assert.Equal( "dotnet build tools/BookProof.ModuleBuild -c Release -m:1", commands[ build ] );
+                    continue;
+                }
+                switch ( workflow == "build.yml" ? key.ToString() : "" )
+                {
+                    case "module-builds":
+                        // #666. Only the standalone archive verifier can run before the locked composition exists.
+                        Assert.Equal( 1, count );
+                        Assert.Equal( "node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- lock", commands[ build ] );
+                        var verifier = XElement.Load( Path.Combine( Repository.Root, "tools/BookProof.ModuleBuild/BookProof.ModuleBuild.csproj" ) );
+                        Assert.Empty( verifier.Descendants( "ProjectReference" ) );
+                        Assert.Empty( verifier.Descendants( "BookProofModuleReference" ) );
+                        break;
+                    case "prepare":
+                        // #670. Only the standalone archive verifier may follow the boundary test here.
+                        Assert.Equal( 2, count );
+                        Assert.Contains( "dotnet build tools/BookProof.ModuleBuild -c Release -m:1", commands );
+                        Assert.StartsWith( "dotnet test tests/BookProof.Architecture.Tests ", commands[ build ] );
+                        Assert.True( build < steps.FindIndex( step => Field( step, "id" ) == "module-plan" ) );
+                        Assert.Null( Field( steps[ build ], "if" ) );
+                        break;
+                    case "gui-linux" or "gui-macos" or "inspectcode" or "codeql":
+                        Assert.Equal( "${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", Submodules( steps ) );
+                        Assert.True( restore >= 0 && restore < build );
+                        Assert.Equal( "needs.prepare.outputs.has_modules == 'true'", Field( steps[ restore ], "if" ) );
+                        break;
+                    case "intermodule-tests":
+                        // #667. Exercise the locked packages before publishing the trimmed reader.
+                        var publish = Array.FindIndex( commands, command => command.Contains( "dotnet publish tests/BookProof.Reading.Contracts" ) );
+                        Assert.True( restore >= 0 && restore < build && build < publish );
+                        Assert.Equal( 2, count );
+                        Assert.Contains( "dotnet test", commands[ build ] );
+                        Assert.Contains( "-p:BookProofBuildingModule=contract.$CONTRACT_ID", commands[ build ] );
+                        Assert.Contains( "-p:BookProofBuildingModule=contract.reading-edition", commands[ publish ] );
+                        Assert.Contains( "-p:BookProofTrimReader=true", commands[ publish ] );
+                        var results = steps.FindIndex( step => Field( step, "name" ) == "Retain contract results" );
+                        Assert.True( build < results && results < publish );
+                        Assert.Contains( "steps.contract-test.outcome == 'failure'", Field( steps[ results ], "if" ) );
+                        Assert.EndsWith( "/*.trx", Field( steps[ results ][ "with" ], "path" ) );
+                        break;
+                    case "module-macos":
+                        Assert.True( restore >= 0 && restore < build );
+                        Assert.Equal( "true", Field( steps[ build ][ "env" ], "BookProofModulePackageTest" ) );
+                        break;
+                    default:
+                        Assert.Equal( "true", Submodules( steps ) );
+                        break;
+                }
+            }
+        }
+    }
+
+    private static string? Submodules( IEnumerable<YamlNode> steps )
+    {
+        var checkout = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        return Field( checkout[ "with" ], "submodules" );
+    }
+
+    // #522 and #667. Reusable Qodana keeps a complete source checkout unless the caller supplies Print.
+    [ Fact ]
+    public void QodanaDefaultsToPrintSources()
+    {
+        var workflow = Load( "qodana.yml" );
+        var input = workflow[ "on" ][ "workflow_call" ][ "inputs" ][ "has_prebuilt_print" ];
+        AssertOptIn( input );
+        var steps = Steps( workflow[ "jobs" ][ "qodana" ] ).ToList();
+        Assert.Equal( "${{ !inputs.has_prebuilt_print }}", Submodules( steps ) );
+        var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );
+        Assert.Equal( "inputs.has_modules", Field( restore, "if" ) );
+        Assert.Equal( "${{ needs.prepare.outputs.has_prebuilt_print == 'true' }}", Field( Jobs[ "qodana" ][ "with" ], "has_prebuilt_print" ) );
+    }
+}

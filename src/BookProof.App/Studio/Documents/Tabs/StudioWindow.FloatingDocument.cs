@@ -10,44 +10,11 @@ namespace Vipl.BookProof.App;
 /// </summary>
 public sealed partial class StudioWindow
 {
-    private const string RedockCommand = "redock-document";
-
     /// <summary>The floating document's window while it is open.</summary>
     internal Window? FloatingDocumentWindow { get; private set; }
 
     /// <summary>The floating window's view of the draft.</summary>
     internal NativeCodeEditor? FloatingDocumentView { get; private set; }
-
-    private void RegisterFloatingDocumentCommands()
-    {
-        _commandRouter.Register( "float-document", FloatActiveDocumentAsync, () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToFloat );
-        _commandRouter.Register( RedockCommand, RedockDocumentAsync, () => State.FloatingDocument is null ? UiText.NoDocumentIsFloating : null );
-        Closed += ( _, _ ) => CloseFloatingDocumentWindow();
-    }
-
-    private async Task FloatActiveDocumentAsync()
-    {
-        CaptureWorkspaceReading();
-        var location = new DocumentLocation( State.ActiveSide, State.ActivePath! );
-        State.Unsplit( location.Side, location.Path );
-
-        State.FloatingDocument = new( location.Side, location.Path );
-        Session.Touch();
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.DocumentFloated, Path.GetFileName( location.Path ) );
-    }
-
-    private async Task RedockDocumentAsync()
-    {
-        if ( State.FloatingDocument is not { } floating )
-            return;
-        CloseFloatingDocumentWindow();
-        State.FloatingDocument = null;
-        Session.Touch();
-        ActivateBookSource( floating.Side, floating.Path );
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.DocumentRedocked, Path.GetFileName( floating.Path ) );
-    }
 
     /// <summary>
     /// The document pane's content: a note with Redock when its document floats, which also opens or brings forward that window,
@@ -63,11 +30,11 @@ public sealed partial class StudioWindow
                 CloseFloatingDocumentWindow();
             }
 
-            return WithDocumentSplit( views(), buffers );
+            return SplitPresenter.Compose( views(), buffers );
         }
 
         ShowFloatingDocumentWindow( buffer );
-        return SourcePlaceholder( UiText.Format( UiText.DocumentShownInItsOwnWindow, Path.GetFileName( buffer.Path ) ), Cmd( RedockCommand, UiText.RedockDocument, "document" ) );
+        return DocumentPanes.Placeholder( UiText.Format( DocumentSurfacesText.DocumentShownInItsOwnWindow, Path.GetFileName( buffer.Path ) ), Cmd( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "document" ) );
     }
 
     private void ShowFloatingDocumentWindow( SourceBuffer buffer )
@@ -81,7 +48,7 @@ public sealed partial class StudioWindow
         CloseFloatingDocumentWindow();
         List<Action> release = [];
         var view = SecondCodeView( buffer, release.Add );
-        var header = Row( Glyph( "document" ), Text( buffer.Path, StudioClasses.Strong ), IconCommand( RedockCommand, UiText.RedockDocument, "dock" ) );
+        var header = Row( Glyph( "document" ), Text( buffer.Path, StudioClasses.Strong ), IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) );
         var chrome = new Border
         {
             Child = header,
@@ -119,7 +86,7 @@ public sealed partial class StudioWindow
             FloatingDocumentWindow = null;
             FloatingDocumentView = null;
             // Closing the window returns the document to the pane rather than closing it.
-            Events.Start( RedockDocumentAsync );
+            Events.Start( PaneCommands.RedockAsync );
         };
         FloatingDocumentWindow = window;
         FloatingDocumentView = view;

@@ -80,16 +80,25 @@ internal sealed class GuiCaptureReport
             [ "captures" ] = _captures
         };
         File.WriteAllText( Path.Combine( _directory, ManifestName ), manifest.ToJsonString( Indented ) );
+        Console.WriteLine( $"{_captures.Count} captures in {_directory}" );
+        foreach ( var frame in _captures )
+        {
+            var clipped = frame![ "clippedControls" ]!.GetValue<int>();
+            var unnamed = frame[ "unnamedInteractiveControls" ]!.GetValue<int>();
+            if ( clipped > 0 || unnamed > 0 )
+            {
+                Console.WriteLine( $"{frame[ "name" ]}: {clipped} clipped, {unnamed} unnamed interactive controls" );
+            }
+        }
     }
 
     private static int Count( JsonArray controls, string flag ) => controls.Count( control => control![ flag ]?.GetValue<bool>() == true );
 
     /// <summary>The clipped or unnamed controls of a surface, each named with its type, identity, bounds and clipping ancestor.</summary>
-    internal static string[] Faults( TopLevel surface ) => Describe( surface )
+    internal static string[] Faults( TopLevel surface ) => [ .. Describe( surface )
         .Where( control => control![ "clipped" ]!.GetValue<bool>() || control[ "unnamed" ]!.GetValue<bool>() )
         .Select( control => control![ "type" ] + " " + ( control[ "name" ] ?? control[ "automationName" ] ?? control[ "text" ] ) + " " + control[ "bounds" ]!.ToJsonString()
-            + ( control[ "clipped" ]!.GetValue<bool>() ? " clipped by " + control[ "clippedBy" ] : " unnamed" ) )
-        .ToArray();
+            + ( control[ "clipped" ]!.GetValue<bool>() ? " clipped by " + control[ "clippedBy" ] : " unnamed" ) ) ];
 
     /// <summary>The named and interactive controls of a surface with their bounds, states and layout findings.</summary>
     internal static JsonArray Describe( TopLevel surface )

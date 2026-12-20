@@ -45,7 +45,10 @@ public enum PrintNoteNumbering
 /// </summary>
 public sealed record PrintNoteSettings( PrintNotePlacement Placement, PrintNoteNumbering Numbering, string Title )
 {
-    private const string PlacementKey = "footnotePlacement", NumberingKey = "footnoteNumbering", TitleKey = "footnoteTitle";
+    /// <summary>The setting that heads the notes a print collects.</summary>
+    public const string TitleKey = "footnoteTitle";
+
+    private const string PlacementKey = "footnotePlacement", NumberingKey = "footnoteNumbering";
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ PlacementKey, NumberingKey, TitleKey ];

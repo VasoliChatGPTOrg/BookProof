@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace Vipl.BookProof.Navigation.Localization;
 
-/// <summary>Text of the Find panel, its results and the Search Everywhere groups that Navigation owns.</summary>
+/// <summary>Labels for book contents, notes, resources, Find results and Search Everywhere groups.</summary>
 public static partial class NavigationText
 {
     public static ResourceManager Resources { get; } = new( "Vipl.BookProof.Navigation.Localization.NavigationText", typeof( NavigationText ).Assembly );

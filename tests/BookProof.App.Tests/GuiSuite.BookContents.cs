@@ -2,12 +2,15 @@ using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
+using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void BookContentsPanel() => Test( "The book panel separates reading contents from resources, marks only the active document and navigates without touching drafts",
         () =>
     {
@@ -23,7 +26,7 @@ internal sealed partial class GuiSuite
             "The panel does not list the book's reading contents: " + string.Join( "; ", Targets().Select( target => target.Label ) ) );
         var documents = studio.Session.Project.After!.Documents.Select( document => document.Path ).ToHashSet();
         Check( Targets().All( target => target.Location.Side == BookSide.Revision && documents.Contains( target.Location.Path ) ), "A package resource poses as contents" );
-        Check( contentsView.IsChecked == true && list.IsEffectivelyVisible && !tree.IsEffectivelyVisible && AutomationProperties.GetName( list ) == UiText.Contents,
+        Check( contentsView.IsChecked == true && list.IsEffectivelyVisible && !tree.IsEffectivelyVisible && AutomationProperties.GetName( list ) == ControlsText.Contents,
             "The contents are not the panel's first view" );
         Check( MarkedPath() == studio.State.ActivePath, $"The marked entry {MarkedPath()} is not the active document {studio.State.ActivePath}" );
 
@@ -103,10 +106,10 @@ internal sealed partial class GuiSuite
         var breadcrumb = Find<TextBlock>( studio, "StudioContentsBreadcrumb" );
         var source = Find<TextBlock>( studio, "StudioContentsSource" );
 
-        var missing = UiText.Format( UiText.ContentsMissingAnchor, "Lost place" );
+        var missing = UiText.Format( NavigationText.ContentsMissingAnchor, "Lost place" );
         Check( Labels().SequenceEqual( [ "Opening", "Deep water", missing, "Closing" ] ), "Listed contents: " + string.Join( "; ", Labels() ) );
         Check( !source.IsVisible, "A book with a table of contents says its headings stand in" );
-        Check( studio.CommandUnavailable( "contents-back" ) == UiText.NoEarlierContentsPlace && studio.CommandUnavailable( "contents-forward" ) == UiText.NoLaterContentsPlace, "The history offers a place before anything was visited" );
+        Check( studio.CommandUnavailable( "contents-back" ) == NavigationText.NoEarlierContentsPlace && studio.CommandUnavailable( "contents-forward" ) == NavigationText.NoLaterContentsPlace, "The history offers a place before anything was visited" );
         Check( studio.SearchCommandsFor( "contents-back" ).Any() && studio.SearchCommandsFor( "contents-forward" ).Any(), "The history commands are not in Search Everywhere" );
 
         // Filtering keeps the match with the entry it stands under and neither navigates nor edits.
@@ -130,7 +133,7 @@ internal sealed partial class GuiSuite
         Check( studio.CommandUnavailable( "contents-forward" ) is null, "Forward is not offered after Back" );
         Execute( studio, "contents-forward" );
         Pump( studio.RefreshLiveAsync() );
-        Check( studio.State.ActivePath == "second.xhtml" && studio.CommandUnavailable( "contents-forward" ) == UiText.NoLaterContentsPlace, "Forward did not return to the later entry" );
+        Check( studio.State.ActivePath == "second.xhtml" && studio.CommandUnavailable( "contents-forward" ) == NavigationText.NoLaterContentsPlace, "Forward did not return to the later entry" );
         Check( DraftAndBookKept( studio, draft, baseline ), "Contents navigation changed a draft or the book" );
         studio.CloseTestSession();
 
@@ -139,7 +142,7 @@ internal sealed partial class GuiSuite
         Pump( unlisted.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><p>None</p></body></html>" ) );
         var fallback = OpenRevision( unlisted );
         var note = Find<TextBlock>( fallback, "StudioContentsSource" );
-        Check( note.IsVisible && note.Text == UiText.ContentsFromHeadings, "The heading fallback is not named" );
+        Check( note.IsVisible && note.Text == NavigationText.ContentsFromHeadings, "The heading fallback is not named" );
         Check( Find<ListBox>( fallback, "StudioContentsList" ).Items.OfType<ListBoxItem>().Any( row => ( ( ContentsTarget ) row.Tag! ).Label == "Deep water" ), "The headings are not listed as contents" );
         fallback.CloseTestSession();
         return;
@@ -205,6 +208,7 @@ internal sealed partial class GuiSuite
         SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
     } );
 
+    // #381 (d8117d0c) and #684. Count references across documents and report missing targets without changing drafts.
     private void NotesAcrossResources() => Test( "Next and previous note cross spine documents in reading order, report the place and a missing note, and keep a draft",
         () =>
     {
@@ -216,17 +220,17 @@ internal sealed partial class GuiSuite
         Move( "next-note", "book.xhtml", "r1", 1 );
         Move( "next-note", "book.xhtml", "r1b", 2 );
         Move( "next-note", "second.xhtml", "r2", 3 );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.NotePlace, 3, 4 ), "A note in another document was reported as missing: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == UiText.Format( NavigationText.NotePlace, 3, 4 ), "A note in another document was reported as missing: " + studio.GlobalStatus.Text );
         Move( "next-note", "second.xhtml", "r3", 4 );
-        Check( studio.GlobalStatus.Text!.EndsWith( UiText.NoteTargetMissing, StringComparison.Ordinal ), "The missing note was not named: " + studio.GlobalStatus.Text );
-        NavigateTo( studio, "next-note", "second.xhtml", "r3", UiText.NoNextNote, stays: true );
+        Check( studio.GlobalStatus.Text!.EndsWith( NavigationText.NoteTargetMissing, StringComparison.Ordinal ), "The missing note was not named: " + studio.GlobalStatus.Text );
+        NavigateTo( studio, "next-note", "second.xhtml", "r3", NavigationText.NoNextNote, stays: true );
         Move( "previous-note", "second.xhtml", "r2", 3 );
         Move( "previous-note", "book.xhtml", "r1b", 2 );
         Check( DraftAndBookKept( studio, draft, baseline ), "Note navigation changed a draft or the book" );
         studio.CloseTestSession();
         return;
 
-        void Move( string command, string path, string id, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.NotePlace, place, 4 ) );
+        void Move( string command, string path, string id, int place ) => NavigateTo( studio, command, path, id, UiText.Format( NavigationText.NotePlace, place, 4 ) );
     } );
 
     /// <summary>Opens two navigation books with a pending draft and without the named preference file left by an earlier test.</summary>
@@ -272,7 +276,7 @@ internal sealed partial class GuiSuite
         // A built-in name is refused and nothing is stored.
         studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( UiText.RibbonEditing );
         Execute( studio, "layout-save-as" );
-        Check( Saved().Length == 0 && studio.GlobalStatus.Text == UiText.LayoutNameReserved, "A built-in layout name was accepted: " + studio.GlobalStatus.Text );
+        Check( Saved().Length == 0 && studio.GlobalStatus.Text == ShellText.LayoutNameReserved, "A built-in layout name was accepted: " + studio.GlobalStatus.Text );
 
         Execute( studio, "hide-inspector" );
         LayoutNameRequest? asked = null;
@@ -290,7 +294,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "layout-reset" );
         Check( !studio.State.InspectorHidden, "Reset did not show the Inspector again" );
         Execute( studio, "layout-named:Quiet desk" );
-        Check( studio.State is { InspectorHidden: true, Mode: WorkMode.Edit } && studio.GlobalStatus.Text == UiText.Format( UiText.NamedLayoutLoaded, "Quiet desk" ), "The saved layout was not applied: " + studio.GlobalStatus.Text );
+        Check( studio.State is { InspectorHidden: true, Mode: WorkMode.Edit } && studio.GlobalStatus.Text == UiText.Format( ShellText.NamedLayoutLoaded, "Quiet desk" ), "The saved layout was not applied: " + studio.GlobalStatus.Text );
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved(), "Applying a layout touched a draft or a book" );
 
         // Another window of the same person reads the same preferences: the layout is not part of the project.
@@ -307,7 +311,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "layout-manage" );
         Check( Saved().SequenceEqual( [ "Evening", "Quiet desk (2)" ] ), "Managed layouts: " + string.Join( ", ", Saved() ) );
         Execute( studio, "layout-named:Quiet desk" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.LayoutNoLongerSaved, "Quiet desk" ), "A renamed layout was still applied by its old name" );
+        Check( studio.GlobalStatus.Text == UiText.Format( ShellText.LayoutNoLongerSaved, "Quiet desk" ), "A renamed layout was still applied by its old name" );
 
         // A damaged preferences file reads as no layouts and the next save repairs it.
         File.WriteAllText( store, "{ not json" );
@@ -337,32 +341,32 @@ internal sealed partial class GuiSuite
         } ];
         string[] reserved = [ "Editing" ];
 
-        var save = Track( new LayoutNameDialog( new( layouts, reserved ) ) );
+        var save = Track( new DialogViewWindow( new LayoutNameDialog( new( layouts, reserved ) ) ) );
         save.Show( owner );
         var name = Find<TextBox>( save, "LayoutName" );
         var confirm = Find<Button>( save, "LayoutNameConfirm" );
         var note = Find<TextBlock>( save, "LayoutNameNote" );
         Check( !confirm.IsEnabled, "An empty name can be confirmed" );
         Type( name, "editing" );
-        Check( !confirm.IsEnabled && note.Text == UiText.LayoutNameReserved, "A built-in name can be confirmed" );
+        Check( !confirm.IsEnabled && note.Text == ShellText.LayoutNameReserved, "A built-in name can be confirmed" );
         Type( name, "desk" );
-        Check( confirm.IsEnabled && note.Text == UiText.LayoutNameReplaces, "Saving over an existing layout is not announced" );
+        Check( confirm.IsEnabled && note.Text == ShellText.LayoutNameReplaces, "Saving over an existing layout is not announced" );
         Type( name, "New" );
-        Check( confirm.IsEnabled && note.Text == UiText.LayoutNameHelp && name.MaxLength == NamedLayouts.MaximumNameLength );
+        Check( confirm.IsEnabled && note.Text == ShellText.LayoutNameHelp && name.MaxLength == NamedLayouts.MaximumNameLength );
         save.Close();
 
-        var rename = Track( new LayoutNameDialog( new( layouts, reserved, "Desk" ) ) );
+        var rename = Track( new DialogViewWindow( new LayoutNameDialog( new( layouts, reserved, "Desk" ) ) ) );
         rename.Show( owner );
         var renamed = Find<TextBox>( rename, "LayoutName" );
         var renameConfirm = Find<Button>( rename, "LayoutNameConfirm" );
         Check( renamed.Text == "Desk" && !renameConfirm.IsEnabled, "Renaming to the same name can be confirmed" );
         Type( renamed, "wide" );
-        Check( !renameConfirm.IsEnabled && Find<TextBlock>( rename, "LayoutNameNote" ).Text == UiText.LayoutNameTaken, "Renaming onto another layout can be confirmed" );
+        Check( !renameConfirm.IsEnabled && Find<TextBlock>( rename, "LayoutNameNote" ).Text == ShellText.LayoutNameTaken, "Renaming onto another layout can be confirmed" );
         Type( renamed, "Morning" );
         Check( renameConfirm.IsEnabled );
         rename.Close();
 
-        var manage = Track( new ManageLayoutsDialog( layouts, reserved, kind => kind.ToString() ) );
+        var manage = Track( new DialogViewWindow( new ManageLayoutsDialog( layouts, reserved, kind => kind.ToString() ) ) );
         manage.Show( owner );
         var list = Find<ListBox>( manage, "ManagedLayouts" );
         var field = Find<TextBox>( manage, "ManagedLayoutName" );
@@ -400,15 +404,15 @@ internal sealed partial class GuiSuite
         var baseline = Snapshot( studio.Session.Project.After! );
 
         Check( Open().SequenceEqual( [ "book.xhtml", "second.xhtml" ] ) && !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ), "The fixture does not start with two unpinned tabs" );
-        Choose( "second.xhtml", UiText.PinTab );
+        Choose( "second.xhtml", DocumentSurfacesText.PinTab );
         Check( Open().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && Tab( "second.xhtml" ).Classes.Contains( "studio-pinned" ) && !Tab( "book.xhtml" ).Classes.Contains( "studio-pinned" ),
             "The pinned tab does not lead its strip with its mark: " + string.Join( ",", Open() ) );
-        Check( Equals( Menu( "second.xhtml", UiText.PinTab, UiText.UnpinTab ).Header, UiText.UnpinTab ), "The pinned tab does not offer Unpin" );
-        Check( AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.StartsWith( UiText.PinnedTabHelpPrefix, StringComparison.Ordinal ), "The pinned tab does not say that it is pinned: " + AutomationProperties.GetHelpText( Tab( "second.xhtml" ) ) );
+        Check( Equals( Menu( "second.xhtml", DocumentSurfacesText.PinTab, DocumentSurfacesText.UnpinTab ).Header, DocumentSurfacesText.UnpinTab ), "The pinned tab does not offer Unpin" );
+        Check( AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.StartsWith( DocumentSurfacesText.PinnedTabHelpPrefix, StringComparison.Ordinal ), "The pinned tab does not say that it is pinned: " + AutomationProperties.GetHelpText( Tab( "second.xhtml" ) ) );
         Check( Preserved( studio.Session.Project.After!, baseline ), "Pinning changed the book" );
 
         // Close others from the unpinned tab keeps the pinned one.
-        Choose( "book.xhtml", UiText.CloseOtherTabs );
+        Choose( "book.xhtml", DocumentSurfacesText.CloseOtherTabs );
         Check( Open().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ), "Close others closed a pinned tab: " + string.Join( ",", Open() ) );
 
         // The pin belongs to the workspace: a layout switch and a reopened project keep it.
@@ -451,7 +455,7 @@ internal sealed partial class GuiSuite
         void Choose( string path, params string[] headers )
         {
             Menu( path, headers ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.DocumentTabActionTask );
+            Pump( studio.WhenIdleAsync() );
             Settle( studio );
         }
     } );
@@ -472,7 +476,7 @@ internal sealed partial class GuiSuite
         Check( studio.ToolDock!.IsSelected( "notes" ) && list.IsEffectivelyVisible && search.IsKeyboardFocusWithin, "Show notes did not bring its panel forward with the search focused" );
         Check( Listed().Select( note => ( note.Label, note.Problem ) ).SequenceEqual( [ ( "1", NoteProblem.None ), ( "2", NoteProblem.MissingNote ), ( "3", NoteProblem.None ), ( "", NoteProblem.Unreferenced ) ] ),
             "Listed notes: " + string.Join( "; ", Listed().Select( note => note.Label + ":" + note.Problem ) ) );
-        Check( summary.Text == UiText.Format( UiText.NotesSummary, 4, 4, 2 ), "Summary: " + summary.Text );
+        Check( summary.Text == UiText.Format( NavigationText.NotesSummary, 4, 4, 2 ), "Summary: " + summary.Text );
         Choose( 1 );
         Check( Listed().Select( note => note.Label ).SequenceEqual( [ "1" ] ), "The footnote filter lists other notes" );
         Choose( 2 );
@@ -482,7 +486,7 @@ internal sealed partial class GuiSuite
             "The problem filter does not list exactly the broken and unreferenced notes" );
         Choose( 0 );
         Type( "closing" );
-        Check( Listed().Select( note => note.Label ).SequenceEqual( [ "3" ] ) && summary.Text == UiText.Format( UiText.NotesSummary, 1, 4, 2 ), "Search did not find the note by its text" );
+        Check( Listed().Select( note => note.Label ).SequenceEqual( [ "3" ] ) && summary.Text == UiText.Format( NavigationText.NotesSummary, 1, 4, 2 ), "Search did not find the note by its text" );
         Type( "second.xhtml" );
         Check( Listed().Length == 2, "Search did not find notes by their chapter" );
         Type( "" );
@@ -505,7 +509,7 @@ internal sealed partial class GuiSuite
         // A draft is not guessed at: the list stays the committed one and says so.
         DraftBefore( studio, "One", " " );
         Pump( studio.RefreshLiveAsync() );
-        Check( summary.Text!.EndsWith( UiText.NotesDraftsNotListed, StringComparison.Ordinal ) && Listed().Length == 4, "An unapplied draft is not named: " + summary.Text );
+        Check( summary.Text!.EndsWith( NavigationText.NotesDraftsNotListed, StringComparison.Ordinal ) && Listed().Length == 4, "An unapplied draft is not named: " + summary.Text );
         studio.CloseTestSession();
         return;
 
@@ -532,6 +536,7 @@ internal sealed partial class GuiSuite
         }
     } );
 
+    // #381 and #677. The font step controls retain separate glyphs and the localized command title in their tips.
     private void RibbonIconsAndTips() => Test( "Icon-only ribbon commands of one group have distinct glyphs, and command tips carry the shortcut and the state",
         () =>
     {
@@ -550,10 +555,10 @@ internal sealed partial class GuiSuite
         SelectRibbonPage( studio, StudioRibbonTab.Home );
         var bold = studio.Commands[ "bold" ].OfType<Button>().First( button => button.IsVisible );
         var shortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.ToString();
-        Check( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( UiText.CommandTipWithShortcut, FormattingText.Bold, shortcut ),
+        Check( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( ShellText.CommandWithShortcut, FormattingText.Bold, shortcut ),
             "Bold does not name its shortcut in its tip: " + ToolTip.GetTip( bold ) );
         var grow = studio.Commands[ "font-size-increase" ].OfType<Button>().First();
-        Check( ToolTip.GetTip( grow ) as string == UiText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );
+        Check( ToolTip.GetTip( grow ) as string == FormattingText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );
 
         SelectRibbonPage( studio, StudioRibbonTab.View );
         var blocks = studio.Commands[ "show-blocks" ].OfType<ToggleButton>().First();
@@ -620,7 +625,7 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Uniform typography touched the book or made a draft" );
 
         var options = ( ( StackPanel ) Dividers()[ 0 ].Child! ).Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
-        Check( ( ( MenuFlyout ) options.Flyout! ).Items.OfType<MenuItem>().Any( item => Equals( item.Header, UiText.UniformTypographySettings ) ), "The divider's options lack the uniform typography settings" );
+        Check( ( ( MenuFlyout ) options.Flyout! ).Items.OfType<MenuItem>().Any( item => Equals( item.Header, DocumentSurfacesText.UniformTypographySettings ) ), "The divider's options lack the uniform typography settings" );
         var widths = Dividers().Select( divider => ( ( Grid ) divider.Parent! ).ColumnDefinitions[ Grid.GetColumn( divider ) ].ActualWidth ).ToArray();
         Check( widths.All( width => width <= StudioLayout.Number( "Shell.Divider", studio ) + .5 ), "The control widened the splitter" );
 

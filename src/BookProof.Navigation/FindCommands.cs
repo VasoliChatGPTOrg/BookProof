@@ -2,6 +2,9 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Navigation;
 
+/// <summary>An editor can contribute preview and undo. A read-only host omits the entire group.</summary>
+public sealed record FindReplacementActions( Func<bool, Task> Preview, Func<bool> CanUndo, Func<Task> Undo );
+
 /// <summary>Find panel commands use the shared router and always act on the current view.</summary>
 public sealed class FindCommands( Func<FindSession?> current, Func<string, string> text )
 {
@@ -19,8 +22,7 @@ public sealed class FindCommands( Func<FindSession?> current, Func<string, strin
         Func<Task> run,
         Func<int, Task> move,
         Func<Task> select,
-        Func<bool, Task> preview,
-        Func<Task> afterUndo ) where T : ICommandDeclaration =>
+        FindReplacementActions? editing = null ) where T : ICommandDeclaration =>
         router.RegisterGroup( () =>
         {
             router.Register( Focus, focus, Unavailable );
@@ -28,25 +30,15 @@ public sealed class FindCommands( Func<FindSession?> current, Func<string, strin
             router.Register( Next, () => move( 1 ), Unavailable );
             router.Register( Previous, () => move( - 1 ), Unavailable );
             router.Register( Selected, select, Unavailable );
-            router.Register( Replace, () => preview( false ), Unavailable );
-            router.Register( ReplaceAll, () => preview( true ), Unavailable );
-            router.RegisterContentGroup( () => router.Register( Undo, () => UndoAsync( afterUndo ), UndoUnavailable ) );
+            if ( editing is null )
+                return;
+            router.Register( Replace, () => editing.Preview( false ), Unavailable );
+            router.Register( ReplaceAll, () => editing.Preview( true ), Unavailable );
+            router.RegisterContentGroup( () => router.Register( Undo, editing.Undo, () => UndoUnavailable( editing ) ) );
         } );
 
     private string? Unavailable() => current() is null ? text( "FindNotIncluded" ) : null;
 
-    private string? UndoUnavailable() => current() switch
-    {
-        null => text( "FindNotIncluded" ),
-        { CanUndo: false } => text( "NoReplacementToUndo" ),
-        _ => null
-    };
-
-    private async Task UndoAsync( Func<Task> afterUndo )
-    {
-        if ( current()?.UndoReplacement() == true )
-        {
-            await afterUndo();
-        }
-    }
+    private string? UndoUnavailable( FindReplacementActions editing ) =>
+        Unavailable() ?? ( editing.CanUndo() ? null : text( "NoReplacementToUndo" ) );
 }

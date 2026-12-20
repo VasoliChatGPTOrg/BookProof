@@ -7,7 +7,7 @@ using HarfBuzzSharp;
 using PDFtoImage;
 using SkiaSharp;
 using Svg.Skia;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using Buffer = HarfBuzzSharp.Buffer;
 using RenderOptions = PDFtoImage.RenderOptions;
 
@@ -64,8 +64,9 @@ internal static partial class DistributionVerification
         }
 
         var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-        if ( UiText.Resources.GetString( nameof( UiText.Saved ), serbian ) == UiText.Resources.GetString( nameof( UiText.Saved ), CultureInfo.InvariantCulture )
-            || ErrorText.Resources.GetString( nameof( ErrorText.AnXMLTagIsIncomplete ), serbian ) == ErrorText.Resources.GetString( nameof( ErrorText.AnXMLTagIsIncomplete ), CultureInfo.InvariantCulture ) )
+        if ( UiText.Resources.GetString( nameof( UiText.Home ), serbian ) == UiText.Resources.GetString( nameof( UiText.Home ), CultureInfo.InvariantCulture )
+            || ShellText.Resources.GetString( nameof( ShellText.Saved ), serbian ) == ShellText.Resources.GetString( nameof( ShellText.Saved ), CultureInfo.InvariantCulture )
+            || BookModelErrors.Resources.GetString( nameof( BookModelErrors.AnXMLTagIsIncomplete ), serbian ) == BookModelErrors.Resources.GetString( nameof( BookModelErrors.AnXMLTagIsIncomplete ), CultureInfo.InvariantCulture ) )
         {
             throw new InvalidDataException( UiText.TheSerbianInterfaceCatalogIsMissing );
         }
@@ -128,11 +129,11 @@ internal static partial class DistributionVerification
     // Issue #516: check pixels from the packaged SVG renderer without a window or platform font.
     private static void VerifySvgRaster()
     {
-        using var source = new MemoryStream( """
+        using var source = new MemoryStream( [ .. """
             <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8">
               <rect x="2" y="2" width="4" height="4" fill="#ff0000"/>
             </svg>
-            """u8.ToArray() );
+            """u8 ] );
         using var svg = new SKSvg();
         var picture = svg.Load( source );
         if ( picture is null )

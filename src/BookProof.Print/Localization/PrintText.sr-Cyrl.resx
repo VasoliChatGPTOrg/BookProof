@@ -127,6 +127,15 @@
   <data name="PrintShorthandsNotExpanded" xml:space="preserve">
     <value>Скраћених декларација задржаних како су написане у {1}: {0}, јер се њихова вредност не може поуздано разложити.</value>
   </data>
+  <data name="PrintLineHeightsNotCompared" xml:space="preserve">
+    <value>Висина реда у {1} које се не могу упоредити са најмањом висином реда и задржане су како су написане: {0}.</value>
+  </data>
+  <data name="PrintColorShorthandsNotFiltered" xml:space="preserve">
+    <value>Скраћених декларација у {1} које задржавају боју: {0}, јер филтер боја не уклања боје из скраћеница које не разлаже.</value>
+  </data>
+  <data name="PrintStyleSourceLines" xml:space="preserve">
+    <value>{0}, редови {1}</value>
+  </data>
   <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
     <value>{0} не повезује исте стилове као први документ; у прелому за штампу сваки стил важи за целу књигу.</value>
   </data>
@@ -153,5 +162,17 @@
   </data>
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>Померање непарних и парних страна помера текст {0:0.#} pt преко ивице странице; та маргина се штампа као нула.</value>
+  </data>
+  <data name="PrintGeneratedContentsHeading" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="PrintGeneratedIndexHeading" xml:space="preserve">
+    <value>Регистар</value>
+  </data>
+  <data name="PrintGeneratedNotesHeading" xml:space="preserve">
+    <value>Напомене</value>
+  </data>
+  <data name="PrintReadingStartNotFound" xml:space="preserve">
+    <value>Израз почетка читања „{0}” не бира ниједан елемент; PDF се отвара на првој страни.</value>
   </data>
 </root>

@@ -63,4 +63,250 @@
   <data name="RibbonBookmarks" xml:space="preserve">
     <value>Bookmarks</value>
   </data>
+  <data name="AnnotationAdded" xml:space="preserve">
+    <value>Annotated “{0}”; the book is unchanged.</value>
+  </data>
+  <data name="AnnotationAmbiguous" xml:space="preserve">
+    <value>The annotated text occurs several times; the nearest occurrence is selected.</value>
+  </data>
+  <data name="AnnotationEdited" xml:space="preserve">
+    <value>Updated the annotation on “{0}”.</value>
+  </data>
+  <data name="AnnotationFilter" xml:space="preserve">
+    <value>Search annotations</value>
+  </data>
+  <data name="AnnotationOpened" xml:space="preserve">
+    <value>Opened the annotation on “{0}”.</value>
+  </data>
+  <data name="AnnotationRemoved" xml:space="preserve">
+    <value>Removed the annotation on “{0}”.</value>
+  </data>
+  <data name="AnnotationTextMissing" xml:space="preserve">
+    <value>The annotated text “{0}” is no longer in {1}.</value>
+  </data>
+  <data name="BookmarkAdded" xml:space="preserve">
+    <value>Bookmark added: {0}</value>
+  </data>
+  <data name="BookmarkAmbiguous" xml:space="preserve">
+    <value>several matches</value>
+  </data>
+  <data name="BookmarkAmbiguousTarget" xml:space="preserve">
+    <value>Several places in {1} match “{0}”; the nearest one is selected and the bookmark is unchanged.</value>
+  </data>
+  <data name="BookmarkFromBook" xml:space="preserve">
+    <value>{0}, from {1}</value>
+  </data>
+  <data name="BookmarkListDetail" xml:space="preserve">
+    <value>{0} — {1} · {2}</value>
+  </data>
+  <data name="BookmarkListEntry" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="BookmarkMissing" xml:space="preserve">
+    <value>text missing</value>
+  </data>
+  <data name="BookmarkMoved" xml:space="preserve">
+    <value>moved</value>
+  </data>
+  <data name="BookmarkRemoved" xml:space="preserve">
+    <value>Bookmark removed: {0}</value>
+  </data>
+  <data name="BookmarkRenamed" xml:space="preserve">
+    <value>Bookmark renamed: {0}</value>
+  </data>
+  <data name="BookmarkTargetMissing" xml:space="preserve">
+    <value>The bookmarked text of “{0}” is no longer in {1}.</value>
+  </data>
+  <data name="ProgressPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="ReadingProgressStatus" xml:space="preserve">
+    <value>Reading progress: {0}% of the book · {1}</value>
+  </data>
+  <data name="ReadingProgressUnknown" xml:space="preserve">
+    <value>Reading progress: open a document of the reading order</value>
+  </data>
+  <data name="RibbonAddBookmark" xml:space="preserve">
+    <value>Add bookmark</value>
+  </data>
+  <data name="RibbonAnnotations" xml:space="preserve">
+    <value>Annotations</value>
+  </data>
+  <data name="RibbonEditAnnotation" xml:space="preserve">
+    <value>Edit annotation</value>
+  </data>
+  <data name="RibbonGoToAnnotation" xml:space="preserve">
+    <value>Go to annotation</value>
+  </data>
+  <data name="RibbonGoToBookmark" xml:space="preserve">
+    <value>Go to bookmark</value>
+  </data>
+  <data name="RibbonRemoveAnnotation" xml:space="preserve">
+    <value>Remove annotation</value>
+  </data>
+  <data name="RibbonRemoveBookmark" xml:space="preserve">
+    <value>Remove bookmark</value>
+  </data>
+  <data name="RibbonShowAnnotations" xml:space="preserve">
+    <value>Show annotations</value>
+  </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>The workspace is shown again.</value>
+  </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Clean screen: move the pointer to the top edge for the ribbon; Escape restores the workspace.</value>
+  </data>
+  <data name="AnnotationMarginBoth" xml:space="preserve">
+    <value>Notes in both margins</value>
+  </data>
+  <data name="AnnotationMarginLeft" xml:space="preserve">
+    <value>Notes in the left margin</value>
+  </data>
+  <data name="AnnotationMarginNone" xml:space="preserve">
+    <value>No note margin</value>
+  </data>
+  <data name="AnnotationMarginRight" xml:space="preserve">
+    <value>Notes in the right margin</value>
+  </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Note margins</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Note margin width</value>
+  </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Automatic columns</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>{0} columns</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>One column</value>
+  </data>
+  <data name="ContentsBack" xml:space="preserve">
+    <value>Back in contents</value>
+  </data>
+  <data name="ContentsForward" xml:space="preserve">
+    <value>Forward in contents</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Erase ink strokes</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Draw with marker</value>
+  </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Draw with pen</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Draw with pencil</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Next source page</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Previous source page</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Beginning of book</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>End of book</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Next chapter</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Next screen</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Previous chapter</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Previous screen</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Clean screen</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Draw</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="RibbonHighlightText" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Margins</value>
+  </data>
+  <data name="RibbonNavigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="RibbonReading" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Source pages</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Text marks</value>
+  </data>
+  <data name="RibbonUnderlineText" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="AnnotationMarginNarrower" xml:space="preserve">
+    <value>Narrower note margin</value>
+  </data>
+  <data name="AnnotationMarginWider" xml:space="preserve">
+    <value>Wider note margin</value>
+  </data>
+  <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
+    <value>Open a text resource to add a bookmark.</value>
+  </data>
+  <data name="ReadAtFirstChapter" xml:space="preserve">
+    <value>This is the first chapter of the book.</value>
+  </data>
+  <data name="ReadAtLastChapter" xml:space="preserve">
+    <value>This is the last chapter of the book.</value>
+  </data>
+  <data name="ReadOpenDesignFirst" xml:space="preserve">
+    <value>Open the reading view of a document first.</value>
+  </data>
+  <data name="SelectABookmark" xml:space="preserve">
+    <value>Select a bookmark.</value>
+  </data>
+  <data name="SelectAnAnnotation" xml:space="preserve">
+    <value>Select an annotation.</value>
+  </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Select the text to annotate first.</value>
+  </data>
+  <data name="NoNextSourcePage" xml:space="preserve">
+    <value>There is no later source page in the book.</value>
+  </data>
+  <data name="NoPreviousSourcePage" xml:space="preserve">
+    <value>There is no earlier source page in the book.</value>
+  </data>
+  <data name="NoSourcePages" xml:space="preserve">
+    <value>This book has no page list and no page markers.</value>
+  </data>
+  <data name="SourcePageLabelShared" xml:space="preserve">
+    <value>{0} pages are labelled {1}</value>
+  </data>
+  <data name="SourcePagePlace" xml:space="preserve">
+    <value>Source page {0} · {1} of {2}</value>
+  </data>
+  <data name="SourcePagesChanged" xml:space="preserve">
+    <value>The source pages changed; choose the page again.</value>
+  </data>
 </root>

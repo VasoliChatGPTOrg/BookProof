@@ -24,14 +24,14 @@ internal sealed partial class GuiSuite
         string[] general = [ "bold", "italic", "underline", "clear-formatting", "element-language", "dictionary-lookup", "insert-link", "insert-footnote", "view-code" ];
         Check( general.All( command => Entry( plain, command ) is { IsVisible: true, IsEnabled: true } item && Equals( item.Header, Title( command ) ) ), "A general command is missing, disabled or renamed in the paragraph's menu" );
         Check( Entry( plain, "bold" ).InputGesture is { } gesture && gesture.Key == StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.Key, "Bold does not show the ribbon's shortcut" );
-        Check( Group( plain, UiText.Paragraph ).IsVisible && Entry( Group( plain, UiText.Paragraph ), "paragraph-properties" ).IsEnabled && Group( plain, FormattingText.Styles ).IsVisible
+        Check( Group( plain, ControlsText.Paragraph ).IsVisible && Entry( Group( plain, ControlsText.Paragraph ), "paragraph-properties" ).IsEnabled && Group( plain, FormattingText.Styles ).IsVisible
             && Entry( Group( plain, FormattingText.Styles ), "update-style-from-selection" ).IsVisible,
             "The paragraph and style groups are missing" );
 
         // Table, image, proofing and review actions have no target in a plain paragraph, so they and their dividers are absent.
         foreach ( var caption in new[]
         {
-            UiText.Table, UiText.Image, UiText.Proofing, UiText.Review
+            UiText.Table, UiText.Image, UiText.Proofing, ControlsText.Review
         } )
         {
             var group = Group( plain, caption );
@@ -114,11 +114,11 @@ internal sealed partial class GuiSuite
         Check( dock is { DropPreviewRegion: DockRegion.Left, DropPreviewBounds: { Width: > 0 } left } && left.Right < size.Width / 2,
             "Dragging to the left edge does not shade the left dock: " + dock.DropPreviewRegion + " " + dock.DropPreviewBounds );
         var preview = studio.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-dock-drop-preview" ) );
-        Check( preview is { IsVisible: true, IsHitTestVisible: false } && ( ( TextBlock ) preview.Child! ).Text == UiText.DockLeft, "The preview is not a named, click-through shade" );
+        Check( preview is { IsVisible: true, IsHitTestVisible: false } && ( ( TextBlock ) preview.Child! ).Text == ShellText.DockLeft, "The preview is not a named, click-through shade" );
 
         studio.MouseMove( InWindow( size.Width / 2, size.Height - 6 ) );
         Dispatcher.UIThread.RunJobs();
-        Check( dock.DropPreviewRegion == DockRegion.Bottom && ( ( TextBlock ) preview.Child! ).Text == UiText.DockBottom, "Moving to the bottom edge does not move the preview" );
+        Check( dock.DropPreviewRegion == DockRegion.Bottom && ( ( TextBlock ) preview.Child! ).Text == ShellText.DockBottom, "Moving to the bottom edge does not move the preview" );
 
         studio.MouseMove( InWindow( 12, size.Height / 2 ) );
         studio.MouseUp( InWindow( 12, size.Height / 2 ), MouseButton.Left );

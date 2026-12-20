@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Ribbon;
 
 /// <summary>The shared page keeps notes, navigation and captions available even in editions without citation tools.</summary>

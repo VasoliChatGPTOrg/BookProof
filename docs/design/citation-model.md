@@ -106,6 +106,18 @@ which Refresh (#394) does not perform yet. When Zotero stops answering,
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
 
+### Re-reading selected records (#687)
+
+`ReferenceMetadataRefresh` re-reads the selected project records from their provider only when asked (transferred from #394). It
+reads each selected record's library page by page until its selected records are found, then reports each record as `Unchanged`,
+`Changed` (with the differing fields: type, title, date, edition, identifiers, language, container, creators, version), `Missing`
+(the library was read to its end without it, as after a deletion) or `Unavailable` (the provider failed for that library before the
+record was read, with the provider status). A library that fails part of the way keeps the comparisons of the records read before the
+failure. Applying replaces only changed snapshots, in place, as one `ChangeCitations` step against the library that was read; missing
+and unavailable records keep their snapshots and citations, and a provider record with fewer fields is taken as it reads, never filled
+in from the old snapshot. Reading changes nothing, and cancellation stops before the next request. The References command and preview
+dialog that offer it belong to the application.
+
 ## Reading order
 
 `CitationReadingOrder` (TD-68, #525) is the one owner of the order in which the book's citations are read; Add citation
@@ -187,6 +199,14 @@ citation writes in that style; a footnote holding anything besides the citation 
 lists these changes as *Note number*, *moves into a footnote* and *moves from its footnote into the text*. A plan that moves citations into
 footnotes is refused, with the same reason as Add citation, under a profile that does not allow their markup.
 
+### Endnotes in another document (#687)
+
+A citation in a note whose ID exactly one note reference of the spine links to, from another document, is read at that reference:
+endnotes collected in a notes document count where the chapter refers to them, in the reading order, the bibliography scope, Refresh
+numbering and Add citation alike (`CitationReadingOrder`). A note with more than one reference, or none, is read where it is. Refresh
+still writes a generated citation in place inside such an endnote; generated note-style citations themselves are always footnotes in
+their own document, and an author's endnote reference labels are not renumbered.
+
 ## Export contract
 
 Citation metadata is project-only. An exported EPUB contains the citation, note and bibliography text as ordinary
@@ -229,8 +249,19 @@ affixes, a cite that no added name tells apart keeps the names of the last step 
 disambiguate condition and year suffix also apply to the bibliography entry. `CslLimits.MaximumDisambiguationRenders`
 bounds the renderings. The bundled APA 7, Chicago 18 and IEEE styles use nothing the processor reports.
 
-Not supported, and reported as findings when a style uses them: year-suffix and year-suffix-ranged collapsing,
-subsequent-author-substitute, the et-al-subsequent options and any element or attribute outside CSL 1.0.2. The
+The bibliography's subsequent-author-substitute (#687) replaces the names of an entry's first names element that
+repeat the entry before, compared as rendered with that entry's own names: complete-all, the default, replaces the
+whole output of the names element once and keeps its affixes; complete-each replaces each name on the same complete
+match; partial-each replaces the leading matching names and partial-first only the first. The et-al-subsequent-min and
+et-al-subsequent-use-first options of the style or the citation replace et-al-min and et-al-use-first in every cite of an
+item cited before, ibid included.
+
+Collapsing by year suffix (#687) renders, in a group of cites with the same names, only the year suffix of a cite whose
+year repeats the cite before it, joined by the year-suffix delimiter (the layout delimiter by default);
+year-suffix-ranged joins three or more consecutive suffixes with an en dash, as citation numbers are. A cite with a
+locator or affixes is never shortened.
+
+Not supported, and reported as findings when a style uses them: any element or attribute outside CSL 1.0.2. The
 processor does not generate the citation-label variable, renders the disambiguate condition all at once rather than one
 element at a time, and keeps page numbers with letter prefixes and roman ranges in the format they are written in. The cases of
 the official CSL test suite that the Core tests transcribe are named in `CoreSuite.CslDisambiguation.cs`. A dependent
@@ -334,7 +365,9 @@ never refreshes.
 `CitationRefresh.Prepare` reads the book off the UI thread and changes nothing. It renders every citation of the reading order,
 linked or generated, so numbering counts them all. Each citation renders in the language Add citation gives it: the saved
 locale, or without one the language inherited at its element; the book renders once per such language, always with all its
-citations, and the bibliography renders in the saved locale or the style's default. Then it:
+citations, and the bibliography renders in the saved locale or, without one (#687, consistent with its citations), in the language
+of the body of the document that holds it, else the book's, else the style's default; insertion uses the same rule, so a refresh
+right after it finds the language current, and a bibliography written in the style's default earlier moves to that language. Then it:
 
 - rewrites the content of a generated citation's element when its rendering changed, records the new text in its anchor and
   shifts the anchor of a citation whose element encloses it and whose text follows it;

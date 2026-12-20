@@ -61,7 +61,7 @@ internal static class DehyphenationHeuristic
         if ( tail is null || head is null )
             return null;
 
-        return Proposal( document, Decide( context, wrap ), hyphen, start, tail + SourceParagraphKeys.IdentityAnchor( document.Source, second.Element ) + head );
+        return Proposal( document, Decide( context, wrap ), hyphen, start, tail + ParagraphJoin.IdentityAnchor( document.Source, second.Element ) + head );
     }
 
     /// <summary>Replaces the source from the hyphen to the continuation with the hyphen, when it stays, and the markup to keep.</summary>

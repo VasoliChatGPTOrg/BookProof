@@ -1,0 +1,954 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceZoom" xml:space="preserve">
+    <value>Active source zoom</value>
+  </data>
+  <data name="BookContentIsProcessedLocally" xml:space="preserve">
+    <value>Book content is processed locally</value>
+  </data>
+  <data name="ComputedPreview" xml:space="preserve">
+    <value>Computed preview</value>
+  </data>
+  <data name="CssCascade" xml:space="preserve">
+    <value>Cascade</value>
+  </data>
+  <data name="DockBottom" xml:space="preserve">
+    <value>Dock bottom</value>
+  </data>
+  <data name="DockLeft" xml:space="preserve">
+    <value>Dock left</value>
+  </data>
+  <data name="DockRight" xml:space="preserve">
+    <value>Dock right</value>
+  </data>
+  <data name="DockedToolsRequireControlContent" xml:space="preserve">
+    <value>Docked tools require control content.</value>
+  </data>
+  <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
+    <value>Drag to move this tab; drag outside the workspace to float.</value>
+  </data>
+  <data name="FloatInSeparateWindow" xml:space="preserve">
+    <value>Float in separate window</value>
+  </data>
+  <data name="HidePanel" xml:space="preserve">
+    <value>Hide panel</value>
+  </data>
+  <data name="HidePanelReopenFromView" xml:space="preserve">
+    <value>Hide panel (reopen from View)</value>
+  </data>
+  <data name="InspectorDom" xml:space="preserve">
+    <value>DOM</value>
+  </data>
+  <data name="InvalidStatusRegistration" xml:space="preserve">
+    <value>Invalid or duplicate status item {0}.</value>
+  </data>
+  <data name="LocalProcessing" xml:space="preserve">
+    <value>Local processing</value>
+  </data>
+  <data name="MoveFloatOrHidePanel" xml:space="preserve">
+    <value>Move, float or hide panel</value>
+  </data>
+  <data name="NoSelectedChange" xml:space="preserve">
+    <value>No selected change.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options ▾</value>
+  </data>
+  <data name="PanelOptionsFor" xml:space="preserve">
+    <value>Panel options for {0}</value>
+  </data>
+  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
+    <value>Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.</value>
+  </data>
+  <data name="PinPanel" xml:space="preserve">
+    <value>Pin panel</value>
+  </data>
+  <data name="PrintSettingsTab" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
+    <value>Reading, editing, comparison, validation and PDF rendering process book content locally.</value>
+  </data>
+  <data name="ResetZoom" xml:space="preserve">
+    <value>Reset zoom</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>✓ Saved</value>
+  </data>
+  <data name="SelectAParagraph" xml:space="preserve">
+    <value>Select a paragraph</value>
+  </data>
+  <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
+    <value>Select a paragraph to inspect its structure.</value>
+  </data>
+  <data name="SelectAParagraphToInspectOrStyleIt" xml:space="preserve">
+    <value>Select a paragraph to inspect or style it.</value>
+  </data>
+  <data name="Semantics" xml:space="preserve">
+    <value>Semantics</value>
+  </data>
+  <data name="StaticPreviewStatus" xml:space="preserve">
+    <value>Design preview · no book actions · local processing</value>
+  </data>
+  <data name="StatusDraftCount" xml:space="preserve">
+    <value>{0} drafts</value>
+  </data>
+  <data name="StatusIssueCount" xml:space="preserve">
+    <value>{0} issues</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Add tab</value>
+  </data>
+  <data name="ApplyAllSourceDrafts" xml:space="preserve">
+    <value>Apply all source drafts</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Command size</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Icon only</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Customize workspace and ribbon</value>
+  </data>
+  <data name="DecideLater" xml:space="preserve">
+    <value>Decide later</value>
+  </data>
+  <data name="DiscardRecoveryVersions" xml:space="preserve">
+    <value>Discard all versions</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>A draft marker means source edits are not yet applied. Apply commits every pending Revision draft, including CSS and inactive tabs, after validation. Save writes the project; Export writes a Revision copy. Applying a draft does not save the project.</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Open Revision sources</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>syntax errors</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>no syntax errors</value>
+  </data>
+  <data name="DuplicateStyle" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>no pending draft</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Undo: {2} · Redo: {3}</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Active source draft: {0}</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>No available history step.</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>draft with syntax errors</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Committed history is blocked by unresolved drafts.</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Code and Design share draft history for the active source. Committed Revision transactions share one bounded Undo/Redo history for corrections, replacement and structural edits. Resolve all pending drafts before stepping committed history.</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Committed Revision transaction</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>available</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>unavailable</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Revision transactions: {0} Undo, {1} Redo · {2:0.0} MiB retained · {3} older checkpoints trimmed.</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>draft without syntax errors</value>
+  </data>
+  <data name="LayoutName" xml:space="preserve">
+    <value>Layout name</value>
+  </data>
+  <data name="LayoutNameHelp" xml:space="preserve">
+    <value>The layout keeps panels, sizes and source views. It is saved with your preferences and can be used in every project.</value>
+  </data>
+  <data name="LayoutNameReplaces" xml:space="preserve">
+    <value>A saved layout has this name. Saving replaces it.</value>
+  </data>
+  <data name="LayoutNameReserved" xml:space="preserve">
+    <value>This is the name of a built-in layout. Choose another name.</value>
+  </data>
+  <data name="LayoutNameTaken" xml:space="preserve">
+    <value>Another saved layout has this name.</value>
+  </data>
+  <data name="LayoutNameTooLong" xml:space="preserve">
+    <value>The name is too long.</value>
+  </data>
+  <data name="ManageLayoutsHelp" xml:space="preserve">
+    <value>Rename, copy or delete your saved layouts. Built-in layouts cannot be changed.</value>
+  </data>
+  <data name="ManageLayoutsTitle" xml:space="preserve">
+    <value>Manage layouts</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>New tab</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>No pending drafts. Committed project changes may still need Save.</value>
+  </data>
+  <data name="NoSavedLayouts" xml:space="preserve">
+    <value>There are no saved layouts yet. Use Save current layout to add one.</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>No syntax errors detected. This draft still needs Apply and the active validation profile must permit it.</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Open selected draft</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>{0} pending drafts · {1} with syntax errors</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Pending drafts</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Place in selected group</value>
+  </data>
+  <data name="ProjectSaved" xml:space="preserve">
+    <value>Project saved</value>
+  </data>
+  <data name="ProjectUnsavedHelp" xml:space="preserve">
+    <value>The project has unsaved changes.</value>
+  </data>
+  <data name="RecoverUnsavedWork" xml:space="preserve">
+    <value>Recover unsaved work</value>
+  </data>
+  <data name="RecoveryExplanation" xml:space="preserve">
+    <value>BookProof ended without closing this work. Choose a version to open it as unsaved work; restoring does not save the project, and Save still writes it only when you choose to.</value>
+  </data>
+  <data name="RecoveryVersionCaption" xml:space="preserve">
+    <value>{0:g} · {1} · {2} drafts · {3} invalid</value>
+  </data>
+  <data name="RecoveryVersions" xml:space="preserve">
+    <value>Recovery versions</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="RenameLayoutTitle" xml:space="preserve">
+    <value>Rename layout "{0}"</value>
+  </data>
+  <data name="RestoreSelectedVersion" xml:space="preserve">
+    <value>Restore selected version</value>
+  </data>
+  <data name="RibbonApplySelectedDrafts" xml:space="preserve">
+    <value>Apply selected drafts</value>
+  </data>
+  <data name="RibbonDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="SaveCurrentLayout" xml:space="preserve">
+    <value>Save current layout</value>
+  </data>
+  <data name="SearchCommands" xml:space="preserve">
+    <value>Search commands…</value>
+  </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Select the valid source drafts to apply. Unselected drafts will stay pending.</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Show the {0} tab</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Unknown command: {0}</value>
+  </data>
+  <data name="UnsavedProject" xml:space="preserve">
+    <value>Unsaved project</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Tab or group name</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Workspace name</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Another kept workspace already has this name.</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Opens with</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Own tabs, groups and commands</value>
+  </data>
+  <data name="WorkspaceRibbonPreview" xml:space="preserve">
+    <value>Ribbon preview of the selected tab</value>
+  </data>
+  <data name="RecoveredVersionNotSaved" xml:space="preserve">
+    <value>Recovered the version from {0:g} · unsaved · Save writes the project when you choose</value>
+  </data>
+  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
+    <value>Recovery versions discarded</value>
+  </data>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Workspace {0} opened. {1} of its commands are unknown here and shown disabled.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>The workspace could not be stored with the preferences.</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Importing {0} was cancelled; the kept workspaces are unchanged.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Workspace {0} imported from {1}. Open it from the workspace picker.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Workspace {0} imported. {1} commands are unknown here and stay in the definition unresolved: {2}.</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>The saved layout in {1} was imported as workspace {0}.</value>
+  </data>
+  <data name="WorkspaceOpened" xml:space="preserve">
+    <value>{0} workspace opened. Drafts, history and reading positions are unchanged.</value>
+  </data>
+  <data name="Float" xml:space="preserve">
+    <value>Float</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Panel" xml:space="preserve">
+    <value>{0} panel · {1}</value>
+  </data>
+  <data name="PanelOptions" xml:space="preserve">
+    <value>Panel options</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Unpin</value>
+  </data>
+  <data name="EPUBExportFailedMessage" xml:space="preserve">
+    <value>EPUB export failed: {0}</value>
+  </data>
+  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
+    <value>Export blocked: resolve validation errors or explicitly change the profile.</value>
+  </data>
+  <data name="ProjectSaveFailedMessage" xml:space="preserve">
+    <value>Project save failed: {0}</value>
+  </data>
+  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
+    <value>Dictionary export failed.</value>
+  </data>
+  <data name="ReportExportFailedMessage" xml:space="preserve">
+    <value>Report export failed: {0}</value>
+  </data>
+  <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
+    <value>Reviewed EPUB exported · project save is separate</value>
+  </data>
+  <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
+    <value>Reviewed EPUB snapshot exported; newer changes remain unsaved</value>
+  </data>
+  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
+    <value>The style library was not written; the destination and the book are unchanged.</value>
+  </data>
+  <data name="ValidationFailedError" xml:space="preserve">
+    <value>Validation failed: {0}</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
+    <value>Wait for the current file write before exporting.</value>
+  </data>
+  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
+    <value>Wait for the EPUB export before saving a project.</value>
+  </data>
+  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
+    <value>Wait for the report export before saving a project.</value>
+  </data>
+  <data name="ShortcutAltPrefix" xml:space="preserve">
+    <value>Alt+</value>
+  </data>
+  <data name="ShortcutAlternatives" xml:space="preserve">
+    <value>{0} or {1}</value>
+  </data>
+  <data name="ShortcutControlPrefix" xml:space="preserve">
+    <value>Ctrl+</value>
+  </data>
+  <data name="ShortcutInBookSuffix" xml:space="preserve">
+    <value> in Book</value>
+  </data>
+  <data name="ShortcutMacCommand" xml:space="preserve">
+    <value>⌘</value>
+  </data>
+  <data name="ShortcutMacOption" xml:space="preserve">
+    <value>⌥</value>
+  </data>
+  <data name="ShortcutMacShift" xml:space="preserve">
+    <value>⇧</value>
+  </data>
+  <data name="ShortcutShiftPrefix" xml:space="preserve">
+    <value>Shift+</value>
+  </data>
+  <data name="ZoomDescription" xml:space="preserve">
+    <value>{0} zoom · {1}</value>
+  </data>
+  <data name="SelectSourceToZoom" xml:space="preserve">
+    <value>Select a book or PDF to zoom.</value>
+  </data>
+  <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
+    <value>Input opening canceled because the current session changed or a file write started.</value>
+  </data>
+  <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
+    <value>Project changed while confirming PDF replacement. Open again.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
+    <value>The revision must be an EPUB. The current session has not been changed.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
+    <value>Wait for the file write before opening another project.</value>
+  </data>
+  <data name="CloseProject" xml:space="preserve">
+    <value>Close project</value>
+  </data>
+  <data name="DocumentViewPreferences" xml:space="preserve">
+    <value>Document view preferences…</value>
+  </data>
+  <data name="EnglishLanguageName" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="InterfaceLanguageTitle" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="MenuApplication" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="MenuSaveAndExport" xml:space="preserve">
+    <value>Save &amp; export</value>
+  </data>
+  <data name="MenuSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="NewProject" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="OpenEpub" xml:space="preserve">
+    <value>Open EPUB</value>
+  </data>
+  <data name="OpenOriginalBook" xml:space="preserve">
+    <value>Open original book</value>
+  </data>
+  <data name="OpenOriginalPDF" xml:space="preserve">
+    <value>Open original PDF</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Open project</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ProjectProperties" xml:space="preserve">
+    <value>Project properties</value>
+  </data>
+  <data name="RevertProject" xml:space="preserve">
+    <value>Revert to saved project</value>
+  </data>
+  <data name="SaveProject" xml:space="preserve">
+    <value>Save project</value>
+  </data>
+  <data name="SaveProjectAs" xml:space="preserve">
+    <value>Save project as…</value>
+  </data>
+  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
+    <value>Српски (ћирилица)</value>
+  </data>
+  <data name="SerbianLanguageName" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsChoice" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="BookProofProject" xml:space="preserve">
+    <value>BookProof project</value>
+  </data>
+  <data name="NoRecentFiles" xml:space="preserve">
+    <value>No recent items</value>
+  </data>
+  <data name="RecentFiles" xml:space="preserve">
+    <value>Recent files</value>
+  </data>
+  <data name="RecentProjects" xml:space="preserve">
+    <value>Recent projects</value>
+  </data>
+  <data name="ToolPanelAction" xml:space="preserve">
+    <value>{0} {1} panel</value>
+  </data>
+  <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
+    <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
+  </data>
+  <data name="RedoCommittedHistoryHelp" xml:space="preserve">
+    <value>redo the latest committed book transaction.</value>
+  </data>
+  <data name="RedoDocumentDraftEdit" xml:space="preserve">
+    <value>Redo document draft edit</value>
+  </data>
+  <data name="RedoDraftHistoryHelp" xml:space="preserve">
+    <value>redo the active resource draft edit · one history shared by Code and Design.</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Redo committed Revision transaction</value>
+  </data>
+  <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
+    <value>The original is read only; it has no editable draft history.</value>
+  </data>
+  <data name="UndoCommittedHistoryHelp" xml:space="preserve">
+    <value>undo the latest committed book transaction.</value>
+  </data>
+  <data name="UndoDocumentDraftEdit" xml:space="preserve">
+    <value>Undo document draft edit</value>
+  </data>
+  <data name="UndoDraftHistoryHelp" xml:space="preserve">
+    <value>undo the active resource draft edit · one history shared by Code and Design.</value>
+  </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Undo committed Revision transaction</value>
+  </data>
+  <data name="CompatibilityCopy" xml:space="preserve">
+    <value>Compatibility copy</value>
+  </data>
+  <data name="CompatibilitySaveHelp" xml:space="preserve">
+    <value>Save a compatibility copy with a different filename. Original project settings are protected from overwrite.</value>
+  </data>
+  <data name="EpubExportHelp" xml:space="preserve">
+    <value>Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.</value>
+  </data>
+  <data name="ExportingEPUB" xml:space="preserve">
+    <value>Exporting…</value>
+  </data>
+  <data name="FileWriteRetryHelp" xml:space="preserve">
+    <value>Last attempt failed: {0} Retry when ready.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.</value>
+  </data>
+  <data name="ProjectSaveCommandName" xml:space="preserve">
+    <value>{0} project</value>
+  </data>
+  <data name="ProjectSaveHelp" xml:space="preserve">
+    <value>Save the portable project, applying valid drafts. Export is a separate action.</value>
+  </data>
+  <data name="ProjectSavedHelp" xml:space="preserve">
+    <value>The project has no pending content changes.</value>
+  </data>
+  <data name="RetryEpubExport" xml:space="preserve">
+    <value>Retry export</value>
+  </data>
+  <data name="RetryProjectSave" xml:space="preserve">
+    <value>Retry save</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Save failed</value>
+  </data>
+  <data name="Saving" xml:space="preserve">
+    <value>Saving…</value>
+  </data>
+  <data name="Unsaved" xml:space="preserve">
+    <value>● Unsaved</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
+    <value>Apply or discard this book's drafts before removing it.</value>
+  </data>
+  <data name="BeforeApplyingFragment" xml:space="preserve">
+    <value>applying.</value>
+  </data>
+  <data name="BeforeExportingFragment" xml:space="preserve">
+    <value>exporting.</value>
+  </data>
+  <data name="BeforeSavingFragment" xml:space="preserve">
+    <value>saving.</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="FindInEPUB" xml:space="preserve">
+    <value>Find in EPUB</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
+    <value>Fix or discard the invalid draft in {0} before {1}</value>
+  </data>
+  <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
+    <value>No blocking source or validation error is available.</value>
+  </data>
+  <data name="OpenABookOrSourcePDFBeforeSavingA" xml:space="preserve">
+    <value>Open a book or source PDF before saving a project.</value>
+  </data>
+  <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
+    <value>Open a revision and run Validation before exporting its report.</value>
+  </data>
+  <data name="Panels" xml:space="preserve">
+    <value>Panels</value>
+  </data>
+  <data name="RibbonDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="RibbonPageMarkers" xml:space="preserve">
+    <value>Page markers</value>
+  </data>
+  <data name="ThereAreNoModifiedDrafts" xml:space="preserve">
+    <value>There are no modified drafts.</value>
+  </data>
+  <data name="ValidationExportBlocked" xml:space="preserve">
+    <value>Export blocked by validation errors. Open Validation to review the committed revision.</value>
+  </data>
+  <data name="ValidationExportRetryRequired" xml:space="preserve">
+    <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
+    <value>Wait for the current file write to finish.</value>
+  </data>
+  <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
+    <value>Wait for the EPUB export to finish.</value>
+  </data>
+  <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
+    <value>Wait for the project save to finish.</value>
+  </data>
+  <data name="WaitForTheReportExportToFinish" xml:space="preserve">
+    <value>Wait for the report export to finish.</value>
+  </data>
+  <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
+    <value>Wait for the style library export to finish.</value>
+  </data>
+  <data name="WorkspaceNotIncluded" xml:space="preserve">
+    <value>This edition does not include that workspace.</value>
+  </data>
+  <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
+    <value>Project changed while the confirmation was open. Repeat the operation.</value>
+  </data>
+  <data name="AutomaticPanelLayout" xml:space="preserve">
+    <value>Automatic panel layout</value>
+  </data>
+  <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
+    <value>Automatic panel layout restored · use Panels or Search commands to reveal a tool</value>
+  </data>
+  <data name="BalanceSourceColumns" xml:space="preserve">
+    <value>Balance source columns</value>
+  </data>
+  <data name="BookExplorerPanel" xml:space="preserve">
+    <value>Book explorer panel</value>
+  </data>
+  <data name="BookOutlineRefreshedFromCurrentDrafts" xml:space="preserve">
+    <value>Book outline refreshed from current drafts</value>
+  </data>
+  <data name="ChangesPanel" xml:space="preserve">
+    <value>Changes panel</value>
+  </data>
+  <data name="CollapseOrExpandRibbon" xml:space="preserve">
+    <value>Collapse or expand ribbon</value>
+  </data>
+  <data name="CompareMode" xml:space="preserve">
+    <value>Compare mode</value>
+  </data>
+  <data name="CorrectionPanel" xml:space="preserve">
+    <value>Correction panel</value>
+  </data>
+  <data name="DiscardActiveDraft" xml:space="preserve">
+    <value>Discard active draft</value>
+  </data>
+  <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
+    <value>Dock float pin or hide workspace tools</value>
+  </data>
+  <data name="EditMode" xml:space="preserve">
+    <value>Edit mode</value>
+  </data>
+  <data name="FindInEPUBPanel" xml:space="preserve">
+    <value>Find in EPUB panel</value>
+  </data>
+  <data name="GoToBlockingSaveOrExportError" xml:space="preserve">
+    <value>Go to blocking Save or Export error</value>
+  </data>
+  <data name="HideInspector" xml:space="preserve">
+    <value>Hide Inspector</value>
+  </data>
+  <data name="InspectorPanel" xml:space="preserve">
+    <value>Inspector panel</value>
+  </data>
+  <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
+    <value>Load saved Compare workspace layout</value>
+  </data>
+  <data name="LoadSavedEditWorkspaceLayout" xml:space="preserve">
+    <value>Load saved Edit workspace layout</value>
+  </data>
+  <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
+    <value>Load saved PDF 3-way workspace layout</value>
+  </data>
+  <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
+    <value>No active draft edit to redo; apply/discard drafts before redoing a committed transaction.</value>
+  </data>
+  <data name="NoActiveDraftEditToUndoApplyDiscardDrafts" xml:space="preserve">
+    <value>No active draft edit to undo; apply/discard drafts before undoing a committed transaction.</value>
+  </data>
+  <data name="OpenABookSourceBeforeUsingOrSavingA" xml:space="preserve">
+    <value>Open a book source before using or saving a workspace layout.</value>
+  </data>
+  <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
+    <value>Open an EPUB to use the Edit layout.</value>
+  </data>
+  <data name="OpenOriginalRevisionAndPDFSourcesForThePDF" xml:space="preserve">
+    <value>Open original, revision and PDF sources for the PDF 3-way layout.</value>
+  </data>
+  <data name="PDFAlignmentPanel" xml:space="preserve">
+    <value>PDF alignment panel</value>
+  </data>
+  <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Redo active draft or committed transaction</value>
+  </data>
+  <data name="RefreshBookOutline" xml:space="preserve">
+    <value>Refresh Book outline</value>
+  </data>
+  <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
+    <value>Reset current workspace layout to defaults</value>
+  </data>
+  <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
+    <value>Resize source columns with keyboard</value>
+  </data>
+  <data name="RibbonRemoveCurrentEpubSource" xml:space="preserve">
+    <value>Remove current EPUB source</value>
+  </data>
+  <data name="RibbonRemoveOriginalOcrSource" xml:space="preserve">
+    <value>Remove original OCR source</value>
+  </data>
+  <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
+    <value>Save current workspace layout in this project</value>
+  </data>
+  <data name="ShowAtLeastTwoSourceColumnsFirst" xml:space="preserve">
+    <value>Show at least two source columns first.</value>
+  </data>
+  <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
+    <value>The active resource has no draft to discard.</value>
+  </data>
+  <data name="ThreeWayPDFComparison" xml:space="preserve">
+    <value>Three-way PDF comparison</value>
+  </data>
+  <data name="TwoWayComparison" xml:space="preserve">
+    <value>Two-way comparison</value>
+  </data>
+  <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Undo active draft or committed transaction</value>
+  </data>
+  <data name="ValidationPanel" xml:space="preserve">
+    <value>Validation panel</value>
+  </data>
+  <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
+    <value>{0} default layout restored · saved slots retained</value>
+  </data>
+  <data name="DefaultLayoutSuffix" xml:space="preserve">
+    <value> default</value>
+  </data>
+  <data name="LayoutLoadedDraftsAndReadingPositionsRetained" xml:space="preserve">
+    <value>{0}{1} layout loaded · drafts and reading positions retained</value>
+  </data>
+  <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
+    <value>{0} layout stored in this project · Save project to persist it</value>
+  </data>
+  <data name="NamedLayoutLoaded" xml:space="preserve">
+    <value>Layout "{0}" loaded; drafts and reading positions retained</value>
+  </data>
+  <data name="SavedLayoutSuffix" xml:space="preserve">
+    <value> saved</value>
+  </data>
+  <data name="LayoutCouldNotBeStored" xml:space="preserve">
+    <value>The layouts could not be written to your preferences; nothing was changed</value>
+  </data>
+  <data name="LayoutNoLongerSaved" xml:space="preserve">
+    <value>Layout "{0}" is no longer saved</value>
+  </data>
+  <data name="LayoutSavedAs" xml:space="preserve">
+    <value>Layout "{0}" saved with your preferences</value>
+  </data>
+  <data name="SavedLayoutsUpdated" xml:space="preserve">
+    <value>Saved layouts updated: {0}</value>
+  </data>
+  <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
+    <value>Finishing the file write before closing…</value>
+  </data>
+  <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
+    <value>A file write is in progress. New edits remain unsaved.</value>
+  </data>
+  <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
+    <value>Wait for the document change to finish.</value>
+  </data>
+  <data name="RefreshOutline" xml:space="preserve">
+    <value>Refresh outline</value>
+  </data>
+  <data name="BookSourceRemoved" xml:space="preserve">
+    <value>Removed the {0} from the project; save to keep the change.</value>
+  </data>
+  <data name="RemoveOriginalConsequence" xml:space="preserve">
+    <value>The original leaves the project with its page calibration, and the comparison and its reviewed decisions no longer apply. The revision and the original file on disk stay unchanged.</value>
+  </data>
+  <data name="RemoveRevisionConsequence" xml:space="preserve">
+    <value>The revision leaves the project with its edit history, and the comparison and its reviewed decisions no longer apply. The original and the EPUB file on disk stay unchanged; export or save first to keep edits.</value>
+  </data>
+  <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
+    <value>{0} unapplied revision drafts are discarded.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
+    <value>Wait for the file write before replacing a book.</value>
+  </data>
+  <data name="EditingEpubLocalProcessing" xml:space="preserve">
+    <value>Editing EPUB · local processing</value>
+  </data>
+  <data name="ApplicationMenu" xml:space="preserve">
+    <value>Application menu</value>
+  </data>
+  <data name="NoSavedProject" xml:space="preserve">
+    <value>Save or open a project first.</value>
+  </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>History changed while its overview was open. Reopen it before choosing a step.</value>
+  </data>
+  <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
+    <value>The recovery version is damaged and cannot be restored.</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light theme</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark theme</value>
+  </data>
+  <data name="Graphite" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="WarmLight" xml:space="preserve">
+    <value>Warm Light</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>System theme</value>
+  </data>
+  <data name="ToggleDarkDocumentPaper" xml:space="preserve">
+    <value>Toggle dark document paper</value>
+  </data>
+  <data name="SystemInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: System</value>
+  </data>
+  <data name="EnglishInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: English</value>
+  </data>
+  <data name="SerbianInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: Srpski (latinica)</value>
+  </data>
+  <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: Српски (ћирилица)</value>
+  </data>
+  <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
+    <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
+  </data>
+  <data name="Redid" xml:space="preserve">
+    <value>Redid</value>
+  </data>
+  <data name="Undid" xml:space="preserve">
+    <value>Undid</value>
+  </data>
+  <data name="CollapseRibbon" xml:space="preserve">
+    <value>Collapse ribbon</value>
+  </data>
+  <data name="CommandWithShortcut" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ExpandRibbon" xml:space="preserve">
+    <value>Expand ribbon</value>
+  </data>
+  <data name="CommandFailedMessage" xml:space="preserve">
+    <value>Could not complete {0}: {1}</value>
+  </data>
+  <data name="UnexpectedCommandFailureWithReport" xml:space="preserve">
+    <value>An unexpected error interrupted {0}. A diagnostic report was saved to {1}.</value>
+  </data>
+  <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
+    <value>An unexpected error interrupted {0}. The diagnostic report could not be saved.</value>
+  </data>
+  <data name="RibbonResetLayout" xml:space="preserve">
+    <value>Reset layout</value>
+  </data>
+  <data name="ManageLayoutsCommand" xml:space="preserve">
+    <value>Manage layouts…</value>
+  </data>
+  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
+    <value>Save current layout…</value>
+  </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Import workspace…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Export workspace…</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Customize workspace and ribbon…</value>
+  </data>
+</root>

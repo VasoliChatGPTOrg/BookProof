@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AFileWithThatNameExists" xml:space="preserve">
+    <value>{0} već postoji u ovoj knjizi.</value>
+  </data>
+  <data name="ANewDocumentMustBeXhtml" xml:space="preserve">
+    <value>Novi dokument mora da ima nastavak .xhtml.</value>
+  </data>
+  <data name="BibliographyNeedsNcxNavigationMap" xml:space="preserve">
+    <value>NCX dokument mora da sadrži navigacionu mapu da bi mogao da poveže poglavlje bibliografije.</value>
+  </data>
+  <data name="CoverMediaTypeNotSupported" xml:space="preserve">
+    <value>Naslovna strana mora biti JPEG, PNG, GIF, WebP ili SVG slika iz ove knjige.</value>
+  </data>
+  <data name="EnterADocumentTitle" xml:space="preserve">
+    <value>Unesite naslov novog dokumenta.</value>
+  </data>
+  <data name="EnterAFileName" xml:space="preserve">
+    <value>Unesite ime datoteke bez fascikli, koristeći slova, cifre, crtice, donje crte i tačke.</value>
+  </data>
+  <data name="EnterAPageListLabel" xml:space="preserve">
+    <value>Unesite oznaku štampane strane.</value>
+  </data>
+  <data name="EnterATableOfContentsLabel" xml:space="preserve">
+    <value>Unesite naziv stavke.</value>
+  </data>
+  <data name="EnterATableOfContentsTarget" xml:space="preserve">
+    <value>Izaberite dokument ili fragment na koji stavka vodi.</value>
+  </data>
+  <data name="KeepTheFileExtension" xml:space="preserve">
+    <value>Zadržite nastavak {0} da bi datoteka zadržala svoj tip.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste dodali, preimenovali, uklonili ili preuredili njene datoteke.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste uredili metapodatke paketa.</value>
+  </data>
+  <data name="PageListCreationUnavailable" xml:space="preserve">
+    <value>Za dodavanje liste strana potrebni su navigacioni dokument i knjiga bez postojeće paginacije.</value>
+  </data>
+  <data name="PageListEntryCannotBeApplied" xml:space="preserve">
+    <value>Strana {0} ne može da se primeni: {1}</value>
+  </data>
+  <data name="PageListLabelRepeated" xml:space="preserve">
+    <value>Strana {0} je navedena više puta.</value>
+  </data>
+  <data name="PageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>#{0} u {1} nije oznaka strane.</value>
+  </data>
+  <data name="PageListTargetRepeated" xml:space="preserve">
+    <value>{0} je odredište više strana.</value>
+  </data>
+  <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
+    <value>Prelom odeljka ide između blokova najvišeg nivoa u telu, ili na početak ili kraj jednog od njih, sa sadržajem sa obe strane.</value>
+  </data>
+  <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
+    <value>Stavka {0} ({1}): {2}</value>
+  </data>
+  <data name="TableOfContentsEntrySkipsALevel" xml:space="preserve">
+    <value>Stavka je više od jednog nivoa dublje od stavke pre nje.</value>
+  </data>
+  <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
+    <value>{1} nema element sa ID-jem {0}.</value>
+  </data>
+  <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
+    <value>{0}: „{1}” nema ID na koji bi se povezalo</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotADocument" xml:space="preserve">
+    <value>{0} nije dokument sa sadržajem.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotInTheSpine" xml:space="preserve">
+    <value>{0} nije u redosledu čitanja (spine), pa čitači ne mogu da ga dosegnu redom.</value>
+  </data>
+  <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
+    <value>{0} ne može dalje da se pomeri u redosledu čitanja.</value>
+  </data>
+  <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
+    <value>{0} nije u redosledu čitanja.</value>
+  </data>
+  <data name="TheFileBelongsToTheContainer" xml:space="preserve">
+    <value>{0} pripada EPUB kontejneru i ne može da se preimenuje ili ukloni.</value>
+  </data>
+  <data name="TheFileIsStillReferenced" xml:space="preserve">
+    <value>Na {0} se i dalje upućuje {1} puta, na primer iz {2}. Prvo promenite ili uklonite te reference.</value>
+  </data>
+  <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
+    <value>Datoteke knjige su se promenile pre nego što je operacija primenjena. Pokušajte ponovo.</value>
+  </data>
+  <data name="TheNavigationDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} je navigacioni dokument, koji je potreban EPUB 3 knjizi.</value>
+  </data>
+  <data name="TheNavigationDocumentHasNoTableOfContents" xml:space="preserve">
+    <value>Navigacioni dokument nema toc nav sa listom stavki.</value>
+  </data>
+  <data name="TheOnlyDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} je jedini dokument u redosledu čitanja.</value>
+  </data>
+  <data name="ThePackageHasNoSection" xml:space="preserve">
+    <value>Dokument paketa nema element {0}.</value>
+  </data>
+  <data name="ThePageListChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Navigacioni dokument se promenio pre primene liste strana; ponovo otvorite listu strana.</value>
+  </data>
+  <data name="ThePageListHasNoList" xml:space="preserve">
+    <value>Navigacija liste strana nema uređenu listu za uređivanje.</value>
+  </data>
+  <data name="TheTableOfContentsChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Navigacioni dokument se promenio pre nego što je sadržaj primenjen. Ponovo otvorite Sadržaj.</value>
+  </data>
+  <data name="ThisEPUBHasNoNavigationDocument" xml:space="preserve">
+    <value>Ovaj EPUB nema EPUB 3 navigacioni dokument koji može da se uredi.</value>
+  </data>
+</root>

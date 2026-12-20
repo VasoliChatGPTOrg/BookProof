@@ -24,19 +24,6 @@ internal sealed partial class GuiSuite
     /// <summary>A on the revision, B on the original, A19/B33 and the split A21 into B35 and B36 confirmed.</summary>
     private static ReferenceSystemLibrary EditionLibrary()
     {
-        ReferenceCoordinate On( BookSide side, ReferenceScheme scheme, string label, string id, string text ) => Placed( scheme, label, id, text ) with
-        {
-            Side = side
-        };
-
-        ReferenceCorrespondence Confirmed( string from, string to ) => new( Guid.NewGuid(),
-            new( LocatorKantA.Id, new( [ from ] ) ),
-            new( LocatorKantB.Id, new( [ to ] ) ),
-            new( ReferenceCertainty.Verified )
-            {
-                Evidence = EditionBasis
-            } );
-
         return LocatorLibrary() with
         {
             Coordinates =
@@ -53,6 +40,19 @@ internal sealed partial class GuiSuite
             ],
             Correspondences = [ Confirmed( "19", "33" ), Confirmed( "21", "35" ), Confirmed( "21", "36" ) ]
         };
+
+        ReferenceCoordinate On( BookSide side, ReferenceScheme scheme, string label, string id, string text ) => Placed( scheme, label, id, text ) with
+        {
+            Side = side
+        };
+
+        ReferenceCorrespondence Confirmed( string from, string to ) => new( Guid.NewGuid(),
+            new( LocatorKantA.Id, new( [ from ] ) ),
+            new( LocatorKantB.Id, new( [ to ] ) ),
+            new( ReferenceCertainty.Verified )
+            {
+                Evidence = EditionBasis
+            } );
     }
 
     /// <summary>The B edition as the original and the A edition as the revision, both in Code, with the edition library.</summary>
@@ -265,7 +265,7 @@ internal sealed partial class GuiSuite
 
         static string Exact( string text ) => UiText.Format( ReferenceUiText.EditionComparisonExact, UiText.Format( ReferenceUiText.EditionComparisonAt, text, "book.xhtml" ) );
 
-        static EditionComparisonChoice? Choose( EditionComparisonWorkbench offered, string text, Func<EditionComparisonRow, bool> row )
+        static EditionComparisonChoice Choose( EditionComparisonWorkbench offered, string text, Func<EditionComparisonRow, bool> row )
         {
             var comparing = offered.CompareAsync( text, LocatorKantA.Id, offered.Available );
             Pump( comparing );

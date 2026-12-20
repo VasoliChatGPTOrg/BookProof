@@ -14,16 +14,6 @@ public sealed partial class StudioWindow
     /// <summary>The successor's adoption of this window's workspace; tests wait for it.</summary>
     internal Task AdoptionTask { get; private set; } = Task.CompletedTask;
 
-    private void RegisterInterfaceLanguageCommands() => _commandRouter.Register(
-        [ "interface-language-system", "interface-language-english", "interface-language-serbian", "interface-language-serbian-cyrillic" ],
-        id => ChooseInterfaceLanguage( id switch
-        {
-            "interface-language-english" => InterfaceLanguage.English,
-            "interface-language-serbian" => InterfaceLanguage.Serbian,
-            "interface-language-serbian-cyrillic" => InterfaceLanguage.SerbianCyrillic,
-            _ => InterfaceLanguage.System
-        } ) );
-
     /// <summary>
     /// Saves the interface language and shows the open workspace in it at once. A window built in the new language adopts this
     /// window's session, workspace, project path and PDF with their drafts, undo history, selections and reading positions;

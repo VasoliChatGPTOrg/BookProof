@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AFileWithThatNameExists" xml:space="preserve">
+    <value>{0} already exists in this book.</value>
+  </data>
+  <data name="ANewDocumentMustBeXhtml" xml:space="preserve">
+    <value>A new document needs the .xhtml extension.</value>
+  </data>
+  <data name="BibliographyNeedsNcxNavigationMap" xml:space="preserve">
+    <value>The NCX must contain a navigation map before a bibliography chapter can be linked from it.</value>
+  </data>
+  <data name="CoverMediaTypeNotSupported" xml:space="preserve">
+    <value>The cover must be a JPEG, PNG, GIF, WebP or SVG image in this book.</value>
+  </data>
+  <data name="EnterADocumentTitle" xml:space="preserve">
+    <value>Enter a title for the new document.</value>
+  </data>
+  <data name="EnterAFileName" xml:space="preserve">
+    <value>Enter a file name without folders, using letters, digits, hyphens, underscores and dots.</value>
+  </data>
+  <data name="EnterAPageListLabel" xml:space="preserve">
+    <value>Enter the printed page label.</value>
+  </data>
+  <data name="EnterATableOfContentsLabel" xml:space="preserve">
+    <value>Enter a label for the entry.</value>
+  </data>
+  <data name="EnterATableOfContentsTarget" xml:space="preserve">
+    <value>Choose the document or fragment the entry links to.</value>
+  </data>
+  <data name="KeepTheFileExtension" xml:space="preserve">
+    <value>Keep the extension {0} so the file keeps its type.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Open an EPUB revision to add, rename, remove or reorder its files.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Open an EPUB revision to edit its package metadata.</value>
+  </data>
+  <data name="PageListCreationUnavailable" xml:space="preserve">
+    <value>Adding a page list requires a navigation document and a book without existing pagination.</value>
+  </data>
+  <data name="PageListEntryCannotBeApplied" xml:space="preserve">
+    <value>Page {0} cannot be applied: {1}</value>
+  </data>
+  <data name="PageListLabelRepeated" xml:space="preserve">
+    <value>Page {0} is listed more than once.</value>
+  </data>
+  <data name="PageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>#{0} in {1} is not a page marker.</value>
+  </data>
+  <data name="PageListTargetRepeated" xml:space="preserve">
+    <value>{0} is the target of more than one page.</value>
+  </data>
+  <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
+    <value>A section break goes between top-level blocks of the body, or at the start or end of one, with content on both sides.</value>
+  </data>
+  <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
+    <value>Entry {0} ({1}): {2}</value>
+  </data>
+  <data name="TableOfContentsEntrySkipsALevel" xml:space="preserve">
+    <value>The entry is more than one level deeper than the entry before it.</value>
+  </data>
+  <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
+    <value>{1} has no element with the ID {0}.</value>
+  </data>
+  <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
+    <value>{0}: “{1}” has no ID to link to</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotADocument" xml:space="preserve">
+    <value>{0} is not a content document.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotInTheSpine" xml:space="preserve">
+    <value>{0} is not in the spine, so readers cannot reach it in reading order.</value>
+  </data>
+  <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
+    <value>{0} cannot move further in the spine.</value>
+  </data>
+  <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
+    <value>{0} is not in the spine.</value>
+  </data>
+  <data name="TheFileBelongsToTheContainer" xml:space="preserve">
+    <value>{0} belongs to the EPUB container and cannot be renamed or removed.</value>
+  </data>
+  <data name="TheFileIsStillReferenced" xml:space="preserve">
+    <value>{0} is still referenced {1} times, for example from {2}. Change or remove those references first.</value>
+  </data>
+  <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
+    <value>The book's files changed before the operation was applied. Try again.</value>
+  </data>
+  <data name="TheNavigationDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} is the navigation document, which an EPUB 3 book needs.</value>
+  </data>
+  <data name="TheNavigationDocumentHasNoTableOfContents" xml:space="preserve">
+    <value>The navigation document has no toc nav with a list of entries.</value>
+  </data>
+  <data name="TheOnlyDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} is the only document in the spine.</value>
+  </data>
+  <data name="ThePackageHasNoSection" xml:space="preserve">
+    <value>The package document has no {0} element.</value>
+  </data>
+  <data name="ThePageListChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The navigation document changed before the page list was applied; open the page list again.</value>
+  </data>
+  <data name="ThePageListHasNoList" xml:space="preserve">
+    <value>The page-list navigation has no ordered list to edit.</value>
+  </data>
+  <data name="TheTableOfContentsChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The navigation document changed before the table of contents was applied. Open Contents again.</value>
+  </data>
+  <data name="ThisEPUBHasNoNavigationDocument" xml:space="preserve">
+    <value>This EPUB has no EPUB 3 navigation document to edit.</value>
+  </data>
+</root>

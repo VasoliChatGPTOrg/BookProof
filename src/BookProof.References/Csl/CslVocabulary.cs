@@ -60,6 +60,8 @@ internal static class CslVocabulary
 
     /// <summary>The citation collapse value that suppresses repeated names in a cite group, keeping each cite's year.</summary>
     internal const string YearCollapse = "year";
+    internal const string YearSuffixCollapse = "year-suffix";
+    internal const string YearSuffixRangedCollapse = "year-suffix-ranged";
 
     /// <summary>The givenname-disambiguation-rule that expands names only in ambiguous cites; the default rule.</summary>
     internal const string ByCiteRule = "by-cite";
@@ -94,6 +96,15 @@ internal static class CslVocabulary
         "initialize-with", "name-as-sort-order", "sort-separator"
     ];
 
+    /// <summary>
+    /// The et-al options for cites of an item cited before (#687, transferred #391 open point): they replace et-al-min and
+    /// et-al-use-first there, and stand on the style or the citation only.
+    /// </summary>
+    internal static readonly string[] SubsequentEtAlOptions = [ "et-al-subsequent-min", "et-al-subsequent-use-first" ];
+
+    /// <summary>The bibliography options that put a substitute in place of names repeated from the entry before (#687, transferred #391 open point).</summary>
+    internal static readonly string[] AuthorSubstitutionOptions = [ "subsequent-author-substitute", "subsequent-author-substitute-rule" ];
+
     /// <summary>Enumerated attributes whose value is a space-separated list; each listed value is checked on its own.</summary>
     internal static readonly FrozenSet<string> ListValuedAttributes = FrozenSet.Create( StringComparer.Ordinal, "position" );
 
@@ -103,7 +114,7 @@ internal static class CslVocabulary
     internal static readonly FrozenDictionary<string, FrozenSet<string>> SupportedAttributes = Table( new()
     {
         [ Elements.Style ] = [ "class", "version", "default-locale", "demote-non-dropping-particle", "initialize-with-hyphen", "page-range-format", "name-form",
-            "name-delimiter", "names-delimiter", .. InheritableNameOptions ],
+            "name-delimiter", "names-delimiter", .. InheritableNameOptions, .. SubsequentEtAlOptions ],
         [ Elements.Locale ] = [ "lang" ],
         [ Elements.StyleOptions ] = [ "punctuation-in-quote", "limit-day-ordinals-to-day-1" ],
         [ Elements.Terms ] = [],
@@ -113,9 +124,9 @@ internal static class CslVocabulary
         [ Elements.Macro ] = [ "name" ],
         [ Elements.Citation ] = [ "disambiguate-add-year-suffix", "disambiguate-add-names", "disambiguate-add-givenname", "collapse", "givenname-disambiguation-rule",
             "cite-group-delimiter", "year-suffix-delimiter", "after-collapse-delimiter", "near-note-distance", "name-form", "name-delimiter", "names-delimiter",
-            .. InheritableNameOptions ],
+            .. InheritableNameOptions, .. SubsequentEtAlOptions ],
         [ Elements.Bibliography ] = [ "hanging-indent", "second-field-align", "line-spacing", "entry-spacing", "name-form", "name-delimiter",
-            "names-delimiter", .. InheritableNameOptions ],
+            "names-delimiter", .. InheritableNameOptions, .. AuthorSubstitutionOptions ],
         [ Elements.Sort ] = [],
         [ Elements.Key ] = [ "variable", "macro", "sort", "names-min", "names-use-first" ],
         [ Elements.Layout ] = [ "delimiter", .. Affixes, .. Formatting ],
@@ -166,7 +177,8 @@ internal static class CslVocabulary
         [ "disambiguate-add-names" ] = [ "true", "false" ],
         [ "disambiguate-add-givenname" ] = [ "true", "false" ],
         [ "givenname-disambiguation-rule" ] = [ "all-names", "all-names-with-initials", .. PrimaryNameRules, ByCiteRule ],
-        [ "collapse" ] = [ CitationNumber, YearCollapse ],
+        [ "collapse" ] = [ CitationNumber, YearCollapse, YearSuffixCollapse, YearSuffixRangedCollapse ],
+        [ "subsequent-author-substitute-rule" ] = [ .. CslAuthorSubstitution.Rules ],
         [ "hanging-indent" ] = [ "true", "false" ],
         [ "second-field-align" ] = [ "flush", "margin" ],
         [ "sort" ] = [ "ascending", "descending" ],
