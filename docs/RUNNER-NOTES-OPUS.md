@@ -24,6 +24,39 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (night) — Integration cleanup and inspection rehearsed locally; run 2370 dispatched
+
+- **Build 2367** ([run 50559630739](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50559630739),
+  `0f30a137`, dispatched by VasoliChatGPT) failed only in References, on one test inspection
+  (`SeparateLocalFunctionsWithJumpStatement`, `ReferenceSuite.SourceIdentifiers.cs:68`). Its source InspectCode,
+  Qodana and CodeQL stages reported 0 findings, so the Tesseract exception of 5c6b2cf3b holds. Fixed in def953a31;
+  push build 2368 on that commit passed every module job.
+- **Integrated cleanup.** `scripts/cleanup.cjs --owner integration` (the step of the "Integrated source cleanup" job)
+  had corrections for 98 integration-owned files, and its own verification then failed: the cleaned
+  `WorkspacePickerProbe.cs` is also compiled into `BookProof.SingleView.Tests`, which lacked two imports the App tests
+  declare globally. ade7f3091 applies the cleanup and declares the two global imports there. Left to CI, the job
+  would have failed or published corrections instead of letting the analyzers start.
+- **Solution-wide inspection.** A local full-solution InspectCode run (`--swea`, hint severity) reported 199 findings
+  in integration-owned projects; the cleanup removes about 95 of them. 1366c5fb4 fixes 75 by hand in App.Tests and
+  Build.Tests (patterns, collection expressions, local functions after an explicit jump, `with` copies, guards); no
+  assertion, input or expected value changed. 53086bd17 fixes the host findings: unused dialog form helpers and
+  an unused public window constructor are removed, two members are private, and two properties read by the window
+  constructor use an explicit backing field because the inspection reports CS8602 for `field`-backed ones there.
+  - **Ribbon gaps kept.** Removing the empty gap list looked like dead-code removal, but `CommandBindingTests` and
+    `CommandMatrixTests` record its registration as evidence, so the mechanism stays. `RibbonGap` became a value type,
+    which is what clears "class is never instantiated".
+  - **Not trusted.** The same run called shared fixture helpers (`DocumentFixtures.XhtmlSource`, `ListElement`)
+    unused although module suites call them, and the integrated solution leaves those suites out altogether. Nothing
+    was removed from the fixture projects on that evidence; the job's own report decides.
+  - **Noted, not changed.** `GuiSuite.StructureReview.cs:110/115` calls the parameterless `StructureBook()` of the
+    overview fixture, not the review fixture below it. It did so before these edits.
+- **Verification.** Release build of `BookProof.slnx` and of SingleView.Tests with no warnings; Build.Tests 524/524,
+  Architecture.Tests 71/71, BookProof.Tests 9/9, SingleView.Tests 16/16, the four reduced editions pass, the GUI suite
+  passes 886/886 in four shards, the style check reports 0 files, clones are unchanged (224 test blocks, 12,468
+  tokens) and the browser smoke test passes on Chromium against a local publish.
+- **CI.** Push build 2369 and the verification-only integration
+  [run 2370](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50575669714) are on `53086bd17`.
+
 ## 2026-12-20 (later) — Local rehearsal of the integration jobs
 
 The owner asked for the GitHub build to become green. Pushes from `VasoliClaude` now start the module build (2365 on
@@ -41,7 +74,7 @@ The owner asked for the GitHub build to become green. Pushes from `VasoliClaude`
   citation anchor resolvable) is unchanged. All four reduced editions pass.
 - **Other steps.** Build.Tests 524/524, clones unchanged, SingleView.Tests 16/16, 232 GUI captures rendered and 17 of
   17 baselines match. CodeQL 2.27.7 (the Action's version) on the References module build reports 0 findings.
-- **Pending locally.** The full-solution InspectCode run with solution-wide analysis, this time including App.Tests.
+- **Pending locally (then).** The full-solution InspectCode run with solution-wide analysis; see the entry above.
 
 ## 2026-12-20 — Build 2364: the References Qodana finding
 
