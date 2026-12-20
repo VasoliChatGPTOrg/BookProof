@@ -24,6 +24,28 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (noon) — #686: OCR languages without trained data are named; the real Tesseract ran for the first time
+
+- **Why.** `tesseract -l deu+xyz` exits with 0 and reads in German alone; the missing language only appears on its error
+  output. A mistyped or uninstalled language therefore showed as worse text, or as pages counted unread.
+- **Change.** `IScanOcr.InstalledLanguagesAsync` (Tesseract: `--list-langs`, parsed by `TesseractOcr.ListedLanguages`),
+  `ScanOcrFallback.MissingLanguages` and `IsLanguage`; `SourceCoordinateWorkbench.ImportAsync` refuses a request that names a
+  language without trained data (`SourceCoordinatesOcrLanguagesMissing`, new in the three catalogs) before a page is read.
+  `TesseractOcr` runs the program through one `RunAsync` for both uses.
+- **Real engine.** Tesseract 5.3.4 with German data was installed in this container (`apt-get install tesseract-ocr
+  tesseract-ocr-deu`; free, container only), so `InstalledTesseract` ran instead of being skipped. It now also lists the
+  languages and reads `Fixtures/Ocr/marker-page.png` (1.7 KB, two lines of DejaVu Serif print made for this test) from
+  standard input: the first time the PNG → hOCR path ran against the real program. The CI images still have no Tesseract,
+  so the test is skipped there.
+- **Tests.** New `OcrLanguagesWithoutTrainedData` (#686). Traced mechanical changes with unchanged assertions:
+  `OcrLanguageChoice` and `OcrScanImport` share `KantFirstPageOcr`, `OcrWorkbench` and `RefusedOcrImport` with the new
+  test for the clone check; `InstalledTesseract` keeps its unread-image assertion and gains the listing and the page read.
+- **Verified locally.** Release build without warnings; style and clone checks; References.Tests 198 passed with Tesseract
+  and 197 passed, 1 skipped with the program hidden (the CI state); Architecture 71, BookProof.Tests 9, SingleView 16;
+  the five source coordinates GUI checks in both states; scoped InspectCode over the module and its tests.
+- **Lesson.** A scoped InspectCode run over the App and its GUI tests needs more than 40 minutes (340 of 406 files when its
+  limit ended it); give it at least 70 minutes or leave the App to the integration job.
+
 ## 2026-12-20 (late morning) — #686: caret labels, page markers and the original's labels in the dialog
 
 - **What was missing.** `SourceCoordinateWorkbench.AssignAtCaret` and `ImportPageMarkersAsync` existed since a06585ad,

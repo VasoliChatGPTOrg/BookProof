@@ -1027,6 +1027,9 @@
   <data name="SourceCoordinatesOcrLanguagesUnreadable" xml:space="preserve">
     <value>„{0}“ није листа Tesseract кодова језика као што је deu+lat; ништа није увезено.</value>
   </data>
+  <data name="SourceCoordinatesOcrLanguagesMissing" xml:space="preserve">
+    <value>Tesseract нема обучене податке за ове OCR језике: {0}. Инсталирајте податке или измените, односно испразните језике за OCR; ништа није увезено.</value>
+  </data>
   <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
     <value>Језици за OCR нису наведени, па стране без текстуалног слоја нису прочитане.</value>
   </data>

@@ -22,6 +22,12 @@ public interface IScanOcr
 
     /// <summary>Reads one page image (PNG) in the languages given as Tesseract codes such as <c>deu+lat</c>; null when nothing could be read.</summary>
     Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default );
+
+    /// <summary>
+    /// The language codes the engine has trained data for, or null when it cannot say. Capture names the languages of a request that are
+    /// not among them before any page is read; a null answer refuses none beforehand.
+    /// </summary>
+    Task<ImmutableArray<string>?> InstalledLanguagesAsync( CancellationToken ct = default );
 }
 
 /// <summary>
@@ -41,8 +47,25 @@ public static partial class ScanOcrFallback
     [ GeneratedRegex( "^[a-z]{3}(_[a-z]+)?(\\+[a-z]{3}(_[a-z]+)?)*$", RegexOptions.CultureInvariant ) ]
     private static partial Regex LanguageCodes();
 
+    private const char LanguageSeparator = '+';
+
     /// <summary>Whether <paramref name="languages"/> names Tesseract languages in the accepted form.</summary>
     public static bool IsLanguageList( string languages ) => LanguageCodes().IsMatch( languages );
+
+    /// <summary>Whether <paramref name="language"/> is one Tesseract language code.</summary>
+    public static bool IsLanguage( string language ) => !language.Contains( LanguageSeparator ) && IsLanguageList( language );
+
+    /// <summary>
+    /// The languages of the list <paramref name="languages"/> that are not among <paramref name="installed"/>, each once and in the
+    /// order written. Tesseract reads on in the languages it could load when another of the list has no trained data, so a missing one
+    /// would otherwise only show as worse text.
+    /// </summary>
+    public static ImmutableArray<string> MissingLanguages( string languages, ImmutableArray<string> installed ) =>
+    [
+        .. languages.Split( LanguageSeparator )
+            .Distinct()
+            .Where( language => !installed.Contains( language ) )
+    ];
 
     /// <summary>The resolution a scan page is rendered at for OCR: Tesseract reads print best at about 300 dpi.</summary>
     public const int PageImageDpi = 300;
@@ -65,7 +88,7 @@ public static partial class ScanOcrFallback
         var language = subtags[ 0 ].ToLowerInvariant();
         var code = language switch
         {
-            "sr" => Has( LatinScript ) ? SerbianLatin : Has( CyrillicScript ) ? SerbianCyrillic : SerbianCyrillic + "+" + SerbianLatin,
+            "sr" => Has( LatinScript ) ? SerbianLatin : Has( CyrillicScript ) ? SerbianCyrillic : SerbianCyrillic + LanguageSeparator + SerbianLatin,
             "zh" => Has( TraditionalScript ) || TraditionalChineseRegions.Any( Has ) ? TraditionalChinese : SimplifiedChinese,
             "no" or "nb" or "nn" => Norwegian,
             "az" or "uz" when Has( CyrillicScript ) => ThreeLetterCode( language ) + CyrillicSuffix,

@@ -91,6 +91,8 @@ internal sealed partial class GuiSuite
 
         public List<( bool Png, string Languages )> Requests { get; } = [];
 
+        public Task<ImmutableArray<string>?> InstalledLanguagesAsync( CancellationToken ct = default ) => Task.FromResult<ImmutableArray<string>?>( null );
+
         public Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default )
         {
             Requests.Add( ( image.AsSpan().StartsWith( PngSignature ), languages ) );

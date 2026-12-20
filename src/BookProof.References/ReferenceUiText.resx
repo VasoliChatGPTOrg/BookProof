@@ -1026,6 +1026,9 @@
   <data name="SourceCoordinatesOcrLanguagesUnreadable" xml:space="preserve">
     <value>“{0}” is not a list of Tesseract language codes such as deu+lat; nothing was imported.</value>
   </data>
+  <data name="SourceCoordinatesOcrLanguagesMissing" xml:space="preserve">
+    <value>Tesseract has no trained data for these OCR languages: {0}. Install the data, or change or clear the OCR languages; nothing was imported.</value>
+  </data>
   <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
     <value>No OCR languages are given, so pages without a text layer were not read.</value>
   </data>

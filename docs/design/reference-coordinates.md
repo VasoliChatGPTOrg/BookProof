@@ -221,9 +221,16 @@ language as the languages to start from (`de` → `deu`, `sr` → `srp+srp_latn`
 a tag that names no language). The dialog shows the language field only while import would read a page by OCR
 (`SourceCoordinateWorkbench.ReadsByOcr`: the engine can run and a page has no text). What the reader writes there is what the pages
 are read in: a list that is not Tesseract codes refuses the import before anything is read, and an empty field leaves those pages
-unread, which the status states next to what the text layer gave. Still open under #686: Tesseract in the CI images (the real engine
-test is skipped without it), a message that names a language whose trained data is not installed (such pages are now only counted as
-unread), and the scan rectangle of a captured label in the scan view.
+unread, which the status states next to what the text layer gave.
+
+A language without trained data is named before any page is read. Tesseract reads on in the languages it could load when another of the
+list is missing (`-l deu+xyz` reads in German and only writes the failure to its error output), so the reader would otherwise only see
+worse text. `IScanOcr.InstalledLanguagesAsync` states the engine's languages (`tesseract --list-langs`, read by
+`TesseractOcr.ListedLanguages`; null when the engine cannot say, which refuses nothing), `ScanOcrFallback.MissingLanguages` gives the
+ones of the request that are not among them, and the import is refused with their names and changes nothing; the reader installs the
+data, changes the list or clears it. Where Tesseract is installed, a test runs the real program: it lists its languages and reads a
+fixture page image from standard input into words with their boxes. Still open under #686: Tesseract in the CI images (that test is
+skipped without it) and the scan rectangle of a captured label in the scan view.
 
 ## Navigation and export (#608)
 

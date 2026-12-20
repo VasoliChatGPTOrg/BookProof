@@ -147,8 +147,8 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// <summary>
     /// Reads the scheme's markers from the text layer and places them off the UI thread, then commits them as one step against the library
     /// they were prepared from. Pages without a text layer are read by OCR in <paramref name="ocrLanguages"/> (Tesseract codes; null for
-    /// <see cref="OcrLanguages"/>): a list that is not Tesseract codes refuses the import, and without languages those pages stay unread
-    /// and the status says so.
+    /// <see cref="OcrLanguages"/>): a list that is not Tesseract codes, or one that names a language the engine has no trained data for,
+    /// refuses the import, and without languages those pages stay unread and the status says so.
     /// </summary>
     public async Task<string> ImportAsync( string scheme, string? ocrLanguages = null, CancellationToken ct = default )
     {
@@ -158,8 +158,8 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
             return ReferenceUiText.SourceCoordinatesUnsupported;
 
         var languages = ( ocrLanguages ?? OcrLanguages ).Trim();
-        if ( ReadsByOcr && languages.Length > 0 && !ScanOcrFallback.IsLanguageList( languages ) )
-            return ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, languages );
+        if ( await OcrLanguageRefusalAsync( languages, ct ) is { } refusal )
+            return refusal;
 
         var ( layer, ocrStatus ) = await TextLayerAsync( languages, ct );
         if ( layer is not { HasText: true } )
@@ -178,6 +178,22 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
                 result.Count( ScanMarkerOutcome.Conflict ),
                 result.Markers.Count( marker => marker.Outcome == ScanMarkerOutcome.Added && marker.Placement != ScanMarkerPlacementStatus.Placed ) )
                 + ( ocrStatus.Length > 0 ? " " + ocrStatus : "" ) );
+    }
+
+    /// <summary>
+    /// Why OCR cannot read in <paramref name="languages"/>, or null when it can or has no page to read: the list is not Tesseract codes,
+    /// or the engine states that it has no trained data for some of them, which are named.
+    /// </summary>
+    private async Task<string?> OcrLanguageRefusalAsync( string languages, CancellationToken ct )
+    {
+        if ( Ocr is null || !ReadsByOcr || languages.Length == 0 )
+            return null;
+        if ( !ScanOcrFallback.IsLanguageList( languages ) )
+            return ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, languages );
+
+        return await Ocr.Engine.InstalledLanguagesAsync( ct ) is { } installed && ScanOcrFallback.MissingLanguages( languages, installed ) is { IsEmpty: false } missing
+            ? ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesMissing, string.Join( ", ", missing ) )
+            : null;
     }
 
     /// <summary>

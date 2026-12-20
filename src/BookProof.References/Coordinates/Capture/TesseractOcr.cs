@@ -13,8 +13,10 @@ public sealed class TesseractOcr : IScanOcr
 {
     internal const string ToolName = "tesseract";
 
-    /// <summary>How long one page may take; a page that takes longer is reported as unreadable.</summary>
-    private static readonly TimeSpan PageTimeout = TimeSpan.FromMinutes( 2 );
+    private const string ListLanguages = "--list-langs", LanguageOption = "-l", StandardInput = "stdin", StandardOutput = "stdout", HocrOutput = "hocr";
+
+    /// <summary>How long one run of the program may take; a page that takes longer is reported as unreadable.</summary>
+    private static readonly TimeSpan RunTimeout = TimeSpan.FromMinutes( 2 );
 
     private readonly string? _tool;
 
@@ -37,7 +39,35 @@ public sealed class TesseractOcr : IScanOcr
 
     public async Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default )
     {
-        if ( _tool is null || image.IsDefaultOrEmpty || !ScanOcrFallback.IsLanguageList( languages ) )
+        if ( image.IsDefaultOrEmpty || !ScanOcrFallback.IsLanguageList( languages ) )
+            return null;
+
+        return await RunAsync( [ StandardInput, StandardOutput, LanguageOption, languages, HocrOutput ], image, ct ).ConfigureAwait( false ) is { } hocr
+            ? HocrReader.Read( hocr )
+            : null;
+    }
+
+    public async Task<ImmutableArray<string>?> InstalledLanguagesAsync( CancellationToken ct = default )
+        => await RunAsync( [ ListLanguages ], [], ct ).ConfigureAwait( false ) is { } listing ? ListedLanguages( listing ) : null;
+
+    /// <summary>
+    /// The language codes in what <c>tesseract --list-langs</c> prints: one name a line after a heading. Only names that can be asked for
+    /// as languages are kept, so the heading and trained data in subfolders such as <c>script/Latin</c> are left out.
+    /// </summary>
+    public static ImmutableArray<string> ListedLanguages( string listing ) =>
+    [
+        .. listing.Split( '\n' )
+            .Select( line => line.Trim() )
+            .Where( ScanOcrFallback.IsLanguage )
+    ];
+
+    /// <summary>
+    /// What the program writes to its standard output for <paramref name="arguments"/> with <paramref name="input"/> on its standard
+    /// input, or null when there is no program, it cannot start, it fails or it takes longer than <see cref="RunTimeout"/>.
+    /// </summary>
+    private async Task<string?> RunAsync( string[] arguments, ImmutableArray<byte> input, CancellationToken ct )
+    {
+        if ( _tool is null )
             return null;
 
         var start = new ProcessStartInfo( _tool )
@@ -49,10 +79,7 @@ public sealed class TesseractOcr : IScanOcr
             StandardOutputEncoding = Encoding.UTF8,
             CreateNoWindow = true
         };
-        foreach ( var argument in new[]
-        {
-            "stdin", "stdout", "-l", languages, "hocr"
-        } )
+        foreach ( var argument in arguments )
         {
             start.ArgumentList.Add( argument );
         }
@@ -70,16 +97,16 @@ public sealed class TesseractOcr : IScanOcr
         using ( process )
         {
             using var limit = CancellationTokenSource.CreateLinkedTokenSource( ct );
-            limit.CancelAfter( PageTimeout );
+            limit.CancelAfter( RunTimeout );
             try
             {
                 var output = process.StandardOutput.ReadToEndAsync( limit.Token );
                 var errors = process.StandardError.ReadToEndAsync( limit.Token );
-                await process.StandardInput.BaseStream.WriteAsync( image.AsMemory(), limit.Token ).ConfigureAwait( false );
+                await process.StandardInput.BaseStream.WriteAsync( input.AsMemory(), limit.Token ).ConfigureAwait( false );
                 process.StandardInput.Close();
                 await process.WaitForExitAsync( limit.Token ).ConfigureAwait( false );
                 await errors.ConfigureAwait( false );
-                return process.ExitCode == 0 ? HocrReader.Read( await output.ConfigureAwait( false ) ) : null;
+                return process.ExitCode == 0 ? await output.ConfigureAwait( false ) : null;
             }
             catch ( OperationCanceledException ) when ( !ct.IsCancellationRequested )
             {

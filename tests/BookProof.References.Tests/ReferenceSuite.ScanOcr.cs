@@ -10,6 +10,8 @@ namespace Vipl.BookProof.References.Tests;
 /// </summary>
 public sealed partial class ReferenceSuite
 {
+    private const string MarkerPageImage = "BookProof.Tests.Ocr.marker-page.png";
+
     private const string HocrPage = """
         <?xml version="1.0" encoding="UTF-8"?>
         <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -81,12 +83,8 @@ public sealed partial class ReferenceSuite
     public async Task OcrScanImport()
     {
         var scan = ScanIdentity( CaptureScanBytes );
-        var ocrText = KantScan.Pages[ 0 ];
         var withText = await ImportedCoordinates( KantScan, null );
-        var engine = new ScriptedOcr( new Dictionary<int, string>
-        {
-            [ 7 ] = ocrText
-        } );
+        var engine = KantFirstPageOcr();
         var withOcr = await ImportedCoordinates( new( [ "", .. KantScan.Pages[ 1 .. ] ] ),
             new( engine, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" ) );
         Assert.Equal( withText.Coordinates, withOcr.Coordinates );
@@ -157,16 +155,12 @@ public sealed partial class ReferenceSuite
     public async Task OcrLanguageChoice()
     {
         var ct = TestContext.Current.CancellationToken;
-        var engine = new ScriptedOcr( new Dictionary<int, string>
-        {
-            [ 7 ] = KantScan.Pages[ 0 ]
-        } );
-        var ( session, workbench ) = await Workbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), engine );
+        var engine = KantFirstPageOcr();
+        var ( session, workbench ) = await OcrWorkbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), engine );
         Assert.True( workbench is { ReadsByOcr: true, OcrLanguages: "deu" } );
         var history = session.HistoryCount;
 
-        Assert.Equal( ErrorText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, "German" ), await workbench.ImportAsync( KantA.Id, " German ", ct ) );
-        Assert.True( engine.Read.Count == 0 && session.HistoryCount == history && session.Project.References.Coordinates.IsEmpty );
+        Assert.Equal( ErrorText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, "German" ), await RefusedOcrImport( session, workbench, engine, " German " ) );
 
         Assert.EndsWith( " " + ReferenceUiText.SourceCoordinatesOcrNoLanguages, await workbench.ImportAsync( KantA.Id, " ", ct ), StringComparison.Ordinal );
         var withoutOcr = session.Project.References.Coordinates.Length;
@@ -177,36 +171,99 @@ public sealed partial class ReferenceSuite
         Assert.True( session.HistoryCount == history + 2 && session.Project.References.Coordinates.Length > withoutOcr );
 
         // Nothing for OCR to read: the unreadable list is not even looked at, since no page would be read in it.
-        var ( _, complete ) = await Workbench( KantScan, engine );
+        var ( _, complete ) = await OcrWorkbench( KantScan, engine );
         Assert.False( complete.ReadsByOcr );
         Assert.DoesNotContain( "German", await complete.ImportAsync( KantA.Id, "German", ct ), StringComparison.Ordinal );
-        var ( _, unavailable ) = await Workbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), new TesseractOcr( null ) );
+        var ( _, unavailable ) = await OcrWorkbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), new TesseractOcr( null ) );
         Assert.False( unavailable.ReadsByOcr );
         Assert.Equal( [ 7 ], engine.Read );
-        return;
+    }
 
-        async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench )> Workbench( PdfTextLayer layer, IScanOcr ocr )
+    // Issue #686 (docs/design/reference-coordinates.md, "OCR for image-only scans (#686)": a language without trained data is named).
+    // Tesseract reads on in the languages it could load when another of the list has no trained data, so the missing ones are named
+    // before any page is read and the import changes nothing. An engine that cannot list its languages refuses none beforehand, which
+    // OcrLanguageChoice shows with "deu+lat"; the listing is read from what "tesseract --list-langs" prints.
+    [ Fact( DisplayName = "Scan import names the OCR languages the engine has no trained data for before it reads a page" ) ]
+    public async Task OcrLanguagesWithoutTrainedData()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var engine = KantFirstPageOcr( [ "deu", "eng", "osd" ] );
+        var ( session, workbench ) = await OcrWorkbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), engine );
+        Assert.Equal( ErrorText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesMissing, "lat, grc" ), await RefusedOcrImport( session, workbench, engine, "lat+deu+grc+lat" ) );
+
+        await workbench.ImportAsync( KantA.Id, "deu+eng", ct );
+        Assert.True( engine.Languages is [ "deu+eng" ] && !session.Project.References.Coordinates.IsEmpty );
+
+        Assert.Equal( [ "deu", "eng", "osd" ],
+            TesseractOcr.ListedLanguages( "List of available languages in \"/usr/share/tesseract-ocr/5/tessdata/\" (4):\ndeu\r\neng\nosd\nscript/Latin\n" ) );
+        Assert.Empty( TesseractOcr.ListedLanguages( "" ) );
+        Assert.Null( await new TesseractOcr( null ).InstalledLanguagesAsync( ct ) );
+    }
+
+    /// <summary>An engine that reads the first page of the Kant scan on the page image whose first byte is 7.</summary>
+    private static ScriptedOcr KantFirstPageOcr( ImmutableArray<string>? installed = null ) => new( new Dictionary<int, string>
+    {
+        [ 7 ] = KantScan.Pages[ 0 ]
+    } )
+    {
+        Installed = installed
+    };
+
+    /// <summary>The status of an import in <paramref name="languages"/> that must be refused: no page is read and nothing changes.</summary>
+    private static async Task<string> RefusedOcrImport( EditingSession session, SourceCoordinateWorkbench workbench, ScriptedOcr engine, string languages )
+    {
+        var history = session.HistoryCount;
+        var status = await workbench.ImportAsync( KantA.Id, languages, TestContext.Current.CancellationToken );
+        Assert.True( engine.Read.Count == 0 && session.HistoryCount == history && session.Project.References.Coordinates.IsEmpty );
+        return status;
+    }
+
+    /// <summary>
+    /// A session with the capture schemes and a workbench over <paramref name="layer"/> whose first page image is the byte 7 and whose
+    /// other pages have no image, read by <paramref name="ocr"/> in German unless the import states other languages.
+    /// </summary>
+    private static async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench )> OcrWorkbench( PdfTextLayer layer, IScanOcr ocr )
+    {
+        var opened = new EditingSession( new()
         {
-            var opened = new EditingSession( new()
-            {
-                After = await ReferenceBook()
-            } );
-            opened.ChangeReferences( opened.Project.References, CaptureDefinitions() );
-            return ( opened, new( opened, ScanIdentity( CaptureScanBytes ), "meiner.pdf", layer, 1 )
-            {
-                Ocr = new( ocr, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" )
-            } );
-        }
+            After = await ReferenceBook()
+        } );
+        opened.ChangeReferences( opened.Project.References, CaptureDefinitions() );
+        return ( opened, new( opened, ScanIdentity( CaptureScanBytes ), "meiner.pdf", layer, 1 )
+        {
+            Ocr = new( ocr, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" )
+        } );
     }
 
     // A real Tesseract run where the program is installed: bytes that are no image make the program fail, which the engine reports as an
     // unread page instead of throwing. Skipped where Tesseract is absent (it is not installed in the CI images yet).
-    [ Fact( DisplayName = "An installed Tesseract reports an unreadable image as an unread page" ) ]
+    // #686 ("OCR fallback for image-only scans", "scan rectangle evidence"; a language without trained data is named): the program
+    // also lists its trained data as language codes, and reads the fixture page image (Fixtures/Ocr/marker-page.png, two lines of serif
+    // print: "[A 12] Die menschliche Vernunft" and "[B 26] ihrer Erkenntnisse") from its standard input into words with their boxes.
+    [ Fact( DisplayName = "An installed Tesseract reports an unreadable image as an unread page, lists its languages and reads a page image into words" ) ]
     public async Task InstalledTesseract()
     {
+        var ct = TestContext.Current.CancellationToken;
         var engine = TesseractOcr.Installed();
         Assert.SkipUnless( engine.IsAvailable, "Tesseract is not installed in a system location." );
-        Assert.Null( await engine.RecognizeAsync( [ 0, 1, 2 ], "eng", TestContext.Current.CancellationToken ) );
+        Assert.Null( await engine.RecognizeAsync( [ 0, 1, 2 ], "eng", ct ) );
+
+        var installed = await engine.InstalledLanguagesAsync( ct );
+        Assert.NotNull( installed );
+        Assert.All( installed.Value, language => Assert.True( ScanOcrFallback.IsLanguage( language ) ) );
+        Assert.SkipUnless( installed.Value.Contains( "eng" ), "Tesseract has no English trained data." );
+
+        await using var stream = typeof( ReferenceSuite ).Assembly.GetManifestResourceStream( MarkerPageImage ) ?? throw new InvalidOperationException( MarkerPageImage );
+        await using var image = new MemoryStream();
+        await stream.CopyToAsync( image, ct );
+        var page = await engine.RecognizeAsync( [ .. image.ToArray() ], "eng", ct );
+        Assert.NotNull( page );
+        Assert.Equal( 2, page.Text.Split( '\n' ).Length );
+        Assert.StartsWith( "[A 12] Die menschliche Vernunft", page.Text, StringComparison.Ordinal );
+
+        // "Vernunft" ends the first line: right of the middle, in the upper half, about a fifth of the page wide.
+        var word = Assert.Single( page.Words, word => word.Text == "Vernunft" );
+        Assert.True( word is { Left: > 0.5 and < 0.7, Top: > 0.1 and < 0.4, Width: > 0.15 and < 0.25, Height: > 0.05 and < 0.25 } );
     }
 
     /// <summary>An OCR engine that answers from a table keyed by the first byte of the page image and records the pages it was asked to read.</summary>
@@ -217,7 +274,12 @@ public sealed partial class ReferenceSuite
         /// <summary>The languages each read was asked for, in order.</summary>
         public List<string> Languages { get; } = [];
 
+        /// <summary>The languages the engine says it has trained data for; null when it cannot say.</summary>
+        public ImmutableArray<string>? Installed { get; init; }
+
         public bool IsAvailable => true;
+
+        public Task<ImmutableArray<string>?> InstalledLanguagesAsync( CancellationToken ct = default ) => Task.FromResult( Installed );
 
         public Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default )
         {
