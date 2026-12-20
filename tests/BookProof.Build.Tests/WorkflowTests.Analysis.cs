@@ -140,7 +140,7 @@ public sealed partial class WorkflowTests
     [ Theory ]
     [ InlineData( "prebuild-quality", "prepare", "module-builds", "module-macos", "intermodule-tests", "autofix", "qodana", "inspectcode", "codeql" ) ]
     [ InlineData( "checks", "prepare", "prebuild-quality", "test", "test-macos", "browser", "qodana", "inspectcode", "codeql" ) ]
-    [ InlineData( "quality-gate", "prepare", "checks", "desktop", "prepare-release", "android", "ios" ) ]
+    [ InlineData( "quality-gate", "prepare", "checks", "desktop", "prepare-release", "android", "ios", "ios-smoke" ) ]
     [ InlineData( "release", "prepare", "prepare-release", "desktop", "quality-gate" ) ]
     public void InspectionGatesReachRelease( string job, params string[] needs )
     {
@@ -157,6 +157,27 @@ public sealed partial class WorkflowTests
                     && Field( step[ "env" ], "PACKAGES_RESULT" ) == "${{ needs.quality-gate.result }}" );
                 break;
         }
+    }
+
+    // #575, #675. Runs 2390 and 2393 lost the second simulator after the first one passed.
+    [ Fact ]
+    public void BothSimulatorFamiliesTestTheSameBundleOnSeparateRunners()
+    {
+        AssertDependencies( "ios-smoke", [ "ios" ] );
+        var smoke = Jobs[ "ios-smoke" ];
+        var strategy = smoke[ "strategy" ];
+        Assert.Equal( "false", Field( strategy, "fail-fast" ) );
+        var families = ( YamlSequenceNode ) strategy[ "matrix" ][ "family" ];
+        Assert.Equal( [ "iPhone", "iPad" ], families.Children.Select( node => node.ToString() ) );
+
+        var upload = Assert.Single( Steps( Jobs[ "ios" ] ), step => Field( step, "uses" ) == "actions/upload-artifact@v7" );
+        var download = Assert.Single( Steps( smoke ), step => Field( step, "uses" ) == "actions/download-artifact@v7" );
+        Assert.Equal( Field( upload[ "with" ], "name" ), Field( download[ "with" ], "name" ) );
+        var launch = Assert.Single( Steps( smoke ), step => Field( step, "uses" ) == "actions/github-script@v9" );
+        Assert.Equal( "${{ matrix.family }}", Field( launch[ "env" ], "BOOKPROOF_IOS_FAMILY" ) );
+        var gate = Steps( Jobs[ "quality-gate" ] ).First();
+        Assert.Equal( "${{ needs.ios-smoke.result }}", Field( gate[ "env" ], "IOS_SMOKE" ) );
+        Assert.Contains( "test \"$IOS_SMOKE\" = success", Field( gate, "run" ) );
     }
 
     private static void AssertDependencies( string job, string[] expected ) =>
