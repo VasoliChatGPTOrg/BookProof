@@ -7,8 +7,8 @@ namespace Vipl.BookProof.SourceEditing;
 /// <summary>
 /// Draws the labels a module places in a Code editor's text (#686 "inline Design/Code markers"): a tick at each place and the labels
 /// of a line after its end, or at the right edge of the view on the editor's background when the line runs past it, so the labels of
-/// a long line stay in sight. It never changes the text, the caret, the selection or the line layout, and draws nothing when it is
-/// given no marks.
+/// a long line stay in sight. Labels that would cover more than a share of the view are cut short, so they never hide their line.
+/// It never changes the text, the caret, the selection or the line layout, and draws nothing when it is given no marks.
 /// </summary>
 public sealed class SourceMarkLabels : Control
 {
@@ -50,6 +50,9 @@ public sealed class SourceMarkLabels : Control
     /// <summary>Space around a label that stands on the editor's background over the end of a long line.</summary>
     private const double LabelPadding = 4;
 
+    /// <summary>The share of the view's width the labels of one line may take; longer labels end in an ellipsis.</summary>
+    private const double LabelShare = .4;
+
     private const double TickWidth = 1.5;
 
     /// <summary>Dash pattern of the tick of an uncertain label, in pen widths.</summary>
@@ -57,6 +60,9 @@ public sealed class SourceMarkLabels : Control
 
     /// <summary>The label texts drawn by the last render, one entry per line that carries labels, for the visual checks.</summary>
     public IReadOnlyList<string> Drawn { get; private set; } = [];
+
+    /// <summary>Where the last render drew each entry of <see cref="Drawn"/>, in the view's coordinates.</summary>
+    public IReadOnlyList<Rect> DrawnBounds { get; private set; } = [];
 
     /// <summary>The ticks drawn by the last render.</summary>
     public int TicksDrawn { get; private set; }
@@ -66,12 +72,14 @@ public sealed class SourceMarkLabels : Control
         var textView = _editor.TextArea.TextView;
         TicksDrawn = 0;
         Drawn = [];
+        DrawnBounds = [];
         var shown = _marks();
         if ( shown.Count == 0 || !textView.VisualLinesValid )
             return;
 
         var brush = _ink();
         List<string> drawn = [];
+        List<Rect> bounds = [];
         foreach ( var line in textView.VisualLines )
         {
             var start = line.FirstDocumentLine.Offset;
@@ -90,20 +98,31 @@ public sealed class SourceMarkLabels : Control
                 }
 
                 var text = string.Join( SourceMark.Separator, group.Select( mark => mark.Text ) );
-                var label = new FormattedText( text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new( _editor.FontFamily ), _editor.FontSize * LabelScale, brush );
-                var lineEnd = line.GetTextLineVisualXPosition( group.Key, line.GetTextLineVisualStartColumn( group.Key ) + group.Key.Length ) - textView.ScrollOffset.X;
-                var left = Math.Min( lineEnd + LabelGap, textView.Bounds.Width - label.Width - LabelPadding );
+                FormattedText label = new( text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new( _editor.FontFamily ), _editor.FontSize * LabelScale, brush )
+                {
+                    MaxTextWidth = Math.Max( LabelGap, textView.Bounds.Width * LabelShare ),
+                    MaxLineCount = 1,
+                    Trimming = TextTrimming.CharacterEllipsis
+                };
+
+                // The line's text ends at its right extent, which is not its last character where that one is written right to left.
+                var lastColumn = line.GetTextLineVisualXPosition( group.Key, line.GetTextLineVisualStartColumn( group.Key ) + group.Key.Length );
+                var lineEnd = Math.Max( lastColumn, group.Key.Start + group.Key.WidthIncludingTrailingWhitespace ) - textView.ScrollOffset.X;
+                var left = Math.Max( LabelPadding, Math.Min( lineEnd + LabelGap, textView.Bounds.Width - label.Width - LabelPadding ) );
+                Rect place = new( left, top + ( bottom - top - label.Height ) / 2, label.Width, label.Height );
                 if ( left < lineEnd + LabelGap && _editor.Background is { } background )
                 {
                     context.FillRectangle( background, new( left - LabelPadding, top, label.Width + 2 * LabelPadding, bottom - top ) );
                 }
 
-                context.DrawText( label, new( left, top + ( bottom - top - label.Height ) / 2 ) );
+                context.DrawText( label, place.TopLeft );
+                bounds.Add( place );
                 drawn.Add( text );
             }
         }
 
         Drawn = drawn;
+        DrawnBounds = bounds;
     }
 
     private static Pen TickPen( IBrush brush, bool uncertain ) => new( brush, TickWidth )

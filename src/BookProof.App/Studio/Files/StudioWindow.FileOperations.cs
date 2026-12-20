@@ -48,7 +48,9 @@ public sealed partial class StudioWindow
         ResetAutomationPanel();
         DisposeSynchronization();
         ClearResourceInspection();
+#if BOOKPROOF_REFERENCES
         ForgetReferenceMarks();
+#endif
     }
 
     private void StopObservingFileSession()
@@ -85,10 +87,12 @@ public sealed partial class StudioWindow
         {
             QueueFind( true );
         }
+#if BOOKPROOF_REFERENCES
         if ( ReferenceInlineVisible )
         {
             RedrawReferenceMarks();
         }
+#endif
     }
 
     private string? FileCommandUnavailable( string id ) => FileRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );

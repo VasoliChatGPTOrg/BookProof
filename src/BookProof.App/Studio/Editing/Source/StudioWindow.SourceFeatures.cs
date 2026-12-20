@@ -50,7 +50,9 @@ public sealed partial class StudioWindow
 
         public IBrush AnnotationBrush( string color ) => window.AnnotationBrush( color );
 
+#if BOOKPROOF_REFERENCES
         public IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => window.ReferenceMarks( buffer );
+#endif
 
         public void ApplyGuides( TextEditor editor ) => window.ApplyCodeGuides( editor );
 
