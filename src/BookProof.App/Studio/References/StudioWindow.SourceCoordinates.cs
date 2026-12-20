@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     /// opens its scan page and its anchored text in Code, while the book, scan and reference systems are those it was chosen from.
     /// Pages without a text layer are offered to OCR (#686): the scan's own bytes are rendered page by page off the UI thread, and the
     /// languages the dialog starts from are those of the revision's declared language. The dialog can add a label at the caret the
-    /// active document has when it opens, on either side.
+    /// active document has when it opens, on either side. A label whose rectangle on the scan page is recorded is shown with it.
     /// </summary>
     private async Task ShowSourceCoordinatesAsync()
     {
@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
 
         var message = await workbench.ShowAsync( id,
             () => _closed ? null : Session,
-            page => PdfPages.SetLivePdfPageAsync( page, false ),
+            ( page, region ) => PdfPages.ShowLabelEvidenceAsync( page, region is null ? null : new Rect( region.Left, region.Top, region.Width, region.Height ) ),
             RevealReferenceRangeAsync );
         if ( message is not null )
         {

@@ -12,13 +12,40 @@ public sealed partial class PdfPagePresenter
     private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
         region.Page == Session.Project.PdfPage && region.IsValid( Scan.PageCount ) && string.Equals( region.SourceHash, Scan.Identity, StringComparison.OrdinalIgnoreCase ) );
 
+    /// <summary>The rectangle of a scan page where a reference label was read, shown while that page of that scan is displayed.</summary>
+    private ( string Scan, int Page, Rect Fractions )? _labelEvidence;
+
+    /// <summary>
+    /// Shows <paramref name="page"/> with the rectangle where a reference label was read on it, given as fractions of the page (0 at the
+    /// left and top, 1 at the right and bottom); null, or a rectangle that is empty or not inside the page, shows the page without one.
+    /// The rectangle is only shown: nothing is stored, and it goes when another page or scan is displayed.
+    /// </summary>
+    public async Task ShowLabelEvidenceAsync( int page, Rect? fractions )
+    {
+        _labelEvidence = null;
+        await SetLivePdfPageAsync( page, synchronize: false );
+        if ( fractions is { Width: > 0, Height: > 0 } rectangle && new Rect( 0, 0, 1, 1 ).Contains( rectangle ) && Scan.Identity is { } identity && Session.Project.PdfPage == page )
+        {
+            _labelEvidence = ( identity, page, rectangle );
+        }
+
+        UpdatePdfReferenceRegion();
+    }
+
     private void UpdatePdfReferenceRegion()
     {
         UpdatePdfInspector();
+        if ( _labelEvidence is { } evidence && ( evidence.Page != Session.Project.PdfPage || evidence.Scan != Scan.Identity ) )
+        {
+            _labelEvidence = null;
+        }
+
         if ( DisplayedImage is not PdfReferenceImage image )
             return;
         image.Region = DisplayedPdfRegion;
+        image.LabelEvidence = _labelEvidence?.Fractions;
         var help = ControlsText.Format( PdfEvidenceText.ReadOnlyPdfPageHelp, Session.Project.PdfPage ) + ( image.Region is null ? PdfEvidenceText.NoPdfRegionHelp : PdfEvidenceText.PdfRegionHelp );
+        help += image.LabelEvidence is null ? "" : PdfEvidenceText.PdfLabelEvidenceHelp;
         help += ControlsText.Format( PdfEvidenceText.PdfAppearanceHelpSuffix, State.PdfView.NightColors ? PdfEvidenceText.PdfNightColorsHelp : PdfEvidenceText.PdfOriginalColors );
         Describe( image, help, help );
     }

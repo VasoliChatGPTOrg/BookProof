@@ -86,7 +86,7 @@ public sealed partial class ReferenceSuite
         var revealed = false;
         var status = await workbench.ShowAsync( target.Id,
             () => active,
-            page =>
+            ( page, _ ) =>
         {
             Assert.Equal( 3, page );
             session.ShowPdfPage( page );
@@ -111,7 +111,7 @@ public sealed partial class ReferenceSuite
         var library = session.Project.References;
         var message = await workbench.ShowAsync( target.Id,
             () => session,
-            page =>
+            ( page, _ ) =>
         {
             session.ShowPdfPage( page );
             return Task.CompletedTask;

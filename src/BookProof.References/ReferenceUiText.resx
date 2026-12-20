@@ -1014,6 +1014,9 @@
   <data name="EditionComparisonColocatedBasis" xml:space="preserve">
     <value>Both labels stand at the same place in the text.</value>
   </data>
+  <data name="SourceCoordinatesRegion" xml:space="preserve">
+    <value>rectangle on the scan page recorded</value>
+  </data>
   <data name="SourceCoordinatesOcrPages" xml:space="preserve">
     <value>OCR read {0} pages without a text layer; {1} could not be read.</value>
   </data>

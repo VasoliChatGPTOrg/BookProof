@@ -88,7 +88,8 @@ public static class ReferenceCapture
                     Scan = scan,
                     PdfPage = marker.PdfPage,
                     PrintedPage = marker.PrintedPage,
-                    Evidence = marker.Evidence
+                    Evidence = marker.Evidence,
+                    Region = marker.Region
                 }
             };
             coordinates.Add( added );

@@ -1015,6 +1015,9 @@
   <data name="EditionComparisonColocatedBasis" xml:space="preserve">
     <value>Обе ознаке стоје на истом месту у тексту.</value>
   </data>
+  <data name="SourceCoordinatesRegion" xml:space="preserve">
+    <value>правоугаоник на страни скена забележен</value>
+  </data>
   <data name="SourceCoordinatesOcrPages" xml:space="preserve">
     <value>OCR је прочитао {0} страна без текстуалног слоја; {1} није могло да се прочита.</value>
   </data>

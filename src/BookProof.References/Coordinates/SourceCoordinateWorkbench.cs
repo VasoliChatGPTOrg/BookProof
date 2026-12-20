@@ -52,11 +52,12 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// <summary>
     /// A page change can notify other editors and replace the chosen marker before text is revealed.
     /// Each asynchronous step must still belong to the same view, books, scan and reference library. The anchored text is revealed on
-    /// the coordinate's own side: a label of the original (#686) is shown in the original, never looked up in the revision.
+    /// the coordinate's own side: a label of the original (#686) is shown in the original, never looked up in the revision. The scan
+    /// page is shown with the rectangle where the label was read on it, when its provenance records one (#686).
     /// </summary>
     public async Task<string?> ShowAsync( Guid id,
         Func<EditingSession?> currentSession,
-        Func<int, Task> showPage,
+        Func<int, ReferenceScanRegion?, Task> showPage,
         Func<BookSide, ( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText )
     {
         var library = Library;
@@ -67,7 +68,7 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
         if ( coordinate.Provenance is { PdfPage: { } target } provenance && provenance.ScanOf( scan ) == ReferenceEvidenceScan.Current )
         {
             page = target;
-            await showPage( target );
+            await showPage( target, provenance.Region );
             if ( !Current() )
                 return Stale();
         }
@@ -161,13 +162,19 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
         if ( await OcrLanguageRefusalAsync( languages, ct ) is { } refusal )
             return refusal;
 
-        var ( layer, ocrStatus ) = await TextLayerAsync( languages, ct );
+        var ( layer, recognized, ocrStatus ) = await TextLayerAsync( languages, ct );
         if ( layer is not { HasText: true } )
             return string.Join( " ", new[] { ReferenceUiText.SourceCoordinatesNoText, ocrStatus }.Where( part => part.Length > 0 ) );
 
         var current = Library;
         var source = ReferenceCapture.SourceTitled( current, scanName ) ?? definition.Source;
-        var result = await Task.Run( () => ReferenceCapture.Import( current, revision, ScanMarkerReader.Read( layer, definition, ct ).Markers, scan, source, ct ), ct );
+        var result = await Task.Run( () => ReferenceCapture.Import( current,
+            revision,
+            ScanMarkerRegions.Locate( ScanMarkerReader.Read( layer, definition, ct ).Markers, recognized ),
+            scan,
+            source,
+            ct ),
+            ct );
         return Commit( current,
             result.Library,
             () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesImported,
@@ -198,17 +205,19 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     /// <summary>
     /// The text layer to read markers from, with pages that have none read by <see cref="Ocr"/> in <paramref name="languages"/> where it
-    /// is given and available, and the status of that reading (empty when there was nothing for OCR to read).
+    /// is given and available, the pages OCR read with their word boxes (none where it read nothing) and the status of that reading
+    /// (empty when there was nothing for OCR to read).
     /// </summary>
-    private async Task<( PdfTextLayer? Layer, string Status )> TextLayerAsync( string languages, CancellationToken ct )
+    private async Task<( PdfTextLayer? Layer, ImmutableArray<OcrPage?> Recognized, string Status )> TextLayerAsync( string languages, CancellationToken ct )
     {
         if ( text is null || Ocr is null || !ReadsByOcr )
-            return ( text, text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
+            return ( text, [], text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
         if ( languages.Length == 0 )
-            return ( text, ReferenceUiText.SourceCoordinatesOcrNoLanguages );
+            return ( text, [], ReferenceUiText.SourceCoordinatesOcrNoLanguages );
 
         var read = await ScanOcrFallback.CompleteAsync( text, Ocr.PageImage, Ocr.Engine, languages, ct );
-        return ( read.Layer, ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
+        return ( read.Layer, read.Recognized,
+            ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
     }
 
     public string Verify( ReferenceCoordinate coordinate ) => Commit( Library, library => ReferenceCapture.Verify( library, coordinate.Id ),
@@ -328,7 +337,7 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     /// <summary>
     /// The label with its other readings, its certainty, the original when it is a label of that side, the scan page and printed page
-    /// it was read on with the exact text read when that differs, and its place in the text.
+    /// it was read on, whether its rectangle on that page is recorded, the exact text read when that differs, and its place in the text.
     /// </summary>
     private string Describe( ReferenceScheme scheme, ReferenceCoordinateState state )
     {
@@ -349,6 +358,10 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
         }
 
         parts.Add( provenance?.PdfPage is { } page ? ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, page ) : ReferenceUiText.SourceCoordinatesNoScanPage );
+        if ( provenance?.Region is not null )
+        {
+            parts.Add( ReferenceUiText.SourceCoordinatesRegion );
+        }
         if ( provenance?.PdfPage is not null )
         {
             parts.Add( provenance.PrintedPage is { } printed ? ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPrinted, printed ) : ReferenceUiText.SourceCoordinatesNoPrinted );

@@ -199,6 +199,9 @@
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Original scan colors</value>
   </data>
+  <data name="PdfLabelEvidenceHelp" xml:space="preserve">
+    <value> The dashed rectangle marks where the shown reference label was read.</value>
+  </data>
   <data name="PdfRegionHelp" xml:space="preserve">
     <value>Manual reference rectangle. This does not mark any change verified.</value>
   </data>

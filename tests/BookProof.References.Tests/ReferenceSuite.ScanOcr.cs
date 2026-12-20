@@ -200,13 +200,17 @@ public sealed partial class ReferenceSuite
         Assert.Null( await new TesseractOcr( null ).InstalledLanguagesAsync( ct ) );
     }
 
-    /// <summary>An engine that reads the first page of the Kant scan on the page image whose first byte is 7.</summary>
-    private static ScriptedOcr KantFirstPageOcr( ImmutableArray<string>? installed = null ) => new( new Dictionary<int, string>
+    /// <summary>
+    /// An engine that reads the first page of the Kant scan on the page image whose first byte is 7, with the word boxes of
+    /// <see cref="LaidOut"/> when <paramref name="laidOut"/> is set.
+    /// </summary>
+    private static ScriptedOcr KantFirstPageOcr( ImmutableArray<string>? installed = null, bool laidOut = false ) => new( new Dictionary<int, string>
     {
         [ 7 ] = KantScan.Pages[ 0 ]
     } )
     {
-        Installed = installed
+        Installed = installed,
+        ReadsWordBoxes = laidOut
     };
 
     /// <summary>The status of an import in <paramref name="languages"/> that must be refused: no page is read and nothing changes.</summary>
@@ -277,6 +281,9 @@ public sealed partial class ReferenceSuite
         /// <summary>The languages the engine says it has trained data for; null when it cannot say.</summary>
         public ImmutableArray<string>? Installed { get; init; }
 
+        /// <summary>Whether a page is read with the word boxes of <see cref="LaidOut"/> instead of without words.</summary>
+        public bool ReadsWordBoxes { get; init; }
+
         public bool IsAvailable => true;
 
         public Task<ImmutableArray<string>?> InstalledLanguagesAsync( CancellationToken ct = default ) => Task.FromResult( Installed );
@@ -285,7 +292,7 @@ public sealed partial class ReferenceSuite
         {
             Read.Add( image[ 0 ] );
             Languages.Add( languages );
-            return Task.FromResult( pages.TryGetValue( image[ 0 ], out var text ) ? new OcrPage( text, [] ) : null );
+            return Task.FromResult( !pages.TryGetValue( image[ 0 ], out var text ) ? null : ReadsWordBoxes ? LaidOut( text ) : new OcrPage( text, [] ) );
         }
     }
 }

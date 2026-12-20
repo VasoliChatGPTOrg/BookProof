@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Vipl.BookProof.App.Tests;
@@ -16,13 +17,8 @@ internal sealed partial class GuiSuite
         () =>
     {
         ScriptedScanOcr engine = new( string.Join( "\n", CoordinateScanPages[ 0 ] ) );
-        var studio = OpenComposedStudio( services => services.AddSingleton<IScanOcr>( engine ) );
-        var book = Sample( "revision.epub" );
-        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", CoordinateSource ) );
-        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
         var pdf = TextLayerPdf( [ [], .. CoordinateScanPages[ 1 .. ] ] );
-        Pump( studio.LoadLivePdfAsync( pdf, CoordinateScanName ) );
-        Pump( () => studio.PdfTextTask );
+        var studio = OpenCoordinateScan( pdf, engine );
         var session = studio.Session;
 
         // The sample revision declares English, so the offered languages are Tesseract's code for it; the renderer answers with a PNG
@@ -81,13 +77,87 @@ internal sealed partial class GuiSuite
         string[] Labels() => [ .. session.Project.References.Coordinates.Select( coordinate => coordinate.Label.Values[ 0 ] ) ];
     } );
 
+    // Issue #686 ("Implement scan rectangle evidence"; docs/design/reference-coordinates.md, "Scan rectangle evidence (#686)"). The
+    // scan is a real PDF whose second page has no text layer; OCR reads it with a box for every word. The label read there records the
+    // rectangle of its words, and choosing it in the dialog opens its scan page with that rectangle marked in the scan view, as an
+    // outline that is only shown: no Undo step, no change to the scan bytes or the manual reference rectangle. The mark goes with the
+    // page, so another page, and the same page opened again, show none.
+    private void SourceCoordinateRegionChecks() => Test( "Source coordinates mark the rectangle where OCR read a label on its scan page",
+        () =>
+    {
+        ScriptedScanOcr engine = new( string.Join( "\n", CoordinateScanPages[ 1 ] ) )
+        {
+            Words = [ new( "13", 0.45, 0.05, 0.05, 0.02, null ),
+                new( "A", 0.1, 0.12, 0.02, 0.02, null ),
+                new( "34l", 0.13, 0.12, 0.05, 0.02, null ),
+                .. CoordinateScanPages[ 1 ][ 1 ].Split( ' ' ).Skip( 2 ).Select( ( word, index ) => new OcrWord( word, 0.2 + 0.06 * index, 0.12, 0.05, 0.02, null ) ) ]
+        };
+        var pdf = TextLayerPdf( [ CoordinateScanPages[ 0 ], [], .. CoordinateScanPages[ 2 .. ] ] );
+        var studio = OpenCoordinateScan( pdf, engine );
+        var session = studio.Session;
+        var workbench = OfferedWorkbench( studio );
+        workbench.Define( "Kant A", "A" );
+        Pump( workbench.ImportAsync( workbench.Schemes.Single().Id, "eng" ) );
+        var target = session.Project.References.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 2 );
+        ReferenceScanRegion expected = new( 0.1, 0.12, 0.08, 0.02 );
+        Check( target.Provenance?.Region == expected && session.Project.References.Coordinates.Count( coordinate => coordinate.Provenance?.Region is not null ) == 1,
+            "The label OCR read did not record the rectangle of its words: " + target.Provenance?.Region );
+        Check( workbench.Rows( target.Scheme ).Single( row => row.State.Coordinate.Id == target.Id ).Text.Contains( ReferenceUiText.SourceCoordinatesRegion, StringComparison.Ordinal ),
+            "The label's row does not state its recorded rectangle" );
+        Execute( studio, "three-way", "sync-manual" );
+        studio.UpdateLayout();
+        var history = session.HistoryCount;
+        Check( session.Project.PdfPage == 1 && Image() is { LabelEvidence: null }, "A rectangle was marked before a label was shown" );
+
+        OfferedWorkbench( studio, target.Id );
+        studio.UpdateLayout();
+        var image = Image();
+        var bounds = image.LabelEvidenceBounds;
+        Check( session.Project.PdfPage == 2 && image.LabelEvidence == new Rect( expected.Left, expected.Top, expected.Width, expected.Height ),
+            "The label's scan page was not opened with its rectangle: " + image.LabelEvidence );
+        Check( bounds is { Width: > 0, Height: > 0 } && new Rect( image.Bounds.Size ).Contains( bounds ) &&
+            Math.Abs( bounds.X - expected.Left * image.Bounds.Width ) < 0.5 && Math.Abs( bounds.Width - expected.Width * image.Bounds.Width ) < 0.5,
+            "The rectangle is not drawn where the label stands on the page: " + bounds );
+        Check( image.Region is null && session.Project.PdfRegions.Count == 0 && session.HistoryCount == history && session.Project.PdfContent.SequenceEqual( pdf ),
+            "Showing the rectangle changed the project" );
+        Check( AutomationProperties.GetHelpText( image )?.Contains( PdfEvidenceText.PdfLabelEvidenceHelp, StringComparison.Ordinal ) == true,
+            "The scan view does not describe the marked rectangle" );
+        SaveCapture( studio, "source-coordinates-scan-rectangle.png" );
+
+        Execute( studio, "pdf-previous" );
+        Check( session.Project.PdfPage == 1 && Image() is { LabelEvidence: null }, "The rectangle stayed on another page" );
+        Execute( studio, "pdf-next" );
+        Check( session.Project.PdfPage == 2 && Image() is { LabelEvidence: null }, "The rectangle returned without the label being shown again" );
+        studio.CloseTestSession();
+        return;
+
+        PdfReferenceImage Image() => studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
+    } );
+
     /// <summary>
-    /// An OCR engine that reads the same text on every page image and records, for each request, whether the image is a PNG and the
-    /// languages it was asked to read in.
+    /// The fixture revision in a studio composed with <paramref name="engine"/> as its OCR engine, with the scan loaded and its text
+    /// layer read.
+    /// </summary>
+    private StudioWindow OpenCoordinateScan( byte[] pdf, IScanOcr engine )
+    {
+        var studio = OpenComposedStudio( services => services.AddSingleton( engine ) );
+        var book = Sample( "revision.epub" );
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", CoordinateSource ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        Pump( studio.LoadLivePdfAsync( pdf, CoordinateScanName ) );
+        Pump( () => studio.PdfTextTask );
+        return studio;
+    }
+
+    /// <summary>
+    /// An OCR engine that reads the same text, with the same word boxes, on every page image and records, for each request, whether the
+    /// image is a PNG and the languages it was asked to read in.
     /// </summary>
     private sealed class ScriptedScanOcr( string text ) : IScanOcr
     {
         public bool IsAvailable { get; set; } = true;
+
+        public ImmutableArray<OcrWord> Words { get; init; } = [];
 
         public List<( bool Png, string Languages )> Requests { get; } = [];
 
@@ -96,7 +166,7 @@ internal sealed partial class GuiSuite
         public Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default )
         {
             Requests.Add( ( image.AsSpan().StartsWith( PngSignature ), languages ) );
-            return Task.FromResult<OcrPage?>( new( text, [] ) );
+            return Task.FromResult<OcrPage?>( new( text, Words ) );
         }
     }
 }

@@ -105,6 +105,9 @@ library order. The same library always writes the same bytes. Format version 1 i
 optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`;
 version 4 (#686) adds the optional `identifier` of a source. A version 3 entry is read as version 4 without identifiers, and a version 1,
 2 or 3 entry that writes an `identifier` is refused as invalid rather than adopted.
+Version 5 (#686) adds the optional `region` of a provenance: the scan rectangle of a label as `left`, `top`, `width` and `height`,
+fractions of the page. A version 4 entry is read as version 5 without rectangles, an earlier entry that writes a `region` is refused,
+and so is a rectangle that is empty, reaches outside the page or stands in a provenance without a physical page.
 A version 1 or 2 entry is read as version 3, every coordinate on the revision (the only text an anchor could name then) and no
 correspondence, and written as version 3; a version 1 entry with a `provenance` member, and a version 1 or 2 entry with a `side` or
 `correspondences` member, is refused as invalid rather than adopted. `schemaVersion` is read first,
@@ -230,7 +233,24 @@ worse text. `IScanOcr.InstalledLanguagesAsync` states the engine's languages (`t
 ones of the request that are not among them, and the import is refused with their names and changes nothing; the reader installs the
 data, changes the list or clears it. Where Tesseract is installed, a test runs the real program: it lists its languages and reads a
 fixture page image from standard input into words with their boxes. Still open under #686: Tesseract in the CI images (that test is
-skipped without it) and the scan rectangle of a captured label in the scan view.
+skipped without it).
+
+### Scan rectangle evidence (#686)
+
+A label read by OCR records where it stands on the page. `ScanMarkerRegions.Locate` gives each marker of a page OCR read the rectangle
+of its evidence: the boxes of the words the exact text read stands in, joined, as fractions of the page to four decimals
+(`ReferenceScanRegion`). It is recorded only when that text stands at exactly one place on the page, bounded by characters that are
+neither letters nor digits; evidence that is repeated or not found gets no rectangle rather than a guessed one, an inferred label has
+no evidence to locate, and a page with a text layer of its own has no word boxes, so its labels have none. Import copies the rectangle
+into the label's provenance (`ReferenceProvenance.Region`, stored from version 5), where a correction keeps it with the evidence.
+
+The dialog's row of such a label says that its rectangle is recorded. Showing the label opens its scan page with the rectangle marked:
+`SourceCoordinateWorkbench.ShowAsync` gives the page and the rectangle to the host, and `PdfPagePresenter.ShowLabelEvidenceAsync`
+draws it on the single-page scan image as a dashed outline just outside the words, described in the image's help text. The mark is
+only shown: it is no Undo step, it does not touch the manual reference rectangle of #189 or the scan bytes, and it goes when another
+page or scan is displayed. The continuous scan view and the inspector preview do not draw it. Not yet covered: a rectangle for a label
+on a page with a text layer (the text layer is read without character boxes), drawing or correcting a rectangle by hand, and bringing
+the rectangle into view when the page is zoomed in.
 
 ## Navigation and export (#608)
 
@@ -387,9 +407,9 @@ step), and shows the selected match in its own pane or each source's target in i
 
 ## Follow-ups
 
-- **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page shown
-  as evidence in the scan view, and a docked panel instead of the dialog. The caret, the page-break markers already in the book and
-  OCR of a scan without a text layer are covered under #686 (above).
+- **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
+  The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
+  OCR, shown as evidence in the scan view, are covered under #686 (above).
 - **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, a persisted status choice, export from the
   browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
   exported markers back into coordinates (they are read as markers only).
