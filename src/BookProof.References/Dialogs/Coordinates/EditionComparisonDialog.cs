@@ -7,17 +7,19 @@ namespace Vipl.BookProof.References;
 /// schemes, the sources to compare (two or three, or one to check its correspondences) and the locator; each equivalent locator is
 /// listed per source with its exact, ambiguous, incomplete, unplaced, missing or conflicting match and, for a confirmed correspondence,
 /// its basis. The reader confirms a correspondence with a locator of another scheme and its basis, or removes the selected one, each one
-/// Undo step. The dialog closes with the matches to show, each in its own pane, or with nothing.
+/// Undo step. Labels of other schemes that stand where the compared locator stands are offered under the comparison and confirmed with
+/// one button (#686); nothing records them without it. The dialog closes with the matches to show, each in its own pane, or with nothing.
 /// </summary>
 public sealed class EditionComparisonDialog : ReferenceSchemeDialog
 {
     private readonly EditionComparisonWorkbench _workbench;
     private readonly ComboBox _schemes, _targetSchemes;
-    private readonly TextBox _locator;
+    private readonly TextBox _locator, _basis;
     private readonly ListBox _results;
+    private readonly ComboBox _colocated;
     private readonly TextBlock _summary, _status;
     private readonly Dictionary<ReferenceWitnessKind, CheckBox> _sources = [];
-    private readonly Button _show, _showAll, _confirm, _remove;
+    private readonly Button _show, _showAll, _confirm, _remove, _confirmColocated;
 
     public EditionComparisonDialog( string title, EditionComparisonWorkbench workbench )
     {
@@ -47,8 +49,13 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         compare.IsDefault = true;
         _targetSchemes = SchemeField( "EditionComparisonTargetScheme", workbench.Schemes, false, ReferenceUiText.EditionComparisonTargetScheme );
         var target = Forms.TextField( "EditionComparisonTarget", "", ReferenceUiText.EditionComparisonTarget );
-        var basis = Forms.TextField( "EditionComparisonBasis", "", ReferenceUiText.EditionComparisonBasis );
-        _confirm = Forms.ActionButton( "EditionComparisonConfirm", ReferenceUiText.EditionComparisonConfirm, () => Change( row => _workbench.Confirm( row.Comparison.Query, TargetScheme, target.Text ?? "", basis.Text ?? "" ) ) );
+        _basis = Forms.TextField( "EditionComparisonBasis", "", ReferenceUiText.EditionComparisonBasis );
+        _confirm = Forms.ActionButton( "EditionComparisonConfirm", ReferenceUiText.EditionComparisonConfirm, () => Change( row => _workbench.Confirm( row.Comparison.Query, TargetScheme, target.Text ?? "", _basis.Text ?? "" ) ) );
+        _colocated = Forms.Register( "EditionComparisonColocated", new ComboBox
+        {
+            PlaceholderText = ReferenceUiText.EditionComparisonNoColocated
+        }, ReferenceUiText.EditionComparisonColocated );
+        _confirmColocated = Forms.ActionButton( "EditionComparisonConfirmColocated", ReferenceUiText.EditionComparisonConfirmColocated, ConfirmColocated );
         _remove = Forms.ActionButton( "EditionComparisonRemove",
             ReferenceUiText.EditionComparisonRemove,
             () => Change( row => row.Equivalent.Correspondence is { } correspondence ? _workbench.Remove( correspondence ) : "" ) );
@@ -67,10 +74,17 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
             {
                 Text = ReferenceUiText.EditionComparisonBasis
             },
-            basis,
+            _basis,
             Row( _confirm, _remove ),
             _show );
-        var body = HeadedPanes( "EditionComparison.Columns", StudioClasses.EditionComparison, ( ReferenceUiText.ReferenceLocatorResults, _results ),
+        var results = new Grid
+        {
+            RowDefinitions = new( "*,Auto" ),
+            Classes = { StudioClasses.EditionComparison }
+        };
+        results.Children.Add( _results );
+        Place( results, Row( _colocated, _confirmColocated ), 1 );
+        var body = HeadedPanes( "EditionComparison.Columns", StudioClasses.EditionComparison, ( ReferenceUiText.ReferenceLocatorResults, results ),
             ( ReferenceUiText.EditionComparisonCorrespondence, correspondence ) );
         Content = ChoiceForm(
             [
@@ -89,7 +103,8 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
             body,
             _showAll,
             close );
-        _results.SelectionChanged += ( _, _ ) => UpdateActions();
+        _results.SelectionChanged += ( _, _ ) => OfferColocated();
+        _colocated.SelectionChanged += ( _, _ ) => UpdateActions();
         UpdateActions();
     }
 
@@ -126,7 +141,33 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         _results.ItemsSource = rows;
         _results.SelectedItem = rows.FirstOrDefault( row => row.Match.Navigable );
         Report( _summary, summary );
+        OfferColocated();
+    }
+
+    /// <summary>
+    /// Lists the labels of other schemes that stand where the compared locator stands, the first one chosen. The list is replaced only
+    /// when the offer changed, so choosing another row of the same comparison keeps the reader's choice.
+    /// </summary>
+    private void OfferColocated()
+    {
+        var offered = Compared is { } comparison ? _workbench.Colocated( comparison.Query ) : [];
+        if ( !offered.SequenceEqual( _colocated.Items.OfType<EditionColocatedPair>() ) )
+        {
+            _colocated.ItemsSource = offered;
+            _colocated.SelectedIndex = offered.IsEmpty ? - 1 : 0;
+        }
+
         UpdateActions();
+    }
+
+    /// <summary>Confirms the chosen pair with the basis written in the form, or as standing at one place, and compares again.</summary>
+    private void ConfirmColocated()
+    {
+        if ( _colocated.SelectedItem is not EditionColocatedPair pair )
+            return;
+
+        Report( _status, _workbench.ConfirmColocated( pair.From, pair.To, _basis.Text ?? "" ) );
+        Start();
     }
 
     /// <summary>Applies a correspondence change for the chosen row and compares again, so the list shows at once what it changed.</summary>
@@ -148,6 +189,7 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         _showAll.IsEnabled = Compared is { } comparison && comparison.Witnesses.Any( witness => comparison.Target( witness ) is not null );
         _confirm.IsEnabled = Chosen is not null;
         _remove.IsEnabled = Chosen?.Equivalent.Correspondence is not null;
+        _confirmColocated.IsEnabled = _colocated.SelectedItem is EditionColocatedPair;
     }
 
     private static void Report( TextBlock target, string text )

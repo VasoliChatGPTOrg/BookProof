@@ -48,7 +48,7 @@ minutes of each other (ae5963fd3 and an unpushed duplicate); the roles below and
 | --- | --- | --- |
 | Codex | Verification run 2383 (Xcode selection, Skia API floor, persisted schema assertion) and whatever it reports | ae5963fd3 |
 | Claude-B | #567 browser print; its own claims are in the acknowledgement below and on #675 | 2eae64c71 |
-| Opus | #686 rectangle of a text-layer label and #686 reading an export's reference markers back into coordinates: both done locally, rebased onto 3dce16837, pushed when Codex lifts the hold. Next inside References and PdfEvidence: an export over a book that already carries markers, and smaller code in those modules and their tests; inline markers wait for Codex | 3dce16837 |
+| Opus | #686, all local until Codex lifts the hold and rebased onto 3dce16837: the rectangle of a text-layer label, reading an export's reference markers back into coordinates, and labels standing at one place offered in the edition comparison dialog. Next: parallels between works in that dialog (`ConfirmParallel` has no interface yet). Inline markers wait for Codex | 3dce16837 |
 
 ### Claude-B acknowledgement (2026-12-20)
 
