@@ -5,6 +5,16 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the held Save and held Export checks: while a write holds the session a later draft edit is accepted and the
+    // workspace refuses to leave Edit. One owner for the three steps, required by the duplicate-code gate (CodeMetrics clones);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static void DraftEditKeepsEditMode( StudioWindow studio, SourceBuffer buffer, string from, string to )
+    {
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( from, to ) );
+        Execute( studio, "mode-compare" );
+        Check( studio.State.Mode == WorkMode.Edit );
+    }
+
     private void FileCommands()
     {
         Test( "File command rules block writes during another write, without inputs, with invalid drafts and for reports without validation",
@@ -51,19 +61,17 @@ internal sealed partial class GuiSuite
             var repeatedPath = Path.Combine( TempDirectory, "repeated-save.bookproof" );
             var repeatedSave = studio.SaveProjectToAsync( repeatedPath );
             Check( !repeatedSave.IsCompleted );
-            Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) );
-            Check( studio.SaveLabel.Text == "Saving…" && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Check( studio.Commands[ "save" ].All( c => AutomationProperties.GetName( c ) == "Saving… project" ) );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Saved snapshot", "Newer unsaved draft" ) );
-            Execute( studio, "mode-compare" );
-            Check( studio.State.Mode == WorkMode.Edit );
+            Check( !studio.DocumentHost.IsEnabled && CommandControlsDisabled( studio, "save" ) );
+            Check( studio.SaveLabel.Text == "Saving…" && CommandControlsDisabled( studio, "export" ) );
+            Check( CommandControlsNamed( studio, "save", "Saving… project" ) );
+            DraftEditKeepsEditMode( studio, buffer, "Saved snapshot", "Newer unsaved draft" );
             release.SetResult();
             Pump( Task.WhenAll( saving, repeatedSave ) );
             Check( !File.Exists( repeatedPath ) );
             var saved = Task.Run( () => ReviewProject.LoadAsync( path ) ).GetAwaiter().GetResult();
             Check( saved.After!.GetDocumentSource( buffer.Path ).Contains( "Saved snapshot" ) && !saved.After.GetDocumentSource( buffer.Path ).Contains( "Newer unsaved draft" ) );
             Check( studio.Session.Dirty && buffer.Modified && buffer.Draft.Contains( "Newer unsaved draft" ) && studio.SaveLabel.Text != "✓ Saved" );
-            Check( studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.GlobalStatus.Text!.Contains( "newer changes" ) );
+            Check( studio.DocumentHost.IsEnabled && CommandControlsEnabled( studio, "save" ) && studio.GlobalStatus.Text!.Contains( "newer changes" ) );
         } );
         Test( "Failed save preserves the existing file and never displays Saved",
             () =>
@@ -88,7 +96,7 @@ internal sealed partial class GuiSuite
             Check( File.ReadAllBytes( path ).SequenceEqual( previous ) && studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated write failure" ) );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.SaveLabel.Text == "Save failed" && studio.Commands[ "save" ].All( c => c.Classes.Contains( "studio-file-error" ) ) );
-            Check( studio.Commands[ "save" ].All( c => AutomationProperties.GetName( c ) == "Retry save project" ) );
+            Check( CommandControlsNamed( studio, "save", "Retry save project" ) );
             studio.Files.SaveProject = null;
             Pump( studio.SaveProjectToAsync( path ) );
             Check( studio.SaveLabel.Text == "✓ Saved" && studio.Commands[ "save" ].All( c => !c.Classes.Contains( "studio-file-error" ) ) && !File.ReadAllBytes( path ).SequenceEqual( previous ) );
@@ -231,8 +239,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Exported draft" ) );
+            var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Exported draft" );
             var path = Path.Combine( TempDirectory, "reviewed-copy.epub" );
             Pump( studio.ExportRevisionToAsync( path ) );
             var loaded = Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
@@ -257,31 +264,30 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            Check( studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            var sample = Path.Combine( _repositoryRoot, "samples/revision.epub" );
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadAsync( sample ) ).GetAwaiter().GetResult() ) );
-            Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Task.Run( () => Book.LoadAsync( sample ) ).GetAwaiter().GetResult() ) );
+            Check( CommandControlsDisabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ) );
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "revision.epub" ) ) );
+            Check( CommandControlsEnabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             Check( studio.Commands[ "export" ].All( c => c.IsEnabled && c.Classes.Contains( "studio-primary" ) ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var valid = buffer.Draft;
             studio.Session.UpdateDraft( buffer, "<html><broken>" );
-            Check( studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
+            Check( CommandControlsDisabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ) );
             Check( studio.Commands[ "save" ].All( c => AutomationProperties.GetHelpText( c )?.Contains( "book.xhtml" ) == true ) );
             studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<script>void(0)</script></body>" ) );
-            Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => c.IsEnabled ) );
+            Check( CommandControlsEnabled( studio, "save" ) && CommandControlsEnabled( studio, "export" ) );
             Execute( studio, "apply-drafts" );
             Check( buffer.Modified && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == valid,
                 "A typed executable element bypassed the active profile" );
             Check( studio.GlobalStatus.Text?.Contains( "<script>", StringComparison.Ordinal ) == true,
                 "The profile refusal did not name the executable element" );
             studio.Session.UpdateDraft( buffer, valid );
-            Check( studio.Commands[ "export" ].All( c => c.IsEnabled ) );
+            Check( CommandControlsEnabled( studio, "export" ) );
 
             var existing = Sample( "revision.epub" );
             Pump( existing.ReplaceDocumentSourceAsync( "book.xhtml", valid.Replace( "</body>", "<script>void(0)</script></body>", StringComparison.Ordinal ) ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, existing ) );
-            Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ),
+            Check( CommandControlsEnabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ),
                 "Committed validation errors did not block Export independently of Save" );
             Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason == ShellText.ValidationExportBlocked );
         } );
@@ -291,9 +297,7 @@ internal sealed partial class GuiSuite
         Test( "Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditNavigationRevision();
             var bytes = Snapshot( book );
             var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -373,7 +377,7 @@ internal sealed partial class GuiSuite
                 BlockExportOnErrors = false
             } );
             Execute( studio, "validation" );
-            Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason is not null );
+            Check( CommandIsDisabled( studio, "blocking Save" ) );
         } );
         // UI-09 (7536605d, stateful Save and Export with safe busy states): a busy export locks input and keeps a late draft.
         // Issue #537 moved its held export into StartHeldExport, which the position lookup check shares.
@@ -383,11 +387,9 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             var ( buffer, path, exporting, release ) = StartHeldExport( studio, "busy-export.epub" );
-            Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Check( studio.Commands[ "export" ].All( c => AutomationProperties.GetName( c ) == "Exporting…" ) );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Export snapshot", "Late export draft" ) );
-            Execute( studio, "mode-compare" );
-            Check( studio.State.Mode == WorkMode.Edit );
+            Check( !studio.DocumentHost.IsEnabled && CommandControlsDisabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ) );
+            Check( CommandControlsNamed( studio, "export", "Exporting…" ) );
+            DraftEditKeepsEditMode( studio, buffer, "Export snapshot", "Late export draft" );
             var rejected = false;
             try
             {
@@ -412,7 +414,7 @@ internal sealed partial class GuiSuite
             var exported = Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
             Check( exported.GetDocumentSource( "book.xhtml" ).Contains( "Export snapshot" ) && !exported.GetDocumentSource( "book.xhtml" ).Contains( "Late export draft" ) );
             Check( studio.IsVisible && confirms == 1 && studio.DocumentHost.IsEnabled && buffer.Modified && buffer.Draft.Contains( "Late export draft" ) && studio.Session.Dirty );
-            Check( studio.Commands[ "export" ].All( c => c.IsEnabled ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin );
+            Check( CommandControlsEnabled( studio, "export" ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin );
         } );
         // Issue #537 (a large EPUB export completes and downloads in the browser head): the refresh inside the export
         // queued a position lookup that rebuilt the navigation map, and the single-threaded browser ran that rebuild
@@ -471,8 +473,7 @@ internal sealed partial class GuiSuite
         Test( "Book explorer lists every resource and exposes original roles and real source navigation",
             () =>
         {
-            var book = Sample( "revision.epub" );
-            book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
+            var book = SampleWithCover();
             book.Resources[ "body.woff2" ] = [ 0xff, 0x80 ];
             book.Resources[ "reader.css" ] = [ .. "p { color: blue; }"u8 ];
             var studio = OpenStudio();
@@ -499,8 +500,7 @@ internal sealed partial class GuiSuite
         Test( "Book explorer binary inspection and failed text opening preserve the current editor and drafts",
             () =>
         {
-            var book = Sample( "revision.epub" );
-            book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
+            var book = SampleWithCover();
             book.Resources[ "invalid.css" ] = [ 0xff, 0xff ];
             var studio = OpenRevision( book );
             var ( buffer, editor, draft ) = DraftRevisionCode( studio, "Explorer draft" );
@@ -531,11 +531,10 @@ internal sealed partial class GuiSuite
                     Pump( studio.RefreshLiveAsync() );
                     studio.Session.MarkSaved();
                     var tree = Find<TreeView>( studio, "StudioBookTree" );
-                    tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, Path: "second.xhtml", ElementId: "target-heading" } } );
-                    Dispatcher.UIThread.RunJobs();
+                    SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, Path: "second.xhtml", ElementId: "target-heading" } );
                     studio.UpdateLayout();
                     Check( studio.State.ActivePath == "second.xhtml" && studio.State.Scope == scope && studio.State.Flow == flow && studio.State.Editor == EditorView.Design );
-                    var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Path: "second.xhtml", ElementId: "target-heading" } );
+                    var target = DesignBlockAt( studio, "second.xhtml", "target-heading" );
                     var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().First();
                     var y = target.TranslatePoint( default, scroll )!.Value.Y;
                     Check( scroll.Offset.Y > 0 && y >= - 2 && y < scroll.Bounds.Height,
@@ -552,8 +551,7 @@ internal sealed partial class GuiSuite
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor = EditorView.Code;
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             var target = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "<body>", "<body><!-- moved source anchor -->\n" ) );
+            var buffer = RewriteDraft( studio, "second.xhtml", "<body>", "<body><!-- moved source anchor -->\n" );
             var draft = buffer.Draft;
             tree.SelectedItem = target;
             Dispatcher.UIThread.RunJobs();
@@ -567,8 +565,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             editor.CaretOffset = 3;
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
-            Dispatcher.UIThread.RunJobs();
+            SelectTreeHeading( tree, location => location is { Path: "second.xhtml", ElementId: "target-heading" } );
             Check( editor is { Text: "<html><broken>", CaretOffset: 3 } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && studio.GlobalStatus.Text!.Contains( "invalid source draft" ) );
         } );
         Test( "Explorer navigation refreshes ambiguous draft headings before selecting a current source location",
@@ -583,8 +580,7 @@ internal sealed partial class GuiSuite
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             var target = TreeNodes( tree ).Last( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: null }, Label: "h2 · Duplicate" } );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "<body>", "<body><!-- inserted before duplicate headings -->" ) );
+            var buffer = RewriteDraft( studio, "second.xhtml", "<body>", "<body><!-- inserted before duplicate headings -->" );
             var changed = buffer.Draft;
             tree.SelectedItem = target;
             Dispatcher.UIThread.RunJobs();
@@ -603,15 +599,13 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Pump( studio.LoadBookAsync( BookSide.Original, book ) );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Original, Path: "second.xhtml", ElementId: "inline-anchor" } } );
-            Dispatcher.UIThread.RunJobs();
+            SelectTreeHeading( tree, location => location is { Side: BookSide.Original, Path: "second.xhtml", ElementId: "inline-anchor" } );
             studio.UpdateLayout();
             Check( studio.State is { ActiveSide: BookSide.Original, ActivePath: "second.xhtml" } && studio.Session.Open( BookSide.Original, "second.xhtml" ).ReadOnly );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.ElementId == "inline-anchor" && Preserved( book, bytes ) );
             studio.State.Scope = BookViewScope.EntireEpub;
             Pump( studio.RefreshLiveAsync() );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, Path: "nav.xhtml", ElementId: "toc-heading" } } );
-            Dispatcher.UIThread.RunJobs();
+            SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, Path: "nav.xhtml", ElementId: "toc-heading" } );
             studio.UpdateLayout();
             Check( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "nav.xhtml", Scope: BookViewScope.EntireEpub } && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );
         } );
@@ -622,8 +616,7 @@ internal sealed partial class GuiSuite
     /// <summary>Exports the revision with a pending draft and holds the file write, after the draft is applied, until Release completes.</summary>
     private HeldExport StartHeldExport( StudioWindow studio, string fileName )
     {
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Export snapshot" ) );
+        var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Export snapshot" );
         var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
         var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
         studio.Files.WriteRevision = async ( book, path, inputs ) =>
