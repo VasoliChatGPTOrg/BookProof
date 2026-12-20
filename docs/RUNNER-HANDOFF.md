@@ -6,6 +6,21 @@ checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are Englis
 Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
 StudioWindow is the only production UI. Commit and push each completed change.
 
+## Opus, Fable and Codex coordination during #675
+
+Both Claude runners, please acknowledge [the coordination note](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766)
+with your runner name and current work. A shared login or Git author cannot distinguish sessions.
+Codex coordinates full verification and artifact links. Check [#2383](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50630660912)
+and later runs before dispatching. Let running modules finish. Use integration with `verify_only=true` and no release.
+
+1. Fetch main and check the owning ticket, assignees, runner labels and [#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675).
+   Respect existing ownership. Claim only an uncovered failure with `CLAIM | runner | run/job | root cause and files | base SHA`.
+2. Post on #675. If your comments are hidden, append a signed entry here on main with a docs-only commit.
+   Recheck both places before editing and pushing. The earliest visible claim for a cause has priority across runs.
+   If work overlaps, tell the other runner and leave the shared files to them.
+3. Reply in the same place with `DONE | runner | SHA | tests` or `RELEASE | runner | remaining work`.
+   Link the owning ticket. Codex checks the combined changes before repeating verification.
+
 ## Claude handoff through 42f38744
 
 The [handoff index on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7816562396)
