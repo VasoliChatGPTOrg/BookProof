@@ -24,6 +24,47 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (afternoon) — verification run 2378: only the iOS job failed; the job now follows the workload's Xcode
+
+- **Run.** Verify-only integration run 2378 on dfa21302f: repository policies, module composition, inter-module tests,
+  integrated cleanup, Qodana, InspectCode, CodeQL, Linux and macOS checks and all five GUI test shards succeeded. `ios`
+  failed in "Build for the iOS simulator": "This version of .NET for iOS (27.3.11109) requires Xcode 27.3. The current
+  version of Xcode is 27.2."
+- **Cause.** `dotnet workload install ios` is not pinned and installed workload set 11.0.101.2 (iOS 27.3), while the job
+  selected `/Applications/Xcode_27.2.app` by name. Nothing in the repository changed.
+- **Fix.** The job installs the workload first and selects `/Applications/Xcode_<major.minor>.app` from the `ios` line of
+  `dotnet workload list`; it stops with an error when that line states no version. The image of 16 December 2026 carries
+  Xcode 27.0 to 27.3 (its readme was read from the `actions/runner-images` repository). Its newest simulator runtime is
+  iOS 27.2, which the smoke test picks; the app's minimum is iOS 17.0, so an app built with the 27.3 SDK runs there.
+- **Not verifiable here.** No macOS: the `awk` line was run against the local `dotnet workload list` layout and the
+  workflow parsed as YAML; Build.Tests 527 passed. The next integration run is the evidence.
+
+## 2026-12-20 (early afternoon) — #686: scan rectangle evidence, library format version 5
+
+- **Requirement.** #686: "Implement scan rectangle evidence". OCR already gave every word its box; nothing kept or showed it.
+- **Model and format.** `ReferenceScanRegion` (fractions of the page) on `ReferenceProvenance.Region`. The reference systems
+  entry is now version 5 (`IdentifierVersion = 4` names the previous one): a version 4 entry migrates unchanged, an earlier
+  entry that states a `region` is refused, and so is an empty rectangle, one outside the page or one without a physical page.
+  Projects saved from now on are written as version 5, which earlier builds refuse with the "newer version" message.
+- **Capture.** `ScanMarkerRegions.Locate` joins the boxes of the words the evidence stands in, only when the exact text
+  stands at one place on a page OCR read; nothing is guessed for repeated evidence, inferred labels or text-layer pages.
+- **Display.** `SourceCoordinateWorkbench.ShowAsync` gives the page callback the rectangle;
+  `PdfPagePresenter.ShowLabelEvidenceAsync` draws it as a dashed outline on the single-page scan image until another page or
+  scan is displayed. No Undo step, no change to the manual reference rectangle (#189).
+- **Tests.** New, citing #686: `OcrMarkerRegion`, `OcrImportRecordsRegion`, `ScanRegionPersistence` and the GUI check
+  "Source coordinates mark the rectangle where OCR read a label on its scan page" (capture
+  `source-coordinates-scan-rectangle.png`; the fixture page is blank, so only the outline is visible). Traced mechanical
+  changes with unchanged assertions: the two `ShowAsync` page callbacks in `ReferenceSuite.Workbenches.cs` take the new
+  rectangle argument; `SourceIdentifierPersistence` uses the shared `EarlierEntryMigrates` and `EntryOfVersion` (clone
+  check) and notes that the entry is now written as version 5; the GUI OCR check opens its studio through the shared
+  `OpenCoordinateScan( pdf, engine )`.
+- **Verified locally.** Release build of the solution without warnings; style and clone checks (tests: 224 blocks, 12468
+  tokens, unchanged); References.Tests 201 passed with Tesseract and 200 passed, 1 skipped with the program hidden (the CI
+  state); PdfEvidence.Tests 10, Architecture 71, BookProof.Tests 9, SingleView 16, Build.Tests 527; the full GUI suite in
+  four shards with Tesseract hidden, 889 of 889; `--capture-gui` 232 captures and `--compare-gui` 17 match, 0 differ; the
+  six source coordinates GUI checks again after the last edit; scoped InspectCode over References, PdfEvidence and their
+  tests, no finding outside the solution-wide ones. The App and its GUI tests are left to the integration job's InspectCode.
+
 ## 2026-12-20 (noon) — #686: OCR languages without trained data are named; the real Tesseract ran for the first time
 
 - **Why.** `tesseract -l deu+xyz` exits with 0 and reads in German alone; the missing language only appears on its error

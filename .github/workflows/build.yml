@@ -1532,7 +1532,7 @@ jobs:
   ios:
     needs: [prepare, prebuild-quality, integration-tests]
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && needs.integration-tests.result == 'success' && ((github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch') }}
-    # The .NET 11 iOS workload (SDK 27.2) is built for Xcode 27.2, which the standard Xcode 27 image carries.
+    # The standard Xcode 27 image carries every Xcode 27 release; the job selects the one the installed workload is built for.
     runs-on: xcode-27
     timeout-minutes: 50
     steps:
@@ -1547,10 +1547,20 @@ jobs:
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
-      - name: Select Xcode 27.2
-        run: sudo xcode-select --switch /Applications/Xcode_27.2.app
       - name: Install the iOS workload
         run: dotnet workload install ios
+      # The workload is not pinned and builds only with the Xcode release of its own version (27.3.x requires Xcode 27.3):
+      # a pinned Xcode failed the build when the workload moved from 27.2 to 27.3 (verification run 2378).
+      - name: Select the Xcode of the installed iOS workload
+        run: |
+          dotnet workload list
+          xcode="$(dotnet workload list | awk '$1 == "ios" { split($2, version, "."); print version[1] "." version[2] }')"
+          if ! [[ "$xcode" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The installed iOS workload does not state a version: '$xcode'."
+            exit 1
+          fi
+          sudo xcode-select --switch "/Applications/Xcode_$xcode.app"
+          xcodebuild -version
       # An unsigned simulator build; a device IPA needs the owner's signing identity and provisioning profile.
       - name: Build for the iOS simulator
         run: >-
