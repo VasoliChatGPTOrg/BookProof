@@ -9,6 +9,12 @@ public sealed class ProjectPolicyTests
 {
     private static XElement Project( string module ) => XElement.Load( Source( module, $"BookProof.{module}.csproj" ) );
 
+    private const string NativeSkiaPrefix = "SkiaSharp.NativeAssets.";
+
+    private static XElement SharedProperties => XElement.Load( Path.Combine( Root, "Directory.Build.props" ) );
+
+    private static IEnumerable<string> SourceProjects => Directory.EnumerateDirectories( Path.Combine( Root, "src" ) ).SelectMany( folder => Directory.EnumerateFiles( folder, "*.csproj" ) );
+
     // #650 and #663. Core must build without a generator, other projects or external packages.
     [ Fact ]
     public void CoreRemainsIndependentOfRendering()
@@ -79,9 +85,9 @@ public sealed class ProjectPolicyTests
     [ Fact ]
     public void NativePackagesUseTheSharedPdfiumVersion()
     {
-        var version = XElement.Load( Path.Combine( Root, "Directory.Build.props" ) ).Descendants( "PdfiumVersion" ).Single().Value;
+        var version = SharedProperties.Descendants( "PdfiumVersion" ).Single().Value;
         Assert.NotEmpty( version );
-        foreach ( var file in Directory.EnumerateDirectories( Path.Combine( Root, "src" ) ).SelectMany( folder => Directory.EnumerateFiles( folder, "*.csproj" ) ) )
+        foreach ( var file in SourceProjects )
         {
             foreach ( var package in XElement.Load( file ).Descendants( "PackageReference" ) )
             {
@@ -93,18 +99,45 @@ public sealed class ProjectPolicyTests
         }
     }
 
+    // Verification run 2378, desktop (win-x86): "NU1605 Detected package downgrade: SkiaSharp from 4.159.0 to 4.151.1" through
+    // the packed PdfEvidence module. A module is packed once for every runtime, and the runtime never gives a reference to a newer
+    // Skia assembly an older one, so a module compiles against the lowest Skia release a head ships. A head is a project that
+    // carries native Skia packages; it brings the release of its own runtime for all of them.
+    [ Fact ]
+    public void ModulesCompileAgainstTheLowestShippedSkiaRelease()
+    {
+        var properties = SharedProperties;
+        var shipped = properties.Descendants( "SkiaSharpVersion" ).Select( version => Version.Parse( version.Value ) ).ToArray();
+        Assert.NotEmpty( shipped );
+        Assert.Equal( shipped.Min(), Version.Parse( properties.Descendants( "SkiaSharpApiVersion" ).Single().Value ) );
+
+        var modules = 0;
+        foreach ( var file in SourceProjects )
+        {
+            var skia = XElement.Load( file )
+                .Descendants( "PackageReference" )
+                .Where( package => ( string? ) package.Attribute( "Include" ) is { } name && ( name == "SkiaSharp" || name.StartsWith( NativeSkiaPrefix, StringComparison.Ordinal ) ) )
+                .ToArray();
+            var head = skia.Any( package => ( ( string ) package.Attribute( "Include" )! ).StartsWith( NativeSkiaPrefix, StringComparison.Ordinal ) );
+            modules += head ? 0 : skia.Length;
+            Assert.All( skia, package => Assert.Equal( head ? "$(SkiaSharpVersion)" : "$(SkiaSharpApiVersion)", ( string? ) package.Attribute( "Version" ) ) );
+        }
+
+        Assert.NotEqual( 0, modules );
+    }
+
     // #516. A fresh source-only checkout has no desktop dependency graph to inspect.
     [ Fact ]
     public void NativeReleasesMatchTheDesktopRestore()
     {
-        var version = XElement.Load( Path.Combine( Root, "Directory.Build.props" ) ).Descendants( "PdfiumVersion" ).Single().Value;
+        var version = SharedProperties.Descendants( "PdfiumVersion" ).Single().Value;
         var assets = Source( "App", "obj/project.assets.json" );
         Assert.SkipUnless( File.Exists( assets ), "Restore the desktop host to inspect resolved native versions." );
         var libraries = JsonElement.Parse( File.ReadAllBytes( assets ) ).GetProperty( "libraries" ).EnumerateObject().Select( item => item.Name.Split( '/' ) ).ToArray();
         var pdf = libraries.Where( item => item[ 0 ].StartsWith( "bblanchon.PDFium.", StringComparison.Ordinal ) ).ToArray();
         Assert.NotEmpty( pdf );
         Assert.All( pdf, item => Assert.Equal( version, item[ 1 ] ) );
-        var skia = libraries.Where( item => item[ 0 ] == "SkiaSharp" || item[ 0 ].StartsWith( "SkiaSharp.NativeAssets.", StringComparison.Ordinal ) );
+        var skia = libraries.Where( item => item[ 0 ] == "SkiaSharp" || item[ 0 ].StartsWith( NativeSkiaPrefix, StringComparison.Ordinal ) );
         Assert.Single( skia.Select( item => string.Join( '.', item[ 1 ].Split( '.' ).Take( 2 ) ) ).Distinct() );
     }
 }

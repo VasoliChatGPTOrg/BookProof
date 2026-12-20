@@ -38,6 +38,22 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   iOS 27.2, which the smoke test picks; the app's minimum is iOS 17.0, so an app built with the 27.3 SDK runs there.
 - **Not verifiable here.** No macOS: the `awk` line was run against the local `dotnet workload list` layout and the
   workflow parsed as YAML; Build.Tests 527 passed. The next integration run is the evidence.
+- **Second failure, `desktop (win-x86)`.** "NU1605 Detected package downgrade: SkiaSharp from 4.159.0 to 4.151.1" through
+  the packed PdfEvidence module. Run 2378 was the first in which `checks` passed, so the first with the whole desktop matrix
+  on packed modules. win-x86 ships Skia 4.151.1 on purpose (build 764: 4.159.0 crashes there), while a module is packed
+  once for every runtime and stated `SkiaSharp >= 4.159.0`. Silencing NU1605 would have been wrong: the assemblies are
+  4.151.0.0 and 4.159.0.0, and the runtime does not give a reference to the newer one the older file.
+- **Fix.** `SkiaSharpApiVersion` (4.151.1) in `Directory.Build.props`: DocumentSurfaces and PdfEvidence, the two modules
+  that use Skia types, compile against the lowest release a head ships; the heads keep `SkiaSharpVersion`. Checked on the
+  built output: the two module assemblies reference 4.151.0.0, the App and its GUI tests carry 4.159.0, and the packed
+  modules state `SkiaSharp 4.151.1`. New policy test `ModulesCompileAgainstTheLowestShippedSkiaRelease` (it failed on the
+  earlier reference when tried).
+- **Batched with it** because `Directory.Build.props` re-verifies every module anyway: the References module job installs
+  Tesseract (`module.yml`), so `InstalledTesseract` runs on GitHub instead of being skipped (#686).
+- **Verified locally (Skia change).** Release build of the solution without warnings; style and clone checks; Build.Tests
+  528, PdfEvidence 10, DocumentSurfaces 20, Architecture 71, References 201; full GUI suite 889 of 889 with the modules
+  compiled against 4.151 beside the App's 4.159; capture comparison 17 match, 0 differ; scoped InspectCode over Build.Tests.
+  The packed win-x86 restore itself cannot be reproduced here without the verified module feed.
 
 ## 2026-12-20 (early afternoon) — #686: scan rectangle evidence, library format version 5
 

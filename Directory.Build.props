@@ -17,6 +17,11 @@
     <!-- Build 764: SkiaSharp 4.159.0 crashes on win-x86 in sk_fontmgr_create_from_stream, also used by Avalonia.
          Keep the managed and native x86 packages together on the Skia 4 release required by Svg.Skia 5.2.5. -->
     <SkiaSharpVersion Condition="'$(RuntimeIdentifier)' == 'win-x86'">4.151.1</SkiaSharpVersion>
+    <!-- A module is packed once for every runtime, so a module that uses Skia types compiles against the lowest Skia
+         release a head ships (the win-x86 one), and each head brings SkiaSharpVersion. The runtime gives a reference to
+         an older assembly version the newer one, never the reverse: packed against 4.159.0 the modules stopped the
+         win-x86 restore with NU1605 (verification run 2378) and could not have loaded Skia 4.151 beside that head. -->
+    <SkiaSharpApiVersion>4.151.1</SkiaSharpApiVersion>
     <HarfBuzzSharpVersion>15.0.0.100</HarfBuzzSharpVersion>
     <SvgSkiaVersion>5.2.5</SvgSkiaVersion>
     <PdfToImageVersion>5.4.0</PdfToImageVersion>

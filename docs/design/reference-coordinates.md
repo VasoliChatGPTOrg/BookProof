@@ -232,8 +232,8 @@ worse text. `IScanOcr.InstalledLanguagesAsync` states the engine's languages (`t
 `TesseractOcr.ListedLanguages`; null when the engine cannot say, which refuses nothing), `ScanOcrFallback.MissingLanguages` gives the
 ones of the request that are not among them, and the import is refused with their names and changes nothing; the reader installs the
 data, changes the list or clears it. Where Tesseract is installed, a test runs the real program: it lists its languages and reads a
-fixture page image from standard input into words with their boxes. Still open under #686: Tesseract in the CI images (that test is
-skipped without it).
+fixture page image from standard input into words with their boxes. The CI job of the References module installs Tesseract with
+English and German data for that test (`module.yml`); the test is skipped wherever the program is absent, including the integration jobs.
 
 ### Scan rectangle evidence (#686)
 

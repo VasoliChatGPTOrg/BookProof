@@ -75,6 +75,14 @@ jobs:
         id: codeql
         with:
           languages: csharp
+      # #686: the References tests run the real OCR engine where it is installed and skip that check elsewhere. Only this
+      # module reads scans, so only its job installs the program, with German data for the Kant fixtures' language.
+      - name: Install Tesseract for the OCR tests
+        if: steps.receipt.outputs.verified == 'false' && inputs.module == 'BookProof.Module.References'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-deu
+          tesseract --list-langs
       - name: Clean, inspect, build and test the module
         id: worker
         if: steps.receipt.outputs.verified == 'false'

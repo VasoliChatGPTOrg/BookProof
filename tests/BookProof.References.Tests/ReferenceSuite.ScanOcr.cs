@@ -240,7 +240,7 @@ public sealed partial class ReferenceSuite
     }
 
     // A real Tesseract run where the program is installed: bytes that are no image make the program fail, which the engine reports as an
-    // unread page instead of throwing. Skipped where Tesseract is absent (it is not installed in the CI images yet).
+    // unread page instead of throwing. Skipped where Tesseract is absent; the module's own CI job installs it (module.yml).
     // #686 ("OCR fallback for image-only scans", "scan rectangle evidence"; a language without trained data is named): the program
     // also lists its trained data as language codes, and reads the fixture page image (Fixtures/Ocr/marker-page.png, two lines of serif
     // print: "[A 12] Die menschliche Vernunft" and "[B 26] ihrer Erkenntnisse") from its standard input into words with their boxes.
