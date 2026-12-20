@@ -30,6 +30,15 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     public Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
         => SavePath?.Invoke( name, pattern ) ?? _native.SavePathAsync( storage, name, pattern );
 
+    // #686 (reference export from the browser build): a test window given a save picker of its own saves as the browser does,
+    // into the picker's file instead of a path; the picker answers with a file or with null for a cancelled save.
+    internal Func<string, Task<IPickedFile?>>? SaveEpubFile { get; set; }
+
+    public bool SavesToPaths => SaveEpubFile is null && _native.SavesToPaths;
+
+    public Task<IPickedFile?> SaveEpubFileAsync( IStorageProvider storage, string name )
+        => SaveEpubFile?.Invoke( name ) ?? _native.SaveEpubFileAsync( storage, name );
+
     public Task SaveProjectAsync( ReviewProject project, string path )
         => SaveProject?.Invoke( project, path ) ?? _native.SaveProjectAsync( project, path );
 

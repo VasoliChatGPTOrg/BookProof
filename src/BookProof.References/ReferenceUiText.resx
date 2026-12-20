@@ -732,9 +732,6 @@
   <data name="ReferenceExportNoNavigation" xml:space="preserve">
     <value>The book has no navigation document, so no page list was written.</value>
   </data>
-  <data name="ReferenceExportBrowser" xml:space="preserve">
-    <value>Export with references is available in the desktop application.</value>
-  </data>
   <data name="EditionComparisonHelp" xml:space="preserve">
     <value>Compare a canonical reference such as 1094a1 or A19 across the revision, the original and the scan. Equal labels of one scheme match directly; another scheme is reached only through correspondences you confirmed, never by similar text. Missing, repeated, uncertain, one-to-many and conflicting matches are listed, not guessed. Showing a match moves only the pane of its source.</value>
   </data>

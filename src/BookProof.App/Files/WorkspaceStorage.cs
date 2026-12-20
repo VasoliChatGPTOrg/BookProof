@@ -63,6 +63,32 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
         return picked?.TryGetLocalPath() is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : null;
     }
 
+    public bool SavesToPaths => !OperatingSystem.IsBrowser();
+
+    public async Task<IPickedFile?> SaveEpubFileAsync( IStorageProvider storage, string name )
+    {
+        var picked = await storage.SaveFilePickerAsync( new FilePickerSaveOptions
+        {
+            SuggestedFileName = name,
+            DefaultExtension = EpubFormat.Extension.TrimStart( '.' ),
+            ShowOverwritePrompt = true,
+            FileTypeChoices = [ new( ControlsText.ExportEPUB )
+            {
+                Patterns = [ FilePatterns.Epub ], MimeTypes = [ EpubFormat.MimeType ]
+            } ]
+        } );
+        return picked is null ? null : new PickedStorageFile( picked );
+    }
+
+    private sealed class PickedStorageFile( IStorageFile file ) : IPickedFile
+    {
+        public string Name => file.Name;
+
+        public Task<Stream> OpenWriteAsync() => file.OpenWriteAsync();
+
+        public void Dispose() => file.Dispose();
+    }
+
     public Task SaveProjectAsync( ReviewProject project, string path ) => project.SaveAsync( path );
 
     public Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths ) => EpubExport.WriteCopyAsync( revision, path, protectedPaths );

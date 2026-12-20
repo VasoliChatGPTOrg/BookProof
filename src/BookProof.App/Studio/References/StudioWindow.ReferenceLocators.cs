@@ -47,10 +47,22 @@ public sealed partial class StudioWindow
             return;
         var notStored = StoreReferenceViewChoices( session, workbench );
 
-        var message = await request.ApplyAsync( choice, RevealReferenceRangeAsync, ChooseReferenceExportPathAsync, ExportReferencesToAsync );
-        if ( ( message ?? notStored ) is { } report )
+        // #686: where the application saves to no path (the browser), the save picker's file takes the copy and is released afterwards.
+        IPickedFile? pickedFile = null;
+        try
         {
-            GlobalStatus.Text = report;
+            var message = await request.ApplyAsync( choice,
+                RevealReferenceRangeAsync,
+                async book => Storage.SavesToPaths ? await ChooseReferenceExportPathAsync( book ) : ( pickedFile = await ChooseReferenceExportFileAsync( book ) )?.Name,
+                ( path, scheme, pageList ) => pickedFile is null ? ExportReferencesToAsync( path, scheme, pageList ) : ExportReferencesToFileAsync( pickedFile, scheme, pageList ) );
+            if ( ( message ?? notStored ) is { } report )
+            {
+                GlobalStatus.Text = report;
+            }
+        }
+        finally
+        {
+            pickedFile?.Dispose();
         }
     }
 
@@ -136,14 +148,11 @@ public sealed partial class StudioWindow
         _referenceMarksPreparing = null;
     }
 
-    private Task<string?> ChooseReferenceExportPathAsync( Book book )
-    {
-        if ( !OperatingSystem.IsBrowser() )
-            return SaveLivePathAsync( FilePatterns.ExportBookFileName( book.Name, State.Mode ), FilePatterns.Epub );
+    private string ReferenceExportName( Book book ) => FilePatterns.ExportBookFileName( book.Name, State.Mode );
 
-        GlobalStatus.Text = ReferenceUiText.ReferenceExportBrowser;
-        return Task.FromResult<string?>( null );
-    }
+    private Task<string?> ChooseReferenceExportPathAsync( Book book ) => SaveLivePathAsync( ReferenceExportName( book ), FilePatterns.Epub );
+
+    private Task<IPickedFile?> ChooseReferenceExportFileAsync( Book book ) => Storage.SaveEpubFileAsync( StorageProvider, ReferenceExportName( book ) );
 
     /// <summary>
     /// Writes a separate EPUB copy whose text carries the scheme's readable markers and, when asked and allowed, its page list, through the
@@ -151,18 +160,29 @@ public sealed partial class StudioWindow
     /// </summary>
     internal Task ExportReferencesToAsync( string path, string scheme, bool pageList )
     {
-        ReferenceExportReport? report = null;
+        var copy = ReferenceCopy( scheme, pageList );
         return Writes.ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
-            ( book, protectedPaths ) => Storage.WriteRevisionBytesAsync( book,
-                path,
-                protectedPaths,
-                async () =>
-            {
-                var result = await ReferenceExport.ExportAsync( book, Session.Project.References, scheme, pageList );
-                report = result.Report;
-                return result.Bytes;
-            } ),
-            () => report?.Describe( Session.Project.References ) );
+            ( book, protectedPaths ) => Storage.WriteRevisionBytesAsync( book, path, protectedPaths, () => copy.Export( book ) ),
+            copy.Describe );
+    }
+
+    /// <summary>The same copy written into the file a save picker gave, where the application saves to no path (the browser build, #686).</summary>
+    internal Task ExportReferencesToFileAsync( IPickedFile file, string scheme, bool pageList )
+    {
+        var copy = ReferenceCopy( scheme, pageList );
+        return ExportToBrowserFileAsync( file, copy.Export, copy.Describe );
+    }
+
+    /// <summary>The bytes of a reference copy of a book and, once they are made, what the export reports about them.</summary>
+    private ( Func<Book, Task<byte[]>> Export, Func<string?> Describe ) ReferenceCopy( string scheme, bool pageList )
+    {
+        ReferenceExportReport? report = null;
+        return ( async book =>
+        {
+            var result = await ReferenceExport.ExportAsync( book, Session.Project.References, scheme, pageList );
+            report = result.Report;
+            return result.Bytes;
+        }, () => report?.Describe( Session.Project.References ) );
     }
 
     /// <summary>
