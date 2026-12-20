@@ -30,21 +30,13 @@ internal sealed partial class GuiSuite
                 Check( !canSet );
                 return Task.FromResult<PageMarkerEdit?>( new( "1", "page-test" ) );
             };
-            Execute( studio, "insert-page" );
-            Check( buffer.Draft == before );
-            studio.Session.ChangeValidationProfile( profile );
-            var entered = new TaskCompletionSource();
-            var choice = new TaskCompletionSource<PageMarkerEdit?>();
-            studio.DialogAnswers.PageMarker = ( _, _ ) =>
-            {
-                entered.SetResult();
-                return choice.Task;
-            };
-            var editing = studio.ExecuteAsync( "insert-page" );
-            Pump( entered.Task );
+            RestrictedCommandKeepsDraft( studio, "insert-page", buffer, before, profile );
+            var held = new HeldAnswer<PageMarkerEdit>();
+            studio.DialogAnswers.PageMarker = ( _, _ ) => held.Ask();
+            var editing = held.Show( studio, "insert-page" );
             code.Text = before + "<!-- newer draft -->";
             var newer = buffer.Draft;
-            choice.SetResult( new( "1", "page-test" ) );
+            held.Close( new( "1", "page-test" ) );
             Pump( editing );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == RichContentText.PageMarkerEditContextChanged );
         } );
@@ -77,10 +69,7 @@ internal sealed partial class GuiSuite
             Check( !target.Existing && canSet );
             return Task.FromResult<PageMarkerEdit?>( new( "xvii", "proof-page" ) );
         };
-        Execute( studio, "insert-page" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        var created = buffer.Draft;
-        var xml = XDocument.Parse( created );
+        var ( buffer, created, xml ) = ExecuteOnLinkBook( studio, "insert-page" );
         Check( GuiListElement( xml, "proof-page" ).Value.Length == 0 && GuiListElement( xml, "a" ).Value == "Alpha bold", studio.GlobalStatus.Text ?? "Page marker did not preserve the word" );
         studio.DialogAnswers.PageMarker = ( target, _ ) =>
         {
@@ -88,14 +77,11 @@ internal sealed partial class GuiSuite
             return Task.FromResult<PageMarkerEdit?>( new( "xviii", "proof-next" ) );
         };
         Execute( studio, "insert-page" );
-        var updated = buffer.Draft;
-        xml = XDocument.Parse( updated );
+        ( var updated, xml ) = ParsedDraft( buffer );
         Check( GuiListElement( xml, "proof-next" ).Attribute( "aria-label" )?.Value == "xviii" );
         Check( GuiListElement( xml, "mark" ).Name.LocalName == "strong" && TextProjection.Build( studio.Session.Project.After!, new() ).Text == before );
-        Execute( studio, "undo" );
-        Check( buffer.Draft == created );
-        Execute( studio, "redo", "view-split" );
-        Check( buffer.Draft == updated && Preserved( original, baseline ) );
+        UndoThenRedoInSplit( studio, buffer, created, updated );
+        Check( Preserved( original, baseline ) );
         studio.CloseTestSession();
     }
 }

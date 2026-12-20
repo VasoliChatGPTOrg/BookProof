@@ -67,9 +67,7 @@ internal sealed partial class GuiSuite
         Test( "A superseded asynchronous clipboard read cannot open a paste dialog or overwrite newer source",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, code ) = OpenLinkBookCode();
             PlaceCaretInText( code, "Alpha", 2 );
             var entered = new TaskCompletionSource();
             var content = new TaskCompletionSource<ClipboardContent>();

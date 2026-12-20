@@ -294,6 +294,49 @@ internal sealed partial class GuiSuite
         studio.ActivatePdfSource();
     }
 
+    /// <summary>The link book as the revision in Code, with the buffer of its document.</summary>
+    private ( StudioWindow Studio, SourceBuffer Buffer ) OpenLinkBookCodeBuffer()
+    {
+        var studio = OpenRevision( LinkBook() );
+        Execute( studio, "view-code" );
+        return ( studio, studio.Session.Open( BookSide.Revision, "book.xhtml" ) );
+    }
+
+    /// <summary>The link book as the revision in Code, with the Code editor of its document.</summary>
+    private ( StudioWindow Studio, TextEditor Code ) OpenLinkBookCode()
+    {
+        var studio = OpenRevision( LinkBook() );
+        Execute( studio, "view-code" );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
+    /// <summary>Both books of the open project with their bytes as they are now.</summary>
+    private static ( Book Original, Book Revision, Dictionary<string, byte[]> OriginalBytes, Dictionary<string, byte[]> RevisionBytes ) SnapshotProjectBooks( StudioWindow studio )
+    {
+        var original = studio.Session.Project.Before!;
+        var revision = studio.Session.Project.After!;
+        return ( original, revision, Snapshot( original ), Snapshot( revision ) );
+    }
+
+    /// <summary>Types a text into the change search and lets the list follow.</summary>
+    private static void SearchChanges( StudioWindow studio, string text )
+    {
+        Find<TextBox>( studio, "StudioChangeSearch" ).Text = text;
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>The two fixed appearances every themed check renders.</summary>
+    private static readonly AppearancePreference[] LightAndDarkThemes = [ AppearancePreference.Light, AppearancePreference.Dark ];
+
+    /// <summary>Shows a theme, lays a dialog out again and returns its rendered frame.</summary>
+    private static WriteableBitmap? RenderInTheme( Window dialog, AppearancePreference theme )
+    {
+        StudioAppearance.Show( theme );
+        Dispatcher.UIThread.RunJobs();
+        dialog.UpdateLayout();
+        return dialog.CaptureRenderedFrame();
+    }
+
     /// <summary>Whether the one command found by this name is refused with a reason.</summary>
     private static bool CommandIsDisabled( StudioWindow studio, string name ) => studio.SearchCommandsFor( name ).Single().DisabledReason is not null;
 

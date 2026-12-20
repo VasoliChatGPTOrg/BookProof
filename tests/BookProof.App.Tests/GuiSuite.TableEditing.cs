@@ -59,21 +59,13 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.Table = ( _, _ ) => throw new CheckFailedException( "A protected source must not open the table editor" );
             var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-table", NoElementsAllowed, AlphaOffset: 1, Focus: false ) );
             studio.DialogAnswers.Table = ( _, _ ) => Task.FromResult<TableEdit?>( new( TableOperation.Insert ) );
-            Execute( studio, "insert-table" );
-            Check( buffer.Draft == before );
-            studio.Session.ChangeValidationProfile( profile );
-            var entered = new TaskCompletionSource();
-            var choice = new TaskCompletionSource<TableEdit?>();
-            studio.DialogAnswers.Table = ( _, _ ) =>
-            {
-                entered.SetResult();
-                return choice.Task;
-            };
-            var editing = studio.ExecuteAsync( "insert-table" );
-            Pump( entered.Task );
+            RestrictedCommandKeepsDraft( studio, "insert-table", buffer, before, profile );
+            var held = new HeldAnswer<TableEdit>();
+            studio.DialogAnswers.Table = ( _, _ ) => held.Ask();
+            var editing = held.Show( studio, "insert-table" );
             code.Text = before + "<!-- newer source -->";
             var newer = code.Text;
-            choice.SetResult( new( TableOperation.Insert ) );
+            held.Close( new( TableOperation.Insert ) );
             Pump( editing );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == RichContentText.TableEditContextChanged );
             Check( Preserved( original, baseline ) );
@@ -213,10 +205,9 @@ internal sealed partial class GuiSuite
             return Task.FromResult<TableEdit?>( new( TableOperation.Caption, Caption: "Updated data" ) );
         };
         Execute( studio, "table-caption" );
-        var updated = buffer.Draft;
-        xml = XDocument.Parse( updated );
+        ( var updated, xml ) = ParsedDraft( buffer );
         Check( xml.Descendants().Single( element => element.Name.LocalName == "caption" ).Value == "Updated data" );
-        Check( GuiListElement( xml, "mark" ).Name.LocalName == "strong" && GuiListElement( xml, "old" ).Attribute( "href" )?.Value == "#a" );
+        Check( KeepsEmphasisAndOldLink( xml ) );
         Execute( studio, "undo" );
         Check( buffer.Draft != updated );
         Execute( studio, "redo" );

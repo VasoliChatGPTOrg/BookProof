@@ -37,8 +37,7 @@ internal sealed partial class GuiSuite
             var before = buffer.Draft;
             Execute( studio, "insert-link" );
             Check( buffer.Draft == before );
-            code.Select( code.Text.IndexOf( "existing", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
+            PlaceCaretInText( code, "existing", 2 );
             studio.DialogAnswers.Link = request =>
             {
                 Check( request.Target.Existing && !request.CanSet );
@@ -51,9 +50,7 @@ internal sealed partial class GuiSuite
         Test( "A link dialog rejects changed selection source target drafts profile and active resource",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( studio, buffer ) = OpenLinkBookCodeBuffer();
             foreach ( var change in new[]
             {
                 "selection", "source", "target", "profile", "resource"
@@ -64,15 +61,9 @@ internal sealed partial class GuiSuite
                 var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
                 code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ), 5 );
                 code.TextArea.Focus();
-                var entered = new TaskCompletionSource();
-                var choice = new TaskCompletionSource<LinkEdit?>();
-                studio.DialogAnswers.Link = _ =>
-                {
-                    entered.SetResult();
-                    return choice.Task;
-                };
-                var editing = studio.ExecuteAsync( "insert-link" );
-                Pump( entered.Task );
+                var held = new HeldAnswer<LinkEdit>();
+                studio.DialogAnswers.Link = _ => held.Ask();
+                var editing = held.Show( studio, "insert-link" );
                 var expected = buffer.Draft;
                 switch ( change )
                 {
@@ -84,8 +75,7 @@ internal sealed partial class GuiSuite
                         code.Text = expected;
                         break;
                     case "target":
-                        var target = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-                        studio.Session.UpdateDraft( target, target.Draft + "<!-- target changed -->" );
+                        var target = AppendToDraft( studio, "second.xhtml", "<!-- target changed -->" );
                         break;
                     case "profile":
                         AllowAttribute( studio, "data-link-test" );
@@ -94,7 +84,7 @@ internal sealed partial class GuiSuite
                         studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
                         break;
                 }
-                choice.SetResult( new( "#target" ) );
+                held.Close( new( "#target" ) );
                 Pump( editing );
                 Check( buffer.Draft == expected && studio.GlobalStatus.Text == RichContentText.LinkContextChanged, change );
             }
@@ -132,7 +122,7 @@ internal sealed partial class GuiSuite
         }
         else
         {
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
+            var paragraph = RevisionDesignParagraph( studio, "a" );
             paragraph.OpenEditor( 5, 0 );
         }
         studio.DialogAnswers.Link = request =>
@@ -186,6 +176,74 @@ internal sealed partial class GuiSuite
     /// </summary>
     private sealed record InvalidDraftCase( string Command, Func<ValidationProfile, ValidationProfile>? Restrict = null, int AlphaOffset = 2, bool Focus = true,
         bool RequireError = true );
+
+    // Shared by the content command checks: a dialog answer that stays open until the check closes it, so the document can change
+    // while the dialog is shown. One owner for the two completion sources, required by the duplicate-code gate (CodeMetrics clones);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private sealed class HeldAnswer<TResult>
+        where TResult : class
+    {
+        private readonly TaskCompletionSource entered = new();
+        private readonly TaskCompletionSource<TResult?> choice = new();
+
+        /// <summary>The dialog answer: records that it was asked and stays open.</summary>
+        public Task<TResult?> Ask()
+        {
+            entered.SetResult();
+            return choice.Task;
+        }
+
+        /// <summary>Starts a command and returns once its dialog has been asked; the command stays pending.</summary>
+        public Task Show( StudioWindow studio, string command )
+        {
+            var editing = studio.ExecuteAsync( command );
+            Pump( entered.Task );
+            return editing;
+        }
+
+        /// <summary>Closes the dialog with its result.</summary>
+        public void Close( TResult? result ) => choice.SetResult( result );
+    }
+
+    // Shared by the content command checks: a command refused by the restricted profile leaves the draft as it was, and the earlier
+    // profile then returns. One owner for the three steps (same gate and owner request as above).
+    private void RestrictedCommandKeepsDraft( StudioWindow studio, string command, SourceBuffer buffer, string before, ValidationProfile profile )
+    {
+        Execute( studio, command );
+        Check( buffer.Draft == before );
+        studio.Session.ChangeValidationProfile( profile );
+    }
+
+    // Shared by the content command checks: a command run on the link book, with the revision draft it left and its parsed markup.
+    // One owner for the steps (same gate and owner request as above).
+    private ( SourceBuffer Buffer, string Draft, XDocument Xml ) ExecuteOnLinkBook( StudioWindow studio, string command )
+    {
+        Execute( studio, command );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var ( draft, xml ) = ParsedDraft( buffer );
+        return ( buffer, draft, xml );
+    }
+
+    /// <summary>A draft as it stands with its parsed markup.</summary>
+    private static ( string Draft, XDocument Xml ) ParsedDraft( SourceBuffer buffer )
+    {
+        var draft = buffer.Draft;
+        return ( draft, XDocument.Parse( draft ) );
+    }
+
+    // Shared by the content command checks: undo returns the created draft and redo, shown in Split, the updated one. One owner for
+    // the four steps (same gate and owner request as above).
+    private void UndoThenRedoInSplit( StudioWindow studio, SourceBuffer buffer, string created, string updated )
+    {
+        Execute( studio, "undo" );
+        Check( buffer.Draft == created );
+        Execute( studio, "redo", "view-split" );
+        Check( buffer.Draft == updated );
+    }
+
+    /// <summary>Whether the link book still carries its emphasis and the old link's target.</summary>
+    private static bool KeepsEmphasisAndOldLink( XDocument xml )
+        => GuiListElement( xml, "mark" ).Name.LocalName == "strong" && GuiListElement( xml, "old" ).Attribute( "href" )?.Value == "#a";
 
     /// <summary>
     /// Runs the command while only the Original is open, then loads a Revision link book and checks that the command keeps an
