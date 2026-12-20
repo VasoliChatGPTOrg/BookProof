@@ -19,18 +19,56 @@ internal sealed partial class GuiSuite
     private void LoadRomanBooks( StudioWindow studio )
     {
         var source = File.ReadAllText( Path.Combine( _repositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
-        Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
+        LoadOriginalSource( studio, "roman.html", source );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
     }
+
+    // The helpers below are shared by the checks of this file: one owner for each repeated step, required by the duplicate-code gate
+    // (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+
+    /// <summary>Loads an original book from the source text of its one HTML document.</summary>
+    private static void LoadOriginalSource( StudioWindow studio, string name, string source ) =>
+        Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
+
+    /// <summary>Chooses the physical PDF page of the alignment and calibrates the selected printed page to it.</summary>
+    private static void AnchorPdfPage( StudioWindow studio, int page )
+    {
+        Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = page;
+        Dispatcher.UIThread.RunJobs();
+        Execute( studio, "set-anchor" );
+    }
+
+    /// <summary>Selects the book tree's heading at a location and lets the selection take effect.</summary>
+    private static void SelectTreeHeading( TreeView tree, Func<DocumentLocation, bool> at )
+    {
+        tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading heading && at( heading.Location ) );
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>The scroll viewer of the scan page shown in the studio.</summary>
+    private static ScrollViewer PdfViewport( StudioWindow studio ) => studio.EditorHost.GetVisualDescendants()
+        .OfType<ScrollViewer>()
+        .Single( s => s.Content is Image );
+
+    /// <summary>Presses the left button at a point, drags by a vector, releases there and lays the window out again.</summary>
+    private static void DragLeftButton( StudioWindow studio, Point from, Vector by )
+    {
+        studio.MouseDown( from, MouseButton.Left );
+        studio.MouseMove( from + by );
+        studio.MouseUp( from + by, MouseButton.Left );
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+    }
+
+    /// <summary>Whether the pane weights are the expected ones.</summary>
+    private static bool SameWeights( IEnumerable<double> actual, IEnumerable<double> expected ) => actual.Zip( expected ).All( p => Math.Abs( p.First - p.Second ) < 1e-9 );
 
     /// <summary>Opens the sample scan in three-way comparison and calibrates its second page to the selected printed page.</summary>
     private void AnchorRomanPdfPage( StudioWindow studio )
     {
         Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
         Execute( studio, "three-way" );
-        Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
-        Dispatcher.UIThread.RunJobs();
-        Execute( studio, "set-anchor" );
+        AnchorPdfPage( studio, 2 );
     }
 
     /// <summary>Focuses the scan and returns the position status it reports.</summary>
@@ -60,8 +98,7 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, ElementId: "page3" } } );
-            Dispatcher.UIThread.RunJobs();
+            SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, ElementId: "page3" } );
             PumpPosition( studio );
             var status = studio.PositionStatus.Text!;
             Check( status.Contains( "EPUB p. 3" ) && status.Contains( "PDF page 2/3" ) && status.Contains( "¶5" ) && status.Contains( "Editor sheet" ), status );
@@ -89,13 +126,7 @@ internal sealed partial class GuiSuite
         Test( "Position status follows reading separately from the caret and never describes invalid Code as a known page",
             () =>
         {
-            var studio = OpenRevision( NavigationBook() );
-            Execute( studio, "current-html" );
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            code.TextArea.Focus();
-            code.CaretOffset = code.Text.IndexOf( "Paragraph 1:", StringComparison.Ordinal );
+            var ( studio, code ) = OpenNavigationHtmlAtFirstParagraph();
             PumpPosition( studio );
             var caret = code.CaretOffset;
             Check( studio.PositionStatus.Text!.Contains( "¶3" ) && studio.PositionStatus.Text.Contains( "EPUB p. 3" ), studio.PositionStatus.Text! );
@@ -116,7 +147,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenStudio();
             const string source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "printed.html", Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
+            LoadOriginalSource( studio, "printed.html", source );
             foreach ( var flow in new[] { "pages", "continuous" } )
             {
                 Pump( studio.ExecuteAsync( flow ) );
@@ -156,8 +187,7 @@ internal sealed partial class GuiSuite
                     Pump( studio.ExecuteAsync( flow ) );
                     var tree = Find<TreeView>( studio, "StudioBookTree" );
                     tree.SelectedItem = null;
-                    tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, ElementId: "page3" } } );
-                    Dispatcher.UIThread.RunJobs();
+                    SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, ElementId: "page3" } );
                     if ( mode == "sync-manual" )
                     {
                         Execute( studio, "sync-now" );
@@ -197,20 +227,14 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.Session.Project.PdfPage == page && ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position == position );
             Execute( studio, "sync-manual" );
-            Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 1;
-            Dispatcher.UIThread.RunJobs();
-            Execute( studio, "set-anchor" );
+            AnchorPdfPage( studio, 1 );
             Check( studio.Session.Project.PageMapping.Anchors.Single() is { MarkerKey: "original.html#page1", PdfPage: 1 } && details.Text!.Contains( "Direct calibrated anchor" ) );
-            Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
-            Dispatcher.UIThread.RunJobs();
-            Execute( studio, "set-anchor" );
+            AnchorPdfPage( studio, 2 );
             Check( studio.Session.Project.PageMapping.Anchors is [ { PdfPage: 2 } ] );
             markers.SelectedIndex = 3;
             Dispatcher.UIThread.RunJobs();
             Check( details.Text!.Contains( "Physical PDF page 4" ) && details.Text.Contains( "outside the loaded PDF" ) && details.Text.Contains( "Numeric label difference" ) && details.Text.Contains( "original.html#page1" ) );
-            Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 3;
-            Dispatcher.UIThread.RunJobs();
-            Execute( studio, "set-anchor" );
+            AnchorPdfPage( studio, 3 );
             Check( anchors.ItemCount == 2 && details.Text!.Contains( "Direct calibrated anchor" ) && studio.Session.Project.PdfPage == 3 );
             anchors.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
@@ -238,11 +262,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "sync-manual" );
-            studio.ActivateBookSource( BookSide.Original, "original.html" );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Original ].Editors[ "original.html" ];
-            code.TextArea.Focus();
-            code.CaretOffset = code.Text.IndexOf( "Numbers matter", StringComparison.Ordinal ) + 3;
+            var code = FocusCodeAt( studio, BookSide.Original, "original.html", "Numbers matter", 3 );
             Pump( studio.FollowLivePdfAsync( false ) );
             var details = Find<TextBlock>( studio, "StudioPdfMapping" );
             Check( details.Text!.Contains( "EPUB p. 3" ), details.Text! );
@@ -279,7 +299,7 @@ internal sealed partial class GuiSuite
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            var viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
+            var viewport = PdfViewport( studio );
             viewport.Offset = new( 50, 400 );
             Dispatcher.UIThread.RunJobs();
             var x = viewport.Offset.X;
@@ -290,7 +310,7 @@ internal sealed partial class GuiSuite
             }
 
             studio.UpdateLayout();
-            viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
+            viewport = PdfViewport( studio );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - y ) < 2 && Math.Abs( viewport.Offset.X - x ) < 2 && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && mapping is { Offset: 4, Anchors.Count: 1 } );
             var bytes = studio.Session.Project.PdfContent;
             var name = studio.Session.Project.PdfName;
@@ -306,7 +326,7 @@ internal sealed partial class GuiSuite
             Check( bytes == studio.Session.Project.PdfContent && studio.Session.Project.PdfName == name && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && studio.State.PdfView == view && Math.Abs( viewport.Offset.Y - y ) < 2 );
             Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement.pdf" ) );
             studio.UpdateLayout();
-            viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
+            viewport = PdfViewport( studio );
             Check( studio.Session.Project is { PdfName: "replacement.pdf", PdfPage: 1, PageMapping: { Offset: 0, Anchors.Count: 0 } } );
             Check( studio.GlobalStatus.Text!.Contains( "calibration reset" ) );
             Check( studio.State.PdfView is { FitWidth: true, FitPage: false } && viewport.Offset is { X: < 1, Y: < 1 },
@@ -459,11 +479,7 @@ internal sealed partial class GuiSuite
             Check( columns.ColumnDefinitions[ 0 ].ActualWidth > start + 10 && studio.State.ThreeWayPaneWeights[ 0 ] > 1d / 3 );
             // The synchronization control occupies the middle of the divider; the divider is dragged above it.
             var point = dividers[ 0 ].TranslatePoint( new Point( 2, dividers[ 0 ].Bounds.Height / 4 ), studio )!.Value;
-            studio.MouseDown( point, MouseButton.Left );
-            studio.MouseMove( point + new Vector( - 36, 0 ) );
-            studio.MouseUp( point + new Vector( - 36, 0 ), MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            DragLeftButton( studio, point, new( - 36, 0 ) );
             Check( columns.ColumnDefinitions[ 0 ].ActualWidth < start && buffer.Draft == draft && source is { CaretOffset: 19, SelectionLength: 7 } );
             dividers[ 1 ].Focus();
             KeyStroke( studio, Key.Home, RawInputModifiers.None, PhysicalKey.Home, null );
@@ -501,16 +517,16 @@ internal sealed partial class GuiSuite
             Execute( studio, "balance-source-columns", "focus-inspector" );
             Pump( studio.LoadProjectLiveAsync( path ) );
             studio.UpdateLayout();
-            Check( studio.State.InspectorHidden && !studio.InspectorHost.IsVisible && studio.State.ThreeWayPaneWeights.Zip( three ).All( p => Math.Abs( p.First - p.Second ) < 1e-9 ) );
+            Check( studio.State.InspectorHidden && !studio.InspectorHost.IsVisible && SameWeights( studio.State.ThreeWayPaneWeights, three ) );
             Execute( studio, "two-way" );
-            Check( studio.State.TwoWayPaneWeights.Zip( two ).All( p => Math.Abs( p.First - p.Second ) < 1e-9 ) );
+            Check( SameWeights( studio.State.TwoWayPaneWeights, two ) );
             var columns = ( Grid ) studio.EditorHost.Content!;
             Check( columns.ColumnDefinitions[ 0 ].ActualWidth > columns.ColumnDefinitions[ 2 ].ActualWidth );
             Execute( studio, "mode-edit" );
             Check( studio.SearchCommandsFor( "Resize source columns with keyboard" ).Single().DisabledReason is not null );
             Check( studio.Commands[ "focus-source-divider" ].All( c => !c.IsEnabled ) && studio.Commands[ "balance-source-columns" ].All( c => !c.IsEnabled ) );
             Execute( studio, "mode-compare" );
-            Check( studio.State.TwoWayPaneWeights.Zip( two ).All( p => Math.Abs( p.First - p.Second ) < 1e-9 ) );
+            Check( SameWeights( studio.State.TwoWayPaneWeights, two ) );
             Execute( studio, "focus-inspector" );
             Check( !studio.State.InspectorHidden && studio.InspectorHost.IsVisible );
             return;
@@ -652,8 +668,7 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "view-code", "entire-epub" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "nav.xhtml", ElementId: "toc-heading" } } );
-            Dispatcher.UIThread.RunJobs();
+            SelectTreeHeading( tree, location => location is { Path: "nav.xhtml", ElementId: "toc-heading" } );
             PumpPosition( studio );
             Check( studio.State.ActivePath == "nav.xhtml" && !studio.PositionStatus.Text!.Contains( "Reading" ), studio.PositionStatus.Text! );
             Execute( studio, "current-html" );

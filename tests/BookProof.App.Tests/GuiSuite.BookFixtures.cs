@@ -279,12 +279,21 @@ internal sealed partial class GuiSuite
     /// <summary>Shows a book source in a Code view, focuses its editor and puts the caret a few characters into a text.</summary>
     private static TextEditor PlaceCodeCaret( StudioWindow studio, BookSide side, string path, string text, int into, string view = "view-code" )
     {
+        var code = FocusCodeAt( studio, side, path, text, into, view );
+        Dispatcher.UIThread.RunJobs();
+        return code;
+    }
+
+    // Shared by the position status, PDF anchor and split scrolling checks: as PlaceCodeCaret, but the queued UI work is left for the
+    // check to run when it chooses, as those checks always did. One owner for the steps, required by the duplicate-code gate
+    // (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static TextEditor FocusCodeAt( StudioWindow studio, BookSide side, string path, string text, int into, string view = "view-code" )
+    {
         studio.ActivateBookSource( side, path );
         Execute( studio, view );
         var code = studio.Views[ side ].Editors[ path ];
         code.TextArea.Focus();
         code.CaretOffset = code.Text.IndexOf( text, StringComparison.Ordinal ) + into;
-        Dispatcher.UIThread.RunJobs();
         return code;
     }
 
@@ -343,6 +352,24 @@ internal sealed partial class GuiSuite
         studio.ActivateBookSource( BookSide.Revision, path );
         Execute( studio, viewCommand );
         return studio;
+    }
+
+    // Shared by the linked selection checks: the navigation book's second document in split view, with its Code editor. One owner
+    // for the opening, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of
+    // extending the test clone list.
+    private ( StudioWindow Studio, TextEditor Code ) OpenNavigationSplitCode()
+    {
+        var studio = OpenNavigationRevisionAt( "second.xhtml", "view-split" );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] );
+    }
+
+    // Shared by the position status and split scrolling checks: the navigation book with the current HTML document chosen and the
+    // Code caret before its first numbered paragraph, queued UI work left for the check to run. Same gate and owner request as above.
+    private ( StudioWindow Studio, TextEditor Code ) OpenNavigationHtmlAtFirstParagraph( string view = "view-code" )
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "current-html" );
+        return ( studio, FocusCodeAt( studio, BookSide.Revision, "second.xhtml", "Paragraph 1:", 0, view ) );
     }
 
     private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> OriginalBytes ) OpenNavigationBooks( string? screen = null )
