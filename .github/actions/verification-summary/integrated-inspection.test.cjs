@@ -6,12 +6,12 @@ const {execFileSync} = require('node:child_process');
 const {copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
 const {tmpdir} = require('node:os');
 const {join, posix} = require('node:path');
-const {downstream, inputs} = require('../../../scripts/scoped-quality.cjs');
-const {fixtures, scope, settingsFile} = require('../../../scripts/integrated-inspection.cjs');
+const {downstream, fixtures, inputs} = require('../../../scripts/scoped-quality.cjs');
+const {scope, settingsFile} = require('../../../scripts/integrated-inspection.cjs');
 
-// #670, run 2372 (the first integrated inspection after the module split of #649 and #677): 88 of its 101 findings
-// were usage rules in shared fixture projects whose consumers are module tests outside the integrated solution.
-// No application, tool, module or integration test directory is such a producer.
+// #670, runs 2372 and 2376 (the first integrated analyzers after the module split of #649 and #677): 88 findings of
+// InspectCode and the same 88 of Qodana were usage rules in shared fixture projects whose consumers are module tests
+// outside the integrated solution. No application, tool, module or integration test directory is such a producer.
 test('only the shared fixtures that module tests consume are producers without consumers in integration', () => {
   const data = inputs('.');
   const shared = fixtures(data);
@@ -26,8 +26,9 @@ test('only the shared fixtures that module tests consume are producers without c
   }
 });
 
-// #665, #670. A change to this integration-only scope must not invalidate the verified module packages.
-test('the integrated inspection scope is not an input of module verification', () => {
+// #665, #670. The settings writer serves the integrated inspection only; changing it must not invalidate the verified
+// module packages. The producer list itself belongs to the scoped analysis policy, which is such an input.
+test('the integrated settings writer is not an input of module verification', () => {
   assert.ok(readFileSync('scripts/module-plan.cjs', 'utf8').includes("'scripts/scoped-quality.cjs'"));
   assert.ok(!readFileSync('scripts/module-plan.cjs', 'utf8').includes('integrated-inspection'));
 });

@@ -55,15 +55,19 @@ packages' own license files ship under `licenses/` in every desktop package.
 - **Matched Skia and HarfBuzz packages.** Avalonia 12.2.1 renders its browser head with SkiaSharp 4.151.2 and
   HarfBuzzSharp 14.2.1.200 while its desktop packages still list SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3 as
   minimum versions. Svg.Skia 5.2.5 requires SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0, and PDFtoImage 5.4.0 requires
-  SkiaSharp 4.150.1. The default pins are SkiaSharp 4.159.0 and HarfBuzzSharp 14.4.0.202. Windows x86
+  SkiaSharp 4.150.1. The default pins are SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100. Windows x86
   selects SkiaSharp 4.151.1 for both the managed package and its native assets after
   [build 764](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47407316233/job/145321485677)
-  recorded a 4.159.0 access violation in the font stream API used by Avalonia. Native verification still
-  exercises that API with the packaged executable. HarfBuzzSharp 15 is a new major that no Avalonia release uses yet.
+  recorded a 4.159.0 access violation in the font stream API used by Avalonia. Portable PdfEvidence and
+  DocumentSurfaces packages compile against 4.151.1 so the same packages restore on x86 and hosts with newer pins.
+  Native verification exercises that API with the packaged executable.
 - **Two Linux Skia native packages.** Avalonia lists `SkiaSharp.NativeAssets.Linux` and PDFtoImage the
   fontconfig-free `SkiaSharp.NativeAssets.Linux.NoDependencies`; both are pinned to 4.159.0 and both contain
   `libSkiaSharp.so`. The published `linux-x64` application carries the fontconfig build, identical to the file in
   `SkiaSharp.NativeAssets.Linux` 4.159.0, which is why Linux packages need fontconfig.
+  The PdfEvidence test project lists the fontconfig-free package at 4.151.1, the release its module compiles against:
+  PDFtoImage alone brings the 4.150.1 library, which SkiaSharp 4.151.1 refuses to load, so the module's own tests
+  could not render a page on Linux (#686). That reference reaches no distributed package.
 - **Transitive packages owned by their parents.** Tmds.DBus.Protocol (Avalonia.FreeDesktop) and the
   `System.*` and `Microsoft.CodeAnalysis.Analyzers` packages of the netstandard2.0 generators resolve to the versions
   their parents were built and tested with. The report lists their newer releases for review.

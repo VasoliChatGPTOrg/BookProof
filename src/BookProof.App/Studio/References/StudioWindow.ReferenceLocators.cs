@@ -2,8 +2,11 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    /// <summary>The reader's choice to show the canonical references at the caret in the status bar (#608); off until chosen.</summary>
-    internal bool ReferenceStatusVisible { get; private set; }
+    /// <summary>
+    /// The reader's choice to show the canonical references at the caret in the status bar (#608), kept in the project and saved with
+    /// it (#686); off until chosen.
+    /// </summary>
+    internal bool ReferenceStatusVisible => ReferenceViewChoices.StatusVisible( Session.Project );
 
     private readonly ReferencePositionStatus _referenceStatus = new();
 
@@ -30,16 +33,13 @@ public sealed partial class StudioWindow
         var choice = await _runtime.ReferenceDialogs.ReferenceLocatorsAsync( this, workbench );
         if ( _closed || !ReferenceEquals( session, Session ) )
             return;
-        if ( workbench.ShowStatus != ReferenceStatusVisible )
-        {
-            ReferenceStatusVisible = workbench.ShowStatus;
-            PositionIndicator.Queue();
-        }
+        var stored = workbench.ShowStatus == ReferenceStatusVisible || ReferenceViewChoices.ShowStatus( session.Project, workbench.ShowStatus );
+        PositionIndicator.Queue();
 
         var message = await request.ApplyAsync( choice, RevealReferenceRangeAsync, ChooseReferenceExportPathAsync, ExportReferencesToAsync );
-        if ( message is not null )
+        if ( ( message ?? ( stored ? null : ReferenceUiText.ReferenceLocatorStatusNotStored ) ) is { } report )
         {
-            GlobalStatus.Text = message;
+            GlobalStatus.Text = report;
         }
     }
 

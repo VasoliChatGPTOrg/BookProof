@@ -21,6 +21,6 @@
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <AdditionalFiles Include="Localization/PdfEvidenceText.resx" CatalogNamespace="Vipl.BookProof.PdfEvidence.Localization" CatalogAccess="public" />
     <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" />
-    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpApiVersion)" />
   </ItemGroup>
 </Project>

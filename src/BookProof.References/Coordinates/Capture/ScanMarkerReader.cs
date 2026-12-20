@@ -20,7 +20,8 @@ public enum ScanMarkerMode
 /// A label read from one physical page of a scan (#607). Evidence is the exact text read, null for an inferred label; PrintedPage the
 /// page number printed on that page as read, or null when none was found. Alternatives are other readings of an uncertain marker:
 /// OCR confusions with several digits, or a header and footer that print different page numbers. Context is the words that follow
-/// the marker on the page, by which it is placed in the revision; Offset its position in the page text.
+/// the marker on the page, by which it is placed in the revision; Offset its position in the page text. Region is the rectangle of the
+/// page image where the evidence stands (#686), which <see cref="ScanMarkerRegions"/> gives a marker of a page read by OCR.
 /// </summary>
 public sealed record ScanMarker( string Scheme, int PdfPage, ReferenceLabel Label, ReferenceCertainty Certainty )
 {
@@ -29,6 +30,7 @@ public sealed record ScanMarker( string Scheme, int PdfPage, ReferenceLabel Labe
     public string? PrintedPage { get; init; }
     public string Context { get; init; } = "";
     public int Offset { get; init; }
+    public ReferenceScanRegion? Region { get; init; }
 
     public IEnumerable<ReferenceLabel> Readings() => Alternatives.Prepend( Label );
 }

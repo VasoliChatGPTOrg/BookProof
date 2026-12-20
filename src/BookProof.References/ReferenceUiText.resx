@@ -645,6 +645,9 @@
   <data name="ReferenceLocatorStatusOption" xml:space="preserve">
     <value>Show the references at the caret in the status bar</value>
   </data>
+  <data name="ReferenceLocatorStatusNotStored" xml:space="preserve">
+    <value>The status bar choice was not kept: this project holds reference view settings from a newer version of BookProof.</value>
+  </data>
   <data name="ReferenceLocatorPageList" xml:space="preserve">
     <value>Also write the scheme as the EPUB page list (pagination of one source edition only)</value>
   </data>
@@ -808,7 +811,7 @@
     <value>Correspondence</value>
   </data>
   <data name="EditionComparisonConfirmHelp" xml:space="preserve">
-    <value>Confirm that the selected row's compared locator names the same passage as a locator of another scheme of the work, with the basis you checked.</value>
+    <value>Confirm that the selected row's compared locator names the same passage as a locator of another scheme of the work, with the basis you checked. A locator of another work’s scheme is recorded as a parallel, listed apart.</value>
   </data>
   <data name="EditionComparisonTargetScheme" xml:space="preserve">
     <value>Corresponding scheme</value>
@@ -988,7 +991,13 @@
     <value>{0} is added at “{1}” on PDF page {2}.</value>
   </data>
   <data name="SourceCoordinatesPageMarkersImported" xml:space="preserve">
-    <value>Imported from the book’s page markers: {0} added, {1} already captured, {2} agree with existing places, {3} conflict with them, {4} not placed, {5} not labels of the scheme.</value>
+    <value>Imported from the book’s markers: {0} added, {1} already captured, {2} agree with existing places, {3} conflict with them, {4} not placed, {5} not labels of the scheme.</value>
+  </data>
+  <data name="SourceCoordinatesRangeEndsNotPlaced" xml:space="preserve">
+    <value>{0} ranges were added without their end, which could not be anchored.</value>
+  </data>
+  <data name="SourceCoordinatesOtherSchemeMarkers" xml:space="preserve">
+    <value>{0} reference markers name other schemes ({1}).</value>
   </data>
   <data name="SourceCoordinatesNoSideText" xml:space="preserve">
     <value>This text is not loaded.</value>
@@ -1005,6 +1014,30 @@
   <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
     <value>The ID of the element at the caret is repeated, so the place cannot be anchored.</value>
   </data>
+  <data name="EditionComparisonColocated" xml:space="preserve">
+    <value>Labels at the same place</value>
+  </data>
+  <data name="EditionComparisonConfirmColocated" xml:space="preserve">
+    <value>Confirm the selected pair</value>
+  </data>
+  <data name="EditionComparisonNoColocated" xml:space="preserve">
+    <value>No other label stands at this place</value>
+  </data>
+  <data name="EditionComparisonConfirmParallel" xml:space="preserve">
+    <value>Confirm parallel between works</value>
+  </data>
+  <data name="EditionComparisonRemoveParallel" xml:space="preserve">
+    <value>Remove parallel</value>
+  </data>
+  <data name="EditionComparisonParallelStatus" xml:space="preserve">
+    <value>Recorded: {0} runs parallel to {1} in another work. Undo removes it.</value>
+  </data>
+  <data name="EditionComparisonParallelRemovedStatus" xml:space="preserve">
+    <value>Removed the parallel between {0} and {1}. Undo restores it.</value>
+  </data>
+  <data name="EditionComparisonParallelRow" xml:space="preserve">
+    <value>{0} · parallel passage of {1} in {2}: {3}</value>
+  </data>
   <data name="EditionComparisonColocatedPair" xml:space="preserve">
     <value>{0} = {1} (same place)</value>
   </data>
@@ -1014,10 +1047,40 @@
   <data name="EditionComparisonColocatedBasis" xml:space="preserve">
     <value>Both labels stand at the same place in the text.</value>
   </data>
+  <data name="SourceCoordinatesRegion" xml:space="preserve">
+    <value>rectangle on the scan page recorded</value>
+  </data>
   <data name="SourceCoordinatesOcrPages" xml:space="preserve">
     <value>OCR read {0} pages without a text layer; {1} could not be read.</value>
   </data>
   <data name="SourceCoordinatesOcrUnavailable" xml:space="preserve">
     <value>Tesseract OCR is not installed, so pages without a text layer cannot be read.</value>
+  </data>
+  <data name="SourceCoordinatesOcrLanguages" xml:space="preserve">
+    <value>OCR languages for pages without a text layer (Tesseract codes, such as deu+lat)</value>
+  </data>
+  <data name="SourceCoordinatesOcrLanguagesUnreadable" xml:space="preserve">
+    <value>“{0}” is not a list of Tesseract language codes such as deu+lat; nothing was imported.</value>
+  </data>
+  <data name="SourceCoordinatesOcrLanguagesMissing" xml:space="preserve">
+    <value>Tesseract has no trained data for these OCR languages: {0}. Install the data, or change or clear the OCR languages; nothing was imported.</value>
+  </data>
+  <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
+    <value>No OCR languages are given, so pages without a text layer were not read.</value>
+  </data>
+  <data name="SourceCoordinatesAssignAtCaret" xml:space="preserve">
+    <value>Add at the caret</value>
+  </data>
+  <data name="SourceCoordinatesImportRevisionPageMarkers" xml:space="preserve">
+    <value>Import the revision’s markers</value>
+  </data>
+  <data name="SourceCoordinatesImportOriginalPageMarkers" xml:space="preserve">
+    <value>Import the original’s markers</value>
+  </data>
+  <data name="SourceCoordinatesNoCaret" xml:space="preserve">
+    <value>Place the caret in a document’s text in Code or Design, then open the source coordinates again.</value>
+  </data>
+  <data name="SourceCoordinatesOriginalSide" xml:space="preserve">
+    <value>in the original</value>
   </data>
 </root>

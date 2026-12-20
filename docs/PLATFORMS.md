@@ -136,6 +136,11 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   into `dotnet.native.wasm`, so a scan is read, rendered and its text layer read inside the tab and the
   demo opens with its scan. The browser runs .NET on one thread, so rendering a page holds the page for
   about a second; see [PDF scans in the browser](#pdf-scans-in-the-browser-572) for the memory limits.
+- **Print (#567).** The browser build carries the PeachPDF print engine and lays out and writes PDFs in the tab.
+  A browser exposes no installed fonts, so the head bundles DejaVu Serif and hands it to the engine: CSS generic
+  families and the engine's default family fall back to it. The engine adds about 10.5 MB of WebAssembly
+  (about 4.6 MB Brotli) and passes the fully trimmed publish. Android and iOS keep the print inspector without
+  the engine (#700, #647) and say that print needs the desktop.
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
 - **Size.** The browser build is fully trimmed (`TrimMode=full`, #576), the application's own
@@ -296,9 +301,10 @@ an APK of about 99 MB) and iOS were not measured: this workspace has no Android 
 `dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload (37.2 for SDK 11.0.100), a JDK (the workflow installs Microsoft OpenJDK 21) and the
 Android SDK; `dotnet build src/BookProof.iOS`
-needs macOS with Xcode 27.2, the version the `ios` workload (SDK 27.2) is built for, and a device build
-additionally needs the owner's signing identity. The mobile workflow builds the simulator app on GitHub's
-standard `xcode-27` image with Xcode 27.2 selected, so no Xcode version check is skipped.
+needs macOS with the Xcode release the installed `ios` workload is built for (workload 27.3 requires Xcode 27.3),
+and a device build additionally needs the owner's signing identity. The workflow builds the simulator app on
+GitHub's standard `xcode-27` image and selects the Xcode whose version the installed workload states, so no Xcode
+version check is skipped and a newer workload does not fail against a pinned Xcode.
 
 ## Runtime per platform (#518)
 
@@ -349,7 +355,7 @@ sources were read on 9 December 2026.
 
 | Requirement | Source | BookProof | State |
 |---|---|---|---|
-| Uploads are built with Xcode 26 or later and an iOS or iPadOS 26 SDK since 28 April 2026 | [Upcoming requirements](https://developer.apple.com/support/upcoming-requirements/) | Xcode 27.2 and the `ios` workload for SDK 27.2 (mobile.yml) | Met by the toolchain; no upload build exists |
+| Uploads are built with Xcode 26 or later and an iOS or iPadOS 26 SDK since 28 April 2026 | [Upcoming requirements](https://developer.apple.com/support/upcoming-requirements/) | The Xcode 27 release of the installed `ios` workload (27.3 in December 2026; the `ios` job of build.yml) | Met by the toolchain; no upload build exists |
 | iOS and iPadOS uploads target iOS 13 or later since 9 September 2026 | Same page | iOS 17.0 | Met |
 | Required-reason API use, including from third-party SDKs, is declared in a privacy manifest (`PrivacyInfo.xcprivacy`) since 1 May 2024 | Same page; [.NET guidance](https://github.com/dotnet/macios/blob/main/docs/apple-privacy-manifest.md) | The app has no privacy manifest. .NET itself and the bundled native libraries may call such APIs; the PDFium framework in the package carries no manifest | Not met and not assessed |
 | Listed third-party SDKs carry their own privacy manifest and signature | [Third-party SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/) | None of BookProof's native dependencies (SkiaSharp, HarfBuzz, PDFium) or .NET or Avalonia is on the list | Not applicable on 9 December 2026 |

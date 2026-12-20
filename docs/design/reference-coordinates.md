@@ -105,6 +105,9 @@ library order. The same library always writes the same bytes. Format version 1 i
 optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`;
 version 4 (#686) adds the optional `identifier` of a source. A version 3 entry is read as version 4 without identifiers, and a version 1,
 2 or 3 entry that writes an `identifier` is refused as invalid rather than adopted.
+Version 5 (#686) adds the optional `region` of a provenance: the scan rectangle of a label as `left`, `top`, `width` and `height`,
+fractions of the page. A version 4 entry is read as version 5 without rectangles, an earlier entry that writes a `region` is refused,
+and so is a rectangle that is empty, reaches outside the page or stands in a provenance without a physical page.
 A version 1 or 2 entry is read as version 3, every coordinate on the revision (the only text an anchor could name then) and no
 correspondence, and written as version 3; a version 1 entry with a `provenance` member, and a version 1 or 2 entry with a `side` or
 `correspondences` member, is refused as invalid rather than adopted. `schemaVersion` is read first,
@@ -187,17 +190,22 @@ read.
   Each is one Undo step through `ChangeReferences`; the evidence that was read always stays.
 - **Caret and page markers (#686)**: `ReferenceCaretAnchors.At` anchors a place of a committed source (the editor caret) by the first
   words of the visible text after it in the innermost element with an ID, at their offset in that element's text; a caret inside a tag,
-  without following text, outside named elements or in a repeated ID is reported, and a pending draft is refused. `ReferencePageMarkers
+  without following text, outside named elements or in a repeated ID is reported, and a pending draft is refused. `ReferenceBookMarkers
   .Capture` turns the page-break markers and page-list targets a book already carries (#435 `SourcePages`) into observed coordinates of
   a chosen scheme on the revision or the original, anchored after each marker, with the label as written as evidence; it adds nothing
   twice, confirms or reports a conflict at an occupied place, keeps unplaceable pages unplaced and reports labels the scheme cannot read.
+  The same capture reads the reference markers an export wrote back into coordinates (below, "Reading the markers back").
   `SourceCoordinateWorkbench.AssignAtCaret` (either side, on the shown scan page) and `ImportPageMarkersAsync` commit them as one Undo
-  step; the dialog does not offer them yet.
+  step. The dialog offers both: the host gives the workbench the caret of the active document as its editor shows it when the command
+  runs (`ReferenceCaret`, Code or Design, either side), "Add at the caret" adds the written label there, and one import button for each
+  side whose text is loaded (`TextSides`) captures that side's page markers. Without a caret the status says where to place it. The
+  list shows the revision's labels and then the original's, marked "in the original", and "Show in scan and text" reveals a label in
+  the text of its own side.
 - **GUI**: the `source-coordinates` command (command search, a revision with a loaded scan) opens the Source coordinates dialog. It
   defines a scheme for the scan's edition (a prefix such as A or B, or no prefix for printed page numbers), imports the chosen
   scheme's markers off the UI thread, lists each coordinate with its certainty, other readings, PDF and printed page, misread
-  evidence and place, verifies, corrects and adds labels, and opens a coordinate on its scan page with its anchored text selected in
-  Code.
+  evidence and place, verifies, corrects and adds labels (on the scan page shown or at the editor caret), captures the page markers
+  the books carry, and opens a coordinate on its scan page with its anchored text selected in Code.
 
 
 ### OCR for image-only scans (#686)
@@ -208,8 +216,53 @@ standard input and hOCR on standard output, under a two-minute limit per page. `
 the page text and every word with its box as fractions of the page image and its confidence: the scan rectangle evidence of an image-only
 page. `ScanOcrFallback.CompleteAsync` reads only pages without a text layer and lists the pages it could not read; a page with text keeps
 it. `SourceCoordinateWorkbench.Ocr` gives scan import the engine, a page renderer and the Tesseract languages (`deu+lat`); its status says
-how many pages OCR read, and without Tesseract an image-only scan is refused with that reason. The host still has to pass a page renderer
-and the language choice from its dialog.
+how many pages OCR read, and without Tesseract an image-only scan is refused with that reason.
+
+The host gives every source coordinates dialog that source: the engine the References module registers (`IScanOcr`, the installed
+Tesseract), `PdfRasterizer.PageImage` as the renderer (the scan's own bytes, one page as PNG at `ScanOcrFallback.PageImageDpi`, off the UI
+thread; a page PDFium cannot render is null and is listed as unread) and `ScanOcrFallback.LanguagesFor` of the revision's declared
+language as the languages to start from (`de` → `deu`, `sr` → `srp+srp_latn`, `sr-Latn` → `srp_latn`, `zh-TW` → `chi_tra`; nothing for
+a tag that names no language). The dialog shows the language field only while import would read a page by OCR
+(`SourceCoordinateWorkbench.ReadsByOcr`: the engine can run and a page has no text). What the reader writes there is what the pages
+are read in: a list that is not Tesseract codes refuses the import before anything is read, and an empty field leaves those pages
+unread, which the status states next to what the text layer gave.
+
+A language without trained data is named before any page is read. Tesseract reads on in the languages it could load when another of the
+list is missing (`-l deu+xyz` reads in German and only writes the failure to its error output), so the reader would otherwise only see
+worse text. `IScanOcr.InstalledLanguagesAsync` states the engine's languages (`tesseract --list-langs`, read by
+`TesseractOcr.ListedLanguages`; null when the engine cannot say, which refuses nothing), `ScanOcrFallback.MissingLanguages` gives the
+ones of the request that are not among them, and the import is refused with their names and changes nothing; the reader installs the
+data, changes the list or clears it. Where Tesseract is installed, a test runs the real program: it lists its languages and reads a
+fixture page image from standard input into words with their boxes. The CI job of the References module installs Tesseract with
+English and German data for that test (`module.yml`); the test is skipped wherever the program is absent, including the integration jobs.
+
+### Scan rectangle evidence (#686)
+
+A label read from a scan records where it stands on the page. `ScanMarkerRegions.Locate` gives each marker of a page OCR read the
+rectangle of its evidence: the boxes of the words the exact text read stands in, joined, as fractions of the page to four decimals
+(`ReferenceScanRegion`). It is recorded only when that text stands at exactly one place on the page, bounded by characters that are
+neither letters nor digits; evidence that is repeated or not found gets no rectangle rather than a guessed one, and an inferred label
+has no evidence to locate. Import copies the rectangle into the label's provenance (`ReferenceProvenance.Region`, stored from
+version 5), where a correction keeps it with the evidence.
+
+A page with a text layer of its own has no word boxes; its labels are measured in the scan itself. `ScanMarkerRegions.LocateInTextAsync`
+finds, under the same rule of one place, where the evidence of a marker without a rectangle starts in its page's own text and asks the
+workbench's `TextRegions` (`ScanTextMeasure`: the page, the start and the text of each run) for the rectangle; a run the reader does
+not measure, or an answer that is not one rectangle for each run, records nothing, and without a reader such labels have no
+rectangle. The application gives `PdfTextReader.Rectangles`, which opens the scan's own bytes once and joins PDFium's character boxes
+of the run, skipping the spaces between words. It first checks that the page's text holds the run at that start and answers nothing
+when it does not, when a character up to the run's end lies outside the Basic Multilingual Plane (PDFium then counts text and
+characters differently), when a character has no box, or when the run lies outside the displayed page. The corners are mapped the way
+PDFium renders the page, so a rotated or cropped page is measured as it is shown, exact to a ten-thousandth of the page.
+
+The dialog's row of such a label says that its rectangle is recorded. Showing the label opens its scan page with the rectangle marked:
+`SourceCoordinateWorkbench.ShowAsync` gives the page and the rectangle to the host, and `PdfPagePresenter.ShowLabelEvidenceAsync`
+draws it on the single-page scan image as a dashed outline just outside the words, described in the image's help text. The mark is
+only shown: it is no Undo step, it does not touch the manual reference rectangle of #189 or the scan bytes, and it goes when another
+page or scan is displayed. The continuous scan view and the inspector preview do not draw it. Not yet covered: drawing or correcting
+a rectangle by hand, bringing the rectangle into view when the page is zoomed in, and measuring labels that were imported before their
+scan's reader could (importing the scan again leaves a label that is already captured as it is).
+
 ## Navigation and export (#608)
 
 Issue [#608](https://github.com/VasoliChatGPTOrg/BookProof/issues/608) finds locators in the revision, cites selections by them and
@@ -249,7 +302,7 @@ Standards assessed:
 |---|---|---|
 | `epub:type="pagebreak"` with `role="doc-pagebreak"` and the label as `aria-label` | EPUB 3 Structural Semantics, DPUB-ARIA 1.0 | the markers of a scheme that is one source edition's pagination, when the page list is written |
 | `<nav epub:type="page-list">` linking to those markers | EPUB 3 navigation document | the same scheme; written through the existing `PageList` writer |
-| `pageBreakSource` (or the older `dc:source` refined by `source-of pagination`) | EPUB Accessibility 1.1 / Page Source Identification (W3C CG report) | **not written** |
+| `pageBreakSource` (or the older `dc:source` refined by `source-of pagination`) | EPUB Accessibility 1.1 / Page Source Identification (W3C CG report) | `a11y:pageBreakSource`, written with the page list when the scheme's source states an identifier (#686, below); `dc:source` is not written |
 | visible bracketed text before the passage (`[A51]`) | none needed: plain readable XHTML | every exported marker |
 | `data-reference-scheme`, `data-reference-label` | HTML custom data attributes, ignored by other readers | reading the markers back into BookProof; not interoperable metadata |
 
@@ -279,17 +332,34 @@ Standards assessed:
   report counts them (`RangeEnds`); a milestone gets none, because its end is the next marker. `Read` pairs each end marker with the
   nearest earlier start of its scheme and label that has no end yet (`EndPath`, `EndId`), so the gap after a range survives a reopen;
   an end marker without such a start is ignored.
+- **Reading the markers back (#686).** `ReferenceBookMarkers.Capture`, behind the source coordinates dialog's import button of each
+  side, turns the reference markers of the chosen scheme into observed coordinates of that side: anchored by the words after the
+  marker, with the label as written as evidence and no scan, as for a page of the book. A marker is taken only when its
+  `data-reference-scheme` is the chosen scheme's ID; markers of other schemes are counted and named by scheme ID, and nothing is
+  guessed for them (a scheme defined by hand has a project-local ID, so its markers return only where that scheme is defined). An end
+  marker anchors the last words before it, quoted from the text after the previous marker so that an end never quotes a label, and
+  the range returns as a range; a range whose end has no named place returns as a milestone and is counted. The readings an
+  uncertain marker shows (`[B76 / B78]`) return as the label and its alternatives. Reference markers directly after a marker are
+  passed over, so a label is anchored by the book's text. A page break that is also a reference marker of the scheme is taken once.
+  The anchors belong to the copy's text, markers included, and the copy is only read; nothing private returns, since none was
+  written. A coordinate already at a marker's place is confirmed or reported as a conflict, never overwritten.
 
 ### Application
 
 The `reference-locators` command (command search; a revision with at least one scheme) opens the Reference locators dialog: choose a
 scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced and missing results, show a found locator selected in
 Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
-caret in the status bar (beside the source page and the rendered sheet; off by default and not persisted), and export the copy with
+caret in the status bar (beside the source page and the rendered sheet; off by default), and export the copy with
 or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
 `ReferenceLocatorRequest.OpenAsync` (and `ReferenceLocatorWorkbench.PrepareAsync`) places every scheme's coordinates off the UI thread
 once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
 remain and build their maps per operation.
+
+The status bar choice is kept in the project and saved with it (#686). `ReferenceViewChoices` reads and writes it as the module
+section `References.View` of the project manifest, version 1, `{ "status": true }`. It is view state like the displayed scan page:
+choosing adds no Undo step and does not count as a change of the book, and each project has its own choice. A section of a later
+version, or one of an unfamiliar shape, is left as it is: the status bar then shows no references, and a choice made in the dialog is
+reported as not kept.
 
 ## Edition comparison (#609)
 
@@ -328,7 +398,9 @@ its sources are the panes that workspace shows, each keeps its own role and stat
 - **Co-located labels (#686).** `ReferenceCorrespondences.Colocated` offers, for a locator, the certain labels of other schemes of the
   same work anchored at the same place of the same text (A19 and B33 at one paragraph start); `EditionComparisonWorkbench.ConfirmColocated`
   records an offered pair as a correspondence in one Undo step, with the reader's basis or the stated basis that both labels stand at one
-  place. Nothing is recorded without that confirmation, so the decision below stands.
+  place. Nothing is recorded without that confirmation, so the decision below stands. The edition comparison dialog offers the pairs of
+  the compared locator in a choice under its results, the first one chosen, and "Confirm the selected pair" records it with the basis
+  written in the form; without an offer the choice says that no other label stands at the place and the button is disabled.
 
 
 ### Parallels between works (#686)
@@ -340,6 +412,14 @@ and stated basis, only on an explicit confirmation; nothing infers it, and a par
 locators into the other: `ReferenceComparisons.Compare` lists it in `ReferenceComparison.Parallels`, apart from the equivalents, so it is
 neither matched in the witnesses nor counted as one-to-many. The `relation` member is part of version 4 of the entry; an earlier entry
 that states it is refused.
+
+In the edition comparison dialog the reader records a parallel with the form that confirms a correspondence: when the chosen target
+scheme belongs to another work than the compared locator's (`EditionComparisonWorkbench.IsParallel`), the button reads "Confirm parallel
+between works" and `Confirm` records the parallel with the stated basis as one Undo step. A scheme of the same work still records a
+correspondence, so neither refusal above can be reached by a slip of the form. The parallels of the compared locator
+(`EditionComparisonWorkbench.Parallels`) are listed after the equivalents, one line each with the other work's locator and scheme, the
+locator the parallel was recorded for, the other work's title and the basis. A parallel line leads to no place, so it cannot be shown
+in a pane; selecting it turns the remove button into "Remove parallel", which removes it as one Undo step.
 ### Design decisions
 
 - **Correspondences are their own data referring to locators**, as reserved by #606, not coordinates and not a crosswalk table: a
@@ -365,15 +445,15 @@ step), and shows the selected match in its own pane or each source's target in i
 
 ## Follow-ups
 
-- **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page as
-  evidence, placing a coordinate at the editor caret, capture from page-break markers already in the book, OCR of a scan without
-  a text layer, and a docked panel instead of the dialog.
-- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, a persisted status choice, export from the
-  browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
-  exported markers back into coordinates (they are read as markers only).
-- **#609** (above). Not yet covered: placing coordinates on the original from the GUI (capture or the caret), confirming a
-  co-located label pair with one action, a docked comparison pane instead of the dialog, correspondences between locators of
-  different works (a commentary and its text), and comparing more than the three project sources.
+- **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
+  The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
+  OCR or from the scan's text layer, shown as evidence in the scan view, are covered under #686 (above).
+- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view and export from the browser build. The page
+  break source of a source with an identifier, the end marker of an explicit range and reading exported markers back into coordinates
+  are covered under #686 (above).
+- **#609** (above). Not yet covered: a docked comparison pane instead of the dialog, and comparing more than the three project
+  sources. Placing coordinates on the original from the GUI (page markers and the caret), confirming a co-located label pair with one
+  action and parallels between works are covered under #686 (above).
 
 ## Verification
 
@@ -387,15 +467,20 @@ partial, conflicting (text and scan), unchained and no-match cases and evidence 
 and three sources and refused source sets; confirmation and removal as Undo steps with provenance that keep drafts and the original's
 bytes, refused pairs and original anchors, and unplacing on removing the original; version 3 persistence and the migration of versions 1
 and 2 with refused later members. `GuiSuite.EditionComparison` drives the native dialog, the source choice, confirmation and removal
-with Undo, and the command showing a match in one pane and each source's match in its pane; `edition-comparison-<theme>` captures render
-the dialog.
+with Undo, the offer and one-button confirmation of a label standing at the same place (#686), a parallel with another work's
+scheme recorded, listed apart and removed (#686), and the command showing a match in one pane and each source's match in its pane;
+`edition-comparison-<theme>` captures render the dialog. `ReferenceSuite.Parallels` (#686) covers the confirmation of a parallel and
+its refusals, its listing apart in a comparison, version 4 persistence, and the workbench recording, listing and removing one as Undo
+steps.
 
 `ReferenceSuite.Navigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit
 ends, missing, unplaced, duplicate, uncertain and incomplete locators in several schemes; exact quotations across paragraphs and through
 markup and entities with ambiguous, gap and before-first cases and refused selections; independence from views, zoom, fonts, reading
 position and print profile, apart from the book's page markers and print page labels; and the export with page list, readable-only,
 canonical, existing-pagination and navigation-less outcomes, reopened offline, without private data and without touching the
-revision. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
+revision. `ReferenceSuite.BookMarkers` (#686) covers reading an export's markers back: ranges with their ends, uncertain readings,
+the returned places, repeated capture, another scheme's markers, an occupied place, exported page breaks taken once, and edited
+markers without an anchorable place, ID or readable label, reported and committed as one Undo step. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
 `reference-locators-<theme>` captures render the dialog.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
@@ -403,6 +488,11 @@ inferred and nonconsecutive pages, placement and its refusals, import with paral
 replacement scan, navigation targets, verification, correction and manual assignment as Undo steps that keep the scan bytes and
 drafts, version 2 persistence, version 1 migration and refused provenance. `GuiSuite.SourceCoordinates` reads a real PDF text layer
 through PDFium and drives the native dialog and the command; `source-coordinates-<theme>` captures render the dialog.
+
+`ReferenceSuite.ScanRegions` (#686) covers the rectangle from OCR's word boxes and the one measured in a text layer, each only at one
+place, their import, display and persistence. `PdfEvidenceSuite.TextRectangles` reads a real PDF and holds the measured rectangle
+against the page's stated layout and, on a rotated and cropped page, against the ink PDFium renders;
+`GuiSuite.SourceCoordinatesOcr` marks both kinds of rectangle on the scan page in the studio.
 
 
 `CoreSuite.ReferenceCoordinates` covers label reading, writing and ordering for every fixture, the user-defined scheme and

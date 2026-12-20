@@ -5,7 +5,7 @@ using Vipl.BookProof.References.Themes;
 
 namespace Vipl.BookProof.References;
 
-/// <summary>Provides the offline library and the styles for citation and coordinate editors.</summary>
+/// <summary>Provides the offline library, the OCR engine of scan capture and the styles for citation and coordinate editors.</summary>
 public sealed class ReferencesModule : IBookProofModule, IStyledModule
 {
     public static ModuleId Id { get; } = new( "references" );
@@ -20,5 +20,6 @@ public sealed class ReferencesModule : IBookProofModule, IStyledModule
             Path.GetDirectoryName( provider.GetRequiredService<IWorkspacePreferences>().SettingsPath )!,
             PreferenceFile.LockForUpdate, PreferenceFile.WriteJson ) );
         services.AddSingleton<LocalReferenceLibrary>();
+        services.AddSingleton<IScanOcr>( _ => TesseractOcr.Installed() );
     }
 }

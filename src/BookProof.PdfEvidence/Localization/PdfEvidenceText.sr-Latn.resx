@@ -199,6 +199,9 @@
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Originalne boje skena</value>
   </data>
+  <data name="PdfLabelEvidenceHelp" xml:space="preserve">
+    <value> Isprekidani pravougaonik označava mesto gde je prikazana referentna oznaka pročitana.</value>
+  </data>
   <data name="PdfRegionHelp" xml:space="preserve">
     <value>Ručni referentni pravougaonik. Ovo ne označava nijednu izmenu kao proverenu.</value>
   </data>

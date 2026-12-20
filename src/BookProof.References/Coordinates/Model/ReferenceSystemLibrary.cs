@@ -19,10 +19,15 @@ public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLib
     byte[]? IProjectSection.Write() => IsEmpty ? null : ReferenceSystemFile.Write( this );
 
     /// <summary>
-    /// Version 4 (#686) adds the identifier of a source and the parallel relation of a correspondence between two works; versions 1 (#606),
-    /// 2 (#607) and 3 (#609) are read and migrated.
+    /// Version 5 (#686) adds the scan rectangle of a label's provenance; versions 1 (#606), 2 (#607), 3 (#609) and 4 (#686) are read and
+    /// migrated.
     /// </summary>
-    public const int CurrentVersion = 4;
+    public const int CurrentVersion = 5;
+
+    /// <summary>
+    /// The format of the #686 source identifiers and parallel relations of a correspondence between two works, without scan rectangles.
+    /// </summary>
+    public const int IdentifierVersion = 4;
 
     /// <summary>The format of #609, with sides and correspondences but without source identifiers.</summary>
     public const int CorrespondenceVersion = 3;

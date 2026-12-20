@@ -36,6 +36,8 @@ public sealed partial class ReferenceSuite
     // Persistence of the identifier (reference-coordinates.md "Persistence": a format change raises the version and reads the previous
     // ones): version 4 writes and reopens it byte for byte, a version 3 entry without identifiers migrates unchanged, and a version 3 entry
     // that states one, or a version 4 entry with an identifier that is not in its stored form, is refused instead of being adopted.
+    // Since the #686 scan rectangles the entry is written as version 5 (ScanRegionPersistence); the identifier member is as it was, and
+    // the checks below follow the current version.
     [ Fact( DisplayName = "A source identifier survives save and reopen in version 4, version 3 migrates, and an earlier or malformed identifier is refused" ) ]
     public async Task SourceIdentifierPersistence()
     {
@@ -47,28 +49,17 @@ public sealed partial class ReferenceSuite
             Assert.Contains( $"\"identifier\": \"{FirstEditionIsbn}\"", json, StringComparison.Ordinal );
             Assert.Contains( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", json, StringComparison.Ordinal );
 
-            var plain = LocatorSystems();
-            session.ChangeReferences( session.Project.References, plain );
-            var ( legacy, _ ) = await SavedAndReopened( session.Project, directory, "legacy", plain );
-            var current = await ReadReferenceEntry( legacy );
-            await WriteReferenceEntry( legacy, AsVersion( current, ReferenceSystemLibrary.CorrespondenceVersion ) );
-            var migrated = await ReferenceProject.LoadAsync( legacy, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( migrated.References == plain && migrated.References.SchemaVersion == ReferenceSystemLibrary.CurrentVersion, "A version 3 entry did not migrate unchanged" );
+            await EarlierEntryMigrates( session, directory, LocatorSystems(), ReferenceSystemLibrary.CorrespondenceVersion );
 
             await RefusedReferenceEntries( path,
                 json,
-                [ ( AsVersion( json, ReferenceSystemLibrary.CorrespondenceVersion ), ReferencesErrors.InvalidReferenceSystems ),
+                [ ( EntryOfVersion( json, ReferenceSystemLibrary.CorrespondenceVersion ), ReferencesErrors.InvalidReferenceSystems ),
                     ( json.Replace( FirstEditionIsbn, "ISBN 978-0-306-40615-7", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ) ] );
         }
         finally
         {
             Directory.Delete( directory, true );
         }
-
-        return;
-
-        static string AsVersion( string json, int version ) =>
-            json.Replace( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", $"\"schemaVersion\": {version}", StringComparison.Ordinal );
     }
 
     // The export side of the decision (EPUB Accessibility 1.1 pageBreakSource and the pageNavigation and pageBreakMarkers features): a page

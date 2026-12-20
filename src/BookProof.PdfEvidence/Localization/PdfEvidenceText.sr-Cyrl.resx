@@ -200,6 +200,9 @@
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Оригиналне боје скена</value>
   </data>
+  <data name="PdfLabelEvidenceHelp" xml:space="preserve">
+    <value> Испрекидани правоугаоник означава место где је приказана референтна ознака прочитана.</value>
+  </data>
   <data name="PdfRegionHelp" xml:space="preserve">
     <value>Ручни референтни правоугаоник. Ово не означава ниједну измену као проверену.</value>
   </data>

@@ -48,6 +48,9 @@ internal sealed class StudioRuntime : IDisposable
 #if BOOKPROOF_REFERENCES
     internal LocalReferenceLibrary LocalReferences { get; }
     internal IReferenceDialogs<Window> ReferenceDialogs { get; }
+
+    /// <summary>The OCR engine that reads scan pages without a text layer (#686).</summary>
+    internal IScanOcr ScanOcr { get; }
 #endif
 #if BOOKPROOF_ZOTERO
     internal IZoteroDialogs<Window> ZoteroDialogs { get; }
@@ -95,6 +98,7 @@ internal sealed class StudioRuntime : IDisposable
 #if BOOKPROOF_REFERENCES
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
         ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs<Window>>();
+        ScanOcr = provider.GetRequiredService<IScanOcr>();
 #endif
 #if BOOKPROOF_ZOTERO
         ZoteroDialogs = provider.GetRequiredService<IZoteroDialogs<Window>>();

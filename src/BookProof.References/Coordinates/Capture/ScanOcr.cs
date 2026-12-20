@@ -22,6 +22,12 @@ public interface IScanOcr
 
     /// <summary>Reads one page image (PNG) in the languages given as Tesseract codes such as <c>deu+lat</c>; null when nothing could be read.</summary>
     Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default );
+
+    /// <summary>
+    /// The language codes the engine has trained data for, or null when it cannot say. Capture names the languages of a request that are
+    /// not among them before any page is read; a null answer refuses none beforehand.
+    /// </summary>
+    Task<ImmutableArray<string>?> InstalledLanguagesAsync( CancellationToken ct = default );
 }
 
 /// <summary>
@@ -41,8 +47,73 @@ public static partial class ScanOcrFallback
     [ GeneratedRegex( "^[a-z]{3}(_[a-z]+)?(\\+[a-z]{3}(_[a-z]+)?)*$", RegexOptions.CultureInvariant ) ]
     private static partial Regex LanguageCodes();
 
+    private const char LanguageSeparator = '+';
+
     /// <summary>Whether <paramref name="languages"/> names Tesseract languages in the accepted form.</summary>
     public static bool IsLanguageList( string languages ) => LanguageCodes().IsMatch( languages );
+
+    /// <summary>Whether <paramref name="language"/> is one Tesseract language code.</summary>
+    public static bool IsLanguage( string language ) => !language.Contains( LanguageSeparator ) && IsLanguageList( language );
+
+    /// <summary>
+    /// The languages of the list <paramref name="languages"/> that are not among <paramref name="installed"/>, each once and in the
+    /// order written. Tesseract reads on in the languages it could load when another of the list has no trained data, so a missing one
+    /// would otherwise only show as worse text.
+    /// </summary>
+    public static ImmutableArray<string> MissingLanguages( string languages, ImmutableArray<string> installed ) =>
+    [
+        .. languages.Split( LanguageSeparator )
+            .Distinct()
+            .Where( language => !installed.Contains( language ) )
+    ];
+
+    /// <summary>The resolution a scan page is rendered at for OCR: Tesseract reads print best at about 300 dpi.</summary>
+    public const int PageImageDpi = 300;
+
+    private const string SerbianCyrillic = "srp", SerbianLatin = "srp_latn", Norwegian = "nor", SimplifiedChinese = "chi_sim", TraditionalChinese = "chi_tra",
+        CyrillicSuffix = "_cyrl", LatinScript = "Latn", CyrillicScript = "Cyrl", TraditionalScript = "Hant";
+
+    /// <summary>The regions whose Chinese is written in traditional characters when the tag states no script.</summary>
+    private static readonly string[] TraditionalChineseRegions = [ "TW", "HK", "MO" ];
+
+    /// <summary>
+    /// The Tesseract languages to offer for a book whose package declares the BCP 47 tag <paramref name="bookLanguage"/>, or an empty
+    /// string when the tag names no language. Tesseract's codes are the three-letter ISO 639-2 codes, except where it names a script or
+    /// writes Norwegian and Chinese its own way; Serbian without a script is offered in both. This is only the default the dialog shows:
+    /// the reader sees it and may change it before any page is read.
+    /// </summary>
+    public static string LanguagesFor( string? bookLanguage )
+    {
+        var subtags = ( bookLanguage ?? "" ).Trim().Split( '-', '_' );
+        var language = subtags[ 0 ].ToLowerInvariant();
+        var code = language switch
+        {
+            "sr" => Has( LatinScript ) ? SerbianLatin : Has( CyrillicScript ) ? SerbianCyrillic : SerbianCyrillic + LanguageSeparator + SerbianLatin,
+            "zh" => Has( TraditionalScript ) || TraditionalChineseRegions.Any( Has ) ? TraditionalChinese : SimplifiedChinese,
+            "no" or "nb" or "nn" => Norwegian,
+            "az" or "uz" when Has( CyrillicScript ) => ThreeLetterCode( language ) + CyrillicSuffix,
+            _ => ThreeLetterCode( language )
+        };
+        return IsLanguageList( code ) ? code : "";
+
+        bool Has( string subtag ) => subtags.Skip( 1 ).Contains( subtag, StringComparer.OrdinalIgnoreCase );
+    }
+
+    /// <summary>The ISO 639-2 code of a primary language subtag: a three-letter subtag is its own code, a two-letter one is looked up.</summary>
+    private static string ThreeLetterCode( string language )
+    {
+        if ( language.Length != 2 || !language.All( char.IsAsciiLetterLower ) )
+            return language;
+
+        try
+        {
+            return CultureInfo.GetCultureInfo( language ).ThreeLetterISOLanguageName;
+        }
+        catch ( CultureNotFoundException )
+        {
+            return "";
+        }
+    }
 
     /// <summary>
     /// Fills each page of <paramref name="layer"/> that has no text with what <paramref name="ocr"/> reads on the image

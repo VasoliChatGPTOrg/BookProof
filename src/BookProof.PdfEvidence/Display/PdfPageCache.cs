@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-using SkiaSharp;
 
 namespace Vipl.BookProof.PdfEvidence;
 
@@ -10,7 +8,6 @@ namespace Vipl.BookProof.PdfEvidence;
 /// </summary>
 public sealed class PdfPageCache : IDisposable
 {
-    private const int LosslessPngQuality = 100;
     private readonly Func<ImmutableArray<byte>, int, byte[]> _render;
     private readonly int _maxPages;
     private readonly long _maxBytes;
@@ -116,13 +113,7 @@ public sealed class PdfPageCache : IDisposable
     /// <summary>Observes the failure of a render whose caller stopped waiting for it.</summary>
     private static void ObserveAbandonedFailure( Task rendering ) => _ = rendering.Exception;
 
-    private static byte[] RenderPage( ImmutableArray<byte> source, int page, int previewDpi )
-    {
-        using var stream = new MemoryStream( ImmutableCollectionsMarshal.AsArray( source )!, writable: false );
-        using var bitmap = PdfRasterizer.RenderPage( stream, page - 1, previewDpi );
-        using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, quality: LosslessPngQuality );
-        return encoded.ToArray();
-    }
+    private static byte[] RenderPage( ImmutableArray<byte> source, int page, int previewDpi ) => PdfRasterizer.RenderPagePng( source, page - 1, previewDpi );
 
     public void Dispose()
     {

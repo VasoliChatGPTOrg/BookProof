@@ -1,9 +1,42 @@
 using Vipl.BookProof.PrintModel;
+#if BROWSER_PRINT
+using Vipl.BookProof.Print;
+#else
 using Vipl.BookProof.PrintSetup.Localization;
+#endif
 
 namespace Vipl.BookProof.App.Print;
 
-/// <summary>The single-view heads carry no print engine: the print preview says so instead of showing pages.</summary>
+#if BROWSER_PRINT
+/// <summary>
+/// The browser head's print engine (#567): the desktop engine with the font the head bundles, because a browser exposes no
+/// installed fonts, so the CSS generic families and the engine's default family fall back to it.
+/// </summary>
+internal static class PrintEngine
+{
+    private const string BundledFontResource = "BookProof.Bundled.DejaVuSerif.ttf";
+    private const string BundledFontFamily = "DejaVu Serif";
+
+    private static readonly Lazy<ImmutableArray<PrintBundledFont>> BundledFonts = new( ReadBundledFonts );
+
+    internal static bool IsSupported => true;
+
+    internal static PrintFontCatalog InstalledFonts => Vipl.BookProof.Print.PrintEngine.InstalledFonts;
+
+    internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) =>
+        Vipl.BookProof.Print.PrintEngine.RenderAsync( book, profile, BundledFonts.Value, cancellationToken );
+
+    private static ImmutableArray<PrintBundledFont> ReadBundledFonts()
+    {
+        using var stream = typeof( PrintEngine ).Assembly.GetManifestResourceStream( BundledFontResource )
+            ?? throw new InvalidOperationException( BundledFontResource );
+        using var data = new MemoryStream();
+        stream.CopyTo( data );
+        return [ new( BundledFontFamily, [ .. data.ToArray() ] ) ];
+    }
+}
+#else
+/// <summary>The mobile single-view heads carry no print engine (#700, #647): the print preview says so instead of showing pages.</summary>
 internal static class PrintEngine
 {
     internal static bool IsSupported => false;
@@ -14,3 +47,4 @@ internal static class PrintEngine
     internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) =>
         throw new PlatformNotSupportedException( PrintSetupText.PrintPreviewNeedsDesktop );
 }
+#endif

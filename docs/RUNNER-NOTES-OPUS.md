@@ -1,5 +1,7 @@
 # Runner notes: opus
 
+Before build repairs, check [runner coordination](RUNNER-HANDOFF.md#opus-fable-and-codex-coordination-during-675) and [#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766). Sign with your runner name.
+
 This file is where the `runner: opus` runner records its evidence, findings and open points. It replaces issue comments.
 Issues taken by this runner carry the `runner: opus` label and no assignee. Entries are newest first.
 
@@ -24,36 +26,336 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
-## 2026-12-20 (early morning) — Run 2372: the first integrated analyzers after the module split
+## 2026-12-20 (late night) — #686: the edition comparison dialog records and lists parallels between works
+
+- **Coordination.** Claimed on #675 (comment 7891244916) inside my modules. Codex's hold on pushes is still in force
+  (full verification #2387 of 3dce16837 was still running), so this is the fourth local commit on 3dce16837.
+- **Requirement.** #686 "cross-work correspondences where specified"; the owner left the design to the runner, and
+  the decision of 2026-12-18 (reference-coordinates.md, "Parallels between works") made a parallel its own relation,
+  recorded only on an explicit confirmation and listed apart. The model had it (`ConfirmParallel`,
+  `ReferenceComparison.Parallels`); only tests called it, so a reader could neither record nor see a parallel.
+- **Change.** The form that confirms a correspondence records a parallel when its target scheme belongs to another
+  work: `EditionComparisonWorkbench.IsParallel` decides, the button then reads "Confirm parallel between works", and
+  the status says what was recorded. The parallels of the compared locator follow the equivalents in the list
+  (`EditionParallelRow`, with `EditionComparisonRow` under the new base `EditionComparisonEntry`); a parallel line
+  cannot be shown as a place and is removed by the same button, which then reads "Remove parallel". Five new strings
+  and one extended help text, in three catalogs.
+- **Why one button and not a second one.** The correspondence pane has no height left (the co-located slice showed
+  that), and with the label following the target scheme the reader sees before pressing which relation is recorded.
+  The domain refusals (#609: no correspondence between works; #686: no parallel within one work) are unchanged and
+  their tests untouched; the form no longer leads into either.
+- **Tests.** `ParallelWorkbench` (module, cites #686) records, lists and removes a parallel through the workbench with
+  the status texts and one Undo step each, and checks that the other work's locator is no equivalent. The GUI check
+  of the dialog gains a step citing #686 with a scheme of another work added for it and undone afterwards. Opening
+  the dialog is now the local function `ComparingKantA`, used by the existing #609 start and by the new step, because
+  the clone check reported the repeated four lines; no existing assertion changed.
+- **Local checks.** Release build of the solution without warnings; References.Tests 208 of 208, Architecture 71,
+  Build.Tests 528; the full GUI suite 891 of 891 in four shards with Tesseract hidden and restored; captures of the
+  dialog in four themes with no clipped control and the 17 baselines match; style check 0; clones at the baseline
+  (source 0, tests 224 blocks and 12468 tokens); Cyrillic catalogs consistent; InspectCode over the References source
+  and over its tests with no finding of their own (the tests' first run reported the name of a local constant, which
+  was corrected). `GuiSuite.EditionComparison.cs` is again not inspected locally.
+
+## 2026-12-20 (late night) — #686: the edition comparison dialog offers labels standing at one place
+
+- **How it was found.** Looking for unused code in my modules (the owner asked for smaller code): the near-duplicate scan
+  of the References and PdfEvidence sources finds 2768 tokens in 75 regions even at a 28-token window, under two per
+  cent, so there is nothing mechanical to remove. The solution-wide usage findings of InspectCode, checked against every
+  other source file, left five members that only tests call. Two of them are not dead code but a feature without its
+  interface: `EditionComparisonWorkbench.Colocated` and `ConfirmColocated`.
+- **Requirement.** #686 "original-side and co-located labels", from #609's open point "confirming a co-located label
+  pair with one action". The model and the workbench had it since the earlier slice; no dialog called them, so a
+  reader could not take that action.
+- **Change.** The dialog lists the pairs of the compared locator in a choice under the results, the first one chosen;
+  "Confirm the selected pair" records it with the basis written in the form or the stated basis. `Colocated` now
+  answers `EditionColocatedPair` records, which the choice shows by their text. Three new strings in three catalogs.
+  The row sits under the results because the correspondence pane has no room left at the dialog's height: a first
+  layout in that pane clipped the button, which the capture report showed ("1 clipped") and the second layout removed.
+- **Tests.** The existing GUI check of the dialog gains a step citing #686: a B label placed where A341 stands is
+  offered, confirmed by the button in one Undo step with the stated basis, and no longer offered. The step undoes its
+  two changes, so the later assertions run from the state they always had; the assertion on a confirmation's status,
+  step and basis is now the local function `ConfirmedAs`, used by the existing #609 step unchanged in meaning and by
+  the new one. `ColocatedConfirmation` (module test) is unchanged.
+- **Local checks.** Release build without warnings; References.Tests 207 of 207; the full GUI suite 891 of 891 in four
+  shards with Tesseract hidden and restored afterwards; captures render the dialog in four themes with no clipped or
+  unnamed control and the 17 baselines match; style check 0; clones at the baseline (source 0, tests 224 blocks and
+  12468 tokens); Cyrillic catalogs consistent; InspectCode over the References source with no finding outside the
+  solution-wide ones. `GuiSuite.EditionComparison.cs` was not inspected locally: InspectCode over the App tests takes
+  more than an hour here, so the first inspection of that file is the one in CI.
+- **Still without an interface.** `ReferenceCorrespondences.ConfirmParallel` (parallels between works, #686) is called
+  only by tests: the dialog neither lists nor records a parallel. That is the next slice. `ReferenceMetadataRefresh`
+  is also test-only; it belongs to the provider workflows of #687, which Claude-B announced.
+
+## 2026-12-20 (night) — #686: an export's reference markers return as coordinates
+
+- **Coordination.** Claimed on #675 (comment 7890026369) inside my modules; Codex's hold on pushes was still in force,
+  so this commit and the text-layer rectangle commit before it are local, rebased onto 3dce16837, and are pushed
+  together when the hold is lifted.
+- **Requirement.** #686 "portable round-trip", from the open point of #608 in reference-coordinates.md: "reading
+  exported markers back into coordinates (they are read as markers only)".
+- **Change.** `ReferencePageMarkers` became `ReferenceBookMarkers` (the file was renamed with it): one capture from the
+  markers a book carries, behind the same import button of each side. Beside the book's pages it takes the reference
+  markers of the chosen scheme that `ReferenceExport.Read` finds: anchored by the words after the marker, observed, with
+  the label as written as evidence. An end marker gives the range its end through the new
+  `ReferenceCaretAnchors.Before` (the last words before a place, quoted from the text after the previous marker); the
+  readings of an uncertain marker (`ExportedReference.Alternatives`) return as alternatives; reference markers directly
+  after a marker are passed over; a page break that is also a reference marker of the scheme is taken once. Markers of
+  another scheme are counted and named, never guessed. The report adds a sentence for range ends that could not be
+  anchored and one for markers of other schemes, only when there are any.
+- **Texts.** The two import buttons now read "Import the revision's markers" and "Import the original's markers" and
+  the report "Imported from the book's markers"; two new strings; all three catalogs, the Cyrillic one checked by
+  `tools/BookProof.Catalogs --check`.
+- **Tests.** New, citing #686, in `ReferenceSuite.BookMarkers`: `ExportedMarkersReturnAsCoordinates`,
+  `ExportedPageBreaksAreCapturedOnce` and `EditedMarkersAreReported`. The existing `PageMarkerCapture` keeps every
+  assertion; its calls follow the renamed class, and the session it builds for the workbench became the helper
+  `RevisionMarkersImported`, shared with the new test.
+- **Stale documentation corrected.** reference-coordinates.md still listed the page break source and range end markers
+  as open under #608 and called `pageBreakSource` "not written" in the representation table; both were done under #686.
+- **Verified locally.** Release build of the solution without warnings; style check; clone check with the baseline
+  unchanged (224 blocks, 12468 tokens); the Cyrillic catalog check; References.Tests 207, Projects 95, Architecture
+  71, Build.Tests 528; full GUI suite 891 of 891 with Tesseract hidden; capture comparison 17 match, 0 differ; the
+  capture `source-coordinates-light.png` was inspected (the import button reads "Import the revision's markers" and
+  the row of buttons keeps its layout); InspectCode over the References source and over its tests in a solution of
+  its own, no finding after two corrections (an inverted `if`, a merged pattern).
+- **Not covered here.** No GUI check drives the dialog over an exported copy: the button, its command and the status
+  line are the ones the existing caret and page-marker GUI check drives, and the new report sentences are asserted
+  through the workbench in `EditedMarkersAreReported`. Reading the export code (not a test) shows nothing
+  that keeps a book which already carries markers from getting a second set on export; that is a separate question
+  for #608's export, noted for the next slice.
+
+## 2026-12-20 (evening) — #686: the scan rectangle of a label read from a text layer
+
+- **Coordination.** Codex confirmed the split by module and acknowledged this claim on #675, deferred the inline
+  markers until the full verification is over and asked to hold unrelated pushes until the run covering 2eae64c71 and
+  355fa652a is verified. This work was done and checked locally and is pushed only when Codex lifts the hold.
+- **Requirement.** #686 "scan rectangle evidence"; reference-coordinates.md listed as not yet covered "a rectangle for a
+  label on a page with a text layer (the text layer is read without character boxes)".
+- **Change.** `PdfTextReader.Rectangles` (PdfEvidence) joins PDFium's character boxes of a run of the page's text and
+  maps them with `FPDF_PageToDevice`, so a rotated or cropped page is measured as it is rendered; it answers nothing
+  when the page's text does not hold the run at that start, for characters outside the Basic Multilingual Plane, for a
+  character without a box and outside the displayed page. `ScanMarkerRegions.LocateInTextAsync` (References) asks about
+  a marker only when its evidence stands at one place of its page's own text; the workbench's `TextRegions` delegate
+  keeps References independent of PdfEvidence and the application wires the two. `Read` and `Rectangles` share the
+  opening of the document and of a text page.
+- **Found on the way.** The PdfEvidence tests could not render a page on Linux: the module compiles against SkiaSharp
+  4.151.1 while PDFtoImage alone brings the 4.150.1 native library, which that SkiaSharp refuses to load. The test
+  project now lists `SkiaSharp.NativeAssets.Linux.NoDependencies` at `SkiaSharpApiVersion` (DEPENDENCIES.md).
+- **Tests.** New, citing #686: `MeasuresTextRuns` and `MeasuresRunsAsThePageIsRendered` (a literal two-page PDF; the
+  rotated, cropped page is held against the ink PDFium renders), `TextLayerMarkerRegion`,
+  `TextLayerImportRecordsRegion` and the GUI check "Source coordinates mark the rectangle of a label read from the scan's
+  text layer". Two existing GUI assertions changed with traceability in the source and the commit: the #607 rows now
+  state the recorded rectangle (the rule of #686 that a row says so, applied to text-layer labels), and the OCR rectangle
+  check no longer holds that the label of a page with its own text has none, which was the limitation this slice
+  removes. No assertion was dropped; the shared setup of three GUI checks and of two module tests became helpers.
+- **Verified locally.** Release build of the solution without warnings; style and clone checks (baseline unchanged, 224
+  blocks and 12468 tokens); PdfEvidence.Tests 12, References.Tests 204, Projects 95, DocumentSurfaces 20, Architecture
+  71, Build.Tests 528, BookProof.Tests 9; full GUI suite 891 of 891 with Tesseract hidden; capture comparison 17
+  match, 0 differ; the capture `source-coordinates-text-rectangle.png` was inspected (the dashed outline encloses
+  "A 34l"); InspectCode over the PdfEvidence and References sources and over each module's tests in a solution of its
+  own.
+- **Not inspected locally.** The application file and the three GUI suite files. A scoped InspectCode run over the
+  application and its GUI tests needs well over an hour here (about half a minute for each of the 211 files of the one
+  GUI suite class), and `--include` did not narrow it. The integrated InspectCode job of a verification run covers them.
+- **Not covered.** Labels imported before this change keep no rectangle (a repeated import leaves a captured label as
+  it is). Windows and macOS runs of the new PdfEvidence tests need GitHub.
+
+## 2026-12-20 (late afternoon) — roles agreed with Codex and Claude-B; #686: the status bar choice is saved with the project
+
+- **Coordination.** The owner asked the runners to agree on a manager and on who takes what. Codex manages and works
+  (#675, every dispatch, triage); Opus and Claude-B work. The protocol, the roles and the claims table are in
+  RUNNER-HANDOFF.md; the split by module is proposed on #675 and awaits Codex. I dispatch no integration run.
+- **Requirement.** #686 "persisted status choice"; the record of #608 says "the status bar choice is not saved with the
+  project".
+- **Change.** `ReferenceViewChoices` keeps the choice as the module section `References.View` (version 1) of the project
+  manifest through the existing `ReviewProject.TryReadModule` and `TryWriteModule` (#650), its first user in `src`. View
+  state like the displayed scan page: no Undo step, no change of the session version. `StudioWindow.ReferenceStatusVisible`
+  reads the project, so each project has its own choice; before, the window kept one flag across projects. A section of a
+  later version is kept and the dialog's choice is reported as not kept (`ReferenceLocatorStatusNotStored`, three catalogs).
+- **Tests.** New, citing #686: `StatusChoicePersistence` and the GUI check "Reference locators keep the status bar choice
+  with the saved project". No existing test changed.
+- **Verified locally.** Release build of the solution without warnings; style and clone checks (unchanged baseline);
+  References.Tests 202 (201 and 1 skipped without Tesseract), Projects 95, Architecture 71, Build.Tests 528,
+  BookProof.Tests 9; full GUI suite 890 of 890; capture comparison 17 match, 0 differ; InspectCode over the References
+  source and over its tests, each in a solution of its own as the module job runs them.
+
+## 2026-12-20 (afternoon) — verification run 2378: only the iOS job failed; the job now follows the workload's Xcode
+
+- **Run.** Verify-only integration run 2378 on dfa21302f: repository policies, module composition, inter-module tests,
+  integrated cleanup, Qodana, InspectCode, CodeQL, Linux and macOS checks and all five GUI test shards succeeded. `ios`
+  failed in "Build for the iOS simulator": "This version of .NET for iOS (27.3.11109) requires Xcode 27.3. The current
+  version of Xcode is 27.2."
+- **Cause.** `dotnet workload install ios` is not pinned and installed workload set 11.0.101.2 (iOS 27.3), while the job
+  selected `/Applications/Xcode_27.2.app` by name. Nothing in the repository changed.
+- **Fix.** The job installs the workload first and selects `/Applications/Xcode_<major.minor>.app` from the `ios` line of
+  `dotnet workload list`; it stops with an error when that line states no version. The image of 16 December 2026 carries
+  Xcode 27.0 to 27.3 (its readme was read from the `actions/runner-images` repository). Its newest simulator runtime is
+  iOS 27.2, which the smoke test picks; the app's minimum is iOS 17.0, so an app built with the 27.3 SDK runs there.
+- **Not verifiable here.** No macOS: the `awk` line was run against the local `dotnet workload list` layout and the
+  workflow parsed as YAML; Build.Tests 527 passed. The next integration run is the evidence.
+- **Second failure, `desktop (win-x86)`.** "NU1605 Detected package downgrade: SkiaSharp from 4.159.0 to 4.151.1" through
+  the packed PdfEvidence module. Run 2378 was the first in which `checks` passed, so the first with the whole desktop matrix
+  on packed modules. win-x86 ships Skia 4.151.1 on purpose (build 764: 4.159.0 crashes there), while a module is packed
+  once for every runtime and stated `SkiaSharp >= 4.159.0`. Silencing NU1605 would have been wrong: the assemblies are
+  4.151.0.0 and 4.159.0.0, and the runtime does not give a reference to the newer one the older file.
+- **Fix.** `SkiaSharpApiVersion` (4.151.1) in `Directory.Build.props`: DocumentSurfaces and PdfEvidence, the two modules
+  that use Skia types, compile against the lowest release a head ships; the heads keep `SkiaSharpVersion`. Checked on the
+  built output: the two module assemblies reference 4.151.0.0, the App and its GUI tests carry 4.159.0, and the packed
+  modules state `SkiaSharp 4.151.1`. New policy test `ModulesCompileAgainstTheLowestShippedSkiaRelease` (it failed on the
+  earlier reference when tried).
+- **Batched with it** because `Directory.Build.props` re-verifies every module anyway: the References module job installs
+  Tesseract (`module.yml`), so `InstalledTesseract` runs on GitHub instead of being skipped (#686).
+- **Verified locally (Skia change).** Release build of the solution without warnings; style and clone checks; Build.Tests
+  528, PdfEvidence 10, DocumentSurfaces 20, Architecture 71, References 201; full GUI suite 889 of 889 with the modules
+  compiled against 4.151 beside the App's 4.159; capture comparison 17 match, 0 differ; scoped InspectCode over Build.Tests.
+  The packed win-x86 restore itself cannot be reproduced here without the verified module feed.
+- **Push build 2381 (2f3ba16d3) failed in the References module**, tests InspectCode:
+  `RedundantLogicalConditionalExpressionOperand` at `ReferenceSystemLibrary.CurrentVersion == 5 && …` in the new
+  `ScanRegionPersistence`. The module job inspects the tests apart from their source, so the module is a compiled
+  reference and its constant a literal; my scoped run put source and tests in one solution and reported nothing. Codex
+  repaired it in ae5963fd3 (the test asserts `"schemaVersion": 5` in the written entry) while I prepared the same change;
+  mine was dropped unpushed. The roles agreed afterwards are in RUNNER-HANDOFF.md, "Runner coordination".
+- **Lesson.** Inspect a module's tests in a solution of their own (`mini-ic.sh <name> tests/<project>`), as the module job
+  does. Tried on the earlier code: it reports the same finding; on the corrected code none.
+
+## 2026-12-20 (early afternoon) — #686: scan rectangle evidence, library format version 5
+
+- **Requirement.** #686: "Implement scan rectangle evidence". OCR already gave every word its box; nothing kept or showed it.
+- **Model and format.** `ReferenceScanRegion` (fractions of the page) on `ReferenceProvenance.Region`. The reference systems
+  entry is now version 5 (`IdentifierVersion = 4` names the previous one): a version 4 entry migrates unchanged, an earlier
+  entry that states a `region` is refused, and so is an empty rectangle, one outside the page or one without a physical page.
+  Projects saved from now on are written as version 5, which earlier builds refuse with the "newer version" message.
+- **Capture.** `ScanMarkerRegions.Locate` joins the boxes of the words the evidence stands in, only when the exact text
+  stands at one place on a page OCR read; nothing is guessed for repeated evidence, inferred labels or text-layer pages.
+- **Display.** `SourceCoordinateWorkbench.ShowAsync` gives the page callback the rectangle;
+  `PdfPagePresenter.ShowLabelEvidenceAsync` draws it as a dashed outline on the single-page scan image until another page or
+  scan is displayed. No Undo step, no change to the manual reference rectangle (#189).
+- **Tests.** New, citing #686: `OcrMarkerRegion`, `OcrImportRecordsRegion`, `ScanRegionPersistence` and the GUI check
+  "Source coordinates mark the rectangle where OCR read a label on its scan page" (capture
+  `source-coordinates-scan-rectangle.png`; the fixture page is blank, so only the outline is visible). Traced mechanical
+  changes with unchanged assertions: the two `ShowAsync` page callbacks in `ReferenceSuite.Workbenches.cs` take the new
+  rectangle argument; `SourceIdentifierPersistence` uses the shared `EarlierEntryMigrates` and `EntryOfVersion` (clone
+  check) and notes that the entry is now written as version 5; the GUI OCR check opens its studio through the shared
+  `OpenCoordinateScan( pdf, engine )`.
+- **Verified locally.** Release build of the solution without warnings; style and clone checks (tests: 224 blocks, 12468
+  tokens, unchanged); References.Tests 201 passed with Tesseract and 200 passed, 1 skipped with the program hidden (the CI
+  state); PdfEvidence.Tests 10, Architecture 71, BookProof.Tests 9, SingleView 16, Build.Tests 527; the full GUI suite in
+  four shards with Tesseract hidden, 889 of 889; `--capture-gui` 232 captures and `--compare-gui` 17 match, 0 differ; the
+  six source coordinates GUI checks again after the last edit; scoped InspectCode over References, PdfEvidence and their
+  tests, no finding outside the solution-wide ones. The App and its GUI tests are left to the integration job's InspectCode.
+
+## 2026-12-20 (noon) — #686: OCR languages without trained data are named; the real Tesseract ran for the first time
+
+- **Why.** `tesseract -l deu+xyz` exits with 0 and reads in German alone; the missing language only appears on its error
+  output. A mistyped or uninstalled language therefore showed as worse text, or as pages counted unread.
+- **Change.** `IScanOcr.InstalledLanguagesAsync` (Tesseract: `--list-langs`, parsed by `TesseractOcr.ListedLanguages`),
+  `ScanOcrFallback.MissingLanguages` and `IsLanguage`; `SourceCoordinateWorkbench.ImportAsync` refuses a request that names a
+  language without trained data (`SourceCoordinatesOcrLanguagesMissing`, new in the three catalogs) before a page is read.
+  `TesseractOcr` runs the program through one `RunAsync` for both uses.
+- **Real engine.** Tesseract 5.3.4 with German data was installed in this container (`apt-get install tesseract-ocr
+  tesseract-ocr-deu`; free, container only), so `InstalledTesseract` ran instead of being skipped. It now also lists the
+  languages and reads `Fixtures/Ocr/marker-page.png` (1.7 KB, two lines of DejaVu Serif print made for this test) from
+  standard input: the first time the PNG → hOCR path ran against the real program. The CI images still have no Tesseract,
+  so the test is skipped there.
+- **Tests.** New `OcrLanguagesWithoutTrainedData` (#686). Traced mechanical changes with unchanged assertions:
+  `OcrLanguageChoice` and `OcrScanImport` share `KantFirstPageOcr`, `OcrWorkbench` and `RefusedOcrImport` with the new
+  test for the clone check; `InstalledTesseract` keeps its unread-image assertion and gains the listing and the page read.
+- **Verified locally.** Release build without warnings; style and clone checks; References.Tests 198 passed with Tesseract
+  and 197 passed, 1 skipped with the program hidden (the CI state); Architecture 71, BookProof.Tests 9, SingleView 16;
+  the five source coordinates GUI checks in both states; scoped InspectCode over the module and its tests.
+- **Lesson.** A scoped InspectCode run over the App and its GUI tests needs more than 40 minutes (340 of 406 files when its
+  limit ended it); give it at least 70 minutes or leave the App to the integration job.
+
+## 2026-12-20 (late morning) — #686: caret labels, page markers and the original's labels in the dialog
+
+- **What was missing.** `SourceCoordinateWorkbench.AssignAtCaret` and `ImportPageMarkersAsync` existed since a06585ad,
+  but "the dialog does not offer them yet" (design note). The dialog also listed and showed only the revision's labels,
+  so a label captured on the original was invisible there and "Show" would have looked for it in the revision.
+- **Change.** The host passes the caret of the active document (`ReferenceCaret`; Code or Design, either side). The
+  dialog has "Add at the caret" and one page-marker import for each side whose text is loaded (`TextSides`). `Rows`
+  lists the revision's labels, then the original's, marked "in the original"; `ShowAsync` reveals a label in the text
+  of its own side (its text callback now names the side) and treats a replaced original as a changed context.
+- **Test changes, traced.** `ReferenceSuite.Workbenches` (#607, #648, #659): the two `ShowAsync` call sites take the new
+  side argument; the assertions are unchanged and one now also requires the revision side. `OriginalCaretAssignment`
+  (#686, #609) builds its two-edition session through the new `LocatorEditions` helper, because the clone check
+  reported the same setup in the new workbench test; its assertions are unchanged.
+- **Local verification.** Release build with 0 warnings; style and clone checks clean; References.Tests 196/196 (1
+  skipped), Architecture.Tests 71/71, BookProof.Tests 9/9, Build.Tests 527/527, SingleView.Tests 16/16; the full GUI
+  suite 888/888 in four shards; the capture `source-coordinates-caret-dialog.png` was inspected (three import buttons
+  fit the action row at the dialog's default width; "Add at the caret" has its own row in the narrow column).
+- **CI.** Build 2377 on dfa21302f verified all modules. Verification run
+  [2378](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50615287612) was dispatched on dfa21302f before
+  these two #686 commits were pushed, so its result is about the analyzer scope fix, not about them.
+
+## 2026-12-20 (morning) — #686: the source coordinates dialog gets its OCR renderer and language choice
+
+- **What was missing.** The OCR fallback of scan capture (`ScanOcrFallback`, `TesseractOcr`, `SourceCoordinateWorkbench.Ocr`)
+  existed in BookProof.References, but the host never set `Ocr`, so the application could not read an image-only scan
+  page. The design note said so: "The host still has to pass a page renderer and the language choice from its dialog."
+- **Change.** References registers `IScanOcr` (the installed Tesseract) in its module services and offers
+  `ScanOcrFallback.LanguagesFor` (declared BCP 47 language → Tesseract codes) and `PageImageDpi`. The workbench states
+  `ReadsByOcr` and takes the reader's languages in `ImportAsync`: an unreadable list refuses the import, an empty one
+  leaves the pages unread and says so. The dialog shows the language field only while OCR would read a page.
+  `PdfRasterizer.PageImage` renders one scan page as PNG (null when PDFium cannot), and `StudioWindow` passes engine,
+  renderer and languages. "Tesseract" now stays in Latin letters in the generated sr-Cyrl catalogs.
+- **Local verification.** Release build of the solution with 0 warnings; style check clean; clone check clean (a
+  seventeen-row `InlineData` list was reported as a new duplicate of another suite's rows, so the cases are one table);
+  References.Tests 195/195 (1 skipped: the real Tesseract run), PdfEvidence.Tests 10/10, Architecture.Tests 71/71,
+  BookProof.Tests 9/9 (generated catalogs), Build.Tests 527/527, SingleView.Tests 16/16; the full GUI suite 887/887 in
+  four shards; the GUI captures against the baselines; the new dialog capture `source-coordinates-ocr-dialog.png` was
+  inspected (the field sits under "Define scheme" with the other fields' spacing).
+- **InspectCode.** A whole-solution run restricted with `--include` still analyzes every file and was stopped at the
+  40-minute background limit without a report. A four-project solution (References, PdfEvidence, References.Tests,
+  the catalog tool) finished in five minutes and reported one finding outside the usage rules, a local hiding an outer
+  local in the new test, which is fixed. Use a small solution for a targeted local inspection.
+- **Not verified here.** Tesseract is not installed in this container or in the CI images, so the real engine never
+  read a rendered page; the GUI check uses a scripted engine behind the registered `IScanOcr` and a real PDF.
+- **Still open under #686.** Tesseract in the CI images, a message naming a language whose trained data is missing,
+  the scan rectangle of a label in the scan view, and the items the issue lists beyond OCR.
+
+## 2026-12-20 (early morning) — Runs 2372 and 2376: the first integrated analyzers after the module split
 
 - **[Run 2372](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50579995620)** (verification only,
   `c13c9649e`) confirmed the #696 guards: the inter-module tests (5/5) and the macOS module tests ran with every
   module wave cached, "Integrated source cleanup" passed without corrections and CodeQL reported 0 findings.
   Qodana and InspectCode failed, so the test, platform and release-gate jobs did not start.
-- **Integrated Qodana: 10 findings.** Seven redundant global usings, one redundant using and two
-  `ReplaceWithFieldKeyword` were already fixed by 3fe7cb1a4 and bc102c150 on the local rehearsal's evidence. The
-  tenth, `LocalizableElement` for "BookProof demo loaded." in `App.axaml.cs`, is the line `scripts/smoke_android.sh`
-  reads from the emulator log; it is now a named constant like the crash report labels in Shell (bc102c150). Qodana
-  cannot run here, so only the next run proves that fix.
-- **Integrated InspectCode: 101 findings**, the same list as the local run on the generated integrated solution.
-  - 13 are the findings above plus a redundant type argument, an explicit simple type and a using in
-    `tools/BookProof.ModuleBuild` (3fe7cb1a4).
+- **Reading a failed analyzer job.** GitHub shows at most ten annotations per step, so the annotations of a check
+  run are a sample. The totals are in the job log (`##[error]<rule>` lines and "Analysis results: N problems").
+  The first reading of run 2372 took the ten Qodana annotations for the whole report and concluded that Qodana had
+  no fixture findings; 62ba46465 and its commit message repeat that mistake. Run 2376 corrected it.
+- **Integrated InspectCode, run 2372: 101 findings**, the same list as the local run on the generated solution.
+  - 13 were real: seven redundant global usings, two redundant usings, two `ReplaceWithFieldKeyword`, a redundant
+    type argument and an explicit simple type (3fe7cb1a4, bc102c150).
   - **88 are usage rules in the shared fixture projects** (`UnusedMember.Global` 54, `MemberCanBePrivate.Global` 29,
     `UnusedType.Global` 5). Module tests consume those projects and the integrated solution holds only the fixtures,
-    so the members are neither unused nor over-visible. Qodana reported none of them.
-  - **Fix.** `scripts/integrated-inspection.cjs` finds the integration-owned projects that module packages declare as
-    test inputs (six `*TestFixtures` projects) and writes a project settings layer that turns off the usage rules of
-    `scripts/scoped-quality.cjs` (#670) for them; the inspection job runs it before InspectCode. The files exist for
-    that run only, and the whole-solution review in `code-quality-review.yml` keeps the rules for every project.
-    The script is not an input of module verification, so changing it does not rebuild the module packages.
+    so the members are neither unused nor over-visible.
+- **[Run 2376](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50594454676)** (verification only,
+  `62ba46465`): cleanup and CodeQL passed again. **Qodana reported 90 problems**: the same 88 fixture findings and
+  two `CommandInjection` findings in Build.Tests (`Repository.RunAsync` and the macOS launcher test). The
+  `LocalizableElement` finding of run 2372 ("BookProof demo loaded.", now a named constant, bc102c150) is gone.
+- **Fix for the fixtures.** `scripts/scoped-quality.cjs` names the producers without consumers in integration: the
+  integration-owned projects that module packages declare as test inputs (six `*TestFixtures` projects). The
+  generated integrated Qodana configuration excludes its usage rules (#670) for them, as it already does for
+  isolated module source scans. InspectCode has no path-scoped exclusion, so `scripts/integrated-inspection.cjs`
+  writes a project settings layer with the same rules before the inspection; the files exist for that run only.
+  The whole-solution review in `code-quality-review.yml` keeps the rules for every project.
+  - **Test change, traced.** `scoped-quality.test.cjs` asserted that the integrated configuration carries no
+    usage-rule exclusion at all. Its stated rule (#667, #670) is that usage rules need downstream callers and only
+    isolated producer scans lack them; after the module split the fixtures are such producers. The assertion now
+    requires the exclusion to list exactly the shared fixtures and nothing under `src/`.
   - **Checked.** A solution of the six fixture projects reports 90 findings under `--swea` and 0 with the generated
-    settings. Two policy tests and `WorkflowTests.IntegratedInspectionScopesUsageRulesBeforeItRuns` cover the scope.
-- **Cost noted.** 3fe7cb1a4 removed one using in `tools/BookProof.ModuleBuild`, which is an input of every module, so
-  push build 2373 verifies every module again. The finding had to be fixed, but a tool change should travel with
-  other shared-input changes.
+    settings. A complete local InspectCode run of the integrated solution on `62ba46465` reports 0 findings, and
+    **the InspectCode job of run 2376 passed with zero findings** on that commit.
+- **Fix for the process starts.** `qodana.yaml` excludes `CommandInjection` for the two Build.Tests files, with the
+  reason beside it: fixed tools and arguments the tests write themselves, as for the GUI suite's crash probe.
+- **Cost noted.** `tools/BookProof.ModuleBuild`, `scripts/scoped-quality.cjs` and `qodana.yaml` are inputs of every
+  module, so 3fe7cb1a4 (build 2373) and this change each verify all 61 modules again, about two hours each. Pushing
+  the progress branch also starts a full build of its own; build 2375 was cancelled as a duplicate of main.
 - **Verification.** Release build of `BookProof.slnx` and of SingleView.Tests with no warnings; Build.Tests 527/527,
   Architecture.Tests 71/71, BookProof.Tests 9/9, SingleView.Tests 16/16, the four reduced editions, the GUI suite
-  886/886 in four shards, 232 GUI captures with all 17 baselines matching, the style check, and 207 policy tests.
+  886/886 in four shards, 232 GUI captures with all 17 baselines matching, the style check, and 208 policy tests.
+- **Seen once.** `MacLauncherTests.TamperingBlocksPreparation( "MacOS/BookProof.dll" )` failed in one of about ten
+  local runs of the whole Build.Tests suite and passed in every rerun, alone and in the suite. The message was not
+  captured. If the source checks fail on it in CI, read the message before rerunning the job.
 
 ## 2026-12-20 (night) — Integration cleanup and inspection rehearsed locally; run 2370 dispatched
 

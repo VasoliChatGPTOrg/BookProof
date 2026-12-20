@@ -15,6 +15,12 @@ public sealed record SourceCoordinateRow( ReferenceCoordinateState State, string
 public sealed record ScanOcrSource( IScanOcr Engine, Func<int, CancellationToken, Task<ImmutableArray<byte>?>> PageImage, string Languages );
 
 /// <summary>
+/// The place of the editor caret when the dialog opened (#686): the side and document it is in, that document's source as the editor
+/// shows it, and the caret's offset in it.
+/// </summary>
+public sealed record ReferenceCaret( BookSide Side, string Path, string Source, int Offset );
+
+/// <summary>
 /// The capture and verification operations of the source coordinates dialog (#607) on one session and one loaded scan. Every change is
 /// one <see cref="ReferenceProject.ChangeReferences"/> transaction against the library it was prepared from, so it is one Undo step and a
 /// stale library is refused; the scan bytes and its text layer are only read. Each operation answers with the status to show.
@@ -22,6 +28,7 @@ public sealed record ScanOcrSource( IScanOcr Engine, Func<int, CancellationToken
 public sealed class SourceCoordinateWorkbench( EditingSession session, string scan, string scanName, PdfTextLayer? text, int pdfPage )
 {
     private readonly Book? _revision = session.Project.After;
+    private readonly Book? _original = session.Project.Before;
     private readonly ImmutableArray<byte> _pdf = session.Project.PdfContent;
 
     /// <summary>
@@ -31,13 +38,33 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     public ScanOcrSource? Ocr { get; init; }
 
     /// <summary>
+    /// Where runs of the scan's own text stand on their pages (#686), or null when the scan's reader cannot tell: then a label read
+    /// from a text layer is imported without the rectangle of its evidence, as before.
+    /// </summary>
+    public ScanTextMeasure? TextRegions { get; init; }
+
+    /// <summary>The editor caret a label can be added at (#686), or null when no document's text had the caret.</summary>
+    public ReferenceCaret? Caret { get; init; }
+
+    /// <summary>The sides whose text is loaded, the revision first: the page markers each already carries can be captured.</summary>
+    public ImmutableArray<BookSide> TextSides => [ .. new[] { BookSide.Revision, BookSide.Original }.Where( side => BookOf( side ) is not null ) ];
+
+    /// <summary>Whether Import reads pages of this scan by OCR (#686): the engine can run and at least one page has no text of its own.</summary>
+    public bool ReadsByOcr => text is not null && Ocr is { Engine.IsAvailable: true } && text.Pages.Any( string.IsNullOrWhiteSpace );
+
+    /// <summary>The Tesseract languages offered for those pages, which the reader may change before importing.</summary>
+    public string OcrLanguages => Ocr?.Languages ?? "";
+
+    /// <summary>
     /// A page change can notify other editors and replace the chosen marker before text is revealed.
-    /// Each asynchronous step must still belong to the same view, revision, scan and reference library.
+    /// Each asynchronous step must still belong to the same view, books, scan and reference library. The anchored text is revealed on
+    /// the coordinate's own side: a label of the original (#686) is shown in the original, never looked up in the revision. The scan
+    /// page is shown with the rectangle where the label was read on it, when its provenance records one (#686).
     /// </summary>
     public async Task<string?> ShowAsync( Guid id,
         Func<EditingSession?> currentSession,
-        Func<int, Task> showPage,
-        Func<( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText )
+        Func<int, ReferenceScanRegion?, Task> showPage,
+        Func<BookSide, ( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText )
     {
         var library = Library;
         var page = session.Project.PdfPage;
@@ -47,23 +74,25 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
         if ( coordinate.Provenance is { PdfPage: { } target } provenance && provenance.ScanOf( scan ) == ReferenceEvidenceScan.Current )
         {
             page = target;
-            await showPage( target );
+            await showPage( target, provenance.Region );
             if ( !Current() )
                 return Stale();
         }
 
         if ( coordinate.Anchor is not { } anchor )
             return Shown();
+        if ( ( coordinate.Side == BookSide.Original ? _original : _revision ) is not { } book )
+            return Stale();
 
-        var place = await Task.Run( () => CitationAnchors.SourceRange( _revision, anchor ) );
-        if ( !Current() || place is { } range && !await showText( range, Current ) )
+        var place = await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) );
+        if ( !Current() || place is { } range && !await showText( coordinate.Side, range, Current ) )
             return Stale();
         return Current() ? Shown() : Stale();
 
         string Shown() => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesShown, Format( coordinate.Scheme, coordinate.Label ), page );
 
         bool Current() => ReferenceEquals( currentSession(), session ) && ReferenceEquals( session.Project.After, _revision ) &&
-            session.Project.PdfContent == _pdf && ReferenceEquals( Library, library ) && session.Project.PdfPage == page;
+            ReferenceEquals( session.Project.Before, _original ) && session.Project.PdfContent == _pdf && ReferenceEquals( Library, library ) && session.Project.PdfPage == page;
 
         string? Stale() => ReferenceEquals( currentSession(), session ) ? ReferenceUiText.SourceCoordinatesContextChanged : null;
     }
@@ -76,13 +105,17 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     private ReferenceSystemLibrary Library => session.Project.References;
 
-    /// <summary>The coordinates of a scheme in library order, described for the list.</summary>
+    /// <summary>
+    /// The coordinates of a scheme described for the list: those of the revision in library order, then those of the original when its
+    /// text is loaded (#686), each placed in the text of its own side.
+    /// </summary>
     public ImmutableArray<SourceCoordinateRow> Rows( string scheme )
     {
-        if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is not { } revision )
+        if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is null )
             return [];
 
-        return [ .. Library.Resolve( revision )
+        return [ .. TextSides
+            .SelectMany( side => Library.Resolve( BookOf( side )!, side ) )
             .Where( state => state.Coordinate.Scheme == scheme )
             .Select( state => new SourceCoordinateRow( state, Describe( definition, state ) ) ) ];
     }
@@ -120,21 +153,31 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     /// <summary>
     /// Reads the scheme's markers from the text layer and places them off the UI thread, then commits them as one step against the library
-    /// they were prepared from.
+    /// they were prepared from. Pages without a text layer are read by OCR in <paramref name="ocrLanguages"/> (Tesseract codes; null for
+    /// <see cref="OcrLanguages"/>): a list that is not Tesseract codes, or one that names a language the engine has no trained data for,
+    /// refuses the import, and without languages those pages stay unread and the status says so. Each marker is imported with the
+    /// rectangle of its evidence on the scan page where that is known: from OCR's word boxes, or from <see cref="TextRegions"/> on a
+    /// page with text of its own.
     /// </summary>
-    public async Task<string> ImportAsync( string scheme, CancellationToken ct = default )
+    public async Task<string> ImportAsync( string scheme, string? ocrLanguages = null, CancellationToken ct = default )
     {
         if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is not { } revision )
             return ReferencesErrors.ReferenceSchemeNotFound;
         if ( ScanMarkerReader.ModeOf( definition ) == ScanMarkerMode.Unsupported )
             return ReferenceUiText.SourceCoordinatesUnsupported;
-        var ( layer, ocrStatus ) = await TextLayerAsync( ct );
+
+        var languages = ( ocrLanguages ?? OcrLanguages ).Trim();
+        if ( await OcrLanguageRefusalAsync( languages, ct ) is { } refusal )
+            return refusal;
+
+        var ( layer, recognized, ocrStatus ) = await TextLayerAsync( languages, ct );
         if ( layer is not { HasText: true } )
             return string.Join( " ", new[] { ReferenceUiText.SourceCoordinatesNoText, ocrStatus }.Where( part => part.Length > 0 ) );
 
         var current = Library;
         var source = ReferenceCapture.SourceTitled( current, scanName ) ?? definition.Source;
-        var result = await Task.Run( () => ReferenceCapture.Import( current, revision, ScanMarkerReader.Read( layer, definition, ct ).Markers, scan, source, ct ), ct );
+        var markers = await MarkersAsync( layer, recognized, definition, ct );
+        var result = await Task.Run( () => ReferenceCapture.Import( current, revision, markers, scan, source, ct ), ct );
         return Commit( current,
             result.Library,
             () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesImported,
@@ -148,16 +191,46 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     }
 
     /// <summary>
-    /// The text layer to read markers from, with pages that have none read by <see cref="Ocr"/> where it is given and available, and the
-    /// status of that reading (empty when OCR did not run).
+    /// The scheme's markers in the text read, each with the rectangle of its evidence where it is known: from the word boxes of a page
+    /// OCR read, or from <see cref="TextRegions"/> on a page with text of its own.
     /// </summary>
-    private async Task<( PdfTextLayer? Layer, string Status )> TextLayerAsync( CancellationToken ct )
+    private async Task<ImmutableArray<ScanMarker>> MarkersAsync( PdfTextLayer layer, ImmutableArray<OcrPage?> recognized, ReferenceScheme scheme, CancellationToken ct )
     {
-        if ( text is null || Ocr is not { Engine.IsAvailable: true } || text.Pages.All( page => !string.IsNullOrWhiteSpace( page ) ) )
-            return ( text, text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
+        var markers = await Task.Run( () => ScanMarkerRegions.Locate( ScanMarkerReader.Read( layer, scheme, ct ).Markers, recognized ), ct );
+        return text is null || TextRegions is null ? markers : await ScanMarkerRegions.LocateInTextAsync( markers, text, TextRegions, ct );
+    }
 
-        var read = await ScanOcrFallback.CompleteAsync( text, Ocr.PageImage, Ocr.Engine, Ocr.Languages, ct );
-        return ( read.Layer, ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
+    /// <summary>
+    /// Why OCR cannot read in <paramref name="languages"/>, or null when it can or has no page to read: the list is not Tesseract codes,
+    /// or the engine states that it has no trained data for some of them, which are named.
+    /// </summary>
+    private async Task<string?> OcrLanguageRefusalAsync( string languages, CancellationToken ct )
+    {
+        if ( Ocr is null || !ReadsByOcr || languages.Length == 0 )
+            return null;
+        if ( !ScanOcrFallback.IsLanguageList( languages ) )
+            return ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, languages );
+
+        return await Ocr.Engine.InstalledLanguagesAsync( ct ) is { } installed && ScanOcrFallback.MissingLanguages( languages, installed ) is { IsEmpty: false } missing
+            ? ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesMissing, string.Join( ", ", missing ) )
+            : null;
+    }
+
+    /// <summary>
+    /// The text layer to read markers from, with pages that have none read by <see cref="Ocr"/> in <paramref name="languages"/> where it
+    /// is given and available, the pages OCR read with their word boxes (none where it read nothing) and the status of that reading
+    /// (empty when there was nothing for OCR to read).
+    /// </summary>
+    private async Task<( PdfTextLayer? Layer, ImmutableArray<OcrPage?> Recognized, string Status )> TextLayerAsync( string languages, CancellationToken ct )
+    {
+        if ( text is null || Ocr is null || !ReadsByOcr )
+            return ( text, [], text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
+        if ( languages.Length == 0 )
+            return ( text, [], ReferenceUiText.SourceCoordinatesOcrNoLanguages );
+
+        var read = await ScanOcrFallback.CompleteAsync( text, Ocr.PageImage, Ocr.Engine, languages, ct );
+        return ( read.Layer, read.Recognized,
+            ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
     }
 
     public string Verify( ReferenceCoordinate coordinate ) => Commit( Library, library => ReferenceCapture.Verify( library, coordinate.Id ),
@@ -171,6 +244,11 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// <summary>Adds a verified label on the scan page shown, without a place in the text; Import or a later placement locates it.</summary>
     public string Assign( string scheme, string written ) => Assign( scheme, written, BookSide.Revision, null,
         label => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAssigned, Format( scheme, label ), pdfPage ) );
+
+    /// <summary>Adds a verified label at <see cref="Caret"/> on the scan page shown, or says that no text had the caret.</summary>
+    public string AssignAtCaret( string scheme, string written ) => Caret is null
+        ? ReferenceUiText.SourceCoordinatesNoCaret
+        : AssignAtCaret( scheme, written, Caret.Side, Caret.Path, Caret.Source, Caret.Offset );
 
     /// <summary>
     /// Adds a verified label at the editor caret on the scan page shown (#686), anchored by the words after the caret in the innermost
@@ -210,8 +288,9 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     }
 
     /// <summary>
-    /// Captures the scheme's labels from the page-break markers and page list the text on <paramref name="side"/> already carries (#686),
-    /// off the UI thread, and commits them as one step against the library they were prepared from.
+    /// Captures the scheme's labels from the markers the text on <paramref name="side"/> already carries (#686): its page-break markers
+    /// and page list, and the reference markers an export wrote. Runs off the UI thread and commits them as one step against the
+    /// library they were prepared from.
     /// </summary>
     public async Task<string> ImportPageMarkersAsync( string scheme, BookSide side, CancellationToken ct = default )
     {
@@ -221,16 +300,33 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
             return ReferenceUiText.SourceCoordinatesNoSideText;
 
         var current = Library;
-        var result = await Task.Run( () => ReferencePageMarkers.Capture( current, book, side, scheme, ct ), ct );
-        return Commit( current,
-            result.Library,
-            () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPageMarkersImported,
-                result.Count( ScanMarkerOutcome.Added ),
-                result.Count( ScanMarkerOutcome.AlreadyCaptured ),
-                result.Count( ScanMarkerOutcome.Confirmed ),
-                result.Count( ScanMarkerOutcome.Conflict ),
-                result.Pages.Count( page => page.Outcome == ScanMarkerOutcome.Added && page.Placement != ReferenceCaretStatus.Placed ),
-                result.Unreadable.Length ) );
+        var result = await Task.Run( () => ReferenceBookMarkers.Capture( current, book, side, scheme, ct ), ct );
+        return Commit( current, result.Library, () => Imported( result ) );
+    }
+
+    /// <summary>The counts of a capture from a book's markers; a lost range end and markers of other schemes are named only when there are any.</summary>
+    private static string Imported( BookMarkerCaptureResult result )
+    {
+        List<string> parts = [ ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPageMarkersImported,
+            result.Count( ScanMarkerOutcome.Added ),
+            result.Count( ScanMarkerOutcome.AlreadyCaptured ),
+            result.Count( ScanMarkerOutcome.Confirmed ),
+            result.Count( ScanMarkerOutcome.Conflict ),
+            result.Unplaced,
+            result.Unreadable.Length + result.UnreadableReferences.Length ) ];
+        if ( result.EndsLost > 0 )
+        {
+            parts.Add( ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced, result.EndsLost ) );
+        }
+
+        if ( result.OtherSchemes.IsEmpty )
+            return string.Join( " ", parts );
+
+        var schemes = result.OtherSchemes
+            .Select( marker => marker.Scheme )
+            .Distinct( StringComparer.Ordinal );
+        parts.Add( ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOtherSchemeMarkers, result.OtherSchemes.Length, string.Join( ", ", schemes ) ) );
+        return string.Join( " ", parts );
     }
 
     private Book? BookOf( BookSide side ) => side == BookSide.Original ? session.Project.Before : session.Project.After;
@@ -271,14 +367,18 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     }
 
     /// <summary>
-    /// The label with its other readings, its certainty, the scan page and printed page it was read on with the exact text read when that
-    /// differs, and its place in the text.
+    /// The label with its other readings, its certainty, the original when it is a label of that side, the scan page and printed page
+    /// it was read on, whether its rectangle on that page is recorded, the exact text read when that differs, and its place in the text.
     /// </summary>
     private string Describe( ReferenceScheme scheme, ReferenceCoordinateState state )
     {
         var coordinate = state.Coordinate;
         var provenance = coordinate.Provenance;
         List<string> parts = [ scheme.Format( coordinate.Label ), Certainty( provenance ) ];
+        if ( coordinate.Side == BookSide.Original )
+        {
+            parts.Add( ReferenceUiText.SourceCoordinatesOriginalSide );
+        }
         if ( state.Uncertain )
         {
             parts.Add( ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAlso, string.Join( ", ", coordinate.Alternatives.Select( scheme.Format ) ) ) );
@@ -289,6 +389,10 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
         }
 
         parts.Add( provenance?.PdfPage is { } page ? ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, page ) : ReferenceUiText.SourceCoordinatesNoScanPage );
+        if ( provenance?.Region is not null )
+        {
+            parts.Add( ReferenceUiText.SourceCoordinatesRegion );
+        }
         if ( provenance?.PdfPage is not null )
         {
             parts.Add( provenance.PrintedPage is { } printed ? ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPrinted, printed ) : ReferenceUiText.SourceCoordinatesNoPrinted );

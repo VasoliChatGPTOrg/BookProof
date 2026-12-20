@@ -86,14 +86,14 @@ public sealed partial class ReferenceSuite
         var revealed = false;
         var status = await workbench.ShowAsync( target.Id,
             () => active,
-            page =>
+            ( page, _ ) =>
         {
             Assert.Equal( 3, page );
             session.ShowPdfPage( page );
             active = new( session.Project );
             return Task.CompletedTask;
         },
-            ( _, _ ) =>
+            ( _, _, _ ) =>
         {
             revealed = true;
             return Task.FromResult( true );
@@ -111,14 +111,14 @@ public sealed partial class ReferenceSuite
         var library = session.Project.References;
         var message = await workbench.ShowAsync( target.Id,
             () => session,
-            page =>
+            ( page, _ ) =>
         {
             session.ShowPdfPage( page );
             return Task.CompletedTask;
         },
-            ( place, current ) =>
+            ( side, place, current ) =>
         {
-            Assert.True( current() && place.Path == LocatorChapterOne && place.Length == target.Anchor!.Text.Length );
+            Assert.True( current() && side == BookSide.Revision && place.Path == LocatorChapterOne && place.Length == target.Anchor!.Text.Length );
             session.ChangeReferences( library, library with
             {
                 Coordinates = library.Coordinates.Remove( target )

@@ -22,6 +22,6 @@
     <EmbeddedResource Include="Views/book.json" LogicalName="BookProof.Preview.book.json" />
     <AdditionalFiles Include="Localization/DocumentSurfacesText.resx" CatalogNamespace="Vipl.BookProof.DocumentSurfaces.Localization" CatalogAccess="public" />
     <PackageReference Include="Svg.Skia" Version="$(SvgSkiaVersion)" />
-    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpApiVersion)" />
   </ItemGroup>
 </Project>

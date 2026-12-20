@@ -18,5 +18,7 @@
     <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../../src/BookProof.References/BookProof.References.csproj" />
     <!-- CSL test styles: ieee.csl is the unmodified CSL repository style (CC BY-SA 3.0); see THIRD-PARTY-NOTICES.md. -->
     <EmbeddedResource Include="Fixtures/Csl/*.csl" LogicalName="BookProof.Tests.Csl.%(Filename)%(Extension)" />
+    <!-- A page image for the real Tesseract run (#686): two lines of DejaVu Serif print, generated for this test. -->
+    <EmbeddedResource Include="Fixtures/Ocr/*.png" LogicalName="BookProof.Tests.Ocr.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

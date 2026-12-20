@@ -289,7 +289,12 @@ internal sealed partial class GuiSuite : IDisposable
         PendingReferenceUsageChecks();
         SourceCoordinatesChecks();
         RetiredCoordinateChecks();
+        SourceCoordinateOcrChecks();
+        SourceCoordinateRegionChecks();
+        SourceCoordinateTextRegionChecks();
+        SourceCoordinateCaretChecks();
         ReferenceLocatorChecks();
+        ReferenceStatusChoiceChecks();
         ReferenceLocatorExportPicker();
         ReferenceLocatorExportSnapshot();
         EditionComparisonChecks();

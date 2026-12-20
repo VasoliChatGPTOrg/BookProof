@@ -80,15 +80,22 @@ internal sealed partial class GuiSuite
         return offered ?? throw new InvalidOperationException( "The source coordinates command offered no workbench" );
     }
 
+    /// <summary>The workbench the command offers, after it defined the Kant A scheme and imported that scheme's markers from the scan.</summary>
+    private static SourceCoordinateWorkbench KantAImported( StudioWindow studio, string? ocrLanguages = null )
+    {
+        var workbench = OfferedWorkbench( studio );
+        workbench.Define( "Kant A", "A" );
+        Pump( workbench.ImportAsync( workbench.Schemes.Single().Id, ocrLanguages ) );
+        return workbench;
+    }
+
     // #659 and #607 (5d2cdbfe, ef8aa00c). Switching to the PDF page can trigger a
     // synchronous project edit. A removed coordinate must never select its old anchor.
     private void RetiredCoordinateChecks() => Test( "Source coordinates stop before selecting a marker removed during PDF navigation",
         () =>
     {
         var studio = OpenCoordinateScan( TextLayerPdf( CoordinateScanPages ) );
-        var workbench = OfferedWorkbench( studio );
-        workbench.Define( "Kant A", "A" );
-        Pump( workbench.ImportAsync( workbench.Schemes.Single().Id ) );
+        var workbench = KantAImported( studio );
         var session = studio.Session;
         var library = session.Project.References;
         var target = library.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 2 );
@@ -171,6 +178,7 @@ internal sealed partial class GuiSuite
             ReferenceUiText.SourceCoordinatesObserved,
             UiText.Format( ReferenceUiText.SourceCoordinatesAlso, "B278" ),
             UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, 4 ),
+            ReferenceUiText.SourceCoordinatesRegion,
             UiText.Format( ReferenceUiText.SourceCoordinatesPrinted, "15" ),
             UiText.Format( ReferenceUiText.SourceCoordinatesReadAs, "B 27S" ),
             ReferenceUiText.SourceCoordinatesUnplaced ),
@@ -242,9 +250,17 @@ internal sealed partial class GuiSuite
             Pump( () => ViewOf<SourceCoordinatesDialog>( dialog ).Importing );
         }
 
-        // An observed row: its label and certainty, the PDF and printed page it was read on, then what else it states.
+        // An observed row: its label and certainty, the PDF page it was read on, that its rectangle there is recorded, the printed
+        // page, then what else it states. The rectangle is stated since #686 (docs/design/reference-coordinates.md, "Scan rectangle
+        // evidence (#686)": the row of a label says that its rectangle is recorded), now that labels read from a text layer are
+        // measured in it; the #607 parts of the row are as they were.
         static string Observed( string label, int page, string printed, params string[] rest ) => string.Join( " · ",
-            [ label, ReferenceUiText.SourceCoordinatesObserved, UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, page ), UiText.Format( ReferenceUiText.SourceCoordinatesPrinted, printed ), .. rest ] );
+            [ label,
+                ReferenceUiText.SourceCoordinatesObserved,
+                UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, page ),
+                ReferenceUiText.SourceCoordinatesRegion,
+                UiText.Format( ReferenceUiText.SourceCoordinatesPrinted, printed ),
+                .. rest ] );
 
         void Click( string name ) => Find<Button>( dialog, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 
