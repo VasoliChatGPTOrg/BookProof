@@ -1388,6 +1388,12 @@ jobs:
           path: ${{ runner.temp }}/inspectcode-caches
           key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: ${{ steps.inspect-cache.outputs.prefix }}
+      # #670, run 2372. Module tests consume the shared fixture projects and the integrated solution holds only the
+      # fixtures, so the solution-wide usage rules cannot be judged for them here. The whole-solution review
+      # (code-quality-review.yml) has every consumer and keeps the rules for every project.
+      - name: Scope the usage rules to projects whose consumers are in the solution
+        if: needs.prepare.outputs.has_modules == 'true'
+        run: node scripts/integrated-inspection.cjs
       - name: Inspect integration-owned sources at hint severity or higher
         id: inspect
         timeout-minutes: 150

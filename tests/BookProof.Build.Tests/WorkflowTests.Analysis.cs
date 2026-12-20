@@ -69,6 +69,21 @@ public sealed partial class WorkflowTests
         Assert.Equal( "${{ always() && steps.inspect.outcome != 'skipped' }}", Field( save, "if" ) );
     }
 
+    // #670, run 2372: 88 of the 101 findings of the first integrated inspection after the module split were usage rules
+    // in shared fixture projects, whose consumers are module tests outside that solution. The integrated inspection
+    // takes the producer scope of scripts/integrated-inspection.cjs before it runs. The whole-solution review has every
+    // consumer and keeps the usage rules for every project.
+    [ Fact ]
+    public void IntegratedInspectionScopesUsageRulesBeforeItRuns()
+    {
+        var steps = Steps( Jobs[ "inspectcode" ] ).ToList();
+        var scope = Assert.Single( steps, step => Field( step, "run" )?.Contains( "integrated-inspection", StringComparison.Ordinal ) == true );
+        Assert.Equal( "node scripts/integrated-inspection.cjs", Field( scope, "run" ) );
+        Assert.Equal( "needs.prepare.outputs.has_modules == 'true'", Field( scope, "if" ) );
+        Assert.True( steps.IndexOf( scope ) < steps.FindIndex( step => Field( step, "id" ) == "inspect" ) );
+        Assert.DoesNotContain( "integrated-inspection", Commands( Load( "code-quality-review.yml" )[ "jobs" ][ "global-inspectcode" ] ) );
+    }
+
     // #682 and #543. Track moved exclusions and preserve Release through external Print references.
     [ Fact ]
     public void QodanaUsesExistingPathsAndReleaseReferences()
