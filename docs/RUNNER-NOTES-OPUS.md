@@ -26,6 +26,27 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — test-only: the file command and language/source GUI checks share their repeated steps
+
+- **Coordination.** Claimed on #675 (comment 7892995766). Local commit 3b99c70e0, held with the others.
+- **Change.** `GuiSuite.FileCommands.cs` 15 allowed duplicated blocks to 0, `GuiSuite.LanguageAndSource.cs` 12 to 3.
+  Wider than the claim by two files, said in the `DONE` comment: `GuiSuite.IdentityAndLayouts.cs` (7 to 4) and
+  `GuiSuite.Docking.cs` (7 to 6) changed only where they call two openings that now have an owner
+  (`OpenNavigationPair`, `NavigationBookWithStylesheet`); the owner would otherwise have been a new copy of them.
+  No `src` change; names, step order and assertions of every check unchanged. One assertion moved into a helper,
+  `DraftEditKeepsEditMode`, shared by the held Save and held Export checks.
+- **Measured, without minification (CodeMetrics against 2bd1de0aa).**
+  - Allowed test clones: 154 blocks / 8430 tokens become 122 / 6461. Over the three commits of the session: 224 /
+    12468 to 122 / 6461.
+  - Test syntax tokens: 985699 become 984979 (720 fewer; 1393 fewer over the three commits). Code lines 88468 become
+    88423, nonblank lines 95783 become 95748; this time lines fall too. Lines above the 40-token limit: 1424 become
+    1423. Application numbers are unchanged.
+- **Local checks.** Release build of `BookProof.App.Tests` without warnings; style check 0; clone check at the new
+  baseline; full GUI suite in four shards 891 of 891 (Tesseract hidden for the run and restored; nothing else ran
+  beside it). Not inspected by InspectCode locally.
+- **Next.** `GuiSuite.PasteEditing.cs` (7 blocks, 504 tokens), `GuiSuite.ReviewAndPresentation.cs` (9, 425) and
+  `GuiSuite.ValidationAndFind.cs` (7, 383).
+
 ## 2026-12-20 (late night) — test-only: the editing and find/history GUI checks share their repeated steps
 
 - **Coordination.** Claimed on #675 (comment 7892647041). Local commit 93050c39e, held with the others.
