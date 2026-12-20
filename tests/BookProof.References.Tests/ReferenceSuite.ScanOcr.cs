@@ -224,9 +224,10 @@ public sealed partial class ReferenceSuite
 
     /// <summary>
     /// A session with the capture schemes and a workbench over <paramref name="layer"/> whose first page image is the byte 7 and whose
-    /// other pages have no image, read by <paramref name="ocr"/> in German unless the import states other languages.
+    /// other pages have no image, read by <paramref name="ocr"/> in German unless the import states other languages. The scan's own text
+    /// is measured by <paramref name="measure"/>, where one is given.
     /// </summary>
-    private static async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench )> OcrWorkbench( PdfTextLayer layer, IScanOcr ocr )
+    private static async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench )> OcrWorkbench( PdfTextLayer layer, IScanOcr ocr, ScanTextMeasure? measure = null )
     {
         var opened = new EditingSession( new()
         {
@@ -235,7 +236,8 @@ public sealed partial class ReferenceSuite
         opened.ChangeReferences( opened.Project.References, CaptureDefinitions() );
         return ( opened, new( opened, ScanIdentity( CaptureScanBytes ), "meiner.pdf", layer, 1 )
         {
-            Ocr = new( ocr, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" )
+            Ocr = new( ocr, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" ),
+            TextRegions = measure
         } );
     }
 

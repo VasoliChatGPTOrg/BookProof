@@ -237,20 +237,30 @@ English and German data for that test (`module.yml`); the test is skipped wherev
 
 ### Scan rectangle evidence (#686)
 
-A label read by OCR records where it stands on the page. `ScanMarkerRegions.Locate` gives each marker of a page OCR read the rectangle
-of its evidence: the boxes of the words the exact text read stands in, joined, as fractions of the page to four decimals
+A label read from a scan records where it stands on the page. `ScanMarkerRegions.Locate` gives each marker of a page OCR read the
+rectangle of its evidence: the boxes of the words the exact text read stands in, joined, as fractions of the page to four decimals
 (`ReferenceScanRegion`). It is recorded only when that text stands at exactly one place on the page, bounded by characters that are
-neither letters nor digits; evidence that is repeated or not found gets no rectangle rather than a guessed one, an inferred label has
-no evidence to locate, and a page with a text layer of its own has no word boxes, so its labels have none. Import copies the rectangle
-into the label's provenance (`ReferenceProvenance.Region`, stored from version 5), where a correction keeps it with the evidence.
+neither letters nor digits; evidence that is repeated or not found gets no rectangle rather than a guessed one, and an inferred label
+has no evidence to locate. Import copies the rectangle into the label's provenance (`ReferenceProvenance.Region`, stored from
+version 5), where a correction keeps it with the evidence.
+
+A page with a text layer of its own has no word boxes; its labels are measured in the scan itself. `ScanMarkerRegions.LocateInTextAsync`
+finds, under the same rule of one place, where the evidence of a marker without a rectangle starts in its page's own text and asks the
+workbench's `TextRegions` (`ScanTextMeasure`: the page, the start and the text of each run) for the rectangle; a run the reader does
+not measure, or an answer that is not one rectangle for each run, records nothing, and without a reader such labels have no
+rectangle. The application gives `PdfTextReader.Rectangles`, which opens the scan's own bytes once and joins PDFium's character boxes
+of the run, skipping the spaces between words. It first checks that the page's text holds the run at that start and answers nothing
+when it does not, when a character up to the run's end lies outside the Basic Multilingual Plane (PDFium then counts text and
+characters differently), when a character has no box, or when the run lies outside the displayed page. The corners are mapped the way
+PDFium renders the page, so a rotated or cropped page is measured as it is shown, exact to a ten-thousandth of the page.
 
 The dialog's row of such a label says that its rectangle is recorded. Showing the label opens its scan page with the rectangle marked:
 `SourceCoordinateWorkbench.ShowAsync` gives the page and the rectangle to the host, and `PdfPagePresenter.ShowLabelEvidenceAsync`
 draws it on the single-page scan image as a dashed outline just outside the words, described in the image's help text. The mark is
 only shown: it is no Undo step, it does not touch the manual reference rectangle of #189 or the scan bytes, and it goes when another
-page or scan is displayed. The continuous scan view and the inspector preview do not draw it. Not yet covered: a rectangle for a label
-on a page with a text layer (the text layer is read without character boxes), drawing or correcting a rectangle by hand, and bringing
-the rectangle into view when the page is zoomed in.
+page or scan is displayed. The continuous scan view and the inspector preview do not draw it. Not yet covered: drawing or correcting
+a rectangle by hand, bringing the rectangle into view when the page is zoomed in, and measuring labels that were imported before their
+scan's reader could (importing the scan again leaves a label that is already captured as it is).
 
 ## Navigation and export (#608)
 
@@ -415,7 +425,7 @@ step), and shows the selected match in its own pane or each source's target in i
 
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
   The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
-  OCR, shown as evidence in the scan view, are covered under #686 (above).
+  OCR or from the scan's text layer, shown as evidence in the scan view, are covered under #686 (above).
 - **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, export from the
   browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
   exported markers back into coordinates (they are read as markers only).
@@ -451,6 +461,11 @@ inferred and nonconsecutive pages, placement and its refusals, import with paral
 replacement scan, navigation targets, verification, correction and manual assignment as Undo steps that keep the scan bytes and
 drafts, version 2 persistence, version 1 migration and refused provenance. `GuiSuite.SourceCoordinates` reads a real PDF text layer
 through PDFium and drives the native dialog and the command; `source-coordinates-<theme>` captures render the dialog.
+
+`ReferenceSuite.ScanRegions` (#686) covers the rectangle from OCR's word boxes and the one measured in a text layer, each only at one
+place, their import, display and persistence. `PdfEvidenceSuite.TextRectangles` reads a real PDF and holds the measured rectangle
+against the page's stated layout and, on a rotated and cropped page, against the ink PDFium renders;
+`GuiSuite.SourceCoordinatesOcr` marks both kinds of rectangle on the scan page in the studio.
 
 
 `CoreSuite.ReferenceCoordinates` covers label reading, writing and ordering for every fixture, the user-defined scheme and

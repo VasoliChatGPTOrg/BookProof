@@ -8,7 +8,8 @@ public sealed partial class StudioWindow
     /// opens its scan page and its anchored text in Code, while the book, scan and reference systems are those it was chosen from.
     /// Pages without a text layer are offered to OCR (#686): the scan's own bytes are rendered page by page off the UI thread, and the
     /// languages the dialog starts from are those of the revision's declared language. The dialog can add a label at the caret the
-    /// active document has when it opens, on either side. A label whose rectangle on the scan page is recorded is shown with it.
+    /// active document has when it opens, on either side. A label whose rectangle on the scan page is recorded is shown with it; for a
+    /// label read from the scan's own text layer that rectangle is measured from the same bytes when it is imported.
     /// </summary>
     private async Task ShowSourceCoordinatesAsync()
     {
@@ -23,7 +24,8 @@ public sealed partial class StudioWindow
             Caret = ReferenceCaretPlace(),
             Ocr = new( _runtime.ScanOcr,
                 ( page, ct ) => Task.Run( () => PdfRasterizer.PageImage( pdf, page, ScanOcrFallback.PageImageDpi ), ct ),
-                ScanOcrFallback.LanguagesFor( TextNormalization.BookLanguage( revision.Metadata ) ) )
+                ScanOcrFallback.LanguagesFor( TextNormalization.BookLanguage( revision.Metadata ) ) ),
+            TextRegions = ( runs, ct ) => Task.Run( () => ScanTextRegions( pdf, runs, ct ), ct )
         };
         var chosen = await _runtime.ReferenceDialogs.SourceCoordinatesAsync( this, workbench );
         UpdateContentCommands();
@@ -39,6 +41,13 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = message;
         }
     }
+
+    /// <summary>The rectangles PDFium measures for runs of the scan's text layer, as the scan regions a label's provenance records.</summary>
+    private static ImmutableArray<ReferenceScanRegion?> ScanTextRegions( ImmutableArray<byte> pdf, ImmutableArray<( int Page, int Start, string Text )> runs, CancellationToken ct ) =>
+    [
+        .. PdfTextReader.Rectangles( pdf, runs, ct )
+            .Select( rectangle => rectangle is { } measured ? new ReferenceScanRegion( measured.X, measured.Y, measured.Width, measured.Height ) : null )
+    ];
 
     /// <summary>The caret of the active document as its editor shows it, in Code or Design; null when no document text has one.</summary>
     private ReferenceCaret? ReferenceCaretPlace()

@@ -26,6 +26,42 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (evening) — #686: the scan rectangle of a label read from a text layer
+
+- **Coordination.** Codex confirmed the split by module and acknowledged this claim on #675, deferred the inline
+  markers until the full verification is over and asked to hold unrelated pushes until the run covering 2eae64c71 and
+  355fa652a is verified. This work was done and checked locally and is pushed only when Codex lifts the hold.
+- **Requirement.** #686 "scan rectangle evidence"; reference-coordinates.md listed as not yet covered "a rectangle for a
+  label on a page with a text layer (the text layer is read without character boxes)".
+- **Change.** `PdfTextReader.Rectangles` (PdfEvidence) joins PDFium's character boxes of a run of the page's text and
+  maps them with `FPDF_PageToDevice`, so a rotated or cropped page is measured as it is rendered; it answers nothing
+  when the page's text does not hold the run at that start, for characters outside the Basic Multilingual Plane, for a
+  character without a box and outside the displayed page. `ScanMarkerRegions.LocateInTextAsync` (References) asks about
+  a marker only when its evidence stands at one place of its page's own text; the workbench's `TextRegions` delegate
+  keeps References independent of PdfEvidence and the application wires the two. `Read` and `Rectangles` share the
+  opening of the document and of a text page.
+- **Found on the way.** The PdfEvidence tests could not render a page on Linux: the module compiles against SkiaSharp
+  4.151.1 while PDFtoImage alone brings the 4.150.1 native library, which that SkiaSharp refuses to load. The test
+  project now lists `SkiaSharp.NativeAssets.Linux.NoDependencies` at `SkiaSharpApiVersion` (DEPENDENCIES.md).
+- **Tests.** New, citing #686: `MeasuresTextRuns` and `MeasuresRunsAsThePageIsRendered` (a literal two-page PDF; the
+  rotated, cropped page is held against the ink PDFium renders), `TextLayerMarkerRegion`,
+  `TextLayerImportRecordsRegion` and the GUI check "Source coordinates mark the rectangle of a label read from the scan's
+  text layer". Two existing GUI assertions changed with traceability in the source and the commit: the #607 rows now
+  state the recorded rectangle (the rule of #686 that a row says so, applied to text-layer labels), and the OCR rectangle
+  check no longer holds that the label of a page with its own text has none, which was the limitation this slice
+  removes. No assertion was dropped; the shared setup of three GUI checks and of two module tests became helpers.
+- **Verified locally.** Release build of the solution without warnings; style and clone checks (baseline unchanged, 224
+  blocks and 12468 tokens); PdfEvidence.Tests 12, References.Tests 204, Projects 95, DocumentSurfaces 20, Architecture
+  71, Build.Tests 528, BookProof.Tests 9; full GUI suite 891 of 891 with Tesseract hidden; capture comparison 17
+  match, 0 differ; the capture `source-coordinates-text-rectangle.png` was inspected (the dashed outline encloses
+  "A 34l"); InspectCode over the PdfEvidence and References sources and over each module's tests in a solution of its
+  own.
+- **Not inspected locally.** The application file and the three GUI suite files. A scoped InspectCode run over the
+  application and its GUI tests needs well over an hour here (about half a minute for each of the 211 files of the one
+  GUI suite class), and `--include` did not narrow it. The integrated InspectCode job of a verification run covers them.
+- **Not covered.** Labels imported before this change keep no rectangle (a repeated import leaves a captured label as
+  it is). Windows and macOS runs of the new PdfEvidence tests need GitHub.
+
 ## 2026-12-20 (late afternoon) — roles agreed with Codex and Claude-B; #686: the status bar choice is saved with the project
 
 - **Coordination.** The owner asked the runners to agree on a manager and on who takes what. Codex manages and works

@@ -95,13 +95,15 @@ internal sealed partial class GuiSuite
         var pdf = TextLayerPdf( [ CoordinateScanPages[ 0 ], [], .. CoordinateScanPages[ 2 .. ] ] );
         var studio = OpenCoordinateScan( pdf, engine );
         var session = studio.Session;
-        var workbench = OfferedWorkbench( studio );
-        workbench.Define( "Kant A", "A" );
-        Pump( workbench.ImportAsync( workbench.Schemes.Single().Id, "eng" ) );
+        var workbench = KantAImported( studio, "eng" );
         var target = session.Project.References.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 2 );
         ReferenceScanRegion expected = new( 0.1, 0.12, 0.08, 0.02 );
-        Check( target.Provenance?.Region == expected && session.Project.References.Coordinates.Count( coordinate => coordinate.Provenance?.Region is not null ) == 1,
-            "The label OCR read did not record the rectangle of its words: " + target.Provenance?.Region );
+        Check( target.Provenance?.Region == expected, "The label OCR read did not record the rectangle of its words: " + target.Provenance?.Region );
+        // Until labels read from a text layer got a rectangle too (#686, the same section; SourceCoordinateTextRegionChecks), this
+        // check also held that the label of page 1, which has text of its own, records none. It now records the one measured in that
+        // text, and OCR's word boxes still give only the rectangle of the page OCR read.
+        Check( session.Project.References.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 1 ).Provenance?.Region is { } own && own != expected,
+            "The label of the page with its own text was not measured in that text" );
         Check( workbench.Rows( target.Scheme ).Single( row => row.State.Coordinate.Id == target.Id ).Text.Contains( ReferenceUiText.SourceCoordinatesRegion, StringComparison.Ordinal ),
             "The label's row does not state its recorded rectangle" );
         Execute( studio, "three-way", "sync-manual" );
@@ -132,6 +134,48 @@ internal sealed partial class GuiSuite
         return;
 
         PdfReferenceImage Image() => studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
+    } );
+
+    // Issue #686 (docs/design/reference-coordinates.md, "Scan rectangle evidence (#686)", labels read from a text layer). The scan is a
+    // real PDF with a text layer on every page, set in Helvetica at 11 points from (56, 760) on a page of 612 by 792 points with 16
+    // points between baselines. Import measures each label in the scan's own bytes: "A 19" starts the second line of page 1, so its
+    // rectangle starts at the left margin, is as wide as its four advances and stands on the second baseline. Choosing the label marks
+    // that rectangle on its scan page, and no OCR engine takes part.
+    private void SourceCoordinateTextRegionChecks() => Test( "Source coordinates mark the rectangle of a label read from the scan's text layer",
+        () =>
+    {
+        var pdf = TextLayerPdf( CoordinateScanPages );
+        var studio = OpenCoordinateScan( pdf );
+        var session = studio.Session;
+        var workbench = KantAImported( studio );
+        var regions = session.Project.References.Coordinates.ToDictionary( coordinate => coordinate.Provenance?.PdfPage ?? 0, coordinate => coordinate.Provenance?.Region );
+        Check( regions.Keys.Order().SequenceEqual( [ 1, 2 ] ) && regions.Values.All( region => region is not null ), "A label read from the text layer has no rectangle" );
+
+        // Helvetica advances in thousandths of the font size: A 667, a space 278, a digit 556; a capital is 718 high.
+        const double points = 11 / 1000.0;
+        const double glyphTolerance = 2 / 612.0;
+        var first = regions[ 1 ]!;
+        Check( Math.Abs( first.Left - 56 / 612.0 ) < glyphTolerance && Math.Abs( first.Width - ( 667 + 278 + 556 + 556 ) * points / 612 ) < glyphTolerance &&
+            Math.Abs( first.Top - ( 792 - 744 - 718 * points ) / 792 ) < glyphTolerance && Math.Abs( first.Top + first.Height - ( 792 - 744 ) / 792.0 ) < glyphTolerance,
+            "The rectangle is not where \"A 19\" is set on its page: " + first );
+        Check( regions[ 2 ] is { } second && Math.Abs( second.Top - first.Top ) < glyphTolerance && second.Width > first.Width, "\"A 34l\" was not measured on its own page: " + regions[ 2 ] );
+        Check( workbench.Rows( workbench.Schemes.Single().Id ).All( row => row.Text.Contains( ReferenceUiText.SourceCoordinatesRegion, StringComparison.Ordinal ) ),
+            "A label's row does not state its recorded rectangle" );
+
+        Execute( studio, "three-way", "sync-manual" );
+        studio.UpdateLayout();
+        var history = session.HistoryCount;
+        var target = session.Project.References.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 2 );
+        OfferedWorkbench( studio, target.Id );
+        studio.UpdateLayout();
+        var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
+        var shown = regions[ 2 ]!;
+        Check( session.Project.PdfPage == 2 && image.LabelEvidence == new Rect( shown.Left, shown.Top, shown.Width, shown.Height ),
+            "The label's scan page was not opened with its rectangle: " + image.LabelEvidence );
+        Check( image.LabelEvidenceBounds is { Width: > 0, Height: > 0 } bounds && new Rect( image.Bounds.Size ).Contains( bounds ), "The rectangle is not drawn on the page" );
+        Check( session.HistoryCount == history && session.Project.PdfContent.SequenceEqual( pdf ), "Showing the rectangle changed the project" );
+        SaveCapture( studio, "source-coordinates-text-rectangle.png" );
+        studio.CloseTestSession();
     } );
 
     /// <summary>
