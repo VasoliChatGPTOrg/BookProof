@@ -75,11 +75,6 @@ public sealed partial class StudioWindow : Window
 
     internal IExternalLinks ExternalLinks => _runtime.ExternalLinks;
 
-    public StudioWindow( string screen = "compare", bool mockup = true, ReviewAnalysis? analysis = null )
-        : this( StudioRuntime.Create( analysis ), screen, mockup )
-    {
-    }
-
     internal StudioWindow( StudioRuntime runtime, string? screen = null, bool mockup = false )
     {
         _runtime = runtime;
@@ -321,7 +316,7 @@ public sealed partial class StudioWindow : Window
         }
     };
 
-    internal T Named<T>( string name, T control ) where T : Control => RegisterControl( _names, name, control );
+    private T Named<T>( string name, T control ) where T : Control => RegisterControl( _names, name, control );
 
     private Button EditorModeButton( string id, string label )
     {

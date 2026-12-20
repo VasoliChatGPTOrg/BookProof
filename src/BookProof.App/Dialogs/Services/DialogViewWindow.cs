@@ -31,17 +31,5 @@ internal class DialogViewWindow : StudioDialog, IDisposable
         return await dialog.ShowDialog<T>( owner );
     }
 
-    public void Dispose()
-    {
-        Dispose( true );
-        GC.SuppressFinalize( this );
-    }
-
-    protected virtual void Dispose( bool disposing )
-    {
-        if ( disposing )
-        {
-            _view.Dispose();
-        }
-    }
+    public void Dispose() => _view.Dispose();
 }

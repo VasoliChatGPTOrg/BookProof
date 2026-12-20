@@ -31,7 +31,6 @@ public sealed partial class StudioWindow
 
     private ScrollViewer RibbonToolContent( string pane, PanelView<Control>? view )
     {
-        var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
         var actions = new StackPanel
         {
             Classes = { StudioClasses.DialogForm }
@@ -48,7 +47,7 @@ public sealed partial class StudioWindow
         {
             actions.Children.Add( Cmd( placement.Command, placement.Label?.Invoke() ?? PanelCommandTitle( placement.Command ), placement.Icon ) );
         }
-        if ( gap is not null )
+        if ( _ribbonGaps.TryGetValue( "panel-" + pane, out var gap ) )
         {
             actions.Children.Add( Cmd( gap.Id, gap.Title ) );
         }
@@ -59,7 +58,7 @@ public sealed partial class StudioWindow
         };
     }
 
-    private string PanelCommandTitle( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
+    private string PanelCommandTitle( string id ) => _ribbonGaps.TryGetValue( id, out var gap ) ? gap.Title : CommandTitle( id );
 
     private ProofingIssuesPanel CreateProofingPanel()
     {

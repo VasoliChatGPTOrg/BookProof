@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private sealed record ZoomTarget( ModuleCapability Capability, EditingSession Session, BookSide Side, string? Path, bool Uniform );
+    private sealed record ZoomTarget( ModuleCapability Capability, EditingSession Session, BookSide Side, string? Path );
 
     private DocumentCommand<ZoomTarget, double> ZoomCommand => field ??= CreateZoomCommand();
 
@@ -25,9 +25,9 @@ public sealed partial class StudioWindow
         if ( _closed )
             return null;
         if ( State.PdfFocused )
-            return Session.Project.PdfContent.IsDefault ? null : new( PdfZoom.Capability, Session, State.ActiveSide, null, false );
+            return Session.Project.PdfContent.IsDefault ? null : new( PdfZoom.Capability, Session, State.ActiveSide, null );
         return State.ActivePath is { } path && Session.BookFor( State.ActiveSide ) is not null
-            ? new( BookZoom.Capability, Session, State.ActiveSide, path, UniformZoomFor( State.ActiveSide, path ) is not null )
+            ? new( BookZoom.Capability, Session, State.ActiveSide, path )
             : null;
     }
 
@@ -42,7 +42,8 @@ public sealed partial class StudioWindow
         command.Register( BookZoom.Capability,
             new( ( target, scale, _ ) =>
         {
-            BookZoom.Apply( target.Session, target.Side, scale, target.Uniform );
+            // The comparison shares one zoom while the captured document takes part in it; otherwise the book takes the zoom.
+            BookZoom.Apply( target.Session, target.Side, scale, target.Path is { } path && UniformZoomFor( target.Side, path ) is not null );
             return RefreshAfterDraftEditAsync();
         } ) );
         return command;

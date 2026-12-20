@@ -5,7 +5,11 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private FormattingGallery Galleries => field ??= new( FormattingAdapter, DesignWorkflows, Events );
+    // An explicit backing field: the constructor reads this property, and the inspection treats a `field`-backed
+    // property as unassigned there.
+    private FormattingGallery? _galleries;
+
+    private FormattingGallery Galleries => _galleries ??= new( FormattingAdapter, DesignWorkflows, Events );
 
     // The block choice names each element as a reader knows it; the command still receives the tag.
     private readonly ComboBox _homeBlock = new()

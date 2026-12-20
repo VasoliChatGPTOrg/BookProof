@@ -20,10 +20,10 @@ namespace Vipl.BookProof.Catalogs;
 public static partial class SerbianCyrillicCatalog
 {
     /// <summary>The file name ending of a Serbian Latin catalog.</summary>
-    public const string LatinSuffix = ".sr-Latn.resx";
+    private const string LatinSuffix = ".sr-Latn.resx";
 
     /// <summary>The file name ending of the Serbian Cyrillic catalog generated next to a Latin one.</summary>
-    public const string CyrillicSuffix = ".sr-Cyrl.resx";
+    private const string CyrillicSuffix = ".sr-Cyrl.resx";
 
     /// <summary>How to rewrite the generated catalogs, named in their header and in the Core suite's check; an XML comment cannot hold a double hyphen.</summary>
     public const string RegenerateHint = "run the tools/BookProof.Catalogs program from the repository root.";
@@ -112,8 +112,8 @@ public static partial class SerbianCyrillicCatalog
     [ GeneratedRegex( @"[\p{L}\p{M}]+", RegexOptions.CultureInvariant ) ]
     private static partial Regex Letters();
 
-    /// <summary>A generated Cyrillic catalog, the Latin catalog it comes from and the text its file must hold.</summary>
-    public sealed record GeneratedCatalog( string LatinPath, string CyrillicPath, string Text );
+    /// <summary>A generated Cyrillic catalog and the text its file must hold.</summary>
+    public sealed record GeneratedCatalog( string CyrillicPath, string Text );
 
     /// <summary>
     /// The Cyrillic catalog of every Latin catalog under <paramref name="sourceDirectory"/>, outside build output. Refuses with every
@@ -127,7 +127,7 @@ public static partial class SerbianCyrillicCatalog
             .. Directory.EnumerateFiles( sourceDirectory, "*" + LatinSuffix, SearchOption.AllDirectories )
                 .Where( path => !Path.GetRelativePath( sourceDirectory, path ).Split( Path.DirectorySeparatorChar ).Intersect( BuildOutputFolders ).Any() )
                 .Order( StringComparer.Ordinal )
-                .Select( path => new GeneratedCatalog( path, path[ .. ^ LatinSuffix.Length ] + CyrillicSuffix, Catalog( File.ReadAllText( path ), Path.GetFileName( path ), review ) ) )
+                .Select( path => new GeneratedCatalog( path[ .. ^ LatinSuffix.Length ] + CyrillicSuffix, Catalog( File.ReadAllText( path ), Path.GetFileName( path ), review ) ) )
         ];
         review.Problems.UnionWith( KeptPhrases.Where( phrase => !review.UsedPhrases.Contains( phrase ) ).Select( phrase => "Passage occurs in no catalog: " + phrase.Template ) );
         review.ThrowIfAny();

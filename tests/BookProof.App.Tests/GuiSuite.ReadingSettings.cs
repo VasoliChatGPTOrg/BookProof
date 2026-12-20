@@ -29,10 +29,10 @@ internal sealed partial class GuiSuite
         } );
         reader.Show( studio );
         reader.UpdateLayout();
-        var position = chapter.CapturePosition();
-        Check( position?.Location is { Side: BookSide.Revision, Path: "book.xhtml", BlockIndex: not null } );
-        Check( chapter.RestorePosition( position! ) );
-        var location = position!.Location;
+        var position = chapter.CapturePosition() ?? throw new InvalidOperationException( "The reading chapter captured no position" );
+        var location = position.Location;
+        Check( location is { Side: BookSide.Revision, Path: "book.xhtml", BlockIndex: not null } );
+        Check( chapter.RestorePosition( position ) );
         Check( !chapter.RestorePosition( new( location with
         {
             Side = BookSide.Original

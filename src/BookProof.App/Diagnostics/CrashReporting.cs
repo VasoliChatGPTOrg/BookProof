@@ -46,7 +46,7 @@ internal static class CrashReporting
         }
     }
 
-    internal static void Install()
+    private static void Install()
     {
         if ( Interlocked.Exchange( ref _installed, 1 ) != 0 )
             return;

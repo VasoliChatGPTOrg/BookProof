@@ -9,8 +9,6 @@ namespace Vipl.BookProof.App.Dialogs;
 /// </summary>
 internal class StudioDialog : Window
 {
-    private readonly DialogForms _forms;
-
     internal StudioDialog()
         : this( new NameScope() )
     {
@@ -19,7 +17,6 @@ internal class StudioDialog : Window
     /// <summary>A window that registers its controls in <paramref name="names"/>: its own, or those of the view it shows.</summary>
     private protected StudioDialog( NameScope names )
     {
-        _forms = new( Close, names );
         NameScope.SetNameScope( this, names );
         Classes.Add( StudioClasses.Studio );
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -41,12 +38,4 @@ internal class StudioDialog : Window
         // Without a studio owner there is no status line; the dispatcher receives the failure as from an async handler.
         Dispatcher.UIThread.Post( () => ExceptionDispatchInfo.Throw( error ) );
     }
-
-    protected T Register<T>( string name, T control, string? label = null ) where T : Control => _forms.Register( name, control, label );
-
-    protected TextBox TextField( string name, string value, string label ) => _forms.TextField( name, value, label );
-
-    protected ListBox WrappedList( string name, string label ) => _forms.WrappedList( name, label );
-
-    protected Button ActionButton( string name, string label, Action action ) => _forms.ActionButton( name, label, action );
 }
