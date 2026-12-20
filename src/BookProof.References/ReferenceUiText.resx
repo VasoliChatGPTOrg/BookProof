@@ -811,7 +811,7 @@
     <value>Correspondence</value>
   </data>
   <data name="EditionComparisonConfirmHelp" xml:space="preserve">
-    <value>Confirm that the selected row's compared locator names the same passage as a locator of another scheme of the work, with the basis you checked.</value>
+    <value>Confirm that the selected row's compared locator names the same passage as a locator of another scheme of the work, with the basis you checked. A locator of another work’s scheme is recorded as a parallel, listed apart.</value>
   </data>
   <data name="EditionComparisonTargetScheme" xml:space="preserve">
     <value>Corresponding scheme</value>
@@ -1022,6 +1022,21 @@
   </data>
   <data name="EditionComparisonNoColocated" xml:space="preserve">
     <value>No other label stands at this place</value>
+  </data>
+  <data name="EditionComparisonConfirmParallel" xml:space="preserve">
+    <value>Confirm parallel between works</value>
+  </data>
+  <data name="EditionComparisonRemoveParallel" xml:space="preserve">
+    <value>Remove parallel</value>
+  </data>
+  <data name="EditionComparisonParallelStatus" xml:space="preserve">
+    <value>Recorded: {0} runs parallel to {1} in another work. Undo removes it.</value>
+  </data>
+  <data name="EditionComparisonParallelRemovedStatus" xml:space="preserve">
+    <value>Removed the parallel between {0} and {1}. Undo restores it.</value>
+  </data>
+  <data name="EditionComparisonParallelRow" xml:space="preserve">
+    <value>{0} · parallel passage of {1} in {2}: {3}</value>
   </data>
   <data name="EditionComparisonColocatedPair" xml:space="preserve">
     <value>{0} = {1} (same place)</value>

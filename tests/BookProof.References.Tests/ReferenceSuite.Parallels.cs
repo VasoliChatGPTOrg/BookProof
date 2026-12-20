@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using Vipl.BookProof.References.Localization;
 using Xunit;
@@ -84,6 +85,44 @@ public sealed partial class ReferenceSuite
             Assert.Equal( id, Assert.Single( comparison.Parallels ).Id );
             Assert.Empty( comparison.OneToMany );
         } );
+    }
+
+    // Issue #686 ("cross-work correspondences where specified", runner decision of 2026-12-18: a parallel is its own relation, recorded
+    // only on an explicit confirmation and listed apart): the edition comparison workbench records a parallel when the confirmed target
+    // belongs to another work, lists it apart from the compared locator's equivalents and removes it, each as one Undo step.
+    [ Fact( DisplayName = "The edition comparison records a parallel for a locator of another work, lists it apart from the equivalents and removes it, each as one step" ) ]
+    public async Task ParallelWorkbench()
+    {
+        const string basis = "Kant's reading of the Republic";
+        var session = new EditingSession( new()
+        {
+            After = await LocatorBook()
+        } );
+        session.ChangeReferences( session.Project.References, LocatorSystems() );
+        var workbench = new EditionComparisonWorkbench( session, null );
+        var a19 = new ReferenceLocator( KantA.Id, Label( "19" ) );
+        var history = session.HistoryCount;
+        Assert.True( workbench.IsParallel( a19, Stephanus.Id ) );
+        Assert.False( workbench.IsParallel( a19, KantB.Id ) );
+        Assert.False( workbench.IsParallel( a19, null ) );
+
+        Assert.Equal( Text( ReferenceUiText.EditionComparisonParallelStatus, "A19", "514a" ), workbench.Confirm( a19, Stephanus.Id, " 514a ", basis ) );
+        var parallel = Assert.Single( workbench.Library.Correspondences, correspondence => correspondence.Relation is ReferenceRelation.Parallel );
+        Assert.Equal( basis, parallel.Provenance.Evidence );
+        Assert.Equal( history + 1, session.HistoryCount );
+
+        var ( rows, _ ) = await workbench.CompareAsync( "A19", KantA.Id, workbench.Available, ct: TestContext.Current.CancellationToken );
+        Assert.DoesNotContain( rows, row => row.Equivalent.Locator.Scheme == Stephanus.Id );
+        var listed = Assert.Single( workbench.Parallels( rows ) );
+        Assert.Equal( parallel, listed.Parallel );
+        Assert.Equal( Text( ReferenceUiText.EditionComparisonParallelRow, Text( ReferenceUiText.EditionComparisonLocator, "514a", Stephanus.Name ), "A19", "Πολιτεία", basis ), listed.Text );
+
+        Assert.Equal( Text( ReferenceUiText.EditionComparisonParallelRemovedStatus, "A19", "514a" ), workbench.Remove( parallel ) );
+        Assert.DoesNotContain( workbench.Library.Correspondences, correspondence => correspondence.Relation is not null );
+        Assert.Equal( history + 2, session.HistoryCount );
+        return;
+
+        static string Text( string template, params object[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, arguments );
     }
 
     // Persistence: the relation is written in version 4 and reopens unchanged, and a version 3 entry that states it is refused rather
