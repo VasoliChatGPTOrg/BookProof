@@ -276,7 +276,7 @@ internal sealed partial class GuiSuite
             Check( studio.Commands[ "set-anchor" ].All( c => !c.IsEnabled ) && studio.Commands[ "remove-anchor" ].All( c => c.IsEnabled ) );
             Execute( studio, "remove-anchor" );
             Check( studio.Session.Project.PageMapping.Anchors.Count == 0 && studio.Session.Project.PdfPage == page );
-            Check( studio.SearchCommandsFor( "Reset PDF page anchors" ).Single().DisabledReason is not null && !studio.Session.HasDrafts );
+            Check( CommandIsDisabled( studio, "Reset PDF page anchors" ) && !studio.Session.HasDrafts );
         } );
 
         // Issue #128 (PDF-12): hiding the PDF retains its calibration, an invalid replacement is rejected, and a new scan
@@ -523,7 +523,7 @@ internal sealed partial class GuiSuite
             var columns = ( Grid ) studio.EditorHost.Content!;
             Check( columns.ColumnDefinitions[ 0 ].ActualWidth > columns.ColumnDefinitions[ 2 ].ActualWidth );
             Execute( studio, "mode-edit" );
-            Check( studio.SearchCommandsFor( "Resize source columns with keyboard" ).Single().DisabledReason is not null );
+            Check( CommandIsDisabled( studio, "Resize source columns with keyboard" ) );
             Check( studio.Commands[ "focus-source-divider" ].All( c => !c.IsEnabled ) && studio.Commands[ "balance-source-columns" ].All( c => !c.IsEnabled ) );
             Execute( studio, "mode-compare" );
             Check( SameWeights( studio.State.TwoWayPaneWeights, two ) );
@@ -658,9 +658,7 @@ internal sealed partial class GuiSuite
         Test( "Explicit auxiliary navigation survives scope and project changes then yields to real wheel scrolling",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditNavigationRevision();
             foreach ( var document in book.AllDocuments )
             {
                 studio.State.ViewFor( BookSide.Revision, document.Path ).Editor = EditorView.Code;

@@ -455,8 +455,7 @@ internal sealed partial class GuiSuite
             }
 
             var before = studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position;
-            var invalid = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( invalid, "<html" );
+            var invalid = WriteDraft( studio, "book.xhtml", "<html" );
             var changes = Find<ListBox>( studio, "StudioChanges" );
             changes.SelectedIndex = - 1;
             changes.SelectedIndex = 0;
@@ -514,7 +513,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( studio, "StudioChangeSearch" ).Text = "missing query";
             Dispatcher.UIThread.RunJobs();
             Check( list.ItemCount == 0 && studio.Commands[ "next" ].All( c => !c.IsEnabled ) );
-            Check( studio.SearchCommandsFor( "Next change" ).Single().DisabledReason is not null );
+            Check( CommandIsDisabled( studio, "Next change" ) );
             Execute( studio, "next" );
             Check( studio.GlobalStatus.Text!.Contains( "No changes match" ) );
             studio.CloseTestSession();
@@ -681,9 +680,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling spans resources while retaining Split presentation and cannot follow invalid Code",
             () =>
         {
-            var studio = OpenRevision( NavigationBook() );
-            Execute( studio, "view-split" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+            var ( studio, code ) = OpenNavigationRevisionView( "view-split", "second.xhtml" );
             code.TextArea.Focus();
             Check( studio.State is { Editor: EditorView.Split, ActivePath: "second.xhtml" },
                 $"Actual {studio.State.Editor}/{studio.State.ActivePath}; focus={code.IsKeyboardFocusWithin}; document={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor}" );

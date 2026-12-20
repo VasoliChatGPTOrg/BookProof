@@ -151,6 +151,81 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    // The helpers from here to OpenRevision are shared by the editing, find and history, PDF navigation and synchronization checks:
+    // one owner for each repeated step, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to
+    // refactor instead of extending the test clone list.
+
+    /// <summary>The scopes and flows the view checks cover in turn.</summary>
+    private static readonly BookViewScope[] BothViewScopes = [ BookViewScope.CurrentHtml, BookViewScope.EntireEpub ];
+
+    private static readonly DocumentFlow[] BothDocumentFlows = [ DocumentFlow.Pages, DocumentFlow.Continuous ];
+
+    /// <summary>The Edit workspace with the navigation book as the revision; the book is returned for inspection.</summary>
+    private ( StudioWindow Studio, Book Book ) OpenEditNavigationRevision()
+    {
+        var studio = OpenStudio( "edit" );
+        var book = NavigationBook();
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        return ( studio, book );
+    }
+
+    /// <summary>As <see cref="OpenEditNavigationRevision"/>, with the book's bytes taken before it is loaded.</summary>
+    private ( StudioWindow Studio, Book Book, Dictionary<string, byte[]> Bytes ) OpenEditNavigationRevisionSnapshot()
+    {
+        var studio = OpenStudio( "edit" );
+        var book = NavigationBook();
+        var bytes = Snapshot( book );
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        return ( studio, book, bytes );
+    }
+
+    /// <summary>The navigation book as the revision in the given view, with the Code editor of one of its documents.</summary>
+    private ( StudioWindow Studio, TextEditor Code ) OpenNavigationRevisionView( string view, string path = "book.xhtml" )
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, view );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ path ] );
+    }
+
+    /// <summary>Whether the one command found by this name is refused with a reason.</summary>
+    private static bool CommandIsDisabled( StudioWindow studio, string name ) => studio.SearchCommandsFor( name ).Single().DisabledReason is not null;
+
+    /// <summary>The grid that holds the linked Code and Design panes of Split.</summary>
+    private static Grid LinkedSplit( StudioWindow studio ) => studio.EditorHost.GetVisualDescendants()
+        .OfType<Grid>()
+        .Single( g => g.Classes.Contains( "studio-linked-split" ) );
+
+    /// <summary>Every text run the Design blocks of the studio show.</summary>
+    private static Run[] DesignTextRuns( StudioWindow studio ) => studio.EditorHost.GetVisualDescendants()
+        .OfType<SelectableTextBlock>()
+        .SelectMany( block => block.Inlines?.OfType<Run>() ?? [] )
+        .ToArray();
+
+    /// <summary>Chooses the review filter by its position and lets the list follow.</summary>
+    private static void SelectReviewFilter( StudioWindow studio, int index )
+    {
+        Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = index;
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>Clicks the item of a control's own context menu that has this header and runs the work it queues.</summary>
+    private static void ChooseContextItem( Control owner, string header )
+    {
+        owner.ContextMenu!.Items.OfType<MenuItem>().Single( m => m.Header?.ToString() == header ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>Presses and releases the left button twice at a point, then runs the queued work once.</summary>
+    private static void DoubleClickAt( Window window, Point point )
+    {
+        for ( var click = 0; click < 2; click ++ )
+        {
+            window.MouseDown( point, MouseButton.Left );
+            window.MouseUp( point, MouseButton.Left );
+        }
+        Dispatcher.UIThread.RunJobs();
+    }
+
     private StudioWindow OpenRevision( Book revision )
     {
         var studio = OpenStudio( "edit" );
@@ -384,6 +459,15 @@ internal sealed partial class GuiSuite
     {
         var buffer = studio.Session.Open( BookSide.Revision, path );
         studio.Session.UpdateDraft( buffer, buffer.Draft + suffix );
+        return buffer;
+    }
+
+    // Opens the revision source and replaces its whole draft, usually with text that does not parse. Shared by the find, history
+    // and synchronization checks; same duplicate-code gate and owner request as the helpers before OpenRevision.
+    private static SourceBuffer WriteDraft( StudioWindow studio, string path, string draft )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        studio.Session.UpdateDraft( buffer, draft );
         return buffer;
     }
 
