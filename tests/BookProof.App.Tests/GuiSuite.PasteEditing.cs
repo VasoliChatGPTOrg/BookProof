@@ -6,6 +6,18 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the Design paste checks: the link book in Design with the editor of its first paragraph open on a selection. One
+    // owner for the opening, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead
+    // of extending the test clone list.
+    private ( StudioWindow Studio, EditableDesignParagraph Paragraph ) OpenLinkBookDesignEditor( int selectionStart, int selectionEnd )
+    {
+        var studio = OpenRevision( LinkBook() );
+        Execute( studio, "view-design" );
+        var paragraph = RevisionDesignParagraph( studio, "a" );
+        paragraph.OpenEditor( selectionStart, selectionEnd );
+        return ( studio, paragraph );
+    }
+
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void PasteEditing()
     {
@@ -34,8 +46,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "paste" );
             Check( clipboard.Reads == 0 && buffer.Draft == "<html" );
             Execute( studio, "undo" );
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
+            PlaceCaretInText( code, "Alpha", 2 );
             var entered = new TaskCompletionSource();
             var answer = new TaskCompletionSource<PasteMode?>();
             studio.DialogAnswers.Paste = _ =>
@@ -59,8 +70,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
+            PlaceCaretInText( code, "Alpha", 2 );
             var entered = new TaskCompletionSource();
             var content = new TaskCompletionSource<ClipboardContent>();
             ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () =>
@@ -80,10 +90,7 @@ internal sealed partial class GuiSuite
         Test( "The native Design Paste event routes through the injected clipboard and sanitized paste options exactly once",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-design" );
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
-            paragraph.OpenEditor( 2, 2 );
+            var ( studio, paragraph ) = OpenLinkBookDesignEditor( 2, 2 );
             var clipboard = ( ScriptedClipboard ) studio.ClipboardService;
             clipboard.Content = new( "NEW", "<script>run()</script><em>NEW</em>" );
             studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
@@ -96,10 +103,7 @@ internal sealed partial class GuiSuite
         Test( "Pasting identical text keeps the native editing caret and focus without adding draft history",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-design" );
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
-            paragraph.OpenEditor( 0, 5 );
+            var ( studio, paragraph ) = OpenLinkBookDesignEditor( 0, 5 );
             ( ( ScriptedClipboard ) studio.ClipboardService ).Content = new( "Alpha", null );
             studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
             Execute( studio, "paste" );
@@ -129,23 +133,18 @@ internal sealed partial class GuiSuite
 
     private void CheckPasteWorkflow( string view, PasteMode mode )
     {
-        var studio = OpenStudio( "edit" );
-        var original = LinkBook();
-        var baseline = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-        Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+        var ( studio, original, baseline ) = OpenLinkBooks();
         Execute( studio, view );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var before = buffer.Draft;
         if ( view == "view-code" )
         {
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            code.Select( code.Text.IndexOf( "bold", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
+            PlaceCaretInText( code, "bold", 2 );
         }
         else
         {
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
+            var paragraph = RevisionDesignParagraph( studio, "a" );
             paragraph.OpenEditor( 8, 8 );
         }
         var clipboard = ( ScriptedClipboard ) studio.ClipboardService;

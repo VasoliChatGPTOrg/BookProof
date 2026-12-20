@@ -151,9 +151,10 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
-    // The helpers from here to OpenRevision are shared by the editing, find and history, file command, language and source, PDF
-    // navigation and synchronization checks: one owner for each repeated step, required by the duplicate-code gate (CodeMetrics
-    // clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+    // The helpers from here to OpenRevision are shared by GUI checks of several files (editing, paste and insert workflows, find and
+    // history, file commands, language and source, review, layouts, docking, PDF navigation, synchronization): one owner for each
+    // repeated step, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of
+    // extending the test clone list.
 
     /// <summary>The scopes and flows the view checks cover in turn.</summary>
     private static readonly BookViewScope[] BothViewScopes = [ BookViewScope.CurrentHtml, BookViewScope.EntireEpub ];
@@ -250,6 +251,48 @@ internal sealed partial class GuiSuite
     private static Grid DesignBlockAt( StudioWindow studio, string path, string elementId ) => studio.EditorHost.GetVisualDescendants()
         .OfType<Grid>()
         .Single( c => c.Tag is DocumentLocation { Path: var blockPath, ElementId: var id } && blockPath == path && id == elementId );
+
+    /// <summary>The link book compared with a second copy of itself in Edit; the original and its bytes are returned.</summary>
+    private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> Baseline ) OpenLinkBooks()
+    {
+        var studio = OpenStudio( "edit" );
+        var original = LinkBook();
+        var baseline = Snapshot( original );
+        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+        return ( studio, original, baseline );
+    }
+
+    /// <summary>The sample original and revision compared, with the list of their changes.</summary>
+    private ( StudioWindow Studio, ListBox List ) OpenSampleChangeList()
+    {
+        var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
+        return ( studio, Find<ListBox>( studio, "StudioChanges" ) );
+    }
+
+    /// <summary>Places an empty selection a number of characters into the first occurrence of a text and focuses the editor.</summary>
+    private static void PlaceCaretInText( TextEditor code, string text, int into )
+    {
+        code.Select( code.Text.IndexOf( text, StringComparison.Ordinal ) + into, 0 );
+        code.TextArea.Focus();
+    }
+
+    /// <summary>The editable Design paragraph the revision view keeps for an element.</summary>
+    private static EditableDesignParagraph RevisionDesignParagraph( StudioWindow studio, string elementId ) =>
+        ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: var id } && id == elementId ).Value;
+
+    /// <summary>Whether the Code editor of the revision's first document holds this selection.</summary>
+    private static bool RevisionBookSelectionIs( StudioWindow studio, int start, int length ) =>
+        studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == start && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == length;
+
+    /// <summary>Loads the sample scan under a name with the test page renderer, shows it in three-way comparison and activates it.</summary>
+    private void ShowSampleScanThreeWay( StudioWindow studio, string name )
+    {
+        studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
+        Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), name ) );
+        Execute( studio, "three-way" );
+        studio.ActivatePdfSource();
+    }
 
     /// <summary>Whether the one command found by this name is refused with a reason.</summary>
     private static bool CommandIsDisabled( StudioWindow studio, string name ) => studio.SearchCommandsFor( name ).Single().DisabledReason is not null;
@@ -554,12 +597,11 @@ internal sealed partial class GuiSuite
         if ( mode == "view-code" )
         {
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + offset, 0 );
-            code.TextArea.Focus();
+            PlaceCaretInText( code, "Alpha", offset );
         }
         else
         {
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
+            var paragraph = RevisionDesignParagraph( studio, "a" );
             paragraph.OpenEditor( offset, offset );
         }
     }

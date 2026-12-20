@@ -9,6 +9,10 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the review filter checks: the number of changes the list shows now. One owner for the lookup, required by the
+    // duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static int ListedChangeCount( StudioWindow studio ) => Find<ListBox>( studio, "StudioChanges" ).ItemCount;
+
     /// <summary>The review state text, whether it has an icon, and the accessible name of the selected change row.</summary>
     private static ( string? State, bool Icon, string? Name ) ReviewStateOfSelectedChange( StudioWindow studio )
     {
@@ -36,8 +40,7 @@ internal sealed partial class GuiSuite
         Test( "Correction fields always refer to the same selected change",
             () =>
         {
-            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-            var list = Find<ListBox>( studio, "StudioChanges" );
+            var ( studio, list ) = OpenSampleChangeList();
             foreach ( var change in list.Items.OfType<TextChange>().ToArray() )
             {
                 list.SelectedItem = change;
@@ -52,7 +55,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-            var allCount = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
+            var allCount = ListedChangeCount( studio );
             var selected = ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem!;
             var before = studio.Session.Project.Before!.GetDocumentSource( "original.html" );
             var after = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
@@ -63,13 +66,11 @@ internal sealed partial class GuiSuite
             var marked = ReviewStateOfSelectedChange( studio );
             Check( marked.State == ReviewText.ChangeReviewedState && marked.Icon && marked.Name!.Contains( ReviewText.ChangeReviewedState ), "A reviewed change lost its text and icon" );
             Check( Find<TextBlock>( studio, "StudioReviewProgressLabel" ).Text == $"1 of {allCount} reviewed" );
-            Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 1;
-            Dispatcher.UIThread.RunJobs();
-            Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount == allCount - 1 );
+            SelectReviewFilter( studio, 1 );
+            Check( ListedChangeCount( studio ) == allCount - 1 );
             Check( Find<TextBlock>( studio, "StudioChangeCount" ).Text == $"{allCount - 1} of {allCount} changes" );
-            Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
-            Dispatcher.UIThread.RunJobs();
-            Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount == 1 );
+            SelectReviewFilter( studio, 2 );
+            Check( ListedChangeCount( studio ) == 1 );
             Execute( studio, "reviewed" );
             Check( !studio.Session.Project.Reviewed.Contains( selected.Fingerprint ) );
             Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == before );
@@ -102,8 +103,7 @@ internal sealed partial class GuiSuite
         Test( "Apply and next is atomic and an invalid draft keeps the current change",
             () =>
         {
-            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-            var list = Find<ListBox>( studio, "StudioChanges" );
+            var ( studio, list ) = OpenSampleChangeList();
             var count = list.ItemCount;
             var selected = ( TextChange ) list.SelectedItem!;
             Find<TextBox>( studio, "StudioAfterChange" ).Text = selected.BeforeText;
@@ -111,8 +111,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == count - 1 && list.SelectedIndex == 0 && studio.Session.CanUndo );
             var next = ( TextChange ) list.SelectedItem!;
             var book = studio.Session.Project.After!;
-            var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( draft, draft.Draft + "<broken>" );
+            var draft = AppendToDraft( studio, "book.xhtml", "<broken>" );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "should not be applied";
             Execute( studio, "apply-next" );
             Check( ReferenceEquals( book, studio.Session.Project.After ) && ReferenceEquals( list.SelectedItem, next ) );
@@ -151,7 +150,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-split" );
             studio.UpdateLayout();
-            var split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
+            var split = LinkedSplit( studio );
             var divider = split.Children.OfType<GridSplitter>().Single();
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -185,7 +184,7 @@ internal sealed partial class GuiSuite
             studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio = .64;
             Execute( studio, "view-split" );
             studio.UpdateLayout();
-            var split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
+            var split = LinkedSplit( studio );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var original = buffer.Draft;
@@ -214,7 +213,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft.Contains( "Source in Split" ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             studio.UpdateLayout();
-            split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
+            split = LinkedSplit( studio );
             Check( studio.State.Editor == EditorView.Split && Math.Abs( split.ColumnDefinitions[ 0 ].ActualWidth / ( split.ColumnDefinitions[ 0 ].ActualWidth + split.ColumnDefinitions[ 2 ].ActualWidth ) - .64 ) < .01 );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text.Contains( "Source in Split" ) );
             SaveCapture( studio, "linked-split.png" );
@@ -306,8 +305,7 @@ internal sealed partial class GuiSuite
             Check( studio.State is { Mode: WorkMode.Edit, ActivePath: "book.xhtml" } );
 
             Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, "<invalid" );
+            var buffer = WriteDraft( studio, "book.xhtml", "<invalid" );
             Execute( studio, "two-way" );
             Check( studio.State is { Mode: WorkMode.Compare, RibbonTab: StudioRibbonTab.Compare, ThreeWay: false } );
             studio.Answers.Unsaved = () => throw new InvalidOperationException( "Attaching the first reference tried to discard the editable book's draft." );
@@ -331,8 +329,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
-            var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( draft, draft.Draft + "<!--unsaved-->" );
+            var draft = AppendToDraft( studio, "book.xhtml", "<!--unsaved-->" );
             studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
             studio.Close();
             Dispatcher.UIThread.RunJobs();
@@ -348,12 +345,12 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
-            Check( studio.Commands[ "pages" ].All( c => !c.IsEnabled ) && studio.Commands[ "ruler" ].All( c => !c.IsEnabled ) );
+            Check( CommandControlsDisabled( studio, "pages" ) && CommandControlsDisabled( studio, "ruler" ) );
             var flow = studio.State.Flow;
             Execute( studio, "pages" );
             Check( studio.State.Flow == flow && Find<TextBlock>( studio, "StudioStatus" ).Text!.Contains( "continuous" ) );
             Execute( studio, "view-design" );
-            Check( studio.Commands[ "pages" ].All( c => c.IsEnabled ) && studio.Commands[ "ruler" ].All( c => c.IsEnabled ) );
+            Check( CommandControlsEnabled( studio, "pages" ) && CommandControlsEnabled( studio, "ruler" ) );
             Check( !studio.Session.HasDrafts );
         } );
 
@@ -575,9 +572,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var paragraph = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
             var point = paragraph.TranslatePoint( new Point( 8, 8 ), studio )!.Value;
-            studio.MouseDown( point, MouseButton.Left );
-            studio.MouseUp( point, MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
+            ClickAt( studio, point );
             Check( studio.StyleSelection is { Side: BookSide.Revision, Index: 1 }, "Design click did not select its paragraph: " + studio.StyleSelection + " at " + point + " bounds " + paragraph.Bounds );
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
             Check( StyleGalleryCard( studio, "heading-2" ).IsEnabled );
@@ -723,7 +718,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ShowRuler && buffer.Modified && buffer.Draft == pending && studio.Session.Project.After.GetDocumentSource( buffer.Path ) == committed );
             SaveCapture( studio, "optional-ruler.png" );
             Execute( studio, "view-code" );
-            Check( studio.State.ShowRuler && !studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() && studio.Commands[ "ruler" ].All( c => !c.IsEnabled ) );
+            Check( studio.State.ShowRuler && !studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() && CommandControlsDisabled( studio, "ruler" ) );
             Execute( studio, "view-split" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Count() == 1 );
             Pump( studio.Session.ApplyDraftsAsync() );
