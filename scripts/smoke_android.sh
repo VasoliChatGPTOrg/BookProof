@@ -78,6 +78,13 @@ if ! timeout 120 adb install "$apk" >"$output/install.log" 2>&1; then
     exit 1
 fi
 adb shell wm dismiss-keyguard
+# #575, run 2390. BOOT_COMPLETED and package broadcasts can still open the SIM dialog
+# after sys.boot_completed. Settle those broadcasts before starting the demo once.
+if ! timeout 90 adb shell am wait-for-broadcast-idle >"$output/broadcasts.log" 2>&1; then
+    printf 'Android startup broadcasts did not settle. See broadcasts.log.\n' >&2
+    exit 1
+fi
+timeout 10 adb shell input keyevent KEYCODE_HOME
 activity=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$package" | tail -n 1 | tr -d '\r')
 if [[ $activity != "$package/"* ]]; then
     printf 'No launcher activity was found for %s.\n' "$package" >&2

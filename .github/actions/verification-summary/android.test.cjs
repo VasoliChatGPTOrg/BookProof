@@ -31,9 +31,24 @@ case "$*" in
       printf 'adb: install failed\n' >&2
       exit 1
     fi
+    touch "$TMPDIR/installed"
     printf 'Success\n' ;;
+  'shell am wait-for-broadcast-idle')
+    [[ -f $TMPDIR/installed ]] || exit 1
+    if [[ $BOOKPROOF_SMOKE_TEST == 'busy' ]]; then
+      printf 'boot broadcast pending\n'
+      exit 1
+    fi
+    touch "$TMPDIR/sim-dialog" ;;
+  'shell input keyevent KEYCODE_HOME')
+    [[ -f $TMPDIR/sim-dialog ]] || exit 1
+    touch "$TMPDIR/home" ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.demo true')
+    if [[ ! -f $TMPDIR/home || $BOOKPROOF_SMOKE_TEST == 'launch-timeout' ]]; then
+      printf 'Status: timeout\n'
+      exit 0
+    fi
     printf 'Status: ok\n' ;;
   'shell am start'*) printf 'Error: demo launch was not requested\n' ;;
   'shell pidof -s org.bookproof.app')
@@ -115,6 +130,9 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
 // #575. Preserve diagnostics and reject incomplete evidence at each startup stage.
 for (const [scenario, message, file, detail] of [
   ['install-failed', 'failed to install', 'install.log', 'adb: install failed'],
+  // #575, run 2390. The SIM dialog took focus before the demo could start.
+  ['busy', 'broadcasts did not settle', 'broadcasts.log', 'boot broadcast pending'],
+  ['launch-timeout', 'activity failed to start', 'launch.log', 'Status: timeout'],
   ['demo-not-ready', 'demo did not finish opening', 'launch.log', 'Status: ok'],
   ['bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer'],
   ['google-play', 'Google Play services'],
@@ -128,6 +146,7 @@ for (const [scenario, message, file, detail] of [
     assert.notEqual(status, 0);
     assert.ok(error.includes(message), error);
     if (file) assert.ok(read(file).includes(detail));
+    if (scenario === 'busy') assert.ok(!has('launch.log'));
     if (scenario !== 'missing-avd') assert.ok(has('logcat.txt'));
     if (['missing-avd', 'emulator-exited', 'unavailable-package-list', 'google-play'].includes(scenario)) {
       assert.ok(has('avd-list.log'));
