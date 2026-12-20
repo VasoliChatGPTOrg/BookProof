@@ -165,7 +165,32 @@ internal sealed partial class GuiSuite
     private void CapturePrintParagraphPreview() => CapturePrintInspector( "The print inspector's paragraph fields with their computed line height and spacing render in each application theme",
         "print-paragraph-preview",
         PreparePrintParagraphPreview,
-        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false ) );
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false );
+            CheckPrintFieldLabelsFit( studio, PrintSettingCategory.Paragraphs );
+        } );
+
+    // Issue #689 (transferred from #587: the label "Exact line height (0 = automatic)" is cut off at the default inspector
+    // width): every field label of the category wraps within the inspector at the capture width, so none is cut off. The
+    // capture report did not count that label as clipped, so the check measures each label's text against its own width.
+    private static void CheckPrintFieldLabelsFit( StudioWindow studio, PrintSettingCategory category )
+    {
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        var labels = PrintSettingRegistry.All
+            .Where( definition => definition.Category == category )
+            .Select( definition => studio.PrintSettings.Editor( definition.Key )?.Parent?.Parent )
+            .OfType<StackPanel>()
+            .Select( field => field.Children[ 0 ] )
+            .OfType<TextBlock>()
+            .ToList();
+        var cut = labels
+            .Where( label => label.TextLayout.WidthIncludingTrailingWhitespace > label.Bounds.Width + 0.5 )
+            .Select( label => label.Text )
+            .ToList();
+        Check( labels.Count > 0 && cut.Count == 0, "Print field labels are cut off at the inspector width: " + string.Join( " | ", cut ) );
+    }
 
     /// <summary>Opens the paragraph settings and states a minimum line height and a blank line between paragraphs, as one inspector change.</summary>
     private static void PreparePrintParagraphPreview( StudioWindow studio )
