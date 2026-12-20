@@ -26,6 +26,29 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — test-only: the editing and find/history GUI checks share their repeated steps
+
+- **Coordination.** Claimed on #675 (comment 7892647041). Local commit 93050c39e, held with the others.
+- **Change.** `GuiSuite.Editing.cs` 21 allowed duplicated blocks to 1, `GuiSuite.FindAndHistory.cs` 16 to 3; the last
+  block of `GuiSuite.PdfNavigation.cs` and of `GuiSuite.Synchronization.cs` is gone. Existing owners are used where
+  they did the same steps (`AppendToDraft`, `RewriteDraft`, `OpenNavigationBooks`); the new ones are listed in the
+  commit message, each with a provenance comment. No `src` change, no check renamed, removed or given another wait.
+- **One stated change of order.** "Original reading copies real selections in every view and blocks keyboard and
+  source write paths" opens through `OpenNavigationBooks`, which builds the two in-memory books before the window
+  instead of after it. Books, snapshot and both loads are the same. Everything else keeps its step order.
+- **Measured, without minification (CodeMetrics against ba1b9f1b6).**
+  - Allowed test clones: 194 blocks / 10758 tokens become 154 / 8430. With the commit before, the session took the
+    list from 224 / 12468 to 154 / 8430.
+  - Test syntax tokens: 986049 become 985699 (350 fewer; 673 fewer over both commits). Code lines 88458 become
+    88468 and nonblank lines 95748 become 95783, again helper signatures and comments. Lines above the 40-token
+    limit: 1426 become 1424. Application numbers are unchanged.
+- **Local checks.** Release build of `BookProof.App.Tests` without warnings; style check 0; clone check at the new
+  baseline; full GUI suite in four shards 891 of 891 (Tesseract hidden for the run and restored; nothing else ran
+  beside it). Not inspected by InspectCode locally.
+- **Next.** `GuiSuite.FileCommands.cs` (15 blocks, 838 tokens) and `GuiSuite.LanguageAndSource.cs` (12, 694); several
+  of their blocks are steps that now have an owner (`SelectTreeHeading`, `DesignScrollOf`, `RewriteDraft`,
+  `OpenEditNavigationRevision`).
+
 ## 2026-12-20 (late night) — test-only: fewer duplicated blocks in two GUI suite files
 
 - **Why.** The owner asked the three runners for issues, stabilization and smaller code. All 224 allowed test clones
