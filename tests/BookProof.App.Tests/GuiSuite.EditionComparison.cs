@@ -177,8 +177,7 @@ internal sealed partial class GuiSuite
         Write( "EditionComparisonTarget", "B34" );
         Write( "EditionComparisonBasis", EditionBasis );
         Click( "EditionComparisonConfirm" );
-        Check( Text( "EditionComparisonStatus" ) == UiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, "A20", "B34" ) && session.HistoryCount == history + 1 &&
-            session.Project.References.Correspondences[ ^ 1 ].Provenance is { Certainty: ReferenceCertainty.Verified, Evidence: EditionBasis } &&
+        Check( ConfirmedAs( "A20", "B34", 1, EditionBasis ) &&
             Rows().Contains( Row( "B34", "Kant B", Basis(), ControlsText.Original, Exact( "Space is no" ) ) ),
             "The confirmed correspondence was not recorded with its basis or not listed: " + Text( "EditionComparisonStatus" ) );
         var results = Find<ListBox>( dialog, "EditionComparisonResults" );
@@ -186,6 +185,26 @@ internal sealed partial class GuiSuite
         Click( "EditionComparisonRemove" );
         Check( session.HistoryCount == history + 2 && session.Project.References.Correspondences.Length == 3 && Rows().Length == 2,
             "Removing the correspondence was not one step" );
+
+        // Issue #686 (from #609's open point "confirming a co-located label pair with one action"): a B label placed where A341 stands
+        // in the revision is offered beside the comparison and confirmed by one button with the stated basis, as one Undo step; the
+        // offer is gone once it is recorded. Both steps are undone here, so the checks below start from the state they always had.
+        session.ChangeReferences( session.Project.References, session.Project.References with
+        {
+            Coordinates = session.Project.References.Coordinates.Add( Placed( LocatorKantB, "432", "a341", "Of the paralogisms" ) )
+        } );
+        Write( "EditionComparisonBasis", "" );
+        Compare( "A341" );
+        var colocated = Find<ComboBox>( dialog, "EditionComparisonColocated" );
+        var confirmColocated = Find<Button>( dialog, "EditionComparisonConfirmColocated" );
+        Check( colocated.Items.Select( pair => pair!.ToString() ).SequenceEqual( [ UiText.Format( ReferenceUiText.EditionComparisonColocatedPair, "A341", "B432" ) ] ) &&
+            colocated.SelectedIndex == 0 && confirmColocated.IsEnabled && session.Project.References.Correspondences.Length == 3,
+            "The label standing where A341 stands was not offered, or was recorded without a confirmation" );
+        Click( "EditionComparisonConfirmColocated" );
+        Check( ConfirmedAs( "A341", "B432", 4, ReferenceUiText.EditionComparisonColocatedBasis ) && colocated.ItemCount == 0 && !confirmColocated.IsEnabled,
+            "The offered pair was not confirmed in one step with its basis: " + Text( "EditionComparisonStatus" ) );
+        Execute( studio, "undo" );
+        Execute( studio, "undo" );
         dialog.Close();
         Execute( studio, "undo" );
         Check( session.Project.References.Correspondences.Length == 4, "Undo did not restore the removed correspondence" );
@@ -242,6 +261,11 @@ internal sealed partial class GuiSuite
             Find<CheckBox>( dialog, "EditionComparisonSourceOriginal" ).IsChecked = compared;
             Pump( () => ViewOf<EditionComparisonDialog>( dialog ).Comparing );
         }
+
+        // Whether the status names the pair, the confirmation is that many steps after the start and the last correspondence is verified on the basis.
+        bool ConfirmedAs( string from, string to, int steps, string basis ) =>
+            Text( "EditionComparisonStatus" ) == UiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, from, to ) && session.HistoryCount == history + steps &&
+            session.Project.References.Correspondences[ ^ 1 ].Provenance is { Certainty: ReferenceCertainty.Verified, Evidence: var evidence } && evidence == basis;
 
         string[] Rows() => [ .. Find<ListBox>( dialog, "EditionComparisonResults" ).Items.Select( row => row!.ToString()! ) ];
 

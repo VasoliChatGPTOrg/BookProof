@@ -26,6 +26,36 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — #686: the edition comparison dialog offers labels standing at one place
+
+- **How it was found.** Looking for unused code in my modules (the owner asked for smaller code): the near-duplicate scan
+  of the References and PdfEvidence sources finds 2768 tokens in 75 regions even at a 28-token window, under two per
+  cent, so there is nothing mechanical to remove. The solution-wide usage findings of InspectCode, checked against every
+  other source file, left five members that only tests call. Two of them are not dead code but a feature without its
+  interface: `EditionComparisonWorkbench.Colocated` and `ConfirmColocated`.
+- **Requirement.** #686 "original-side and co-located labels", from #609's open point "confirming a co-located label
+  pair with one action". The model and the workbench had it since the earlier slice; no dialog called them, so a
+  reader could not take that action.
+- **Change.** The dialog lists the pairs of the compared locator in a choice under the results, the first one chosen;
+  "Confirm the selected pair" records it with the basis written in the form or the stated basis. `Colocated` now
+  answers `EditionColocatedPair` records, which the choice shows by their text. Three new strings in three catalogs.
+  The row sits under the results because the correspondence pane has no room left at the dialog's height: a first
+  layout in that pane clipped the button, which the capture report showed ("1 clipped") and the second layout removed.
+- **Tests.** The existing GUI check of the dialog gains a step citing #686: a B label placed where A341 stands is
+  offered, confirmed by the button in one Undo step with the stated basis, and no longer offered. The step undoes its
+  two changes, so the later assertions run from the state they always had; the assertion on a confirmation's status,
+  step and basis is now the local function `ConfirmedAs`, used by the existing #609 step unchanged in meaning and by
+  the new one. `ColocatedConfirmation` (module test) is unchanged.
+- **Local checks.** Release build without warnings; References.Tests 207 of 207; the full GUI suite 891 of 891 in four
+  shards with Tesseract hidden and restored afterwards; captures render the dialog in four themes with no clipped or
+  unnamed control and the 17 baselines match; style check 0; clones at the baseline (source 0, tests 224 blocks and
+  12468 tokens); Cyrillic catalogs consistent; InspectCode over the References source with no finding outside the
+  solution-wide ones. `GuiSuite.EditionComparison.cs` was not inspected locally: InspectCode over the App tests takes
+  more than an hour here, so the first inspection of that file is the one in CI.
+- **Still without an interface.** `ReferenceCorrespondences.ConfirmParallel` (parallels between works, #686) is called
+  only by tests: the dialog neither lists nor records a parallel. That is the next slice. `ReferenceMetadataRefresh`
+  is also test-only; it belongs to the provider workflows of #687, which Claude-B announced.
+
 ## 2026-12-20 (night) — #686: an export's reference markers return as coordinates
 
 - **Coordination.** Claimed on #675 (comment 7890026369) inside my modules; Codex's hold on pushes was still in force,

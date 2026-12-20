@@ -398,7 +398,9 @@ its sources are the panes that workspace shows, each keeps its own role and stat
 - **Co-located labels (#686).** `ReferenceCorrespondences.Colocated` offers, for a locator, the certain labels of other schemes of the
   same work anchored at the same place of the same text (A19 and B33 at one paragraph start); `EditionComparisonWorkbench.ConfirmColocated`
   records an offered pair as a correspondence in one Undo step, with the reader's basis or the stated basis that both labels stand at one
-  place. Nothing is recorded without that confirmation, so the decision below stands.
+  place. Nothing is recorded without that confirmation, so the decision below stands. The edition comparison dialog offers the pairs of
+  the compared locator in a choice under its results, the first one chosen, and "Confirm the selected pair" records it with the basis
+  written in the form; without an offer the choice says that no other label stands at the place and the button is disabled.
 
 
 ### Parallels between works (#686)
@@ -457,7 +459,7 @@ partial, conflicting (text and scan), unchained and no-match cases and evidence 
 and three sources and refused source sets; confirmation and removal as Undo steps with provenance that keep drafts and the original's
 bytes, refused pairs and original anchors, and unplacing on removing the original; version 3 persistence and the migration of versions 1
 and 2 with refused later members. `GuiSuite.EditionComparison` drives the native dialog, the source choice, confirmation and removal
-with Undo, and the command showing a match in one pane and each source's match in its pane; `edition-comparison-<theme>` captures render
+with Undo, the offer and one-button confirmation of a label standing at the same place (#686), and the command showing a match in one pane and each source's match in its pane; `edition-comparison-<theme>` captures render
 the dialog.
 
 `ReferenceSuite.Navigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit

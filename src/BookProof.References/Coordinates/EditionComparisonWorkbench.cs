@@ -8,6 +8,12 @@ public sealed record EditionComparisonRow( ReferenceComparison Comparison, Refer
     public override string ToString() => Text;
 }
 
+/// <summary>Two labels of different schemes that stand at one place, offered to be confirmed as a correspondence (#686), as its schemes write it.</summary>
+public sealed record EditionColocatedPair( ReferenceLocator From, ReferenceLocator To, string Text )
+{
+    public override string ToString() => Text;
+}
+
 /// <summary>What the edition comparison closes with: the matches to show, each in the pane of its own source, and the locator shown.</summary>
 public sealed record EditionComparisonChoice( ImmutableArray<ReferenceWitnessMatch> Matches, string Label );
 
@@ -90,11 +96,11 @@ public sealed class EditionComparisonWorkbench( EditingSession session, string? 
     /// The labels of other schemes standing at the same place as a label of the compared locator, offered to be confirmed in one action
     /// (#686); each is "A19 = B33" written by its schemes. Nothing is recorded until the reader confirms one.
     /// </summary>
-    public ImmutableArray<( ReferenceLocator From, ReferenceLocator To, string Text )> Colocated( ReferenceLocator query )
+    public ImmutableArray<EditionColocatedPair> Colocated( ReferenceLocator query )
     {
         var library = Library;
         return [ .. ReferenceCorrespondences.Colocated( library, query )
-            .Select( pair => ( pair.From, pair.To, ReferenceUiText.Format( ReferenceUiText.EditionComparisonColocatedPair, Format( library, pair.From ), Format( library, pair.To ) ) ) ) ];
+            .Select( pair => new EditionColocatedPair( pair.From, pair.To, ReferenceUiText.Format( ReferenceUiText.EditionComparisonColocatedPair, Format( library, pair.From ), Format( library, pair.To ) ) ) ) ];
     }
 
     /// <summary>

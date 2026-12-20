@@ -1015,6 +1015,15 @@
   <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
     <value>ID елемента код курсора се понавља, па се место не може усидрити.</value>
   </data>
+  <data name="EditionComparisonColocated" xml:space="preserve">
+    <value>Ознаке на истом месту</value>
+  </data>
+  <data name="EditionComparisonConfirmColocated" xml:space="preserve">
+    <value>Потврди изабрани пар</value>
+  </data>
+  <data name="EditionComparisonNoColocated" xml:space="preserve">
+    <value>Ниједна друга ознака не стоји на овом месту</value>
+  </data>
   <data name="EditionComparisonColocatedPair" xml:space="preserve">
     <value>{0} = {1} (исто место)</value>
   </data>
