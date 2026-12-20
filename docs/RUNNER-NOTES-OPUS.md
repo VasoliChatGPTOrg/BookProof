@@ -54,6 +54,14 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   528, PdfEvidence 10, DocumentSurfaces 20, Architecture 71, References 201; full GUI suite 889 of 889 with the modules
   compiled against 4.151 beside the App's 4.159; capture comparison 17 match, 0 differ; scoped InspectCode over Build.Tests.
   The packed win-x86 restore itself cannot be reproduced here without the verified module feed.
+- **Push build 2381 (2f3ba16d3) failed in the References module**, tests InspectCode:
+  `RedundantLogicalConditionalExpressionOperand` at `ReferenceSystemLibrary.CurrentVersion == 5 && …` in the new
+  `ScanRegionPersistence`. The module job inspects the tests apart from their source, so the module is a compiled
+  reference and its constant a literal; my scoped run put source and tests in one solution and reported nothing. Codex
+  repaired it in ae5963fd3 (the test asserts `"schemaVersion": 5` in the written entry) while I prepared the same change;
+  mine was dropped unpushed. The roles agreed afterwards are in RUNNER-HANDOFF.md, "Runner coordination".
+- **Lesson.** Inspect a module's tests in a solution of their own (`mini-ic.sh <name> tests/<project>`), as the module job
+  does. Tried on the earlier code: it reports the same finding; on the corrected code none.
 
 ## 2026-12-20 (early afternoon) — #686: scan rectangle evidence, library format version 5
 
