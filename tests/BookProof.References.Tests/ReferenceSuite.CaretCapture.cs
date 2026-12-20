@@ -29,6 +29,18 @@ public sealed partial class ReferenceSuite
         return session;
     }
 
+    /// <summary>A session with the book as its revision and the definitions, after the workbench imported the revision's markers of the scheme.</summary>
+    private static async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench, string Status )> RevisionMarkersImported( Book book, ReferenceSystemLibrary definitions, ReferenceScheme scheme )
+    {
+        var session = new EditingSession( new()
+        {
+            After = book
+        } );
+        session.ChangeReferences( session.Project.References, definitions );
+        SourceCoordinateWorkbench workbench = new( session, PrivateScan, "edition.pdf", null, 1 );
+        return ( session, workbench, await workbench.ImportPageMarkersAsync( scheme.Id, BookSide.Revision, TestContext.Current.CancellationToken ) );
+    }
+
     // Issue #686: "caret ... capture". Protects that the anchor quotes the first words after the caret at their offset in the innermost
     // element with an ID (also when the caret stands between elements), that a caret inside a tag, after the last text, outside named
     // elements or in a repeated ID is reported rather than guessed, and that a pending draft is refused.
@@ -123,7 +135,7 @@ public sealed partial class ReferenceSuite
     {
         var book = await LocatorBook( PageMarker93 );
         var definitions = LocatorDefinitions();
-        var captured = ReferencePageMarkers.Capture( definitions, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
+        var captured = ReferenceBookMarkers.Capture( definitions, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
         var page = Assert.Single( captured.Pages );
         var coordinate = Assert.Single( captured.Library.Coordinates );
         Assert.True( page is { Outcome: ScanMarkerOutcome.Added, Placement: ReferenceCaretStatus.Placed } && page.Coordinate == coordinate.Id, "The page marker was not added at a place" );
@@ -135,27 +147,21 @@ public sealed partial class ReferenceSuite
         }, coordinate.Provenance );
         captured.Library.Validate();
 
-        var again = ReferencePageMarkers.Capture( captured.Library, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
+        var again = ReferenceBookMarkers.Capture( captured.Library, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
         Assert.True( again.Library == captured.Library && again.Count( ScanMarkerOutcome.AlreadyCaptured ) == 1, "Capturing the markers again changed the library" );
 
         var agreeing = Existing( "93" );
         var disagreeing = Existing( "94" );
-        var confirmed = ReferencePageMarkers.Capture( agreeing, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
-        var conflict = ReferencePageMarkers.Capture( disagreeing, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
+        var confirmed = ReferenceBookMarkers.Capture( agreeing, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
+        var conflict = ReferenceBookMarkers.Capture( disagreeing, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
         Assert.True( confirmed.Count( ScanMarkerOutcome.Confirmed ) == 1 && confirmed.Library == agreeing, "Agreement changed the existing coordinate" );
         Assert.True( conflict.Count( ScanMarkerOutcome.Conflict ) == 1 && conflict.Library == disagreeing, "A conflicting marker overwrote the place" );
 
-        var numbered = ReferencePageMarkers.Capture( definitions, book, BookSide.Revision, KantA.Id, TestContext.Current.CancellationToken );
+        var numbered = ReferenceBookMarkers.Capture( definitions, book, BookSide.Revision, KantA.Id, TestContext.Current.CancellationToken );
         Assert.True( numbered is { Pages.IsEmpty: true, Unreadable.Length: 1 } && numbered.Library == definitions, "A label the scheme cannot read was captured" );
 
-        var session = new EditingSession( new()
-        {
-            After = book
-        } );
-        session.ChangeReferences( session.Project.References, definitions );
         var before = book.GetDocumentSource( LocatorChapterTwo );
-        SourceCoordinateWorkbench workbench = new( session, PrivateScan, "edition.pdf", null, 1 );
-        var status = await workbench.ImportPageMarkersAsync( MeinerPages.Id, BookSide.Revision, TestContext.Current.CancellationToken );
+        var ( session, workbench, status ) = await RevisionMarkersImported( book, definitions, MeinerPages );
         Assert.Equal( string.Format( CultureInfo.CurrentCulture, ReferenceUiText.SourceCoordinatesPageMarkersImported, 1, 0, 0, 0, 0, 0 ), status );
         Assert.Equal( ReferenceUiText.SourceCoordinatesNoSideText, await workbench.ImportPageMarkersAsync( MeinerPages.Id, BookSide.Original, TestContext.Current.CancellationToken ) );
         Assert.True( session.HistoryCount == 2 && book.GetDocumentSource( LocatorChapterTwo ) == before, "The capture was not one step or changed the book" );

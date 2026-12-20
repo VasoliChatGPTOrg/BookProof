@@ -190,10 +190,11 @@ read.
   Each is one Undo step through `ChangeReferences`; the evidence that was read always stays.
 - **Caret and page markers (#686)**: `ReferenceCaretAnchors.At` anchors a place of a committed source (the editor caret) by the first
   words of the visible text after it in the innermost element with an ID, at their offset in that element's text; a caret inside a tag,
-  without following text, outside named elements or in a repeated ID is reported, and a pending draft is refused. `ReferencePageMarkers
+  without following text, outside named elements or in a repeated ID is reported, and a pending draft is refused. `ReferenceBookMarkers
   .Capture` turns the page-break markers and page-list targets a book already carries (#435 `SourcePages`) into observed coordinates of
   a chosen scheme on the revision or the original, anchored after each marker, with the label as written as evidence; it adds nothing
   twice, confirms or reports a conflict at an occupied place, keeps unplaceable pages unplaced and reports labels the scheme cannot read.
+  The same capture reads the reference markers an export wrote back into coordinates (below, "Reading the markers back").
   `SourceCoordinateWorkbench.AssignAtCaret` (either side, on the shown scan page) and `ImportPageMarkersAsync` commit them as one Undo
   step. The dialog offers both: the host gives the workbench the caret of the active document as its editor shows it when the command
   runs (`ReferenceCaret`, Code or Design, either side), "Add at the caret" adds the written label there, and one import button for each
@@ -301,7 +302,7 @@ Standards assessed:
 |---|---|---|
 | `epub:type="pagebreak"` with `role="doc-pagebreak"` and the label as `aria-label` | EPUB 3 Structural Semantics, DPUB-ARIA 1.0 | the markers of a scheme that is one source edition's pagination, when the page list is written |
 | `<nav epub:type="page-list">` linking to those markers | EPUB 3 navigation document | the same scheme; written through the existing `PageList` writer |
-| `pageBreakSource` (or the older `dc:source` refined by `source-of pagination`) | EPUB Accessibility 1.1 / Page Source Identification (W3C CG report) | **not written** |
+| `pageBreakSource` (or the older `dc:source` refined by `source-of pagination`) | EPUB Accessibility 1.1 / Page Source Identification (W3C CG report) | `a11y:pageBreakSource`, written with the page list when the scheme's source states an identifier (#686, below); `dc:source` is not written |
 | visible bracketed text before the passage (`[A51]`) | none needed: plain readable XHTML | every exported marker |
 | `data-reference-scheme`, `data-reference-label` | HTML custom data attributes, ignored by other readers | reading the markers back into BookProof; not interoperable metadata |
 
@@ -331,6 +332,17 @@ Standards assessed:
   report counts them (`RangeEnds`); a milestone gets none, because its end is the next marker. `Read` pairs each end marker with the
   nearest earlier start of its scheme and label that has no end yet (`EndPath`, `EndId`), so the gap after a range survives a reopen;
   an end marker without such a start is ignored.
+- **Reading the markers back (#686).** `ReferenceBookMarkers.Capture`, behind the source coordinates dialog's import button of each
+  side, turns the reference markers of the chosen scheme into observed coordinates of that side: anchored by the words after the
+  marker, with the label as written as evidence and no scan, as for a page of the book. A marker is taken only when its
+  `data-reference-scheme` is the chosen scheme's ID; markers of other schemes are counted and named by scheme ID, and nothing is
+  guessed for them (a scheme defined by hand has a project-local ID, so its markers return only where that scheme is defined). An end
+  marker anchors the last words before it, quoted from the text after the previous marker so that an end never quotes a label, and
+  the range returns as a range; a range whose end has no named place returns as a milestone and is counted. The readings an
+  uncertain marker shows (`[B76 / B78]`) return as the label and its alternatives. Reference markers directly after a marker are
+  passed over, so a label is anchored by the book's text. A page break that is also a reference marker of the scheme is taken once.
+  The anchors belong to the copy's text, markers included, and the copy is only read; nothing private returns, since none was
+  written. A coordinate already at a marker's place is confirmed or reported as a conflict, never overwritten.
 
 ### Application
 
@@ -426,9 +438,9 @@ step), and shows the selected match in its own pane or each source's target in i
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
   The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
   OCR or from the scan's text layer, shown as evidence in the scan view, are covered under #686 (above).
-- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, export from the
-  browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
-  exported markers back into coordinates (they are read as markers only).
+- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view and export from the browser build. The page
+  break source of a source with an identifier, the end marker of an explicit range and reading exported markers back into coordinates
+  are covered under #686 (above).
 - **#609** (above). Not yet covered: a docked comparison pane instead of the dialog, and comparing more than the three project
   sources. Placing coordinates on the original from the GUI (page markers and the caret), confirming a co-located label pair with one
   action and parallels between works are covered under #686 (above).
@@ -453,7 +465,9 @@ ends, missing, unplaced, duplicate, uncertain and incomplete locators in several
 markup and entities with ambiguous, gap and before-first cases and refused selections; independence from views, zoom, fonts, reading
 position and print profile, apart from the book's page markers and print page labels; and the export with page list, readable-only,
 canonical, existing-pagination and navigation-less outcomes, reopened offline, without private data and without touching the
-revision. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
+revision. `ReferenceSuite.BookMarkers` (#686) covers reading an export's markers back: ranges with their ends, uncertain readings,
+the returned places, repeated capture, another scheme's markers, an occupied place, exported page breaks taken once, and edited
+markers without an anchorable place, ID or readable label, reported and committed as one Undo step. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
 `reference-locators-<theme>` captures render the dialog.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,

@@ -991,7 +991,13 @@
     <value>{0} je dodata kod „{1}” na PDF strani {2}.</value>
   </data>
   <data name="SourceCoordinatesPageMarkersImported" xml:space="preserve">
-    <value>Preuzeto iz oznaka strana knjige: dodato {0}, već preuzeto {1}, slaže se sa postojećim mestima {2}, u sukobu sa njima {3}, nepostavljeno {4}, nisu oznake sheme {5}.</value>
+    <value>Preuzeto iz oznaka knjige: dodato {0}, već preuzeto {1}, slaže se sa postojećim mestima {2}, u sukobu sa njima {3}, nepostavljeno {4}, nisu oznake sheme {5}.</value>
+  </data>
+  <data name="SourceCoordinatesRangeEndsNotPlaced" xml:space="preserve">
+    <value>Opsega dodatih bez kraja, koji se nije mogao usidriti: {0}.</value>
+  </data>
+  <data name="SourceCoordinatesOtherSchemeMarkers" xml:space="preserve">
+    <value>Oznaka referenci koje imenuju druge sheme: {0} ({1}).</value>
   </data>
   <data name="SourceCoordinatesNoSideText" xml:space="preserve">
     <value>Ovaj tekst nije učitan.</value>
@@ -1042,10 +1048,10 @@
     <value>Dodaj kod kursora</value>
   </data>
   <data name="SourceCoordinatesImportRevisionPageMarkers" xml:space="preserve">
-    <value>Preuzmi oznake strana revizije</value>
+    <value>Preuzmi oznake revizije</value>
   </data>
   <data name="SourceCoordinatesImportOriginalPageMarkers" xml:space="preserve">
-    <value>Preuzmi oznake strana originala</value>
+    <value>Preuzmi oznake originala</value>
   </data>
   <data name="SourceCoordinatesNoCaret" xml:space="preserve">
     <value>Postavite kursor u tekst dokumenta u Kodu ili Dizajnu, pa ponovo otvorite koordinate izvora.</value>
