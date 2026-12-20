@@ -290,9 +290,10 @@ end-user Reading download.
 References and Zotero switches exercise omitted features in the Studio hosts.
 
 Each Full target must restore all packages listed under `functional_owners`
-and `workspaces` in `build/modules.json`. Single-view targets exclude the
-`desktop_only` packages, currently the print engine and native Zotero stores.
-They retain PrintSetup and the web provider. Reading uses the dependencies of
+and `workspaces` in `build/modules.json`. The registry lists exceptions
+under `platform_exclusions`. Browser requires the print engine with bundled
+fonts (#567). Android and iOS omit that engine. All three omit the native
+Zotero stores and retain PrintSetup and the web provider. Reading uses the dependencies of
 the `reading-edition` contract. The analyzer package can appear in the restore
 without being part of the runtime. Verification checks each target separately.
 

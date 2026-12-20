@@ -61,9 +61,15 @@ test('a complete platform target cannot mask an incomplete sibling', () => {
   const desktop = registry.modules.map(item => item.id);
   const portable = desktop.filter(id => !['BookProof.Module.Print', 'BookProof.Module.Zotero.Desktop'].includes(id));
   verifyEdition('App', {'net11.0/win-x64': desktop}, registry);
-  for (const platform of ['Android', 'Browser', 'iOS']) {
+  // #567 and verification run 2387. The browser ships the print engine with bundled fonts, but no native credential store.
+  const browser = desktop.filter(id => id !== 'BookProof.Module.Zotero.Desktop');
+  verifyEdition('Browser', {'net11.0-browser': browser}, registry);
+  assert.throws(() => verifyEdition('Browser', {portable}, registry), /missing modules.*Module.Print/);
+  assert.throws(() => verifyEdition('Browser', {desktop}, registry), /unexpected modules.*Zotero.Desktop/);
+  for (const platform of ['Android', 'iOS']) {
     verifyEdition(platform, {portable}, registry);
-    assert.throws(() => verifyEdition(platform, {desktop}, registry), /unexpected modules.*Module.Print/);
+    assert.throws(() => verifyEdition(platform, {browser}, registry), /unexpected modules.*Module.Print/);
+    assert.throws(() => verifyEdition(platform, {desktop}, registry), /unexpected modules.*Zotero.Desktop/);
   }
   const arm64 = portable.filter(id => id !== 'BookProof.Module.PrintSetup');
   assert.throws(() => verifyEdition('Android', {x64: portable, arm64}, registry), /arm64: missing modules.*PrintSetup/);
@@ -87,7 +93,7 @@ test('publish writes the platform manifest and summarizes the verified target', 
     await mkdir('.bookproof/modules/feed', {recursive: true});
     await mkdir('src/BookProof.App/obj', {recursive: true});
     await mkdir('build');
-    const input = {modules: registry.modules, workspaces: {}, functional_owners: {Core: [core.id]}};
+    const input = {...registry, workspaces: {}, functional_owners: {Core: [core.id]}};
     await writeFile('build/modules.json', JSON.stringify(input));
     await writeFile('.bookproof/modules/feed/core.nupkg', 'locked package bytes');
     await writeFile('.bookproof/modules/composition.lock.json', JSON.stringify(lock));

@@ -57,9 +57,7 @@ function verifyEdition(platform, targets, registry) {
   const expected = new Set(platform === 'Reading.Contracts'
     ? registry.contracts.find(item => item.id === 'reading-edition').dependencies
     : [...Object.values(registry.workspaces), ...Object.values(registry.functional_owners).flat()]);
-  if (['Browser', 'Android', 'iOS'].includes(platform)) {
-    for (const name of registry.desktop_only) expected.delete(name);
-  }
+  for (const name of registry.platform_exclusions[platform] ?? []) expected.delete(name);
   for (const [target, names] of Object.entries(targets)) {
     const actual = new Set(names);
     actual.delete('BookProof.Module.Generators');

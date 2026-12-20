@@ -17,7 +17,8 @@ function targets() {
   const manifests = new Map();
   for (const key of [...runtimes, 'Android', 'Browser', 'iossimulator-arm64']) {
     const platform = runtimes.includes(key) ? 'App' : key === 'iossimulator-arm64' ? 'iOS' : key;
-    const names = registry.modules.map(item => item.id).filter(id => platform === 'App' || !registry.desktop_only.includes(id));
+    const excluded = registry.platform_exclusions[platform] ?? [];
+    const names = registry.modules.map(item => item.id).filter(id => !excluded.includes(id));
     manifests.set(key, {
       schema: 1, edition: 'Full', version, commit, platform, composition_sha256: 'c'.repeat(64),
       targets: {['net11.0/' + key]: names},
