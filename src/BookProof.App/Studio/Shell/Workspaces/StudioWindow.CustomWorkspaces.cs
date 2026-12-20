@@ -109,9 +109,14 @@ public sealed partial class StudioWindow
             };
         }
 
-        return Library.EditAsync( start, Workspaces.For( start.Base ), Ribbon, StudioCommandCatalog.Definitions,
-            new( CustomTabs.Draw, CustomTabs.Release ), request => Dialogs.WorkspaceDesignAsync( this, request ),
-            ShowCustomWorkspace, message => GlobalStatus.Text = message );
+        return Library.EditAsync( start,
+            Workspaces.For( start.Base ),
+            Ribbon,
+            StudioCommandCatalog.Definitions,
+            new( CustomTabs.Draw, CustomTabs.Release ),
+            request => Dialogs.WorkspaceDesignAsync( this, request ),
+            ShowCustomWorkspace,
+            message => GlobalStatus.Text = message );
     }
 
     private bool TemplateSelected => _runtime.WorkspaceTemplates.Any( template => ReferenceEquals( template, CustomTabs.Workspace ) );

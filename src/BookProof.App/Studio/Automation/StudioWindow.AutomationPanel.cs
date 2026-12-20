@@ -15,7 +15,9 @@ public sealed partial class StudioWindow
     private sealed class AutomationPanelHost( StudioWindow window ) : IAutomationPanelHost
     {
         public AutomationSession? Current => window.Automation;
+
         public EditingSession Editing => window.Session;
+
         public bool IsClosed => window._closed;
 
         public Button Command( string id, string label, string icon ) => window.Cmd( id, label, icon );

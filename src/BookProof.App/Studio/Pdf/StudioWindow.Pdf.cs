@@ -3,6 +3,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private readonly LivePdfScan _scan = new();
+
     internal PdfPageCache PdfRenderer { get; set; }
 
     // Session: reset by ClearLivePdfData.
@@ -139,8 +140,12 @@ public sealed partial class StudioWindow
                 RenderLivePdfAsync, PdfPages.TogglePdfNightColorsAsync, PdfPages.TogglePdfContinuousAsync ),
             new( PdfPages.SelectedLiveSourceMarker, () => PdfPages.SelectedAnchor, () => PdfPages.SelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
             new( ConfirmPdfRemovalAsync, ClearLivePdfData, RefreshRemovedPdfAsync ),
-            new( PdfPages.PdfPageReady, () => _liveChange is not null, () => CurrentPdfVerification() is not null,
-                () => PdfPages.VerificationContext( Session.Project.PdfPage ) is not null, PdfPages.EditPdfRegionAsync, PdfPages.VerifySelectedChange ) );
+            new( PdfPages.PdfPageReady,
+                () => _liveChange is not null,
+                () => CurrentPdfVerification() is not null,
+                () => PdfPages.VerificationContext( Session.Project.PdfPage ) is not null,
+                PdfPages.EditPdfRegionAsync,
+                PdfPages.VerifySelectedChange ) );
     }
 
     /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>

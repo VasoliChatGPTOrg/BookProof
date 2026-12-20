@@ -5,15 +5,14 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 
 ## Standing limitations
 
-- **The account this runner pushes with is flagged by GitHub.**
-  - Its profile returns HTTP 404.
-  - Its pushes start no workflow ("Actions has been disabled for this user"), and it cannot dispatch one.
-  - Its issue comments are probably hidden from other users, so the evidence is recorded here instead.
-  - Another account copies these notes into the issues.
-- **Verification is local.** It uses the same commands as CI: build, format, clones, `tests/ci`, the Core suite, the
-  single-view checks, the full GUI suite and `scripts/capture_gui.py --compare`.
-  - CI evidence arrives only with the next push or dispatch from another account.
-  - Nobody should close an issue on these local runs alone.
+- **Account (since 2026-12-20).** The runner works as `VasoliClaude`, shared with another runner. Its pushes start the
+  main build, and it can comment, dispatch and close. Keep API use light, because the account is shared.
+  - Until 2026-12-19 the runner's account was flagged: its pushes started no workflow and its comments were hidden,
+    so older evidence is only in these notes.
+- **Verification is local first.** It uses the same commands as CI: build, format, clones, Build.Tests, the catalog
+  and single-view checks, the reduced editions, the full GUI suite, the GUI captures against the baselines,
+  InspectCode and CodeQL. Qodana needs the licensed linter and macOS jobs need a hosted runner.
+  - An issue closes on a passing GitHub job that contains its commits, not on local runs alone.
 - **Desktop tooling.** `native-desktop` and `avalonia-devtools` are unavailable in the cloud container. The GUI
   evidence is the headless suite and the captures.
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
@@ -24,6 +23,25 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 All handover entries through the recorded 9 December snapshot have been transferred into their tracked GitHub issues. Verbatim archives: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641) (through 8 December) and [#685](https://github.com/VasoliChatGPTOrg/BookProof/issues/685) (9 December). Owner accepted the closure list; 28 delivered issues were closed, and residual acceptance is tracked in #686–#691 and existing open issues. Original snapshots remain in Git history.
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
+
+## 2026-12-20 (later) — Local rehearsal of the integration jobs
+
+The owner asked for the GitHub build to become green. Pushes from `VasoliClaude` now start the module build (2365 on
+`5c6b2cf3`), and the integration jobs still need a dispatch, so their steps were run locally first.
+
+- **Formatting.** `BookProof.CodeStyle --check` over the whole tree reported 29 integration-owned files (App,
+  App.Tests, Build.Tests, CodeMetrics). The style tool formatted them: blank lines between members and wrapped
+  argument lists only.
+- **Catalog integration tests.** `SerbianCatalogTests.CheckedInCyrillicMatchesGeneratedCatalogs` (#521) failed: the
+  generated header of `StorageErrors.sr-Cyrl.resx` still named `ErrorText.sr-Latn.resx` after 116ae9d1e renamed the
+  catalog. `tools/BookProof.Catalogs` regenerated it; only the header comment changed. BookProof.Tests 9/9.
+- **Edition without References.** `SingleViewSuite.Zotero.cs` did not compile in that edition: `CitationAnchor` and
+  `CitationAnchors` live in `Vipl.BookProof.Projection` since a2fb5c1f3, and only the References package imported that
+  namespace. The reduced-edition branch now imports it. The assertion (MOD-16, #659: a reduced edition keeps the saved
+  citation anchor resolvable) is unchanged. All four reduced editions pass.
+- **Other steps.** Build.Tests 524/524, clones unchanged, SingleView.Tests 16/16, 232 GUI captures rendered and 17 of
+  17 baselines match. CodeQL 2.27.7 (the Action's version) on the References module build reports 0 findings.
+- **Pending locally.** The full-solution InspectCode run with solution-wide analysis, this time including App.Tests.
 
 ## 2026-12-20 — Build 2364: the References Qodana finding
 

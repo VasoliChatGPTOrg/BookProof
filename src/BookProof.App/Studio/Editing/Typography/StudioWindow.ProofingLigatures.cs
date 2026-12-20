@@ -29,11 +29,13 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );
 
-    private ProofingScope CaptureProofingScope() => _proofingScopes.Capture( Session, () =>
+    private ProofingScope CaptureProofingScope() => _proofingScopes.Capture( Session,
+        () =>
     {
         var selection = Selections.Capture();
         return new( selection.Range.Anchor, selection.Range.Active, () => ContentEdits.IsCurrent( selection ) );
-    }, Selections.ReadRevision );
+    },
+        Selections.ReadRevision );
 
     private bool CurrentProofingScope( ProofingScope request ) => !_closed && _proofingScopes.IsCurrent( request, Session, ContentEditingUnavailable );
 }

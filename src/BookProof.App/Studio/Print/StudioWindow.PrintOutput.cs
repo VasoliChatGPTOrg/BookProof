@@ -5,16 +5,23 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     internal Task ExportPrintPdfToAsync( string path ) => Printing.ExportPrintPdfToAsync( path );
+
     internal Task ExportPrintReportToAsync( string path ) => Printing.ExportPrintReportToAsync( path );
+
     internal Task ExportPrintDiagnosticsToAsync( string path, bool includesBookText ) => Printing.ExportPrintDiagnosticsToAsync( path, includesBookText );
 
     private sealed class PrintHost( StudioWindow window ) : IPrintWorkspaceHost
     {
         public EditingSession Session => window.Session;
+
         public PrintSettingsPanel Settings => window.PrintSettings;
+
         public PrintPreviewOptions Options => window.Options.Print;
+
         public bool PreviewOffered => window.PrintPreviewOffered;
+
         public bool IsSupported => PrintEngine.IsSupported;
+
         public bool Closed => window._closed;
 
         public string? RevisionUnavailable() => window.RevisionUnavailable();

@@ -217,7 +217,9 @@ internal sealed class CommandSources
                     _tables.TryGetValue( "AppearanceCommands.Languages", out var languages ) )
                 {
                     foreach ( var language in languages )
+                    {
                         Place( file, language );
+                    }
                 }
                 if ( access.ToString() == "StudioThemes.Choices" && file == "AppearanceCommands.cs" &&
                     access.Parent is ForEachStatementSyntax loop && loop.Statement.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>()

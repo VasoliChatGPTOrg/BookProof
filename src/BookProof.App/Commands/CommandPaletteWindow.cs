@@ -21,8 +21,12 @@ internal sealed class CommandPaletteWindow : DialogViewWindow
     }
 
     internal TextBox Query => _palette.Query;
+
     internal ListBox Results => _palette.Results;
+
     internal TabStrip? Categories => _palette.Categories;
+
     internal SearchCategory Category => _palette.Category;
+
     internal Task SearchTask => _palette.SearchTask;
 }

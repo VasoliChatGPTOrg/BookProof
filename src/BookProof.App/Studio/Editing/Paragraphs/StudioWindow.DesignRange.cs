@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
     private sealed class DesignRangeHost( StudioWindow window ) : IDesignRangeHost
     {
         public EditingSession Session => window.Session;
+
         public bool UsesCode => window.Selections.UsesCode;
 
         public void Report( string message ) => window.GlobalStatus.Text = message;

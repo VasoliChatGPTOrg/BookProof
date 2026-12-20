@@ -8,8 +8,11 @@ public sealed partial class StudioWindow
 {
     private AutocorrectInput TypedCorrections => field ??= new( () => Session, () => _rendering.Suppressed );
 
-    private void AttachCodeAutocorrect( NativeCodeEditor editor, SourceBuffer buffer ) => TypedCorrections.AttachCode( editor.TextArea, buffer,
-        () => editor.SelectionLength == 0 && Views.IsCurrent( buffer, editor ), () => editor.Text, () => editor.CaretOffset,
+    private void AttachCodeAutocorrect( NativeCodeEditor editor, SourceBuffer buffer ) => TypedCorrections.AttachCode( editor.TextArea,
+        buffer,
+        () => editor.SelectionLength == 0 && Views.IsCurrent( buffer, editor ),
+        () => editor.Text,
+        () => editor.CaretOffset,
         change =>
     {
         editor.Document.Replace( change.Start, change.Length, change.After );

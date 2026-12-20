@@ -14,8 +14,10 @@ public sealed partial class StudioWindow
     {
         var zoom = State.PdfFocused ? State.PdfView.Zoom :
             State.ActivePath is { } path ? UniformZoomFor( State.ActiveSide, path ) ?? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
-        _status.ShowZoom( zoom, State.PdfFocused ? PdfViewState.MaximumZoom : DocumentViewState.MaximumZoom,
-            State.PdfFocused ? UiText.PDF : UiText.Caption( State.ActiveSide ), ZoomCommand.Unavailable() is null && !FileWriteInProgress );
+        _status.ShowZoom( zoom,
+            State.PdfFocused ? PdfViewState.MaximumZoom : DocumentViewState.MaximumZoom,
+            State.PdfFocused ? UiText.PDF : UiText.Caption( State.ActiveSide ),
+            ZoomCommand.Unavailable() is null && !FileWriteInProgress );
     }
 
     private ZoomTarget? FocusedZoomTarget()
@@ -37,7 +39,8 @@ public sealed partial class StudioWindow
             PdfPages.ZoomAtReadingPosition( scale );
             return Task.CompletedTask;
         } ) );
-        command.Register( BookZoom.Capability, new( ( target, scale, _ ) =>
+        command.Register( BookZoom.Capability,
+            new( ( target, scale, _ ) =>
         {
             BookZoom.Apply( target.Session, target.Side, scale, target.Uniform );
             return RefreshAfterDraftEditAsync();

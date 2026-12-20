@@ -9,7 +9,9 @@ public sealed partial class StudioWindow
     private PreparationReviews Reviews => field ??= new( new PreparationHost( this ), new( OpenRulesFileAsync, SaveRulesFileAsync ) );
 
     internal TransformRuleSet TransformRules => Reviews.TransformRules;
+
     internal CssTransformRuleSet CssTransformRules => Reviews.CssTransformRules;
+
     internal HtmlTransformRuleSet HtmlTransformRules => Reviews.HtmlTransformRules;
 
     private async Task<( string Name, string Text )?> OpenRulesFileAsync()
@@ -40,22 +42,38 @@ public sealed partial class StudioWindow
     private sealed class PreparationHost( StudioWindow window ) : IPreparationReviewHost
     {
         public EditingSession Session => window.Session;
+
         public bool Closed => window._closed;
+
         public PrintProfile Profile => window.PrintSettings.Profile;
+
         public bool CommandRefused( string command ) => window.CommandRefused( command );
+
         public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => window._sourceEdits.RunAsync( workflow );
+
         public void Report( string message ) => window.GlobalStatus.Text = message;
+
         public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
+
         public void ChangeStructure( PrintProfile profile ) => window.ChangePrintProfile( profile,
             UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Category( PrintSettingCategory.StructureDetection ) ) );
+
         public UserRuleLibrary ReadRules() => window._runtime.RuleLibrary.Read();
+
         public void KeepRules( Func<UserRuleLibrary, UserRuleLibrary> change ) => window._runtime.RuleLibrary.Keep( change );
+
         public Task<TransformRulesChoice?> TransformRulesAsync( TransformRulesRequest request ) => window.Dialogs.TransformRulesAsync( window, request );
+
         public Task<CssRulesChoice?> CssRulesAsync( CssRulesRequest request ) => window.Dialogs.CssRulesAsync( window, request );
+
         public Task<HtmlRulesChoice?> HtmlRulesAsync( HtmlRulesRequest request ) => window.Dialogs.HtmlRulesAsync( window, request );
+
         public Task<HtmlMovePreview?> MoveElementsAsync( MoveElementsRequest request ) => window.Dialogs.MoveElementsAsync( window, request );
+
         public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( TextNormalizationRequest request ) => window.Dialogs.TextNormalizationAsync( window, request );
+
         public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( OcrHeuristicsRequest request ) => window.Dialogs.OcrHeuristicsAsync( window, request );
+
         public Task<StructureReviewOptions?> StructureDetectionAsync( StructureDetectionRequest request ) => window.Dialogs.StructureDetectionAsync( window, request );
     }
 }

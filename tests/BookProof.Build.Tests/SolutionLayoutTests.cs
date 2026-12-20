@@ -28,10 +28,11 @@ public sealed class SolutionLayoutTests
                     "../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs",
                     "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"
                 } );
-                var owner = Assert.Single( modules, module => module.TryGetProperty( "tests", out var tests )
+                var owner = Assert.Single( modules,
+                    module => module.TryGetProperty( "tests", out var tests )
                     ? tests.EnumerateArray().Any( test => test.GetProperty( "project" ).GetString() == project )
                     : module.GetProperty( "project" ).GetString() == project );
-                Assert.Contains( "tests/" + link[ 3.. ], owner.GetProperty( "inputs" ).EnumerateArray().Select( input => input.GetString() ) );
+                Assert.Contains( "tests/" + link[ 3 .. ], owner.GetProperty( "inputs" ).EnumerateArray().Select( input => input.GetString() ) );
             }
         }
         foreach ( var project in new[]

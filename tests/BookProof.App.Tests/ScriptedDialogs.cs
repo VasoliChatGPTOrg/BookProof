@@ -24,8 +24,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<TResult> ShowAsync<TResult>( Window owner, DialogView view ) => _native.ShowAsync<TResult>( owner, view );
 
     public ImageFiles Images => _native.Images;
+
     public string NormalizationTitle => _native.NormalizationTitle;
+
     public OcrHeuristicsLabels OcrLabels => _native.OcrLabels;
+
     public StructureDetectionLabels StructureLabels => _native.StructureLabels;
 
     public PublicationTargets TargetsFor( Window owner ) => _native.TargetsFor( owner );

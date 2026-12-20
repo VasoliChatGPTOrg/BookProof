@@ -35,8 +35,11 @@ public sealed partial class StudioWindow
     private sealed class ProofingReplacementHost( StudioWindow window ) : IProofingReplacementHost
     {
         public EditingSession? Current => window._closed ? null : window.Session;
+
         public ProofingQueue? Queue => window.CurrentProofingQueue;
+
         public ProofingDiagnostic? Active => window.ActiveProofingIssue;
+
         public bool Ready => window.ProofingCorrectionPaneUnavailable() is null;
 
         public bool Refused( string command ) => window.CommandRefused( command );

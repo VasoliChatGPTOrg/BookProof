@@ -9,13 +9,14 @@ internal sealed class StudioChoices : IStudioChoices
             ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ) );
 
     public Task<ConfirmationChoice> CloseDocumentAsync( Window owner, DocumentLocation location ) =>
-        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioCloseDocumentDialog",
-            StudioClasses.CloseDocumentDialog,
-            DocumentSurfacesText.CloseDocument,
-            UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, UiText.Caption( location.Side ), location.Path ),
-            ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
-            ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
-            fixedHeight: true ) );
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner,
+            new ConfirmationDialog( "StudioCloseDocumentDialog",
+                StudioClasses.CloseDocumentDialog,
+                DocumentSurfacesText.CloseDocument,
+                UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, UiText.Caption( location.Side ), location.Path ),
+                ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
+                ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
+                fixedHeight: true ) );
 
     public Task<ConfirmationChoice> ReplacePdfAsync( Window owner ) =>
         DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioReplacePdfDialog", StudioClasses.ReplacePdfDialog, UiText.ReplaceSourcePDF,
@@ -27,7 +28,8 @@ internal sealed class StudioChoices : IStudioChoices
             ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ) );
 
     public Task<ConfirmationChoice> WorkspaceCollisionAsync( Window owner, string name ) =>
-        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, ShellText.ImportWorkspaceCommand,
-            UiText.Format( UiText.WorkspaceCollisionQuestion, name ),
-            ( UiText.ReplaceWorkspace, ConfirmationChoice.Replace ), ( UiText.KeepBothWorkspaces, ConfirmationChoice.Save ) ) );
+        DialogViewWindow.ShowAsync<ConfirmationChoice>( owner,
+            new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, ShellText.ImportWorkspaceCommand,
+                UiText.Format( UiText.WorkspaceCollisionQuestion, name ),
+                ( UiText.ReplaceWorkspace, ConfirmationChoice.Replace ), ( UiText.KeepBothWorkspaces, ConfirmationChoice.Save ) ) );
 }

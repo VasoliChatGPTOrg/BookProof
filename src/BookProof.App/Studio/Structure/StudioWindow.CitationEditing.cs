@@ -12,7 +12,8 @@ public sealed partial class StudioWindow
         ( workflow, input, ct ) => workflow.EditAsync( input, ( occurrence, records ) => _runtime.ReferenceDialogs.CitationEditAsync( this, occurrence, records ), ct ) );
 
     private Task RunCitationDialogAsync( string command, Func<CitationEditWorkflow, CitationSourceRange, CancellationToken, Task<CitationEditResult?>> edit )
-        => ContentEdits.RunDialogAsync( command, async ( context, work ) =>
+        => ContentEdits.RunDialogAsync( command,
+            async ( context, work ) =>
         {
             var selection = context.Selection;
             var range = command == ReferenceCommandBindings.Add ? SourceSelectionState.TextRange( selection ) : selection.Range;
@@ -34,7 +35,8 @@ public sealed partial class StudioWindow
         var input = ContentEditingUnavailable() is null ? Selections.Peek() : null;
         var workflow = new CitationEditWorkflow( () => work.IsCurrent && !_closed && !FileWriteInProgress ? Session : null );
         ReportCitationEdit( await workflow.UnlinkAsync( input is null ? null : new( input.Source.Buffer, input.Source.Text, input.Range.Anchor, input.Range.Active ),
-            ( scopes, initial ) => _runtime.ReferenceDialogs.UnlinkCitationsAsync( this, scopes, initial ), work.Token ) );
+            ( scopes, initial ) => _runtime.ReferenceDialogs.UnlinkCitationsAsync( this, scopes, initial ),
+            work.Token ) );
     } );
 
     private void ReportCitationEdit( CitationEditResult? result )

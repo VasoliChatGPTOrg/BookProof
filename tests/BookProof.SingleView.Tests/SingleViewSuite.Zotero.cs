@@ -1,6 +1,7 @@
 #if BOOKPROOF_WITHOUT_REFERENCES
 using Avalonia.Automation;
 using Vipl.BookProof.Navigation.Localization;
+using Vipl.BookProof.Projection;
 using Vipl.BookProof.Reading.Localization;
 using Vipl.BookProof.Ribbon.Rendering;
 #endif

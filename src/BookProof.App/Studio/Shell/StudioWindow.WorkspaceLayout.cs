@@ -27,14 +27,17 @@ public sealed partial class StudioWindow
         _dockReading = new DockReading( _restoringLocations,
             () => !_rendering.Suppressed && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed && !_closed,
             CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, RestoreWorkspaceReading );
-        ToolsDocking.Initialize( InspectorHost, _ribbonToolPanes, ( regions, panes ) =>
+        ToolsDocking.Initialize( InspectorHost,
+            _ribbonToolPanes,
+            ( regions, panes ) =>
         {
             ToolDock = new DockWorkspace( this, Body, regions, panes )
             {
                 CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed
             };
             return ToolDock;
-        }, UpdatePanelToggles );
+        },
+            UpdatePanelToggles );
         ToolDock!.LayoutChanging += _dockReading.Begin;
         ToolDock.LayoutMutationCompleted += _dockReading.End;
         ToolDock.FloatingKeyDown += ( _, e ) => Events.Start( () => ExecuteFloatingShortcutAsync( e ) );
@@ -200,12 +203,15 @@ public sealed partial class StudioWindow
 
     private void RegisterAppearanceCommands()
     {
-        AppearanceCommands.Register( _commandRouter, theme =>
+        AppearanceCommands.Register( _commandRouter,
+            theme =>
         {
             Appearance.Choose( theme );
             _ribbonChoices.Refresh();
             Announcer.Announce( AnnouncementTopic.Appearance, UiText.Format( UiText.AppearanceLocalProcessing, UiText.Caption( theme ) ) );
-        }, ChooseInterfaceLanguage, async () =>
+        },
+            ChooseInterfaceLanguage,
+            async () =>
         {
             State.DarkPaper = !State.DarkPaper;
             await RefreshAfterStructureChangeAsync();

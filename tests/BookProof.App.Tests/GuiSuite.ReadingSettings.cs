@@ -8,14 +8,15 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     // #655 and #671. Reflow uses the actual theme and book without creating source or paragraph editors.
-    private void ReadOnlyChapter() => Test( "A Reading chapter applies the chosen paper without adding an editor", () =>
+    private void ReadOnlyChapter() => Test( "A Reading chapter applies the chosen paper without adding an editor",
+        () =>
     {
         var studio = OpenDemoDesign();
         var session = studio.Session;
         var version = session.ChangeVersion;
         using var chapter = ReadingChapter.Open( session, new( BookSide.Revision, "book.xhtml" ) );
         var scroll = chapter!.Render( studio, studio.Events, new( Width: 760, Columns: 2 ), int.MaxValue, 1 );
-        var flow = ( DocumentFlowPanel )scroll!.Content!;
+        var flow = ( DocumentFlowPanel ) scroll!.Content!;
         Check( flow.Presentation is { Width: 760, Columns: 2 } );
         Check( flow.Children.OfType<SelectableTextBlock>().Any() );
         Check( !flow.Children.OfType<EditableDesignParagraph>().Any() );

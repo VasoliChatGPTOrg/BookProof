@@ -9,9 +9,13 @@ public sealed partial class StudioWindow
     private sealed class DockHost( StudioWindow window ) : IDockToolHost, IArrangementHost
     {
         public EditingSession Session => window.Session;
+
         public StudioRibbonTab RibbonTab => window.SelectedRibbonTab;
+
         public bool Closed => window._closed;
+
         public WorkspaceState State => window.State;
+
         public bool FileWriteInProgress => window.FileWriteInProgress;
 
         public void Arrange() => window.ApplyResponsiveWorkspace();

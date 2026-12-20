@@ -28,12 +28,15 @@ public sealed partial class StudioWindow
     {
         ProjectLifecycleCommands commands = new( () => Session, () => _liveProjectPath, ProjectReader.ReplacementSessionCurrent,
             () => ProjectReader.ConfirmReplacementAsync() );
-        commands.Register( _commandRouter, new(
-            project => PresentWorkspaceAsync( () => AdoptProject( project, null ), RefreshAfterStructureChangeAsync, UpdateFileCommands ),
-            project => SaveLivePathAsync( FilePatterns.ProjectFileName( project ), FilePatterns.Project ),
-            SaveProjectToAsync, path => LoadProjectLiveAsync( path ), () => FileCommandUnavailable( ProjectFileCommands.Save ),
-            message => new DialogViewWindow( new RibbonNoticeDialog( ShellText.ProjectProperties, message ) ).ShowDialog( this ),
-            UiText.PDF ) );
+        commands.Register( _commandRouter,
+            new(
+                project => PresentWorkspaceAsync( () => AdoptProject( project, null ), RefreshAfterStructureChangeAsync, UpdateFileCommands ),
+                project => SaveLivePathAsync( FilePatterns.ProjectFileName( project ), FilePatterns.Project ),
+                SaveProjectToAsync,
+                path => LoadProjectLiveAsync( path ),
+                () => FileCommandUnavailable( ProjectFileCommands.Save ),
+                message => new DialogViewWindow( new RibbonNoticeDialog( ShellText.ProjectProperties, message ) ).ShowDialog( this ),
+                UiText.PDF ) );
     }
 
     private void RegisterApplicationMenu()

@@ -3,10 +3,13 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private PrintWorkspace? _printing;
+
     private PrintWorkspace Printing => _printing ??= new( new PrintHost( this ) );
 
     internal PrintPreviewPanel PrintPreview => Printing.PrintPreview;
+
     internal Task PrintPreviewTask => Printing.PrintPreviewTask;
+
     private bool PrintPreviewOffered => ActiveWorkspace.Kind == WorkspaceKind.Print && State.Mode == WorkMode.Edit && Session.Project.After is not null;
 
     private void QueuePrintPreview() => Printing.QueuePrintPreview();
