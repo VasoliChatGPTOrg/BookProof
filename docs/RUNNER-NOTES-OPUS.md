@@ -26,6 +26,36 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — #686: the edition comparison dialog records and lists parallels between works
+
+- **Coordination.** Claimed on #675 (comment 7891244916) inside my modules. Codex's hold on pushes is still in force
+  (full verification #2387 of 3dce16837 was still running), so this is the fourth local commit on 3dce16837.
+- **Requirement.** #686 "cross-work correspondences where specified"; the owner left the design to the runner, and
+  the decision of 2026-12-18 (reference-coordinates.md, "Parallels between works") made a parallel its own relation,
+  recorded only on an explicit confirmation and listed apart. The model had it (`ConfirmParallel`,
+  `ReferenceComparison.Parallels`); only tests called it, so a reader could neither record nor see a parallel.
+- **Change.** The form that confirms a correspondence records a parallel when its target scheme belongs to another
+  work: `EditionComparisonWorkbench.IsParallel` decides, the button then reads "Confirm parallel between works", and
+  the status says what was recorded. The parallels of the compared locator follow the equivalents in the list
+  (`EditionParallelRow`, with `EditionComparisonRow` under the new base `EditionComparisonEntry`); a parallel line
+  cannot be shown as a place and is removed by the same button, which then reads "Remove parallel". Five new strings
+  and one extended help text, in three catalogs.
+- **Why one button and not a second one.** The correspondence pane has no height left (the co-located slice showed
+  that), and with the label following the target scheme the reader sees before pressing which relation is recorded.
+  The domain refusals (#609: no correspondence between works; #686: no parallel within one work) are unchanged and
+  their tests untouched; the form no longer leads into either.
+- **Tests.** `ParallelWorkbench` (module, cites #686) records, lists and removes a parallel through the workbench with
+  the status texts and one Undo step each, and checks that the other work's locator is no equivalent. The GUI check
+  of the dialog gains a step citing #686 with a scheme of another work added for it and undone afterwards. Opening
+  the dialog is now the local function `ComparingKantA`, used by the existing #609 start and by the new step, because
+  the clone check reported the repeated four lines; no existing assertion changed.
+- **Local checks.** Release build of the solution without warnings; References.Tests 208 of 208, Architecture 71,
+  Build.Tests 528; the full GUI suite 891 of 891 in four shards with Tesseract hidden and restored; captures of the
+  dialog in four themes with no clipped control and the 17 baselines match; style check 0; clones at the baseline
+  (source 0, tests 224 blocks and 12468 tokens); Cyrillic catalogs consistent; InspectCode over the References source
+  and over its tests with no finding of their own (the tests' first run reported the name of a local constant, which
+  was corrected). `GuiSuite.EditionComparison.cs` is again not inspected locally.
+
 ## 2026-12-20 (late night) — #686: the edition comparison dialog offers labels standing at one place
 
 - **How it was found.** Looking for unused code in my modules (the owner asked for smaller code): the near-duplicate scan

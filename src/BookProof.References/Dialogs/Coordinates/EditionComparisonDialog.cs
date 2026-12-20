@@ -8,7 +8,9 @@ namespace Vipl.BookProof.References;
 /// listed per source with its exact, ambiguous, incomplete, unplaced, missing or conflicting match and, for a confirmed correspondence,
 /// its basis. The reader confirms a correspondence with a locator of another scheme and its basis, or removes the selected one, each one
 /// Undo step. Labels of other schemes that stand where the compared locator stands are offered under the comparison and confirmed with
-/// one button (#686); nothing records them without it. The dialog closes with the matches to show, each in its own pane, or with nothing.
+/// one button (#686); nothing records them without it. A locator of another work's scheme is confirmed as a parallel between the works
+/// (#686) by the same button, which then says so; parallels are listed after the equivalents and removed like a correspondence. The
+/// dialog closes with the matches to show, each in its own pane, or with nothing.
 /// </summary>
 public sealed class EditionComparisonDialog : ReferenceSchemeDialog
 {
@@ -50,7 +52,9 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         _targetSchemes = SchemeField( "EditionComparisonTargetScheme", workbench.Schemes, false, ReferenceUiText.EditionComparisonTargetScheme );
         var target = Forms.TextField( "EditionComparisonTarget", "", ReferenceUiText.EditionComparisonTarget );
         _basis = Forms.TextField( "EditionComparisonBasis", "", ReferenceUiText.EditionComparisonBasis );
-        _confirm = Forms.ActionButton( "EditionComparisonConfirm", ReferenceUiText.EditionComparisonConfirm, () => Change( row => _workbench.Confirm( row.Comparison.Query, TargetScheme, target.Text ?? "", _basis.Text ?? "" ) ) );
+        _confirm = Forms.ActionButton( "EditionComparisonConfirm",
+            ReferenceUiText.EditionComparisonConfirm,
+            () => Change( entry => _workbench.Confirm( entry.Comparison.Query, TargetScheme, target.Text ?? "", _basis.Text ?? "" ) ) );
         _colocated = Forms.Register( "EditionComparisonColocated", new ComboBox
         {
             PlaceholderText = ReferenceUiText.EditionComparisonNoColocated
@@ -58,7 +62,7 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         _confirmColocated = Forms.ActionButton( "EditionComparisonConfirmColocated", ReferenceUiText.EditionComparisonConfirmColocated, ConfirmColocated );
         _remove = Forms.ActionButton( "EditionComparisonRemove",
             ReferenceUiText.EditionComparisonRemove,
-            () => Change( row => row.Equivalent.Correspondence is { } correspondence ? _workbench.Remove( correspondence ) : "" ) );
+            () => Change( _ => Recorded is { } recorded ? _workbench.Remove( recorded ) : "" ) );
         _show = Forms.ActionButton( "EditionComparisonShow",
             ReferenceUiText.EditionComparisonShow,
             () => Close( Chosen is { Match.Navigable: true } row
@@ -105,6 +109,7 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
             close );
         _results.SelectionChanged += ( _, _ ) => OfferColocated();
         _colocated.SelectionChanged += ( _, _ ) => UpdateActions();
+        _targetSchemes.SelectionChanged += ( _, _ ) => UpdateActions();
         UpdateActions();
     }
 
@@ -115,10 +120,20 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
 
     private string? TargetScheme => ChosenScheme( _targetSchemes );
 
-    private EditionComparisonRow? Chosen => _results.SelectedItem as EditionComparisonRow;
+    private EditionComparisonEntry? Selected => _results.SelectedItem as EditionComparisonEntry;
 
-    /// <summary>The comparison of the chosen row, or of the first row when none is chosen.</summary>
-    private ReferenceComparison? Compared => ( Chosen ?? _results.Items.OfType<EditionComparisonRow>().FirstOrDefault() )?.Comparison;
+    private EditionComparisonRow? Chosen => Selected as EditionComparisonRow;
+
+    /// <summary>The comparison of the selected line, or of the first line when none is selected.</summary>
+    private ReferenceComparison? Compared => ( Selected ?? _results.Items.OfType<EditionComparisonEntry>().FirstOrDefault() )?.Comparison;
+
+    /// <summary>The recorded correspondence or parallel of the selected line, which Remove takes away.</summary>
+    private ReferenceCorrespondence? Recorded => Selected switch
+    {
+        EditionComparisonRow { Equivalent.Correspondence: { } correspondence } => correspondence,
+        EditionParallelRow row => row.Parallel,
+        _ => null
+    };
 
     private void Start() => Events.Start( () => Comparing = CompareAsync() );
 
@@ -138,7 +153,7 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
             .Select( entry => entry.Key )
             .ToArray();
         var ( rows, summary ) = await _workbench.CompareAsync( _locator.Text ?? "", Scheme, chosen );
-        _results.ItemsSource = rows;
+        _results.ItemsSource = ( EditionComparisonEntry[] ) [ .. rows, .. _workbench.Parallels( rows ) ];
         _results.SelectedItem = rows.FirstOrDefault( row => row.Match.Navigable );
         Report( _summary, summary );
         OfferColocated();
@@ -170,16 +185,16 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         Start();
     }
 
-    /// <summary>Applies a correspondence change for the chosen row and compares again, so the list shows at once what it changed.</summary>
-    private void Change( Func<EditionComparisonRow, string> change )
+    /// <summary>Applies a correspondence change for the selected line and compares again, so the list shows at once what it changed.</summary>
+    private void Change( Func<EditionComparisonEntry, string> change )
     {
-        if ( Chosen is not { } row )
+        if ( Selected is not { } entry )
         {
             Report( _status, ReferenceUiText.EditionComparisonChooseRow );
             return;
         }
 
-        Report( _status, change( row ) );
+        Report( _status, change( entry ) );
         Start();
     }
 
@@ -187,9 +202,18 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
     {
         _show.IsEnabled = Chosen?.Match.Navigable == true;
         _showAll.IsEnabled = Compared is { } comparison && comparison.Witnesses.Any( witness => comparison.Target( witness ) is not null );
-        _confirm.IsEnabled = Chosen is not null;
-        _remove.IsEnabled = Chosen?.Equivalent.Correspondence is not null;
+        _confirm.IsEnabled = Selected is not null;
+        _remove.IsEnabled = Recorded is not null;
+        Label( _confirm, Compared is { } compared && _workbench.IsParallel( compared.Query, TargetScheme ) ? ReferenceUiText.EditionComparisonConfirmParallel : ReferenceUiText.EditionComparisonConfirm );
+        Label( _remove, Selected is EditionParallelRow ? ReferenceUiText.EditionComparisonRemoveParallel : ReferenceUiText.EditionComparisonRemove );
         _confirmColocated.IsEnabled = _colocated.SelectedItem is EditionColocatedPair;
+    }
+
+    /// <summary>Names a button after what it does for the current selection, to readers of the screen as well.</summary>
+    private static void Label( Button button, string text )
+    {
+        button.Content = text;
+        Describe( button, text );
     }
 
     private static void Report( TextBlock target, string text )

@@ -811,7 +811,7 @@
     <value>Korespondencija</value>
   </data>
   <data name="EditionComparisonConfirmHelp" xml:space="preserve">
-    <value>Potvrdite da upoređeni lokator izabranog reda označava isti odlomak kao lokator druge šeme istog dela, uz osnov koji ste proverili.</value>
+    <value>Potvrdite da upoređeni lokator izabranog reda označava isti odlomak kao lokator druge šeme istog dela, uz osnov koji ste proverili. Lokator šeme drugog dela beleži se kao paralela i navodi se odvojeno.</value>
   </data>
   <data name="EditionComparisonTargetScheme" xml:space="preserve">
     <value>Odgovarajuća šema</value>
@@ -1022,6 +1022,21 @@
   </data>
   <data name="EditionComparisonNoColocated" xml:space="preserve">
     <value>Nijedna druga oznaka ne stoji na ovom mestu</value>
+  </data>
+  <data name="EditionComparisonConfirmParallel" xml:space="preserve">
+    <value>Potvrdi paralelu između dela</value>
+  </data>
+  <data name="EditionComparisonRemoveParallel" xml:space="preserve">
+    <value>Ukloni paralelu</value>
+  </data>
+  <data name="EditionComparisonParallelStatus" xml:space="preserve">
+    <value>Zabeleženo: {0} je paralelno sa {1} u drugom delu. Opoziv ga uklanja.</value>
+  </data>
+  <data name="EditionComparisonParallelRemovedStatus" xml:space="preserve">
+    <value>Uklonjena je paralela između {0} i {1}. Opoziv je vraća.</value>
+  </data>
+  <data name="EditionComparisonParallelRow" xml:space="preserve">
+    <value>{0} · paralelno mesto za {1} u delu {2}: {3}</value>
   </data>
   <data name="EditionComparisonColocatedPair" xml:space="preserve">
     <value>{0} = {1} (isto mesto)</value>

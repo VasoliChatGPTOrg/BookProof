@@ -20,6 +20,10 @@ internal sealed partial class GuiSuite
         "<p id='b274'>Refutation of idealism only in the second edition.</p></body></html>";
 
     private const string EditionBasis = "Concordance A/B";
+    private const string ParallelBasis = "Kant on the ideas of the Republic";
+
+    /// <summary>A scheme of another work than the Kant schemes, for a parallel between works (#686).</summary>
+    private static readonly ReferenceScheme PlatoPages = new( "stephanus", 1, "Stephanus", "plato", [ new( "page", ReferenceLevelKind.Number ) ] );
 
     /// <summary>A on the revision, B on the original, A19/B33 and the split A21 into B35 and B36 confirmed.</summary>
     private static ReferenceSystemLibrary EditionLibrary()
@@ -147,10 +151,7 @@ internal sealed partial class GuiSuite
         var confirmedByFixture = session.Project.References;
         var workbench = OfferedComparison( studio );
         Check( workbench.Available.SequenceEqual( [ ReferenceWitnessKind.Revision, ReferenceWitnessKind.Original ] ), "The project's sources were not offered" );
-        var dialog = new DialogViewWindow( new EditionComparisonDialog( UiText.EditionComparisonTitle, workbench ) );
-        dialog.Show( studio );
-        dialog.UpdateLayout();
-        Find<ComboBox>( dialog, "EditionComparisonScheme" ).SelectedIndex = 1;
+        var dialog = ComparingKantA();
 
         var a19 = Compare( "A19" );
         Check( a19.SequenceEqual( [ Own( "A19", ControlsText.Revision, Exact( "Transcendental aesthetic" ) ),
@@ -211,6 +212,45 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         Check( session.Project.References == confirmedByFixture, "Undo did not remove the confirmed correspondence" );
 
+        // Issue #686 ("cross-work correspondences where specified", runner decision of 2026-12-18: a parallel is its own relation,
+        // recorded only on an explicit confirmation and listed apart): with a scheme of another work as the target, the confirm button
+        // says that it records a parallel, the parallel is listed after the equivalents without becoming one of them, and the button
+        // that removes the selected line names the parallel. The scheme, the parallel and its removal are undone afterwards.
+        session.ChangeReferences( confirmedByFixture, confirmedByFixture with
+        {
+            Works = [ .. confirmedByFixture.Works, new( PlatoPages.Work, "Republic" ) ],
+            Schemes = [ .. confirmedByFixture.Schemes, PlatoPages ]
+        } );
+        dialog = ComparingKantA();
+        var equivalents = Compare( "A19" );
+        var confirm = Find<Button>( dialog, "EditionComparisonConfirm" );
+        var remove = Find<Button>( dialog, "EditionComparisonRemove" );
+        Check( Equals( confirm.Content, ReferenceUiText.EditionComparisonConfirm ) && Equals( remove.Content, ReferenceUiText.EditionComparisonRemove ),
+            "The buttons named a parallel while a scheme of the same work was the target" );
+        Find<ComboBox>( dialog, "EditionComparisonTargetScheme" ).SelectedIndex = 2;
+        Write( "EditionComparisonTarget", "514" );
+        Write( "EditionComparisonBasis", ParallelBasis );
+        Check( Equals( confirm.Content, ReferenceUiText.EditionComparisonConfirmParallel ), "The confirm button did not say that it records a parallel between works" );
+        Click( "EditionComparisonConfirm" );
+        var parallel = UiText.Format( ReferenceUiText.EditionComparisonParallelRow, UiText.Format( ReferenceUiText.EditionComparisonLocator, "514", PlatoPages.Name ), "A19", "Republic", ParallelBasis );
+        Check( Text( "EditionComparisonStatus" ) == UiText.Format( ReferenceUiText.EditionComparisonParallelStatus, "A19", "514" ) &&
+            session.Project.References.Correspondences[ ^ 1 ] is { Relation: ReferenceRelation.Parallel, Provenance.Evidence: ParallelBasis } &&
+            Rows().SequenceEqual( [ .. equivalents, parallel ] ),
+            "The parallel was not recorded with its basis or not listed apart from the equivalents: " + Text( "EditionComparisonStatus" ) + " | " + string.Join( " | ", Rows() ) );
+        var lines = Find<ListBox>( dialog, "EditionComparisonResults" );
+        lines.SelectedIndex = lines.ItemCount - 1;
+        Check( Equals( remove.Content, ReferenceUiText.EditionComparisonRemoveParallel ) && remove.IsEnabled && !Find<Button>( dialog, "EditionComparisonShow" ).IsEnabled,
+            "The selected parallel could not be removed, or was offered to be shown as a place" );
+        Click( "EditionComparisonRemove" );
+        Check( Text( "EditionComparisonStatus" ) == UiText.Format( ReferenceUiText.EditionComparisonParallelRemovedStatus, "A19", "514" ) &&
+            session.Project.References.Correspondences.Length == 3 && Rows().SequenceEqual( equivalents ),
+            "Removing the parallel did not leave the equivalents as they were: " + Text( "EditionComparisonStatus" ) );
+        dialog.Close();
+        Execute( studio, "undo" );
+        Execute( studio, "undo" );
+        Execute( studio, "undo" );
+        Check( session.Project.References == confirmedByFixture, "Undo did not remove the parallel and the other work's scheme" );
+
         // Showing one match moves only its pane: the original keeps its selection and the synchronization stays as it was.
         ShowEditionChapters( studio );
         var ( original, revision ) = SelectOriginalPassage( studio );
@@ -248,6 +288,16 @@ internal sealed partial class GuiSuite
             "Comparing editions changed the original" );
         studio.CloseTestSession();
         return;
+
+        // The dialog over the schemes the project has now, shown and comparing in Kant A.
+        DialogViewWindow ComparingKantA()
+        {
+            var shown = new DialogViewWindow( new EditionComparisonDialog( UiText.EditionComparisonTitle, workbench ) );
+            shown.Show( studio );
+            shown.UpdateLayout();
+            Find<ComboBox>( shown, "EditionComparisonScheme" ).SelectedIndex = 1;
+            return shown;
+        }
 
         string[] Compare( string text )
         {

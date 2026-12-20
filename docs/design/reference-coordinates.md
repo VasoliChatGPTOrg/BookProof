@@ -412,6 +412,14 @@ and stated basis, only on an explicit confirmation; nothing infers it, and a par
 locators into the other: `ReferenceComparisons.Compare` lists it in `ReferenceComparison.Parallels`, apart from the equivalents, so it is
 neither matched in the witnesses nor counted as one-to-many. The `relation` member is part of version 4 of the entry; an earlier entry
 that states it is refused.
+
+In the edition comparison dialog the reader records a parallel with the form that confirms a correspondence: when the chosen target
+scheme belongs to another work than the compared locator's (`EditionComparisonWorkbench.IsParallel`), the button reads "Confirm parallel
+between works" and `Confirm` records the parallel with the stated basis as one Undo step. A scheme of the same work still records a
+correspondence, so neither refusal above can be reached by a slip of the form. The parallels of the compared locator
+(`EditionComparisonWorkbench.Parallels`) are listed after the equivalents, one line each with the other work's locator and scheme, the
+locator the parallel was recorded for, the other work's title and the basis. A parallel line leads to no place, so it cannot be shown
+in a pane; selecting it turns the remove button into "Remove parallel", which removes it as one Undo step.
 ### Design decisions
 
 - **Correspondences are their own data referring to locators**, as reserved by #606, not coordinates and not a crosswalk table: a
@@ -459,8 +467,11 @@ partial, conflicting (text and scan), unchained and no-match cases and evidence 
 and three sources and refused source sets; confirmation and removal as Undo steps with provenance that keep drafts and the original's
 bytes, refused pairs and original anchors, and unplacing on removing the original; version 3 persistence and the migration of versions 1
 and 2 with refused later members. `GuiSuite.EditionComparison` drives the native dialog, the source choice, confirmation and removal
-with Undo, the offer and one-button confirmation of a label standing at the same place (#686), and the command showing a match in one pane and each source's match in its pane; `edition-comparison-<theme>` captures render
-the dialog.
+with Undo, the offer and one-button confirmation of a label standing at the same place (#686), a parallel with another work's
+scheme recorded, listed apart and removed (#686), and the command showing a match in one pane and each source's match in its pane;
+`edition-comparison-<theme>` captures render the dialog. `ReferenceSuite.Parallels` (#686) covers the confirmation of a parallel and
+its refusals, its listing apart in a comparison, version 4 persistence, and the workbench recording, listing and removing one as Undo
+steps.
 
 `ReferenceSuite.Navigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit
 ends, missing, unplaced, duplicate, uncertain and incomplete locators in several schemes; exact quotations across paragraphs and through
