@@ -48,11 +48,17 @@ public sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
             IsChecked = workbench.ShowStatus
         }, ReferenceUiText.ReferenceLocatorStatusOption );
         statusOption.IsCheckedChanged += ( _, _ ) => workbench.ShowStatus = statusOption.IsChecked == true;
+        var inlineOption = Forms.Register( "ReferenceLocatorInlineOption", new CheckBox
+        {
+            Content = ReferenceUiText.ReferenceLocatorInlineOption,
+            IsChecked = workbench.ShowInline
+        }, ReferenceUiText.ReferenceLocatorInlineOption );
+        inlineOption.IsCheckedChanged += ( _, _ ) => workbench.ShowInline = inlineOption.IsChecked == true;
         _export = Forms.ActionButton( "ReferenceLocatorExport", ReferenceUiText.ReferenceLocatorExport, () => Close( Scheme is { } scheme ? new ReferenceLocatorChoice( ExportScheme: scheme, PageList: _pageList.IsChecked == true ) : null ) );
         var close = Forms.ActionButton( "ReferenceLocatorClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
 
-        var quotation = FormFields( _quotation, _copy, statusOption, _pageList, _export );
+        var quotation = FormFields( _quotation, _copy, statusOption, inlineOption, _pageList, _export );
         var body = HeadedPanes( "ReferenceLocators.Columns", StudioClasses.ReferenceLocators, ( ReferenceUiText.ReferenceLocatorResults, _results ),
             ( ReferenceUiText.ReferenceLocatorQuotation, quotation ) );
         Content = ChoiceForm(

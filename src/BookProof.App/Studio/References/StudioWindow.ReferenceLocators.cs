@@ -8,7 +8,18 @@ public sealed partial class StudioWindow
     /// </summary>
     internal bool ReferenceStatusVisible => ReferenceViewChoices.StatusVisible( Session.Project );
 
+    /// <summary>
+    /// The reader's choice to draw the canonical labels beside the text in Code and Design (#686 "inline Design/Code markers"), kept in
+    /// the project beside the status bar choice; off until chosen.
+    /// </summary>
+    internal bool ReferenceInlineVisible => ReferenceViewChoices.InlineVisible( Session.Project );
+
     private readonly ReferencePositionStatus _referenceStatus = new();
+
+    /// <summary>The marks last handed to drawing for each revision document, kept while the labels they were made from stand.</summary>
+    private readonly Dictionary<string, ( ImmutableArray<ReferenceInlineMarker> Labels, SourceMark[] Marks )> _referenceMarks = new( StringComparer.Ordinal );
+
+    private EditingSession? _referenceMarksPreparing;
 
     /// <summary>
     /// Finds canonical locators, copies the selected quotation with its locator and exports an EPUB copy with one scheme's markers (#608).
@@ -30,17 +41,99 @@ public sealed partial class StudioWindow
         var workbench = await request.OpenAsync( selection, text => ClipboardService.WriteTextAsync( this, text ), ReferenceStatusVisible );
         if ( workbench is null )
             return;
+        workbench.ShowInline = ReferenceInlineVisible;
         var choice = await _runtime.ReferenceDialogs.ReferenceLocatorsAsync( this, workbench );
         if ( _closed || !ReferenceEquals( session, Session ) )
             return;
-        var stored = workbench.ShowStatus == ReferenceStatusVisible || ReferenceViewChoices.ShowStatus( session.Project, workbench.ShowStatus );
-        PositionIndicator.Queue();
+        var notStored = StoreReferenceViewChoices( session, workbench );
 
         var message = await request.ApplyAsync( choice, RevealReferenceRangeAsync, ChooseReferenceExportPathAsync, ExportReferencesToAsync );
-        if ( ( message ?? ( stored ? null : ReferenceUiText.ReferenceLocatorStatusNotStored ) ) is { } report )
+        if ( ( message ?? notStored ) is { } report )
         {
             GlobalStatus.Text = report;
         }
+    }
+
+    /// <summary>Keeps the dialog's two view choices with the project and shows them; the text to report when one could not be kept.</summary>
+    private string? StoreReferenceViewChoices( EditingSession session, ReferenceLocatorWorkbench workbench )
+    {
+        var status = workbench.ShowStatus == ReferenceStatusVisible || ReferenceViewChoices.ShowStatus( session.Project, workbench.ShowStatus );
+        PositionIndicator.Queue();
+        if ( workbench.ShowInline == ReferenceInlineVisible )
+            return status ? null : ReferenceUiText.ReferenceLocatorStatusNotStored;
+
+        var inline = ReferenceViewChoices.ShowInline( session.Project, workbench.ShowInline );
+        RedrawReferenceMarks();
+        return !status ? ReferenceUiText.ReferenceLocatorStatusNotStored : inline ? null : ReferenceUiText.ReferenceLocatorInlineNotStored;
+    }
+
+    /// <summary>
+    /// The canonical labels to draw in a document as Code and Design show it now (#686): none unless the reader chose them, none for
+    /// the original, and none for a pending or invalid draft, whose offsets are not the committed text. Drawing cannot wait, so labels
+    /// whose maps are not built yet are prepared off the UI thread and drawn when they are ready.
+    /// </summary>
+    internal IReadOnlyList<SourceMark> ReferenceMarks( SourceBuffer buffer )
+    {
+        if ( buffer.Side != BookSide.Revision || !ReferenceInlineVisible )
+            return [];
+        if ( !_referenceStatus.TryPreparedMarkers( Session, buffer.Path, out var labels ) )
+        {
+            PrepareReferenceMarks();
+            return [];
+        }
+        if ( _referenceMarks.TryGetValue( buffer.Path, out var drawn ) && drawn.Labels == labels )
+            return drawn.Marks;
+
+        SourceMark[] marks = [ .. labels.Select( label => new SourceMark( label.Offset, label.Label, label.Ambiguous ) ) ];
+        _referenceMarks[ buffer.Path ] = ( labels, marks );
+        return marks;
+    }
+
+    /// <summary>Builds the maps of the present book and references once, however many views ask while they are built, then draws the labels.</summary>
+    private void PrepareReferenceMarks()
+    {
+        var session = Session;
+        if ( ReferenceEquals( _referenceMarksPreparing, session ) )
+            return;
+
+        _referenceMarksPreparing = session;
+        Events.Start( async () =>
+        {
+            try
+            {
+                await _referenceStatus.PrepareAsync( session );
+            }
+            finally
+            {
+                if ( ReferenceEquals( _referenceMarksPreparing, session ) )
+                {
+                    _referenceMarksPreparing = null;
+                }
+            }
+
+            // A book or references replaced while the maps were built are asked for again by this redraw.
+            if ( !_closed && ReferenceEquals( session, Session ) )
+            {
+                RedrawReferenceMarks();
+            }
+        } );
+    }
+
+    /// <summary>Draws the labels again in the open Code and Design views, after the labels, a draft or the choice to show them changed.</summary>
+    private void RedrawReferenceMarks()
+    {
+        CodeView.RedrawSourceMarks();
+        foreach ( var flow in Views.DesignFlows )
+        {
+            flow.RefreshSourceMarks();
+        }
+    }
+
+    /// <summary>The marks kept for drawing belong to one session's documents.</summary>
+    private void ForgetReferenceMarks()
+    {
+        _referenceMarks.Clear();
+        _referenceMarksPreparing = null;
     }
 
     private Task<string?> ChooseReferenceExportPathAsync( Book book )

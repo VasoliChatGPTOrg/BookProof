@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
         ResetAutomationPanel();
         DisposeSynchronization();
         ClearResourceInspection();
+        ForgetReferenceMarks();
     }
 
     private void StopObservingFileSession()
@@ -83,6 +84,10 @@ public sealed partial class StudioWindow
         if ( ToolPaneSelected( "find" ) )
         {
             QueueFind( true );
+        }
+        if ( ReferenceInlineVisible )
+        {
+            RedrawReferenceMarks();
         }
     }
 
