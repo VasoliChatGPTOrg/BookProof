@@ -180,7 +180,9 @@ read.
   elements with an ID. Text that is not found, occurs more than once or lies in no named element leaves the coordinate unplaced
   and the reason is reported; capture does not add IDs. An import reads the revision once (`ScanMarkerIndex`, #686): each document's
   text, body text and named elements with their named ancestors, so a document without the words is skipped and the innermost named
-  elements are found without comparing every pair.
+  elements are found without comparing every pair. The index counts the texts it holds (`TextsIndexed`) and the texts a marker's words
+  were tried against (`TextsCompared`): a marker costs one comparison per document and one per named element of the document that
+  holds its words, so a book twice as long adds only its documents to a marker's work.
 - **Import** (`ReferenceCapture.Import`): each marker becomes a coordinate with its provenance unless a coordinate already records
   the same scan page and evidence (`AlreadyCaptured`), or a coordinate of the scheme already stands at the same place: with the same
   reading it is `Confirmed` (as after a replacement scan of the same edition), with another it is a `Conflict` left for a person;
@@ -365,6 +367,11 @@ a cancelled save, or one chosen after the references changed, writes nothing.
 once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
 remain and build their maps per operation.
 
+`ReferencePositionStatus`, which the status bar and the inline labels read, builds the maps of a book and its references once for
+everyone who asks while they are built (#686): the build belongs to no caller, so a caret that moves on before a large book's maps
+are ready neither ends it nor starts it over, and it is abandoned only when the book or the references are replaced. `MapBuilds`
+counts the builds.
+
 The status bar choice and the inline label choice are kept in the project and saved with it (#686). `ReferenceViewChoices` reads
 and writes them as the module section `References.View` of the project manifest, version 1, `{ "status": true, "inline": true }`;
 recording one keeps the other, and a section written before the inline choice existed reads it as off. They are view state like the
@@ -523,7 +530,10 @@ option, with the feature off, unchanged layout and selection, drafts, applied te
 and `reference-inline-labels-<theme>` captures render both views. `GuiSuite.ReferenceLocators` also drives the export where there
 is no path (#686): the copy written once into the save picker's file with its markers and page list, a cancelled save, a save chosen
 after the references changed, the released file and Export EPUB through the same picker; `tests/browser/document-workflow.mjs`
-downloads an EPUB through that picker in each installed browser engine.
+downloads an EPUB through that picker in each installed browser engine. `ReferenceSuite.LargeBook` (#686) states the work for a
+generated book of 4,800 paragraphs in counts, not in time: the comparisons of placing 480 markers and their growth when the book
+doubles, and one map build shared by the status bar and both views, kept across drafts and a reader who stops waiting, and repeated
+only for changed references.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a

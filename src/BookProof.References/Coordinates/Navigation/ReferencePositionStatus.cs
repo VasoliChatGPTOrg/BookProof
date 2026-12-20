@@ -4,7 +4,10 @@ namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Canonical labels at a revision offset (#608) and the labels standing in a revision document (#686 "inline Design/Code markers"),
-/// read from one set of reference maps per state of the book and its references. Closed sessions do not keep their books alive here.
+/// read from one set of reference maps per state of the book and its references. The maps of a state are built once, off the UI
+/// thread, however many views ask while they are built (#686 "background large-book mapping"): the status bar, the Code view and the
+/// Design view of a large book share the one build, and a reader who moves on before it ends does not start it over. Closed sessions
+/// do not keep their books alive here.
 /// </summary>
 public sealed class ReferencePositionStatus
 {
@@ -30,7 +33,23 @@ public sealed class ReferencePositionStatus
         }
     }
 
+    /// <summary>
+    /// The maps of one state being built for everyone who asks meanwhile. It belongs to no caller, so a caller who stops waiting does
+    /// not end it; it is abandoned when the session's book or references are replaced before it ends.
+    /// </summary>
+    private sealed record MapBuild( Book Book, ReferenceSystemLibrary Library, CancellationTokenSource Abandoned, Task<ImmutableArray<ReferenceMap>> Maps )
+    {
+        internal bool Serves( Book book, ReferenceSystemLibrary library ) =>
+            ReferenceEquals( Book, book ) && ReferenceEquals( Library, library ) && Maps is { IsFaulted: false, IsCanceled: false };
+    }
+
     private readonly ConditionalWeakTable<EditingSession, Snapshot> _snapshots = new();
+    private readonly ConditionalWeakTable<EditingSession, MapBuild> _builds = new();
+    private readonly Lock _buildsGate = new();
+    private int _mapBuilds;
+
+    /// <summary>How many times the maps of a book were built; states the work done for a large book without measuring time.</summary>
+    public int MapBuilds => Volatile.Read( ref _mapBuilds );
 
     public async Task<ImmutableArray<string>> LabelsAsync( EditingSession session, string path, int offset, CancellationToken ct = default )
     {
@@ -85,17 +104,53 @@ public sealed class ReferencePositionStatus
     {
         if ( session.Project.After is not { } book || session.Project.References is not { Schemes.IsEmpty: false } library )
             return null;
-        if ( _snapshots.TryGetValue( session, out var cached ) && cached.Matches( session ) )
+        if ( Current( session ) is { } cached )
             return cached;
 
-        var maps = await Task.Run( () => new ReferenceMap.Builder( book, BookSide.Revision, library, ct ).All(), ct );
-        ct.ThrowIfCancellationRequested();
+        ImmutableArray<ReferenceMap> maps;
+        try
+        {
+            maps = await Build( session, book, library ).WaitAsync( ct );
+        }
+        catch ( OperationCanceledException ) when ( !ct.IsCancellationRequested )
+        {
+            // The build was abandoned for a newer book or newer references; this caller did not stop waiting.
+            return null;
+        }
+
+        if ( Current( session ) is { } stored )
+            return stored;
+
         Snapshot snapshot = new( book, library, maps );
         if ( !snapshot.Matches( session ) )
             return null;
 
         _snapshots.AddOrUpdate( session, snapshot );
         return snapshot;
+    }
+
+    private Snapshot? Current( EditingSession session ) => _snapshots.TryGetValue( session, out var cached ) && cached.Matches( session ) ? cached : null;
+
+    /// <summary>The running or finished build of a state, or a new one that abandons the build of the session's earlier state.</summary>
+    private Task<ImmutableArray<ReferenceMap>> Build( EditingSession session, Book book, ReferenceSystemLibrary library )
+    {
+        lock ( _buildsGate )
+        {
+            if ( _builds.TryGetValue( session, out var running ) )
+            {
+                if ( running.Serves( book, library ) )
+                    return running.Maps;
+
+                running.Abandoned.Cancel();
+            }
+
+            CancellationTokenSource abandoned = new();
+            var ended = abandoned.Token;
+            Interlocked.Increment( ref _mapBuilds );
+            MapBuild build = new( book, library, abandoned, Task.Run( () => new ReferenceMap.Builder( book, BookSide.Revision, library, ended ).All(), ended ) );
+            _builds.AddOrUpdate( session, build );
+            return build.Maps;
+        }
     }
 
     private static bool HasDraft( EditingSession session, string path ) => session.FindBuffer( BookSide.Revision, path ) is { Modified: true } or { Error: not null };
