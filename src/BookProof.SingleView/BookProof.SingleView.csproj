@@ -69,6 +69,15 @@
          archive built for the .NET 11 one and matches the desktop PDFium (#572). -->
     <PackageReference Include="Sungaila.PDFium.BlazorWebAssembly" Version="$(PdfiumVersion)" />
   </ItemGroup>
+  <!-- #567 (owner decision 2026-12-18: print must work in the WebAssembly head): the browser build carries the print
+       engine with a bundled font, because the browser has no installed fonts. The mobile heads and the net11.0 checks keep
+       the print inspector without PeachPDF, as #700 and #647 state for the single-view editions. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-browser'">
+    <DefineConstants>$(DefineConstants);BROWSER_PRINT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-browser'">
+    <BookProofModuleReference Include="BookProof.Module.Print" ProjectPath="../BookProof.Print/BookProof.Print.csproj" />
+  </ItemGroup>
   <Import Project="$(AppSources)Startup/StudioModules.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

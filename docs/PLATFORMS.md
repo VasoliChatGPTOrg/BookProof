@@ -136,6 +136,11 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   into `dotnet.native.wasm`, so a scan is read, rendered and its text layer read inside the tab and the
   demo opens with its scan. The browser runs .NET on one thread, so rendering a page holds the page for
   about a second; see [PDF scans in the browser](#pdf-scans-in-the-browser-572) for the memory limits.
+- **Print (#567).** The browser build carries the PeachPDF print engine and lays out and writes PDFs in the tab.
+  A browser exposes no installed fonts, so the head bundles DejaVu Serif and hands it to the engine: CSS generic
+  families and the engine's default family fall back to it. The engine adds about 10.5 MB of WebAssembly
+  (about 4.6 MB Brotli) and passes the fully trimmed publish. Android and iOS keep the print inspector without
+  the engine (#700, #647) and say that print needs the desktop.
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
 - **Size.** The browser build is fully trimmed (`TrimMode=full`, #576), the application's own
