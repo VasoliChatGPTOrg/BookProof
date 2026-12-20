@@ -36,6 +36,12 @@ public sealed record ReferenceExportReport( string Scheme, int Markers, int Page
     public int RangeEnds { get; init; }
 
     /// <summary>
+    /// The scheme's coordinates whose marker the book already carried (#686), as when an exported copy is exported again: they are kept
+    /// as the book has them and not written a second time.
+    /// </summary>
+    public int Carried { get; init; }
+
+    /// <summary>
     /// The identifier of the source edition written as the copy's page break source (#686), or null where no page list was written, the
     /// scheme's source states no identifier or the package is not EPUB 3.
     /// </summary>
@@ -46,6 +52,10 @@ public sealed record ReferenceExportReport( string Scheme, int Markers, int Page
     {
         var name = library.FindScheme( Scheme )?.Name ?? Scheme;
         List<string> parts = [ ReferenceUiText.Format( ReferenceUiText.ReferenceExportDone, Markers, name, PageListEntries ) ];
+        if ( Carried > 0 )
+        {
+            parts.Add( ReferenceUiText.Format( ReferenceUiText.ReferenceExportCarried, Carried ) );
+        }
         if ( Unresolved + Ambiguous + Approximate > 0 )
         {
             parts.Add( ReferenceUiText.Format( ReferenceUiText.ReferenceExportLeftOut, Unresolved, Ambiguous, Approximate ) );
@@ -87,7 +97,9 @@ public sealed record ExportedReference( string Scheme, string Label, string Path
 /// markers can also be the standard EPUB page breaks (epub:type pagebreak, role doc-pagebreak, aria-label) listed in the page-list nav.
 /// Two data attributes name the scheme and label for a later reopen; other readers ignore them. The revision, the project and every
 /// private datum (notes, annotations, provenance and its evidence, scan hashes, coordinate IDs, citation records) stay out of the copy:
-/// only the scheme ID and the labels are written. Decisions: docs/design/reference-coordinates.md.
+/// only the scheme ID and the labels are written. A marker of the scheme that the book already carries for a label in a document is
+/// kept and not written again (#686), so a copy that is opened, read back and exported again shows each label once. Decisions:
+/// docs/design/reference-coordinates.md.
 /// </summary>
 public static class ReferenceExport
 {
@@ -134,13 +146,23 @@ public static class ReferenceExport
             : !copy.HasNavigation ? ReferencePageListOutcome.NoNavigation
             : copy.HasPagination ? ReferencePageListOutcome.ExistingPagination
             : ReferencePageListOutcome.Written;
+        var carried = Carried( revision, definition.Id );
+        List<ReferenceExtent> written = [];
         var rangeEnds = 0;
         foreach ( var extent in map.Extents )
         {
             ct.ThrowIfCancellationRequested();
             var label = definition.Format( extent.Coordinate.Label );
+            var place = ( extent.Start.Path, label );
+            if ( carried.GetValueOrDefault( place ) > 0 )
+            {
+                carried[ place ] --;
+                continue;
+            }
+
             var pageBreak = outcome == ReferencePageListOutcome.Written && !extent.Ambiguous;
             copy.Insert( extent.Start.Path, extent.MarkerOffset, MarkerIdStem, Marker( definition, extent, label, pageBreak ), pageBreak ? label : null );
+            written.Add( extent );
             if ( extent.EndMarkerOffset is not { } end )
                 continue;
 
@@ -150,18 +172,28 @@ public static class ReferenceExport
 
         var pageBreakSource = PageBreakSource( copy, library, definition, outcome );
         var report = new ReferenceExportReport( definition.Id,
-            map.Extents.Length,
+            written.Count,
             copy.PageListEntries,
             map.Unresolved.Length,
-            map.Extents.Count( extent => extent.Ambiguous ),
-            map.Extents.Count( extent => !extent.Exact ),
+            written.Count( extent => extent.Ambiguous ),
+            written.Count( extent => !extent.Exact ),
             outcome )
         {
             RangeEnds = rangeEnds,
+            Carried = map.Extents.Length - written.Count,
             PageBreakSource = pageBreakSource
         };
         return new( await copy.ExportAsync( ct ).ConfigureAwait( false ), report );
     }
+
+    /// <summary>
+    /// How many markers of the scheme the book already carries for each label in each document (#686). An export writes a marker only
+    /// for the coordinates beyond them, so a copy that is exported again does not show a label twice.
+    /// </summary>
+    private static Dictionary<( string Path, string Label ), int> Carried( Book book, string scheme ) => Read( book )
+        .Where( marker => marker.Scheme == scheme )
+        .CountBy( marker => ( marker.Path, marker.Label ) )
+        .ToDictionary();
 
     /// <summary>
     /// The markers an exported book carries, in reading order. An end marker closes the nearest earlier marker of its scheme and label

@@ -711,6 +711,9 @@
   <data name="ReferenceExportDone" xml:space="preserve">
     <value>Exported an EPUB copy with {0} reference markers of {1}, {2} of them in the page list. The project and its revision are unchanged.</value>
   </data>
+  <data name="ReferenceExportCarried" xml:space="preserve">
+    <value>{0} markers the book already carries were kept and not written again.</value>
+  </data>
   <data name="ReferenceExportLeftOut" xml:space="preserve">
     <value>{0} coordinates without a place in the text were left out; {1} repeated or uncertain labels have no page semantics; {2} markers stand at the start of their element.</value>
   </data>

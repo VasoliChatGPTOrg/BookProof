@@ -85,6 +85,40 @@ public sealed partial class ReferenceSuite
             && conflict.Library.Coordinates.Contains( occupied.Coordinates[ 0 ] ), "A marker overwrote the coordinate at its place" );
     }
 
+    // Issue #686: "portable round-trip". Protects that exporting a book that already carries the scheme's markers (an exported copy
+    // opened as the revision, its markers read back into coordinates) writes none of them a second time: the documents stay as the
+    // book has them and the report counts the kept markers; a coordinate added since gets its marker, once, beside the kept ones;
+    // and a copy exported with a page list keeps its page breaks and that list.
+    [ Fact( DisplayName = "Exporting a book that already carries the scheme's markers keeps them and writes only the new ones" ) ]
+    public async Task CarriedMarkersAreNotWrittenTwice()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var copy = await ExportedCopy( KantB, pageList: false );
+        var captured = Captured( LocatorDefinitions(), copy, KantB ).Library;
+
+        var again = await ReferenceExport.ExportAsync( copy, captured, KantB.Id, pageList: false, ct );
+        var reopened = await Book.LoadBytesAsync( "again.epub", again.Bytes, ct: ct );
+        Assert.All( [ LocatorChapterOne, LocatorChapterTwo, LocatorGreek ], path => Assert.Equal( copy.GetDocumentSource( path ), reopened.GetDocumentSource( path ) ) );
+        Assert.True( again.Report is { Markers: 0, Carried: 4, RangeEnds: 0 }, "The export did not report the four markers as kept: " + again.Report );
+        Assert.Contains( string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceExportCarried, 4 ), again.Report.Describe( captured ), StringComparison.Ordinal );
+
+        var extended = captured with
+        {
+            Coordinates = captured.Coordinates.Add( Coordinate( KantB, Label( "99" ), LocatorChapterOne, "c", "Dritter Absatz" ) )
+        };
+        var added = await ReferenceExport.ExportAsync( copy, extended, KantB.Id, pageList: false, ct );
+        var labels = ReferenceExport.Read( await Book.LoadBytesAsync( "added.epub", added.Bytes, ct: ct ) ).Select( marker => marker.Label );
+        Assert.Equal( [ "B33", "B34", "B99", "B75", "B76" ], labels );
+        Assert.True( added.Report is { Markers: 1, Carried: 4 }, "The export did not write the one new marker beside the kept ones: " + added.Report );
+
+        // A copy exported with a page list keeps its page breaks and its page list as they are.
+        var paged = await ExportedCopy( KantA, pageList: true );
+        var pagedAgain = await ReferenceExport.ExportAsync( paged, Captured( LocatorDefinitions(), paged, KantA ).Library, KantA.Id, pageList: true, ct );
+        Assert.True( pagedAgain.Report is { Markers: 0, Carried: 6, PageListEntries: 0, PageList: ReferencePageListOutcome.ExistingPagination },
+            "The export did not keep the page breaks of the copy: " + pagedAgain.Report );
+        Assert.Equal( SourcePages.Read( paged ).Pages, SourcePages.Read( await Book.LoadBytesAsync( "paged.epub", pagedAgain.Bytes, ct: ct ) ).Pages );
+    }
+
     // Issue #686: "portable round-trip" together with "page-break capture". Protects that a page break an export wrote for the scheme,
     // which the book's page list also names, is taken once as the reference marker and not again as a page of the book.
     [ Fact( DisplayName = "An exported page break of the scheme is captured once, not as a reference marker and again as a page" ) ]
