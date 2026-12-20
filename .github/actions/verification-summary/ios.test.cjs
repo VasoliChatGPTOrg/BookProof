@@ -52,6 +52,7 @@ function fixture(t, failure) {
     if (args[0] === failure && args.includes('ready')) {
       throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT', spawnargs: ['simctl', ...args], stdout: 'setup progress'});
     }
+    if (args[0] === 'get_app_container') return failure === 'missing-bundle' ? '' : '/device/BookProof.app\n';
     if (args[0] === 'launch') return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
     if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]';
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
@@ -64,20 +65,29 @@ test('launch demo, keep evidence and preserve an already running simulator', asy
   const {start, output, calls} = fixture(t);
   await start();
   assert.deepEqual(calls[1], ['install', 'ready', target.app]);
-  assert.deepEqual(calls[2], ['launch', '--terminate-running-process', 'ready', target.bundle, '--demo']);
+  assert.deepEqual(calls[2], ['get_app_container', 'ready', target.bundle, 'app']);
+  assert.deepEqual(calls[3], ['launch', '--terminate-running-process', 'ready', target.bundle, '--demo']);
   assert.equal(calls.filter(call => call[2] === 'launchctl').length, 11);
   assert.ok(!calls.some(call => call[0] === 'shutdown'));
   for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log']) assert.ok(existsSync(join(output, 'attempt-1', file)));
 });
 
-for (const failure of ['install', 'bootstatus']) {
+// #575, run 2390. A failed install lookup must not be mistaken for a successful launch.
+test('do not launch or retry an unregistered application', async t => {
+  const {start, calls} = fixture(t, 'missing-bundle');
+  await assert.rejects(start(), /No installed application/);
+  assert.ok(!calls.some(call => call[0] === 'launch'));
+  assert.equal(calls.filter(call => call[0] === 'install').length, 1);
+});
+
+for (const failure of ['install', 'bootstatus', 'get_app_container']) {
   test('retry on a different runtime after timeout at ' + failure, async t => {
     const {start, output, calls} = fixture(t, failure);
     assert.equal((await start()).identifier, 'old');
     // #575, run 2387. A bare xcrun timeout did not identify the failed operation.
     assert.equal(readFileSync(join(output, 'attempt-1/failure.txt'), 'utf8'), failure + ': timed out');
     assert.equal(readFileSync(join(output, 'attempt-1/setup.log'), 'utf8'), 'setup progress');
-    assert.equal(existsSync(join(output, 'attempt-1/simulator.log')), failure === 'install');
+    assert.equal(existsSync(join(output, 'attempt-1/simulator.log')), failure !== 'bootstatus');
     assert.ok(existsSync(join(output, 'attempt-2/demo.png')));
     assert.deepEqual(calls.at(-1), ['shutdown', 'old']);
   });

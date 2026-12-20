@@ -32,7 +32,7 @@ function devices(inventory, family) {
 }
 
 function simctl(...args) {
-  const seconds = {bootstatus: 420, install: 180, launch: 120}[args[0]] ?? 45;
+  const seconds = {bootstatus: 420, install: 180, get_app_container: 120, launch: 300}[args[0]] ?? 45;
   return execFileSync('xcrun', ['simctl', ...args], {encoding: 'utf8', timeout: seconds * 1000,
     killSignal: 'SIGKILL', maxBuffer: 32 * 1024 * 1024});
 }
@@ -58,6 +58,10 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       run('bootstatus', identifier, '-b');
       bootedSuccessfully = true;
       run('install', identifier, app);
+      // #575, run 2390. Verify the installed bundle is visible to CoreSimulator before the single launch.
+      const installed = run('get_app_container', identifier, bundle, 'app').trim();
+      if (!installed.endsWith('.app')) throw new Error('No installed application for ' + bundle);
+      save('installed.txt', installed);
     } catch (error) {
       if (error.code === 'ETIMEDOUT') {
         error.setupTimeout = true;
@@ -87,6 +91,9 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       throw new Error('Invalid PNG screenshot on ' + name);
     }
     renameSync(candidate, screenshot);
+  } catch (error) {
+    if (error.stderr) save('simctl-stderr.log', error.stderr);
+    throw error;
   } finally {
     if (bootedSuccessfully) {
       try {
