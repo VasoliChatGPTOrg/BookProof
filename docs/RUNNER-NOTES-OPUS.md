@@ -26,6 +26,61 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — #686: counted work for a large book
+
+- **Coordination.** #686 is my one active issue (Codex's `ASSIGN` 7893815399); third of the three commits agreed
+  in 7893996397 ("separate commits for markers, export and large-book evidence"). Local fd2c44040, held with the others.
+- **Change.** `ScanMarkerIndex` counts the texts it holds (`TextsIndexed`) and the texts a marker's words were tried
+  against (`TextsCompared`). `ReferencePositionStatus` builds the maps of a book and its references once for everyone
+  who asks while they are built: the build belongs to no caller's cancellation, is abandoned when the session's book
+  or references are replaced, and `MapBuilds` counts builds. Before, the status bar, the Code view and the Design
+  view each started a build while none was ready, and a status request cancelled by a moving caret ended its build.
+- **Evidence (`ReferenceSuite.LargeBook`, generated book of 80 chapters x 60 paragraphs).** 480 markers cost
+  480 x (80 + 61) comparisons against 4,960 indexed texts; a marker found nowhere costs 80; the book of 160 chapters
+  costs (160 + 61) per marker. One map build serves a cancelled reader, the status label, a document's labels and
+  the prepare call; reading all 80 documents and a draft build nothing; each change of references and its Undo
+  builds once; a state replaced while it is built gives its caller no error.
+- **Local checks.** References 214 of 214 (the two new tests repeated six times); Architecture 71 of 71; style 0;
+  clones 54 / 2677, no new block; Release build of `BookProof.App.Tests` without warnings; the 47 GUI checks that
+  name references pass. The full GUI suite was not rerun for this commit; it runs again after the rebase.
+
+## 2026-12-20 (late night) — #686: reference export where the application saves to no path
+
+- **Change (local c01dad26c, held).** `IWorkspaceStorage.SavesToPaths` and `SaveEpubFileAsync` give the save
+  picker's file as an `IPickedFile`; Export EPUB and the reference export share `ExportToBrowserFileAsync`. The
+  `ReferenceExportBrowser` refusal is removed from the three catalogs. Avalonia's `IStorageFile` cannot be
+  implemented outside the framework, hence the small contract that tests script.
+- **Tests.** `ReferenceLocatorBrowserExport` (new): cancelled save, save chosen after the references changed,
+  written copy with markers and page list, released file, Export EPUB through the same picker. The #608 export
+  assertions of `ReferenceLocatorChecks` moved unchanged into `CheckKantAExport`, shared by both checks.
+- **Local checks.** Release build of `BookProof.App.Tests` without warnings; References 212 of 212; Architecture
+  71 of 71; style 0; clones 54 blocks / 2677 tokens with no new block; the five "Reference loc…" GUI checks pass;
+  full GUI suite in four shards 893 of 893 (Tesseract hidden and restored). Browser: site published locally and `tests/browser/smoke.mjs` run in
+  Chromium with the preinstalled Playwright: open, edit, undo, export (1340 bytes), large export (86754 bytes) and
+  scan pass, 4 layouts visited, 0 failures. Firefox and WebKit are not installed here; GitHub's browser job covers
+  them. `tests/browser/document-workflow.mjs` is unchanged: the reference dialog is canvas-drawn, so a browser step
+  for it would be pixel-driven; the reference-specific path is covered by the headless GUI check.
+
+## 2026-12-20 (late night) — #686: canonical labels beside the text in Code and Design
+
+- **Change (local cb7ac93e7, held).** References computes the labels of a committed revision document
+  (`ReferenceInlineMarker`, `ReferencePositionStatus.MarkersAsync`/`TryPreparedMarkers`/`PrepareAsync`); the editors
+  draw a neutral `SourceMark( Offset, Label, Uncertain )` given by optional host members, so neither view depends
+  on References: `SourceMarkLabels` (a layer above the caret layer in Code) and `DocumentFlowPanel.SourceMarks`
+  (the paper margin in Design). The choice is `inline` in the project's `References.View` section, beside `status`,
+  and the reference locators dialog has the option. Labels are withheld for a draft and for maps of an earlier state.
+- **Files beyond proposal 7893935716.** `DocumentFlowPanel.cs`, new `DocumentFlowPanel.SourceMarks.cs`,
+  `DocumentModel/SourceMark.cs`, the `RefreshSession` hook in `StudioWindow.FileOperations.cs`. `DesignTextBlock.cs`
+  was not changed.
+- **Tests.** `ReferenceSuite.InlineMarkers` (places, currency, saved choice); `GuiSuite.ReferenceInlineMarkers`
+  (both views through the dialog option, feature off, unchanged layout and selection, drafts, Undo, edited
+  references, reopened project). `StatusChoicePersistence` was moved onto shared helpers with the same assertions.
+- **Local checks.** References 212 of 212, SourceEditing 54, DocumentSurfaces 20, EditorSurfaces 11, DocumentModel 7,
+  Architecture 71, NamespaceTests 18; style 0; clones 54 / 2677, no new block; full GUI suite in four shards
+  892 of 892 (Tesseract hidden and restored). Captures `reference-inline-labels-<theme>` rendered; light and dark
+  inspected. A single label wider than the split view's paper margin reaches over the paper edge — a person
+  decides whether that is acceptable.
+
 ## 2026-12-20 (late night) — test-only: the review, history, Design structure and content command GUI checks share their repeated steps; clone reduction stops here
 
 - **Coordination.** Claimed on #675 (comment 7893643008). Local commit 943df7b1b, held with the others. Codex's
