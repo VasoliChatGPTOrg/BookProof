@@ -4,6 +4,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Print;
 using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
@@ -48,6 +49,7 @@ internal sealed partial class GuiSuite
         CapturePrintFontFamilies();
         CapturePrintCoverPreview();
         CapturePrintPageMap();
+        CapturePrintCollectedNotes();
         CapturePrintComparison();
         CaptureProofingFindings();
         CaptureAccessibilityProblems();
@@ -241,6 +243,36 @@ internal sealed partial class GuiSuite
             SettlePrintPreview( studio );
             Check( studio.PrintPreview.Artifacts is { } shown && PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
                 "The preview of the page map capture does not show the labels of the map" );
+        } );
+
+    // Issue #689 (transferred from #594: "No captures"; #594 "collected-note headings ... native GUI/captures"): the
+    // footnote fields with the notes collected behind the chapter, counted on through the book under a Serbian Cyrillic
+    // heading, rendered for review in every theme beside the print whose notes page carries that heading and the note.
+    private void CapturePrintCollectedNotes() => CapturePrintInspector( "The print inspector's footnote fields with collected notes under a localized heading render in each application theme",
+        "print-collected-notes",
+        studio =>
+        {
+            Execute( studio, "print-footnotes" );
+            var profile = PrintProfiles.Edit( studio.PrintSettings.Profile, "footnotePlacement", PrintSettingValue.Of( "end-of-chapter" ) );
+            profile = PrintProfiles.Edit( profile, "footnoteNumbering", PrintSettingValue.Of( "continuous" ) );
+            studio.PrintSettings.Change( PrintProfiles.Edit( profile, PrintNoteSettings.TitleKey, PrintSettingValue.Of( "Напомене" ) ), PrintSetupText.PrintProfileImport );
+        },
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.RunningMatter, PrintNoteSettings.TitleKey, false );
+            Dispatcher.UIThread.RunJobs();
+            SettlePrintPreview( studio );
+            var pdf = PdfPageSource.Open( [ .. studio.PrintPreview.Artifacts!.PagesPdf ] );
+            var notesPage = Enumerable.Range( 0, pdf.PageCount ).LastOrDefault( page => pdf.GetText( page ).Text.Contains( "Напомене", StringComparison.Ordinal ), - 1 );
+            Check( notesPage >= 0 && pdf.GetText( notesPage ).Text.Contains( "A footnote may be relocated", StringComparison.Ordinal ),
+                "The print of the collected notes capture has no page with the heading and the note" );
+            while ( studio.PrintPreview.SelectedThumbnail < notesPage )
+            {
+                Execute( studio, "print-next-page" );
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            SettlePrintPreview( studio );
         } );
 
     // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
