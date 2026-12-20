@@ -18,19 +18,7 @@ internal sealed partial class GuiSuite
         Test( "Versioned workspace restores independent open HTML CSS tabs and inactive selections then clears only replaced-book tabs",
             () =>
         {
-            var seed = new EditingSession( new ReviewProject
-            {
-                After = NavigationBook()
-            } );
-            Pump( seed.ModifyStyleAsync( BookStyles.Defaults[ 0 ] with
-            {
-                Properties = new()
-                {
-                    [ "font-size" ] = "12pt"
-                }
-            } ) );
-            var book = seed.Project.After!;
-            var css = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+            var ( book, css ) = NavigationBookWithStylesheet();
             var original = NavigationBook();
             var bytes = Snapshot( book );
             var studio = OpenBooks( original, book );
@@ -135,13 +123,8 @@ internal sealed partial class GuiSuite
         Test( "Document states expose active sources read-only roles and dirty invalid drafts without changing inputs or losing selection",
             () =>
         {
-            var studio = OpenStudio();
-            var original = NavigationBook();
-            var revision = NavigationBook();
-            var bytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
-            studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
+            var ( studio, original, revision, bytes ) = OpenNavigationPair();
+            ShowOriginalBookInCode( studio );
             Execute( studio, "view-code" );
             studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
@@ -488,19 +471,7 @@ internal sealed partial class GuiSuite
         Test( "Source pane Revision metadata and CSS resources are editable and identities survive repeated pane rebuilds",
             () =>
         {
-            var seed = new EditingSession( new ReviewProject
-            {
-                After = NavigationBook()
-            } );
-            Pump( seed.ModifyStyleAsync( BookStyles.Defaults[ 0 ] with
-            {
-                Properties = new()
-                {
-                    [ "font-size" ] = "12pt"
-                }
-            } ) );
-            var book = seed.Project.After!;
-            var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+            var ( book, path ) = NavigationBookWithStylesheet();
             var studio = OpenBooks( NavigationBook(), book );
             studio.ActivateBookSource( BookSide.Revision, path );
             Pump( studio.RefreshLiveAsync( false ) );
@@ -517,13 +488,8 @@ internal sealed partial class GuiSuite
         Test( "Workspace layouts preserve valid and invalid drafts selections source views and custom panel slots",
             () =>
         {
-            var studio = OpenStudio();
-            var original = NavigationBook();
-            var book = NavigationBook();
-            var bytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
+            var ( studio, original, book, bytes ) = OpenNavigationPair();
+            ShowOriginalBookInCode( studio );
             Execute( studio, "view-split" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- layout draft -->" );

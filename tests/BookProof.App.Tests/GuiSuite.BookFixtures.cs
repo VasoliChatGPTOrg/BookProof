@@ -151,9 +151,9 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
-    // The helpers from here to OpenRevision are shared by the editing, find and history, PDF navigation and synchronization checks:
-    // one owner for each repeated step, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to
-    // refactor instead of extending the test clone list.
+    // The helpers from here to OpenRevision are shared by the editing, find and history, file command, language and source, PDF
+    // navigation and synchronization checks: one owner for each repeated step, required by the duplicate-code gate (CodeMetrics
+    // clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
 
     /// <summary>The scopes and flows the view checks cover in turn.</summary>
     private static readonly BookViewScope[] BothViewScopes = [ BookViewScope.CurrentHtml, BookViewScope.EntireEpub ];
@@ -186,6 +186,70 @@ internal sealed partial class GuiSuite
         Execute( studio, view );
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ path ] );
     }
+
+    /// <summary>The navigation book compared with a second copy of itself; both books and the original's bytes are returned.</summary>
+    private ( StudioWindow Studio, Book Original, Book Revision, Dictionary<string, byte[]> OriginalBytes ) OpenNavigationPair()
+    {
+        var studio = OpenStudio();
+        var original = NavigationBook();
+        var book = NavigationBook();
+        var bytes = Snapshot( original );
+        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        return ( studio, original, book, bytes );
+    }
+
+    /// <summary>Chooses Code for the original's first document without activating it.</summary>
+    private static void ShowOriginalBookInCode( StudioWindow studio ) => studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
+
+    /// <summary>The navigation book after one style edit gave it a stylesheet, with that stylesheet's path.</summary>
+    private ( Book Book, string StylesheetPath ) NavigationBookWithStylesheet()
+    {
+        var seed = new EditingSession( new ReviewProject
+        {
+            After = NavigationBook()
+        } );
+        Pump( seed.ModifyStyleAsync( BookStyles.Defaults[ 0 ] with
+        {
+            Properties = new()
+            {
+                [ "font-size" ] = "12pt"
+            }
+        } ) );
+        var book = seed.Project.After!;
+        return ( book, book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) );
+    }
+
+    /// <summary>The sample revision with a cover image that is not text.</summary>
+    private Book SampleWithCover()
+    {
+        var book = Sample( "revision.epub" );
+        book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
+        return book;
+    }
+
+    /// <summary>Saves a project, marks its workspace as written by a newer version and opens it; returns the file's bytes before opening.</summary>
+    private ( StudioWindow Studio, byte[] Original ) OpenFromNewerWorkspace( ReviewProject project, string path )
+    {
+        Pump( project.SaveAsync( path ) );
+        RewriteProjectJson( path, node => node[ "Workspace" ]![ "Version" ] = 999 );
+        var original = File.ReadAllBytes( path );
+        var studio = OpenStudio( "edit" );
+        Pump( studio.LoadProjectLiveAsync( path ) );
+        return ( studio, original );
+    }
+
+    /// <summary>Whether every control bound to a command is disabled, enabled, or carries this accessible name.</summary>
+    private static bool CommandControlsDisabled( StudioWindow studio, string id ) => studio.Commands[ id ].All( c => !c.IsEnabled );
+
+    private static bool CommandControlsEnabled( StudioWindow studio, string id ) => studio.Commands[ id ].All( c => c.IsEnabled );
+
+    private static bool CommandControlsNamed( StudioWindow studio, string id, string name ) => studio.Commands[ id ].All( c => AutomationProperties.GetName( c ) == name );
+
+    /// <summary>The Design block of an element of one document.</summary>
+    private static Grid DesignBlockAt( StudioWindow studio, string path, string elementId ) => studio.EditorHost.GetVisualDescendants()
+        .OfType<Grid>()
+        .Single( c => c.Tag is DocumentLocation { Path: var blockPath, ElementId: var id } && blockPath == path && id == elementId );
 
     /// <summary>Whether the one command found by this name is refused with a reason.</summary>
     private static bool CommandIsDisabled( StudioWindow studio, string name ) => studio.SearchCommandsFor( name ).Single().DisabledReason is not null;
