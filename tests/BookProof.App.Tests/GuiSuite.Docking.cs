@@ -68,19 +68,7 @@ internal sealed partial class GuiSuite
         Test( "Docking transactions retain multiple HTML CSS drafts selections zoom and viewport context through direct engine and menu mutations",
             () =>
         {
-            var seed = new EditingSession( new ReviewProject
-            {
-                After = NavigationBook()
-            } );
-            Pump( seed.ModifyStyleAsync( BookStyles.Defaults[ 0 ] with
-            {
-                Properties = new()
-                {
-                    [ "font-size" ] = "12pt"
-                }
-            } ) );
-            var book = seed.Project.After!;
-            var css = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+            var ( book, css ) = NavigationBookWithStylesheet();
             var baseline = Snapshot( book );
             var studio = OpenBooks( NavigationBook(), book );
             Execute( studio, "current-html" );
