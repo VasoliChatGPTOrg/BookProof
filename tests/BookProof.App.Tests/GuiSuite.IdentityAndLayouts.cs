@@ -690,7 +690,7 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio( "edit" );
             var task = new StudioChoices().UnsavedProjectAsync( studio );
             var unsaved = studio.OwnedWindows.Single( window => window.Name == "StudioUnsavedDialog" );
-            foreach ( var preference in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
+            foreach ( var preference in LightAndDarkThemes )
             {
                 StudioAppearance.Show( preference );
                 Dispatcher.UIThread.RunJobs();

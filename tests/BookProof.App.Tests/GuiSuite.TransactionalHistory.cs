@@ -4,6 +4,12 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the history overview checks: whether the draft and the committed book both hold this source. One owner for the
+    // condition, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of
+    // extending the test clone list.
+    private static bool DraftAndBookAre( StudioWindow studio, SourceBuffer buffer, string source ) =>
+        buffer.Draft == source && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source;
+
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>The History panel's summary, undo and redo targets and draft rows.</summary>
     private static ( string? Summary, string? Undo, string? Redo, string[] Drafts ) HistoryPanelTexts( StudioWindow studio )
@@ -22,50 +28,48 @@ internal sealed partial class GuiSuite
         return ( menu, menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, caption ) ) );
     }
 
+    // Shared by the history checks: the next history overview is checked for what it offers and answered with one direction.
+    // One owner for the answer, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor
+    // instead of extending the test clone list.
+    private static void ExpectHistory( StudioWindow studio, HistoryDirection direction, Func<HistoryOverview, bool> offered,
+        string message = "The history overview offered another step" )
+    {
+        studio.DialogAnswers.History = overview =>
+        {
+            Check( offered( overview ), message );
+            return Task.FromResult<HistoryDirection?>( direction );
+        };
+    }
+
     private void TransactionalHistory()
     {
         Test( "The history overview steps the same active draft and committed transaction history as the toolbar",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( studio, buffer ) = OpenLinkBookCodeBuffer();
             var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
             var source = buffer.Draft;
             code.Text += "<!-- history edit -->";
             var draft = buffer.Draft;
-            studio.DialogAnswers.History = overview =>
-            {
-                Check( overview.Undo.Scope == HistoryScope.Draft && overview.Undo.Path == buffer.Path && overview.UndoTransactions == 0 );
-                return Task.FromResult<HistoryDirection?>( HistoryDirection.Undo );
-            };
+            ExpectHistory( studio, HistoryDirection.Undo,
+                overview => overview.Undo.Scope == HistoryScope.Draft && overview.Undo.Path == buffer.Path && overview.UndoTransactions == 0 );
             Execute( studio, "history" );
-            Check( buffer.Draft == source && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source );
-            studio.DialogAnswers.History = overview =>
-            {
-                Check( overview.Redo.Scope == HistoryScope.Draft );
-                return Task.FromResult<HistoryDirection?>( HistoryDirection.Redo );
-            };
+            Check( DraftAndBookAre( studio, buffer, source ) );
+            ExpectHistory( studio, HistoryDirection.Redo, overview => overview.Redo.Scope == HistoryScope.Draft );
             Execute( studio, "history", "apply-drafts" );
             Check( buffer.Draft == draft && !buffer.Modified );
-            studio.DialogAnswers.History = overview =>
-            {
-                Check( overview.Undo.Scope == HistoryScope.Revision && overview.UndoTransactions == 1 );
-                return Task.FromResult<HistoryDirection?>( HistoryDirection.Undo );
-            };
+            ExpectHistory( studio, HistoryDirection.Undo, overview => overview.Undo.Scope == HistoryScope.Revision && overview.UndoTransactions == 1 );
             Execute( studio, "history" );
-            Check( buffer.Draft == source && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source );
+            Check( DraftAndBookAre( studio, buffer, source ) );
             studio.DialogAnswers.History = _ => Task.FromResult<HistoryDirection?>( HistoryDirection.Redo );
             Execute( studio, "history" );
-            Check( buffer.Draft == draft && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
+            Check( DraftAndBookAre( studio, buffer, draft ) );
         } );
 
         Test( "A source context menu offers the same committed transaction step and explicitly names its Revision scope",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( studio, buffer ) = OpenLinkBookCodeBuffer();
             var source = buffer.Draft;
             studio.Session.UpdateDraft( buffer, source + "<!-- committed from source -->" );
             Execute( studio, "apply-drafts" );
@@ -73,7 +77,7 @@ internal sealed partial class GuiSuite
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
-            Check( buffer.Draft == source && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source );
+            Check( DraftAndBookAre( studio, buffer, source ) );
             menu.Close();
             Execute( studio, "redo" );
             Check( buffer.Draft == source + "<!-- committed from source -->" );
@@ -82,9 +86,7 @@ internal sealed partial class GuiSuite
         Test( "A cancelled or stale history overview cannot step newer drafts or a different active source",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, code ) = OpenLinkBookCode();
             code.Text += "<!-- initial draft -->";
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var before = buffer.Draft;
@@ -122,11 +124,9 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( LinkBook() );
-            var active = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( active, active.Draft + "<!-- committed -->" );
+            var active = AppendToDraft( studio, "book.xhtml", "<!-- committed -->" );
             Execute( studio, "apply-drafts" );
-            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( other, "<html" );
+            var other = WriteDraft( studio, "second.xhtml", "<html" );
             var dialog = Track( new DialogViewWindow( new HistoryDialog( studio.Session.CaptureHistory( active ) ) ) );
             var shown = dialog.ShowDialog<HistoryDirection?>( studio );
             Dispatcher.UIThread.RunJobs();
@@ -193,11 +193,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             ( _, undo, _, _ ) = HistoryPanelTexts( studio );
             Check( undo == ShellText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
-            studio.DialogAnswers.History = shown =>
-            {
-                Check( shown.Undo.Scope == HistoryScope.Revision && shown.UndoTransactions == 1, "The History dialog no longer showed the committed transaction" );
-                return Task.FromResult<HistoryDirection?>( HistoryDirection.Undo );
-            };
+            ExpectHistory( studio, HistoryDirection.Undo, shown => shown.Undo.Scope == HistoryScope.Revision && shown.UndoTransactions == 1,
+                "The History dialog no longer showed the committed transaction" );
             Execute( studio, "history" );
             ( _, undo, redo, _ ) = HistoryPanelTexts( studio );
             Check( buffer.Draft == source && redo == ShellText.HistoryRevisionTarget && undo != ShellText.HistoryRevisionTarget,

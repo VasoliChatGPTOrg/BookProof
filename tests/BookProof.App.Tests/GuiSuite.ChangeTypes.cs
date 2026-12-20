@@ -30,10 +30,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = ComparisonWorkspace();
-            var original = studio.Session.Project.Before!;
-            var revision = studio.Session.Project.After!;
-            var originalBytes = Snapshot( original );
-            var revisionBytes = Snapshot( revision );
+            var ( original, revision, originalBytes, revisionBytes ) = SnapshotProjectBooks( studio );
             var dirty = studio.Session.Dirty;
             var count = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
             var captured = CaptureChangeTypes( studio );
@@ -127,12 +124,9 @@ internal sealed partial class GuiSuite
                     dialog.UpdateLayout();
                     Check( rows is { ItemCount: 1, SelectedItem: ComparisonObservation { Suggested: true } }, "The native filter hid uncertainty or included another type" );
                     Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( ReviewText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
-                    foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
+                    foreach ( var theme in LightAndDarkThemes )
                     {
-                        StudioAppearance.Show( theme );
-                        Dispatcher.UIThread.RunJobs();
-                        dialog.UpdateLayout();
-                        using var frame = dialog.CaptureRenderedFrame();
+                        using var frame = RenderInTheme( dialog, theme );
                         Check( frame is not null, "The themed evidence dialog did not render" );
                         Check( dialog.Width == 880, "The themed evidence dialog ignored its explicit size" );
                     }

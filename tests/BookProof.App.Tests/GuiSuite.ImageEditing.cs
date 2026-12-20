@@ -40,8 +40,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "insert-image" );
             Check( buffer.Draft == before && studio.Session.Project.After!.Resources.Count == resources );
             studio.Session.ChangeValidationProfile( profile );
-            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( other, "<html" );
+            var other = WriteDraft( studio, "second.xhtml", "<html" );
             studio.DialogAnswers.Image = _ => Task.FromResult<ImageDialogChoice?>( new( new( "", "Image" ), GuiImageAsset() ) );
             Execute( studio, "insert-image" );
             Check( other.Draft == "<html" && buffer.Draft == before && studio.Session.Project.After!.Resources.Count == resources );
@@ -50,9 +49,7 @@ internal sealed partial class GuiSuite
         Test( "Image dialogs discard source selection profile and resource changes before import",
             () =>
         {
-            var studio = OpenRevision( LinkBook() );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( studio, buffer ) = OpenLinkBookCodeBuffer();
             var source = buffer.Draft;
             var resourceCount = studio.Session.Project.After!.Resources.Count;
             foreach ( var change in new[] { "selection", "source", "profile", "resource" } )
@@ -63,15 +60,9 @@ internal sealed partial class GuiSuite
                 code.Text = source;
                 code.Select( source.IndexOf( "Alpha", StringComparison.Ordinal ), 0 );
                 code.TextArea.Focus();
-                var entered = new TaskCompletionSource();
-                var choice = new TaskCompletionSource<ImageDialogChoice?>();
-                studio.DialogAnswers.Image = _ =>
-                {
-                    entered.SetResult();
-                    return choice.Task;
-                };
-                var editing = studio.ExecuteAsync( "insert-image" );
-                Pump( entered.Task );
+                var held = new HeldAnswer<ImageDialogChoice>();
+                studio.DialogAnswers.Image = _ => held.Ask();
+                var editing = held.Show( studio, "insert-image" );
                 var expected = source;
                 switch ( change )
                 {
@@ -89,7 +80,7 @@ internal sealed partial class GuiSuite
                         studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
                         break;
                 }
-                choice.SetResult( new( new( "", "Image" ), GuiImageAsset() ) );
+                held.Close( new( new( "", "Image" ), GuiImageAsset() ) );
                 Pump( editing );
                 Check( buffer.Draft == expected && studio.GlobalStatus.Text == RichContentText.ImageEditContextChanged, change );
                 Check( studio.Session.Project.After!.Resources.Count == resourceCount );
@@ -203,8 +194,7 @@ internal sealed partial class GuiSuite
     {
         var ( studio, original, baseline ) = OpenLinkBooks();
         PlaceLinkBookCaret( studio, mode, 2 );
-        var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-        studio.Session.UpdateDraft( other, other.Draft + "<!-- other draft -->" );
+        var other = AppendToDraft( studio, "second.xhtml", "<!-- other draft -->" );
         var preceding = other.Draft;
         studio.DialogAnswers.Image = request =>
         {
@@ -222,8 +212,7 @@ internal sealed partial class GuiSuite
         if ( mode == "view-code" )
         {
             var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
-            code.Select( code.Text.IndexOf( "<img", StringComparison.Ordinal ) + 1, 0 );
-            code.TextArea.Focus();
+            PlaceCaretInText( code, "<img", 1 );
         }
         else
         {

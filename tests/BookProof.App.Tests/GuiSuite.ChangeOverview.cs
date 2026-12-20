@@ -8,6 +8,23 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // The two openings below are shared by the change overview and review batch checks: one owner each, required by the duplicate-code gate (CodeMetrics clones);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+
+    /// <summary>The sample comparison with its change overview and list of changes.</summary>
+    private ( StudioWindow Studio, ChangeOverview Map, ListBox List ) OpenChangeOverview()
+    {
+        var studio = ComparisonWorkspace();
+        return ( studio, Find<ChangeOverview>( studio, "StudioChangeOverview" ), Find<ListBox>( studio, "StudioChanges" ) );
+    }
+
+    /// <summary>The review books compared in Code; both books are returned for inspection.</summary>
+    private ( StudioWindow Studio, Book Original, Book Revision ) OpenReviewComparison()
+    {
+        var ( original, revision ) = ReviewBooks();
+        return ( OpenComparison( original, revision ), original, revision );
+    }
+
     private StudioWindow ComparisonWorkspace() => OpenComparison( Sample( "original.html" ), Sample( "revision.epub" ) );
 
     private StudioWindow OpenComparison( Book original, Book revision )
@@ -28,9 +45,7 @@ internal sealed partial class GuiSuite
         Test( "Change overview keyboard navigation selects committed hunks through the existing Changes workflow",
             () =>
         {
-            var studio = ComparisonWorkspace();
-            var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-            var list = Find<ListBox>( studio, "StudioChanges" );
+            var ( studio, map, list ) = OpenChangeOverview();
             Check( map.Data.Entries.Length == list.ItemCount && list.ItemCount > 1, "The overview omitted visible changes" );
             map.Focus();
             OverviewKey( map, Key.End );
@@ -54,9 +69,7 @@ internal sealed partial class GuiSuite
         Test( "Each overview track locates its nearest hunk by mouse and exposes both source locations",
             () =>
         {
-            var studio = ComparisonWorkspace();
-            var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-            var list = Find<ListBox>( studio, "StudioChanges" );
+            var ( studio, map, list ) = OpenChangeOverview();
             // Start from a middle hunk, so each click has to change the selection to its own hunk.
             list.SelectedItem = map.Data.Entries[ 1 ].Change;
             Pump( studio.WhenIdleAsync() );
@@ -82,9 +95,7 @@ internal sealed partial class GuiSuite
         Test( "The overview respects review and text filters while keeping reviewed marks distinct and an empty map inert",
             () =>
         {
-            var studio = ComparisonWorkspace();
-            var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-            var list = Find<ListBox>( studio, "StudioChanges" );
+            var ( studio, map, list ) = OpenChangeOverview();
             var reviewed = ( TextChange ) list.SelectedItem!;
             Execute( studio, "reviewed" );
             Check( map.Data.Entries.Single( entry => entry.Change.Fingerprint == reviewed.Fingerprint ).Reviewed, "Review state did not reach the overview" );
@@ -99,8 +110,7 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
             Check( map.Data.Entries is [ { Reviewed: true } ], "The reviewed filter did not reduce the map" );
-            Find<TextBox>( studio, "StudioChangeSearch" ).Text = "missing overview query";
-            Dispatcher.UIThread.RunJobs();
+            SearchChanges( studio, "missing overview query" );
             OverviewKey( map, Key.Home );
             Check( map.Data.Entries.Length == 0 && !map.IsEnabled && list.SelectedItem is null, "An empty map navigated outside the current filter" );
         } );
@@ -109,10 +119,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = ComparisonWorkspace();
-            var original = studio.Session.Project.Before!;
-            var revision = studio.Session.Project.After!;
-            var originalBytes = Snapshot( original );
-            var revisionBytes = Snapshot( revision );
+            var ( original, revision, originalBytes, revisionBytes ) = SnapshotProjectBooks( studio );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
             code.Text += "<broken>";
@@ -143,7 +150,7 @@ internal sealed partial class GuiSuite
                     var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
                     foreach ( var platform in new[] { null, HighContrastPlatform( PlatformThemeVariant.Dark ) } )
                     {
-                        foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
+                        foreach ( var theme in LightAndDarkThemes )
                         {
                             StudioAppearance.Show( theme, platform );
                             Dispatcher.UIThread.RunJobs();
