@@ -712,6 +712,9 @@
   <data name="ReferenceExportDone" xml:space="preserve">
     <value>Извезена је EPUB копија са {0} ознака референце шеме {1}, од тога {2} у списку страница. Пројекат и његова ревизија нису промењени.</value>
   </data>
+  <data name="ReferenceExportCarried" xml:space="preserve">
+    <value>Задржано је {0} ознака које књига већ носи; нису уписане поново.</value>
+  </data>
   <data name="ReferenceExportLeftOut" xml:space="preserve">
     <value>Изостављено је {0} координата без места у тексту; {1} поновљених или несигурних ознака нема семантику странице; {2} ознака стоји на почетку свог елемента.</value>
   </data>
