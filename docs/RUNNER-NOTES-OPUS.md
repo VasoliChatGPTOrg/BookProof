@@ -24,6 +24,32 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (morning) — #686: the source coordinates dialog gets its OCR renderer and language choice
+
+- **What was missing.** The OCR fallback of scan capture (`ScanOcrFallback`, `TesseractOcr`, `SourceCoordinateWorkbench.Ocr`)
+  existed in BookProof.References, but the host never set `Ocr`, so the application could not read an image-only scan
+  page. The design note said so: "The host still has to pass a page renderer and the language choice from its dialog."
+- **Change.** References registers `IScanOcr` (the installed Tesseract) in its module services and offers
+  `ScanOcrFallback.LanguagesFor` (declared BCP 47 language → Tesseract codes) and `PageImageDpi`. The workbench states
+  `ReadsByOcr` and takes the reader's languages in `ImportAsync`: an unreadable list refuses the import, an empty one
+  leaves the pages unread and says so. The dialog shows the language field only while OCR would read a page.
+  `PdfRasterizer.PageImage` renders one scan page as PNG (null when PDFium cannot), and `StudioWindow` passes engine,
+  renderer and languages. "Tesseract" now stays in Latin letters in the generated sr-Cyrl catalogs.
+- **Local verification.** Release build of the solution with 0 warnings; style check clean; clone check clean (a
+  seventeen-row `InlineData` list was reported as a new duplicate of another suite's rows, so the cases are one table);
+  References.Tests 195/195 (1 skipped: the real Tesseract run), PdfEvidence.Tests 10/10, Architecture.Tests 71/71,
+  BookProof.Tests 9/9 (generated catalogs), Build.Tests 527/527, SingleView.Tests 16/16; the full GUI suite 887/887 in
+  four shards; the GUI captures against the baselines; the new dialog capture `source-coordinates-ocr-dialog.png` was
+  inspected (the field sits under "Define scheme" with the other fields' spacing).
+- **InspectCode.** A whole-solution run restricted with `--include` still analyzes every file and was stopped at the
+  40-minute background limit without a report. A four-project solution (References, PdfEvidence, References.Tests,
+  the catalog tool) finished in five minutes and reported one finding outside the usage rules, a local hiding an outer
+  local in the new test, which is fixed. Use a small solution for a targeted local inspection.
+- **Not verified here.** Tesseract is not installed in this container or in the CI images, so the real engine never
+  read a rendered page; the GUI check uses a scripted engine behind the registered `IScanOcr` and a real PDF.
+- **Still open under #686.** Tesseract in the CI images, a message naming a language whose trained data is missing,
+  the scan rectangle of a label in the scan view, and the items the issue lists beyond OCR.
+
 ## 2026-12-20 (early morning) — Runs 2372 and 2376: the first integrated analyzers after the module split
 
 - **[Run 2372](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50579995620)** (verification only,

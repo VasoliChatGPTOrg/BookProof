@@ -1020,4 +1020,13 @@
   <data name="SourceCoordinatesOcrUnavailable" xml:space="preserve">
     <value>Tesseract OCR is not installed, so pages without a text layer cannot be read.</value>
   </data>
+  <data name="SourceCoordinatesOcrLanguages" xml:space="preserve">
+    <value>OCR languages for pages without a text layer (Tesseract codes, such as deu+lat)</value>
+  </data>
+  <data name="SourceCoordinatesOcrLanguagesUnreadable" xml:space="preserve">
+    <value>“{0}” is not a list of Tesseract language codes such as deu+lat; nothing was imported.</value>
+  </data>
+  <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
+    <value>No OCR languages are given, so pages without a text layer were not read.</value>
+  </data>
 </root>

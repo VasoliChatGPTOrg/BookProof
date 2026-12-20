@@ -51,7 +51,7 @@ public static partial class SerbianCyrillicCatalog
 
     /// <summary>Product, platform and font family names with their Serbian case forms, and English words of other programs' texts.</summary>
     private const string KeptNames = "Apple applications app Calibre communicate computer Credential Developer English intent Manager "
-        + "Monospace name output Sans Secret secret Serif Service settings this tool Unicode Zotero Zotera Zoteru Zoterom";
+        + "Monospace name output Sans Secret secret Serif Service settings Tesseract this tool Unicode Zotero Zotera Zoteru Zoterom";
 
     /// <summary>
     /// Words that stay in Latin letters wherever they stand as a whole word, matched with their case. Words that mix capitals with

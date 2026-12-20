@@ -7,7 +7,8 @@ namespace Vipl.BookProof.References;
 /// Captures and verifies the coordinates of a reference scheme against the loaded scan (#607). The reader chooses or defines a scheme,
 /// imports its markers from the scan's text layer, and verifies, corrects or adds labels one by one; each action is one Undo step through
 /// the workbench and the list shows at once what it changed, with observed, inferred and verified labels, other readings, the PDF and
-/// printed page, misread evidence and the place in the text. The dialog closes with the coordinate to show, or with nothing.
+/// printed page, misread evidence and the place in the text. When the scan has pages without a text layer and OCR can run (#686), the
+/// reader states the Tesseract languages those pages are read in. The dialog closes with the coordinate to show, or with nothing.
 /// </summary>
 public sealed class SourceCoordinatesDialog : DialogView
 {
@@ -15,6 +16,9 @@ public sealed class SourceCoordinatesDialog : DialogView
     private readonly ComboBox _schemes;
     private readonly ListBox _coordinates;
     private readonly TextBox _label, _name, _prefix;
+
+    /// <summary>The Tesseract languages of the pages OCR reads (#686); null when the scan has no such page or OCR cannot run.</summary>
+    private readonly TextBox? _ocrLanguages;
     private readonly TextBlock _summary, _status;
     private readonly Button _import, _verify, _correct, _assign, _show;
 
@@ -34,6 +38,9 @@ public sealed class SourceCoordinatesDialog : DialogView
         _label = Forms.TextField( "SourceCoordinatesLabel", "", ReferenceUiText.SourceCoordinatesLabel );
         _name = Forms.TextField( "SourceCoordinatesSchemeName", "", ReferenceUiText.SourceCoordinatesSchemeName );
         _prefix = Forms.TextField( "SourceCoordinatesSchemePrefix", "", ReferenceUiText.SourceCoordinatesSchemePrefix );
+        _ocrLanguages = _workbench.ReadsByOcr
+            ? Forms.TextField( "SourceCoordinatesOcrLanguages", _workbench.OcrLanguages, ReferenceUiText.SourceCoordinatesOcrLanguages )
+            : null;
         _summary = Forms.Register( "SourceCoordinatesSummary", WrappedText( "" ) );
         _status = Forms.Register( "SourceCoordinatesStatus", WrappedText( "" ) );
         _import = Forms.ActionButton( "SourceCoordinatesImport", ReferenceUiText.SourceCoordinatesImport, () => Events.Start( () => Importing = ImportAsync() ) );
@@ -49,6 +56,12 @@ public sealed class SourceCoordinatesDialog : DialogView
         {
             Text = ReferenceUiText.SourceCoordinatesLabel
         }, _label, Row( _verify, _correct, _assign ), _show );
+        Control[] ocr = _ocrLanguages is null
+            ? []
+            : [ new TextBlock
+            {
+                Text = ReferenceUiText.SourceCoordinatesOcrLanguages
+            }, _ocrLanguages ];
         var body = HeadedPanes( "SourceCoordinates.Columns", StudioClasses.SourceCoordinates, ( ReferenceUiText.SourceCoordinatesList, _coordinates ),
             ( ReferenceUiText.SourceCoordinatesSelected, selected ) );
         Content = ChoiceForm(
@@ -62,6 +75,7 @@ public sealed class SourceCoordinatesDialog : DialogView
                 _schemes,
                 Pair( ReferenceUiText.SourceCoordinatesSchemeName, _name, ReferenceUiText.SourceCoordinatesSchemePrefix, _prefix ),
                 define,
+                .. ocr,
                 _summary,
                 _status
             ],
@@ -139,7 +153,8 @@ public sealed class SourceCoordinatesDialog : DialogView
             return;
 
         _import.IsEnabled = false;
-        Report( await _workbench.ImportAsync( scheme ) );
+        // An emptied field states no languages; only a dialog without the field leaves the choice to the workbench.
+        Report( await _workbench.ImportAsync( scheme, _ocrLanguages is null ? null : _ocrLanguages.Text ?? "" ) );
     }
 
     private void Act( Func<ReferenceCoordinate, string> action )

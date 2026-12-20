@@ -1019,6 +1019,15 @@
     <value>OCR је прочитао {0} страна без текстуалног слоја; {1} није могло да се прочита.</value>
   </data>
   <data name="SourceCoordinatesOcrUnavailable" xml:space="preserve">
-    <value>Тессерацт OCR није инсталиран, па стране без текстуалног слоја не могу да се прочитају.</value>
+    <value>Tesseract OCR није инсталиран, па стране без текстуалног слоја не могу да се прочитају.</value>
+  </data>
+  <data name="SourceCoordinatesOcrLanguages" xml:space="preserve">
+    <value>Језици за OCR страна без текстуалног слоја (Tesseract кодови, на пример deu+lat)</value>
+  </data>
+  <data name="SourceCoordinatesOcrLanguagesUnreadable" xml:space="preserve">
+    <value>„{0}“ није листа Tesseract кодова језика као што је deu+lat; ништа није увезено.</value>
+  </data>
+  <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
+    <value>Језици за OCR нису наведени, па стране без текстуалног слоја нису прочитане.</value>
   </data>
 </root>

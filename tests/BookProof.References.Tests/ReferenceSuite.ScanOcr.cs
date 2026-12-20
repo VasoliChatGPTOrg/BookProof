@@ -115,6 +115,90 @@ public sealed partial class ReferenceSuite
         }
     }
 
+    // Issue #686 (docs/design/reference-coordinates.md, "OCR for image-only scans (#686)": the dialog states the language choice). The
+    // languages offered for a book come from its declared BCP 47 tag as Tesseract codes: the ISO 639-2 code of the language, Tesseract's
+    // own names where it has them, both scripts for Serbian that states none, and nothing for a tag that names no language.
+    [ Fact( DisplayName = "The OCR languages offered for a book are the Tesseract codes of its declared language" ) ]
+    public void OcrLanguagesOfBook()
+    {
+        ( string? Declared, string Expected )[] cases =
+        [
+            ( "de", "deu" ),
+            ( "en-GB", "eng" ),
+            ( "la", "lat" ),
+            ( "el", "ell" ),
+            ( "grc", "grc" ),
+            ( " DE ", "deu" ),
+            ( "sr", "srp+srp_latn" ),
+            ( "sr-Latn-RS", "srp_latn" ),
+            ( "sr-Cyrl", "srp" ),
+            ( "zh-TW", "chi_tra" ),
+            ( "zh-Hans", "chi_sim" ),
+            ( "nb", "nor" ),
+            ( "uz-Cyrl", "uzb_cyrl" ),
+            ( "", "" ),
+            ( null, "" ),
+            ( "x", "" ),
+            ( "12", "" )
+        ];
+        Assert.All( cases,
+            item =>
+        {
+            Assert.Equal( item.Expected, ScanOcrFallback.LanguagesFor( item.Declared ) );
+            Assert.True( item.Expected.Length == 0 || ScanOcrFallback.IsLanguageList( item.Expected ) );
+        } );
+    }
+
+    // Issue #686 (same section: "the language choice from its dialog"). The reader's languages replace the offered ones for this import:
+    // a list that is not Tesseract codes refuses the import before any page is read and changes nothing, no languages leave the pages
+    // without text unread and the status says so while the text layer is still imported, and OCR is asked for nothing when every page
+    // has text or the engine cannot run.
+    [ Fact( DisplayName = "Scan import reads pages without text in the languages the reader states and refuses a list that is not Tesseract codes" ) ]
+    public async Task OcrLanguageChoice()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var engine = new ScriptedOcr( new Dictionary<int, string>
+        {
+            [ 7 ] = KantScan.Pages[ 0 ]
+        } );
+        var ( session, workbench ) = await Workbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), engine );
+        Assert.True( workbench is { ReadsByOcr: true, OcrLanguages: "deu" } );
+        var history = session.HistoryCount;
+
+        Assert.Equal( ErrorText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, "German" ), await workbench.ImportAsync( KantA.Id, " German ", ct ) );
+        Assert.True( engine.Read.Count == 0 && session.HistoryCount == history && session.Project.References.Coordinates.IsEmpty );
+
+        Assert.EndsWith( " " + ReferenceUiText.SourceCoordinatesOcrNoLanguages, await workbench.ImportAsync( KantA.Id, " ", ct ), StringComparison.Ordinal );
+        var withoutOcr = session.Project.References.Coordinates.Length;
+        Assert.True( engine.Read.Count == 0 && session.HistoryCount == history + 1 && withoutOcr > 0 );
+
+        Assert.EndsWith( ErrorText.Format( ReferenceUiText.SourceCoordinatesOcrPages, 1, 0 ), await workbench.ImportAsync( KantA.Id, "deu+lat", ct ), StringComparison.Ordinal );
+        Assert.Equal( [ "deu+lat" ], engine.Languages );
+        Assert.True( session.HistoryCount == history + 2 && session.Project.References.Coordinates.Length > withoutOcr );
+
+        // Nothing for OCR to read: the unreadable list is not even looked at, since no page would be read in it.
+        var ( _, complete ) = await Workbench( KantScan, engine );
+        Assert.False( complete.ReadsByOcr );
+        Assert.DoesNotContain( "German", await complete.ImportAsync( KantA.Id, "German", ct ), StringComparison.Ordinal );
+        var ( _, unavailable ) = await Workbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), new TesseractOcr( null ) );
+        Assert.False( unavailable.ReadsByOcr );
+        Assert.Equal( [ 7 ], engine.Read );
+        return;
+
+        async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench )> Workbench( PdfTextLayer layer, IScanOcr ocr )
+        {
+            var opened = new EditingSession( new()
+            {
+                After = await ReferenceBook()
+            } );
+            opened.ChangeReferences( opened.Project.References, CaptureDefinitions() );
+            return ( opened, new( opened, ScanIdentity( CaptureScanBytes ), "meiner.pdf", layer, 1 )
+            {
+                Ocr = new( ocr, ( page, _ ) => Task.FromResult<ImmutableArray<byte>?>( page == 0 ? [ 7 ] : null ), "deu" )
+            } );
+        }
+    }
+
     // A real Tesseract run where the program is installed: bytes that are no image make the program fail, which the engine reports as an
     // unread page instead of throwing. Skipped where Tesseract is absent (it is not installed in the CI images yet).
     [ Fact( DisplayName = "An installed Tesseract reports an unreadable image as an unread page" ) ]
@@ -130,11 +214,15 @@ public sealed partial class ReferenceSuite
     {
         public List<int> Read { get; } = [];
 
+        /// <summary>The languages each read was asked for, in order.</summary>
+        public List<string> Languages { get; } = [];
+
         public bool IsAvailable => true;
 
         public Task<OcrPage?> RecognizeAsync( ImmutableArray<byte> image, string languages, CancellationToken ct = default )
         {
             Read.Add( image[ 0 ] );
+            Languages.Add( languages );
             return Task.FromResult( pages.TryGetValue( image[ 0 ], out var text ) ? new OcrPage( text, [] ) : null );
         }
     }

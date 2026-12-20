@@ -208,8 +208,19 @@ standard input and hOCR on standard output, under a two-minute limit per page. `
 the page text and every word with its box as fractions of the page image and its confidence: the scan rectangle evidence of an image-only
 page. `ScanOcrFallback.CompleteAsync` reads only pages without a text layer and lists the pages it could not read; a page with text keeps
 it. `SourceCoordinateWorkbench.Ocr` gives scan import the engine, a page renderer and the Tesseract languages (`deu+lat`); its status says
-how many pages OCR read, and without Tesseract an image-only scan is refused with that reason. The host still has to pass a page renderer
-and the language choice from its dialog.
+how many pages OCR read, and without Tesseract an image-only scan is refused with that reason.
+
+The host gives every source coordinates dialog that source: the engine the References module registers (`IScanOcr`, the installed
+Tesseract), `PdfRasterizer.PageImage` as the renderer (the scan's own bytes, one page as PNG at `ScanOcrFallback.PageImageDpi`, off the UI
+thread; a page PDFium cannot render is null and is listed as unread) and `ScanOcrFallback.LanguagesFor` of the revision's declared
+language as the languages to start from (`de` → `deu`, `sr` → `srp+srp_latn`, `sr-Latn` → `srp_latn`, `zh-TW` → `chi_tra`; nothing for
+a tag that names no language). The dialog shows the language field only while import would read a page by OCR
+(`SourceCoordinateWorkbench.ReadsByOcr`: the engine can run and a page has no text). What the reader writes there is what the pages
+are read in: a list that is not Tesseract codes refuses the import before anything is read, and an empty field leaves those pages
+unread, which the status states next to what the text layer gave. Still open under #686: Tesseract in the CI images (the real engine
+test is skipped without it), a message that names a language whose trained data is not installed (such pages are now only counted as
+unread), and the scan rectangle of a captured label in the scan view.
+
 ## Navigation and export (#608)
 
 Issue [#608](https://github.com/VasoliChatGPTOrg/BookProof/issues/608) finds locators in the revision, cites selections by them and

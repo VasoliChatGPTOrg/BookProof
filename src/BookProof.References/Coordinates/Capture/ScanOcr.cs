@@ -44,6 +44,54 @@ public static partial class ScanOcrFallback
     /// <summary>Whether <paramref name="languages"/> names Tesseract languages in the accepted form.</summary>
     public static bool IsLanguageList( string languages ) => LanguageCodes().IsMatch( languages );
 
+    /// <summary>The resolution a scan page is rendered at for OCR: Tesseract reads print best at about 300 dpi.</summary>
+    public const int PageImageDpi = 300;
+
+    private const string SerbianCyrillic = "srp", SerbianLatin = "srp_latn", Norwegian = "nor", SimplifiedChinese = "chi_sim", TraditionalChinese = "chi_tra",
+        CyrillicSuffix = "_cyrl", LatinScript = "Latn", CyrillicScript = "Cyrl", TraditionalScript = "Hant";
+
+    /// <summary>The regions whose Chinese is written in traditional characters when the tag states no script.</summary>
+    private static readonly string[] TraditionalChineseRegions = [ "TW", "HK", "MO" ];
+
+    /// <summary>
+    /// The Tesseract languages to offer for a book whose package declares the BCP 47 tag <paramref name="bookLanguage"/>, or an empty
+    /// string when the tag names no language. Tesseract's codes are the three-letter ISO 639-2 codes, except where it names a script or
+    /// writes Norwegian and Chinese its own way; Serbian without a script is offered in both. This is only the default the dialog shows:
+    /// the reader sees it and may change it before any page is read.
+    /// </summary>
+    public static string LanguagesFor( string? bookLanguage )
+    {
+        var subtags = ( bookLanguage ?? "" ).Trim().Split( '-', '_' );
+        var language = subtags[ 0 ].ToLowerInvariant();
+        var code = language switch
+        {
+            "sr" => Has( LatinScript ) ? SerbianLatin : Has( CyrillicScript ) ? SerbianCyrillic : SerbianCyrillic + "+" + SerbianLatin,
+            "zh" => Has( TraditionalScript ) || TraditionalChineseRegions.Any( Has ) ? TraditionalChinese : SimplifiedChinese,
+            "no" or "nb" or "nn" => Norwegian,
+            "az" or "uz" when Has( CyrillicScript ) => ThreeLetterCode( language ) + CyrillicSuffix,
+            _ => ThreeLetterCode( language )
+        };
+        return IsLanguageList( code ) ? code : "";
+
+        bool Has( string subtag ) => subtags.Skip( 1 ).Contains( subtag, StringComparer.OrdinalIgnoreCase );
+    }
+
+    /// <summary>The ISO 639-2 code of a primary language subtag: a three-letter subtag is its own code, a two-letter one is looked up.</summary>
+    private static string ThreeLetterCode( string language )
+    {
+        if ( language.Length != 2 || !language.All( char.IsAsciiLetterLower ) )
+            return language;
+
+        try
+        {
+            return CultureInfo.GetCultureInfo( language ).ThreeLetterISOLanguageName;
+        }
+        catch ( CultureNotFoundException )
+        {
+            return "";
+        }
+    }
+
     /// <summary>
     /// Fills each page of <paramref name="layer"/> that has no text with what <paramref name="ocr"/> reads on the image
     /// <paramref name="pageImage"/> renders for it; a page the renderer or the engine cannot read is listed as unreadable.

@@ -30,6 +30,12 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// </summary>
     public ScanOcrSource? Ocr { get; init; }
 
+    /// <summary>Whether Import reads pages of this scan by OCR (#686): the engine can run and at least one page has no text of its own.</summary>
+    public bool ReadsByOcr => text is not null && Ocr is { Engine.IsAvailable: true } && text.Pages.Any( string.IsNullOrWhiteSpace );
+
+    /// <summary>The Tesseract languages offered for those pages, which the reader may change before importing.</summary>
+    public string OcrLanguages => Ocr?.Languages ?? "";
+
     /// <summary>
     /// A page change can notify other editors and replace the chosen marker before text is revealed.
     /// Each asynchronous step must still belong to the same view, revision, scan and reference library.
@@ -120,15 +126,22 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     /// <summary>
     /// Reads the scheme's markers from the text layer and places them off the UI thread, then commits them as one step against the library
-    /// they were prepared from.
+    /// they were prepared from. Pages without a text layer are read by OCR in <paramref name="ocrLanguages"/> (Tesseract codes; null for
+    /// <see cref="OcrLanguages"/>): a list that is not Tesseract codes refuses the import, and without languages those pages stay unread
+    /// and the status says so.
     /// </summary>
-    public async Task<string> ImportAsync( string scheme, CancellationToken ct = default )
+    public async Task<string> ImportAsync( string scheme, string? ocrLanguages = null, CancellationToken ct = default )
     {
         if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is not { } revision )
             return ReferencesErrors.ReferenceSchemeNotFound;
         if ( ScanMarkerReader.ModeOf( definition ) == ScanMarkerMode.Unsupported )
             return ReferenceUiText.SourceCoordinatesUnsupported;
-        var ( layer, ocrStatus ) = await TextLayerAsync( ct );
+
+        var languages = ( ocrLanguages ?? OcrLanguages ).Trim();
+        if ( ReadsByOcr && languages.Length > 0 && !ScanOcrFallback.IsLanguageList( languages ) )
+            return ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, languages );
+
+        var ( layer, ocrStatus ) = await TextLayerAsync( languages, ct );
         if ( layer is not { HasText: true } )
             return string.Join( " ", new[] { ReferenceUiText.SourceCoordinatesNoText, ocrStatus }.Where( part => part.Length > 0 ) );
 
@@ -148,15 +161,17 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     }
 
     /// <summary>
-    /// The text layer to read markers from, with pages that have none read by <see cref="Ocr"/> where it is given and available, and the
-    /// status of that reading (empty when OCR did not run).
+    /// The text layer to read markers from, with pages that have none read by <see cref="Ocr"/> in <paramref name="languages"/> where it
+    /// is given and available, and the status of that reading (empty when there was nothing for OCR to read).
     /// </summary>
-    private async Task<( PdfTextLayer? Layer, string Status )> TextLayerAsync( CancellationToken ct )
+    private async Task<( PdfTextLayer? Layer, string Status )> TextLayerAsync( string languages, CancellationToken ct )
     {
-        if ( text is null || Ocr is not { Engine.IsAvailable: true } || text.Pages.All( page => !string.IsNullOrWhiteSpace( page ) ) )
+        if ( text is null || Ocr is null || !ReadsByOcr )
             return ( text, text is not { HasText: true } && Ocr is { Engine.IsAvailable: false } ? ReferenceUiText.SourceCoordinatesOcrUnavailable : "" );
+        if ( languages.Length == 0 )
+            return ( text, ReferenceUiText.SourceCoordinatesOcrNoLanguages );
 
-        var read = await ScanOcrFallback.CompleteAsync( text, Ocr.PageImage, Ocr.Engine, Ocr.Languages, ct );
+        var read = await ScanOcrFallback.CompleteAsync( text, Ocr.PageImage, Ocr.Engine, languages, ct );
         return ( read.Layer, ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, read.Recognized.Count( page => page is not null ), read.Unreadable.Length ) );
     }
 
