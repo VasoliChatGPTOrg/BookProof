@@ -3,12 +3,31 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Input.Platform;
 using Avalonia.Media;
+using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the manual completion checks: one owner for choosing a suggestion of the open popup, required by the duplicate-code
+    // gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static void InsertCompletion( CompletionWindow popup, string text )
+    {
+        popup.CompletionList.SelectedItem = popup.CompletionList.CompletionData.Single( d => d.Text == text );
+        popup.CompletionList.RequestInsertion( EventArgs.Empty );
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // Shared by the input preservation checks: a valid extended draft of the first document and an invalid draft of the second, the
+    // unsaved work a refused or cancelled input must keep. Same duplicate-code gate and owner request as InsertCompletion.
+    private static ( SourceBuffer Buffer, SourceBuffer Other, string Draft ) LeaveUnsavedDrafts( StudioWindow studio, string suffix )
+    {
+        var buffer = AppendToDraft( studio, "book.xhtml", suffix );
+        var other = WriteDraft( studio, "second.xhtml", "<invalid" );
+        return ( buffer, other, buffer.Draft );
+    }
+
     // #159 and #648. Each replacement must stop at its real preview before the test answers.
     private static ( Task Command, Window Dialog ) OpenReplacementPreview( StudioWindow studio, string id, string failure )
     {
@@ -31,17 +50,13 @@ internal sealed partial class GuiSuite
             var source = editor.Text;
             editor.CaretOffset = source.IndexOf( "class='bo", StringComparison.Ordinal ) + 9;
             editor.TextArea.Focus();
-            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
+            var other = AppendToDraft( studio, "second.xhtml", "<!-- unrelated -->" );
             var preserved = other.Draft;
             studio.KeyPress( Key.Space, CommandKey, PhysicalKey.Space, " " );
             studio.KeyRelease( Key.Space, CommandKey, PhysicalKey.Space, " " );
             WaitForUi( () => studio.ActiveSourceCompletion is not null );
             var popup = studio.ActiveSourceCompletion!;
-            var item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
-            popup.CompletionList.SelectedItem = item;
-            popup.CompletionList.RequestInsertion( EventArgs.Empty );
-            Dispatcher.UIThread.RunJobs();
+            InsertCompletion( popup, "body-text" );
             Check( editor.Text.Contains( "class='body-text'" ) && other.Draft == preserved && book.GetDocumentSource( "book.xhtml" ) == baseline );
             editor.TextArea.Focus();
             KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
@@ -54,16 +69,13 @@ internal sealed partial class GuiSuite
             studio.KeyTextInput( "d" );
             Dispatcher.UIThread.RunJobs();
             popup = studio.ActiveSourceCompletion ?? throw new CheckFailedException( "Typing a prefix closed completion" );
-            item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
-            popup.CompletionList.SelectedItem = item;
-            popup.CompletionList.RequestInsertion( EventArgs.Empty );
-            Dispatcher.UIThread.RunJobs();
+            InsertCompletion( popup, "body-text" );
             Check( editor.Text.Contains( "class='body-text'" ) );
             editor.Text = source;
             editor.CaretOffset = source.IndexOf( "class='bo", StringComparison.Ordinal ) + 9;
             Execute( studio, "source-complete" );
             popup = studio.ActiveSourceCompletion!;
-            item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
+            var item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
             ChangeProfile( studio, profile => profile with
             {
                 AllowedClasses = With( profile.AllowedClasses, "profile-changed" )
@@ -90,7 +102,7 @@ internal sealed partial class GuiSuite
             Check( studio.ActiveSourceCompletion is null && editor.Text == "<!-- incomplete" );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code", "source-complete" );
-            Check( studio.ActiveSourceCompletion is null && other.Draft == preserved && studio.SearchCommandsFor( "Complete XHTML names" ).Single().DisabledReason is not null );
+            Check( studio.ActiveSourceCompletion is null && other.Draft == preserved && CommandIsDisabled( studio, "Complete XHTML names" ) );
             studio.CloseTestSession();
         } );
 
@@ -100,10 +112,7 @@ internal sealed partial class GuiSuite
         Test( "Source diagnostics navigate exact invalid draft ranges across resources without applying or guessing stale errors",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            var bytes = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book, bytes ) = OpenEditNavigationRevisionSnapshot();
             var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var valid = first.Draft;
@@ -141,9 +150,7 @@ internal sealed partial class GuiSuite
         Test( "Find representation separates rendered draft text from raw attributes hidden content and broken previews",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditNavigationRevision();
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var draft = buffer.Draft.Replace( "Target <span id='inline-anchor'>inline anchor</span>.", "Find <em>across</em> markup &amp; text." ).Replace( "</body>", "<p hidden='hidden'>HiddenUnique</p><p title='AttributeUnique'>VisibleUnique</p><!-- CommentUnique --></body>" );
@@ -241,15 +248,14 @@ internal sealed partial class GuiSuite
             var pending = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( pending, pending.Draft.Replace( "Shared title", "Shared title revised" ) );
             var draft = pending.Draft;
-            var other = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
+            var other = AppendToDraft( studio, "book.xhtml", "<!-- unrelated -->" );
             var preserved = other.Draft;
             Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex = 1;
             foreach ( var side in new[] { BookSide.Original, BookSide.Revision } )
             {
-                foreach ( var scope in new[] { BookViewScope.CurrentHtml, BookViewScope.EntireEpub } )
+                foreach ( var scope in BothViewScopes )
                 {
-                    foreach ( var flow in new[] { DocumentFlow.Pages, DocumentFlow.Continuous } )
+                    foreach ( var flow in BothDocumentFlows )
                     {
                         foreach ( var editorView in new[] { EditorView.Code, EditorView.Design, EditorView.Split } )
                         {
@@ -410,8 +416,7 @@ internal sealed partial class GuiSuite
             var saved = Snapshot( book );
             var a = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var b = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            var unrelated = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( unrelated, "<html" );
+            var unrelated = WriteDraft( studio, "nav.xhtml", "<html" );
             studio.Session.UpdateDraft( a, a.Draft.Replace( "judgement", "Shared title" ) );
             var before = a.Draft;
             var other = b.Draft;
@@ -443,13 +448,10 @@ internal sealed partial class GuiSuite
         Test( "Structured replacement preserves markup and draft ownership through Code Design Split preview and Undo",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditNavigationRevision();
             var saved = Snapshot( book );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var unrelated = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( unrelated, "<html" );
+            var unrelated = WriteDraft( studio, "nav.xhtml", "<html" );
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
             foreach ( var editor in new[] { "code", "design", "split" } )
             {
@@ -491,8 +493,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "sync-manual", "view-split" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var baseline = buffer.Draft;
-            var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( other, "<html" );
+            var other = WriteDraft( studio, "nav.xhtml", "<html" );
             var committed = Snapshot( book );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.Text = source.Text.Replace( "OCR error", "Code edit" );
@@ -503,12 +504,7 @@ internal sealed partial class GuiSuite
             display.BringIntoView();
             studio.UpdateLayout();
             var point = display.TranslatePoint( new Point( 8, 8 ), studio )!.Value;
-            for ( var click = 0; click < 2; click ++ )
-            {
-                studio.MouseDown( point, MouseButton.Left );
-                studio.MouseUp( point, MouseButton.Left );
-            }
-            Dispatcher.UIThread.RunJobs();
+            DoubleClickAt( studio, point );
             Check( edit is { IsVisible: true, IsKeyboardFocusWithin: true }, $"Design editor did not activate at {point}; display {display.Bounds}; visible {edit.IsVisible}; focus {edit.IsKeyboardFocusWithin}" );
             edit.Text = edit.Text!.Replace( "Code edit", "Design edit" );
             Dispatcher.UIThread.RunJobs();
@@ -555,15 +551,14 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            Check( studio.SearchCommandsFor( "validation JSON" ).Single().DisabledReason is not null );
+            Check( CommandIsDisabled( studio, "validation JSON" ) );
             var book = NavigationBook();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "view-code", "validation" );
             var baseline = Snapshot( book );
             var captured = studio.CreateValidationReport().CapturedProjectVersion;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, "<html>UNSAVED_REPORT_SECRET" );
+            var buffer = WriteDraft( studio, "book.xhtml", "<html>UNSAVED_REPORT_SECRET" );
             var draft = buffer.Draft;
             var version = studio.Session.ChangeVersion;
             var saveLabel = studio.SaveLabel.Text;
@@ -711,8 +706,7 @@ internal sealed partial class GuiSuite
             Check( copy.GetAwaiter().GetResult() == selected && !string.IsNullOrWhiteSpace( selected ) );
             var change = ComparisonEngine.Compare( before, after, studio.Session.Project.Options ).Changes.First();
             studio.Session.MarkReviewed( change, true );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- unclosed" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- unclosed" );
             Pump( studio.RefreshLiveAsync() );
             Check( buffer.Error is not null && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( block => block.Tag is DocumentLocation
             {
@@ -734,7 +728,7 @@ internal sealed partial class GuiSuite
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
-                var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).ToArray();
+                var runs = DesignTextRuns( studio );
                 Check( runs.Any( run => run.TextDecorations == TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == TextDecorations.Underline ) );
                 var peer = ControlAutomationPeer.CreatePeerForElement( studio.DocumentStatus );
                 Check( peer.GetHelpText().Contains( "struck through" ) && peer.GetHelpText().Contains( "underlined" ) && peer.GetHelpText().Contains( "additional cue" ) );
@@ -752,10 +746,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var book = studio.Session.Project.After!;
-            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- preserve input draft -->" );
-            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( other, "<invalid" );
-            var draft = buffer.Draft;
+            var ( buffer, other, draft ) = LeaveUnsavedDrafts( studio, "<!-- preserve input draft -->" );
             var prompts = 0;
             studio.Answers.Unsaved = () =>
                     {
@@ -820,11 +811,7 @@ internal sealed partial class GuiSuite
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             var pdf = SampleBytes( "source.pdf" );
             Pump( studio.LoadLivePdfAsync( pdf, "old-scan.pdf" ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- retain PDF draft -->" );
-            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( other, "<invalid" );
-            var draft = buffer.Draft;
+            var ( buffer, other, draft ) = LeaveUnsavedDrafts( studio, "<!-- retain PDF draft -->" );
             var prompts = 0;
             studio.Answers.ReplacePdf = () =>
                     {
