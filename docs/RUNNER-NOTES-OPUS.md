@@ -56,6 +56,12 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   tokens) and the browser smoke test passes on Chromium against a local publish.
 - **CI.** Push build 2369 and the verification-only integration
   [run 2370](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50575669714) are on `53086bd17`.
+- **Run 2370 failed in the workflow itself (#696).** Every module had already been verified, so the unused module
+  waves were skipped. "Inter-module tests" and the macOS module tests had no explicit status guard, the implicit
+  `success()` check skipped them, and cleanup, the analyzers and every test job were skipped after them; the
+  pre-build gate then failed on `CLEANUP_RESULT: skipped`. Both jobs now start with `!cancelled()` and name their
+  direct gates, and `WorkflowTests.DirectChecksControlPublication` covers them. Workflow tests 41/41, the 204 Node
+  tests of the workflow scripts pass.
 
 ## 2026-12-20 (later) — Local rehearsal of the integration jobs
 

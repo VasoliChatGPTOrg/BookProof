@@ -58,7 +58,12 @@ public sealed partial class WorkflowTests
     }
 
     // #696. A skipped optional ancestor must not suppress checks after the direct gates pass.
+    // #696, run 2370 (53086bd17): every module was already verified, the unused module waves were skipped, and the
+    // implicit success() check skipped the inter-module and macOS module tests, so cleanup and the analyzers never
+    // started although the module composition had passed. Both jobs carry the explicit guard.
     [ Theory ]
+    [ InlineData( "intermodule-tests", "module-builds" ) ]
+    [ InlineData( "module-macos", "module-builds" ) ]
     [ InlineData( "linux-checks", "prebuild-quality" ) ]
     [ InlineData( "gui-linux", "prebuild-quality" ) ]
     [ InlineData( "macos-checks", "prebuild-quality" ) ]

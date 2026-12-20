@@ -672,7 +672,9 @@ jobs:
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
     needs: [prepare, module-builds]
-    if: inputs.run_integration && needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success'
+    # A run whose modules were all verified earlier skips the unused module waves. Without an explicit status guard the
+    # implicit success() check then skips this required job and everything after it (#696, run 2370).
+    if: ${{ !cancelled() && inputs.run_integration && needs.prepare.result == 'success' && needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -842,7 +844,8 @@ jobs:
   module-macos:
     name: Module package tests (macOS · ${{ matrix.module }})
     needs: [prepare, module-builds]
-    if: inputs.run_integration && needs.prepare.outputs.has_macos_module_tests == 'true'
+    # The same explicit guard as the inter-module tests: skipped module waves must not skip this job (#696, run 2370).
+    if: ${{ !cancelled() && inputs.run_integration && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
