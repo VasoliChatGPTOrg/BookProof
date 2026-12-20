@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
             var saved = studio.State.AutomationPlan;
             var original = studio.Session;
             var read = new TaskCompletionSource<ImmutableArray<byte>>( TaskCreationOptions.RunContinuationsAsynchronously );
-            CancellationToken token = CancellationToken.None;
+            var token = CancellationToken.None;
             studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( "late.bpautomation" );
             studio.Files.ReadResource = ( _, cancellation ) =>
             {

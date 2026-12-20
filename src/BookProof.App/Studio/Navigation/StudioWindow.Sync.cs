@@ -9,11 +9,11 @@ public sealed partial class StudioWindow
 
     private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
-    // An explicit backing field: the constructor reads this property, and the inspection treats a `field`-backed
-    // property as unassigned there.
-    private SyncControls? _alignmentMenu;
+    private SyncControls AlignmentMenu => field ??= new( new SyncControlsHost( this ), UiText.Lookup );
 
-    private SyncControls AlignmentMenu => _alignmentMenu ??= new( new SyncControlsHost( this ), UiText.Lookup );
+    // The synchronization button of the status bar; the constructor asks through this method for the same reason as
+    // it does through DefaultStyleGallery.
+    private Button SyncStatusButton() => AlignmentMenu.StatusButton();
 
     private sealed class SyncControlsHost( StudioWindow window ) : ISyncControlsHost
     {

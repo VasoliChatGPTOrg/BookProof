@@ -103,7 +103,7 @@ public sealed partial class StudioWindow : Window
         ConfigureRibbonTitleBar();
         _navigation = new( _names, new ChangesPanel( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null ) );
         _document = new( _names, this );
-        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), Galleries.BuildStyles( BookStyles.Defaults ) );
+        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), DefaultStyleGallery() );
         _validation = new( _names );
         _sourceDiagnostics = new( _names, row => TrackStarted( NavigateSourceDiagnosticAsync( row ) ) );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow : Window
             FindingsText.ValidationPending,
             Announcer.Region,
             // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
-            Row( AlignmentMenu.StatusButton() ),
+            Row( SyncStatusButton() ),
             WorkStatus() );
         Track( "validation", _status.ValidationStatus );
         _status.SaveState.Bind( TextBlock.TextProperty, SaveLabel.GetObservable( TextBlock.TextProperty ) );

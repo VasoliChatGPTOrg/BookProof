@@ -16,7 +16,7 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         var directory = Directory.CreateTempSubdirectory( "bookproof-rules-" ).FullName;
         var path = Path.Combine( directory, "rules" + TransformRuleFile.FileExtension );
-        studio.Files.SavePath = ( name, pattern ) => Task.FromResult<string?>( name == FilePatterns.TransformRulesFileName && pattern == "*.bprules" ? path : null );
+        studio.Files.SavePath = ( name, pattern ) => Task.FromResult( name == FilePatterns.TransformRulesFileName && pattern == "*.bprules" ? path : null );
         studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.bprules" ) ? path : null );
 
         var ( text, closing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );

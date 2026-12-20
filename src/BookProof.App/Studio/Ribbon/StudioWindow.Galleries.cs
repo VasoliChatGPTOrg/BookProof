@@ -5,11 +5,11 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    // An explicit backing field: the constructor reads this property, and the inspection treats a `field`-backed
-    // property as unassigned there.
-    private FormattingGallery? _galleries;
+    private FormattingGallery Galleries => field ??= new( FormattingAdapter, DesignWorkflows, Events );
 
-    private FormattingGallery Galleries => _galleries ??= new( FormattingAdapter, DesignWorkflows, Events );
+    // The style gallery of a window without a book. The constructor asks through this method: the inspection reports
+    // a `field`-backed property that a constructor reads directly as unassigned (CS8602 only there).
+    private StyleGalleryPresentation DefaultStyleGallery() => Galleries.BuildStyles( BookStyles.Defaults );
 
     // The block choice names each element as a reader knows it; the command still receives the tag.
     private readonly ComboBox _homeBlock = new()
