@@ -31,22 +31,14 @@ internal sealed partial class GuiSuite
                 Check( !canSet );
                 return Task.FromResult<FootnoteEdit?>( new( "1", "Note" ) );
             };
-            Execute( studio, "insert-footnote" );
-            Check( buffer.Draft == before );
-            studio.Session.ChangeValidationProfile( profile );
-            var entered = new TaskCompletionSource();
-            var choice = new TaskCompletionSource<FootnoteEdit?>();
-            studio.DialogAnswers.Footnote = ( _, _ ) =>
-            {
-                entered.SetResult();
-                return choice.Task;
-            };
-            var editing = studio.ExecuteAsync( "insert-footnote" );
-            Pump( entered.Task );
+            RestrictedCommandKeepsDraft( studio, "insert-footnote", buffer, before, profile );
+            var held = new HeldAnswer<FootnoteEdit>();
+            studio.DialogAnswers.Footnote = ( _, _ ) => held.Ask();
+            var editing = held.Show( studio, "insert-footnote" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var newer = other.Draft + "<!-- newer unrelated draft -->";
             studio.Session.UpdateDraft( other, newer );
-            choice.SetResult( new( "1", "Note" ) );
+            held.Close( new( "1", "Note" ) );
             Pump( editing );
             // #678. The stale-context refusal now belongs to the shared note workflow.
             Check( buffer.Draft == before && other.Draft == newer && studio.GlobalStatus.Text == RichContentText.FootnoteEditContextChanged );
@@ -86,10 +78,7 @@ internal sealed partial class GuiSuite
             Check( !target.Existing && canSet );
             return Task.FromResult<FootnoteEdit?>( new( "[1]", "First note" ) );
         };
-        Execute( studio, "insert-footnote" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        var created = buffer.Draft;
-        var xml = XDocument.Parse( created );
+        var ( buffer, created, xml ) = ExecuteOnLinkBook( studio, "insert-footnote" );
         Check( xml.Descendants().Any( element => element.Attribute( "role" )?.Value == "doc-footnote" ), studio.GlobalStatus.Text ?? "Footnote was not inserted" );
         Check( buffer is { Modified: false, Error: null } );
         studio.DialogAnswers.Footnote = ( target, _ ) =>
@@ -98,15 +87,12 @@ internal sealed partial class GuiSuite
             return Task.FromResult<FootnoteEdit?>( new( "[2]", "Updated note", "return" ) );
         };
         Execute( studio, "insert-footnote" );
-        var updated = buffer.Draft;
-        xml = XDocument.Parse( updated );
+        ( var updated, xml ) = ParsedDraft( buffer );
         Check( xml.Descendants().Single( element => element.Attribute( "role" )?.Value == "doc-noteref" ).Value == "[2]" );
         Check( xml.Descendants().Single( element => element.Attribute( "role" )?.Value == "doc-footnote" ).Value == "Updated notereturn" );
-        Check( GuiListElement( xml, "mark" ).Name.LocalName == "strong" && GuiListElement( xml, "old" ).Attribute( "href" )?.Value == "#a" );
-        Execute( studio, "undo" );
-        Check( buffer.Draft == created );
-        Execute( studio, "redo", "view-split" );
-        Check( buffer.Draft == updated && Preserved( original, baseline ) );
+        Check( KeepsEmphasisAndOldLink( xml ) );
+        UndoThenRedoInSplit( studio, buffer, created, updated );
+        Check( Preserved( original, baseline ) );
         Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == updated );
         studio.CloseTestSession();
     }

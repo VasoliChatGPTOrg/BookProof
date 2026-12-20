@@ -5,6 +5,28 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the Design structure checks: the navigation book with markup appended to one document, opened as the revision and
+    // shown in Design; returns the window and the new source. One owner for the steps, required by the duplicate-code gate
+    // (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private ( StudioWindow Studio, string Source ) OpenDesignWithBody( string path, string markup )
+    {
+        var revision = NavigationBook();
+        var source = AppendToBody( revision, path, markup );
+        var studio = OpenRevision( revision );
+        Execute( studio, "current-html", "view-design" );
+        return ( studio, source );
+    }
+
+    // Shared by the Design structure checks: markup placed at the end of a document's body before the book is opened; returns the
+    // new source. One owner for the two steps, required by the duplicate-code gate (CodeMetrics clones); owner request
+    // 2026-12-06 to refactor instead of extending the test clone list.
+    private static string AppendToBody( Book book, string path, string markup )
+    {
+        var source = book.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
+        Pump( book.ReplaceDocumentSourceAsync( path, source ) );
+        return source;
+    }
+
     private void DesignStructure()
     {
         Test( "Unsupported Design content opens its current Code location after another paragraph changes",
@@ -15,14 +37,9 @@ internal sealed partial class GuiSuite
                 <p id="before-widget">Text before the widget.</p>
                 <widget id="book-widget" data-proof="preserve">Unrendered widget content</widget>
                 """;
-            var revision = NavigationBook();
-            var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
-            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenRevision( revision );
-            Execute( studio, "current-html", "view-design" );
+            var ( studio, source ) = OpenDesignWithBody( path, markup );
             var buffer = studio.Session.Open( BookSide.Revision, path );
-            var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( other, "<html" );
+            var other = WriteDraft( studio, "nav.xhtml", "<html" );
             var paragraph = DesignParagraphWithId( studio, "before-widget" );
             paragraph.OpenEditor( 0, 0 );
             paragraph.Editor.Text += " Extra text changes the following source offset.";
@@ -51,8 +68,7 @@ internal sealed partial class GuiSuite
             const string path = "book.xhtml";
             const string markup = """<p id="proofing-text" style="font-size: 30px; color: #345678; text-align: right">Proofing <em>emphasis</em></p>""";
             var book = NavigationBook();
-            var source = book.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
-            Pump( book.ReplaceDocumentSourceAsync( path, source ) );
+            var source = AppendToBody( book, path, markup );
             var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, path );
 
@@ -109,8 +125,7 @@ internal sealed partial class GuiSuite
                 """;
             var revision = NavigationBook();
             revision.Resources[ "pictures/diagram.png" ] = [ .. Convert.FromBase64String( png ) ];
-            var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
-            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
+            var source = AppendToBody( revision, path, markup );
             var studio = OpenRevision( revision );
             Execute( studio, "current-html", "view-design", "continuous" );
 
@@ -157,11 +172,7 @@ internal sealed partial class GuiSuite
                 <p id="css-hidden" style="display: none">Hidden paragraph</p>
                 <script>document.getElementById('css-subset').textContent = 'Altered text';</script>
                 """;
-            var revision = NavigationBook();
-            var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
-            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenRevision( revision );
-            Execute( studio, "current-html", "view-design" );
+            var ( studio, source ) = OpenDesignWithBody( path, markup );
 
             var paragraphs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ToArray();
             var shown = paragraphs.Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "css-subset" } );

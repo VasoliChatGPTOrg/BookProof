@@ -4,6 +4,17 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the pending overview checks: the first document and the stylesheet opened in that order, with the document's draft
+    // extended. One owner for the three steps, required by the duplicate-code gate (CodeMetrics clones); owner request
+    // 2026-12-06 to refactor instead of extending the test clone list.
+    private static ( SourceBuffer First, SourceBuffer Stylesheet ) OpenBookAndStylesheetDrafts( StudioWindow studio, string suffix )
+    {
+        var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
+        studio.Session.UpdateDraft( first, first.Draft + suffix );
+        return ( first, css );
+    }
+
     // #651. Keep the project status checks against the same localized keys now owned by Shell.
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void PendingChangeStates()
@@ -71,9 +82,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, StylesheetNavigationBook() ) );
             var baseline = Snapshot( studio.Session.Project.After! );
-            var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
-            studio.Session.UpdateDraft( first, first.Draft + "<!-- XHTML draft -->" );
+            var ( first, css ) = OpenBookAndStylesheetDrafts( studio, "<!-- XHTML draft -->" );
             studio.Session.UpdateDraft( css, css.Draft + " /* CSS draft */" );
             var sourceDraft = first.Draft;
             var styleDraft = css.Draft;
@@ -122,9 +131,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( StylesheetNavigationBook() );
-            var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
-            studio.Session.UpdateDraft( first, first.Draft + "<!-- pending -->" );
+            var ( first, css ) = OpenBookAndStylesheetDrafts( studio, "<!-- pending -->" );
             studio.Session.UpdateDraft( css, "p {\ncontent: \"unfinished\n}" );
             var dialog = Track( new DialogViewWindow( new PendingDraftsDialog( studio.Session.CaptureChanges(), first.Path ) ) );
             var shown = dialog.ShowDialog<PendingDraftChoice?>( studio );

@@ -10,10 +10,8 @@ internal sealed partial class GuiSuite
         Test( "Batch preview reports only filtered files and cancellation changes no decisions or history",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
-            Find<TextBox>( studio, "StudioChangeSearch" ).Text = "book.xhtml";
-            Dispatcher.UIThread.RunJobs();
+            var ( studio, original, revision ) = OpenReviewComparison();
+            SearchChanges( studio, "book.xhtml" );
             var inspected = false;
             studio.DialogAnswers.ReviewBatch = request =>
             {
@@ -25,8 +23,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "accept-visible" );
             Check( inspected && studio.Session.Project.Reviewed.Count == 0 && !studio.Session.CanUndo, "Cancellation recorded decisions or history" );
-            Find<TextBox>( studio, "StudioChangeSearch" ).Text = "no matching XHTML path";
-            Dispatcher.UIThread.RunJobs();
+            SearchChanges( studio, "no matching XHTML path" );
             studio.DialogAnswers.ReviewBatch = request =>
             {
                 var preview = request.Preview;
@@ -43,10 +40,8 @@ internal sealed partial class GuiSuite
         Test( "Accepting visible file hunks is one decision Undo and Redo without replacing either book",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
-            Find<TextBox>( studio, "StudioChangeSearch" ).Text = "book.xhtml";
-            Dispatcher.UIThread.RunJobs();
+            var ( studio, original, revision ) = OpenReviewComparison();
+            SearchChanges( studio, "book.xhtml" );
             var selected = ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem!;
             var originalBytes = Snapshot( original );
             var revisionBytes = Snapshot( revision );
@@ -69,8 +64,7 @@ internal sealed partial class GuiSuite
         Test( "A changed batch filter invalidates approval and a pending correction cannot be discarded by a batch",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
+            var ( studio, original, revision ) = OpenReviewComparison();
             studio.DialogAnswers.ReviewBatch = _ =>
             {
                 Find<TextBox>( studio, "StudioChangeSearch" ).Text = "second.xhtml";
@@ -95,8 +89,7 @@ internal sealed partial class GuiSuite
         Test( "Committed batch review excludes and preserves invalid source drafts",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
+            var ( studio, original, revision ) = OpenReviewComparison();
             var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             studio.DialogAnswers.ReviewBatch = request =>
@@ -119,8 +112,7 @@ internal sealed partial class GuiSuite
                 foreach ( var language in new[] { "en", "sr-Latn" } )
                 {
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                    var ( original, revision ) = ReviewBooks();
-                    var studio = OpenComparison( original, revision );
+                    var ( studio, original, revision ) = OpenReviewComparison();
                     var comparison = ComparisonEngine.Compare( original, revision, studio.Session.Project.Options );
                     var preview = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
                     var dialog = Track( new DialogViewWindow( new ReviewBatchDialog( new( preview, ReviewText.AllChangesFilter, 0 ) ) )
@@ -133,12 +125,9 @@ internal sealed partial class GuiSuite
                     var ( actions, buttons ) = ShellActions( dialog );
                     Check( actions.HorizontalAlignment == HorizontalAlignment.Right && buttons[ ^ 1 ].Name == "ReviewBatchAccept" && buttons[ ^ 2 ].IsCancel,
                         "The batch preview does not end with Cancel and its approval at the right" );
-                    foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
+                    foreach ( var theme in LightAndDarkThemes )
                     {
-                        StudioAppearance.Show( theme );
-                        Dispatcher.UIThread.RunJobs();
-                        dialog.UpdateLayout();
-                        using var frame = dialog.CaptureRenderedFrame();
+                        using var frame = RenderInTheme( dialog, theme );
                         Check( frame is not null && dialog.Width == 680, "The themed batch preview ignored its explicit geometry" );
                     }
 
