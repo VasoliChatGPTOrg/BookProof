@@ -65,6 +65,9 @@ packages' own license files ship under `licenses/` in every desktop package.
   fontconfig-free `SkiaSharp.NativeAssets.Linux.NoDependencies`; both are pinned to 4.159.0 and both contain
   `libSkiaSharp.so`. The published `linux-x64` application carries the fontconfig build, identical to the file in
   `SkiaSharp.NativeAssets.Linux` 4.159.0, which is why Linux packages need fontconfig.
+  The PdfEvidence test project lists the fontconfig-free package at 4.151.1, the release its module compiles against:
+  PDFtoImage alone brings the 4.150.1 library, which SkiaSharp 4.151.1 refuses to load, so the module's own tests
+  could not render a page on Linux (#686). That reference reaches no distributed package.
 - **Transitive packages owned by their parents.** Tmds.DBus.Protocol (Avalonia.FreeDesktop) and the
   `System.*` and `Microsoft.CodeAnalysis.Analyzers` packages of the netstandard2.0 generators resolve to the versions
   their parents were built and tested with. The report lists their newer releases for review.

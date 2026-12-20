@@ -7,7 +7,9 @@ namespace Vipl.BookProof.References.Tests;
 /// Issue #686 ("Implement scan rectangle evidence"; docs/design/reference-coordinates.md, "Scan rectangle evidence (#686)"): a label read
 /// by OCR records the rectangle of the page image where its exact text stands, as fractions of the page, from the boxes of its words. It is
 /// recorded only where that text stands at one place, kept in the label's provenance from version 5 of the reference systems entry, and
-/// given to the scan view when the label is shown. A page with a text layer of its own has no word boxes and records none.
+/// given to the scan view when the label is shown. A page with a text layer of its own has no word boxes: its labels record the rectangle
+/// the scan's reader measures for their text (the follow-up of the same section, "labels read from a text layer"), under the same rule
+/// of one place, and none where no reader is given.
 /// </summary>
 public sealed partial class ReferenceSuite
 {
@@ -68,8 +70,18 @@ public sealed partial class ReferenceSuite
         Assert.All( workbench.Rows( KantA.Id ),
             row => Assert.Equal( row.State.Coordinate.Id == read.Id, row.Text.Contains( ReferenceUiText.SourceCoordinatesRegion, StringComparison.Ordinal ) ) );
 
+        Assert.Equal( ( 1, KantA19Region ), await ShownOnScan( session, workbench, read.Id ) );
+
+        var imported = session.Project.References.Coordinates;
+        await workbench.ImportAsync( KantA.Id, ct: ct );
+        Assert.Equal( imported, session.Project.References.Coordinates );
+    }
+
+    /// <summary>The scan page and the rectangle the workbench gives its host when the label is shown.</summary>
+    private static async Task<( int Page, ReferenceScanRegion? Region )> ShownOnScan( EditingSession session, SourceCoordinateWorkbench workbench, Guid label )
+    {
         ( int Page, ReferenceScanRegion? Region ) shown = default;
-        await workbench.ShowAsync( read.Id,
+        await workbench.ShowAsync( label,
             () => session,
             ( page, region ) =>
         {
@@ -77,9 +89,86 @@ public sealed partial class ReferenceSuite
             return Task.CompletedTask;
         },
             ( _, _, _ ) => Task.FromResult( true ) );
-        Assert.Equal( ( 1, KantA19Region ), shown );
+        return shown;
+    }
 
+    /// <summary>A reader of the scan's own text that notes the runs it is asked for and answers each with <paramref name="answer"/>.</summary>
+    private static ScanTextMeasure Measuring( List<( int Page, int Start, string Text )> asked, Func<( int Page, int Start, string Text ), ReferenceScanRegion?> answer ) => ( runs, _ ) =>
+    {
+        asked.AddRange( runs );
+        return Task.FromResult<ImmutableArray<ReferenceScanRegion?>>( [ .. runs.Select( answer ) ] );
+    };
+
+    // #686 (reference-coordinates.md, "Scan rectangle evidence (#686)", labels read from a text layer). Only a marker without a rectangle
+    // whose exact text stands at one place of its page's own text is given to the reader, as the page, the start and the text of that
+    // run; the answer is kept to the stored decimals. A text that is repeated, missing or only part of a longer number, a page without
+    // text or beyond the scan, a marker without evidence and one OCR already located are not asked about, and an answer that is empty,
+    // absent or not one rectangle for each run records nothing: none is guessed.
+    [ Fact( DisplayName = "A marker read from a text layer gets the rectangle the scan's reader measures only where its exact text stands at one place" ) ]
+    public async Task TextLayerMarkerRegion()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        PdfTextLayer text = new( [ "12\nA 19 B 33 Die Logik.", "A 20 steht hier, A 20 auch.", "13\nA 21 und A 215.", "" ] );
+        ScanMarker read = new( KantA.Id, 1, Label( "19" ), ReferenceCertainty.Observed )
+        {
+            Evidence = "A 19"
+        };
+        ImmutableArray<ScanMarker> markers = [ read,
+            OnPage( 2, "A 20" ),
+            OnPage( 3, "A 21" ),
+            OnPage( 3, "A 22" ),
+            OnPage( 3, "A 2" ),
+            OnPage( 4, "A 19" ),
+            OnPage( 5, "A 19" ),
+            new( KantA.Id, 1, Label( "20" ), ReferenceCertainty.Inferred ),
+            read with
+                {
+                    Region = KantA19Region
+                } ];
+
+        List<( int Page, int Start, string Text )> asked = [];
+        var located = await ScanMarkerRegions.LocateInTextAsync( markers,
+            text,
+            Measuring( asked, run => run.Page == 1 ? new( 0.12345678, 0.2, 0.3000049, 0.05 ) : new( 0.5, 0.5, 0, 0.1 ) ),
+            ct );
+        Assert.Equal( [ ( 1, 3, "A 19" ), ( 3, 3, "A 21" ) ], asked );
+        Assert.Equal( [ new( 0.1235, 0.2, 0.3, 0.05 ), null, null, null, null, null, null, null, KantA19Region ], located.Select( marker => marker.Region ) );
+        Assert.Equal( markers.Select( marker => ( marker.PdfPage, marker.Label, marker.Evidence ) ),
+            located.Select( marker => ( marker.PdfPage, marker.Label, marker.Evidence ) ) );
+
+        Assert.Equal( markers, await ScanMarkerRegions.LocateInTextAsync( markers, text, Measuring( [], _ => null ), ct ) );
+        Assert.Equal( markers, await ScanMarkerRegions.LocateInTextAsync( markers, text, ( _, _ ) => Task.FromResult<ImmutableArray<ReferenceScanRegion?>>( [ KantA19Region ] ), ct ) );
+        return;
+
+        ScanMarker OnPage( int page, string evidence ) => read with
+        {
+            PdfPage = page,
+            Evidence = evidence
+        };
+    }
+
+    // #686 (the same section). Import asks the scan's reader only about the label of a page with text of its own and keeps its answer in
+    // that label's provenance, beside the rectangle OCR's word boxes give the label of the page OCR read; both rows state the rectangle,
+    // the label is shown with it on its scan page, and importing again adds nothing.
+    [ Fact( DisplayName = "Scan import records the rectangle of a label read from the scan's own text layer beside the one OCR read" ) ]
+    public async Task TextLayerImportRecordsRegion()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        ReferenceScanRegion measured = new( 0.25, 0.125, 0.05, 0.02 );
+        List<( int Page, int Start, string Text )> asked = [];
+        var ( session, workbench ) = await OcrWorkbench( new( [ "", .. KantScan.Pages[ 1 .. ] ] ), KantFirstPageOcr( laidOut: true ), Measuring( asked, _ => measured ) );
+        await workbench.ImportAsync( KantA.Id, ct: ct );
+
+        Assert.Equal( [ ( 2, 3, "A 34l" ) ], asked );
         var imported = session.Project.References.Coordinates;
+        Assert.Equal( [ ( 1, KantA19Region ), ( 2, measured ) ],
+            imported
+                .OrderBy( coordinate => coordinate.Provenance!.PdfPage )
+                .Select( coordinate => ( coordinate.Provenance!.PdfPage, coordinate.Provenance.Region ) ) );
+        Assert.All( workbench.Rows( KantA.Id ), row => Assert.Contains( ReferenceUiText.SourceCoordinatesRegion, row.Text, StringComparison.Ordinal ) );
+
+        Assert.Equal( ( 2, measured ), await ShownOnScan( session, workbench, imported.Single( coordinate => coordinate.Provenance is { PdfPage: 2 } ).Id ) );
+
         await workbench.ImportAsync( KantA.Id, ct: ct );
         Assert.Equal( imported, session.Project.References.Coordinates );
     }

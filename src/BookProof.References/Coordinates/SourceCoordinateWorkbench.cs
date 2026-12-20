@@ -37,6 +37,12 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// </summary>
     public ScanOcrSource? Ocr { get; init; }
 
+    /// <summary>
+    /// Where runs of the scan's own text stand on their pages (#686), or null when the scan's reader cannot tell: then a label read
+    /// from a text layer is imported without the rectangle of its evidence, as before.
+    /// </summary>
+    public ScanTextMeasure? TextRegions { get; init; }
+
     /// <summary>The editor caret a label can be added at (#686), or null when no document's text had the caret.</summary>
     public ReferenceCaret? Caret { get; init; }
 
@@ -149,7 +155,9 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// Reads the scheme's markers from the text layer and places them off the UI thread, then commits them as one step against the library
     /// they were prepared from. Pages without a text layer are read by OCR in <paramref name="ocrLanguages"/> (Tesseract codes; null for
     /// <see cref="OcrLanguages"/>): a list that is not Tesseract codes, or one that names a language the engine has no trained data for,
-    /// refuses the import, and without languages those pages stay unread and the status says so.
+    /// refuses the import, and without languages those pages stay unread and the status says so. Each marker is imported with the
+    /// rectangle of its evidence on the scan page where that is known: from OCR's word boxes, or from <see cref="TextRegions"/> on a
+    /// page with text of its own.
     /// </summary>
     public async Task<string> ImportAsync( string scheme, string? ocrLanguages = null, CancellationToken ct = default )
     {
@@ -168,13 +176,8 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
         var current = Library;
         var source = ReferenceCapture.SourceTitled( current, scanName ) ?? definition.Source;
-        var result = await Task.Run( () => ReferenceCapture.Import( current,
-            revision,
-            ScanMarkerRegions.Locate( ScanMarkerReader.Read( layer, definition, ct ).Markers, recognized ),
-            scan,
-            source,
-            ct ),
-            ct );
+        var markers = await MarkersAsync( layer, recognized, definition, ct );
+        var result = await Task.Run( () => ReferenceCapture.Import( current, revision, markers, scan, source, ct ), ct );
         return Commit( current,
             result.Library,
             () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesImported,
@@ -185,6 +188,16 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
                 result.Count( ScanMarkerOutcome.Conflict ),
                 result.Markers.Count( marker => marker.Outcome == ScanMarkerOutcome.Added && marker.Placement != ScanMarkerPlacementStatus.Placed ) )
                 + ( ocrStatus.Length > 0 ? " " + ocrStatus : "" ) );
+    }
+
+    /// <summary>
+    /// The scheme's markers in the text read, each with the rectangle of its evidence where it is known: from the word boxes of a page
+    /// OCR read, or from <see cref="TextRegions"/> on a page with text of its own.
+    /// </summary>
+    private async Task<ImmutableArray<ScanMarker>> MarkersAsync( PdfTextLayer layer, ImmutableArray<OcrPage?> recognized, ReferenceScheme scheme, CancellationToken ct )
+    {
+        var markers = await Task.Run( () => ScanMarkerRegions.Locate( ScanMarkerReader.Read( layer, scheme, ct ).Markers, recognized ), ct );
+        return text is null || TextRegions is null ? markers : await ScanMarkerRegions.LocateInTextAsync( markers, text, TextRegions, ct );
     }
 
     /// <summary>

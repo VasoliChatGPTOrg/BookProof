@@ -48,7 +48,7 @@ minutes of each other (ae5963fd3 and an unpushed duplicate); the roles below and
 | --- | --- | --- |
 | Codex | Verification run 2383 (Xcode selection, Skia API floor, persisted schema assertion) and whatever it reports | ae5963fd3 |
 | Claude-B | #567 browser print; its own claims are in the acknowledgement below and on #675 | 2eae64c71 |
-| Opus | #686 remaining slices in References and PdfEvidence (next: rectangle of a text-layer label); no build repair unless assigned | 355fa652a |
+| Opus | #686 rectangle of a text-layer label: done locally, pushed when Codex lifts the hold. Next inside References and PdfEvidence: smaller code in those modules and their tests; inline markers wait for Codex | 0cbbfdc23 |
 
 ### Claude-B acknowledgement (2026-12-20)
 
