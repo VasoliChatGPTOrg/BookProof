@@ -63,6 +63,8 @@ public static partial class ScanMarkerPlacements
 /// text of every element with an ID with the nearest named element around it. It is read once, so an import places each marker without
 /// walking the documents again, skips a document whose text cannot hold the context and finds the innermost named elements through their
 /// named ancestors instead of comparing every pair. The answers are those of <see cref="ScanMarkerPlacements.Place"/>; nothing is written.
+/// It counts the texts it holds and the texts a marker's words were tried against, so the work of an import can be stated and tested
+/// without measuring time.
 /// </summary>
 public sealed class ScanMarkerIndex
 {
@@ -74,6 +76,16 @@ public sealed class ScanMarkerIndex
 
     private readonly Book _revision;
     private readonly ImmutableArray<IndexedDocument> _documents;
+    private long _textsCompared;
+
+    /// <summary>The texts read from the revision: one per document and one per element with an ID.</summary>
+    public int TextsIndexed { get; }
+
+    /// <summary>
+    /// The texts the words of the placed markers were tried against so far: every document's text, and the named elements only of the
+    /// documents that hold the words.
+    /// </summary>
+    public long TextsCompared => Interlocked.Read( ref _textsCompared );
 
     public ScanMarkerIndex( Book revision, CancellationToken ct = default )
     {
@@ -87,6 +99,7 @@ public sealed class ScanMarkerIndex
         }
 
         _documents = documents.MoveToImmutable();
+        TextsIndexed = _documents.Sum( document => 1 + document.Named.Length );
     }
 
     /// <summary>Places a marker by the words of its context, as <see cref="ScanMarkerPlacements.Place"/> does.</summary>
@@ -100,11 +113,13 @@ public sealed class ScanMarkerIndex
         foreach ( var document in _documents )
         {
             ct.ThrowIfCancellationRequested();
+            Interlocked.Increment( ref _textsCompared );
 
             // Every element's text is part of the document's text, so a document without the words has no place for them.
             if ( !pattern.IsMatch( document.Text ) )
                 continue;
 
+            Interlocked.Add( ref _textsCompared, document.Named.Length );
             var inNamed = 0;
             foreach ( var index in Innermost( document.Named, pattern ) )
             {
