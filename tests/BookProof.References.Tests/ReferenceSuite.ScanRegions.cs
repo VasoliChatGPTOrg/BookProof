@@ -106,7 +106,8 @@ public sealed partial class ReferenceSuite
                     } )
             };
             var ( session, path, json ) = await SavedLocatorEntry( library, directory, "region" );
-            Assert.True( ReferenceSystemLibrary.CurrentVersion == 5 && json.ReplaceLineEndings( "\n" ).Contains(
+            Assert.Contains( "\"schemaVersion\": 5,", json, StringComparison.Ordinal );
+            Assert.True( json.ReplaceLineEndings( "\n" ).Contains(
                 "\"region\": {\n          \"left\": 0.1,\n          \"top\": 0.2,\n          \"width\": 0.035,\n          \"height\": 0.05\n        }", StringComparison.Ordinal ),
                 "The rectangle was not written as the four fractions of version 5" );
             await EarlierEntryMigrates( session, directory, plain, ReferenceSystemLibrary.IdentifierVersion );
