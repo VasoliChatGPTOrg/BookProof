@@ -1030,4 +1030,19 @@
   <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
     <value>Језици за OCR нису наведени, па стране без текстуалног слоја нису прочитане.</value>
   </data>
+  <data name="SourceCoordinatesAssignAtCaret" xml:space="preserve">
+    <value>Додај код курсора</value>
+  </data>
+  <data name="SourceCoordinatesImportRevisionPageMarkers" xml:space="preserve">
+    <value>Преузми ознаке страна ревизије</value>
+  </data>
+  <data name="SourceCoordinatesImportOriginalPageMarkers" xml:space="preserve">
+    <value>Преузми ознаке страна оригинала</value>
+  </data>
+  <data name="SourceCoordinatesNoCaret" xml:space="preserve">
+    <value>Поставите курсор у текст документа у Коду или Дизајну, па поново отворите координате извора.</value>
+  </data>
+  <data name="SourceCoordinatesOriginalSide" xml:space="preserve">
+    <value>у оригиналу</value>
+  </data>
 </root>

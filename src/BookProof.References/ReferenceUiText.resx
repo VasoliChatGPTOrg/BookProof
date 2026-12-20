@@ -1029,4 +1029,19 @@
   <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
     <value>No OCR languages are given, so pages without a text layer were not read.</value>
   </data>
+  <data name="SourceCoordinatesAssignAtCaret" xml:space="preserve">
+    <value>Add at the caret</value>
+  </data>
+  <data name="SourceCoordinatesImportRevisionPageMarkers" xml:space="preserve">
+    <value>Import the revision’s page markers</value>
+  </data>
+  <data name="SourceCoordinatesImportOriginalPageMarkers" xml:space="preserve">
+    <value>Import the original’s page markers</value>
+  </data>
+  <data name="SourceCoordinatesNoCaret" xml:space="preserve">
+    <value>Place the caret in a document’s text in Code or Design, then open the source coordinates again.</value>
+  </data>
+  <data name="SourceCoordinatesOriginalSide" xml:space="preserve">
+    <value>in the original</value>
+  </data>
 </root>

@@ -7,7 +7,8 @@ public sealed partial class StudioWindow
     /// workbench, one Undo step per action, once the scan's text layer has been read; the scan is only read. The coordinate chosen to show
     /// opens its scan page and its anchored text in Code, while the book, scan and reference systems are those it was chosen from.
     /// Pages without a text layer are offered to OCR (#686): the scan's own bytes are rendered page by page off the UI thread, and the
-    /// languages the dialog starts from are those of the revision's declared language.
+    /// languages the dialog starts from are those of the revision's declared language. The dialog can add a label at the caret the
+    /// active document has when it opens, on either side.
     /// </summary>
     private async Task ShowSourceCoordinatesAsync()
     {
@@ -19,6 +20,7 @@ public sealed partial class StudioWindow
         var pdf = session.Project.PdfContent;
         SourceCoordinateWorkbench workbench = new( session, scan, session.Project.PdfName ?? PdfEvidenceText.PDFSource, ScanText.Text, session.Project.PdfPage )
         {
+            Caret = ReferenceCaretPlace(),
             Ocr = new( _runtime.ScanOcr,
                 ( page, ct ) => Task.Run( () => PdfRasterizer.PageImage( pdf, page, ScanOcrFallback.PageImageDpi ), ct ),
                 ScanOcrFallback.LanguagesFor( TextNormalization.BookLanguage( revision.Metadata ) ) )
@@ -38,8 +40,21 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>The caret of the active document as its editor shows it, in Code or Design; null when no document text has one.</summary>
+    private ReferenceCaret? ReferenceCaretPlace()
+    {
+        if ( ActiveBuffer is not { } buffer || ContentSelectionUnavailable() is not null )
+            return null;
+
+        var input = Selections.Peek();
+        return new( buffer.Side, buffer.Path, input.Source.Text, input.Range.Active );
+    }
+
     private Task<bool> RevealReferenceRangeAsync( ( string Path, int Offset, int Length ) place, Func<bool> current ) =>
-        RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, place.Path )
+        RevealReferenceRangeAsync( BookSide.Revision, place, current );
+
+    private Task<bool> RevealReferenceRangeAsync( BookSide side, ( string Path, int Offset, int Length ) place, Func<bool> current ) =>
+        RevealSourceRangeAsync( new DocumentLocation( side, place.Path )
         {
             SourceOffset = place.Offset
         }, place.Length, current );

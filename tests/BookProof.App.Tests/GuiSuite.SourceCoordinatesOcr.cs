@@ -40,27 +40,25 @@ internal sealed partial class GuiSuite
         var languages = Find<TextBox>( dialog, "SourceCoordinatesOcrLanguages" );
         var status = Find<TextBlock>( dialog, "SourceCoordinatesStatus" );
         Check( languages is { Text: "eng", IsEffectivelyVisible: true }, "The dialog does not ask for the OCR languages: " + languages.Text );
-        Find<TextBox>( dialog, "SourceCoordinatesSchemeName" ).Text = "Kant A";
-        Find<TextBox>( dialog, "SourceCoordinatesSchemePrefix" ).Text = "A";
-        Click( "SourceCoordinatesDefine" );
+        DefineCoordinateScheme( dialog, "Kant A", "A" );
         var history = session.HistoryCount;
 
         // A list that is not Tesseract codes is refused before anything is read or imported.
         languages.Text = "German";
-        Import();
+        ImportCoordinates( dialog );
         Check( status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable, "German" ) && engine.Requests.Count == 0 && session.HistoryCount == history,
             "An unreadable language list was not refused: " + status.Text );
 
         // Without languages the page stays unread, which the status states; the pages with a text layer are imported as before.
         languages.Text = "";
-        Import();
+        ImportCoordinates( dialog );
         Check( status.Text!.EndsWith( " " + ReferenceUiText.SourceCoordinatesOcrNoLanguages, StringComparison.Ordinal ) && engine.Requests.Count == 0 &&
             session.HistoryCount == history + 1 && Labels().SequenceEqual( [ "341" ] ),
             "Import without OCR languages did not leave the page unread: " + status.Text );
 
         // In the stated languages OCR reads the rendered page once, and its marker joins the imported ones as one more step.
         languages.Text = "deu+lat";
-        Import();
+        ImportCoordinates( dialog );
         Check( engine.Requests.SequenceEqual( [ ( true, "deu+lat" ) ] ) && session.HistoryCount == history + 2 &&
             status.Text!.EndsWith( " " + UiText.Format( ReferenceUiText.SourceCoordinatesOcrPages, 1, 0 ), StringComparison.Ordinal ),
             "OCR did not read the page without text in the stated languages: " + status.Text );
@@ -79,14 +77,6 @@ internal sealed partial class GuiSuite
         unavailable.Close();
         studio.CloseTestSession();
         return;
-
-        void Import()
-        {
-            Click( "SourceCoordinatesImport" );
-            Pump( () => ViewOf<SourceCoordinatesDialog>( dialog ).Importing );
-        }
-
-        void Click( string name ) => Find<Button>( dialog, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 
         string[] Labels() => [ .. session.Project.References.Coordinates.Select( coordinate => coordinate.Label.Values[ 0 ] ) ];
     } );

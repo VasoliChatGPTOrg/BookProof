@@ -192,12 +192,16 @@ read.
   a chosen scheme on the revision or the original, anchored after each marker, with the label as written as evidence; it adds nothing
   twice, confirms or reports a conflict at an occupied place, keeps unplaceable pages unplaced and reports labels the scheme cannot read.
   `SourceCoordinateWorkbench.AssignAtCaret` (either side, on the shown scan page) and `ImportPageMarkersAsync` commit them as one Undo
-  step; the dialog does not offer them yet.
+  step. The dialog offers both: the host gives the workbench the caret of the active document as its editor shows it when the command
+  runs (`ReferenceCaret`, Code or Design, either side), "Add at the caret" adds the written label there, and one import button for each
+  side whose text is loaded (`TextSides`) captures that side's page markers. Without a caret the status says where to place it. The
+  list shows the revision's labels and then the original's, marked "in the original", and "Show in scan and text" reveals a label in
+  the text of its own side.
 - **GUI**: the `source-coordinates` command (command search, a revision with a loaded scan) opens the Source coordinates dialog. It
   defines a scheme for the scan's edition (a prefix such as A or B, or no prefix for printed page numbers), imports the chosen
   scheme's markers off the UI thread, lists each coordinate with its certainty, other readings, PDF and printed page, misread
-  evidence and place, verifies, corrects and adds labels, and opens a coordinate on its scan page with its anchored text selected in
-  Code.
+  evidence and place, verifies, corrects and adds labels (on the scan page shown or at the editor caret), captures the page markers
+  the books carry, and opens a coordinate on its scan page with its anchored text selected in Code.
 
 
 ### OCR for image-only scans (#686)
@@ -376,15 +380,15 @@ step), and shows the selected match in its own pane or each source's target in i
 
 ## Follow-ups
 
-- **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page as
-  evidence, placing a coordinate at the editor caret, capture from page-break markers already in the book, OCR of a scan without
-  a text layer, and a docked panel instead of the dialog.
+- **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page shown
+  as evidence in the scan view, and a docked panel instead of the dialog. The caret, the page-break markers already in the book and
+  OCR of a scan without a text layer are covered under #686 (above).
 - **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, a persisted status choice, export from the
   browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
   exported markers back into coordinates (they are read as markers only).
-- **#609** (above). Not yet covered: placing coordinates on the original from the GUI (capture or the caret), confirming a
-  co-located label pair with one action, a docked comparison pane instead of the dialog, correspondences between locators of
-  different works (a commentary and its text), and comparing more than the three project sources.
+- **#609** (above). Not yet covered: a docked comparison pane instead of the dialog, and comparing more than the three project
+  sources. Placing coordinates on the original from the GUI (page markers and the caret), confirming a co-located label pair with one
+  action and parallels between works are covered under #686 (above).
 
 ## Verification
 

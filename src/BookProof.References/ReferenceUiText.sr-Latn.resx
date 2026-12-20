@@ -1029,4 +1029,19 @@
   <data name="SourceCoordinatesOcrNoLanguages" xml:space="preserve">
     <value>Jezici za OCR nisu navedeni, pa strane bez tekstualnog sloja nisu pročitane.</value>
   </data>
+  <data name="SourceCoordinatesAssignAtCaret" xml:space="preserve">
+    <value>Dodaj kod kursora</value>
+  </data>
+  <data name="SourceCoordinatesImportRevisionPageMarkers" xml:space="preserve">
+    <value>Preuzmi oznake strana revizije</value>
+  </data>
+  <data name="SourceCoordinatesImportOriginalPageMarkers" xml:space="preserve">
+    <value>Preuzmi oznake strana originala</value>
+  </data>
+  <data name="SourceCoordinatesNoCaret" xml:space="preserve">
+    <value>Postavite kursor u tekst dokumenta u Kodu ili Dizajnu, pa ponovo otvorite koordinate izvora.</value>
+  </data>
+  <data name="SourceCoordinatesOriginalSide" xml:space="preserve">
+    <value>u originalu</value>
+  </data>
 </root>

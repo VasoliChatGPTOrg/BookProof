@@ -93,7 +93,7 @@ public sealed partial class ReferenceSuite
             active = new( session.Project );
             return Task.CompletedTask;
         },
-            ( _, _ ) =>
+            ( _, _, _ ) =>
         {
             revealed = true;
             return Task.FromResult( true );
@@ -116,9 +116,9 @@ public sealed partial class ReferenceSuite
             session.ShowPdfPage( page );
             return Task.CompletedTask;
         },
-            ( place, current ) =>
+            ( side, place, current ) =>
         {
-            Assert.True( current() && place.Path == LocatorChapterOne && place.Length == target.Anchor!.Text.Length );
+            Assert.True( current() && side == BookSide.Revision && place.Path == LocatorChapterOne && place.Length == target.Anchor!.Text.Length );
             session.ChangeReferences( library, library with
             {
                 Coordinates = library.Coordinates.Remove( target )

@@ -15,6 +15,12 @@ public sealed record SourceCoordinateRow( ReferenceCoordinateState State, string
 public sealed record ScanOcrSource( IScanOcr Engine, Func<int, CancellationToken, Task<ImmutableArray<byte>?>> PageImage, string Languages );
 
 /// <summary>
+/// The place of the editor caret when the dialog opened (#686): the side and document it is in, that document's source as the editor
+/// shows it, and the caret's offset in it.
+/// </summary>
+public sealed record ReferenceCaret( BookSide Side, string Path, string Source, int Offset );
+
+/// <summary>
 /// The capture and verification operations of the source coordinates dialog (#607) on one session and one loaded scan. Every change is
 /// one <see cref="ReferenceProject.ChangeReferences"/> transaction against the library it was prepared from, so it is one Undo step and a
 /// stale library is refused; the scan bytes and its text layer are only read. Each operation answers with the status to show.
@@ -22,6 +28,7 @@ public sealed record ScanOcrSource( IScanOcr Engine, Func<int, CancellationToken
 public sealed class SourceCoordinateWorkbench( EditingSession session, string scan, string scanName, PdfTextLayer? text, int pdfPage )
 {
     private readonly Book? _revision = session.Project.After;
+    private readonly Book? _original = session.Project.Before;
     private readonly ImmutableArray<byte> _pdf = session.Project.PdfContent;
 
     /// <summary>
@@ -29,6 +36,12 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// that already has text keeps it.
     /// </summary>
     public ScanOcrSource? Ocr { get; init; }
+
+    /// <summary>The editor caret a label can be added at (#686), or null when no document's text had the caret.</summary>
+    public ReferenceCaret? Caret { get; init; }
+
+    /// <summary>The sides whose text is loaded, the revision first: the page markers each already carries can be captured.</summary>
+    public ImmutableArray<BookSide> TextSides => [ .. new[] { BookSide.Revision, BookSide.Original }.Where( side => BookOf( side ) is not null ) ];
 
     /// <summary>Whether Import reads pages of this scan by OCR (#686): the engine can run and at least one page has no text of its own.</summary>
     public bool ReadsByOcr => text is not null && Ocr is { Engine.IsAvailable: true } && text.Pages.Any( string.IsNullOrWhiteSpace );
@@ -38,12 +51,13 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     /// <summary>
     /// A page change can notify other editors and replace the chosen marker before text is revealed.
-    /// Each asynchronous step must still belong to the same view, revision, scan and reference library.
+    /// Each asynchronous step must still belong to the same view, books, scan and reference library. The anchored text is revealed on
+    /// the coordinate's own side: a label of the original (#686) is shown in the original, never looked up in the revision.
     /// </summary>
     public async Task<string?> ShowAsync( Guid id,
         Func<EditingSession?> currentSession,
         Func<int, Task> showPage,
-        Func<( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText )
+        Func<BookSide, ( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText )
     {
         var library = Library;
         var page = session.Project.PdfPage;
@@ -60,16 +74,18 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
         if ( coordinate.Anchor is not { } anchor )
             return Shown();
+        if ( ( coordinate.Side == BookSide.Original ? _original : _revision ) is not { } book )
+            return Stale();
 
-        var place = await Task.Run( () => CitationAnchors.SourceRange( _revision, anchor ) );
-        if ( !Current() || place is { } range && !await showText( range, Current ) )
+        var place = await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) );
+        if ( !Current() || place is { } range && !await showText( coordinate.Side, range, Current ) )
             return Stale();
         return Current() ? Shown() : Stale();
 
         string Shown() => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesShown, Format( coordinate.Scheme, coordinate.Label ), page );
 
         bool Current() => ReferenceEquals( currentSession(), session ) && ReferenceEquals( session.Project.After, _revision ) &&
-            session.Project.PdfContent == _pdf && ReferenceEquals( Library, library ) && session.Project.PdfPage == page;
+            ReferenceEquals( session.Project.Before, _original ) && session.Project.PdfContent == _pdf && ReferenceEquals( Library, library ) && session.Project.PdfPage == page;
 
         string? Stale() => ReferenceEquals( currentSession(), session ) ? ReferenceUiText.SourceCoordinatesContextChanged : null;
     }
@@ -82,13 +98,17 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
 
     private ReferenceSystemLibrary Library => session.Project.References;
 
-    /// <summary>The coordinates of a scheme in library order, described for the list.</summary>
+    /// <summary>
+    /// The coordinates of a scheme described for the list: those of the revision in library order, then those of the original when its
+    /// text is loaded (#686), each placed in the text of its own side.
+    /// </summary>
     public ImmutableArray<SourceCoordinateRow> Rows( string scheme )
     {
-        if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is not { } revision )
+        if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is null )
             return [];
 
-        return [ .. Library.Resolve( revision )
+        return [ .. TextSides
+            .SelectMany( side => Library.Resolve( BookOf( side )!, side ) )
             .Where( state => state.Coordinate.Scheme == scheme )
             .Select( state => new SourceCoordinateRow( state, Describe( definition, state ) ) ) ];
     }
@@ -186,6 +206,11 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     /// <summary>Adds a verified label on the scan page shown, without a place in the text; Import or a later placement locates it.</summary>
     public string Assign( string scheme, string written ) => Assign( scheme, written, BookSide.Revision, null,
         label => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAssigned, Format( scheme, label ), pdfPage ) );
+
+    /// <summary>Adds a verified label at <see cref="Caret"/> on the scan page shown, or says that no text had the caret.</summary>
+    public string AssignAtCaret( string scheme, string written ) => Caret is null
+        ? ReferenceUiText.SourceCoordinatesNoCaret
+        : AssignAtCaret( scheme, written, Caret.Side, Caret.Path, Caret.Source, Caret.Offset );
 
     /// <summary>
     /// Adds a verified label at the editor caret on the scan page shown (#686), anchored by the words after the caret in the innermost
@@ -286,14 +311,18 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     }
 
     /// <summary>
-    /// The label with its other readings, its certainty, the scan page and printed page it was read on with the exact text read when that
-    /// differs, and its place in the text.
+    /// The label with its other readings, its certainty, the original when it is a label of that side, the scan page and printed page
+    /// it was read on with the exact text read when that differs, and its place in the text.
     /// </summary>
     private string Describe( ReferenceScheme scheme, ReferenceCoordinateState state )
     {
         var coordinate = state.Coordinate;
         var provenance = coordinate.Provenance;
         List<string> parts = [ scheme.Format( coordinate.Label ), Certainty( provenance ) ];
+        if ( coordinate.Side == BookSide.Original )
+        {
+            parts.Add( ReferenceUiText.SourceCoordinatesOriginalSide );
+        }
         if ( state.Uncertain )
         {
             parts.Add( ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAlso, string.Join( ", ", coordinate.Alternatives.Select( scheme.Format ) ) ) );

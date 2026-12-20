@@ -24,6 +24,27 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late morning) — #686: caret labels, page markers and the original's labels in the dialog
+
+- **What was missing.** `SourceCoordinateWorkbench.AssignAtCaret` and `ImportPageMarkersAsync` existed since a06585ad,
+  but "the dialog does not offer them yet" (design note). The dialog also listed and showed only the revision's labels,
+  so a label captured on the original was invisible there and "Show" would have looked for it in the revision.
+- **Change.** The host passes the caret of the active document (`ReferenceCaret`; Code or Design, either side). The
+  dialog has "Add at the caret" and one page-marker import for each side whose text is loaded (`TextSides`). `Rows`
+  lists the revision's labels, then the original's, marked "in the original"; `ShowAsync` reveals a label in the text
+  of its own side (its text callback now names the side) and treats a replaced original as a changed context.
+- **Test changes, traced.** `ReferenceSuite.Workbenches` (#607, #648, #659): the two `ShowAsync` call sites take the new
+  side argument; the assertions are unchanged and one now also requires the revision side. `OriginalCaretAssignment`
+  (#686, #609) builds its two-edition session through the new `LocatorEditions` helper, because the clone check
+  reported the same setup in the new workbench test; its assertions are unchanged.
+- **Local verification.** Release build with 0 warnings; style and clone checks clean; References.Tests 196/196 (1
+  skipped), Architecture.Tests 71/71, BookProof.Tests 9/9, Build.Tests 527/527, SingleView.Tests 16/16; the full GUI
+  suite 888/888 in four shards; the capture `source-coordinates-caret-dialog.png` was inspected (three import buttons
+  fit the action row at the dialog's default width; "Add at the caret" has its own row in the narrow column).
+- **CI.** Build 2377 on dfa21302f verified all modules. Verification run
+  [2378](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50615287612) was dispatched on dfa21302f before
+  these two #686 commits were pushed, so its result is about the analyzer scope fix, not about them.
+
 ## 2026-12-20 (morning) — #686: the source coordinates dialog gets its OCR renderer and language choice
 
 - **What was missing.** The OCR fallback of scan capture (`ScanOcrFallback`, `TesseractOcr`, `SourceCoordinateWorkbench.Ocr`)

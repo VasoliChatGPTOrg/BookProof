@@ -17,6 +17,18 @@ public sealed partial class ReferenceSuite
         Coordinates = []
     };
 
+    /// <summary>A session with the locator book as the original and as the revision, and the locator schemes without coordinates.</summary>
+    private static async Task<EditingSession> LocatorEditions()
+    {
+        var session = new EditingSession( new()
+        {
+            Before = await LocatorBook(),
+            After = await LocatorBook()
+        } );
+        session.ChangeReferences( session.Project.References, LocatorDefinitions() );
+        return session;
+    }
+
     // Issue #686: "caret ... capture". Protects that the anchor quotes the first words after the caret at their offset in the innermost
     // element with an ID (also when the caret stands between elements), that a caret inside a tag, after the last text, outside named
     // elements or in a repeated ID is reported rather than guessed, and that a pending draft is refused.
@@ -47,12 +59,7 @@ public sealed partial class ReferenceSuite
     [ Fact( DisplayName = "A label assigned at the caret of the original is a verified original coordinate in one Undo step and keeps the original's bytes" ) ]
     public async Task OriginalCaretAssignment()
     {
-        var session = new EditingSession( new()
-        {
-            Before = await LocatorBook(),
-            After = await LocatorBook()
-        } );
-        session.ChangeReferences( session.Project.References, LocatorDefinitions() );
+        var session = await LocatorEditions();
         var original = session.Project.Before!;
         var source = original.GetDocumentSource( LocatorChapterTwo );
         SourceCoordinateWorkbench workbench = new( session, PrivateScan, "edition.pdf", null, 4 );
@@ -73,6 +80,38 @@ public sealed partial class ReferenceSuite
 
         await session.UndoAsync( TestContext.Current.CancellationToken );
         Assert.Empty( session.Project.References.Coordinates );
+    }
+
+    // Issue #686 ("caret/page-break capture", "original-side ... labels"; docs/design/reference-coordinates.md, "Caret and page markers":
+    // the dialog offers both). Protects what the dialog asks of the workbench: the label goes to the caret the host gave when the dialog
+    // opened, on that caret's own side; without a caret the workbench says so and changes nothing; and the sides whose page markers can
+    // be captured are those whose text is loaded, the revision first.
+    [ Fact( DisplayName = "The workbench adds a label at the caret the host gave it and offers the page markers of the loaded sides only" ) ]
+    public async Task WorkbenchCaret()
+    {
+        var session = await LocatorEditions();
+        var source = session.Project.Before!.GetDocumentSource( LocatorChapterTwo );
+        var history = session.HistoryCount;
+
+        SourceCoordinateWorkbench withoutCaret = new( session, PrivateScan, "edition.pdf", null, 4 );
+        Assert.Equal( ReferenceUiText.SourceCoordinatesNoCaret, withoutCaret.AssignAtCaret( KantA.Id, "A51" ) );
+        Assert.True( session.HistoryCount == history && session.Project.References.Coordinates.IsEmpty );
+        Assert.Equal( [ BookSide.Revision, BookSide.Original ], withoutCaret.TextSides );
+
+        SourceCoordinateWorkbench workbench = new( session, PrivateScan, "edition.pdf", null, 4 )
+        {
+            Caret = new( BookSide.Original, LocatorChapterTwo, source, OffsetOf( source, "Vierter" ) )
+        };
+        Assert.Equal( string.Format( CultureInfo.CurrentCulture, ReferenceUiText.SourceCoordinatesAssignedAtCaret, "A51", "Vierter Absatz der zweiten Auflage", 4 ),
+            workbench.AssignAtCaret( KantA.Id, "A51" ) );
+        Assert.True( Assert.Single( session.Project.References.Coordinates ) is { Side: BookSide.Original, Anchor: { Path: LocatorChapterTwo, ElementId: "d" } } );
+        Assert.Equal( history + 1, session.HistoryCount );
+
+        var revisionOnly = new EditingSession( new()
+        {
+            After = await LocatorBook()
+        } );
+        Assert.Equal( [ BookSide.Revision ], new SourceCoordinateWorkbench( revisionOnly, PrivateScan, "edition.pdf", null, 1 ).TextSides );
     }
 
     // Issue #686: "page-break capture". Protects that a page-break marker the book carries becomes an observed coordinate anchored by the
