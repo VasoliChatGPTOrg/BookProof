@@ -67,7 +67,7 @@ public sealed partial class ReferenceSuite
 
         var markers = LargeBookChapters * LargeMarkedParagraphs().Count();
         var perMarker = LargeBookChapters + LargeChapterNamedTexts;
-        Assert.Equal( (long)markers * perMarker, PlaceLargeBookMarkers( book, index, LargeBookChapters ) );
+        Assert.Equal( ( long ) markers * perMarker, PlaceLargeBookMarkers( book, index, LargeBookChapters ) );
         Assert.True( perMarker * 30 < index.TextsIndexed, "A marker was compared against a large part of the book" );
 
         var compared = index.TextsCompared;
@@ -79,7 +79,7 @@ public sealed partial class ReferenceSuite
         var longer = await LargeBook( LargeBookChapters * 2 );
         ScanMarkerIndex longerIndex = new( longer, ct );
         Assert.Equal( index.TextsIndexed * 2, longerIndex.TextsIndexed );
-        Assert.Equal( (long)markers * 2 * ( perMarker + LargeBookChapters ), PlaceLargeBookMarkers( longer, longerIndex, LargeBookChapters * 2 ) );
+        Assert.Equal( ( long ) markers * 2 * ( perMarker + LargeBookChapters ), PlaceLargeBookMarkers( longer, longerIndex, LargeBookChapters * 2 ) );
     }
 
     /// <summary>The large book with an A coordinate on every marked paragraph, numbered in reading order.</summary>
@@ -89,15 +89,16 @@ public sealed partial class ReferenceSuite
         {
             After = await LargeBook( LargeBookChapters )
         } );
-        session.ChangeReferences( session.Project.References, ReferenceSystems() with
-        {
-            Coordinates = [ .. Enumerable.Range( 0, LargeBookChapters )
+        session.ChangeReferences( session.Project.References,
+            ReferenceSystems() with
+            {
+                Coordinates = [ .. Enumerable.Range( 0, LargeBookChapters )
                 .SelectMany( chapter => LargeMarkedParagraphs().Select( paragraph => Coordinate( KantA,
                     Label( LargeLabel( chapter, paragraph ) ),
                     LargeChapterPath( chapter ),
                     LargeParagraphId( chapter, paragraph ),
                     LargeParagraphWords( chapter, paragraph ) ) ) ) ]
-        } );
+            } );
         return session;
     }
 
