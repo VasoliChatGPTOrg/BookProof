@@ -26,6 +26,23 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — test-only: the paste, review, find, layout and docking GUI checks share their repeated steps
+
+- **Coordination.** Claimed on #675 (comment 7893317624). Local commit 489f1de49, held with the others.
+- **Change.** Allowed duplicated blocks: `GuiSuite.PasteEditing.cs` 7 to 2, `ReviewAndPresentation` 9 to 1,
+  `ValidationAndFind` 7 to 1, `IdentityAndLayouts` 4 to 1, `Docking` 6 to 1. `FootnoteEditing`, `ImageEditing`,
+  `PageMarkerEditing` and `TableEditing` change by one call each (`OpenLinkBooks`), wider than the claim and said
+  in the `DONE` comment. No `src` change; names, step order and assertions of every check unchanged.
+- **Measured, without minification (CodeMetrics against ebf68e5fe).**
+  - Allowed test clones: 122 blocks / 6461 tokens become 89 / 4617. Over the four commits of the session: 224 /
+    12468 to 89 / 4617.
+  - Test syntax tokens: 984979 become 984196 (783 fewer; 2176 fewer over the four commits). Code lines 88423 become
+    88405, nonblank lines stay at 95748. Lines above the 40-token limit: 1423 become 1418. Application numbers are
+    unchanged.
+- **Local checks.** Release build of `BookProof.App.Tests` without warnings; style check 0; clone check at the new
+  baseline; full GUI suite in four shards 891 of 891 (Tesseract hidden for the run and restored; nothing else ran
+  beside it). Not inspected by InspectCode locally.
+
 ## 2026-12-20 (late night) — test-only: the file command and language/source GUI checks share their repeated steps
 
 - **Coordination.** Claimed on #675 (comment 7892995766). Local commit 3b99c70e0, held with the others.
