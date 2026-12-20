@@ -991,7 +991,13 @@
     <value>{0} is added at “{1}” on PDF page {2}.</value>
   </data>
   <data name="SourceCoordinatesPageMarkersImported" xml:space="preserve">
-    <value>Imported from the book’s page markers: {0} added, {1} already captured, {2} agree with existing places, {3} conflict with them, {4} not placed, {5} not labels of the scheme.</value>
+    <value>Imported from the book’s markers: {0} added, {1} already captured, {2} agree with existing places, {3} conflict with them, {4} not placed, {5} not labels of the scheme.</value>
+  </data>
+  <data name="SourceCoordinatesRangeEndsNotPlaced" xml:space="preserve">
+    <value>{0} ranges were added without their end, which could not be anchored.</value>
+  </data>
+  <data name="SourceCoordinatesOtherSchemeMarkers" xml:space="preserve">
+    <value>{0} reference markers name other schemes ({1}).</value>
   </data>
   <data name="SourceCoordinatesNoSideText" xml:space="preserve">
     <value>This text is not loaded.</value>
@@ -1042,10 +1048,10 @@
     <value>Add at the caret</value>
   </data>
   <data name="SourceCoordinatesImportRevisionPageMarkers" xml:space="preserve">
-    <value>Import the revision’s page markers</value>
+    <value>Import the revision’s markers</value>
   </data>
   <data name="SourceCoordinatesImportOriginalPageMarkers" xml:space="preserve">
-    <value>Import the original’s page markers</value>
+    <value>Import the original’s markers</value>
   </data>
   <data name="SourceCoordinatesNoCaret" xml:space="preserve">
     <value>Place the caret in a document’s text in Code or Design, then open the source coordinates again.</value>

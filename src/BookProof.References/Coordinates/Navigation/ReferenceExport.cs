@@ -76,6 +76,9 @@ public sealed record ExportedReference( string Scheme, string Label, string Path
 
     /// <summary>The ID of the range's end marker, or null for a milestone.</summary>
     public string? EndId { get; init; }
+
+    /// <summary>The other readings an uncertain marker shows after its label (#686), as written; empty for a certain label.</summary>
+    public ImmutableArray<string> Alternatives { get; init; } = [];
 }
 
 /// <summary>
@@ -176,7 +179,10 @@ public static class ReferenceExport
                 if ( element.GetAttribute( LabelAttribute ) is { } label )
                 {
                     references.Add( new( scheme, label, document.Path, element.Id ?? "",
-                        PageSemantics.IsMarker( element.GetAttribute( MarkupAttributes.EpubType ), element.GetAttribute( MarkupAttributes.Role ) ) ) );
+                        PageSemantics.IsMarker( element.GetAttribute( MarkupAttributes.EpubType ), element.GetAttribute( MarkupAttributes.Role ) ) )
+                    {
+                        Alternatives = Alternatives( element.TextContent, label )
+                    } );
                     continue;
                 }
 
@@ -192,6 +198,19 @@ public static class ReferenceExport
         }
 
         return [ .. references ];
+    }
+
+    /// <summary>
+    /// The readings a visible marker lists after its label, as <see cref="Marker"/> writes an uncertain label. A marker whose visible
+    /// text is not that bracketed list (a certain label, or text edited since) states no other reading.
+    /// </summary>
+    private static ImmutableArray<string> Alternatives( string shown, string label )
+    {
+        var text = shown.Trim();
+        var listed = OpeningBracket + label + ReadingSeparator;
+        return text.StartsWith( listed, StringComparison.Ordinal ) && text.EndsWith( ClosingBracket, StringComparison.Ordinal ) && text.Length > listed.Length + ClosingBracket.Length
+            ? [ .. text[ listed.Length .. ^ ClosingBracket.Length ].Split( ReadingSeparator ) ]
+            : [];
     }
 
     /// <summary>

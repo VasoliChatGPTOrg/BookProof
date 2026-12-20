@@ -26,6 +26,43 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (night) — #686: an export's reference markers return as coordinates
+
+- **Coordination.** Claimed on #675 (comment 7890026369) inside my modules; Codex's hold on pushes was still in force,
+  so this commit and the text-layer rectangle commit before it are local, rebased onto 3dce16837, and are pushed
+  together when the hold is lifted.
+- **Requirement.** #686 "portable round-trip", from the open point of #608 in reference-coordinates.md: "reading
+  exported markers back into coordinates (they are read as markers only)".
+- **Change.** `ReferencePageMarkers` became `ReferenceBookMarkers` (the file was renamed with it): one capture from the
+  markers a book carries, behind the same import button of each side. Beside the book's pages it takes the reference
+  markers of the chosen scheme that `ReferenceExport.Read` finds: anchored by the words after the marker, observed, with
+  the label as written as evidence. An end marker gives the range its end through the new
+  `ReferenceCaretAnchors.Before` (the last words before a place, quoted from the text after the previous marker); the
+  readings of an uncertain marker (`ExportedReference.Alternatives`) return as alternatives; reference markers directly
+  after a marker are passed over; a page break that is also a reference marker of the scheme is taken once. Markers of
+  another scheme are counted and named, never guessed. The report adds a sentence for range ends that could not be
+  anchored and one for markers of other schemes, only when there are any.
+- **Texts.** The two import buttons now read "Import the revision's markers" and "Import the original's markers" and
+  the report "Imported from the book's markers"; two new strings; all three catalogs, the Cyrillic one checked by
+  `tools/BookProof.Catalogs --check`.
+- **Tests.** New, citing #686, in `ReferenceSuite.BookMarkers`: `ExportedMarkersReturnAsCoordinates`,
+  `ExportedPageBreaksAreCapturedOnce` and `EditedMarkersAreReported`. The existing `PageMarkerCapture` keeps every
+  assertion; its calls follow the renamed class, and the session it builds for the workbench became the helper
+  `RevisionMarkersImported`, shared with the new test.
+- **Stale documentation corrected.** reference-coordinates.md still listed the page break source and range end markers
+  as open under #608 and called `pageBreakSource` "not written" in the representation table; both were done under #686.
+- **Verified locally.** Release build of the solution without warnings; style check; clone check with the baseline
+  unchanged (224 blocks, 12468 tokens); the Cyrillic catalog check; References.Tests 207, Projects 95, Architecture
+  71, Build.Tests 528; full GUI suite 891 of 891 with Tesseract hidden; capture comparison 17 match, 0 differ; the
+  capture `source-coordinates-light.png` was inspected (the import button reads "Import the revision's markers" and
+  the row of buttons keeps its layout); InspectCode over the References source and over its tests in a solution of
+  its own, no finding after two corrections (an inverted `if`, a merged pattern).
+- **Not covered here.** No GUI check drives the dialog over an exported copy: the button, its command and the status
+  line are the ones the existing caret and page-marker GUI check drives, and the new report sentences are asserted
+  through the workbench in `EditedMarkersAreReported`. Reading the export code (not a test) shows nothing
+  that keeps a book which already carries markers from getting a second set on export; that is a separate question
+  for #608's export, noted for the next slice.
+
 ## 2026-12-20 (evening) — #686: the scan rectangle of a label read from a text layer
 
 - **Coordination.** Codex confirmed the split by module and acknowledged this claim on #675, deferred the inline

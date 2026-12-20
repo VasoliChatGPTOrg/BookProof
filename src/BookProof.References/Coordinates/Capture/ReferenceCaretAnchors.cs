@@ -25,9 +25,10 @@ public enum ReferenceCaretStatus
 public sealed record ReferenceCaretPlacement( ReferenceCaretStatus Status, CitationAnchor? Anchor = null );
 
 /// <summary>
-/// Anchors a reference coordinate at a place of a committed document's source (#686): the editor caret, or the place right after a
-/// page-break marker. The anchor quotes the first words of the visible text that follows, in the innermost element with an ID that
-/// holds them, at their offset in that element's text, as #383 anchors do. Nothing is written and no ID is added.
+/// Anchors a reference coordinate at a place of a committed document's source (#686): the editor caret, the place right after a
+/// marker the book carries, or the place right before a range's end marker. The anchor quotes the first words of the visible text that
+/// follows (the last words before an end), in the innermost element with an ID that holds them, at their offset in that element's
+/// text, as #383 anchors do. Nothing is written and no ID is added.
 /// </summary>
 public static class ReferenceCaretAnchors
 {
@@ -66,6 +67,37 @@ public static class ReferenceCaretAnchors
             return new( ReferenceCaretStatus.NoText );
 
         CitationAnchor anchor = new( path, named.Id!, quote, CitationLinks.Visible( source, named.OpenEnd, text ).Length );
+        return CitationAnchors.ResolvesAsSaved( book, anchor ) ? new( ReferenceCaretStatus.Placed, anchor ) : new( ReferenceCaretStatus.Ambiguous );
+    }
+
+    /// <summary>
+    /// The anchor of the text that ends at <paramref name="offset"/>, where an explicit range's end marker stands (#686): the last words
+    /// of the visible text before it, in the innermost element with an ID that holds the place and has text before it, so the anchor's
+    /// last character is the range's last character. The quoted words start at or after <paramref name="floor"/>, the end of the last
+    /// marker before the place, so that an end is anchored by the book's text and not by a marker's visible label.
+    /// </summary>
+    internal static ReferenceCaretPlacement Before( Book book, string path, string source, int offset, int floor, SourceElement[] elements )
+    {
+        if ( offset < 0 || offset > source.Length || floor > offset || elements.Any( element => CitationLinks.InsideTag( element, offset ) ) )
+            return new( ReferenceCaretStatus.InsideMarkup );
+
+        var holders = elements
+            .Where( element => element.OpenEnd <= offset && offset <= element.CloseStart )
+            .Select( element => ( Element: element, From: Math.Max( element.OpenEnd, floor ) ) )
+            .Select( holder => ( holder.Element, holder.From, Text: CitationLinks.Visible( source, holder.From, offset ).TrimEnd() ) )
+            .Where( holder => holder.Text.Length > 0 )
+            .ToArray();
+        if ( holders.Length == 0 )
+            return new( ReferenceCaretStatus.NoText );
+
+        var identified = holders.Where( holder => holder.Element.Id is not null ).ToArray();
+        if ( identified.Length == 0 )
+            return new( ReferenceCaretStatus.NoElementId );
+
+        var ( named, from, text ) = identified.MaxBy( holder => holder.Element.Depth );
+        var words = ScanMarkerPlacements.Word().Matches( text );
+        var start = words.Count == 0 ? text.Length - text.TrimStart().Length : words[ Math.Max( 0, words.Count - ScanMarkerPlacements.PlacementWords ) ].Index;
+        CitationAnchor anchor = new( path, named.Id!, text[ start .. ], CitationLinks.Visible( source, named.OpenEnd, from ).Length + start );
         return CitationAnchors.ResolvesAsSaved( book, anchor ) ? new( ReferenceCaretStatus.Placed, anchor ) : new( ReferenceCaretStatus.Ambiguous );
     }
 

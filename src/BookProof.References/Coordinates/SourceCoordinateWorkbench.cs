@@ -288,8 +288,9 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     }
 
     /// <summary>
-    /// Captures the scheme's labels from the page-break markers and page list the text on <paramref name="side"/> already carries (#686),
-    /// off the UI thread, and commits them as one step against the library they were prepared from.
+    /// Captures the scheme's labels from the markers the text on <paramref name="side"/> already carries (#686): its page-break markers
+    /// and page list, and the reference markers an export wrote. Runs off the UI thread and commits them as one step against the
+    /// library they were prepared from.
     /// </summary>
     public async Task<string> ImportPageMarkersAsync( string scheme, BookSide side, CancellationToken ct = default )
     {
@@ -299,16 +300,33 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
             return ReferenceUiText.SourceCoordinatesNoSideText;
 
         var current = Library;
-        var result = await Task.Run( () => ReferencePageMarkers.Capture( current, book, side, scheme, ct ), ct );
-        return Commit( current,
-            result.Library,
-            () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPageMarkersImported,
-                result.Count( ScanMarkerOutcome.Added ),
-                result.Count( ScanMarkerOutcome.AlreadyCaptured ),
-                result.Count( ScanMarkerOutcome.Confirmed ),
-                result.Count( ScanMarkerOutcome.Conflict ),
-                result.Pages.Count( page => page.Outcome == ScanMarkerOutcome.Added && page.Placement != ReferenceCaretStatus.Placed ),
-                result.Unreadable.Length ) );
+        var result = await Task.Run( () => ReferenceBookMarkers.Capture( current, book, side, scheme, ct ), ct );
+        return Commit( current, result.Library, () => Imported( result ) );
+    }
+
+    /// <summary>The counts of a capture from a book's markers; a lost range end and markers of other schemes are named only when there are any.</summary>
+    private static string Imported( BookMarkerCaptureResult result )
+    {
+        List<string> parts = [ ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPageMarkersImported,
+            result.Count( ScanMarkerOutcome.Added ),
+            result.Count( ScanMarkerOutcome.AlreadyCaptured ),
+            result.Count( ScanMarkerOutcome.Confirmed ),
+            result.Count( ScanMarkerOutcome.Conflict ),
+            result.Unplaced,
+            result.Unreadable.Length + result.UnreadableReferences.Length ) ];
+        if ( result.EndsLost > 0 )
+        {
+            parts.Add( ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced, result.EndsLost ) );
+        }
+
+        if ( result.OtherSchemes.IsEmpty )
+            return string.Join( " ", parts );
+
+        var schemes = result.OtherSchemes
+            .Select( marker => marker.Scheme )
+            .Distinct( StringComparer.Ordinal );
+        parts.Add( ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesOtherSchemeMarkers, result.OtherSchemes.Length, string.Join( ", ", schemes ) ) );
+        return string.Join( " ", parts );
     }
 
     private Book? BookOf( BookSide side ) => side == BookSide.Original ? session.Project.Before : session.Project.After;
