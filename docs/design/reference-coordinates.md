@@ -343,6 +343,13 @@ Standards assessed:
   passed over, so a label is anchored by the book's text. A page break that is also a reference marker of the scheme is taken once.
   The anchors belong to the copy's text, markers included, and the copy is only read; nothing private returns, since none was
   written. A coordinate already at a marker's place is confirmed or reported as a conflict, never overwritten.
+- **Exporting a book that carries markers (#686).** A copy that was opened and read back is exported without a second set of
+  markers: `ReferenceExport.ExportAsync` counts the markers of the scheme the book already carries for each label in each document
+  and writes a marker only for the coordinates beyond them. The kept markers stay as the book has them, with their IDs, page-break
+  semantics and end markers, and the report counts them (`Carried`); `Markers`, the repeated or uncertain labels and the approximate
+  places count only what this export wrote. A book whose markers are page breaks already has a pagination, so its page list is
+  kept as it is (`ExistingPagination`) and a coordinate added since gets a readable marker. A marker is recognized by its scheme,
+  label and document, not by its place: a coordinate moved within its document since the copy was written keeps the old marker.
 
 ### Application
 
@@ -479,8 +486,9 @@ markup and entities with ambiguous, gap and before-first cases and refused selec
 position and print profile, apart from the book's page markers and print page labels; and the export with page list, readable-only,
 canonical, existing-pagination and navigation-less outcomes, reopened offline, without private data and without touching the
 revision. `ReferenceSuite.BookMarkers` (#686) covers reading an export's markers back: ranges with their ends, uncertain readings,
-the returned places, repeated capture, another scheme's markers, an occupied place, exported page breaks taken once, and edited
-markers without an anchorable place, ID or readable label, reported and committed as one Undo step. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
+the returned places, repeated capture, another scheme's markers, an occupied place, exported page breaks taken once, edited
+markers without an anchorable place, ID or readable label, reported and committed as one Undo step, and a second export of a read-back
+copy, with and without a page list, that keeps the carried markers and writes only a coordinate added since. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
 `reference-locators-<theme>` captures render the dialog.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,

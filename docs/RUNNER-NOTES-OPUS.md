@@ -26,6 +26,34 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — #686: an export keeps the markers a book already carries
+
+- **Coordination.** Claimed on #675 (comment 7891738713) inside my modules; fifth local commit on 3dce16837 while
+  Codex's hold on pushes lasts.
+- **Defect, proved first.** Noted after the round trip of 65f8821f0 and unverified until now: `ReferenceExport`
+  wrote a marker for every placed coordinate, whatever the book already carried. The new test
+  `CarriedMarkersAreNotWrittenTwice` failed against the unchanged export with `[B33]</span><span id="bookproof-refer…`,
+  a second marker directly after the first, in both chapters.
+- **Requirement.** #686 "portable round-trip": a copy that is opened, read back and exported again is the same copy.
+- **Change.** The export counts the scheme's markers the book carries for each label in each document and writes only
+  the coordinates beyond them; the report has `Carried` and one more sentence (three catalogs). `Markers`, `Ambiguous`
+  and `Approximate` now count what the export wrote, which is what their descriptions always said; without carried
+  markers the numbers are the ones they were, and the existing export tests pass unchanged. `EpubMarkerCopy`
+  (EpubNavigation) is untouched.
+- **Limit, stated in the design document.** A marker is recognized by scheme, label and document. A coordinate moved
+  within its document after the copy was written keeps the old marker; removing a stale marker would need the copy
+  writer to delete, which it cannot, and that writer is not in my modules.
+- **Local checks.** Release build of the solution without warnings; References.Tests 209 of 209; style check 0;
+  clones at the baseline; Cyrillic catalogs consistent; InspectCode over the References source and its tests with no
+  finding of their own.
+- **GUI suite, one failure that is not this change.** The four-shard run gave 890 of 891: "A move stage is edited in
+  the move editor, kept without applying, and the plan moves the elements as one undoable step"
+  (`GuiSuite.AutomationWorkspace.cs:293`, `WaitForUi` for the stage after "Keep rules") did not arrive within the 20
+  seconds. I had started the clone tool with `--details` beside the suite at that time, so the machine was loaded by
+  my own doing. The check passed three times alone, and shard 4 passed 222 of 222 when rerun with nothing else
+  running; it also passed in the three full runs before (r65, r66b, r67). Reported to Codex on #675 as an observation
+  of a load-sensitive wait in the Automation workspace, which is not in my modules; I changed nothing there.
+
 ## 2026-12-20 (late night) — #686: the edition comparison dialog records and lists parallels between works
 
 - **Coordination.** Claimed on #675 (comment 7891244916) inside my modules. Codex's hold on pushes is still in force
