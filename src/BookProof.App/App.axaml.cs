@@ -5,6 +5,10 @@ namespace Vipl.BookProof.App;
 
 public partial class App : Application
 {
+    // The emulator smoke check (scripts/smoke_android.sh) reads this diagnostic after the demo workspace is ready.
+    // It is a fixed contract with that script, not interface text.
+    private const string DemoLoadedDiagnostic = "BookProof demo loaded.";
+
     // Text presenters can request $Default before inheriting a control's font.
     // Always resolve that request to a bundled font, including on font-minimal desktops.
     public static AppBuilder ConfigureFonts( AppBuilder builder ) => builder.WithInterFont()
@@ -54,8 +58,7 @@ public partial class App : Application
                 {
                     window.StartupTask = window.LoadDemoLiveAsync();
                     await window.StartupTask;
-                    // The emulator smoke check reads this diagnostic after the demo workspace is ready.
-                    Console.WriteLine( "BookProof demo loaded." );
+                    Console.WriteLine( DemoLoadedDiagnostic );
                 }
                 catch ( Exception ex )
                 {
