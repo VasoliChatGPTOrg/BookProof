@@ -6,6 +6,10 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Shared by the floating tool checks: the order of the tool tabs by their ids. One owner, required by the duplicate-code gate
+    // (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static string?[] ToolTabOrder( TabControl tabs ) => tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).ToArray();
+
     private void Docking()
     {
         Test( "View panel toggles follow each panel's visibility, hide visible panels where they are docked and show hidden ones",
@@ -87,8 +91,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var offset = editor.TextArea.TextView.ScrollOffset.Y;
             var draft = editor.Text;
-            var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( other, "<invalid" );
+            var other = WriteDraft( studio, "nav.xhtml", "<invalid" );
             var sourceScope = studio.State.Scope;
             var flow = studio.State.Flow;
             studio.ToolDock!.Dock( "validation", DockRegion.Left );
@@ -255,7 +258,7 @@ internal sealed partial class GuiSuite
             source.Text += "<!-- monitor layout keeps draft -->";
             var draft = source.Text;
             var tabs = Find<TabControl>( studio, "StudioToolTabs" );
-            var order = tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).ToArray();
+            var order = ToolTabOrder( tabs );
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
             Pump( studio.ChangeToolDockAsync( "float", "validation" ) );
             var find = studio.ToolDock!.FloatingWindow( "find" )!;
@@ -279,7 +282,7 @@ internal sealed partial class GuiSuite
             editor.Select( 12, 4 );
             var draft = editor.Text;
             var tabs = Find<TabControl>( studio, "StudioToolTabs" );
-            var order = tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).ToArray();
+            var order = ToolTabOrder( tabs );
             var find = Find<TextBox>( studio, "StudioFind" );
             for ( var attempt = 0; attempt < 3; attempt ++ )
             {
@@ -499,7 +502,7 @@ internal sealed partial class GuiSuite
             Pump( studio.ChangeToolDockAsync( "hide", "correction" ) );
             Check( studio.ToolDock.IsHidden( "correction" ) );
             Execute( studio, "focus-correction" );
-            Check( !studio.ToolDock.IsHidden( "correction" ) && ReferenceEquals( correction, studio.FindControl<TextBox>( "StudioAfterChange" ) ) && studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 16 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 );
+            Check( !studio.ToolDock.IsHidden( "correction" ) && ReferenceEquals( correction, studio.FindControl<TextBox>( "StudioAfterChange" ) ) && studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && RevisionBookSelectionIs( studio, 16, 4 ) );
         } );
         Test( "Production tool docking preserves default hierarchy and reveals hidden panes by their stable identities after region changes",
             () =>
@@ -543,8 +546,7 @@ internal sealed partial class GuiSuite
             source.Text += "<!-- reorder draft -->";
             source.Select( 18, 4 );
             source.TextArea.Focus();
-            var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( sibling, "<invalid" );
+            var sibling = WriteDraft( studio, "second.xhtml", "<invalid" );
             var draft = source.Text;
             var prompts = 0;
             studio.Answers.CloseDocument = _ =>
@@ -605,8 +607,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Select( 12, 5 );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
-            var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( sibling, "<invalid" );
+            var sibling = WriteDraft( studio, "second.xhtml", "<invalid" );
             var prompts = 0;
             studio.Answers.CloseDocument = _ =>
                     {
@@ -614,7 +615,7 @@ internal sealed partial class GuiSuite
                         return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
-            Check( prompts == 0 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 5 && sibling.Draft == "<invalid" && !buffer.Modified );
+            Check( prompts == 0 && RevisionBookSelectionIs( studio, 12, 5 ) && sibling.Draft == "<invalid" && !buffer.Modified );
             sibling.Discard();
             Pump( studio.ReorderDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 0 ) );
             Pump( studio.ReorderDocumentTabAsync( new( BookSide.Original, "second.xhtml" ), 0 ) );
@@ -647,21 +648,18 @@ internal sealed partial class GuiSuite
             Check( close.IsVisible && ControlAutomationPeer.CreatePeerForElement( close ).GetName().Contains( "Revision document second.xhtml" ) );
             close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.WhenIdleAsync() );
-            Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );
+            Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && RevisionBookSelectionIs( studio, 12, 4 ) && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );
             studio.CloseTestSession();
         } );
         Test( "Document close cancel discard save and failed save preserve unrelated drafts and never remove EPUB resources",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditNavigationRevision();
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var baseline = buffer.Draft;
             studio.Session.UpdateDraft( buffer, baseline + "<!-- close choices -->" );
-            var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( sibling, "<invalid" );
+            var sibling = WriteDraft( studio, "second.xhtml", "<invalid" );
             var draft = buffer.Draft;
             studio.Answers.CloseDocument = _ => Task.FromResult( ConfirmationChoice.Cancel );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );

@@ -6,6 +6,20 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // The two helpers below are shared by the find scope and view continuity checks: one owner for each repeated lookup, required
+    // by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
+
+    /// <summary>Whether every listed find result is a source match in a document that satisfies the condition.</summary>
+    private static bool EveryFindResultIn( ListBox results, Func<SourceSearchInput, bool> inDocument ) =>
+        results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch match && inDocument( match.Document ) );
+
+    /// <summary>The PDF reference pane and the scroll viewer of its page.</summary>
+    private static ( Control Pdf, ScrollViewer Viewport ) PdfReferenceViewport( StudioWindow studio )
+    {
+        var pdf = studio.EditorHost.GetVisualDescendants().OfType<Control>().Single( c => Equals( c.Tag, "pdf-reference" ) );
+        return ( pdf, pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image ) );
+    }
+
     private void ValidationAndFind()
     {
         // #684. A reading-only host has no replacement fields, even when focus is requested by a shared shortcut.
@@ -183,8 +197,7 @@ internal sealed partial class GuiSuite
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             var baseline = Snapshot( book );
-            var other = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated pending draft -->" );
+            var other = AppendToDraft( studio, "book.xhtml", "<!-- unrelated pending draft -->" );
             var draft = other.Draft;
             Execute( studio, "validation" );
             var list = Find<ListBox>( studio, "StudioProblems" );
@@ -579,8 +592,7 @@ internal sealed partial class GuiSuite
             var studio = OpenBooks( original, revision );
             var list = Find<ListBox>( studio, "StudioProblems" );
             var duplicate = list.Items.OfType<InspectionRow>().Single( row => row.Name == "Duplicate ID" );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, "<html>invalid pending problem draft" );
+            var buffer = WriteDraft( studio, "second.xhtml", "<html>invalid pending problem draft" );
             var active = studio.State.ActivePath;
             Pump( studio.NavigateProblemAsync( duplicate ) );
             Check( studio.State.ActivePath == active && buffer.Draft == "<html>invalid pending problem draft" && studio.GlobalStatus.Text!.Contains( "pending draft" ) );
@@ -647,10 +659,10 @@ internal sealed partial class GuiSuite
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
             var summary = Find<TextBlock>( studio, "StudioInspectorValidation" );
             Check( scope.Text!.StartsWith( "Validation failed", StringComparison.Ordinal ) && scope.Text.Contains( "AllowedElements" ) && !scope.Text.Contains( "0 errors" ) && summary.Text == "Validation failed · results unavailable" && Find<TextBlock>( studio, "StudioProblemCounts" ).Text == "Validation failed · results unavailable" );
-            Check( Find<ListBox>( studio, "StudioProblems" ).ItemCount == 0 && studio.Commands[ "export" ].All( c => !c.IsEnabled ) && studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason!.Contains( "Validation failed" ) );
+            Check( Find<ListBox>( studio, "StudioProblems" ).ItemCount == 0 && CommandControlsDisabled( studio, "export" ) && studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason!.Contains( "Validation failed" ) );
             studio.Session.ChangeValidationProfile( new ValidationProfile() );
             Execute( studio, "validation" );
-            Check( scope.Text!.Contains( "Committed revision" ) && !scope.Text.Contains( "failed" ) && !scope.Classes.Contains( "studio-validation-stale" ) && studio.Commands[ "export" ].All( c => c.IsEnabled ) );
+            Check( scope.Text!.Contains( "Committed revision" ) && !scope.Text.Contains( "failed" ) && !scope.Classes.Contains( "studio-validation-stale" ) && CommandControlsEnabled( studio, "export" ) );
         } );
         Test( "Validation includes original semantic audit and marks profile changes stale before retry",
             () =>
@@ -690,7 +702,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             RunFind( studio, "Shared title", 0 );
             var results = Find<ListBox>( studio, "StudioFindResults" );
-            Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document: { Side: BookSide.Original, ReadOnly: true } } ) );
+            Check( results.ItemCount == 2 && EveryFindResultIn( results, document => document is { Side: BookSide.Original, ReadOnly: true } ) );
             Check( Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "Current document · Original · second.xhtml" ) );
             Execute( studio, "find-next" );
             Check( studio.Views[ BookSide.Original ].Editors.ContainsKey( "second.xhtml" ),
@@ -700,7 +712,7 @@ internal sealed partial class GuiSuite
             var buffer = RewriteDraft( studio, "second.xhtml", "Shared title", "Revision draft target" );
             var draft = buffer.Draft;
             RunFind( studio, "Revision draft target", 1 );
-            Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document: { Side: BookSide.Revision, Path: "second.xhtml" } } ) );
+            Check( results.ItemCount == 2 && EveryFindResultIn( results, document => document is { Side: BookSide.Revision, Path: "second.xhtml" } ) );
             Check( studio.State.ActiveSide == BookSide.Original && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Revision EPUB", StringComparison.Ordinal ) );
             Execute( studio, "find-next" );
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -722,8 +734,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "find-next" );
             Check( Find<ListBox>( studio, "StudioChanges" ).SelectedItem is TextChange selected && selected.Fingerprint == change.Fingerprint );
             studio.Session.MarkReviewed( change, true );
-            Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
-            Dispatcher.UIThread.RunJobs();
+            SelectReviewFilter( studio, 2 );
             Pump( studio.WhenIdleAsync() );
             Check( Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "Reviewed filter" ) && results.Items.OfType<FindPanelResult>().All( r => r.Target is TextChange c && studio.Session.Project.Reviewed.Contains( c.Fingerprint ) ) );
             Find<TextBox>( studio, "StudioFind" ).Text = "";
@@ -746,8 +757,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.WhenIdleAsync() );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "0 results" ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, "<html><broken>needle draft" );
+            var buffer = WriteDraft( studio, "book.xhtml", "<html><broken>needle draft" );
             RunFind( studio, "needle draft", 0 );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 1 );
             Execute( studio, "find-next" );
@@ -879,8 +889,7 @@ internal sealed partial class GuiSuite
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            var pdf = studio.EditorHost.GetVisualDescendants().OfType<Control>().Single( c => Equals( c.Tag, "pdf-reference" ) );
-            var viewport = pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
+            var ( pdf, viewport ) = PdfReferenceViewport( studio );
             viewport.Offset = new( 0, 400 );
             Dispatcher.UIThread.RunJobs();
             var page = studio.Session.Project.PdfPage;
@@ -890,8 +899,7 @@ internal sealed partial class GuiSuite
             var hiddenStored = studio.State.PdfView.ViewportY;
             Execute( studio, "mode-compare" );
             studio.UpdateLayout();
-            pdf = studio.EditorHost.GetVisualDescendants().OfType<Control>().Single( c => Equals( c.Tag, "pdf-reference" ) );
-            viewport = pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
+            ( pdf, viewport ) = PdfReferenceViewport( studio );
             Check( studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - 400 ) < 3 && studio.Session.Project.PdfPage == page && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5,
                 $"PDF restore: zoom={studio.State.PdfView.Zoom}, y={viewport.Offset.Y}, savedY={studio.State.PdfView.ViewportY}, before={beforeY}/{beforeStored}, hidden={hiddenStored}, page={studio.Session.Project.PdfPage}/{page}, bookZoom={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom}" );
             var path = Path.Combine( TempDirectory, "view-continuity.bookproof" );
@@ -901,8 +909,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.LoadProjectLiveAsync( path ) );
             studio.UpdateLayout();
-            pdf = studio.EditorHost.GetVisualDescendants().OfType<Control>().Single( c => Equals( c.Tag, "pdf-reference" ) );
-            viewport = pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
+            ( pdf, viewport ) = PdfReferenceViewport( studio );
             Check( studio.State.PdfView.Zoom == 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5 && studio.Session.Project.PdfPage == page );
             Check( Math.Abs( viewport.Offset.Y - 400 ) < 3, $"Project reopen lost the saved physical PDF viewport: {viewport.Offset}" );
             Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfContent.SequenceEqual( pdfBytes ) );
