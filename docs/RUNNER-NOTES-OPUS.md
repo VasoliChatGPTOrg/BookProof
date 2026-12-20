@@ -26,6 +26,32 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late night) — test-only: fewer duplicated blocks in two GUI suite files
+
+- **Why.** The owner asked the three runners for issues, stabilization and smaller code. All 224 allowed test clones
+  stood outside my modules' tests, 217 of them in the GUI suite, so this needed a claim: #675 comment 7892274464
+  (`GuiSuite.PdfNavigation.cs`, `GuiSuite.Synchronization.cs`, the shared helpers they call, the test clone list).
+- **Change, 277ec2b84 (local, held).** Each repeated step sequence has one owner with a provenance comment:
+  `FocusCodeAt` (`PlaceCodeCaret` without the trailing dispatcher run, for checks that never ran it there),
+  `OpenNavigationSplitCode`, `OpenNavigationHtmlAtFirstParagraph`, `DesignScrollOf`, `DesignFlowOf`,
+  `LoadOriginalSource`, `AnchorPdfPage`, `SelectTreeHeading`, `PdfViewport`, `DragLeftButton`, `SameWeights`. No
+  `src` change. Every check keeps its name, its steps in their order and its assertions; three assertion lines
+  compare the same pane weights through `SameWeights` with the same tolerance.
+- **Measured, without minification (CodeMetrics against 441c22307).**
+  - Allowed test clones: 224 blocks / 12468 tokens become 194 / 10758 (PdfNavigation 16 to 1, Synchronization 10 to
+    1). The list only shrank.
+  - Test syntax tokens: 986372 become 986049 (323 fewer). Code lines 88453 become 88458, nonblank lines 95723
+    become 95748: the helpers carry signatures and provenance comments, so the gain is in repetition and tokens, not
+    in lines. Lines above the 40-token limit: 1429 become 1426. Application numbers are unchanged.
+- **Two blocks appeared on the way and were removed, not listed.** Replacing the caret steps made two test openings
+  equal to each other; they became `OpenNavigationHtmlAtFirstParagraph` and `OpenNavigationSplitCode`.
+- **Local checks.** Release build of `BookProof.App.Tests` without warnings; style check 0; clone check at the new
+  baseline; full GUI suite in four shards 891 of 891 (223, 223, 223, 222; Tesseract hidden for the run and restored;
+  nothing else ran beside it). The GUI suite files are not inspected by InspectCode locally; CI is their first
+  inspection.
+- **Next.** `GuiSuite.Editing.cs` (21 blocks, 1152 tokens) and `GuiSuite.FindAndHistory.cs` (16 blocks, 854 tokens)
+  repeat the same openings and draft steps; claimed on #675 before touching them.
+
 ## 2026-12-20 (late night) — #686: an export keeps the markers a book already carries
 
 - **Coordination.** Claimed on #675 (comment 7891738713) inside my modules; fifth local commit on 3dce16837 while
