@@ -18,10 +18,15 @@ public sealed partial class DocumentFlowPanel
 
         public ImmutableArray<FlowSourceMark> Placed { get; private set; } = [];
 
-        /// <summary>Reads the host's present marks; false when they are the ones already placed. A mark outside every block is not shown.</summary>
+        /// <summary>
+        /// Reads the host's present marks; false when they are the ones already placed. The host's offsets are offsets in the
+        /// committed text, so a document rendered from another text (a draft's preview, or text since edited in place) shows no
+        /// marks until it is rendered again. A mark between blocks stands before the block that follows it; one after every block
+        /// is not shown.
+        /// </summary>
         public bool Read()
         {
-            var present = marks();
+            var present = document.Model.ReadFrom( document.Buffer.Baseline ) ? marks() : [];
             if ( present.SequenceEqual( _read ) )
                 return false;
 
@@ -33,9 +38,8 @@ public sealed partial class DocumentFlowPanel
         private FlowSourceMark? Place( SourceMark mark )
         {
             var location = document.Model.LocationAtSource( document.Buffer.Side, document.Buffer.Path, mark.Offset );
-            return location.BlockIndex is { } index && document.Blocks.GetValueOrDefault( index ) is { } block
-                ? new( block, location.TextOffset, document.Model.Blocks[ index ].TextContent.Length, mark )
-                : null;
+            var ( index, offset ) = location.BlockIndex is { } holding ? ( holding, location.TextOffset ) : ( document.Model.BlockStartingFrom( mark.Offset ) ?? - 1, 0 );
+            return document.Blocks.GetValueOrDefault( index ) is { } block ? new( block, offset, document.Model.Blocks[ index ].TextContent.Length, mark ) : null;
         }
     }
 
@@ -52,6 +56,9 @@ public sealed partial class DocumentFlowPanel
 
     /// <summary>The label texts drawn by the last render, one entry per text line that carries labels, for the visual checks.</summary>
     public IReadOnlyList<string> SourceMarkLabelsDrawn { get; private set; } = [];
+
+    /// <summary>Where the last render drew the rows of each entry of <see cref="SourceMarkLabelsDrawn"/>, in the flow's coordinates.</summary>
+    public IReadOnlyList<Rect> SourceMarkLabelBounds { get; private set; } = [];
 
     /// <summary>The ticks drawn by the last render.</summary>
     public int SourceMarkTicksDrawn { get; private set; }
@@ -83,13 +90,17 @@ public sealed partial class DocumentFlowPanel
     {
         SourceMarkTicksDrawn = 0;
         SourceMarkLabelsDrawn = [];
+        SourceMarkLabelBounds = [];
         if ( SourceMarkInk is not { } ink )
             return;
 
         var labelGap = StudioLayout.Number( "PageBreak.LabelGap", this );
         var labelSize = StudioLayout.Number( "PageBreak.LabelSize", this );
         var thickness = StudioLayout.Number( "PageBreak.Thickness", this );
+        var columnGap = StudioLayout.Number( "Paper.ColumnGap", this );
+        var paperLeft = _papers.Count > 0 ? _papers[ 0 ].Left : 0;
         List<string> drawn = [];
+        List<Rect> bounds = [];
         foreach ( var line in SourceMarks
             .Select( mark => ( mark.Mark, Position: MarkPosition( mark ) ) )
             .Where( placed => placed.Position is not null )
@@ -99,22 +110,29 @@ public sealed partial class DocumentFlowPanel
             var ( _, first ) = line.First();
             foreach ( var ( mark, position ) in line )
             {
-                if ( position.Column is not { } column )
+                if ( position.Column is not { } tick )
                     continue;
-                context.DrawLine( MarkPen( ink, thickness, mark.Uncertain ), new( column, position.Top ), new( column, position.Top + position.LineHeight ) );
+                context.DrawLine( MarkPen( ink, thickness, mark.Uncertain ), new( tick, position.Top ), new( tick, position.Top + position.LineHeight ) );
                 SourceMarkTicksDrawn ++;
             }
 
-            // Parallel labels the margin cannot hold side by side stand one above the other, as a printed edition stacks them.
+            // The labels stand in the free strip left of their column: the paper's margin, or the gap after the column before it.
+            // Parallel labels the strip cannot hold side by side stand one above the other, as a printed edition stacks them, and a
+            // label longer than the strip ends in an ellipsis rather than running into text or off the paper.
             string[] texts = [ .. line.Select( placed => placed.Mark.Text ) ];
             var text = string.Join( SourceMark.Separator, texts );
-            var edge = ( first.Left ?? _columnLeft ) - labelGap;
-            var joined = Label( text );
-            FormattedText[] rows = joined.Width <= edge || texts.Length == 1 ? [ joined ] : [ .. texts.Select( Label ) ];
+            var column = first.Left ?? _columnLeft;
+            var edge = column - labelGap;
+            var strip = column > _columnLeft ? column - columnGap + labelGap : paperLeft;
+            var room = Math.Max( labelSize, edge - strip );
+            var joined = Fitted( text, room );
+            FormattedText[] rows = texts.Length == 1 || Label( text ).Width <= room ? [ joined ] : [ .. texts.Select( row => Fitted( row, room ) ) ];
             var top = rows.Length == 1 ? first.Top + ( first.LineHeight - joined.Height ) / 2 : first.Top;
             foreach ( var row in rows )
             {
-                context.DrawText( row, new( Math.Max( 0, edge - row.Width ), top ) );
+                Rect place = new( Math.Max( strip, edge - row.Width ), top, row.Width, row.Height );
+                context.DrawText( row, place.TopLeft );
+                bounds.Add( place );
                 top += row.Height;
             }
 
@@ -122,9 +140,19 @@ public sealed partial class DocumentFlowPanel
         }
 
         SourceMarkLabelsDrawn = drawn;
+        SourceMarkLabelBounds = bounds;
         return;
 
         FormattedText Label( string text ) => new( text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, labelSize, ink );
+
+        FormattedText Fitted( string text, double width )
+        {
+            var label = Label( text );
+            label.MaxTextWidth = width;
+            label.MaxLineCount = 1;
+            label.Trimming = TextTrimming.CharacterEllipsis;
+            return label;
+        }
     }
 
     /// <summary>The rendered line that holds a mark, within its reading column; null while its block is not in the flow.</summary>

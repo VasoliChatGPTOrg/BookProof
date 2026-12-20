@@ -111,6 +111,8 @@ public sealed partial class StudioWindow
         _referenceMarksPreparing = session;
         Events.Start( async () =>
         {
+            // Drawing asked for the labels: they are drawn again after it, never from inside it, however soon the maps are ready.
+            await Task.Yield();
             try
             {
                 await _referenceStatus.PrepareAsync( session );

@@ -12,22 +12,27 @@ internal sealed partial class GuiSuite
     private static ReferenceCoordinate SecondA341() => new( Guid.NewGuid(), LocatorKantA.Id, new( [ "341" ] ) );
 
     /// <summary>The fixture revision on separate lines with its reference systems, in Split, so Code and Design show the same document.</summary>
-    private StudioWindow OpenLocatorSplit( ReferenceSystemLibrary? library = null )
+    private StudioWindow OpenLocatorSplit( ReferenceSystemLibrary? library = null, string? source = null )
     {
-        var studio = OpenRevisionSource( LocatorLines );
+        var studio = OpenRevisionSource( source ?? LocatorLines );
         studio.Session.ChangeReferences( studio.Session.Project.References, library ?? LocatorLibrary() );
         Execute( studio, "view-split" );
         return studio;
     }
 
-    /// <summary>The label lines and ticks Code and Design drew in a fresh frame, after the labels' maps were built.</summary>
-    private static ( string[] Code, int CodeTicks, string[] Design, int DesignTicks ) DrawnReferenceLabels( StudioWindow studio )
+    /// <summary>The Code layer and the Design flow that draw the labels of the fixture document, after a fresh frame with the labels' maps built.</summary>
+    private static ( SourceMarkLabels Code, DocumentFlowPanel Design ) ReferenceLabelViews( StudioWindow studio )
     {
         Pump( studio.WhenIdleAsync() );
         RenderFrame( studio );
         var pane = studio.Views[ BookSide.Revision ];
-        var code = studio.CodeView.Tools.Single( tools => ReferenceEquals( tools.Key, pane.Editors[ "book.xhtml" ] ) ).Value.Labels;
-        var design = pane.DesignFlow!;
+        return ( studio.CodeView.Tools.Single( tools => ReferenceEquals( tools.Key, pane.Editors[ "book.xhtml" ] ) ).Value.Labels, pane.DesignFlow! );
+    }
+
+    /// <summary>The label lines and ticks Code and Design drew in a fresh frame, after the labels' maps were built.</summary>
+    private static ( string[] Code, int CodeTicks, string[] Design, int DesignTicks ) DrawnReferenceLabels( StudioWindow studio )
+    {
+        var ( code, design ) = ReferenceLabelViews( studio );
         return ( [ .. code.Drawn ], code.TicksDrawn, [ .. design.SourceMarkLabelsDrawn ], design.SourceMarkTicksDrawn );
     }
 
@@ -87,6 +92,10 @@ internal sealed partial class GuiSuite
         var buffer = RewriteDraft( studio, "book.xhtml", "science", "study" );
         CheckReferenceLabels( studio, [], 0, "A draft kept the committed text's labels" );
         session.UpdateDraft( buffer, buffer.Baseline );
+
+        // Review of cb7ac93e7, finding 6: the Design preview still shows the draft's text here, in which the committed offsets are
+        // other places; it shows no label rather than one inside a passage, until it is rendered from the committed text again.
+        Check( studio.Views[ BookSide.Revision ].DesignFlow!.SourceMarks.All( mark => mark.TextOffset == 0 ), "The preview of a withdrawn draft placed the committed text's labels inside its passages" );
         CheckReferenceLabels( studio, LocatorLabelLines, 4, "The labels did not return with the committed text" );
 
         // Applied text moves the places: the labels follow the new revision, and its Undo brings the earlier places back.
@@ -119,6 +128,74 @@ internal sealed partial class GuiSuite
         Execute( studio, "view-split" );
         CheckReferenceLabels( studio, LocatorLabelLines, 4, "The reopened project did not draw the chosen labels" );
         studio.CloseTestSession();
+    } );
+
+    /// <summary>The fixture with a section anchored by its ID, whose heading is written with an entity, on a line of its own.</summary>
+    private static readonly string LocatorSectionLines = LocatorLines.Replace( "</body>", "\n<section id='sec'><h2>Kant &amp; Hume</h2></section></body>", StringComparison.Ordinal );
+
+    /// <summary>Labels put on one passage so that, side by side, they are wider than the Code view.</summary>
+    private const int CrowdedLabels = 16;
+
+    private static string DescribeBounds( IEnumerable<Rect> bounds ) => string.Join( " | ", bounds );
+
+    // Issue #686 ("inline Design/Code markers") with the condition agreed on #675 (comment 7893996397, "layout unchanged"), after the
+    // review of cb7ac93e7 (findings 3, 4 and 7): labels are drawn only in free space beside their text. Protects that the labels of
+    // a crowded Code line are cut short instead of covering the line, that the Design margin stacks them inside the strip left of the
+    // text without touching a block, that a label anchored on a section stands at the section's first block in both views, and that
+    // in reading columns the labels of a later column stay in the gap before it, out of the text of the column before.
+    private void ReferenceInlineMarkerPlaceChecks() => Test( "Reference labels keep to the free space beside their text in a crowded Code line, the Design margin and reading columns",
+        () =>
+    {
+        var library = LocatorLibrary();
+        var studio = OpenLocatorSplit( library with
+        {
+            Coordinates = [ .. library.Coordinates,
+                Placed( LocatorKantA, "500", "sec", "Kant & Hume" ),
+                .. Enumerable.Range( 1001, CrowdedLabels ).Select( page => Placed( LocatorKantA, $"{page}", "k2", "Of the paralogisms" ) ) ]
+        },
+            LocatorSectionLines );
+        ChooseInlineLabels( studio, true );
+        var ( code, design ) = ReferenceLabelViews( studio );
+        var crowded = code.Drawn.Single( line => line.Contains( "A1001", StringComparison.Ordinal ) );
+        Check( code.Drawn.Count == 4 && design.SourceMarkLabelsDrawn.SequenceEqual( code.Drawn ) && crowded.Split( SourceMark.Separator ).Length == CrowdedLabels + 1 && code.Drawn[ ^ 1 ] == "A500",
+            $"Code and Design did not draw the same four label lines: [{string.Join( " | ", code.Drawn )}] and [{string.Join( " | ", design.SourceMarkLabelsDrawn )}]" );
+        Check( design.SourceMarks.Single( mark => mark.Mark.Text == "A500" ) is { TextOffset: 0 } section && section.BlockTextLength == "Kant & Hume".Length,
+            "The label of a section does not stand at the section's first block in Design" );
+
+        var view = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].TextArea.TextView.Bounds.Width;
+        Check( code.DrawnBounds.Count == 4 && code.DrawnBounds.All( label => label.Left >= 0 && label.Right <= view + .5 && label.Width <= view / 2 ),
+            $"A Code label left the {view} DIP view or covered most of its line: {DescribeBounds( code.DrawnBounds )}" );
+
+        var text = studio.Views[ BookSide.Revision ].DesignBlocks.Min( block => block.Value.TranslatePoint( default, design )!.Value.X );
+        Check( design.SourceMarkLabelBounds.Count >= CrowdedLabels + 4 && design.SourceMarkLabelBounds.All( label => label.Left >= 0 && label.Right <= text ),
+            $"A Design label left the margin before the text at {text}: {DescribeBounds( design.SourceMarkLabelBounds )}" );
+        studio.CloseTestSession();
+
+        var paragraphs = string.Concat( Enumerable.Range( 1, 60 ).Select( number => $"<p id='c{number}'>Paragraph {number}: the reader follows this sentence across the columns of the page, line after line.</p>" ) );
+        var columns = OpenRevisionSource( $"<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Columns</title></head><body>{paragraphs}</body></html>" );
+        int[] numbered = [ 1, 14, 27, 40, 53, 60 ];
+        columns.Session.ChangeReferences( columns.Session.Project.References,
+            library with
+            {
+                Coordinates = [ .. numbered.SelectMany( number => new[]
+            {
+                Placed( LocatorKantA, $"{100 + number}", $"c{number}", $"Paragraph {number}:" ),
+                Placed( LocatorKantB, $"{200 + number}", $"c{number}", $"Paragraph {number}:" )
+            } ) ]
+            } );
+        ReadingColumnsProbe probe = new( columns );
+        probe.Open( 0 );
+        ChooseInlineLabels( columns, true );
+        Pump( columns.WhenIdleAsync() );
+        probe.Settle();
+        RenderFrame( columns );
+        var placed = probe.Blocks().Select( probe.Placed ).ToArray();
+        var labels = probe.Flow.SourceMarkLabelBounds;
+        Check( probe.Columns().Length >= 2 && probe.Flow.SourceMarkLabelsDrawn.Count == numbered.Length && labels.Any( label => label.Left > probe.Columns().Min() ),
+            $"The fixture did not draw labels in a later column: {probe.Columns().Length} columns, labels at {DescribeBounds( labels )}" );
+        Check( labels.All( label => label.Left >= 0 && placed.All( block => !block.Intersects( label ) ) ),
+            $"A label of a reading column was drawn over the text of a column: {DescribeBounds( labels.Where( label => placed.Any( block => block.Intersects( label ) ) ) )}" );
+        columns.CloseTestSession();
     } );
 
     // Issue #686 ("inline Design/Code markers"; captures await a person's approval): the labels beside the text in Code and in the

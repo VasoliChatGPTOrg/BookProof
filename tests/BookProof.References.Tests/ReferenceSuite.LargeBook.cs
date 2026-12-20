@@ -171,6 +171,38 @@ public sealed partial class ReferenceSuite
         Assert.Equal( LargeMarkedParagraphs().Count() - 2, Prepared( status, session, first ).Length );
     }
 
+    // #686 "background large-book mapping" (review of fd2c44040, finding 5): maps that cannot be built must not be built again by
+    // every repaint and every caret move. Protects that a failed build stays the answer for its book and references: the request
+    // that started it gets the error, drawing is told there is nothing to wait for and gets no labels, later requests get the same
+    // error without reading the book again, and changed references are tried once more.
+    [ Fact( DisplayName = "Maps that cannot be built are not built again until the book or its references change" ) ]
+    public async Task FailedMapBuildIsRemembered()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        const string unclosed = "unclosed.xhtml";
+        var session = new EditingSession( new()
+        {
+            After = await ChapterBook( ( unclosed, "<p id='u'>Eins zwei drei<br></p>" ), ( "sound.xhtml", "<p id='s'>Vier fünf sechs</p>" ) )
+        } );
+        session.ChangeReferences( session.Project.References,
+            ReferenceSystems() with
+            {
+                Coordinates = [ Coordinate( KantA, Label( "1" ), unclosed, "u", "Eins zwei drei" ), Coordinate( KantA, Label( "2" ), "sound.xhtml", "s", "Vier fünf sechs" ) ]
+            } );
+        ReferencePositionStatus status = new();
+        Assert.False( status.TryPreparedMarkers( session, unclosed, out _ ) );
+        var failure = await Assert.ThrowsAnyAsync<Exception>( () => status.PrepareAsync( session, ct ) );
+        Assert.IsNotType<OperationCanceledException>( failure, false );
+        Assert.True( Prepared( status, session, "sound.xhtml" ).IsEmpty, "Maps that could not be built gave labels" );
+        Assert.Same( failure, await Assert.ThrowsAnyAsync<Exception>( () => status.MarkersAsync( session, "sound.xhtml", ct ) ) );
+        Assert.Equal( 1, status.MapBuilds );
+
+        RemoveFirstLargeBookCoordinate( session );
+        Assert.False( status.TryPreparedMarkers( session, "sound.xhtml", out _ ), "Changed references were not tried again" );
+        Assert.Equal( "A2", Assert.Single( await status.MarkersAsync( session, "sound.xhtml", ct ) ).Label.Replace( " ", "", StringComparison.Ordinal ) );
+        Assert.Equal( 2, status.MapBuilds );
+    }
+
     private static void RemoveFirstLargeBookCoordinate( EditingSession session )
     {
         var library = session.Project.References;
