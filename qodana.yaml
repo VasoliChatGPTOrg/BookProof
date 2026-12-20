@@ -48,6 +48,13 @@ exclude:
   - name: csharp_injection_rule-CommandInjection
     paths:
       - tests/BookProof.App.Tests
+  # Scan capture (#686) runs the installed Tesseract program to read image-only pages. The executable comes from a
+  # fixed list of system locations and never from PATH or a setting, it starts without a shell and with a fixed
+  # argument list, the page image goes to its standard input, and the only variable argument is the language list,
+  # which must match the language-code pattern before the process starts.
+  - name: csharp_injection_rule-CommandInjection
+    paths:
+      - src/BookProof.References/Coordinates/Capture/TesseractOcr.cs
 
 # No failure condition here: the workflow judges the problem count of every severity against the
 # falling QODANA_BASELINE variable (.github/actions/verification-summary/qodana.cjs).

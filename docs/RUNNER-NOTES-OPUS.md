@@ -25,6 +25,19 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 — Build 2364: the References Qodana finding
+
+- **Build 2364** ([run 50546418185](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50546418185), `93407a74`):
+  the References InspectCode stage now reports 0 findings and Print passes. References then failed in Qodana with one
+  new finding, `csharp_injection_rule-CommandInjection` at `ScanOcr.cs:232`, the `Process.Start` that runs Tesseract
+  (ff0e8153a, #686). The integration jobs were skipped behind it again.
+- **Resolution.** The launch is by design and already constrained: the executable comes from a fixed list of system
+  locations, there is no shell, the argument list is fixed and the language list must match the language-code pattern.
+  `TesseractOcr` moved unchanged into its own file, and `qodana.yaml` excepts that rule for that one file with the
+  reasons stated, like the existing XPath and GUI crash probe exceptions.
+- **Verification.** References.Tests 193/193, Build.Tests 524/524 (`QodanaUsesExistingPathsAndReleaseReferences`
+  checks that excluded paths exist). Qodana itself needs the licensed linter and was not run here.
+
 ## 2026-12-18 (noon) — Build 2363 module findings
 
 - **Build 2363** ([run 50281118323](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50281118323), `80f06229`,
