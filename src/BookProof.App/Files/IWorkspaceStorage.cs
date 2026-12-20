@@ -14,6 +14,15 @@ internal interface IWorkspaceStorage
 
     Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern );
 
+    /// <summary>
+    /// Whether file commands save to paths the application writes itself. Not so in the browser, where a save picker gives a file the
+    /// browser stores or downloads and the application never sees a path.
+    /// </summary>
+    bool SavesToPaths { get; }
+
+    /// <summary>The file a save picker gives for an EPUB copy where paths are not available; null when the reader cancels.</summary>
+    Task<IPickedFile?> SaveEpubFileAsync( IStorageProvider storage, string name );
+
     Task SaveProjectAsync( ReviewProject project, string path );
 
     Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths );

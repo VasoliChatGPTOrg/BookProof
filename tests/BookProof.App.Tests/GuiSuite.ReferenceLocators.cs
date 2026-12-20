@@ -102,6 +102,87 @@ internal sealed partial class GuiSuite
             static ReferenceLocatorChoice Export( ReferenceLocatorWorkbench _ ) => new( ExportScheme: LocatorKantA.Id, PageList: true );
         } );
 
+    // Shared by the desktop (#608 "preserve readable markers ... on export"; "Tests: offline export/reopen") and path-less (#686)
+    // export checks, required by the duplicate-code gate once #686 repeated the #608 assertions: the export of the A scheme with
+    // its page list is reported, the copy reads its two markers and its page list back with the readable marker in the text, and
+    // the revision and its history stay as they were.
+    private static void CheckKantAExport( StudioWindow studio, Book exported, int history )
+    {
+        var session = studio.Session;
+        Check( studio.GlobalStatus.Text!.StartsWith( UiText.Format( ReferenceUiText.ReferenceExportDone, 2, "Kant A", 2 ), StringComparison.Ordinal ), "The export was not reported: " + studio.GlobalStatus.Text );
+        Check( ReferenceExport.Read( exported ).Select( marker => ( marker.Label, marker.PageBreak ) ).SequenceEqual( [ ( "A19", true ), ( "A341", true ) ] ) &&
+            SourcePages.Read( exported ).Pages.Select( page => page.Label ).SequenceEqual( [ "A19", "A341" ] ) &&
+            exported.Documents[ 0 ].Dom.Body!.TextContent.Contains( "[A341]Of the paralogisms", StringComparison.Ordinal ),
+            "The exported copy does not read its markers back" );
+        Check( session.Project.After!.GetDocumentSource( "book.xhtml" ) == LocatorSource && session.HistoryCount == history && ReferenceExport.Read( session.Project.After ).IsEmpty,
+            "Exporting changed the revision or its history" );
+    }
+
+    // Issue #686 ("reference export from the browser build"; the record of #608 says "The browser build does not offer the export
+    // yet") with the condition agreed on #675 (comment 7893996397): "browser export cancellation". Where the application saves to no
+    // path, as in the browser, the chosen export goes into the file the save picker gives, through the same checks and with the same
+    // report as on the desktop; a cancelled save and a save chosen after the references changed write nothing, the file is released
+    // every time, and the revision and its history stay as they were. Export EPUB takes the same picker.
+    private void ReferenceLocatorBrowserExport() => Test( "Reference locator export writes into the save picker's file where there is no path, and a cancelled or outdated save writes nothing",
+        () =>
+        {
+            var studio = OpenLocatorRevision();
+            var session = studio.Session;
+            var history = session.HistoryCount;
+            var status = studio.GlobalStatus.Text;
+            studio.Files.SavePath = ( _, _ ) => throw new InvalidOperationException( "An export without paths asked for a path" );
+
+            string? suggested = null;
+            studio.Files.SaveEpubFile = name =>
+            {
+                suggested = name;
+                return Task.FromResult<IPickedFile?>( null );
+            };
+            OfferedLocators( studio, Export );
+            Check( suggested is not null && suggested.EndsWith( EpubFormat.Extension, StringComparison.Ordinal ) && studio.GlobalStatus.Text == status && session.HistoryCount == history,
+                $"A cancelled save was not left alone: suggested '{suggested}', status '{studio.GlobalStatus.Text}'" );
+
+            var library = session.Project.References;
+            MemoryPickedFile outdated = new( "outdated.epub" );
+            studio.Files.SaveEpubFile = _ =>
+            {
+                session.ChangeReferences( library, library with
+                {
+                    Coordinates = library.Coordinates.RemoveAt( 0 )
+                } );
+                return Task.FromResult<IPickedFile?>( outdated );
+            };
+            OfferedLocators( studio, Export );
+            Check( outdated is { Writes: 0, Disposed: true } && studio.GlobalStatus.Text == ReferenceUiText.ReferenceLocatorsContextChanged,
+                $"A save chosen after the references changed was written or kept: {outdated.Writes} writes, status '{studio.GlobalStatus.Text}'" );
+            Execute( studio, "undo" );
+            Check( ReferenceEquals( library, session.Project.References ) );
+            history = session.HistoryCount;
+
+            MemoryPickedFile copy = new( "references.epub" );
+            studio.Files.SaveEpubFile = _ => Task.FromResult<IPickedFile?>( copy );
+            OfferedLocators( studio, Export );
+            Check( copy is { Writes: 1, Disposed: true }, $"The copy was not written once and released: {copy.Writes} writes" );
+            CheckKantAExport( studio, LoadedFrom( copy ), history );
+
+            MemoryPickedFile book = new( "book.epub" );
+            studio.Files.SaveEpubFile = _ => Task.FromResult<IPickedFile?>( book );
+            Execute( studio, "export" );
+            Check( book is { Writes: 1, Disposed: true } && LoadedFrom( book ).GetDocumentSource( "book.xhtml" ) == LocatorSource && ReferenceExport.Read( LoadedFrom( book ) ).IsEmpty,
+                "Export EPUB did not write the revision itself into the picker's file" );
+            studio.CloseTestSession();
+            return;
+
+            static ReferenceLocatorChoice Export( ReferenceLocatorWorkbench _ ) => new( ExportScheme: LocatorKantA.Id, PageList: true );
+
+            static Book LoadedFrom( MemoryPickedFile file )
+            {
+                var reading = Book.LoadBytesAsync( file.Name, file.Bytes );
+                Pump( reading );
+                return reading.GetAwaiter().GetResult();
+            }
+        } );
+
     // #608, #659 and UI-09: a reference export must not overwrite the shared snapshot warning with
     // marker counts when a later edit arrives before the write reports completion.
     private void ReferenceLocatorExportSnapshot() => Test( "Reference locator export keeps the newer draft warning and the original copy",
@@ -238,16 +319,9 @@ internal sealed partial class GuiSuite
         // An export writes a separate copy with readable markers and the A pagination as its page list; the revision stays as it was.
         var destination = Path.Combine( TempDirectory, "references.epub" );
         Pump( studio.ExportReferencesToAsync( destination, LocatorKantA.Id, true ) );
-        Check( studio.GlobalStatus.Text!.StartsWith( UiText.Format( ReferenceUiText.ReferenceExportDone, 2, "Kant A", 2 ), StringComparison.Ordinal ), "The export was not reported: " + studio.GlobalStatus.Text );
         var reading = Book.LoadAsync( destination );
         Pump( reading );
-        var exported = reading.GetAwaiter().GetResult();
-        Check( ReferenceExport.Read( exported ).Select( marker => ( marker.Label, marker.PageBreak ) ).SequenceEqual( [ ( "A19", true ), ( "A341", true ) ] ) &&
-            SourcePages.Read( exported ).Pages.Select( page => page.Label ).SequenceEqual( [ "A19", "A341" ] ) &&
-            exported.Documents[ 0 ].Dom.Body!.TextContent.Contains( "[A341]Of the paralogisms", StringComparison.Ordinal ),
-            "The exported copy does not read its markers back" );
-        Check( session.Project.After!.GetDocumentSource( "book.xhtml" ) == LocatorSource && session.HistoryCount == history && ReferenceExport.Read( session.Project.After ).IsEmpty,
-            "Exporting changed the revision or its history" );
+        CheckKantAExport( studio, reading.GetAwaiter().GetResult(), history );
         studio.CloseTestSession();
         return;
 

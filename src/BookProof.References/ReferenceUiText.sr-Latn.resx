@@ -732,9 +732,6 @@
   <data name="ReferenceExportNoNavigation" xml:space="preserve">
     <value>Knjiga nema navigacioni dokument, pa spisak stranica nije upisan.</value>
   </data>
-  <data name="ReferenceExportBrowser" xml:space="preserve">
-    <value>Izvoz sa referencama je dostupan u aplikaciji za računar.</value>
-  </data>
   <data name="EditionComparisonHelp" xml:space="preserve">
     <value>Uporedite kanonsku referencu, kao što je 1094a1 ili A19, u reviziji, originalu i skenu. Jednake oznake iste šeme se poklapaju neposredno; druga šema se dostiže samo preko korespondencija koje ste potvrdili, nikada po sličnom tekstu. Nedostajuća, ponovljena, nesigurna, višestruka i protivrečna poklapanja se navode, a ne pogađaju. Prikaz poklapanja pomera samo okno njegovog izvora.</value>
   </data>

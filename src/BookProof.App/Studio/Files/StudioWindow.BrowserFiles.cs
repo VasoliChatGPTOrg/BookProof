@@ -53,25 +53,24 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var version = session.ChangeVersion;
-        using var file = await StorageProvider.SaveFilePickerAsync( new FilePickerSaveOptions
-        {
-            SuggestedFileName = name,
-            DefaultExtension = EpubFormat.Extension.TrimStart( '.' ),
-            ShowOverwritePrompt = true,
-            FileTypeChoices = [ new( ControlsText.ExportEPUB )
-            {
-                Patterns = [ FilePatterns.Epub ], MimeTypes = [ EpubFormat.MimeType ]
-            } ]
-        } );
+        using var file = await Storage.SaveEpubFileAsync( StorageProvider, name );
         if ( file is null || !ProjectReader.ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             return;
 
-        await Writes.ExportRevisionAsync( ( book, _ ) => EpubExport.ValidateDestination( book, file.Name, [] ),
+        await ExportToBrowserFileAsync( file, book => book.ExportBytesAsync() );
+    }
+
+    /// <summary>
+    /// Writes an EPUB copy into the file a save picker gave, through the same checks as Export EPUB (drafts applied, validation). The
+    /// copy is the revision itself or bytes made from it, such as a reference export (#686); the completion text reports the latter.
+    /// </summary>
+    private Task ExportToBrowserFileAsync( IPickedFile file, Func<Book, Task<byte[]>> export, Func<string?>? completion = null ) =>
+        Writes.ExportRevisionAsync( ( book, _ ) => EpubExport.ValidateDestination( book, file.Name, [] ),
             async ( book, _ ) =>
             {
-                var bytes = await book.ExportBytesAsync();
+                var bytes = await export( book );
                 await using var stream = await file.OpenWriteAsync();
                 await stream.WriteAsync( bytes );
-            } );
-    }
+            },
+            completion );
 }

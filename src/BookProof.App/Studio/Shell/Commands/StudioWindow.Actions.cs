@@ -231,7 +231,7 @@ public sealed partial class StudioWindow
         if ( book is null )
             return;
         var name = FilePatterns.ExportBookFileName( book.Name, State.Mode );
-        if ( OperatingSystem.IsBrowser() )
+        if ( !Storage.SavesToPaths )
         {
             await ExportBrowserBookAsync( name );
             return;
