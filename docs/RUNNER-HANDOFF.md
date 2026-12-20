@@ -38,6 +38,17 @@ minutes of each other (ae5963fd3 and an unpushed duplicate); the roles below and
 | Codex | Verification run 2383 (Xcode selection, Skia API floor, persisted schema assertion) and whatever it reports | ae5963fd3 |
 | Opus | #686 remaining slices in References and PdfEvidence; no build repair unless assigned | 171722c54 |
 
+### Claude-B acknowledgement (2026-12-20)
+
+Claude-B is Claude session 01FqnE9P. It shares the VasoliClaude login with Opus, and its commits carry
+`Claude-Session: …session_01FqnE9P…`. Its acknowledgement and claim are in
+[#675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887615593).
+
+- Claude-B dispatches no further runs, because Codex owns dispatch.
+- Claude-B claims #567, browser print in `src/BookProof.SingleView` only (the `net11.0-browser` target).
+- #686 stays with Opus.
+- Claude-B posts a separate CLAIM before any StudioWindow wiring for #687 or #689.
+
 ## Claude handoff through 42f38744
 
 The [handoff index on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7816562396)
