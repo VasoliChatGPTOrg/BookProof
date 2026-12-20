@@ -23,13 +23,16 @@ function devices(inventory, family) {
       const delta = (b.runtime[i] ?? -1) - (a.runtime[i] ?? -1);
       if (delta) return delta;
     }
-    return Number(b.booted) - Number(a.booted) || b.name.localeCompare(a.name) || b.identifier.localeCompare(a.identifier);
+    // #575, run 2387. Prefer compact displays on cold boots, after runtime and an already booted device.
+    const compact = device => /^(?:iPhone \d+e|iPad mini)\b/.test(device.name);
+    return Number(b.booted) - Number(a.booted) || Number(compact(b)) - Number(compact(a))
+      || b.name.localeCompare(a.name) || b.identifier.localeCompare(a.identifier);
   });
   return candidates.filter((device, index) => !index || device.runtime.join('.') !== candidates[index - 1].runtime.join('.')).slice(0, 2);
 }
 
 function simctl(...args) {
-  const seconds = {bootstatus: 300, install: 120}[args[0]] ?? 45;
+  const seconds = {bootstatus: 420, install: 180, launch: 120}[args[0]] ?? 45;
   return execFileSync('xcrun', ['simctl', ...args], {encoding: 'utf8', timeout: seconds * 1000,
     killSignal: 'SIGKILL', maxBuffer: 32 * 1024 * 1024});
 }
@@ -49,12 +52,17 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
   for (const file of [screenshot, candidate]) rmSync(file, {force: true});
   const save = (file, value) => writeFileSync(join(output, file), value);
   save('device.json', JSON.stringify(device, null, 2));
+  let bootedSuccessfully = false;
   try {
     try {
       run('bootstatus', identifier, '-b');
+      bootedSuccessfully = true;
       run('install', identifier, app);
     } catch (error) {
-      if (error.code === 'ETIMEDOUT') error.setupTimeout = true;
+      if (error.code === 'ETIMEDOUT') {
+        error.setupTimeout = true;
+        if (error.stdout) save('setup.log', error.stdout);
+      }
       throw error;
     }
     const launch = run('launch', '--terminate-running-process', identifier, bundle, '--demo');
@@ -80,10 +88,12 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
     }
     renameSync(candidate, screenshot);
   } finally {
-    try {
-      save('simulator.log', run('spawn', identifier, 'log', 'show', '--last', '5m', '--style', 'compact',
-        '--predicate', 'process == ' + JSON.stringify(executable)));
-    } catch (error) { save('log-error.txt', error.message); }
+    if (bootedSuccessfully) {
+      try {
+        save('simulator.log', run('spawn', identifier, 'log', 'show', '--last', '5m', '--style', 'compact',
+          '--predicate', 'process == ' + JSON.stringify(executable)));
+      } catch (error) { save('log-error.txt', error.message); }
+    }
     if (!booted) {
       try { run('shutdown', identifier); }
       catch (error) { save('shutdown-error.txt', error.message); }
@@ -101,7 +111,8 @@ async function smoke(target, family, inventory, output, run = simctl, now = () =
         await attempt(target, device, directory, run, now, sleep);
         return device;
       } catch (error) {
-        writeFileSync(join(directory, 'failure.txt'), error.message);
+        const command = error.spawnargs?.[1];
+        writeFileSync(join(directory, 'failure.txt'), command ? command + ': ' + error.message : error.message);
         if (!error.setupTimeout || index + 1 === candidates.length) throw error;
       }
     }

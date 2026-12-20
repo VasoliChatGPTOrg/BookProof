@@ -24,6 +24,17 @@ test('simulator selection is numeric, family-specific and restricted to iOS', ()
   assert.throws(() => devices({devices: {}}, 'iPad'), /No available/);
 });
 
+// #575, run 2387. Air and Pro 13-inch were selected by descending name on a cold runner.
+test('cold boots prefer compact models on the same runtime without displacing a booted device', () => {
+  const phones = [make('iPhone Air', 'air'), make('iPhone 17e', 'compact')];
+  const list = [...phones, make('iPad Pro 13-inch', 'pro'), make('iPad mini (A20 Pro)', 'mini')];
+  const cold = {devices: {'com.apple.CoreSimulator.SimRuntime.iOS-27-2': list}};
+  assert.equal(devices(cold, 'iPhone')[0].identifier, 'compact');
+  assert.equal(devices(cold, 'iPad')[0].identifier, 'mini');
+  list.push(make('iPhone 18', 'running', 'Booted'));
+  assert.equal(devices(cold, 'iPhone')[0].identifier, 'running');
+});
+
 test('the application must match both PID and exact bundle', () => {
   const services = '78 0 UIKitApplication:dev.bookproof[foo]';
   assert.ok(running(services, target.bundle, '78'));
@@ -38,7 +49,9 @@ function fixture(t, failure) {
   let now = 0;
   function run(...args) {
     calls.push(args);
-    if (args[0] === failure && args.includes('ready')) throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT'});
+    if (args[0] === failure && args.includes('ready')) {
+      throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT', spawnargs: ['simctl', ...args], stdout: 'setup progress'});
+    }
     if (args[0] === 'launch') return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
     if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]';
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
@@ -61,7 +74,10 @@ for (const failure of ['install', 'bootstatus']) {
   test('retry on a different runtime after timeout at ' + failure, async t => {
     const {start, output, calls} = fixture(t, failure);
     assert.equal((await start()).identifier, 'old');
-    assert.match(readFileSync(join(output, 'attempt-1/failure.txt'), 'utf8'), /timed out/);
+    // #575, run 2387. A bare xcrun timeout did not identify the failed operation.
+    assert.equal(readFileSync(join(output, 'attempt-1/failure.txt'), 'utf8'), failure + ': timed out');
+    assert.equal(readFileSync(join(output, 'attempt-1/setup.log'), 'utf8'), 'setup progress');
+    assert.equal(existsSync(join(output, 'attempt-1/simulator.log')), failure === 'install');
     assert.ok(existsSync(join(output, 'attempt-2/demo.png')));
     assert.deepEqual(calls.at(-1), ['shutdown', 'old']);
   });

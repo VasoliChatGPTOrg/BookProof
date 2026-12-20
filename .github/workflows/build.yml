@@ -1578,6 +1578,8 @@ jobs:
           name: BookProof-ios-simulator-app
           path: src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app
           if-no-files-found: error
+      - name: Release compiler and MSBuild memory before starting CoreSimulator
+        run: dotnet build-server shutdown
       - name: Launch the demo on iPhone and iPad simulators
         uses: actions/github-script@v9
         with:
