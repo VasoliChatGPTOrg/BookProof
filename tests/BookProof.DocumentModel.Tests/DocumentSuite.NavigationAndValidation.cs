@@ -17,6 +17,27 @@ public sealed partial class DocumentSuite
         Assert.True( model.BlockAtAnchor( "hidden", null ) is null && model.BlockAtAnchor( "missing", null ) is null );
     }
 
+    // Issue #686 ("inline Design/Code markers"; review of cb7ac93e7, findings 6 and 7): Design draws a module's label at a source
+    // offset. Protects the two questions it asks the document: a place that lies in no block, such as the start of a section's
+    // content, stands before the block that follows it (and after the last block before none), and offsets are trusted only in a
+    // document read from the very text they were measured in.
+    [ Fact( DisplayName = "A place between blocks stands before the block that follows it, and a document knows the source it was read from" ) ]
+    public void BlockFollowingSourcePlace()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Places</title></head><body><section id='s'>\n<h1>Title</h1><p>First.</p></section>\n<p>Last.</p>\n</body></html>";
+        using var model = new DesignDocument( source );
+        var content = source.IndexOf( "<section id='s'>", StringComparison.Ordinal ) + "<section id='s'>".Length;
+        Assert.Null( model.LocationAtSource( BookSide.Revision, "text.xhtml", content ).BlockIndex );
+        Assert.Equal( 0, model.BlockStartingFrom( content ) );
+        Assert.Equal( 0, model.BlockStartingFrom( 0 ) );
+        Assert.Equal( 1, model.BlockStartingFrom( source.IndexOf( "Title", StringComparison.Ordinal ) ) );
+        Assert.Equal( 2, model.BlockStartingFrom( source.IndexOf( "</section>", StringComparison.Ordinal ) ) );
+        Assert.Null( model.BlockStartingFrom( source.IndexOf( "Last.", StringComparison.Ordinal ) ) );
+
+        Assert.True( model.ReadFrom( source ) && model.ReadFrom( new string( source.AsSpan() ) ), "The document did not know its own source" );
+        Assert.False( model.ReadFrom( source.Replace( "First", "Erste", StringComparison.Ordinal ) ), "A document vouched for offsets in another text" );
+    }
+
     // Issue #112 (MODE-05): a location holds the source, resource, element and text offset and the selection
     // direction; this protects those parts instead of lines or pixels.
     [ Fact( DisplayName = "Document locations retain semantic offsets, source positions and directional selection" ) ]

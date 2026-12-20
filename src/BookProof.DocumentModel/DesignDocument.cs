@@ -154,6 +154,27 @@ public sealed partial class DesignDocument : IDisposable
         return null;
     }
 
+    /// <summary>
+    /// The first block that begins at or after a source offset: the text that a place between blocks, such as the start of a
+    /// section's content, stands before. Null when no block follows.
+    /// </summary>
+    public int? BlockStartingFrom( int offset )
+    {
+        int? following = null;
+        for ( var i = 0; i < Blocks.Count; i ++ )
+        {
+            if ( SourceStart( Blocks[ i ] ) is { } start && start >= offset && ( following is null || start < SourceStart( Blocks[ following.Value ] ) ) )
+            {
+                following = i;
+            }
+        }
+
+        return following;
+    }
+
+    /// <summary>Whether the document was read from this source, so offsets in it are offsets in the document.</summary>
+    public bool ReadFrom( string source ) => ReferenceEquals( _source, source ) || _source == source;
+
     public IElement? ElementAtSourceOffset( int offset ) => Document.All
         .Where( e => SourceStart( e ) is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
         .OrderByDescending( SourceStart ).FirstOrDefault()

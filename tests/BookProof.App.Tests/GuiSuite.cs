@@ -296,6 +296,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReferenceLocatorChecks();
         ReferenceStatusChoiceChecks();
         ReferenceInlineMarkerChecks();
+        ReferenceInlineMarkerPlaceChecks();
         ReferenceLocatorExportPicker();
         ReferenceLocatorBrowserExport();
         ReferenceLocatorExportSnapshot();

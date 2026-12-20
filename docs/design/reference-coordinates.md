@@ -388,18 +388,28 @@ caret, the selection, the line layout of Code and the block layout of Design sta
   status bar. `ReferenceInlineMarker` is one label of a document: the source offset where its text begins, its scheme, the formatted
   label and whether the place is uncertain (a repeated or ambiguous label). An unplaced coordinate gives no label. Drawing cannot
   wait, so `TryPreparedMarkers` answers at once and `PrepareAsync` builds missing maps off the UI thread; the views draw again when
-  they are ready. A draft typed in one document does not discard the labels of the others.
+  they are ready. A draft typed in one document does not discard the labels of the others. Maps that cannot be built (for example
+  a committed document that is not well-formed XML) are reported once to the request that built them; drawing then has no labels
+  and nothing to wait for, and the book is read again only when it or the references change.
 - **Currency.** Labels describe the committed revision. A document with a pending or invalid draft shows none, because the draft's
   offsets are not the committed text; they return when the draft is undone or applied. Applied text, edited references, Undo and
   Redo replace the maps, and labels of an earlier state are never handed to drawing. The original shows none.
 - **Contracts.** The editors do not know References. `SourceMark( Offset, Label, Uncertain )` in `BookProof.DocumentModel` is the
   neutral value, and `ICodeSurfaceHost.SourceMarks` and `IDesignSurfaceHost.SourceMarks` are optional host members that default to
-  none. The application answers both from `StudioWindow.ReferenceMarks` and redraws on session changes.
+  none. The application answers both from `StudioWindow.ReferenceMarks` and redraws on session changes, always after the frame
+  that asked and never from inside it. An edition built without References (`BookProofIncludeReferences=false`) leaves the host
+  members at their defaults.
 - **Code.** `SourceMarkLabels` is a layer above the editor's text: a tick at each place and the labels of a text line after its
   end, or at the right edge of the view on the editor's background when the line runs past it, so the labels of a long line stay in
-  sight (they then cover the last characters shown of that line until it is scrolled).
+  sight (they then cover the last characters shown of that line until it is scrolled). The labels of one line take at most two
+  fifths of the view's width and end in an ellipsis beyond that, and a line's end is its right extent, also where its last
+  character is written right to left.
 - **Design.** `DocumentFlowPanel` draws a tick at the place and the labels of the line in the left margin, like the marginal
-  numbers of a printed edition; parallel labels the margin cannot hold side by side stand one above the other.
+  numbers of a printed edition; parallel labels the margin cannot hold side by side stand one above the other. The labels keep to
+  the free strip left of their column — the paper's margin, or in reading columns the gap after the column before — and a label
+  longer than the strip ends in an ellipsis. A place between blocks, such as the start of a section's content, stands before the
+  block that follows it. A flow rendered from another text than the committed one (a draft's preview, text edited in place) shows
+  no labels until it is rendered again.
 - **Appearance.** Ticks and labels use the theme's accent brush. An uncertain label ends in `?` and has a dashed tick.
 
 ## Edition comparison (#609)
@@ -526,14 +536,16 @@ copy, with and without a page list, that keeps the carried markers and writes on
 `reference-locators-<theme>` captures render the dialog. `ReferenceSuite.InlineMarkers` (#686) covers the labels of a document with
 their offsets, scheme order, uncertain and unplaced cases, their currency across edited references, Undo, drafts and stale maps, and
 the saved choice beside the status bar choice; `GuiSuite.ReferenceInlineMarkers` draws them in Code and Design through the dialog's
-option, with the feature off, unchanged layout and selection, drafts, applied text, Undo, edited references and a reopened project,
+option, with the feature off, unchanged layout and selection, drafts, the preview of a withdrawn draft, applied text, Undo, edited
+references and a reopened project, and checks that a crowded Code line, the Design margin, a section's label and reading columns
+keep the labels in free space,
 and `reference-inline-labels-<theme>` captures render both views. `GuiSuite.ReferenceLocators` also drives the export where there
 is no path (#686): the copy written once into the save picker's file with its markers and page list, a cancelled save, a save chosen
 after the references changed, the released file and Export EPUB through the same picker; `tests/browser/document-workflow.mjs`
 downloads an EPUB through that picker in each installed browser engine. `ReferenceSuite.LargeBook` (#686) states the work for a
 generated book of 4,800 paragraphs in counts, not in time: the comparisons of placing 480 markers and their growth when the book
 doubles, and one map build shared by the status bar and both views, kept across drafts and a reader who stops waiting, and repeated
-only for changed references.
+only for changed references, and that a book whose maps cannot be built is read once.
 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a

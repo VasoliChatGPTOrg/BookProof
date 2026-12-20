@@ -34,16 +34,15 @@ public sealed class ReferencePositionStatus
     }
 
     /// <summary>
-    /// The maps of one state being built for everyone who asks meanwhile. It belongs to no caller, so a caller who stops waiting does
-    /// not end it; it is abandoned when the session's book or references are replaced before it ends.
+    /// The maps of one state, being built or built, for everyone who asks. The build belongs to no caller, so a caller who stops
+    /// waiting does not end it; it is abandoned when the session's book or references are replaced before it ends. A build that
+    /// failed stays the answer for its state, so a book whose maps cannot be built is not read again on every request.
     /// </summary>
-    private sealed record MapBuild( Book Book, ReferenceSystemLibrary Library, CancellationTokenSource Abandoned, Task<ImmutableArray<ReferenceMap>> Maps )
+    private sealed record MapBuild( Book Book, ReferenceSystemLibrary Library, CancellationTokenSource Abandoned, Task<Snapshot> Ready )
     {
-        internal bool Serves( Book book, ReferenceSystemLibrary library ) =>
-            ReferenceEquals( Book, book ) && ReferenceEquals( Library, library ) && Maps is { IsFaulted: false, IsCanceled: false };
+        internal bool Describes( Book? book, ReferenceSystemLibrary library ) => ReferenceEquals( Book, book ) && ReferenceEquals( Library, library ) && !Ready.IsCanceled;
     }
 
-    private readonly ConditionalWeakTable<EditingSession, Snapshot> _snapshots = new();
     private readonly ConditionalWeakTable<EditingSession, MapBuild> _builds = new();
     private readonly Lock _buildsGate = new();
     private int _mapBuilds;
@@ -80,10 +79,15 @@ public sealed class ReferencePositionStatus
         markers = [];
         if ( !Placeable( session ) || HasDraft( session, path ) )
             return true;
-        if ( !_snapshots.TryGetValue( session, out var cached ) || !cached.Matches( session ) )
+        if ( Present( session ) is not { Ready: { IsCompleted: true } built } )
             return false;
 
-        markers = cached.Markers( path );
+        // Maps that could not be built give no labels and nothing to wait for; the request that built them reported why.
+        if ( built.IsCompletedSuccessfully )
+        {
+            markers = built.Result.Markers( path );
+        }
+
         return true;
     }
 
@@ -104,42 +108,32 @@ public sealed class ReferencePositionStatus
     {
         if ( session.Project.After is not { } book || session.Project.References is not { Schemes.IsEmpty: false } library )
             return null;
-        if ( Current( session ) is { } cached )
-            return cached;
 
-        ImmutableArray<ReferenceMap> maps;
         try
         {
-            maps = await Build( session, book, library ).WaitAsync( ct );
+            var snapshot = await Build( session, book, library ).WaitAsync( ct );
+            return snapshot.Matches( session ) ? snapshot : null;
         }
         catch ( OperationCanceledException ) when ( !ct.IsCancellationRequested )
         {
             // The build was abandoned for a newer book or newer references; this caller did not stop waiting.
             return null;
         }
-
-        if ( Current( session ) is { } stored )
-            return stored;
-
-        Snapshot snapshot = new( book, library, maps );
-        if ( !snapshot.Matches( session ) )
-            return null;
-
-        _snapshots.AddOrUpdate( session, snapshot );
-        return snapshot;
     }
 
-    private Snapshot? Current( EditingSession session ) => _snapshots.TryGetValue( session, out var cached ) && cached.Matches( session ) ? cached : null;
+    /// <summary>The build of the session's present book and references, when one was started.</summary>
+    private MapBuild? Present( EditingSession session ) =>
+        _builds.TryGetValue( session, out var build ) && build.Describes( session.Project.After, session.Project.References ) ? build : null;
 
     /// <summary>The running or finished build of a state, or a new one that abandons the build of the session's earlier state.</summary>
-    private Task<ImmutableArray<ReferenceMap>> Build( EditingSession session, Book book, ReferenceSystemLibrary library )
+    private Task<Snapshot> Build( EditingSession session, Book book, ReferenceSystemLibrary library )
     {
         lock ( _buildsGate )
         {
             if ( _builds.TryGetValue( session, out var running ) )
             {
-                if ( running.Serves( book, library ) )
-                    return running.Maps;
+                if ( running.Describes( book, library ) )
+                    return running.Ready;
 
                 running.Abandoned.Cancel();
             }
@@ -147,9 +141,12 @@ public sealed class ReferencePositionStatus
             CancellationTokenSource abandoned = new();
             var ended = abandoned.Token;
             Interlocked.Increment( ref _mapBuilds );
-            MapBuild build = new( book, library, abandoned, Task.Run( () => new ReferenceMap.Builder( book, BookSide.Revision, library, ended ).All(), ended ) );
+            MapBuild build = new( book,
+                library,
+                abandoned,
+                Task.Run( () => new Snapshot( book, library, new ReferenceMap.Builder( book, BookSide.Revision, library, ended ).All() ), ended ) );
             _builds.AddOrUpdate( session, build );
-            return build.Maps;
+            return build.Ready;
         }
     }
 
