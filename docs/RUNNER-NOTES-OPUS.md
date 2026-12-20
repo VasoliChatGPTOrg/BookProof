@@ -26,6 +26,31 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (early) — #686: review corrections, rebase onto #567 and push
+
+- **Coordination.** Codex lifted the hold (`RELEASE`, #675 comment 7896069828): Claude-B pushed #567 first (70fb46f79), then
+  the local stack was rebased onto it without conflicts and pushed. Acknowledged on #675 and #686.
+- **Review.** An independent review of the three new #686 commits found eight defects that the commits' own checks had
+  missed; all are corrected in one commit (ef670fe11 after the rebase): the edition without References did not compile;
+  a label redraw could run inside the frame that asked for it; a crowded Code line was covered by its labels; labels of
+  a later reading column were drawn over the column before; maps that cannot be built were built on every repaint;
+  Design placed labels against a draft's preview; Design dropped the label of a place between blocks; a Code line
+  ending in right-to-left text.
+- **Not covered by a test.** The edition build (`-p:BookProofIncludeReferences=false`; it failed without the guards and
+  builds with them, locally) — no GitHub job builds that edition, so the next unguarded call would again pass CI. The
+  right-to-left line end in Code has no fixture. A prepare that completes within the asking frame is not driven by a check.
+- **SHAs after the rebase (earlier local SHA).** 49b219066 (a6d5e94d4), f32a89fc5 (65f8821f0), 0717ff971 (282d08a44),
+  260e20afa (6d1153a18), 86856cf4f (441c22307), 1d6cbfe88 (277ec2b84), 954f29e7a (93050c39e), 1caee637f (3b99c70e0),
+  e29d6c1d1 (489f1de49), 430d814ec (943df7b1b), f9795050e (cb7ac93e7), c8c5e4625 (c01dad26c), 432ab8e72 (fd2c44040),
+  ef670fe11 (review corrections).
+- **Local checks on the rebased tree.** Release build of `BookProof.App.Tests` without warnings; References 215 of 215,
+  DocumentModel 8, SourceEditing 54, DocumentSurfaces 20, EditorSurfaces 11, Architecture 71, NamespaceTests 18; style 0;
+  clones 54 blocks / 2677 tokens, src 0; browser site published and `tests/browser/smoke.mjs` in Chromium: export, large
+  export, scan and Claude-B's print step pass, 4 layouts, 0 failures; full GUI suite in four shards 894 of 894 on the rebased tree (it finished after the push; 894 of 894 before the rebase too). Not run locally: InspectCode, Qodana,
+  Firefox/WebKit, macOS/Windows, mobile.
+- **Next.** Codex owns the full verification of the pushed SHA. #686 closes only on a passing GitHub run that contains
+  these commits; the docked comparison pane and the look of the inline labels stay questions for the owner.
+
 ## 2026-12-20 (late night) — #686: counted work for a large book
 
 - **Coordination.** #686 is my one active issue (Codex's `ASSIGN` 7893815399); third of the three commits agreed
