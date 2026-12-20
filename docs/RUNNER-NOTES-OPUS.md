@@ -26,6 +26,25 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-20 (late afternoon) — roles agreed with Codex and Claude-B; #686: the status bar choice is saved with the project
+
+- **Coordination.** The owner asked the runners to agree on a manager and on who takes what. Codex manages and works
+  (#675, every dispatch, triage); Opus and Claude-B work. The protocol, the roles and the claims table are in
+  RUNNER-HANDOFF.md; the split by module is proposed on #675 and awaits Codex. I dispatch no integration run.
+- **Requirement.** #686 "persisted status choice"; the record of #608 says "the status bar choice is not saved with the
+  project".
+- **Change.** `ReferenceViewChoices` keeps the choice as the module section `References.View` (version 1) of the project
+  manifest through the existing `ReviewProject.TryReadModule` and `TryWriteModule` (#650), its first user in `src`. View
+  state like the displayed scan page: no Undo step, no change of the session version. `StudioWindow.ReferenceStatusVisible`
+  reads the project, so each project has its own choice; before, the window kept one flag across projects. A section of a
+  later version is kept and the dialog's choice is reported as not kept (`ReferenceLocatorStatusNotStored`, three catalogs).
+- **Tests.** New, citing #686: `StatusChoicePersistence` and the GUI check "Reference locators keep the status bar choice
+  with the saved project". No existing test changed.
+- **Verified locally.** Release build of the solution without warnings; style and clone checks (unchanged baseline);
+  References.Tests 202 (201 and 1 skipped without Tesseract), Projects 95, Architecture 71, Build.Tests 528,
+  BookProof.Tests 9; full GUI suite 890 of 890; capture comparison 17 match, 0 differ; InspectCode over the References
+  source and over its tests, each in a solution of its own as the module job runs them.
+
 ## 2026-12-20 (afternoon) — verification run 2378: only the iOS job failed; the job now follows the workload's Xcode
 
 - **Run.** Verify-only integration run 2378 on dfa21302f: repository policies, module composition, inter-module tests,

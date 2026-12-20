@@ -125,6 +125,43 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+    // Issue #686 ("persisted status choice"; the record of #608 says "the status bar choice is not saved with the project"): the choice
+    // made in the dialog is kept in the project without an Undo step, so a saved and reopened project names the references at the
+    // caret without the dialog, and a project saved before the choice names none.
+    private void ReferenceStatusChoiceChecks() => Test( "Reference locators keep the status bar choice with the saved project",
+        () =>
+    {
+        var studio = OpenLocatorRevision( "transcendental aesthetic" );
+        var history = studio.Session.HistoryCount;
+        var unchosen = Path.Combine( TempDirectory, "reference-status-unchosen.bookproof" );
+        Pump( studio.SaveProjectToAsync( unchosen ) );
+        OfferedLocators( studio, offered =>
+        {
+            offered.ShowStatus = true;
+            return null;
+        } );
+        Check( studio.ReferenceStatusVisible && studio.Session.HistoryCount == history, "Choosing the status display was not kept in the project or added an Undo step" );
+        var chosen = Path.Combine( TempDirectory, "reference-status-chosen.bookproof" );
+        Pump( studio.SaveProjectToAsync( chosen ) );
+
+        var references = UiText.Format( NavigationText.CanonicalReferencePosition, "A341 · B274" );
+        Check( !StatusAtIdealism( unchosen ).Contains( references, StringComparison.Ordinal ) && !studio.ReferenceStatusVisible,
+            "A project saved before the choice shows references in the status bar: " + studio.PositionStatus.Text );
+        Check( StatusAtIdealism( chosen ).Contains( references, StringComparison.Ordinal ) && studio.ReferenceStatusVisible,
+            "The reopened project did not show the chosen references in the status bar: " + studio.PositionStatus.Text );
+        studio.CloseTestSession();
+        return;
+
+        string StatusAtIdealism( string project )
+        {
+            Pump( studio.LoadProjectLiveAsync( project ) );
+            studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Select( LocatorSource.IndexOf( "idealism", StringComparison.Ordinal ), 0 );
+            Dispatcher.UIThread.RunJobs();
+            PumpPosition( studio );
+            return studio.PositionStatus.Text ?? "";
+        }
+    } );
+
     // Issue #608 ("Find exact/range locators (including A51/B75), display optional inline/status reference markers, copy a selected
     // quotation with the chosen edition/scheme locator, preserve readable markers ... on export"; "Tests: offline export/reopen, multiple
     // schemes, missing/ambiguous reference, exact text selection"): the native dialog reads the selection's references, copies the exact

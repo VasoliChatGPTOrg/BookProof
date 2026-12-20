@@ -645,6 +645,9 @@
   <data name="ReferenceLocatorStatusOption" xml:space="preserve">
     <value>Show the references at the caret in the status bar</value>
   </data>
+  <data name="ReferenceLocatorStatusNotStored" xml:space="preserve">
+    <value>The status bar choice was not kept: this project holds reference view settings from a newer version of BookProof.</value>
+  </data>
   <data name="ReferenceLocatorPageList" xml:space="preserve">
     <value>Also write the scheme as the EPUB page list (pagination of one source edition only)</value>
   </data>

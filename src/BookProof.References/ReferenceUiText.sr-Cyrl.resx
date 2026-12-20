@@ -646,6 +646,9 @@
   <data name="ReferenceLocatorStatusOption" xml:space="preserve">
     <value>Прикажи референце на месту курсора у статусној траци</value>
   </data>
+  <data name="ReferenceLocatorStatusNotStored" xml:space="preserve">
+    <value>Избор за статусну траку није задржан: овај пројекат садржи подешавања приказа референци из новије верзије програма BookProof.</value>
+  </data>
   <data name="ReferenceLocatorPageList" xml:space="preserve">
     <value>Упиши шему и као EPUB списак страница (само пагинација једног издања извора)</value>
   </data>

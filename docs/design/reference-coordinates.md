@@ -327,11 +327,17 @@ Standards assessed:
 The `reference-locators` command (command search; a revision with at least one scheme) opens the Reference locators dialog: choose a
 scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced and missing results, show a found locator selected in
 Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
-caret in the status bar (beside the source page and the rendered sheet; off by default and not persisted), and export the copy with
+caret in the status bar (beside the source page and the rendered sheet; off by default), and export the copy with
 or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
 `ReferenceLocatorRequest.OpenAsync` (and `ReferenceLocatorWorkbench.PrepareAsync`) places every scheme's coordinates off the UI thread
 once (#686); the quotation, the references at the selection and searches then read those maps. `Open` and the synchronous operations
 remain and build their maps per operation.
+
+The status bar choice is kept in the project and saved with it (#686). `ReferenceViewChoices` reads and writes it as the module
+section `References.View` of the project manifest, version 1, `{ "status": true }`. It is view state like the displayed scan page:
+choosing adds no Undo step and does not count as a change of the book, and each project has its own choice. A section of a later
+version, or one of an unfamiliar shape, is left as it is: the status bar then shows no references, and a choice made in the dialog is
+reported as not kept.
 
 ## Edition comparison (#609)
 
@@ -410,7 +416,7 @@ step), and shows the selected match in its own pane or each source's target in i
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a docked panel instead of the dialog.
   The caret, the page-break markers already in the book, OCR of a scan without a text layer and the rectangle of a label read by
   OCR, shown as evidence in the scan view, are covered under #686 (above).
-- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, a persisted status choice, export from the
+- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, export from the
   browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
   exported markers back into coordinates (they are read as markers only).
 - **#609** (above). Not yet covered: a docked comparison pane instead of the dialog, and comparing more than the three project
