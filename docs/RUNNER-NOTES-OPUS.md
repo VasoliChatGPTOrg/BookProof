@@ -26,6 +26,35 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (night) — #686: the inspection findings of the pushed commits
+
+- **Cause.** The #686 stack was pushed after local tests, style and clone checks, but without InspectCode or Qodana. The
+  module jobs run both and fail on any finding, one stage at a time, so each run showed only the first failing stage.
+- **Build 2396 (ef670fe11).** References: `InconsistentlySynchronizedField` (`ReferencePositionStatus` read its table of
+  builds outside the gate). DocumentSurfaces: `ForeachCanBeConvertedToQueryUsingAnotherGetEnumerator`
+  (`RefreshSourceMarks`). Corrected in 2f483f952.
+- **Build 2402 (2f483f952).** DocumentSurfaces passed. References failed in Qodana with
+  `TypeWithSuspiciousEqualityIsUsedInRecord.Global` (the parallels took each comparison once through the record's
+  equality; now by identity) and EditorSurfaces in InspectCode with `InvertIf` (`DesignSurface`). A local inspection
+  found three more in the References tests that the job had not reached (`ConvertToConstant.Local`,
+  `LoopCanBeConvertedToQuery`, `LocalFunctionHidesMethod`). All corrected in 1b1d69cfa; no assertion changed.
+- **Right-to-left line end.** The review correction of ef670fe11 for a Code line ending in right-to-left text now has a
+  GUI check ("Reference labels stand after right-to-left text that ends a Code line"). It proves the fixture is drawn
+  from right to left. It passes with and without the added maximum, because the editor reports the end of such a line
+  at its right extent, so the review finding was not a reproducible defect. The maximum is removed in 1b1d69cfa and
+  the check keeps the behavior.
+- **Local inspection, for the next change.** The scratch script runs `jb inspectcode` on a one-project solution with the
+  module job's flags (`--no-build --no-swea --severity=HINT`), after a Debug build. Before 2f483f952 it reported exactly
+  the two findings of build 2396, after it none, so it predicts the InspectCode stage of a module job. With `--swea` it
+  also located the Qodana finding, among about 200 usage findings that only exist because the one-project solution has
+  no consumers. It does not work for the App or its tests: their module symbols do not resolve in an isolated solution.
+- **Checks on 1b1d69cfa.** InspectCode with the module flags: 0 findings in References, References tests,
+  EditorSurfaces, SourceEditing, DocumentSurfaces, DocumentModel and its tests, PdfEvidence and its tests. References
+  215 of 215, EditorSurfaces 11, SourceEditing 54, DocumentSurfaces 20; 49 reference and 10 edition GUI checks; the
+  inline label captures render; style 0; clones 54 blocks / 2677 tokens. Not run: Qodana, the composition stage.
+- **Next.** Run InspectCode locally on every touched module and its tests before a push. #686 still closes only on a
+  passing GitHub run that contains these commits.
+
 ## 2026-12-21 (early) — #686: review corrections, rebase onto #567 and push
 
 - **Coordination.** Codex lifted the hold (`RELEASE`, #675 comment 7896069828): Claude-B pushed #567 first (70fb46f79), then
