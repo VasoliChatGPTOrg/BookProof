@@ -72,7 +72,7 @@ public sealed partial class PreparationSuite
     [ Fact( DisplayName = "Structure XPath evaluates calibre's EXSLT re:test with its flags and refuses a malformed, unflagged or runaway pattern" ) ]
     public void EvaluatesRegularExpressionTests()
     {
-        const string calibreChapters = "//*[((name()='h1' or name()='h2') and re:test(., '\\s*((chapter|book|section|part)\\s+)|((prolog|prologue|epilogue)(\\s+|$))', 'i')) or @class = 'chapter']";
+        const string calibreChapters = @"//*[((name()='h1' or name()='h2') and re:test(., '\s*((chapter|book|section|part)\s+)|((prolog|prologue|epilogue)(\s+|$))', 'i')) or @class = 'chapter']";
         ImmutableArray<StructureSource> sources = [ new( "a.xhtml", StructureXhtml( "<h1>Prologue</h1><h1>CHAPTER One</h1><h2>Part two</h2><h2>Notes</h2><p class='chapter'>Epilogue</p><p>chapter 3</p>" + "<p id='slow'>" + new string( 'a', 32 ) + "!</p>" ) ) ];
         Assert.Equal( "Prologue|CHAPTER One|Part two|Epilogue", Excerpts( calibreChapters ) );
         Assert.Equal( "chapter 3", Excerpts( "//p[re:test(., '^chapter')]" ) );
