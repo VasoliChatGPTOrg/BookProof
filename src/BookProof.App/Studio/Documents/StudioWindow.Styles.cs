@@ -39,6 +39,7 @@ public sealed partial class StudioWindow
 
     private void RegisterStyleCommands()
     {
+        SessionViews.Add( ObserveDraftStyles );
         StyleCommands styles = new( RevisionUnavailable,
             () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null,
             CanApplyNamedStyle,

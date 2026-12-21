@@ -13,9 +13,9 @@ public sealed class ZoteroConnectionWorkflow( ReferenceProviders providers, Zote
 {
     public ZoteroCommandState State { get; } = new( providers, isBrowser );
 
-    public void Register( RegisterReferenceCommand register, Func<string?> revisionUnavailable, Func<Task> browse ) =>
+    public void Register( RegisterReferenceCommand register, Func<string?> revisionUnavailable, Func<Task> browse, Func<Task> updateRecords ) =>
         State.Register( register, revisionUnavailable,
-            new( browse, ConnectZoteroAsync, ConnectZoteroWebAsync, RefreshZoteroWebAsync, DisconnectZoteroWebAsync ) );
+            new( browse, updateRecords, ConnectZoteroAsync, ConnectZoteroWebAsync, RefreshZoteroWebAsync, DisconnectZoteroWebAsync ) );
 
     public void Dispose() => _zoteroWebWork.Dispose();
 

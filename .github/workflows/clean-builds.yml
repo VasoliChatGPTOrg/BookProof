@@ -8,7 +8,7 @@ on:
       - '.github/workflows/clean-builds.yml'
       - '.github/actions/verification-summary/retention.cjs'
   workflow_run:
-    workflows: ['Build BookProof', 'Open code quality review']
+    workflows: ['BookProof applications', 'Open code quality review']
     types: [completed]
   workflow_dispatch:
     inputs:

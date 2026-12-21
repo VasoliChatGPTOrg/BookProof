@@ -151,6 +151,7 @@ internal sealed partial class GuiSuite : IDisposable
         ZoteroLibraryWorkflow();
         ClosedZoteroSearch();
         ReplacedZoteroRevision();
+        ZoteroUpdateRecordsWorkflow();
         ZoteroWebConnectionWorkflow();
         ZoteroPreferenceFallback();
         ZoteroWebRememberedKeyLifecycle();

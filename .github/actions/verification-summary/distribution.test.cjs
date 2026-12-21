@@ -124,7 +124,8 @@ test('final gate checks all executable, archive and checksum assets', async t =>
 // #674 and build 759. Time one isolated launch and retain x64 despite a release API or another runtime failure.
 test('Windows verification measures one launch and preserves independent downloads', () => {
   const step = name => workflow.split('- name: ' + name)[1].split('- name:')[0];
-  const verify = step('Verify the standalone Windows executable');
+  const desktop = readFileSync('.github/actions/desktop-package/action.yml', 'utf8');
+  const verify = desktop.split('- name: Verify the standalone Windows executable')[1].split('- name:')[0];
   assert.ok(verify.includes('id: verify-windows'));
   assert.equal(verify.split('Start-Process').length, 2);
   let last = -1;

@@ -1,6 +1,9 @@
 name: Record the locked product composition
 description: Verify the modules selected by NuGet and retain the platform build evidence.
 inputs:
+  retain:
+    description: Upload an individual manifest when the calling workflow needs one
+    default: 'true'
   platform:
     description: Platform project suffix
     required: true
@@ -22,7 +25,7 @@ runs:
       with:
         script: await require('./.github/actions/verification-summary/product.cjs').publish({core, exec}, process.env);
     - uses: actions/upload-artifact@v7
-      if: inputs.platform != 'Reading.Contracts'
+      if: inputs.platform != 'Reading.Contracts' && inputs.retain == 'true'
       with:
         name: BookProof-Full-composition-${{ inputs.runtime || inputs.platform }}
         path: artifacts/composition/*.json

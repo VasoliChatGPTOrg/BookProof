@@ -34,6 +34,18 @@ scope, so workers must still check whether individual buffers are current.
    ticket and input version before publishing. In `Dispose`, cancel outstanding
    work and release view callbacks. The host retires the scope when it replaces
    the session, transfers the workspace to a new window or closes the view.
+4. State that a window feature keeps for the document outside a module is a
+   window view. Register it with `SessionViews.Add` in the feature's own
+   registration method ([`SessionViews`](../src/BookProof.Shell/Sessions/SessionViews.cs)).
+   For each document the window observes, the
+   [observation](../src/BookProof.Shell/Sessions/SessionObservation.cs) opens one
+   new view per registration after the module participants, passes it each change
+   after them and ends it once with them. A view that owns work implements
+   `ISessionParticipant<EditingSession>`; a feature that only resets window state
+   or connects the window to a module participant registers that method. The
+   owner of the replacement names no feature, and
+   [the lifecycle check](../tests/BookProof.Build.Tests/SessionLifecycleTests.cs)
+   follows every registered method (#661).
 
 A notification records the kind, version and dirty state at publication.
 Draft changes also identify the book side and file. Saving can clear the dirty

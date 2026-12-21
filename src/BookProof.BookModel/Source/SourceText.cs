@@ -116,12 +116,12 @@ public static class SourceText
         return result.ToString();
     }
 
-    public static XmlReader ReadXml( string source ) => XmlReader.Create( new StringReader( source ),
-        new XmlReaderSettings
-        {
-            DtdProcessing = DtdProcessing.Ignore,
-            XmlResolver = null
-        } );
+    /// <summary>Reads XHTML without processing its DTD or resolving external resources; HTML named references are declared from a fixed table (#690).</summary>
+    public static XmlReader ReadXml( string source ) => HtmlNamedEntities.Read( source, new()
+    {
+        DtdProcessing = DtdProcessing.Ignore,
+        XmlResolver = null
+    } );
 
     public static int[] LineStarts( string source, CancellationToken ct = default )
     {

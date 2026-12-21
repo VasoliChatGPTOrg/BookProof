@@ -57,12 +57,17 @@ public sealed partial class WorkflowTests
         var inputs = Field( key[ "env" ], "INPUT_HASH" );
         foreach ( var path in new[]
         {
-            "BookProof.slnx", "Directory.Build.props", "src/**/*.csproj", "src/**/*.csproj.DotSettings",
+            "BookProof.slnx", "Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props", "src/**/*.csproj", "src/**/*.csproj.DotSettings",
             "src/**/GlobalUsings.cs", "src/BookProof.UI/Themes/StudioClasses.cs"
         } )
         {
             Assert.Contains( $"'{path}'", inputs );
         }
+        // #675. Retesting unchanged binaries must preserve the symbol cache while a changed archive invalidates it.
+        Assert.DoesNotContain( "composition.lock.json", inputs );
+        Assert.Equal( "${{ hashFiles('.bookproof/modules/feed/*.nupkg') }}", Field( key[ "env" ], "PACKAGE_HASH" ) );
+        Assert.Contains( "-z \"$PACKAGE_HASH\"", Field( key, "run" ) );
+        Assert.Contains( "$INPUT_HASH-$PACKAGE_HASH-", Field( key, "run" ) );
         var restore = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true );
         Assert.Equal( "${{ steps.inspect-cache.outputs.prefix }}", Field( restore[ "with" ], "restore-keys" ) );
         var save = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/save@", StringComparison.Ordinal ) == true );
@@ -108,7 +113,9 @@ public sealed partial class WorkflowTests
     [ Fact ]
     public void VerificationOnlyKeepsPackagingAndSkipsPublication()
     {
-        AssertOptIn( Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "verify_only" ] );
+        var verify = Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "verify_only" ];
+        Assert.Equal( "boolean", Field( verify, "type" ) );
+        Assert.Equal( "true", Field( verify, "default" ) );
         foreach ( var name in new[] { "prepare-release", "release", "publish-pages" } )
         {
             Assert.Contains( "&& !inputs.verify_only &&", Field( Jobs[ name ], "if" ) );
@@ -129,9 +136,9 @@ public sealed partial class WorkflowTests
         Assert.Collection( gate.Skip( 1 ).Select( step => Field( step, "uses" ) ),
             checkout => Assert.Equal( "actions/checkout@v7", checkout ),
             download => Assert.Equal( "actions/download-artifact@v7", download ),
-            verify => Assert.Equal( "actions/github-script@v9", verify ),
+            script => Assert.Equal( "actions/github-script@v9", script ),
             upload => Assert.Equal( "actions/upload-artifact@v7", upload ) );
-        Assert.All( gate.Skip( 1 ), step => Assert.Equal( "inputs.verify_only || needs.prepare-release.outputs.release_id != ''", Field( step, "if" ) ) );
+        Assert.All( gate.Skip( 1 ), step => Assert.Equal( "needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')", Field( step, "if" ) ) );
         Assert.Contains( "verification-summary/release.cjs", Field( gate[ 3 ][ "with" ], "script" ) );
         Assert.Equal( "BookProof-Full-release-composition", Field( gate[ 4 ][ "with" ], "name" ) );
     }

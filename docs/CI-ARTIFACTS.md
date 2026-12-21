@@ -1,15 +1,25 @@
 # Desktop builds and releases
 
-The single Build BookProof workflow runs the desktop/browser and Android/iOS build, Core and headless GUI tests, style and CI checks
-and packaging for Windows x64/ARM64/x86, Linux x64/ARM64 and macOS x64/ARM64.
-All jobs use the same commit. Per branch or tag, the active run finishes and the
+Every main push runs **BookProof checks** for modules, integration, analyzers,
+desktop GUI tests, web and mobile builds and launch checks. A successful run
+starts **BookProof applications** with the checked commit and its locked
+packages. The second workflow builds the seven desktop downloads, collects the
+tested browser, Android and iOS simulator outputs, then validates all ten
+manifests together. The applications run is the final result for that commit.
+Neither automatic workflow publishes a release. Per branch or tag, the active run finishes and the
 newest pending run picks up accumulated pushes. Use the run's SHA when reporting
 results. Windows x64/x86 execute the single EXE in isolation. Linux x64 also
 checks native dependencies. The other architectures are cross-published.
 
 ## Download a build
 
-During migration, pushes verify modules only. A successful publishing integration on main creates a
+Open [BookProof applications](https://github.com/VasoliChatGPTOrg/BookProof/actions/workflows/applications.yml)
+and choose a successful run with a completed **downloads** job. The summary links
+each platform directly. Desktop downloads include their verified manifest. The
+build number identifies the upstream checks. The iOS bundle targets the simulator.
+Feedback from an incomplete Windows fallback stays in the checks workflow.
+
+Only an explicit publishing integration on main creates a
 [GitHub Release](https://github.com/VasoliChatGPTOrg/BookProof/releases). Download the
 versioned Windows EXE directly, or the Linux/macOS archive and checksum.
 The version is `major.minor.modification.build`. The first three components come
@@ -27,13 +37,17 @@ to confirm delivery.
 
 Packages go from the GitHub-hosted job workspace straight to GitHub Releases.
 Standard hosted runners are used for the public repository. Release assets do not
-consume Actions artifact storage. Only a manual run on a
-branch without a release uploads its packages as one-day Actions artifacts.
+consume Actions artifact storage. The separate applications workflow stores
+its downloads as Actions artifacts.
 The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
 
-**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review and manual `[verify-only]` integration each have their own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
+Applications have a 30-day expiry subject to GitHub storage limits. Cleanup
+protects the newest complete download set, its source run and pending handoffs.
+An incomplete build or a newer checks run cannot displace that set.
+
+**Clean build history and old releases** runs every six hours, after the applications workflow or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review and manual `[verify-only]` integration each have their own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
 To keep an existing run, copy the numeric ID at the end of its Actions URL.
 In **Settings → Secrets and variables → Actions → Variables**, add that ID to
@@ -87,7 +101,7 @@ review retains its decreasing threshold.
 
 ## Prebuilt modules (MOD-22 / MOD-23)
 
-The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
+The BookProof checks workflow plans the dependency graph in `prepare`. The registry
 `build/modules.json` maps 21 functional owners to packages. Its workspace table
 separates layout packages from the services they use.
 An empty registry skips module setup, package cache and module jobs. For registered modules, each entry names its `id` (BookProof.Module.*),
@@ -223,14 +237,19 @@ Partial logs can omit a longer step. Use `--split-scopes` to separate inspection
 of production code from inspections of test code and execution of each test
 project. The default phase table combines those scopes across the matrix.
 
-Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
-registry and graph-aware per-platform/edition impact selection remain follow-up work under
-#663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.
+Integration hosts test composition and contracts. The preparation summary
+uses the package verifier's platform exclusions and Reading membership.
+Shared host changes, removed modules and unknown packages conservatively
+affect all products. Test changes can require a retest without changing
+a package version or rebuilding consumers. The report never skips final
+platform verification. A durable public NuGet registry remains open under #663.
 
 ### Verification order
 
-During modularization, pushes, pull requests, tags and ordinary manual runs end after
-the verified composition is uploaded. A failed module retains its reports. When cleanup
+Main pushes and manual runs with integration enabled continue beyond module
+verification. Other branch pushes, tag pushes, pull requests and manual runs
+with integration disabled stop after the verified composition is uploaded.
+Full Cleanup review produces a patch only. A failed module retains its reports. When cleanup
 produces a verified patch, that module's publisher immediately pushes it on a trusted
 branch. Independent modules continue. Concurrent pushes preserve newer work and defer
 changed module inputs to their new revision. The original revision keeps its failure. To run the full pipeline for
@@ -251,15 +270,15 @@ matching version still needs a valid package receipt and matching upstream
 hashes. Contract tests have separate evidence keys for their own inputs and
 the transitive packages they consume.
 
-During the migration a push stops after the module stage. A maintainer can run
+Main pushes integrate automatically. An authorized maintainer can run
 the integration and distribution stages for the current main with
-`gh workflow run build.yml --ref main -f run_integration=true`. The dispatch is
+`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=false`. The dispatch is
 eligible to publish when all gates pass. A newer push can replace a pending
 publishing dispatch. Check the event SHA and integration input on the running
 workflow. The cleanup review option generates a review patch only.
 
 For a full rehearsal without publishing, use
-`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=true`.
+`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=true -f keep=true`.
 The same platform checks, desktop packaging, composition lock verification and
 CycloneDX inventory run. Download the packages and the Full composition from
 Actions artifacts. No draft, public Windows preview, release or Pages deployment
@@ -273,7 +292,7 @@ and may repeat work for packages that have yet to pass. Verification reads the
 branch cache and writes individually verified packages, while the regular queue
 owns the batch cache and the comparison baseline.
 
-On an integration dispatch, `source-checks` verifies repository policy and
+On main pushes and integration dispatches, `source-checks` verifies repository policy and
 duplicated code alongside the module jobs. It checks out submodules and uses
 the pinned SDK. It runs once without a package restore and the Linux `test`
 result requires it alongside the application checks and all GUI shards.
@@ -311,6 +330,35 @@ a CycloneDX inventory of first-party modules and `SHA256SUMS`. The inventory
 records the original source commit per package. Third-party notices still
 ship with the product. The separate Windows x64 test preview is outside this
 release set.
+
+### Restore a retained composition without a module cache
+
+Choose a trusted main **BookProof checks** run with a successful **Verified
+module composition** job. Use its numeric ID for `RUN_ID`. The applications
+run has a different ID. Confirm that `bookproof-module-composition` is still
+available and fetch the commit first. Use Bash from the repository root
+with the pinned SDK, Node and GitHub CLI.
+
+```bash
+set -eo pipefail
+sha=$(gh run view "${RUN_ID:?Set RUN_ID}" --json headSha --jq .headSha)
+work=$(mktemp -d)
+git worktree add --detach "$work" "$sha"
+(
+  cd "$work"
+  gh run download "$RUN_ID" -n bookproof-module-composition -D .bookproof/incoming
+  node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- verify
+  cmp .bookproof/incoming/composition.lock.json .bookproof/modules/composition.lock.json
+)
+```
+
+The verifier checks each archive, its input fingerprint and its tested
+dependency hashes before regenerating the local feed and references.
+Stop on a mismatch. Keep the original lock for provenance. Remove the temporary
+checkout with `git worktree remove "$work"` after diagnosis. Recovery requires
+a retained archive. A fresh build cannot guarantee identical bytes.
+
+### Compatibility rollback
 
 For a compatibility regression, identify the last working release and its
 manifest. Compare the affected package hashes and original source commits.

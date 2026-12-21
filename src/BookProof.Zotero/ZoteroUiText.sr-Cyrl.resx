@@ -101,7 +101,7 @@
     <value>Zotero не одговара, а његове библиотеке још нису прочитане. Проверите везу.</value>
   </data>
   <data name="ZoteroRecordsAdded" xml:space="preserve">
-    <value>У пројекат додато записа: {0}; већ постоји: {1}, измењено у Zoteru и остављено за освежавање: {2}.</value>
+    <value>У пројекат додато записа: {0}; већ постоји: {1}, измењено у Zoteru и остављено за ажурирање из Zotera: {2}.</value>
   </data>
   <data name="ZoteroDesktopSource" xml:space="preserve">
     <value>Zotero на рачунару</value>
@@ -192,5 +192,59 @@
   </data>
   <data name="ZoteroWebDesktopOnly" xml:space="preserve">
     <value>Zotero веб API може да се повеже само у апликацији за рачунар.</value>
+  </data>
+  <data name="ZoteroMetadataNoRecords" xml:space="preserve">
+    <value>Пројекат нема записе прочитане из Zotera.</value>
+  </data>
+  <data name="ZoteroMetadataSummary" xml:space="preserve">
+    <value>Измењено у Zoteru: {0}; без измена: {1}; више није у својој библиотеци: {2}; није прочитано: {3}. Ажурирање замењује само измењене записе, као један корак поништавања, а остале чува како су сачувани.</value>
+  </data>
+  <data name="ZoteroMetadataRecords" xml:space="preserve">
+    <value>Записи пројекта</value>
+  </data>
+  <data name="ZoteroMetadataUpdate" xml:space="preserve">
+    <value>Ажурирај</value>
+  </data>
+  <data name="ZoteroMetadataUpdateCount" xml:space="preserve">
+    <value>Ажурирај {0}</value>
+  </data>
+  <data name="ZoteroMetadataChanged" xml:space="preserve">
+    <value>измењено у Zoteru: {0}</value>
+  </data>
+  <data name="ZoteroMetadataUnchanged" xml:space="preserve">
+    <value>без измена</value>
+  </data>
+  <data name="ZoteroMetadataMissing" xml:space="preserve">
+    <value>више није у својој Zotero библиотеци; сачувани запис остаје</value>
+  </data>
+  <data name="ZoteroMetadataUnavailable" xml:space="preserve">
+    <value>није прочитан јер његова библиотека није могла да се прочита; сачувани запис остаје</value>
+  </data>
+  <data name="ZoteroMetadataUpdated" xml:space="preserve">
+    <value>Записа ажурирано из Zotera: {0}; више не постоји: {1}, није прочитано: {2}, оба остају како су сачувана. Освежавање поново исписује цитате.</value>
+  </data>
+  <data name="ZoteroFieldType" xml:space="preserve">
+    <value>врста</value>
+  </data>
+  <data name="ZoteroFieldTitle" xml:space="preserve">
+    <value>наслов</value>
+  </data>
+  <data name="ZoteroFieldDate" xml:space="preserve">
+    <value>датум</value>
+  </data>
+  <data name="ZoteroFieldEdition" xml:space="preserve">
+    <value>издање</value>
+  </data>
+  <data name="ZoteroFieldLanguage" xml:space="preserve">
+    <value>језик</value>
+  </data>
+  <data name="ZoteroFieldContainer" xml:space="preserve">
+    <value>публикација</value>
+  </data>
+  <data name="ZoteroFieldCreators" xml:space="preserve">
+    <value>аутори</value>
+  </data>
+  <data name="ZoteroFieldVersion" xml:space="preserve">
+    <value>верзија</value>
   </data>
 </root>

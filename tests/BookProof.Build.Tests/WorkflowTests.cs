@@ -49,6 +49,16 @@ public sealed partial class WorkflowTests
         }
     }
 
+    // #675. In #2429 two native jobs never acquired runners when all 44 were queued together.
+    [ Fact ]
+    public void NativeChecksBoundConcurrencyWithoutDroppingModules()
+    {
+        var strategy = Jobs[ "module-macos" ][ "strategy" ];
+        Assert.Equal( "5", Field( strategy, "max-parallel" ) );
+        Assert.Equal( "false", Field( strategy, "fail-fast" ) );
+        Assert.Equal( "${{ fromJSON(needs.prepare.outputs.macos_module_matrix) }}", Field( strategy[ "matrix" ], "include" ) );
+    }
+
     // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
     [ Fact ]
     public void NativeChecksUseTheRegisteredTestHost()
@@ -126,16 +136,17 @@ public sealed partial class WorkflowTests
             } );
     }
 
-    // MOD-23, #666. Module builds run by default. Downstream work requires the owner's explicit integration input.
+    // MOD-23, #666. The owner requires every main push to reach application packaging after verification.
     [ Fact ]
-    public void OnlyExplicitDispatchEnablesIntegration()
+    public void MainPushAndExplicitDispatchEnableIntegration()
     {
         var input = Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "run_integration" ];
-        AssertOptIn( input );
+        Assert.Equal( "boolean", Field( input, "type" ) );
+        Assert.Equal( "true", Field( input, "default" ) );
         Assert.False( string.IsNullOrWhiteSpace( Field( input, "description" ) ) );
         foreach ( var id in new[] { "prepare", "module-builds" } )
         {
-            Assert.DoesNotContain( Jobs[ id ].AllNodes.OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
+            Assert.DoesNotContain( Steps( Jobs[ id ] ).SelectMany( step => step.AllNodes ).OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
         }
         Assert.All( Steps( Jobs[ "module-builds" ] ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
         Assert.Null( Field( Jobs[ "module-builds" ], "continue-on-error" ) );
@@ -150,7 +161,7 @@ public sealed partial class WorkflowTests
         while ( remaining.Count > 0 )
         {
             var ready = remaining
-                .Where( job => job.Value.Contains( "inputs.run_integration && " )
+                .Where( job => job.Value.Contains( "(inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && " )
                 || gated.Any( parent => job.Value.Split( " && (", 2 )[ 0 ].Contains( $"needs.{parent}.result == 'success'" ) ) )
                 .Select( job => job.Key )
                 .ToArray();
@@ -169,7 +180,7 @@ public sealed partial class WorkflowTests
     {
         var source = Jobs[ "source-checks" ];
         Assert.Equal( "prepare", Field( source, "needs" ) );
-        Assert.Contains( "inputs.run_integration && !inputs.full_cleanup_review && !cancelled()", Field( source, "if" ) );
+        Assert.Contains( "(inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled()", Field( source, "if" ) );
         Assert.Contains( "needs.prepare.result == 'success'", Field( source, "if" ) );
         Assert.Null( Field( source, "continue-on-error" ) );
         Assert.All( Steps( source ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
@@ -224,7 +235,7 @@ public sealed partial class WorkflowTests
     {
         var job = Jobs[ name ];
         AssertDependencies( name, dependencies );
-        Assert.Equal( "${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}", Field( job, "if" ) );
+        Assert.Equal( "${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() }}", Field( job, "if" ) );
         var gate = Assert.Single( Steps( job ) );
         Assert.Equal( "${{ toJSON(needs) }}", Field( gate[ "env" ], "RESULTS" ) );
         Assert.Contains( "v[\"result\"] != \"success\"", Field( gate[ "with" ], "script" ) );

@@ -71,7 +71,7 @@ collection listings follow `Link: rel="next"` only on the API's own address and 
 5000 collections; record pages hold at most 100 records and a page may not start beyond the 100 000th record. Records
 carry the identity the desktop provider reports (`zotero` / `user:<ID>` or `group:<ID>` / item key), so the same item
 read from Zotero Desktop or the web API is one record in a project, while a record of another library or an imported
-file is never merged with it; a different version of the same item is left for Refresh. A `401` or `403` marks the key
+file is never merged with it; a different version of the same item is left for *Update records*. A `401` or `403` marks the key
 refused: it is never sent again by that provider. `Backoff` and `Retry-After` are waited out within
 `ZoteroWebBackoff` (at most 30 seconds at a time and two more attempts after a `429` or `503`, starting at two seconds
 when the API names no wait); a longer wait is reported as throttled and nothing is sent until it has passed. A failed
@@ -101,8 +101,8 @@ that starts 250 ms after typing stops, pages of 100 records with *Load more*, an
 one so a stale answer is never shown. Each row names creators, date, title, edition and type so editions of one work
 stay apart; records already in the project are marked. Chosen records are kept across searches and added to
 `ReviewProject.Citations` as one Undo step only when the dialog is confirmed. A record whose metadata differs from
-the project's snapshot is not overwritten; it is counted and left for a provider metadata refresh,
-which Refresh (#394) does not perform yet. When Zotero stops answering,
+the project's snapshot is not overwritten; it is counted and left for *Update records*
+(below). When Zotero stops answering,
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
 
@@ -115,8 +115,15 @@ reads each selected record's library page by page until its selected records are
 record was read, with the provider status). A library that fails part of the way keeps the comparisons of the records read before the
 failure. Applying replaces only changed snapshots, in place, as one `ChangeCitations` step against the library that was read; missing
 and unavailable records keep their snapshots and citations, and a provider record with fewer fields is taken as it reads, never filled
-in from the old snapshot. Reading changes nothing, and cancellation stops before the next request. The References command and preview
-dialog that offer it belong to the application.
+in from the old snapshot. Reading changes nothing, and cancellation stops before the next request.
+
+*References → Zotero → Update records* (`zotero-update-records`, `ZoteroMetadataRefreshWorkflow`) offers it for every project
+record read from Zotero once a source is connected; records imported from files are not read. Each library is read live from the
+first connected source that answers for it, Zotero Desktop before the web API; the readers' remembered pages are never used, so an
+unreachable library leaves its records unavailable rather than unchanged. `ZoteroMetadataDialog` lists every record with its
+comparison and the changed fields before anything changes, and *Update* is offered only when a record changed. A comparison
+confirmed after its revision or citation library was replaced changes nothing. Updated snapshots do not re-render citations by
+themselves; Refresh (#394) does that.
 
 ## Reading order
 

@@ -38,6 +38,14 @@ internal sealed partial class GuiSuite
         return ( command, dialog );
     }
 
+    // #387 and #687. The library and Update records checks start from the same disconnected revision and compare its bytes at the end.
+    private ( StudioWindow Studio, Dictionary<string, byte[]> Initial ) OpenDisconnectedZoteroRevision()
+    {
+        ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        return ( studio, Snapshot( studio.Session.Project.After! ) );
+    }
+
     // #387 and #659. Share the real picker setup and cleanup from e23e1fc6 across both lifetime checks.
     private void ZoteroPickerTest( string name, Action<StudioWindow, Task, Window> scenario ) =>
         Test( name,
@@ -74,11 +82,9 @@ internal sealed partial class GuiSuite
     private void ZoteroLibraryWorkflow() => Test( "Zotero library searches and pages real records, tells editions apart, keeps chosen records across searches, works offline from what it read and adds them in one Undo step",
         () =>
     {
-        ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
-        var studio = OpenRevision( Sample( "revision.epub" ) );
+        var ( studio, initial ) = OpenDisconnectedZoteroRevision();
         try
         {
-            var initial = Snapshot( studio.Session.Project.After! );
             Check( studio.CommandUnavailable( "citation-library" ) == ZoteroUiText.ZoteroConnectFirst, "The library is offered before Zotero is connected" );
             SetZoteroConnected( studio, true );
             Check( studio.CommandUnavailable( "citation-library" ) is null, "The library is unavailable after connecting: " + studio.CommandUnavailable( "citation-library" ) );

@@ -23,7 +23,7 @@ public sealed partial class ZoteroSuite
             new( () => choice.Task, _ => throw new InvalidOperationException(), () => closed, () => changes ++, messages.Add ),
             isBrowser: false );
         Dictionary<string, Func<Task>> bindings = [];
-        workflow.Register( ( id, run, _ ) => bindings.Add( id, run ), () => null, () => Task.CompletedTask );
+        workflow.Register( ( id, run, _ ) => bindings.Add( id, run ), () => null, () => Task.CompletedTask, () => Task.CompletedTask );
         var pending = bindings[ "zotero-connect" ]();
         closed = true;
         choice.SetResult( true );
@@ -36,7 +36,9 @@ public sealed partial class ZoteroSuite
         Assert.True( changes == 1 && messages.Single() == ZoteroUiText.ZoteroConnected );
     }
 
-    // #659 and #646. The optional provider owns exactly five bindings and reads the current revision on each query.
+    // #659 and #646. The optional provider owns exactly its bindings and reads the current revision on each query.
+    // #687 (from #394) adds the explicit metadata re-read as a sixth binding with the same refusals as browsing: it needs a readable
+    // source and a revision. The five original bindings, their refusal priority and their order are unchanged.
     // #659, #385 and #646. Preserve provider refusal priority, live revision state and the original asynchronous actions.
     [ Fact( DisplayName = "Zotero binds its actions without borrowing a revision for connection management" ) ]
     public async Task ProviderBindings()
@@ -50,13 +52,14 @@ public sealed partial class ZoteroSuite
         List<string> calls = [];
         commands.Register( ( id, run, reason ) => bindings.Add( id, ( run, reason ) ),
             () => revision,
-            new( Record( "citation-library" ), Record( "zotero-connect" ), Record( "zotero-web-connect" ), Record( "zotero-web-refresh" ), Record( "zotero-web-disconnect" ) ) );
+            new( Record( "citation-library" ), Record( "zotero-update-records" ), Record( "zotero-connect" ), Record( "zotero-web-connect" ), Record( "zotero-web-refresh" ), Record( "zotero-web-disconnect" ) ) );
         var browse = bindings[ "citation-library" ];
-        Assert.True( browse.Reason() == ZoteroUiText.ZoteroConnectFirst && calls.Count == 0 );
+        var update = bindings[ "zotero-update-records" ];
+        Assert.True( browse.Reason() == ZoteroUiText.ZoteroConnectFirst && update.Reason() == ZoteroUiText.ZoteroConnectFirst && calls.Count == 0 );
         desktop.Remember( true );
-        Assert.True( browse.Reason() == revision && bindings[ "zotero-connect" ].Reason() is null );
+        Assert.True( browse.Reason() == revision && update.Reason() == revision && bindings[ "zotero-connect" ].Reason() is null );
         revision = null;
-        string[] expected = [ "citation-library", "zotero-connect", "zotero-web-connect", "zotero-web-refresh", "zotero-web-disconnect" ];
+        string[] expected = [ "citation-library", "zotero-update-records", "zotero-connect", "zotero-web-connect", "zotero-web-refresh", "zotero-web-disconnect" ];
         Assert.True( bindings.Count == expected.Length );
         foreach ( var id in expected )
         {

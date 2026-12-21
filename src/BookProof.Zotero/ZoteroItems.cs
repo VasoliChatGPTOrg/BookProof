@@ -34,6 +34,9 @@ internal static class ZoteroItems
     /// <summary>Entries of a library that are not works to cite.</summary>
     private static readonly string[] NonBibliographicTypes = [ "attachment", "note", "annotation" ];
 
+    /// <summary>Whether a project record was read from Zotero, desktop or web, rather than imported from a file.</summary>
+    public static bool IsZoteroKey( BibliographicKey key ) => key.Provider == Provider;
+
     private static readonly string[] ContainerFields =
         [ "publicationTitle", "bookTitle", "proceedingsTitle", "encyclopediaTitle", "dictionaryTitle", "websiteTitle", "blogTitle", "forumTitle", "programTitle" ];
 

@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
 
     partial void RegisterZoteroCommands()
     {
-        ZoteroWorkflow.Register( _commandRouter.Register, RevisionUnavailable, BrowseZoteroLibraryAsync );
+        ZoteroWorkflow.Register( _commandRouter.Register, RevisionUnavailable, BrowseZoteroLibraryAsync, UpdateZoteroRecordsAsync );
         ContentControlsChanged += ShowZoteroWebState;
     }
 
@@ -41,12 +41,27 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Lets the reader search the libraries of the connected sources and adds the chosen records to the project's library as one Undo
-    /// step. Records already there are kept; one whose metadata differs from the project's snapshot is left for Refresh.
+    /// step. Records already there are kept; one whose metadata differs from the project's snapshot is left for Update records.
     /// </summary>
     private Task BrowseZoteroLibraryAsync() => _sourceEdits.RunAsync( async work =>
     {
         var workflow = new ZoteroLibraryWorkflow( _runtime.ReferenceProviders, () => work.IsCurrent && !_closed ? Session : null,
             ( libraries, project ) => _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) );
+        if ( await workflow.RunAsync( work.Token ) is { } message )
+        {
+            UpdateContentCommands();
+            GlobalStatus.Text = message;
+        }
+    } );
+
+    /// <summary>
+    /// Re-reads the project's Zotero records from the connected sources and, once the reader confirmed the comparison, replaces the changed
+    /// snapshots as one Undo step (#687). Citations keep their text until Refresh renders them again.
+    /// </summary>
+    private Task UpdateZoteroRecordsAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        var workflow = new ZoteroMetadataRefreshWorkflow( _runtime.ReferenceProviders, () => work.IsCurrent && !_closed ? Session : null,
+            refresh => _runtime.ZoteroDialogs.UpdateRecordsAsync( this, refresh ) );
         if ( await workflow.RunAsync( work.Token ) is { } message )
         {
             UpdateContentCommands();

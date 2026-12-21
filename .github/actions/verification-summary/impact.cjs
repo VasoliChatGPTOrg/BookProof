@@ -7,8 +7,10 @@ const {mkdirSync, readFileSync, writeFileSync} = require('node:fs');
 const {posix: path} = require('node:path');
 const {isDeepStrictEqual} = require('node:util');
 
+const {editionModules} = require('./product.cjs');
+
 const baseline = '.bookproof/last-composition.json';
-const versions = modules => Object.fromEntries(modules.map(m => [m.id, m.version]));
+const byId = (modules, field) => Object.fromEntries(modules.map(m => [m.id, m[field]]));
 
 function snapshot(plan, commit, index) {
   const projects = [...plan.modules.flatMap(m => [m, ...m.tests]), ...plan.contracts];
@@ -26,7 +28,8 @@ function snapshot(plan, commit, index) {
   // Git lists stage-zero paths in byte order. Preserve the existing ASCII JSON baseline.
   const json = JSON.stringify(Object.fromEntries(host)).replace(/[^ -~]/g,
     ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
-  return {schema: 1, commit, versions: versions(plan.modules),
+  return {schema: 1, commit, versions: byId(plan.modules, 'version'),
+    fingerprints: byId(plan.modules, 'fingerprint'),
     contracts: Object.fromEntries(plan.contracts.map(c => [c.id, c.key])),
     integration: createHash('sha256').update(json).digest('hex')};
 }
@@ -41,9 +44,12 @@ function changes(plan, current, previous) {
       Object.keys(entry.resolved_dependencies).some(id => changed.has(id));
     (propagated ? downstream : roots).push(entry.id);
   }
+  // Older baselines contain only versions. Do not infer test edits from missing evidence.
+  const retests = plan.modules.filter(({id}) => !changed.has(id) && previous.fingerprints?.[id] &&
+    current.fingerprints[id] !== previous.fingerprints[id]).map(m => m.id).sort();
   const removed = Object.keys(before).filter(id => !Object.hasOwn(current.versions, id));
   const contracts = Object.keys(current.contracts).filter(id => current.contracts[id] !== previous.contracts?.[id]);
-  return {roots: roots.sort(), downstream: downstream.sort(), removed: removed.sort(), contracts: contracts.sort(),
+  return {roots: roots.sort(), downstream: downstream.sort(), retests, removed: removed.sort(), contracts: contracts.sort(),
     unchanged: plan.modules.length - changed.size,
     integration: current.integration !== previous.integration || changed.size > 0 || removed.length > 0};
 }
@@ -60,32 +66,46 @@ function readBaseline(file) {
   return {};
 }
 
+// #665. Host inputs have one shared digest. Retired packages have no current membership.
+function affectedProducts(result, hostChanged, registry) {
+  const products = ['Desktop', 'Browser', 'Android', 'iOS', 'Reading.Contracts'];
+  if (hostChanged || result.removed.length) return products;
+  const changed = new Set([...result.roots, ...result.downstream]);
+  const full = editionModules('Desktop', registry);
+  if ([...changed].some(id => !full.has(id))) return products;
+  return products.filter(platform => !editionModules(platform, registry).isDisjointFrom(changed));
+}
+
 async function compare(core, plan) {
   const previous = readBaseline(baseline);
   const index = execFileSync('git', ['ls-files', '-s', '-z'], {encoding: 'utf8', maxBuffer: 16777216});
   const current = snapshot(plan, process.env.GITHUB_SHA, index);
   core.setOutput('snapshot', current);
   const result = changes(plan, current, previous);
+  const affected = affectedProducts(result, current.integration !== previous.integration,
+    require('../../../build/modules.json'));
   const summary = core.summary.addHeading('Changes since the last verified package composition', 3)
     .addRaw(previous.commit ? 'Compared with ' + previous.commit + '.' : 'No previous composition available. All versions are candidates.', true)
     .addRaw('The cache and tested dependency hashes determine actual reuse. This comparison never skips verification.', true);
   const rows = [];
   for (const [field, label] of [['roots', 'Changed roots'], ['downstream', 'Changed with upstream dependencies'],
-    ['removed', 'Removed'], ['contracts', 'Changed contract inputs']]) {
+    ['retests', 'Changed tests with unchanged package versions'], ['removed', 'Removed'], ['contracts', 'Changed contract inputs']]) {
     const ids = result[field];
     if (ids.length) rows.push([label, String(ids.length), ids.join(', ')]);
   }
   rows.push(['Unchanged package versions', result.unchanged + '/' + plan.modules.length, ''],
     ['Product integration inputs', result.integration ? 'Changed' : 'Unchanged', '']);
+  rows.push(['Potentially affected products', String(affected.length), affected.join(', ') || 'None']);
   await summary.addTable(rows).write();
 }
 
 function record(current, lock, sha, file = baseline) {
   if (!sha || current.schema !== 1 || current.commit !== sha || lock.schema !== 1 ||
       lock.modules.length !== Object.keys(current.versions).length ||
-      !isDeepStrictEqual(versions(lock.modules), current.versions)) throw new Error('Incomplete or stale module composition');
+      !isDeepStrictEqual(byId(lock.modules, 'version'), current.versions) ||
+      !isDeepStrictEqual(byId(lock.modules, 'fingerprint'), current.fingerprints)) throw new Error('Incomplete or stale module composition');
   mkdirSync(path.dirname(file), {recursive: true});
   writeFileSync(file, JSON.stringify(current) + '\n');
 }
 
-module.exports = {snapshot, changes, compare, readBaseline, record};
+module.exports = {snapshot, changes, affectedProducts, compare, readBaseline, record};

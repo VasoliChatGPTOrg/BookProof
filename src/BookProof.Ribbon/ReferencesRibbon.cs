@@ -47,6 +47,7 @@ public static class ReferencesRibbon
             4,
             tools.Pair( ( "zotero-connect", "RibbonConnectZotero", "sync" ), ( "unlink-citations", "RibbonUnlinkCitations", "unlink" ) ),
             new RibbonColumn( tools.Small( "zotero-web-connect", "RibbonConnectZoteroWeb", "globe" ),
-                new RibbonRow( tools.Icon( "zotero-web-refresh", "RibbonRefreshZoteroWeb", "refresh" ), tools.Icon( "zotero-web-disconnect", "RibbonDisconnectZoteroWeb", "close" ) ) ) );
+                new RibbonRow( tools.Icon( "zotero-web-refresh", "RibbonRefreshZoteroWeb", "refresh" ), tools.Icon( "zotero-web-disconnect", "RibbonDisconnectZoteroWeb", "close" ) ) ),
+            new RibbonColumn( tools.Small( "zotero-update-records", "RibbonUpdateZoteroRecords", "download" ) ) );
     }
 }
