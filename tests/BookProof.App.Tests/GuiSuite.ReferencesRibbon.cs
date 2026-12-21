@@ -524,6 +524,9 @@ internal sealed partial class GuiSuite
         var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
         string[] groups = [ NavigationText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, ReadingText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
         Check( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V8.2" );
+        // #675, #687. Build 2456 hid every Zotero action behind a menu at the approved 1440 DIP width.
+        var zotero = references.Children.OfType<RibbonGroup>().Single( group => AutomationProperties.GetName( group ) == UiText.RibbonZotero );
+        Check( zotero.Size != RibbonGroupSize.Collapsed, "The Zotero group collapsed at 1440 DIP" );
 
         // Existing note, navigation and index commands moved here with their identities; Insert keeps content, structure and links.
         string[] moved = [ "insert-footnote", "insert-endnote", "toc", "generate-toc", "insert-cross-reference", "insert-caption", "insert-index-entry" ];
