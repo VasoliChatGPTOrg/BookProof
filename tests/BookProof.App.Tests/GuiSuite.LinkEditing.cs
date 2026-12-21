@@ -178,26 +178,26 @@ internal sealed partial class GuiSuite
     private sealed class HeldAnswer<TResult>
         where TResult : class
     {
-        private readonly TaskCompletionSource entered = new();
-        private readonly TaskCompletionSource<TResult?> choice = new();
+        private readonly TaskCompletionSource _entered = new();
+        private readonly TaskCompletionSource<TResult?> _choice = new();
 
         /// <summary>The dialog answer: records that it was asked and stays open.</summary>
         public Task<TResult?> Ask()
         {
-            entered.SetResult();
-            return choice.Task;
+            _entered.SetResult();
+            return _choice.Task;
         }
 
         /// <summary>Starts a command and returns once its dialog has been asked; the command stays pending.</summary>
         public Task Show( StudioWindow studio, string command )
         {
             var editing = studio.ExecuteAsync( command );
-            Pump( entered.Task );
+            Pump( _entered.Task );
             return editing;
         }
 
         /// <summary>Closes the dialog with its result.</summary>
-        public void Close( TResult? result ) => choice.SetResult( result );
+        public void Close( TResult? result ) => _choice.SetResult( result );
     }
 
     // Shared by the content command checks: a command refused by the restricted profile leaves the draft as it was, and the earlier
