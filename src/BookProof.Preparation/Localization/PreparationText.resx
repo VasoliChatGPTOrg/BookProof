@@ -300,6 +300,9 @@
   <data name="XPathDocumentNotReadable" xml:space="preserve">
     <value>“{0}” is not well-formed XHTML and was not searched. Line {1}, column {2}: {3}</value>
   </data>
+  <data name="XPathEvaluationTimedOut" xml:space="preserve">
+    <value>The XPath expression “{0}” stopped in “{1}”: it ran longer than {2} ms in one document. Narrow it before the output uses it.</value>
+  </data>
   <data name="XPathExpressionNotNodeSet" xml:space="preserve">
     <value>The XPath expression “{0}” computes a number, text or truth value instead of selecting elements.</value>
   </data>
@@ -314,6 +317,15 @@
   </data>
   <data name="XPathMatchLimitReached" xml:space="preserve">
     <value>The XPath expression “{0}” matches more than {1} elements in one document or {2} in the book. Narrow it before the output uses it.</value>
+  </data>
+  <data name="XPathPatternLimitReached" xml:space="preserve">
+    <value>The XPath expression “{0}” tests more than {1} different regular expressions. Narrow it before the output uses it.</value>
+  </data>
+  <data name="XPathPatternNotValid" xml:space="preserve">
+    <value>The XPath expression “{0}” passes “{1}” with the flags “{2}” to re:test, which is not a regular expression with the flags g and i.</value>
+  </data>
+  <data name="XPathPatternTimedOut" xml:space="preserve">
+    <value>The XPath expression “{0}” stopped: the regular expression “{1}” ran longer than {2} ms on one text.</value>
   </data>
   <data name="XPathPrefixNotDefined" xml:space="preserve">
     <value>The XPath expression “{0}” uses the prefix “{1}”, which is not defined. The defined prefixes are {2}.</value>

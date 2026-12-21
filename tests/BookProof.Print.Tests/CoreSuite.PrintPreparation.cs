@@ -36,6 +36,22 @@ public sealed partial class CoreSuite
             "A recto mark or a refused expression was not handled: " + string.Join( " ", refused.Refusals ) );
     }
 
+    // Issue #690 (transferred #453 gap "SVG cover images ... not supported" for removeFirstImage): a cover page that draws its
+    // cover through an SVG image loses the whole svg element in the output copy, so no empty viewport is printed, while a
+    // later img stays and the book is unchanged.
+    [ Fact( DisplayName = "Print first image removal leaves out an SVG cover with its viewport and keeps the images after it" ) ]
+    public async Task RemovesSvgCover()
+    {
+        var ( book, before, prepared, chapter ) = await PreparedChapterCopy( "<div><svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 10 10'><image width='10' height='10' xlink:href='cover.png'/></svg></div>\n<h1>One</h1>\n<p><img src='figure.png' alt='Figure'/></p>", ( "removeFirstImage", true ) );
+        Assert.True( !chapter.Contains( "<svg", StringComparison.Ordinal )
+            && !chapter.Contains( "cover.png", StringComparison.Ordinal )
+            && chapter.Contains( "<div></div>", StringComparison.Ordinal )
+            && chapter.Contains( "<img src='figure.png' alt='Figure'/>", StringComparison.Ordinal )
+            && prepared.Refusals.IsEmpty
+            && PrintLeftBook( book, before ),
+            "The SVG cover was not left out as a whole, or a later image or the book changed: " + chapter );
+    }
+
     // Issue #690 (transferred #453 setting startXpath, "initial reading location"; the 2026-12-14 note that it waited for an
     // open action in PeachPDF, added in the fork as PdfComposer.SetOpenDestination): the PDF opens at the page and line of the
     // first element the expression selects, which needs no ID of its own and keeps its text; an expression that selects

@@ -35,8 +35,21 @@ public static class StructureDetection
     /// <summary>The most matches one expression keeps from the whole book.</summary>
     public const int MaximumMatches = 20_000;
 
-    /// <summary>The image <c>removeFirstImage</c> leaves out: as in calibre, the first <c>img</c> with a source in reading order.</summary>
-    private static readonly StructureXPath FirstImage = StructureXPath.Parse( $"//{StructureXPath.ElementPrefix}:{HtmlTags.Image}[@{MarkupAttributes.Src}]" );
+    private const string SvgPrefix = "svg";
+
+    /// <summary>An SVG image element with a reference: <c>xlink:href</c> as EPUB 2 writes it, or SVG 2's plain <c>href</c>.</summary>
+    private const string SvgImageWithReference = $"{SvgPrefix}:{HtmlTags.SvgImage}[@xlink:{MarkupAttributes.Href} or @{MarkupAttributes.Href}]";
+
+    /// <summary>
+    /// The image <c>removeFirstImage</c> leaves out: as in calibre, the first <c>img</c> with a source in reading order, or
+    /// the outermost <c>svg</c> that draws an image, which is how an EPUB cover page commonly shows its cover (#453, #690).
+    /// The whole <c>svg</c> goes, so the output keeps no empty viewport where the cover was.
+    /// </summary>
+    private static readonly StructureXPath FirstImage = StructureXPath.Parse( $"//{StructureXPath.ElementPrefix}:{HtmlTags.Image}[@{MarkupAttributes.Src}]"
+        + $" | //{SvgPrefix}:{HtmlTags.Svg}[not(ancestor::{SvgPrefix}:{HtmlTags.Svg})][.//{SvgImageWithReference}]" );
+
+    /// <summary>The first referenced image inside a selected <c>svg</c>.</summary>
+    private static readonly StructureXPath SvgImage = StructureXPath.Parse( $"descendant::{SvgImageWithReference}" );
 
     /// <summary>The spine documents of <paramref name="book"/> in reading order, captured as text on the thread that owns the book.</summary>
     public static ImmutableArray<StructureSource> Capture( Book book )
@@ -98,18 +111,29 @@ public static class StructureDetection
                 continue;
 
             marks.AddRange( Marks( document, chapters.SelectAll( document, ct ), breaks.SelectAll( document, ct ), options.ChapterMark ) );
-            if ( startMatch is null && !start.IsOff && start.SelectFirst( document.Root ) is { } first )
+            if ( startMatch is null && !start.IsOff && start.SelectFirst( document, ct ) is { } first )
             {
                 startMatch = document.Describe( first );
             }
 
-            if ( options.RemoveFirstImage && removedImage is null && FirstImage.SelectFirst( document.Root ) is { } image )
+            if ( options.RemoveFirstImage && removedImage is null && FirstImage.SelectFirst( document, ct ) is { } image )
             {
-                removedImage = new( document.Describe( image ), image.GetAttribute( MarkupAttributes.Src, "" ) );
+                removedImage = new( document.Describe( image ), ImageSource( image ) );
             }
         }
 
         return new( marks.ToImmutable(), startMatch, removedImage, [ .. unreadable ] );
+    }
+
+    /// <summary>The reference of a removed image as written: an <c>img</c> source, or the first image an <c>svg</c> draws.</summary>
+    private static string ImageSource( XPathNavigator image )
+    {
+        if ( image.NamespaceURI != XmlNamespaces.Svg )
+            return image.GetAttribute( MarkupAttributes.Src, "" );
+
+        var drawn = SvgImage.SelectFirst( image )!;
+        var linked = drawn.GetAttribute( MarkupAttributes.Href, XmlNamespaces.Xlink );
+        return linked.Length > 0 ? linked : drawn.GetAttribute( MarkupAttributes.Href, "" );
     }
 
     /// <summary>The chapter starts and break elements of one document merged in document order, an element in both once.</summary>
@@ -151,7 +175,7 @@ public static class StructureDetection
                 return ( elements, false );
 
             var truncated = false;
-            foreach ( var element in selector.SelectElements( document.Root ) )
+            foreach ( var element in selector.SelectElements( document, ct ) )
             {
                 ct.ThrowIfCancellationRequested();
                 if ( elements.Count == MaximumMatchesPerDocument || _kept == MaximumMatches )

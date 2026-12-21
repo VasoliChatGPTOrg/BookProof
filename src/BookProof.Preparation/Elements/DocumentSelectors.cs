@@ -35,6 +35,6 @@ internal sealed class DocumentSelectors( TransformSource source )
     {
         List<StructureDocumentProblem> unreadable = [];
         _structure ??= StructureDocument.Read( new( source.Path, source.Source ), unreadable ) ?? throw new InvalidDataException( unreadable[ 0 ].Message );
-        return [ .. StructureXPath.Parse( expression ).SelectElements( _structure.Root ).Select( element => _structure.Describe( element ).SourceOffset ) ];
+        return [ .. StructureXPath.Parse( expression ).SelectElements( _structure, CancellationToken.None ).Select( element => _structure.Describe( element ).SourceOffset ) ];
     }
 }

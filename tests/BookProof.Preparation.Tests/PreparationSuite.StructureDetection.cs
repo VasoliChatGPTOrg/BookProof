@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Vipl.BookProof.EpubNavigation;
 using Xunit;
 
@@ -41,6 +42,8 @@ public sealed partial class PreparationSuite
 
     // Issue #453 (validate invalid XPath): an expression that cannot select elements is refused with a message that
     // names it, before any document is read, and an empty expression or "/" turns detection off instead of failing.
+    // #690 (transferred #453 gap "EXSLT re:test ... not supported"; #453 "safe bounded XPath evaluator") accepts calibre's
+    // re:test, so the refused extension function is now EXSLT re:replace; the refusal of every other extension stays covered.
     [ Fact( DisplayName = "An invalid, value-returning, non-element, unsupported or too long XPath expression is refused with a localized message naming it" ) ]
     public void RejectsInvalidExpressions()
     {
@@ -49,7 +52,7 @@ public sealed partial class PreparationSuite
             "A malformed expression was accepted" );
         Assert.True( Refusal( () => StructureXPath.Parse( "count(//h:p)" ) ) == ErrorText.Format( PreparationText.XPathExpressionNotNodeSet, "count(//h:p)" ) && Refusal( () => StructureXPath.Parse( "'chapter'" ) ) == ErrorText.Format( PreparationText.XPathExpressionNotNodeSet, "'chapter'" ) && Refusal( () => StructureXPath.Parse( "//h:p = 'x'" ) ) == ErrorText.Format( PreparationText.XPathExpressionNotNodeSet, "//h:p = 'x'" ),
             "An expression that computes a number, text or truth value was accepted" );
-        Assert.True( Refusal( () => StructureXPath.Parse( "//foo:p" ) ) == ErrorText.Format( PreparationText.XPathPrefixNotDefined, "//foo:p", "foo", "h, html, epub, svg, xlink" ) && Refusal( () => StructureXPath.Parse( "//h1[re:test(., 'chapter', 'i')]" ) ) == ErrorText.Format( PreparationText.XPathFunctionNotSupported, "//h1[re:test(., 'chapter', 'i')]", "re:test" ) && Refusal( () => StructureXPath.Parse( "//p[upper-case(.) = 'A']" ) ) == ErrorText.Format( PreparationText.XPathFunctionNotSupported, "//p[upper-case(.) = 'A']", "upper-case" ) && Refusal( () => StructureXPath.Parse( "//p[@id = $id]" ) ) == ErrorText.Format( PreparationText.XPathVariablesNotSupported, "//p[@id = $id]", "$id" ),
+        Assert.True( Refusal( () => StructureXPath.Parse( "//foo:p" ) ) == ErrorText.Format( PreparationText.XPathPrefixNotDefined, "//foo:p", "foo", "h, html, epub, svg, xlink" ) && Refusal( () => StructureXPath.Parse( "//h1[re:replace(., 'a', '', 'b')]" ) ) == ErrorText.Format( PreparationText.XPathFunctionNotSupported, "//h1[re:replace(., 'a', '', 'b')]", "re:replace" ) && Refusal( () => StructureXPath.Parse( "//p[upper-case(.) = 'A']" ) ) == ErrorText.Format( PreparationText.XPathFunctionNotSupported, "//p[upper-case(.) = 'A']", "upper-case" ) && Refusal( () => StructureXPath.Parse( "//p[@id = $id]" ) ) == ErrorText.Format( PreparationText.XPathVariablesNotSupported, "//p[@id = $id]", "$id" ),
             "An undefined prefix, an extension function or a variable was accepted" );
         var longest = "//h:p" + new string( ' ', StructureXPath.MaximumLength - 5 );
         Assert.True( StructureXPath.Parse( longest ) is { IsOff: false } && Refusal( () => StructureXPath.Parse( longest + " " ) ) == ErrorText.Format( PreparationText.XPathExpressionTooLong, StructureXPath.MaximumLength ),
@@ -60,6 +63,65 @@ public sealed partial class PreparationSuite
         ImmutableArray<StructureSource> broken = [ new( "broken.xhtml", "<html" ) ];
         Assert.True( new[] { "", "  ", " / " }.All( expression => StructureDetection.Preview( broken, expression, ct: TestContext.Current.CancellationToken ) is { Selector.IsOff: true, Total: 0, Documents.IsEmpty: true, Unreadable.IsEmpty: true } ) && StructureDetection.Detect( broken, new( "/", ChapterMark.Both, "", " ", false ), ct: TestContext.Current.CancellationToken ) is { Marks.IsEmpty: true, Start: null, RemovedImage: null, Unreadable.IsEmpty: true },
             "An expression that is off read the book or matched something" );
+    }
+
+    // #690 (transferred #453 gap "EXSLT re:test ... not supported"; #453 "safe bounded XPath evaluator"): calibre's own
+    // chapter expression, which tests heading text with EXSLT re:test, selects the headings it names in a preview and in
+    // the output, its "i" flag ignores case, and a malformed pattern, an unknown flag or a pattern that backtracks past the
+    // transform time limit is refused with a localized message instead of failing or holding the document.
+    [ Fact( DisplayName = "Structure XPath evaluates calibre's EXSLT re:test with its flags and refuses a malformed, unflagged or runaway pattern" ) ]
+    public void EvaluatesRegularExpressionTests()
+    {
+        const string calibreChapters = "//*[((name()='h1' or name()='h2') and re:test(., '\\s*((chapter|book|section|part)\\s+)|((prolog|prologue|epilogue)(\\s+|$))', 'i')) or @class = 'chapter']";
+        ImmutableArray<StructureSource> sources = [ new( "a.xhtml", StructureXhtml( "<h1>Prologue</h1><h1>CHAPTER One</h1><h2>Part two</h2><h2>Notes</h2><p class='chapter'>Epilogue</p><p>chapter 3</p>" + "<p id='slow'>" + new string( 'a', 32 ) + "!</p>" ) ) ];
+        Assert.Equal( "Prologue|CHAPTER One|Part two|Epilogue", Excerpts( calibreChapters ) );
+        Assert.Equal( "chapter 3", Excerpts( "//p[re:test(., '^chapter')]" ) );
+        Assert.Equal( "CHAPTER One|chapter 3", Excerpts( "//*[re:test(text(), '^chapter', 'gi')]" ) );
+        Assert.True( StructureDetection.Detect( sources, new( calibreChapters, ChapterMark.PageBreak, "", "", false ), ct: TestContext.Current.CancellationToken ).Chapters.Count() == 4,
+            "Output detection did not mark the chapters calibre's expression selects" );
+        const string malformed = "//p[re:test(., '(chapter')]", flagged = "//p[re:test(., 'chapter', 'x')]", runaway = "//p[re:test(., '^(a+)+$')]";
+        Assert.Equal( ErrorText.Format( PreparationText.XPathPatternNotValid, malformed, "(chapter", "" ), Refusal( () => Excerpts( malformed ) ) );
+        Assert.Equal( ErrorText.Format( PreparationText.XPathPatternNotValid, flagged, "chapter", "x" ), Refusal( () => Excerpts( flagged ) ) );
+        Assert.Equal( ErrorText.Format( PreparationText.XPathPatternTimedOut, runaway, "^(a+)+$", TransformPipeline.MatchTimeoutMilliseconds ), Refusal( () => Excerpts( runaway ) ) );
+        return;
+        string Excerpts( string expression ) => string.Join( "|", StructureDetection.Preview( sources, expression, ct: TestContext.Current.CancellationToken ).Matches.Select( match => match.Excerpt ) );
+    }
+
+    // #690 (transferred #453 gap "SVG cover images ... not supported"): removeFirstImage takes the first image in reading
+    // order, an img with a source or the outermost svg that draws an image through xlink:href (EPUB 2) or href (SVG 2), and
+    // states the image reference as written; an svg without a referenced image is not an image to remove.
+    [ Fact( DisplayName = "Output detection removes the first image in reading order, an img or the outermost svg drawing an xlink:href or href image" ) ]
+    public void RemovesFirstSvgImage()
+    {
+        const string links = "xmlns:xlink='http://www.w3.org/1999/xlink'";
+        Assert.Equal( "svg:svg /html/body[1]/div[1]/svg[1] images/cover.jpg", Removed( $"<div><svg:svg {links}><svg:g><svg:image xlink:href='images/cover.jpg'/></svg:g></svg:svg></div><img src='later.png' alt=''/>" ) );
+        Assert.Equal( "svg:svg /html/body[1]/svg[2] plain.png", Removed( "<svg:svg><svg:rect width='1' height='1'/></svg:svg><svg:svg><svg:svg><svg:image href='plain.png'/></svg:svg></svg:svg>" ) );
+        Assert.Equal( "img /html/body[1]/p[1]/img[1] first.png", Removed( $"<p><img src='first.png' alt=''/></p><svg:svg {links}><svg:image xlink:href='second.png'/></svg:svg>" ) );
+        Assert.Equal( "", Removed( "<svg:svg><svg:image/></svg:svg><img alt='no source'/>" ) );
+        return;
+        static string Removed( string body ) => StructureDetection.Detect( [ new StructureSource( "a.xhtml", StructureXhtml( body ) ) ], new( "", ChapterMark.None, "", "", true ), ct: TestContext.Current.CancellationToken ).RemovedImage is { } image
+            ? $"{image.Image.Element} {image.Image.Anchor.ElementPath} {image.Source}"
+            : "";
+    }
+
+    // #690 (transferred #453 gap "a per-document time limit ... not supported"; #453 "safe bounded XPath evaluator"): a
+    // selector whose predicates count the whole document for every element stops after the per-document time limit with a
+    // localized refusal naming the expression and the document, and a cancelled preview stops inside the evaluation.
+    [ Fact( DisplayName = "A structure XPath evaluation stops at the per-document time limit with a localized refusal and stops at once when cancelled" ) ]
+    public void BoundsEvaluationTime()
+    {
+        const string cubic = "//p[count(//p[count(//p) > 0]) > 0]";
+        ImmutableArray<StructureSource> sources = [ new( "long.xhtml", StructureXhtml( string.Concat( Enumerable.Repeat( "<p>Text</p>", 400 ) ) ) ) ];
+        var started = Stopwatch.StartNew();
+        Assert.Equal( ErrorText.Format( PreparationText.XPathEvaluationTimedOut, cubic, "long.xhtml", StructureXPath.MaximumEvaluationMilliseconds ),
+            Refusal( () => StructureDetection.Preview( sources, cubic, ct: TestContext.Current.CancellationToken ) ) );
+        Assert.True( started.ElapsedMilliseconds < StructureXPath.MaximumEvaluationMilliseconds * 3, $"The time limit was not applied: {started.ElapsedMilliseconds} ms" );
+        using var cancelled = CancellationTokenSource.CreateLinkedTokenSource( TestContext.Current.CancellationToken );
+        cancelled.CancelAfter( 100 );
+        started.Restart();
+        Assert.ThrowsAny<OperationCanceledException>( () => StructureDetection.Detect( sources, new( cubic, ChapterMark.PageBreak, "", "", false ), ct: cancelled.Token ) );
+        Assert.True( started.ElapsedMilliseconds < StructureXPath.MaximumEvaluationMilliseconds, $"Cancellation waited for the evaluation: {started.ElapsedMilliseconds} ms" );
+        Assert.Equal( "Text", StructureDetection.Preview( sources, "//p[1]", ct: TestContext.Current.CancellationToken ).Matches.Single().Excerpt );
     }
 
     // #682, build 1397. ID uniqueness reads the document, while excerpts stop at the selected element.

@@ -78,6 +78,7 @@ public static class HtmlTags
     public const string Isolate = "bdi";
     public const string Override = "bdo";
     public const string Svg = "svg";
+    public const string SvgImage = "image";
     public const string Iframe = "iframe";
     public const string Object = "object";
     public const string Embed = "embed";
@@ -207,6 +208,7 @@ public static class XmlNamespaces
     public const string Package = "http://www.idpf.org/2007/opf";
     public const string Ncx = "http://www.daisy.org/z3986/2005/ncx/";
     public const string Xlink = "http://www.w3.org/1999/xlink";
+    public const string ExsltRegularExpressions = "http://exslt.org/regular-expressions";
     public const string DublinCore = "http://purl.org/dc/elements/1.1/";
     public const string DublinCorePrefix = "dc";
 }
