@@ -16,9 +16,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var original = ListBook();
-            var baseline = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, baseline ) = LoadSnapshot( studio, BookSide.Original, ListBook() );
             Execute( studio, "view-code" );
             var originalCode = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
             originalCode.CaretOffset = originalCode.Text.IndexOf( "Alpha", StringComparison.Ordinal );
@@ -26,10 +24,7 @@ internal sealed partial class GuiSuite
             var source = originalCode.Text;
             Execute( studio, "list" );
             Check( originalCode.Text == source && originalCode.IsReadOnly && Preserved( original, baseline ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, ListBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( code, buffer ) = ShowRevisionCode( studio, ListBook() );
             code.Text = "<html";
             Execute( studio, "ordered-list" );
             Check( buffer is { Draft: "<html", Error: not null } );
@@ -50,9 +45,7 @@ internal sealed partial class GuiSuite
     private void CheckListWorkflow( string mode )
     {
         var studio = OpenStudio( "edit" );
-        var book = ListBook();
-        var baseline = Snapshot( book );
-        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        var ( book, baseline ) = LoadSnapshot( studio, BookSide.Revision, ListBook() );
         Execute( studio, "view-code" );
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         var first = code.Text.IndexOf( "Alpha", StringComparison.Ordinal );

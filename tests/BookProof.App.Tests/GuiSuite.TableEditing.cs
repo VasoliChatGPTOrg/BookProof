@@ -52,10 +52,7 @@ internal sealed partial class GuiSuite
         Test( "Table commands protect Original invalid drafts and profile restrictions and discard changed dialog contexts",
             () =>
         {
-            var studio = OpenStudio();
-            var original = LinkBook();
-            var baseline = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( studio, original, baseline ) = OpenLinkOriginal();
             studio.DialogAnswers.Table = ( _, _ ) => throw new CheckFailedException( "A protected source must not open the table editor" );
             var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-table", NoElementsAllowed, AlphaOffset: 1, Focus: false ) );
             studio.DialogAnswers.Table = ( _, _ ) => Task.FromResult<TableEdit?>( new( TableOperation.Insert ) );

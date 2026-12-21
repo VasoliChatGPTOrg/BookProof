@@ -50,9 +50,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var book = StylesheetNavigationBook();
-            var baseline = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( book, baseline ) = LoadSnapshot( studio, BookSide.Revision, StylesheetNavigationBook() );
             var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
@@ -77,9 +75,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var original = Sample( "original.html" );
-            var originalBytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, originalBytes ) = LoadSnapshot( studio, BookSide.Original, Sample( "original.html" ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, StylesheetNavigationBook() ) );
             var baseline = Snapshot( studio.Session.Project.After! );
             var ( first, css ) = OpenBookAndStylesheetDrafts( studio, "<!-- XHTML draft -->" );

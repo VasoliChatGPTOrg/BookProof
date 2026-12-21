@@ -92,58 +92,48 @@ internal sealed partial class GuiSuite
         Test( "The native evidence dialog filters types localizes uncertainty and returns only the chosen immutable source",
             () =>
         {
-            var culture = CultureInfo.CurrentUICulture;
-            try
+            InEnglishAndSerbian( () =>
             {
-                foreach ( var language in new[] { "en", "sr-Latn" } )
+                var studio = OpenStudio();
+                const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>word</p></body></html>";
+                var original = new InspectionSource( BookSide.Original, "original.xhtml", source, source.IndexOf( "<p>", StringComparison.Ordinal ), 3 );
+                var revision = original with
                 {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                    var studio = OpenStudio();
-                    const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>word</p></body></html>";
-                    var original = new InspectionSource( BookSide.Original, "original.xhtml", source, source.IndexOf( "<p>", StringComparison.Ordinal ), 3 );
-                    var revision = original with
-                    {
-                        Side = BookSide.Revision,
-                        Path = "revision.xhtml"
-                    };
-                    var report = new ComparisonDetails( new(),
-                        [
-                            new( ChangeAspect.Punctuation, ChangeEvidence.PunctuationOnly, ". → !", original, revision ),
-                            new( ChangeAspect.MissingWords, ChangeEvidence.OneSidedWords, " → word", original, revision, true ),
-                            new( ChangeAspect.Style, ChangeEvidence.StyleDeclarations, "word", original, revision )
-                    ] );
-                    var dialog = Track( new DialogViewWindow( new ComparisonDetailsDialog( report ) )
-                    {
-                        Width = 880
-                    } );
-                    var result = dialog.ShowDialog<InspectionSource?>( studio );
-                    var filter = Find<ComboBox>( dialog, "ChangeAspectFilter" );
-                    var rows = Find<ListBox>( dialog, "ComparisonObservations" );
-                    filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectMissingWords );
-                    Dispatcher.UIThread.RunJobs();
-                    dialog.UpdateLayout();
-                    Check( rows is { ItemCount: 1, SelectedItem: ComparisonObservation { Suggested: true } }, "The native filter hid uncertainty or included another type" );
-                    Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( ReviewText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
-                    foreach ( var theme in LightAndDarkThemes )
-                    {
-                        using var frame = RenderInTheme( dialog, theme );
-                        Check( frame is not null, "The themed evidence dialog did not render" );
-                        Check( dialog.Width == 880, "The themed evidence dialog ignored its explicit size" );
-                    }
-
-                    filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectStyle );
-                    Dispatcher.UIThread.RunJobs();
-                    Find<Button>( dialog, "ComparisonObservationRevision" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-                    Pump( result );
-                    Check( ReferenceEquals( result.GetAwaiter().GetResult(), revision ), "The dialog returned the wrong evidence source" );
-                    studio.CloseTestSession();
+                    Side = BookSide.Revision,
+                    Path = "revision.xhtml"
+                };
+                var report = new ComparisonDetails( new(),
+                    [
+                        new( ChangeAspect.Punctuation, ChangeEvidence.PunctuationOnly, ". → !", original, revision ),
+                        new( ChangeAspect.MissingWords, ChangeEvidence.OneSidedWords, " → word", original, revision, true ),
+                        new( ChangeAspect.Style, ChangeEvidence.StyleDeclarations, "word", original, revision )
+                ] );
+                var dialog = Track( new DialogViewWindow( new ComparisonDetailsDialog( report ) )
+                {
+                    Width = 880
+                } );
+                var result = dialog.ShowDialog<InspectionSource?>( studio );
+                var filter = Find<ComboBox>( dialog, "ChangeAspectFilter" );
+                var rows = Find<ListBox>( dialog, "ComparisonObservations" );
+                filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectMissingWords );
+                Dispatcher.UIThread.RunJobs();
+                dialog.UpdateLayout();
+                Check( rows is { ItemCount: 1, SelectedItem: ComparisonObservation { Suggested: true } }, "The native filter hid uncertainty or included another type" );
+                Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( ReviewText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
+                foreach ( var theme in LightAndDarkThemes )
+                {
+                    using var frame = RenderInTheme( dialog, theme );
+                    Check( frame is not null, "The themed evidence dialog did not render" );
+                    Check( dialog.Width == 880, "The themed evidence dialog ignored its explicit size" );
                 }
-            }
-            finally
-            {
-                CultureInfo.CurrentUICulture = culture;
-                StudioAppearance.Show( AppearancePreference.Light );
-            }
+
+                filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectStyle );
+                Dispatcher.UIThread.RunJobs();
+                Find<Button>( dialog, "ComparisonObservationRevision" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                Pump( result );
+                Check( ReferenceEquals( result.GetAwaiter().GetResult(), revision ), "The dialog returned the wrong evidence source" );
+                studio.CloseTestSession();
+            } );
         } );
 
         Test( "Change type analysis is unavailable until both comparison inputs are ready",

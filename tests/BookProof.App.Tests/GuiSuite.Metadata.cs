@@ -13,9 +13,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var original = Sample( "revision.epub" );
-            var originalBytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, originalBytes ) = LoadSnapshot( studio, BookSide.Original, Sample( "revision.epub" ) );
             Check( studio.SearchCommandsFor( UiText.EditBookMetadata ).Single( match => match.Id == "metadata" ).DisabledReason == UiText.OpenAnEPUBRevisionToEditItsMetadata,
                 "Metadata was offered without an EPUB revision" );
 

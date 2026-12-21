@@ -64,6 +64,18 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    /// <summary>
+    /// Focuses the inline paragraph in Design and selects its text between two offsets. A step of the character font check
+    /// (#675 test duplication), which states its own provenance.
+    /// </summary>
+    private static void SelectInlineText( StudioWindow studio, int start, int end )
+    {
+        var paragraph = InlineParagraph( studio );
+        paragraph.Display.Focus();
+        paragraph.Display.SelectionStart = start;
+        paragraph.Display.SelectionEnd = end;
+    }
+
     private void CharacterFontChecks()
     {
         Test( "Picking a font family and a size in the ribbon gives the Design selection managed classes, renders them inline, shows them as the selection's font and undoes each in one step",
@@ -77,10 +89,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             var fonts = Find<ComboBox>( studio, "StudioFontFamily" );
             var sizes = Find<ComboBox>( studio, "StudioFontSize" );
-            var paragraph = InlineParagraph( studio );
-            paragraph.Display.Focus();
-            paragraph.Display.SelectionStart = "Zero ".Length;
-            paragraph.Display.SelectionEnd = "Zero ".Length;
+            SelectInlineText( studio, "Zero ".Length, "Zero ".Length );
             fonts.SelectedItem = new FontChoice( CssFontFamilies.Serif, FontSource.Generic );
             Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();
@@ -90,10 +99,7 @@ internal sealed partial class GuiSuite
             }.Contains( studio.GlobalStatus.Text ?? "" ),
                 "A font pick without selected text changed the book or gave no reason: " + studio.GlobalStatus.Text );
 
-            paragraph = InlineParagraph( studio );
-            paragraph.Display.Focus();
-            paragraph.Display.SelectionStart = "Zero ".Length;
-            paragraph.Display.SelectionEnd = "Zero marked".Length;
+            SelectInlineText( studio, "Zero ".Length, "Zero marked".Length );
             fonts.SelectedItem = new FontChoice( CssFontFamilies.Monospace, FontSource.Generic );
             Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();

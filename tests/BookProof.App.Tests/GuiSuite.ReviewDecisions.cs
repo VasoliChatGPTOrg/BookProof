@@ -2,15 +2,23 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>
+    /// Accepts every visible change as one confirmed batch. A step shared by the review decision checks (#675 test duplication);
+    /// each check states its own provenance.
+    /// </summary>
+    private static void AcceptVisibleChanges( StudioWindow studio )
+    {
+        studio.DialogAnswers.ReviewBatch = _ => Task.FromResult( true );
+        Execute( studio, "accept-visible" );
+    }
+
     private void ReviewDecisionChecks()
     {
         Test( "Correction and Undo keep the reviewed filter tied to unchanged content identities",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
-            studio.DialogAnswers.ReviewBatch = _ => Task.FromResult( true );
-            Execute( studio, "accept-visible" );
+            var studio = OpenReviewComparison().Studio;
+            AcceptVisibleChanges( studio );
             var list = Find<ListBox>( studio, "StudioChanges" );
             var changes = list.Items.OfType<TextChange>().ToArray();
             Check( changes.Length == 2, "The fixture did not have two independent changes" );
@@ -32,10 +40,8 @@ internal sealed partial class GuiSuite
         Test( "Invalid draft previews preserve committed decisions and Apply invalidates only the edited file",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
-            studio.DialogAnswers.ReviewBatch = _ => Task.FromResult( true );
-            Execute( studio, "accept-visible" );
+            var studio = OpenReviewComparison().Studio;
+            AcceptVisibleChanges( studio );
             var changes = Find<ListBox>( studio, "StudioChanges" ).Items.OfType<TextChange>().ToArray();
             var retained = changes.Single( change => change.AfterText.Contains( "twenty", StringComparison.Ordinal ) );
             var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
@@ -49,11 +55,9 @@ internal sealed partial class GuiSuite
         Test( "Refreshing changed committed content prunes only obsolete review cards without writing Original",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
+            var ( studio, original, revision ) = OpenReviewComparison();
             var originalBytes = Snapshot( original );
-            studio.DialogAnswers.ReviewBatch = _ => Task.FromResult( true );
-            Execute( studio, "accept-visible" );
+            AcceptVisibleChanges( studio );
             revision.FindDocument( "book.xhtml" )!.Edit( dom => dom.Body!.TextContent = "Newer committed text" );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Session.Project.Reviewed.Count == 1 && studio.Session.Dirty, "Refresh retained stale decisions or cleared the other file" );

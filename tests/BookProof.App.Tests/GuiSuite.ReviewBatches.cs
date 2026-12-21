@@ -106,53 +106,43 @@ internal sealed partial class GuiSuite
         Test( "The native batch preview localizes scope counts and Undo help and disables an already reviewed batch",
             () =>
         {
-            var culture = CultureInfo.CurrentUICulture;
-            try
+            InEnglishAndSerbian( () =>
             {
-                foreach ( var language in new[] { "en", "sr-Latn" } )
+                var ( studio, original, revision ) = OpenReviewComparison();
+                var comparison = ComparisonEngine.Compare( original, revision, studio.Session.Project.Options );
+                var preview = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
+                var dialog = Track( new DialogViewWindow( new ReviewBatchDialog( new( preview, ReviewText.AllChangesFilter, 0 ) ) )
                 {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                    var ( studio, original, revision ) = OpenReviewComparison();
-                    var comparison = ComparisonEngine.Compare( original, revision, studio.Session.Project.Options );
-                    var preview = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
-                    var dialog = Track( new DialogViewWindow( new ReviewBatchDialog( new( preview, ReviewText.AllChangesFilter, 0 ) ) )
-                    {
-                        Width = 680
-                    } );
-                    var result = dialog.ShowDialog<bool?>( studio );
-                    Check( Find<TextBlock>( dialog, "ReviewBatchCounts" ).Text == UiText.Format( ReviewText.ReviewBatchCounts, 2, 2, 0, 2, 0 ), "The native counts did not follow the interface language" );
-                    Check( Find<ListBox>( dialog, "ReviewBatchFiles" ).ItemCount == 2, "The preview omitted a file" );
-                    var ( actions, buttons ) = ShellActions( dialog );
-                    Check( actions.HorizontalAlignment == HorizontalAlignment.Right && buttons[ ^ 1 ].Name == "ReviewBatchAccept" && buttons[ ^ 2 ].IsCancel,
-                        "The batch preview does not end with Cancel and its approval at the right" );
-                    foreach ( var theme in LightAndDarkThemes )
-                    {
-                        using var frame = RenderInTheme( dialog, theme );
-                        Check( frame is not null && dialog.Width == 680, "The themed batch preview ignored its explicit geometry" );
-                    }
-
-                    Find<Button>( dialog, "ReviewBatchAccept" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-                    Pump( result );
-                    Check( result.GetAwaiter().GetResult() == true, "The batch preview did not return explicit approval" );
-                    foreach ( var change in comparison.Changes )
-                    {
-                        studio.Session.MarkReviewed( change, true );
-                    }
-
-                    var reviewed = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
-                    var disabled = TrackView( new ReviewBatchDialog( new( reviewed, ReviewText.AllChangesFilter, 0 ) ) );
-                    var closed = disabled.ShowDialog<bool?>( studio );
-                    Check( !Find<Button>( disabled, "ReviewBatchAccept" ).IsEnabled, "An already reviewed batch offered another transaction" );
-                    disabled.Close( null );
-                    Pump( closed );
-                    studio.CloseTestSession();
+                    Width = 680
+                } );
+                var result = dialog.ShowDialog<bool?>( studio );
+                Check( Find<TextBlock>( dialog, "ReviewBatchCounts" ).Text == UiText.Format( ReviewText.ReviewBatchCounts, 2, 2, 0, 2, 0 ), "The native counts did not follow the interface language" );
+                Check( Find<ListBox>( dialog, "ReviewBatchFiles" ).ItemCount == 2, "The preview omitted a file" );
+                var ( actions, buttons ) = ShellActions( dialog );
+                Check( actions.HorizontalAlignment == HorizontalAlignment.Right && buttons[ ^ 1 ].Name == "ReviewBatchAccept" && buttons[ ^ 2 ].IsCancel,
+                    "The batch preview does not end with Cancel and its approval at the right" );
+                foreach ( var theme in LightAndDarkThemes )
+                {
+                    using var frame = RenderInTheme( dialog, theme );
+                    Check( frame is not null && dialog.Width == 680, "The themed batch preview ignored its explicit geometry" );
                 }
-            }
-            finally
-            {
-                CultureInfo.CurrentUICulture = culture;
-                StudioAppearance.Show( AppearancePreference.Light );
-            }
+
+                Find<Button>( dialog, "ReviewBatchAccept" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                Pump( result );
+                Check( result.GetAwaiter().GetResult() == true, "The batch preview did not return explicit approval" );
+                foreach ( var change in comparison.Changes )
+                {
+                    studio.Session.MarkReviewed( change, true );
+                }
+
+                var reviewed = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
+                var disabled = TrackView( new ReviewBatchDialog( new( reviewed, ReviewText.AllChangesFilter, 0 ) ) );
+                var closed = disabled.ShowDialog<bool?>( studio );
+                Check( !Find<Button>( disabled, "ReviewBatchAccept" ).IsEnabled, "An already reviewed batch offered another transaction" );
+                disabled.Close( null );
+                Pump( closed );
+                studio.CloseTestSession();
+            } );
         } );
 
         // #324, #646 and #648. A pending queue can lose a skipped item even if its filter name and query are unchanged.

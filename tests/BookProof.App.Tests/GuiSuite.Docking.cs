@@ -535,9 +535,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            var bytes = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( book, bytes ) = LoadSnapshot( studio, BookSide.Revision, NavigationBook() );
             var originalTabs = studio.DocumentTabs.Items.OfType<TabItem>().ToArray();
             Execute( studio, "current-html", "view-code" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs ) );

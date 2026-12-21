@@ -174,9 +174,7 @@ internal sealed partial class GuiSuite
     private ( StudioWindow Studio, Book Book, Dictionary<string, byte[]> Bytes ) OpenEditNavigationRevisionSnapshot()
     {
         var studio = OpenStudio( "edit" );
-        var book = NavigationBook();
-        var bytes = Snapshot( book );
-        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        var ( book, bytes ) = LoadSnapshot( studio, BookSide.Revision, NavigationBook() );
         return ( studio, book, bytes );
     }
 
@@ -252,13 +250,21 @@ internal sealed partial class GuiSuite
         .OfType<Grid>()
         .Single( c => c.Tag is DocumentLocation { Path: var blockPath, ElementId: var id } && blockPath == path && id == elementId );
 
+    /// <summary>
+    /// The link book as the only book, the protected Original; the book and its bytes are returned. A step shared by the
+    /// content command checks (#675 test duplication); each check states its own provenance.
+    /// </summary>
+    private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> Baseline ) OpenLinkOriginal( string screen = "compare" )
+    {
+        var studio = OpenStudio( screen );
+        var ( original, baseline ) = LoadSnapshot( studio, BookSide.Original, LinkBook() );
+        return ( studio, original, baseline );
+    }
+
     /// <summary>The link book compared with a second copy of itself in Edit; the original and its bytes are returned.</summary>
     private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> Baseline ) OpenLinkBooks()
     {
-        var studio = OpenStudio( "edit" );
-        var original = LinkBook();
-        var baseline = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        var ( studio, original, baseline ) = OpenLinkOriginal( "edit" );
         Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
         return ( studio, original, baseline );
     }
@@ -557,6 +563,35 @@ internal sealed partial class GuiSuite
         var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
         editor.TextArea.Focus();
         return editor;
+    }
+
+    /// <summary>
+    /// Switches to Code and returns the Revision editor of the book source with its buffer. A step shared by checks of many
+    /// requirements (#675 test duplication); each check states its own provenance.
+    /// </summary>
+    private static ( TextEditor Code, SourceBuffer Buffer ) ShowRevisionCode( StudioWindow studio )
+    {
+        Execute( studio, "view-code" );
+        return ( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], studio.Session.Open( BookSide.Revision, "book.xhtml" ) );
+    }
+
+    /// <summary>
+    /// Selects the first occurrence of a text in Code from its end back to its start, where the caret stays, and returns that
+    /// start. A step shared by checks of several requirements (#675 test duplication); each check states its own provenance.
+    /// </summary>
+    private static int SelectBackward( TextEditor editor, string text )
+    {
+        var start = editor.Text.IndexOf( text, StringComparison.Ordinal );
+        editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, start + text.Length, start );
+        editor.CaretOffset = start;
+        return start;
+    }
+
+    /// <summary>Loads a book as the Revision, then shows its book source in Code as <see cref="ShowRevisionCode( StudioWindow )"/> does.</summary>
+    private static ( TextEditor Code, SourceBuffer Buffer ) ShowRevisionCode( StudioWindow studio, Book revision )
+    {
+        Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+        return ShowRevisionCode( studio );
     }
 
     // Shared by the comparison option and Compare/Edit tab tests: one owner for selecting a range in the Revision editor

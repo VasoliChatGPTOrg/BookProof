@@ -6,7 +6,6 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
@@ -93,9 +92,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var other = WriteDraft( studio, "second.xhtml", "<html><broken>" );
             var pending = other.Draft;
-            var start = source.IndexOf( "😀", StringComparison.Ordinal );
-            editor.TextArea.Selection = Selection.Create( editor.TextArea, start + 2, start );
-            editor.CaretOffset = start;
+            SelectBackward( editor, "😀" );
             editor.TextArea.Focus();
             var culture = CultureInfo.CurrentUICulture;
             studio.DialogAnswers.Language = target =>
@@ -168,9 +165,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var original = NavigationBook();
-            var bytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, bytes ) = LoadSnapshot( studio, BookSide.Original, NavigationBook() );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );

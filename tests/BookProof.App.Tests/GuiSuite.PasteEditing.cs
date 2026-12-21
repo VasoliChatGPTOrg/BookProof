@@ -38,10 +38,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, LinkBook() ) );
             Execute( studio, "paste" );
             Check( clipboard.Reads == 0 );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( code, buffer ) = ShowRevisionCode( studio, LinkBook() );
             code.Text = "<html";
             Execute( studio, "paste" );
             Check( clipboard.Reads == 0 && buffer.Draft == "<html" );

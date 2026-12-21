@@ -272,7 +272,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, path );
             var editor = PlaceCodeCaret( studio, BookSide.Revision, path, "OCR error", 1 );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending ribbon edit" ) );
+            ReplaceDemoError( studio, buffer, "Pending ribbon edit" );
             editor.Select( 10, 5 );
             editor.CaretOffset = 15;
             editor.Focus();
@@ -491,7 +491,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending draft" ) );
+            ReplaceDemoError( studio, buffer, "Pending draft" );
             Execute( studio, "mode-edit", "mode-compare" );
             Check( studio.State.Mode == WorkMode.Compare );
             Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) );
@@ -546,7 +546,7 @@ internal sealed partial class GuiSuite
                 Check( !button.GetVisualAncestors().Contains( statusBar ) && y < documentBottom && button.Bounds.Height <= 24, "The editor switch is not in its pane's header above the document" );
             }
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending edit" ) );
+            ReplaceDemoError( studio, buffer, "Pending edit" );
             Execute( studio, "mode-compare" );
             Check( studio.State.RibbonTab == StudioRibbonTab.Compare && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 0 && Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
             Check( buffer.Modified && buffer.Draft.Contains( "Pending edit" ) && studio.State.Flow == flow && studio.State.Scope == scope );
