@@ -1492,6 +1492,9 @@ jobs:
         uses: ./.github/actions/restore-module-composition
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
+        # Manual C# compilation requires the full database. Skip the incompatible overlay probe.
+        env:
+          CODEQL_OVERLAY_DATABASE_MODE: none
         with:
           languages: csharp
           build-mode: manual

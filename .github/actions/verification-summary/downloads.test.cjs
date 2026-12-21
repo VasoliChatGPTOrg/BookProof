@@ -43,3 +43,14 @@ test('All module callers grant the workflow its read-only security permission', 
   for (const job of workers) assert.match(job, /security-events: read\n    concurrency:/);
   assert.match(readFileSync('.github/workflows/module.yml', 'utf8'), /security-events: read/);
 });
+
+// #675. Manual extraction cannot use an overlay base. Keep full extraction and SARIF upload.
+test('Manual C# scans explicitly select a full database', () => {
+  for (const name of ['build', 'code-quality-review']) {
+    const workflow = readFileSync('.github/workflows/' + name + '.yml', 'utf8');
+    const init = workflow.split('uses: github/codeql-action/init@v4')[1].split('\n      - ')[0];
+    assert.match(init, /CODEQL_OVERLAY_DATABASE_MODE: none/);
+    assert.match(init, /build-mode: manual/);
+    assert.match(workflow, /codeql-action\/analyze@v4[\s\S]*upload: always/);
+  }
+});
