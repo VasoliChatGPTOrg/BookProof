@@ -23,7 +23,7 @@ internal sealed partial class GuiSuite
 
         Execute( studio, "workspace-print" );
         var preview = studio.PrintPreview;
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var print = preview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + preview.Message );
 
         // Issue #470 (print preflight must never give a false pass): a render with pages can still lack a readable PDF.
@@ -216,7 +216,7 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         StatePrint( studio, ( "debugStages", PrintSettingValue.Of( true ) ), ( "pdfTagged", PrintSettingValue.Of( true ) ), ( "verbose", PrintSettingValue.Of( "detailed" ) ) );
         Execute( studio, "workspace-print" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var print = studio.PrintPreview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + studio.PrintPreview.Message );
         Check( print.Stages is { Layout.Length: > 0 } stages && stages.Layout.Length == print.PageCount && !print.FindingRecords.IsDefault, "The print did not keep the stages debugStages asks for" );
 

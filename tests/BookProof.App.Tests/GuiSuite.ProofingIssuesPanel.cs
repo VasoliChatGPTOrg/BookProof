@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
         studio.UpdateLayout();
         var row = list.ContainerFromIndex( 0 ) ?? throw new CheckFailedException( "The remaining proofing finding has no displayed row" );
         var handled = DoubleTapFinding( studio, row );
-        Pump( () => studio.CommandTask );
+        PumpCommand( studio );
         Check( handled && list.SelectedIndex == 0 && CurrentEditor().SelectedText == "ﬃ", "Double-tap did not reveal the touched row" );
 
         Execute( studio, "proof-issue-next" );
@@ -171,7 +171,7 @@ internal sealed partial class GuiSuite
             Key = Key.Enter,
             KeyModifiers = CommandKeyModifiers
         } );
-        Pump( () => studio.CommandTask );
+        PumpCommand( studio );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 0 && studio.Session.HistoryCount == history, "Modified Enter opened the proofing range" );
         var enter = new KeyEventArgs
         {
@@ -179,7 +179,7 @@ internal sealed partial class GuiSuite
             Key = Key.Enter
         };
         list.RaiseEvent( enter );
-        Pump( () => studio.CommandTask );
+        PumpCommand( studio );
         Check( enter.Handled && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ffi" && studio.Session.HistoryCount == history,
             "Enter did not reveal the accepted finding's correction without editing" );
         Execute( studio, "proof-issue-next" );
