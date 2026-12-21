@@ -169,7 +169,7 @@ internal sealed partial class GuiSuite
             paragraph.Display.SelectionStart = 0;
             paragraph.Display.SelectionEnd = word.Length;
             Find<ComboBox>( studio, "StudioFontFamily" ).SelectedItem = new FontChoice( CssFontFamilies.Monospace, FontSource.Generic );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "view-code", "view-design" );
 

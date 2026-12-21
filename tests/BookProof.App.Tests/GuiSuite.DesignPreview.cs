@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
         // A click commits the design as one undoable step.
         Hover( distinct[ 0 ], true );
         distinct[ 0 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( studio.CommandTask );
+        PumpCommand( studio );
         Settle( studio );
         Check( studio.CommandUnavailable( "undo" ) is null, "Choosing a design made no undoable step: " + studio.GlobalStatus.Text );
         Execute( studio, "undo" );

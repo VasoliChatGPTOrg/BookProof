@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
             editor.Select( editor.CaretOffset, "OCR".Length );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             KeyStroke( studio, Key.U, CommandKey, PhysicalKey.U, "u" );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( InlineWordHasFormat( buffer.Draft, "OCR", InlineFormat.Underline ) );
             var revision = buffer.Draft;
             studio.ActivateBookSource( BookSide.Original, "original.html" );
@@ -46,7 +46,7 @@ internal sealed partial class GuiSuite
             original.TextArea.Focus();
             var source = original.Text;
             KeyStroke( studio, Key.B, CommandKey, PhysicalKey.B, "b" );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( original.Text == source && original.IsReadOnly && buffer.Draft == revision );
             Check( studio.SearchCommandsFor( "bold" ).Single( match => match.Id == "bold" ).DisabledReason is not null );
         } );
@@ -93,7 +93,7 @@ internal sealed partial class GuiSuite
         Check( button.IsEnabled, $"{command} is disabled for the selected {mode} text" );
         var middle = button.TranslatePoint( new Point( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
         ClickAt( studio, middle );
-        Pump( studio.CommandTask );
+        PumpCommand( studio );
         var formatted = buffer.Draft;
         Check( formatted != source && buffer.Error is null && Preserved( book, original ) );
         Check( InlineWordHasFormat( formatted, "bold", format ) && InlineWordHasFormat( formatted, "italic", format ) );

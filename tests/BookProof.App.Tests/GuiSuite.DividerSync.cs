@@ -49,15 +49,14 @@ internal sealed partial class GuiSuite
             leader.CaretOffset = leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ) + 5;
             Dispatcher.UIThread.RunJobs();
             sync.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
-            Pump( studio.WhenIdleAsync() );
+            PumpCommand( studio );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5, "Sync now did not align the other pane: " + studio.GlobalStatus.Text );
 
             locked.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Locked && locked.Classes.Contains( "locked" ), "The lock did not switch to locked synchronization" );
             locked.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Manual && !locked.Classes.Contains( "locked" ), "The lock did not return to manual synchronization" );
 
             var optionsCenter = options.TranslatePoint( new Point( options.Bounds.Width / 2, options.Bounds.Height / 2 ), studio )!.Value;
@@ -68,7 +67,7 @@ internal sealed partial class GuiSuite
                 && items.Single( item => Equals( item.Tag, "sync-manual" ) ).IsChecked && items.Single( item => Equals( item.Tag, "sync-books" ) ).IsChecked,
                 "The options button did not open the synchronization menu with the current mode and group checked" );
             items.Single( item => Equals( item.Tag, "sync-locked" ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Locked && locked.Classes.Contains( "locked" ) && items.Single( item => Equals( item.Tag, "sync-locked" ) ).IsChecked,
                 "Choosing Locked in the options menu did not lock synchronization" );
             menu.Hide();
