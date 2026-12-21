@@ -75,12 +75,8 @@ public sealed partial class DocumentFlowPanel
     /// <summary>Reads the hosts' present marks again, after what they describe changed, and draws again when they differ.</summary>
     public void RefreshSourceMarks()
     {
-        var changed = false;
-        foreach ( var source in _sourceMarkSources )
-        {
-            changed |= source.Read();
-        }
-        if ( changed )
+        // Every source is read, also after the first one that changed.
+        if ( _sourceMarkSources.ConvertAll( source => source.Read() ).Contains( true ) )
         {
             _backdrop.InvalidateVisual();
         }
