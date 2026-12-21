@@ -14,11 +14,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Move</title></head><body><section id='s1'><h2 id='t'>Title</h2></section><aside id='n'><p id='a'>Alpha</p><p id='b'>Beta</p></aside></body></html>" );
         var revision = Snapshot( studio.Session.Project.After! );
         var ( dialog, operation ) = OpenViewDialog<MoveElementsDialog>( studio, "print-move-elements" );
-        Find<TextBox>( dialog, "MoveSource" ).Text = "aside p";
-        Find<TextBox>( dialog, "MoveDestination" ).Text = "p";
-        // Issue #601: deliver the queued field edits before invoking the native preview as a separate action.
-        Dispatcher.UIThread.RunJobs();
-        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
+        PreviewMove( dialog, "aside p", "p" );
         var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Apply ) );
         var rows = Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>().ToArray();
         Check( !apply.IsEnabled && rows.Single().Contains( AutomationText.MoveRefusalAmbiguous, StringComparison.Ordinal ), "An ambiguous destination was not refused: " + string.Join( " | ", rows ) );
@@ -47,4 +43,14 @@ internal sealed partial class GuiSuite
         Check( !studio.Session.CanUndo && Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );
         studio.CloseTestSession();
     } );
+
+    // Issue #601: deliver the queued field edits before invoking the native preview as a separate action. A field edit
+    // that arrives after the preview has finished discards it, and nothing is then offered to apply or keep (TD-87, #640).
+    private static void PreviewMove( Window dialog, string source, string destination )
+    {
+        Find<TextBox>( dialog, "MoveSource" ).Text = source;
+        Find<TextBox>( dialog, "MoveDestination" ).Text = destination;
+        Dispatcher.UIThread.RunJobs();
+        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
+    }
 }
