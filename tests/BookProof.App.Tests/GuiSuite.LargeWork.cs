@@ -101,6 +101,10 @@ internal sealed partial class GuiSuite
             Pump( studio.PdfRenderTask );
             var scan = watch.Elapsed;
             Check( studio.LivePdfCount == LargeScanPages, $"The large scan reported {studio.LivePdfCount} pages" );
+
+            // TD-87 (#640): the idle wait of Execute now includes the read of the scan's text layer, which is no part of a
+            // page turn, so it finishes before the turn is timed. The open time above still ends at the first rendered page.
+            Pump( studio.WhenIdleAsync() );
             watch.Restart();
             Execute( studio, "pdf-next" );
             Pump( studio.PdfRenderTask );

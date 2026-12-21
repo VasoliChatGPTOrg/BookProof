@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevisionSource( CoordinateSource );
         Pump( studio.LoadLivePdfAsync( pdf, CoordinateScanName ) );
-        Pump( () => studio.PdfTextTask );
+        Pump( studio.WhenIdleAsync() );
         return studio;
     }
 

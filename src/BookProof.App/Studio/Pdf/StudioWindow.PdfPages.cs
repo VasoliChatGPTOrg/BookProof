@@ -10,6 +10,18 @@ public sealed partial class StudioWindow
 
     private Task RenderLivePdfAsync() => PdfPages.RenderLivePdfAsync();
 
+    /// <summary>
+    /// Attaches the scan's input and makes its latest page render and the read of its text layer part of the idle wait
+    /// (TD-87, #640): a finished text read retires the navigation map and queues the position status, so work that follows
+    /// a scan load must not overlap it.
+    /// </summary>
+    private void AttachPdfActions()
+    {
+        WaitWhenIdle( () => PdfRenderTask );
+        WaitWhenIdle( () => PdfTextTask );
+        PdfPages.AttachPdfInputEvents();
+    }
+
     private void CapturePdfReading() => PdfPages.CapturePdfReading();
 
     private void RestorePdfReading() => PdfPages.RestorePdfReading();
