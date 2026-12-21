@@ -15,9 +15,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var original = CharacterFormattingBook();
-            var baseline = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, baseline ) = LoadSnapshot( studio, BookSide.Original, CharacterFormattingBook() );
             Execute( studio, "view-code" );
             SelectCharacterText( studio, "view-code", "from", "Source", 1, 1 );
             Execute( studio, "copy-formatting" );
@@ -55,9 +53,7 @@ internal sealed partial class GuiSuite
     private void CheckCharacterFormatting( string view )
     {
         var studio = OpenStudio( "edit" );
-        var original = CharacterFormattingBook();
-        var baseline = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        var ( original, baseline ) = LoadSnapshot( studio, BookSide.Original, CharacterFormattingBook() );
         Pump( studio.LoadBookAsync( BookSide.Revision, CharacterFormattingBook() ) );
         Execute( studio, view );
         SelectCharacterText( studio, view, "from", "Source", 1, 1 );

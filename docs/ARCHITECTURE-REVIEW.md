@@ -12,7 +12,7 @@ StudioWindow still coordinates multiple lifecycles across partials.
 | Appearance | Themes own the primary workspace and Inspector metrics. Native Design uses canonical CSS properties. Comparison decoration remains in the view. |
 | Diagnostics | Localized finding details use the same resource templates as invariant JSON fields. Crash reporting retains application-directory and user-data fallback paths. |
 | State | ReviewProject replaces books, scan, profile, options, mapping, rectangles, verifications, review state and workspace only at construction or through EditingSession, and every edit advances the session version. The validation profile is immutable. Book DOMs stay readable live trees; all edits go through `ContentDocument.Edit` or session transactions, and any native mutation is observed through the document mutation version before Dirty or serialization is read. WorkspaceState is the deliberately mutable runtime UI state; saving captures a normalized copy synchronously, so later edits cannot change a save in progress. |
-| Organization | Core folders group files by responsibility inside one `BookProof.Core` domain namespace; only Markup and Localization have their own. This is deliberate: namespaces do not change accessibility, `Book` declares its editing members in the Editing folder, and the desktop would import every folder namespace again. Long Core routines are split into completion, layout, comparison, reference, replacement, location and restore phases. |
+| Organization | [Core](../src/BookProof.Core/BookProof.Core.csproj) owns shared document locations, selection contracts and small value helpers. [Markup](../src/BookProof.Markup/HtmlGrammar.cs) owns vocabulary and grammar. [BookModel](../src/BookProof.BookModel/Books/Book.cs) owns the live book and its documents. [Projects](../src/BookProof.Projects/Editing/EditingSession.cs) owns editing sessions. |
 
 ## Document lifetime and changes (#648)
 
@@ -28,7 +28,7 @@ scope, so workers must still check whether individual buffers are current.
 2. Bind to the session in `Activate`. Treat `OnChanged` as a request to read
    the current state on the dispatcher. Each participant works independently.
    A worker needing the original change details can use
-   [`ObserveChanges`](../src/BookProof.Core/Editing/State/EditingSession.Observation.cs)
+   [`ObserveChanges`](../src/BookProof.Projects/Editing/State/EditingSession.Observation.cs)
    and dispose its subscription on that dispatcher.
 3. Capture worker inputs before leaving the dispatcher. Check the request
    ticket and input version before publishing. In `Dispose`, cancel outstanding
@@ -43,7 +43,7 @@ typed subscriptions share one publication. A revision notification reports
 the commit while the editor may still be refreshing buffers.
 
 [Draft review](../src/BookProof.Findings/DraftReviewMonitor.cs) and
-[style cleanup](../src/BookProof.App/Editing/DraftStyleOptimizer.cs) use this
+[style cleanup](../src/BookProof.Formatting/DraftStyleOptimizer.cs) use this
 lifetime. The remaining window operations still follow the
 [session replacement check](../tests/BookProof.Build.Tests/SessionLifecycleTests.cs).
 

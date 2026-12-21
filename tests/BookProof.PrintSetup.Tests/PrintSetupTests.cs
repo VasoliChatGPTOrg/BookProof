@@ -143,7 +143,7 @@ public sealed class PrintSetupTests
             PagesPdf = [ 2 ]
         };
         List<int> requests = [];
-        bool partial = false;
+        var partial = false;
         host.Render = snapshot =>
         {
             requests.Add( snapshot.ReadingOrder.Length );
@@ -184,17 +184,22 @@ public sealed class PrintSetupTests
             PageCount = 3,
             PageSources = [ [ first ], [ next ], [ next ] ]
         };
-        List<string> requests = [];
+        // #702. Limiting traversal must leave the entire EPUB available, including off-range resources.
+        var before = await host.Session.CaptureRevisionWithDraftsAsync( TestContext.Current.CancellationToken );
+        var resources = before.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
+        List<BookSnapshot> snapshots = [];
         TaskCompletionSource fullStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
         TaskCompletionSource<PrintArtifacts> full = new( TaskCreationOptions.RunContinuationsAsynchronously );
-        host.RenderAsyncOverride = snapshot =>
+        host.RenderAsyncOverride = ( snapshot, _ ) =>
         {
-            requests.Add( string.Join( ",", snapshot.ReadingOrder ) );
+            snapshots.Add( snapshot );
             if ( snapshot.ReadingOrder.Length == 1 )
+            {
                 return Task.FromResult( snapshot.ReadingOrder[ 0 ] == first.Path ? draft with
                 {
                     PageSources = [ [ first ], [ first ] ]
                 } : draft );
+            }
 
             fullStarted.SetResult();
             return full.Task;
@@ -209,19 +214,140 @@ public sealed class PrintSetupTests
         Assert.Equal( 1, workspace.PrintPreview.View.Page );
         workspace.RunPrintPreviewCommand( PrintPreviewCommand.Next );
         Assert.Same( draft, workspace.PrintPreview.Artifacts );
+        // #702. A delayed request for the previous chapter must lose to a click on
+        // another visible page, even if the renderer finishes after cancellation.
+        TaskCompletionSource<PrintArtifacts> delayed = new();
+        var previous = CancellationToken.None;
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            snapshots.Add( snapshot );
+            previous = token;
+            return delayed.Task;
+        };
+        workspace.RunPrintPreviewCommand( PrintPreviewCommand.Previous );
+        Assert.True( previous.CanBeCanceled );
+        Assert.False( previous.IsCancellationRequested );
         workspace.PrintPreview.Change( ( view, plan ) => plan.Go( view, 1 ) );
+        Assert.True( previous.IsCancellationRequested );
+        delayed.SetResult( complete );
+        await Task.Yield();
+        Assert.Same( draft, workspace.PrintPreview.Artifacts );
         full.SetResult( complete );
         await workspace.PrintPreviewTask;
-        Assert.Equal( [ "a.xhtml", "a.xhtml,b.xhtml", "b.xhtml", "a.xhtml", "b.xhtml" ], requests );
+        var requests = snapshots.Select( snapshot => string.Join( ",", snapshot.ReadingOrder ) );
+        Assert.Equal( [ "a.xhtml", "a.xhtml,b.xhtml", "b.xhtml", "a.xhtml", "b.xhtml", "a.xhtml" ], requests );
         Assert.Equal( 2, workspace.PrintPreview.View.Page );
+        var after = await host.Session.CaptureRevisionWithDraftsAsync( TestContext.Current.CancellationToken );
+        Assert.Equal( before.ReadingOrder.AsSpan(), after.ReadingOrder.AsSpan() );
+        foreach ( var snapshot in snapshots.Append( after ) )
+        {
+            Assert.Equal( resources.Count, snapshot.Resources.Count );
+            foreach ( var ( path, bytes ) in resources )
+            {
+                Assert.Equal( bytes.AsSpan(), snapshot.Resources[ path ].AsSpan() );
+            }
+        }
         Assert.False( workspace.PrintPreview.Stale );
+    }
+
+    // #702. Navigating back to an old partial chapter during a profile change must
+    // request it in the new layout, even when the old page still shows the same text.
+    [ AvaloniaFact ]
+    public async Task ReflowUsesTheLatestPositionInTheNewProfile()
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        PrintPosition first = new( "a.xhtml", "a" );
+        PrintArtifacts old = new( [ 1 ], [], 1, 100, 100, PreviewSheets( 1 ), [], [] )
+        {
+            PageSources = [ [ first ] ]
+        };
+        var updated = old with
+        {
+            PagesPdf = [ 2 ]
+        };
+        TaskCompletionSource fullStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource nextStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource<PrintArtifacts> pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            if ( snapshot.ReadingOrder.Length == 1 )
+                return Task.FromResult( old );
+            fullStarted.SetResult();
+            return pending.Task.WaitAsync( token );
+        };
+        workspace.QueuePrintPreview();
+        await fullStarted.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        Assert.Same( old, workspace.PrintPreview.Artifacts );
+
+        host.Settings.Change( PrintProfiles.Edit( host.Settings.Profile, "gutter", PrintSettingValue.Of( 13m ) ), "Gutter" );
+        host.Session.Workspace.PrintProfile = PrintProfileFile.Serialize( host.Settings.Profile );
+        host.Session.Workspace.ActivePath = "b.xhtml";
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            if ( snapshot.ReadingOrder.Length == 1 && snapshot.ReadingOrder[ 0 ] == first.Path )
+                return Task.FromResult( updated );
+            nextStarted.TrySetResult();
+            return pending.Task.WaitAsync( token );
+        };
+        workspace.QueuePrintPreview();
+        await nextStarted.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        host.Session.Workspace.ActivePath = first.Path;
+        workspace.QueuePrintPreview();
+        Assert.Same( updated, workspace.PrintPreview.Artifacts );
+        Assert.True( workspace.PrintPreview.Stale );
+        pending.SetResult( updated );
+        await workspace.PrintPreviewTask;
+        Assert.False( workspace.PrintPreview.Stale );
+    }
+
+    // #702. Moving within one pending chapter changes the target page without restarting pagination.
+    [ AvaloniaFact ]
+    public async Task PendingChapterFollowsTheLatestBlock()
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        const string path = "b.xhtml";
+        var state = host.Session.Workspace;
+        state.ActivePath = path;
+        var view = state.ViewFor( BookSide.Revision, path );
+        view.Position = new( BookSide.Revision, path, "first" );
+        TaskCompletionSource started = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource<PrintArtifacts> pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var chapters = 0;
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            var render = pending.Task.WaitAsync( token );
+            if ( snapshot.ReadingOrder.Length != 1 )
+                return render;
+            chapters ++;
+            started.TrySetResult();
+            return render;
+        };
+
+        workspace.QueuePrintPreview();
+        await started.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        view.Position = new( BookSide.Revision, path, "latest" );
+        workspace.QueuePrintPreview();
+        pending.SetResult( new( [ 1 ], [], 2, 100, 100, PreviewSheets( 2 ), [], [] )
+        {
+            PageSources = [ [ new( path, "first" ) ], [ new( path, "latest" ) ] ]
+        } );
+        await workspace.PrintPreviewTask;
+        Assert.Equal( 1, chapters );
+        Assert.Equal( 1, workspace.PrintPreview.View.Page );
     }
 
     private async Task<PreviewHost> LongBookHostAsync()
     {
         LoadPrintStyles();
-        PreviewHost host = new( new PrintSettingsPanel( new NameScope(), new Favorites() ) );
-        host.Options.RefreshMilliseconds = 0;
+        PreviewHost host = new( new PrintSettingsPanel( new NameScope(), new Favorites() ) )
+        {
+            Options =
+            {
+                RefreshMilliseconds = 0
+            }
+        };
         host.Session.SetBook( BookSide.Revision, await LongBookAsync() );
         return host;
     }
@@ -232,7 +358,7 @@ public sealed class PrintSetupTests
     private static async Task<Book> LongBookAsync()
     {
         using MemoryStream bytes = new();
-        using ( ZipArchive archive = new( bytes, ZipArchiveMode.Create, true ) )
+        await using ( ZipArchive archive = new( bytes, ZipArchiveMode.Create, true ) )
         {
             Add( "META-INF/container.xml", "<container><rootfiles><rootfile full-path='book.opf'/></rootfiles></container>" );
             Add( "book.opf", """
@@ -465,7 +591,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public Func<BookSnapshot, PrintArtifacts>? Render { get; set; }
 
-    public Func<BookSnapshot, Task<PrintArtifacts>>? RenderAsyncOverride { get; set; }
+    public Func<BookSnapshot, CancellationToken, Task<PrintArtifacts>>? RenderAsyncOverride { get; set; }
 
     public bool IsSupported => Render is not null || RenderAsyncOverride is not null;
 
@@ -481,7 +607,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public void Report( string message ) => Status = message;
 
-    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot ) ?? Task.FromResult( Render!( snapshot ) );
+    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot, cancellationToken ) ?? Task.FromResult( Render!( snapshot ) );
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
 

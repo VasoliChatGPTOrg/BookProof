@@ -27,9 +27,7 @@ internal sealed partial class GuiSuite
             var bold = InterFont( "Bold" );
 
             var studio = OpenStudio( "edit" );
-            var original = WithResources();
-            var originalBytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, originalBytes ) = LoadSnapshot( studio, BookSide.Original, WithResources() );
             Pump( studio.LoadBookAsync( BookSide.Revision, WithResources() ) );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             var inspection = Find<StackPanel>( studio, "StudioResourceInspection" );

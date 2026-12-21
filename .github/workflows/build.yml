@@ -1027,6 +1027,17 @@ jobs:
           project: BookProof.SingleView.Tests
           omit: References
           version: ${{ needs.prepare.outputs.version }}
+      # #675, #686. SingleView does not compile the desktop-only reference label callbacks.
+      - name: Verify desktop without References and Zotero
+        id: desktop-without-references
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
+        run: |
+          output="$RUNNER_TEMP/desktop-without-references"
+          dotnet build src/BookProof.App -c Release -m:1 --artifacts-path "$output" \
+            -p:BookProofIncludeReferences=false -p:BuildVersion=${{ needs.prepare.outputs.version }}
+          jq -e '.libraries | keys | all(test("^BookProof[.](Module[.])?(References|Zotero([.]Desktop)?)/") | not)' \
+            "$output/bin/BookProof.App/release/BookProof.deps.json"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         continue-on-error: true

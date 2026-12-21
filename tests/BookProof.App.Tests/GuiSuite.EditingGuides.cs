@@ -30,9 +30,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( GuideBook() );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( code, buffer ) = ShowRevisionCode( studio );
             var valid = code.Text;
             code.Text = "<html>\n\tbroken source  ";
             new SourceSelection( 18, 10 ).Restore( code, true );
@@ -91,9 +89,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var book = GuideBook();
-            var original = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Original, book ) );
+            var ( book, original ) = LoadSnapshot( studio, BookSide.Original, GuideBook() );
             Execute( studio, "view-design" );
             var display = ( DesignTextBlock ) EditableDesignParagraph.DisplayOf( studio.Views[ BookSide.Original ].DesignBlocks
                 .Single( item => item.Value.Tag is DocumentLocation { ElementId: "guides" } ).Value )!;
@@ -119,9 +115,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var book = GuideBook();
-            var original = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( book, original ) = LoadSnapshot( studio, BookSide.Revision, GuideBook() );
             var dirty = studio.Session.Dirty;
             Execute( studio, "view-split", "whitespace", "formatting-marks", "ruler", "show-blocks" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() );

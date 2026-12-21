@@ -28,6 +28,28 @@ internal sealed partial class GuiSuite
         }
     }
 
+    /// <summary>
+    /// Runs a themed check once in English and once in Serbian Latin, then restores the interface culture and the light theme.
+    /// A step shared by the localized review checks (#675 test duplication); each check states its own provenance.
+    /// </summary>
+    private static void InEnglishAndSerbian( Action check )
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach ( var language in new[] { "en", "sr-Latn" } )
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                check();
+            }
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = culture;
+            StudioAppearance.Show( AppearancePreference.Light );
+        }
+    }
+
     /// <summary>A workspace with the Revision open and an unsaved draft of book.xhtml, whose language handoff the checks follow.</summary>
     private ( StudioWindow Studio, SourceBuffer Buffer ) StudioWithRevisionDraft()
     {

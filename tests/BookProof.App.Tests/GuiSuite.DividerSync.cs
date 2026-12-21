@@ -61,9 +61,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Manual && !locked.Classes.Contains( "locked" ), "The lock did not return to manual synchronization" );
 
             var optionsCenter = options.TranslatePoint( new Point( options.Bounds.Width / 2, options.Bounds.Height / 2 ), studio )!.Value;
-            studio.MouseDown( optionsCenter, MouseButton.Left );
-            studio.MouseUp( optionsCenter, MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
+            ClickAt( studio, optionsCenter );
             var menu = ( MenuFlyout ) options.Flyout!;
             var items = menu.Items.OfType<MenuItem>().ToArray();
             Check( menu.IsOpen && items.Select( item => item.Tag ).SequenceEqual( [ "sync-locked", "sync-manual", "sync-books", "sync-pdf-original", "sync-pdf-revision", "sync-all", "sync-now", "split-scroll-link", "sync-smooth", "uniform-typography-settings" ] )

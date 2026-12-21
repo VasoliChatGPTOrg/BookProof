@@ -8,6 +8,7 @@ using Vipl.BookProof.Reading.Localization;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
+using Vipl.BookProof.BookModel;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.PrintModel;
@@ -219,7 +220,7 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         }
     }
 
-    internal void WithoutPublishing()
+    internal async Task WithoutPublishingAsync()
     {
         foreach ( var name in new[]
         {
@@ -239,11 +240,35 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
             Assert.True( studio.CommandUnavailable( "panel-publication" ) == UiText.PanelNotInstalled &&
                 studio.SearchCommandsFor( "panel-publication" ).All( result => result.Id != "panel-publication" ),
                 "The omitted dashboard still has a usable panel toggle" );
+            await VerifyExportAsync( studio );
         }
         finally
         {
             view.Close();
         }
+    }
+
+    // #675, #683, #600. An installed export handler must still write a readable revision
+    // when the optional readiness dashboard and its providers are absent.
+    private static async Task VerifyExportAsync( StudioWindow studio )
+    {
+        var revision = Assert.IsType<Book>( studio.Session.Project.After );
+        var expected = Contents( revision );
+        Assert.NotEmpty( expected );
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".epub" );
+        try
+        {
+            await studio.ExportRevisionToAsync( path );
+            var exported = await Book.LoadAsync( path, TestContext.Current.CancellationToken );
+            Assert.Equal( expected, Contents( exported ) );
+            Assert.Equal( expected, Contents( revision ) );
+        }
+        finally
+        {
+            File.Delete( path );
+        }
+
+        static ( string Path, string Source )[] Contents( Book book ) => [ .. book.Documents.Select( document => ( document.Path, document.Serialize() ) ) ];
     }
 
     private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false )

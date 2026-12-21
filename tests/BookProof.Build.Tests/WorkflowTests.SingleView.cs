@@ -4,6 +4,20 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
+    // #675, #686. Desktop-only label callbacks once escaped the optional References guards.
+    [ Fact ]
+    public void DesktopBuildsWithoutReferencesInIsolation()
+    {
+        var steps = Steps( Jobs[ "linux-checks" ] );
+        var step = Assert.Single( steps, item => Field( item, "id" ) == "desktop-without-references" );
+        var command = Field( step, "run" );
+        Assert.Contains( "dotnet build src/BookProof.App -c Release", command );
+        Assert.Contains( "-p:BookProofIncludeReferences=false", command );
+        Assert.Contains( "--artifacts-path", command );
+        Assert.Contains( "BookProof.deps.json", command );
+        Assert.Null( Field( step, "continue-on-error" ) );
+    }
+
     // #491, #653, #659 and #667. SingleView stays outside the solution and each edition reports its own test results.
     [ Fact ]
     public void LinuxBuildsAndTestsEverySingleViewEdition()

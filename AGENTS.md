@@ -68,12 +68,12 @@
 - Load application defaults through .NET configuration and inject application services
   at the startup composition root. Put user-facing text in localization resources;
   use typed options for adjustable policies and named constants for fixed contracts.
-- Keep HTML/CSS/XML vocabulary and structural groups in Core/Markup. Compose shared
+- Keep HTML/CSS/XML vocabulary and structural groups in `src/BookProof.Markup`. Compose shared
   groups while retaining different editing, rendering and completion boundaries. Protocol
   names remain invariant; user-facing errors belong in the owning localization catalog.
-- Apply Avalonia style classes only through `Themes/StudioClasses.cs` (TD-30, #529): a member there
+- Apply Avalonia style classes only through `src/BookProof.UI/Themes/StudioClasses.cs` (TD-30, #529): a member there
   needs a theme selector, a marker needs a GUI test or behavior that reads it, and no class literal
-  appears elsewhere. `tests/ci/test_architecture.py` enforces this.
+  appears elsewhere. Verify the selector or reader when changing a class.
 - Put shared-control geometry and the geometry of the application's own dialogs in
   Themes/StudioLayout.axaml. A module states the geometry of the dialogs it owns in its own
   `Themes` layout file and gives it to the host through `IStyledModule` (#677). Resource defaults
@@ -146,7 +146,8 @@
 ## Module changes
 
 - #643, #666, #667 and #670 prohibit new first-party Python, including temporary
-  CI glue. Retire existing scripts as their checks migrate. Use standard SDK,
+  CI glue. Run `node --test .github/actions/verification-summary/toolchain.test.cjs`
+  to check tracked scripts, dependencies and build entry points. Use standard SDK,
   MSBuild, Roslyn, xUnit and GitHub Actions capabilities before writing custom
   tooling. Use GitHub Script for Actions API and job summaries. Preserve test
   provenance and negative cases, and verify equivalent coverage before removal.

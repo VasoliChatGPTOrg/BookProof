@@ -95,7 +95,11 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         {
             var changedChapter = position?.Path != _requested?.Path;
             _requested = position;
-            if ( changedChapter && _refreshRange is { } refresh && !panel.PartialPreview )
+            if ( HasCurrentRange )
+            {
+                _priority.Cancel();
+            }
+            else if ( changedChapter && _refreshRange is { } refresh )
             {
                 _ = refresh();
             }
@@ -129,6 +133,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         var source = PrintSourceStamp();
         var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
         var editor = EditorPosition( session );
+        var pendingChapter = _priority.IsRunning && _requested?.Path == editor?.Path;
         var moved = editor != _editorPosition || source.Book != _printPreviewSource.Book;
         _editorPosition = editor;
         if ( moved )
@@ -137,17 +142,16 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         }
         if ( source == _printPreviewSource && before?.Source == _printBeforeSource )
         {
-            if ( moved && !PrintPreview.View.Compare && PrintPreview.View.Surface == PrintPreviewSurface.Pages )
+            if ( !moved || PrintPreview.View is not { Compare: false, Surface: PrintPreviewSurface.Pages } )
+                return;
+            if ( ( !PrintPreview.Stale || HasCurrentRange ) && PrintPreview.Artifacts?.PageFor( editor ) is { } page )
             {
-                if ( PrintPreview.Artifacts?.PageFor( editor ) is { } page && ( !PrintPreview.Stale || PrintPreview.PartialPreview ) )
-                {
-                    _priority.Cancel();
-                    PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );
-                }
-                else if ( _refreshRange is { } refresh )
-                {
-                    _ = refresh();
-                }
+                _priority.Cancel();
+                PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );
+            }
+            else if ( !pendingChapter && _refreshRange is { } refresh )
+            {
+                _ = refresh();
             }
 
             return;
@@ -156,6 +160,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         _refreshRange = null;
         _priority.Cancel();
 
+        _previewDocuments = [];
         _printPreviewSource = source;
         _printBeforeSource = before?.Source;
         var profile = PrintSettings.Profile;
@@ -186,7 +191,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                             var draft = await TryPreviewAsync( range, profile, request.Token );
                             if ( request.IsCurrent && work.IsCurrent && !host.Closed && source == PrintSourceStamp()
                                 && PrintPreview.View.Surface == PrintPreviewSurface.Pages
-                                && draft is { PageCount: > 0 } && !draft.PagesPdf.IsDefaultOrEmpty )
+                                && draft is { PageCount: > 0, PagesPdf.IsDefaultOrEmpty: false } )
                             {
                                 _previewDocuments = range.ReadingOrder;
                                 PrintPreview.Show( draft, profile, partialPreview: true, position: _requested );
@@ -201,12 +206,11 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {
-                if ( work.IsCurrent && !host.Closed && ReferenceEquals( Session, session ) )
-                {
-                    _refreshRange = null;
-                    _priority.Cancel();
-                    PrintPreview.ShowMessage( ControlsText.Format( PrintSetupText.PrintPreviewFailed, error.Message ) );
-                }
+                if ( !work.IsCurrent || host.Closed || !ReferenceEquals( Session, session ) )
+                    return;
+                _refreshRange = null;
+                _priority.Cancel();
+                PrintPreview.ShowMessage( ControlsText.Format( PrintSetupText.PrintPreviewFailed, error.Message ) );
 
                 return;
             }

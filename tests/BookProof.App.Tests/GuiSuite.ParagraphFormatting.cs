@@ -1,9 +1,24 @@
 using Vipl.BookProof.Formatting.Localization;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>
+    /// Shows a side's book source in Code with the caret inside the Alpha paragraph and checks the author values read there.
+    /// A step of the paragraph inspector checks (#675 test duplication), which state their own provenance.
+    /// </summary>
+    private static TextEditor ReadAlphaParagraphInCode( StudioWindow studio, BookSide side )
+    {
+        Execute( studio, "view-code" );
+        var editor = studio.Views[ side ].Editors[ "book.xhtml" ];
+        editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
+        editor.TextArea.Focus();
+        CheckParagraphValues( studio, "12px", "1.75" );
+        return editor;
+    }
+
     private void ParagraphFormattingChecks()
     {
         Test( "Paragraph Inspector shows author alignment indents and spacing in Code Design and valid drafts",
@@ -12,11 +27,7 @@ internal sealed partial class GuiSuite
             var book = ParagraphFormattingBook();
             var baseline = Snapshot( book );
             var studio = OpenRevision( book );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
-            editor.TextArea.Focus();
-            CheckParagraphValues( studio, "12px", "1.75" );
+            var editor = ReadAlphaParagraphInCode( studio, BookSide.Revision );
             var offset = editor.Text.IndexOf( "margin-left:12px", StringComparison.Ordinal );
             editor.Document.Replace( offset, "margin-left:12px".Length, "margin-left:36px" );
             editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
@@ -41,9 +52,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var book = ParagraphFormattingBook();
-            var baseline = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( book, baseline ) = LoadSnapshot( studio, BookSide.Revision, ParagraphFormattingBook() );
             Execute( studio, "view-split" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var first = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal );
@@ -69,14 +78,8 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var book = ParagraphFormattingBook();
-            var baseline = Snapshot( book );
-            Pump( studio.LoadBookAsync( BookSide.Original, book ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
-            editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
-            editor.TextArea.Focus();
-            CheckParagraphValues( studio, "12px", "1.75" );
+            var ( book, baseline ) = LoadSnapshot( studio, BookSide.Original, ParagraphFormattingBook() );
+            var editor = ReadAlphaParagraphInCode( studio, BookSide.Original );
             Check( editor.IsReadOnly && !Find<ComboBox>( studio, "StudioInspectorStyle" ).IsEnabled );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
         } );

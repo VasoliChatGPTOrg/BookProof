@@ -148,9 +148,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( LinkBook() );
             AppendToDraft( studio, "book.xhtml", "<!-- revision transaction -->" );
             Execute( studio, "apply-drafts" );
-            var original = LinkBook();
-            var bytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( original, bytes ) = LoadSnapshot( studio, BookSide.Original, LinkBook() );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
             var ( menu, undo ) = OpenSourceUndo( code, ShellText.UndoDocumentDraftEdit );

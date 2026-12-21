@@ -19,10 +19,7 @@ internal sealed partial class GuiSuite
         Test( "Link commands preserve Original invalid drafts and profile restrictions while allowing removal",
             () =>
         {
-            var studio = OpenStudio();
-            var original = LinkBook();
-            var baseline = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( studio, original, baseline ) = OpenLinkOriginal();
             Execute( studio, "view-code" );
             studio.DialogAnswers.Link = _ => throw new CheckFailedException( "A protected source must not open the link dialog" );
             var ( code, buffer, _, _ ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-link" ) );
@@ -110,9 +107,7 @@ internal sealed partial class GuiSuite
     private void CheckLinkWorkflow( string mode )
     {
         var studio = OpenStudio( "edit" );
-        var book = LinkBook();
-        var baseline = Snapshot( book );
-        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        var ( book, baseline ) = LoadSnapshot( studio, BookSide.Revision, LinkBook() );
         Execute( studio, mode );
         if ( mode == "view-code" )
         {
@@ -254,10 +249,7 @@ internal sealed partial class GuiSuite
         InvalidDraftCase refusal )
     {
         Execute( studio, refusal.Command );
-        Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-        Execute( studio, "view-code" );
-        var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var ( code, buffer ) = ShowRevisionCode( studio, LinkBook() );
         code.Text = "<html";
         Execute( studio, refusal.Command );
         Check( buffer.Draft == "<html" && ( !refusal.RequireError || buffer.Error is not null ) );

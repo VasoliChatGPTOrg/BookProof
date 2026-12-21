@@ -67,10 +67,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, TypographyBook() ) );
             Execute( studio, "typography", "insert-nbsp", "insert-soft-hyphen" );
             Check( calls == 0 );
-            Pump( studio.LoadBookAsync( BookSide.Revision, TypographyBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( code, buffer ) = ShowRevisionCode( studio, TypographyBook() );
             var valid = buffer.Draft;
             code.Text = "<html";
             Execute( studio, "typography" );
@@ -135,9 +132,7 @@ internal sealed partial class GuiSuite
     private void CheckTypographyWorkflow( string view )
     {
         var studio = OpenStudio( "edit" );
-        var original = TypographyBook();
-        var originalBytes = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        var ( original, originalBytes ) = LoadSnapshot( studio, BookSide.Original, TypographyBook() );
         Pump( studio.LoadBookAsync( BookSide.Revision, TypographyBook() ) );
         Execute( studio, view );
         SelectCharacterText( studio, view, "type", "Reč", 3, 0 );

@@ -2,12 +2,15 @@ namespace Vipl.BookProof.PrintSetup;
 
 public sealed partial class PrintWorkspace
 {
+    // An older profile can remain visible while the current range is still rendering.
+    private bool HasCurrentRange => PrintPreview.PartialPreview && !_previewDocuments.IsEmpty;
+
     private bool TryStepBeyondRange( bool forward )
     {
         var panel = PrintPreview;
-        if ( !panel.PartialPreview || panel.View.Surface != PrintPreviewSurface.Pages || panel.View.Compare
+        if ( !HasCurrentRange || panel.View.Surface != PrintPreviewSurface.Pages || panel.View.Compare
             || panel.Plan is not { } plan || plan.CanStep( panel.View, forward ) || _refreshRange is not { } refresh
-            || Session.Project.After is not { } book || _previewDocuments.IsEmpty )
+            || Session.Project.After is not { } book )
             return false;
 
         var boundary = forward ? _previewDocuments[ ^ 1 ] : _previewDocuments[ 0 ];
