@@ -8,7 +8,7 @@ const {tmpdir} = require('node:os');
 const {snapshot, changes, affectedProducts, record, readBaseline} = require('./impact.cjs');
 
 const sha = 'a'.repeat(40);
-const entry = (id, dependencies = []) => ({id, version: '1', project: 'src/' + id + '/app.csproj',
+const entry = (id, dependencies = []) => ({id, version: '1', fingerprint: 'tested', project: 'src/' + id + '/app.csproj',
   tests: [{project: 'tests/' + id + '/test.csproj'}], resolved_dependencies: Object.fromEntries(dependencies.map(d => [d, '1']))});
 const plan = {modules: [entry('Domain'), entry('A', ['Domain']), entry('B', ['Domain']), entry('Final', ['A', 'B'])],
   contracts: [{id: 'a', key: 'before', project: 'tests/Contract/Contract.csproj'}]};
@@ -20,7 +20,7 @@ test('a shared descendant appears only once across a whole batch', () => {
   const next = {...plan, modules: plan.modules.map(m => ({...m, version: '2'})),
     contracts: [{...plan.contracts[0], key: 'after'}]};
   assert.deepEqual(changes(next, snapshot(next, sha, index('src/B/New.cs')), previous), {
-    roots: ['Domain'], downstream: ['A', 'B', 'Final'], contracts: ['a'], unchanged: 0, removed: [], integration: true});
+    roots: ['Domain'], retests: [], downstream: ['A', 'B', 'Final'], contracts: ['a'], unchanged: 0, removed: [], integration: true});
 });
 
 // #665. The planner supplies the hashes. A contract alone cannot invalidate the product.
@@ -35,6 +35,20 @@ test('a deleted leaf and an isolated contract affect different scopes', () => {
   contract.contracts.a = 'after';
   assert.deepEqual(changes(plan, contract, previous).contracts, ['a']);
   assert.equal(changes(plan, contract, previous).integration, false);
+});
+
+// #665, #670. Editing Core tests must not report a product change or rebuild consumers.
+test('test-only inputs are visible separately from package and contract changes', () => {
+  const next = snapshot(plan, sha, index('tests/Domain/New.cs'));
+  next.fingerprints.Domain = 'new tests';
+  const result = changes(plan, next, previous);
+  assert.deepEqual(result.retests, ['Domain']);
+  assert.equal(result.unchanged, plan.modules.length);
+  assert.equal(result.integration, false);
+  assert.deepEqual(result.contracts, []);
+  assert.deepEqual(changes(plan, next, {...previous, fingerprints: undefined}).retests, []);
+  next.versions.Domain = '2';
+  assert.deepEqual(changes(plan, next, previous).retests, []);
 });
 
 // #665. Unknown paths affect integration even when package versions are unchanged.
@@ -64,6 +78,8 @@ test('malformed cache entries cannot replace a verified composition', t => {
   assert.throws(() => record(previous, {...lock, modules: lock.modules.slice(1)}, sha, file), /Incomplete/);
   assert.throws(() => record(previous, {...lock, modules: [...lock.modules, lock.modules[0]]}, sha, file), /Incomplete/);
   assert.throws(() => record(previous, {...lock, modules: lock.modules.map(m => ({...m, version: '2'}))}, sha, file), /Incomplete/);
+  const stale = lock.modules.map(m => ({...m, fingerprint: 'old tests'}));
+  assert.throws(() => record(previous, {...lock, modules: stale}, sha, file), /stale/);
   assert.deepEqual(readBaseline(file), previous);
 });
 
