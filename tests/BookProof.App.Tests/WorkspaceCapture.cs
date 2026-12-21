@@ -91,21 +91,16 @@ internal static class WorkspaceCapture
             frame.Save( Path.Combine( directory, name ), PngBitmapEncoderOptions.Default );
             Console.WriteLine( name );
         }
+        // TD-87 (#640): the window says when it has settled; the capture names no feature. A layout pass can start new work,
+        // so the wait repeats until a pass leaves the window settled.
         void Settle()
         {
             for ( var attempt = 0; attempt < 20; attempt ++ )
             {
-                var change = studio.SelectedChangeTask;
-                var position = studio.PositionStatusTask;
-                var render = studio.PdfRenderTask;
-                var sync = studio.SynchronizationTask;
-                Pump( change );
-                Pump( position );
-                Pump( render );
-                Pump( sync );
+                Pump( studio.WhenSettledAsync() );
                 studio.UpdateLayout();
                 Dispatcher.UIThread.RunJobs();
-                if ( ReferenceEquals( change, studio.SelectedChangeTask ) && ReferenceEquals( position, studio.PositionStatusTask ) && ReferenceEquals( render, studio.PdfRenderTask ) && ReferenceEquals( sync, studio.SynchronizationTask ) )
+                if ( studio.WhenSettledAsync().IsCompleted )
                     return;
             }
             throw new TimeoutException( "The workspace did not settle before capture." );

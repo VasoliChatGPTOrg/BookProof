@@ -616,7 +616,7 @@ internal sealed partial class GuiSuite
                 editor.Text = editor.Text.Replace( "Paragraph 0:", "Portable correction:" );
                 var text = editor.Text;
                 editor.Select( 30, 7 );
-                PumpPosition( studio );
+                Settle( studio );
                 var initial = Path.Combine( inputs, "session.bookproof" );
                 Pump( studio.SaveProjectToAsync( initial ) );
                 var resources = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );

@@ -238,7 +238,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadProjectLiveAsync( project ) );
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Select( LocatorSource.IndexOf( "idealism", StringComparison.Ordinal ), 0 );
             Dispatcher.UIThread.RunJobs();
-            PumpPosition( studio );
+            Settle( studio );
             return studio.PositionStatus.Text ?? "";
         }
     } );
@@ -311,7 +311,7 @@ internal sealed partial class GuiSuite
         } );
         editor.Select( LocatorSource.IndexOf( "idealism", StringComparison.Ordinal ), 0 );
         Dispatcher.UIThread.RunJobs();
-        PumpPosition( studio );
+        Settle( studio );
         Check( studio.ReferenceStatusVisible && studio.PositionStatus.Text!.Contains( UiText.Format( NavigationText.CanonicalReferencePosition, "A341 · B274" ), StringComparison.Ordinal ) &&
             studio.PositionStatus.Text.Contains( UiText.Format( ControlsText.PdfPositionLabel, NavigationText.PrintedLabelUnknown ), StringComparison.Ordinal ),
             "The status bar did not show the canonical references beside the printed page: " + studio.PositionStatus.Text );

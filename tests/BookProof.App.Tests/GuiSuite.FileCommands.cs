@@ -426,17 +426,17 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
             Dispatcher.UIThread.RunJobs();
-            PumpPosition( studio );
+            Settle( studio );
             var built = studio.NavigationMapBuild;
             Check( built is { IsCompletedSuccessfully: true } && studio.PositionStatus.Text!.Length > 0, "The caret position did not build the navigation map" );
 
             var ( _, _, exporting, release ) = StartHeldExport( studio, "position-export.epub" );
-            PumpPosition( studio );
+            Settle( studio );
             Check( ReferenceEquals( studio.NavigationMapBuild, built ), "A position lookup rebuilt the navigation map while the export was writing" );
 
             release.SetResult();
             Pump( exporting );
-            PumpPosition( studio );
+            Settle( studio );
             var rebuilt = studio.NavigationMapBuild;
             Check( rebuilt is { IsCompletedSuccessfully: true } && !ReferenceEquals( rebuilt, built ) && studio.PositionStatus.Text!.Length > 0,
                 $"The held position lookup did not resolve after the export: {studio.PositionStatus.Text}" );

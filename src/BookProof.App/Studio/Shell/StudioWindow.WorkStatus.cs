@@ -14,6 +14,9 @@ public sealed partial class StudioWindow
     // Window: the background work that features start outside commands and event handlers, registered once by its owner.
     private readonly List<Func<Task>> _background = [];
 
+    // Window: what features do by themselves a while after an edit or a move, registered once by its owner.
+    private readonly List<Func<Task>> _followUps = [];
+
     private readonly ProgressBar _workProgressControl = new()
     {
         IsIndeterminate = true,
@@ -98,6 +101,31 @@ public sealed partial class StudioWindow
     /// change queues again; the owner registers it once while the window is built.
     /// </summary>
     private void WaitWhenIdle( Func<Task> pending ) => _background.Add( pending );
+
+    /// <summary>
+    /// Completes once the window is idle and no feature still owes the delayed follow-up of an edit or a move: the position
+    /// status, typing completion, live proofing, the draft review or the style pass (TD-87, #640). <see cref="WhenIdleAsync"/>
+    /// leaves these out, so a command wait does not take their delays. A follow-up can start a command or queue another
+    /// follow-up, so both are checked again until none is pending. Nothing else awaits a follow-up, so this wait reports
+    /// its failure.
+    /// </summary>
+    internal async Task WhenSettledAsync()
+    {
+        while ( true )
+        {
+            await WhenIdleAsync();
+            Task[] followUps = [ .. _followUps.Select( pending => pending() ) ];
+            if ( followUps.All( work => work.IsCompletedSuccessfully ) )
+                return;
+            await Task.WhenAll( followUps );
+        }
+    }
+
+    /// <summary>
+    /// Lets <see cref="WhenSettledAsync"/> wait for the latest delayed follow-up of a feature; the owner registers it once
+    /// while the window is built.
+    /// </summary>
+    internal void WaitWhenSettled( Func<Task> pending ) => _followUps.Add( pending );
 
     /// <summary>Cancels every running operation; each stops without applying its results, so the workspace keeps what it shows.</summary>
     private void CancelRunningWork()

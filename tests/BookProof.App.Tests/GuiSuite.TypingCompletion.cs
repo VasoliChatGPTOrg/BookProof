@@ -59,7 +59,7 @@ internal sealed partial class GuiSuite
         Restart( baseline, bodyEnd );
         studio.KeyTextInput( "<" );
         editor.CaretOffset = 0;
-        WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
+        Pump( studio.WhenSettledAsync() );
         Check( studio.ActiveSourceCompletion is null, "Completion opened after the caret left the typed character" );
 
         // Manual-only is a kept preference: typing offers nothing, the shortcut command still does.
@@ -83,7 +83,7 @@ internal sealed partial class GuiSuite
             }
 
             Dispatcher.UIThread.RunJobs();
-            WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
+            Pump( studio.WhenSettledAsync() );
             Dispatcher.UIThread.RunJobs();
             return studio.ActiveSourceCompletion;
         }
@@ -239,6 +239,9 @@ internal sealed partial class GuiSuite
         editor.TextArea.Focus();
         studio.KeyTextInput( text );
         Dispatcher.UIThread.RunJobs();
+
+        // One caller types while a command workflow keeps the window busy, so this waits for the typing completion alone
+        // and not for a settled window (TD-87, #640).
         WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
         Dispatcher.UIThread.RunJobs();
         return studio.ActiveSourceCompletion ?? throw new CheckFailedException( $"Typing '{text}' offered nothing: " + studio.GlobalStatus.Text );

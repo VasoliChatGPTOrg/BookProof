@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
     private static string PdfPositionStatus( StudioWindow studio )
     {
         studio.ActivatePdfSource();
-        PumpPosition( studio );
+        Settle( studio );
         return studio.PositionStatus.Text!;
     }
 
@@ -99,12 +99,12 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way", "sync-manual" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, ElementId: "page3" } );
-            PumpPosition( studio );
+            Settle( studio );
             var status = studio.PositionStatus.Text!;
             Check( status.Contains( "EPUB p. 3" ) && status.Contains( "PDF page 2/3" ) && status.Contains( "¶5" ) && status.Contains( "Editor sheet" ), status );
             Check( AutomationProperties.GetHelpText( studio.PositionStatus )!.Contains( "book.xhtml" ) );
             Execute( studio, "continuous" );
-            PumpPosition( studio );
+            Settle( studio );
             Check( !studio.PositionStatus.Text!.Contains( "Editor sheet" ) );
             Check( studio.Session.Project.PdfPage == 2 && !studio.Session.HasDrafts );
             SaveCapture( studio, "source-position-numbering.png" );
@@ -127,16 +127,16 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, code ) = OpenNavigationHtmlAtFirstParagraph();
-            PumpPosition( studio );
+            Settle( studio );
             var caret = code.CaretOffset;
             Check( studio.PositionStatus.Text!.Contains( "¶3" ) && studio.PositionStatus.Text.Contains( "EPUB p. 3" ), studio.PositionStatus.Text! );
             ScrollSource( code, code.TextArea.TextView.DefaultLineHeight * 17 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
-            PumpPosition( studio );
+            Settle( studio );
             Check( studio.PositionStatus.Text!.Contains( "Reading ¶17" ) && code.CaretOffset == caret && studio.SourcePositionStatus.Text!.Contains( "Source 4:" ), studio.PositionStatus.Text! );
             code.Text = "<html";
-            PumpPosition( studio );
+            Settle( studio );
             Check( studio.PositionStatus.Text!.Contains( "unavailable" ) && studio.PositionStatus.Text.Contains( "invalid Code" ), studio.PositionStatus.Text! );
         } );
 
@@ -156,7 +156,7 @@ internal sealed partial class GuiSuite
                 Check( AutomationProperties.GetName( page )!.Contains( "EPUB page vii" ) );
                 tree.SelectedItem = page;
                 Dispatcher.UIThread.RunJobs();
-                PumpPosition( studio );
+                Settle( studio );
                 Check( studio.PositionStatus.Text!.Contains( "EPUB p. vii" ), studio.PositionStatus.Text! );
                 Check( studio.PositionStatus.Text.Contains( "Editor sheet" ) == ( flow == "pages" ) );
             }
@@ -197,7 +197,7 @@ internal sealed partial class GuiSuite
                         Pump( studio.WhenIdleAsync() );
                     }
 
-                    PumpPosition( studio );
+                    Settle( studio );
                     Check( studio.Session.Project.PdfPage == 3,
                         $"{flow}/{mode}: PDF {studio.Session.Project.PdfPage}; {studio.GlobalStatus.Text}; active={studio.State.ActiveSide}/{studio.State.PdfFocused}; position={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position}; reading={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Reading}" );
                     Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position is { BlockIndex: 5 } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { ElementId: "page3" } && studio.StyleSelection is { Index: 4 },
@@ -624,7 +624,7 @@ internal sealed partial class GuiSuite
                             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading heading && ( target == "page" ? heading.Label == "EPUB page ix" : heading.Location.ElementId == target ) );
                             Dispatcher.UIThread.RunJobs();
                             studio.UpdateLayout();
-                            PumpPosition( studio );
+                            Settle( studio );
                             var path = target == "target-heading" ? "second.xhtml" : "nav.xhtml";
                             Check( studio.State.ActivePath == path && studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.Editor == editorView,
                                 $"{editor}/{scope}/{flow}/{target}: {studio.GlobalStatus.Text}" );
@@ -667,7 +667,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code", "entire-epub" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             SelectTreeHeading( tree, location => location is { Path: "nav.xhtml", ElementId: "toc-heading" } );
-            PumpPosition( studio );
+            Settle( studio );
             Check( studio.State.ActivePath == "nav.xhtml" && !studio.PositionStatus.Text!.Contains( "Reading" ), studio.PositionStatus.Text! );
             Execute( studio, "current-html" );
             Check( studio.State.ActivePath == "nav.xhtml" );
@@ -680,7 +680,7 @@ internal sealed partial class GuiSuite
             studio.MouseWheel( point, new Vector( 0, 20 ) );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            PumpPosition( studio );
+            Settle( studio );
             Check( studio.PositionStatus.Text!.Contains( "Reading" ) && studio.State.ReadingResources[ BookSide.Revision ] != "nav.xhtml", studio.PositionStatus.Text! );
             var reading = studio.State.ReadingResources[ BookSide.Revision ];
             Execute( studio, "current-html" );

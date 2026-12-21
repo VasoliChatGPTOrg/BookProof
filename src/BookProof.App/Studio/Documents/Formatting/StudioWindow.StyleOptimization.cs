@@ -7,7 +7,8 @@ public sealed partial class StudioWindow
     private readonly SuppressionScope _optimizingStyles = new();
     private readonly SuppressionScope _applyingDraftStyles = new();
 
-    internal Task BackgroundStyleTask { get; private set; } = Task.CompletedTask;
+    // Window: the latest queued style pass; the settled wait takes it (TD-87, #640).
+    private Task _draftStylePass = Task.CompletedTask;
 
     private DraftStyleOptimizer? StyleOptimizer => SessionParticipants?.Find<DraftStyleOptimizer>();
 
@@ -23,7 +24,7 @@ public sealed partial class StudioWindow
     {
         if ( !_closed && !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed && StyleOptimizer is { } optimizer )
         {
-            BackgroundStyleTask = QueueDraftStylesAsync( optimizer );
+            _draftStylePass = QueueDraftStylesAsync( optimizer );
         }
     }
 

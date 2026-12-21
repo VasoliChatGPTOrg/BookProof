@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
             package.Descendants().Single( element => element.Name.LocalName == "title" ).Value = "Resource editor title";
             packageEditor.Text = package.ToString( SaveOptions.DisableFormatting );
             studio.Session.UpdateDraft( buffer, editedCss );
-            Pump( studio.DraftReviewTask );
+            Pump( studio.WhenSettledAsync() );
             Check( studio.CurrentDraftReview is not null );
             Execute( studio, "apply-drafts" );
             Check( !studio.Session.HasDrafts && studio.Session.Project.After!.Title == "Resource editor title" );

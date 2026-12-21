@@ -23,7 +23,7 @@ internal sealed partial class GuiSuite
             var first = studio.DraftReviewTask;
             editor.Text += " Latest";
             Check( !ReferenceEquals( first, studio.DraftReviewTask ), "New typing did not replace the pending analysis" );
-            Pump( studio.DraftReviewTask );
+            Pump( studio.WhenSettledAsync() );
             var preview = studio.CurrentDraftReview ?? throw new InvalidOperationException( "The current draft was not analyzed" );
             Check( preview.Version == studio.Session.ChangeVersion );
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );

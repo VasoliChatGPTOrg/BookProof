@@ -455,7 +455,7 @@ internal sealed partial class GuiSuite
             Check( label.Text == "Validation: no revision" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "view-code" );
-            PumpPosition( studio );
+            Settle( studio );
             Check( label.Text!.Contains( "errors" ) && label.Text.Contains( "warnings" ) );
             var result = label.Text;
             studio.GlobalStatus.Text = "A transient editing message";
@@ -477,7 +477,7 @@ internal sealed partial class GuiSuite
             Check( label.Text!.Contains( "errors" ) && label.Text.Contains( "warnings" ) );
             studio.Width = 980;
             studio.Height = 680;
-            PumpPosition( studio );
+            Settle( studio );
             studio.UpdateLayout();
             var controls = new Control[]
             {
