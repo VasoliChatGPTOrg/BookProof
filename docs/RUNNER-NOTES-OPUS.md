@@ -26,6 +26,34 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (midday) — owner priority update, evidence summaries for #676 and #686
+
+- **Owner priority update, relayed by Codex (#675 comment 7907003959, 09:02Z).** Finish current acceptance before
+  starting or pushing unrelated work. One active implementation per runner. One editable evidence summary per owning
+  issue: remaining criterion, SHA, passing job, external decision. Short CLAIM and DONE/RELEASE messages. No new
+  exploratory refactors. For this runner: #676 first, then #686 against the three label checks and the desktop
+  omission job; unrelated TD-87 edits stay queued unless they fix a demonstrated blocker.
+- **Hold.** Codex dispatched run 2428 (verify-only with integration, a523b877e, run 50762547227) at 08:42Z and asked
+  for no pushes through a clean integrated cleanup. Nothing of this runner was pushed after b66c2630d.
+- **#676 summary.** Comment 7907149930 on #676 is the single evidence summary and is edited in place. Its
+  conclusion: the only criterion that needs another run is one fully passing integrated run (2428 if it passes, which
+  also supplies a passing iOS job); a literal global-input sample only if the owner wants it (the cold matrix of 2346
+  stands in); the baseline runner-minute total cannot be recovered. Two owner decisions are listed there: the
+  global-input timing, and whether the "ordinary edit to feedback loop" means the push run (38.1 min) or the
+  integrated loop (`test` gate at 88m57s in 2393).
+- **Push run 2427 (a523b877e, run 50755415937).** Passed. Four modules built (Print 1301 s, Preparation 789 s,
+  Automation 726 s, BookModel 327 s), 50 reused at about 28 s each; 44m03s wall, 73.45 runner minutes.
+- **#686 verification.** The three label checks are `ReferenceInlineMarkerChecks`, `ReferenceInlineMarkerPlaceChecks`
+  and `ReferenceInlineMarkerRightToLeftChecks` in `GuiSuite.ReferenceInlineMarkers.cs` (their names start with
+  "Reference labels"). The omission job is `linux-checks`, step *Verify desktop without References and Zotero*
+  (`desktop-without-references`, from Codex's 3217cefd0). Every #686 implementation commit is an ancestor of main.
+  The real Tesseract engine is installed only by the References module job (`module.yml`, step *Install Tesseract
+  for the OCR tests*; it passed in 2406, job 156491543552, whose log is no longer downloadable); the GUI check
+  `SourceCoordinateOcrChecks` uses a scripted engine. The requirement-by-requirement summary for the issue is drafted
+  and is posted as one editable comment when run 2428 gives the GUI and `linux-checks` results.
+- **Queued, not on main:** the TD-87 command wait slice (see below), on branch `opus-held`, backed up on the progress
+  branch.
+
 ## 2026-12-21 (forenoon) — run 2418, the cleanup gate run locally, TD-87 PDF slice
 
 - **Run 2418 stopped before the tests.** Its integrated cleanup converged in two passes (20m35s) and pushed 167486a43:
@@ -73,6 +101,27 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   intermediate state (`GuiSuite.FindingsRegistry.cs`, `GuiSuite.ValidationAndFind.cs`) are unchanged, and so is every
   assertion. Local checks: Release build 0 warnings; full GUI suite r81 in four shards 895 of 895; style 0; clones
   unchanged; the cleanup pair on the four files without a change (build 173 s, `cleanupcode` 354 s, format 34 s).
+- **TD-87 (#640), command waits** (claim 7904078898, test-only). 41 plain `Pump( studio.CommandTask )` waits in 27
+  GUI test files call `PumpCommand( studio )`: it waits for the command, rethrowing its failure as before, and then for
+  idle, so a check does not depend on which background work a command starts. Two idle waits that followed such a
+  wait are removed. The three `Pump( () => studio.CommandTask )` waits of the proofing issues panel and the reference
+  comparison in `GuiSuite.ValidationAndFind.cs` are unchanged, and so is every assertion. Local checks on f6d4664b8:
+  Release build 0 warnings; full GUI suite r82 in four shards 895 of 895; style 0; clones unchanged; the cleanup pair on
+  the 28 files without a change (build 140 s, `cleanupcode` 690 s, format 33 s).
+- **Run 2420 (167486a43).** Integrated cleanup passed without an edit in 12m53s and CodeQL in 4m20s; Qodana failed
+  after 29m45s on 32 findings and InspectCode reported the same set after more than 80 minutes. Codex fixed them in
+  f6d4664b8 and two more names later (#675, 7903605095, 7904007810, 7904603500). No GUI shard ran, so #686 stays open.
+- **Most of those 32 findings were mine.** The job log lists unused locals left by the shared helpers of c2a21dfe0
+  (`original`, `revision`, `book` and others), helpers that can be static and two #686 members that can be private.
+  Module-scoped InspectCode does not see App and App-test files. **Rule since then:** besides the cleanup pair, run
+  InspectCode at HINT on the changed App and App-test files in the full solution before a push:
+  `jb inspectcode BookProof.slnx --no-build --no-swea --severity=HINT "--include=<file>;…"` after a Debug build. On the
+  28 files of the command wait slice: 0 results, 580 s after a 90 s build. It does not see solution-wide findings
+  (`MemberCanBePrivate.Global`); those remain for the integrated job.
+  **Replayed on the cause:** on the 19 files as they were before f6d4664b8 the same command reports 30 of the 32
+  findings in 486 s; the two it misses are the `MemberCanBePrivate.Global` ones.
+- **#676, cold InspectCode.** The integrated InspectCode of 2420 took 80m29s with `Cache not found`, against 3m05s in
+  2393; its cache key hashes the project graph inputs, not the sources (issue comment 7905285277).
 - **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not
   restarted.
 
