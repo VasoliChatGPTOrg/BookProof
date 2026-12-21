@@ -1722,6 +1722,12 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonConnectZotero" xml:space="preserve">
     <value>Poveži</value>
   </data>
+  <data name="RibbonUpdateZoteroRecords" xml:space="preserve">
+    <value>Ažuriraj zapise</value>
+  </data>
+  <data name="ZoteroUpdateRecordsTitle" xml:space="preserve">
+    <value>Ažuriraj zapise iz Zotera</value>
+  </data>
   <data name="RibbonConnectZoteroWeb" xml:space="preserve">
     <value>Veb API</value>
   </data>

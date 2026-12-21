@@ -23,6 +23,7 @@ internal static class ReferenceCommands
         new( "unlink-citations", UiText.RibbonUnlinkCitations, UiText.RibbonReferences, Icon: "unlink", MissingHandlerReason: MissingReason, RefreshOnContentChange: true ),
         new( "edit-citation", UiText.RibbonEditCitation, UiText.RibbonReferences, Icon: "edit", MissingHandlerReason: MissingReason, RefreshOnContentChange: true ),
         new( "citation-library", UiText.RibbonZoteroLibrary, UiText.RibbonReferences, Icon: "book", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true ),
+        new( "zotero-update-records", UiText.ZoteroUpdateRecordsTitle, UiText.RibbonReferences, Icon: "download", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true ),
         new( "zotero-connect", UiText.ZoteroConnectionTitle, UiText.RibbonReferences, Icon: "sync", MissingHandlerReason: ZoteroMissingReason, RefreshOnContentChange: true ),
         new( "citation-style", UiText.RibbonCitationStyle, UiText.RibbonReferences, Icon: "stylesheet", MissingHandlerReason: MissingReason, RefreshOnContentChange: true ),
         new( "insert-bibliography", UiText.RibbonBibliography, UiText.RibbonReferences, Icon: "report", MissingHandlerReason: MissingReason, RefreshOnContentChange: true ),

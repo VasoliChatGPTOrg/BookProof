@@ -1723,6 +1723,12 @@
   <data name="RibbonConnectZotero" xml:space="preserve">
     <value>Повежи</value>
   </data>
+  <data name="RibbonUpdateZoteroRecords" xml:space="preserve">
+    <value>Ажурирај записе</value>
+  </data>
+  <data name="ZoteroUpdateRecordsTitle" xml:space="preserve">
+    <value>Ажурирај записе из Zotera</value>
+  </data>
   <data name="RibbonConnectZoteroWeb" xml:space="preserve">
     <value>Веб API</value>
   </data>

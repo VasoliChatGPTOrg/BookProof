@@ -7,6 +7,10 @@ namespace Vipl.BookProof.Zotero.Tests;
 public sealed partial class ZoteroSuite
 {
     // #659, #384 and #385: each library keeps its reader, even if the two sources use the same display name.
+    // #687. Shared by the reader-update and Update records checks: a web connection over the simulated API with no platform credential store.
+    private static ZoteroWebConnection UnsavedWebConnection( SimulatedZoteroWeb api ) =>
+        new( new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore ), () => false, _ => true, () => new( api, disposeHandler: false ) );
+
     // Disconnecting a source while the other is still listing libraries must discard the disconnected results.
     [ Fact( DisplayName = "The library list retains current readers and drops a source disconnected during enumeration" ) ]
     public async Task UpdatesReaders()
@@ -14,7 +18,7 @@ public sealed partial class ZoteroSuite
         using var api = new SimulatedZoteroWeb();
         var connected = false;
         using var desktop = new ZoteroConnection( () => connected, value => connected = value, () => new( new ScriptedTransport( _ => ZoteroAnswer( "[]" ) ) ) );
-        using var web = new ZoteroWebConnection( new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore ), () => false, _ => true, () => new( api, disposeHandler: false ) );
+        using var web = UnsavedWebConnection( api );
         var providers = new ReferenceProviders( desktop, web );
         Assert.True( !providers.AnyReadable
             && ( await providers.LibrariesAsync( CancellationToken.None ) ).IsEmpty

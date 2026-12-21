@@ -1722,6 +1722,12 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonConnectZotero" xml:space="preserve">
     <value>Connect</value>
   </data>
+  <data name="RibbonUpdateZoteroRecords" xml:space="preserve">
+    <value>Update records</value>
+  </data>
+  <data name="ZoteroUpdateRecordsTitle" xml:space="preserve">
+    <value>Update records from Zotero</value>
+  </data>
   <data name="RibbonConnectZoteroWeb" xml:space="preserve">
     <value>Web API</value>
   </data>

@@ -17,4 +17,7 @@ public interface IZoteroDialogs<in TOwner> : IDialogPresenter<TOwner>
 
     Task<BibliographicItem[]?> BrowseAsync( TOwner owner, ImmutableArray<ReferenceSourceLibrary> libraries, CitationLibrary project ) =>
         ShowAsync<BibliographicItem[]?>( owner, new ZoteroLibraryDialog( Title( "RibbonZoteroLibrary" ), libraries, project.Items.Select( item => item.Key ).ToHashSet() ) );
+
+    async Task<bool> UpdateRecordsAsync( TOwner owner, ReferenceMetadataRefresh refresh ) =>
+        await ShowAsync<bool?>( owner, new ZoteroMetadataDialog( Title( "ZoteroUpdateRecordsTitle" ), refresh ) ) == true;
 }

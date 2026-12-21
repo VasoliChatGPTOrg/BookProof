@@ -1,6 +1,7 @@
 namespace Vipl.BookProof.Zotero.Presentation;
 
-public sealed record ZoteroActions( Func<Task> Browse, Func<Task> Connect, Func<Task> WebConnect, Func<Task> WebRefresh, Func<Task> WebDisconnect );
+public sealed record ZoteroActions( Func<Task> Browse, Func<Task> UpdateRecords, Func<Task> Connect, Func<Task> WebConnect, Func<Task> WebRefresh,
+    Func<Task> WebDisconnect );
 
 /// <summary>
 /// Supplies live provider availability and localized explanations to a command router.
@@ -9,15 +10,17 @@ public sealed record ZoteroActions( Func<Task> Browse, Func<Task> Connect, Func<
 public sealed class ZoteroCommandState( ReferenceProviders providers, bool isBrowser )
 {
     private const string Library = "citation-library";
+    public const string UpdateRecords = "zotero-update-records";
     private const string Desktop = "zotero-connect";
     public const string ConnectWeb = "zotero-web-connect";
     private const string RefreshWeb = "zotero-web-refresh";
     private const string DisconnectWeb = "zotero-web-disconnect";
 
-    /// <summary>Bind the provider only when installed. Browsing needs a readable library before it can import into a revision.</summary>
+    /// <summary>Bind the provider only when installed. Browsing and updating records need a readable library and a revision.</summary>
     public void Register( RegisterReferenceCommand register, Func<string?> revisionUnavailable, ZoteroActions actions )
     {
         register( Library, actions.Browse, () => LibraryUnavailable() ?? revisionUnavailable() );
+        register( UpdateRecords, actions.UpdateRecords, () => LibraryUnavailable() ?? revisionUnavailable() );
         register( Desktop, actions.Connect, DesktopUnavailable );
         register( ConnectWeb, actions.WebConnect, WebConnectUnavailable );
         register( RefreshWeb, actions.WebRefresh, WebRefreshUnavailable );
