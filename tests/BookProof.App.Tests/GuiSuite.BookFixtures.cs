@@ -5,6 +5,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
+using AvaloniaEdit.Editing;
 using Vipl.BookProof.Ribbon.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -582,7 +583,7 @@ internal sealed partial class GuiSuite
     private static int SelectBackward( TextEditor editor, string text )
     {
         var start = editor.Text.IndexOf( text, StringComparison.Ordinal );
-        editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, start + text.Length, start );
+        editor.TextArea.Selection = Selection.Create( editor.TextArea, start + text.Length, start );
         editor.CaretOffset = start;
         return start;
     }

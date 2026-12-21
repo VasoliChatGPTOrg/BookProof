@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
 

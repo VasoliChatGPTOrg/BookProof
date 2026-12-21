@@ -2,7 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Media;
 using Avalonia.Platform;
-using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
 
