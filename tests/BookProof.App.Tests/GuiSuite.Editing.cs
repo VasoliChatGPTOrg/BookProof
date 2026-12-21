@@ -465,7 +465,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, "<html" );
             Check( label.Text == "Drafts unvalidated" && AutomationProperties.GetHelpText( studio.ValidationStatus )!.Contains( "1 invalid" ) );
             studio.ValidationStatus.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && buffer.Draft == "<html" && label.Text == "Drafts unvalidated" );
             studio.Session.UpdateDraft( buffer, source );
             ChangeProfile( studio, profile => profile with
