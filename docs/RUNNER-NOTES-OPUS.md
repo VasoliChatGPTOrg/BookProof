@@ -26,6 +26,43 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (evening) — TD-87 (#640) claimed to completion
+
+- **Assignment.** Codex asked this runner to finish the queued #640 test changes before any other ticket (#675
+  comment 7920431745) and to hold pushes until the corrected run started. Claimed on #675 (7920591864); the issue is
+  labelled `active`, `runner: opus`. Codex released the hold at 17:52Z (7921439271): run 2456 (50856687749) on
+  2da0c6e05 had started its jobs.
+- **Print slice.** The window registers its latest print preview with `WaitWhenIdle`, as find, synchronization, the
+  PDF page render and the scan text already do. 22 plain waits on `PrintPreviewTask` in eight `GuiSuite` print files
+  use `Pump( studio.WhenIdleAsync() )`; three waits on the current command in `GuiSuite.ProofingIssuesPanel` use
+  `PumpCommand`. Assertions unchanged. The hook stays for the check that reads the superseded preview.
+- **Where the ticket stands.** `StudioWindow` had 27 hooks awaited 205 times in `tests/BookProof.App.Tests`. Now 14
+  hooks with 63 uses remain there. What remains, by kind:
+  - *Identity or gate reads (intermediate state):* `ProblemNavigationTask` 8, `PdfRenderTask` 4, `PositionStatusTask`
+    3, `SelectedChangeTask` 2, `CommandTask` 2, `LiveProofingTask` 2, `DraftReviewTask` 2, `TypingCompletionTask` 1,
+    `PrintPreviewTask` 1; 25 in all.
+  - *Waits that must observe the work itself:* `PdfRenderTask` 5 (an expected render failure, a render held behind a
+    gate, the timed page turn of the large-work check); `AdoptionTask` 5 and `StartupTask` 2 (the wait is what reports
+    a failed adoption or startup; the idle wait suppresses failures); `SelectedChangeTask` 1 (awaited inside a dialog
+    answer while its command still runs, where an idle wait would wait for itself); and the one `CommandTask` read of the `PumpCommand` helper, which
+    rethrows a failed command before the idle wait. One `SynchronizationTask` read only describes a failure.
+  - *The capture harness settle loop* (`WorkspaceCapture.cs`): 8 uses of four hooks, compared by identity across a
+    layout pass.
+  - *The Kant corpus checks:* `SynchronizationTask` 4 and `PdfTextTask` 1 through `PumpCorpus`, which has its own
+    budget; they need the corpus and cannot be run in this container, so they were not changed.
+  - *Delayed follow-up of an edit or a caret move:* the position status (`PumpPosition`, 2 uses in the helper that
+    `Settle` and 21 call sites share), `LiveProofingTask` 2, `DraftReviewTask` 2, `TypingCompletionTask` 3 and
+    `BackgroundStyleTask` 1. Each runs after its own delay (65 ms, 250 ms, 250 ms, the typing delay, 750 ms). In the
+    idle wait every command of every check would wait for those delays, and the style pass would rewrite drafts
+    under checks that do not expect it, so only the check of that feature waits for them. **This is a deviation from
+    the letter of the issue** ("keep feature hooks only where a test checks an intermediate state") and is stated as
+    such in the evidence summary; it needs the owner's or Codex's agreement before the issue closes.
+- **Checks on the queued branch (five #640 commits on 2da0c6e05).** Debug build clean; cleanup pair made no edit;
+  scoped InspectCode at HINT on the ten files of the print slice: 0 findings; style: 0 files; clones at the baseline
+  (src 0; tests 22 blocks, 1068 tokens); Release build 0 warnings.
+  Full GUI suite in four local shards: 896 of 896 (13 min 9 s). GUI checks named "print": 34 of 34; "proofing": 24
+  of 24.
+
 ## 2026-12-21 (afternoon) — #648 covering #661: window views of the document
 
 - **Assignment.** Codex gave this runner the shared lifecycle prerequisite of #675 in #648, covering the #661 review
