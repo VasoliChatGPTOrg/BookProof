@@ -99,7 +99,7 @@ internal sealed partial class GuiSuite
             var item = card.ContextMenu!.Items.OfType<MenuItem>().Single( item => Equals( item.Tag, "update-style:body" ) );
             Check( Equals( item.Tag, "update-style:body" ), "The gallery did not retain the tile's style identity" );
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Check( inspected && studio.Commands[ "update-style-from-selection" ].Count > 0, "The context command or Styles ribbon placement was missing" );
             Check( studio.SearchCommandsFor( FormattingText.UpdateStyleFromSelection ).Any( match => match.Id == "update-style-from-selection" ), "Command search omitted style promotion" );
             var after = studio.Session.Project.After!;

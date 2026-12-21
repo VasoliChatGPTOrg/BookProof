@@ -540,7 +540,7 @@ internal sealed partial class GuiSuite
             var wrap = studio.Commands[ "source-word-wrap" ].OfType<ToggleButton>().Single();
             Check( wrap is { IsEnabled: true, IsChecked: false } && !editor.WordWrap );
             wrap.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             studio.UpdateLayout();
             editor.TextArea.TextView.EnsureVisualLines();
             Check( wrap.IsChecked == true && editor.WordWrap && editor.TextArea.TextView.VisualLines.Any( line => line.TextLines.Count > 1 ) );

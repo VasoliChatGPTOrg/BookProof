@@ -70,27 +70,12 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>What the window itself shows of a changed document; each feature follows the change in its own view (#648).</summary>
     private void RefreshSession()
     {
-        CancelSynchronization();
-        UpdateSelectedChangeDetails();
-        UpdateComparisonFreshness();
-        UpdateValidationStatus();
         UpdateFileCommands();
         _recovery?.Schedule();
         PositionIndicator.Queue();
-        QueueLiveProofing();
-        QueuePrintPreview();
-        if ( ToolPaneSelected( "find" ) )
-        {
-            QueueFind( true );
-        }
-#if BOOKPROOF_REFERENCES
-        if ( ReferenceInlineVisible )
-        {
-            RedrawReferenceMarks();
-        }
-#endif
     }
 
     private string? FileCommandUnavailable( string id ) => FileRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );

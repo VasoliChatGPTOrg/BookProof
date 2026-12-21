@@ -187,7 +187,7 @@ internal sealed partial class GuiSuite
             Check( Math.Abs( leader.Offset.Y - originalBefore ) < 1, "Manual synchronization moved the other pane without Sync now" );
             var sync = studio.EditorHost.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-now" ) );
             sync.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             PumpCorpus( () => studio.SynchronizationTask );
             Check( Math.Abs( leader.Offset.Y - originalBefore ) > leader.Viewport.Height, $"Sync now did not align the intermediate HTML: {studio.GlobalStatus.Text}" );
             studio.CloseTestSession();

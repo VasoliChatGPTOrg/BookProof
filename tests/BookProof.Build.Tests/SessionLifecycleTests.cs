@@ -15,6 +15,10 @@ public sealed class SessionLifecycleTests
     private static readonly string[] Views = Window.RegisteredViews( "SessionViews" );
     private static readonly string[] Roots = [ "ObserveFileSession", "RetireLiveWorkspace", .. Views ];
 
+    // #648 ("explicit change notifications"). What the features registered to do when the shown document changes. These
+    // are no roots of the reset checks: a reset reached only from a change would not run when the document is replaced.
+    private static readonly string[] Reactions = Window.RegisteredReactions( "SessionViews" );
+
     [ Fact ]
     public void EveryWindowOperationHasAnExplicitSessionPolicy()
     {
@@ -50,7 +54,9 @@ public sealed class SessionLifecycleTests
     [ InlineData( "Navigation", "PositionStatusPresenter", "_positionWork", "PositionIndicator", "Cancel" ) ]
     [ InlineData( "PdfEvidence", "ScanTextLayer", "_pdfTextWork", "ScanText", "ForgetPdfText" ) ]
     [ InlineData( "Synchronization", "NavigationMapCache", "_navigationMapWork", "_maps", "Retire" ) ]
-    [ InlineData( "Synchronization", "SyncCoordinator", "_syncWork", "_coordinator", "Cancel" ) ]
+    // The replacement resets the coordinator, and its reset cancels the work. The row named Cancel, which the window
+    // reached from the replacement only through the change refresh inside ObserveFileSession until #648 moved it out.
+    [ InlineData( "Synchronization", "SyncCoordinator", "_syncWork", "_coordinator", "Reset" ) ]
     public void ReplacementCancelsModuleWork( string module, string owner, string field, string receiver, string reset )
     {
         Window.AssertCall( receiver, reset, Roots );
@@ -68,6 +74,16 @@ public sealed class SessionLifecycleTests
         Assert.Equal( Views.Length, Views.Distinct().Count() );
         Assert.True( Window.Reaches( "SessionViews", "OpenIn", 1, "ObserveFileSession" ), "ObserveFileSession must open the registered views." );
         Assert.Empty( Window.Reachable( "ObserveFileSession" ).Intersect( Views ) );
+    }
+
+    // #648 ("explicit change notifications"; "avoid bus as RPC or implicit ordering"). The owner of the change delivery
+    // names no feature: each feature follows a change through the view it registered, as a window method registered once.
+    [ Fact ]
+    public void ChangeDeliveryNamesNoRegisteredReaction()
+    {
+        Assert.NotEmpty( Reactions );
+        Assert.Equal( Reactions.Length, Reactions.Distinct().Count() );
+        Assert.Empty( Window.Reachable( "RefreshSession" ).Intersect( Reactions ) );
     }
 
     // #648. The retiring session releases its participants through the scope, and the window views with them.
@@ -191,16 +207,22 @@ public sealed class SessionLifecycleTests
             } );
 
         /// <summary>
-        /// The methods this owner registered as session views. A registration that is not a method of the owner would
-        /// escape the reset checks, so anything else fails here.
+        /// The methods this owner registered to start its session views. A registration that is not a method of the
+        /// owner would escape the reset checks, so anything else fails here.
         /// </summary>
-        internal string[] RegisteredViews( string registry ) =>
+        internal string[] RegisteredViews( string registry ) => Registered( registry, "Add", 0 );
+
+        /// <summary>The methods this owner registered to follow a change of the document, beside a start or alone.</summary>
+        internal string[] RegisteredReactions( string registry ) => [ .. Registered( registry, "Add", 1 ), .. Registered( registry, "OnChange", 0 ) ];
+
+        private string[] Registered( string registry, string registration, int position ) =>
         [
             .. Methods
                 .SelectMany( overloads => overloads )
                 .SelectMany( method => method.DescendantNodes().OfType<InvocationExpressionSyntax>() )
-                .Where( call => call.Expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Add" } access && access.Expression.ToString() == registry )
-                .Select( call => call.ArgumentList.Arguments.Single().Expression is IdentifierNameSyntax view && Methods.Contains( view.Identifier.ValueText )
+                .Where( call => call.Expression is MemberAccessExpressionSyntax access && access.Name.Identifier.ValueText == registration &&
+                    access.Expression.ToString() == registry && call.ArgumentList.Arguments.Count > position )
+                .Select( call => call.ArgumentList.Arguments[ position ].Expression is IdentifierNameSyntax view && Methods.Contains( view.Identifier.ValueText )
                     ? view.Identifier.ValueText
                     : throw new InvalidOperationException( $"{call} must register a method of the owner." ) )
         ];

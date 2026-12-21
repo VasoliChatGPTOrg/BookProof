@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
             ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () => new WorkspaceClipboard().ReadAsync( studio, CancellationToken.None );
             studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
             KeyStroke( studio, Key.V, TextBoxCommandKey, PhysicalKey.V, "v" );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );
             editor = paragraph.Editor;
@@ -319,7 +319,7 @@ internal sealed partial class GuiSuite
             var button = studio.Commands[ command ].OfType<ToggleButton>().First( item => item.IsEffectivelyVisible );
             button.Focus();
             button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
         }
 
         void CheckList( string tag )

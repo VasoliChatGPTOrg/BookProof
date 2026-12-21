@@ -78,6 +78,7 @@ public static partial class SerbianCyrillicCatalog
             "[PDF/A]", "[d/N]", "Poglavlje [I]", "([A], [B])",
 
             // Serbian words that are also element names, values or English words of a quoted syntax.
+            "[re:test]-u", "oznakama [g] i [i]",
             "elemente [a], [aside], [p] i [span]", "[href], [src], [poster] ili [data]", "[b/i] u semantičke", "[rename to]",
             "[set] NAZIV=VREDNOST", "[đ] kao [dj] i [ß] kao [ss]", "[1-4 = i, 5 = none, 6- = 1, 200- = A-1]",
             "[Allow other applications on this computer to communicate with Zotero]",

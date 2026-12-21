@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
 
         // The command runs on the clicked paragraph as one undoable edit.
         Entry( plain, "bold" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-        PumpCommand( studio );
+        Pump( studio.CommandTask );
         Settle( studio );
         var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
         Check( draft != source && draft.Contains( "Cell text", StringComparison.Ordinal ) && BoldPlainText().IsMatch( draft ), "Bold from the menu did not format the selected text: " + studio.GlobalStatus.Text );
@@ -56,7 +56,7 @@ internal sealed partial class GuiSuite
         Check( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 9 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, UiText.Image ).IsVisible,
             "The table actions are missing inside a table cell" );
         Entry( table, "table-row-below" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-        PumpCommand( studio );
+        Pump( studio.CommandTask );
         Settle( studio );
         var rows = XDocument.Parse( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft ).Descendants().Count( element => element.Name.LocalName == "tr" );
         Check( rows == 2, "Row below from the menu did not add a row to the clicked table: " + studio.GlobalStatus.Text );

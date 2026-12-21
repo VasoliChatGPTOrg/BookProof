@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
             && menu.Items.OfType<MenuItem>().All( item => item.IsEnabled == studio.CommandUnavailable( ( string ) item.Tag! ) is null && item.Header is string { Length: > 0 } ),
             "The finding menu does not offer the proofing commands with their state: " + string.Join( "; ", offered ) );
         menu.Items.OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-        PumpCommand( studio );
+        Pump( studio.CommandTask );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ", studio.GlobalStatus.Text ?? "" );
         Check( !studio.Session.HasDrafts );
 

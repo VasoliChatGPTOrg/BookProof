@@ -124,7 +124,7 @@ internal sealed partial class GuiSuite
             Check( Item( "skip-change" ).Header as string == UiText.RibbonSkipChange && Item( "skip-change" ).IsEnabled, "Skip is not offered on a pending difference" );
 
             Item( "skip-change" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Check( studio.State.SkippedChanges.SequenceEqual( [ first.Fingerprint ] ) && BooksPreserved( studio, original, revision ), "The menu did not skip the clicked difference: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
             return;
