@@ -13,11 +13,11 @@ internal sealed partial class GuiSuite
     private static bool EveryFindResultIn( ListBox results, Func<SourceSearchInput, bool> inDocument ) =>
         results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch match && inDocument( match.Document ) );
 
-    /// <summary>The PDF reference pane and the scroll viewer of its page.</summary>
-    private static ( Control Pdf, ScrollViewer Viewport ) PdfReferenceViewport( StudioWindow studio )
+    /// <summary>The scroll viewer of the PDF reference page.</summary>
+    private static ScrollViewer PdfReferenceViewport( StudioWindow studio )
     {
         var pdf = studio.EditorHost.GetVisualDescendants().OfType<Control>().Single( c => Equals( c.Tag, "pdf-reference" ) );
-        return ( pdf, pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image ) );
+        return pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
     }
 
     private void ValidationAndFind()
@@ -885,7 +885,7 @@ internal sealed partial class GuiSuite
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            var ( _, viewport ) = PdfReferenceViewport( studio );
+            var viewport = PdfReferenceViewport( studio );
             viewport.Offset = new( 0, 400 );
             Dispatcher.UIThread.RunJobs();
             var page = studio.Session.Project.PdfPage;
@@ -895,7 +895,7 @@ internal sealed partial class GuiSuite
             var hiddenStored = studio.State.PdfView.ViewportY;
             Execute( studio, "mode-compare" );
             studio.UpdateLayout();
-            ( _, viewport ) = PdfReferenceViewport( studio );
+            viewport = PdfReferenceViewport( studio );
             Check( studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - 400 ) < 3 && studio.Session.Project.PdfPage == page && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5,
                 $"PDF restore: zoom={studio.State.PdfView.Zoom}, y={viewport.Offset.Y}, savedY={studio.State.PdfView.ViewportY}, before={beforeY}/{beforeStored}, hidden={hiddenStored}, page={studio.Session.Project.PdfPage}/{page}, bookZoom={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom}" );
             var path = Path.Combine( TempDirectory, "view-continuity.bookproof" );
@@ -905,7 +905,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.LoadProjectLiveAsync( path ) );
             studio.UpdateLayout();
-            ( _, viewport ) = PdfReferenceViewport( studio );
+            viewport = PdfReferenceViewport( studio );
             Check( studio.State.PdfView.Zoom == 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5 && studio.Session.Project.PdfPage == page );
             Check( Math.Abs( viewport.Offset.Y - 400 ) < 3, $"Project reopen lost the saved physical PDF viewport: {viewport.Offset}" );
             Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfContent.SequenceEqual( pdfBytes ) );
