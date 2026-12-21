@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
     private static void ClickStyleGalleryCard( StudioWindow studio, string styleId )
     {
         StyleGalleryCard( studio, styleId ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( studio.CommandTask );
+        PumpCommand( studio );
     }
 
     private StudioWindow OpenBooks( Book original, Book revision, string? screen = null )

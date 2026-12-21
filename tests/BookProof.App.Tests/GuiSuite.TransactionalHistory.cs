@@ -76,7 +76,7 @@ internal sealed partial class GuiSuite
             var ( menu, undo ) = OpenSourceUndo( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ], ShellText.UndoRevisionTransaction );
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( DraftAndBookAre( studio, buffer, source ) );
             menu.Close();
             Execute( studio, "redo" );

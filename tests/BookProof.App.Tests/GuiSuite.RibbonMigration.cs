@@ -230,7 +230,7 @@ internal sealed partial class GuiSuite
             Check( buttons.Select( button => button.Tag ).Take( 4 ).SequenceEqual( [ "view-code", "new-style", "modify-style", "stylesheet" ] ) );
             Check( studio.State.Editor == EditorView.Design );
             buttons[ 0 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Settle( studio );
             Check( studio.State.Editor == EditorView.Code );
             Check( dock.IsSelected( "styles" ) );
