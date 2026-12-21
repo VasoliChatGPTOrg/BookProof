@@ -9,7 +9,7 @@ internal sealed partial class GuiSuite
         Test( "Batch preview reports only filtered files and cancellation changes no decisions or history",
             () =>
         {
-            var ( studio, original, revision ) = OpenReviewComparison();
+            var ( studio, _, _ ) = OpenReviewComparison();
             SearchChanges( studio, "book.xhtml" );
             var inspected = false;
             studio.DialogAnswers.ReviewBatch = request =>
@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
         Test( "A changed batch filter invalidates approval and a pending correction cannot be discarded by a batch",
             () =>
         {
-            var ( studio, original, revision ) = OpenReviewComparison();
+            var ( studio, _, _ ) = OpenReviewComparison();
             studio.DialogAnswers.ReviewBatch = _ =>
             {
                 Find<TextBox>( studio, "StudioChangeSearch" ).Text = "second.xhtml";
@@ -88,7 +88,7 @@ internal sealed partial class GuiSuite
         Test( "Committed batch review excludes and preserves invalid source drafts",
             () =>
         {
-            var ( studio, original, revision ) = OpenReviewComparison();
+            var ( studio, _, revision ) = OpenReviewComparison();
             var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             studio.DialogAnswers.ReviewBatch = request =>

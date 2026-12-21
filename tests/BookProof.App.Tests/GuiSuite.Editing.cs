@@ -312,7 +312,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way", "sync-manual", "view-code", "verify-pdf" );
             var proof = studio.CurrentPdfVerification()!;
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var buffer = RewriteDraft( studio, "book.xhtml", "The judgement", "Additional opening words. The judgement" );
+            RewriteDraft( studio, "book.xhtml", "The judgement", "Additional opening words. The judgement" );
             Execute( studio, "apply-drafts" );
             Check( PdfVerificationIsStale( studio ) );
             Check( ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint == proof.Fingerprint, "An unrelated prefix changed the stable original hunk identity." );
@@ -328,7 +328,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "verify-pdf" );
             Check( studio.CurrentPdfVerification()?.Region is not null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "OCR mistake" );
+            RewriteDraft( studio, "book.xhtml", "OCR error", "OCR mistake" );
             Execute( studio, "apply-drafts" );
             Check( PdfVerificationIsStale( studio ) );
             var selected = ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint;

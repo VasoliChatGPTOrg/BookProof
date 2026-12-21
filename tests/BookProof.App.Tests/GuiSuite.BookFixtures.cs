@@ -353,10 +353,10 @@ internal sealed partial class GuiSuite
         .Single( g => g.Classes.Contains( "studio-linked-split" ) );
 
     /// <summary>Every text run the Design blocks of the studio show.</summary>
-    private static Run[] DesignTextRuns( StudioWindow studio ) => studio.EditorHost.GetVisualDescendants()
+    private static Run[] DesignTextRuns( StudioWindow studio ) => [ .. studio.EditorHost.GetVisualDescendants()
         .OfType<SelectableTextBlock>()
         .SelectMany( block => block.Inlines?.OfType<Run>() ?? [] )
-        .ToArray();
+        ];
 
     /// <summary>Chooses the review filter by its position and lets the list follow.</summary>
     private static void SelectReviewFilter( StudioWindow studio, int index )

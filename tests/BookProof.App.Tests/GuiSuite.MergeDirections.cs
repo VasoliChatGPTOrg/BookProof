@@ -11,7 +11,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var ( original, originalBytes ) = LoadSamples( studio );
+            var ( _, originalBytes ) = LoadSamples( studio );
             foreach ( var ( id, direction ) in new[]
             {
                 ( "accept", ReviewText.AcceptKeepsTheRevision ),

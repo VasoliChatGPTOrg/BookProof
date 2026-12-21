@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
     /// the original, and none for a pending or invalid draft, whose offsets are not the committed text. Drawing cannot wait, so labels
     /// whose maps are not built yet are prepared off the UI thread and drawn when they are ready.
     /// </summary>
-    internal IReadOnlyList<SourceMark> ReferenceMarks( SourceBuffer buffer )
+    private IReadOnlyList<SourceMark> ReferenceMarks( SourceBuffer buffer )
     {
         if ( buffer.Side != BookSide.Revision || !ReferenceInlineVisible )
             return [];
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The same copy written into the file a save picker gave, where the application saves to no path (the browser build, #686).</summary>
-    internal Task ExportReferencesToFileAsync( IPickedFile file, string scheme, bool pageList )
+    private Task ExportReferencesToFileAsync( IPickedFile file, string scheme, bool pageList )
     {
         var copy = ReferenceCopy( scheme, pageList );
         return ExportToBrowserFileAsync( file, copy.Export, copy.Describe );

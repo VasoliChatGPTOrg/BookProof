@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == count - 1 && list.SelectedIndex == 0 && studio.Session.CanUndo );
             var next = ( TextChange ) list.SelectedItem!;
             var book = studio.Session.Project.After!;
-            var draft = AppendToDraft( studio, "book.xhtml", "<broken>" );
+            AppendToDraft( studio, "book.xhtml", "<broken>" );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "should not be applied";
             Execute( studio, "apply-next" );
             Check( ReferenceEquals( book, studio.Session.Project.After ) && ReferenceEquals( list.SelectedItem, next ) );

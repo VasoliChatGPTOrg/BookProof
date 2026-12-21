@@ -95,7 +95,7 @@ internal sealed partial class GuiSuite
         () =>
     {
         var studio = OpenCoordinateScan( TextLayerPdf( CoordinateScanPages ) );
-        var workbench = KantAImported( studio );
+        KantAImported( studio );
         var session = studio.Session;
         var library = session.Project.References;
         var target = library.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 2 );

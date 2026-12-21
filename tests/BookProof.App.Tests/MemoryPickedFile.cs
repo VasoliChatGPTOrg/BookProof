@@ -6,8 +6,6 @@ namespace Vipl.BookProof.App.Tests;
 /// </summary>
 internal sealed class MemoryPickedFile( string name ) : IPickedFile
 {
-    private byte[] _written = [];
-
     public string Name => name;
 
     /// <summary>How often the file was opened for writing.</summary>
@@ -15,7 +13,7 @@ internal sealed class MemoryPickedFile( string name ) : IPickedFile
 
     internal bool Disposed { get; private set; }
 
-    internal byte[] Bytes => _written;
+    internal byte[] Bytes { get; private set; } = [];
 
     public Task<Stream> OpenWriteAsync()
     {
@@ -32,7 +30,7 @@ internal sealed class MemoryPickedFile( string name ) : IPickedFile
         {
             if ( disposing )
             {
-                file._written = ToArray();
+                file.Bytes = ToArray();
             }
 
             base.Dispose( disposing );
