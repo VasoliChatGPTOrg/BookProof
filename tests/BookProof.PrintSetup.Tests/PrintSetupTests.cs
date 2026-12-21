@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using Vipl.BookProof.Core;
 using System.Collections.Immutable;
 using System.Globalization;
+using System.IO.Compression;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -10,6 +9,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.PrintModel;
