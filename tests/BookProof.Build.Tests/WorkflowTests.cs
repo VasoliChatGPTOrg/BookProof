@@ -213,6 +213,21 @@ public sealed partial class WorkflowTests
         Assert.Equal( "${{ !cancelled() }}", Field( match, "if" ) );
     }
 
+    // #516, #675. The policy runner has no desktop assets. Check the actual restored graph once on Linux.
+    [ Fact ]
+    public void DesktopNativeVersionsUseTheIntegratedRestore()
+    {
+        var test = $"{typeof( ProjectPolicyTests ).FullName}.{nameof( ProjectPolicyTests.NativeReleasesMatchTheDesktopRestore )}";
+        Assert.Contains( Steps( Jobs[ "source-checks" ] ), step => Field( step, "run" )?.Contains( $"FullyQualifiedName!={test}" ) == true );
+        var steps = Steps( Jobs[ "linux-checks" ] ).ToList();
+        var check = Assert.Single( steps, step => Field( step, "uses" ) == "./.github/actions/integration-tests"
+            && Field( step[ "with" ], "project" ) == "BookProof.Build.Tests" );
+        Assert.Equal( test, Field( check[ "with" ], "test" ) );
+        Assert.Contains( "steps.build.outcome == 'success'", Field( check, "if" ) );
+        Assert.Null( Field( check, "continue-on-error" ) );
+        Assert.Contains( steps.TakeWhile( step => step != check ), step => Field( step, "id" ) == "build" );
+    }
+
     // #676. A standalone GUI run must be a shard and every shard number must occur exactly once.
     [ Fact ]
     public void OnlyGuiJobsRunTheSuiteAndUseCompleteShardMatrices()

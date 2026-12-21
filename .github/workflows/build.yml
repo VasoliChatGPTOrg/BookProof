@@ -702,7 +702,9 @@ jobs:
           dotnet-version: '11.0.100'
       - name: Run .NET build policy tests
         if: ${{ !cancelled() }}
-        run: dotnet test tests/BookProof.Build.Tests -c Release --results-directory artifacts/build-policy
+        run: >-
+          dotnet test tests/BookProof.Build.Tests -c Release --results-directory artifacts/build-policy
+          --filter 'FullyQualifiedName!=Vipl.BookProof.Build.Tests.ProjectPolicyTests.NativeReleasesMatchTheDesktopRestore'
       - name: Retain build policy test results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -1072,6 +1074,12 @@ jobs:
       - name: Build the solution
         id: build
         run: dotnet build "${{ needs.prepare.outputs.solution }}" -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Verify resolved desktop native versions
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.Build.Tests
+          test: Vipl.BookProof.Build.Tests.ProjectPolicyTests.NativeReleasesMatchTheDesktopRestore
       # The single-view projects stay out of the solution, so that each desktop source is inspected once (TD-45).
       - name: Build the single-view checks
         id: single-view-build

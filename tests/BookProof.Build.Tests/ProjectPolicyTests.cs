@@ -132,7 +132,10 @@ public sealed class ProjectPolicyTests
     {
         var version = SharedProperties.Descendants( "PdfiumVersion" ).Single().Value;
         var assets = Source( "App", "obj/project.assets.json" );
-        Assert.SkipUnless( File.Exists( assets ), "Restore the desktop host to inspect resolved native versions." );
+        if ( Environment.GetEnvironmentVariable( "GITHUB_ACTIONS" ) != "true" )
+        {
+            Assert.SkipUnless( File.Exists( assets ), "Restore the desktop host to inspect resolved native versions." );
+        }
         var libraries = JsonElement.Parse( File.ReadAllBytes( assets ) ).GetProperty( "libraries" ).EnumerateObject().Select( item => item.Name.Split( '/' ) ).ToArray();
         var pdf = libraries.Where( item => item[ 0 ].StartsWith( "bblanchon.PDFium.", StringComparison.Ordinal ) ).ToArray();
         Assert.NotEmpty( pdf );

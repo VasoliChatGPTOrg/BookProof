@@ -4,6 +4,9 @@ inputs:
   project:
     description: Test project directory
     required: true
+  test:
+    description: Fully qualified name of a required individual test
+    default: ''
   omit:
     description: Optional feature to exclude in a separately built edition
     default: ''
@@ -16,6 +19,7 @@ runs:
     - shell: bash
       env:
         PROJECT: ${{ inputs.project }}
+        TEST_NAME: ${{ inputs.test }}
         OMIT: ${{ inputs.omit }}
         VERSION: ${{ inputs.version }}
       run: |
@@ -23,7 +27,11 @@ runs:
         if [[ -n "$OMIT" ]]; then
           options=(-m:1 --artifacts-path "$PWD/artifacts/without-$OMIT" "-p:BookProofInclude$OMIT=false" "-p:BuildVersion=${VERSION:?}")
         fi
-        dotnet test "tests/$PROJECT" -c Release "${options[@]}" --results-directory "$PWD/artifacts/test-results/$PROJECT${OMIT:+-without-$OMIT}"
+        options+=(--results-directory "$PWD/artifacts/test-results/$PROJECT${OMIT:+-without-$OMIT}")
+        if [[ -n "$TEST_NAME" ]]; then
+          options+=(--filter "FullyQualifiedName=$TEST_NAME" -- RunConfiguration.TreatNoTestsAsError=true)
+        fi
+        dotnet test "tests/$PROJECT" -c Release "${options[@]}"
     - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
       with:
