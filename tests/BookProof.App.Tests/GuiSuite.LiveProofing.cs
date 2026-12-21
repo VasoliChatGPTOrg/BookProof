@@ -15,12 +15,12 @@ internal sealed partial class GuiSuite
         var updated = source.Replace( "office", "oﬃce", StringComparison.Ordinal );
         code.Text = updated;
         var caret = code.CaretOffset;
-        Pump( () => studio.LiveProofingTask );
+        Pump( studio.WhenSettledAsync() );
         Check( code.CaretOffset == caret && message.Text == UiText.Format( ProofingText.ProofingRunCount, 1 ) );
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().MatchText == "ﬃ" );
 
         code.Text = "<html";
-        Pump( () => studio.LiveProofingTask );
+        Pump( studio.WhenSettledAsync() );
         Check( message.Text == UiText.LiveProofingInvalidDraft );
         code.Text = updated;
         var superseded = studio.LiveProofingTask;

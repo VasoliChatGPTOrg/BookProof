@@ -669,18 +669,6 @@ internal sealed partial class GuiSuite : IDisposable
         return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" );
     } ).GetAwaiter().GetResult();
 
-    private static void PumpPosition( StudioWindow studio )
-    {
-        for ( var i = 0; i < 20; i ++ )
-        {
-            var current = studio.PositionStatusTask;
-            Pump( current );
-            if ( ReferenceEquals( current, studio.PositionStatusTask ) )
-                return;
-        }
-        throw new CheckFailedException( "Position status did not settle after queued view updates." );
-    }
-
     private static ( ScrollViewer Scroll, double Origin, bool Outer ) SourceViewport( TextEditor editor )
     {
         var outer = editor.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( viewer => viewer.Content is StackPanel { Classes: var classes } && classes.Contains( "studio-resource-stack" ) );
@@ -809,11 +797,15 @@ internal sealed partial class GuiSuite : IDisposable
         Pump( studio.WhenIdleAsync() );
     }
 
+    /// <summary>
+    /// Waits until the window is idle and has finished what features do by themselves a while after an edit or a move:
+    /// the position status, typing completion, live proofing, the draft review and the style pass (TD-87, #640). A
+    /// follow-up that failed fails the wait. Each check states its own provenance.
+    /// </summary>
     private static void Settle( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
-        Pump( studio.WhenIdleAsync() );
-        PumpPosition( studio );
+        Pump( studio.WhenSettledAsync() );
         Dispatcher.UIThread.RunJobs();
     }
 

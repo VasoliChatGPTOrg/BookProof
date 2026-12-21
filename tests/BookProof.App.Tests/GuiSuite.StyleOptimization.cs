@@ -170,7 +170,7 @@ internal sealed partial class GuiSuite
             var start = code.Text.IndexOf( "newword", StringComparison.Ordinal );
             new SourceSelection( start + 7, start ).Restore( code );
             code.Focus();
-            Pump( () => studio.BackgroundStyleTask );
+            Pump( studio.WhenSettledAsync() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code is { IsKeyboardFocusWithin: true, SelectedText: "newword" } && code.Text.Contains( ">newword tail</span>", StringComparison.Ordinal ),
                 "Background cleanup replaced the editor, stole focus or moved the selected text" );

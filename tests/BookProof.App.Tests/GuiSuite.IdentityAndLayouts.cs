@@ -184,7 +184,7 @@ internal sealed partial class GuiSuite
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();
                 Check( other is { IsPointerOver: true, IsSelected: false, Background: ISolidColorBrush }, "Hover did not remain separate from selection" );
-                PumpPosition( studio );
+                Settle( studio );
                 foreach ( var visual in studio.GetVisualDescendants() )
                 {
                     visual.InvalidateVisual();
