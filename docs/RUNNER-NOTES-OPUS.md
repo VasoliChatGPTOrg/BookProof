@@ -46,7 +46,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **#676.** Runs 2415 and 2418 are recorded on the issue (comment 7902747734): one cleanup edit ends a dispatch after 20
   to 48 minutes and 54 to 90 runner minutes without a test result. Gaps 1 and 2 stay open until a run reaches the GUI
   shards.
-- **TD-87 (#640), PDF slice (claim 7902588314 on #675, held off main).** The window registers its latest PDF page render
+- **TD-87 (#640), PDF slice: on main as 06e3d8d76** (claim 7902588314 on #675, pushed in the window Codex opened in
+  7903057779 after run 2420 passed its cleanup without an edit; DONE in 7903087789, issue comment 7903126898). The window registers its latest PDF page render
   and the read of the scan's text layer with `WaitWhenIdle` (`AttachPdfActions` in `StudioWindow.PdfPages.cs`). A
   finished text read retires the navigation map and queues the position status, so a check that continues after a
   scan load no longer overlaps it.
@@ -63,6 +64,13 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     Tesseract hidden and restored. The suite ran on the tree before the rebase onto 167486a43, which changed only
     the four imports above.
     After the rebase: style 0, clones 22 blocks / 1068 tokens in tests and 0 in `src`, the cleanup pair without a change.
+- **TD-87 (#640), problem navigation slice** (claim in 7903087789). `ProblemNavigationTask` is registered with
+  `WaitWhenIdle` beside the change navigation. Five plain waits after an Enter key, a double tap or the *Open source*
+  button use `WhenIdleAsync`; five waits that followed `Execute( studio, "problem-next" )` are removed, because the
+  command returns the navigation and `Execute` waits for it and for idle. The eight lines that read the task as an
+  intermediate state (`GuiSuite.FindingsRegistry.cs`, `GuiSuite.ValidationAndFind.cs`) are unchanged, and so is every
+  assertion. Local checks: Release build 0 warnings; full GUI suite r81 in four shards 895 of 895; style 0; clones
+  unchanged; the cleanup pair on the four files without a change (build 173 s, `cleanupcode` 354 s, format 34 s).
 - **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not
   restarted.
 
