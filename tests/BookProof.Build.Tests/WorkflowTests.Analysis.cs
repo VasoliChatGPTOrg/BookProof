@@ -108,7 +108,9 @@ public sealed partial class WorkflowTests
     [ Fact ]
     public void VerificationOnlyKeepsPackagingAndSkipsPublication()
     {
-        AssertOptIn( Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "verify_only" ] );
+        var verify = Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "verify_only" ];
+        Assert.Equal( "boolean", Field( verify, "type" ) );
+        Assert.Equal( "true", Field( verify, "default" ) );
         foreach ( var name in new[] { "prepare-release", "release", "publish-pages" } )
         {
             Assert.Contains( "&& !inputs.verify_only &&", Field( Jobs[ name ], "if" ) );
@@ -131,7 +133,7 @@ public sealed partial class WorkflowTests
             download => Assert.Equal( "actions/download-artifact@v7", download ),
             verify => Assert.Equal( "actions/github-script@v9", verify ),
             upload => Assert.Equal( "actions/upload-artifact@v7", upload ) );
-        Assert.All( gate.Skip( 1 ), step => Assert.Equal( "inputs.verify_only || needs.prepare-release.outputs.release_id != ''", Field( step, "if" ) ) );
+        Assert.All( gate.Skip( 1 ), step => Assert.Equal( "needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')", Field( step, "if" ) ) );
         Assert.Contains( "verification-summary/release.cjs", Field( gate[ 3 ][ "with" ], "script" ) );
         Assert.Equal( "BookProof-Full-release-composition", Field( gate[ 4 ][ "with" ], "name" ) );
     }

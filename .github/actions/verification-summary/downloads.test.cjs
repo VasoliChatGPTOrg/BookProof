@@ -1,0 +1,45 @@
+// #675. The main checks and the separate downloads run must describe exactly the same application.
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {version, downloads, targets} = require('./downloads.cjs');
+
+test('Reject mismatched upstream versions and commits before any desktop build', () => {
+  const source = {head_sha: 'verified', run_number: 2428};
+  const manifest = {commit: 'verified', version: '0.3.0.2428'};
+  assert.equal(version(source, manifest), manifest.version);
+  assert.throws(() => version({...source, head_sha: 'later'}, manifest), /commit/);
+  assert.throws(() => version({...source, run_number: 2429}, manifest), /build/);
+  assert.throws(() => version(source, {...manifest, version: 'other.2428'}), /build/);
+});
+
+test('Offer only the ten complete application downloads and reject missing or expired packages', () => {
+  const files = targets.map((target, id) => ({id, name: 'BookProof-' + target, size_in_bytes: 200}));
+  files.push({name: 'module-package-VerifiedBase', size_in_bytes: 1024});
+  assert.equal(downloads(files).length, 10);
+  assert.throws(() => downloads(files.slice(1)), /win-x64/);
+  assert.throws(() => downloads([{...files[0], expired: true}, ...files.slice(1)]), /win-x64/);
+  assert.throws(() => downloads([{...files[0], size_in_bytes: 0}, ...files.slice(1)]), /win-x64/);
+});
+
+test('Applications accept only verified same-repository main inputs and have no release permissions', () => {
+  const workflow = readFileSync('.github/workflows/applications.yml', 'utf8');
+  for (const rule of ["workflows: ['BookProof checks']", "workflow_run.conclusion == 'success'",
+    "workflow_run.head_branch == 'main'", 'workflow_run.head_repository.id == github.event.repository.id',
+    "workflow_run.path == '.github/workflows/build.yml'", "workflow_run.event == 'push'", "'[verify-only]'",
+    'uses: ./.github/actions/desktop-package', 'uses: ./.github/actions/restore-module-composition',
+    'needs: [prepare, desktop, portable]', 'downloads.cjs', 'BookProof-Full-release-composition']) {
+    assert.ok(workflow.includes(rule), rule);
+  }
+  assert.doesNotMatch(workflow, /: write|secrets\.|github\.sha/);
+  assert.equal(workflow.split('run-id: ${{ github.event.workflow_run.id }}').length - 1, 3);
+  assert.equal(workflow.split('ref: ${{ github.event.workflow_run.head_sha }}').length - 1, 2);
+});
+
+// #675. A module's CodeQL CLI needs only read access to the feature flags endpoint.
+test('All module callers grant the workflow its read-only security permission', () => {
+  const workers = readFileSync('.github/workflows/build.yml', 'utf8').split('    uses: ./.github/workflows/module.yml').slice(0, -1);
+  assert.ok(workers.length);
+  for (const job of workers) assert.match(job, /security-events: read\n    concurrency:/);
+  assert.match(readFileSync('.github/workflows/module.yml', 'utf8'), /security-events: read/);
+});

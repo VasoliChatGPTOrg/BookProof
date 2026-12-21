@@ -1,0 +1,139 @@
+name: BookProof applications
+run-name: BookProof applications · main ${{ github.event.workflow_run.run_number }}${{ contains(github.event.workflow_run.display_title, '[keep]') && ' [keep]' || '' }}
+
+on:
+  workflow_run:
+    workflows: ['BookProof checks']
+    branches: [main]
+    types: [completed]
+
+# Only successful same-repository main verification may supply executable code or packages.
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prepare:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.display_title, 'BookProof checks main build ') &&
+      (github.event.workflow_run.event == 'push' ||
+       (github.event.workflow_run.event == 'workflow_dispatch' && contains(github.event.workflow_run.display_title, '[verify-only]'))) &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.path == '.github/workflows/build.yml'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.inputs.outputs.version }}
+      runtimes: ${{ steps.inputs.outputs.runtimes }}
+    steps:
+      - uses: actions/checkout@v7
+        with: &source
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: BookProof-Full-composition-Browser
+          path: inputs
+      - id: inputs
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const source = context.payload.workflow_run;
+            const {version} = require('./.github/actions/verification-summary/downloads.cjs');
+            core.setOutput('version', version(source, require('./inputs/BookProof-Full-Browser.json')));
+            core.setOutput('runtimes', require('./build/desktop-runtimes.json'));
+            await core.summary.addLink('Verified checks for ' + source.head_sha, source.html_url).write();
+
+  desktop:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: ${{ fromJSON(needs.prepare.outputs.runtimes) }}
+    runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - uses: ./.github/actions/restore-module-composition
+        with:
+          run: ${{ github.event.workflow_run.id }}
+      - uses: ./.github/actions/desktop-package
+        with:
+          rid: ${{ matrix.rid }}
+          version: ${{ needs.prepare.outputs.version }}
+          retain: 'false'
+      - name: Include the verified platform manifest beside the download
+        shell: bash
+        run: cp artifacts/composition/BookProof-Full-*.json artifacts/downloads/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-${{ matrix.rid }}
+          path: artifacts/downloads/*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+
+  portable:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [android-apk, ios-simulator-app, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve the exact application exercised by the upstream tests
+        uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: BookProof-${{ matrix.target == 'browser' && format('{0}-browser', needs.prepare.outputs.version) || matrix.target }}
+          path: download
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-${{ matrix.target }}
+          path: download/*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+
+  downloads:
+    needs: [prepare, desktop, portable]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: *source
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          pattern: BookProof-Full-composition-*
+          path: artifacts/release-composition
+          merge-multiple: true
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: 'BookProof-@(win|linux|osx)-*'
+          # The three portable packages have their own upstream manifests.
+          path: desktop
+      - name: Require every runtime and one immutable composition
+        uses: actions/github-script@v9
+        env:
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        with:
+          script: |
+            await require('./.github/actions/verification-summary/downloads.cjs').summarize(
+              {github, context, core}, process.env.BUILD_VERSION);
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-Full-release-composition
+          path: artifacts/release-composition/
+          if-no-files-found: error
+          retention-days: 30

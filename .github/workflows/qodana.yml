@@ -3,7 +3,7 @@
 # unless it has at least 100 problems fewer than the last recorded count (or at most 10, once fewer
 # than 110 remain), and its count becomes the next baseline. Up to 10 problems pass but are reported as
 # owed fixes (owner decision of 2026-12-07). A pull request may not exceed the baseline and (or a
-# non-main ref) does not move it. Called only from build.yml.
+# non-main ref) does not move it. Called by integration and the monthly full-source review.
 # https://www.jetbrains.com/help/qodana/github.html
 name: Qodana
 
