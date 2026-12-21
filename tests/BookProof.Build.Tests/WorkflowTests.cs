@@ -53,10 +53,21 @@ public sealed partial class WorkflowTests
     [ Fact ]
     public void NativeChecksBoundConcurrencyWithoutDroppingModules()
     {
+        // #665. Missing or failed native plans must block the quality gate.
+        var plan = Jobs[ "native-plan" ];
+        var select = Assert.Single( Steps( plan ), step => Field( step, "id" ) == "select" );
+        Assert.Equal( Field( Jobs[ "module-macos" ], "runs-on" ), Field( plan, "runs-on" ) );
+        Assert.Equal( "${{ needs.prepare.outputs.macos_module_matrix }}", Field( select[ "env" ], "SUITES" ) );
+        Assert.Contains( "github.ref == 'refs/heads/main'", Field( select[ "env" ], "REUSE" ) );
+        Assert.Contains( "needs.native-plan.outputs.pending == 'true'", Field( Jobs[ "module-macos" ], "if" ) );
+        var gate = Commands( Jobs[ "prebuild-quality" ] );
+        Assert.Contains( "true/success/true) test \"$NATIVE_RESULT\" = success", gate );
+        Assert.Contains( "true/success/false|false/skipped/) test \"$NATIVE_RESULT\" = skipped", gate );
+        Assert.Contains( "*) exit 1", gate );
         var strategy = Jobs[ "module-macos" ][ "strategy" ];
         Assert.Equal( "5", Field( strategy, "max-parallel" ) );
         Assert.Equal( "false", Field( strategy, "fail-fast" ) );
-        Assert.Equal( "${{ fromJSON(needs.prepare.outputs.macos_module_matrix) }}", Field( strategy[ "matrix" ], "include" ) );
+        Assert.Equal( "${{ fromJSON(needs.native-plan.outputs.matrix) }}", Field( strategy[ "matrix" ], "include" ) );
     }
 
     // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
@@ -68,7 +79,7 @@ public sealed partial class WorkflowTests
         var native = Assert.Single( steps, step => Field( step, "id" ) == "native" );
         var evidence = Assert.Single( steps, step => Field( step, "id" ) == "evidence" );
         Assert.True( steps.IndexOf( restore ) < steps.IndexOf( native ) && steps.IndexOf( native ) < steps.IndexOf( evidence ) );
-        Assert.Contains( "nativeKey(process.env.MODULE_ID, modules)", Field( native[ "with" ], "script" ) );
+        Assert.Contains( "nativeReceipt(await nativeEnvironment(exec), JSON.parse(process.env.SUITE), modules)", Field( native[ "with" ], "script" ) );
         Assert.Contains( "steps.native.outputs.key", Field( evidence[ "with" ], "key" ) );
         var checkout = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
         Assert.Null( Field( checkout[ "with" ], "submodules" ) );
