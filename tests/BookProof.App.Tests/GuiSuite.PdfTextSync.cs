@@ -18,7 +18,7 @@ internal sealed partial class GuiSuite
             Pump( original.ReplaceDocumentSourceAsync( "original.html", markerless ) );
             var studio = OpenBooks( original, Sample( "revision.epub" ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
-            Pump( () => studio.PdfTextTask );
+            Pump( studio.WhenIdleAsync() );
             Execute( studio, "three-way", "sync-pdf-original", "sync-locked" );
             PlaceCodeCaret( studio, BookSide.Original, "original.html", "Numbers matter", 3 );
             Pump( studio.WhenIdleAsync() );

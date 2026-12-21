@@ -277,7 +277,7 @@ internal sealed partial class GuiSuite
             expander.IsExpanded = true;
             Check( ReferenceEquals( raster, preview.Source ) && calls == 1 && studio.Session.ChangeVersion == version && editor.SelectionLength == 5 );
             Find<Button>( studio, "StudioInspectorPdfNext" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.PdfRenderTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Session.Project.PdfPage == 2 && studio.State is { PdfFocused: false, Mode: WorkMode.Edit, ActivePath: "book.xhtml" } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft );
             Execute( studio, "pdf-night-colors" );
             Check( status.Text!.Contains( "Night colors" ) && AutomationProperties.GetName( preview )!.Contains( "display only" ) );
@@ -334,7 +334,7 @@ internal sealed partial class GuiSuite
             Check( preview.Source is null && status.Text!.Contains( "Preview render failure" ) && Find<Button>( studio, "StudioInspectorPdfRetry" ).IsVisible );
             block = false;
             Find<Button>( studio, "StudioInspectorPdfRetry" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.PdfRenderTask );
+            Pump( studio.WhenIdleAsync() );
             Check( preview.Source is not null && !Find<Button>( studio, "StudioInspectorPdfRetry" ).IsVisible && status.Text!.Contains( "PDF page 2" ) );
             var withoutPdf = new ReviewProject
             {
@@ -409,7 +409,7 @@ internal sealed partial class GuiSuite
             Check( PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 && AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var item = studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single();
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.PdfRenderTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !studio.State.PdfView.NightColors, $"Menu did not disable night (enabled {item.IsEnabled}, effective {item.IsEffectivelyEnabled}): {studio.GlobalStatus.Text}" );
             Check( PdfPixel( ( Bitmap ) image.Source!, 1 ) == SKColors.White,
                 $"Menu left night pixel: {PdfPixel( ( Bitmap ) image.Source!, 1 )}; {studio.GlobalStatus.Text}" );

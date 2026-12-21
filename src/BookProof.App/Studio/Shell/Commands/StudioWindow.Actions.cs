@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
         AttachDocumentTabActions();
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
-        PdfPages.AttachPdfInputEvents();
+        AttachPdfActions();
         AttachWorkspaceShortcuts();
         AttachInlineFormattingShortcuts();
         AttachPasteShortcuts();

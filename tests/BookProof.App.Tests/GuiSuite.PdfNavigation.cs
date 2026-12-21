@@ -434,7 +434,7 @@ internal sealed partial class GuiSuite
             var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
             input.Value = 1;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.PdfRenderTask );
+            Pump( studio.WhenIdleAsync() );
             input.Value = 2;
             Dispatcher.UIThread.RunJobs();
             var obsolete = studio.PdfRenderTask;
