@@ -198,8 +198,9 @@ runtime errors, failed or cross-origin requests, a blank canvas or an unresponsi
 It also uses the browser picker to open a local EPUB, type and undo a draft edit, export the
 committed text as an EPUB download, and reopen it in a fresh workspace. The workflow checks that
 file bytes do not leave the browser, exercises touch input and theme switching, and records a
-separate result for each installed Playwright engine. Engines unavailable on the runner are
-reported as skipped. Chromium records V8 heap and backing-storage use before opening a larger EPUB
+separate result for each installed Playwright engine. An assertion failure on an installed engine fails the job and
+keeps that engine's error in `smoke.json`; an engine the job did not install is recorded as `unavailable` with the
+reason, never as a pass. Chromium records V8 heap and backing-storage use before opening a larger EPUB
 and after its title appears in the workspace. The `smoke.json` artifact records those counters
 and both the compressed and uncompressed fixture sizes.
 
@@ -208,14 +209,16 @@ the command timeout, for the header to darken. Each result records `themeRepaint
 829 failed only in WebKit, which captured the header a fixed 500 ms after the change (#627). Locally,
 Chromium needed 760 to 1,070 ms to paint the dark frame after the reopened EPUB was exported.
 
-The scan workflow (`tests/browser/scan-workflow.mjs`, Chromium) opens `?demo`, runs *Three-way PDF
+The scan workflow (`tests/browser/scan-workflow.mjs`) opens `?demo`, runs *Three-way PDF
 comparison* from the command palette and waits for a rendered page of the demo scan, then renders the
 next and previous page. It opens the sample original without its printed page markers and locks the
 PDF + Original sync group: the original can then follow the next scan page only by the scan's text
 layer (#224), so the original moving shows that the tab read that layer. Replacing the scan with those
 unsaved changes asks for confirmation, and a 120-page synthetic scan at 200 dpi (`scan-fixture.mjs`,
 about 22 MiB) opens in its place. `smoke.json` records the demo's and the large scan's memory and timing
-under `scanRun`.
+under `scanRuns`, one entry per engine. Since #691 the scan workflow and the browser print (#567, `printRuns`)
+run in every installed engine, as the document workflow does: the WebAssembly memory is recorded in each, and
+the V8 heap and backing-storage counters only in Chromium, whose DevTools protocol reports them (`null` elsewhere).
 
 [Build 728](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47077808634/job/144181099963)
 passed the document workflow in Chromium, Firefox and WebKit, plus four viewport checks.
