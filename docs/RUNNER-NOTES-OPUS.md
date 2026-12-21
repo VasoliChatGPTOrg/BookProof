@@ -57,11 +57,15 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     revision), `SelectBackward`, `InEnglishAndSerbian` (three two-language loops), `AcceptVisibleChanges`,
     `SelectInlineText`, `ReadAlphaParagraphInCode`; existing `OpenReviewComparison`, `ClickAt` and
     `ReplaceDemoError` are used where their statements were repeated. No `src` file and no assertion changed.
-  - **Measure.** Allowed test clones 54 blocks / 2677 tokens become 22 / 1068; `src` stays at 0. The diff removes 177
+  - **Measure.** Allowed test clones 54 blocks / 2677 tokens become 22 / 1068; `src` stays at 0. The diff removes 179
     more lines than it adds.
   - **Tooling.** The 27 identical three-statement sites were rewritten with one anchored multi-line substitution that
     requires the same identifier in all three statements, then compiled and reviewed; no semantic refactoring exists
     for extracting a statement sequence at many sites.
+  - **Local checks (976473aae).** Full GUI suite r79 in four shards: 895 of 895 (224, 224, 224, 223), Tesseract hidden
+    and restored. The suite ran before two `using AvaloniaEdit.Editing;` lines, unused after the change, were removed;
+    the tests compile without them in Release with 0 warnings. Style 0; clones 22 / 1068 with no new block. Not run:
+    InspectCode and the cleanup gate on the App tests, which do not work in an isolated solution here.
   - **Residue.** The 22 remaining blocks are fixtures of different modules' tests that happen to match, or spans that
     cross the end of one check and the start of the next.
 
