@@ -49,6 +49,16 @@ public sealed partial class WorkflowTests
         }
     }
 
+    // #675. In #2429 two native jobs never acquired runners when all 44 were queued together.
+    [ Fact ]
+    public void NativeChecksBoundConcurrencyWithoutDroppingModules()
+    {
+        var strategy = Jobs[ "module-macos" ][ "strategy" ];
+        Assert.Equal( "5", Field( strategy, "max-parallel" ) );
+        Assert.Equal( "false", Field( strategy, "fail-fast" ) );
+        Assert.Equal( "${{ fromJSON(needs.prepare.outputs.macos_module_matrix) }}", Field( strategy[ "matrix" ], "include" ) );
+    }
+
     // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
     [ Fact ]
     public void NativeChecksUseTheRegisteredTestHost()

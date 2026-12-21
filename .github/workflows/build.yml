@@ -879,6 +879,8 @@ jobs:
     if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
     strategy:
       fail-fast: false
+      # #675. Keep excess jobs in the matrix until a hosted macOS runner slot frees up.
+      max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.macos_module_matrix) }}
     runs-on: macos-15
