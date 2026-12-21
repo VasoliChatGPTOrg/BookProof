@@ -286,6 +286,43 @@ public sealed class PrintSetupTests
         Assert.False( workspace.PrintPreview.Stale );
     }
 
+    // #702. Moving within one pending chapter changes the target page without restarting pagination.
+    [ AvaloniaFact ]
+    public async Task PendingChapterFollowsTheLatestBlock()
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        const string path = "b.xhtml";
+        var state = host.Session.Workspace;
+        state.ActivePath = path;
+        var view = state.ViewFor( BookSide.Revision, path );
+        view.Position = new( BookSide.Revision, path, "first" );
+        TaskCompletionSource started = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource<PrintArtifacts> pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var chapters = 0;
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            var render = pending.Task.WaitAsync( token );
+            if ( snapshot.ReadingOrder.Length != 1 )
+                return render;
+            chapters ++;
+            started.TrySetResult();
+            return render;
+        };
+
+        workspace.QueuePrintPreview();
+        await started.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        view.Position = new( BookSide.Revision, path, "latest" );
+        workspace.QueuePrintPreview();
+        pending.SetResult( new( [ 1 ], [], 2, 100, 100, PreviewSheets( 2 ), [], [] )
+        {
+            PageSources = [ [ new( path, "first" ) ], [ new( path, "latest" ) ] ]
+        } );
+        await workspace.PrintPreviewTask;
+        Assert.Equal( 1, chapters );
+        Assert.Equal( 1, workspace.PrintPreview.View.Page );
+    }
+
     private async Task<PreviewHost> LongBookHostAsync()
     {
         LoadPrintStyles();

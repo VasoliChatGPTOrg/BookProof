@@ -133,6 +133,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         var source = PrintSourceStamp();
         var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
         var editor = EditorPosition( session );
+        var pendingChapter = _priority.IsRunning && _requested?.Path == editor?.Path;
         var moved = editor != _editorPosition || source.Book != _printPreviewSource.Book;
         _editorPosition = editor;
         if ( moved )
@@ -148,7 +149,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                 _priority.Cancel();
                 PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );
             }
-            else if ( _refreshRange is { } refresh )
+            else if ( !pendingChapter && _refreshRange is { } refresh )
             {
                 _ = refresh();
             }
