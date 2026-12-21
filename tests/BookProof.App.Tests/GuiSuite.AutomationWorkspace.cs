@@ -286,12 +286,7 @@ internal sealed partial class GuiSuite
         ClickNamed( studio, "StudioAutomationAddMove" );
         WaitForUi( () => ViewWindows<MoveElementsDialog>( studio ).Any() );
         var dialog = ViewWindows<MoveElementsDialog>( studio ).Single();
-        Find<TextBox>( dialog, "MoveSource" ).Text = "aside p";
-        Find<TextBox>( dialog, "MoveDestination" ).Text = "section#s";
-        // Issue #601 (as in GuiSuite.MoveElements): deliver the queued field edits before the preview. A field edit
-        // that arrives after the preview has finished discards it, and Keep rules then keeps nothing (TD-87, #640).
-        Dispatcher.UIThread.RunJobs();
-        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
+        PreviewMove( dialog, "aside p", "section#s" );
         dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, AutomationText.AutomationStageKeepRules ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         WaitForUi( () => studio.AutomationPlan.Stages.Length == 1 );
         Check( studio.AutomationPlan.Stages.Single() is { Kind: AutomationStageKind.Move, MoveRule: { Source: "aside p", Destination: "section#s" } }
