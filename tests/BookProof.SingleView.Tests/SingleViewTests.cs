@@ -22,8 +22,8 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
 
 #elif BOOKPROOF_WITHOUT_PUBLISHING
     // #662 and #683. Export belongs to the file host and works independently of the readiness dashboard.
-    [ AvaloniaFact( DisplayName = "The edition without Publishing keeps the revision and export command" ) ]
-    public void WithoutPublishing() => _suite.WithoutPublishing();
+    [ AvaloniaFact( DisplayName = "The edition without Publishing keeps the export command and round-trips the revision" ) ]
+    public Task WithoutPublishingAsync() => _suite.WithoutPublishingAsync();
 
 #else
     // #522, #667 and build 1163: single-view heads ship the PeachPDF notices in the app without loading the desktop Print module.
