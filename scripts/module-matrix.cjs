@@ -165,6 +165,7 @@ function render(modules) {
     uses: ./.github/workflows/module.yml
     with:
       module: \${{ matrix.module }}
+      rebuild_modules: \${{ inputs.rebuild_modules || false }}
       upstream_pattern: \${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: \${{ secrets.QODANA_TOKEN }}

@@ -89,60 +89,43 @@ const results = [
     await visit('phone', { ...devices['Pixel 7'] })
 ];
 const requestedEngines = new Set((process.env.BOOKPROOF_BROWSER_ENGINES ?? 'chromium').split(' '));
-const documentRuns = [];
-for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
-    if (!requestedEngines.has(engine)) {
-        documentRuns.push({ engine, status: 'skipped', reason: 'Playwright engine unavailable or not selected' });
-        console.log(`SKIP ${engine}: Playwright engine unavailable or not selected`);
-        continue;
+/** Runs one workflow in every requested engine, recording an unavailable, passed or failed run for each. */
+async function inEveryEngine(workflow, exercise) {
+    const runs = [];
+    for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
+        const label = workflow ? `${engine} ${workflow}` : engine;
+        if (!requestedEngines.has(engine)) {
+            const reason = `not installed by this job (BOOKPROOF_BROWSER_ENGINES=${[...requestedEngines].join(' ')})`;
+            runs.push({ engine, status: 'unavailable', reason });
+            console.log(`UNAVAILABLE ${label}: ${reason}`);
+            continue;
+        }
+        let browser;
+        try {
+            browser = await type.launch();
+            const result = await exercise(browser, engine);
+            runs.push({ status: 'passed', ...result });
+            console.log(`PASS ${label}: ${JSON.stringify(result)}`);
+        } catch (error) {
+            failures.push(`${label}: ${error.stack ?? error}`);
+            // #691: an assertion failure on an installed engine fails the job and keeps that engine's own diagnostics.
+            runs.push({ engine, status: 'failed', error: String(error.message ?? error) });
+        } finally {
+            await browser?.close();
+        }
     }
-    let browser;
-    try {
-        browser = await type.launch();
-        const result = await exerciseDocuments(browser, engine, `${origin}${BASE}`, shots);
-        documentRuns.push({ status: 'passed', ...result });
-        console.log(`PASS ${engine}: ${JSON.stringify(result)}`);
-    } catch (error) {
-        failures.push(`${engine}: ${error.stack ?? error}`);
-        documentRuns.push({ engine, status: 'failed' });
-    } finally {
-        await browser?.close();
-    }
+    return runs;
 }
-// Issue #572: the scan workflow (three-way comparison, text layer, large-scan memory) is verified in Chromium, whose
-// DevTools protocol reports the heap counters; other engines are recorded as not covered rather than as passed.
-let scanRun = { engine: 'chromium', status: 'skipped', reason: 'Chromium unavailable or not selected' };
-if (requestedEngines.has('chromium')) {
-    let browser;
-    try {
-        browser = await chromium.launch();
-        const samples = fileURLToPath(new URL('../../samples/', import.meta.url));
-        scanRun = { status: 'passed', ...await exerciseScan(browser, 'chromium', `${origin}${BASE}`, shots, samples) };
-        console.log(`PASS chromium scan: ${JSON.stringify(scanRun)}`);
-    } catch (error) {
-        failures.push(`chromium scan: ${error.stack ?? error}`);
-        scanRun = { engine: 'chromium', status: 'failed' };
-    } finally {
-        await browser?.close();
-    }
-}
-// Issue #567: the browser head prints; Export PDF must download a PDF the engine laid out in the tab (Chromium only, as the scan run).
-let printRun = { engine: 'chromium', status: 'skipped', reason: 'Chromium unavailable or not selected' };
-if (requestedEngines.has('chromium')) {
-    let browser;
-    try {
-        browser = await chromium.launch();
-        printRun = { status: 'passed', ...await exercisePrint(browser, 'chromium', `${origin}${BASE}`, shots) };
-        console.log(`PASS chromium print: ${JSON.stringify(printRun)}`);
-    } catch (error) {
-        failures.push(`chromium print: ${error.stack ?? error}`);
-        printRun = { engine: 'chromium', status: 'failed' };
-    } finally {
-        await browser?.close();
-    }
-}
+
+const documentRuns = await inEveryEngine('', (browser, engine) => exerciseDocuments(browser, engine, `${origin}${BASE}`, shots));
+// Issue #572: the scan workflow (three-way comparison, text layer, large-scan memory); #691 runs it in every installed
+// engine. The WebAssembly memory is read in each; only Chromium's DevTools protocol adds the V8 heap counters.
+const samples = fileURLToPath(new URL('../../samples/', import.meta.url));
+const scanRuns = await inEveryEngine('scan', (browser, engine) => exerciseScan(browser, engine, `${origin}${BASE}`, shots, samples));
+// Issue #567: the browser head prints; Export PDF must download a PDF the engine laid out in the tab (#691: every engine).
+const printRuns = await inEveryEngine('print', (browser, engine) => exercisePrint(browser, engine, `${origin}${BASE}`, shots));
 server.close();
-await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, scanRun, printRun, failures }, null, 2));
+await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, scanRuns, printRuns, failures }, null, 2));
 for (const failure of failures) console.error('FAIL ' + failure);
 console.log(`${results.length} browser layouts visited; ${failures.length} failures.`);
 process.exit(failures.length ? 1 : 0);

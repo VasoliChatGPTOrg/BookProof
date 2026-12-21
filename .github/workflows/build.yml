@@ -16,6 +16,10 @@ on:
         description: With run_integration, verify packages and keep artifacts without publishing a release, preview or Pages
         type: boolean
         default: true
+      rebuild_modules:
+        description: Rebuild all module packages and rerun enabled contract and macOS tests without reusing verification results
+        type: boolean
+        default: false
       full_cleanup_review:
         description: Generate a Full Cleanup review patch only
         type: boolean
@@ -123,6 +127,7 @@ jobs:
         with:
           script: require('./scripts/module-plan.cjs').prepare(core)
       - name: Restore previously inspected archives
+        if: ${{ !inputs.rebuild_modules }}
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/module-cache/*.nupkg*
@@ -198,6 +203,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -241,6 +247,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -284,6 +291,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -327,6 +335,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -370,6 +379,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -413,6 +423,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -456,6 +467,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -499,6 +511,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -542,6 +555,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -585,6 +599,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
       upstream_pattern: ${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -687,7 +702,9 @@ jobs:
           dotnet-version: '11.0.100'
       - name: Run .NET build policy tests
         if: ${{ !cancelled() }}
-        run: dotnet test tests/BookProof.Build.Tests -c Release --results-directory artifacts/build-policy
+        run: >-
+          dotnet test tests/BookProof.Build.Tests -c Release --results-directory artifacts/build-policy
+          --filter 'FullyQualifiedName!=Vipl.BookProof.Build.Tests.ProjectPolicyTests.NativeReleasesMatchTheDesktopRestore'
       - name: Retain build policy test results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -731,6 +748,7 @@ jobs:
             core.setOutput('key', evidenceKey(JSON.parse(process.env.CONTRACT), modules));
       - name: Restore exact verified contract-test evidence
         id: contract-cache
+        if: ${{ !inputs.rebuild_modules }}
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/contract-reports/${{ matrix.contract.id }}
@@ -897,7 +915,7 @@ jobs:
         uses: actions/github-script@v9
         env:
           SUITES: ${{ needs.prepare.outputs.macos_module_matrix }}
-          REUSE: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+          REUSE: ${{ !inputs.rebuild_modules && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         with:
           script: |
             const {nativeEnvironment, nativePlan} = require('./.github/actions/verification-summary/contracts.cjs');
@@ -946,6 +964,7 @@ jobs:
             core.setOutput('key', nativeReceipt(await nativeEnvironment(exec), JSON.parse(process.env.SUITE), modules));
       - name: Restore verified native module test evidence
         id: evidence
+        if: ${{ !inputs.rebuild_modules }}
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/module-macos.pass
@@ -1055,6 +1074,12 @@ jobs:
       - name: Build the solution
         id: build
         run: dotnet build "${{ needs.prepare.outputs.solution }}" -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Verify resolved desktop native versions
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.Build.Tests
+          test: Vipl.BookProof.Build.Tests.ProjectPolicyTests.NativeReleasesMatchTheDesktopRestore
       # The single-view projects stay out of the solution, so that each desktop source is inspected once (TD-45).
       - name: Build the single-view checks
         id: single-view-build

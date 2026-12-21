@@ -106,10 +106,11 @@ async function chooseSourceFile(page, menu, name, mimeType, buffer) {
     await picker.setFiles({ name, mimeType, buffer });
 }
 
-/** The tab's memory: the WebAssembly linear memory, which only grows, and Chromium's V8 heap counters. */
+/** The tab's memory: the WebAssembly linear memory, which only grows, and, in Chromium, V8's heap counters (#691: null elsewhere). */
 async function memory(page, cdp) {
     const wasm = await page.evaluate(() => globalThis.getDotnetRuntime?.(0)?.Module?.HEAPU8?.length ?? null);
     assert.ok(Number.isFinite(wasm), 'The .NET runtime did not expose its WebAssembly memory');
+    if (!cdp) return { wasm: Math.round(wasm / MIB), heap: null, backingStorage: null };
     const { usedSize, backingStorageSize } = await cdp.send('Runtime.getHeapUsage');
     return { wasm: Math.round(wasm / MIB), heap: Math.round(usedSize / MIB), backingStorage: Math.round(backingStorageSize / MIB) };
 }
@@ -122,7 +123,8 @@ export async function exerciseScan(browser, engine, url, shots, samples) {
         delete globalThis.showSaveFilePicker;
     });
     const page = await context.newPage();
-    const cdp = await context.newCDPSession(page);
+    // Only Chromium speaks the DevTools protocol (#691).
+    const cdp = engine === 'chromium' ? await context.newCDPSession(page) : null;
     const errors = [];
     const uploads = [];
     const baseOrigin = new URL(url).origin;
@@ -203,7 +205,7 @@ export async function exerciseScan(browser, engine, url, shots, samples) {
         }
         throw error;
     } finally {
-        await cdp.detach();
+        await cdp?.detach();
         await context.close();
     }
 }

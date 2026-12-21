@@ -5,6 +5,9 @@ on:
       module:
         required: true
         type: string
+      rebuild_modules:
+        type: boolean
+        default: false
       upstream_pattern:
         type: string
         default: ''
@@ -51,6 +54,7 @@ jobs:
         with:
           script: require('./scripts/module-worker.cjs').current().key(core)
       - name: Restore this module's package and receipt
+        if: ${{ !inputs.rebuild_modules }}
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/module-cache
