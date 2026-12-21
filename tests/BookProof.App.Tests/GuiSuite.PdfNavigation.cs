@@ -262,7 +262,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "sync-manual" );
-            var code = FocusCodeAt( studio, BookSide.Original, "original.html", "Numbers matter", 3 );
+            FocusCodeAt( studio, BookSide.Original, "original.html", "Numbers matter", 3 );
             Pump( studio.FollowLivePdfAsync( false ) );
             var details = Find<TextBlock>( studio, "StudioPdfMapping" );
             Check( details.Text!.Contains( "EPUB p. 3" ), details.Text! );

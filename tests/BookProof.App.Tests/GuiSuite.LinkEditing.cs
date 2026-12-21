@@ -72,7 +72,7 @@ internal sealed partial class GuiSuite
                         code.Text = expected;
                         break;
                     case "target":
-                        var target = AppendToDraft( studio, "second.xhtml", "<!-- target changed -->" );
+                        AppendToDraft( studio, "second.xhtml", "<!-- target changed -->" );
                         break;
                     case "profile":
                         AllowAttribute( studio, "data-link-test" );
@@ -202,7 +202,7 @@ internal sealed partial class GuiSuite
 
     // Shared by the content command checks: a command refused by the restricted profile leaves the draft as it was, and the earlier
     // profile then returns. One owner for the three steps (same gate and owner request as above).
-    private void RestrictedCommandKeepsDraft( StudioWindow studio, string command, SourceBuffer buffer, string before, ValidationProfile profile )
+    private static void RestrictedCommandKeepsDraft( StudioWindow studio, string command, SourceBuffer buffer, string before, ValidationProfile profile )
     {
         Execute( studio, command );
         Check( buffer.Draft == before );
@@ -211,7 +211,7 @@ internal sealed partial class GuiSuite
 
     // Shared by the content command checks: a command run on the link book, with the revision draft it left and its parsed markup.
     // One owner for the steps (same gate and owner request as above).
-    private ( SourceBuffer Buffer, string Draft, XDocument Xml ) ExecuteOnLinkBook( StudioWindow studio, string command )
+    private static ( SourceBuffer Buffer, string Draft, XDocument Xml ) ExecuteOnLinkBook( StudioWindow studio, string command )
     {
         Execute( studio, command );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -228,7 +228,7 @@ internal sealed partial class GuiSuite
 
     // Shared by the content command checks: undo returns the created draft and redo, shown in Split, the updated one. One owner for
     // the four steps (same gate and owner request as above).
-    private void UndoThenRedoInSplit( StudioWindow studio, SourceBuffer buffer, string created, string updated )
+    private static void UndoThenRedoInSplit( StudioWindow studio, SourceBuffer buffer, string created, string updated )
     {
         Execute( studio, "undo" );
         Check( buffer.Draft == created );

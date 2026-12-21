@@ -521,7 +521,7 @@ internal sealed partial class GuiSuite
         Test( "The Source Word Wrap command changes visual rows without changing the draft, caret, history, flow or scope",
             () =>
         {
-            var ( studio, book ) = OpenEditNavigationRevision();
+            var ( studio, _ ) = OpenEditNavigationRevision();
             var state = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             state.SourceFolding = true;
             state.SourceIndentationGuides = true;
@@ -540,7 +540,7 @@ internal sealed partial class GuiSuite
             var wrap = studio.Commands[ "source-word-wrap" ].OfType<ToggleButton>().Single();
             Check( wrap is { IsEnabled: true, IsChecked: false } && !editor.WordWrap );
             wrap.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             studio.UpdateLayout();
             editor.TextArea.TextView.EnsureVisualLines();
             Check( wrap.IsChecked == true && editor.WordWrap && editor.TextArea.TextView.VisualLines.Any( line => line.TextLines.Count > 1 ) );
@@ -889,7 +889,7 @@ internal sealed partial class GuiSuite
         Test( "Source navigation local references open current target drafts across tabs and protect originals and external resources",
             () =>
         {
-            var ( studio, original, book, bytes ) = OpenNavigationPair();
+            var ( studio, original, _, bytes ) = OpenNavigationPair();
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Execute( studio, "view-code" );
             var target = RewriteDraft( studio, "second.xhtml", "<body>", "<body>\n<p>Unsaved new prefix</p>" );

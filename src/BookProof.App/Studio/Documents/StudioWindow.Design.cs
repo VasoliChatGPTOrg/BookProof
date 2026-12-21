@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         public Control CodeEditor( SourceBuffer buffer ) => window.CodeView.Render( buffer );
 
 #if BOOKPROOF_REFERENCES
-        public IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => window.ReferenceMarks( buffer );
+        IReadOnlyList<SourceMark> IDesignSurfaceHost.SourceMarks( SourceBuffer buffer ) => window.ReferenceMarks( buffer );
 #endif
 
         public TextBlock CodeBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer );

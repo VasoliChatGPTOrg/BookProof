@@ -120,7 +120,7 @@ internal sealed partial class GuiSuite
         Test( "Document states expose active sources read-only roles and dirty invalid drafts without changing inputs or losing selection",
             () =>
         {
-            var ( studio, original, revision, bytes ) = OpenNavigationPair();
+            var ( studio, original, _, bytes ) = OpenNavigationPair();
             ShowOriginalBookInCode( studio );
             Execute( studio, "view-code" );
             studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].TextArea.Focus();
@@ -295,7 +295,7 @@ internal sealed partial class GuiSuite
             var flow = studio.State.Flow;
             Check( Option( "ignore-whitespace" ).IsChecked && Option( "ignore-soft-hyphens" ).IsChecked && !Option( "include-hidden" ).IsChecked && Option( "ignore-soft-hyphens" ).ToggleType == MenuItemToggleType.CheckBox );
             Option( "ignore-soft-hyphens" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( Find<MenuItem>( studio, "StudioComparisonOptions" ).Header!.ToString()!.Contains( "Custom" ) );
             Check( !studio.Session.Project.Options.IgnoreSoftHyphens && !Option( "ignore-soft-hyphens" ).IsChecked && list.ItemCount > 0 );
             Execute( studio, "ignore-soft-hyphens" );
@@ -479,7 +479,7 @@ internal sealed partial class GuiSuite
         Test( "Workspace layouts preserve valid and invalid drafts selections source views and custom panel slots",
             () =>
         {
-            var ( studio, original, book, bytes ) = OpenNavigationPair();
+            var ( studio, original, _, bytes ) = OpenNavigationPair();
             ShowOriginalBookInCode( studio );
             Execute( studio, "view-split" );
             var buffer = AppendToDraft( studio, "book.xhtml", "<!-- layout draft -->" );

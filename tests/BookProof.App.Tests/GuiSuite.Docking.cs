@@ -8,7 +8,7 @@ internal sealed partial class GuiSuite
 {
     // Shared by the floating tool checks: the order of the tool tabs by their ids. One owner, required by the duplicate-code gate
     // (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
-    private static string?[] ToolTabOrder( TabControl tabs ) => tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).ToArray();
+    private static string?[] ToolTabOrder( TabControl tabs ) => [ .. tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ) ];
 
     private void Docking()
     {
@@ -318,7 +318,7 @@ internal sealed partial class GuiSuite
             Check( studio.SearchCommandsFor( "tool:show:source" ).All( match => match.Id != "tool:show:source" ) );
             var move = items.Single( item => Equals( item.Tag, "tool:right:find" ) );
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
             Check( studio.GlobalStatus.Text == UiText.Format( ShellText.Panel, ShellText.FindInEPUB, ShellText.DockRight ) );
             menu.Close();

@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
                 <p id="before-widget">Text before the widget.</p>
                 <widget id="book-widget" data-proof="preserve">Unrendered widget content</widget>
                 """;
-            var ( studio, source ) = OpenDesignWithBody( path, markup );
+            var ( studio, _ ) = OpenDesignWithBody( path, markup );
             var buffer = studio.Session.Open( BookSide.Revision, path );
             var other = WriteDraft( studio, "nav.xhtml", "<html" );
             var paragraph = DesignParagraphWithId( studio, "before-widget" );
