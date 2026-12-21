@@ -96,23 +96,16 @@ test('publish writes the platform manifest and summarizes the verified target', 
     const input = {...registry, workspaces: {}, functional_owners: {Core: [core.id]}};
     await writeFile('build/modules.json', JSON.stringify(input));
     await writeFile('.bookproof/modules/feed/core.nupkg', 'locked package bytes');
-    // #675. Windows reserializes the same verified Linux lock with CRLF during restore.
-    const original = JSON.stringify(lock, null, 2);
-    await mkdir('.bookproof/incoming');
-    await writeFile('.bookproof/incoming/composition.lock.json', original);
-    await writeFile('.bookproof/modules/composition.lock.json', original.replaceAll('\n', '\r\n'));
+    await writeFile('.bookproof/modules/composition.lock.json', JSON.stringify(lock));
     await writeFile('src/BookProof.App/obj/project.assets.json', '\uFEFF' + JSON.stringify(assets));
     const summary = {addHeading() { return this; }, addTable(rows) { this.rows = rows; return this; }, async write() {}};
     const exec = {getExecOutput: async tool => ({stdout: tool === 'git' ? 'b'.repeat(40) : '11.0.100'})};
-    const record = () => publish({core: {summary}, exec}, {PLATFORM: 'App', RUNTIME: 'win-x64', BUILD_VERSION: '1.2.3'});
-    await record();
+    await publish({core: {summary}, exec}, {PLATFORM: 'App', RUNTIME: 'win-x64', BUILD_VERSION: '1.2.3'});
     const output = JSON.parse(await readFile('artifacts/composition/BookProof-Full-win-x64.json'));
     assert.deepEqual(output.modules, [core]);
     assert.equal(output.commit, 'b'.repeat(40));
-    assert.equal(output.composition_sha256, hash('sha256', original));
+    assert.equal(output.composition_sha256, hash('sha256', JSON.stringify(lock)));
     assert.deepEqual(summary.rows[1], ['net11.0/win-x64', '1']);
-    await writeFile('.bookproof/incoming/composition.lock.json', JSON.stringify({...lock, schema: 99}));
-    await assert.rejects(record, /Composition lock changed/);
   } finally {
     process.chdir(cwd);
   }

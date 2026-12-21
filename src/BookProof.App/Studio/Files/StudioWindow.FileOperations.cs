@@ -21,12 +21,6 @@ public sealed partial class StudioWindow
 
     private SessionScope<EditingSession>? SessionParticipants => _observation?.Participants;
 
-    /// <summary>
-    /// What the window features keep for the document in view (#648, #661). A feature registers its view in its own
-    /// registration method; a window operation that a view resets states that method in its session policy.
-    /// </summary>
-    private SessionViews SessionViews => field ??= new( () => _observation );
-
     private readonly InputGate _inputGate = new();
 
     private static readonly FileCommandRules FileRules = new();
@@ -36,19 +30,27 @@ public sealed partial class StudioWindow
     private bool FileWriteInProgress => _fileWrites.InProgress;
 
     /// <summary>
-    /// Give registered modules a fresh scope for this view of the session and every window feature a fresh view of it
-    /// (#648, #661). The features register their views themselves, so this owner names none of them; it resets only the
-    /// file writes it owns. Window-owned operations reset in a registered view or in <see cref="RetireLiveWorkspace"/>
-    /// under the TD-81 lifecycle check (#634).
+    /// Give registered modules a fresh scope for this view of the session (#648). Window-owned operations
+    /// still reset here or in <see cref="RetireLiveWorkspace"/> under the TD-81 lifecycle check (#634).
     /// </summary>
     private void ObserveFileSession()
     {
         StopObservingFileSession();
-        var observation = new SessionObservation( Session, _runtime.OpenSession, DispatchSessionChange,
+        _observation = new( Session, _runtime.OpenSession, DispatchSessionChange,
             session => !_closed && ReferenceEquals( Session, session ), _ => RefreshSession() );
-        _observation = observation;
+        ObserveDraftStyles();
         _fileWrites.ClearFailures();
-        SessionViews.OpenIn( observation );
+        _analysis.Clear();
+        ObserveDraftReview();
+        StopLiveProofing();
+        CancelSourceWork();
+        ResetFindForSession();
+        ResetAutomationPanel();
+        DisposeSynchronization();
+        ClearResourceInspection();
+#if BOOKPROOF_REFERENCES
+        ForgetReferenceMarks();
+#endif
     }
 
     private void StopObservingFileSession()

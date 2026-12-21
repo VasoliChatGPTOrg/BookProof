@@ -8,7 +8,6 @@ public sealed partial class StudioWindow
 
     private void RegisterProofingSettings()
     {
-        SessionViews.Add( StopLiveProofing );
         ContentRefreshing += UpdateProofingFilterContext;
         ContentControlsChanged += UpdateProofingCounter;
         ProofingSettingsCommands commands = new( () => ActiveProofing, () => FileWriteInProgress, InlineFormattingUnavailable, UiText.Lookup );

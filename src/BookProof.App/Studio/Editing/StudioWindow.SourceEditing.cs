@@ -90,7 +90,6 @@ public sealed partial class StudioWindow
 
     private void RegisterSourceCommands()
     {
-        SessionViews.Add( CancelSourceWork );
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
         languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, DetectLanguageAsync );

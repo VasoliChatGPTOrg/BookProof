@@ -122,7 +122,6 @@ public sealed partial class StudioWindow
 
     private void RegisterComparisonCommands()
     {
-        SessionViews.Add( ObserveDraftReview );
         ReviewActions.Register( _commandRouter );
         RegisterComparisonTools();
         CorrectionPanel.DescribeMergeDirections( Commands );

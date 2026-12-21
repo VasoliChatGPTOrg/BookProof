@@ -156,9 +156,6 @@ function render(modules) {
       fail-fast: false
       matrix:
         include: \${{ ${include} }}
-    permissions:
-      contents: read
-      security-events: read
     concurrency:
       group: module-\${{ matrix.module }}-\${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false

@@ -97,33 +97,3 @@ test('Retention uses the runner token, previews pushes and honors manual selecti
     assert.ok(workflow.includes(setting), setting);
   }
 });
-
-// #675. A newer partial build must never evict the last usable application or an in-flight input.
-test('Keep complete downloads and the exact checks consumed by active and retained applications', () => {
-  const {protectDownloads} = require('./retention.cjs');
-  const app = (id, source, changes) => run(id, {path: '.github/workflows/applications.yml',
-    workflow_id: 33, display_title: 'BookProof applications · main ' + source, ...changes});
-  const runs = [run(1), run(2), run(3), run(4), app(10, 1), app(11, 2), app(12, 3, {status: 'in_progress'})];
-  const artifacts = [10, 11].flatMap(id => [...require('../../../build/desktop-runtimes.json'), 'android-apk',
-    'ios-simulator-app', 'browser', 'Full-release-composition'].map(name => ({
-    name: 'BookProof-' + name, size_in_bytes: 1024, workflow_run: {id}, expired: id === 11 && name === 'linux-x64'
-  })));
-  const keep = new Set();
-  protectDownloads(runs, artifacts, keep);
-  assert.deepEqual([...keep].sort((a,b) => a-b), [1, 3, 10]);
-  artifacts.forEach(file => { file.expired = false; });
-  keep.clear();
-  protectDownloads(runs, artifacts, keep);
-  assert.deepEqual([...keep].sort((a,b) => a-b), [2, 3, 11]);
-});
-
-// #675. The first split build can fail before the new download shelf exists.
-test('Keep legacy downloads and a verified fallback across a newer checks-only success', () => {
-  const files = [...require('./downloads.cjs').targets, 'Full-release-composition'].map(name => ({
-    workflow_run: {id: 1}, size_in_bytes: 200, name: 'BookProof-' + (name === 'browser' ? '0.3.0.1-browser' : name)
-  }));
-  files.push({workflow_run: {id: 2}, size_in_bytes: 300, name: 'BookProof-win-x64-verified'});
-  const keep = new Set();
-  require('./retention.cjs').protectDownloads([run(1), run(2, {conclusion: 'failure'}), run(3)], files, keep);
-  assert.deepEqual([...keep], [1, 2]);
-});

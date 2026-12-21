@@ -155,7 +155,6 @@ public sealed partial class StudioWindow
 
     private void RegisterFindCommands()
     {
-        SessionViews.Add( ResetFindForSession );
         ReplacementWorkflow editing = new( () => _closed ? null : Replacements,
             ReplacementQueryAsync,
             () => _findPanel.Replacement,

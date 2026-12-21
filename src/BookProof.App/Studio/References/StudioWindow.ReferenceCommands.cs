@@ -5,7 +5,6 @@ public sealed partial class StudioWindow
     // TD-85 and #659. Keep provider registration optional and preserve the original order of the offline commands.
     partial void RegisterReferenceCommands()
     {
-        SessionViews.Add( ForgetReferenceMarks );
         ReferenceCommandBindings references = new( () => _closed ? null : Session, ContentEditingUnavailable,
             PdfUnavailable, () => PdfFocused, OperatingSystem.IsBrowser(), UiText.Lookup );
         references.RegisterLibrary( _commandRouter.Register, ImportReferencesAsync, AddCitationAsync, LinkExistingCitationAsync );

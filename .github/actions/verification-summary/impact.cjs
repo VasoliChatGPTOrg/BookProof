@@ -7,8 +7,6 @@ const {mkdirSync, readFileSync, writeFileSync} = require('node:fs');
 const {posix: path} = require('node:path');
 const {isDeepStrictEqual} = require('node:util');
 
-const {editionModules} = require('./product.cjs');
-
 const baseline = '.bookproof/last-composition.json';
 const versions = modules => Object.fromEntries(modules.map(m => [m.id, m.version]));
 
@@ -62,24 +60,12 @@ function readBaseline(file) {
   return {};
 }
 
-// #665. Host inputs have one shared digest. Retired packages have no current membership.
-function affectedProducts(result, hostChanged, registry) {
-  const products = ['Desktop', 'Browser', 'Android', 'iOS', 'Reading.Contracts'];
-  if (hostChanged || result.removed.length) return products;
-  const changed = new Set([...result.roots, ...result.downstream]);
-  const full = editionModules('Desktop', registry);
-  if ([...changed].some(id => !full.has(id))) return products;
-  return products.filter(platform => !editionModules(platform, registry).isDisjointFrom(changed));
-}
-
 async function compare(core, plan) {
   const previous = readBaseline(baseline);
   const index = execFileSync('git', ['ls-files', '-s', '-z'], {encoding: 'utf8', maxBuffer: 16777216});
   const current = snapshot(plan, process.env.GITHUB_SHA, index);
   core.setOutput('snapshot', current);
   const result = changes(plan, current, previous);
-  const affected = affectedProducts(result, current.integration !== previous.integration,
-    require('../../../build/modules.json'));
   const summary = core.summary.addHeading('Changes since the last verified package composition', 3)
     .addRaw(previous.commit ? 'Compared with ' + previous.commit + '.' : 'No previous composition available. All versions are candidates.', true)
     .addRaw('The cache and tested dependency hashes determine actual reuse. This comparison never skips verification.', true);
@@ -91,7 +77,6 @@ async function compare(core, plan) {
   }
   rows.push(['Unchanged package versions', result.unchanged + '/' + plan.modules.length, ''],
     ['Product integration inputs', result.integration ? 'Changed' : 'Unchanged', '']);
-  rows.push(['Potentially affected products', String(affected.length), affected.join(', ') || 'None']);
   await summary.addTable(rows).write();
 }
 
@@ -103,4 +88,4 @@ function record(current, lock, sha, file = baseline) {
   writeFileSync(file, JSON.stringify(current) + '\n');
 }
 
-module.exports = {snapshot, changes, affectedProducts, compare, readBaseline, record};
+module.exports = {snapshot, changes, compare, readBaseline, record};

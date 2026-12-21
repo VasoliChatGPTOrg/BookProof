@@ -60,48 +60,6 @@ async function existing(request, parameters) {
   }
 }
 
-// #675. A green check or a Windows fallback cannot replace a complete set of downloads.
-// Keep the exact source run too, including while the applications workflow is still consuming it.
-function protectDownloads(runs, artifacts, keep) {
-  const available = new Map();
-  for (const file of artifacts) {
-    const id = file.workflow_run?.id;
-    if (!id || file.expired || !file.size_in_bytes) continue;
-    if (!available.has(id)) available.set(id, new Set());
-    available.get(id).add(file.name);
-  }
-  const required = [...require('./downloads.cjs').targets, 'Full-release-composition'];
-  const main = runs.filter(run => run.head_branch === 'main');
-  const applications = main.filter(run => run.path === '.github/workflows/applications.yml');
-  const completed = applications.filter(run => run.conclusion === 'success' &&
-    required.every(name => available.get(run.id)?.has('BookProof-' + name)));
-  const latest = completed.sort((a, b) => b.run_number - a.run_number)[0];
-  if (latest) keep.add(latest.id);
-  else {
-    // During migration, keep the last integrated build and the newest verified Windows fallback.
-    const builds = main.filter(run => run.path === '.github/workflows/build.yml')
-      .sort((a, b) => b.run_number - a.run_number);
-    const integrated = builds.find(run => {
-      const names = available.get(run.id);
-      return names && required.every(name => name === 'browser'
-        ? [...names].some(file => /^BookProof-[0-9.]+-browser$/.test(file))
-        : names.has('BookProof-' + name));
-    });
-    const windows = builds.find(run => available.get(run.id)?.has('BookProof-win-x64-verified') ||
-      available.get(run.id)?.has('BookProof-win-x64'));
-    for (const build of [integrated, windows]) if (build) keep.add(build.id);
-  }
-  const parents = new Set(applications.filter(run => run.status !== 'completed' || keep.has(run.id))
-    .map(run => Number(run.display_title?.match(/· main (\d+)\b/)?.[1])).filter(Boolean));
-  for (const run of main) {
-    if (run.path !== '.github/workflows/build.yml') continue;
-    if (parents.has(run.run_number)) keep.add(run.id);
-    // Allow a completed push to reach the workflow_run queue before any concurrent cleanup.
-    if (['push', 'workflow_dispatch'].includes(run.event) && run.conclusion === 'success' &&
-        Date.now() - Date.parse(run.updated_at) < 3600000) keep.add(run.id);
-  }
-}
-
 async function clean({github, context, core}, apply, extra, pause = delay) {
   const keep = protectedIds(context.runId, extra);
   const active = activeWorkflows();
@@ -125,8 +83,6 @@ async function clean({github, context, core}, apply, extra, pause = delay) {
     rows.push([label, String(eligible), String(deleted)]);
   }
 
-  const artifacts = await list(actions.listArtifactsForRepo);
-  protectDownloads([...runs.values()], artifacts, keep);
   const expired = candidates([...runs.values()], keep, active).map(run => [{run_id: run.id}, run]);
   await remove('Runs', expired, actions.deleteWorkflowRun, async (args, run) => {
     const current = apply ? await existing(actions.getWorkflowRun, args) : run;
@@ -134,6 +90,7 @@ async function clean({github, context, core}, apply, extra, pause = delay) {
       current.run_attempt === run.run_attempt && !marked(current, keep);
   });
 
+  const artifacts = await list(actions.listArtifactsForRepo);
   await remove('Artifacts', artifacts.map(item => [{artifact_id: item.id}, item]), actions.deleteArtifact, async (_, item) => {
     const run_id = item.workflow_run?.id;
     return run_id && !keep.has(run_id) && !runs.has(run_id) &&
@@ -148,4 +105,4 @@ async function clean({github, context, core}, apply, extra, pause = delay) {
   await core.summary.addHeading(apply ? 'CI retention' : 'CI retention preview', 2).addTable(rows).write();
 }
 
-module.exports = {protectDownloads, activeWorkflows, protectedIds, candidates, oldReleases, clean};
+module.exports = {activeWorkflows, protectedIds, candidates, oldReleases, clean};

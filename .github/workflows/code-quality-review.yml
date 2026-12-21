@@ -107,7 +107,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read
       security-events: write
     steps:
       - uses: actions/checkout@v7
@@ -118,9 +117,6 @@ jobs:
         with:
           dotnet-version: '11.0.100'
       - uses: github/codeql-action/init@v4
-        # Manual C# compilation requires the full database. Skip the incompatible overlay probe.
-        env:
-          CODEQL_OVERLAY_DATABASE_MODE: none
         with:
           languages: csharp
           build-mode: manual

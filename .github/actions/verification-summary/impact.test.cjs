@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {join} = require('node:path');
 const {tmpdir} = require('node:os');
-const {snapshot, changes, affectedProducts, record, readBaseline} = require('./impact.cjs');
+const {snapshot, changes, record, readBaseline} = require('./impact.cjs');
 
 const sha = 'a'.repeat(40);
 const entry = (id, dependencies = []) => ({id, version: '1', project: 'src/' + id + '/app.csproj',
@@ -65,28 +65,4 @@ test('malformed cache entries cannot replace a verified composition', t => {
   assert.throws(() => record(previous, {...lock, modules: [...lock.modules, lock.modules[0]]}, sha, file), /Incomplete/);
   assert.throws(() => record(previous, {...lock, modules: lock.modules.map(m => ({...m, version: '2'}))}, sha, file), /Incomplete/);
   assert.deepEqual(readBaseline(file), previous);
-});
-
-// #665 and #675. Use the same edition membership as the package manifest checks.
-test('package changes reach only products that ship the changed module or a changed dependent', () => {
-  const registry = require('../../../build/modules.json');
-  const impact = (roots, downstream = []) => affectedProducts({roots, downstream, removed: []}, false, registry);
-  const desktop = 'BookProof.Module.Zotero.Desktop';
-  assert.deepEqual(impact([desktop]), ['Desktop']);
-  assert.deepEqual(impact([desktop], ['BookProof.Module.Print']), ['Desktop', 'Browser']);
-  assert.deepEqual(impact(['BookProof.Module.Review']), ['Desktop', 'Browser', 'Android', 'iOS']);
-  assert.deepEqual(impact(['BookProof.Module.Core']), ['Desktop', 'Browser', 'Android', 'iOS', 'Reading.Contracts']);
-  assert.deepEqual(impact([]), []);
-});
-
-// #665. Without trustworthy package membership the comparison must conservatively cover all heads.
-test('host changes, removals, generators and unknown packages retain full impact', () => {
-  const registry = require('../../../build/modules.json');
-  const all = ['Desktop', 'Browser', 'Android', 'iOS', 'Reading.Contracts'];
-  const unchanged = {roots: [], downstream: [], removed: []};
-  assert.deepEqual(affectedProducts(unchanged, true, registry), all);
-  assert.deepEqual(affectedProducts({...unchanged, removed: ['old']}, false, registry), all);
-  for (const id of ['BookProof.Module.Generators', 'unknown']) {
-    assert.deepEqual(affectedProducts({...unchanged, roots: [id]}, false, registry), all);
-  }
 });

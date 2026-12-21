@@ -1,25 +1,15 @@
 # Desktop builds and releases
 
-Every main push runs **BookProof checks** for modules, integration, analyzers,
-desktop GUI tests, web and mobile builds and launch checks. A successful run
-starts **BookProof applications** with the checked commit and its locked
-packages. The second workflow builds the seven desktop downloads, collects the
-tested browser, Android and iOS simulator outputs, then validates all ten
-manifests together. The applications run is the final result for that commit.
-Neither automatic workflow publishes a release. Per branch or tag, the active run finishes and the
+The single Build BookProof workflow runs the desktop/browser and Android/iOS build, Core and headless GUI tests, style and CI checks
+and packaging for Windows x64/ARM64/x86, Linux x64/ARM64 and macOS x64/ARM64.
+All jobs use the same commit. Per branch or tag, the active run finishes and the
 newest pending run picks up accumulated pushes. Use the run's SHA when reporting
 results. Windows x64/x86 execute the single EXE in isolation. Linux x64 also
 checks native dependencies. The other architectures are cross-published.
 
 ## Download a build
 
-Open [BookProof applications](https://github.com/VasoliChatGPTOrg/BookProof/actions/workflows/applications.yml)
-and choose a successful run with a completed **downloads** job. The summary links
-each platform directly. Desktop downloads include their verified manifest. The
-build number identifies the upstream checks. The iOS bundle targets the simulator.
-Feedback from an incomplete Windows fallback stays in the checks workflow.
-
-Only an explicit publishing integration on main creates a
+During migration, pushes verify modules only. A successful publishing integration on main creates a
 [GitHub Release](https://github.com/VasoliChatGPTOrg/BookProof/releases). Download the
 versioned Windows EXE directly, or the Linux/macOS archive and checksum.
 The version is `major.minor.modification.build`. The first three components come
@@ -42,10 +32,6 @@ branch without a release uploads its packages as one-day Actions artifacts.
 The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
-
-Applications have a 30-day expiry subject to GitHub storage limits. Cleanup
-protects the newest complete download set, its source run and pending handoffs.
-An incomplete build or a newer checks run cannot displace that set.
 
 **Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and previews changes to the retention policy. Scheduled and workflow completion runs apply the policy. Manual runs default to deletion. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review and manual `[verify-only]` integration each have their own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
@@ -101,7 +87,7 @@ review retains its decreasing threshold.
 
 ## Prebuilt modules (MOD-22 / MOD-23)
 
-The BookProof checks workflow plans the dependency graph in `prepare`. The registry
+The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
 `build/modules.json` maps 21 functional owners to packages. Its workspace table
 separates layout packages from the services they use.
 An empty registry skips module setup, package cache and module jobs. For registered modules, each entry names its `id` (BookProof.Module.*),
@@ -265,9 +251,9 @@ matching version still needs a valid package receipt and matching upstream
 hashes. Contract tests have separate evidence keys for their own inputs and
 the transitive packages they consume.
 
-Main pushes integrate automatically. An authorized maintainer can run
+During the migration a push stops after the module stage. A maintainer can run
 the integration and distribution stages for the current main with
-`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=false`. The dispatch is
+`gh workflow run build.yml --ref main -f run_integration=true`. The dispatch is
 eligible to publish when all gates pass. A newer push can replace a pending
 publishing dispatch. Check the event SHA and integration input on the running
 workflow. The cleanup review option generates a review patch only.

@@ -52,17 +52,12 @@ async function resolve(assets, lock, registry, feed, runtime) {
   return {targets, modules: [...selected.values()].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)};
 }
 
-function editionModules(platform, registry) {
+// #675. A complete RID must not mask missing or additional packages in another target.
+function verifyEdition(platform, targets, registry) {
   const expected = new Set(platform === 'Reading.Contracts'
     ? registry.contracts.find(item => item.id === 'reading-edition').dependencies
     : [...Object.values(registry.workspaces), ...Object.values(registry.functional_owners).flat()]);
   for (const name of registry.platform_exclusions[platform] ?? []) expected.delete(name);
-  return expected;
-}
-
-// #675. A complete RID must not mask missing or additional packages in another target.
-function verifyEdition(platform, targets, registry) {
-  const expected = editionModules(platform, registry);
   for (const [target, names] of Object.entries(targets)) {
     const actual = new Set(names);
     actual.delete('BookProof.Module.Generators');
@@ -78,12 +73,7 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
   if (!['App', 'Browser', 'Android', 'iOS', 'Reading.Contracts'].includes(platform)) throw new Error('Unknown platform');
   const reading = platform === 'Reading.Contracts';
   const root = '.bookproof/modules';
-  // #675. Hash the immutable producer artifact. System.Text.Json uses CRLF on Windows restores.
-  const lock = await readFile('.bookproof/incoming/composition.lock.json');
-  const restored = await readFile(join(root, 'composition.lock.json'), 'utf8');
-  if (!lock.equals(Buffer.from(restored.replaceAll('\r\n', '\n')))) {
-    throw new Error('Composition lock changed during restore');
-  }
+  const lock = await readFile(join(root, 'composition.lock.json'));
   const registry = JSON.parse(await readFile('build/modules.json', 'utf8'));
   const path = join(reading ? 'tests' : 'src', 'BookProof.' + platform, 'obj/project.assets.json');
   const assets = JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
@@ -103,4 +93,4 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
       ...Object.entries(targets).map(([target, names]) => [target, String(names.length)])]).write();
 }
 
-module.exports = {resolve, editionModules, verifyEdition, publish};
+module.exports = {resolve, verifyEdition, publish};

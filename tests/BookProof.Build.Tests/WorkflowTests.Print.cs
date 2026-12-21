@@ -19,12 +19,11 @@ public sealed partial class WorkflowTests
         var inputs = Jobs.Values
             .Where( job => Field( job, "uses" ) is null )
             .SelectMany( Steps )
-            .Concat( Steps( ReadYaml( Path.Combine( Repository.Root, ".github", "actions", "desktop-package", "action.yml" ) )[ "runs" ] ) )
             .Where( step => Field( step, "uses" ) == "./.github/actions/product-composition" )
             .Select( step => step[ "with" ] )
             .ToDictionary( node => Field( node, "platform" )! );
         Assert.Equal( [ "Android", "App", "Browser", "Reading.Contracts", "iOS" ], inputs.Keys.Order( StringComparer.Ordinal ) );
-        Assert.Equal( "${{ inputs.rid }}", Field( inputs[ "App" ], "runtime" ) );
+        Assert.Equal( "${{ matrix.rid }}", Field( inputs[ "App" ], "runtime" ) );
         Assert.Equal( "linux-x64", Field( inputs[ "Reading.Contracts" ], "runtime" ) );
     }
 

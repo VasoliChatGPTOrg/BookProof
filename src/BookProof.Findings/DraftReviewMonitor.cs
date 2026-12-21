@@ -4,8 +4,7 @@ using Vipl.BookProof.ReviewEngine;
 namespace Vipl.BookProof.Findings;
 
 /// <summary>
-/// Owns the pending review and result for one view of a session, and starts the view without the comparison and
-/// validation that the workspace analysed for the previous one (#648, #661). The host supplies the typing delay
+/// Owns the pending review and result for one view of a session. The host supplies the typing delay
 /// and presents results on the dispatcher where it delivered the change.
 /// </summary>
 public sealed class DraftReviewMonitor( ReviewAnalysis analysis ) : ISessionParticipant<EditingSession>
@@ -23,11 +22,7 @@ public sealed class DraftReviewMonitor( ReviewAnalysis analysis ) : ISessionPart
 
     public event Action<Exception>? Failed;
 
-    void ISessionParticipant<EditingSession>.Activate( EditingSession session )
-    {
-        analysis.Clear();
-        _session = session;
-    }
+    void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
 
     void ISessionParticipant<EditingSession>.OnChanged()
     {
