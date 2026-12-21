@@ -165,6 +165,24 @@ public sealed partial class PreparationSuite
         }
     }
 
+    // #690 (EPUB 2 named entities; shared reader approved in #675 comment 7901173018), #453: an EPUB 2 document with the
+    // XHTML 1.1 DOCTYPE and HTML names such as &nbsp; is searched with its decoded text at its own source position, while
+    // a document that also references an external entity is still reported unreadable rather than searched.
+    [ Fact( DisplayName = "Structure detection reads EPUB 2 XHTML with HTML named entities and still refuses an external entity beside them" ) ]
+    public async Task ReadsEpub2NamedEntities()
+    {
+        const string epub2DocumentType = "<?xml version='1.0' encoding='utf-8'?>\n<!DOCTYPE html PUBLIC '-//W3C//DTD XHTML 1.1//EN'\n  'http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd'>\n";
+        var named = StructureXhtml( "<h1>Chapter&nbsp;One&mdash;Begin</h1>", epub2DocumentType );
+        ( string Path, string Source )[] spine = [ ( "named.xhtml", named ),
+            ( "external.xhtml", StructureXhtml( "<h1>&nbsp;&xxe;</h1>", "<!DOCTYPE html [<!ENTITY xxe SYSTEM 'http://127.0.0.1:1/x'>]>" ) ) ];
+        var sources = StructureDetection.Capture( await SpineBook( "epub2.epub", spine ) );
+        var preview = StructureDetection.Preview( sources, "//h1", ct: TestContext.Current.CancellationToken );
+        var match = Assert.Single( preview.Matches );
+        Assert.Equal( ( "named.xhtml", "Chapter\u00A0One\u2014Begin", named.IndexOf( "<h1>", StringComparison.Ordinal ), 4 ), ( match.Anchor.Path, match.Excerpt, match.SourceOffset, match.Line ) );
+        Assert.Equal( "external.xhtml", Assert.Single( preview.Unreadable ).Path );
+        Assert.Single( StructureDetection.Detect( sources, new( "//h1", ChapterMark.PageBreak, "", "", false ), ct: TestContext.Current.CancellationToken ).Chapters );
+    }
+
     // Issue #453 (stable anchors; source anchor preview): a match names its element by its unique ID, otherwise by its
     // element path, and shows its name, text and source position, so a preview row and an output mark point at the
     // same element every time the same source is read.
