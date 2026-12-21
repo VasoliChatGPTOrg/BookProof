@@ -26,6 +26,34 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (midday) — owner priority update, evidence summaries for #676 and #686
+
+- **Owner priority update, relayed by Codex (#675 comment 7907003959, 09:02Z).** Finish current acceptance before
+  starting or pushing unrelated work. One active implementation per runner. One editable evidence summary per owning
+  issue: remaining criterion, SHA, passing job, external decision. Short CLAIM and DONE/RELEASE messages. No new
+  exploratory refactors. For this runner: #676 first, then #686 against the three label checks and the desktop
+  omission job; unrelated TD-87 edits stay queued unless they fix a demonstrated blocker.
+- **Hold.** Codex dispatched run 2428 (verify-only with integration, a523b877e, run 50762547227) at 08:42Z and asked
+  for no pushes through a clean integrated cleanup. Nothing of this runner was pushed after b66c2630d.
+- **#676 summary.** Comment 7907149930 on #676 is the single evidence summary and is edited in place. Its
+  conclusion: the only criterion that needs another run is one fully passing integrated run (2428 if it passes, which
+  also supplies a passing iOS job); a literal global-input sample only if the owner wants it (the cold matrix of 2346
+  stands in); the baseline runner-minute total cannot be recovered. Two owner decisions are listed there: the
+  global-input timing, and whether the "ordinary edit to feedback loop" means the push run (38.1 min) or the
+  integrated loop (`test` gate at 88m57s in 2393).
+- **Push run 2427 (a523b877e, run 50755415937).** Passed. Four modules built (Print 1301 s, Preparation 789 s,
+  Automation 726 s, BookModel 327 s), 50 reused at about 28 s each; 44m03s wall, 73.45 runner minutes.
+- **#686 verification.** The three label checks are `ReferenceInlineMarkerChecks`, `ReferenceInlineMarkerPlaceChecks`
+  and `ReferenceInlineMarkerRightToLeftChecks` in `GuiSuite.ReferenceInlineMarkers.cs` (their names start with
+  "Reference labels"). The omission job is `linux-checks`, step *Verify desktop without References and Zotero*
+  (`desktop-without-references`, from Codex's 3217cefd0). Every #686 implementation commit is an ancestor of main.
+  The real Tesseract engine is installed only by the References module job (`module.yml`, step *Install Tesseract
+  for the OCR tests*; it passed in 2406, job 156491543552, whose log is no longer downloadable); the GUI check
+  `SourceCoordinateOcrChecks` uses a scripted engine. The requirement-by-requirement summary for the issue is drafted
+  and is posted as one editable comment when run 2428 gives the GUI and `linux-checks` results.
+- **Queued, not on main:** the TD-87 command wait slice (see below), on branch `opus-held`, backed up on the progress
+  branch.
+
 ## 2026-12-21 (forenoon) — run 2418, the cleanup gate run locally, TD-87 PDF slice
 
 - **Run 2418 stopped before the tests.** Its integrated cleanup converged in two passes (20m35s) and pushed 167486a43:
