@@ -189,7 +189,7 @@ internal sealed partial class GuiSuite
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", CoordinateSource ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
         Pump( studio.LoadLivePdfAsync( pdf, CoordinateScanName ) );
-        Pump( () => studio.PdfTextTask );
+        Pump( studio.WhenIdleAsync() );
         return studio;
     }
 
