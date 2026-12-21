@@ -144,13 +144,11 @@ public sealed partial class PreparationSuite
         try
         {
             var location = new Uri( secret ).AbsoluteUri;
-            ( string Path, string Source )[] spine = [ ( "a.xhtml", StructureXhtml( "<h1>Safe</h1>", "<!DOCTYPE html>" ) ),
+            var ( preview, output ) = await DetectHeadings( "entities.epub",
+                ( "a.xhtml", StructureXhtml( "<h1>Safe</h1>", "<!DOCTYPE html>" ) ),
                 ( "general.xhtml", StructureXhtml( "<h1>&xxe;</h1>", $"<!DOCTYPE html [<!ENTITY xxe SYSTEM '{location}'>]>" ) ),
                 ( "parameter.xhtml", StructureXhtml( "<h1>Parameter</h1>", $"<!DOCTYPE html [<!ENTITY % remote SYSTEM '{location}'> %remote;]>" ) ),
-                ( "injected.xhtml", StructureXhtml( "<h1>&injected;</h1>", $"<!DOCTYPE html [<!ENTITY % remote SYSTEM '{location}'> %remote;]>" ) ) ];
-            var sources = StructureDetection.Capture( await SpineBook( "entities.epub", spine ) );
-            var preview = StructureDetection.Preview( sources, "//h1", ct: TestContext.Current.CancellationToken );
-            var output = StructureDetection.Detect( sources, new( "//h1", ChapterMark.PageBreak, "", "", false ), ct: TestContext.Current.CancellationToken );
+                ( "injected.xhtml", StructureXhtml( "<h1>&injected;</h1>", $"<!DOCTYPE html [<!ENTITY % remote SYSTEM '{location}'> %remote;]>" ) ) );
             static bool Reported( StructureDocumentProblem problem, string path ) => problem.Path == path && problem.Message.StartsWith( PreparationText.XPathDocumentNotReadable[ .. PreparationText.XPathDocumentNotReadable.IndexOf( "{1}", StringComparison.Ordinal ) ].Replace( "{0}", path, StringComparison.Ordinal ), StringComparison.Ordinal );
             Assert.True( Listed( preview.Matches ) == "a.xhtml#/html/body[1]/h1[1]:h1:Safe; parameter.xhtml#/html/body[1]/h1[1]:h1:Parameter", "The documents without entity references were not searched as written: " + Listed( preview.Matches ) );
             Assert.True( preview.Unreadable is [ var general, var injected ] && Reported( general, "general.xhtml" ) && Reported( injected, "injected.xhtml" ) && preview.Documents.Select( count => count.Path ).SequenceEqual( [ "a.xhtml", "parameter.xhtml" ] ),
@@ -173,14 +171,20 @@ public sealed partial class PreparationSuite
     {
         const string epub2DocumentType = "<?xml version='1.0' encoding='utf-8'?>\n<!DOCTYPE html PUBLIC '-//W3C//DTD XHTML 1.1//EN'\n  'http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd'>\n";
         var named = StructureXhtml( "<h1>Chapter&nbsp;One&mdash;Begin</h1>", epub2DocumentType );
-        ( string Path, string Source )[] spine = [ ( "named.xhtml", named ),
-            ( "external.xhtml", StructureXhtml( "<h1>&nbsp;&xxe;</h1>", "<!DOCTYPE html [<!ENTITY xxe SYSTEM 'http://127.0.0.1:1/x'>]>" ) ) ];
-        var sources = StructureDetection.Capture( await SpineBook( "epub2.epub", spine ) );
-        var preview = StructureDetection.Preview( sources, "//h1", ct: TestContext.Current.CancellationToken );
+        var ( preview, output ) = await DetectHeadings( "epub2.epub", ( "named.xhtml", named ),
+            ( "external.xhtml", StructureXhtml( "<h1>&nbsp;&xxe;</h1>", "<!DOCTYPE html [<!ENTITY xxe SYSTEM 'http://127.0.0.1:1/x'>]>" ) ) );
         var match = Assert.Single( preview.Matches );
         Assert.Equal( ( "named.xhtml", "Chapter\u00A0One\u2014Begin", named.IndexOf( "<h1>", StringComparison.Ordinal ), 4 ), ( match.Anchor.Path, match.Excerpt, match.SourceOffset, match.Line ) );
         Assert.Equal( "external.xhtml", Assert.Single( preview.Unreadable ).Path );
-        Assert.Single( StructureDetection.Detect( sources, new( "//h1", ChapterMark.PageBreak, "", "", false ), ct: TestContext.Current.CancellationToken ).Chapters );
+        Assert.Single( output.Chapters );
+    }
+
+    /// <summary>Previews the h1 headings of a book with these spine documents and detects them as page-break chapters.</summary>
+    private static async Task<( StructurePreview Preview, OutputStructure Output )> DetectHeadings( string name, params ( string Path, string Source )[] spine )
+    {
+        var sources = StructureDetection.Capture( await SpineBook( name, spine ) );
+        return ( StructureDetection.Preview( sources, "//h1", ct: TestContext.Current.CancellationToken ),
+            StructureDetection.Detect( sources, new( "//h1", ChapterMark.PageBreak, "", "", false ), ct: TestContext.Current.CancellationToken ) );
     }
 
     // Issue #453 (stable anchors; source anchor preview): a match names its element by its unique ID, otherwise by its

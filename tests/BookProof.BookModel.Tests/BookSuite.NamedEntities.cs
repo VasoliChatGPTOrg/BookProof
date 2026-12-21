@@ -71,30 +71,24 @@ public sealed partial class BookSuite
         Assert.Equal( 6, starts.Length );
     }
 
-    // #690: unknown names and names the document declares itself stay refused; its DTD is never processed.
+    // #690: unknown names and names the document declares itself stay refused, external entities stay unresolved and nested
+    // expansion stays impossible, with or without HTML names: the document's DTD is never processed, so each refusal names the
+    // reference it could not resolve and comes at once.
     [ Theory ]
-    [ InlineData( "<p>&notanentity;</p>", "" ) ]
-    [ InlineData( "<p>&nbsp;&notanentity;</p>", "" ) ]
-    [ InlineData( "<p>&own;</p>", "<!DOCTYPE html [ <!ENTITY own \"x\"> ]>" ) ]
-    [ InlineData( "<p>&nbsp;&own;</p>", "<!DOCTYPE html [ <!-- ] > --> <!ENTITY own 'x]>'> ]>" ) ]
-    public void NamedEntitiesRefuseUndeclaredNames( string body, string documentType )
+    [ InlineData( "", "<p>&notanentity;</p>", "notanentity" ) ]
+    [ InlineData( "", "<p>&nbsp;&notanentity;</p>", "notanentity" ) ]
+    [ InlineData( "<!DOCTYPE html [ <!ENTITY own \"x\"> ]>", "<p>&own;</p>", "own" ) ]
+    [ InlineData( "<!DOCTYPE html [ <!-- ] > --> <!ENTITY own 'x]>'> ]>", "<p>&nbsp;&own;</p>", "own" ) ]
+    [ InlineData( "<!DOCTYPE html [ <!ENTITY xxe SYSTEM \"file:///etc/passwd\"> ]>", "<p>&xxe;</p>", "xxe" ) ]
+    [ InlineData( "<!DOCTYPE html [ <!ENTITY xxe SYSTEM \"file:///etc/passwd\"> ]>", "<p>&nbsp;&xxe;</p>", "xxe" ) ]
+    [ InlineData( "<!DOCTYPE html [ <!ENTITY a \"aaaaaaaaaa\"> <!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;\"> <!ENTITY c \"&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;\"> <!ENTITY d \"&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;\"> <!ENTITY e \"&d;&d;&d;&d;&d;&d;&d;&d;&d;&d;\"> <!ENTITY f \"&e;&e;&e;&e;&e;&e;&e;&e;&e;&e;\"> <!ENTITY g \"&f;&f;&f;&f;&f;&f;&f;&f;&f;&f;\"> <!ENTITY h \"&g;&g;&g;&g;&g;&g;&g;&g;&g;&g;\"> ]>", "<p>&nbsp;&h;</p>", "h" ) ]
+    [ InlineData( "<!DOCTYPE html SYSTEM \"http://127.0.0.1:1/never.dtd\">", "<p>&nbsp;&ext;</p>", "ext" ) ]
+    public void NamedEntitiesRefuseUnsafeReferences( string documentType, string body, string unresolved )
     {
         var source = Epub2Xhtml( body, documentType );
-        var refused = Assert.Throws<XmlException>( () => Load( source ) );
-        Assert.Contains( body.Contains( "own", StringComparison.Ordinal ) ? "own" : "notanentity", refused.Message, StringComparison.Ordinal );
-    }
-
-    // #690: external entities stay unresolved and nested expansion stays impossible, with or without HTML names.
-    [ Theory ]
-    [ InlineData( "<!DOCTYPE html [ <!ENTITY xxe SYSTEM \"file:///etc/passwd\"> ]>", "&xxe;" ) ]
-    [ InlineData( "<!DOCTYPE html [ <!ENTITY xxe SYSTEM \"file:///etc/passwd\"> ]>", "&nbsp;&xxe;" ) ]
-    [ InlineData( "<!DOCTYPE html [ <!ENTITY a \"aaaaaaaaaa\"> <!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;\"> <!ENTITY c \"&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;\"> <!ENTITY d \"&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;\"> <!ENTITY e \"&d;&d;&d;&d;&d;&d;&d;&d;&d;&d;\"> <!ENTITY f \"&e;&e;&e;&e;&e;&e;&e;&e;&e;&e;\"> <!ENTITY g \"&f;&f;&f;&f;&f;&f;&f;&f;&f;&f;\"> <!ENTITY h \"&g;&g;&g;&g;&g;&g;&g;&g;&g;&g;\"> ]>", "&nbsp;&h;" ) ]
-    [ InlineData( "<!DOCTYPE html SYSTEM \"http://127.0.0.1:1/never.dtd\">", "&nbsp;&ext;" ) ]
-    public void NamedEntitiesKeepExternalAndExpansionLimits( string documentType, string references )
-    {
-        var source = Epub2Xhtml( "<p>" + references + "</p>", documentType );
         var watch = Stopwatch.StartNew();
-        Assert.Throws<XmlException>( () => Load( source ) );
+        var refused = Assert.Throws<XmlException>( () => Load( source ) );
+        Assert.Contains( $"'{unresolved}'", refused.Message, StringComparison.Ordinal );
         Assert.True( watch.Elapsed < TimeSpan.FromSeconds( 5 ), $"Refusal took {watch.Elapsed}." );
     }
 }
