@@ -83,6 +83,15 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Run 2420 (167486a43).** Integrated cleanup passed without an edit in 12m53s and CodeQL in 4m20s; Qodana failed
   after 29m45s on 32 findings and InspectCode reported the same set after more than 80 minutes. Codex fixed them in
   f6d4664b8 and two more names later (#675, 7903605095, 7904007810, 7904603500). No GUI shard ran, so #686 stays open.
+- **Most of those 32 findings were mine.** The job log lists unused locals left by the shared helpers of c2a21dfe0
+  (`original`, `revision`, `book` and others), helpers that can be static and two #686 members that can be private.
+  Module-scoped InspectCode does not see App and App-test files. **Rule since then:** besides the cleanup pair, run
+  InspectCode at HINT on the changed App and App-test files in the full solution before a push:
+  `jb inspectcode BookProof.slnx --no-build --no-swea --severity=HINT "--include=<file>;…"` after a Debug build. On the
+  28 files of the command wait slice: 0 results, 580 s after a 90 s build. It does not see solution-wide findings
+  (`MemberCanBePrivate.Global`); those remain for the integrated job.
+- **#676, cold InspectCode.** The integrated InspectCode of 2420 took 80m29s with `Cache not found`, against 3m05s in
+  2393; its cache key hashes the project graph inputs, not the sources (issue comment 7905285277).
 - **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not
   restarted.
 
