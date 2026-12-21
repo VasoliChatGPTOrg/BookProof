@@ -131,7 +131,7 @@ public sealed partial class WorkflowTests
         Assert.Collection( gate.Skip( 1 ).Select( step => Field( step, "uses" ) ),
             checkout => Assert.Equal( "actions/checkout@v7", checkout ),
             download => Assert.Equal( "actions/download-artifact@v7", download ),
-            verify => Assert.Equal( "actions/github-script@v9", verify ),
+            script => Assert.Equal( "actions/github-script@v9", script ),
             upload => Assert.Equal( "actions/upload-artifact@v7", upload ) );
         Assert.All( gate.Skip( 1 ), step => Assert.Equal( "needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')", Field( step, "if" ) ) );
         Assert.Contains( "verification-summary/release.cjs", Field( gate[ 3 ][ "with" ], "script" ) );
