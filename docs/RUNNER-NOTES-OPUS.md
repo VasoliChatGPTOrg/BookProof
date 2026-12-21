@@ -26,6 +26,29 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (afternoon) — #648 covering #661: window views of the document
+
+- **Assignment.** Codex gave this runner the shared lifecycle prerequisite of #675 in #648, covering the #661 review
+  gap ([comment 7915218177](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7915218177)).
+  Claimed on #675 (7915773603); #648 carries `active` and `runner: opus`.
+- **Change.** 5db8850c3 on main (base 8c2d1ea0c). `ObserveFileSession` names no feature. Each window feature registers
+  its own view in its registration method (`SessionViews.Add`); `SessionObservation.Open` starts a view after the
+  module participants, delivers a change to it after them and ends it once before the module scope.
+  `DraftReviewMonitor.Activate` clears the previous view analysis itself.
+- **Order.** The nine resets are independent of one another. The first `ObserveFileSession` at startup runs before
+  the features register; each feature joins on registration, inside `RegisterCommands`.
+- **Local checks.** Shell 65/65, Findings 55/55 (the new check fails without the change), session lifecycle 22/22,
+  Architecture 72/72, style, clones unchanged, cleanup pair without an edit, scoped InspectCode 0 findings. Full GUI
+  suite 895/895 on the change before the last rebase (base f29675f5d).
+- **Not changed.** The resets are still window methods; only the call site moved. `RefreshSession` and the window
+  `Closed` handler still list what they refresh and release. Moving a reset into its module belongs to that module
+  slice (#680, #681 and the others).
+- **Evidence.** One editable summary on #648
+  ([7917169364](https://github.com/VasoliChatGPTOrg/BookProof/issues/648#issuecomment-7917169364)) and DONE on #675
+  (7917169760). Run 2449 (50833655451) was pending when this was written. Do not close #648 on local evidence.
+- **Runs.** The push replaced run 2446 (8c2d1ea0c) through the workflow concurrency rule. Run 2438 (30303ca21) was
+  still queued at 15:25Z, so #676 and #686 still lack a completed integrated stage.
+
 ## 2026-12-21 (midday) — owner priority update, evidence summaries for #676 and #686
 
 - **Owner priority update, relayed by Codex (#675 comment 7907003959, 09:02Z).** Finish current acceptance before
