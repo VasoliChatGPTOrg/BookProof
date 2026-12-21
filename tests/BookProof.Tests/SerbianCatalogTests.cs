@@ -101,6 +101,8 @@ public sealed class SerbianCatalogTests
     // capitalization): format items, acronyms, units, file and address tokens stay Latin, Serbian case endings convert, the
     // SerbianScript digraph exceptions decide lj, nj and dž, and the Latin autonym stays as written.
     [ Theory ]
+    // #675, run 2438. XPath flags stay Latin while the Serbian suffix and conjunction change script.
+    [ InlineData( "XPathPatternNotValid", "re:test-u sa oznakama g i i.", "re:test-у са ознакама g и i." ) ]
     [ InlineData( "Key", "Ljubav: {0} od {1:N0} · {{page}} · {2,-4:0.0} njiva", "Љубав: {0} од {1:N0} · {{page}} · {2,-4:0.0} њива" ) ]
     [ InlineData( "Key", "Nadživeti, injekcija, konjunkcija i podžanr; džak i konj", "Надживети, инјекција, конјункција и поджанр; џак и коњ" ) ]
     [ InlineData( "Key", "Izvoz PDF-a, CSS-om i ID-jevi u BookProof-u (macOS, XPath) na 12 mm, 300 ppi", "Извоз PDF-а, CSS-ом и ID-јеви у BookProof-у (macOS, XPath) на 12 mm, 300 ppi" ) ]
