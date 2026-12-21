@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -9,8 +10,9 @@ namespace Vipl.BookProof.Preparation;
 /// structural semantics vocabulary, <c>svg</c> SVG and <c>xlink</c> XLink. An unprefixed element name such as <c>h1</c>
 /// names an XHTML element, as it does in a browser, while calibre's <c>//*[name()='h1']</c> keeps working because
 /// <c>name()</c> compares the name as written. Empty text or <see cref="Off"/> selects nothing. An expression that is too
-/// long, is not XPath 1.0, uses an undefined prefix, a variable or a function outside the core library, or computes a
-/// value instead of selecting nodes is refused with a localized message that names it.
+/// long, is not XPath 1.0, uses an undefined prefix, a variable or a function outside the core library and EXSLT
+/// <c>re:test</c> (see <see cref="StructureXPathContext"/>), or computes a value instead of selecting nodes is refused
+/// with a localized message that names it.
 /// </summary>
 public sealed class StructureXPath
 {
@@ -78,7 +80,7 @@ public sealed class StructureXPath
             throw new InvalidDataException( refusal );
         }
 
-        var selector = Compile( scan.Qualified, expression, namespaces );
+        var selector = Compile( scan.Qualified, expression, new StructureXPathContext( expression, Bindings ) );
         return selector.ReturnType == XPathResultType.NodeSet
             ? new( expression, scan.Qualified, selector )
             : throw new InvalidDataException( ErrorText.Format( PreparationText.XPathExpressionNotNodeSet, expression ) );
@@ -88,7 +90,8 @@ public sealed class StructureXPath
     /// The elements the expression selects in <paramref name="document"/>, in the order the evaluator yields them; the
     /// navigator moves on with the sequence, so a caller clones what it keeps.
     /// </summary>
-    /// <exception cref="InvalidDataException">The expression selects text, an attribute or another node that is not an element.</exception>
+    /// <exception cref="InvalidDataException">The expression selects text, an attribute or another node that is not an element, or its
+    /// re:test pattern is refused.</exception>
     internal IEnumerable<XPathNavigator> SelectElements( XPathNavigator document )
     {
         // Only the checked node-set expression reaches the navigator. SelectFirst consumes the
@@ -97,10 +100,24 @@ public sealed class StructureXPath
         {
             yield break;
         }
-        var selected = document.Select( _selector );
-        while ( selected.MoveNext() )
+        var selected = Refusing( () => document.Select( _selector ) );
+        while ( Refusing( selected.MoveNext ) )
         {
             yield return Element( selected.Current! );
+        }
+    }
+
+    /// <summary>Runs one evaluation step, reporting the refusal of an extension function (#690) as the evaluator's own refusal.</summary>
+    private static T Refusing<T>( Func<T> step )
+    {
+        try
+        {
+            return step();
+        }
+        catch ( XPathException failed ) when ( failed.InnerException is InvalidDataException refused )
+        {
+            ExceptionDispatchInfo.Throw( refused );
+            throw;
         }
     }
 
@@ -111,11 +128,11 @@ public sealed class StructureXPath
     private XPathNavigator Element( XPathNavigator node ) => node.NodeType == XPathNodeType.Element ? node
         : throw new InvalidDataException( ErrorText.Format( PreparationText.XPathSelectsNonElements, Expression ) );
 
-    private static XPathExpression Compile( string qualified, string expression, IXmlNamespaceResolver namespaces )
+    private static XPathExpression Compile( string qualified, string expression, StructureXPathContext context )
     {
         try
         {
-            return XPathExpression.Compile( qualified, namespaces );
+            return XPathExpression.Compile( qualified, context );
         }
         catch ( XPathException error )
         {

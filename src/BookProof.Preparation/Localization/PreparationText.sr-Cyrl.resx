@@ -316,6 +316,15 @@
   <data name="XPathMatchLimitReached" xml:space="preserve">
     <value>XPath израз „{0}” погађа више од {1} елемената у једном документу или {2} у књизи. Сузите га пре него што га излаз употреби.</value>
   </data>
+  <data name="XPathPatternLimitReached" xml:space="preserve">
+    <value>XPath израз „{0}” проверава више од {1} различитих регуларних израза. Сузите га пре него што га излаз употреби.</value>
+  </data>
+  <data name="XPathPatternNotValid" xml:space="preserve">
+    <value>XPath израз „{0}” прослеђује re:test-у „{1}” са ознакама „{2}”, што није регуларни израз са ознакама g и i.</value>
+  </data>
+  <data name="XPathPatternTimedOut" xml:space="preserve">
+    <value>XPath израз „{0}” је заустављен: регуларни израз „{1}” је на једном тексту радио дуже од {2} ms.</value>
+  </data>
   <data name="XPathPrefixNotDefined" xml:space="preserve">
     <value>XPath израз „{0}” користи префикс „{1}”, који није дефинисан. Дефинисани префикси су {2}.</value>
   </data>

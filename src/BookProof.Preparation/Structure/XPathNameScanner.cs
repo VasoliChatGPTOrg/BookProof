@@ -32,7 +32,7 @@ internal static class XPathNameScanner
 {
     private const string AttributeAxis = "attribute", NamespaceAxis = "namespace";
 
-    /// <summary>The XPath 1.0 core function library; there are no extension functions.</summary>
+    /// <summary>The XPath 1.0 core function library and EXSLT <c>re:test</c>, the one extension function calibre selectors use (#690).</summary>
     private static readonly FrozenSet<string> CoreFunctions = new[]
     {
         "last",
@@ -61,7 +61,8 @@ internal static class XPathNameScanner
         "sum",
         "floor",
         "ceiling",
-        "round"
+        "round",
+        StructureXPathContext.TestFunction
     }.ToFrozenSet( StringComparer.Ordinal );
 
     private static readonly FrozenSet<string> NodeTypes = new[] { "comment", "text", "processing-instruction", "node" }.ToFrozenSet( StringComparer.Ordinal );
@@ -111,7 +112,7 @@ internal static class XPathNameScanner
                     return new( expression, XPathNameProblem.NotTokens );
                 case TokenKind.Variable:
                     return new( expression, XPathNameProblem.Variable, text );
-                case TokenKind.FunctionName when token.Prefix is not null || !CoreFunctions.Contains( text ):
+                case TokenKind.FunctionName when !CoreFunctions.Contains( text ):
                     return new( expression, XPathNameProblem.UnsupportedFunction, text );
                 case TokenKind.NameTest when token.Prefix is { } prefix && namespaces.LookupNamespace( prefix ) is null:
                     return new( expression, XPathNameProblem.UndefinedPrefix, prefix );
