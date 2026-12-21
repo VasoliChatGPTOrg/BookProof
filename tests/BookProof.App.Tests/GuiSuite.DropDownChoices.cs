@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
             inspector.SelectedItem = inspector.Items.OfType<NamedStyle>().Single( style => style.Id == "heading-2" );
             inspector.IsDropDownOpen = false;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Dispatcher.UIThread.RunJobs();
             Check( !rebuiltWhileOpen && buffer.Draft.Contains( "bp-heading-2", StringComparison.Ordinal ) && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2",
                 "The style picked in the open drop-down was not applied after the popup closed" );

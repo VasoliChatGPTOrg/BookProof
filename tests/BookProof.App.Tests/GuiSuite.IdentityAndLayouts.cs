@@ -295,7 +295,7 @@ internal sealed partial class GuiSuite
             var flow = studio.State.Flow;
             Check( Option( "ignore-whitespace" ).IsChecked && Option( "ignore-soft-hyphens" ).IsChecked && !Option( "include-hidden" ).IsChecked && Option( "ignore-soft-hyphens" ).ToggleType == MenuItemToggleType.CheckBox );
             Option( "ignore-soft-hyphens" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( Find<MenuItem>( studio, "StudioComparisonOptions" ).Header!.ToString()!.Contains( "Custom" ) );
             Check( !studio.Session.Project.Options.IgnoreSoftHyphens && !Option( "ignore-soft-hyphens" ).IsChecked && list.ItemCount > 0 );
             Execute( studio, "ignore-soft-hyphens" );
