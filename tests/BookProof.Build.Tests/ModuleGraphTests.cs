@@ -30,6 +30,8 @@ public sealed class ModuleGraphTests
                 $"{Id( owner )} missing [{string.Join( ", ", evaluated.Except( declared ) )}], extra [{string.Join( ", ", declared.Except( evaluated ) )}]" );
         }
 
+        return;
+
         // Follow fixtures and external projects only as far as the next package boundary.
         IEnumerable<string> References( string project )
         {
@@ -48,12 +50,13 @@ public sealed class ModuleGraphTests
     private static IEnumerable<string> Projects( JsonElement owner )
     {
         yield return Project( owner );
-        if ( owner.TryGetProperty( "tests", out var tests ) )
+        if ( !owner.TryGetProperty( "tests", out var tests ) )
         {
-            foreach ( var test in tests.EnumerateArray() )
-            {
-                yield return Project( test );
-            }
+            yield break;
+        }
+        foreach ( var test in tests.EnumerateArray() )
+        {
+            yield return Project( test );
         }
     }
 
@@ -68,7 +71,7 @@ public sealed class ModuleGraphTests
             // #665. Keep this one-shot graph evaluation in process so reusable workers cannot hold the redirected output open.
             await Repository.RunAsync( Repository.Root, 0, "dotnet", "msbuild", solution, "-nologo",
                 "-t:GenerateRestoreGraphFile", $"-p:RestoreGraphOutputPath={graph}", "-p:Configuration=Release", "-m:1", "-nr:false" );
-            return JsonDocument.Parse( File.ReadAllBytes( graph ) );
+            return JsonDocument.Parse( await File.ReadAllBytesAsync( graph ) );
         }
         finally
         {
