@@ -26,6 +26,46 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (forenoon) — run 2418, the cleanup gate run locally, TD-87 PDF slice
+
+- **Run 2418 stopped before the tests.** Its integrated cleanup converged in two passes (20m35s) and pushed 167486a43:
+  three unused `CultureInfo` aliases (`GuiSuite.ChangeOverview.cs`, `GuiSuite.ChangeTypes.cs`,
+  `GuiSuite.ReviewBatches.cs`) and one qualified `AvaloniaEdit.Editing.Selection` in `GuiSuite.BookFixtures.cs`.
+  All four come from c2a21dfe0. Integration stops on a changed SHA, so `test`, `test-macos` and the gates failed
+  without running. #686 stays open; Codex holds main until a verification passes cleanup without edits (#675,
+  7902705532, acknowledged in 7902743194).
+- **Why the local checks missed it.** The compiler, the style tool and the clone check accept an unused alias and a
+  qualified name. Only the gate's own pair finds them: `jb cleanupcode` with the *BookProof Safe* profile and
+  `dotnet format style` for IDE0001, IDE0002, IDE0004, IDE0005 and IDE0047 (`scripts/cleanup.cjs`).
+- **Rule since then.** Before a QUEUE or push of App or App-test files, run that pair on the changed files in the full
+  solution after a Debug build, and commit what it changes:
+  `jb cleanupcode BookProof.slnx "--profile=BookProof Safe" "--include=**/<file>;…" --no-updates`, then
+  `dotnet format style BookProof.slnx --no-restore --severity info --diagnostics IDE0001 IDE0002 IDE0004 IDE0005 IDE0047 --include <files>`.
+  Measured on the nine files of the TD-87 slice: Debug build of the App tests 149 s, `cleanupcode` 286 s (it builds the
+  solution itself), `dotnet format style` 30 s; neither changed a file.
+- **#676.** Runs 2415 and 2418 are recorded on the issue (comment 7902747734): one cleanup edit ends a dispatch after 20
+  to 48 minutes and 54 to 90 runner minutes without a test result. Gaps 1 and 2 stay open until a run reaches the GUI
+  shards.
+- **TD-87 (#640), PDF slice (claim 7902588314 on #675, held off main).** The window registers its latest PDF page render
+  and the read of the scan's text layer with `WaitWhenIdle` (`AttachPdfActions` in `StudioWindow.PdfPages.cs`). A
+  finished text read retires the navigation map and queues the position status, so a check that continues after a
+  scan load no longer overlaps it.
+  - **Tests, mechanics only.** Five plain `PdfTextTask` waits (source coordinates, their OCR and caret checks, PDF text
+    synchronization) and four plain `PdfRenderTask` waits (three in `GuiSuite.ThemeAndPdf.cs`, one in
+    `GuiSuite.PdfNavigation.cs`) use `WhenIdleAsync`. No assertion changed.
+  - **Kept.** Every wait that compares a render task by reference, holds a render behind a gate or expects its
+    failure; the Kant corpus wait with its longer limit; the SingleView suite (another host and owner). Both
+    properties stay: production awaits `PdfTextTask`, and checks read `PdfRenderTask` as an intermediate state.
+  - **Large-work check.** `Execute` now waits for the text read too, which is no part of a page turn, so the check
+    waits for idle before it starts timing the turn. The scan-open time still ends at the first rendered page and
+    both budgets are unchanged.
+  - **Local checks.** Release build 0 warnings; full GUI suite r80 in four shards 895 of 895 (224, 224, 224, 223),
+    Tesseract hidden and restored. The suite ran on the tree before the rebase onto 167486a43, which changed only
+    the four imports above.
+    After the rebase: style 0, clones 22 blocks / 1068 tokens in tests and 0 in `src`, the cleanup pair without a change.
+- **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not
+  restarted.
+
 ## 2026-12-21 (morning) — #686 module evidence, #676 timing reconciliation, the sixth test-only batch
 
 - **#686.** [Build 2406](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50707444193) at bfab45848 contains
