@@ -20,6 +20,9 @@ public sealed partial class ReferenceSuite
     /// <summary>The texts of one generated chapter that have an ID: its section and its paragraphs.</summary>
     private const int LargeChapterNamedTexts = LargeBookParagraphs + 1;
 
+    /// <summary>The indexed texts one marker of the generated book is compared with: its chapter's, and one per chapter for the document.</summary>
+    private const int LargeBookTextsPerMarker = LargeBookChapters + LargeChapterNamedTexts;
+
     private static string LargeChapterPath( int chapter ) => string.Create( CultureInfo.InvariantCulture, $"chapter-{chapter:000}.xhtml" );
 
     private static string LargeParagraphId( int chapter, int paragraph ) => string.Create( CultureInfo.InvariantCulture, $"c{chapter}p{paragraph}" );
@@ -66,9 +69,8 @@ public sealed partial class ReferenceSuite
         Assert.Equal( 0, index.TextsCompared );
 
         var markers = LargeBookChapters * LargeMarkedParagraphs().Count();
-        var perMarker = LargeBookChapters + LargeChapterNamedTexts;
-        Assert.Equal( ( long ) markers * perMarker, PlaceLargeBookMarkers( book, index, LargeBookChapters ) );
-        Assert.True( perMarker * 30 < index.TextsIndexed, "A marker was compared against a large part of the book" );
+        Assert.Equal( ( long ) markers * LargeBookTextsPerMarker, PlaceLargeBookMarkers( book, index, LargeBookChapters ) );
+        Assert.True( LargeBookTextsPerMarker * 30 < index.TextsIndexed, "A marker was compared against a large part of the book" );
 
         var compared = index.TextsCompared;
         Assert.Equal( ScanMarkerPlacementStatus.NotFound, index.Place( "Kapitel 7 Absatz 7 fehlt hier", ct ).Status );
@@ -79,7 +81,7 @@ public sealed partial class ReferenceSuite
         var longer = await LargeBook( LargeBookChapters * 2 );
         ScanMarkerIndex longerIndex = new( longer, ct );
         Assert.Equal( index.TextsIndexed * 2, longerIndex.TextsIndexed );
-        Assert.Equal( ( long ) markers * 2 * ( perMarker + LargeBookChapters ), PlaceLargeBookMarkers( longer, longerIndex, LargeBookChapters * 2 ) );
+        Assert.Equal( ( long ) markers * 2 * ( LargeBookTextsPerMarker + LargeBookChapters ), PlaceLargeBookMarkers( longer, longerIndex, LargeBookChapters * 2 ) );
     }
 
     /// <summary>The large book with an A coordinate on every marked paragraph, numbered in reading order.</summary>
@@ -135,12 +137,7 @@ public sealed partial class ReferenceSuite
         Assert.True( waited.IsCanceled || waited.IsCompletedSuccessfully, "A reader who stopped waiting got an error" );
         Assert.Equal( 1, status.MapBuilds );
 
-        var drawn = 0;
-        foreach ( var chapter in Enumerable.Range( 0, LargeBookChapters ) )
-        {
-            drawn += Prepared( status, session, LargeChapterPath( chapter ) ).Count( marker => !marker.Ambiguous );
-        }
-
+        var drawn = Enumerable.Range( 0, LargeBookChapters ).Sum( chapter => Prepared( status, session, LargeChapterPath( chapter ) ).Count( marker => !marker.Ambiguous ) );
         Assert.Equal( session.Project.References.Coordinates.Length, drawn );
         var buffer = session.Open( BookSide.Revision, first );
         session.UpdateDraft( buffer, buffer.Draft.Replace( "Teil", "Erster Teil", StringComparison.Ordinal ) );

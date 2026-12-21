@@ -29,7 +29,7 @@ public sealed partial class ReferenceSuite
     }
 
     /// <summary>A scheme's label as it is drawn where a text begins in a document's source.</summary>
-    private static ( string Label, int Offset, bool Ambiguous ) At( ReferenceScheme scheme, string label, string source, string text, bool ambiguous = false ) =>
+    private static ( string Label, int Offset, bool Ambiguous ) DrawnAt( ReferenceScheme scheme, string label, string source, string text, bool ambiguous = false ) =>
         ( scheme.Format( Label( label ) ), OffsetOf( source, text ), ambiguous );
 
     private static ( string Label, int Offset, bool Ambiguous )[] Drawn( ImmutableArray<ReferenceInlineMarker> markers ) =>
@@ -49,22 +49,22 @@ public sealed partial class ReferenceSuite
 
         var one = session.Project.After!.GetDocumentSource( LocatorChapterOne );
         var first = await status.MarkersAsync( session, LocatorChapterOne, ct );
-        Assert.Equal( [ At( KantA, "19", one, "Erster Absatz" ),
-            At( KantB, "33", one, "Erster Absatz" ),
-            At( MeinerPages, "93", one, "Erster Absatz" ),
-            At( KantA, "20", one, "Zweiter Absatz" ),
-            At( KantB, "34", one, "Zweiter Absatz" ),
-            At( KantA, "21", one, "Dritter Absatz" ) ],
+        Assert.Equal( [ DrawnAt( KantA, "19", one, "Erster Absatz" ),
+            DrawnAt( KantB, "33", one, "Erster Absatz" ),
+            DrawnAt( MeinerPages, "93", one, "Erster Absatz" ),
+            DrawnAt( KantA, "20", one, "Zweiter Absatz" ),
+            DrawnAt( KantB, "34", one, "Zweiter Absatz" ),
+            DrawnAt( KantA, "21", one, "Dritter Absatz" ) ],
             Drawn( first ) );
         Assert.Equal( [ KantA.Id, KantB.Id, MeinerPages.Id ], first.Take( 3 ).Select( marker => marker.Scheme ) );
 
         var two = session.Project.After!.GetDocumentSource( LocatorChapterTwo );
         var second = await status.MarkersAsync( session, LocatorChapterTwo, ct );
-        Assert.Equal( [ At( KantA, "51", two, "Vierter Absatz" ),
-            At( KantB, "75", two, "Vierter Absatz" ),
-            At( KantA, "52", two, "Fünfter Absatz" ),
-            At( KantB, "76", two, "Fünfter Absatz", true ),
-            At( KantA, "53", two, "Zeichen", true ) ],
+        Assert.Equal( [ DrawnAt( KantA, "51", two, "Vierter Absatz" ),
+            DrawnAt( KantB, "75", two, "Vierter Absatz" ),
+            DrawnAt( KantA, "52", two, "Fünfter Absatz" ),
+            DrawnAt( KantB, "76", two, "Fünfter Absatz", true ),
+            DrawnAt( KantA, "53", two, "Zeichen", true ) ],
             Drawn( second ) );
         Assert.Equal( second, Prepared( status, session, LocatorChapterTwo ) );
         Assert.Equal( first, Prepared( status, session, LocatorChapterOne ) );

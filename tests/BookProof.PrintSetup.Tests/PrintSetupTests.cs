@@ -1,3 +1,5 @@
+using System.IO.Compression;
+using Vipl.BookProof.Core;
 using System.Collections.Immutable;
 using System.Globalization;
 using Avalonia;
@@ -125,7 +127,136 @@ public sealed class PrintSetupTests
         Assert.Equal( ribbon.Commands[ "print-toc-detection" ].Title, AutomationProperties.GetName( small ) );
     }
 
-    // #700, #658. Layout changes must reuse the portable preview even without a desktop print engine.
+    // #702. Delay completion of the full render by observing the panel inside the host.
+    // A first-pass failure must still reach the complete spine, and a draft must never be current.
+    [ AvaloniaTheory ]
+    [ InlineData( false ) ]
+    [ InlineData( true ) ]
+    public async Task OpeningPagesPrecedeTheCompleteBook( bool failOpening )
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        var sheets = PreviewSheets( 1 );
+        PrintArtifacts opening = new( [ 1 ], [], 1, 100, 100, sheets, [], [] );
+        var complete = opening with
+        {
+            PagesPdf = [ 2 ]
+        };
+        List<int> requests = [];
+        bool partial = false;
+        host.Render = snapshot =>
+        {
+            requests.Add( snapshot.ReadingOrder.Length );
+            if ( snapshot.ReadingOrder.Length == 1 )
+                return failOpening ? throw new InvalidDataException() : opening;
+
+            var panel = workspace.PrintPreview;
+            partial = panel.Stale && panel.Artifacts == opening && panel.StatusText == PrintSetupText.PrintPreviewPartial;
+            return complete;
+        };
+
+        workspace.QueuePrintPreview();
+        await workspace.PrintPreviewTask;
+        Assert.Equal( [ 1, 2 ], requests );
+        Assert.Equal( !failOpening, partial );
+        Assert.Same( complete, workspace.PrintPreview.Artifacts );
+        Assert.False( workspace.PrintPreview.Stale );
+    }
+
+    // #702. Reprioritize a second chapter while the full layout is pending. A page selected
+    // in the provisional layout must follow its source when pagination changes underneath it.
+    [ AvaloniaFact ]
+    public async Task LatestRequestedPositionWinsDuringPagination()
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        var sheets = PreviewSheets( 3 );
+        PrintPosition first = new( "a.xhtml", "a" );
+        PrintPosition next = new( "b.xhtml", "b" );
+
+        PrintArtifacts draft = new( [ 1 ], [], 2, 100, 100, sheets, [], [] )
+        {
+            PageSources = [ [ next ], [ next ] ]
+        };
+        var complete = draft with
+        {
+            PagesPdf = [ 2 ],
+            PageCount = 3,
+            PageSources = [ [ first ], [ next ], [ next ] ]
+        };
+        List<string> requests = [];
+        TaskCompletionSource fullStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource<PrintArtifacts> full = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        host.RenderAsyncOverride = snapshot =>
+        {
+            requests.Add( string.Join( ",", snapshot.ReadingOrder ) );
+            if ( snapshot.ReadingOrder.Length == 1 )
+                return Task.FromResult( snapshot.ReadingOrder[ 0 ] == first.Path ? draft with
+                {
+                    PageSources = [ [ first ], [ first ] ]
+                } : draft );
+
+            fullStarted.SetResult();
+            return full.Task;
+        };
+
+        workspace.QueuePrintPreview();
+        await fullStarted.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        host.Session.Workspace.ActivePath = next.Path;
+        workspace.QueuePrintPreview();
+        Assert.Same( draft, workspace.PrintPreview.Artifacts );
+        workspace.RunPrintPreviewCommand( PrintPreviewCommand.Previous );
+        Assert.Equal( 1, workspace.PrintPreview.View.Page );
+        workspace.RunPrintPreviewCommand( PrintPreviewCommand.Next );
+        Assert.Same( draft, workspace.PrintPreview.Artifacts );
+        workspace.PrintPreview.Change( ( view, plan ) => plan.Go( view, 1 ) );
+        full.SetResult( complete );
+        await workspace.PrintPreviewTask;
+        Assert.Equal( [ "a.xhtml", "a.xhtml,b.xhtml", "b.xhtml", "a.xhtml", "b.xhtml" ], requests );
+        Assert.Equal( 2, workspace.PrintPreview.View.Page );
+        Assert.False( workspace.PrintPreview.Stale );
+    }
+
+    private async Task<PreviewHost> LongBookHostAsync()
+    {
+        LoadPrintStyles();
+        PreviewHost host = new( new PrintSettingsPanel( new NameScope(), new Favorites() ) );
+        host.Options.RefreshMilliseconds = 0;
+        host.Session.SetBook( BookSide.Revision, await LongBookAsync() );
+        return host;
+    }
+
+    private static PrintImpositionPlan PreviewSheets( int pages ) =>
+        PrintImpositionPlan.Create( pages, 100, 100, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) );
+
+    private static async Task<Book> LongBookAsync()
+    {
+        using MemoryStream bytes = new();
+        using ( ZipArchive archive = new( bytes, ZipArchiveMode.Create, true ) )
+        {
+            Add( "META-INF/container.xml", "<container><rootfiles><rootfile full-path='book.opf'/></rootfiles></container>" );
+            Add( "book.opf", """
+                <package xmlns="http://www.idpf.org/2007/opf" version="3.0">
+                  <manifest>
+                    <item id="a" href="a.xhtml" media-type="application/xhtml+xml"/>
+                    <item id="b" href="b.xhtml" media-type="application/xhtml+xml"/>
+                  </manifest>
+                  <spine><itemref idref="a"/><itemref idref="b"/></spine>
+                </package>
+                """ );
+            Add( "a.xhtml", "<html><body>First</body></html>" );
+            Add( "b.xhtml", $"<html><body>{new string( 'x', 140_000 )}</body></html>" );
+
+            void Add( string path, string content )
+            {
+                using StreamWriter writer = new( archive.CreateEntry( path ).Open() );
+                writer.Write( content );
+            }
+        }
+
+        return await Book.LoadBytesAsync( "preview.epub", bytes.ToArray() );
+    }
+
     [ AvaloniaFact ]
     public void PreviewSurvivesLayoutChanges()
     {
@@ -332,7 +463,11 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public bool PreviewOffered => true;
 
-    public bool IsSupported => false;
+    public Func<BookSnapshot, PrintArtifacts>? Render { get; set; }
+
+    public Func<BookSnapshot, Task<PrintArtifacts>>? RenderAsyncOverride { get; set; }
+
+    public bool IsSupported => Render is not null || RenderAsyncOverride is not null;
 
     public bool Closed => false;
 
@@ -346,7 +481,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public void Report( string message ) => Status = message;
 
-    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => throw new NotSupportedException();
+    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot ) ?? Task.FromResult( Render!( snapshot ) );
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
 

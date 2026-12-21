@@ -816,6 +816,9 @@
   <data name="PrintPreviewThumbnails" xml:space="preserve">
     <value>Pages of the print</value>
   </data>
+  <data name="PrintPreviewPartial" xml:space="preserve">
+    <value>Partial preview · Preparing the full book…</value>
+  </data>
   <data name="PrintPreviewUpdating" xml:space="preserve">
     <value>updating…</value>
   </data>

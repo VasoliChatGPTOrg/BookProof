@@ -816,6 +816,9 @@
   <data name="PrintPreviewThumbnails" xml:space="preserve">
     <value>Strane štampe</value>
   </data>
+  <data name="PrintPreviewPartial" xml:space="preserve">
+    <value>Delimičan pregled · Priprema se cela knjiga…</value>
+  </data>
   <data name="PrintPreviewUpdating" xml:space="preserve">
     <value>osvežava se…</value>
   </data>

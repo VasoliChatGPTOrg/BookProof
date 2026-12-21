@@ -89,9 +89,10 @@ public sealed class EditionComparisonWorkbench( EditingSession session, string? 
     public ImmutableArray<EditionParallelRow> Parallels( ImmutableArray<EditionComparisonRow> rows )
     {
         var library = Library;
+        // The rows of one comparison share its instance, so each comparison is taken once by identity.
         return [ .. rows
             .Select( row => row.Comparison )
-            .Distinct()
+            .Distinct<ReferenceComparison>( ReferenceEqualityComparer.Instance )
             .SelectMany( comparison => comparison.Parallels.Select( parallel => new EditionParallelRow( comparison, parallel, Describe( library, comparison.Query, parallel ) ) ) ) ];
     }
 
