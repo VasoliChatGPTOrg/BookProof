@@ -52,6 +52,15 @@ public sealed partial class StudioWindow
 
     private void QueueFind( bool force = false ) => FindController.Queue( force );
 
+    /// <summary>Searches the changed document again while the find pane is the one shown.</summary>
+    private void RefreshShownFind()
+    {
+        if ( ToolPaneSelected( "find" ) )
+        {
+            QueueFind( true );
+        }
+    }
+
     private sealed class FindHost( StudioWindow window ) : IFindPanelHost, IPlaceNavigationHost
     {
         public EditingSession Session => window.Session;
@@ -155,7 +164,7 @@ public sealed partial class StudioWindow
 
     private void RegisterFindCommands()
     {
-        SessionViews.Add( ResetFindForSession );
+        SessionViews.Add( ResetFindForSession, RefreshShownFind );
         ReplacementWorkflow editing = new( () => _closed ? null : Replacements,
             ReplacementQueryAsync,
             () => _findPanel.Replacement,

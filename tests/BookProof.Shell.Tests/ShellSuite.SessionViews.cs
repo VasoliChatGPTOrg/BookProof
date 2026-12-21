@@ -170,6 +170,67 @@ public sealed partial class ShellSuite
         }
     }
 
+    // #648 ("explicit change notifications" in its title; "stale-result rules"; "avoid bus as RPC or implicit ordering").
+    // A feature states what it does on a change where it registers. The delivery reaches it for the document its view
+    // belongs to and only while that change is the latest, so the owner of the delivery lists no feature.
+    [ AvaloniaFact( DisplayName = "A registered feature follows each latest change of the shown document and none of a replaced or ended one" ) ]
+    public void SessionViewReactions()
+    {
+        EditingSession firstBook = new(), secondBook = new();
+        SessionObservation? shown = null;
+        List<string> seen = [];
+        var edit = false;
+        SessionViews views = new( () => shown );
+        views.Add( () => seen.Add( "start" ), EditOnce );
+        views.OnChange( () => seen.Add( "follower" ) );
+
+        Show( firstBook );
+        Assert.Equal( [ "start" ], seen );
+        firstBook.Touch();
+        Assert.Equal( [ "start", "feature", "follower" ], seen );
+
+        seen.Clear();
+        edit = true;
+        firstBook.Touch();
+        // The feature edited the document while it was told: the superseded change reaches no later feature, the edit reaches each once.
+        Assert.Equal( [ "feature", "feature", "follower" ], seen );
+
+        seen.Clear();
+        Show( secondBook );
+        firstBook.Touch();
+        Assert.Equal( [ "start" ], seen );
+        views.OnChange( () => seen.Add( "late" ) );
+        secondBook.Touch();
+        Assert.Equal( [ "start", "feature", "follower", "late" ], seen );
+
+        seen.Clear();
+        shown!.Dispose();
+        secondBook.Touch();
+        Assert.Empty( seen );
+        return;
+
+        void EditOnce()
+        {
+            seen.Add( "feature" );
+            if ( !edit )
+                return;
+
+            edit = false;
+            firstBook.Touch();
+        }
+
+        void Show( EditingSession session )
+        {
+            var previous = shown;
+            shown = null;
+            previous?.Dispose();
+            shown = new( session, current => new( Factory, current ), deliver => deliver(), _ => true, _ =>
+            {
+            } );
+            views.OpenIn( shown );
+        }
+    }
+
     /// <summary>A window view that records its lifecycle (#648): the documents it started for, the changes it saw and how often it ended.</summary>
     private sealed class RecordedView( Func<object?>? probe = null, Action? started = null, Action? changed = null ) : ISessionParticipant<EditingSession>
     {
