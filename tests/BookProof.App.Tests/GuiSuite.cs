@@ -798,6 +798,17 @@ internal sealed partial class GuiSuite : IDisposable
         throw new TimeoutException( "UI task did not complete" );
     }
 
+    /// <summary>
+    /// After an input that ran a command: waits for that command, rethrowing its failure, and then until the interface is
+    /// idle, so a check does not have to know which background work the command starts (TD-87, #640). Each check states
+    /// its own provenance.
+    /// </summary>
+    private static void PumpCommand( StudioWindow studio )
+    {
+        Pump( studio.CommandTask );
+        Pump( studio.WhenIdleAsync() );
+    }
+
     private static void Settle( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
