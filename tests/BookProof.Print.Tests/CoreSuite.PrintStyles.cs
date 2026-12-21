@@ -153,6 +153,10 @@ public sealed partial class CoreSuite
         // the book itself keeps every byte. Each expectation is the layout of a book written that way by hand.
         var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" );
         var artifacts = await PrintEngine.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintStyleProfile(), CancellationToken.None );
+        // #702. A new layout can find the source of the page currently in view.
+        Assert.Equal( artifacts.PageCount, artifacts.PageSources.Length );
+        var position = Assert.IsType<PrintPosition>( artifacts.PageSources.SelectMany( sources => sources ).FirstOrDefault() );
+        Assert.Contains( position, artifacts.PageSources[ artifacts.PageFor( position )!.Value ] );
         var page = artifacts.UnitSize( PrintPreviewSurface.Pages );
         Assert.True( artifacts.PageCount > 0 && artifacts.PageTexts.Length == artifacts.PageCount, "Missing comparison pages" );
         Assert.True( page is { Width: > 0, Height: > 0 }, "Missing preview dimensions" );

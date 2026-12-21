@@ -29,6 +29,8 @@ public static class PrintEngine
             [ .. output.Layout.Findings.Select( finding => finding.Message ) ],
             [ .. pages.Select( page => string.Join( '\n', page.TextRuns.Select( run => run.Text ) ) ) ] )
         {
+            PageSources = [ .. pages.Select( page => page.TextRuns.Select( run => run.Source ).OfType<StructureAnchor>()
+                .Select( source => new PrintPosition( source.Path, source.Fragment ) ).Distinct().ToImmutableArray() ) ],
             FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
             Stages = output.Stages
         };

@@ -73,14 +73,14 @@ public sealed class BookSnapshot
         _classReferences = book.CaptureClassReferences( resources, ct );
     }
 
-    private BookSnapshot( BookSnapshot captured, ImmutableDictionary<string, ImmutableArray<byte>> resources )
+    private BookSnapshot( BookSnapshot captured, ImmutableDictionary<string, ImmutableArray<byte>> resources, ImmutableArray<string>? readingOrder = null )
     {
         Name = captured.Name;
         _sourcePath = captured._sourcePath;
         _epub = captured._epub;
         _original = captured._original;
         _main = captured._main;
-        ReadingOrder = captured.ReadingOrder;
+        ReadingOrder = readingOrder ?? captured.ReadingOrder;
         _resources = resources;
         Metadata = captured.Metadata;
         NavigationPath = captured.NavigationPath;
@@ -95,6 +95,9 @@ public sealed class BookSnapshot
     public BookSnapshot WithDocuments( IReadOnlyDictionary<string, string> sources ) => sources.Count == 0 ? this : new( this,
         _resources.SetItems( sources
         .Select( entry => KeyValuePair.Create( entry.Key, ImmutableArray.Create( Encoding.UTF8.GetBytes( XmlSyntax.NormalizeEncoding( entry.Value ) ) ) ) ) ) );
+
+    /// <summary>Limits traversal to a range of documents while retaining all linked resources.</summary>
+    public BookSnapshot ReadingRange( int start, int count ) => new( this, _resources, ReadingOrder.Slice( start, count ) );
 
     /// <summary>Captures the book as it is now; call it on the thread that owns the book.</summary>
     public static BookSnapshot Capture( Book book, CancellationToken ct = default )

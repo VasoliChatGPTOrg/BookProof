@@ -15,6 +15,58 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     ImmutableArray<string> Findings,
     ImmutableArray<string> PageTexts )
 {
+    /// <summary>Source blocks in reading order on each page, independent of page numbers and margins.</summary>
+    public ImmutableArray<ImmutableArray<PrintPosition>> PageSources { get; init; } = [];
+
+    /// <summary>Keep the continuation when a paragraph spans several pages.</summary>
+    public PrintPosition? PositionAt( int page )
+    {
+        if ( page < 0 || page >= PageSources.Length || PageSources[ page ].FirstOrDefault() is not { } source )
+            return null;
+        var start = page;
+        while ( start > 0 && PageSources[ start - 1 ].Contains( source ) )
+        {
+            start --;
+        }
+        return source with
+        {
+            Continuation = page - start
+        };
+    }
+
+    public int? PageFor( PrintPosition? position )
+    {
+        if ( position is null )
+            return null;
+        int? fallback = null;
+        int? matched = null;
+        var remaining = position.Continuation;
+        for ( var page = 0; page < PageSources.Length; page ++ )
+        {
+            foreach ( var source in PageSources[ page ] )
+            {
+                if ( source.Path != position.Path )
+                    continue;
+                if ( position.LastPage )
+                {
+                    fallback = page;
+                    continue;
+                }
+
+                fallback ??= page;
+                if ( position.Fragment is null || source.Fragment == position.Fragment )
+                {
+                    matched = page;
+                    if ( remaining -- == 0 )
+                        return page;
+                    break;
+                }
+            }
+        }
+
+        return matched ?? fallback;
+    }
+
     public const double MicrometersPerPoint = 25_400.0 / 72;
 
     /// <summary>The findings with their kinds and places, which the diagnostics keep without their explanations unless the book's text is included (#596).</summary>
@@ -44,3 +96,11 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
 /// Revision with the profile before its last change; the profile it was laid out with, what it is, and the pages that differ.
 /// </summary>
 public sealed record PrintComparisonPrint( PrintArtifacts Artifacts, PrintProfile Profile, PrintComparisonBasis Basis, string Caption, PrintComparison Pages );
+
+/// <summary>A source document and optional element ID or structural path in that document.</summary>
+public sealed record PrintPosition( string Path, string? Fragment )
+{
+    public int Continuation { get; init; }
+
+    public bool LastPage { get; init; }
+}

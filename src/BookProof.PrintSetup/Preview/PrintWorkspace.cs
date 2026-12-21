@@ -11,14 +11,23 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
 
     public void Cancel()
     {
-        _printPreviewRefresh.Cancel();
+        StopPreview();
         _printOutput.Cancel();
         _printPreviewSource = default;
         _printBeforeSource = null;
     }
 
+    private void StopPreview()
+    {
+        _refreshRange = null;
+        _priority.Cancel();
+        _printPreviewRefresh.Cancel();
+    }
+
     public void Dispose()
     {
+        _refreshRange = null;
+        _priority.Dispose();
         _printPreviewRefresh.Dispose();
         _printOutput.Dispose();
         _printPreview?.Dispose();
@@ -27,6 +36,11 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     // Session: kept, the session's Changed refresh queues a new preview on this slot, and a preview is shown only for its own source stamp.
     private readonly LatestOperation _printPreviewRefresh = new();
     private PrintPreviewPanel? _printPreview;
+    private readonly LatestOperation _priority = new();
+    private PrintPosition? _requested;
+    private PrintPosition? _editorPosition;
+    private Func<Task>? _refreshRange;
+    private ImmutableArray<string> _previewDocuments = [];
 
     /// <summary>The revision, its resources, documents and drafts, and the profile the shown or awaited print was asked for.</summary>
     private ( EditingSession? Session, Book? Book, long Resources, long Documents, int Drafts, string? Profile ) _printPreviewSource;
@@ -77,6 +91,15 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     private PrintPreviewPanel BuildPrintPreview()
     {
         var panel = new PrintPreviewPanel( host.Options );
+        panel.PageRequested += position =>
+        {
+            var changedChapter = position?.Path != _requested?.Path;
+            _requested = position;
+            if ( changedChapter && _refreshRange is { } refresh && !panel.PartialPreview )
+            {
+                _ = refresh();
+            }
+        };
         panel.ViewChanged += host.ViewChanged;
         return panel;
     }
@@ -90,7 +113,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     {
         if ( !PrintPreviewOffered )
         {
-            _printPreviewRefresh.Cancel();
+            StopPreview();
             _printPreviewSource = default;
             _printBeforeSource = null;
             return;
@@ -105,8 +128,33 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         var session = Session;
         var source = PrintSourceStamp();
         var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
+        var editor = EditorPosition( session );
+        var moved = editor != _editorPosition || source.Book != _printPreviewSource.Book;
+        _editorPosition = editor;
+        if ( moved )
+        {
+            _requested = editor;
+        }
         if ( source == _printPreviewSource && before?.Source == _printBeforeSource )
+        {
+            if ( moved && !PrintPreview.View.Compare && PrintPreview.View.Surface == PrintPreviewSurface.Pages )
+            {
+                if ( PrintPreview.Artifacts?.PageFor( editor ) is { } page && ( !PrintPreview.Stale || PrintPreview.PartialPreview ) )
+                {
+                    _priority.Cancel();
+                    PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );
+                }
+                else if ( _refreshRange is { } refresh )
+                {
+                    _ = refresh();
+                }
+            }
+
             return;
+        }
+
+        _refreshRange = null;
+        _priority.Cancel();
 
         _printPreviewSource = source;
         _printBeforeSource = before?.Source;
@@ -119,14 +167,44 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             PrintArtifacts artifacts;
             try
             {
-                artifacts = _laidOutPrint is { } laidOut && laidOut.Source == source
-                    ? laidOut.Print
-                    : await host.RenderAsync( await session.CaptureRevisionWithDraftsAsync( work.Token ), profile, work.Token );
+                if ( _laidOutPrint is { } laidOut && laidOut.Source == source )
+                {
+                    artifacts = laidOut.Print;
+                }
+                else
+                {
+                    var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
+                    if ( !work.IsCurrent || host.Closed || source != PrintSourceStamp() )
+                        return;
+                    if ( !compare && PrintPreview.View.Surface == PrintPreviewSurface.Pages && IsLongBook( snapshot ) )
+                    {
+                        _refreshRange = () => _priority.RunAsync( async request =>
+                        {
+                            var range = PreviewRange( snapshot, _requested );
+                            if ( range is null )
+                                return;
+                            var draft = await TryPreviewAsync( range, profile, request.Token );
+                            if ( request.IsCurrent && work.IsCurrent && !host.Closed && source == PrintSourceStamp()
+                                && PrintPreview.View.Surface == PrintPreviewSurface.Pages
+                                && draft is { PageCount: > 0 } && !draft.PagesPdf.IsDefaultOrEmpty )
+                            {
+                                _previewDocuments = range.ReadingOrder;
+                                PrintPreview.Show( draft, profile, partialPreview: true, position: _requested );
+                            }
+                        } );
+                        await _refreshRange();
+                    }
+
+                    work.Token.ThrowIfCancellationRequested();
+                    artifacts = await host.RenderAsync( snapshot, profile, work.Token );
+                }
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {
                 if ( work.IsCurrent && !host.Closed && ReferenceEquals( Session, session ) )
                 {
+                    _refreshRange = null;
+                    _priority.Cancel();
                     PrintPreview.ShowMessage( ControlsText.Format( PrintSetupText.PrintPreviewFailed, error.Message ) );
                 }
 
@@ -135,11 +213,13 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
 
             if ( !work.IsCurrent || host.Closed || source != PrintSourceStamp() )
                 return;
+            _refreshRange = null;
+            _priority.Cancel();
             _laidOutPrint = ( source, artifacts );
             var ( compared, note ) = before is { } asked ? await PrintBeforeAsync( session, asked, artifacts, work.Token ) : ( null, compare ? PrintSetupText.PrintCompareNoBasis : null );
             if ( !work.IsCurrent || host.Closed || source != PrintSourceStamp() )
                 return;
-            PrintPreview.Show( artifacts, profile, compared, note );
+            PrintPreview.Show( artifacts, profile, compared, note, position: compare ? null : _requested );
         } );
     }
 
@@ -216,6 +296,9 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     /// <summary>Changes what the preview shows; the profile, the book and the print stay as they are.</summary>
     public void RunPrintPreviewCommand( PrintPreviewCommand command )
     {
+        if ( command is PrintPreviewCommand.Next or PrintPreviewCommand.Previous && TryStepBeyondRange( command == PrintPreviewCommand.Next ) )
+            return;
+
         PrintPreview.Change( ( view, plan ) => command switch
         {
             PrintPreviewCommand.Single => view with

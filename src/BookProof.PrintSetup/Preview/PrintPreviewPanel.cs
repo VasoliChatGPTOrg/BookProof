@@ -140,7 +140,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     /// <summary>Whether the stage shows the print it is compared with before the shown print.</summary>
     public bool Comparing => View.Compare && Before is not null && Artifacts is not null;
 
-    /// <summary>Whether the shown print is older than the book or the profile, while a newer one is being made.</summary>
+    internal bool PartialPreview { get; private set; }
+
+    /// <summary>Whether the shown pages are provisional or belong to an earlier revision or profile.</summary>
     public bool Stale { get; private set; }
 
     public string StatusText => _status.Text ?? "";
@@ -176,20 +178,22 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     /// <summary>The view changed: through a command, a thumbnail or a new print.</summary>
     public event Action? ViewChanged;
 
+    internal event Action<PrintPosition?>? PageRequested;
+
     /// <summary>
     /// Shows a print, and the print it is compared with or why there is none. The view keeps its arrangement, surface,
     /// scale, guides and comparison, and its place where the new print still has it.
     /// </summary>
-    public void Show( PrintArtifacts artifacts, PrintProfile profile, PrintComparisonPrint? before = null, string? beforeNote = null )
+    public void Show( PrintArtifacts artifacts, PrintProfile profile, PrintComparisonPrint? before = null, string? beforeNote = null, bool partialPreview = false, PrintPosition? position = null )
     {
         ArgumentNullException.ThrowIfNull( artifacts );
         Artifacts = artifacts;
         _profile = profile;
         Before = before;
         BeforeNote = before is null ? beforeNote : null;
-        Stale = false;
+        Stale = PartialPreview = partialPreview;
         Plan = PrintPreviewPlan.Create( artifacts.PageCount, artifacts.Sheets, PrintMargins.BoundRight( profile ) );
-        View = Plan.Normalize( View );
+        View = View.Surface == PrintPreviewSurface.Pages && artifacts.PageFor( position ) is { } page ? Plan.Go( View, page ) : Plan.Normalize( View );
         ShowView( true );
     }
 
@@ -200,7 +204,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         Before = null;
         BeforeNote = null;
         Plan = null;
-        Stale = false;
+        Stale = PartialPreview = false;
         _generation ++;
         ClearStage();
         _showing = true;
@@ -240,7 +244,12 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             Zoom = View.Zoom,
             ZoomPercent = View.ZoomPercent
         } == View;
+        var moved = changed.Page != View.Page;
         View = changed;
+        if ( moved && View.Surface == PrintPreviewSurface.Pages )
+        {
+            PageRequested?.Invoke( Artifacts?.PositionAt( View.Page ) );
+        }
         if ( Plan is null )
         {
             ViewChanged?.Invoke();
@@ -519,6 +528,14 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         if ( Artifacts is not { } artifacts || Plan is not { } plan || plan.UnitCount( View.Surface ) == 0 || artifacts.Pdf( View.Surface ).IsDefaultOrEmpty )
         {
             _status.Text = Stale ? PrintSetupText.PrintPreviewUpdating : "";
+            _problems.Text = "";
+            _problems.IsVisible = false;
+            return;
+        }
+
+        if ( PartialPreview )
+        {
+            _status.Text = PrintSetupText.PrintPreviewPartial;
             _problems.Text = "";
             _problems.IsVisible = false;
             return;
