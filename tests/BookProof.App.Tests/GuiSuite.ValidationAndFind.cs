@@ -213,7 +213,7 @@ internal sealed partial class GuiSuite
                 RoutedEvent = InputElement.KeyDownEvent,
                 Key = Key.Enter
             } );
-            Pump( studio.ProblemNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( editor.SelectedText == "<p id='duplicate-problem' data-check='x'>" && editor.CaretOffset == source.IndexOf( "<p id='duplicate-problem' data-check", StringComparison.Ordinal ) + editor.SelectionLength && editor.IsKeyboardFocusWithin );
             Check( other.Draft == draft && other.Modified && Preserved( book, baseline ) && list.SelectedItem is InspectionRow { Name: "Duplicate ID" } );
@@ -223,7 +223,7 @@ internal sealed partial class GuiSuite
             var css = list.Items.OfType<InspectionRow>().First( row => row is { Name: "CSS hides content", Source.Path: cssPath } );
             list.SelectedItem = css;
             Find<Button>( studio, "StudioProblemOpenSource" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.ProblemNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ActivePath == cssPath && !studio.Views[ BookSide.Revision ].Editors[ cssPath ].IsReadOnly && studio.GlobalStatus.Text!.Contains( "no exact range" ) && other.Draft == draft );
             filter.SelectedIndex = 3;
             Check( list.ItemCount == 0 && !Find<Button>( studio, "StudioProblemOpenSource" ).IsEnabled );
@@ -278,7 +278,6 @@ internal sealed partial class GuiSuite
             foreach ( var expected in errors )
             {
                 Execute( studio, "problem-next" );
-                Pump( studio.ProblemNavigationTask );
                 Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem must select the listed problems in order" );
                 if ( expected.Source is not { Offset: { } offset } exact )
                 {
@@ -336,7 +335,6 @@ internal sealed partial class GuiSuite
                 "The ribbon's severity filter did not list only errors" );
             menu.Flyout!.Hide();
             Execute( studio, "problem-next" );
-            Pump( studio.ProblemNavigationTask );
             Check( list.SelectedItem is InspectionRow { Level: FindingLevel.Error } && ReferenceEquals( list.SelectedItem, list.Items[ 0 ] ), "Next problem does not follow the ribbon's filter" );
             // Issue #604 (commands no test named): the warning and suggestion filters select their own level in the panel.
             foreach ( var ( command, index, level ) in new[]
@@ -412,7 +410,6 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed );
 
             Execute( studio, "workspace-structure", "problem-next" );
-            Pump( studio.ProblemNavigationTask );
             Check( severity.SelectedIndex == 1 && category.SelectedItem?.ToString() == FindingCaptions.Caption( ValidationRuleFamily.LinksAndIds )
                 && search.Text == "second.xhtml" && list.SelectedItem is InspectionRow { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error, Source.Path: "second.xhtml" },
                 "Structure did not restore its filters or navigate to the filtered problem" );
@@ -491,7 +488,6 @@ internal sealed partial class GuiSuite
             var errors = analysis.Validation.Issues.Where( row => row is { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error } ).ToArray();
             Check( errors.Length > 0 && Listed().Length == errors.Length && Listed().All( errors.Contains ), "The category and severity filters did not combine" );
             Execute( studio, "problem-next" );
-            Pump( studio.ProblemNavigationTask );
             Check( list.SelectedItem is InspectionRow { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error }, "Next problem does not follow both filters" );
             Execute( studio, "problem-category-markup" );
             Check( Listed().Length == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,

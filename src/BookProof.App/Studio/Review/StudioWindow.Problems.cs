@@ -44,6 +44,10 @@ public sealed partial class StudioWindow
         public void Failed( Exception exception, string title ) => window.ShowOperationFailure( exception, title, FindingsText.CouldNotOpenValidationProblemMessage );
     }
 
+    /// <summary>
+    /// The latest navigation to a listed problem or finding. The idle wait includes it (TD-87, #640); checks read it only to
+    /// prove that an input started no navigation.
+    /// </summary>
     internal Task ProblemNavigationTask { get; private set; } = Task.CompletedTask;
 
     private void RegisterProblemNavigation()
