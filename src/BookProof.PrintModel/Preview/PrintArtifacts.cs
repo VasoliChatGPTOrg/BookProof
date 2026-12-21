@@ -43,10 +43,8 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
         var remaining = position.Continuation;
         for ( var page = 0; page < PageSources.Length; page ++ )
         {
-            foreach ( var source in PageSources[ page ] )
+            foreach ( var source in PageSources[ page ].Where( source => source.Path == position.Path ) )
             {
-                if ( source.Path != position.Path )
-                    continue;
                 if ( position.LastPage )
                 {
                     fallback = page;
@@ -54,13 +52,12 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
                 }
 
                 fallback ??= page;
-                if ( position.Fragment is null || source.Fragment == position.Fragment )
-                {
-                    matched = page;
-                    if ( remaining -- == 0 )
-                        return page;
-                    break;
-                }
+                if ( position.Fragment is not null && source.Fragment != position.Fragment )
+                    continue;
+                matched = page;
+                if ( remaining -- == 0 )
+                    return page;
+                break;
             }
         }
 

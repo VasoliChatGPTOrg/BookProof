@@ -143,7 +143,7 @@ public sealed class PrintSetupTests
             PagesPdf = [ 2 ]
         };
         List<int> requests = [];
-        bool partial = false;
+        var partial = false;
         host.Render = snapshot =>
         {
             requests.Add( snapshot.ReadingOrder.Length );
@@ -191,10 +191,12 @@ public sealed class PrintSetupTests
         {
             requests.Add( string.Join( ",", snapshot.ReadingOrder ) );
             if ( snapshot.ReadingOrder.Length == 1 )
+            {
                 return Task.FromResult( snapshot.ReadingOrder[ 0 ] == first.Path ? draft with
                 {
                     PageSources = [ [ first ], [ first ] ]
                 } : draft );
+            }
 
             fullStarted.SetResult();
             return full.Task;
@@ -212,7 +214,7 @@ public sealed class PrintSetupTests
         // #702. A delayed request for the previous chapter must lose to a click on
         // another visible page, even if the renderer finishes after cancellation.
         TaskCompletionSource<PrintArtifacts> delayed = new();
-        CancellationToken previous = default;
+        var previous = CancellationToken.None;
         host.RenderAsyncOverride = ( _, token ) =>
         {
             previous = token;
@@ -236,8 +238,13 @@ public sealed class PrintSetupTests
     private async Task<PreviewHost> LongBookHostAsync()
     {
         LoadPrintStyles();
-        PreviewHost host = new( new PrintSettingsPanel( new NameScope(), new Favorites() ) );
-        host.Options.RefreshMilliseconds = 0;
+        PreviewHost host = new( new PrintSettingsPanel( new NameScope(), new Favorites() ) )
+        {
+            Options =
+            {
+                RefreshMilliseconds = 0
+            }
+        };
         host.Session.SetBook( BookSide.Revision, await LongBookAsync() );
         return host;
     }
@@ -248,7 +255,7 @@ public sealed class PrintSetupTests
     private static async Task<Book> LongBookAsync()
     {
         using MemoryStream bytes = new();
-        using ( ZipArchive archive = new( bytes, ZipArchiveMode.Create, true ) )
+        await using ( ZipArchive archive = new( bytes, ZipArchiveMode.Create, true ) )
         {
             Add( "META-INF/container.xml", "<container><rootfiles><rootfile full-path='book.opf'/></rootfiles></container>" );
             Add( "book.opf", """

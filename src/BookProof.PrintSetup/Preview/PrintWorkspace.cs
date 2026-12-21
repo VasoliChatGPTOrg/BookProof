@@ -141,17 +141,16 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         }
         if ( source == _printPreviewSource && before?.Source == _printBeforeSource )
         {
-            if ( moved && !PrintPreview.View.Compare && PrintPreview.View.Surface == PrintPreviewSurface.Pages )
+            if ( !moved || PrintPreview.View is not { Compare: false, Surface: PrintPreviewSurface.Pages } )
+                return;
+            if ( PrintPreview.Artifacts?.PageFor( editor ) is { } page && ( !PrintPreview.Stale || PrintPreview.PartialPreview ) )
             {
-                if ( PrintPreview.Artifacts?.PageFor( editor ) is { } page && ( !PrintPreview.Stale || PrintPreview.PartialPreview ) )
-                {
-                    _priority.Cancel();
-                    PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );
-                }
-                else if ( _refreshRange is { } refresh )
-                {
-                    _ = refresh();
-                }
+                _priority.Cancel();
+                PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );
+            }
+            else if ( _refreshRange is { } refresh )
+            {
+                _ = refresh();
             }
 
             return;
@@ -191,7 +190,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                             var draft = await TryPreviewAsync( range, profile, request.Token );
                             if ( request.IsCurrent && work.IsCurrent && !host.Closed && source == PrintSourceStamp()
                                 && PrintPreview.View.Surface == PrintPreviewSurface.Pages
-                                && draft is { PageCount: > 0 } && !draft.PagesPdf.IsDefaultOrEmpty )
+                                && draft is { PageCount: > 0, PagesPdf.IsDefaultOrEmpty: false } )
                             {
                                 _previewDocuments = range.ReadingOrder;
                                 PrintPreview.Show( draft, profile, partialPreview: true, position: _requested );
@@ -206,12 +205,11 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {
-                if ( work.IsCurrent && !host.Closed && ReferenceEquals( Session, session ) )
-                {
-                    _refreshRange = null;
-                    _priority.Cancel();
-                    PrintPreview.ShowMessage( ControlsText.Format( PrintSetupText.PrintPreviewFailed, error.Message ) );
-                }
+                if ( !work.IsCurrent || host.Closed || !ReferenceEquals( Session, session ) )
+                    return;
+                _refreshRange = null;
+                _priority.Cancel();
+                PrintPreview.ShowMessage( ControlsText.Format( PrintSetupText.PrintPreviewFailed, error.Message ) );
 
                 return;
             }
