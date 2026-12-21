@@ -187,7 +187,7 @@ public sealed class PrintSetupTests
         List<string> requests = [];
         TaskCompletionSource fullStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
         TaskCompletionSource<PrintArtifacts> full = new( TaskCreationOptions.RunContinuationsAsynchronously );
-        host.RenderAsyncOverride = snapshot =>
+        host.RenderAsyncOverride = ( snapshot, _ ) =>
         {
             requests.Add( string.Join( ",", snapshot.ReadingOrder ) );
             if ( snapshot.ReadingOrder.Length == 1 )
@@ -209,7 +209,23 @@ public sealed class PrintSetupTests
         Assert.Equal( 1, workspace.PrintPreview.View.Page );
         workspace.RunPrintPreviewCommand( PrintPreviewCommand.Next );
         Assert.Same( draft, workspace.PrintPreview.Artifacts );
+        // #702. A delayed request for the previous chapter must lose to a click on
+        // another visible page, even if the renderer finishes after cancellation.
+        TaskCompletionSource<PrintArtifacts> delayed = new();
+        CancellationToken previous = default;
+        host.RenderAsyncOverride = ( _, token ) =>
+        {
+            previous = token;
+            return delayed.Task;
+        };
+        workspace.RunPrintPreviewCommand( PrintPreviewCommand.Previous );
+        Assert.True( previous.CanBeCanceled );
+        Assert.False( previous.IsCancellationRequested );
         workspace.PrintPreview.Change( ( view, plan ) => plan.Go( view, 1 ) );
+        Assert.True( previous.IsCancellationRequested );
+        delayed.SetResult( complete );
+        await Task.Yield();
+        Assert.Same( draft, workspace.PrintPreview.Artifacts );
         full.SetResult( complete );
         await workspace.PrintPreviewTask;
         Assert.Equal( [ "a.xhtml", "a.xhtml,b.xhtml", "b.xhtml", "a.xhtml", "b.xhtml" ], requests );
@@ -465,7 +481,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public Func<BookSnapshot, PrintArtifacts>? Render { get; set; }
 
-    public Func<BookSnapshot, Task<PrintArtifacts>>? RenderAsyncOverride { get; set; }
+    public Func<BookSnapshot, CancellationToken, Task<PrintArtifacts>>? RenderAsyncOverride { get; set; }
 
     public bool IsSupported => Render is not null || RenderAsyncOverride is not null;
 
@@ -481,7 +497,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public void Report( string message ) => Status = message;
 
-    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot ) ?? Task.FromResult( Render!( snapshot ) );
+    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot, cancellationToken ) ?? Task.FromResult( Render!( snapshot ) );
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
 

@@ -95,7 +95,11 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         {
             var changedChapter = position?.Path != _requested?.Path;
             _requested = position;
-            if ( changedChapter && _refreshRange is { } refresh && !panel.PartialPreview )
+            if ( panel.PartialPreview && !_previewDocuments.IsEmpty )
+            {
+                _priority.Cancel();
+            }
+            else if ( changedChapter && _refreshRange is { } refresh )
             {
                 _ = refresh();
             }
@@ -156,6 +160,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         _refreshRange = null;
         _priority.Cancel();
 
+        _previewDocuments = [];
         _printPreviewSource = source;
         _printBeforeSource = before?.Source;
         var profile = PrintSettings.Profile;
