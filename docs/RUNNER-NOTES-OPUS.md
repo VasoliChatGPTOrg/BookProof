@@ -48,6 +48,19 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   (7917169760). Run 2449 (50833655451) was pending when this was written. Do not close #648 on local evidence.
 - **Runs.** The push replaced run 2446 (8c2d1ea0c) through the workflow concurrency rule. Run 2438 (30303ca21) was
   still queued at 15:25Z, so #676 and #686 still lack a completed integrated stage.
+- **Local GUI suite on 5db8850c3 plus the queued TD-87 slice (896 checks): 894 passed, 2 failed.**
+  - "Every catalog command is found by the command search…": `docs/design/workspaces-v17/command-matrix.md` has no row
+    for `zotero-update-records`, which c4831a197 (#687) registered. Not this runner's change; reported on #675
+    (7917795958) beside Codex's claim for the binding inventory.
+  - "A move stage is edited in the move editor…": the wait for the kept stage ran out once in shard 1 of 4; shard 1
+    alone then passed 224 of 224. Cause: the check started the preview before the queued field edits were delivered,
+    so a late edit discarded the finished preview. The sibling check in `GuiSuite.MoveElements` has delivered them
+    first since #601. Repaired the same way in a queued test-only commit on `opus-held`; the check passed alone three
+    times before and after, so the repair rests on the code path, not on a reproduced failure.
+- **Run 2438 evidence.** Linux GUI 1–3 passed 895 of 895 with the three *Reference labels* checks, and the
+  `linux-checks` step *Verify desktop without References and Zotero* passed; the job failed on its catalog step
+  (fixed by Codex in 5cf99e002). Both summaries (#686: 7909500318, #676: 7907149930) carry the links and timings and
+  now wait on run 2450 (50834919228) or its successor. Run 2449 was replaced by 2450 and removed by the cleanup.
 
 ## 2026-12-21 (midday) — owner priority update, evidence summaries for #676 and #686
 
