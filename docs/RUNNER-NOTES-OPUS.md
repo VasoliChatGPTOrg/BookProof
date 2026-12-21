@@ -90,6 +90,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `jb inspectcode BookProof.slnx --no-build --no-swea --severity=HINT "--include=<file>;…"` after a Debug build. On the
   28 files of the command wait slice: 0 results, 580 s after a 90 s build. It does not see solution-wide findings
   (`MemberCanBePrivate.Global`); those remain for the integrated job.
+  **Replayed on the cause:** on the 19 files as they were before f6d4664b8 the same command reports 30 of the 32
+  findings in 486 s; the two it misses are the `MemberCanBePrivate.Global` ones.
 - **#676, cold InspectCode.** The integrated InspectCode of 2420 took 80m29s with `Cache not found`, against 3m05s in
   2393; its cache key hashes the project graph inputs, not the sources (issue comment 7905285277).
 - **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not

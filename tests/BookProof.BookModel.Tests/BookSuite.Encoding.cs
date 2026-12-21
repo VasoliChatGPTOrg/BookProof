@@ -7,11 +7,11 @@ namespace Vipl.BookProof.BookModel.Tests;
 
 public sealed partial class BookSuite
 {
-    private static byte[] DeclaredXhtml( string encoding, byte[] text ) =>
+    private static byte[] DeclaredXhtml( string encoding, ReadOnlySpan<byte> text ) =>
     [
         .. Encoding.ASCII.GetBytes( $"<?xml version=\"1.0\" encoding=\"{encoding}\"?><html xmlns=\"http://www.w3.org/1999/xhtml\"><body><p>" ),
         .. text,
-        .. Encoding.ASCII.GetBytes( "</p></body></html>" )
+        .. "</p></body></html>"u8
     ];
 
     // #451 (encoding at import with valid and malformed encodings), transferred to #690; the refusal is in Book.cs
@@ -30,7 +30,7 @@ public sealed partial class BookSuite
             foreach ( var culture in new[] { "en-US", "sr-Latn-RS", "sr-Cyrl-RS" } )
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
-                var unknown = Assert.Throws<InvalidDataException>( () => Book.Decode( DeclaredXhtml( "x-bookproof-unknown", "a"u8.ToArray() ) ) );
+                var unknown = Assert.Throws<InvalidDataException>( () => Book.Decode( DeclaredXhtml( "x-bookproof-unknown", "a"u8 ) ) );
                 Assert.Equal( ErrorText.Format( BookModelErrors.UnknownDeclaredEncoding, "x-bookproof-unknown" ), unknown.Message );
                 Assert.IsType<ArgumentException>( unknown.InnerException, exactMatch: false );
             }
