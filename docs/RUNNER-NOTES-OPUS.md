@@ -26,7 +26,47 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
-## 2026-12-21 (morning) — #686 module evidence, #676 timing reconciliation, a held test-only batch
+## 2026-12-21 (forenoon) — run 2418, the cleanup gate run locally, TD-87 PDF slice
+
+- **Run 2418 stopped before the tests.** Its integrated cleanup converged in two passes (20m35s) and pushed 167486a43:
+  three unused `CultureInfo` aliases (`GuiSuite.ChangeOverview.cs`, `GuiSuite.ChangeTypes.cs`,
+  `GuiSuite.ReviewBatches.cs`) and one qualified `AvaloniaEdit.Editing.Selection` in `GuiSuite.BookFixtures.cs`.
+  All four come from c2a21dfe0. Integration stops on a changed SHA, so `test`, `test-macos` and the gates failed
+  without running. #686 stays open; Codex holds main until a verification passes cleanup without edits (#675,
+  7902705532, acknowledged in 7902743194).
+- **Why the local checks missed it.** The compiler, the style tool and the clone check accept an unused alias and a
+  qualified name. Only the gate's own pair finds them: `jb cleanupcode` with the *BookProof Safe* profile and
+  `dotnet format style` for IDE0001, IDE0002, IDE0004, IDE0005 and IDE0047 (`scripts/cleanup.cjs`).
+- **Rule since then.** Before a QUEUE or push of App or App-test files, run that pair on the changed files in the full
+  solution after a Debug build, and commit what it changes:
+  `jb cleanupcode BookProof.slnx "--profile=BookProof Safe" "--include=**/<file>;…" --no-updates`, then
+  `dotnet format style BookProof.slnx --no-restore --severity info --diagnostics IDE0001 IDE0002 IDE0004 IDE0005 IDE0047 --include <files>`.
+  Measured on the nine files of the TD-87 slice: Debug build of the App tests 149 s, `cleanupcode` 286 s (it builds the
+  solution itself), `dotnet format style` 30 s; neither changed a file.
+- **#676.** Runs 2415 and 2418 are recorded on the issue (comment 7902747734): one cleanup edit ends a dispatch after 20
+  to 48 minutes and 54 to 90 runner minutes without a test result. Gaps 1 and 2 stay open until a run reaches the GUI
+  shards.
+- **TD-87 (#640), PDF slice (claim 7902588314 on #675, held off main).** The window registers its latest PDF page render
+  and the read of the scan's text layer with `WaitWhenIdle` (`AttachPdfActions` in `StudioWindow.PdfPages.cs`). A
+  finished text read retires the navigation map and queues the position status, so a check that continues after a
+  scan load no longer overlaps it.
+  - **Tests, mechanics only.** Five plain `PdfTextTask` waits (source coordinates, their OCR and caret checks, PDF text
+    synchronization) and four plain `PdfRenderTask` waits (three in `GuiSuite.ThemeAndPdf.cs`, one in
+    `GuiSuite.PdfNavigation.cs`) use `WhenIdleAsync`. No assertion changed.
+  - **Kept.** Every wait that compares a render task by reference, holds a render behind a gate or expects its
+    failure; the Kant corpus wait with its longer limit; the SingleView suite (another host and owner). Both
+    properties stay: production awaits `PdfTextTask`, and checks read `PdfRenderTask` as an intermediate state.
+  - **Large-work check.** `Execute` now waits for the text read too, which is no part of a page turn, so the check
+    waits for idle before it starts timing the turn. The scan-open time still ends at the first rendered page and
+    both budgets are unchanged.
+  - **Local checks.** Release build 0 warnings; full GUI suite r80 in four shards 895 of 895 (224, 224, 224, 223),
+    Tesseract hidden and restored. The suite ran on the tree before the rebase onto 167486a43, which changed only
+    the four imports above.
+    After the rebase: style 0, clones 22 blocks / 1068 tokens in tests and 0 in `src`, the cleanup pair without a change.
+- **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not
+  restarted.
+
+## 2026-12-21 (morning) — #686 module evidence, #676 timing reconciliation, the sixth test-only batch
 
 - **#686.** [Build 2406](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50707444193) at bfab45848 contains
   every #686 commit up to 1b1d69cfa. Its module jobs passed for References, SourceEditing, DocumentSurfaces,
@@ -55,9 +95,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     38.1 min and about 59 min in build 855; 256.4 runner minutes. The shards are faster than the old single GUI
     step, and the loop is slower because cleanup and Qodana precede the tests by the owner's stage order.
   - **Next.** Confirm these timings on #676 from a passing integrated run when Codex has one.
-- **Test-only duplicate reduction, sixth batch: done locally, released, not on main.** Claimed on #675 (7900456781),
-  then released at Codex's request (7900699920) while the work was already done. It waits in a local commit, backed
-  up on the progress branch, until Codex allows the push.
+- **Test-only duplicate reduction, sixth batch: on main as c2a21dfe0.** Claimed on #675 (7900456781), released at
+  Codex's request (7900699920) while the work was already done, claimed again after his go-ahead (7901506858) and
+  pushed; DONE in 7901829050.
   - **Change.** Repeated steps of the GUI checks get one owner each: `LoadSnapshot` (27 sites: snapshot a book's
     bytes, then load it), `LoadSamples`, `OpenLinkOriginal`, `ShowRevisionCode` (with and without loading the
     revision), `SelectBackward`, `InEnglishAndSerbian` (three two-language loops), `AcceptVisibleChanges`,
@@ -68,10 +108,20 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   - **Tooling.** The 27 identical three-statement sites were rewritten with one anchored multi-line substitution that
     requires the same identifier in all three statements, then compiled and reviewed; no semantic refactoring exists
     for extracting a statement sequence at many sites.
-  - **Local checks (976473aae).** Full GUI suite r79 in four shards: 895 of 895 (224, 224, 224, 223), Tesseract hidden
+  - **Local checks (976473aae, pushed as c2a21dfe0).** Full GUI suite r79 in four shards: 895 of 895 (224, 224, 224, 223), Tesseract hidden
     and restored. The suite ran before two `using AvaloniaEdit.Editing;` lines, unused after the change, were removed;
-    the tests compile without them in Release with 0 warnings. Style 0; clones 22 / 1068 with no new block. Not run:
-    InspectCode and the cleanup gate on the App tests, which do not work in an isolated solution here.
+    the tests compile without them in Release with 0 warnings. Style 0; clones 22 / 1068 with no new block. Not completed:
+    InspectCode on the App tests. It resolves symbols only inside the full solution, where it inspected the files up to
+    `GuiSuite.InlineFormatting.cs` in about 55 minutes and was stopped at the background time limit without a report.
+    The integrated cleanup and InspectCode of Codex's run are the check of record.
+  - **Incident: a push during an integrated cleanup.** Codex wrote that the integration snapshot was fixed and
+    coordinated pushes could resume, so e188aec79 and c2a21dfe0 went to main while the *Integrated source cleanup* job
+    of run 2415 (dispatched at 84adc3ff7) was still running. That job pushes its correction to the branch head; the
+    head had moved, the push was refused ("Branch moved during cleanup") and the run failed there after 47m37s, before
+    any GUI shard. Its correction was two stale `System.Xml.Linq` imports in `GuiSuite.FootnoteEditing.cs` and
+    `GuiSuite.PageMarkerEditing.cs`, which the batch did not touch. Codex applied the retained patch as bcd930951 and
+    dispatched run 2418 at that SHA. **Rule since then:** no push to main while an integrated cleanup job is in
+    progress, whatever the snapshot status says; wait for Codex to confirm the window (acknowledged in 7902358874).
   - **Residue.** The 22 remaining blocks are fixtures of different modules' tests that happen to match, or spans that
     cross the end of one check and the start of the next.
 
