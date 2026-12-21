@@ -73,6 +73,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   intermediate state (`GuiSuite.FindingsRegistry.cs`, `GuiSuite.ValidationAndFind.cs`) are unchanged, and so is every
   assertion. Local checks: Release build 0 warnings; full GUI suite r81 in four shards 895 of 895; style 0; clones
   unchanged; the cleanup pair on the four files without a change (build 173 s, `cleanupcode` 354 s, format 34 s).
+- **TD-87 (#640), command waits** (claim 7904078898, test-only). 41 plain `Pump( studio.CommandTask )` waits in 27
+  GUI test files call `PumpCommand( studio )`: it waits for the command, rethrowing its failure as before, and then for
+  idle, so a check does not depend on which background work a command starts. Two idle waits that followed such a
+  wait are removed. The three `Pump( () => studio.CommandTask )` waits of the proofing issues panel and the reference
+  comparison in `GuiSuite.ValidationAndFind.cs` are unchanged, and so is every assertion. Local checks on f6d4664b8:
+  Release build 0 warnings; full GUI suite r82 in four shards 895 of 895; style 0; clones unchanged; the cleanup pair on
+  the 28 files without a change (build 140 s, `cleanupcode` 690 s, format 33 s).
+- **Run 2420 (167486a43).** Integrated cleanup passed without an edit in 12m53s and CodeQL in 4m20s; Qodana failed
+  after 29m45s on 32 findings and InspectCode reported the same set after more than 80 minutes. Codex fixed them in
+  f6d4664b8 and two more names later (#675, 7903605095, 7904007810, 7904603500). No GUI shard ran, so #686 stays open.
 - **Local InspectCode of the App tests for c2a21dfe0** was stopped at the background time limit (see below); it was not
   restarted.
 
