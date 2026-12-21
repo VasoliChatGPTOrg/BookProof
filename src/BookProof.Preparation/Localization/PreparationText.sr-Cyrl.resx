@@ -301,6 +301,9 @@
   <data name="XPathDocumentNotReadable" xml:space="preserve">
     <value>„{0}” није исправно обликован XHTML и није претражен. Ред {1}, колона {2}: {3}</value>
   </data>
+  <data name="XPathEvaluationTimedOut" xml:space="preserve">
+    <value>XPath израз „{0}” је заустављен у „{1}”: у једном документу је радио дуже од {2} ms. Сузите га пре него што га излаз употреби.</value>
+  </data>
   <data name="XPathExpressionNotNodeSet" xml:space="preserve">
     <value>XPath израз „{0}” израчунава број, текст или логичку вредност уместо да бира елементе.</value>
   </data>

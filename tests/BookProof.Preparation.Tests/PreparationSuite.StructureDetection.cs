@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Vipl.BookProof.EpubNavigation;
 using Xunit;
 
@@ -101,6 +102,26 @@ public sealed partial class PreparationSuite
         static string Removed( string body ) => StructureDetection.Detect( [ new StructureSource( "a.xhtml", StructureXhtml( body ) ) ], new( "", ChapterMark.None, "", "", true ), ct: TestContext.Current.CancellationToken ).RemovedImage is { } image
             ? $"{image.Image.Element} {image.Image.Anchor.ElementPath} {image.Source}"
             : "";
+    }
+
+    // #690 (transferred #453 gap "a per-document time limit ... not supported"; #453 "safe bounded XPath evaluator"): a
+    // selector whose predicates count the whole document for every element stops after the per-document time limit with a
+    // localized refusal naming the expression and the document, and a cancelled preview stops inside the evaluation.
+    [ Fact( DisplayName = "A structure XPath evaluation stops at the per-document time limit with a localized refusal and stops at once when cancelled" ) ]
+    public void BoundsEvaluationTime()
+    {
+        const string cubic = "//p[count(//p[count(//p) > 0]) > 0]";
+        ImmutableArray<StructureSource> sources = [ new( "long.xhtml", StructureXhtml( string.Concat( Enumerable.Repeat( "<p>Text</p>", 400 ) ) ) ) ];
+        var started = Stopwatch.StartNew();
+        Assert.Equal( ErrorText.Format( PreparationText.XPathEvaluationTimedOut, cubic, "long.xhtml", StructureXPath.MaximumEvaluationMilliseconds ),
+            Refusal( () => StructureDetection.Preview( sources, cubic, ct: TestContext.Current.CancellationToken ) ) );
+        Assert.True( started.ElapsedMilliseconds < StructureXPath.MaximumEvaluationMilliseconds * 3, $"The time limit was not applied: {started.ElapsedMilliseconds} ms" );
+        using var cancelled = CancellationTokenSource.CreateLinkedTokenSource( TestContext.Current.CancellationToken );
+        cancelled.CancelAfter( 100 );
+        started.Restart();
+        Assert.ThrowsAny<OperationCanceledException>( () => StructureDetection.Detect( sources, new( cubic, ChapterMark.PageBreak, "", "", false ), ct: cancelled.Token ) );
+        Assert.True( started.ElapsedMilliseconds < StructureXPath.MaximumEvaluationMilliseconds, $"Cancellation waited for the evaluation: {started.ElapsedMilliseconds} ms" );
+        Assert.Equal( "Text", StructureDetection.Preview( sources, "//p[1]", ct: TestContext.Current.CancellationToken ).Matches.Single().Excerpt );
     }
 
     // #682, build 1397. ID uniqueness reads the document, while excerpts stop at the selected element.

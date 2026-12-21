@@ -300,6 +300,9 @@
   <data name="XPathDocumentNotReadable" xml:space="preserve">
     <value>“{0}” is not well-formed XHTML and was not searched. Line {1}, column {2}: {3}</value>
   </data>
+  <data name="XPathEvaluationTimedOut" xml:space="preserve">
+    <value>The XPath expression “{0}” stopped in “{1}”: it ran longer than {2} ms in one document. Narrow it before the output uses it.</value>
+  </data>
   <data name="XPathExpressionNotNodeSet" xml:space="preserve">
     <value>The XPath expression “{0}” computes a number, text or truth value instead of selecting elements.</value>
   </data>

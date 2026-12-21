@@ -25,6 +25,9 @@ public sealed class StructureXPath
     /// <summary>The expression that turns a detection off, as in calibre's structure detection options.</summary>
     public const string Off = "/";
 
+    /// <summary>The longest one evaluation of a selector may take in one content document (#453, #690).</summary>
+    public const int MaximumEvaluationMilliseconds = 2_000;
+
     private static readonly ( string Prefix, string Uri )[] Bindings =
     [
         ( ElementPrefix, XmlNamespaces.Xhtml ), ( "html", XmlNamespaces.Xhtml ), ( "epub", XmlNamespaces.Epub ), ( "svg", XmlNamespaces.Svg ),
@@ -103,20 +106,20 @@ public sealed class StructureXPath
         var selected = Refusing( () => document.Select( _selector ) );
         while ( Refusing( selected.MoveNext ) )
         {
-            yield return Element( selected.Current! );
+            yield return Element( selected.Current is BoundedNavigator bounded ? bounded.Inner : selected.Current! );
         }
     }
 
-    /// <summary>Runs one evaluation step, reporting the refusal of an extension function (#690) as the evaluator's own refusal.</summary>
+    /// <summary>Runs one evaluation step, reporting a refusal or cancellation inside the evaluation (#690) as the evaluator's own.</summary>
     private static T Refusing<T>( Func<T> step )
     {
         try
         {
             return step();
         }
-        catch ( XPathException failed ) when ( failed.InnerException is InvalidDataException refused )
+        catch ( XPathException failed ) when ( failed.InnerException is InvalidDataException or OperationCanceledException )
         {
-            ExceptionDispatchInfo.Throw( refused );
+            ExceptionDispatchInfo.Throw( failed.InnerException );
             throw;
         }
     }
@@ -124,6 +127,17 @@ public sealed class StructureXPath
     /// <summary>The first element in document order the expression selects in <paramref name="document"/>, or null.</summary>
     /// <exception cref="InvalidDataException">The first node selected is not an element.</exception>
     internal XPathNavigator? SelectFirst( XPathNavigator document ) => SelectElements( document ).FirstOrDefault()?.Clone();
+
+    /// <summary>
+    /// The elements the expression selects in a content document, within <see cref="MaximumEvaluationMilliseconds"/> and
+    /// <paramref name="ct"/>; the navigators handed back are the document's own, so describing them is not charged.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The expression is refused or runs past the time limit in this document.</exception>
+    internal IEnumerable<XPathNavigator> SelectElements( StructureDocument document, CancellationToken ct ) =>
+        SelectElements( new BoundedNavigator( document.Root, new( Expression, document.Path, ct ) ) );
+
+    /// <summary>The first element in document order the expression selects in a content document, within the same bounds.</summary>
+    internal XPathNavigator? SelectFirst( StructureDocument document, CancellationToken ct ) => SelectElements( document, ct ).FirstOrDefault()?.Clone();
 
     private XPathNavigator Element( XPathNavigator node ) => node.NodeType == XPathNodeType.Element ? node
         : throw new InvalidDataException( ErrorText.Format( PreparationText.XPathSelectsNonElements, Expression ) );

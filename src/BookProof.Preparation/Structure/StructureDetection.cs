@@ -111,12 +111,12 @@ public static class StructureDetection
                 continue;
 
             marks.AddRange( Marks( document, chapters.SelectAll( document, ct ), breaks.SelectAll( document, ct ), options.ChapterMark ) );
-            if ( startMatch is null && !start.IsOff && start.SelectFirst( document.Root ) is { } first )
+            if ( startMatch is null && !start.IsOff && start.SelectFirst( document, ct ) is { } first )
             {
                 startMatch = document.Describe( first );
             }
 
-            if ( options.RemoveFirstImage && removedImage is null && FirstImage.SelectFirst( document.Root ) is { } image )
+            if ( options.RemoveFirstImage && removedImage is null && FirstImage.SelectFirst( document, ct ) is { } image )
             {
                 removedImage = new( document.Describe( image ), ImageSource( image ) );
             }
@@ -175,7 +175,7 @@ public static class StructureDetection
                 return ( elements, false );
 
             var truncated = false;
-            foreach ( var element in selector.SelectElements( document.Root ) )
+            foreach ( var element in selector.SelectElements( document, ct ) )
             {
                 ct.ThrowIfCancellationRequested();
                 if ( elements.Count == MaximumMatchesPerDocument || _kept == MaximumMatches )
