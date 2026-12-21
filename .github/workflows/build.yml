@@ -872,17 +872,58 @@ jobs:
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "Corrections pushed; a new build verifies commit $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
 
+  native-plan:
+    name: Select macOS module tests
+    needs: [prepare, module-builds]
+    if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      pending: ${{ steps.select.outputs.pending }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - uses: ./.github/actions/restore-module-composition
+      - name: Match the locked packages and test inputs to successful runs on this image
+        id: select
+        uses: actions/github-script@v9
+        env:
+          SUITES: ${{ needs.prepare.outputs.macos_module_matrix }}
+          REUSE: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        with:
+          script: |
+            const {nativeEnvironment, nativePlan} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            const suites = JSON.parse(process.env.SUITES);
+            const list = key => github.paginate('GET /repos/{owner}/{repo}/actions/caches',
+              {...context.repo, ref: 'refs/heads/main', key, per_page: 100});
+            const pending = await nativePlan(suites, modules, await nativeEnvironment(exec),
+              process.env.REUSE === 'true' ? list : null, () => core.info('Cache inventory unavailable. Scheduling every suite.'));
+            core.setOutput('matrix', pending);
+            core.setOutput('pending', pending.length > 0);
+            await core.summary.addHeading('macOS module tests', 3)
+              .addTable([['Module', 'Verification'].map(data => ({data, header: true})),
+                ...suites.map(suite => [suite.module, pending.includes(suite) ? 'Scheduled' : 'Verified on this image'])]).write();
+
   module-macos:
     name: Module package tests (macOS · ${{ matrix.module }})
-    needs: [prepare, module-builds]
+    needs: [prepare, module-builds, native-plan]
     # The same explicit guard as the inter-module tests: skipped module waves must not skip this job (#696, run 2370).
-    if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
+    if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' && needs.native-plan.result == 'success' && needs.native-plan.outputs.pending == 'true' }}
     strategy:
       fail-fast: false
       # #675. Keep excess jobs in the matrix until a hosted macOS runner slot frees up.
       max-parallel: 5
       matrix:
-        include: ${{ fromJSON(needs.prepare.outputs.macos_module_matrix) }}
+        include: ${{ fromJSON(needs.native-plan.outputs.matrix) }}
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -896,20 +937,19 @@ jobs:
       - name: Identify the native test environment
         id: native
         env:
-          MODULE_ID: ${{ matrix.module }}
+          SUITE: ${{ toJSON(matrix) }}
         uses: actions/github-script@v9
         with:
           script: |
-            const {nativeKey} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {nativeEnvironment, nativeReceipt} = require('./.github/actions/verification-summary/contracts.cjs');
             const {modules} = require('./.bookproof/modules/composition.lock.json');
-            const image = process.env.ImageVersion || (await exec.getExecOutput('sw_vers', ['-buildVersion'])).stdout.trim();
-            core.setOutput('key', [process.env.RUNNER_OS, process.env.RUNNER_ARCH, image, nativeKey(process.env.MODULE_ID, modules)].join('-'));
+            core.setOutput('key', nativeReceipt(await nativeEnvironment(exec), JSON.parse(process.env.SUITE), modules));
       - name: Restore verified native module test evidence
         id: evidence
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/module-macos.pass
-          key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
+          key: ${{ steps.native.outputs.key }}
       - name: Prepare native test inputs
         id: native-inputs
         if: steps.evidence.outputs.cache-hit != 'true'
@@ -947,13 +987,13 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: .bookproof/module-macos.pass
-          key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
+          key: ${{ steps.native.outputs.key }}
 
   # Production platform builds may start only after the composition and all
   # required integrated/global source quality checks succeed.
   prebuild-quality:
     name: Pre-build quality gate
-    needs: [prepare, module-builds, module-macos, intermodule-tests, autofix, qodana, inspectcode, codeql]
+    needs: [prepare, module-builds, native-plan, module-macos, intermodule-tests, autofix, qodana, inspectcode, codeql]
     if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     steps:
@@ -965,6 +1005,8 @@ jobs:
           MODULES: ${{ needs.prepare.outputs.has_modules }}
           MODULE_RESULT: ${{ needs.module-builds.result }}
           NATIVE_TESTS: ${{ needs.prepare.outputs.has_macos_module_tests }}
+          NATIVE_PLAN: ${{ needs.native-plan.result }}
+          NATIVE_PENDING: ${{ needs.native-plan.outputs.pending }}
           NATIVE_RESULT: ${{ needs.module-macos.result }}
           QODANA_RESULT: ${{ needs.qodana.result }}
           INSPECT_RESULT: ${{ needs.inspectcode.result }}
@@ -972,7 +1014,11 @@ jobs:
         run: |
           test "$CLEANUP_RESULT" = success
           if [ "$CONTRACTS" = true ]; then test "$CONTRACT_RESULT" = success; else test "$CONTRACT_RESULT" = skipped; fi
-          if [ "$NATIVE_TESTS" = true ]; then test "$NATIVE_RESULT" = success; else test "$NATIVE_RESULT" = skipped; fi
+          case "$NATIVE_TESTS/$NATIVE_PLAN/$NATIVE_PENDING" in
+            true/success/true) test "$NATIVE_RESULT" = success ;;
+            true/success/false|false/skipped/) test "$NATIVE_RESULT" = skipped ;;
+            *) exit 1 ;;
+          esac
           test "$QODANA_RESULT" = success
           test "$INSPECT_RESULT" = success
           test "$CODEQL_RESULT" = success

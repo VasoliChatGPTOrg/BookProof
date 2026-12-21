@@ -65,8 +65,9 @@ public sealed class ModuleGraphTests
             var solution = Path.Combine( folder.FullName, "Modules.slnx" );
             var graph = Path.Combine( folder.FullName, "graph.json" );
             new XElement( "Solution", projects.Distinct().Select( path => new XElement( "Project", new XAttribute( "Path", path ) ) ) ).Save( solution );
+            // #665. Keep this one-shot graph evaluation in process so reusable workers cannot hold the redirected output open.
             await Repository.RunAsync( Repository.Root, 0, "dotnet", "msbuild", solution, "-nologo",
-                "-t:GenerateRestoreGraphFile", $"-p:RestoreGraphOutputPath={graph}", "-p:Configuration=Release", "-m:3" );
+                "-t:GenerateRestoreGraphFile", $"-p:RestoreGraphOutputPath={graph}", "-p:Configuration=Release", "-m:1", "-nr:false" );
             return JsonDocument.Parse( File.ReadAllBytes( graph ) );
         }
         finally

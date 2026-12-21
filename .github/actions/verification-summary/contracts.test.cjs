@@ -45,3 +45,41 @@ test('native keys match the sorted package map and follow indirect changes', () 
   assert.notEqual(nativeKey('B', modules), expected);
   assert.throws(() => nativeKey('missing', modules), /Missing contract package/);
 });
+
+// #665, #675. A prior native job writes an empty pass marker only after dotnet test succeeds.
+test('native planning requires the exact main marker for the runner image, project and tested package closure', async () => {
+  const {nativePlan, nativeReceipt} = require('./contracts.cjs');
+  const modules = [{id: 'A', sha256: 'a', tested_dependencies: {B: 'b'}}, {id: 'B', sha256: 'b', tested_dependencies: {}}];
+  const matrix = [{module: 'A', key: 'test-a'}, {module: 'B', key: 'test-b'}];
+  const image = 'macOS-ARM64-123';
+  const key = nativeReceipt(image, matrix[0], modules);
+  assert.equal(key, 'module-native-tests-v2-' + image + '-' + nativeKey('A', modules) + '-test-a');
+  const marker = {key, ref: 'refs/heads/main', size_in_bytes: 190};
+  const run = (entry = marker, host = image, tests = matrix) =>
+    nativePlan(tests, modules, host, async () => [entry]);
+  assert.deepEqual(await run(), [matrix[1]]);
+  for (const change of [{ref: 'refs/pull/2/merge'}, {size_in_bytes: 0}, {key: key + '-other'}]) {
+    assert.deepEqual(await run({...marker, ...change}), matrix);
+  }
+  assert.deepEqual(await run(marker, 'macOS-ARM64-124'), matrix);
+  const changed = [{...matrix[0], key: 'edited'}];
+  assert.deepEqual(await run(marker, image, changed), changed);
+  modules[0].tested_dependencies.B = 'new';
+  assert.deepEqual(await run(), matrix);
+  modules[0].sha256 = 'other';
+  modules[0].tested_dependencies.B = 'b';
+  assert.deepEqual(await run(), matrix);
+});
+
+// #665, run 2450. Missing cache access is a cold run. A broken lock cannot authorize a skipped test.
+test('native planning keeps every miss, supports full rebuild and fails closed on invalid module inputs', async () => {
+  const {nativePlan, nativeReceipt} = require('./contracts.cjs');
+  const matrix = [{module: 'A', key: 'a'}];
+  const modules = [{id: 'A', sha256: 'a', tested_dependencies: {}}];
+  const list = async () => [{key: nativeReceipt('image', matrix[0], modules), ref: 'refs/heads/main', size_in_bytes: 1}];
+  assert.deepEqual(await nativePlan(matrix, modules, 'image', list), []);
+  assert.deepEqual(await nativePlan(matrix, modules, 'image', null), matrix);
+  assert.deepEqual(await nativePlan(matrix, modules, 'image', async () => { throw Error('offline'); }), matrix);
+  await assert.rejects(nativePlan(matrix, [], 'image', list), /Missing contract package/);
+  await assert.rejects(nativePlan([], modules, 'image', list), /empty/i);
+});

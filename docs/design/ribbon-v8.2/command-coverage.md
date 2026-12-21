@@ -201,6 +201,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / Mark index entry | `insert-index-entry` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #266 |
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
+| Zotero / Update records | `zotero-update-records` | Open revision with a connected Zotero library | `ZoteroCommandState`, `ZoteroMetadataDialog` | #687. Compare current provider metadata with saved records and apply confirmed changes in one undo step. |
 | Zotero / Connect | `zotero-connect` | Desktop | `ZoteroCommandState`, `StudioWindow.ZoteroConnection` | Implemented |
 | Zotero / Web API | `zotero-web-connect` | Desktop application with no active connection | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385 and #603. Session by default, optional protected device storage. |
 | Zotero / Refresh web API (icon) | `zotero-web-refresh` | An active or remembered key that the API has not refused | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |

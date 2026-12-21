@@ -145,7 +145,7 @@ public sealed partial class WorkflowTests
 
     // #667. Publication must observe both the native and the shared package results.
     [ Theory ]
-    [ InlineData( "prebuild-quality", "prepare", "module-builds", "module-macos", "intermodule-tests", "autofix", "qodana", "inspectcode", "codeql" ) ]
+    [ InlineData( "prebuild-quality", "prepare", "module-builds", "native-plan", "module-macos", "intermodule-tests", "autofix", "qodana", "inspectcode", "codeql" ) ]
     [ InlineData( "checks", "prepare", "prebuild-quality", "test", "test-macos", "browser", "qodana", "inspectcode", "codeql" ) ]
     [ InlineData( "quality-gate", "prepare", "checks", "desktop", "prepare-release", "android", "ios", "ios-smoke" ) ]
     [ InlineData( "release", "prepare", "prepare-release", "desktop", "quality-gate" ) ]

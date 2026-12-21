@@ -82,6 +82,16 @@ Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Rel
 checks each package and contract against the registry, including fixtures,
 edition imports and test host inputs. The preparation job retains the
 `module-boundaries` TRX even when a dependency violates the graph.
+
+Before starting the macOS matrix, one hosted Mac verifies the composition and
+compares each suite with successful main-branch cache entries on its runner
+image. The exact key includes the architecture, image version, test project
+fingerprint and the hashes of the package and its tested dependencies.
+The **Select macOS module tests** summary lists every decision. A missing
+entry schedules the ordinary worker. If GitHub cannot list caches, the
+workflow schedules all workers. Each worker checks its own environment
+before reuse. The quality gate
+requires a successful plan even when the matrix has no work.
 After a macOS cache miss the workflow runs the same registered project via `dotnet test`.
 VSTest results survive test failures in `native-tests-<module ID>`.
 A cache hit reuses the previous pass without producing new results.

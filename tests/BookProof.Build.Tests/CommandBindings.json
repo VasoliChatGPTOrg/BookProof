@@ -832,7 +832,8 @@
     "Register -> register(Desktop)",
     "Register -> register(DisconnectWeb)",
     "Register -> register(Library)",
-    "Register -> register(RefreshWeb)"
+    "Register -> register(RefreshWeb)",
+    "Register -> register(UpdateRecords)"
   ],
   "src/BookProof.Shell/Routing/AppearanceCommands.cs": [
     "Register -> foreach choice in Languages router.Register(choice.Id)",

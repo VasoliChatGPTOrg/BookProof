@@ -31,4 +31,30 @@ async function checkoutFixtures(exec, submodules) {
   }
 }
 
-module.exports = {evidenceKey, nativeKey, checkoutFixtures};
+async function nativeEnvironment(exec) {
+  const image = process.env.ImageVersion || (await exec.getExecOutput('sw_vers', ['-buildVersion'])).stdout.trim();
+  if (!image) throw Error('Missing native test image');
+  return [process.env.RUNNER_OS, process.env.RUNNER_ARCH, image].join('-');
+}
+
+function nativeReceipt(image, suite, modules) {
+  return ['module-native-tests-v2', image, nativeKey(suite.module, modules), suite.key].join('-');
+}
+
+async function nativePlan(matrix, modules, image, list, onMiss = () => {}) {
+  if (!matrix.length) throw Error('Unexpected empty native test matrix');
+  const keys = matrix.map(suite => nativeReceipt(image, suite, modules));
+  if (!list) return matrix;
+  let markers;
+  try {
+    markers = await list('module-native-tests-v2-' + image + '-');
+  } catch (error) {
+    onMiss(error);
+    return matrix;
+  }
+  // Each exact key denotes the empty pass marker saved by the trusted main job.
+  const passed = new Set(markers.filter(m => m.ref === 'refs/heads/main' && m.size_in_bytes > 0).map(m => m.key));
+  return matrix.filter((_, index) => !passed.has(keys[index]));
+}
+
+module.exports = {evidenceKey, nativeKey, checkoutFixtures, nativeEnvironment, nativeReceipt, nativePlan};

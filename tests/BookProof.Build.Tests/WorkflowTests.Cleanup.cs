@@ -63,7 +63,8 @@ public sealed partial class WorkflowTests
     // started although the module composition had passed. Both jobs carry the explicit guard.
     [ Theory ]
     [ InlineData( "intermodule-tests", "module-builds" ) ]
-    [ InlineData( "module-macos", "module-builds" ) ]
+    [ InlineData( "native-plan", "module-builds" ) ]
+    [ InlineData( "module-macos", "module-builds", "native-plan" ) ]
     [ InlineData( "linux-checks", "prebuild-quality" ) ]
     [ InlineData( "gui-linux", "prebuild-quality" ) ]
     [ InlineData( "macos-checks", "prebuild-quality" ) ]
