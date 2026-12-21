@@ -32,7 +32,7 @@ internal sealed partial class GuiSuite
                 "The paragraph was not centered with a managed class: " + written );
 
             tags.SelectedItem = "h2";
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();
             written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var heading = GuiListElement( XDocument.Parse( written ), "a" );

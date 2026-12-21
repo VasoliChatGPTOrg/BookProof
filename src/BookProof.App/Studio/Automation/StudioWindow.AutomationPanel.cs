@@ -69,6 +69,7 @@ public sealed partial class StudioWindow
 
     private void RegisterAutomationCommands()
     {
+        SessionViews.Add( ResetAutomationPanel );
         ContentRefreshing += RefreshAutomation;
         AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => Automation?.ChosenStages( PlanPanel.SelectedResultRows ).Length > 0, UiText.Lookup );
         _automationCommands = commands.Register( _commandRouter, PlanPanel.DryRunAsync, () => _sourceEdits.RunAsync( PlanPanel.ApplyAsync ), PlanPanel.ImportPlanAsync, PlanPanel.ExportPlanAsync );

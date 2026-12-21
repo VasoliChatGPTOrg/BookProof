@@ -166,7 +166,7 @@ internal sealed partial class GuiSuite
         void Choose( BookSide side, EditorView view )
         {
             Mode( side, view ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Settle( studio );
         }
     } );
@@ -181,11 +181,11 @@ internal sealed partial class GuiSuite
         var dock = studio.ToolDock!;
         Check( dock.IsHidden( "issues" ) );
         button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        PumpCommand( studio );
+        Pump( studio.CommandTask );
         Settle( studio );
         Check( dock.IsSelected( "issues" ) && !dock.IsHidden( "issues" ) );
         button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        PumpCommand( studio );
+        Pump( studio.CommandTask );
         Settle( studio );
         Check( dock.IsHidden( "issues" ) );
         studio.CloseTestSession();

@@ -18,7 +18,7 @@ internal sealed partial class GuiSuite
             var semantic = studio.Commands[ "mode-compare" ].OfType<MenuItem>().Single( item => Equals( item.Header, ReviewText.SemanticText ) );
             Check( semantic.IsEnabled && !studio.Commands.ContainsKey( "semantic" ), "Semantic Text remained an unimplemented placement" );
             semantic.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Check( studio.State is { Mode: WorkMode.Compare, ThreeWay: true } && Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0,
                 "Semantic Text did not activate the existing comparison arrangement" );
             Check( buffer.Draft == draft && buffer.Modified && !studio.Session.CanUndo

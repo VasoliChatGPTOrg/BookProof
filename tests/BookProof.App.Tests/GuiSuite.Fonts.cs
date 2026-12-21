@@ -91,7 +91,7 @@ internal sealed partial class GuiSuite
             var sizes = Find<ComboBox>( studio, "StudioFontSize" );
             SelectInlineText( studio, "Zero ".Length, "Zero ".Length );
             fonts.SelectedItem = new FontChoice( CssFontFamilies.Serif, FontSource.Generic );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && new[]
             {
@@ -101,7 +101,7 @@ internal sealed partial class GuiSuite
 
             SelectInlineText( studio, "Zero ".Length, "Zero marked".Length );
             fonts.SelectedItem = new FontChoice( CssFontFamilies.Monospace, FontSource.Generic );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();
             var after = studio.Session.Project.After!;
             var written = after.GetDocumentSource( "book.xhtml" );
@@ -116,7 +116,7 @@ internal sealed partial class GuiSuite
                 $"The font choice did not show the selected text's family: {fonts.SelectedItem}; paragraph={studio.StyleSelection}; revision={studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision}; range={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection}" );
 
             sizes.SelectedItem = "24px";
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();
             written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var display = InlineParagraph( studio ).Display;

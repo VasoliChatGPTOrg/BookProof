@@ -300,7 +300,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<string?>( Path.Combine( _repositoryRoot, "samples", "revision.epub" ) );
             };
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Check( picked && studio.Session.Project.After is not null && studio.Session.Project.Before is null );
             Check( studio.State is { Mode: WorkMode.Edit, ActivePath: "book.xhtml" } );
 
@@ -494,7 +494,7 @@ internal sealed partial class GuiSuite
             var modify = definitions.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "modify-style" ) );
             modify.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( s => s.Id == "body" ).Properties[ "font-size" ] == "18pt" );
             studio.UpdateLayout();
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } homeCaptures )

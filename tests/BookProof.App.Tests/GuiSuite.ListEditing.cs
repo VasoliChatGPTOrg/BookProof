@@ -110,7 +110,7 @@ internal sealed partial class GuiSuite
             throw new CheckFailedException( "List command is disabled: " + id );
         }
         button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        PumpCommand( studio );
+        Pump( studio.CommandTask );
     }
 
     private Book ListBook()

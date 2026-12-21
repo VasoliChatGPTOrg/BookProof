@@ -183,6 +183,7 @@ public sealed partial class StudioWindow
     private void RegisterSynchronizationCommands()
     {
         WaitWhenIdle( () => SynchronizationTask );
+        SessionViews.Add( DisposeSynchronization );
         _commandRouter.Register( "sync",
             () =>
         {

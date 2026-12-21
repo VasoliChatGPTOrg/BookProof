@@ -335,7 +335,7 @@ internal sealed partial class GuiSuite
             void Step( RawInputModifiers modifiers, int expected )
             {
                 KeyStroke( studio, Key.F3, modifiers, PhysicalKey.F3, null );
-                PumpCommand( studio );
+                Pump( studio.CommandTask );
                 Check( results.SelectedIndex == expected, "Find selected the wrong row" );
                 var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
                 var expectedOffset = draft.IndexOf( "stepHere " + ( expected + 1 ), StringComparison.Ordinal );
@@ -360,7 +360,8 @@ internal sealed partial class GuiSuite
             } ) );
             var selected = changes.SelectedItem;
             KeyStroke( studio, Key.F3, RawInputModifiers.None, PhysicalKey.F3, null );
-            PumpCommand( studio );
+            Pump( studio.CommandTask );
+            Pump( studio.WhenIdleAsync() );
             Check( ReferenceEquals( selected, changes.SelectedItem ), "Find selected a change from obsolete comparison settings" );
             Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == NavigationText.SearchResultsChangedRunFindAgain );
             Check( Find<TextBox>( studio, "StudioChangeSearch" ).Text == "error" && !studio.Session.HasDrafts );

@@ -1,5 +1,5 @@
-name: Build BookProof
-run-name: BookProof ${{ github.ref_name }} build ${{ github.run_number }}${{ inputs.full_cleanup_review && ' [cleanup-review]' || '' }}${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && ' [verify-only]' || '' }}${{ inputs.keep && ' [keep]' || '' }}
+name: BookProof checks
+run-name: BookProof checks ${{ github.ref_name }} build ${{ github.run_number }}${{ inputs.full_cleanup_review && ' [cleanup-review]' || '' }}${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && ' [verify-only]' || '' }}${{ inputs.keep && ' [keep]' || '' }}
 
 on:
   push:
@@ -11,11 +11,11 @@ on:
       run_integration:
         description: Run integration checks and distribution after module verification
         type: boolean
-        default: false
+        default: true
       verify_only:
         description: With run_integration, verify packages and keep artifacts without publishing a release, preview or Pages
         type: boolean
-        default: false
+        default: true
       full_cleanup_review:
         description: Generate a Full Cleanup review patch only
         type: boolean
@@ -74,6 +74,7 @@ jobs:
     if: ${{ !inputs.full_cleanup_review }}
     runs-on: ubuntu-latest
     outputs:
+      applications: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review)) }}
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
       schedule: ${{ steps.schedule.outputs.schedule }}
@@ -188,6 +189,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.schedule).waves[0] }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -228,6 +232,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-2.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[1])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -268,6 +275,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-3.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[2])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -308,6 +318,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-4.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[3])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -348,6 +361,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-5.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[4])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -388,6 +404,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-6.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[5])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -428,6 +447,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-7.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[6])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -468,6 +490,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-8.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[7])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -508,6 +533,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-9.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[8])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -548,6 +576,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.independent-10.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[9])) }}
+    permissions:
+      contents: read
+      security-events: read
     concurrency:
       group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
       cancel-in-progress: false
@@ -644,7 +675,7 @@ jobs:
   source-checks:
     name: Repository policies and duplicate code
     needs: prepare
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -674,7 +705,7 @@ jobs:
     needs: [prepare, module-builds]
     # A run whose modules were all verified earlier skips the unused module waves. Without an explicit status guard the
     # implicit success() check then skips this required job and everything after it (#696, run 2370).
-    if: ${{ !cancelled() && inputs.run_integration && needs.prepare.result == 'success' && needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success' }}
+    if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -787,7 +818,7 @@ jobs:
   autofix:
     name: Integrated source cleanup
     needs: [prepare, module-builds, intermodule-tests]
-    if: ${{ inputs.run_integration && !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     outputs:
@@ -845,9 +876,11 @@ jobs:
     name: Module package tests (macOS · ${{ matrix.module }})
     needs: [prepare, module-builds]
     # The same explicit guard as the inter-module tests: skipped module waves must not skip this job (#696, run 2370).
-    if: ${{ !cancelled() && inputs.run_integration && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
+    if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
     strategy:
       fail-fast: false
+      # #675. Keep excess jobs in the matrix until a hosted macOS runner slot frees up.
+      max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.macos_module_matrix) }}
     runs-on: macos-15
@@ -921,7 +954,7 @@ jobs:
   prebuild-quality:
     name: Pre-build quality gate
     needs: [prepare, module-builds, module-macos, intermodule-tests, autofix, qodana, inspectcode, codeql]
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require quality and verified module composition
@@ -1145,7 +1178,7 @@ jobs:
 
   test:
     needs: [linux-checks, gui-linux, source-checks]
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() }}
     outputs:
       compiled: ${{ needs.linux-checks.outputs.compiled }}
     runs-on: ubuntu-latest
@@ -1235,7 +1268,7 @@ jobs:
 
   test-macos:
     needs: [macos-checks, gui-macos]
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require the macOS checks and every GUI shard
@@ -1250,7 +1283,7 @@ jobs:
   integration-tests:
     name: Integrated tests gate
     needs: [test, test-macos]
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require all integrated test suites
@@ -1354,6 +1387,7 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: read
+      actions: read
       security-events: write
     steps:
       - uses: actions/checkout@v7
@@ -1445,6 +1479,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
+      actions: read
       security-events: write
     steps:
       - uses: actions/checkout@v7
@@ -1459,6 +1494,9 @@ jobs:
         uses: ./.github/actions/restore-module-composition
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
+        # Manual C# compilation requires the full database. Skip the incompatible overlay probe.
+        env:
+          CODEQL_OVERLAY_DATABASE_MODE: none
         with:
           languages: csharp
           build-mode: manual
@@ -1634,7 +1672,7 @@ jobs:
   checks:
     name: Required pre-packaging checks
     needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql]
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && always() }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require every dependency to succeed
@@ -1645,7 +1683,7 @@ jobs:
 
   prepare-release:
     needs: [prepare, checks]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.checks.result == 'success' && !inputs.verify_only && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.checks.result == 'success' && !inputs.verify_only && github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     permissions:
       contents: write
     runs-on: &linux-runner ubuntu-latest
@@ -1668,7 +1706,7 @@ jobs:
     needs: [prepare, prebuild-quality, test, checks, prepare-release]
     # A compiled build with failed checks still supplies one Windows executable for manual testing.
     if: >-
-      ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && (needs.checks.result == 'success' && needs.prepare-release.result != 'failure' ||
+      ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && (needs.prepare.outputs.applications != 'true' && needs.checks.result == 'success' && needs.prepare-release.result != 'failure' ||
            needs.checks.result == 'failure' && needs.test.outputs.compiled == 'success') }}
     permissions:
       contents: write
@@ -1689,56 +1727,13 @@ jobs:
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
-      - name: Verify runner image checksums with Windows PowerShell
-        if: matrix.rid == 'win-x64'
-        shell: powershell
-        run: .\tests\runners\Test-ImageManifest.ps1
-      - name: Publish self-contained app
-        run: dotnet publish src/BookProof.App -c Release -r ${{ matrix.rid }} --self-contained true -p:BuildVersion=${{ needs.prepare.outputs.version }} -o artifacts/publish/${{ matrix.rid }}
-      - name: Verify restored platform packages
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/product-composition
-        with:
-          version: ${{ needs.prepare.outputs.version }}
-          platform: App
-          runtime: ${{ matrix.rid }}
-      - name: Package versioned download
-        run: dotnet run --project tools/BookProof.Packaging -c Release -- ${{ matrix.rid }} ${{ needs.prepare.outputs.version }} artifacts/publish/${{ matrix.rid }} artifacts/downloads
-      - name: Verify the standalone Windows executable
+      - name: Build and verify desktop package
         id: verify-windows
-        if: matrix.rid == 'win-x64' || matrix.rid == 'win-x86'
-        shell: pwsh
-        env:
-          EXPECTED_VERSION: ${{ needs.prepare.outputs.version }}
-        run: |
-          $standalone = Join-Path $env:RUNNER_TEMP "bookproof-standalone-${{ matrix.rid }}"
-          $working = Join-Path $env:RUNNER_TEMP "bookproof-working-${{ matrix.rid }}"
-          New-Item -ItemType Directory -Force $standalone, $working | Out-Null
-          $source = Get-Item "artifacts/downloads/BookProof-$env:EXPECTED_VERSION-${{ matrix.rid }}.exe"
-          $exe = Copy-Item $source.FullName $standalone -PassThru
-          $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $env:RUNNER_TEMP "bookproof-extraction-${{ matrix.rid }}"
-          $reportPath = Join-Path $working "verification.json"
-          $diagnostics = Join-Path $working "verification-stderr.txt"
-          $started = Get-Date
-          $verification = [System.Diagnostics.Stopwatch]::StartNew()
-          $process = Start-Process -FilePath $exe.FullName -ArgumentList @('--verify-distribution', "`"$reportPath`"") -WorkingDirectory $working -RedirectStandardError $diagnostics -Wait -PassThru
-          $verification.Stop()
-          if ($process.ExitCode -ne 0) {
-            Get-Content $diagnostics
-            Get-WinEvent -FilterHashtable @{LogName = 'Application'; Id = 1000; StartTime = $started} -ErrorAction SilentlyContinue |
-              Where-Object { $_.Message -like "*$($exe.Name)*" } |
-              Select-Object -First 1 -ExpandProperty Message |
-              Write-Host
-            throw "Standalone verification failed: $($process.ExitCode)"
-          }
-          $report = Get-Content $reportPath -Raw | ConvertFrom-Json
-          if ($report.Version -ne $env:EXPECTED_VERSION -or $report.FileVersion -ne $env:EXPECTED_VERSION) { throw "Version metadata mismatch" }
-          if ((Get-ChildItem $standalone -File).Count -ne 1) { throw "The executable needs adjacent files" }
-          if ([IO.Path]::GetFullPath($report.ApplicationDirectory).TrimEnd('\') -ne $standalone.TrimEnd('\')) { throw "Crash reports would not be beside the executable" }
-          "### Standalone ${{ matrix.rid }}" >> $env:GITHUB_STEP_SUMMARY
-          "- Executable size in bytes — $($exe.Length)" >> $env:GITHUB_STEP_SUMMARY
-          "- Launch through distribution verification and exit in ms — $($verification.ElapsedMilliseconds)" >> $env:GITHUB_STEP_SUMMARY
-          $report | ConvertTo-Json -Depth 4
+        uses: ./.github/actions/desktop-package
+        with:
+          rid: ${{ matrix.rid }}
+          version: ${{ needs.prepare.outputs.version }}
+          modules: ${{ needs.prepare.outputs.has_modules }}
       - name: Retain verified Windows x64 for manual testing if another package fails
         uses: actions/upload-artifact@v7
         if: matrix.rid == 'win-x64' && steps.verify-windows.outcome == 'success' && needs.prepare-release.outputs.release_id != ''
@@ -1747,11 +1742,8 @@ jobs:
           name: BookProof-win-x64-verified
           path: artifacts/downloads/BookProof-*-win-x64.exe
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30
           compression-level: 0
-      - name: Verify Linux distribution dependencies
-        if: matrix.rid == 'linux-x64'
-        run: artifacts/publish/linux-x64/BookProof --verify-distribution
       - name: Upload the verified package to the draft release
         if: needs.prepare-release.outputs.release_id != ''
         env:
@@ -1764,7 +1756,7 @@ jobs:
             await require('./.github/actions/verification-summary/distribution.cjs').distribute('upload', {github, context, core});
       - name: Publish Windows x64 download for manual testing
         id: preview
-        if: needs.checks.result == 'failure' && !inputs.verify_only && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        if: needs.checks.result == 'failure' && !inputs.verify_only && github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
@@ -1782,29 +1774,30 @@ jobs:
           name: BookProof-${{ matrix.rid }}
           path: artifacts/downloads/*
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30
           compression-level: 0
           overwrite: true
 
   quality-gate:
     name: Quality Gate
     needs: [prepare, checks, desktop, prepare-release, android, ios, ios-smoke]
-    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && always() }}
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require all checks and packages
         env:
           CHECKS: ${{ needs.checks.result }}
           PACKAGES: ${{ needs.desktop.result }}
+          EXPECT_PACKAGES: ${{ needs.prepare.outputs.applications == 'true' && 'skipped' || 'success' }}
           DRAFT: ${{ needs.prepare-release.result }}
           ANDROID: ${{ needs.android.result }}
           IOS: ${{ needs.ios.result }}
           IOS_SMOKE: ${{ needs.ios-smoke.result }}
           EXPECT_MOBILE: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
-          EXPECT_DRAFT: ${{ !inputs.verify_only && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+          EXPECT_DRAFT: ${{ !inputs.verify_only && github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
         run: |
           test "$CHECKS" = success
-          test "$PACKAGES" = success
+          test "$PACKAGES" = "$EXPECT_PACKAGES"
           if [ "$EXPECT_MOBILE" = true ]; then
             test "$ANDROID" = success
             test "$IOS" = success
@@ -1820,25 +1813,25 @@ jobs:
             test "$DRAFT" = skipped
           fi
       - uses: actions/checkout@v7
-        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
+        if: needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')
         with:
           persist-credentials: false
       - name: Gather the verified Full targets for verification
-        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
+        if: needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')
         uses: actions/download-artifact@v7
         with:
           pattern: BookProof-Full-composition-*
           path: artifacts/release-composition
           merge-multiple: true
       - name: Require one locked composition before promotion
-        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
+        if: needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')
         uses: actions/github-script@v9
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         with:
           script: await require('./.github/actions/verification-summary/release.cjs').record({context, core}, process.env.BUILD_VERSION);
       - name: Retain the platform manifests, first-party module inventory and checksums
-        if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
+        if: needs.prepare.outputs.applications != 'true' && (inputs.verify_only || needs.prepare-release.outputs.release_id != '')
         uses: actions/upload-artifact@v7
         with:
           name: BookProof-Full-release-composition
@@ -1847,7 +1840,7 @@ jobs:
 
   publish-pages:
     needs: [prepare, quality-gate]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.quality-gate.result == 'success' && !inputs.verify_only && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.quality-gate.result == 'success' && !inputs.verify_only && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
