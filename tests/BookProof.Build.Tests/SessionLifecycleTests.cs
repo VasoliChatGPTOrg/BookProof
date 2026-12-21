@@ -9,7 +9,11 @@ namespace Vipl.BookProof.Build.Tests;
 public sealed class SessionLifecycleTests
 {
     private static readonly Owner Window = ReadOwner( "App", "StudioWindow" );
-    private static readonly string[] Roots = [ "ObserveFileSession", "RetireLiveWorkspace" ];
+
+    // #648 and #661 supersede the direct calls of #634: the replacement opens the views that the window features
+    // registered, so an operation is reset from the replacement itself, from the retired workspace or from such a view.
+    private static readonly string[] Views = Window.RegisteredViews( "SessionViews" );
+    private static readonly string[] Roots = [ "ObserveFileSession", "RetireLiveWorkspace", .. Views ];
 
     [ Fact ]
     public void EveryWindowOperationHasAnExplicitSessionPolicy()
@@ -55,11 +59,23 @@ public sealed class SessionLifecycleTests
         feature.AssertCall( field, "Cancel", reset );
     }
 
-    // #648. The retiring session releases its participants through the scope.
+    // #648 and #661 ("no global fan-out list"). The owner of the replacement names no feature: it opens whatever the
+    // features registered, and every registration is a window method that the reset checks in this class follow.
+    [ Fact ]
+    public void ReplacementOpensTheRegisteredViewsAndNamesNone()
+    {
+        Assert.NotEmpty( Views );
+        Assert.Equal( Views.Length, Views.Distinct().Count() );
+        Assert.True( Window.Reaches( "SessionViews", "OpenIn", 1, "ObserveFileSession" ), "ObserveFileSession must open the registered views." );
+        Assert.Empty( Window.Reachable( "ObserveFileSession" ).Intersect( Views ) );
+    }
+
+    // #648. The retiring session releases its participants through the scope, and the window views with them.
     [ Fact ]
     public void ReplacementDisposesThePreviousScope()
     {
         Window.AssertCall( "previous", "Dispose", "ObserveFileSession" );
+        ReadOwner( "Shell", "SessionObservation" ).AssertCall( "view", "Dispose", "Dispose" );
         ReadOwner( "Shell", "SessionObservation" ).AssertCall( "Participants", "Dispose", "Dispose" );
         ReadOwner( "Modules", "SessionScope" ).AssertCall( "_scope", "Dispose", "Dispose" );
     }
@@ -161,18 +177,32 @@ public sealed class SessionLifecycleTests
             return seen;
         }
 
-        internal void AssertCall( string receiver, string action, params string[] roots )
-        {
-            var calls = Reachable( roots ).SelectMany( Calls );
-            Assert.True( calls.Any( call => call.ArgumentList.Arguments.Count == 0 && call.Expression switch
+        internal void AssertCall( string receiver, string action, params string[] roots ) =>
+            Assert.True( Reaches( receiver, action, 0, roots ), $"{string.Join( ", ", roots )} must reach {receiver}.{action}()." );
+
+        internal bool Reaches( string receiver, string action, int arguments, params string[] roots ) => Reachable( roots )
+            .SelectMany( Calls )
+            .Any( call => call.ArgumentList.Arguments.Count == arguments && call.Expression switch
             {
                 MemberAccessExpressionSyntax access => access.Expression.ToString() == receiver && access.Name.Identifier.ValueText == action,
                 MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText == action &&
                     binding.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>()?.Expression.ToString() == receiver,
                 _ => false
-            } ),
-                $"{string.Join( ", ", roots )} must reach {receiver}.{action}()." );
-        }
+            } );
+
+        /// <summary>
+        /// The methods this owner registered as session views. A registration that is not a method of the owner would
+        /// escape the reset checks, so anything else fails here.
+        /// </summary>
+        internal string[] RegisteredViews( string registry ) =>
+        [
+            .. Methods.SelectMany( overloads => overloads )
+                .SelectMany( method => method.DescendantNodes().OfType<InvocationExpressionSyntax>() )
+                .Where( call => call.Expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Add" } access && access.Expression.ToString() == registry )
+                .Select( call => call.ArgumentList.Arguments.Single().Expression is IdentifierNameSyntax view && Methods.Contains( view.Identifier.ValueText )
+                    ? view.Identifier.ValueText
+                    : throw new InvalidOperationException( $"{call} must register a method of the owner." ) )
+        ];
 
         private IEnumerable<InvocationExpressionSyntax> Calls( string name ) =>
             Methods[ name ].SelectMany( method => method.DescendantNodes().OfType<InvocationExpressionSyntax>() );

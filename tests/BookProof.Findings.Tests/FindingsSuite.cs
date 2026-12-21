@@ -698,6 +698,38 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         Assert.True( adopted.Current?.Version == session.ChangeVersion && stale == 0 && old.Current is null );
     }
 
+    // #661 (review comment 7894523472: the host still cleared the analysis beside the scoped DraftReviewMonitor) and #648
+    // ("activation/reset ... rules"): what a workspace analysed belongs to the document view that asked for it. A new
+    // view starts without it, once; a change inside the view and the end of the view keep it.
+    [ Fact( DisplayName = "A new document view starts without the previous view analysis and keeps its own until the next view" ) ]
+    public async Task ViewStartsWithoutPreviousAnalysis()
+    {
+        await using var workspace = ModuleComposition.Build( new ServiceCollection(), [ new FindingsModule() ] );
+        var factory = workspace.GetRequiredService<IServiceScopeFactory>();
+        var analysis = workspace.GetRequiredService<ReviewAnalysis>();
+        var session = await RegistrySession();
+        await PrepareAsync();
+        Assert.Equal( 1, analysis.ValidationRuns );
+        using ( var first = new SessionScope<EditingSession>( factory, session ) )
+        {
+            await PrepareAsync();
+            Assert.Equal( 2, analysis.ValidationRuns );
+            first.OnChanged();
+            await PrepareAsync();
+            Assert.Equal( 2, analysis.ValidationRuns );
+        }
+
+        await PrepareAsync();
+        Assert.Equal( 2, analysis.ValidationRuns );
+        using var next = new SessionScope<EditingSession>( factory, session );
+        await PrepareAsync();
+        Assert.Equal( 3, analysis.ValidationRuns );
+        return;
+
+        async Task PrepareAsync() =>
+            Assert.True( await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
+    }
+
     // #645 and #602: workers and snapshots belong to one workspace, including when the host supplies the worker.
     [ Fact( DisplayName = "Findings composition isolates workspaces and respects a supplied analysis worker" ) ]
     public async Task WorkspaceServices()

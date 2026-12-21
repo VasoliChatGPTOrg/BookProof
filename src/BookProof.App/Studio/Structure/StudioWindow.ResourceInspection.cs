@@ -7,7 +7,11 @@ public sealed partial class StudioWindow
 
     private ResourcePreviewPresenter PreviewPresenter => _resourcePreview ??= new( _inspector.ResourcePreview, _inspector.ResourceStatus );
 
-    private void RegisterResourceCommands() => _commandRouter.Register( "replace-resource", ReplaceInspectedResourceAsync, ResourceReplacementUnavailable );
+    private void RegisterResourceCommands()
+    {
+        SessionViews.Add( ClearResourceInspection );
+        _commandRouter.Register( "replace-resource", ReplaceInspectedResourceAsync, ResourceReplacementUnavailable );
+    }
 
     private string? ResourceReplacementUnavailable() => StructureEditor.ReplacementUnavailable( SelectedResource() );
 
