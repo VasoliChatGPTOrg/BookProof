@@ -49,8 +49,23 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   (`desktop-without-references`, from Codex's 3217cefd0). Every #686 implementation commit is an ancestor of main.
   The real Tesseract engine is installed only by the References module job (`module.yml`, step *Install Tesseract
   for the OCR tests*; it passed in 2406, job 156491543552, whose log is no longer downloadable); the GUI check
-  `SourceCoordinateOcrChecks` uses a scripted engine. The requirement-by-requirement summary for the issue is drafted
-  and is posted as one editable comment when run 2428 gives the GUI and `linux-checks` results.
+  `SourceCoordinateOcrChecks` uses a scripted engine.
+- **Run 2428 failed in its analyzers (10:42Z).** Cleanup 39m09s without an edit, CodeQL 4m43s, Qodana 25m55s and
+  InspectCode 76m06s, both on one finding (`UnusedTupleComponentInReturnValue` in `GuiSuite.ValidationAndFind.cs:17`:
+  no caller of my helper from e29d6c1d1 read its first component, and f6d4664b8 turned the unused locals into discards;
+  Codex fixed it in b1691a427).
+  The gates failed 119m40s after the start; no GUI shard, `linux-checks`, mobile or desktop job ran; 189.3 runner
+  minutes. Logs are in the scratch directory `ci2428`.
+- **Why InspectCode is cold after every change.** 2420 and 2428 both logged `Cache not found`; the key prefix changed
+  (`6974119515b7…` to `7b72528cf7e4…`) although no tracked key input changed between 167486a43 and a523b877e. The
+  remaining key input is `.bookproof/modules/composition.lock.json`, restored at run time, which differs whenever a
+  module was rebuilt. Reported to Codex (#675 comment 7909503931) and in the #676 summary; no workflow was edited.
+- **Pipeline change by Codex (b57656bbf).** Every main push now runs the integrated checks (*BookProof checks*) and a
+  successful run starts *BookProof applications*. The acceptance evidence for #676 (a passing end-to-end run) and for
+  #686 (GUI shards with the three label checks, `linux-checks` omission step) is taken from the automatic run 2436
+  (run 50776885305, 04a64de28), the first that contains b1691a427. Run 2429 (b57656bbf) does not contain it.
+- **#686 summary.** Posted as one editable comment, 7909500318. Status on #675: BLOCKED on evidence only
+  (7909503931).
 - **Queued, not on main:** the TD-87 command wait slice (see below), on branch `opus-held`, backed up on the progress
   branch.
 
