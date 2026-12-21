@@ -66,6 +66,25 @@ repeat the lookup with its project loaded. Verify behavior with
 `dotnet test tests/BookProof.PrintSetup.Tests -c Release` and
 `dotnet test tests/BookProof.Print.Tests -c Release`.
 
+### Preview a rename without changing the checkout
+
+In the same LSP session, request Rename Symbol (`textDocument/rename`) at
+each call above. Append `Probe` to the name and inspect the returned
+`WorkspaceEdit` in the client's preview. Discard both previews. A client
+that applies edits immediately should use a disposable checkout for this check.
+
+At `1a7d37a20`, the six-project solution produced these edits.
+
+| Symbol | Declaration | Callers in the preview |
+| --- | --- | --- |
+| `TryStepBeyondRange` | `PrintWorkspace.Priority.cs` | `PrintWorkspace.cs` |
+| `PrintArtifacts.PageFor` | `PrintArtifacts.cs` | `PrintWorkspace.cs`, `PrintPreviewPanel.cs`, `CoreSuite.PrintStyles.cs` |
+
+Check both the declaration and the tests in the preview. A missing caller
+can mean its project is outside the loaded solution. For a real public API
+rename, load all consuming projects and repeat the preview before applying.
+`NavigationMap.PageFor` is a different symbol and must remain unchanged.
+
 ## Workspace preflight
 
 Run this in every new workspace, worktree, container, VM or cloud session before starting work, and
