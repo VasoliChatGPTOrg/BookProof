@@ -103,6 +103,7 @@ public sealed partial class StudioWindow
 
     private void RegisterPrintCommands()
     {
+        SessionViews.OnChange( QueuePrintPreview );
         ContentControlsChanged += ShowProjectPrintProfile;
         Printing.RegisterCommands( _commandRouter, PrintRibbon.Commands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
         RegisterTransformRuleCommands();

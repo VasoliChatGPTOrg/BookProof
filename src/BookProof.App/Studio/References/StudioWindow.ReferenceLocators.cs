@@ -143,6 +143,15 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>Draws the labels of the changed document again while they are shown.</summary>
+    private void RedrawShownReferenceMarks()
+    {
+        if ( ReferenceInlineVisible )
+        {
+            RedrawReferenceMarks();
+        }
+    }
+
     /// <summary>The marks kept for drawing belong to one session's documents.</summary>
     private void ForgetReferenceMarks()
     {

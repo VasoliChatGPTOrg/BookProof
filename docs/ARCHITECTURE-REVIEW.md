@@ -45,7 +45,10 @@ scope, so workers must still check whether individual buffers are current.
    or connects the window to a module participant registers that method. The
    owner of the replacement names no feature, and
    [the lifecycle check](../tests/BookProof.Build.Tests/SessionLifecycleTests.cs)
-   follows every registered method (#661).
+   follows every registered method (#661). A feature that follows changes of
+   the document passes that method as the second argument, or alone to
+   `SessionViews.OnChange`. The owner of the change delivery refreshes only what
+   the window itself shows; reactions must not depend on one another's order.
 
 A notification records the kind, version and dirty state at publication.
 Draft changes also identify the book side and file. Saving can clear the dirty

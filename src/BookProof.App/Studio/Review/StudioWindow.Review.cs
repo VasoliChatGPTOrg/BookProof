@@ -62,6 +62,12 @@ public sealed partial class StudioWindow
         }
     }
 
+    private void ShowReviewOfChangedDocument()
+    {
+        UpdateSelectedChangeDetails();
+        UpdateComparisonFreshness();
+    }
+
     private void UpdateComparisonFreshness()
     {
         _navigation.Changes.ShowCurrency( LiveComparison?.Changes.Count ?? 0,
@@ -122,7 +128,8 @@ public sealed partial class StudioWindow
 
     private void RegisterComparisonCommands()
     {
-        SessionViews.Add( ObserveDraftReview );
+        SessionViews.Add( ObserveDraftReview, ShowReviewOfChangedDocument );
+        SessionViews.OnChange( UpdateValidationStatus );
         ReviewActions.Register( _commandRouter );
         RegisterComparisonTools();
         CorrectionPanel.DescribeMergeDirections( Commands );

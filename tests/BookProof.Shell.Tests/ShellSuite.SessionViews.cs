@@ -14,49 +14,37 @@ public sealed partial class ShellSuite
     public void SessionViewLifecycle()
     {
         EditingSession firstBook = new(), secondBook = new();
-        SessionObservation? shown = null;
+        ViewingWindow window = new( Factory );
+        var views = window.Views;
         List<RecordedView> opened = [];
         var starts = 0;
-        var refreshed = 0;
-        SessionViews views = new( () => shown );
         views.Add( () =>
         {
-            RecordedView view = new( () => shown?.Participants.Find<ShellSession>() );
+            RecordedView view = new( () => window.Shown?.Participants.Find<ShellSession>() );
             opened.Add( view );
             return view;
         } );
         views.Add( () => starts ++ );
 
-        Show( firstBook );
+        window.Show( firstBook );
         Assert.True( opened.Count == 1 && starts == 1 && opened[ 0 ].Started.SequenceEqual( [ firstBook ] ) );
         Assert.True( opened[ 0 ].SeenAtStart is ShellSession, "The view started before the module participants of its scope were reachable." );
         firstBook.Touch();
-        Assert.True( opened[ 0 ].Changes == 1 && refreshed == 1 );
+        Assert.True( opened[ 0 ].Changes == 1 && window.Refreshed == 1 );
 
-        Show( secondBook );
+        window.Show( secondBook );
         Assert.True( opened.Count == 2 && starts == 2 && opened[ 0 ].Ended == 1 && opened[ 0 ].Started.Count == 1 );
         Assert.True( opened[ 1 ].Started.SequenceEqual( [ secondBook ] ) && opened[ 1 ].Ended == 0 );
         firstBook.Touch();
-        Assert.True( opened[ 0 ].Changes == 1 && opened[ 1 ].Changes == 0 && refreshed == 1 );
+        Assert.True( opened[ 0 ].Changes == 1 && opened[ 1 ].Changes == 0 && window.Refreshed == 1 );
         secondBook.Touch();
-        Assert.True( opened[ 1 ].Changes == 1 && refreshed == 2 );
+        Assert.True( opened[ 1 ].Changes == 1 && window.Refreshed == 2 );
 
-        var last = shown!;
+        var last = window.Shown!;
         last.Dispose();
         last.Dispose();
         secondBook.Touch();
-        Assert.True( opened[ 1 ].Ended == 1 && opened[ 1 ].Changes == 1 && refreshed == 2 && last.Participants.Find<ShellSession>() is null );
-        return;
-
-        // The same steps as the window: the previous observation ends before the next opens and is reachable before its views start.
-        void Show( EditingSession session )
-        {
-            var previous = shown;
-            shown = null;
-            previous?.Dispose();
-            shown = new( session, current => new( Factory, current ), deliver => deliver(), _ => true, _ => refreshed ++ );
-            views.OpenIn( shown );
-        }
+        Assert.True( opened[ 1 ].Ended == 1 && opened[ 1 ].Changes == 1 && window.Refreshed == 2 && last.Participants.Find<ShellSession>() is null );
     }
 
     // #648 ("Tests for ... multiple windows"). Two windows that show one document keep separate views; closing one window
@@ -113,14 +101,12 @@ public sealed partial class ShellSuite
     public async Task SessionViewReentrancy()
     {
         await using var bare = ModuleComposition.Build( new ServiceCollection(), [] );
-        var factory = bare.GetRequiredService<IServiceScopeFactory>();
         EditingSession firstBook = new(), secondBook = new();
-        SessionObservation? shown = null;
+        ViewingWindow window = new( bare.GetRequiredService<IServiceScopeFactory>() );
+        var views = window.Views;
         List<RecordedView> later = [];
         var replace = true;
         var edit = false;
-        var refreshed = 0;
-        SessionViews views = new( () => shown );
         views.Add( () => new RecordedView( started: ReplaceOnce, changed: EditOnce ) );
         views.Add( () =>
         {
@@ -129,16 +115,16 @@ public sealed partial class ShellSuite
             return view;
         } );
 
-        Show( firstBook );
+        window.Show( firstBook );
         Assert.True( later.Count == 2 && later[ 0 ].Started.SequenceEqual( [ secondBook ] ) && later[ 0 ].Ended == 0 );
         Assert.True( later[ 1 ].Started.Count == 0 && later[ 1 ].Ended == 1, "A view of the replaced document started after the replacement." );
         firstBook.Touch();
-        Assert.True( later.All( view => view.Changes == 0 ) && refreshed == 0 );
+        Assert.True( later.All( view => view.Changes == 0 ) && window.Refreshed == 0 );
 
         edit = true;
         secondBook.Touch();
-        Assert.True( later[ 0 ].Changes == 1 && refreshed == 1, "The superseded change reached a later view or the refresh." );
-        shown!.Dispose();
+        Assert.True( later[ 0 ].Changes == 1 && window.Refreshed == 1, "The superseded change reached a later view or the refresh." );
+        window.Shown!.Dispose();
         Assert.Equal( 1, later[ 0 ].Ended );
         return;
 
@@ -148,7 +134,7 @@ public sealed partial class ShellSuite
                 return;
 
             replace = false;
-            Show( secondBook );
+            window.Show( secondBook );
         }
 
         void EditOnce()
@@ -159,14 +145,77 @@ public sealed partial class ShellSuite
             edit = false;
             secondBook.Touch();
         }
+    }
 
-        void Show( EditingSession session )
+    // #648 ("explicit change notifications" in its title; "stale-result rules"; "avoid bus as RPC or implicit ordering").
+    // A feature states what it does on a change where it registers. The delivery reaches it for the document its view
+    // belongs to and only while that change is the latest, so the owner of the delivery lists no feature.
+    [ AvaloniaFact( DisplayName = "A registered feature follows each latest change of the shown document and none of a replaced or ended one" ) ]
+    public void SessionViewReactions()
+    {
+        EditingSession firstBook = new(), secondBook = new();
+        ViewingWindow window = new( Factory );
+        var views = window.Views;
+        List<string> seen = [];
+        var edit = false;
+        views.Add( () => seen.Add( "start" ), EditOnce );
+        views.OnChange( () => seen.Add( "follower" ) );
+
+        window.Show( firstBook );
+        Assert.Equal( [ "start" ], seen );
+        firstBook.Touch();
+        Assert.Equal( [ "start", "feature", "follower" ], seen );
+
+        seen.Clear();
+        edit = true;
+        firstBook.Touch();
+        // The feature edited the document while it was told: the superseded change reaches no later feature, the edit reaches each once.
+        Assert.Equal( [ "feature", "feature", "follower" ], seen );
+
+        seen.Clear();
+        window.Show( secondBook );
+        firstBook.Touch();
+        Assert.Equal( [ "start" ], seen );
+        views.OnChange( () => seen.Add( "late" ) );
+        secondBook.Touch();
+        Assert.Equal( [ "start", "feature", "follower", "late" ], seen );
+
+        seen.Clear();
+        window.Shown!.Dispose();
+        secondBook.Touch();
+        Assert.Empty( seen );
+        return;
+
+        void EditOnce()
         {
-            var previous = shown;
-            shown = null;
+            seen.Add( "feature" );
+            if ( !edit )
+                return;
+
+            edit = false;
+            firstBook.Touch();
+        }
+    }
+
+    /// <summary>
+    /// The steps of a window that shows documents (#648), in the window's order: the previous observation ends before
+    /// the next opens, and the next is reachable before its views start.
+    /// </summary>
+    private sealed class ViewingWindow( IServiceScopeFactory factory )
+    {
+        internal SessionObservation? Shown { get; private set; }
+
+        internal SessionViews Views => field ??= new( () => Shown );
+
+        internal int Refreshed { get; private set; }
+
+        internal void Show( EditingSession session )
+        {
+            var previous = Shown;
+            Shown = null;
             previous?.Dispose();
-            shown = new( session, current => new( factory, current ), deliver => deliver(), _ => true, _ => refreshed ++ );
-            views.OpenIn( shown );
+            Shown = new( session, current => new( factory, current ), deliver => deliver(), _ => true, _ => Refreshed ++ );
+            Views.OpenIn( Shown );
         }
     }
 
