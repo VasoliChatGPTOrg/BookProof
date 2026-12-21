@@ -78,6 +78,7 @@ public static class HtmlTags
     public const string Isolate = "bdi";
     public const string Override = "bdo";
     public const string Svg = "svg";
+    public const string SvgImage = "image";
     public const string Iframe = "iframe";
     public const string Object = "object";
     public const string Embed = "embed";

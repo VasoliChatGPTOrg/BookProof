@@ -86,6 +86,23 @@ public sealed partial class PreparationSuite
         string Excerpts( string expression ) => string.Join( "|", StructureDetection.Preview( sources, expression, ct: TestContext.Current.CancellationToken ).Matches.Select( match => match.Excerpt ) );
     }
 
+    // #690 (transferred #453 gap "SVG cover images ... not supported"): removeFirstImage takes the first image in reading
+    // order, an img with a source or the outermost svg that draws an image through xlink:href (EPUB 2) or href (SVG 2), and
+    // states the image reference as written; an svg without a referenced image is not an image to remove.
+    [ Fact( DisplayName = "Output detection removes the first image in reading order, an img or the outermost svg drawing an xlink:href or href image" ) ]
+    public void RemovesFirstSvgImage()
+    {
+        const string links = "xmlns:xlink='http://www.w3.org/1999/xlink'";
+        Assert.Equal( "svg:svg /html/body[1]/div[1]/svg[1] images/cover.jpg", Removed( $"<div><svg:svg {links}><svg:g><svg:image xlink:href='images/cover.jpg'/></svg:g></svg:svg></div><img src='later.png' alt=''/>" ) );
+        Assert.Equal( "svg:svg /html/body[1]/svg[2] plain.png", Removed( "<svg:svg><svg:rect width='1' height='1'/></svg:svg><svg:svg><svg:svg><svg:image href='plain.png'/></svg:svg></svg:svg>" ) );
+        Assert.Equal( "img /html/body[1]/p[1]/img[1] first.png", Removed( $"<p><img src='first.png' alt=''/></p><svg:svg {links}><svg:image xlink:href='second.png'/></svg:svg>" ) );
+        Assert.Equal( "", Removed( "<svg:svg><svg:image/></svg:svg><img alt='no source'/>" ) );
+        return;
+        static string Removed( string body ) => StructureDetection.Detect( [ new StructureSource( "a.xhtml", StructureXhtml( body ) ) ], new( "", ChapterMark.None, "", "", true ), ct: TestContext.Current.CancellationToken ).RemovedImage is { } image
+            ? $"{image.Image.Element} {image.Image.Anchor.ElementPath} {image.Source}"
+            : "";
+    }
+
     // #682, build 1397. ID uniqueness reads the document, while excerpts stop at the selected element.
     [ Fact( DisplayName = "A structure excerpt includes nested text and excludes markup and following siblings" ) ]
     public void IncludesNestedText()
