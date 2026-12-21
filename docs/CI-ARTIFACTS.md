@@ -37,8 +37,8 @@ to confirm delivery.
 
 Packages go from the GitHub-hosted job workspace straight to GitHub Releases.
 Standard hosted runners are used for the public repository. Release assets do not
-consume Actions artifact storage. Only a manual run on a
-branch without a release uploads its packages as one-day Actions artifacts.
+consume Actions artifact storage. The separate applications workflow stores
+its downloads as Actions artifacts.
 The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
@@ -237,14 +237,19 @@ Partial logs can omit a longer step. Use `--split-scopes` to separate inspection
 of production code from inspections of test code and execution of each test
 project. The default phase table combines those scopes across the matrix.
 
-Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
-registry and graph-aware per-platform/edition impact selection remain follow-up work under
-#663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.
+Integration hosts test composition and contracts. The preparation summary
+uses the package verifier's platform exclusions and Reading membership.
+Shared host changes, removed modules and unknown packages conservatively
+affect all products. Test changes can require a retest without changing
+a package version or rebuilding consumers. The report never skips final
+platform verification. A durable public NuGet registry remains open under #663.
 
 ### Verification order
 
-During modularization, pushes, pull requests, tags and ordinary manual runs end after
-the verified composition is uploaded. A failed module retains its reports. When cleanup
+Main pushes and manual runs with integration enabled continue beyond module
+verification. Other branch pushes, tag pushes, pull requests and manual runs
+with integration disabled stop after the verified composition is uploaded.
+Full Cleanup review produces a patch only. A failed module retains its reports. When cleanup
 produces a verified patch, that module's publisher immediately pushes it on a trusted
 branch. Independent modules continue. Concurrent pushes preserve newer work and defer
 changed module inputs to their new revision. The original revision keeps its failure. To run the full pipeline for
@@ -273,7 +278,7 @@ publishing dispatch. Check the event SHA and integration input on the running
 workflow. The cleanup review option generates a review patch only.
 
 For a full rehearsal without publishing, use
-`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=true`.
+`gh workflow run build.yml --ref main -f run_integration=true -f verify_only=true -f keep=true`.
 The same platform checks, desktop packaging, composition lock verification and
 CycloneDX inventory run. Download the packages and the Full composition from
 Actions artifacts. No draft, public Windows preview, release or Pages deployment
@@ -287,7 +292,7 @@ and may repeat work for packages that have yet to pass. Verification reads the
 branch cache and writes individually verified packages, while the regular queue
 owns the batch cache and the comparison baseline.
 
-On an integration dispatch, `source-checks` verifies repository policy and
+On main pushes and integration dispatches, `source-checks` verifies repository policy and
 duplicated code alongside the module jobs. It checks out submodules and uses
 the pinned SDK. It runs once without a package restore and the Linux `test`
 result requires it alongside the application checks and all GUI shards.
@@ -325,6 +330,35 @@ a CycloneDX inventory of first-party modules and `SHA256SUMS`. The inventory
 records the original source commit per package. Third-party notices still
 ship with the product. The separate Windows x64 test preview is outside this
 release set.
+
+### Restore a retained composition without a module cache
+
+Choose a trusted main **BookProof checks** run with a successful **Verified
+module composition** job. Use its numeric ID for `RUN_ID`. The applications
+run has a different ID. Confirm that `bookproof-module-composition` is still
+available and fetch the commit first. Use Bash from the repository root
+with the pinned SDK, Node and GitHub CLI.
+
+```bash
+set -eo pipefail
+sha=$(gh run view "${RUN_ID:?Set RUN_ID}" --json headSha --jq .headSha)
+work=$(mktemp -d)
+git worktree add --detach "$work" "$sha"
+(
+  cd "$work"
+  gh run download "$RUN_ID" -n bookproof-module-composition -D .bookproof/incoming
+  node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- verify
+  cmp .bookproof/incoming/composition.lock.json .bookproof/modules/composition.lock.json
+)
+```
+
+The verifier checks each archive, its input fingerprint and its tested
+dependency hashes before regenerating the local feed and references.
+Stop on a mismatch. Keep the original lock for provenance. Remove the temporary
+checkout with `git worktree remove "$work"` after diagnosis. Recovery requires
+a retained archive. A fresh build cannot guarantee identical bytes.
+
+### Compatibility rollback
 
 For a compatibility regression, identify the last working release and its
 manifest. Compare the affected package hashes and original source commits.
