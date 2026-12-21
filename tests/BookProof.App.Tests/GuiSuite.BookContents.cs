@@ -197,7 +197,7 @@ internal sealed partial class GuiSuite
 
         // The quick card applies the same command as the Styles gallery card.
         cards.Single( card => studio.Commands[ "select-style:heading-2" ].Contains( card ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( studio.CommandTask );
+        PumpCommand( studio );
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "bp-heading-2", StringComparison.Ordinal ), "The quick gallery did not apply the style: " + studio.GlobalStatus.Text );
         SelectRibbonPage( studio, StudioRibbonTab.Styles );
         Check( StyleGalleryCard( studio, "heading-2" ).Classes.Contains( "selected" ), "The Styles gallery does not show the style applied from Home" );
@@ -617,7 +617,7 @@ internal sealed partial class GuiSuite
         Check( Dividers().Length == 1 && Uniform( Dividers()[ 0 ] ) is { IsEffectivelyVisible: true } first && AutomationProperties.GetName( first ) == UiText.UniformTypography, "The text divider has no A=A switch" );
         var enabled = studio.State.UniformComparison.Enabled;
         Uniform( Dividers()[ 0 ] )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( studio.CommandTask );
+        PumpCommand( studio );
         Settle( studio );
         var uniform = Uniform( Dividers()[ 0 ] )!;
         Check( studio.State.UniformComparison.Enabled == !enabled && uniform.Classes.Contains( "locked" ) == !enabled && ( ( string ) ToolTip.GetTip( uniform )! ).EndsWith( enabled ? UiText.CommandStateOff : UiText.CommandStateOn, StringComparison.Ordinal ),
