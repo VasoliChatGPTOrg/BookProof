@@ -184,12 +184,15 @@ public sealed class PrintSetupTests
             PageCount = 3,
             PageSources = [ [ first ], [ next ], [ next ] ]
         };
-        List<string> requests = [];
+        // #702. Limiting traversal must leave the entire EPUB available, including off-range resources.
+        var before = await host.Session.CaptureRevisionWithDraftsAsync( TestContext.Current.CancellationToken );
+        var resources = before.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
+        List<BookSnapshot> snapshots = [];
         TaskCompletionSource fullStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
         TaskCompletionSource<PrintArtifacts> full = new( TaskCreationOptions.RunContinuationsAsynchronously );
         host.RenderAsyncOverride = ( snapshot, _ ) =>
         {
-            requests.Add( string.Join( ",", snapshot.ReadingOrder ) );
+            snapshots.Add( snapshot );
             if ( snapshot.ReadingOrder.Length == 1 )
             {
                 return Task.FromResult( snapshot.ReadingOrder[ 0 ] == first.Path ? draft with
@@ -215,8 +218,9 @@ public sealed class PrintSetupTests
         // another visible page, even if the renderer finishes after cancellation.
         TaskCompletionSource<PrintArtifacts> delayed = new();
         var previous = CancellationToken.None;
-        host.RenderAsyncOverride = ( _, token ) =>
+        host.RenderAsyncOverride = ( snapshot, token ) =>
         {
+            snapshots.Add( snapshot );
             previous = token;
             return delayed.Task;
         };
@@ -230,8 +234,19 @@ public sealed class PrintSetupTests
         Assert.Same( draft, workspace.PrintPreview.Artifacts );
         full.SetResult( complete );
         await workspace.PrintPreviewTask;
-        Assert.Equal( [ "a.xhtml", "a.xhtml,b.xhtml", "b.xhtml", "a.xhtml", "b.xhtml" ], requests );
+        var requests = snapshots.Select( snapshot => string.Join( ",", snapshot.ReadingOrder ) );
+        Assert.Equal( [ "a.xhtml", "a.xhtml,b.xhtml", "b.xhtml", "a.xhtml", "b.xhtml", "a.xhtml" ], requests );
         Assert.Equal( 2, workspace.PrintPreview.View.Page );
+        var after = await host.Session.CaptureRevisionWithDraftsAsync( TestContext.Current.CancellationToken );
+        Assert.Equal( before.ReadingOrder.AsSpan(), after.ReadingOrder.AsSpan() );
+        foreach ( var snapshot in snapshots.Append( after ) )
+        {
+            Assert.Equal( resources.Count, snapshot.Resources.Count );
+            foreach ( var ( path, bytes ) in resources )
+            {
+                Assert.Equal( bytes.AsSpan(), snapshot.Resources[ path ].AsSpan() );
+            }
+        }
         Assert.False( workspace.PrintPreview.Stale );
     }
 
