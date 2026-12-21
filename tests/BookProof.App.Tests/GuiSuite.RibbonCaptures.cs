@@ -4,6 +4,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Print;
 using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
@@ -48,6 +49,7 @@ internal sealed partial class GuiSuite
         CapturePrintFontFamilies();
         CapturePrintCoverPreview();
         CapturePrintPageMap();
+        CapturePrintCollectedNotes();
         CapturePrintComparison();
         CaptureProofingFindings();
         CaptureAccessibilityProblems();
@@ -165,7 +167,32 @@ internal sealed partial class GuiSuite
     private void CapturePrintParagraphPreview() => CapturePrintInspector( "The print inspector's paragraph fields with their computed line height and spacing render in each application theme",
         "print-paragraph-preview",
         PreparePrintParagraphPreview,
-        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false ) );
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false );
+            CheckPrintFieldLabelsFit( studio, PrintSettingCategory.Paragraphs );
+        } );
+
+    // Issue #689 (transferred from #587: the label "Exact line height (0 = automatic)" is cut off at the default inspector
+    // width): every field label of the category wraps within the inspector at the capture width, so none is cut off. The
+    // capture report did not count that label as clipped, so the check measures each label's text against its own width.
+    private static void CheckPrintFieldLabelsFit( StudioWindow studio, PrintSettingCategory category )
+    {
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        var labels = PrintSettingRegistry.All
+            .Where( definition => definition.Category == category )
+            .Select( definition => studio.PrintSettings.Editor( definition.Key )?.Parent?.Parent )
+            .OfType<StackPanel>()
+            .Select( field => field.Children[ 0 ] )
+            .OfType<TextBlock>()
+            .ToList();
+        var cut = labels
+            .Where( label => label.TextLayout.WidthIncludingTrailingWhitespace > label.Bounds.Width + 0.5 )
+            .Select( label => label.Text )
+            .ToList();
+        Check( labels.Count > 0 && cut.Count == 0, "Print field labels are cut off at the inspector width: " + string.Join( " | ", cut ) );
+    }
 
     /// <summary>Opens the paragraph settings and states a minimum line height and a blank line between paragraphs, as one inspector change.</summary>
     private static void PreparePrintParagraphPreview( StudioWindow studio )
@@ -216,6 +243,36 @@ internal sealed partial class GuiSuite
             SettlePrintPreview( studio );
             Check( studio.PrintPreview.Artifacts is { } shown && PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
                 "The preview of the page map capture does not show the labels of the map" );
+        } );
+
+    // Issue #689 (transferred from #594: "No captures"; #594 "collected-note headings ... native GUI/captures"): the
+    // footnote fields with the notes collected behind the chapter, counted on through the book under a Serbian Cyrillic
+    // heading, rendered for review in every theme beside the print whose notes page carries that heading and the note.
+    private void CapturePrintCollectedNotes() => CapturePrintInspector( "The print inspector's footnote fields with collected notes under a localized heading render in each application theme",
+        "print-collected-notes",
+        studio =>
+        {
+            Execute( studio, "print-footnotes" );
+            var profile = PrintProfiles.Edit( studio.PrintSettings.Profile, "footnotePlacement", PrintSettingValue.Of( "end-of-chapter" ) );
+            profile = PrintProfiles.Edit( profile, "footnoteNumbering", PrintSettingValue.Of( "continuous" ) );
+            studio.PrintSettings.Change( PrintProfiles.Edit( profile, PrintNoteSettings.TitleKey, PrintSettingValue.Of( "Напомене" ) ), PrintSetupText.PrintProfileImport );
+        },
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.RunningMatter, PrintNoteSettings.TitleKey, false );
+            Dispatcher.UIThread.RunJobs();
+            SettlePrintPreview( studio );
+            var pdf = PdfPageSource.Open( [ .. studio.PrintPreview.Artifacts!.PagesPdf ] );
+            var notesPage = Enumerable.Range( 0, pdf.PageCount ).LastOrDefault( page => pdf.GetText( page ).Text.Contains( "Напомене", StringComparison.Ordinal ), - 1 );
+            Check( notesPage >= 0 && pdf.GetText( notesPage ).Text.Contains( "A footnote may be relocated", StringComparison.Ordinal ),
+                "The print of the collected notes capture has no page with the heading and the note" );
+            while ( studio.PrintPreview.SelectedThumbnail < notesPage )
+            {
+                Execute( studio, "print-next-page" );
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            SettlePrintPreview( studio );
         } );
 
     // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with

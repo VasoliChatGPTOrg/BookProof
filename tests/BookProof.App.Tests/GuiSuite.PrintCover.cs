@@ -85,7 +85,7 @@ internal sealed partial class GuiSuite
         };
         Press( field.Browse );
         Dispatcher.UIThread.RunJobs();
-        field = panel.FileFieldOf( "coverFile" )!;
+        field = ReadCoverField( panel );
         Check( offered.Contains( "*.png" ) && offered.Contains( "*.jpg" ) && PrintProfiles.Value( panel.Profile, "coverFile" ).Text == image && field.Path.Text == image,
             "Browse did not offer image files or state the picked one: " + string.Join( ", ", offered ) );
         Check( field.Preview is { IsVisible: true, Source: Bitmap { PixelSize: var shown } } && shown == PrintCoverPixels
@@ -105,10 +105,13 @@ internal sealed partial class GuiSuite
             "Undo did not return the cover mode that prints the replacement" );
 
         // A typed path to a missing file names the problem, shows no preview and prints without the replacement.
+        // Issue #689 (from #593, asynchronous preview): the readable image typed just before it is still being read when the
+        // missing path supersedes it, and that stale read must not bring its preview back.
         var missing = Path.Combine( Path.GetDirectoryName( image )!, "нема.png" );
+        panel.FileFieldOf( "coverFile" )!.Path.Text = image + " ";
         panel.FileFieldOf( "coverFile" )!.Path.Text = missing;
         Dispatcher.UIThread.RunJobs();
-        field = panel.FileFieldOf( "coverFile" )!;
+        field = ReadCoverField( panel );
         var missingPrint = SettledPrint( studio );
         Check( panel.ProblemsOf( "coverFile" ) is { } problem && problem.Contains( PrintReplacementCover.Message( PrintCoverFileProblem.Missing, missing ), StringComparison.Ordinal )
             && !field.Preview.IsVisible && !field.Details.IsVisible,
@@ -177,6 +180,14 @@ internal sealed partial class GuiSuite
         static void Press( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
     } );
 
+    // Issue #689 (transferred from #593: "the inspector preview reads the image synchronously"): the cover field reads a file
+    // off the UI thread, so a check of its preview waits until the field that is shown has read its newest path.
+    private static PrintFileField ReadCoverField( PrintSettingsPanel panel )
+    {
+        Pump( () => panel.FileFieldOf( "coverFile" )!.PreviewLoaded );
+        return panel.FileFieldOf( "coverFile" )!;
+    }
+
     /// <summary>Waits for the print of the newest profile and returns it.</summary>
     private static PrintArtifacts SettledPrint( StudioWindow studio )
     {
@@ -197,6 +208,6 @@ internal sealed partial class GuiSuite
         studio =>
         {
             studio.PrintSettings.Reveal( PrintSettingCategory.CoverAndMetadata, "coverFile", false );
-            Check( studio.PrintSettings.FileFieldOf( "coverFile" )!.Preview.IsVisible, "The cover preview must be visible in the capture" );
+            Check( ReadCoverField( studio.PrintSettings ).Preview.IsVisible, "The cover preview must be visible in the capture" );
         } );
 }

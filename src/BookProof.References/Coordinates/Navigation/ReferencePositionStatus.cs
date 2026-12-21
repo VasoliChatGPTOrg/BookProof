@@ -122,8 +122,13 @@ public sealed class ReferencePositionStatus
     }
 
     /// <summary>The build of the session's present book and references, when one was started.</summary>
-    private MapBuild? Present( EditingSession session ) =>
-        _builds.TryGetValue( session, out var build ) && build.Describes( session.Project.After, session.Project.References ) ? build : null;
+    private MapBuild? Present( EditingSession session )
+    {
+        lock ( _buildsGate )
+        {
+            return _builds.TryGetValue( session, out var build ) && build.Describes( session.Project.After, session.Project.References ) ? build : null;
+        }
+    }
 
     /// <summary>The running or finished build of a state, or a new one that abandons the build of the session's earlier state.</summary>
     private Task<Snapshot> Build( EditingSession session, Book book, ReferenceSystemLibrary library )

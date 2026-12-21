@@ -587,7 +587,8 @@ public sealed class PrintSettingsPanel
         };
         if ( definition.Kind != PrintSettingKind.Toggle )
         {
-            field.Children.Add( Text( label ) );
+            // A long label such as the exact line height wraps at the inspector width instead of being cut off (#587, #689).
+            field.Children.Add( WrappedText( label ) );
         }
 
         field.Children.Add( line );

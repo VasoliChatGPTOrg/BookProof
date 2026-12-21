@@ -186,9 +186,11 @@ The Android mobile job installs the built APK on an Android 12 x64 AOSP emulator
 It checks that BookProof starts and stays in the foreground. The workspace screenshot and log are published as
 `BookProof-android-emulator-smoke`.
 
-The iOS mobile job installs the arm64 simulator build on an iPhone and an iPad from the newest available iOS
-runtimes. It launches with `--demo`, checks that the launched app remains running, and publishes each simulator's
-model, runtime, screenshot and diagnostics as `BookProof-ios-simulator-smoke`. The devices' edit and export workflow,
+The iOS build stores the arm64 simulator app in `simulator.tar` to preserve executable permissions and symlinks.
+Separate runners install the same build on an iPhone and an iPad from the newest available iOS runtimes.
+Each launches with `--demo`, checks that the app remains running, and publishes the model, runtime, screenshot
+and diagnostics as `BookProof-ios-simulator-smoke-iPhone` or `BookProof-ios-simulator-smoke-iPad`.
+Both must pass. The devices' edit and export workflow,
 document pickers, restart persistence and signed device builds remain open in #575.
 
 The browser smoke test serves the site under `/BookProof/app/`, as GitHub Pages does, and fails on
