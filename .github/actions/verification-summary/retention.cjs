@@ -40,6 +40,8 @@ function candidates(runs, keep, active) {
     const history = main.some(run => run.conclusion === 'success' || failures.has(run.conclusion)) ? main : group;
     const success = history.find(run => run.conclusion === 'success');
     const failure = history.find(run => failures.has(run.conclusion));
+    // #675. GitHub hid the applications workflow after cleanup removed its entire skipped history.
+    if (!success && !failure && history[0].path === '.github/workflows/applications.yml') retained.add(history[0].id);
     if (success) retained.add(success.id);
     if (failure && (!success || failure.run_number > success.run_number)) retained.add(failure.id);
   }

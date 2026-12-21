@@ -1,5 +1,5 @@
 name: BookProof applications
-run-name: BookProof applications · main ${{ github.event.workflow_run.run_number }}${{ contains(github.event.workflow_run.display_title, '[keep]') && ' [keep]' || '' }}
+run-name: BookProof applications · main ${{ github.event.workflow_run.run_number }}${{ github.event.workflow_run.conclusion != 'success' && ' · checks did not pass' || contains(github.event.workflow_run.display_title, '[keep]') && ' [keep]' || '' }}
 
 on:
   workflow_run:

@@ -98,6 +98,20 @@ test('Retention uses the runner token, previews pushes and honors manual selecti
   }
 });
 
+// #675. Before the first package run GitHub must retain one entry for the downloads workflow.
+test('Keep one skipped application run until a real result exists', () => {
+  const app = (id, conclusion) => run(id, {workflow_id: 33, path: '.github/workflows/applications.yml', conclusion});
+  const skipped = [app(1, 'skipped'), app(2, 'skipped')];
+  const expire = runs => candidates(runs, new Set(), activeWorkflows()).map(item => item.id);
+  assert.deepEqual(expire(skipped), [1]);
+  for (const conclusion of ['success', 'failure']) {
+    assert.deepEqual(expire([...skipped, app(3, conclusion), app(4, 'skipped')]), [4, 2, 1]);
+  }
+  const cleanup = require('node:fs').readFileSync('.github/workflows/clean-builds.yml', 'utf8');
+  assert.ok(cleanup.includes("'BookProof applications'"));
+  assert.ok(!cleanup.includes("'BookProof checks'"));
+});
+
 // #675. A newer partial build must never evict the last usable application or an in-flight input.
 test('Keep complete downloads and the exact checks consumed by active and retained applications', () => {
   const {protectDownloads} = require('./retention.cjs');
