@@ -26,6 +26,45 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-21 (morning) — #686 module evidence, #676 timing reconciliation, a held test-only batch
+
+- **#686.** [Build 2406](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/50707444193) at bfab45848 contains
+  every #686 commit up to 1b1d69cfa. Its module jobs passed for References, SourceEditing, DocumentSurfaces,
+  EditorSurfaces, DocumentModel and Reading (cleanup, InspectCode, Qodana, tests, packaging); the links are in the
+  issue comment 7900430046. Only PrintModel failed (Codex's #702, corrected by Codex), so composition refused and no
+  integrated job ran. Codex added the job that builds the host without References (3217cefd0), which closes that
+  gap. #686 stays open until Codex reports a passing integration run; a push run verifies modules only.
+- **Still without a check.** A prepare that completes within the frame that asked for it. The host yields before it
+  redraws (`Task.Yield` in `StudioWindow.ReferenceLocators.cs`), which is structural; no deterministic GUI check was
+  found for the race.
+- **#676 (assigned by Codex, #675 comment 7900569906).** The baseline of build 855 is reconciled with Codex's leaf,
+  full and recovery evidence in the issue comment 7900735860; nothing was dispatched and no workflow was edited.
+  - **New sample.** Run 2406 is the shared-contract case: one BookModel file and two DocumentModel files selected 49
+    of 61 modules; 103m19s from the first job to composition and 467.73 runner minutes for the module jobs
+    (`scripts/module-timings.cjs` on the saved jobs pages). The leaf run 2395 took 20m08s, the cold matrix 123m14s.
+  - **What a dependent pays.** In the job logs of Projects and Notes, whose source did not change, cleanup,
+    InspectCode, Qodana and CodeQL are about 98 % of the recorded phase time (786 of 800 s and 495 of 504 s); the
+    Release build, packaging and tests take 13 s and 9 s. Only three of the 49 logs were read.
+  - **Gaps recorded on the issue.** No passing run that includes integration; no timings of the integrated stage; no
+    global-input and no release sample; cache-hit timing incomplete; the shared-contract sample is a failed run; the
+    baseline has no runner-minute total; the remaining costs are measured but not yet decided by the pipeline owner.
+  - **Next.** Add the integrated stage timings to #676 when Codex's verification run has completed.
+- **Test-only duplicate reduction, sixth batch: done locally, released, not on main.** Claimed on #675 (7900456781),
+  then released at Codex's request (7900699920) while the work was already done. It waits in a local commit, backed
+  up on the progress branch, until Codex allows the push.
+  - **Change.** Repeated steps of the GUI checks get one owner each: `LoadSnapshot` (27 sites: snapshot a book's
+    bytes, then load it), `LoadSamples`, `OpenLinkOriginal`, `ShowRevisionCode` (with and without loading the
+    revision), `SelectBackward`, `InEnglishAndSerbian` (three two-language loops), `AcceptVisibleChanges`,
+    `SelectInlineText`, `ReadAlphaParagraphInCode`; existing `OpenReviewComparison`, `ClickAt` and
+    `ReplaceDemoError` are used where their statements were repeated. No `src` file and no assertion changed.
+  - **Measure.** Allowed test clones 54 blocks / 2677 tokens become 22 / 1068; `src` stays at 0. The diff removes 177
+    more lines than it adds.
+  - **Tooling.** The 27 identical three-statement sites were rewritten with one anchored multi-line substitution that
+    requires the same identifier in all three statements, then compiled and reviewed; no semantic refactoring exists
+    for extracting a statement sequence at many sites.
+  - **Residue.** The 22 remaining blocks are fixtures of different modules' tests that happen to match, or spans that
+    cross the end of one check and the start of the next.
+
 ## 2026-12-21 (night) — #686: the inspection findings of the pushed commits
 
 - **Cause.** The #686 stack was pushed after local tests, style and clone checks, but without InspectCode or Qodana. The
