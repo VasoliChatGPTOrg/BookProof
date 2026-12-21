@@ -99,7 +99,16 @@ public sealed class PrintFileField
     /// <summary>Reads and decodes the file on the thread pool, then shows it unless a newer path superseded it.</summary>
     private async Task ReadPreviewAsync( string path, CancellationToken superseded )
     {
-        var read = await Task.Run( () => PrintReplacementCover.Load( path, out _ ) is { } cover ? Decode( cover ) : null );
+        DecodedCover? read;
+        try
+        {
+            read = await Task.Run( () => PrintReplacementCover.Load( path, out _ ) is { } cover ? Decode( cover ) : null, superseded );
+        }
+        catch ( OperationCanceledException ) when ( superseded.IsCancellationRequested )
+        {
+            return;
+        }
+
         if ( superseded.IsCancellationRequested )
         {
             read?.Image.Dispose();
