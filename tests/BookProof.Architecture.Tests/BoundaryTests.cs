@@ -46,11 +46,47 @@ public sealed class BoundaryTests
     [ Fact ]
     public void ShellDoesNotChooseFeatures()
     {
-        var shell = Registry.GetProperty( "modules" ).EnumerateArray().Single( entry => entry.GetProperty( "id" ).GetString() == "BookProof.Module.Shell" );
+        var dependencies = Registry.GetProperty( "modules" ).EnumerateArray().ToDictionary(
+            entry => entry.GetProperty( "id" ).GetString()!,
+            entry => entry.TryGetProperty( "dependencies", out var items )
+                ? items.EnumerateArray().Select( item => item.GetString()! ).ToArray()
+                : [] );
+        Assert.Empty( ForbiddenShellDependencies( dependencies ) );
+    }
+
+    // #675. Projection can support Projects indirectly, but cannot be selected by Shell.
+    [ Fact ]
+    public void ShellRejectsDirectModelAccessAndFeaturesBehindAllowedDependencies()
+    {
+        var dependencies = new Dictionary<string, string[]>
+        {
+            [ "BookProof.Module.Shell" ] = [ "BookProof.Module.Projects", "BookProof.Module.SourceModel" ],
+            [ "BookProof.Module.Projects" ] = [ "BookProof.Module.Projection" ],
+            [ "BookProof.Module.Projection" ] = [ "BookProof.Module.Print" ],
+            [ "BookProof.Module.SourceModel" ] = [],
+            [ "BookProof.Module.Print" ] = []
+        };
+        Assert.Equal( [ "BookProof.Module.Print", "BookProof.Module.SourceModel" ], ForbiddenShellDependencies( dependencies ).Order( StringComparer.Ordinal ) );
+    }
+
+    private static IEnumerable<string> ForbiddenShellDependencies( Dictionary<string, string[]> dependencies )
+    {
         string[] allowed = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Ribbon.Session", "Preferences", "Generators", "PortableStorage",
             "BookModel", "Markup", "Projects", "Validation", "WorkspaceModel" ];
         var permitted = allowed.Select( name => "BookProof.Module." + name ).ToHashSet();
-        Assert.All( shell.GetProperty( "dependencies" ).EnumerateArray(), dependency => Assert.Contains( dependency.GetString()!, permitted ) );
+        var direct = dependencies[ "BookProof.Module.Shell" ];
+        var pending = new Stack<string>( direct );
+        var visited = new HashSet<string>();
+        while ( pending.TryPop( out var module ) )
+        {
+            if ( !visited.Add( module ) )
+                continue;
+            foreach ( var dependency in dependencies[ module ] )
+            {
+                pending.Push( dependency );
+            }
+        }
+        return direct.Except( permitted ).Union( visited.Except( permitted ).Except( [ "BookProof.Module.Projection", "BookProof.Module.SourceModel" ] ) );
     }
 
     // #650, #645 and #675. A registered dependency cannot authorize runtime feature imports in a foundation.
