@@ -62,6 +62,34 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   (src 0; tests 22 blocks, 1068 tokens); Release build 0 warnings.
   Full GUI suite in four local shards: 896 of 896 (13 min 9 s). GUI checks named "print": 34 of 34; "proofing": 24
   of 24.
+- **Coordinator decision (#675 comment 7921994457, 18:13Z).** Finish #640 to its stated criterion: keep the command
+  wait fast, add an opt-in settled wait on the same mechanism for the ten plain delayed follow-ups, keep hooks only for
+  intermediate-state assertions, preserve failures, cancellation and provenance, no fixed sleeps, verify the TD-76 and
+  TD-77 load cases. This supersedes the "deviation" bullet above.
+- **Settled wait.** `StudioWindow.WhenSettledAsync()` waits for idle and then for the follow-ups that features
+  register with `WaitWhenSettled`: position status, typing completion, live proofing, draft review and the style pass.
+  It repeats until none is pending and, unlike the idle wait, reports a failed or cancelled follow-up, because nothing
+  else awaits one. `WhenIdleAsync()` and `Execute` are unchanged.
+- **Tests (mechanics only, assertions unchanged).** The `PumpPosition` identity loop is gone: `Settle` uses the
+  window's wait and its 21 call sites call `Settle`. Seven plain waits on typing completion, live proofing, draft
+  review and the style pass use the settled wait. `BackgroundStyleTask` has no reader left and became a private field.
+  The documentation capture harness settles through the same wait; its ten captures are byte-identical before and
+  after. `TypedCompletion` keeps its wait on the typing hook, because one caller types while a reference import keeps
+  the window busy. New check in `GuiSuite.WorkStatus`: the idle wait leaves a pending follow-up out, the settled wait
+  takes it and reports its failure or cancellation.
+- **Measure.** 13 hooks and 46 uses remain of 27 and 205: 25 identity or gate reads, 14 waits that must observe the
+  work itself, 1 typing wait during a held workflow, 5 Kant corpus waits (not runnable here, unchanged) and 1 failure
+  description.
+- **Checks of the settled wait slice (base a697b3e87).** Full GUI suite in four shards: 896 of 896 with the wait
+  (12 min 23 s, so no slowdown) and 897 of 897 on the final tree with the new check (13 min 9 s). TD-76 (#622): "Review
+  selected changes…" 20 of 20 in four parallel loops. TD-77 (#624): two full `--capture-gui` sets of 240 captures, no
+  failed check, the print readiness check held in both; 235 captures byte-identical. Cleanup pair: no edit. Scoped
+  InspectCode at HINT on the changed files: 0 findings. Style: 0 files. Clones at the baseline.
+- **Capture differences between the two sets, neither from this change.** `print-cover-preview-*` (four themes) shows
+  the path of the replacement cover image, which holds the random name of the run's temporary directory.
+  `transform-rules-*` differs in a strip of two pixel rows on the *Dry run* button in some runs: on this slice 2 of 20
+  theme captures in five runs, on 66acb98bd (before today's TD-87 commits) 6 of 40 in ten runs, with the same two
+  images per theme. Reported on #675 as an existing instability of the #454 capture; not changed here.
 
 ## 2026-12-21 (afternoon) — #648 covering #661: window views of the document
 
