@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
         studio.UpdateLayout();
         var preview = studio.PrintPreview;
         Check( TopLevel.GetTopLevel( preview ) == studio && preview.IsEffectivelyVisible, "The Print workspace does not show the print preview" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Pump( preview.ImagesTask );
         studio.UpdateLayout();
 
@@ -126,7 +126,7 @@ internal sealed partial class GuiSuite
         // A booklet on a sheet whose printer margins cut into the pages cannot be printed: the sheet view says so and shows nothing scaled.
         StatePrint( studio, ( "imposition", PrintSettingValue.Of( "booklet" ) ), ( "sheetPaper", PrintSettingValue.Of( "A4" ) ), ( "paper", PrintSettingValue.Of( "A5" ) ) );
         Check( preview.Stale && preview.Artifacts == print, "A changed profile did not mark the shown print as stale while the new one is made" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var booklet = preview.Artifacts!;
         Check( !preview.Stale && booklet != print && booklet.Sheets.Settings.Kind == PrintImpositionKind.Booklet, "The print was not laid out again for the changed profile" );
         Execute( studio, "print-view-sheet" );
@@ -142,7 +142,7 @@ internal sealed partial class GuiSuite
                 && !preview.ProblemText.Contains( UiText.Format( PrintSetupText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ), StringComparison.Ordinal ),
                 "The page view does not note the sheets with their numbers, or repeats the whole warning" );
             StatePrint( studio, ( "hardMargin", PrintSettingValue.Of( 0m ) ) );
-            Pump( () => studio.PrintPreviewTask );
+            Pump( studio.WhenIdleAsync() );
             booklet = preview.Artifacts!;
             Execute( studio, "print-view-sheet" );
         }
@@ -176,17 +176,17 @@ internal sealed partial class GuiSuite
         Execute( studio, "print-view-single" );
         var superseded = SupersedePrint( studio );
         Pump( superseded );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var last = preview.Artifacts!;
         Check( Math.Abs( last.PageWidthPoints - 595.28 ) < 1 && !preview.Stale, $"The shown print is not the one of the last profile: {last.PageWidthPoints} points wide" );
         StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ) );
         Execute( studio, "workspace-edit" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Check( preview.Artifacts == last && TopLevel.GetTopLevel( preview ) is null, "Work on a print went on after its workspace was left, or the preview stayed in the Edit workspace" );
 
         // Back in Print the preview lays out the profile as it stands now.
         Execute( studio, "workspace-print" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Check( TopLevel.GetTopLevel( preview ) == studio && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1, "Returning to Print did not show the print of the current profile" );
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo, "The print preview changed the book, a draft or the history" );
         studio.CloseTestSession();

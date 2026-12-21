@@ -74,7 +74,7 @@ internal sealed partial class GuiSuite
 
         void Settled( long width, string message )
         {
-            Pump( () => studio.PrintPreviewTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !preview.Stale && preview.Artifacts?.PageWidthMicrometers == width, $"{message}: {preview.Artifacts?.PageWidthMicrometers} µm wide, {preview.Message}" );
         }
 

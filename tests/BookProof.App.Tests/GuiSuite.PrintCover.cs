@@ -192,7 +192,7 @@ internal sealed partial class GuiSuite
     private static PrintArtifacts SettledPrint( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         return studio.PrintPreview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + studio.PrintPreview.Message );
     }
 
