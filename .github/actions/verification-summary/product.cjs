@@ -52,12 +52,17 @@ async function resolve(assets, lock, registry, feed, runtime) {
   return {targets, modules: [...selected.values()].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)};
 }
 
-// #675. A complete RID must not mask missing or additional packages in another target.
-function verifyEdition(platform, targets, registry) {
+function editionModules(platform, registry) {
   const expected = new Set(platform === 'Reading.Contracts'
     ? registry.contracts.find(item => item.id === 'reading-edition').dependencies
     : [...Object.values(registry.workspaces), ...Object.values(registry.functional_owners).flat()]);
   for (const name of registry.platform_exclusions[platform] ?? []) expected.delete(name);
+  return expected;
+}
+
+// #675. A complete RID must not mask missing or additional packages in another target.
+function verifyEdition(platform, targets, registry) {
+  const expected = editionModules(platform, registry);
   for (const [target, names] of Object.entries(targets)) {
     const actual = new Set(names);
     actual.delete('BookProof.Module.Generators');
@@ -98,4 +103,4 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
       ...Object.entries(targets).map(([target, names]) => [target, String(names.length)])]).write();
 }
 
-module.exports = {resolve, verifyEdition, publish};
+module.exports = {resolve, editionModules, verifyEdition, publish};
