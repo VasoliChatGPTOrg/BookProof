@@ -57,6 +57,7 @@ public sealed partial class StudioWindow
     {
         WaitWhenIdle( () => SplitView.PreviewUpdateTask );
         WaitWhenIdle( () => SelectedChangeTask );
+        WaitWhenIdle( () => ProblemNavigationTask );
         Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
         _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
         {
