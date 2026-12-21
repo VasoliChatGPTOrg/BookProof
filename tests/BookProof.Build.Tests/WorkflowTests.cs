@@ -58,7 +58,7 @@ public sealed partial class WorkflowTests
         var select = Assert.Single( Steps( plan ), step => Field( step, "id" ) == "select" );
         Assert.Equal( Field( Jobs[ "module-macos" ], "runs-on" ), Field( plan, "runs-on" ) );
         Assert.Equal( "${{ needs.prepare.outputs.macos_module_matrix }}", Field( select[ "env" ], "SUITES" ) );
-        Assert.Contains( "github.ref == 'refs/heads/main'", Field( select[ "env" ], "REUSE" ) );
+        Assert.Contains( "!inputs.rebuild_modules", Field( select[ "env" ], "REUSE" ) );
         Assert.Contains( "needs.native-plan.outputs.pending == 'true'", Field( Jobs[ "module-macos" ], "if" ) );
         var gate = Commands( Jobs[ "prebuild-quality" ] );
         Assert.Contains( "true/success/true) test \"$NATIVE_RESULT\" = success", gate );

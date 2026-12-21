@@ -90,7 +90,7 @@ fingerprint and the hashes of the package and its tested dependencies.
 The **Select macOS module tests** summary lists every decision. A missing
 entry schedules the ordinary worker. If GitHub cannot list caches, the
 workflow schedules all workers. Each worker checks its own environment
-before reuse. The quality gate
+before reuse. A manual rebuild bypasses both lookups. The quality gate
 requires a successful plan even when the matrix has no work.
 After a macOS cache miss the workflow runs the same registered project via `dotnet test`.
 VSTest results survive test failures in `native-tests-<module ID>`.
@@ -127,6 +127,15 @@ dependencies. The same check follows edition imports in contract projects.
 Include a package used only by a module test in that module's dependencies.
 Declare a shared fixture directory in `inputs`. A stale dependency costs builds
 on each change to the unnecessary upstream package.
+
+### Rebuild every module
+
+For a clean verification in **BookProof checks**, select `rebuild_modules`
+and leave `run_integration` and `verify_only` enabled. This bypasses the saved
+package batch, individual package receipts, contract results and macOS test
+evidence. Workers still verify dependencies produced in this run. The previous
+plan remains available for comparison. Pushes keep normal incremental reuse.
+The rebuild option does not change release permissions.
 
 ### Adding a capability
 
