@@ -1422,11 +1422,19 @@ jobs:
       # Reuse caches for the same project graph and shared symbol declarations. Build 819 produced hundreds of
       # unresolved StudioClasses references even though the Debug build compiled them. Do not reuse the old cache
       # namespace or carry symbol caches across changes to these inputs.
+      # #675. Hash verified compiler inputs independently of test receipts in the lock.
       - name: Identify the inspection cache inputs
         id: inspect-cache
         env:
-          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs', 'src/BookProof.UI/Themes/StudioClasses.cs', 'build/modules.json', '.bookproof/modules/composition.lock.json') }}
-        run: echo "prefix=inspectcode-2026.3.0.2-v2-$INPUT_HASH-" >> "$GITHUB_OUTPUT"
+          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs', 'src/BookProof.UI/Themes/StudioClasses.cs', 'build/modules.json', 'Directory.Build.targets', 'Directory.Packages.props', '.bookproof/modules/ModuleVersions.props', '.bookproof/modules/ModuleReferences.targets') }}
+          PACKAGE_HASH: ${{ hashFiles('.bookproof/modules/feed/*.nupkg') }}
+          HAS_MODULES: ${{ needs.prepare.outputs.has_modules }}
+        run: |
+          if [[ "$HAS_MODULES" == true && -z "$PACKAGE_HASH" ]]; then
+            echo "::error::Missing verified packages for inspection"
+            exit 1
+          fi
+          echo "prefix=inspectcode-2026.3.0.2-v3-$INPUT_HASH-$PACKAGE_HASH-" >> "$GITHUB_OUTPUT"
       - name: Restore the inspection caches
         uses: actions/cache/restore@v5
         with:

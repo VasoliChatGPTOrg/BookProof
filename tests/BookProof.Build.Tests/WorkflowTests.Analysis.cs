@@ -57,12 +57,17 @@ public sealed partial class WorkflowTests
         var inputs = Field( key[ "env" ], "INPUT_HASH" );
         foreach ( var path in new[]
         {
-            "BookProof.slnx", "Directory.Build.props", "src/**/*.csproj", "src/**/*.csproj.DotSettings",
+            "BookProof.slnx", "Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props", "src/**/*.csproj", "src/**/*.csproj.DotSettings",
             "src/**/GlobalUsings.cs", "src/BookProof.UI/Themes/StudioClasses.cs"
         } )
         {
             Assert.Contains( $"'{path}'", inputs );
         }
+        // #675. Retesting unchanged binaries must preserve the symbol cache while a changed archive invalidates it.
+        Assert.DoesNotContain( "composition.lock.json", inputs );
+        Assert.Equal( "${{ hashFiles('.bookproof/modules/feed/*.nupkg') }}", Field( key[ "env" ], "PACKAGE_HASH" ) );
+        Assert.Contains( "-z \"$PACKAGE_HASH\"", Field( key, "run" ) );
+        Assert.Contains( "$INPUT_HASH-$PACKAGE_HASH-", Field( key, "run" ) );
         var restore = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true );
         Assert.Equal( "${{ steps.inspect-cache.outputs.prefix }}", Field( restore[ "with" ], "restore-keys" ) );
         var save = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/save@", StringComparison.Ordinal ) == true );
