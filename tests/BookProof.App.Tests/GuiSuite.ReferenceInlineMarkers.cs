@@ -20,6 +20,18 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>The fixture in Split with further coordinates in its library and the labels chosen, on the given source when one is given.</summary>
+    private StudioWindow OpenLabelledLocatorSplit( string? source, params IEnumerable<ReferenceCoordinate> added )
+    {
+        var library = LocatorLibrary();
+        var studio = OpenLocatorSplit( library with
+        {
+            Coordinates = [ .. library.Coordinates, .. added ]
+        }, source );
+        ChooseInlineLabels( studio, true );
+        return studio;
+    }
+
     /// <summary>The Code layer and the Design flow that draw the labels of the fixture document, after a fresh frame with the labels' maps built.</summary>
     private static ( SourceMarkLabels Code, DocumentFlowPanel Design ) ReferenceLabelViews( StudioWindow studio )
     {
@@ -146,15 +158,8 @@ internal sealed partial class GuiSuite
     private void ReferenceInlineMarkerPlaceChecks() => Test( "Reference labels keep to the free space beside their text in a crowded Code line, the Design margin and reading columns",
         () =>
     {
-        var library = LocatorLibrary();
-        var studio = OpenLocatorSplit( library with
-        {
-            Coordinates = [ .. library.Coordinates,
-                Placed( LocatorKantA, "500", "sec", "Kant & Hume" ),
-                .. Enumerable.Range( 1001, CrowdedLabels ).Select( page => Placed( LocatorKantA, $"{page}", "k2", "Of the paralogisms" ) ) ]
-        },
-            LocatorSectionLines );
-        ChooseInlineLabels( studio, true );
+        var studio = OpenLabelledLocatorSplit( LocatorSectionLines,
+            [ Placed( LocatorKantA, "500", "sec", "Kant & Hume" ), .. Enumerable.Range( 1001, CrowdedLabels ).Select( page => Placed( LocatorKantA, $"{page}", "k2", "Of the paralogisms" ) ) ] );
         var ( code, design ) = ReferenceLabelViews( studio );
         var crowded = code.Drawn.Single( line => line.Contains( "A1001", StringComparison.Ordinal ) );
         Check( code.Drawn.Count == 4 && design.SourceMarkLabelsDrawn.SequenceEqual( code.Drawn ) && crowded.Split( SourceMark.Separator ).Length == CrowdedLabels + 1 && code.Drawn[ ^ 1 ] == "A500",
@@ -175,7 +180,7 @@ internal sealed partial class GuiSuite
         var columns = OpenRevisionSource( $"<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Columns</title></head><body>{paragraphs}</body></html>" );
         int[] numbered = [ 1, 14, 27, 40, 53, 60 ];
         columns.Session.ChangeReferences( columns.Session.Project.References,
-            library with
+            LocatorLibrary() with
             {
                 Coordinates = [ .. numbered.SelectMany( number => new[]
             {
@@ -198,18 +203,41 @@ internal sealed partial class GuiSuite
         columns.CloseTestSession();
     } );
 
+    /// <summary>A short Hebrew passage that ends its source line and leaves the line room for a label, so the line's logical end is drawn at the left of the passage.</summary>
+    private const string RightToLeftPassage = "\u05E9\u05DC\u05D5\u05DD \u05E2\u05D5\u05DC\u05DD";
+
+    // Issue #686 ("inline Design/Code markers"), review correction in ef670fe11: where right-to-left text ends a Code line, the
+    // line's logical end is drawn at the left of that text. The label still stands after everything the line draws, not over it.
+    private void ReferenceInlineMarkerRightToLeftChecks() => Test( "Reference labels stand after right-to-left text that ends a Code line",
+        () =>
+    {
+        var studio = OpenLabelledLocatorSplit( LocatorLines.Replace( "</body>", $"\n<p id='he' lang='he'>{RightToLeftPassage}\n</p></body>", StringComparison.Ordinal ),
+            Placed( LocatorKantA, "700", "he", RightToLeftPassage ) );
+        var ( code, _ ) = ReferenceLabelViews( studio );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        var view = editor.TextArea.TextView;
+        var line = view.GetOrConstructVisualLine( editor.Document.GetLineByOffset( editor.Document.Text.IndexOf( "id='he'", StringComparison.Ordinal ) ) );
+        var text = line.TextLines[ 0 ];
+        var drawnEnd = text.Start + text.WidthIncludingTrailingWhitespace - view.ScrollOffset.X;
+        var passage = line.GetVisualColumn( editor.Document.Text.IndexOf( RightToLeftPassage, StringComparison.Ordinal ) - line.FirstDocumentLine.Offset );
+        var firstLetter = line.GetTextLineVisualXPosition( text, passage );
+        var lastLetter = line.GetTextLineVisualXPosition( text, passage + RightToLeftPassage.Length - 1 );
+        Check( line.TextLines.Count == 1 && lastLetter < firstLetter,
+            $"The fixture line does not draw its passage from right to left: the first letter is at {firstLetter} and the last at {lastLetter}" );
+
+        var label = code.Drawn.Zip( code.DrawnBounds ).Single( drawn => drawn.First == "A700" ).Second;
+        Check( label.Left >= drawnEnd && label.Right <= view.Bounds.Width + .5,
+            $"The label at {label} does not stand after its line, which draws to {drawnEnd} in a {view.Bounds.Width} DIP view" );
+        studio.CloseTestSession();
+    } );
+
     // Issue #686 ("inline Design/Code markers"; captures await a person's approval): the labels beside the text in Code and in the
     // Design margin, with an uncertain place marked, in every application theme.
     private void CaptureReferenceInlineMarkers() => Test( "Inline reference labels render beside the Code line and in the Design margin in each application theme",
         () =>
     {
         var report = _captureReport ?? throw new InvalidOperationException( "Inline reference label captures need a capture report." );
-        var library = LocatorLibrary();
-        var studio = OpenLocatorSplit( library with
-        {
-            Coordinates = [ .. library.Coordinates, SecondA341() ]
-        } );
-        ChooseInlineLabels( studio, true );
+        var studio = OpenLabelledLocatorSplit( null, SecondA341() );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
             CheckReferenceLabels( studio, [ "A19 · B33", "A341?", "B274" ], 4, "The labels were not drawn in the " + theme + " theme" );

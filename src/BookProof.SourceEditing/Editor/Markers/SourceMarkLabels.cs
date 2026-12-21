@@ -105,9 +105,8 @@ public sealed class SourceMarkLabels : Control
                     Trimming = TextTrimming.CharacterEllipsis
                 };
 
-                // The line's text ends at its right extent, which is not its last character where that one is written right to left.
-                var lastColumn = line.GetTextLineVisualXPosition( group.Key, line.GetTextLineVisualStartColumn( group.Key ) + group.Key.Length );
-                var lineEnd = Math.Max( lastColumn, group.Key.Start + group.Key.WidthIncludingTrailingWhitespace ) - textView.ScrollOffset.X;
+                // The end of a text line is its right extent, also where its last character is written right to left.
+                var lineEnd = line.GetTextLineVisualXPosition( group.Key, line.GetTextLineVisualStartColumn( group.Key ) + group.Key.Length ) - textView.ScrollOffset.X;
                 var left = Math.Max( LabelPadding, Math.Min( lineEnd + LabelGap, textView.Bounds.Width - label.Width - LabelPadding ) );
                 Rect place = new( left, top + ( bottom - top - label.Height ) / 2, label.Width, label.Height );
                 if ( left < lineEnd + LabelGap && _editor.Background is { } background )

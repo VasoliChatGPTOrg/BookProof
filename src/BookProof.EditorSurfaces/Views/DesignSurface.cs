@@ -135,13 +135,15 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         }
 
         var zoom = host.ActiveUniformComparison?.Zoom ?? State.ViewFor( buffer.Side, buffer.Path ).Zoom;
-        if ( pages.Append( document, zoom, virtualize, Decorate,
+        if ( !pages.Append( document, zoom, virtualize, Decorate,
             element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
             element => SelectDesignImage( document, element ) ) )
         {
-            flow.AddNotes( document, document.AnnotationSpans( Session ), State.AnnotationDisplay, AnnotationBrush );
-            flow.ShowSourceMarks( document, () => host.SourceMarks( buffer ), host.Theme.FindResource( host.Theme.ActualThemeVariant, SourceMarkInk ) as IBrush );
+            return;
         }
+
+        flow.AddNotes( document, document.AnnotationSpans( Session ), State.AnnotationDisplay, AnnotationBrush );
+        flow.ShowSourceMarks( document, () => host.SourceMarks( buffer ), host.Theme.FindResource( host.Theme.ActualThemeVariant, SourceMarkInk ) as IBrush );
         return;
 
         IBrush AnnotationBrush( string color ) => DesignTextBlock.AnnotationBrush( host.Theme, color );
