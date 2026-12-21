@@ -27,6 +27,45 @@ and SDK 11.0.100 took 8.9 seconds for the Designer test project. This measuremen
 covers that project configuration only. Use the matching platform build to verify
 linked sources and the module job to verify consumption of a packaged dependency.
 
+### Look up a symbol across modules (#675)
+
+For a print preview change, start with the six projects below. Run these commands
+in Bash from the repository root with the pinned SDK and restored dependencies.
+The temporary solution leaves the checked-in solution unchanged.
+
+```bash
+d=$(mktemp -d)
+dotnet new sln -n Print -o "$d" --format slnx
+dotnet sln "$d/Print.slnx" add --include-references=false \
+  src/BookProof.{BookModel,PrintModel,PrintSetup,Print} \
+  tests/BookProof.{PrintSetup,Print}.Tests
+csharp-ls server --stdio --solution "$d/Print.slnx"
+```
+
+Use the last command as the launch command in an LSP client, with the repository
+root as its working directory. The server reads protocol messages on standard
+input. Keep the same process for subsequent lookups. The SDK adds referenced
+projects recursively by default. The flag above limits explicit solution entries
+to six, compared with 38 in the default solution at `3217cefd0`.
+
+Open [PrintWorkspace.cs](../src/BookProof.PrintSetup/Preview/PrintWorkspace.cs)
+and use Go to Definition (`textDocument/definition`) at these calls.
+
+| Call | Expected definition |
+| --- | --- |
+| `TryStepBeyondRange` | [PrintWorkspace.Priority.cs](../src/BookProof.PrintSetup/Preview/PrintWorkspace.Priority.cs) in PrintSetup |
+| `PageFor` | [PrintArtifacts.cs](../src/BookProof.PrintModel/Preview/PrintArtifacts.cs) in PrintModel |
+
+[The measured run](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7898849377)
+took 51.9 seconds from launch to the first definition under concurrent test
+load. The repeat requests took 1 ms and 8 ms. The two locations used 93
+o200k_base tokens. Reading all three files used 5,179. The locations exclude
+method bodies. Read the relevant code and check the callers before editing.
+If metadata warnings affect a target, restore and build the dependency and
+repeat the lookup with its project loaded. Verify behavior with
+`dotnet test tests/BookProof.PrintSetup.Tests -c Release` and
+`dotnet test tests/BookProof.Print.Tests -c Release`.
+
 ## Workspace preflight
 
 Run this in every new workspace, worktree, container, VM or cloud session before starting work, and

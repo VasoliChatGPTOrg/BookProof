@@ -68,7 +68,7 @@
 - Load application defaults through .NET configuration and inject application services
   at the startup composition root. Put user-facing text in localization resources;
   use typed options for adjustable policies and named constants for fixed contracts.
-- Keep HTML/CSS/XML vocabulary and structural groups in Core/Markup. Compose shared
+- Keep HTML/CSS/XML vocabulary and structural groups in `src/BookProof.Markup`. Compose shared
   groups while retaining different editing, rendering and completion boundaries. Protocol
   names remain invariant; user-facing errors belong in the owning localization catalog.
 - Apply Avalonia style classes only through `src/BookProof.UI/Themes/StudioClasses.cs` (TD-30, #529): a member there
