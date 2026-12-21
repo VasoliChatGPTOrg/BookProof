@@ -197,6 +197,25 @@ public sealed partial class CoreSuite
             && text[ 1 .. ].All( char.IsAsciiDigit ) ) ];
     }
 
+    // Issue #702. Reflowing a long chapter for footnotes must preserve each translated inline
+    // exactly once, including the text after the last call. Use synthetic prose, not the reported EPUB.
+    [ Fact( DisplayName = "Footnote reflow preserves translated inline text across a long chapter" ) ]
+    public async Task TranslatedTextSurvivesFootnoteReflow()
+    {
+        var paragraph = string.Concat( Enumerable.Repeat( "Prva reč i još nekoliko reči u pasusu. ", 12 ) );
+        var markers = Enumerable.Range( 1, 32 ).Select( number => $"Marker{number:D3}" ).ToArray();
+        var chapter = string.Concat( markers.Select( marker => $"<p style='position:relative;top:2pt'>{paragraph}<i>{marker}</i></p>" ) );
+        var book = await PrintMatterBook( PrintMatterMetadata, "<p>Uvod</p>",
+            $"{chapter}<p>Poziv<a href='#note' epub:type='noteref'>*</a> kraj.</p><aside id='note' epub:type='footnote'><p>Napomena.</p></aside><p>Završetak.</p>" );
+
+        var output = await PrintNoteBook( book, null );
+        var pages = PdfPageTexts( output ).ToArray();
+        var text = string.Join( " ", pages );
+        Assert.Equal( markers, Regex.Matches( text, @"Marker\d{3}" ).Select( match => match.Value ) );
+        Assert.Contains( pages, page => page.Contains( "Poziv", StringComparison.Ordinal ) && page.Contains( "Napomena.", StringComparison.Ordinal ) );
+        Assert.Contains( "Završetak.", pages[ ^ 1 ], StringComparison.Ordinal );
+    }
+
     // Issue #594 ("existing unstated bottom-of-page behavior"; Core tests that read the PDF) with #522 ("footnotes on
     // the page of their call"): a footnote at the foot of the page stands in the PDF on the page its call lands on, also
     // when that is a later page of its chapter or a page of a later chapter, and the engine's own number shows nowhere.
