@@ -210,7 +210,6 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "problem-next" ) is null,
                 "Changing comparison settings disabled a current Validation range" );
             Execute( studio, "problem-next" );
-            Pump( studio.ProblemNavigationTask );
             var expected = first.Findings.OfType<ValidationFinding>().OrderBy( finding => finding.Severity ).First().Row;
             Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem did not step to the registry's first listed finding" );
             Check( ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Validation ), first ),
@@ -456,7 +455,7 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( studio.ProblemNavigationTask, navigation ), "Modified Enter opened the selected finding" );
             var row = list.ContainerFromIndex( list.SelectedIndex ) ?? throw new CheckFailedException( "The selected finding had no row" );
             DoubleTapFinding( studio, row );
-            Pump( studio.ProblemNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>", "Double-tapping the finding did not select the exact audited element" );
 
@@ -473,7 +472,7 @@ internal sealed partial class GuiSuite
             code.Select( 0, 0 );
             var open = Find<Button>( studio, "StudioProblemOpenSource" );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.ProblemNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             // Issue #602: after validation and navigation, the active pane owns the exact-range selection.
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>", "The shared table did not select the exact audited element" );
@@ -485,7 +484,7 @@ internal sealed partial class GuiSuite
             var caret = code.CaretOffset;
             list.SelectedItem = finding;
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.ProblemNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.GlobalStatus.Text == FindingsText.AccessibilityFindingsStale && code.CaretOffset == caret,
                 "The shared table navigated to a stale accessibility finding" );
 
