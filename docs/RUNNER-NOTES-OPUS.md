@@ -48,7 +48,13 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   - **Gaps recorded on the issue.** No passing run that includes integration; no timings of the integrated stage; no
     global-input and no release sample; cache-hit timing incomplete; the shared-contract sample is a failed run; the
     baseline has no runner-minute total; the remaining costs are measured but not yet decided by the pipeline owner.
-  - **Next.** Add the integrated stage timings to #676 when Codex's verification run has completed.
+  - **Correction (comment 7900958913).** The first comment said the integrated stage had never been timed. It has:
+    Codex's verify-only run 2393 at 1780131a6 reused every module and ran the whole integrated stage; only `ios`
+    failed. Integrated cleanup 30m43s, then Qodana 42m44s, then GUI shards (Linux at most 12m29s, macOS at most
+    19m26s); the Linux `test` result came 88m57s after the start and the desktop publishes after 112m52s, against
+    38.1 min and about 59 min in build 855; 256.4 runner minutes. The shards are faster than the old single GUI
+    step, and the loop is slower because cleanup and Qodana precede the tests by the owner's stage order.
+  - **Next.** Confirm these timings on #676 from a passing integrated run when Codex has one.
 - **Test-only duplicate reduction, sixth batch: done locally, released, not on main.** Claimed on #675 (7900456781),
   then released at Codex's request (7900699920) while the work was already done. It waits in a local commit, backed
   up on the progress branch, until Codex allows the push.
