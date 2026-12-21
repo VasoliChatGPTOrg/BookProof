@@ -288,6 +288,11 @@ the shared renderer with an actual theme. The test executable supplies no
 end-user Reading download.
 `BookProofIncludePublishing=false`, `BookProofIncludeLexicon=false` and the
 References and Zotero switches exercise omitted features in the Studio hosts.
+Linux integration also compiles the desktop host with the verified packages
+and checks that its runtime manifest omits References, Zotero and Zotero.Desktop.
+The References workspace remains independently selectable. To reproduce the
+compilation locally without replacing Full outputs, run
+`dotnet build src/BookProof.App -c Release --artifacts-path artifacts/desktop-without-references -p:BookProofIncludeReferences=false`.
 
 Each Full target must restore all packages listed under `functional_owners`
 and `workspaces` in `build/modules.json`. The registry lists exceptions
