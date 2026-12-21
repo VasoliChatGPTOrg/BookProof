@@ -42,7 +42,7 @@ internal sealed class StructureXPathContext : XsltContext
 
     public override bool Whitespace => true;
 
-    public override IXsltContextFunction ResolveFunction( string prefix, string name, XPathResultType[] ArgTypes ) =>
+    public override IXsltContextFunction ResolveFunction( string prefix, string name, XPathResultType[] argTypes ) =>
         name == TestName && LookupNamespace( prefix ) == XmlNamespaces.ExsltRegularExpressions ? _test
             : throw new InvalidOperationException( "Structure selectors are checked for extension functions before they are compiled." );
 
@@ -102,18 +102,12 @@ internal sealed class StructureXPathContext : XsltContext
 
         private RegexOptions Options( string pattern, string flags )
         {
-            var options = RegexOptions.CultureInvariant;
-            foreach ( var flag in flags )
+            if ( flags.AsSpan().ContainsAnyExcept( 'i', 'g' ) )
             {
-                options |= flag switch
-                {
-                    'i' => RegexOptions.IgnoreCase,
-                    'g' => RegexOptions.None,
-                    _ => throw new InvalidDataException( ErrorText.Format( PreparationText.XPathPatternNotValid, expression, pattern, flags ) )
-                };
+                throw new InvalidDataException( ErrorText.Format( PreparationText.XPathPatternNotValid, expression, pattern, flags ) );
             }
 
-            return options;
+            return flags.Contains( 'i' ) ? RegexOptions.CultureInvariant | RegexOptions.IgnoreCase : RegexOptions.CultureInvariant;
         }
 
         /// <summary>The XPath string value of an argument: the first node of a node set, a number or truth value in XPath form.</summary>
