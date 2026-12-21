@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         Execute( studio, "workspace-print" );
         var preview = studio.PrintPreview;
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Execute( studio, "print-view-sheet" );
         Pump( preview.ImagesTask );
         studio.UpdateLayout();
@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
 
         // Bound on the right, each row reads from the right; the trims the view draws follow the pages.
         StatePrint( studio, ( "binding", PrintSettingValue.Of( "right" ) ) );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var mirrored = preview.Artifacts!;
         var placed = PrintPreviewGuides.ForSide( mirrored.Sheets, 0, mirrored.PageWidthMicrometers, mirrored.PageHeightMicrometers ).Pages;
         Check( mirrored.Sheets.Sides[ 0 ].Pages.SequenceEqual( [ 1, 0, 3, 2 ] ) && placed.Single( page => page.Page == 0 ).Trim.Left > placed.Single( page => page.Page == 1 ).Trim.Left
@@ -57,7 +57,7 @@ internal sealed partial class GuiSuite
         Check( panel.ShownCategory == PrintSettingCategory.SheetAndBinding && panel.Editor( "frontOffsetX" ) is NumericUpDown && panel.Editor( "backOffsetY" ) is NumericUpDown && panel.Profile == revealed,
             "The calibration command did not reveal the printer offsets" );
         StatePrint( studio, ( "frontOffsetX", PrintSettingValue.Of( 1m ) ) );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var reaching = preview.Artifacts!;
         Check( reaching.Sheets.Problems.SequenceEqual( [ PrintImpositionProblem.OffsetsLeavePrintableArea ] ) && reaching.SheetsPdf.IsEmpty && preview.ShownUnits.Count == 0
                && preview.Message == UiText.Format( PrintSetupText.PrintPreviewOffsetsLeavePrintableArea, 212, 296, 210, 297 ),
@@ -65,7 +65,7 @@ internal sealed partial class GuiSuite
 
         // With a printer margin of 5 mm on A3 the offset fits: the printed side moves by it, and Export PDF writes the same sheets.
         StatePrint( studio, ( "sheetPaper", PrintSettingValue.Of( "A3" ) ), ( "hardMargin", PrintSettingValue.Of( 5m ) ), ( "bleed", PrintSettingValue.Of( 3m ) ) );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Pump( preview.ImagesTask );
         studio.UpdateLayout();
         var shifted = preview.Artifacts!;

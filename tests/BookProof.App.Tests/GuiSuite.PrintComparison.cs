@@ -16,7 +16,7 @@ internal sealed partial class GuiSuite
 
     private static void SettlePrintComparison( StudioWindow studio )
     {
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         studio.UpdateLayout();
         Pump( studio.PrintPreview.ImagesTask );
         Dispatcher.UIThread.RunJobs();
@@ -160,7 +160,7 @@ internal sealed partial class GuiSuite
             var shown = preview.Before;
             StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ) );
             Execute( studio, "workspace-edit" );
-            Pump( () => studio.PrintPreviewTask );
+            Pump( studio.WhenIdleAsync() );
             Check( preview.Before == shown, "Work on the compared prints went on after the workspace was left" );
             Execute( studio, "workspace-print" );
             SettlePrintComparison( studio );

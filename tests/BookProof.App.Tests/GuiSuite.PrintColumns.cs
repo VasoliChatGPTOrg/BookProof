@@ -17,7 +17,7 @@ internal sealed partial class GuiSuite
         var studio = OpenPrintBook( 30 );
         var ( panel, preview, revision ) = ( studio.PrintSettings, studio.PrintPreview, Snapshot( studio.Session.Project.After! ) );
         Execute( studio, "workspace-print" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var single = preview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + preview.Message );
         foreach ( var ( id, key ) in new[] { ( "print-columns", "columns" ), ( "print-column-gap", "columnGap" ) } )
         {
@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
                && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, PrintSettingText.Label( gap ), PrintSettingText.Value( gap, PrintSettingValue.Of( 8m ) ) ),
             "The ribbon fields did not store the columns as applied settings: " + studio.GlobalStatus.Text );
 
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var columns = preview.Artifacts!;
         var rendering = BookPrintService.RenderAsync( BookSnapshot.Capture( studio.Session.Project.After! ), panel.Profile );
         Pump( rendering );
@@ -66,18 +66,18 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         var preview = studio.PrintPreview;
         Execute( studio, "workspace-print" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Check( preview.Artifacts is { Findings.IsEmpty: true }, "The print without hyphenation reported a finding" );
 
         Execute( studio, "print-hyphenation" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         var finding = ErrorText.Format( PrintText.PrintHyphenationPatternsMissing, "hu" );
         Check( PrintProfiles.Value( studio.PrintSettings.Profile, "hyphenation" ).Flag && preview.Artifacts is { Findings: [ var reported ] } && reported == finding
                && preview.ProblemText.Contains( UiText.Format( PrintSetupText.PrintPreviewFindings, 1 ), StringComparison.Ordinal ),
             "The preview does not report the language without hyphenation patterns: " + preview.ProblemText );
 
         Execute( studio, "print-hyphenation" );
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         Check( preview.Artifacts is { Findings.IsEmpty: true } && BookUntouched( studio, revision ), "Switching hyphenation off kept the finding, or the print changed the revision" );
         studio.CloseTestSession();
     } );

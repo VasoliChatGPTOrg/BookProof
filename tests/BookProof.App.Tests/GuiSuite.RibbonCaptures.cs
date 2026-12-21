@@ -408,7 +408,7 @@ internal sealed partial class GuiSuite
             return;
 
         var preview = studio.PrintPreview;
-        Pump( () => studio.PrintPreviewTask );
+        Pump( studio.WhenIdleAsync() );
         // The thumbnails and units of the shown print ask for their images once they are laid out.
         studio.UpdateLayout();
         Pump( preview.ImagesTask );
