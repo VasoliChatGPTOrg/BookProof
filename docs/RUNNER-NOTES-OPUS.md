@@ -60,6 +60,10 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     replacement only through the refresh lambda. Same invariant, checked on both sides.
   - The push replaced the pending run 2452 with 2455 (50849836440); a push cancels only a pending run of the group,
     not the one in progress (2450 went on).
+- **Queued on `opus-held`, not on main (TD-87, #640).** The command wait slice, the move stage check repair and
+  `PreviewMove`, which holds the move preview steps of both move checks once (the repair alone added a duplicated
+  block). Full GUI suite on c78dd48d3 plus these three commits: 896 of 896. Before a push: code commit as the tip,
+  cleanup pair and scoped InspectCode on the touched test files.
 - **Local GUI suite on 5db8850c3 plus the queued TD-87 slice (896 checks): 894 passed, 2 failed.**
   - "Every catalog command is found by the command search…": `docs/design/workspaces-v17/command-matrix.md` has no row
     for `zotero-update-records`, which c4831a197 (#687) registered. Not this runner's change; reported on #675
