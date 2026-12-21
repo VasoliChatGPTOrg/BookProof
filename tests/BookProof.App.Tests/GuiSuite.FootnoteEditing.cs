@@ -20,10 +20,7 @@ internal sealed partial class GuiSuite
         Test( "Footnote commands protect Original invalid drafts and restrictive profiles and discard a stale dialog after another draft changes",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var original = LinkBook();
-            var baseline = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( studio, original, baseline ) = OpenLinkOriginal( "edit" );
             studio.DialogAnswers.Footnote = ( _, _ ) => throw new CheckFailedException( "A protected source opened the footnote editor" );
             var ( _, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-footnote", NoElementsAllowed ) );
             studio.DialogAnswers.Footnote = ( _, canSet ) =>

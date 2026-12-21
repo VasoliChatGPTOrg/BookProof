@@ -20,9 +20,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var item = ( ComboBoxItem ) markers.ContainerFromIndex( 1 )!;
             var point = item.TranslatePoint( new Point( item.Bounds.Width / 2, item.Bounds.Height / 2 ), studio )!.Value;
-            studio.MouseDown( point, MouseButton.Left );
-            studio.MouseUp( point, MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
+            ClickAt( studio, point );
             Check( !rebuiltWhileOpen && !markers.IsDropDownOpen, "The marker choice rebuilt its items while its popup was closing" );
             Check( !ReferenceEquals( markers.ItemsSource, items ) && Equals( markers.SelectedItem, chosen ), "The picked marker was not kept after its items were rebuilt" );
         } );

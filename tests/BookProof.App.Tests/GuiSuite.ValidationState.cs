@@ -36,10 +36,7 @@ internal sealed partial class GuiSuite
             } ] );
             var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "compare" ) );
             studio.Show();
-            var original = Sample( "original.html" );
-            var originalBytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var ( original, originalBytes ) = LoadSamples( studio );
             var finding = analysis.Validation.Issues.Single();
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
             var book = studio.Session.Project.After!;

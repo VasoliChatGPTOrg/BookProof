@@ -148,9 +148,7 @@ internal sealed partial class GuiSuite
                 } );
                 Check( editor.CaretOffset == 0 );
                 var point = map.TranslatePoint( new Point( 8, map.Bounds.Height / 2 ), studio )!.Value;
-                studio.MouseDown( point, MouseButton.Left );
-                studio.MouseUp( point, MouseButton.Left );
-                Dispatcher.UIThread.RunJobs();
+                ClickAt( studio, point );
                 Check( Math.Abs( editor.TextArea.Caret.Line - editor.Document.LineCount / 2 ) <= 2 );
                 var color = ( ( ISolidColorBrush ) map.Density! ).Color;
                 studio.DocumentHost.IsEnabled = false;

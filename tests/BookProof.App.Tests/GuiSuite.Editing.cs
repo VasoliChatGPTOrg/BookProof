@@ -4,7 +4,6 @@ using Avalonia.Automation;
 using Avalonia.Input.Platform;
 using Avalonia.Media;
 using Avalonia.Platform;
-using AvaloniaEdit.Editing;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -417,9 +416,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, book, editor ) = OpenNavigationCode();
             var source = editor.Text;
-            var start = source.IndexOf( "judgement", StringComparison.Ordinal );
-            editor.TextArea.Selection = Selection.Create( editor.TextArea, start + 9, start );
-            editor.CaretOffset = start;
+            var start = SelectBackward( editor, "judgement" );
             var other = AppendToDraft( studio, "second.xhtml", "<!-- unrelated -->" );
             var preserved = other.Draft;
             studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( "em" );

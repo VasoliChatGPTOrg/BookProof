@@ -25,10 +25,7 @@ internal sealed partial class GuiSuite
         Test( "Image commands protect Original invalid drafts and profiles without leaking resources from refused imports",
             () =>
         {
-            var studio = OpenStudio();
-            var original = LinkBook();
-            var baseline = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            var ( studio, original, baseline ) = OpenLinkOriginal();
             studio.DialogAnswers.Image = _ => throw new CheckFailedException( "A protected source must not open the image editor" );
             var ( _, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
             var resources = studio.Session.Project.After!.Resources.Count;

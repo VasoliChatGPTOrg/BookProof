@@ -140,41 +140,31 @@ internal sealed partial class GuiSuite
         Test( "Overview tracks and accessible descriptions follow English Serbian and all application contrast themes",
             () =>
         {
-            var culture = CultureInfo.CurrentUICulture;
-            try
+            InEnglishAndSerbian( () =>
             {
-                foreach ( var language in new[] { "en", "sr-Latn" } )
+                var studio = ComparisonWorkspace();
+                var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
+                foreach ( var platform in new[] { null, HighContrastPlatform( PlatformThemeVariant.Dark ) } )
                 {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                    var studio = ComparisonWorkspace();
-                    var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-                    foreach ( var platform in new[] { null, HighContrastPlatform( PlatformThemeVariant.Dark ) } )
+                    foreach ( var theme in LightAndDarkThemes )
                     {
-                        foreach ( var theme in LightAndDarkThemes )
-                        {
-                            StudioAppearance.Show( theme, platform );
-                            Dispatcher.UIThread.RunJobs();
-                            studio.UpdateLayout();
-                            using var frame = studio.CaptureRenderedFrame();
-                            Check( frame is not null && map.BandsDrawn > 0, "The themed overview did not render its hunks" );
-                            Check( map is { OriginalInk: ISolidColorBrush, RevisionInk: ISolidColorBrush, OutlineInk: ISolidColorBrush }, "The overview did not resolve semantic theme brushes" );
-                            Check( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( ReviewText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
-                            var selected = Find<ListBox>( studio, "StudioChanges" ).SelectedItem;
-                            map.IsEnabled = false;
-                            OverviewKey( map, Key.End );
-                            Check( Find<ListBox>( studio, "StudioChanges" ).SelectedItem == selected, "A disabled overview navigated" );
-                            map.IsEnabled = true;
-                        }
+                        StudioAppearance.Show( theme, platform );
+                        Dispatcher.UIThread.RunJobs();
+                        studio.UpdateLayout();
+                        using var frame = studio.CaptureRenderedFrame();
+                        Check( frame is not null && map.BandsDrawn > 0, "The themed overview did not render its hunks" );
+                        Check( map is { OriginalInk: ISolidColorBrush, RevisionInk: ISolidColorBrush, OutlineInk: ISolidColorBrush }, "The overview did not resolve semantic theme brushes" );
+                        Check( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( ReviewText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
+                        var selected = Find<ListBox>( studio, "StudioChanges" ).SelectedItem;
+                        map.IsEnabled = false;
+                        OverviewKey( map, Key.End );
+                        Check( Find<ListBox>( studio, "StudioChanges" ).SelectedItem == selected, "A disabled overview navigated" );
+                        map.IsEnabled = true;
                     }
-
-                    studio.CloseTestSession();
                 }
-            }
-            finally
-            {
-                CultureInfo.CurrentUICulture = culture;
-                StudioAppearance.Show( AppearancePreference.Light );
-            }
+
+                studio.CloseTestSession();
+            } );
         } );
 
         Test( "Dense overview rendering remains bounded and keyboard navigation still reaches every hunk",

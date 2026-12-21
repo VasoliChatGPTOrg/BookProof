@@ -493,6 +493,28 @@ internal sealed partial class GuiSuite : IDisposable
     private static bool Preserved( Book book, Dictionary<string, byte[]> snapshot ) => snapshot.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) );
 
     /// <summary>
+    /// Loads a book on one side and returns it with its bytes from before the check, which the check later proves preserved.
+    /// A step shared by checks of many requirements (#675 test duplication); each check states its own provenance.
+    /// </summary>
+    private static ( Book Book, Dictionary<string, byte[]> Bytes ) LoadSnapshot( StudioWindow studio, BookSide side, Book book )
+    {
+        var bytes = Snapshot( book );
+        Pump( studio.LoadBookAsync( side, book ) );
+        return ( book, bytes );
+    }
+
+    /// <summary>
+    /// Loads the sample Original and Revision; the Original and its bytes from before the check are returned. A step shared by
+    /// checks of several requirements (#675 test duplication); each check states its own provenance.
+    /// </summary>
+    private ( Book Original, Dictionary<string, byte[]> OriginalBytes ) LoadSamples( StudioWindow studio )
+    {
+        var loaded = LoadSnapshot( studio, BookSide.Original, Sample( "original.html" ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        return loaded;
+    }
+
+    /// <summary>
     /// Whether both maps list the same keys with the same values in the same order. Issue #500 (TD-53): the entries are compared
     /// as tuples of their ordinal strings instead of through the reflection-based equality of the KeyValuePair struct.
     /// </summary>

@@ -12,9 +12,7 @@ internal sealed partial class GuiSuite
     {
         var ( studio, draft ) = OpenCitationStyleBook();
         draft.Discard();
-        var original = NavigationBook();
-        var originalBytes = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        var ( original, originalBytes ) = LoadSnapshot( studio, BookSide.Original, NavigationBook() );
         if ( chooseStyle )
         {
             var library = studio.Session.Project.Citations;

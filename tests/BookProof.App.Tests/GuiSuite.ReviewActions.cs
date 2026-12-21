@@ -25,8 +25,7 @@ internal sealed partial class GuiSuite
         Test( "Accept Revision keeps book bytes and ignores the unapplied correction field while recording the selected decision",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
+            var ( studio, original, revision ) = OpenReviewComparison();
             var originalBytes = Snapshot( original );
             var revisionBytes = Snapshot( revision );
             var list = Find<ListBox>( studio, "StudioChanges" );
@@ -45,8 +44,7 @@ internal sealed partial class GuiSuite
         Test( "Apply plus Next commits a correction before advancing even when that hunk still differs from Original",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
+            var ( studio, _, revision ) = OpenReviewComparison();
             var list = Find<ListBox>( studio, "StudioChanges" );
             Check( list.ItemCount == 2, "The review fixture did not contain two hunks" );
             var following = list.Items.OfType<TextChange>().Last().Fingerprint;
@@ -87,8 +85,7 @@ internal sealed partial class GuiSuite
         Test( "A failed correction retains its selection correction text drafts and history while Accept remains review-only",
             () =>
         {
-            var ( original, revision ) = ReviewBooks();
-            var studio = OpenComparison( original, revision );
+            var ( studio, _, revision ) = OpenReviewComparison();
             var list = Find<ListBox>( studio, "StudioChanges" );
             var selected = ( TextChange ) list.SelectedItem!;
             var correction = Find<TextBox>( studio, "StudioAfterChange" );

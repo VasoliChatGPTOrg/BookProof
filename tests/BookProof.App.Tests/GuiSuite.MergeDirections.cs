@@ -11,10 +11,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var original = Sample( "original.html" );
-            var originalBytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var ( original, originalBytes ) = LoadSamples( studio );
             foreach ( var ( id, direction ) in new[]
             {
                 ( "accept", ReviewText.AcceptKeepsTheRevision ),

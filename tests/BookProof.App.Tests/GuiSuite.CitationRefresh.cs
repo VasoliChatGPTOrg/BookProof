@@ -28,9 +28,7 @@ internal sealed partial class GuiSuite
         var book = NavigationBook();
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", RefreshBookSource ) );
         var studio = OpenRevision( book );
-        var original = NavigationBook();
-        var originalBytes = Snapshot( original );
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        var ( original, originalBytes ) = LoadSnapshot( studio, BookSide.Original, NavigationBook() );
         CitationLibrary library = new()
         {
             Items = [ .. records ],
