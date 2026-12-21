@@ -48,6 +48,18 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   (7917169760). Run 2449 (50833655451) was pending when this was written. Do not close #648 on local evidence.
 - **Runs.** The push replaced run 2446 (8c2d1ea0c) through the workflow concurrency rule. Run 2438 (30303ca21) was
   still queued at 15:25Z, so #676 and #686 still lack a completed integrated stage.
+- **Second slice, change reactions.** c78dd48d3 on main (base 47a0ee629), claimed on #675 (7918263134), DONE
+  7919569039. `RefreshSession` names no feature: synchronization, live proofing, find, reference labels, review,
+  validation status and print preview pass their reaction to `SessionViews.Add( start, changed )` or
+  `SessionViews.OnChange`. `RefreshSession` keeps file command availability, the recovery schedule and the status-bar
+  position. Local: Shell 66/66, Findings 55/55, Build 534/534, GUI 895 of 896 before the rebase (the failure was the
+  matrix row Codex added in 650ad131d; the check passes on the pushed tree), desktop build without References clean,
+  style, clones, cleanup pair, scoped InspectCode clean.
+  - The Synchronization row of `ReplacementCancelsModuleWork` (#634) names `Reset` where it named `Cancel`: since
+    fb8656f01 (#656) the replacement calls `SyncCoordinator.Reset`, and the window reached `Cancel` from the
+    replacement only through the refresh lambda. Same invariant, checked on both sides.
+  - The push replaced the pending run 2452 with 2455 (50849836440); a push cancels only a pending run of the group,
+    not the one in progress (2450 went on).
 - **Local GUI suite on 5db8850c3 plus the queued TD-87 slice (896 checks): 894 passed, 2 failed.**
   - "Every catalog command is found by the command search…": `docs/design/workspaces-v17/command-matrix.md` has no row
     for `zotero-update-records`, which c4831a197 (#687) registered. Not this runner's change; reported on #675
