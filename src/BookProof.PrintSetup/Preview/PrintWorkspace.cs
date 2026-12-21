@@ -95,7 +95,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         {
             var changedChapter = position?.Path != _requested?.Path;
             _requested = position;
-            if ( panel.PartialPreview && !_previewDocuments.IsEmpty )
+            if ( HasCurrentRange )
             {
                 _priority.Cancel();
             }
@@ -143,7 +143,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         {
             if ( !moved || PrintPreview.View is not { Compare: false, Surface: PrintPreviewSurface.Pages } )
                 return;
-            if ( PrintPreview.Artifacts?.PageFor( editor ) is { } page && ( !PrintPreview.Stale || PrintPreview.PartialPreview ) )
+            if ( ( !PrintPreview.Stale || HasCurrentRange ) && PrintPreview.Artifacts?.PageFor( editor ) is { } page )
             {
                 _priority.Cancel();
                 PrintPreview.Change( ( view, plan ) => plan.Go( view, page ) );

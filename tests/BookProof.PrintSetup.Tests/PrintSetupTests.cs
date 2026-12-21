@@ -235,6 +235,57 @@ public sealed class PrintSetupTests
         Assert.False( workspace.PrintPreview.Stale );
     }
 
+    // #702. Navigating back to an old partial chapter during a profile change must
+    // request it in the new layout, even when the old page still shows the same text.
+    [ AvaloniaFact ]
+    public async Task ReflowUsesTheLatestPositionInTheNewProfile()
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        PrintPosition first = new( "a.xhtml", "a" );
+        PrintArtifacts old = new( [ 1 ], [], 1, 100, 100, PreviewSheets( 1 ), [], [] )
+        {
+            PageSources = [ [ first ] ]
+        };
+        var updated = old with
+        {
+            PagesPdf = [ 2 ]
+        };
+        TaskCompletionSource fullStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource nextStarted = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource<PrintArtifacts> pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            if ( snapshot.ReadingOrder.Length == 1 )
+                return Task.FromResult( old );
+            fullStarted.SetResult();
+            return pending.Task.WaitAsync( token );
+        };
+        workspace.QueuePrintPreview();
+        await fullStarted.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        Assert.Same( old, workspace.PrintPreview.Artifacts );
+
+        host.Settings.Change( PrintProfiles.Edit( host.Settings.Profile, "gutter", PrintSettingValue.Of( 13m ) ), "Gutter" );
+        host.Session.Workspace.PrintProfile = PrintProfileFile.Serialize( host.Settings.Profile );
+        host.Session.Workspace.ActivePath = "b.xhtml";
+        host.RenderAsyncOverride = ( snapshot, token ) =>
+        {
+            if ( snapshot.ReadingOrder.Length == 1 && snapshot.ReadingOrder[ 0 ] == first.Path )
+                return Task.FromResult( updated );
+            nextStarted.TrySetResult();
+            return pending.Task.WaitAsync( token );
+        };
+        workspace.QueuePrintPreview();
+        await nextStarted.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+        host.Session.Workspace.ActivePath = first.Path;
+        workspace.QueuePrintPreview();
+        Assert.Same( updated, workspace.PrintPreview.Artifacts );
+        Assert.True( workspace.PrintPreview.Stale );
+        pending.SetResult( updated );
+        await workspace.PrintPreviewTask;
+        Assert.False( workspace.PrintPreview.Stale );
+    }
+
     private async Task<PreviewHost> LongBookHostAsync()
     {
         LoadPrintStyles();
