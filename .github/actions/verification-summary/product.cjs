@@ -73,7 +73,12 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
   if (!['App', 'Browser', 'Android', 'iOS', 'Reading.Contracts'].includes(platform)) throw new Error('Unknown platform');
   const reading = platform === 'Reading.Contracts';
   const root = '.bookproof/modules';
-  const lock = await readFile(join(root, 'composition.lock.json'));
+  // #675. Hash the immutable producer artifact. System.Text.Json uses CRLF on Windows restores.
+  const lock = await readFile('.bookproof/incoming/composition.lock.json');
+  const restored = await readFile(join(root, 'composition.lock.json'), 'utf8');
+  if (!lock.equals(Buffer.from(restored.replaceAll('\r\n', '\n')))) {
+    throw new Error('Composition lock changed during restore');
+  }
   const registry = JSON.parse(await readFile('build/modules.json', 'utf8'));
   const path = join(reading ? 'tests' : 'src', 'BookProof.' + platform, 'obj/project.assets.json');
   const assets = JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
