@@ -43,6 +43,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `dotnet format style BookProof.slnx --no-restore --severity info --diagnostics IDE0001 IDE0002 IDE0004 IDE0005 IDE0047 --include <files>`.
   Measured on the nine files of the TD-87 slice: Debug build of the App tests 149 s, `cleanupcode` 286 s (it builds the
   solution itself), `dotnet format style` 30 s; neither changed a file.
+  **Replayed on the cause:** with the four files as they were at bcd930951, `cleanupcode` alone produced exactly the
+  edit of 167486a43 (no difference to that commit), so the pair would have caught the batch before its push.
 - **#676.** Runs 2415 and 2418 are recorded on the issue (comment 7902747734): one cleanup edit ends a dispatch after 20
   to 48 minutes and 54 to 90 runner minutes without a test result. Gaps 1 and 2 stay open until a run reaches the GUI
   shards.
