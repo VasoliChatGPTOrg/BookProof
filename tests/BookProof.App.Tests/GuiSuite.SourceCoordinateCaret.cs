@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
         }
 
         Pump( studio.LoadLivePdfAsync( TextLayerPdf( CoordinateScanPages ), CoordinateScanName ) );
-        Pump( () => studio.PdfTextTask );
+        Pump( studio.WhenIdleAsync() );
         var session = studio.Session;
         var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "paralogisms", 0 );
         var workbench = OfferedWorkbench( studio );
