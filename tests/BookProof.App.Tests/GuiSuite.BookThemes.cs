@@ -90,7 +90,7 @@ internal sealed partial class GuiSuite
             SelectRibbonPage( studio, StudioRibbonTab.Home );
             Check( family.Focus(), "The Home font choice could not receive focus" );
             KeyStroke( studio, Key.F, CommandKey, PhysicalKey.F, "f" );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( Find<TextBox>( studio, "StudioFind" ).IsKeyboardFocusWithin && studio.ActiveCommandPalette is null,
                 "Document Find was removed or replaced by command search" );
         } );

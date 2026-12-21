@@ -318,7 +318,7 @@ internal sealed partial class GuiSuite
             Check( studio.SearchCommandsFor( "tool:show:source" ).All( match => match.Id != "tool:show:source" ) );
             var move = items.Single( item => Equals( item.Tag, "tool:right:find" ) );
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Pump( studio.CommandTask );
+            PumpCommand( studio );
             Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
             Check( studio.GlobalStatus.Text == UiText.Format( ShellText.Panel, ShellText.FindInEPUB, ShellText.DockRight ) );
             menu.Close();
