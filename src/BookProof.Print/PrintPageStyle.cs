@@ -58,9 +58,11 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     }
 
     /// <summary>
-    /// The <c>@page</c> rules of the user stylesheet: the engine numbers pages from one, and its odd pages are the right-hand
-    /// ones. The replacement cover (#593) is a named page with the profile's right-hand margins whatever the book's
-    /// <c>@page</c> rules state, and is as high as its text area, so that its image takes exactly one page.
+    /// The page rules of the user stylesheet. The margins of the page are all the space the print puts around the text (#416:
+    /// "exact values"): the eight pixels a browser leaves around the body on a screen are not added to them, and a book that
+    /// states a margin of its body keeps it. The engine numbers pages from one, and its odd pages are the right-hand ones.
+    /// The replacement cover (#593) is a named page with the profile's right-hand margins whatever the book's <c>@page</c>
+    /// rules state, and is as high as its text area, so that its image takes exactly one page.
     /// </summary>
     internal string Css
     {
@@ -68,7 +70,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         {
             var importance = DocumentMarginsWin ? "" : " !important";
             var coverHeight = HeightPoints - Points( OddPage.Top ) - Points( OddPage.Bottom ) - CoverFitAllowancePoints;
-            return $"@page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
+            return $"body {{ margin: 0 }} @page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
                 + $"@page :right {{ {Margins( OddPage, importance )} }} @page :left {{ {Margins( EvenPage, importance )} }} "
                 + $"@page {CoverPageName} {{ {Margins( OddPage, " !important" )} }} .{PrintFlow.CoverPageClass} {{ page: {CoverPageName}; height: {Number( coverHeight )}pt }}";
         }
