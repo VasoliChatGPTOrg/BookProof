@@ -10,15 +10,13 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class StudioPolicyTests
 {
-    // #659. Optional References owns native dialogs and the citation style picker.
+    // #659. Optional References owns native dialogs and the citation style picker. Since #581 it also runs the citation and import
+    // commands, so of the window's files only its adapter, the registration and the provider connection are left to check.
     [ Fact ]
     public void ReferenceCommandsLeaveDialogsToTheModule()
     {
-        var structure = Source( "App", "Studio/Structure" );
         var paths = Directory.EnumerateFiles( Source( "App", "Studio/References" ), "*.cs" )
-            .Concat( Directory.EnumerateFiles( structure, "StudioWindow.Citation*.cs" ) )
-            .Append( Path.Combine( structure, "StudioWindow.ReferenceImport.cs" ) )
-            .Append( Path.Combine( structure, "StudioWindow.ZoteroConnection.cs" ) );
+            .Append( Source( "App", "Studio/Structure/StudioWindow.ZoteroConnection.cs" ) );
         Assert.All( paths,
             file =>
         {

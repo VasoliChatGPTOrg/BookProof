@@ -38,7 +38,13 @@ public enum PrintGuideProblem
     PrintableAreaIsEmpty,
 
     /// <summary>The odd/even shift moves the text area past an edge of the trim.</summary>
-    TextAreaOutsideTrim
+    TextAreaOutsideTrim,
+
+    /// <summary>
+    /// The text area stands closer to an edge of the page than the printer can print (#416: "printer hard margins"), so pages
+    /// printed on paper of their own size lose text there. A PDF, or a larger sheet, keeps it.
+    /// </summary>
+    TextAreaInPrinterMargin
 }
 
 /// <summary>
@@ -70,22 +76,38 @@ public static class PrintPreviewGuides
     public static PrintPageGuides ForPage( PrintProfile profile, int pageIndex, long pageWidthMicrometers, long pageHeightMicrometers )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        var margins = PrintMargins.ForPage( PrintMargins.Preset( profile ) ?? PrintMargins.Default, profile, pageIndex % 2 == 0 );
-        var bleed = PrintImpositionSettings.Read( profile ).BleedMicrometers;
+        var preset = ( PrintMargins.Preset( profile ) ?? PrintMargins.Default ).On( pageWidthMicrometers, pageHeightMicrometers );
+        var margins = PrintMargins.ForPage( preset, profile, pageIndex % 2 == 0 );
+        var sheet = PrintImpositionSettings.Read( profile );
+        var bleed = sheet.BleedMicrometers;
         var trim = new PrintBox( 0, 0, pageWidthMicrometers, pageHeightMicrometers );
         var text = trim.Inset( margins.Left, margins.Top, margins.Right, margins.Bottom );
         return new( trim,
             trim.Inset( - bleed, - bleed, - bleed, - bleed ),
             text,
             PrintProfiles.Value( profile, DocumentMarginsKey ).Flag,
-            Problems( text, margins ) );
+            Problems( text, margins, sheet.HardMarginMicrometers ) );
     }
 
-    private static ImmutableArray<PrintGuideProblem> Problems( PrintBox text, PrintPageMargins margins ) =>
-    [
-        .. text.IsEmpty ? [ PrintGuideProblem.TextAreaIsEmpty ] : Array.Empty<PrintGuideProblem>(),
-        .. margins.Left < 0 || margins.Right < 0 ? [ PrintGuideProblem.TextAreaOutsideTrim ] : Array.Empty<PrintGuideProblem>()
-    ];
+    private static ImmutableArray<PrintGuideProblem> Problems( PrintBox text, PrintPageMargins margins, long hardMargin )
+    {
+        var problems = ImmutableArray.CreateBuilder<PrintGuideProblem>();
+        if ( text.IsEmpty )
+        {
+            problems.Add( PrintGuideProblem.TextAreaIsEmpty );
+        }
+
+        if ( margins.Left < 0 || margins.Right < 0 )
+        {
+            problems.Add( PrintGuideProblem.TextAreaOutsideTrim );
+        }
+        else if ( !text.IsEmpty && margins.Narrowest < hardMargin )
+        {
+            problems.Add( PrintGuideProblem.TextAreaInPrinterMargin );
+        }
+
+        return problems.ToImmutable();
+    }
 
     /// <param name="plan">The plan of the sheets.</param>
     /// <param name="side">The zero-based side, in printing order.</param>

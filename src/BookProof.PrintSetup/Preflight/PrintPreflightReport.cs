@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
@@ -6,13 +7,17 @@ namespace Vipl.BookProof.PrintSetup;
 /// <summary>The words for what a print cannot do as stated; the preview and the preflight say the same.</summary>
 public static class PrintProblemText
 {
-    private const decimal MicrometersPerMillimetre = 1000;
+    private const decimal MicrometersPerMillimetre = 1000, Percent = 100;
+
+    /// <summary>The percentage of a page scaled to its sheet: two decimals tell a page scaled by a hair from one at its own size.</summary>
+    private const string ScaleFormat = "0.##";
 
     public static string Of( PrintGuideProblem problem ) => problem switch
     {
         PrintGuideProblem.TextAreaIsEmpty => PrintSetupText.PrintPreviewNoTextArea,
         PrintGuideProblem.PrintableAreaIsEmpty => PrintSetupText.PrintPreviewNoPrintableArea,
         PrintGuideProblem.TextAreaOutsideTrim => PrintSetupText.PrintPreviewTextOutsideTrim,
+        PrintGuideProblem.TextAreaInPrinterMargin => PrintSetupText.PrintPreviewTextInPrinterMargin,
         _ => PrintSetupText.PrintPreviewPageOutsidePrintable
     };
 
@@ -32,6 +37,36 @@ public static class PrintProblemText
     public static string SheetNote( PrintArtifacts print ) =>
         string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print, PrintSetupText.PrintPreviewSheetsDoNotFit ) ) );
 
+    /// <summary>
+    /// What the sheets add to the pages of a print or change about them, which is no problem but is never left unsaid (#419:
+    /// "no undocumented scaling", "blank padding", "signature remainders"): the scale of pages set to fit the sheet, the
+    /// positions that hold no page, and how much of its count a short last signature holds. Sheets with a problem are not
+    /// printed, so nothing is said of them.
+    /// </summary>
+    public static IEnumerable<string> SheetFacts( PrintArtifacts print )
+    {
+        var sheets = print.Sheets;
+        if ( !sheets.Problems.IsEmpty )
+        {
+            yield break;
+        }
+
+        if ( !sheets.Scale.IsActualSize )
+        {
+            yield return ControlsText.Format( PrintSetupText.PrintSheetScaled, ( sheets.Scale.Factor * Percent ).ToString( ScaleFormat, CultureInfo.CurrentCulture ) );
+        }
+
+        if ( sheets.BlankPages is var blanks and > 0 )
+        {
+            yield return ControlsText.Format( PrintSetupText.PrintSheetBlankPages, blanks );
+        }
+
+        if ( sheets.SignatureRemainder( print.PageCount ) is { } remainder )
+        {
+            yield return ControlsText.Format( PrintSetupText.PrintSheetSignatureRemainder, remainder, sheets.Settings.SignaturePages );
+        }
+    }
+
     private static string Of( PrintImpositionProblem problem, PrintArtifacts print, string doesNotFit )
     {
         var settings = print.Sheets.Settings;
@@ -48,6 +83,9 @@ public static class PrintProblemText
                 Millimetres( fit.NeededHeight + 2 * offsetY ),
                 Millimetres( fit.PrintableWidth ),
                 Millimetres( fit.PrintableHeight ) ),
+
+            // Issue #419: pages set to fit the sheet have no size of their own to compare with it; the sheet has no room for any.
+            PrintImpositionProblem.PagesDoNotFitSheet when settings.Scaling == PrintSheetScaling.Fit => PrintSetupText.PrintPreviewNoRoomOnSheet,
             _ => ControlsText.Format( doesNotFit, Millimetres( fit.NeededWidth ), Millimetres( fit.NeededHeight ), Millimetres( fit.PrintableWidth ), Millimetres( fit.PrintableHeight ) )
         };
     }
@@ -91,6 +129,9 @@ public sealed record PrintPreflightItem( PrintPreflightSeverity Severity, string
 /// </summary>
 public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
 {
+    /// <summary>An odd and an even page: every other page repeats the margins of one of them.</summary>
+    private const int OddAndEvenPage = 2;
+
     /// <summary>What the written PDF of the surface holds; null where there is none or it cannot be read back.</summary>
     public PrintPdfInspection? Inspection { get; private init; }
 
@@ -145,11 +186,12 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         // Sheets that cannot be imposed stop the output of sheets; the pages of the book can still be written.
         var sheetSeverity = surface == PrintPreviewSurface.Sheets ? PrintPreflightSeverity.Blocking : PrintPreflightSeverity.Note;
         items.AddRange( print.Sheets.Problems.Select( problem => new PrintPreflightItem( sheetSeverity, PrintProblemText.Of( problem, print ) ) ) );
-        if ( print.PageCount > 0 )
+        if ( surface == PrintPreviewSurface.Sheets )
         {
-            items.AddRange( PrintPreviewGuides.ForPage( profile, 0, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems
-                .Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
+            items.AddRange( PrintProblemText.SheetFacts( print ).Select( fact => new PrintPreflightItem( PrintPreflightSeverity.Note, fact ) ) );
         }
+
+        items.AddRange( MarginProblems( print, profile, surface ).Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
 
         items.AddRange( print.Findings.Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
 
@@ -177,6 +219,17 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             Checks = checks
         };
     }
+
+    /// <summary>
+    /// What the margins make impossible on the odd or the even pages, which the binding gutter and the odd/even shift set
+    /// apart (#416: "recto/verso parity"). The edge a printer cannot print concerns pages printed on paper of their own size;
+    /// on a sheet the page stands inside the printable area or the sheet has a problem of its own.
+    /// </summary>
+    private static IEnumerable<PrintGuideProblem> MarginProblems( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface ) =>
+        Enumerable.Range( 0, Math.Min( print.PageCount, OddAndEvenPage ) )
+            .SelectMany( page => PrintPreviewGuides.ForPage( profile, page, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems )
+            .Where( problem => surface == PrintPreviewSurface.Pages || problem != PrintGuideProblem.TextAreaInPrinterMargin )
+            .Distinct();
 
     /// <summary>
     /// What the written PDF of the surface holds, against the page size of the profile and its bleed, or the size of its

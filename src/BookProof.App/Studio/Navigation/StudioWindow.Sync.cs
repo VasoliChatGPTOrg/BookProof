@@ -15,31 +15,21 @@ public sealed partial class StudioWindow
     // it does through DefaultStyleGallery.
     private Button SyncStatusButton() => AlignmentMenu.StatusButton();
 
-    private sealed class SyncControlsHost( StudioWindow window ) : ISyncControlsHost
+    private sealed class SyncControlsHost( StudioWindow window ) : FeatureHost( window ), ISyncControlsHost
     {
-        public WorkspaceState State => window.State;
+        public bool ActionsAttached => Window._actionsAttached;
 
-        public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
+        public bool UniformComparison => Window.ActiveUniformComparison is not null;
 
-        public bool ActionsAttached => window._actionsAttached;
+        public bool HasSplit => Window.SplitScrollingUnavailable() is null;
 
-        public bool UniformComparison => window.ActiveUniformComparison is not null;
+        public string? Detail => Window.SyncFeedback.Detail;
 
-        public bool HasSplit => window.SplitScrollingUnavailable() is null;
+        public string? SyncUnavailable() => Window.SyncUnavailable();
 
-        public string? Detail => window.SyncFeedback.Detail;
+        public void OnDetach( Action cleanup ) => Window.Views.Register( cleanup );
 
-        public string? SyncUnavailable() => window.SyncUnavailable();
-
-        public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
-
-        public void Track( string id, Control control ) => window.Track( id, control );
-
-        public void StartCommand( string id ) => window.StartCommand( id );
-
-        public void OnDetach( Action cleanup ) => window.Views.Register( cleanup );
-
-        public Button EditorModeButton( string id, string label ) => window.EditorModeButton( id, label );
+        public Button EditorModeButton( string id, string label ) => Window.EditorModeButton( id, label );
     }
 
     private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
@@ -112,39 +102,27 @@ public sealed partial class StudioWindow
 
     private SyncHost SyncAdapter => field ??= new( this );
 
-    private sealed class SyncHost( StudioWindow window ) : ISyncHost, ISyncFollowers, ISynchronizedBookHost
+    private sealed class SyncHost( StudioWindow window ) : FeatureHost( window ), ISyncHost, ISyncFollowers, ISynchronizedBookHost
     {
-        public EditingSession Session => window.Session;
+        public SyncPanes Active => Window.ActiveSyncPane;
 
-        public SyncPanes Active => window.ActiveSyncPane;
+        public SyncPanes Visible => Window.VisibleSyncPanes;
 
-        public SyncPanes Visible => window.VisibleSyncPanes;
+        public int Interval => Window.Options.Timing.SynchronizationMilliseconds;
 
-        public int PageCount => window._scan.PageCount;
+        internal SynchronizedBooks Books => field ??= new( this, Window.Views, Window._syncScroll, Window._synchronizing, Window._restoringLocations );
 
-        public int Interval => window.Options.Timing.SynchronizationMilliseconds;
+        public void UpdateTabs() => Window.UpdateActiveDocumentTabs();
 
-        internal SynchronizedBooks Books => field ??= new( this, window.Views, window._syncScroll, window._synchronizing, window._restoringLocations );
+        public void Rebuild( BookSide side ) => Window.RebuildBookPane( side );
 
-        public bool PdfFocused => window.PdfFocused;
+        public void StoreReading( ReadingPosition reading ) => Window.StoreReading( reading );
 
-        public void UpdateLayout() => window.UpdateLayout();
+        public void EndReveal( BookSide side ) => Window.Positions.EndReveal( side );
 
-        public void UpdateTabs() => window.UpdateActiveDocumentTabs();
+        public void ActivatePdfSource() => Window.ActivatePdfSource();
 
-        public void Rebuild( BookSide side ) => window.RebuildBookPane( side );
-
-        public void StoreReading( ReadingPosition reading ) => window.StoreReading( reading );
-
-        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
-
-        public void EndReveal( BookSide side ) => window.Positions.EndReveal( side );
-
-        public void CancelChangeNavigation() => window.CancelChangeNavigation();
-
-        public void ActivatePdfSource() => window.ActivatePdfSource();
-
-        public string? Unavailable() => window.SyncUnavailable();
+        public string? Unavailable() => Window.SyncUnavailable();
 
         public string Describe( SyncStatus status ) => status switch
         {
@@ -154,9 +132,9 @@ public sealed partial class StudioWindow
             _ => throw new ArgumentOutOfRangeException( nameof( status ) )
         };
 
-        public void Report( string message, bool manual ) => window.SyncFeedback.ShowResult( message, manual );
+        public void Report( string message, bool manual ) => Window.SyncFeedback.ShowResult( message, manual );
 
-        public string? Failure( Exception exception ) => window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
+        public string? Failure( Exception exception ) => Window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
 
         public ISyncFollowers Followers => this;
 
@@ -175,9 +153,9 @@ public sealed partial class StudioWindow
         public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct ) =>
             Books.Apply( targets, fraction, reading, messages, ct );
 
-        public Task MovePdfAsync( int page, bool smooth, CancellationToken ct ) => smooth && window.PdfPages.Continuous is { } continuous
-            ? window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct )
-            : window.RenderLivePdfAsync();
+        public Task MovePdfAsync( int page, bool smooth, CancellationToken ct ) => smooth && Window.PdfPages.Continuous is { } continuous
+            ? Window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct )
+            : Window.RenderLivePdfAsync();
     }
 
     private void RegisterSynchronizationCommands()

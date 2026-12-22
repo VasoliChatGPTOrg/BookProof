@@ -10,23 +10,19 @@ public sealed partial class StudioWindow
 
     private ResourceExplorer Explorer => field ??= new( () => Session );
 
-    private sealed class BookNavigationHost( StudioWindow window ) : IBookNavigationHost
+    private sealed class BookNavigationHost( StudioWindow window ) : FeatureHost( window ), IBookNavigationHost
     {
-        public EditingSession Session => window.Session;
+        public bool IsClosed => Window._closed;
 
-        public EventWork Events => window.Events;
+        public bool IsRendering => Window._rendering.Suppressed;
 
-        public bool IsClosed => window._closed;
+        public T Named<T>( string name, T control ) where T : Control => Window.Named( name, control );
 
-        public bool IsRendering => window._rendering.Suppressed;
+        public Task OpenAsync( object target ) => Window.OpenExplorerLocationAsync( target );
 
-        public T Named<T>( string name, T control ) where T : Control => window.Named( name, control );
+        public void Report( Exception failure, string title ) => Window.ShowOperationFailure( failure, title, UiText.CouldNotOpenResourceMessage );
 
-        public Task OpenAsync( object target ) => window.OpenExplorerLocationAsync( target );
-
-        public void Report( Exception failure, string title ) => window.ShowOperationFailure( failure, title, UiText.CouldNotOpenResourceMessage );
-
-        public void HistoryChanged() => window.UpdateCommandAvailability( [ BookNavigationCommands.Back, BookNavigationCommands.Forward ] );
+        public void HistoryChanged() => Window.UpdateCommandAvailability( [ BookNavigationCommands.Back, BookNavigationCommands.Forward ] );
     }
 
     private Grid BookNavigation( TreeView tree ) => ContentsPanel.Build( tree,

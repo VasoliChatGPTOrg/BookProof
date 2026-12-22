@@ -9,44 +9,34 @@ public sealed partial class StudioWindow
 
     internal Task PositionStatusTask => PositionIndicator.Pending;
 
-    private sealed class PositionHost( StudioWindow window ) : IPositionStatusHost
+    private sealed class PositionHost( StudioWindow window ) : FeatureHost( window ), IPositionStatusHost
     {
-        public EditingSession Session => window.Session;
+        public bool Suspended => Window._closed || Window._rendering.Suppressed || Window._restoringLocations.Suppressed || Window._capturingWorkspaceReading.Suppressed;
 
-        public WorkspaceState State => window.State;
-
-        public bool Suspended => window._closed || window._rendering.Suppressed || window._restoringLocations.Suppressed || window._capturingWorkspaceReading.Suppressed;
-
-        public bool Writing => window.FileWriteInProgress;
-
-        public bool PdfFocused => window.PdfFocused;
-
-        public int PageCount => window._scan.PageCount;
-
-        public int DelayMilliseconds => window.Options.Timing.PositionMilliseconds;
+        public int DelayMilliseconds => Window.Options.Timing.PositionMilliseconds;
 
         public string NoPdf => PdfEvidenceText.NoPDFLoaded2;
 
-        public bool UsesCode( BookSide side ) => window.Linked.ReadingInput( side ) == EditorView.Code;
+        public bool UsesCode( BookSide side ) => Window.Linked.ReadingInput( side ) == EditorView.Code;
 
-        public bool Reading( BookSide side ) => window.Synchronizer.Reading.GetValueOrDefault( side );
+        public bool Reading( BookSide side ) => Window.Synchronizer.Reading.GetValueOrDefault( side );
 
-        public Task<NavigationMap> MapAsync( CancellationToken ct ) => window.GetNavigationMapAsync( ct );
+        public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 
         public Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct )
         {
 #if BOOKPROOF_REFERENCES
-            return window.CanonicalReferencesAsync( side, path, location, ct );
+            return Window.ReferenceMarks.LabelsAsync( side, path, location, ct );
 #else
             return Task.FromResult( ImmutableArray<string>.Empty );
 #endif
         }
 
-        public ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading ) => window.RenderedSheet( location, reading );
+        public ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading ) => Window.RenderedSheet( location, reading );
 
-        public void Show( string text, string detail ) => window.SetPositionText( text, detail );
+        public void Show( string text, string detail ) => Window.SetPositionText( text, detail );
 
-        public string? Failure( Exception exception, string context ) => window.OperationFailure( exception, ShellText.Document, context );
+        public string? Failure( Exception exception, string context ) => Window.OperationFailure( exception, ShellText.Document, context );
     }
 
     private void SetPositionText( string text, string detail )

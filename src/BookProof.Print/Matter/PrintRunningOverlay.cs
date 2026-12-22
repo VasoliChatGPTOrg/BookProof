@@ -22,9 +22,9 @@ internal static class PrintRunningOverlay
     /// <summary>The height one line of running text needs in a margin, in points.</summary>
     private static double LinePoints => FontSizePoints * LineHeight;
 
-    /// <summary>Whether the margins of both kinds of page have room for a line at the offset from the text area.</summary>
+    /// <summary>Whether the margins of both kinds of page have room for a line at the offset from the text area, clear of a binding along the top (#416).</summary>
     internal static bool Fits( PrintPageStyle page, double offsetPoints, bool header ) => new[] { page.OddPage, page.EvenPage }
-        .All( margins => PrintPageStyle.Points( header ? margins.Top : margins.Bottom ) >= offsetPoints + LinePoints );
+        .All( margins => PrintPageStyle.Points( header ? margins.Top - page.TopGutterMicrometers : margins.Bottom ) >= offsetPoints + LinePoints );
 
     /// <summary>The style of the layer: a sheet without margins, each page a positioned box that starts a new sheet.</summary>
     internal static string Style( PrintPageStyle page ) => string.Create( CultureInfo.InvariantCulture,

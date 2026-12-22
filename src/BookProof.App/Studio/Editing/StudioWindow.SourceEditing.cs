@@ -119,77 +119,57 @@ public sealed partial class StudioWindow
 
     private bool HasSourceEditor( BookSide side, string path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path );
 
-    private sealed class SourceCommandHost( StudioWindow window ) : ISourceCommandHost
+    private sealed class SourceCommandHost( StudioWindow window ) : FeatureHost( window ), ISourceCommandHost
     {
-        public EditingSession Session => window.Session;
+        public SourceEditingSession? SourceSession => Window.SessionParticipants?.Find<SourceEditingSession>();
 
-        public SourceEditingSession? SourceSession => window.SessionParticipants?.Find<SourceEditingSession>();
-
-        public SourceSelectionState Selections => window.Selections;
-
-        public EventWork Events => window.Events;
+        public SourceSelectionState Selections => Window.Selections;
 
         public ParagraphSelection? StyleSelection
         {
-            get => window.StyleSelection;
-            set => window.StyleSelection = value;
+            get => Window.StyleSelection;
+            set => Window.StyleSelection = value;
         }
 
-        public SourceBuffer? ActiveBuffer => window.ActiveBuffer;
-
-        public bool Closed => window._closed;
+        public SourceBuffer? ActiveBuffer => Window.ActiveBuffer;
 
         public ViewChoice<string>[] SourceScopes => [ new( SourceTransformCommands.Chapter, FormattingText.OptimizationCurrentHtml ),
             new( SourceTransformCommands.Book, UiText.RibbonWholeBook ), new( SourceTransformCommands.Selection, ControlsText.OptimizationSelection ) ];
 
-        public SourceCommandWorkflows SourceEdits => window._sourceEdits;
+        public SourceCommandWorkflows SourceEdits => Window._sourceEdits;
 
-        public SourceContentEdits ContentEdits => window.ContentEdits;
+        public SourceContentEdits ContentEdits => Window.ContentEdits;
 
-        public bool ActiveSourceIsCss => !window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
+        public bool ActiveSourceIsCss => !Window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
 
         public string FormatTitle => UiText.FormatSource;
 
         public string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
 
-        public TimeProvider TypingClock => window.SourceTypingClock;
+        public TimeProvider TypingClock => Window.SourceTypingClock;
 
-        public bool CommandRefused( string id ) => window.CommandRefused( id );
+        public string ValidationProfileKey() => Window.ValidationProfileKey();
 
-        public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
+        public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => Window.ActivateRenderedSubview( side, path, renderer );
 
-        public string ValidationProfileKey() => window.ValidationProfileKey();
+        public void CancelSynchronization() => Window.CancelSynchronization();
 
-        public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
+        public void UpdateStyleInspector() => Window.UpdateStyleInspector();
 
-        public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => window.ActivateRenderedSubview( side, path, renderer );
+        public NativeEditor? RevisionEditor( string path ) => Window.Views[ BookSide.Revision ].Editors.GetValueOrDefault( path );
 
-        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
-
-        public void CancelSynchronization() => window.CancelSynchronization();
-
-        public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
-
-        public void UpdateStyleInspector() => window.UpdateStyleInspector();
-
-        public NativeEditor? RevisionEditor( string path ) => window.Views[ BookSide.Revision ].Editors.GetValueOrDefault( path );
-
-        public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => window.Views.IsCurrent( buffer, editor );
-
-        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
+        public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => Window.Views.IsCurrent( buffer, editor );
 
         public string Text( string key ) => UiText.Lookup( key );
 
-        public void CaptureWorkspaceReading() => window.CaptureWorkspaceReading();
+        public void CaptureWorkspaceReading() => Window.CaptureWorkspaceReading();
 
-        public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
+        public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => Window.ReplaceSourceAsync( buffer, text, map );
 
-        public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => window.ReplaceSourceAsync( buffer, text, map );
+        public Task<SourceCleanupPreview?> CleanupAsync( string source ) => Window.Dialogs.CleanupAsync( Window, source );
 
-        public Task<SourceCleanupPreview?> CleanupAsync( string source ) => window.Dialogs.CleanupAsync( window, source );
+        public Task<string?> SourceTagAsync( bool wrap ) => Window.Dialogs.SourceTagAsync( Window, wrap );
 
-        public Task<string?> SourceTagAsync( bool wrap ) => window.Dialogs.SourceTagAsync( window, wrap );
-
-        public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => window.Dialogs.LanguageAsync( window, path, target, canSet );
+        public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => Window.Dialogs.LanguageAsync( Window, path, target, canSet );
     }
 }

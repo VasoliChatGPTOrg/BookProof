@@ -22,6 +22,8 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
         var command = Commands[ placement.Command ];
         if ( placement.Size == PrintRibbonSize.Field )
             return Fields.Create( command );
+        if ( command.Binding.Key == PrintMargins.SettingKey )
+            return MarginMenu( command );
 
         var button = placement.Size switch
         {
@@ -29,6 +31,32 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
             PrintRibbonSize.Small => small( command ),
             _ => icon( command )
         };
+        DescribeControl( command, button );
+        return button;
+    }
+
+    /// <summary>
+    /// The Margins button opens its presets (#416), as the V17 margin menu does; the command itself, which the command search
+    /// and the menu's Custom margins run, reveals the editable edges in the inspector. A split button is not a command
+    /// button, so the host does not also run the command when it is clicked.
+    /// </summary>
+    private SplitButton MarginMenu( PrintRibbonCommand command )
+    {
+        var custom = small( command with
+        {
+            ShortLabel = PrintSetupText.PrintMarginCustomCommand
+        } );
+        var gallery = new PrintMarginGallery( editor, custom );
+        var button = new SplitButton
+        {
+            Name = "PrintMarginsMenu",
+            Tag = command.Id,
+            Content = Column( Glyph( command.Icon ), Text( command.Label ) ),
+            Flyout = gallery.Flyout,
+            Classes = { StudioClasses.RibbonLarge }
+        };
+        button.Click += ( _, _ ) => gallery.Flyout.ShowAt( button );
+        track( command.Id, button );
         DescribeControl( command, button );
         return button;
     }

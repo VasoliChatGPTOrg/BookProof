@@ -9,31 +9,29 @@ public sealed partial class StudioWindow
 {
     private RibbonControlFactory RibbonRenderer => field ??= new( new RibbonControlHost( this ), _runtime.Ribbons );
 
-    private sealed class RibbonControlHost( StudioWindow window ) : IRibbonControlHost
+    private sealed class RibbonControlHost( StudioWindow window ) : FeatureHost( window ), IRibbonControlHost
     {
         public IEnumerable<RibbonButton> Buttons( StudioCommandSurface surface ) => StudioCommandCatalog.On( surface )
             .Select( command => new RibbonButton( command.Id, command.Title, command.Icon!, RibbonCommandSize.Small ) );
 
-        public Control Field( RibbonItem item ) => window.CreateFeatureField( item );
+        public Control Field( RibbonItem item ) => Window.CreateFeatureField( item );
 
-        public Button Command( string id, string label, string? icon, bool checkable ) => window.Cmd( id, label, icon, checkable: checkable );
+        public Button Command( string id, string label, string? icon, bool checkable ) => Window.Cmd( id, label, icon, checkable: checkable );
 
-        public Button Icon( RibbonButton button ) => window.IconCommand( button.Id, button.Label, button.Icon, checkable: button.Checkable );
+        public Button Icon( RibbonButton button ) => Window.IconCommand( button.Id, button.Label, button.Icon, checkable: button.Checkable );
 
-        public Button Named( string name, Button button ) => window.Named( name, button );
+        public Button Named( string name, Button button ) => Window.Named( name, button );
 
-        public Button Decorate( string id, Button button ) => window.PrintRibbon.Decorate( id, button );
+        public Button Decorate( string id, Button button ) => Window.PrintRibbon.Decorate( id, button );
 
         public string? Help( string id ) => id == "accept" ? ReviewText.AcceptKeepsTheRevision : null;
 
-        public string? Unavailable( string id ) => window.CommandUnavailable( id );
+        public string? Unavailable( string id ) => Window.CommandUnavailable( id );
 
-        public ( bool Selected, bool Independent )? Choice( string id ) => window.RibbonChoiceState( id ) is { } selected
+        public ( bool Selected, bool Independent )? Choice( string id ) => Window.RibbonChoiceState( id ) is { } selected
             ? ( selected, IndependentChoice( id ) ) : null;
 
-        public void Track( string id, Control control ) => window.Track( id, control );
-
-        public void Start( string id ) => window.StartCommand( id );
+        public void Start( string id ) => Window.StartCommand( id );
     }
 
     private Button RibbonIconMenu( string label, string icon, params ( string Label, string Id )[] options ) => RibbonRenderer.RibbonIconMenu( label, icon, options );

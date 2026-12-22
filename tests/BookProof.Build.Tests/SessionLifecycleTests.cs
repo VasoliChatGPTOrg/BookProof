@@ -34,14 +34,14 @@ public sealed class SessionLifecycleTests
     // are no roots of the reset checks: a reset reached only from a change would not run when the document is replaced.
     private static readonly string[] Reactions = Window.RegisteredReactions( "SessionViews" );
 
-    public static TheoryData<string, string, string> Operations =>
+    public static TheoryData<string, string, string> OperationRows =>
         [ .. Owners.SelectMany( owner => owner.Value.Operations.Keys, ( owner, operation ) => ( owner.Key.Module, owner.Key.Name, operation ) ) ];
 
     // #634 ("The new check fails when a LatestOperation is added without a classification"). Since #643 most operations
     // belong to a module, so the source tree supplies the rows. An operation ends with its owner (#648). The comment beside
     // it says what a replacement of the session does to it, unless the owner itself ends with the session.
     [ Theory ]
-    [ MemberData( nameof( Operations ) ) ]
+    [ MemberData( nameof( OperationRows ) ) ]
     public void EveryOperationHasAnExplicitSessionPolicy( string module, string name, string field )
     {
         var problem = PolicyProblem( module, name, Owners[ ( module, name ) ], field );

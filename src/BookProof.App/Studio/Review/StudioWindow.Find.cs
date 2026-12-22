@@ -61,63 +61,55 @@ public sealed partial class StudioWindow
         }
     }
 
-    private sealed class FindHost( StudioWindow window ) : IFindPanelHost, IPlaceNavigationHost
+    private sealed class FindHost( StudioWindow window ) : FeatureHost( window ), IFindPanelHost, IPlaceNavigationHost
     {
-        public EditingSession Session => window.Session;
+        public ReviewAnalysis Analysis => Window._analysis;
 
-        public ReviewAnalysis Analysis => window._analysis;
+        public FindSession? ActiveFind => Window.ActiveFind;
 
-        public FindSession? ActiveFind => window.ActiveFind;
+        public bool PanelSelected => Window.ToolPaneSelected( "find" );
 
-        public bool Closed => window._closed;
+        public int DelayMilliseconds => Window.Options.Timing.FindMilliseconds;
 
-        public bool Writing => window.FileWriteInProgress;
+        public IDisposable ReportSearch( Action cancel ) => Window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
 
-        public bool PanelSelected => window.ToolPaneSelected( "find" );
-
-        public int DelayMilliseconds => window.Options.Timing.FindMilliseconds;
-
-        public IDisposable ReportSearch( Action cancel ) => window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
-
-        public string? Failure( Exception exception ) => window.OperationFailure( exception, NavigationText.Find, UiText.SearchFailed );
+        public string? Failure( Exception exception ) => Window.OperationFailure( exception, NavigationText.Find, UiText.SearchFailed );
 
         public void FilterChanges( string query )
         {
-            window._navigation.Changes.Query.Text = query;
-            window.FilterLiveChanges();
+            Window._navigation.Changes.Query.Text = query;
+            Window.FilterLiveChanges();
         }
 
-        public IEnumerable<TextChange> Changes => window._navigation.Changes.Results.Items.OfType<TextChange>();
+        public IEnumerable<TextChange> Changes => Window._navigation.Changes.Results.Items.OfType<TextChange>();
 
-        public object? ChangeFilter => window._navigation.Changes.Filter.SelectedItem;
+        public object? ChangeFilter => Window._navigation.Changes.Filter.SelectedItem;
 
-        public ( string Title, string Detail ) Describe( TextChange change ) => ChangeDescriptions.SearchLabel( change, window.Session.Project.Options.Scope );
+        public ( string Title, string Detail ) Describe( TextChange change ) => ChangeDescriptions.SearchLabel( change, Window.Session.Project.Options.Scope );
 
-        public Task FocusChangesAsync() => window.FocusToolAsync( WorkspaceDockingState.ChangesPane );
+        public Task FocusChangesAsync() => Window.FocusToolAsync( WorkspaceDockingState.ChangesPane );
 
-        public void SelectChange( TextChange change ) => window._navigation.Changes.Results.SelectedItem = change;
-
-        public void Report( string message ) => window.GlobalStatus.Text = message;
+        public void SelectChange( TextChange change ) => Window._navigation.Changes.Results.SelectedItem = change;
 
         public EditingSession? AvailableSession => Closed ? null : Session;
 
         public void ClearChangeQuery()
         {
-            if ( string.IsNullOrEmpty( window._navigation.Changes.Query.Text ) )
+            if ( string.IsNullOrEmpty( Window._navigation.Changes.Query.Text ) )
                 return;
-            window._navigation.Changes.Query.Text = "";
-            window.FilterLiveChanges( false );
+            Window._navigation.Changes.Query.Text = "";
+            Window.FilterLiveChanges( false );
         }
 
-        public void SearchFailed( Exception exception ) => Report( window.OperationFailure( exception, NavigationText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed );
+        public void SearchFailed( Exception exception ) => Report( Window.OperationFailure( exception, NavigationText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed );
 
         public void Unavailable() => Report( UiText.SearchEverywherePlaceUnavailable );
 
         public void ChangeHidden() => Report( UiText.SearchEverywhereChangeHidden );
 
-        public Task OpenLocationAsync( DocumentLocation location, Func<bool> current ) => window.OpenExplorerLocationAsync( location, current );
+        public Task OpenLocationAsync( DocumentLocation location, Func<bool> current ) => Window.OpenExplorerLocationAsync( location, current );
 
-        public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books ) => window.NavigateSourceMatchAsync( hit, books );
+        public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books ) => Window.NavigateSourceMatchAsync( hit, books );
     }
 
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )

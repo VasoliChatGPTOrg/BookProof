@@ -30,18 +30,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private sealed class SplitHost( StudioWindow window ) : IDocumentSplitHost
+    private sealed class SplitHost( StudioWindow window ) : FeatureHost( window ), IDocumentSplitHost
     {
-        public EditingSession Session => window.Session;
+        public Button CloseButton() => Window.IconCommand( DocumentPaneCommands.Close, DocumentSurfacesText.CloseSecondView, "close" );
 
-        public DocumentViews Views => window.Views;
+        public NativeCodeEditor CreateCodeView( SourceBuffer buffer, Action<Action> releaseWith ) => Window.SecondCodeView( buffer, releaseWith );
 
-        public Button CloseButton() => window.IconCommand( DocumentPaneCommands.Close, DocumentSurfacesText.CloseSecondView, "close" );
+        public DesignTextRenderer RendererFor( BookSide side ) => Window.DesignView.RendererFor( side );
 
-        public NativeCodeEditor CreateCodeView( SourceBuffer buffer, Action<Action> releaseWith ) => window.SecondCodeView( buffer, releaseWith );
-
-        public DesignTextRenderer RendererFor( BookSide side ) => window.DesignView.RendererFor( side );
-
-        public void Refresh() => window.Events.Start( window.RefreshAfterStructureChangeAsync );
+        public void Refresh() => Window.Events.Start( Window.RefreshAfterStructureChangeAsync );
     }
 }

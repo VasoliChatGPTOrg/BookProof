@@ -8,39 +8,35 @@ public sealed partial class StudioWindow
 
     private void RegisterContentsCommands() => StructureEditor.RegisterContents( _commandRouter );
 
-    private sealed class StructureHost( StudioWindow window ) : IEpubStructureHost<Window>
+    private sealed class StructureHost( StudioWindow window ) : FeatureHost( window ), IEpubStructureHost<Window>
     {
-        public EditingSession Session => window.Session;
+        public Window Owner => Window;
 
-        public Window Owner => window;
-
-        public IEpubStructureDialogs<Window> Dialogs => window.Dialogs;
-
-        public bool Closed => window._closed;
+        public IEpubStructureDialogs<Window> Dialogs => Window.Dialogs;
 
         public string ContentsTitle => ControlsText.Contents;
 
         public string BookTitle => UiText.Book;
 
-        public Task<string?> PickResourceAsync( string title, string[] patterns ) => window.PickLiveAsync( title, patterns );
+        public Task<string?> PickResourceAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
-        public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => window.Storage.ReadResourceAsync( file, CancellationToken.None );
+        public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => Window.Storage.ReadResourceAsync( file, CancellationToken.None );
 
         public string? Status
         {
-            get => window.GlobalStatus.Text;
-            set => window.GlobalStatus.Text = value;
+            get => Window.GlobalStatus.Text;
+            set => Window.GlobalStatus.Text = value;
         }
 
         public bool IsExpected( Exception failure ) => CommandFailurePolicy.IsExpected( failure );
 
-        public void Report( Exception failure, string operation, string context ) => window.ShowOperationFailure( failure, operation, context );
+        public void Report( Exception failure, string operation, string context ) => Window.ShowOperationFailure( failure, operation, context );
 
-        public void FollowUp( string command ) => window.TrackStarted( window.RunAfterCurrentCommandAsync( command ) );
+        public void FollowUp( string command ) => Window.TrackStarted( Window.RunAfterCurrentCommandAsync( command ) );
 
-        public Task OpenAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
+        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
 
-        public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();
+        public Task RefreshAsync() => Window.RefreshAfterStructureChangeAsync();
 
         public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )
         {
@@ -49,10 +45,10 @@ public sealed partial class StudioWindow
                 return () => session.SetCoverAsync( choice.Path, null );
             }
 
-            var file = await window.Storage.PickAsync( window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
+            var file = await Window.Storage.PickAsync( Window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
             if ( file is null )
                 return null;
-            var asset = await window.Storage.ReadImageAsync( file, CancellationToken.None );
+            var asset = await Window.Storage.ReadImageAsync( file, CancellationToken.None );
             return () => session.SetCoverAsync( choice.Path, asset );
         }
     }

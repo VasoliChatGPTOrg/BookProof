@@ -20,27 +20,21 @@ public sealed partial class StudioWindow
 
     private ProofingReview ReviewIssues => field ??= new( new ProofingReviewHost( this ), Findings, _runtime.SpellingDictionaries );
 
-    private sealed class ProofingReviewHost( StudioWindow window ) : IProofingReviewHost
+    private sealed class ProofingReviewHost( StudioWindow window ) : FeatureHost( window ), IProofingReviewHost
     {
-        public EditingSession? Current => window._closed ? null : window.Session;
+        public EditingSession? Current => Window._closed ? null : Window.Session;
 
-        public ProofingSession? Participant => window.ActiveProofing;
+        public ProofingSession? Participant => Window.ActiveProofing;
 
-        public string? WorkspaceId => window.CustomTabs.Workspace?.Id;
+        public string? WorkspaceId => Window.CustomTabs.Workspace?.Id;
 
         public string IgnoreAllTitle => UiText.RibbonIgnoreAll;
 
-        public bool Refused( string command ) => window.CommandRefused( command );
+        public bool Known( ProofingDiagnostic finding ) => Window.IsKnownProofingTerm( finding );
 
-        public bool Known( ProofingDiagnostic finding ) => window.IsKnownProofingTerm( finding );
+        public Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding ) => Window.RevealProofingIssueAsync( queue, finding );
 
-        public Task<T> ShowAsync<T>( DialogView dialog ) => DialogViewWindow.ShowAsync<T>( window, dialog );
-
-        public Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding ) => window.RevealProofingIssueAsync( queue, finding );
-
-        public void Report( string message ) => window.GlobalStatus.Text = message;
-
-        public void Refresh() => window.UpdateContentCommands();
+        public void Refresh() => Window.UpdateContentCommands();
     }
 
     private void UpdateProofingFilterContext() => ActiveProofing?.EnterWorkspace( CustomTabs.Workspace?.Id );

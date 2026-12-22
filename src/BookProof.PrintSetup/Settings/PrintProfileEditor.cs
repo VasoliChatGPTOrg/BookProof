@@ -3,6 +3,8 @@ namespace Vipl.BookProof.PrintSetup;
 /// <summary>Applies print commands through the inspector history and binds that history to the current project.</summary>
 public sealed class PrintProfileEditor( PrintSettingsPanel settings, Action<string> report, Action refreshFields, Action refreshRibbon )
 {
+    internal PrintProfile Profile => settings.Profile;
+
     internal PrintSettingStatus StatusOf( string key ) => settings.StatusOf( key );
 
     /// <summary>The steps the font size commands move the print base size by, in points.</summary>

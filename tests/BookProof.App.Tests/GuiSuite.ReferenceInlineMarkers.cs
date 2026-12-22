@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
 
         ChooseInlineLabels( studio, true );
         CheckReferenceLabels( studio, LocatorLabelLines, 4, "The chosen labels were not drawn at their passages" );
-        Check( studio is { ReferenceInlineVisible: true, ReferenceStatusVisible: false } && session.HistoryCount == history, "The choice was not kept apart from the status bar choice or added an Undo step" );
+        Check( ReferenceViewChoices.InlineVisible( session.Project ) && !ReferenceViewChoices.StatusVisible( session.Project ) && session.HistoryCount == history, "The choice was not kept apart from the status bar choice or added an Undo step" );
         Check( ReadingLayout( studio ) == layout, $"Drawing the labels moved text, blocks or the selection: {layout} became {ReadingLayout( studio )}" );
 
         // A draft's offsets are not the committed text: its labels are hidden at once and return when the draft is taken back.
@@ -135,7 +135,7 @@ internal sealed partial class GuiSuite
         Pump( studio.SaveProjectToAsync( chosen ) );
         ChooseInlineLabels( studio, false );
         CheckReferenceLabels( studio, [], 0, "Cleared labels were still drawn" );
-        Check( !studio.ReferenceInlineVisible );
+        Check( !ReferenceViewChoices.InlineVisible( studio.Session.Project ) );
         Pump( studio.LoadProjectLiveAsync( chosen ) );
         Execute( studio, "view-split" );
         CheckReferenceLabels( studio, LocatorLabelLines, 4, "The reopened project did not draw the chosen labels" );

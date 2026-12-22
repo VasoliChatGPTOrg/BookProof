@@ -21,7 +21,7 @@ internal static class CommandBindings
             if ( target != "register" && !target.StartsWith( "Register", StringComparison.Ordinal ) )
                 continue;
             var receiver = Normalize( call.Expression );
-            if ( receiver is "Views.Register" or "window.Views.Register" )
+            if ( receiver is "Views.Register" or "Window.Views.Register" )
                 continue;
             var args = call.ArgumentList.Arguments;
             var key = args.FirstOrDefault()?.Expression switch

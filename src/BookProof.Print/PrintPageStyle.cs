@@ -15,6 +15,9 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     private const string DocumentMarginsKey = "docMargins";
     private const double PointsPerInch = 72;
 
+    /// <summary>The part of every top margin that a binding along the top takes (#416), where no running text can stand.</summary>
+    public long TopGutterMicrometers { get; init; }
+
     /// <summary>The named page of the replacement cover (#593), which always has the profile's margins of a right-hand page.</summary>
     private const string CoverPageName = "bookproof-cover";
 
@@ -24,12 +27,15 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     internal static PrintPageStyle Resolve( PrintProfile profile, PrintAuthorStyle author, ImmutableArray<PrintFinding>.Builder findings )
     {
         var trim = PrintPageSizes.Trim( profile, author );
-        var preset = PrintMargins.Preset( profile ) ?? DefaultPreset( profile, findings );
+        var preset = ( PrintMargins.Preset( profile ) ?? DefaultPreset( profile, findings ) ).On( trim.WidthMicrometers, trim.HeightMicrometers );
         return new( Points( trim.WidthMicrometers ),
             Points( trim.HeightMicrometers ),
             WithinTrim( PrintMargins.ForPage( preset, profile, true ), findings ),
             WithinTrim( PrintMargins.ForPage( preset, profile, false ), findings ),
-            PrintProfiles.Value( profile, DocumentMarginsKey ).Flag );
+            PrintProfiles.Value( profile, DocumentMarginsKey ).Flag )
+        {
+            TopGutterMicrometers = PrintMargins.TopGutter( profile )
+        };
     }
 
     /// <summary>
@@ -58,9 +64,11 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     }
 
     /// <summary>
-    /// The <c>@page</c> rules of the user stylesheet: the engine numbers pages from one, and its odd pages are the right-hand
-    /// ones. The replacement cover (#593) is a named page with the profile's right-hand margins whatever the book's
-    /// <c>@page</c> rules state, and is as high as its text area, so that its image takes exactly one page.
+    /// The page rules of the user stylesheet. The margins of the page are all the space the print puts around the text (#416:
+    /// "exact values"): the eight pixels a browser leaves around the body on a screen are not added to them, and a book that
+    /// states a margin of its body keeps it. The engine numbers pages from one, and its odd pages are the right-hand ones.
+    /// The replacement cover (#593) is a named page with the profile's right-hand margins whatever the book's <c>@page</c>
+    /// rules state, and is as high as its text area, so that its image takes exactly one page.
     /// </summary>
     internal string Css
     {
@@ -68,7 +76,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         {
             var importance = DocumentMarginsWin ? "" : " !important";
             var coverHeight = HeightPoints - Points( OddPage.Top ) - Points( OddPage.Bottom ) - CoverFitAllowancePoints;
-            return $"@page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
+            return $"body {{ margin: 0 }} @page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
                 + $"@page :right {{ {Margins( OddPage, importance )} }} @page :left {{ {Margins( EvenPage, importance )} }} "
                 + $"@page {CoverPageName} {{ {Margins( OddPage, " !important" )} }} .{PrintFlow.CoverPageClass} {{ page: {CoverPageName}; height: {Number( coverHeight )}pt }}";
         }

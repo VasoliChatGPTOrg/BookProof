@@ -4,7 +4,7 @@ namespace Vipl.BookProof.References;
 /// Finds cited passages in the committed revision. The editor may use its source offsets
 /// only while the selected document still displays that revision and the same library.
 /// </summary>
-public sealed class ReferenceUsageNavigation( Func<EditingSession?> currentSession )
+internal sealed class ReferenceUsageNavigation( Func<EditingSession?> currentSession )
 {
     public async Task<string?> ShowAsync( Func<ReferenceUsage, Task<ReferenceLocation?>> choose,
         Func<( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText,

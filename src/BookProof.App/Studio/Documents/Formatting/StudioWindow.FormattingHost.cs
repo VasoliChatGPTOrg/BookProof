@@ -25,96 +25,78 @@ public sealed partial class StudioWindow
         FormattingGallery.StyleActions( style ).Select( action => new CommandDefinition( action.Id, action.Title, FormattingText.Styles ) );
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost
+    private sealed class FormattingHost( StudioWindow window ) : FeatureHost( window ), IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost
     {
-        public LinkedEditors Linked => window.Linked;
+        public IParagraphFields Fields => Window._inspector;
 
-        public IParagraphFields Fields => window._inspector;
-
-        public bool Rendering => window._rendering.Suppressed;
-
-        public bool PdfFocused => window.PdfFocused;
-
-        public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
-
-        public IEnumerable<Control> AlignmentControls => window.AlignmentControls;
+        public IEnumerable<Control> AlignmentControls => Window.AlignmentControls;
 
         public string FormattingHelp => ShellText.ParagraphFormattingValuesHelp;
 
         public string RevisionParagraphRequired => UiText.SelectARevisionParagraphInDesignOrCodeFirst;
 
-        public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
+        public void NavigationChanged( BookSide side ) => Window.NavigationChanged( side, false );
 
-        public void NavigationChanged( BookSide side ) => window.NavigationChanged( side, false );
+        public void UpdateSelectionCommands() => Window.UpdateCommandAvailability( Window._styleSelectionCommands );
 
-        public void StartCommand( string id ) => window.StartCommand( id );
+        public void ShowParagraphIdentity( IElement paragraph, IElement inspected, bool editable ) => Window.ShowParagraphIdentity( paragraph, inspected, editable );
 
-        public void UpdateSelectionCommands() => window.UpdateCommandAvailability( window._styleSelectionCommands );
-
-        public void ShowParagraphIdentity( IElement paragraph, IElement inspected, bool editable ) => window.ShowParagraphIdentity( paragraph, inspected, editable );
-
-        public void ShowStructure( BookSide side, string path, DesignDocument model, IElement inspected ) => window.StructureInspector.Show( side, path, model, inspected );
+        public void ShowStructure( BookSide side, string path, DesignDocument model, IElement inspected ) => Window.StructureInspector.Show( side, path, model, inspected );
 
         public void ShowCharacters( IReadOnlyDictionary<string, string>? characters, Book? book, string? family, string? size ) =>
-            window.FontControls.Show( characters, book, family, size );
+            Window.FontControls.Show( characters, book, family, size );
 
         public void ClearSelection()
         {
-            window.FontControls.Clear();
-            window.ClearParagraphIdentity();
-            window.StructureInspector.Clear();
+            Window.FontControls.Clear();
+            Window.ClearParagraphIdentity();
+            Window.StructureInspector.Clear();
         }
 
-        public Task OpenCssRuleAsync( DocumentLocation location ) => window.TrackStarted( OpenStylesheetRuleAsync( location ) );
+        public Task OpenCssRuleAsync( DocumentLocation location ) => Window.TrackStarted( OpenStylesheetRuleAsync( location ) );
 
         private async Task OpenStylesheetRuleAsync( DocumentLocation location )
         {
             try
             {
-                await window.OpenExplorerLocationAsync( location );
+                await Window.OpenExplorerLocationAsync( location );
             }
             catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
             {
-                window.ShowOperationFailure( error, FormattingText.Stylesheet );
+                Window.ShowOperationFailure( error, FormattingText.Stylesheet );
             }
         }
 
-        public EditingSession Session => window.Session;
+        public bool DesignFocused => !Window.Selections.UsesCode && Window._activeText?.IsKeyboardFocusWithin == true;
 
-        public bool DesignFocused => !window.Selections.UsesCode && window._activeText?.IsKeyboardFocusWithin == true;
+        public void ResumeParagraph( SourceBuffer buffer ) => Window.ResumeContentParagraph( buffer );
 
-        public void ResumeParagraph( SourceBuffer buffer ) => window.ResumeContentParagraph( buffer );
+        public Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request ) => Window.Dialogs.TypographyAsync( Window, request );
 
-        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
+        public Task NavigateAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
 
-        public Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request ) => window.Dialogs.TypographyAsync( window, request );
+        public bool CanChangeDesign => Window.RevisionUnavailable() is null;
 
-        public Task NavigateAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
+        public bool Available( string command ) => Window.CommandUnavailable( command ) is null;
 
-        public DocumentViews Views => window.Views;
+        public Task RunAsync( string command ) => Window.ExecuteAsync( command );
 
-        public bool CanChangeDesign => window.RevisionUnavailable() is null;
+        public void RefreshDesignCommands() => Window.UpdateCommandAvailability( Window._bookDesignCommands );
 
-        public bool Available( string command ) => window.CommandUnavailable( command ) is null;
+        public bool CanApplyStyle => Window.CanApplyNamedStyle();
 
-        public Task RunAsync( string command ) => window.ExecuteAsync( command );
-
-        public void RefreshDesignCommands() => window.UpdateCommandAvailability( window._bookDesignCommands );
-
-        public bool CanApplyStyle => window.CanApplyNamedStyle();
-
-        public Button StyleButton( string id, string title ) => window.Cmd( id, title );
+        public Button StyleButton( string id, string title ) => Window.Cmd( id, title );
 
         public void TrackStyleItem( string id, MenuItem item )
         {
-            window.Track( id, item );
-            if ( window._actionsAttached )
+            Window.Track( id, item );
+            if ( Window._actionsAttached )
             {
-                item.Click += ( _, _ ) => window.StartCommand( id );
+                item.Click += ( _, _ ) => Window.StartCommand( id );
             }
         }
 
-        public void UntrackStyleControl( string id, Control control ) => window.Commands.GetValueOrDefault( id )?.Remove( control );
+        public void UntrackStyleControl( string id, Control control ) => Window.Commands.GetValueOrDefault( id )?.Remove( control );
 
         public IEnumerable<( string Id, string Title )> DesignActions =>
         [
@@ -122,53 +104,45 @@ public sealed partial class StudioWindow
             ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", ShellText.RibbonDelete )
         ];
 
-        public Button ListAction( string id, string title, string icon, Flyout flyout ) => window.GalleryRows.Create( id, title, icon, flyout );
+        public Button ListAction( string id, string title, string icon, Flyout flyout ) => Window.GalleryRows.Create( id, title, icon, flyout );
 
         public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) => RibbonGallery.Create( cards, title, expand, cancel, quick );
-
-        public bool Closed => window._closed;
 
         public string RevisionRequired => ControlsText.OpenARevisionEPUBFirst;
 
         public string SelectedStyleId
         {
-            get => window._selectedStyleId;
-            set => window._selectedStyleId = value;
+            get => Window._selectedStyleId;
+            set => Window._selectedStyleId = value;
         }
 
         public ParagraphSelection? StyleSelection
         {
-            get => window.StyleSelection;
-            set => window.StyleSelection = value;
+            get => Window.StyleSelection;
+            set => Window.StyleSelection = value;
         }
 
-        public string? ActiveRevisionPath => window.State is { ActiveSide: BookSide.Revision, ActivePath: { } path } ? path : null;
+        public string? ActiveRevisionPath => Window.State is { ActiveSide: BookSide.Revision, ActivePath: { } path } ? path : null;
 
-        public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => window._sourceEdits.RunAsync( workflow );
+        public Task RefreshAsync( bool structureChanged ) => structureChanged ? Window.RefreshAfterStructureChangeAsync() : Window.RefreshAfterDraftEditAsync();
 
-        public void Report( string status ) => window.GlobalStatus.Text = status;
+        public Task<string?> PickLibraryAsync( string title ) => Window.PickLiveAsync( title, [ FilePatterns.StyleLibraryPattern ] );
 
-        public Task RefreshAsync( bool structureChanged ) => structureChanged ? window.RefreshAfterStructureChangeAsync() : window.RefreshAfterDraftEditAsync();
-
-        public Task<string?> PickLibraryAsync( string title ) => window.PickLiveAsync( title, [ FilePatterns.StyleLibraryPattern ] );
-
-        public Task<string?> SaveLibraryPathAsync() => window.SaveLivePathAsync( FilePatterns.StyleLibraryFileName, FilePatterns.StyleLibraryPattern );
+        public Task<string?> SaveLibraryPathAsync() => Window.SaveLivePathAsync( FilePatterns.StyleLibraryFileName, FilePatterns.StyleLibraryPattern );
 
         public async Task<string> ReadLibraryAsync( string path, CancellationToken cancellation ) =>
-            Encoding.UTF8.GetString( ( await window.Storage.ReadResourceAsync( path, cancellation ) ).AsSpan() );
+            Encoding.UTF8.GetString( ( await Window.Storage.ReadResourceAsync( path, cancellation ) ).AsSpan() );
 
-        public Task WriteLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, string written ) => window.Writes.WriteFileAsync( FileWrite.StyleLibrary,
+        public Task WriteLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, string written ) => Window.Writes.WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
             {
-                await window.Storage.WriteStyleLibraryAsync( styles, path, window.ProtectedFileInputs() );
-                window.GlobalStatus.Text = written;
+                await Window.Storage.WriteStyleLibraryAsync( styles, path, Window.ProtectedFileInputs() );
+                Window.GlobalStatus.Text = written;
             } );
 
         public IReadOnlyList<ParagraphPropertyCaption> ParagraphProperties => [ .. ParagraphFormattingFields.Select( entry => new ParagraphPropertyCaption( entry.Property, entry.Label ) ) ];
 
-        public bool Refused( string command ) => window.CommandRefused( command );
-
-        public IParagraphDialogTarget CaptureParagraphs() => window.CaptureParagraphDialog();
+        public IParagraphDialogTarget CaptureParagraphs() => Window.CaptureParagraphDialog();
 
         public async Task<bool> TryEditParagraphsAsync( Func<Task> edit )
         {
@@ -179,28 +153,28 @@ public sealed partial class StudioWindow
             }
             catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
             {
-                window.ShowOperationFailure( error, ControlsText.Paragraph, FormattingText.ParagraphChangeCouldNotBeApplied );
+                Window.ShowOperationFailure( error, ControlsText.Paragraph, FormattingText.ParagraphChangeCouldNotBeApplied );
                 return false;
             }
         }
 
         public string? CandidateDesign
         {
-            get => window.Galleries.CandidateDesign;
-            set => window.Galleries.CandidateDesign = value;
+            get => Window.Galleries.CandidateDesign;
+            set => Window.Galleries.CandidateDesign = value;
         }
 
-        public Task<string?> PickDesignAsync() => window.PickLiveAsync( FormattingText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] );
+        public Task<string?> PickDesignAsync() => Window.PickLiveAsync( FormattingText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] );
 
-        public Task<string?> SaveDesignPathAsync( string designName ) => window.SaveLivePathAsync( FilePatterns.BookDesignFileName( designName ), FilePatterns.BookDesignPattern );
+        public Task<string?> SaveDesignPathAsync( string designName ) => Window.SaveLivePathAsync( FilePatterns.BookDesignFileName( designName ), FilePatterns.BookDesignPattern );
 
         public Task<string> ReadDesignAsync( string path, CancellationToken cancellation ) => ReadLibraryAsync( path, cancellation );
 
-        public Task WriteDesignAsync( BookTheme design, string path, string written ) => window.Writes.WriteFileAsync( FileWrite.StyleLibrary,
+        public Task WriteDesignAsync( BookTheme design, string path, string written ) => Window.Writes.WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
             {
-                await window.Storage.WriteBookDesignAsync( design, null, path, window.ProtectedFileInputs() );
-                window.GlobalStatus.Text = written;
+                await Window.Storage.WriteBookDesignAsync( design, null, path, Window.ProtectedFileInputs() );
+                Window.GlobalStatus.Text = written;
             } );
     }
 

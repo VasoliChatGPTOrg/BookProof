@@ -63,6 +63,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     };
 
     private readonly TextBlock _status = Text( "", StudioClasses.Muted );
+    private readonly TextBlock _sheets = Text( "", StudioClasses.Muted );
     private readonly TextBlock _problems = Text( "", StudioClasses.PrintPreviewProblems );
     private readonly TextBlock _message = Text( "", StudioClasses.Muted );
     private readonly List<Task> _loads = [];
@@ -100,14 +101,14 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         _viewport.SizeChanged += ( _, _ ) => ScaleStage();
         // The wheel with Control zooms by the stated steps; without it, the viewport scrolls.
         _viewport.AddHandler( PointerWheelChangedEvent, ZoomByWheel, RoutingStrategies.Tunnel );
-        _message.TextWrapping = _problems.TextWrapping = TextWrapping.Wrap;
+        _message.TextWrapping = _problems.TextWrapping = _sheets.TextWrapping = TextWrapping.Wrap;
         _message.HorizontalAlignment = HorizontalAlignment.Center;
         _message.TextAlignment = TextAlignment.Center;
 
         var footer = new StackPanel
         {
             Classes = { StudioClasses.PrintPreviewStatus },
-            Children = { _status, _problems }
+            Children = { _status, _sheets, _problems }
         };
         var grid = new Grid
         {
@@ -146,6 +147,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     public bool Stale { get; private set; }
 
     public string StatusText => _status.Text ?? "";
+
+    /// <summary>What the shown sheets add to the pages or change about them (#419): their scale, blank positions and a short last signature.</summary>
+    public string SheetText => _sheets.Text ?? "";
 
     public string ProblemText => _problems.Text ?? "";
 
@@ -210,8 +214,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         _showing = true;
         _thumbnails.ItemsSource = null;
         _showing = false;
-        _status.Text = _problems.Text = "";
-        _problems.IsVisible = false;
+        _status.Text = "";
+        Say( _sheets, [] );
+        Say( _problems, [] );
         ShowText( text );
         ViewChanged?.Invoke();
     }
@@ -528,16 +533,16 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         if ( Artifacts is not { } artifacts || Plan is not { } plan || plan.UnitCount( View.Surface ) == 0 || artifacts.Pdf( View.Surface ).IsDefaultOrEmpty )
         {
             _status.Text = Stale ? PrintSetupText.PrintPreviewUpdating : "";
-            _problems.Text = "";
-            _problems.IsVisible = false;
+            Say( _sheets, [] );
+            Say( _problems, [] );
             return;
         }
 
         if ( PartialPreview )
         {
             _status.Text = PrintSetupText.PrintPreviewPartial;
-            _problems.Text = "";
-            _problems.IsVisible = false;
+            Say( _sheets, [] );
+            Say( _problems, [] );
             return;
         }
 
@@ -547,6 +552,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         {
             place, scale, ComparisonStatus( artifacts ), Stale ? PrintSetupText.PrintPreviewUpdating : null
         }.OfType<string>() );
+        Say( _sheets, View.Surface == PrintPreviewSurface.Sheets ? PrintProblemText.SheetFacts( artifacts ) : [] );
 
         List<string> problems =
         [
@@ -580,9 +586,15 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             problems.Add( ControlsText.Format( PrintSetupText.PrintPreviewFindings, artifacts.Findings.Length ) );
         }
 
-        _problems.Text = string.Join( " ", problems );
-        _problems.IsVisible = problems.Count > 0;
+        Say( _problems, problems );
         ToolTip.SetTip( _problems, artifacts.Findings.IsEmpty ? null : string.Join( Environment.NewLine, artifacts.Findings ) );
+    }
+
+    /// <summary>Shows the sentences on a line of the footer, which takes no room while there is nothing to say.</summary>
+    private static void Say( TextBlock line, IEnumerable<string> sentences )
+    {
+        line.Text = string.Join( " ", sentences );
+        line.IsVisible = line.Text.Length > 0;
     }
 
     /// <summary>What the comparison finds: how many pages differ in all, and whether the units shown differ; null while the view does not compare.</summary>

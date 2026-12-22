@@ -32,18 +32,12 @@ public sealed partial class StudioWindow
 
     private string? SplitScrollingUnavailable() => PdfFocused || State.ActivePath is not { } path || !Linked.HasSplit( State.ActiveSide, path ) ? UiText.UseSplitInABookSourceToLinkIts : null;
 
-    private sealed class LinkedHost( StudioWindow window ) : ILinkedEditorHost
+    private sealed class LinkedHost( StudioWindow window ) : FeatureHost( window ), ILinkedEditorHost
     {
-        public EditingSession Session => window.Session;
+        public SuppressionScope Restoring => Window._restoringLocations;
 
-        public DocumentViews Views => window.Views;
-
-        public bool Rendering => window._rendering.Suppressed;
-
-        public SuppressionScope Restoring => window._restoringLocations;
-
-        public bool ScrollBlocked => window._capturingWorkspaceReading.Suppressed || window._closed || window.FileWriteInProgress || window.PdfFocused ||
-            !window.SelectedChangeTask.IsCompleted && window._changeNavigator?.IsRunning == true;
+        public bool ScrollBlocked => Window._capturingWorkspaceReading.Suppressed || Window._closed || Window.FileWriteInProgress || Window.PdfFocused ||
+            !Window.SelectedChangeTask.IsCompleted && Window._changeNavigator?.IsRunning == true;
 
         public ( int Anchor, int Active ) Capture( TextEditor editor )
         {
@@ -53,25 +47,25 @@ public sealed partial class StudioWindow
 
         public void Restore( TextEditor editor, int anchor, int active ) => new SourceSelection( anchor, active ).Restore( editor );
 
-        public void Reveal( TextEditor editor ) => window.CodeView.Tools.GetValueOrDefault( editor )?.Features.Reveal( editor.SelectionStart, editor.SelectionLength );
+        public void Reveal( TextEditor editor ) => Window.CodeView.Tools.GetValueOrDefault( editor )?.Features.Reveal( editor.SelectionStart, editor.SelectionLength );
 
-        public void Layout() => window.UpdateLayout();
+        public void Layout() => Window.UpdateLayout();
 
         public void RefreshSelection()
         {
-            window.UpdateStyleInspector();
-            window.UpdateDocumentStatus();
+            Window.UpdateStyleInspector();
+            Window.UpdateDocumentStatus();
         }
 
         public void Moved( BookSide side, bool code )
         {
             if ( code )
             {
-                window.Positions.SuppressCaretViewportReads( side );
+                Window.Positions.SuppressCaretViewportReads( side );
             }
-            window.NavigationChanged( side, false );
+            Window.NavigationChanged( side, false );
         }
 
-        public void Store( ReadingPosition reading, EditorView renderer, bool logical ) => DocumentViewport.Store( window.State, reading, renderer, logical );
+        public void Store( ReadingPosition reading, EditorView renderer, bool logical ) => DocumentViewport.Store( Window.State, reading, renderer, logical );
     }
 }

@@ -6,65 +6,51 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private sealed class ProofingSettingsHost( StudioWindow window ) : IProofingSettingsHost
+    private sealed class ProofingSettingsHost( StudioWindow window ) : FeatureHost( window ), IProofingSettingsHost
     {
-        public EditingSession Session => window.Session;
+        public ProofingResults Results => Window.ProofingChecks;
 
-        public ProofingResults Results => window.ProofingChecks;
-
-        public PersonalProofingDictionary Personal => window._runtime.PersonalDictionary;
-
-        public bool Closed => window._closed;
-
-        public bool Writing => window.FileWriteInProgress;
+        public PersonalProofingDictionary Personal => Window._runtime.PersonalDictionary;
 
         public string ContextChanged => FormattingText.TypographyContextChanged;
 
-        public void Report( string status ) => window.GlobalStatus.Text = status;
+        public ProofingProject? CaptureProject() => Window.ActiveProofing?.CaptureProject();
 
-        public ProofingProject? CaptureProject() => window.ActiveProofing?.CaptureProject();
+        public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) => Window.Selections.ReadRevision( book, path );
 
-        public bool Refused( string command ) => window.CommandRefused( command );
-
-        public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) => window.Selections.ReadRevision( book, path );
-
-        public Task RunAsync( Func<LatestOperation.Ticket, Task> operation ) => window._sourceEdits.RunAsync( operation );
-
-        public Task WithSelectionAsync( string command, ProofingTermAction action ) => window.ContentEdits.RunDialogAsync( command,
+        public Task WithSelectionAsync( string command, ProofingTermAction action ) => Window.ContentEdits.RunDialogAsync( command,
             ( context, work ) =>
         {
             var input = context.Selection;
             var fallback = input.Source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
             return action( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback,
-                () => work.IsCurrent && window.ContentEdits.IsCurrent( context ), work.Token );
+                () => work.IsCurrent && Window.ContentEdits.IsCurrent( context ), work.Token );
         } );
 
-        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
-
         public Task<string?> PickImportAsync( bool autocorrect ) =>
-            window.PickLiveAsync( ControlsText.RibbonImport, [ autocorrect ? FilePatterns.AutocorrectListPattern : FilePatterns.ProofingDictionaryPattern ] );
+            Window.PickLiveAsync( ControlsText.RibbonImport, [ autocorrect ? FilePatterns.AutocorrectListPattern : FilePatterns.ProofingDictionaryPattern ] );
 
-        public Task<ImmutableArray<byte>> ReadAsync( string path, CancellationToken token ) => window.Storage.ReadResourceAsync( path, token );
+        public Task<ImmutableArray<byte>> ReadAsync( string path, CancellationToken token ) => Window.Storage.ReadResourceAsync( path, token );
 
-        public Task<string?> SavePathAsync( string name ) => window.SaveLivePathAsync( name, FilePatterns.ProofingDictionaryPattern );
+        public Task<string?> SavePathAsync( string name ) => Window.SaveLivePathAsync( name, FilePatterns.ProofingDictionaryPattern );
 
         public Task ExportAsync( string path, string language, IReadOnlyList<ProofingTerm> terms )
         {
-            var protectedPaths = window.ProtectedFileInputs().Append( Personal.SettingsPath );
-            return window.Writes.WriteFileAsync( FileWrite.ProofingDictionary,
+            var protectedPaths = Window.ProtectedFileInputs().Append( Personal.SettingsPath );
+            return Window.Writes.WriteFileAsync( FileWrite.ProofingDictionary,
                 async () =>
                 {
-                    await window.Storage.WriteProofingDictionaryAsync( path, language, terms, protectedPaths );
+                    await Window.Storage.WriteProofingDictionaryAsync( path, language, terms, protectedPaths );
                     Report( UiText.Format( ProofingText.ProofingDictionaryExported, Path.GetFileName( path ) ) );
                 } );
         }
 
-        public Task RevealAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
+        public Task RevealAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
 
-        public void Refresh() => window.UpdateContentCommands();
+        public void Refresh() => Window.UpdateContentCommands();
 
-        public void ResetScope() => window._proofingScopes.Reset();
+        public void ResetScope() => Window._proofingScopes.Reset();
 
-        public void ClearQueue() => window.ClearProofingQueue();
+        public void ClearQueue() => Window.ClearProofingQueue();
     }
 }

@@ -32,30 +32,24 @@ public sealed partial class StudioWindow
 
     private ProofingReplacements ReplacementActions => field ??= new( new ProofingReplacementHost( this ), Findings );
 
-    private sealed class ProofingReplacementHost( StudioWindow window ) : IProofingReplacementHost
+    private sealed class ProofingReplacementHost( StudioWindow window ) : FeatureHost( window ), IProofingReplacementHost
     {
-        public EditingSession? Current => window._closed ? null : window.Session;
+        public EditingSession? Current => Window._closed ? null : Window.Session;
 
-        public ProofingQueue? Queue => window.CurrentProofingQueue;
+        public ProofingQueue? Queue => Window.CurrentProofingQueue;
 
-        public ProofingDiagnostic? Active => window.ActiveProofingIssue;
+        public ProofingDiagnostic? Active => Window.ActiveProofingIssue;
 
-        public bool Ready => window.ProofingCorrectionPaneUnavailable() is null;
+        public bool Ready => Window.ProofingCorrectionPaneUnavailable() is null;
 
-        public bool Refused( string command ) => window.CommandRefused( command );
+        public string? Replacement( ProofingDiagnostic finding ) => Window.ChosenProofingReplacement( finding );
 
-        public string? Replacement( ProofingDiagnostic finding ) => window.ChosenProofingReplacement( finding );
-
-        public ImmutableArray<ProofingDiagnostic> Visible() => window.ReviewIssues.Rows.Unresolved;
-
-        public Task<T> ShowAsync<T>( DialogView dialog ) => DialogViewWindow.ShowAsync<T>( window, dialog );
-
-        public void Report( string text ) => window.GlobalStatus.Text = text;
+        public ImmutableArray<ProofingDiagnostic> Visible() => Window.ReviewIssues.Rows.Unresolved;
 
         public void Publish( FindingsRun run, ProofingScope scope, ProofingQueue previous, ProofingDiagnostic[] findings,
             IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> resolved ) =>
-            window.ProofingChecks.Publish( run, scope, previous.Settings, findings, providers: previous.Providers, resolved: resolved );
+            Window.ProofingChecks.Publish( run, scope, previous.Settings, findings, providers: previous.Providers, resolved: resolved );
 
-        public Task RefreshAsync() => window.RefreshAfterDraftEditAsync();
+        public Task RefreshAsync() => Window.RefreshAfterDraftEditAsync();
     }
 }

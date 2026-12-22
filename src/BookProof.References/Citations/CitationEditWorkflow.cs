@@ -4,10 +4,10 @@ namespace Vipl.BookProof.References;
 public sealed record CitationSourceRange( SourceBuffer Buffer, string Text, int Anchor, int Active );
 
 /// <summary>A citation change may also need a new source selection if it inserted text or a block ID.</summary>
-public sealed record CitationEditResult( string Message, SourceStructureResult? Source = null, bool Changed = true );
+internal sealed record CitationEditResult( string Message, SourceStructureResult? Source = null, bool Changed = true );
 
 /// <summary>Resolves and applies a dialog choice only in the revision and library that supplied it.</summary>
-public sealed class CitationEditWorkflow( Func<EditingSession?> current )
+internal sealed class CitationEditWorkflow( Func<EditingSession?> current )
 {
     public async Task<CitationEditResult?> InsertAsync( CitationSourceRange input, Func<CitationInsertionContext, Task<CitationInsertChoice?>> choose, CancellationToken ct )
     {

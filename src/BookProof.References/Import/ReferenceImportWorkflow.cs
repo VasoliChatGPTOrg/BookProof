@@ -1,10 +1,10 @@
 namespace Vipl.BookProof.References;
 
 /// <summary>Only a committed import supplies a destination and count for the current window.</summary>
-public readonly record struct ReferenceImportResult( ReferenceImportScope Destination, int Count );
+internal readonly record struct ReferenceImportResult( ReferenceImportScope Destination, int Count );
 
 /// <summary>Keep file selection, parsing and preview in the book that requested the import.</summary>
-public sealed class ReferenceImportWorkflow( Func<EditingSession?> currentSession, LocalReferenceLibrary device )
+internal sealed class ReferenceImportWorkflow( Func<EditingSession?> currentSession, LocalReferenceLibrary device )
 {
     public async Task<ReferenceImportResult?> RunAsync( Func<ImmutableArray<string>, Task<string?>> pick,
         Func<string, CancellationToken, Task<ImmutableArray<byte>>> read,

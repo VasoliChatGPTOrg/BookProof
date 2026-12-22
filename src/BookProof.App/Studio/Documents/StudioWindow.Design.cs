@@ -13,102 +13,76 @@ public sealed partial class StudioWindow
 
     private DocumentPanes Panes => field ??= new( SurfaceHost, SplitView, DesignView );
 
-    private sealed class DesignSurfaceHost( StudioWindow window ) : IDesignSurfaceHost, ISplitSurfaceHost, IDocumentPaneHost
+    private sealed class DesignSurfaceHost( StudioWindow window ) : FeatureHost( window ), IDesignSurfaceHost, ISplitSurfaceHost, IDocumentPaneHost
     {
-        public bool PdfFocused => window.PdfFocused;
-
         public string Caption( string key ) => UiText.Lookup( key );
 
-        public bool Enabled( string id ) => window.CommandUnavailable( id ) is null;
+        public bool Enabled( string id ) => Window.CommandUnavailable( id ) is null;
 
-        public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
+        public Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views ) => Window.WithFloatingDocument( buffers, views );
 
-        public Button Command( string id, string label, string icon ) => window.Cmd( id, label, icon );
+        public void EndReveal( BookSide side ) => Window.Positions.EndReveal( side );
 
-        public Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views ) => window.WithFloatingDocument( buffers, views );
+        public int DraftPreviewMilliseconds => Window.Options.Timing.DraftPreviewMilliseconds;
 
-        public void CancelChangeNavigation() => window.CancelChangeNavigation();
-
-        public void EndReveal( BookSide side ) => window.Positions.EndReveal( side );
-
-        public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
-
-        public int DraftPreviewMilliseconds => window.Options.Timing.DraftPreviewMilliseconds;
-
-        public Control CodeEditor( SourceBuffer buffer ) => window.CodeView.Render( buffer );
+        public Control CodeEditor( SourceBuffer buffer ) => Window.CodeView.Render( buffer );
 
 #if BOOKPROOF_REFERENCES
-        IReadOnlyList<SourceMark> IDesignSurfaceHost.SourceMarks( SourceBuffer buffer ) => window.ReferenceMarks( buffer );
+        IReadOnlyList<SourceMark> IDesignSurfaceHost.SourceMarks( SourceBuffer buffer ) => Window.ReferenceMarks.In( buffer );
 #endif
 
-        public TextBlock CodeBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer );
+        public TextBlock CodeBoundary( SourceBuffer buffer ) => Window.Panes.ResourceBoundary( buffer );
 
-        public Border CodePane( string path, Control content ) => window.Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
+        public Border CodePane( string path, Control content ) => Window.Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
 
-        public Border DesignPane( bool isReadOnly, Control content ) => window.Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, isReadOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
+        public Border DesignPane( bool isReadOnly, Control content ) => Window.Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, isReadOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
 
-        public void UpdateLayout() => window.UpdateLayout();
+        public Control Theme => Window;
 
-        public Control Theme => window;
+        public ReadingPreferences Reading => Window._runtime.Reading.Current;
 
-        public EditingSession Session => window.Session;
+        public Comparison? LiveComparison => Window.LiveComparison;
 
-        public DocumentViews Views => window.Views;
+        public UniformComparison? ActiveUniformComparison => Window.ActiveUniformComparison;
 
-        public EventWork Events => window.Events;
+        public DesignInkController InkInput => Window.InkInput;
 
-        public ReadingPreferences Reading => window._runtime.Reading.Current;
+        public DesignRangeController DesignRanges => Window.DesignRanges;
 
-        public Comparison? LiveComparison => window.LiveComparison;
+        public int VirtualizationThreshold => Window.Options.Design.VirtualizationThreshold;
 
-        public UniformComparison? ActiveUniformComparison => window.ActiveUniformComparison;
+        public double OverscanViewports => Window.Options.Design.OverscanViewports;
 
-        public LinkedEditors Linked => window.Linked;
-
-        public DesignInkController InkInput => window.InkInput;
-
-        public DesignRangeController DesignRanges => window.DesignRanges;
-
-        public int VirtualizationThreshold => window.Options.Design.VirtualizationThreshold;
-
-        public double OverscanViewports => window.Options.Design.OverscanViewports;
-
-        public bool Closed => window._closed;
-
-        public bool Rendering => window._rendering.Suppressed;
-
-        public bool RestoringLocations => window._restoringLocations.Suppressed;
+        public bool RestoringLocations => Window._restoringLocations.Suppressed;
 
         public string CopyShortcut => ShortcutConvention.Current.Describe( Key.C, ShortcutKeys.Command );
 
-        public void QueueUniformComparisonWidth() => window.QueueUniformComparisonWidth();
+        public void QueueUniformComparisonWidth() => Window.QueueUniformComparisonWidth();
 
-        public void QueueViewportReading( BookSide side, EditorView renderer ) => window.QueueViewportReading( side, renderer );
+        public void QueueViewportReading( BookSide side, EditorView renderer ) => Window.QueueViewportReading( side, renderer );
 
-        public void AttachTouchZoom( Control surface ) => window.AttachTouchZoom( surface );
+        public void AttachTouchZoom( Control surface ) => Window.AttachTouchZoom( surface );
 
-        public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => window.ActivateRenderedSubview( side, path, renderer );
+        public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => Window.ActivateRenderedSubview( side, path, renderer );
 
-        public TextBlock ResourceBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer, design: true );
+        public TextBlock ResourceBoundary( SourceBuffer buffer ) => Window.Panes.ResourceBoundary( buffer, design: true );
 
-        public Task SetActiveEditorAsync( EditorView editor ) => window.SetActiveEditorAsync( editor );
+        public Task SetActiveEditorAsync( EditorView editor ) => Window.SetActiveEditorAsync( editor );
 
-        public void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer ) => window.NavigateToBookLocation( location, buffer );
+        public void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer ) => Window.NavigateToBookLocation( location, buffer );
 
-        public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
+        public void SelectParagraph( SourceBuffer buffer, int index ) => Window.SelectParagraph( buffer, index );
 
-        public void SelectParagraph( SourceBuffer buffer, int index ) => window.SelectParagraph( buffer, index );
+        public void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer ) => Window.DraftHistory.Attach( control, buffer, renderer );
 
-        public void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer ) => window.DraftHistory.Attach( control, buffer, renderer );
+        public void AttachAutocorrect( DesignParagraphTextBox editor, SourceBuffer buffer, IElement element ) => Window.AttachDesignAutocorrect( editor, buffer, () => EffectiveLanguage( element ) );
 
-        public void AttachAutocorrect( DesignParagraphTextBox editor, SourceBuffer buffer, IElement element ) => window.AttachDesignAutocorrect( editor, buffer, () => EffectiveLanguage( element ) );
+        public void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer ) => Window.AttachDesignDraftMenu( edit, buffer );
 
-        public void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer ) => window.AttachDesignDraftMenu( edit, buffer );
+        public void AttachDesignParagraphKeys( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element ) => Window.AttachDesignParagraphKeys( editor, document, element );
 
-        public void AttachDesignParagraphKeys( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element ) => window.AttachDesignParagraphKeys( editor, document, element );
+        public void ActivateEditor( TextBox editor ) => Window._activeText = editor;
 
-        public void ActivateEditor( TextBox editor ) => window._activeText = editor;
-
-        public void ShowStatus( string message ) => window.DocumentStatus.Text = message;
+        void IDesignSurfaceHost.ShowStatus( string message ) => Window.DocumentStatus.Text = message;
     }
 }

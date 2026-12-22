@@ -4,7 +4,7 @@ namespace Vipl.BookProof.References;
 /// Shows the chosen edition matches in their own panes (#609). The shell supplies live pane state and selection operations.
 /// A changed mapping invalidates the comparison as a whole. A hidden pane or a local draft affects only its own source.
 /// </summary>
-public sealed class EditionComparisonNavigation( EditingSession session,
+internal sealed class EditionComparisonNavigation( EditingSession session,
     Func<bool> isCurrent,
     Func<BookSide, bool> isVisible,
     Action<SourceBuffer, int, int> select,

@@ -39,6 +39,8 @@ internal sealed partial class GuiSuite
         CaptureEditionComparison();
         CapturePrintPageSetup();
         CapturePrintColumns();
+        CapturePrintMargins();
+        CapturePrintMarginGallery();
         CaptureTransformRules();
         CaptureTextNormalization();
         CaptureOcrHeuristics();
@@ -50,6 +52,7 @@ internal sealed partial class GuiSuite
         CapturePrintCoverPreview();
         CapturePrintPageMap();
         CapturePrintCollectedNotes();
+        CapturePrintFittedSheets();
         CapturePrintComparison();
         CaptureProofingFindings();
         CaptureAccessibilityProblems();
@@ -144,6 +147,49 @@ internal sealed partial class GuiSuite
             studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup );
             studio.PrintSettings.PaperPickerOf( "paper" )!.Root.BringIntoView();
         } );
+
+    // Issue #416 ("make user presets editable"; "preview diagrams and actual page screenshots"): the margins of the inspector as
+    // custom inside and outside edges beside the page whose text area they set, rendered for review in every theme.
+    private void CapturePrintMargins() => CapturePrintInspector( "The print inspector's margin presets and editable edges render beside the page they set in each application theme",
+        "print-margin-picker",
+        studio =>
+        {
+            Execute( studio, "print-margins" );
+            StatePrint( studio, ( PrintMargins.SettingKey, PrintSettingValue.Of( PrintMargins.Custom( 20_000, 30_000, 25_000, 15_000, true ) ) ) );
+        },
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup, PrintMargins.SettingKey, false );
+            CheckPrintFieldLabelsFit( studio, PrintSettingCategory.PageSetup );
+        } );
+
+    // Issue #416 ("visual diagrams, exact values, current selection"): the V17 margin menu, opened from the ribbon, rendered in
+    // every theme and once from the folded group of a narrow window.
+    private void CapturePrintMarginGallery() => Test( "The ribbon's margin presets render with their sketches and exact edges in each application theme and in a narrow window",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Margin captures need a capture report." );
+        var studio = OpenDemoDesign();
+        Execute( studio, "workspace-print" );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            Capture( theme, 1440 );
+        }
+
+        Capture( "narrow", 480 );
+        studio.CloseTestSession();
+        return;
+
+        void Capture( string name, double width )
+        {
+            ResizeStudio( studio, width );
+            SettlePrintPreview( studio );
+            var popup = TopLevel.GetTopLevel( OpenPrintMargins( studio ) )!;
+            report.Add( popup, "print-margin-presets-" + name, "popup-or-dialog", StudioAppearance.Current.ToString().ToLowerInvariant() );
+            studio.Commands[ "print-margins" ].OfType<SplitButton>().Last().Flyout!.Hide();
+            Dispatcher.UIThread.RunJobs();
+        }
+    } );
 
     // Issue #444 (findings in the inspector): the list of a profile's refused values and unknown fields, with a refused
     // value selected and its field showing the value it refused, is rendered for review in every theme.
@@ -303,6 +349,25 @@ internal sealed partial class GuiSuite
         report.Add( studio, "print-compare-facing-light-normal", "panel", "light" );
         studio.CloseTestSession();
     } );
+
+    // Issue #419 ("actual size/fit policy"; "actual preview evidence"): the sheet view of a signature whose A5 pages are set to
+    // fit landscape A4, with the line that states their scale and the short last signature, beside the inspector field that
+    // sets it, rendered for review in every theme.
+    private void CapturePrintFittedSheets() => CapturePrintInspector( "The print sheet view with pages set to fit their sheet states their scale beside the inspector's field in each application theme",
+        "print-fitted-sheets",
+        studio =>
+        {
+            StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ), ( "imposition", PrintSettingValue.Of( "signature-16" ) ), ( "sheetScale", PrintSettingValue.Of( "fit" ) ) );
+            SelectRibbonPage( studio, StudioRibbonTab.PrintOutput );
+            Execute( studio, "print-sheet-settings", "print-view-sheet" );
+        },
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.SheetAndBinding, "sheetScale", false );
+            CheckPrintFieldLabelsFit( studio, PrintSettingCategory.SheetAndBinding );
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.ShownUnits.Count > 0 && studio.PrintPreview.SheetText.Length > 0, "The fitted sheets capture shows no sheet or does not state its scale: " + studio.PrintPreview.Message );
+        } );
 
     /// <summary>
     /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>
