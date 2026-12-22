@@ -18,8 +18,9 @@ public readonly record struct PrintGenericFont( string Keyword, string Family, b
 /// sizes are rescaled to it by <see cref="Scale"/>; preserved, they stay as the book states them.</item>
 /// <item>The body font is followed by the default generic family, so text the font has no glyphs for and a font that is
 /// not installed fall back within the same kind of face.</item>
-/// <item>Shaping ligatures switched off are a declaration; Unicode ligature characters are text, and
-/// <see cref="DecomposesLigatures"/> asks the layout to print their letters instead, without changing the book.</item>
+/// <item>Shaping ligatures switched off are a declaration, and <see cref="PrintStylePolicy"/> takes those a book asks for by
+/// tag out of its styles (#688); Unicode ligature characters are text, and <see cref="DecomposesLigatures"/> asks the layout
+/// to print their letters instead, without changing the book.</item>
 /// <item>The engine always embeds the fonts a PDF uses, as subsets. A profile that switches embedding or subsetting off
 /// asks for something the engine cannot do, and <see cref="EmbeddingNotAdjustable"/> reports it.</item>
 /// </list>
@@ -39,7 +40,13 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
     private const string FontKey = "font", SizeKey = "size", PreserveSizeKey = "preserveSize", SizeScaleKey = "sizeMap", FallbackKey = "fallback", MonoSizeKey = "monoSize";
     private const string EmbedFamilyKey = "embedFamily", EmbedAllKey = "embedAll", SubsetKey = "subsetFonts", UnicodeLigaturesKey = "keepLigatures", ShapingLigaturesKey = "fontLigatures";
 
-    private const string PointUnit = "pt", Everything = "*", FontVariantLigatures = "font-variant-ligatures", NoLigatures = "none";
+    private const string PointUnit = "pt", Everything = "*", FontVariantLigatures = "font-variant-ligatures", NoLigatures = "none", NoFeatures = "normal";
+
+    /// <summary>The names of the property that states the features of a font by their tags; the engine reads the prefixed ones as the same property.</summary>
+    private static readonly ImmutableArray<string> FeatureProperties = [ "font-feature-settings", "-webkit-font-feature-settings", "-moz-font-feature-settings" ];
+
+    /// <summary>The features <c>font-variant-ligatures: none</c> switches off. Required ligatures are not among them, because some scripts cannot be read without.</summary>
+    private static readonly ImmutableArray<string> LigatureFeatures = [ "liga", "clig", "dlig", "hlig", "calt" ];
 
     /// <summary>The legacy sizes from 1 to 7 start at <c>x-small</c>, the second keyword, and 3 is <c>medium</c>.</summary>
     private const int LegacySizeKeywordOffset = 1, LegacyMediumSize = 3, LegacyLargestSize = 7;
@@ -134,6 +141,25 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
         {
             LegacySizeCss = LegacySizes( scale )
         };
+    }
+
+    /// <summary>Whether the profile keeps the ligatures and contextual forms the fonts bring.</summary>
+    internal static bool KeepsShapingLigatures( PrintProfile profile ) => PrintProfiles.Value( profile, ShapingLigaturesKey ).Flag;
+
+    /// <summary>
+    /// Issue #688: the value of a declaration of the book without the ligatures it asks for by tag, or null for any other declaration. CSS applies
+    /// <c>font-feature-settings</c> after <c>font-variant-ligatures</c>, important or not (CSS Fonts 4, section 7.2), so a profile that switches shaping
+    /// ligatures off has to take these out of the book's own settings.
+    /// </summary>
+    internal static string? WithoutLigatureFeatures( string property, string value )
+    {
+        if ( !FeatureProperties.Contains( property ) )
+            return null;
+        string[] stated = [ .. InlineStyle.SplitTopLevel( value, ',' ) ];
+        string[] kept = [ .. stated.Where( setting => !LigatureFeatures.Any( tag => setting.StartsWith( $"\"{tag}\"", StringComparison.Ordinal ) || setting.StartsWith( $"'{tag}'", StringComparison.Ordinal ) ) ) ];
+        if ( kept.Length == stated.Length )
+            return null;
+        return kept.Length > 0 ? string.Join( ", ", kept ) : NoFeatures;
     }
 
     /// <summary>The rules that size the legacy <c>font</c> element by its <c>size</c> attribute, one rule for each size it can stand for.</summary>

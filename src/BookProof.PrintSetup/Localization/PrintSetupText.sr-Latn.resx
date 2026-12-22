@@ -702,6 +702,9 @@
   <data name="PrintCompareShownSame" xml:space="preserve">
     <value>prikazane strane su iste</value>
   </data>
+  <data name="PrintCompareUnitDiffers" xml:space="preserve">
+    <value>{0}, razlikuje se</value>
+  </data>
   <data name="PrintCoverEmbedded" xml:space="preserve">
     <value>Ugrađena korica · {0}</value>
   </data>
@@ -1031,6 +1034,15 @@
   </data>
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Profil knjige</value>
+  </data>
+  <data name="PrintProfileImportMetadata" xml:space="preserve">
+    <value>Uvezi metapodatke iz OPF datoteke…</value>
+  </data>
+  <data name="PrintProfileMetadataImported" xml:space="preserve">
+    <value>Metapodaci za štampu uvezeni iz {0}: {1}.</value>
+  </data>
+  <data name="PrintProfileMetadataNotUsable" xml:space="preserve">
+    <value>Štampa ne može da koristi vrednost polja: {0}.</value>
   </data>
   <data name="PrintSettingAlign" xml:space="preserve">
     <value>Poravnanje</value>

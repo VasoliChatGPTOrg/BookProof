@@ -144,6 +144,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintSettingComputedPreview();
         PrintProfileChangeNotification();
         PrintCoverInspector();
+        PrintMetadataFileImport();
         PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
         PendingTypingCompletion();

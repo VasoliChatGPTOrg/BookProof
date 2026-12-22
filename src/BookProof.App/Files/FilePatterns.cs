@@ -37,6 +37,8 @@ internal static class FilePatterns
 
     internal static string PrintProfilePattern { get; } = Pattern( PrintProfileFile.FileExtension );
 
+    internal static string PackagePattern { get; } = Pattern( EpubFormat.PackageExtension );
+
     internal static string AutomationPlanPattern { get; } = Pattern( AutomationPlanFile.FileExtension );
 
     internal const string AutomationPlanFileName = "BookProof-automation" + AutomationPlanFile.FileExtension;

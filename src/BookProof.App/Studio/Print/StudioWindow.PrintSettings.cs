@@ -92,8 +92,11 @@ public sealed partial class StudioWindow
         PrintSettings.Reveal( category, key );
     }
 
-    private PrintProfileMenu ProfileMenu => field ??= new( KeptPrintProfiles, preset => ProfileEditor.UsePreset( preset ),
-        () => _ = ImportPrintProfileAsync(), () => Events.Start( Printing.EmbedPrintCoverAsync ) );
+    private PrintProfileMenu ProfileMenu => field ??= new( KeptPrintProfiles,
+        preset => ProfileEditor.UsePreset( preset ),
+        () => _ = ImportPrintProfileAsync(),
+        () => Events.Start( Printing.ImportPrintMetadataAsync ),
+        () => Events.Start( Printing.EmbedPrintCoverAsync ) );
 
     internal IReadOnlyList<( string Label, Action Run )> PrintProfileChoices() => ProfileMenu.Choices();
 

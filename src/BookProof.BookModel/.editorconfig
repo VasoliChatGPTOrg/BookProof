@@ -1,0 +1,6 @@
+# What this module needs on top of the shared settings at the root of the repository.
+
+# The EPUB specification derives the key of an obfuscated font from the SHA-1 of the package identifier (EPUB 3.3, section
+# 4.4.3). It hides nothing and signs nothing; any other hash would leave the fonts of the book unreadable (#688).
+[Fonts/ObfuscatedFonts.cs]
+dotnet_diagnostic.CA5350.severity = none

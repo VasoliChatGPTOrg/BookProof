@@ -25,13 +25,10 @@ option lives in BookProof; it does not claim that a setting reproduces Calibre's
 | Class | Meaning | Options |
 | --- | --- | --- |
 | Direct | A BookProof setting has the same meaning, possibly with another default or unit. | 75 |
-| Adapted | The capability exists in another form: a named choice, a safe token, a declarative map or points instead of pixels. | 23 |
+| Adapted | The capability exists in another form: a named choice, a safe token, a declarative map, a one-time command or points instead of pixels. | 24 |
 | Superseded | A broader BookProof feature replaces the option. | 13 |
 | Not applicable | The option has no effect in EPUB→PDF conversion. | 1 |
-| Gap | No BookProof setting or feature covers the option. | 1 |
-
-**Gap.** `--read-metadata-from-opf`: no setting imports an OPF file into the output-only metadata overrides,
-although #427 lists OPF import under Book Matter. It needs its own follow-up.
+| Gap | No BookProof setting or feature covers the option. | 0 |
 
 **Not applied in BookProof.** `range`, `rangeCustom` and `copies` are registered but marked not applied; #418
 owns them. No Calibre EPUB→PDF option maps to them.
@@ -89,7 +86,7 @@ owns them. No Calibre EPUB→PDF option maps to them.
 | `--insert-metadata` | 647 | `false` | `metaPage` (`false`) | print-metadata-page | Direct |  |
 | `--smarten-punctuation` | 657 | `false` | `punctuation` (`preserve`) | print-punctuation | Adapted | `punctuation = smart-punctuation`. |
 | `--unsmarten-punctuation` | 665 | `false` | `punctuation` (`preserve`) | print-punctuation | Adapted | `punctuation = plain-punctuation`; one choice, so the two cannot conflict. |
-| `--read-metadata-from-opf` | 671 | — | — | — | Gap | No setting imports an OPF file into the metadata overrides. #427 lists "OPF import"; not implemented. |
+| `--read-metadata-from-opf` | 671 | — | the `meta*` settings below | print-profile | Adapted | "Import metadata from OPF file…" in the menu of the command states the fields of the file in the profile once (#701), where Calibre reads the file in every conversion. As in Calibre, they win over the book's and a value typed afterwards wins over them. [Field mapping and precedence](workspaces-v17/command-coverage.md#output-metadata). |
 | `--asciiize` | 678 | `false` | `transliterate` (`none`) | print-transliterate | Adapted | `transliterate = ascii-lossy`, marked lossy; Serbian Cyrillic to Latin is a separate, lossless choice. |
 | `--keep-ligatures` | 695 | `false` | `keepLigatures` (`true`) | — | Direct | On by default. `fontLigatures` separately controls the font's own ligature shaping. |
 | `--title` | 712 | — | `metaTitle` (`""`) | print-metadata-overrides | Direct | Output-only override; the book's metadata is edited in Publishing. |

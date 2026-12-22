@@ -261,7 +261,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 
 | Ribbon / group | Stable ID | Title | Status | Owner |
 | --- | --- | --- | --- | --- |
-| Page Layout / Profile | `print-profile` | Print profile | Offers the kept presets and a profile file import | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
+| Page Layout / Profile | `print-profile` | Print profile | Offers the kept presets, a profile file import, the metadata of an OPF file and a cover to embed | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-save` | Save print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-new` | New print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-duplicate` | Duplicate print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
@@ -308,7 +308,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Typography / CSS and styles | `print-source-styles` | Preserve source styles | Stores the toggle in the project print profile; shown checked. The print keeps or drops style attributes accordingly and never changes the book | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-filter-styles` | Filter styles | Reveals and focuses the setting in the Print inspector; the print lays the book out without the filtered property families and listed properties, optionally after expanding box shorthands | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-css-rules` | CSS transform rules | Opens the ordered CSS rule editor with dry run, the cascade before and after each change and explicit apply | [#455](https://github.com/VasoliChatGPTOrg/BookProof/issues/455) |
-| Typography / Preview | `print-compare` | Before and after | Toggles the comparison in the native print preview: the print of the Original with the same profile, or, without an Original, the Revision with the profile before its last change, laid out by the same engine and shown before the print of the Revision at one scale and place, with the pages that differ in the status; unavailable with its reason while there is nothing to compare with | [#591](https://github.com/VasoliChatGPTOrg/BookProof/issues/591) |
+| Typography / Preview | `print-compare` | Before and after | Toggles the comparison in the native print preview: the print of the Original with the same profile, or, without an Original, the Revision with the profile before its last change, laid out by the same engine and shown before the print of the Revision at one scale and place; the status counts the pages that differ, and a frame marks them, or the sheet sides that hold them, in both prints and among the thumbnails; unavailable with its reason while there is nothing to compare with | [#591](https://github.com/VasoliChatGPTOrg/BookProof/issues/591), [#688](https://github.com/VasoliChatGPTOrg/BookProof/issues/688) |
 | Typography / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
 | Typography / Preview | `print-fit-page` | Fit page | placed again | #446 |
 | Typography / Preview | `print-margin-guides` | Margin guides | placed again | #446 |
@@ -439,7 +439,8 @@ Ribbon commands bound to a setting in `PrintRibbons` edit it in a compact field,
 category, or store a toggle or choice and show it checked. `print-profile-save` keeps the profile with the person's presets
 (`print-profiles.json` beside the other preferences), `print-profile-new` and `print-profile-duplicate` start the
 project on another profile, `print-profile-export` writes the portable file, and `print-profile` offers the kept
-presets and a profile file import that keeps settings of a newer application. The trim and sheet papers are chosen
+presets, a profile file import that keeps settings of a newer application, an import of the metadata of an OPF file
+([output metadata](#output-metadata)) and an image to embed as the cover. The trim and sheet papers are chosen
 in a paper picker ([#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445)): it searches the versioned paper
 catalog by name, alias, standard and typed size in millimeters or inches, lists the person's favorites first
 (`paper-favorites.json` beside the other preferences), labels formats of withdrawn standards as historical, and takes a
@@ -536,6 +537,38 @@ and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, t
 device-sized document) and the sheet, which never follows a device. The
 mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`,
 `CoreSuite.PrintPrecedence`, `CoreSuite.PaperCatalog`, `GuiSuite.PrintSettings` and `GuiSuite.PrintProfileFindings`.
+
+### Output metadata
+
+Each metadata field of a print is what the profile states, or else what the book's package document states
+(`PrintOutputMetadata`, [#457](https://github.com/VasoliChatGPTOrg/BookProof/issues/457),
+[#593](https://github.com/VasoliChatGPTOrg/BookProof/issues/593)). The print profile menu also reads an OPF file, such as the
+`metadata.opf` Calibre keeps beside a book, and states its fields in the profile
+([#701](https://github.com/VasoliChatGPTOrg/BookProof/issues/701), `PrintMetadataImport`). The file is read once: a later change
+of it has no effect. A book and a file are read by the same rules (`PrintPackageMetadata`):
+
+| Setting | Taken from | Notes |
+| --- | --- | --- |
+| `metaTitle` | The first `dc:title` | A book without one prints its file name |
+| `metaAuthor` | Every `dc:creator`, separated by commas | |
+| `metaTitleSort` | `file-as` of the first title, or `calibre:title_sort` | |
+| `metaAuthorSort` | `file-as` of every creator, separated by `&` | Only when every creator has one; equal ones count once, since Calibre gives each creator the sort names of all |
+| `metaPublisher` | The first `dc:publisher` | |
+| `metaLanguage` | The first `dc:language` | A three-letter code becomes the two-letter one where the language has it; `und` states nothing |
+| `metaISBN` | The `dc:identifier` with a `urn:isbn:` value or an ISBN scheme | |
+| `metaSeries`, `metaSeriesIndex` | `belongs-to-collection` and `group-position`, or `calibre:series` and `calibre:series_index` | An index without a series states nothing |
+| `metaTags` | Every `dc:subject`, separated by commas | |
+| `metaPublicationDate` | The `dc:date` with the event `publication`, or the first whose event is not `creation` or `modification` | The date in the year 101 that Calibre writes for an unknown one states nothing |
+| `metaDescription` | The first `dc:description` | HTML becomes its text, one line for each block |
+| `metaRating` | `calibre:rating` | It counts half stars; 0 is no rating |
+| `metaProducer` | — | No package document states it |
+
+In an import, a field the file states replaces the value of the profile. A field it does not state stays as the profile has it,
+and what neither states still comes from the book. A language that is no language tag, or a text longer than a setting takes, is
+left out and the status line names the field. A date that is no date is taken as text, and the inspector reports it as it does a
+typed one. A file that is not well-formed, is no package document or states none of these fields is refused as a whole. The
+import is one step to undo; the book, its own metadata and its drafts are only read. Regression:
+`PrintModelSuite.PrintMetadataImport` and `GuiSuite.PrintMetadata`.
 
 ## Commands outside the workspace tables
 

@@ -116,10 +116,11 @@ internal sealed partial class GuiSuite
         Check( panel.Profile.Values.Count == 0 && panel.Profile.Name == UiText.Format( ControlsText.NumberedName, PrintSetupText.PrintProfileNewName, 2 ) && Value( "size" ) == PrintSettingRegistry.Find( "size" )!.Default,
             "A new profile did not start from the defaults: " + panel.Profile.Name );
 
-        // The profile command offers the kept preset and a file import. A preset or an imported file replaces the project's
-        // profile whole, with settings this application does not know; a file that is no profile changes nothing.
+        // The profile command offers the kept preset, a file import and, since #701, the metadata of an OPF file. A preset or an
+        // imported file replaces the project's profile whole, with settings this application does not know; a file that is no
+        // profile changes nothing.
         var choices = studio.PrintProfileChoices();
-        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileEmbedCover ] ),
+        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileImportMetadata, PrintSetupText.PrintProfileEmbedCover ] ),
             "The profile command offers " + string.Join( ", ", choices.Select( choice => choice.Label ) ) );
         choices[ 0 ].Run();
         Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintProfileApplied, before.Name ),

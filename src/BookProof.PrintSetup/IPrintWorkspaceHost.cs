@@ -3,7 +3,10 @@ namespace Vipl.BookProof.PrintSetup;
 public enum PrintProfileInput
 {
     Profile,
-    Cover
+    Cover,
+
+    /// <summary>A package document (OPF) whose metadata the profile takes once (#701).</summary>
+    Metadata
 }
 
 public enum PrintDestination
@@ -22,6 +25,9 @@ public interface IPrintWorkspaceHost
     bool PreviewOffered { get; }
     bool IsSupported { get; }
     bool Closed { get; }
+
+    /// <summary>The message the status line shows now, whoever reported it.</summary>
+    string? Status { get; }
 
     string? RevisionUnavailable();
 

@@ -177,11 +177,7 @@ public sealed partial class Book
     }
 
     /// <summary>Derives <see cref="Metadata"/> from the package document, after loading and after every metadata edit.</summary>
-    internal void ReadPackageMetadata( XDocument package ) => ReplaceMetadata( EpubFormat.PackageChildren( package, EpubElements.Metadata )
-        .Select( item => new MetadataItem( item.Name.LocalName,
-            item.Value.Trim(),
-            string.Join( "; ", item.Attributes().Select( attribute => $"{attribute.Name.LocalName}={attribute.Value}" ) ),
-            ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) ) );
+    internal void ReadPackageMetadata( XDocument package ) => ReplaceMetadata( PackageDocument.Metadata( package ) );
 
     private void ReadStandaloneMetadata()
     {

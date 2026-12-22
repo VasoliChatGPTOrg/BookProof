@@ -101,6 +101,9 @@ public enum PrintFindingKind
     /// <summary>A font file of the book states no embedding rights this reader can read (#592); the print uses it without confirming them.</summary>
     FontEmbeddingRightsUnknown,
 
+    /// <summary>A font file of the book gives no face, because it is damaged, encrypted or of an unknown kind (#688); its text falls back to another font.</summary>
+    BookFontNotLoaded,
+
     /// <summary>The language the profile states for the output is no language tag; the book's language is used.</summary>
     OutputLanguageNotValid,
 
