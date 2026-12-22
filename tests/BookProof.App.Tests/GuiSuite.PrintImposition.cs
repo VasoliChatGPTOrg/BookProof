@@ -5,11 +5,10 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>
-    /// Runs a check on the sheet view of a book printed with these settings. One owner for the steps around the imposition
-    /// (#597) and the page size (#419) checks: in the end Export PDF must write the sheets the view shows, and imposing them
-    /// must have changed neither the book nor a draft.
+    /// Runs a check in the Print workspace of a book printed with these settings. One owner for the steps around the margin
+    /// (#416), imposition (#597) and page size (#419) checks: printing must have changed neither the book nor a draft.
     /// </summary>
-    private void PrintSheetCheck( string description, string exported, ( string Key, PrintSettingValue Value )[] settings, Action<StudioWindow, PrintPreviewPanel> check ) => Test( description,
+    private void PrintBookCheck( string description, ( string Key, PrintSettingValue Value )[] settings, Action<StudioWindow, PrintPreviewPanel> check ) => Test( description,
         () =>
     {
         var studio = OpenPrintBook( 40 );
@@ -17,16 +16,24 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         Execute( studio, "workspace-print" );
         Pump( studio.WhenIdleAsync() );
+        check( studio, studio.PrintPreview );
+        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Printing changed the book or a draft" );
+        studio.CloseTestSession();
+    } );
+
+    /// <summary>Runs a check on the sheet view of such a book; in the end Export PDF must write the sheets the view shows.</summary>
+    private void PrintSheetCheck( string description, string exported, ( string Key, PrintSettingValue Value )[] settings, Action<StudioWindow, PrintPreviewPanel> check ) => PrintBookCheck( description,
+        settings,
+        ( studio, preview ) =>
+    {
         Execute( studio, "print-view-sheet" );
         ShowPrintedSheets( studio );
-        check( studio, studio.PrintPreview );
+        check( studio, preview );
 
         var pdf = Path.Combine( TempDirectory, exported );
         File.Delete( pdf );
         Pump( studio.ExportPrintPdfToAsync( pdf ) );
-        Check( File.Exists( pdf ) && File.ReadAllBytes( pdf ).SequenceEqual( studio.PrintPreview.Artifacts!.SheetsPdf ), "Export PDF did not write the sheets the view shows" );
-        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Imposition changed the book or a draft" );
-        studio.CloseTestSession();
+        Check( File.Exists( pdf ) && File.ReadAllBytes( pdf ).SequenceEqual( preview.Artifacts!.SheetsPdf ), "Export PDF did not write the sheets the view shows" );
     } );
 
     /// <summary>Waits until the preview shows the print of the profile as it stands, with its images and its layout.</summary>

@@ -10,6 +10,9 @@ public static class PrintSettingText
 {
     private const string SettingPrefix = "PrintSetting", HelpSuffix = "Help", ChoicePrefix = "PrintChoice", CategoryPrefix = "PrintSettingsCategory";
 
+    /// <summary>What the identifiers of the symmetric metric margins start with; the millimeters follow.</summary>
+    private const string MetricMargins = "metric-";
+
     /// <summary>The longest written value the inspector quotes; a longer one ends in an ellipsis.</summary>
     private const int QuotedValueLength = 60;
 
@@ -209,6 +212,43 @@ public static class PrintSettingText
         ? choice
         : PrintSetupText.Lookup( ChoicePrefix + string.Concat( choice.Split( '-' ).Select( part => char.ToUpperInvariant( part[ 0 ] ) + part[ 1 .. ] ) ) );
 
+    /// <summary>Margins by the name of their preset, or as custom ones (#416: "common named presets").</summary>
+    public static string MarginName( PrintMarginPreset margins ) => margins.Id switch
+    {
+        "normal" => PrintSetupText.PrintMarginNormal,
+        "narrow" => PrintSetupText.PrintMarginNarrow,
+        "moderate" => PrintSetupText.PrintMarginModerate,
+        "wide" => PrintSetupText.PrintMarginWide,
+        "office-2003" => PrintSetupText.PrintMarginOffice2003,
+        "word-mirrored" => PrintSetupText.PrintMarginWordMirrored,
+        "mirrored-book" => PrintSetupText.PrintMarginMirroredBook,
+        "book-compact" => PrintSetupText.PrintMarginBookCompact,
+        "book-generous" => PrintSetupText.PrintMarginBookGenerous,
+        "borderless" => PrintSetupText.PrintMarginBorderless,
+        _ when margins.Id.StartsWith( MetricMargins, StringComparison.Ordinal ) => ControlsText.Format( PrintSetupText.PrintMarginMetric, margins.Id[ MetricMargins.Length .. ] ),
+        _ => PrintSetupText.PrintMarginCustom
+    };
+
+    /// <summary>The exact edges of margins in <paramref name="unit"/> (#416: "exact values"): inside and outside where they mirror, one length where all are equal.</summary>
+    public static string MarginEdges( PrintMarginPreset margins, PaperUnit unit ) =>
+        Edges( margins, unit, margins.Mirrored ? PrintSetupText.PrintMarginEdgesMirrored : PrintSetupText.PrintMarginEdges );
+
+    /// <summary>The same edges without their names, in the order top, right or outside, bottom, left or inside, as the V17 margin menu lists its presets.</summary>
+    public static string MarginEdgesInOrder( PrintMarginPreset margins, PaperUnit unit ) => Edges( margins, unit, PrintSetupText.PrintMarginEdgesInOrder );
+
+    private static string Edges( PrintMarginPreset margins, PaperUnit unit, string format )
+    {
+        var symbol = PaperUnits.Symbol( unit );
+        return !margins.Mirrored && margins.Top == margins.Right && margins.Top == margins.Bottom && margins.Top == margins.Left
+            ? ControlsText.Format( PrintSetupText.PrintMarginEdgesEqual, Length( margins.Top ), symbol )
+            : ControlsText.Format( format, Length( margins.Top ), Length( margins.Right ), Length( margins.Bottom ), Length( margins.Left ), symbol );
+
+        decimal Length( long micrometers ) => PaperUnits.FromMicrometers( micrometers, unit );
+    }
+
+    /// <summary>Margins as one line: their name and their exact edges.</summary>
+    public static string Margins( PrintMarginPreset margins, PaperUnit unit ) => ControlsText.Format( PrintSetupText.PrintMarginListed, MarginName( margins ), MarginEdges( margins, unit ) );
+
     /// <summary>A value as a person reads it, in the interface language and its number format.</summary>
     public static string Value( PrintSettingDefinition definition, PrintSettingValue value ) => value.Kind switch
     {
@@ -216,6 +256,7 @@ public static class PrintSettingText
         PrintValueKind.Number => value.Number.ToString( CultureInfo.CurrentCulture ),
         _ when definition.Kind == PrintSettingKind.Paper && PaperCatalog.Resolve( value.Text ) is { } format => PaperName( format, PaperUnit.Millimeter ),
         _ when definition.Kind == PrintSettingKind.Device && DeviceProfileCatalog.Find( value.Text ) is { } device => device.Name,
+        _ when definition.Kind == PrintSettingKind.Margins && PrintMargins.Find( value.Text ) is { } margins => Margins( margins, PaperUnit.Millimeter ),
         _ => value.Text.Length == 0 ? NoValue : Choice( definition, value.Text )
     };
 

@@ -720,6 +720,87 @@
   <data name="PrintLabelUnwrapLines" xml:space="preserve">
     <value>Unwrap</value>
   </data>
+  <data name="PrintMarginBookCompact" xml:space="preserve">
+    <value>Book · compact</value>
+  </data>
+  <data name="PrintMarginBookGenerous" xml:space="preserve">
+    <value>Book · generous</value>
+  </data>
+  <data name="PrintMarginBorderless" xml:space="preserve">
+    <value>Borderless</value>
+  </data>
+  <data name="PrintMarginBottom" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="PrintMarginCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="PrintMarginCustomCommand" xml:space="preserve">
+    <value>Custom margins…</value>
+  </data>
+  <data name="PrintMarginEdges" xml:space="preserve">
+    <value>Top {0:0.###} · right {1:0.###} · bottom {2:0.###} · left {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginEdgesEqual" xml:space="preserve">
+    <value>{0:0.###} {1} on every side</value>
+  </data>
+  <data name="PrintMarginEdgesInOrder" xml:space="preserve">
+    <value>{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginEdgesMirrored" xml:space="preserve">
+    <value>Top {0:0.###} · outside {1:0.###} · bottom {2:0.###} · inside {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginInside" xml:space="preserve">
+    <value>Inside</value>
+  </data>
+  <data name="PrintMarginLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="PrintMarginListed" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PrintMarginMetric" xml:space="preserve">
+    <value>{0} mm</value>
+  </data>
+  <data name="PrintMarginMirror" xml:space="preserve">
+    <value>Mirror on facing pages</value>
+  </data>
+  <data name="PrintMarginMirroredBook" xml:space="preserve">
+    <value>Mirrored book</value>
+  </data>
+  <data name="PrintMarginModerate" xml:space="preserve">
+    <value>Moderate</value>
+  </data>
+  <data name="PrintMarginNarrow" xml:space="preserve">
+    <value>Narrow</value>
+  </data>
+  <data name="PrintMarginNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PrintMarginNote" xml:space="preserve">
+    <value>Top / right or outside / bottom / left or inside. Named conventions, not paper standards: the first six are those of Word's margin gallery.</value>
+  </data>
+  <data name="PrintMarginOffice2003" xml:space="preserve">
+    <value>Office 2003</value>
+  </data>
+  <data name="PrintMarginOutside" xml:space="preserve">
+    <value>Outside</value>
+  </data>
+  <data name="PrintMarginPresets" xml:space="preserve">
+    <value>Margin presets</value>
+  </data>
+  <data name="PrintMarginRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="PrintMarginTop" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="PrintMarginWide" xml:space="preserve">
+    <value>Wide</value>
+  </data>
+  <data name="PrintMarginWordMirrored" xml:space="preserve">
+    <value>Mirrored</value>
+  </data>
   <data name="PrintPdfNotExported" xml:space="preserve">
     <value>The PDF was not written: {0}</value>
   </data>
@@ -818,6 +899,9 @@
   </data>
   <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
     <value>A signature of {0} pages cannot be made of whole folded sheets of four pages each. Choose a multiple of four.</value>
+  </data>
+  <data name="PrintPreviewTextInPrinterMargin" xml:space="preserve">
+    <value>The text reaches into the edge the printer cannot print, if the pages are printed on paper of their own size. Choose wider margins or a larger sheet.</value>
   </data>
   <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
     <value>The odd/even shift moves the text area past the edge of the page.</value>
@@ -1145,6 +1229,9 @@
   </data>
   <data name="PrintSettingMargin" xml:space="preserve">
     <value>Margin preset</value>
+  </data>
+  <data name="PrintSettingMarginHelp" xml:space="preserve">
+    <value>Presets are conventions, not paper standards. Editing an edge makes the margins custom. The binding gutter is added to the inside edge.</value>
   </data>
   <data name="PrintSettingMetaAuthor" xml:space="preserve">
     <value>Author override</value>

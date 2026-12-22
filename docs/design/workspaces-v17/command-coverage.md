@@ -267,7 +267,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Page Layout / Profile | `print-profile-duplicate` | Duplicate print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-export` | Export print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Page setup | `print-paper` | Paper size | Reveals and focuses the paper picker in the Print inspector | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
-| Page Layout / Page setup | `print-margins` | Margins | Reveals and focuses the setting in the Print inspector | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
+| Page Layout / Page setup | `print-margins` | Margins | Opens the V17 margin menu: every preset with its sketch and exact edges, the current one marked, each one undoable edit of the profile. Custom margins, and the command search, reveal the editable edges in the Print inspector | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Page setup | `print-orientation` | Orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Page setup | `print-page-setup` | Advanced page setup | Opens the category in the Print inspector | [#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443) |
 | Page Layout / Page setup | `print-sections` | Chapter and section breaks | Reveals and focuses the chapter separator in the Print inspector; the print marks detected chapter starts with its break and rule in the output copy ([#690](https://github.com/VasoliChatGPTOrg/BookProof/issues/690)) | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
@@ -445,9 +445,12 @@ catalog by name, alias, standard and typed size in millimeters or inches, lists 
 (`paper-favorites.json` beside the other preferences), labels formats of withdrawn standards as historical, and takes a
 custom size in the profile's unit, stored portrait in whole micrometers. The input and output device pickers offer
 the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
-device-sized document, and never changes the sheet or the image resolution. Margin presets are a plain text field
-until their dialog exists (`print-margins` reveals that field). The text rule editor can reorder literal and regex
-rules, scope them to documents, and preview exact changes with accept and reject controls. Apply commits accepted changes
+device-sized document, and never changes the sheet or the image resolution. The margins are chosen in a margin picker
+([#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416)): it lists the presets with a sketch of the profile's
+page, and its four edges are typed in the profile's unit. An edited edge states `custom:` margins, or the preset that has
+exactly those edges, and the edges left alone keep their whole micrometers. Text closer to the edge of the page than the
+printer can print is a warning of the preview and of the preflight of the pages. The text rule editor can reorder literal
+and regex rules, scope them to documents, and preview exact changes with accept and reject controls. Apply commits accepted changes
 to the current revision in one undoable step. The CSS rule editor (#455) is the same editor for another kind of rule: a
 selector and typed style operations (`color: red; remove margin; rename margin-left to margin-inline-start; replace
 color: red with green`) that change only the style attribute of the selected elements, each change listed with the value

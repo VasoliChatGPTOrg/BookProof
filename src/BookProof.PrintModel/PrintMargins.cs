@@ -11,7 +11,10 @@ namespace Vipl.BookProof.PrintModel;
 public sealed record PrintMarginPreset( string Id, long Top, long Right, long Bottom, long Left, bool Mirrored );
 
 /// <summary>The margins of one page, in whole micrometers from each edge of the trim.</summary>
-public readonly record struct PrintPageMargins( long Top, long Right, long Bottom, long Left );
+public readonly record struct PrintPageMargins( long Top, long Right, long Bottom, long Left )
+{
+    public long Narrowest => Math.Min( Math.Min( Top, Bottom ), Math.Min( Left, Right ) );
+}
 
 /// <summary>
 /// The margin presets of the V17 page setup and the margins they give each page. The binding gutter is added to the

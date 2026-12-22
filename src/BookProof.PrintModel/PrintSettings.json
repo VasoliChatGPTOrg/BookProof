@@ -1,7 +1,7 @@
 [
   {"key": "paper", "category": "PageSetup", "kind": "Paper", "default": "A5", "documentCanSupply": true, "yieldsToDeviceWhen": "profileSize"},
   {"key": "orientation", "category": "PageSetup", "kind": "Choice", "default": "portrait", "choices": ["portrait", "landscape"], "documentCanSupply": true},
-  {"key": "margin", "category": "PageSetup", "kind": "Margins", "default": "mirrored-book", "documentCanSupply": true, "yieldsToDocumentWhen": "docMargins"},
+  {"key": "margin", "category": "PageSetup", "kind": "Margins", "default": "mirrored-book", "documentCanSupply": true, "yieldsToDocumentWhen": "docMargins", "help": true},
   {"key": "gutter", "category": "PageSetup", "kind": "Number", "default": 4, "minimum": 0, "maximum": 50, "step": 0.5, "unit": "mm"},
   {"key": "binding", "category": "PageSetup", "kind": "Choice", "default": "left", "choices": ["left", "right"]},
   {"key": "columns", "category": "PageSetup", "kind": "Number", "default": 1, "minimum": 1, "maximum": 3, "step": 1, "documentCanSupply": true},

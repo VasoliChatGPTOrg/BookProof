@@ -37,6 +37,7 @@ public sealed class PrintSettingsPanel
 
     private readonly Dictionary<string, Row> _rows = new( StringComparer.Ordinal );
     private readonly Dictionary<string, PaperPicker> _paperPickers = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, MarginPicker> _marginPickers = new( StringComparer.Ordinal );
     private readonly Dictionary<string, PrintFileField> _fileFields = new( StringComparer.Ordinal );
     private readonly IPaperFavorites _paperFavorites;
     private readonly Func<Task<string?>>? _pickImage;
@@ -48,7 +49,7 @@ public sealed class PrintSettingsPanel
     private PrintAuthorStyle _bookStyle = PrintAuthorStyle.None;
     private bool _bookOpen;
 
-    /// <summary>The setting whose unit the paper pickers show and take custom dimensions in.</summary>
+    /// <summary>The setting whose unit the paper and margin pickers show and take custom dimensions in.</summary>
     private const string UnitKey = "unit";
 
     /// <param name="names">The window's name scope the inspector's controls are registered in.</param>
@@ -207,6 +208,9 @@ public sealed class PrintSettingsPanel
 
     public PaperPicker? PaperPickerOf( string key ) => _paperPickers.GetValueOrDefault( key );
 
+    /// <summary>Issue #416: the editor of a listed margin setting, with its presets and editable edges.</summary>
+    public MarginPicker? MarginPickerOf( string key ) => _marginPickers.GetValueOrDefault( key );
+
     /// <summary>Issue #593: the editor of a listed file setting, with its Browse button and image preview.</summary>
     public PrintFileField? FileFieldOf( string key ) => _fileFields.GetValueOrDefault( key );
 
@@ -293,9 +297,15 @@ public sealed class PrintSettingsPanel
         editor.BringIntoView();
         if ( focus )
         {
-            ( PaperPickerOf( key )?.Formats ?? FileFieldOf( key )?.Path ?? editor ).Focus();
+            FocusTarget( key, editor ).Focus();
         }
     }
+
+    /// <summary>The control that takes the focus of a setting: the main field of an editor made of several.</summary>
+    private Control FocusTarget( string key, Control editor ) => PaperPickerOf( key )?.Formats ?? MarginPickerOf( key )?.Presets ?? FileFieldOf( key )?.Path ?? editor;
+
+    /// <summary>The unit a profile measures paper and margins in.</summary>
+    internal static PaperUnit UnitOf( PrintProfile profile ) => PaperUnits.Parse( PrintProfiles.Value( profile, UnitKey ).Text ) ?? PaperUnit.Millimeter;
 
     /// <summary>
     /// Follows the print ribbon that was opened: lists the first of its categories unless one of them is listed already,
@@ -360,7 +370,7 @@ public sealed class PrintSettingsPanel
                 break;
             case { Key: Key.Enter } when _rows.Values.FirstOrDefault() is { } first:
                 first.Editor.BringIntoView();
-                ( PaperPickerOf( first.Definition.Key )?.Formats ?? FileFieldOf( first.Definition.Key )?.Path ?? first.Editor ).Focus( NavigationMethod.Tab );
+                FocusTarget( first.Definition.Key, first.Editor ).Focus( NavigationMethod.Tab );
                 e.Handled = true;
                 break;
         }
@@ -392,7 +402,8 @@ public sealed class PrintSettingsPanel
     /// States a value from a field as a person's edit, which switches off a toggle it excludes. A field that only reports the
     /// value it already shows states nothing: text fields report their first text after they are listed. Successive values
     /// of one field are one undoable step. A refused value leaves the profile alone and is explained on the field's own line.
-    /// When another listed field's value follows the edit, the fields are listed again with the focus kept where it was.
+    /// When another listed field's value follows the edit, or the unit they are measured in changed (#416: "custom units"),
+    /// the fields are listed again with the focus kept where it was.
     /// </summary>
     private void State( PrintSettingDefinition definition, PrintSettingValue value )
     {
@@ -413,7 +424,7 @@ public sealed class PrintSettingsPanel
         _history.Record( Profile, edited, ControlsText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), definition.Key );
         Profile = edited;
         row.Shown = value;
-        if ( _rows.Values.Any( listed => listed != row && StatusOf( listed.Definition.Key ).Effective.Value != listed.Shown ) )
+        if ( definition.Key == UnitKey || _rows.Values.Any( listed => listed != row && StatusOf( listed.Definition.Key ).Effective.Value != listed.Shown ) )
         {
             var focused = row.Editor.IsKeyboardFocusWithin;
             Render();
@@ -450,6 +461,7 @@ public sealed class PrintSettingsPanel
             var rulesListed = narrowed ? RulesMatch( query ) : ShownCategory == PrintSettingCategory.TransformRules;
             _rows.Clear();
             _paperPickers.Clear();
+            _marginPickers.Clear();
             _fileFields.Clear();
             _fields.Children.Clear();
             PrintSettingGroup? heading = null;
@@ -639,10 +651,13 @@ public sealed class PrintSettingsPanel
                 var devices = input ? DeviceProfileCatalog.Inputs : DeviceProfileCatalog.Outputs;
                 return ChoiceBox( definition, devices.Select( device => new ViewChoice<string>( device.Id, PrintSettingText.Device( device, input ) ) ), value );
             case PrintSettingKind.Paper:
-                var unit = PaperUnits.Parse( PrintProfiles.Value( Profile, UnitKey ).Text ) ?? PaperUnit.Millimeter;
-                var paper = new PaperPicker( value.Text, unit, _paperFavorites, stated => State( definition, stated ) );
+                var paper = new PaperPicker( value.Text, UnitOf( Profile ), _paperFavorites, stated => State( definition, stated ) );
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
+            case PrintSettingKind.Margins:
+                var margins = new MarginPicker( value.Text, UnitOf( Profile ), () => PrintPageSizes.Trim( Profile, _bookStyle ), stated => State( definition, stated ) );
+                _marginPickers[ definition.Key ] = margins;
+                return margins.Root;
             case PrintSettingKind.File:
                 var file = new PrintFileField( definition, value.Text, _pickImage, stated => State( definition, stated ), Profile.EffectiveEmbeddedCover );
                 Describe( file.Path, PrintSettingText.LabelWithUnit( definition ), PrintSettingText.Help( definition ) );
@@ -650,7 +665,6 @@ public sealed class PrintSettingsPanel
                 return file.Root;
             case PrintSettingKind.Text:
             case PrintSettingKind.LongText:
-            case PrintSettingKind.Margins:
             default:
                 break;
         }

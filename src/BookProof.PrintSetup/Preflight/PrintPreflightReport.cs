@@ -17,6 +17,7 @@ public static class PrintProblemText
         PrintGuideProblem.TextAreaIsEmpty => PrintSetupText.PrintPreviewNoTextArea,
         PrintGuideProblem.PrintableAreaIsEmpty => PrintSetupText.PrintPreviewNoPrintableArea,
         PrintGuideProblem.TextAreaOutsideTrim => PrintSetupText.PrintPreviewTextOutsideTrim,
+        PrintGuideProblem.TextAreaInPrinterMargin => PrintSetupText.PrintPreviewTextInPrinterMargin,
         _ => PrintSetupText.PrintPreviewPageOutsidePrintable
     };
 
@@ -128,6 +129,9 @@ public sealed record PrintPreflightItem( PrintPreflightSeverity Severity, string
 /// </summary>
 public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
 {
+    /// <summary>An odd and an even page: every other page repeats the margins of one of them.</summary>
+    private const int OddAndEvenPage = 2;
+
     /// <summary>What the written PDF of the surface holds; null where there is none or it cannot be read back.</summary>
     public PrintPdfInspection? Inspection { get; private init; }
 
@@ -187,11 +191,7 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             items.AddRange( PrintProblemText.SheetFacts( print ).Select( fact => new PrintPreflightItem( PrintPreflightSeverity.Note, fact ) ) );
         }
 
-        if ( print.PageCount > 0 )
-        {
-            items.AddRange( PrintPreviewGuides.ForPage( profile, 0, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems
-                .Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
-        }
+        items.AddRange( MarginProblems( print, profile, surface ).Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
 
         items.AddRange( print.Findings.Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
 
@@ -219,6 +219,17 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             Checks = checks
         };
     }
+
+    /// <summary>
+    /// What the margins make impossible on the odd or the even pages, which the binding gutter and the odd/even shift set
+    /// apart (#416: "recto/verso parity"). The edge a printer cannot print concerns pages printed on paper of their own size;
+    /// on a sheet the page stands inside the printable area or the sheet has a problem of its own.
+    /// </summary>
+    private static IEnumerable<PrintGuideProblem> MarginProblems( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface ) =>
+        Enumerable.Range( 0, Math.Min( print.PageCount, OddAndEvenPage ) )
+            .SelectMany( page => PrintPreviewGuides.ForPage( profile, page, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems )
+            .Where( problem => surface == PrintPreviewSurface.Pages || problem != PrintGuideProblem.TextAreaInPrinterMargin )
+            .Distinct();
 
     /// <summary>
     /// What the written PDF of the surface holds, against the page size of the profile and its bleed, or the size of its

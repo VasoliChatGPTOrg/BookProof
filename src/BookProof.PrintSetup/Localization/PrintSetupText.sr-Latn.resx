@@ -720,6 +720,87 @@
   <data name="PrintLabelUnwrapLines" xml:space="preserve">
     <value>Spoji redove</value>
   </data>
+  <data name="PrintMarginBookCompact" xml:space="preserve">
+    <value>Knjiga · zbijene</value>
+  </data>
+  <data name="PrintMarginBookGenerous" xml:space="preserve">
+    <value>Knjiga · prostrane</value>
+  </data>
+  <data name="PrintMarginBorderless" xml:space="preserve">
+    <value>Bez margina</value>
+  </data>
+  <data name="PrintMarginBottom" xml:space="preserve">
+    <value>Dole</value>
+  </data>
+  <data name="PrintMarginCustom" xml:space="preserve">
+    <value>Sopstvene</value>
+  </data>
+  <data name="PrintMarginCustomCommand" xml:space="preserve">
+    <value>Sopstvene margine…</value>
+  </data>
+  <data name="PrintMarginEdges" xml:space="preserve">
+    <value>Gore {0:0.###} · desno {1:0.###} · dole {2:0.###} · levo {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginEdgesEqual" xml:space="preserve">
+    <value>{0:0.###} {1} sa svih strana</value>
+  </data>
+  <data name="PrintMarginEdgesInOrder" xml:space="preserve">
+    <value>{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginEdgesMirrored" xml:space="preserve">
+    <value>Gore {0:0.###} · spolja {1:0.###} · dole {2:0.###} · unutra {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginInside" xml:space="preserve">
+    <value>Unutra</value>
+  </data>
+  <data name="PrintMarginLeft" xml:space="preserve">
+    <value>Levo</value>
+  </data>
+  <data name="PrintMarginListed" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PrintMarginMetric" xml:space="preserve">
+    <value>{0} mm</value>
+  </data>
+  <data name="PrintMarginMirror" xml:space="preserve">
+    <value>Ogledalno na naspramnim stranama</value>
+  </data>
+  <data name="PrintMarginMirroredBook" xml:space="preserve">
+    <value>Ogledalne za knjigu</value>
+  </data>
+  <data name="PrintMarginModerate" xml:space="preserve">
+    <value>Umerene</value>
+  </data>
+  <data name="PrintMarginNarrow" xml:space="preserve">
+    <value>Uske</value>
+  </data>
+  <data name="PrintMarginNormal" xml:space="preserve">
+    <value>Uobičajene</value>
+  </data>
+  <data name="PrintMarginNote" xml:space="preserve">
+    <value>Gore / desno ili spolja / dole / levo ili unutra. Nazivi su konvencije, a ne standardi papira: prvih šest je iz Word-ove galerije margina.</value>
+  </data>
+  <data name="PrintMarginOffice2003" xml:space="preserve">
+    <value>Office 2003</value>
+  </data>
+  <data name="PrintMarginOutside" xml:space="preserve">
+    <value>Spolja</value>
+  </data>
+  <data name="PrintMarginPresets" xml:space="preserve">
+    <value>Šabloni margina</value>
+  </data>
+  <data name="PrintMarginRight" xml:space="preserve">
+    <value>Desno</value>
+  </data>
+  <data name="PrintMarginTop" xml:space="preserve">
+    <value>Gore</value>
+  </data>
+  <data name="PrintMarginWide" xml:space="preserve">
+    <value>Široke</value>
+  </data>
+  <data name="PrintMarginWordMirrored" xml:space="preserve">
+    <value>Ogledalne</value>
+  </data>
   <data name="PrintPdfNotExported" xml:space="preserve">
     <value>PDF nije upisan: {0}</value>
   </data>
@@ -818,6 +899,9 @@
   </data>
   <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
     <value>Tabak od {0} strana ne može se složiti od celih presavijenih listova od po četiri strane. Izaberite broj deljiv sa četiri.</value>
+  </data>
+  <data name="PrintPreviewTextInPrinterMargin" xml:space="preserve">
+    <value>Tekst zalazi u ivicu koju štampač ne može da štampa ako se strane štampaju na papiru svoje veličine. Izaberite šire margine ili veći tabak.</value>
   </data>
   <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
     <value>Pomeranje neparnih i parnih strana pomera tekst preko ivice stranice.</value>
@@ -1145,6 +1229,9 @@
   </data>
   <data name="PrintSettingMargin" xml:space="preserve">
     <value>Šablon margina</value>
+  </data>
+  <data name="PrintSettingMarginHelp" xml:space="preserve">
+    <value>Šabloni su konvencije, a ne standardi papira. Izmena ivice pravi sopstvene margine. Margina poveza dodaje se unutrašnjoj ivici.</value>
   </data>
   <data name="PrintSettingMetaAuthor" xml:space="preserve">
     <value>Zamena autora</value>
