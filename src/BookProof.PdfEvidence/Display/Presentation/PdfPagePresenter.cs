@@ -32,7 +32,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
     public PdfPageCache Renderer { get; set; } = pages;
 
     /// <summary>The scan's text; once it is read, the next synchronization maps the scan's pages to the books by it.</summary>
-    public ScanTextLayer TextLayer => field ??= new( pdf => !host.Closed && pdf == Session.Project.PdfContent, host.ScanTextRead, ( exception, message ) => ReportFailure( exception, message ) );
+    public ScanTextLayer TextLayer => field ??= new( pdf => !host.Closed && pdf == Session.Project.PdfContent, host.ScanTextRead, ReportFailure );
 
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;
