@@ -168,6 +168,7 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   Code, in Design and in the original, and the handles at its ends extend the selection. A hold also opens the
   context menu, and in Design it opens the paragraph with the word selected. A finger that moves over the text
   scrolls the document, also over a paragraph that is open for editing, and two fingers zoom it.
+  A held row of a list or a tree is selected before its menu opens (`RowMenus`).
   `TouchSelection` in `BookProof.UI` owns these gestures and the handles; Code and the text that Design only
   displays adapt it, and an open paragraph has the handles of the platform's own text box.
 - **On-screen keyboard (#573).** The workspace takes the height that a docked keyboard covers from itself and keeps

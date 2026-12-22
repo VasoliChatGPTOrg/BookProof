@@ -109,6 +109,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "A finger selects text of the original with handles and can copy it" ) ]
     public Task OriginalByTouch() => _suite.OriginalByTouch();
 
+    // Issue #573, criterion 3: a finger has no right button, so it holds a row for its menu. The menus of the book tree and of the lists act on the selected row,
+    // and the platform selects a row only when the finger leaves it, after the menu has opened.
+    [ AvaloniaFact( DisplayName = "The menu of a held row acts on that row" ) ]
+    public Task RowMenuByTouch() => _suite.RowMenuByTouch();
+
     // Issue #573, criterion 3: a keyboard takes up to half of a phone. The workspace gives the rest to the text that takes the typing: the ribbon keeps its tabs, the
     // bottom tools and the status bar fold, the caret stays in view, and closing the keyboard brings everything back as the person had it.
     [ AvaloniaTheory( DisplayName = "The on-screen keyboard leaves its height to the text of Design" ) ]
