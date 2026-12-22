@@ -113,6 +113,9 @@ internal sealed partial class SingleViewSuite
             Wait( () => workspace );
             workspace.GetAwaiter().GetResult();
             Settle( view );
+
+            // #467. The workspace opens with its own panes. An edition leaves out the pane of a module that it does not have.
+            Assert.Equal( UiText.Format( ShellText.WorkspaceOpened, UiText.WorkspaceReferencesTitle ), studio.GlobalStatus.Text );
             verify( studio );
         }
         finally

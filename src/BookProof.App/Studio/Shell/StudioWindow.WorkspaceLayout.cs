@@ -108,8 +108,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private void OpenWorkspacePanes()
     {
-        ToolsDocking.Offer( ActiveWorkspace.Panes );
-        foreach ( var pane in ActiveWorkspace.Panes.Where( DockedBelowText ) )
+        foreach ( var pane in ToolsDocking.Offer( ActiveWorkspace.Panes ).Where( DockedBelowText ) )
         {
             ShowTools( DockRegion.Bottom );
             EnsureModulePaneSpace( pane );
