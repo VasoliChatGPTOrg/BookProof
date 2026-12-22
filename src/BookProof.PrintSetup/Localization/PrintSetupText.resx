@@ -57,6 +57,9 @@
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2-up</value>
   </data>
+  <data name="PrintChoiceActualSize" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
   <data name="PrintChoiceAllPages" xml:space="preserve">
     <value>All pages</value>
   </data>
@@ -122,6 +125,9 @@
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>End of chapter</value>
+  </data>
+  <data name="PrintChoiceFit" xml:space="preserve">
+    <value>Fit the sheet</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Force XPath rules</value>
@@ -780,11 +786,14 @@
   <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
     <value>The printer margins leave no printable area on the sheet.</value>
   </data>
+  <data name="PrintPreviewNoRoomOnSheet" xml:space="preserve">
+    <value>The printer margins, the printer offsets and the crop marks leave no room for the pages on this sheet. Choose a larger sheet or smaller margins.</value>
+  </data>
   <data name="PrintPreviewNoTextArea" xml:space="preserve">
     <value>The margins leave no area for the text.</value>
   </data>
   <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
-    <value>The printer offsets move the pages and their bleed into the printer margin of the sheet: with the offsets the pages need {0} × {1} mm, but the printable area is {2} × {3} mm. Reduce the offsets or the printer margins; nothing is scaled.</value>
+    <value>The printer offsets move the pages and their bleed into the printer margin of the sheet: with the offsets the pages need {0} × {1} mm, but the printable area is {2} × {3} mm. Reduce the offsets or the printer margins, or set the pages to fit the sheet; at actual size nothing is scaled.</value>
   </data>
   <data name="PrintPreviewPageOf" xml:space="preserve">
     <value>Page {0} of {1}</value>
@@ -793,7 +802,7 @@
     <value>A page with its bleed reaches outside the printable area of the sheet.</value>
   </data>
   <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
-    <value>The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed; nothing is scaled.</value>
+    <value>The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed, or set the pages to fit the sheet; at actual size nothing is scaled.</value>
   </data>
   <data name="PrintPreviewPreparing" xml:space="preserve">
     <value>Preparing the print preview…</value>
@@ -1347,6 +1356,12 @@
   <data name="PrintSettingSheetPaper" xml:space="preserve">
     <value>Physical sheet</value>
   </data>
+  <data name="PrintSettingSheetScale" xml:space="preserve">
+    <value>Page size on the sheet</value>
+  </data>
+  <data name="PrintSettingSheetScaleHelp" xml:space="preserve">
+    <value>Fit the sheet scales the pages evenly, up or down, to fill the area the printer can print. The sheet view and the preflight state the scale. At actual size nothing is scaled.</value>
+  </data>
   <data name="PrintSettingSignaturePages" xml:space="preserve">
     <value>Pages per signature</value>
   </data>
@@ -1607,6 +1622,15 @@
   </data>
   <data name="PrintSettingsUnsupportedField" xml:space="preserve">
     <value>{0}: not supported, kept unchanged</value>
+  </data>
+  <data name="PrintSheetBlankPages" xml:space="preserve">
+    <value>Positions without a page: {0}.</value>
+  </data>
+  <data name="PrintSheetScaled" xml:space="preserve">
+    <value>The pages are printed at {0} % of their size to fit the sheet.</value>
+  </data>
+  <data name="PrintSheetSignatureRemainder" xml:space="preserve">
+    <value>The last signature holds {0} of {1} pages.</value>
   </data>
   <data name="PrintTabBookMatter" xml:space="preserve">
     <value>Book Matter</value>

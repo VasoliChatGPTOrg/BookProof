@@ -25,6 +25,16 @@ public enum PrintSheetDuplex
     Off, LongEdge, ShortEdge, Manual
 }
 
+/// <summary>How large the pages stand on a sheet (<c>sheetScale</c>, #419: "actual size/fit policy").</summary>
+public enum PrintSheetScaling
+{
+    /// <summary>The pages keep their own size; a sheet too small for them is a problem.</summary>
+    ActualSize,
+
+    /// <summary>The pages are scaled evenly, up or down, as far as they and their bleed fit the area the printer can print.</summary>
+    Fit
+}
+
 /// <summary>
 /// The printer calibration of a profile (#597), in micrometres: how far each side of a sheet is moved, as the printer
 /// prints it, to make up for where the printer actually puts it. Positive values move right and down.
@@ -47,7 +57,8 @@ public readonly record struct PrintSheetOffsets( long FrontX, long FrontY, long 
 /// Issue #597 adds a signature of a stated count of pages (<c>signature-custom</c> with <c>signaturePages</c>), a grid
 /// of pages (<c>n-up</c> with <c>gridColumns</c> and <c>gridRows</c>), the binding edge of the book (<c>binding</c>,
 /// which also places its margins) and the printer calibration (<c>frontOffsetX</c>, <c>frontOffsetY</c>,
-/// <c>backOffsetX</c>, <c>backOffsetY</c>).
+/// <c>backOffsetX</c>, <c>backOffsetY</c>). Issue #419 adds the size the pages are printed at (<c>sheetScale</c>); only a
+/// profile that asks for it has its pages scaled.
 /// </summary>
 public sealed record PrintImpositionSettings( PrintImpositionKind Kind,
     int SignaturePages,
@@ -61,20 +72,25 @@ public sealed record PrintImpositionSettings( PrintImpositionKind Kind,
     int GridColumns = 1,
     int GridRows = 1,
     bool BoundRight = false,
-    PrintSheetOffsets Offsets = default )
+    PrintSheetOffsets Offsets = default,
+    PrintSheetScaling Scaling = PrintSheetScaling.ActualSize )
 {
+    /// <summary>The length of a crop or fold mark and its distance from the bleed of the block it marks: 5 mm and 2 mm. A mark is not scaled with the pages.</summary>
+    public const long MarkLengthMicrometers = 5_000, MarkGapMicrometers = 2_000;
+
     private const string ImpositionKey = "imposition", DuplexKey = "duplex", SheetPaperKey = "sheetPaper", SheetOrientationKey = "sheetOrientation", HardMarginKey = "hardMargin", BleedKey = "bleed",
         CreepKey = "creep", CropMarksKey = "cropMarks", SignaturePagesKey = "signaturePages", GridColumnsKey = "gridColumns", GridRowsKey = "gridRows", BindingKey = "binding",
-        FrontOffsetXKey = "frontOffsetX", FrontOffsetYKey = "frontOffsetY", BackOffsetXKey = "backOffsetX", BackOffsetYKey = "backOffsetY";
+        FrontOffsetXKey = "frontOffsetX", FrontOffsetYKey = "frontOffsetY", BackOffsetXKey = "backOffsetX", BackOffsetYKey = "backOffsetY",
+        SheetScaleKey = "sheetScale";
 
-    private const string Landscape = "landscape";
+    private const string Landscape = "landscape", FitToSheet = "fit";
     private const int MicrometersPerMillimeter = 1000;
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } =
     [
         ImpositionKey, DuplexKey, SheetPaperKey, SheetOrientationKey, HardMarginKey, BleedKey, CreepKey, CropMarksKey, SignaturePagesKey, GridColumnsKey, GridRowsKey, BindingKey,
-        FrontOffsetXKey, FrontOffsetYKey, BackOffsetXKey, BackOffsetYKey
+        FrontOffsetXKey, FrontOffsetYKey, BackOffsetXKey, BackOffsetYKey, SheetScaleKey
     ];
 
     /// <summary>The pages that stand beside each other on one side of a sheet.</summary>
@@ -137,7 +153,8 @@ public sealed record PrintImpositionSettings( PrintImpositionKind Kind,
             grid ? Math.Max( Whole( GridColumnsKey ), 1 ) : 1,
             grid ? Math.Max( Whole( GridRowsKey ), 1 ) : 1,
             PrintMargins.BoundRight( profile ),
-            new( Length( FrontOffsetXKey ), Length( FrontOffsetYKey ), Length( BackOffsetXKey ), Length( BackOffsetYKey ) ) );
+            new( Length( FrontOffsetXKey ), Length( FrontOffsetYKey ), Length( BackOffsetXKey ), Length( BackOffsetYKey ) ),
+            PrintProfiles.Value( profile, SheetScaleKey ).Text == FitToSheet ? PrintSheetScaling.Fit : PrintSheetScaling.ActualSize );
 
         long Length( string key ) => ( long ) ( PrintProfiles.Value( profile, key ).Number * MicrometersPerMillimeter );
 

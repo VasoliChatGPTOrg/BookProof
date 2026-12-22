@@ -57,6 +57,9 @@
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2 na tabaku</value>
   </data>
+  <data name="PrintChoiceActualSize" xml:space="preserve">
+    <value>Stvarna veličina</value>
+  </data>
   <data name="PrintChoiceAllPages" xml:space="preserve">
     <value>Sve strane</value>
   </data>
@@ -122,6 +125,9 @@
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>Kraj poglavlja</value>
+  </data>
+  <data name="PrintChoiceFit" xml:space="preserve">
+    <value>Uklopi u tabak</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Nametni XPath pravila</value>
@@ -780,11 +786,14 @@
   <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
     <value>Margine štampača ne ostavljaju površinu za štampu na tabaku.</value>
   </data>
+  <data name="PrintPreviewNoRoomOnSheet" xml:space="preserve">
+    <value>Margine štampača, pomaci štampača i oznake za sečenje ne ostavljaju mesta za strane na ovom tabaku. Izaberite veći tabak ili manje margine.</value>
+  </data>
   <data name="PrintPreviewNoTextArea" xml:space="preserve">
     <value>Margine ne ostavljaju prostor za tekst.</value>
   </data>
   <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
-    <value>Pomaci štampača pomeraju strane i njihov napust u marginu štampača: sa pomacima strane traže {0} × {1} mm, a površina za štampu je {2} × {3} mm. Smanjite pomake ili margine štampača; ništa se ne skalira.</value>
+    <value>Pomaci štampača pomeraju strane i njihov napust u marginu štampača: sa pomacima strane traže {0} × {1} mm, a površina za štampu je {2} × {3} mm. Smanjite pomake ili margine štampača, ili uklopite strane u tabak; u stvarnoj veličini ništa se ne skalira.</value>
   </data>
   <data name="PrintPreviewPageOf" xml:space="preserve">
     <value>Strana {0} od {1}</value>
@@ -793,7 +802,7 @@
     <value>Strana sa napustom izlazi izvan površine tabaka koja može da se štampa.</value>
   </data>
   <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
-    <value>Tabak ne može da primi ove strane u njihovoj veličini: strane jedne strane tabaka sa napustom traže {0} × {1} mm, a površina tabaka koja može da se štampa ima {2} × {3} mm. Izaberite veći tabak, manje strana po strani tabaka, manje margine štampača ili manji napust; ništa se ne skalira.</value>
+    <value>Tabak ne može da primi ove strane u njihovoj veličini: strane jedne strane tabaka sa napustom traže {0} × {1} mm, a površina tabaka koja može da se štampa ima {2} × {3} mm. Izaberite veći tabak, manje strana po strani tabaka, manje margine štampača ili manji napust, ili uklopite strane u tabak; u stvarnoj veličini ništa se ne skalira.</value>
   </data>
   <data name="PrintPreviewPreparing" xml:space="preserve">
     <value>Pregled štampe se priprema…</value>
@@ -1347,6 +1356,12 @@
   <data name="PrintSettingSheetPaper" xml:space="preserve">
     <value>Fizički tabak</value>
   </data>
+  <data name="PrintSettingSheetScale" xml:space="preserve">
+    <value>Veličina strana na tabaku</value>
+  </data>
+  <data name="PrintSettingSheetScaleHelp" xml:space="preserve">
+    <value>Uklapanje u tabak ravnomerno umanjuje ili uvećava strane tako da ispune površinu koju štampač može da štampa. Pregled tabaka i provera pred štampu navode razmeru. U stvarnoj veličini ništa se ne skalira.</value>
+  </data>
   <data name="PrintSettingSignaturePages" xml:space="preserve">
     <value>Strana u tabaku</value>
   </data>
@@ -1607,6 +1622,15 @@
   </data>
   <data name="PrintSettingsUnsupportedField" xml:space="preserve">
     <value>{0}: nije podržano, čuva se nepromenjeno</value>
+  </data>
+  <data name="PrintSheetBlankPages" xml:space="preserve">
+    <value>Mesta bez strane: {0}.</value>
+  </data>
+  <data name="PrintSheetScaled" xml:space="preserve">
+    <value>Strane se štampaju u {0} % svoje veličine da bi stale na tabak.</value>
+  </data>
+  <data name="PrintSheetSignatureRemainder" xml:space="preserve">
+    <value>Poslednji tabak sadrži {0} od {1} strana.</value>
   </data>
   <data name="PrintTabBookMatter" xml:space="preserve">
     <value>Delovi knjige</value>

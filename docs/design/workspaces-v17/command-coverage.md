@@ -400,7 +400,7 @@ spacing mode…" and "…lists the print-only CSS and property name problems…"
 ### Print settings inspector
 
 The Inspector's Print tab (`InspectorTab.Print`, `Shell/Panels/Print/PrintSettingsPanel`) lists the settings of the
-Core registry (the 138 of the V17 reference, the footnote numbering and the notes heading of #594, the index heading of #595 and the settings #596 and #597 added) by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
+Core registry (the 138 of the V17 reference, the footnote numbering and the notes heading of #594, the index heading of #595, the settings #596 and #597 added and the page size on the sheet of #419) by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
 searches labels, help, category names and keys, filters to settings that differ from their default, says for each
 field whether it is inherited, stated or changed, and resets one field or the listed category. It follows the print
 ribbon that is opened (Page Layout: page setup; Typography: fonts, paragraphs, CSS; Preparation: normalization,
@@ -503,7 +503,7 @@ The settings behind the print ribbons and the inspector are one typed model in `
 
 | Concern | Owner | Status |
 | --- | --- | --- |
-| The 138 settings of the V17 reference, with `footnoteNumbering` and `footnoteTitle` (#594) and `indexTitle` (#595), in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
+| The 138 settings of the V17 reference, with `footnoteNumbering` and `footnoteTitle` (#594), `indexTitle` (#595) and `sheetScale` (#419), in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
 | A profile states only what it is told; an explicit zero or empty text is stated, an absent setting inherits; values outside a setting's kind, range, choices or length are refused | `PrintProfile`, `PrintProfiles` | Implemented |
 | Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )`, `PrintRibbons.Of( group )` | Implemented; the print ribbons are built from it (#442) |
 | Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |

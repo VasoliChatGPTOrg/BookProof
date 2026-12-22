@@ -50,6 +50,7 @@ internal sealed partial class GuiSuite
         CapturePrintCoverPreview();
         CapturePrintPageMap();
         CapturePrintCollectedNotes();
+        CapturePrintFittedSheets();
         CapturePrintComparison();
         CaptureProofingFindings();
         CaptureAccessibilityProblems();
@@ -303,6 +304,25 @@ internal sealed partial class GuiSuite
         report.Add( studio, "print-compare-facing-light-normal", "panel", "light" );
         studio.CloseTestSession();
     } );
+
+    // Issue #419 ("actual size/fit policy"; "actual preview evidence"): the sheet view of a signature whose A5 pages are set to
+    // fit landscape A4, with the line that states their scale and the short last signature, beside the inspector field that
+    // sets it, rendered for review in every theme.
+    private void CapturePrintFittedSheets() => CapturePrintInspector( "The print sheet view with pages set to fit their sheet states their scale beside the inspector's field in each application theme",
+        "print-fitted-sheets",
+        studio =>
+        {
+            StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ), ( "imposition", PrintSettingValue.Of( "signature-16" ) ), ( "sheetScale", PrintSettingValue.Of( "fit" ) ) );
+            SelectRibbonPage( studio, StudioRibbonTab.PrintOutput );
+            Execute( studio, "print-sheet-settings", "print-view-sheet" );
+        },
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.SheetAndBinding, "sheetScale", false );
+            CheckPrintFieldLabelsFit( studio, PrintSettingCategory.SheetAndBinding );
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.ShownUnits.Count > 0 && studio.PrintPreview.SheetText.Length > 0, "The fitted sheets capture shows no sheet or does not state its scale: " + studio.PrintPreview.Message );
+        } );
 
     /// <summary>
     /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>

@@ -11,25 +11,23 @@ public readonly record struct PrintSheetMark( bool Fold, long X1, long Y1, long 
 /// </summary>
 public static class PrintSheetMarks
 {
-    /// <summary>The length of a mark and its distance from the bleed of the block it marks: 5 mm and 2 mm.</summary>
-    private const long MarkLengthMicrometers = 5_000, MarkGapMicrometers = 2_000;
-
     /// <param name="plan">The plan of the sheets.</param>
     /// <param name="pageWidthMicrometers">The width of a page.</param>
     /// <param name="pageHeightMicrometers">The height of a page.</param>
     public static ImmutableArray<PrintSheetMark> Of( PrintImpositionPlan plan, long pageWidthMicrometers, long pageHeightMicrometers )
     {
         ArgumentNullException.ThrowIfNull( plan );
-        var settings = plan.Settings;
-        var gutter = settings.GutterMicrometers;
-        var ( blockWidth, blockHeight ) = ( PrintImpositionPlan.BlockLength( settings.PagesAcross, pageWidthMicrometers, gutter ),
-            PrintImpositionPlan.BlockLength( settings.PagesDown, pageHeightMicrometers, gutter ) );
-        var ( left, top ) = ( ( settings.SheetWidthMicrometers - blockWidth ) / 2, ( settings.SheetHeightMicrometers - blockHeight ) / 2 );
+        var folds = plan.Settings.Folds;
+        var block = plan.Block( pageWidthMicrometers, pageHeightMicrometers );
+        var ( left, top, right, bottom ) = ( block.Left, block.Top, block.Left + block.Width, block.Top + block.Height );
 
         // The edges the sheet is cut along: each page's edges on a grid, only the block's around folded pages.
-        var cutsAcross = settings.Folds ? [ left, left + blockWidth ] : Edges( left, settings.PagesAcross, pageWidthMicrometers );
-        var cutsDown = Edges( top, settings.PagesDown, pageHeightMicrometers );
-        var reach = settings.BleedMicrometers + MarkGapMicrometers;
+        var cutsAcross = folds ? [ left, right ] : Edges( left, block.PagesAcross, block.PageWidth );
+        var cutsDown = Edges( top, block.PagesDown, block.PageHeight );
+
+        // The marks keep their length and their distance from the bleed at every scale of the pages (#419).
+        var near = block.Bleed + PrintImpositionSettings.MarkGapMicrometers;
+        var far = near + PrintImpositionSettings.MarkLengthMicrometers;
         List<PrintSheetMark> marks = [];
         foreach ( var x in cutsAcross )
         {
@@ -38,21 +36,21 @@ public static class PrintSheetMarks
 
         foreach ( var y in cutsDown )
         {
-            marks.Add( new( false, left - reach, y, left - reach - MarkLengthMicrometers, y ) );
-            marks.Add( new( false, left + blockWidth + reach, y, left + blockWidth + reach + MarkLengthMicrometers, y ) );
+            marks.Add( new( false, left - near, y, left - far, y ) );
+            marks.Add( new( false, right + near, y, right + far, y ) );
         }
 
-        if ( settings.Folds )
+        if ( folds )
         {
-            marks.AddRange( Vertical( left + blockWidth / 2, true ) );
+            marks.AddRange( Vertical( left + block.Width / 2, true ) );
         }
 
         return [ .. marks ];
 
         IEnumerable<PrintSheetMark> Vertical( long x, bool fold ) =>
         [
-            new( fold, x, top - reach, x, top - reach - MarkLengthMicrometers ),
-            new( fold, x, top + blockHeight + reach, x, top + blockHeight + reach + MarkLengthMicrometers )
+            new( fold, x, top - near, x, top - far ),
+            new( fold, x, bottom + near, x, bottom + far )
         ];
 
         // The leading and trailing edge of every page in a row or column, each once where pages meet without a gutter.
@@ -61,7 +59,7 @@ public static class PrintSheetMarks
             .. Enumerable.Range( 0, pages )
                 .SelectMany( index => new[]
                 {
-                    start + index * ( pageLength + gutter ), start + index * ( pageLength + gutter ) + pageLength
+                    start + index * ( pageLength + block.Gutter ), start + index * ( pageLength + block.Gutter ) + pageLength
                 } )
                 .Distinct()
         ];

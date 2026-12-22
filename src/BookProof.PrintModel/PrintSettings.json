@@ -121,6 +121,7 @@
   {"key": "footerOffset", "category": "RunningMatter", "kind": "Number", "default": 5, "minimum": 0, "maximum": 30, "step": 0.5, "unit": "mm"},
   {"key": "sheetPaper", "category": "SheetAndBinding", "kind": "Paper", "default": "A4"},
   {"key": "sheetOrientation", "category": "SheetAndBinding", "kind": "Choice", "default": "landscape", "choices": ["portrait", "landscape"]},
+  {"key": "sheetScale", "category": "SheetAndBinding", "kind": "Choice", "default": "actual-size", "choices": ["actual-size", "fit"], "help": true},
   {"key": "bleed", "category": "SheetAndBinding", "kind": "Number", "default": 0, "minimum": 0, "maximum": 10, "step": 0.5, "unit": "mm"},
   {"key": "hardMargin", "category": "SheetAndBinding", "kind": "Number", "default": 3, "minimum": 0, "maximum": 30, "step": 0.5, "unit": "mm"},
   {"key": "duplex", "category": "SheetAndBinding", "kind": "Choice", "default": "long-edge", "choices": ["off", "long-edge", "short-edge", "manual"]},
