@@ -82,7 +82,7 @@ public sealed class StatusPanel
         Place( transient, announcer, 0, messageColumn );
         Place( messages, transient, 0, segments.Length * 2 );
         Root.Children.Add( messages );
-        DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? ControlsText.Format( ControlsText.TwoPartDetail, ControlsText.Revision, "Predgovor.xhtml" ) : "", StudioClasses.Muted ) );
+        DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( "", StudioClasses.Muted ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         SourcePositionStatus = RegisterControl( names, "StudioSourcePosition", Text( "", StudioClasses.Muted ) );
         SourcePositionStatus.IsVisible = false;

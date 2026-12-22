@@ -16,6 +16,7 @@ public sealed partial class StudioWindow
         ProjectLabel.Text = book.Title;
         SaveLabel.Text = ControlsText.Preview;
         GlobalStatus.Text = ShellText.StaticPreviewStatus;
+        DocumentStatus.Text = ControlsText.Format( ControlsText.TwoPartDetail, ControlsText.Revision, WorkspacePreview.Resource );
         _navigation.Tree.Items.Add( WorkspacePreview.Resources() );
         _navigation.Changes.ShowSample( book.Excerpts );
         foreach ( var tab in WorkspacePreview.Tabs( IconCommand( "close-tab", DocumentSurfacesText.CloseDocument, "close" ) ) )

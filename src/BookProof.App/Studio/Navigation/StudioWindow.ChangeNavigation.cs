@@ -1,4 +1,5 @@
 using Vipl.BookProof.DocumentNavigation;
+using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App;
 
@@ -59,7 +60,7 @@ public sealed partial class StudioWindow
 
         public IReadOnlyList<PageMarker> Pages => Window._liveBaselinePages;
 
-        SyncPanes IChangeNavigationHost.PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
+        public SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 

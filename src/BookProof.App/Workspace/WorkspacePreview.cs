@@ -6,7 +6,8 @@ namespace Vipl.BookProof.App.Workspace;
 internal sealed class WorkspacePreview( DocumentPanes panes, Func<string, string, string, Button> command )
 {
     private const string OriginalFile = "Kant_original.epub", RevisionFile = "Kant_revision.epub";
-    private const string Resource = "Predgovor.xhtml", NextResource = "Uvod.xhtml";
+    internal const string Resource = "Predgovor.xhtml";
+    private const string NextResource = "Uvod.xhtml";
 
     private static DocumentPreview Book => DocumentPreview.Sample;
 
