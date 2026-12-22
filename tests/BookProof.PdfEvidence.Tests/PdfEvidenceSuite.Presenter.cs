@@ -179,9 +179,14 @@ public sealed partial class PdfEvidenceSuite
         Assert.Null( await scan.Router.ExecuteAsync( "pdf-reference-region" ) );
         Assert.True( first != project.PdfContent && identity == scan.Pages.Scan.Identity && project is { PdfPage: 1, PdfRegions.Count: 0, PdfVerifications.Count: 0 } );
         Assert.Equal( PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect, scan.Statuses[ ^ 1 ] );
-        scan.EditRegion = Task.FromResult<PdfReferenceRegion?>;
+        scan.EditRegion = region => Task.FromResult<PdfReferenceRegion?>( region with
+        {
+            Width = .5
+        } );
         Assert.Null( await scan.Router.ExecuteAsync( "pdf-reference-region" ) );
-        Assert.Equal( identity, Assert.Single( project.PdfRegions ).SourceHash );
+        var kept = Assert.Single( project.PdfRegions );
+        Assert.Equal( identity, kept.SourceHash );
+        Assert.Equal( .5, kept.Width );
     } );
 
     /// <summary>Runs the check with a window that shows a scan whose pages <paramref name="render"/> draws.</summary>
