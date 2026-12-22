@@ -21,10 +21,27 @@ public sealed partial class WorkflowTests
             Jobs[ "prepare" ], worker[ "jobs" ][ "verify" ], Jobs[ "intermodule-tests" ], Jobs[ "module-macos" ]
         } )
         {
-            var restore = Assert.Single( Steps( job ), step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true
-                && Field( step[ "with" ], "path" ) != ".bookproof/last-composition.json" );
+            var restore = Assert.Single( Steps( job ),
+                step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true
+                && Field( step[ "with" ], "path" ) is not ( ".bookproof/last-composition.json" or ".bookproof/semantic-cache" ) );
             Assert.Equal( "${{ !inputs.rebuild_modules }}", Field( restore, "if" ) );
         }
+    }
+
+    // #703. A manual clean build must never reuse scoped analysis. Never publish evidence from untrusted branches.
+    [ Fact ]
+    public void SemanticEvidenceHonorsFullRebuildAndTrustedWriters()
+    {
+        var steps = Steps( Load( "module.yml" )[ "jobs" ][ "verify" ] ).ToList();
+        var restore = Assert.Single( steps, step => Field( step, "id" ) == "semantic" );
+        Assert.Contains( "!inputs.rebuild_modules", Field( restore, "if" ) );
+        var worker = Assert.Single( steps, step => Field( step, "id" ) == "worker" );
+        Assert.Equal( "${{ !inputs.rebuild_modules && 'observe' || 'off' }}", Field( worker[ "env" ], "BOOKPROOF_IMPACT" ) );
+        Assert.Equal( "${{ steps.semantic.outputs.cache-matched-key }}", Field( worker[ "env" ], "IMPACT_MATCH" ) );
+        var save = Assert.Single( steps, step => Field( step, "name" ) == "Cache verified scoped analysis" );
+        Assert.Contains( "github.ref == 'refs/heads/main'", Field( save, "if" ) );
+        Assert.Contains( "steps.worker.outputs.semantic != ''", Field( save, "if" ) );
+        Assert.True( steps.IndexOf( restore ) < steps.IndexOf( worker ) && steps.IndexOf( worker ) < steps.IndexOf( save ) );
     }
 
     // #666, #670. Only verified receipts can skip the scanners. Prefetch in parallel with tool installation (run 1799).

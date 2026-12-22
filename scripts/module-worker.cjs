@@ -6,6 +6,7 @@ const {appendFileSync, mkdirSync, rmSync, statSync, writeFileSync} = require('no
 const {join} = require('node:path');
 const {snapshot, digest} = require('./module-plan.cjs');
 const {stage, gate, analyze} = require('./scoped-quality.cjs');
+const {impact} = require('./semantic-impact.cjs');
 
 const repository = 'https://github.com/VasoliChatGPTOrg/BookProof';
 const tool = 'tools/BookProof.ModuleBuild/bin/Release/net11.0/BookProof.ModuleBuild.dll';
@@ -23,15 +24,19 @@ function worker(root, owner, plan, env, execute = execFileSync) {
   const run = runWith({});
   const time = (part, name, action) => stage({owner, part}, name, action, env);
   const jb = join(env.RUNNER_TEMP, 'resharper/jb');
+  const analysis = impact(root, entry, env, jb, () => store('index', env.GITHUB_SHA));
+  let inspectionTime;
 
   function inspect(part) {
     const solution = '.bookproof/modules/Inspect.' + part + '.slnx';
     const properties = {BookProofBuildingModule: owner};
     if (part === 'tests') properties.BookProofModulePackageTest = 'true';
     const scoped = runWith(properties);
+    const source = part === 'source' && analysis;
+    const cleanup = source ? runWith({...properties, ...source.capture}) : scoped;
     const patch = join(report, part + '.patch');
     time(part, 'Cleanup and Debug build', () => {
-      scoped(process.execPath, 'scripts/cleanup.cjs', '--jb', jb, '--patch', patch,
+      cleanup(process.execPath, 'scripts/cleanup.cjs', '--jb', jb, '--patch', patch,
         '--solution', solution, '--owner', owner, '--part', part);
       if (statSync(patch).size) {
         writeFileSync(join(report, part + '.ready'), 'verified\n');
@@ -39,8 +44,11 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       }
       rmSync(patch);
     });
+    if (source) time(part, 'Semantic index and evidence', source.prepare);
+    const started = performance.now();
     time(part, 'InspectCode', () => {
       const output = join(report, part + '.sarif');
+      if (source && source.restore(output)) return gate(output);
       // #670. Cleanup already built the Debug model. Only the global workflow can see downstream callers.
       run(jb, 'inspectcode', join(root, solution), '--no-build', '--no-swea', '--severity=HINT',
         '--exclude=**/external/**;**/bin/**;**/obj/**',
@@ -48,6 +56,7 @@ function worker(root, owner, plan, env, execute = execFileSync) {
         '--caches-home=' + join(work, 'inspect-cache-' + part), '--format=Sarif', '--output=' + output);
       gate(output);
     });
+    if (source) inspectionTime = performance.now() - started;
     analyze(root, {owner, part, solution, output: join(report, part), codeql: env.CODEQL}, scoped, env);
   }
 
@@ -89,6 +98,7 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       time(scope, 'Run tests', () => run('dotnet', 'test', test.project, '-c', 'Release', '--no-build', flags.at(-1), packageTest));
     }
     store('promote', reused || commit, hash);
+    if (!reused && analysis) analysis.finish(join(report, 'source.sarif'), hash, inspectionTime);
   }
 
   function key(core) {

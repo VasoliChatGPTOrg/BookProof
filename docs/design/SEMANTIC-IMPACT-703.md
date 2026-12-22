@@ -1,0 +1,71 @@
+# Incremental inspection evidence (#703)
+
+The module worker is in **observation mode**. On an eligible package miss it compares an isolated Debug InspectCode
+result from a prior successful main run with a fresh inspection. It still runs every required check. A green package
+receipt takes the existing fast path. The package scheduler, exact dependency verification, integration and application
+publishing decisions are unchanged.
+
+## Evidence and boundaries
+
+1. The existing Debug cleanup build records its Csc arguments and compiler-generated source. A cleanup patch stops
+   the worker before cache lookup can authorize any result. No extra MSBuild invocation is required.
+2. BookProof.ModuleBuild replays the Roslyn front end without emitting code. It records declarations, accessibility,
+   declaration and body hashes, resolved symbol IDs, overload candidates, extension origins, overridden methods
+   and dependencies from attributes, base types and generic constraints. Reverse traversal uses both snapshots so
+   removals and cycles are visible. Type-level hashes conservatively include nested implementations.
+3. The source key includes the existing production inputs and policy files without resolved package versions.
+   The compiler context adds the compiler identity, options, source, analyzer and configuration bytes, references
+   and aliases. A reference can use SDK reference metadata only when the implementation in the verified upstream
+   archive matches both the producer output and the resolved compiler input by SHA-256. Other references use exact
+   content hashes. This includes unsupported package layouts. The metadata comparison covers all reference declarations,
+   so adding an overload invalidates inspection even when old edges did not mention it.
+4. Only the analysis fingerprint normalizes the reference MVID and the SDK informational version's exact Git suffix.
+   Files, assembly versions, NuGet provenance and verification receipts retain their original values. Missing compiler
+   inputs, failed binding, detected reflection or dynamic dispatch, extra files, XAML and generated source prevent reuse.
+   The syntax graph alone cannot authorize a hit. Only the current module is loaded for analysis.
+5. The trusted main worker saves an index and a zero-finding SARIF result after successful package promotion. The
+   Actions key binds the exact record bytes to the module. A restored record needs the matched key, the expected owner,
+   a main source revision, verified archive hash, successful status, supported model and valid zero-finding SARIF.
+   A miss or invalid record runs inspection. The owner prefix retrieves the most recent evidence, so an older equivalent
+   entry can be missed after an intervening change. A clean rebuild bypasses both read and write paths.
+
+The independent inspection key includes the local implementation even for private edits. API and compiler model keys
+are diagnostic only. Packaging and test keys remain exact. Cleanup, compilation, Qodana, CodeQL, tests, cross-module
+checks and whole-program inspection need stronger evidence to narrow their scopes. Release builds and pull requests
+cannot opt themselves into reuse. The worker has an offline-tested reuse path for scoped source InspectCode only.
+The workflow explicitly selects observation. In reuse mode every twentieth run and scheduled runs force a fresh
+inspection when the worker runs. This sampling policy does not replace periodic full rebuilds.
+
+## Reproducible planner experiment
+
+Run `node --test .github/actions/verification-summary/semantic-impact.test.cjs` from the root. The test applies
+synthetic changes to the real registry graph, with a synthetic compiler context for every consumer. The result below
+is an upper bound on eligible source inspections before unsupported models, cache availability or tool differences.
+No GitHub jobs were skipped in this experiment.
+
+| Scenario | Changed or forced packages | Unchanged packages | Possible matching inspections |
+| --- | ---: | ---: | ---: |
+| No change | 0 | 61 | 0 |
+| Print workspace leaf | 1 | 60 | 0 |
+| Core private implementation | 57 | 4 | 56 |
+| Core contract affecting all consumers | 57 | 4 | 0 |
+| Global editor configuration | 61 | 0 | 0 |
+| Forced full verification | 61 | 0 | 0 |
+
+Node 24 took roughly 10–18 ms per synthetic scenario on the development runner. This measures planner and key
+decisions only. It excludes Roslyn, cache transfers, analyzers and package work.
+
+## Server validation before enabling reuse
+
+* Compare cold and warm successful runs on main. Record the run and job URLs, revisions, number of affected packages,
+  source InspectCode decisions and actual zero-finding outcomes. Check the semantic index phase and the separate
+  Actions restore and save steps for time and space overhead. Correlate matches with the measured fresh InspectCode
+  durations. Treat these as potential savings until a controlled run actually skips work.
+* Exercise each scenario above and a test-only edit. Verify overload, attribute, default, nullable, extension, internal,
+  configuration and SDK changes invalidate their relevant inputs. Inspect actual fallback rates, especially projects
+  using generators and XAML. Validate actual SDK reference metadata stability for a private change and ensure an added
+  public candidate misses even when no caller was previously bound to that member.
+* Repeat on identical inputs with `rebuild_modules=true`, integration enabled, verification only and no release.
+  Compare zero findings, test counts, package contents, provenance and application checks. Any discrepancy blocks reuse.
+* Keep #703 open for measured speedup, downstream use of persisted cross-module edges, broader per-tool policies and
+  automated full-pipeline equivalence and timing reports. Approval to enable reuse requires production evidence.

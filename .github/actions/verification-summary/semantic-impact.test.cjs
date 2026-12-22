@@ -1,0 +1,155 @@
+'use strict';
+
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
+const {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
+const {join} = require('node:path');
+const {tmpdir} = require('node:os');
+const {affected, impact, keys, prefix, trusted} = require('../../../scripts/semantic-impact.cjs');
+const {digest, plan} = require('../../../scripts/module-plan.cjs');
+
+const consumer = {id: 'BookProof.Module.Consumer', project: 'src/Consumer/Consumer.csproj',
+  version: '1.0.0', tests: [{project: 'tests/Consumer/Test.csproj', kind: 'test'}]};
+const producer = {...consumer, id: 'BookProof.Module.Shared', project: 'src/Shared/Shared.csproj',
+  tests: [{project: 'tests/Shared/Test.csproj', kind: 'test'}]};
+const symbol = (id, ...dependencies) => ({id, accessibility: 'Public', implementation: digest(id),
+  contract: digest(id), dependencies});
+const index = {context: digest('Debug'), symbols: [symbol('Consumer.Run', 'Shared.Use')], fallback: []};
+const tool = digest('jetbrains');
+const sarif = JSON.stringify({version: '2.1.0', runs: [{tool: {driver: {name: 'InspectCode'}}, results: []}]});
+
+function modules(changed) {
+  const registry = {schema: 1, modules: [producer, {...consumer, dependencies: [producer.id]}]};
+  const files = [producer.project, consumer.project, producer.tests[0].project, consumer.tests[0].project,
+    'src/Consumer/C.cs', 'src/Shared/S.cs', '.editorconfig', 'scripts/semantic-impact.cjs'];
+  return plan(registry, Object.fromEntries(files.map(path => [path, ['100644', path === changed ? 'b' : 'a']]))).modules;
+}
+
+// #703. Private changes still invalidate local analysis, package versions and all runtime consumers.
+test('only isolated static checks preserve their keys on equal reference contracts', () => {
+  const [shared, current] = modules();
+  const [edited, dependent] = modules('src/Shared/S.cs');
+  assert.notEqual(keys(edited, index, tool).inspect, keys(shared, index, tool).inspect);
+  const before = keys(current, index, tool);
+  const after = keys(dependent, index, tool);
+  assert.notEqual(before.package, after.package);
+  assert.notEqual(before.tests, after.tests);
+  assert.equal(before.inspect, after.inspect);
+  for (const changed of ['src/Consumer/C.cs', '.editorconfig', 'scripts/semantic-impact.cjs']) {
+    assert.notEqual(before.inspect, keys(modules(changed)[1], index, tool).inspect);
+  }
+  assert.notEqual(before.inspect, keys(dependent, {...index, context: digest('new overload')}, tool).inspect);
+  assert.notEqual(before.inspect, keys(dependent, index, digest('updated tool')).inspect);
+});
+
+// #703. Follow removed edges, transitive consumers and cycles across package boundaries.
+test('reverse closure covers both old and new symbols', () => {
+  const end = {symbols: [symbol('Root.Start', 'Consumer.Run'), symbol('Other')]};
+  const before = {symbols: [symbol('Shared.Use', 'Shared.Old'), symbol('Shared.Old', 'Shared.Use')]};
+  const after = {symbols: [symbol('Shared.Use', 'Shared.New'), symbol('Shared.New')]};
+  assert.deepEqual(affected([before, index, end], [after, index, end]),
+    new Set(['Shared.Old', 'Shared.Use', 'Shared.New', 'Consumer.Run', 'Root.Start']));
+  assert.equal(affected([after, index], [after, index]).size, 0);
+});
+
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'semantic-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const output = join(root, 'source.sarif');
+  const jb = join(root, 'jb');
+  writeFileSync(jb, 'inspector');
+  const env = {BOOKPROOF_IMPACT: 'reuse', GITHUB_SHA: 'a'.repeat(40), GITHUB_REF: 'refs/heads/main',
+    GITHUB_EVENT_NAME: 'push', GITHUB_RUN_NUMBER: '11', GITHUB_OUTPUT: join(root, 'output')};
+  const directory = join(root, '.bookproof/impact');
+  mkdirSync(directory, {recursive: true});
+  function read(model = index, entry = modules()[1]) {
+    const step = impact(root, entry, env, jb, () => {
+      if (!model) throw new Error('no compiler trace');
+      writeFileSync(join(directory, 'index.json'), JSON.stringify(model));
+    });
+    step?.prepare();
+    return step;
+  }
+  const first = read();
+  assert.equal(first.restore(output), false);
+  writeFileSync(output, sarif);
+  first.finish(output, digest('verified'));
+  rmSync(output);
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('=')[1];
+  return {env, read, output, cache: join(root, '.bookproof/semantic-cache/inspection.json')};
+}
+
+// #703. A hit can travel to another runner and another revision. Unknown models and release runs fail closed.
+test('cached reports require the same inputs, supported model and trusted provenance', t => {
+  const {env, read, output, cache} = fixture(t);
+  env.GITHUB_SHA = 'b'.repeat(40);
+  env.BOOKPROOF_IMPACT = 'observe';
+  assert.ok(!read().restore(output));
+  env.BOOKPROOF_IMPACT = 'reuse';
+  assert.ok(read(index, modules('src/Shared/S.cs')[1]).restore(output));
+  assert.equal(readFileSync(output, 'utf8'), sarif);
+  assert.ok(!read(index, modules('src/Consumer/C.cs')[1]).restore(output));
+  assert.ok(!read({...index, context: digest('changed')}).restore(output));
+  for (const reason of ['dynamic binding', 'reflection', 'source generators', 'additional files or XAML']) {
+    assert.ok(!read({...index, fallback: [reason]}).restore(output));
+  }
+  assert.ok(!read(null).restore(output));
+  env.GITHUB_RUN_NUMBER = '20';
+  assert.ok(!read().restore(output));
+  env.GITHUB_RUN_NUMBER = '21';
+  writeFileSync(cache, '{}');
+  assert.ok(!read().restore(output));
+  env.GITHUB_REF = 'refs/tags/v1';
+  assert.equal(read(), null);
+  env.GITHUB_REF = 'refs/heads/main';
+  env.BOOKPROOF_IMPACT = 'off';
+  assert.equal(read(), null);
+});
+
+// #703. Even matching digests cannot authorize failed reports, missing results, foreign writers or mismatched modules.
+test('only successful zero-finding evidence is admissible', t => {
+  const {cache} = fixture(t);
+  const record = JSON.parse(readFileSync(cache));
+  for (const change of [{owner: 'another'}, {success: false}, {ref: 'refs/heads/other'}, {report: '{}'},
+    {report: sarif.replace('[]', '[{"level":"warning"}]')}, {archive: 'bad'}]) {
+    const data = JSON.stringify({...record, ...change});
+    const matched = prefix(consumer.id) + createHash('sha256').update(data).digest('hex');
+    assert.throws(() => trusted(data, matched, consumer.id));
+  }
+});
+
+// #703. Compare decisions on the repository's package graph. Equivalent contracts are simulated, never CI evidence.
+test('shared implementation changes expose isolated inspections without changing package scheduling', t => {
+  const registry = require('../../../build/modules.json');
+  const files = Object.fromEntries([...registry.modules.flatMap(m => [m, ...m.tests]), ...registry.contracts]
+    .map(item => [item.project, ['100644', 'base']]));
+  const baseline = plan(registry, files).modules;
+  const producer = baseline.find(m => m.id === 'BookProof.Module.Core');
+  const leaf = baseline.find(m => m.id === 'BookProof.Module.Workspaces.Print');
+  const key = (entry, model) => keys(entry, model, tool).inspect;
+  function measure(name, path, changedContract = false, bypass = false) {
+    const start = performance.now();
+    const entries = plan(registry, path ? {...files, [path]: ['100644', 'change']} : files).modules;
+    let jobs = 0;
+    let matches = 0;
+    for (const [i, entry] of entries.entries()) {
+      if (!bypass && entry.fingerprint === baseline[i].fingerprint) continue;
+      jobs++;
+      const model = changedContract ? {...index, context: digest('contract change')} : index;
+      if (!bypass && key(entry, model) === key(baseline[i], index)) matches++;
+    }
+    t.diagnostic(name + ': ' + jobs + ' affected, ' + (entries.length - jobs) + ' unchanged, ' +
+      matches + ' possible matches, ' + (performance.now() - start).toFixed(1) + ' ms');
+    return {jobs, matches};
+  }
+  assert.deepEqual(measure('no-op'), {jobs: 0, matches: 0});
+  assert.deepEqual(measure('leaf', leaf.project), {jobs: 1, matches: 0});
+  const shared = measure('shared body', producer.project);
+  assert.ok(shared.matches > 0);
+  assert.equal(shared.matches, shared.jobs - 1);
+  assert.deepEqual(measure('shared contract', producer.project, true), {jobs: shared.jobs, matches: 0});
+  const full = {jobs: baseline.length, matches: 0};
+  assert.deepEqual(measure('global', '.editorconfig'), full);
+  assert.deepEqual(measure('release bypass', null, false, true), full);
+});

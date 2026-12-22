@@ -1,0 +1,133 @@
+using System.IO.Compression;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Vipl.BookProof.ModuleBuild;
+using Xunit;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed class SemanticImpactTests
+{
+    // #703. Expression bodies do not change the declaration. Optional parameter defaults do affect callers.
+    [ Fact ]
+    public void ContractsAndImplementationHaveDifferentInputs()
+    {
+        var before = Read( "1", "1" );
+        var body = Read( "1", "2" );
+        var contract = Read( "2", "1" );
+        Assert.Equal( before.Id, body.Id );
+        Assert.Equal( before.Contract, body.Contract );
+        Assert.NotEqual( before.Implementation, body.Implementation );
+        Assert.NotEqual( before.Contract, contract.Contract );
+
+        static SymbolFingerprint Read( string parameter, string body ) =>
+            Assert.Single( Index( $"public class A {{ public int Value(int x = {parameter}) => {body}; }}" ).Symbols,
+                item => item.Id.Contains( "M:A.Value", StringComparison.Ordinal ) );
+    }
+
+    // #703. A newly applicable overload or an extension method can change binding without editing the caller.
+    [ Fact ]
+    public void IndexIncludesOverloadCandidatesAndReducedExtensionOrigin()
+    {
+        var index = Index( """
+            internal static class Extensions
+            {
+                public static int Read(this Consumer value) => 0;
+            }
+            internal class Consumer
+            {
+                private int Select(int x) => 1;
+                private int Select(string x) => 2;
+                public int Use() => Select(this.Read());
+            }
+            """ );
+        var use = Assert.Single( index.Symbols, item => item.Id.EndsWith( "M:Consumer.Use", StringComparison.Ordinal ) );
+        Assert.Contains( "Sample/M:Consumer.Select(System.Int32)", use.Dependencies );
+        Assert.Contains( "Sample/M:Consumer.Select(System.String)", use.Dependencies );
+        Assert.Contains( "Sample/M:Extensions.Read(Consumer)", use.Dependencies );
+        Assert.Contains( index.Symbols, item => item.Accessibility == "Internal" );
+    }
+
+    // #703. Runtime dispatch has dependencies beyond the compiler member graph.
+    [ Fact ]
+    public void DynamicBindingDisablesReuse() =>
+        Assert.Contains( "dynamic binding", Index( "class A { void Run(dynamic receiver) => receiver.Foo(); }" ).Fallback );
+
+    // #703. Exercise the Csc response parser without a second build. Changed compiler options must break a hit.
+    [ Fact ]
+    public void ReplayTracksEffectiveCompilerInputs()
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = directory.FullName;
+            File.WriteAllText( Path.Combine( path, "Example.cs" ), "public sealed class Example {}" );
+            var first = Read( "DEBUG" );
+            var second = Read( "DEBUG,TRACE" );
+            Assert.NotEqual( first.Context, second.Context );
+            Assert.Equal( Assert.Single( first.Symbols ).Id, Assert.Single( second.Symbols ).Id );
+
+            SymbolIndex Read( string constants )
+            {
+                File.WriteAllLines( Path.Combine( path, "compiler.rsp" ),
+                    [ "/target:library", "/out:Sample.dll", $"/define:{constants}", $"/reference:{typeof( object ).Assembly.Location}", "Example.cs" ] );
+                return CompilerIndex.Read( path, path, new Dictionary<string, ReferenceProof>( StringComparer.Ordinal ), string.Empty );
+            }
+        }
+        finally
+        {
+            directory.Delete( true );
+        }
+    }
+
+    // #703. Only a recognized SDK source revision can vary across equivalent scoped analysis runs.
+    [ Fact ]
+    public void RevisionNormalizationRetainsVersionAndUnrecognizedValues()
+    {
+        var first = new string( 'a', 40 );
+        var second = new string( 'b', 40 );
+        Assert.Equal( Hash( "1", first, first ), Hash( "1", second, second ) );
+        Assert.NotEqual( Hash( "1", first, first ), Hash( "2", second, second ) );
+        Assert.NotEqual( Hash( "1", first, first ), Hash( "1", first, second ) );
+
+        static string Hash( string version, string suffix, string revision ) => InspectionMetadata.Source(
+            CSharpSyntaxTree.ParseText( $"[assembly: System.Reflection.AssemblyInformationalVersionAttribute(\"{version}+{suffix}\")]" ), revision );
+    }
+
+    // #703. Never equate a stale reference assembly with a different packed implementation.
+    [ Fact ]
+    public void ReferenceEvidenceRequiresThePackedBinary()
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            const string asset = "lib/net11.0/Sample.dll";
+            var module = new Module( "Sample", "1.0.0", "test", "Sample.csproj", [ asset ], [], new Dictionary<string, string>() );
+            var package = Path.Combine( directory.FullName, module.FileName );
+            var reference = Path.Combine( directory.CreateSubdirectory( "obj/Release/net11.0/ref" ).FullName, "Sample.dll" );
+            var implementation = Path.Combine( directory.CreateSubdirectory( "bin/Release/net11.0" ).FullName, "Sample.dll" );
+            File.Copy( typeof( SemanticImpactTests ).Assembly.Location, reference );
+            File.Copy( reference, implementation );
+            using ( var archive = ZipFile.Open( package, ZipArchiveMode.Create ) )
+            {
+                archive.CreateEntryFromFile( implementation, asset );
+            }
+
+            var proof = ReferenceProof.Read( directory.FullName, module, package, string.Empty );
+            Assert.NotNull( proof );
+            Assert.Equal( PackageVerifier.Hash( implementation ), proof.Implementation );
+            File.WriteAllText( implementation, "changed" );
+            Assert.Null( ReferenceProof.Read( directory.FullName, module, package, string.Empty ) );
+        }
+        finally
+        {
+            directory.Delete( true );
+        }
+    }
+
+    private static SymbolIndex Index( string source ) => SymbolIndex.Create( CSharpCompilation.Create( "Sample",
+        [ CSharpSyntaxTree.ParseText( source ) ], [ MetadataReference.CreateFromFile( typeof( object ).Assembly.Location ) ],
+        new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary ) ),
+        "fixture",
+        [] );
+}

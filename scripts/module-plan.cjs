@@ -8,7 +8,7 @@ const {join, posix} = require('node:path');
 
 const registryPath = 'build/modules.json';
 const globalInputs = ['global.json', '.editorconfig', 'Directory.Build.*', 'Directory.Packages.props',
-  'NuGet.Config', 'nuget.config', 'scripts/module-plan.cjs',
+  'NuGet.Config', 'nuget.config', 'scripts/module-plan.cjs', 'scripts/semantic-impact.cjs',
   '.github/actions/verification-summary/sarif.cjs', '.github/actions/verification-summary/action.yml',
   'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module-worker.cjs',
   'scripts/cleanup.cjs', 'tools/BookProof.CodeStyle', 'tools/BookProof.ModuleBuild', 'scripts/scoped-quality.cjs',
@@ -112,8 +112,9 @@ function plan(registry, files) {
     const fingerprint = digest({module: entry, files: source, dependencies: resolved});
     // #670. Fixtures and the test host are consumed only by test projects.
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
-    const binary = digest({module: entry, files: select([...shared, ...production]), dependencies: resolved});
-    const item = {...entry, fingerprint, binary, version: entry.version + '-ci.h' + binary.slice(0, 32),
+    const localInputs = {module: entry, files: select([...shared, ...production])};
+    const binary = digest({...localInputs, dependencies: resolved});
+    const item = {...entry, fingerprint, binary, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
       resolved_dependencies: resolved, submodules: pins(source)};
     result.set(key, item);
     visiting.delete(key);
