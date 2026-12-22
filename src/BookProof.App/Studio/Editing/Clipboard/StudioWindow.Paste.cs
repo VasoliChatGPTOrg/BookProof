@@ -10,7 +10,6 @@ public sealed partial class StudioWindow
             DesignRangeController.AcrossBlocks,
             () => !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true,
             DesignRanges.ResumeParagraph,
-            message => GlobalStatus.Text = message,
             UiText.Lookup );
         commands.Register( _commandRouter, ContentEditingUnavailable, ClipboardTables.Read,
             table => Dialogs.ClipboardTableAsync( this, table ), SourceTables.InsertRows, () => RichContentText.TableUpdatedDraft );

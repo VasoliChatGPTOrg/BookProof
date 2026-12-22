@@ -3,7 +3,7 @@ using AngleSharp.Dom;
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>What the rich content commands ask of the workspace that shows the book (#646).</summary>
-public interface IRichContentHost<TOwner>
+public interface IRichContentHost<TOwner> : IContentEditHost
 {
     TOwner Owner { get; }
     IRichContentDialogs<TOwner> Dialogs { get; }
@@ -20,9 +20,6 @@ public interface IRichContentHost<TOwner>
 
     /// <summary>Why the validation profile of the project refuses these elements, or null when it allows them all.</summary>
     string? ElementsUnavailable( string[] elements );
-
-    /// <summary>Runs one edit of the selected content, unless the command is refused there.</summary>
-    Task RunAtSelectionAsync( string command, Func<IContentEdit, Task> edit );
 
     /// <summary>The printed page labels that the calibration assigns to a page of the scan.</summary>
     Task<string[]> PrintedLabelsAsync( int scanPage );

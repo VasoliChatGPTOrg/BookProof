@@ -9,7 +9,6 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
     Func<DocumentSelection?, bool> acrossBlocks,
     Func<bool> editingParagraph,
     Action<SourceBuffer> resume,
-    Action<string> report,
     Func<string, string> text )
 {
     public void Register<T, TTable>( CommandRegistry<T> router,
@@ -28,8 +27,7 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
             false,
             ( content, _, ct ) => parse( content, ct ),
             preview,
-            ( context, _, table, header, ct ) => insert( context.Selection.Source.Text, context.Selection.Range.Anchor,
-                context.Selection.Range.Active, table, header, context.Profile, ct ),
+            ( edit, _, table, header, ct ) => insert( edit.Text, edit.Anchor, edit.Active, table, header, edit.Profile, ct ),
             tableStatus );
     }
 
@@ -37,14 +35,13 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
         true,
         ( content, profile, ct ) => ClipboardSanitizer.Prepare( content, PasteMode.SupportedFormatting, profile, ct ),
         preview => requested is null ? choose( preview ) : Task.FromResult( requested ),
-        ( context, content, _, mode, ct ) =>
+        ( edit, content, _, mode, ct ) =>
         {
-            var range = SourceSelectionState.TextRange( context.Selection );
-            var source = context.Selection.Source.Text;
-            if ( !acrossBlocks( context.Selection.Design ) )
-                return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode, context.Profile, ct );
-            var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
-            return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode, context.Profile, ct );
+            var ( anchor, active ) = edit.ReadInsertion();
+            if ( !acrossBlocks( edit.DesignRange ) )
+                return SourcePaste.Apply( edit.Text, anchor, active, content, mode, edit.Profile, ct );
+            var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( edit.Text, anchor, active, "", ct );
+            return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode, edit.Profile, ct );
         },
         () => text( "PasteAddedToDraft" ) );
 
@@ -52,29 +49,20 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
         bool restoreFocus,
         Func<ClipboardContent, ValidationProfile, CancellationToken, TPreview> prepare,
         Func<TPreview, Task<TChoice?>> confirm,
-        Func<ContentDialogContext, ClipboardContent, TPreview, TChoice, CancellationToken, SourceStructureResult> transform,
-        Func<string> status ) where TChoice : struct => edits.RunDialogAsync( command,
-            async ( context, work ) =>
+        Func<IContentEdit, ClipboardContent, TPreview, TChoice, CancellationToken, SourceStructureResult> transform,
+        Func<string> status ) where TChoice : struct => edits.RunAsync( command,
+            async edit =>
     {
-        var resumeEditing = restoreFocus && ( acrossBlocks( context.Selection.Design ) || editingParagraph() );
-        var content = await read( work.Token );
-        if ( !Current() )
+        var resumeEditing = restoreFocus && ( acrossBlocks( edit.DesignRange ) || editingParagraph() );
+        var content = await read( edit.Cancellation );
+        if ( !edit.IsCurrent )
             return;
-        var preview = await Task.Run( () => prepare( content, context.Profile, work.Token ), work.Token );
-        if ( !Current() || await confirm( preview ) is not { } choice || !work.IsCurrent )
+        var preview = await Task.Run( () => prepare( content, edit.Profile, edit.Cancellation ), edit.Cancellation );
+        if ( !edit.IsCurrent || await confirm( preview ) is not { } choice || !edit.CanApply( text( "PasteContextChanged" ) ) )
             return;
-        if ( !Current() )
+        if ( await edit.TransformAsync( ( _, _, _, ct ) => transform( edit, content, preview, choice, ct ), status() ) && resumeEditing )
         {
-            report( text( "PasteContextChanged" ) );
-            return;
+            resume( edit.Buffer );
         }
-        var applied = await edits.TransformAsync( context.Selection, ( _, _, _, ct ) => transform( context, content, preview, choice, ct ), status(), Current );
-        if ( applied && resumeEditing )
-        {
-            resume( context.Selection.Source.Buffer );
-        }
-        return;
-
-        bool Current() => work.IsCurrent && edits.IsCurrent( context );
     } );
 }
