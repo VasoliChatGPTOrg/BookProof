@@ -20,7 +20,7 @@ public sealed partial class StyleLibraryWorkflows( IStyleLibraryHost host, IStyl
         var name = command == StyleCommands.Duplicate ? ControlsText.Format( FormattingText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : FormattingText.NewStyle;
         var style = create ? BookStyles.CreateUserStyle( template, name ) : BookStyles.Copy( template );
         // A new style has no uses yet; an existing one says how many elements its definition changes.
-        int? uses = create ? null : StyleUsage.Locate( target.Book, [ template ], new NavigationSources( target ).Read ).Sum( entry => entry.Uses.Length );
+        int? uses = create ? null : StyleUsage.Locate( target.Book, [ template ], new StyleSources( target.Session, target.Book ).Read ).Sum( entry => entry.Uses.Length );
         var selected = await dialogs.EditAsync( style, create, new( target.Book, uses ) );
         if ( selected is null || !StillCurrent( work, target ) )
             return;

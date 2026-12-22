@@ -3,7 +3,18 @@ using AngleSharp.Dom;
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>One element that uses a style: its document, Design paragraph, tag, text excerpt and source position.</summary>
-public sealed record StyleUse( string Path, int BlockIndex, string Tag, string Excerpt, int? SourceOffset );
+public sealed record StyleUse( string Path, int BlockIndex, string Tag, string Excerpt, int? SourceOffset )
+{
+    /// <summary>Where the editor opens the use.</summary>
+    public DocumentLocation Location => new( BookSide.Revision, Path )
+    {
+        SourceOffset = SourceOffset,
+        BlockIndex = BlockIndex
+    };
+
+    /// <summary>The use as a line of a list.</summary>
+    internal string Caption => ControlsText.Format( FormattingText.StyleUseRow, Path, BlockIndex + 1, Tag, Excerpt );
+}
 
 /// <summary>A catalog style and every element of the book that uses it.</summary>
 public sealed record StyleUsageEntry( NamedStyle Style, ImmutableArray<StyleUse> Uses );
