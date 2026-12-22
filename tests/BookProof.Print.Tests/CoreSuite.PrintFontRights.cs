@@ -226,8 +226,13 @@ public sealed partial class CoreSuite
         static double Size( PrintLayout layout, string name ) => PrintFontSizeOf( layout, name );
     }
 
+    // #675, run 2485. The engine can use these faces even when it rejects the book's Source Sans file.
+    [ Theory ]
+    [ InlineData( "DejaVu Serif", "DejaVu Serif Italic" ) ]
+    [ InlineData( "Noto Sans Thai", "Noto Sans Thai Regular" ) ]
+    public void FallbackIsNotSourceSans( string family, string face ) => Assert.False( IsTestFont( new( family, face, null ) ) );
+
     private static bool IsTestFont( PrintFontUse font ) => font.Face.Contains( "Source Sans", StringComparison.OrdinalIgnoreCase )
-        || font.Face is "DejaVu Serif Italic" or "Noto Sans Thai Regular"
         || font.Family.Contains( "Probni", StringComparison.Ordinal );
 
     private static bool UsesTestFont( PrintOutput output ) => output.Layout.Fonts.Any( IsTestFont );

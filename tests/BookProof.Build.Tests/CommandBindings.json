@@ -313,7 +313,7 @@
     "RegisterContents -> contents.Register(router)"
   ],
   "src/BookProof.EpubStructure/Package/EpubStructureEditor.Resources.cs": [
-    "RegisterResources -> router.Register(PackageCommands.Replace)"
+    "RegisterResources -> PackageCommands.RegisterResource(router)"
   ],
   "src/BookProof.EpubStructure/Package/EpubStructureEditor.cs": [
     "RegisterPackage -> package.Register(router)"
@@ -321,7 +321,8 @@
   "src/BookProof.EpubStructure/PackageCommands.cs": [
     "Register -> router.Register(Cover)",
     "Register -> router.Register(Manifest)",
-    "Register -> router.Register(Metadata)"
+    "Register -> router.Register(Metadata)",
+    "RegisterResource -> router.Register(Replace)"
   ],
   "src/BookProof.Findings/Navigation/FindingNavigator.cs": [
     "RegisterAudit -> router.Register(Audit)"

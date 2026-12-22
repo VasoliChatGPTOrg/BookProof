@@ -6,7 +6,7 @@ public sealed partial class EpubStructureEditor<TOwner>
     public DocumentLocation? InspectedResource { get; private set; }
 
     public void RegisterResources<T>( CommandRegistry<T> router ) where T : ICommandDeclaration =>
-        router.Register( PackageCommands.Replace, ReplaceResourceAsync, ReplacementUnavailable );
+        PackageCommands.RegisterResource( router, ReplaceResourceAsync, ReplacementUnavailable );
 
     /// <summary>Shows a binary resource's committed metadata and preview in the inspector; its bytes are only read.</summary>
     public void InspectResource( DocumentLocation location, bool reveal = true )

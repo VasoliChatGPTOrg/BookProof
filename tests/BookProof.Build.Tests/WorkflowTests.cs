@@ -239,7 +239,7 @@ public sealed partial class WorkflowTests
     [ Fact ]
     public void OnlyGuiJobsRunTheSuiteAndTheirPartsNameEveryClassOnce()
     {
-        var classes = Directory.EnumerateFiles( Path.Combine( Repository.Root, "tests", "BookProof.App.Tests" ), "*.cs" )
+        var classes = Directory.EnumerateFiles( Path.Combine( Repository.Root, "tests/BookProof.App.Tests" ), "*.cs" )
             .SelectMany( path => SyntaxFactory.ParseCompilationUnit( File.ReadAllText( path ) ).DescendantNodes().OfType<AttributeSyntax>() )
             .Where( attribute => attribute.Name.ToString() is "AvaloniaFact" or "AvaloniaTheory" or "Fact" or "Theory" )
             .Select( attribute => attribute.Ancestors().OfType<ClassDeclarationSyntax>().First().Identifier.Text )

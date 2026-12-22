@@ -13,7 +13,7 @@ public sealed class PackageCommands( Func<EditingSession> session, Func<string, 
     private const string Metadata = "metadata";
     private const string Cover = "book-cover";
     private const string Manifest = "edit-manifest";
-    internal const string Replace = "replace-resource";
+    private const string Replace = "replace-resource";
 
     public static ImmutableArray<PackageEntry> Assets { get; } = [
         ( Cover, "RibbonBookCover", "image" ),
@@ -32,6 +32,9 @@ public sealed class PackageCommands( Func<EditingSession> session, Func<string, 
         router.Register( Cover, actions.Cover, Unavailable );
         router.Register( Manifest, actions.Manifest, Unavailable );
     }
+
+    public static void RegisterResource<T>( CommandRegistry<T> router, Func<Task> replace, Func<string?> unavailable ) where T : ICommandDeclaration =>
+        router.Register( Replace, replace, unavailable );
 
     public string? Unavailable()
     {
