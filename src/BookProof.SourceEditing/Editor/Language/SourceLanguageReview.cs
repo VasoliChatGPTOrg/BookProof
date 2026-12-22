@@ -6,27 +6,18 @@ namespace Vipl.BookProof.SourceEditing;
 public sealed class SourceLanguageReview( ISourceDialogHost host )
 {
     /// <summary>Marks the selected range with the detected language after the user confirms it.</summary>
-    public Task DetectAsync() => host.ContentEdits.RunDialogAsync( SourceLanguageCommands.Detect,
-        async ( context, work ) =>
+    public Task DetectAsync() => host.ContentEdits.RunAsync( SourceLanguageCommands.Detect,
+        async edit =>
     {
-        var input = context.Selection;
-        var candidate = await SourceContentEdits.DescribeAsync( input, work, SourceLanguageDetection.Inspect );
-        if ( !Current() )
+        var candidate = await edit.DescribeAsync( SourceLanguageDetection.Inspect );
+        if ( !edit.IsCurrent )
             return;
-        var canApply = context.Profile.AllowedElements.Contains( HtmlTags.Span ) && SourceLanguage.AllowsAttributes( context.Profile );
-        if ( await host.ShowAsync<string?>( new LanguageDetectionDialog( candidate, canApply ) ) is not { } tag )
+        var canApply = edit.Profile.AllowedElements.Contains( HtmlTags.Span ) && SourceLanguage.AllowsAttributes( edit.Profile );
+        if ( await host.ShowAsync<string?>( new LanguageDetectionDialog( candidate, canApply ) ) is not { } tag
+            || !edit.CanApply( SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry ) )
             return;
-        if ( !Current() )
-        {
-            host.ShowStatus( SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry );
-            return;
-        }
-        var range = input.Range;
-        var result = await input.Source.Session.ApplyDetectedLanguageAsync( input.Source.Buffer, range.Anchor, range.Active, tag, work.Token );
-        await host.ContentEdits.ShowTransactionAsync( input, result, SourceEditingText.DetectedLanguageApplied );
-        return;
-
-        bool Current() => work.IsCurrent && host.ContentEdits.IsCurrent( context );
+        var result = await edit.Session.ApplyDetectedLanguageAsync( edit.Buffer, edit.Anchor, edit.Active, tag, edit.Cancellation );
+        await edit.ShowAsync( result, SourceEditingText.DetectedLanguageApplied );
     } );
 
     /// <summary>Reads the declared languages of every revision document and opens the place the user chooses.</summary>

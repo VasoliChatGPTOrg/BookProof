@@ -58,22 +58,12 @@ public sealed partial class StudioWindow : IContentCommandHost
     {
         var commands = _runtime.ContentCommands;
         _commandRouter.Register( [ .. commands.Ids ],
-            id => ContentEdits.RunDialogAsync( id,
-                ( context, work ) =>
+            id => ContentEdits.RunAsync( id,
+                edit =>
         {
-            var input = context.Selection;
-            if ( commands.Resolve( id, ContentScope( input.Source.Buffer ) ) is { } command )
-            {
-                return command.ExecuteAsync( new( this,
-                    input.Source.Text,
-                    input.Range.Anchor,
-                    input.Range.Active,
-                    work,
-                    () => Selections.OwnsSource( input.Source ) && input.Source.DraftUnchanged,
-                    status => GlobalStatus.Text = status ) );
-            }
-
-            GlobalStatus.Text = UiText.ContentCommandUnavailableForSource;
+            if ( commands.Resolve( id, ContentScope( edit.Buffer ) ) is { } command )
+                return command.ExecuteAsync( new( this, edit.Text, edit.Anchor, edit.Active, () => edit.KeepsText, edit.Report, edit.Cancellation ) );
+            edit.Report( UiText.ContentCommandUnavailableForSource );
             return Task.CompletedTask;
         } ),
             id => ContentSelectionUnavailable() ??

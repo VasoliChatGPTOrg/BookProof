@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>Workspace services shared by the EPUB editors. The host supplies navigation, file access and error reporting.</summary>
-public interface IEpubStructureHost<TOwner>
+public interface IEpubStructureHost<TOwner> : IContentEditHost
 {
     EditingSession Session { get; }
 

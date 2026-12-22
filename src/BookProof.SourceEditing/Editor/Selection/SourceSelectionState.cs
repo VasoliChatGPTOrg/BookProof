@@ -17,8 +17,6 @@ public sealed record SourceContext( EditingSession Session, Book Book, SourceBuf
 
 public sealed record ContentSelection( SourceSnapshot Source, SourceSelection Range, DocumentSelection? Design, DocumentLocation? Position );
 
-public sealed record ContentDialogContext( ContentSelection Selection, long Version, ValidationProfile Profile );
-
 /// <summary>The live editor information needed to capture a command target and check it after asynchronous work.</summary>
 public interface ISourceSelectionHost
 {

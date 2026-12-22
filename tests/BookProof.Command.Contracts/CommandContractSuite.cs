@@ -30,13 +30,11 @@ public sealed class CommandContractSuite
             ContentCommandRegistry<IStudioContentCommand> handlers = new( provider.GetServices<IStudioContentCommand>(), commands.Definitions.ToArray() );
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body><p lang='en'>A <em lang='fr'>livre</em>.</p></body></html>";
             var start = source.IndexOf( "livre", StringComparison.Ordinal );
-            using var work = new LatestOperation();
             foreach ( var scope in new[] { ContentCommandScope.ReadOnly, ContentCommandScope.Writable } )
             {
                 var handler = handlers.Resolve( Lookup, scope )!;
-                using var ticket = work.Begin();
                 var current = true;
-                ContentCommandInvocation invocation = new( host, source, start + 5, start, ticket, () => current, _ => throw new InvalidOperationException() );
+                ContentCommandInvocation invocation = new( host, source, start + 5, start, () => current, _ => throw new InvalidOperationException(), TestContext.Current.CancellationToken );
                 host.Request = null;
                 await handler.ExecuteAsync( invocation );
                 Assert.True( host.Request is { Word: "livre", Language: "fr" } );

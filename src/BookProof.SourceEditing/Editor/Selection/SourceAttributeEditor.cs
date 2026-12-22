@@ -11,29 +11,23 @@ public sealed class SourceAttributeEditor( ISourceDialogHost host )
     /// Offers the element's attributes. Applying commits pending drafts with the change as one undoable transaction that also updates
     /// every reference to a renamed ID.
     /// </summary>
-    public Task EditAsync() => host.ContentEdits.RunDialogAsync( Command,
-        async ( context, work ) =>
+    public Task EditAsync() => host.ContentEdits.RunAsync( Command,
+        async edit =>
     {
-        var input = context.Selection;
-        var path = input.Source.Buffer.Path;
+        var path = edit.Buffer.Path;
         try
         {
-            var target = await SourceContentEdits.DescribeAsync( input, work, ( source, anchor, active, ct ) => ElementAttributes.Describe( path, source, anchor, active, ct ) );
-            if ( !Current() || await host.AttributesAsync( new( target, [ .. context.Profile.AllowedAttributes ] ) ) is not { } desired )
+            var target = await edit.DescribeAsync( ( source, anchor, active, ct ) => ElementAttributes.Describe( path, source, anchor, active, ct ) );
+            if ( !edit.IsCurrent || await host.AttributesAsync( new( target, [ .. edit.Profile.AllowedAttributes ] ) ) is not { } desired
+                || !edit.CanApply( SourceEditingText.AttributesContextChanged ) )
                 return;
-            if ( !Current() )
-            {
-                host.ShowStatus( SourceEditingText.AttributesContextChanged );
-                return;
-            }
-
             if ( desired.SequenceEqual( target.Attributes ) )
             {
-                host.ShowStatus( SourceEditingText.AttributesUnchanged );
+                edit.Report( SourceEditingText.AttributesUnchanged );
                 return;
             }
 
-            await input.Source.Session.EditElementAttributesAsync( target, desired );
+            await edit.Session.EditElementAttributesAsync( target, desired );
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -42,9 +36,6 @@ public sealed class SourceAttributeEditor( ISourceDialogHost host )
         }
 
         await host.RefreshAfterStructureChangeAsync();
-        host.ShowStatus( SourceEditingText.AttributesChanged );
-        return;
-
-        bool Current() => work.IsCurrent && host.ContentEdits.IsCurrent( context );
+        edit.Report( SourceEditingText.AttributesChanged );
     } );
 }
