@@ -20,7 +20,7 @@ public sealed class StyleUsageDialog : DialogView
         styles.SelectionChanged += ( _, _ ) =>
         {
             var entry = ( styles.SelectedItem as DialogOption<StyleUsageEntry> )?.Value;
-            uses.ItemsSource = entry?.Uses.Select( use => new DialogOption<StyleUse>( use, ControlsText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) ) ).ToArray() ?? [];
+            uses.ItemsSource = entry?.Uses.Select( use => new DialogOption<StyleUse>( use, use.Caption ) ).ToArray() ?? [];
             uses.SelectedIndex = entry is { Uses.Length: > 0 } ? 0 : - 1;
             empty.IsVisible = entry is { Uses.Length: 0 };
         };

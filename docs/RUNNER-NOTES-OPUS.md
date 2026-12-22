@@ -27,6 +27,32 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — the classes of a book are a docked pane that follows the drafts (#599)
+
+- **Assignment.** Claimed on #675 (7963289203), follow-up to #466. The places of nested rules and the drafts of the class list were on main
+  (5ab1c3a). The effect of a class was still that of the committed stylesheets, every style of the catalog counted as named by the user, and the
+  list was a modal dialog.
+- **One snapshot.** `StyleSources` holds what the book said at one moment: the catalog, and the documents and stylesheets with their valid
+  drafts. The class list, the cascade at the first use, the usage list and the check before a place opens read the same snapshot, so they
+  cannot disagree. It never changes, so the classes are read away from the editor thread.
+- **Origins.** The style catalog offers every class that a paragraph of the committed book carries as a style, so a catalog style alone does not
+  make a class the user's. A class is named, built in, of the author, generated or undefined now. The classes of character formatting
+  (`bp-font-…`, `bp-size-…`, `bp-align-…`) counted as undefined before. Modify definition also gives an undefined class its first definition.
+- **The pane.** `module-style-inventory` stays beside the documents, reads after a pause in typing and only while it is shown, and keeps the chosen
+  class. A source that did not change is not parsed again, and a replaced book is let go of at once. The pane took the place of the dialog, so the
+  dialog, its request and its styles are gone.
+- **Edits.** The pane changes nothing itself. Modify definition, Find instances and the menu of a class start the commands of the style library for
+  the style of the class, each of them one undoable step. A class without a style says why it has none to modify.
+- **Commands.** `find-style-instances:<id>` joins the other commands that name their style. A refused command of this kind showed its ID, such as
+  `modify-style:quote`. It shows its title now, or the name of the control that starts it when the catalog declares no title
+  (`CommandRouter.TitleOf`).
+- *Test changes (traceability).* The checks of #466 and #599 keep their assertions. They read a session with real drafts where they passed replaced
+  sources, and press the buttons of the pane where they answered the dialog, because #599 asks for a docked surface.
+- **Checks, all local.** 69 module suites and contracts with 2,832 cases, the GUI suite (871 passed, 10 skipped without the Kant
+  corpus), the single-view suite (29), the four reduced editions, all 17 approved baselines, style, clones and policies, and InspectCode
+  with the solution-wide rules for the changed modules (no finding).
+- **Open.** A person approves the look of the pane (`style-inventory-light`, `-dark`, `-graphite` and `-warmlight`).
+
 ## 2026-12-22 — a finger selects text, and the workspace makes room for the on-screen keyboard (#573)
 
 - **Assignment.** Claimed on #675 (7960897872) for criterion 3: selection handles, the on-screen keyboard, and scrolling or zooming in Design and

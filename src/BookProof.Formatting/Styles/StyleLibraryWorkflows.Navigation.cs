@@ -4,72 +4,45 @@ namespace Vipl.BookProof.Formatting;
 
 public sealed partial class StyleLibraryWorkflows
 {
-    public Task ShowUsageAsync() => OpenUseAsync( false );
+    /// <summary>Lists the uses of every style; the chosen use opens in the editor.</summary>
+    public Task ShowUsageAsync() => ShowUsesAsync( null );
 
-    public Task FindInstancesAsync() => OpenUseAsync( true );
+    /// <summary>Lists the uses of one style; the chosen use opens in the editor.</summary>
+    public Task FindInstancesAsync( string id ) => ShowUsesAsync( id );
 
-    private async Task OpenUseAsync( bool selectedOnly )
+    private async Task ShowUsesAsync( string? id )
     {
         var target = _targets.Capture();
-        var selectedId = host.SelectedStyleId;
-        var sources = new NavigationSources( target );
-        var usage = StyleUsage.Locate( target.Book, BookStyles.Catalog( target.Book ), sources.Read );
+        var sources = new StyleSources( target.Session, target.Book );
+        var usage = StyleUsage.Locate( target.Book, sources.Catalog, sources.Read );
         string? title = null;
-        if ( selectedOnly )
+        if ( id is not null )
         {
-            var selected = usage.FirstOrDefault( entry => entry.Style.Id == selectedId )
+            var selected = usage.FirstOrDefault( entry => entry.Style.Id == id )
                 ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
             usage = [ selected ];
             title = ControlsText.Format( FormattingText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) );
         }
-        var use = await dialogs.UsageAsync( title, usage, selectedId );
+        var use = await dialogs.UsageAsync( title, usage, id ?? host.SelectedStyleId );
         if ( use is null )
             return;
-        await OpenLocationAsync( sources, new( use.Path, use.SourceOffset, use.BlockIndex ),
-            ControlsText.Format( FormattingText.StyleUseOpened, use.Path, use.BlockIndex + 1 ) );
+        await OpenAsync( sources, use.Location, ControlsText.Format( FormattingText.StyleUseOpened, use.Path, use.BlockIndex + 1 ), FormattingText.StyleUsageContextChanged );
     }
 
-    public async Task ShowInventoryAsync()
+    /// <summary>
+    /// Opens a place found in <paramref name="sources"/> and reports <paramref name="opened"/>. A place whose source has
+    /// changed since or has an error stays closed and <paramref name="refused"/> says why.
+    /// </summary>
+    public async Task OpenAsync( StyleSources sources, DocumentLocation location, string opened, string refused )
     {
-        var target = _targets.Capture();
-        var book = target.Book;
-        var selected = BookStyles.Catalog( book ).FirstOrDefault( style => style.Id == host.SelectedStyleId )?.ClassName;
-        var sources = new NavigationSources( target );
-        var choice = await dialogs.InventoryAsync( new( StyleInventory.Read( book, sources.Read ), name => StyleInventory.Effect( book, name, sources.Read ), selected ) );
-        if ( choice is not null )
+        ArgumentNullException.ThrowIfNull( sources );
+        ArgumentNullException.ThrowIfNull( location );
+        if ( !sources.IsCurrent( host, location.Path ) )
         {
-            await OpenLocationAsync( sources, choice, ControlsText.Format( FormattingText.StyleInventoryOpened, choice.Resource ) );
-        }
-    }
-
-    private async Task OpenLocationAsync( NavigationSources sources, StyleInventoryChoice choice, string status )
-    {
-        if ( !sources.IsCurrent( host, choice.Resource ) )
-        {
-            host.Report( FormattingText.StyleUsageContextChanged );
+            host.Report( refused );
             return;
         }
-        await host.NavigateAsync( new DocumentLocation( BookSide.Revision, choice.Resource )
-        {
-            SourceOffset = choice.SourceOffset,
-            BlockIndex = choice.BlockIndex
-        } );
-        host.Report( status );
-    }
-
-    /// <summary>Keep offsets tied to the exact document or stylesheet read, allowing unrelated drafts to change.</summary>
-    private sealed class NavigationSources( StyleTarget target )
-    {
-        private readonly Dictionary<string, string> _sources = new( StringComparer.Ordinal );
-
-        public string Read( string path ) => _sources.TryGetValue( path, out var known ) ? known : _sources[ path ] = Live( path );
-
-        public bool IsCurrent( IStyleLibraryHost workspace, string path ) =>
-            !workspace.Closed && ReferenceEquals( workspace.Session, target.Session ) && ReferenceEquals( target.Book, target.Session.Project.After )
-            && _sources.TryGetValue( path, out var source ) && target.Book.Resources.ContainsKey( path )
-            && target.Session.FindBuffer( BookSide.Revision, path ) is not { Error: not null } && source == Live( path );
-
-        private string Live( string path ) => target.Session.FindBuffer( BookSide.Revision, path )?.ValidPreview
-            ?? ( target.Book.FindDocument( path ) is null ? target.Book.GetResourceSource( path ) : target.Book.GetDocumentSource( path ) );
+        await host.NavigateAsync( location );
+        host.Report( opened );
     }
 }
