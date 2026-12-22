@@ -11,9 +11,6 @@ public sealed partial class StudioWindow
 
     private ProofingQueue? CurrentProofingQueue => ReviewIssues.Queue;
 
-    private void RegisterProofingNavigation() => ProofingTools.Register( _commandRouter, ReviewIssues.ShowAsync, ReviewIssues.MoveAsync,
-        ReviewIssues.RevealSelectedAsync, ReviewIssues.RefreshFilters );
-
     private ProofingReview ReviewIssues => field ??= new( new ProofingReviewHost( this ), _proofingScopes, Findings, _runtime.SpellingDictionaries );
 
     private sealed class ProofingReviewHost( StudioWindow window ) : FeatureHost( window ), IProofingReviewHost

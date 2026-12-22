@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             OpenExplorerLocationAsync, message => GlobalStatus.Text = message );
         BookNavigationCommands commands = new( ContentsPanel, navigator );
         commands.Register( _commandRouter, ShowBookContentsAsync, ShowNotesAsync, () => PanelUnavailable( PanelToggles.NotesPane ), BookViewUnavailable );
-        commands.RegisterLinks( _commandRouter, RibbonElement, ContextUnavailable, () => UiText.SelectMatchingDocumentObject );
+        commands.RegisterLinks( _commandRouter, RibbonElement, ContextUnavailable, () => ControlsText.SelectMatchingDocumentObject );
         NavigationHost.HistoryChanged();
     }
 

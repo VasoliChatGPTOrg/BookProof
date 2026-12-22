@@ -11,21 +11,9 @@ public sealed partial class StudioWindow
 
         public PersonalProofingDictionary Personal => Window._runtime.PersonalDictionary;
 
-        public string ContextChanged => ControlsText.TypographyContextChanged;
-
         public ProofingProject? CaptureProject() => Window.ActiveProofing?.CaptureProject();
 
         public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) => Window.Selections.ReadRevision( book, path );
-
-        public Task WithSelectionAsync( string command, ProofingSelectionAction action ) => Window.ContentEdits.RunDialogAsync( command,
-            ( context, work ) =>
-        {
-            var ( source, range ) = ( context.Selection.Source, context.Selection.Range );
-            var language = source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-            return action( new( source.Buffer.Path, source.Text, range.Anchor, range.Active, language ),
-                () => work.IsCurrent && Window.ContentEdits.IsCurrent( context ),
-                work.Token );
-        } );
 
         public Task<string?> PickImportAsync( bool autocorrect ) =>
             Window.PickLiveAsync( ControlsText.RibbonImport, [ autocorrect ? FilePatterns.AutocorrectListPattern : FilePatterns.ProofingDictionaryPattern ] );

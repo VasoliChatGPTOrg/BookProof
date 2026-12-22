@@ -249,4 +249,10 @@
   <data name="TypographyContextChanged" xml:space="preserve">
     <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
   </data>
+  <data name="SelectMatchingDocumentObject" xml:space="preserve">
+    <value>Select the corresponding object in the document.</value>
+  </data>
+  <data name="OptimizationCurrentHtml" xml:space="preserve">
+    <value>Current XHTML</value>
+  </data>
 </root>

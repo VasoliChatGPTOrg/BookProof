@@ -20,10 +20,4 @@ public sealed partial class StudioWindow
             commands.Register( _commandRouter, host );
         }
     }
-
-    private void RegisterColorCommands()
-    {
-        _commandRouter.Register( "color-default", () => Characters.ApplyAsync( "color-default", CssProperties.Color, "inherit" ), InlineFormattingUnavailable );
-        _commandRouter.Register( [ "custom-text-color", "custom-highlight" ], Characters.ApplyPickedColorAsync, _ => InlineFormattingUnavailable() );
-    }
 }
