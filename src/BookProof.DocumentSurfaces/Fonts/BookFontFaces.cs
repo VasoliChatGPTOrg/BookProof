@@ -54,9 +54,10 @@ public static class BookFontFaces
     private static IReadOnlyDictionary<string, FontFamily> Register( Book book )
     {
         var faces = new Dictionary<string, FontFamily>( StringComparer.OrdinalIgnoreCase );
+        var obfuscated = ObfuscatedFonts.Of( book.Resources, book.Metadata );
         foreach ( var font in BookFontDiscovery.Declared( book ) )
         {
-            ImmutableArray<byte>[] files = [ .. font.Resources.Select( path => book.Resources[ path ] ) ];
+            ImmutableArray<byte>[] files = [ .. font.Resources.Select( path => obfuscated.Readable( path, book.Resources[ path ] ) ) ];
             if ( files.Length > 0 && Collection( font.Family, files ) is { } family )
             {
                 faces[ font.Family ] = family;

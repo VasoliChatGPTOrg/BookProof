@@ -1,4 +1,8 @@
 using PeachDrawing.PDF;
+using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Tests;
@@ -47,5 +51,59 @@ public sealed partial class CoreSuite
         Assert.Contains( output.Layout.Fonts, used => used.Face == "Source Code Pro" );
         Assert.True( PdfHoldsText( output.Pdf, "/CIDFontType0C" ) && output.Pdf.Length < font.Length / 4, $"A PDF of {output.Pdf.Length} bytes holds more than the glyphs of its text" );
         Assert.Contains( "Štampa kurzivom i Друго поглавље.", PdfText( output ), StringComparison.Ordinal );
+    }
+
+    // Issue #688 ("Test font licensing/subsetting/embedding"): a font the book ships obfuscated (EPUB 3.3, section 4.4) prints in its own
+    // face, under the license it states once it is opened. The print named no reason when it fell back for such a font, and claimed to
+    // use a damaged one whose rights it could not read; now it names every font file that gave no face, unless another file of the same
+    // rule did. The book keeps the bytes it was opened with.
+    [ Fact( DisplayName = "A font the book ships obfuscated prints in its own face and by its own license, and a font file that gives no face is reported unless another file of its rule stands in" ) ]
+    public async Task ObfuscatedAndDamagedFonts()
+    {
+        var font = PrintTestFont( "SourceSans3-Regular.ttf" );
+        var restricted = WithFsType( font, FontEmbeddingRights.RestrictedLicense );
+        var ( notLoaded, forbidden ) = ( ( PrintFindingKind.BookFontNotLoaded, ErrorText.Format( PrintText.PrintBookFontNotLoaded, PrintTestFontPath ) ),
+            ( PrintFindingKind.FontLicenseForbidsEmbedding,
+                ErrorText.Format( PrintText.PrintBookFontNotEmbedded, ErrorText.Format( PrintModelText.PrintFontLicenseForbidsEmbedding, PrintTestFontPath, $"0x{FontEmbeddingRights.RestrictedLicense:X4}" ) ) ) );
+        ( string Source, byte[] Font, bool Listed, ( PrintFindingKind, string )[] Findings )[] cases = [ ( "url(fonts/probni.ttf)", Obfuscated( font ), true, [] ),
+            ( "url(fonts/probni.ttf)", Obfuscated( restricted ), true, [ forbidden ] ),
+            ( "url(fonts/probni.ttf)", Obfuscated( font ), false, [ notLoaded ] ),
+            ( "url(fonts/probni.ttf)", font[ .. 3000 ], false, [ notLoaded ] ),
+            ( "url(fonts/probni.ttf) format('embedded-opentype')", font, false, [ notLoaded ] ),
+            ( "url(fonts/probni.ttf), url(fonts/drugi.ttf)", font[ .. 3000 ], false, [] ) ];
+        foreach ( var ( source, bytes, listed, findings ) in cases )
+        {
+            var book = await PrintFontBook( $"@font-face {{ font-family: 'Probni 688'; src: {source} }} body {{ font-family: 'Probni 688', serif }}", PrintMixedScripts, bytes );
+            book.Resources[ "OEBPS/fonts/drugi.ttf" ] = [ .. font ];
+            if ( listed )
+            {
+                book.Resources[ "META-INF/encryption.xml" ] = [ .. Encoding.UTF8.GetBytes( PrintEncryptionFile ) ];
+            }
+
+            var before = ResourceBytes( book );
+            var output = await PrintOnA6( book, PrintProfileStating() );
+            var described = $"{source}, {bytes.Length} bytes, listed as obfuscated: {listed}";
+            Assert.True( UsesTestFont( output ) == ( findings.Length == 0 ), $"{described}: the print set the text in {Faces( output )}" );
+            Assert.Equal( findings,
+                output.Layout.Findings.Where( finding => finding.Kind is PrintFindingKind.BookFontNotLoaded or PrintFindingKind.FontEmbeddingRightsUnknown or PrintFindingKind.FontLicenseForbidsEmbedding )
+                    .Select( finding => ( finding.Kind, finding.Message ) ) );
+            Assert.True( SameResources( book, before ), $"{described}: printing changed the resources of the book" );
+        }
+    }
+
+    private const string PrintEncryptionFile = """
+        <encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:enc="http://www.w3.org/2001/04/xmlenc#">
+          <enc:EncryptedData>
+            <enc:EncryptionMethod Algorithm="http://www.idpf.org/2008/embedding"/>
+            <enc:CipherData><enc:CipherReference URI="OEBPS/fonts/probni.ttf"/></enc:CipherData>
+          </enc:EncryptedData>
+        </encryption>
+        """;
+
+    /// <summary>The font obfuscated for the print fixture, whose package identifier is "stilovi": its SHA-1, as sha1sum gives it, over the first 1040 bytes.</summary>
+    private static byte[] Obfuscated( byte[] font )
+    {
+        var key = Convert.FromHexString( "692c1352d0ce0f2c15a86dc613575fc9ef7cf5bf" );
+        return [ .. font.Select( ( value, index ) => index < 1040 ? ( byte ) ( value ^ key[ index % key.Length ] ) : value ) ];
     }
 }

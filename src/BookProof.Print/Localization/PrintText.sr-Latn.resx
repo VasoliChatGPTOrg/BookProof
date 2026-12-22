@@ -15,6 +15,9 @@
   <data name="PrintBookFontNotEmbedded" xml:space="preserve">
     <value>{0} Štampa ne koristi ovu datoteku fonta iz knjige i njen tekst slaže zamenskim fontom.</value>
   </data>
+  <data name="PrintBookFontNotLoaded" xml:space="preserve">
+    <value>Datoteka fonta „{0}“ iz knjige ne može da se koristi: oštećena je, šifrovana ili je vrste koju BookProof ne podržava. Štampa njen tekst slaže zamenskim fontom.</value>
+  </data>
   <data name="PrintBookFontRightsUnknown" xml:space="preserve">
     <value>Datoteka fonta „{0}“ iz knjige ne navodi prava ugrađivanja koja BookProof može da pročita. Štampa je koristi bez potvrde da licenca dozvoljava ugrađivanje.</value>
   </data>

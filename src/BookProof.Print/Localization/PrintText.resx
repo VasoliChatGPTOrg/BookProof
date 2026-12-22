@@ -15,6 +15,9 @@
   <data name="PrintBookFontNotEmbedded" xml:space="preserve">
     <value>{0} The print does not use this font file of the book and sets its text in a fallback font.</value>
   </data>
+  <data name="PrintBookFontNotLoaded" xml:space="preserve">
+    <value>The font file “{0}” of the book cannot be used: it is damaged, encrypted, or of a kind BookProof does not support. The print sets its text in a fallback font.</value>
+  </data>
   <data name="PrintBookFontRightsUnknown" xml:space="preserve">
     <value>The font file “{0}” of the book states no embedding rights BookProof can read. The print uses it without confirming that its license permits embedding.</value>
   </data>

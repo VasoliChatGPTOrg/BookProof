@@ -185,7 +185,7 @@ public static class BookPrintService
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
         var used = context.UsedFonts();
-        findings.AddRange( LicenseFindings( context, used ) );
+        findings.AddRange( FontFileFindings( context, used ) );
         return new( new( pages, findings.ToImmutable() )
         {
             Contents = listed,
@@ -219,11 +219,17 @@ public static class BookPrintService
         settings.Format == PrintPdfFormat.PdfUa1 && metadata.Title.Length > 0 && metadata.Language.Length > 0;
 
     /// <summary>
-    /// What the licenses of the fonts say against the PDF's subset embedding (#592): a font file of the book that was left out
-    /// for it, one whose rights cannot be read, and an installed face the print set text in although its license forbids it.
+    /// A font file of the book that could not be loaded (#688), and what the licenses of the fonts say against the PDF's subset
+    /// embedding (#592): a font file of the book that was left out for it, one whose rights cannot be read, and an installed face the
+    /// print set text in although its license forbids it.
     /// </summary>
-    private static IEnumerable<PrintFinding> LicenseFindings( BookRenderContext context, ImmutableArray<PrintFontUse> used )
+    private static IEnumerable<PrintFinding> FontFileFindings( BookRenderContext context, ImmutableArray<PrintFontUse> used )
     {
+        foreach ( var path in context.FontsNotLoaded )
+        {
+            yield return new( PrintFindingKind.BookFontNotLoaded, ErrorText.Format( PrintText.PrintBookFontNotLoaded, path ) );
+        }
+
         foreach ( var ( path, rights ) in context.BookFonts )
         {
             if ( rights is not { } stated )

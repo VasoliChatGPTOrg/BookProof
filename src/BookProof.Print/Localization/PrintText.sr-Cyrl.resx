@@ -16,6 +16,9 @@
   <data name="PrintBookFontNotEmbedded" xml:space="preserve">
     <value>{0} Штампа не користи ову датотеку фонта из књиге и њен текст слаже заменским фонтом.</value>
   </data>
+  <data name="PrintBookFontNotLoaded" xml:space="preserve">
+    <value>Датотека фонта „{0}“ из књиге не може да се користи: оштећена је, шифрована или је врсте коју BookProof не подржава. Штампа њен текст слаже заменским фонтом.</value>
+  </data>
   <data name="PrintBookFontRightsUnknown" xml:space="preserve">
     <value>Датотека фонта „{0}“ из књиге не наводи права уграђивања која BookProof може да прочита. Штампа је користи без потврде да лиценца дозвољава уграђивање.</value>
   </data>

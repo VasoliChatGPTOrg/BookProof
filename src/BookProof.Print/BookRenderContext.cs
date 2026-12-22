@@ -17,7 +17,8 @@ namespace Vipl.BookProof.Print;
 /// embedding, and remembers every face the layout set text in, so the print can report an installed font whose license
 /// forbids it instead of claiming an embedding the license does not grant. A generic family the profile maps to a family
 /// the book itself brings is mapped once the book's font is added. Issue #567: a host without installed fonts hands it
-/// bundled fonts, which the generic families and the default family fall back to.
+/// bundled fonts, which the generic families and the default family fall back to. Issue #688: it serves an obfuscated font
+/// of the book in the form the engine can load, and remembers the font files that gave no face.
 /// </summary>
 internal sealed class BookRenderContext : PdfRenderContext
 {
@@ -35,9 +36,12 @@ internal sealed class BookRenderContext : PdfRenderContext
 
     private readonly BookSnapshot _book;
     private readonly PrintStyles _styles;
+    private readonly ObfuscatedFonts _obfuscatedFonts;
     private readonly ConcurrentDictionary<int, byte> _missingCodePoints = new();
     private readonly ConcurrentDictionary<string, byte> _unavailableResources = new( StringComparer.Ordinal );
     private readonly ConcurrentDictionary<string, FontEmbeddingRights?> _bookFonts = new( StringComparer.Ordinal );
+    private readonly ConcurrentDictionary<string, DeclaredFace> _fontsNotLoaded = new( StringComparer.Ordinal );
+    private readonly ConcurrentDictionary<DeclaredFace, byte> _loadedFaces = new();
     private readonly ConcurrentDictionary<Typeface, byte> _usedTypefaces = new();
     private readonly Dictionary<string, FontEmbeddingRights?> _bundledFonts = new( StringComparer.OrdinalIgnoreCase );
     private ImmutableArray<PrintGenericFont> _pendingGenericFonts = [];
@@ -46,6 +50,7 @@ internal sealed class BookRenderContext : PdfRenderContext
     {
         _book = book;
         _styles = styles;
+        _obfuscatedFonts = ObfuscatedFonts.Of( book.Resources, book.Metadata );
         BaseUri = documentBase;
     }
 
@@ -98,8 +103,22 @@ internal sealed class BookRenderContext : PdfRenderContext
     /// <summary>The resources the layout asked for that the book does not hold, by book path or remote address, in ordinal order.</summary>
     internal IEnumerable<string> UnavailableResources => _unavailableResources.Keys.Order( StringComparer.Ordinal );
 
-    /// <summary>The font files of the book the layout asked for, by book path, with the rights their licenses state; null rights are unreadable.</summary>
-    internal IEnumerable<( string Path, FontEmbeddingRights? Rights )> BookFonts => _bookFonts.OrderBy( font => font.Key, StringComparer.Ordinal ).Select( font => ( font.Key, font.Value ) );
+    /// <summary>
+    /// The font files of the book the layout asked for, by book path, with the rights their licenses state; null rights are unreadable. A
+    /// file the engine could not load is not among them, because the print does not use it.
+    /// </summary>
+    internal IEnumerable<( string Path, FontEmbeddingRights? Rights )> BookFonts => _bookFonts
+        .Where( font => !_fontsNotLoaded.ContainsKey( font.Key ) )
+        .OrderBy( font => font.Key, StringComparer.Ordinal )
+        .Select( font => ( font.Key, font.Value ) );
+
+    /// <summary>
+    /// The font files of the book the engine could not load, in ordinal order of their book paths, whose face no other file gave either. The
+    /// text of such a face is set in a fallback font.
+    /// </summary>
+    internal IEnumerable<string> FontsNotLoaded => _fontsNotLoaded.Where( font => !_loadedFaces.ContainsKey( font.Value ) )
+        .Select( font => font.Key )
+        .Order( StringComparer.Ordinal );
 
     /// <summary>
     /// The faces the layout set text in, each with the rights its license states, in the order of their names. A face whose
@@ -136,6 +155,7 @@ internal sealed class BookRenderContext : PdfRenderContext
             return default;
         }
 
+        bytes = _obfuscatedFonts.Readable( path, bytes );
         if ( FontEmbeddingRights.IsFontData( bytes.AsSpan() ) )
         {
             var rights = _bookFonts.GetOrAdd( path, static ( _, contents ) => FontEmbeddingRights.Read( contents.AsSpan() ), bytes );
@@ -154,7 +174,34 @@ internal sealed class BookRenderContext : PdfRenderContext
         {
             [ ContentTypeHeader ] = [ mediaType ]
         };
-        return ValueTask.FromResult<RNetworkResponse?>( new( new MemoryStream( [ .. bytes ], false ), headers ) );
+        return ValueTask.FromResult<RNetworkResponse?>( new( new BookResourceStream( path, bytes ), headers ) );
+    }
+
+    /// <summary>
+    /// Remembers which file of the book gave no face and which face was loaded. The engine tries the files a rule names one after another:
+    /// it refuses a format it does not know, and throws for a file it cannot read.
+    /// </summary>
+    protected override async ValueTask<bool> AddFontFromStream( string fontFamilyName, Stream stream, string? format, FontFaceDescriptors descriptors = default,
+        IReadOnlyList<RuneInterval>? unicodeRanges = null )
+    {
+        var face = new DeclaredFace( fontFamilyName, descriptors, unicodeRanges );
+        var loaded = false;
+        try
+        {
+            loaded = await base.AddFontFromStream( fontFamilyName, stream, format, descriptors, unicodeRanges );
+            return loaded;
+        }
+        finally
+        {
+            if ( loaded )
+            {
+                _loadedFaces.TryAdd( face, 0 );
+            }
+            else if ( stream is BookResourceStream { Path: var path } )
+            {
+                _fontsNotLoaded.TryAdd( path, face );
+            }
+        }
     }
 
     protected override Font CreateFontInt( string family, double size, PaintFontStyle style, double weight = 400, double stretch = 100, double? obliqueSkewSinus = null,
@@ -202,4 +249,13 @@ internal sealed class BookRenderContext : PdfRenderContext
     private static bool NeedsGlyph( Rune codepoint ) => Rune.GetUnicodeCategory( codepoint ) is not ( UnicodeCategory.Control
         or UnicodeCategory.Format or UnicodeCategory.SpaceSeparator
         or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator );
+
+    /// <summary>The face a <c>@font-face</c> rule declares. The engine reads the character ranges once for each rule, so the list tells two rules apart.</summary>
+    private sealed record DeclaredFace( string Family, FontFaceDescriptors Descriptors, IReadOnlyList<RuneInterval>? Ranges );
+
+    /// <summary>The bytes of a resource of the book, with the path they come from.</summary>
+    private sealed class BookResourceStream( string path, ImmutableArray<byte> bytes ) : MemoryStream( [ .. bytes ], false )
+    {
+        internal string Path { get; } = path;
+    }
 }
