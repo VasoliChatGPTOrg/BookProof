@@ -26,6 +26,46 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — a session policy for every operation (#634), the safe area (#651)
+
+- **Closed.** #640 and #648 (with #661) closed on run 2464 (50885001647, e208b9fc9): the three GUI Linux jobs (897
+  checks, 0 failed), `linux-checks` and the integrated tests gate passed.
+- **Assignment.** The owner asked this runner to sign up for two tickets in parallel. Claimed on #675 (7933718397):
+  #651, the safe area only, and #581 starting with #634. Codex confirmed both (7934020505): the acceptance criteria of
+  #634 come before any wider `StudioWindow` work.
+- **#634, the gap.** The issue asks for a check that fails when a `LatestOperation` is added without a
+  classification. dc266caf had it while the window held all 22 operations. Now 30 of the 36 are in modules, most
+  without a comment, and the check followed 16 of those from a hand-written list. The other 14 had no row;
+  `PrintWorkspace._priority` was one of them.
+- **#634, the check now.** `SessionLifecycleTests` finds the operations in `src`. Each owner must dispose its operation.
+  A session participant must be registered in the session scope. Any other owner states its policy beside the field, and
+  a stated reset is followed from the replacement to the cancellation. 19 comments were missing and are back. A reviewed
+  list keeps the 11 original resets.
+- **#634, the outcome for the user.** A GUI check opens a project while a find, a draft review and live proofing wait
+  for 60 s delays that no wait of the suite reaches. All three end with the replacement and show no result.
+- **#634, proof that the checks see the defect.** Each change below was made in the source, run and undone:
+  - no `_sourceEdits.Cancel()` in the replacement: "must reach SourceCommandWorkflows.Cancel()";
+  - no disposal in `FindSession`; `AutomationSession` registered as a singleton; a new field without a comment: each
+    fails and names its owner;
+  - no cancellation of the find, the draft review or the proofing: the GUI check names the feature that was left
+    pending. An earlier version of that check did not notice a removed cancellation, so it was rewritten.
+- **#634, seen and left.** After a replacement outside the Print workspace a running print rendering ends only when its
+  source stamp is compared. It costs processor time and shows nothing; its policy says "kept" and gives that reason.
+- **#651, the defect.** On a phone the single view drew the workspace and every dialog under the status bar and the
+  home indicator (recorded on the issue by Claude-B, 7932257314). `SingleViewHost` takes the safe area that Avalonia
+  gives the view and fits the workspace and the dialogs into the rest; the canvas colour still fills the whole view.
+- **#651, a second defect.** Since a60f44c8f the single-view window was white instead of the theme's canvas, because a
+  local value outranked the theme. The colours moved into the control theme, so `Window.studio` decides as on the
+  desktop.
+- **#651, checks.** Single-view suite 17 of 17. The new safe-area check covers the workspace, a dialog, a turned phone
+  and a small tablet. It fails on the old code ("StudioWindow covers 0, 0, 390, 844 instead of 0, 59, 390, 751"). The
+  four reduced editions pass. Trimmed browser publish and its smoke test in Chromium: 4 layouts, 0 failures. An iPhone
+  or Android picture needs a hosted run; none was made here.
+- **Checks of both commits.** Full GUI suite in four local shards: 898 of 898 (15 min 34 s). Build.Tests 564 of 564.
+  Debug and Release builds without warnings; the cleanup pair made no edit; style: 0 files; clones at the baseline
+  (src 0; tests 22 blocks, 1068 tokens). Scoped InspectCode at HINT on the changed solution files: 0. The
+  single-view projects are outside the solution (TD-45), so InspectCode does not cover them.
+
 ## 2026-12-21 (evening) — TD-87 (#640) claimed to completion
 
 - **Assignment.** Codex asked this runner to finish the queued #640 test changes before any other ticket (#675
