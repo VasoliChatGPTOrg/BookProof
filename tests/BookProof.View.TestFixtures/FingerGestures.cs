@@ -62,13 +62,23 @@ public static class FingerGestures
     public static async Task HoldAsync( Window window, Point point, Vector by = default )
     {
         TaskCompletionSource held = new();
+        window.AddHandler( InputElement.PointerPressedEvent, Check, RoutingStrategies.Tunnel );
         window.AddHandler( InputElement.HoldingEvent, Notice, RoutingStrategies.Bubble, true );
         var finger = window.TouchBegin( point );
         await held.Task.WaitAsync( LongestHold );
+        window.RemoveHandler( InputElement.PointerPressedEvent, Check );
         window.RemoveHandler( InputElement.HoldingEvent, Notice );
         Settle( window );
         Slide( window, finger, point, by, by == default ? 0 : SlowMoves );
         return;
+
+        void Check( object? sender, PointerPressedEventArgs e )
+        {
+            if ( e.ClickCount % 2 == 0 )
+            {
+                held.TrySetException( new InvalidOperationException( "The press follows another one near it so soon that both are a double tap, which starts no hold." ) );
+            }
+        }
 
         void Notice( object? sender, HoldingRoutedEventArgs e )
         {

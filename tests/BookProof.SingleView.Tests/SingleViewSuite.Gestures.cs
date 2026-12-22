@@ -125,6 +125,37 @@ internal sealed partial class SingleViewSuite
         view.Close();
     }
 
+    internal async Task RowMenuByTouch()
+    {
+        var ( view, _, studio ) = Open( 1280, 800, true );
+        // The two rows lie at the same height, so a finger that held them in the middle would give the platform a double tap instead of the second hold.
+        await HoldRowAsync<TreeViewItem>( "focus-book", studio.FindControl<TreeView>( "StudioBookTree" )!, 0.25 );
+        await HoldRowAsync<ListBoxItem>( "focus-changes", studio.FindControl<ListBox>( "StudioChanges" )!, 0.75 );
+        view.Close();
+        return;
+
+        async Task HoldRowAsync<T>( string show, ItemsControl list, double across ) where T : Control, ISelectable
+        {
+            Wait( () => studio.ExecuteAsync( show ) );
+            Settle( view );
+            Rows()[ 0 ].IsSelected = true;
+            Settle( view );
+            var held = Rows()[ ^ 1 ];
+            Assert.False( held.IsSelected );
+            T[] actedOn = [];
+            list.ContextMenu!.Opening += ( _, _ ) => actedOn = [ .. Rows().Where( row => row.IsSelected ) ];
+            await HoldAsync( view, held.TranslatePoint( new( held.Bounds.Width * across, held.Bounds.Height / 2 ), view )!.Value );
+            Assert.True( list.ContextMenu.IsOpen, "A held row opened no menu" );
+            Assert.Equal( [ held ], actedOn );
+            list.ContextMenu.Close();
+            Settle( view );
+            return;
+
+            // The rows that the pane shows in full, so the finger reaches them.
+            T[] Rows() => [ .. list.GetVisualDescendants().OfType<T>().Where( row => row.IsEffectivelyVisible && row.TranslatePoint( new( 0, row.Bounds.Height ), list )!.Value.Y <= list.Bounds.Height ) ];
+        }
+    }
+
     /// <summary>Opens the book in Code with a file that is longer than the editor.</summary>
     private static TextEditor OpenLongCode( Avalonia.Controls.Window view, StudioWindow studio )
     {

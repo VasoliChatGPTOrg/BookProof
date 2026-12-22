@@ -24,6 +24,7 @@ public partial class App : Application
         Styles.AddRange( FullStudioModules.Modules.OfType<IStyledModule>().Select( module => module.CreateStyles() ) );
         Styles.Add( new StudioStates() );
         FluentAccent.Follow( this );
+        RowMenus.FollowHeldRows();
     }
 
     internal static Window CreateMainWindow( string[] args, Action<IServiceCollection>? configure = null )

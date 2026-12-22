@@ -27,6 +27,27 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — a finger selects text, and the workspace makes room for the on-screen keyboard (#573)
+
+- **Assignment.** Claimed on #675 (7960897872) for criterion 3: selection handles, the on-screen keyboard, and scrolling or zooming in Design and
+  Code. The touch sizes, the phone layout, pinch zoom and the layout reports of the three form factors were on main since 3022b5cc.
+- **The text controls have no touch selection.** The editor control of Code only moves its caret for a finger, and the text that Design displays
+  selected where a finger came to scroll. `TouchSelection` in BookProof.UI adds what the text boxes of the platform do. Code and the displayed
+  text state only their geometry to it.
+- **A recognizer of the platform does not ask who handled an event.** Taps, holds and the scrolling of a `ScrollViewer` run whatever `Handled` says.
+  A control that wants a finger to itself has to capture it (the handles do), and one that wants the page to scroll has to leave the finger alone.
+- **A held row opens the menu of another row.** The platform selects a row of a list or a tree when a finger leaves it, which is after its hold has
+  opened the menu, and every menu of ours acts on the selected row. `RowMenus` selects the held row first. A right click was right before.
+- **Keyboard.** A docked keyboard takes its height from the workspace, not from the scale. Android and the browser had to stop resizing the view as
+  well, or the same height went twice. Avalonia reads the keyboard of a browser only from `navigator.virtualKeyboard`, which only Chromium has.
+- **Colours.** A text box showed selected text at a contrast of about 2.5:1 in the light theme. It has the selection colours of Code now, in every theme.
+- **Seen and left.** A phone in landscape keeps a strip of about 18 DIP of the document above the bottom tools while no keyboard is shown, as before.
+  Text in the text boxes of a dialog without a scroll area stands about 3 px high on the desktop (#431).
+- **Checks, all local.** The single-view suite with its touch, keyboard and form factor checks (28), the GUI suite (870 passed, 10 skipped
+  without the Kant corpus), 547 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode with the
+  solution-wide rules for the changed modules (no finding).
+- **Not verified here.** A real finger, the keyboard of a device and its animation. The container has no Android SDK, and an iPhone needs a hosted Mac.
+
 ## 2026-12-22 — kept workspaces are managed, the designer orders the built-in tabs (#412)
 
 - **Assignment.** Claimed on #675 (7952797085). The picker, the ribbon editor, the workspace files and the tab order of the header were on main
