@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Vipl.BookProof.ModuleBuild;
@@ -8,6 +9,8 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed class SemanticImpactTests
 {
+    private static readonly string CoreLibraryPath = Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), typeof( object ).Assembly.GetName().Name + ".dll" );
+
     // #703. Expression bodies do not change the declaration. Optional parameter defaults do affect callers.
     [ Fact ]
     public void ContractsAndImplementationHaveDifferentInputs()
@@ -70,7 +73,7 @@ public sealed class SemanticImpactTests
             SymbolIndex Read( string constants )
             {
                 File.WriteAllLines( Path.Combine( path, "compiler.rsp" ),
-                    [ "/target:library", "/out:Sample.dll", $"/define:{constants}", $"/reference:{typeof( object ).Assembly.Location}", "Example.cs" ] );
+                    [ "/target:library", "/out:Sample.dll", $"/define:{constants}", $"/reference:{CoreLibraryPath}", "Example.cs" ] );
                 return CompilerIndex.Read( path, path, new Dictionary<string, ReferenceProof>( StringComparer.Ordinal ), string.Empty );
             }
         }
@@ -106,7 +109,7 @@ public sealed class SemanticImpactTests
             var package = Path.Combine( directory.FullName, module.FileName );
             var reference = Path.Combine( directory.CreateSubdirectory( "obj/Release/net11.0/ref" ).FullName, "Sample.dll" );
             var implementation = Path.Combine( directory.CreateSubdirectory( "bin/Release/net11.0" ).FullName, "Sample.dll" );
-            File.Copy( typeof( SemanticImpactTests ).Assembly.Location, reference );
+            File.Copy( Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), "System.Runtime.dll" ), reference );
             File.Copy( reference, implementation );
             using ( var archive = ZipFile.Open( package, ZipArchiveMode.Create ) )
             {
@@ -126,7 +129,7 @@ public sealed class SemanticImpactTests
     }
 
     private static SymbolIndex Index( string source ) => SymbolIndex.Create( CSharpCompilation.Create( "Sample",
-        [ CSharpSyntaxTree.ParseText( source ) ], [ MetadataReference.CreateFromFile( typeof( object ).Assembly.Location ) ],
+        [ CSharpSyntaxTree.ParseText( source ) ], [ MetadataReference.CreateFromFile( CoreLibraryPath ) ],
         new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary ) ),
         "fixture",
         [] );
