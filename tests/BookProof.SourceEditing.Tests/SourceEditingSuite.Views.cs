@@ -48,6 +48,25 @@ public sealed partial class SourceEditingSuite
         } );
     }
 
+    // Issue #410 (0e51d657f): the package, NCX and SVG resources of a book are colored as XML, a plain text file is not. Moved here from
+    // GuiSuite.MixedSourceSyntax (#667).
+    [ Fact( DisplayName = "Resource grammar recognizes EPUB XML media types and leaves plain text plain" ) ]
+    public void ChoosesGrammarByMediaType()
+    {
+        foreach ( var mediaType in new[]
+        {
+            "application/oebps-package+xml", "application/x-dtbncx+xml", "image/svg+xml", "application/xml", "text/xml"
+        } )
+        {
+            Assert.Equal( ( mediaType, SourceGrammar.Xml ), ( mediaType, GrammarOf( "resource", mediaType ) ) );
+        }
+        Assert.Equal( SourceGrammar.PlainText, GrammarOf( "notes.txt", "text/plain" ) );
+        return;
+
+        static SourceGrammar GrammarOf( string path, string mediaType ) =>
+            SourceEditingSession.GrammarFor( new( path, ResourceGroup.Other, mediaType, 0, null, true, false ) );
+    }
+
     // #654, #578 and #579. A split or floating Code view can close before its owner changes theme.
     [ Fact( DisplayName = "Source colors follow the theme only while the Code view is attached" ) ]
     public Task ReleasesSourceThemeWithEditor()

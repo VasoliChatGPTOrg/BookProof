@@ -2011,9 +2011,9 @@ with both halves kept or placed in a contract project of `build/modules.json`.
     module catalogs, where `UiText.Lookup` resolves them, because *Previous change*, *Next change* and *Change
     types* moved to `ReviewText`. One expectation changed with the stated dependency: a Findings edit rebuilds
     Findings and Proofing (#602 required that Core and the other consumers stay reusable; they still do).
-  - *Owed.* The GUI checks that construct the moved panels and dialogs without the studio window (two Problems
-    panel checks, the source comparison and validation profile dialogs, the Find panel half of "Find and problem
-    panels own selection…") still run in the application's suite; they need the shared view-test harness.
+  - *Owed, paid on 2026-12-22 (#667, #581).* The GUI checks that construct the moved panels and dialogs without the
+    studio window (two Problems panel checks, the source comparison and validation profile dialogs, the Find panel
+    half of "Find and problem panels own selection…") run in the suites of Findings, Review and Navigation.
   - *Checks.* On dbc68f57 in a clean worktree: Release build of the solution 0 errors; single-view tests build; GUI
     884 passed and 1 failed of 885 in four shards. "The status bar reports a running operation and its Cancel stops
     it…" timed out under the four-shard load (`UI task did not complete`) and passed 3 of 3 alone; it joins the

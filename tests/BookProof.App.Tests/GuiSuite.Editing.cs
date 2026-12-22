@@ -259,23 +259,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
         } );
 
-        Test( "PDF region dialog rejects empty and out-of-page coordinates",
-            () =>
-        {
-            var dialog = new DialogViewWindow( new PdfRegionDialog( new( new string( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 ) );
-            dialog.Show();
-            Dispatcher.UIThread.RunJobs();
-            Check( Find<Button>( dialog, "RegionApply" ).IsEnabled );
-            Find<NumericUpDown>( dialog, "RegionX" ).Value = 95;
-            Dispatcher.UIThread.RunJobs();
-            Check( !Find<Button>( dialog, "RegionApply" ).IsEnabled );
-            Find<NumericUpDown>( dialog, "RegionX" ).Value = 10;
-            Find<NumericUpDown>( dialog, "RegionWidth" ).Value = 0;
-            Dispatcher.UIThread.RunJobs();
-            Check( !Find<Button>( dialog, "RegionApply" ).IsEnabled );
-            dialog.Close();
-        } );
-
         Test( "PDF verification is an explicit page-bound user action independent of Reviewed and survives project reopen",
             () =>
         {

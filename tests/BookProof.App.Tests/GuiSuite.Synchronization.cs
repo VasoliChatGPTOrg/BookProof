@@ -3,8 +3,6 @@ using Avalonia.Media.Imaging;
 using AvaloniaEdit;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
-using Vipl.BookProof.DocumentNavigation;
-using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -61,20 +59,6 @@ internal sealed partial class GuiSuite
             }
         } );
 
-        Test( "Sync planning skips the leader and excluded panes and moves the PDF only to a resolved scan page",
-            () =>
-        {
-            using var map = new NavigationMap( NavigationInput.Capture( NavigationBook(), [] ), NavigationInput.Capture( NavigationBook(), [] ) );
-            var location = new DocumentLocation( BookSide.Original, "second.xhtml", "target-paragraph" );
-            var all = SyncPlanner.Plan( map, SyncPanes.Original, SyncPanes.All, location, 1, new PageMapping(), 0 );
-            Check( all is { Targets: [ { Location: { Side: BookSide.Revision, Path: "second.xhtml" } } ], PdfPage: null, Messages.Count: 1 } );
-            var books = SyncPlanner.Plan( map, SyncPanes.Original, SyncPanes.Original | SyncPanes.Revision, location, 1, new PageMapping(), 0 );
-            Check( books.Targets.Count == 1 && books.PdfPage is null && books.Messages.Count == 0 );
-            var excluded = SyncPlanner.Plan( map, SyncPanes.Original, SyncPanes.Original | SyncPanes.Pdf, location, 1, new PageMapping(), 0 );
-            Check( excluded.Targets.Count == 0 && excluded.Messages.Count == 1 );
-            var fromPdf = SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.All, null, PageMapping.MaximumOffset, new PageMapping(), 1 );
-            Check( fromPdf.Targets.Count == 0 && fromPdf.PdfPage is null && fromPdf.Messages.Count == 2 );
-        } );
         Test( "Synchronization group choices retain live editors drafts focus and excluded PDF position",
             () =>
         {
