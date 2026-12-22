@@ -14,7 +14,8 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Verification is local first.** It uses the same commands as CI: build, format, clones, Build.Tests, the catalog
   and single-view checks, the reduced editions, the full GUI suite, the GUI captures against the baselines,
   InspectCode and CodeQL. Qodana needs the licensed linter and macOS jobs need a hosted runner.
-  - An issue closes on a passing GitHub job that contains its commits, not on local runs alone.
+  - An issue closes on a passing GitHub job that contains its commits. Since 2026-12-22 the owner also accepts a request
+    to close an issue on local evidence. The evidence is written on the issue first, with the commit that was tested.
 - **Desktop tooling.** `native-desktop` and `avalonia-devtools` are unavailable in the cloud container. The GUI
   evidence is the headless suite and the captures.
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
@@ -63,6 +64,51 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   - Checks: full GUI suite in four local shards, 900 of 900. Build.Tests 565 of 565. Clones at the baseline. The scoped
     InspectCode pass over the changed files reported four findings, all in new test files; they are fixed and a second
     pass over those files is clean.
+- **Third set of commits: the window stops running features.** Two commits move code, the third moves checks.
+  - Shell owns the running work with its waits, the licences and the routing of shortcuts. Navigation owns Search
+    Everywhere with its palette. SourceEditing owns the one flow that opens a place in Code. Review owns the comparison
+    tools and the review report.
+  - Typing in Design is split by domain: EditorSurfaces reads the keys and the range, SourceEditing makes the edit.
+    Formatting owns the format painter, the script buttons, the picked colors and the style cleanup between edits, and
+    keeps the selected paragraph and style that its commands act on.
+  - Members of the window that only passed their arguments on are gone. The callers name the owner.
+  - One behavior changed on purpose: a paragraph key that cannot edit now says why. It was swallowed before.
+  - 26 GUI checks opened no window. They run in the suites of their modules now, as 27 checks with the same names,
+    provenance and assertions.
+  - Measured: 6,358 nonblank lines in 134 files, 85 fields, 28 of them mutable.
+  - Checks: Release build, 18 module and build suites (Build 565/565), GUI suite 874/874, single view 17/17, the desktop
+    without references and without Zotero, four reduced single-view editions, style, clones, catalogs, workflow policy and
+    module matrix pass. The scoped InspectCode pass reported three findings; they are fixed and a second pass over those
+    files is clean.
+- **Fourth set of commits: the scan and the selected change have owners.**
+  - PdfEvidence owns the scan that it shows. `PdfPagePresenter` opens, restores and retires it and keeps its state, text
+    layer, inspector and alignment panel. The window answers `IPdfPageHost` and places the pane. `PdfInputReader` measures
+    the pages while it reads the file; continuous scrolling used to open the file a second time.
+  - Review owns the selected change. `ReviewWorkflow` keeps the selection across a new comparison, filters the list and
+    writes the correction, the position and the details. The window answers `IReviewWorkspaceHost`.
+  - A question that three or more features ask the window has one name and one answer in `FeatureHost`. A new host starts
+    there.
+  - The list of missing ribbon commands is gone with its notice, two texts and one line of `CommandBindings.json`. An
+    earlier entry below ("Ribbon gaps kept") left it in place because two tests record its registration. That registration
+    ran over a list that is empty since c94a2e706 (#392), so it recorded nothing. `VerifyCatalog` still refuses a control
+    whose command has no handler.
+  - `SessionLifecycleTests` follows a reset through the object that the window holds: the window resets the scan, and the
+    scan resets the read of its text.
+  - PdfEvidence and Review draw in their own suites. `ScanTestApplication` starts headless Avalonia with real Skia, so its
+    project states both Linux packages of SkiaSharp: Avalonia.Skia and PDFtoImage each bring an older native library.
+    `ReviewTestApplication` needs the Fluent templates and stub drawing only.
+  - Five checks of the scan and the check of a dense change overview moved from the GUI suite to these two. The dense check
+    took 140 seconds and up to 4.6 GB there, because the list below the overview laid out a new row for each of 6,000 keys.
+  - The explicit interface implementations of 1487d3029 in the reference host stay as they are.
+  - Measured: 6,012 nonblank lines in 130 files, 73 fields, 25 of them mutable.
+  - Checks: Release build, 18 module suites and Build 567/567, GUI suite 868/868, single view 17/17, the desktop without
+    references and without Zotero, four reduced single-view editions, style, clones, catalogs, workflow policy and module
+    matrix pass. After the merges with 1487d3029 and 2299aa693 Build (568/568), the suites of References, Print, PdfEvidence
+    and Automation and the GUI checks of references, citations, scans, print and automation ran again.
+    InspectCode without solution-wide analysis over the changed C# files gave four hints; all are fixed.
+- **Two defects that the pictures for approval showed.** The labels beside a narrow page (#686) scale down to 70 % before
+  they are cut, and the buttons of the edition comparison wrap to a second row. The headings of a narrow panel wrap (#598).
+  The existing GUI checks of these three views now ask for whole labels, visible buttons and headings.
 
 ## 2026-12-22 — a session policy for every operation (#634), the safe area (#651)
 
