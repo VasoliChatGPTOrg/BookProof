@@ -57,8 +57,11 @@
   <data name="SyncNoPdfMarker" xml:space="preserve">
     <value>PDF: no source page marker</value>
   </data>
-  <data name="SyncNoTargetAnchor" xml:space="preserve">
-    <value>{0}: no unambiguous text/page anchor</value>
+  <data name="SyncNoOriginalAnchor" xml:space="preserve">
+    <value>Original: no unambiguous text/page anchor</value>
+  </data>
+  <data name="SyncNoRevisionAnchor" xml:space="preserve">
+    <value>Revision: no unambiguous text/page anchor</value>
   </data>
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Sync now from the active source</value>

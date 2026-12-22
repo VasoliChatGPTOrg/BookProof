@@ -58,8 +58,11 @@
   <data name="SyncNoPdfMarker" xml:space="preserve">
     <value>PDF: нема ознаке стране извора</value>
   </data>
-  <data name="SyncNoTargetAnchor" xml:space="preserve">
-    <value>{0}: нема једнозначног сидра текста/стране</value>
+  <data name="SyncNoOriginalAnchor" xml:space="preserve">
+    <value>Оригинал: нема једнозначног сидра текста/стране</value>
+  </data>
+  <data name="SyncNoRevisionAnchor" xml:space="preserve">
+    <value>Ревизија: нема једнозначног сидра текста/стране</value>
   </data>
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Синхронизуј сада из активног извора</value>

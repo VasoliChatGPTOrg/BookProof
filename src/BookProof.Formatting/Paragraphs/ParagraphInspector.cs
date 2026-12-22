@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Automation;
+using Vipl.BookProof.SourceEditing.Localization;
 
 namespace Vipl.BookProof.Formatting;
 
@@ -14,7 +15,6 @@ public interface IParagraphInspectorHost
     IReadOnlyDictionary<string, List<Control>> Commands { get; }
     IEnumerable<Control> AlignmentControls { get; }
     string FormattingHelp { get; }
-    string RevisionParagraphRequired { get; }
 
     void ActivateBookSource( BookSide side, string path );
 
@@ -226,7 +226,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
     {
         if ( StyleSelection is not { } selection || host.PdfFocused )
         {
-            throw new BookOperationRefusedException( host.RevisionParagraphRequired );
+            throw new BookOperationRefusedException( SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst );
         }
 
         if ( State.ActiveSide != selection.Side || State.ActivePath != selection.Path )

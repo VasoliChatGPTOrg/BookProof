@@ -18,8 +18,6 @@ public sealed partial class FormattingSuite
 
         public bool Closed => false;
 
-        public string RevisionRequired => "Open a revision first";
-
         public string SelectedStyleId { get; set; } = BookStyles.BodyId;
         public ParagraphSelection? StyleSelection { get; set; }
 
@@ -217,7 +215,7 @@ public sealed partial class FormattingSuite
             && library.Host.Reports.SequenceEqual( [ FormattingText.BookStyleTargetChanged ] ),
             "A stale answer changed the book or was not explained" );
         LibraryHost empty = new( new() );
-        await RefusedAsync( () => new StyleLibraryWorkflows( empty, library.Dialogs ).RenameAsync( library.Lead.Id ), empty.RevisionRequired );
+        await RefusedAsync( () => new StyleLibraryWorkflows( empty, library.Dialogs ).RenameAsync( library.Lead.Id ), ControlsText.OpenARevisionEPUBFirst );
     }
 
     // #217 (df476783): New and Duplicate offer a copy with a new identity, Modify offers the style itself and says

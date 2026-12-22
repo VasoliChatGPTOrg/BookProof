@@ -110,31 +110,11 @@ public sealed partial class StudioWindow
 
         public string? Unavailable() => Window.SyncUnavailable();
 
-        public string Describe( SyncStatus status ) => status switch
-        {
-            SyncStatus.NoLocation => SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText,
-            SyncStatus.InvalidDraft => SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning,
-            SyncStatus.Preparing => SynchronizationText.SyncPreparing,
-            _ => throw new ArgumentOutOfRangeException( nameof( status ) )
-        };
-
         public void Report( string message, bool manual ) => Window.SyncFeedback.ShowResult( message, manual );
 
         public string? Failure( Exception exception ) => Window.OperationFailure( exception, SynchronizationText.SyncScrolling, SynchronizationText.SynchronizationFailed );
 
         public ISyncFollowers Followers => this;
-
-        public string Aligned => SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors;
-
-        public string Describe( SyncNotice notice ) => notice switch
-        {
-            SyncNotice.NoOriginalAnchor => UiText.Format( SynchronizationText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
-            SyncNotice.NoRevisionAnchor => UiText.Format( SynchronizationText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
-            SyncNotice.PdfTextUnmatched => SynchronizationText.SyncPdfTextUnmatched,
-            SyncNotice.NoPdfMarker => SynchronizationText.SyncNoPdfMarker,
-            SyncNotice.NeedsPdfCalibration => SynchronizationText.SyncNeedsPdfCalibration,
-            _ => throw new ArgumentOutOfRangeException( nameof( notice ) )
-        };
 
         public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct ) =>
             Books.Apply( targets, fraction, reading, messages, ct );

@@ -16,8 +16,6 @@ public sealed partial class StudioWindow
 
         public IEpubStructureDialogs<Window> Dialogs => Window.Dialogs;
 
-        public string ContentsTitle => ControlsText.Contents;
-
         public string BookTitle => UiText.Book;
 
         public string? SelectedFile() => Window.SelectedRevisionFile();

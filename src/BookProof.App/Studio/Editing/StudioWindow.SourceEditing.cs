@@ -125,8 +125,6 @@ public sealed partial class StudioWindow
 
         public bool ActiveSourceIsCss => !Window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
 
-        public string FormatTitle => SourceEditingText.FormatSource;
-
         public string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
 
         public TimeProvider TypingClock => Window.SourceTypingClock;
