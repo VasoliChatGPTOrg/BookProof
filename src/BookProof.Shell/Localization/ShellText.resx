@@ -219,6 +219,12 @@
   <data name="ManageLayoutsTitle" xml:space="preserve">
     <value>Manage layouts</value>
   </data>
+  <data name="ManageWorkspacesTitle" xml:space="preserve">
+    <value>Manage workspaces</value>
+  </data>
+  <data name="ManageWorkspacesHelp" xml:space="preserve">
+    <value>Rename, copy or delete your own workspaces. Built-in workspaces cannot be changed.</value>
+  </data>
   <data name="MoveEntryEarlier" xml:space="preserve">
     <value>Move earlier</value>
   </data>
@@ -236,6 +242,9 @@
   </data>
   <data name="NoSavedLayouts" xml:space="preserve">
     <value>There are no saved layouts yet. Use Save current layout to add one.</value>
+  </data>
+  <data name="NoKeptWorkspaces" xml:space="preserve">
+    <value>There are no workspaces of your own yet. Use Customize workspace and ribbon to create one.</value>
   </data>
   <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
     <value>No syntax errors detected. This draft still needs Apply and the active validation profile must permit it.</value>
@@ -297,9 +306,6 @@
   <data name="SelectDraftsToApply" xml:space="preserve">
     <value>Select the valid source drafts to apply. Unselected drafts will stay pending.</value>
   </data>
-  <data name="ShowBuiltInTab" xml:space="preserve">
-    <value>Show the {0} tab</value>
-  </data>
   <data name="Undo" xml:space="preserve">
     <value>Undo</value>
   </data>
@@ -323,6 +329,33 @@
   </data>
   <data name="WorkspaceOwnTabs" xml:space="preserve">
     <value>Own tabs, groups and commands</value>
+  </data>
+  <data name="WorkspaceOwnTabsPage" xml:space="preserve">
+    <value>Own tabs</value>
+  </data>
+  <data name="WorkspaceBuiltInTabs" xml:space="preserve">
+    <value>Built-in tabs</value>
+  </data>
+  <data name="WorkspaceTabPlace" xml:space="preserve">
+    <value>Where the tab is shown</value>
+  </data>
+  <data name="TabInHeader" xml:space="preserve">
+    <value>In the header</value>
+  </data>
+  <data name="TabUnderMoreTabs" xml:space="preserve">
+    <value>Under More tabs</value>
+  </data>
+  <data name="TabHidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="StartBlankWorkspace" xml:space="preserve">
+    <value>Start blank</value>
+  </data>
+  <data name="ResetWorkspaceTabs" xml:space="preserve">
+    <value>Reset tabs</value>
+  </data>
+  <data name="WorkspaceTabsHelp" xml:space="preserve">
+    <value>Reset tabs shows the tabs of the built-in workspace again. Start blank removes every tab. Both also remove your own tabs, and Undo brings them back.</value>
   </data>
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Ribbon preview of the selected tab</value>
@@ -834,6 +867,9 @@
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Saved layouts updated: {0}</value>
   </data>
+  <data name="KeptWorkspacesUpdated" xml:space="preserve">
+    <value>Own workspaces updated: {0}</value>
+  </data>
   <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
     <value>Finishing the file write before closing…</value>
   </data>
@@ -938,6 +974,9 @@
   </data>
   <data name="ManageLayoutsCommand" xml:space="preserve">
     <value>Manage layouts…</value>
+  </data>
+  <data name="ManageWorkspacesCommand" xml:space="preserve">
+    <value>Manage workspaces…</value>
   </data>
   <data name="SaveCurrentLayoutCommand" xml:space="preserve">
     <value>Save current layout…</value>

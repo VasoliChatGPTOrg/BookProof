@@ -23,6 +23,14 @@ public sealed partial class CustomWorkspaceSuite
         Assert.True( CustomWorkspaceFile.Serialize( start ) == json, "An edit changed the definition it started from" );
     }
 
+    /// <summary>As many copies of a workspace as a list can hold, each with its own ID and name.</summary>
+    private static ImmutableArray<CustomWorkspace> GreatestList( CustomWorkspace workspace ) =>
+        [ .. Enumerable.Range( 0, CustomWorkspaces.MaximumCount ).Select( index => workspace with
+        {
+            Id = "w" + index,
+            Name = "Workspace " + index
+        } ) ];
+
     private static CustomWorkspace DeskWorkspace() => new( "desk-1",
         " Proofing desk ",
         WorkspaceKind.Edit,
@@ -160,14 +168,113 @@ public sealed partial class CustomWorkspaceSuite
             var ( tabsMoved, tabAt ) = CustomRibbonEditing.Move( moved, new( 1 ), - 1 )!.Value;
             Assert.True( at == new RibbonEntry( 1, 0, 0 ) && moved.Ribbons[ 1 ].Groups[ 0 ].Commands[ 0 ].Command == "paste" && CustomRibbonEditing.Move( moved, at, - 1 ) is null && tabAt == new RibbonEntry( 0 ) && tabsMoved.Ribbons.Select( ribbon => ribbon.Id ).SequenceEqual( [ "tab-1", "my-tools" ] ),
                 "Moving did not reorder among siblings or moved past the edge" );
-            // Removing the tab the workspace opens with, and hiding a built-in tab, keep the definition valid.
+            // Removing the tab the workspace opens with, and hiding a built-in tab, keep the definition valid. Since #412 an
+            // edit names the place of a built-in tab instead of whether the header shows it.
             var ( removed, next ) = CustomRibbonEditing.Remove( tabsMoved, new( 1 ) )!.Value;
             Assert.True( next == new RibbonEntry( 0 ) && removed.Ribbons is [ { Id: "tab-1" } ] && removed.InitialTab == nameof( StudioRibbonTab.View ), "Removing the opening tab left a workspace that opens with nothing" );
-            var hidden = CustomRibbonEditing.ShowBuiltIn( removed, StudioRibbonTab.View, false );
-            var shown = CustomRibbonEditing.ShowBuiltIn( hidden, StudioRibbonTab.Epub, true );
+            var hidden = CustomRibbonEditing.PlaceBuiltIn( removed, StudioRibbonTab.View, BuiltInTabPlace.Hidden );
+            var shown = CustomRibbonEditing.PlaceBuiltIn( hidden, StudioRibbonTab.Epub, BuiltInTabPlace.Header );
             Assert.True( hidden.Tabs.IsEmpty && hidden.InitialTab == "tab-1" && shown.Tabs.SequenceEqual( [ StudioRibbonTab.Epub ] ) && shown.Optional.IsEmpty && CustomWorkspaces.Validate( shown, Known ).Unresolved.IsEmpty,
                 "Hiding and showing built-in tabs did not keep a valid definition" );
         } );
+    }
+
+    // #412: "set primary/optional/hidden tabs", "reorder tabs" and "select initial tab". The header and More tabs follow
+    // the order of the two lists, and an edit that changes nothing must not leave a step for Undo.
+    [ Fact( DisplayName = "A built-in tab moves between the header, More tabs and hidden, trades places with its neighbours, and the workspace keeps a tab to open with" ) ]
+    public void PlacesBuiltInTabs()
+    {
+        RibbonEditTest( start =>
+        {
+            Assert.Equal( [ BuiltInTabPlace.Header, BuiltInTabPlace.MoreTabs, BuiltInTabPlace.Hidden ],
+                new[] { StudioRibbonTab.View, StudioRibbonTab.Epub, StudioRibbonTab.Home }.Select( tab => CustomRibbonEditing.PlaceOf( start, tab ) ) );
+            var home = CustomRibbonEditing.PlaceBuiltIn( start, StudioRibbonTab.Home, BuiltInTabPlace.Header );
+            var proofing = CustomRibbonEditing.PlaceBuiltIn( home, StudioRibbonTab.Proofing, BuiltInTabPlace.MoreTabs );
+            Assert.Equal( [ StudioRibbonTab.View, StudioRibbonTab.Home ], proofing.Tabs );
+            Assert.Equal( [ StudioRibbonTab.Epub, StudioRibbonTab.Proofing ], proofing.Optional );
+            Assert.Same( proofing, CustomRibbonEditing.PlaceBuiltIn( proofing, StudioRibbonTab.Proofing, BuiltInTabPlace.MoreTabs ) );
+
+            // Each list has its own order, and a tab stops at the ends of its list.
+            var earlier = CustomRibbonEditing.MoveBuiltIn( proofing, StudioRibbonTab.Proofing, - 1 )!;
+            var later = CustomRibbonEditing.MoveBuiltIn( earlier, StudioRibbonTab.View, 1 )!;
+            Assert.Equal( [ StudioRibbonTab.Proofing, StudioRibbonTab.Epub ], later.Optional );
+            Assert.Equal( [ StudioRibbonTab.Home, StudioRibbonTab.View ], later.Tabs );
+            Assert.Null( CustomRibbonEditing.MoveBuiltIn( later, StudioRibbonTab.View, 1 ) );
+            Assert.Null( CustomRibbonEditing.MoveBuiltIn( later, StudioRibbonTab.Proofing, - 1 ) );
+            Assert.Null( CustomRibbonEditing.MoveBuiltIn( later, StudioRibbonTab.Insert, 1 ) );
+
+            var opensWithView = later with
+            {
+                InitialTab = nameof( StudioRibbonTab.View )
+            };
+            Assert.Equal( nameof( StudioRibbonTab.Home ), CustomRibbonEditing.PlaceBuiltIn( opensWithView, StudioRibbonTab.View, BuiltInTabPlace.MoreTabs ).InitialTab );
+            Assert.Equal( nameof( StudioRibbonTab.View ), CustomRibbonEditing.PlaceBuiltIn( opensWithView, StudioRibbonTab.Home, BuiltInTabPlace.Hidden ).InitialTab );
+        } );
+    }
+
+    // #412: "start from an existing or blank definition" and "reset". The workspace itself stays: its ID, name and arrangement.
+    [ Fact( DisplayName = "A workspace starts again without any tab or with the tabs of its built-in workspace and stays the same workspace" ) ]
+    public void StartsAgain()
+    {
+        RibbonEditTest( start =>
+        {
+            var blank = CustomRibbonEditing.Blank( start );
+            Assert.Equal( RibbonContractsErrors.WorkspaceHasNoTabs, Assert.Throws<InvalidDataException>( () => CustomWorkspaces.Validate( blank, Known ) ).Message );
+            var built = CustomRibbonEditing.PlaceBuiltIn( blank, StudioRibbonTab.Insert, BuiltInTabPlace.Header );
+            Assert.True( CustomWorkspaces.Validate( built, Known ).Workspace is { InitialTab: nameof( StudioRibbonTab.Insert ), Ribbons.Length: 0, Optional.Length: 0 } );
+
+            var basis = WorkspaceCatalog.LegacyLayout( WorkMode.Edit ) with
+            {
+                Optional = [ StudioRibbonTab.Validation ]
+            };
+            var reset = CustomWorkspaces.Validate( CustomRibbonEditing.Reset( start, basis ), Known ).Workspace;
+            Assert.Equal( basis.Tabs, reset.Tabs );
+            Assert.Equal( basis.Optional, reset.Optional );
+            Assert.Equal( nameof( StudioRibbonTab.Home ), reset.InitialTab );
+            Assert.All( [ blank, reset ],
+                again => Assert.True( again.Ribbons.IsEmpty && again.Preset is { InspectorHidden: true, Tools.NavigatorWidth: 300 }
+                && ( again.Id, again.Name, again.Base, again.Arrangement, again.Layout ) == ( start.Id, start.Name, start.Base, start.Arrangement, start.Layout ) ) );
+        } );
+    }
+
+    // #412: "name/duplicate/rename/delete". Names stay unique without regard to case and a copy gets an ID of its own, as when
+    // an import keeps both workspaces (#432).
+    [ Fact( DisplayName = "Kept workspaces are renamed to a free name, copied under a numbered name and a new ID, and deleted, and a full list takes no copy" ) ]
+    public void ManagesKeptWorkspaces()
+    {
+        var desk = CustomWorkspaces.Validate( DeskWorkspace(), Known ).Workspace;
+        var bench = desk with
+        {
+            Id = "bench",
+            Name = "Bench"
+        };
+        ImmutableArray<CustomWorkspace> kept = [ desk, bench ];
+        Assert.True( CustomWorkspaces.CanRename( kept, bench, " BENCH " ) && CustomWorkspaces.CanRename( kept, bench, "Evening" ), "A free name was refused" );
+        Assert.All( [ "PROOFING desk", " ", "Two\nlines", new( 'x', CustomWorkspaces.MaximumNameLength + 1 ), null ],
+            name => Assert.False( CustomWorkspaces.CanRename( kept, bench, name ) ) );
+        Assert.True( CustomWorkspaces.Rename( kept, desk, " Evening " ) is [ { Id: "desk-1", Name: "Evening" }, { Name: "Bench" } ] );
+
+        var copied = CustomWorkspaces.Duplicate( CustomWorkspaces.Duplicate( kept, desk ), desk );
+        Assert.Equal( [ "Proofing desk", "Proofing desk (3)", "Proofing desk (2)", "Bench" ], copied.Select( workspace => workspace.Name ) );
+        Assert.Equal( copied.Length, copied.Select( workspace => workspace.Id ).Distinct( StringComparer.Ordinal ).Count() );
+        Assert.Equal( desk, copied[ 1 ] with
+        {
+            Id = desk.Id,
+            Name = desk.Name
+        } );
+        Assert.Equal( [ desk, bench ], CustomWorkspaces.Delete( CustomWorkspaces.Delete( copied, copied[ 2 ] ), copied[ 1 ] ) );
+
+        // A name of the greatest length leaves room for the number.
+        var wide = desk with
+        {
+            Name = new( 'x', CustomWorkspaces.MaximumNameLength )
+        };
+        var narrowed = CustomWorkspaces.Duplicate( [ wide ], wide )[ 1 ];
+        Assert.True( narrowed.Name.Length == CustomWorkspaces.MaximumNameLength && narrowed.Name.EndsWith( "x (2)", StringComparison.Ordinal ), narrowed.Name );
+        Assert.Equal( narrowed.Name, CustomWorkspaces.Validate( narrowed, Known ).Workspace.Name );
+
+        var full = GreatestList( desk );
+        Assert.Equal( full, CustomWorkspaces.Duplicate( full, full[ 0 ] ) );
     }
 
     [ Fact( DisplayName = "Dragging a ribbon entry carries a placement to another group, a group to another tab and a tab to another place, and refuses a drop that would repeat a command" ) ]
@@ -227,10 +334,7 @@ public sealed partial class CustomWorkspaceSuite
         Assert.True( replaced is [ { Id: "desk-2", Arrangement: EditingArrangement.Reading } ] && kept is [ { Id: "desk-1" } ], "Replace did not swap the collided workspace or changed the previous list" );
         var both = CustomWorkspaces.Import( kept, renamed, WorkspaceCollision.KeepBoth );
         Assert.True( both.Length == 2 && both[ 0 ] == kept[ 0 ] && both[ 1 ].Name == "PROOFING DESK (2)" && both[ 1 ].Id is not ( "desk-1" or "desk-2" ), "Keep both did not add a numbered copy with a new ID" );
-        ImmutableArray<CustomWorkspace> full = [ .. Enumerable.Range( 0, CustomWorkspaces.MaximumCount ).Select( index => desk with
-        {
-            Id = "w" + index, Name = "Workspace " + index
-        } ) ];
+        var full = GreatestList( desk );
         Assert.True( Assert.Throws<InvalidDataException>( () => CustomWorkspaces.Import( full, renamed, WorkspaceCollision.KeepBoth ) ).Message == ErrorText.Format( RibbonContractsErrors.TooManyCustomWorkspaces, CustomWorkspaces.MaximumCount ) && full.Length == CustomWorkspaces.MaximumCount,
             "A full list accepted another workspace" );
         Assert.True( CustomWorkspaces.Normalize( [ desk, null, desk, desk with

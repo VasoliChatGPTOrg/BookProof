@@ -15,8 +15,8 @@ This matrix records the V17 workspaces as they are built in the native shell
 | Legacy migration: a project without a stored workspace opens in the workspace its work mode names | `WorkspaceCatalog.Active`, `WorkspaceState.Restore` | Implemented, #430 |
 | Mode commands (`mode-edit`, `mode-compare`, layout commands) keep the workspace consistent with the work mode | `StudioWindow.SetWorkMode` | Implemented, #430 |
 | Ribbon availability by workspace; optional ribbons open from More tabs | `StudioWindow.RibbonHeader` | Implemented, #430 |
-| Custom workspace definitions and the visual ribbon editor | `Dialogs/Layouts/WorkspaceDesignerDialog`, `Core/Workspace/Custom/CustomRibbonEditing` | Implemented, [#431](https://github.com/VasoliChatGPTOrg/BookProof/issues/431) |
-| Versioned import and export of custom workspaces | `Core/Workspace/Custom/CustomWorkspaceFile` | Implemented, [#432](https://github.com/VasoliChatGPTOrg/BookProof/issues/432) |
+| Custom workspace definitions and the visual ribbon editor | `BookProof.Shell/Dialogs/Layouts/WorkspaceDesignerDialog`, `BookProof.Ribbon.Contracts/Customization/CustomRibbonEditing` | Implemented, [#431](https://github.com/VasoliChatGPTOrg/BookProof/issues/431), [#412](https://github.com/VasoliChatGPTOrg/BookProof/issues/412) |
+| Versioned import and export of custom workspaces | `BookProof.Ribbon.Contracts/Customization/CustomWorkspaceFile` | Implemented, [#432](https://github.com/VasoliChatGPTOrg/BookProof/issues/432) |
 
 ## Workspace commands
 
@@ -48,10 +48,15 @@ A custom workspace is a definition over a built-in workspace: the built-in tabs 
 tabs with groups of command placements (stable command ID and size), the tab it opens with, and its arrangement of
 panels, pins and views. It is kept with the preferences, never in a project or a book.
 
+The header follows the open custom workspace: first the tabs it shows, in its order, then those it offers under More
+tabs, then its own ribbon tabs. A built-in workspace shows the tabs in the header's own order (#470). Choosing the
+built-in workspace in the picker leaves the custom one that is based on it, with the panels and views as they are.
+
 | Control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Workspace picker / Export workspace | `workspace-export` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaceFile` | Implemented, #432 |
-| Workspace picker / Import workspace | `workspace-import` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaces` | Implemented, #432 |
+| Workspace picker / Export workspace | `workspace-export` | Window open | `StudioWindow.CustomWorkspaces`, `BookProof.Ribbon.Contracts/Customization/CustomWorkspaceFile` | Implemented, #432 |
+| Workspace picker / Import workspace | `workspace-import` | Window open | `BookProof.Shell/WorkspaceLibrary`, `BookProof.Ribbon.Contracts/Customization/CustomWorkspaces` | Implemented, #432 |
+| Workspace picker / Manage workspaces | `workspace-manage` | Window open | `BookProof.Shell/WorkspaceLibrary`, `ManageWorkspacesDialog` | Renames, copies and deletes kept workspaces. The confirmed list is written once, unless another window changed the kept workspaces meanwhile. The open workspace takes its new name; a deleted one gives way to its built-in workspace, #412 |
 | Workspace picker / kept workspace | `workspace-custom:<id>` | Its built-in workspace can open | `StudioWindow.CustomWorkspaces` | Opens the built-in workspace and arrangement, shows only the built-in tabs it names and draws its own tabs with the ribbon's command controls, #432, #431 |
 
 A workspace's own tab places commands by their stable ID in one of three sizes. Each placement is the ribbon's own
@@ -204,14 +209,17 @@ design decision). The complete list of commands with handlers, placements and te
 ## Ribbon editor
 
 `workspace-customize` (workspace picker, command palette) opens **Customize workspace and ribbon** on the open custom
-workspace, or on a new definition over the open built-in workspace. Every edit is a named control, so nothing needs
-dragging:
+workspace, or on a new definition over the open built-in workspace. The name, the opening tab and Undo serve both pages,
+Built-in tabs and Own tabs. Every edit is a named control, so nothing needs dragging:
 
 | Control | Effect |
 | --- | --- |
 | `WorkspaceDesignerName` | Workspace name; a name another kept workspace uses is refused. |
-| `WorkspaceDesignerTab_<Tab>` | Shows or hides a built-in tab the base workspace offers. |
 | `WorkspaceDesignerInitial` | The built-in or own tab the workspace opens with. |
+| `WorkspaceDesignerBuiltInTabs` | The built-in tabs in the order of the header, then those under More tabs, then the hidden ones the base workspace has. |
+| `WorkspaceDesignerTabPlace` | Shows the selected built-in tab in the header, offers it under More tabs, or hides it. |
+| `WorkspaceDesignerTabEarlier`, `WorkspaceDesignerTabLater` | Moves the selected built-in tab among the header's tabs or among those under More tabs. |
+| `WorkspaceDesignerBlank`, `WorkspaceDesignerReset` | Starts again without any tab, or with the tabs of the built-in workspace. Both remove the own tabs too; the name and the arrangement stay. |
 | `WorkspaceDesignerAddTab`, `WorkspaceDesignerAddGroup` | Adds an own tab, or a group in the selected tab. |
 | `WorkspaceDesignerSearch`, `WorkspaceDesignerCatalog`, `WorkspaceDesignerAddCommand` | Finds a catalog command and places it in the selected group. |
 | `WorkspaceDesignerEntryName`, `WorkspaceDesignerSize` | Renames the selected tab or group; sets a placement to large, small or icon only. |
@@ -224,7 +232,9 @@ Save is available only while `CustomWorkspaces.Validate` accepts the definition.
 one with the same identity (otherwise it is added) and opens at once; Cancel keeps the ribbon and the kept workspaces.
 Placing a command never moves or copies its handler: the custom tab's control is registered for the same command.
 Regression: "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone…" and
-`CoreSuite.CustomWorkspaces` "Dragging a ribbon entry carries a placement to another group…".
+`CustomWorkspaceSuite` "Dragging a ribbon entry carries a placement to another group…" and "A built-in tab moves between
+the header, More tabs and hidden…"; `ShellSuite` "The workspace designer orders and places built-in tabs…"; and the GUI check "A
+workspace of one's own orders the header, offers tabs under More tabs…".
 
 ## Print ribbons
 

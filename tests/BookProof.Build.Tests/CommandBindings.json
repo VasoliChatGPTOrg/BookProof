@@ -808,7 +808,8 @@
     "RegisterLayouts -> router.Register(SaveLayoutAsCommand)",
     "RegisterWorkspaces -> router.Register(CustomizeWorkspaceCommand)",
     "RegisterWorkspaces -> router.Register(ExportWorkspaceCommand)",
-    "RegisterWorkspaces -> router.Register(ImportWorkspaceCommand)"
+    "RegisterWorkspaces -> router.Register(ImportWorkspaceCommand)",
+    "RegisterWorkspaces -> router.Register(ManageWorkspacesCommand)"
   ],
   "src/BookProof.Shell/Sessions/WorkspaceActivation.cs": [
     "Register -> router.Register([\"layout-reading\", \"layout-source\", \"layout-proofreading\", \"layout-validation\", \"layout-custom\"])"

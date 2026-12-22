@@ -120,10 +120,10 @@ public sealed class WorkspaceLibrary( Func<ImmutableArray<CustomWorkspace>> read
     {
         var kept = readKept();
         ( StudioRibbonTab, string )[] builtIn = [ .. ribbon.Items.OfType<TabItem>()
-            .Where( tab => tab.Tag is StudioRibbonTab id && descriptor.Offers( id ) )
+            .Where( tab => tab.Tag is StudioRibbonTab id && ( descriptor.Offers( id ) || start.Tabs.Contains( id ) || start.Optional.Contains( id ) ) )
             .Select( tab => ( ( StudioRibbonTab ) tab.Tag!, ( string ) tab.Header! ) ) ];
         string[] taken = [ .. kept.Where( workspace => workspace.Id != start.Id ).Select( workspace => workspace.Name ) ];
-        if ( await design( new( start, commands, builtIn, taken, preview ) ) is not { } designed || closed() )
+        if ( await design( new( start, descriptor, commands, builtIn, taken, preview ) ) is not { } designed || closed() )
             return;
         ImmutableArray<CustomWorkspace> next = [ .. kept.Where( workspace => workspace.Id != designed.Id ), designed ];
         if ( next.Length > CustomWorkspaces.MaximumCount || !write( next ) )
@@ -134,6 +134,33 @@ public sealed class WorkspaceLibrary( Func<ImmutableArray<CustomWorkspace>> read
 
         show( designed );
         report( ControlsText.Format( ShellText.WorkspaceKept, designed.Name ) );
+    }
+
+    /// <summary>
+    /// Renames, copies and deletes kept workspaces. The confirmed list is written as a whole, unless another window changed
+    /// the kept workspaces meanwhile; Cancel keeps them. The open workspace follows as it is kept now, or as null once deleted.
+    /// </summary>
+    public async Task ManageAsync( CustomWorkspace? open,
+        Func<ImmutableArray<CustomWorkspace>, Task<ImmutableArray<CustomWorkspace>?>> edit,
+        Action<CustomWorkspace?> follow,
+        Action<string> report )
+    {
+        var kept = readKept();
+        if ( await edit( kept ) is not { } edited || closed() )
+            return;
+        var changed = !readKept().Select( CustomWorkspaceFile.Serialize ).SequenceEqual( kept.Select( CustomWorkspaceFile.Serialize ) );
+        if ( changed || !write( edited ) )
+        {
+            report( ShellText.WorkspaceCouldNotBeStored );
+            return;
+        }
+
+        if ( open is not null )
+        {
+            follow( edited.FirstOrDefault( workspace => workspace.Id == open.Id ) );
+        }
+
+        report( ControlsText.Format( ShellText.KeptWorkspacesUpdated, edited.Length ) );
     }
 
     public string Opened( CustomWorkspace workspace )
