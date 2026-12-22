@@ -24,7 +24,7 @@ define('DocumentNavigation', 'BookModel Core DocumentModel Generators Markup Pro
 define('DocumentSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects TextComparison UI Validation WorkspaceModel');
 define('EditorSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation DocumentSurfaces Markup Projection Projects SourceModel TextComparison UI Validation WorkspaceModel');
 define('EpubNavigation', 'BookModel Core Generators Markup Projection Projects Validation WorkspaceModel');
-define('EpubStructure', 'BookModel Composition Core DocumentModel EpubNavigation Generators Markup Projects SourceModel UI Validation WorkspaceModel');
+define('EpubStructure', 'BookModel Composition Core DocumentModel EpubNavigation Generators Markup Projects Ribbon.Contracts SourceModel UI Validation WorkspaceModel');
 define('Findings', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine TextComparison UI Validation WorkspaceModel');
 define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces EditorSurfaces EpubNavigation Generators Markup PortableStorage Projects Ribbon.Contracts SourceEditing SourceModel StyleEngine TextComparison Typography UI Validation WorkspaceModel');
 define('Generators', '');

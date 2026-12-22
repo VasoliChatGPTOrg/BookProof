@@ -237,9 +237,6 @@
   <data name="StructureOverviewContents" xml:space="preserve">
     <value>Table of contents</value>
   </data>
-  <data name="StructureOverviewContentsRow" xml:space="preserve">
-    <value>{0}{1} → {2}</value>
-  </data>
   <data name="StructureOverviewEditManifest" xml:space="preserve">
     <value>Edit manifest</value>
   </data>
@@ -249,17 +246,8 @@
   <data name="StructureOverviewGoTo" xml:space="preserve">
     <value>Go to</value>
   </data>
-  <data name="StructureOverviewHelp" xml:space="preserve">
-    <value>The table of contents, the reading order and the manifest of the revision. Choosing a node selects the nodes in the other lists that lead to the same file; a broken reference is stated on its node. Nothing is changed here.</value>
-  </data>
-  <data name="StructureOverviewLinked" xml:space="preserve">
-    <value>{0} — linked nodes: contents {1}, spine {2}, manifest {3}.</value>
-  </data>
   <data name="StructureOverviewManifest" xml:space="preserve">
-    <value>Manifest</value>
-  </data>
-  <data name="StructureOverviewManifestRow" xml:space="preserve">
-    <value>{0} ({1})</value>
+    <value>Files (manifest)</value>
   </data>
   <data name="StructureOverviewProblemRow" xml:space="preserve">
     <value>{0} — problem: {1}</value>
@@ -271,7 +259,7 @@
     <value>{0}. {1}</value>
   </data>
   <data name="StructureOverviewSummary" xml:space="preserve">
-    <value>Contents entries: {0}; spine items: {1}; manifest items: {2}; broken references: {3}.</value>
+    <value>Contents entries: {0}; documents in reading order: {1}; files: {2}; problems: {3}.</value>
   </data>
   <data name="StructurePane" xml:space="preserve">
     <value>Structure</value>
@@ -362,12 +350,6 @@
   </data>
   <data name="PageListUnchanged" xml:space="preserve">
     <value>The page list is unchanged.</value>
-  </data>
-  <data name="StructureOverviewContextChanged" xml:space="preserve">
-    <value>The book changed while the structure overview was open; nothing was opened.</value>
-  </data>
-  <data name="StructureOverviewOpened" xml:space="preserve">
-    <value>Opened {0} from the structure overview.</value>
   </data>
   <data name="TableOfContentsChanged" xml:space="preserve">
     <value>Table of contents changed. Undo reverses the change, and Save keeps it in the project.</value>

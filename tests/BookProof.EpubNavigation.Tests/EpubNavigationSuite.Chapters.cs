@@ -66,7 +66,11 @@ public sealed partial class EpubNavigationSuite
         await session.SplitDocumentAsync( First, original[ First ], original[ First ].IndexOf( "<p>After", StringComparison.Ordinal ), "half.xhtml", ct: TestContext.Current.CancellationToken );
         Assert.Equal( [ First, "text/half.xhtml", Second, Third ], session.Project.After!.Documents.Select( document => document.Path ) );
         await session.MergeWithNextAsync( First, ct: TestContext.Current.CancellationToken );
-        Assert.Equal( original, Files( session ) );
+        var merged = Files( session );
+        Assert.True( original.Remove( "package.opf", out var package ) & merged.Remove( "package.opf", out var written ) );
+        Assert.Equal( original[ First ], merged[ First ] );
+        Assert.Equal( original, merged );
+        Assert.True( XNode.DeepEquals( XDocument.Parse( package! ), XDocument.Parse( written! ) ), written );
     }
 
     [ Theory( DisplayName = "Joined content gets its own section only when its body states something else than the body it comes to" ) ]

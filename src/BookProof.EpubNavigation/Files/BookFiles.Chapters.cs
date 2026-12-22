@@ -61,17 +61,14 @@ public static partial class BookFiles
         var gap = first.Source[ at..first.Body.CloseStart ];
         var language = InheritedLanguage( body, first.Body );
         if ( language.Length == 0 && ( body.AttributeCount == 0 || AttributesOf( body ).SetEquals( AttributesOf( first.Body ) ) ) )
-        {
-            var start = second.BlankAfter( body.OpenEnd );
-            return Join( new( second.Path, start, Math.Max( start, second.BlankBefore( body.CloseStart ) ) ), gap, "" );
-        }
+            return Join( new( second.Path, second.BlankAfter( body.OpenEnd ), body.CloseStart ), gap, "" );
 
         var section = ( ( string? ) package.Root!.Attribute( MarkupAttributes.Version ) )?.StartsWith( Epub2 ) == true ? HtmlTags.Div : HtmlTags.Section;
-        return Join( new( second.Path, NameEnd( body ), body.CloseStart ), $"{gap}<{section}", $"</{section}>" );
+        return Join( new( second.Path, NameEnd( body ), body.CloseStart ), $"{gap}<{section}", $"</{section}>{gap}" );
 
         ResourceMove Join( ContentPart moved, string before, string after ) => new ContentMove( book,
             package,
-            [ new( path, new( path, 0, at ), ContentPart.New( before ), moved, ContentPart.New( after ), new( path, at, first.Source.Length ) ) ],
+            [ new( path, new( path, 0, at ), ContentPart.New( before ), moved, ContentPart.New( after ), new( path, first.Body.CloseStart, first.Source.Length ) ) ],
             second.Path,
             language.Length == 0 ? [] : [ ( second.Path, NameEnd( body ), language ) ] ).Write( moved );
 
