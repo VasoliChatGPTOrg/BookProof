@@ -48,9 +48,6 @@
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Kalibriši sidro PDF strane</value>
   </data>
-  <data name="Change1Of24OCRCorrection" xml:space="preserve">
-    <value>Izmena 1 od 24 · OCR ispravka</value>
-  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Kretanje kroz izmene nije uspelo: {0}</value>
   </data>
@@ -1424,12 +1421,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Izveštaj o poređenju</value>
-  </data>
-  <data name="FeatureNotImplemented" xml:space="preserve">
-    <value>Funkcionalnost još nije implementirana</value>
-  </data>
-  <data name="FeatureNotImplementedDetail" xml:space="preserve">
-    <value>Funkcionalnost „{0}“ još nije implementirana. Potrebno ju je implementirati. GitHub prijava #{1}.</value>
   </data>
   <data name="SelectMatchingDocumentObject" xml:space="preserve">
     <value>Izaberite odgovarajući objekat u dokumentu.</value>

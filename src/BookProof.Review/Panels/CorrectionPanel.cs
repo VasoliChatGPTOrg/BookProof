@@ -6,33 +6,30 @@ namespace Vipl.BookProof.Review;
 /// <summary>The correction tab and its editors have one construction-time owner.</summary>
 public sealed class CorrectionPanel
 {
-    public TextBlock Caption { get; }
+    private readonly TextBlock _caption;
+    private readonly TextBox _before;
+
     public TextBlock ProofingStatus { get; }
-    public TextBox Before { get; }
     public TextBox After { get; }
     public TabItem Tab { get; }
 
-    public CorrectionPanel( INameScope names, string caption, string before, string after, bool visible, Control actions )
+    public CorrectionPanel( INameScope names, bool visible, Control actions )
     {
-        Caption = RegisterControl( names, "StudioCorrectionCaption", Text( caption, StudioClasses.Muted ) );
-        Before = RegisterControl( names, "StudioBeforeChange", new TextBox
+        _caption = RegisterControl( names, "StudioCorrectionCaption", Text( ReviewText.NoSelectedChange2, StudioClasses.Muted ) );
+        _before = RegisterControl( names, "StudioBeforeChange", new TextBox
         {
-            Text = before,
             IsReadOnly = true
         } );
-        After = RegisterControl( names, "StudioAfterChange", new TextBox
-        {
-            Text = after
-        } );
+        After = RegisterControl( names, "StudioAfterChange", new TextBox() );
         var correction = new Grid
         {
             RowDefinitions = StudioLayout.Rows( "Correction.Rows" ),
             ColumnDefinitions = StudioLayout.Columns( "Correction.Columns" ),
             Classes = { StudioClasses.Correction }
         };
-        Grid.SetColumnSpan( Caption, 3 );
-        correction.Children.Add( Caption );
-        Place( correction, Labeled( ControlsText.Original, Before ), 1 );
+        Grid.SetColumnSpan( _caption, 3 );
+        correction.Children.Add( _caption );
+        Place( correction, Labeled( ControlsText.Original, _before ), 1 );
         Place( correction, Labeled( ControlsText.Revision, After ), 1, 1 );
         ProofingStatus = RegisterControl( names, "StudioLiveProofingStatus", Text( "", StudioClasses.Muted ) );
         ProofingStatus.IsVisible = false;
@@ -49,6 +46,14 @@ public sealed class CorrectionPanel
             Content = correction,
             IsVisible = visible
         } );
+    }
+
+    /// <summary>Shows the fixed correction of a preview, which has no comparison behind it.</summary>
+    public void ShowSample( string before, string after )
+    {
+        _caption.Text = ReviewText.Change1Of24OCRCorrection;
+        _before.Text = before;
+        After.Text = after;
     }
 
     /// <summary>
@@ -79,9 +84,9 @@ public sealed class CorrectionPanel
     public void ShowChange( TextChange? change, int count, ReviewProject project, IReadOnlyDictionary<string, List<Control>> commands, Action<string> announce )
     {
         var reviewed = change is not null && project.Reviewed.Contains( change.Fingerprint );
-        Before.Text = change?.BeforeText ?? "";
+        _before.Text = change?.BeforeText ?? "";
         After.Text = change?.AfterText ?? "";
-        Caption.Text = change is null ? ReviewText.NoSelectedChange2 : ControlsText.Format( ReviewText.ChangeOf,
+        _caption.Text = change is null ? ReviewText.NoSelectedChange2 : ControlsText.Format( ReviewText.ChangeOf,
             change.Number,
             count,
             change.Category,
@@ -89,9 +94,9 @@ public sealed class CorrectionPanel
             ChangeTypeText.Scope( project.Options.Scope ) );
         if ( change is not null )
         {
-            announce( Caption.Text );
+            announce( _caption.Text );
         }
-        foreach ( var button in ( commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
+        foreach ( var button in ( commands.GetValueOrDefault( ChangeQueueCommands.Reviewed ) ?? [] ).OfType<Button>() )
         {
             var label = reviewed ? ReviewText.MarkPending : ReviewText.MarkReviewed;
             button.Content = Row( Glyph( "reviewed" ), Text( label ) );

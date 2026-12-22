@@ -233,10 +233,4 @@ internal static class StudioCommandCatalog
     ];
 
     internal static CommandDefinition? Find( string id ) => Definitions.FirstOrDefault( definition => definition.Id == id );
-
-    /// <summary>
-    /// Ribbon, header and inspector controls placed for features that are not implemented yet. Startup verification
-    /// rejects any other placement without a handler and requires removing an ID here once its feature registers one.
-    /// </summary>
-    internal static ImmutableHashSet<string> PendingPlacements => [];
 }
