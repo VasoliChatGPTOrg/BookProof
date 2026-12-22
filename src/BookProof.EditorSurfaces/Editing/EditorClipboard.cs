@@ -13,8 +13,6 @@ public sealed class EditorClipboard( IDesignRangeHost host,
     Func<string, string> text,
     Func<SourceBuffer, string, int?, int?, Task> write )
 {
-    private SourceBuffer? ActiveBuffer => host.Session.FindBuffer( host.Session.Workspace.ActiveSide, host.Session.Workspace.ActivePath );
-
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration =>
         router.Register( [ "cut", "copy" ], id => CopySelectedTextAsync( id == "cut" ), id => ClipboardSelectionUnavailable( id == "cut" ) );
 
@@ -32,7 +30,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
     /// </summary>
     private Control? SelectedTextControl()
     {
-        if ( ActiveBuffer is not { } buffer )
+        if ( host.Session.ActiveBuffer is not { } buffer )
             return null;
         if ( host.UsesCode )
             return views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0 ? editor : null;
@@ -49,7 +47,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
         ranges.Current is not null ? cut ? unavailable() : null : SelectedTextControl() switch
         {
             null => text( "SelectTextToCopyOrCut" ),
-            _ when cut && ActiveBuffer is { ReadOnly: true } => text( "SelectAWritableRevisionXHTMLResourceFirst" ),
+            _ when cut && host.Session.ActiveBuffer is { ReadOnly: true } => text( "SelectAWritableRevisionXHTMLResourceFirst" ),
             SelectableTextBlock when cut => text( "OpenTheParagraphToCutText" ),
             _ => null
         };
@@ -58,7 +56,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
     {
         if ( refused( cut ? "cut" : "copy" ) )
             return;
-        if ( ranges.Current is { } range && ActiveBuffer is { } buffer )
+        if ( ranges.Current is { } range && host.Session.ActiveBuffer is { } buffer )
         {
             await CopyDesignRangeAsync( buffer, range, cut );
             return;
@@ -96,7 +94,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
             host.Report( text( "SelectionCopied" ) );
             return;
         }
-        if ( ReferenceEquals( ActiveBuffer, buffer ) && buffer.Revision == revision && ranges.Current == range )
+        if ( ReferenceEquals( host.Session.ActiveBuffer, buffer ) && buffer.Revision == revision && ranges.Current == range )
         {
             await ranges.ReplaceAsync( "" );
         }

@@ -48,6 +48,9 @@ public sealed partial class EditingSession
     public SourceBuffer? FindBuffer( BookSide side, string? path ) =>
         path is null ? null : Buffers.FirstOrDefault( buffer => buffer.Side == side && buffer.Path == path );
 
+    /// <summary>The source of the active document. It is null until a view or an editor opened that document.</summary>
+    public SourceBuffer? ActiveBuffer => FindBuffer( Workspace.ActiveSide, Workspace.ActivePath );
+
     public bool CanEditSource( BookSide side, string path ) => side == BookSide.Revision && BookFor( side )?.CanEditSource( path ) == true;
 
     /// <summary>

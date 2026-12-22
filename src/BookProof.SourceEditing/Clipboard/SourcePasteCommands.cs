@@ -11,6 +11,13 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
     Action<SourceBuffer> resume,
     Func<string, string> text )
 {
+    private const string Paste = "paste";
+    private const string PasteTable = "table-from-clipboard";
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Content { get; } = [ ( Paste, "PasteWithOptions", "paste" ) ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Tables { get; } = [ ( PasteTable, "RibbonTableFromClipboard", "table" ) ];
+
     public void Register<T, TTable>( CommandRegistry<T> router,
         Func<string?> unavailable,
         Func<ClipboardContent, CancellationToken, TTable> parse,
@@ -18,12 +25,12 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
         Func<string, int, int, TTable, bool, ValidationProfile, CancellationToken, SourceStructureResult> insert,
         Func<string> tableStatus ) where T : ICommandDeclaration
     {
-        router.Register( "table-from-clipboard", PasteTableAsync, unavailable );
-        router.Register( "paste", () => PasteAsync( null ), unavailable );
+        router.Register( PasteTable, PasteTableAsync, unavailable );
+        router.Register( Paste, () => PasteAsync( null ), unavailable );
         router.Register( "paste-plain", () => PasteAsync( PasteMode.PlainText ), unavailable );
         return;
 
-        Task PasteTableAsync() => RunAsync( "table-from-clipboard",
+        Task PasteTableAsync() => RunAsync( PasteTable,
             false,
             ( content, _, ct ) => parse( content, ct ),
             preview,
@@ -31,7 +38,7 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
             tableStatus );
     }
 
-    private Task PasteAsync( PasteMode? requested ) => RunAsync( "paste",
+    private Task PasteAsync( PasteMode? requested ) => RunAsync( Paste,
         true,
         ( content, profile, ct ) => ClipboardSanitizer.Prepare( content, PasteMode.SupportedFormatting, profile, ct ),
         preview => requested is null ? choose( preview ) : Task.FromResult( requested ),

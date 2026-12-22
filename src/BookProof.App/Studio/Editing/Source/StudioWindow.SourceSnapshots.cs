@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
 
         public string? NavigationFailure( Exception failure, string message ) => Window.OperationFailure( failure, UiText.Source, message );
 
-        public void Inspect( BookSide side, string path ) => Window.ShowResourceInspection( new( side, path ) );
+        public void Inspect( BookSide side, string path ) => Window.StructureEditor.InspectResource( new( side, path ) );
 
         public bool CanApply => Window is { _closed: false, FileWriteInProgress: false };
 

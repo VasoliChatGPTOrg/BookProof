@@ -32,7 +32,7 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
 
     private async Task NavigateAsync( bool? forward )
     {
-        if ( current() is not { } session || Active( session ) is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
+        if ( current() is not { } session || session.ActiveBuffer is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
             return;
         var side = buffer.Side;
         var set = Read();
@@ -57,7 +57,7 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
         {
             if ( await choose( new( set, SourcePages.Current( set.Pages, document, offset ) ) ) is not { } chosen || current() is null )
                 return;
-            if ( !StillCurrent() || !ReferenceEquals( Active( session ), buffer ) || chosen < 0 || chosen >= set.Pages.Length )
+            if ( !StillCurrent() || !ReferenceEquals( session.ActiveBuffer, buffer ) || chosen < 0 || chosen >= set.Pages.Length )
             {
                 report( ReadingText.SourcePagesChanged );
                 return;
@@ -78,7 +78,7 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
         {
             SourceOffset = page.Offset
         }, StillCurrent );
-        if ( !StillCurrent() || Active( session ) is not { } reached || reached.Side != side || reached.Path != page.Path )
+        if ( !StillCurrent() || session.ActiveBuffer is not { } reached || reached.Side != side || reached.Path != page.Path )
             return;
         _reached = new( new( reached ), page, readingOffset() );
         var place = ControlsText.Format( ReadingText.SourcePagePlace, page.Label, index + 1, set.Pages.Length );
@@ -90,8 +90,6 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
 
         SourcePageSet Read() => SourcePages.Read( book, path => session.FindBuffer( side, path )?.ValidPreview ?? book.GetDocumentSource( path ) );
     }
-
-    private static SourceBuffer? Active( EditingSession session ) => session.FindBuffer( session.Workspace.ActiveSide, session.Workspace.ActivePath );
 
     /// <summary>Keep the exact marker until the reader moves. Several markers can share a viewport offset.</summary>
     private ( int Document, int Offset ) Place( Book book, SourceBuffer buffer )

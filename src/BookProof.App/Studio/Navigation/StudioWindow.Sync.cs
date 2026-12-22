@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
 
         public bool UniformComparison => Window.ActiveUniformComparison is not null;
 
-        public bool HasSplit => Window.SplitScrollingUnavailable() is null;
+        public bool HasSplit => Window.Linked.ScrollLinkUnavailable() is null;
 
         public string? Detail => Window.SyncFeedback.Detail;
 
@@ -147,12 +147,7 @@ public sealed partial class StudioWindow
     {
         Activity.WaitWhenIdle( () => SynchronizationTask );
         SessionViews.Add( DisposeSynchronization, CancelSynchronization );
-        _commandRouter.Register( "sync",
-            () =>
-        {
-            var sync = Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
-            sync.ContextMenu!.Open( sync );
-        } );
+        AlignmentMenu.Register( _commandRouter );
         SyncCommands commands = new( SyncFeedback.SelectMode, SelectSyncGroup );
         commands.Register( _commandRouter, () => Synchronizer.Start( true ), SyncUnavailable, () => SyncFeedback.ToggleSmoothing( State ) );
     }

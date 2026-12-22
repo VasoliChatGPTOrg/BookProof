@@ -1,5 +1,7 @@
 using System.Collections.Immutable;
 using Avalonia.Input;
+using Vipl.BookProof.Shell.Dialogs;
+using Vipl.BookProof.Shell.Panels;
 using Entry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.Shell.Routing;
@@ -8,6 +10,10 @@ namespace Vipl.BookProof.Shell.Routing;
 public sealed class ShellCommandCatalog( Func<string, string> text, bool publishing )
 {
     public IEnumerable<CommandDefinition> DraftSelection => Entries( DraftCommands.Selection, text( "EPUB" ), true );
+
+    public IEnumerable<CommandDefinition> ApplicationMenu => Entries( [ ( QuickAccessMenu.Command, "ApplicationMenu", "folder" ) ], text( "File" ), shortcut: _ => new( Key.F, ShortcutKeys.Alt ) );
+
+    public IEnumerable<CommandDefinition> History => Entries( [ ( HistoryCommand.Command, "History", "history" ) ], text( "Edit" ) );
 
     public IEnumerable<CommandDefinition> DraftHistory => Entries( DraftCommands.History, text( "Edit" ), shortcut: DraftShortcut );
 
@@ -44,6 +50,8 @@ public sealed class ShellCommandCatalog( Func<string, string> text, bool publish
     public IEnumerable<CommandDefinition> Inspector => Panels( PanelLayoutCommands.Inspector, ShellText.Panels );
 
     public IEnumerable<CommandDefinition> Columns => Panels( PanelLayoutCommands.Columns, text( "Workspace" ) );
+
+    public IEnumerable<CommandDefinition> Editor => Panels( PanelLayoutCommands.Editor, text( "Workspace" ) );
 
     public IEnumerable<CommandDefinition> Navigation => Panels( PanelFocusCommands.Navigation, ShellText.Panels );
 

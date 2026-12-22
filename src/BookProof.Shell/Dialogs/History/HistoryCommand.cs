@@ -6,8 +6,9 @@ namespace Vipl.BookProof.Shell.Dialogs;
 public sealed class HistoryCommand( Func<EditingSession?> current, Func<SourceBuffer?> active,
     Func<HistoryOverview, Task<HistoryDirection?>> prompt, Func<bool, Task> step, Action<string> report )
 {
-    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration =>
-        router.Register( "history", ShowAsync, Unavailable );
+    internal const string Command = "history";
+
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration => router.Register( Command, ShowAsync, Unavailable );
 
     private string? Unavailable() => current()?.Project.After is null ? ControlsText.OpenARevisionEPUBFirst : null;
 

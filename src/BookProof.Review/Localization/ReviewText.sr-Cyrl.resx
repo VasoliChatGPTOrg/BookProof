@@ -630,4 +630,7 @@
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Измена 1 од 24 · OCR исправка</value>
   </data>
+  <data name="SwapTextPanes" xml:space="preserve">
+    <value>Замени места текстуалним панелима</value>
+  </data>
 </root>

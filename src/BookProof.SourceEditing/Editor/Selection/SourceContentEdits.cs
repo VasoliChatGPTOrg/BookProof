@@ -31,7 +31,7 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
     {
         var session = host.Session;
         var state = session.Workspace;
-        var buffer = session.FindBuffer( state.ActiveSide, state.ActivePath );
+        var buffer = session.ActiveBuffer;
         var html = Selections.ActiveHtml;
         if ( writable && ( !html || state.ActiveSide != BookSide.Revision || buffer is not { ReadOnly: false } ) )
             return text( "SelectAWritableRevisionXHTMLResourceFirst" );
@@ -50,12 +50,11 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
     {
         get
         {
-            var state = host.Session.Workspace;
-            if ( host.Session.FindBuffer( state.ActiveSide, state.ActivePath ) is not { } buffer )
+            if ( host.Session.ActiveBuffer is not { } buffer )
                 return false;
             if ( Selections.UsesCode )
                 return host.FindEditor( buffer ) is { SelectionLength: > 0 };
-            return state.ViewFor( buffer.Side, buffer.Path ).Selection is { } selection && selection.Anchor != selection.Active;
+            return host.Session.Workspace.ViewFor( buffer.Side, buffer.Path ).Selection is { } selection && selection.Anchor != selection.Active;
         }
     }
 

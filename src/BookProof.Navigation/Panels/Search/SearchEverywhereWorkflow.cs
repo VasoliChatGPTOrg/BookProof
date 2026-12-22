@@ -31,6 +31,12 @@ public sealed class SearchEverywhereWorkflow( ISearchEverywhereHost host, Search
     /// <summary>The palette while it is open.</summary>
     public SearchPalette? Palette { get; private set; }
 
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
+    {
+        router.Register( SearchShortcuts.Commands, () => ShowAsync( SearchCategory.Actions ), CommandExecutionMode.Picker );
+        router.Register( SearchShortcuts.Everywhere, () => ShowAsync( SearchCategory.All ), CommandExecutionMode.Picker );
+    }
+
     public async Task ShowAsync( SearchCategory category )
     {
         if ( host.CommandExecuting || Palette is not null )

@@ -785,6 +785,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
                 () => operations.Add( "balance" ),
                 () => operations.Add( "divider" ),
                 () => operations.Add( "refresh" ),
+                () => operations.Add( "maximize" ),
                 operations.Add ) );
         Assert.True( PanelLayoutCommands.Outline.Single() is { Key: ConsoleKey.F5, ExplorerOnly: true } );
         Assert.True( PanelLayoutCommands.Ribbon.Single() is { Key: ConsoleKey.F1, ExplorerOnly: false } );
@@ -806,6 +807,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.True( await router.ExecuteAsync( "collapse-ribbon" ) is null && !state.RibbonCollapsed );
         Assert.True( await router.ExecuteAsync( "refresh-outline" ) is null );
         Assert.True( operations is [ .., "refresh", "sr BookOutlineRefreshedFromCurrentDrafts" ] );
+        Assert.True( await router.ExecuteAsync( PanelLayoutCommands.Editor.Single().Id ) is null && operations is [ .., "maximize" ] );
         var pending = router.ExecuteAsync( "hide-inspector" );
         Assert.False( pending.IsCompleted );
         hiding.SetResult();

@@ -28,11 +28,24 @@ public interface ISourceNavigationHost
 
     /// <summary>The message for a failed navigation, or null when it was only cancelled.</summary>
     string? NavigationFailure( Exception failure, string message );
+
+    Task<T> ShowAsync<T>( DialogView view );
 }
 
 /// <summary>Opens places in Code: from the caret, from a listed finding and for the other tools of the workspace.</summary>
 public sealed class SourceNavigator( ISourceNavigationHost host, LatestOperation work )
 {
+    private const string Validate = "validate-active-source";
+
+    /// <summary>The command follows the caret and the drafts, so it is offered again after each of their changes.</summary>
+    public void Register<T>( CommandRegistry<T> router, Func<string, string> text ) where T : ICommandDeclaration => router.RegisterContentGroup( () =>
+        router.Register( Validate, () => ValidateAsync( host.Session.ActiveBuffer!, text( "RibbonValidateSource" ) ), () => host.Session.ActiveBuffer is null ? text( "NoDocumentSelected" ) : null ) );
+
+    /// <summary>Opens the place where the active source does not parse, or says that it does.</summary>
+    private Task ValidateAsync( SourceBuffer buffer, string title ) => buffer.Diagnostic is { } diagnostic
+        ? OpenAsync( new SourceDiagnosticRow( buffer, buffer.Draft, diagnostic, buffer.Modified ) )
+        : host.ShowAsync<object?>( new RibbonNoticeDialog( title, ControlsText.Format( SourceEditingText.SourceHasNoDiagnostics, buffer.Path ) ) );
+
     /// <summary>Runs a navigation command from the caret. The next source command replaces it.</summary>
     public async Task NavigateAsync( SourceAction action )
     {

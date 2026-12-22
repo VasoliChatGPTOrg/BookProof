@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
         DocumentFlowCommands flow = new( () => TabSession, () => PdfFocused, () => Views[ State.ActiveSide ].DesignFlow is not null, UiText.Lookup );
         flow.Register( _commandRouter, new( RefreshAfterStructureChangeAsync, SetBookScopeAsync, ApplyBoundaries, ApplyEditingGuides,
             message => GlobalStatus.Text = message ) );
-        _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
+        Linked.Register( _commandRouter );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ), ZoomCommand.Unavailable );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ), ZoomCommand.Unavailable );
     }

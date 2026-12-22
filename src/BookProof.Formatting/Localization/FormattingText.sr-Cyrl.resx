@@ -1349,4 +1349,7 @@ ID: {1}
   <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
     <value>Врати изворни дизајн књиге</value>
   </data>
+  <data name="RibbonPageBreak" xml:space="preserve">
+    <value>Прелом странице</value>
+  </data>
 </root>
