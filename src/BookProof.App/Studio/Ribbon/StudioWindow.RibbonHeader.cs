@@ -71,28 +71,24 @@ public sealed partial class StudioWindow
         }
     }
 
-    private IElement? RibbonElement()
+    /// <summary>The caret or the selection in the valid XHTML source on show, with the model of its text.</summary>
+    private ( DesignDocument Model, DocumentSelection Range )? SelectedContent()
     {
-        if ( PdfFocused || ActiveBuffer is not { Error: null } buffer || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
+        if ( ActiveBuffer is not { Error: null } buffer || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
             return null;
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        var position = view.Selection?.Active ?? view.Position;
-        if ( position is null )
+        var range = view.Selection ?? ( view.Position is { } caret ? new DocumentSelection( caret, caret ) : null );
+        return range is null ? null : ( Linked.SourceLocationModel( buffer ), range );
+    }
+
+    private IElement? RibbonElement()
+    {
+        if ( PdfFocused || SelectedContent() is not ( var model, var range ) )
             return null;
-        var model = Linked.SourceLocationModel( buffer );
+        var position = range.Active;
         var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );
         return offset is { } value ? model.ElementAtSourceOffset( value ) :
             position.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
-    }
-
-    private bool RibbonElementIsInside( string tag )
-    {
-        for ( var element = RibbonElement(); element is not null; element = element.ParentElement )
-        {
-            if ( element.LocalName == tag )
-                return true;
-        }
-        return false;
     }
 
     private void UpdateRibbonContext( IElement? selected )

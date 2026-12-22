@@ -735,9 +735,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="OutdentListItems" xml:space="preserve">
     <value>Outdent list items</value>
   </data>
-  <data name="ListStructureUpdatedDraft" xml:space="preserve">
-    <value>List structure updated in the shared draft. Undo is available; apply to commit.</value>
-  </data>
   <data name="ClipboardUnavailable" xml:space="preserve">
     <value>The system clipboard is unavailable.</value>
   </data>
@@ -1344,17 +1341,11 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonTableProperties" xml:space="preserve">
     <value>Table properties</value>
   </data>
-  <data name="RibbonDeleteTable" xml:space="preserve">
-    <value>Delete table</value>
-  </data>
   <data name="RibbonReplaceImage" xml:space="preserve">
     <value>Replace image</value>
   </data>
   <data name="RibbonAltText" xml:space="preserve">
     <value>Alt text</value>
-  </data>
-  <data name="RibbonRemoveImage" xml:space="preserve">
-    <value>Remove image</value>
   </data>
   <data name="RibbonLayout" xml:space="preserve">
     <value>Layout</value>
@@ -1383,21 +1374,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonValidateSource" xml:space="preserve">
     <value>Validate source</value>
   </data>
-  <data name="RibbonCustomizeBookColors" xml:space="preserve">
-    <value>Customize book colors</value>
-  </data>
-  <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
-    <value>Restore original book design</value>
-  </data>
-  <data name="RibbonRenameBookDesign" xml:space="preserve">
-    <value>Rename book design</value>
-  </data>
-  <data name="RibbonExportBookDesign" xml:space="preserve">
-    <value>Export book design</value>
-  </data>
-  <data name="RibbonInsertCaption" xml:space="preserve">
-    <value>Insert caption</value>
-  </data>
   <data name="RibbonAutoIncrementPrintedPage" xml:space="preserve">
     <value>Auto-increment printed page</value>
   </data>
@@ -1421,9 +1397,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Comparison review report</value>
-  </data>
-  <data name="SelectMatchingDocumentObject" xml:space="preserve">
-    <value>Select the corresponding object in the document.</value>
   </data>
   <data name="RibbonDraftCount" xml:space="preserve">
     <value>Drafts ({0})</value>
@@ -1454,30 +1427,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Marks the text that differs between the compared books. Turning the marks off keeps the comparison, its filters and the selected change; the marks never enter the book.</value>
-  </data>
-  <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
-    <value>Remove the selected image from this document? The image file will remain in the book.</value>
-  </data>
-  <data name="SelectedImageRemoved" xml:space="preserve">
-    <value>Selected image removed</value>
-  </data>
-  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
-    <value>Delete the selected table, including its rows and caption?</value>
-  </data>
-  <data name="SelectedTableDeleted" xml:space="preserve">
-    <value>Selected table deleted</value>
-  </data>
-  <data name="ThematicBreakInserted" xml:space="preserve">
-    <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
-  </data>
-  <data name="PageFromPdfRequiresScan" xml:space="preserve">
-    <value>Open the scanned PDF and calibrate its pages before using a PDF page for a marker.</value>
-  </data>
-  <data name="PdfPageHasNoPrintedLabel" xml:space="preserve">
-    <value>PDF page {0} has no calibrated printed label; calibrate it before inserting a marker from it.</value>
-  </data>
-  <data name="PdfPageLabelAmbiguous" xml:space="preserve">
-    <value>Several printed labels map to PDF page {0}; choose the label in the marker editor instead.</value>
   </data>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Skipped change {0}; it stays unreviewed and the books are unchanged.</value>
@@ -1514,9 +1463,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonCaptionsAndIndex" xml:space="preserve">
     <value>Captions &amp; index</value>
-  </data>
-  <data name="RibbonListOfFigures" xml:space="preserve">
-    <value>List of figures</value>
   </data>
   <data name="RibbonMarkIndexEntry" xml:space="preserve">
     <value>Mark index entry</value>

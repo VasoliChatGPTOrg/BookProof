@@ -2,13 +2,8 @@ using MarkerEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.RichContent;
 
-public sealed record MarkerActions( Func<Task> Page, Func<Task> NextPage, Func<Task> ScanPage, Func<Task> ThematicBreak, Func<Task> Anchor );
-
-/// <summary>
-/// Page markers, thematic breaks and anchors are written at an editable content position.
-/// A marker taken from the scan also needs a loaded PDF, which the host reports.
-/// </summary>
-public sealed class MarkerCommands( Func<string?> editingUnavailable, Func<bool> hasScan, Func<string, string> text )
+/// <summary>The commands of the printed page markers, thematic breaks and anchors in the content.</summary>
+public static class MarkerCommands
 {
     public const string Page = "insert-page";
     public const string NextPage = "page-auto-increment";
@@ -29,13 +24,4 @@ public sealed class MarkerCommands( Func<string?> editingUnavailable, Func<bool>
         ( NextPage, "RibbonAutoIncrementPrintedPage", "bookmark" ),
         ( ScanPage, "RibbonUsePdfPageForMarker", "bookmark" )
     ];
-
-    public void Register<T>( CommandRegistry<T> router, MarkerActions actions ) where T : ICommandDeclaration
-    {
-        router.Register( Page, actions.Page, editingUnavailable );
-        router.Register( NextPage, actions.NextPage, editingUnavailable );
-        router.Register( ScanPage, actions.ScanPage, () => editingUnavailable() ?? ( hasScan() ? null : text( "PageFromPdfRequiresScan" ) ) );
-        router.Register( ThematicBreak, actions.ThematicBreak, editingUnavailable );
-        router.Register( Anchor, actions.Anchor, editingUnavailable );
-    }
 }

@@ -736,9 +736,6 @@
   <data name="OutdentListItems" xml:space="preserve">
     <value>Извуци ставке листе</value>
   </data>
-  <data name="ListStructureUpdatedDraft" xml:space="preserve">
-    <value>Структура листе је ажурирана у заједничком нацрту. Опозови је доступно; примените да потврдите.</value>
-  </data>
   <data name="ClipboardUnavailable" xml:space="preserve">
     <value>Системска остава није доступна.</value>
   </data>
@@ -1345,17 +1342,11 @@
   <data name="RibbonTableProperties" xml:space="preserve">
     <value>Својства табеле</value>
   </data>
-  <data name="RibbonDeleteTable" xml:space="preserve">
-    <value>Обриши табелу</value>
-  </data>
   <data name="RibbonReplaceImage" xml:space="preserve">
     <value>Замени слику</value>
   </data>
   <data name="RibbonAltText" xml:space="preserve">
     <value>Алтернативни текст</value>
-  </data>
-  <data name="RibbonRemoveImage" xml:space="preserve">
-    <value>Уклони слику</value>
   </data>
   <data name="RibbonLayout" xml:space="preserve">
     <value>Распоред</value>
@@ -1384,21 +1375,6 @@
   <data name="RibbonValidateSource" xml:space="preserve">
     <value>Провери извор</value>
   </data>
-  <data name="RibbonCustomizeBookColors" xml:space="preserve">
-    <value>Прилагоди боје књиге</value>
-  </data>
-  <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
-    <value>Врати изворни дизајн књиге</value>
-  </data>
-  <data name="RibbonRenameBookDesign" xml:space="preserve">
-    <value>Преименуј дизајн књиге</value>
-  </data>
-  <data name="RibbonExportBookDesign" xml:space="preserve">
-    <value>Извези дизајн књиге</value>
-  </data>
-  <data name="RibbonInsertCaption" xml:space="preserve">
-    <value>Уметни натпис</value>
-  </data>
   <data name="RibbonAutoIncrementPrintedPage" xml:space="preserve">
     <value>Аутоматско нумерисање штампаних страна</value>
   </data>
@@ -1422,9 +1398,6 @@
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Извештај о поређењу</value>
-  </data>
-  <data name="SelectMatchingDocumentObject" xml:space="preserve">
-    <value>Изаберите одговарајући објекат у документу.</value>
   </data>
   <data name="RibbonDraftCount" xml:space="preserve">
     <value>Нацрти ({0})</value>
@@ -1455,30 +1428,6 @@
   </data>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Означава текст који се разликује између упоређених књига. Искључивање ознака задржава поређење, његове филтере и изабрану промену; ознаке никада не улазе у књигу.</value>
-  </data>
-  <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
-    <value>Уклонити изабрану слику из овог документа? Датотека слике ће остати у књизи.</value>
-  </data>
-  <data name="SelectedImageRemoved" xml:space="preserve">
-    <value>Изабрана слика је уклоњена</value>
-  </data>
-  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
-    <value>Обрисати изабрану табелу, укључујући редове и натпис?</value>
-  </data>
-  <data name="SelectedTableDeleted" xml:space="preserve">
-    <value>Изабрана табела је обрисана</value>
-  </data>
-  <data name="ThematicBreakInserted" xml:space="preserve">
-    <value>Тематски прелом је уметнут у нацрт; Опозови га уклања заједно са поделом пасуса.</value>
-  </data>
-  <data name="PageFromPdfRequiresScan" xml:space="preserve">
-    <value>Отворите скенирани PDF и калибришите његове стране пре коришћења PDF стране за маркер.</value>
-  </data>
-  <data name="PdfPageHasNoPrintedLabel" xml:space="preserve">
-    <value>PDF страна {0} нема калибрисану штампану ознаку; калибришите је пре уметања маркера са ње.</value>
-  </data>
-  <data name="PdfPageLabelAmbiguous" xml:space="preserve">
-    <value>Више штампаних ознака одговара PDF страни {0}; изаберите ознаку у уређивачу маркера.</value>
   </data>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Промена {0} је прескочена; остаје непрегледана, а књиге су непромењене.</value>
@@ -1515,9 +1464,6 @@
   </data>
   <data name="RibbonCaptionsAndIndex" xml:space="preserve">
     <value>Натписи и индекс</value>
-  </data>
-  <data name="RibbonListOfFigures" xml:space="preserve">
-    <value>Списак слика</value>
   </data>
   <data name="RibbonMarkIndexEntry" xml:space="preserve">
     <value>Означи одредницу индекса</value>

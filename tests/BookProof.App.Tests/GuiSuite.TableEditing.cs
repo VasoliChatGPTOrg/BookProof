@@ -39,7 +39,7 @@ internal sealed partial class GuiSuite
         {
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Tables</title></head><body>"
                 + "<table><tr><td>Remove this cell</td></tr></table><table><tr><td>Keep adjacent table</td></tr></table></body></html>";
-            CheckContentRemovalConfirmation( source, "Remove this cell", "table-delete", "StudioDeleteTableDialog", UiText.RibbonDeleteTable, "Keep adjacent table" );
+            CheckContentRemovalConfirmation( source, "Remove this cell", "table-delete", "StudioDeleteTableDialog", RichContentText.RibbonDeleteTable, "Keep adjacent table" );
         } );
 
         foreach ( var mode in new[] { "view-code", "view-design" } )
@@ -103,7 +103,7 @@ internal sealed partial class GuiSuite
         // #646 and #471 (3b1c0de4). The palette must agree with the Inspector even after a stale search result is invoked.
         Check( studio.CommandUnavailable( "insert-table" ) is null );
         var existing = TableCommands.Actions.Where( action => action.Operation != TableOperation.Insert ).ToArray();
-        Check( existing.Length == 11 && existing.All( action => studio.CommandUnavailable( action.Id ) == UiText.SelectMatchingDocumentObject ) );
+        Check( existing.Length == 11 && existing.All( action => studio.CommandUnavailable( action.Id ) == ControlsText.SelectMatchingDocumentObject ) );
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell text", 2 );
         Settle( studio );
         Check( actions.IsVisible && actions.Children.OfType<Button>().All( action => action.IsEnabled ), "Table actions are missing inside a table: " + studio.GlobalStatus.Text );
@@ -112,7 +112,7 @@ internal sealed partial class GuiSuite
         Settle( studio );
         var version = studio.Session.ChangeVersion;
         Pump( studio.ExecuteAsync( "table-row-below" ) );
-        Check( studio.GlobalStatus.Text == UiText.SelectMatchingDocumentObject && studio.Session.ChangeVersion == version );
+        Check( studio.GlobalStatus.Text == ControlsText.SelectMatchingDocumentObject && studio.Session.ChangeVersion == version );
         Check( !actions.IsVisible && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Leaving the table kept its actions or changed the document" );
         studio.CloseTestSession();
     } );

@@ -1229,9 +1229,6 @@ ID: {1}
   <data name="FontStyle" xml:space="preserve">
     <value>Стил фонта</value>
   </data>
-  <data name="OptimizationCurrentHtml" xml:space="preserve">
-    <value>Тренутни XHTML</value>
-  </data>
   <data name="RibbonEditTheme" xml:space="preserve">
     <value>Уреди дизајн</value>
   </data>
@@ -1339,5 +1336,17 @@ ID: {1}
   </data>
   <data name="RibbonCustom" xml:space="preserve">
     <value>Прилагођено</value>
+  </data>
+  <data name="RibbonCustomizeBookColors" xml:space="preserve">
+    <value>Прилагоди боје књиге</value>
+  </data>
+  <data name="RibbonExportBookDesign" xml:space="preserve">
+    <value>Извези дизајн књиге</value>
+  </data>
+  <data name="RibbonRenameBookDesign" xml:space="preserve">
+    <value>Преименуј дизајн књиге</value>
+  </data>
+  <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
+    <value>Врати изворни дизајн књиге</value>
   </data>
 </root>

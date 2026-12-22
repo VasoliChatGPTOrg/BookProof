@@ -201,7 +201,7 @@ internal sealed partial class GuiSuite
             options.Show();
             Dispatcher.UIThread.RunJobs();
             Check( Find<ComboBox>( options, "OptimizationScope" ).Items.OfType<object>().Select( option => option.ToString() )
-                    .SequenceEqual( [ FormattingText.OptimizationCurrentHtml, FormattingText.OptimizationEntireEpub ] )
+                    .SequenceEqual( [ ControlsText.OptimizationCurrentHtml, FormattingText.OptimizationEntireEpub ] )
                 && Find<ComboBox>( options, "OptimizationMode" ).Items.Count == 3,
                 "The scope chooser offered an unavailable selection or lost an optimization mode" );
             options.Close();

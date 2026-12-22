@@ -18,6 +18,8 @@ public sealed partial class StudioWindow
     /// <summary>The workflows of the book's designs and colors, which the Formatting module owns.</summary>
     private BookDesignWorkflows DesignWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
 
+    private BookDesignCommands DesignCommands => field ??= new( DesignWorkflows, FormattingAdapter );
+
     /// <summary>The paragraph property, style update and style-from-selection workflows, which the Formatting module owns.</summary>
     private ParagraphPropertyWorkflows ParagraphWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
 
@@ -93,7 +95,7 @@ public sealed partial class StudioWindow
 
         public Task RunAsync( string command ) => Window.ExecuteAsync( command );
 
-        public void RefreshDesignCommands() => Window.UpdateCommandAvailability( Window._bookDesignCommands );
+        public void RefreshDesignCommands() => Window.UpdateCommandAvailability( Window.DesignCommands.Ids );
 
         public bool CanApplyStyle => Window.CanApplyNamedStyle();
 
@@ -112,8 +114,8 @@ public sealed partial class StudioWindow
 
         public IEnumerable<( string Id, string Title )> DesignActions =>
         [
-            ( "edit-book-design", FormattingText.RibbonEditTheme ), ( "duplicate-book-design", ShellText.DuplicateStyle ),
-            ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", ShellText.RibbonDelete )
+            ( BookDesignCommands.Edit, FormattingText.RibbonEditTheme ), ( BookDesignCommands.Duplicate, ShellText.DuplicateStyle ),
+            ( BookDesignCommands.Rename, ControlsText.RibbonRename ), ( BookDesignCommands.Delete, ShellText.RibbonDelete )
         ];
 
         public Button ListAction( string id, string title, string icon, Flyout flyout ) => Window.GalleryRows.Create( id, title, icon, flyout );

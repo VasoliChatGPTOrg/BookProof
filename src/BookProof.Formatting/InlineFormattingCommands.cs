@@ -1,18 +1,9 @@
-using Vipl.BookProof.Modules;
 using InlineEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.Formatting;
 
-public sealed record InlineFormattingActions( Func<string, InlineFormat, Task> Toggle, Func<Task> Clear, Func<Task> Copy, Func<Task> Apply );
-
-/// <summary>
-/// Toggling and clearing need a selected range. Copying needs a content position. Applying needs a captured format first.
-/// The editor supplies the live selection and the captured format.
-/// </summary>
-public sealed class InlineFormattingCommands( Func<string?> editingUnavailable,
-    Func<string?> positionUnavailable,
-    Func<bool> hasSelection,
-    Func<bool> hasCopiedFormat )
+/// <summary>The commands that give the selected text a format, remove it or carry it to another place.</summary>
+public static class InlineFormattingCommands
 {
     private const string Bold = "bold";
     private const string Italic = "italic";
@@ -46,7 +37,16 @@ public sealed class InlineFormattingCommands( Func<string?> editingUnavailable,
     ];
 
     /// <summary>The six toggles in the order of the formatting controls and their keyboard handling.</summary>
-    public static ImmutableArray<string> ToggleIds { get; } = [ Bold, Italic, Underline, Strikethrough, Superscript, Subscript ];
+    internal static ImmutableArray<( string Id, InlineFormat Format )> Formats { get; } = [
+        ( Bold, InlineFormat.Bold ),
+        ( Italic, InlineFormat.Italic ),
+        ( Underline, InlineFormat.Underline ),
+        ( Strikethrough, InlineFormat.Strikethrough ),
+        ( Superscript, InlineFormat.Superscript ),
+        ( Subscript, InlineFormat.Subscript )
+    ];
+
+    public static ImmutableArray<string> ToggleIds { get; } = [ .. Formats.Select( toggle => toggle.Id ) ];
 
     public static ImmutableArray<string> CharacterIds { get; } = [ Clear, Copy, Apply ];
 
@@ -57,21 +57,4 @@ public sealed class InlineFormattingCommands( Func<string?> editingUnavailable,
         Underline => ConsoleKey.U,
         _ => null
     };
-
-    public void Register<T>( CommandRegistry<T> router, InlineFormattingActions actions ) where T : ICommandDeclaration
-    {
-        router.Register( Bold, () => actions.Toggle( Bold, InlineFormat.Bold ), RangeUnavailable );
-        router.Register( Italic, () => actions.Toggle( Italic, InlineFormat.Italic ), RangeUnavailable );
-        router.Register( Underline, () => actions.Toggle( Underline, InlineFormat.Underline ), RangeUnavailable );
-        router.Register( Strikethrough, () => actions.Toggle( Strikethrough, InlineFormat.Strikethrough ), RangeUnavailable );
-        router.Register( Superscript, () => actions.Toggle( Superscript, InlineFormat.Superscript ), RangeUnavailable );
-        router.Register( Subscript, () => actions.Toggle( Subscript, InlineFormat.Subscript ), RangeUnavailable );
-        router.Register( Clear, actions.Clear, RangeUnavailable );
-        router.Register( Copy, actions.Copy, positionUnavailable );
-        router.Register( Apply, actions.Apply, ApplyUnavailable );
-    }
-
-    public string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : FormattingText.SelectTextForInlineFormatting );
-
-    private string? ApplyUnavailable() => hasCopiedFormat() ? RangeUnavailable() : FormattingText.CopyInlineFormattingFirst;
 }

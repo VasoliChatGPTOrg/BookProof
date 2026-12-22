@@ -17,10 +17,4 @@ public sealed partial class StudioWindow
         IconCommand( "align-right", ControlsText.AlignRight, "align-right" ), LineSpacingMenu(), HeadingMenu() );
 
     private Button HeadingMenu() => WithCommandMenu( IconCommand( "heading", FormattingText.Heading, "heading" ), Headings );
-
-    private void RegisterFormatCommands()
-    {
-        _commandRouter.RegisterPrefix( TextColorPrefix, command => Characters.ApplyAsync( command, CssProperties.Color, command[ TextColorPrefix.Length .. ] ), InlineFormattingUnavailable );
-        _commandRouter.RegisterPrefix( HighlightPrefix, command => Characters.ApplyAsync( command, CssProperties.BackgroundColor, command[ HighlightPrefix.Length .. ] ), InlineFormattingUnavailable );
-    }
 }

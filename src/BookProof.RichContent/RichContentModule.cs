@@ -24,5 +24,8 @@ public sealed class RichContentModule : IBookProofModule, ILocalizedModule, ISty
 
     public Styles CreateStyles() => new RichContentLayout();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, RichContentSession>();
+    public void Register( IServiceCollection services )
+    {
+        // The commands work on the selection that the workspace gives them and keep nothing between two of them.
+    }
 }

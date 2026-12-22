@@ -15,7 +15,7 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 
 - Commands in the catalog: 373
 - Router registration found for 373 commands
-- Placed in no ribbon, menu or workspace file: 71
+- Placed in no ribbon, menu or workspace file: 73
 - Named by no test: 0
 - Described by no coverage document: 0
 
@@ -23,19 +23,19 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 
 | Command | Category | Handler | Placement | Tests | Coverage |
 | --- | --- | --- | --- | --- | --- |
-| `bold` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`FormattingSuite.OptimizationEngine.cs`<br>`GuiSuite.BookContents.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RightToLeft.cs`<br>`ShellSuite.WorkspaceShortcuts.cs`<br>`StyleSuite.Editing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `italic` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`FormattingSuite.OptimizationEngine.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.StyleInventory.cs`<br>`SourceEditingSuite.Completion.cs`<br>`SourceEditingSuite.PasteEditing.cs`<br>`SourceEditingSuite.SourceLint.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `underline` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `strikethrough` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `list` | Paragraph | `ListCommands.cs` | `EditRibbon.cs`<br>`PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`ReadingRibbon.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ValidationRibbons.cs`<br>`ViewRibbon.cs` | `BlockEditingSuite.ListEditing.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.ListEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`GuiSuite.ValidationProfile.cs`<br>`Program.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `ordered-list` | Paragraph | `ListCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs`<br>`PrintRibbonCommands.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.DesignInput.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.ListEditing.cs`<br>`Program.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `indent-list` | Paragraph | `ListCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `outdent-list` | Paragraph | `ListCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-link` | Edit | `LinkCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.LinkEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-image` | Edit | `ImageCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-caption` | Insert | `StudioWindow.TableEditing.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `list-of-figures` | References | `StudioWindow.TableEditing.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
-| `insert-index` | References | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v8.2 |
+| `bold` | Font | `CharacterFormatting.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`FormattingSuite.OptimizationEngine.cs`<br>`GuiSuite.BookContents.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RightToLeft.cs`<br>`ShellSuite.WorkspaceShortcuts.cs`<br>`StyleSuite.Editing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `italic` | Font | `CharacterFormatting.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`FormattingSuite.OptimizationEngine.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.StyleInventory.cs`<br>`SourceEditingSuite.Completion.cs`<br>`SourceEditingSuite.PasteEditing.cs`<br>`SourceEditingSuite.SourceLint.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `underline` | Font | `CharacterFormatting.cs` | `EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `strikethrough` | Font | `CharacterFormatting.cs` | `EditRibbon.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `list` | Paragraph | `RichContentCommands.cs` | `EditRibbon.cs`<br>`PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`ReadingRibbon.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ValidationRibbons.cs`<br>`ViewRibbon.cs` | `BlockEditingSuite.ListEditing.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.ListEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`GuiSuite.ValidationProfile.cs`<br>`Program.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `ordered-list` | Paragraph | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs`<br>`PrintRibbonCommands.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.DesignInput.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.ListEditing.cs`<br>`Program.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `indent-list` | Paragraph | `RichContentCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `outdent-list` | Paragraph | `RichContentCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-link` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.LinkEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-image` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-caption` | Insert | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `list-of-figures` | References | `RichContentCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
+| `insert-index` | References | `RichContentCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v8.2 |
 | `import-references` | References | `ReferenceCommandBindings.cs` | — | `GuiSuite.ReferenceImport.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TypingCompletion.cs`<br>`ReferenceSuite.Commands.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v8.2 |
 | `add-citation` | References | `ReferenceCommandBindings.cs` | `ReferencesRibbon.cs` | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs`<br>`ReferenceSuite.CitationCommands.cs`<br>`ReferenceSuite.Commands.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v8.2 |
 | `link-citation` | References | `ReferenceCommandBindings.cs` | `ReferencesRibbon.cs` | `GuiSuite.CitationLinks.cs`<br>`ReferenceSuite.CitationCommands.cs`<br>`ReferenceSuite.Commands.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v8.2 |
@@ -57,26 +57,26 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 | `zotero-web-disconnect` | References | `ZoteroCommandState.cs` | `ReferencesRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs`<br>`SingleViewSuite.Zotero.cs`<br>`ZoteroSuite.Commands.cs` | ribbon-v8.2 |
 | `accessibility-audit` | Validation | `FindingNavigator.cs` | `PublishingRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.AccessibilityAudit.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs`<br>`Program.cs` | ribbon-v8.2, workspaces-v17 |
 | `apply-selected-drafts` | EPUB | `DraftCommands.cs` | `ContextRibbons.cs`<br>`ValidationRibbons.cs` | `GuiSuite.PendingChanges.cs`<br>`GuiSuite.RightToLeft.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `image-align` | Image | `ImageCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 |
-| `insert-footnote` | Edit | `ApparatusCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-page` | Edit | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`Program.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-thematic-break` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `image-align` | Image | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 |
+| `insert-footnote` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-page` | Edit | `RichContentCommands.cs` | `EditRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`Program.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-thematic-break` | Insert | `RichContentCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-section-break` | Insert | `EpubFileCommands.cs` | `EditRibbon.cs` | `EpubStructureSuite.cs`<br>`GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-page-break` | Insert | `ParagraphPropertyWorkflows.cs` | `EditRibbon.cs` | `FormattingSuite.ParagraphWorkflows.cs`<br>`GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-anchor` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `page-auto-increment` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `page-from-pdf` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-anchor` | Insert | `RichContentCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `page-auto-increment` | Insert | `RichContentCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `page-from-pdf` | Insert | `RichContentCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `paste` | Edit | `SourcePasteCommands.cs` | `EditRibbon.cs`<br>`SourceContextMenu.cs` | `CustomWorkspaceSuite.cs`<br>`GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`Program.cs`<br>`RibbonTests.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `clear-formatting` | Edit | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`SourceFormattingMenu.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `clear-formatting` | Edit | `CharacterFormatting.cs` | `EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`SourceFormattingMenu.cs`<br>`StudioWindow.DesignContextMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `font-size-increase` | Font | `FontCommands.cs` | `EditRibbon.cs`<br>`PrintRibbonCommands.cs` | `FormattingSuite.cs`<br>`GuiSuite.BookContents.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `font-size-decrease` | Font | `FontCommands.cs` | `EditRibbon.cs`<br>`PrintRibbonCommands.cs` | `FormattingSuite.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `small-caps` | Font | `FontCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.RibbonCommands.cs` | `FormattingSuite.Dialogs.cs`<br>`FormattingSuite.cs`<br>`GuiSuite.HomeTypography.cs`<br>`Program.cs` | ribbon-v8.2 |
-| `copy-formatting` | Edit | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`SourceFormattingMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `apply-formatting` | Edit | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`SourceFormattingMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `copy-formatting` | Edit | `CharacterFormatting.cs` | `EditRibbon.cs`<br>`SourceFormattingMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `apply-formatting` | Edit | `CharacterFormatting.cs` | `EditRibbon.cs`<br>`SourceFormattingMenu.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `typography` | Edit | `TypographyCommands.cs` | `CompareRibbon.cs`<br>`EditRibbon.cs`<br>`PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`ReadingRibbon.cs`<br>`SourceFormattingMenu.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Typography.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `cleanup-ligatures` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `script-sub` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `script-super` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `script-sub` | Font | `CharacterFormatting.cs` | `EditRibbon.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `script-super` | Font | `CharacterFormatting.cs` | `EditRibbon.cs` | `FormattingSuite.InlineFormatting.cs`<br>`GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `change-case` | Typography | `TypographyCommands.cs` | `EditRibbon.cs`<br>`ProofingRibbon.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.TextTransforms.cs`<br>`GuiSuite.Typography.cs` | ribbon-v7.1 |
 | `insert-symbol` | Typography | `TypographyCommands.cs` | `EditRibbon.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-dash` | Typography | `TypographyCommands.cs` | `EditRibbon.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -84,18 +84,18 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 | `quote-pairs` | Typography | `TypographyCommands.cs` | `EditRibbon.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `insert-nbsp` | Edit | `TypographyCommands.cs` | `SourceFormattingMenu.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.Typography.cs` | workspaces-v17 |
 | `insert-soft-hyphen` | Edit | `TypographyCommands.cs` | `SourceFormattingMenu.cs` | `FormattingSuite.Typography.cs`<br>`GuiSuite.Typography.cs` | workspaces-v17 |
-| `insert-table` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.TableEditing.cs`<br>`Program.cs`<br>`RichContentSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `table-row-above` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-row-below` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 |
-| `table-delete-row` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-column-before` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-column-after` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-delete-column` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-header-row` | Table | `TableCommands.cs` | `ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-header-column` | Table | `TableCommands.cs` | — | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-caption` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-merge-cells` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
-| `table-split-cell` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
+| `insert-table` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.TableEditing.cs`<br>`Program.cs`<br>`RichContentSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `table-row-above` | Table | `RichContentCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-row-below` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 |
+| `table-delete-row` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-column-before` | Table | `RichContentCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-column-after` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-delete-column` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-header-row` | Table | `RichContentCommands.cs` | `ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-header-column` | Table | `RichContentCommands.cs` | — | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-caption` | Table | `RichContentCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 |
+| `table-merge-cells` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
+| `table-split-cell` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
 | `source-toggle-fold` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
 | `source-collapse-folds` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
 | `source-expand-folds` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
@@ -297,24 +297,24 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 | `diff-granularity` | Compare | `ComparisonCommands.cs` | `CompareRibbon.cs` | `GuiSuite.DiffGranularity.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
 | `batch-selected` | Compare | `ReviewCommands.cs` | `ChangeMenu.cs`<br>`CompareRibbon.cs` | `GuiSuite.SelectedBatch.cs`<br>`GuiSuite.SkippedChanges.cs`<br>`ReviewSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `review-report` | Compare | `ComparisonTools.cs` | `CompareRibbon.cs` | `GuiSuite.ReviewReport.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
-| `footnote-remove` | Footnote | `ApparatusCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 |
-| `footnote-renumber` | Footnote | `ApparatusCommands.cs` | `ContextRibbons.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 |
+| `footnote-remove` | Footnote | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 |
+| `footnote-renumber` | Footnote | `RichContentCommands.cs` | `ContextRibbons.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 |
 | `page-list` | EPUB | `ContentsCommands.cs` | `ValidationRibbons.cs` | `EpubStructureSuite.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PageList.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-cover` | EPUB | `PackageCommands.cs` | `PublishingRibbon.cs`<br>`ValidationRibbons.cs` | `EpubStructureSuite.cs`<br>`GuiSuite.PageList.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `edit-manifest` | EPUB | `PackageCommands.cs` | `ValidationRibbons.cs` | `EpubStructureSuite.cs`<br>`GuiSuite.PageList.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
-| `rename-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `export-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `import-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `rename-book-design` | Design | `BookDesignCommands.cs` | `EditRibbon.cs` | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `export-book-design` | Design | `BookDesignCommands.cs` | `EditRibbon.cs` | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `import-book-design` | Design | `BookDesignCommands.cs` | `EditRibbon.cs` | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `table-from-clipboard` | Insert | `SourcePasteCommands.cs` | `EditRibbon.cs` | `GuiSuite.TableSpans.cs`<br>`SourceEditingSuite.PasteEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-endnote` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-endnote` | Insert | `RichContentCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `next-note` | References | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
 | `previous-note` | References | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
-| `insert-cross-reference` | Insert | `LinkCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-index-entry` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `book-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs`<br>`GuiSuite.RibbonCaptures.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `use-design-colors` | Design | `StudioWindow.BookColors.cs` | `EditRibbon.cs`<br>`StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `custom-book-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1 |
-| `restore-book-design` | Design | `StudioWindow.DesignGallery.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-cross-reference` | Insert | `RichContentCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-index-entry` | Insert | `RichContentCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `book-colors` | Design | `BookDesignCommands.cs` | — | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.DesignRename.cs`<br>`GuiSuite.RibbonCaptures.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `use-design-colors` | Design | `BookDesignCommands.cs` | `EditRibbon.cs` | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `custom-book-colors` | Design | `BookDesignCommands.cs` | — | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1 |
+| `restore-book-design` | Design | `BookDesignCommands.cs` | `EditRibbon.cs` | `FormattingSuite.BookDesigns.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `mark-unresolved` | Compare | `ChangeQueueCommands.cs` | `ChangeMenu.cs`<br>`CompareRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.SkippedChanges.cs`<br>`ReviewSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `accept` | Compare | `ReviewCommands.cs` | `ChangeMenu.cs`<br>`CompareRibbon.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs`<br>`PrintRibbonCommands.cs`<br>`RibbonChoiceValues.cs`<br>`RibbonControlFactory.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonControls.cs`<br>`ValidationRibbons.cs`<br>`WorkspaceLayoutPicker.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.MergeDirections.cs`<br>`GuiSuite.ReviewActions.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.SkippedChanges.cs`<br>`Program.cs`<br>`ReviewSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `accept-file` | Compare | `ReviewCommands.cs` | `CompareRibbon.cs` | `GuiSuite.ReviewBatches.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
