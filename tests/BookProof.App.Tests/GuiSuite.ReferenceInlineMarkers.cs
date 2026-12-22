@@ -154,7 +154,8 @@ internal sealed partial class GuiSuite
     // review of cb7ac93e7 (findings 3, 4 and 7): labels are drawn only in free space beside their text. Protects that the labels of
     // a crowded Code line are cut short instead of covering the line, that the Design margin stacks them inside the strip left of the
     // text without touching a block, that a label anchored on a section stands at the section's first block in both views, and that
-    // in reading columns the labels of a later column stay in the gap before it, out of the text of the column before.
+    // in reading columns the labels of a later column stay in the gap before it, out of the text of the column before. The margin
+    // beside the page of Split holds the label of a four-digit page whole: the approval captures of 2026-12-22 showed "A3…" and "B2…".
     private void ReferenceInlineMarkerPlaceChecks() => Test( "Reference labels keep to the free space beside their text in a crowded Code line, the Design margin and reading columns",
         () =>
     {
@@ -174,6 +175,7 @@ internal sealed partial class GuiSuite
         var text = studio.Views[ BookSide.Revision ].DesignBlocks.Min( block => block.Value.TranslatePoint( default, design )!.Value.X );
         Check( design.SourceMarkLabelBounds.Count >= CrowdedLabels + 4 && design.SourceMarkLabelBounds.All( label => label.Left >= 0 && label.Right <= text ),
             $"A Design label left the margin before the text at {text}: {DescribeBounds( design.SourceMarkLabelBounds )}" );
+        Check( design.SourceMarkLabelsCut == 0, $"{design.SourceMarkLabelsCut} of {design.SourceMarkLabelBounds.Count} labels were cut short in the margin before the text at {text}" );
         studio.CloseTestSession();
 
         var paragraphs = string.Concat( Enumerable.Range( 1, 60 ).Select( number => $"<p id='c{number}'>Paragraph {number}: the reader follows this sentence across the columns of the page, line after line.</p>" ) );

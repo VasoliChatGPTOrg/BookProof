@@ -11,6 +11,9 @@ public sealed partial class DocumentFlowPanel
     /// <summary>Dash pattern of the tick of an uncertain mark, in pen widths.</summary>
     private static readonly double[] UncertainMarkDashes = [ 2, 2 ];
 
+    /// <summary>The smallest size a label is set in to fit its strip, as a share of its normal size; a longer label is cut short.</summary>
+    private const double SmallestMarkLabel = .7;
+
     /// <summary>The marks a host has for one rendered document of the flow, placed at its blocks as they were last read.</summary>
     private sealed class SourceMarkSource( RenderedDesignDocument document, Func<IReadOnlyList<SourceMark>> marks )
     {
@@ -60,6 +63,9 @@ public sealed partial class DocumentFlowPanel
     /// <summary>Where the last render drew the rows of each entry of <see cref="SourceMarkLabelsDrawn"/>, in the flow's coordinates.</summary>
     public IReadOnlyList<Rect> SourceMarkLabelBounds { get; private set; } = [];
 
+    /// <summary>The labels the last render cut short, because the strip beside their text does not hold them even in the smallest size.</summary>
+    public int SourceMarkLabelsCut { get; private set; }
+
     /// <summary>The ticks drawn by the last render.</summary>
     public int SourceMarkTicksDrawn { get; private set; }
 
@@ -85,6 +91,7 @@ public sealed partial class DocumentFlowPanel
     private void DrawSourceMarks( DrawingContext context )
     {
         SourceMarkTicksDrawn = 0;
+        SourceMarkLabelsCut = 0;
         SourceMarkLabelsDrawn = [];
         SourceMarkLabelBounds = [];
         if ( SourceMarkInk is not { } ink )
@@ -113,17 +120,22 @@ public sealed partial class DocumentFlowPanel
             }
 
             // The labels stand in the free strip left of their column: the paper's margin, or the gap after the column before it.
-            // Parallel labels the strip cannot hold side by side stand one above the other, as a printed edition stacks them, and a
-            // label longer than the strip ends in an ellipsis rather than running into text or off the paper.
+            // Parallel labels the strip cannot hold side by side stand one above the other, as a printed edition stacks them. A label
+            // longer than the strip is set smaller, so that it is still read whole beside a narrow page, and ends in an ellipsis below
+            // the smallest size rather than running into text or off the paper.
             string[] texts = [ .. line.Select( placed => placed.Mark.Text ) ];
             var text = string.Join( SourceMark.Separator, texts );
             var column = first.Left ?? _columnLeft;
             var edge = column - labelGap;
             var strip = column > _columnLeft ? column - columnGap + labelGap : paperLeft;
             var room = Math.Max( labelSize, edge - strip );
-            var joined = Fitted( text, room );
-            FormattedText[] rows = texts.Length == 1 || Label( text ).Width <= room ? [ joined ] : [ .. texts.Select( row => Fitted( row, room ) ) ];
-            var top = rows.Length == 1 ? first.Top + ( first.LineHeight - joined.Height ) / 2 : first.Top;
+            if ( Label( text, labelSize ).Width <= room )
+            {
+                texts = [ text ];
+            }
+
+            FormattedText[] rows = [ .. texts.Select( row => Fitted( row, room ) ) ];
+            var top = rows.Length == 1 ? first.Top + ( first.LineHeight - rows[ 0 ].Height ) / 2 : first.Top;
             foreach ( var row in rows )
             {
                 Rect place = new( Math.Max( strip, edge - row.Width ), top, row.Width, row.Height );
@@ -139,11 +151,20 @@ public sealed partial class DocumentFlowPanel
         SourceMarkLabelBounds = bounds;
         return;
 
-        FormattedText Label( string text ) => new( text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, labelSize, ink );
+        FormattedText Label( string text, double size ) => new( text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, size, ink );
 
         FormattedText Fitted( string text, double width )
         {
-            var label = Label( text );
+            var label = Label( text, labelSize );
+            var share = width / label.Width;
+            if ( share >= 1 )
+                return label;
+
+            label = Label( text, labelSize * Math.Max( SmallestMarkLabel, share ) );
+            if ( share >= SmallestMarkLabel )
+                return label;
+
+            SourceMarkLabelsCut ++;
             label.MaxTextWidth = width;
             label.MaxLineCount = 1;
             label.Trimming = TextTrimming.CharacterEllipsis;
