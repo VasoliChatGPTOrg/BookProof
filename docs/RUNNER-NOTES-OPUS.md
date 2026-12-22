@@ -26,6 +26,31 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — the window hands features over to their modules (#581, TD-28)
+
+- **Assignment.** The second of the two tickets claimed on #675 (7933718397), after the criteria of #634.
+- **One base for the host adapters.** `StudioWindow` answers each module through a small adapter. Thirty of them
+  repeated the same members: session, state, views, status line, command queries. `StudioWindow.FeatureHost` states
+  them once and 148 repeated members are gone. An adapter now holds only what its feature needs.
+- **A shared interface for the modules was considered and dropped.** It would save about 65 lines, but 14 modules would
+  depend on one contract that each of them needs only in part.
+- **The reference commands live in `BookProof.References`.** The window opened the dialogs, checked whether an answer
+  was still current, committed the result and kept the caches of the canonical labels. The module owns this now:
+  `CitationCommands`, `ReferenceNavigationCommands` and `ReferenceMarks`. The window states what they need in
+  `StudioWindow.ReferenceHost`. Nine window files are gone, and the workflows behind the commands are internal.
+- **The module checks its own commands.** 17 checks run them on a workspace of the suite, without the window: refusals,
+  late answers, the one Undo step and what is reported. No GUI check was removed. Two GUI checks (#608, #686) read the
+  reader's choice from the project, where it is stored, instead of a member of the window; the assertions are the same.
+- **A policy tool changed with it.** `CommandBindings` in `tools/BookProof.CodeMetrics` exempts the registration of a
+  view by its receiver. The adapters read the window through a property, so the exempt name is `Window.Views.Register`.
+- **Measured.** The window had 8,179 nonblank lines before the two commits and has 7,687 now, with 109 fields, 48 of
+  them mutable. The TD-28 baseline was 18,881 lines, 117 fields, 89 mutable. The longest member is the constructor
+  with 118 lines; the next has 53.
+- **Checks.** Full GUI suite in four local shards after each commit: 898 of 898. References suite 233 of 233.
+  Build.Tests 564 of 564. Clones at the baseline (src 0; tests 22 blocks, 1068 tokens). The desktop without references
+  and the desktop without Zotero build without a warning. InspectCode over the changed files reported five hints; they
+  are fixed and a second pass over those files is clean.
+
 ## 2026-12-22 — a session policy for every operation (#634), the safe area (#651)
 
 - **Closed.** #640 and #648 (with #661) closed on run 2464 (50885001647, e208b9fc9): the three GUI Linux jobs (897
