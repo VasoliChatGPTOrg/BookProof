@@ -646,6 +646,9 @@ handler and checks availability against the active context.
 `build/modules.json` maps each of the twelve built-in workspaces to a
 dedicated package. Each package supplies its default tabs, optional
 tabs, opening tab and arrangement through a `WorkspaceDescriptor`.
+A descriptor can also name the panels its workspace opens with (#467). They
+are IDs, because a layout package knows no feature package. Shell shows the
+installed ones on the first visit and after a reset.
 Desktop and SingleView use the same manifest. The host orders the
 picker, validates registrations and restores tabs against the active
 descriptor. Core keeps persisted identities, compatibility rules and
