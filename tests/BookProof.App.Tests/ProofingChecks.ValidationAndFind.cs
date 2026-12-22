@@ -79,9 +79,7 @@ public sealed partial class ProofingChecks
         var scope = Find<TextBlock>( studio, "StudioValidationScope" );
         var summary = Find<TextBlock>( studio, "StudioInspectorValidation" );
         Assert.True( scope.Text!.Contains( "project version " + studio.Session.ChangeVersion ) && scope.Text.Contains( "BookProof internal checks · EPUBCheck not run" ) && !scope.Classes.Contains( "studio-validation-stale" ) );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        var valid = buffer.Draft;
-        studio.Session.UpdateDraft( buffer, "<html><broken>" );
+        var ( buffer, valid ) = BreakBookDraft( studio );
         Assert.True( scope.Text!.Contains( "Drafts not validated" ) && scope.Text.Contains( "1 invalid" ) && summary.Text!.StartsWith( "Drafts not validated", StringComparison.Ordinal ) && scope.Classes.Contains( "studio-validation-stale" ) );
         Execute( studio, "validation" );
         Assert.True( scope.Text!.Contains( "Drafts not validated" ) && buffer.Draft == "<html><broken>" );
@@ -127,11 +125,7 @@ public sealed partial class ProofingChecks
         var duplicate = list.Items.OfType<InspectionRow>().Single( row => row.Name == "Duplicate ID" );
         list.SelectedItem = duplicate;
         Assert.True( studio.State.ActivePath == "book.xhtml", "Browsing problems must not steal editor focus" );
-        list.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( list, Key.Enter );
         Pump( studio.WhenIdleAsync() );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
         Assert.True( editor.SelectedText == "<p id='duplicate-problem' data-check='x'>" && editor.CaretOffset == source.IndexOf( "<p id='duplicate-problem' data-check", StringComparison.Ordinal ) + editor.SelectionLength && editor.IsKeyboardFocusWithin );
@@ -163,11 +157,7 @@ public sealed partial class ProofingChecks
         studio.UpdateLayout();
         var detailText = details.GetVisualDescendants().OfType<SelectableTextBlock>().Single();
         var status = studio.GlobalStatus.Text;
-        detailText.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( detailText, Key.Enter );
         Assert.True( studio.GlobalStatus.Text == status && ReferenceEquals( list.SelectedItem, suggestion ),
             "Enter from the details opened the finding" );
         Pump( studio.NavigateProblemAsync( suggestion ) );
@@ -421,11 +411,7 @@ public sealed partial class ProofingChecks
         Assert.True( AutomationProperties.GetName( category ) == FindingsText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
         Execute( studio, ValidationCategoryCommands.All );
         category.Focus();
-        category.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Down
-        } );
+        SendKey( category, Key.Down );
         Dispatcher.UIThread.RunJobs();
         Assert.True( category.SelectedIndex == 1 && Listed().Length > 0 && Listed().All( row => row.Family == ValidationRuleFamily.LinksAndIds ),
             "Choosing the next category with the arrow key did not list it" );
@@ -607,7 +593,7 @@ public sealed partial class ProofingChecks
         return;
 
         // Shared by the audit and retry checks of this test: one owner for asking whether the Problems list holds a
-        // row the caller describes, required by the duplicate-code gate (scripts/check_clones.py);
+        // row the caller describes, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
         // owner request 2026-12-06 to refactor instead of extending the test clone list.
         bool ListsProblem( Func<InspectionRow, bool> describes ) => Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( describes );
     }
@@ -718,9 +704,7 @@ public sealed partial class ProofingChecks
         Assert.True( view.Selection?.Direction == SelectionDirection.Backward && view.Selection.Anchor.SourceOffset == end && view.Selection.Active.SourceOffset == start && view.Position?.BlockIndex is not null );
         AppendToDraft( studio, "book.xhtml", "<!-- source update -->" );
         Assert.True( editor.Document.GetOffset( editor.TextArea.Selection.StartPosition.Location ) == end && editor.CaretOffset == start, "A shared buffer update reversed the selection anchor" );
-        var path = Path.Combine( TempDirectory, "reverse-selection.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "reverse-selection.bookproof" );
         editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
         Assert.True( editor.CaretOffset == start && editor.SelectionStart == start && editor.SelectionLength == end - start && view.Selection?.Direction == SelectionDirection.Backward );

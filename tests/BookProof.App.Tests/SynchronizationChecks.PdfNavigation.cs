@@ -1,16 +1,6 @@
-using System.Diagnostics;
-using System.IO.Compression;
 using System.Text;
-using System.Text.Json.Nodes;
-using System.Xml.Linq;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
-using Vipl.BookProof.Ribbon.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -190,7 +180,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.Session.Project.PdfPage == page && ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position == position );
         Execute( studio, "sync-manual" );
         AnchorPdfPage( studio, 1 );
-        Assert.True( studio.Session.Project.PageMapping.Anchors.Single() is { MarkerKey: "original.html#page1", PdfPage: 1 } && details.Text!.Contains( "Direct calibrated anchor" ) );
+        CheckOnlyAnchor( new( "original.html#page1", 1 ) );
         AnchorPdfPage( studio, 2 );
         Assert.True( studio.Session.Project.PageMapping.Anchors is [ { PdfPage: 2 } ] );
         markers.SelectedIndex = 3;
@@ -209,13 +199,20 @@ public sealed partial class SynchronizationChecks
         markers = Find<ComboBox>( studio, "StudioPdfMarkers" );
         markers.SelectedIndex = 3;
         Dispatcher.UIThread.RunJobs();
-        Assert.True( studio.Session.Project.PageMapping.Anchors.Single() is { MarkerKey: "original.html#page3", PdfPage: 3 } && details.Text!.Contains( "Direct calibrated anchor" ) );
-        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
+        CheckOnlyAnchor( new( "original.html#page3", 3 ) );
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
+            return;
+
+        Directory.CreateDirectory( captures );
+        Execute( studio, "focus-pdf-alignment" );
+        studio.UpdateLayout();
+        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-anchor-manager.png" ), PngBitmapEncoderOptions.Default );
+        return;
+
+        void CheckOnlyAnchor( PageCalibration expected )
         {
-            Directory.CreateDirectory( captures );
-            Execute( studio, "focus-pdf-alignment" );
-            studio.UpdateLayout();
-            studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-anchor-manager.png" ), PngBitmapEncoderOptions.Default );
+            Assert.Equal( expected, studio.Session.Project.PageMapping.Anchors.Single() );
+            Assert.Contains( "Direct calibrated anchor", details.Text, StringComparison.Ordinal );
         }
     }
 
@@ -485,7 +482,7 @@ public sealed partial class SynchronizationChecks
     }
 
     [ AvaloniaFact( DisplayName = "Heading ID and printed-page navigation reveals spine and auxiliary resources in every book view" ) ]
-    public void HeadingIDAndPrintedPageNavigationRevealsSpine()
+    public void HeadingIdAndPrintedPageNavigationRevealsSpine()
     {
         var book = Task.Run( async () =>
         {
@@ -568,7 +565,7 @@ public sealed partial class SynchronizationChecks
 
         Execute( studio, "view-code", "entire-epub" );
         var tree = Find<TreeView>( studio, "StudioBookTree" );
-        SelectTreeHeading( tree, location => location is { Path: "nav.xhtml", ElementId: "toc-heading" } );
+        SelectTreeHeading( tree, BookSide.Revision, "nav.xhtml", "toc-heading" );
         Settle( studio );
         Assert.True( studio.State.ActivePath == "nav.xhtml" && !studio.PositionStatus.Text!.Contains( "Reading" ), studio.PositionStatus.Text! );
         Execute( studio, "current-html" );

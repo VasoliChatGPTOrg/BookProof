@@ -114,7 +114,7 @@ public sealed partial class EditingChecks
     }
 
     // Shared by the list, ordered list and list removal steps of the list workflow: one owner for asking whether the
-    // element with an id lies inside an element of a given name, required by the duplicate-code gate (scripts/check_clones.py);
+    // element with an id lies inside an element of a given name, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static bool InsideElement( XContainer xml, string id, string name ) => GuiListElement( xml, id ).Ancestors().Any( element => element.Name.LocalName == name );
 }

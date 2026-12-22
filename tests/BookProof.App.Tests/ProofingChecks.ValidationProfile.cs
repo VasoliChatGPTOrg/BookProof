@@ -55,9 +55,7 @@ public sealed partial class ProofingChecks
         {
             AllowedElements = ValidationProfile.Set( profile.AllowedElements.Where( tag => tag is not ( HtmlTags.UnorderedList or HtmlTags.Superscript ) ) )
         } );
-        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-        Execute( studio, "view-code" );
-        var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
         var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
         var draft = buffer.Draft;
         editor.TextArea.Focus();

@@ -1,10 +1,3 @@
-using System.Xml.Linq;
-using Avalonia.Automation;
-using Avalonia.LogicalTree;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Proofing.Localization;
-using InputPointer = Avalonia.Input.Pointer;
-
 namespace Vipl.BookProof.App.Tests;
 
 public abstract partial class GuiSuite

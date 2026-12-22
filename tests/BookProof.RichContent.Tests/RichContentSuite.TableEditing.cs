@@ -109,7 +109,7 @@ public sealed partial class RichContentSuite
         result = TableAt( result.Text, "Gamma", TableOperation.HeaderColumn );
         xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         AssertTableHeader( xml, "c", "row" );
-        Assert.True( xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Distinct().Count() == xml.Descendants().Attributes( "id" ).Count() );
+        Assert.Distinct( ElementIds( xml ), StringComparer.Ordinal );
     }
 
     [ Fact( DisplayName = "Unsupported tables last-cell deletion and profile refusal retain source while valid edits share draft history and EPUB export" ) ]

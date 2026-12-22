@@ -299,8 +299,7 @@ public sealed partial class PreparationChecks
         Settle( studio );
         Assert.True( AppliesPlanAsOneStep( studio, "<section id='s'><h2>Title</h2><p id='a'>Alpha</p></section><aside></aside>" ),
             "The plan did not move the elements as one step: " + studio.GlobalStatus.Text );
-        Execute( studio, "undo" );
-        Assert.True( Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );
+        UndoRestoresBookAndCloses( studio, revision, "Undo did not restore the book" );
     }
 
     /// <summary>Applies the shown dry run and says whether the book now holds <paramref name="expected"/> after one history step.</summary>

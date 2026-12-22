@@ -1,15 +1,9 @@
-using System.IO.Compression;
 using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -117,14 +111,12 @@ public sealed partial class ReviewChecks
         var ( studio, list ) = OpenSampleChangeList();
         var count = list.ItemCount;
         var selected = ( TextChange ) list.SelectedItem!;
-        Find<TextBox>( studio, "StudioAfterChange" ).Text = selected.BeforeText;
-        Execute( studio, "apply-next" );
+        ApplyCorrectionAndNext( studio, selected.BeforeText );
         Assert.True( list.ItemCount == count - 1 && list.SelectedIndex == 0 && studio.Session.CanUndo );
         var next = ( TextChange ) list.SelectedItem!;
         var book = studio.Session.Project.After!;
         AppendToDraft( studio, "book.xhtml", "<broken>" );
-        Find<TextBox>( studio, "StudioAfterChange" ).Text = "should not be applied";
-        Execute( studio, "apply-next" );
+        ApplyCorrectionAndNext( studio, "should not be applied" );
         Assert.True( ReferenceEquals( book, studio.Session.Project.After ) && ReferenceEquals( list.SelectedItem, next ) );
         Assert.True( Find<TextBlock>( studio, "StudioStatus" ).Text!.Contains( "draft", StringComparison.OrdinalIgnoreCase ) );
     }
@@ -412,9 +404,7 @@ public sealed partial class ReviewChecks
         Pump( studio.PdfPages.FollowLivePdfAsync() );
         Assert.Equal( 3, studio.Session.Project.PdfPage );
         studio.State.FollowPdf = false;
-        Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 1;
-        Dispatcher.UIThread.RunJobs();
-        Execute( studio, "set-anchor" );
+        AnchorPdfPage( studio, 1 );
         Assert.True( studio.Session.Project.PageMapping.Anchors.Count == 1 && studio.Session.Project.PdfPage == 1 );
         studio.State.FollowPdf = true;
         Pump( studio.PdfPages.FollowLivePdfAsync() );
@@ -434,9 +424,7 @@ public sealed partial class ReviewChecks
         LoadRomanBooks( studio );
         Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
         Assert.Contains( "calibration required", Find<TextBlock>( studio, "StudioPdfMapping" ).Text, StringComparison.Ordinal );
-        Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
-        Dispatcher.UIThread.RunJobs();
-        Execute( studio, "set-anchor" );
+        AnchorPdfPage( studio, 2 );
         Assert.True( studio.Session.Project.PdfPage == 2 && Find<TextBlock>( studio, "StudioPdfMapping" ).Text!.Contains( "calibrated" ) );
     }
 
@@ -546,11 +534,9 @@ public sealed partial class ReviewChecks
         dialog.Close();
 
         var studio = OpenRevision( Sample( "revision.epub" ) );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        studio.SelectParagraph( buffer, 1 );
-        Dispatcher.UIThread.RunJobs();
-        Assert.EndsWith( FormattingText.NoNamedClassSuffix, Find<TextBlock>( studio, "StudioParagraphSelection" ).Text, StringComparison.Ordinal );
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == ControlsText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
+        SelectBookParagraph( studio, 1 );
+        Assert.EndsWith( FormattingText.NoNamedClassSuffix, ParagraphValue( studio, "Selection" ), StringComparison.Ordinal );
+        Assert.True( ParagraphValue( studio, "Font" ) == ControlsText.Inherited && ParagraphValue( studio, "Spacing" ) == "1.5" );
         studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );
         Execute( studio, "modify-style" );
         SelectRibbonPage( studio, StudioRibbonTab.Styles );
@@ -568,8 +554,8 @@ public sealed partial class ReviewChecks
         Assert.True( cards[ 0 ].Bounds.Width == StudioLayout.Number( "StyleGallery.Card.Width", studio ) && viewport.Bounds.Width == StudioLayout.Number( "StyleGallery.Viewport.Width", studio ),
             "Style gallery geometry did not come from the theme" );
         Execute( studio, "select-style:" + BookStyles.BodyId );
-        Assert.False( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( FormattingText.NoNamedClassSuffix, StringComparison.Ordinal ) );
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == heavy.Properties[ CssProperties.FontFamily ] );
+        Assert.False( ParagraphValue( studio, "Selection" )!.Contains( FormattingText.NoNamedClassSuffix, StringComparison.Ordinal ) );
+        Assert.True( ParagraphValue( studio, "Font" ) == heavy.Properties[ CssProperties.FontFamily ] );
         NamedStyle? offered = null;
         studio.DialogAnswers.Style = style =>
         {
@@ -595,7 +581,7 @@ public sealed partial class ReviewChecks
         ClickStyleGalleryCard( studio, "heading-2" );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         Assert.Contains( "bp-heading-2", buffer.Draft, StringComparison.Ordinal );
-        Assert.Equal( "h2", Find<TextBlock>( studio, "StudioParagraphTag" ).Text );
+        Assert.Equal( "h2", ParagraphValue( studio, "Tag" ) );
         var styled = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
         Assert.True( styled is { FontSize: > 18, FontWeight: FontWeight.Bold }, "Design did not render the saved CSS style" );
         SaveLaidOutCapture( studio, "live-home.png" );

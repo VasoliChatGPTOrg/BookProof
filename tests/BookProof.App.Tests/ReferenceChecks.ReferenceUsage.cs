@@ -108,7 +108,8 @@ public sealed partial class ReferenceChecks
         // The request is the project's own library: both records, their places in reading order and the lost place.
         Show( _ => null );
         var usage = offered!;
-        Assert.True( usage is { Citations: 3, NotFound: 1, Used: 2, Unused: 0 } && usage.References.Select( reference => reference.Item ).SequenceEqual( CitationLinkRecords )
+        Assert.True( usage is { Citations: 3, NotFound: 1, Used: 2, Unused: 0 }, $"The usage does not count the project's citations: {usage}" );
+        Assert.True( usage.References.Select( reference => reference.Item ).SequenceEqual( CitationLinkRecords )
             && usage.References[ 0 ].Locations.Select( place => ( place.Item, place.Order ) ).SequenceEqual( [ ( early, 1 ), ( lost, ( int? ) null ) ] )
             && usage.References[ 1 ].Locations.Select( place => ( place.Item, place.Order ) ).SequenceEqual( [ ( also, 1 ), ( late, ( int? ) 2 ) ] ),
             "The used sources are not the project's records with their places and locators" );

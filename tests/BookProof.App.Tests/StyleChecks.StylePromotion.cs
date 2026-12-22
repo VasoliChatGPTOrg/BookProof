@@ -107,7 +107,8 @@ public sealed partial class StyleChecks
         }
 
         var named = BookStyles.Catalog( after ).Single( style => style.Id == BookStyles.BodyId );
-        Assert.True( named.Properties[ CssProperties.FontFamily ] == CssFontFamilies.Monospace && !named.Properties.ContainsKey( CssProperties.Color ), "The dialog promoted an unchecked local color" );
+        Assert.Equal( CssFontFamilies.Monospace, named.Properties[ CssProperties.FontFamily ] );
+        Assert.False( named.Properties.ContainsKey( CssProperties.Color ), "The dialog promoted an unchecked local color" );
         UndoRestoresBook( studio, before, "GUI Undo did not restore the local override markup" );
     }
 

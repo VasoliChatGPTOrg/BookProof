@@ -262,7 +262,7 @@ public sealed partial class PrintChecks
 
     // Shared by the print settings inspector, ribbon field, picker, styled-book and unstyled-session tests: one owner for
     // the condition that the Revision's book.xhtml draft and both books are as they were opened,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static bool PrintSessionUntouched( StudioWindow studio, string draft, Func<bool> booksPreserved ) =>
         studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
@@ -712,7 +712,7 @@ public sealed partial class PrintChecks
 
     // Shared by the print setting dependency, diagnostics, contents fallback (#589) and printed index (#595) tests: one owner for opening the unstyled print session,
     // taking its inspector, entering the Print workspace and running the command that reveals the tested fields,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private ( StudioWindow Studio, Func<bool> Untouched, PrintSettingsPanel Panel ) OpenUnstyledPrintInspector( string revealCommand )
     {

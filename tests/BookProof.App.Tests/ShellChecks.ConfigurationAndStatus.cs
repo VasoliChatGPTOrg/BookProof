@@ -103,7 +103,7 @@ public sealed partial class ShellChecks
         var registry = new FindingsRegistry();
         var runtime = StudioRuntime.Create( configurationDirectory: TempDirectory, configure: services =>
         {
-            Assert.Single( services, service => service.ServiceType == typeof( FindingsRegistry ) );
+            Assert.Single( services.Select( service => service.ServiceType ), typeof( FindingsRegistry ) );
             services.AddSingleton( registry );
         } );
         var window = Track( new StudioWindow( runtime, "edit" ) );
@@ -228,7 +228,7 @@ public sealed partial class ShellChecks
     // 2026-12-15 under #644: the Current HTML caption is read from the catalog of the shared controls, which owns
     // it now; the translated and the fallback text it must show are unchanged.
     [ AvaloniaFact( DisplayName = "UI resources translate Serbian, fall back to neutral English and keep every format template valid" ) ]
-    public void UIResourcesTranslateSerbian()
+    public void UiResourcesTranslateSerbian()
     {
         var previous = CultureInfo.CurrentUICulture;
         try

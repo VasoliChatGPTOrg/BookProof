@@ -17,12 +17,10 @@ public sealed partial class EditingChecks
         {
             AllowedAttributes = ValidationProfile.Set( [] )
         } ) );
-        studio.DialogAnswers.PageMarker = ( _, canSet ) =>
-        {
-            Assert.False( canSet );
-            return Task.FromResult<PageMarkerEdit?>( new( "1", "page-test" ) );
-        };
+        var restricted = new AskedDialog<bool>();
+        studio.DialogAnswers.PageMarker = ( _, canSet ) => restricted.Answer( canSet, new PageMarkerEdit( "1", "page-test" ) );
         RestrictedCommandKeepsDraft( studio, "insert-page", buffer, before, profile );
+        Assert.False( restricted.Request );
         var held = new HeldAnswer<PageMarkerEdit>();
         studio.DialogAnswers.PageMarker = ( _, _ ) => held.Ask();
         var editing = held.Show( studio, "insert-page" );
@@ -58,19 +56,14 @@ public sealed partial class EditingChecks
         var ( studio, original, baseline ) = OpenLinkBooks();
         var before = TextProjection.Build( studio.Session.Project.After!, new() ).Text;
         PlaceLinkBookCaret( studio, mode, 2 );
-        studio.DialogAnswers.PageMarker = ( target, canSet ) =>
-        {
-            Assert.True( !target.Existing && canSet );
-            return Task.FromResult<PageMarkerEdit?>( new( "xvii", "proof-page" ) );
-        };
-        var ( buffer, created, xml ) = ExecuteOnLinkBook( studio, "insert-page" );
+        var inserting = new AskedDialog<( bool Existing, bool CanSet )>();
+        studio.DialogAnswers.PageMarker = ( target, canSet ) => inserting.Answer( ( target.Existing, canSet ), new PageMarkerEdit( "xvii", "proof-page" ) );
+        var ( buffer, created, xml ) = InsertOnLinkBook( studio, "insert-page", inserting );
         Assert.True( GuiListElement( xml, "proof-page" ).Value.Length == 0 && GuiListElement( xml, "a" ).Value == "Alpha bold", studio.GlobalStatus.Text ?? "Page marker did not preserve the word" );
-        studio.DialogAnswers.PageMarker = ( target, _ ) =>
-        {
-            Assert.True( target is { Existing: true, Id: "proof-page", Label: "xvii" } );
-            return Task.FromResult<PageMarkerEdit?>( new( "xviii", "proof-next" ) );
-        };
+        var editing = new AskedDialog<SourcePageMarkerTarget>();
+        studio.DialogAnswers.PageMarker = ( target, _ ) => editing.Answer( target, new PageMarkerEdit( "xviii", "proof-next" ) );
         Execute( studio, "insert-page" );
+        Assert.True( editing.Request is { Existing: true, Id: "proof-page", Label: "xvii" } );
         ( var updated, xml ) = ParsedDraft( buffer );
         Assert.Equal( "xviii", GuiListElement( xml, "proof-next" ).Attribute( "aria-label" )?.Value );
         Assert.True( GuiListElement( xml, "mark" ).Name.LocalName == "strong" && TextProjection.Build( studio.Session.Project.After!, new() ).Text == before );

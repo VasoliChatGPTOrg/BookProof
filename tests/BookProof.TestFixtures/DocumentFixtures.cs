@@ -19,4 +19,6 @@ public abstract class DocumentFixtures
     protected static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
 
     protected static XElement ListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );
+
+    protected static string[] ElementIds( XContainer xml ) => [ .. xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ) ];
 }

@@ -466,7 +466,7 @@ public sealed partial class ShellChecks
         var moved = strip.OverflowGroups.ToArray();
         Assert.True( moved.Length > 0 );
         strip.Measure( Size.Infinity );
-        Assert.True( !button!.IsVisible && strip.OverflowGroups.Count == 0 );
+        Assert.True( !button.IsVisible && strip.OverflowGroups.Count == 0 );
         strip.Measure( narrow );
         Assert.True( button.IsVisible && Math.Abs( strip.DesiredSize.Width - width ) < 1 && strip.OverflowGroups.SequenceEqual( moved ),
             "The second narrow layout forgot the width of More groups" );

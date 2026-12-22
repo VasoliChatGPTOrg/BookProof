@@ -49,7 +49,7 @@ public sealed partial class EditingChecks
                             entries.Take( 8 ).Select( item => $"{item.Key.Index}: {item.Value.GetType().Name}/{item.Value.Tag}" ) ) );
                     var entry = matches[ 0 ];
                     Assert.True( pane.TryGetDesignBlock( entry.Key, out var target ) );
-                    var paragraph = ( EditableDesignParagraph ) target!;
+                    var paragraph = ( EditableDesignParagraph ) target;
                     var host = ( DeferredDesignParagraph ) paragraph.Parent!;
                     pane.ScrollDesignBlock( path, entry.Key.Index, 0 );
                     paragraph.OpenEditor( 7, 3 );

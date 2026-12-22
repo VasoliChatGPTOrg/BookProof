@@ -41,18 +41,10 @@ public sealed partial class EditingChecks
         Assert.True( Look() == original && Untouched(), "Rapid hovering left a preview, a draft or history" );
 
         // Keyboard focus previews as the pointer does; Escape and moving focus away both restore.
-        distinct[ 0 ].Focus();
-        Dispatcher.UIThread.RunJobs();
-        Assert.True( Look() == looks[ distinct[ 0 ] ], "Focusing a card did not preview its design" );
-        distinct[ 0 ].RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Escape
-        } );
+        Assert.True( PreviewsWhenFocused( distinct[ 0 ] ), "Focusing a card did not preview its design" );
+        SendKey( distinct[ 0 ], Key.Escape );
         Assert.True( Look() == original, "Escape did not restore the pane" );
-        distinct[ 1 ].Focus();
-        Dispatcher.UIThread.RunJobs();
-        Assert.True( Look() == looks[ distinct[ 1 ] ], "Focusing the next card did not preview it" );
+        Assert.True( PreviewsWhenFocused( distinct[ 1 ] ), "Focusing the next card did not preview it" );
         studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => !button.Classes.Contains( "studio-design-card" ) && button is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, Focusable: true } ).Focus();
         Dispatcher.UIThread.RunJobs();
         Assert.True( Look() == original && Untouched(), "Moving focus away did not restore the pane" );
@@ -88,6 +80,13 @@ public sealed partial class EditingChecks
         {
             card.RaiseEvent( new PointerEventArgs( enter ? InputElement.PointerEnteredEvent : InputElement.PointerExitedEvent, card, pointer, studio, default, 0, new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None ) );
             Dispatcher.UIThread.RunJobs();
+        }
+
+        bool PreviewsWhenFocused( Button card )
+        {
+            card.Focus();
+            Dispatcher.UIThread.RunJobs();
+            return Look() == looks[ card ];
         }
 
         string Look() => string.Join( "|",

@@ -1,17 +1,9 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using Vipl.BookProof.DocumentNavigation;
-using Vipl.BookProof.Ribbon.Rendering;
 using Path = Avalonia.Controls.Shapes.Path;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -660,7 +652,7 @@ public sealed partial class ShellChecks
     }
 
     [ AvaloniaFact( DisplayName = "Shared UI palette themes primary actions and style errors while preserving author colors preview paper and CSS" ) ]
-    public void SharedUIPaletteThemesPrimaryActions()
+    public void SharedUiPaletteThemesPrimaryActions()
     {
         var ( studio, book ) = OpenEditNavigationRevision();
         var buffer = AppendToDraft( studio, "book.xhtml", "<!-- keep draft -->" );
@@ -712,7 +704,7 @@ public sealed partial class ShellChecks
     }
 
     [ AvaloniaFact( DisplayName = "Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes" ) ]
-    public void SharedUIPaletteReachesDetachedDockingHeaders()
+    public void SharedUiPaletteReachesDetachedDockingHeaders()
     {
         var host = Track( new Window
         {
@@ -751,7 +743,7 @@ public sealed partial class ShellChecks
     }
 
     // Shared by the two shared UI palette tests: one owner for reading the color of a solid brush,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static Color SolidColor( IBrush? brush ) => ( ( ISolidColorBrush ) brush! ).Color;
 

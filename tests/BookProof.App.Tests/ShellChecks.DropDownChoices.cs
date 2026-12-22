@@ -29,9 +29,7 @@ public sealed partial class ShellChecks
     public void ParagraphStylePickedInOpenInspectorDropDownApplies()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        studio.SelectParagraph( buffer, 1 );
-        Dispatcher.UIThread.RunJobs();
+        var buffer = SelectBookParagraph( studio, 1 );
         var inspector = Find<ComboBox>( studio, "StudioInspectorStyle" );
         Assert.True( inspector.IsEnabled, "The Inspector style choice was not available for the selected paragraph" );
         var catalog = inspector.ItemsSource;
@@ -44,7 +42,7 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         PumpCommand( studio );
         Dispatcher.UIThread.RunJobs();
-        Assert.True( !rebuiltWhileOpen && buffer.Draft.Contains( "bp-heading-2", StringComparison.Ordinal ) && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2",
+        Assert.True( !rebuiltWhileOpen && buffer.Draft.Contains( "bp-heading-2", StringComparison.Ordinal ) && ParagraphValue( studio, "Tag" ) == "h2",
             "The style picked in the open drop-down was not applied after the popup closed" );
         Assert.True( inspector.SelectedItem is NamedStyle { Id: "heading-2" }, "The Inspector did not keep the applied style selected" );
     }

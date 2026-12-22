@@ -131,7 +131,7 @@ public sealed partial class ShellChecks
         using ( difference )
         {
             Assert.True( changed is { Status: "pixels", DifferingPixels: 20 } && difference is not null, "A changed region matched its baseline" );
-            Assert.True( difference!.GetPixel( 25, 50 ) == new SKColor( 255, 0, 255 ) && difference.GetPixel( 60, 50 ) != new SKColor( 255, 0, 255 ),
+            Assert.True( difference.GetPixel( 25, 50 ) == new SKColor( 255, 0, 255 ) && difference.GetPixel( 60, 50 ) != new SKColor( 255, 0, 255 ),
                 "The difference image does not mark exactly the changed pixels" );
         }
 

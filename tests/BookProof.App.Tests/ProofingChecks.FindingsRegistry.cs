@@ -254,7 +254,7 @@ public sealed partial class ProofingChecks
         findings.SelectedIndex = 0;
         Execute( studio, "ignore-once" );
         var resolved = studio.Findings.Current( studio.Session, FindingSource.Proofing )!;
-        Assert.True( resolved.Run == proofing!.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
+        Assert.True( resolved.Run == proofing.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
             && findings.ItemCount == 2 && studio.Findings.Counts( studio.Session, FindingSource.Proofing ).Suggestions == 1,
             "Ignoring a finding did not record its resolution in the registry result" );
         // Issue #602: the published proofing result and the shared registry report the same unresolved count.
@@ -363,12 +363,7 @@ public sealed partial class ProofingChecks
         Assert.True( !DoubleTapFinding( studio, list ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ),
             "Double-tapping the empty table opened the selected finding" );
         // Issue #464: modified Enter belongs to the workspace shortcut, not the selected finding.
-        list.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( list, Key.Enter, CommandKeyModifiers );
         Assert.True( ReferenceEquals( studio.ProblemNavigationTask, navigation ), "Modified Enter opened the selected finding" );
         var row = list.ContainerFromIndex( list.SelectedIndex ) ?? throw new CheckFailedException( "The selected finding had no row" );
         DoubleTapFinding( studio, row );

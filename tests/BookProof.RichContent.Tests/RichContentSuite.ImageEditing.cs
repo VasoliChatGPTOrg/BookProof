@@ -65,9 +65,7 @@ public sealed partial class RichContentSuite
         var session = await SourceSession();
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var asset = ImageAsset.Create( "photo.png", Convert.FromBase64String( ImagePng ) );
-        foreach ( var offset in new[] { 5, 1 }
-
-        )
+        foreach ( var offset in new[] { 5, 1 } )
         {
             var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal ) + offset;
             await session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset, ct: TestContext.Current.CancellationToken );
@@ -77,8 +75,7 @@ public sealed partial class RichContentSuite
         Assert.True( book.Resources[ "images/photo.png" ].SequenceEqual( asset.Bytes )
             && book.Resources[ "images/photo-2.png" ].SequenceEqual( asset.Bytes ) );
         var package = ImagePackage( book );
-        var ids = package.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
-        Assert.True( ids.Distinct().Count() == ids.Length );
+        Assert.Distinct( ElementIds( package ), StringComparer.Ordinal );
         Assert.Equal( 2, XDocument.Parse( buffer.Draft ).Descendants().Count( element => element.Name.LocalName == "img" ) );
     }
 

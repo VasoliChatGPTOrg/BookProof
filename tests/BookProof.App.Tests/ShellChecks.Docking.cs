@@ -1,19 +1,6 @@
-using System.Diagnostics;
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
-using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -742,9 +729,7 @@ public sealed partial class ShellChecks
         studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
         Pump( studio.WhenIdleAsync() );
         Assert.True( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
-        var path = Path.Combine( TempDirectory, "closed-document-view.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "closed-document-view.bookproof" );
         Assert.True( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null );
         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
         Pump( studio.RefreshLiveAsync() );

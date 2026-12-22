@@ -134,7 +134,7 @@ public sealed partial class EditingChecks
         XNamespace xhtml = XmlNamespaces.Xhtml;
         var draft = XDocument.Parse( buffer.Draft );
         Assert.Equal( "Љ ново ЊЋЏ", draft.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value );
-        Assert.True( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        Assert.True( CodeShowsDraft( studio, buffer ) );
     }
 
     [ AvaloniaFact( DisplayName = "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break" ) ]
@@ -181,7 +181,7 @@ public sealed partial class EditingChecks
         studio.KeyTextInput( "Body" );
         WaitForUi( () => buffer.Draft.Contains( "</h2><p>Body</p>", StringComparison.Ordinal ) );
         Execute( studio, "view-split" );
-        Assert.True( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        Assert.True( CodeShowsDraft( studio, buffer ) );
     }
 
     [ AvaloniaFact( DisplayName = "Design Backspace and Delete join sibling paragraphs and retain the referenced anchor" ) ]
@@ -205,7 +205,7 @@ public sealed partial class EditingChecks
         KeyStroke( studio, Key.Delete, RawInputModifiers.None, PhysicalKey.Delete, null );
         WaitForUi( () => buffer.Draft.Contains( joined, StringComparison.Ordinal ) );
         Execute( studio, "undo", "redo", "view-split" );
-        Assert.True( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        Assert.True( CodeShowsDraft( studio, buffer ) );
         Assert.True( buffer.Draft.Contains( joined, StringComparison.Ordinal ) && buffer.Draft.Contains( "href=\"#right\"", StringComparison.Ordinal ) );
     }
 
@@ -235,7 +235,7 @@ public sealed partial class EditingChecks
         var merged = XDocument.Parse( buffer.Draft ).Descendants( xhtml + HtmlTags.Paragraph ).Single();
         Assert.True( merged.Value == "Alpha joined Tail" && merged.Descendants( xhtml + HtmlTags.Strong ).Single().Value == "Tail" );
         Execute( studio, "view-split" );
-        Assert.True( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        Assert.True( CodeShowsDraft( studio, buffer ) );
         Execute( studio, "undo" );
         Assert.True( buffer.Draft == before );
     }

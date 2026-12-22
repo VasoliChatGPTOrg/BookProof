@@ -22,7 +22,7 @@ public abstract partial class GuiSuite
     }
 
     // Shared by the workspace and Validation ribbon tests and SelectRibbonPage: one owner for finding a ribbon page by
-    // its kind, required by the duplicate-code gate (scripts/check_clones.py);
+    // its kind, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private protected static TabItem RibbonTab( StudioWindow studio, StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
 
@@ -400,6 +400,14 @@ public abstract partial class GuiSuite
         return editor;
     }
 
+    /// <summary>Activates a source of one side in Code and returns its editor.</summary>
+    private protected static TextEditor OpenInCode( StudioWindow studio, BookSide side, string path )
+    {
+        studio.ActivateBookSource( side, path );
+        Execute( studio, "view-code" );
+        return studio.Views[ side ].Editors[ path ];
+    }
+
     /// <summary>
     /// Switches to Code and returns the Revision editor of the book source with its buffer. A step shared by checks of many
     /// requirements (#675 test duplication); each check states its own provenance.
@@ -430,7 +438,7 @@ public abstract partial class GuiSuite
     }
 
     // Shared by the comparison option and Compare/Edit tab tests: one owner for selecting a range in the Revision editor
-    // of a resource and then focusing it, required by the duplicate-code gate (scripts/check_clones.py);
+    // of a resource and then focusing it, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private protected static void SelectRevisionCode( StudioWindow studio, string path, int start, int length )
     {
@@ -463,6 +471,39 @@ public abstract partial class GuiSuite
         studio.Session.UpdateDraft( buffer, buffer.Draft + suffix );
         return buffer;
     }
+
+    /// <summary>A navigation book in which one document consists of many numbered lines after <paramref name="start"/>.</summary>
+    private protected ( Book Book, string Source ) LongSourceBook( string path, string start, int lines, Func<int, string> line )
+    {
+        var book = NavigationBook();
+        var source = "<html xmlns='http://www.w3.org/1999/xhtml'>" + start + "<body>\n" + string.Join( "\n", Enumerable.Range( 1, lines ).Select( line ) ) + "\n</body></html>";
+        Pump( book.ReplaceDocumentSourceAsync( path, source ) );
+        return ( book, source );
+    }
+
+    /// <summary>Breaks the draft of the Revision's book.xhtml and returns it with the valid source it had.</summary>
+    private protected static ( SourceBuffer Buffer, string Valid ) BreakBookDraft( StudioWindow studio )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var valid = buffer.Draft;
+        studio.Session.UpdateDraft( buffer, "<html><broken>" );
+        return ( buffer, valid );
+    }
+
+    /// <summary>Selects a paragraph of the Revision's book.xhtml, lets the Inspector follow and returns the chapter's draft.</summary>
+    private protected static SourceBuffer SelectBookParagraph( StudioWindow studio, int index )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        studio.SelectParagraph( buffer, index );
+        Dispatcher.UIThread.RunJobs();
+        return buffer;
+    }
+
+    /// <summary>Whether the Code editor of a source shows its draft.</summary>
+    private protected static bool CodeShowsDraft( StudioWindow studio, SourceBuffer buffer ) => studio.Views[ buffer.Side ].Editors[ buffer.Path ].Text == buffer.Draft;
+
+    /// <summary>What the Paragraph Inspector shows for one property of the selection, for example its Alignment.</summary>
+    private protected static string? ParagraphValue( StudioWindow studio, string name ) => Find<TextBlock>( studio, "StudioParagraph" + name ).Text;
 
     // Opens the revision source and replaces its whole draft, usually with text that does not parse. Shared by the find, history
     // and synchronization checks; same duplicate-code gate and owner request as the helpers before OpenRevision.

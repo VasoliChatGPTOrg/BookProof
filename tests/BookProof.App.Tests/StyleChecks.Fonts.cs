@@ -1,4 +1,3 @@
-using System.Xml.Linq;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Vipl.BookProof.Formatting.Localization;

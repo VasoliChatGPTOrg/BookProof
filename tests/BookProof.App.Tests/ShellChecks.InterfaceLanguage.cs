@@ -155,7 +155,7 @@ public sealed partial class ShellChecks
             Execute( translated, "interface-language-english" );
             var english = translated.Successor;
             Assert.True( english is not null, "Choosing English did not hand the workspace back" );
-            Pump( english!.AdoptionTask );
+            Pump( english.AdoptionTask );
             Assert.True( setting.Saved == InterfaceLanguage.English && Home( english ) == UiText.Resources.GetString( nameof( UiText.Home ), CultureInfo.InvariantCulture )
                 && ReferenceEquals( english.Session, session ) && buffer.Draft == draft,
                 "The workspace did not return to English with its draft" );
@@ -217,10 +217,10 @@ public sealed partial class ShellChecks
             foreach ( DictionaryEntry entry in english )
             {
                 var key = ( string ) entry.Key;
-                var text = translated!.GetString( key );
+                var text = translated.GetString( key );
                 Assert.True( text is not null, $"{resources.BaseName}: {key} has no Serbian Cyrillic text" );
-                _ = CompositeFormat.Parse( text! );
-                Assert.True( FormatItems( text! ).SequenceEqual( FormatItems( ( string ) entry.Value! ) ), $"{resources.BaseName}: {key} changed its placeholders: {text}" );
+                _ = CompositeFormat.Parse( text );
+                Assert.True( FormatItems( text ).SequenceEqual( FormatItems( ( string ) entry.Value! ) ), $"{resources.BaseName}: {key} changed its placeholders: {text}" );
                 entries ++;
             }
             Assert.True( entries > 0, $"{resources.BaseName}: the English catalog is empty" );

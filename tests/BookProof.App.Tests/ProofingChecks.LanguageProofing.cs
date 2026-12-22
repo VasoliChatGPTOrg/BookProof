@@ -121,7 +121,7 @@ public sealed partial class ProofingChecks
         Execute( studio, "view-design", "proof-filter-" + commandName, "proof-issue-next" );
         var design = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
         Assert.True( studio.State.Editor == EditorView.Design && design?.Anchor.SourceOffset == finding.Range.Offset );
-        Assert.True( design?.Active.TextOffset - design?.Anchor.TextOffset == original.Length );
+        Assert.True( design.Active.TextOffset - design.Anchor.TextOffset == original.Length );
 
         Execute( studio, "view-code", "proof-issue-reveal" );
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];

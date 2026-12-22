@@ -27,7 +27,7 @@ public sealed partial class EditingChecks
         studio.SelectParagraph( buffer, 1 );
         Execute( studio, "line-spacing:2", "align-right" );
         Dispatcher.UIThread.RunJobs();
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "2" && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "right",
+        Assert.True( ParagraphValue( studio, "Spacing" ) == "2" && ParagraphValue( studio, "Alignment" ) == "right",
             "Line spacing or right alignment was not applied: " + studio.GlobalStatus.Text );
 
         foreach ( var menu in new[]
@@ -38,10 +38,10 @@ public sealed partial class EditingChecks
             Execute( studio, menu );
             var opened = studio.Commands[ menu ].OfType<Button>().Select( button => button.ContextMenu ).FirstOrDefault( context => context?.IsOpen == true );
             Assert.True( opened is { ItemCount: > 1 }, $"The {menu} command did not open its menu" );
-            opened!.Close();
+            opened.Close();
         }
         Execute( studio, "paragraph-tag:h3" );
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h3", "The heading menu's tag command did not retag the paragraph" );
+        Assert.True( ParagraphValue( studio, "Tag" ) == "h3", "The heading menu's tag command did not retag the paragraph" );
 
         var editor = FocusRevisionCode( studio );
         var second = editor.Text.IndexOf( "Second", StringComparison.Ordinal );

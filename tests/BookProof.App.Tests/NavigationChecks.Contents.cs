@@ -27,7 +27,7 @@ public sealed partial class NavigationChecks
     };
 
     // Shared by the Generate TOC and Contents dialog tests: one owner for reading the Revision's navigation document,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static string ContentsSource( StudioWindow studio ) => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
 

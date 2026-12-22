@@ -1,13 +1,4 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -133,23 +124,15 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         var palette = studio.ActiveCommandPalette;
         Assert.True( palette is not null && TopLevel.GetTopLevel( palette ) is Window { IsVisible: true } );
-        palette!.Query.Text = "export";
+        palette.Query.Text = "export";
         Dispatcher.UIThread.RunJobs();
         var result = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "export" );
         Assert.True( result.DisabledReason is not null );
         palette.Results.SelectedItem = result;
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Dispatcher.UIThread.RunJobs();
         Assert.True( ReferenceEquals( studio.ActiveCommandPalette, palette ) && Find<TextBlock>( palette, "CommandHint" ).Text!.Contains( "revision EPUB" ) );
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Escape
-        } );
+        SendKey( palette, Key.Escape );
         Dispatcher.UIThread.RunJobs();
         Assert.True( studio.ActiveCommandPalette is null && !studio.Session.Dirty );
     }
@@ -166,11 +149,7 @@ public sealed partial class ShellChecks
         palette.Query.Text = "footnotes";
         Dispatcher.UIThread.RunJobs();
         palette.Results.SelectedItem = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "compare-notes" );
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Pump( task );
         Assert.True( studio.Session.Project.Options.Scope == TextScope.Footnotes && buffer.Modified && buffer.Draft == draft );
         Execute( studio, "three-way" );
@@ -181,11 +160,7 @@ public sealed partial class ShellChecks
         palette.Query.Text = "inspector";
         Dispatcher.UIThread.RunJobs();
         palette.Results.SelectedIndex = 0;
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Pump( task );
         Assert.True( studio.InspectorHost.IsVisible && studio.State is { ThreeWay: true, InspectorPinned: true } && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 );
         Pump( studio.RefreshLiveAsync() );
@@ -265,9 +240,7 @@ public sealed partial class ShellChecks
         Assert.True( CommandControlsEnabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
         Assert.True( studio.Commands[ "export" ].All( c => c.IsEnabled && c.Classes.Contains( "studio-primary" ) ) );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        var valid = buffer.Draft;
-        studio.Session.UpdateDraft( buffer, "<html><broken>" );
+        var ( buffer, valid ) = BreakBookDraft( studio );
         Assert.True( CommandControlsDisabled( studio, "save" ) && CommandControlsDisabled( studio, "export" ) );
         Assert.True( studio.Commands[ "save" ].All( c => AutomationProperties.GetHelpText( c )?.Contains( "book.xhtml" ) == true ) );
         studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<script>void(0)</script></body>" ) );
@@ -314,12 +287,7 @@ public sealed partial class ShellChecks
                     exports ++;
                     return Task.CompletedTask;
                 };
-        studio.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.S,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( studio, Key.S, CommandKeyModifiers );
         Pump( studio.WhenIdleAsync() );
         Assert.True( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Code } && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "wrong" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin );
         Assert.True( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && studio.GlobalStatus.Text!.Contains( "No files were written" ) && studio.GlobalStatus.Text.Contains( "second.xhtml" ) );
@@ -531,7 +499,7 @@ public sealed partial class ShellChecks
                 Pump( studio.RefreshLiveAsync() );
                 studio.Session.MarkSaved();
                 var tree = Find<TreeView>( studio, "StudioBookTree" );
-                SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, Path: "second.xhtml", ElementId: "target-heading" } );
+                SelectTreeHeading( tree, BookSide.Revision, "second.xhtml", "target-heading" );
                 studio.UpdateLayout();
                 Assert.True( studio.State.ActivePath == "second.xhtml" && studio.State.Scope == scope && studio.State.Flow == flow && studio.State.Editor == EditorView.Design );
                 var target = DesignBlockAt( studio, "second.xhtml", "target-heading" );
@@ -566,7 +534,7 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
         editor.CaretOffset = 3;
-        SelectTreeHeading( tree, location => location is { Path: "second.xhtml", ElementId: "target-heading" } );
+        SelectTreeHeading( tree, BookSide.Revision, "second.xhtml", "target-heading" );
         Assert.True( editor is { Text: "<html><broken>", CaretOffset: 3 } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && studio.GlobalStatus.Text!.Contains( "invalid source draft" ) );
     }
 
@@ -601,13 +569,13 @@ public sealed partial class ShellChecks
         Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
         Pump( studio.LoadBookAsync( BookSide.Original, book ) );
         var tree = Find<TreeView>( studio, "StudioBookTree" );
-        SelectTreeHeading( tree, location => location is { Side: BookSide.Original, Path: "second.xhtml", ElementId: "inline-anchor" } );
+        SelectTreeHeading( tree, BookSide.Original, "second.xhtml", "inline-anchor" );
         studio.UpdateLayout();
         Assert.True( studio.State is { ActiveSide: BookSide.Original, ActivePath: "second.xhtml" } && studio.Session.Open( BookSide.Original, "second.xhtml" ).ReadOnly );
         Assert.True( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.ElementId == "inline-anchor" && Preserved( book, bytes ) );
         studio.State.Scope = BookViewScope.EntireEpub;
         Pump( studio.RefreshLiveAsync() );
-        SelectTreeHeading( tree, location => location is { Side: BookSide.Revision, Path: "nav.xhtml", ElementId: "toc-heading" } );
+        SelectTreeHeading( tree, BookSide.Revision, "nav.xhtml", "toc-heading" );
         studio.UpdateLayout();
         Assert.True( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "nav.xhtml", Scope: BookViewScope.EntireEpub } && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );
     }

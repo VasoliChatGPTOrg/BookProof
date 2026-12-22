@@ -133,7 +133,7 @@ public sealed partial class ShellChecks
 
     // #647 and #432. A feature supplies a workspace without writing the person's library or extending WorkspaceKind.
     [ AvaloniaFact( DisplayName = "An installed workspace template opens by exact ID without an import" ) ]
-    public void InstalledWorkspaceTemplateOpensByExactIDWithoutImport()
+    public void InstalledWorkspaceTemplateOpensByExactIdWithoutImport()
     {
         CustomWorkspace template = new( "proof-desk", "Proof desk", WorkspaceKind.Edit, [ StudioRibbonTab.Proofing, StudioRibbonTab.View ],
             [], nameof( StudioRibbonTab.Proofing ), [], EditingArrangement.Editing, WorkspaceLayoutKind.Edit, null );

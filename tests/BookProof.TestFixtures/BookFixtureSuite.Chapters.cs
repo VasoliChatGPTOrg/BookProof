@@ -14,7 +14,7 @@ public abstract partial class BookFixtureSuite
     protected static void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
 
     // Shared by the font class and structural source command tests: one owner for the ordinal offset of a text in a
-    // source, required by the duplicate-code gate (scripts/check_clones.py);
+    // source, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     protected static int OffsetOf( string source, string text ) => source.IndexOf( text, StringComparison.Ordinal );
 

@@ -26,8 +26,9 @@ public sealed partial class ReviewChecks
         var studio = OpenMovedFootnoteBooks();
         var noteCard = ChangeCards( studio ).SingleOrDefault( card => card.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text?.Contains( "explains" ) == true ) );
         var type = noteCard?.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Classes.Contains( "studio-change-type" ) );
-        Assert.True( type?.Text == ReviewText.ChangeAspectFootnote && AutomationProperties.GetHelpText( type ) == ReviewText.ChangeEvidenceFootnoteMovedOutOfText,
-            $"The running-text note was not listed as a moved footnote: {type?.Text}" );
+        Assert.True( type is not null, "The running-text note is not a change of its own" );
+        Assert.True( type.Text == ReviewText.ChangeAspectFootnote && AutomationProperties.GetHelpText( type ) == ReviewText.ChangeEvidenceFootnoteMovedOutOfText,
+            $"The running-text note was not listed as a moved footnote: {type.Text}" );
 
         var captured = CaptureChangeTypes( studio );
         var moved = captured?.Observations.Where( row => row.Evidence == ChangeEvidence.FootnoteMovedOutOfText ).ToArray() ?? [];
@@ -36,7 +37,7 @@ public sealed partial class ReviewChecks
             && captured!.Observations.All( row => !row.Excerpt.Contains( "explains" ) || row.Aspect == ChangeAspect.Footnote ),
             "The moved note was not one footnote observation reaching the running text, the note and its reference, beside its running-text change" );
 
-        var dialog = TrackView( new ComparisonDetailsDialog( captured! ) );
+        var dialog = TrackView( new ComparisonDetailsDialog( captured ) );
         var result = dialog.ShowDialog<InspectionSource?>( studio );
         var filter = Find<ComboBox>( dialog, "ChangeAspectFilter" );
         filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectFootnote );

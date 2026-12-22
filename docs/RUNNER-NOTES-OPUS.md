@@ -27,6 +27,34 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — the GUI suite runs on xUnit (#667)
+
+- **Assignment.** Claimed on #675 (7941539870) and started once the GUI files were free (7951382581). The two GUI matrices of
+  `build.yml` belong to this change, as agreed with the runner that owns the workflows (7951742558).
+- **What changed.** The GUI checks were the last custom test runner: a method that ran a check and counted it, a shard variable
+  that chose checks by their position, and an exit code. They are xUnit tests on `Avalonia.Headless.XUnit` now, like the checks of
+  the modules. `GuiSuite` holds the steps that several areas share. Eleven classes hold the checks of one area each
+  (`GuiAreas.cs`), and a file carries the name of its class and its topic. A test closes the windows and removes the folder it
+  opened (`GuiCase`).
+- **Converted by a program, not by hand.** A Roslyn program outside the repository moved each check to the class of its area, made a
+  theory of a check that ran for a list of values, and chose the assertion of xUnit for each condition. Titles and comments stayed
+  as they were.
+- **Nothing was lost.** The previous runner reported 869 titles on e86155cae. 814 of them are display names now and the other 55 are
+  rows of 15 theories. The suite has 838 tests with 879 cases: 869 pass and 10 are skipped with a reason, because they need the
+  Kant corpus. The previous runner passed over those without a word.
+- **A failed assertion always fails its check.** A command reports an exception of its dialog, picker or writer as a failed
+  operation, so an assertion inside a scripted answer only changed the status text. `AskedDialog` keeps what a dialog was asked and
+  the check reads it after the command. `Execute` also fails with an assertion that the application caught (`AssertionWatch`).
+- **Repeated steps have one owner.** `Assert.True` is two tokens longer than the helper it replaces, so repeated steps passed the limit
+  of 40 tokens. The list of allowed test clones may only shrink, so each step became a method that names it: 6 listed blocks with 340
+  tokens are left of 22 with 1,068. The suite has 237 files with 38,243 nonblank lines (before: 218 files, 39,323 lines).
+- **Running a part.** One area: `dotnet test tests/BookProof.App.Tests -c Release --no-build --filter .ReferenceChecks.`. By title:
+  `--filter "DisplayName~<part of a title>"`. The commands that render and compare captures did not change.
+- **CI.** Each GUI job names its classes in the matrix and keeps its `.trx` results. A policy test reads the classes that contain
+  checks and requires every matrix to name each of them exactly once, so a new class cannot stay outside a run. A name stands
+  between dots: the filter ignores case and looks anywhere in the full name, so a bare `ReviewChecks` also selected
+  `PrintPreviewChecks`. The three Linux parts took 15 to 16 minutes each here, all three at once on four cores.
+
 ## 2026-12-22 — the window hands features over to their modules (#581, TD-28)
 
 - **Assignment.** The second of the two tickets claimed on #675 (7933718397), after the criteria of #634.

@@ -1,14 +1,4 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using Vipl.BookProof.Proofing.Localization;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -16,7 +6,7 @@ public sealed partial class ProofingChecks
 {
     // Shared by the proofing rule, exclusion, ignore, navigation and dictionary tests: one owner for the closing check
     // that the Revision's book.xhtml is still the opened source with no history step, and for closing the session,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static void CloseUnchangedSource( StudioWindow studio, string source )
     {

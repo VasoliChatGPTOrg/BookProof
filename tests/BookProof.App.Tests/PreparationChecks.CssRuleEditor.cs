@@ -47,8 +47,7 @@ public sealed partial class PreparationChecks
             "the rules" );
         var steps = studio.Session.HistoryCount;
         ( dialog, command ) = OpenViewDialog<CssRulesDialog>( studio, "print-css-rules" );
-        Assert.True( RuleRows( dialog ).SequenceEqual( [ "1. Pasusi" ] ) && Find<TextBox>( dialog, "CssRuleOperations" ).Text == "text-align: right; text-indent: 0",
-            "The editor did not start from the kept rules" );
+        CheckKeptRule( dialog, "1. Pasusi", "CssRuleOperations", "text-align: right; text-indent: 0" );
         RunTransformDryRun( dialog );
         Assert.True( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.CssRulesDryRunSummary, 6, 3, 2, 0 ),
             "A profile that permits inline styles still warns that Apply will be refused" );

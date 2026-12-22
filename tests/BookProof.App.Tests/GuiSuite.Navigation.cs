@@ -1,13 +1,4 @@
-using System.Globalization;
-using System.Text;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.EpubNavigation;
-using Vipl.BookProof.EpubNavigation.Localization;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 

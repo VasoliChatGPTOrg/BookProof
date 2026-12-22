@@ -1,17 +1,13 @@
 using System.Globalization;
-using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -44,6 +40,15 @@ public sealed partial class ShellChecks
         var studio = OpenRevision( NavigationBook() );
         Execute( studio, "view-code" );
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
+    /// <summary>Answers the language dialog of a command with a tag and returns the target it was opened for.</summary>
+    private static SourceLanguageTarget SetLanguageTag( StudioWindow studio, string command, string tag )
+    {
+        var asked = new AskedDialog<SourceLanguageTarget>();
+        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, tag ) );
+        Execute( studio, command );
+        return asked.Request;
     }
 
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
@@ -109,12 +114,7 @@ public sealed partial class ShellChecks
         SelectBackward( editor, "😀" );
         editor.TextArea.Focus();
         var culture = CultureInfo.CurrentUICulture;
-        studio.DialogAnswers.Language = target =>
-                {
-                    Assert.True( target is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "SR-latn" ) );
-                };
-        Execute( studio, "element-language" );
+        Assert.True( SetLanguageTag( studio, "element-language", "SR-latn" ) is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
         var changed = source.Replace( "<span id='s'>", "<span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">" );
         Assert.True( buffer.Draft == changed && editor.SelectedText == "😀" && editor.CaretOffset == editor.SelectionStart && other.Draft == pending && other.Error is not null, "Language edit lost the exact source target, reverse selection or unrelated draft" );
         Assert.True( book.Resources[ book.PackagePath! ].SequenceEqual( package ) && Preserved( original, bytes ) && ReferenceEquals( culture, CultureInfo.CurrentUICulture ) );
@@ -137,26 +137,15 @@ public sealed partial class ShellChecks
         var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         var source = buffer.Draft;
         var otherSource = other.Draft;
-        studio.DialogAnswers.Language = target =>
-                {
-                    Assert.True( target is { Document: true, LocalName: "html" } );
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-CYRL-rs" ) );
-                };
-        Execute( studio, "document-language" );
+        Assert.True( SetLanguageTag( studio, "document-language", "sr-CYRL-rs" ) is { Document: true, LocalName: "html" } );
         var xml = XDocument.Parse( buffer.Draft );
         Assert.True( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
         studio.SelectParagraph( buffer, 0 );
-        SourceLanguageTarget? selectedTarget = null;
-        studio.DialogAnswers.Language = target =>
-                {
-                    selectedTarget = target;
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "en-GB" ) );
-                };
-        Execute( studio, "element-language" );
+        var selectedTarget = SetLanguageTag( studio, "element-language", "en-GB" );
         using ( var model = new DesignDocument( buffer.Draft ) )
         {
             Assert.True( selectedTarget is { Document: false, LocalName: "h1", InheritedLanguage: "sr-Cyrl-RS" } && model.Blocks[ 0 ].GetAttribute( "lang" ) == "en-GB" && model.Blocks[ 0 ].GetAttribute( "xml:lang" ) == "en-GB",
-                $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selectedTarget?.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
+                $"{studio.GlobalStatus.Text}; target={selectedTarget.Name}, inherited={selectedTarget.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
         }
         studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Unknown ) );
         Execute( studio, "element-language" );
@@ -188,9 +177,7 @@ public sealed partial class ShellChecks
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
         foreach ( var change in new[] { "caret", "profile", "source", "resource" } )
         {
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
             editor.Text = source;
             editor.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
             var pending = new TaskCompletionSource<LanguageSetting?>();
@@ -224,9 +211,7 @@ public sealed partial class ShellChecks
             Pump( editing );
             Assert.True( buffer.Draft == expected && studio.GlobalStatus.Text!.Contains( "changed" ), change );
         }
-        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-        Execute( studio, "view-code" );
-        var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        var active = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
         active.Text = source;
         active.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
         studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( null );
@@ -364,9 +349,7 @@ public sealed partial class ShellChecks
         Assert.True( original.Documents.Single().Dom.QuerySelector( "script[src]" ) is not null && original.Documents.Single().Dom.Body!.GetAttribute( "onload" ) is not null, "Remote-resource fixture was not loaded" );
         var baseline = Snapshot( original );
         var studio = OpenBooks( original, revision );
-        studio.ActivateBookSource( BookSide.Original, "local-network-probe.html" );
-        Execute( studio, "view-code" );
-        var originalEditor = studio.Views[ BookSide.Original ].Editors[ "local-network-probe.html" ];
+        var originalEditor = OpenInCode( studio, BookSide.Original, "local-network-probe.html" );
         Pump( studio.CodeView.Tools[ originalEditor ].Features.UpdateNow() );
         Assert.True( studio.CodeView.Tools[ originalEditor ].Features.HasCurrentAnalysis, "XML source analysis must ignore the external DTD without fetching it" );
         studio.State.ViewFor( BookSide.Original, "local-network-probe.html" ).Editor = EditorView.Design;
@@ -472,7 +455,7 @@ public sealed partial class ShellChecks
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
-                frame!.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
+                frame.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
             }
             var margin = editor.TextArea.LeftMargins.OfType<FoldingMargin>().Single();
             Assert.True( ( ( ISolidColorBrush ) margin.FoldingMarkerBrush ).Color == ( ( ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Muted" )! ).Color );
@@ -582,9 +565,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Source layout guides clip to the physical viewport inside an unbounded whole EPUB source stack" ) ]
     public void SourceLayoutGuidesClipToPhysicalViewport()
     {
-        var book = NavigationBook();
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'>\n<head><title>Guides</title></head>\n<body>\n" + string.Join( "\n", Enumerable.Range( 1, 500 ).Select( index => $"    <p>Indented source line {index}</p>" ) ) + "\n</body></html>";
-        Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
+        var ( book, source ) = LongSourceBook( "second.xhtml", "\n<head><title>Guides</title></head>\n", 500, index => $"    <p>Indented source line {index}</p>" );
         var studio = OpenRevision( book );
         studio.State.Scope = BookViewScope.EntireEpub;
         studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).SourceIndentationGuides = true;
@@ -625,9 +606,7 @@ public sealed partial class ShellChecks
                 File.WriteAllBytes( pdfPath, pdf );
                 Pump( studio.LoadLivePdfAsync( pdf, "scan.pdf", sourcePath: pdfPath ) );
             }
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+            var editor = OpenInCode( studio, BookSide.Revision, "second.xhtml" );
             editor.Text = editor.Text.Replace( "Paragraph 0:", "Portable correction:" );
             var text = editor.Text;
             editor.Select( 30, 7 );
@@ -731,7 +710,7 @@ public sealed partial class ShellChecks
 
         // Shared by the version and field candidates of this test: one owner for loading the rewritten candidate and
         // checking that it was refused for the expected reason before any prompt, with the session, editor, draft,
-        // selection and file untouched, required by the duplicate-code gate (scripts/check_clones.py);
+        // selection and file untouched, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
         // owner request 2026-12-06 to refactor instead of extending the test clone list.
         void CheckCandidateRejected( string expectedMessagePart )
         {
