@@ -12,6 +12,7 @@ using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Shell.Localization;
+using Vipl.BookProof.Shell.Panels;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
@@ -320,6 +321,38 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.True( WorkspacePanelLayout.SinglePanel( false, false, false, DockRegion.Bottom ) == ( false, true, true ) );
         Assert.True( WorkspacePanelLayout.SinglePanel( true, false, true, DockRegion.Left ) == ( true, false, true ) );
         Assert.True( WorkspacePanelLayout.SinglePanel( true, true, true, null ) == ( true, true, false ) );
+    }
+
+    // #573, criterion 3. The tools below the document leave their height to the typing above the on-screen keyboard. They stay open at their
+    // height, take no key while nobody sees them, and answer a command that asks for one of them.
+    [ AvaloniaFact( DisplayName = "Folded bottom tools stay open at their height and unfold when a command asks for one" ) ]
+    public void FoldsBottomTools()
+    {
+        IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
+        Application.Current!.Styles.AddRange( themes );
+        try
+        {
+            Grid body = new()
+            {
+                ColumnDefinitions = new( "200,5,*,5,200" )
+            };
+            DocumentSurface document = new( new NameScope(), body );
+            StackPanel tools = new();
+            document.Bottom.Content = tools;
+            WorkspacePanelLayout panels = new( body, document, new Border(), new Border(), body );
+            panels.SetBottom( true, 240 );
+            panels.BottomFolded = true;
+            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
+            var row = document.Root.RowDefinitions[ DocumentSurface.DocumentToolRow ];
+            Assert.True( row is { Height.Value: 240, MaxHeight: 0 } && document.Bottom.IsVisible && !tools.IsVisible && !panels.BottomShown );
+            panels.ShowBottom( null );
+            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
+            Assert.True( row.Height.Value is 240 && double.IsPositiveInfinity( row.MaxHeight ) && tools.IsVisible && panels is { BottomFolded: false, BottomShown: true } );
+        }
+        finally
+        {
+            Application.Current.Styles.RemoveAll( themes );
+        }
     }
 
     // #651 moves the tab-strip, hidden-region and insertion checks from GuiSuite.Docking (850b1229)

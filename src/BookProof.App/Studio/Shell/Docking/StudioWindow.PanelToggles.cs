@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         {
             DockRegion.Left => LeftHost.IsVisible,
             DockRegion.Right => InspectorHost.IsVisible,
-            _ => BottomHost.IsVisible
+            _ => _panels.BottomShown
         };
     }
 

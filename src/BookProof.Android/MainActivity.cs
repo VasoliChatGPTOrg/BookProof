@@ -24,7 +24,8 @@ public sealed class AndroidApp : AvaloniaAndroidApplication<BookProofApp>
 [ Activity( Label = "BookProof",
     Theme = "@style/Theme.AppCompat.Light.NoActionBar",
     MainLauncher = true,
-    WindowSoftInputMode = global::Android.Views.SoftInput.AdjustResize,
+    // The view itself makes room for the keyboard. A view that the system resizes as well would lose the height twice and turn a tablet into a phone (#573).
+    WindowSoftInputMode = global::Android.Views.SoftInput.AdjustNothing,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden ) ]
 public sealed class MainActivity : AvaloniaMainActivity
 {

@@ -240,9 +240,11 @@
   <Style Selector="Grid.studio-ribbon-compact ScrollViewer.studio-style-gallery-viewport">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleGallery.Compact.Width}" />
   </Style>
+  <!-- The arrows of folded groups stand on one line, whether a caption takes one line or two. -->
   <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
     <Setter Property="Padding" Value="1" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
   </Style>
 </Styles>

@@ -90,7 +90,8 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
     {
         autoscroll.Stop();
         drag.Reset();
-        if ( !args.GetCurrentPoint( drag.Scroll ).Properties.IsLeftButtonPressed ||
+        // A finger scrolls the text, which takes the pointer away without a release.
+        if ( args.Pointer.Type != PointerType.Mouse || !args.GetCurrentPoint( drag.Scroll ).Properties.IsLeftButtonPressed ||
             args.KeyModifiers is not ( KeyModifiers.None or KeyModifiers.Shift ) )
             return;
         var position = args.GetPosition( drag.Scroll );

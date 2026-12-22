@@ -273,7 +273,14 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
             host.Linked.CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, caret, element.TextContent.Length );
         };
-        display.AddHandler( InputElement.PointerPressedEvent, ( _, _ ) => ActivateDesignParagraph( buffer, blockIndex ), RoutingStrategies.Tunnel, true );
+        // The press of a finger may begin a scroll, which changes no selection; its tap gives the paragraph the focus.
+        display.AddHandler( InputElement.PointerPressedEvent, ( _, args ) =>
+        {
+            if ( args.Pointer.Type == PointerType.Mouse )
+            {
+                ActivateDesignParagraph( buffer, blockIndex );
+            }
+        }, RoutingStrategies.Tunnel, true );
         host.AttachDraftHistory( display, buffer, EditorView.Design );
         if ( buffer.ReadOnly )
         {
@@ -287,6 +294,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
     {
         var buffer = document.Buffer;
         var edit = new DesignParagraphTextBox( element, display, renderer.UsesUniformTypography );
+        AutomationProperties.SetName( edit, DocumentSurfacesText.DesignParagraphText );
         host.AttachDraftHistory( edit, buffer, EditorView.Design );
         if ( element.LocalName != HtmlTags.Preformatted )
         {

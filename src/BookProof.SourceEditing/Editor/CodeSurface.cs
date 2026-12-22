@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
@@ -123,17 +124,22 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
 
     private static string SideCaption( BookSide side ) => side == BookSide.Original ? ControlsText.Original : ControlsText.Revision;
 
-    internal static NativeCodeEditor CreateEditor( SourceBuffer buffer, DocumentViewState state ) => new()
+    internal static NativeCodeEditor CreateEditor( SourceBuffer buffer, DocumentViewState state )
     {
-        Text = buffer.Draft,
-        IsReadOnly = buffer.ReadOnly,
-        ShowLineNumbers = true,
-        FontFamily = Mono,
-        FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
-        Classes = { StudioClasses.CodeSurface },
-        Tag = new DocumentLocation( buffer.Side, buffer.Path ),
-        WordWrap = false
-    };
+        var editor = new NativeCodeEditor
+        {
+            Text = buffer.Draft,
+            IsReadOnly = buffer.ReadOnly,
+            ShowLineNumbers = true,
+            FontFamily = Mono,
+            FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
+            Classes = { StudioClasses.CodeSurface },
+            Tag = new DocumentLocation( buffer.Side, buffer.Path ),
+            WordWrap = false
+        };
+        SourceTouchSelection.Attach( editor.TextArea );
+        return editor;
+    }
 
     public Control Render( SourceBuffer buffer )
     {
@@ -226,11 +232,25 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
             return;
         e.Handled = true;
         var caretLineRequest = e.TargetRect is { Width: 0, Height: 1 };
-        if ( !caretLineRequest || !source.TextArea.IsKeyboardFocusWithin )
-            return;
-        var textView = source.TextArea.TextView;
-        var caret = textView.GetVisualPosition( source.TextArea.Caret.Position, VisualYPosition.LineTop ) - textView.ScrollOffset;
+        if ( caretLineRequest && source.TextArea.IsKeyboardFocusWithin )
+        {
+            RevealCaret( source.TextArea );
+        }
+    }
+
+    /// <summary>Scrolls the outer viewport, which can stack the editors of a book, to the caret of one of them.</summary>
+    private static void RevealCaret( TextArea area )
+    {
+        var textView = area.TextView;
+        var caret = textView.GetVisualPosition( area.Caret.Position, VisualYPosition.LineTop ) - textView.ScrollOffset;
         textView.BringIntoView( new Rect( caret.X, caret.Y, 1, textView.DefaultLineHeight ) );
+    }
+
+    /// <summary>Scrolls an editor and the viewport around it until its caret shows.</summary>
+    public static void ShowCaret( TextArea area )
+    {
+        area.Caret.BringCaretToView();
+        RevealCaret( area );
     }
 
     /// <summary>Keeps the Code surface and its draft equal in both directions and publishes the selection after either changes.</summary>

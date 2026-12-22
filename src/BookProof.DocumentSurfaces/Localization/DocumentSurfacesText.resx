@@ -27,6 +27,9 @@
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
   </data>
+  <data name="DesignParagraphText" xml:space="preserve">
+    <value>Text of the paragraph</value>
+  </data>
   <data name="DirectFormattingRanges" xml:space="preserve">
     <value>{0} direct formatting ranges</value>
   </data>

@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Presenters;
+using Avalonia.Input;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Utilities;
 using Avalonia.VisualTree;
@@ -25,6 +26,9 @@ public sealed partial class DesignParagraphTextBox : TextBox
     private static IReadOnlyList<DesignInlineSpan> NoInlineStyles => [];
 
     private readonly bool _uniformTypography;
+
+    /// <summary>Whether a finger holds a word of the text. Moving it then selects further.</summary>
+    private bool _wordHeld;
 
     protected override Type StyleKeyOverride => typeof( TextBox );
 
@@ -59,6 +63,30 @@ public sealed partial class DesignParagraphTextBox : TextBox
         TextWrapping = display.TextWrapping;
         LineHeight = display.LineHeight;
         Guides = ( display as DesignTextBlock )?.Guides;
+    }
+
+    protected override void OnHolding( HoldingRoutedEventArgs e )
+    {
+        base.OnHolding( e );
+        _wordHeld = e.HoldingState != HoldingState.Completed;
+    }
+
+    /// <summary>
+    /// A finger that moves over the text scrolls the document, or nobody could scroll past a paragraph that fills a phone (#573). The text box would drag its
+    /// caret along, which has a handle for that.
+    /// </summary>
+    protected override void OnPointerMoved( PointerEventArgs e )
+    {
+        if ( _wordHeld || e.Pointer.Type == PointerType.Mouse )
+        {
+            base.OnPointerMoved( e );
+        }
+    }
+
+    protected override void OnPointerReleased( PointerReleasedEventArgs e )
+    {
+        base.OnPointerReleased( e );
+        _wordHeld = false;
     }
 
     public void RefreshInlineStyles( IElement element )
