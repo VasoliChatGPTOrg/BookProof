@@ -1,6 +1,6 @@
-using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 using Avalonia.Input;
 using Vipl.BookProof.Shell;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
 
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
 
     private void CaptureToolDockState()
     {
-        CaptureFloatingDocumentBounds();
+        FloatingDocument.CaptureBounds();
         if ( ToolDock is not null && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed )
         {
             State.Docking = ToolDock.CaptureProjectState();

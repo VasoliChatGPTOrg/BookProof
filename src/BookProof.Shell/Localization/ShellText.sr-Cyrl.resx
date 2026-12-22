@@ -952,4 +952,7 @@
   <data name="CustomizeRibbonCommand" xml:space="preserve">
     <value>Прилагоди радни простор и траку…</value>
   </data>
+  <data name="PendingDraftListChanged" xml:space="preserve">
+    <value>Нацрти су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
+  </data>
 </root>

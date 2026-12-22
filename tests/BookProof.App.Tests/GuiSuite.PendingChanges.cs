@@ -120,7 +120,7 @@ internal sealed partial class GuiSuite
             var newer = buffer.Draft;
             answer.SetResult( new( PendingDraftAction.ApplyAll ) );
             Pump( showing );
-            Check( buffer.Draft == newer && buffer.Modified && studio.GlobalStatus.Text == UiText.PendingDraftListChanged );
+            Check( buffer.Draft == newer && buffer.Modified && studio.GlobalStatus.Text == ShellText.PendingDraftListChanged );
         } );
 
         Test( "The native pending overview explains Apply separately from Save disables invalid bulk application and exposes accessible themed rows",

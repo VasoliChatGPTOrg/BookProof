@@ -1,3 +1,4 @@
+using Vipl.BookProof.Proofing.Localization;
 using InputPointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;
@@ -341,7 +342,7 @@ internal sealed partial class GuiSuite
             // Issue #602: the published proofing result and the shared registry report the same unresolved count.
             Check( resolved.Counts == studio.Findings.Counts( studio.Session, FindingSource.Proofing ) );
             findings.SelectedIndex = 0;
-            Check( studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved, "The resolved registry finding was still offered for correction" );
+            Check( studio.CommandUnavailable( "replace-proof-issue" ) == ProofingText.ProofingFindingResolved, "The resolved registry finding was still offered for correction" );
             studio.CloseTestSession();
 
             var audit = OpenRevisionSource( AuditedSource );

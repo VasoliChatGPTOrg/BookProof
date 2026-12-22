@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
     private void ClearLiveResults()
     {
-        if ( ProofingChecks.Live )
+        if ( ReviewIssues.Results.Live )
         {
             ClearProofingQueue();
         }
@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
     private void StopLiveProofing()
     {
         _liveProofing.Cancel();
-        if ( !ProofingChecks.Live )
+        if ( !ReviewIssues.Results.Live )
             return;
         ClearProofingQueue();
     }
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
     private void UpdateLiveProofingStatus( int visible )
     {
         _correction.ProofingStatus.IsVisible = State.Proofing.Live;
-        _correction.ProofingStatus.Text = ActiveBuffer?.Error is not null ? UiText.LiveProofingInvalidDraft
-            : CurrentProofingQueue is not null ? UiText.Format( ProofingText.ProofingRunCount, visible ) : UiText.LiveProofingWaiting;
+        _correction.ProofingStatus.Text = ActiveBuffer?.Error is not null ? ProofingText.LiveProofingInvalidDraft
+            : CurrentProofingQueue is not null ? UiText.Format( ProofingText.ProofingRunCount, visible ) : ProofingText.LiveProofingWaiting;
     }
 }

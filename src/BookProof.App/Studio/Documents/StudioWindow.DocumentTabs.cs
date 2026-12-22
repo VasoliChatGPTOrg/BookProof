@@ -47,8 +47,6 @@ public sealed partial class StudioWindow
 
         public void UpdateBookTabStates() => Window.UpdateBookTabStates();
 
-        public Task RefreshAfterStructureChangeAsync() => Window.RefreshAfterStructureChangeAsync();
-
         public Task SaveLiveAsync() => Window.SaveLiveAsync();
 
         public void StopLiveProofing() => Window.StopLiveProofing();

@@ -7,10 +7,6 @@ public sealed partial class StudioWindow
     private ProofingCommands ProofingTools => field ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
         () => CurrentProofingQueue is not null, ReviewIssues.HasSelection, UiText.Lookup );
 
-    private ProofingResults ProofingChecks => ReviewIssues.Results;
-
-    private ProofingDiagnostic? ActiveProofingIssue => ReviewIssues.Active;
-
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
     private ProofingQueue? CurrentProofingQueue => ReviewIssues.Queue;
@@ -18,7 +14,7 @@ public sealed partial class StudioWindow
     private void RegisterProofingNavigation() => ProofingTools.Register( _commandRouter, ReviewIssues.ShowAsync, ReviewIssues.MoveAsync,
         ReviewIssues.RevealSelectedAsync, ReviewIssues.RefreshFilters );
 
-    private ProofingReview ReviewIssues => field ??= new( new ProofingReviewHost( this ), Findings, _runtime.SpellingDictionaries );
+    private ProofingReview ReviewIssues => field ??= new( new ProofingReviewHost( this ), _proofingScopes, Findings, _runtime.SpellingDictionaries );
 
     private sealed class ProofingReviewHost( StudioWindow window ) : FeatureHost( window ), IProofingReviewHost
     {
@@ -28,11 +24,31 @@ public sealed partial class StudioWindow
 
         public string? WorkspaceId => Window.CustomTabs.Workspace?.Id;
 
-        public string IgnoreAllTitle => UiText.RibbonIgnoreAll;
+        public FindingTarget Target => new( State.ActiveSide, PdfFocused );
 
-        public bool Known( ProofingDiagnostic finding ) => Window.IsKnownProofingTerm( finding );
+        public bool Known( ProofingDiagnostic finding ) => State.ProjectDictionary.Any( term => term.Accepts( finding ) ) ||
+            Window._runtime.PersonalDictionary.Current.Any( term => term.Accepts( finding ) );
+
+        public ProofingRange CaptureSelection()
+        {
+            var selection = Window.Selections.Capture();
+            return new( selection.Range.Anchor, selection.Range.Active, () => Window.ContentEdits.IsCurrent( selection ) );
+        }
+
+        public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) => Window.Selections.ReadRevision( book, path );
+
+        public string? EditingUnavailable() => Window.ContentEditingUnavailable();
 
         public Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding ) => Window.RevealProofingIssueAsync( queue, finding );
+
+        public Task RevealAsync( DocumentLocation location )
+        {
+            if ( Window.Selections.UsesCode )
+            {
+                State.ViewFor( location.Side, location.Path ).Editor = EditorView.Code;
+            }
+            return Window.OpenExplorerLocationAsync( location );
+        }
 
         public void Refresh() => Window.UpdateContentCommands();
     }
@@ -46,8 +62,9 @@ public sealed partial class StudioWindow
         _proofingCounter.Text = UiText.Format( ReviewText.ChangeIndexTotal, list.Position, count );
         Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( count );
-        var chosen = ActiveProofingIssue is { } finding ? ChosenProofingReplacement( finding ) : null;
-        _proofingIssuesPanel?.Show( list.Rows, ActiveProofingIssue, chosen, _proofingCounter.Text, ReviewIssues.Filters.Search ?? "", CurrentProofingQueue?.Request.Label );
+        var active = ReviewIssues.Active;
+        var chosen = active is null ? null : ReviewIssues.Replacement( active );
+        _proofingIssuesPanel?.Show( list.Rows, active, chosen, _proofingCounter.Text, ReviewIssues.Filters.Search ?? "", CurrentProofingQueue?.Request.Label );
         _status.ShowIssues( count );
     }
 
@@ -55,7 +72,7 @@ public sealed partial class StudioWindow
     private void ClearProofingQueue()
     {
         ActiveProofing?.SelectFinding( null );
-        ProofingChecks.Clear( Session );
+        ReviewIssues.Results.Clear( Session );
     }
 
     private async Task RevealProofingIssueAsync( ProofingQueue queue, ProofingDiagnostic finding )

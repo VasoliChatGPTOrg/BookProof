@@ -390,4 +390,40 @@ Predlog: {4}</value>
   <data name="LiveProofingChangedSource" xml:space="preserve">
     <value>Provera izmenjenog izvora uživo</value>
   </data>
+  <data name="ProofingExcludeRange" xml:space="preserve">
+    <value>Izuzmi ovaj opseg iz provera</value>
+  </data>
+  <data name="ProofingRangeExcluded" xml:space="preserve">
+    <value>Ovaj opseg je izuzet iz provere u ovom projektu.</value>
+  </data>
+  <data name="ProofingRangeRestored" xml:space="preserve">
+    <value>Ovaj opseg ponovo koristi nasleđenu proveru.</value>
+  </data>
+  <data name="ProofingRestoreRange" xml:space="preserve">
+    <value>Vrati nasleđenu proveru</value>
+  </data>
+  <data name="RibbonExcludeSelectionFromProofing" xml:space="preserve">
+    <value>Izuzmi izbor iz provere</value>
+  </data>
+  <data name="LiveProofingInvalidDraft" xml:space="preserve">
+    <value>Provera uživo je pauzirana jer nacrt nije ispravan.</value>
+  </data>
+  <data name="LiveProofingWaiting" xml:space="preserve">
+    <value>Čeka se ispravan tekst revizije za proveru.</value>
+  </data>
+  <data name="ProofingFindingResolved" xml:space="preserve">
+    <value>Ovaj nalaz je već prihvaćen ili zanemaren.</value>
+  </data>
+  <data name="ProofingReadOnlyPane" xml:space="preserve">
+    <value>Original i PDF su samo za čitanje. Idite na nalaz u reviziji da biste ga ispravili ili zanemarili.</value>
+  </data>
+  <data name="RibbonIgnoreAll" xml:space="preserve">
+    <value>Zanemari sve</value>
+  </data>
+  <data name="RibbonIgnoreOnce" xml:space="preserve">
+    <value>Zanemari jednom</value>
+  </data>
+  <data name="SelectProofingIssueFirst" xml:space="preserve">
+    <value>Prvo izaberite nalaz provere.</value>
+  </data>
 </root>

@@ -25,9 +25,9 @@ public sealed partial class ProofingSettingsWorkflow
         ChangeProofingSettings( () => State.ProjectDictionary = [ .. terms ] );
 
     private Task AddProofingTermAsync( string command ) => host.WithSelectionAsync( command,
-        async ( source, anchor, active, fallback, current, token ) =>
+        async ( target, current, token ) =>
     {
-        var selected = await Task.Run( () => ProofingSelection.CaptureSelection( source, anchor, active, fallback, token ), token );
+        var selected = await Task.Run( () => ProofingSelection.CaptureSelection( target.Text, target.Anchor, target.Active, target.BookLanguage, token ), token );
         if ( !current() )
             return;
         var personal = command == ProofingSettingsCommands.PersonalWord;

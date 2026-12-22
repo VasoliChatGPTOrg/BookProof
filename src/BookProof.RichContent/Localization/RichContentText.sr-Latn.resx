@@ -432,4 +432,13 @@
   <data name="AnchorInserted" xml:space="preserve">
     <value>Sidro {0} je umetnuto u nacrt; veze sada mogu da ga ciljaju.</value>
   </data>
+  <data name="FootnoteRemoved" xml:space="preserve">
+    <value>Referenca fusnote je uklonjena.</value>
+  </data>
+  <data name="FootnotesRenumbered" xml:space="preserve">
+    <value>Fusnote su prenumerisane u dokumentima: {0}.</value>
+  </data>
+  <data name="RibbonRemoveFootnote" xml:space="preserve">
+    <value>Ukloni fusnotu</value>
+  </data>
 </root>

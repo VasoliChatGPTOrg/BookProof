@@ -433,4 +433,13 @@
   <data name="AnchorInserted" xml:space="preserve">
     <value>Сидро {0} је уметнуто у нацрт; везе сада могу да га циљају.</value>
   </data>
+  <data name="FootnoteRemoved" xml:space="preserve">
+    <value>Референца фусноте је уклоњена.</value>
+  </data>
+  <data name="FootnotesRenumbered" xml:space="preserve">
+    <value>Фусноте су пренумерисане у документима: {0}.</value>
+  </data>
+  <data name="RibbonRemoveFootnote" xml:space="preserve">
+    <value>Уклони фусноту</value>
+  </data>
 </root>

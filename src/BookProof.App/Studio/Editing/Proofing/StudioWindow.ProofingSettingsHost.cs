@@ -1,4 +1,3 @@
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Shell;
 
@@ -8,23 +7,24 @@ public sealed partial class StudioWindow
 {
     private sealed class ProofingSettingsHost( StudioWindow window ) : FeatureHost( window ), IProofingSettingsHost
     {
-        public ProofingResults Results => Window.ProofingChecks;
+        public ProofingResults Results => Window.ReviewIssues.Results;
 
         public PersonalProofingDictionary Personal => Window._runtime.PersonalDictionary;
 
-        public string ContextChanged => FormattingText.TypographyContextChanged;
+        public string ContextChanged => ControlsText.TypographyContextChanged;
 
         public ProofingProject? CaptureProject() => Window.ActiveProofing?.CaptureProject();
 
         public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) => Window.Selections.ReadRevision( book, path );
 
-        public Task WithSelectionAsync( string command, ProofingTermAction action ) => Window.ContentEdits.RunDialogAsync( command,
+        public Task WithSelectionAsync( string command, ProofingSelectionAction action ) => Window.ContentEdits.RunDialogAsync( command,
             ( context, work ) =>
         {
-            var input = context.Selection;
-            var fallback = input.Source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-            return action( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback,
-                () => work.IsCurrent && Window.ContentEdits.IsCurrent( context ), work.Token );
+            var ( source, range ) = ( context.Selection.Source, context.Selection.Range );
+            var language = source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
+            return action( new( source.Buffer.Path, source.Text, range.Anchor, range.Active, language ),
+                () => work.IsCurrent && Window.ContentEdits.IsCurrent( context ),
+                work.Token );
         } );
 
         public Task<string?> PickImportAsync( bool autocorrect ) =>

@@ -1069,9 +1069,6 @@ A named style keeps your book consistent.</value>
   <data name="TextColor" xml:space="preserve">
     <value>Text color</value>
   </data>
-  <data name="TypographyApplied" xml:space="preserve">
-    <value>Applied corrections to the Revision draft: {0}.</value>
-  </data>
   <data name="Weight" xml:space="preserve">
     <value>Weight</value>
   </data>
@@ -1284,9 +1281,6 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="RibbonWhitespaceCleanup" xml:space="preserve">
     <value>Whitespace cleanup</value>
-  </data>
-  <data name="TypographyContextChanged" xml:space="preserve">
-    <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
   </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>applied: {0} {{ {1} }} · {2}:{3}</value>

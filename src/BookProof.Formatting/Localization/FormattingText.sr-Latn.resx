@@ -1069,9 +1069,6 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="TextColor" xml:space="preserve">
     <value>Boja teksta</value>
   </data>
-  <data name="TypographyApplied" xml:space="preserve">
-    <value>Broj korekcija primenjenih na nacrt revizije: {0}.</value>
-  </data>
   <data name="Weight" xml:space="preserve">
     <value>Debljina</value>
   </data>
@@ -1284,9 +1281,6 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="RibbonWhitespaceCleanup" xml:space="preserve">
     <value>Sređivanje razmaka</value>
-  </data>
-  <data name="TypographyContextChanged" xml:space="preserve">
-    <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
   </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>

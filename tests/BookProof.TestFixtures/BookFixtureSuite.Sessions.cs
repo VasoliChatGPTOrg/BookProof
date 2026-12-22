@@ -18,6 +18,21 @@ public abstract partial class BookFixtureSuite
         await session.UndoAsync( ct: token );
     }
 
+    // #581. A reviewed command is one edit, so one Undo restores the document and leaves nothing to undo.
+    protected static async Task CheckOnlyEditUndoneAsync( EditingSession session, string path, string source, CancellationToken token )
+    {
+        await session.UndoAsync( ct: token );
+        Check( session.Project.After!.GetDocumentSource( path ) == source && !session.CanUndo, "One Undo did not restore the document" );
+    }
+
+    // #581. What a test host showed since the last call, in the order in which the command showed it.
+    protected static string[] TakeShown( List<string> log )
+    {
+        string[] shown = [ .. log ];
+        log.Clear();
+        return shown;
+    }
+
     // #654. Both editors start with the supplied XHTML as the committed revision.
     protected static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> EditingSampleAsync( string path, string source, CancellationToken token )
     {

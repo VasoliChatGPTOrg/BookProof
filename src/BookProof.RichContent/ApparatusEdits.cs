@@ -67,6 +67,28 @@ public sealed class ApparatusEdits( EditingSession session, SourceBuffer buffer,
         await present( result, ControlsText.Format( RichContentText.IndexEntryAdded, term, target.IndexPath ) );
     }
 
+    /// <summary>
+    /// Previews renumbered labels of the committed revision, then renumbers with the user's exclusions in one Undo step. Refuses a
+    /// revision that changed while the preview was open. The result is the outcome to report, or null when cancelled.
+    /// </summary>
+    public static async Task<string?> RenumberAsync( EditingSession session, Func<bool> active,
+        Func<Func<IReadOnlySet<string>, FootnoteNumberingPreview>, Task<ImmutableHashSet<string>?>> ask, Func<Task> refresh )
+    {
+        var version = session.ChangeVersion;
+        var catalog = FootnoteCatalog.Capture( session );
+        if ( Preview( ImmutableHashSet<string>.Empty ).Labels.IsEmpty )
+            return NotesErrors.NoNumberedFootnotes;
+        if ( await ask( Preview ) is not { } excluded )
+            return null;
+        if ( !active() || session.ChangeVersion != version )
+            return RichContentText.FootnoteEditContextChanged;
+        var changed = await session.RenumberFootnotesAsync( excluded );
+        await refresh();
+        return ControlsText.Format( RichContentText.FootnotesRenumbered, changed );
+
+        FootnoteNumberingPreview Preview( IReadOnlySet<string> keys ) => FootnoteNumbering.Preview( catalog, keys );
+    }
+
     private bool CanApply()
     {
         if ( current() )

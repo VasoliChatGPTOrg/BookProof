@@ -189,7 +189,7 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Ignore</title></head><body>"
             + "<p>pаssage pаssage</p><p lang='fr'>pаssage</p></body></html>";
         var studio = OpenFirstProofingCandidate( source, 3 );
-        foreach ( var choice in new[] { ControlsText.Cancel, UiText.RibbonIgnoreAll } )
+        foreach ( var choice in new[] { ControlsText.Cancel, ProofingText.RibbonIgnoreAll } )
         {
             var ( confirmation, command ) = OpenViewDialog<ConfirmationDialog>( studio, "ignore-all" );
             InvokeTextDialogButton( confirmation, choice, command );
