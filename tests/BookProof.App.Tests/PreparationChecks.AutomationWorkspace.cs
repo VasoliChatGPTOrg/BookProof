@@ -155,7 +155,7 @@ public sealed partial class PreparationChecks
             Assert.True( studio.State.AutomationPlan == saved && !studio.Session.Dirty && studio.GlobalStatus.Text == status,
                 "A delayed import changed the reopened project or its status" );
             Assert.True( token.IsCancellationRequested, "The retired view left a plan read running" );
-            Assert.True( studio.ShownAutomationPreview is null && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
+            Assert.True( studio.ShownAutomationPreview is null && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst,
                 "The reopened project offered to apply the previous view's dry run" );
             Assert.True( Find<ListBox>( studio, "StudioAutomationFiles" ).ItemCount == 0 && Find<ListBox>( studio, "StudioAutomationResults" ).ItemCount == 0 );
             Execute( studio, "automation-dry-run" );
@@ -195,8 +195,8 @@ public sealed partial class PreparationChecks
         var revision = Snapshot( studio.Session.Project.After! );
         CheckWorkspaceRibbon( studio, "workspace-automation", StudioRibbonTab.Automation, [ StudioRibbonTab.Validation, StudioRibbonTab.View ],
             [ "panel-automation", "automation-import", "automation-export", "automation-dry-run", "automation-apply" ] );
-        Assert.True( studio.CommandUnavailable( "automation-dry-run" ) == UiText.AutomationPlanEmpty && studio.CommandUnavailable( "automation-export" ) == UiText.AutomationPlanEmpty
-            && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
+        Assert.True( studio.CommandUnavailable( "automation-dry-run" ) == AutomationText.AutomationPlanEmpty && studio.CommandUnavailable( "automation-export" ) == AutomationText.AutomationPlanEmpty
+            && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst,
             "An empty plan offers a dry run, an export or Apply" );
 
         // Each stage is edited in its kind's rule editor; keeping its rules applies nothing.
@@ -241,7 +241,7 @@ public sealed partial class PreparationChecks
         ClickNamed( studio, "StudioAutomationToggle" );
         Assert.True( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.Enabled ) ).SequenceEqual( [ ( names[ 1 ], false ), ( names[ 0 ], true ) ] )
             && Rows( stages )[ 0 ] == UiText.Format( AutomationText.AutomationStageRowOff, 1, names[ 1 ], AutomationText.AutomationKindText, 1 )
-            && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
+            && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst,
             "Moving or turning off a stage did not change the plan or left Apply offered: " + string.Join( " | ", Rows( stages ) ) );
 
         // A plan file exported and imported again restores the plan.

@@ -1,5 +1,7 @@
+using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon.Localization;
 using Vipl.BookProof.Ribbon.Pages;
 
 namespace Vipl.BookProof.Ribbon;
@@ -34,9 +36,11 @@ public sealed record RibbonCatalog( Func<string, string> Text, Func<IReadOnlySet
 }
 
 /// <summary>Composes only the panels, actions and workspace pages installed for this product.</summary>
-public sealed class RibbonModule : IBookProofModule
+public sealed class RibbonModule : IBookProofModule, ILocalizedModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "ribbon" ) );
+
+    public ResourceManager Texts => RibbonText.Resources;
 
     public void Register( IServiceCollection services )
     {

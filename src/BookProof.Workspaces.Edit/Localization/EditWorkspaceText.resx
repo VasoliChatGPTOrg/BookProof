@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="Content" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="PageMarker" xml:space="preserve">
+    <value>Page marker</value>
+  </data>
+  <data name="RibbonPasteAsPlainText" xml:space="preserve">
+    <value>Paste as plain text</value>
+  </data>
+  <data name="RibbonPasteSpecial" xml:space="preserve">
+    <value>Paste special…</value>
+  </data>
+  <data name="RibbonFormatPainter" xml:space="preserve">
+    <value>Format painter</value>
+  </data>
+  <data name="RibbonDecreaseIndent" xml:space="preserve">
+    <value>Decrease indent</value>
+  </data>
+  <data name="RibbonIncreaseIndent" xml:space="preserve">
+    <value>Increase indent</value>
+  </data>
+  <data name="RibbonBefore" xml:space="preserve">
+    <value>Before…</value>
+  </data>
+  <data name="RibbonAfter" xml:space="preserve">
+    <value>After…</value>
+  </data>
+  <data name="RibbonParagraphSpacing" xml:space="preserve">
+    <value>Paragraph spacing</value>
+  </data>
+  <data name="RibbonBlockProperties" xml:space="preserve">
+    <value>Block properties</value>
+  </data>
+  <data name="RibbonUpdateFromSelection" xml:space="preserve">
+    <value>Update from selection</value>
+  </data>
+  <data name="RibbonActiveStyle" xml:space="preserve">
+    <value>Active style</value>
+  </data>
+  <data name="RibbonStyleGallery" xml:space="preserve">
+    <value>Style gallery</value>
+  </data>
+  <data name="RibbonModify" xml:space="preserve">
+    <value>Modify</value>
+  </data>
+  <data name="RibbonFindInstances" xml:space="preserve">
+    <value>Find instances</value>
+  </data>
+  <data name="RibbonDefinitions" xml:space="preserve">
+    <value>Definitions</value>
+  </data>
+  <data name="RibbonMergeSimilar" xml:space="preserve">
+    <value>Merge similar</value>
+  </data>
+  <data name="RibbonReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="RibbonRemoveUnused" xml:space="preserve">
+    <value>Remove unused</value>
+  </data>
+  <data name="RibbonStyleUsage" xml:space="preserve">
+    <value>Style usage</value>
+  </data>
+  <data name="RibbonOptimization" xml:space="preserve">
+    <value>Optimization</value>
+  </data>
+  <data name="RibbonLibrary" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="RibbonBookThemeGallery" xml:space="preserve">
+    <value>Book theme gallery</value>
+  </data>
+  <data name="RibbonApplyTheme" xml:space="preserve">
+    <value>Apply theme</value>
+  </data>
+  <data name="RibbonThemeProperties" xml:space="preserve">
+    <value>Theme properties</value>
+  </data>
+  <data name="RibbonThemeDefinitions" xml:space="preserve">
+    <value>Theme definitions</value>
+  </data>
+  <data name="RibbonImportTheme" xml:space="preserve">
+    <value>Import theme</value>
+  </data>
+  <data name="RibbonExportTheme" xml:space="preserve">
+    <value>Export theme</value>
+  </data>
+  <data name="RibbonInsertTable" xml:space="preserve">
+    <value>Insert table…</value>
+  </data>
+  <data name="RibbonFromClipboard" xml:space="preserve">
+    <value>From clipboard</value>
+  </data>
+  <data name="RibbonUnicode" xml:space="preserve">
+    <value>Unicode…</value>
+  </data>
+  <data name="RibbonSymbol" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="RibbonInsertMarker" xml:space="preserve">
+    <value>Insert marker</value>
+  </data>
+  <data name="RibbonAutoIncrement" xml:space="preserve">
+    <value>Auto increment</value>
+  </data>
+  <data name="RibbonUsePdfPage" xml:space="preserve">
+    <value>Use PDF page…</value>
+  </data>
+  <data name="RibbonLinks" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="RibbonStyleActions" xml:space="preserve">
+    <value>Style actions</value>
+  </data>
+  <data name="StyleInventoryCommandTitle" xml:space="preserve">
+    <value>Class inventory</value>
+  </data>
+</root>

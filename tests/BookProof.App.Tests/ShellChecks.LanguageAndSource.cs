@@ -303,7 +303,7 @@ public sealed partial class ShellChecks
         RunFind( owner, "", 1 );
         Assert.True( status.Text == UiText.Format( NavigationText.FindEnterTextStatus, NavigationText.RevisionEpubTarget, NavigationText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
         RunFind( owner, "judgement", 1 );
-        Assert.True( status.Text!.StartsWith( UiText.Format( UiText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
+        Assert.True( status.Text!.StartsWith( UiText.Format( NavigationText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
             && status.Text.Contains( NavigationText.FindRawResultMode, StringComparison.Ordinal )
             && status.Text.EndsWith( UiText.Format( NavigationText.FindSettingsSuffix, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), StringComparison.Ordinal ),
             "Find results status was " + status.Text );
@@ -312,7 +312,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Formatted domain values dialog choices and region labels come from the UI catalog" ) ]
     public void DomainValuesComeFromCatalog()
     {
-        Assert.True( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, ReviewText.ChangeAdded ),
+        Assert.True( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, DocumentSurfacesText.Code, ReviewText.ChangeAdded ),
             "Templates received invariant enum names" );
         var owner = OpenStudio( "edit" );
         var dialog = new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) );

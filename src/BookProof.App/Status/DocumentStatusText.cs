@@ -13,15 +13,15 @@ internal static class DocumentStatusText
             path,
             DocumentEditState.Caption( side == BookSide.Original || buffer?.ReadOnly == true, buffer?.Modified == true, buffer?.Error is not null ),
             EditorName( editor ),
-            scope == BookViewScope.CurrentHtml ? ControlsText.CurrentHtml : UiText.EntireEpub );
+            scope == BookViewScope.CurrentHtml ? ControlsText.CurrentHtml : RibbonText.EntireEpub );
         return buffer?.Error is { } error ? UiText.Format( UiText.DocumentStatusWithError, text, error ) : text;
     }
 
     private static string EditorName( EditorView editor ) => editor switch
     {
-        EditorView.Code => UiText.Code,
-        EditorView.Split => UiText.Split,
-        EditorView.Design => UiText.Design,
+        EditorView.Code => DocumentSurfacesText.Code,
+        EditorView.Split => DocumentSurfacesText.Split,
+        EditorView.Design => DocumentSurfacesText.Design,
         _ => throw new ArgumentOutOfRangeException( nameof( editor ) )
     };
 
@@ -54,7 +54,7 @@ internal static class DocumentStatusText
     private static string ResourceKind( Book book, string path, bool content )
     {
         if ( content )
-            return book.IsEpub ? UiText.Xhtml : UiText.Html;
+            return book.IsEpub ? UiText.Xhtml : RibbonText.Html;
         var extension = Path.GetExtension( path ).TrimStart( '.' ).ToUpperInvariant();
         if ( extension.Length != 0 )
             return extension;

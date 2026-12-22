@@ -1,13 +1,17 @@
+using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Workspaces.Edit.Localization;
 
 namespace Vipl.BookProof.Workspaces.Edit;
 
 /// <summary>Contributes the default editing ribbon and the legacy editing layout.</summary>
-public sealed class EditWorkspaceModule : IBookProofModule
+public sealed class EditWorkspaceModule : IBookProofModule, ILocalizedModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.edit" ) );
+
+    public ResourceManager Texts => EditWorkspaceText.Resources;
 
     public void Register( IServiceCollection services )
     {

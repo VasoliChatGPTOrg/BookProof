@@ -632,4 +632,118 @@ Revizija: {5}</value>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Zameni mesta tekstualnim panelima</value>
   </data>
+  <data name="ApplyCorrectionAndNext" xml:space="preserve">
+    <value>Primeni ispravku i sledeće</value>
+  </data>
+  <data name="CompareFootnotesAndEndnotes" xml:space="preserve">
+    <value>Uporedi fusnote i završne napomene</value>
+  </data>
+  <data name="CompareMainText" xml:space="preserve">
+    <value>Uporedi glavni tekst</value>
+  </data>
+  <data name="CompareMainTextAndFootnotes" xml:space="preserve">
+    <value>Uporedi glavni tekst i fusnote</value>
+  </data>
+  <data name="FirstVisibleChange" xml:space="preserve">
+    <value>Prva vidljiva izmena</value>
+  </data>
+  <data name="LastVisibleChange" xml:space="preserve">
+    <value>Poslednja vidljiva izmena</value>
+  </data>
+  <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
+    <value>Nijedna izmena ne odgovara trenutnim filterima.</value>
+  </data>
+  <data name="OpenAnOriginalAndRevisionToCompareContent" xml:space="preserve">
+    <value>Otvorite original i reviziju da uporedite sadržaj.</value>
+  </data>
+  <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
+    <value>Vrati originalni tekst za izabranu izmenu</value>
+  </data>
+  <data name="SelectAVisibleChangeFirst" xml:space="preserve">
+    <value>Prvo izaberite vidljivu izmenu.</value>
+  </data>
+  <data name="ToggleChangesGroupingByFile" xml:space="preserve">
+    <value>Uključi ili isključi grupisanje Izmena po datoteci</value>
+  </data>
+  <data name="ToggleIgnoringSoftHyphensInComparison" xml:space="preserve">
+    <value>Uključi ili isključi zanemarivanje mekih crtica u poređenju</value>
+  </data>
+  <data name="ToggleIgnoringWhitespaceInComparison" xml:space="preserve">
+    <value>Uključi ili isključi zanemarivanje belina u poređenju</value>
+  </data>
+  <data name="ToggleIncludingHiddenTextInComparison" xml:space="preserve">
+    <value>Uključi ili isključi skriveni tekst u poređenju</value>
+  </data>
+  <data name="ToggleReviewedStatus" xml:space="preserve">
+    <value>Uključi ili isključi status pregledano</value>
+  </data>
+  <data name="CompareXhtmlAndCssSources" xml:space="preserve">
+    <value>Uporedi XHTML i CSS izvorni kod</value>
+  </data>
+  <data name="OpenAnOriginalAndARevisionToCompareTheirSources" xml:space="preserve">
+    <value>Otvorite original i reviziju da biste uporedili njihov izvorni kod.</value>
+  </data>
+  <data name="AcceptSelectedRevision" xml:space="preserve">
+    <value>Prihvati Reviziju za izabranu promenu</value>
+  </data>
+  <data name="AcceptVisibleInFile" xml:space="preserve">
+    <value>Prihvati vidljive promene u izabranoj datoteci…</value>
+  </data>
+  <data name="AcceptVisibleQueue" xml:space="preserve">
+    <value>Prihvati vidljive promene iz liste…</value>
+  </data>
+  <data name="ReviewBatchSelectFile" xml:space="preserve">
+    <value>Izaberite vidljivu promenu sa izvornom datotekom pre pregleda ovog opsega.</value>
+  </data>
+  <data name="ReviewBatchPendingCorrection" xml:space="preserve">
+    <value>Primenite ispravku na čekanju ili vratite njen tekst Revizije pre grupnog prihvatanja.</value>
+  </data>
+  <data name="ReviewBatchChanged" xml:space="preserve">
+    <value>Poređenje ili opseg grupe se promenio. Ponovo otvorite pregled grupe.</value>
+  </data>
+  <data name="RibbonTextGranularity" xml:space="preserve">
+    <value>Granularnost teksta</value>
+  </data>
+  <data name="RibbonConfirmChange" xml:space="preserve">
+    <value>Potvrdi promenu</value>
+  </data>
+  <data name="RibbonEditManually" xml:space="preserve">
+    <value>Uredi ručno</value>
+  </data>
+  <data name="RibbonSkipChange" xml:space="preserve">
+    <value>Preskoči promenu</value>
+  </data>
+  <data name="RibbonMarkUnresolved" xml:space="preserve">
+    <value>Označi kao nerešeno</value>
+  </data>
+  <data name="RibbonSelectedChanges" xml:space="preserve">
+    <value>Izabrane promene</value>
+  </data>
+  <data name="RibbonReviewSelectedChanges" xml:space="preserve">
+    <value>Pregled izabranih promena</value>
+  </data>
+  <data name="RibbonComparisonReviewReport" xml:space="preserve">
+    <value>Izveštaj o poređenju</value>
+  </data>
+  <data name="ChangeSkipped" xml:space="preserve">
+    <value>Promena {0} je preskočena; ostaje nepregledana, a knjige su nepromenjene.</value>
+  </data>
+  <data name="ChangeAlreadyUnresolved" xml:space="preserve">
+    <value>Izabrana promena nema odluku koja bi se uklonila.</value>
+  </data>
+  <data name="ChangeMarkedUnresolved" xml:space="preserve">
+    <value>Promena {0} je ponovo nerešena; knjige zadržavaju sve izmene.</value>
+  </data>
+  <data name="ReviewBatchSelectChanges" xml:space="preserve">
+    <value>Izaberite jednu ili više promena na listi promena; Ctrl ili Shift dodaje izboru.</value>
+  </data>
+  <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
+    <value>Otvorite obe knjige i sačekajte da se poređenje završi pre izvoza izveštaja o pregledu.</value>
+  </data>
+  <data name="UniformTypography" xml:space="preserve">
+    <value>Ujednačena tipografija</value>
+  </data>
+  <data name="UniformTypographyRequiresCompare" xml:space="preserve">
+    <value>Otvori Poređenje da koristiš ujednačenu tipografiju u oba prikaza Dizajn.</value>
+  </data>
 </root>

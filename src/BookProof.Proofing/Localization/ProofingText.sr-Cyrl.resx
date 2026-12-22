@@ -427,4 +427,19 @@
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Прво изаберите налаз провере.</value>
   </data>
+  <data name="RibbonLiveCheck" xml:space="preserve">
+    <value>Провера током рада</value>
+  </data>
+  <data name="RibbonPreviousIssue" xml:space="preserve">
+    <value>Претходни налаз</value>
+  </data>
+  <data name="RibbonNextIssue" xml:space="preserve">
+    <value>Следећи налаз</value>
+  </data>
+  <data name="RibbonTypographyChecks" xml:space="preserve">
+    <value>Типографске провере</value>
+  </data>
+  <data name="RibbonNavigateProofingIssues" xml:space="preserve">
+    <value>Кретање кроз језичке налазе</value>
+  </data>
 </root>

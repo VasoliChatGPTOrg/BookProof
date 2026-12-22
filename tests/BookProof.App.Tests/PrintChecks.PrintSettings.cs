@@ -464,7 +464,7 @@ public sealed partial class PrintChecks
         var title = PrintRibbonCommands.Create().Single( command => command.Id == "print-index" ).Title;
         Assert.True( studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, label, PrintSetupText.PrintSettingOn ) && panel.Profile.Values[ "printIndex" ].Flag
                && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked == true )
-               && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( ControlsText.TwoPartDetail, title, UiText.CommandStateOn ) ),
+               && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( ControlsText.TwoPartDetail, title, ControlsText.CommandStateOn ) ),
             "The print index command did not store an applied setting: " + studio.GlobalStatus.Text );
         Assert.True( panel.UndoChange() && panel.Profile.Values.IsEmpty && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked != true ),
             "Undo did not take back the printed index" );
@@ -572,12 +572,12 @@ public sealed partial class PrintChecks
         // "not applied (#453)" notice, and PrintOutputFakeMargins did the same for fake margins; the PDF link marks (#596) now carry
         // the not-applied toggle coverage. Issue #596 (debugLinks), changing this check again: the print outlines the links now, so
         // no print toggle waits for an issue; the copies field (#418) carries the not-applied coverage of the ribbon and the inspector.
-        Assert.True( Equals( Tip( "print-mark-links" ), Joined( Title( "print-mark-links" ), UiText.CommandStateOff ) )
-            && Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), UiText.CommandStateOff ) )
-            && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), UiText.CommandStateOff ) )
+        Assert.True( Equals( Tip( "print-mark-links" ), Joined( Title( "print-mark-links" ), ControlsText.CommandStateOff ) )
+            && Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), ControlsText.CommandStateOff ) )
+            && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), ControlsText.CommandStateOff ) )
             && Equals( Tip( "print-page-break-rules" ), Title( "print-page-break-rules" ) )
             && ( ToolTip.GetTip( studio.Commands[ "print-copies" ].OfType<NumericUpDown>().Single() ) as string )!.EndsWith( NotApplied( 418 ), StringComparison.Ordinal )
-            && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), UiText.CommandStateOff ) ),
+            && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), ControlsText.CommandStateOff ) ),
             "A print command does not say whether the print applies its setting: " + Tip( "print-mark-links" ) );
 
         // A stated setting the print does not apply is named by the inspector, with the issue a command storing it would give;
@@ -597,7 +597,7 @@ public sealed partial class PrintChecks
         {
             Execute( studio, command );
             Assert.True( studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, Label( key ), PrintSetupText.PrintSettingOn )
-                && Equals( Tip( command ), Joined( Title( command ), UiText.CommandStateOn ) )
+                && Equals( Tip( command ), Joined( Title( command ), ControlsText.CommandStateOn ) )
                 && panel.Status.Text!.EndsWith( UiText.Format( PrintSetupText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) ), StringComparison.Ordinal ),
                 $"Storing {key} did not say that the print uses it: " + studio.GlobalStatus.Text );
         }

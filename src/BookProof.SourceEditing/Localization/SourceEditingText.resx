@@ -664,4 +664,118 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceHasNoDiagnostics" xml:space="preserve">
     <value>No source diagnostics in {0}.</value>
   </data>
+  <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
+    <value>Complete XHTML names classes IDs links and resources</value>
+  </data>
+  <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
+    <value>Enable folding in Code and Split preferences for this XML/CSS resource.</value>
+  </data>
+  <data name="FindInCurrentRawSource" xml:space="preserve">
+    <value>Find in current raw source</value>
+  </data>
+  <data name="FixTheActiveXHTMLDraftBeforeChangingItsLanguage" xml:space="preserve">
+    <value>Fix the active XHTML draft before changing its language.</value>
+  </data>
+  <data name="FixTheInvalidSourceDraftBeforeChangingStructure" xml:space="preserve">
+    <value>Fix the invalid source draft before changing structure.</value>
+  </data>
+  <data name="FixTheInvalidSourceDraftBeforeTransformingIt" xml:space="preserve">
+    <value>Fix the invalid source draft before transforming it.</value>
+  </data>
+  <data name="FormatSource" xml:space="preserve">
+    <value>Format source</value>
+  </data>
+  <data name="FormatXHTMLAttributesWithoutChangingText" xml:space="preserve">
+    <value>Format XHTML attributes without changing text</value>
+  </data>
+  <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
+    <value>Go to matching XML tag or CSS bracket</value>
+  </data>
+  <data name="GoToSourceLineAndColumn" xml:space="preserve">
+    <value>Go to source line and column</value>
+  </data>
+  <data name="MatchingTagsRequiresXMLOrXHTMLSource" xml:space="preserve">
+    <value>Matching tags requires XML or XHTML source.</value>
+  </data>
+  <data name="OpenLocalSourceReference" xml:space="preserve">
+    <value>Open local source reference</value>
+  </data>
+  <data name="OpenStylesheetSource" xml:space="preserve">
+    <value>Open stylesheet source</value>
+  </data>
+  <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
+    <value>Preview Clean HTML transformations</value>
+  </data>
+  <data name="RenameContainingSourceTag" xml:space="preserve">
+    <value>Rename containing source tag</value>
+  </data>
+  <data name="ReplaceInCurrentRawSource" xml:space="preserve">
+    <value>Replace in current raw source</value>
+  </data>
+  <data name="SelectARevisionParagraphInDesignOrCodeFirst" xml:space="preserve">
+    <value>Select a revision paragraph in Design or Code first.</value>
+  </data>
+  <data name="SelectARevisionParagraphInDesignOrPlaceThe" xml:space="preserve">
+    <value>Select a revision paragraph in Design, or place the Code caret in an element.</value>
+  </data>
+  <data name="SelectAWritableRevisionXHTMLResourceFirst" xml:space="preserve">
+    <value>Select a writable revision XHTML resource first.</value>
+  </data>
+  <data name="SelectWritableRevisionXHTMLInCodeOrSplitFirst" xml:space="preserve">
+    <value>Select writable revision XHTML in Code or Split first.</value>
+  </data>
+  <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
+    <value>Set current HTML document language</value>
+  </data>
+  <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
+    <value>Set selected XHTML element language</value>
+  </data>
+  <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
+    <value>Source folding is refreshing; retry shortly.</value>
+  </data>
+  <data name="ThisRevisionHasNoStylesheetResource" xml:space="preserve">
+    <value>This revision has no stylesheet resource.</value>
+  </data>
+  <data name="ThisSourceHasNoCompleteMultilineFoldableRegions" xml:space="preserve">
+    <value>This source has no complete multiline foldable regions.</value>
+  </data>
+  <data name="ThisSourceIsReadOnlyUseFindToInspect" xml:space="preserve">
+    <value>This source is read-only. Use Find to inspect it; replacement requires writable revision XHTML.</value>
+  </data>
+  <data name="ToggleCurrentSourceFolding" xml:space="preserve">
+    <value>Toggle current source folding</value>
+  </data>
+  <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
+    <value>Unwrap containing source inline element</value>
+  </data>
+  <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
+    <value>Use Code or Split in a textual book resource first.</value>
+  </data>
+  <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
+    <value>Wrap source selection in an inline tag</value>
+  </data>
+  <data name="PasteContextChanged" xml:space="preserve">
+    <value>The source or selection changed while paste options were open. Your newer edits were preserved.</value>
+  </data>
+  <data name="PasteAddedToDraft" xml:space="preserve">
+    <value>Clipboard content added to the Revision draft.</value>
+  </data>
+  <data name="SelectXhtmlForFormatting" xml:space="preserve">
+    <value>Select an XHTML paragraph in Design, Code or Split.</value>
+  </data>
+  <data name="RibbonValidateSource" xml:space="preserve">
+    <value>Validate source</value>
+  </data>
+  <data name="RibbonSourceOperationScope" xml:space="preserve">
+    <value>Source operation scope</value>
+  </data>
+  <data name="CompleteWhileTypingCommand" xml:space="preserve">
+    <value>Complete While Typing</value>
+  </data>
+  <data name="CompletionOfferedWhileTyping" xml:space="preserve">
+    <value>Completion is offered while typing tags and attributes.</value>
+  </data>
+  <data name="CompletionOnRequestOnly" xml:space="preserve">
+    <value>Completion is offered on request only.</value>
+  </data>
 </root>

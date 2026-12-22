@@ -328,4 +328,67 @@
   <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
     <value>Wait for the file write before replacing the source PDF.</value>
   </data>
+  <data name="ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" xml:space="preserve">
+    <value>Apply or discard revision drafts before recording PDF verification.</value>
+  </data>
+  <data name="CalibratePDFPageAnchor" xml:space="preserve">
+    <value>Calibrate PDF page anchor</value>
+  </data>
+  <data name="ClearPDFReferenceRectangle" xml:space="preserve">
+    <value>Clear PDF reference rectangle</value>
+  </data>
+  <data name="FitPDFWidth" xml:space="preserve">
+    <value>Fit PDF width</value>
+  </data>
+  <data name="NoExplicitAnchorsToReset" xml:space="preserve">
+    <value>No explicit anchors to reset.</value>
+  </data>
+  <data name="OpenAnOriginalPDFFirst" xml:space="preserve">
+    <value>Open an original PDF first.</value>
+  </data>
+  <data name="RemovePDFPageAnchor" xml:space="preserve">
+    <value>Remove PDF page anchor</value>
+  </data>
+  <data name="RenderThisPDFPageAgain" xml:space="preserve">
+    <value>Render this PDF page again</value>
+  </data>
+  <data name="ResetPDFPageAnchors" xml:space="preserve">
+    <value>Reset PDF page anchors</value>
+  </data>
+  <data name="SelectACommittedChangeFirst" xml:space="preserve">
+    <value>Select a committed change first.</value>
+  </data>
+  <data name="SelectAnOriginalPageMarkerOrAChangeWith" xml:space="preserve">
+    <value>Select an original page marker or a change with a known source page first.</value>
+  </data>
+  <data name="SelectAnUnambiguousOriginalPageMarkerFirst" xml:space="preserve">
+    <value>Select an unambiguous original page marker first.</value>
+  </data>
+  <data name="SetPDFReferenceRectangle" xml:space="preserve">
+    <value>Set PDF reference rectangle</value>
+  </data>
+  <data name="ShowTheOriginalPDFInThreeWayCompareFirst" xml:space="preserve">
+    <value>Show the original PDF in three-way Compare first.</value>
+  </data>
+  <data name="ShowTheSelectedChangeSResolvedPhysicalPDFPage" xml:space="preserve">
+    <value>Show the selected change's resolved physical PDF page, or calibrate its page anchor first.</value>
+  </data>
+  <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
+    <value>Switch the PDF to the single-page view to set or clear a reference rectangle.</value>
+  </data>
+  <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
+    <value>This marker has no explicit anchor.</value>
+  </data>
+  <data name="ToggleManualVerificationOfSelectedChangeAgainstPDF" xml:space="preserve">
+    <value>Toggle manual verification of selected change against PDF</value>
+  </data>
+  <data name="TogglePDFNightColorsDisplayOnly" xml:space="preserve">
+    <value>Toggle PDF night colors (display only)</value>
+  </data>
+  <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
+    <value>Wait for the selected PDF page to render successfully.</value>
+  </data>
+  <data name="RibbonRemoveScannedPdf" xml:space="preserve">
+    <value>Remove scanned PDF</value>
+  </data>
 </root>

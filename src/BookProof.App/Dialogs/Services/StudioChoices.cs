@@ -1,3 +1,5 @@
+using Vipl.BookProof.Workspaces.Compare.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Asks each decision through a themed confirmation dialog owned by the requesting window.</summary>
@@ -25,7 +27,7 @@ internal sealed class StudioChoices : IStudioChoices
 
     public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence ) =>
         DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioRemoveSourceDialog", StudioClasses.ConfirmChangesDialog, UiText.Format( UiText.RemoveSourceTitle, source ), consequence,
-            ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ) );
+            ( CompareWorkspaceText.RibbonRemoveSource, ConfirmationChoice.Discard ) ) );
 
     public Task<ConfirmationChoice> WorkspaceCollisionAsync( Window owner, string name ) =>
         DialogViewWindow.ShowAsync<ConfirmationChoice>( owner,

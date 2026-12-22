@@ -1,4 +1,5 @@
 using Vipl.BookProof.DocumentNavigation;
+using Vipl.BookProof.Synchronization.Localization;
 using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App;
@@ -39,7 +40,7 @@ public sealed partial class StudioWindow
 
     private string? SyncUnavailable() => SyncSession is { } current
         ? current.Unavailable( ActiveSyncPane, VisibleSyncPanes, UiText.Lookup )
-        : UiText.ShowAndLoadAtLeastTwoSelectedSourcesTo;
+        : SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo;
 
     private SyncCoordinator Synchronizer => field ??= _owned.Add( new SyncCoordinator( SyncAdapter, Maps ) );
 
@@ -111,27 +112,27 @@ public sealed partial class StudioWindow
 
         public string Describe( SyncStatus status ) => status switch
         {
-            SyncStatus.NoLocation => UiText.NoSemanticLocationInTheActiveDocumentSelectText,
-            SyncStatus.InvalidDraft => UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning,
-            SyncStatus.Preparing => UiText.SyncPreparing,
+            SyncStatus.NoLocation => SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText,
+            SyncStatus.InvalidDraft => SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning,
+            SyncStatus.Preparing => SynchronizationText.SyncPreparing,
             _ => throw new ArgumentOutOfRangeException( nameof( status ) )
         };
 
         public void Report( string message, bool manual ) => Window.SyncFeedback.ShowResult( message, manual );
 
-        public string? Failure( Exception exception ) => Window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
+        public string? Failure( Exception exception ) => Window.OperationFailure( exception, SynchronizationText.SyncScrolling, SynchronizationText.SynchronizationFailed );
 
         public ISyncFollowers Followers => this;
 
-        public string Aligned => UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors;
+        public string Aligned => SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors;
 
         public string Describe( SyncNotice notice ) => notice switch
         {
-            SyncNotice.NoOriginalAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
-            SyncNotice.NoRevisionAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
-            SyncNotice.PdfTextUnmatched => UiText.SyncPdfTextUnmatched,
-            SyncNotice.NoPdfMarker => UiText.SyncNoPdfMarker,
-            SyncNotice.NeedsPdfCalibration => UiText.SyncNeedsPdfCalibration,
+            SyncNotice.NoOriginalAnchor => UiText.Format( SynchronizationText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
+            SyncNotice.NoRevisionAnchor => UiText.Format( SynchronizationText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
+            SyncNotice.PdfTextUnmatched => SynchronizationText.SyncPdfTextUnmatched,
+            SyncNotice.NoPdfMarker => SynchronizationText.SyncNoPdfMarker,
+            SyncNotice.NeedsPdfCalibration => SynchronizationText.SyncNeedsPdfCalibration,
             _ => throw new ArgumentOutOfRangeException( nameof( notice ) )
         };
 

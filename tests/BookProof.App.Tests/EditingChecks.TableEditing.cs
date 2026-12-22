@@ -155,7 +155,7 @@ public sealed partial class EditingChecks
         {
             var action = TableCommands.Actions.Single( candidate => candidate.Id == id );
             var command = StudioCommandCatalog.Definitions.Single( candidate => candidate.Id == id );
-            Assert.True( action.Operation == operation && action.Title == caption && command.Title == caption && command.Category == UiText.Table,
+            Assert.True( action.Operation == operation && action.Title == caption && command.Title == caption && command.Category == RibbonText.Table,
                 "An earlier interface language leaked into the table dialog or its catalog" );
         }
     }

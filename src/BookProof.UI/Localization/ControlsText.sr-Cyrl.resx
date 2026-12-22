@@ -256,4 +256,10 @@
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Тренутни XHTML</value>
   </data>
+  <data name="CommandStateOn" xml:space="preserve">
+    <value>Укључено</value>
+  </data>
+  <data name="CommandStateOff" xml:space="preserve">
+    <value>Искључено</value>
+  </data>
 </root>

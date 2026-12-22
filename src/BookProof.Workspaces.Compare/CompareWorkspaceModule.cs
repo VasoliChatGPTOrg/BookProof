@@ -1,13 +1,17 @@
+using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Workspaces.Compare.Localization;
 
 namespace Vipl.BookProof.Workspaces.Compare;
 
 /// <summary>Contributes the comparison layout and its optional validation and editing tabs.</summary>
-public sealed class CompareWorkspaceModule : IBookProofModule
+public sealed class CompareWorkspaceModule : IBookProofModule, ILocalizedModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.compare" ) );
+
+    public ResourceManager Texts => CompareWorkspaceText.Resources;
 
     public void Register( IServiceCollection services )
     {

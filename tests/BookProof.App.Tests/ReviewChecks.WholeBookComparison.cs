@@ -55,7 +55,7 @@ public sealed partial class ReviewChecks
         var studio = OpenComparison( NavigationBook(), revision );
         studio.DocumentTabs.SelectedItem = studio.DocumentTabs.Items.OfType<TabItem>().Single( tab => tab.Tag is BookSide.Original );
         Dispatcher.UIThread.RunJobs();
-        Assert.True( studio.State.ActiveSide == BookSide.Original && studio.DocumentStatus.Text!.Contains( UiText.EntireEpub, StringComparison.Ordinal ), "The book tab did not activate the whole Original" );
+        Assert.True( studio.State.ActiveSide == BookSide.Original && studio.DocumentStatus.Text!.Contains( RibbonText.EntireEpub, StringComparison.Ordinal ), "The book tab did not activate the whole Original" );
         var css = revision.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.Ordinal ) );
         studio.ActivateBookSource( BookSide.Revision, css );
         Pump( studio.RefreshLiveAsync() );

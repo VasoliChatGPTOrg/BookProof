@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
 
         public string FormattingHelp => ShellText.ParagraphFormattingValuesHelp;
 
-        public string RevisionParagraphRequired => UiText.SelectARevisionParagraphInDesignOrCodeFirst;
+        public string RevisionParagraphRequired => SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst;
 
         public void NavigationChanged( BookSide side ) => Window.NavigationChanged( side, false );
 
@@ -196,7 +196,7 @@ public sealed partial class StudioWindow
     private sealed class FormattingDialogs( StudioWindow window ) : IStyleLibraryDialogs, IBookDesignDialogs, IParagraphPropertyDialogs
     {
         public Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId ) =>
-            window.Dialogs.StyleUsageAsync( window, title ?? UiText.RibbonStyleUsage, usage, selectedStyleId );
+            window.Dialogs.StyleUsageAsync( window, title ?? EditWorkspaceText.RibbonStyleUsage, usage, selectedStyleId );
 
         public Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request ) => window.Dialogs.StyleInventoryAsync( window, request );
 

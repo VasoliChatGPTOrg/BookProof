@@ -480,4 +480,28 @@
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Tematski prelom je umetnut u nacrt; Opozovi ga uklanja zajedno sa podelom pasusa.</value>
   </data>
+  <data name="BulletedList" xml:space="preserve">
+    <value>Lista sa oznakama</value>
+  </data>
+  <data name="NumberedList" xml:space="preserve">
+    <value>Numerisana lista</value>
+  </data>
+  <data name="IndentListItems" xml:space="preserve">
+    <value>Uvuci stavke liste</value>
+  </data>
+  <data name="OutdentListItems" xml:space="preserve">
+    <value>Izvuci stavke liste</value>
+  </data>
+  <data name="RibbonEndnote" xml:space="preserve">
+    <value>Završna napomena</value>
+  </data>
+  <data name="RibbonThematicBreak" xml:space="preserve">
+    <value>Tematski prelom</value>
+  </data>
+  <data name="RibbonAutoIncrementPrintedPage" xml:space="preserve">
+    <value>Automatsko numerisanje štampanih strana</value>
+  </data>
+  <data name="RibbonUsePdfPageForMarker" xml:space="preserve">
+    <value>Koristi PDF stranu za oznaku</value>
+  </data>
 </root>

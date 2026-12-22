@@ -174,7 +174,7 @@ public sealed partial class ProofingChecks
     public void PreviousAndNextValidationProblemFollowSeverityFilter()
     {
         var studio = ShowValidationStudio( new ReviewAnalysis( ReviewAnalysis.Inspect ) );
-        Assert.True( studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed, "Problem navigation must wait for listed problems" );
+        Assert.True( studio.CommandUnavailable( "problem-next" ) == FindingsText.NoValidationProblemsListed, "Problem navigation must wait for listed problems" );
         LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' class='a'>Two</p><p id='again'>Three</p><p id='again' class='b'>Four</p>" );
         Execute( studio, "validation" );
         var list = Find<ListBox>( studio, "StudioProblems" );
@@ -203,7 +203,7 @@ public sealed partial class ProofingChecks
         Execute( studio, "problem-previous" );
         Assert.True( ReferenceEquals( list.SelectedItem, errors[ ^ 1 ] ), "Previous problem must wrap to the last listed problem" );
         filter.SelectedIndex = 3;
-        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-previous" ) == UiText.NoValidationProblemsListed
+        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-previous" ) == FindingsText.NoValidationProblemsListed
             && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ), "An empty filter must leave nothing to step through" );
     }
 
@@ -216,7 +216,7 @@ public sealed partial class ProofingChecks
     {
         var ( studio, analysis ) = ShowInspectingStudio();
         ResizeStudio( studio, 1440 );
-        Assert.True( studio.CommandUnavailable( "problem-filter-errors" ) == ControlsText.OpenARevisionEPUBFirst && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable,
+        Assert.True( studio.CommandUnavailable( "problem-filter-errors" ) == ControlsText.OpenARevisionEPUBFirst && studio.CommandUnavailable( "validation-epubcheck" ) == FindingsText.EpubCheckUnavailable,
             "The Validation ribbon commands must say why they wait for a revision" );
         var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' class='a'>Two</p>" );
         var bytes = Snapshot( book );
@@ -266,7 +266,7 @@ public sealed partial class ProofingChecks
         var check = analysis.Validation;
         Assert.True( studio.Commands[ "validation-epubcheck" ].All( control => !control.IsEnabled ), "EPUBCheck must be unavailable without its backend" );
         Execute( studio, "validation-epubcheck" );
-        Assert.True( studio.GlobalStatus.Text == UiText.EpubCheckUnavailable && analysis.ValidationRuns == runs && ReferenceEquals( analysis.Validation, check ),
+        Assert.True( studio.GlobalStatus.Text == FindingsText.EpubCheckUnavailable && analysis.ValidationRuns == runs && ReferenceEquals( analysis.Validation, check ),
             "EPUBCheck reported a result it did not compute" );
         Assert.True( studio.CommandUnavailable( "report" ) is null && studio.CommandUnavailable( "validation-epub2" ) is null, "The ribbon's report and profile commands are not available for a current result" );
 
@@ -318,7 +318,7 @@ public sealed partial class ProofingChecks
         Execute( studio, "problem-filter-warnings", "problem-category-css" );
         search.Text = "no-matching-resource.xhtml";
         Dispatcher.UIThread.RunJobs();
-        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed );
+        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == FindingsText.NoValidationProblemsListed );
 
         Execute( studio, "workspace-structure", "problem-next" );
         Assert.True( severity.SelectedIndex == 1 && category.SelectedItem?.ToString() == FindingCaptions.Caption( ValidationRuleFamily.LinksAndIds )
@@ -401,7 +401,7 @@ public sealed partial class ProofingChecks
         Execute( studio, "problem-next" );
         Assert.True( list.SelectedItem is InspectionRow { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error }, "Next problem does not follow both filters" );
         Execute( studio, "problem-category-markup" );
-        Assert.True( Listed().Length == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
+        Assert.True( Listed().Length == 0 && studio.CommandUnavailable( "problem-next" ) == FindingsText.NoValidationProblemsListed,
             "Hidden content is a warning, so no markup error may be listed or stepped to" );
         Execute( studio, "problem-filter-all" );
         Assert.True( Listed().Length > 0 && Listed().All( row => row.Family == ValidationRuleFamily.Markup ) && studio.CommandUnavailable( "problem-next" ) is null,
@@ -446,11 +446,11 @@ public sealed partial class ProofingChecks
         var runs = analysis.ValidationRuns;
         var counter = Find<TextBlock>( studio, "StudioValidationCounter" );
         var list = Find<ListBox>( studio, "StudioProblems" );
-        Assert.True( completed.Counts.Errors > 0 && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
+        Assert.True( completed.Counts.Errors > 0 && studio.CommandUnavailable( "validation-cancel" ) == FindingsText.NoValidationRunning
             && studio.Commands[ "validation-cancel" ].All( control => !control.IsEnabled ), "Cancel must wait for a running validation" );
         var placements = studio.Commands[ "validation-cancel" ].ToLookup( control => control.GetLogicalAncestors().OfType<TabItem>().FirstOrDefault()?.Tag );
         var epubCancel = placements[ StudioRibbonTab.Epub ].OfType<Button>().Single();
-        Assert.True( placements[ StudioRibbonTab.Validation ].Any() && AutomationProperties.GetName( epubCancel ) == UiText.CancelRunningValidation,
+        Assert.True( placements[ StudioRibbonTab.Validation ].Any() && AutomationProperties.GetName( epubCancel ) == FindingsText.CancelRunningValidation,
             "Cancel must be one command placed in the Validation ribbon and, with its name, in the EPUB ribbon" );
 
         var validation = gate.StartOutdatedValidation( studio );
@@ -464,7 +464,7 @@ public sealed partial class ProofingChecks
             epubCancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
             Assert.True( ReferenceEquals( studio.CommandTask, pending ) );
-            Assert.True( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
+            Assert.True( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == FindingsText.NoValidationRunning
                 && !Find<StackPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
             Assert.True( counter.Text == FindingsText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),
                 "A cancelled validation presented the result of the earlier profile as current: " + counter.Text );

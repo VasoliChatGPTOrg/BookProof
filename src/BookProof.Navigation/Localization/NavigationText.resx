@@ -470,4 +470,34 @@
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
   </data>
+  <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
+    <value>Current document · select an original/revision book source first. PDF is not a text search target.</value>
+  </data>
+  <data name="FindNotIncluded" xml:space="preserve">
+    <value>This edition does not include Find.</value>
+  </data>
+  <data name="FindRevisionTarget" xml:space="preserve">
+    <value>Revision EPUB · {0}</value>
+  </data>
+  <data name="FindSkippedResource" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="RenderedSearchInvalidDraft" xml:space="preserve">
+    <value>Invalid source draft; rendered search is unavailable.</value>
+  </data>
+  <data name="RenderedSearchRequiresContent" xml:space="preserve">
+    <value>Rendered search requires HTML/XHTML content.</value>
+  </data>
+  <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
+    <value>Revision EPUB · open a revision first.</value>
+  </data>
+  <data name="NoReplacementToUndo" xml:space="preserve">
+    <value>There is no replacement to undo in this view.</value>
+  </data>
+  <data name="SearchStructureDetail" xml:space="preserve">
+    <value>{0} · {1} · line {2}</value>
+  </data>
+  <data name="SearchLoadedBooks" xml:space="preserve">
+    <value>loaded books</value>
+  </data>
 </root>

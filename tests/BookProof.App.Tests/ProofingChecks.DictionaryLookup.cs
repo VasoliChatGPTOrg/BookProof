@@ -15,10 +15,10 @@ public sealed partial class ProofingChecks
         const string id = DictionaryLookupCommand.CommandId;
         var title = DictionaryUiText.DictionaryLookupCommandTitle;
         Assert.True( studio.State.PdfFocused && CommandMenuItems( studio, id ).All( item => !item.IsEnabled )
-            && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == UiText.SelectXhtmlForFormatting,
+            && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == SourceEditingText.SelectXhtmlForFormatting,
             "The dictionary menu and command search disagreed with the PDF context" );
         Execute( studio, id );
-        Assert.True( studio.GlobalStatus.Text == UiText.SelectXhtmlForFormatting, "Command execution reported a different refusal" );
+        Assert.True( studio.GlobalStatus.Text == SourceEditingText.SelectXhtmlForFormatting, "Command execution reported a different refusal" );
 
         var originalPath = studio.Session.Project.Before!.Documents[ 0 ].Path;
         studio.ActivateBookSource( BookSide.Original, originalPath );

@@ -471,4 +471,34 @@
   <data name="SearchFailed" xml:space="preserve">
     <value>Претрага није успела: {0}</value>
   </data>
+  <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
+    <value>Тренутни документ · прво изаберите извор оригиналне или ревидиране књиге. PDF није циљ претраге текста.</value>
+  </data>
+  <data name="FindNotIncluded" xml:space="preserve">
+    <value>Ово издање не укључује претрагу.</value>
+  </data>
+  <data name="FindRevisionTarget" xml:space="preserve">
+    <value>EPUB ревизије · {0}</value>
+  </data>
+  <data name="FindSkippedResource" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="RenderedSearchInvalidDraft" xml:space="preserve">
+    <value>Неисправан нацрт извора; претрага исцртаног текста није доступна.</value>
+  </data>
+  <data name="RenderedSearchRequiresContent" xml:space="preserve">
+    <value>Претрага исцртаног текста захтева HTML/XHTML садржај.</value>
+  </data>
+  <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
+    <value>EPUB ревизије · прво отворите ревизију.</value>
+  </data>
+  <data name="NoReplacementToUndo" xml:space="preserve">
+    <value>У овом приказу нема замене коју можете да поништите.</value>
+  </data>
+  <data name="SearchStructureDetail" xml:space="preserve">
+    <value>{0} · {1} · ред {2}</value>
+  </data>
+  <data name="SearchLoadedBooks" xml:space="preserve">
+    <value>учитане књиге</value>
+  </data>
 </root>

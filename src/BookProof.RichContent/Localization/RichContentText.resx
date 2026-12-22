@@ -480,4 +480,28 @@
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
   </data>
+  <data name="BulletedList" xml:space="preserve">
+    <value>Bulleted list</value>
+  </data>
+  <data name="NumberedList" xml:space="preserve">
+    <value>Numbered list</value>
+  </data>
+  <data name="IndentListItems" xml:space="preserve">
+    <value>Indent list items</value>
+  </data>
+  <data name="OutdentListItems" xml:space="preserve">
+    <value>Outdent list items</value>
+  </data>
+  <data name="RibbonEndnote" xml:space="preserve">
+    <value>Endnote</value>
+  </data>
+  <data name="RibbonThematicBreak" xml:space="preserve">
+    <value>Thematic break</value>
+  </data>
+  <data name="RibbonAutoIncrementPrintedPage" xml:space="preserve">
+    <value>Auto-increment printed page</value>
+  </data>
+  <data name="RibbonUsePdfPageForMarker" xml:space="preserve">
+    <value>Use PDF page for marker</value>
+  </data>
 </root>

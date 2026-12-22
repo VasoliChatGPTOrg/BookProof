@@ -40,7 +40,7 @@ public sealed partial class ShellChecks
         // Issue #604 (commands no test named): the scope chooser offers the scope in use first and applies the chosen one
         // without changing either chapter.
         var ( chooser, scopes, choosing ) = OpenTextChoices( studio, "source-scope" );
-        Assert.True( scopes.ItemCount == 3 && scopes.SelectedItem is ViewChoice<string> { Caption: var shown } && shown == UiText.RibbonWholeBook,
+        Assert.True( scopes.ItemCount == 3 && scopes.SelectedItem is ViewChoice<string> { Caption: var shown } && shown == RibbonText.RibbonWholeBook,
             "The scope chooser does not start at the whole book in use" );
         scopes.SelectedItem = scopes.Items.OfType<ViewChoice<string>>().Single( choice => choice.Caption == ControlsText.OptimizationSelection );
         InvokeTextDialogButton( chooser, ControlsText.Apply, choosing );

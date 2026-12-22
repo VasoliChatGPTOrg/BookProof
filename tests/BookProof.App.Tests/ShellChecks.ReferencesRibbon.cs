@@ -19,7 +19,7 @@ public sealed partial class ShellChecks
         var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
 
         Execute( studio, "layout-edit" );
-        Assert.True( Shown() == UiText.RibbonEditing && AutomationProperties.GetName( picker ) == UiText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
+        Assert.True( Shown() == RibbonText.RibbonEditing && AutomationProperties.GetName( picker ) == RibbonText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
         var panel = ( Flyout ) picker.Flyout!;
         panel.ShowAt( picker );
         Dispatcher.UIThread.RunJobs();
@@ -32,9 +32,9 @@ public sealed partial class ShellChecks
         panel.Hide();
 
         Execute( studio, "layout-compare" );
-        Assert.True( Shown() == UiText.RibbonFullComparison, "The picker kept the previous layout name: " + Shown() );
+        Assert.True( Shown() == RibbonText.RibbonFullComparison, "The picker kept the previous layout name: " + Shown() );
         Execute( studio, "layout-edit" );
-        Assert.True( Shown() == UiText.RibbonEditing );
+        Assert.True( Shown() == RibbonText.RibbonEditing );
 
         // The arrangement in use is the project's: a reopened project names it again.
         Execute( studio, "layout-reading" );
@@ -42,10 +42,10 @@ public sealed partial class ShellChecks
         ReopenProject( studio, "layout-name.bookproof" );
         Assert.True( Shown() == ReadingText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "Reopening the project lost the arrangement in use: " + Shown() );
         Execute( studio, "layout-edit" );
-        Assert.True( Shown() == UiText.RibbonEditing && studio.State.EditingArrangement == EditingArrangement.Editing );
+        Assert.True( Shown() == RibbonText.RibbonEditing && studio.State.EditingArrangement == EditingArrangement.Editing );
 
         var view = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.View ).Content!;
-        Assert.True( view.Children.OfType<RibbonGroup>().All( group => AutomationProperties.GetName( group ) != UiText.Workspace ), "View still duplicates the workspace layouts" );
+        Assert.True( view.Children.OfType<RibbonGroup>().All( group => AutomationProperties.GetName( group ) != ShellText.Workspace ), "View still duplicates the workspace layouts" );
 
         ResizeStudio( studio, 800 );
         Assert.True( picker.IsEffectivelyVisible && !picker.GetVisualDescendants().OfType<TextBlock>().Single().IsVisible, "A narrow header does not reduce the picker to its icon" );
@@ -186,7 +186,7 @@ public sealed partial class ShellChecks
         {
             services.Remove( services.Single( entry => entry.ImplementationInstance is StatusContribution { Id: "StudioStatusLanguage" } ) );
             services.AddSingleton( new StatusContribution( id, StatusPosition.BeforeMessage, 5, StudioClasses.Muted,
-                context => context.Progress is null ? null : UiText.Compare ) );
+                context => context.Progress is null ? null : ShellText.Compare ) );
         } );
         Assert.True( studio.FindControl<TextBlock>( "StudioStatusLanguage" ) is null );
         var label = Find<TextBlock>( studio, id );
@@ -196,7 +196,7 @@ public sealed partial class ShellChecks
         Assert.True( Grid.GetColumn( divider ) < Grid.GetColumn( reviewed ) );
         Assert.True( !label.IsVisible && !divider.IsVisible );
         Execute( studio, "two-way" );
-        Assert.True( label.IsVisible && label.Text == UiText.Compare );
+        Assert.True( label.IsVisible && label.Text == ShellText.Compare );
         Assert.True( divider.IsVisible && reviewed.IsVisible );
         Execute( studio, "mode-edit" );
         Assert.True( !label.IsVisible && !divider.IsVisible && !reviewed.IsVisible );
@@ -239,7 +239,7 @@ public sealed partial class ShellChecks
             .Where( button => button.Classes.Contains( "studio-pane-command" ) )
             .Select( AutomationProperties.GetName )
             .ToArray();
-        Assert.True( paneCommands.SequenceEqual( [ UiText.RibbonStartComparison, DocumentSurfacesText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
+        Assert.True( paneCommands.SequenceEqual( [ RibbonText.RibbonStartComparison, DocumentSurfacesText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
         Assert.True( Left( "Book" ) < Left( "File" ) && Left( "File" ) < Left( "Role" ), "The header identity is out of order" );
 
         var zoom = Find<Slider>( studio, "StudioZoom" );
@@ -316,7 +316,7 @@ public sealed partial class ShellChecks
         var save = studio.Commands[ "save" ].OfType<Button>().Single( button => button.Classes.Contains( "studio-application-command" ) );
         var commands = ( StackPanel ) save.Parent!;
         var captions = commands.Children.OfType<TextBlock>().Select( caption => caption.Text ).ToArray();
-        string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, UiText.Workspace ];
+        string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, ShellText.Workspace ];
         Assert.True( captions.SequenceEqual( sections.Select( section => section.ToUpper( CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
         var offered = commands.Children.OfType<Button>().Select( row => ( string ) row.Tag! ).ToArray();
         string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare" ];
@@ -503,21 +503,21 @@ public sealed partial class ShellChecks
         var version = studio.Session.ChangeVersion;
 
         var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
-        string[] groups = [ NavigationText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, ReadingText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
+        string[] groups = [ NavigationText.RibbonNotes, RibbonText.RibbonCitations, RibbonText.RibbonBibliography, ReadingText.RibbonNavigation, RibbonText.RibbonCaptionsAndIndex, RibbonText.RibbonZotero ];
         Assert.True( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V8.2" );
         // #675, #687. Build 2456 hid every Zotero action behind a menu at the approved 1440 DIP width.
-        var zotero = references.Children.OfType<RibbonGroup>().Single( group => AutomationProperties.GetName( group ) == UiText.RibbonZotero );
+        var zotero = references.Children.OfType<RibbonGroup>().Single( group => AutomationProperties.GetName( group ) == RibbonText.RibbonZotero );
         Assert.True( zotero.Size != RibbonGroupSize.Collapsed, "The Zotero group collapsed at 1440 DIP" );
 
         // Existing note, navigation and index commands moved here with their identities; Insert keeps content, structure and links.
         string[] moved = [ "insert-footnote", "insert-endnote", "toc", "generate-toc", "insert-cross-reference", "insert-caption", "insert-index-entry" ];
         Assert.True( moved.All( id => studio.Commands[ id ].Any( control => control.GetVisualAncestors().Contains( references ) ) ), "A moved command is not placed on References" );
         var insert = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Insert ).Content!;
-        Assert.True( insert.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( [ UiText.Content, UiText.Structure, UiText.RibbonLinks ] ),
+        Assert.True( insert.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( [ EditWorkspaceText.Content, RibbonText.Structure, EditWorkspaceText.RibbonLinks ] ),
             "Insert groups differ from V8.2" );
 
         var ( settings, closing ) = OpenViewDialog<BibliographySettingsDialog>( studio, "bibliography-settings" );
-        Assert.True( studio.Commands[ "bibliography-settings" ].Any( control => control.GetVisualAncestors().Contains( references ) ) && settings.Title == UiText.RibbonBibliographySettings,
+        Assert.True( studio.Commands[ "bibliography-settings" ].Any( control => control.GetVisualAncestors().Contains( references ) ) && settings.Title == RibbonText.RibbonBibliographySettings,
             "Bibliography settings is not a References command with its own dialog" );
         InvokeTextDialogButton( settings, ControlsText.Cancel, closing );
 
