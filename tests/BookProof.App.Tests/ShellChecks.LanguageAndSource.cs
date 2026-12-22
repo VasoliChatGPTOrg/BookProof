@@ -721,7 +721,7 @@ public sealed partial class ShellChecks
 
         // Shared by the version and field candidates of this test: one owner for loading the rewritten candidate and
         // checking that it was refused for the expected reason before any prompt, with the session, editor, draft,
-        // selection and file untouched, required by the duplicate-code gate (scripts/check_clones.py);
+        // selection and file untouched, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
         // owner request 2026-12-06 to refactor instead of extending the test clone list.
         void CheckCandidateRejected( string expectedMessagePart )
         {

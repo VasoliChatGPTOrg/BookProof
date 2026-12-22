@@ -751,7 +751,7 @@ public sealed partial class ShellChecks
     }
 
     // Shared by the two shared UI palette tests: one owner for reading the color of a solid brush,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static Color SolidColor( IBrush? brush ) => ( ( ISolidColorBrush ) brush! ).Color;
 

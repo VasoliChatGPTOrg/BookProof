@@ -605,7 +605,7 @@ public sealed partial class ProofingChecks
         return;
 
         // Shared by the audit and retry checks of this test: one owner for asking whether the Problems list holds a
-        // row the caller describes, required by the duplicate-code gate (scripts/check_clones.py);
+        // row the caller describes, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
         // owner request 2026-12-06 to refactor instead of extending the test clone list.
         bool ListsProblem( Func<InspectionRow, bool> describes ) => Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( describes );
     }

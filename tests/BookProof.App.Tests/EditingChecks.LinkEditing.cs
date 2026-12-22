@@ -269,7 +269,7 @@ public sealed partial class EditingChecks
 
     // Shared by the link, table, list and paragraph formatting workflows: one owner for opening the Revision draft an
     // edit produced and checking that it is modified and valid, with the caller's further condition in the same check,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static SourceBuffer ModifiedValidDraft( StudioWindow studio, string path, Func<bool>? alsoHolds = null )
     {

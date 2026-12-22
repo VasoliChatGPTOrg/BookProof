@@ -88,7 +88,7 @@ public abstract partial class GuiSuite : IDisposable
     private protected static IReadOnlySet<string> With( IReadOnlySet<string> names, string name ) => ValidationProfile.Set( names.Append( name ) );
 
     // Shared by the link, image and language editing tests, which each change the profile while their dialog is open: one
-    // owner for allowing one more attribute, required by the duplicate-code gate (scripts/check_clones.py).
+    // owner for allowing one more attribute, required by the duplicate-code gate (tools/BookProof.CodeMetrics).
     private protected static void AllowAttribute( StudioWindow studio, string attribute ) => ChangeProfile( studio, profile => profile with
     {
         AllowedAttributes = With( profile.AllowedAttributes, attribute )

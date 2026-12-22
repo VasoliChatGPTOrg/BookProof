@@ -22,7 +22,7 @@ public abstract partial class GuiSuite
     }
 
     // Shared by the workspace and Validation ribbon tests and SelectRibbonPage: one owner for finding a ribbon page by
-    // its kind, required by the duplicate-code gate (scripts/check_clones.py);
+    // its kind, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private protected static TabItem RibbonTab( StudioWindow studio, StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
 
@@ -438,7 +438,7 @@ public abstract partial class GuiSuite
     }
 
     // Shared by the comparison option and Compare/Edit tab tests: one owner for selecting a range in the Revision editor
-    // of a resource and then focusing it, required by the duplicate-code gate (scripts/check_clones.py);
+    // of a resource and then focusing it, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private protected static void SelectRevisionCode( StudioWindow studio, string path, int start, int length )
     {

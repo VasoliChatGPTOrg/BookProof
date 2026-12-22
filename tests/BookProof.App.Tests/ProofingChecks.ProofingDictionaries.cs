@@ -16,7 +16,7 @@ public sealed partial class ProofingChecks
 {
     // Shared by the proofing rule, exclusion, ignore, navigation and dictionary tests: one owner for the closing check
     // that the Revision's book.xhtml is still the opened source with no history step, and for closing the session,
-    // required by the duplicate-code gate (scripts/check_clones.py);
+    // required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static void CloseUnchangedSource( StudioWindow studio, string source )
     {

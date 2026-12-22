@@ -52,7 +52,7 @@ public sealed partial class ReferenceChecks
     private static ReferenceLocatorWorkbench OfferedLocators( StudioWindow studio, Func<ReferenceLocatorWorkbench, ReferenceLocatorChoice?>? answer = null ) =>
         OfferedWorkbench( studio, "reference-locators", ( dialogs, script ) => dialogs.ReferenceLocators = script, answer );
 
-    // Shared by the #608 locator and #609 edition comparison checks, required by the duplicate-code gate (scripts/check_clones.py) once
+    // Shared by the #608 locator and #609 edition comparison checks, required by the duplicate-code gate (tools/BookProof.CodeMetrics) once
     // #609 repeated the #608 steps: the workbench a dialog command offers, captured from the scripted answer, which then answers for it.
     private static TWorkbench OfferedWorkbench<TWorkbench, TChoice>( StudioWindow studio, string command, Action<ScriptedDialogs, Func<TWorkbench, Task<TChoice?>>> install,
         Func<TWorkbench, TChoice?>? answer ) where TWorkbench : class where TChoice : class
