@@ -31,7 +31,8 @@ public sealed partial class ReviewSuite
         ];
         using SourceComparisonDialog view = new( files );
         var rows = view.FindControl<ListBox>( "SourceComparisonRows" )!;
-        Assert.Equal( [ ( 1, 1 ), ( 2, 2 ), ( null, 3 ), ( 3, 4 ), ( 4, null ) ], view.Rows.Select( row => ( row.Before?.BeforeLine, row.After?.AfterLine ) ) );
+        Assert.Equal( [ ( 1, 1 ), ( 2, 2 ), ( null, 3 ), ( 3, 4 ), ( 4, null ) ],
+            view.Rows.Select( row => ( row.Before?.BeforeLine, row.After?.AfterLine ) ) );
         Assert.Equal( 1, rows.SelectedIndex );
         Click( "SourceComparisonNextChange" );
         Assert.Equal( 4, rows.SelectedIndex );

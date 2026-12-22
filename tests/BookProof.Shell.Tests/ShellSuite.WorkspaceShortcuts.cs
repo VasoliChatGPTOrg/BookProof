@@ -97,10 +97,13 @@ public sealed partial class ShellSuite
         Assert.Equal( [ "save", "activate", "declaration" ], started );
     }
 
-    private static CommandRouter ShortcutRouter() => new( () => null, () =>
+    private static CommandRouter ShortcutRouter() => new( () => null,
+        () =>
     [
-        new( "next", "Next change", "Review", new( Key.Down, ShortcutKeys.Alt ) ), new( "bold", "Bold", "Text", new( Key.B, ShortcutKeys.Command ) ),
-        new( "save", "Save", "Project", new( Key.S, ShortcutKeys.Command ) ), new( "help", "Help", "Workspace", new( Key.F6 ) ),
+        new( "next", "Next change", "Review", new( Key.Down, ShortcutKeys.Alt ) ),
+        new( "bold", "Bold", "Text", new( Key.B, ShortcutKeys.Command ) ),
+        new( "save", "Save", "Project", new( Key.S, ShortcutKeys.Command ) ),
+        new( "help", "Help", "Workspace", new( Key.F6 ) ),
         new( "refresh", "Refresh", "Book", new( Key.F5, Scope: ShortcutScope.Explorer ) ),
         new( "declaration", "Open declaration", "Source", new( Key.F12, Scope: ShortcutScope.Source ) )
     ] );

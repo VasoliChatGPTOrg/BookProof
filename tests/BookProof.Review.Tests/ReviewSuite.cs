@@ -522,7 +522,9 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             Assert.Equal( "WaitForTheCurrentFileWriteToFinish", await router.ExecuteAsync( "review-report" ) );
             host.Writing = false;
             Assert.True( await router.ExecuteAsync( "review-report" ) is null && host.Log.Count == 0 );
-            Assert.Equal( [ ControlsText.Format( ReviewText.ReviewReportExported, view.VisibleCount, view.VisibleCount, 0, 0, 0 ) ], await ExportAsync( () => { } ) );
+            Assert.Equal( [ ControlsText.Format( ReviewText.ReviewReportExported, view.VisibleCount, view.VisibleCount, 0, 0, 0 ) ], await ExportAsync( () =>
+            {
+            } ) );
             Assert.Equal( [ ReviewText.ReviewReportComparisonChanged ],
                 await ExportAsync( () => host.View = view with
                 {

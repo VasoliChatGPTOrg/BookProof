@@ -71,14 +71,15 @@ public sealed class ChangesPanel : ToolPanel
                         new( ChangeFilter.Restored, ReviewText.RestoredChangesFilter ) ) ),
                 _reviewed = Named( "StudioReviewedCount", Text( "", StudioClasses.Muted ) ) ),
             2 );
-        Results = Named( "StudioChanges", new ListBox
-        {
-            SelectedIndex = 0,
-            // Ctrl and Shift extend the selection for a selected-changes batch; a plain click or navigation selects one change.
-            SelectionMode = SelectionMode.Multiple,
-            ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) ),
-            Classes = { StudioClasses.Changes }
-        } );
+        Results = Named( "StudioChanges",
+            new ListBox
+            {
+                SelectedIndex = 0,
+                // Ctrl and Shift extend the selection for a selected-changes batch; a plain click or navigation selects one change.
+                SelectionMode = SelectionMode.Multiple,
+                ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) ),
+                Classes = { StudioClasses.Changes }
+            } );
         _overview = new( names,
             change =>
         {

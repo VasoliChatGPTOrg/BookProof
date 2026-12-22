@@ -94,7 +94,8 @@ public sealed partial class FormattingSuite
         await characters.ApplyPickedColorAsync( CharacterFormatting.CustomHighlight );
         Assert.Equal( [ FormattingText.CharacterFormattingApplied ], host.Shown() );
         Assert.Equal( 1, host.Session.HistoryCount );
-        Assert.Contains( host.Session.Project.After!.Resources, resource => resource.Key.EndsWith( ".css", StringComparison.Ordinal ) &&
+        Assert.Contains( host.Session.Project.After!.Resources,
+            resource => resource.Key.EndsWith( ".css", StringComparison.Ordinal ) &&
             Book.Decode( resource.Value ).Contains( "background-color", StringComparison.Ordinal ) );
 
         host.Select( "beta" );

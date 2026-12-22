@@ -13,21 +13,26 @@ public sealed class WorkspaceShortcuts( CommandRouter commands, Action<string> s
     /// </summary>
     public void Attach( Control workspace, Control outline, IReadOnlyCollection<string> formatting, Func<bool> documentFocused )
     {
-        workspace.AddHandler( InputElement.KeyDownEvent, ( _, e ) =>
+        workspace.AddHandler( InputElement.KeyDownEvent,
+            ( _, e ) =>
         {
             // Alt with an arrow moves between the changes from an editor too. A choice opens its own list with it.
             if ( e is { KeyModifiers: KeyModifiers.Alt, Key: Key.Down or Key.Up } && ( e.Source as Visual )?.FindAncestorOfType<ComboBox>( true ) is null )
             {
                 Run( commands.Shortcut( e ), e );
             }
-        }, RoutingStrategies.Tunnel, true );
-        workspace.AddHandler( InputElement.KeyDownEvent, ( _, e ) =>
+        },
+            RoutingStrategies.Tunnel,
+            true );
+        workspace.AddHandler( InputElement.KeyDownEvent,
+            ( _, e ) =>
         {
             if ( commands.Shortcut( e ) is { } id && formatting.Contains( id ) && documentFocused() )
             {
                 Run( id, e );
             }
-        }, RoutingStrategies.Tunnel );
+        },
+            RoutingStrategies.Tunnel );
         workspace.KeyDown += ( _, e ) =>
         {
             if ( outline.IsKeyboardFocusWithin && commands.ExplorerShortcut( e ) is { } refresh )
@@ -51,14 +56,16 @@ public sealed class WorkspaceShortcuts( CommandRouter commands, Action<string> s
     }
 
     /// <summary>The source shortcuts act on <paramref name="editor"/>, so <paramref name="activate"/> makes it the active one first.</summary>
-    public IDisposable AttachSource( Interactive editor, Action activate ) => editor.AddDisposableHandler( InputElement.KeyDownEvent, ( _, e ) =>
+    public IDisposable AttachSource( Interactive editor, Action activate ) => editor.AddDisposableHandler( InputElement.KeyDownEvent,
+        ( _, e ) =>
     {
         if ( commands.Shortcut( e, true ) is { } id )
         {
             activate();
             Run( id, e );
         }
-    }, RoutingStrategies.Tunnel );
+    },
+        RoutingStrategies.Tunnel );
 
     private void Run( string? id, KeyEventArgs e )
     {

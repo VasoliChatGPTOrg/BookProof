@@ -23,7 +23,8 @@ public sealed class DesignTyping( IDesignTypingHost host )
     {
         var range = input.Design?.Active.SourceOffset is null ? SourceSelectionState.TextRange( input ) : input.Range;
         return SourceParagraphKeys.Break( input.Source.Text, range.Anchor, range.Active, soft );
-    }, soft ? SourceEditingText.DesignSoftBreakInserted : SourceEditingText.DesignParagraphBreakInserted );
+    },
+        soft ? SourceEditingText.DesignSoftBreakInserted : SourceEditingText.DesignParagraphBreakInserted );
 
     /// <summary>Joins the paragraph that opens at <paramref name="opening"/> with the one before or after it.</summary>
     public Task MergeAsync( int opening, bool backward ) =>

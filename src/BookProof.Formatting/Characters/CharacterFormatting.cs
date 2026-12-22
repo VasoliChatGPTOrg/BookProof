@@ -66,7 +66,8 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
         ? host.ContentEdits.TransformAsync( input, SourceInlineFormatting.Clear, FormattingText.InlineFormattingCleared )
         : Task.CompletedTask;
 
-    private Task CopyAsync() => host.ContentEdits.RunDialogAsync( InlineFormattingCommands.Copy, async ( context, work ) =>
+    private Task CopyAsync() => host.ContentEdits.RunDialogAsync( InlineFormattingCommands.Copy,
+        async ( context, work ) =>
     {
         var formats = await SourceContentEdits.DescribeAsync( context.Selection, work, SourceInlineFormatting.Capture );
         if ( !work.IsCurrent || !host.Selections.IsCurrent( context.Selection ) )
@@ -92,7 +93,8 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
     /// Gives the selected text a CSS value through the isolated direct-formatting stylesheet. Pending drafts commit with the change
     /// as one undoable transaction, and the selection keeps covering the same text.
     /// </summary>
-    public Task ApplyAsync( string command, string property, string value ) => host.ContentEdits.RunDialogAsync( command, async ( context, work ) =>
+    public Task ApplyAsync( string command, string property, string value ) => host.ContentEdits.RunDialogAsync( command,
+        async ( context, work ) =>
     {
         SourceStructureResult result;
         try

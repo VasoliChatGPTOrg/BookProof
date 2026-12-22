@@ -53,7 +53,10 @@ public sealed partial class SourceEditingSuite
     [ Fact( DisplayName = "Resource grammar recognizes EPUB XML media types and leaves plain text plain" ) ]
     public void ChoosesGrammarByMediaType()
     {
-        foreach ( var mediaType in new[] { "application/oebps-package+xml", "application/x-dtbncx+xml", "image/svg+xml", "application/xml", "text/xml" } )
+        foreach ( var mediaType in new[]
+        {
+            "application/oebps-package+xml", "application/x-dtbncx+xml", "image/svg+xml", "application/xml", "text/xml"
+        } )
         {
             Assert.Equal( ( mediaType, SourceGrammar.Xml ), ( mediaType, GrammarOf( "resource", mediaType ) ) );
         }

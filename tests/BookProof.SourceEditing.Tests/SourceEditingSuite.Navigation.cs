@@ -40,8 +40,10 @@ public sealed partial class SourceEditingSuite
         Assert.Equal( [ SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError ], host.Shown() );
         host.Listed = [ finding ];
         await host.Navigator.OpenAsync( row );
-        Assert.Equal( [ $"open {offset}", $"reveal {offset}..{offset + 5}",
-            ControlsText.Format( SourceEditingText.SourceError, BookSide.Revision, Path, finding.Line, finding.Column ) ], host.Shown() );
+        Assert.Equal( [ $"open {offset}",
+            $"reveal {offset}..{offset + 5}",
+            ControlsText.Format( SourceEditingText.SourceError, BookSide.Revision, Path, finding.Line, finding.Column ) ],
+            host.Shown() );
         Assert.Equal( "After", host.Editor.SelectedText );
 
         host.Opening = () => throw new IOException( "unreadable" );
@@ -74,7 +76,7 @@ public sealed partial class SourceEditingSuite
         Assert.True( await host.Navigator.RevealAsync( place, 5, () => true ) );
         Assert.Equal( ( "After", place.SourceOffset + 5 ), ( host.Editor.SelectedText, host.Editor.CaretOffset ) );
         Assert.True( await host.Navigator.RevealAsync( place, draft.Length, () => true ) );
-        Assert.Equal( draft[ place.SourceOffset.Value.. ], host.Editor.SelectedText );
+        Assert.Equal( draft[ place.SourceOffset.Value .. ], host.Editor.SelectedText );
         host.Editor.Select( 0, 0 );
         Assert.False( await host.Navigator.RevealAsync( place with
         {
@@ -127,7 +129,9 @@ public sealed partial class SourceEditingSuite
 
         public ImmutableArray<SourceDiagnostic> Listed { get; set; } = [];
 
-        public Action Opening { get; set; } = () => { };
+        public Action Opening { get; set; } = () =>
+        {
+        };
 
         /// <summary>What the navigation opened, revealed and reported since the last call.</summary>
         public string[] Shown() => TakeShown( _log );

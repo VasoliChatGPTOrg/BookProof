@@ -80,7 +80,8 @@ public sealed partial class PdfEvidenceSuite
                 dialog.FindControl<NumericUpDown>( field )!.Value = percent;
                 Dispatcher.UIThread.RunJobs();
             }
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     // Introduced by 591061a4 "Cancel in-flight PDF page requests when their source retires" (no issue cited): the page

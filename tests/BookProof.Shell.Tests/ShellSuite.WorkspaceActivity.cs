@@ -64,7 +64,9 @@ public sealed partial class ShellSuite
 
         async Task ReportAsync()
         {
-            using ( reported.Begin( WorkKind.Searching, "search", () => { } ) )
+            using ( reported.Begin( WorkKind.Searching, "search", () =>
+            {
+            } ) )
             {
                 await work.Task;
             }
@@ -95,7 +97,9 @@ public sealed partial class ShellSuite
 
         static WorkspaceActivity Activity( Func<Task> followUp )
         {
-            WorkspaceActivity activity = new( new(), new( _ => { } ), () => Task.CompletedTask );
+            WorkspaceActivity activity = new( new(), new( _ =>
+            {
+            } ), () => Task.CompletedTask );
             activity.WaitWhenSettled( followUp );
             return activity;
         }
