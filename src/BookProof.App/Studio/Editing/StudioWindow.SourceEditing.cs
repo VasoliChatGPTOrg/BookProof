@@ -127,8 +127,8 @@ public sealed partial class StudioWindow
 
         public ParagraphSelection? StyleSelection
         {
-            get => Window.StyleSelection;
-            set => Window.StyleSelection = value;
+            get => Window.StyleInspector.StyleSelection;
+            set => Window.StyleInspector.StyleSelection = value;
         }
 
         public SourceBuffer? ActiveBuffer => Window.ActiveBuffer;

@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
             Window.Synchronizer.UseCaret( location.Side );
             if ( Window.State.ActiveSide != location.Side || PdfFocused || location.BlockIndex is not { } index )
                 return;
-            Window.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
+            Window.StyleInspector.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
             Window.UpdateStyleInspector();
         }
 

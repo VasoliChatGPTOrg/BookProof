@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
         TabActions.UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();
-        UpdateCommandAvailability( _styleManagementCommands );
+        UpdateCommandAvailability( StyleCommands.LibraryCommands );
         UpdateContentCommands();
         UpdateCommandAvailability( _sessionCommands );
         ValidationReportCommands.Refresh( Commands, ReportUnavailable(), _fileWrites.FailureFor( FileWrite.Report ) );
@@ -257,7 +257,7 @@ public sealed partial class StudioWindow
         CleanupLiveViews();
         Positions.ClearReveals();
         ClearLivePdfData();
-        StyleSelection = null;
+        StyleInspector.StyleSelection = null;
         _scan.SourcePath = null;
     }
 

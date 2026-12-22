@@ -1,6 +1,3 @@
-using Avalonia.Input;
-using Avalonia.Interactivity;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -16,7 +13,7 @@ public sealed partial class StudioWindow
 
     private void AttachFindActions()
     {
-        FindController.Attach( _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
+        FindController.Attach( this, _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
         Activity.WaitWhenIdle( () => FindController.Pending );
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
@@ -26,16 +23,6 @@ public sealed partial class StudioWindow
             EnsureFindPaneSpace();
             QueueFind( true );
         };
-        AddHandler( KeyDownEvent,
-            ( _, e ) => Events.Start( async () =>
-        {
-            if ( e.Key != Key.F3 || string.IsNullOrEmpty( _findPanel.Query ) )
-                return;
-            e.Handled = true;
-            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? FindCommands.Previous : FindCommands.Next );
-        } ),
-            RoutingStrategies.Tunnel,
-            true );
     }
 
     private void ResetFindForSession()
@@ -132,7 +119,7 @@ public sealed partial class StudioWindow
         Linked.SelectRenderedMatch( buffer, selection, view );
         if ( selection.Active.BlockIndex is { } block )
         {
-            StyleSelection = new( side, path, block, buffer.Revision );
+            StyleInspector.StyleSelection = new( side, path, block, buffer.Revision );
             UpdateStyleInspector();
         }
         Positions.StoreReading( new( selection.Active ) );

@@ -108,5 +108,5 @@ public sealed partial class StudioWindow : IContentCommandHost
         } );
 
     private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
-        StyleSelection = Selections.SetResult( buffer, result, Linked.SourceLocation );
+        StyleInspector.StyleSelection = Selections.SetResult( buffer, result, Linked.SourceLocation );
 }

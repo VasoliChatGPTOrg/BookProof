@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
 
         public void NavigationChanged( BookSide side ) => Window.NavigationChanged( side, false );
 
-        public void UpdateSelectionCommands() => Window.UpdateCommandAvailability( Window._styleSelectionCommands );
+        public void UpdateSelectionCommands() => Window.UpdateCommandAvailability( Window.StyleCommands.SelectionCommands );
 
         public void ShowParagraphIdentity( IElement paragraph, IElement inspected, bool editable ) => Window.ShowParagraphIdentity( paragraph, inspected, editable );
 
@@ -128,14 +128,14 @@ public sealed partial class StudioWindow
 
         public string SelectedStyleId
         {
-            get => Window._selectedStyleId;
-            set => Window._selectedStyleId = value;
+            get => Window.StyleInspector.SelectedStyleId;
+            set => Window.StyleInspector.SelectedStyleId = value;
         }
 
         public ParagraphSelection? StyleSelection
         {
-            get => Window.StyleSelection;
-            set => Window.StyleSelection = value;
+            get => Window.StyleInspector.StyleSelection;
+            set => Window.StyleInspector.StyleSelection = value;
         }
 
         public string? ActiveRevisionPath => Window.State is { ActiveSide: BookSide.Revision, ActivePath: { } path } ? path : null;
