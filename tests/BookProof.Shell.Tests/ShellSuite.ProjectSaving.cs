@@ -116,7 +116,7 @@ public sealed partial class ShellSuite
             }
         }
 
-        public Task RefreshAsync() => Task.CompletedTask;
+        public Task RefreshAfterStructureChangeAsync() => Task.CompletedTask;
 
         public Task SaveAsync( ReviewProject project, string path )
         {

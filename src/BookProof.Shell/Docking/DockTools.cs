@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Shell.Docking;
 public interface IDockToolHost
 {
     WorkspaceState State { get; }
-    bool FileWriteInProgress { get; }
+    bool Writing { get; }
 
     void Track( string id, Control control );
 
@@ -20,7 +20,7 @@ public interface IDockToolHost
 
     void Report( string message );
 
-    void CaptureWorkspaceReading();
+    void CaptureReading();
 
     Task OpenComparisonAsync();
 
@@ -158,7 +158,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
         {
             if ( Layout.FloatingWindow( id ) is { } window )
             {
-                window.IsEnabled = !host.FileWriteInProgress;
+                window.IsEnabled = !host.Writing;
             }
         }
 
@@ -167,7 +167,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public async Task ChangeAsync( string action, string id )
     {
-        if ( Layout is null || host.FileWriteInProgress || !Layout.PaneIds.Contains( id ) )
+        if ( Layout is null || host.Writing || !Layout.PaneIds.Contains( id ) )
             return;
         if ( DockAction.All.FirstOrDefault( entry => entry.Id == action ) is not { } operation )
             return;
@@ -176,7 +176,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
         {
             await host.OpenComparisonAsync();
         }
-        host.CaptureWorkspaceReading();
+        host.CaptureReading();
         switch ( action )
         {
             case "left":

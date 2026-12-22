@@ -118,7 +118,7 @@ public sealed partial class EpubStructureSuite
         public Task<FileNameChoice?> FileNameAsync( object owner, FileNameRequest request ) =>
             Task.FromResult( Name( request ) is { } name ? new FileNameChoice( name, request.DocumentTitle ) : null );
 
-        public Task RefreshAsync()
+        public Task RefreshAfterStructureChangeAsync()
         {
             _log.Add( "refresh" );
             return Task.CompletedTask;

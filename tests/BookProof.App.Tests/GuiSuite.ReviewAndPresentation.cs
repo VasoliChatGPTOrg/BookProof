@@ -358,7 +358,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = StartupDemo();
-            Check( studio.LivePdfCount > 0 );
+            Check( studio.PdfPages.Scan.PageCount > 0 );
             SaveLaidOutCapture( studio, "live-compare.png" );
             var pdf = studio.Session.Project.PdfContent;
             Execute( studio, "three-way" );
@@ -378,7 +378,7 @@ internal sealed partial class GuiSuite
             Check( zoomedIn > zoom && studio.State.PdfView.Zoom < zoomedIn && studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfContent.SequenceEqual( pdf ),
                 $"PDF zoom did not step in and out: {zoom} → {zoomedIn} → {studio.State.PdfView.Zoom}" );
             ClickCommandButton( studio, "pdf-zoom-in" );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             var editor = studio.State.Editor;
             Execute( studio, "view-code" );
             Check( studio.State.Editor == editor && studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
@@ -394,7 +394,7 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Check( studio.Session.Project.PdfPage == 2 );
             studio.Session.Project.PageMapping.Offset = 1;
-            Pump( studio.FollowLivePdfAsync() );
+            Pump( studio.PdfPages.FollowLivePdfAsync() );
             Check( studio.Session.Project.PdfPage == 3 );
             studio.State.FollowPdf = false;
             Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 1;
@@ -402,7 +402,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "set-anchor" );
             Check( studio.Session.Project.PageMapping.Anchors.Count == 1 && studio.Session.Project.PdfPage == 1 );
             studio.State.FollowPdf = true;
-            Pump( studio.FollowLivePdfAsync() );
+            Pump( studio.PdfPages.FollowLivePdfAsync() );
             Check( studio.Session.Project.PdfPage == 1 );
             Execute( studio, "reset-anchors" );
             Check( studio.Session.Project.PageMapping.Offset == 1 && studio.Session.Project.PdfPage == 3 );
@@ -433,7 +433,7 @@ internal sealed partial class GuiSuite
             var bytes = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
             Execute( studio, "pdf-next" );
-            Check( studio.Session.Project.PdfPage == Math.Min( page + 1, studio.LivePdfCount ) );
+            Check( studio.Session.Project.PdfPage == Math.Min( page + 1, studio.PdfPages.Scan.PageCount ) );
             Execute( studio, "pdf-previous" );
             Check( studio.Session.Project.PdfPage == page );
             Execute( studio, "pdf-fit-page" );
@@ -593,7 +593,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft.Contains( "<blockquote" ) && buffer.Draft.Contains( "bp-quote" ) );
             Check( !buffer.Draft.Contains( "bp-heading-2" ) );
             var after = studio.Session.Project.After;
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             Execute( studio, "select-style:body" );
             Check( ReferenceEquals( after, studio.Session.Project.After ) );
         } );
@@ -681,11 +681,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-next" );
             var savedPage = studio.Session.Project.PdfPage;
             studio.State.FollowPdf = true;
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             var restored = RestoreInSecondWindow( studio, "pdf-focus.bookproof" );
             Check( restored.State is { ThreeWay: true, PdfFocused: true, FollowPdf: true } && restored.Session.Project.PdfPage == savedPage );
             Check( restored.DocumentStatus.Text!.StartsWith( "PDF ·", StringComparison.Ordinal ) && restored.Commands[ "view-code" ].All( c => !c.IsVisible ) );
-            Check( restored.LivePdfCount == studio.LivePdfCount && !restored.Session.Dirty );
+            Check( restored.PdfPages.Scan.PageCount == studio.PdfPages.Scan.PageCount && !restored.Session.Dirty );
             studio.CloseTestSession();
             restored.CloseTestSession();
         } );

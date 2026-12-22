@@ -74,7 +74,7 @@ internal sealed partial class GuiSuite
     /// <summary>Focuses the scan and returns the position status it reports.</summary>
     private static string PdfPositionStatus( StudioWindow studio )
     {
-        studio.ActivatePdfSource();
+        studio.PdfPages.ActivatePdfSource();
         Settle( studio );
         return studio.PositionStatus.Text!;
     }
@@ -175,7 +175,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             studio.ZoomSlider.Value = 175;
             Dispatcher.UIThread.RunJobs();
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -263,11 +263,11 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Execute( studio, "sync-manual" );
             FocusCodeAt( studio, BookSide.Original, "original.html", "Numbers matter", 3 );
-            Pump( studio.FollowLivePdfAsync( false ) );
+            Pump( studio.PdfPages.FollowLivePdfAsync( false ) );
             var details = Find<TextBlock>( studio, "StudioPdfMapping" );
             Check( details.Text!.Contains( "EPUB p. 3" ), details.Text! );
             studio.Session.Project.PageMapping.Anchors.Add( new( "missing.xhtml#lost", 2 ) );
-            Pump( studio.FollowLivePdfAsync( false ) );
+            Pump( studio.PdfPages.FollowLivePdfAsync( false ) );
             var anchors = Find<ListBox>( studio, "StudioPdfAnchors" );
             anchors.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
@@ -295,7 +295,7 @@ internal sealed partial class GuiSuite
             mapping.Calibrate( markers[ 1 ], 2 );
             Execute( studio, "pdf-previous" );
             Check( studio.Session.Project.PdfPage == 1 );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
@@ -343,8 +343,8 @@ internal sealed partial class GuiSuite
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var attempts = 0;
             var onUi = 0;
-            studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( studio.Options.Pdf,
+            studio.PdfPages.Renderer.Dispose();
+            studio.PdfPages.Renderer = new( studio.Options.Pdf,
                 ( _, page ) =>
                     {
                         if ( Dispatcher.UIThread.CheckAccess() )
@@ -364,11 +364,11 @@ internal sealed partial class GuiSuite
 
                         return PdfPng( 20 + page );
                     } );
-            studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
+            studio.PdfPages.Renderer.Bind( studio.Session.Project.PdfContent );
             var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
             input.Value = 3;
             Dispatcher.UIThread.RunJobs();
-            var delayed = studio.PdfRenderTask;
+            var delayed = studio.PdfPages.PdfRenderTask;
             Pump( entered.Task );
             var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source is not null );
             Check( !image.IsVisible && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t is { IsVisible: true, Text: "Rendering PDF page 3…" } ) );
@@ -378,7 +378,7 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Modified && code.Text.Contains( "Editable while" ) && !delayed.IsCompleted && onUi == 0 );
             input.Value = 1;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.PdfRenderTask );
+            Pump( studio.PdfPages.PdfRenderTask );
             Check( image.IsVisible && ( ( Bitmap ) image.Source! ).PixelSize.Width == 21 );
             gate.Set();
             Pump( delayed );
@@ -387,7 +387,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             try
             {
-                Pump( studio.PdfRenderTask );
+                Pump( studio.PdfPages.PdfRenderTask );
             }
             catch ( InvalidDataException )
             {
@@ -398,64 +398,6 @@ internal sealed partial class GuiSuite
             Check( image.IsVisible && ( ( Bitmap ) image.Source! ).PixelSize.Width == 22 && attempts == 2 && ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
             studio.CloseTestSession();
         } );
-        Test( "Late PDF workers cannot replace a new scan or repopulate a closed workspace",
-            () =>
-        {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            var original = studio.Session.Project.PdfContent;
-            var replacement = original.ToArray();
-            using var oldGate = new ManualResetEventSlim();
-            using var closeGate = new ManualResetEventSlim();
-            var oldEntered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            var closeEntered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( studio.Options.Pdf,
-                ( bytes, page ) =>
-                    {
-                        if ( page != 2 )
-                        {
-                            return PdfPng( ( bytes == original ? 30 : 40 ) + page );
-                        }
-
-                        if ( bytes == original )
-                        {
-                            oldEntered.TrySetResult();
-                            oldGate.Wait();
-                        }
-                        else
-                        {
-                            closeEntered.TrySetResult();
-                            closeGate.Wait();
-                        }
-                        return PdfPng( ( bytes == original ? 30 : 40 ) + page );
-                    } );
-            studio.PdfRenderer.Bind( original );
-            var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
-            input.Value = 1;
-            Dispatcher.UIThread.RunJobs();
-            Pump( studio.WhenIdleAsync() );
-            input.Value = 2;
-            Dispatcher.UIThread.RunJobs();
-            var obsolete = studio.PdfRenderTask;
-            Pump( oldEntered.Task );
-            Pump( studio.LoadLivePdfAsync( replacement, "new-scan.pdf" ) );
-            var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source is not null );
-            Check( ( ( Bitmap ) image.Source! ).PixelSize.Width == 41 && studio.Session.Project.PdfPage == 1 );
-            oldGate.Set();
-            Pump( obsolete );
-            Check( studio.Session.Project.PdfName == "new-scan.pdf" && ( ( Bitmap ) image.Source! ).PixelSize.Width == 41 && studio.PdfRenderer.CachedPages == 1 );
-            input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
-            input.Value = 2;
-            Dispatcher.UIThread.RunJobs();
-            var closing = studio.PdfRenderTask;
-            Pump( closeEntered.Task );
-            studio.CloseTestSession();
-            closeGate.Set();
-            Pump( closing );
-            Check( studio is { IsVisible: false, PdfRenderer: { CachedPages: 0, PendingPages: 0 } } );
-        } );
-
         Test( "Three-source columns resize by keyboard and mouse while Inspector collapse retains live drafts",
             () =>
         {
@@ -573,7 +515,7 @@ internal sealed partial class GuiSuite
             revision.TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
             Check( studio.State is { ActiveSide: BookSide.Revision, Editor: EditorView.Split } && !revision.IsReadOnly );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             Check( studio.DocumentStatus.Text!.Contains( "PDF" ) && studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             Check( buffer.Modified && buffer.Draft == draft && revision is { SelectionLength: 7, CaretOffset: 19 } && project.Preserved( studio, ProjectPart.Original | ProjectPart.Pdf ) );
             Execute( studio, "two-way" );

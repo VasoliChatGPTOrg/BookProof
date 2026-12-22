@@ -7,7 +7,7 @@ public interface IAutomationPanelHost
 
     EditingSession Editing { get; }
 
-    bool IsClosed { get; }
+    bool Closed { get; }
 
     Button Command( string id, string label, string icon );
 

@@ -63,8 +63,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ), "edit" );
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
-            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "contrast.pdf" ) );
+            LoadSampleScan( studio, "contrast.pdf" );
             Execute( studio, "layout-pdf", "tool:float:find" );
             var floating = studio.ToolDock!.FloatingWindow( "find" )!;
             Window[] dialogs =

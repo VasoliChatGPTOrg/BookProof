@@ -2,60 +2,57 @@ using Vipl.BookProof.UI.Diagnostics;
 
 namespace Vipl.BookProof.PdfEvidence;
 
-/// <summary>Host-owned shell controls, active scan lifetime and integration callbacks for the page presenter.</summary>
+/// <summary>What the scan's view asks of the window it is shown in: the comparison, the document area, the commands and the status.</summary>
 public interface IPdfPageHost
 {
     EditingSession Session { get; }
-    LivePdfScan Scan { get; }
-    PdfPageCache PdfRenderer { get; }
-    PdfInspectorPanel Inspector { get; }
     PdfEvidenceSession? Evidence { get; }
     TextChange? Change { get; }
     Comparison? Comparison { get; }
     bool ComparisonCurrent { get; }
     IReadOnlyList<PageMarker> BaselinePages { get; }
     Control Theme { get; }
-    int PreviewDpi { get; }
     bool Closed { get; }
-    bool Retired { get; }
+    bool Writing { get; }
     bool Rendering { get; }
-    bool RestoringLocations { get; }
+    SuppressionScope Restoring { get; }
     bool Synchronizing { get; }
-    bool PdfFocused { get; }
-    SuppressionScope RestoringPdf { get; }
-    LatestOperation DisplayOperation { get; }
-    WorkerSlots DisplayGate { get; }
     SyncScrollAnimator Scroll { get; }
+    SyncPanes ActiveSyncPane { get; }
     IReadOnlyDictionary<string, List<Control>> Commands { get; }
     EventWork Events { get; }
-    string PdfTitle { get; }
-    string OpenTitle { get; }
 
     Control EmptyPane( string title, string message, Button action );
 
-    Control ScanPane( string name, Control content );
+    Control ScanPane( string? name, Control content );
 
-    void RegisterCleanup( Action cleanup );
+    void OnDetach( Action cleanup );
 
-    Button Cmd( string id, string label, string icon );
+    Button Command( string id, string label, string? icon = null );
 
-    Button PdfIconButton( string id, string label, string icon );
+    Button ThreeWayCommand();
 
-    MenuItem PdfMenuItem( string id, string label, bool check = false );
+    MenuItem CommandItem( string id, string label, bool check = false );
 
     IDisposable BeginRender( Action cancel );
 
     void ShowStatus( string message );
 
-    void ReportFailure( Exception failure );
+    void ReportFailure( Exception failure, string operation, string? message );
 
     string? CommandUnavailable( string id );
 
+    Task<bool> ConfirmRemovalAsync( string? name );
+
     Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages );
+
+    void CaptureReading();
 
     void CancelChangeNavigation();
 
-    void ActivatePdfSource();
+    void ScanActivated();
+
+    void ScanTextRead();
 
     void UpdateLayout();
 
@@ -69,9 +66,6 @@ public interface IPdfPageHost
 
     void PdfNavigationChanged();
 
-    PdfAlignmentPanel Alignment { get; }
-    SyncPanes ActiveSyncPane { get; }
-
     int SourceOffset( SourceBuffer buffer, DocumentLocation location );
 
     void MarkUnsaved();
@@ -82,7 +76,7 @@ public interface IPdfPageHost
 
     void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help );
 
-    void ReportRenderFailure( Exception failure, string message );
-
     Task RefreshAfterDraftEditAsync();
+
+    Task RefreshAfterStructureChangeAsync();
 }

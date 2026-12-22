@@ -47,8 +47,6 @@ public sealed partial class StudioWindow
             }
             return Window.OpenExplorerLocationAsync( location );
         }
-
-        public void Refresh() => Window.UpdateContentCommands();
     }
 
     private void UpdateProofingFilterContext() => ActiveProofing?.EnterWorkspace( CustomTabs.Workspace?.Id );

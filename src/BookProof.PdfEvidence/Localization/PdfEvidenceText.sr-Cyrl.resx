@@ -302,4 +302,31 @@
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF нема читљивих страна.</value>
   </data>
+  <data name="OpenPDF" xml:space="preserve">
+    <value>Отвори PDF</value>
+  </data>
+  <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
+    <value>PDF је замењен · калибрација је враћена за нови скен</value>
+  </data>
+  <data name="PdfSourceRemoved" xml:space="preserve">
+    <value>Скенирани PDF је уклоњен из пројекта; сачувајте да бисте задржали промену.</value>
+  </data>
+  <data name="RemoveAnchor" xml:space="preserve">
+    <value>Уклони сидро</value>
+  </data>
+  <data name="RemovePdfConsequence" xml:space="preserve">
+    <value>Скен, калибрација страна, правоугаоници и провере напуштају пројекат, а поређење се враћа на две књиге. Обе књиге и PDF датотека на диску остају непромењени.</value>
+  </data>
+  <data name="ResetAnchors" xml:space="preserve">
+    <value>Врати сидра на почетно</value>
+  </data>
+  <data name="SetUpdateAnchor" xml:space="preserve">
+    <value>Постави / ажурирај сидро</value>
+  </data>
+  <data name="VerifySelectedChange" xml:space="preserve">
+    <value>Провери изабрану измену</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
+    <value>Сачекајте упис датотеке пре замене изворног PDF-а.</value>
+  </data>
 </root>

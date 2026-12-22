@@ -35,12 +35,30 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
         button.Content = icon is null ? Text( label ) : Row( Glyph( icon ), Text( label ) );
         Describe( button, label );
         ToolTip.SetTip( button, Tip( command, label ) );
-        Track( id, button );
-        if ( !attached() )
-            return button;
-        CommandPlacements.Attach( id, button, execute );
-        onRetire( () => placements[ id ].Remove( button ) );
+        Place( id, button );
         return button;
+    }
+
+    /// <summary>Creates a menu item for a command, with a check mark when the command switches something on and off.</summary>
+    public MenuItem CreateItem( string id, string label, bool check = false )
+    {
+        MenuItem item = new()
+        {
+            Header = label,
+            Tag = id,
+            ToggleType = check ? MenuItemToggleType.CheckBox : MenuItemToggleType.None
+        };
+        Place( id, item );
+        return item;
+    }
+
+    private void Place( string id, Control control )
+    {
+        Track( id, control );
+        if ( !attached() )
+            return;
+        CommandPlacements.Attach( id, control, execute );
+        onRetire( () => placements[ id ].Remove( control ) );
     }
 
     public static string Tip( CommandDefinition? command, string label ) => command?.Shortcut?.ToString() is { Length: > 0 } shortcut

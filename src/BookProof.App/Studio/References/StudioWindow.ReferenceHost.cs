@@ -9,15 +9,13 @@ public sealed partial class StudioWindow
 
         string? IReferenceNavigationHost<Window>.Scan => CurrentScan;
 
-        private string? CurrentScan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window._scan.Identity;
+        private string? CurrentScan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
 
         CitationSourceRange? IReferenceCommandHost<Window>.Selection( bool editable ) =>
             Window.ContentEdits.Unavailable( editable, UiText.Lookup ) is null ? CitationSelection.Read( Window.Selections.Peek() ) : null;
 
         Task ICitationCommandHost<Window>.RunAtSelectionAsync( string command, Func<ICitationSelection, LatestOperation.Ticket, Task> workflow ) =>
             Window.ContentEdits.RunDialogAsync( command, ( context, work ) => workflow( new CitationSelection( Window.ContentEdits, context ), work ) );
-
-        void IReferenceCommandHost<Window>.UpdateCommands() => Window.UpdateContentCommands();
 
         Task<string?> ICitationCommandHost<Window>.PickLibraryAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
@@ -29,7 +27,7 @@ public sealed partial class StudioWindow
         /// </summary>
         async Task<ReferenceScan?> IReferenceNavigationHost<Window>.ReadScanAsync()
         {
-            await Window.PdfTextTask;
+            await Window.PdfPages.TextLayer.Pending;
             if ( Closed || CurrentScan is not { } scan )
                 return null;
 
@@ -37,7 +35,7 @@ public sealed partial class StudioWindow
             var pdf = project.PdfContent;
             return new( scan,
                 project.PdfName ?? PdfEvidenceText.PDFSource,
-                Window.ScanText.Text,
+                Window.PdfPages.TextLayer.Text,
                 new( Window._runtime.ScanOcr,
                     ( page, ct ) => Task.Run( () => PdfRasterizer.PageImage( pdf, page, ScanOcrFallback.PageImageDpi ), ct ),
                     ScanOcrFallback.LanguagesFor( TextNormalization.BookLanguage( project.After?.Metadata ?? [] ) ) ),

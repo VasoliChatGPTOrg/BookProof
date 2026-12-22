@@ -28,7 +28,7 @@ public interface IProofingReviewHost
 
     void Report( string message );
 
-    void Refresh();
+    void UpdateContentCommands();
 }
 
 /// <summary>Owns the checks, queue, filtering, navigation, corrections and ignore decisions for one view across session changes.</summary>
@@ -82,7 +82,7 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
     {
         if ( Active is { } finding && host.Participant?.Choose( finding, replacement ) == true )
         {
-            host.Refresh();
+            host.UpdateContentCommands();
         }
     }
 
@@ -103,7 +103,7 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
         {
             host.Participant?.SelectFinding( null );
         }
-        host.Refresh();
+        host.UpdateContentCommands();
     }
 
     public async Task ShowAsync()
@@ -132,7 +132,7 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
     public void Select( ProofingDiagnostic? issue )
     {
         host.Participant?.SelectFinding( issue );
-        host.Refresh();
+        host.UpdateContentCommands();
     }
 
     public Task RevealSelectedAsync()
@@ -150,7 +150,7 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
             return;
         host.Participant?.SelectFinding( null );
         host.Report( ProofingText.ProofingOccurrenceIgnored );
-        host.Refresh();
+        host.UpdateContentCommands();
     }
 
     public async Task IgnoreMatchingAsync()
@@ -171,6 +171,6 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
         Results.IgnoreMatching( queue, rule );
         host.Participant?.SelectFinding( null );
         host.Report( ProofingText.ProofingIgnoreRuleSaved );
-        host.Refresh();
+        host.UpdateContentCommands();
     }
 }

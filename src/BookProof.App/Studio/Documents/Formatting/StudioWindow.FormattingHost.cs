@@ -29,8 +29,6 @@ public sealed partial class StudioWindow
     {
         public string? SelectionUnavailable() => Window.ContentSelectionUnavailable();
 
-        public void UpdateContentCommands() => Window.UpdateContentCommands();
-
         public Task<string?> PickColorAsync() => Window.Dialogs.ColorAsync( Window );
 
         public bool IsExpected( Exception failure ) => CommandFailurePolicy.IsExpected( failure );
@@ -38,8 +36,6 @@ public sealed partial class StudioWindow
         public DraftStyleOptimizer? Optimizer => Window.SessionParticipants?.Find<DraftStyleOptimizer>();
 
         public bool Busy => Writing || Window._commandRouter.IsExecuting || Window._inputGate.IsLocked;
-
-        public void CaptureReading() => Window.CaptureWorkspaceReading();
 
         public void RefreshStyles() => Window.UpdateStyleInspector();
 

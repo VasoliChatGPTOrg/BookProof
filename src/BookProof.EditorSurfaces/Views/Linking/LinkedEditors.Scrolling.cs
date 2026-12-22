@@ -68,7 +68,7 @@ public sealed partial class LinkedEditors
         }, Math.Clamp( within / Math.Max( 1, target.Bounds.Height ), 0, 1 ) ),
             EditorView.Design,
             false );
-        host.Layout();
+        host.UpdateLayout();
     }
 
     /// <summary>Scrolls Code to the source offset of the Design line at the reading fraction; a line without a source offset is not followed.</summary>
@@ -89,7 +89,7 @@ public sealed partial class LinkedEditors
         var code = host.Views[ side ].Editors[ location.Path ];
         var position = code.Document.GetLocation( raw.Value );
         code.ScrollTo( position.Line, position.Column );
-        host.Layout();
+        host.UpdateLayout();
         var textView = code.TextArea.TextView;
         var point = textView.GetVisualPosition( new TextViewPosition( position.Line, position.Column ), VisualYPosition.LineTop );
         if ( host.Views[ side ].CodeScroll is { Content: Control content } outer && textView.TranslatePoint( point - textView.ScrollOffset, content ) is { } translated )
@@ -102,7 +102,7 @@ public sealed partial class LinkedEditors
         }
 
         host.Store( new( SourceLocation( buffer, raw.Value ), fraction ), EditorView.Code, false );
-        host.Layout();
+        host.UpdateLayout();
     }
 
     /// <summary>The first text index of the visible Design line at <paramref name="y"/> and the position within that line.</summary>

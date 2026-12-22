@@ -47,8 +47,6 @@ public sealed partial class StudioWindow
 
         public Task RevealAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
 
-        public void Refresh() => Window.UpdateContentCommands();
-
         public void ResetScope() => Window._proofingScopes.Reset();
 
         public void ClearQueue() => Window.ClearProofingQueue();

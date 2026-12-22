@@ -301,4 +301,31 @@
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF has no readable pages.</value>
   </data>
+  <data name="OpenPDF" xml:space="preserve">
+    <value>Open PDF</value>
+  </data>
+  <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
+    <value>PDF replaced · calibration reset for the new scan</value>
+  </data>
+  <data name="PdfSourceRemoved" xml:space="preserve">
+    <value>Removed the scanned PDF from the project; save to keep the change.</value>
+  </data>
+  <data name="RemoveAnchor" xml:space="preserve">
+    <value>Remove anchor</value>
+  </data>
+  <data name="RemovePdfConsequence" xml:space="preserve">
+    <value>The scan, its page calibration, rectangles and verifications leave the project and the comparison returns to two books. Both books and the PDF file on disk stay unchanged.</value>
+  </data>
+  <data name="ResetAnchors" xml:space="preserve">
+    <value>Reset anchors</value>
+  </data>
+  <data name="SetUpdateAnchor" xml:space="preserve">
+    <value>Set / update anchor</value>
+  </data>
+  <data name="VerifySelectedChange" xml:space="preserve">
+    <value>Verify selected change</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
+    <value>Wait for the file write before replacing the source PDF.</value>
+  </data>
 </root>

@@ -103,7 +103,7 @@ internal sealed partial class GuiSuite
         var pdf = File.ReadAllBytes( Path.Combine( directory, KantCorpus[ 2 ].Name ) );
         var load = studio.LoadLivePdfAsync( pdf, KantCorpus[ 2 ].Name );
         PumpCorpus( () => load );
-        PumpCorpus( () => studio.PdfTextTask );
+        PumpCorpus( () => studio.PdfPages.TextLayer.Pending );
         return ( studio, original, revision, PdfTextReader.Read( [ .. pdf ], CancellationToken.None ) );
     }
 

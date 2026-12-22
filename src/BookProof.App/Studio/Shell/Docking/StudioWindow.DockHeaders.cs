@@ -10,17 +10,15 @@ public sealed partial class StudioWindow
     {
         public StudioRibbonTab RibbonTab => Window.SelectedRibbonTab;
 
-        public bool FileWriteInProgress => Window.FileWriteInProgress;
-
         public void Arrange() => Window.ApplyResponsiveWorkspace();
 
         public void MeasureLayout() => Window.UpdateLayout();
 
         public void SetMode( WorkMode mode ) => Window.SetWorkMode( mode );
 
-        public void UpdatePdfControls() => Window.UpdateLivePdfControls();
+        public void UpdatePdfControls() => Window.PdfPages.UpdateLivePdfControls();
 
-        public void ActivatePdf() => Window.ActivatePdfSource();
+        public void ActivatePdf() => Window.PdfPages.ActivatePdfSource();
 
         public void FocusCode() => Window.FocusActiveCode();
 
@@ -39,8 +37,6 @@ public sealed partial class StudioWindow
         }
 
         public string ToolTitle( string id ) => Window.ToolTitle( id );
-
-        public void CaptureWorkspaceReading() => Window.CaptureWorkspaceReading();
 
         public async Task OpenComparisonAsync()
         {

@@ -20,7 +20,7 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
     {
         tree.SelectionChanged += ( _, _ ) => host.Events.Start( async () =>
         {
-            if ( host.IsClosed || host.IsRendering || tree.SelectedItem is not TreeViewItem { Tag: { } target } )
+            if ( host.Closed || host.Rendering || tree.SelectedItem is not TreeViewItem { Tag: { } target } )
                 return;
             if ( target is ExplorerResource resource )
             {
@@ -34,7 +34,7 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
             }
             catch ( Exception ex )
             {
-                if ( !host.IsClosed && ReferenceEquals( session, Session ) )
+                if ( !host.Closed && ReferenceEquals( session, Session ) )
                 {
                     host.Report( ex, title() );
                 }
