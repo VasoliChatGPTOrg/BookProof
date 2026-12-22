@@ -157,9 +157,9 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   (`Shell/WorkspaceFormFactor.cs`): a touch screen is a tablet, a view narrower than 600 DIP (or a touch
   screen whose shorter side is) is a phone, and the desktop browser without touch keeps the desktop layout.
   Android and iOS count as touch from the start, the browser from its first touch. Tablets and phones
-  replace the shared layout metrics of `Themes/StudioLayout.axaml` (`Studio.Layout.TouchMetrics`, and
-  `Studio.Layout.PhoneMetrics` on a phone) and mark their windows `studio-touch`, so the same
-  StudioWindow, ribbon and dialogs get 40 DIP targets. A phone in portrait is laid out at 100 %: the
+  replace layout metrics (`Studio.Layout.TouchMetrics`, and `Studio.Layout.PhoneMetrics` on a phone; the
+  shared theme and every module state the values of their own metrics) and mark their windows
+  `studio-touch`, so the same StudioWindow, ribbon and dialogs get 40 DIP targets. A phone in portrait is laid out at 100 %: the
   ribbon moves groups that do not fit into **More groups**, one tool panel is shown at a time, the
   status bar stacks its segments, and the title row keeps Undo while Redo (History panel) and Save
   (application menu) stay reachable elsewhere. A phone in landscape keeps the phone metrics but is

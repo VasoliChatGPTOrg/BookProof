@@ -200,7 +200,8 @@ protocol strings that startup verification checks. Dialogs and panels stay
 built from shared C# factories: their text is localized and often conditional,
 and markup would repeat the field structure that `Pair`, `Row`, `Number` and
 the factories above own. AXAML holds templates, styles and geometry in
-`StudioLayout.axaml` and `StudioStyles.axaml`.
+`StudioLayout.axaml` and `StudioStyles.axaml`, and in the theme file of each module
+(#649).
 
 Primary constructors and restored-setting normalization were examined: the
 remaining explicit constructors carry invariants or would widen access, and

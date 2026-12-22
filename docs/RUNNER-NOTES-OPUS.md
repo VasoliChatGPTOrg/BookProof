@@ -52,6 +52,17 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   answers with null. The language checks found three such lookups. A fourth stood in `DistributionVerification`, which only the packaging jobs
   run: it compared null with null and would have reported a missing Serbian catalog. 323b19c9 had the same defect in December.
   `CatalogTests.LookupsReadTheCatalogOfTheirKey` refuses it now.
+- **Looks and geometry.** The two shared theme files held 358 styles and 305 metrics. 210 of the styles and 187 of the metrics serve one
+  module and stand in its theme file now. The shared files keep the shared controls, the dialogs of the application and what several modules use.
+- **The order of the styles decides.** Avalonia gives the later of two matching styles the last word, whatever their selectors are. The host adds the
+  modules after the shared styles, so the ten rules for the state of a control (focus, chosen, disabled, selected, pressed) moved to
+  `StudioStates.axaml`, which it adds last. An image in Design and a recent file in the application menu show the focus ring for this reason; their
+  own frame hid it before.
+- **Touch and phone values** stand with the metric that they replace, and `StudioLayout.Replacements` collects them. Eight sizes and two controls
+  of modules had none, so a module style took the place of the touch target of 40.
+- **Policies.** `StudioPolicyTests.Themes.cs` refuses a shared style or metric that serves one module, a metric that nothing reads, a touch value away
+  from its metric, and a module that makes a button or a field smaller than the touch target. A deliberate defect of each kind fails its check.
+- **Options.** `DesignViewOptions` stands in EditorSurfaces, whose Design view reads it. The values stay in the one `appsettings.json` of the application.
 - **Lists that name every catalog:** `tests/BookProof.Build.Tests/CommandKeys.json` (two), `SerbianCatalogTests`, and the dependency table in
   `module-isolation.test.cjs` for the generator.
 - **Checks of these commits and of the ones for #581, #646, #662 and #412, all local.** Release build of the solution without a warning. All 69 module
@@ -59,6 +70,11 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   pass after the correction above. Single view 17; the desktop also builds without References and without Zotero. The 17 approved captures match.
   `BookProof --verify-distribution` passes. InspectCode has no finding in the changed files, nor with the solution-wide rules in the 26 changed
   modules.
+- **Checks of the commit with the looks and the geometry, all local.** Release build without a warning. 69 module suites and contracts with 2,817
+  cases, Build.Tests 576. The GUI suite: 870 passed, 10 need the Kant corpus. Single view 17. The 547 captures before and after the move differ
+  only where two captures of the same code differ, in a few pixels and the name of a temporary folder; the 17 approved ones match. These suites ran
+  before the rebase on 1e6c00918. The Debug build, the inspection of the changed files and of the six modules with changed code, and the policies ran
+  after it, without a finding left.
 
 ## 2026-12-22 — the GUI suite runs on xUnit (#667)
 

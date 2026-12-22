@@ -1,8 +1,11 @@
 using System.Resources;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon.Localization;
 using Vipl.BookProof.Ribbon.Pages;
+using Vipl.BookProof.Ribbon.Themes;
+using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.Ribbon;
 
@@ -36,11 +39,13 @@ public sealed record RibbonCatalog( Func<string, string> Text, Func<IReadOnlySet
 }
 
 /// <summary>Composes only the panels, actions and workspace pages installed for this product.</summary>
-public sealed class RibbonModule : IBookProofModule, ILocalizedModule
+public sealed class RibbonModule : IBookProofModule, ILocalizedModule, IStyledModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "ribbon" ) );
 
     public ResourceManager Texts => RibbonText.Resources;
+
+    public Styles CreateStyles() => new RibbonStyles();
 
     public void Register( IServiceCollection services )
     {

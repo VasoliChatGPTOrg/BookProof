@@ -14,7 +14,7 @@ public sealed record FindingsTableRow( FindingLevel Severity, string Category, s
 /// <summary>
 /// The findings table of the Problems panel and the proofing issues panel. A header names the severity, category and status
 /// columns, and each row shows those columns above its finding and location. Every column has the same width in the header
-/// and in each row (Themes/StudioLayout.axaml), so the columns line up. In a dock too narrow for the three columns side by
+/// and in each row (Themes/FindingsLayout.axaml), so the columns line up. In a dock too narrow for the three columns side by
 /// side, the header hides and each row shows its three values on one line, "Severity · Category · Status", instead; the
 /// finding text wraps to the dock in both layouts.
 /// </summary>

@@ -122,8 +122,8 @@ public sealed partial class ShellChecks
     }
 
     // Introduced by commit 7230f37a ("Centralize markup policies, error resources and theme geometry"); no issue is
-    // recorded for it. It protects the rule in AGENTS.md that dialog geometry comes from Themes/StudioLayout.axaml
-    // and yields to explicit sizes.
+    // recorded for it. It protects the rule in AGENTS.md that dialog geometry comes from Themes/StudioLayout.axaml, or since
+    // #677 and #649 from the theme file of the module that owns the dialog, and yields to explicit sizes.
     [ AvaloniaFact( DisplayName = "All specialized dialog constructors accept dimension overrides from their named skin roles" ) ]
     public void DialogConstructorsAcceptDimensionOverrides()
     {
@@ -161,8 +161,8 @@ public sealed partial class ShellChecks
     }
 
     // Introduced by commit a274d082 ("Move dialog spacing, titles and form geometry into the theme"); no issue is
-    // recorded for it. It protects the rule in AGENTS.md that dialog and shared-control geometry lives in
-    // Themes/StudioLayout.axaml.
+    // recorded for it. It protects the rule in AGENTS.md that shared-control geometry lives in Themes/StudioLayout.axaml and,
+    // since #677 and #649, that of a module's dialogs in the module's theme file.
     [ AvaloniaFact( DisplayName = "Dialog panels titles fields actions and label pairs take their spacing from skin roles" ) ]
     public void DialogPartsTakeSpacingFromSkin()
     {

@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
@@ -17,6 +18,7 @@ using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
+using Vipl.BookProof.UI.Themes;
 using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;
@@ -153,6 +155,31 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.Equal( WorkspaceFormFactor.Phone, WorkspaceFormFactors.Classify( new( 900, 599 ), true ) );
         Assert.Equal( WorkspaceFormFactor.Phone, WorkspaceFormFactors.Classify( new( 599, 900 ), false ) );
         Assert.Equal( WorkspaceFormFactor.Desktop, WorkspaceFormFactors.Classify( new( 900, 599 ), false ) );
+    }
+
+    // #573 and #649: a module states the touch and phone values of its own metrics, and a view gets them together with the shared ones.
+    [ AvaloniaFact( DisplayName = "A form factor gives a view the touch values of the shared layout and of the modules" ) ]
+    public void FormFactorCollectsModules()
+    {
+        IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
+        Application.Current!.Styles.AddRange( themes );
+        try
+        {
+            ResourceDictionary view = [];
+            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Tablet );
+            Assert.True( Value( "Command.MinHeight" ) is 40d && Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Shell.SingleToolPanel" ) is null );
+            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Phone );
+            Assert.True( Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Workspace.PhoneMinimumWidth" ) is 320d && Value( "Shell.SingleToolPanel" ) is true );
+            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Desktop );
+            Assert.Empty( view.MergedDictionaries );
+            return;
+
+            object? Value( string name ) => view.TryGetResource( "Studio.Layout." + name, null, out var value ) ? value : null;
+        }
+        finally
+        {
+            Application.Current.Styles.RemoveAll( themes );
+        }
     }
 
     // #646 and #651: shortcuts and palette results resolve against this window's contributed catalog, including replacements.

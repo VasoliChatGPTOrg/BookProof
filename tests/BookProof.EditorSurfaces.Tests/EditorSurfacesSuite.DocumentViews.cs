@@ -1,6 +1,10 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Styling;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Themes;
 using Xunit;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -8,6 +12,24 @@ namespace Vipl.BookProof.EditorSurfaces.Tests;
 
 public sealed partial class EditorSurfacesSuite
 {
+    // #649: the panes bring the geometry of their header with its touch value (#573). The check of the shared UI package held it while
+    // the shared theme stated it.
+    [ AvaloniaFact( DisplayName = "The document panes bring the geometry of their header to every host" ) ]
+    public void PanesOwnTheirHeader()
+    {
+        IStyle[] themes = [ new StudioMetrics(), new EditorSurfacesModule().CreateStyles() ];
+        Application.Current!.Styles.AddRange( themes );
+        try
+        {
+            Assert.True( StudioLayout.Columns( "SourcePane.HeaderColumns" ).Count == 3 && StudioLayout.Rows( "SourcePane.Rows" ).Count == 2 );
+            Assert.Contains( new KeyValuePair<object, object?>( "Studio.Layout.SourcePane.Rows", "48,*" ), StudioLayout.Replacements( "TouchMetrics" ) );
+        }
+        finally
+        {
+            Application.Current.Styles.RemoveAll( themes );
+        }
+    }
+
     // The rendered panes of one book are owned apart from the other's and from the drafts, so replacing one or failing to build it leaves
     // the other as it is. The issue behind this check is older than the recorded history, which has it since 5c2a070c9. Moved here from
     // GuiSuite.DocumentViews (#667, #581); the GUI suite keeps the retired Code and Design controls of a whole Studio.

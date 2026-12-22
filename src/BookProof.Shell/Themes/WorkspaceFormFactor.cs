@@ -50,7 +50,7 @@ public static class WorkspaceFormFactors
         static FormFactorMetrics Copy( string name )
         {
             var copy = new FormFactorMetrics();
-            foreach ( var ( key, value ) in StudioLayout.Metric<ResourceDictionary>( name ) )
+            foreach ( var ( key, value ) in StudioLayout.Replacements( name ) )
             {
                 copy[ key ] = value;
             }

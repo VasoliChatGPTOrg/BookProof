@@ -11,11 +11,12 @@ public sealed class StudioCompositionTests
     private const string References = "Vipl.BookProof.References.ReferencesModule";
     private const string Zotero = "Vipl.BookProof.Zotero.ZoteroModule";
 
+    // EditorSurfaces is a module of the hosts since #649: it gives them the looks of its panes.
     private static readonly string[] Services =
     [
         "Ribbon", "Automation", "Navigation", "Proofing", "RichContent", "Review", "Synchronization",
-        "EpubStructure", "PdfEvidence", "PrintSetup", "Publishing", "DocumentSurfaces", "SourceEditing",
-        "Shell", "Formatting", "Reading", "Findings"
+        "EpubStructure", "PdfEvidence", "PrintSetup", "Publishing", "DocumentSurfaces", "EditorSurfaces",
+        "SourceEditing", "Shell", "Formatting", "Reading", "Findings"
     ];
 
     private static readonly string[] Workspaces =

@@ -322,10 +322,6 @@
     </ResourceDictionary>
   </Styles.Resources>
   <!-- One keyboard focus ring for every control, in the accent color that keeps 3:1 in both themes. -->
-  <!-- Clean reading screen (#434): the pane headers stand back so only the book shows. -->
-  <Style Selector="Window.studio-clean-reading Border.studio-source">
-    <Setter Property="IsVisible" Value="False" />
-  </Style>
   <Style Selector="Window.studio :is(Control)">
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
@@ -349,10 +345,6 @@
   <Style Selector="Window.studio TextBlock.studio-strong">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-brand">
-    <Setter Property="FontSize" Value="17" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-  </Style>
   <Style Selector="Window.studio Border.studio-surface">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
@@ -360,33 +352,11 @@
   <Style Selector="Window.studio Border.studio-source">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-source-badge">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-source-badge TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-read-only Border.studio-source-badge">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-read-only Border.studio-source-badge TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-group">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
   <Style Selector="Window.studio Border.studio-logo">
     <Setter Property="Background" Value="{DynamicResource Studio.Brand.Background}" />
   </Style>
   <Style Selector="Window.studio Path.studio-brand-mark">
     <Setter Property="Fill" Value="{DynamicResource Studio.Brand.Ink}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-paper">
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-style-paper">
-    <Setter Property="Background" Value="{DynamicResource Studio.Document.LightPaper}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Document.LightEdge}" />
   </Style>
   <Style Selector="Window.studio Border.studio-scan">
     <Setter Property="Background" Value="{DynamicResource Studio.Document.ScanPaper}" />
@@ -422,14 +392,6 @@
   <Style Selector="Window.studio ToggleButton.studio-command /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-workspace-designer-preview">
-    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
-    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
   <Style Selector="Window.studio Button.studio-primary">
     <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
@@ -447,9 +409,6 @@
   </Style>
   <Style Selector="Window.studio ComboBox">
     <Setter Property="Padding" Value="6,3" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-inspector-only-dock /template/ ItemsPresenter#PART_ItemsPresenter">
-    <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Window.studio TabItem">
     <Setter Property="Padding" Value="9,4" />
@@ -492,58 +451,6 @@
   <Style Selector="Window.studio TextBlock.studio-property-section">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>
-  <Style Selector="Border.studio-application-divider">
-    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Button.studio-application-recent-item">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="StackPanel.studio-application-commands TextBlock.studio-property-section">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
-  </Style>
-  <!-- A ribbon check option shows its state in the box, not as a pressed button. -->
-  <Style Selector="Window.studio ToggleButton.studio-ribbon-check:checked /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="Transparent" />
-  </Style>
-  <Style Selector="Border.studio-check-box">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Muted}" />
-    <Setter Property="Background" Value="Transparent" />
-  </Style>
-  <Style Selector="Border.studio-check-box &gt; Viewbox">
-    <Setter Property="IsVisible" Value="False" />
-  </Style>
-  <Style Selector="ToggleButton:checked Border.studio-check-box">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="ToggleButton:checked Border.studio-check-box &gt; Viewbox">
-    <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="ToggleButton:checked Border.studio-check-box Path">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.Surface}" />
-  </Style>
-  <Style Selector="Border.studio-choice-value">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-  </Style>
-  <!-- A pinned document tab carries an accent bar at its leading edge. -->
-  <Style Selector="Window.studio TabItem.studio-document-tab.studio-pinned">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="BorderThickness" Value="3,0,0,0" />
-  </Style>
-  <Style Selector="Border.studio-layout-schematic">
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Border.studio-layout-schematic-header, Border.studio-layout-schematic-panel, Border.studio-layout-schematic-tools">
-    <Setter Property="Background" Value="{DynamicResource Studio.Muted}" />
-    <Setter Property="Opacity" Value="0.55" />
-  </Style>
-  <Style Selector="Border.studio-layout-schematic-editor">
-    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="Opacity" Value="0.8" />
-  </Style>
   <Style Selector="Button.studio-layout-choice.selected">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="1" />
@@ -553,27 +460,6 @@
     <Setter Property="BorderThickness" Value="2" />
   </Style>
   <Style Selector="Window.studio Button.studio-primary">
-    <Setter Property="FontWeight" Value="SemiBold" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-property-inherited">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
-    <Setter Property="FontStyle" Value="Italic" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-property-local">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-property-mixed">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
-  </Style>
-  <Style Selector="Border.studio-dock-drop-preview">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="BorderThickness" Value="2" />
-    <Setter Property="Opacity" Value="0.8" />
-  </Style>
-  <Style Selector="Border.studio-dock-drop-preview TextBlock.studio-dock-drop-caption">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
   <Style Selector="Window.studio Button.studio-file-error">
@@ -590,63 +476,12 @@
   <Style Selector="Window.studio TextBlock.studio-file-error">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-status-action">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderThickness" Value="0" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-status-separator">
-    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
-  </Style>
   <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts, Window.studio TextBlock.studio-status-issues, Window.studio TextBlock.studio-status-reviewed, Window.studio TextBlock.studio-status-language">
     <Setter Property="FontSize" Value="11" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-reviewed">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-language">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-issues">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
-  </Style>
   <Style Selector="Window.studio TextBlock.studio-validation-stale">
     <Setter Property="FontWeight" Value="SemiBold" />
-  </Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider">
-    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
-    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-print-preview-problems">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
-  </Style>
-  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport">
-    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio Button.studio-pdf-icon-command.selected">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync">
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderThickness" Value="0" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-uniform.locked">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-sync-lock.locked">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-  </Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider:focus">
-    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
   <Style Selector="Window.studio TextBox">
     <Setter Property="CornerRadius" Value="4" />
@@ -654,24 +489,6 @@
   <Style Selector="Window.studio TabControl">
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Stretch" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon">
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Grid RowDefinitions="Auto,Auto">
-          <Grid Height="{DynamicResource Studio.Layout.Ribbon.TabHeight}" ColumnDefinitions="Auto,Auto,Auto,*,Auto">
-            <ContentPresenter Name="PART_RibbonIdentity" VerticalAlignment="Center" />
-            <ItemsPresenter Grid.Column="1" Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{DynamicResource Studio.Layout.Ribbon.HeaderMargin}" />
-            <ContentPresenter Grid.Column="2" Name="PART_RibbonOverflow" VerticalAlignment="Center" />
-            <ContentPresenter Grid.Column="3" Name="PART_RibbonDocument" VerticalAlignment="Center" />
-            <ContentPresenter Grid.Column="4" Name="PART_RibbonActions" VerticalAlignment="Center" />
-          </Grid>
-          <Border Name="RibbonBand" Grid.Row="1" Height="{DynamicResource Studio.Layout.Ribbon.Height}" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1" Padding="2,3,2,4">
-            <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-          </Border>
-        </Grid>
-      </ControlTemplate>
-    </Setter>
   </Style>
   <Style Selector="Window.studio TabItem">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
@@ -703,88 +520,8 @@
   <Style Selector="Window.studio TabItem:selected /template/ Border#SelectionLine">
     <Setter Property="IsVisible" Value="True" />
   </Style>
-  <Style Selector="Window.studio TabItem.studio-document-tab /template/ Button#CloseDocumentButton">
-    <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline">
-    <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="Window.studio Button:focus-visible">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="BorderThickness" Value="2" />
-  </Style>
-  <Style Selector="Window.studio TabItem.studio-tab-dragging">
-    <Setter Property="Opacity" Value="0.65" />
-  </Style>
-  <Style Selector="Window.studio TabItem.studio-draft">
-    <Setter Property="FontStyle" Value="Italic" />
-  </Style>
   <Style Selector="Window.studio TabItem:pointerover">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon TabItem">
-    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.TabPadding}" />
-    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem">
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-    <Setter Property="Padding" Value="14,2" />
-    <Setter Property="MinWidth" Value="140" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem /template/ Border#TabSurface">
-    <Setter Property="CornerRadius" Value="5,5,0,0" />
-    <Setter Property="BorderThickness" Value="1" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-revision-header">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="BorderThickness" Value="0,1,0,0" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-source.studio-active-source">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="BorderThickness" Value="0,0,0,2" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-revision-header Path.studio-icon">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon TabItem:selected, Window.studio TabControl.studio-documents TabItem:selected">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
-  </Style>
-  <Style Selector="Window.studio Button.studio-accent-command Path.studio-icon">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio Button.studio-success-command Path.studio-icon">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.Success}" />
-  </Style>
-  <!-- The one confirming action of a ribbon tab is framed in the success colour. -->
-  <Style Selector="Window.studio Button.studio-ribbon-large.studio-success-command /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Success}" />
-    <Setter Property="BorderThickness" Value="1" />
-  </Style>
-  <Style Selector="Window.studio Button.studio-danger-command Path.studio-icon">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
-  </Style>
-  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon, Window.studio Button.studio-panel-shown Path.studio-icon">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
-  </Style>
-  <Style Selector="Window.studio Button:disabled Path.studio-icon">
-    <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
-  </Style>
-  <Style Selector="Window.studio Button:disabled /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
-  </Style>
-  <Style Selector="Window.studio Button:disabled TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-tool-tabs">
-    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-  </Style>
-  <Style Selector="Window.studio TabControl.studio-tool-tabs /template/ ContentPresenter#PART_SelectedContentHost">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-    <Setter Property="BorderThickness" Value="0,1,0,0" />
-  </Style>
-  <Style Selector="Window.studio TabControl.collapsed:not(.peeking) /template/ Border#RibbonBand">
-    <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Window.studio ListBoxItem">
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -795,24 +532,6 @@
   </Style>
   <Style Selector="Window.studio TreeView">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
-  </Style>
-  <!-- Selected rows and pressed buttons use the Studio selection surface, where text keeps 4.5:1 and semantic icons 3:1 in every theme. -->
-  <Style Selector="Window.studio ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
-  </Style>
-  <Style Selector="Window.studio ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
-  </Style>
-  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter, Window.studio ToggleButton.studio-command:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
-  </Style>
-  <!-- The primary command keeps its primary surface while hovered or pressed, where its ink is designed to stay readable. -->
-  <Style Selector="Window.studio Button.studio-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.studio Button.studio-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
-    <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>
   <!-- Tooltips open in their own popup, outside the window, and use the interface surface and ink. -->
   <Style Selector="ToolTip">

@@ -3,7 +3,7 @@ using Avalonia.Styling;
 
 namespace Vipl.BookProof.PdfEvidence.Themes;
 
-/// <summary>The geometry of the PDF panels PdfEvidence owns.</summary>
+/// <summary>The geometry and the colors of the PDF pages, toolbars and panels PdfEvidence owns.</summary>
 public sealed class PdfEvidenceLayout : Styles
 {
     public PdfEvidenceLayout() => AvaloniaXamlLoader.Load( this );

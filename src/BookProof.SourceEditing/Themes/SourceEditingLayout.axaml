@@ -1,5 +1,5 @@
 <Styles xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:Vipl.BookProof.SourceEditing" x:Class="Vipl.BookProof.SourceEditing.Themes.SourceEditingLayout">
-  <!-- Geometry of the dialogs and the source overview SourceEditing owns (#649). The host adds these styles after its own; a view that
+  <!-- Geometry of the dialogs, the code surface and the source overview SourceEditing owns (#649). The host adds these styles after its own; a view that
        hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.AttributesDialog.Height">520</x:Double>
@@ -34,7 +34,17 @@
     <x:Double x:Key="Studio.Layout.SourceDiagnostics.MaxHeight">150</x:Double>
     <Thickness x:Key="Studio.Layout.SourceDiagnostics.Item.Margin">6,3</Thickness>
     <Thickness x:Key="Studio.Layout.SourceDiagnostics.Heading.Margin">8,0</Thickness>
+    <Thickness x:Key="Studio.Layout.Dialog.FieldsInset">24,20</Thickness>
+    <x:Double x:Key="Studio.Layout.Dialog.FieldsGap">8</x:Double>
+    <Thickness x:Key="Studio.Layout.CodeSurface.Padding">8</Thickness>
   </Styles.Resources>
+  <Style Selector="Window.studio StackPanel.studio-dialog-fields">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dialog.FieldsInset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Dialog.FieldsGap}" />
+  </Style>
+  <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />
+  </Style>
   <Style Selector="Window.studio-language-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.LanguageDialog.Width}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.LanguageDialog.Height}" />

@@ -1,0 +1,22 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.Reading.Themes.ReadingLayout">
+  <!-- Looks and geometry of the clean reading view and the annotation colors (#649). The host adds these styles after the shared ones. -->
+  <Styles.Resources>
+    <x:Double x:Key="Studio.Layout.Ribbon.Swatch.Size">16</x:Double>
+  </Styles.Resources>
+  <!-- Clean reading screen (#434): the pane headers stand back so only the book shows. -->
+  <Style Selector="Window.studio-clean-reading Border.studio-source">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <!-- An annotation color swatch of the Annotations ribbon; the color the next mark is made in is outlined in the accent. -->
+  <Style Selector="Window.studio Border.studio-annotation-swatch">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton:checked Border.studio-annotation-swatch">
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+</Styles>

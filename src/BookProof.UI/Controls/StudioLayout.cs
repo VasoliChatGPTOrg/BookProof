@@ -21,6 +21,19 @@ public static class StudioLayout
         return resource is T value ? value : throw InvalidMetric( name );
     }
 
+    /// <summary>
+    /// The values that replace metrics for a form factor (#573). The shared layout and every module state those of their own metrics (#649).
+    /// </summary>
+    public static IEnumerable<KeyValuePair<object, object?>> Replacements( string name )
+    {
+        var values = Application.Current!.Styles
+            .Select( style => style.TryGetResource( Prefix + name, null, out var found ) ? found : null )
+            .OfType<ResourceDictionary>()
+            .SelectMany( metrics => metrics )
+            .ToList();
+        return values.Count > 0 ? values : throw InvalidMetric( name );
+    }
+
     public static RowDefinitions Rows( string name, StyledElement? host = null ) => new( Metric<string>( name, host ) );
 
     public static ColumnDefinitions Columns( string name, StyledElement? host = null ) => new( Metric<string>( name, host ) );

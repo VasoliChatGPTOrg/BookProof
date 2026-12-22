@@ -59,7 +59,7 @@ omission in published artifacts remains a separate check under #671.
 | Book preparation | Preparation owns headless operations. UI consumers supply progress and present the results. |
 | Shared typography | DocumentSurfaces owns StylePresentation and FontCatalog. PrintModel owns font handling for printed output. |
 | Review search | Review owns CorrectionPanel and ChangeDescriptions. The Full host wires the change label and ReviewAnalysis into DocumentPlaceSearch so Navigation can stay independent of Review. |
-| Layout | Each package declares its own dialog geometry in its theme. Shared controls and host dialogs use StudioLayout.axaml. Saved sizes take precedence over defaults. |
+| Layout | Each package declares the looks and geometry of its own controls and dialogs in its theme, with their touch and phone values (#649). Shared controls, host dialogs and what several packages use stay in StudioStyles.axaml and StudioLayout.axaml. The host adds StudioStates.axaml last, so a focused, chosen or disabled control looks the same in every package. Saved sizes take precedence over defaults. |
 
 ## Stable dependencies and optional behavior (#643, #645–#652)
 

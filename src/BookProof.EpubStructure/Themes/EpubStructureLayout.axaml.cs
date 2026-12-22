@@ -3,7 +3,7 @@ using Avalonia.Styling;
 
 namespace Vipl.BookProof.EpubStructure.Themes;
 
-/// <summary>The geometry of the dialogs EpubStructure owns.</summary>
+/// <summary>The geometry of the dialogs and the element path EpubStructure owns.</summary>
 public sealed class EpubStructureLayout : Styles
 {
     public EpubStructureLayout() => AvaloniaXamlLoader.Load( this );

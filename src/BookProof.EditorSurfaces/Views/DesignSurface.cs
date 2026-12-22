@@ -64,7 +64,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
                 pane.ReleaseDesign( document );
             }
         };
-        var virtualize = documents.Sum( document => document.Model.Blocks.Count ) >= host.VirtualizationThreshold;
+        var virtualize = documents.Sum( document => document.Model.Blocks.Count ) >= host.Options.VirtualizationThreshold;
         foreach ( var document in documents )
         {
             PopulateDesignDocument( flow, pages, renderer, document, split, virtualize );
@@ -93,7 +93,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         host.DesignRanges.Attach( scroll, side );
         if ( flow.DeferredBlocks.Count > 0 )
         {
-            var viewport = new DesignViewport( flow, scroll, host.OverscanViewports );
+            var viewport = new DesignViewport( flow, scroll, host.Options.OverscanViewports );
             host.Views.Own( viewport );
         }
 

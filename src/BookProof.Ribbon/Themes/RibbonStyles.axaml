@@ -1,0 +1,248 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.Ribbon.Themes.RibbonStyles">
+  <!-- Looks and geometry of the ribbon: its groups, commands and fields, the galleries' arrows and the picker of workspaces and layouts (#649).
+       The host adds these styles after the shared ones; a view that hosts the workspace may still replace a metric in its own resources, as
+       the touch layouts do (#573). -->
+  <Styles.Resources>
+    <x:Double x:Key="Studio.Layout.CheckBox.Size">14</x:Double>
+    <x:Double x:Key="Studio.Layout.ThemeMiniature.Width">96</x:Double>
+    <x:Double x:Key="Studio.Layout.ThemeMiniature.Height">60</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.ChoiceValueWidth">96</x:Double>
+    <Thickness x:Key="Studio.Layout.Ribbon.ChoiceValuePadding">6,1</Thickness>
+    <x:Double x:Key="Studio.Layout.Ribbon.GalleryWidth">430</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.CommandHeight">66</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.CompactChoiceWidth">94</x:Double>
+    <!-- The print ribbons' compact fields share the height of a small command, so that two rows fit a group. -->
+    <x:Double x:Key="Studio.Layout.Ribbon.PrintFieldHeight">24</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.PrintNumberWidth">56</x:Double>
+    <Thickness x:Key="Studio.Layout.Ribbon.PrintFieldPadding">4,0</Thickness>
+    <x:Double x:Key="Studio.Layout.Ribbon.CollapsedGroupWidth">44</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.HeaderMinimumTitle">64</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.HeaderMinimumTitleText">24</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.CommandGap">4</x:Double>
+    <Thickness x:Key="Studio.Layout.Ribbon.GroupDivider">0,0,1,0</Thickness>
+    <x:Double x:Key="Studio.Layout.Ribbon.GroupGap">4</x:Double>
+    <x:Double x:Key="Studio.Layout.Ribbon.GroupLabelSize">10</x:Double>
+    <Thickness x:Key="Studio.Layout.Ribbon.GroupPadding">4,0</Thickness>
+    <x:String x:Key="Studio.Layout.Ribbon.GroupRows">52,14</x:String>
+    <x:Double x:Key="Studio.Layout.StyleGallery.Quick.Width">236</x:Double>
+    <x:Double x:Key="Studio.Layout.StyleGallery.More.Size">24</x:Double>
+    <x:Double x:Key="Studio.Layout.StyleGallery.Page.Height">14</x:Double>
+    <x:Double x:Key="Studio.Layout.LayoutPicker.Width">440</x:Double>
+    <x:Double x:Key="Studio.Layout.LayoutPicker.ChoiceHeight">38</x:Double>
+    <x:Double x:Key="Studio.Layout.LayoutPicker.ActionHeight">30</x:Double>
+    <x:Double x:Key="Studio.Layout.LayoutPicker.Schematic.Width">44</x:Double>
+    <x:Double x:Key="Studio.Layout.LayoutPicker.Schematic.Height">30</x:Double>
+    <Thickness x:Key="Studio.Layout.LayoutPicker.Schematic.Margin">0,0,10,0</Thickness>
+    <Thickness x:Key="Studio.Layout.LayoutPicker.HeaderMargin">4,0,0,6</Thickness>
+    <x:Double x:Key="Studio.Layout.StyleGallery.Compact.Width">156</x:Double>
+    <x:Double x:Key="Studio.Layout.StyleGallery.Viewport.Width">396</x:Double>
+    <!-- The touch layouts replace the metrics above with these (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:String x:Key="Studio.Layout.Ribbon.GroupRows">84,14</x:String>
+      <x:Double x:Key="Studio.Layout.Ribbon.CommandHeight">98</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.CollapsedGroupWidth">48</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.PrintFieldHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.More.Size">40</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Page.Height">22</x:Double>
+      <x:Double x:Key="Studio.Layout.LayoutPicker.ActionHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.LayoutPicker.ChoiceHeight">40</x:Double>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Window.studio Border.studio-group">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <!-- A ribbon check option shows its state in the box, not as a pressed button. -->
+  <Style Selector="Window.studio ToggleButton.studio-ribbon-check:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.studio-check-box">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.studio-check-box &gt; Viewbox">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="ToggleButton:checked Border.studio-check-box">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="ToggleButton:checked Border.studio-check-box &gt; Viewbox">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="ToggleButton:checked Border.studio-check-box Path">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Surface}" />
+  </Style>
+  <Style Selector="Border.studio-choice-value">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-header, Border.studio-layout-schematic-panel, Border.studio-layout-schematic-tools">
+    <Setter Property="Background" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-editor">
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-ribbon-group-label">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Ribbon.GroupLabelSize}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-group">
+    <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.Ribbon.GroupDivider}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.GroupPadding}" />
+  </Style>
+  <Style Selector="Border.studio-check-box">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.CheckBox.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.CheckBox.Size}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.studio-choice-value">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.ChoiceValuePadding}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Ribbon.ChoiceValueWidth}" />
+  </Style>
+  <Style Selector="Border.studio-theme-miniature">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ThemeMiniature.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ThemeMiniature.Height}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.studio-theme-miniature-title">
+    <Setter Property="Height" Value="9" />
+  </Style>
+  <Style Selector="Border.studio-theme-miniature-accent">
+    <Setter Property="Height" Value="2" />
+  </Style>
+  <Style Selector="Border.studio-theme-miniature-panel">
+    <Setter Property="Width" Value="22" />
+  </Style>
+  <Style Selector="Border.studio-theme-miniature-page">
+    <Setter Property="Margin" Value="8,6" />
+  </Style>
+  <Style Selector="Button.studio-theme-tile">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.StyleGallery.Expanded.CardMargin}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-inline-row.studio-ribbon-commands">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.CommandGap}" />
+  </Style>
+  <Style Selector="StackPanel.studio-layout-panel">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.LayoutPicker.Width}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.StyleGallery.Expanded.Padding}" />
+  </Style>
+  <Style Selector="StackPanel.studio-layout-panel StackPanel.studio-gallery-header">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.LayoutPicker.HeaderMargin}" />
+  </Style>
+  <Style Selector="StackPanel.studio-layout-panel Button.studio-gallery-list-action">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.LayoutPicker.ActionHeight}" />
+  </Style>
+  <Style Selector="StackPanel.studio-layout-panel Button.studio-layout-choice">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.LayoutPicker.ChoiceHeight}" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.LayoutPicker.Schematic.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.LayoutPicker.Schematic.Height}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.LayoutPicker.Schematic.Margin}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="2" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-header">
+    <Setter Property="Height" Value="4" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-tools">
+    <Setter Property="Height" Value="5" />
+    <Setter Property="Margin" Value="0,2,0,0" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-panel">
+    <Setter Property="Width" Value="6" />
+    <Setter Property="Margin" Value="1,0" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-editor">
+    <Setter Property="Margin" Value="1,0" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-style-gallery-viewport">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleGallery.Viewport.Width}" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-style-gallery-viewport.studio-quick-gallery">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleGallery.Quick.Width}" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content StackPanel.studio-inline-row">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.CommandGap}" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command, Grid.studio-ribbon-content ToggleButton.studio-icon-command">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content ToggleButton, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <!-- The expand button keeps a full target; the two paging arrows share the rest of the strip height and are
+       equivalent to scrolling the expanded gallery. -->
+  <Style Selector="Button.studio-gallery-arrow">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleGallery.More.Size}" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleGallery.More.Size}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.studio-gallery-arrow.studio-gallery-page">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleGallery.Page.Height}" />
+  </Style>
+  <Style Selector="Button.studio-gallery-arrow Viewbox.studio-glyph">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content NumericUpDown.studio-print-field-number, Grid.studio-ribbon-content ComboBox.studio-print-field-choice">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldHeight}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- A compact number field has no spinner buttons, which would leave no room for the number; the arrow keys and
+       the mouse wheel step it by the setting's step. -->
+  <Style Selector="Grid.studio-ribbon-content NumericUpDown.studio-print-field-number">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.PrintNumberWidth}" />
+    <Setter Property="ShowButtonSpinner" Value="False" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content NumericUpDown.studio-print-field-number /template/ TextBox#PART_TextBox">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldHeight}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldPadding}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <!-- A choice field is as wide as its longest choice, which the field measures in this font and padding. -->
+  <Style Selector="Grid.studio-ribbon-content ComboBox.studio-print-field-choice">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldPadding}" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-compact Button.studio-ribbon-small TextBlock, Grid.studio-ribbon-compact ToggleButton.studio-ribbon-small TextBlock">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-compact ComboBox">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.Ribbon.CompactChoiceWidth}" />
+    <Setter Property="MinWidth" Value="24" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-compact ScrollViewer.studio-style-gallery-viewport">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleGallery.Compact.Width}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
+    <Setter Property="Padding" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+</Styles>

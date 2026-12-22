@@ -1,17 +1,21 @@
 using System.Resources;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Preferences;
+using Vipl.BookProof.Reading.Themes;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Reading;
 
 /// <summary>Reading tools are available to every workspace, even when the Reading layout is omitted.</summary>
-public sealed class ReadingModule : IBookProofModule, ILocalizedModule
+public sealed class ReadingModule : IBookProofModule, ILocalizedModule, IStyledModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "reading" ) );
 
     public ResourceManager Texts => ReadingText.Resources;
+
+    public Styles CreateStyles() => new ReadingLayout();
 
     public void Register( IServiceCollection services )
     {

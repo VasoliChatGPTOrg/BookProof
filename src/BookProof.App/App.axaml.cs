@@ -22,6 +22,7 @@ public partial class App : Application
         CrashReporting.InstallDispatcher();
         AvaloniaXamlLoader.Load( this );
         Styles.AddRange( FullStudioModules.Modules.OfType<IStyledModule>().Select( module => module.CreateStyles() ) );
+        Styles.Add( new StudioStates() );
         FluentAccent.Follow( this );
     }
 
