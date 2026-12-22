@@ -234,8 +234,7 @@
     "RegisterRibbonCommands -> _commandRouter.Register(\"swap-text-panes\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"toggle-page-markers\")",
     "RegisterRibbonCommands -> _commandRouter.RegisterContentGroup(RegisterActiveDocumentActions)",
-    "RegisterRibbonCommands -> _commandRouter.RegisterGroup(RegisterBookDesignCommands)",
-    "RegisterRibbonCommands -> foreach gap in _ribbonGaps.Values _commandRouter.Register(gap.Id)"
+    "RegisterRibbonCommands -> _commandRouter.RegisterGroup(RegisterBookDesignCommands)"
   ],
   "src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs": [
     "RegisterValidationRibbonCommands -> ProblemFilterCommands.Register(_commandRouter)",

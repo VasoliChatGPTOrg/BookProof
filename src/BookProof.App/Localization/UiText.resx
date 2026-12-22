@@ -48,9 +48,6 @@
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Calibrate PDF page anchor</value>
   </data>
-  <data name="Change1Of24OCRCorrection" xml:space="preserve">
-    <value>Change 1 of 24 · OCR correction</value>
-  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Change navigation failed: {0}</value>
   </data>
@@ -1424,12 +1421,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Comparison review report</value>
-  </data>
-  <data name="FeatureNotImplemented" xml:space="preserve">
-    <value>Feature not implemented</value>
-  </data>
-  <data name="FeatureNotImplementedDetail" xml:space="preserve">
-    <value>{0} is not implemented yet. This feature needs to be implemented. Tracked in GitHub issue #{1}.</value>
   </data>
   <data name="SelectMatchingDocumentObject" xml:space="preserve">
     <value>Select the corresponding object in the document.</value>

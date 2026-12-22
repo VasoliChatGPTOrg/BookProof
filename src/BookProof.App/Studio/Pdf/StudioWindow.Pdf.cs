@@ -40,11 +40,11 @@ public sealed partial class StudioWindow
     {
         public PdfEvidenceSession? Evidence => Window.ScanSession;
 
-        public TextChange? Change => Window._liveChange;
+        public TextChange? Change => Window.ReviewActions.Selected;
 
         public bool ComparisonCurrent => Window._analysis.IsComparisonCurrent( Window.Session.Project );
 
-        public IReadOnlyList<PageMarker> BaselinePages => Window._liveBaselinePages;
+        public IReadOnlyList<PageMarker> BaselinePages => Window._analysis.OriginalPages;
 
         public Control Theme => Window;
 
@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
 
         public void QueuePositionStatus() => Window.PositionIndicator.Queue();
 
-        public void UpdateSelectedChangeDetails() => Window.UpdateSelectedChangeDetails();
+        public void UpdateSelectedChangeDetails() => Window.ReviewActions.ShowDetails();
 
         public void UpdateZoomStatus() => Window.UpdateZoomStatus();
 

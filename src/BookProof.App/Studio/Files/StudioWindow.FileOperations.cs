@@ -264,7 +264,7 @@ public sealed partial class StudioWindow
         Session = new EditingSession( project );
         _liveProjectPath = project.RequiresCompatibilityCopy ? null : path;
         ObserveFileSession();
-        _liveChange = null;
+        ReviewActions.ForgetSelection();
     }
 
     /// <summary>Shows the project with its prepared scan, keeping the saved PDF mapping, or refreshes it without a scan.</summary>

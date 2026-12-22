@@ -14,7 +14,6 @@ public sealed partial class StudioWindow : Window
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
     private readonly NameScope _names = new();
     private readonly InspectorPanel _inspector;
-    private readonly CorrectionPanel _correction;
     internal readonly Grid Shell, Body;
     internal readonly ContentControl LeftHost, DocumentHost, InspectorHost;
 
@@ -108,7 +107,6 @@ public sealed partial class StudioWindow : Window
             Classes = { StudioClasses.WorkspaceBody }
         };
         LeftHost = SidePanel( "StudioLeft", BuildNavigation() );
-        _correction = BuildCorrection();
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
             Content = BuildDocument()
@@ -222,7 +220,7 @@ public sealed partial class StudioWindow : Window
     {
         var tabs = _document.Tools;
         var validation = WorkspaceToolTabs.Validation( _names, _validation.Scope, _sourceDiagnostics.Content, _problems );
-        WorkspaceToolTabs.Bottom( tabs, State.Mode, _correction.Tab, validation, _findPanel, UiText.PDFAlignment, PdfPages.Alignment.Root );
+        WorkspaceToolTabs.Bottom( tabs, State.Mode, ReviewActions.Correction.Tab, validation, _findPanel, UiText.PDFAlignment, PdfPages.Alignment.Root );
         return tabs;
     }
 

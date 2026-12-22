@@ -2,41 +2,51 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Review;
 
-/// <summary>Connects the active document and queue to the host's confirmation, input lock and refresh operations.</summary>
+/// <summary>Connects the review to the open book, its comparison, the commands and the workspace around the list of changes.</summary>
 public interface IReviewWorkspaceHost
 {
     EditingSession Session { get; }
+    WorkspaceState State { get; }
     ReviewSession? Decisions { get; }
-    Comparison? Comparison { get; }
-    TextChange? Focus { get; }
-    bool Current { get; }
-    bool Closed { get; }
+    ReviewAnalysis Analysis { get; }
     ChangesPanel Changes { get; }
-    CorrectionPanel Correction { get; }
+    bool Closed { get; }
+    SuppressionScope Rendering { get; }
+    IReadOnlyDictionary<string, List<Control>> Commands { get; }
+
+    /// <summary>What the analysis of the open drafts found, or null while there is none.</summary>
+    string? DraftSummary { get; }
+
+    Button Command( string id, string label, string icon, bool primary );
+
+    string? Shortcut( string id );
 
     Task<bool> ConfirmAsync( ReviewBatchRequest request );
 
-    IDisposable LockInput();
+    IDisposable LockInput( params Control[] controls );
 
     void Report( string message );
 
-    void UpdateAvailability();
+    void Announce( string message );
 
-    void Refilter( bool selectFirst = true );
+    /// <summary>The PDF verification of the selected change, and whether an earlier one no longer applies to it.</summary>
+    ( PdfVerification? Current, bool Stale ) ReadVerification();
+
+    void ShowDetails( string? details );
 
     void UpdateFiles();
 
     void RefreshCommands( ImmutableArray<string> ids );
 
-    void RefreshDecisions();
+    Task RefreshAfterStructureChangeAsync();
 
-    Task RefreshDocumentAsync();
+    void Navigate();
 
     Task RevealAsync( bool reselect );
 }
 
 /// <summary>Runs decisions against the captured book and restores the queue cursor only while that book remains active.</summary>
-public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, string> text ) : IDisposable
+public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScope names, Func<string, string> text ) : IDisposable
 {
     // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _reviewActions = new();
@@ -75,12 +85,12 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {
         ChangeQueueCommands queue = new( () => host.Decisions, CurrentReviewQueue, text );
-        _navigation = queue.Register( router, SelectAsync, Status, () => host.Refilter(), RefreshAsync );
+        _navigation = queue.Register( router, SelectAsync, Status, () => Refilter(), RefreshAsync );
         ComparisonCommands options = new( () => host.Decisions, text );
-        options.Register( router, host.RefreshDocumentAsync, ( id, value ) => host.Report( ComparisonOptionsMenu.Applied( id, value ) ) );
+        options.Register( router, host.RefreshAfterStructureChangeAsync, ( id, value ) => host.Report( ComparisonOptionsMenu.Applied( id, value ) ) );
         ReviewCommands decisions = new( () => host.Decisions, CurrentReviewQueue, text );
         _decisions = decisions.Register( router, ApplyAsync, AcceptBatchAsync );
-        host.Correction.After.TextChanged += DecisionChanged;
+        Correction.After.TextChanged += DecisionChanged;
         host.Changes.Results.SelectionChanged += DecisionChanged;
     }
 
@@ -103,7 +113,7 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
 
     private Task RefreshAsync( ReviewQueueCursor? cursor )
     {
-        host.Refilter( cursor is null );
+        Refilter( cursor is null );
         host.UpdateFiles();
         return cursor is null ? Task.CompletedTask : FollowQueueAsync( cursor );
     }
@@ -120,7 +130,7 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
 
     public void Dispose()
     {
-        host.Correction.After.TextChanged -= DecisionChanged;
+        Correction.After.TextChanged -= DecisionChanged;
         host.Changes.Results.SelectionChanged -= DecisionChanged;
         _reviewActions.Dispose();
         _reviewBatches.Dispose();
@@ -128,24 +138,24 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
 
     private Task ApplyAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
     {
-        if ( host.Comparison is not { } comparison || host.Focus is not { } change )
+        if ( Comparison is not { } comparison || Selected is not { } change )
             return;
         var session = host.Session;
-        var correction = host.Correction.After.Text ?? "";
+        var correction = Correction.After.Text ?? "";
         host.Report( ReviewText.ProcessingReviewAction );
         var result = await session.ReviewChangeAsync( comparison, change, action, correction, work.Token );
         if ( !work.IsCurrent || host.Closed || !ReferenceEquals( session, host.Session ) )
             return;
-        var advance = host.Focus?.Fingerprint == change.Fingerprint;
+        var advance = Selected?.Fingerprint == change.Fingerprint;
         var cursor = ReviewQueueCursor.Capture( host.Changes.Results.Items.OfType<TextChange>(), change );
         var version = session.ChangeVersion;
         if ( result.ContentChanged )
         {
-            await host.RefreshDocumentAsync();
+            await host.RefreshAfterStructureChangeAsync();
         }
         else
         {
-            host.RefreshDecisions();
+            ShowDecisions();
         }
 
         if ( !work.IsCurrent || host.Closed || !ReferenceEquals( session, host.Session ) || session.ChangeVersion != version )
@@ -155,13 +165,13 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
         {
             case ChangeReviewAction.AcceptRevision:
                 host.Report( result.DecisionChanged ? ReviewText.RevisionAccepted : ReviewText.RevisionAlreadyReviewed );
-                if ( host.Focus?.Fingerprint == change.Fingerprint )
+                if ( Selected?.Fingerprint == change.Fingerprint )
                     return;
                 await host.RevealAsync( true );
                 return;
             case ChangeReviewAction.RestoreOriginal when result.ContentChanged && !session.Workspace.RestoredChanges.Contains( change.Fingerprint ):
                 session.Workspace.RestoredChanges.Add( change.Fingerprint );
-                host.Refilter();
+                Refilter();
                 break;
             case ChangeReviewAction.RestoreOriginal:
             case ChangeReviewAction.ApplyCorrection:
@@ -177,20 +187,26 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
         }
     } );
 
+    private void ShowDecisions()
+    {
+        Refilter();
+        host.UpdateFiles();
+    }
+
     private Task FollowQueueAsync( ReviewQueueCursor cursor )
     {
         var queue = host.Changes.Results;
-        queue.SelectedItem = cursor.After( queue.Items.OfType<TextChange>().ToArray(), host.Focus );
+        queue.SelectedItem = cursor.After( queue.Items.OfType<TextChange>().ToArray(), Selected );
         return RevealSelectionAsync();
     }
 
     public ReviewQueue CurrentReviewQueue()
     {
         var changes = host.Changes;
-        return new( host.Comparison,
-            host.Current,
-            host.Focus,
-            host.Correction.After.Text,
+        return new( Comparison,
+            Current,
+            Selected,
+            Correction.After.Text,
             changes.Filter.SelectedIndex,
             changes.Query.Text ?? "",
             changes.Results.ItemCount,
@@ -227,7 +243,7 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
         ReviewBatchResult? result;
         try
         {
-            using var gate = host.LockInput();
+            using var gate = host.LockInput( Correction.After, host.Changes );
             host.Report( ReviewText.ProcessingReviewAction );
             result = await decisions.AcceptAsync( approval, CurrentReviewQueue(), work.Token );
         }
@@ -235,7 +251,8 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
         {
             if ( !host.Closed && ReferenceEquals( session, host.Session ) )
             {
-                host.UpdateAvailability();
+                host.UpdateFiles();
+                RefreshAvailability();
             }
         }
         if ( !work.IsCurrent || host.Closed || !ReferenceEquals( session, host.Session ) )
@@ -246,7 +263,7 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
             return;
         }
 
-        host.RefreshDecisions();
+        ShowDecisions();
         host.Report( result.NewDecisions == 0 ? ReviewText.ReviewBatchAlreadyReviewed :
             ControlsText.Format( ReviewText.ReviewBatchAccepted, result.NewDecisions, result.AlreadyReviewed ) );
     } );

@@ -627,4 +627,7 @@
   <data name="TheSourcesAreIdentical" xml:space="preserve">
     <value>XHTML и CSS изворни код су исти.</value>
   </data>
+  <data name="Change1Of24OCRCorrection" xml:space="preserve">
+    <value>Измена 1 од 24 · OCR исправка</value>
+  </data>
 </root>

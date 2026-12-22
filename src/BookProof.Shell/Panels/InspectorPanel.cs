@@ -16,13 +16,13 @@ public sealed class InspectorPanel : IParagraphFields
     public SelectableTextBlock ResourceDetails { get; }
     public Image ResourcePreview { get; }
     public TextBlock ResourceStatus { get; }
-    public TextBlock ChangeDetails { get; }
     public TabControl Tabs { get; }
     public Border Root { get; }
 
     private static readonly string[] TypographyProperties = [ CssProperties.FontFamily, CssProperties.FontSize, CssProperties.LineHeight ];
 
     private readonly Dictionary<string, TextBlock> _formatting = [];
+    private readonly TextBlock _changeDetails;
 
     public IReadOnlyDictionary<string, TextBlock> Formatting => _formatting;
 
@@ -91,9 +91,8 @@ public sealed class InspectorPanel : IParagraphFields
         {
             Classes = { StudioClasses.CssCascade }
         } );
-        ChangeDetails = RegisterControl( names, "StudioSelectedChangeDetails", new TextBlock
+        _changeDetails = RegisterControl( names, "StudioSelectedChangeDetails", new TextBlock
         {
-            Text = ShellText.NoSelectedChange,
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
@@ -123,9 +122,17 @@ public sealed class InspectorPanel : IParagraphFields
             Content = new StackPanel
             {
                 Classes = { StudioClasses.InspectorContent },
-                Children = { ChangeDetails, Tabs, validation, pdf }
+                Children = { _changeDetails, Tabs, validation, pdf }
             }
         } );
+        ShowChange( null );
+    }
+
+    /// <summary>Describes the selected change, or states that there is none.</summary>
+    public void ShowChange( string? details )
+    {
+        _changeDetails.Text = details ?? ShellText.NoSelectedChange;
+        Describe( _changeDetails, _changeDetails.Text );
     }
 
     private StackPanel TextFields( INameScope names, IEnumerable<( string Property, string Label, string Name )> formatting,

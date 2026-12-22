@@ -336,7 +336,7 @@ internal sealed partial class GuiSuite
             string? rejection = null;
             try
             {
-                router.VerifyCatalog( StudioCommandCatalog.PendingPlacements );
+                router.VerifyCatalog( [] );
             }
             catch ( InvalidOperationException error )
             {

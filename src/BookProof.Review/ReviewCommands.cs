@@ -6,8 +6,8 @@ namespace Vipl.BookProof.Review;
 public sealed class ReviewCommands( Func<ReviewSession?> current, Func<ReviewQueue> queue, Func<string, string> text )
 {
     private const string Accept = "accept";
-    private const string Restore = "restore";
-    private const string Apply = "apply-next";
+    internal const string Restore = "restore";
+    internal const string Apply = "apply-next";
     private const string File = "accept-file";
     private const string Visible = "accept-visible";
     private const string Selected = "batch-selected";

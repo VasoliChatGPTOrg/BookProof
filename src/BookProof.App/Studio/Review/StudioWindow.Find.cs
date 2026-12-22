@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         public void FilterChanges( string query )
         {
             Window._navigation.Changes.Query.Text = query;
-            Window.FilterLiveChanges();
+            Window.ReviewActions.Refilter();
         }
 
         public IEnumerable<TextChange> Changes => Window._navigation.Changes.Results.Items.OfType<TextChange>();
@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
             if ( string.IsNullOrEmpty( Window._navigation.Changes.Query.Text ) )
                 return;
             Window._navigation.Changes.Query.Text = "";
-            Window.FilterLiveChanges( false );
+            Window.ReviewActions.Refilter( false );
         }
 
         public Task OpenLocationAsync( DocumentLocation location, Func<bool> current ) => Window.OpenExplorerLocationAsync( location, current );
