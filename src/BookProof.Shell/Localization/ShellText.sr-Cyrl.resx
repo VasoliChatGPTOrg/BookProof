@@ -220,6 +220,12 @@
   <data name="ManageLayoutsTitle" xml:space="preserve">
     <value>Управљање распоредима</value>
   </data>
+  <data name="ManageWorkspacesTitle" xml:space="preserve">
+    <value>Управљање радним просторима</value>
+  </data>
+  <data name="ManageWorkspacesHelp" xml:space="preserve">
+    <value>Преименујте, копирајте или обришите сопствене радне просторе. Уграђени радни простори се не могу мењати.</value>
+  </data>
   <data name="MoveEntryEarlier" xml:space="preserve">
     <value>Помери раније</value>
   </data>
@@ -237,6 +243,9 @@
   </data>
   <data name="NoSavedLayouts" xml:space="preserve">
     <value>Још нема сачуваних распореда. Додајте га командом „Сачувај тренутни распоред“.</value>
+  </data>
+  <data name="NoKeptWorkspaces" xml:space="preserve">
+    <value>Још нема сопствених радних простора. Направите га командом „Прилагоди радни простор и траку“.</value>
   </data>
   <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
     <value>Нема откривених синтаксних грешака. Овај нацрт и даље захтева примену и мора бити дозвољен активним профилом валидације.</value>
@@ -298,9 +307,6 @@
   <data name="SelectDraftsToApply" xml:space="preserve">
     <value>Означите исправне нацрте које желите да примените. Остали ће остати на чекању.</value>
   </data>
-  <data name="ShowBuiltInTab" xml:space="preserve">
-    <value>Прикажи картицу {0}</value>
-  </data>
   <data name="Undo" xml:space="preserve">
     <value>Опозови</value>
   </data>
@@ -324,6 +330,33 @@
   </data>
   <data name="WorkspaceOwnTabs" xml:space="preserve">
     <value>Сопствене картице, групе и команде</value>
+  </data>
+  <data name="WorkspaceOwnTabsPage" xml:space="preserve">
+    <value>Сопствене картице</value>
+  </data>
+  <data name="WorkspaceBuiltInTabs" xml:space="preserve">
+    <value>Уграђене картице</value>
+  </data>
+  <data name="WorkspaceTabPlace" xml:space="preserve">
+    <value>Где се картица приказује</value>
+  </data>
+  <data name="TabInHeader" xml:space="preserve">
+    <value>У заглављу</value>
+  </data>
+  <data name="TabUnderMoreTabs" xml:space="preserve">
+    <value>У менију „Још картица“</value>
+  </data>
+  <data name="TabHidden" xml:space="preserve">
+    <value>Сакривена</value>
+  </data>
+  <data name="StartBlankWorkspace" xml:space="preserve">
+    <value>Почни од празног</value>
+  </data>
+  <data name="ResetWorkspaceTabs" xml:space="preserve">
+    <value>Врати картице</value>
+  </data>
+  <data name="WorkspaceTabsHelp" xml:space="preserve">
+    <value>Врати картице поново приказује картице уграђеног радног простора. Почни од празног уклања све картице. Оба уклањају и сопствене картице, а Опозови их враћа.</value>
   </data>
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Преглед траке за изабрану картицу</value>
@@ -835,6 +868,9 @@
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Сачувани распореди ажурирани: {0}</value>
   </data>
+  <data name="KeptWorkspacesUpdated" xml:space="preserve">
+    <value>Сопствени радни простори ажурирани: {0}</value>
+  </data>
   <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
     <value>Завршавање уписа датотеке пре затварања…</value>
   </data>
@@ -939,6 +975,9 @@
   </data>
   <data name="ManageLayoutsCommand" xml:space="preserve">
     <value>Управљај распоредима…</value>
+  </data>
+  <data name="ManageWorkspacesCommand" xml:space="preserve">
+    <value>Управљај радним просторима…</value>
   </data>
   <data name="SaveCurrentLayoutCommand" xml:space="preserve">
     <value>Сачувај тренутни распоред…</value>

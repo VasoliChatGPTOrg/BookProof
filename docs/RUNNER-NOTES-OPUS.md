@@ -27,6 +27,20 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — kept workspaces are managed, the designer orders the built-in tabs (#412)
+
+- **Assignment.** Claimed on #675 (7952797085). The picker, the ribbon editor, the workspace files and the tab order of the header were on main
+  (#430, #431, #432, #470, #647). The ticket still asked for the order and place of the built-in tabs, a blank start, reset, and rename,
+  duplicate and delete.
+- **One dialog for kept things.** Saved layouts already had a dialog that renames, copies and deletes. `KeptListDialog` is that dialog with the
+  item type open, so saved layouts and kept workspaces share its controls and its rules.
+- **The confirmed list is written once.** The dialog works on its own copy. Applying compares it with what is stored now, so a workspace that
+  another window added or changed meanwhile stays.
+- **The header follows the open workspace.** It takes the tab order of a custom workspace and gets its own order (#470) back afterwards.
+- **A defect found on the way.** Choosing the built-in workspace while a custom one based on it is open only said that it was already open, and
+  the picker marked both. It returns to the built-in workspace now.
+- Visual parity with V8.2 is #471, which stays open.
+
 ## 2026-12-22 — the GUI suite runs on xUnit (#667)
 
 - **Assignment.** Claimed on #675 (7941539870) and started once the GUI files were free (7951382581). The two GUI matrices of

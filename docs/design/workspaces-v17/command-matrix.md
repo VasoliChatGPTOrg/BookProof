@@ -13,8 +13,8 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 
 ## Summary
 
-- Commands in the catalog: 373
-- Router registration found for 373 commands
+- Commands in the catalog: 374
+- Router registration found for 374 commands
 - Placed in no ribbon, menu or workspace file: 73
 - Named by no test: 0
 - Described by no coverage document: 0
@@ -374,6 +374,7 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 | `layout-save-as` | Workspace | `WorkspaceManagementMenu.cs` | `WorkspaceManagementMenu.cs` | `NavigationChecks.BookContents.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`ShellCommandCatalogTests.cs` | workspaces-v17 |
 | `layout-manage` | Workspace | `WorkspaceManagementMenu.cs` | `WorkspaceManagementMenu.cs` | `NavigationChecks.BookContents.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`ShellCommandCatalogTests.cs` | workspaces-v17 |
 | `workspace-customize` | Workspace | `WorkspaceManagementMenu.cs` | `WorkspaceManagementMenu.cs` | `ShellChecks.CustomWorkspaces.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`ShellCommandCatalogTests.cs` | workspaces-v17 |
+| `workspace-manage` | Workspace | `WorkspaceManagementMenu.cs` | `WorkspaceManagementMenu.cs` | `ShellChecks.CustomWorkspaces.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`ShellCommandCatalogTests.cs` | workspaces-v17 |
 | `workspace-import` | Workspace | `WorkspaceManagementMenu.cs` | `WorkspaceManagementMenu.cs` | `ShellChecks.CustomWorkspaces.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`ShellChecks.RibbonMigration.cs`<br>`ShellCommandCatalogTests.cs` | workspaces-v17 |
 | `workspace-export` | Workspace | `WorkspaceManagementMenu.cs` | `WorkspaceManagementMenu.cs` | `ShellChecks.CustomWorkspaces.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`ShellChecks.RibbonMigration.cs`<br>`ShellCommandCatalogTests.cs` | workspaces-v17 |
 | `refresh-outline` | Panels | `PanelLayoutCommands.cs` | — | `ShellChecks.ShellCommandCoverage.cs`<br>`ShellCommandCatalogTests.cs`<br>`ShellSuite.cs` | workspaces-v17 |

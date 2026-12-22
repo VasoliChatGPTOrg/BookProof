@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Ribbon;
@@ -199,6 +200,11 @@ public sealed partial class ShellChecks
             var catalog = Find<ListBox>( dialog, "WorkspaceDesignerCatalog" );
             var search = Find<TextBox>( dialog, "WorkspaceDesignerSearch" );
 
+            // #412: the built-in tabs have the first page, and the workspace's own tabs are built on the second one.
+            var pages = Find<TabControl>( dialog, "WorkspaceDesignerPages" );
+            pages.SelectedIndex = 1;
+            Dispatcher.UIThread.RunJobs();
+
             Assert.True( Action( "Save" ).IsEnabled && !Action( "AddGroup" ).IsEnabled && !Action( "AddCommand" ).IsEnabled && !Action( "Undo" ).IsEnabled && !entryName.IsEnabled,
                 "An empty design offers edits that need a selection" );
             Press( Action( "AddTab" ) );
@@ -236,7 +242,14 @@ public sealed partial class ShellChecks
             Press( Action( "Undo" ) );
             Assert.True( Rows().SequenceEqual( structure ), "Undo did not put a dragged placement back" );
 
-            Find<CheckBox>( dialog, "WorkspaceDesignerTab_Home" ).IsChecked = false;
+            pages.SelectedIndex = 0;
+            var builtIn = Find<ListBox>( dialog, "WorkspaceDesignerBuiltInTabs" );
+            builtIn.SelectedItem = builtIn.Items.Single( row => row!.ToString() == Row( request.BuiltIn.Single( tab => tab.Tab == StudioRibbonTab.Home ).Title, ShellText.TabInHeader ) );
+            var place = Find<ComboBox>( dialog, "WorkspaceDesignerTabPlace" );
+            place.SelectedItem = place.Items.Single( option => option!.ToString() == ShellText.TabHidden );
+            Dispatcher.UIThread.RunJobs();
+            SaveCapture( dialog, "workspace-designer-tabs.png" );
+            pages.SelectedIndex = 1;
             var initial = Find<ComboBox>( dialog, "WorkspaceDesignerInitial" );
             initial.SelectedItem = initial.Items.OfType<object>().Single( option => option.ToString() == "Desk" );
             var name = Find<TextBox>( dialog, "WorkspaceDesignerName" );
@@ -311,5 +324,102 @@ public sealed partial class ShellChecks
         }
 
         string Row( string title, string size ) => UiText.Format( ControlsText.TwoPartDetail, title, size );
+    }
+
+    // #412: "set primary/optional/hidden tabs, reorder tabs", "name/duplicate/rename/delete" and "custom workspaces must appear in the
+    // same header picker"; switching "must not write or apply EPUB content". The header's own order (#470) returns with the built-in
+    // workspace. Choosing that one while a workspace based on it was open used to answer only that it was already open.
+    [ AvaloniaFact( DisplayName = "A workspace of one's own orders the header, offers tabs under More tabs, gives way to its built-in workspace, takes a new name and leaves when deleted, without touching the draft" ) ]
+    public void OwnWorkspaceInHeader()
+    {
+        var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "workspaces.json" );
+        Execute( studio, "workspace-edit" );
+        var builtIn = Pages();
+        studio.DialogAnswers.WorkspaceDesign = request => Task.FromResult<CustomWorkspace?>( request.Workspace with
+        {
+            Name = "Evening desk",
+            Tabs = [ StudioRibbonTab.View, StudioRibbonTab.Proofing, StudioRibbonTab.Home ],
+            Optional = [ StudioRibbonTab.Insert ],
+            InitialTab = nameof( StudioRibbonTab.Proofing )
+        } );
+        Execute( studio, "workspace-customize" );
+        studio.UpdateLayout();
+        Assert.True( Shown().SequenceEqual( [ StudioRibbonTab.View, StudioRibbonTab.Proofing, StudioRibbonTab.Home ] ) && Selected() is StudioRibbonTab.Proofing && Untouched(),
+            "The header does not show the workspace's tabs in its order: " + string.Join( ", ", Shown() ) );
+
+        // A tab on request opens from More tabs and takes its place behind the others.
+        var more = ( MenuFlyout ) studio.GetVisualDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == ControlsText.MoreTabs ).Flyout!;
+        more.ShowAt( studio );
+        Dispatcher.UIThread.RunJobs();
+        var insert = Assert.IsType<MenuItem>( Assert.Single( more.Items ) );
+        insert.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        more.Hide();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True( Selected() is StudioRibbonTab.Insert && Shown()[ ^ 1 ] is StudioRibbonTab.Insert && Equals( insert.Header, RibbonTab( studio, StudioRibbonTab.Insert ).Header ),
+            "More tabs does not open exactly the tab on request: " + insert.Header );
+
+        // Only the open workspace is marked in the picker, and its built-in workspace is a choice beside it.
+        var own = Marked();
+        Assert.StartsWith( "workspace-custom:", own, StringComparison.Ordinal );
+        Execute( studio, "workspace-edit" );
+        Assert.True( Pages().SequenceEqual( builtIn ) && Selected() is StudioRibbonTab.Insert && Marked() == "workspace-edit"
+            && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( WorkspaceKind.Edit ) ) && Untouched(),
+            "The built-in workspace did not take over with the header's own order: " + string.Join( ", ", Pages() ) );
+
+        // A cancelled dialog leaves the file alone. The open workspace takes its new name and keeps its tabs.
+        Execute( studio, own );
+        var before = File.ReadAllText( store );
+        studio.DialogAnswers.ManageWorkspaces = _ => Task.FromResult<ImmutableArray<CustomWorkspace>?>( null );
+        Execute( studio, "workspace-manage" );
+        Assert.Equal( before, File.ReadAllText( store ) );
+        studio.DialogAnswers.ManageWorkspaces = kept =>
+        {
+            ManageWorkspacesDialog manage = new( kept, StudioWorkspaces.Title );
+            object? applied = null;
+            manage.CloseRequested += result => applied = result;
+            var dialog = Track( new DialogViewWindow( manage ) );
+            dialog.Show( studio );
+            Find<ListBox>( dialog, "ManagedWorkspaces" ).SelectedIndex = 0;
+            Dispatcher.UIThread.RunJobs();
+            Press( "ManagedWorkspaceDuplicate" );
+            Find<TextBox>( dialog, "ManagedWorkspaceName" ).Text = "Morning desk";
+            Dispatcher.UIThread.RunJobs();
+            Press( "ManagedWorkspaceRename" );
+            SaveCapture( dialog, "manage-workspaces.png" );
+            Press( "ManagedWorkspacesApply" );
+            return Task.FromResult( ( ImmutableArray<CustomWorkspace>? ) applied );
+
+            void Press( string name )
+            {
+                Find<Button>( dialog, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                Dispatcher.UIThread.RunJobs();
+            }
+        };
+        Execute( studio, "workspace-manage" );
+        Assert.Equal( [ "Morning desk", "Evening desk (2)" ], studio.KeptWorkspaceNames() );
+        Assert.True( Marked() == own && Shown()[ 0 ] is StudioRibbonTab.View && PickerName() == "Morning desk" && studio.GlobalStatus.Text == UiText.Format( ShellText.KeptWorkspacesUpdated, 2 ),
+            "The open workspace did not take its new name: " + PickerName() );
+
+        // Deleting the open workspace leaves its built-in one with the panels and the draft as they are.
+        studio.DialogAnswers.ManageWorkspaces = kept => Task.FromResult<ImmutableArray<CustomWorkspace>?>( CustomWorkspaces.Delete( kept, kept[ 0 ] ) );
+        Execute( studio, "workspace-manage" );
+        Assert.Equal( [ "Evening desk (2)" ], studio.KeptWorkspaceNames() );
+        Assert.True( Marked() == "workspace-edit" && Pages().SequenceEqual( builtIn ) && studio.State.ActiveWorkspace == WorkspaceKind.Edit && Untouched(), "A deleted workspace stayed open" );
+        Execute( studio, own );
+        Assert.Equal( ShellText.WorkspaceNoLongerKept, studio.GlobalStatus.Text );
+        studio.CloseTestSession();
+        return;
+
+        StudioRibbonTab[] Pages() => [ .. studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).OfType<StudioRibbonTab>() ];
+
+        StudioRibbonTab[] Shown() => ShownRibbonTabs( studio );
+
+        object? Selected() => ( studio.Ribbon.SelectedItem as TabItem )?.Tag;
+
+        string Marked() => ( string ) LayoutPickerRows( studio, "studio-workspace-choice" ).Single( row => row.Classes.Contains( "selected" ) ).Tag!;
+
+        string? PickerName() => studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) ).GetVisualDescendants().OfType<TextBlock>().Single().Text;
+
+        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
     }
 }

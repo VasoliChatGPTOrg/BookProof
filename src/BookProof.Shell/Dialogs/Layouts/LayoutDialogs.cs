@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Preferences;
 
@@ -54,91 +53,30 @@ public sealed class LayoutNameDialog : DialogView
     }
 }
 
-/// <summary>
-/// Lists the saved layouts for renaming, copying and deleting. Built-in layouts are not listed and cannot be changed.
-/// Nothing is stored until the dialog is confirmed; Cancel keeps the list as it was.
-/// </summary>
-public sealed class ManageLayoutsDialog : DialogView
-{
-    private ImmutableArray<NamedWorkspaceLayout> _layouts;
+/// <summary>Manages the saved layouts. Built-in layouts are not listed and cannot be changed.</summary>
+public sealed class ManageLayoutsDialog( IEnumerable<NamedWorkspaceLayout> layouts, IReadOnlyList<string> reserved, Func<WorkspaceLayoutKind, string> kindTitle )
+    : KeptListDialog<NamedWorkspaceLayout>( "ManagedLayout",
+        layouts,
+        new( ShellText.ManageLayoutsTitle, ShellText.LayoutName, ShellText.ManageLayoutsHelp, ShellText.NoSavedLayouts ),
+        new( NamedLayouts.MaximumCount,
+            NamedLayouts.MaximumNameLength,
+            Name: layout => layout.Name,
+            Kind: layout => kindTitle( layout.Kind ),
+            CanRename: ( entries, layout, name ) => NamedLayouts.Check( entries, reserved, name, layout.Name ) == LayoutNameProblem.None,
+            Rename: ( entries, layout, name ) => NamedLayouts.Rename( entries, layout.Name, name ),
+            Duplicate: ( entries, layout ) => NamedLayouts.Duplicate( entries, reserved, layout.Name ),
+            Delete: ( entries, layout ) => NamedLayouts.Delete( entries, layout.Name ) ) );
 
-    public ManageLayoutsDialog( IReadOnlyList<NamedWorkspaceLayout> layouts, IReadOnlyList<string> reserved, Func<WorkspaceLayoutKind, string> kindTitle )
-    {
-        CanResize = true;
-        _layouts = [ .. layouts ];
-        Title = ShellText.ManageLayoutsTitle;
-        var list = Forms.Register( "ManagedLayouts", new ListBox(), ShellText.ManageLayoutsTitle );
-        var name = Forms.TextField( "ManagedLayoutName", "", ShellText.LayoutName );
-        name.MaxLength = NamedLayouts.MaximumNameLength;
-        var note = Forms.Register( "ManagedLayoutNote", WrappedText( "" ) );
-
-        var rename = Forms.ActionButton( "ManagedLayoutRename",
-            ControlsText.RibbonRename,
-            () =>
-        {
-            var renamed = name.Text!.Trim();
-            _layouts = NamedLayouts.Rename( _layouts, Selected()!, renamed );
-            ShowLayouts( renamed );
-        } );
-        var duplicate = Forms.ActionButton( "ManagedLayoutDuplicate", ShellText.DuplicateStyle, () =>
-        {
-            var source = Selected()!;
-            _layouts = NamedLayouts.Duplicate( _layouts, reserved, source );
-            ShowLayouts( source );
-        } );
-        var delete = Forms.ActionButton( "ManagedLayoutDelete", ShellText.RibbonDelete, () =>
-        {
-            _layouts = NamedLayouts.Delete( _layouts, Selected()! );
-            ShowLayouts( null );
-        } );
-        list.SelectionChanged += ( _, _ ) =>
-        {
-            name.Text = Selected() ?? "";
-            Update();
-        };
-        name.TextChanged += ( _, _ ) => Update();
-        ShowLayouts( null );
-        Update();
-
-        var done = Forms.PrimaryButton( ControlsText.Apply, () => _layouts );
-        Forms.Register( "ManagedLayoutsApply", done );
-        Content = Forms.ScrollingForm( [ DialogTitle( Title ), note ],
-            done,
-            new StackPanel
-            {
-                Classes = { StudioClasses.DialogForm },
-                Children =
-                {
-                    list, Text( ShellText.LayoutName ), name, Row( rename, duplicate, delete )
-                }
-            } );
-        return;
-
-        string? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as string;
-
-        void ShowLayouts( string? select )
-        {
-            list.Items.Clear();
-            foreach ( var layout in _layouts )
-            {
-                list.Items.Add( new ListBoxItem
-                {
-                    Tag = layout.Name,
-                    Content = ControlsText.Format( ControlsText.TwoPartDetail, layout.Name, kindTitle( layout.Kind ) )
-                } );
-            }
-            list.SelectedItem = list.Items.OfType<ListBoxItem>().FirstOrDefault( item => string.Equals( item.Tag as string, select, StringComparison.OrdinalIgnoreCase ) );
-            note.Text = _layouts.IsEmpty ? ShellText.NoSavedLayouts : ShellText.ManageLayoutsHelp;
-        }
-
-        void Update()
-        {
-            var selected = Selected();
-            var problem = selected is null ? LayoutNameProblem.Empty : NamedLayouts.Check( _layouts, reserved, name.Text, selected );
-            rename.IsEnabled = selected is not null && problem == LayoutNameProblem.None && name.Text?.Trim() != selected;
-            duplicate.IsEnabled = selected is not null && _layouts.Length < NamedLayouts.MaximumCount;
-            delete.IsEnabled = selected is not null;
-            name.IsEnabled = selected is not null;
-        }
-    }
-}
+/// <summary>Manages the workspaces a person keeps. Built-in workspaces are not listed and cannot be changed.</summary>
+public sealed class ManageWorkspacesDialog( IEnumerable<CustomWorkspace> kept, Func<WorkspaceKind, string> kindTitle )
+    : KeptListDialog<CustomWorkspace>( "ManagedWorkspace",
+        kept,
+        new( ShellText.ManageWorkspacesTitle, ShellText.WorkspaceName, ShellText.ManageWorkspacesHelp, ShellText.NoKeptWorkspaces ),
+        new( CustomWorkspaces.MaximumCount,
+            CustomWorkspaces.MaximumNameLength,
+            Name: workspace => workspace.Name,
+            Kind: workspace => kindTitle( workspace.Base ),
+            CustomWorkspaces.CanRename,
+            CustomWorkspaces.Rename,
+            CustomWorkspaces.Duplicate,
+            CustomWorkspaces.Delete ) );

@@ -19,15 +19,22 @@ public sealed partial class StudioWindow
 
     private async Task SwitchWorkspaceAsync( WorkspaceKind kind )
     {
-        if ( kind == ActiveWorkspace.Kind )
+        if ( kind != ActiveWorkspace.Kind )
+        {
+            if ( !await ActivateWorkspaceAsync( kind ) )
+                return;
+        }
+        else if ( CustomTabs.Workspace is null )
         {
             GlobalStatus.Text = UiText.Format( UiText.WorkspaceAlreadyOpen, StudioWorkspaces.Title( kind ) );
             return;
         }
-        if ( await ActivateWorkspaceAsync( kind ) )
+        else
         {
-            GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
+            LeaveCustomWorkspace();
         }
+
+        GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
     }
 
     private async Task<bool> ActivateWorkspaceAsync( WorkspaceKind kind )
