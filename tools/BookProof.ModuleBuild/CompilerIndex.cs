@@ -97,10 +97,8 @@ internal static class CompilerIndex
                 ? InspectionMetadata.Source( tree, revision ) : PackageVerifier.Hash( path ) );
         }
         var compilation = CSharpCompilation.Create( arguments.CompilationName, trees, metadata, arguments.CompilationOptions );
-        if ( compilation.GetDiagnostics().Any( diagnostic => diagnostic.Severity == DiagnosticSeverity.Error ) )
-        {
-            throw new InvalidDataException( "Could not reproduce the compiler model" );
-        }
-        return SymbolIndex.Create( compilation, SymbolIndex.Hash( context.ToString() ), fallback );
+        return compilation.GetDiagnostics().Any( diagnostic => diagnostic.Severity == DiagnosticSeverity.Error )
+            ? throw new InvalidDataException( "Could not reproduce the compiler model" )
+            : SymbolIndex.Create( compilation, SymbolIndex.Hash( context.ToString() ), fallback );
     }
 }

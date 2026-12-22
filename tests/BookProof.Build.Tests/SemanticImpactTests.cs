@@ -22,6 +22,7 @@ public sealed class SemanticImpactTests
         Assert.Equal( before.Contract, body.Contract );
         Assert.NotEqual( before.Implementation, body.Implementation );
         Assert.NotEqual( before.Contract, contract.Contract );
+        return;
 
         static SymbolFingerprint Read( string parameter, string body ) =>
             Assert.Single( Index( $"public class A {{ public int Value(int x = {parameter}) => {body}; }}" ).Symbols,
@@ -92,6 +93,7 @@ public sealed class SemanticImpactTests
         Assert.Equal( Hash( "1", first, first ), Hash( "1", second, second ) );
         Assert.NotEqual( Hash( "1", first, first ), Hash( "2", second, second ) );
         Assert.NotEqual( Hash( "1", first, first ), Hash( "1", first, second ) );
+        return;
 
         static string Hash( string version, string suffix, string revision ) => InspectionMetadata.Source(
             CSharpSyntaxTree.ParseText( $"[assembly: System.Reflection.AssemblyInformationalVersionAttribute(\"{version}+{suffix}\")]" ), revision );

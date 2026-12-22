@@ -21,9 +21,8 @@ internal static class InspectionMetadata
         var reader = pe.GetMetadataReader();
         var metadata = pe.GetMetadata().GetContent().ToArray();
         ClearUnique( metadata, reader.GetGuid( reader.GetModuleDefinition().Mvid ).ToByteArray() );
-        foreach ( var handle in reader.GetAssemblyDefinition().GetCustomAttributes() )
+        foreach ( var attribute in reader.GetAssemblyDefinition().GetCustomAttributes().Select( reader.GetCustomAttribute ) )
         {
-            var attribute = reader.GetCustomAttribute( handle );
             if ( attribute.Constructor.Kind != HandleKind.MemberReference )
                 continue;
 
@@ -63,12 +62,12 @@ internal static class InspectionMetadata
             attribute.Name.ToString() == "System.Reflection." + InformationalVersion );
         foreach ( var attribute in attributes )
         {
-            if ( attribute.ArgumentList?.Arguments is [ { Expression: LiteralExpressionSyntax expression } ]
-                && HasRevision( expression.Token.ValueText, revision ) )
-            {
-                var token = SyntaxFactory.Literal( expression.Token.ValueText[ .. ^ revision.Length ] ).WithTriviaFrom( expression.Token );
-                return SymbolIndex.Hash( root.ReplaceToken( expression.Token, token ).ToFullString() );
-            }
+            if ( attribute.ArgumentList?.Arguments is not [ { Expression: LiteralExpressionSyntax expression } ]
+                || !HasRevision( expression.Token.ValueText, revision ) )
+                continue;
+
+            var token = SyntaxFactory.Literal( expression.Token.ValueText[ .. ^ revision.Length ] ).WithTriviaFrom( expression.Token );
+            return SymbolIndex.Hash( root.ReplaceToken( expression.Token, token ).ToFullString() );
         }
         return SymbolIndex.Hash( tree.ToString() );
     }

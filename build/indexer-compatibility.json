@@ -1,0 +1,22 @@
+{
+  "scripts/module-plan.cjs": {
+    "blob": "c65b8dfbcb156173caa51fddf4140ac629c39612",
+    "previous": "18c1e1c9af791eed03a85f25e488aee8edd4c373"
+  },
+  "tools/BookProof.ModuleBuild/CompilerIndex.cs": {
+    "blob": "71db1700fb98c9555fae8d340dc8832d65b3d9cc",
+    "previous": "87a97720f05e8fd79de1fd2c6bc3de1bd34a8fc4"
+  },
+  "tools/BookProof.ModuleBuild/InspectionMetadata.cs": {
+    "blob": "625e1850619963dab0b8769320aeb251639f2a86",
+    "previous": "f2ec5e097367767c422fedfa21c6ff0a70bb58e6"
+  },
+  "tools/BookProof.ModuleBuild/ReferenceProof.cs": {
+    "blob": "4daba707c5ba24d20a27f54eaca8d3690e864b98",
+    "previous": "4daba707c5ba24d20a27f54eaca8d3690e864b98"
+  },
+  "tools/BookProof.ModuleBuild/SymbolIndex.cs": {
+    "blob": "b803da3b4ac9df47da39da9c374d28d8ec54eed5",
+    "previous": "7ea254f83351abf73bc6702e07f51b26c3cc2040"
+  }
+}

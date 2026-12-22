@@ -133,3 +133,21 @@ test('reader packages and the reading contract survive style and review engine c
     assert.equal(reader(changed), reader(initial), engine);
   }
 });
+
+// #703, run 2498. The indexer refactor is compatible only for the reviewed files.
+// Never transfer a cache hit to a changed verifier or substitute application inputs.
+test('indexer compatibility is bounded to exact tool inputs', () => {
+  const {policyInputs} = require('../../../scripts/module-plan.cjs');
+  const policy = require('../../../build/indexer-compatibility.json');
+  const files = Object.fromEntries(Object.entries(policy).map(([path, entry]) => [path, ['100644', entry.blob]]));
+  const source = 'src/BookProof.Core/Book.cs';
+  files[source] = ['100644', 'a'.repeat(40)];
+  const mapped = policyInputs(files, policy);
+  assert.deepEqual(mapped[source], files[source]);
+  for (const [path, entry] of Object.entries(policy)) {
+    assert.equal(mapped[path.replace('ModuleBuild/', 'ModuleBuild/Analysis/')][1], entry.previous);
+    const edit = {...files, [path]: ['100644', 'changed']};
+    assert.deepEqual(policyInputs(edit, policy), edit);
+  }
+  assert.deepEqual(policyInputs(files, {...policy, [source]: {blob: files[source][1], previous: 'b'.repeat(40)}}), files);
+});
