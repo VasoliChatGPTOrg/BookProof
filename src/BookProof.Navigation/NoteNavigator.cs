@@ -6,14 +6,8 @@ namespace Vipl.BookProof.Navigation;
 public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuffer, DesignDocument> source,
     Func<DocumentLocation, Func<bool>, Task> open, Action<string> report )
 {
-    private ( EditingSession Session, SourceBuffer Buffer, Book Book )? ActiveDocument()
-    {
-        if ( current() is not { } session )
-            return null;
-        var state = session.Workspace;
-        return session.FindBuffer( state.ActiveSide, state.ActivePath ) is { } buffer && session.BookFor( buffer.Side ) is { } book
-            ? ( session, buffer, book ) : null;
-    }
+    private ( EditingSession Session, SourceBuffer Buffer, Book Book )? ActiveDocument() =>
+        current() is { ActiveBuffer: { } buffer } session && session.BookFor( buffer.Side ) is { } book ? ( session, buffer, book ) : null;
 
     /// <summary>Follow an enclosing link or the first semantic return link of the selected note.</summary>
     public async Task FollowAsync( IElement? element, bool backlink, Func<string> missing )

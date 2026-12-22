@@ -1,6 +1,5 @@
 using Avalonia.Input;
 using AvaloniaEdit.CodeCompletion;
-using Vipl.BookProof.Formatting.Localization;
 using NativeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -86,6 +85,7 @@ public sealed partial class StudioWindow
         transforms.Register( _commandRouter, SourceDraftActions.Actions );
         SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
         commands.Register( _commandRouter, ChangeSourceFolding, Navigator.NavigateAsync, FindSourceAsync );
+        Navigator.Register( _commandRouter, UiText.Lookup );
         SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
         completion.Register( _commandRouter, Completion.CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
     }
@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
         return RefreshAfterStructureChangeAsync();
     }
 
-    private SourceBuffer? ActiveBuffer => Session.FindBuffer( State.ActiveSide, State.ActivePath );
+    private SourceBuffer? ActiveBuffer => Session.ActiveBuffer;
 
     private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && Selections.ActiveHtml;
 

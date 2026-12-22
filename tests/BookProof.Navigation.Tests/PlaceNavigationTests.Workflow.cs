@@ -87,6 +87,22 @@ public sealed partial class PlaceNavigationTests
         Assert.Empty( host.Shown() );
     }
 
+    // #223 (84bf36b9), #646. The two search commands belong to the palette and differ only in the category that they open.
+    [ AvaloniaTheory( DisplayName = "Each search command opens the palette on its category" ) ]
+    [ InlineData( SearchShortcuts.Commands, SearchCategory.Actions ) ]
+    [ InlineData( SearchShortcuts.Everywhere, SearchCategory.All ) ]
+    public async Task RegistersSearchCommands( string command, SearchCategory category )
+    {
+        var host = new Host();
+        SearchEverywhereWorkflow search = new( host, host.SearchAsync, [ SearchCategory.All, SearchCategory.Actions ] );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        search.Register( router );
+        SearchCategory? opened = null;
+        host.WhileShown = () => opened = search.Palette!.Category;
+        Assert.Null( await router.ExecuteAsync( command ) );
+        Assert.Equal( category, opened );
+    }
+
     // #223 (84bf36b9), #684 and #581. The shortcut opens the commands and two isolated Shift taps open everything.
     [ AvaloniaFact( DisplayName = "The search keys open the palette from any control of the workspace" ) ]
     public void AttachesSearchKeys()

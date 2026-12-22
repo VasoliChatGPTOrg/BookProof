@@ -9,6 +9,7 @@ namespace Vipl.BookProof.Automation.Tests;
 
 public sealed partial class AutomationSuite
 {
+    private const string TextRules = "print-text-rules";
     // #662, #598 and #585. A stage edits isolated rules through the same file service as the project editor.
     [ Fact( DisplayName = "A plan stage can keep a preview without changing the revision or the saved rules" ) ]
     public async Task PreviewsWithoutSaving()
@@ -43,13 +44,13 @@ public sealed partial class AutomationSuite
             request.Tabs!.Switch( AutomationStageKind.Css, TransformRuleFile.Serialize( rules ) );
             return Task.FromResult<TransformRulesChoice?>( null );
         };
-        await reviews.EditTextAsync();
+        Assert.Null( await ExecuteAsync( reviews, TextRules ) );
         Assert.True( first.Workspace.TextTransformRules is null );
         Assert.True( second.Workspace.TextTransformRules is null );
         Assert.True( host.Library.Text is null && host.CssVisits == 0 );
         Assert.True( host.Status == ProjectsErrors.SourceTransformationChanged );
         host.Edit = _ => Task.FromResult<TransformRulesChoice?>( null );
-        await reviews.EditTextAsync();
+        Assert.Null( await ExecuteAsync( reviews, TextRules ) );
         Assert.Equal( 0, host.CssVisits );
     }
 
@@ -65,7 +66,7 @@ public sealed partial class AutomationSuite
             return Task.FromResult<TransformRulesChoice?>( null );
         };
         var reviews = host.Reviews();
-        await reviews.EditTextAsync();
+        Assert.Null( await ExecuteAsync( reviews, TextRules ) );
         Assert.True( host is { CssVisits: 1, Session.HistoryCount: 0 } );
         Assert.True( reviews.TransformRules.Equals( rules ) );
         Assert.True( host.Library.Text == host.Session.Workspace.TextTransformRules );
@@ -88,11 +89,49 @@ public sealed partial class AutomationSuite
             return new( rules, TextTransformSelection.All( preview ) );
         };
         var reviews = host.Reviews();
-        await reviews.EditTextAsync();
+        Assert.Null( await ExecuteAsync( reviews, TextRules ) );
         Assert.True( reviews.TransformRules.Equals( rules ) );
         Assert.True( host.Library.Text == session.Workspace.TextTransformRules );
         Assert.True( buffer.Draft == original + " " && session.Project.After!.GetDocumentSource( buffer.Path ) == original );
         Assert.True( session.HistoryCount == 0 && host.Status is not null );
+    }
+
+    // #646, with the reviews of #454, #455, #456, #601, #451, #452 and #453. The module registers its commands itself: each opens its
+    // own editor or review, none runs without a Revision, and a cancelled one leaves the book, its rules and the profile alone.
+    [ Theory( DisplayName = "Each preparation command opens its own review and a cancelled one changes nothing" ) ]
+    [ InlineData( TextRules, "text" ) ]
+    [ InlineData( "print-add-rule", "text with a new rule" ) ]
+    [ InlineData( "print-css-rules", "css" ) ]
+    [ InlineData( "print-html-rules", "html" ) ]
+    [ InlineData( "print-move-elements", "move" ) ]
+    [ InlineData( "print-normalize-text", "normalization" ) ]
+    [ InlineData( "print-heuristics", "heuristics" ) ]
+    [ InlineData( "print-detect-chapters", "structure" ) ]
+    [ InlineData( "print-page-break-rules", "structure" ) ]
+    public async Task OpensPreparationReviews( string command, string review )
+    {
+        var session = await RevisionSessionAsync();
+        List<string> opened = [];
+        using ReviewHost host = new( session );
+        host.CancelledReviews = opened;
+        host.Edit = request =>
+        {
+            opened.Add( request.AddRule ? "text with a new rule" : "text" );
+            return Task.FromResult<TransformRulesChoice?>( null );
+        };
+        var version = session.ChangeVersion;
+        Assert.Equal( "no revision", await ExecuteAsync( host.Reviews(), command, "no revision" ) );
+        Assert.Empty( opened );
+        Assert.Null( await ExecuteAsync( host.Reviews(), command ) );
+        Assert.Equal( [ review ], opened );
+        Assert.True( session.ChangeVersion == version && host is { Library: { Text: null, Css: null, Html: null }, Status: null } );
+    }
+
+    private static Task<string?> ExecuteAsync( PreparationReviews reviews, string command, string? unavailable = null )
+    {
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        reviews.Register( router, () => unavailable );
+        return router.ExecuteAsync( command );
     }
 
     private static TransformRuleSet ReviewRules( string replacement ) => new( [ TextTransformRule.Create( "Change taste", TextMatchKind.Literal, "taste", replacement ) ] );
@@ -105,7 +144,10 @@ public sealed partial class AutomationSuite
 
         public bool Closed => false;
 
-        public PrintProfile Profile => throw new NotSupportedException();
+        public PrintProfile Profile => PrintProfiles.Create( "review", "Review" );
+
+        /// <summary>Notes each review that opens and is cancelled. Without it a check expects none but the one that it answers.</summary>
+        internal List<string>? CancelledReviews { get; set; }
 
         internal UserRuleLibrary Library { get; private set; } = new();
         internal string? Status { get; private set; }
@@ -129,6 +171,7 @@ public sealed partial class AutomationSuite
         public Task<CssRulesChoice?> CssRulesAsync( CssRulesRequest request )
         {
             CssVisits ++;
+            CancelledReviews?.Add( "css" );
             return Task.FromResult<CssRulesChoice?>( null );
         }
 
@@ -136,15 +179,23 @@ public sealed partial class AutomationSuite
 
         public void ChangeStructure( PrintProfile profile ) => throw new NotSupportedException();
 
-        public Task<HtmlRulesChoice?> HtmlRulesAsync( HtmlRulesRequest request ) => throw new NotSupportedException();
+        public Task<HtmlRulesChoice?> HtmlRulesAsync( HtmlRulesRequest request ) => CancelAsync<HtmlRulesChoice>( "html" );
 
-        public Task<HtmlMovePreview?> MoveElementsAsync( MoveElementsRequest request ) => throw new NotSupportedException();
+        public Task<HtmlMovePreview?> MoveElementsAsync( MoveElementsRequest request ) => CancelAsync<HtmlMovePreview>( "move" );
 
-        public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( TextNormalizationRequest request ) => throw new NotSupportedException();
+        public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( TextNormalizationRequest request ) =>
+            CancelAsync<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>>( "normalization" );
 
-        public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( OcrHeuristicsRequest request ) => throw new NotSupportedException();
+        public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( OcrHeuristicsRequest request ) =>
+            CancelAsync<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>>( "heuristics" );
 
-        public Task<StructureReviewOptions?> StructureDetectionAsync( StructureDetectionRequest request ) => throw new NotSupportedException();
+        public Task<StructureReviewOptions?> StructureDetectionAsync( StructureDetectionRequest request ) => CancelAsync<StructureReviewOptions>( "structure" );
+
+        private Task<T?> CancelAsync<T>( string review ) where T : class
+        {
+            ( CancelledReviews ?? throw new NotSupportedException( review ) ).Add( review );
+            return Task.FromResult<T?>( null );
+        }
 
         public void Dispose() => _work.Dispose();
     }

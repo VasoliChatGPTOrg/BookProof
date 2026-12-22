@@ -34,10 +34,11 @@ public sealed partial class StudioWindow
 
     private void RefreshBookExplorer()
     {
-        Explorer.Refresh( _navigation.Tree, _inspectedResource );
-        if ( _inspectedResource is { } resourceSelection )
+        var inspected = StructureEditor.InspectedResource;
+        Explorer.Refresh( _navigation.Tree, inspected is null ? null : new( inspected.Side, inspected.Path ) );
+        if ( inspected is not null )
         {
-            ShowResourceInspection( resourceSelection, false );
+            StructureEditor.InspectResource( inspected, false );
         }
         ContentsPanel.Refresh();
         Notes.Refresh();

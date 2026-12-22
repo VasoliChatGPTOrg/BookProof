@@ -77,7 +77,7 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
             return text( "WorkspaceNotIncluded" );
         if ( pdfFocused() || !SourceEditingSession.RevisionXhtml( session ) && !( allowCss && WritableStylesheet( session ) ) )
             return text( "SelectAWritableRevisionXHTMLResourceFirst" );
-        return ActiveBuffer( session )?.Error is null ? null : text( "FixTheInvalidSourceDraftBeforeTransformingIt" );
+        return session.ActiveBuffer?.Error is null ? null : text( "FixTheInvalidSourceDraftBeforeTransformingIt" );
     }
 
     private string? TagUnavailable()
@@ -86,13 +86,10 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
             return text( "WorkspaceNotIncluded" );
         if ( pdfFocused() || !SourceEditingSession.HasMarkupEditor( session, hasEditor ) )
             return text( "SelectWritableRevisionXHTMLInCodeOrSplitFirst" );
-        return ActiveBuffer( session )?.Error is null ? null : text( "FixTheInvalidSourceDraftBeforeChangingStructure" );
+        return session.ActiveBuffer?.Error is null ? null : text( "FixTheInvalidSourceDraftBeforeChangingStructure" );
     }
 
     public static bool WritableStylesheet( EditingSession session ) =>
-        ActiveBuffer( session ) is { Side: BookSide.Revision, ReadOnly: false } buffer &&
+        session.ActiveBuffer is { Side: BookSide.Revision, ReadOnly: false } buffer &&
         session.Project.After?.FindResource( buffer.Path )?.Group == ResourceGroup.Styles;
-
-    private static SourceBuffer? ActiveBuffer( EditingSession session ) =>
-        session.FindBuffer( session.Workspace.ActiveSide, session.Workspace.ActivePath );
 }

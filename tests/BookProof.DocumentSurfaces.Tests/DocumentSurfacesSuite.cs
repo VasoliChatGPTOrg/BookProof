@@ -342,6 +342,29 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
         } );
     }
 
+    // #239 (8891740c6) and #646. The ribbon switches the page markers as a whole; the style chosen in the menu does not come back.
+    [ Fact( DisplayName = "Page markers are hidden in any style and shown again as the zigzag line" ) ]
+    public Task TogglesPageMarkers() => WithTabs( async ( view, state ) =>
+    {
+        const string toggle = "toggle-page-markers";
+        DocumentFlowCommands commands = new( () => view, () => false, () => true, key => key );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        var refreshes = 0;
+        commands.Register( router,
+            new( () =>
+        {
+            refreshes ++;
+            return Task.CompletedTask;
+        },
+                _ => throw new InvalidOperationException(),
+                () => throw new InvalidOperationException(),
+                () => throw new InvalidOperationException(),
+                _ => throw new InvalidOperationException() ) );
+        state.PageBreaks = PageBreakDisplay.Line;
+        Assert.True( await router.ExecuteAsync( toggle ) is null && state.PageBreaks == PageBreakDisplay.Hidden );
+        Assert.True( await router.ExecuteAsync( toggle ) is null && state.PageBreaks == PageBreakDisplay.Zigzag && refreshes == 2 );
+    } );
+
     // #619 (8d5b1e7c). Design may keep a stale selected tab. Compare displays book sides instead of document locations.
     [ Fact( DisplayName = "Adjacent tabs wrap from the active document and fall back to the selected book in Compare" ) ]
     public async Task WrapsAdjacentTabs()

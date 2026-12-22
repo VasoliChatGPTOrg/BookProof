@@ -57,7 +57,7 @@ public sealed class DraftCommands( Func<ShellSession?> current, FileWriteState w
     }
 
     public static SourceBuffer? ActiveDraft( EditingSession session, bool pdfFocused ) =>
-        !pdfFocused && session.FindBuffer( session.Workspace.ActiveSide, session.Workspace.ActivePath ) is { ReadOnly: false } buffer ? buffer : null;
+        !pdfFocused && session.ActiveBuffer is { ReadOnly: false } buffer ? buffer : null;
 
     private string? ApplyUnavailable() => current()?.Editing is { } session
         ? rules.Unavailable( Apply, writes.Active, session, validation() ) : rules.Absent;

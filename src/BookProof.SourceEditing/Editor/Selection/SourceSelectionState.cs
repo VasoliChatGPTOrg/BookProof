@@ -104,7 +104,7 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
 
     private ContentSelection ReadContentSelection( Func<SourceContext> code )
     {
-        var buffer = Session.FindBuffer( State.ActiveSide, State.ActivePath )!;
+        var buffer = Session.ActiveBuffer!;
         if ( UsesCode )
         {
             var context = code();

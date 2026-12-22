@@ -659,4 +659,10 @@
   <data name="DesignRangeEdited" xml:space="preserve">
     <value>Изабрани блокови су измењени.</value>
   </data>
+  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
+    <value>Уреди атрибуте изабраног елемента</value>
+  </data>
+  <data name="SourceHasNoDiagnostics" xml:space="preserve">
+    <value>У извору {0} нема дијагностичких налаза.</value>
+  </data>
 </root>

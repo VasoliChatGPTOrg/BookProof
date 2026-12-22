@@ -13,6 +13,7 @@ public sealed class DocumentFlowCommands( Func<DocumentSurfacesSession?> current
     private const string Zigzag = "page-breaks-zigzag";
     private const string Line = "page-breaks-line";
     private const string Hidden = "page-breaks-hidden";
+    private const string Markers = "toggle-page-markers";
     private const string Chapter = "current-html";
     private const string Book = "entire-epub";
     private const string Ruler = "ruler";
@@ -48,6 +49,8 @@ public sealed class DocumentFlowCommands( Func<DocumentSurfacesSession?> current
         router.Register( Zigzag, () => ShowBreaks( Zigzag ), BookUnavailable );
         router.Register( Line, () => ShowBreaks( Line ), BookUnavailable );
         router.Register( Hidden, () => ShowBreaks( Hidden ), BookUnavailable );
+        router.Register( Markers,
+            () => Change( state => state.PageBreaks = state.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden ) );
         router.Register( Ruler, () => Change( state => state.ShowRuler = !state.ShowRuler ), () => DesignUnavailable( true ) );
         router.Register( Chapter, () => actions.SetScope( BookViewScope.CurrentHtml ), ChapterUnavailable );
         router.Register( Book, () => actions.SetScope( BookViewScope.EntireEpub ), ScopeUnavailable );

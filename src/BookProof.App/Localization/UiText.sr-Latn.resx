@@ -66,12 +66,6 @@
   <data name="Code" xml:space="preserve">
     <value>Kod</value>
   </data>
-  <data name="CodeAndDesignScrollIndependentlyForThisSource" xml:space="preserve">
-    <value>Kod i Dizajn se pomeraju nezavisno za ovaj izvor</value>
-  </data>
-  <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
-    <value>Pomeranje Koda i Dizajna je povezano za ovaj izvor</value>
-  </data>
   <data name="CodeComparisonHelp" xml:space="preserve">
     <value>Prikaz sirovog izvora. Semantičke izmene su navedene u Izmenama; za vizuelne oznake razlika koristite Dizajn ili Podeljeno.</value>
   </data>
@@ -648,9 +642,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ToggleChangesGroupingByFile" xml:space="preserve">
     <value>Uključi ili isključi grupisanje Izmena po datoteci</value>
   </data>
-  <data name="ToggleCodeAndDesignLinkedScrolling" xml:space="preserve">
-    <value>Uključi ili isključi povezano pomeranje Koda i Dizajna</value>
-  </data>
   <data name="ToggleCurrentSourceFolding" xml:space="preserve">
     <value>Uključi ili isključi sklapanje trenutnog izvora</value>
   </data>
@@ -684,23 +675,14 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
     <value>Prvo koristite Kod ili Podeljeno u tekstualnom resursu knjige.</value>
   </data>
-  <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
-    <value>Koristite Podeljeno u izvoru knjige da povežete prikaze Koda i Dizajna.</value>
-  </data>
   <data name="Utf8" xml:space="preserve">
     <value>UTF-8</value>
   </data>
   <data name="Utf8OnApply" xml:space="preserve">
     <value>UTF-8 pri primeni</value>
   </data>
-  <data name="ValidateCommittedRevision" xml:space="preserve">
-    <value>Validiraj EPUB</value>
-  </data>
   <data name="ValidationProfileCommand" xml:space="preserve">
     <value>Profil</value>
-  </data>
-  <data name="EditValidationProfile" xml:space="preserve">
-    <value>Izmeni profil validacije…</value>
   </data>
   <data name="ValidationProfileChanged" xml:space="preserve">
     <value>Profil validacije je promenjen · validacija i izvoz ga koriste · sačuvajte projekat da bi ostao</value>
@@ -753,9 +735,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Zameni…</value>
   </data>
-  <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
-    <value>Zameni izabranu sliku ili font</value>
-  </data>
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>Slika ne može da se dekodira.</value>
   </data>
@@ -770,9 +749,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="EditBookMetadata" xml:space="preserve">
     <value>Uredi metapodatke knjige</value>
-  </data>
-  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
-    <value>Uredi atribute izabranog elementa</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Dodaj dokument posle izabranog</value>
@@ -1013,9 +989,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonThematicBreak" xml:space="preserve">
     <value>Tematski prelom</value>
-  </data>
-  <data name="RibbonPageBreak" xml:space="preserve">
-    <value>Prelom stranice</value>
   </data>
   <data name="RibbonHyperlink" xml:space="preserve">
     <value>Hiperveza</value>
@@ -1401,9 +1374,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonDraftCount" xml:space="preserve">
     <value>Nacrti ({0})</value>
   </data>
-  <data name="SourceHasNoDiagnostics" xml:space="preserve">
-    <value>U izvoru {0} nema dijagnostičkih nalaza.</value>
-  </data>
   <data name="WindowMinimize" xml:space="preserve">
     <value>Umanji prozor</value>
   </data>
@@ -1493,9 +1463,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Pokreni poređenje</value>
-  </data>
-  <data name="SwapTextPanes" xml:space="preserve">
-    <value>Zameni mesta tekstualnim panelima</value>
   </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Rasporedi radnog prostora</value>

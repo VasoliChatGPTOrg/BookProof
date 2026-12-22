@@ -1348,4 +1348,7 @@ A named style keeps your book consistent.</value>
   <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
     <value>Restore original book design</value>
   </data>
+  <data name="RibbonPageBreak" xml:space="preserve">
+    <value>Page break</value>
+  </data>
 </root>

@@ -720,4 +720,16 @@
   <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
     <value>This element has no visible Design block. Use Code to inspect its source.</value>
   </data>
+  <data name="ToggleCodeAndDesignLinkedScrolling" xml:space="preserve">
+    <value>Toggle Code and Design linked scrolling</value>
+  </data>
+  <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
+    <value>Code and Design scrolling linked for this source</value>
+  </data>
+  <data name="CodeAndDesignScrollIndependentlyForThisSource" xml:space="preserve">
+    <value>Code and Design scroll independently for this source</value>
+  </data>
+  <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
+    <value>Use Split in a book source to link its Code and Design viewports.</value>
+  </data>
 </root>

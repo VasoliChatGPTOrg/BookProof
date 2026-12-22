@@ -134,6 +134,22 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     matrix pass. After the merges with 1487d3029 and 2299aa693 Build (568/568), the suites of References, Print, PdfEvidence
     and Automation and the GUI checks of references, citations, scans, print and automation ran again.
     InspectCode without solution-wide analysis over the changed C# files gave four hints; all are fixed.
+- **Fifth set of commits: a feature registers its own commands (#646).** Three commits move commands, one corrects a defect.
+  - RichContent, the book design, colors, typography, citations, the section break, the chosen drafts, paste, attributes, language detection
+    and the cleanup register their commands with the reasons why one is unavailable. The window did this for them. Afterwards the commands
+    without a selection followed: replacing a resource, the preparation reviews, source checks, page markers, linked scrolling, text panes,
+    the application menu and the search.
+  - A command that writes at the selection receives it as one `IContentEdit`. It applies one Undo step, or nothing when the place, the text
+    or the command is no longer current. Four other forms of this contract are gone.
+  - The command matrix finds the handler of 371 of the 374 catalog commands in a module. The window handles the licences and the two
+    reference sources. Outside the catalog it keeps the zoom presets (#652), the adapter for commands of installed modules, five menus that
+    group commands of other owners, and the prefixes of kept layouts and workspaces.
+  - `command-matrix` stops when a command has two handler files. A table of IDs and its registration must stand in one file, as in
+    `PackageCommands`.
+  - The exported catalog has the same 373 IDs, categories and order before and after. `workspace-manage` (#412) is the only new one.
+  - The defect: a caret directly before an inline element, such as emphasis, refused a symbol, a note or an image. The search for the
+    enclosing element returned the one that starts at the caret. `SourceStructure.TextParent` states the rule once now.
+  - Measured: 5,608 nonblank lines in 117 files, 70 fields, 22 of them mutable. With #412 it has 5,639 lines.
 - **Two defects that the pictures for approval showed.** The labels beside a narrow page (#686) scale down to 70 % before
   they are cut, and the buttons of the edition comparison wrap to a second row. The headings of a narrow panel wrap (#598).
   The existing GUI checks of these three views now ask for whole labels, visible buttons and headings.

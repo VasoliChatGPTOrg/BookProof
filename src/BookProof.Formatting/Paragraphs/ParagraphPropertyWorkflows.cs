@@ -68,6 +68,10 @@ public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IPa
     public const string LineSpacingPrefix = "line-spacing:";
     private const string PageBreakCommand = "insert-page-break";
 
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Breaks { get; } = [ ( PageBreakCommand, "RibbonPageBreak", "page-break" ) ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Properties { get; } = [ ( PropertiesCommand, "DirectParagraphFormatting", "settings" ) ];
+
     private static readonly ImmutableArray<( string Command, string Alignment )> Alignments =
     [
         ( "align-left", "left" ), ( "align-center", "center" ), ( "align-right", "right" ), ( "justify", "justify" )
