@@ -455,6 +455,11 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         {
             Optional = [ StudioRibbonTab.View ]
         } );
+        // #467: a workspace names the panes it opens with, and a mistyped name must not pass unnoticed.
+        Reject( EditLayout with
+        {
+            Panes = [ "notes", "indx" ]
+        } );
         Reject( CompareLayout );
         Reject( null );
         return;
@@ -610,6 +615,9 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         },
             () => new(),
             ( _, _ ) => pending.Task,
+            () =>
+        {
+        },
             kind => kind.ToString(),
             key => key );
         var loading = layouts.ApplyNamedAsync( new()

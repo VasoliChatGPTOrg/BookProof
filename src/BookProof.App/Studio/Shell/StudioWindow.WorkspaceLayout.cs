@@ -96,8 +96,13 @@ public sealed partial class StudioWindow
 
     private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
 
-    private LayoutController Layouts => field ??= new( () => _closed ? null : Session, PrepareLayoutChange,
-        () => Arrangement.Capture(), ( kind, preset ) => Arrangement.ApplyAsync( kind, preset ), LayoutTitle, UiText.Lookup );
+    private LayoutController Layouts => field ??= new( () => _closed ? null : Session,
+        PrepareLayoutChange,
+        () => Arrangement.Capture(),
+        ( kind, preset ) => Arrangement.ApplyAsync( kind, preset ),
+        () => ToolsDocking.Offer( ActiveWorkspace.Panes ),
+        LayoutTitle,
+        UiText.Lookup );
 
     private void PrepareLayoutChange()
     {
