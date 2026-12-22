@@ -22,7 +22,7 @@ public sealed partial class SourceDraftCommands( ISourceCommandHost host )
         }
         if ( _sourceScope is not null )
         {
-            await TransformScopedSourceAsync( "format-source", host.FormatTitle, false );
+            await TransformScopedSourceAsync( "format-source", SourceEditingText.FormatSource, false );
             return;
         }
         if ( settings is not null )

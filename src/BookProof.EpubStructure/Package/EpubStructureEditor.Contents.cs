@@ -155,7 +155,7 @@ public sealed partial class EpubStructureEditor<TOwner>
         }
         catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            host.Report( error, host.ContentsTitle, EpubStructureText.TableOfContentsCouldNotBeChanged );
+            host.Report( error, ControlsText.Contents, EpubStructureText.TableOfContentsCouldNotBeChanged );
             return;
         }
 
@@ -176,7 +176,7 @@ public sealed partial class EpubStructureEditor<TOwner>
         }
         catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            host.Report( error, host.ContentsTitle, EpubStructureText.TableOfContentsCouldNotBeChanged );
+            host.Report( error, ControlsText.Contents, EpubStructureText.TableOfContentsCouldNotBeChanged );
             return;
         }
 

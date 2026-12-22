@@ -47,8 +47,6 @@ public sealed partial class StudioWindow
 
         public string FormattingHelp => ShellText.ParagraphFormattingValuesHelp;
 
-        public string RevisionParagraphRequired => SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst;
-
         public void NavigationChanged( BookSide side ) => Window.NavigationChanged( side, false );
 
         public void UpdateSelectionCommands() => Window.UpdateCommandAvailability( Window.StyleCommands.SelectionCommands );
@@ -121,8 +119,6 @@ public sealed partial class StudioWindow
         public Button ListAction( string id, string title, string icon, Flyout flyout ) => Window.GalleryRows.Create( id, title, icon, flyout );
 
         public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) => RibbonGallery.Create( cards, title, expand, cancel, quick );
-
-        public string RevisionRequired => ControlsText.OpenARevisionEPUBFirst;
 
         public string SelectedStyleId
         {
