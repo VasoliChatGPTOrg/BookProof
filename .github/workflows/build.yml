@@ -1750,7 +1750,7 @@ jobs:
 
   checks:
     name: Required pre-packaging checks
-    needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql]
+    needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql, android, ios, ios-smoke]
     if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
