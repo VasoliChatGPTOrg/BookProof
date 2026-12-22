@@ -44,7 +44,7 @@ public sealed partial class EpubStructureSuite
                 <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="one" href="text/one.xhtml" media-type="application/xhtml+xml"/>
                 <item id="two" href="text/two.xhtml" media-type="application/xhtml+xml"/><item id="notes" href="text/notes.xhtml" media-type="application/xhtml+xml"/>
                 <item id="css" href="book.css" media-type="text/css"/><item id="pic" href="images/pic.png" media-type="image/png"/>
-                </manifest><spine><itemref idref="one"/><itemref idref="two"/><itemref idref="notes"/></spine></package>
+                </manifest><spine><itemref idref="one"/><itemref idref="two"/><itemref idref="notes" linear="no"/></spine></package>
                 """,
             [ "nav.xhtml" ] = """
                 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc"><ol>
@@ -188,7 +188,7 @@ public sealed partial class EpubStructureSuite
         Assert.Equal( ( null, null, Css ), shown.Chosen );
         Assert.True( pane.Visible( "BlocksEmpty" ) && !pane.Visible( "Blocks" ) && !pane.Enabled( "Split" ), "A stylesheet offers blocks" );
         await pane.ChooseAsync( "Spine", SpineRow( 3, Notes ) );
-        Assert.EndsWith( ControlsText.Format( EpubStructureText.StructureLanguage, "en" ), pane.Text( "Details" )!, StringComparison.Ordinal );
+        Assert.Equal( $"{Notes} · notes · application/xhtml+xml · {EpubStructureText.StructureNotLinear} · {ControlsText.Format( EpubStructureText.StructureTitle, "Notes" )} · {ControlsText.Format( EpubStructureText.StructureLanguage, "en" )}", pane.Text( "Details" ) );
         Assert.Equal( version, session.ChangeVersion );
     } );
 
@@ -280,7 +280,7 @@ public sealed partial class EpubStructureSuite
         Assert.Contains( Uses( Notes, 1 ), pane.Rows( "Links" ) );
 
         var package = session.Open( BookSide.Revision, "package.opf" );
-        session.UpdateDraft( package, package.Draft.Replace( "<itemref idref=\"notes\"/>", "", StringComparison.Ordinal ) );
+        session.UpdateDraft( package, package.Draft.Replace( "<itemref idref=\"notes\" linear=\"no\"/>", "", StringComparison.Ordinal ) );
         await shown.RefreshAsync();
         Assert.Equal( [ SpineRow( 1, One ), SpineRow( 2, Two ) ], pane.Rows( "Spine" ) );
         Assert.False( pane.Visible( "Drafts" ), pane.Text( "Drafts" ) );

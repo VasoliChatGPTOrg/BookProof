@@ -27,6 +27,9 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
     private static readonly ImmutableHashSet<string> ContainerFiles = [ "mimetype" ];
     private const string ContainerFolder = "META-INF/";
 
+    /// <summary>What <c>linear</c> says of a document that a reader sees only when a link leads to it.</summary>
+    private const string NotLinear = "no";
+
     private static BookStructure Empty { get; } = new( [], [], [] );
 
     public IEnumerable<StructureNode> Nodes => Contents.Concat( Spine ).Concat( Manifest );
@@ -73,7 +76,8 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
             var problem = item is null ? ErrorText.Format( EpubStructureErrors.StructureSpineItemNotInManifest, idref )
                 : turn > 1 ? ErrorText.Format( EpubStructureErrors.StructureSpineItemRepeated, item.Href )
                 : MissingFile( book, item.Path ) ?? ( item.Path is { } path && book.FindDocument( path ) is null ? ErrorText.Format( EpubStructureErrors.StructureSpineItemNotADocument, item.Href ) : null );
-            nodes.Add( new( StructureNodeKind.Spine, SpinePrefix + idref + ( turn > 1 ? "#" + turn : "" ), item?.Href ?? idref, idref, item?.Path, Problem: problem ) );
+            var detail = ( string? ) reference.Attribute( MarkupAttributes.Linear ) == NotLinear ? EpubStructureText.StructureNotLinear : "";
+            nodes.Add( new( StructureNodeKind.Spine, SpinePrefix + idref + ( turn > 1 ? "#" + turn : "" ), item?.Href ?? idref, detail, item?.Path, Problem: problem ) );
         }
 
         return nodes.ToImmutable();

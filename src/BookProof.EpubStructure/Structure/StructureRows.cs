@@ -60,7 +60,9 @@ internal static class StructureRows
     /// <summary>What the package says about a file, and the title and the language that a document is read with.</summary>
     public static string Details( StructureReading reading, string path, ChapterContent? content )
     {
-        var file = Joined( path, reading.Structure.Leading( StructureNodeKind.Manifest, path ).FirstOrDefault()?.Detail );
+        var file = Joined( path,
+            reading.Structure.Leading( StructureNodeKind.Manifest, path ).FirstOrDefault()?.Detail,
+            reading.Structure.Leading( StructureNodeKind.Spine, path ).FirstOrDefault()?.Detail );
         if ( reading.Book.FindDocument( path ) is not { } document )
             return file;
         var language = content?.Language ?? reading.Book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;

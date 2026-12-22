@@ -80,9 +80,11 @@ public sealed partial class StudioWindow
 
     private void ToggleEditorMaximized() => Arrangement.ToggleEditorMaximized();
 
+    private bool DockedBelowText( string pane ) => ToolDock is not { } dock || !dock.IsFloating( pane ) && dock.RegionFor( pane ) == DockRegion.Bottom;
+
     private void EnsureBottomToolSpace( string pane, string minimumHeight )
     {
-        if ( ToolDock is not null && ( ToolDock.IsFloating( pane ) || ToolDock.RegionFor( pane ) != DockRegion.Bottom ) )
+        if ( !DockedBelowText( pane ) )
             return;
 
         var height = StudioLayout.Number( minimumHeight, this );
@@ -100,12 +102,16 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Offers the panes that the workspace opens with. The bottom region gets the height that they need where it is shown.</summary>
+    /// <summary>
+    /// Offers the panes that the workspace opens with. The region below the text is closed in most default layouts, so it opens for a pane that
+    /// belongs there, with the height that the pane needs.
+    /// </summary>
     private void OpenWorkspacePanes()
     {
         ToolsDocking.Offer( ActiveWorkspace.Panes );
-        foreach ( var pane in ActiveWorkspace.Panes.Where( _ => _panels.BottomShown ) )
+        foreach ( var pane in ActiveWorkspace.Panes.Where( DockedBelowText ) )
         {
+            ShowBottomTools();
             EnsureModulePaneSpace( pane );
         }
     }

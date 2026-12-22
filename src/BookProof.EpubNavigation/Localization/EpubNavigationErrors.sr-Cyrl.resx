@@ -61,6 +61,9 @@
   <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
     <value>Прелом одељка иде између блокова највишег нивоа у телу, или на почетак или крај једног од њих, са садржајем са обе стране.</value>
   </data>
+  <data name="SelectTheBlocksToMove" xml:space="preserve">
+    <value>Поставите курсор у пасус, наслов или други блок, или изаберите више њих, да бисте их преместили у други документ.</value>
+  </data>
   <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
     <value>Ставка {0} ({1}): {2}</value>
   </data>
@@ -82,8 +85,29 @@
   <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
     <value>{0} не може даље да се помери у редоследу читања.</value>
   </data>
+  <data name="TheDocumentHasAMediaOverlay" xml:space="preserve">
+    <value>{0} има звучно читање, па његов садржај не може да се премести у документ који га нема.</value>
+  </data>
+  <data name="TheDocumentHasNoBody" xml:space="preserve">
+    <value>{0} нема тело које може да садржи текст.</value>
+  </data>
   <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
     <value>{0} није у редоследу читања.</value>
+  </data>
+  <data name="TheDocumentIsTheFirst" xml:space="preserve">
+    <value>{0} је први документ у редоследу читања.</value>
+  </data>
+  <data name="TheDocumentIsTheLast" xml:space="preserve">
+    <value>{0} је последњи документ у редоследу читања.</value>
+  </data>
+  <data name="TheDocumentLacksWhatTheContentUses" xml:space="preserve">
+    <value>{0} не користи {1}, а то је садржају из {2} потребно да би изгледао и радио исто. Прво то додајте тамо.</value>
+  </data>
+  <data name="TheDocumentNeedsABlock" xml:space="preserve">
+    <value>У документу {0} мора да остане бар један блок. Спојите документе да бисте преместили све.</value>
+  </data>
+  <data name="TheDocumentsUseAPrefixDifferently" xml:space="preserve">
+    <value>Префикс {0} у документу {1} значи нешто друго, па овај садржај не може тамо да се премести.</value>
   </data>
   <data name="TheFileBelongsToTheContainer" xml:space="preserve">
     <value>{0} припада EPUB контејнеру и не може да се преименује или уклони.</value>

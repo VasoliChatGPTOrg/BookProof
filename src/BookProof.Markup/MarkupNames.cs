@@ -144,6 +144,7 @@ public static class MarkupAttributes
     public const string MediaOverlay = "media-overlay";
     public const string FullPath = "full-path";
     public const string Idref = "idref";
+    public const string Linear = "linear";
     public const string Toc = "toc";
     public const string Properties = "properties";
     public const string Version = "version";
