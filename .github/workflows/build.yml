@@ -845,8 +845,8 @@ jobs:
   # Mandatory integrated cleanup after verified module and contract tests.
   autofix:
     name: Integrated source cleanup
-    needs: [prepare, module-builds, intermodule-tests]
-    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
+    needs: [prepare, module-builds, intermodule-tests, source-checks]
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !cancelled() && needs.source-checks.result == 'success' && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     outputs:
