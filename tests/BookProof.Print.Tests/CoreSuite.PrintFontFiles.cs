@@ -38,8 +38,9 @@ public sealed partial class CoreSuite
         const string words = "AVATAR To.";
         const string body = $"<p>{words}</p><h6>{words}</h6>", unkerned = " p, h6 { font: 12pt 'Probni 688' } h6 { font-kerning: none }";
         var font = PrintTestFont( "DejaVuSerif-Italic.ttf" );
-        var stated = await LetterDistances( words, body, unkerned, font );
-        var old = await LetterDistances( words, body, unkerned, WithoutTable( font, "GPOS" ) );
+        const string face = "DejaVu Serif Italic";
+        var stated = await LetterDistances( words, body, unkerned, font, face );
+        var old = await LetterDistances( words, body, unkerned, WithoutTable( font, "GPOS" ), face );
         Assert.True( stated is [ var kerned, var plain ] && kerned[ 0 ] < plain[ 0 ] - 0.3, "The font kerns no pair of the text" );
         Assert.All( stated.Zip( old ), pair => Assert.Equal( pair.First, pair.Second, NearlyEqual ) );
     }
@@ -54,8 +55,9 @@ public sealed partial class CoreSuite
         const string words = "što žena", stressed = "ка\u0301ко", spaced = " p, h6 { font: 12pt 'Probni 688' } h6 { letter-spacing: 3pt }";
         var separate = words.Normalize( NormalizationForm.FormD );
         var font = PrintTestFont( "NotoSansThaiSubset.ttf" );
-        var stated = Assert.Single( await LetterDistances( words, $"<p>{words}</p>", "", font ) );
-        var printed = Assert.Single( await LetterDistances( separate, $"<p>{separate}</p>", "", font ) );
+        const string face = "Noto Sans Thai Regular";
+        var stated = Assert.Single( await LetterDistances( words, $"<p>{words}</p>", "", font, face ) );
+        var printed = Assert.Single( await LetterDistances( separate, $"<p>{separate}</p>", "", font, face ) );
 
         // Both characters read back from the one glyph of the accented letter, each from a half of its width.
         double[] expected = [ stated[ 0 ] / 2,
@@ -75,11 +77,11 @@ public sealed partial class CoreSuite
     /// For each place of the words on the first page of a book in that font and with those rules, the distances from the start of each letter
     /// to the start of the next, in points. The slant of an italic moves both by the same amount.
     /// </summary>
-    private static async Task<double[][]> LetterDistances( string words, string body, string rules, byte[] font )
+    private static async Task<double[][]> LetterDistances( string words, string body, string rules, byte[] font, string? face = null )
     {
         var output = await PrintOnA6( await PrintFontBook( PrintTestFace + rules, body, font ), PrintProfileStating() );
         var page = PdfPageSource.Open( [ .. output.Pdf ] ).GetText( 0 );
-        Assert.True( UsesTestFont( output ), "The words were not set in the font of the book: " + Faces( output ) );
+        Assert.Contains( output.Layout.Fonts, used => face is null ? IsTestFont( used ) : used.Face == face );
         return [ .. page.Find( words ).Select( range => Enumerable.Range( range.Start, words.Length - 1 ).Select( index => Left( index + 1 ) - Left( index ) ).ToArray() ) ];
 
         double Left( int index ) => page.GetBounds( index, 1 )[ 0 ].X;
