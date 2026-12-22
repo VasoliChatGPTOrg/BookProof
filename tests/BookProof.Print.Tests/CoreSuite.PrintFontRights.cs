@@ -227,7 +227,7 @@ public sealed partial class CoreSuite
     }
 
     private static bool IsTestFont( PrintFontUse font ) => font.Face.Contains( "Source Sans", StringComparison.OrdinalIgnoreCase )
-        || font.Face == "DejaVu Serif Italic"
+        || font.Face is "DejaVu Serif Italic" or "Noto Sans Thai Regular"
         || font.Family.Contains( "Probni", StringComparison.Ordinal );
 
     private static bool UsesTestFont( PrintOutput output ) => output.Layout.Fonts.Any( IsTestFont );

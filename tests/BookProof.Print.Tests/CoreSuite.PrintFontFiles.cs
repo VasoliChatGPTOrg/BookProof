@@ -44,6 +44,33 @@ public sealed partial class CoreSuite
         Assert.All( stated.Zip( old ), pair => Assert.Equal( pair.First, pair.Second, NearlyEqual ) );
     }
 
+    // Issue #688 (the title's "advanced output fidelity"): a book may write an accented letter as the letter and an accent, as files made
+    // on macOS do. Most fonts have the accented letters and no accent alone (Noto Sans Thai has š and ž and no caron), and in them the
+    // print lost every such accent: "što žena" came out as "sto zena". Where the accent is a glyph of its own, as over a stressed
+    // Cyrillic letter, letter spacing pushed it off its letter, while CSS Text 3, section 1.4, spaces both as one character.
+    [ Fact( DisplayName = "A letter written with a separate accent prints as the accented letter of the font, and an accent that is a glyph of its own stays on its letter in spaced text" ) ]
+    public async Task SeparateAccents()
+    {
+        const string words = "što žena", stressed = "ка\u0301ко", spaced = " p, h6 { font: 12pt 'Probni 688' } h6 { letter-spacing: 3pt }";
+        var separate = words.Normalize( NormalizationForm.FormD );
+        var font = PrintTestFont( "NotoSansThaiSubset.ttf" );
+        var stated = Assert.Single( await LetterDistances( words, $"<p>{words}</p>", "", font ) );
+        var printed = Assert.Single( await LetterDistances( separate, $"<p>{separate}</p>", "", font ) );
+
+        // Both characters read back from the one glyph of the accented letter, each from a half of its width.
+        double[] expected = [ stated[ 0 ] / 2,
+            stated[ 0 ] / 2,
+            .. stated[ 1 .. 4 ],
+            stated[ 4 ] / 2,
+            stated[ 4 ] / 2,
+            .. stated[ 5 .. ] ];
+        Assert.Equal( expected, printed, NearlyEqual );
+
+        var placed = await LetterDistances( stressed, $"<p>{stressed}</p><h6>{stressed}</h6>", spaced, PrintTestFont( "SourceSans3-Regular.ttf" ) );
+        Assert.Equal( 2, placed.Length );
+        Assert.Equal( [ 3, 0, 3, 3 ], placed[ 1 ].Zip( placed[ 0 ], ( wide, narrow ) => wide - narrow ), NearlyEqual );
+    }
+
     /// <summary>
     /// For each place of the words on the first page of a book in that font and with those rules, the distances from the start of each letter
     /// to the start of the next, in points. The slant of an italic moves both by the same amount.
