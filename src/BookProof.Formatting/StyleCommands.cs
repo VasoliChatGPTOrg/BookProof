@@ -9,7 +9,7 @@ public sealed record StyleLibraryActions( Func<string, string, Task> Edit,
     Func<string, Task> Delete,
     Func<Task> Usage,
     Func<Task> RemoveUnused,
-    Func<Task> FindInstances,
+    Func<string, Task> FindInstances,
     Func<Task> Inventory,
     Func<Task> Replace,
     Func<Task> Merge,
@@ -55,6 +55,7 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
     public const string DuplicatePrefix = Duplicate + ":";
     public const string RenamePrefix = Rename + ":";
     public const string DeletePrefix = Delete + ":";
+    public const string InstancesPrefix = FindInstances + ":";
 
     public static ImmutableArray<StyleEntry> Editing { get; } = [
         ( Modify, nameof( FormattingText.ModifyNamedStyle ), "stylesheet-rule" ),
@@ -75,9 +76,9 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
     /// <summary>The exact selection bindings, for the host to refresh when the caret moves.</summary>
     public ImmutableArray<string> SelectionCommands { get; private set; } = [];
 
-    /// <summary>Bind the module's library and paragraph workflows to the shared command router.</summary>
+    /// <summary>Bind the module's library and paragraph workflows to the shared command router. The host shows the Classes pane.</summary>
     public void Register<T>( CommandRegistry<T> router, StyleLibraryWorkflows workflows, ParagraphInspector inspector,
-        ParagraphPropertyWorkflows paragraphs, Func<Task> optimize ) where T : ICommandDeclaration =>
+        ParagraphPropertyWorkflows paragraphs, Func<Task> inventory, Func<Task> optimize ) where T : ICommandDeclaration =>
         Register( router,
             new( workflows.EditAsync,
                 workflows.RenameAsync,
@@ -85,7 +86,7 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
                 workflows.ShowUsageAsync,
                 workflows.RemoveUnusedAsync,
                 workflows.FindInstancesAsync,
-                workflows.ShowInventoryAsync,
+                inventory,
                 workflows.ReplaceAsync,
                 workflows.MergeAsync,
                 workflows.ImportAsync,
@@ -104,7 +105,7 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
             router.Register( Delete, () => library.Delete( selected() ), revisionUnavailable );
             router.Register( Usage, library.Usage, revisionUnavailable );
             router.Register( RemoveUnused, library.RemoveUnused, revisionUnavailable );
-            router.Register( FindInstances, library.FindInstances, revisionUnavailable );
+            router.Register( FindInstances, () => library.FindInstances( selected() ), revisionUnavailable );
             router.Register( Inventory, library.Inventory, revisionUnavailable );
             router.Register( Replace, library.Replace, revisionUnavailable );
             router.Register( Merge, library.Merge, revisionUnavailable );
@@ -117,6 +118,7 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
             router.RegisterPrefix( ModifyPrefix, id => library.Edit( Modify, id[ ModifyPrefix.Length .. ] ), revisionUnavailable );
             router.RegisterPrefix( DuplicatePrefix, id => library.Edit( Duplicate, id[ DuplicatePrefix.Length .. ] ), revisionUnavailable );
             router.RegisterPrefix( DeletePrefix, id => library.Delete( id[ DeletePrefix.Length .. ] ), revisionUnavailable );
+            router.RegisterPrefix( InstancesPrefix, id => library.FindInstances( id[ InstancesPrefix.Length .. ] ), revisionUnavailable );
         } );
 
         SelectionCommands = router.RegisterGroup( () =>

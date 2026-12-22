@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         FormattingGallery.StyleActions( style ).Select( action => new CommandDefinition( action.Id, action.Title, FormattingText.Styles ) );
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : FeatureHost( window ), IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost, ICharacterFormattingHost, IDraftStyleHost
+    private sealed class FormattingHost( StudioWindow window ) : FeatureHost( window ), IStyleLibraryHost, IStyleInventoryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost, ICharacterFormattingHost, IDraftStyleHost
     {
         public string? SelectionUnavailable() => Window.ContentSelectionUnavailable();
 
@@ -92,6 +92,8 @@ public sealed partial class StudioWindow
         public bool Available( string command ) => Window.CommandUnavailable( command ) is null;
 
         public Task RunAsync( string command ) => Window.ExecuteAsync( command );
+
+        public Task WaitForPauseAsync( CancellationToken cancellation ) => Task.Delay( Window.Options.Timing.DraftPreviewMilliseconds, cancellation );
 
         public void RefreshDesignCommands() => Window.UpdateCommandAvailability( Window.DesignCommands.Ids );
 
@@ -193,8 +195,6 @@ public sealed partial class StudioWindow
     {
         public Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId ) =>
             window.Dialogs.StyleUsageAsync( window, title ?? EditWorkspaceText.RibbonStyleUsage, usage, selectedStyleId );
-
-        public Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request ) => window.Dialogs.StyleInventoryAsync( window, request );
 
         public Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context ) => window.Dialogs.StyleAsync( window, style, create, context );
 

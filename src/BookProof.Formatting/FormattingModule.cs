@@ -17,6 +17,9 @@ public interface IDraftStyleScheduler
 
 public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyledModule, IEditorCommandSource
 {
+    /// <summary>The Classes pane, which a workspace shows and saves under this ID.</summary>
+    public const string InventoryPane = "module-style-inventory";
+
     public ModuleDescriptor Descriptor { get; } = new( new( "formatting" ) );
 
     public IEnumerable<string> EditorContextCommands =>
@@ -39,6 +42,11 @@ public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyl
         services.AddSingleton( new PanelPlacement( "styles", "new-style", 10, () => FormattingText.NewStyle, "plus" ) );
         services.AddSingleton( new PanelPlacement( "styles", "modify-style", 20, () => FormattingText.ModifyStyle, "edit" ) );
         services.AddSingleton( new PanelPlacement( "styles", "stylesheet", 30, () => FormattingText.Stylesheet, "stylesheet" ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<StyleInventoryPanel, Control>( InventoryPane, () => FormattingText.StyleInventoryClasses,
+            panel => new( panel.Content, _ => panel.Refresh() ) )
+        {
+            DefaultRegion = ToolDockRegion.Right
+        } );
         services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
     }
 }

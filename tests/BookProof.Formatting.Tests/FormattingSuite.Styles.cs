@@ -33,7 +33,7 @@ public sealed partial class FormattingSuite
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         ( string Id, string Call )[] plain = [ ( "style-usage", "usage" ),
             ( "remove-unused-styles", "unused" ),
-            ( "find-style-instances", "instances" ),
+            ( "find-style-instances", "instances>quote" ),
             ( "style-inventory", "inventory" ),
             ( "replace-style", "replace" ),
             ( "merge-styles", "merge" ),
@@ -46,7 +46,7 @@ public sealed partial class FormattingSuite
             id => Record( "delete>" + id ),
             () => Record( "usage" ),
             () => Record( "unused" ),
-            () => Record( "instances" ),
+            id => Record( "instances>" + id ),
             () => Record( "inventory" ),
             () => Record( "replace" ),
             () => Record( "merge" ),
@@ -66,7 +66,7 @@ public sealed partial class FormattingSuite
         Assert.True( libraryIds.All( id => router.Unavailable( id ) == revision ) );
         Assert.True( new[]
         {
-            "modify-style:quote", "duplicate-style:quote", "rename-style:quote", "delete-style:quote"
+            "modify-style:quote", "duplicate-style:quote", "rename-style:quote", "delete-style:quote", "find-style-instances:quote"
         }.All( id => router.Unavailable( id ) == revision ) );
         Assert.True( await router.ExecuteAsync( "new-style" ) == revision && calls.Count == 0 );
         // Only export waits for a file write, and it reports the missing revision first.
@@ -81,7 +81,7 @@ public sealed partial class FormattingSuite
         selected = "quote";
         await Runs( ( "delete-style", "delete>quote" ), ( "rename-style", "rename>quote" ) );
         // A per-style ID names its own style and keeps the dialog mode of its command.
-        await Runs( ( "modify-style:title", "modify-style>title" ), ( "duplicate-style:title", "duplicate-style>title" ), ( "rename-style:title", "rename>title" ), ( "delete-style:title", "delete>title" ) );
+        await Runs( ( "modify-style:title", "modify-style>title" ), ( "duplicate-style:title", "duplicate-style>title" ), ( "rename-style:title", "rename>title" ), ( "delete-style:title", "delete>title" ), ( "find-style-instances:title", "instances>title" ) );
         await Runs( plain );
         // The selection commands follow only the paragraph rule, in the current locale.
         Speak( "sr-Latn" );

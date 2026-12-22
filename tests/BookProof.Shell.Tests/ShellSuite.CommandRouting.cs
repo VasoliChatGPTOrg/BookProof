@@ -1,3 +1,6 @@
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Shell.Routing;
 using Xunit;
 
@@ -42,5 +45,37 @@ public sealed partial class ShellSuite
         Assert.True( router.HasHandler( optional.Id ) && router.Unavailable( optional.Id ) is null );
         Assert.Null( Assert.Single( router.Search( optional.Id, [] ) ).DisabledReason );
         Assert.True( exactCalls == 1 && prefixCalls == 0, "The exact handler did not enable and receive the optional command" );
+    }
+
+    // Issue #599 ("reuse existing transactional style commands for edits"): the Classes pane starts commands that name the
+    // style they act on, and most of them are declared by their ribbon control alone. What a message calls them must be the
+    // name the user sees, never the ID.
+    [ AvaloniaFact( DisplayName = "A message calls a command by its title or by the name of its control, also when the command names what it acts on" ) ]
+    public void TitlesOfPlacedCommands()
+    {
+        CommandRouter router = new( () => null, () => [ new( "modify-style", "Modify style", "Fixture" ) ] );
+        Button unnamed = new();
+        Button find = new();
+        AutomationProperties.SetName( find, "Find instances" );
+        Dictionary<string, List<Control>> controls = new()
+        {
+            [ "modify-style" ] = [ new MenuItem
+            {
+                Header = "Modify…"
+            } ],
+            [ "find-style-instances" ] = [ unnamed, find ],
+            [ "delete-style:quote" ] = [ new MenuItem
+            {
+                Header = "Delete Quote"
+            } ],
+            [ "new-style" ] = [ unnamed ]
+        };
+        Assert.Equal( "Modify style", router.TitleOf( "modify-style", controls ) );
+        Assert.Equal( "Modify style", router.TitleOf( "modify-style:quote", controls ) );
+        Assert.Equal( "Find instances", router.TitleOf( "find-style-instances", controls ) );
+        Assert.Equal( "Find instances", router.TitleOf( "find-style-instances:quote", controls ) );
+        Assert.Equal( "Delete Quote", router.TitleOf( "delete-style:quote", controls ) );
+        Assert.Null( router.TitleOf( "new-style", controls ) );
+        Assert.Null( router.TitleOf( "unknown:quote", controls ) );
     }
 }

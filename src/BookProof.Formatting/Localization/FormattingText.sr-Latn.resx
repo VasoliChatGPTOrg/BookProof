@@ -661,7 +661,7 @@ Klasa: {2}</value>
     <value>Preskoči</value>
   </data>
   <data name="StyleInstancesTitle" xml:space="preserve">
-    <value>Primeri stila {0}</value>
+    <value>Primene stila {0}</value>
   </data>
   <data name="StyleInventoryClasses" xml:space="preserve">
     <value>Klase</value>
@@ -669,20 +669,26 @@ Klasa: {2}</value>
   <data name="StyleInventoryEffect" xml:space="preserve">
     <value>Dejstvo na prvom mestu upotrebe</value>
   </data>
-  <data name="StyleInventoryEffectAt" xml:space="preserve">
-    <value>Dejstvo na prvom mestu upotrebe: {0}</value>
-  </data>
   <data name="StyleInventoryEmpty" xml:space="preserve">
     <value>Knjiga nema klasa.</value>
+  </data>
+  <data name="StyleInventoryFindInstances" xml:space="preserve">
+    <value>Pronađi primene…</value>
   </data>
   <data name="StyleInventoryGoToUse" xml:space="preserve">
     <value>Idi na prvu upotrebu</value>
   </data>
   <data name="StyleInventoryHelp" xml:space="preserve">
-    <value>Svaka klasa knjige: pravila koja je definišu i gde se nalaze, koliko se često koristi i šta radi na prvom mestu upotrebe. Ovde se ništa ne menja.</value>
+    <value>Svaka klasa knjige: odakle potiče, koja je pravila navode, koliko se često koristi i šta radi na prvom mestu upotrebe.</value>
+  </data>
+  <data name="StyleInventoryModify" xml:space="preserve">
+    <value>Izmeni definiciju…</value>
   </data>
   <data name="StyleInventoryNoRules" xml:space="preserve">
     <value>Nijedan stilski list knjige ne definiše ovu klasu.</value>
+  </data>
+  <data name="StyleInventoryNoStyle" xml:space="preserve">
+    <value>Katalog stilova nema stil za ovu klasu, pa se ona menja u svom stilskom listu.</value>
   </data>
   <data name="StyleInventoryNoUse" xml:space="preserve">
     <value>Nijedan element ne nosi ovu klasu, pa nema dejstva za prikaz.</value>
@@ -693,11 +699,17 @@ Klasa: {2}</value>
   <data name="StyleInventoryOpened" xml:space="preserve">
     <value>Otvoreno: {0}, iz popisa klasa.</value>
   </data>
+  <data name="StyleInventoryPlaceChanged" xml:space="preserve">
+    <value>{0} ima grešku ili se promenio otkad su klase pročitane, pa ništa nije otvoreno.</value>
+  </data>
   <data name="StyleInventoryProperty" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}:{4}</value>
   </data>
+  <data name="StyleInventoryReading" xml:space="preserve">
+    <value>Čitam klase knjige…</value>
+  </data>
   <data name="StyleInventoryRow" xml:space="preserve">
-    <value>{0} · .{1} · upotreba: {2} · dokumenata: {3}</value>
+    <value>{0} · upotreba: {1} · dokumenata: {2}</value>
   </data>
   <data name="StyleInventoryRule" xml:space="preserve">
     <value>{0} · {1}:{2}</value>
@@ -707,9 +719,6 @@ Klasa: {2}</value>
   </data>
   <data name="StyleInventoryRules" xml:space="preserve">
     <value>Pravila koja navode klasu</value>
-  </data>
-  <data name="StyleInventoryTitle" xml:space="preserve">
-    <value>Klase knjige</value>
   </data>
   <data name="StyleLibraryExportAction" xml:space="preserve">
     <value>Izvezi</value>
@@ -743,6 +752,9 @@ Klasa: {2}</value>
   </data>
   <data name="StyleOriginAuthor" xml:space="preserve">
     <value>CSS knjige</value>
+  </data>
+  <data name="StyleOriginBuiltIn" xml:space="preserve">
+    <value>Ugrađeni stil</value>
   </data>
   <data name="StyleOriginGenerated" xml:space="preserve">
     <value>Neposredno oblikovanje</value>

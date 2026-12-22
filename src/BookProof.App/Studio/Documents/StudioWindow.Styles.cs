@@ -33,11 +33,22 @@ public sealed partial class StudioWindow
     private StyleCommands StyleCommands => field ??= new( RevisionUnavailable,
         () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null, CanApplyNamedStyle, () => StyleInspector.SelectedStyleId );
 
+    private StyleInventoryPanel StyleClasses => field ??= _owned.Add( new StyleInventoryPanel( FormattingAdapter, StyleWorkflows, _names ) );
+
+    private Task ShowStyleClassesAsync()
+    {
+        StyleClasses.Choose( StyleInspector.SelectedStyleId );
+        return FocusToolAsync( FormattingModule.InventoryPane );
+    }
+
+    private void ResetStyleClasses() => StyleClasses.Reset();
+
     private void RegisterStyleCommands()
     {
         SessionViews.Add( ObserveDraftStyles );
+        SessionViews.Add( ResetStyleClasses );
         Activity.WaitWhenSettled( () => DraftStyles.Completion );
         var styles = StyleCommands;
-        styles.Register( _commandRouter, StyleWorkflows, StyleInspector, ParagraphWorkflows, OptimizeStylesAsync );
+        styles.Register( _commandRouter, StyleWorkflows, StyleInspector, ParagraphWorkflows, ShowStyleClassesAsync, OptimizeStylesAsync );
     }
 }
