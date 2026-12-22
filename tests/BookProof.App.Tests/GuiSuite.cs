@@ -227,6 +227,7 @@ internal sealed partial class GuiSuite : IDisposable
         CharacterFontChecks();
         TextInspectorChecks();
         WorkStatusChecks();
+        SessionReplacementChecks();
         LargeWorkChecks();
         DividerSyncChecks();
         SearchEverywhereChecks();

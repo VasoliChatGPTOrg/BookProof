@@ -72,6 +72,41 @@ public sealed class PrintEngineTests
             project.Descendants( "PackageReference" ).Select( item => item.Attribute( "Include" )?.Value ).Order( StringComparer.Ordinal ) );
     }
 
+    // #675, #567. In run 2464 the package's runtime-async binaries displaced the browser builds during copy.
+    [ Fact ]
+    public async Task BrowserKeepsPrintAndDataButDropsDesktopForkBinaries()
+    {
+        var target = Project( "Browser" ).Elements( "Target" ).Single( item => ( string? ) item.Attribute( "Name" ) == "DropPackagedRuntimeAsyncFork" );
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            var file = Path.Combine( directory.FullName, "browser.proj" );
+            await File.WriteAllTextAsync( file, $"""
+                <Project>
+                  <ItemGroup>
+                    <RuntimeCopyLocalItems Include="BookProof.Print.dll;PeachBrackets.dll;PeachDrawing.PDF.dll;PeachDrawing.Text.Data.dll" NuGetPackageId="BookProof.Module.Print" />
+                    <RuntimeCopyLocalItems Include="PeachImage.dll" NuGetPackageId="PeachImage" />
+                    <ResolvedCompileFileDefinitions Include="@(RuntimeCopyLocalItems)" />
+                  </ItemGroup>
+                  <Target Name="ResolvePackageAssets" />
+                  {target}
+                </Project>
+                """, TestContext.Current.CancellationToken );
+            var output = await RunAsync( Root, 0, "dotnet", "msbuild", file, "-nologo", "-t:ResolvePackageAssets",
+                "-p:BookProofUsePrebuiltModules=true", "-getItem:RuntimeCopyLocalItems,ResolvedCompileFileDefinitions" );
+            var items = JsonElement.Parse( output ).GetProperty( "Items" );
+            foreach ( var group in new[] { "RuntimeCopyLocalItems", "ResolvedCompileFileDefinitions" } )
+            {
+                Assert.Equal( [ "BookProof.Print.dll", "PeachDrawing.Text.Data.dll", "PeachImage.dll" ],
+                    items.GetProperty( group ).EnumerateArray().Select( item => item.GetProperty( "Identity" ).GetString() ) );
+            }
+        }
+        finally
+        {
+            directory.Delete( true );
+        }
+    }
+
     // #663. Evaluate the fork's conditional package pins for the target that the Print module actually builds.
     [ Fact ]
     public async Task PrintResolvesTheSameVersionsAsTheFork()

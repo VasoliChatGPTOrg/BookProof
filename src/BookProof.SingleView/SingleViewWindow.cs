@@ -2,6 +2,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input.Platform;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 
@@ -17,10 +18,13 @@ public class Window : ContentControl
 {
     private static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Window, string?>( nameof( Title ) );
 
+    /// <summary>The colours are those of the native window's theme and yield to the shared styles in the same way.</summary>
     private static readonly ControlTheme Surface = new( typeof( Window ) )
     {
         Setters =
         {
+            new Setter( BackgroundProperty, new DynamicResourceExtension( "SystemControlBackgroundAltHighBrush" ) ),
+            new Setter( ForegroundProperty, new DynamicResourceExtension( "SystemControlForegroundBaseHighBrush" ) ),
             new Setter( TemplateProperty,
                 new FuncControlTemplate<Window>( ( _, _ ) => new Border
             {
@@ -51,8 +55,6 @@ public class Window : ContentControl
         BeginInit();
         _stylingDeferred = true;
         Theme = Surface;
-        this[ !BackgroundProperty ] = this.GetResourceObservable( "SystemControlBackgroundAltHighBrush" ).ToBinding();
-        this[ !ForegroundProperty ] = this.GetResourceObservable( "SystemControlForegroundBaseHighBrush" ).ToBinding();
         Focusable = true;
         SingleViewHost.Current.Adopt( this );
     }

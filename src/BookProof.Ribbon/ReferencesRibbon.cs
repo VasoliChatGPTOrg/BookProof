@@ -45,9 +45,10 @@ public static class ReferencesRibbon
 
         RibbonGroupContent Zotero() => tools.Group( "RibbonZotero",
             4,
-            tools.Pair( ( "zotero-connect", "RibbonConnectZotero", "sync" ), ( "unlink-citations", "RibbonUnlinkCitations", "unlink" ) ),
+            new RibbonColumn(
+                new RibbonRow( tools.Small( "zotero-connect", "RibbonConnectZotero", "sync" ), tools.Icon( "zotero-update-records", "RibbonUpdateZoteroRecords", "download" ) ),
+                tools.Small( "unlink-citations", "RibbonUnlinkCitations", "unlink" ) ),
             new RibbonColumn( tools.Small( "zotero-web-connect", "RibbonConnectZoteroWeb", "globe" ),
-                new RibbonRow( tools.Icon( "zotero-web-refresh", "RibbonRefreshZoteroWeb", "refresh" ), tools.Icon( "zotero-web-disconnect", "RibbonDisconnectZoteroWeb", "close" ) ) ),
-            new RibbonColumn( tools.Small( "zotero-update-records", "RibbonUpdateZoteroRecords", "download" ) ) );
+                new RibbonRow( tools.Icon( "zotero-web-refresh", "RibbonRefreshZoteroWeb", "refresh" ), tools.Icon( "zotero-web-disconnect", "RibbonDisconnectZoteroWeb", "close" ) ) ) );
     }
 }

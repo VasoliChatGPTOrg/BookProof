@@ -143,10 +143,10 @@ public sealed partial class WorkflowTests
         Assert.Equal( "BookProof-Full-release-composition", Field( gate[ 4 ][ "with" ], "name" ) );
     }
 
-    // #667. Publication must observe both the native and the shared package results.
+    // #667, #675. Mobile failures must also select the Windows fallback before packaging.
     [ Theory ]
     [ InlineData( "prebuild-quality", "prepare", "module-builds", "native-plan", "module-macos", "intermodule-tests", "autofix", "qodana", "inspectcode", "codeql" ) ]
-    [ InlineData( "checks", "prepare", "prebuild-quality", "test", "test-macos", "browser", "qodana", "inspectcode", "codeql" ) ]
+    [ InlineData( "checks", "prepare", "prebuild-quality", "test", "test-macos", "browser", "qodana", "inspectcode", "codeql", "android", "ios", "ios-smoke" ) ]
     [ InlineData( "quality-gate", "prepare", "checks", "desktop", "prepare-release", "android", "ios", "ios-smoke" ) ]
     [ InlineData( "release", "prepare", "prepare-release", "desktop", "quality-gate" ) ]
     public void InspectionGatesReachRelease( string job, params string[] needs )
