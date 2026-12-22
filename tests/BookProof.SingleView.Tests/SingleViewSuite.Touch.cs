@@ -32,8 +32,7 @@ internal sealed partial class SingleViewSuite
         var expected = WorkspaceFormFactors.Classify( new( width, height ), touch );
         Assert.True( host.FormFactor == expected, "The view chose the " + host.FormFactor + " layout instead of " + expected );
         Assert.True( studio.Classes.Contains( StudioClasses.Touch ) == ( expected != WorkspaceFormFactor.Desktop ), "The workspace's touch class does not follow its form factor" );
-        var faults = GuiCaptureReport.Faults( view );
-        Assert.True( faults.Length == 0, "The layout report of a " + width + "x" + height + " view lists " + string.Join( "; ", faults ) );
+        CheckReport( view );
         var smallCommand = StudioLayout.Number( "Ribbon.SmallCommandSize", studio );
         if ( expected == WorkspaceFormFactor.Desktop )
         {
@@ -53,6 +52,13 @@ internal sealed partial class SingleViewSuite
             .Select( control => control.GetType().Name + " " + ( Avalonia.Automation.AutomationProperties.GetName( control ) is { Length: > 0 } named ? named : control.Name ) + " " + control.Bounds.Size )
             .ToArray();
         Assert.True( small.Length == 0, "Touch targets below " + target + " DIP: " + string.Join( "; ", small ) );
+    }
+
+    /// <summary>Issue #573, criterion 4: nothing in the view is cut off or lacks a name.</summary>
+    private static void CheckReport( Avalonia.Controls.Window view )
+    {
+        var faults = GuiCaptureReport.Faults( view );
+        Assert.True( faults.Length == 0, "The layout report of a " + view.ClientSize + " view lists " + string.Join( "; ", faults ) );
     }
 
     /// <summary>

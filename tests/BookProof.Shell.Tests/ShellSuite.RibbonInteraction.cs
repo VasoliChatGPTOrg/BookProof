@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Shell.Panels;
+using Vipl.BookProof.UI.Themes;
 using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;
@@ -51,5 +52,33 @@ public sealed partial class ShellSuite
         };
         input.PeekRibbon( true );
         Assert.Equal( 1, Grid.GetRowSpan( tabs ) );
+    }
+
+    // #573, criterion 3. Above the on-screen keyboard the ribbon shows its tabs alone. What the person chose for it comes back with the height.
+    [ AvaloniaFact ]
+    public void FoldsWithoutChangingTheChoice()
+    {
+        WorkspaceState state = new();
+        TabControl tabs = new();
+        Grid shell = new()
+        {
+            RowDefinitions = new( "146" ),
+            Resources =
+            {
+                [ "Studio.Layout.Ribbon.TabHeight" ] = 40d
+            }
+        };
+        RibbonInteraction input = new( shell, shell, tabs, () => state, () => [] )
+        {
+            Folded = true
+        };
+        var row = shell.RowDefinitions[ 0 ];
+        Assert.True( tabs.Classes.Contains( StudioClasses.Collapsed ) && row is { Height.Value: 146, MaxHeight: 40 } && !state.RibbonCollapsed );
+        input.Folded = false;
+        Assert.True( !tabs.Classes.Contains( StudioClasses.Collapsed ) && double.IsPositiveInfinity( row.MaxHeight ) );
+        state.RibbonCollapsed = true;
+        input.Folded = true;
+        input.Folded = false;
+        Assert.Contains( StudioClasses.Collapsed, tabs.Classes );
     }
 }

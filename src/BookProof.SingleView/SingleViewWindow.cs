@@ -1,6 +1,7 @@
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Platform.Storage;
@@ -44,6 +45,10 @@ public class Window : ContentControl
 
     private TaskCompletionSource<object?>? _dialog;
     private object? _result;
+
+    /// <summary>What had the focus before this window opened. The system gives it back when a native window closes.</summary>
+    private IInputElement? _focusedBefore;
+
     private readonly SuppressionScope _closing = new();
     private bool _stylingDeferred;
 
@@ -167,7 +172,13 @@ public class Window : ContentControl
 
         _result = result;
         IsOpen = false;
+        var focused = IsKeyboardFocusWithin;
         SingleViewHost.Current.Remove( this );
+        if ( focused && _focusedBefore?.Focus() != true )
+        {
+            Owner?.Focus();
+        }
+        _focusedBefore = null;
         Deactivated?.Invoke( this, EventArgs.Empty );
         Closed?.Invoke( this, EventArgs.Empty );
         _dialog?.TrySetResult( _result );
@@ -199,6 +210,7 @@ public class Window : ContentControl
         Owner = owner;
         IsModal = modal;
         IsOpen = true;
+        _focusedBefore = TopLevel.GetTopLevel( this )?.FocusManager?.GetFocusedElement();
         SingleViewHost.Current.Add( this );
         Opened?.Invoke( this, EventArgs.Empty );
         Activated?.Invoke( this, EventArgs.Empty );

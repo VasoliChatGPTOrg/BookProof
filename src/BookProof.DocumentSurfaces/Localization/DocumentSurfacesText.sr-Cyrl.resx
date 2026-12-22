@@ -28,6 +28,9 @@
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Отворите елемент &lt;{0}&gt; у Коду да видите његов садржај.</value>
   </data>
+  <data name="DesignParagraphText" xml:space="preserve">
+    <value>Текст пасуса</value>
+  </data>
   <data name="DirectFormattingRanges" xml:space="preserve">
     <value>Опсега са директним форматирањем: {0}</value>
   </data>

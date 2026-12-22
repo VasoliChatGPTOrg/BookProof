@@ -99,21 +99,23 @@ public sealed partial class SourceEditingSuite
     }
 
     // #667. Every independently selected case installs the module styles on the Avalonia dispatcher.
-    private static Task RunViewAsync( Action verify )
+    private static Task RunViewAsync( Action verify ) => RunViewAsync( verify, () => [ new SourceEditingModule().CreateStyles() ] );
+
+    private static Task RunViewAsync( Action verify, Func<IStyle[]> themes )
     {
         var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( SourceEditingSuite ).Assembly );
         return ui.Dispatch( () =>
         {
             var styles = Application.Current!.Styles;
-            var layout = new SourceEditingModule().CreateStyles();
-            styles.Add( layout );
+            var installed = themes();
+            styles.AddRange( installed );
             try
             {
                 verify();
             }
             finally
             {
-                styles.Remove( layout );
+                styles.RemoveAll( installed );
             }
         },
             TestContext.Current.CancellationToken );

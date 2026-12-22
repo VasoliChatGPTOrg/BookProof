@@ -163,10 +163,26 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   ribbon moves groups that do not fit into **More groups**, one tool panel is shown at a time, the
   status bar stacks its segments, and the title row keeps Undo while Redo (History panel) and Save
   (application menu) stay reachable elsewhere. A phone in landscape keeps the phone metrics but is
-  scaled to the 560 DIP phone minimum height. Pinching Design or Code zooms the active document, both
-  scroll by touch, and Code asks the on-screen keyboard for no capitals or suggestions. The touch
-  layouts are verified by headless rendering (`tests/BookProof.SingleView.Tests`); selection handles,
-  the on-screen keyboard and real gestures still need a device or emulator run.
+  scaled to the 560 DIP phone minimum height.
+- **Selecting and scrolling by touch (#573).** A tap places the caret. A hold or a double tap selects a word in
+  Code, in Design and in the original, and the handles at its ends extend the selection. A hold also opens the
+  context menu, and in Design it opens the paragraph with the word selected. A finger that moves over the text
+  scrolls the document, also over a paragraph that is open for editing, and two fingers zoom it.
+  `TouchSelection` in `BookProof.UI` owns these gestures and the handles; Code and the text that Design only
+  displays adapt it, and an open paragraph has the handles of the platform's own text box.
+- **On-screen keyboard (#573).** The workspace takes the height that a docked keyboard covers from itself and keeps
+  its scale, so the text does not change its size under the typing. The Android activity
+  (`SoftInput.AdjustNothing`) and the page of the browser build (`virtualKeyboard.overlaysContent`) turn off the
+  resizing of the system, which would take the same height again. While less than 720 DIP are left
+  (`Studio.Layout.Workspace.FoldBelow`), the ribbon shows its tabs alone, and the bottom tools and the status bar
+  fold. A ribbon or a tool that has the focus stays, a command that asks for a tool unfolds it, nothing of this is
+  saved, and everything returns with the height. The text scrolls until its caret stands above the keyboard.
+  A dialog stays above it too and gives the focus back to the text when it closes. A keyboard that floats takes
+  no height. Code asks the keyboard for no capitals or suggestions. Avalonia learns about the keyboard of a
+  browser only from `navigator.virtualKeyboard`, which only Chromium offers.
+- **How touch is verified (#573).** `tests/BookProof.SingleView.Tests` renders the layouts headless and reports
+  taps, holds, slides and the rectangle of a keyboard as a platform does. The modules check their own part of it.
+  A real finger, the keyboard of a device and its animation need a device or an emulator.
 - **Credentials.** No single-view head keeps a secret across sessions (see
   [Credential storage](#credential-storage)); the Zotero web API commands are desktop-only as well.
 - **Source and licence.** The published site carries `LICENSE.txt`, `THIRD-PARTY-NOTICES.md` and
