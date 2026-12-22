@@ -44,7 +44,7 @@ define('Projects', 'BookModel Core Generators Markup PortableStorage Projection 
 define('Proofing', 'BookModel Composition Core Findings Generators Markup PortableStorage Preferences Projects Ribbon.Contracts Ribbon.Session SourceModel Typography UI Validation WorkspaceModel');
 define('Publishing', 'BookModel Composition Core EpubNavigation Generators Markup Projects Ribbon.Contracts UI Validation WorkspaceModel');
 define('Reading', 'BookModel Composition Core DocumentSurfaces EpubNavigation Generators Markup Preferences Projects Ribbon.Contracts UI Validation WorkspaceModel');
-define('References', 'BlockEditing BookModel Composition Core EpubNavigation Generators Markup Preferences Projection Projects SourceModel UI Validation WorkspaceModel');
+define('References', 'BlockEditing BookModel Composition Core DocumentModel EpubNavigation Generators Markup Preferences Projection Projects SourceModel UI Validation WorkspaceModel');
 define('Review', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine Ribbon.Contracts Synchronization TextComparison UI Validation WorkspaceModel');
 define('TextComparison', 'BookModel Core Projection');
 define('ReviewEngine', 'BookModel Core Generators Markup Projection Projects TextComparison Validation WorkspaceModel');
