@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Xml.Linq;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xunit;
 using YamlDotNet.RepresentationModel;
 
@@ -7,7 +9,7 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
-    private const string Gui = "dotnet run --project tests/BookProof.App.Tests -c Release --no-build";
+    private const string Gui = "dotnet test tests/BookProof.App.Tests ";
     private static readonly YamlNode Workflow = Load();
     private static readonly Dictionary<string, YamlNode> Jobs = ( ( YamlMappingNode ) Workflow[ "jobs" ] ).Children
         .ToDictionary( pair => pair.Key.ToString(), pair => pair.Value );
@@ -232,28 +234,36 @@ public sealed partial class WorkflowTests
         Assert.Contains( steps.TakeWhile( step => step != check ), step => Field( step, "id" ) == "build" );
     }
 
-    // #676. A standalone GUI run must be a shard and every shard number must occur exactly once.
+    // #676. Only the GUI jobs run the GUI suite, each as one numbered part of it.
+    // #667. The parts of a job name every class of checks exactly once, so a run leaves none out and repeats none.
     [ Fact ]
-    public void OnlyGuiJobsRunTheSuiteAndUseCompleteShardMatrices()
+    public void OnlyGuiJobsRunTheSuiteAndTheirPartsNameEveryClassOnce()
     {
+        var classes = Directory.EnumerateFiles( Path.Combine( Repository.Root, "tests", "BookProof.App.Tests" ), "*.cs" )
+            .SelectMany( path => SyntaxFactory.ParseCompilationUnit( File.ReadAllText( path ) ).DescendantNodes().OfType<AttributeSyntax>() )
+            .Where( attribute => attribute.Name.ToString() is "AvaloniaFact" or "AvaloniaTheory" or "Fact" or "Theory" )
+            .Select( attribute => attribute.Ancestors().OfType<ClassDeclarationSyntax>().First().Identifier.Text )
+            .Distinct()
+            .Order( StringComparer.Ordinal )
+            .ToArray();
+        Assert.NotEmpty( classes );
+
         foreach ( var ( name, job ) in Jobs.Where( pair => Field( pair.Value, "uses" ) is null ) )
         {
-            var sharded = Steps( job ).Where( step => Field( step, "run" )?.Split( '\n', StringSplitOptions.TrimEntries ).Contains( Gui ) == true
-                || step is YamlMappingNode map && map.Children.TryGetValue( "env", out var env ) && Field( env, "BOOKPROOF_TEST_SHARD" ) != null ).ToArray();
+            var runs = Steps( job ).Select( step => Field( step, "run" ) ).Where( run => run?.Contains( Gui, StringComparison.Ordinal ) == true ).ToArray();
             if ( name is not ( "gui-linux" or "gui-macos" ) )
             {
-                Assert.Empty( sharded );
+                Assert.Empty( runs );
                 continue;
             }
-            var run = Assert.Single( sharded );
-            Assert.Equal( Gui, Field( run, "run" ) );
-            Assert.Equal( "${{ matrix.shard }}/${{ strategy.job-total }}", Field( run[ "env" ], "BOOKPROOF_TEST_SHARD" ) );
+            Assert.EndsWith( " --filter \"${{ matrix.checks }}\" -- RunConfiguration.TreatNoTestsAsError=true", Assert.Single( runs ), StringComparison.Ordinal );
+            Assert.Contains( Steps( job ), step => Field( step, "uses" ) == "actions/upload-artifact@v7" && Field( step[ "with" ], "path" ) == "artifacts/gui-tests/*.trx" );
             var strategy = job[ "strategy" ];
             Assert.Equal( "false", Field( strategy, "fail-fast" ) );
-            var shards = ( YamlSequenceNode ) strategy[ "matrix" ][ "shard" ];
-            Assert.NotEmpty( shards.Children );
-            var indices = Enumerable.Range( 1, shards.Children.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );
-            Assert.Equal( indices, shards.Children.Select( node => node.ToString() ) );
+            var parts = ( ( YamlSequenceNode ) strategy[ "matrix" ][ "include" ] ).Children;
+            var numbers = Enumerable.Range( 1, parts.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );
+            Assert.Equal( numbers, parts.Select( part => Field( part, "shard" ) ) );
+            Assert.Equal( classes, parts.SelectMany( part => Field( part, "checks" )!.Split( '|' ) ).Order( StringComparer.Ordinal ) );
         }
     }
 
