@@ -522,9 +522,7 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             Assert.Equal( "WaitForTheCurrentFileWriteToFinish", await router.ExecuteAsync( "review-report" ) );
             host.Writing = false;
             Assert.True( await router.ExecuteAsync( "review-report" ) is null && host.Log.Count == 0 );
-            Assert.Equal( [ ControlsText.Format( ReviewText.ReviewReportExported, view.VisibleCount, view.VisibleCount, 0, 0, 0 ) ], await ExportAsync( () =>
-            {
-            } ) );
+            Assert.Equal( [ ControlsText.Format( ReviewText.ReviewReportExported, view.VisibleCount, view.VisibleCount, 0, 0, 0 ) ], await ExportAsync() );
             Assert.Equal( [ ReviewText.ReviewReportComparisonChanged ],
                 await ExportAsync( () => host.View = view with
                 {
@@ -544,11 +542,11 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             await AssertDisposedCommandAsync( decisions, router, "source-diff", "OpenAnOriginalAndARevisionToCompareTheirSources" );
             return;
 
-            async Task<string[]> ExportAsync( Action meanwhile )
+            async Task<string[]> ExportAsync( Action? meanwhile = null )
             {
                 host.Pick = () =>
                 {
-                    meanwhile();
+                    meanwhile?.Invoke();
                     return "review.json";
                 };
                 Assert.True( await router.ExecuteAsync( "review-report" ) is null );

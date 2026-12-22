@@ -11,28 +11,31 @@ public static class SearchShortcuts
     public static void Attach( InputElement workspace, TimeSpan doubleShiftInterval, Func<KeyEventArgs, string?> shortcut, Action<string> execute )
     {
         DoubleShiftGesture doubleShift = new( doubleShiftInterval );
-        workspace.AddHandler( InputElement.KeyDownEvent,
-            ( _, e ) =>
+        workspace.AddHandler( InputElement.KeyDownEvent, KeyDown, RoutingStrategies.Tunnel, true );
+        workspace.AddHandler( InputElement.KeyUpEvent, KeyUp, RoutingStrategies.Tunnel, true );
+        return;
+
+        void KeyDown( object? sender, KeyEventArgs e )
         {
             doubleShift.KeyDown( e.Key );
             if ( shortcut( e ) == Commands )
             {
-                e.Handled = true;
-                execute( Commands );
+                Run( Commands, e );
             }
-        },
-            RoutingStrategies.Tunnel,
-            true );
-        workspace.AddHandler( InputElement.KeyUpEvent,
-            ( _, e ) =>
+        }
+
+        void KeyUp( object? sender, KeyEventArgs e )
         {
             if ( doubleShift.KeyUp( e.Key, TimeSpan.FromMilliseconds( Environment.TickCount64 ) ) )
             {
-                e.Handled = true;
-                execute( Everywhere );
+                Run( Everywhere, e );
             }
-        },
-            RoutingStrategies.Tunnel,
-            true );
+        }
+
+        void Run( string command, KeyEventArgs e )
+        {
+            e.Handled = true;
+            execute( command );
+        }
     }
 }
