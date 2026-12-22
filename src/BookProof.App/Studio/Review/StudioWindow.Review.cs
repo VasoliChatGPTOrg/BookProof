@@ -115,5 +115,5 @@ public sealed partial class StudioWindow
     }
 
     private string? ComparisonContentUnavailable() =>
-        Session.Project.After is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null;
+        Session.Project.After is null || Session.Project.Before is null ? ReviewText.OpenAnOriginalAndRevisionToCompareContent : null;
 }

@@ -426,4 +426,19 @@ Predlog: {4}</value>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Prvo izaberite nalaz provere.</value>
   </data>
+  <data name="RibbonLiveCheck" xml:space="preserve">
+    <value>Provera tokom rada</value>
+  </data>
+  <data name="RibbonPreviousIssue" xml:space="preserve">
+    <value>Prethodni nalaz</value>
+  </data>
+  <data name="RibbonNextIssue" xml:space="preserve">
+    <value>Sledeći nalaz</value>
+  </data>
+  <data name="RibbonTypographyChecks" xml:space="preserve">
+    <value>Tipografske provere</value>
+  </data>
+  <data name="RibbonNavigateProofingIssues" xml:space="preserve">
+    <value>Kretanje kroz jezičke nalaze</value>
+  </data>
 </root>

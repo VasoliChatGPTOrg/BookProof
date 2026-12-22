@@ -130,7 +130,7 @@ public sealed partial class ReferenceChecks
     public void SourceCoordinatesChecks()
     {
         var studio = OpenRevisionSource( CoordinateSource );
-        Assert.True( studio.SearchCommandsFor( UiText.SourceCoordinatesTitle ).Single( match => match.Id == "source-coordinates" ).DisabledReason == UiText.OpenAnOriginalPDFFirst,
+        Assert.True( studio.SearchCommandsFor( UiText.SourceCoordinatesTitle ).Single( match => match.Id == "source-coordinates" ).DisabledReason == PdfEvidenceText.OpenAnOriginalPDFFirst,
             "Source coordinates were offered without a scan" );
         studio.CloseTestSession();
 

@@ -34,7 +34,7 @@ public sealed partial class ReferenceChecks
     }
 
     private static string? BibliographyRefusal( StudioWindow studio ) =>
-        studio.SearchCommandsFor( UiText.RibbonBibliography ).Single( match => match.Id == "insert-bibliography" ).DisabledReason;
+        studio.SearchCommandsFor( RibbonText.RibbonBibliography ).Single( match => match.Id == "insert-bibliography" ).DisabledReason;
 
     // Issue #393 (native command and dialog; insert at caret as one undoable transaction in an editable revision document; cancel
     // and a stale caret leave the draft; read-only Original refused; original EPUB bytes unchanged; repeated generation refused):
@@ -53,7 +53,7 @@ public sealed partial class ReferenceChecks
 
         var ( studio, original, originalBytes, revision, library, history ) = OpenBibliographyBaseline();
         PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", "<body>", 0 );
-        Assert.True( BibliographyRefusal( studio ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "The bibliography was offered in the read-only Original" );
+        Assert.True( BibliographyRefusal( studio ) == SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst, "The bibliography was offered in the read-only Original" );
 
         // Issue #393: navigation is editable but outside the reading order that refresh and print consume.
         PlaceCodeCaret( studio, BookSide.Revision, "nav.xhtml", "<body>", 0 );

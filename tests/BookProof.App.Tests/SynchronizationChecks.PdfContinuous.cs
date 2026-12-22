@@ -35,7 +35,7 @@ public sealed partial class SynchronizationChecks
         var secondTop = Math.Min( ( ( Control ) pages[ 1 ].Parent! ).Bounds.Y, scroll.Extent.Height - scroll.Viewport.Height );
         Assert.True( studio.Session.Project.PdfPage == 2 && studio.State.PdfView.Page == 2 && Math.Abs( scroll.Offset.Y - secondTop ) < 1,
             $"Page navigation did not move the continuous column to the shown page: offset {scroll.Offset.Y}, expected {secondTop}, extent {scroll.Extent.Height}, viewport {scroll.Viewport.Height}, page {studio.Session.Project.PdfPage}/{studio.State.PdfView.Page}" );
-        Assert.True( studio.SearchCommandsFor( "reference rectangle" ).Single( match => match.Id == "pdf-reference-region" ).DisabledReason == UiText.PdfRegionNeedsSinglePage,
+        Assert.True( studio.SearchCommandsFor( "reference rectangle" ).Single( match => match.Id == "pdf-reference-region" ).DisabledReason == PdfEvidenceText.PdfRegionNeedsSinglePage,
             "Reference rectangles were offered without the single page they are drawn on" );
 
         Execute( studio, "pdf-continuous" );

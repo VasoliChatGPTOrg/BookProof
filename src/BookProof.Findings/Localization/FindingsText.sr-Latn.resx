@@ -363,4 +363,40 @@
   <data name="EditValidationProfile" xml:space="preserve">
     <value>Izmeni profil validacije…</value>
   </data>
+  <data name="PreviousValidationProblem" xml:space="preserve">
+    <value>Otvori prethodni prikazani problem validacije</value>
+  </data>
+  <data name="NextValidationProblem" xml:space="preserve">
+    <value>Otvori sledeći prikazani problem validacije</value>
+  </data>
+  <data name="NoValidationProblemsListed" xml:space="preserve">
+    <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost ili kategoriju.</value>
+  </data>
+  <data name="NoAccessibilityProblemsListed" xml:space="preserve">
+    <value>Nema prikazanih nalaza pristupačnosti. Pokrenite proveru pristupačnosti ili promenite filtere.</value>
+  </data>
+  <data name="ListProblemsOfEverySeverity" xml:space="preserve">
+    <value>Prikaži probleme validacije svih ozbiljnosti</value>
+  </data>
+  <data name="ListOnlyValidationErrors" xml:space="preserve">
+    <value>Prikaži samo greške validacije</value>
+  </data>
+  <data name="ListOnlyValidationWarnings" xml:space="preserve">
+    <value>Prikaži samo upozorenja validacije</value>
+  </data>
+  <data name="ListOnlyValidationSuggestions" xml:space="preserve">
+    <value>Prikaži samo predloge validacije</value>
+  </data>
+  <data name="RunEpubCheck" xml:space="preserve">
+    <value>Pokreni EPUBCheck</value>
+  </data>
+  <data name="EpubCheckUnavailable" xml:space="preserve">
+    <value>EPUBCheck nije uključen u ovo izdanje. Interne provere BookProof-a nisu EPUBCheck i nikada ne prijavljuju njegov rezultat; pokrenite EPUBCheck zasebno pre objavljivanja.</value>
+  </data>
+  <data name="CancelRunningValidation" xml:space="preserve">
+    <value>Otkaži validaciju u toku</value>
+  </data>
+  <data name="NoValidationRunning" xml:space="preserve">
+    <value>Nijedna validacija nije u toku.</value>
+  </data>
 </root>

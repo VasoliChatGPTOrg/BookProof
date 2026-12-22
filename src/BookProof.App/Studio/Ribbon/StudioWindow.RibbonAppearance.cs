@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     private void RegisterPresentationCommands()
     {
         PresentationHost host = new( () => State.PresentationFor( State.ActiveSide ),
-            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null,
+            () => State.ActivePath is null || PdfFocused ? DocumentSurfacesText.NoDocumentSelected : null,
             RefreshAfterStructureChangeAsync,
             ( current, paper ) => Dialogs.ReadingAsync( this, current, paper ) );
         foreach ( var commands in _runtime.PresentationCommands )

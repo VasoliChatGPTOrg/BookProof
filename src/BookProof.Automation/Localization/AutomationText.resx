@@ -672,4 +672,25 @@
   <data name="AutomationNotImported" xml:space="preserve">
     <value>{0} was not imported: {1}</value>
   </data>
+  <data name="RibbonAutomation" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="RibbonAutomationPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="RibbonAutomationRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="AutomationPlanEmpty" xml:space="preserve">
+    <value>The automation plan has no stages yet.</value>
+  </data>
+  <data name="AutomationDryRunRunning" xml:space="preserve">
+    <value>The dry run of the plan is running.</value>
+  </data>
+  <data name="AutomationDryRunFirst" xml:space="preserve">
+    <value>Run the plan as a dry run first.</value>
+  </data>
+  <data name="AutomationNoStageChosen" xml:space="preserve">
+    <value>Choose at least one stage that ran.</value>
+  </data>
 </root>

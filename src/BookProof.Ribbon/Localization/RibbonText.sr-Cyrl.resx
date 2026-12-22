@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from RibbonText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ApplyDrafts" xml:space="preserve">
+    <value>Примени нацрте</value>
+  </data>
+  <data name="CleanHTML" xml:space="preserve">
+    <value>Очисти HTML</value>
+  </data>
+  <data name="Continuous" xml:space="preserve">
+    <value>Непрекидно</value>
+  </data>
+  <data name="DarkDocumentPaper" xml:space="preserve">
+    <value>Тамни папир документа</value>
+  </data>
+  <data name="DiscardDraft" xml:space="preserve">
+    <value>Одбаци нацрт</value>
+  </data>
+  <data name="EntireEpub" xml:space="preserve">
+    <value>Цео EPUB</value>
+  </data>
+  <data name="Footnote" xml:space="preserve">
+    <value>Фуснота</value>
+  </data>
+  <data name="Html" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Слика</value>
+  </data>
+  <data name="Link" xml:space="preserve">
+    <value>Веза</value>
+  </data>
+  <data name="Presentation" xml:space="preserve">
+    <value>Презентација</value>
+  </data>
+  <data name="Proofing" xml:space="preserve">
+    <value>Коректура</value>
+  </data>
+  <data name="ResizeSourceColumns" xml:space="preserve">
+    <value>Промени величину колона извора…</value>
+  </data>
+  <data name="Ruler" xml:space="preserve">
+    <value>Лењир</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Величина</value>
+  </data>
+  <data name="Structure" xml:space="preserve">
+    <value>Структура</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Табела</value>
+  </data>
+  <data name="ValidationProfileCommand" xml:space="preserve">
+    <value>Профил</value>
+  </data>
+  <data name="RibbonTocEntry" xml:space="preserve">
+    <value>Ставка садржаја</value>
+  </data>
+  <data name="RibbonReferences" xml:space="preserve">
+    <value>Референце</value>
+  </data>
+  <data name="RibbonHyperlink" xml:space="preserve">
+    <value>Хипервеза</value>
+  </data>
+  <data name="RibbonEditCss" xml:space="preserve">
+    <value>Уреди CSS</value>
+  </data>
+  <data name="RibbonWholeBook" xml:space="preserve">
+    <value>Цела књига</value>
+  </data>
+  <data name="RibbonSourceScope" xml:space="preserve">
+    <value>Опсег извора</value>
+  </data>
+  <data name="RibbonApplySelected" xml:space="preserve">
+    <value>Примени изабрано</value>
+  </data>
+  <data name="RibbonApplyAll" xml:space="preserve">
+    <value>Примени све</value>
+  </data>
+  <data name="RibbonEditToc" xml:space="preserve">
+    <value>Уреди садржај</value>
+  </data>
+  <data name="RibbonSpineOrder" xml:space="preserve">
+    <value>Редослед докумената</value>
+  </data>
+  <data name="RibbonBookLanguage" xml:space="preserve">
+    <value>Језик књиге</value>
+  </data>
+  <data name="RibbonCover" xml:space="preserve">
+    <value>Корице</value>
+  </data>
+  <data name="RibbonIdentifiers" xml:space="preserve">
+    <value>Идентификатори</value>
+  </data>
+  <data name="RibbonPackage" xml:space="preserve">
+    <value>Пакет</value>
+  </data>
+  <data name="RibbonEpub3" xml:space="preserve">
+    <value>EPUB 3</value>
+  </data>
+  <data name="RibbonEpub2" xml:space="preserve">
+    <value>EPUB 2</value>
+  </data>
+  <data name="RibbonJson" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="RibbonExportReport" xml:space="preserve">
+    <value>Извези извештај</value>
+  </data>
+  <data name="RibbonCheckScope" xml:space="preserve">
+    <value>Опсег провере</value>
+  </data>
+  <data name="RibbonChecks" xml:space="preserve">
+    <value>Провере</value>
+  </data>
+  <data name="RibbonSelectionLanguage" xml:space="preserve">
+    <value>Језик избора</value>
+  </data>
+  <data name="RibbonAddWord" xml:space="preserve">
+    <value>Додај реч</value>
+  </data>
+  <data name="RibbonIgnore" xml:space="preserve">
+    <value>Занемари</value>
+  </data>
+  <data name="RibbonReplacementLists" xml:space="preserve">
+    <value>Листе замена…</value>
+  </data>
+  <data name="RibbonAutocorrect" xml:space="preserve">
+    <value>Аутоматско исправљање</value>
+  </data>
+  <data name="RibbonFixOcrErrors" xml:space="preserve">
+    <value>Исправи OCR грешке</value>
+  </data>
+  <data name="RibbonNormalizeTypography" xml:space="preserve">
+    <value>Уједначи типографију</value>
+  </data>
+  <data name="RibbonCleanup" xml:space="preserve">
+    <value>Чишћење</value>
+  </data>
+  <data name="RibbonOptions" xml:space="preserve">
+    <value>Опције…</value>
+  </data>
+  <data name="RibbonTextCleanup" xml:space="preserve">
+    <value>Чишћење текста</value>
+  </data>
+  <data name="RibbonPreviousProblem" xml:space="preserve">
+    <value>Претходни проблем</value>
+  </data>
+  <data name="RibbonNextProblem" xml:space="preserve">
+    <value>Следећи проблем</value>
+  </data>
+  <data name="RibbonFindings" xml:space="preserve">
+    <value>Налази</value>
+  </data>
+  <data name="RibbonProblems" xml:space="preserve">
+    <value>Проблеми</value>
+  </data>
+  <data name="RibbonProblemSeverity" xml:space="preserve">
+    <value>Озбиљност</value>
+  </data>
+  <data name="RibbonValidationProfiles" xml:space="preserve">
+    <value>Профили</value>
+  </data>
+  <data name="RibbonEpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RibbonAllIssues" xml:space="preserve">
+    <value>Сви налази</value>
+  </data>
+  <data name="RibbonOcr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="RibbonIssueFilter" xml:space="preserve">
+    <value>Филтер налаза</value>
+  </data>
+  <data name="RibbonPaginated" xml:space="preserve">
+    <value>По странама</value>
+  </data>
+  <data name="RibbonBlockBoundaries" xml:space="preserve">
+    <value>Границе блокова</value>
+  </data>
+  <data name="RibbonDirectFormatting" xml:space="preserve">
+    <value>Директно форматирање</value>
+  </data>
+  <data name="RibbonOcrDifferences" xml:space="preserve">
+    <value>OCR разлике</value>
+  </data>
+  <data name="RibbonSearchPanel" xml:space="preserve">
+    <value>Панел претраге</value>
+  </data>
+  <data name="RibbonSearch" xml:space="preserve">
+    <value>Претрага</value>
+  </data>
+  <data name="RibbonMorePanels" xml:space="preserve">
+    <value>Још панела</value>
+  </data>
+  <data name="RibbonEditing" xml:space="preserve">
+    <value>Уређивање</value>
+  </data>
+  <data name="RibbonSourceEditing" xml:space="preserve">
+    <value>Уређивање извора</value>
+  </data>
+  <data name="RibbonProofreading" xml:space="preserve">
+    <value>Лектура</value>
+  </data>
+  <data name="RibbonFullComparison" xml:space="preserve">
+    <value>Потпуно поређење</value>
+  </data>
+  <data name="RibbonLayoutPreset" xml:space="preserve">
+    <value>Избор распореда</value>
+  </data>
+  <data name="RibbonInsertRow" xml:space="preserve">
+    <value>Уметни ред</value>
+  </data>
+  <data name="RibbonDeleteRow" xml:space="preserve">
+    <value>Обриши ред</value>
+  </data>
+  <data name="RibbonInsertColumn" xml:space="preserve">
+    <value>Уметни колону</value>
+  </data>
+  <data name="RibbonDeleteColumn" xml:space="preserve">
+    <value>Обриши колону</value>
+  </data>
+  <data name="RibbonRowsColumns" xml:space="preserve">
+    <value>Редови и колоне</value>
+  </data>
+  <data name="RibbonCellProperties" xml:space="preserve">
+    <value>Својства ћелије</value>
+  </data>
+  <data name="RibbonCells" xml:space="preserve">
+    <value>Ћелије</value>
+  </data>
+  <data name="RibbonHeaderRow" xml:space="preserve">
+    <value>Ред заглавља</value>
+  </data>
+  <data name="RibbonTableProperties" xml:space="preserve">
+    <value>Својства табеле</value>
+  </data>
+  <data name="RibbonReplaceImage" xml:space="preserve">
+    <value>Замени слику</value>
+  </data>
+  <data name="RibbonAltText" xml:space="preserve">
+    <value>Алтернативни текст</value>
+  </data>
+  <data name="RibbonLayout" xml:space="preserve">
+    <value>Распоред</value>
+  </data>
+  <data name="RibbonGoToReference" xml:space="preserve">
+    <value>Иди на референцу</value>
+  </data>
+  <data name="RibbonRenumber" xml:space="preserve">
+    <value>Пренумериши</value>
+  </data>
+  <data name="RibbonEditReference" xml:space="preserve">
+    <value>Уреди референцу</value>
+  </data>
+  <data name="RibbonEditLink" xml:space="preserve">
+    <value>Уреди везу</value>
+  </data>
+  <data name="RibbonOpenTarget" xml:space="preserve">
+    <value>Отвори одредиште</value>
+  </data>
+  <data name="RibbonApplyDraft" xml:space="preserve">
+    <value>Примени нацрт</value>
+  </data>
+  <data name="RibbonFindInSource" xml:space="preserve">
+    <value>Пронађи у извору</value>
+  </data>
+  <data name="RibbonCitations" xml:space="preserve">
+    <value>Цитати</value>
+  </data>
+  <data name="RibbonRefreshCitations" xml:space="preserve">
+    <value>Освежи</value>
+  </data>
+  <data name="RibbonCaptionsAndIndex" xml:space="preserve">
+    <value>Натписи и индекс</value>
+  </data>
+  <data name="RibbonMarkIndexEntry" xml:space="preserve">
+    <value>Означи одредницу индекса</value>
+  </data>
+  <data name="RibbonZotero" xml:space="preserve">
+    <value>Zotero</value>
+  </data>
+  <data name="RibbonConnectZotero" xml:space="preserve">
+    <value>Повежи</value>
+  </data>
+  <data name="RibbonUpdateZoteroRecords" xml:space="preserve">
+    <value>Ажурирај записе</value>
+  </data>
+  <data name="RibbonConnectZoteroWeb" xml:space="preserve">
+    <value>Веб API</value>
+  </data>
+  <data name="RibbonRefreshZoteroWeb" xml:space="preserve">
+    <value>Освежи Zotero веб API</value>
+  </data>
+  <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
+    <value>Прекини везу са Zotero веб API-јем</value>
+  </data>
+  <data name="RibbonStartComparison" xml:space="preserve">
+    <value>Покрени поређење</value>
+  </data>
+  <data name="WorkspaceLayouts" xml:space="preserve">
+    <value>Распореди радног простора</value>
+  </data>
+  <data name="CurrentLayoutFormat" xml:space="preserve">
+    <value>{0} · тренутни</value>
+  </data>
+  <data name="RibbonThreeWayComparison" xml:space="preserve">
+    <value>Тространо поређење</value>
+  </data>
+  <data name="Workspaces" xml:space="preserve">
+    <value>Радни простори</value>
+  </data>
+  <data name="CurrentWorkspaceFormat" xml:space="preserve">
+    <value>{0} · тренутни</value>
+  </data>
+  <data name="WorkspacePickerHelp" xml:space="preserve">
+    <value>Радни простор: {0}. Распоред: {1}.</value>
+  </data>
+  <data name="RibbonAddCitation" xml:space="preserve">
+    <value>Додај цитат</value>
+  </data>
+  <data name="RibbonBibliography" xml:space="preserve">
+    <value>Библиографија</value>
+  </data>
+  <data name="RibbonBibliographySettings" xml:space="preserve">
+    <value>Подешавања библиографије</value>
+  </data>
+  <data name="RibbonCitationStyle" xml:space="preserve">
+    <value>Стил цитирања</value>
+  </data>
+  <data name="RibbonEditCitation" xml:space="preserve">
+    <value>Уреди цитат</value>
+  </data>
+  <data name="RibbonLinkExistingCitation" xml:space="preserve">
+    <value>Повежи постојећи</value>
+  </data>
+  <data name="RibbonUnlinkCitations" xml:space="preserve">
+    <value>Раскини везе цитата</value>
+  </data>
+  <data name="RibbonZoteroLibrary" xml:space="preserve">
+    <value>Zotero библиотека</value>
+  </data>
+</root>

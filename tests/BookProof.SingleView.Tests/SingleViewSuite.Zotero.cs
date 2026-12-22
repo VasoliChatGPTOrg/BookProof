@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.Projection;
 using Vipl.BookProof.Reading.Localization;
+using Vipl.BookProof.Ribbon.Localization;
 using Vipl.BookProof.Ribbon.Rendering;
 #endif
 using Vipl.BookProof.App;
@@ -26,8 +27,8 @@ internal sealed partial class SingleViewSuite
         var page = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.References ) );
         var strip = ( RibbonStrip ) page.Content!;
         var groups = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-        Assert.True( groups.SequenceEqual( [ NavigationText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, ReadingText.RibbonNavigation,
-            UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ] ), "Removing reference tools changed the shared ribbon" );
+        Assert.True( groups.SequenceEqual( [ NavigationText.RibbonNotes, RibbonText.RibbonCitations, RibbonText.RibbonBibliography, ReadingText.RibbonNavigation,
+            RibbonText.RibbonCaptionsAndIndex, RibbonText.RibbonZotero ] ), "Removing reference tools changed the shared ribbon" );
         Assert.True( studio.Commands.ContainsKey( "insert-footnote" ) && studio.Commands.ContainsKey( "add-citation" ) &&
             studio.Commands.ContainsKey( "zotero-web-connect" ), "The reduced edition lost shared command placements" );
         var project = studio.Session.Project;

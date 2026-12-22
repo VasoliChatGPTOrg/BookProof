@@ -51,7 +51,7 @@ public sealed partial class ReviewChecks
         Assert.True( menu.Items.OfType<MenuItem>().Count() == offered.Length && offered.All( id => Item( id ).IsEnabled == studio.CommandUnavailable( id ) is null ),
             "The difference menu does not offer the review commands with their availability: " + string.Join( "; ", offered.Select( id => $"{id} {Item( id ).IsEnabled}" ) ) );
         Assert.True( !Item( "mark-unresolved" ).IsEnabled && ToolTip.GetTip( Item( "mark-unresolved" ) ) as string == studio.CommandUnavailable( "mark-unresolved" ), "A decision that does not apply is offered or does not say why" );
-        Assert.True( Item( "skip-change" ).Header as string == UiText.RibbonSkipChange && Item( "skip-change" ).IsEnabled, "Skip is not offered on a pending difference" );
+        Assert.True( Item( "skip-change" ).Header as string == ReviewText.RibbonSkipChange && Item( "skip-change" ).IsEnabled, "Skip is not offered on a pending difference" );
 
         Item( "skip-change" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         PumpCommand( studio );
@@ -68,7 +68,7 @@ public sealed partial class ReviewChecks
         var ( original, revision ) = SnapshotBooks( studio );
         Execute( studio, "skip-change" );
         Assert.True( studio.State.SkippedChanges.SequenceEqual( [ first.Fingerprint ] ) && !studio.Session.Project.Reviewed.Contains( first.Fingerprint )
-            && ( ( TextChange ) list.SelectedItem! ).Fingerprint != first.Fingerprint && studio.GlobalStatus.Text == UiText.Format( UiText.ChangeSkipped, first.Number ),
+            && ( ( TextChange ) list.SelectedItem! ).Fingerprint != first.Fingerprint && studio.GlobalStatus.Text == UiText.Format( ReviewText.ChangeSkipped, first.Number ),
             "Skipping did not record the state or advance: " + studio.GlobalStatus.Text );
         Assert.True( BooksPreserved( studio, original, revision ), "Skipping changed a book" );
 
@@ -85,13 +85,13 @@ public sealed partial class ReviewChecks
     public void MarkUnresolvedClearsReviewed()
     {
         var ( studio, list, first ) = OpenFirstOfTwoChanges();
-        Assert.True( studio.SearchCommandsFor( "mark-unresolved" ).Single( match => match.Id == "mark-unresolved" ).DisabledReason == UiText.ChangeAlreadyUnresolved, "An undecided change offered Mark unresolved" );
+        Assert.True( studio.SearchCommandsFor( "mark-unresolved" ).Single( match => match.Id == "mark-unresolved" ).DisabledReason == ReviewText.ChangeAlreadyUnresolved, "An undecided change offered Mark unresolved" );
         Execute( studio, "reviewed" );
         var ( original, revision ) = SnapshotBooks( studio );
         Assert.True( Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( ReviewText.ReviewedCount, 1 ), "The review was not counted" );
         Execute( studio, "mark-unresolved" );
         Assert.True( !studio.Session.Project.Reviewed.Contains( first.Fingerprint ) && Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( ReviewText.ReviewedCount, 0 )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.ChangeMarkedUnresolved, first.Number ) && BooksPreserved( studio, original, revision ),
+            && studio.GlobalStatus.Text == UiText.Format( ReviewText.ChangeMarkedUnresolved, first.Number ) && BooksPreserved( studio, original, revision ),
             "Mark unresolved did not clear the review alone: " + studio.GlobalStatus.Text );
         Execute( studio, "skip-change" );
         SelectChange( list, first );

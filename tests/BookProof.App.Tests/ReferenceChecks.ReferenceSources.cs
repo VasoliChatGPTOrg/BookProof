@@ -21,14 +21,14 @@ public sealed partial class ReferenceChecks
 
         // The selector is one icon with an accessible name; its two choices are independent check boxes.
         var selector = studio.Ribbon.GetLogicalDescendants().OfType<Button>().First( button => button is { Name: "StudioReferenceSources", IsEffectivelyVisible: true } );
-        Assert.True( AutomationProperties.GetName( selector ) == UiText.VisibleReferenceSources && !selector.GetLogicalDescendants().OfType<TextBlock>().Any(),
+        Assert.True( AutomationProperties.GetName( selector ) == CompareWorkspaceText.VisibleReferenceSources && !selector.GetLogicalDescendants().OfType<TextBlock>().Any(),
             "The reference selector is not an icon with an accessible name" );
 
         CheckChoices( originalShown: true, pdfShown: true, enabled: true );
         Execute( studio, "reference-original" );
         CheckChoices( originalShown: false, pdfShown: true, enabled: true );
         Assert.True( Columns() == 2 && studio.Views[ BookSide.Original ].Host is null && studio.State is { OriginalPaneShown: false, ThreeWay: true, ActiveSide: BookSide.Revision }
-            && studio.GlobalStatus.Text == UiText.OriginalReferenceHiddenStatus,
+            && studio.GlobalStatus.Text == CompareWorkspaceText.OriginalReferenceHiddenStatus,
             "The original did not leave the view alone: " + studio.GlobalStatus.Text );
         Assert.True( Attached(), "Hiding the original detached a source, changed a book or changed synchronization" );
         Assert.True( Reason( "reference-pdf" ) is null && Reason( "reference-original" ) is null, "A reference toggle became unavailable while both are attached" );
@@ -43,7 +43,7 @@ public sealed partial class ReferenceChecks
         // Putting the scan out of view while it is the only visible reference shows the original again.
         Execute( studio, "reference-pdf" );
         Assert.True( Columns() == 2 && studio.State is { OriginalPaneShown: true, ThreeWay: false } && studio.Views[ BookSide.Original ].Host is not null
-            && studio.GlobalStatus.Text == UiText.PdfReferenceHiddenStatus && !studio.Session.Project.PdfContent.IsDefault,
+            && studio.GlobalStatus.Text == CompareWorkspaceText.PdfReferenceHiddenStatus && !studio.Session.Project.PdfContent.IsDefault,
             "The scan did not leave the view alone: " + studio.GlobalStatus.Text );
         Execute( studio, "reference-pdf" );
         Assert.True( Columns() == 3 && studio.State.ThreeWay && studio.Session.Project.PageMapping.Anchors.Count == anchors, "The scan did not return with its alignment" );
@@ -56,11 +56,11 @@ public sealed partial class ReferenceChecks
         studio.Answers.RemoveSource = _ => Task.FromResult( ConfirmationChoice.Discard );
         Execute( studio, "remove-pdf-source" );
         CheckChoices( originalShown: true, pdfShown: false, enabled: false );
-        Assert.True( Reason( "reference-original" ) == UiText.KeepOneReferenceVisible && Reason( "reference-pdf" ) == UiText.AttachPdfToShowIt, "The only reference can be hidden or a missing scan shown" );
+        Assert.True( Reason( "reference-original" ) == CompareWorkspaceText.KeepOneReferenceVisible && Reason( "reference-pdf" ) == CompareWorkspaceText.AttachPdfToShowIt, "The only reference can be hidden or a missing scan shown" );
         Execute( studio, "reference-original" );
-        Assert.True( studio.State.OriginalPaneShown && studio.Views[ BookSide.Original ].Host is not null && studio.GlobalStatus.Text == UiText.KeepOneReferenceVisible );
+        Assert.True( studio.State.OriginalPaneShown && studio.Views[ BookSide.Original ].Host is not null && studio.GlobalStatus.Text == CompareWorkspaceText.KeepOneReferenceVisible );
         Execute( studio, "mode-edit" );
-        Assert.True( Reason( "reference-original" ) == UiText.ReferenceSourcesNeedComparison, "A reference toggle is offered outside a comparison" );
+        Assert.True( Reason( "reference-original" ) == CompareWorkspaceText.ReferenceSourcesNeedComparison, "A reference toggle is offered outside a comparison" );
         studio.CloseTestSession();
         return;
 

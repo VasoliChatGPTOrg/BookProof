@@ -494,7 +494,7 @@ public sealed partial class ReviewChecks
         dialog.Close();
         var studio = OpenRevision( Sample( "revision.epub" ) );
         studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
-        var definitions = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Styles ), UiText.RibbonDefinitions );
+        var definitions = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Styles ), EditWorkspaceText.RibbonDefinitions );
         var modify = definitions.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "modify-style" ) );
         modify.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();

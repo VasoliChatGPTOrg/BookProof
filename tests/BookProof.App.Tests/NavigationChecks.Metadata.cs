@@ -12,7 +12,7 @@ public sealed partial class NavigationChecks
     {
         var studio = OpenStudio( "edit" );
         var ( _, originalBytes ) = LoadSnapshot( studio, BookSide.Original, Sample( "revision.epub" ) );
-        Assert.True( studio.SearchCommandsFor( UiText.EditBookMetadata ).Single( match => match.Id == "metadata" ).DisabledReason == UiText.OpenAnEPUBRevisionToEditItsMetadata,
+        Assert.True( studio.SearchCommandsFor( EpubStructureText.EditBookMetadata ).Single( match => match.Id == "metadata" ).DisabledReason == EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata,
             "Metadata was offered without an EPUB revision" );
 
         var revision = Sample( "revision.epub" );
@@ -67,7 +67,7 @@ public sealed partial class NavigationChecks
         studio.Session.UpdateDraft( packageDraft, packageDraft.Draft + "<!-- pending -->" );
         studio.DialogAnswers.Metadata = _ => throw new CheckFailedException( "Metadata must not open over a pending package draft" );
         Execute( studio, "metadata" );
-        Assert.True( studio.GlobalStatus.Text == UiText.ApplyOrDiscardThePackageDraftFirst && Written() == written, "Metadata opened over a pending package draft" );
+        Assert.True( studio.GlobalStatus.Text == EpubStructureText.ApplyOrDiscardThePackageDraftFirst && Written() == written, "Metadata opened over a pending package draft" );
         packageDraft.Discard();
 
         Execute( studio, "undo" );

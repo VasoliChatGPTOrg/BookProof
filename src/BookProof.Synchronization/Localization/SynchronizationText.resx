@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
+    <value>Active source draft is invalid; fix it before aligning from Code.</value>
+  </data>
+  <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
+    <value>Locked synchronization: follow navigation</value>
+  </data>
+  <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
+    <value>Manual synchronization: keep independent positions</value>
+  </data>
+  <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
+    <value>No semantic location in the active document. Select text or scroll to a paragraph.</value>
+  </data>
+  <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
+    <value>Open a document in each selected book source before synchronizing.</value>
+  </data>
+  <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
+    <value>Selected sources aligned · PDF linkage uses page anchors</value>
+  </data>
+  <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
+    <value>Show and load at least two selected sources to synchronize.</value>
+  </data>
+  <data name="SyncAllLabel" xml:space="preserve">
+    <value>PDF + Original + Revision</value>
+  </data>
+  <data name="SyncBooksLabel" xml:space="preserve">
+    <value>Original + Revision</value>
+  </data>
+  <data name="SyncGroupOriginalRevision" xml:space="preserve">
+    <value>Sync group: Original + Revision</value>
+  </data>
+  <data name="SyncGroupPDFOriginal" xml:space="preserve">
+    <value>Sync group: PDF + Original</value>
+  </data>
+  <data name="SyncGroupPDFOriginalRevision" xml:space="preserve">
+    <value>Sync group: PDF + Original + Revision</value>
+  </data>
+  <data name="SyncGroupPDFRevision" xml:space="preserve">
+    <value>Sync group: PDF + Revision</value>
+  </data>
+  <data name="SyncLockedMenu" xml:space="preserve">
+    <value>Locked — follow navigation</value>
+  </data>
+  <data name="SyncManualMenu" xml:space="preserve">
+    <value>Manual — align on demand</value>
+  </data>
+  <data name="SyncNeedsPdfCalibration" xml:space="preserve">
+    <value>PDF: page calibration required</value>
+  </data>
+  <data name="SyncNoPdfMarker" xml:space="preserve">
+    <value>PDF: no source page marker</value>
+  </data>
+  <data name="SyncNoTargetAnchor" xml:space="preserve">
+    <value>{0}: no unambiguous text/page anchor</value>
+  </data>
+  <data name="SyncNowFromTheActiveSource" xml:space="preserve">
+    <value>Sync now from the active source</value>
+  </data>
+  <data name="SyncPdfOriginalLabel" xml:space="preserve">
+    <value>PDF + Original</value>
+  </data>
+  <data name="SyncPdfRevisionLabel" xml:space="preserve">
+    <value>PDF + Revision</value>
+  </data>
+  <data name="SyncPreparing" xml:space="preserve">
+    <value>Preparing synchronization for these books…</value>
+  </data>
+  <data name="SyncPdfTextUnmatched" xml:space="preserve">
+    <value>PDF: no page of the scan's text matches this passage</value>
+  </data>
+  <data name="SmoothSynchronizedScrolling" xml:space="preserve">
+    <value>Smooth synchronized scrolling</value>
+  </data>
+  <data name="SyncScrolling" xml:space="preserve">
+    <value>Sync scrolling</value>
+  </data>
+  <data name="Synchronization" xml:space="preserve">
+    <value>Synchronization</value>
+  </data>
+  <data name="SynchronizationFailed" xml:space="preserve">
+    <value>Synchronization failed: {0}</value>
+  </data>
+  <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
+    <value>The active pane is outside the visible synchronization group.</value>
+  </data>
+</root>

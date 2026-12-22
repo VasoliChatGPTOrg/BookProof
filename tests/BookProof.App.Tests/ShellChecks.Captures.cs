@@ -99,8 +99,8 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
         layouts.Hide();
-        OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, FormattingText.RibbonMoreStyles, "styles-expanded" );
-        OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, FormattingText.RibbonMoreThemes, "design-expanded" );
+        OpenGallery( StudioRibbonTab.Styles, EditWorkspaceText.RibbonStyleGallery, FormattingText.RibbonMoreStyles, "styles-expanded" );
+        OpenGallery( StudioRibbonTab.Design, EditWorkspaceText.RibbonBookThemeGallery, FormattingText.RibbonMoreThemes, "design-expanded" );
         OpenGallery( StudioRibbonTab.Design, FormattingText.RibbonColors, FormattingText.RibbonColors, "book-colors" );
         OpenGallery( StudioRibbonTab.View, ShellText.Appearance, UiText.ApplicationTheme, "appearance" );
         DialogFrame( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ), "style-editor" );
