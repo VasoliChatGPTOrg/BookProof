@@ -74,13 +74,12 @@ public sealed partial class StudioWindow
         RegisterPrintCommands();
         RegisterAutomationCommands();
         RegisterPresentationCommands();
-        _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
+        DesignCommands.Register( _commandRouter );
         RegisterBookmarkCommands();
         Activation.Register( _commandRouter, RevisionUnavailable, PanelUnavailable );
-        RegisterColorCommands();
     }
 
-    private string? ContextUnavailable( StudioRibbonTab tab ) => TabHeader.ContextAvailable( tab ) ? null : UiText.SelectMatchingDocumentObject;
+    private string? ContextUnavailable( StudioRibbonTab tab ) => TabHeader.ContextAvailable( tab ) ? null : ControlsText.SelectMatchingDocumentObject;
 
     private void UpdateRibbonAvailability()
     {
@@ -89,7 +88,6 @@ public sealed partial class StudioWindow
         LayoutPicker.Refresh();
         ShowCommandToggle( "proof-live", State.Proofing.Live );
         ShowCommandToggle( "small-caps", FontControls.SmallCapsShown );
-        ShowInspectorTableActions();
         _ribbonChoices.Refresh();
         ReadingControls.ShowReadingToggles();
         var count = Session.Buffers.Count( b => b.Modified );

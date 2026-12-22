@@ -7,6 +7,8 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
     Func<string?> sectionUnavailable, Func<string, string> text )
 {
     public const string Ligatures = "cleanup-ligatures";
+    public const string MixedScripts = "cleanup-mixed";
+    public const string RepeatedPassages = "cleanup-repeated";
     public const string Ocr = "proof-ocr";
     private const string Spelling = "proof-spelling";
     private const string Grammar = "proof-grammar";
@@ -28,8 +30,8 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
         ( Check, "RibbonCheck", "spelling" )
     ];
 
-    public void Register<T>( CommandRegistry<T> router, Func<string, Task> run, Func<Task> inspectOcr, Func<Task> previewLigatures )
-        where T : ICommandDeclaration
+    public void Register<T>( CommandRegistry<T> router, Func<string, Task> run, Func<Task> inspectOcr, Func<Task> previewLigatures,
+        Func<Task> findMixedScripts, Func<Task> findRepeatedPassages ) where T : ICommandDeclaration
     {
         router.Register( Check, () => run( Check ), ScopeUnavailable );
         router.Register( Spelling, () => run( Spelling ), ScopeUnavailable );
@@ -37,6 +39,8 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
         router.Register( Typography, () => run( Typography ), ScopeUnavailable );
         router.Register( Ocr, inspectOcr, OcrUnavailable );
         router.Register( Ligatures, previewLigatures, ScopeUnavailable );
+        router.Register( MixedScripts, findMixedScripts, sectionUnavailable );
+        router.Register( RepeatedPassages, findRepeatedPassages, sectionUnavailable );
     }
 
     private string? OcrUnavailable() => ScopeUnavailable() ??

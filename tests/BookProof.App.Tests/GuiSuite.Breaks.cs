@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
             Execute( studio, "insert-thematic-break" );
             Check( buffer.Draft.Contains( "<p id='first' class='prose'>Before break</p><hr/><p class='prose'> after.</p>", StringComparison.Ordinal )
-                && studio.GlobalStatus.Text == UiText.ThematicBreakInserted && Preserved( studio.Session.Project.After!, baseline ),
+                && studio.GlobalStatus.Text == RichContentText.ThematicBreakInserted && Preserved( studio.Session.Project.After!, baseline ),
                 "The thematic break did not split the paragraph in the draft: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the split and the break together: " + buffer.Draft );
@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRomanBooks();
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "OCR", 0 );
-            Check( studio.SearchCommandsFor( "page-from-pdf" ).Single( match => match.Id == "page-from-pdf" ).DisabledReason == UiText.PageFromPdfRequiresScan, "The command was offered without a scan" );
+            Check( studio.SearchCommandsFor( "page-from-pdf" ).Single( match => match.Id == "page-from-pdf" ).DisabledReason == RichContentText.PageFromPdfRequiresScan, "The command was offered without a scan" );
             AnchorRomanPdfPage( studio );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var draft = buffer.Draft;
@@ -149,10 +149,10 @@ internal sealed partial class GuiSuite
             var inserted = buffer.Draft;
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "OCR", 0 );
             Execute( studio, "page-from-pdf" );
-            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PdfPageLabelAmbiguous, 2 ) ), "An ambiguous PDF page invented a label: " + studio.GlobalStatus.Text );
+            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( RichContentText.PdfPageLabelAmbiguous, 2 ) ), "An ambiguous PDF page invented a label: " + studio.GlobalStatus.Text );
             UnmapRomanPdfPages( studio );
             Execute( studio, "page-from-pdf" );
-            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PdfPageHasNoPrintedLabel, 2 ) ), "An unmapped PDF page invented a label: " + studio.GlobalStatus.Text );
+            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( RichContentText.PdfPageHasNoPrintedLabel, 2 ) ), "An unmapped PDF page invented a label: " + studio.GlobalStatus.Text );
             Check( draft != inserted, "The approved marker was not kept" );
         } );
 

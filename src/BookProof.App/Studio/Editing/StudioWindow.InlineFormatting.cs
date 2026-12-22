@@ -6,12 +6,11 @@ public sealed partial class StudioWindow
 
     private CharacterFormatting Characters => field ??= new( FormattingAdapter );
 
-    private string? InlineFormattingUnavailable() => Characters.Commands.RangeUnavailable();
+    private string? InlineFormattingUnavailable() => Characters.RangeUnavailable();
 
     private void RegisterInlineFormattingCommands()
     {
         ContentControlsChanged += Characters.ShowScripts;
-        var formatting = Characters.Commands;
-        formatting.Register( _commandRouter, Characters.Actions );
+        Characters.Register( _commandRouter );
     }
 }

@@ -5,67 +5,57 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite
 {
-    // #646, #471 and #632. Formatting owns the nine inline handlers and their availability. Their behavior comes
+    // #646, #471 and #632. Formatting owns the nine inline handlers, the colors (#218) and their availability. Their behavior comes
     // from the original inline commands (#240, #241) and the format painter, which the GUI suite still exercises.
     [ Fact( DisplayName = "Inline formatting maps each toggle to its format and orders the range, position and painter refusals" ) ]
     public async Task InlineMapping()
     {
-        var selected = false;
-        var copied = false;
-        string? editing = null;
-        string? position = null;
-        Speak( "en" );
-        ( string Id, InlineFormat Format )? toggled = null;
-        string? action = null;
-        InlineFormattingCommands commands = new( () => editing, () => position, () => selected, () => copied );
+        using var host = await CharacterHost.OpenAsync( "<p>Alpha beta</p>" );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        router.RegisterContentGroup( () => new CharacterFormatting( host ).Register( router ) );
         ( string Id, InlineFormat Format )[] toggles = [ ( "bold", InlineFormat.Bold ),
             ( "italic", InlineFormat.Italic ),
             ( "underline", InlineFormat.Underline ),
             ( "strikethrough", InlineFormat.Strikethrough ),
             ( "script-super", InlineFormat.Superscript ),
             ( "script-sub", InlineFormat.Subscript ) ];
-        InlineFormattingActions actions = new( ( id, format ) =>
-        {
-            toggled = ( id, format );
-            return Task.CompletedTask;
-        },
-            () => Record( "clear" ),
-            () => Record( "copy" ),
-            () => Record( "apply" ) );
-        router.RegisterContentGroup( () => commands.Register( router, actions ) );
-        Assert.True( router.ContentChangeCommands.SequenceEqual( [ .. toggles.Select( toggle => toggle.Id ), "clear-formatting", "copy-formatting", "apply-formatting" ] ) );
-        Assert.True( InlineFormattingCommands.ToggleIds.SequenceEqual( toggles.Select( toggle => toggle.Id ) ) );
-        Assert.True( InlineFormattingCommands.CharacterIds.SequenceEqual( [ "clear-formatting", "copy-formatting", "apply-formatting" ] ) );
+        string[] ids = [ .. toggles.Select( toggle => toggle.Id ) ];
+        string[] characters = [ "clear-formatting", "copy-formatting", "apply-formatting" ];
+        string[] colors = [ "color-default", "custom-text-color", "custom-highlight" ];
+        Assert.Equal( [ .. ids, .. characters, .. colors ], router.ContentChangeCommands );
+        Assert.Equal( ids, InlineFormattingCommands.ToggleIds );
+        Assert.Equal( characters, InlineFormattingCommands.CharacterIds );
         Assert.True( InlineFormattingCommands.Shortcut( "bold" ) == ConsoleKey.B && InlineFormattingCommands.Shortcut( "italic" ) == ConsoleKey.I );
         Assert.True( InlineFormattingCommands.Shortcut( "underline" ) == ConsoleKey.U && InlineFormattingCommands.Shortcut( "strikethrough" ) is null );
-        // A caret refuses the toggles and clearing. Copying follows only the content position.
-        Assert.True( await router.ExecuteAsync( "bold" ) == English( nameof( FormattingText.SelectTextForInlineFormatting ) ) && toggled is null );
-        Assert.True( router.Unavailable( "clear-formatting" ) == English( nameof( FormattingText.SelectTextForInlineFormatting ) ) );
-        Assert.True( await router.ExecuteAsync( "copy-formatting" ) is null && action == "copy" );
-        position = "no position";
-        Assert.True( router.Unavailable( "copy-formatting" ) == position );
+
+        // A caret refuses the formats, the colors and clearing. Copying follows only the content position.
+        string[] formats = [ .. ids, "clear-formatting", "text-color:#112233", "highlight:#445566", .. colors ];
+        host.PlaceCaret( "Alpha" );
+        Speak( "en" );
+        Assert.Equal( English( nameof( FormattingText.SelectTextForInlineFormatting ) ), await router.ExecuteAsync( "bold" ) );
+        Assert.False( host.Buffer.Modified );
+        Assert.All( formats, id => Assert.Equal( English( nameof( FormattingText.SelectTextForInlineFormatting ) ), router.Unavailable( id ) ) );
+        host.PositionRefusal = "no position";
+        Assert.Equal( "no position", router.Unavailable( "copy-formatting" ) );
+        host.PositionRefusal = null;
+
         // The painter asks for a captured format before it reports the missing range.
         Speak( "sr-Latn" );
-        Assert.True( router.Unavailable( "apply-formatting" ) == Serbian( nameof( FormattingText.CopyInlineFormattingFirst ) ) );
-        copied = true;
-        Assert.True( router.Unavailable( "apply-formatting" ) == Serbian( nameof( FormattingText.SelectTextForInlineFormatting ) ) );
-        editing = "read-only";
-        Assert.True( toggles.All( toggle => router.Unavailable( toggle.Id ) == editing ) && router.Unavailable( "apply-formatting" ) == editing );
-        editing = null;
-        selected = true;
-        foreach ( var toggle in toggles )
+        Assert.Equal( Serbian( nameof( FormattingText.CopyInlineFormattingFirst ) ), router.Unavailable( "apply-formatting" ) );
+        Assert.Null( await router.ExecuteAsync( "copy-formatting" ) );
+        Assert.Equal( Serbian( nameof( FormattingText.SelectTextForInlineFormatting ) ), router.Unavailable( "apply-formatting" ) );
+        host.Refusal = "read-only";
+        Assert.All( [ .. formats, "apply-formatting" ], id => Assert.Equal( "read-only", router.Unavailable( id ) ) );
+        host.Refusal = null;
+        foreach ( var ( id, format ) in toggles )
         {
-            Assert.True( await router.ExecuteAsync( toggle.Id ) is null && toggled == toggle );
-        }
-
-        Assert.True( await router.ExecuteAsync( "clear-formatting" ) is null && action == "clear" );
-        Assert.True( await router.ExecuteAsync( "apply-formatting" ) is null && action == "apply" );
-        return;
-        Task Record( string id )
-        {
-            action = id;
-            return Task.CompletedTask;
+            host.Select( "beta" );
+            var draft = host.Buffer.Draft;
+            var start = OffsetOf( draft, "beta" );
+            var expected = SourceInlineFormatting.Toggle( draft, start, start + "beta".Length, format, ct: TestContext.Current.CancellationToken ).Text;
+            Assert.Null( await router.ExecuteAsync( id ) );
+            Assert.NotEqual( draft, expected );
+            Assert.Equal( expected, host.Buffer.Draft );
         }
     }
 }

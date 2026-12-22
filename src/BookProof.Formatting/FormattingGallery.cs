@@ -285,9 +285,9 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
             GallerySection( panel, FormattingText.RibbonBookDesigns, GalleryColumns, themes.Select( theme => DesignCard( theme, flyout ) ) );
             return GalleryWithActions( panel,
                 flyout,
-                ( "new-book-design", FormattingText.CreateBookDesign, "plus" ),
-                ( "import-book-design", FormattingText.BrowseForThemes, "folder" ),
-                ( "export-book-design", FormattingText.SaveDesignAsTheme, "save" ) );
+                ( BookDesignCommands.New, FormattingText.CreateBookDesign, "plus" ),
+                ( BookDesignCommands.Import, FormattingText.BrowseForThemes, "folder" ),
+                ( BookDesignCommands.Export, FormattingText.SaveDesignAsTheme, "save" ) );
         },
             ClearPreview );
     }
@@ -310,7 +310,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
                 }
             }
         };
-        var button = GalleryAction( "apply-design:" + theme.Id, name, Column( sample, Text( name ) ), flyout );
+        var button = GalleryAction( BookDesignCommands.ApplyPrefix + theme.Id, name, Column( sample, Text( name ) ), flyout );
         button.IsEnabled = host.CanChangeDesign;
         button.Classes.Add( StudioClasses.DesignCard );
         button.Classes.Set( StudioClasses.Selected, current );
@@ -320,7 +320,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
             var item = new MenuItem
             {
                 Header = label,
-                IsEnabled = host.CanChangeDesign && ( id != "delete-book-design" || !BookThemes.IsPreset( theme ) )
+                IsEnabled = host.CanChangeDesign && ( id != BookDesignCommands.Delete || !BookThemes.IsPreset( theme ) )
             };
             item.Click += ( _, _ ) => events.Start( async () =>
             {
@@ -353,7 +353,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
         }
     }
 
-    public Button BookColorsGallery( string commandPrefix )
+    public Button BookColorsGallery()
     {
         var list = new StackPanel();
         var flyout = new Flyout
@@ -368,7 +368,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
             {
                 Background = Brush.Parse( color ), Classes = { StudioClasses.PaletteSample }
             } ) ] );
-            var button = GalleryAction( commandPrefix + preset.Key, title, Row( Text( title ), swatches ), flyout );
+            var button = GalleryAction( BookDesignCommands.ColorsPrefix + preset.Key, title, Row( Text( title ), swatches ), flyout );
             PreviewOn( button,
                 () =>
             {
@@ -391,8 +391,8 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
             } );
             list.Children.Add( button );
         }
-        list.Children.Add( GalleryAction( "edit-book-palette", FormattingText.RibbonCustomizeColors, null, flyout ) );
-        list.Children.Add( GalleryAction( "use-design-colors", FormattingText.RibbonUseDesignColors, null, flyout ) );
+        list.Children.Add( GalleryAction( BookDesignCommands.Palette, FormattingText.RibbonCustomizeColors, null, flyout ) );
+        list.Children.Add( GalleryAction( BookDesignCommands.DesignColors, FormattingText.RibbonUseDesignColors, null, flyout ) );
         flyout.Opening += ( _, _ ) =>
         {
             foreach ( var button in list.Children.OfType<Button>() )

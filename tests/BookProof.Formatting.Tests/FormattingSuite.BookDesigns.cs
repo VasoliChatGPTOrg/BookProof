@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;
@@ -54,6 +55,68 @@ public sealed partial class FormattingSuite
         var library = await LibraryAsync();
         var dialogs = new DesignDialogs();
         return new( library.Session, library.Host, dialogs, new( library.Host, dialogs ) );
+    }
+
+    // #646 and #581, with the commands of #239 (8891740c6), #255 to #261. The module registers its designs and colors, and their
+    // availability follows the book and the design selected in the gallery.
+    [ Fact( DisplayName = "The design commands need a revision, protect built-in designs and act on the design they name" ) ]
+    public async Task DesignCommands()
+    {
+        string[] ids = [ "edit-book-palette", "custom-book-colors", "book-colors", "use-design-colors", "apply-book-design", "delete-book-design",
+            "new-book-design", "edit-book-design", "duplicate-book-design", "export-book-design", "restore-book-design", "import-book-design",
+            "rename-book-design", "preview-book-design" ];
+        var designs = await DesignsAsync();
+        var ( commands, router ) = Registered( designs.Workflows, designs.Host );
+        Assert.Equal( ids, commands.Ids );
+        Refuses( FormattingText.BuiltinBookThemesAreReadOnly, "delete-book-design", "rename-book-design" );
+        Refuses( FormattingText.TheBookHasNoOwnPalette, "use-design-colors" );
+        Refuses( FormattingText.TheBookHasNoOriginalDesign, "restore-book-design" );
+        Refuses( null, [ .. ids.Except( [ "delete-book-design", "rename-book-design", "use-design-colors", "restore-book-design" ] ) ] );
+
+        var design = BookThemes.Presets[ 2 ];
+        var palette = BookColorPresets.All[ 1 ];
+        await Run( "apply-design:" + design.Id );
+        Assert.True( designs.Host.CandidateDesign == design.Id && designs.LastReport == FormattingText.BookThemeApplied );
+        await Run( "book-colors:" + palette.Key );
+        Assert.Equal( palette.Colors, BookPalette.Read( designs.Book )!.Colors );
+        await Run( "use-design-colors" );
+        Assert.Null( BookPalette.Read( designs.Book ) );
+        await Run( "restore-book-design" );
+        Assert.Equal( FormattingText.OriginalBookDesignRestored, designs.LastReport );
+
+        designs.Dialogs.Define = ( initial, _ ) => initial with
+        {
+            Name = "House style"
+        };
+        await Run( "new-book-design" );
+        var saved = BookThemes.Catalog( designs.Book ).Single( theme => theme.Name == "House style" );
+        Refuses( null, "delete-book-design", "rename-book-design" );
+        designs.Dialogs.Define = ( _, _ ) => null;
+        await Run( "edit-book-design" );
+        Assert.True( designs.Dialogs.Offered is ( { } edited, false ) && edited.Id == saved.Id );
+        await Run( "duplicate-book-design" );
+        Assert.True( designs.Dialogs.Offered is ( { } copied, true ) && copied.Id != saved.Id );
+        await Run( "preview-book-design" );
+        Assert.Equal( saved.Id, Assert.Single( designs.Dialogs.Previewed ).Id );
+        await Run( "delete-book-design" );
+        Assert.True( designs.Find( saved.Id ) is null && designs.LastReport == FormattingText.BookThemeDeleted );
+
+        LibraryHost empty = new( new() );
+        ( _, router ) = Registered( new( empty, designs.Dialogs ), empty );
+        Refuses( empty.RevisionRequired, [ .. ids, "apply-design:" + design.Id, "book-colors:" + palette.Key ] );
+        return;
+
+        static ( BookDesignCommands Commands, CommandRegistry<ICommandDeclaration> Router ) Registered( BookDesignWorkflows workflows, LibraryHost host )
+        {
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            BookDesignCommands commands = new( workflows, host );
+            commands.Register( router );
+            return ( commands, router );
+        }
+
+        void Refuses( string? reason, params string[] refused ) => Assert.All( refused, id => Assert.Equal( reason, router.Unavailable( id ) ) );
+
+        async Task Run( string id ) => Assert.Null( await router.ExecuteAsync( id ) );
     }
 
     /// <summary>The text of the portable file a design is exported to.</summary>

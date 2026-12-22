@@ -98,7 +98,9 @@ public sealed partial class ProofingSuite
         List<ProofingSettings> runs = [];
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         ProofingScanCommands commands = new( () => current, () => kind, () => "selection", () => "section", key => "sr " + key );
-        commands.Register( router, Run, Unexpected, Unexpected );
+        commands.Register( router, Run, Unexpected, Unexpected, Unexpected, Unexpected );
+        Assert.Equal( "section", router.Unavailable( ProofingScanCommands.MixedScripts ) );
+        Assert.Equal( "section", router.Unavailable( ProofingScanCommands.RepeatedPassages ) );
         var ids = ProofingScanCommands.Cleanup.Concat( ProofingScanCommands.Providers ).Concat( ProofingScanCommands.Combined ).Select( entry => entry.Id ).ToArray();
         Assert.True( ids is [ "cleanup-ligatures", "proof-ocr", "proof-spelling", "proof-grammar", "proof-typography", "proof-check" ] );
         AssertUnavailable( router, ids, "sr WorkspaceNotIncluded", "proof-check-other" );

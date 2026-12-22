@@ -5,8 +5,6 @@ namespace Vipl.BookProof.SourceEditing;
 /// <summary>Suggests a language for the selected text and lists the languages that the revision declares.</summary>
 public sealed class SourceLanguageReview( ISourceDialogHost host )
 {
-    public const string Inventory = "book-languages";
-
     /// <summary>Marks the selected range with the detected language after the user confirms it.</summary>
     public Task DetectAsync() => host.ContentEdits.RunDialogAsync( SourceLanguageCommands.Detect,
         async ( context, work ) =>
@@ -35,7 +33,7 @@ public sealed class SourceLanguageReview( ISourceDialogHost host )
     public async Task ShowInventoryAsync( LatestOperation.Ticket work )
     {
         var session = host.Session;
-        if ( host.CommandRefused( Inventory ) || session.Project.After is not { } book )
+        if ( host.CommandRefused( SourceLanguageCommands.Inventory ) || session.Project.After is not { } book )
             return;
         var version = session.ChangeVersion;
         var sources = host.Selections.ReadRevision( book );

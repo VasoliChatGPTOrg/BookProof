@@ -307,7 +307,8 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
         } );
     }
 
-    // #176 and #646. Keep the inline selection guard and await the active language dialog.
+    // #176 and #646. Keep the inline selection guard and await the active language dialog. The language inventory (#239, 8891740c6) reads
+    // the whole revision, so it needs neither a selection nor the revision's pane.
     [ Fact( DisplayName = "Language detection follows the current selection and the editor waits for its own dialog" ) ]
     public async Task AwaitsLanguageDialog()
     {
@@ -328,6 +329,10 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
             view.Pdf = false;
             session.Workspace.ActiveSide = BookSide.Original;
             Assert.Equal( "sr SelectAWritableRevisionXHTMLResourceFirst", view.Router.Unavailable( "document-language" ) );
+            await view.Execute( "book-languages" );
+            Assert.Equal( "inventory", view.Languages.Last() );
+            session.RemoveBook( BookSide.Revision );
+            Assert.Equal( "sr OpenARevisionEPUBFirst", view.Router.Unavailable( "book-languages" ) );
         } );
     }
 
@@ -373,7 +378,11 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
             var view = scope.Find<SourceEditingSession>()!;
             Source = view;
             SourceLanguageCommands languages = new( () => view, () => Pdf, () => UsesCode, () => Paragraph, () => SelectionError, key => "sr " + key );
-            languages.Register( Router, () => Languages.Add( "menu" ), document => Language( document ? "document" : "element" ), () => Language( "detect" ) );
+            languages.Register( Router,
+                () => Languages.Add( "menu" ),
+                document => Language( document ? "document" : "element" ),
+                () => Language( "detect" ),
+                () => Language( "inventory" ) );
             SourceCompletionCommands completion = new( () => view, ( _, path ) => Visible && !Pdf && path == Path, key => "sr " + key );
             completion.Register( Router, () => Suggest( "suggest" ), Completion.Add, Suggest );
             SourceCommands commands = new( () => view, ( _, path ) => Visible && path == Path, () => Folds, key => "sr " + key );

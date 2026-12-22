@@ -43,7 +43,8 @@ public sealed partial class SourceEditingSuite
         Assert.Equal( 1, host.Refreshes );
     }
 
-    // #654. A confirmation belongs to the selection that opened it, even when the same document stays active.
+    // #654. A confirmation belongs to the selection that opened it, even when the same document stays active. What a removal asks
+    // is checked in RichContentSuite.ConfirmedRemoval (#646).
     [ Fact ]
     public async Task RejectsRemovalAfterSelectionMoves()
     {
@@ -51,24 +52,48 @@ public sealed partial class SourceEditingSuite
         using var host = new DesignSelectionHost( session );
         var edits = host.Edits;
         Assert.Null( edits.Unavailable( true, key => key ) );
-        List<string> prompts = [];
-        await edits.RemoveAsync( "delete",
-            "confirm",
-            "stale",
-            "done",
-            ( _, _, _, _ ) => throw new InvalidOperationException(),
-            null,
-            detail =>
+        await edits.RunAsync( "delete",
+            edit =>
         {
-            prompts.Add( detail );
+            Assert.True( edit.CanApply( "early" ) );
             view.Position = new( buffer.Side, Path, TextOffset: 2 );
-            return Task.FromResult( true );
+            Assert.False( edit.CanApply( "stale" ) );
+            return Task.CompletedTask;
         } );
-        Assert.Equal( "confirm", Assert.Single( prompts ) );
         Assert.Equal( "stale", host.Status );
         Assert.Equal( 0, host.Refreshes );
         session.Workspace.Editor = EditorView.Code;
         Assert.Equal( "SelectWritableRevisionXHTMLInCodeOrSplitFirst", edits.Unavailable( true, key => key ) );
+    }
+
+    // #646 and #648. An edit is adopted only by the window, the command and the draft that it was started in. Moved from RichContentSuite
+    // (RevisionOwnership and PreparedListEdit), where a prepared table or list change had an owner of its own (6eec3d85).
+    [ Fact( DisplayName = "An edit belongs to the captured revision and cannot be adopted by a successor window" ) ]
+    public async Task EditOwnership()
+    {
+        var ( session, buffer, _ ) = await DesignSelectionAsync();
+        var source = buffer.Draft;
+        using var second = new DesignSelectionHost( session );
+        var first = new DesignSelectionHost( session );
+        await first.Edits.RunAsync( "first",
+            old => second.Edits.RunAsync( "second",
+                async current =>
+        {
+            Assert.True( old.IsCurrent && current.IsCurrent && current.Text == source );
+            first.Dispose();
+            Assert.True( !old.IsCurrent && current.IsCurrent );
+            Assert.False( await old.TransformAsync( Change, "changed" ) );
+            Assert.True( buffer.Draft == source && !session.CanUndo );
+            session.UpdateDraft( buffer, source.Replace( "After", "Later", StringComparison.Ordinal ) );
+            Assert.False( current.IsCurrent );
+            Assert.False( await current.TransformAsync( Change, "changed" ) );
+            Assert.Null( second.Status );
+        } ) );
+        Assert.Contains( "Later", buffer.Draft, StringComparison.Ordinal );
+        Assert.False( session.CanUndo );
+        return;
+
+        static SourceStructureResult Change( string text, int anchor, int active, CancellationToken cancellation ) => new( text + "<!-- changed -->", anchor, active );
     }
 
     // #654. A viewport update while a dialog has focus must not steal a backwards Design selection.

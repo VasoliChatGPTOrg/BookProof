@@ -20,7 +20,7 @@ public sealed class StyleOptimizationOptionsDialog : DialogView
             } : [],
             .. currentAvailable ? new[]
             {
-                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.CurrentHtml, FormattingText.OptimizationCurrentHtml )
+                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.CurrentHtml, ControlsText.OptimizationCurrentHtml )
             } : [],
             new( StyleOptimizationScope.EntireEpub, FormattingText.OptimizationEntireEpub )
         ];

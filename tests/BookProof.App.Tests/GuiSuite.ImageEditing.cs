@@ -128,7 +128,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Before", 2 );
         Execute( studio, "image-align" );
-        Check( studio.GlobalStatus.Text == UiText.SelectMatchingDocumentObject );
+        Check( studio.GlobalStatus.Text == ControlsText.SelectMatchingDocumentObject );
         foreach ( var ( marker, id, property, value ) in new[]
         {
             ( "original-image", "diagram", CssProperties.MarginLeft, "auto" ),
@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Images</title></head><body>"
             + "<p id='lead'>Before<img alt='Keep context' src='diagram.png'/>after</p></body></html>";
-        CheckContentRemovalConfirmation( source, "Keep context", "image-remove", "StudioRemoveImageDialog", UiText.RibbonRemoveImage, "Beforeafter" );
+        CheckContentRemovalConfirmation( source, "Keep context", "image-remove", "StudioRemoveImageDialog", RichContentText.RibbonRemoveImage, "Beforeafter" );
     }
 
     private void CheckContentRemovalConfirmation( string source, string marker, string id, string dialogName, string confirm, string remaining )

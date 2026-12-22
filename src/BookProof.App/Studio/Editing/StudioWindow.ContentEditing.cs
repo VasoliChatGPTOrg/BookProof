@@ -32,16 +32,13 @@ public sealed partial class StudioWindow : IContentCommandHost
         RegisterInlineFormattingCommands();
         RegisterFontCommands();
         RegisterParagraphCommands();
-        RegisterFormatCommands();
         RegisterClipboardCommands();
-        RegisterTypographyCommands();
+        new TypographyCommands( FormattingAdapter ).Register( _commandRouter );
+        RegisterProofingCommands();
         RegisterContentCommands();
         RegisterInkCommands();
-        RegisterListCommands();
-        RegisterLinkCommands();
-        RegisterImageCommands();
+        RegisterRichContentCommands();
         RegisterAttributeCommands();
-        RegisterTableCommands();
     }
 
     private void UpdateContentCommands()
@@ -85,27 +82,6 @@ public sealed partial class StudioWindow : IContentCommandHost
 
     private static ContentCommandScope ContentScope( SourceBuffer buffer ) =>
         buffer.ReadOnly ? ContentCommandScope.ReadOnly : ContentCommandScope.Writable;
-
-    /// <summary>Confirms and commits a removal at the content selection; <paramref name="describe"/> may replace the message with a preview of the target.</summary>
-    private Task RemoveContentAsync( string command,
-        string name,
-        string title,
-        string message,
-        string stale,
-        string status,
-        SourceRemoval remove,
-        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) =>
-        ContentEdits.RemoveAsync( command,
-            message,
-            stale,
-            status,
-            remove,
-            describe,
-            async detail =>
-        {
-            var dialog = new DialogViewWindow( new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) ) );
-            return await dialog.ShowDialog<ConfirmationChoice>( this ) == ConfirmationChoice.Discard;
-        } );
 
     private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
         StyleInspector.StyleSelection = Selections.SetResult( buffer, result, Linked.SourceLocation );

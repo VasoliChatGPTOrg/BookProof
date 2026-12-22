@@ -186,8 +186,10 @@
     },
     "TypographyCommand": {
       "sources": [
-        "BookProof.Formatting/TypographyCommands.cs"
+        "BookProof.Formatting/TypographyCommands.cs",
+        "BookProof.Formatting/Typography/TypographyWorkflows.cs"
       ],
+      "allowAdditional": true,
       "required": [
         "InsertNonbreakingSpace",
         "InsertSoftHyphen",
@@ -207,8 +209,10 @@
     },
     "InlineFormatting": {
       "sources": [
-        "BookProof.Formatting/InlineFormattingCommands.cs"
+        "BookProof.Formatting/InlineFormattingCommands.cs",
+        "BookProof.Formatting/Characters/CharacterFormatting.cs"
       ],
+      "allowAdditional": true,
       "required": [
         "ApplyCopiedInlineFormatting",
         "Bold",
@@ -590,7 +594,6 @@
       ],
       "required": [
         "InsertOrEditPageMarker",
-        "PageFromPdfRequiresScan",
         "RibbonAnchor",
         "RibbonAutoIncrementPrintedPage",
         "RibbonThematicBreak",
@@ -629,8 +632,7 @@
         "InsertOrEditImage",
         "InsertOrEditLink",
         "RibbonCrossReference",
-        "RibbonImageAlignment",
-        "SelectMatchingDocumentObject"
+        "RibbonImageAlignment"
       ]
     },
     "StyleCommand": {
@@ -656,8 +658,7 @@
         "BulletedList",
         "IndentListItems",
         "NumberedList",
-        "OutdentListItems",
-        "WorkspaceNotIncluded"
+        "OutdentListItems"
       ]
     },
     "TableCommand": {
@@ -675,10 +676,8 @@
         "InsertOrEditTable",
         "RibbonMergeCells",
         "RibbonSplitCell",
-        "SelectMatchingDocumentObject",
         "ToggleTableHeaderColumn",
-        "ToggleTableHeaderRow",
-        "WorkspaceNotIncluded"
+        "ToggleTableHeaderRow"
       ]
     },
     "ProofingCorrection": {
