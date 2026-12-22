@@ -7,12 +7,12 @@ public sealed partial class EpubStructureEditor<TOwner>
     private const string NewDocumentName = "new-document.xhtml";
     private const int MaximumSectionNameNumber = 1000;
 
-    /// <summary>Changes the selected file or the reading order as one Undo step; an added document opens.</summary>
-    public async Task ChangeFileAsync( EpubFileAction action )
+    /// <summary>Changes a file or the reading order as one Undo step; an added document opens.</summary>
+    public async Task ChangeFileAsync( EpubFileAction action, Func<string?> file )
     {
         if ( host.Files is not { } files )
             return;
-        var changed = await ApplyToFilesAsync( () => files.ChangeAsync( action, host.SelectedFile, ChooseFileNameAsync ) );
+        var changed = await ApplyToFilesAsync( () => files.ChangeAsync( action, file, ChooseFileNameAsync ) );
         if ( changed is null || !ReferenceEquals( files, host.Files ) )
             return;
         var path = changed.Path;
@@ -29,6 +29,7 @@ public sealed partial class EpubStructureEditor<TOwner>
             EpubFileAction.Rename => ControlsText.Format( EpubStructureText.FileRenamed, changed.Previous!, path ),
             EpubFileAction.Remove => ControlsText.Format( EpubStructureText.FileRemoved, path ),
             EpubFileAction.MoveUp or EpubFileAction.MoveDown => ControlsText.Format( EpubStructureText.DocumentMoved, path ),
+            EpubFileAction.MergeNext => ControlsText.Format( EpubStructureText.DocumentsMerged, changed.Previous!, path ),
             _ => throw new ArgumentOutOfRangeException( nameof( action ) )
         };
     }
@@ -38,25 +39,53 @@ public sealed partial class EpubStructureEditor<TOwner>
     /// The caret and source are checked again after the name is chosen; the split and link updates are one Undo step.
     /// </summary>
     public Task InsertSectionBreakAsync() => host.RunAtSelectionAsync( EpubFileCommands.SectionBreak,
-        async edit =>
+        edit => SplitAsync( new( edit.Buffer.Path, edit.Text, Math.Max( edit.Anchor, edit.Active ) ),
+            EpubStructureText.SectionBreakHeading,
+            () => edit.CanApply( EpubStructureText.SectionBreakTargetChanged ),
+            edit.Cancellation ) );
+
+    /// <summary>Splits a document before one of its blocks, as the section break does at the caret.</summary>
+    public Task SplitAsync( StructurePlace boundary ) => SplitAsync( boundary, EpubStructureText.SplitBeforeBlockHeading, () => !host.Closed, CancellationToken.None );
+
+    private async Task SplitAsync( StructurePlace boundary, string heading, Func<bool> canApply, CancellationToken cancellation )
     {
-        var path = edit.Buffer.Path;
-        var resources = edit.Book.Resources;
+        var ( session, path ) = ( Session, boundary.Path );
+        var resources = session.Project.After!.Resources;
         var extension = Path.GetExtension( path );
         var stem = Path.GetFileNameWithoutExtension( path );
         var suggested = Enumerable.Range( 2, MaximumSectionNameNumber )
             .Select( number => $"{stem}-{number}{extension}" )
             .First( name => !resources.ContainsKey( BookFiles.Folder( path ) + name ) );
-        var choice = await host.Dialogs.FileNameAsync( host.Owner, new( ControlsText.Format( EpubStructureText.SectionBreakHeading, path ), suggested ) );
-        if ( choice is null || !edit.CanApply( EpubStructureText.SectionBreakTargetChanged ) )
+        var choice = await host.Dialogs.FileNameAsync( host.Owner, new( ControlsText.Format( heading, path ), suggested ) );
+        if ( choice is null || !canApply() || !ReferenceEquals( session, Session ) )
             return;
-        var caret = Math.Max( edit.Anchor, edit.Active );
-        if ( await ApplyToFilesAsync( () => edit.Session.SplitDocumentAsync( path, edit.Text, caret, choice.Name, edit.Cancellation ) ) is not { } created )
+        if ( await ApplyToFilesAsync( () => session.SplitDocumentAsync( path, boundary.Source, boundary.Offset, choice.Name, cancellation ) ) is not { } created )
             return;
         host.SelectDocument( created );
         await host.RefreshAfterStructureChangeAsync();
         host.Status = ControlsText.Format( EpubStructureText.SectionBreakInserted, path, created );
-    } );
+    }
+
+    /// <summary>Moves the blocks that the selection touches to the end of the document before theirs or to the start of the one after it.</summary>
+    public Task MoveSelectedBlocksAsync( int direction ) => host.RunAtSelectionAsync( direction < 0 ? EpubFileCommands.BlocksToPrevious : EpubFileCommands.BlocksToNext,
+        edit => MoveBlocksAsync( new( edit.Buffer.Path, edit.Text, edit.Anchor ), edit.Active, direction, edit.Cancellation ) );
+
+    public Task MoveBlocksAsync( StructurePlace from, int to, int direction ) => MoveBlocksAsync( from, to, direction, CancellationToken.None );
+
+    /// <summary>The document that the blocks came to opens at them. The change is one Undo step.</summary>
+    private async Task MoveBlocksAsync( StructurePlace from, int to, int direction, CancellationToken cancellation )
+    {
+        var session = Session;
+        if ( await ApplyToFilesAsync( () => session.MoveBlocksAsync( from.Path, from.Source, from.Offset, to, direction, cancellation ) ) is not { } move )
+            return;
+        host.SelectDocument( move.To.Path );
+        await host.RefreshAfterStructureChangeAsync();
+        await host.OpenAsync( new( BookSide.Revision, move.To.Path )
+        {
+            SourceOffset = move.To.Start
+        } );
+        host.Status = ControlsText.Format( EpubStructureText.BlocksMoved, move.To.Path );
+    }
 
     private async Task<( string Name, string? Title )?> ChooseFileNameAsync( string? original )
     {

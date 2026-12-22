@@ -85,6 +85,21 @@ public sealed partial class EditingSession
             ct );
     }
 
+    /// <summary>
+    /// The revision as it reads with its drafts, for a view of what the book holds (#463). An invalid draft leaves the text that was valid before
+    /// it. The result shares what no draft changes with the revision, so it is only read and never edited.
+    /// </summary>
+    /// <exception cref="BookOperationRefusedException">No revision is open.</exception>
+    /// <exception cref="InvalidDataException">A draft of the package names no readable document.</exception>
+    public Task<Book> ReadRevisionAsync( CancellationToken ct = default )
+    {
+        ct.ThrowIfCancellationRequested();
+        var revision = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
+        var drafts = Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } )
+            .ToImmutableDictionary( buffer => buffer.Path, buffer => buffer.ValidPreview, StringComparer.Ordinal );
+        return drafts.IsEmpty ? Task.FromResult( revision ) : Task.Run( () => revision.ReadWithAsync( drafts, ct ), ct );
+    }
+
     private static async Task<Book> StageRevisionDraftsAsync( BookSnapshot snapshot, ImmutableArray<TextResourceEdit> edits,
         ValidationProfile profile, CancellationToken ct )
     {

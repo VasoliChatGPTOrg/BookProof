@@ -27,6 +27,9 @@
   <data name="ApplyTableOfContents" xml:space="preserve">
     <value>Apply contents</value>
   </data>
+  <data name="BlocksMoved" xml:space="preserve">
+    <value>Moved the content to {0} with its links. Undo moves it back.</value>
+  </data>
   <data name="BookCoverHelp" xml:space="preserve">
     <value>The chosen image gets the EPUB cover property; its other uses in the text and its bytes stay unchanged.</value>
   </data>
@@ -72,6 +75,9 @@
   <data name="DocumentTitle" xml:space="preserve">
     <value>Title</value>
   </data>
+  <data name="DocumentsMerged" xml:space="preserve">
+    <value>Added the content of {0} to the end of {1}, and every link to it follows. Undo separates them again.</value>
+  </data>
   <data name="EditTableOfContents" xml:space="preserve">
     <value>Edit the table of contents</value>
   </data>
@@ -102,6 +108,12 @@
   <data name="ManifestSummary" xml:space="preserve">
     <value>{0} items; {1} with problems.</value>
   </data>
+  <data name="MergeTheSelectedDocumentWithTheNext" xml:space="preserve">
+    <value>Merge the selected document with the next one</value>
+  </data>
+  <data name="MergeWithNextDocument" xml:space="preserve">
+    <value>Merge with the next document</value>
+  </data>
   <data name="MetadataAuthor" xml:space="preserve">
     <value>Author</value>
   </data>
@@ -120,11 +132,23 @@
   <data name="MetadataTitle" xml:space="preserve">
     <value>Title</value>
   </data>
+  <data name="MoveBlocksToNextDocument" xml:space="preserve">
+    <value>Move to the next document</value>
+  </data>
+  <data name="MoveBlocksToPreviousDocument" xml:space="preserve">
+    <value>Move to the previous document</value>
+  </data>
   <data name="MoveContentsEntryDown" xml:space="preserve">
     <value>Move down</value>
   </data>
   <data name="MoveContentsEntryUp" xml:space="preserve">
     <value>Move up</value>
+  </data>
+  <data name="MoveTheSelectedBlocksToTheNextDocument" xml:space="preserve">
+    <value>Move the selected blocks to the next document</value>
+  </data>
+  <data name="MoveTheSelectedBlocksToThePreviousDocument" xml:space="preserve">
+    <value>Move the selected blocks to the previous document</value>
   </data>
   <data name="OtherMetadata" xml:space="preserve">
     <value>Other metadata</value>
@@ -161,6 +185,51 @@
   </data>
   <data name="RibbonPageList" xml:space="preserve">
     <value>Page list</value>
+  </data>
+  <data name="SplitBeforeBlock" xml:space="preserve">
+    <value>Split before this block</value>
+  </data>
+  <data name="SplitBeforeBlockHeading" xml:space="preserve">
+    <value>Split {0} before the chosen block into a new document</value>
+  </data>
+  <data name="StructureBlocks" xml:space="preserve">
+    <value>Blocks of the document</value>
+  </data>
+  <data name="StructureBrokenLinks" xml:space="preserve">
+    <value>broken links: {0}</value>
+  </data>
+  <data name="StructureDraftInvalid" xml:space="preserve">
+    <value>The draft of {0} has an error. Its last valid text is shown.</value>
+  </data>
+  <data name="StructureDraftOfPackage" xml:space="preserve">
+    <value>The draft of the package cannot be read, so the applied structure is shown: {0}</value>
+  </data>
+  <data name="StructureLanguage" xml:space="preserve">
+    <value>language {0}</value>
+  </data>
+  <data name="StructureLinkFrom" xml:space="preserve">
+    <value>{0} in {1}</value>
+  </data>
+  <data name="StructureLinks" xml:space="preserve">
+    <value>Links of the file</value>
+  </data>
+  <data name="StructureNextProblem" xml:space="preserve">
+    <value>Next problem</value>
+  </data>
+  <data name="StructureNoBlocks" xml:space="preserve">
+    <value>Choose a document to see its blocks.</value>
+  </data>
+  <data name="StructureNoContents" xml:space="preserve">
+    <value>The book has no table of contents.</value>
+  </data>
+  <data name="StructureNoLinks" xml:space="preserve">
+    <value>No link connects this file with another one.</value>
+  </data>
+  <data name="StructureNotLinear" xml:space="preserve">
+    <value>outside the linear reading order</value>
+  </data>
+  <data name="StructureOpened" xml:space="preserve">
+    <value>Opened {0}.</value>
   </data>
   <data name="StructureOverviewCommandTitle" xml:space="preserve">
     <value>Structure overview</value>
@@ -203,6 +272,24 @@
   </data>
   <data name="StructureOverviewSummary" xml:space="preserve">
     <value>Contents entries: {0}; spine items: {1}; manifest items: {2}; broken references: {3}.</value>
+  </data>
+  <data name="StructurePane" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="StructurePlaceChanged" xml:space="preserve">
+    <value>{0} has changed since it was read, so nothing was opened.</value>
+  </data>
+  <data name="StructureReading" xml:space="preserve">
+    <value>Reading the structure of the book…</value>
+  </data>
+  <data name="StructureTitle" xml:space="preserve">
+    <value>title “{0}”</value>
+  </data>
+  <data name="StructureUsedBy" xml:space="preserve">
+    <value>Used by {0} ({1})</value>
+  </data>
+  <data name="StructureUses" xml:space="preserve">
+    <value>Uses {0} ({1})</value>
   </data>
   <data name="TableOfContents" xml:space="preserve">
     <value>Table of contents</value>
