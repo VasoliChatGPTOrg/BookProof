@@ -49,7 +49,7 @@ public sealed partial class WorkflowTests
         }
     }
 
-    // #675. In #2429 two native jobs never acquired runners when all 44 were queued together.
+    // #675. Unassigned macOS jobs expired in runs 2429 (44 slots) and 2467 (five slots).
     [ Fact ]
     public void NativeChecksBoundConcurrencyWithoutDroppingModules()
     {
@@ -65,7 +65,7 @@ public sealed partial class WorkflowTests
         Assert.Contains( "true/success/false|false/skipped/) test \"$NATIVE_RESULT\" = skipped", gate );
         Assert.Contains( "*) exit 1", gate );
         var strategy = Jobs[ "module-macos" ][ "strategy" ];
-        Assert.Equal( "5", Field( strategy, "max-parallel" ) );
+        Assert.Equal( "3", Field( strategy, "max-parallel" ) );
         Assert.Equal( "false", Field( strategy, "fail-fast" ) );
         Assert.Equal( "${{ fromJSON(needs.native-plan.outputs.matrix) }}", Field( strategy[ "matrix" ], "include" ) );
     }
