@@ -4,7 +4,6 @@ using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.BookModel;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TextComparison;
