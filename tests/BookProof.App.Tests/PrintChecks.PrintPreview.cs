@@ -157,6 +157,13 @@ public sealed partial class PrintChecks
                 $"The sheet view does not list the sides of the imposed PDF: {booklet.Sheets.Sides.Length} sides, {preview.ThumbnailCount} thumbnails" );
         }
 
+        // Issue #419 ("preview sheet sides", "blank padding"): paper is white in every theme and so is the strip of thumbnails in the light ones,
+        // where a blank side was only its number. Every thumbnail has the edge of its paper, close around its image but for the rounding of the layout to whole pixels.
+        Border[] papers = [ .. preview.GetVisualDescendants().OfType<ListBoxItem>().Select( row => row.GetVisualDescendants().OfType<Border>().Single( border => border.Child is Image ) ) ];
+        Assert.True( papers.Length > 0 && papers.All( paper => paper is { BorderBrush: not null, Opacity: 1 } && paper.BorderThickness == new Thickness( 1 ) && paper.Child!.Bounds.Width > 0
+            && paper.Bounds.Width - paper.Child.Bounds.Width is >= 2 and < 3 && paper.Bounds.Height - paper.Child.Bounds.Height is >= 2 and < 3 ),
+            "A thumbnail of a sheet side does not show the edge of its paper: " + string.Join( "; ", papers.Select( paper => $"{paper.Bounds.Size} around {paper.Child!.Bounds.Size}" ) ) );
+
         var side = preview.ShownUnits.Single();
         Assert.True( side.Guides.Count( guide => guide.Kind == PrintGuideKind.Printable ) == 1 && side.Guides.Count( guide => guide.Kind == PrintGuideKind.Trim ) == 2 && Fitted()
             && Math.Abs( side.Bounds.Width / side.Bounds.Height - booklet.SheetWidthPoints / booklet.SheetHeightPoints ) < 0.01,

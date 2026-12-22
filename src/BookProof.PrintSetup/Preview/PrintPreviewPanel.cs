@@ -650,9 +650,12 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
     private Border ThumbnailRow( Thumbnail thumbnail )
     {
-        var image = new Image
+        Image image = new();
+        // The image gives the paper its size, so its edge is not to be seen before it.
+        Border paper = new()
         {
-            Classes = { StudioClasses.PrintPreviewThumbnail }
+            Child = image,
+            Opacity = 0
         };
         var frame = new Thickness( StudioLayout.Number( "PrintPreview.ChangeFrame" ) );
         var row = new Border
@@ -664,7 +667,12 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             {
                 Children =
                 {
-                    image, Text( ( thumbnail.Unit + 1 ).ToString( CultureInfo.CurrentCulture ), StudioClasses.Muted )
+                    new Panel
+                    {
+                        Classes = { StudioClasses.PrintPreviewThumbnail },
+                        Children = { paper }
+                    },
+                    Text( ( thumbnail.Unit + 1 ).ToString( CultureInfo.CurrentCulture ), StudioClasses.Muted )
                 }
             }
         };
@@ -699,6 +707,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
             ( image.Source as IDisposable )?.Dispose();
             image.Source = bitmap;
+            paper.Opacity = 1;
         }
     }
 
