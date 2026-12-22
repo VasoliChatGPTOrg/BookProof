@@ -2,7 +2,7 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Review;
 
-/// <summary>What the comparison commands ask of the window: its queue and dialogs, the file of a report and the view of uniform typography.</summary>
+/// <summary>What the comparison commands ask of the window: its queue and dialogs, the file of a report and the view of the compared books.</summary>
 public interface IComparisonToolsHost
 {
     ReviewSession? Decisions { get; }
@@ -21,7 +21,11 @@ public interface IComparisonToolsHost
     /// <summary>Writes the report and then shows <paramref name="written"/>.</summary>
     Task WriteReportAsync( ComparisonReviewReport report, string path, string written );
 
-    Task ApplyAsync( UniformComparison settings );
+    /// <summary>Changes how the comparison is shown and shows it at the same reading positions.</summary>
+    Task ChangeViewAsync( Action<WorkspaceState> change );
+
+    /// <summary>Forgets the shared width and scale of the compared texts.</summary>
+    void ResetUniformLayout();
 
     void Report( string message );
 }
@@ -32,6 +36,7 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
     private const string Sources = "source-diff";
     private const string Types = "change-types";
     private const string Report = "review-report";
+    private const string Swap = "swap-text-panes";
     public const string Uniform = "uniform-typography";
     public const string Settings = "uniform-typography-settings";
 
@@ -39,6 +44,8 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
         ( Sources, "CompareXhtmlAndCssSources", "code" ),
         ( Types, "ChangeTypes", "validation" )
     ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Panes { get; } = [ ( Swap, "SwapTextPanes", "sync" ) ];
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Appearance { get; } = [
         ( Uniform, "UniformTypography", "compare" ),
@@ -54,13 +61,23 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
         router.Register( Sources, CompareSourcesAsync, SourcesUnavailable );
         router.Register( Types, host.ShowTypesAsync, TypesUnavailable );
         router.Register( Report, ExportAsync, ReportUnavailable );
+        router.Register( Swap, () => host.ChangeViewAsync( state => state.TextPanesSwapped = !state.TextPanesSwapped ), ContentUnavailable );
         router.Register( Uniform, ToggleAsync, TypographyUnavailable );
         router.Register( Settings, SettingsAsync, TypographyUnavailable );
     } );
 
-    private Task ToggleAsync() => host.Decisions?.Workspace?.UniformComparison is not { } settings ? Task.CompletedTask : host.ApplyAsync( settings with
+    private Task ToggleAsync() => host.Decisions?.Workspace?.UniformComparison is not { } settings ? Task.CompletedTask : ApplyAsync( settings with
     {
         Enabled = !settings.Enabled
+    } );
+
+    private Task ApplyAsync( UniformComparison settings ) => host.ChangeViewAsync( state =>
+    {
+        state.UniformComparison = settings;
+        if ( !settings.Enabled )
+        {
+            host.ResetUniformLayout();
+        }
     } );
 
     private async Task SettingsAsync()
@@ -75,7 +92,7 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
             ReferenceEquals( session.Project.Before, before ) && ReferenceEquals( session.Project.After, after ) &&
             session.Workspace.UniformComparison == original && TypographyUnavailable() is null )
         {
-            await host.ApplyAsync( settings );
+            await ApplyAsync( settings );
         }
     }
 
@@ -97,12 +114,10 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
             ? null : text( "CompareBothBooksBeforeExportingTheReviewReport" );
     }
 
-    private string? TypographyUnavailable()
-    {
-        if ( host.Decisions?.ComparisonSession is not { } session )
-            return text( "OpenAnOriginalAndRevisionToCompareContent" );
-        return session.Workspace.Mode == WorkMode.Compare ? null : text( "UniformTypographyRequiresCompare" );
-    }
+    private string? ContentUnavailable() => host.Decisions?.ComparisonSession is null ? text( "OpenAnOriginalAndRevisionToCompareContent" ) : null;
+
+    private string? TypographyUnavailable() =>
+        ContentUnavailable() ?? ( host.Decisions!.Workspace!.Mode == WorkMode.Compare ? null : text( "UniformTypographyRequiresCompare" ) );
 
     private async Task CompareSourcesAsync()
     {

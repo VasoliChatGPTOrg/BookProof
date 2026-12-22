@@ -108,7 +108,6 @@ public sealed partial class StudioWindow
         WaitWhenIdle( () => PrintPreviewTask );
         ContentControlsChanged += ShowProjectPrintProfile;
         Printing.RegisterCommands( _commandRouter, PrintRibbon.Commands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
-        RegisterTransformRuleCommands();
-        RegisterPreparationReviewCommands();
+        Reviews.Register( _commandRouter, RevisionUnavailable );
     }
 }

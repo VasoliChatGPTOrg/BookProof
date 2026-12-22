@@ -35,41 +35,8 @@ public sealed partial class StudioWindow
         };
     }
 
-    private void RegisterActiveDocumentActions()
-    {
-        _commandRouter.Register( "validate-active-source",
-            async () =>
-        {
-            var buffer = ActiveBuffer!;
-            if ( buffer.Diagnostic is { } diagnostic )
-            {
-                await Navigator.OpenAsync( new SourceDiagnosticRow( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
-            }
-            else
-            {
-                await DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ) );
-            }
-        },
-            () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
-    }
-
     private void RegisterRibbonCommands()
     {
-        _commandRouter.Register( "toggle-page-markers", async () =>
-        {
-            State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
-            await RefreshAfterStructureChangeAsync();
-        } );
-        _commandRouter.RegisterContentGroup( RegisterActiveDocumentActions );
-        _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
-        _commandRouter.Register( "swap-text-panes",
-            async () =>
-        {
-            CaptureWorkspaceReading();
-            State.TextPanesSwapped = !State.TextPanesSwapped;
-            await RefreshAfterDraftEditAsync();
-        },
-            ComparisonContentUnavailable );
         RegisterRibbonChoices();
         RegisterPrintCommands();
         RegisterAutomationCommands();

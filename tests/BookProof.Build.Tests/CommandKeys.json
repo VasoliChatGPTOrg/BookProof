@@ -303,6 +303,7 @@
         "FindInEPUBPanel",
         "HideInspector",
         "InspectorPanel",
+        "MaximizeEditor",
         "PDFAlignmentPanel",
         "RefreshBookOutline",
         "ResizeSourceColumnsWithKeyboard",
@@ -345,6 +346,7 @@
         "OpenAnOriginalAndARevisionToCompareTheirSources",
         "OpenAnOriginalAndRevisionToCompareContent",
         "RibbonComparisonReviewReport",
+        "SwapTextPanes",
         "UniformTypography",
         "UniformTypographyRequiresCompare",
         "UniformTypographySettings",
@@ -619,6 +621,7 @@
         "ApplyOrDiscardThePackageDraftFirst",
         "EditBookMetadata",
         "OpenAnEPUBRevisionToEditItsMetadata",
+        "ReplaceTheSelectedImageOrFont",
         "RibbonBookCover",
         "RibbonManifest"
       ]
@@ -674,6 +677,8 @@
         "DeleteTableRow",
         "EditTableCaption",
         "InsertOrEditTable",
+        "RibbonInsertCaption",
+        "RibbonListOfFigures",
         "RibbonMergeCells",
         "RibbonSplitCell",
         "ToggleTableHeaderColumn",
@@ -968,11 +973,72 @@
         "OpenTheParagraphToCutText",
         "PasteAddedToDraft",
         "PasteContextChanged",
+        "PasteWithOptions",
+        "RibbonTableFromClipboard",
         "SelectAWritableRevisionXHTMLResourceFirst",
         "SelectAll",
         "SelectTextToCopyOrCut",
         "SelectionCopied",
         "SelectionCut"
+      ]
+    },
+    "SourceAttribute": {
+      "sources": [
+        "BookProof.SourceEditing/Editor/Selection/SourceAttributeEditor.cs"
+      ],
+      "required": [
+        "EditAttributesOfTheSelectedElement"
+      ]
+    },
+    "SourceValidation": {
+      "sources": [
+        "BookProof.SourceEditing/Editor/Navigation/SourceNavigator.cs"
+      ],
+      "required": [
+        "NoDocumentSelected",
+        "RibbonValidateSource"
+      ]
+    },
+    "ScrollLink": {
+      "sources": [
+        "BookProof.EditorSurfaces/Views/Linking/LinkedEditors.cs"
+      ],
+      "required": [
+        "ToggleCodeAndDesignLinkedScrolling"
+      ]
+    },
+    "ParagraphProperty": {
+      "sources": [
+        "BookProof.Formatting/Paragraphs/ParagraphPropertyWorkflows.cs"
+      ],
+      "required": [
+        "DirectParagraphFormatting",
+        "RibbonPageBreak"
+      ]
+    },
+    "ValidationCommand": {
+      "sources": [
+        "BookProof.Findings/Navigation/ValidationCommands.cs"
+      ],
+      "required": [
+        "EditValidationProfile",
+        "ValidateCommittedRevision"
+      ]
+    },
+    "HistoryCommand": {
+      "sources": [
+        "BookProof.Shell/Dialogs/History/HistoryCommand.cs"
+      ],
+      "required": [
+        "History"
+      ]
+    },
+    "ApplicationMenu": {
+      "sources": [
+        "BookProof.Shell/Panels/QuickAccessMenu.cs"
+      ],
+      "required": [
+        "ApplicationMenu"
       ]
     }
   }

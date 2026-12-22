@@ -357,4 +357,10 @@
   <data name="ValidationReportTitle" xml:space="preserve">
     <value>BookProof validation report</value>
   </data>
+  <data name="ValidateCommittedRevision" xml:space="preserve">
+    <value>Validate EPUB</value>
+  </data>
+  <data name="EditValidationProfile" xml:space="preserve">
+    <value>Edit validation profile…</value>
+  </data>
 </root>

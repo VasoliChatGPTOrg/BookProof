@@ -507,6 +507,34 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
         } );
     }
 
+    // #397 (f67e8617f) and #646. The roles of the compared texts stay; only their order changes. Turning uniform typography off also
+    // forgets its shared width and scale (#352, #581).
+    [ Fact( DisplayName = "Swapping the compared texts changes their order only and needs both books" ) ]
+    public async Task SwapsComparedTexts()
+    {
+        await WithQueue( async ( decisions, session, view ) =>
+        {
+            const string swap = "swap-text-panes";
+            const string uniform = "uniform-typography";
+            ToolsHost host = new( decisions, session, view );
+            var router = Tools( host );
+            var state = session.Workspace;
+            var side = state.ActiveSide;
+            var version = session.ChangeVersion;
+            Assert.True( await router.ExecuteAsync( swap ) is null && state.TextPanesSwapped );
+            Assert.True( await router.ExecuteAsync( swap ) is null && !state.TextPanesSwapped );
+            Assert.True( state.ActiveSide == side && session.ChangeVersion == version );
+            state.Mode = WorkMode.Compare;
+            state.UniformComparison = state.UniformComparison with
+            {
+                Enabled = false
+            };
+            Assert.True( await router.ExecuteAsync( uniform ) is null && state.UniformComparison.Enabled && host.UniformResets == 0 );
+            Assert.True( await router.ExecuteAsync( uniform ) is null && !state.UniformComparison.Enabled && host.UniformResets == 1 );
+            await AssertDisposedCommandAsync( decisions, router, swap, "OpenAnOriginalAndRevisionToCompareContent" );
+        } );
+    }
+
     // #646 and #471. Source comparisons need committed books, classification and export need current evidence. A report captured before
     // the comparison changed is not written (#325). #581 moved that refusal and the report's result here from the window.
     [ Fact( DisplayName = "Comparison tools distinguish stale evidence, active writes and source-only comparisons" ) ]
@@ -599,11 +627,15 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
 
         public Task<UniformComparison?> EditAsync( UniformComparison settings ) => Edit( settings );
 
-        public Task ApplyAsync( UniformComparison settings )
+        public Task ChangeViewAsync( Action<WorkspaceState> change )
         {
-            session.Workspace.UniformComparison = settings;
+            change( session.Workspace );
             return Task.CompletedTask;
         }
+
+        public void ResetUniformLayout() => UniformResets ++;
+
+        internal int UniformResets { get; private set; }
 
         public void Report( string message ) => Log.Add( message );
     }

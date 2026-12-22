@@ -374,4 +374,7 @@
   <data name="SectionBreakTargetChanged" xml:space="preserve">
     <value>The source or caret changed while the new document was being named; nothing was split.</value>
   </data>
+  <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
+    <value>Replace the selected image or font</value>
+  </data>
 </root>

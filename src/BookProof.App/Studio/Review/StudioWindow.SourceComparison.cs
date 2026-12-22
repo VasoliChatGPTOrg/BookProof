@@ -34,15 +34,13 @@ public sealed partial class StudioWindow
 
         public Task<UniformComparison?> EditAsync( UniformComparison settings ) => ShowAsync<UniformComparison?>( new UniformComparisonDialog( settings ) );
 
-        public Task ApplyAsync( UniformComparison settings )
+        public Task ChangeViewAsync( Action<WorkspaceState> change )
         {
-            Window.CaptureWorkspaceReading();
-            State.UniformComparison = settings;
-            if ( !settings.Enabled )
-            {
-                Window.UniformLayout.Reset();
-            }
+            CaptureReading();
+            change( State );
             return RefreshAfterDraftEditAsync();
         }
+
+        public void ResetUniformLayout() => Window.UniformLayout.Reset();
     }
 }

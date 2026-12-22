@@ -1348,4 +1348,7 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
     <value>Vrati izvorni dizajn knjige</value>
   </data>
+  <data name="RibbonPageBreak" xml:space="preserve">
+    <value>Prelom stranice</value>
+  </data>
 </root>

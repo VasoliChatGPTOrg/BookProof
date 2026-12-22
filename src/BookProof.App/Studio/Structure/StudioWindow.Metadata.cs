@@ -24,6 +24,11 @@ public sealed partial class StudioWindow
 
         public void SelectDocument( string path ) => Window.ActiveDocument.SelectForRebuild( BookSide.Revision, path );
 
+        public void ShowResource( Book book, DocumentLocation location, BookResource resource, string? replacementUnavailable, bool reveal ) =>
+            Window.ShowResource( book, location, resource, replacementUnavailable, reveal );
+
+        public void HideResource() => Window.ClearResourceInspection();
+
         public Task<string?> PickResourceAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
         public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => Window.Storage.ReadResourceAsync( file, CancellationToken.None );
