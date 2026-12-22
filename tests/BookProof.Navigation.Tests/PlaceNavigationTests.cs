@@ -1,11 +1,12 @@
 using System.Runtime.CompilerServices;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.Ribbon;
 using Xunit;
 
 namespace Vipl.BookProof.Navigation.Tests;
 
-public sealed class PlaceNavigationTests
+public sealed partial class PlaceNavigationTests
 {
     // #647, #684. Focusing Changes can rebuild rows or retire the comparison that authorized the result.
     [ Theory ]
@@ -48,7 +49,7 @@ public sealed class PlaceNavigationTests
         Assert.Equal( 1, host.Failures );
     }
 
-    private sealed class Host : IPlaceNavigationHost
+    private sealed partial class Host : ISearchEverywhereHost
     {
         public EditingSession? AvailableSession { get; set; } = new();
 
@@ -93,20 +94,20 @@ public sealed class PlaceNavigationTests
 
         public void SelectChange( TextChange change ) => Selected = change;
 
-        public void SearchFailed( Exception exception )
+        public string Failure( Exception exception, string operation, string? context = null )
         {
             Assert.IsType<IOException>( exception );
+            Assert.Equal( ( NavigationText.SearchEverywhere, NavigationText.SearchFailed ), ( operation, context ) );
             Failures ++;
+            return nameof( Failure );
         }
+
+        public void Report( string message ) => Assert.Equal( nameof( Failure ), message );
 
         public void ClearChangeQuery() => throw new InvalidOperationException();
 
         public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books ) => throw new InvalidOperationException();
 
         public Task OpenLocationAsync( DocumentLocation location, Func<bool> current ) => throw new InvalidOperationException();
-
-        public void Unavailable() => throw new InvalidOperationException();
-
-        public void ChangeHidden() => throw new InvalidOperationException();
     }
 }

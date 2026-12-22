@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         AttachFindActions();
         AttachZoomActions();
         AttachPdfAlignmentActions();
-        AttachCommandSearch();
+        SearchShortcuts.Attach( this, TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ), key => _commandRouter.Shortcut( key ), StartCommand );
         AttachDocumentTabActions();
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
@@ -55,10 +55,10 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentAndReviewEvents()
     {
-        WaitWhenIdle( () => SplitView.PreviewUpdateTask );
-        WaitWhenIdle( () => SelectedChangeTask );
-        WaitWhenIdle( () => ProblemNavigationTask );
-        WaitWhenSettled( () => PositionStatusTask );
+        Activity.WaitWhenIdle( () => SplitView.PreviewUpdateTask );
+        Activity.WaitWhenIdle( () => SelectedChangeTask );
+        Activity.WaitWhenIdle( () => ProblemNavigationTask );
+        Activity.WaitWhenSettled( () => PositionStatusTask );
         Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
         _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
         {
@@ -135,7 +135,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Dispatches a command; <see cref="WhenIdleAsync"/> waits for it wherever it was started (TD-87, #640).</summary>
-    internal Task ExecuteAsync( string id ) => TrackStarted( DispatchCommandAsync( id ) );
+    internal Task ExecuteAsync( string id ) => Activity.Track( DispatchCommandAsync( id ) );
 
     private async Task DispatchCommandAsync( string id )
     {
@@ -183,10 +183,11 @@ public sealed partial class StudioWindow
         RegisterStyleCommands();
         RegisterFindCommands();
         RegisterSynchronizationCommands();
-        _commandRouter.Register( "licenses", ShowLicensesAsync );
+        _commandRouter.Register( "licenses", () => DialogViewWindow.ShowAsync<object?>( this,
+            new LicensesDialog( BundledAssets.LicenseNames.Select( name => ( name, BundledAssets.License( name ) ) ) ) ) );
         RegisterReferenceCommands();
-        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync(), CommandExecutionMode.Picker );
-        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ), CommandExecutionMode.Picker );
+        _commandRouter.Register( "command-search", () => PlaceSearch.ShowAsync( SearchCategory.Actions ), CommandExecutionMode.Picker );
+        _commandRouter.Register( "search-everywhere", () => PlaceSearch.ShowAsync( SearchCategory.All ), CommandExecutionMode.Picker );
         _commandRouter.VerifyCatalog( Commands.Keys, StudioCommandCatalog.PendingPlacements );
     }
 

@@ -93,32 +93,4 @@ public sealed partial class StudioWindow
     private readonly SourceDiagnosticsPanel _sourceDiagnostics;
 
     private void UpdateSourceDiagnostics() => _sourceDiagnostics.Refresh( Session.Buffers, CurrentFindings );
-
-    internal async Task NavigateSourceDiagnosticAsync( SourceDiagnosticRow row )
-    {
-        if ( FileWriteInProgress || _closed )
-            return;
-        var session = Session;
-        try
-        {
-            if ( !row.IsCurrent( session, CurrentFindings ) )
-            {
-                GlobalStatus.Text = UiText.SourceDiagnosticIsStaleSelectTheCurrentError;
-                return;
-            }
-            State.ViewFor( row.Side, row.Path ).Editor = EditorView.Code;
-            await OpenExplorerLocationAsync( new DocumentLocation( row.Side, row.Path )
-            {
-                SourceOffset = row.Diagnostic.Offset
-            } );
-            if ( _closed || FileWriteInProgress || !ReferenceEquals( session, Session ) || !Views[ row.Side ].Editors.TryGetValue( row.Path, out var editor ) || !row.TrySelect( session, editor ) )
-                return;
-            Linked.RevealCodeCaret( row.Side, editor );
-            GlobalStatus.Text = UiText.Format( UiText.SourceError, row.Side, row.Path, row.Diagnostic.Line, row.Diagnostic.Column );
-        }
-        catch ( Exception ex )
-        {
-            ShowOperationFailure( ex, UiText.Source, UiText.CouldNotOpenSourceDiagnosticMessage );
-        }
-    }
 }

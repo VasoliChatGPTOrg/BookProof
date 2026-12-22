@@ -15,8 +15,8 @@ public sealed partial class StudioWindow
     /// </summary>
     private void AttachPdfActions()
     {
-        WaitWhenIdle( () => PdfRenderTask );
-        WaitWhenIdle( () => PdfTextTask );
+        Activity.WaitWhenIdle( () => PdfRenderTask );
+        Activity.WaitWhenIdle( () => PdfTextTask );
         PdfPages.AttachPdfInputEvents();
     }
 
@@ -64,9 +64,9 @@ public sealed partial class StudioWindow
 
         public string OpenTitle => UiText.OpenPDF;
 
-        public Control EmptyPane( string title, string message, Button action ) => Window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, title, DocumentPanes.Placeholder( message, action ) );
+        public Control EmptyPane( string title, string message, Button action ) => Window.Panes.Frame( SourcePaneKind.Pdf, Capitals( UiText.OriginalPDF ), title, DocumentPanes.Placeholder( message, action ) );
 
-        public Control ScanPane( string name, Control content ) => Window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, name, content, role: ControlsText.ReadOnly );
+        public Control ScanPane( string name, Control content ) => Window.Panes.Frame( SourcePaneKind.Pdf, Capitals( UiText.OriginalPDF ), name, content, role: ControlsText.ReadOnly );
 
         public void RegisterCleanup( Action cleanup ) => Window.Views.Register( cleanup );
 

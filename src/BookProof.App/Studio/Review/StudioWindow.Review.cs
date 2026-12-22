@@ -129,7 +129,7 @@ public sealed partial class StudioWindow
     private void RegisterComparisonCommands()
     {
         SessionViews.Add( ObserveDraftReview, ShowReviewOfChangedDocument );
-        WaitWhenSettled( () => DraftReviewTask );
+        Activity.WaitWhenSettled( () => DraftReviewTask );
         SessionViews.OnChange( UpdateValidationStatus );
         ReviewActions.Register( _commandRouter );
         RegisterComparisonTools();

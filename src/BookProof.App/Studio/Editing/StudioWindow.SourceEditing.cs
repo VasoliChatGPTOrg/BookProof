@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
     private void RegisterSourceCommands()
     {
         SessionViews.Add( CancelSourceWork );
-        WaitWhenSettled( () => TypingCompletionTask );
+        Activity.WaitWhenSettled( () => TypingCompletionTask );
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
         languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, LanguageReview.DetectAsync );
@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, SourceDraftActions.Actions );
         SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
-        commands.Register( _commandRouter, ChangeSourceFolding, NavigateSourceAsync, FindSourceAsync );
+        commands.Register( _commandRouter, ChangeSourceFolding, Navigator.NavigateAsync, FindSourceAsync );
         SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
         completion.Register( _commandRouter, Completion.CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
     }

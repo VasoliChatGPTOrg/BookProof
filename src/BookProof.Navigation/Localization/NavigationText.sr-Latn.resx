@@ -461,4 +461,13 @@
   <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
     <value>Ovaj naslov se promenio ili je višeznačan u trenutnom nacrtu. Struktura knjige je osvežena; ponovo izaberite trenutni naslov.</value>
   </data>
+  <data name="SearchEverywhereChangeHidden" xml:space="preserve">
+    <value>Izmena više nije na listi izmena; pretražite ponovo.</value>
+  </data>
+  <data name="SearchEverywherePlaceUnavailable" xml:space="preserve">
+    <value>Taj rezultat više nije dostupan; pretražite ponovo.</value>
+  </data>
+  <data name="SearchFailed" xml:space="preserve">
+    <value>Pretraga nije uspela: {0}</value>
+  </data>
 </root>

@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
             Check( markers.UnderlinesDrawn >= 3 && rows.Length == 3 && SourceDiagnosticMarkers.Describe( markers.Current[ 1 ] ).Contains( "“a”", StringComparison.Ordinal ),
                 $"The findings were not drawn and listed: {markers.UnderlinesDrawn} underlines, {rows.Length} rows" );
 
-            Pump( studio.NavigateSourceDiagnosticAsync( rows[ 2 ] ) );
+            Pump( studio.Navigator.OpenAsync( rows[ 2 ] ) );
             Dispatcher.UIThread.RunJobs();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             markers = studio.CodeView.Tools[ code ].Markers;
@@ -34,8 +34,8 @@ internal sealed partial class GuiSuite
             code.Document.Replace( code.Text.IndexOf( "<p id='a'>Two", StringComparison.Ordinal ) + 7, 1, "b" );
             Check( markers.Current.IsEmpty, "The edit did not immediately hide the previous draft's markers" );
             var selection = ( code.SelectionStart, code.SelectionLength );
-            var navigation = studio.NavigateSourceDiagnosticAsync( rows[ 1 ] );
-            Check( studio.GlobalStatus.Text == UiText.SourceDiagnosticIsStaleSelectTheCurrentError && ( code.SelectionStart, code.SelectionLength ) == selection,
+            var navigation = studio.Navigator.OpenAsync( rows[ 1 ] );
+            Check( studio.GlobalStatus.Text == SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError && ( code.SelectionStart, code.SelectionLength ) == selection,
                 "The stale finding was not refused or changed the selection" );
             Pump( navigation );
             Pump( markers.UpdateNow() );

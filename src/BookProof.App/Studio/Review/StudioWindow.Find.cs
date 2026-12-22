@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
     private void AttachFindActions()
     {
         FindController.Attach( _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
-        WaitWhenIdle( () => FindController.Pending );
+        Activity.WaitWhenIdle( () => FindController.Pending );
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
         {
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private sealed class FindHost( StudioWindow window ) : FeatureHost( window ), IFindPanelHost, IPlaceNavigationHost
+    private sealed class FindHost( StudioWindow window ) : FeatureHost( window ), IFindPanelHost, ISearchEverywhereHost
     {
         public ReviewAnalysis Analysis => Window._analysis;
 
@@ -72,8 +72,6 @@ public sealed partial class StudioWindow
         public int DelayMilliseconds => Window.Options.Timing.FindMilliseconds;
 
         public IDisposable ReportSearch( Action cancel ) => Window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
-
-        public string? Failure( Exception exception ) => Window.OperationFailure( exception, NavigationText.Find, UiText.SearchFailed );
 
         public void FilterChanges( string query )
         {
@@ -101,15 +99,21 @@ public sealed partial class StudioWindow
             Window.FilterLiveChanges( false );
         }
 
-        public void SearchFailed( Exception exception ) => Report( Window.OperationFailure( exception, NavigationText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed );
-
-        public void Unavailable() => Report( UiText.SearchEverywherePlaceUnavailable );
-
-        public void ChangeHidden() => Report( UiText.SearchEverywhereChangeHidden );
-
         public Task OpenLocationAsync( DocumentLocation location, Func<bool> current ) => Window.OpenExplorerLocationAsync( location, current );
 
         public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books ) => Window.NavigateSourceMatchAsync( hit, books );
+
+        public bool CommandExecuting => Window.CommandExecuting;
+
+        public IReadOnlyList<CommandMatch> SearchCommands( string query ) => Window.SearchCommandsFor( query );
+
+        public void FocusSource()
+        {
+            if ( State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
+            {
+                editor.TextArea.Focus();
+            }
+        }
     }
 
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )

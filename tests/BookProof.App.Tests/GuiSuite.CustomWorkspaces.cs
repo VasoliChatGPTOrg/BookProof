@@ -20,7 +20,7 @@ internal sealed partial class GuiSuite
         var exported = CustomWorkspaceFile.Parse( File.ReadAllText( file ), _ => true ).Workspace;
         Check( suggested == FilePatterns.WorkspaceFileName( UiText.WorkspaceReviewTitle ) + "|" + FilePatterns.WorkspacePattern && exported is { Base: WorkspaceKind.Review, Layout: WorkspaceLayoutKind.Edit, Preset: not null } && exported.Preset.InspectorHidden == studio.State.InspectorHidden
             && exported.Name == UiText.WorkspaceReviewTitle && exported.Tabs.SequenceEqual( [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ] )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceExported, exported.Name, "review-desk.bpworkspace" ) && Kept().Length == 0 && Untouched(),
+            && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceExported, exported.Name, "review-desk.bpworkspace" ) && Kept().Length == 0 && Untouched(),
             "The open workspace was not exported as it is: " + studio.GlobalStatus.Text );
 
         // A definition with its own tab over a hidden source tab and a command unknown here is imported whole.
@@ -174,7 +174,7 @@ internal sealed partial class GuiSuite
             return Task.FromResult<CustomWorkspace?>( null );
         };
         Execute( studio, "workspace-customize" );
-        Check( asked is { Workspace: { Base: WorkspaceKind.Edit, Ribbons.Length: 0 }, TakenNames.Count: 0 } && asked.Workspace.Name == UiText.NewWorkspaceName
+        Check( asked is { Workspace: { Base: WorkspaceKind.Edit, Ribbons.Length: 0 }, TakenNames.Count: 0 } && asked.Workspace.Name == ShellText.NewWorkspaceName
             && asked.BuiltIn.Any( tab => tab.Tab == StudioRibbonTab.Home ) && asked.Catalog.Any( command => command.Id == "paste" )
             && !File.Exists( store ) && !studio.KeptWorkspaceNames().Any() && Untouched(),
             "A cancelled design changed something, or the editor was not given the open workspace" );

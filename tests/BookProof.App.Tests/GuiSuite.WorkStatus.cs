@@ -1,3 +1,4 @@
+using Vipl.BookProof.Shell;
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -27,50 +28,8 @@ internal sealed partial class GuiSuite
             Find<Button>( studio, "StudioWorkCancel" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( opening );
             Dispatcher.UIThread.RunJobs();
-            Check( ReferenceEquals( revision, studio.Session.Project.After ) && !work.IsVisible && studio.GlobalStatus.Text == UiText.RunningWorkCanceled,
+            Check( ReferenceEquals( revision, studio.Session.Project.After ) && !work.IsVisible && studio.GlobalStatus.Text == ShellText.RunningWorkCanceled,
                 "Cancel did not stop the opening without replacing the book, or left its report" );
-        } );
-
-        // TD-87 (#640) and the coordinator decision on #675 (comment 7921994457): the command wait stays fast and an opt-in
-        // settled wait covers the delayed follow-ups of an edit or a move, preserving their failure and cancellation. The
-        // idle wait must leave a pending follow-up out; the settled wait must take it and report how it ended.
-        Test( "The settled wait takes a pending follow-up that the idle wait leaves out and reports its failure or cancellation",
-            () =>
-        {
-            var studio = OpenRevision( Sample( "revision.epub" ) );
-            Settle( studio );
-            TaskCompletionSource followUp = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.WaitWhenSettled( () => followUp.Task );
-
-            var settled = studio.WhenSettledAsync();
-            Pump( studio.WhenIdleAsync() );
-            Check( !settled.IsCompleted, "The settled wait did not wait for a pending follow-up" );
-            followUp.SetException( new InvalidDataException( "follow-up" ) );
-            Check( EndsWith<InvalidDataException>( settled ), "The settled wait did not report a failed follow-up" );
-
-            followUp = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            settled = studio.WhenSettledAsync();
-            followUp.SetCanceled();
-            Check( EndsWith<OperationCanceledException>( settled ), "The settled wait did not report a cancelled follow-up" );
-
-            followUp = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            settled = studio.WhenSettledAsync();
-            followUp.SetResult();
-            Pump( settled );
-            return;
-
-            static bool EndsWith<TException>( Task wait ) where TException : Exception
-            {
-                try
-                {
-                    Pump( wait );
-                    return false;
-                }
-                catch ( TException )
-                {
-                    return true;
-                }
-            }
         } );
     }
 }
