@@ -1,4 +1,3 @@
-using Vipl.BookProof.Modules;
 using Vipl.BookProof.Shell.Routing;
 using Xunit;
 
