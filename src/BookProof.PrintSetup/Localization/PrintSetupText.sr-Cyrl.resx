@@ -19,8 +19,62 @@
   <data name="MoveElementsLabel" xml:space="preserve">
     <value>Премести</value>
   </data>
+  <data name="PaperCatalogAliases" xml:space="preserve">
+    <value>Други називи: {0}.</value>
+  </data>
+  <data name="PaperCatalogLimits" xml:space="preserve">
+    <value>Ивице сопствене величине могу бити дуге од {0:0.###} до {1:0.###} {2}.</value>
+  </data>
+  <data name="PaperCatalogNoMatch" xml:space="preserve">
+    <value>Ниједан формат папира не одговара упиту „{0}“. Његове димензије могу да се унесу испод.</value>
+  </data>
+  <data name="PaperCatalogSearch" xml:space="preserve">
+    <value>Пронађи A5, JIS, ANSI, коверат, димензије…</value>
+  </data>
+  <data name="PaperCatalogTitle" xml:space="preserve">
+    <value>{0} · каталог</value>
+  </data>
   <data name="PaperCustomName" xml:space="preserve">
     <value>Сопствени {0}</value>
+  </data>
+  <data name="PaperFamilyArchitectural" xml:space="preserve">
+    <value>Архитектонски (ARCH)</value>
+  </data>
+  <data name="PaperFamilyBookTrim" xml:space="preserve">
+    <value>Формати књига</value>
+  </data>
+  <data name="PaperFamilyCanadian" xml:space="preserve">
+    <value>Канада (CAN/CGSB)</value>
+  </data>
+  <data name="PaperFamilyCard" xml:space="preserve">
+    <value>Картице</value>
+  </data>
+  <data name="PaperFamilyChinese" xml:space="preserve">
+    <value>Кина (GB/T 148)</value>
+  </data>
+  <data name="PaperFamilyEnvelope" xml:space="preserve">
+    <value>Коверти (серија C, DL)</value>
+  </data>
+  <data name="PaperFamilyIsoA" xml:space="preserve">
+    <value>ISO серија A</value>
+  </data>
+  <data name="PaperFamilyIsoB" xml:space="preserve">
+    <value>ISO серија B</value>
+  </data>
+  <data name="PaperFamilyIsoUntrimmed" xml:space="preserve">
+    <value>ISO необрезани табаци (RA, SRA)</value>
+  </data>
+  <data name="PaperFamilyJisB" xml:space="preserve">
+    <value>Јапан (JIS серија B)</value>
+  </data>
+  <data name="PaperFamilyNorthAmerican" xml:space="preserve">
+    <value>Северна Америка</value>
+  </data>
+  <data name="PaperFamilyPhoto" xml:space="preserve">
+    <value>Фотографије</value>
+  </data>
+  <data name="PaperFamilySwedish" xml:space="preserve">
+    <value>Шведска (SIS)</value>
   </data>
   <data name="PaperListed" xml:space="preserve">
     <value>{0} · {1} · {2}</value>
@@ -28,8 +82,23 @@
   <data name="PaperListedFavorite" xml:space="preserve">
     <value>★ {0}</value>
   </data>
-  <data name="PaperListedHistorical" xml:space="preserve">
-    <value>{0} · {1} · {2}, историјски</value>
+  <data name="PaperMarkConvention" xml:space="preserve">
+    <value>трговачка конвенција</value>
+  </data>
+  <data name="PaperMarkEnvelope" xml:space="preserve">
+    <value>коверат</value>
+  </data>
+  <data name="PaperMarkHistorical" xml:space="preserve">
+    <value>историјски</value>
+  </data>
+  <data name="PaperMarkUntrimmed" xml:space="preserve">
+    <value>необрезан</value>
+  </data>
+  <data name="PaperMenuCustom" xml:space="preserve">
+    <value>Сопствене димензије…</value>
+  </data>
+  <data name="PaperMenuMore" xml:space="preserve">
+    <value>Још формата папира…</value>
   </data>
   <data name="PaperPickerApplyCustom" xml:space="preserve">
     <value>Користи величину</value>
@@ -54,6 +123,30 @@
   </data>
   <data name="PaperSize" xml:space="preserve">
     <value>{0:0.###} × {1:0.###} {2}</value>
+  </data>
+  <data name="PaperStandardMarked" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="PaperStatusConvention" xml:space="preserve">
+    <value>Трговачка конвенција, а не стандард: штампарије могу да га секу на нешто другачије димензије.</value>
+  </data>
+  <data name="PaperStatusCustom" xml:space="preserve">
+    <value>Сопствене димензије.</value>
+  </data>
+  <data name="PaperStatusReplaced" xml:space="preserve">
+    <value>{0}, повучен стандард. Величину и даље прописује {1}.</value>
+  </data>
+  <data name="PaperStatusStandard" xml:space="preserve">
+    <value>{0}, важећи стандард.</value>
+  </data>
+  <data name="PaperStatusWithdrawn" xml:space="preserve">
+    <value>{0}, повучен стандард.</value>
+  </data>
+  <data name="PaperUseEnvelope" xml:space="preserve">
+    <value>Коверат, а не страна књиге.</value>
+  </data>
+  <data name="PaperUseUntrimmed" xml:space="preserve">
+    <value>Необрезан табак, који се после штампе сече на мањи формат.</value>
   </data>
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2 на табаку</value>

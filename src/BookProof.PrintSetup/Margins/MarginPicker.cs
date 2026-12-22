@@ -13,8 +13,6 @@ namespace Vipl.BookProof.PrintSetup;
 /// </summary>
 public sealed class MarginPicker
 {
-    private const string EdgeFormat = "0.###";
-
     private readonly PaperUnit _unit;
     private readonly Func<PrintPageSize> _page;
     private readonly Action<PrintSettingValue> _state;
@@ -113,18 +111,7 @@ public sealed class MarginPicker
     /// <summary>The names the two side edges have now, as their fields show them.</summary>
     public ( string? Left, string? Right ) SideNames => ( _leftLabel.Text, _rightLabel.Text );
 
-    private NumericUpDown Edge() => new()
-    {
-        Minimum = 0,
-        Maximum = PaperUnits.FromMicrometers( PrintMargins.MaximumCustomEdgeMicrometers, _unit ),
-
-        // A tenth of an inch or of a centimetre and a whole millimetre, point or pica: the same order of length.
-        Increment = _unit is PaperUnit.Inch or PaperUnit.Centimeter ? 0.1m : 1,
-        FormatString = EdgeFormat,
-        ShowButtonSpinner = false,
-        MinWidth = 0,
-        HorizontalAlignment = HorizontalAlignment.Stretch
-    };
+    private NumericUpDown Edge() => LengthField.Create( _unit, 0, PrintMargins.MaximumCustomEdgeMicrometers );
 
     private static StackPanel Labelled( TextBlock label, Control field ) => new()
     {
@@ -169,10 +156,10 @@ public sealed class MarginPicker
         var choices = ( PrintMargins.All.Any( preset => preset.Id == _value ) ? listed : listed.Prepend( _value ) ).Select( Choice ).ToArray();
         Presets.ItemsSource = choices;
         Presets.SelectedItem = choices.First( choice => choice.Value == _value );
-        ShowEdge( Top, _margins.Top );
-        ShowEdge( Right, _margins.Right );
-        ShowEdge( Bottom, _margins.Bottom );
-        ShowEdge( Left, _margins.Left );
+        Top.ShowLength( _margins.Top, _unit );
+        Right.ShowLength( _margins.Right, _unit );
+        Bottom.ShowLength( _margins.Bottom, _unit );
+        Left.ShowLength( _margins.Left, _unit );
         Mirrored.IsChecked = _margins.Mirrored;
         var editable = _margins.Widest <= PrintMargins.MaximumCustomEdgeMicrometers;
         ( _edges.IsEnabled, Mirrored.IsEnabled, _limit.IsVisible ) = ( editable, editable, !editable );
@@ -189,15 +176,6 @@ public sealed class MarginPicker
         return margins.On( page.WidthMicrometers, page.HeightMicrometers );
     }
 
-    /// <summary>Shows an edge unless its field already holds that length, so that the text being typed is never rewritten.</summary>
-    private void ShowEdge( NumericUpDown field, long micrometers )
-    {
-        if ( field.Value is not { } shown || PaperUnits.ToMicrometers( shown, _unit ) != micrometers )
-        {
-            field.Value = PaperUnits.FromMicrometers( micrometers, _unit );
-        }
-    }
-
     private void Pick()
     {
         if ( _showing.Suppressed || Presets.SelectedItem is not ViewChoice<string> chosen || chosen.Value == _value )
@@ -207,9 +185,9 @@ public sealed class MarginPicker
 
     private void EditEdge( NumericUpDown field, Func<PrintMarginPreset, long, PrintMarginPreset> change )
     {
-        if ( field.Value is { } typed )
+        if ( field.Length( _unit ) is { } typed )
         {
-            StateEdges( change( _margins, PaperUnits.ToMicrometers( typed, _unit ) ) );
+            StateEdges( change( _margins, typed ) );
         }
     }
 

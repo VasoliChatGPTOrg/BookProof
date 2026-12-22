@@ -38,6 +38,9 @@ public static class PrintRibbonCommands
         return [ .. PrintRibbons.Commands.Select( binding => Present( binding, shown[ binding.Id ] ) ) ];
     }
 
+    /// <summary>The title of the command that edits a setting, for what that command opens.</summary>
+    public static string TitleOf( PrintSettingDefinition setting ) => Create().First( command => command.Binding.Key == setting.Key ).Title;
+
     private static PrintRibbonCommand Present( PrintRibbonBinding binding, Presentation presentation ) =>
         new( binding, presentation.Title, presentation.Icon, presentation.ShortLabel );
 

@@ -264,35 +264,17 @@ public static class PrintSettingText
     {
         PrintValueKind.Toggle => value.Flag ? PrintSetupText.PrintSettingOn : PrintSetupText.PrintSettingOff,
         PrintValueKind.Number => value.Number.ToString( CultureInfo.CurrentCulture ),
-        _ when definition.Kind == PrintSettingKind.Paper && PaperCatalog.Resolve( value.Text ) is { } format => PaperName( format, PaperUnit.Millimeter ),
+        _ when definition.Kind == PrintSettingKind.Paper && PaperCatalog.Resolve( value.Text ) is { } format => PaperText.Name( format, PaperUnit.Millimeter ),
         _ when definition.Kind == PrintSettingKind.Device && DeviceProfileCatalog.Find( value.Text ) is { } device => device.Name,
         _ when definition.Kind == PrintSettingKind.Margins && PrintMargins.Find( value.Text ) is { } margins => Margins( margins, PaperUnit.Millimeter ),
         _ => value.Text.Length == 0 ? NoValue : Choice( definition, value.Text )
     };
-
-    /// <summary>A catalog format by its name, or a custom one by its dimensions in <paramref name="unit"/>.</summary>
-    private static string PaperName( PaperFormat format, PaperUnit unit ) =>
-        format.IsCustom ? ControlsText.Format( PrintSetupText.PaperCustomName, Size( format, unit ) ) : format.Name;
-
-    /// <summary>A format as a picker lists it: its name, dimensions in <paramref name="unit"/>, standard, and whether it is historical or a favorite.</summary>
-    public static string Paper( PaperFormat format, PaperUnit unit, bool favorite )
-    {
-        var listed = format.IsCustom
-            ? PaperName( format, unit )
-            : ControlsText.Format( format.Historical ? PrintSetupText.PaperListedHistorical : PrintSetupText.PaperListed, format.Name, Size( format, unit ), format.Standard );
-        return favorite ? ControlsText.Format( PrintSetupText.PaperListedFavorite, listed ) : listed;
-    }
 
     /// <summary>A device as a picker lists it: its name and the screen it has in the role the setting names.</summary>
     public static string Device( DeviceProfile device, bool input ) => ( input ? device.Input : device.Output ) is not { } screen ? device.Name
         : screen is { WidthPixels: { } width, HeightPixels: { } height }
             ? ControlsText.Format( PrintSetupText.DeviceListed, device.Name, width, height, screen.PixelsPerInch )
             : ControlsText.Format( PrintSetupText.DeviceListedWithoutScreen, device.Name, screen.PixelsPerInch );
-
-    private static string Size( PaperFormat format, PaperUnit unit ) => ControlsText.Format( PrintSetupText.PaperSize,
-        PaperUnits.FromMicrometers( format.WidthMicrometers, unit ),
-        PaperUnits.FromMicrometers( format.HeightMicrometers, unit ),
-        PaperUnits.Symbol( unit ) );
 
     private static string SettingKey( PrintSettingDefinition definition ) => SettingPrefix + char.ToUpperInvariant( definition.Key[ 0 ] ) + definition.Key[ 1 .. ];
 }

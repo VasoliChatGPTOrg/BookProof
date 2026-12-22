@@ -45,6 +45,9 @@ internal sealed class StudioRuntime : IDisposable
     /// <summary>The person's transform rules for projects that have none of their own (#585).</summary>
     internal RuleLibraryStore RuleLibrary { get; }
     internal PaperFavorites PaperFavorites { get; }
+
+    /// <summary>The paper sizes the person chose last, which the paper menus offer (#415).</summary>
+    internal PaperRecents PaperRecents { get; }
 #if BOOKPROOF_REFERENCES
     internal LocalReferenceLibrary LocalReferences { get; }
     internal IReferenceDialogs<Window> ReferenceDialogs { get; }
@@ -95,6 +98,7 @@ internal sealed class StudioRuntime : IDisposable
         PrintProfiles = provider.GetRequiredService<PrintProfileStore>();
         RuleLibrary = provider.GetRequiredService<RuleLibraryStore>();
         PaperFavorites = provider.GetRequiredService<PaperFavorites>();
+        PaperRecents = provider.GetRequiredService<PaperRecents>();
 #if BOOKPROOF_REFERENCES
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
         ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs<Window>>();

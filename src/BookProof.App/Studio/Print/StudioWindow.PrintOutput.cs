@@ -11,71 +11,67 @@ public sealed partial class StudioWindow
 
     internal Task ExportPrintDiagnosticsToAsync( string path, bool includesBookText ) => Printing.ExportPrintDiagnosticsToAsync( path, includesBookText );
 
-    private sealed class PrintHost( StudioWindow window ) : IPrintWorkspaceHost
+    private sealed class PrintHost( StudioWindow window ) : FeatureHost( window ), IPrintWorkspaceHost
     {
-        public EditingSession Session => window.Session;
+        public PrintSettingsPanel Settings => Window.PrintSettings;
 
-        public PrintSettingsPanel Settings => window.PrintSettings;
+        public PrintPreviewOptions Options => Window.Options.Print;
 
-        public PrintPreviewOptions Options => window.Options.Print;
-
-        public bool PreviewOffered => window.PrintPreviewOffered;
+        public bool PreviewOffered => Window.PrintPreviewOffered;
 
         public bool IsSupported => PrintEngine.IsSupported;
 
-        public bool Closed => window._closed;
+        public string? RevisionUnavailable() => Window.RevisionUnavailable();
 
-        public string? RevisionUnavailable() => window.RevisionUnavailable();
-
-        public void ViewChanged() => window.ShowPrintPreviewState();
-
-        public void Report( string message ) => window.GlobalStatus.Text = message;
+        public void ViewChanged() => Window.ShowPrintPreviewState();
 
         public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) =>
             PrintEngine.RenderAsync( snapshot, profile, cancellationToken );
 
-        public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => window.Dialogs.PrintPreflightAsync( window, report );
+        public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => Window.Dialogs.PrintPreflightAsync( Window, report );
+
+        public Task<PaperChoice?> ChoosePaperAsync( PaperCatalogRequest request ) => Window.Dialogs.PaperCatalogAsync( Window, request );
 
         public Task<string?> PickProfileInputAsync( PrintProfileInput input ) => input == PrintProfileInput.Cover
-            ? window.PickLiveAsync( PrintSetupText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] )
-            : window.PickLiveAsync( PrintSetupText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] );
+            ? Window.PickLiveAsync( PrintSetupText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] )
+            : Window.PickLiveAsync( PrintSetupText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] );
 
         public async Task<ImmutableArray<byte>> ReadProfileInputAsync( PrintProfileInput input, string path ) => input == PrintProfileInput.Cover
-            ? ( await window.Storage.ReadImageAsync( path, CancellationToken.None ) ).Bytes
-            : await window.Storage.ReadResourceAsync( path, CancellationToken.None );
+            ? ( await Window.Storage.ReadImageAsync( path, CancellationToken.None ) ).Bytes
+            : await Window.Storage.ReadResourceAsync( path, CancellationToken.None );
 
         public Task<string?> SaveProfilePathAsync( string profileName ) =>
-            window.SaveLivePathAsync( FilePatterns.PrintProfileFileName( profileName ), FilePatterns.PrintProfilePattern );
+            Window.SaveLivePathAsync( FilePatterns.PrintProfileFileName( profileName ), FilePatterns.PrintProfilePattern );
 
         public Task WriteProfileAsync( PrintProfile profile, string path ) =>
-            window.Storage.WritePrintProfileAsync( profile, path, window.ProtectedFileInputs() );
+            Window.Storage.WritePrintProfileAsync( profile, path, Window.ProtectedFileInputs() );
 
         public Task<string?> SavePathAsync( PrintDestination destination ) => OperatingSystem.IsBrowser() ? BrowserPathAsync( destination ) : destination switch
         {
-            PrintDestination.Pdf => window.SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ),
-            PrintDestination.Report => window.SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ),
-            PrintDestination.Diagnostics => window.SaveLivePathAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern ),
+            PrintDestination.Pdf => Window.SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ),
+            PrintDestination.Report => Window.SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ),
+            PrintDestination.Diagnostics => Window.SaveLivePathAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern ),
             _ => throw new UnreachableException()
         };
 
         public Task WritePdfAsync( ImmutableArray<byte> pdf, string path ) => OperatingSystem.IsBrowser()
-            ? window.WriteBrowserPrintFileAsync( path, pdf.IsDefault ? ReadOnlyMemory<byte>.Empty : pdf.AsMemory() )
-            : window.Storage.WritePrintPdfAsync( pdf, path, window.ProtectedFileInputs() );
+            ? Window.WriteBrowserPrintFileAsync( path, pdf.IsDefault ? ReadOnlyMemory<byte>.Empty : pdf.AsMemory() )
+            : Window.Storage.WritePrintPdfAsync( pdf, path, Window.ProtectedFileInputs() );
 
         public Task WriteReportAsync( string report, string path ) => OperatingSystem.IsBrowser()
-            ? window.WriteBrowserPrintFileAsync( path, Encoding.UTF8.GetBytes( report ) )
-            : window.Storage.WritePrintReportAsync( report, path, window.ProtectedFileInputs() );
+            ? Window.WriteBrowserPrintFileAsync( path, Encoding.UTF8.GetBytes( report ) )
+            : Window.Storage.WritePrintReportAsync( report, path, Window.ProtectedFileInputs() );
 
         public Task WriteDiagnosticsAsync( byte[] diagnostics, string path ) => OperatingSystem.IsBrowser()
-            ? window.WriteBrowserPrintFileAsync( path, diagnostics )
-            : window.Storage.WritePrintDiagnosticsAsync( diagnostics, path, window.ProtectedFileInputs() );
+            ? Window.WriteBrowserPrintFileAsync( path, diagnostics )
+            : Window.Storage.WritePrintDiagnosticsAsync( diagnostics, path, Window.ProtectedFileInputs() );
 
         /// <summary>Issue #567: the browser head chooses its print output with the browser's save picker, which gives no local path.</summary>
         private Task<string?> BrowserPathAsync( PrintDestination destination ) => destination switch
         {
-            PrintDestination.Pdf => window.ChooseBrowserPrintFileAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf, PrintSetupText.PrintCommandExportPdf ),
-            PrintDestination.Report => window.ChooseBrowserPrintFileAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern, PrintSetupText.PrintCommandPreflight ),
-            PrintDestination.Diagnostics => window.ChooseBrowserPrintFileAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern, PrintSetupText.PrintCommandDiagnostics ),
+            PrintDestination.Pdf => Window.ChooseBrowserPrintFileAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf, PrintSetupText.PrintCommandExportPdf ),
+            PrintDestination.Report => Window.ChooseBrowserPrintFileAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern, PrintSetupText.PrintCommandPreflight ),
+            PrintDestination.Diagnostics => Window.ChooseBrowserPrintFileAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern, PrintSetupText.PrintCommandDiagnostics ),
             _ => throw new UnreachableException()
         };
     }

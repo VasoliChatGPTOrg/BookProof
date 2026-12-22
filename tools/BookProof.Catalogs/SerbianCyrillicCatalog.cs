@@ -32,8 +32,11 @@ public static partial class SerbianCyrillicCatalog
     private static readonly string[] BuildOutputFolders = [ "bin", "obj" ];
 
     /// <summary>Acronyms and abbreviations in capitals; mixed-case ones such as MiB and XPath need no entry.</summary>
-    private const string KeptAcronyms = "AD API ASCII BCP CSL CSS DOM DPI EPUB GB GIF GNOME HH HTML ID INF ISBN ISO JPEG JSON MB META MM NCX NET NFC NFD OCR OPF OS "
-        + "PDF PNG RIS RRGGBB SVG TOC UA URI URL UTC UTF WOFF XHTML XML XMP";
+    private const string KeptAcronyms = "AD ANSI API ASCII BCP CGSB CSL CSS DOM DPI EPUB GB GIF GNOME HH HTML ID INF ISBN ISO JIS JPEG JSON MB META MM NCX NET NFC NFD "
+        + "OCR OPF OS PDF PNG RIS RRGGBB SIS SVG TOC UA URI URL UTC UTF WOFF XHTML XML XMP";
+
+    /// <summary>Paper sizes as their standards write them: ARCH A, CAN P4, DL, RA3 and SRA3.</summary>
+    private const string KeptPaperSizes = "ARCH CAN DL RA SRA";
 
     /// <summary>Units of length and resolution, typographic units and date format letters.</summary>
     private const string KeptUnits = "cm dd dpi em in mm ms pc ppi pt px cicero didot";
@@ -59,7 +62,7 @@ public static partial class SerbianCyrillicCatalog
     /// (body, Windows) stay without being listed.
     /// </summary>
     private static readonly FrozenSet<string> KeptWords = FrozenSet.Create( StringComparer.Ordinal,
-        [ .. string.Join( ' ', KeptAcronyms, KeptUnits, KeptKeysAndCommandNames, KeptMarkupVocabulary, KeptNames ).Split( ' ' ) ] );
+        [ .. string.Join( ' ', KeptAcronyms, KeptPaperSizes, KeptUnits, KeptKeysAndCommandNames, KeptMarkupVocabulary, KeptNames ).Split( ' ' ) ] );
 
     /// <summary>Serbian words written in capitals, which convert; any other word in capitals must be listed here or in <see cref="KeptWords"/>.</summary>
     private static readonly FrozenSet<string> SerbianCapitalWords = FrozenSet.Create( StringComparer.Ordinal,
@@ -75,12 +78,27 @@ public static partial class SerbianCyrillicCatalog
         .. new[]
         {
             // Latin conformance levels, prompt answers, a Roman numeral and page number prefixes.
-            "[PDF/A]", "[d/N]", "Poglavlje [I]", "([A], [B])",
+            "[PDF/A]",
+            "[d/N]",
+            "Poglavlje [I]",
+            "([A], [B])",
+
+            // Paper series and a Chinese standard.
+            "serija [A]",
+            "serija [B]",
+            "serija [C]",
+            "[GB/T]",
 
             // Serbian words that are also element names, values or English words of a quoted syntax.
-            "[re:test]-u", "oznakama [g] i [i]",
-            "elemente [a], [aside], [p] i [span]", "[href], [src], [poster] ili [data]", "[b/i] u semantičke", "[rename to]",
-            "[set] NAZIV=VREDNOST", "[đ] kao [dj] i [ß] kao [ss]", "[1-4 = i, 5 = none, 6- = 1, 200- = A-1]",
+            "[re:test]-u",
+            "oznakama [g] i [i]",
+            "elemente [a], [aside], [p] i [span]",
+            "[href], [src], [poster] ili [data]",
+            "[b/i] u semantičke",
+            "[rename to]",
+            "[set] NAZIV=VREDNOST",
+            "[đ] kao [dj] i [ß] kao [ss]",
+            "[1-4 = i, 5 = none, 6- = 1, 200- = A-1]",
             "[Allow other applications on this computer to communicate with Zotero]",
             "[font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green]",
             "[h2 · wrap in div · unwrap · remove · set class=note · unset class]",

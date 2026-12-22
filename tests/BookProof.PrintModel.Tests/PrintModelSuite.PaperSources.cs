@@ -99,6 +99,37 @@ public sealed partial class PrintModelSuite
             "The status or the current standard of a format cannot be searched" );
     }
 
+    // #415: "searchable categorized picker"; "localization". A list shows its captions in the person's language, so a search
+    // finds their words beside the catalog's own, in any letter case and with either decimal sign, and still needs every word.
+    [ Fact( DisplayName = "Paper search finds the words a list shows in the person's language beside the catalog's own names and dimensions" ) ]
+    public void SearchesCaptions()
+    {
+        Assert.Equal( [ "C5", "C6" ], Found( "istorijski 162" ) );
+        Assert.Equal( [ "Letter" ], Found( "Tekući 8,5 11" ) );
+        Assert.Empty( Found( "tekući c5" ) );
+        Assert.Equal( PaperCatalog.Search( "jis b5" ), PaperCatalog.Search( "jis b5", Caption ) );
+        return;
+
+        static IEnumerable<string> Found( string query ) => PaperCatalog.Search( query, Caption ).Select( format => format.Id );
+
+        static string Caption( PaperFormat format ) => format.Historical ? "Istorijski" : "tekući";
+    }
+
+    // #415: "orientation". The trim and the sheet are two settings with an orientation each, so turning one leaves the other.
+    [ Fact( DisplayName = "The page and the sheet are each turned by an orientation setting of their own" ) ]
+    public void TurnsPageAndSheetApart()
+    {
+        var profile = PrintProfiles.Create( "novel", "Novel" );
+        foreach ( var ( paper, landscape ) in new[] { ( "paper", true ), ( "sheetPaper", false ) } )
+        {
+            profile = PrintProfiles.Set( profile, PrintPageSizes.OrientationKeyOf( paper ), PrintPageSizes.Orientation( landscape ) );
+        }
+
+        Assert.Equal( ( "landscape", "portrait" ), ( PrintProfiles.Value( profile, "orientation" ).Text, PrintProfiles.Value( profile, "sheetOrientation" ).Text ) );
+        Assert.True( PrintPageSizes.Trim( profile ) is { WidthMicrometers: 210_000, HeightMicrometers: 148_000 }, "The page did not turn to landscape" );
+        Assert.True( PrintImpositionSettings.Read( profile ) is { SheetWidthMicrometers: 210_000, SheetHeightMicrometers: 297_000 }, "The sheet did not stand upright" );
+    }
+
     // #415: "printer-supported filtering without restricting PDF output"; "audit ... standard printer/IPP media
     // catalogs"; acceptance "independent of installed printer".
     [ Fact( DisplayName = "Printer media names and IPP sizes match catalog formats in either orientation, and filtering by printer never restricts a stated paper" ) ]

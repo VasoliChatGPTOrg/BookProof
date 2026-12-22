@@ -18,8 +18,62 @@
   <data name="MoveElementsLabel" xml:space="preserve">
     <value>Move</value>
   </data>
+  <data name="PaperCatalogAliases" xml:space="preserve">
+    <value>Also called {0}.</value>
+  </data>
+  <data name="PaperCatalogLimits" xml:space="preserve">
+    <value>The edges of your own size can be {0:0.###} to {1:0.###} {2} long.</value>
+  </data>
+  <data name="PaperCatalogNoMatch" xml:space="preserve">
+    <value>No paper size matches “{0}”. Its dimensions can be typed below.</value>
+  </data>
+  <data name="PaperCatalogSearch" xml:space="preserve">
+    <value>Search A5, JIS, ANSI, envelope, dimensions…</value>
+  </data>
+  <data name="PaperCatalogTitle" xml:space="preserve">
+    <value>{0} · catalog</value>
+  </data>
   <data name="PaperCustomName" xml:space="preserve">
     <value>Custom {0}</value>
+  </data>
+  <data name="PaperFamilyArchitectural" xml:space="preserve">
+    <value>Architectural (ARCH)</value>
+  </data>
+  <data name="PaperFamilyBookTrim" xml:space="preserve">
+    <value>Book trim sizes</value>
+  </data>
+  <data name="PaperFamilyCanadian" xml:space="preserve">
+    <value>Canada (CAN/CGSB)</value>
+  </data>
+  <data name="PaperFamilyCard" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="PaperFamilyChinese" xml:space="preserve">
+    <value>China (GB/T 148)</value>
+  </data>
+  <data name="PaperFamilyEnvelope" xml:space="preserve">
+    <value>Envelopes (C series, DL)</value>
+  </data>
+  <data name="PaperFamilyIsoA" xml:space="preserve">
+    <value>ISO A series</value>
+  </data>
+  <data name="PaperFamilyIsoB" xml:space="preserve">
+    <value>ISO B series</value>
+  </data>
+  <data name="PaperFamilyIsoUntrimmed" xml:space="preserve">
+    <value>ISO untrimmed stock (RA, SRA)</value>
+  </data>
+  <data name="PaperFamilyJisB" xml:space="preserve">
+    <value>Japan (JIS B series)</value>
+  </data>
+  <data name="PaperFamilyNorthAmerican" xml:space="preserve">
+    <value>North America</value>
+  </data>
+  <data name="PaperFamilyPhoto" xml:space="preserve">
+    <value>Photographic prints</value>
+  </data>
+  <data name="PaperFamilySwedish" xml:space="preserve">
+    <value>Sweden (SIS)</value>
   </data>
   <data name="PaperListed" xml:space="preserve">
     <value>{0} · {1} · {2}</value>
@@ -27,8 +81,23 @@
   <data name="PaperListedFavorite" xml:space="preserve">
     <value>★ {0}</value>
   </data>
-  <data name="PaperListedHistorical" xml:space="preserve">
-    <value>{0} · {1} · {2}, historical</value>
+  <data name="PaperMarkConvention" xml:space="preserve">
+    <value>trade convention</value>
+  </data>
+  <data name="PaperMarkEnvelope" xml:space="preserve">
+    <value>envelope</value>
+  </data>
+  <data name="PaperMarkHistorical" xml:space="preserve">
+    <value>historical</value>
+  </data>
+  <data name="PaperMarkUntrimmed" xml:space="preserve">
+    <value>untrimmed</value>
+  </data>
+  <data name="PaperMenuCustom" xml:space="preserve">
+    <value>Custom dimensions…</value>
+  </data>
+  <data name="PaperMenuMore" xml:space="preserve">
+    <value>More paper sizes…</value>
   </data>
   <data name="PaperPickerApplyCustom" xml:space="preserve">
     <value>Use size</value>
@@ -53,6 +122,30 @@
   </data>
   <data name="PaperSize" xml:space="preserve">
     <value>{0:0.###} × {1:0.###} {2}</value>
+  </data>
+  <data name="PaperStandardMarked" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="PaperStatusConvention" xml:space="preserve">
+    <value>A trade convention, not a standard: printers can cut it to slightly different dimensions.</value>
+  </data>
+  <data name="PaperStatusCustom" xml:space="preserve">
+    <value>Your own dimensions.</value>
+  </data>
+  <data name="PaperStatusReplaced" xml:space="preserve">
+    <value>{0}, a withdrawn standard. {1} still specifies the size.</value>
+  </data>
+  <data name="PaperStatusStandard" xml:space="preserve">
+    <value>{0}, a current standard.</value>
+  </data>
+  <data name="PaperStatusWithdrawn" xml:space="preserve">
+    <value>{0}, a withdrawn standard.</value>
+  </data>
+  <data name="PaperUseEnvelope" xml:space="preserve">
+    <value>An envelope, not a page of a book.</value>
+  </data>
+  <data name="PaperUseUntrimmed" xml:space="preserve">
+    <value>Untrimmed stock, cut to a smaller size after printing.</value>
   </data>
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2-up</value>

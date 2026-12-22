@@ -7,6 +7,10 @@ public sealed class PrintProfileEditor( PrintSettingsPanel settings, Action<stri
 
     internal PrintSettingStatus StatusOf( string key ) => settings.StatusOf( key );
 
+    internal PaperChoice PaperOf( string key ) => settings.PaperOf( key );
+
+    internal IEnumerable<( PaperFormat Format, bool Favorite )> OfferedPapers => settings.OfferedPapers;
+
     /// <summary>The steps the font size commands move the print base size by, in points.</summary>
     private const decimal PrintFontSizeStep = 0.5m;
 
@@ -89,12 +93,24 @@ public sealed class PrintProfileEditor( PrintSettingsPanel settings, Action<stri
     /// States a setting from a command as a person's edit, which switches off a toggle the setting excludes, and says whether
     /// the print uses it or which issue it waits for. A refused value changes nothing and is explained.
     /// </summary>
-    internal void Edit( string key, PrintSettingValue value, string? mergeKey = null )
+    internal void Edit( string key, PrintSettingValue value, string? mergeKey = null ) => Edit( settings.Profile, key, value, mergeKey );
+
+    /// <summary>States a paper chosen from a menu or the catalog (#415) and, where it lies the other way, its orientation, as one step.</summary>
+    internal void ChoosePaper( string key, PaperChoice paper )
+    {
+        var profile = paper.Landscape == settings.PaperOf( key ).Landscape
+            ? settings.Profile
+            : PrintProfiles.Edit( settings.Profile, PrintPageSizes.OrientationKeyOf( key ), PrintPageSizes.Orientation( paper.Landscape ) );
+        Edit( profile, key, PrintSettingValue.Of( paper.Format.Id ) );
+        settings.UsePaper( paper.Format.Id );
+    }
+
+    private void Edit( PrintProfile profile, string key, PrintSettingValue value, string? mergeKey = null )
     {
         var definition = PrintSettingRegistry.Find( key )!;
         try
         {
-            settings.Change( PrintProfiles.Edit( settings.Profile, key, value ), ControlsText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
+            settings.Change( PrintProfiles.Edit( profile, key, value ), ControlsText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
             report( PrintSettingText.Stored( definition, value ) );
         }
         catch ( InvalidDataException refused )

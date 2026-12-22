@@ -266,7 +266,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Page Layout / Profile | `print-profile-new` | New print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-duplicate` | Duplicate print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-export` | Export print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
-| Page Layout / Page setup | `print-paper` | Paper size | Reveals and focuses the paper picker in the Print inspector | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
+| Page Layout / Page setup | `print-paper` | Paper size | Opens the V17 paper menu: the favorites, the sizes used last and the common formats with their exact dimensions, the current one marked, each one undoable edit of the profile. More paper sizes and Custom dimensions open the paper catalog; the command search reveals the paper picker in the Print inspector | [#415](https://github.com/VasoliChatGPTOrg/BookProof/issues/415), [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
 | Page Layout / Page setup | `print-margins` | Margins | Opens the V17 margin menu: every preset with its sketch and exact edges, the current one marked, each one undoable edit of the profile. Custom margins, and the command search, reveal the editable edges in the Print inspector | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Page setup | `print-orientation` | Orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Page setup | `print-page-setup` | Advanced page setup | Opens the category in the Print inspector | [#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443) |
@@ -359,7 +359,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Print Output / Output | `print-pdf-format` | PDF format | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print writes PDF, PDF/A-2b or PDF/A-2u and reports PDF/UA-1 as not applied | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-pdf-options` | PDF options | Opens the category in the Print inspector; the print applies links and compression and reports the settings it cannot apply | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-profile-export` | Export print profile | placed again | #444 |
-| Print Output / Sheet and binding | `print-sheet-size` | Sheet size | Reveals and focuses the setting in the Print inspector | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
+| Print Output / Sheet and binding | `print-sheet-size` | Sheet size | Opens the same paper menu and catalog for the sheet; the command search reveals the setting in the Print inspector | [#415](https://github.com/VasoliChatGPTOrg/BookProof/issues/415), [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
 | Print Output / Sheet and binding | `print-imposition` | Imposition | Compact field: shows the resolved value with its unit and edits it in the project print profile; Core plans the sheets (sequential, 2-up, booklet, signatures) and `PrintImposer` writes the imposed PDF that the preview, Export PDF and Preflight use; #597 adds an N-up grid, custom signatures, right-edge binding, bleed beyond the trim, fold marks and a finishing simulation | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462), [#597](https://github.com/VasoliChatGPTOrg/BookProof/issues/597) |
 | Print Output / Sheet and binding | `print-duplex` | Duplex | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-sheet-orientation` | Sheet orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
@@ -443,7 +443,16 @@ presets and a profile file import that keeps settings of a newer application. Th
 in a paper picker ([#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445)): it searches the versioned paper
 catalog by name, alias, standard and typed size in millimeters or inches, lists the person's favorites first
 (`paper-favorites.json` beside the other preferences), labels formats of withdrawn standards as historical, and takes a
-custom size in the profile's unit, stored portrait in whole micrometers. The input and output device pickers offer
+custom size in the profile's unit, stored portrait in whole micrometers. The Size and Sheet size buttons of the ribbon
+offer at most twelve sizes ([#415](https://github.com/VasoliChatGPTOrg/BookProof/issues/415)): the person's
+favorites, the sizes used last that are not common ones (`paper-recents.json` beside the other preferences) and the seven
+common formats. The paper catalog behind that menu lists every format under the heading of its standard, region or trade.
+Its search also takes the family names of the interface language. It sketches the paper as it lies beside the outline of an
+A4 page and says which standard or trade convention defines it. Dimensions are typed as printed, so a width that is the
+longer edge makes the paper landscape, and the size and its orientation are stated in one undoable step. The menu and the
+catalog are the same whatever printer is installed; a filter for the printer's own media waits for the printer
+capabilities of [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418).
+The input and output device pickers offer
 the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
 device-sized document, and never changes the sheet or the image resolution. The margins are chosen in a margin picker
 ([#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416)): it lists the presets with a sketch of the profile's
@@ -520,8 +529,8 @@ The settings behind the print ribbons and the inspector are one typed model in `
 Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families are data. A valid paper value is a
 catalog identifier (`A5`, `JIS-B5`, `Trade-6x9`) or `custom:<width>x<height>` in whole micrometers between 10 mm and
 5 m, and a device value is a device profile identifier (`kindle_pw`); other values inherit on import and are reported in the inspector. The paper
-catalog (`PrintModel/Paper/PaperFormats.json`, version 1, 62 formats) records each format's standard, aliases and
-whether its standard was withdrawn; the device profiles (`DeviceProfiles.json`, 40 profiles) record their source.
+catalog (`PrintModel/Paper/PaperFormats.json`, version 2, 154 formats in 13 groups) records each format's standard, aliases and
+whether its standard was withdrawn, and each group's source and license; the device profiles (`DeviceProfiles.json`, 40 profiles) record their source.
 `PaperUnits` converts exactly between micrometers and millimeters, centimeters, inches, points, picas, Didot points
 and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, then the device only for a
 device-sized document) and the sheet, which never follows a device. The

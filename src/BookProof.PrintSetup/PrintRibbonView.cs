@@ -6,6 +6,7 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
     Func<PrintRibbonCommand, Button> large,
     Func<PrintRibbonCommand, Button> small,
     Func<PrintRibbonCommand, Button> icon,
+    Action<string, PaperCatalogStart> openPaperCatalog,
     Func<string, string, bool?, string> describe )
 {
     public IReadOnlyDictionary<string, PrintRibbonCommand> Commands { get; } =
@@ -22,8 +23,8 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
         var command = Commands[ placement.Command ];
         if ( placement.Size == PrintRibbonSize.Field )
             return Fields.Create( command );
-        if ( command.Binding.Key == PrintMargins.SettingKey )
-            return MarginMenu( command );
+        if ( MenuOf( command ) is { } menu )
+            return MenuButton( command, menu );
 
         var button = placement.Size switch
         {
@@ -36,26 +37,34 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
     }
 
     /// <summary>
-    /// The Margins button opens its presets (#416), as the V17 margin menu does; the command itself, which the command search
-    /// and the menu's Custom margins run, reveals the editable edges in the inspector. A split button is not a command
-    /// button, so the host does not also run the command when it is clicked.
+    /// The menu a setting's command opens in the ribbon, as in V17: the margin presets (#416) and the paper sizes (#415), or
+    /// null for a command that is a plain button.
     /// </summary>
-    private SplitButton MarginMenu( PrintRibbonCommand command )
+    private Flyout? MenuOf( PrintRibbonCommand command ) => command.Binding.Setting?.Kind switch
     {
-        var custom = small( command with
+        PrintSettingKind.Margins => new PrintMarginGallery( editor, small( command with
         {
             ShortLabel = PrintSetupText.PrintMarginCustomCommand
-        } );
-        var gallery = new PrintMarginGallery( editor, custom );
+        } ) ).Flyout,
+        PrintSettingKind.Paper => new PrintPaperGallery( editor, command, openPaperCatalog ).Flyout,
+        _ => null
+    };
+
+    /// <summary>
+    /// A button that opens a menu of choices. The command itself, which the command search and the margin menu's last line
+    /// run, reveals the setting in the inspector. A split button is not a command button, so the host does not also run the
+    /// command when it is clicked.
+    /// </summary>
+    private SplitButton MenuButton( PrintRibbonCommand command, Flyout menu )
+    {
         var button = new SplitButton
         {
-            Name = "PrintMarginsMenu",
             Tag = command.Id,
             Content = Column( Glyph( command.Icon ), Text( command.Label ) ),
-            Flyout = gallery.Flyout,
-            Classes = { StudioClasses.RibbonLarge }
+            Flyout = menu,
+            Classes = { StudioClasses.RibbonLarge, StudioClasses.PrintMenu }
         };
-        button.Click += ( _, _ ) => gallery.Flyout.ShowAt( button );
+        button.Click += ( _, _ ) => menu.ShowAt( button );
         track( command.Id, button );
         DescribeControl( command, button );
         return button;

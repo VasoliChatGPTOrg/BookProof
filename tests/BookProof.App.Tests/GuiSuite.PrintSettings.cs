@@ -203,7 +203,7 @@ internal sealed partial class GuiSuite
         panel.Reveal( PrintSettingCategory.SheetAndBinding );
         var sheet = panel.PaperPickerOf( "sheetPaper" )!;
         Check( sheet.Listed[ 0 ] == "Letter" && sheet.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "C5" ).Caption
-                == UiText.Format( PrintSetupText.PaperListedHistorical, "C5", UiText.Format( PrintSetupText.PaperSize, 162m, 229m, "mm" ), "ISO 269" ),
+                == UiText.Format( PrintSetupText.PaperListed, "C5", UiText.Format( PrintSetupText.PaperSize, 162m, 229m, "mm" ), UiText.Format( PrintSetupText.PaperStandardMarked, "ISO 269", PrintSetupText.PaperMarkHistorical ) ),
             "The sheet picker does not share the favorites or label a historical format" );
         sheet.Formats.SelectedItem = sheet.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "Letter" );
         sheet.Favorite.IsChecked = false;

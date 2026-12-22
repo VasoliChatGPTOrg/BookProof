@@ -88,10 +88,18 @@ public static class PaperCatalog
     /// The catalog formats that match every word of the query in their name, aliases, standard, family or dimensions in
     /// millimeters or inches, in catalog order. An empty query lists everything.
     /// </summary>
-    public static ImmutableArray<PaperFormat> Search( string query )
+    /// <param name="query">The words to find, in any letter case.</param>
+    /// <param name="caption">What a list says about a format in the person's language, so that its words are found as well (#415: "localization").</param>
+    public static ImmutableArray<PaperFormat> Search( string query, Func<PaperFormat, string>? caption = null )
     {
         var words = Normalized( query ).Split( ' ', StringSplitOptions.RemoveEmptyEntries );
-        return [ .. All.Where( format => words.All( word => Searchable[ format.Id ].Contains( word, StringComparison.Ordinal ) ) ) ];
+        return [ .. All.Where( IsFound ) ];
+
+        bool IsFound( PaperFormat format )
+        {
+            var text = caption is null ? Searchable[ format.Id ] : Searchable[ format.Id ] + " " + Normalized( caption( format ) );
+            return words.All( word => text.Contains( word, StringComparison.Ordinal ) );
+        }
     }
 
     /// <summary>The text each catalog format is found by, keyed by its identifier.</summary>
