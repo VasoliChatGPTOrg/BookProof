@@ -1,5 +1,7 @@
 using Vipl.BookProof.App.Tests;
+using Xunit.Runner.InProc.SystemConsole;
 
+// #667. The standard runner executes the checks. The commands here render or compare captures and are not tests.
 var root = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../" ) );
 
 var captures = Path.Combine( root, "artifacts", "gui-captures" );
@@ -12,23 +14,29 @@ return args switch
     [ "--approve-gui", .. var names ] => GuiBaselineComparison.Approve( captures, baselines, names ),
     [ "--compare-gui" ] => GuiBaselineComparison.Run( captures, baselines, Path.Combine( root, "artifacts", "gui-differences" ) ),
     [ "--compare-gui", _, _, _ ] => GuiBaselineComparison.Run( args[ 1 ], args[ 2 ], args[ 3 ] ),
-    _ => HeadlessApplication.Run( "bookproof-ui-", RunSuite )
+    [ "--command-catalog", var path ] => Started( () => ExportCommandCatalog( path ) ),
+    [ "--capture-dark-workspaces" or "--capture-light-workspaces", var path ] => Started( () => RenderWorkspaces( path, args[ 0 ] == "--capture-dark-workspaces" ) ),
+    [ "--capture-ribbon", var path ] => Started( () => GuiCaptures.RenderRibbon( path ) ),
+    [ "--capture-gui" ] => Started( () => GuiCaptures.RenderAll( captures ) ),
+    [ "--capture-gui", var path ] => Started( () => GuiCaptures.RenderAll( path ) ),
+    _ => await ConsoleRunner.Run( args )
 };
 
-int RunSuite( string temp )
+int ExportCommandCatalog( string path )
 {
-    if ( args is [ "--capture-dark-workspaces" or "--capture-light-workspaces", _ ] )
-    {
-        WorkspaceCapture.Run( args[ 1 ], args[ 0 ] == "--capture-dark-workspaces" );
-        return 0;
-    }
-    using var suite = new GuiSuite( root, temp );
-    return args switch
-    {
-        [ "--command-catalog", var path ] => suite.ExportCommandCatalog( path ),
-        [ "--capture-ribbon", _ ] => suite.RenderRibbonCaptures( args[ 1 ] ),
-        [ "--capture-gui" ] => suite.RenderGuiCaptures( captures ),
-        [ "--capture-gui", _ ] => suite.RenderGuiCaptures( args[ 1 ] ),
-        _ => suite.Run()
-    };
+    using ShellChecks checks = new();
+    return checks.ExportCommandCatalog( path );
+}
+
+int RenderWorkspaces( string path, bool dark )
+{
+    WorkspaceCapture.Run( path, dark );
+    return 0;
+}
+
+int Started( Func<int> command )
+{
+    using GuiDataFolder folder = new();
+    GuiApplication.BuildAvaloniaApp().SetupWithoutStarting();
+    return command();
 }

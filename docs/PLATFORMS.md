@@ -105,8 +105,8 @@ session bus started with `dbus-daemon --session`, `NameHasOwner org.freedesktop.
 name provides it, and a call answered `ServiceUnknown: The name org.freedesktop.secrets was not provided by any .service
 files`. The built application's `PlatformCredentialStores.Create()` chose `SecretServiceCredentialStore` and reported
 `SecretServiceMissing`, so the connect dialog explains that the key will not be remembered. The Secret Service store's
-process handling is specified against a fake `secret-tool` (`GuiSuite.CredentialStores`), and the connection's storage
-behavior against an in-memory fake store (`GuiSuite.ZoteroWebCredentials`). Real Secret Service, Credential Manager and
+process handling is specified against a fake `secret-tool` (`ZoteroSuite.CredentialStore`), and the connection's storage
+behavior against an in-memory fake store (`ReferenceChecks.ZoteroWebCredentials`). Real Secret Service, Credential Manager and
 Keychain round trips remain to be checked on those systems.
 
 ## Browser, Android and iOS

@@ -1,18 +1,14 @@
 namespace Vipl.BookProof.App.Tests;
 
+/// <summary>What one check opens: its windows, its folder and the appearance it starts from.</summary>
 internal sealed class GuiCase : IDisposable
 {
     private readonly HashSet<Window> _windows = [];
     private readonly AppearancePreference _appearance = StudioAppearance.Current;
 
-    internal string DirectoryPath { get; }
+    internal string DirectoryPath { get; } = Directory.CreateTempSubdirectory( "bookproof-case-" ).FullName;
 
-    internal GuiCase( string root )
-    {
-        DirectoryPath = Path.Combine( root, Guid.NewGuid().ToString( "N" ) );
-        Directory.CreateDirectory( DirectoryPath );
-        StudioAppearance.Show( AppearancePreference.Light );
-    }
+    internal GuiCase() => StudioAppearance.Show( AppearancePreference.Light );
 
     internal T Track<T>( T window ) where T : Window
     {

@@ -58,7 +58,7 @@ References → Connect (`zotero-connect`) shows that state with the setup step i
 in `zotero.json` beside the other preferences. Disconnecting changes only that choice: records and citations already
 in a project stay. The command is unavailable in the browser build, which cannot reach a desktop application.
 
-Verification uses a scripted transport in `CoreSuite.ReferenceProviders` and `GuiSuite.ZoteroConnection`; no test
+Verification uses a scripted transport in `CoreSuite.ReferenceProviders` and `ReferenceChecks.ZoteroConnection`; no test
 reaches the network. To check against a real client: start Zotero 7, turn on Settings → Advanced → "Allow other
 applications on this computer to communicate with Zotero", run References → Connect and confirm the state changes
 when the setting is turned off or Zotero is closed.
@@ -92,7 +92,7 @@ provider and what it read, then the stored key; records and citations in a proje
 the current state. The commands are unavailable in the browser build. `ReferenceProviders` holds both Zotero sources;
 the library dialog names each library's source when both are connected and keeps a reader per source, so offline
 results come only from records that source returned earlier. Verification uses a simulated API in
-`CoreSuite.ZoteroWebProvider`, `GuiSuite.ZoteroWebConnection` and `GuiSuite.ZoteroWebCredentials` with fake keys in an
+`CoreSuite.ZoteroWebProvider`, `ReferenceChecks.ZoteroWebConnection` and `ReferenceChecks.ZoteroWebCredentials` with fake keys in an
 in-memory fake store; no test reaches the network or a real credential store.
 
 References → Zotero library (`citation-library`) is available once Zotero Desktop or the web API is connected and a revision is open. Its

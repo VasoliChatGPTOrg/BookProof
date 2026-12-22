@@ -1,0 +1,65 @@
+
+
+namespace Vipl.BookProof.App.Tests;
+
+public sealed partial class ReviewChecks
+{
+    /// <summary>
+    /// Accepts every visible change as one confirmed batch. A step shared by the review decision checks (#675 test duplication);
+    /// each check states its own provenance.
+    /// </summary>
+    private static void AcceptVisibleChanges( StudioWindow studio )
+    {
+        studio.DialogAnswers.ReviewBatch = _ => Task.FromResult( true );
+        Execute( studio, "accept-visible" );
+    }
+
+    [ AvaloniaFact( DisplayName = "Correction and Undo keep the reviewed filter tied to unchanged content identities" ) ]
+    public void CorrectionAndUndoKeepReviewedFilterTied()
+    {
+        var studio = OpenReviewComparison().Studio;
+        AcceptVisibleChanges( studio );
+        var list = Find<ListBox>( studio, "StudioChanges" );
+        var changes = list.Items.OfType<TextChange>().ToArray();
+        Assert.True( changes.Length == 2, "The fixture did not have two independent changes" );
+        list.SelectedItem = changes[ 0 ];
+        Dispatcher.UIThread.RunJobs();
+        Find<TextBox>( studio, "StudioAfterChange" ).Text = "corrected wording";
+        Execute( studio, "apply-next" );
+        Assert.True( studio.Session.Project.Reviewed.SetEquals( [ changes[ 1 ].Fingerprint ] ), "Correction discarded the other file's reviewed decision" );
+        Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
+        Dispatcher.UIThread.RunJobs();
+        Assert.True( list.Items.OfType<TextChange>().Single().Fingerprint == changes[ 1 ].Fingerprint, "The reviewed filter showed an obsolete or missing decision" );
+        Execute( studio, "undo" );
+        Assert.True( list.ItemCount == 2 && studio.Session.Project.Reviewed.Count == 2, "Undo did not restore the reviewed queue" );
+        Execute( studio, "redo" );
+        Assert.True( list.ItemCount == 1 && studio.Session.Project.Reviewed.Count == 1, "Redo restored an obsolete reviewed hunk" );
+    }
+
+    [ AvaloniaFact( DisplayName = "Invalid draft previews preserve committed decisions and Apply invalidates only the edited file" ) ]
+    public void InvalidDraftPreviewsPreserveCommittedDecisions()
+    {
+        var studio = OpenReviewComparison().Studio;
+        AcceptVisibleChanges( studio );
+        var changes = Find<ListBox>( studio, "StudioChanges" ).Items.OfType<TextChange>().ToArray();
+        var retained = changes.Single( change => change.AfterText.Contains( "twenty", StringComparison.Ordinal ) );
+        var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
+        Pump( studio.RefreshLiveAsync() );
+        Assert.True( studio.Session.Project.Reviewed.Count == 2 && buffer.Error is not null, "An invalid preview changed committed decisions" );
+        studio.Session.UpdateDraft( buffer, buffer.Baseline.Replace( "OCR mistake", "OCR corrected", StringComparison.Ordinal ) );
+        Execute( studio, "apply-drafts" );
+        Assert.True( !buffer.Modified && studio.Session.Project.Reviewed.SetEquals( [ retained.Fingerprint ] ), "Apply did not preserve the untouched file's decision" );
+    }
+
+    [ AvaloniaFact( DisplayName = "Refreshing changed committed content prunes only obsolete review cards without writing Original" ) ]
+    public void RefreshPrunesOnlyObsoleteCards()
+    {
+        var ( studio, original, revision ) = OpenReviewComparison();
+        var originalBytes = Snapshot( original );
+        AcceptVisibleChanges( studio );
+        revision.FindDocument( "book.xhtml" )!.Edit( dom => dom.Body!.TextContent = "Newer committed text" );
+        Pump( studio.RefreshLiveAsync() );
+        Assert.True( studio.Session.Project.Reviewed.Count == 1 && studio.Session.Dirty, "Refresh retained stale decisions or cleared the other file" );
+        Assert.True( Preserved( original, originalBytes ), "Review reconciliation changed Original bytes" );
+    }
+}
