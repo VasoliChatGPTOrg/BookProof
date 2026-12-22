@@ -153,6 +153,10 @@ internal sealed partial class GuiSuite
         Check( workbench.Available.SequenceEqual( [ ReferenceWitnessKind.Revision, ReferenceWitnessKind.Original ] ), "The project's sources were not offered" );
         var dialog = ComparingKantA();
 
+        // The approval captures of 2026-12-22 (#686) showed the choices of the sources without a gap between them.
+        var choices = workbench.Available.Select( kind => Find<CheckBox>( dialog, "EditionComparisonSource" + kind ).Bounds ).ToArray();
+        Check( choices[ 0 ].Right < choices[ 1 ].Left, "The source choices touch each other: " + DescribeBounds( choices ) );
+
         var a19 = Compare( "A19" );
         Check( a19.SequenceEqual( [ Own( "A19", ControlsText.Revision, Exact( "Transcendental aesthetic" ) ),
             Own( "A19", ControlsText.Original, ReferenceUiText.EditionComparisonMissing ),

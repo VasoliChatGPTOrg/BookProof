@@ -30,7 +30,6 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
         Classes.Add( StudioClasses.EditionComparisonDialog );
         _schemes = SchemeField( "EditionComparisonScheme", workbench.Schemes, true, ReferenceUiText.ReferenceLocatorScheme );
         _locator = Forms.TextField( "EditionComparisonLocator", "", ReferenceUiText.ReferenceLocatorText );
-        var sources = new WrapPanel();
         foreach ( var kind in workbench.Available )
         {
             var name = EditionComparisonWorkbench.SourceName( kind );
@@ -41,7 +40,6 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
             }, name );
             source.IsCheckedChanged += ( _, _ ) => Recompare();
             _sources[ kind ] = source;
-            sources.Children.Add( source );
         }
 
         _results = Forms.WrappedList( "EditionComparisonResults", ReferenceUiText.ReferenceLocatorResults );
@@ -99,7 +97,7 @@ public sealed class EditionComparisonDialog : ReferenceSchemeDialog
                 {
                     Text = ReferenceUiText.EditionComparisonSources
                 },
-                sources,
+                Wrap( [ .. _sources.Values ] ),
                 compare,
                 _summary,
                 _status
