@@ -39,31 +39,25 @@ public sealed partial class ReviewChecks
         return ( OpenComparison( original, revision ), original, revision );
     }
 
-    private static void OverviewKey( ChangeOverview map, Key key ) => map.RaiseEvent( new KeyEventArgs
-    {
-        RoutedEvent = InputElement.KeyDownEvent,
-        Key = key
-    } );
-
     [ AvaloniaFact( DisplayName = "Change overview keyboard navigation selects committed hunks through the existing Changes workflow" ) ]
     public void ChangeOverviewKeyboardNavigationSelectsCommittedHunks()
     {
         var ( studio, map, list ) = OpenChangeOverview();
         Assert.True( map.Data.Entries.Length == list.ItemCount && list.ItemCount > 1, "The overview omitted visible changes" );
         map.Focus();
-        OverviewKey( map, Key.End );
+        SendKey( map, Key.End );
         Pump( studio.WhenIdleAsync() );
         var last = map.Data.Entries[ ^ 1 ].Change;
         Assert.True( ReferenceEquals( list.SelectedItem, last ), "End did not select the last visible change" );
         Assert.True( Find<TextBox>( studio, "StudioAfterChange" ).Text == last.AfterText, "The overview bypassed the correction selection" );
         var before = studio.SelectedChangeTask;
-        OverviewKey( map, Key.Enter );
+        SendKey( map, Key.Enter );
         Assert.False( ReferenceEquals( before, studio.SelectedChangeTask ), "Returning to the selected mark did not navigate again" );
         Pump( studio.WhenIdleAsync() );
-        OverviewKey( map, Key.Home );
+        SendKey( map, Key.Home );
         Pump( studio.WhenIdleAsync() );
         Assert.True( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 0 ].Change ), "Home did not select the first visible change" );
-        OverviewKey( map, Key.Right );
+        SendKey( map, Key.Right );
         Pump( studio.WhenIdleAsync() );
         Assert.True( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 1 ].Change ), "Arrow navigation skipped a visible change" );
         Assert.True( map.IsKeyboardFocusWithin, "Change navigation took keyboard focus away from the overview" );
@@ -107,14 +101,14 @@ public sealed partial class ReviewChecks
         Dispatcher.UIThread.RunJobs();
         Assert.True( map.Data.Entries.All( entry => !entry.Reviewed ), "The pending filter retained a reviewed hunk" );
         Assert.True( map.Data.Entries.Select( entry => entry.Change ).ToHashSet().SetEquals( list.Items.OfType<TextChange>() ), "The map and filtered queue disagreed" );
-        OverviewKey( map, Key.End );
+        SendKey( map, Key.End );
         Pump( studio.WhenIdleAsync() );
         Assert.False( ReferenceEquals( list.SelectedItem, reviewed ), "Keyboard navigation selected a hidden reviewed hunk" );
         Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
         Dispatcher.UIThread.RunJobs();
         Assert.True( map.Data.Entries is [ { Reviewed: true } ], "The reviewed filter did not reduce the map" );
         SearchChanges( studio, "missing overview query" );
-        OverviewKey( map, Key.Home );
+        SendKey( map, Key.Home );
         Assert.True( map.Data.Entries.Length == 0 && !map.IsEnabled && list.SelectedItem is null, "An empty map navigated outside the current filter" );
     }
 
@@ -132,7 +126,7 @@ public sealed partial class ReviewChecks
         Assert.True( buffer.Error is not null, "The preservation fixture did not have an invalid draft" );
         var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
         map.Focus();
-        OverviewKey( map, Key.End );
+        SendKey( map, Key.End );
         Pump( studio.WhenIdleAsync() );
         Assert.True( buffer.Draft == draft && buffer.Error is not null, "Overview navigation changed the invalid draft" );
         Assert.True( SourceSelection.Capture( code ) == selection, "Committed navigation moved the pending draft selection" );
@@ -159,7 +153,7 @@ public sealed partial class ReviewChecks
                     Assert.True( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( ReviewText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
                     var selected = Find<ListBox>( studio, "StudioChanges" ).SelectedItem;
                     map.IsEnabled = false;
-                    OverviewKey( map, Key.End );
+                    SendKey( map, Key.End );
                     Assert.True( Find<ListBox>( studio, "StudioChanges" ).SelectedItem == selected, "A disabled overview navigated" );
                     map.IsEnabled = true;
                 }

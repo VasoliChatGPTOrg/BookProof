@@ -56,10 +56,9 @@ public sealed partial class EditingChecks
         var ( studio, original, baseline ) = OpenLinkBooks();
         var before = TextProjection.Build( studio.Session.Project.After!, new() ).Text;
         PlaceLinkBookCaret( studio, mode, 2 );
-        var inserting = new AskedDialog<( SourcePageMarkerTarget Target, bool CanSet )>();
-        studio.DialogAnswers.PageMarker = ( target, canSet ) => inserting.Answer( ( target, canSet ), new PageMarkerEdit( "xvii", "proof-page" ) );
-        var ( buffer, created, xml ) = ExecuteOnLinkBook( studio, "insert-page" );
-        Assert.True( !inserting.Request.Target.Existing && inserting.Request.CanSet );
+        var inserting = new AskedDialog<( bool Existing, bool CanSet )>();
+        studio.DialogAnswers.PageMarker = ( target, canSet ) => inserting.Answer( ( target.Existing, canSet ), new PageMarkerEdit( "xvii", "proof-page" ) );
+        var ( buffer, created, xml ) = InsertOnLinkBook( studio, "insert-page", inserting );
         Assert.True( GuiListElement( xml, "proof-page" ).Value.Length == 0 && GuiListElement( xml, "a" ).Value == "Alpha bold", studio.GlobalStatus.Text ?? "Page marker did not preserve the word" );
         var editing = new AskedDialog<SourcePageMarkerTarget>();
         studio.DialogAnswers.PageMarker = ( target, _ ) => editing.Answer( target, new PageMarkerEdit( "xviii", "proof-next" ) );

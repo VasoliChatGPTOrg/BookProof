@@ -363,12 +363,7 @@ public sealed partial class ProofingChecks
         Assert.True( !DoubleTapFinding( studio, list ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ),
             "Double-tapping the empty table opened the selected finding" );
         // Issue #464: modified Enter belongs to the workspace shortcut, not the selected finding.
-        list.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( list, Key.Enter, CommandKeyModifiers );
         Assert.True( ReferenceEquals( studio.ProblemNavigationTask, navigation ), "Modified Enter opened the selected finding" );
         var row = list.ContainerFromIndex( list.SelectedIndex ) ?? throw new CheckFailedException( "The selected finding had no row" );
         DoubleTapFinding( studio, row );

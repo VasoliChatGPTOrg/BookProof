@@ -83,10 +83,9 @@ public sealed partial class EditingChecks
     {
         var ( studio, original, baseline ) = OpenLinkBooks();
         PlaceLinkBookCaret( studio, mode, 2 );
-        var inserting = new AskedDialog<( SourceFootnoteTarget Target, bool CanSet )>();
-        studio.DialogAnswers.Footnote = ( target, canSet ) => inserting.Answer( ( target, canSet ), new FootnoteEdit( "[1]", "First note" ) );
-        var ( buffer, created, xml ) = ExecuteOnLinkBook( studio, "insert-footnote" );
-        Assert.True( !inserting.Request.Target.Existing && inserting.Request.CanSet );
+        var inserting = new AskedDialog<( bool Existing, bool CanSet )>();
+        studio.DialogAnswers.Footnote = ( target, canSet ) => inserting.Answer( ( target.Existing, canSet ), new FootnoteEdit( "[1]", "First note" ) );
+        var ( buffer, created, xml ) = InsertOnLinkBook( studio, "insert-footnote", inserting );
         Assert.True( xml.Descendants().Any( element => element.Attribute( "role" )?.Value == "doc-footnote" ), studio.GlobalStatus.Text ?? "Footnote was not inserted" );
         Assert.True( buffer is { Modified: false, Error: null } );
         var editing = new AskedDialog<SourceFootnoteTarget>();

@@ -394,12 +394,7 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         var floating = workspace.FloatingWindow( "html" )!;
         Assert.True( floating.IsVisible && source.Text == "Pending source" );
-        floating.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.F1,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( floating, Key.F1, CommandKeyModifiers );
         Assert.True( shortcut );
         floating.Close();
         Dispatcher.UIThread.RunJobs();

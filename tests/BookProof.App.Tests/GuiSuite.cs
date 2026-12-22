@@ -177,6 +177,17 @@ public abstract partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
     }
 
+    /// <summary>Sends a key to one control without moving the keyboard focus to it.</summary>
+    private protected static void SendKey( Control target, Key key, KeyModifiers modifiers = KeyModifiers.None )
+    {
+        target.RaiseEvent( new KeyEventArgs
+        {
+            RoutedEvent = InputElement.KeyDownEvent,
+            Key = key,
+            KeyModifiers = modifiers
+        } );
+    }
+
     private protected StudioWindow StartupDemo()
     {
         var studio = ( StudioWindow ) Track( App.CreateMainWindow( [ "--demo" ], Scripted ) );

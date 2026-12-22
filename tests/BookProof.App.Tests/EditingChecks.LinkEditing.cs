@@ -205,6 +205,14 @@ public sealed partial class EditingChecks
         return ( buffer, draft, xml );
     }
 
+    /// <summary>Inserts through a dialog on the link book. The dialog opens once, for a target that does not exist yet and can be set.</summary>
+    private static ( SourceBuffer Buffer, string Draft, XDocument Xml ) InsertOnLinkBook( StudioWindow studio, string command, AskedDialog<( bool Existing, bool CanSet )> dialog )
+    {
+        var inserted = ExecuteOnLinkBook( studio, command );
+        Assert.Equal( ( false, true ), dialog.Request );
+        return inserted;
+    }
+
     /// <summary>A draft as it stands with its parsed markup.</summary>
     private static ( string Draft, XDocument Xml ) ParsedDraft( SourceBuffer buffer )
     {

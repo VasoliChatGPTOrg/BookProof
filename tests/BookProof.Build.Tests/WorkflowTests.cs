@@ -264,7 +264,8 @@ public sealed partial class WorkflowTests
             var numbers = Enumerable.Range( 1, parts.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );
             Assert.Equal( numbers, parts.Select( part => Field( part, "shard" ) ) );
             // The filter ignores case, so a bare ReviewChecks would also select a method such as PrintPreviewChecks.
-            Assert.Equal( classes.Select( type => $".{type}." ), parts.SelectMany( part => Field( part, "checks" )!.Split( '|' ) ).Order( StringComparer.Ordinal ) );
+            Assert.Equal( classes.Select( type => $".{type}." ),
+                parts.SelectMany( part => Field( part, "checks" )!.Split( '|' ) ).Order( StringComparer.Ordinal ) );
         }
     }
 

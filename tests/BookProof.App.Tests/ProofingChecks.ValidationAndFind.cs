@@ -125,11 +125,7 @@ public sealed partial class ProofingChecks
         var duplicate = list.Items.OfType<InspectionRow>().Single( row => row.Name == "Duplicate ID" );
         list.SelectedItem = duplicate;
         Assert.True( studio.State.ActivePath == "book.xhtml", "Browsing problems must not steal editor focus" );
-        list.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( list, Key.Enter );
         Pump( studio.WhenIdleAsync() );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
         Assert.True( editor.SelectedText == "<p id='duplicate-problem' data-check='x'>" && editor.CaretOffset == source.IndexOf( "<p id='duplicate-problem' data-check", StringComparison.Ordinal ) + editor.SelectionLength && editor.IsKeyboardFocusWithin );
@@ -161,11 +157,7 @@ public sealed partial class ProofingChecks
         studio.UpdateLayout();
         var detailText = details.GetVisualDescendants().OfType<SelectableTextBlock>().Single();
         var status = studio.GlobalStatus.Text;
-        detailText.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( detailText, Key.Enter );
         Assert.True( studio.GlobalStatus.Text == status && ReferenceEquals( list.SelectedItem, suggestion ),
             "Enter from the details opened the finding" );
         Pump( studio.NavigateProblemAsync( suggestion ) );
@@ -419,11 +411,7 @@ public sealed partial class ProofingChecks
         Assert.True( AutomationProperties.GetName( category ) == FindingsText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
         Execute( studio, ValidationCategoryCommands.All );
         category.Focus();
-        category.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Down
-        } );
+        SendKey( category, Key.Down );
         Dispatcher.UIThread.RunJobs();
         Assert.True( category.SelectedIndex == 1 && Listed().Length > 0 && Listed().All( row => row.Family == ValidationRuleFamily.LinksAndIds ),
             "Choosing the next category with the arrow key did not list it" );

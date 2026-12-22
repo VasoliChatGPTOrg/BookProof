@@ -42,6 +42,15 @@ public sealed partial class ShellChecks
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
     }
 
+    /// <summary>Answers the language dialog of a command with a tag and returns the target it was opened for.</summary>
+    private static SourceLanguageTarget SetLanguageTag( StudioWindow studio, string command, string tag )
+    {
+        var asked = new AskedDialog<SourceLanguageTarget>();
+        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, tag ) );
+        Execute( studio, command );
+        return asked.Request;
+    }
+
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
     private static LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
     {
@@ -105,10 +114,7 @@ public sealed partial class ShellChecks
         SelectBackward( editor, "😀" );
         editor.TextArea.Focus();
         var culture = CultureInfo.CurrentUICulture;
-        var asked = new AskedDialog<SourceLanguageTarget>();
-        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, "SR-latn" ) );
-        Execute( studio, "element-language" );
-        Assert.True( asked.Request is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
+        Assert.True( SetLanguageTag( studio, "element-language", "SR-latn" ) is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
         var changed = source.Replace( "<span id='s'>", "<span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">" );
         Assert.True( buffer.Draft == changed && editor.SelectedText == "😀" && editor.CaretOffset == editor.SelectionStart && other.Draft == pending && other.Error is not null, "Language edit lost the exact source target, reverse selection or unrelated draft" );
         Assert.True( book.Resources[ book.PackagePath! ].SequenceEqual( package ) && Preserved( original, bytes ) && ReferenceEquals( culture, CultureInfo.CurrentUICulture ) );
@@ -131,24 +137,15 @@ public sealed partial class ShellChecks
         var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         var source = buffer.Draft;
         var otherSource = other.Draft;
-        var asked = new AskedDialog<SourceLanguageTarget>();
-        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, "sr-CYRL-rs" ) );
-        Execute( studio, "document-language" );
-        Assert.True( asked.Request is { Document: true, LocalName: "html" } );
+        Assert.True( SetLanguageTag( studio, "document-language", "sr-CYRL-rs" ) is { Document: true, LocalName: "html" } );
         var xml = XDocument.Parse( buffer.Draft );
         Assert.True( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
         studio.SelectParagraph( buffer, 0 );
-        SourceLanguageTarget? selectedTarget = null;
-        studio.DialogAnswers.Language = target =>
-                {
-                    selectedTarget = target;
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "en-GB" ) );
-                };
-        Execute( studio, "element-language" );
+        var selectedTarget = SetLanguageTag( studio, "element-language", "en-GB" );
         using ( var model = new DesignDocument( buffer.Draft ) )
         {
             Assert.True( selectedTarget is { Document: false, LocalName: "h1", InheritedLanguage: "sr-Cyrl-RS" } && model.Blocks[ 0 ].GetAttribute( "lang" ) == "en-GB" && model.Blocks[ 0 ].GetAttribute( "xml:lang" ) == "en-GB",
-                $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selectedTarget?.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
+                $"{studio.GlobalStatus.Text}; target={selectedTarget.Name}, inherited={selectedTarget.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
         }
         studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Unknown ) );
         Execute( studio, "element-language" );
