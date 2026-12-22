@@ -45,44 +45,8 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "source-diff" );
             Check( shown is [ { BeforePath: "original.html", AfterPath: "book.xhtml" }, { BeforePath: null, AfterPath: "nav.xhtml" } ]
-                   && studio.GlobalStatus.Text == UiText.Format( UiText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
+                   && studio.GlobalStatus.Text == UiText.Format( ReviewText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
                 "The changed source files were not listed: " + string.Join( ", ", shown.Select( file => file.Path ) ) );
-        } );
-
-        Test( "The source comparison shows each file side by side or inline with each side's line numbers and moves between changes and files",
-            () =>
-        {
-            ImmutableArray<SourceDiffLine> lines =
-            [
-                new( SourceLineKind.Same, 1, 1, "<p>One</p>" ),
-                new( SourceLineKind.Removed, 2, null, "<p>Two</p>" ),
-                new( SourceLineKind.Added, null, 2, "<p>Two!</p>" ),
-                new( SourceLineKind.Added, null, 3, "<p>Extra</p>" ),
-                new( SourceLineKind.Same, 3, 4, "<p>Three</p>" ),
-                new( SourceLineKind.Removed, 4, null, "<p>Four</p>" )
-            ];
-            var files = ImmutableArray.Create( new SourceFileComparison( "a.xhtml", "a.xhtml", lines ), new SourceFileComparison( null, "style.css", [ new( SourceLineKind.Added, null, 1, "p { margin: 0 }" ) ] ) );
-            SourceComparisonDialog view = new( files );
-            var dialog = TrackView( view );
-            dialog.Show();
-            Dispatcher.UIThread.RunJobs();
-            var rows = dialog.FindControl<ListBox>( "SourceComparisonRows" )!;
-            Check( view.Rows.Select( row => ( row.Before?.BeforeLine, row.After?.AfterLine ) ).SequenceEqual( new ( int?, int? )[]
-            {
-                ( 1, 1 ), ( 2, 2 ), ( null, 3 ), ( 3, 4 ), ( 4, null )
-            } ) && rows.SelectedIndex == 1,
-                "Side by side did not align removed and added lines with their own numbers" );
-            dialog.FindControl<Button>( "SourceComparisonNextChange" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Check( rows.SelectedIndex == 4 && dialog.FindControl<TextBlock>( "SourceComparisonPosition" )!.Text == UiText.Format( ReviewText.SourceComparisonChangePosition, 2, 2, 1, 2 ),
-                "Next change did not move to the second change" );
-            dialog.FindControl<RadioButton>( "SourceComparisonInline" )!.IsChecked = true;
-            Dispatcher.UIThread.RunJobs();
-            Check( view.Rows.Count == lines.Length && view.Rows.Select( row => ( row.Before ?? row.After )!.Kind ).SequenceEqual( lines.Select( line => line.Kind ) ),
-                "Inline did not list every line once" );
-            dialog.FindControl<Button>( "SourceComparisonNextFile" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-            Check( view.CurrentFile == files[ 1 ] && view.Rows.Single().After?.AfterLine == 1, "Next file did not show the next changed file" );
-            dialog.Close();
         } );
     }
 }

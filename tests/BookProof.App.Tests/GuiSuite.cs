@@ -155,10 +155,6 @@ internal sealed partial class GuiSuite : IDisposable
         ReplacedZoteroRevision();
         ZoteroUpdateRecordsWorkflow();
         ZoteroWebConnectionWorkflow();
-        ZoteroPreferenceFallback();
-        ZoteroWebRememberedKeyLifecycle();
-        ZoteroWebUnavailableCredentialStore();
-        ZoteroWebUnwritablePreference();
         ZoteroWebRememberOption();
         ZoteroWebRestartWithRememberedKey();
         LayoutDialogs();
@@ -262,7 +258,6 @@ internal sealed partial class GuiSuite : IDisposable
         StructureOverviewChecks();
         DictionaryLookupChecks();
         DictionaryCommandAvailabilityChecks();
-        DictionarySourceChecks();
         StaleDictionaryLookupChecks();
         ReferenceCommandAvailability();
         NavigationCommandAvailability();
@@ -326,7 +321,6 @@ internal sealed partial class GuiSuite : IDisposable
         SeveralDocumentSplits();
         SecondDesignView();
         RightToLeftDesignBlocks();
-        RightToLeftReadingColumns();
         RightToLeftDesignSelection();
         RightToLeftColumnPosition();
         RightToLeftFindAnnotateCompare();

@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
     private void RegisterSourceCommands()
     {
         SessionViews.Add( CancelSourceWork );
-        WaitWhenSettled( () => TypingCompletionTask );
+        Activity.WaitWhenSettled( () => TypingCompletionTask );
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
         languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, LanguageReview.DetectAsync );
@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, SourceDraftActions.Actions );
         SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
-        commands.Register( _commandRouter, ChangeSourceFolding, NavigateSourceAsync, FindSourceAsync );
+        commands.Register( _commandRouter, ChangeSourceFolding, Navigator.NavigateAsync, FindSourceAsync );
         SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
         completion.Register( _commandRouter, Completion.CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
     }
@@ -117,7 +117,7 @@ public sealed partial class StudioWindow
 
     private SourceBuffer? ActiveBuffer => Session.FindBuffer( State.ActiveSide, State.ActivePath );
 
-    private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && HtmlSourceSelected;
+    private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && Selections.ActiveHtml;
 
     private bool HasSourceEditor( BookSide side, string path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path );
 
@@ -125,12 +125,10 @@ public sealed partial class StudioWindow
     {
         public SourceEditingSession? SourceSession => Window.SessionParticipants?.Find<SourceEditingSession>();
 
-        public SourceSelectionState Selections => Window.Selections;
-
         public ParagraphSelection? StyleSelection
         {
-            get => Window.StyleSelection;
-            set => Window.StyleSelection = value;
+            get => Window.StyleInspector.StyleSelection;
+            set => Window.StyleInspector.StyleSelection = value;
         }
 
         public SourceBuffer? ActiveBuffer => Window.ActiveBuffer;
@@ -140,8 +138,6 @@ public sealed partial class StudioWindow
 
         public SourceCommandWorkflows SourceEdits => Window._sourceEdits;
 
-        public SourceContentEdits ContentEdits => Window.ContentEdits;
-
         public bool ActiveSourceIsCss => !Window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
 
         public string FormatTitle => UiText.FormatSource;
@@ -150,7 +146,7 @@ public sealed partial class StudioWindow
 
         public TimeProvider TypingClock => Window.SourceTypingClock;
 
-        public string ValidationProfileKey() => Window.ValidationProfileKey();
+        public string ValidationProfileKey() => Window.Session.Project.Profile.ToJson();
 
         public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => Window.ActivateRenderedSubview( side, path, renderer );
 
@@ -177,7 +173,5 @@ public sealed partial class StudioWindow
         public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( AttributeDialogRequest request ) => Window.Dialogs.AttributesAsync( Window, request );
 
         public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
-
-        public void ReportFailure( Exception failure, string operation, string message ) => Window.ShowOperationFailure( failure, operation, message );
     }
 }

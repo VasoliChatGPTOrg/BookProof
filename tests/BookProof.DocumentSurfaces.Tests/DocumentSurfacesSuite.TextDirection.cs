@@ -1,6 +1,7 @@
 using System.Globalization;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using Avalonia;
 using Xunit;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
@@ -25,6 +26,20 @@ public sealed partial class DocumentSurfacesSuite
             && !TextDirection.IsRightToLeftLanguage( "sr-Latn" ), "The language did not decide without dir" );
         return;
         bool Rtl( IDocument from, string id ) => TextDirection.IsRightToLeft( from.GetElementById( id )! );
+    }
+
+    // Issue #618 (page-progression-direction="rtl" orders reading columns from the right; reading order unchanged): the first
+    // column of a band is the rightmost one, the next block that overflows it goes to the column on its left, and a book whose
+    // pages progress from the left keeps the first column on the left. Moved here from GuiSuite.RightToLeft (#667).
+    [ Fact( DisplayName = "Reading columns of a book whose pages progress from the right start at the right and continue leftwards" ) ]
+    public void OrdersColumnsByProgression()
+    {
+        var right = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, true );
+        var left = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, false );
+        Rect[] rtl = [ right.Place( 60 ), right.Place( 60 ) ];
+        Rect[] ltr = [ left.Place( 60 ), left.Place( 60 ) ];
+        Assert.True( rtl[ 0 ].X == 120 && rtl[ 1 ] is { X: 0, Y: 0 } && ltr[ 0 ].X == 0 && ltr[ 1 ] is { X: 120, Y: 0 },
+            "The columns were not ordered by page progression: " + string.Join( ", ", rtl.Concat( ltr ) ) );
     }
 
     // Issue #618 (page-progression-direction="rtl" orders reading columns and sheets from the right): the spine's stated

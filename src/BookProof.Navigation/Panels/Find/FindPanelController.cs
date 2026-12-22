@@ -1,3 +1,5 @@
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 
@@ -15,15 +17,11 @@ public interface IFindPanelHost : ISearchResultHost
 
     IDisposable ReportSearch( Action cancel );
 
-    string? Failure( Exception exception );
-
     void FilterChanges( string query );
 
     object? ChangeFilter { get; }
 
     ( string Title, string Detail ) Describe( TextChange change );
-
-    void Report( string message );
 }
 
 /// <summary>Coordinates query changes, cancellation and navigation for one Find panel.</summary>
@@ -83,9 +81,20 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         bool Current() => !host.Closed && ReferenceEquals( ActiveFind, find ) && ReferenceEquals( Session.Project.After, book );
     }
 
-    public void Attach( ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
+    /// <summary>Follows the panel and the queue of changes. F3 moves through the results wherever the focus is in the workspace.</summary>
+    public void Attach( Control workspace, ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
     {
         panel.Attach( () => Queue( true ), execute );
+        workspace.AddHandler( InputElement.KeyDownEvent,
+            ( _, e ) =>
+        {
+            if ( e.Key != Key.F3 || string.IsNullOrEmpty( panel.Query ) )
+                return;
+            e.Handled = true;
+            execute( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? FindCommands.Previous : FindCommands.Next );
+        },
+            RoutingStrategies.Tunnel,
+            true );
         changeFilter.SelectionChanged += ( _, _ ) =>
         {
             if ( panel.Scope == FindScope.Changes )
@@ -157,7 +166,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         }
         catch ( Exception ex )
         {
-            var failure = host.Failure( ex );
+            var failure = host.Failure( ex, NavigationText.Find, NavigationText.SearchFailed );
             if ( !ct.IsCancellationRequested && !host.Closed && failure is not null )
             {
                 panel.ShowResults( [], failure );

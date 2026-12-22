@@ -1,4 +1,5 @@
 using System.Globalization;
+using AngleSharp.Dom;
 using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -11,22 +12,36 @@ public interface IDesignRangeHost
 {
     EditingSession Session { get; }
 
+    LinkedEditors Linked { get; }
+
+    SuppressionScope Restoring { get; }
+
     bool UsesCode { get; }
 
     void Report( string message );
 
-    void ShowRange( SourceBuffer buffer, DocumentSelection selection, bool focus );
+    /// <summary>Makes the paragraph the target of styles while the range across it stays selected.</summary>
+    void SelectParagraph( SourceBuffer buffer, int index );
 
-    void ResumeParagraph( SourceBuffer buffer );
+    void UpdateDocumentStatus();
 
     Task ExecuteAsync( string command );
 
-    Task InsertBreakAsync( bool soft );
+    /// <summary>Breaks the paragraph at the caret or over the text selected in it.</summary>
+    Task BreakAsync( bool soft );
 
-    Task ReplaceAsync( string value );
+    /// <summary>Joins the paragraph that opens at <paramref name="opening"/> in the source with its neighbour.</summary>
+    Task MergeAsync( int opening, bool backward );
+
+    Task BreakRangeAsync( bool soft );
+
+    Task ReplaceRangeAsync( string value );
 }
 
-/// <summary>Owns cross-paragraph selection for a set of document panes. Resolve the session at input time so reopening a book does not retain an old draft.</summary>
+/// <summary>
+/// Owns typing at paragraph boundaries and the selection across paragraphs for a set of document panes. Resolve the session at input time
+/// so reopening a book does not retain an old draft.
+/// </summary>
 public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews views, EventWork events )
 {
     private EditingSession Session => host.Session;
@@ -160,7 +175,7 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
         {
             case { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift }:
                 args.Handled = true;
-                await host.InsertBreakAsync( args.KeyModifiers == KeyModifiers.Shift );
+                await host.BreakRangeAsync( args.KeyModifiers == KeyModifiers.Shift );
                 break;
             case { KeyModifiers: KeyModifiers.None, Key: Key.Back or Key.Delete }:
                 args.Handled = true;
@@ -231,7 +246,22 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
         view.Selection = range;
         view.Position = range.Active;
         view.ActiveSubview = EditorView.Design;
-        host.ShowRange( buffer, range, focus );
+        if ( range.Active.BlockIndex is { } index )
+        {
+            host.SelectParagraph( buffer, index );
+            if ( focus && views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) &&
+                EditableDesignParagraph.DisplayOf( target ) is { } display )
+            {
+                using ( host.Restoring.Enter() )
+                {
+                    display.Focus();
+                }
+            }
+        }
+
+        host.Linked.HighlightDesignSelection( buffer, expandCaretElement: false );
+        host.Linked.LinkDesignSelection( buffer, navigate: false );
+        host.UpdateDocumentStatus();
     }
 
     private bool TryExtendDesignRange( SourceBuffer buffer, DocumentSelection range, KeyEventArgs args )
@@ -265,7 +295,7 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
             SetDesignRange( buffer, new( edge, edge ), true );
             if ( buffer is { ReadOnly: false, Error: null } )
             {
-                host.ResumeParagraph( buffer );
+                ResumeParagraph( buffer );
             }
             return true;
         }
@@ -353,5 +383,47 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
         return backward ? boundaries.LastOrDefault( item => item < offset ) : boundaries.FirstOrDefault( item => item > offset, text.Length );
     }
 
-    public Task ReplaceAsync( string value ) => host.ReplaceAsync( value );
+    public Task ReplaceAsync( string value ) => Current is null ? Task.CompletedTask : host.ReplaceRangeAsync( value );
+
+    /// <summary>Opens the paragraph that holds the selection, so typing goes on where an edit left the caret.</summary>
+    public void ResumeParagraph( SourceBuffer buffer )
+    {
+        if ( State.ViewFor( buffer.Side, buffer.Path ).Selection is not { Active: { BlockIndex: { } index } active } selection || selection.Anchor.BlockIndex != index ||
+            !views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var control ) || control is not EditableDesignParagraph paragraph )
+            return;
+        paragraph.OpenEditor( selection.Anchor.TextOffset, active.TextOffset, selection.Anchor.SourceOffset, active.SourceOffset );
+    }
+
+    /// <summary>Enter breaks the paragraph. Backspace at its start and Delete at its end join it with its neighbour.</summary>
+    public void AttachParagraph( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element )
+    {
+        if ( element.LocalName != HtmlTags.Preformatted )
+        {
+            editor.AddHandler( InputElement.KeyDownEvent,
+                ( _, args ) => events.Start( () => ParagraphKeyDownAsync( editor, document, element, args ) ),
+                RoutingStrategies.Tunnel );
+        }
+    }
+
+    private async Task ParagraphKeyDownAsync( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element, KeyEventArgs args )
+    {
+        var enter = args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift };
+        var backward = args.Key == Key.Back;
+        var merge = args.KeyModifiers == KeyModifiers.None && ( backward || args.Key == Key.Delete ) &&
+            editor.SelectionStart == editor.SelectionEnd && editor.CaretIndex == ( backward ? 0 : editor.Text?.Length );
+        if ( !enter && !merge || editor.Composing )
+            return;
+
+        args.Handled = true;
+        if ( editor.IsReadOnly || !document.IsCurrent || host.UsesCode || !ReferenceEquals( ActiveBuffer, document.Buffer ) )
+            return;
+        if ( enter )
+        {
+            await host.BreakAsync( args.KeyModifiers == KeyModifiers.Shift );
+        }
+        else if ( document.Model.CurrentSourceOffset( element ) is { } opening )
+        {
+            await host.MergeAsync( opening, backward );
+        }
+    }
 }

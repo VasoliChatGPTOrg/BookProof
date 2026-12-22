@@ -20,6 +20,10 @@ public sealed partial class StudioWindow
 
         public EventWork Events => Window.Events;
 
+        public SourceSelectionState Selections => Window.Selections;
+
+        public SourceContentEdits ContentEdits => Window.ContentEdits;
+
         public Comparison? Comparison => Window.LiveComparison;
 
         public int PageCount => Window._scan.PageCount;
@@ -54,7 +58,13 @@ public sealed partial class StudioWindow
 
         public void Report( string message ) => Window.GlobalStatus.Text = message;
 
+        public string? Failure( Exception exception, string operation, string? context = null ) => Window.OperationFailure( exception, operation, context );
+
+        public void ReportFailure( Exception failure, string operation, string? message ) => Window.ShowOperationFailure( failure, operation, message );
+
         public void ShowStatus( string message ) => Window.GlobalStatus.Text = message;
+
+        public string? EditingUnavailable() => Window.ContentEditingUnavailable();
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
 

@@ -54,12 +54,11 @@ public sealed class ChangesPanel : ToolPanel
         };
     }
 
-    public ChangesPanel( NameScope names, Func<string, Control> glyph, IReadOnlyList<string>? excerpts ) : base( names )
+    public ChangesPanel( NameScope names, Func<string, Control> glyph ) : base( names )
     {
-        var mockup = excerpts is not null;
         _glyph = glyph;
         RowDefinitions = StudioLayout.Rows( "Changes.Rows" );
-        Children.Add( _count = Named( "StudioChangeCount", Heading( mockup ? ReviewText.Label24Changes : ControlsText.Changes ) ) );
+        Children.Add( _count = Named( "StudioChangeCount", Heading( ControlsText.Changes ) ) );
         Place( this, Query = Named( "StudioChangeSearch", Field( ReviewText.SearchChanges ) ), 1 );
         Place( this,
             Row( glyph( "filter" ),
@@ -70,23 +69,17 @@ public sealed class ChangesPanel : ToolPanel
                         new( ChangeFilter.Reviewed, ReviewText.ReviewedChangesFilter ),
                         new( ChangeFilter.Skipped, ReviewText.SkippedChangesFilter ),
                         new( ChangeFilter.Restored, ReviewText.RestoredChangesFilter ) ) ),
-                _reviewed = Named( "StudioReviewedCount", Text( mockup ? ReviewText.Label8Reviewed : "", StudioClasses.Muted ) ) ),
+                _reviewed = Named( "StudioReviewedCount", Text( "", StudioClasses.Muted ) ) ),
             2 );
-        Results = Named( "StudioChanges", new ListBox
-        {
-            SelectedIndex = 0,
-            // Ctrl and Shift extend the selection for a selected-changes batch; a plain click or navigation selects one change.
-            SelectionMode = SelectionMode.Multiple,
-            Classes = { StudioClasses.Changes }
-        } );
-        if ( excerpts is not null )
-        {
-            AddPreview( excerpts );
-        }
-        else
-        {
-            Results.ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) );
-        }
+        Results = Named( "StudioChanges",
+            new ListBox
+            {
+                SelectedIndex = 0,
+                // Ctrl and Shift extend the selection for a selected-changes batch; a plain click or navigation selects one change.
+                SelectionMode = SelectionMode.Multiple,
+                ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) ),
+                Classes = { StudioClasses.Changes }
+            } );
         _overview = new( names,
             change =>
         {
@@ -100,17 +93,13 @@ public sealed class ChangesPanel : ToolPanel
             }
 
             Results.ScrollIntoView( change );
-        } )
-        {
-            IsVisible = !mockup
-        };
+        } );
         Place( this, _overview, 3 );
         Results.SelectionChanged += ( _, _ ) => UpdateOverviewSelection();
         Place( this, Results, 4 );
-        _progressText = Named( "StudioReviewProgressLabel", Text( mockup ? ReviewText.Label8Of24Reviewed : "", StudioClasses.Muted ) );
+        _progressText = Named( "StudioReviewProgressLabel", Text( "", StudioClasses.Muted ) );
         _progress = Named( "StudioReviewProgress", new ProgressBar
         {
-            Value = mockup ? 33 : 0,
             Classes = { StudioClasses.ReviewProgress }
         } );
         Place( this, new StackPanel
@@ -120,8 +109,15 @@ public sealed class ChangesPanel : ToolPanel
         }, 5 );
     }
 
-    private void AddPreview( IReadOnlyList<string> excerpts )
+    /// <summary>Shows the fixed rows and progress of a preview, which has no comparison behind it.</summary>
+    public void ShowSample( IReadOnlyList<string> excerpts )
     {
+        _count.Text = ReviewText.Label24Changes;
+        _reviewed.Text = ReviewText.Label8Reviewed;
+        _progressText.Text = ReviewText.Label8Of24Reviewed;
+        _progress.Value = 33;
+        _overview.IsVisible = false;
+        Results.ItemTemplate = null;
         var entries = new[]
         {
             ( ReviewText.PreviewOcrCorrection, excerpts[ 0 ], "error" ),

@@ -955,4 +955,25 @@
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Нацрти су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
   </data>
+  <data name="CancelRunningWork" xml:space="preserve">
+    <value>Откажи операције у току</value>
+  </data>
+  <data name="RunningWorkCanceled" xml:space="preserve">
+    <value>Операције у току су отказане · радни простор задржава приказане резултате</value>
+  </data>
+  <data name="WorkWithOthers" xml:space="preserve">
+    <value>{0} (+{1})</value>
+  </data>
+  <data name="BookProofLicensesAndNotices" xml:space="preserve">
+    <value>Лиценце и напомене за BookProof</value>
+  </data>
+  <data name="NewWorkspaceName" xml:space="preserve">
+    <value>Мој радни простор</value>
+  </data>
+  <data name="WorkspaceExported" xml:space="preserve">
+    <value>Радни простор {0} је извезен у {1}.</value>
+  </data>
+  <data name="WorkspaceNoLongerKept" xml:space="preserve">
+    <value>Тај радни простор више није сачуван.</value>
+  </data>
 </root>

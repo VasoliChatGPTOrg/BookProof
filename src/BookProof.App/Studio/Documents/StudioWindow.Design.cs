@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
 
         public Border CodePane( string path, Control content ) => Window.Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
 
-        public Border DesignPane( bool isReadOnly, Control content ) => Window.Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, isReadOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
+        public Border DesignPane( bool isReadOnly, Control content ) => Window.Panes.Frame( SourcePaneKind.Design, Capitals( UiText.Design ), isReadOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
 
         public Control Theme => Window;
 
@@ -57,9 +57,9 @@ public sealed partial class StudioWindow
 
         public string CopyShortcut => ShortcutConvention.Current.Describe( Key.C, ShortcutKeys.Command );
 
-        public void QueueUniformComparisonWidth() => Window.QueueUniformComparisonWidth();
+        public void QueueUniformComparisonWidth() => Window.UniformLayout.QueueLayout();
 
-        public void QueueViewportReading( BookSide side, EditorView renderer ) => Window.QueueViewportReading( side, renderer );
+        public void QueueViewportReading( BookSide side, EditorView renderer ) => Window.Positions.QueueViewportReading( side, renderer );
 
         public void AttachTouchZoom( Control surface ) => Window.AttachTouchZoom( surface );
 
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
 
         public Task SetActiveEditorAsync( EditorView editor ) => Window.SetActiveEditorAsync( editor );
 
-        public void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer ) => Window.NavigateToBookLocation( location, buffer );
+        public void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer ) => Window.Positions.Reveal( location, buffer );
 
         public void SelectParagraph( SourceBuffer buffer, int index ) => Window.SelectParagraph( buffer, index );
 
@@ -78,8 +78,6 @@ public sealed partial class StudioWindow
         public void AttachAutocorrect( DesignParagraphTextBox editor, SourceBuffer buffer, IElement element ) => Window.AttachDesignAutocorrect( editor, buffer, () => EffectiveLanguage( element ) );
 
         public void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer ) => Window.AttachDesignDraftMenu( edit, buffer );
-
-        public void AttachDesignParagraphKeys( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element ) => Window.AttachDesignParagraphKeys( editor, document, element );
 
         public void ActivateEditor( TextBox editor ) => Window._activeText = editor;
 

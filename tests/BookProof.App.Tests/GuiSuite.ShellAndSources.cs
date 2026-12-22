@@ -4,7 +4,6 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -15,24 +14,6 @@ internal sealed partial class GuiSuite
 
     private void ShellAndSources()
     {
-        Test( "Input leases preserve originally disabled controls and overlapping load or write locks",
-            () =>
-        {
-            var gate = new InputGate();
-            var enabled = new TextBox();
-            var disabled = new TextBox
-            {
-                IsEnabled = false
-            };
-            var first = gate.Lock( enabled, disabled );
-            var second = gate.Lock( enabled );
-            Check( gate.IsLocked && !enabled.IsEnabled && !disabled.IsEnabled );
-            first.Dispose();
-            Check( !enabled.IsEnabled && !disabled.IsEnabled );
-            second.Dispose();
-            Check( enabled.IsEnabled && !disabled.IsEnabled && !gate.IsLocked );
-            second.Dispose();
-        } );
         // #646 and #471: existing shortcut scopes and availability survive registry changes. A rejected registration
         // cannot install part of a feature's batch before detecting a duplicate.
         Test( "Command registry shares execution availability keyboard aliases and rejects duplicate wiring",

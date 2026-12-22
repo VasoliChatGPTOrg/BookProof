@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        public Task<bool> RevealAsync( DocumentLocation start, int length, Func<bool> current ) => Window.RevealSourceRangeAsync( start, length, current );
+        public Task<bool> RevealAsync( DocumentLocation start, int length, Func<bool> current ) => Window.Navigator.RevealAsync( start, length, current );
 
         public Task OpenAsync( DocumentLocation location, Func<bool> current ) => Window.OpenExplorerLocationAsync( location, current );
 

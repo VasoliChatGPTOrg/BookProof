@@ -71,8 +71,6 @@ public sealed partial class StudioWindow : Window
 
     internal InterfaceLanguageSetting UiLanguage => _runtime.UiLanguage;
 
-    private static DocumentPreview Preview => DocumentPreview.Sample;
-
     internal IExternalLinks ExternalLinks => _runtime.ExternalLinks;
 
     internal StudioWindow( StudioRuntime runtime, string? screen = null, bool mockup = false )
@@ -90,14 +88,14 @@ public sealed partial class StudioWindow : Window
         NameScope.SetNameScope( this, _names );
         ConfigureWindow();
         ConfigureRibbonTitleBar();
-        _navigation = new( _names, new ChangesPanel( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null ) );
+        _navigation = new( _names, new ChangesPanel( _names, icon => Glyph( icon ) ) );
         _document = new( _names, this );
-        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), DefaultStyleGallery() );
+        _ribbon = new( _names, UiText.StartOpenBook, BrandMark.Create(), DefaultStyleGallery() );
         _validation = new( _names );
-        _sourceDiagnostics = new( _names, row => TrackStarted( NavigateSourceDiagnosticAsync( row ) ) );
+        _sourceDiagnostics = new( _names, row => Activity.Track( Navigator.OpenAsync( row ) ) );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
-            finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
+            finding => ProblemNavigationTask = ProblemNavigation.NavigateAsync( finding ) );
         _problems.SetContext( State, null );
         Shell = new Grid
         {
@@ -115,7 +113,7 @@ public sealed partial class StudioWindow : Window
         _pdfAlignment = BuildPdfAlignment();
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
-            Content = BuildDocument( screen ?? "edit" )
+            Content = BuildDocument()
         } );
         _pdfInspection = BuildPdfInspection();
         _inspector = BuildInspector();
@@ -130,7 +128,7 @@ public sealed partial class StudioWindow : Window
         ApplyResponsiveWorkspace();
         if ( Mockup )
         {
-            PresentPreview();
+            PresentPreview( screen ?? "edit" );
         }
         else
         {
@@ -149,7 +147,7 @@ public sealed partial class StudioWindow : Window
 
     private void ConfigureWindow()
     {
-        Title = Mockup ? UiText.PreviewWindowTitle : UiText.ApplicationName;
+        Title = UiText.ApplicationName;
         Width = Options.Window.Width;
         Height = Options.Window.Height;
         MinWidth = Options.Window.MinimumWidth;
@@ -172,70 +170,24 @@ public sealed partial class StudioWindow : Window
         Place( Body, InspectorHost, 0, 4 );
     }
 
-    private void ArrangeGlobalStatus( double width ) => _status.Arrange( width );
-
     private Border BuildNavigation()
     {
         var tabs = _navigation.Tabs;
         AttachChangeMenu();
         var tree = _navigation.Tree;
         tree.ContextMenu = ContextMenuCommands.Explorer( StudioCommandCatalog.Definitions, EpubFileCommands.ExplorerMenu(), Track );
-        if ( Mockup )
-        {
-            tree.Items.Add( PreviewTree( Preview.Title + EpubFormat.Extension,
-                true,
-                PreviewTree( ControlsText.Text, true, PreviewTree( "Predgovor.xhtml" ), PreviewTree( "Uvod.xhtml" ) ),
-                PreviewTree( FormattingText.Styles, false, PreviewTree( UiText.BookCss ) ),
-                PreviewTree( UiText.Images ),
-                PreviewTree( UiText.Fonts ),
-                PreviewTree( UiText.PackageOpf ) ) );
-        }
         WorkspaceToolTabs.Navigator( tabs, State.Mode, _navigation.Changes, BookNavigation( tree ) );
         return Surface( ToolsDocking.Frame( DockRegion.Left, tabs ) );
     }
 
-    private static TreeViewItem PreviewTree( string header, bool expanded = false, params TreeViewItem[] children ) => new()
-    {
-        Header = header,
-        IsExpanded = expanded,
-        ItemsSource = children
-    };
-
     /// <summary>The document area's rows after its tabs and editors: the divider above the bottom tools and the bottom tool region.</summary>
     internal const int DocumentToolDividerRow = DocumentSurface.DocumentToolDividerRow, DocumentToolRow = DocumentSurface.DocumentToolRow;
 
-    private Grid BuildDocument( string screen )
+    private Grid BuildDocument()
     {
-        var documents = DocumentTabs;
-        if ( Mockup )
-        {
-            documents.Items.Add( new TabItem
-            {
-                Header = Row( Glyph( "document" ), Text( "Predgovor.xhtml" ), IconCommand( "close-tab", DocumentSurfacesText.CloseDocument, "close" ) )
-            } );
-            documents.Items.Add( new TabItem
-            {
-                Header = "Uvod.xhtml"
-            } );
-        }
-        EditorHost.Content = Mockup ? PreviewDocument( screen ) : null;
         BottomHost.Content = BuildBottom();
         return _document.Root;
     }
-
-    private Control PreviewDocument( string screen ) => screen switch
-    {
-        "edit" => Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Paper( false, true ) ),
-        "split" => Columns( Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", Preview.Code() ),
-            Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Preview.Paper( false, false ) ) ),
-        "code" => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Preview.Code( true ) ),
-            Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Code() ) ),
-        "pdf" => Columns( Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
-            Panes.Frame( SourcePaneKind.Original, DocumentSurfacesText.OriginalEpubSourceHeader, "Kant_original.epub", Preview.Paper( true, false ) ),
-            Panes.Frame( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Preview.Paper( false, false ) ) ),
-        _ => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Preview.Paper( true, false ) ),
-            Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Paper( false, false ) ) )
-    };
 
     private InspectorPanel BuildInspector() => new( _names,
         BookStyles.Defaults,
@@ -276,23 +228,6 @@ public sealed partial class StudioWindow : Window
         WorkspaceToolTabs.Bottom( tabs, State.Mode, _correction.Tab, validation, _findPanel, UiText.PDFAlignment, _pdfAlignment.Root );
         return tabs;
     }
-
-    private Grid PdfPreview() => new()
-    {
-        RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
-        Children =
-        {
-            Row( Cmd( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
-                Text( "7 / 286" ),
-                Cmd( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
-                Choice( UiText.PDFZoom, ControlsText.FitWidth, "100%", "150%" ) ),
-            At( new Border
-            {
-                Classes = { StudioClasses.Scan, StudioClasses.PreviewScan },
-                Child = Preview.Paper( false, false )
-            }, 1 )
-        }
-    };
 
     private T Named<T>( string name, T control ) where T : Control => RegisterControl( _names, name, control );
 

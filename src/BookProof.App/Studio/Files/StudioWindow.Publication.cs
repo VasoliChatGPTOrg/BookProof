@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( PublishingText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
         if ( await Dialogs.PublicationReadinessAsync( this, readiness ) is { } command && !_closed )
         {
-            _ = TrackStarted( RunAfterCurrentCommandAsync( command ) );
+            _ = Activity.Track( RunAfterCurrentCommandAsync( command ) );
         }
     }
 #else

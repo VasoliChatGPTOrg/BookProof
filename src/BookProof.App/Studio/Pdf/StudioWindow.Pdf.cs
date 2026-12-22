@@ -111,7 +111,7 @@ public sealed partial class StudioWindow
         _pdfInspection.Image.Source = null;
 
         _scan.ReleaseRaster();
-        UpdatePdfInspector();
+        PdfPages.UpdatePdfInspector();
     }
 
     private void DisposeLivePdf()
@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
     {
         PdfCommands commands = new( () => ScanSession, () => FileWriteInProgress, UiText.Lookup );
         commands.Register( _commandRouter,
-            new( PdfPages.MoveLivePdfAsync, PdfPages.ApplyLivePdfZoom, zoomIn => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, zoomIn ) ),
+            new( PdfPages.MoveLivePdfAsync, PdfPages.ApplyLivePdfZoom, zoomIn => PdfPages.SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, zoomIn ) ),
                 RenderLivePdfAsync, PdfPages.TogglePdfNightColorsAsync, PdfPages.TogglePdfContinuousAsync ),
             new( PdfPages.SelectedLiveSourceMarker, () => PdfPages.SelectedAnchor, () => PdfPages.SelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
             new( ConfirmPdfRemovalAsync, ClearLivePdfData, RefreshRemovedPdfAsync ),

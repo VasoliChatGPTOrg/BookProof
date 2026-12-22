@@ -9,6 +9,9 @@ public sealed record InspectionSource( BookSide Side, string Path, [ property: J
 {
     public string Location => $"{Side} · {Path}" + ( Offset.HasValue ? $" · {Line}:{Column}" : " · resource" );
 
+    /// <summary>Whether the book still holds the inspected text at this path.</summary>
+    public bool IsCurrent( Book book ) => ( book.FindDocument( Path )?.Serialize() ?? ( book.Resources.TryGetValue( Path, out var bytes ) ? Book.Decode( bytes ) : null ) ) == Text;
+
     public override string ToString() => Location;
 }
 

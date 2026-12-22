@@ -108,14 +108,5 @@ public sealed partial class StudioWindow : IContentCommandHost
         } );
 
     private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result ) =>
-        StyleSelection = Selections.SetResult( buffer, result, ( source, offset ) => Linked.SourceLocation( source, offset ) );
-
-    private void ResumeContentParagraph( SourceBuffer buffer )
-    {
-        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
-        if ( selection?.Active.BlockIndex is not { } index || selection.Anchor.BlockIndex != index ||
-            !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var control ) || control is not EditableDesignParagraph paragraph )
-            return;
-        paragraph.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset, selection.Anchor.SourceOffset, selection.Active.SourceOffset );
-    }
+        StyleInspector.StyleSelection = Selections.SetResult( buffer, result, Linked.SourceLocation );
 }

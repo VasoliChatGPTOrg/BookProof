@@ -176,7 +176,7 @@ internal sealed partial class GuiSuite
             var hunks = Enumerable.Range( 1, changes )
                 .Select( number => new TextChange( number, number % projection.Text.Length, 0, number % projection.Text.Length, 1, "", "x", "dense-" + number ) )
                 .ToArray();
-            var panel = new ChangesPanel( new NameScope(), _ => new TextBlock(), null );
+            var panel = new ChangesPanel( new NameScope(), _ => new TextBlock() );
             panel.Refresh( new( projection, projection, hunks ), ImmutableHashSet<string>.Empty, ImmutableHashSet<string>.Empty, false, null, true );
             panel.ShowCurrency( changes, false, false );
             studio.Content = panel;

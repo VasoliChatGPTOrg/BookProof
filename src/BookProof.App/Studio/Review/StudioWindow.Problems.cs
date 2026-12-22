@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
 
         public async Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic )
         {
-            await Window.NavigateSourceDiagnosticAsync( new( buffer, source, diagnostic, true ) );
+            await Window.Navigator.OpenAsync( new SourceDiagnosticRow( buffer, source, diagnostic, true ) );
             return Window.GlobalStatus.Text;
         }
 
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
 
         public Task<AccessibilityAuditFinding?> ChooseAsync( FindingsSnapshot result ) => Window.Dialogs.AccessibilityFindingsAsync( Window, result );
 
-        public Task RevealAsync( DocumentLocation location, int length, Func<bool> current ) => Window.RevealSourceRangeAsync( location, length, current );
+        public Task RevealAsync( DocumentLocation location, int length, Func<bool> current ) => Window.Navigator.RevealAsync( location, length, current );
 
         public Task OpenAsync( InspectionSource source, Func<bool> current, string changed ) => Window.OpenAnalyzedSourceAsync( source, current, changed );
 
@@ -58,6 +58,4 @@ public sealed partial class StudioWindow
     private Task StepProblemAsync( int direction ) => _problems.OpenStep( direction ) ? ProblemNavigationTask : Task.CompletedTask;
 
     internal Task NavigateProblemAsync( InspectionRow row ) => ProblemNavigation.NavigateAsync( row );
-
-    private Task NavigateAccessibilityFindingAsync( AccessibilityAuditFinding finding ) => ProblemNavigation.NavigateAsync( finding );
 }

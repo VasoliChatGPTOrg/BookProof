@@ -42,9 +42,6 @@
   <data name="BookProof" xml:space="preserve">
     <value>{0} · BookProof</value>
   </data>
-  <data name="BookProofLicensesAndNotices" xml:space="preserve">
-    <value>BookProof licenses and notices</value>
-  </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
   </data>
@@ -113,9 +110,6 @@
   </data>
   <data name="CouldNotOpenResourceMessage" xml:space="preserve">
     <value>Could not open resource: {0}</value>
-  </data>
-  <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
-    <value>Could not open source diagnostic: {0}</value>
   </data>
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Current document · select an original/revision book source first. PDF is not a text search target.</value>
@@ -284,9 +278,6 @@
   </data>
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Linked preview · editable</value>
-  </data>
-  <data name="LocationSelected" xml:space="preserve">
-    <value>{0} · {1}{2} · location selected</value>
   </data>
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Locked synchronization: follow navigation</value>
@@ -471,9 +462,6 @@
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Save the current project before replacing the PDF? Replace without saving retains all book drafts, but resets calibration and PDF verification for the new scan.</value>
   </data>
-  <data name="SearchFailed" xml:space="preserve">
-    <value>Search failed: {0}</value>
-  </data>
   <data name="SelectACommittedChangeFirst" xml:space="preserve">
     <value>Select a committed change first.</value>
   </data>
@@ -543,12 +531,6 @@
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
   </data>
-  <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
-    <value>Source diagnostic is stale; select the current error.</value>
-  </data>
-  <data name="SourceError" xml:space="preserve">
-    <value>{0} · {1} · source error {2}:{3}</value>
-  </data>
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Source folding is refreshing; retry shortly.</value>
   </data>
@@ -557,9 +539,6 @@
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
-  </data>
-  <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
-    <value>Source navigation unavailable: {0}</value>
   </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Source {2}:{3}</value>
@@ -668,9 +647,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
     <value>{0} · {1}
 
 This document has an unapplied draft. Save project includes all open drafts. Discard affects this draft only. Closing never removes the resource from the EPUB.</value>
-  </data>
-  <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
-    <value>This element has no visible Design block. Use Code to inspect its source.</value>
   </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>This finding describes committed content; its source has a pending draft. Apply or discard that draft and run Validation, or use its current source syntax diagnostics.</value>
@@ -852,12 +828,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="OpenAnOriginalAndARevisionToCompareTheirSources" xml:space="preserve">
     <value>Open an Original and a revision to compare their sources.</value>
   </data>
-  <data name="TheSourcesAreIdentical" xml:space="preserve">
-    <value>The XHTML and CSS sources are identical.</value>
-  </data>
-  <data name="SourceFilesDiffer" xml:space="preserve">
-    <value>{0} source files differ.</value>
-  </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
   </data>
@@ -894,15 +864,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="SelectedTextFont" xml:space="preserve">
     <value>Text font</value>
   </data>
-  <data name="CancelRunningWork" xml:space="preserve">
-    <value>Cancel the running operations</value>
-  </data>
-  <data name="RunningWorkCanceled" xml:space="preserve">
-    <value>Canceled the running operations · the workspace keeps the results it shows</value>
-  </data>
-  <data name="WorkWithOthers" xml:space="preserve">
-    <value>{0} (+{1})</value>
-  </data>
   <data name="WorkOpening" xml:space="preserve">
     <value>Opening…</value>
   </data>
@@ -920,9 +881,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>the interface action</value>
-  </data>
-  <data name="HeadingLevel" xml:space="preserve">
-    <value>Heading {0}</value>
   </data>
   <data name="SelectTextToCopyOrCut" xml:space="preserve">
     <value>Select text in Code or Design to copy or cut it.</value>
@@ -944,12 +902,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SearchLoadedBooks" xml:space="preserve">
     <value>loaded books</value>
-  </data>
-  <data name="SearchEverywherePlaceUnavailable" xml:space="preserve">
-    <value>That result is no longer available; search again.</value>
-  </data>
-  <data name="SearchEverywhereChangeHidden" xml:space="preserve">
-    <value>The change is no longer listed in Changes; search again.</value>
   </data>
   <data name="PageBreaksHelp" xml:space="preserve">
     <value>Draws the book's own printed page markers (doc-pagebreak) with their page labels. BookProof never invents page breaks: a book without markers shows none.</value>
@@ -980,9 +932,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Format painter</value>
-  </data>
-  <data name="RibbonCustom" xml:space="preserve">
-    <value>Custom</value>
   </data>
   <data name="RibbonDecreaseIndent" xml:space="preserve">
     <value>Decrease indent</value>
@@ -1584,21 +1533,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Open both books and let the comparison finish before exporting the review report.</value>
   </data>
-  <data name="ReviewReportComparisonChanged" xml:space="preserve">
-    <value>The comparison changed while choosing the destination; export the review report again.</value>
-  </data>
-  <data name="ReviewReportExported" xml:space="preserve">
-    <value>Review report exported: {0} differences ({1} unresolved, {2} reviewed, {3} skipped, {4} restored).</value>
-  </data>
-  <data name="DesignParagraphBreakInserted" xml:space="preserve">
-    <value>Paragraph break inserted.</value>
-  </data>
-  <data name="DesignSoftBreakInserted" xml:space="preserve">
-    <value>Line break inserted.</value>
-  </data>
-  <data name="DesignParagraphsMerged" xml:space="preserve">
-    <value>Paragraphs joined.</value>
-  </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Uniform typography</value>
   </data>
@@ -1764,9 +1698,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Find lists {1} places where the Revision names {0}.</value>
   </data>
-  <data name="WorkspaceExported" xml:space="preserve">
-    <value>Workspace {0} exported to {1}.</value>
-  </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Invalid or duplicate search category {0}.</value>
   </data>
@@ -1779,9 +1710,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
     <value>The workspace registration for {0} is missing, duplicated or invalid.</value>
   </data>
-  <data name="WorkspaceNoLongerKept" xml:space="preserve">
-    <value>That workspace is no longer kept.</value>
-  </data>
   <data name="WorkspaceCollisionQuestion" xml:space="preserve">
     <value>A workspace named {0}, or with the same identity, is already kept. Replace it, or keep both under a numbered name?</value>
   </data>
@@ -1790,9 +1718,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Keep both</value>
-  </data>
-  <data name="NewWorkspaceName" xml:space="preserve">
-    <value>My workspace</value>
   </data>
   <data name="CompleteWhileTypingCommand" xml:space="preserve">
     <value>Complete While Typing</value>

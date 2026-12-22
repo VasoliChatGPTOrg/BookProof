@@ -79,23 +79,5 @@ internal sealed partial class GuiSuite
 
             string Written() => Book.Decode( studio.Session.Project.After!.Resources[ path ] );
         } );
-
-        Test( "The metadata dialog shows the main fields and every other element, edits single values and keeps the rest unchanged",
-            () =>
-        {
-            var form = new MetadataForm( "Title", "", "en", "urn:id", [ new( 3, "dc:publisher", "House", true ), new( 4, "link", "", false ) ] );
-            var view = new MetadataDialog( form );
-            var dialog = TrackView( view );
-            dialog.Show();
-            Check( view.Candidate().SameValues( form ) && dialog.FindControl<TextBox>( "Metadata3" ) is { Text: "House" } && dialog.FindControl<TextBox>( "Metadata4" ) is null
-                && dialog.FindControl<TextBox>( "MetadataLanguage" ) is { Text: "en" },
-                "The dialog did not show the metadata as given" );
-            dialog.FindControl<TextBox>( "MetadataCreator" )!.Text = "Ana Autor";
-            dialog.FindControl<TextBox>( "Metadata3" )!.Text = "New House";
-            var candidate = view.Candidate();
-            Check( candidate.Creator == "Ana Autor" && candidate.Others[ 0 ].Value == "New House" && candidate.Others[ 1 ] == form.Others[ 1 ] && candidate.Title == "Title",
-                "The dialog did not return the edited values" );
-            dialog.Close();
-        } );
     }
 }

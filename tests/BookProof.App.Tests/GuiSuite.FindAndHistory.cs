@@ -134,7 +134,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( first, valid );
             Check( list.ItemCount == 1 );
             var active = studio.State.ActivePath;
-            Pump( studio.NavigateSourceDiagnosticAsync( row ) );
+            Pump( studio.Navigator.OpenAsync( row ) );
             Check( studio.State.ActivePath == active && studio.GlobalStatus.Text!.Contains( "stale" ) );
             row = list.Items.OfType<SourceDiagnosticRow>().Single();
             studio.State.Scope = BookViewScope.CurrentHtml;

@@ -1,7 +1,4 @@
 using System.Globalization;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.VisualTree;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 
@@ -12,8 +9,6 @@ public sealed partial class StudioWindow
     partial void RegisterReferenceCommands();
 
     private readonly CommandRouter _commandRouter;
-
-    private bool CommandExecuting => _commandRouter.IsExecuting;
 
     internal Task CommandTask => _commandRouter.LastExecution;
 
@@ -40,13 +35,13 @@ public sealed partial class StudioWindow
         AttachFindActions();
         AttachZoomActions();
         AttachPdfAlignmentActions();
-        AttachCommandSearch();
+        SearchShortcuts.Attach( this, TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ), key => _commandRouter.Shortcut( key ), StartCommand );
         AttachDocumentTabActions();
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
         AttachPdfActions();
-        AttachWorkspaceShortcuts();
-        AttachInlineFormattingShortcuts();
+        KeyboardEscape.Attach( this );
+        Shortcuts.Attach( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin == true );
         AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();
@@ -55,10 +50,10 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentAndReviewEvents()
     {
-        WaitWhenIdle( () => SplitView.PreviewUpdateTask );
-        WaitWhenIdle( () => SelectedChangeTask );
-        WaitWhenIdle( () => ProblemNavigationTask );
-        WaitWhenSettled( () => PositionStatusTask );
+        Activity.WaitWhenIdle( () => SplitView.PreviewUpdateTask );
+        Activity.WaitWhenIdle( () => SelectedChangeTask );
+        Activity.WaitWhenIdle( () => ProblemNavigationTask );
+        Activity.WaitWhenSettled( () => PositionStatusTask );
         Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
         _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
         {
@@ -67,41 +62,7 @@ public sealed partial class StudioWindow
         }, QueueSelectedChange, () => FilterLiveChanges() );
     }
 
-    private void AttachWorkspaceShortcuts()
-    {
-        KeyboardEscape.Attach( this );
-        AddHandler( KeyDownEvent,
-            ( _, e ) => Events.Start( async () =>
-        {
-            if ( e.KeyModifiers != KeyModifiers.Alt || e.Key is not ( Key.Down or Key.Up ) )
-                return;
-            if ( e.Source is Control origin && ( origin is ComboBox || origin.GetVisualAncestors().OfType<ComboBox>().Any() ) )
-                return;
-            if ( _commandRouter.Shortcut( e ) is not { } command )
-                return;
-            e.Handled = true;
-            await ExecuteAsync( command );
-        } ),
-            RoutingStrategies.Tunnel,
-            true );
-        KeyDown += ( _, e ) => Events.Start( async () =>
-        {
-            if ( _navigation.Tree.IsKeyboardFocusWithin && _commandRouter.ExplorerShortcut( e ) is { } refresh )
-            {
-                e.Handled = true;
-                await ExecuteAsync( refresh );
-                return;
-            }
-            if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
-                return;
-            var id = _commandRouter.Shortcut( e );
-            if ( id is not null && !InlineFormattingCommands.ToggleIds.Contains( id ) )
-            {
-                e.Handled = true;
-                await ExecuteAsync( id );
-            }
-        } );
-    }
+    private WorkspaceShortcuts Shortcuts => field ??= new( _commandRouter, StartCommand );
 
     private void AttachProjectLifecycle()
     {
@@ -135,7 +96,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Dispatches a command; <see cref="WhenIdleAsync"/> waits for it wherever it was started (TD-87, #640).</summary>
-    internal Task ExecuteAsync( string id ) => TrackStarted( DispatchCommandAsync( id ) );
+    internal Task ExecuteAsync( string id ) => Activity.Track( DispatchCommandAsync( id ) );
 
     private async Task DispatchCommandAsync( string id )
     {
@@ -153,7 +114,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            QueueDraftStyles();
+            DraftStyles.Queue();
         }
     }
 
@@ -183,10 +144,11 @@ public sealed partial class StudioWindow
         RegisterStyleCommands();
         RegisterFindCommands();
         RegisterSynchronizationCommands();
-        _commandRouter.Register( "licenses", ShowLicensesAsync );
+        _commandRouter.Register( "licenses", () => DialogViewWindow.ShowAsync<object?>( this,
+            new LicensesDialog( BundledAssets.LicenseNames.Select( name => ( name, BundledAssets.License( name ) ) ) ) ) );
         RegisterReferenceCommands();
-        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync(), CommandExecutionMode.Picker );
-        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ), CommandExecutionMode.Picker );
+        _commandRouter.Register( "command-search", () => PlaceSearch.ShowAsync( SearchCategory.Actions ), CommandExecutionMode.Picker );
+        _commandRouter.Register( "search-everywhere", () => PlaceSearch.ShowAsync( SearchCategory.All ), CommandExecutionMode.Picker );
         _commandRouter.VerifyCatalog( Commands.Keys, StudioCommandCatalog.PendingPlacements );
     }
 

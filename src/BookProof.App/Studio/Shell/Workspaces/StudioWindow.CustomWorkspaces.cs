@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         if ( await SaveLivePathAsync( FilePatterns.WorkspaceFileName( definition.Name ), FilePatterns.WorkspacePattern ) is not { } path || _closed )
             return;
         await Storage.WriteWorkspaceAsync( definition, path, ProtectedFileInputs() );
-        GlobalStatus.Text = UiText.Format( UiText.WorkspaceExported, definition.Name, Path.GetFileName( path ) );
+        GlobalStatus.Text = UiText.Format( ShellText.WorkspaceExported, definition.Name, Path.GetFileName( path ) );
     }
 
     private async Task ImportWorkspaceAsync()
@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
     {
         if ( KeptWorkspaces().FirstOrDefault( candidate => candidate.Id == id ) is not { } workspace )
         {
-            GlobalStatus.Text = UiText.WorkspaceNoLongerKept;
+            GlobalStatus.Text = ShellText.WorkspaceNoLongerKept;
             return;
         }
 
@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
         {
             start = start with
             {
-                Name = UiText.NewWorkspaceName
+                Name = ShellText.NewWorkspaceName
             };
         }
         else if ( TemplateSelected )

@@ -7,14 +7,10 @@ public sealed partial class StudioWindow
 {
     private SynchronizationSession? SyncSession => SessionParticipants?.Find<SynchronizationSession>();
 
-    private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
-
     private SyncControls AlignmentMenu => field ??= new( new SyncControlsHost( this ), UiText.Lookup );
 
     // The synchronization button of the status bar; the constructor asks through this method for the same reason as
     // it does through DefaultStyleGallery.
-    private Button SyncStatusButton() => AlignmentMenu.StatusButton();
-
     private sealed class SyncControlsHost( StudioWindow window ) : FeatureHost( window ), ISyncControlsHost
     {
         public bool ActionsAttached => Window._actionsAttached;
@@ -32,7 +28,7 @@ public sealed partial class StudioWindow
         public Button EditorModeButton( string id, string label ) => Window.EditorModeButton( id, label );
     }
 
-    private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
+    private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : SyncPlanner.PaneFor( State.ActiveSide );
 
     private SyncPresentation SyncFeedback => field ??= new( () => SyncSession, CancelSynchronization,
         AlignmentMenu.Refresh, UpdateLivePdfControls, _syncScroll.StopAll, message => GlobalStatus.Text = message );
@@ -68,8 +64,8 @@ public sealed partial class StudioWindow
         CancelChangeNavigation();
         _syncScroll.StopAll();
         PositionIndicator.Cancel();
-        RetireNavigationMap();
-        ResetUniformMatches();
+        Maps.Retire();
+        UniformLayout.Reset();
         Positions.ClearReveals();
         SyncFeedback.Clear();
     }
@@ -93,8 +89,6 @@ public sealed partial class StudioWindow
 
     internal Task<NavigationMap>? NavigationMapBuild => Maps.Build;
 
-    private void RetireNavigationMap() => Maps.Retire();
-
     private SyncHost SyncAdapter => field ??= new( this );
 
     private sealed class SyncHost( StudioWindow window ) : FeatureHost( window ), ISyncHost, ISyncFollowers, ISynchronizedBookHost
@@ -107,11 +101,11 @@ public sealed partial class StudioWindow
 
         internal SynchronizedBooks Books => field ??= new( this, Window.Views, Window._syncScroll, Window._synchronizing, Window._restoringLocations );
 
-        public void UpdateTabs() => Window.UpdateActiveDocumentTabs();
+        public void UpdateTabs() => Window.TabActions.UpdateActiveDocumentTabs();
 
         public void Rebuild( BookSide side ) => Window.RebuildBookPane( side );
 
-        public void StoreReading( ReadingPosition reading ) => Window.StoreReading( reading );
+        public void StoreReading( ReadingPosition reading ) => Window.Positions.StoreReading( reading );
 
         public void EndReveal( BookSide side ) => Window.Positions.EndReveal( side );
 
@@ -155,7 +149,7 @@ public sealed partial class StudioWindow
 
     private void RegisterSynchronizationCommands()
     {
-        WaitWhenIdle( () => SynchronizationTask );
+        Activity.WaitWhenIdle( () => SynchronizationTask );
         SessionViews.Add( DisposeSynchronization, CancelSynchronization );
         _commandRouter.Register( "sync",
             () =>

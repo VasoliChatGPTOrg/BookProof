@@ -12,8 +12,6 @@ public sealed partial class StudioWindow
 
     private sealed class SelectionHost( StudioWindow window ) : FeatureHost( window ), ISourceSelectionHost, ISourceEditHost, ISourceNavigationHost
     {
-        public SourceSelectionState Selections => Window.Selections;
-
         public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path );
 
         public bool CanEdit => Window.ContentEditingUnavailable() is null;
@@ -26,15 +24,25 @@ public sealed partial class StudioWindow
             return choice is null ? null : ( choice.Line, choice.Column );
         }
 
-        public async Task<NativeCodeEditor?> OpenCodeAsync( DocumentLocation location )
+        public async Task<NativeCodeEditor?> OpenCodeAsync( DocumentLocation location, Func<bool> current )
         {
-            await Window.OpenExplorerLocationAsync( location );
-            return Window.Views[ location.Side ].Editors.GetValueOrDefault( location.Path );
+            await Window.OpenExplorerLocationAsync( location, current );
+            if ( !current() )
+                return null;
+            if ( !Selections.UsesCode )
+            {
+                await Window.SetActiveEditorAsync( EditorView.Code );
+            }
+            return Selections.UsesCode ? Views[ location.Side ].Editors.GetValueOrDefault( location.Path ) : null;
         }
 
-        public void Inspect( BookSide side, string path ) => Window.ShowResourceInspection( new( side, path ) );
+        public void RevealCodeCaret( BookSide side, NativeCodeEditor editor ) => Linked.RevealCodeCaret( side, editor );
 
-        public void SelectRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range ) => Window.SelectSourceRange( editor, buffer, range );
+        public ImmutableArray<SourceDiagnostic> Findings( SourceBuffer buffer ) => Window.CurrentFindings( buffer );
+
+        public string? NavigationFailure( Exception failure, string message ) => Window.OperationFailure( failure, UiText.Source, message );
+
+        public void Inspect( BookSide side, string path ) => Window.ShowResourceInspection( new( side, path ) );
 
         public bool CanApply => Window is { _closed: false, FileWriteInProgress: false };
 

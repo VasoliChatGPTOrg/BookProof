@@ -297,7 +297,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             edit,
             () => host.InkInput.ActiveInkMode is null && buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly,
             ( text, source ) => document.Model.EditingOffset( element, text, source ) );
-        host.AttachDesignParagraphKeys( edit, document, element );
+        host.DesignRanges.AttachParagraph( edit, document, element );
 
         edit.PropertyChanged += ( _, args ) =>
         {

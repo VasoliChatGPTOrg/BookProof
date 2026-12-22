@@ -2,8 +2,32 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Review;
 
+/// <summary>What the comparison commands ask of the window: its queue and dialogs, the file of a report and the view of uniform typography.</summary>
+public interface IComparisonToolsHost
+{
+    ReviewSession? Decisions { get; }
+    bool Writing { get; }
+
+    ReviewQueue Queue();
+
+    Task ShowSourcesAsync( ImmutableArray<SourceFileComparison> files );
+
+    Task ShowTypesAsync();
+
+    Task<UniformComparison?> EditAsync( UniformComparison settings );
+
+    Task<string?> PickReportAsync();
+
+    /// <summary>Writes the report and then shows <paramref name="written"/>.</summary>
+    Task WriteReportAsync( ComparisonReviewReport report, string path, string written );
+
+    Task ApplyAsync( UniformComparison settings );
+
+    void Report( string message );
+}
+
 /// <summary>Compare committed sources. A result for a retired project or earlier revision must not open a dialog.</summary>
-public sealed class ComparisonTools( Func<ReviewSession?> current, Func<ReviewQueue> queue, Func<string, string> text )
+public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, string> text )
 {
     private const string Sources = "source-diff";
     private const string Types = "change-types";
@@ -25,101 +49,100 @@ public sealed class ComparisonTools( Func<ReviewSession?> current, Func<ReviewQu
         ( Report, "RibbonComparisonReviewReport", "export-epub" )
     ];
 
-    public void Register<T>( CommandRegistry<T> router,
-        Func<ImmutableArray<SourceFileComparison>, Task> showSources,
-        Func<Task> showTypes,
-        Func<bool> writing,
-        Func<ComparisonReviewReport, Func<bool>, Task> export,
-        Func<UniformComparison, Task<UniformComparison?>> edit,
-        Func<UniformComparison, Task> apply )
-        where T : ICommandDeclaration
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration => router.RegisterGroup( () =>
     {
-        router.RegisterGroup( () =>
-        {
-            router.Register( Sources, () => CompareSourcesAsync( showSources ), SourcesUnavailable );
-            router.Register( Types, showTypes, TypesUnavailable );
-            router.Register( Report, () => ExportAsync( export ), () => ReportUnavailable( writing() ) );
-            router.Register( Uniform, ToggleAsync, TypographyUnavailable );
-            router.Register( Settings, SettingsAsync, TypographyUnavailable );
-        } );
-        return;
+        router.Register( Sources, CompareSourcesAsync, SourcesUnavailable );
+        router.Register( Types, host.ShowTypesAsync, TypesUnavailable );
+        router.Register( Report, ExportAsync, ReportUnavailable );
+        router.Register( Uniform, ToggleAsync, TypographyUnavailable );
+        router.Register( Settings, SettingsAsync, TypographyUnavailable );
+    } );
 
-        Task ToggleAsync()
-        {
-            if ( current()?.Workspace?.UniformComparison is not { } settings )
-                return Task.CompletedTask;
-            return apply( settings with
-            {
-                Enabled = !settings.Enabled
-            } );
-        }
+    private Task ToggleAsync() => host.Decisions?.Workspace?.UniformComparison is not { } settings ? Task.CompletedTask : host.ApplyAsync( settings with
+    {
+        Enabled = !settings.Enabled
+    } );
 
-        async Task SettingsAsync()
+    private async Task SettingsAsync()
+    {
+        if ( host.Decisions?.ComparisonSession is not { } session )
+            return;
+        var original = session.Workspace.UniformComparison;
+        var before = session.Project.Before;
+        var after = session.Project.After;
+        var settings = await host.EditAsync( original );
+        if ( settings is not null && settings != original && ReferenceEquals( session, host.Decisions?.ComparisonSession ) &&
+            ReferenceEquals( session.Project.Before, before ) && ReferenceEquals( session.Project.After, after ) &&
+            session.Workspace.UniformComparison == original && TypographyUnavailable() is null )
         {
-            if ( current()?.ComparisonSession is not { } session )
-                return;
-            var original = session.Workspace.UniformComparison;
-            var before = session.Project.Before;
-            var after = session.Project.After;
-            var settings = await edit( original );
-            if ( settings is not null && ReferenceEquals( session, current()?.ComparisonSession ) &&
-                ReferenceEquals( session.Project.Before, before ) && ReferenceEquals( session.Project.After, after ) &&
-                session.Workspace.UniformComparison == original && TypographyUnavailable() is null )
-            {
-                await apply( settings );
-            }
+            await host.ApplyAsync( settings );
         }
     }
 
-    private string? SourcesUnavailable() => current()?.ComparisonSession is null ? text( "OpenAnOriginalAndARevisionToCompareTheirSources" ) : null;
+    private string? SourcesUnavailable() => host.Decisions?.ComparisonSession is null ? text( "OpenAnOriginalAndARevisionToCompareTheirSources" ) : null;
 
     private string? TypesUnavailable()
     {
-        var view = queue();
-        if ( view.Comparison is null || current() is not { Active: true } )
+        var view = host.Queue();
+        if ( view.Comparison is null || host.Decisions is not { Active: true } )
             return text( "ChangeTypesUnavailable" );
         return view.IsCurrent ? null : text( "ChangeTypesStale" );
     }
 
-    private string? ReportUnavailable( bool writing )
+    private string? ReportUnavailable()
     {
-        if ( writing )
+        if ( host.Writing )
             return text( "WaitForTheCurrentFileWriteToFinish" );
-        return current()?.ComparisonSession is not null && queue() is { Comparison: not null, IsCurrent: true }
+        return host.Decisions?.ComparisonSession is not null && host.Queue() is { Comparison: not null, IsCurrent: true }
             ? null : text( "CompareBothBooksBeforeExportingTheReviewReport" );
     }
 
     private string? TypographyUnavailable()
     {
-        if ( current()?.ComparisonSession is not { } session )
+        if ( host.Decisions?.ComparisonSession is not { } session )
             return text( "OpenAnOriginalAndRevisionToCompareContent" );
         return session.Workspace.Mode == WorkMode.Compare ? null : text( "UniformTypographyRequiresCompare" );
     }
 
-    private async Task CompareSourcesAsync( Func<ImmutableArray<SourceFileComparison>, Task> show )
+    private async Task CompareSourcesAsync()
     {
-        if ( current()?.ComparisonSession is not { } session )
+        if ( host.Decisions?.ComparisonSession is not { } session )
             return;
         var before = session.Project.Before;
         var after = session.Project.After;
         var version = session.ChangeVersion;
         var files = await Task.Run( () => BookSourceComparison.Compare( before, after ) );
-        if ( ReferenceEquals( session, current()?.ComparisonSession ) && session.ChangeVersion == version )
+        if ( !ReferenceEquals( session, host.Decisions?.ComparisonSession ) || session.ChangeVersion != version )
+            return;
+        host.Report( files.IsEmpty ? ReviewText.TheSourcesAreIdentical : ControlsText.Format( ReviewText.SourceFilesDiffer, files.Length ) );
+        if ( !files.IsEmpty )
         {
-            await show( files );
+            await host.ShowSourcesAsync( files );
         }
     }
 
-    private Task ExportAsync( Func<ComparisonReviewReport, Func<bool>, Task> export )
+    /// <summary>
+    /// Writes the current differences with their decisions, the restored identities and the recorded PDF evidence. The report is captured
+    /// before the destination is chosen and refused when the comparison changed meanwhile, so it never mixes two comparisons.
+    /// </summary>
+    private async Task ExportAsync()
     {
-        if ( current()?.ComparisonSession is not { } session || queue().Comparison is not { } comparison )
-            return Task.CompletedTask;
+        if ( host.Decisions?.ComparisonSession is not { } session || host.Queue().Comparison is not { } comparison )
+            return;
         var version = session.ChangeVersion;
         var state = session.Workspace;
         var report = ComparisonReviewReports.Create( comparison, session.Project, state.SkippedChanges, state.RestoredChanges );
-        return export( report, Current );
+        if ( await host.PickReportAsync() is not { } path )
+            return;
+        if ( !ReferenceEquals( host.Decisions?.ComparisonSession, session ) || session.ChangeVersion != version ||
+            host.Queue() is not { IsCurrent: true } queue || !ReferenceEquals( queue.Comparison, comparison ) )
+        {
+            host.Report( ReviewText.ReviewReportComparisonChanged );
+            return;
+        }
 
-        bool Current() => ReferenceEquals( current()?.ComparisonSession, session ) && session.ChangeVersion == version &&
-            queue() is { IsCurrent: true } view && ReferenceEquals( view.Comparison, comparison );
+        await host.WriteReportAsync( report,
+            path,
+            ControlsText.Format( ReviewText.ReviewReportExported, report.Rows.Length, report.Unresolved, report.Reviewed, report.Skipped, report.Restored ) );
     }
 }

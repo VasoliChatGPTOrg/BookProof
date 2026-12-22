@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
             Window.Dialogs.AnnotationNoteAsync( Window, annotation.Excerpt, annotation.Note, annotation.Color );
 
         public Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current ) =>
-            Window.RevealSourceRangeAsync( location, length, current );
+            Window.Navigator.RevealAsync( location, length, current );
 
         public Task RefreshAnnotationsAsync() => Window.RefreshAfterDraftEditAsync();
 

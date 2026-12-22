@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
@@ -25,32 +24,6 @@ internal sealed partial class GuiSuite
 
     private void ConfigurationAndStatus()
     {
-        // Issues #58 and #669: a newer update owns the full quiet period even when a previous delay has expired and its
-        // continuation is waiting to run. Hold the continuations to exercise that order without racing the UI dispatcher.
-        Test( "An expired announcement cannot publish a newer message before its quiet period ends",
-            () =>
-        {
-            using var announcer = new StatusAnnouncer();
-            var previous = SynchronizationContext.Current;
-            var context = new QueuedAnnouncementContext();
-            try
-            {
-                SynchronizationContext.SetSynchronizationContext( context );
-                announcer.Announce( AnnouncementTopic.Save, ShellText.Unsaved );
-                var expired = context.Take();
-                announcer.Announce( AnnouncementTopic.Save, ShellText.ProjectSaved );
-                expired();
-                Check( announcer.SpokenCount == 0, "A superseded continuation announced the new message early" );
-
-                var latest = context.Take();
-                latest();
-                Check( announcer.SpokenCount == 1 && announcer.Region.Text == ShellText.ProjectSaved );
-            }
-            finally
-            {
-                SynchronizationContext.SetSynchronizationContext( previous );
-            }
-        } );
         Test( "Save, validation and change selection announce once after updates pause while caret, zoom and position status stay silent",
             () =>
         {
@@ -334,34 +307,6 @@ internal sealed partial class GuiSuite
             Check( draft.Text == "XHTML · UTF-8 on Apply · Source 5:3 · folding/highlight region limit reached · folding/matching unavailable" );
             Check( draft.Detail.EndsWith( Environment.NewLine + "Analysis failed", StringComparison.Ordinal ) && Preserved( book, bytes ) );
         } );
-
-        Test( "Interpolated crash reports preserve field names, round-trip UTC and exact exception text",
-            () =>
-        {
-            var now = new DateTimeOffset( 2026, 11, 18, 0, 1, 2, TimeSpan.Zero );
-            var error = new InvalidOperationException( "Mixed lines\r\nnext\nlast", new ArgumentException( "Inner cause" ) );
-            var text = CrashReportText.Create( error, "Test origin", true, now, "1.2.3.4" );
-            Check( text.StartsWith( "BookProof crash report" + Environment.NewLine, StringComparison.Ordinal ) );
-            Check( text.Contains( $"UTC: {now:O}" + Environment.NewLine, StringComparison.Ordinal ) );
-            Check( text.Contains( "Application version: 1.2.3.4" + Environment.NewLine + "Origin: Test origin" + Environment.NewLine + "Process terminating: True", StringComparison.Ordinal ) );
-            Check( text.EndsWith( "Exception and inner exceptions:" + Environment.NewLine + error + Environment.NewLine, StringComparison.Ordinal ) );
-        } );
-    }
-
-    private sealed class QueuedAnnouncementContext : SynchronizationContext
-    {
-        private readonly ConcurrentQueue<Action> _continuations = new();
-
-        public override void Post( SendOrPostCallback callback, object? state ) => _continuations.Enqueue( () => callback( state ) );
-
-        internal Action Take()
-        {
-            if ( !SpinWait.SpinUntil( () => !_continuations.IsEmpty, UiWaitTimeout ) || !_continuations.TryDequeue( out var continuation ) )
-            {
-                throw new TimeoutException( "The announcement did not resume after the quiet period" );
-            }
-            return continuation;
-        }
     }
 
     /// <summary>

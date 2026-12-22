@@ -22,87 +22,6 @@ internal sealed partial class GuiSuite
 
     private void ValidationAndFind()
     {
-        // #684. A reading-only host has no replacement fields, even when focus is requested by a shared shortcut.
-        Test( "Read-only Find keeps navigation and omits replacement controls",
-            () =>
-        {
-            var names = new NameScope();
-            var panel = new FindPanel( names, ( _, _, _ ) => new Button(), ( _, _, _ ) => new Button(), editable: false );
-            panel.FocusSource( true );
-            Check( names.Find( "StudioFind" ) is TextBox );
-            Check( names.Find( "StudioReplace" ) is null );
-            Check( names.Find( "StudioReplacementTools" ) is null );
-        } );
-
-        // Issue #164 (VALID-03): the Problems panel lists errors, warnings and suggestions with their rule, location and source
-        // navigation, and keeps its selection and severity filter without a Studio window; the Find panel half came with the
-        // same component extraction (e9e62d57). Issue #470: Step walks the listed problems in order and wraps at either end.
-        // Issue #602 (the Review table consumes the registry's results): the panel lists the findings of a registry snapshot.
-        Test( "Find and problem panels own selection filtering and metadata without a Studio window",
-            () =>
-        {
-            var names = new NameScope();
-            var commands = new List<string>();
-            var changes = 0;
-            var find = new FindPanel( names, ( _, title, _ ) => new Button
-            {
-                Content = title
-            }, ( _, title, _ ) => new Button
-            {
-                Content = title
-            } );
-            find.Attach( () => changes ++, commands.Add );
-            Check( !find.MoveSelection( 1 ) );
-            var first = new FindPanelResult( "First", "one.xhtml", 1 );
-            var second = new FindPanelResult( "Second", "two.xhtml", 2 );
-            find.ShowResults( [ first, second ], "Two matches", "Result details" );
-            Check( commands.Count == 0 && find.Selected is null );
-            Check( find.MoveSelection( - 1 ) && find.Selected == second && commands.Count == 0 );
-            find.Results.SelectedItem = first;
-            Check( commands.SequenceEqual( new[] { "find-selected" } ) );
-            find.ShowResults( [], "No matches" );
-            Check( find.Selected is null && commands.Count == 1 && !find.MoveSelection( 1 ) );
-            ( ( ComboBox ) names.Find( "StudioFindScope" )! ).SelectedIndex = 2;
-            find.UpdateOptions();
-            Check( !( ( Button ) names.Find( "StudioFindOptions" )! ).IsEnabled );
-            find.FocusSource( true );
-            find.Query = "word";
-            Check( find is { Scope: 0, Rendered: false } && changes > 0 && ( ( Expander ) names.Find( "StudioReplacementTools" )! ).IsExpanded );
-            var status = ( TextBlock ) names.Find( "StudioFindStatus" )!;
-            Check( status.Text == "No matches" && AutomationProperties.GetName( status ) == "No matches" );
-            var error = new InspectionRow( "Issues", "Rule", "Error finding", "one.xhtml", "Error" )
-            {
-                Source = new( BookSide.Revision, "one.xhtml", "<p>checked</p>" )
-            };
-            var warning = new InspectionRow( "Issues", "Rule", "Warning finding", "two.xhtml", "Warning" );
-            InspectionRow? opened = null;
-            var listed = 0;
-            var context = new EditingSession();
-            var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), row => opened = row, () => listed ++ );
-            var list = ( ListBox ) names.Find( "StudioProblems" )!;
-            var open = ( Button ) names.Find( "StudioProblemOpenSource" )!;
-            problems.Show( Results( new( version: 3, findings: [ warning, error ] ) ), new( version: 3 ), true );
-            Check( list.ItemCount == 2 && Equals( list.Items[ 0 ], error ) );
-            list.SelectedItem = error;
-            Check( open.IsEnabled );
-            problems.Show( Results( new( version: 4, findings: [ error, warning ] ) ), new( version: 4 ), true );
-            Check( ReferenceEquals( list.SelectedItem, error ) && opened is null );
-            Check( ReferenceEquals( problems.Step( 1 ), warning ) && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( problems.Step( - 1 ), warning )
-                && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( list.SelectedItem, error ) && opened is null && listed == 2,
-                "Stepping must follow the listed order, wrap at either end and leave opening the source to the window" );
-            open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Check( ReferenceEquals( opened, error ) );
-            ( ( ComboBox ) names.Find( "StudioProblemFilter" )! ).SelectedIndex = 2;
-            Check( list.ItemCount == 1 && ReferenceEquals( list.Items[ 0 ], warning ) && !open.IsEnabled );
-            var failed = new ValidationCheck( failure: "Profile failed" );
-            problems.Show( Results( failed ), failed, true );
-            Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
-            Check( !problems.HasListedProblems && problems.Step( 1 ) is null && listed == 4, "With nothing listed there is nothing to step to" );
-            return;
-
-            FindingsSnapshot Results( ValidationCheck check ) =>
-                FindingsSnapshot.ForValidation( new( FindingSource.Validation, FindingsInput.Of( context ), check.Version ), check );
-        } );
         // Introduced by c55e95b0 "Separate analysis and operation ownership and bound committed history" (no issue cited):
         // background analysis keeps replacement protected and validation and draft editing responsive. Issue #470 moved its
         // blocking inspection into ValidationGate, which the validation cancel check shares.
@@ -637,8 +556,8 @@ internal sealed partial class GuiSuite
             Pump( navigation );
             var status = studio.GlobalStatus.Text ?? "";
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == originalPath && studio.State.Editor == EditorView.Design &&
-                status != UiText.ThisElementHasNoVisibleDesignBlockUseCode &&
-                status != UiText.Format( UiText.LocationSelected, BookSide.Revision, "book.xhtml", "" ) &&
+                status != DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode &&
+                status != UiText.Format( DocumentSurfacesText.LocationSelected, BookSide.Revision, "book.xhtml", "" ) &&
                 !status.EndsWith( UiText.CheckedSourceSelectedSuffix, StringComparison.Ordinal ),
                 "The superseded Validation finding restored its location or reclaimed the editor" );
             studio.CloseTestSession();

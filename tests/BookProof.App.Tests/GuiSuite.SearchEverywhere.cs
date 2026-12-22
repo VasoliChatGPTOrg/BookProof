@@ -88,7 +88,7 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private static ( Task Search, CommandPaletteWindow Palette ) FindPlacesInPalette( StudioWindow studio, SearchCategory category, string query )
+    private static ( Task Search, SearchPalette Palette ) FindPlacesInPalette( StudioWindow studio, SearchCategory category, string query )
     {
         var search = studio.ExecuteAsync( "search-everywhere" );
         Dispatcher.UIThread.RunJobs();
@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
                 var position = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position;
                 palette.Close( place );
                 Pump( search );
-                Check( studio.GlobalStatus.Text == UiText.SearchEverywherePlaceUnavailable, "An obsolete heading was opened by path alone" );
+                Check( studio.GlobalStatus.Text == NavigationText.SearchEverywherePlaceUnavailable, "An obsolete heading was opened by path alone" );
                 Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position == position );
                 Check( buffer.Draft == draft && Preserved( book, before ) && !studio.Session.CanUndo );
             }
@@ -148,7 +148,7 @@ internal sealed partial class GuiSuite
             var selection = changes.SelectedItem;
             palette.Close( match );
             Pump( search );
-            Check( studio.GlobalStatus.Text == UiText.SearchEverywherePlaceUnavailable, "An obsolete comparison opened a search result" );
+            Check( studio.GlobalStatus.Text == NavigationText.SearchEverywherePlaceUnavailable, "An obsolete comparison opened a search result" );
             Check( ReferenceEquals( selection, changes.SelectedItem ) && !studio.Session.HasDrafts );
             Check( Preserved( studio.Session.Project.Before!, original ) );
         } );
@@ -200,7 +200,7 @@ internal sealed partial class GuiSuite
             Pump( () => palette.SearchTask );
             Check( fileQueries.SequenceEqual( [ "current" ] ) );
             Check( palette.Results.Items.OfType<PlaceMatch>().Single().Title == "current" );
-            SaveCapture( palette, "search-provider-subset.png" );
+            SaveCapture( ( Window ) TopLevel.GetTopLevel( palette )!, "search-provider-subset.png" );
             palette.Close();
             Pump( search );
         } );

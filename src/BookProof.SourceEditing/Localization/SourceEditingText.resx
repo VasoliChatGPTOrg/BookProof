@@ -634,4 +634,28 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>The book changed. Reopen the language inventory to navigate.</value>
   </data>
+  <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
+    <value>Could not open source diagnostic: {0}</value>
+  </data>
+  <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
+    <value>Source diagnostic is stale; select the current error.</value>
+  </data>
+  <data name="SourceError" xml:space="preserve">
+    <value>{0} · {1} · source error {2}:{3}</value>
+  </data>
+  <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
+    <value>Source navigation unavailable: {0}</value>
+  </data>
+  <data name="DesignParagraphBreakInserted" xml:space="preserve">
+    <value>Paragraph break inserted.</value>
+  </data>
+  <data name="DesignParagraphsMerged" xml:space="preserve">
+    <value>Paragraphs joined.</value>
+  </data>
+  <data name="DesignSoftBreakInserted" xml:space="preserve">
+    <value>Line break inserted.</value>
+  </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>The selected blocks were edited.</value>
+  </data>
 </root>

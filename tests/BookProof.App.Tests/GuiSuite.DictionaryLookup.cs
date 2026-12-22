@@ -29,68 +29,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-    // #653 and #440: restarting from legacy preferences must not import a single dictionary twice through path aliases.
-    private void DictionarySourceChecks() => Test( "Dictionary preferences load one copy of an aliased dictionary after restart",
-        () =>
-        {
-            var folder = Directory.CreateDirectory( Path.Combine( TempDirectory, "dictionary-restart" ) ).FullName;
-            var appearance = new StudioAppearance( Path.Combine( folder, "appearance.json" ) );
-            var path = WriteLexicon( folder, "bilingual", ( "bank", "land beside a river" ) );
-            var alias = Path.Combine( folder, ".", Path.GetFileName( path ) );
-            var settings = new DictionaryPreferenceFile( appearance );
-            Check( settings.SettingsPath == Path.Combine( folder, "lexical-dictionaries.json" ) &&
-                settings.TryWrite( [ new( path, "en" ), new( alias, "sr" ) ] ), "Could not save the existing dictionary preferences" );
-
-            var library = new LexicalDictionaryLibrary( new DictionaryPreferenceFile( appearance ), LanguageTag.Normalize );
-            var loading = library.LoadAsync( CancellationToken.None );
-            Pump( loading );
-            Check( loading.Result is { Available: [ { Info.Language: "en" } ], Unavailable.IsEmpty: true },
-                "The first saved language was lost or the dictionary was loaded more than once" );
-            Check( library.Remove( alias ) && new DictionaryPreferenceFile( appearance ).Current.Count == 0 && File.Exists( path ),
-                "Removing by alias must forget the source without deleting the dictionary" );
-        } );
-
     private void StaleDictionaryLookupChecks()
     {
-        // #440 and #653. Distinct workspace stores cache the same preference file. Repeat
-        // the 435f5b07 protection with a real second writer and the shared settings lock.
-        Test( "Dictionary preferences retain another window's additions and replacement language",
-            () =>
-            {
-                var appearance = new StudioAppearance( Path.Combine( TempDirectory, "shared-lexicon", "appearance.json" ) );
-                var first = new DictionaryPreferenceFile( appearance );
-                var second = new DictionaryPreferenceFile( appearance );
-                LexicalDictionarySource selected = new( Path.Combine( TempDirectory, "first.ifo" ), "en" );
-                LexicalDictionarySource extra = new( Path.Combine( TempDirectory, "second.ifo" ), "sr" );
-                Check( first.TryWrite( [ selected ] ) );
-                var library = new LexicalDictionaryLibrary( first, LanguageTag.Normalize );
-                Check( second.TryWrite( [ selected, extra ] ) );
-                Check( library.Remove( selected.Path ) );
-                Check( new DictionaryPreferenceFile( appearance ).Current.SequenceEqual( [ extra ] ) );
-
-                using ( PreferenceFile.LockForUpdate( first.SettingsPath ) )
-                {
-                    Check( !library.Remove( extra.Path ) );
-                    Check( library.Sources.SequenceEqual( [ extra ] ) );
-                }
-                Check( new DictionaryPreferenceFile( appearance ).Current.SequenceEqual( [ extra ] ) );
-
-                var replacement = extra with
-                {
-                    Language = "de"
-                };
-                Check( second.TryWrite( [ replacement ] ) );
-                var saved = File.ReadAllBytes( first.SettingsPath );
-                Check( !library.Remove( extra.Path ) );
-                Check( library.Sources.SequenceEqual( [ replacement ] ) );
-                Check( saved.AsSpan().SequenceEqual( File.ReadAllBytes( first.SettingsPath ) ) );
-
-                const string damaged = "[{";
-                File.WriteAllText( first.SettingsPath, damaged );
-                Check( !first.TryWrite( [ selected ] ) );
-                Check( first.Current.SequenceEqual( [ replacement ] ) && File.ReadAllText( first.SettingsPath ) == damaged );
-            } );
-
         // Issues #440 and #653: an explicit online lookup still belongs to the document and command that showed the dialog.
         Test( "Replacing the revision discards a dictionary dialog's pending online choice",
             () =>

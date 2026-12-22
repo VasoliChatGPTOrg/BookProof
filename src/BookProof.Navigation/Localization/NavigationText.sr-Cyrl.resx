@@ -462,4 +462,13 @@
   <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
     <value>Овај наслов се променио или је вишезначан у тренутном нацрту. Структура књиге је освежена; поново изаберите тренутни наслов.</value>
   </data>
+  <data name="SearchEverywhereChangeHidden" xml:space="preserve">
+    <value>Измена више није на листи измена; претражите поново.</value>
+  </data>
+  <data name="SearchEverywherePlaceUnavailable" xml:space="preserve">
+    <value>Тај резултат више није доступан; претражите поново.</value>
+  </data>
+  <data name="SearchFailed" xml:space="preserve">
+    <value>Претрага није успела: {0}</value>
+  </data>
 </root>
