@@ -18,7 +18,7 @@ public sealed partial class ProofingSettingsWorkflow
         {
             ReplaceProjectDictionary( choice.Project );
         }
-        host.Refresh();
+        host.UpdateContentCommands();
     } );
 
     private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms ) =>
@@ -54,7 +54,7 @@ public sealed partial class ProofingSettingsWorkflow
         {
             ReplaceProjectDictionary( updated );
         }
-        host.Refresh();
+        host.UpdateContentCommands();
         host.Report( ProofingText.ProofingDictionaryTermAdded );
     } );
 
@@ -88,7 +88,7 @@ public sealed partial class ProofingSettingsWorkflow
             if ( !isCurrent() )
                 return;
         }
-        host.Refresh();
+        host.UpdateContentCommands();
         host.Report( ControlsText.Format( ProofingText.ProofingDictionaryImported, changes.Length - before.Count ) );
     } );
 

@@ -113,7 +113,7 @@ public sealed partial class EpubStructureEditor<TOwner>
             return;
         }
 
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = ControlsText.Format( EpubStructureText.PageListChanged, changed.Length );
     }
 
@@ -180,7 +180,7 @@ public sealed partial class EpubStructureEditor<TOwner>
             return;
         }
 
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = EpubStructureText.TableOfContentsChanged;
     }
 }

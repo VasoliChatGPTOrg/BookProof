@@ -18,12 +18,12 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             studio.ZoomSlider.Value = 130;
             Settle( studio );
             var zoom = studio.State.PdfView.Zoom;
             Execute( studio, UniformToggle );
-            Check( studio is { State: { ThreeWay: true, PdfFocused: true }, LivePdfCount: > 0 } );
+            Check( studio is { State: { ThreeWay: true, PdfFocused: true }, PdfPages.Scan.PageCount: > 0 } );
             Check( studio.State.PdfView.Zoom == zoom && zoom == 1.3 && studio.State.UniformComparison.Zoom == DocumentViewState.DefaultZoom );
         } );
     }

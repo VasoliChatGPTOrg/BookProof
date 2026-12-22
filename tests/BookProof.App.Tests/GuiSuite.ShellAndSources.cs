@@ -186,7 +186,7 @@ internal sealed partial class GuiSuite
             studio.SaveLabel.MinWidth = previousSaveMinimum;
 
             var pdfName = new string( 's', 220 ) + "-scan.pdf";
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, _ ) => PdfPng( 80 ) );
+            studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, _ ) => PdfPng( 80 ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), pdfName ) );
             studio.State.ActiveResources[ BookSide.Original ] = path;
             studio.State.ViewFor( BookSide.Original, path ).Editor = EditorView.Code;
@@ -405,13 +405,13 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var product = OpenStudio();
 
-            Check( Find<TextBlock>( preview, "StudioCorrectionCaption" ).Text == UiText.Change1Of24OCRCorrection
+            Check( Find<TextBlock>( preview, "StudioCorrectionCaption" ).Text == ReviewText.Change1Of24OCRCorrection
                    && Find<TextBox>( preview, "StudioBeforeChange" ).Text is { Length: > 0 } && Find<TextBox>( preview, "StudioAfterChange" ).Text is { Length: > 0 },
                 "The preview did not show its sample change." );
             var cards = preview.GetLogicalDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) ).ToArray();
             Check( preview.Commands.Values.All( controls => controls.All( control => control.IsEnabled ) ) && cards.All( card => card.IsEnabled ),
                 $"The preview left a placed command unavailable: {cards.Count( card => !card.IsEnabled )} of {cards.Length} gallery cards." );
-            Check( Find<TextBlock>( product, "StudioCorrectionCaption" ).Text != UiText.Change1Of24OCRCorrection && Find<TextBox>( product, "StudioBeforeChange" ).Text == "",
+            Check( Find<TextBlock>( product, "StudioCorrectionCaption" ).Text != ReviewText.Change1Of24OCRCorrection && Find<TextBox>( product, "StudioBeforeChange" ).Text == "",
                 "The product showed the preview's sample change." );
             Check( StyleButtons( product ) is { Length: > 0 } styles && styles.All( button => !button.IsEnabled ),
                 "Without a revision the product offered a named style." );

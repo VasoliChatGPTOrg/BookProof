@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
     private FileWriteStatus WriteStatus => field ??= new( _fileWrites, Commands, FileCommandUnavailable );
 
     private string?[] ProtectedFileInputs() => [
-        Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, _scan.SourcePath,
+        Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, PdfPages.Scan.SourcePath,
         _liveProjectPath, Session.Project.CompatibilitySourcePath
     ];
 
@@ -147,10 +147,6 @@ public sealed partial class StudioWindow
         public ValidationCheck Validation => Window._analysis.Validation;
 
         public string?[] ProtectedFileInputs() => Window.ProtectedFileInputs();
-
-        public void CaptureReading() => Window.CaptureWorkspaceReading();
-
-        public Task RefreshAsync() => Window.RefreshAfterStructureChangeAsync();
 
         public Task SaveAsync( ReviewProject project, string path ) => Window.Storage.SaveProjectAsync( project, path );
 
@@ -220,7 +216,7 @@ public sealed partial class StudioWindow
         public Task LoadBookAsync( BookSide side, Book book ) => Window.LoadBookAsync( side, book );
 
         public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, PdfSourceInfo prepared ) =>
-            Window.LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
+            Window.PdfPages.OpenAsync( bytes, name, path, prepared );
 
         public void RestoreProjectPath( string? path ) => Window._liveProjectPath = path;
 
@@ -256,9 +252,9 @@ public sealed partial class StudioWindow
     {
         CleanupLiveViews();
         Positions.ClearReveals();
-        ClearLivePdfData();
+        PdfPages.Clear();
+        PdfPages.Scan.SourcePath = null;
         StyleInspector.StyleSelection = null;
-        _scan.SourcePath = null;
     }
 
     /// <summary>Makes the opened project's workspace and a new session current; a compatibility copy keeps no save path.</summary>
@@ -268,13 +264,13 @@ public sealed partial class StudioWindow
         Session = new EditingSession( project );
         _liveProjectPath = project.RequiresCompatibilityCopy ? null : path;
         ObserveFileSession();
-        _liveChange = null;
+        ReviewActions.ForgetSelection();
     }
 
     /// <summary>Shows the project with its prepared scan, keeping the saved PDF mapping, or refreshes it without a scan.</summary>
     private Task ShowProjectAsync( ReviewProject project, PdfSourceInfo? pdf ) => pdf is null
         ? RefreshAfterStructureChangeAsync()
-        : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, prepared: pdf );
+        : PdfPages.RestoreAsync( prepared: pdf );
 
     private void FocusActiveCode()
     {

@@ -101,7 +101,7 @@ public sealed partial class ReferenceSuite
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => location.SourceOffset ?? 0;
 
-        public void UpdateCommands() => Log.Add( "commands" );
+        public void UpdateContentCommands() => Log.Add( "commands" );
 
         public void UpdateDocumentStatus() => Log.Add( "document" );
 

@@ -16,8 +16,8 @@ public sealed partial class StudioWindow
     private void QueueSelectedChange()
     {
         CancelSynchronization();
-        UpdateSelectedChangeDetails();
-        if ( _liveChange is null || LiveComparison is null || FileWriteInProgress )
+        ReviewActions.ShowDetails();
+        if ( ReviewActions.Selected is not { } change || LiveComparison is null || FileWriteInProgress )
             return;
         // A queued layout/caret reveal must not replace explicit review navigation.
         if ( !PdfFocused )
@@ -25,32 +25,12 @@ public sealed partial class StudioWindow
             Positions.SuppressBookRevealReads( State.ActiveSide );
         }
 
-        ChangeNavigation.Navigate( _liveChange, _activeText?.IsKeyboardFocusWithin == true );
-    }
-
-    private void UpdateSelectedChangeDetails( string? navigation = null )
-    {
-        PdfPages.UpdatePdfVerificationControls();
-        var label = _inspector.ChangeDetails;
-        var change = _liveChange;
-        var comparison = LiveComparison;
-        if ( change is null || comparison is null )
-        {
-            label.Text = ShellText.NoSelectedChange;
-            return;
-        }
-
-        var drafts = Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } );
-        var verification = CurrentPdfVerification();
-        label.Text = ChangeEvidenceText.Describe( change, comparison, drafts, verification, verification is null && PdfPages.HasStalePdfVerification(), navigation );
-        Describe( label, label.Text );
+        ChangeNavigation.Navigate( change, _activeText?.IsKeyboardFocusWithin == true );
     }
 
     private sealed class ChangeHost( StudioWindow window ) : FeatureHost( window ), IChangeNavigationHost
     {
-        public TextChange? Focus => Window._liveChange;
-
-        public SyncPanes Active => Window.ActiveSyncPane;
+        public TextChange? Focus => Window.ReviewActions.Selected;
 
         public SyncPanes Visible => Window.VisibleSyncPanes;
 
@@ -58,13 +38,13 @@ public sealed partial class StudioWindow
 
         public int Delay => Window.Options.Timing.ChangeNavigationMilliseconds;
 
-        public IReadOnlyList<PageMarker> Pages => Window._liveBaselinePages;
+        public IReadOnlyList<PageMarker> Pages => Window._analysis.OriginalPages;
 
         public SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 
-        public Task RenderPdfAsync() => Window.RenderLivePdfAsync();
+        public Task RenderPdfAsync() => Window.PdfPages.RenderLivePdfAsync();
 
         public string? Unavailable( DocumentLocation location ) => Window.SyncAdapter.Books.Unavailable( location );
 
@@ -80,11 +60,9 @@ public sealed partial class StudioWindow
             Window.UpdateStyleInspector();
         }
 
-        public void Layout() => Window.UpdateLayout();
-
         void IChangeNavigationHost.Report( string message )
         {
-            Window.UpdateSelectedChangeDetails( message );
+            Window.ReviewActions.ShowDetails( message );
             Window.UpdateDocumentStatus();
             Window.GlobalStatus.Text = message;
         }
@@ -95,7 +73,7 @@ public sealed partial class StudioWindow
             if ( failure is null )
                 return;
             Window.GlobalStatus.Text = failure;
-            Window.UpdateSelectedChangeDetails( failure );
+            Window.ReviewActions.ShowDetails( failure );
         }
     }
 }

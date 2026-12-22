@@ -19,7 +19,7 @@ public interface IDesignSurfaceHost
     double OverscanViewports { get; }
     bool Closed { get; }
     bool Rendering { get; }
-    bool RestoringLocations { get; }
+    SuppressionScope Restoring { get; }
     string CopyShortcut { get; }
 
     void QueueUniformComparisonWidth();

@@ -67,7 +67,7 @@ public sealed partial class LinkedEditors
                 target.BringIntoView();
             }
 
-            host.Layout();
+            host.UpdateLayout();
         }
     }
 
@@ -110,7 +110,7 @@ public sealed partial class LinkedEditors
                 host.Views[ buffer.Side ].DesignFlow?.SelectElementBlock( target );
             }
 
-            host.Layout();
+            host.UpdateLayout();
         }
     }
 
@@ -136,7 +136,7 @@ public sealed partial class LinkedEditors
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );
         if ( host.Views[ side ].CodeScroll is not { Content: Control content } outer )
             return;
-        host.Layout();
+        host.UpdateLayout();
         var textView = code.TextArea.TextView;
         var point = textView.GetVisualPosition( code.TextArea.Caret.Position, VisualYPosition.LineMiddle ) - textView.ScrollOffset;
         if ( textView.TranslatePoint( point, content ) is { } caret )

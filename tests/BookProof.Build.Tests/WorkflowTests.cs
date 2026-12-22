@@ -55,6 +55,10 @@ public sealed partial class WorkflowTests
     {
         // #665. Missing or failed native plans must block the quality gate.
         var plan = Jobs[ "native-plan" ];
+        // #675. Run 2473 exhausted hosted ARM64 capacity even with three slots. Keep both architectures covered.
+        Assert.Equal( "macos-15-intel", Field( plan, "runs-on" ) );
+        Assert.Equal( "macos-15", Field( Jobs[ "macos-checks" ], "runs-on" ) );
+        Assert.Equal( "macos-15", Field( Jobs[ "gui-macos" ], "runs-on" ) );
         var select = Assert.Single( Steps( plan ), step => Field( step, "id" ) == "select" );
         Assert.Equal( Field( Jobs[ "module-macos" ], "runs-on" ), Field( plan, "runs-on" ) );
         Assert.Equal( "${{ needs.prepare.outputs.macos_module_matrix }}", Field( select[ "env" ], "SUITES" ) );

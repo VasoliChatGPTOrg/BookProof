@@ -42,7 +42,7 @@ public sealed partial class EpubStructureEditor<TOwner>
             return false;
         }
 
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = ControlsText.Format( EpubStructureText.ResourceReplaced, resource.Path, bytes.Length );
         return true;
 

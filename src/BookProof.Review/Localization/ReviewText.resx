@@ -626,4 +626,7 @@ Revision: {5}</value>
   <data name="TheSourcesAreIdentical" xml:space="preserve">
     <value>The XHTML and CSS sources are identical.</value>
   </data>
+  <data name="Change1Of24OCRCorrection" xml:space="preserve">
+    <value>Change 1 of 24 · OCR correction</value>
+  </data>
 </root>

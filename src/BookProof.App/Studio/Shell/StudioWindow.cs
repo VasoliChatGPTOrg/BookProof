@@ -14,7 +14,6 @@ public sealed partial class StudioWindow : Window
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
     private readonly NameScope _names = new();
     private readonly InspectorPanel _inspector;
-    private readonly CorrectionPanel _correction;
     internal readonly Grid Shell, Body;
     internal readonly ContentControl LeftHost, DocumentHost, InspectorHost;
 
@@ -80,7 +79,6 @@ public sealed partial class StudioWindow : Window
         _analysis = runtime.Analysis;
         _search = runtime.Search;
         _files = runtime.Files;
-        PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null, () => StudioCommandCatalog.Definitions );
         State = screen is null ? StartingState() : WorkspaceState.ForPreview( screen );
         Session = new EditingSession( workspace: State );
@@ -109,13 +107,10 @@ public sealed partial class StudioWindow : Window
             Classes = { StudioClasses.WorkspaceBody }
         };
         LeftHost = SidePanel( "StudioLeft", BuildNavigation() );
-        _correction = BuildCorrection();
-        _pdfAlignment = BuildPdfAlignment();
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
             Content = BuildDocument()
         } );
-        _pdfInspection = BuildPdfInspection();
         _inspector = BuildInspector();
         InspectorHost = SidePanel( "StudioInspector", _inspector.Root );
         _panels = new( Body, _document, LeftHost, InspectorHost, this );
@@ -218,14 +213,14 @@ public sealed partial class StudioWindow : Window
         Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
         Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),
         _validation.Inspector,
-        _pdfInspection.Root,
+        PdfPages.Inspector.Root,
         PrintSettings.Root );
 
     private TabControl BuildBottom()
     {
         var tabs = _document.Tools;
         var validation = WorkspaceToolTabs.Validation( _names, _validation.Scope, _sourceDiagnostics.Content, _problems );
-        WorkspaceToolTabs.Bottom( tabs, State.Mode, _correction.Tab, validation, _findPanel, UiText.PDFAlignment, _pdfAlignment.Root );
+        WorkspaceToolTabs.Bottom( tabs, State.Mode, ReviewActions.Correction.Tab, validation, _findPanel, UiText.PDFAlignment, PdfPages.Alignment.Root );
         return tabs;
     }
 

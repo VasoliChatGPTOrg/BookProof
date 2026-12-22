@@ -144,9 +144,6 @@
     "RegisterSynchronizationCommands -> _commandRouter.Register(\"sync\")",
     "RegisterSynchronizationCommands -> commands.Register(_commandRouter)"
   ],
-  "src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs": [
-    "RegisterPdfCommands -> commands.Register(_commandRouter)"
-  ],
   "src/BookProof.App/Studio/Print/StudioWindow.PreparationReviews.cs": [
     "RegisterPreparationReviewCommands -> _commandRouter.Register(DetectChaptersCommand)",
     "RegisterPreparationReviewCommands -> _commandRouter.Register(HeuristicsCommand)",
@@ -237,8 +234,7 @@
     "RegisterRibbonCommands -> _commandRouter.Register(\"swap-text-panes\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"toggle-page-markers\")",
     "RegisterRibbonCommands -> _commandRouter.RegisterContentGroup(RegisterActiveDocumentActions)",
-    "RegisterRibbonCommands -> _commandRouter.RegisterGroup(RegisterBookDesignCommands)",
-    "RegisterRibbonCommands -> foreach gap in _ribbonGaps.Values _commandRouter.Register(gap.Id)"
+    "RegisterRibbonCommands -> _commandRouter.RegisterGroup(RegisterBookDesignCommands)"
   ],
   "src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs": [
     "RegisterValidationRibbonCommands -> ProblemFilterCommands.Register(_commandRouter)",
@@ -246,6 +242,7 @@
   ],
   "src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs": [
     "AttachActions -> RegisterCommands()",
+    "RegisterCommands -> PdfPages.RegisterCommands(_commandRouter)",
     "RegisterCommands -> RegisterApplicationMenu()",
     "RegisterCommands -> RegisterBookNavigation()",
     "RegisterCommands -> RegisterCommandMenus()",
@@ -261,7 +258,6 @@
     "RegisterCommands -> RegisterNamedLayouts()",
     "RegisterCommands -> RegisterPageMarkerCommands()",
     "RegisterCommands -> RegisterPasteCommands()",
-    "RegisterCommands -> RegisterPdfCommands()",
     "RegisterCommands -> RegisterReferenceCommands()",
     "RegisterCommands -> RegisterResourceCommands()",
     "RegisterCommands -> RegisterRibbonCommands()",
@@ -523,6 +519,9 @@
   ],
   "src/BookProof.Navigation/Panels/Find/FindPanelController.cs": [
     "Register -> commands.Register(router)"
+  ],
+  "src/BookProof.PdfEvidence/Display/Presentation/PdfPagePresenter.Commands.cs": [
+    "RegisterCommands -> commands.Register(router)"
   ],
   "src/BookProof.PdfEvidence/PdfCommands.cs": [
     "Register -> router.Register(ClearRegion)",

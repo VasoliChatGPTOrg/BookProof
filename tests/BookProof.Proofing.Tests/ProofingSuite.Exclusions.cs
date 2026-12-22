@@ -107,7 +107,7 @@ public sealed partial class ProofingSuite
 
         public Task RevealAsync( DocumentLocation location ) => throw new InvalidOperationException();
 
-        public void Refresh() => throw new InvalidOperationException();
+        public void UpdateContentCommands() => throw new InvalidOperationException();
 
         public void ResetScope() => throw new InvalidOperationException();
 

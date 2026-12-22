@@ -39,7 +39,7 @@ public interface IProofingSettingsHost
 
     Task RevealAsync( DocumentLocation location );
 
-    void Refresh();
+    void UpdateContentCommands();
 
     void ResetScope();
 

@@ -1,9 +1,8 @@
 # StudioWindow V8.2 command coverage
 
 This matrix records each V8.2 ribbon placement as it is migrated in the native shell ([#354](https://github.com/VasoliChatGPTOrg/BookProof/issues/354)).
-Tabs that are not listed yet still follow the [V7.1 matrix](../ribbon-v7.1/command-coverage.md). A **Missing** command is
-placed and enabled by its real eligibility, opens the shared *Feature not implemented* notice with its issue and
-changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list in the commit that implements it.
+Tabs that are not listed yet still follow the [V7.1 matrix](../ribbon-v7.1/command-coverage.md). Every placement runs a command:
+startup verification refuses a control without one, so no placement is missing its behavior.
 
 | Tab | Migrated | Implemented placements | Missing placements |
 | --- | --- | ---: | ---: |
@@ -14,7 +13,7 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Insert | Complete | 11 | 0 |
 | EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 15 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
-| References | Complete | 14 | 8 |
+| References | Complete | 26 | 0 |
 
 ## Header
 
@@ -184,7 +183,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Notes / Footnote | `insert-footnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Notes / Endnote | `insert-endnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #264 |
 | Notes / Next note, Previous note | `next-note`, `previous-note` | Book | `StudioWindow.NoteNavigation` | Implemented |
-| Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
+| Notes / Show notes | `show-notes` | Book | `BookNavigationCommands` | Implemented, #382 |
 | Citations / Add citation | `add-citation` | Editable, project library | `ReferenceCommandBindings`, `CitationCommands`, `CitationInsertDialog` | Implemented, #388 |
 | Citations / Zotero library | `citation-library` | Book, Zotero Desktop or the web API connected | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog`, `ReferenceProviders` | Implemented |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `ReferenceCommandBindings`, `CitationCommands` | Implemented, #386 |

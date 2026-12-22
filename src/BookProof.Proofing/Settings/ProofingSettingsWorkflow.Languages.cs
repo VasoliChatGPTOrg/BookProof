@@ -18,7 +18,7 @@ public sealed partial class ProofingSettingsWorkflow
         State.Proofing = answer;
         host.ResetScope();
         project.Session.Touch();
-        host.Refresh();
+        host.UpdateContentCommands();
     }
 
     private Task EditProofingRulesAsync() => RunProofingProjectDialogAsync( "proof-rules",
@@ -43,7 +43,7 @@ public sealed partial class ProofingSettingsWorkflow
         if ( choice is null || !isCurrent() || rules.ToHashSet().SetEquals( choice ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingRules = [ .. choice ] );
-        host.Refresh();
+        host.UpdateContentCommands();
     } );
 
     private Task EditProofingLanguagesAsync() => RunProofingProjectDialogAsync( "manage-languages",
@@ -67,6 +67,6 @@ public sealed partial class ProofingSettingsWorkflow
             disabled.ToHashSet( StringComparer.OrdinalIgnoreCase ).SetEquals( excluded ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingLanguages = [ .. excluded ] );
-        host.Refresh();
+        host.UpdateContentCommands();
     } );
 }

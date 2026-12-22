@@ -24,9 +24,7 @@ public sealed partial class StudioWindow
             DocumentTabs.Items.Add( tab );
         }
         EditorHost.Content = new WorkspacePreview( Panes, ( id, label, icon ) => Cmd( id, label, icon ) ).Document( screen );
-        _correction.Caption.Text = UiText.Change1Of24OCRCorrection;
-        _correction.Before.Text = book.OriginalSnippet;
-        _correction.After.Text = book.RevisionSnippet;
+        ReviewActions.Correction.ShowSample( book.OriginalSnippet, book.RevisionSnippet );
 
         var galleryCards = this.GetLogicalDescendants().OfType<Button>().Where( button => button.Classes.Contains( StudioClasses.StyleCard ) );
         foreach ( var control in Commands.Values.SelectMany( controls => controls ).Concat( galleryCards ) )

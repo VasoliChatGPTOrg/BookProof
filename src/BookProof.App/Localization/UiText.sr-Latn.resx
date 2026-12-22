@@ -48,9 +48,6 @@
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Kalibriši sidro PDF strane</value>
   </data>
-  <data name="Change1Of24OCRCorrection" xml:space="preserve">
-    <value>Izmena 1 od 24 · OCR ispravka</value>
-  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Kretanje kroz izmene nije uspelo: {0}</value>
   </data>
@@ -330,9 +327,6 @@
   <data name="OpenLocalSourceReference" xml:space="preserve">
     <value>Otvori lokalnu referencu izvora</value>
   </data>
-  <data name="OpenPDF" xml:space="preserve">
-    <value>Otvori PDF</value>
-  </data>
   <data name="OpenStylesheet" xml:space="preserve">
     <value>Otvori stilski list</value>
   </data>
@@ -350,9 +344,6 @@
   </data>
   <data name="PDFAlignment" xml:space="preserve">
     <value>PDF poravnanje</value>
-  </data>
-  <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
-    <value>PDF je zamenjen · kalibracija je vraćena za novi sken</value>
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>Uvećanje PDF-a</value>
@@ -393,9 +384,6 @@
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>Verziju za oporavak nije moguće vratiti: {0}</value>
   </data>
-  <data name="RemoveAnchor" xml:space="preserve">
-    <value>Ukloni sidro</value>
-  </data>
   <data name="RemovePDFPageAnchor" xml:space="preserve">
     <value>Ukloni sidro PDF strane</value>
   </data>
@@ -425,9 +413,6 @@
   </data>
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Zameni izvorni PDF</value>
-  </data>
-  <data name="ResetAnchors" xml:space="preserve">
-    <value>Vrati sidra na početno</value>
   </data>
   <data name="ResetPDFPageAnchors" xml:space="preserve">
     <value>Vrati sidra PDF strana na početno</value>
@@ -500,9 +485,6 @@
   </data>
   <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
     <value>Postavi jezik izabranog XHTML elementa</value>
-  </data>
-  <data name="SetUpdateAnchor" xml:space="preserve">
-    <value>Postavi / ažuriraj sidro</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Prikažite i učitajte najmanje dva izabrana izvora za sinhronizaciju.</value>
@@ -726,14 +708,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validacija: {0}</value>
   </data>
-  <data name="VerifySelectedChange" xml:space="preserve">
-    <value>Proveri izabranu izmenu</value>
-  </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Sačekajte da se završi trenutna operacija alata ili dokumenta.</value>
-  </data>
-  <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
-    <value>Sačekajte upis datoteke pre zamene izvornog PDF-a.</value>
   </data>
   <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
     <value>Sačekajte da se izabrana PDF strana uspešno iscrta.</value>
@@ -1446,12 +1422,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Izveštaj o poređenju</value>
   </data>
-  <data name="FeatureNotImplemented" xml:space="preserve">
-    <value>Funkcionalnost još nije implementirana</value>
-  </data>
-  <data name="FeatureNotImplementedDetail" xml:space="preserve">
-    <value>Funkcionalnost „{0}“ još nije implementirana. Potrebno ju je implementirati. GitHub prijava #{1}.</value>
-  </data>
   <data name="SelectMatchingDocumentObject" xml:space="preserve">
     <value>Izaberite odgovarajući objekat u dokumentu.</value>
   </data>
@@ -1520,12 +1490,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RemoveSourceTitle" xml:space="preserve">
     <value>Ukloniti {0} iz projekta?</value>
-  </data>
-  <data name="RemovePdfConsequence" xml:space="preserve">
-    <value>Sken, kalibracija strana, pravougaonici i provere napuštaju projekat, a poređenje se vraća na dve knjige. Obe knjige i PDF datoteka na disku ostaju nepromenjeni.</value>
-  </data>
-  <data name="PdfSourceRemoved" xml:space="preserve">
-    <value>Skenirani PDF je uklonjen iz projekta; sačuvajte da biste zadržali promenu.</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Izaberite jednu ili više promena na listi promena; Ctrl ili Shift dodaje izboru.</value>

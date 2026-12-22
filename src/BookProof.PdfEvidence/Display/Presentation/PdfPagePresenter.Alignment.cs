@@ -6,7 +6,12 @@ namespace Vipl.BookProof.PdfEvidence;
 /// <summary>Calibrates the scan against the original's printed markers and follows a resolved page in locked mode.</summary>
 public sealed partial class PdfPagePresenter
 {
-    private PdfAlignmentPanel Alignment => host.Alignment;
+    /// <summary>The calibration controls of the window's PDF alignment tool.</summary>
+    public PdfAlignmentPanel Alignment => field ??= new( names,
+        host.Command( "set-anchor", PdfEvidenceText.SetUpdateAnchor, "page-anchor" ),
+        host.Command( "remove-anchor", PdfEvidenceText.RemoveAnchor ),
+        host.Command( "reset-anchors", PdfEvidenceText.ResetAnchors ),
+        host.Command( "verify-pdf", PdfEvidenceText.VerifySelectedChange, "reviewed" ) );
 
     private sealed record PdfMarkerChoice( PageMarker? Marker, string Label )
     {
@@ -15,12 +20,12 @@ public sealed partial class PdfPagePresenter
 
     private string? _pdfCalibrationKey;
 
-    public PageCalibration? SelectedAnchor { get; set; }
+    private PageCalibration? SelectedAnchor { get; set; }
 
     private Book? _pdfMarkerBook;
     private readonly SuppressionScope _updatingPdfMarkers = new();
 
-    public void AttachPdfAlignmentActions()
+    private void AttachPdfAlignmentActions()
     {
         AutomationProperties.SetName( Alignment.Page, PdfEvidenceText.PhysicalPDFPageForCalibration );
         AutomationProperties.SetName( Alignment.Offset, PdfEvidenceText.FallbackOffsetForNumericEPUBLabels );
@@ -48,8 +53,10 @@ public sealed partial class PdfPagePresenter
         } );
     }
 
-    public void AttachPdfInputEvents()
+    /// <summary>Follows the reader's input in the alignment tool once the window handles commands.</summary>
+    public void Attach()
     {
+        AttachPdfAlignmentActions();
         Alignment.Page.ValueChanged += ( _, _ ) => host.Events.Start( async () =>
         {
             if ( !_settingPdfAlignment.Suppressed )
@@ -161,7 +168,7 @@ public sealed partial class PdfPagePresenter
 
     private readonly SuppressionScope _settingPdfAlignment = new();
 
-    public PageMarker? SelectedLiveSourceMarker()
+    private PageMarker? SelectedLiveSourceMarker()
     {
         if ( _pdfCalibrationKey is { } chosen )
         {
@@ -215,7 +222,7 @@ public sealed partial class PdfPagePresenter
 
     public async Task FollowLivePdfAsync( bool allowNavigation = true )
     {
-        if ( host.Retired )
+        if ( _retired )
             return;
         RefreshPdfAnchorChoices();
         var label = Alignment.Mapping;
@@ -235,7 +242,7 @@ public sealed partial class PdfPagePresenter
         label.Text = MappingDescription( marker, mapping );
         Describe( label, label.Text );
         host.QueuePositionStatus();
-        if ( !resolved.HasValue || resolved > Scan.PageCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( host.ActiveSyncPane ) || host.PdfFocused || Session.Project.PdfPage == resolved )
+        if ( !resolved.HasValue || resolved > Scan.PageCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( host.ActiveSyncPane ) || State.PdfFocused || Session.Project.PdfPage == resolved )
             return;
         Session.ShowPdfPage( resolved.Value );
         try
@@ -244,7 +251,7 @@ public sealed partial class PdfPagePresenter
         }
         catch ( Exception ex )
         {
-            host.ReportRenderFailure( ex, PdfEvidenceText.PDFRenderingFailedMessage );
+            ReportFailure( ex, PdfEvidenceText.PDFRenderingFailedMessage );
         }
     }
 }

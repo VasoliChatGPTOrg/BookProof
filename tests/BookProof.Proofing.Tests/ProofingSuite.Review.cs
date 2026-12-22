@@ -170,7 +170,7 @@ public sealed partial class ProofingSuite
 
         public string? EditingUnavailable() => null;
 
-        public void Refresh()
+        public void UpdateContentCommands()
         {
         }
 

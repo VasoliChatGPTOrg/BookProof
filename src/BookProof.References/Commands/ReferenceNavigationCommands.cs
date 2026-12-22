@@ -89,7 +89,7 @@ public sealed class ReferenceNavigationCommands<TOwner>( IReferenceNavigationHos
             TextRegions = scan.TextRegions
         };
         var chosen = await dialogs.SourceCoordinatesAsync( host.Owner, workbench );
-        host.UpdateCommands();
+        host.UpdateContentCommands();
         if ( chosen is not { } id || host.Closed )
             return;
 
@@ -157,7 +157,7 @@ public sealed class ReferenceNavigationCommands<TOwner>( IReferenceNavigationHos
     {
         var session = host.Session;
         var choice = await dialogs.EditionComparisonAsync( host.Owner, new( session, host.Scan ) );
-        host.UpdateCommands();
+        host.UpdateContentCommands();
         if ( choice is null || host.Closed )
             return;
 

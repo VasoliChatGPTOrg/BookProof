@@ -59,32 +59,17 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = status;
     }
 
-    private void OpenLanguageMenu()
-    {
-        var button = Commands[ SourceLanguageCommands.Menu ].OfType<Button>().Single();
-        button.ContextMenu!.Open( button );
-    }
-
     private Button LanguageMenu()
     {
-        var button = Cmd( SourceLanguageCommands.Menu, UiText.Language2, "typography" );
-        var menu = new ContextMenu();
-        foreach ( var ( title, id ) in new[]
-        {
+        var button = WithCommandMenu( Cmd( SourceLanguageCommands.Menu, UiText.Language2, "typography" ),
             ( UiText.SourceSelectedLanguageMenu, SourceLanguageCommands.Element ),
-            ( SourceEditingText.SourceDocumentLanguageMenu, SourceLanguageCommands.Document )
-        } )
+            ( SourceEditingText.SourceDocumentLanguageMenu, SourceLanguageCommands.Document ) );
+        var menu = button.ContextMenu!;
+        foreach ( var item in menu.Items.OfType<MenuItem>() )
         {
-            var item = new MenuItem
-            {
-                Header = title,
-                Tag = id
-            };
-            Track( id, item );
-            menu.Items.Add( item );
-            menu.Opening += ( _, _ ) => item.IsEnabled = CommandUnavailable( id ) is null;
+            menu.Opening += ( _, _ ) => item.IsEnabled = CommandUnavailable( ( string ) item.Tag! ) is null;
         }
-        button.ContextMenu = menu;
+
         return button;
     }
 
@@ -96,7 +81,7 @@ public sealed partial class StudioWindow
         Activity.WaitWhenSettled( () => TypingCompletionTask );
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
-        languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, LanguageReview.DetectAsync );
+        languages.Register( _commandRouter, () => OpenCommandMenu( SourceLanguageCommands.Menu ), EditLanguageAsync, LanguageReview.DetectAsync );
         SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, SourceDraftActions.Actions );
@@ -159,8 +144,6 @@ public sealed partial class StudioWindow
         public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => Window.Views.IsCurrent( buffer, editor );
 
         public string Text( string key ) => UiText.Lookup( key );
-
-        public void CaptureWorkspaceReading() => Window.CaptureWorkspaceReading();
 
         public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => Window.ReplaceSourceAsync( buffer, text, map );
 

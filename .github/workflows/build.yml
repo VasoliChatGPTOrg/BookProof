@@ -894,7 +894,7 @@ jobs:
     name: Select macOS module tests
     needs: [prepare, module-builds]
     if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 15
     permissions:
       contents: read
@@ -942,7 +942,7 @@ jobs:
       max-parallel: 3
       matrix:
         include: ${{ fromJSON(needs.native-plan.outputs.matrix) }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7

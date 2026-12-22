@@ -2,10 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
-
-    private readonly TextBlock _changePosition = Text( string.Empty, StudioClasses.Muted );
-
     private void RegisterRibbonChoices()
     {
         _proofingScopes.Register( _commandRouter, () => State, UpdateContentCommands, InlineFormattingUnavailable, RevisionUnavailable );
@@ -59,10 +55,6 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonCommands()
     {
-        foreach ( var gap in _ribbonGaps.Values )
-        {
-            _commandRouter.Register( gap.Id, () => ShowRibbonGapAsync( gap ), () => RibbonGapUnavailable( gap ) );
-        }
         _commandRouter.Register( "toggle-page-markers", async () =>
         {
             State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
@@ -88,33 +80,13 @@ public sealed partial class StudioWindow
         RegisterColorCommands();
     }
 
-    private Task ShowRibbonGapAsync( RibbonGap gap ) => DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( UiText.FeatureNotImplemented,
-        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ) );
-
     private string? ContextUnavailable( StudioRibbonTab tab ) => TabHeader.ContextAvailable( tab ) ? null : UiText.SelectMatchingDocumentObject;
-
-    private string? RibbonGapUnavailable( RibbonGap gap )
-    {
-        return gap.Eligibility switch
-        {
-            RibbonEligibility.Book => PdfFocused || Session.BookFor( State.ActiveSide ) is null ? ControlsText.NoBookSelected : null,
-            RibbonEligibility.Revision => RevisionUnavailable(),
-            RibbonEligibility.Comparison => gap.Id is "skip-change" or "mark-unresolved" ? VisibleChangeUnavailable() : ComparisonContentUnavailable(),
-            RibbonEligibility.Editable => ContentEditingUnavailable(),
-            RibbonEligibility.Selection => InlineFormattingUnavailable(),
-            RibbonEligibility.Table => ContextUnavailable( StudioRibbonTab.Table ) ?? ContentEditingUnavailable(),
-            RibbonEligibility.Image => ContextUnavailable( StudioRibbonTab.Image ) ?? ContentEditingUnavailable(),
-            RibbonEligibility.Footnote => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable(),
-            _ => null
-        };
-    }
 
     private void UpdateRibbonAvailability()
     {
         if ( !_actionsAttached )
             return;
         LayoutPicker.Refresh();
-        UpdateCommandAvailability( _ribbonGaps.Keys );
         ShowCommandToggle( "proof-live", State.Proofing.Live );
         ShowCommandToggle( "small-caps", FontControls.SmallCapsShown );
         ShowInspectorTableActions();

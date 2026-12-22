@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         monitor.Delay = TimeSpan.FromMilliseconds( Options.Timing.DraftPreviewMilliseconds );
         monitor.Published += () =>
         {
-            UpdateComparisonFreshness();
+            ReviewActions.ShowCurrency();
             UpdateValidationStatus();
         };
         monitor.Failed += error =>

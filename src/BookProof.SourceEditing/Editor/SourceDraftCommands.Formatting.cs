@@ -117,7 +117,7 @@ public sealed partial class SourceDraftCommands
             host.ShowStatus( SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen );
             return;
         }
-        host.CaptureWorkspaceReading();
+        host.CaptureReading();
         await host.ReplaceSourceAsync( buffer, formatted.Text, formatted.MapOffset );
         host.ShowStatus( report );
     } );

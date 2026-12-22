@@ -116,7 +116,7 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         var ( view, _, studio ) = Open( 1440, 900 );
         var scan = studio.Session.Project.PdfContent;
         Assert.True( !scan.IsDefault && studio.Session.Project.PdfName == "source.pdf", "The demo opened without its scan" );
-        Wait( () => studio.PdfTextTask );
+        Wait( () => studio.PdfPages.TextLayer.Pending );
         var text = PdfTextReader.Read( scan, CancellationToken.None );
         Assert.True( text.Pages is [ _, _, var last ] && last.Contains( "Numbers matter", StringComparison.Ordinal ),
             "The demo scan's text layer was not read: " + string.Join( " | ", text.Pages ) );

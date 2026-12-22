@@ -3,9 +3,10 @@ using System.Security.Cryptography;
 
 namespace Vipl.BookProof.PdfEvidence;
 
-public sealed record PdfSourceInfo( int Count, string Identity );
+/// <summary>The content identity that evidence and alignment name a scan by, and each page's size at zoom 1 in the units of its raster.</summary>
+public sealed record PdfSourceInfo( string Identity, ImmutableArray<Size> PageSizes );
 
-/// <summary>Reads a bounded scan, counts its pages and computes the identity used by evidence and alignment.</summary>
+/// <summary>Reads a bounded scan, measures its pages and computes its identity.</summary>
 public sealed class PdfInputReader( PdfCacheOptions pdf )
 {
     public async Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )> ReadAsync( string path, CancellationToken cancellationToken )
@@ -52,16 +53,11 @@ public sealed class PdfInputReader( PdfCacheOptions pdf )
         ValidatePdfSize( content.Length );
         return Task.Run( () =>
         {
-            using var stream = new MemoryStream( ImmutableCollectionsMarshal.AsArray( content )!, writable: false );
-            var count = PdfRasterizer.PageCount( stream );
+            var sizes = PdfRasterizer.PageSizes( content, pdf.PreviewDpi );
             cancellationToken.ThrowIfCancellationRequested();
-            if ( count < 1 )
-            {
-                throw new InvalidDataException( PdfEvidenceText.PDFHasNoReadablePages );
-            }
-
-            var identity = Convert.ToHexString( SHA256.HashData( content.AsSpan() ) );
-            return new PdfSourceInfo( count, identity );
+            return sizes.IsEmpty
+                ? throw new InvalidDataException( PdfEvidenceText.PDFHasNoReadablePages )
+                : new PdfSourceInfo( Convert.ToHexString( SHA256.HashData( content.AsSpan() ) ), sizes );
         },
             cancellationToken );
     }

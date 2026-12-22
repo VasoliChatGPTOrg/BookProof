@@ -40,8 +40,9 @@ public sealed partial class StudioWindow
 
     private void UpdateLiveProofingStatus( int visible )
     {
-        _correction.ProofingStatus.IsVisible = State.Proofing.Live;
-        _correction.ProofingStatus.Text = ActiveBuffer?.Error is not null ? ProofingText.LiveProofingInvalidDraft
+        var status = ReviewActions.Correction.ProofingStatus;
+        status.IsVisible = State.Proofing.Live;
+        status.Text = ActiveBuffer?.Error is not null ? ProofingText.LiveProofingInvalidDraft
             : CurrentProofingQueue is not null ? UiText.Format( ProofingText.ProofingRunCount, visible ) : ProofingText.LiveProofingWaiting;
     }
 }

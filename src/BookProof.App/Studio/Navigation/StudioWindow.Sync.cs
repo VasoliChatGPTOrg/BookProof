@@ -23,21 +23,19 @@ public sealed partial class StudioWindow
 
         public string? SyncUnavailable() => Window.SyncUnavailable();
 
-        public void OnDetach( Action cleanup ) => Window.Views.Register( cleanup );
-
         public Button EditorModeButton( string id, string label ) => Window.EditorModeButton( id, label );
     }
 
     private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : SyncPlanner.PaneFor( State.ActiveSide );
 
     private SyncPresentation SyncFeedback => field ??= new( () => SyncSession, CancelSynchronization,
-        AlignmentMenu.Refresh, UpdateLivePdfControls, _syncScroll.StopAll, message => GlobalStatus.Text = message );
+        AlignmentMenu.Refresh, PdfPages.UpdateLivePdfControls, _syncScroll.StopAll, message => GlobalStatus.Text = message );
 
     private void SelectSyncGroup( SyncPanes group ) => SyncFeedback.SelectGroup( group, AlignmentMenu.GroupCaption );
 
     private SyncPanes VisibleSyncPanes =>
         ( Views[ BookSide.Original ].Host is not null ? SyncPanes.Original : 0 ) | ( Views[ BookSide.Revision ].Host is not null ? SyncPanes.Revision : 0 ) |
-        ( State is { Mode: WorkMode.Compare, ThreeWay: true } && _scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
+        ( State is { Mode: WorkMode.Compare, ThreeWay: true } && PdfPages.Scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
 
     private string? SyncUnavailable() => SyncSession is { } current
         ? current.Unavailable( ActiveSyncPane, VisibleSyncPanes, UiText.Lookup )
@@ -48,7 +46,7 @@ public sealed partial class StudioWindow
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
 
-    private NavigationMapCache Maps => field ??= _owned.Add( new NavigationMapCache( () => Session, () => ScanText.Text, () => _closed ) );
+    private NavigationMapCache Maps => field ??= _owned.Add( new NavigationMapCache( () => Session, () => PdfPages.TextLayer.Text, () => _closed ) );
 
     internal Task SynchronizationTask => Synchronizer.Completion;
 
@@ -93,8 +91,6 @@ public sealed partial class StudioWindow
 
     private sealed class SyncHost( StudioWindow window ) : FeatureHost( window ), ISyncHost, ISyncFollowers, ISynchronizedBookHost
     {
-        public SyncPanes Active => Window.ActiveSyncPane;
-
         public SyncPanes Visible => Window.VisibleSyncPanes;
 
         public int Interval => Window.Options.Timing.SynchronizationMilliseconds;
@@ -109,7 +105,7 @@ public sealed partial class StudioWindow
 
         public void EndReveal( BookSide side ) => Window.Positions.EndReveal( side );
 
-        public void ActivatePdfSource() => Window.ActivatePdfSource();
+        public void ActivatePdfSource() => Window.PdfPages.ActivatePdfSource();
 
         public string? Unavailable() => Window.SyncUnavailable();
 
@@ -144,7 +140,7 @@ public sealed partial class StudioWindow
 
         public Task MovePdfAsync( int page, bool smooth, CancellationToken ct ) => smooth && Window.PdfPages.Continuous is { } continuous
             ? Window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct )
-            : Window.RenderLivePdfAsync();
+            : Window.PdfPages.RenderLivePdfAsync();
     }
 
     private void RegisterSynchronizationCommands()

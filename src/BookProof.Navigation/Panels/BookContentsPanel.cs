@@ -92,7 +92,7 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
         // The text property changes at once; the list follows without waiting for a layout pass and without navigating.
         _contentsFilter.WhenTextChanges( () =>
         {
-            if ( !host.IsClosed )
+            if ( !host.Closed )
             {
                 FillContents();
             }
@@ -113,12 +113,12 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
 
         _contentsList.SelectionChanged += ( _, _ ) => host.Events.Start( async () =>
         {
-            if ( _fillingContents.Suppressed || host.IsRendering || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } row )
+            if ( _fillingContents.Suppressed || host.Rendering || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } row )
                 return;
 
             // Navigation can rebuild the list synchronously. Let Avalonia finish notifying the original selection first.
             await UiDispatcher.Yield();
-            if ( host.IsClosed || !ReferenceEquals( _contentsList.SelectedItem, row ) )
+            if ( host.Closed || !ReferenceEquals( _contentsList.SelectedItem, row ) )
                 return;
             try
             {

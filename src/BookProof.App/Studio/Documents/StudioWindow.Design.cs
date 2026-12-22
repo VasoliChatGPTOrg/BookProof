@@ -53,8 +53,6 @@ public sealed partial class StudioWindow
 
         public double OverscanViewports => Window.Options.Design.OverscanViewports;
 
-        public bool RestoringLocations => Window._restoringLocations.Suppressed;
-
         public string CopyShortcut => ShortcutConvention.Current.Describe( Key.C, ShortcutKeys.Command );
 
         public void QueueUniformComparisonWidth() => Window.UniformLayout.QueueLayout();

@@ -10,7 +10,7 @@ public interface IDocumentTabHost
     SuppressionScope Closing { get; }
     SuppressionScope Rendering { get; }
     bool Closed { get; }
-    bool FileWriteInProgress { get; }
+    bool Writing { get; }
     string PinLabel { get; }
 
     void UpdateBookTabs();

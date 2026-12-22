@@ -5,14 +5,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private CorrectionPanel BuildCorrection() => new( _names,
-        ShellText.NoSelectedChange,
-        "",
-        "",
-        State.Mode == WorkMode.Compare,
-        Row( Cmd( "restore", ReviewText.RestoreOriginal, "restore" ), Cmd( "apply-next", ReviewText.ApplyNext, "apply-next", true ),
-            Cmd( "reviewed", ReviewText.MarkReviewed, "reviewed" ) ) );
-
     private void SetWorkMode( WorkMode mode )
     {
         State.Mode = mode;
@@ -34,7 +26,7 @@ public sealed partial class StudioWindow
     {
         _problems.SetContext( State, CustomTabs.Workspace?.Id );
         TabHeader.Fit();
-        _correction.Tab.IsVisible = State.Mode == WorkMode.Compare;
+        ReviewActions.Correction.Tab.IsVisible = State.Mode == WorkMode.Compare;
         var tools = _document.Tools;
         if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( WorkspaceDockingState.CorrectionPane ) ?? SelectedPane( tools ) == WorkspaceDockingState.CorrectionPane ) )
         {
@@ -42,49 +34,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void FilterLiveChanges( bool selectFirst = true )
-    {
-        foreach ( var menu in ( Commands.GetValueOrDefault( "group-changes-file" ) ?? [] ).OfType<MenuItem>() )
-        {
-            menu.IsChecked = State.GroupChangesByFile;
-        }
-
-        var wasRendering = _rendering.Suppressed;
-        using ( _rendering.Enter() )
-        {
-            _liveChange = _navigation.Changes.Refresh( LiveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst,
-                State.RestoredChanges.Count );
-        }
-        UpdateComparisonFreshness();
-        if ( !wasRendering )
-        {
-            UpdateLiveCorrection();
-        }
-    }
-
     private void ShowReviewOfChangedDocument()
     {
-        UpdateSelectedChangeDetails();
-        UpdateComparisonFreshness();
-    }
-
-    private void UpdateComparisonFreshness()
-    {
-        _navigation.Changes.ShowCurrency( LiveComparison?.Changes.Count ?? 0,
-            Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } ),
-            LiveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
-            CurrentDraftReview is { } preview ? ValidationStatusText.DraftSummary( preview ) : null );
-        ReviewActions.RefreshAvailability();
-    }
-
-    private void UpdateLiveCorrection()
-    {
-        UpdateSelectedChangeDetails();
-        _correction.ShowChange( _liveChange, LiveComparison?.Changes.Count ?? 0, Session.Project, Commands,
-            text => Announcer.Announce( AnnouncementTopic.Selection, text ) );
-        ReviewActions.RefreshAvailability();
-        CorrectionPanel.ShowPosition( _navigation.Changes.Results, _changePosition, Commands,
-            id => StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Shortcut?.ToString() );
+        ReviewActions.ShowDetails();
+        ReviewActions.ShowCurrency();
     }
 
     private void UpdateEditorContext()
@@ -163,6 +116,4 @@ public sealed partial class StudioWindow
 
     private string? ComparisonContentUnavailable() =>
         Session.Project.After is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null;
-
-    private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
 }

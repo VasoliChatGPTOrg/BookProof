@@ -760,7 +760,7 @@ internal sealed partial class GuiSuite
             // #239 and #647. The capture from 4bbc4b5e must show the position for this layout.
             // A dispatcher pass alone can still show the previous two-way status while the map loads.
             Settle( studio );
-            var pdf = UiText.Format( NavigationText.PhysicalPdfIndex, studio.Session.Project.PdfPage, studio.LivePdfCount );
+            var pdf = UiText.Format( NavigationText.PhysicalPdfIndex, studio.Session.Project.PdfPage, studio.PdfPages.Scan.PageCount );
             Check( studio.PositionStatus.Text?.Contains( pdf, StringComparison.Ordinal ) == true );
             Frame( studio, "compare-three-way" );
             Check( Preserved( studio.Session.Project.After!, initial ) );
