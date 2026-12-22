@@ -96,6 +96,16 @@ internal sealed partial class SingleViewSuite
         Wait( () => studio.ExecuteAsync( "focus-" + WorkspaceDockingState.FindPane ) );
         Settle( view );
         Assert.True( studio.BottomHost.Bounds.Height > 0 && Focused( view ) is TextBox query && studio.BottomHost.IsVisualAncestorOf( query ), "The search in the book stayed folded, with the focus on " + Focused( view ) );
+        // A side panel stands under the text of this phone. It takes no height from the typing in the text either.
+        Wait( () => studio.ExecuteAsync( "focus-" + WorkspaceDockingState.BookPane ) );
+        Settle( view );
+        Touch( "StudioBookContentsView" );
+        var filter = Touch( "StudioContentsFilter" );
+        Assert.True( ReferenceEquals( Focused( view ), filter ) && filter.TranslatePoint( new( 0, filter.Bounds.Height ), view )!.Value.Y <= 508, "The filter of the contents does not take the typing above the keyboard" );
+        CheckReport( view );
+        code.TextArea.Focus();
+        Settle( view );
+        Assert.False( studio.LeftHost.IsVisible, "The contents keep their height although the text takes the typing" );
         ( ( TabItem ) studio.Ribbon.SelectedItem! ).Focus();
         Settle( view );
         Assert.True( Parts( studio, code ) is var ribbon && ribbon.Ribbon == before.Ribbon && ribbon.Bottom == 0, "The ribbon stays folded although it has the focus: " + ribbon );
@@ -105,6 +115,14 @@ internal sealed partial class SingleViewSuite
 
         code.IsReadOnly = true;
         Assert.False( AsksForKeyboard( code.TextArea ), "Text that nobody can change opens the keyboard" );
+        return;
+
+        Control Touch( string name )
+        {
+            var control = studio.LeftHost.GetVisualDescendants().OfType<Control>().First( candidate => candidate.Name == name );
+            Tap( view, control.TranslatePoint( new( control.Bounds.Width / 2, control.Bounds.Height / 2 ), view )!.Value );
+            return control;
+        }
     } );
     }
 

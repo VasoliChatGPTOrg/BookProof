@@ -111,12 +111,12 @@ public sealed partial class StudioWindow
         ToolsDocking.Offer( ActiveWorkspace.Panes );
         foreach ( var pane in ActiveWorkspace.Panes.Where( DockedBelowText ) )
         {
-            ShowBottomTools();
+            ShowTools( DockRegion.Bottom );
             EnsureModulePaneSpace( pane );
         }
     }
 
-    private void ShowBottomTools() => _panels.ShowBottom( State.ToolLayout );
+    private void ShowTools( DockRegion region ) => _panels.Show( region, State.ToolLayout );
 
     private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
 

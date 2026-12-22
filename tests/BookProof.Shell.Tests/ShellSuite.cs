@@ -18,6 +18,7 @@ using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 using Xunit;
@@ -328,26 +329,78 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
     [ AvaloniaFact( DisplayName = "Folded bottom tools stay open at their height and unfold when a command asks for one" ) ]
     public void FoldsBottomTools()
     {
+        ArrangePanels( ( panels, document, _, _ ) =>
+        {
+            StackPanel tools = new();
+            document.Bottom.Content = tools;
+            panels.SetBottom( true, 240 );
+            panels.ToolsFolded = true;
+            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
+            var row = document.Root.RowDefinitions[ DocumentSurface.DocumentToolRow ];
+            Assert.True( row is { Height.Value: 240, MaxHeight: 0 } && document.Bottom.IsVisible && !tools.IsVisible && !panels.BottomShown );
+            panels.Show( DockRegion.Bottom, null );
+            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
+            Assert.True( row.Height.Value is 240 && double.IsPositiveInfinity( row.MaxHeight ) && tools.IsVisible && panels is { ToolsFolded: false, BottomShown: true } );
+        } );
+    }
+
+    // #573, criteria 2, 3 and 4. Beside a panel, a phone held upright keeps 130 DIP for the document, which cut off its tab and the buttons of its
+    // header. A panel under the document gives its height to the typing, as the bottom tools do.
+    [ AvaloniaFact( DisplayName = "A phone held upright shows a side panel under the document, folds it for the typing and leaves its width to a wider view" ) ]
+    public void StacksSidePanels()
+    {
+        ArrangePanels( ( panels, document, navigator, inspector ) =>
+        {
+            var body = ( Grid ) document.Root.Parent!;
+            WorkspaceState state = new()
+            {
+                NavigatorPinned = true
+            };
+            WorkspaceFormFactors.Apply( body.Resources, WorkspaceFormFactor.Phone );
+            Arrange( 390 );
+            Assert.Equal( ( new Rect( 0, 0, 390, 300 ), new Rect( 0, 305, 390, 300 ), false ), ( document.Root.Bounds, navigator.Bounds, inspector.IsVisible ) );
+            Assert.Equal( ( 200, 220 ), ( panels.NavigatorWidth, panels.InspectorWidth ) );
+
+            panels.ToolsFolded = true;
+            Arrange( 390 );
+            Assert.Equal( ( 605, false ), ( document.Root.Bounds.Height, navigator.IsVisible ) );
+            panels.Show( DockRegion.Left, null );
+            Arrange( 390 );
+            Assert.True( navigator is { IsVisible: true, Bounds.Height: 300 } );
+
+            // The same phone held sideways has room beside the panel, also for the typing.
+            panels.ToolsFolded = true;
+            Arrange( 1300 );
+            Assert.Equal( ( new Rect( 205, 0, 1095, 605 ), new Rect( 0, 0, 200, 605 ) ), ( document.Root.Bounds, navigator.Bounds ) );
+            return;
+
+            void Arrange( double width )
+            {
+                panels.Arrange<TestFloatingTool>( width, state, null, false );
+                body.Measure( new( width, 605 ) );
+                body.Arrange( new( 0, 0, width, 605 ) );
+            }
+        } );
+    }
+
+    /// <summary>Runs a check on the panels around a document, with the metrics of the workspace.</summary>
+    private static void ArrangePanels( Action<WorkspacePanelLayout, DocumentSurface, Border, Border> check )
+    {
         IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
         Application.Current!.Styles.AddRange( themes );
         try
         {
             Grid body = new()
             {
-                ColumnDefinitions = new( "200,5,*,5,200" )
+                ColumnDefinitions = new( "200,5,*,5,220" )
             };
             DocumentSurface document = new( new NameScope(), body );
-            StackPanel tools = new();
-            document.Bottom.Content = tools;
-            WorkspacePanelLayout panels = new( body, document, new Border(), new Border(), body );
-            panels.SetBottom( true, 240 );
-            panels.BottomFolded = true;
-            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
-            var row = document.Root.RowDefinitions[ DocumentSurface.DocumentToolRow ];
-            Assert.True( row is { Height.Value: 240, MaxHeight: 0 } && document.Bottom.IsVisible && !tools.IsVisible && !panels.BottomShown );
-            panels.ShowBottom( null );
-            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
-            Assert.True( row.Height.Value is 240 && double.IsPositiveInfinity( row.MaxHeight ) && tools.IsVisible && panels is { BottomFolded: false, BottomShown: true } );
+            Border navigator = new();
+            Border inspector = new();
+            StudioControls.Place( body, navigator, 0 );
+            StudioControls.Place( body, document.Root, 0, 2 );
+            StudioControls.Place( body, inspector, 0, 4 );
+            check( new( body, document, navigator, inspector, body ), document, navigator, inspector );
         }
         finally
         {

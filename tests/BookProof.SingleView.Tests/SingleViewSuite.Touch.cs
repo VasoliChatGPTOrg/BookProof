@@ -146,6 +146,9 @@ internal sealed partial class SingleViewSuite
                 _ => studio.BottomHost.Bounds.Height > 0
             },
                 "The focused " + pane + " panel is not the one shown" );
+            Assert.True( Math.Abs( studio.DocumentHost.Bounds.Width - 390 ) < 1, "The " + pane + " panel leaves the text " + studio.DocumentHost.Bounds.Width + " DIP" );
+            CheckReport( view );
+            report?.Add( view, "single-view-phone-" + pane, "single-view", "light" );
         }
         Assert.True( studio.BottomHost.IsVisible && studio.State.ToolLayout?.BottomVisible != false, "Folding the bottom tools closed them" );
     } );
