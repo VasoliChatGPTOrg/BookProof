@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
@@ -18,6 +19,7 @@ public sealed partial class EpubStructureSuite
     [ AvaloniaFact( DisplayName = "The contents dialog shows each entry's level, target and spine order, edits entries, and keeps Apply disabled while an entry has a new problem" ) ]
     public async Task EditsContentsEntries()
     {
+        Application.Current!.Styles.Add( new EpubStructureModule().CreateStyles() );
         var book = await ContentsBook( """
             <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body>
             <nav epub:type="toc"><ol><li><a href="a.xhtml">Book</a></li><li><a href="b.xhtml">Second chapter</a></li></ol></nav>
