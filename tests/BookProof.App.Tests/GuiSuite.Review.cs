@@ -1,11 +1,3 @@
-using Avalonia.Automation;
-using Avalonia.Automation.Peers;
-using Avalonia.LogicalTree;
-using Avalonia.Media;
-using Avalonia.Platform;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Projects.Localization;
-
 namespace Vipl.BookProof.App.Tests;
 
 public abstract partial class GuiSuite

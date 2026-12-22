@@ -1,5 +1,3 @@
-using TextEditor = AvaloniaEdit.TextEditor;
-
 namespace Vipl.BookProof.App.Tests;
 
 public abstract partial class GuiSuite

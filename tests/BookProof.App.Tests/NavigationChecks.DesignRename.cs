@@ -21,7 +21,7 @@ public sealed partial class NavigationChecks
         Assert.True( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
         return;
 
-        string? Renamed( string name )
+        string Renamed( string name )
         {
             studio.DialogAnswers.RenameBookDesign = _ => Task.FromResult<string?>( name );
             Execute( studio, "rename-book-design" );

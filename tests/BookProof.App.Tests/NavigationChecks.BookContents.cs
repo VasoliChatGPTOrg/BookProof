@@ -70,8 +70,9 @@ public sealed partial class NavigationChecks
         Dispatcher.UIThread.RunJobs();
         Pump( studio.RefreshLiveAsync() );
         var next = Marked();
-        Assert.True( next is not null && !Equals( next.Location, first!.Location ) && studio.State.ActivePath == next.Location.Path,
-            $"Down did not open the next entry: {next?.Label} · {studio.State.ActivePath}" );
+        Assert.True( next is not null, "Down left no entry marked: " + studio.State.ActivePath );
+        Assert.True( !Equals( next.Location, first.Location ) && studio.State.ActivePath == next.Location.Path,
+            $"Down did not open the next entry: {next.Label} · {studio.State.ActivePath}" );
 
         // A comparison lists the contents of the source being read, named by its file.
         Execute( studio, "two-way" );

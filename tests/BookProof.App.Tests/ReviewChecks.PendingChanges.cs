@@ -51,12 +51,10 @@ public sealed partial class ReviewChecks
         var ( first, css ) = OpenBookAndStylesheetDrafts( studio, "<!-- active -->" );
         AppendToDraft( studio, "second.xhtml", "<!-- inactive -->" );
         studio.Session.UpdateDraft( css, "p {\ncontent: \"unfinished\n}" );
-        studio.DialogAnswers.PendingDrafts = ( changes, active ) =>
-        {
-            Assert.True( changes.Drafts.Length == 3 && changes.InvalidDrafts == 1 && active == first.Path );
-            return Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.Open, css.Path ) );
-        };
+        var overview = new AskedDialog<( PendingChanges Changes, string? Active )>();
+        studio.DialogAnswers.PendingDrafts = ( changes, active ) => overview.Answer( ( changes, active ), new PendingDraftChoice( PendingDraftAction.Open, css.Path ) );
         Execute( studio, "drafts" );
+        Assert.True( overview.Request is { Changes: { Drafts.Length: 3, InvalidDrafts: 1 } } && overview.Request.Active == first.Path );
         Assert.True( studio.State.ActivePath == css.Path && studio.State.Editor == EditorView.Code );
         var editor = studio.Views[ BookSide.Revision ].Editors[ css.Path ];
         Assert.True( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css is { Modified: true, Error: not null } );
@@ -76,12 +74,10 @@ public sealed partial class ReviewChecks
         studio.Session.UpdateDraft( css, css.Draft + " /* CSS draft */" );
         var sourceDraft = first.Draft;
         var styleDraft = css.Draft;
-        studio.DialogAnswers.PendingDrafts = ( changes, _ ) =>
-        {
-            Assert.True( changes.Drafts.Length == 2 && changes.InvalidDrafts == 0 );
-            return Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.ApplyAll ) );
-        };
+        var overview = new AskedDialog<PendingChanges>();
+        studio.DialogAnswers.PendingDrafts = ( changes, _ ) => overview.Answer( changes, new PendingDraftChoice( PendingDraftAction.ApplyAll ) );
         Execute( studio, "drafts" );
+        Assert.True( overview.Request is { Drafts.Length: 2, InvalidDrafts: 0 } );
         Assert.True( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == ShellText.Unsaved );
         Assert.True( studio.Session.Project.After!.GetResourceSource( first.Path ) == sourceDraft
             && studio.Session.Project.After.GetResourceSource( css.Path ) == styleDraft && Preserved( original, originalBytes ) );

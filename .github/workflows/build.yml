@@ -1222,11 +1222,11 @@ jobs:
       matrix:
         include:
           - shard: 1
-            checks: ShellChecks|ReadingChecks|StyleChecks
+            checks: ShellChecks|PrintChecks|StyleChecks
           - shard: 2
-            checks: EditingChecks|NavigationChecks|PreparationChecks|ReviewChecks
+            checks: EditingChecks|NavigationChecks|ReviewChecks
           - shard: 3
-            checks: PrintChecks|ProofingChecks|ReferenceChecks|SynchronizationChecks
+            checks: PreparationChecks|ProofingChecks|ReadingChecks|ReferenceChecks|SynchronizationChecks
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1334,9 +1334,9 @@ jobs:
       matrix:
         include:
           - shard: 1
-            checks: ShellChecks|ReadingChecks|StyleChecks|PreparationChecks
+            checks: ShellChecks|PrintChecks|ProofingChecks|ReferenceChecks|StyleChecks
           - shard: 2
-            checks: EditingChecks|NavigationChecks|ReviewChecks|PrintChecks|ProofingChecks|ReferenceChecks|SynchronizationChecks
+            checks: EditingChecks|NavigationChecks|PreparationChecks|ReadingChecks|ReviewChecks|SynchronizationChecks
     steps:
       - uses: actions/checkout@v7
         with:

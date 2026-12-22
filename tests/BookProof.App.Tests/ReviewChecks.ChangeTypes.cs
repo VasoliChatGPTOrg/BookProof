@@ -1,13 +1,5 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -50,7 +42,7 @@ public sealed partial class ReviewChecks
         var count = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
         var captured = CaptureChangeTypes( studio );
         Assert.True( captured is { Observations.Length: > 0 }, "The comparison report did not reach the injected dialog service" );
-        Assert.True( captured!.Observations.Any( row => row.Aspect == ChangeAspect.Semantic ), "The semantic audit was absent from change types" );
+        Assert.True( captured.Observations.Any( row => row.Aspect == ChangeAspect.Semantic ), "The semantic audit was absent from change types" );
         Assert.True( Find<ListBox>( studio, "StudioChanges" ).ItemCount == count, "Style or semantic findings became editable text hunks" );
         Assert.True( !studio.Session.HasDrafts && studio.Session.Dirty == dirty, "Read-only analysis changed draft or saved state" );
         Assert.True( Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ), "Type analysis wrote source bytes" );

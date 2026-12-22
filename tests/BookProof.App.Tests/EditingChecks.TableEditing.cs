@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Xml.Linq;
 using Avalonia.Automation;
 
@@ -167,12 +166,10 @@ public sealed partial class EditingChecks
     {
         var ( studio, original, baseline ) = OpenLinkBooks();
         PlaceLinkBookCaret( studio, mode, 1 );
-        studio.DialogAnswers.Table = ( target, _ ) =>
-        {
-            Assert.False( target.Existing );
-            return Task.FromResult<TableEdit?>( new( TableOperation.Insert, 2, 2, "Data" ) );
-        };
+        var inserting = new AskedDialog<SourceTableTarget>();
+        studio.DialogAnswers.Table = ( target, _ ) => inserting.Answer( target, new TableEdit( TableOperation.Insert, 2, 2, "Data" ) );
         Execute( studio, "insert-table" );
+        Assert.False( inserting.Request.Existing );
         var buffer = ModifiedValidDraft( studio, "book.xhtml" );
         var xml = XDocument.Parse( buffer.Draft );
         Assert.Equal( 2, xml.Descendants().Count( element => element.Name.LocalName == "th" ) );
@@ -181,12 +178,10 @@ public sealed partial class EditingChecks
         Assert.Equal( 3, xml.Descendants().Count( element => element.Name.LocalName == "tr" ) );
         Assert.Equal( 3, xml.Descendants().Count( element => element.Attribute( "scope" )?.Value == "row" ) );
         Execute( studio, "table-delete-column", "table-delete-row" );
-        studio.DialogAnswers.Table = ( target, initial ) =>
-        {
-            Assert.True( target is { Existing: true, Rows: 2, Columns: 2 } && initial == TableOperation.Caption );
-            return Task.FromResult<TableEdit?>( new( TableOperation.Caption, Caption: "Updated data" ) );
-        };
+        var editing = new AskedDialog<( SourceTableTarget Target, TableOperation Initial )>();
+        studio.DialogAnswers.Table = ( target, initial ) => editing.Answer( ( target, initial ), new TableEdit( TableOperation.Caption, Caption: "Updated data" ) );
         Execute( studio, "table-caption" );
+        Assert.True( editing.Request is { Target: { Existing: true, Rows: 2, Columns: 2 }, Initial: TableOperation.Caption } );
         ( var updated, xml ) = ParsedDraft( buffer );
         Assert.Equal( "Updated data", xml.Descendants( XName.Get( HtmlTags.Caption, XmlNamespaces.Xhtml ) ).Single().Value );
         Assert.True( KeepsEmphasisAndOldLink( xml ) );

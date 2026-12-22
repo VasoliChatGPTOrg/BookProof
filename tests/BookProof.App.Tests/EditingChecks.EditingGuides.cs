@@ -199,7 +199,7 @@ public sealed partial class EditingChecks
         Assert.Contains( pane.DesignFlow!.DeferredBlocks, deferred => deferred.Child is null );
         Execute( studio, "whitespace", "formatting-marks" );
         Assert.True( pane.TryGetDesignBlock( ( "book.xhtml", count - 1 ), out var block ) && block is EditableDesignParagraph );
-        var paragraph = ( EditableDesignParagraph ) block!;
+        var paragraph = ( EditableDesignParagraph ) block;
         Assert.True( ( ( DesignTextBlock ) paragraph.Display ).Guides is { Whitespace: true, Formatting: true }
             && ( ( DesignParagraphTextBox ) paragraph.Editor ).Guides is { Whitespace: true, Formatting: true } );
         Assert.True( !studio.Session.HasDrafts && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );

@@ -1,17 +1,13 @@
 using System.Globalization;
-using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -109,12 +105,10 @@ public sealed partial class ShellChecks
         SelectBackward( editor, "😀" );
         editor.TextArea.Focus();
         var culture = CultureInfo.CurrentUICulture;
-        studio.DialogAnswers.Language = target =>
-                {
-                    Assert.True( target is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "SR-latn" ) );
-                };
+        var asked = new AskedDialog<SourceLanguageTarget>();
+        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, "SR-latn" ) );
         Execute( studio, "element-language" );
+        Assert.True( asked.Request is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
         var changed = source.Replace( "<span id='s'>", "<span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">" );
         Assert.True( buffer.Draft == changed && editor.SelectedText == "😀" && editor.CaretOffset == editor.SelectionStart && other.Draft == pending && other.Error is not null, "Language edit lost the exact source target, reverse selection or unrelated draft" );
         Assert.True( book.Resources[ book.PackagePath! ].SequenceEqual( package ) && Preserved( original, bytes ) && ReferenceEquals( culture, CultureInfo.CurrentUICulture ) );
@@ -137,12 +131,10 @@ public sealed partial class ShellChecks
         var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         var source = buffer.Draft;
         var otherSource = other.Draft;
-        studio.DialogAnswers.Language = target =>
-                {
-                    Assert.True( target is { Document: true, LocalName: "html" } );
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-CYRL-rs" ) );
-                };
+        var asked = new AskedDialog<SourceLanguageTarget>();
+        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, "sr-CYRL-rs" ) );
         Execute( studio, "document-language" );
+        Assert.True( asked.Request is { Document: true, LocalName: "html" } );
         var xml = XDocument.Parse( buffer.Draft );
         Assert.True( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
         studio.SelectParagraph( buffer, 0 );
@@ -466,7 +458,7 @@ public sealed partial class ShellChecks
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
-                frame!.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
+                frame.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
             }
             var margin = editor.TextArea.LeftMargins.OfType<FoldingMargin>().Single();
             Assert.True( ( ( ISolidColorBrush ) margin.FoldingMarkerBrush ).Color == ( ( ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Muted" )! ).Color );

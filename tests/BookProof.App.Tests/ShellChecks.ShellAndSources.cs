@@ -1,14 +1,9 @@
-using System.Diagnostics;
-using System.Text;
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 

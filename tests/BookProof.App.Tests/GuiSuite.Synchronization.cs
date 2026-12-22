@@ -1,8 +1,5 @@
 using System.Diagnostics;
-using System.Globalization;
 using System.Text;
-using Avalonia.Automation;
-using Avalonia.Media.Imaging;
 
 namespace Vipl.BookProof.App.Tests;
 

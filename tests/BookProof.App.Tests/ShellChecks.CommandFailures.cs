@@ -151,7 +151,7 @@ public sealed partial class ShellChecks
         Assert.True( distinct is not null && distinct != path, "A distinct recovered error was merged into another report" );
         CrashReporting.WriteRepeatedErrors();
         var folder = Path.GetDirectoryName( path )!;
-        var text = File.ReadAllText( path! );
+        var text = File.ReadAllText( path );
         Assert.True( Directory.GetFiles( folder, "BookProof-error-*.txt" ).Length == 2 && Directory.GetFiles( folder, "BookProof-crash-*.txt" ).Length == 0,
             "Recovered errors were not grouped into one error report per failure" );
         Assert.True( text.StartsWith( "BookProof error report", StringComparison.Ordinal ) && text.Contains( "Occurrences: 300", StringComparison.Ordinal )

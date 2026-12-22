@@ -1,16 +1,6 @@
-using System.Diagnostics;
-using System.IO.Compression;
 using System.Text;
-using System.Text.Json.Nodes;
-using System.Xml.Linq;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
-using Vipl.BookProof.Ribbon.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -210,13 +200,13 @@ public sealed partial class SynchronizationChecks
         markers.SelectedIndex = 3;
         Dispatcher.UIThread.RunJobs();
         CheckOnlyAnchor( new( "original.html#page3", 3 ) );
-        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-        {
-            Directory.CreateDirectory( captures );
-            Execute( studio, "focus-pdf-alignment" );
-            studio.UpdateLayout();
-            studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-anchor-manager.png" ), PngBitmapEncoderOptions.Default );
-        }
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
+            return;
+
+        Directory.CreateDirectory( captures );
+        Execute( studio, "focus-pdf-alignment" );
+        studio.UpdateLayout();
+        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-anchor-manager.png" ), PngBitmapEncoderOptions.Default );
         return;
 
         void CheckOnlyAnchor( PageCalibration expected )
@@ -492,7 +482,7 @@ public sealed partial class SynchronizationChecks
     }
 
     [ AvaloniaFact( DisplayName = "Heading ID and printed-page navigation reveals spine and auxiliary resources in every book view" ) ]
-    public void HeadingIDAndPrintedPageNavigationRevealsSpine()
+    public void HeadingIdAndPrintedPageNavigationRevealsSpine()
     {
         var book = Task.Run( async () =>
         {

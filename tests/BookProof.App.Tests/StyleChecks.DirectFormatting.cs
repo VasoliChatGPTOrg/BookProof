@@ -27,7 +27,7 @@ public sealed partial class StyleChecks
         var named = before.StylesheetPaths.Single();
         var namedBytes = before.Resources[ named ];
         var source = before.GetDocumentSource( "book.xhtml" );
-        var buffer = SelectBookParagraph( studio, 0 );
+        SelectBookParagraph( studio, 0 );
         var inspected = false;
         studio.DialogAnswers.ParagraphFormatting = request =>
         {

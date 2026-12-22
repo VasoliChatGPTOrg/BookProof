@@ -77,7 +77,7 @@ public sealed partial class NavigationChecks
     }
 
     [ AvaloniaFact( DisplayName = "Manifest editor renames an ID with its spine reference, cancels without edits and undoes" ) ]
-    public void ManifestEditorRenamesIDWithSpineReference()
+    public void ManifestEditorRenamesIdWithSpineReference()
     {
         var ( studio, package, original ) = OpenContentsPackage();
         ManifestForm? offered = null;

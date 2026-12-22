@@ -1,12 +1,3 @@
-using System.Runtime.CompilerServices;
-using Avalonia.Automation;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using PeachDrawing.PDF;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Print;
-using Vipl.BookProof.Ribbon.Rendering;
-
 namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class PreparationChecks
@@ -52,7 +43,7 @@ public sealed partial class PreparationChecks
     /// Renders a review dialog of the Print workspace in each application theme once <paramref name="preview"/> has run its
     /// preview, with one change rejected when the review decides changes and another selected for the compare, and closes the studio.
     /// </summary>
-    private void CaptureReviewDialog<TDialog>( GuiCaptureReport report, StudioWindow studio, string command, string name, Action<Window> preview, int? rejected, int selected )
+    private static void CaptureReviewDialog<TDialog>( GuiCaptureReport report, StudioWindow studio, string command, string name, Action<Window> preview, int? rejected, int selected )
         where TDialog : DialogView
     {
         Execute( studio, "workspace-print" );

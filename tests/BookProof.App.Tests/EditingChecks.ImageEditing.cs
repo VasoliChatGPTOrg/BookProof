@@ -18,12 +18,10 @@ public sealed partial class EditingChecks
         studio.DialogAnswers.Image = _ => throw new CheckFailedException( "A protected source must not open the image editor" );
         var ( _, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
         var resources = studio.Session.Project.After!.Resources.Count;
-        studio.DialogAnswers.Image = request =>
-        {
-            Assert.False( request.CanSet );
-            return Task.FromResult<ImageDialogChoice?>( new( new( "", "Image" ), GuiImageAsset() ) );
-        };
+        var restricted = new AskedDialog<ImageDialogRequest>();
+        studio.DialogAnswers.Image = request => restricted.Answer( request, new ImageDialogChoice( new( "", "Image" ), GuiImageAsset() ) );
         Execute( studio, "insert-image" );
+        Assert.False( restricted.Request.CanSet );
         Assert.True( buffer.Draft == before && studio.Session.Project.After!.Resources.Count == resources );
         studio.Session.ChangeValidationProfile( profile );
         var other = WriteDraft( studio, "second.xhtml", "<html" );
@@ -186,12 +184,10 @@ public sealed partial class EditingChecks
         PlaceLinkBookCaret( studio, mode, 2 );
         var other = AppendToDraft( studio, "second.xhtml", "<!-- other draft -->" );
         var preceding = other.Draft;
-        studio.DialogAnswers.Image = request =>
-        {
-            Assert.True( !request.Target.Existing && request.CanSet );
-            return Task.FromResult<ImageDialogChoice?>( new( new( "", "Initial diagram", 20, 30, "Initial description" ), GuiImageAsset() ) );
-        };
+        var inserting = new AskedDialog<ImageDialogRequest>();
+        studio.DialogAnswers.Image = request => inserting.Answer( request, new ImageDialogChoice( new( "", "Initial diagram", 20, 30, "Initial description" ), GuiImageAsset() ) );
         Execute( studio, "insert-image" );
+        Assert.True( !inserting.Request.Target.Existing && inserting.Request.CanSet );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         Assert.True( !buffer.Modified && !other.Modified && other.Draft == preceding );
         var imported = buffer.Draft;
@@ -207,12 +203,10 @@ public sealed partial class EditingChecks
             var target = studio.EditorHost.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-design-image-target" ) );
             target.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         }
-        studio.DialogAnswers.Image = request =>
-        {
-            Assert.True( request.Target.Existing && request.Path == imagePath && request.Target.Description == "Initial description" );
-            return Task.FromResult<ImageDialogChoice?>( new( new( imagePath, "Changed diagram", 12, 18, "Detailed diagram" ) ) );
-        };
+        var editing = new AskedDialog<ImageDialogRequest>();
+        studio.DialogAnswers.Image = request => editing.Answer( request, new ImageDialogChoice( new( imagePath, "Changed diagram", 12, 18, "Detailed diagram" ) ) );
         Execute( studio, "insert-image" );
+        Assert.True( editing.Request.Target.Existing && editing.Request.Path == imagePath && editing.Request.Target.Description == "Initial description" );
         var changed = buffer.Draft;
         Assert.True( buffer.Modified && changed != imported && buffer.Error is null );
         Execute( studio, "undo" );

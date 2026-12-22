@@ -1,19 +1,6 @@
-using System.Diagnostics;
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
-using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 

@@ -1,12 +1,4 @@
 using System.Xml.Linq;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.CodeCompletion;
-using Vipl.BookProof.BlockEditing;
-using Vipl.BookProof.BlockEditing.Localization;
-using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;

@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Text;
 using System.Xml.Linq;
-using Avalonia.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
 using TextEditor = AvaloniaEdit.TextEditor;
@@ -24,11 +23,7 @@ public abstract partial class GuiSuite : IDisposable
         GC.SuppressFinalize( this );
     }
 
-    private ReviewProject? _fixtureProject;
-
-    private StudioWindow? _fixtureWindow;
-
-    private ReviewProject FixtureProject => _fixtureProject ??= new()
+    private ReviewProject FixtureProject => field ??= new()
     {
         Before = Sample( "original.html" ),
         After = Sample( "revision.epub" )
@@ -38,13 +33,13 @@ public abstract partial class GuiSuite : IDisposable
     {
         get
         {
-            if ( _fixtureWindow is not null )
-                return _fixtureWindow;
+            if ( field is not null )
+                return field;
             var studio = Track( ( StudioWindow ) App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Original, FixtureProject.Before! ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, FixtureProject.After! ) );
-            return _fixtureWindow = studio;
+            return field = studio;
         }
     }
 
@@ -105,8 +100,10 @@ public abstract partial class GuiSuite : IDisposable
         foreach ( var command in commands )
         {
             Assert.True( studio.HandlesCommand( command ), $"No handler is registered for the command {command}" );
+            using var assertions = new AssertionWatch();
             Pump( studio.ExecuteAsync( command ) );
             Pump( studio.WhenIdleAsync() );
+            assertions.ThrowFailed();
         }
     }
 

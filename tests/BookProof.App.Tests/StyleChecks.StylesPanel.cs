@@ -1,15 +1,8 @@
-using System.Diagnostics;
-using System.Text;
 using System.Xml.Linq;
 using Avalonia.Automation;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.StyleEngine.Localization;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -360,13 +353,11 @@ public sealed partial class StyleChecks
         Execute( studio, "export-styles" );
         Assert.False( File.Exists( path ), "Cancelling the picker wrote a library" );
 
-        studio.Files.SavePath = ( _, pattern ) =>
-        {
-            Assert.True( pattern == "*" + StyleLibrary.FileExtension, "The picker did not offer the style library type" );
-            return Task.FromResult<string?>( path );
-        };
+        var saving = new AskedDialog<string>();
+        studio.Files.SavePath = ( _, pattern ) => saving.Answer( pattern, path );
         studio.Files.WriteStyleLibrary = ( _, _ ) => throw new IOException( "Simulated style library denial" );
         Execute( studio, "export-styles" );
+        Assert.True( saving.Request == "*" + StyleLibrary.FileExtension, "The picker did not offer the style library type" );
         Assert.True( !File.Exists( path ) && studio.GlobalStatus.Text!.Contains( "Simulated style library denial" ), "A denied write did not report its failure: " + studio.GlobalStatus.Text );
 
         studio.Files.WriteStyleLibrary = null;

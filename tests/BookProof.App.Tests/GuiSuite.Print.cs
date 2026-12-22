@@ -1,7 +1,3 @@
-using System.Xml.Linq;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-
 namespace Vipl.BookProof.App.Tests;
 
 public abstract partial class GuiSuite

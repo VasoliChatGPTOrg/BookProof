@@ -33,7 +33,7 @@ public sealed partial class ShellChecks
         var docking = menus.FirstOrDefault( menu => menu.Items.Count == panes );
         Assert.True( docking is not null && docking.Items.OfType<MenuItem>().All( pane => pane.Items.Count > 0 ),
             "Tool docking did not offer the dock actions of every tool pane" );
-        docking!.Close();
+        docking.Close();
 
         Execute( studio, "refresh-outline" );
         Assert.True( studio.GlobalStatus.Text == ShellText.BookOutlineRefreshedFromCurrentDrafts, "Refresh outline did not report the refresh" );

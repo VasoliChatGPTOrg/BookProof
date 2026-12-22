@@ -242,7 +242,7 @@ public sealed partial class ReferenceChecks
 
     // Issue #392 (record relevant native screenshots), shared with #393: opens a command's dialog in each capture theme, lets
     // prepare fill it, records it in the capture report and cancels it, then closes the session.
-    private void CaptureDialogInEachTheme<T>( GuiCaptureReport report, StudioWindow studio, string command, string name, Action<Window> prepare ) where T : DialogView
+    private static void CaptureDialogInEachTheme<T>( GuiCaptureReport report, StudioWindow studio, string command, string name, Action<Window> prepare ) where T : DialogView
     {
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {

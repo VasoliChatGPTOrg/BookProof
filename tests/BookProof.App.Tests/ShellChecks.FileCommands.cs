@@ -1,13 +1,4 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -133,7 +124,7 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         var palette = studio.ActiveCommandPalette;
         Assert.True( palette is not null && TopLevel.GetTopLevel( palette ) is Window { IsVisible: true } );
-        palette!.Query.Text = "export";
+        palette.Query.Text = "export";
         Dispatcher.UIThread.RunJobs();
         var result = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "export" );
         Assert.True( result.DisabledReason is not null );

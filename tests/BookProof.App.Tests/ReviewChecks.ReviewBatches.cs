@@ -42,12 +42,10 @@ public sealed partial class ReviewChecks
         var selected = ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem!;
         var originalBytes = Snapshot( original );
         var revisionBytes = Snapshot( revision );
-        studio.DialogAnswers.ReviewBatch = request =>
-        {
-            Assert.True( request.Preview is { Scope: ReviewBatchScope.SelectedFile, File.Path: "book.xhtml" }, "The selected-file preview named another scope" );
-            return Task.FromResult( true );
-        };
+        var approving = new AskedDialog<ReviewBatchRequest>();
+        studio.DialogAnswers.ReviewBatch = request => approving.Answer( request, true );
         Execute( studio, "accept-file" );
+        Assert.True( approving.Request.Preview is { Scope: ReviewBatchScope.SelectedFile, File.Path: "book.xhtml" }, "The selected-file preview named another scope" );
         Assert.True( studio.Session.Project.Reviewed.SetEquals( [ selected.Fingerprint ] ), "The file action accepted a hidden file" );
         Execute( studio, "undo" );
         Assert.True( studio.Session.Project.Reviewed.Count == 0 && studio.Session.CanRedo, "One Undo did not restore the batch decisions" );
@@ -88,12 +86,10 @@ public sealed partial class ReviewChecks
         var ( studio, _, revision ) = OpenReviewComparison();
         var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
         var draft = buffer.Draft;
-        studio.DialogAnswers.ReviewBatch = request =>
-        {
-            Assert.True( request.PendingDrafts == 1, "The preview hid its excluded source draft" );
-            return Task.FromResult( true );
-        };
+        var approving = new AskedDialog<ReviewBatchRequest>();
+        studio.DialogAnswers.ReviewBatch = request => approving.Answer( request, true );
         Execute( studio, "accept-visible" );
+        Assert.True( approving.Request.PendingDrafts == 1, "The preview hid its excluded source draft" );
         Assert.True( buffer.Draft == draft && buffer.Error is not null, "Batch acceptance applied or discarded an invalid draft" );
         Assert.True( studio.Session.Project.Reviewed.Count == 2 && ReferenceEquals( revision, studio.Session.Project.After ), "A committed decision batch changed source content" );
     }

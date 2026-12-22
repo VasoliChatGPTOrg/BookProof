@@ -1,11 +1,8 @@
 using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using PeachDrawing.PDF;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Print;
 using Vipl.BookProof.Ribbon.Rendering;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -142,7 +139,7 @@ public abstract partial class GuiSuite
     /// <summary>The differently named buttons among <paramref name="buttons"/> that draw the same glyph, one entry per glyph.</summary>
     private protected static IEnumerable<string> SharedGlyphs( IEnumerable<Button> buttons ) => buttons
         .Select( button => ( Name: AutomationProperties.GetName( button ),
-            Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
+            Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Path>().Select( path => RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
         .Where( entry => entry.Glyphs.Length > 0 )
         .GroupBy( entry => entry.Glyphs )
         .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )

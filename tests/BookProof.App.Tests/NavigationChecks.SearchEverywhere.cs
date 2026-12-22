@@ -75,7 +75,7 @@ public sealed partial class NavigationChecks
         KeyStroke( studio, Key.LeftShift, RawInputModifiers.Shift, PhysicalKey.ShiftLeft, null );
         var palette = studio.ActiveCommandPalette;
         Assert.True( palette is { Category: SearchCategory.All }, "Double Shift did not open Search Everywhere on All" );
-        palette!.RaiseEvent( new KeyEventArgs
+        palette.RaiseEvent( new KeyEventArgs
         {
             RoutedEvent = InputElement.KeyDownEvent,
             Key = Key.Escape

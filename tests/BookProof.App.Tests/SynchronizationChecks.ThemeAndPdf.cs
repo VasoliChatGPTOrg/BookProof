@@ -1,13 +1,9 @@
-using System.Diagnostics;
-using System.Text;
-using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using AvaloniaEdit.Highlighting;
-using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -38,7 +34,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "book.xhtml", out var xml ), studio.GlobalStatus.Text! );
         var original = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        xml!.Text += "<!-- pending invalid source";
+        xml.Text += "<!-- pending invalid source";
         xml.Select( 20, 5 );
         xml.CaretOffset = 25;
         xml.TextArea.Focus();

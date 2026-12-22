@@ -254,7 +254,7 @@ public sealed partial class ProofingChecks
         findings.SelectedIndex = 0;
         Execute( studio, "ignore-once" );
         var resolved = studio.Findings.Current( studio.Session, FindingSource.Proofing )!;
-        Assert.True( resolved.Run == proofing!.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
+        Assert.True( resolved.Run == proofing.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
             && findings.ItemCount == 2 && studio.Findings.Counts( studio.Session, FindingSource.Proofing ).Suggestions == 1,
             "Ignoring a finding did not record its resolution in the registry result" );
         // Issue #602: the published proofing result and the shared registry report the same unresolved count.

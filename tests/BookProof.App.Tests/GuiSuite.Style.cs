@@ -1,14 +1,8 @@
 using System.Xml.Linq;
-using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
-using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
-using Avalonia.Platform;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.StyleEngine.Localization;
 using Path = Avalonia.Controls.Shapes.Path;
 using TextEditor = AvaloniaEdit.TextEditor;
 

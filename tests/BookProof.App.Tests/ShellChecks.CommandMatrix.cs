@@ -37,7 +37,7 @@ public sealed partial class ShellChecks
         }
     }
 
-    private void CheckCatalogRows( StudioWindow studio )
+    private static void CheckCatalogRows( StudioWindow studio )
     {
         var ids = StudioCommandCatalog.Definitions.Select( definition => definition.Id ).ToArray();
         var path = Path.Combine( RepositoryRoot, "docs/design/workspaces-v17/command-matrix.md" );
