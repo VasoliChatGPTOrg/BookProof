@@ -59,23 +59,12 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         }
     }
 
-    public ContentSelection? Capture( string command ) => host.CommandRefused( command ) ? null : Selections.Capture();
-
     public bool IsCurrent( ContentSelection input )
         => host.CanEdit && Selections.IsCurrent( input );
 
-    public Task RunDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => commands.RunAsync( async work =>
-    {
-        if ( Capture( command ) is not { } input )
-            return;
-        var context = new ContentDialogContext( input, host.Session.ChangeVersion, host.Session.Project.Profile );
-        await edit( context, work );
-    } );
-
-    public bool IsCurrent( ContentDialogContext context ) => IsCurrent( context.Selection ) && context.Version == host.Session.ChangeVersion;
-
     /// <summary>Gives a feature the selection as one edit that knows when its place or its command is no longer the current one.</summary>
-    public Task RunAsync( string command, Func<IContentEdit, Task> edit ) => RunDialogAsync( command, ( context, work ) => edit( new ContentEdit( this, host, context, work ) ) );
+    public Task RunAsync( string command, Func<IContentEdit, Task> edit ) => commands.RunAsync( work =>
+        host.CommandRefused( command ) ? Task.CompletedTask : edit( new ContentEdit( this, host, Selections.Capture(), work ) ) );
 
     /// <summary>A transaction already wrote its result. Restore the range only in the originating resource.</summary>
     public async Task ShowTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
@@ -100,12 +89,6 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         }
         host.Report( status );
     }
-
-    public static Task<T> DescribeAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<string, int, int, CancellationToken, T> describe )
-        => Task.Run( () => describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
-
-    public Task<bool> TransformAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
-        => TransformAsync( Selections.Capture(), transform, status );
 
     public async Task<bool> TransformAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
     {
@@ -167,42 +150,42 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         }
     }
 
-    private sealed class ContentEdit( SourceContentEdits edits, ISourceEditHost host, ContentDialogContext context, LatestOperation.Ticket work ) : IContentEdit
+    private sealed class ContentEdit( SourceContentEdits edits, ISourceEditHost host, ContentSelection selection, LatestOperation.Ticket work ) : IContentEdit
     {
-        private ContentSelection Selection => context.Selection;
+        private readonly long _version = selection.Source.Session.ChangeVersion;
 
-        public EditingSession Session => Selection.Source.Session;
+        public EditingSession Session => selection.Source.Session;
 
-        public Book Book => Selection.Source.Book;
+        public Book Book => selection.Source.Book;
 
-        public SourceBuffer Buffer => Selection.Source.Buffer;
+        public SourceBuffer Buffer => selection.Source.Buffer;
 
-        public string Text => Selection.Source.Text;
+        public string Text => selection.Source.Text;
 
-        public int Anchor => Selection.Range.Anchor;
+        public int Anchor => selection.Range.Anchor;
 
-        public int Active => Selection.Range.Active;
+        public int Active => selection.Range.Active;
 
-        public ValidationProfile Profile => context.Profile;
+        public ValidationProfile Profile { get; } = selection.Source.Session.Project.Profile;
 
         public CancellationToken Cancellation => work.Token;
 
-        public DocumentSelection? DesignRange => Selection.Design;
+        public DocumentSelection? DesignRange => selection.Design;
 
-        public bool IsCurrent => work.IsCurrent && edits.IsCurrent( context );
+        public bool IsCurrent => work.IsCurrent && edits.IsCurrent( selection ) && Session.ChangeVersion == _version;
 
-        public bool OwnsDocument => host.Selections.OwnsSource( Selection.Source );
+        public bool OwnsDocument => host.Selections.OwnsSource( selection.Source );
 
         public ( int Anchor, int Active ) ReadInsertion()
         {
-            var range = SourceSelectionState.TextRange( Selection );
+            var range = SourceSelectionState.TextRange( selection );
             return ( range.Anchor, range.Active );
         }
 
         public async Task<bool> TransformAsync( Func<string, int, int, CancellationToken, SourceStructureResult> change, string status ) =>
-            IsCurrent && await edits.TransformAsync( Selection, change, status, () => IsCurrent );
+            IsCurrent && await edits.TransformAsync( selection, change, status, () => IsCurrent );
 
-        public Task ShowAsync( SourceStructureResult written, string status ) => edits.ShowTransactionAsync( Selection, written, status );
+        public Task ShowAsync( SourceStructureResult written, string status ) => edits.ShowTransactionAsync( selection, written, status );
 
         public void Report( string status ) => host.Report( status );
     }

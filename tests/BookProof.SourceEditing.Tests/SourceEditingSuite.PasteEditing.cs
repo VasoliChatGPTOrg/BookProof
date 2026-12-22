@@ -20,7 +20,7 @@ public sealed partial class SourceEditingSuite
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var prompted = false;
         SourcePasteCommands paste = new( edits, Read, _ => throw new InvalidOperationException(),
-            _ => false, () => false, _ => throw new InvalidOperationException(), host.Report, key => key );
+            _ => false, () => false, _ => throw new InvalidOperationException(), key => key );
         paste.Register( router,
             () => null,
             ( item, _ ) => item.Text!,

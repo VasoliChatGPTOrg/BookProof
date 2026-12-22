@@ -2,6 +2,7 @@ using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Localization;
+using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Xunit;
 
@@ -73,18 +74,15 @@ public sealed partial class ShellSuite
         async Task Apply( HashSet<string>? chosen, bool current, params string[] shown )
         {
             host.Answer = chosen is null ? null : new( PendingDraftAction.ApplySelected, SelectedPaths: chosen );
-            await actions.ApplySelectedAsync( first.Path, () => current, TestContext.Current.CancellationToken );
+            host.Stays = current;
+            await actions.ApplySelectedAsync();
             Assert.Equal( shown, host.Shown() );
         }
     }
 
     // #581. Answers both lists. The log keeps what the commands showed in the order in which they did it.
-    private sealed class DraftHost( EditingSession session ) : IPendingDraftHost
+    private sealed class DraftHost( EditingSession session ) : SelectedContent( session, "first.xhtml", TestContext.Current.CancellationToken ), IPendingDraftHost
     {
-        private readonly List<string> _log = [];
-
-        public EditingSession Session => session;
-
         public bool Closed => false;
 
         public PendingDraftChoice? Answer { get; set; }
@@ -95,13 +93,13 @@ public sealed partial class ShellSuite
         /// <summary>The command that the workspace refuses now.</summary>
         public string? Refused { get; set; }
 
-        public string[] Shown() => TakeShown( _log );
+        public string[] Shown() => TakeShown( Log );
 
         public bool CommandRefused( string id ) => id == Refused;
 
         public Task<PendingDraftChoice?> PendingDraftsAsync( PendingChanges changes, string? activePath )
         {
-            Assert.Equal( session.Buffers.Count( buffer => buffer.Modified ), changes.Drafts.Length );
+            Assert.Equal( Session.Buffers.Count( buffer => buffer.Modified ), changes.Drafts.Length );
             WhileShown?.Invoke();
             return Task.FromResult( Answer );
         }
@@ -109,20 +107,18 @@ public sealed partial class ShellSuite
         public async Task<T> ShowAsync<T>( DialogView view )
         {
             Assert.IsType<PendingDraftsDialog>( view );
-            return ( T ) ( object ) ( await PendingDraftsAsync( session.CaptureChanges(), null ) )!;
+            return ( T ) ( object ) ( await PendingDraftsAsync( Session.CaptureChanges(), null ) )!;
         }
 
-        public Task OpenDraftAsync( SourceBuffer draft ) => Log( "open " + draft.Path );
+        public Task OpenDraftAsync( SourceBuffer draft ) => Show( "open " + draft.Path );
 
-        public Task RefreshAfterDraftEditAsync() => Log( "refresh draft" );
+        public Task RefreshAfterDraftEditAsync() => Show( "refresh draft" );
 
-        public Task RefreshAfterStructureChangeAsync() => Log( "refresh book" );
+        public Task RefreshAfterStructureChangeAsync() => Show( "refresh book" );
 
-        public void Report( string message ) => _log.Add( message );
-
-        private Task Log( string entry )
+        private Task Show( string entry )
         {
-            _log.Add( entry );
+            Log.Add( entry );
             return Task.CompletedTask;
         }
     }

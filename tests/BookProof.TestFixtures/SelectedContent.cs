@@ -7,7 +7,7 @@ namespace Vipl.BookProof.TestFixtures;
 /// The content selected in the draft of a real book, for the commands that edit it without a window (#646, #654). The log keeps what
 /// they report. A check moves the user away to see that a late answer changes nothing.
 /// </summary>
-public class SelectedContent( EditingSession session, string path, CancellationToken cancellation ) : IContentEdit
+public class SelectedContent( EditingSession session, string path, CancellationToken cancellation ) : IContentEdit, IContentEditHost
 {
     private long _version;
 
@@ -36,9 +36,12 @@ public class SelectedContent( EditingSession session, string path, CancellationT
 
     public bool OwnsDocument => Stays;
 
+    /// <summary>Where Design puts inserted text when that is not the selection itself.</summary>
+    public int? Insertion { get; set; }
+
     public List<string> Log { get; } = [];
 
-    public ( int Anchor, int Active ) ReadInsertion() => ( Anchor, Active );
+    public ( int Anchor, int Active ) ReadInsertion() => ( Insertion ?? Anchor, Insertion ?? Active );
 
     public void Select( int anchor, int active ) => ( Anchor, Active ) = ( anchor, active );
 
@@ -80,5 +83,5 @@ public class SelectedContent( EditingSession session, string path, CancellationT
         return Task.CompletedTask;
     }
 
-    public void Report( string status ) => Log.Add( status );
+    public virtual void Report( string status ) => Log.Add( status );
 }

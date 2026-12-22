@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.Proofing;
 
 /// <summary>Window lifetime, live sources and platform services for the proofing editors.</summary>
-public interface IProofingSettingsHost
+public interface IProofingSettingsHost : IContentEditHost
 {
     EditingSession Session { get; }
     ProofingResults Results { get; }
@@ -18,8 +18,6 @@ public interface IProofingSettingsHost
     ( string Path, string Text )[] ReadRevision( Book book, string? path = null );
 
     Task RunAsync( Func<LatestOperation.Ticket, Task> operation );
-
-    Task RunAtSelectionAsync( string command, Func<IContentEdit, Task> edit );
 
     Task<T> ShowAsync<T>( DialogView view );
 
