@@ -147,9 +147,11 @@ public static class StudioControls
         TextWrapping = TextWrapping.Wrap
     };
 
+    /// <summary>The heading of a panel's group, which wraps in a narrow panel rather than being cut at its edge.</summary>
     public static TextBlock Heading( string text ) => new()
     {
         Text = text,
+        TextWrapping = TextWrapping.Wrap,
         FontWeight = FontWeight.SemiBold,
         Classes = { StudioClasses.PanelHeading }
     };
