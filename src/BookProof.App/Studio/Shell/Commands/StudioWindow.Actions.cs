@@ -54,11 +54,7 @@ public sealed partial class StudioWindow
         Activity.WaitWhenIdle( () => ProblemNavigationTask );
         Activity.WaitWhenSettled( () => PositionStatusTask );
         Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
-        _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
-        {
-            _liveChange = change;
-            UpdateLiveCorrection();
-        }, QueueSelectedChange, () => FilterLiveChanges() );
+        ReviewActions.Attach();
     }
 
     private WorkspaceShortcuts Shortcuts => field ??= new( _commandRouter, StartCommand );
@@ -148,7 +144,7 @@ public sealed partial class StudioWindow
         RegisterReferenceCommands();
         _commandRouter.Register( "command-search", () => PlaceSearch.ShowAsync( SearchCategory.Actions ), CommandExecutionMode.Picker );
         _commandRouter.Register( "search-everywhere", () => PlaceSearch.ShowAsync( SearchCategory.All ), CommandExecutionMode.Picker );
-        _commandRouter.VerifyCatalog( Commands.Keys, StudioCommandCatalog.PendingPlacements );
+        _commandRouter.VerifyCatalog( Commands.Keys );
     }
 
     private async Task SetActiveEditorAsync( EditorView editor )

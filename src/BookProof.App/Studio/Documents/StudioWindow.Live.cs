@@ -9,8 +9,6 @@ public sealed partial class StudioWindow
 
     private Comparison? LiveComparison => _analysis.Comparison;
 
-    private TextChange? _liveChange;
-    private IReadOnlyList<PageMarker> _liveBaselinePages = [];
     private readonly SuppressionScope _rendering = new();
     internal readonly DocumentViews Views = new();
 
@@ -67,7 +65,7 @@ public sealed partial class StudioWindow
             return Task.CompletedTask;
         PositionIndicator.Cancel();
         CancelSynchronization();
-        ComparisonSelection previous = new( LiveComparison, _liveChange, _analysis.ComparedOriginal );
+        var previous = ReviewActions.CaptureSelection();
         return ValidationChecks.RefreshAsync( cancel => Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, cancel ),
             () => RefreshWorkspaceAsync( captureLocations, previous ) );
     }
@@ -95,9 +93,7 @@ public sealed partial class StudioWindow
         var after = Session.Project.After;
         var before = Session.Project.Before;
         ProjectLabel.Text = after?.Title ?? before?.Title ?? UiText.StartOpenBook;
-        _liveBaselinePages = _analysis.OriginalPages;
-        ( _liveChange, var selectionLost ) = previous.Restore( Session.Project, LiveComparison );
-        FilterLiveChanges( !selectionLost );
+        var selectionLost = ReviewActions.RestoreSelection( previous );
         UpdateCompareScopeControls();
         RenderValidationState();
         RefreshBookExplorer();
@@ -110,7 +106,7 @@ public sealed partial class StudioWindow
             QueuePrintPreview();
         }
         UpdateDocumentStatus();
-        UpdateLiveCorrection();
+        ReviewActions.ShowSelection();
         UpdateEditorContext();
         UpdateStyleCatalog();
         GlobalStatus.Text = State.Mode == WorkMode.Edit && !selectionLost

@@ -45,11 +45,7 @@ public sealed partial class StudioWindow
         }
         foreach ( var placement in _runtime.Panels.Actions( pane ) )
         {
-            actions.Children.Add( Cmd( placement.Command, placement.Label?.Invoke() ?? PanelCommandTitle( placement.Command ), placement.Icon ) );
-        }
-        if ( _ribbonGaps.TryGetValue( "panel-" + pane, out var gap ) )
-        {
-            actions.Children.Add( Cmd( gap.Id, gap.Title ) );
+            actions.Children.Add( Cmd( placement.Command, placement.Label?.Invoke() ?? CommandTitle( placement.Command ), placement.Icon ) );
         }
 
         return new ScrollViewer
@@ -57,8 +53,6 @@ public sealed partial class StudioWindow
             Content = actions
         };
     }
-
-    private string PanelCommandTitle( string id ) => _ribbonGaps.TryGetValue( id, out var gap ) ? gap.Title : CommandTitle( id );
 
     private ProofingIssuesPanel CreateProofingPanel()
     {
@@ -68,7 +62,7 @@ public sealed partial class StudioWindow
             Findings =
             {
                 // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
-                ContextMenu = RibbonRenderer.CommandMenu( ProofingIssuesPanel.MenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ), () => _closed )
+                ContextMenu = RibbonRenderer.CommandMenu( ProofingIssuesPanel.MenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, CommandTitle( id ) ) ), () => _closed )
             }
         };
         return _proofingIssuesPanel;

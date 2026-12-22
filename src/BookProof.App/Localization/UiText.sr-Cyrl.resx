@@ -49,9 +49,6 @@
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Калибриши сидро PDF стране</value>
   </data>
-  <data name="Change1Of24OCRCorrection" xml:space="preserve">
-    <value>Измена 1 од 24 · OCR исправка</value>
-  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Кретање кроз измене није успело: {0}</value>
   </data>
@@ -1425,12 +1422,6 @@
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Извештај о поређењу</value>
-  </data>
-  <data name="FeatureNotImplemented" xml:space="preserve">
-    <value>Функционалност још није имплементирана</value>
-  </data>
-  <data name="FeatureNotImplementedDetail" xml:space="preserve">
-    <value>Функционалност „{0}“ још није имплементирана. Потребно ју је имплементирати. GitHub пријава #{1}.</value>
   </data>
   <data name="SelectMatchingDocumentObject" xml:space="preserve">
     <value>Изаберите одговарајући објекат у документу.</value>

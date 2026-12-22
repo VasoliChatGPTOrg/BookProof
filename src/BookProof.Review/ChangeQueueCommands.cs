@@ -6,12 +6,12 @@ namespace Vipl.BookProof.Review;
 /// <summary>Commands navigate the visible order. Decisions belong to the current book, regardless of view.</summary>
 public sealed class ChangeQueueCommands( Func<ReviewSession?> current, Func<ReviewQueue> queue, Func<string, string> text )
 {
-    private const string Group = "group-changes-file";
+    internal const string Group = "group-changes-file";
     private const string First = "first-change";
     private const string Last = "last-change";
     public const string Previous = "previous";
     public const string Next = "next";
-    private const string Reviewed = "reviewed";
+    internal const string Reviewed = "reviewed";
     private const string Skip = "skip-change";
     private const string Unresolved = "mark-unresolved";
 
