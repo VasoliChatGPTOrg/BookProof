@@ -89,18 +89,23 @@ public sealed partial class PrintChecks
         Execute( studio, "insert-anchor" );
         Assert.True( offered.SetEquals( [ "first" ] ) && suggestion == "anchor-1" && buffer.Draft == chapter, "Cancelling the anchor changed the draft or offered wrong IDs" );
 
-        studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "first" );
-        Execute( studio, "insert-anchor" );
+        InsertAnchor( "first" );
         Assert.True( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.Format( BlockEditingErrors.AnchorIdAlreadyUsed, "first" ) ),
             "A duplicate anchor ID was accepted: " + studio.GlobalStatus.Text );
 
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
-        studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "intro-mark" );
-        Execute( studio, "insert-anchor" );
+        InsertAnchor( "intro-mark" );
         Assert.True( buffer.Draft.Contains( "<p id='first'>Before<span id=\"intro-mark\"></span> after.</p>", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( RichContentText.AnchorInserted, "intro-mark" ),
             "The anchor was not inserted at the caret: " + buffer.Draft );
         Execute( studio, "undo" );
         Assert.True( buffer.Draft == chapter, "Undo did not remove the anchor" );
+        return;
+
+        void InsertAnchor( string name )
+        {
+            studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( name );
+            Execute( studio, "insert-anchor" );
+        }
     }
 
     // Issue #271: auto-increment printed page proposes the label that follows the preceding marker, and the user

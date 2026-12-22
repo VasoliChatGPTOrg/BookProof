@@ -10,9 +10,7 @@ public sealed partial class EditingChecks
     public void AttributesRenamesElementIdWithItsLinks()
     {
         var studio = OpenRevision( NavigationBook() );
-        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-        Execute( studio, "view-code" );
-        var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+        var editor = OpenInCode( studio, BookSide.Revision, "second.xhtml" );
         var chapter = Chapter();
         var navigation = Navigation();
 

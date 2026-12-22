@@ -30,9 +30,7 @@ public sealed partial class NavigationChecks
         editor.Text = malformed;
         Pump( studio.WhenIdleAsync() );
         Assert.True( buffer.Draft == malformed && buffer.ValidPreview == editedCss && buffer.Error is not null );
-        studio.ActivateBookSource( BookSide.Revision, "book.opf" );
-        Execute( studio, "view-code" );
-        var packageEditor = studio.Views[ BookSide.Revision ].Editors[ "book.opf" ];
+        var packageEditor = OpenInCode( studio, BookSide.Revision, "book.opf" );
         Assert.True( !packageEditor.IsReadOnly && buffer.Draft == malformed );
         var package = XDocument.Parse( packageEditor.Text );
         package.Descendants().Single( element => element.Name.LocalName == "title" ).Value = "Resource editor title";

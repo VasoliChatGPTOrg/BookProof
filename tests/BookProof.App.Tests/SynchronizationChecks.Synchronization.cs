@@ -46,46 +46,32 @@ public sealed partial class SynchronizationChecks
 
     // #646 and #477. Recreating synchronization menus in a different language must refresh modes and pane groups.
     [ AvaloniaFact( DisplayName = "Fresh synchronization menus use the current language for every mode and group" ) ]
-    public void FreshSynchronizationMenusUseCurrentLanguageForEveryMode()
+    public void FreshSynchronizationMenusUseCurrentLanguageForEveryMode() => InEachLanguage( [ "en-US", "sr-Latn-RS", "sr-Cyrl-RS" ],
+        language =>
     {
-        var previous = CultureInfo.CurrentUICulture;
-        try
-        {
-            foreach ( var language in new[] { "en-US", "sr-Latn-RS", "sr-Cyrl-RS" } )
-            {
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                var studio = OpenStudio();
-                CheckCaption( "sync-locked", UiText.SyncLockedMenu );
-                CheckCaption( "sync-manual", UiText.SyncManualMenu );
-                CheckCaption( "sync-books", UiText.SyncBooksLabel );
-                CheckCaption( "sync-pdf-original", UiText.SyncPdfOriginalLabel );
-                CheckCaption( "sync-pdf-revision", UiText.SyncPdfRevisionLabel );
-                CheckCaption( "sync-all", UiText.SyncAllLabel );
+        var studio = OpenStudio();
+        CheckCaption( "sync-locked", UiText.SyncLockedMenu );
+        CheckCaption( "sync-manual", UiText.SyncManualMenu );
+        CheckCaption( "sync-books", UiText.SyncBooksLabel );
+        CheckCaption( "sync-pdf-original", UiText.SyncPdfOriginalLabel );
+        CheckCaption( "sync-pdf-revision", UiText.SyncPdfRevisionLabel );
+        CheckCaption( "sync-all", UiText.SyncAllLabel );
+        return;
 
-                continue;
-
-                // #656: the menu contributed by Review must register its choices even before the first divider opens.
-                void CheckCaption( string id, string caption )
-                {
-                    var items = CommandMenuItems( studio, id );
-                    Assert.True( items.Length > 0 && items.All( item => Equals( item.Header, caption ) ), id + " " + language );
-                }
-            }
-        }
-        finally
+        // #656: the menu contributed by Review must register its choices even before the first divider opens.
+        void CheckCaption( string id, string caption )
         {
-            CultureInfo.CurrentUICulture = previous;
+            var items = CommandMenuItems( studio, id );
+            Assert.True( items.Length > 0 && items.All( item => Equals( item.Header, caption ) ), id + " " + language );
         }
-    }
+    } );
 
     [ AvaloniaFact( DisplayName = "Synchronization group choices retain live editors drafts focus and excluded PDF position" ) ]
     public void SynchronizationGroupChoicesRetainLiveEditorsDraftsFocus()
     {
         var studio = StartupDemo();
         Execute( studio, "three-way" );
-        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-        Execute( studio, "view-code" );
-        var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
         editor.TextArea.Focus();
         editor.CaretOffset = 100;
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -415,7 +401,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
         Assert.True( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision is { IsKeyboardFocusWithin: true, SelectedText: "twenty" }, studio.GlobalStatus.Text! );
         Assert.True( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
-        Assert.True( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
+        Assert.True( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && ParagraphValue( studio, "Tag" ) == "p" );
     }
 
     [ AvaloniaFact( DisplayName = "Selected change locates external notes in both scopes without changing the visible scope" ) ]
@@ -539,7 +525,7 @@ public sealed partial class SynchronizationChecks
         var display = cell.Children.OfType<SelectableTextBlock>().Single();
         Assert.True( flow.SelectedElementBlock == cell && code.IsKeyboardFocusWithin );
         Assert.True( display is { SelectionStart: 20, SelectionEnd: 7 } && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward );
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphStructure" ).Text!.Contains( "span" ) && Find<TextBlock>( studio, "StudioParagraphStructure" ).Text!.Contains( "inline-anchor" ) );
+        Assert.True( ParagraphValue( studio, "Structure" )!.Contains( "span" ) && ParagraphValue( studio, "Structure" )!.Contains( "inline-anchor" ) );
         code.Select( start + 3, 0 );
         code.CaretOffset = start + 3;
         Dispatcher.UIThread.RunJobs();
@@ -560,13 +546,13 @@ public sealed partial class SynchronizationChecks
         Assert.True( caret.X >= 0 && caret.X <= outer.Bounds.Width && caret.Y >= 0 && caret.Y <= outer.Bounds.Height, "The mapped source caret is clipped outside its viewport" );
         SaveCapture( studio, "linked-element-selection.png" );
 
-        Assert.True( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
+        Assert.True( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward && ParagraphValue( studio, "Tag" ) == "p" );
         Assert.True( !studio.Session.HasDrafts && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview == EditorView.Design );
         Execute( studio, "view-design" );
         var designOnly = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single( t => t is { IsVisible: true, Text: "Target inline anchor." } );
         designOnly.SelectionStart = designOnly.SelectionEnd = designOnly.CaretIndex = 10;
         Dispatcher.UIThread.RunJobs();
-        Assert.True( !studio.Views.Editors.Any() && Find<TextBlock>( studio, "StudioParagraphStructure" ).Text!.Contains( "inline-anchor" ) );
+        Assert.True( !studio.Views.Editors.Any() && ParagraphValue( studio, "Structure" )!.Contains( "inline-anchor" ) );
     }
 
     [ AvaloniaFact( DisplayName = "Linked element selection refreshes valid previews and never maps an invalid draft to source" ) ]

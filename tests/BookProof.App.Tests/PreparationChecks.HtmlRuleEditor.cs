@@ -48,7 +48,7 @@ public sealed partial class PreparationChecks
         Assert.True( Preserved( studio.Session.Project.After!, revision ), "One Undo did not restore the documents" );
 
         ( dialog, command ) = OpenViewDialog<HtmlRulesDialog>( studio, "print-html-rules" );
-        Assert.True( RuleRows( dialog ).SequenceEqual( [ "1. Citati" ] ) && Find<TextBox>( dialog, "HtmlRuleOperation" ).Text == "rename to blockquote", "The editor did not start from the kept rules" );
+        CheckKeptRule( dialog, "1. Citati", "HtmlRuleOperation", "rename to blockquote" );
         Find<TextBox>( dialog, "HtmlRuleSelector" ).Text = "h1";
         InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
         Assert.True( Preserved( studio.Session.Project.After!, revision ) && studio.HtmlTransformRules.Rules.Single().Selector == "p", "Cancel kept an edited rule or changed the book" );

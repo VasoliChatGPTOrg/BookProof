@@ -24,8 +24,7 @@ public sealed partial class ReviewChecks
         Assert.True( changes.Length == 2, "The fixture did not have two independent changes" );
         list.SelectedItem = changes[ 0 ];
         Dispatcher.UIThread.RunJobs();
-        Find<TextBox>( studio, "StudioAfterChange" ).Text = "corrected wording";
-        Execute( studio, "apply-next" );
+        ApplyCorrectionAndNext( studio, "corrected wording" );
         Assert.True( studio.Session.Project.Reviewed.SetEquals( [ changes[ 1 ].Fingerprint ] ), "Correction discarded the other file's reviewed decision" );
         Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
         Dispatcher.UIThread.RunJobs();

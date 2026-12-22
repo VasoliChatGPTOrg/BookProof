@@ -240,9 +240,7 @@ public sealed partial class EditingChecks
         Assert.True( image.Region is null );
         Execute( studio, "pdf-previous" );
         Assert.True( image.Region == region );
-        var path = Path.Combine( TempDirectory, "pdf-regions.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "pdf-regions.bookproof" );
         image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
         Assert.True( image.Region == region && studio.Session.Project.Reviewed.SequenceEqual( reviewed ) );
         Execute( studio, "pdf-clear-region" );
@@ -293,9 +291,7 @@ public sealed partial class EditingChecks
         Execute( studio, "pdf-previous", "verify-pdf" );
         proof = studio.PdfPages.CurrentPdfVerification();
         Assert.True( proof is not null );
-        var path = Path.Combine( TempDirectory, "pdf-verification.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "pdf-verification.bookproof" );
         Assert.True( studio.PdfPages.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
         Pump( studio.LoadLivePdfAsync( [ .. pdf ], "replacement.pdf" ) );
         Assert.True( studio.Session.Project.PdfVerifications.Count == 0 && studio.PdfPages.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
@@ -328,9 +324,7 @@ public sealed partial class EditingChecks
         Execute( studio, "apply-drafts" );
         Assert.True( PdfVerificationIsStale( studio ) );
         var selected = ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint;
-        var path = Path.Combine( TempDirectory, "stale-pdf-verification.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "stale-pdf-verification.bookproof" );
         var list = Find<ListBox>( studio, "StudioChanges" );
         list.SelectedItem = list.Items.OfType<TextChange>().Single( c => c.Fingerprint == selected );
         Dispatcher.UIThread.RunJobs();
@@ -634,15 +628,18 @@ public sealed partial class EditingChecks
                     "selected" => "accent",
                     _ => role
                 };
-                Assert.True( ( ( ISolidColorBrush ) path.Stroke! ).Color == Color.Parse( theme.GetProperty( token ).GetString()! ),
-                    key + " " + role );
+                Assert.True( Drawn( path, token ), key + " " + role );
             }
-            var disabled = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
-            Assert.True( ( ( ISolidColorBrush ) disabled.Stroke! ).Color == Color.Parse( theme.GetProperty( "disabled" ).GetString()! ) );
+            var glyph = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
+            Assert.True( Drawn( glyph, "disabled" ) );
             button.IsEnabled = true;
             Dispatcher.UIThread.RunJobs();
-            Assert.True( ( ( ISolidColorBrush ) disabled.Stroke! ).Color == Color.Parse( theme.GetProperty( "success" ).GetString()! ) );
+            Assert.True( Drawn( glyph, "success" ) );
             button.IsEnabled = false;
+            continue;
+
+            bool Drawn( Avalonia.Controls.Shapes.Path icon, string token ) =>
+                ( ( ISolidColorBrush ) icon.Stroke! ).Color == Color.Parse( theme.GetProperty( token ).GetString()! );
         }
         gallery.Close();
         StudioAppearance.Show( AppearancePreference.Light );

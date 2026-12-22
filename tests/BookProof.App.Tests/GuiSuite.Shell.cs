@@ -46,19 +46,31 @@ public abstract partial class GuiSuite
     /// </summary>
     private protected static void InEnglishAndSerbian( Action check )
     {
+        try
+        {
+            InEachLanguage( [ "en", "sr-Latn" ], _ => check() );
+        }
+        finally
+        {
+            StudioAppearance.Show( AppearancePreference.Light );
+        }
+    }
+
+    /// <summary>Runs a check once in each interface language, which it receives, and then restores the language.</summary>
+    private protected static void InEachLanguage( string[] languages, Action<string> check )
+    {
         var culture = CultureInfo.CurrentUICulture;
         try
         {
-            foreach ( var language in new[] { "en", "sr-Latn" } )
+            foreach ( var language in languages )
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                check();
+                check( language );
             }
         }
         finally
         {
             CultureInfo.CurrentUICulture = culture;
-            StudioAppearance.Show( AppearancePreference.Light );
         }
     }
 

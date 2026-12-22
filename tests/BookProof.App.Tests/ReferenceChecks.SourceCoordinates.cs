@@ -157,9 +157,8 @@ public sealed partial class ReferenceChecks
             session.Project.References.Sources.Single().Title == CoordinateScanName,
             "Defining the schemes did not record the scan's edition" );
 
-        schemes.SelectedIndex = 0;
-        Import();
-        Assert.True( status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, 2, 0, 0, 0, 0 ) && session.HistoryCount == history + 3,
+        Import( 0 );
+        Assert.True( status.Text == Imported( 2, 0, 0 ) && session.HistoryCount == history + 3,
             "Importing the A markers was not one step: " + status.Text );
         Assert.True( Rows().SequenceEqual(
             [
@@ -168,9 +167,8 @@ public sealed partial class ReferenceChecks
             ] ),
             "The A coordinates do not show their certainty, pages, misread evidence and place: " + string.Join( " | ", Rows() ) );
 
-        schemes.SelectedIndex = 1;
-        Import();
-        Assert.True( status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, 4, 0, 0, 0, 2 ), "Importing the B markers did not report the unplaced ones: " + status.Text );
+        Import( 1 );
+        Assert.True( status.Text == Imported( 4, 0, 2 ), "Importing the B markers did not report the unplaced ones: " + status.Text );
         var uncertain = Rows()[ 2 ];
         Assert.True( uncertain == string.Join( " · ",
             "B275",
@@ -188,9 +186,8 @@ public sealed partial class ReferenceChecks
 
         // Import again: nothing changes and no step is recorded.
         var imported = session.Project.References;
-        Import();
-        Assert.True( ReferenceEquals( session.Project.References, imported ) && session.HistoryCount == history + 4 &&
-            status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, 0, 4, 0, 0, 0 ),
+        Import( 1 );
+        Assert.True( ReferenceEquals( session.Project.References, imported ) && session.HistoryCount == history + 4 && status.Text == Imported( 0, 4, 0 ),
             "Importing the same scan again changed the coordinates: " + status.Text );
 
         // Verify the uncertain marker, then correct it; an unreadable label is refused with nothing recorded.
@@ -243,11 +240,15 @@ public sealed partial class ReferenceChecks
             Click( "SourceCoordinatesDefine" );
         }
 
-        void Import()
+        void Import( int scheme )
         {
+            schemes.SelectedIndex = scheme;
             Click( "SourceCoordinatesImport" );
             Pump( () => ViewOf<SourceCoordinatesDialog>( dialog ).Importing );
         }
+
+        string Imported( int added, int captured, int unplaced ) =>
+            UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, added, captured, 0, 0, unplaced );
 
         // An observed row: its label and certainty, the PDF page it was read on, that its rectangle there is recorded, the printed
         // page, then what else it states. The rectangle is stated since #686 (docs/design/reference-coordinates.md, "Scan rectangle

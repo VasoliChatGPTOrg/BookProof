@@ -42,8 +42,8 @@ public sealed partial class EditingChecks
         Assert.True( Preserved( book, baseline ) );
         Execute( studio, "view-code" );
         studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text = "<html";
-        Assert.Equal( "—", Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text );
-        Assert.Equal( "—", Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text );
+        Assert.Equal( "—", ParagraphValue( studio, "Alignment" ) );
+        Assert.Equal( "—", ParagraphValue( studio, "LeftIndent" ) );
     }
 
     [ AvaloniaFact( DisplayName = "Paragraph Inspector reports mixed values in reverse and whole-body Code selections and excludes empty endpoints" ) ]
@@ -62,7 +62,7 @@ public sealed partial class EditingChecks
         {
             selection.Restore( editor, true );
             CheckParagraphValues( studio, FormattingText.MixedFormattingValues, FormattingText.MixedFormattingValues );
-            Assert.True( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text == UiText.Format( FormattingText.SelectedParagraphsSummary, BookSide.Revision, 2 ) );
+            Assert.True( ParagraphValue( studio, "Selection" ) == UiText.Format( FormattingText.SelectedParagraphsSummary, BookSide.Revision, 2 ) );
         }
         new SourceSelection( first, last ).Restore( editor, true );
         CheckParagraphValues( studio, "12px", "1.75" );
@@ -91,14 +91,14 @@ public sealed partial class EditingChecks
         Execute( studio, "view-design" );
         Assert.True( studio.Views[ BookSide.Revision ].DesignBlocks.Any( item => item.Value.Tag is DocumentLocation { ElementId: "h" } ), "Design did not render the heading with viewport-relative lengths" );
         SelectDesignText( studio, "a", 1, 3 );
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "64px" && Find<TextBlock>( studio, "StudioParagraphFirstLineIndent" ).Text == "32px",
+        Assert.True( ParagraphValue( studio, "LeftIndent" ) == "64px" && ParagraphValue( studio, "FirstLineIndent" ) == "32px",
             "The Paragraph Inspector did not compute viewport and font-relative indents for a Design selection" );
 
         var editor = FocusRevisionCode( studio );
         editor.CaretOffset = editor.Text.IndexOf( "Title", StringComparison.Ordinal ) + 2;
         Dispatcher.UIThread.RunJobs();
         var css = Find<TextBox>( studio, "StudioParagraphCss" ).Text ?? "";
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "16px" && css.Contains( "min-height: 921.6px;", StringComparison.Ordinal ),
+        Assert.True( ParagraphValue( studio, "LeftIndent" ) == "16px" && css.Contains( "min-height: 921.6px;", StringComparison.Ordinal ),
             "The inspector did not follow the Code caret into the heading: " + css );
     }
 

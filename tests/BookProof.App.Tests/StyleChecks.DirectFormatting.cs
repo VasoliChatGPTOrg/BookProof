@@ -27,9 +27,7 @@ public sealed partial class StyleChecks
         var named = before.StylesheetPaths.Single();
         var namedBytes = before.Resources[ named ];
         var source = before.GetDocumentSource( "book.xhtml" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        studio.SelectParagraph( buffer, 0 );
-        Dispatcher.UIThread.RunJobs();
+        var buffer = SelectBookParagraph( studio, 0 );
         var inspected = false;
         studio.DialogAnswers.ParagraphFormatting = request =>
         {
@@ -44,7 +42,7 @@ public sealed partial class StyleChecks
         Execute( studio, "paragraph-properties" );
         Assert.True( inspected && studio.GlobalStatus.Text == FormattingText.DirectParagraphFormattingApplied, "The paragraph command did not apply its approved values" );
         Assert.True( studio.Session.Project.After!.Resources[ named ].SequenceEqual( namedBytes ), "The local command changed the shared style" );
-        Assert.True( Find<TextBlock>( studio, "StudioParagraphSpaceBefore" ).Text == "12px" && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "justify", "The Inspector did not reflect the local paragraph values" );
+        Assert.True( ParagraphValue( studio, "SpaceBefore" ) == "12px" && ParagraphValue( studio, "Alignment" ) == "justify", "The Inspector did not reflect the local paragraph values" );
         var changed = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
         Assert.True( GuiListElement( changed, "b" ).Attribute( "class" )?.Value == "bp-body", "The local command changed another paragraph" );
         UndoSingleStyleChange( studio, "book.xhtml", source );
@@ -56,9 +54,7 @@ public sealed partial class StyleChecks
         foreach ( var cancel in new[] { true, false } )
         {
             var studio = DirectWorkspace();
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.SelectParagraph( buffer, 0 );
-            Dispatcher.UIThread.RunJobs();
+            var buffer = SelectBookParagraph( studio, 0 );
             var revision = studio.Session.Project.After;
             studio.DialogAnswers.ParagraphFormatting = _ =>
             {

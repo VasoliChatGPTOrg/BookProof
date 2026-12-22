@@ -6,6 +6,13 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ReviewChecks
 {
+    /// <summary>Writes the correction of the selected change and applies it with Apply plus Next.</summary>
+    private static void ApplyCorrectionAndNext( StudioWindow studio, string? correction )
+    {
+        Find<TextBox>( studio, "StudioAfterChange" ).Text = correction;
+        Execute( studio, "apply-next" );
+    }
+
     [ AvaloniaFact( DisplayName = "Accept Revision keeps book bytes and ignores the unapplied correction field while recording the selected decision" ) ]
     public void AcceptRevisionKeepsBookBytes()
     {
@@ -34,8 +41,7 @@ public sealed partial class ReviewChecks
         var following = list.Items.OfType<TextChange>().Last().Fingerprint;
         list.SelectedIndex = 0;
         Pump( studio.WhenIdleAsync() );
-        Find<TextBox>( studio, "StudioAfterChange" ).Text = "final wording";
-        Execute( studio, "apply-next" );
+        ApplyCorrectionAndNext( studio, "final wording" );
         Assert.True( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "final wording", StringComparison.Ordinal ), "Selection advanced before correction was committed" );
         Assert.True( ( list.SelectedItem as TextChange )?.Fingerprint == following, "Apply plus Next retained the corrected hunk" );
         Assert.True( list.Items.OfType<TextChange>().Any( change => change.AfterText.Contains( "final", StringComparison.Ordinal ) ), "The remaining difference was silently accepted" );
@@ -54,8 +60,7 @@ public sealed partial class ReviewChecks
         Assert.True( visible.Length == 2 && visible[ 0 ].BeforeStart > visible[ 1 ].BeforeStart, "The fixture did not reverse comparison order through grouping" );
         list.SelectedIndex = 0;
         Pump( studio.WhenIdleAsync() );
-        Find<TextBox>( studio, "StudioAfterChange" ).Text = "changed";
-        Execute( studio, "apply-next" );
+        ApplyCorrectionAndNext( studio, "changed" );
         Assert.True( ( list.SelectedItem as TextChange )?.Fingerprint == visible[ 1 ].Fingerprint, "Next ignored the displayed queue order" );
         Find<TextBox>( studio, "StudioChangeSearch" ).Text = "book.xhtml";
         Dispatcher.UIThread.RunJobs();

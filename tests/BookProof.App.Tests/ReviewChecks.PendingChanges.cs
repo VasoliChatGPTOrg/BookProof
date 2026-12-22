@@ -48,11 +48,8 @@ public sealed partial class ReviewChecks
     {
         var studio = OpenStudio( "edit" );
         var ( book, baseline ) = LoadSnapshot( studio, BookSide.Revision, StylesheetNavigationBook() );
-        var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-        var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
-        studio.Session.UpdateDraft( first, first.Draft + "<!-- active -->" );
-        studio.Session.UpdateDraft( second, second.Draft + "<!-- inactive -->" );
+        var ( first, css ) = OpenBookAndStylesheetDrafts( studio, "<!-- active -->" );
+        AppendToDraft( studio, "second.xhtml", "<!-- inactive -->" );
         studio.Session.UpdateDraft( css, "p {\ncontent: \"unfinished\n}" );
         studio.DialogAnswers.PendingDrafts = ( changes, active ) =>
         {

@@ -110,9 +110,7 @@ public sealed partial class SynchronizationChecks
     [ AvaloniaFact( DisplayName = "Optional themed source overview samples large files navigates lines and persists without source mutation" ) ]
     public void SourceOverviewNavigatesLargeFiles()
     {
-        var book = NavigationBook();
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>\n" + string.Join( "\n", Enumerable.Range( 1, 1800 ).Select( index => $"<p>Source overview paragraph {index}.</p>" ) ) + "\n</body></html>";
-        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
+        var ( book, source ) = LongSourceBook( "book.xhtml", "<head/>", 1800, index => $"<p>Source overview paragraph {index}.</p>" );
         var studio = OpenStudio( "edit" );
         studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor = EditorView.Code;
         studio.State.Scope = BookViewScope.CurrentHtml;

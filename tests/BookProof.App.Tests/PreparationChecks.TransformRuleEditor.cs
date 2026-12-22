@@ -487,6 +487,10 @@ public sealed partial class PreparationChecks
     private static string[] RuleRows( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "TransformRuleList" ).Items.OfType<ViewChoice<string>>().Select( row => row.Caption ) ];
 
+    /// <summary>A rule editor that opens again lists the one rule that was kept and shows its operation (#585).</summary>
+    private static void CheckKeptRule( Window dialog, string row, string field, string operation ) =>
+        Assert.True( RuleRows( dialog ).SequenceEqual( [ row ] ) && Find<TextBox>( dialog, field ).Text == operation, "The editor did not start from the kept rules" );
+
     private static string[] ChangeRows( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "TransformChanges" ).Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
 

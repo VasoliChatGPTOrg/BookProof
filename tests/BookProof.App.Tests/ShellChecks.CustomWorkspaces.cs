@@ -94,12 +94,8 @@ public sealed partial class ShellChecks
         Execute( studio, "workspace-import" );
         Assert.True( collided == "Proofing desk" && File.ReadAllText( store ) == before && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceImportCancelled, "review-desk.bpworkspace" ),
             "A cancelled collision changed the kept workspaces: " + studio.GlobalStatus.Text );
-        studio.Answers.WorkspaceCollision = _ => Task.FromResult( ConfirmationChoice.Save );
-        Execute( studio, "workspace-import" );
-        Assert.True( Kept().SequenceEqual( [ "Proofing desk", "Proofing desk (2)" ] ), "Keep both did not add a numbered copy: " + string.Join( ", ", Kept() ) );
-        studio.Answers.WorkspaceCollision = _ => Task.FromResult( ConfirmationChoice.Replace );
-        Execute( studio, "workspace-import" );
-        Assert.True( Kept().SequenceEqual( [ "Proofing desk (2)", "Proofing desk" ] ), "Replace did not swap the collided workspace: " + string.Join( ", ", Kept() ) );
+        ImportAgain( ConfirmationChoice.Save, [ "Proofing desk", "Proofing desk (2)" ], "Keep both did not add a numbered copy: " );
+        ImportAgain( ConfirmationChoice.Replace, [ "Proofing desk (2)", "Proofing desk" ], "Replace did not swap the collided workspace: " );
 
         // A contradictory or foreign file is refused as a whole with its reason.
         before = File.ReadAllText( store );
@@ -119,6 +115,13 @@ public sealed partial class ShellChecks
         string[] PickerRows() => [ .. LayoutPickerRows( studio, "studio-custom-workspace" ).Select( row => ( string ) ToolTip.GetTip( row )! ) ];
 
         TabItem[] Tabs() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ) ];
+
+        void ImportAgain( ConfirmationChoice choice, string[] expected, string failure )
+        {
+            studio.Answers.WorkspaceCollision = _ => Task.FromResult( choice );
+            Execute( studio, "workspace-import" );
+            Assert.True( Kept().SequenceEqual( expected ), failure + string.Join( ", ", Kept() ) );
+        }
 
         void Refused( string text, string reason )
         {

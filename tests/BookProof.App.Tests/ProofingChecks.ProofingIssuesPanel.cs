@@ -47,9 +47,7 @@ public sealed partial class ProofingChecks
 
         Pump( studio.ChangeToolDockAsync( "float", "issues" ) );
         Assert.True( dock.IsFloating( "issues" ) && list.SelectedItem == choice );
-        var path = Path.Combine( TempDirectory, "proofing-panel.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "proofing-panel.bookproof" );
         Assert.True( studio.ToolDock!.IsFloating( "issues" ) );
         Assert.True( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
     }

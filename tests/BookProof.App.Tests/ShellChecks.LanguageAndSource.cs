@@ -188,9 +188,7 @@ public sealed partial class ShellChecks
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
         foreach ( var change in new[] { "caret", "profile", "source", "resource" } )
         {
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
             editor.Text = source;
             editor.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
             var pending = new TaskCompletionSource<LanguageSetting?>();
@@ -224,9 +222,7 @@ public sealed partial class ShellChecks
             Pump( editing );
             Assert.True( buffer.Draft == expected && studio.GlobalStatus.Text!.Contains( "changed" ), change );
         }
-        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-        Execute( studio, "view-code" );
-        var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        var active = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
         active.Text = source;
         active.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
         studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( null );
@@ -364,9 +360,7 @@ public sealed partial class ShellChecks
         Assert.True( original.Documents.Single().Dom.QuerySelector( "script[src]" ) is not null && original.Documents.Single().Dom.Body!.GetAttribute( "onload" ) is not null, "Remote-resource fixture was not loaded" );
         var baseline = Snapshot( original );
         var studio = OpenBooks( original, revision );
-        studio.ActivateBookSource( BookSide.Original, "local-network-probe.html" );
-        Execute( studio, "view-code" );
-        var originalEditor = studio.Views[ BookSide.Original ].Editors[ "local-network-probe.html" ];
+        var originalEditor = OpenInCode( studio, BookSide.Original, "local-network-probe.html" );
         Pump( studio.CodeView.Tools[ originalEditor ].Features.UpdateNow() );
         Assert.True( studio.CodeView.Tools[ originalEditor ].Features.HasCurrentAnalysis, "XML source analysis must ignore the external DTD without fetching it" );
         studio.State.ViewFor( BookSide.Original, "local-network-probe.html" ).Editor = EditorView.Design;
@@ -582,9 +576,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Source layout guides clip to the physical viewport inside an unbounded whole EPUB source stack" ) ]
     public void SourceLayoutGuidesClipToPhysicalViewport()
     {
-        var book = NavigationBook();
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'>\n<head><title>Guides</title></head>\n<body>\n" + string.Join( "\n", Enumerable.Range( 1, 500 ).Select( index => $"    <p>Indented source line {index}</p>" ) ) + "\n</body></html>";
-        Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
+        var ( book, source ) = LongSourceBook( "second.xhtml", "\n<head><title>Guides</title></head>\n", 500, index => $"    <p>Indented source line {index}</p>" );
         var studio = OpenRevision( book );
         studio.State.Scope = BookViewScope.EntireEpub;
         studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).SourceIndentationGuides = true;
@@ -625,9 +617,7 @@ public sealed partial class ShellChecks
                 File.WriteAllBytes( pdfPath, pdf );
                 Pump( studio.LoadLivePdfAsync( pdf, "scan.pdf", sourcePath: pdfPath ) );
             }
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+            var editor = OpenInCode( studio, BookSide.Revision, "second.xhtml" );
             editor.Text = editor.Text.Replace( "Paragraph 0:", "Portable correction:" );
             var text = editor.Text;
             editor.Select( 30, 7 );

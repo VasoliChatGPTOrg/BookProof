@@ -143,21 +143,13 @@ public sealed partial class EditingChecks
     [ AvaloniaFact( DisplayName = "Table actions and catalog titles follow the active interface language" ) ]
     public void TableCommandLanguages()
     {
-        var previous = CultureInfo.CurrentUICulture;
-        try
+        InEachLanguage( [ "en", "sr-Latn", "sr-Cyrl" ],
+            _ =>
         {
-            foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
-            {
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                CheckAction( "table-row-above", TableOperation.RowAbove, RichContentText.AddTableRowAbove );
-                CheckAction( "table-column-before", TableOperation.ColumnBefore, RichContentText.AddTableColumnBefore );
-                CheckAction( "table-header-row", TableOperation.HeaderRow, RichContentText.ToggleTableHeaderRow );
-            }
-        }
-        finally
-        {
-            CultureInfo.CurrentUICulture = previous;
-        }
+            CheckAction( "table-row-above", TableOperation.RowAbove, RichContentText.AddTableRowAbove );
+            CheckAction( "table-column-before", TableOperation.ColumnBefore, RichContentText.AddTableColumnBefore );
+            CheckAction( "table-header-row", TableOperation.HeaderRow, RichContentText.ToggleTableHeaderRow );
+        } );
         return;
 
         static void CheckAction( string id, TableOperation operation, string caption )
@@ -196,7 +188,7 @@ public sealed partial class EditingChecks
         };
         Execute( studio, "table-caption" );
         ( var updated, xml ) = ParsedDraft( buffer );
-        Assert.Equal( "Updated data", xml.Descendants().Single( element => element.Name.LocalName == "caption" ).Value );
+        Assert.Equal( "Updated data", xml.Descendants( XName.Get( HtmlTags.Caption, XmlNamespaces.Xhtml ) ).Single().Value );
         Assert.True( KeepsEmphasisAndOldLink( xml ) );
         Execute( studio, "undo" );
         Assert.True( buffer.Draft != updated );

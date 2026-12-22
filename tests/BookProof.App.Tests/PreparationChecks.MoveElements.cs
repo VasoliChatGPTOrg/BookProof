@@ -39,8 +39,7 @@ public sealed partial class PreparationChecks
         Assert.True( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<section id='s1'><h2 id='t'>Title</h2><p id='a'>Alpha</p><p id='b'>Beta</p></section>", StringComparison.Ordinal )
             && status == UiText.Format( AutomationText.MoveElementsApplied, 2, 1 ) && studio.Session.HistoryCount == 1,
             $"The move was not written as one step ({status})" );
-        Execute( studio, "undo" );
-        Assert.True( !studio.Session.CanUndo && Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );
+        UndoRestoresBookAndCloses( studio, revision, "Undo did not restore the book" );
     }
 
     // Issue #601: deliver the queued field edits before invoking the native preview as a separate action. A field edit

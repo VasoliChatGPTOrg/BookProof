@@ -56,9 +56,7 @@ public sealed partial class ProofingChecks
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Scope</title></head><body><p>First ﬀ, then ﬃ.</p></body></html>";
         var studio = OpenRevisionSource( source );
         Pick( 0 );
-        var path = Path.Combine( TempDirectory, "proofing-exclusion.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "proofing-exclusion.bookproof" );
         var result = ReadProofingCandidates( studio ).Single();
         Assert.True( result is { MatchText: "ﬃ", Language: "en" } );
         Assert.True( studio.State.ProofingExclusions.Single().Start == source.IndexOf( 'ﬀ', StringComparison.Ordinal ) );
@@ -132,9 +130,7 @@ public sealed partial class ProofingChecks
             InvokeTextDialogButton( confirmation, choice, command );
             Assert.True( studio.State.ProofingIgnoreRules.Count == ( choice == ControlsText.Cancel ? 0 : 1 ) );
         }
-        var path = Path.Combine( TempDirectory, "proofing-ignore-rule.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "proofing-ignore-rule.bookproof" );
         var remaining = ReadProofingCandidates( studio ).Single();
         Assert.True( remaining is { Language: "fr", Evidence: "pаssage" } );
         Assert.Equal( "en", studio.State.ProofingIgnoreRules.Single().Language );

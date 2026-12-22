@@ -40,9 +40,7 @@ public sealed partial class EditingChecks
         PumpCommand( studio );
         Assert.True( InlineWordHasFormat( buffer.Draft, "OCR", InlineFormat.Underline ) );
         var revision = buffer.Draft;
-        studio.ActivateBookSource( BookSide.Original, "original.html" );
-        Execute( studio, "view-code" );
-        var original = studio.Views[ BookSide.Original ].Editors[ "original.html" ];
+        var original = OpenInCode( studio, BookSide.Original, "original.html" );
         original.Select( 0, 3 );
         original.TextArea.Focus();
         var source = original.Text;

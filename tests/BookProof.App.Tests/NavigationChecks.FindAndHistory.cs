@@ -565,9 +565,7 @@ public sealed partial class NavigationChecks
         Execute( studio, "redo" );
         Assert.Contains( "Design edit", buffer.Draft, StringComparison.Ordinal );
         var after = buffer.Draft;
-        studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
-        Execute( studio, "view-code" );
-        var original = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
+        var original = OpenInCode( studio, BookSide.Original, "book.xhtml" );
         original.TextArea.Focus();
         KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
         Assert.True( buffer.Draft == after && studio.GlobalStatus.Text!.Contains( "read only" ) );
@@ -841,11 +839,12 @@ public sealed partial class NavigationChecks
         Pump( studio.LoadLivePdfAsync( pdf, "old-scan.pdf" ) );
         var ( buffer, other, draft ) = LeaveUnsavedDrafts( studio, "<!-- retain PDF draft -->" );
         var prompts = 0;
+        var answer = ConfirmationChoice.Replace;
         studio.Answers.ReplacePdf = () =>
-                {
-                    prompts ++;
-                    return Task.FromResult( ConfirmationChoice.Replace );
-                };
+        {
+            prompts ++;
+            return Task.FromResult( answer );
+        };
         var invalid = Path.Combine( TempDirectory, "invalid-replacement.pdf" );
         File.WriteAllText( invalid, "not a PDF" );
         var rejected = false;
@@ -858,19 +857,12 @@ public sealed partial class NavigationChecks
             rejected = true;
         }
         Assert.True( rejected && prompts == 0 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && buffer.Draft == draft && other.Draft == "<invalid" );
-        studio.Answers.ReplacePdf = () =>
-                {
-                    prompts ++;
-                    return Task.FromResult( ConfirmationChoice.Cancel );
-                };
-        Pump( studio.OpenPdfFromPathAsync( Path.Combine( RepositoryRoot, "samples/source.pdf" ) ) );
+        answer = ConfirmationChoice.Cancel;
+        var sample = Path.Combine( RepositoryRoot, "samples/source.pdf" );
+        Pump( studio.OpenPdfFromPathAsync( sample ) );
         Assert.True( prompts == 1 && studio.Session.Project.PdfName == "old-scan.pdf" && buffer.Modified );
-        studio.Answers.ReplacePdf = () =>
-                {
-                    prompts ++;
-                    return Task.FromResult( ConfirmationChoice.Replace );
-                };
-        Pump( studio.OpenPdfFromPathAsync( Path.Combine( RepositoryRoot, "samples/source.pdf" ) ) );
+        answer = ConfirmationChoice.Replace;
+        Pump( studio.OpenPdfFromPathAsync( sample ) );
         Assert.True( prompts == 2 && studio.Session.Project.PdfName == "source.pdf" && buffer.Draft == draft && other.Draft == "<invalid" && buffer.Modified && other.Modified );
     }
 }

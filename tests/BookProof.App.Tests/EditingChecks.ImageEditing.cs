@@ -195,9 +195,7 @@ public sealed partial class EditingChecks
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         Assert.True( !buffer.Modified && !other.Modified && other.Draft == preceding );
         var imported = buffer.Draft;
-        var xml = XDocument.Parse( imported );
-        var image = xml.Descendants().Single( element => element.Name.LocalName == "img" );
-        var imagePath = Book.ResolvePath( buffer.Path, image.Attribute( "src" )!.Value );
+        var imagePath = Book.ResolvePath( buffer.Path, XDocument.Parse( imported ).Descendants().Attributes( "src" ).Single().Value );
         Assert.True( studio.Session.Project.After!.Resources[ imagePath ].SequenceEqual( GuiImageAsset().Bytes ) );
         if ( mode == "view-code" )
         {

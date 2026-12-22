@@ -47,6 +47,9 @@ public abstract partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
     }
 
+    private protected static void SelectTreeHeading( TreeView tree, BookSide side, string path, string id ) =>
+        SelectTreeHeading( tree, location => location.Side == side && location.Path == path && location.ElementId == id );
+
     /// <summary>Opens the sample scan in three-way comparison and calibrates its second page to the selected printed page.</summary>
     private protected void AnchorRomanPdfPage( StudioWindow studio )
     {

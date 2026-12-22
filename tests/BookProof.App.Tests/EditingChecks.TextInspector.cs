@@ -11,9 +11,7 @@ public sealed partial class EditingChecks
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='sr' xml:lang='sr'><head><title>Inspector</title></head><body><p id='a'>Prvi pasus</p><p id='b' lang='la' xml:lang='la'>Sapere <em>aude</em></p></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         var studio = OpenRevision( book );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        studio.SelectParagraph( buffer, 0 );
-        Dispatcher.UIThread.RunJobs();
+        var buffer = SelectBookParagraph( studio, 0 );
         var language = Find<TextBlock>( studio, "StudioParagraphLanguage" );
         var tags = Find<ComboBox>( studio, "StudioParagraphTagChoice" );
         Assert.True( language.Text == "sr" && Equals( tags.SelectedItem, "p" ) && tags.IsEnabled && studio.Commands[ "element-language" ].Any( control => control is Button ),
@@ -26,7 +24,7 @@ public sealed partial class EditingChecks
         var written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
         var centered = GuiListElement( XDocument.Parse( written ), "a" );
         var classes = centered.Attribute( "class" )!.Value;
-        Assert.True( classes.Split( ' ' ).All( token => token.StartsWith( "bp-d-", StringComparison.Ordinal ) ) && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "center",
+        Assert.True( classes.Split( ' ' ).All( token => token.StartsWith( "bp-d-", StringComparison.Ordinal ) ) && ParagraphValue( studio, "Alignment" ) == "center",
             "The paragraph was not centered with a managed class: " + written );
 
         tags.SelectedItem = "h2";
@@ -34,7 +32,7 @@ public sealed partial class EditingChecks
         Dispatcher.UIThread.RunJobs();
         written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
         var heading = GuiListElement( XDocument.Parse( written ), "a" );
-        Assert.True( heading.Name.LocalName == "h2" && heading.Attribute( "class" )?.Value == classes && heading.Value == "Prvi pasus" && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2",
+        Assert.True( heading.Name.LocalName == "h2" && heading.Attribute( "class" )?.Value == classes && heading.Value == "Prvi pasus" && ParagraphValue( studio, "Tag" ) == "h2",
             "The paragraph was not retagged with its attributes: " + written );
 
         studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
