@@ -1,6 +1,6 @@
-using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 using Avalonia.Input;
 using Vipl.BookProof.Shell;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
 

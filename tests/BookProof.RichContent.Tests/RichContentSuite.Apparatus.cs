@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Notes;
 using Vipl.BookProof.Notes.Localization;
@@ -68,12 +67,13 @@ public sealed partial class RichContentSuite
         } ) );
         Assert.True( refreshed == 0 && !session.CanUndo );
 
-        Assert.Equal( ControlsText.Format( RichContentText.FootnotesRenumbered, 1 ),
-            await Renumber( preview =>
+        FootnoteNumberingPreview? asked = null;
+        Assert.Equal( ControlsText.Format( RichContentText.FootnotesRenumbered, 1 ), await Renumber( preview =>
         {
-            Assert.True( preview is { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
+            asked = preview;
             return [];
         } ) );
+        Assert.True( asked is { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
         Assert.Equal( source.Replace( ">4</a>", ">1</a>", StringComparison.Ordinal ), session.Project.After!.GetDocumentSource( Chapter ) );
         Assert.Equal( 1, refreshed );
         await CheckOnlyEditUndoneAsync( session, Chapter, source, TestContext.Current.CancellationToken );

@@ -89,7 +89,7 @@ public sealed partial class ProofingSuite
             return Task.FromResult( ( T ) ( object ) ( Choice is null ? null : options.Single( option => option.Caption == Choice ).Value )! );
         }
 
-        public ProofingProject? CaptureProject() => throw new InvalidOperationException();
+        public ProofingProject CaptureProject() => throw new InvalidOperationException();
 
         public bool Refused( string command ) => throw new InvalidOperationException();
 

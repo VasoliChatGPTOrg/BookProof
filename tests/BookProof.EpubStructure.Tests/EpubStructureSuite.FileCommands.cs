@@ -1,7 +1,5 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.DocumentModel;
-using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.EpubStructure.Localization;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;

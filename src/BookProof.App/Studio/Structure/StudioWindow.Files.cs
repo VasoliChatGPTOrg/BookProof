@@ -1,5 +1,3 @@
-using Vipl.BookProof.EpubNavigation;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow

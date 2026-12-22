@@ -9,7 +9,6 @@ using Vipl.BookProof.Findings;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Proofing.Localization;
-using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.UI.Themes;
@@ -116,14 +115,13 @@ public sealed partial class ProofingSuite
     // #581. The review asks the window for the active pane, its texts and dialogs. The log keeps what it would show.
     private sealed class ReviewHost : IProofingReviewHost, IWorkspacePreferences
     {
-        private readonly EditingSession _session;
         private Func<DialogView, object?> _answer = _ => null;
 
         public ReviewHost( EditingSession session, ProofingSession? participant )
         {
             // The lists take their height from the shared layout.
             Application.Current!.Styles.Add( new StudioMetrics() );
-            _session = session;
+            Current = session;
             Participant = participant;
             Review = new( this, new(), new(), new( this ) );
         }
@@ -132,7 +130,7 @@ public sealed partial class ProofingSuite
 
         public List<string> Log { get; } = [];
 
-        public EditingSession Current => _session;
+        public EditingSession Current { get; }
 
         public ProofingSession? Participant { get; }
 
@@ -147,7 +145,7 @@ public sealed partial class ProofingSuite
             await work.RunAsync( action );
         }
 
-        public Task<T> ShowAsync<T>( DialogView dialog ) => Task.FromResult( _answer( dialog ) is T result ? result : default! );
+        public Task<T> ShowAsync<T>( DialogView dialog ) => Task.FromResult( ( T ) _answer( dialog )! );
 
         public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) =>
             [ .. book.Documents.Where( document => path is null || document.Path == path ).Select( document => ( document.Path, book.GetDocumentSource( document.Path ) ) ) ];

@@ -50,6 +50,19 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   Build.Tests 564 of 564. Clones at the baseline (src 0; tests 22 blocks, 1068 tokens). The desktop without references
   and the desktop without Zotero build without a warning. InspectCode over the changed files reported five hints; they
   are fixed and a second pass over those files is clean.
+- **Second pair of commits: one release, whole dialog flows.** Claimed as slices 3 and 4 (7936701177).
+  - `StudioWindow` disposed 27 lazily created owners by hand, and a new one could be forgotten. It gives each to one
+    `OwnedResources` when it creates it, and closing the window releases them in reverse order. The dock follows the
+    monitors itself. The constructor went from 118 lines to 65.
+  - Several commands still ran in the window from their first dialog to the committed edit. SourceEditing, Proofing,
+    EpubStructure, Shell and RichContent run them now and word the outcome, so 33 texts moved to their catalogs. The
+    window answers what they ask through its adapters. Seven window files are gone.
+  - Twelve new module checks run these flows without the window: the target, a late answer, a refusal, the one Undo step
+    and what is shown. No GUI check was removed; ten GUI test files name the new owner of the same text.
+  - Measured: 7,204 nonblank lines in 140 files, 97 fields, 34 of them mutable, longest member 65 lines.
+  - Checks: full GUI suite in four local shards, 900 of 900. Build.Tests 565 of 565. Clones at the baseline. The scoped
+    InspectCode pass over the changed files reported four findings, all in new test files; they are fixed and a second
+    pass over those files is clean.
 
 ## 2026-12-22 — a session policy for every operation (#634), the safe area (#651)
 
