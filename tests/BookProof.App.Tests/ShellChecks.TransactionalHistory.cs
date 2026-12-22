@@ -1,0 +1,199 @@
+using Avalonia.Automation;
+
+namespace Vipl.BookProof.App.Tests;
+
+public sealed partial class ShellChecks
+{
+    // Shared by the history overview checks: whether the draft and the committed book both hold this source. One owner for the
+    // condition, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of
+    // extending the test clone list.
+    private static bool DraftAndBookAre( StudioWindow studio, SourceBuffer buffer, string source ) =>
+        buffer.Draft == source && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source;
+
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
+    /// <summary>The History panel's summary, undo and redo targets and draft rows.</summary>
+    private static ( string? Summary, string? Undo, string? Redo, string[] Drafts ) HistoryPanelTexts( StudioWindow studio )
+    {
+        var children = studio.HistoryPanel.Children;
+        return ( ( ( TextBlock ) children[ 0 ] ).Text, Target( 1 ), Target( 2 ), [ .. children.OfType<ListBox>().Single().Items.OfType<string>() ] );
+        string? Target( int row ) => ( ( StackPanel ) children[ row ] ).Children.OfType<TextBlock>().Last().Text;
+    }
+
+    // #651. Open the real editor menu before looking up the localized undo action on either book side.
+    private static ( ContextMenu Menu, MenuItem Undo ) OpenSourceUndo( Control editor, string caption )
+    {
+        var menu = editor.ContextMenu!;
+        editor.RaiseEvent( new ContextRequestedEventArgs() );
+        Dispatcher.UIThread.RunJobs();
+        return ( menu, menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, caption ) ) );
+    }
+
+    // Shared by the history checks: the next history overview is checked for what it offers and answered with one direction.
+    // One owner for the answer, required by the duplicate-code gate (CodeMetrics clones); owner request 2026-12-06 to refactor
+    // instead of extending the test clone list.
+    private static void ExpectHistory( StudioWindow studio, HistoryDirection direction, Func<HistoryOverview, bool> offered,
+        string message = "The history overview offered another step" )
+    {
+        studio.DialogAnswers.History = overview =>
+        {
+            Assert.True( offered( overview ), message );
+            return Task.FromResult<HistoryDirection?>( direction );
+        };
+    }
+
+    [ AvaloniaFact( DisplayName = "The history overview steps the same active draft and committed transaction history as the toolbar" ) ]
+    public void HistoryOverviewStepsSameActiveDraft()
+    {
+        var ( studio, buffer ) = OpenLinkBookCodeBuffer();
+        var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
+        var source = buffer.Draft;
+        code.Text += "<!-- history edit -->";
+        var draft = buffer.Draft;
+        ExpectHistory( studio, HistoryDirection.Undo,
+            overview => overview.Undo.Scope == HistoryScope.Draft && overview.Undo.Path == buffer.Path && overview.UndoTransactions == 0 );
+        Execute( studio, "history" );
+        Assert.True( DraftAndBookAre( studio, buffer, source ) );
+        ExpectHistory( studio, HistoryDirection.Redo, overview => overview.Redo.Scope == HistoryScope.Draft );
+        Execute( studio, "history", "apply-drafts" );
+        Assert.True( buffer.Draft == draft && !buffer.Modified );
+        ExpectHistory( studio, HistoryDirection.Undo, overview => overview.Undo.Scope == HistoryScope.Revision && overview.UndoTransactions == 1 );
+        Execute( studio, "history" );
+        Assert.True( DraftAndBookAre( studio, buffer, source ) );
+        studio.DialogAnswers.History = _ => Task.FromResult<HistoryDirection?>( HistoryDirection.Redo );
+        Execute( studio, "history" );
+        Assert.True( DraftAndBookAre( studio, buffer, draft ) );
+    }
+
+    [ AvaloniaFact( DisplayName = "A source context menu offers the same committed transaction step and explicitly names its Revision scope" ) ]
+    public void SourceContextMenuOffersSameCommittedTransactionStep()
+    {
+        var ( studio, buffer ) = OpenLinkBookCodeBuffer();
+        var source = buffer.Draft;
+        studio.Session.UpdateDraft( buffer, source + "<!-- committed from source -->" );
+        Execute( studio, "apply-drafts" );
+        var ( menu, undo ) = OpenSourceUndo( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ], ShellText.UndoRevisionTransaction );
+        Assert.True( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
+        undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        PumpCommand( studio );
+        Assert.True( DraftAndBookAre( studio, buffer, source ) );
+        menu.Close();
+        Execute( studio, "redo" );
+        Assert.True( buffer.Draft == source + "<!-- committed from source -->" );
+    }
+
+    [ AvaloniaFact( DisplayName = "A cancelled or stale history overview cannot step newer drafts or a different active source" ) ]
+    public void CancelledOrStaleHistoryOverviewCannotStepNewerDrafts()
+    {
+        var ( studio, code ) = OpenLinkBookCode();
+        code.Text += "<!-- initial draft -->";
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var before = buffer.Draft;
+        var version = studio.Session.ChangeVersion;
+        studio.DialogAnswers.History = _ => Task.FromResult<HistoryDirection?>( null );
+        Execute( studio, "history" );
+        Assert.True( before == buffer.Draft && version == studio.Session.ChangeVersion );
+        var entered = new TaskCompletionSource();
+        var answer = new TaskCompletionSource<HistoryDirection?>();
+        studio.DialogAnswers.History = _ =>
+        {
+            entered.SetResult();
+            return answer.Task;
+        };
+        var showing = studio.ExecuteAsync( "history" );
+        Pump( entered.Task );
+        code.Text += "<!-- newer draft -->";
+        var newer = buffer.Draft;
+        answer.SetResult( HistoryDirection.Undo );
+        Pump( showing );
+        Assert.True( buffer.Draft == newer && studio.GlobalStatus.Text == ShellText.HistoryContextChanged );
+        entered = new TaskCompletionSource();
+        answer = new TaskCompletionSource<HistoryDirection?>();
+        showing = studio.ExecuteAsync( "history" );
+        Pump( entered.Task );
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        var unchanged = other.Draft;
+        answer.SetResult( HistoryDirection.Undo );
+        Pump( showing );
+        Assert.True( buffer.Draft == newer && other.Draft == unchanged && studio.GlobalStatus.Text == ShellText.HistoryContextChanged );
+    }
+
+    [ AvaloniaFact( DisplayName = "The native history overview lists inactive invalid drafts and keeps committed steps disabled with accessible themed controls" ) ]
+    public void NativeHistoryOverviewListsInactiveInvalidDrafts()
+    {
+        var studio = OpenRevision( LinkBook() );
+        var active = AppendToDraft( studio, "book.xhtml", "<!-- committed -->" );
+        Execute( studio, "apply-drafts" );
+        var other = WriteDraft( studio, "second.xhtml", "<html" );
+        var dialog = Track( new DialogViewWindow( new HistoryDialog( studio.Session.CaptureHistory( active ) ) ) );
+        var shown = dialog.ShowDialog<HistoryDirection?>( studio );
+        Dispatcher.UIThread.RunJobs();
+        var drafts = Find<ListBox>( dialog, "HistoryDrafts" );
+        Assert.True( !Find<Button>( dialog, "HistoryUndo" ).IsEnabled && !Find<Button>( dialog, "HistoryRedo" ).IsEnabled );
+        Assert.True( drafts.ItemCount == 2 && drafts.Items.OfType<string>().Any( row => row.Contains( other.Path, StringComparison.Ordinal )
+            && row.Contains( ShellText.HistoryInvalidDraft, StringComparison.Ordinal ) ) );
+        Assert.True( AutomationProperties.GetName( drafts ) == ShellText.DraftHistory );
+        Assert.True( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.HistoryDialog.Width" )!
+            && drafts.Height == ( double ) dialog.FindResource( "Studio.Layout.HistoryDialog.ListHeight" )! );
+        dialog.Close();
+        Pump( shown );
+        Assert.True( other.Draft == "<html" && !active.Modified );
+    }
+
+    [ AvaloniaFact( DisplayName = "Original source context history stays read-only while the Revision retains its committed transactions" ) ]
+    public void OriginalContextHistoryStaysReadOnly()
+    {
+        var studio = OpenRevision( LinkBook() );
+        AppendToDraft( studio, "book.xhtml", "<!-- revision transaction -->" );
+        Execute( studio, "apply-drafts" );
+        var ( original, bytes ) = LoadSnapshot( studio, BookSide.Original, LinkBook() );
+        Execute( studio, "view-code" );
+        var code = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
+        var ( menu, undo ) = OpenSourceUndo( code, ShellText.UndoDocumentDraftEdit );
+        Assert.True( !undo.IsEnabled && studio.Session.CanUndo );
+        var version = studio.Session.ChangeVersion;
+        undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        Assert.True( version == studio.Session.ChangeVersion && Preserved( original, bytes ) );
+        menu.Close();
+    }
+
+    [ AvaloniaFact( DisplayName = "The History panel docks the same history as the dialog, follows edits and undo, and hides and reopens without touching drafts" ) ]
+    public void HistoryPanelDocksSameHistory()
+    {
+        var studio = OpenRevision( LinkBook() );
+        Execute( studio, "view-code" );
+        var dock = studio.ToolDock!;
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
+        var book = studio.Session.Project.After!;
+        var baseline = Snapshot( book );
+        var source = buffer.Draft;
+        code.Text += "<!-- panel edit -->";
+        code.CaretOffset = code.Text.Length - 4;
+        var draft = buffer.Draft;
+        Assert.True( dock.IsHidden( "history" ), "The History panel was visible at start" );
+
+        ShowPanelByCommand( studio, "history", studio.HistoryPanel );
+        var ( summary, undo, redo, drafts ) = HistoryPanelTexts( studio );
+        var overview = studio.Session.CaptureHistory( buffer );
+        Assert.True( summary == HistoryPresentation.Summary( overview ) && undo == UiText.Format( ShellText.HistoryDraftTarget, buffer.Path ) && redo == HistoryPresentation.Target( overview.Redo )
+            && drafts.SequenceEqual( HistoryPresentation.DraftRows( overview ) ) && drafts.Any( row => row.Contains( buffer.Path ) ),
+            $"The History panel did not show the active draft history: {summary} / {undo} / {redo} / {string.Join( "; ", drafts )}" );
+
+        Execute( studio, "toggle-panel:history" );
+        Assert.True( dock.IsHidden( "history" ) && studio.State.Docking?.Panes[ "history" ].Hidden == true && !dock.IsHidden( "inspector" ), "The View toggle did not hide only the History panel" );
+        Execute( studio, "panel-history" );
+        Assert.True( !dock.IsHidden( "history" ) && buffer.Draft == draft && buffer.Modified && code.CaretOffset == code.Text.Length - 4 && Preserved( book, baseline ),
+            "Showing or hiding the History panel changed the draft, its caret or the book" );
+
+        Execute( studio, "apply-drafts" );
+        ( _, undo, _, _ ) = HistoryPanelTexts( studio );
+        Assert.True( undo == ShellText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
+        ExpectHistory( studio, HistoryDirection.Undo, shown => shown.Undo.Scope == HistoryScope.Revision && shown.UndoTransactions == 1,
+            "The History dialog no longer showed the committed transaction" );
+        Execute( studio, "history" );
+        ( _, undo, redo, _ ) = HistoryPanelTexts( studio );
+        Assert.True( buffer.Draft == source && redo == ShellText.HistoryRevisionTarget && undo != ShellText.HistoryRevisionTarget,
+            $"The History panel did not follow the dialog's undo: {undo} / {redo}" );
+    }
+}

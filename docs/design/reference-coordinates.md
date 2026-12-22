@@ -517,7 +517,7 @@ uncertain, unplaced and incomplete cases and exact spans; Kant A/B matching thro
 partial, conflicting (text and scan), unchained and no-match cases and evidence from another scan; identical per-source answers for two
 and three sources and refused source sets; confirmation and removal as Undo steps with provenance that keep drafts and the original's
 bytes, refused pairs and original anchors, and unplacing on removing the original; version 3 persistence and the migration of versions 1
-and 2 with refused later members. `GuiSuite.EditionComparison` drives the native dialog, the source choice, confirmation and removal
+and 2 with refused later members. `ReferenceChecks.EditionComparison` drives the native dialog, the source choice, confirmation and removal
 with Undo, the offer and one-button confirmation of a label standing at the same place (#686), a parallel with another work's
 scheme recorded, listed apart and removed (#686), and the command showing a match in one pane and each source's match in its pane;
 `edition-comparison-<theme>` captures render the dialog. `ReferenceSuite.Parallels` (#686) covers the confirmation of a parallel and
@@ -532,14 +532,14 @@ canonical, existing-pagination and navigation-less outcomes, reopened offline, w
 revision. `ReferenceSuite.BookMarkers` (#686) covers reading an export's markers back: ranges with their ends, uncertain readings,
 the returned places, repeated capture, another scheme's markers, an occupied place, exported page breaks taken once, edited
 markers without an anchorable place, ID or readable label, reported and committed as one Undo step, and a second export of a read-back
-copy, with and without a page list, that keeps the carried markers and writes only a coordinate added since. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
+copy, with and without a page list, that keeps the carried markers and writes only a coordinate added since. `ReferenceChecks.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
 `reference-locators-<theme>` captures render the dialog. `ReferenceSuite.InlineMarkers` (#686) covers the labels of a document with
 their offsets, scheme order, uncertain and unplaced cases, their currency across edited references, Undo, drafts and stale maps, and
-the saved choice beside the status bar choice; `GuiSuite.ReferenceInlineMarkers` draws them in Code and Design through the dialog's
+the saved choice beside the status bar choice; `ReferenceChecks.ReferenceInlineMarkers` draws them in Code and Design through the dialog's
 option, with the feature off, unchanged layout and selection, drafts, the preview of a withdrawn draft, applied text, Undo, edited
 references and a reopened project, and checks that a crowded Code line, the Design margin, a section's label and reading columns
 keep the labels in free space,
-and `reference-inline-labels-<theme>` captures render both views. `GuiSuite.ReferenceLocators` also drives the export where there
+and `reference-inline-labels-<theme>` captures render both views. `ReferenceChecks.ReferenceLocators` also drives the export where there
 is no path (#686): the copy written once into the save picker's file with its markers and page list, a cancelled save, a save chosen
 after the references changed, the released file and Export EPUB through the same picker; `tests/browser/document-workflow.mjs`
 downloads an EPUB through that picker in each installed browser engine. `ReferenceSuite.LargeBook` (#686) states the work for a
@@ -550,13 +550,13 @@ only for changed references, and that a book whose maps cannot be built is read 
 `ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a
 replacement scan, navigation targets, verification, correction and manual assignment as Undo steps that keep the scan bytes and
-drafts, version 2 persistence, version 1 migration and refused provenance. `GuiSuite.SourceCoordinates` reads a real PDF text layer
+drafts, version 2 persistence, version 1 migration and refused provenance. `ReferenceChecks.SourceCoordinates` reads a real PDF text layer
 through PDFium and drives the native dialog and the command; `source-coordinates-<theme>` captures render the dialog.
 
 `ReferenceSuite.ScanRegions` (#686) covers the rectangle from OCR's word boxes and the one measured in a text layer, each only at one
 place, their import, display and persistence. `PdfEvidenceSuite.TextRectangles` reads a real PDF and holds the measured rectangle
 against the page's stated layout and, on a rotated and cropped page, against the ink PDFium renders;
-`GuiSuite.SourceCoordinatesOcr` marks both kinds of rectangle on the scan page in the studio.
+`ReferenceChecks.SourceCoordinatesOcr` marks both kinds of rectangle on the scan page in the studio.
 
 
 `CoreSuite.ReferenceCoordinates` covers label reading, writing and ordering for every fixture, the user-defined scheme and
