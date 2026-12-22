@@ -275,11 +275,14 @@ internal sealed partial class GuiSuite
             .Select( field => field.Children[ 0 ] )
             .OfType<TextBlock>()
             .ToList();
-        var cut = labels
-            .Where( label => label.TextLayout.WidthIncludingTrailingWhitespace > label.Bounds.Width + 0.5 )
-            .Select( label => label.Text )
-            .ToList();
-        Check( labels.Count > 0 && cut.Count == 0, "Print field labels are cut off at the inspector width: " + string.Join( " | ", cut ) );
+        CheckNotCutOff( labels, "Print field labels are cut off at the inspector width" );
+    }
+
+    /// <summary>Checks that there are labels and that each shows its whole text, wrapped where it is wider than the panel.</summary>
+    private static void CheckNotCutOff( IReadOnlyCollection<TextBlock> labels, string message )
+    {
+        var cut = labels.Where( label => label.TextLayout.WidthIncludingTrailingWhitespace > label.Bounds.Width + 0.5 ).Select( label => label.Text ).ToList();
+        Check( labels.Count > 0 && cut.Count == 0, message + ": " + string.Join( " | ", cut ) );
     }
 
     /// <summary>Opens the paragraph settings and states a minimum line height and a blank line between paragraphs, as one inspector change.</summary>

@@ -63,22 +63,6 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   - Checks: full GUI suite in four local shards, 900 of 900. Build.Tests 565 of 565. Clones at the baseline. The scoped
     InspectCode pass over the changed files reported four findings, all in new test files; they are fixed and a second
     pass over those files is clean.
-- **Third set of commits: the window stops running features.** Two commits move code, the third moves checks.
-  - Shell owns the running work with its waits, the licences and the routing of shortcuts. Navigation owns Search
-    Everywhere with its palette. SourceEditing owns the one flow that opens a place in Code. Review owns the comparison
-    tools and the review report.
-  - Typing in Design is split by domain: EditorSurfaces reads the keys and the range, SourceEditing makes the edit.
-    Formatting owns the format painter, the script buttons, the picked colors and the style cleanup between edits, and
-    keeps the selected paragraph and style that its commands act on.
-  - Members of the window that only passed their arguments on are gone. The callers name the owner.
-  - One behavior changed on purpose: a paragraph key that cannot edit now says why. It was swallowed before.
-  - 26 GUI checks opened no window. They run in the suites of their modules now, as 27 checks with the same names,
-    provenance and assertions.
-  - Measured: 6,355 nonblank lines in 134 files, 85 fields, 28 of them mutable.
-  - Checks: Release build, 18 module and build suites (Build 565/565), GUI suite 874/874, single view 17/17, the desktop
-    without references and without Zotero, four reduced single-view editions, style, clones, catalogs, workflow policy and
-    module matrix pass. The scoped InspectCode pass reported three findings; they are fixed and a second pass over those
-    files is clean.
 
 ## 2026-12-22 — a session policy for every operation (#634), the safe area (#651)
 

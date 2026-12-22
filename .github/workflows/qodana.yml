@@ -69,6 +69,9 @@ jobs:
           args: ${{ inputs.has_modules && '--config .bookproof/modules/qodana-scope.yaml' || '' }}
           pr-mode: false
           use-caches: true
+          # Keep the Rider assembly index and its fallback within the verified package set (#675).
+          primary-cache-key: qodana-2026.3-${{ github.ref }}-${{ hashFiles('.bookproof/modules/feed/*.nupkg') || 'source' }}-${{ github.sha }}
+          additional-cache-key: qodana-2026.3-${{ github.ref }}-${{ hashFiles('.bookproof/modules/feed/*.nupkg') || 'source' }}-
           post-pr-comment: true
           use-annotations: true
           # The SARIF report and logs are needed to read a failed gate.
