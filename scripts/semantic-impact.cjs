@@ -52,7 +52,7 @@ function trusted(bytes, matched, owner) {
 
 function impact(root, entry, env, tool, compile) {
   if (!['observe', 'reuse'].includes(env.BOOKPROOF_IMPACT) || env.GITHUB_REF !== 'refs/heads/main' ||
-      !['push', 'workflow_dispatch', 'schedule'].includes(env.GITHUB_EVENT_NAME) || !hex(entry.local)) return null;
+      env.GITHUB_EVENT_NAME !== 'push' || !hex(entry.local)) return null;
 
   const owner = entry.id;
   const directory = join(root, '.bookproof/impact');
@@ -63,7 +63,8 @@ function impact(root, entry, env, tool, compile) {
   let index, inputs, report, equivalent = false;
   let reason = 'cold cache';
   let changed;
-  const audit = env.GITHUB_EVENT_NAME === 'schedule' || Number(env.GITHUB_RUN_NUMBER) % 20 === 0;
+  const audit = !Number.isSafeInteger(Number(env.GITHUB_RUN_NUMBER)) || Number(env.GITHUB_RUN_NUMBER) % 20 === 0;
+  let confirmation;
   function prepare() {
     try {
       compile();
@@ -78,6 +79,10 @@ function impact(root, entry, env, tool, compile) {
       changed = affected([previous.index], [index]).size;
       equivalent = previous.keys.inspect === inputs.inspect;
       if (!equivalent) reason = 'source, tool, declarations or reference context changed';
+      else if (!/^[a-f0-9]{40}$/.test(previous.comparedWith) || previous.comparedWith === previous.commit) {
+        reason = 'matching inputs require a second independent clean inspection';
+        if (previous.commit !== env.GITHUB_SHA) confirmation = previous.commit;
+      }
       else if (env.BOOKPROOF_IMPACT === 'observe') reason = 'matching cached evidence, fresh comparison required';
       else if (audit) reason = 'periodic full comparison';
       else {
@@ -97,11 +102,11 @@ function impact(root, entry, env, tool, compile) {
       (equivalent && !report ? 'Matching result verified again in ' + (elapsed / 1000).toFixed(2) + ' s. ' : '') +
       'Mandatory cleanup, Qodana, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, '\n' + message.join('\n'));
-    if (!inputs || equivalent || !hex(archive) || !env.GITHUB_OUTPUT) return;
+    if (!inputs || (equivalent && !confirmation) || !hex(archive) || !env.GITHUB_OUTPUT) return;
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
     const record = JSON.stringify({owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
-      success: true, index, keys: inputs, report: result});
+      success: true, index, keys: inputs, comparedWith: confirmation, report: result});
     mkdirSync(cache, {recursive: true});
     writeFileSync(path, record);
     appendFileSync(env.GITHUB_OUTPUT, 'semantic=' + prefix(owner) + sha256(record) + '\n');

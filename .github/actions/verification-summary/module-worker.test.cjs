@@ -121,7 +121,7 @@ test('a verified binary is retested without changing its origin', t => {
   assert.deepEqual(calls.at(-1).slice(-2), ['b'.repeat(40), 'candidate-hash']);
 });
 
-// #703. Observation runs both inspectors. A future hit must still run security checks and test the packed binary.
+// #703. Two clean revisions precede a hit. Security and packed binary checks always run.
 test('semantic evidence applies only to scoped source InspectCode after mandatory cleanup', t => {
   const {calls, env, root, make, entry} = fixture(t, 'semantic');
   Object.assign(env, {BOOKPROOF_IMPACT: 'observe', GITHUB_REF: 'refs/heads/main',
@@ -135,9 +135,10 @@ test('semantic evidence applies only to scoped source InspectCode after mandator
   writeFileSync(join(root, '.bookproof/impact/index.json'), JSON.stringify({
     context: 'a'.repeat(64), fallback: [], symbols: [{id: 'Sample', accessibility: 'Public', contract: 'value', dependencies: []}]}));
   make().build();
-  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('=')[1];
   for (const mode of ['observe', 'reuse']) {
     calls.length = 0;
+    env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+    env.GITHUB_SHA = (mode === 'observe' ? 'b' : 'c').repeat(40);
     env.BOOKPROOF_IMPACT = mode;
     make().build();
     const cleanup = calls.findIndex(call => call[1] === 'scripts/cleanup.cjs');

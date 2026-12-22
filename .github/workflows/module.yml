@@ -90,7 +90,7 @@ jobs:
           tesseract --list-langs
       - name: Restore scoped inspection and symbol index
         id: semantic
-        if: ${{ !inputs.rebuild_modules && steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        if: ${{ !inputs.rebuild_modules && steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/semantic-cache
@@ -101,7 +101,7 @@ jobs:
         if: steps.receipt.outputs.verified == 'false'
         env:
           # #703. Collect equivalence evidence before allowing a cached report to replace a fresh inspection.
-          BOOKPROOF_IMPACT: ${{ !inputs.rebuild_modules && 'observe' || 'off' }}
+          BOOKPROOF_IMPACT: ${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || 'off' }}
           IMPACT_MATCH: ${{ steps.semantic.outputs.cache-matched-key }}
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
           CODEQL: ${{ steps.codeql.outputs.codeql-path }}
@@ -159,7 +159,7 @@ jobs:
           overwrite: true
           if-no-files-found: error
       - name: Cache the tested package for later runs
-        if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: actions/cache/save@v5
         with:
           path: .bookproof/module-cache

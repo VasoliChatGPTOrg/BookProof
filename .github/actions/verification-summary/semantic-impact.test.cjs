@@ -83,7 +83,22 @@ function fixture(t) {
 // #703. A hit can travel to another runner and another revision. Unknown models and release runs fail closed.
 test('cached reports require the same inputs, supported model and trusted provenance', t => {
   const {env, read, output, cache} = fixture(t);
+  const repeated = read();
+  assert.ok(!repeated.restore(output));
+  writeFileSync(output, sarif);
+  repeated.finish(output, digest('verified'), 120);
+  assert.equal(JSON.parse(readFileSync(cache)).comparedWith, undefined);
   env.GITHUB_SHA = 'b'.repeat(40);
+  const comparison = read(index, modules('src/Shared/S.cs')[1]);
+  assert.ok(!comparison.restore(output));
+  comparison.finish(output, digest('second archive'), 120);
+  assert.equal(JSON.parse(readFileSync(cache)).comparedWith, 'a'.repeat(40));
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+  env.GITHUB_SHA = 'c'.repeat(40);
+  rmSync(output);
+  env.GITHUB_EVENT_NAME = 'workflow_dispatch';
+  assert.equal(read(), null);
+  env.GITHUB_EVENT_NAME = 'push';
   env.BOOKPROOF_IMPACT = 'observe';
   assert.ok(!read().restore(output));
   env.BOOKPROOF_IMPACT = 'reuse';

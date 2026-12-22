@@ -1,7 +1,7 @@
 # Incremental inspection evidence (#703)
 
-The module worker is in **observation mode**. On an eligible package miss it compares an isolated Debug InspectCode
-result from a prior successful main run with a fresh inspection. It still runs every required check. A green package
+The module worker requires **two fresh clean inspections on distinct main revisions** for the same analysis key.
+On a subsequent eligible package miss it can reuse the isolated Debug source InspectCode report. A green package
 receipt takes the existing fast path. The package scheduler, exact dependency verification, integration and application
 publishing decisions are unchanged.
 
@@ -32,8 +32,7 @@ publishing decisions are unchanged.
 The independent inspection key includes the local implementation even for private edits. API and compiler model keys
 are diagnostic only. Packaging and test keys remain exact. Cleanup, compilation, Qodana, CodeQL, tests, cross-module
 checks and whole-program inspection need stronger evidence to narrow their scopes. Release builds and pull requests
-cannot opt themselves into reuse. The worker has an offline-tested reuse path for scoped source InspectCode only.
-The workflow explicitly selects observation. In reuse mode every twentieth run and scheduled runs force a fresh
+cannot opt themselves into reuse. Only main pushes qualify. Every twentieth run and manual or scheduled runs force a fresh
 inspection when the worker runs. This sampling policy does not replace periodic full rebuilds.
 
 ## Reproducible planner experiment
@@ -55,7 +54,7 @@ No GitHub jobs were skipped in this experiment.
 Node 24 took roughly 10–18 ms per synthetic scenario on the development runner. This measures planner and key
 decisions only. It excludes Roslyn, cache transfers, analyzers and package work.
 
-## Server validation before enabling reuse
+## Server validation
 
 * Compare cold and warm successful runs on main. Record the run and job URLs, revisions, number of affected packages,
   source InspectCode decisions and actual zero-finding outcomes. Check the semantic index phase and the separate
@@ -68,4 +67,4 @@ decisions only. It excludes Roslyn, cache transfers, analyzers and package work.
 * Repeat on identical inputs with `rebuild_modules=true`, integration enabled, verification only and no release.
   Compare zero findings, test counts, package contents, provenance and application checks. Any discrepancy blocks reuse.
 * Keep #703 open for measured speedup, downstream use of persisted cross-module edges, broader per-tool policies and
-  automated full-pipeline equivalence and timing reports. Approval to enable reuse requires production evidence.
+  automated full-pipeline equivalence and timing reports. Additional checks need production evidence before adoption.

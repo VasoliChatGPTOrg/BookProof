@@ -36,7 +36,7 @@ public sealed partial class WorkflowTests
         var restore = Assert.Single( steps, step => Field( step, "id" ) == "semantic" );
         Assert.Contains( "!inputs.rebuild_modules", Field( restore, "if" ) );
         var worker = Assert.Single( steps, step => Field( step, "id" ) == "worker" );
-        Assert.Equal( "${{ !inputs.rebuild_modules && 'observe' || 'off' }}", Field( worker[ "env" ], "BOOKPROOF_IMPACT" ) );
+        Assert.Equal( "${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || 'off' }}", Field( worker[ "env" ], "BOOKPROOF_IMPACT" ) );
         Assert.Equal( "${{ steps.semantic.outputs.cache-matched-key }}", Field( worker[ "env" ], "IMPACT_MATCH" ) );
         var save = Assert.Single( steps, step => Field( step, "name" ) == "Cache verified scoped analysis" );
         Assert.Contains( "github.ref == 'refs/heads/main'", Field( save, "if" ) );
