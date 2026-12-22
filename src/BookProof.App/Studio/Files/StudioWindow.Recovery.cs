@@ -4,12 +4,11 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private WorkspaceRecovery? _recovery;
+    private readonly WorkspaceRecovery? _recovery;
 
     internal string? RecoveryDirectory => _recovery?.Directory;
 
-    private void StartRecovery() => _recovery = new WorkspaceRecovery( _runtime.Recovery.Root,
-        () => Session, () => _liveProjectPath, () => Options.Timing.RecoveryMilliseconds, RecoveryWriteFailed );
+    private WorkspaceRecovery StartRecovery() => new( _runtime.Recovery.Root, () => Session, () => _liveProjectPath, () => Options.Timing.RecoveryMilliseconds, RecoveryWriteFailed );
 
     private void RecoveryWriteFailed( Exception error )
     {

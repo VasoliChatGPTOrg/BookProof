@@ -37,6 +37,25 @@ public sealed partial class StudioWindow
         IsVisible = false
     };
 
+    private StatusPanel BuildStatus()
+    {
+        StatusPanel status = new( _names,
+            _runtime.StatusItems,
+            Mockup,
+            FindingsText.ValidationPending,
+            Announcer.Region,
+            // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
+            Row( SyncStatusButton() ),
+            WorkStatus() );
+        Track( "validation", status.ValidationStatus );
+        status.SaveState.Bind( TextBlock.TextProperty, SaveLabel.GetObservable( TextBlock.TextProperty ) );
+        // AttachActions wires the click once for every tracked button, including the status bar.
+        Track( "drafts", status.Drafts );
+        Track( "toggle-panel:issues", status.Issues );
+        Track( "zoom-reset", status.ResetZoom );
+        return status;
+    }
+
     /// <summary>The status bar's report of the running operation, with the button that cancels every running operation.</summary>
     private StackPanel WorkStatus()
     {

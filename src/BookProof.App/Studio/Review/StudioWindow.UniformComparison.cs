@@ -4,16 +4,12 @@ public sealed partial class StudioWindow
 {
     private const string UniformTypographyCommand = ComparisonTools.Uniform;
 
-    private UniformComparisonLayout? _uniformLayout;
+    private UniformComparisonLayout UniformLayout => field ??= _owned.Add( new UniformComparisonLayout( Views, () => !_closed && ActiveUniformComparison is not null,
+        () => _closed ? null : LiveComparison, _restoringLocations, _rendering, Positions.ReadDesignViewport, Linked.RestoreDesignViewport, UpdateLayout ) );
 
-    private void QueueUniformComparisonWidth()
-    {
-        _uniformLayout ??= new( Views, () => !_closed && ActiveUniformComparison is not null, () => _closed ? null : LiveComparison,
-            _restoringLocations, _rendering, Positions.ReadDesignViewport, Linked.RestoreDesignViewport, UpdateLayout );
-        _uniformLayout.QueueLayout();
-    }
+    private void QueueUniformComparisonWidth() => UniformLayout.QueueLayout();
 
-    private void ResetUniformMatches() => _uniformLayout?.Reset();
+    private void ResetUniformMatches() => UniformLayout.Reset();
 
     private UniformComparison? ActiveUniformComparison =>
         State is { Mode: WorkMode.Compare, UniformComparison.Enabled: true } && ComparisonContentUnavailable() is null

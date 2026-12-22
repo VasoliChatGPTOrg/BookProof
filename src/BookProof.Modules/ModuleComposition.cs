@@ -132,7 +132,7 @@ public static class ModuleComposition
         }
         catch ( Exception startupFailure )
         {
-            WorkspaceLifetime.Release( provider, null, startupFailure );
+            WorkspaceLifetime.Release( [ provider ], startupFailure );
             throw;
         }
     }

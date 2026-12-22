@@ -3,23 +3,18 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private PublicationPanel? _publicationPanel;
+    private PublicationPanel PublicationPanel =>
+        field ??= _owned.Add( new PublicationPanel( _names, () => Session, ReadPublicationReadiness, OutputTargets, id => CommandUnavailable( id ) is null, ExecuteAsync, Events ) );
 
     internal PublicationTargets OutputTargets => field ??= new( HandlesCommand );
 
-    internal PublicationReadiness? ShownPublicationReadiness => _publicationPanel?.ShownPublicationReadiness;
-
-    private PublicationPanel CreatePublicationPanel()
-    {
-        _publicationPanel = new( _names, () => Session, ReadPublicationReadiness, OutputTargets, id => CommandUnavailable( id ) is null, ExecuteAsync, Events );
-        return _publicationPanel;
-    }
+    internal PublicationReadiness? ShownPublicationReadiness => PublicationPanel.ShownPublicationReadiness;
 
     private void ShowPublicationPanel()
     {
-        if ( _publicationPanel is not null && PanelVisible( PanelToggles.PublicationPane ) )
+        if ( PanelVisible( PanelToggles.PublicationPane ) )
         {
-            _publicationPanel.Refresh();
+            PublicationPanel.Refresh();
         }
     }
 }

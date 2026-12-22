@@ -84,22 +84,11 @@ public sealed partial class StudioWindow : Window
         _files = runtime.Files;
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null, () => StudioCommandCatalog.Definitions );
-        State = screen is null
-            ? new()
-            {
-                Mode = WorkMode.Edit,
-                RibbonTab = StudioRibbonTab.Home
-            }
-            : WorkspaceState.ForPreview( screen );
+        State = screen is null ? StartingState() : WorkspaceState.ForPreview( screen );
         Session = new EditingSession( workspace: State );
         Mockup = mockup;
         NameScope.SetNameScope( this, _names );
-        Title = mockup ? UiText.PreviewWindowTitle : UiText.ApplicationName;
-        Width = Options.Window.Width;
-        Height = Options.Window.Height;
-        MinWidth = Options.Window.MinimumWidth;
-        MinHeight = Options.Window.MinimumHeight;
-        Classes.Add( StudioClasses.Studio );
+        ConfigureWindow();
         ConfigureRibbonTitleBar();
         _navigation = new( _names, new ChangesPanel( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null ) );
         _document = new( _names, this );
@@ -121,62 +110,20 @@ public sealed partial class StudioWindow : Window
             ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns", this ),
             Classes = { StudioClasses.WorkspaceBody }
         };
-        LeftHost = Named( "StudioLeft", new ContentControl
-        {
-            Content = BuildNavigation(),
-            Classes = { StudioClasses.SidePanel }
-        } );
+        LeftHost = SidePanel( "StudioLeft", BuildNavigation() );
         _correction = BuildCorrection();
-        _pdfAlignment = new( _names,
-            Cmd( "set-anchor", UiText.SetUpdateAnchor, "page-anchor" ),
-            Cmd( "remove-anchor", UiText.RemoveAnchor ),
-            Cmd( "reset-anchors", UiText.ResetAnchors ),
-            Cmd( "verify-pdf", UiText.VerifySelectedChange, "reviewed" ) );
+        _pdfAlignment = BuildPdfAlignment();
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
             Content = BuildDocument( screen ?? "edit" )
         } );
-        _pdfInspection = new( _names,
-            PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
-            PdfIconButton( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
-            Cmd( "pdf-retry", PdfEvidenceText.RetryPage, "redo" ),
-            Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ),
-            Cmd( "three-way", UiText.Label3Way, "three-way" ) );
-        _pdfInspection.Image.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
-        _pdfInspection.Root.PropertyChanged += ( _, e ) =>
-        {
-            if ( e.Property == Expander.IsExpandedProperty )
-            {
-                UpdatePdfInspector();
-            }
-        };
+        _pdfInspection = BuildPdfInspection();
         _inspector = BuildInspector();
-        InspectorHost = Named( "StudioInspector", new ContentControl
-        {
-            Content = _inspector.Root,
-            Classes = { StudioClasses.SidePanel }
-        } );
+        InspectorHost = SidePanel( "StudioInspector", _inspector.Root );
         _panels = new( Body, _document, LeftHost, InspectorHost, this );
-        Place( Body, LeftHost, 0 );
-        Place( Body, Splitter(), 0, 1 );
-        Place( Body, DocumentHost, 0, 2 );
-        Place( Body, Splitter(), 0, 3 );
-        Place( Body, InspectorHost, 0, 4 );
+        ArrangeBody();
         Place( Shell, Body, 1 );
-        _status = new( _names,
-            _runtime.StatusItems,
-            Mockup,
-            FindingsText.ValidationPending,
-            Announcer.Region,
-            // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
-            Row( SyncStatusButton() ),
-            WorkStatus() );
-        Track( "validation", _status.ValidationStatus );
-        _status.SaveState.Bind( TextBlock.TextProperty, SaveLabel.GetObservable( TextBlock.TextProperty ) );
-        // AttachActions wires the click once for every tracked button, including the status bar.
-        Track( "drafts", _status.Drafts );
-        Track( "toggle-panel:issues", _status.Issues );
-        Track( "zoom-reset", _status.ResetZoom );
+        _status = BuildStatus();
         Place( Shell, _status.Root, 2 );
         Content = Shell;
         SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
@@ -188,10 +135,41 @@ public sealed partial class StudioWindow : Window
         else
         {
             AttachActions();
-            StartRecovery();
+            _recovery = StartRecovery();
         }
         // Registered after the close handlers that AttachActions adds, so the views are cleaned up before their work is released.
         Closed += ( _, _ ) => Dispose();
+    }
+
+    private static WorkspaceState StartingState() => new()
+    {
+        Mode = WorkMode.Edit,
+        RibbonTab = StudioRibbonTab.Home
+    };
+
+    private void ConfigureWindow()
+    {
+        Title = Mockup ? UiText.PreviewWindowTitle : UiText.ApplicationName;
+        Width = Options.Window.Width;
+        Height = Options.Window.Height;
+        MinWidth = Options.Window.MinimumWidth;
+        MinHeight = Options.Window.MinimumHeight;
+        Classes.Add( StudioClasses.Studio );
+    }
+
+    private ContentControl SidePanel( string name, Control content ) => Named( name, new ContentControl
+    {
+        Content = content,
+        Classes = { StudioClasses.SidePanel }
+    } );
+
+    private void ArrangeBody()
+    {
+        Place( Body, LeftHost, 0 );
+        Place( Body, Splitter(), 0, 1 );
+        Place( Body, DocumentHost, 0, 2 );
+        Place( Body, Splitter(), 0, 3 );
+        Place( Body, InspectorHost, 0, 4 );
     }
 
     private void ArrangeGlobalStatus( double width ) => _status.Arrange( width );
