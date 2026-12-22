@@ -50,7 +50,10 @@ public sealed class MovedContent
         if ( place.State == BookmarkState.Missing || !Move.From.Holds( place.Offset, place.Offset + mark.Length ) )
             return mark;
         var start = Moved( place.Offset );
-        return mark.At( Move.To.Path, start, Moved( place.Offset + mark.Length ) - start, _after[ start..Moved( Math.Min( place.Offset + mark.Excerpt.Length, Move.From.End ) ) ] );
+        return mark.At( Move.To.Path,
+            start,
+            Moved( place.Offset + mark.Length ) - start,
+            _after[ start .. Moved( Math.Min( place.Offset + mark.Excerpt.Length, Move.From.End ) ) ] );
 
         int Moved( int offset ) => Move.To.Start + _changes.MapOffset( offset - Move.From.Start );
     }

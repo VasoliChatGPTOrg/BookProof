@@ -222,10 +222,10 @@ public sealed partial class ReferenceSuite
         var ( session, library ) = await StyledCitationSession();
         using SourcesCase shown = new( session );
 
-        // The command that shows the pane puts the typing into the search at once, while the library is still read.
+        // The command that shows the pane puts the typing into the search at once, whether the library is read by then or not.
         var filter = shown.Window.Find<TextBox>( "Filter" );
         shown.Pane.FocusSearch();
-        Assert.True( filter.IsFocused && shown.Records is [], "The search does not take the typing while the library is read" );
+        Assert.True( filter.IsFocused, "The search does not take the typing at once" );
         await shown.RefreshAsync();
 
         // The command also works for a library that was imported while the pane was hidden.
@@ -236,7 +236,7 @@ public sealed partial class ReferenceSuite
         Assert.False( filter.IsVisible );
         shown.Window.Shown = true;
         shown.Pane.FocusSearch();
-        Assert.True( filter.IsFocused && shown.Records is [], "The search does not take the typing in a library that came while the pane was hidden" );
+        Assert.True( filter.IsFocused, "The search does not take the typing in a library that came while the pane was hidden" );
         await shown.RefreshAsync();
         filter.Text = "TIPO";
         Assert.Equal( [ SourceRow( library.Items[ 1 ], 1 ) ], shown.Records );

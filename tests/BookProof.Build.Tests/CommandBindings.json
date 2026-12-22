@@ -301,14 +301,19 @@
     "Register -> router.Register(PageList)"
   ],
   "src/BookProof.EpubStructure/EpubFileCommands.cs": [
-    "Register -> router.Register(Add)",
-    "Register -> router.Register(MoveDown)",
-    "Register -> router.Register(MoveUp)",
+    "Register -> RegisterChange(Add)",
+    "Register -> RegisterChange(MergeNext)",
+    "Register -> RegisterChange(MoveDown)",
+    "Register -> RegisterChange(MoveUp)",
+    "Register -> RegisterChange(Remove)",
+    "Register -> RegisterChange(Rename)",
+    "Register -> router.Register(BlocksToNext)",
+    "Register -> router.Register(BlocksToPrevious)",
     "Register -> router.Register(References)",
-    "Register -> router.Register(Remove)",
-    "Register -> router.Register(Rename)",
     "Register -> router.Register(SectionBreak)",
-    "Register -> router.RegisterGroup(lambda)"
+    "Register -> router.Register(id)",
+    "Register -> router.RegisterGroup(lambda)",
+    "Register -> router.RegisterPrefix(prefix)"
   ],
   "src/BookProof.EpubStructure/Package/EpubStructureEditor.Contents.cs": [
     "RegisterContents -> contents.Register(router)"

@@ -11,7 +11,7 @@ public sealed partial class ProjectSuite
     public async Task RevisionReadsWithItsDrafts()
     {
         var token = TestContext.Current.CancellationToken;
-        var session = await RevisionSession( ( "one.xhtml", "<p>One</p>" ), ( "two.xhtml", "<p>Two</p>" ) );
+        var session = await TwoDocuments();
         var revision = session.Project.After!;
         Assert.Same( revision, await session.ReadRevisionAsync( ct: token ) );
 
@@ -24,8 +24,13 @@ public sealed partial class ProjectSuite
         Assert.Same( revision, session.Project.After );
         Assert.False( session.CanUndo );
 
+        // A place that was read earlier opens only while its text stands as it was read.
+        Assert.True( session.StillHolds( "one.xhtml", draft.Draft ) && session.StillHolds( "two.xhtml", revision.GetDocumentSource( "two.xhtml" ) ) );
+        Assert.False( session.StillHolds( "one.xhtml", revision.GetDocumentSource( "one.xhtml" ) ) || session.StillHolds( "none.xhtml", "" ) );
+
         var valid = draft.Draft;
         draft.Update( "<html" );
+        Assert.False( session.StillHolds( "one.xhtml", valid ) || session.StillHolds( "one.xhtml", draft.Draft ) );
         Assert.Equal( valid, ( await session.ReadRevisionAsync( ct: token ) ).GetDocumentSource( "one.xhtml" ) );
         Assert.Equal( "<html", draft.Draft );
     }
@@ -35,7 +40,7 @@ public sealed partial class ProjectSuite
     public async Task RevisionReadsWithAPackageDraft()
     {
         var token = TestContext.Current.CancellationToken;
-        var session = await RevisionSession( ( "one.xhtml", "<p>One</p>" ), ( "two.xhtml", "<p>Two</p>" ) );
+        var session = await TwoDocuments();
         var revision = session.Project.After!;
         const string Second = "<itemref idref='c1'/>";
         ReplaceRevisionDraftText( session, revision.PackagePath!, "<itemref idref='c0'/>" + Second, Second );
@@ -46,4 +51,6 @@ public sealed partial class ProjectSuite
         Assert.Equal( [ "one.xhtml", "two.xhtml" ], revision.Documents.Select( document => document.Path ) );
         Assert.Equal( ProjectsErrors.OpenARevisionEPUBFirst, ( await Assert.ThrowsAsync<BookOperationRefusedException>( () => new EditingSession( new() ).ReadRevisionAsync( ct: token ) ) ).Message );
     }
+
+    private static Task<EditingSession> TwoDocuments() => RevisionSession( ( "one.xhtml", "<p>One</p>" ), ( "two.xhtml", "<p>Two</p>" ) );
 }

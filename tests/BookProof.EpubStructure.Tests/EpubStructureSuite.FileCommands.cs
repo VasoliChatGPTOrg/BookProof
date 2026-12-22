@@ -42,10 +42,10 @@ public sealed partial class EpubStructureSuite
     // #471 and #581. The proposed name is free, the new document opens, and the split is one Undo step. A caret or a source that
     // changed while the name was being chosen leaves the document whole.
     [ Fact( DisplayName = "A section break proposes a free name and is refused once its target changed" ) ]
-    public Task BreaksSections() => WithRevision( async ( view, session ) =>
+    public Task BreaksSections() => WithChapters( "<p>A</p><p>B</p>",
+        "<p>C</p>",
+        async ( host, session ) =>
     {
-        session.SetBook( BookSide.Revision, await ChapterBook( ( First, "<p>A</p><p>B</p>" ), ( Last, "<p>C</p>" ) ) );
-        FileHost host = new( session, view );
         var editor = host.Editor;
         var caret = host.Buffer.Draft.IndexOf( "</p>", StringComparison.Ordinal );
         host.Select( caret, caret );
@@ -79,10 +79,10 @@ public sealed partial class EpubStructureSuite
     // #463 ("Reorder/split/merge ... through existing or individually tracked atomic operations; update nav and links safely"). A merge names both
     // documents, and a move of the selected blocks opens the other document at them. Each one is a single Undo step.
     [ Fact( DisplayName = "A merge and a move of selected blocks report their documents, and a refused one changes nothing" ) ]
-    public Task ReportsMovedContent() => WithRevision( async ( view, session ) =>
+    public Task ReportsMovedContent() => WithChapters( "<p>One</p>\n<p>Two</p>",
+        "<p>Three</p>",
+        async ( host, session ) =>
     {
-        session.SetBook( BookSide.Revision, await ChapterBook( ( First, "<p>One</p>\n<p>Two</p>" ), ( Last, "<p>Three</p>" ) ) );
-        FileHost host = new( session, view );
         var editor = host.Editor;
         host.Select( "Two" );
         await editor.MoveSelectedBlocksAsync( 1 );
@@ -95,6 +95,12 @@ public sealed partial class EpubStructureSuite
         await editor.ChangeFileAsync( EpubFileAction.MergeNext, () => First );
         Assert.Equal( [ $"{host.BookTitle}: {EpubStructureText.FileOperationFailed}" ], host.Shown() );
         Assert.Equal( 2, session.HistoryCount );
+    } );
+
+    private static Task WithChapters( string first, string last, Func<FileHost, EditingSession, Task> verify ) => WithRevision( async ( view, session ) =>
+    {
+        session.SetBook( BookSide.Revision, await ChapterBook( ( First, first ), ( Last, last ) ) );
+        await verify( new( session, view ), session );
     } );
 
     // #581. Answers the name dialog, and the log keeps what the commands showed in the order in which they did it.

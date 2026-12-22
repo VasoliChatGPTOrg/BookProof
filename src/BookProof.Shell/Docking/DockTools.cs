@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Diagnostics;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Panels;
@@ -24,7 +25,8 @@ public interface IDockToolHost
 
     Task OpenComparisonAsync();
 
-    void ShowBottomTools();
+    /// <summary>Makes room for a tool that the reader asks for in a region.</summary>
+    void ShowTools( DockRegion region );
 
     void RegionsChanged();
 }
@@ -89,15 +91,18 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
     }
 
     /// <summary>
-    /// Shows the installed ones of these panes, the last one in front. It opens no region: a window that has no room for tools beside the
-    /// document, such as a phone, shows them once the reader asks for the region.
+    /// Shows the installed ones of these panes, the last one in front, and returns them. It opens no region: a window that has no room for tools
+    /// beside the document, such as a phone, shows them once the reader asks for the region.
     /// </summary>
-    public void Offer( IEnumerable<string> panes )
+    public ImmutableArray<string> Offer( IEnumerable<string> panes )
     {
-        foreach ( var id in panes.Where( id => Layout?.PaneIds.Contains( id ) == true ) )
+        ImmutableArray<string> installed = [ .. panes.Where( id => Layout?.PaneIds.Contains( id ) == true ) ];
+        foreach ( var id in installed )
         {
             Select( id, false );
         }
+
+        return installed;
     }
 
     public void Select( string id, bool activate = true )
@@ -123,11 +128,12 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
                     State.InspectorPinned = true;
                     break;
                 case DockRegion.Bottom:
-                    host.ShowBottomTools();
                     break;
                 default:
                     throw new UnreachableException();
             }
+
+            host.ShowTools( region );
         }
         UpdateDockRegions();
     }
@@ -163,7 +169,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
                 break;
             case true when _dockBottomCollapsed:
                 _dockBottomCollapsed = false;
-                host.ShowBottomTools();
+                host.ShowTools( DockRegion.Bottom );
                 break;
         }
         foreach ( var id in Layout.PaneIds )

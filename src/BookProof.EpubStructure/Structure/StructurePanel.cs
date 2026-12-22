@@ -401,7 +401,7 @@ public sealed class StructurePanel : DockedPane, IDisposable
     {
         if ( Blocks is [ var first, .. ] blocks )
         {
-            _host.Events.Start( () => _editor.MoveBlocksAsync( new( _content!.Path, _content.Source, first.Start ), blocks[ ^1 ].End, direction ) );
+            _host.Events.Start( () => _editor.MoveBlocksAsync( new( _content!.Path, _content.Source, first.Start ), blocks[ ^ 1 ].End, direction ) );
         }
     }
 
@@ -461,7 +461,10 @@ public sealed class StructurePanel : DockedPane, IDisposable
     private static StackPanel Column( string title, Part part, params Control[] actions ) => new()
     {
         Classes = { StudioClasses.DialogForm },
-        Children = { Heading( title ), part.Empty, part.List, Wrap( actions ) }
+        Children =
+        {
+            Heading( title ), part.Empty, part.List, Wrap( actions )
+        }
     };
 
     /// <summary>As many columns side by side as there is room for, so the pane can be docked at the bottom as well as at a side.</summary>
@@ -470,7 +473,8 @@ public sealed class StructurePanel : DockedPane, IDisposable
         var gap = StudioLayout.Number( "StructurePane.ColumnGap" );
         var panel = new WrapPanel
         {
-            ItemSpacing = gap, LineSpacing = gap
+            ItemSpacing = gap,
+            LineSpacing = gap
         };
         panel.Children.AddRange( columns );
         panel.SizeChanged += ( _, args ) =>

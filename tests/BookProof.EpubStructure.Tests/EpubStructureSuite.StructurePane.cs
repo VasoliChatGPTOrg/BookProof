@@ -130,12 +130,13 @@ public sealed partial class EpubStructureSuite
             return Events.WhenIdle();
         }
 
-        /// <summary>Puts the caret at a text of the revision, as the editors would.</summary>
-        internal Task MoveCaretAsync( string path, string text )
+        /// <summary>Puts the caret at a text of the revision, as the editors would, and returns what the pane chooses for it.</summary>
+        internal async Task<( string? Contents, string? Spine, string? File )> MoveCaretAsync( string path, string text )
         {
             var source = Session.Open( BookSide.Revision, path ).Draft;
             Caret = new( path, source, source.IndexOf( text, StringComparison.Ordinal ) );
-            return RefreshAsync();
+            await RefreshAsync();
+            return Chosen;
         }
 
         /// <summary>The focus comes to a list whose row is chosen already.</summary>
@@ -163,7 +164,8 @@ public sealed partial class EpubStructureSuite
     private static string Broken( string file, int links ) => Problem( file, ControlsText.Format( EpubStructureText.StructureBrokenLinks, links ) );
 
     [ AvaloniaFact( DisplayName = "The Structure pane lists contents, reading order, files, blocks and links and follows one choice across them" ) ]
-    public async Task StructurePaneFollowsOneChoice() => await WithPane( await LinkedBook( " xml:lang=\"sr\"" ), async ( shown, session ) =>
+    public async Task StructurePaneFollowsOneChoice() => await WithPane( await LinkedBook( " xml:lang=\"sr\"" ),
+        async ( shown, session ) =>
     {
         var pane = shown.Window;
         var version = session.ChangeVersion;
@@ -188,21 +190,27 @@ public sealed partial class EpubStructureSuite
         Assert.Equal( ( null, null, Css ), shown.Chosen );
         Assert.True( pane.Visible( "BlocksEmpty" ) && !pane.Visible( "Blocks" ) && !pane.Enabled( "Split" ), "A stylesheet offers blocks" );
         await pane.ChooseAsync( "Spine", SpineRow( 3, Notes ) );
-        Assert.Equal( $"{Notes} · notes · application/xhtml+xml · {EpubStructureText.StructureNotLinear} · {ControlsText.Format( EpubStructureText.StructureTitle, "Notes" )} · {ControlsText.Format( EpubStructureText.StructureLanguage, "en" )}", pane.Text( "Details" ) );
+        Assert.Equal( $"{Notes} · notes · application/xhtml+xml · {EpubStructureText.StructureNotLinear} · {ControlsText.Format( EpubStructureText.StructureTitle, "Notes" )} · {ControlsText.Format( EpubStructureText.StructureLanguage, "en" )}",
+            pane.Text( "Details" ) );
         Assert.Equal( version, session.ChangeVersion );
     } );
 
     // "exact navigation", "resource references and invalid links". The broken links come first, each at its own place. The links between two
     // files share a row that opens one place after another.
     [ AvaloniaFact( DisplayName = "The Structure pane opens the exact place of a node, a block and each link" ) ]
-    public async Task StructurePaneOpensExactPlaces() => await WithPane( await LinkedBook(), async ( shown, session ) =>
+    public async Task StructurePaneOpensExactPlaces() => await WithPane( await LinkedBook(),
+        async ( shown, session ) =>
     {
         var pane = shown.Window;
         string[] links =
         [
             Problem( "two.xhtml#lost", ErrorText.Format( EpubStructureErrors.StructureElementMissing, Two, "lost" ) ),
             Problem( "none.xhtml", ErrorText.Format( EpubStructureErrors.StructureFileMissing, "text/none.xhtml" ) ),
-            Uses( Css, 1 ), Uses( Picture, 1 ), Uses( Two, 2 ), UsedBy( "nav.xhtml", 1 ), UsedBy( Two, 1 )
+            Uses( Css, 1 ),
+            Uses( Picture, 1 ),
+            Uses( Two, 2 ),
+            UsedBy( "nav.xhtml", 1 ),
+            UsedBy( Two, 1 )
         ];
         Assert.Equal( links, pane.Rows( "Links" ) );
         await OpensAsync( One );
@@ -243,11 +251,11 @@ public sealed partial class EpubStructureSuite
     // "synchronize selection". The caret chooses its document, its entry of the contents and its block. What the reader chose in the pane stays
     // while the caret stays, also when the pane itself takes the caret to a place.
     [ AvaloniaFact( DisplayName = "The Structure pane follows the caret and keeps a choice while the caret stays" ) ]
-    public async Task StructurePaneFollowsTheCaret() => await WithPane( await LinkedBook(), async ( shown, _ ) =>
+    public async Task StructurePaneFollowsTheCaret() => await WithPane( await LinkedBook(),
+        async ( shown, _ ) =>
     {
         var pane = shown.Window;
-        await shown.MoveCaretAsync( Two, "After the" );
-        Assert.Equal( ( "Part", SpineRow( 2, Two ), Two ), shown.Chosen );
+        Assert.Equal( ( "Part", SpineRow( 2, Two ), Two ), await shown.MoveCaretAsync( Two, "After the" ) );
         Assert.Equal( "p · After the first.", pane.Chosen( "Blocks" ) );
         await shown.MoveCaretAsync( Two, "Before" );
         Assert.Equal( ( "Two", "p · Before" ), ( pane.Chosen( "Contents" ), pane.Chosen( "Blocks" ) ) );
@@ -269,7 +277,8 @@ public sealed partial class EpubStructureSuite
     // "draft preservation". The pane reads valid drafts and says which draft has an error. An exact place in a text that has changed since is
     // refused, and the document itself opens so that the error can be mended.
     [ AvaloniaFact( DisplayName = "The Structure pane shows valid drafts, names an invalid one and opens no place that has moved" ) ]
-    public async Task StructurePaneReadsDrafts() => await WithPane( await LinkedBook(), async ( shown, session ) =>
+    public async Task StructurePaneReadsDrafts() => await WithPane( await LinkedBook(),
+        async ( shown, session ) =>
     {
         var pane = shown.Window;
         await pane.ChooseAsync( "Links", "none.xhtml" );
@@ -307,7 +316,8 @@ public sealed partial class EpubStructureSuite
     // workspaces reflect changes. Test move across chapters, ... Undo". The commands act on the chosen file and blocks, whatever is selected in
     // Book. The file stays chosen under its new name and in its new place.
     [ AvaloniaFact( DisplayName = "The Structure pane changes the chosen file and blocks in single steps and shows each change and its Undo" ) ]
-    public async Task StructurePaneChangesTheBook() => await WithPane( await LinkedBook(), async ( shown, session ) =>
+    public async Task StructurePaneChangesTheBook() => await WithPane( await LinkedBook(),
+        async ( shown, session ) =>
     {
         var pane = shown.Window;
         string[] before = [ SpineRow( 1, One ), SpineRow( 2, Two ), SpineRow( 3, Notes ) ];
@@ -339,13 +349,13 @@ public sealed partial class EpubStructureSuite
         await pane.ChooseAsync( "Blocks", "p · Notes" );
         await PressAsync( "Split" );
         string[] split = [ SpineRow( 3, Notes ), SpineRow( 4, "text/remarks.xhtml" ) ];
-        Assert.Equal( split, pane.Rows( "Spine" )[ 2.. ] );
+        Assert.Equal( split, pane.Rows( "Spine" )[ 2 .. ] );
         await ChosenAsync( "text/remarks.xhtml" );
         await PressAsync( "Remove" );
-        Assert.Equal( split[ ..1 ], pane.Rows( "Spine" )[ 2.. ] );
+        Assert.Equal( split[ .. 1 ], pane.Rows( "Spine" )[ 2 .. ] );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         await shown.RefreshAsync();
-        Assert.Equal( split, pane.Rows( "Spine" )[ 2.. ] );
+        Assert.Equal( split, pane.Rows( "Spine" )[ 2 .. ] );
         await ChosenAsync( Notes );
         await PressAsync( "Merge" );
         Assert.Equal( [ "h2#part · Part", "p · After the first.", "p · Notes" ], pane.Rows( "Blocks" ) );
@@ -387,7 +397,8 @@ public sealed partial class EpubStructureSuite
     // "invalid links", "invalid refs". Each problem is found from one button: an entry or a file that is missing, and the first broken link of a
     // file that has some.
     [ AvaloniaFact( DisplayName = "The Structure pane goes from one problem to the next and starts again after the last one" ) ]
-    public async Task StructurePaneWalksThroughProblems() => await WithPane( await LinkedBook(), async ( shown, session ) =>
+    public async Task StructurePaneWalksThroughProblems() => await WithPane( await LinkedBook(),
+        async ( shown, session ) =>
     {
         var pane = shown.Window;
         for ( var round = 0; round < 2; round ++ )
@@ -407,7 +418,8 @@ public sealed partial class EpubStructureSuite
     } );
 
     [ AvaloniaFact( DisplayName = "The Structure pane says what it needs without an EPUB revision and follows a replaced book" ) ]
-    public async Task StructurePaneWithoutABook() => await WithPane( await LinkedBook(), async ( shown, session ) =>
+    public async Task StructurePaneWithoutABook() => await WithPane( await LinkedBook(),
+        async ( shown, session ) =>
     {
         var pane = shown.Window;
         shown.Session = new();

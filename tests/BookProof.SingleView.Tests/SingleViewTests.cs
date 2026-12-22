@@ -81,6 +81,19 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "A phone shows one tool panel at a time" ) ]
     public void PhonePanels() => _suite.PhonePanels();
 
+    // #463, #467 and #599 dock what used to be dialogs. #573, criteria 1 and 4: a phone and a tablet show such a pane as wide as they are, with
+    // targets for a finger and without cut or unnamed controls, from its beginning to its end.
+    [ AvaloniaTheory( DisplayName = "The pane of a module fits the view and is made for a finger" ) ]
+    [ InlineData( "module-structure", 390, 844 ) ]
+    [ InlineData( "module-structure", 1280, 800 ) ]
+    [ InlineData( "module-sources", 390, 844 ) ]
+    [ InlineData( "module-sources", 1280, 800 ) ]
+    [ InlineData( "module-index", 390, 844 ) ]
+    [ InlineData( "module-index", 1280, 800 ) ]
+    [ InlineData( "module-style-inventory", 390, 844 ) ]
+    [ InlineData( "module-style-inventory", 1280, 800 ) ]
+    public void ModulePane( string pane, int width, int height ) => _suite.ModulePane( pane, width, height );
+
     // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
     [ AvaloniaFact( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
     public void PhoneStatus() => _suite.PhoneStatus();

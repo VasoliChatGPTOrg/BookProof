@@ -53,8 +53,12 @@ public sealed class EpubFileCommands( Func<EpubStructureSession?> current, Func<
     /// <summary>The ID of a file command for one file, whatever is selected in Book.</summary>
     internal static string For( string command, string path ) => command + ":" + path;
 
-    public void Register<T>( CommandRegistry<T> router, Func<EpubFileAction, Func<string?>, Task> change,
-        Func<string, Task> references, Func<Task> split, Func<int, Task> moveBlocks, Func<string?> editingUnavailable ) where T : ICommandDeclaration
+    public void Register<T>( CommandRegistry<T> router,
+        Func<EpubFileAction, Func<string?>, Task> change,
+        Func<string, Task> references,
+        Func<Task> split,
+        Func<int, Task> moveBlocks,
+        Func<string?> editingUnavailable ) where T : ICommandDeclaration
     {
         router.RegisterGroup( () =>
         {
