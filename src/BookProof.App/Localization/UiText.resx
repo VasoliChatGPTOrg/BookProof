@@ -279,9 +279,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Linked preview · editable</value>
   </data>
-  <data name="LocationSelected" xml:space="preserve">
-    <value>{0} · {1}{2} · location selected</value>
-  </data>
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Locked synchronization: follow navigation</value>
   </data>
@@ -651,9 +648,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
 
 This document has an unapplied draft. Save project includes all open drafts. Discard affects this draft only. Closing never removes the resource from the EPUB.</value>
   </data>
-  <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
-    <value>This element has no visible Design block. Use Code to inspect its source.</value>
-  </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>This finding describes committed content; its source has a pending draft. Apply or discard that draft and run Validation, or use its current source syntax diagnostics.</value>
   </data>
@@ -888,9 +882,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>the interface action</value>
   </data>
-  <data name="HeadingLevel" xml:space="preserve">
-    <value>Heading {0}</value>
-  </data>
   <data name="SelectTextToCopyOrCut" xml:space="preserve">
     <value>Select text in Code or Design to copy or cut it.</value>
   </data>
@@ -941,9 +932,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Format painter</value>
-  </data>
-  <data name="RibbonCustom" xml:space="preserve">
-    <value>Custom</value>
   </data>
   <data name="RibbonDecreaseIndent" xml:space="preserve">
     <value>Decrease indent</value>
@@ -1544,15 +1532,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Open both books and let the comparison finish before exporting the review report.</value>
-  </data>
-  <data name="DesignParagraphBreakInserted" xml:space="preserve">
-    <value>Paragraph break inserted.</value>
-  </data>
-  <data name="DesignSoftBreakInserted" xml:space="preserve">
-    <value>Line break inserted.</value>
-  </data>
-  <data name="DesignParagraphsMerged" xml:space="preserve">
-    <value>Paragraphs joined.</value>
   </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Uniform typography</value>

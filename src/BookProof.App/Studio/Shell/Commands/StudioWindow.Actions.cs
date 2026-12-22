@@ -1,7 +1,4 @@
 using System.Globalization;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.VisualTree;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 
@@ -12,8 +9,6 @@ public sealed partial class StudioWindow
     partial void RegisterReferenceCommands();
 
     private readonly CommandRouter _commandRouter;
-
-    private bool CommandExecuting => _commandRouter.IsExecuting;
 
     internal Task CommandTask => _commandRouter.LastExecution;
 
@@ -45,8 +40,8 @@ public sealed partial class StudioWindow
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
         AttachPdfActions();
-        AttachWorkspaceShortcuts();
-        AttachInlineFormattingShortcuts();
+        KeyboardEscape.Attach( this );
+        Shortcuts.Attach( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin == true );
         AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();
@@ -67,41 +62,7 @@ public sealed partial class StudioWindow
         }, QueueSelectedChange, () => FilterLiveChanges() );
     }
 
-    private void AttachWorkspaceShortcuts()
-    {
-        KeyboardEscape.Attach( this );
-        AddHandler( KeyDownEvent,
-            ( _, e ) => Events.Start( async () =>
-        {
-            if ( e.KeyModifiers != KeyModifiers.Alt || e.Key is not ( Key.Down or Key.Up ) )
-                return;
-            if ( e.Source is Control origin && ( origin is ComboBox || origin.GetVisualAncestors().OfType<ComboBox>().Any() ) )
-                return;
-            if ( _commandRouter.Shortcut( e ) is not { } command )
-                return;
-            e.Handled = true;
-            await ExecuteAsync( command );
-        } ),
-            RoutingStrategies.Tunnel,
-            true );
-        KeyDown += ( _, e ) => Events.Start( async () =>
-        {
-            if ( _navigation.Tree.IsKeyboardFocusWithin && _commandRouter.ExplorerShortcut( e ) is { } refresh )
-            {
-                e.Handled = true;
-                await ExecuteAsync( refresh );
-                return;
-            }
-            if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
-                return;
-            var id = _commandRouter.Shortcut( e );
-            if ( id is not null && !InlineFormattingCommands.ToggleIds.Contains( id ) )
-            {
-                e.Handled = true;
-                await ExecuteAsync( id );
-            }
-        } );
-    }
+    private WorkspaceShortcuts Shortcuts => field ??= new( _commandRouter, StartCommand );
 
     private void AttachProjectLifecycle()
     {
@@ -153,7 +114,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            QueueDraftStyles();
+            DraftStyles.Queue();
         }
     }
 

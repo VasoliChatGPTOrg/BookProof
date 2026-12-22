@@ -2,9 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string _selectedStyleId = BookStyles.BodyId;
-
-    internal ParagraphSelection? StyleSelection { get; private set; }
+    internal ParagraphSelection? StyleSelection => StyleInspector.StyleSelection;
 
     internal StackPanel StylesPanelList => Galleries.StylesPanelList;
 
@@ -28,25 +26,18 @@ public sealed partial class StudioWindow
 
     internal void SelectParagraph( SourceBuffer buffer, int index, bool preserveSelection = false ) => StyleInspector.SelectParagraph( buffer, index, preserveSelection );
 
-    private void SelectCodeParagraph( SourceBuffer buffer, int offset ) => StyleInspector.SelectCodeParagraph( buffer, offset );
-
     private void UpdateStyleInspector() => StyleInspector.Refresh();
 
     private bool CanApplyNamedStyle() => StyleInspector.CanApplyNamedStyle();
 
-    private ImmutableArray<string> _styleManagementCommands = [];
-    private ImmutableArray<string> _styleSelectionCommands = [];
+    private StyleCommands StyleCommands => field ??= new( RevisionUnavailable,
+        () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null, CanApplyNamedStyle, () => StyleInspector.SelectedStyleId );
 
     private void RegisterStyleCommands()
     {
         SessionViews.Add( ObserveDraftStyles );
-        Activity.WaitWhenSettled( () => _draftStylePass );
-        StyleCommands styles = new( RevisionUnavailable,
-            () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null,
-            CanApplyNamedStyle,
-            () => _selectedStyleId );
+        Activity.WaitWhenSettled( () => DraftStyles.Completion );
+        var styles = StyleCommands;
         styles.Register( _commandRouter, StyleWorkflows, StyleInspector, ParagraphWorkflows, OptimizeStylesAsync );
-        _styleManagementCommands = styles.LibraryCommands;
-        _styleSelectionCommands = styles.SelectionCommands;
     }
 }

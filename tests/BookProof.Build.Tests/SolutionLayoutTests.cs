@@ -26,6 +26,7 @@ public sealed class SolutionLayoutTests
                     "../BookProof.TestFixtures/DocumentFixtures.cs",
                     "../BookProof.TestFixtures/PortableBookFixtures.cs",
                     "../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs",
+                    "../BookProof.SourceEditing.Tests/DesignSelectionHost.cs",
                     "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"
                 } );
                 var owner = Assert.Single( modules,

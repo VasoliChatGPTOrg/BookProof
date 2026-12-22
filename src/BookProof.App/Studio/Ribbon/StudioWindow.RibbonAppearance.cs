@@ -23,16 +23,7 @@ public sealed partial class StudioWindow
 
     private void RegisterColorCommands()
     {
-        _commandRouter.Register( "color-default", () => ApplyCharacterStyleAsync( "color-default", CssProperties.Color, "inherit" ), InlineFormattingUnavailable );
-        _commandRouter.Register( [ "custom-text-color", "custom-highlight" ],
-            async id =>
-        {
-            var target = Selections.Capture();
-            if ( await Dialogs.ColorAsync( this ) is { } color && ContentEdits.IsCurrent( target ) )
-            {
-                await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color );
-            }
-        },
-            _ => InlineFormattingUnavailable() );
+        _commandRouter.Register( "color-default", () => Characters.ApplyAsync( "color-default", CssProperties.Color, "inherit" ), InlineFormattingUnavailable );
+        _commandRouter.Register( [ "custom-text-color", "custom-highlight" ], Characters.ApplyPickedColorAsync, _ => InlineFormattingUnavailable() );
     }
 }

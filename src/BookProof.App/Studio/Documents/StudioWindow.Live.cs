@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, ComparisonSelection previous )
     {
-        Positions.Rebuild( captureLocations, _restoringLocations, _rendering, () => RebuildWorkspace( previous ) );
+        Positions.Rebuild( captureLocations, _rendering, () => RebuildWorkspace( previous ) );
         PositionIndicator.Queue();
         await FollowLivePdfAsync();
     }
@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
         RenderValidationState();
         RefreshBookExplorer();
         ActiveDocument.Reconcile();
-        UpdateActiveDocumentTabs();
+        TabActions.UpdateActiveDocumentTabs();
         EditorHost.Content = columns.Count == 0 ? EmptyWorkspace()
             : Panes.Compose( columns, PdfPages.LivePdfPane, UiText.PDF, PrintPreviewPane, UiText.PrintPreviewCaption, AlignmentMenu.Divider, AlignmentMenu.ClearDividers );
         if ( !columns.Preview )
