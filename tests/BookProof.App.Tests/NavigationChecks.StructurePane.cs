@@ -109,7 +109,8 @@ public sealed partial class NavigationChecks
         {
             Pump( pane.ChooseAsync( list, row ) );
             Pump( pane.PressAsync( "GoTo" ) );
-            Assert.True( studio.State.ActivePath == active && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.StructureOpened, active ), $"{row} did not open {active}: " + studio.GlobalStatus.Text );
+            Assert.True( studio.State.ActivePath == active && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.StructureOpened, active ),
+                $"{row} did not open {active}: " + studio.GlobalStatus.Text );
         }
     }
 
@@ -131,7 +132,7 @@ public sealed partial class NavigationChecks
         Pump( pane.PressAsync( "GoTo" ) );
         var opened = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
         Assert.True( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Code } && opened.Text.AsSpan( opened.CaretOffset ).StartsWith( "<h1 id='start'>", StringComparison.Ordinal ),
-            "The block did not open at its place in Code: " + opened.Text[ opened.CaretOffset.. ] );
+            "The block did not open at its place in Code: " + opened.Text[ opened.CaretOffset .. ] );
 
         Execute( studio, "view-design" );
         SelectDesignText( studio, "target-heading", 1, 3 );
@@ -147,7 +148,8 @@ public sealed partial class NavigationChecks
         void Follows( string entry, string block )
         {
             Pump( studio.WhenIdleAsync() );
-            Assert.Equal( ( entry, SpineRow( 2, "second.xhtml" ), "second.xhtml", block ), ( pane.Chosen( "Contents" ), pane.Chosen( "Spine" ), pane.Chosen( "Files" ), pane.Chosen( "Blocks" ) ) );
+            Assert.Equal( ( entry, SpineRow( 2, "second.xhtml" ), "second.xhtml", block ),
+                ( pane.Chosen( "Contents" ), pane.Chosen( "Spine" ), pane.Chosen( "Files" ), pane.Chosen( "Blocks" ) ) );
         }
     }
 

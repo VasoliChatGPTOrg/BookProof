@@ -78,7 +78,8 @@ public sealed partial class EditingSession
         {
             var restored = await RestoreReviewedHistoryAsync( book, inputs, ct ).ConfigureAwait( false );
             return ( restored, MovedContent.Read( previous.Move, source, restored.Book, ct ) );
-        }, ct );
+        },
+            ct );
         ct.ThrowIfCancellationRequested();
         RequireCurrentHistory( revision, version, decisions, previous.PreserveUnselectedDrafts );
 

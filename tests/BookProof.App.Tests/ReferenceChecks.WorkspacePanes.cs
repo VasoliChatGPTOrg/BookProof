@@ -101,7 +101,8 @@ public sealed partial class ReferenceChecks
         var index = Index( studio );
         Pump( index.ChooseAsync( "Terms", "beautiful" ) );
         Pump( index.PressAsync( "GoTo" ) );
-        Assert.True( studio.ToolDock!.IsSelected( RichContentModule.IndexPane ) && index.Rows( "Places" ).Length == 2 && index.Enabled( "GoTo" ), "The capture has no places: " + string.Join( " | ", index.Rows( "Terms" ) ) );
+        Assert.True( studio.ToolDock!.IsSelected( RichContentModule.IndexPane ) && index.Rows( "Places" ).Length == 2 && index.Enabled( "GoTo" ),
+            "The capture has no places: " + string.Join( " | ", index.Rows( "Terms" ) ) );
         CapturePane( report, studio, "index" );
     }
 }

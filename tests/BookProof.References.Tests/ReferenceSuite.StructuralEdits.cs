@@ -114,27 +114,37 @@ public sealed partial class ReferenceSuite
         }
     }
 
+    private const string One = "one.xhtml";
+    private const string Two = "two.xhtml";
+
+    private static async Task<EditingSession> ChapterSession( string one, string two ) => new( new()
+    {
+        After = await ChapterBook( ( One, one ), ( Two, two ) )
+    } );
+
     // #463: "Reorder/split/merge/rename/reparent through existing or individually tracked atomic operations; … Test move across chapters, … Undo".
     [ Fact( DisplayName = "Citations and reference coordinates go with merged chapters and moved blocks, take the new ID of a repeated element and return with Undo" ) ]
     public async Task PlacesGoWithMovedContent()
     {
-        const string One = "one.xhtml";
-        const string Two = "two.xhtml";
-        var session = new EditingSession( new()
-        {
-            After = await ChapterBook( ( One, "<p id='ref'>One cites (Kant).</p>\n<p id='end'>Nothing.</p>" ),
-                ( Two, "<p id='ref'>Two cites (Kant).</p>\n<p id='own'>Then (Hume) follows (Kant).</p>" ) )
-        } );
+        var session = await ChapterSession( "<p id='ref'>One cites (Kant).</p>\n<p id='end'>Nothing.</p>", "<p id='ref'>Two cites (Kant).</p>\n<p id='own'>Then (Hume) follows (Kant).</p>" );
         var works = CitedWorks();
         ImmutableArray<CitationAnchor> places = [ new( One, "ref", "(Kant)", 10 ), new( Two, "ref", "(Kant)", 10 ), new( Two, "own", "(Kant)", 20 ) ];
-        session.ChangeCitations( session.Project.Citations, works with
-        {
-            Occurrences = [ .. places.Select( place => works.Occurrences.Single() with { Id = Guid.NewGuid(), Anchor = place } ) ]
-        } );
-        session.ChangeReferences( session.Project.References, ReferenceSystems() with
-        {
-            Coordinates = [ Coordinate( MeinerPages, Label( "7" ), Two, "ref", "cites", 4 ) with { End = new( Two, "own", "follows", 12 ) } ]
-        } );
+        session.ChangeCitations( session.Project.Citations,
+            works with
+            {
+                Occurrences = [ .. places.Select( place => works.Occurrences.Single() with
+    {
+        Id = Guid.NewGuid(), Anchor = place
+    } ) ]
+            } );
+        session.ChangeReferences( session.Project.References,
+            ReferenceSystems() with
+            {
+                Coordinates = [ Coordinate( MeinerPages, Label( "7" ), Two, "ref", "cites", 4 ) with
+    {
+        End = new( Two, "own", "follows", 12 )
+    } ]
+            } );
 
         await session.MergeWithNextAsync( One, ct: TestContext.Current.CancellationToken );
         CheckAnchors( [ places[ 0 ], new( One, "ref-1", "(Kant)", 10 ), new( One, "own", "(Kant)", 20 ) ] );
@@ -166,17 +176,13 @@ public sealed partial class ReferenceSuite
     [ Fact( DisplayName = "A coordinate anchored to the section around a chapter follows its words to the other half of a split and into the next document" ) ]
     public async Task PlacesInASectionFollowTheirWords()
     {
-        const string One = "one.xhtml";
-        const string Two = "two.xhtml";
-        var session = new EditingSession( new()
-        {
-            After = await ChapterBook( ( One, "<section id='ch1'>\n<p>First words.</p>\n<p>Second words.</p>\n<p>Third words.</p>\n</section>" ), ( Two, "<section id='ch2'>\n<p>Two.</p>\n</section>" ) )
-        } );
+        var session = await ChapterSession( "<section id='ch1'>\n<p>First words.</p>\n<p>Second words.</p>\n<p>Third words.</p>\n</section>", "<section id='ch2'>\n<p>Two.</p>\n</section>" );
         var words = session.Project.After!.FindDocument( One )!.Dom.QuerySelector( "#ch1" )!.TextContent;
-        session.ChangeReferences( session.Project.References, ReferenceSystems() with
-        {
-            Coordinates = [ .. new[] { "First", "Second", "Third" }.Select( word => Coordinate( MeinerPages, Label( word ), One, "ch1", word + " words", OffsetOf( words, word ) ) ) ]
-        } );
+        session.ChangeReferences( session.Project.References,
+            ReferenceSystems() with
+            {
+                Coordinates = [ .. new[] { "First", "Second", "Third" }.Select( word => Coordinate( MeinerPages, Label( word ), One, "ch1", word + " words", OffsetOf( words, word ) ) ) ]
+            } );
         var saved = Anchors();
         var source = session.Project.After!.GetDocumentSource( One );
         var second = OffsetOf( source, "<p>Second" );

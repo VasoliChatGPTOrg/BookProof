@@ -58,7 +58,7 @@ public static partial class BookFiles
         RequireSameSurroundings( book, package, second, first );
         var body = second.Body;
         var at = first.BlankBefore( first.Body.CloseStart );
-        var gap = first.Source[ at..first.Body.CloseStart ];
+        var gap = first.Source[ at .. first.Body.CloseStart ];
         var language = InheritedLanguage( body, first.Body );
         if ( language.Length == 0 && ( body.AttributeCount == 0 || AttributesOf( body ).SetEquals( AttributesOf( first.Body ) ) ) )
             return Join( new( second.Path, second.BlankAfter( body.OpenEnd ), body.CloseStart ), gap, "" );
@@ -68,7 +68,12 @@ public static partial class BookFiles
 
         ResourceMove Join( ContentPart moved, string before, string after ) => new ContentMove( book,
             package,
-            [ new( path, new( path, 0, at ), ContentPart.New( before ), moved, ContentPart.New( after ), new( path, first.Body.CloseStart, first.Source.Length ) ) ],
+            [ new( path,
+                new( path, 0, at ),
+                ContentPart.New( before ),
+                moved,
+                ContentPart.New( after ),
+                new( path, first.Body.CloseStart, first.Source.Length ) ) ],
             second.Path,
             language.Length == 0 ? [] : [ ( second.Path, NameEnd( body ), language ) ] ).Write( moved );
 
@@ -99,12 +104,16 @@ public static partial class BookFiles
         var ( at, blankEnd ) = direction < 0
             ? ( to.BlankBefore( to.Holder.CloseStart ), to.Holder.CloseStart )
             : ( to.Holder.OpenEnd, to.BlankAfter( to.Holder.OpenEnd ) );
-        ContentPart moved = new( path, blocks[ 0 ].Start, blocks[ ^1 ].End );
+        ContentPart moved = new( path, blocks[ 0 ].Start, blocks[ ^ 1 ].End );
         return new ContentMove( book,
             package,
             [
                 new( path, new( path, 0, from.BlankBefore( moved.Start ) ), new( path, moved.End, from.Source.Length ) ),
-                new( to.Path, new( to.Path, 0, at ), ContentPart.New( to.Source[ at..blankEnd ] ), moved, new( to.Path, at, to.Source.Length ) )
+                new( to.Path,
+                    new( to.Path, 0, at ),
+                    ContentPart.New( to.Source[ at .. blankEnd ] ),
+                    moved,
+                    new( to.Path, at, to.Source.Length ) )
             ],
             null,
             blocks
@@ -163,7 +172,7 @@ public static partial class BookFiles
             .Where( element => element.Local is HtmlTags.Style or HtmlTags.Script || element.Local == HtmlTags.Link && NoteSemantics.HasType( element.Attribute( MarkupAttributes.Rel, "" ), StylesheetRelation ) )
             .Select( element => ( element.Attribute( MarkupAttributes.Href, "" ) ?? element.Attribute( MarkupAttributes.Src, "" ) ) is { } target
                 ? Resolve( paths, content.Path, target )?.Target is { } known ? ( known, known ) : ( target, target )
-                : ( content.Source[ element.OpenEnd..element.CloseStart ].Trim(), $"<{element.Local}>" ) );
+                : ( content.Source[ element.OpenEnd .. element.CloseStart ].Trim(), $"<{element.Local}>" ) );
 
         string? Overlay( ChapterContent content ) => ManifestItems( book, package, content.Path )
             .Select( item => ( string? ) item.Attribute( MarkupAttributes.MediaOverlay ) )

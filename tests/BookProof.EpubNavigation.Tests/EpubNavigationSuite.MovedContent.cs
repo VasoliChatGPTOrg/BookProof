@@ -21,7 +21,8 @@ public sealed partial class EpubNavigationSuite
                 ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", BookSide.Revision, First, source, OffsetOf( source, "Kept" ), OffsetOf( source, " words" ), null, null ),
                 ReadingAnnotations.Create( AnnotationKind.Note, "blue", BookSide.Revision, First, source, OffsetOf( source, "Marked" ), OffsetOf( source, " text" ), "Compare", null )
             ] );
-        session.ChangeInk( [], [ ReadingInk.Create( InkTool.Pen, "#112233", 2, BookSide.Revision, First, source, start, start + Block.Length, [ new( 0.5, 0.5 ) ], null ) ] );
+        session.ChangeInk( [],
+            [ ReadingInk.Create( InkTool.Pen, "#112233", 2, BookSide.Revision, First, source, start, start + Block.Length, [ new( 0.5, 0.5 ) ], null ) ] );
         session.Workspace.Bookmarks.Add( new( "caret", BookSide.Revision, First, OffsetOf( source, " text" ), 0, "Text", " text</p>\n<p>Last" ) );
 
         await session.MoveBlocksAsync( First, source, start, start, 1, ct: TestContext.Current.CancellationToken );
@@ -36,9 +37,11 @@ public sealed partial class EpubNavigationSuite
         {
             var ( workspace, now ) = ( session.Workspace, Source( session, path ) );
             Assert.Equal( ( First, "Kept" ), ( workspace.Annotations[ 0 ].Path, workspace.Annotations[ 0 ].Excerpt ) );
-            Assert.Equal( ( path, block[ block.IndexOf( "Marked", StringComparison.Ordinal )..block.IndexOf( " text", StringComparison.Ordinal ) ] ), ( workspace.Annotations[ 1 ].Path, workspace.Annotations[ 1 ].Excerpt ) );
+            Assert.Equal( ( path, block[ block.IndexOf( "Marked", StringComparison.Ordinal ) .. block.IndexOf( " text", StringComparison.Ordinal ) ] ),
+                ( workspace.Annotations[ 1 ].Path, workspace.Annotations[ 1 ].Excerpt ) );
             Assert.Equal( ( path, block ), ( workspace.Ink[ 0 ].Path, workspace.Ink[ 0 ].Excerpt ) );
-            Assert.Equal( ( path, OffsetOf( now, " text" ), text ), ( workspace.Bookmarks[ 0 ].Path, workspace.Bookmarks[ 0 ].Offset, workspace.Bookmarks[ 0 ].Excerpt ) );
+            Assert.Equal( ( path, OffsetOf( now, " text" ), text ),
+                ( workspace.Bookmarks[ 0 ].Path, workspace.Bookmarks[ 0 ].Offset, workspace.Bookmarks[ 0 ].Excerpt ) );
             Assert.Equal( BookmarkState.Exact, ReadingAnnotations.Resolve( workspace.Annotations[ 1 ], now ).State );
             Assert.Equal( BookmarkState.Exact, ReadingInk.Resolve( workspace.Ink[ 0 ], now ).State );
         }

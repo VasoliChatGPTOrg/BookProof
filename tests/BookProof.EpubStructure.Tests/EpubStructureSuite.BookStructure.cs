@@ -50,7 +50,8 @@ public sealed partial class EpubStructureSuite
             && structure.Manifest[ ^ 1 ].Problem == EpubStructureErrors.StructureFileNotInManifest,
             "The manifest does not list its items, the missing file and the file it does not name: " + ListedNodes( structure.Manifest ) );
         Assert.True( structure.Nodes.Select( node => node.Id ).Distinct().Count() == structure.Nodes.Count()
-            && structure.Nodes.Count( node => node.Problem is not null ) == 8, "Node identifiers repeat, or the problems are miscounted" );
+            && structure.Nodes.Count( node => node.Problem is not null ) == 8,
+            "Node identifiers repeat, or the problems are miscounted" );
         // The nodes of one file are linked across the structures and found for the active document.
         var alpha = structure.Leading( StructureNodeKind.Spine, "text/a.xhtml" ).First();
         Assert.True( alpha.Id == "spine:a"

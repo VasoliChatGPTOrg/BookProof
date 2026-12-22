@@ -183,7 +183,7 @@ public static partial class BookFiles
             var used = arriving
                 .SelectMany( element => element.Attributes.Select( attribute => ( attribute.Name, attribute.Namespace ) ).Prepend( ( element.Name, element.Namespace ) ) )
                 .Where( name => name.Name.Contains( ':' ) && name.Namespace is not ( XmlNamespaces.Xml or XmlNamespaces.Xmlns ) )
-                .Select( name => ( Prefix: name.Name[ ..name.Name.IndexOf( ':' ) ], name.Namespace ) )
+                .Select( name => ( Prefix: name.Name[ .. name.Name.IndexOf( ':' ) ], name.Namespace ) )
                 .Where( name => !declared.Contains( name.Prefix ) )
                 .Distinct();
             foreach ( var ( prefix, vocabulary ) in used )
@@ -215,12 +215,13 @@ public static partial class BookFiles
         }
 
         /// <summary>A run of a source with the changes its attributes need and the attributes that its elements need.</summary>
-        private string Text( ContentPart run, IEnumerable<( int Start, int Length, string Markup )> changes ) => SourceText.Splice( _origins[ run.Path ].Source[ run.Start..run.End ], _additions
-            .Where( addition => addition.Path == run.Path && run.Holds( addition.Offset ) )
-            .Select( addition => ( Start: addition.Offset, Length: 0, addition.Markup ) )
-            .Concat( changes )
-            .OrderBy( edit => edit.Start )
-            .Select( edit => ( edit.Start - run.Start, edit.Length, edit.Markup ) ) );
+        private string Text( ContentPart run, IEnumerable<( int Start, int Length, string Markup )> changes ) => SourceText.Splice( _origins[ run.Path ].Source[ run.Start .. run.End ],
+            _additions
+                .Where( addition => addition.Path == run.Path && run.Holds( addition.Offset ) )
+                .Select( addition => ( Start: addition.Offset, Length: 0, addition.Markup ) )
+                .Concat( changes )
+                .OrderBy( edit => edit.Start )
+                .Select( edit => ( edit.Start - run.Start, edit.Length, edit.Markup ) ) );
 
         /// <summary>The attributes of a run of a source that have to be different in the document <paramref name="to"/>.</summary>
         private ( int Start, int Length, string Markup )[] Changes( string to, ContentPart run, string source, IEnumerable<SourceElement> elements )
@@ -248,7 +249,8 @@ public static partial class BookFiles
                 return _holders.TryGetValue( ( from, attribute.Value ), out var holder ) && holder.Path == to ? holder.Id : attribute.Value;
             if ( attribute.Namespace.Length == 0 && HtmlGrammar.IdListAttributes.Contains( attribute.Local ) )
                 return FollowIds( from, to, attribute.Value );
-            return CssUrl().Replace( attribute.Value, url =>
+            return CssUrl().Replace( attribute.Value,
+                url =>
             {
                 var target = url.Groups[ "value" ].Value;
                 return url.Value.Replace( target, Follow( from, to, target ), StringComparison.Ordinal );

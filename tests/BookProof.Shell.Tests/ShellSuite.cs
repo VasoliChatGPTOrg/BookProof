@@ -358,7 +358,8 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
             };
             WorkspaceFormFactors.Apply( body.Resources, WorkspaceFormFactor.Phone );
             Arrange( 390 );
-            Assert.Equal( ( new Rect( 0, 0, 390, 300 ), new Rect( 0, 305, 390, 300 ), false ), ( document.Root.Bounds, navigator.Bounds, inspector.IsVisible ) );
+            Assert.Equal( ( new Rect( 0, 0, 390, 300 ), new Rect( 0, 305, 390, 300 ), false ),
+                ( document.Root.Bounds, navigator.Bounds, inspector.IsVisible ) );
             Assert.Equal( ( 200, 220 ), ( panels.NavigatorWidth, panels.InspectorWidth ) );
 
             panels.ToolsFolded = true;

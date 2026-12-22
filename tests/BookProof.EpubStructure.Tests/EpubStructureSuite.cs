@@ -229,12 +229,21 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
             blocked = null;
             Assert.True( await router.ExecuteAsync( "file-references" ) is null && found == Last );
             Assert.True( await router.ExecuteAsync( "insert-section-break" ) is null && splits == 1 );
-            foreach ( var id in new[] { "file-rename", "file-remove", "file-move-up", "file-move-down", "file-merge-next", "move-blocks-previous", "move-blocks-next" } )
+            foreach ( var id in new[]
+            {
+                "file-rename", "file-remove", "file-move-up", "file-move-down", "file-merge-next", "move-blocks-previous", "move-blocks-next"
+            } )
             {
                 Assert.True( await router.ExecuteAsync( id ) is null );
             }
 
-            Assert.Equal( [ ( EpubFileAction.Add, null ), ( EpubFileAction.Rename, Last ), ( EpubFileAction.Remove, Last ), ( EpubFileAction.MoveUp, Last ), ( EpubFileAction.MoveDown, Last ), ( EpubFileAction.MergeNext, Last ) ], actions );
+            Assert.Equal( [ ( EpubFileAction.Add, null ),
+                ( EpubFileAction.Rename, Last ),
+                ( EpubFileAction.Remove, Last ),
+                ( EpubFileAction.MoveUp, Last ),
+                ( EpubFileAction.MoveDown, Last ),
+                ( EpubFileAction.MergeNext, Last ) ],
+                actions );
             Assert.Equal( [ - 1, 1 ], moves );
             view.Dispose();
             Assert.Equal( "sr OpenAnEPUBRevisionToChangeItsFiles", await router.ExecuteAsync( "file-add-document" ) );

@@ -45,10 +45,11 @@ public sealed class BookReferences
             }
         }
 
-        return new( files.ToImmutable(), [ .. paths
-            .SelectMany( path => files.GetValueOrDefault( path )?.References ?? [] )
-            .Select( Checked )
-            .Where( reference => reference.Broken is not null || reference.Target != reference.From ) ] );
+        return new( files.ToImmutable(),
+            [ .. paths
+                .SelectMany( path => files.GetValueOrDefault( path )?.References ?? [] )
+                .Select( Checked )
+                .Where( reference => reference.Broken is not null || reference.Target != reference.From ) ] );
 
         FileReference Checked( FileReference reference ) => reference with
         {

@@ -21,14 +21,14 @@ public sealed partial class EpubNavigationSuite
 
         Assert.All( references, reference => Assert.Equal( reference.Value, book.GetResourceSource( reference.From ).Substring( reference.Start, reference.Length ) ) );
         Assert.Equal<( string, string, string?, BrokenReference? )>( [
-                ( "../style.css", "style.css", null, null ),
-                ( "two.xhtml", Second, null, null ),
-                ( "two.xhtml#p2", Second, "p2", null ),
-                ( "two.xhtml#gone", Second, "gone", BrokenReference.Element ),
-                ( "lost.xhtml#p1", "text/lost.xhtml", "p1", BrokenReference.File ),
-                ( "#nowhere", First, "nowhere", BrokenReference.Element ),
-                ( "../images/pic.png", "images/pic.png", null, null ),
-                ( "../images/pic.png#xywh=0,0,10,10", "images/pic.png", null, null )
+            ( "../style.css", "style.css", null, null ),
+            ( "two.xhtml", Second, null, null ),
+            ( "two.xhtml#p2", Second, "p2", null ),
+            ( "two.xhtml#gone", Second, "gone", BrokenReference.Element ),
+            ( "lost.xhtml#p1", "text/lost.xhtml", "p1", BrokenReference.File ),
+            ( "#nowhere", First, "nowhere", BrokenReference.Element ),
+            ( "../images/pic.png", "images/pic.png", null, null ),
+            ( "../images/pic.png#xywh=0,0,10,10", "images/pic.png", null, null )
             ],
             references.Where( reference => reference.From == First ).Select( reference => ( reference.Value, reference.Target, reference.ElementId, reference.Broken ) ) );
         Assert.DoesNotContain( references, reference => reference.From == book.PackagePath );
@@ -45,7 +45,8 @@ public sealed partial class EpubNavigationSuite
 
         Assert.Equal<( string, BrokenReference? )>( [ ( "images/pic.png", null ), ( "lost.png", BrokenReference.File ), ( "other.css", null ) ],
             references.Where( reference => reference.From == "style.css" ).Select( reference => ( reference.Target, reference.Broken ) ) );
-        Assert.Equal( ( "../../outside.xhtml", BrokenReference.File ), references.Where( reference => reference.From == First ).Select( reference => ( reference.Target, reference.Broken!.Value ) ).Single() );
+        Assert.Equal( ( "../../outside.xhtml", BrokenReference.File ),
+            references.Where( reference => reference.From == First ).Select( reference => ( reference.Target, reference.Broken!.Value ) ).Single() );
     }
 
     [ Fact( DisplayName = "The references follow a draft: only its file is read again, and a link into a changed file is checked anew" ) ]

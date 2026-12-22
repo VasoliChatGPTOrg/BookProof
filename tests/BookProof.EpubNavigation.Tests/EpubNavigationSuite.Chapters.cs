@@ -82,7 +82,7 @@ public sealed partial class EpubNavigationSuite
     {
         var session = await NovelSession( Chapter( "<p id='a'>A</p>", first ), Chapter( "<p id='b'>B</p>", second ), version: version );
         await session.MergeWithNextAsync( First, ct: TestContext.Current.CancellationToken );
-        Assert.Equal( $"<body{first}>\n{expected}\n</body></html>", Source( session, First )[ Source( session, First ).IndexOf( "<body", StringComparison.Ordinal ).. ] );
+        Assert.Equal( $"<body{first}>\n{expected}\n</body></html>", Source( session, First )[ Source( session, First ).IndexOf( "<body", StringComparison.Ordinal ) .. ] );
     }
 
     [ Fact( DisplayName = "Moving blocks to the next document puts them first in its section, gives a taken ID a new one and keeps links and ID lists on both sides leading to the same elements" ) ]
@@ -93,20 +93,14 @@ public sealed partial class EpubNavigationSuite
             Chapter( "<section id='ch2'>\n<p id='p3'>Own <a href='#p3'>self</a> <a href='one.xhtml#p3'>other</a> <a href='one.xhtml'>first</a></p>\n</section>" ),
             "<p><a href='text/one.xhtml#p2'>two</a> <a href='text/one.xhtml#p3'>three</a> <a href='text/two.xhtml#p3'>own</a></p>" );
         var original = Files( session );
-        var source = Source( session, First );
 
-        var move = await session.MoveBlocksAsync( First,
-            source,
-            source.IndexOf( "wo <a", StringComparison.Ordinal ),
-            source.IndexOf( "hree</p>\n<p id='p4'", StringComparison.Ordinal ),
-            1,
-            ct: TestContext.Current.CancellationToken );
+        var move = await MoveAsync( session, First, "wo <a", "hree</p>\n<p id='p4'", 1 );
 
-        Assert.Equal( "\n<p id='p1'>One <a href='two.xhtml#p3-1'>three</a></p>\n<p id='p4' aria-labelledby='p1'>Four</p>\n", BodyOf( session, First ) );
-        Assert.Equal( "\n<section id='ch2'>\n<p id='p2'>Two <a href='one.xhtml#p1'>one</a> <a href='#p3-1'>three</a></p>\n<p id='p3-1' aria-describedby='p2'>Three</p>\n<p id='p3'>Own <a href='#p3'>self</a> <a href='#p3-1'>other</a> <a href='one.xhtml'>first</a></p>\n</section>\n",
-            BodyOf( session, Second ) );
+        CheckBodies( session,
+            ( First, "<p id='p1'>One <a href='two.xhtml#p3-1'>three</a></p>\n<p id='p4' aria-labelledby='p1'>Four</p>" ),
+            ( Second, "<section id='ch2'>\n<p id='p2'>Two <a href='one.xhtml#p1'>one</a> <a href='#p3-1'>three</a></p>\n<p id='p3-1' aria-describedby='p2'>Three</p>\n<p id='p3'>Own <a href='#p3'>self</a> <a href='#p3-1'>other</a> <a href='one.xhtml'>first</a></p>\n</section>" ) );
         Assert.Equal( [ "text/two.xhtml#p2", "text/two.xhtml#p3-1", "text/two.xhtml#p3" ], Links( session, Third ).Where( link => link.Contains( '#' ) ) );
-        Assert.StartsWith( "<p id='p2'>", Source( session, Second )[ move.To.Start.. ], StringComparison.Ordinal );
+        Assert.StartsWith( "<p id='p2'>", Source( session, Second )[ move.To.Start .. ], StringComparison.Ordinal );
         Assert.Equal( [ First, Second, Third ], session.Project.After!.Documents.Select( document => document.Path ) );
         await CheckUndo( session, original );
     }
@@ -120,13 +114,12 @@ public sealed partial class EpubNavigationSuite
             "<p>Three</p>",
             statements: "svg mathml" );
         var original = Files( session );
-        var source = Source( session, Second );
 
-        await session.MoveBlocksAsync( Second, source, source.IndexOf( "<mi>", StringComparison.Ordinal ), source.IndexOf( "<img", StringComparison.Ordinal ), 1, ct: TestContext.Current.CancellationToken );
+        await MoveAsync( session, Second, "<mi>", "<img", 1 );
 
-        Assert.Equal( "\n" + DrawingMarkup + "\n", BodyOf( session, Second ) );
-        Assert.Equal( "\n<p xml:lang=\"sr\" lang=\"sr\"" + FormulaMarkup[ 2.. ] + "\n<p xml:lang=\"sr\" lang=\"sr\" epub:type='epigraph' style=\"background: url('images/pic.png')\"><img src='images/pic.png' alt=''/> <a href='https://example.org/a.html'>web</a></p>\n<p>Three</p>\n",
-            BodyOf( session, Third ) );
+        CheckBodies( session,
+            ( Second, DrawingMarkup ),
+            ( Third, "<p xml:lang=\"sr\" lang=\"sr\"" + FormulaMarkup[ 2 .. ] + "\n<p xml:lang=\"sr\" lang=\"sr\" epub:type='epigraph' style=\"background: url('images/pic.png')\"><img src='images/pic.png' alt=''/> <a href='https://example.org/a.html'>web</a></p>\n<p>Three</p>" ) );
         Assert.StartsWith( "<html xmlns:epub=\"http://www.idpf.org/2007/ops\" ", Source( session, Third ), StringComparison.Ordinal );
         var items = XDocument.Parse( Source( session, "package.opf" ) )
             .Descendants()
@@ -140,10 +133,8 @@ public sealed partial class EpubNavigationSuite
     public async Task MovesBlockBack()
     {
         var session = await NovelSession( Chapter( "<section>\n  <p id='a'>A</p>\n</section>" ), Chapter( "<p id='b'>B</p><p id='c'>C</p>" ) );
-        var source = Source( session, Second );
-        await session.MoveBlocksAsync( Second, source, source.IndexOf( "<p id='c'", StringComparison.Ordinal ), source.IndexOf( "<p id='c'", StringComparison.Ordinal ), - 1, ct: TestContext.Current.CancellationToken );
-        Assert.Equal( "\n<section>\n  <p id='a'>A</p>\n<p id='c'>C</p>\n</section>\n", BodyOf( session, First ) );
-        Assert.Equal( "\n<p id='b'>B</p>\n", BodyOf( session, Second ) );
+        await MoveAsync( session, Second, "<p id='c'", "<p id='c'", - 1 );
+        CheckBodies( session, ( First, "<section>\n  <p id='a'>A</p>\n<p id='c'>C</p>\n</section>" ), ( Second, "<p id='b'>B</p>" ) );
     }
 
     [ Fact( DisplayName = "A chapter wrapped in one section splits between the blocks of the section, and both parts keep it" ) ]
@@ -152,8 +143,9 @@ public sealed partial class EpubNavigationSuite
         var session = await NovelSession( Chapter( "<section id='ch1' class='chapter'>\n<p id='p1'>One <a href='#p2'>two</a></p>\n<p id='p2'>Two <a href='#p1'>one</a> <a href='#ch1'>chapter</a></p>\n</section>" ), Chapter( "<p>Two</p>" ), "<p><a href='text/one.xhtml#ch1'>chapter</a></p>" );
         var source = Source( session, First );
         var created = await session.SplitDocumentAsync( First, source, source.IndexOf( "<p id='p2'", StringComparison.Ordinal ), "one-2.xhtml", ct: TestContext.Current.CancellationToken );
-        Assert.Equal( "\n<section id='ch1' class='chapter'>\n<p id='p1'>One <a href='one-2.xhtml#p2'>two</a></p>\n</section>\n", BodyOf( session, First ) );
-        Assert.Equal( "\n<section id='ch1' class='chapter'><p id='p2'>Two <a href='one.xhtml#p1'>one</a> <a href='one.xhtml#ch1'>chapter</a></p>\n</section>\n", BodyOf( session, created ) );
+        CheckBodies( session,
+            ( First, "<section id='ch1' class='chapter'>\n<p id='p1'>One <a href='one-2.xhtml#p2'>two</a></p>\n</section>" ),
+            ( created, "<section id='ch1' class='chapter'><p id='p2'>Two <a href='one.xhtml#p1'>one</a> <a href='one.xhtml#ch1'>chapter</a></p>\n</section>" ) );
         Assert.Equal( [ First, created, Second, Third ], session.Project.After!.Documents.Select( document => document.Path ) );
         Assert.Contains( "text/one.xhtml#ch1", Links( session, Third ) );
     }
@@ -179,7 +171,7 @@ public sealed partial class EpubNavigationSuite
         static Task MoveFirstBlock( EditingSession session, string path, int direction )
         {
             var source = Source( session, path );
-            var caret = source.IndexOf( "<p>", StringComparison.Ordinal ) + 4;
+            var caret = OffsetOf( source, "<p>" ) + 4;
             return session.MoveBlocksAsync( path, source, caret, caret, direction );
         }
 
@@ -213,12 +205,12 @@ public sealed partial class EpubNavigationSuite
         }
 
         await session.MergeWithNextAsync( First, ct: TestContext.Current.CancellationToken );
-        Assert.Equal( "\n<p>One drafted</p>\n<p id=\"chapter-1\">Two drafted</p>\n", BodyOf( session, First ) );
+        CheckBodies( session, ( First, "<p>One drafted</p>\n<p id=\"chapter-1\">Two drafted</p>" ) );
         Assert.False( session.HasDrafts );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal( ( "\n<p>One drafted</p>\n", "\n<p>Two drafted</p>\n" ), ( BodyOf( session, First ), BodyOf( session, Second ) ) );
+        CheckBodies( session, ( First, "<p>One drafted</p>" ), ( Second, "<p>Two drafted</p>" ) );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal( ( "\n<p>One</p>\n", "\n<p>Two</p>\n" ), ( BodyOf( session, First ), BodyOf( session, Second ) ) );
+        CheckBodies( session, ( First, "<p>One</p>" ), ( Second, "<p>Two</p>" ) );
     }
 
     private static string Chapter( string body, string bodyAttributes = "", string htmlAttributes = "", string head = "<link rel='stylesheet' href='../style.css'/>" ) =>
@@ -249,7 +241,18 @@ public sealed partial class EpubNavigationSuite
     private static string BodyOf( EditingSession session, string path )
     {
         var source = Source( session, path );
-        return source[ ( source.IndexOf( '>', source.IndexOf( "<body", StringComparison.Ordinal ) ) + 1 )..source.LastIndexOf( "</body>", StringComparison.Ordinal ) ];
+        return source[ ( source.IndexOf( '>', source.IndexOf( "<body", StringComparison.Ordinal ) ) + 1 ) .. source.LastIndexOf( "</body>", StringComparison.Ordinal ) ];
+    }
+
+    /// <summary>Compares what stands between the line breaks at the edges of each body.</summary>
+    private static void CheckBodies( EditingSession session, params ( string Path, string Body )[] expected ) =>
+        Assert.All( expected, document => Assert.Equal( $"\n{document.Body}\n", BodyOf( session, document.Path ) ) );
+
+    /// <summary>Moves the blocks from the one that contains the first text to the one that contains the last.</summary>
+    private static Task<ResourceMove> MoveAsync( EditingSession session, string path, string first, string last, int direction )
+    {
+        var source = Source( session, path );
+        return session.MoveBlocksAsync( path, source, OffsetOf( source, first ), OffsetOf( source, last ), direction, TestContext.Current.CancellationToken );
     }
 
     private static IEnumerable<string> Links( EditingSession session, string path ) => XDocument.Parse( Source( session, path ) ).Descendants().Attributes( "href" ).Select( attribute => attribute.Value );

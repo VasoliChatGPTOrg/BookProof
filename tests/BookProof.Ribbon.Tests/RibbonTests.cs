@@ -447,7 +447,7 @@ public sealed class RibbonTests
         // #647 and #650. An explicit module slot extends the persisted order without licensing arbitrary unknown IDs.
         PanelDefinition glossary = new( "module-glossary", () => "Glossary" )
         {
-            DefaultRegion = ToolDockRegion.Bottom
+            DefaultRegion = ToolDockRegion.Bottom, MinimumHeight = "GlossaryPane.MinimumHeight"
         };
         PanelDefinition indexPane = new( "module-index", () => "Index" )
         {
@@ -467,6 +467,8 @@ public sealed class RibbonTests
             {
                 Id = "unknown"
             } ] ), "Only one owner may declare a module slot with a default region" );
+        // #463. A module pane may need more height than the bottom region starts with. The host asks for it without knowing the pane.
+        Assert.Equal( ( glossary.MinimumHeight, null, null ), ( extended.MinimumHeight( glossary.Id ), extended.MinimumHeight( indexPane.Id ), panelLayout.MinimumHeight( glossary.Id ) ) );
         // #647 and #648. Factories construct independent views and receive the replacement workspace at refresh time.
         PanelDefinition<string, List<string>> glossaryView = new( glossary.Id, glossary.Title, name =>
         {
