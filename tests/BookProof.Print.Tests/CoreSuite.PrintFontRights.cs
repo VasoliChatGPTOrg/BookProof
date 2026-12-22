@@ -47,7 +47,7 @@ public sealed partial class CoreSuite
             && FontEmbeddingRights.Read( PrintTestFont( "LiberationMono-Regular.woff" ) ) is { FsType: 0 }
             && FontEmbeddingRights.Read( PrintTestFont( "Inter-Medium.woff2" ) ) is { PermitsPdfSubsetEmbedding: true },
             $"The rights of a TrueType, WOFF or WOFF2 font were not read: {FontEmbeddingRights.Read( sourceSans )} {FontEmbeddingRights.Read( PrintTestFont( "LiberationMono-Regular.woff" ) )} {FontEmbeddingRights.Read( PrintTestFont( "Inter-Medium.woff2" ) )}" );
-        Assert.True( FontEmbeddingRights.Read( WithoutOs2( sourceSans ) ) is null
+        Assert.True( FontEmbeddingRights.Read( WithoutTable( sourceSans, "OS/2" ) ) is null
             && FontEmbeddingRights.Read( sourceSans.AsSpan( 0, 40 ) ) is null
             && FontEmbeddingRights.Read( "not a font"u8 ) is null
             && !FontEmbeddingRights.IsFontData( "<svg/>"u8 )
@@ -167,7 +167,7 @@ public sealed partial class CoreSuite
                 $"A font whose license forbids the PDF's embedding (fsType 0x{fsType:X4}) was embedded or not reported: " + Faces( output ) + " / " + string.Join( " | ", output.Layout.Findings.Select( finding => finding.Message ) ) );
         }
 
-        var unknown = await PrintOnA6( await PrintFontBook( css, PrintMixedScripts, WithoutOs2( sourceSans ) ), PrintProfileStating() );
+        var unknown = await PrintOnA6( await PrintFontBook( css, PrintMixedScripts, WithoutTable( sourceSans, "OS/2" ) ), PrintProfileStating() );
         Assert.True( unknown.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.FontEmbeddingRightsUnknown
             && finding.Message == ErrorText.Format( PrintText.PrintBookFontRightsUnknown, PrintTestFontPath ) ),
             "A book font without readable rights was not reported: " + string.Join( " | ", unknown.Layout.Findings.Select( finding => finding.Message ) ) );
@@ -227,6 +227,7 @@ public sealed partial class CoreSuite
     }
 
     private static bool IsTestFont( PrintFontUse font ) => font.Face.Contains( "Source Sans", StringComparison.OrdinalIgnoreCase )
+        || font.Face == "DejaVu Serif Italic"
         || font.Family.Contains( "Probni", StringComparison.Ordinal );
 
     private static bool UsesTestFont( PrintOutput output ) => output.Layout.Fonts.Any( IsTestFont );
@@ -251,34 +252,23 @@ public sealed partial class CoreSuite
         return copy;
     }
 
-    /// <summary>A copy of a TrueType font whose OS/2 table is renamed, so that it states no rights.</summary>
-    private static byte[] WithoutOs2( byte[] font )
+    /// <summary>A copy of a font without one of its tables: the entry of the table gets a name no reader asks for, such as OS/3 for OS/2.</summary>
+    private static byte[] WithoutTable( byte[] font, string name )
     {
         var copy = font.ToArray();
-        var tables = BinaryPrimitives.ReadUInt16BigEndian( copy.AsSpan( 4 ) );
-        for ( var index = 0; index < tables; index ++ )
-        {
-            var record = copy.AsSpan( 12 + index * 16 );
-            if ( record[ .. 4 ].SequenceEqual( "OS/2"u8 ) )
-            {
-                "OS/3"u8.CopyTo( record );
-            }
-        }
-
+        copy[ TableEntry( copy, name ) + 3 ] ++;
         return copy;
     }
 
-    private static int Os2Offset( byte[] font )
-    {
-        var tables = BinaryPrimitives.ReadUInt16BigEndian( font.AsSpan( 4 ) );
-        for ( var index = 0; index < tables; index ++ )
-        {
-            var record = font.AsSpan( 12 + index * 16 );
-            if ( record[ .. 4 ].SequenceEqual( "OS/2"u8 ) )
-                return ( int ) BinaryPrimitives.ReadUInt32BigEndian( record[ 8 .. ] );
-        }
+    private static int Os2Offset( byte[] font ) => ( int ) BinaryPrimitives.ReadUInt32BigEndian( font.AsSpan( TableEntry( font, "OS/2" ) + 8 ) );
 
-        throw new InvalidOperationException( "The font has no OS/2 table" );
+    /// <summary>Where the directory of a font file states a table: its name, checksum, offset and length.</summary>
+    private static int TableEntry( byte[] font, string name )
+    {
+        const int directory = 12, entry = 16;
+        return Enumerable.Range( 0, BinaryPrimitives.ReadUInt16BigEndian( font.AsSpan( 4 ) ) )
+            .Select( index => directory + index * entry )
+            .First( start => Encoding.ASCII.GetString( font, start, name.Length ) == name );
     }
 
     /// <summary>A one-chapter Serbian book whose stylesheet and body are given, carrying a font file at <see cref = "PrintTestFontPath"/>.</summary>

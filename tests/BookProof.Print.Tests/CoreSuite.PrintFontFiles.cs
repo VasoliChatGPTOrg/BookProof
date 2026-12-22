@@ -20,25 +20,45 @@ public sealed partial class CoreSuite
     public async Task SimulatedStylesKeepTheirKerning()
     {
         const string words = "AVATAR To.";
-        var book = await PrintFontBook( PrintTestFace, $"<p>{words} <em>{words}</em> {words}</p><p>{words} <strong>{words}</strong></p>", PrintTestFont( "SourceSans3-Regular.ttf" ) );
-        var output = await PrintOnA6( book, PrintProfileStating() );
-        var page = PdfPageSource.Open( [ .. output.Pdf ] ).GetText( 0 );
-        var placed = page.Find( words ).Select( range => Distances( range.Start ) ).ToArray();
-        Assert.True( UsesTestFont( output ) && placed.Length == 5, "The words were not set in the font of the book: " + page.Text );
+        var placed = await LetterDistances( words, $"<p>{words} <em>{words}</em> {words}</p><p>{words} <strong>{words}</strong></p>", "", PrintTestFont( "SourceSans3-Regular.ttf" ) );
+        Assert.Equal( 5, placed.Length );
         var upright = placed[ 0 ];
         Assert.All( placed[ 1 .. 4 ], distances => Assert.Equal( upright, distances, NearlyEqual ) );
         var emboldened = placed[ 4 ].Zip( upright, ( bold, plain ) => bold - plain ).ToArray();
         Assert.True( emboldened[ 0 ] > 0.1 );
         Assert.All( emboldened, added => Assert.Equal( emboldened[ 0 ], added, NearlyEqual ) );
-        return;
+    }
 
-        // From the start of each letter to the start of the next. The slant of an italic moves both by the same amount.
-        double[] Distances( int start ) => [ .. Enumerable.Range( start, words.Length - 1 ).Select( index => Left( index + 1 ) - Left( index ) ) ];
+    // Issue #688 (the title's "advanced output fidelity"): many older TrueType fonts, and the ones word processors embed, have their
+    // kerning only in the kern table, which GPOS replaced. The print set their text without any, so a line was wider than in a browser and
+    // could break elsewhere. DejaVu Serif states the same kerning in both tables: without the newer one it has to print the same distances.
+    [ Fact( DisplayName = "A font that has its kerning only in the old kern table prints kerned like one with a GPOS table, and without kerning where the book turns it off" ) ]
+    public async Task OldKerningTable()
+    {
+        const string words = "AVATAR To.";
+        const string body = $"<p>{words}</p><h6>{words}</h6>", unkerned = " p, h6 { font: 12pt 'Probni 688' } h6 { font-kerning: none }";
+        var font = PrintTestFont( "DejaVuSerif-Italic.ttf" );
+        var stated = await LetterDistances( words, body, unkerned, font );
+        var old = await LetterDistances( words, body, unkerned, WithoutTable( font, "GPOS" ) );
+        Assert.True( stated is [ var kerned, var plain ] && kerned[ 0 ] < plain[ 0 ] - 0.3, "The font kerns no pair of the text" );
+        Assert.All( stated.Zip( old ), pair => Assert.Equal( pair.First, pair.Second, NearlyEqual ) );
+    }
+
+    /// <summary>
+    /// For each place of the words on the first page of a book in that font and with those rules, the distances from the start of each letter
+    /// to the start of the next, in points. The slant of an italic moves both by the same amount.
+    /// </summary>
+    private static async Task<double[][]> LetterDistances( string words, string body, string rules, byte[] font )
+    {
+        var output = await PrintOnA6( await PrintFontBook( PrintTestFace + rules, body, font ), PrintProfileStating() );
+        var page = PdfPageSource.Open( [ .. output.Pdf ] ).GetText( 0 );
+        Assert.True( UsesTestFont( output ), "The words were not set in the font of the book: " + Faces( output ) );
+        return [ .. page.Find( words ).Select( range => Enumerable.Range( range.Start, words.Length - 1 ).Select( index => Left( index + 1 ) - Left( index ) ).ToArray() ) ];
 
         double Left( int index ) => page.GetBounds( index, 1 )[ 0 ].X;
-
-        static bool NearlyEqual( double expected, double actual ) => Math.Abs( expected - actual ) < 0.02;
     }
+
+    private static bool NearlyEqual( double expected, double actual ) => Math.Abs( expected - actual ) < 0.02;
 
     // Issue #688 (the title's "advanced output fidelity"; #592 "Test font licensing/subsetting/embedding"): an OpenType font with
     // PostScript outlines, which most .otf files are, used to go into the PDF whole, and as a kind of font ISO 32000-1 (Table 126) does
