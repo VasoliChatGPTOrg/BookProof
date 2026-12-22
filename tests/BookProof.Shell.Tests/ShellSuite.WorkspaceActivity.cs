@@ -5,7 +5,6 @@ using Avalonia.Threading;
 using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Panels;
 using Vipl.BookProof.Shell.Status;
-using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Diagnostics;
 using Vipl.BookProof.UI.Localization;
 using Xunit;

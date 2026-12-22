@@ -3,7 +3,6 @@ using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.SourceEditing;
 using Vipl.BookProof.SourceEditing.Tests;
-using Vipl.BookProof.SourceModel;
 using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Validation.Localization;
 using Xunit;

@@ -1,4 +1,3 @@
-using Vipl.BookProof.Modules;
 using Xunit;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 

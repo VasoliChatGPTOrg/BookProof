@@ -1,9 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentSurfaces;
-using Vipl.BookProof.Modules;
 using Xunit;
 
 namespace Vipl.BookProof.EditorSurfaces.Tests;
