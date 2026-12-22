@@ -22,6 +22,8 @@ public sealed partial class StudioWindow
 
     private SourceLanguageEditor LanguageEditor => field ??= new( SourceHost );
 
+    private SourceLanguageReview LanguageReview => field ??= new( SourceHost );
+
     internal CompletionWindow? ActiveSourceCompletion => Completion.ActiveSourceCompletion;
 
     internal Task TypingCompletionTask => Completion.TypingCompletionTask;
@@ -94,7 +96,7 @@ public sealed partial class StudioWindow
         WaitWhenSettled( () => TypingCompletionTask );
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
-        languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, DetectLanguageAsync );
+        languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, LanguageReview.DetectAsync );
         SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, SourceDraftActions.Actions );
@@ -171,5 +173,11 @@ public sealed partial class StudioWindow
         public Task<string?> SourceTagAsync( bool wrap ) => Window.Dialogs.SourceTagAsync( Window, wrap );
 
         public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => Window.Dialogs.LanguageAsync( Window, path, target, canSet );
+
+        public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( AttributeDialogRequest request ) => Window.Dialogs.AttributesAsync( Window, request );
+
+        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
+
+        public void ReportFailure( Exception failure, string operation, string message ) => Window.ShowOperationFailure( failure, operation, message );
     }
 }

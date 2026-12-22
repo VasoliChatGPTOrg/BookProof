@@ -13,6 +13,6 @@
     <ProjectReference Include="../../tools/BookProof.CodeStyle/BookProof.CodeStyle.csproj" ReferenceOutputAssembly="false" />
     <AssemblyMetadata Include="StyleTool" Value="$(MSBuildThisFileDirectory)../../tools/BookProof.CodeStyle/bin/$(Configuration)/net11.0/BookProof.CodeStyle.dll" />
     <AssemblyMetadata Include="MetricsTool" Value="$(MSBuildThisFileDirectory)../../tools/BookProof.CodeMetrics/bin/$(Configuration)/net11.0/BookProof.CodeMetrics.dll" />
-    <PackageReference Include="YamlDotNet" Version="18.1.1" PrivateAssets="all" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" PrivateAssets="all" />
   </ItemGroup>
 </Project>

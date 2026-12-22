@@ -4,7 +4,7 @@ public sealed partial class StudioWindow
 {
     private readonly ProofingScopeCommands _proofingScopes = new();
 
-    private ProofingScopeKind CurrentProofingScopeKind => _proofingScopes.Current( State );
+    private ProofingSettingsWorkflow ProofingEditors => field ??= new( new ProofingSettingsHost( this ) );
 
     private void RegisterProofingSettings()
     {
@@ -13,7 +13,6 @@ public sealed partial class StudioWindow
         ContentRefreshing += UpdateProofingFilterContext;
         ContentControlsChanged += UpdateProofingCounter;
         ProofingSettingsCommands commands = new( () => ActiveProofing, () => FileWriteInProgress, InlineFormattingUnavailable, UiText.Lookup );
-        var workflow = new ProofingSettingsWorkflow( new ProofingSettingsHost( this ) );
-        commands.Register( _commandRouter, workflow.Editors, ClearLiveResults );
+        commands.Register( _commandRouter, ProofingEditors.Editors, ClearLiveResults );
     }
 }

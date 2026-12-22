@@ -348,4 +348,31 @@
   <data name="RenameFile" xml:space="preserve">
     <value>Преименуј датотеку</value>
   </data>
+  <data name="DocumentAdded" xml:space="preserve">
+    <value>Додат је {0}. Опозови га поново уклања.</value>
+  </data>
+  <data name="DocumentMoved" xml:space="preserve">
+    <value>{0} је померен у редоследу читања. Опозови га враћа.</value>
+  </data>
+  <data name="FileOperationFailed" xml:space="preserve">
+    <value>Операција над датотеком није примењена: {0}</value>
+  </data>
+  <data name="FileRemoved" xml:space="preserve">
+    <value>Уклоњен је {0} заједно са ставком манифеста. Опозови га враћа.</value>
+  </data>
+  <data name="FileRenamed" xml:space="preserve">
+    <value>{0} је преименован у {1} заједно са свим везама ка њему. Опозови враћа старо име.</value>
+  </data>
+  <data name="NewDocumentTitle" xml:space="preserve">
+    <value>Нови документ</value>
+  </data>
+  <data name="SectionBreakHeading" xml:space="preserve">
+    <value>Подели {0} на месту курсора у нови документ</value>
+  </data>
+  <data name="SectionBreakInserted" xml:space="preserve">
+    <value>Документ {0} је подељен; остатак се наставља у {1}, одмах после њега, а везе ка помереним ID-овима га прате.</value>
+  </data>
+  <data name="SectionBreakTargetChanged" xml:space="preserve">
+    <value>Извор или курсор су се променили док је нови документ именован; ништа није подељено.</value>
+  </data>
 </root>

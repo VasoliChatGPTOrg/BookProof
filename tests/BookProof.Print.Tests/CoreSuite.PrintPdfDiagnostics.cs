@@ -132,6 +132,46 @@ public sealed partial class CoreSuite
         static PrintPdfImage Large( PrintOutput output ) => PrintPdfInspection.Read( output.Pdf.AsSpan() ).Images.MaxBy( image => image.PixelWidth * image.PixelHeight )!;
     }
 
+    // Issue #688 (finding of 2026-12-22, "JPEG images are encoded twice"), which completes #596 ("image DPI/quality"; registry
+    // pdfImageDpi "Image target DPI (0 = original)") and #419 ("Export imposed PDF"): encoding a JPEG again only loses detail,
+    // so a print does it at most once. An image that keeps its size keeps the book's own bytes on the page and on the sheet. A
+    // resampled one is encoded on its page, with the quality the profile states, and the sheet takes those bytes. Every JPEG
+    // without a color profile used to be encoded at quality 75 instead, once for the page and once more for the sheet.
+    [ Fact( DisplayName = "A JPEG that keeps its size keeps its bytes on the page and on the sheet, and a resampled one is encoded only on its page" ) ]
+    public async Task JpegEncodedOnce()
+    {
+        var file = SampleJpegBase64( 1200, 900 );
+        var photo = await PrintBodyBook( "img { width: 40mm }", "", $"<h1>Slika</h1><p><img alt='Fotografija' src='data:image/jpeg;base64,{file}'/></p>" );
+        var original = await PageAndSheet( 0 );
+        Assert.Equal( Convert.FromBase64String( file ), original.Page );
+        Assert.Equal( original.Page, original.Sheet );
+
+        var resampled = await PageAndSheet( 300 );
+        Assert.True( resampled.Page.Length < original.Page.Length, "The image was not resampled to 300 pixels per inch" );
+        Assert.Equal( resampled.Page, resampled.Sheet );
+        return;
+
+        async Task<( byte[] Page, byte[] Sheet )> PageAndSheet( decimal resolution )
+        {
+            var print = await PrintOnA6( photo, PrintProfileStating( ( "sourceCss", true ), ( "pdfImageDpi", resolution ) ) );
+            var ( imposed, _ ) = await PrintImposed( print, ( "sheetOrientation", "portrait" ), ( "duplex", "off" ) );
+            return ( EmbeddedJpeg( print.Pdf.AsSpan() ), EmbeddedJpeg( imposed.Pdf.AsSpan() ) );
+        }
+
+        static byte[] EmbeddedJpeg( ReadOnlySpan<byte> pdf )
+        {
+            var start = pdf.IndexOf( JpegStart );
+            Assert.True( start >= 0 && start == pdf.LastIndexOf( JpegStart ), "The PDF does not hold exactly one JPEG" );
+            var image = pdf[ start .. ];
+            return [ .. image[ .. ( image.IndexOf( JpegEnd ) + JpegEnd.Length ) ] ];
+        }
+    }
+
+    /// <summary>The start-of-image marker with the first byte of the marker that follows it, and the end-of-image marker.</summary>
+    private static ReadOnlySpan<byte> JpegStart => [ 0xFF, 0xD8, 0xFF ];
+
+    private static ReadOnlySpan<byte> JpegEnd => [ 0xFF, 0xD9 ];
+
     // Issue #596 ("pdfPretty/debugLinks/debugStages/verbose, prepared tree/CSS/layout snapshots and downloadable
     // diagnostics with no source-data leakage"; "report warnings and applied/unsupported settings" of #461): debugStages
     // keeps the prepared markup, indented with pdfPretty, the print stylesheet and the layout; the diagnostics without the

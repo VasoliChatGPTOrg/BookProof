@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
 
         code.Text = "<html";
         Pump( studio.WhenSettledAsync() );
-        Check( message.Text == UiText.LiveProofingInvalidDraft );
+        Check( message.Text == ProofingText.LiveProofingInvalidDraft );
         code.Text = updated;
         var superseded = studio.LiveProofingTask;
         Execute( studio, "proof-live" );

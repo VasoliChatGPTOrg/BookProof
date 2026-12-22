@@ -2,114 +2,26 @@ using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
-/// <summary>
-/// A document floated into its own window (#579), owned by the workspace. The window shows a view of the document's one draft and
-/// history, as the second view of a split does (#583); the document pane shows that the document is in its own window. Closing the
-/// window or Redock returns the document to the pane. The window's bounds are saved with the workspace and kept within the
-/// current monitors' work areas; on single-view platforms the window is an in-app panel.
-/// </summary>
 public sealed partial class StudioWindow
 {
+    private FloatingDocument FloatingDocument => field ??= new( this,
+        () => State,
+        SecondCodeView,
+        path => Row( Glyph( "document" ), Text( path, StudioClasses.Strong ), IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) ),
+        () => Events.Start( PaneCommands.RedockAsync ) );
+
     /// <summary>The floating document's window while it is open.</summary>
-    internal Window? FloatingDocumentWindow { get; private set; }
+    internal Window? FloatingDocumentWindow => FloatingDocument.Window;
 
     /// <summary>The floating window's view of the draft.</summary>
-    internal NativeCodeEditor? FloatingDocumentView { get; private set; }
+    internal NativeCodeEditor? FloatingDocumentView => FloatingDocument.View;
 
     /// <summary>
-    /// The document pane's content: a note with Redock when its document floats, which also opens or brings forward that window,
-    /// otherwise the document's views, which are built only then so the floating document has no view in the pane.
+    /// The document pane's content: a note with Redock while its document is in its own window, otherwise the document's views, which
+    /// are built only then so the floating document has no view in the pane.
     /// </summary>
-    private Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views )
-    {
-        if ( State.Mode != WorkMode.Edit || buffers is not [ var buffer ] || State.FloatingDocument is not { } floating
-            || floating.Side != buffer.Side || floating.Path != buffer.Path )
-        {
-            if ( State.FloatingDocument is null )
-            {
-                CloseFloatingDocumentWindow();
-            }
-
-            return SplitPresenter.Compose( views(), buffers );
-        }
-
-        ShowFloatingDocumentWindow( buffer );
-        return DocumentPanes.Placeholder( UiText.Format( DocumentSurfacesText.DocumentShownInItsOwnWindow, Path.GetFileName( buffer.Path ) ), Cmd( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "document" ) );
-    }
-
-    private void ShowFloatingDocumentWindow( SourceBuffer buffer )
-    {
-        if ( FloatingDocumentWindow is { Tag: DocumentLocation shown } open && shown.Side == buffer.Side && shown.Path == buffer.Path )
-        {
-            open.Activate();
-            return;
-        }
-
-        CloseFloatingDocumentWindow();
-        List<Action> release = [];
-        var view = SecondCodeView( buffer, release.Add );
-        var header = Row( Glyph( "document" ), Text( buffer.Path, StudioClasses.Strong ), IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) );
-        var chrome = new Border
-        {
-            Child = header,
-            Classes = { StudioClasses.Source, StudioClasses.FloatingToolHeader }
-        };
-        var panel = new DockPanel();
-        DockPanel.SetDock( chrome, Dock.Top );
-        panel.Children.Add( chrome );
-        panel.Children.Add( view );
-        var window = new Window
-        {
-            Title = UiText.Format( UiText.BookProof, buffer.Path ),
-            ShowInTaskbar = false,
-            Tag = new DocumentLocation( buffer.Side, buffer.Path ),
-            Content = panel,
-            Classes = { StudioClasses.Studio }
-        };
-        FloatingWindowPlacement.Place( window, this, State.FloatingDocument?.Bounds, FloatingWindowPlacement.WorkAreas( this ) );
-        window.Closing += ( _, _ ) =>
-        {
-            if ( ReferenceEquals( FloatingDocumentWindow, window ) )
-            {
-                CaptureFloatingDocumentBounds();
-            }
-        };
-        window.Closed += ( _, _ ) =>
-        {
-            foreach ( var step in release )
-            {
-                step();
-            }
-
-            if ( !ReferenceEquals( FloatingDocumentWindow, window ) )
-                return;
-            FloatingDocumentWindow = null;
-            FloatingDocumentView = null;
-            // Closing the window returns the document to the pane rather than closing it.
-            Events.Start( PaneCommands.RedockAsync );
-        };
-        FloatingDocumentWindow = window;
-        FloatingDocumentView = view;
-        window.Show( this );
-    }
-
-    private void CloseFloatingDocumentWindow()
-    {
-        if ( FloatingDocumentWindow is not { } window )
-            return;
-        FloatingDocumentWindow = null;
-        FloatingDocumentView = null;
-        window.Close();
-    }
-
-    /// <summary>Records where the floating window stands, as the workspace is captured for saving and as the window closes.</summary>
-    private void CaptureFloatingDocumentBounds()
-    {
-        if ( FloatingDocumentWindow is not { } window || State.FloatingDocument is not { } floating )
-            return;
-        State.FloatingDocument = floating with
-        {
-            Bounds = FloatingWindowPlacement.Capture( window )
-        };
-    }
+    private Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views ) => FloatingDocument.Shows( buffers )
+        ? DocumentPanes.Placeholder( UiText.Format( DocumentSurfacesText.DocumentShownInItsOwnWindow, Path.GetFileName( buffers[ 0 ].Path ) ),
+            Cmd( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "document" ) )
+        : SplitPresenter.Compose( views(), buffers );
 }

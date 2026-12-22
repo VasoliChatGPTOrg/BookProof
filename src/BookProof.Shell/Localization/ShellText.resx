@@ -951,4 +951,7 @@
   <data name="CustomizeRibbonCommand" xml:space="preserve">
     <value>Customize workspace and ribbon…</value>
   </data>
+  <data name="PendingDraftListChanged" xml:space="preserve">
+    <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
+  </data>
 </root>

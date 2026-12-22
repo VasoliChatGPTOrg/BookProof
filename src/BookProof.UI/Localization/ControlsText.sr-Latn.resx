@@ -243,4 +243,10 @@
   <data name="FitWidth" xml:space="preserve">
     <value>Uklopi širinu</value>
   </data>
+  <data name="TypographyApplied" xml:space="preserve">
+    <value>Broj korekcija primenjenih na nacrt revizije: {0}.</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
+  </data>
 </root>

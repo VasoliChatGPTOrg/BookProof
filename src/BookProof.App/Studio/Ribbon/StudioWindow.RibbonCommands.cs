@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     private bool? RibbonChoiceState( string id )
     {
         if ( ProofingScopeCommands.ScopeFor( id ) is { } scope )
-            return scope == CurrentProofingScopeKind;
+            return scope == _proofingScopes.Current( State );
         if ( ReviewActions.FilterState( id ) is { } filtered )
             return filtered;
         if ( id == ComparisonCommands.Granularity )

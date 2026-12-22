@@ -18,7 +18,7 @@ public sealed partial class SourceEditingSuite
     }
 
     // #654 and #581. The window owns controls, so this host rejects any attempt to use a Code editor in Design.
-    private sealed class SelectionHost( EditingSession session ) : ISourceSelectionHost, ISourceEditHost, IDisposable
+    private sealed class SelectionHost( EditingSession session, List<string>? log = null ) : ISourceSelectionHost, ISourceEditHost, IDisposable
     {
         private readonly SourceCommandWorkflows _commands = new();
         private readonly LatestOperation _transforms = new();
@@ -59,7 +59,11 @@ public sealed partial class SourceEditingSuite
             return Task.CompletedTask;
         }
 
-        public void Report( string message ) => Status = message;
+        public void Report( string message )
+        {
+            Status = message;
+            log?.Add( message );
+        }
 
         public void UpdateDocumentStatus() => throw new InvalidOperationException();
 

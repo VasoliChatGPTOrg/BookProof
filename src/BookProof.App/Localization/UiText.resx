@@ -813,9 +813,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>View-only guides: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ paragraph end. Copy and export retain the original text.</value>
   </data>
-  <data name="PendingDraftListChanged" xml:space="preserve">
-    <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
-  </data>
   <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
     <value>Open an EPUB revision to edit its package metadata.</value>
   </data>
@@ -827,21 +824,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
     <value>Edit attributes of the selected element</value>
-  </data>
-  <data name="AttributesContextChanged" xml:space="preserve">
-    <value>The selection changed before the attributes were applied.</value>
-  </data>
-  <data name="AttributesUnchanged" xml:space="preserve">
-    <value>Attributes unchanged.</value>
-  </data>
-  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
-    <value>The attributes could not be changed: {0}</value>
-  </data>
-  <data name="AttributesChanged" xml:space="preserve">
-    <value>Attributes changed, with every reference to a renamed ID. Undo reverses the change.</value>
-  </data>
-  <data name="NewDocumentTitle" xml:space="preserve">
-    <value>New document</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Add a document after the selected one</value>
@@ -863,21 +845,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SelectARevisionFileInBook" xml:space="preserve">
     <value>Select a revision file in Book first.</value>
-  </data>
-  <data name="DocumentAdded" xml:space="preserve">
-    <value>Added {0}. Undo removes it again.</value>
-  </data>
-  <data name="FileRenamed" xml:space="preserve">
-    <value>Renamed {0} to {1} with every link to it. Undo restores the old name.</value>
-  </data>
-  <data name="FileRemoved" xml:space="preserve">
-    <value>Removed {0} with its manifest entry. Undo restores it.</value>
-  </data>
-  <data name="DocumentMoved" xml:space="preserve">
-    <value>Moved {0} in the reading order. Undo moves it back.</value>
-  </data>
-  <data name="FileOperationFailed" xml:space="preserve">
-    <value>The file operation was not applied: {0}</value>
   </data>
   <data name="CompareXhtmlAndCssSources" xml:space="preserve">
     <value>Compare XHTML and CSS sources</value>
@@ -1188,20 +1155,11 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonChecks" xml:space="preserve">
     <value>Checks</value>
   </data>
-  <data name="RibbonExcludeSelectionFromProofing" xml:space="preserve">
-    <value>Exclude selection from proofing</value>
-  </data>
   <data name="RibbonSelectionLanguage" xml:space="preserve">
     <value>Selection language</value>
   </data>
   <data name="RibbonAddWord" xml:space="preserve">
     <value>Add word</value>
-  </data>
-  <data name="RibbonIgnoreOnce" xml:space="preserve">
-    <value>Ignore once</value>
-  </data>
-  <data name="RibbonIgnoreAll" xml:space="preserve">
-    <value>Ignore all</value>
   </data>
   <data name="RibbonIgnore" xml:space="preserve">
     <value>Ignore</value>
@@ -1485,9 +1443,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonEditReference" xml:space="preserve">
     <value>Edit reference</value>
   </data>
-  <data name="RibbonRemoveFootnote" xml:space="preserve">
-    <value>Remove footnote</value>
-  </data>
   <data name="RibbonEditLink" xml:space="preserve">
     <value>Edit link</value>
   </data>
@@ -1605,15 +1560,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PdfPageLabelAmbiguous" xml:space="preserve">
     <value>Several printed labels map to PDF page {0}; choose the label in the marker editor instead.</value>
   </data>
-  <data name="SectionBreakHeading" xml:space="preserve">
-    <value>Split {0} at the caret into a new document</value>
-  </data>
-  <data name="SectionBreakTargetChanged" xml:space="preserve">
-    <value>The source or caret changed while the new document was being named; nothing was split.</value>
-  </data>
-  <data name="SectionBreakInserted" xml:space="preserve">
-    <value>Split {0}; the rest continues in {1}, after it in reading order, and links to moved IDs follow it.</value>
-  </data>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Skipped change {0}; it stays unreviewed and the books are unchanged.</value>
   </data>
@@ -1643,45 +1589,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ReviewReportExported" xml:space="preserve">
     <value>Review report exported: {0} differences ({1} unresolved, {2} reviewed, {3} skipped, {4} restored).</value>
-  </data>
-  <data name="FootnoteRemoved" xml:space="preserve">
-    <value>Footnote reference removed.</value>
-  </data>
-  <data name="LanguageInventoryChanged" xml:space="preserve">
-    <value>The book changed. Reopen the language inventory to navigate.</value>
-  </data>
-  <data name="FootnotesRenumbered" xml:space="preserve">
-    <value>Footnotes renumbered in {0} documents.</value>
-  </data>
-  <data name="DetectedLanguageApplied" xml:space="preserve">
-    <value>Language applied to the selected range.</value>
-  </data>
-  <data name="SelectProofingIssueFirst" xml:space="preserve">
-    <value>Select a proofing finding first.</value>
-  </data>
-  <data name="ProofingFindingResolved" xml:space="preserve">
-    <value>This finding is already accepted or ignored.</value>
-  </data>
-  <data name="ProofingReadOnlyPane" xml:space="preserve">
-    <value>The original and the PDF are read-only. Go to the finding in the revision to correct or ignore it.</value>
-  </data>
-  <data name="ProofingExcludeRange" xml:space="preserve">
-    <value>Exclude this range from checks</value>
-  </data>
-  <data name="ProofingRestoreRange" xml:space="preserve">
-    <value>Restore inherited proofing</value>
-  </data>
-  <data name="ProofingRangeExcluded" xml:space="preserve">
-    <value>This range is excluded from proofing in this project.</value>
-  </data>
-  <data name="ProofingRangeRestored" xml:space="preserve">
-    <value>This range follows inherited proofing again.</value>
-  </data>
-  <data name="LiveProofingInvalidDraft" xml:space="preserve">
-    <value>Live check is paused because the draft is invalid.</value>
-  </data>
-  <data name="LiveProofingWaiting" xml:space="preserve">
-    <value>Waiting for valid revision text to check.</value>
   </data>
   <data name="DesignParagraphBreakInserted" xml:space="preserve">
     <value>Paragraph break inserted.</value>

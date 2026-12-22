@@ -4,17 +4,11 @@ public sealed partial class StudioWindow
 {
     private void RegisterProofingScans()
     {
-        ProofingScanCommands commands = new( () => ActiveProofing, () => CurrentProofingScopeKind, InlineFormattingUnavailable,
+        ProofingScanCommands commands = new( () => ActiveProofing, () => _proofingScopes.Current( State ), InlineFormattingUnavailable,
             ContentEditingUnavailable, UiText.Lookup );
-        commands.Register( _commandRouter, RunProofingAsync, ShowOcrProofingAsync, PreviewProofingLigaturesAsync );
+        commands.Register( _commandRouter,
+            command => _sourceEdits.RunAsync( work => ReviewIssues.CheckAsync( command, work ) ),
+            () => _sourceEdits.RunAsync( ReviewIssues.ReviewOcrAsync ),
+            () => _sourceEdits.RunAsync( ReviewIssues.CleanUpLigaturesAsync ) );
     }
-
-    private Task RunProofingAsync( string command ) => _sourceEdits.RunAsync( work =>
-    {
-        if ( CommandRefused( command ) )
-            return Task.CompletedTask;
-        var request = CaptureProofingScope();
-        var settings = ProofingScanCommands.Settings( command, State.Proofing );
-        return ReviewIssues.RunAsync( request, settings, () => work.IsCurrent && CurrentProofingScope( request ), work.Token );
-    } );
 }

@@ -1070,9 +1070,6 @@ ID: {1}
   <data name="TextColor" xml:space="preserve">
     <value>Боја текста</value>
   </data>
-  <data name="TypographyApplied" xml:space="preserve">
-    <value>Број корекција примењених на нацрт ревизије: {0}.</value>
-  </data>
   <data name="Weight" xml:space="preserve">
     <value>Дебљина</value>
   </data>
@@ -1285,9 +1282,6 @@ ID: {1}
   </data>
   <data name="RibbonWhitespaceCleanup" xml:space="preserve">
     <value>Сређивање размака</value>
-  </data>
-  <data name="TypographyContextChanged" xml:space="preserve">
-    <value>Извор, избор или профил се променио док су корекције биле отворене. Новије измене су сачуване.</value>
   </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>примењено: {0} {{ {1} }} · {2}:{3}</value>

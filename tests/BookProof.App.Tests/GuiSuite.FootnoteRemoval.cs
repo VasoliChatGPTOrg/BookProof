@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body>"
                 + "<p>Lead<a id='ref' epub:type='noteref' href='#note'>Mark7</a> after</p><aside id='note' epub:type='footnote'><p>Gone body</p>"
                 + "<a epub:type='backlink' href='#ref'>back</a></aside></body></html>";
-            CheckContentRemovalConfirmation( source, "Mark7", "footnote-remove", "StudioRemoveFootnoteDialog", UiText.RibbonRemoveFootnote, "Lead after" );
+            CheckContentRemovalConfirmation( source, "Mark7", "footnote-remove", "StudioRemoveFootnoteDialog", RichContentText.RibbonRemoveFootnote, "Lead after" );
         } );
 
         Test( "Renumber footnotes previews reading-order labels, cancels without edits and renumbers references and backlinks in one Undo step",
@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "footnote-renumber" );
             var renumbered = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             Check( renumbered.Contains( "href='#n1'>1</a>" ) && renumbered.Contains( "href='#n2'>2</a>" ) && renumbered.Contains( "href='#r1'>1</a>" ) && renumbered.Contains( "href='#r2'>2</a>" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.FootnotesRenumbered, 1 ),
+                && studio.GlobalStatus.Text == UiText.Format( RichContentText.FootnotesRenumbered, 1 ),
                 "References and backlinks were not renumbered together: " + studio.GlobalStatus.Text );
             UndoRestoresSource( studio, original );
         } );

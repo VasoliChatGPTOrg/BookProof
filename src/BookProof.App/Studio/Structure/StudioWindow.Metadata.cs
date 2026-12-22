@@ -10,6 +10,8 @@ public sealed partial class StudioWindow
 
     private sealed class StructureHost( StudioWindow window ) : FeatureHost( window ), IEpubStructureHost<Window>
     {
+        public EpubStructureSession? Files => Window.StructureSession;
+
         public Window Owner => Window;
 
         public IEpubStructureDialogs<Window> Dialogs => Window.Dialogs;
@@ -17,6 +19,10 @@ public sealed partial class StudioWindow
         public string ContentsTitle => ControlsText.Contents;
 
         public string BookTitle => UiText.Book;
+
+        public string? SelectedFile() => Window.SelectedRevisionFile();
+
+        public void SelectDocument( string path ) => Window.ActiveDocument.SelectForRebuild( BookSide.Revision, path );
 
         public Task<string?> PickResourceAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 

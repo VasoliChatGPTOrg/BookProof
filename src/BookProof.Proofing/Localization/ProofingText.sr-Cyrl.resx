@@ -391,4 +391,40 @@
   <data name="LiveProofingChangedSource" xml:space="preserve">
     <value>Провера измењеног извора уживо</value>
   </data>
+  <data name="ProofingExcludeRange" xml:space="preserve">
+    <value>Изузми овај опсег из провера</value>
+  </data>
+  <data name="ProofingRangeExcluded" xml:space="preserve">
+    <value>Овај опсег је изузет из провере у овом пројекту.</value>
+  </data>
+  <data name="ProofingRangeRestored" xml:space="preserve">
+    <value>Овај опсег поново користи наслеђену проверу.</value>
+  </data>
+  <data name="ProofingRestoreRange" xml:space="preserve">
+    <value>Врати наслеђену проверу</value>
+  </data>
+  <data name="RibbonExcludeSelectionFromProofing" xml:space="preserve">
+    <value>Изузми избор из провере</value>
+  </data>
+  <data name="LiveProofingInvalidDraft" xml:space="preserve">
+    <value>Провера уживо је паузирана јер нацрт није исправан.</value>
+  </data>
+  <data name="LiveProofingWaiting" xml:space="preserve">
+    <value>Чека се исправан текст ревизије за проверу.</value>
+  </data>
+  <data name="ProofingFindingResolved" xml:space="preserve">
+    <value>Овај налаз је већ прихваћен или занемарен.</value>
+  </data>
+  <data name="ProofingReadOnlyPane" xml:space="preserve">
+    <value>Оригинал и PDF су само за читање. Идите на налаз у ревизији да бисте га исправили или занемарили.</value>
+  </data>
+  <data name="RibbonIgnoreAll" xml:space="preserve">
+    <value>Занемари све</value>
+  </data>
+  <data name="RibbonIgnoreOnce" xml:space="preserve">
+    <value>Занемари једном</value>
+  </data>
+  <data name="SelectProofingIssueFirst" xml:space="preserve">
+    <value>Прво изаберите налаз провере.</value>
+  </data>
 </root>

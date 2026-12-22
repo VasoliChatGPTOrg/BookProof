@@ -432,4 +432,13 @@
   <data name="AnchorInserted" xml:space="preserve">
     <value>Inserted the anchor {0} in the draft; links can now target it.</value>
   </data>
+  <data name="FootnoteRemoved" xml:space="preserve">
+    <value>Footnote reference removed.</value>
+  </data>
+  <data name="FootnotesRenumbered" xml:space="preserve">
+    <value>Footnotes renumbered in {0} documents.</value>
+  </data>
+  <data name="RibbonRemoveFootnote" xml:space="preserve">
+    <value>Remove footnote</value>
+  </data>
 </root>

@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
     private ProofingIssuesPanel CreateProofingPanel()
     {
         _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", ControlsText.StyleUsageGoTo, "edit" ),
-            () => StartCommand( "proof-issue-reveal" ), ReviewIssues.Select, ReviewIssues.Search, ReviewIssues.Context, ChooseProofingReplacement )
+            () => StartCommand( "proof-issue-reveal" ), ReviewIssues.Select, ReviewIssues.Search, ReviewIssues.Context, ReviewIssues.Choose )
         {
             Findings =
             {

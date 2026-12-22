@@ -64,14 +64,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "file-rename" );
             Check( asked is { Name: "second.xhtml", DocumentTitle: null } && !studio.Session.Project.After!.Resources.ContainsKey( "second.xhtml" ) && Spine().SequenceEqual( new[] { "book.xhtml", "chapter-two.xhtml" } )
                 && studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" ).Contains( "href='chapter-two.xhtml#target-heading'", StringComparison.Ordinal ) && studio.State.ActivePath == "chapter-two.xhtml"
-                && studio.GlobalStatus.Text == UiText.Format( UiText.FileRenamed, "second.xhtml", "chapter-two.xhtml" ),
+                && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.FileRenamed, "second.xhtml", "chapter-two.xhtml" ),
                 "Renaming did not move the document, its link and the active document: " + studio.GlobalStatus.Text );
 
             Select( "chapter-two.xhtml" );
             var version = studio.Session.ChangeVersion;
             Execute( studio, "file-remove" );
             Check( studio.Session.ChangeVersion == version && studio.Session.Project.After!.Resources.ContainsKey( "chapter-two.xhtml" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, ErrorText.Format( EpubNavigationErrors.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
+                && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.FileOperationFailed, ErrorText.Format( EpubNavigationErrors.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
                 "A linked file was removed: " + studio.GlobalStatus.Text );
 
             Select( "chapter-two.xhtml" );
@@ -145,7 +145,7 @@ internal sealed partial class GuiSuite
             Check( rename.FindControl<TextBox>( "FileName" ) is { Text: "second.xhtml" } && rename.FindControl<TextBox>( "FileDocumentTitle" ) is null && renameView.Candidate() == new FileNameChoice( "second.xhtml", null ),
                 "The rename dialog did not offer only the file name" );
             rename.Close();
-            var addView = new FileNameDialog( new( EpubStructureText.AddDocument, "new-document.xhtml", UiText.NewDocumentTitle ) );
+            var addView = new FileNameDialog( new( EpubStructureText.AddDocument, "new-document.xhtml", EpubStructureText.NewDocumentTitle ) );
             var add = TrackView( addView );
             add.Show();
             add.FindControl<TextBox>( "FileDocumentTitle" )!.Text = "Appendix";
