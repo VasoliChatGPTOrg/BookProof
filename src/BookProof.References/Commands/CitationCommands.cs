@@ -40,18 +40,26 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
         host.Report( ReferenceUiText.Format( ReferenceUiText.ReferenceImportCompleted, imported.Count ) );
     } );
 
-    public Task AddAsync() => RunAtSelectionAsync( ReferenceCommandBindings.Add,
+    public Task AddAsync() => AddAsync( null );
+
+    /// <summary>Adds a citation that cites the record with the ID <paramref name="source"/> from the start (#467).</summary>
+    public Task AddAsync( string? source ) => RunAtSelectionAsync( ReferenceCommandBindings.Add,
         ( workflow, edit ) =>
     {
         var ( anchor, active ) = edit.ReadInsertion();
-        return workflow.InsertAsync( new( edit.Buffer, edit.Text, anchor, active ), context => dialogs.CitationInsertAsync( host.Owner, context ), edit.Cancellation );
+        return workflow.InsertAsync( new( edit.Buffer, edit.Text, anchor, active ), context => dialogs.CitationInsertAsync( host.Owner, context, source ), edit.Cancellation );
     } );
 
     public Task LinkAsync() => RunAtSelectionAsync( ReferenceCommandBindings.Link,
         ( workflow, edit ) => workflow.LinkAsync( Range( edit ), ( link, records ) => dialogs.CitationLinkAsync( host.Owner, link, records ), edit.Cancellation ) );
 
     public Task EditAsync() => RunAtSelectionAsync( ReferenceCommandBindings.Edit,
-        ( workflow, edit ) => workflow.EditAsync( Range( edit ), ( occurrence, records ) => dialogs.CitationEditAsync( host.Owner, occurrence, records ), edit.Cancellation ) );
+        ( workflow, edit ) => workflow.EditAsync( Range( edit ), EditItemsAsync, edit.Cancellation ) );
+
+    /// <summary>Edits the citation with this ID, wherever the caret is (#467).</summary>
+    public Task EditAsync( Guid citation ) => RunInProjectAsync( ( workflow, ct ) => workflow.EditAsync( citation, EditItemsAsync, ct ) );
+
+    private Task<CitationItem[]?> EditItemsAsync( CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records ) => dialogs.CitationEditAsync( host.Owner, occurrence, records );
 
     private static CitationSourceRange Range( IContentEdit edit ) => new( edit.Buffer, edit.Text, edit.Anchor, edit.Active );
 
@@ -67,15 +75,18 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
         Report( result );
     } );
 
-    public Task UnlinkAsync() => host.RunAsync( async work =>
-    {
-        if ( host.CommandRefused( ReferenceCommandBindings.Unlink ) )
-            return;
-        CitationEditWorkflow workflow = new( () => host.Writing ? null : Current( work.Token ) );
-        Report( await workflow.UnlinkAsync( host.Selection( editable: true ),
+    public Task UnlinkAsync() => host.CommandRefused( ReferenceCommandBindings.Unlink )
+        ? Task.CompletedTask
+        : RunInProjectAsync( ( workflow, ct ) => workflow.UnlinkAsync( host.Selection( editable: true ),
             ( scopes, initial ) => dialogs.UnlinkCitationsAsync( host.Owner, scopes, initial ),
-            work.Token ) );
-    } );
+            ct ) );
+
+    /// <summary>Removes the link of the citation with this ID (#467).</summary>
+    public Task UnlinkAsync( Guid citation ) => RunInProjectAsync( ( workflow, _ ) => Task.FromResult( workflow.Unlink( citation ) ) );
+
+    /// <summary>Changes the links of the project, for which no document text is needed.</summary>
+    private Task RunInProjectAsync( Func<CitationEditWorkflow, CancellationToken, Task<CitationEditResult?>> change ) => host.RunAsync( async work =>
+        Report( await change( new( () => host.Writing ? null : Current( work.Token ) ), work.Token ) ) );
 
     private void Report( CitationEditResult? result )
     {

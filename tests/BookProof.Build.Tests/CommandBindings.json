@@ -105,6 +105,7 @@
   "src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs": [
     "RegisterReferenceCommands -> RegisterZoteroCommands()",
     "RegisterReferenceCommands -> references.RegisterLibrary(_commandRouter.Register)",
+    "RegisterReferenceCommands -> references.RegisterPlaces(_commandRouter.RegisterPrefix)",
     "RegisterReferenceCommands -> references.RegisterTools(_commandRouter.Register)"
   ],
   "src/BookProof.App/Studio/Review/StudioWindow.Find.cs": [
@@ -591,6 +592,7 @@
     "RegisterLibrary -> register(Add)",
     "RegisterLibrary -> register(Import)",
     "RegisterLibrary -> register(Link)",
+    "RegisterPlaces -> register(prefix)",
     "RegisterTools -> register(Bibliography)",
     "RegisterTools -> register(Compare)",
     "RegisterTools -> register(Coordinates)",

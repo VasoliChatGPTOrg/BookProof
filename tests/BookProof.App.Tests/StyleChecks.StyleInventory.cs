@@ -44,8 +44,8 @@ public sealed partial class StyleChecks
         // no stylesheet defines it.
         Execute( studio, "view-design" );
         ChooseClass( studio, ".ghost" );
-        Assert.True( Inventory<TextBlock>( studio, "NoRules" ).IsVisible && !Inventory<ListBox>( studio, "Rules" ).IsVisible
-            && !Inventory<Button>( studio, "OpenRule" ).IsEnabled && Inventory<Button>( studio, "GoToUse" ).IsEnabled,
+        Assert.True( Inventory( studio ).Find<TextBlock>( "NoRules" ).IsVisible && !Inventory( studio ).Find<ListBox>( "Rules" ).IsVisible
+            && !Inventory( studio ).Find<Button>( "OpenRule" ).IsEnabled && Inventory( studio ).Find<Button>( "GoToUse" ).IsEnabled,
             "An undefined class does not say that no stylesheet defines it" );
         Press( studio, "GoToUse" );
         Assert.True( studio.StyleSelection is { Index: 3 } && buffer.Draft == draft, $"The first use of the class was not opened in place: {studio.StyleSelection}" );
@@ -94,11 +94,11 @@ public sealed partial class StyleChecks
         Assert.True( studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleInventoryOpened, secondStylesheet ) && studio.State.ActivePath == secondStylesheet, "A rule of a stylesheet draft was not opened: " + studio.GlobalStatus.Text );
 
         // A stylesheet whose draft changed after it was read is not navigated; read again, its nested rule opens at its place.
-        Inventory<ListBox>( studio, "Rules" ).SelectedIndex = 1;
+        Inventory( studio ).Find<ListBox>( "Rules" ).SelectedIndex = 1;
         studio.Session.UpdateDraft( first, firstDraft + "/* later */" );
         Press( studio, "OpenRule" );
         Assert.True( studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleInventoryPlaceChanged, DraftStylesheet ) && studio.State.ActivePath == secondStylesheet, "A place in a changed stylesheet draft was opened: " + studio.GlobalStatus.Text );
-        Assert.True( Inventory<ListBox>( studio, "Rules" ).SelectedIndex == 1, "Reading the classes again lost the chosen rule" );
+        Assert.True( Inventory( studio ).Find<ListBox>( "Rules" ).SelectedIndex == 1, "Reading the classes again lost the chosen rule" );
         Press( studio, "OpenRule" );
         Assert.True( studio.State.ActivePath == DraftStylesheet && studio.Views[ BookSide.Revision ].Editors[ DraftStylesheet ].CaretOffset == firstDraft.IndexOf( ".fresh", StringComparison.Ordinal ),
             "The nested rule was not opened at its own place in the draft: " + studio.Views[ BookSide.Revision ].Editors[ DraftStylesheet ].CaretOffset );
@@ -198,35 +198,21 @@ public sealed partial class StyleChecks
         ChooseClass( studio, ".prose" );
         Assert.Equal( [ FormattingText.StyleOriginNamed, FormattingText.StyleOriginBuiltIn, FormattingText.StyleOriginAuthor, FormattingText.StyleOriginGenerated, FormattingText.StyleOriginUndefined ],
             ClassRows( studio, "Classes" ).Select( row => row.Split( " · " )[ 1 ] ).Distinct() );
-        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
-        {
-            studio.UpdateLayout();
-            report.Add( studio, "style-inventory-" + theme, "panel", theme );
-        }
+        CapturePane( report, studio, "style-inventory" );
     }
 
-    private static T Inventory<T>( StudioWindow studio, string name ) where T : Control => Find<T>( studio, "StudioStyleInventory" + name );
+    private static PaneControls Inventory( StudioWindow studio ) => Pane( studio, "StudioStyleInventory" );
 
-    private static string[] ClassRows( StudioWindow studio, string list ) => [ .. Inventory<ListBox>( studio, list ).Items.Select( item => item!.ToString()! ) ];
+    private static string[] ClassRows( StudioWindow studio, string list ) => Inventory( studio ).Rows( list );
 
-    private static string? ClassText( StudioWindow studio, string name ) => Inventory<TextBlock>( studio, name ).Text;
+    private static string? ClassText( StudioWindow studio, string name ) => Inventory( studio ).Text( name );
 
-    private static string ChosenClass( StudioWindow studio ) => Inventory<ListBox>( studio, "Classes" ).SelectedItem?.ToString() ?? "";
+    private static string ChosenClass( StudioWindow studio ) => Inventory( studio ).Chosen( "Classes" ) ?? "";
 
     /// <summary>The row of a class that one document uses, or none does.</summary>
     private static string ClassRow( string name, string origin, int uses ) => name + " · " + UiText.Format( FormattingText.StyleInventoryRow, origin, uses, Math.Min( uses, 1 ) );
 
-    private static void ChooseClass( StudioWindow studio, string name )
-    {
-        var classes = Inventory<ListBox>( studio, "Classes" );
-        classes.SelectedIndex = Array.FindIndex( ClassRows( studio, "Classes" ), row => row.StartsWith( name + " · ", StringComparison.Ordinal ) );
-        Assert.True( classes.SelectedIndex >= 0, "The inventory does not list " + name + ": " + string.Join( "; ", ClassRows( studio, "Classes" ) ) );
-        Pump( studio.WhenIdleAsync() );
-    }
+    private static void ChooseClass( StudioWindow studio, string name ) => Pump( Inventory( studio ).ChooseAsync( "Classes", name + " · " ) );
 
-    private static void Press( StudioWindow studio, string button )
-    {
-        Inventory<Button>( studio, button ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( studio.WhenIdleAsync() );
-    }
+    private static void Press( StudioWindow studio, string button ) => Pump( Inventory( studio ).PressAsync( button ) );
 }

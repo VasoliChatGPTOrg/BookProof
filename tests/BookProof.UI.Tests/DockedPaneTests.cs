@@ -1,0 +1,171 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.Themes.Fluent;
+using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Diagnostics;
+using Vipl.BookProof.View.TestFixtures;
+using Xunit;
+
+namespace Vipl.BookProof.UI.Tests;
+
+// #599 ("review docked Styles surface") and #467 (docked sources). The docked panes of the modules share how they read, list and start
+// commands, so the shared package checks that contract once. Each module checks what its own pane shows.
+public sealed class DockedPaneTests
+{
+    private const string Refused = "refused";
+
+    /// <summary>The workspace of a pane. It refuses one command and keeps what the pane starts.</summary>
+    private sealed class Workspace : IPaneHost
+    {
+        internal List<string> Started { get; } = [];
+
+        internal List<Exception> Failures { get; } = [];
+
+        public EventWork Events { get; }
+
+        internal Workspace() => Events = new( Failures.Add );
+
+        public Task WaitForPauseAsync( CancellationToken cancellation ) => Task.CompletedTask;
+
+        public bool Available( string command ) => command != Refused;
+
+        public void StartCommand( string id ) => Started.Add( id );
+    }
+
+    /// <summary>A pane that lists the lines of a source.</summary>
+    private sealed class LinesPane : DockedPane
+    {
+        private readonly ListBox _lines;
+        private readonly Button _open;
+
+        internal LinesPane( Workspace host, INameScope names ) : base( host, names, "Probe" )
+        {
+            _lines = Rows<string>( "Lines", 200, "Lines", ShowChosen, () => Start( Chosen ), Muted );
+            _open = Action( "Open", "Open line", () => Start( Chosen ) );
+            Content.Children.AddRange( [ _lines, _open ] );
+            Offer( _open, null );
+        }
+
+        internal string[] Book { get; set; } = [ "one", "two", Refused ];
+
+        /// <summary>What the pane did, a letter for each step: f follows the workspace, r reads its source.</summary>
+        internal string Steps { get; private set; } = "";
+
+        /// <summary>The rows the reader chose.</summary>
+        internal List<string?> Choices { get; } = [];
+
+        protected override object Source => Book;
+
+        private string? Chosen => _lines.SelectedItem as string;
+
+        protected override async Task ReadAsync()
+        {
+            Steps += "r";
+            await Task.Yield();
+            Show( _lines, Book, _lines.SelectedIndex );
+        }
+
+        protected override void Follow() => Steps += "f";
+
+        internal void Again() => ReadAgain();
+
+        private void ShowChosen()
+        {
+            Choices.Add( Chosen );
+            Offer( _open, Chosen );
+        }
+    }
+
+    private static ( Workspace Host, LinesPane Pane, PaneWindow Window ) Open()
+    {
+        Application.Current!.Styles.Add( new FluentTheme() );
+        Workspace host = new();
+        NameScope names = new();
+        LinesPane pane = new( host, names );
+        return ( host, pane, new( pane.Content, names, "Probe", host.Events.WhenIdle ) );
+    }
+
+    [ AvaloniaFact( DisplayName = "A docked pane reads only while it is shown and only a source that has changed, and leaves an unchanged list as it is" ) ]
+    public async Task ReadsWhileShown()
+    {
+        var ( host, pane, window ) = Open();
+        await host.Events.WhenIdle();
+        Assert.Equal( ( "fr", 3 ), ( pane.Steps, window.Rows( "Lines" ).Length ) );
+        pane.Refresh();
+        await host.Events.WhenIdle();
+        Assert.Equal( "frf", pane.Steps );
+
+        // A reading that finds the same rows leaves the list, so its scroll position, its focus and the chosen row stay.
+        var lines = window.Find<ListBox>( "Lines" );
+        var rows = lines.ItemsSource;
+        await window.ChooseAsync( "Lines", "two" );
+        pane.Book = [ .. pane.Book ];
+        pane.Refresh();
+        await host.Events.WhenIdle();
+        Assert.Equal( "frffr", pane.Steps );
+        Assert.Same( rows, lines.ItemsSource );
+        Assert.Equal( "two", lines.SelectedItem );
+
+        // While the pane is hidden nothing is read. Shown again it follows what changed meanwhile, also when only a reset asked for it.
+        window.Shown = false;
+        pane.Book = [ "three" ];
+        pane.Refresh();
+        await host.Events.WhenIdle();
+        Assert.Equal( ( "frffr", 3 ), ( pane.Steps, window.Rows( "Lines" ).Length ) );
+        window.Shown = true;
+        await host.Events.WhenIdle();
+        Assert.Equal( "frffrfr", pane.Steps );
+        Assert.Equal( [ "three" ], window.Rows( "Lines" ) );
+
+        // The pane chooses among the rows it replaces by itself. Only the choice of the reader counts as one.
+        Assert.Equal( ( "three", "two" ), ( window.Chosen( "Lines" ), Assert.Single( pane.Choices ) ) );
+        window.Shown = false;
+        pane.Again();
+        Assert.Equal( "frffrfr", pane.Steps );
+        window.Shown = true;
+        await host.Events.WhenIdle();
+        Assert.Equal( "frffrfrfr", pane.Steps );
+        window.Dispose();
+        Assert.Empty( host.Failures );
+    }
+
+    [ AvaloniaFact( DisplayName = "A docked pane offers a command only for a chosen row that allows it, and a double click on that row starts it" ) ]
+    public async Task OffersChosenRows()
+    {
+        var ( host, _, window ) = Open();
+        await host.Events.WhenIdle();
+        Assert.False( window.Enabled( "Open" ) );
+        await window.ChooseAsync( "Lines", Refused );
+        Assert.False( window.Enabled( "Open" ) );
+        await window.ChooseAsync( "Lines", "one" );
+        Assert.True( window.Enabled( "Open" ) );
+        await window.PressAsync( "Open" );
+        Assert.Equal( [ "one" ], host.Started );
+
+        // The space under the rows belongs to the list as well. A double click there means none of them.
+        var lines = window.Find<ListBox>( "Lines" );
+        var view = TopLevel.GetTopLevel( lines )!;
+        lines.MinHeight = 200;
+        view.UpdateLayout();
+        DoubleClick( lines.ContainerFromIndex( 1 )! );
+        Assert.Equal( [ "one", "two" ], host.Started );
+        DoubleClick( lines, lines.Bounds.Height - 4 );
+        Assert.Equal( [ "one", "two" ], host.Started );
+        window.Dispose();
+        Assert.Empty( host.Failures );
+        return;
+
+        void DoubleClick( Control target, double? top = null )
+        {
+            var point = target.TranslatePoint( new( 10, top ?? target.Bounds.Height / 2 ), view )!.Value;
+            foreach ( var _ in Enumerable.Range( 0, 2 ) )
+            {
+                view.MouseDown( point, MouseButton.Left );
+                view.MouseUp( point, MouseButton.Left );
+            }
+        }
+    }
+}

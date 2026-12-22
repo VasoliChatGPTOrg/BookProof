@@ -100,7 +100,8 @@ public sealed partial class ReferenceSuite
     }
 
     // #659 and #467 (8c60a4f4, e480dd6f). Later edits in the same file leave the cited range
-    // intact. Earlier edits can move the text even before the reader chooses a place.
+    // intact. Earlier edits can move the text even before the reader chooses a place. The Sources pane names the citation by its ID,
+    // where the dialog of 8c60a4f4 returned the place.
     [ Fact( DisplayName = "Used sources selects only an unchanged citation range within a pending draft" ) ]
     public async Task UsageDraftSelection()
     {
@@ -122,7 +123,7 @@ public sealed partial class ReferenceSuite
         Assert.True( await Navigate() == ReferenceUiText.ReferenceUsageContextChanged );
         Assert.True( selected == 1 && session.HistoryCount == history );
         return;
-        Task<string?> Navigate() => navigation.ShowAsync( ChooseCitedLocation,
+        Task<string?> Navigate() => navigation.OpenAsync( CitedPlace( session ),
             ( range, current ) =>
         {
             Assert.True( current() && range.Path == buffer.Path );
@@ -142,7 +143,7 @@ public sealed partial class ReferenceSuite
         var ( session, buffer ) = await RefreshSession();
         var active = session;
         ReferenceUsageNavigation navigation = new( () => active );
-        var message = await navigation.ShowAsync( ChooseCitedLocation,
+        var message = await navigation.OpenAsync( CitedPlace( session ),
             ( range, current ) =>
         {
             Assert.True( current() && range.Path == buffer.Path );
@@ -155,5 +156,5 @@ public sealed partial class ReferenceSuite
         Assert.True( active != session && message is null && !buffer.Modified );
     }
 
-    private static Task<ReferenceLocation?> ChooseCitedLocation( ReferenceUsage usage ) => Task.FromResult<ReferenceLocation?>( usage.References.SelectMany( reference => reference.Locations ).Single() );
+    private static Guid CitedPlace( EditingSession session ) => session.Project.Citations.Occurrences.Single().Id;
 }

@@ -62,7 +62,7 @@ public sealed partial class RichContentWorkflow<TOwner>
             await host.Dialogs.NoticeAsync( host.Owner, title, RichContentText.NoIndexTerms );
             return;
         }
-        string[] lines = [ .. plan.Entries.Select( entry => ControlsText.Format( RichContentText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];
+        string[] lines = [ .. plan.Entries.Select( entry => ControlsText.Format( RichContentText.IndexPreviewLine, entry.Term, entry.Places.Length ) ) ];
         var message = ControlsText.Format( RichContentText.IndexPreview, plan.Entries.Count, plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators );
         if ( !await host.Dialogs.GeneratedListAsync( host.Owner, title, message, lines ) || !edit.CanApply( RichContentText.FootnoteEditContextChanged ) )
             return;
