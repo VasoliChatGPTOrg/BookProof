@@ -87,11 +87,11 @@ internal sealed partial class GuiSuite
                 Check( studio.SearchCommandsFor( "sync group" ).Any( c => c.Id == id ) );
             }
             Execute( studio, "sync-pdf-original" );
-            Pump( studio.FollowLivePdfAsync() );
+            Pump( studio.PdfPages.FollowLivePdfAsync() );
             Check( studio.Session.Project.PdfPage == page, "An excluded revision initiated PDF movement" );
             Execute( studio, "sync-books" );
             studio.Session.ShowPdfPage( 1 );
-            Pump( studio.FollowLivePdfAsync() );
+            Pump( studio.PdfPages.FollowLivePdfAsync() );
             Check( studio.Session.Project.PdfPage == 1, "Excluded PDF moved" );
             Execute( studio, "two-way" );
             Check( studio.State.EffectiveSyncGroup == SyncPanes.Books );
@@ -223,14 +223,14 @@ internal sealed partial class GuiSuite
                 Execute( studio, "sync-now" );
                 Check( studio.Session.Project.PdfPage == 2, studio.GlobalStatus.Text! );
                 Check( ReferenceEquals( excluded, studio.Views[ excludedSide ].Editors[ ( ( DocumentLocation ) excluded.Tag! ).Path ] ) && studio.State.ViewFor( excludedSide, ( ( DocumentLocation ) excluded.Tag! ).Path ).Position == before && leader.IsKeyboardFocusWithin );
-                studio.ActivatePdfSource();
+                studio.PdfPages.ActivatePdfSource();
                 studio.Session.ShowPdfPage( 1 );
                 Execute( studio, "sync-now" );
                 Check( studio.State.ViewFor( leaderSide, ( ( DocumentLocation ) leader.Tag! ).Path ).Position?.BlockIndex is not null, studio.GlobalStatus.Text! );
                 Check( studio.State.ViewFor( excludedSide, ( ( DocumentLocation ) excluded.Tag! ).Path ).Position == before && studio.State.PdfFocused );
             }
             Execute( studio, "sync-all" );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             studio.Session.ShowPdfPage( 2 );
             Execute( studio, "sync-now" );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position?.BlockIndex is not null && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex is not null );
@@ -246,7 +246,7 @@ internal sealed partial class GuiSuite
             var page = studio.Session.Project.PdfPage;
             Execute( studio, "sync-now" );
             Check( buffer.Draft == "<html" && buffer.Error is not null && studio.Session.Project.PdfPage == page && studio.GlobalStatus.Text!.Contains( "invalid" ) );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             Execute( studio, "sync-now" );
             Check( buffer.Draft == "<html" && studio.GlobalStatus.Text!.Contains( "invalid Code draft retained" ) );
             Execute( studio, "sync-books", "sync-now" );

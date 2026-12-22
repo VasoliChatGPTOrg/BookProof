@@ -108,7 +108,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "reset-document-view" );
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 740, Left: 25, FitToPane: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
             Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && studio.Session.Project.PdfPage == page );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             Check( CommandIsDisabled( studio, "Document view preferences" ) );
             studio.CloseTestSession();
         } );
@@ -266,26 +266,26 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way", "sync-manual" );
             var pdf = studio.Session.Project.PdfContent;
             var reviewed = studio.Session.Project.Reviewed.ToArray();
-            Check( studio.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
+            Check( studio.PdfPages.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "verify-pdf" );
-            var proof = studio.CurrentPdfVerification();
+            var proof = studio.PdfPages.CurrentPdfVerification();
             Check( proof is not null && proof.Page == studio.Session.Project.PdfPage && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
             Check( Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified against PDF page" ) );
             Execute( studio, "pdf-next" );
-            Check( studio.CurrentPdfVerification() == proof );
+            Check( studio.PdfPages.CurrentPdfVerification() == proof );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
+            Check( studio.PdfPages.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() is null && studio.GlobalStatus.Text!.Contains( "resolved physical PDF page" ) );
+            Check( studio.PdfPages.CurrentPdfVerification() is null && studio.GlobalStatus.Text!.Contains( "resolved physical PDF page" ) );
             Execute( studio, "pdf-previous", "verify-pdf" );
-            proof = studio.CurrentPdfVerification();
+            proof = studio.PdfPages.CurrentPdfVerification();
             Check( proof is not null );
             var path = Path.Combine( TempDirectory, "pdf-verification.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
+            Check( studio.PdfPages.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
             Pump( studio.LoadLivePdfAsync( [ .. pdf ], "replacement.pdf" ) );
-            Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
+            Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.PdfPages.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
         } );
 
         Test( "PDF verification becomes stale after moved edited recalibrated or reselected-region change context",
@@ -293,23 +293,23 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual", "view-code", "verify-pdf" );
-            var proof = studio.CurrentPdfVerification()!;
+            var proof = studio.PdfPages.CurrentPdfVerification()!;
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             RewriteDraft( studio, "book.xhtml", "The judgement", "Additional opening words. The judgement" );
             Execute( studio, "apply-drafts" );
             Check( PdfVerificationIsStale( studio ) );
             Check( ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint == proof.Fingerprint, "An unrelated prefix changed the stable original hunk identity." );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() is not null && studio.Session.Project.PdfVerifications.Count == 1 );
+            Check( studio.PdfPages.CurrentPdfVerification() is not null && studio.Session.Project.PdfVerifications.Count == 1 );
             Find<NumericUpDown>( studio, "StudioPdfOffset" ).Value = 1;
             Dispatcher.UIThread.RunJobs();
-            Check( studio.CurrentPdfVerification() is null );
+            Check( studio.PdfPages.CurrentPdfVerification() is null );
             Find<NumericUpDown>( studio, "StudioPdfOffset" ).Value = 0;
             Dispatcher.UIThread.RunJobs();
             ChoosePdfRegion( studio, .2, .2, .3, .3 );
-            Check( studio.CurrentPdfVerification() is null );
+            Check( studio.PdfPages.CurrentPdfVerification() is null );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification()?.Region is not null );
+            Check( studio.PdfPages.CurrentPdfVerification()?.Region is not null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             RewriteDraft( studio, "book.xhtml", "OCR error", "OCR mistake" );
             Execute( studio, "apply-drafts" );
@@ -322,7 +322,7 @@ internal sealed partial class GuiSuite
             list.SelectedItem = list.Items.OfType<TextChange>().Single( c => c.Fingerprint == selected );
             Dispatcher.UIThread.RunJobs();
             Pump( studio.WhenIdleAsync() );
-            Check( studio.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
+            Check( studio.PdfPages.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
         } );
 
         Test( "Format source is one native undoable draft edit and never applies other resources",
@@ -785,7 +785,7 @@ internal sealed partial class GuiSuite
 
     /// <summary>Whether the selected change has lost its PDF verification and says that it is stale.</summary>
     private static bool PdfVerificationIsStale( StudioWindow studio ) =>
-        studio.CurrentPdfVerification() is null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" );
+        studio.PdfPages.CurrentPdfVerification() is null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" );
 
     /// <summary>Answers the document view dialog with this presentation and zoom, whatever it opens with.</summary>
     private static void AnswerPresentation( StudioWindow studio, DocumentPresentation presentation, double zoom ) =>

@@ -35,8 +35,6 @@ public sealed partial class StudioWindow
 
         SuppressionScope IDocumentTabHost.Rendering => Window._rendering;
 
-        public bool FileWriteInProgress => Window.FileWriteInProgress;
-
         public string PinLabel => DocumentSurfacesText.PinTab;
 
         public void UpdateBookTabs() => Window.UpdateBookTabs();

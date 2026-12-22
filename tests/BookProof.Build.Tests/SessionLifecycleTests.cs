@@ -70,6 +70,18 @@ public sealed class SessionLifecycleTests
         Assert.Contains( problem, PolicyProblem( "Example", "Example", owner, "_work" ) );
     }
 
+    // #634 and #581. The window reaches the operations of the scan's text through the scan it holds. Such a reset counts only when the
+    // method that the replacement calls performs it.
+    [ Theory ]
+    [ InlineData( "Clear", true ) ]
+    [ InlineData( "Detach", false ) ]
+    public void AResetThroughTheHolderOfAnObjectCounts( string called, bool expected )
+    {
+        Owner window = new( [ .. Classes( $$"""class Window { Scan Pages; void Retire() => Pages.{{called}}(); }""" ) ] ),
+            scan = new( [ .. Classes( "class Scan { Layer Text; void Clear() => Text.Stop(); void Detach() { } }" ) ] );
+        Assert.Equal( expected, window.ResetsThrough( scan, "Scan", "Layer", "Stop", "Retire" ) );
+    }
+
     // dc266caf. A replacement resets these. Keeping one of them needs a changed requirement, not only another comment.
     [ Fact ]
     public void TheOriginalResetsRemain()
@@ -162,7 +174,7 @@ public sealed class SessionLifecycleTests
         if ( !owner.Reaches( field, "Cancel", 0, method ) )
             return $"{name}.{method} must reach {field}.Cancel().";
         var replaced = ReferenceEquals( owner, Window ) ? Window.Reachable( Roots ).Contains( method )
-            : Window.Holders( name ).Any( holder => Window.Reaches( holder, method, 0, Roots ) );
+            : Window.Resets( name, method, Roots ) || Owners.Any( holder => holder.Key.Module == module && Window.ResetsThrough( holder.Value, holder.Key.Name, name, method, Roots ) );
         return replaced ? null : $"The replacement of a session must reach {name}.{method}().";
     }
 
@@ -201,8 +213,15 @@ public sealed class SessionLifecycleTests
             where created?.Left is FieldExpressionSyntax
             select ( property.Type.GetFirstToken().ValueText, created.Right is InvocationExpressionSyntax { Expression: var method } && method.ToString() == "_owned.Add" );
 
+        /// <summary>Whether the roots call the method on an object of the given type that this class holds.</summary>
+        internal bool Resets( string type, string method, params string[] roots ) => Holders( type ).Any( holder => Reaches( holder, method, 0, roots ) );
+
+        /// <summary>Whether the roots call a method of an object they hold that in turn resets what that object holds.</summary>
+        internal bool ResetsThrough( Owner holder, string holderType, string type, string method, params string[] roots ) =>
+            holder.Methods.Any( reset => holder.Resets( type, method, reset.Key ) && Resets( holderType, reset.Key, roots ) );
+
         /// <summary>The fields and properties of this class that hold an object of the given type.</summary>
-        internal IEnumerable<string> Holders( string type ) => _members.SelectMany( member => member switch
+        private IEnumerable<string> Holders( string type ) => _members.SelectMany( member => member switch
         {
             FieldDeclarationSyntax held when Declares( held.Declaration.Type, type ) => held.Declaration.Variables.Select( variable => variable.Identifier.ValueText ),
             PropertyDeclarationSyntax held when Declares( held.Type, type ) => [ held.Identifier.ValueText ],

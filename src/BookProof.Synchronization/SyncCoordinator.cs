@@ -16,7 +16,7 @@ public interface ISyncHost
 {
     EditingSession Session { get; }
     ISyncFollowers Followers { get; }
-    SyncPanes Active { get; }
+    SyncPanes ActiveSyncPane { get; }
     SyncPanes Visible { get; }
     int PageCount { get; }
     int Interval { get; }
@@ -57,7 +57,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
     public void BookMoved( BookSide side, bool reading, bool explicitReveal, bool revealing )
     {
         // Layout and caret visibility may scroll during an explicit jump. Keep that jump in charge.
-        if ( host.Active != SyncPlanner.PaneFor( side ) || reading && revealing )
+        if ( host.ActiveSyncPane != SyncPlanner.PaneFor( side ) || reading && revealing )
             return;
         if ( !reading && !explicitReveal )
         {
@@ -140,7 +140,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             }
             var session = host.Session;
             var state = session.Workspace;
-            var leader = host.Active;
+            var leader = host.ActiveSyncPane;
             var side = state.ActiveSide;
             var group = state.EffectiveSyncGroup & host.Visible;
             var resource = leader == SyncPanes.Pdf ? null : state.ResourceFor( side, session.BookFor( side )! );
@@ -158,7 +158,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             }
             var map = await maps.GetAsync( ct, () => host.Report( host.Describe( SyncStatus.Preparing ), manual ) );
             ct.ThrowIfCancellationRequested();
-            if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) || host.Active != leader || group != ( state.EffectiveSyncGroup & host.Visible ) )
+            if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) || host.ActiveSyncPane != leader || group != ( state.EffectiveSyncGroup & host.Visible ) )
                 return;
             var plan = SyncPlanner.Plan( map, leader, group, location, session.Project.PdfPage, session.Project.PageMapping, host.PageCount );
             var outcome = await plan.ApplyAsync( host.Followers, fraction, reading, ct );

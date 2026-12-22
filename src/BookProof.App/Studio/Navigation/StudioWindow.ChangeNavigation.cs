@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         }
 
         var drafts = Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } );
-        var verification = CurrentPdfVerification();
+        var verification = PdfPages.CurrentPdfVerification();
         label.Text = ChangeEvidenceText.Describe( change, comparison, drafts, verification, verification is null && PdfPages.HasStalePdfVerification(), navigation );
         Describe( label, label.Text );
     }
@@ -49,8 +49,6 @@ public sealed partial class StudioWindow
     private sealed class ChangeHost( StudioWindow window ) : FeatureHost( window ), IChangeNavigationHost
     {
         public TextChange? Focus => Window._liveChange;
-
-        public SyncPanes Active => Window.ActiveSyncPane;
 
         public SyncPanes Visible => Window.VisibleSyncPanes;
 
@@ -64,7 +62,7 @@ public sealed partial class StudioWindow
 
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 
-        public Task RenderPdfAsync() => Window.RenderLivePdfAsync();
+        public Task RenderPdfAsync() => Window.PdfPages.RenderLivePdfAsync();
 
         public string? Unavailable( DocumentLocation location ) => Window.SyncAdapter.Books.Unavailable( location );
 
@@ -79,8 +77,6 @@ public sealed partial class StudioWindow
             Window.StyleInspector.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
             Window.UpdateStyleInspector();
         }
-
-        public void Layout() => Window.UpdateLayout();
 
         void IChangeNavigationHost.Report( string message )
         {

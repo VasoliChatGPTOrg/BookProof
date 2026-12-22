@@ -42,8 +42,6 @@ public sealed partial class StudioWindow
 
         public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
 
-        public Task RefreshAsync() => Window.RefreshAfterStructureChangeAsync();
-
         public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )
         {
             if ( !choice.Import )

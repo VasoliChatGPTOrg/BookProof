@@ -807,7 +807,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( NavigationBook() );
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
+            studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             var pdf = SampleBytes( "source.pdf" );
             Pump( studio.LoadLivePdfAsync( pdf, "old-scan.pdf" ) );
             var ( buffer, other, draft ) = LeaveUnsavedDrafts( studio, "<!-- retain PDF draft -->" );

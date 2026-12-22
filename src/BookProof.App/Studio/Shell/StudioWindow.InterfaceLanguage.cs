@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
     private async Task AdoptWorkspaceAsync( StudioWindow predecessor, InterfaceLanguage language )
     {
         var project = predecessor.Session.Project;
-        var pdfSource = predecessor._scan.SourcePath;
+        var pdfSource = predecessor.PdfPages.Scan.SourcePath;
         await PresentWorkspaceAsync( () =>
             {
                 State = predecessor.State;
@@ -64,7 +64,7 @@ public sealed partial class StudioWindow
             },
             () => project.PdfContent.IsDefault
                 ? RefreshAfterStructureChangeAsync()
-                : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, sourcePath: pdfSource ),
+                : PdfPages.RestoreAsync( pdfSource ),
             UpdateFileCommands );
         GlobalStatus.Text = UiText.Format( UiText.InterfaceLanguageApplied, language );
         await WriteRecoveryVersionAsync();

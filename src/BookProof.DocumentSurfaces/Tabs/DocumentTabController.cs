@@ -8,7 +8,7 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Owns tab presentation, keyboard and pointer input, reordering and draft-safe close decisions.</summary>
 public sealed class DocumentTabController( IDocumentTabHost host )
 {
-    private bool CanChangeTabs => host is { FileWriteInProgress: false, Closing.Suppressed: false };
+    private bool CanChangeTabs => host is { Writing: false, Closing.Suppressed: false };
 
     private TabControl DocumentTabs => host.Tabs;
 

@@ -330,9 +330,6 @@
   <data name="OpenLocalSourceReference" xml:space="preserve">
     <value>Open local source reference</value>
   </data>
-  <data name="OpenPDF" xml:space="preserve">
-    <value>Open PDF</value>
-  </data>
   <data name="OpenStylesheet" xml:space="preserve">
     <value>Open stylesheet</value>
   </data>
@@ -350,9 +347,6 @@
   </data>
   <data name="PDFAlignment" xml:space="preserve">
     <value>PDF alignment</value>
-  </data>
-  <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
-    <value>PDF replaced · calibration reset for the new scan</value>
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>PDF zoom</value>
@@ -393,9 +387,6 @@
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>The recovery version could not be restored: {0}</value>
   </data>
-  <data name="RemoveAnchor" xml:space="preserve">
-    <value>Remove anchor</value>
-  </data>
   <data name="RemovePDFPageAnchor" xml:space="preserve">
     <value>Remove PDF page anchor</value>
   </data>
@@ -425,9 +416,6 @@
   </data>
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Replace source PDF</value>
-  </data>
-  <data name="ResetAnchors" xml:space="preserve">
-    <value>Reset anchors</value>
   </data>
   <data name="ResetPDFPageAnchors" xml:space="preserve">
     <value>Reset PDF page anchors</value>
@@ -500,9 +488,6 @@
   </data>
   <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
     <value>Set selected XHTML element language</value>
-  </data>
-  <data name="SetUpdateAnchor" xml:space="preserve">
-    <value>Set / update anchor</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Show and load at least two selected sources to synchronize.</value>
@@ -726,14 +711,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validation: {0}</value>
   </data>
-  <data name="VerifySelectedChange" xml:space="preserve">
-    <value>Verify selected change</value>
-  </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Wait for the current tool or document operation.</value>
-  </data>
-  <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
-    <value>Wait for the file write before replacing the source PDF.</value>
   </data>
   <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
     <value>Wait for the selected PDF page to render successfully.</value>
@@ -1520,12 +1499,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RemoveSourceTitle" xml:space="preserve">
     <value>Remove {0} from the project?</value>
-  </data>
-  <data name="RemovePdfConsequence" xml:space="preserve">
-    <value>The scan, its page calibration, rectangles and verifications leave the project and the comparison returns to two books. Both books and the PDF file on disk stay unchanged.</value>
-  </data>
-  <data name="PdfSourceRemoved" xml:space="preserve">
-    <value>Removed the scanned PDF from the project; save to keep the change.</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Select one or more changes in the Changes list; Ctrl or Shift adds to the selection.</value>

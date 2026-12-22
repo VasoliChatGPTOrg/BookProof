@@ -331,9 +331,6 @@
   <data name="OpenLocalSourceReference" xml:space="preserve">
     <value>Отвори локалну референцу извора</value>
   </data>
-  <data name="OpenPDF" xml:space="preserve">
-    <value>Отвори PDF</value>
-  </data>
   <data name="OpenStylesheet" xml:space="preserve">
     <value>Отвори стилски лист</value>
   </data>
@@ -351,9 +348,6 @@
   </data>
   <data name="PDFAlignment" xml:space="preserve">
     <value>PDF поравнање</value>
-  </data>
-  <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
-    <value>PDF је замењен · калибрација је враћена за нови скен</value>
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>Увећање PDF-а</value>
@@ -394,9 +388,6 @@
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>Верзију за опоравак није могуће вратити: {0}</value>
   </data>
-  <data name="RemoveAnchor" xml:space="preserve">
-    <value>Уклони сидро</value>
-  </data>
   <data name="RemovePDFPageAnchor" xml:space="preserve">
     <value>Уклони сидро PDF стране</value>
   </data>
@@ -426,9 +417,6 @@
   </data>
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Замени изворни PDF</value>
-  </data>
-  <data name="ResetAnchors" xml:space="preserve">
-    <value>Врати сидра на почетно</value>
   </data>
   <data name="ResetPDFPageAnchors" xml:space="preserve">
     <value>Врати сидра PDF страна на почетно</value>
@@ -501,9 +489,6 @@
   </data>
   <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
     <value>Постави језик изабраног XHTML елемента</value>
-  </data>
-  <data name="SetUpdateAnchor" xml:space="preserve">
-    <value>Постави / ажурирај сидро</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Прикажите и учитајте најмање два изабрана извора за синхронизацију.</value>
@@ -727,14 +712,8 @@
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Валидација: {0}</value>
   </data>
-  <data name="VerifySelectedChange" xml:space="preserve">
-    <value>Провери изабрану измену</value>
-  </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Сачекајте да се заврши тренутна операција алата или документа.</value>
-  </data>
-  <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
-    <value>Сачекајте упис датотеке пре замене изворног PDF-а.</value>
   </data>
   <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
     <value>Сачекајте да се изабрана PDF страна успешно исцрта.</value>
@@ -1521,12 +1500,6 @@
   </data>
   <data name="RemoveSourceTitle" xml:space="preserve">
     <value>Уклонити {0} из пројекта?</value>
-  </data>
-  <data name="RemovePdfConsequence" xml:space="preserve">
-    <value>Скен, калибрација страна, правоугаоници и провере напуштају пројекат, а поређење се враћа на две књиге. Обе књиге и PDF датотека на диску остају непромењени.</value>
-  </data>
-  <data name="PdfSourceRemoved" xml:space="preserve">
-    <value>Скенирани PDF је уклоњен из пројекта; сачувајте да бисте задржали промену.</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Изаберите једну или више промена на листи промена; Ctrl или Shift додаје избору.</value>

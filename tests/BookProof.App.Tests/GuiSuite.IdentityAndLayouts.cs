@@ -437,7 +437,7 @@ internal sealed partial class GuiSuite
             Check( ShownResource( Label( BookSide.Revision, "File" ) ) == "second.xhtml" && ShownResource( Label( BookSide.Original, "File" ) ) == "book.xhtml" );
             var buffer = AppendToDraft( studio, "second.xhtml", "<!-- roles retain draft -->" );
             var draft = buffer.Draft;
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
+            studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             var bytes = SampleBytes( "source.pdf" );
             Pump( studio.LoadLivePdfAsync( bytes, "identity-scan.pdf" ) );
             Execute( studio, "three-way" );
@@ -570,7 +570,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenBooks( NavigationBook(), NavigationBook() );
             var bytes = SampleBytes( "source.pdf" );
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
+            studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( bytes, "layout.pdf" ) );
             Execute( studio, "sync-manual", "layout-pdf" );
             Check( studio.State is { ThreeWay: true, InspectorHidden: true } );
@@ -594,7 +594,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
-            reopened.PdfRenderer = new PdfPageCache( reopened.Options.Pdf, ( _, p ) => PdfPng( 80 + p ) );
+            reopened.PdfPages.Renderer = new PdfPageCache( reopened.Options.Pdf, ( _, p ) => PdfPng( 80 + p ) );
             Pump( reopened.LoadProjectLiveAsync( path ) );
             Check( reopened.State is { ThreeWay: true, LayoutPresets.Count: 1, InspectorPinned: true, InspectorHidden: false } && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfContent.SequenceEqual( bytes ) );
             Execute( reopened, "layout-edit" );

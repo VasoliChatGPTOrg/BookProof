@@ -7,8 +7,8 @@ public interface IBookNavigationHost
 {
     EditingSession Session { get; }
     EventWork Events { get; }
-    bool IsClosed { get; }
-    bool IsRendering { get; }
+    bool Closed { get; }
+    bool Rendering { get; }
 
     T Named<T>( string name, T control ) where T : Control;
 

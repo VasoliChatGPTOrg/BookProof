@@ -10,12 +10,7 @@ public sealed partial class StudioWindow
         var menu = new ContextMenu();
         foreach ( var ( header, command ) in items )
         {
-            var item = new MenuItem
-            {
-                Header = header
-            };
-            Track( command, item );
-            menu.Items.Add( item );
+            menu.Items.Add( Buttons.CreateItem( command, header ) );
         }
         button.ContextMenu = menu;
         return button;

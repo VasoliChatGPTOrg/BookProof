@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         var buffer = ActiveBuffer;
         var scope = Session.BookFor( State.ActiveSide ) is { } book ? State.ScopeFor( State.ActiveSide, book ) : State.Scope;
         var text = PdfFocused
-            ? DocumentStatusText.Pdf( Session.Project, _scan.PageCount, State.PdfView.NightColors )
+            ? DocumentStatusText.Pdf( Session.Project, PdfPages.Scan.PageCount, State.PdfView.NightColors )
             : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
 
         var language = EffectiveLanguage( element );

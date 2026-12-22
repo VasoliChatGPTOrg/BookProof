@@ -57,7 +57,7 @@ public sealed partial class ProofingSettingsWorkflow
         }
         host.ClearQueue();
         host.Report( ProofingText.ProofingIgnoresRemoved );
-        host.Refresh();
+        host.UpdateContentCommands();
     }
 
     private async Task RevealIgnoredProofingSourceAsync( Book book, IgnoreEntry entry, Func<bool> current, CancellationToken ct )

@@ -178,7 +178,7 @@ internal sealed partial class GuiSuite
             using var runtime = ScriptedRuntime( analysis, TempDirectory );
             var studio = Track( new StudioWindow( runtime ) );
             Check( studio is { Width: 1250, MinWidth: 480, Options: { Timing.FindMilliseconds: 25, Pdf.CachedPages: 1 } } );
-            Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfRenderer, runtime.Pdf ) );
+            Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfPages.Renderer, runtime.Pdf ) );
             studio.Show();
             studio.CloseTestSession();
             try

@@ -4,22 +4,12 @@ namespace Vipl.BookProof.PdfEvidence;
 
 public sealed partial class PdfPagePresenter
 {
-    /// <summary>PDF page sizes are in points, 72 to the inch.</summary>
-    private const double PdfPointsPerInch = 72;
-
-    /// <summary>Each page's size at zoom 1, in the units of the rasters the page cache renders.</summary>
-    public IReadOnlyList<Size> PdfPageSizes( ImmutableArray<byte> pdf )
-    {
-        var scale = host.PreviewDpi / PdfPointsPerInch;
-        return [ .. PdfRasterizer.PageSizes( [ .. pdf ] ).Select( size => size * scale ) ];
-    }
-
     private ScrollViewer LivePdfContinuous()
     {
         DisplayedImage = null;
         _livePdfViewport = null;
         var view = Continuous = new PdfContinuousView( Scan.PageSizes, StudioLayout.Number( "PdfContinuous.PageGap" ), RenderContinuousPdfPageAsync );
-        host.RegisterCleanup( () =>
+        host.OnDetach( () =>
         {
             view.Dispose();
             if ( ReferenceEquals( Continuous, view ) )
@@ -37,14 +27,14 @@ public sealed partial class PdfPagePresenter
     private async Task<Bitmap?> RenderContinuousPdfPageAsync( int page, CancellationToken ct )
     {
         var pdf = Session.Project.PdfContent;
-        var png = await PdfRenderer.GetAsync( page ).WaitAsync( ct );
+        var png = await Renderer.GetAsync( page ).WaitAsync( ct );
         return await CreatePdfDisplayBitmapAsync( png, State.PdfView.NightColors, () => !ct.IsCancellationRequested && pdf == Session.Project.PdfContent, ct );
     }
 
     /// <summary>The reader scrolled another page under the reading line: it becomes the shown page and leads locked synchronization.</summary>
     private void ShowContinuousPdfPage( int page )
     {
-        if ( page == Session.Project.PdfPage || host.RestoringPdf.Suppressed )
+        if ( page == Session.Project.PdfPage || _restoring.Suppressed )
             return;
         Session.ShowPdfPage( page );
         Session.Touch();
@@ -62,7 +52,7 @@ public sealed partial class PdfPagePresenter
     /// <summary>Moves the continuous column to the shown page, as rendering one page does in the single-page view.</summary>
     private void ShowShownPageContinuously( PdfContinuousView view, int page )
     {
-        using ( host.RestoringPdf.Enter() )
+        using ( _restoring.Enter() )
         {
             var fraction = State.PdfView.Page == page ? State.PdfView.ViewportY : 0;
             State.PdfView.Page = page;
@@ -118,7 +108,7 @@ public sealed partial class PdfPagePresenter
         state.ViewportX = view.Viewport.Extent.Width > 0 ? Math.Clamp( view.Viewport.Offset.X / view.Viewport.Extent.Width, 0, 1 ) : 0;
     }
 
-    public async Task TogglePdfContinuousAsync()
+    private async Task TogglePdfContinuousAsync()
     {
         CapturePdfReading();
         State.PdfView.Continuous = !State.PdfView.Continuous;
@@ -133,7 +123,7 @@ public sealed partial class PdfPagePresenter
         host.ShowStatus( State.PdfView.Continuous ? PdfEvidenceText.PdfContinuousShown : PdfEvidenceText.PdfSinglePageShown );
     }
 
-    public void UpdatePdfContinuousControls()
+    private void UpdatePdfContinuousControls()
     {
         foreach ( var control in host.Commands.GetValueOrDefault( "pdf-continuous" ) ?? [] )
         {

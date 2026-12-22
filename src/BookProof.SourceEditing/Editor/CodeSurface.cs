@@ -12,7 +12,7 @@ public interface ICodeSurfaceHost
     bool Closed { get; }
     bool Writing { get; }
     bool Rendering { get; }
-    bool Restoring { get; }
+    SuppressionScope Restoring { get; }
 
     bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor );
 
@@ -252,7 +252,7 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
 
         void SelectionChanged( object? sender, EventArgs args )
         {
-            if ( syncing || host.Rendering || host.Restoring || !host.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
+            if ( syncing || host.Rendering || host.Restoring.Suppressed || !host.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
                 return;
             PublishSourceSelection();
         }

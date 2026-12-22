@@ -30,11 +30,7 @@ public sealed partial class StudioWindow
 
     private sealed class CodeSurfaceHost( StudioWindow window ) : FeatureHost( window ), ICodeSurfaceHost
     {
-        public bool Restoring => Window._restoringLocations.Suppressed;
-
         public bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => Window.Views.IsCurrent( buffer, editor );
-
-        public void OnDetach( Action cleanup ) => Window.Views.Register( cleanup );
 
         public Control ThemeHost => Window;
 

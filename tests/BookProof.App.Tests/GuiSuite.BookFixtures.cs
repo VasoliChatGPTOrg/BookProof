@@ -292,13 +292,19 @@ internal sealed partial class GuiSuite
     private static bool RevisionBookSelectionIs( StudioWindow studio, int start, int length ) =>
         studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == start && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == length;
 
-    /// <summary>Loads the sample scan under a name with the test page renderer, shows it in three-way comparison and activates it.</summary>
+    /// <summary>Loads the sample scan under a name with the test page renderer.</summary>
+    private void LoadSampleScan( StudioWindow studio, string name )
+    {
+        studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
+        Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), name ) );
+    }
+
+    /// <summary>Loads the sample scan under a name, shows it in three-way comparison and activates it.</summary>
     private void ShowSampleScanThreeWay( StudioWindow studio, string name )
     {
-        studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
-        Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), name ) );
+        LoadSampleScan( studio, name );
         Execute( studio, "three-way" );
-        studio.ActivatePdfSource();
+        studio.PdfPages.ActivatePdfSource();
     }
 
     /// <summary>The link book as the revision in Code, with the buffer of its document.</summary>

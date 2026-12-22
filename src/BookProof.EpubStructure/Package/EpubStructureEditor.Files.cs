@@ -23,7 +23,7 @@ public sealed partial class EpubStructureEditor<TOwner>
         {
             host.SelectDocument( path );
         }
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         if ( !ReferenceEquals( files, host.Files ) )
             return;
         host.Status = action switch
@@ -62,7 +62,7 @@ public sealed partial class EpubStructureEditor<TOwner>
         if ( await ApplyToFilesAsync( () => session.SplitDocumentAsync( path, target.Source, target.Caret, choice.Name, ct ) ) is not { } created )
             return;
         host.SelectDocument( created );
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = ControlsText.Format( EpubStructureText.SectionBreakInserted, path, created );
     }
 

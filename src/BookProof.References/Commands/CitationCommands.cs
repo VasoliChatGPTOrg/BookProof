@@ -57,7 +57,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
             return;
         if ( imported.Destination == ReferenceImportScope.Project )
         {
-            host.UpdateCommands();
+            host.UpdateContentCommands();
         }
         host.Report( ReferenceUiText.Format( ReferenceUiText.ReferenceImportCompleted, imported.Count ) );
     } );
@@ -101,7 +101,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
             return;
         if ( result.Changed )
         {
-            host.UpdateCommands();
+            host.UpdateContentCommands();
         }
         host.Report( result.Message );
     }
@@ -169,7 +169,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
             await host.RefreshAfterDraftEditAsync();
             if ( host.Closed || !ReferenceEquals( host.Session, session ) || !ReferenceEquals( session.Project.After, revision ) )
                 return null;
-            host.UpdateCommands();
+            host.UpdateContentCommands();
         }
         if ( result.Message is { } message )
         {
@@ -187,7 +187,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
         if ( message is null )
             return;
 
-        host.UpdateCommands();
+        host.UpdateContentCommands();
         host.Report( message );
     } );
 
@@ -205,7 +205,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
         if ( result.Applied )
         {
             await host.RefreshAfterDraftEditAsync();
-            host.UpdateCommands();
+            host.UpdateContentCommands();
         }
         if ( result.Message is { } message )
         {

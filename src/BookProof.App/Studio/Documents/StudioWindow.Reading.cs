@@ -13,8 +13,6 @@ public sealed partial class StudioWindow
     {
         public SuppressionScope Capturing => Window._capturingWorkspaceReading;
 
-        public SuppressionScope Restoring => Window._restoringLocations;
-
         public void CaptureCompanion() => Window.PdfPages.CapturePdfReading();
 
         public void RestoreCompanion() => Window.PdfPages.RestorePdfReading();

@@ -34,8 +34,6 @@ public sealed partial class StudioWindow
 
     private sealed class LinkedHost( StudioWindow window ) : FeatureHost( window ), ILinkedEditorHost
     {
-        public SuppressionScope Restoring => Window._restoringLocations;
-
         public bool ScrollBlocked => Window._capturingWorkspaceReading.Suppressed || Window._closed || Window.FileWriteInProgress || Window.PdfFocused ||
             !Window.SelectedChangeTask.IsCompleted && Window.ChangeNavigation.IsRunning;
 
@@ -48,8 +46,6 @@ public sealed partial class StudioWindow
         public void Restore( TextEditor editor, int anchor, int active ) => new SourceSelection( anchor, active ).Restore( editor );
 
         public void Reveal( TextEditor editor ) => Window.CodeView.Tools.GetValueOrDefault( editor )?.Features.Reveal( editor.SelectionStart, editor.SelectionLength );
-
-        public void Layout() => Window.UpdateLayout();
 
         public void RefreshSelection()
         {

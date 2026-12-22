@@ -9,7 +9,7 @@ public interface IChangeNavigationHost
     EditingSession Session { get; }
     TextChange? Focus { get; }
     Comparison? Comparison { get; }
-    SyncPanes Active { get; }
+    SyncPanes ActiveSyncPane { get; }
     SyncPanes Visible { get; }
     Control Editor { get; }
     int Delay { get; }
@@ -29,7 +29,7 @@ public interface IChangeNavigationHost
 
     void SelectionChanged( DocumentLocation location );
 
-    void Layout();
+    void UpdateLayout();
 
     void Report( string message );
 
@@ -83,14 +83,14 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
             await Task.Delay( host.Delay, ct );
             if ( !ReferenceEquals( session, host.Session ) )
                 return;
-            var leader = host.Active;
+            var leader = host.ActiveSyncPane;
             var visible = host.Visible;
             var ( targets, linked ) = Targets( session.Workspace, leader, visible );
             var map = await host.MapAsync( ct );
             ct.ThrowIfCancellationRequested();
             // A reflow can replace the comparison while the same change stays selected.
             if ( !ReferenceEquals( session, host.Session ) || host.Focus is not { } selected || selected.Fingerprint != change.Fingerprint ||
-                host.Comparison is not { } comparison || leader != host.Active || ( targets, linked ) != Targets( session.Workspace, leader, host.Visible ) )
+                host.Comparison is not { } comparison || leader != host.ActiveSyncPane || ( targets, linked ) != Targets( session.Workspace, leader, host.Visible ) )
                 return;
             change = selected;
             var messages = new List<string>();
@@ -113,7 +113,7 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
                             messages.Add( message );
                         }
                     }
-                    host.Layout();
+                    host.UpdateLayout();
                 }
             }
             if ( targets.HasFlag( SyncPanes.Pdf ) && !host.Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )

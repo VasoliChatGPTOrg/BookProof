@@ -34,7 +34,6 @@ public sealed partial class StudioWindow
         StyleInspector.Attach();
         AttachFindActions();
         AttachZoomActions();
-        AttachPdfAlignmentActions();
         SearchShortcuts.Attach( this, TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ), key => _commandRouter.Shortcut( key ), StartCommand );
         AttachDocumentTabActions();
         AttachRibbonActions();
@@ -85,7 +84,7 @@ public sealed partial class StudioWindow
             CancelSourceWork();
             DisposeSynchronization();
             CleanupLiveViews();
-            DisposeLivePdf();
+            PdfPages.Retire( _handedOver );
             _printing?.Cancel();
             // A successor window shows the same comparison; it clears it when it closes.
             if ( !_handedOver )
@@ -138,7 +137,7 @@ public sealed partial class StudioWindow
         RegisterPasteCommands();
         RegisterHistoryCommands();
         RegisterWorkspaceCommands();
-        RegisterPdfCommands();
+        PdfPages.RegisterCommands( _commandRouter, UiText.Lookup );
         RegisterDocumentViewCommands();
         RegisterComparisonCommands();
         RegisterStyleCommands();
@@ -210,7 +209,7 @@ public sealed partial class StudioWindow
     {
         await LoadBookAsync( BookSide.Original, await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ) );
         await LoadBookAsync( BookSide.Revision, await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ) );
-        await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
+        await PdfPages.OpenAsync( [ .. BundledAssets.Sample( "source.pdf" ) ], "source.pdf", markDirty: false );
         SetWorkMode( WorkMode.Edit );
         Session.MarkSaved();
         await RefreshAfterStructureChangeAsync();

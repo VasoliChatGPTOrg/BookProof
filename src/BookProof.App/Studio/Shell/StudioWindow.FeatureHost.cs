@@ -26,19 +26,23 @@ public sealed partial class StudioWindow
 
         public Comparison? Comparison => Window.LiveComparison;
 
-        public int PageCount => Window._scan.PageCount;
+        public int PageCount => Window.PdfPages.Scan.PageCount;
 
         public bool Closed => Window._closed;
 
         public bool Rendering => Window._rendering.Suppressed;
 
+        public SuppressionScope Restoring => Window._restoringLocations;
+
         public bool Writing => Window.FileWriteInProgress;
 
         public bool PdfFocused => Window.PdfFocused;
 
+        public SyncPanes ActiveSyncPane => Window.ActiveSyncPane;
+
         public IReadOnlyDictionary<string, List<Control>> Commands => Window.Commands;
 
-        public Button Command( string id, string label, string icon ) => Window.Cmd( id, label, icon );
+        public Button Command( string id, string label, string? icon = null ) => Window.Cmd( id, label, icon );
 
         public void Track( string id, Control control ) => Window.Track( id, control );
 
@@ -70,9 +74,15 @@ public sealed partial class StudioWindow
 
         public void UpdateDocumentStatus() => Window.UpdateDocumentStatus();
 
+        public void UpdateContentCommands() => Window.UpdateContentCommands();
+
         public void UpdateLayout() => Window.UpdateLayout();
 
+        public void OnDetach( Action cleanup ) => Window.Views.Register( cleanup );
+
         public void ActivateBookSource( BookSide side, string path ) => Window.ActivateBookSource( side, path );
+
+        public void CaptureReading() => Window.CaptureWorkspaceReading();
 
         public void CancelChangeNavigation() => Window.CancelChangeNavigation();
 

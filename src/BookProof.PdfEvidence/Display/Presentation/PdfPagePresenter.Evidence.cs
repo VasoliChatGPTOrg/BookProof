@@ -6,7 +6,29 @@ namespace Vipl.BookProof.PdfEvidence;
 
 public sealed partial class PdfPagePresenter
 {
-    public bool PdfPageReady() => Scan is { Rendering: false, RenderError: null, Raster: not null, Identity: not null }
+    /// <summary>The preview of the displayed page in the window's inspector.</summary>
+    public PdfInspectorPanel Inspector => field ??= CreateInspector();
+
+    private PdfInspectorPanel CreateInspector()
+    {
+        PdfInspectorPanel inspector = new( names,
+            PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
+            PdfIconButton( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
+            host.Command( "pdf-retry", PdfEvidenceText.RetryPage, "redo" ),
+            host.Command( "open-pdf", PdfEvidenceText.OpenPDF, "pdf-source" ),
+            host.ThreeWayCommand() );
+        inspector.Image.Bind( PdfReferenceImage.RegionBrushProperty, host.Theme.GetResourceObservable( "Studio.Accent" ) );
+        inspector.Root.PropertyChanged += ( _, e ) =>
+        {
+            if ( e.Property == Expander.IsExpandedProperty )
+            {
+                UpdatePdfInspector();
+            }
+        };
+        return inspector;
+    }
+
+    private bool PdfPageReady() => Scan is { Rendering: false, RenderError: null, Raster: not null, Identity: not null }
         && Scan.RenderedPage == Session.Project.PdfPage;
 
     private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
@@ -50,9 +72,9 @@ public sealed partial class PdfPagePresenter
         Describe( image, help, help );
     }
 
-    public async Task EditPdfRegionAsync( bool clear )
+    private async Task EditPdfRegionAsync( bool clear )
     {
-        host.ActivatePdfSource();
+        ActivatePdfSource();
         var session = host.Evidence;
         var bytes = Session.Project.PdfContent;
         var hash = Scan.Identity!;
@@ -79,7 +101,7 @@ public sealed partial class PdfPagePresenter
         host.ShowStatus( PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded );
     }
 
-    public PdfVerification? VerificationContext( int page )
+    private PdfVerification? VerificationContext( int page )
     {
         var change = host.Change;
         var comparison = host.Comparison;
@@ -107,6 +129,7 @@ public sealed partial class PdfPagePresenter
             comparison.Options.Scope );
     }
 
+    /// <summary>The manual verification of the selected change that its present page, mapping and rectangle still support.</summary>
     public PdfVerification? CurrentPdfVerification()
     {
         return host.Change is null
@@ -140,7 +163,7 @@ public sealed partial class PdfPagePresenter
         }
     }
 
-    public void VerifySelectedChange()
+    private void VerifySelectedChange()
     {
         TogglePdfVerification();
         host.UpdateSelectedChangeDetails();
@@ -159,34 +182,34 @@ public sealed partial class PdfPagePresenter
         host.ShowStatus( ControlsText.Format( PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage, host.Change!.Number, context.Page ) );
     }
 
-    public void UpdatePdfInspector()
+    private void UpdatePdfInspector()
     {
-        var loaded = !host.Retired && !Session.Project.PdfContent.IsDefault && Scan.PageCount > 0;
+        var loaded = !_retired && !Session.Project.PdfContent.IsDefault && Scan.PageCount > 0;
         var ready = loaded && Scan is { Rendering: false, RenderError: null, Raster: not null } && Scan.RenderedPage == Session.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
-        var visible = ready && host.Inspector.Root.IsExpanded;
-        host.Inspector.Image.Source = visible ? Scan.Raster : null;
-        host.Inspector.Image.IsVisible = visible;
-        host.Inspector.Preview.IsVisible = visible;
+        var visible = ready && Inspector.Root.IsExpanded;
+        Inspector.Image.Source = visible ? Scan.Raster : null;
+        Inspector.Image.IsVisible = visible;
+        Inspector.Preview.IsVisible = visible;
         if ( visible )
         {
-            host.Inspector.Image.Width = Scan.Raster!.Size.Width;
-            host.Inspector.Image.Height = Scan.Raster.Size.Height;
+            Inspector.Image.Width = Scan.Raster!.Size.Width;
+            Inspector.Image.Height = Scan.Raster.Size.Height;
         }
-        host.Inspector.Image.Region = visible ? DisplayedPdfRegion : null;
+        Inspector.Image.Region = visible ? DisplayedPdfRegion : null;
         var appearance = State.PdfView.NightColors ? PdfEvidenceText.PdfNightColors : PdfEvidenceText.PdfOriginalColors;
         var status = !loaded ? PdfEvidenceText.PdfInspectorEmpty :
             Scan.Rendering ? ControlsText.Format( PdfEvidenceText.RenderingPDFPage, Session.Project.PdfPage ) : Scan.RenderError ?? ControlsText.Format( PdfEvidenceText.PdfInspectorStatus, Session.Project.PdfName, Session.Project.PdfPage, Scan.PageCount, appearance );
-        host.Inspector.Status.Text = status;
-        Describe( host.Inspector.Status, status );
-        var help = loaded ? ControlsText.Format( PdfEvidenceText.PdfInspectorHelp, Session.Project.PdfPage, Scan.PageCount, appearance ) + ( host.Inspector.Image.Region is null ? PdfEvidenceText.PdfInspectorNoRegion : PdfEvidenceText.PdfInspectorRegion ) : PdfEvidenceText.PdfInspectorUnavailable;
-        Describe( host.Inspector.Image, help, help );
-        host.Inspector.Previous.IsEnabled = loaded && Session.Project.PdfPage > 1;
-        host.Inspector.Next.IsEnabled = loaded && Session.Project.PdfPage < Scan.PageCount;
-        host.Inspector.Retry.IsVisible = loaded && Scan.RenderError is not null;
+        Inspector.Status.Text = status;
+        Describe( Inspector.Status, status );
+        var help = loaded ? ControlsText.Format( PdfEvidenceText.PdfInspectorHelp, Session.Project.PdfPage, Scan.PageCount, appearance ) + ( Inspector.Image.Region is null ? PdfEvidenceText.PdfInspectorNoRegion : PdfEvidenceText.PdfInspectorRegion ) : PdfEvidenceText.PdfInspectorUnavailable;
+        Describe( Inspector.Image, help, help );
+        Inspector.Previous.IsEnabled = loaded && Session.Project.PdfPage > 1;
+        Inspector.Next.IsEnabled = loaded && Session.Project.PdfPage < Scan.PageCount;
+        Inspector.Retry.IsVisible = loaded && Scan.RenderError is not null;
     }
 
-    public async Task TogglePdfNightColorsAsync()
+    private async Task TogglePdfNightColorsAsync()
     {
         if ( Session.Project.PdfContent.IsDefault )
         {
@@ -202,7 +225,7 @@ public sealed partial class PdfPagePresenter
         host.ShowStatus( State.PdfView.NightColors ? PdfEvidenceText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : PdfEvidenceText.PDFOriginalColorsRestoredOriginalPDFUnchanged );
     }
 
-    public void UpdatePdfAppearanceControls()
+    private void UpdatePdfAppearanceControls()
     {
         foreach ( var item in ( host.Commands.GetValueOrDefault( "pdf-night-colors" ) ?? [] ).OfType<MenuItem>() )
         {

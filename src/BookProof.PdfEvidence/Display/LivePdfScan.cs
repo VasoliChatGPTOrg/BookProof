@@ -9,9 +9,11 @@ namespace Vipl.BookProof.PdfEvidence;
 /// </summary>
 public sealed class LivePdfScan : IDisposable
 {
-    public int PageCount { get; private set; }
+    private PdfSourceInfo? _source;
 
-    public string? Identity { get; private set; }
+    public int PageCount => PageSizes.Length;
+
+    public string? Identity => _source?.Identity;
 
     public string? SourcePath { get; set; }
 
@@ -24,14 +26,12 @@ public sealed class LivePdfScan : IDisposable
     public Bitmap? Raster { get; private set; }
 
     /// <summary>Each page's size at zoom 1, in the units of its rendered raster.</summary>
-    public IReadOnlyList<Size> PageSizes { get; private set; } = [];
+    public ImmutableArray<Size> PageSizes => _source?.PageSizes ?? [];
 
-    public void Bind( int pageCount, string identity, string? sourcePath, IReadOnlyList<Size> pageSizes )
+    public void Bind( PdfSourceInfo source, string? sourcePath )
     {
-        PageCount = pageCount;
-        Identity = identity;
+        _source = source;
         SourcePath = sourcePath;
-        PageSizes = pageSizes;
     }
 
     public void BeginRender()
@@ -60,10 +60,8 @@ public sealed class LivePdfScan : IDisposable
     /// <summary>Forgets the scan identity, page count and render state; the raster is released separately after the view detaches it.</summary>
     public void Clear()
     {
-        PageSizes = [];
-        Identity = null;
+        _source = null;
         RenderedPage = 0;
-        PageCount = 0;
         Rendering = false;
         RenderError = null;
     }

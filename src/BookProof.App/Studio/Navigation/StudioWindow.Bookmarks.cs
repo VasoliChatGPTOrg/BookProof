@@ -34,8 +34,6 @@ public sealed partial class StudioWindow
 
         public bool HasEditor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path );
 
-        public void UpdateContentCommands() => Window.UpdateContentCommands();
-
         public Task<string?> RenameAsync( BookBookmark bookmark ) => Window.Dialogs.BookmarkNameAsync( Window, bookmark );
 
         public Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>

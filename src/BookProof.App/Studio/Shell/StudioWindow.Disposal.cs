@@ -24,7 +24,6 @@ public sealed partial class StudioWindow : IDisposable
         _browserPrintFile?.Dispose();
         _inputReplacement.Dispose();
         _liveProofing.Dispose();
-        _pdfDisplayOperation.Dispose();
         _reviewRefresh.Dispose();
         _sourceEdits.Dispose();
         _sourceCompletion.Dispose();
@@ -34,8 +33,6 @@ public sealed partial class StudioWindow : IDisposable
         _sourceWork.Dispose();
         _owned.Dispose();
         _recovery?.Dispose();
-        _pdfDisplayGate.Dispose();
-        _scan.Dispose();
         Announcer.Dispose();
         if ( !_handedOver )
         {

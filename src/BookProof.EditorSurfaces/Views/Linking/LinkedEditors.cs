@@ -17,7 +17,7 @@ public interface ILinkedEditorHost
 
     void Reveal( TextEditor editor );
 
-    void Layout();
+    void UpdateLayout();
 
     void RefreshSelection();
 
