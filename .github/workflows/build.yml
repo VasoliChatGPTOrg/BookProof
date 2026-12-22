@@ -644,7 +644,6 @@ jobs:
             require('node:fs').writeFileSync('module-evidence.json', JSON.stringify(evidence));
       - name: Review a sample of impact decisions
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
-        continue-on-error: true
         uses: actions/github-script@v9
         with:
           script: |
