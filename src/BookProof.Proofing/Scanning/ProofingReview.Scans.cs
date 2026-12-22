@@ -2,13 +2,16 @@ namespace Vipl.BookProof.Proofing;
 
 public sealed partial class ProofingReview
 {
-    public async Task RunAsync( ProofingScope request, ProofingSettings settings, Func<bool> current, CancellationToken ct )
+    public async Task CheckAsync( string command, LatestOperation.Ticket work )
     {
+        if ( CaptureScope( command ) is not { } request )
+            return;
+        var settings = ProofingScanCommands.Settings( command, request.Session.Workspace.Proofing );
         var run = registry.Begin( FindingSource.Proofing, request.Input );
         try
         {
-            var result = await ScanProofingAsync( request, settings, ct );
-            if ( result is not { } completed || !current() )
+            var result = await ScanProofingAsync( request, settings, work.Token );
+            if ( result is not { } completed || !IsCurrent( request, work ) )
                 return;
 
             if ( Results.Publish( run, request, settings, completed.Findings, providers: completed.Providers ) )
@@ -101,17 +104,47 @@ public sealed partial class ProofingReview
         }
     }
 
-    public async Task<DocumentLocation?> ReviewOcrAsync( ProofingScope request, Func<bool> current, CancellationToken ct )
+    public async Task ReviewOcrAsync( LatestOperation.Ticket work )
     {
+        if ( CaptureScope( ProofingScanCommands.Ocr ) is not { } request )
+            return;
         var disabled = request.Session.Workspace.DisabledProofingRules.ToArray();
         var excluded = request.Session.Workspace.DisabledProofingLanguages.ToArray();
         var scan = request.Scan;
-        var findings = await Task.Run( () => scan.InspectOcr( disabled, excluded, ct ), ct );
-        if ( !current() )
-            return null;
+        var findings = await Task.Run( () => scan.InspectOcr( disabled, excluded, work.Token ), work.Token );
+        if ( !IsCurrent( request, work ) )
+            return;
         var dialog = new OcrFindingsDialog( request.Label, findings );
-        if ( await host.ShowAsync<DocumentLocation?>( dialog ) is not { } target || !current() )
-            return null;
-        return target;
+        if ( await host.ShowAsync<DocumentLocation?>( dialog ) is { } target && IsCurrent( request, work ) )
+        {
+            await host.RevealAsync( target );
+        }
     }
+
+    public async Task CleanUpLigaturesAsync( LatestOperation.Ticket work )
+    {
+        if ( CaptureScope( ProofingScanCommands.Ligatures ) is not { } request )
+            return;
+        var scan = request.Scan;
+        var previews = await Task.Run( () => scan.PreviewLigatures( work.Token ), work.Token );
+        if ( !IsCurrent( request, work ) )
+            return;
+        var dialog = new ScopedLigaturesDialog( request.Label, previews );
+        if ( await host.ShowAsync<SourceFileTransformation[]?>( dialog ) is not { Length: > 0 } accepted )
+            return;
+        if ( !IsCurrent( request, work ) )
+        {
+            host.Report( ControlsText.TypographyContextChanged );
+            return;
+        }
+        await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );
+        await host.RefreshAfterDraftEditAsync();
+        host.Report( ControlsText.Format( ControlsText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) ) );
+    }
+
+    private ProofingScope? CaptureScope( string command ) =>
+        host.Refused( command ) || host.Current is not { } session ? null : scopes.Capture( session, host.CaptureSelection, host.ReadRevision );
+
+    private bool IsCurrent( ProofingScope request, LatestOperation.Ticket work ) =>
+        work.IsCurrent && host.Current is { } session && scopes.IsCurrent( request, session, host.EditingUnavailable );
 }

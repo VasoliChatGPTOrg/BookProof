@@ -8,64 +8,24 @@ public sealed partial class StudioWindow
     {
         DraftCommands drafts = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules,
             () => PdfFocused, ContentEditingUnavailable, UiText.Lookup );
-        drafts.Register( _commandRouter, new( ShowPendingDraftsAsync, ApplySelectedSourceDraftsAsync, ApplySourceDraftsAsync,
-            RefreshAfterStructureChangeAsync, UndoOrRedoAsync ) );
+        PendingDraftActions pending = new( new PendingDraftHost( this ) );
+        drafts.Register( _commandRouter, new( pending.ReviewAsync, ApplySelectedAsync, pending.ApplyAllAsync, RefreshAfterStructureChangeAsync, UndoOrRedoAsync ) );
+        return;
+
+        Task ApplySelectedAsync() => ContentEdits.RunDialogAsync( DraftCommands.Selected,
+            ( context, work ) => pending.ApplySelectedAsync( context.Selection.Source.Buffer.Path, () => work.IsCurrent && ContentEdits.IsCurrent( context ), work.Token ) );
     }
 
-    private Task ApplySelectedSourceDraftsAsync() => ContentEdits.RunDialogAsync( DraftCommands.Selected,
-        async ( context, work ) =>
+    private sealed class PendingDraftHost( StudioWindow window ) : FeatureHost( window ), IPendingDraftHost
     {
-        var input = context.Selection;
-        var dialog = new DialogViewWindow( new PendingDraftsDialog( Session.CaptureChanges(), input.Source.Buffer.Path, selectSubset: true ) );
-        if ( await dialog.ShowDialog<PendingDraftChoice?>( this ) is not { SelectedPaths: { Count: > 0 } selected } )
-            return;
-        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) || CommandUnavailable( DraftCommands.Selected ) is not null )
-        {
-            GlobalStatus.Text = UiText.PendingDraftListChanged;
-            return;
-        }
-        await Session.ApplySelectedDraftsAsync( selected, work.Token );
-        await RefreshAfterDraftEditAsync();
-    } );
+        public Task<PendingDraftChoice?> PendingDraftsAsync( PendingChanges changes, string? activePath ) => Window.Dialogs.PendingDraftsAsync( Window, changes, activePath );
 
-    private async Task ShowPendingDraftsAsync()
-    {
-        if ( CommandRefused( DraftCommands.Pending ) )
-            return;
-        var session = Session;
-        var version = session.ChangeVersion;
-        var choice = await Dialogs.PendingDraftsAsync( this, session.CaptureChanges(), State.ActivePath );
-        if ( choice is null )
-            return;
-        if ( _closed || !ReferenceEquals( Session, session ) || version != session.ChangeVersion )
+        public Task OpenDraftAsync( SourceBuffer draft )
         {
-            GlobalStatus.Text = UiText.PendingDraftListChanged;
-            return;
+            if ( draft.Diagnostic is { } diagnostic )
+                return Window.NavigateSourceDiagnosticAsync( new( draft, draft.Draft, diagnostic, draft.Modified ) );
+            ActivateBookSource( BookSide.Revision, draft.Path );
+            return Window.SetActiveEditorAsync( EditorView.Code );
         }
-        if ( choice.Action == PendingDraftAction.ApplyAll )
-        {
-            if ( !CommandRefused( FileCommandRules.Apply ) )
-            {
-                await ApplySourceDraftsAsync();
-            }
-            return;
-        }
-        if ( choice.Path is not { } path || Session.FindBuffer( BookSide.Revision, path ) is not { Modified: true } buffer )
-            return;
-        if ( buffer.Diagnostic is { } diagnostic )
-        {
-            await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
-        }
-        else
-        {
-            ActivateBookSource( BookSide.Revision, path );
-            await SetActiveEditorAsync( EditorView.Code );
-        }
-    }
-
-    private async Task ApplySourceDraftsAsync()
-    {
-        await Session.ApplyDraftsAsync();
-        await RefreshAfterStructureChangeAsync();
     }
 }

@@ -1,4 +1,10 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Notes;
+using Vipl.BookProof.Notes.Localization;
+using Vipl.BookProof.RichContent.Localization;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.RichContent.Tests;
@@ -33,6 +39,54 @@ public sealed partial class RichContentSuite
         }
 
         Assert.True( await router.ExecuteAsync( "footnote-remove" ) is null && last() == "remove" );
+    }
+
+    // #340 (95955eae4) and #581. The preview reads the committed revision. A book without numbered notes asks nothing, an answer for another
+    // revision or another session is refused, and the accepted numbers are one Undo step.
+    [ Fact( DisplayName = "Renumbering asks with the proposed labels, commits them once and refuses an answer for a changed book" ) ]
+    public async Task RenumbersAfterReview()
+    {
+        var refreshed = 0;
+        var active = true;
+        var ( plain, _ ) = await OpenChapterAsync( "<p>No notes</p>" );
+        Assert.Equal( NotesErrors.NoNumberedFootnotes, await ApparatusEdits.RenumberAsync( plain, () => true, _ => throw new InvalidOperationException(), Refresh ) );
+
+        var ( session, _ ) = await OpenChapterAsync( "<p xmlns:epub='http://www.idpf.org/2007/ops'>A<a id='r1' epub:type='noteref' href='#n1'>4</a></p>"
+            + "<aside xmlns:epub='http://www.idpf.org/2007/ops' id='n1' epub:type='footnote'><p>One</p><a epub:type='backlink' href='#r1'>4</a></aside>" );
+        var source = session.Project.After!.GetDocumentSource( Chapter );
+        Assert.Null( await Renumber( _ => null ) );
+        Assert.Equal( RichContentText.FootnoteEditContextChanged, await Renumber( _ =>
+        {
+            active = false;
+            return [];
+        } ) );
+        active = true;
+        Assert.Equal( RichContentText.FootnoteEditContextChanged, await Renumber( _ =>
+        {
+            session.Touch();
+            return [];
+        } ) );
+        Assert.True( refreshed == 0 && !session.CanUndo );
+
+        Assert.Equal( ControlsText.Format( RichContentText.FootnotesRenumbered, 1 ),
+            await Renumber( preview =>
+        {
+            Assert.True( preview is { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
+            return [];
+        } ) );
+        Assert.Equal( source.Replace( ">4</a>", ">1</a>", StringComparison.Ordinal ), session.Project.After!.GetDocumentSource( Chapter ) );
+        Assert.Equal( 1, refreshed );
+        await CheckOnlyEditUndoneAsync( session, Chapter, source, TestContext.Current.CancellationToken );
+        return;
+
+        Task<string?> Renumber( Func<FootnoteNumberingPreview, ImmutableHashSet<string>?> answer ) =>
+            ApparatusEdits.RenumberAsync( session, () => active, preview => Task.FromResult( answer( preview( ImmutableHashSet<string>.Empty ) ) ), Refresh );
+
+        Task Refresh()
+        {
+            refreshed ++;
+            return Task.CompletedTask;
+        }
     }
 
     /// <summary>A router for handler tests with actions that record the name they were created with.</summary>

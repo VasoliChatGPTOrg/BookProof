@@ -814,9 +814,6 @@
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>Ознаке само за приказ: · размак, → табулатор, ° нерастављиви размак, ¬ меки прелом речи, ↵ прелом реда, ¶ крај пасуса. Копирање и извоз задржавају изворни текст.</value>
   </data>
-  <data name="PendingDraftListChanged" xml:space="preserve">
-    <value>Нацрти су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
-  </data>
   <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
     <value>Отворите EPUB ревизију да бисте уредили метаподатке пакета.</value>
   </data>
@@ -828,21 +825,6 @@
   </data>
   <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
     <value>Уреди атрибуте изабраног елемента</value>
-  </data>
-  <data name="AttributesContextChanged" xml:space="preserve">
-    <value>Избор се променио пре него што су атрибути примењени.</value>
-  </data>
-  <data name="AttributesUnchanged" xml:space="preserve">
-    <value>Атрибути нису промењени.</value>
-  </data>
-  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
-    <value>Атрибути нису могли да се промене: {0}</value>
-  </data>
-  <data name="AttributesChanged" xml:space="preserve">
-    <value>Атрибути су промењени, заједно са свим референцама на преименовани ID. Опозови поништава измену.</value>
-  </data>
-  <data name="NewDocumentTitle" xml:space="preserve">
-    <value>Нови документ</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Додај документ после изабраног</value>
@@ -864,21 +846,6 @@
   </data>
   <data name="SelectARevisionFileInBook" xml:space="preserve">
     <value>Прво изаберите датотеку ревизије у панелу Књига.</value>
-  </data>
-  <data name="DocumentAdded" xml:space="preserve">
-    <value>Додат је {0}. Опозови га поново уклања.</value>
-  </data>
-  <data name="FileRenamed" xml:space="preserve">
-    <value>{0} је преименован у {1} заједно са свим везама ка њему. Опозови враћа старо име.</value>
-  </data>
-  <data name="FileRemoved" xml:space="preserve">
-    <value>Уклоњен је {0} заједно са ставком манифеста. Опозови га враћа.</value>
-  </data>
-  <data name="DocumentMoved" xml:space="preserve">
-    <value>{0} је померен у редоследу читања. Опозови га враћа.</value>
-  </data>
-  <data name="FileOperationFailed" xml:space="preserve">
-    <value>Операција над датотеком није примењена: {0}</value>
   </data>
   <data name="CompareXhtmlAndCssSources" xml:space="preserve">
     <value>Упореди XHTML и CSS изворни код</value>
@@ -1189,20 +1156,11 @@
   <data name="RibbonChecks" xml:space="preserve">
     <value>Провере</value>
   </data>
-  <data name="RibbonExcludeSelectionFromProofing" xml:space="preserve">
-    <value>Изузми избор из провере</value>
-  </data>
   <data name="RibbonSelectionLanguage" xml:space="preserve">
     <value>Језик избора</value>
   </data>
   <data name="RibbonAddWord" xml:space="preserve">
     <value>Додај реч</value>
-  </data>
-  <data name="RibbonIgnoreOnce" xml:space="preserve">
-    <value>Занемари једном</value>
-  </data>
-  <data name="RibbonIgnoreAll" xml:space="preserve">
-    <value>Занемари све</value>
   </data>
   <data name="RibbonIgnore" xml:space="preserve">
     <value>Занемари</value>
@@ -1486,9 +1444,6 @@
   <data name="RibbonEditReference" xml:space="preserve">
     <value>Уреди референцу</value>
   </data>
-  <data name="RibbonRemoveFootnote" xml:space="preserve">
-    <value>Уклони фусноту</value>
-  </data>
   <data name="RibbonEditLink" xml:space="preserve">
     <value>Уреди везу</value>
   </data>
@@ -1606,15 +1561,6 @@
   <data name="PdfPageLabelAmbiguous" xml:space="preserve">
     <value>Више штампаних ознака одговара PDF страни {0}; изаберите ознаку у уређивачу маркера.</value>
   </data>
-  <data name="SectionBreakHeading" xml:space="preserve">
-    <value>Подели {0} на месту курсора у нови документ</value>
-  </data>
-  <data name="SectionBreakTargetChanged" xml:space="preserve">
-    <value>Извор или курсор су се променили док је нови документ именован; ништа није подељено.</value>
-  </data>
-  <data name="SectionBreakInserted" xml:space="preserve">
-    <value>Документ {0} је подељен; остатак се наставља у {1}, одмах после њега, а везе ка помереним ID-овима га прате.</value>
-  </data>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Промена {0} је прескочена; остаје непрегледана, а књиге су непромењене.</value>
   </data>
@@ -1644,45 +1590,6 @@
   </data>
   <data name="ReviewReportExported" xml:space="preserve">
     <value>Извештај о прегледу је извезен: {0} разлика ({1} нерешених, {2} прегледаних, {3} прескочених, {4} враћених).</value>
-  </data>
-  <data name="FootnoteRemoved" xml:space="preserve">
-    <value>Референца фусноте је уклоњена.</value>
-  </data>
-  <data name="LanguageInventoryChanged" xml:space="preserve">
-    <value>Књига је измењена. Поново отворите попис језика за навигацију.</value>
-  </data>
-  <data name="FootnotesRenumbered" xml:space="preserve">
-    <value>Фусноте су пренумерисане у документима: {0}.</value>
-  </data>
-  <data name="DetectedLanguageApplied" xml:space="preserve">
-    <value>Језик је уписан за означени опсег.</value>
-  </data>
-  <data name="SelectProofingIssueFirst" xml:space="preserve">
-    <value>Прво изаберите налаз провере.</value>
-  </data>
-  <data name="ProofingFindingResolved" xml:space="preserve">
-    <value>Овај налаз је већ прихваћен или занемарен.</value>
-  </data>
-  <data name="ProofingReadOnlyPane" xml:space="preserve">
-    <value>Оригинал и PDF су само за читање. Идите на налаз у ревизији да бисте га исправили или занемарили.</value>
-  </data>
-  <data name="ProofingExcludeRange" xml:space="preserve">
-    <value>Изузми овај опсег из провера</value>
-  </data>
-  <data name="ProofingRestoreRange" xml:space="preserve">
-    <value>Врати наслеђену проверу</value>
-  </data>
-  <data name="ProofingRangeExcluded" xml:space="preserve">
-    <value>Овај опсег је изузет из провере у овом пројекту.</value>
-  </data>
-  <data name="ProofingRangeRestored" xml:space="preserve">
-    <value>Овај опсег поново користи наслеђену проверу.</value>
-  </data>
-  <data name="LiveProofingInvalidDraft" xml:space="preserve">
-    <value>Провера уживо је паузирана јер нацрт није исправан.</value>
-  </data>
-  <data name="LiveProofingWaiting" xml:space="preserve">
-    <value>Чека се исправан текст ревизије за проверу.</value>
   </data>
   <data name="DesignParagraphBreakInserted" xml:space="preserve">
     <value>Уметнут је прелом пасуса.</value>

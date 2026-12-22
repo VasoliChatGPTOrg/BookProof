@@ -1,6 +1,9 @@
 namespace Vipl.BookProof.Proofing;
 
-public delegate Task ProofingTermAction( string source, int anchor, int active, string? fallback, Func<bool> current, CancellationToken token );
+/// <summary>The selected text of a revision document. The book's language applies where the text declares none.</summary>
+public sealed record ProofingTarget( string Path, string Text, int Anchor, int Active, string? BookLanguage );
+
+public delegate Task ProofingSelectionAction( ProofingTarget target, Func<bool> current, CancellationToken token );
 
 /// <summary>Window lifetime, live sources and platform services for the proofing editors.</summary>
 public interface IProofingSettingsHost
@@ -22,7 +25,7 @@ public interface IProofingSettingsHost
 
     Task RunAsync( Func<LatestOperation.Ticket, Task> operation );
 
-    Task WithSelectionAsync( string command, ProofingTermAction action );
+    Task WithSelectionAsync( string command, ProofingSelectionAction action );
 
     Task<T> ShowAsync<T>( DialogView view );
 

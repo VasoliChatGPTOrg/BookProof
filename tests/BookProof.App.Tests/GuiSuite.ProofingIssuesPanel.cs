@@ -143,7 +143,7 @@ internal sealed partial class GuiSuite
             && Row( 1 ).StartsWith( ProofingText.RibbonUnresolved, StringComparison.Ordinal ),
             "The ignored finding was not listed with its status: " + Row( 0 ) );
         list.SelectedIndex = 0;
-        Check( studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved && studio.CommandUnavailable( "ignore-once" ) == UiText.ProofingFindingResolved
+        Check( studio.CommandUnavailable( "replace-proof-issue" ) == ProofingText.ProofingFindingResolved && studio.CommandUnavailable( "ignore-once" ) == ProofingText.ProofingFindingResolved
             && studio.CommandUnavailable( "proof-issue-reveal" ) is null, "An ignored finding was still offered for correction" );
 
         Execute( studio, "proof-issue-next" );
@@ -189,7 +189,7 @@ internal sealed partial class GuiSuite
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
         search.Text = ProofingText.ProofingStatusAccepted;
         Check( list is { ItemCount: 1, SelectedIndex: 0 } && studio.CommandUnavailable( "proof-issue-reveal" ) is null &&
-               studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved,
+               studio.CommandUnavailable( "replace-proof-issue" ) == ProofingText.ProofingFindingResolved,
             "Searching for the selected accepted finding cleared it or allowed a correction" );
         search.Text = "";
         Execute( studio, "proof-filter-unresolved" );
@@ -229,10 +229,10 @@ internal sealed partial class GuiSuite
         studio.State.ActiveSide = BookSide.Original;
         studio.State.ActivePath = original.Documents[ 0 ].Path;
         string[] corrections = [ "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all" ];
-        Check( corrections.All( id => studio.CommandUnavailable( id ) == UiText.ProofingReadOnlyPane ) && studio.CommandUnavailable( "proof-issue-reveal" ) is null,
+        Check( corrections.All( id => studio.CommandUnavailable( id ) == ProofingText.ProofingReadOnlyPane ) && studio.CommandUnavailable( "proof-issue-reveal" ) is null,
             "A correction was offered while the read-only original was the active pane" );
         Execute( studio, "replace-proof-issue", "ignore-once" );
-        Check( studio.GlobalStatus.Text == UiText.ProofingReadOnlyPane && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source
+        Check( studio.GlobalStatus.Text == ProofingText.ProofingReadOnlyPane && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source
             && Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 2,
             "A refused correction changed the book or the findings" );
 

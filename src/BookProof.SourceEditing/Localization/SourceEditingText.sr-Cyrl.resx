@@ -617,4 +617,22 @@
   <data name="SourceLineFormattingChange" xml:space="preserve">
     <value>Форматирај границу реда извора.</value>
   </data>
+  <data name="AttributesChanged" xml:space="preserve">
+    <value>Атрибути су промењени, заједно са свим референцама на преименовани ID. Опозови поништава измену.</value>
+  </data>
+  <data name="AttributesContextChanged" xml:space="preserve">
+    <value>Избор се променио пре него што су атрибути примењени.</value>
+  </data>
+  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
+    <value>Атрибути нису могли да се промене: {0}</value>
+  </data>
+  <data name="AttributesUnchanged" xml:space="preserve">
+    <value>Атрибути нису промењени.</value>
+  </data>
+  <data name="DetectedLanguageApplied" xml:space="preserve">
+    <value>Језик је уписан за означени опсег.</value>
+  </data>
+  <data name="LanguageInventoryChanged" xml:space="preserve">
+    <value>Књига је измењена. Поново отворите попис језика за навигацију.</value>
+  </data>
 </root>

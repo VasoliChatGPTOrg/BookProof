@@ -38,7 +38,7 @@ public sealed class TypographyWorkflows( ITypographyHost host, SourceContentEdit
             return;
         if ( !Current() )
         {
-            host.Report( FormattingText.TypographyContextChanged );
+            host.Report( ControlsText.TypographyContextChanged );
             return;
         }
         if ( preview.Before != input.Source.Text )
@@ -46,7 +46,7 @@ public sealed class TypographyWorkflows( ITypographyHost host, SourceContentEdit
             throw new InvalidDataException( FormattingText.TypographyPreviewDoesNotMatchDraft );
         }
         var applied = await edits.TransformAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
-            ControlsText.Format( FormattingText.TypographyApplied, preview.Changes.Length ), Current );
+            ControlsText.Format( ControlsText.TypographyApplied, preview.Changes.Length ), Current );
         if ( !applied || !edits.OwnsSource( input.Source ) )
             return;
         input.Source.Session.Workspace.TypographyCorrections = preview.Options;
@@ -116,7 +116,7 @@ public sealed class TypographyWorkflows( ITypographyHost host, SourceContentEdit
             return;
         if ( !Current() )
         {
-            host.Report( FormattingText.TypographyContextChanged );
+            host.Report( ControlsText.TypographyContextChanged );
             return;
         }
         var pair = SourceQuotes.Pairs[ int.Parse( chosen, CultureInfo.InvariantCulture ) ];
@@ -139,7 +139,7 @@ public sealed class TypographyWorkflows( ITypographyHost host, SourceContentEdit
             return;
         if ( !Current() )
         {
-            host.Report( FormattingText.TypographyContextChanged );
+            host.Report( ControlsText.TypographyContextChanged );
             return;
         }
         var input = context.Selection;
@@ -179,12 +179,12 @@ public sealed class TypographyWorkflows( ITypographyHost host, SourceContentEdit
                 return;
             if ( !Current() )
             {
-                host.Report( FormattingText.TypographyContextChanged );
+                host.Report( ControlsText.TypographyContextChanged );
                 return;
             }
             await edits.TransformAsync( context.Selection,
                 ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
-                ControlsText.Format( FormattingText.TypographyApplied, result.Changes.Count ),
+                ControlsText.Format( ControlsText.TypographyApplied, result.Changes.Count ),
                 Current );
             return;
             bool Current() => work.IsCurrent && edits.IsCurrent( context );

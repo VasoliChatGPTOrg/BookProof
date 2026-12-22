@@ -67,5 +67,7 @@ public sealed partial class StudioWindow
         public void CancelChangeNavigation() => Window.CancelChangeNavigation();
 
         public Task RefreshAfterDraftEditAsync() => Window.RefreshAfterDraftEditAsync();
+
+        public Task RefreshAfterStructureChangeAsync() => Window.RefreshAfterStructureChangeAsync();
     }
 }

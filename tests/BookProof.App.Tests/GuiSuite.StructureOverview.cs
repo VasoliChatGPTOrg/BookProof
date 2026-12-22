@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
             SelectRevisionFile( Find<TreeView>( studio, "StudioBookTree" ), "book.xhtml" );
             Execute( studio, "file-move-down" );
             var moved = Structure();
-            Check( Spine().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.DocumentMoved, "book.xhtml" ),
+            Check( Spine().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.DocumentMoved, "book.xhtml" ),
                 "The document did not move later as one step: " + studio.GlobalStatus.Text );
             Check( moved.Spine.Select( node => node.Id ).Order().SequenceEqual( before.Spine.Select( node => node.Id ).Order() ) && moved.Contents.SequenceEqual( before.Contents ) && moved.Manifest.SequenceEqual( before.Manifest ),
                 "Moving a spine item changed node identifiers, the contents or the manifest" );

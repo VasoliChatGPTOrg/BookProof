@@ -616,4 +616,22 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceLineFormattingChange" xml:space="preserve">
     <value>Format source line boundary.</value>
   </data>
+  <data name="AttributesChanged" xml:space="preserve">
+    <value>Attributes changed, with every reference to a renamed ID. Undo reverses the change.</value>
+  </data>
+  <data name="AttributesContextChanged" xml:space="preserve">
+    <value>The selection changed before the attributes were applied.</value>
+  </data>
+  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
+    <value>The attributes could not be changed: {0}</value>
+  </data>
+  <data name="AttributesUnchanged" xml:space="preserve">
+    <value>Attributes unchanged.</value>
+  </data>
+  <data name="DetectedLanguageApplied" xml:space="preserve">
+    <value>Language applied to the selected range.</value>
+  </data>
+  <data name="LanguageInventoryChanged" xml:space="preserve">
+    <value>The book changed. Reopen the language inventory to navigate.</value>
+  </data>
 </root>

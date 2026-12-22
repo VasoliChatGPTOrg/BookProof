@@ -8,12 +8,12 @@ public sealed partial class StudioWindow
     internal NativeCodeEditor? SecondDocumentView => SplitPresenter.SecondDocumentView;
 
     private DocumentPaneCommands PaneCommands => field ??= new( () => _closed ? null : TabSession, () => PdfFocused, CaptureWorkspaceReading,
-        CloseFloatingDocumentWindow, ActivateBookSource, RefreshAfterStructureChangeAsync, message => GlobalStatus.Text = message );
+        FloatingDocument.Close, ActivateBookSource, RefreshAfterStructureChangeAsync, message => GlobalStatus.Text = message );
 
     private void RegisterDocumentPaneCommands()
     {
         PaneCommands.Register( _commandRouter );
-        Closed += ( _, _ ) => CloseFloatingDocumentWindow();
+        Closed += ( _, _ ) => FloatingDocument.Close();
     }
 
     private DocumentSplitPresenter SplitPresenter => field ??= new( new SplitHost( this ) );

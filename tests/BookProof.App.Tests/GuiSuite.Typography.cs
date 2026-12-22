@@ -93,7 +93,7 @@ internal sealed partial class GuiSuite
             var newer = buffer.Draft;
             answer.SetResult( preview );
             Pump( editing );
-            Check( buffer.Draft == newer && studio.GlobalStatus.Text == FormattingText.TypographyContextChanged );
+            Check( buffer.Draft == newer && studio.GlobalStatus.Text == ControlsText.TypographyContextChanged );
         } );
         Test( "The typography dialog requires a fresh preview exposes accessible options and follows shared theme dimensions",
             () =>

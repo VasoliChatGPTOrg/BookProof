@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "cleanup-confusables", workflow.PreviewConfusablesAsync, ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-mixed", () => workflow.InspectTextAsync( "cleanup-mixed", ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) ), ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-repeated", () => workflow.InspectTextAsync( "cleanup-repeated", RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) ), ContentEditingUnavailable );
-        _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
+        _commandRouter.Register( "book-languages", () => _sourceWork.RunAsync( LanguageReview.ShowInventoryAsync ), RevisionUnavailable );
         _commandRouter.Register( "cleanup-whitespace", workflow.PreviewWhitespaceAsync, ContentEditingUnavailable );
         RegisterProofingSettings();
         RegisterProofingNavigation();

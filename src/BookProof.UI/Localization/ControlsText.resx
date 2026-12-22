@@ -243,4 +243,10 @@
   <data name="FitWidth" xml:space="preserve">
     <value>Fit width</value>
   </data>
+  <data name="TypographyApplied" xml:space="preserve">
+    <value>Applied corrections to the Revision draft: {0}.</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
+  </data>
 </root>

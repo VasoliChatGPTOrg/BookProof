@@ -616,4 +616,22 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SourceLineFormattingChange" xml:space="preserve">
     <value>Formatiraj granicu reda izvora.</value>
   </data>
+  <data name="AttributesChanged" xml:space="preserve">
+    <value>Atributi su promenjeni, zajedno sa svim referencama na preimenovani ID. Opozovi poništava izmenu.</value>
+  </data>
+  <data name="AttributesContextChanged" xml:space="preserve">
+    <value>Izbor se promenio pre nego što su atributi primenjeni.</value>
+  </data>
+  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
+    <value>Atributi nisu mogli da se promene: {0}</value>
+  </data>
+  <data name="AttributesUnchanged" xml:space="preserve">
+    <value>Atributi nisu promenjeni.</value>
+  </data>
+  <data name="DetectedLanguageApplied" xml:space="preserve">
+    <value>Jezik je upisan za označeni opseg.</value>
+  </data>
+  <data name="LanguageInventoryChanged" xml:space="preserve">
+    <value>Knjiga je izmenjena. Ponovo otvorite popis jezika za navigaciju.</value>
+  </data>
 </root>

@@ -1,5 +1,3 @@
-using Vipl.BookProof.Notes.Localization;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -20,10 +18,10 @@ public sealed partial class StudioWindow
     /// <summary>Removes the note reference at the caret after previewing whether its body goes with it or stays for other references.</summary>
     private Task RemoveFootnoteAsync() => RemoveContentAsync( ApparatusCommands.Remove,
         "StudioRemoveFootnoteDialog",
-        UiText.RibbonRemoveFootnote,
-        UiText.RibbonRemoveFootnote,
+        RichContentText.RibbonRemoveFootnote,
+        RichContentText.RibbonRemoveFootnote,
         RichContentText.FootnoteEditContextChanged,
-        UiText.FootnoteRemoved,
+        RichContentText.FootnoteRemoved,
         Session.RemoveFootnoteAsync,
         async ( input, work ) =>
     {
@@ -33,33 +31,12 @@ public sealed partial class StudioWindow
         return ApparatusEdits.DescribeRemoval( removal );
     } );
 
-    /// <summary>
-    /// Previews renumbered labels from the committed revision, then renumbers with the user's exclusions in one Undo step; a revision
-    /// that changed while the preview was open is refused.
-    /// </summary>
     private async Task RenumberFootnotesAsync()
     {
         var session = Session;
-        var version = session.ChangeVersion;
-        var catalog = FootnoteCatalog.Capture( session );
-        if ( FootnoteNumbering.Preview( catalog, ImmutableHashSet<string>.Empty ).Labels.IsEmpty )
-        {
-            GlobalStatus.Text = NotesErrors.NoNumberedFootnotes;
-            return;
-        }
-
-        var excluded = await Dialogs.FootnoteNumberingAsync( this, keys => FootnoteNumbering.Preview( catalog, keys ) );
-        if ( excluded is null )
-            return;
-        if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
-        {
-            GlobalStatus.Text = RichContentText.FootnoteEditContextChanged;
-            return;
-        }
-
-        var changed = await session.RenumberFootnotesAsync( excluded );
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.FootnotesRenumbered, changed );
+        var outcome = await ApparatusEdits.RenumberAsync( session, () => ReferenceEquals( session, Session ),
+            preview => Dialogs.FootnoteNumberingAsync( this, preview ), RefreshAfterStructureChangeAsync );
+        GlobalStatus.Text = outcome ?? GlobalStatus.Text;
     }
 
     private void RegisterFootnoteCommands()

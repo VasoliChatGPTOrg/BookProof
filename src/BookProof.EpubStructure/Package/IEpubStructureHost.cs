@@ -4,12 +4,22 @@ namespace Vipl.BookProof.EpubStructure;
 public interface IEpubStructureHost<TOwner>
 {
     EditingSession Session { get; }
+
+    /// <summary>The file commands of the current session, absent when the workspace has none.</summary>
+    EpubStructureSession? Files { get; }
+
     TOwner Owner { get; }
     IEpubStructureDialogs<TOwner> Dialogs { get; }
     bool Closed { get; }
     string? Status { get; set; }
     string ContentsTitle { get; }
     string BookTitle { get; }
+
+    /// <summary>The revision file selected in the book tree, or the document of a selected heading.</summary>
+    string? SelectedFile();
+
+    /// <summary>Makes a new document the active one. The refresh that follows shows it.</summary>
+    void SelectDocument( string path );
 
     Task<string?> PickResourceAsync( string title, string[] patterns );
 
