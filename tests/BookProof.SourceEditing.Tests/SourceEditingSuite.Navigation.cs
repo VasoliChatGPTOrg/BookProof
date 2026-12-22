@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Xunit;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
@@ -91,6 +92,30 @@ public sealed partial class SourceEditingSuite
         Assert.Equal( 0, host.Code.SelectionLength );
     } );
 
+    // #239 (8891740c6), #409 and #646. The command opens the place that does not parse, or says that there is none. It follows the caret
+    // and the drafts, so the ribbon offers it again after each of their changes.
+    [ Fact( DisplayName = "Validating the active source opens its error or says that it has none" ) ]
+    public Task ValidatesActiveSource() => InterfaceAsync( async () =>
+    {
+        using var host = await NavigationHost.OpenAsync();
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        host.Navigator.Register( router, key => key );
+        const string validate = "validate-active-source";
+        Assert.Contains( validate, router.ContentChangeCommands );
+        Assert.Null( await router.ExecuteAsync( validate ) );
+        Assert.Equal( [ "RibbonValidateSource" ], host.Shown() );
+
+        host.Session.UpdateDraft( host.Buffer, host.Buffer.Draft.Replace( "</p>", "", StringComparison.Ordinal ) );
+        host.Code.Text = host.Buffer.Draft;
+        var error = host.Buffer.Diagnostic!;
+        host.Listed = [ error ];
+        Assert.Null( await router.ExecuteAsync( validate ) );
+        Assert.Equal( $"open {error.Offset}", host.Shown().First() );
+
+        host.Session.Workspace.ActivePath = null;
+        Assert.Equal( "NoDocumentSelected", await router.ExecuteAsync( validate ) );
+    } );
+
     /// <summary>One open chapter in Code. The check decides what happens while a document opens.</summary>
     private sealed class NavigationHost : ISourceNavigationHost, ISourceSelectionHost, IDisposable
     {
@@ -135,6 +160,12 @@ public sealed partial class SourceEditingSuite
 
         /// <summary>What the navigation opened, revealed and reported since the last call.</summary>
         public string[] Shown() => TakeShown( _log );
+
+        public Task<T> ShowAsync<T>( DialogView view )
+        {
+            _log.Add( view.Title! );
+            return Task.FromResult<T>( default! );
+        }
 
         public Task<( int Line, int Column )?> ChooseLineAsync( string path, int[] lengths, int line, int column ) => Answer.Task;
 

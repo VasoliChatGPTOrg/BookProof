@@ -66,12 +66,6 @@
   <data name="Code" xml:space="preserve">
     <value>Code</value>
   </data>
-  <data name="CodeAndDesignScrollIndependentlyForThisSource" xml:space="preserve">
-    <value>Code and Design scroll independently for this source</value>
-  </data>
-  <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
-    <value>Code and Design scrolling linked for this source</value>
-  </data>
   <data name="CodeComparisonHelp" xml:space="preserve">
     <value>Raw source view. Semantic changes are named in Changes; use Design or Split for visual difference marks.</value>
   </data>
@@ -648,9 +642,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ToggleChangesGroupingByFile" xml:space="preserve">
     <value>Toggle Changes grouping by file</value>
   </data>
-  <data name="ToggleCodeAndDesignLinkedScrolling" xml:space="preserve">
-    <value>Toggle Code and Design linked scrolling</value>
-  </data>
   <data name="ToggleCurrentSourceFolding" xml:space="preserve">
     <value>Toggle current source folding</value>
   </data>
@@ -684,23 +675,14 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
     <value>Use Code or Split in a textual book resource first.</value>
   </data>
-  <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
-    <value>Use Split in a book source to link its Code and Design viewports.</value>
-  </data>
   <data name="Utf8" xml:space="preserve">
     <value>UTF-8</value>
   </data>
   <data name="Utf8OnApply" xml:space="preserve">
     <value>UTF-8 on Apply</value>
   </data>
-  <data name="ValidateCommittedRevision" xml:space="preserve">
-    <value>Validate EPUB</value>
-  </data>
   <data name="ValidationProfileCommand" xml:space="preserve">
     <value>Profile</value>
-  </data>
-  <data name="EditValidationProfile" xml:space="preserve">
-    <value>Edit validation profile…</value>
   </data>
   <data name="ValidationProfileChanged" xml:space="preserve">
     <value>Validation profile changed · validation and Export use it · save the project to keep it</value>
@@ -753,9 +735,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Replace…</value>
   </data>
-  <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
-    <value>Replace the selected image or font</value>
-  </data>
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>The image cannot be decoded.</value>
   </data>
@@ -770,9 +749,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="EditBookMetadata" xml:space="preserve">
     <value>Edit book metadata</value>
-  </data>
-  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
-    <value>Edit attributes of the selected element</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Add a document after the selected one</value>
@@ -1013,9 +989,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonThematicBreak" xml:space="preserve">
     <value>Thematic break</value>
-  </data>
-  <data name="RibbonPageBreak" xml:space="preserve">
-    <value>Page break</value>
   </data>
   <data name="RibbonHyperlink" xml:space="preserve">
     <value>Hyperlink</value>
@@ -1401,9 +1374,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonDraftCount" xml:space="preserve">
     <value>Drafts ({0})</value>
   </data>
-  <data name="SourceHasNoDiagnostics" xml:space="preserve">
-    <value>No source diagnostics in {0}.</value>
-  </data>
   <data name="WindowMinimize" xml:space="preserve">
     <value>Minimize window</value>
   </data>
@@ -1493,9 +1463,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Start comparison</value>
-  </data>
-  <data name="SwapTextPanes" xml:space="preserve">
-    <value>Swap text panes</value>
   </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Workspace layouts</value>

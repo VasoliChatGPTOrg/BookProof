@@ -2,43 +2,20 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ExplorerResource? _inspectedResource;
-
     private ResourcePreviewPresenter PreviewPresenter => field ??= _owned.Add( new ResourcePreviewPresenter( _inspector.ResourcePreview, _inspector.ResourceStatus ) );
 
     private void RegisterResourceCommands()
     {
         SessionViews.Add( ClearResourceInspection );
-        _commandRouter.Register( "replace-resource", ReplaceInspectedResourceAsync, ResourceReplacementUnavailable );
+        StructureEditor.RegisterResources( _commandRouter );
     }
 
-    private string? ResourceReplacementUnavailable() => StructureEditor.ReplacementUnavailable( SelectedResource() );
+    private void InspectResource( ExplorerResource resource ) => StructureEditor.InspectResource( new( resource.Side, resource.Path ) );
 
-    private DocumentLocation? SelectedResource() => _inspectedResource is { } selected ? new( selected.Side, selected.Path ) : null;
-
-    private async Task ReplaceInspectedResourceAsync()
+    private void ShowResource( Book book, DocumentLocation location, BookResource resource, string? unavailable, bool reveal )
     {
-        if ( await StructureEditor.ReplaceResourceAsync( SelectedResource ) && _inspectedResource is { } inspected )
-        {
-            ShowResourceInspection( inspected, false );
-        }
-    }
-
-    /// <summary>Shows a binary resource's committed metadata and preview in the inspector; its bytes are only read.</summary>
-    private void ShowResourceInspection( ExplorerResource selected, bool reveal = true )
-    {
-        var book = Session.BookFor( selected.Side );
-        var resource = book?.FindResource( selected.Path );
-        if ( book is null || resource is null )
-        {
-            ClearResourceInspection();
-            return;
-        }
-
-        _inspectedResource = selected;
-        var unavailable = ResourceReplacementUnavailable();
         _inspector.ResourceDetails.Text = UiText.Format( EpubStructureText.CommittedResourceDetails,
-            selected.Side,
+            location.Side,
             book.Name,
             resource.Path,
             ResourceExplorer.ResourceGroupLabel( resource.Group ),
@@ -52,7 +29,7 @@ public sealed partial class StudioWindow
             control.IsEnabled = unavailable is null;
         }
 
-        PreviewPresenter.Show( selected.Side, resource, book.Resources[ resource.Path ] );
+        PreviewPresenter.Show( location.Side, resource, book.Resources[ resource.Path ] );
         _ = Activity.Track( PreviewPresenter.Loading );
         if ( !reveal )
             return;
@@ -60,12 +37,12 @@ public sealed partial class StudioWindow
         State.InspectorPinned = true;
         ApplyResponsiveWorkspace();
         SelectTab( _inspector.Tabs, InspectorTab.Structure );
-        GlobalStatus.Text = UiText.Format( EpubStructureText.ResourceMetadataInInspector, selected.Side, resource.Path );
+        GlobalStatus.Text = UiText.Format( EpubStructureText.ResourceMetadataInInspector, location.Side, resource.Path );
     }
 
     private void ClearResourceInspection()
     {
-        _inspectedResource = null;
+        StructureEditor.LeaveResource();
         PreviewPresenter.Clear();
         _inspector.Resource.IsVisible = false;
         _inspector.StructurePanel.IsVisible = true;

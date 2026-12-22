@@ -1,5 +1,8 @@
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubStructure.Localization;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.EpubStructure.Tests;
@@ -7,11 +10,15 @@ namespace Vipl.BookProof.EpubStructure.Tests;
 // #650 and #667. Preserve the original CoreSuite.ResourceReplacements cases and assertions with their owner.
 public sealed partial class EpubStructureSuite
 {
+    private static byte[] CoverImage => Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==" );
+
+    private static byte[] OtherImage => Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" );
+
     [ Fact( DisplayName = "Binary images and fonts are recognized by their bytes and replaced at their own path in one undoable step, and other formats, resources and unchanged bytes are refused" ) ]
     public async Task ValidatesBinaryReplacements()
     {
-        var png = Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==" );
-        var otherPng = Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" );
+        var png = CoverImage;
+        var otherPng = OtherImage;
         byte[] jpeg = [ 255, 216, 255, 224, 0, 16 ];
         byte[] trueType = [ 0, 1, 0, 0, 0, 12 ];
         byte[] woff2 = [ .. "wOF2"u8, 0, 1 ];
@@ -89,4 +96,84 @@ public sealed partial class EpubStructureSuite
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.Equal( otherPng, session.Project.After!.Resources[ "images/cover.png" ] );
     }
+
+    // ef8e9f834, #679 (67ad232f5) and #646. The command replaces the file that the inspector shows. It refuses a file of the Original and
+    // a text file, and it writes nothing once the project or the shown file changed while the reader chose a file or it was read.
+    [ Fact( DisplayName = "The inspected image is replaced only while it is still shown in an unchanged book" ) ]
+    public Task ReplacesInspectedResources() => WithRevision( async ( view, session ) =>
+    {
+        const string cover = "images/cover.png";
+        session.SetBook( BookSide.Original, await Illustrated() );
+        session.SetBook( BookSide.Revision, await Illustrated() );
+        FileHost host = new( session, view );
+        var editor = host.Editor;
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        editor.RegisterResources( router );
+        await Refuse( EpubStructureText.SelectARevisionImageOrFontInBookToReplaceIt );
+        Inspect( BookSide.Original, cover, EpubStructureText.OriginalResourcesAreReadOnly );
+        await Refuse( EpubStructureText.OriginalResourcesAreReadOnly );
+        Inspect( BookSide.Revision, First, EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced );
+        await Refuse( EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced );
+        Inspect( BookSide.Revision, cover, null );
+        var committed = session.Project.After!;
+
+        host.Pick = () => null;
+        Assert.Empty( await Replace() );
+        host.Pick = () => "other.png";
+        host.Read = () =>
+        {
+            session.Touch();
+            return OtherImage;
+        };
+        Assert.Empty( await Replace() );
+        host.Read = () =>
+        {
+            editor.InspectResource( new( BookSide.Revision, First ), false );
+            return OtherImage;
+        };
+        Assert.Equal( [ Shown( BookSide.Revision, First, EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced, false ) ], await Replace() );
+        Assert.Same( committed, session.Project.After );
+
+        Inspect( BookSide.Revision, cover, null );
+        host.Read = () => [ 1, 2, 3 ];
+        Assert.Equal( [ $"{host.BookTitle}: {EpubStructureText.ResourceCouldNotBeReplaced}" ], await Replace() );
+        Assert.Same( committed, session.Project.After );
+        host.Read = () => OtherImage;
+        Assert.Equal( [ "refresh", ControlsText.Format( EpubStructureText.ResourceReplaced, cover, OtherImage.Length ), Shown( BookSide.Revision, cover, null, false ) ], await Replace() );
+        Assert.Equal( OtherImage, session.Project.After!.Resources[ cover ] );
+        Assert.Equal( 1, session.HistoryCount );
+
+        editor.InspectResource( new( BookSide.Revision, "images/gone.png" ) );
+        Assert.Equal( [ "hide" ], host.Shown() );
+        editor.LeaveResource();
+        await Refuse( EpubStructureText.SelectARevisionImageOrFontInBookToReplaceIt );
+        return;
+
+        async Task Refuse( string reason )
+        {
+            Assert.Equal( reason, await router.ExecuteAsync( PackageCommands.Resources.Single().Id ) );
+            Assert.Empty( host.Shown() );
+        }
+
+        async Task<string[]> Replace()
+        {
+            Assert.Null( await router.ExecuteAsync( PackageCommands.Resources.Single().Id ) );
+            return host.Shown();
+        }
+
+        void Inspect( BookSide side, string path, string? unavailable )
+        {
+            editor.InspectResource( new( side, path ) );
+            Assert.Equal( [ Shown( side, path, unavailable, true ) ], host.Shown() );
+        }
+
+        static string Shown( BookSide side, string path, string? unavailable, bool reveal ) => $"show {side} {path} {unavailable} {reveal}";
+
+        static async Task<Book> Illustrated()
+        {
+            var book = await TwoChapters();
+            book.Resources[ cover ] = [ .. CoverImage ];
+            return book;
+        }
+    } );
 }

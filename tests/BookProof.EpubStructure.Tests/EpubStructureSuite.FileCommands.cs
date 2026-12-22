@@ -109,6 +109,11 @@ public sealed partial class EpubStructureSuite
         /// <summary>Answers the name dialog; no name cancels it.</summary>
         public Func<FileNameRequest, string?> Name { get; set; } = _ => throw new InvalidOperationException();
 
+        /// <summary>The file that replaces the inspected resource; none cancels the picker.</summary>
+        public Func<string?> Pick { get; set; } = () => throw new InvalidOperationException();
+
+        public Func<byte[]> Read { get; set; } = () => throw new InvalidOperationException();
+
         public string[] Shown() => TakeShown( Log );
 
         public string? SelectedFile() => Selected;
@@ -130,9 +135,14 @@ public sealed partial class EpubStructureSuite
 
         public Task<T> ShowAsync<T>( object owner, DialogView view ) => throw new InvalidOperationException();
 
-        public Task<string?> PickResourceAsync( string title, string[] patterns ) => throw new InvalidOperationException();
+        public void ShowResource( Book book, DocumentLocation location, BookResource resource, string? replacementUnavailable, bool reveal ) =>
+            Log.Add( $"show {location.Side} {resource.Path} {replacementUnavailable} {reveal}" );
 
-        public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => throw new InvalidOperationException();
+        public void HideResource() => Log.Add( "hide" );
+
+        public Task<string?> PickResourceAsync( string title, string[] patterns ) => Task.FromResult( Pick() );
+
+        public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => Task.FromResult<ImmutableArray<byte>>( [ .. Read() ] );
 
         public void FollowUp( string command ) => throw new InvalidOperationException();
 

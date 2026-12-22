@@ -25,7 +25,9 @@ public interface IQuickAccessHost
 /// <summary>The application menu rechecks commands and refreshes recent files on each opening.</summary>
 public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles recentFiles )
 {
-    public void Show( Button trigger ) => _applicationMenu.ShowAt( trigger );
+    internal const string Command = "application-menu";
+
+    private Button? _trigger;
 
     private readonly Flyout _applicationMenu = new()
     {
@@ -41,6 +43,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
 
     public StackPanel Attach( InputElement owner, Button trigger, Control mark, IApplicationMenu menu )
     {
+        _trigger = trigger;
         trigger.Content = Row( mark, Glyph( "chevron-down" ) );
         var actions = new StackPanel
         {
@@ -103,7 +106,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         if ( e is not { Key: Key.F, KeyModifiers: KeyModifiers.Alt } )
             return;
         e.Handled = true;
-        host.Start( "application-menu" );
+        host.Start( Command );
     }
 
     /// <summary>A menu row: the command's icon and name, and its shortcut at the right edge when it has one.</summary>
@@ -173,8 +176,10 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         }
     }
 
-    public void RegisterRecent( CommandRouter router, Func<string, Task> project, Func<string, Task> pdf, Func<BookSide, string, Task> book )
+    /// <summary>Opens the menu at its button, and a recent file by the kind it was opened as.</summary>
+    public void Register( CommandRouter router, Func<string, Task> project, Func<string, Task> pdf, Func<BookSide, string, Task> book )
     {
+        router.Register( Command, () => _applicationMenu.ShowAt( _trigger! ) );
         router.RegisterPrefix( "recent:",
             async id =>
         {

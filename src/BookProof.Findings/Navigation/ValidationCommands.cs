@@ -5,11 +5,18 @@ namespace Vipl.BookProof.Findings.Navigation;
 /// <summary>Applies profile changes to the revision for which the editor was opened.</summary>
 public sealed class ValidationCommands( Func<EditingSession> current, Func<ValidationProfile, Task<ValidationProfile?>> edit, Func<Task> refresh )
 {
+    private const string Validate = "validation";
+    private const string Profile = "validation-profile";
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Checks { get; } = [ ( Validate, "ValidateCommittedRevision", "validation" ) ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Profiles { get; } = [ ( Profile, "EditValidationProfile", "settings" ) ];
+
     public void Register<T>( CommandRegistry<T> router, Func<Task> validate, Func<string?> revisionUnavailable ) where T : ICommandDeclaration
     {
-        router.Register( "validation", validate );
+        router.Register( Validate, validate );
         router.Register( [ "validation-epub2", "validation-epub3" ], SelectRulesetAsync, _ => revisionUnavailable() );
-        router.Register( "validation-profile", EditAsync, () => current().Project.After is null ? FindingsText.OpenARevisionToValidateIt : null );
+        router.Register( Profile, EditAsync, () => current().Project.After is null ? FindingsText.OpenARevisionToValidateIt : null );
     }
 
     private Task SelectRulesetAsync( string id )

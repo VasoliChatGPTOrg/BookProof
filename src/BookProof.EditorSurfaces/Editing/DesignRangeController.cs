@@ -48,13 +48,11 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
 
     private WorkspaceState State => Session.Workspace;
 
-    private SourceBuffer? ActiveBuffer => Session.FindBuffer( State.ActiveSide, State.ActivePath );
-
     private DesignDocument SourceLocationModel( SourceBuffer buffer ) => views[ buffer.Side ].SourceModel( buffer, Session.BookFor( buffer.Side ) );
 
     public static bool AcrossBlocks( DocumentSelection? selection ) => selection is { Anchor.BlockIndex: { } first, Active.BlockIndex: { } last } && first != last;
 
-    public DocumentSelection? Current => !host.UsesCode && ActiveBuffer is { } buffer &&
+    public DocumentSelection? Current => !host.UsesCode && Session.ActiveBuffer is { } buffer &&
         State.ViewFor( buffer.Side, buffer.Path ).Selection is { } selection && AcrossBlocks( selection ) ? selection : null;
 
     /// <summary>
@@ -157,7 +155,7 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
 
     private async Task DesignRangeKeyDownAsync( BookSide side, KeyEventArgs args )
     {
-        if ( args.Handled || ActiveBuffer is not { } buffer || buffer.Side != side || host.UsesCode ||
+        if ( args.Handled || Session.ActiveBuffer is not { } buffer || buffer.Side != side || host.UsesCode ||
             State.ViewFor( side, buffer.Path ).Selection is not { } range )
             return;
         if ( TryExtendDesignRange( buffer, range, args ) )
@@ -415,7 +413,7 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
             return;
 
         args.Handled = true;
-        if ( editor.IsReadOnly || !document.IsCurrent || host.UsesCode || !ReferenceEquals( ActiveBuffer, document.Buffer ) )
+        if ( editor.IsReadOnly || !document.IsCurrent || host.UsesCode || !ReferenceEquals( Session.ActiveBuffer, document.Buffer ) )
             return;
         if ( enter )
         {

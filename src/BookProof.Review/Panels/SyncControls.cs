@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Input;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.Review;
@@ -29,7 +30,16 @@ public interface ISyncControlsHost
 /// <summary>Projects synchronization choices into the status menu and dividers of the current comparison.</summary>
 public sealed class SyncControls( ISyncControlsHost host, Func<string, string> lookup )
 {
+    private const string Menu = "sync";
+
     private WorkspaceState State => host.State;
+
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration => router.Register( Menu,
+        () =>
+    {
+        var button = host.Commands[ Menu ].OfType<Button>().Single( candidate => candidate.ContextMenu is not null );
+        button.ContextMenu!.Open( button );
+    } );
 
     public void ClearDividers() => _dividerSyncControls.Clear();
 
@@ -87,7 +97,7 @@ public sealed class SyncControls( ISyncControlsHost host, Func<string, string> l
 
     public Button StatusButton()
     {
-        var button = host.EditorModeButton( "sync", ReviewText.Sync );
+        var button = host.EditorModeButton( Menu, ReviewText.Sync );
         var menu = new ContextMenu
         {
             Placement = PlacementMode.TopEdgeAlignedRight
@@ -236,7 +246,7 @@ public sealed class SyncControls( ISyncControlsHost host, Func<string, string> l
             ToolTip.SetTip( control, unavailable ?? ReviewText.SyncNowHelp );
         }
         var text = ControlsText.Format( ReviewText.SyncGroupHelp, SyncModeCaption( State.EffectiveSyncMode ), GroupCaption( group ), host.Detail ?? unavailable ?? ReviewText.SyncIndependenceHelp );
-        foreach ( var control in host.Commands.GetValueOrDefault( "sync" ) ?? [] )
+        foreach ( var control in host.Commands.GetValueOrDefault( Menu ) ?? [] )
         {
             Describe( control, ReviewText.SynchronizationOptions, text );
         }
