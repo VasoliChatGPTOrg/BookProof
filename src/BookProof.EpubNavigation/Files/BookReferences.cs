@@ -34,6 +34,7 @@ public sealed class BookReferences
         var files = ImmutableDictionary.CreateBuilder<string, FileContent>( StringComparer.Ordinal );
         var paths = book.Resources.Keys
             .Where( path => path != book.PackagePath && !path.StartsWith( EpubFormat.ContainerDirectory, StringComparison.Ordinal ) )
+            .Order( StringComparer.Ordinal )
             .ToArray();
         foreach ( var path in paths )
         {

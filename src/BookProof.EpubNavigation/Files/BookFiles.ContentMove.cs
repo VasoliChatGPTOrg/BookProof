@@ -27,7 +27,7 @@ public static partial class BookFiles
     /// </summary>
     private sealed class ContentMove
     {
-        /// <summary>The stem of the ID that the beginning of a joined document gets when it has none.</summary>
+        /// <summary>The stem of the ID that the beginning of a joined document gets when it has none and a link leads to it.</summary>
         private const string BeginningId = "chapter";
 
         /// <summary>What a manifest item can state about the content of its document, with the elements that show it.</summary>
@@ -55,8 +55,9 @@ public static partial class BookFiles
         /// <summary>The elements that a second document repeats, such as the body of both halves of a split document.</summary>
         private readonly HashSet<( string To, string From, string Id )> _repeated = [];
 
-        /// <summary>Where the content of the removed document begins.</summary>
-        private readonly ( string Path, string? Id ) _beginning;
+        /// <summary>The document that took over the content of the removed one, and the ID of the element it begins with there.</summary>
+        private readonly string _heir;
+        private readonly Lazy<string?> _beginning;
         private Func<string, string>? _newId;
 
         /// <param name="book">The staged book.</param>
@@ -81,26 +82,34 @@ public static partial class BookFiles
                 DeclarePrefixes( document );
             }
 
-            if ( removed is not null )
-            {
-                _beginning = Beginning( removed );
-            }
+            _heir = removed is null ? "" : documents.First( document => document.Runs.Any( run => run.Path == removed ) ).Path;
+            _beginning = new( Beginning );
         }
 
         /// <summary>Writes the documents, the files whose references follow them, and the package.</summary>
         /// <param name="moved">The part whose place before and after is returned.</param>
         public ResourceMove Write( ContentPart moved )
         {
+            var package = _book.PackagePath!;
+            foreach ( var link in _package.Descendants().Where( element => element.Name.LocalName != EpubElements.Item ).Attributes( MarkupAttributes.Href ) )
+            {
+                link.Value = Follow( package, package, link.Value );
+            }
+
             foreach ( var path in _book.Resources.Keys.Where( path => path != _book.PackagePath && !_origins.ContainsKey( path ) && _book.FindResource( path ) is { IsText: true } ).ToArray() )
             {
                 var source = _book.GetResourceSource( path );
-                var followed = Rewrite( path, new( path, 0, source.Length ), source, SourceXml.ReadWellFormed( source ) );
-                if ( followed != source )
+                var changes = Changes( path, new( path, 0, source.Length ), source, SourceXml.ReadWellFormed( source ) );
+                if ( changes.Length > 0 )
                 {
-                    Put( path, followed );
+                    Put( path, SourceText.Splice( source, changes ) );
                 }
             }
 
+            // Every link is followed before the first document is written, because any of them can need an ID at the beginning of the removed one.
+            var followed = _documents
+                .SelectMany( document => document.Runs, ( document, run ) => ( document.Path, Run: run ) )
+                .ToDictionary( written => written, written => Changes( written.Path, written.Run, _origins[ written.Run.Path ].Source, _origins[ written.Run.Path ].Elements ) );
             SourcePlace place = default;
             foreach ( var document in _documents )
             {
@@ -108,7 +117,7 @@ public static partial class BookFiles
                 foreach ( var part in document.Parts )
                 {
                     var start = text.Length;
-                    text.Append( part.Path.Length == 0 ? part.Markup : Rewrite( document.Path, part, _origins[ part.Path ].Source, _origins[ part.Path ].Elements ) );
+                    text.Append( part.Path.Length == 0 ? part.Markup : Text( part, followed[ ( document.Path, part ) ] ) );
                     place = part == moved ? new( document.Path, start, text.Length - start ) : place;
                 }
 
@@ -191,36 +200,37 @@ public static partial class BookFiles
             }
         }
 
-        /// <summary>The first element that the removed document left to another one. It gets an ID when it has none, so links can lead to it.</summary>
-        private ( string Path, string? Id ) Beginning( string removed )
+        /// <summary>The first element that the removed document left to its heir gets an ID when it has none and the first link has to lead to it.</summary>
+        private string? Beginning()
         {
-            var heir = _documents.First( document => document.Runs.Any( run => run.Path == removed ) );
-            var first = _origins[ removed ].Elements.FirstOrDefault( element => heir.Runs.Any( run => run.Path == removed && run.Holds( NameEnd( element ) ) ) );
+            var first = _origins[ _removed! ].Elements
+                .FirstOrDefault( element => _documents.Any( document => document.Path == _heir && document.Runs.Any( run => run.Path == _removed && run.Holds( NameEnd( element ) ) ) ) );
             if ( first is null )
-                return ( heir.Path, null );
+                return null;
             if ( first.Id is { } own )
-                return _holders[ ( removed, own ) ];
+                return _holders[ ( _removed!, own ) ].Id;
             var id = NewId( BeginningId );
-            _additions.Add( ( removed, NameEnd( first ), $" {MarkupAttributes.Id}=\"{id}\"" ) );
-            return ( heir.Path, id );
+            _additions.Add( ( _removed!, NameEnd( first ), $" {MarkupAttributes.Id}=\"{id}\"" ) );
+            return id;
         }
 
-        /// <summary>A run of a source as it has to be in the document <paramref name="to"/>.</summary>
-        private string Rewrite( string to, ContentPart run, string source, IEnumerable<SourceElement> elements )
+        /// <summary>A run of a source with the changes its attributes need and the attributes that its elements need.</summary>
+        private string Text( ContentPart run, IEnumerable<( int Start, int Length, string Markup )> changes ) => SourceText.Splice( _origins[ run.Path ].Source[ run.Start..run.End ], _additions
+            .Where( addition => addition.Path == run.Path && run.Holds( addition.Offset ) )
+            .Select( addition => ( Start: addition.Offset, Length: 0, addition.Markup ) )
+            .Concat( changes )
+            .OrderBy( edit => edit.Start )
+            .Select( edit => ( edit.Start - run.Start, edit.Length, edit.Markup ) ) );
+
+        /// <summary>The attributes of a run of a source that have to be different in the document <paramref name="to"/>.</summary>
+        private ( int Start, int Length, string Markup )[] Changes( string to, ContentPart run, string source, IEnumerable<SourceElement> elements )
         {
-            var added = _additions
-                .Where( addition => addition.Path == run.Path && run.Holds( addition.Offset ) )
-                .Select( addition => ( Start: addition.Offset, Length: 0, addition.Markup ) );
-            var changed = elements
+            return [ .. elements
                 .SelectMany( element => element.Attributes )
                 .Where( attribute => run.Holds( attribute.Start ) )
                 .Select( attribute => ( Attribute: attribute, Value: Value( attribute, run.Path, to ) ) )
                 .Where( change => change.Value != change.Attribute.Value )
-                .Select( change => change.Value is { } value ? Written( change.Attribute, value ) : Removed( change.Attribute ) );
-            return SourceText.Splice( source[ run.Start..run.End ], added
-                .Concat( changed )
-                .OrderBy( edit => edit.Start )
-                .Select( edit => ( edit.Start - run.Start, edit.Length, edit.Markup ) ) );
+                .Select( change => change.Value is { } value ? Written( change.Attribute, value ) : Removed( change.Attribute ) ) ];
 
             ( int Start, int Length, string Markup ) Written( SourceAttribute attribute, string value ) =>
                 ( attribute.ValueStart, attribute.ValueLength, XmlSyntax.EscapeQuoted( value, source[ attribute.ValueStart - 1 ] ) );
@@ -281,8 +291,8 @@ public static partial class BookFiles
                 return holder;
             if ( path != _removed )
                 return ( path, id );
-            var broken = id is not null && !_origins[ path ].Elements.Any( element => element.Id == id ) && !_holders.ContainsValue( ( _beginning.Path, id ) );
-            return broken ? ( _beginning.Path, id ) : _beginning;
+            var broken = id is not null && !_origins[ path ].Elements.Any( element => element.Id == id ) && !_holders.ContainsValue( ( _heir, id ) );
+            return ( _heir, broken ? id : _beginning.Value );
         }
 
         private ( string Path, string Suffix )? Target( string from, string value ) => value.StartsWith( '#' ) ? ( from, value ) : Resolve( _paths, from, value );
@@ -311,12 +321,6 @@ public static partial class BookFiles
 
         private void WritePackage()
         {
-            var package = _book.PackagePath!;
-            foreach ( var link in _package.Descendants().Where( element => element.Name.LocalName != EpubElements.Item ).Attributes( MarkupAttributes.Href ) )
-            {
-                link.Value = Follow( package, package, link.Value );
-            }
-
             if ( _removed is not null )
             {
                 RemoveEntries( _book, _package, _removed );

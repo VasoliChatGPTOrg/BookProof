@@ -92,6 +92,24 @@ public sealed partial class StudioWindow
         }
     }
 
+    private void EnsureModulePaneSpace( string pane )
+    {
+        if ( _runtime.Panels.MinimumHeight( pane ) is { } height )
+        {
+            EnsureBottomToolSpace( pane, height );
+        }
+    }
+
+    /// <summary>Offers the panes that the workspace opens with. The bottom region gets the height that they need where it is shown.</summary>
+    private void OpenWorkspacePanes()
+    {
+        ToolsDocking.Offer( ActiveWorkspace.Panes );
+        foreach ( var pane in ActiveWorkspace.Panes.Where( _ => _panels.BottomShown ) )
+        {
+            EnsureModulePaneSpace( pane );
+        }
+    }
+
     private void ShowBottomTools() => _panels.ShowBottom( State.ToolLayout );
 
     private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
@@ -100,7 +118,7 @@ public sealed partial class StudioWindow
         PrepareLayoutChange,
         () => Arrangement.Capture(),
         ( kind, preset ) => Arrangement.ApplyAsync( kind, preset ),
-        () => ToolsDocking.Offer( ActiveWorkspace.Panes ),
+        OpenWorkspacePanes,
         LayoutTitle,
         UiText.Lookup );
 

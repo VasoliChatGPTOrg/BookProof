@@ -70,13 +70,13 @@ public sealed partial class EpubStructureEditor<TOwner>
     public Task MoveSelectedBlocksAsync( int direction ) => host.RunAtSelectionAsync( direction < 0 ? EpubFileCommands.BlocksToPrevious : EpubFileCommands.BlocksToNext,
         edit => MoveBlocksAsync( new( edit.Buffer.Path, edit.Text, edit.Anchor ), edit.Active, direction, edit.Cancellation ) );
 
-    public Task MoveBlocksAsync( StructurePlace from, int to, int direction ) => MoveBlocksAsync( from, to, direction, CancellationToken.None );
+    public Task MoveBlocksAsync( StructurePlace from, int active, int direction ) => MoveBlocksAsync( from, active, direction, CancellationToken.None );
 
     /// <summary>The document that the blocks came to opens at them. The change is one Undo step.</summary>
-    private async Task MoveBlocksAsync( StructurePlace from, int to, int direction, CancellationToken cancellation )
+    private async Task MoveBlocksAsync( StructurePlace from, int active, int direction, CancellationToken cancellation )
     {
         var session = Session;
-        if ( await ApplyToFilesAsync( () => session.MoveBlocksAsync( from.Path, from.Source, from.Offset, to, direction, cancellation ) ) is not { } move )
+        if ( await ApplyToFilesAsync( () => session.MoveBlocksAsync( from.Path, from.Source, from.Offset, active, direction, cancellation ) ) is not { } move )
             return;
         host.SelectDocument( move.To.Path );
         await host.RefreshAfterStructureChangeAsync();

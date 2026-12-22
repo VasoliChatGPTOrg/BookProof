@@ -39,7 +39,9 @@ public static class ValidationRibbons
             1,
             new RibbonColumn( new RibbonRow( tools.Icon( "toc", "RibbonEditToc", "outline" ),
                 new RibbonChoiceMenu( text( "RibbonSpineOrder" ), "layers",
-                    ( text( "MoveTheSelectedDocumentEarlier" ), "file-move-up" ), ( text( "MoveTheSelectedDocumentLater" ), "file-move-down" ) )
+                    ( text( "MoveTheSelectedDocumentEarlier" ), "file-move-up" ), ( text( "MoveTheSelectedDocumentLater" ), "file-move-down" ),
+                    ( text( "MergeTheSelectedDocumentWithTheNext" ), "file-merge-next" ),
+                    ( text( "MoveTheSelectedBlocksToThePreviousDocument" ), "move-blocks-previous" ), ( text( "MoveTheSelectedBlocksToTheNextDocument" ), "move-blocks-next" ) )
                 {
                     ShowLabel = false
                 } ),

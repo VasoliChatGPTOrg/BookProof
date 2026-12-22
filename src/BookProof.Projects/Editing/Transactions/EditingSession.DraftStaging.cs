@@ -100,6 +100,11 @@ public sealed partial class EditingSession
         return drafts.IsEmpty ? Task.FromResult( revision ) : Task.Run( () => revision.ReadWithAsync( drafts, ct ), ct );
     }
 
+    /// <summary>Whether a text of the revision still is <paramref name="source"/>, in a draft without an error or as applied, so a place in it stands where it was read.</summary>
+    public bool StillHolds( string path, string source ) => FindBuffer( BookSide.Revision, path ) is { } buffer
+        ? buffer.Error is null && buffer.Draft == source
+        : Project.After is { } revision && revision.FindResource( path ) is { IsText: true } && revision.GetResourceSource( path ) == source;
+
     private static async Task<Book> StageRevisionDraftsAsync( BookSnapshot snapshot, ImmutableArray<TextResourceEdit> edits,
         ValidationProfile profile, CancellationToken ct )
     {

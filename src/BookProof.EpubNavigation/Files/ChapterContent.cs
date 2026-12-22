@@ -36,6 +36,9 @@ public sealed partial class ChapterContent
     /// <summary>The blocks in document order.</summary>
     public ImmutableArray<SourceElement> Blocks { get; }
 
+    /// <summary>The language that the document is read in; null when it names none.</summary>
+    public string? Language => Body.Effective;
+
     /// <summary>The elements of the whole document in document order.</summary>
     internal IReadOnlyList<SourceElement> Elements => _elements;
 
@@ -66,6 +69,12 @@ public sealed partial class ChapterContent
         var at = Blocks.FirstOrDefault( block => block.Start <= start && start < block.End ) ?? Blocks.FirstOrDefault( block => block.End == start );
         return at is null ? [] : [ at ];
     }
+
+    /// <summary>Where the element with an ID begins; null when there is none. A reference without an ID leads to the start of the document.</summary>
+    public int? OffsetOf( string? id ) => id is null ? 0 : _elements.FirstOrDefault( element => element.Id == id )?.Start;
+
+    /// <summary>The first words of a block; empty for one without text, such as an image or a rule.</summary>
+    public string Excerpt( SourceElement block ) => BookNotes.Excerpt( SourceText.Visible( Source, block.OpenEnd, block.CloseStart ) );
 
     /// <summary>Where the blank text that ends at <paramref name="offset"/> begins.</summary>
     internal int BlankBefore( int offset )
