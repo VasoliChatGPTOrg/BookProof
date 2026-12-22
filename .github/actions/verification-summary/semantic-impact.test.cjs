@@ -83,22 +83,7 @@ function fixture(t) {
 // #703. A hit can travel to another runner and another revision. Unknown models and release runs fail closed.
 test('cached reports require the same inputs, supported model and trusted provenance', t => {
   const {env, read, output, cache} = fixture(t);
-  const repeated = read();
-  assert.ok(!repeated.restore(output));
-  writeFileSync(output, sarif);
-  repeated.finish(output, digest('verified'), 120);
-  assert.equal(JSON.parse(readFileSync(cache)).comparedWith, undefined);
   env.GITHUB_SHA = 'b'.repeat(40);
-  const comparison = read(index, modules('src/Shared/S.cs')[1]);
-  assert.ok(!comparison.restore(output));
-  comparison.finish(output, digest('second archive'), 120);
-  assert.equal(JSON.parse(readFileSync(cache)).comparedWith, 'a'.repeat(40));
-  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
-  env.GITHUB_SHA = 'c'.repeat(40);
-  rmSync(output);
-  env.GITHUB_EVENT_NAME = 'workflow_dispatch';
-  assert.equal(read(), null);
-  env.GITHUB_EVENT_NAME = 'push';
   env.BOOKPROOF_IMPACT = 'observe';
   assert.ok(!read().restore(output));
   env.BOOKPROOF_IMPACT = 'reuse';
@@ -167,4 +152,68 @@ test('shared implementation changes expose isolated inspections without changing
   const full = {jobs: baseline.length, matches: 0};
   assert.deepEqual(measure('global', '.editorconfig'), full);
   assert.deepEqual(measure('release bypass', null, false, true), full);
+});
+
+// #703. Qodana has its own pinned image and scope. An absent digest or a manual run cannot reuse the report.
+test('Qodana reuses a clean pinned scan only with the matching configuration', t => {
+  const {env, read, output} = fixture(t);
+  const policy = output + '.yaml';
+  writeFileSync(policy, 'first');
+  let runs = 0;
+  const scan = () => { runs++; writeFileSync(output, sarif); };
+  const step = read();
+  step.scanQodana('pinned', policy, output, scan);
+  step.finish(output, digest('second'), 12);
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+  rmSync(output);
+  read().scanQodana('pinned', policy, output, scan);
+  assert.equal(runs, 1);
+  assert.equal(readFileSync(output, 'utf8'), sarif);
+  read().scanQodana('changed', policy, output, scan);
+  read().scanQodana(undefined, policy, output, scan);
+  writeFileSync(policy, 'second');
+  read().scanQodana('pinned', policy, output, scan);
+  assert.equal(runs, 4);
+  env.GITHUB_EVENT_NAME = 'workflow_dispatch';
+  assert.equal(read(), null);
+});
+
+// #703. Review both mistakes without making a model's answer a CI verdict.
+test('impact review samples both outcomes without replacement and reports disagreements', () => {
+  const {sample, compare} = require('../../../scripts/impact-review.cjs');
+  const rows = ['run', 'run', 'skip', 'skip'].map((action, owner) => ({owner, inspect: action, qodana: action}));
+  const selected = sample(rows, () => 0);
+  assert.deepEqual(selected.map(row => row.owner), [2, 0, 1]);
+  const reviewed = compare(selected, [rows[0], rows[2], rows[0]]);
+  assert.deepEqual(reviewed.map(item => item.verdict), ['Investigate inspect, qodana', 'Investigate inspect, qodana', 'Agrees']);
+  assert.equal(compare(selected)[0].verdict, 'Uncertain');
+  assert.equal(sample([]).length, 0);
+});
+
+// #703. The model predicts from the diff alone. A disagreement or outage must leave the package gate intact.
+test('the advisory reviewer cannot see decisions, mutate receipts or require model availability', async t => {
+  const {review} = require('../../../scripts/impact-review.cjs');
+  const root = mkdtempSync(join(tmpdir(), 'impact-review-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  mkdirSync(join(root, 'build'));
+  writeFileSync(join(root, 'build/modules.json'), JSON.stringify({modules: [{...consumer, dependencies: [producer.id]}, producer]}));
+  const evidence = join(root, 'module-evidence.json');
+  writeFileSync(evidence, JSON.stringify({prepared: [consumer.id]}));
+  const summary = {addHeading: () => summary, addRaw() {}, write() {}};
+  const context = {payload: {repository: {private: false}, before: 'a'.repeat(40)}, eventName: 'push',
+    sha: 'b'.repeat(40), ref: 'refs/heads/main'};
+  const api = {context, core: {summary, notice() {}}, github: {rest: {repos: {compareCommitsWithBasehead: () =>
+    ({data: {files: [{filename: 'src/Shared/S.cs', patch: 'public void Overload()'}]}})}}}};
+  let prompt;
+  await review(api, async (_, options) => {
+    prompt = JSON.parse(options.body).messages[1].content;
+    return {ok: true, json: () => ({choices: [{message: {content: '{"predictions":[{"inspect":"run","qodana":"unknown"}]}'}}]})};
+  }, root);
+  assert.match(prompt, /Overload/);
+  assert.doesNotMatch(prompt, /verified package|"skip"/);
+  const result = () => JSON.parse(readFileSync(evidence));
+  assert.equal(result().impactReview.checks[0].verdict, 'Investigate inspect');
+  await review(api, async () => ({ok: false, status: 403}), root);
+  assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
+  assert.deepEqual(result().prepared, [consumer.id]);
 });

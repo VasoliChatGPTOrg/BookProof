@@ -32,7 +32,7 @@ function affected(before, after) {
 function keys(entry, index, tool) {
   const signatures = index.symbols.map(({id, accessibility, contract}) => [id, accessibility, contract]);
   const model = digest({source: entry.local, context: index.context, symbols: index.symbols});
-  // Only inspect is eligible here. The exact keys continue to cover runtime and archive consumers.
+  // Runtime tests and packaging keep their exact input keys.
   return {inspect: digest({model, tool}), api: digest(signatures), compile: model,
     package: entry.binary, tests: entry.fingerprint};
 }
@@ -63,8 +63,9 @@ function impact(root, entry, env, tool, compile) {
   let index, inputs, report, equivalent = false;
   let reason = 'cold cache';
   let changed;
-  const audit = !Number.isSafeInteger(Number(env.GITHUB_RUN_NUMBER)) || Number(env.GITHUB_RUN_NUMBER) % 20 === 0;
-  let confirmation;
+  const run = Number(env.GITHUB_RUN_NUMBER);
+  const audit = !Number.isSafeInteger(run) || run % 20 === 0;
+  let previous, qodana, reusedQodana = false;
   function prepare() {
     try {
       compile();
@@ -75,14 +76,10 @@ function impact(root, entry, env, tool, compile) {
       }
       inputs = keys(entry, index, sha256(readFileSync(tool)));
       if (!env.IMPACT_MATCH) return;
-      const previous = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
+      previous = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
       changed = affected([previous.index], [index]).size;
       equivalent = previous.keys.inspect === inputs.inspect;
       if (!equivalent) reason = 'source, tool, declarations or reference context changed';
-      else if (!/^[a-f0-9]{40}$/.test(previous.comparedWith) || previous.comparedWith === previous.commit) {
-        reason = 'matching inputs require a second independent clean inspection';
-        if (previous.commit !== env.GITHUB_SHA) confirmation = previous.commit;
-      }
       else if (env.BOOKPROOF_IMPACT === 'observe') reason = 'matching cached evidence, fresh comparison required';
       else if (audit) reason = 'periodic full comparison';
       else {
@@ -95,23 +92,40 @@ function impact(root, entry, env, tool, compile) {
     }
   }
 
+  function scanQodana(image, policy, file, scan) {
+    if (!inputs || !image) return scan();
+    inputs.qodana = digest({model: inputs.compile, image, policy: sha256(readFileSync(policy))});
+    if (!audit && env.BOOKPROOF_IMPACT === 'reuse' && previous?.keys.qodana === inputs.qodana) {
+      try { reusedQodana = clean(previous.qodana); } catch { reusedQodana = false; }
+    }
+    if (reusedQodana) {
+      writeFileSync(file, previous.qodana);
+    } else scan();
+    qodana = readFileSync(file, 'utf8');
+  }
   function finish(output, archive, elapsed) {
+    const decisions = {owner, head: env.GITHUB_SHA, base: previous?.commit, inspect: report ? 'skip' : 'run',
+      qodana: reusedQodana ? 'skip' : 'run', reason, changed};
+    const folder = join(root, '.bookproof/module-cache');
+    mkdirSync(folder, {recursive: true});
+    writeFileSync(join(folder, owner + '.impact.json'), JSON.stringify(decisions));
     const message = ['### Scoped InspectCode', '', (report ? 'Restored' : 'Executed') + ' — ' + reason + '.',
       (index?.symbols?.length ?? 0) + ' declarations. ' + (changed === undefined ? 'No comparable index.' :
         changed + ' declarations changed or depend on changes.'),
       (equivalent && !report ? 'Matching result verified again in ' + (elapsed / 1000).toFixed(2) + ' s. ' : '') +
-      'Mandatory cleanup, Qodana, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];
+      'Scoped Qodana: ' + (reusedQodana ? 'restored' : 'executed') + '.',
+      'Mandatory cleanup, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, '\n' + message.join('\n'));
-    if (!inputs || (equivalent && !confirmation) || !hex(archive) || !env.GITHUB_OUTPUT) return;
+    if (!inputs || (equivalent && reusedQodana) || !hex(archive) || !env.GITHUB_OUTPUT) return;
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
     const record = JSON.stringify({owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
-      success: true, index, keys: inputs, comparedWith: confirmation, report: result});
+      success: true, index, keys: inputs, report: result, qodana});
     mkdirSync(cache, {recursive: true});
     writeFileSync(path, record);
     appendFileSync(env.GITHUB_OUTPUT, 'semantic=' + prefix(owner) + sha256(record) + '\n');
   }
-  return {capture, prepare, finish, restore(output) {
+  return {capture, prepare, finish, scanQodana, restore(output) {
     if (!report) return false;
     writeFileSync(output, report);
     return true;

@@ -46,18 +46,22 @@ function worker(root, owner, plan, env, execute = execFileSync) {
     });
     if (source) time(part, 'Semantic index and evidence', source.prepare);
     const started = performance.now();
-    time(part, 'InspectCode', () => {
-      const output = join(report, part + '.sarif');
-      if (source && source.restore(output)) return gate(output);
+    const output = join(report, part + '.sarif');
+    function inspectCode() {
+      rmSync(output, {force: true});
       // #670. Cleanup already built the Debug model. Only the global workflow can see downstream callers.
       run(jb, 'inspectcode', join(root, solution), '--no-build', '--no-swea', '--severity=HINT',
         '--exclude=**/external/**;**/bin/**;**/obj/**',
         '--properties=' + Object.entries(properties).map(pair => pair.join('=')).join(';'),
         '--caches-home=' + join(work, 'inspect-cache-' + part), '--format=Sarif', '--output=' + output);
       gate(output);
+    }
+    time(part, 'InspectCode', () => {
+      if (source && source.restore(output)) return gate(output);
+      inspectCode();
     });
     if (source) inspectionTime = performance.now() - started;
-    analyze(root, {owner, part, solution, output: join(report, part), codeql: env.CODEQL}, scoped, env);
+    analyze(root, {owner, part, solution, output: join(report, part), codeql: env.CODEQL}, scoped, env, source);
   }
 
   function build() {

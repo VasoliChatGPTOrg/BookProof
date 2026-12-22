@@ -614,6 +614,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      models: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -641,6 +642,15 @@ jobs:
             const evidence = await require('./.github/actions/verification-summary/modules.cjs')(
               {github, context, core}, registry.modules.map(item => item.id), JSON.parse(process.env.RESULTS), registry, JSON.parse(process.env.SCHEDULE));
             require('node:fs').writeFileSync('module-evidence.json', JSON.stringify(evidence));
+      - name: Review a sample of impact decisions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await require('./scripts/impact-review.cjs').review({context, core, github, token: process.env.GITHUB_TOKEN});
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Retain module evidence for this attempt
         if: ${{ !cancelled() && hashFiles('module-evidence.json') != '' }}
         uses: actions/upload-artifact@v7

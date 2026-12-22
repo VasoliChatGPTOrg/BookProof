@@ -121,29 +121,50 @@ function gate(path) {
   if (count) throw new Error('Findings in ' + path);
 }
 
-function analyze(root, scope, run, env = process.env) {
+function pinnedImage(image) {
+  try {
+    const manifest = execFileSync('docker', ['buildx', 'imagetools', 'inspect', image],
+      {encoding: 'utf8', timeout: 15000, stdio: ['ignore', 'pipe', 'pipe']});
+    const digest = /^Digest:\s+(sha256:[a-f0-9]{64})\s*$/m.exec(manifest)?.[1];
+    return digest && image + '@' + digest;
+  } catch {
+    return undefined;
+  }
+}
+
+function analyze(root, scope, run, env = process.env, evidence) {
   const {solution, codeql} = scope;
   const out = resolve(root, scope.output);
   const image = configure(root, scope);
   mkdirSync(out, {recursive: true});
-  stage(scope, 'Qodana', () => {
+  const pinned = evidence && env.GITHUB_ACTIONS === 'true' ? pinnedImage(image) : undefined;
+  const file = join(out, 'qodana.sarif.json');
+  function scanSource() {
+    // Test analysis can overwrite the shared config before a post-build audit.
+    configure(root, scope);
+    rmSync(file, {force: true});
     // An explicit empty baseline prevents a cloud baseline from hiding findings.
     writeFileSync(join(root, baselinePath), JSON.stringify({version: '2.1.0',
       runs: [{tool: {driver: {name: 'QDNET'}}, results: []}]}));
     const scan = ['docker', 'run', '--rm', '-v', root + ':/data/project', '-v', out + ':/data/results',
-      '-e', 'QODANA_TOKEN', image, '--config', configPath, '--baseline', '/data/project/' + baselinePath,
+      '-e', 'QODANA_TOKEN', pinned || image, '--config', configPath, '--baseline', '/data/project/' + baselinePath,
       '--results-dir', '/data/results'];
     try {
       try { run(...scan); }
       catch (error) {
         if (error.status !== 125 || env.GITHUB_ACTIONS !== 'true') throw error;
-        temporary('qodana-pull-', dir => run('docker', '--config', dir, 'pull', image));
+        temporary('qodana-pull-', dir => run('docker', '--config', dir, 'pull', pinned || image));
         run(...scan);
       }
     } finally {
       if (env.GITHUB_ACTIONS === 'true') run('sudo', 'chown', '-R', process.getuid() + ':' + process.getgid(), root, out);
     }
-    gate(join(out, 'qodana.sarif.json'));
+    gate(file);
+  }
+  stage(scope, 'Qodana', () => {
+    if (!evidence) return scanSource();
+    evidence.scanQodana(pinned, join(root, configPath), file, scanSource);
+    gate(file);
   }, env);
   temporary('bookproof-codeql-', dir => {
     const database = join(dir, 'db');

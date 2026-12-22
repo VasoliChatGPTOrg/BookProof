@@ -1,7 +1,6 @@
 # Incremental inspection evidence (#703)
 
-The module worker requires **two fresh clean inspections on distinct main revisions** for the same analysis key.
-On a subsequent eligible package miss it can reuse the isolated Debug source InspectCode report. A green package
+After one verified main result the module worker may reuse source InspectCode and Qodana independently. A green package
 receipt takes the existing fast path. The package scheduler, exact dependency verification, integration and application
 publishing decisions are unchanged.
 
@@ -29,11 +28,19 @@ publishing decisions are unchanged.
    A miss or invalid record runs inspection. The owner prefix retrieves the most recent evidence, so an older equivalent
    entry can be missed after an intervening change. A clean rebuild bypasses both read and write paths.
 
-The independent inspection key includes the local implementation even for private edits. API and compiler model keys
-are diagnostic only. Packaging and test keys remain exact. Cleanup, compilation, Qodana, CodeQL, tests, cross-module
-checks and whole-program inspection need stronger evidence to narrow their scopes. Release builds and pull requests
-cannot opt themselves into reuse. Only main pushes qualify. Every twentieth run and manual or scheduled runs force a fresh
-inspection when the worker runs. This sampling policy does not replace periodic full rebuilds.
+An internal edit changes the local inspection key. Scoped Qodana also requires an identical generated policy and
+an immutable digest for the scanner image. Missing registry evidence forces a scan. Only main pushes qualify.
+Every twentieth run forces fresh analysis on selected workers. Clean rebuilds bypass the cache. Runtime tests,
+cleanup, compilation, CodeQL, integration and package verification keep their existing scope.
+
+## Advisory review
+
+After module jobs finish, the composition step randomly samples up to three decisions including both reused
+and fresh checks when possible. On public main pushes GitHub Models receives a bounded public diff, the
+owner and dependency paths. It predicts which inspections to run without seeing the recorded decisions.
+Review mismatches in the job summary and the impactReview field of module-evidence.json. Compare the complete
+diff and the compiler input evidence before changing an invalidation rule. A model disagreement cannot promote
+a package or change a gate. Missing model access leaves the sample for manual review.
 
 ## Reproducible planner experiment
 

@@ -100,7 +100,7 @@ jobs:
         id: worker
         if: steps.receipt.outputs.verified == 'false'
         env:
-          # #703. Collect equivalence evidence before allowing a cached report to replace a fresh inspection.
+          # #703. Reuse verified scoped results on main pushes. Rebuilds bypass the index.
           BOOKPROOF_IMPACT: ${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || 'off' }}
           IMPACT_MATCH: ${{ steps.semantic.outputs.cache-matched-key }}
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -155,11 +155,12 @@ jobs:
           path: |
             .bookproof/module-cache/${{ steps.cache-key.outputs.filename }}
             .bookproof/module-cache/${{ steps.cache-key.outputs.filename }}.json
+            .bookproof/module-cache/${{ inputs.module }}.impact.json
           include-hidden-files: true
           overwrite: true
           if-no-files-found: error
       - name: Cache the tested package for later runs
-        if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
         with:
           path: .bookproof/module-cache
