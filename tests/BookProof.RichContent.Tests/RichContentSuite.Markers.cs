@@ -1,3 +1,8 @@
+using System.Globalization;
+using Vipl.BookProof.BlockEditing;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.RichContent.Localization;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.RichContent.Tests;
@@ -9,25 +14,44 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "Marker commands need a content position and the scan marker also needs a loaded PDF" ) ]
     public async Task MarkerPosition()
     {
-        var editing = "read-only";
-        var scan = false;
-        var locale = "en";
-        MarkerCommands commands = new( () => editing, () => scan, key => locale + key );
-        var ( router, record, last ) = Recorder();
+        using var workspace = await WorkspaceAsync( "<p>Plain<span id='p6' role='doc-pagebreak' aria-label='6'/> text</p>" );
+        var router = workspace.Router;
         const string scanPage = "page-from-pdf";
         string[] all = [ "insert-page", "page-auto-increment", scanPage, "insert-thematic-break", "insert-anchor" ];
-        commands.Register( router,
-            new( record( all[ 0 ] ), record( all[ 1 ] ), record( all[ 2 ] ), record( all[ 3 ] ), record( all[ 4 ] ) ) );
-        Assert.True( all.All( id => router.Unavailable( id ) == editing ) );
-        Assert.True( await router.ExecuteAsync( scanPage ) == editing && last() is null );
-        editing = null;
-        locale = "sr";
-        Assert.True( await router.ExecuteAsync( scanPage ) == "srPageFromPdfRequiresScan" && last() is null );
-        Assert.True( all.Where( id => id != scanPage ).All( id => router.Unavailable( id ) is null ) );
-        scan = true;
-        foreach ( var id in all )
+        workspace.Select( "text" );
+        await workspace.AssertReadOnlyAsync( all );
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
+        Assert.Equal( RichContentText.Resources.GetString( nameof( RichContentText.PageFromPdfRequiresScan ), CultureInfo.CurrentUICulture ), await router.ExecuteAsync( scanPage ) );
+        Assert.NotEqual( RichContentText.Resources.GetString( nameof( RichContentText.PageFromPdfRequiresScan ), CultureInfo.InvariantCulture ), router.Unavailable( scanPage ) );
+        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+        Assert.All( all, id => Assert.True( id == scanPage || router.Unavailable( id ) is null ) );
+        Assert.Empty( workspace.Shown() );
+
+        workspace.Session = new( new ReviewProject
         {
-            Assert.True( await router.ExecuteAsync( id ) is null && last() == id );
+            After = workspace.Book,
+            PdfContent = [ 1 ]
+        } );
+        await AssertAsksAsync( workspace, "insert-page", "page 2" );
+        await AssertAsksAsync( workspace, "page-auto-increment", "page 7" );
+        await AssertAsksAsync( workspace, "insert-anchor", "anchor-1" );
+        // A page of the scan with no printed label or with several refuses instead of inventing one.
+        await AssertRefusesLabelsAsync( RichContentText.PdfPageHasNoPrintedLabel );
+        workspace.Labels = [ "12", "xii" ];
+        await AssertRefusesLabelsAsync( RichContentText.PdfPageLabelAmbiguous );
+        workspace.Labels = [ "12" ];
+        await AssertAsksAsync( workspace, scanPage, "page 12" );
+        var expected = SourceBreaks.InsertThematicBreak( workspace.Buffer.Draft, workspace.Anchor, workspace.Active, TestContext.Current.CancellationToken );
+        Assert.Null( await router.ExecuteAsync( "insert-thematic-break" ) );
+        Assert.Equal( expected.Text, workspace.Buffer.Draft );
+        Assert.Equal( [ RichContentText.ThematicBreakInserted ], workspace.Shown() );
+        return;
+
+        async Task AssertRefusesLabelsAsync( string message )
+        {
+            var refusal = await Assert.ThrowsAsync<BookOperationRefusedException>( () => router.ExecuteAsync( scanPage ) );
+            Assert.Equal( ControlsText.Format( message, workspace.Session.Project.PdfPage ), refusal.Message );
+            Assert.Empty( workspace.Shown() );
         }
     }
 }

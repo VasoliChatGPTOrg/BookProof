@@ -8,6 +8,7 @@ public sealed class SourceLanguageCommands( Func<SourceEditingSession?> current,
     public const string Element = "element-language";
     public const string Document = "document-language";
     public const string Detect = "detect-language";
+    public const string Inventory = "book-languages";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Selection { get; } = [
         ( Element, "SetSelectedXHTMLElementLanguage", "typography" )
@@ -21,12 +22,13 @@ public sealed class SourceLanguageCommands( Func<SourceEditingSession?> current,
         ( Document, "SetCurrentHTMLDocumentLanguage", "typography" )
     ];
 
-    public void Register<T>( CommandRegistry<T> router, Action menu, Func<bool, Task> edit, Func<Task> detect ) where T : ICommandDeclaration
+    public void Register<T>( CommandRegistry<T> router, Action menu, Func<bool, Task> edit, Func<Task> detect, Func<Task> inventory ) where T : ICommandDeclaration
     {
         router.Register( Menu, menu, () => Unavailable( true ) );
         router.Register( Document, () => edit( true ), () => Unavailable( true ) );
         router.Register( Element, () => edit( false ), () => Unavailable( false ) );
         router.Register( Detect, detect, DetectionUnavailable );
+        router.Register( Inventory, inventory, () => current()?.Editing is { Project.After: not null } ? null : text( "OpenARevisionEPUBFirst" ) );
     }
 
     private string? DetectionUnavailable()

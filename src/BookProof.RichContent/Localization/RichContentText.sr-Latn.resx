@@ -441,4 +441,43 @@
   <data name="RibbonRemoveFootnote" xml:space="preserve">
     <value>Ukloni fusnotu</value>
   </data>
+  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
+    <value>Obrisati izabranu tabelu, uključujući redove i natpis?</value>
+  </data>
+  <data name="ListStructureUpdatedDraft" xml:space="preserve">
+    <value>Struktura liste je ažurirana u zajedničkom nacrtu. Opozovi je dostupno; primenite da potvrdite.</value>
+  </data>
+  <data name="PageFromPdfRequiresScan" xml:space="preserve">
+    <value>Otvorite skenirani PDF i kalibrišite njegove strane pre korišćenja PDF strane za marker.</value>
+  </data>
+  <data name="PdfPageHasNoPrintedLabel" xml:space="preserve">
+    <value>PDF strana {0} nema kalibrisanu štampanu oznaku; kalibrišite je pre umetanja markera sa nje.</value>
+  </data>
+  <data name="PdfPageLabelAmbiguous" xml:space="preserve">
+    <value>Više štampanih oznaka odgovara PDF strani {0}; izaberite oznaku u uređivaču markera.</value>
+  </data>
+  <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
+    <value>Ukloniti izabranu sliku iz ovog dokumenta? Datoteka slike će ostati u knjizi.</value>
+  </data>
+  <data name="RibbonDeleteTable" xml:space="preserve">
+    <value>Obriši tabelu</value>
+  </data>
+  <data name="RibbonInsertCaption" xml:space="preserve">
+    <value>Umetni natpis</value>
+  </data>
+  <data name="RibbonListOfFigures" xml:space="preserve">
+    <value>Spisak slika</value>
+  </data>
+  <data name="RibbonRemoveImage" xml:space="preserve">
+    <value>Ukloni sliku</value>
+  </data>
+  <data name="SelectedImageRemoved" xml:space="preserve">
+    <value>Izabrana slika je uklonjena</value>
+  </data>
+  <data name="SelectedTableDeleted" xml:space="preserve">
+    <value>Izabrana tabela je obrisana</value>
+  </data>
+  <data name="ThematicBreakInserted" xml:space="preserve">
+    <value>Tematski prelom je umetnut u nacrt; Opozovi ga uklanja zajedno sa podelom pasusa.</value>
+  </data>
 </root>

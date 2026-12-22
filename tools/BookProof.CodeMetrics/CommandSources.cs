@@ -28,7 +28,8 @@ internal sealed class CommandSources
             var surface = Surfaces.Any( part => path.Split( '/', 3 )[ 2 ].Contains( part, StringComparison.Ordinal ) );
             var source = File.ReadAllText( file );
             var provider = source.Contains( "IStudioContentCommand", StringComparison.Ordinal ) || source.Contains( "IStudioCommandModule", StringComparison.Ordinal );
-            if ( !provider && !owners.Contains( name ) && !surface && !source.Contains( "Placement", StringComparison.Ordinal )
+            if ( !provider && !owners.Contains( name ) && !surface && !name.EndsWith( "Commands.cs", StringComparison.Ordinal )
+                && !source.Contains( "Placement", StringComparison.Ordinal )
                 && !source.Contains( "RibbonButton", StringComparison.Ordinal ) && !source.Contains( "RibbonChoiceMenu", StringComparison.Ordinal )
                 && name is not ( "SourceViewCommands.cs" or "ReferenceSourceCommands.cs" or "ParagraphPropertyWorkflows.cs" or "StudioThemes.cs" or "StudioWindow.SourceEditing.cs" ) )
                 continue;
@@ -42,9 +43,17 @@ internal sealed class CommandSources
         }
         foreach ( var ( name, unit ) in _files )
         {
+            var entries = IndexTables( name, unit );
             if ( owners.Contains( name ) )
             {
-                IndexHandler( name, unit );
+                _handlers[ name ] = entries;
+            }
+        }
+        foreach ( var ( name, unit ) in _files )
+        {
+            if ( _handlers.TryGetValue( name, out var ids ) )
+            {
+                IndexRegistrations( ids, unit );
             }
             IndexModule( name, unit );
             IndexPlacements( name, unit );
@@ -87,14 +96,19 @@ internal sealed class CommandSources
         return _constants.GetValueOrDefault( key );
     }
 
-    private void IndexHandler( string name, CompilationUnitSyntax unit )
+    // #646. A module registers the IDs of its command lists, through a local function or in a loop over one of their tables.
+    private void IndexRegistrations( HashSet<string> ids, CompilationUnitSyntax unit )
     {
-        var ids = _handlers[ name ] = [];
         foreach ( var call in unit.DescendantNodes().OfType<InvocationExpressionSyntax>() )
         {
-            if ( call.Expression.ToString() is not ( "router.Register" or "_commandRouter.Register" or "register" ) )
+            var local = call.Expression is IdentifierNameSyntax function && function.Identifier.ValueText.StartsWith( "Register", StringComparison.Ordinal );
+            if ( !local && call.Expression.ToString() is not ( "router.Register" or "_commandRouter.Register" or "register" ) )
                 continue;
-            var key = call.ArgumentList.Arguments.First().Expression;
+            foreach ( var loop in call.Ancestors().OfType<CommonForEachStatementSyntax>() )
+            {
+                ids.UnionWith( _tables.GetValueOrDefault( loop.Expression.ToString() ) ?? [] );
+            }
+            var key = call.ArgumentList.Arguments.FirstOrDefault()?.Expression;
             if ( Resolve( key ) is { } id )
             {
                 ids.Add( id );
@@ -110,6 +124,11 @@ internal sealed class CommandSources
                 }
             }
         }
+    }
+
+    private HashSet<string> IndexTables( string name, CompilationUnitSyntax unit )
+    {
+        var ids = new HashSet<string>();
         foreach ( var table in unit.DescendantNodes().OfType<CollectionExpressionSyntax>() )
         {
             if ( table.Parent is ArgumentSyntax || table.Parent is ArrowExpressionClauseSyntax )
@@ -134,6 +153,7 @@ internal sealed class CommandSources
                 _tables[ type.Identifier.ValueText + "." + property.Identifier.ValueText ] = group;
             }
         }
+        return ids;
     }
 
     private void IndexModule( string file, CompilationUnitSyntax unit )

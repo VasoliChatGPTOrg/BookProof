@@ -22,8 +22,6 @@ public interface ISourceEditHost
     void UpdateDocumentStatus();
 }
 
-public delegate Task<SourceStructureResult> SourceRemoval( SourceBuffer buffer, int anchor, int active, CancellationToken cancellation );
-
 /// <summary>Runs content dialogs and applies their edits to the originating Code or Design selection.</summary>
 public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkflows commands, LatestOperation transforms )
 {
@@ -61,8 +59,6 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         }
     }
 
-    public bool OwnsSource( SourceSnapshot source ) => Selections.OwnsSource( source );
-
     public ContentSelection? Capture( string command ) => host.CommandRefused( command ) ? null : Selections.Capture();
 
     public bool IsCurrent( ContentSelection input )
@@ -78,28 +74,8 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
 
     public bool IsCurrent( ContentDialogContext context ) => IsCurrent( context.Selection ) && context.Version == host.Session.ChangeVersion;
 
-    /// <summary>Preview and confirm a removal against the same document version and selection.</summary>
-    public Task RemoveAsync( string command,
-        string message,
-        string stale,
-        string status,
-        SourceRemoval remove,
-        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe,
-        Func<string, Task<bool>> confirm ) => RunDialogAsync( command,
-            async ( context, work ) =>
-    {
-        var input = context.Selection;
-        var detail = describe is null ? message : await describe( input, work );
-        if ( !work.IsCurrent || !await confirm( detail ) )
-            return;
-        if ( !work.IsCurrent || !IsCurrent( context ) )
-        {
-            host.Report( stale );
-            return;
-        }
-        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
-        await ShowTransactionAsync( input, change, status );
-    } );
+    /// <summary>Gives a feature the selection as one edit that knows when its place or its command is no longer the current one.</summary>
+    public Task RunAsync( string command, Func<IContentEdit, Task> edit ) => RunDialogAsync( command, ( context, work ) => edit( new ContentEdit( this, host, context, work ) ) );
 
     /// <summary>A transaction already wrote its result. Restore the range only in the originating resource.</summary>
     public async Task ShowTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
@@ -111,14 +87,14 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         var source = Selections.CaptureSource( buffer );
         if ( !Selections.IsLive( source ) )
             return;
-        if ( OwnsSource( source ) )
+        if ( Selections.OwnsSource( source ) )
         {
             host.SetContentSelection( source.Buffer, result );
         }
         await host.RefreshAfterDraftEditAsync();
         if ( !Selections.IsLive( source ) || !source.DraftUnchanged )
             return;
-        if ( OwnsSource( source ) && Selections.UsesCode && host.FindEditor( source.Buffer ) is { } editor )
+        if ( Selections.OwnsSource( source ) && Selections.UsesCode && host.FindEditor( source.Buffer ) is { } editor )
         {
             new SourceSelection( result.Anchor, result.Active ).Restore( editor, true );
         }
@@ -189,5 +165,45 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         {
             host.SetContentSelection( input.Source.Buffer, result );
         }
+    }
+
+    private sealed class ContentEdit( SourceContentEdits edits, ISourceEditHost host, ContentDialogContext context, LatestOperation.Ticket work ) : IContentEdit
+    {
+        private ContentSelection Selection => context.Selection;
+
+        public EditingSession Session => Selection.Source.Session;
+
+        public Book Book => Selection.Source.Book;
+
+        public SourceBuffer Buffer => Selection.Source.Buffer;
+
+        public string Text => Selection.Source.Text;
+
+        public int Anchor => Selection.Range.Anchor;
+
+        public int Active => Selection.Range.Active;
+
+        public ValidationProfile Profile => context.Profile;
+
+        public CancellationToken Cancellation => work.Token;
+
+        public DocumentSelection? DesignRange => Selection.Design;
+
+        public bool IsCurrent => work.IsCurrent && edits.IsCurrent( context );
+
+        public bool OwnsDocument => host.Selections.OwnsSource( Selection.Source );
+
+        public ( int Anchor, int Active ) ReadInsertion()
+        {
+            var range = SourceSelectionState.TextRange( Selection );
+            return ( range.Anchor, range.Active );
+        }
+
+        public async Task<bool> TransformAsync( Func<string, int, int, CancellationToken, SourceStructureResult> change, string status ) =>
+            IsCurrent && await edits.TransformAsync( Selection, change, status, () => IsCurrent );
+
+        public Task ShowAsync( SourceStructureResult written, string status ) => edits.ShowTransactionAsync( Selection, written, status );
+
+        public void Report( string status ) => host.Report( status );
     }
 }

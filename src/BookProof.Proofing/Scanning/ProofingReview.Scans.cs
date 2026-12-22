@@ -142,6 +142,28 @@ public sealed partial class ProofingReview
         host.Report( ControlsText.Format( ControlsText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) ) );
     }
 
+    public Task FindMixedScriptsAsync() => FindAsync( ProofingScanCommands.MixedScripts, ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) );
+
+    public Task FindRepeatedPassagesAsync() => FindAsync( ProofingScanCommands.RepeatedPassages, RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) );
+
+    /// <summary>Lists the findings in the selected text, or in the whole chapter without a selection, and opens the chosen one.</summary>
+    private Task FindAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect, Func<ImmutableArray<T>, string, DialogView> list ) =>
+        host.RunAtSelectionAsync( command,
+            async edit =>
+    {
+        var ( start, end, scope ) = edit.Anchor == edit.Active
+            ? ( 0, edit.Text.Length, ControlsText.OptimizationCurrentHtml )
+            : ( edit.Anchor, edit.Active, ControlsText.OptimizationSelection );
+        var findings = await Task.Run( () => inspect( edit.Text, start, end, edit.Cancellation ), edit.Cancellation );
+        if ( edit.IsCurrent && await host.ShowAsync<SourceTextRange?>( list( findings, scope ) ) is { } target && edit.IsCurrent )
+        {
+            await host.RevealAsync( new DocumentLocation( edit.Buffer.Side, edit.Buffer.Path )
+            {
+                SourceOffset = target.Offset
+            } );
+        }
+    } );
+
     private ProofingScope? CaptureScope( string command ) =>
         host.Refused( command ) || host.Current is not { } session ? null : scopes.Capture( session, host.CaptureSelection, host.ReadRevision );
 

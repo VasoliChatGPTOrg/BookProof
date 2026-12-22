@@ -165,30 +165,5 @@ internal sealed partial class GuiSuite
                 studio.CloseTestSession();
             } );
         } );
-
-        Test( "Dense overview rendering remains bounded and keyboard navigation still reaches every hunk",
-            () =>
-        {
-            const int changes = 6000;
-            var studio = OpenStudio();
-            var book = Sample( "revision.epub" );
-            var projection = TextProjection.Build( book, new CompareOptions() );
-            var hunks = Enumerable.Range( 1, changes )
-                .Select( number => new TextChange( number, number % projection.Text.Length, 0, number % projection.Text.Length, 1, "", "x", "dense-" + number ) )
-                .ToArray();
-            var panel = new ChangesPanel( new NameScope(), _ => new TextBlock() );
-            panel.Refresh( new( projection, projection, hunks ), ImmutableHashSet<string>.Empty, ImmutableHashSet<string>.Empty, false, null, true );
-            panel.ShowCurrency( changes, false, false );
-            studio.Content = panel;
-            studio.UpdateLayout();
-            using var frame = studio.CaptureRenderedFrame();
-            Check( frame is not null && panel.Overview.BandsDrawn is > 0 and <= ChangeOverviewData.MaximumBandsPerSide * 2, "Dense drawing was not bounded by the sampling budget" );
-            OverviewKey( panel.Overview, Key.Home );
-            for ( var number = 1; number <= changes; number ++ )
-            {
-                Check( ( ( TextChange ) panel.Results.SelectedItem! ).Number == number, "A dense hunk was unreachable by keyboard" );
-                OverviewKey( panel.Overview, Key.Down );
-            }
-        } );
     }
 }

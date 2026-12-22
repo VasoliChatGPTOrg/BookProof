@@ -1,4 +1,5 @@
 using Vipl.BookProof.DocumentSurfaces.Localization;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.SourceEditing;
 using Vipl.BookProof.Validation.Localization;
 
@@ -34,13 +35,33 @@ public interface ICharacterFormattingHost
 /// <summary>Formats the text selected in Code or Design and keeps the format that the painter copied.</summary>
 public sealed class CharacterFormatting( ICharacterFormattingHost host )
 {
+    public const string DefaultTextColor = "color-default";
     public const string CustomTextColor = "custom-text-color";
     public const string CustomHighlight = "custom-highlight";
     private InlineFormat? _copied;
 
-    public InlineFormattingCommands Commands => field ??= new( host.EditingUnavailable, host.SelectionUnavailable, () => host.ContentEdits.HasSelectedText, () => _copied is not null );
+    /// <summary>A format and a color need a selected range. Copying needs a content position. Applying needs a copied format first.</summary>
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
+    {
+        foreach ( var ( id, format ) in InlineFormattingCommands.Formats )
+        {
+            router.Register( id, () => ToggleAsync( id, format ), RangeUnavailable );
+        }
 
-    public InlineFormattingActions Actions => field ??= new( ToggleAsync, ClearAsync, CopyAsync, ApplyCopiedAsync );
+        router.Register( InlineFormattingCommands.Clear, ClearAsync, RangeUnavailable );
+        router.Register( InlineFormattingCommands.Copy, CopyAsync, host.SelectionUnavailable );
+        router.Register( InlineFormattingCommands.Apply, ApplyCopiedAsync, () => _copied is null ? FormattingText.CopyInlineFormattingFirst : RangeUnavailable() );
+        RegisterColor( FormattingMenus.TextColorPrefix, CssProperties.Color );
+        RegisterColor( FormattingMenus.HighlightPrefix, CssProperties.BackgroundColor );
+        router.Register( DefaultTextColor, () => ApplyAsync( DefaultTextColor, CssProperties.Color, "inherit" ), RangeUnavailable );
+        router.Register( [ CustomTextColor, CustomHighlight ], ApplyPickedColorAsync, _ => RangeUnavailable() );
+        return;
+
+        void RegisterColor( string prefix, string property ) => router.RegisterPrefix( prefix, id => ApplyAsync( id, property, id[ prefix.Length .. ] ), RangeUnavailable );
+    }
+
+    /// <summary>Why no selected text can be formatted now, or null.</summary>
+    public string? RangeUnavailable() => host.EditingUnavailable() ?? ( host.ContentEdits.HasSelectedText ? null : FormattingText.SelectTextForInlineFormatting );
 
     public static CharacterTarget Target( ContentSelection input ) => new( input.Source.Buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
 
@@ -111,7 +132,7 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
     } );
 
     /// <summary>Applies a picked text color or highlight if the selection it was picked for is still the current one.</summary>
-    public async Task ApplyPickedColorAsync( string command )
+    private async Task ApplyPickedColorAsync( string command )
     {
         var target = host.Selections.Capture();
         if ( await host.PickColorAsync() is { } color && host.ContentEdits.IsCurrent( target ) )
@@ -124,7 +145,7 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
     public void ShowScripts()
     {
         ( InlineFormat Common, InlineFormat Present ) state = default;
-        if ( Commands.RangeUnavailable() is null )
+        if ( RangeUnavailable() is null )
         {
             var input = host.Selections.Peek();
             try
