@@ -28,112 +28,86 @@ public sealed partial class StudioWindow
 
     private void SetManualPdfZoom( double zoom ) => PdfPages.SetManualPdfZoom( zoom );
 
-    private sealed class PdfPageHost( StudioWindow window ) : IPdfPageHost
+    private sealed class PdfPageHost( StudioWindow window ) : FeatureHost( window ), IPdfPageHost
     {
-        public EditingSession Session => window.Session;
+        public LivePdfScan Scan => Window._scan;
 
-        public LivePdfScan Scan => window._scan;
+        public PdfPageCache PdfRenderer => Window.PdfRenderer;
 
-        public PdfPageCache PdfRenderer => window.PdfRenderer;
+        public PdfInspectorPanel Inspector => Window._pdfInspection;
 
-        public PdfInspectorPanel Inspector => window._pdfInspection;
+        public PdfEvidenceSession? Evidence => Window.ScanSession;
 
-        public PdfEvidenceSession? Evidence => window.ScanSession;
+        public TextChange? Change => Window._liveChange;
 
-        public TextChange? Change => window._liveChange;
+        public bool ComparisonCurrent => Window._analysis.IsComparisonCurrent( Window.Session.Project );
 
-        public Comparison? Comparison => window.LiveComparison;
+        public IReadOnlyList<PageMarker> BaselinePages => Window._liveBaselinePages;
 
-        public bool ComparisonCurrent => window._analysis.IsComparisonCurrent( window.Session.Project );
+        public Control Theme => Window;
 
-        public IReadOnlyList<PageMarker> BaselinePages => window._liveBaselinePages;
+        public int PreviewDpi => Window.Options.Pdf.PreviewDpi;
 
-        public Control Theme => window;
+        public bool Retired => Window._pdfRetired;
 
-        public int PreviewDpi => window.Options.Pdf.PreviewDpi;
+        public bool RestoringLocations => Window._restoringLocations.Suppressed;
 
-        public bool Closed => window._closed;
+        public bool Synchronizing => Window._synchronizing.Suppressed;
 
-        public bool Retired => window._pdfRetired;
+        public SuppressionScope RestoringPdf => Window._restoringPdf;
 
-        public bool Rendering => window._rendering.Suppressed;
+        public LatestOperation DisplayOperation => Window._pdfDisplayOperation;
 
-        public bool RestoringLocations => window._restoringLocations.Suppressed;
+        public WorkerSlots DisplayGate => Window._pdfDisplayGate;
 
-        public bool Synchronizing => window._synchronizing.Suppressed;
-
-        public bool PdfFocused => window.PdfFocused;
-
-        public SuppressionScope RestoringPdf => window._restoringPdf;
-
-        public LatestOperation DisplayOperation => window._pdfDisplayOperation;
-
-        public WorkerSlots DisplayGate => window._pdfDisplayGate;
-
-        public SyncScrollAnimator Scroll => window._syncScroll;
-
-        public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
-
-        public EventWork Events => window.Events;
+        public SyncScrollAnimator Scroll => Window._syncScroll;
 
         public string PdfTitle => UiText.PDF;
 
         public string OpenTitle => UiText.OpenPDF;
 
-        public Control EmptyPane( string title, string message, Button action ) => window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, title, DocumentPanes.Placeholder( message, action ) );
+        public Control EmptyPane( string title, string message, Button action ) => Window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, title, DocumentPanes.Placeholder( message, action ) );
 
-        public Control ScanPane( string name, Control content ) => window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, name, content, role: ControlsText.ReadOnly );
+        public Control ScanPane( string name, Control content ) => Window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, name, content, role: ControlsText.ReadOnly );
 
-        public void RegisterCleanup( Action cleanup ) => window.Views.Register( cleanup );
+        public void RegisterCleanup( Action cleanup ) => Window.Views.Register( cleanup );
 
-        public Button Cmd( string id, string label, string icon ) => window.Cmd( id, label, icon );
+        public Button Cmd( string id, string label, string icon ) => Window.Cmd( id, label, icon );
 
-        public Button PdfIconButton( string id, string label, string icon ) => window.PdfIconButton( id, label, icon );
+        public Button PdfIconButton( string id, string label, string icon ) => Window.PdfIconButton( id, label, icon );
 
-        public MenuItem PdfMenuItem( string id, string label, bool check = false ) => window.PdfMenuItem( id, label, check );
+        public MenuItem PdfMenuItem( string id, string label, bool check = false ) => Window.PdfMenuItem( id, label, check );
 
-        public IDisposable BeginRender( Action cancel ) => window.Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, cancel );
+        public IDisposable BeginRender( Action cancel ) => Window.Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, cancel );
 
-        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
+        public void ReportFailure( Exception failure ) => Window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource );
 
-        public void ReportFailure( Exception failure ) => window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource );
+        public void ActivatePdfSource() => Window.ActivatePdfSource();
 
-        public void CancelChangeNavigation() => window.CancelChangeNavigation();
+        public Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages ) => Window.Dialogs.PdfRegionAsync( Window, current, pages );
 
-        public void ActivatePdfSource() => window.ActivatePdfSource();
+        public void QueuePositionStatus() => Window.PositionIndicator.Queue();
 
-        public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
+        public void UpdateSelectedChangeDetails() => Window.UpdateSelectedChangeDetails();
 
-        public Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages ) => window.Dialogs.PdfRegionAsync( window, current, pages );
+        public void UpdateZoomStatus() => Window.UpdateZoomStatus();
 
-        public void UpdateLayout() => window.UpdateLayout();
+        public void PdfNavigationChanged() => Window.PdfNavigationChanged();
 
-        public void QueuePositionStatus() => window.PositionIndicator.Queue();
+        public PdfAlignmentPanel Alignment => Window._pdfAlignment;
 
-        public void UpdateSelectedChangeDetails() => window.UpdateSelectedChangeDetails();
+        public SyncPanes ActiveSyncPane => Window.ActiveSyncPane;
 
-        public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
+        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
 
-        public void UpdateZoomStatus() => window.UpdateZoomStatus();
+        public void MarkUnsaved() => Window.SaveLabel.Text = ShellText.Unsaved;
 
-        public void PdfNavigationChanged() => window.PdfNavigationChanged();
+        public void SelectSyncGroup( SyncPanes panes ) => Window.SelectSyncGroup( panes );
 
-        public PdfAlignmentPanel Alignment => window._pdfAlignment;
+        public void CancelSynchronization() => Window.CancelSynchronization();
 
-        public SyncPanes ActiveSyncPane => window.ActiveSyncPane;
+        public void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help ) => Window.UpdateCommandAvailability( ids, help );
 
-        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
-
-        public void MarkUnsaved() => window.SaveLabel.Text = ShellText.Unsaved;
-
-        public void SelectSyncGroup( SyncPanes panes ) => window.SelectSyncGroup( panes );
-
-        public void CancelSynchronization() => window.CancelSynchronization();
-
-        public void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help ) => window.UpdateCommandAvailability( ids, help );
-
-        public void ReportRenderFailure( Exception failure, string message ) => window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource, message );
-
-        public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
+        public void ReportRenderFailure( Exception failure, string message ) => Window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource, message );
     }
 }

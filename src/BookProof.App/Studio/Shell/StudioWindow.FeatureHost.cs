@@ -1,0 +1,69 @@
+namespace Vipl.BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    /// <summary>
+    /// The answers of this window that three or more features ask for (#581). The host of a feature takes them from here
+    /// and states only what its own feature needs.
+    /// </summary>
+    private abstract class FeatureHost( StudioWindow window )
+    {
+        protected StudioWindow Window { get; } = window;
+
+        public EditingSession Session => Window.Session;
+
+        public WorkspaceState State => Window.State;
+
+        public DocumentViews Views => Window.Views;
+
+        public LinkedEditors Linked => Window.Linked;
+
+        public EventWork Events => Window.Events;
+
+        public Comparison? Comparison => Window.LiveComparison;
+
+        public int PageCount => Window._scan.PageCount;
+
+        public bool Closed => Window._closed;
+
+        public bool Rendering => Window._rendering.Suppressed;
+
+        public bool Writing => Window.FileWriteInProgress;
+
+        public bool PdfFocused => Window.PdfFocused;
+
+        public IReadOnlyDictionary<string, List<Control>> Commands => Window.Commands;
+
+        public Button Command( string id, string label, string icon ) => Window.Cmd( id, label, icon );
+
+        public void Track( string id, Control control ) => Window.Track( id, control );
+
+        public string? CommandUnavailable( string id ) => Window.CommandUnavailable( id );
+
+        public bool CommandRefused( string id ) => Window.CommandRefused( id );
+
+        public bool Refused( string command ) => Window.CommandRefused( command );
+
+        public void StartCommand( string id ) => Window.StartCommand( id );
+
+        public Task ExecuteAsync( string id ) => Window.ExecuteAsync( id );
+
+        public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => Window._sourceEdits.RunAsync( workflow );
+
+        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( Window, view );
+
+        public void Report( string message ) => Window.GlobalStatus.Text = message;
+
+        public void ShowStatus( string message ) => Window.GlobalStatus.Text = message;
+
+        public void UpdateDocumentStatus() => Window.UpdateDocumentStatus();
+
+        public void UpdateLayout() => Window.UpdateLayout();
+
+        public void ActivateBookSource( BookSide side, string path ) => Window.ActivateBookSource( side, path );
+
+        public void CancelChangeNavigation() => Window.CancelChangeNavigation();
+
+        public Task RefreshAfterDraftEditAsync() => Window.RefreshAfterDraftEditAsync();
+    }
+}

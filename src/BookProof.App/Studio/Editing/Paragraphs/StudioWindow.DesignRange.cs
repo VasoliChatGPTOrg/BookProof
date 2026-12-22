@@ -4,25 +4,19 @@ public sealed partial class StudioWindow
 {
     private DesignRangeController DesignRanges => field ??= new( new DesignRangeHost( this ), Views, Events );
 
-    private sealed class DesignRangeHost( StudioWindow window ) : IDesignRangeHost
+    private sealed class DesignRangeHost( StudioWindow window ) : FeatureHost( window ), IDesignRangeHost
     {
-        public EditingSession Session => window.Session;
+        public bool UsesCode => Window.Selections.UsesCode;
 
-        public bool UsesCode => window.Selections.UsesCode;
+        public void ShowRange( SourceBuffer buffer, DocumentSelection selection, bool focus ) => Window.ShowDesignRange( buffer, selection, focus );
 
-        public void Report( string message ) => window.GlobalStatus.Text = message;
-
-        public void ShowRange( SourceBuffer buffer, DocumentSelection selection, bool focus ) => window.ShowDesignRange( buffer, selection, focus );
-
-        public void ResumeParagraph( SourceBuffer buffer ) => window.ResumeContentParagraph( buffer );
-
-        public Task ExecuteAsync( string command ) => window.ExecuteAsync( command );
+        public void ResumeParagraph( SourceBuffer buffer ) => Window.ResumeContentParagraph( buffer );
 
         public Task InsertBreakAsync( bool soft ) =>
-            window.EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
+            Window.EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
 
         public Task ReplaceAsync( string value ) =>
-            window.EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.ReplaceAcrossBlocks( source, start, end, value, token ) );
+            Window.EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.ReplaceAcrossBlocks( source, start, end, value, token ) );
     }
 
     private void ShowDesignRange( SourceBuffer buffer, DocumentSelection range, bool focus )

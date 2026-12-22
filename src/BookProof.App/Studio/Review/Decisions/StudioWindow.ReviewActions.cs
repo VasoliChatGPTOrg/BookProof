@@ -8,58 +8,50 @@ public sealed partial class StudioWindow
 
     private ReviewWorkflow ReviewActions => _reviewWorkflow ??= new( new ReviewHost( this ), UiText.Lookup );
 
-    private sealed class ReviewHost( StudioWindow window ) : IReviewWorkspaceHost
+    private sealed class ReviewHost( StudioWindow window ) : FeatureHost( window ), IReviewWorkspaceHost
     {
-        public EditingSession Session => window.Session;
+        public ReviewSession? Decisions => Window.Decisions;
 
-        public ReviewSession? Decisions => window.Decisions;
+        public TextChange? Focus => Window._liveChange;
 
-        public Comparison? Comparison => window.LiveComparison;
+        public bool Current => Window._analysis.IsComparisonCurrent( Session.Project );
 
-        public TextChange? Focus => window._liveChange;
+        public ChangesPanel Changes => Window._navigation.Changes;
 
-        public bool Current => window._analysis.IsComparisonCurrent( Session.Project );
+        public CorrectionPanel Correction => Window._correction;
 
-        public bool Closed => window._closed;
+        public Task<bool> ConfirmAsync( ReviewBatchRequest request ) => Window.Dialogs.ReviewBatchAsync( Window, request );
 
-        public ChangesPanel Changes => window._navigation.Changes;
-
-        public CorrectionPanel Correction => window._correction;
-
-        public Task<bool> ConfirmAsync( ReviewBatchRequest request ) => window.Dialogs.ReviewBatchAsync( window, request );
-
-        public IDisposable LockInput() => window._inputGate.Lock( Correction.After, Changes );
-
-        public void Report( string message ) => window.GlobalStatus.Text = message;
+        public IDisposable LockInput() => Window._inputGate.Lock( Correction.After, Changes );
 
         public void UpdateAvailability()
         {
-            window.UpdateFileCommands();
-            window.UpdateReviewCommandAvailability();
+            Window.UpdateFileCommands();
+            Window.UpdateReviewCommandAvailability();
         }
 
-        public void Refilter( bool selectFirst ) => window.FilterLiveChanges( selectFirst );
+        public void Refilter( bool selectFirst ) => Window.FilterLiveChanges( selectFirst );
 
-        public void UpdateFiles() => window.UpdateFileCommands();
+        public void UpdateFiles() => Window.UpdateFileCommands();
 
-        public void RefreshCommands( ImmutableArray<string> ids ) => window.UpdateCommandAvailability( ids );
+        public void RefreshCommands( ImmutableArray<string> ids ) => Window.UpdateCommandAvailability( ids );
 
         public void RefreshDecisions()
         {
-            window.FilterLiveChanges();
-            window.UpdateLiveCorrection();
-            window.UpdateFileCommands();
+            Window.FilterLiveChanges();
+            Window.UpdateLiveCorrection();
+            Window.UpdateFileCommands();
         }
 
-        public Task RefreshDocumentAsync() => window.RefreshAfterStructureChangeAsync();
+        public Task RefreshDocumentAsync() => Window.RefreshAfterStructureChangeAsync();
 
         public Task RevealAsync( bool reselect )
         {
             if ( reselect )
             {
-                window.QueueSelectedChange();
+                Window.QueueSelectedChange();
             }
-            return window.SelectedChangeTask;
+            return Window.SelectedChangeTask;
         }
     }
 

@@ -29,65 +29,51 @@ public sealed partial class StudioWindow
     internal Task ReorderDocumentTabAsync( DocumentLocation location, int position, bool relative = false ) =>
         TabActions.ReorderDocumentTabAsync( location, position, relative );
 
-    private sealed class DocumentTabHost( StudioWindow window ) : IDocumentTabHost
+    private sealed class DocumentTabHost( StudioWindow window ) : FeatureHost( window ), IDocumentTabHost
     {
-        public TabControl Tabs => window.DocumentTabs;
+        public TabControl Tabs => Window.DocumentTabs;
 
-        public EditingSession Session => window.Session;
+        public DocumentSurfacesSession? TabSession => Window.TabSession;
 
-        public DocumentSurfacesSession? TabSession => window.TabSession;
+        public SuppressionScope Closing => Window._closingDocument;
 
-        public EventWork Events => window.Events;
+        SuppressionScope IDocumentTabHost.Rendering => Window._rendering;
 
-        public SuppressionScope Closing => window._closingDocument;
-
-        public SuppressionScope Rendering => window._rendering;
-
-        public bool Closed => window._closed;
-
-        public bool FileWriteInProgress => window.FileWriteInProgress;
+        public bool FileWriteInProgress => Window.FileWriteInProgress;
 
         public string PinLabel => DocumentSurfacesText.PinTab;
 
-        public void UpdateBookTabs() => window.UpdateBookTabs();
+        public void UpdateBookTabs() => Window.UpdateBookTabs();
 
-        public void UpdateBookTabStates() => window.UpdateBookTabStates();
+        public void UpdateBookTabStates() => Window.UpdateBookTabStates();
 
-        public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
+        public Task RefreshAfterStructureChangeAsync() => Window.RefreshAfterStructureChangeAsync();
 
-        public Task RefreshAfterStructureChangeAsync() => window.RefreshAfterStructureChangeAsync();
+        public Task SaveLiveAsync() => Window.SaveLiveAsync();
 
-        public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
+        public void StopLiveProofing() => Window.StopLiveProofing();
 
-        public Task SaveLiveAsync() => window.SaveLiveAsync();
+        public void RestoreDocumentFocus() => Window.Positions.FocusDocument = true;
 
-        public void StopLiveProofing() => window.StopLiveProofing();
-
-        public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
-
-        public void RestoreDocumentFocus() => window.Positions.FocusDocument = true;
-
-        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
-
-        public void ReportFailure( Exception failure, string message ) => window.ShowOperationFailure( failure, ShellText.Document, message );
+        public void ReportFailure( Exception failure, string message ) => Window.ShowOperationFailure( failure, ShellText.Document, message );
 
         public void PrepareMove()
         {
-            window.CaptureWorkspaceReading();
-            window.CancelSynchronization();
+            Window.CaptureWorkspaceReading();
+            Window.CancelSynchronization();
         }
 
         public void CancelSourceInput()
         {
-            window.CancelSourceWork();
-            window.ActiveSourceCompletion?.Close();
+            Window.CancelSourceWork();
+            Window.ActiveSourceCompletion?.Close();
         }
 
         public async Task<ConfirmationChoice?> ConfirmCloseAsync( SourceBuffer buffer, DocumentLocation location )
         {
-            var snapshot = window.Selections.CaptureSource( buffer );
-            var choice = await window.Choices.CloseDocumentAsync( window, location );
-            return window.Selections.IsLive( snapshot ) && snapshot.DraftUnchanged ? choice : null;
+            var snapshot = Window.Selections.CaptureSource( buffer );
+            var choice = await Window.Choices.CloseDocumentAsync( Window, location );
+            return Window.Selections.IsLive( snapshot ) && snapshot.DraftUnchanged ? choice : null;
         }
     }
 }

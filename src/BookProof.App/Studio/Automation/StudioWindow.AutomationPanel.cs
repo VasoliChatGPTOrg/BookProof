@@ -12,35 +12,29 @@ public sealed partial class StudioWindow
 
     internal AutomationPreview? ShownAutomationPreview => PlanPanel.ShownAutomationPreview;
 
-    private sealed class AutomationPanelHost( StudioWindow window ) : IAutomationPanelHost
+    private sealed class AutomationPanelHost( StudioWindow window ) : FeatureHost( window ), IAutomationPanelHost
     {
-        public AutomationSession? Current => window.Automation;
+        public AutomationSession? Current => Window.Automation;
 
-        public EditingSession Editing => window.Session;
+        public EditingSession Editing => Window.Session;
 
-        public bool IsClosed => window._closed;
+        public bool IsClosed => Window._closed;
 
-        public Button Command( string id, string label, string icon ) => window.Cmd( id, label, icon );
+        public void UpdateCommands() => Window.UpdateAutomationCommands();
 
-        public void UpdateCommands() => window.UpdateAutomationCommands();
+        public string? RevisionUnavailable() => Window.RevisionUnavailable();
 
-        public bool CommandRefused( string id ) => window.CommandRefused( id );
+        public PreparationReviews Reviews => Window.Reviews;
 
-        public string? RevisionUnavailable() => window.RevisionUnavailable();
+        public Task<string?> PickPlanAsync() => Window.PickLiveAsync( AutomationText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] );
 
-        public void Report( string message ) => window.GlobalStatus.Text = message;
+        public Task<ImmutableArray<byte>> ReadPlanAsync( string path, CancellationToken cancellation ) => Window.Storage.ReadResourceAsync( path, cancellation );
 
-        public PreparationReviews Reviews => window.Reviews;
+        public Task<string?> SavePlanPathAsync() => Window.SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern );
 
-        public Task<string?> PickPlanAsync() => window.PickLiveAsync( AutomationText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] );
+        public Task WritePlanAsync( AutomationPlan plan, string path ) => Window.Storage.WriteAutomationPlanAsync( plan, path, Window.ProtectedFileInputs() );
 
-        public Task<ImmutableArray<byte>> ReadPlanAsync( string path, CancellationToken cancellation ) => window.Storage.ReadResourceAsync( path, cancellation );
-
-        public Task<string?> SavePlanPathAsync() => window.SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern );
-
-        public Task WritePlanAsync( AutomationPlan plan, string path ) => window.Storage.WriteAutomationPlanAsync( plan, path, window.ProtectedFileInputs() );
-
-        public Task RefreshEditorsAsync() => window.RefreshAfterDraftEditAsync();
+        public Task RefreshEditorsAsync() => Window.RefreshAfterDraftEditAsync();
     }
 
     private void ResetAutomationPanel()

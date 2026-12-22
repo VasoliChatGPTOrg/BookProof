@@ -46,64 +46,56 @@ public sealed partial class StudioWindow
         Describe( label, label.Text );
     }
 
-    private sealed class ChangeHost( StudioWindow window ) : IChangeNavigationHost
+    private sealed class ChangeHost( StudioWindow window ) : FeatureHost( window ), IChangeNavigationHost
     {
-        public EditingSession Session => window.Session;
+        public TextChange? Focus => Window._liveChange;
 
-        public TextChange? Focus => window._liveChange;
+        public SyncPanes Active => Window.ActiveSyncPane;
 
-        public Comparison? Comparison => window.LiveComparison;
+        public SyncPanes Visible => Window.VisibleSyncPanes;
 
-        public SyncPanes Active => window.ActiveSyncPane;
+        public Control Editor => Window.EditorHost;
 
-        public SyncPanes Visible => window.VisibleSyncPanes;
+        public int Delay => Window.Options.Timing.ChangeNavigationMilliseconds;
 
-        public Control Editor => window.EditorHost;
-
-        public int Delay => window.Options.Timing.ChangeNavigationMilliseconds;
-
-        public bool PdfFocused => window.PdfFocused;
-
-        public int PageCount => window._scan.PageCount;
-
-        public IReadOnlyList<PageMarker> Pages => window._liveBaselinePages;
+        public IReadOnlyList<PageMarker> Pages => Window._liveBaselinePages;
 
         SyncPanes IChangeNavigationHost.PaneFor( BookSide side ) => PaneFor( side );
 
-        public Task<NavigationMap> MapAsync( CancellationToken ct ) => window.GetNavigationMapAsync( ct );
+        public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 
-        public Task RenderPdfAsync() => window.RenderLivePdfAsync();
+        public Task RenderPdfAsync() => Window.RenderLivePdfAsync();
 
-        public string? Unavailable( DocumentLocation location ) => window.SyncAdapter.Books.Unavailable( location );
+        public string? Unavailable( DocumentLocation location ) => Window.SyncAdapter.Books.Unavailable( location );
 
         public void Position( DocumentLocation location, CancellationToken glides ) =>
-            _ = window.SyncAdapter.Books.PositionSynchronizedBook( Session.Open( location.Side, location.Path ), location, 0, true, glides );
+            _ = Window.SyncAdapter.Books.PositionSynchronizedBook( Session.Open( location.Side, location.Path ), location, 0, true, glides );
 
         public void SelectionChanged( DocumentLocation location )
         {
-            window.Synchronizer.UseCaret( location.Side );
-            if ( window.State.ActiveSide != location.Side || PdfFocused || location.BlockIndex is not { } index )
+            Window.Synchronizer.UseCaret( location.Side );
+            if ( Window.State.ActiveSide != location.Side || PdfFocused || location.BlockIndex is not { } index )
                 return;
-            window.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
-            window.UpdateStyleInspector();
+            Window.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
+            Window.UpdateStyleInspector();
         }
 
-        public void Layout() => window.UpdateLayout();
+        public void Layout() => Window.UpdateLayout();
 
-        public void Report( string message )
+        void IChangeNavigationHost.Report( string message )
         {
-            window.UpdateSelectedChangeDetails( message );
-            window.UpdateDocumentStatus();
-            window.GlobalStatus.Text = message;
+            Window.UpdateSelectedChangeDetails( message );
+            Window.UpdateDocumentStatus();
+            Window.GlobalStatus.Text = message;
         }
 
         public void Fail( Exception exception )
         {
-            var failure = window.OperationFailure( exception, ControlsText.Changes, UiText.ChangeNavigationFailedMessage );
+            var failure = Window.OperationFailure( exception, ControlsText.Changes, UiText.ChangeNavigationFailedMessage );
             if ( failure is null )
                 return;
-            window.GlobalStatus.Text = failure;
-            window.UpdateSelectedChangeDetails( failure );
+            Window.GlobalStatus.Text = failure;
+            Window.UpdateSelectedChangeDetails( failure );
         }
     }
 }

@@ -8,40 +8,38 @@ public sealed partial class StudioWindow
 
     private FindingNavigator ProblemNavigation => field ??= new( Findings, _analysis, new ProblemNavigationHost( this ) );
 
-    private sealed class ProblemNavigationHost( StudioWindow window ) : IFindingNavigationHost, IFileBlockHost
+    private sealed class ProblemNavigationHost( StudioWindow window ) : FeatureHost( window ), IFindingNavigationHost, IFileBlockHost
     {
-        public EditingSession? AvailableSession => window._closed || window.FileWriteInProgress ? null : window.Session;
+        public EditingSession? AvailableSession => Window._closed || Window.FileWriteInProgress ? null : Window.Session;
 
-        public ValidationCheck Validation => window._analysis.Validation;
+        public ValidationCheck Validation => Window._analysis.Validation;
 
-        public Task FocusProblemsAsync() => window.FocusToolAsync( WorkspaceDockingState.ValidationPane );
+        public Task FocusProblemsAsync() => Window.FocusToolAsync( WorkspaceDockingState.ValidationPane );
 
         public async Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic )
         {
-            await window.NavigateSourceDiagnosticAsync( new( buffer, source, diagnostic, true ) );
-            return window.GlobalStatus.Text;
+            await Window.NavigateSourceDiagnosticAsync( new( buffer, source, diagnostic, true ) );
+            return Window.GlobalStatus.Text;
         }
 
-        public void SelectProblem( InspectionRow problem ) => window._problems.SelectError( problem );
+        public void SelectProblem( InspectionRow problem ) => Window._problems.SelectError( problem );
 
         public async Task<string?> OpenProblemAsync( InspectionRow problem )
         {
-            window.ProblemNavigationTask = window.NavigateProblemAsync( problem );
-            await window.ProblemNavigationTask;
-            return window.GlobalStatus.Text;
+            Window.ProblemNavigationTask = Window.NavigateProblemAsync( problem );
+            await Window.ProblemNavigationTask;
+            return Window.GlobalStatus.Text;
         }
 
-        public void ShowAudit() => window.ShowAccessibilityProblems();
+        public void ShowAudit() => Window.ShowAccessibilityProblems();
 
-        public Task<AccessibilityAuditFinding?> ChooseAsync( FindingsSnapshot result ) => window.Dialogs.AccessibilityFindingsAsync( window, result );
+        public Task<AccessibilityAuditFinding?> ChooseAsync( FindingsSnapshot result ) => Window.Dialogs.AccessibilityFindingsAsync( Window, result );
 
-        public Task RevealAsync( DocumentLocation location, int length, Func<bool> current ) => window.RevealSourceRangeAsync( location, length, current );
+        public Task RevealAsync( DocumentLocation location, int length, Func<bool> current ) => Window.RevealSourceRangeAsync( location, length, current );
 
-        public Task OpenAsync( InspectionSource source, Func<bool> current, string changed ) => window.OpenAnalyzedSourceAsync( source, current, changed );
+        public Task OpenAsync( InspectionSource source, Func<bool> current, string changed ) => Window.OpenAnalyzedSourceAsync( source, current, changed );
 
-        public void Report( string message ) => window.GlobalStatus.Text = message;
-
-        public void Failed( Exception exception, string title ) => window.ShowOperationFailure( exception, title, FindingsText.CouldNotOpenValidationProblemMessage );
+        public void Failed( Exception exception, string title ) => Window.ShowOperationFailure( exception, title, FindingsText.CouldNotOpenValidationProblemMessage );
     }
 
     /// <summary>

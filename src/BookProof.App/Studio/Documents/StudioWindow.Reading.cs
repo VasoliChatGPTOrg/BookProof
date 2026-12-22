@@ -17,44 +17,30 @@ public sealed partial class StudioWindow
 
     private void SuppressBookRevealReads( BookSide side ) => Positions.SuppressBookRevealReads( side );
 
-    private sealed class ReadingPositionHost( StudioWindow window ) : IReadingPositionHost
+    private sealed class ReadingPositionHost( StudioWindow window ) : FeatureHost( window ), IReadingPositionHost
     {
-        public EditingSession Session => window.Session;
+        public SuppressionScope Capturing => Window._capturingWorkspaceReading;
 
-        public DocumentViews Views => window.Views;
+        public bool Restoring => Window._restoringLocations.Suppressed;
 
-        public LinkedEditors Linked => window.Linked;
+        public void CaptureCompanion() => Window.CapturePdfReading();
 
-        public SuppressionScope Capturing => window._capturingWorkspaceReading;
-
-        public bool Restoring => window._restoringLocations.Suppressed;
-
-        public bool Rendering => window._rendering.Suppressed;
-
-        public bool PdfFocused => window.PdfFocused;
-
-        public bool Closed => window._closed;
-
-        public void UpdateLayout() => window.UpdateLayout();
-
-        public void CaptureCompanion() => window.CapturePdfReading();
-
-        public void RestoreCompanion() => window.RestorePdfReading();
+        public void RestoreCompanion() => Window.RestorePdfReading();
 
         public void ReadingChanged( BookSide side )
         {
-            window.NavigationChanged( side, true );
-            window.PositionIndicator.Queue();
+            Window.NavigationChanged( side, true );
+            Window.PositionIndicator.Queue();
         }
 
         public void CapturePanels()
         {
-            if ( !window._restoringToolLayout.Suppressed )
+            if ( !Window._restoringToolLayout.Suppressed )
             {
-                window.Arrangement.CaptureToolLayout();
+                Window.Arrangement.CaptureToolLayout();
             }
 
-            window.CaptureToolDockState();
+            Window.CaptureToolDockState();
         }
     }
 

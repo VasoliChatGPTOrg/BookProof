@@ -142,103 +142,95 @@ public sealed partial class StudioWindow
 
     private ProjectWrites Writes => field ??= new( new ProjectWriteHost( this ), _fileWrites, FileRules );
 
-    private sealed class ProjectWriteHost( StudioWindow window ) : IProjectWriteHost
+    private sealed class ProjectWriteHost( StudioWindow window ) : FeatureHost( window ), IProjectWriteHost
     {
-        public EditingSession Session => window.Session;
+        public ValidationCheck Validation => Window._analysis.Validation;
 
-        public ValidationCheck Validation => window._analysis.Validation;
+        public string?[] ProtectedFileInputs() => Window.ProtectedFileInputs();
 
-        public bool Closed => window._closed;
+        public void CaptureReading() => Window.CaptureWorkspaceReading();
 
-        public string?[] ProtectedFileInputs() => window.ProtectedFileInputs();
+        public Task RefreshAsync() => Window.RefreshAfterStructureChangeAsync();
 
-        public void CaptureReading() => window.CaptureWorkspaceReading();
-
-        public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();
-
-        public Task SaveAsync( ReviewProject project, string path ) => window.Storage.SaveProjectAsync( project, path );
+        public Task SaveAsync( ReviewProject project, string path ) => Window.Storage.SaveProjectAsync( project, path );
 
         public void RememberProject( string path )
         {
-            window._liveProjectPath = path;
-            window._runtime.RecentFiles.Remember( RecentFileKind.Project, path );
+            Window._liveProjectPath = path;
+            Window._runtime.RecentFiles.Remember( RecentFileKind.Project, path );
         }
 
-        public Task ClearRecoveryAsync() => window._recovery?.ClearAfterSaveAsync() ?? Task.CompletedTask;
+        public Task ClearRecoveryAsync() => Window._recovery?.ClearAfterSaveAsync() ?? Task.CompletedTask;
 
         public void ReportSave( bool current )
         {
-            window.SaveLabel.Text = current ? ShellText.Saved : ShellText.Unsaved;
-            window.GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
-            window.Announcer.Announce( AnnouncementTopic.Save, window.GlobalStatus.Text );
+            Window.SaveLabel.Text = current ? ShellText.Saved : ShellText.Unsaved;
+            Window.GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
+            Window.Announcer.Announce( AnnouncementTopic.Save, Window.GlobalStatus.Text );
         }
 
-        public void ReportExport( string message ) => window.GlobalStatus.Text = message;
+        public void ReportExport( string message ) => Window.GlobalStatus.Text = message;
 
-        public void ReportFailure( Exception failure, string operation, string message ) => window.ShowOperationFailure( failure, operation, message );
+        public void ReportFailure( Exception failure, string operation, string message ) => Window.ShowOperationFailure( failure, operation, message );
 
         public IDisposable SuspendInput()
         {
-            window.CancelSynchronization();
-            if ( !window.PositionStatusTask.IsCompleted )
+            Window.CancelSynchronization();
+            if ( !Window.PositionStatusTask.IsCompleted )
             {
-                window.PositionIndicator.Defer();
+                Window.PositionIndicator.Defer();
             }
 
-            return window._inputGate.Lock( window.DocumentHost, window.LeftHost, window.InspectorHost );
+            return Window._inputGate.Lock( Window.DocumentHost, Window.LeftHost, Window.InspectorHost );
         }
 
         public void ResumeInput( bool restoreFocus )
         {
             if ( restoreFocus )
             {
-                window.ResumeAfterFileWrite();
+                Window.ResumeAfterFileWrite();
             }
 
-            window.PositionIndicator.Resume();
+            Window.PositionIndicator.Resume();
         }
     }
 
     private ProjectInputs<PdfSourceInfo> ProjectReader => field ??= new( new ProjectInputHost( this ), _fileWrites );
 
-    private sealed class ProjectInputHost( StudioWindow window ) : IProjectInputHost<PdfSourceInfo>
+    private sealed class ProjectInputHost( StudioWindow window ) : FeatureHost( window ), IProjectInputHost<PdfSourceInfo>
     {
-        public EditingSession Session => window.Session;
-
-        public bool Closed => window._closed;
-
         public void ScheduleClose( Func<bool> stillCurrent ) => Dispatcher.UIThread.Post( () =>
         {
             if ( stillCurrent() )
             {
-                window.Close();
+                Window.Close();
             }
         } );
 
         public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) =>
-            window._files.ReadProjectAsync( path, ct );
+            Window._files.ReadProjectAsync( path, ct );
 
-        public Task<ConfirmationChoice> UnsavedProjectAsync() => window.Choices.UnsavedProjectAsync( window );
+        public Task<ConfirmationChoice> UnsavedProjectAsync() => Window.Choices.UnsavedProjectAsync( Window );
 
-        public Task<ConfirmationChoice> ConfirmPdfAsync() => window.Choices.ReplacePdfAsync( window );
+        public Task<ConfirmationChoice> ConfirmPdfAsync() => Window.Choices.ReplacePdfAsync( Window );
 
-        public Task SaveAsync() => window.SaveLiveAsync();
+        public Task SaveAsync() => Window.SaveLiveAsync();
 
         public Task PresentProjectAsync( ReviewProject project, string path, PdfSourceInfo? pdf, Action finish ) =>
-            window.PresentWorkspaceAsync( () => window.AdoptProject( project, path ), () => window.ShowProjectAsync( project, pdf ), finish );
+            Window.PresentWorkspaceAsync( () => Window.AdoptProject( project, path ), () => Window.ShowProjectAsync( project, pdf ), finish );
 
-        public Task LoadBookAsync( BookSide side, Book book ) => window.LoadBookAsync( side, book );
+        public Task LoadBookAsync( BookSide side, Book book ) => Window.LoadBookAsync( side, book );
 
         public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, PdfSourceInfo prepared ) =>
-            window.LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
+            Window.LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
 
-        public void RestoreProjectPath( string? path ) => window._liveProjectPath = path;
+        public void RestoreProjectPath( string? path ) => Window._liveProjectPath = path;
 
-        public void UpdateFileCommands() => window.UpdateFileCommands();
+        public void UpdateFileCommands() => Window.UpdateFileCommands();
 
-        public void Remember( RecentFileKind kind, string path ) => window._runtime.RecentFiles.Remember( kind, path );
+        public void Remember( RecentFileKind kind, string path ) => Window._runtime.RecentFiles.Remember( kind, path );
 
-        public void Status( string message ) => window.GlobalStatus.Text = message;
+        public void Status( string message ) => Window.GlobalStatus.Text = message;
     }
 
     internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )

@@ -16,50 +16,40 @@ public sealed partial class StudioWindow
         CleanView.Attach();
     }
 
-    private sealed class ReadingToolsHost( StudioWindow window ) : IReadingToolsHost
+    private sealed class ReadingToolsHost( StudioWindow window ) : FeatureHost( window ), IReadingToolsHost
     {
-        public EditingSession Session => window.Session;
+        public SessionScope<EditingSession>? Scope => Window.SessionParticipants;
 
-        public SessionScope<EditingSession>? Scope => window.SessionParticipants;
+        public SourceBuffer? ActiveBuffer => Window.ActiveBuffer;
 
-        public SourceBuffer? ActiveBuffer => window.ActiveBuffer;
+        public bool UsesCode => Window.Selections.UsesCode;
 
-        public bool Closed => window._closed;
-
-        public bool UsesCode => window.Selections.UsesCode;
-
-        public INameScope Names => window._names;
+        public INameScope Names => Window._names;
 
         public ReadingSelection Peek()
         {
-            var input = window.Selections.Peek();
+            var input = Window.Selections.Peek();
             return new( input.Source.Buffer, input.Source.Text, input.Range.Anchor, input.Range.Active );
         }
 
-        public bool HasEditor( SourceBuffer buffer ) => window.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path );
+        public bool HasEditor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path );
 
-        public Button Command( string id, string caption, string icon ) => window.Cmd( id, caption, icon );
+        public void UpdateContentCommands() => Window.UpdateContentCommands();
 
-        public void StartCommand( string id ) => window.StartCommand( id );
-
-        public void UpdateContentCommands() => window.UpdateContentCommands();
-
-        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
-
-        public Task<string?> RenameAsync( BookBookmark bookmark ) => window.Dialogs.BookmarkNameAsync( window, bookmark );
+        public Task<string?> RenameAsync( BookBookmark bookmark ) => Window.Dialogs.BookmarkNameAsync( Window, bookmark );
 
         public Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>
-            window.Dialogs.AnnotationNoteAsync( window, annotation.Excerpt, annotation.Note, annotation.Color );
+            Window.Dialogs.AnnotationNoteAsync( Window, annotation.Excerpt, annotation.Note, annotation.Color );
 
         public Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current ) =>
-            window.RevealSourceRangeAsync( location, length, current );
+            Window.RevealSourceRangeAsync( location, length, current );
 
-        public Task RefreshAnnotationsAsync() => window.RefreshAfterDraftEditAsync();
+        public Task RefreshAnnotationsAsync() => Window.RefreshAfterDraftEditAsync();
 
-        public void RedrawAnnotations() => window.CodeView.RedrawAnnotations();
+        public void RedrawAnnotations() => Window.CodeView.RedrawAnnotations();
 
-        public void UpdateAnnotationToggles() => window.UpdateAnnotationToggles();
+        public void UpdateAnnotationToggles() => Window.UpdateAnnotationToggles();
 
-        public Control InkTools() => window.InkToolControls();
+        public Control InkTools() => Window.InkToolControls();
     }
 }
