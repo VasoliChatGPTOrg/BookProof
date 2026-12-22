@@ -35,6 +35,23 @@ public sealed class DiagnosticReportsTests
         }
     }
 
+    // Issue #95 (docs/CRASH-REPORTS.md): a report is read by people and by tools, so its fields keep their names and order, its time is
+    // UTC and the exception text is complete. Moved here from GuiSuite.ConfigurationAndStatus (#667).
+    [ Fact( DisplayName = "Interpolated crash reports preserve field names, round-trip UTC and exact exception text" ) ]
+    public void WritesExactReports()
+    {
+        DateTimeOffset now = new( 2026, 11, 18, 0, 1, 2, TimeSpan.Zero );
+        InvalidOperationException error = new( "Mixed lines\r\nnext\nlast", new ArgumentException( "Inner cause" ) );
+        var text = CrashReportText.Create( error, "Test origin", true, now, "1.2.3.4" );
+        Assert.StartsWith( Lines( "BookProof crash report" ), text, StringComparison.Ordinal );
+        Assert.Contains( Lines( $"UTC: {now:O}" ), text, StringComparison.Ordinal );
+        Assert.Contains( Lines( "Application version: 1.2.3.4", "Origin: Test origin", "Process terminating: True" ), text, StringComparison.Ordinal );
+        Assert.EndsWith( Lines( "Exception and inner exceptions:", error.ToString() ), text, StringComparison.Ordinal );
+        return;
+
+        static string Lines( params string[] lines ) => string.Concat( lines.Select( line => line + Environment.NewLine ) );
+    }
+
     // #651: expected failures and cancellations must never need a filesystem or a process-level exception handler.
     [ Fact ]
     public void HandlesExpectedFailuresWithoutReports()

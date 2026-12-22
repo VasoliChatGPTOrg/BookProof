@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using Xunit;
@@ -53,6 +54,34 @@ public sealed partial class PdfEvidenceSuite
         Assert.Equal( .12, PdfZoom.Fit( false, new Size( 50, 400 ), raster, 120, 20 ) );
         Assert.True( PdfZoom.Stepped( 1, true ) == 1.25 && PdfZoom.Stepped( 1, false ) == .75 );
         Assert.True( PdfZoom.Stepped( PdfViewState.MaximumZoom, true ) == PdfViewState.MaximumZoom && PdfZoom.Stepped( PdfViewState.MinimumZoom, false ) == PdfViewState.MinimumZoom );
+    }
+
+    // docs/PDF-WORKSPACE.md, "Reference rectangles and verification": only valid explicit coordinates show an overlay. The issue behind
+    // this check is older than the recorded history, which has it since 5c2a070c9. Moved here from GuiSuite.Editing (#667, #581).
+    [ Fact( DisplayName = "PDF region dialog rejects empty and out-of-page coordinates" ) ]
+    public async Task RejectsInvalidRegion()
+    {
+        var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( PdfEvidenceSuite ).Assembly );
+        await ui.Dispatch( () =>
+        {
+            using PdfRegionDialog dialog = new( new( new( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 );
+            var apply = dialog.FindControl<Button>( "RegionApply" )!;
+            Assert.True( apply.IsEnabled );
+            Enter( "RegionX", 95 );
+            Assert.False( apply.IsEnabled );
+            Enter( "RegionX", 10 );
+            Assert.True( apply.IsEnabled );
+            Enter( "RegionWidth", 0 );
+            Assert.False( apply.IsEnabled );
+            return;
+
+            void Enter( string field, decimal percent )
+            {
+                dialog.FindControl<NumericUpDown>( field )!.Value = percent;
+                Dispatcher.UIThread.RunJobs();
+            }
+        },
+            TestContext.Current.CancellationToken );
     }
 
     // Introduced by 591061a4 "Cancel in-flight PDF page requests when their source retires" (no issue cited): the page

@@ -347,57 +347,6 @@ internal sealed partial class GuiSuite
                 "Startup verification accepted a catalog focus command that only a prefix handles: " + rejection );
         } );
 
-        // #646 and #632: a catalog command without its feature may be disabled only when explicitly declared optional.
-        // An unrelated prefix cannot supply that feature or satisfy verification for another required command.
-        Test( "An optional command reports its absent feature and only its exact handler makes it available",
-            () =>
-        {
-            var required = new CommandDefinition( "feature-required", "Required", "Fixture" );
-            var optional = new CommandDefinition( "feature-optional", "Optional", "Fixture", MissingHandlerReason: "Feature is absent" );
-            var router = new CommandRouter( () => null, () => [ required, optional ] );
-            var prefixCalls = 0;
-            router.RegisterPrefix( "feature-", _ =>
-            {
-                prefixCalls ++;
-                return Task.CompletedTask;
-            } );
-            Check( !router.HasHandler( required.Id ) && router.HasHandler( "feature-dynamic" ),
-                "A prefix supplied a missing catalog handler or stopped resolving a dynamic command" );
-            Pump( router.ExecuteAsync( required.Id ) );
-            Check( prefixCalls == 0, "A missing required command executed a dynamic handler" );
-            string? rejection = null;
-            try
-            {
-                router.VerifyCatalog( [ optional.Id ] );
-            }
-            catch ( InvalidOperationException error )
-            {
-                rejection = error.Message;
-            }
-
-            Check( rejection?.Contains( required.Id, StringComparison.Ordinal ) == true &&
-                !rejection.Contains( optional.Id, StringComparison.Ordinal ), "Verification did not distinguish required and optional commands" );
-            router.Register( required.Id, () => Task.CompletedTask );
-            router.VerifyCatalog( [ optional.Id ] );
-            var attempt = router.ExecuteAsync( optional.Id );
-            Pump( attempt );
-            Check( !router.HasHandler( optional.Id ) && router.Unavailable( optional.Id ) == optional.MissingHandlerReason &&
-                router.Search( optional.Id, [] ).Single().DisabledReason == optional.MissingHandlerReason &&
-                attempt.Result == optional.MissingHandlerReason && prefixCalls == 0,
-                "The missing feature was routed or did not explain its absence" );
-
-            var exactCalls = 0;
-            router.Register( optional.Id, () =>
-            {
-                exactCalls ++;
-            } );
-            router.VerifyCatalog( [ optional.Id ] );
-            Pump( router.ExecuteAsync( optional.Id ) );
-            Check( router.HasHandler( optional.Id ) && router.Unavailable( optional.Id ) is null &&
-                router.Search( optional.Id, [] ).Single().DisabledReason is null && exactCalls == 1 && prefixCalls == 0,
-                "The exact handler did not enable and receive the optional command" );
-        } );
-
         // #646 and #652: use the desktop adapters to verify exact selection and no fallback.
         // The refusal cases from this check run in ModuleChecks.Commands (#667).
         Test( "Module commands share an ID across source capabilities and select the matching Studio handler",

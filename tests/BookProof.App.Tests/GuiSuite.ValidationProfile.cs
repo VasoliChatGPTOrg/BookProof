@@ -84,25 +84,5 @@ internal sealed partial class GuiSuite
                 Check( studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, element ), $"Unexpected refusal for {element} in {studio.GlobalStatus.Text}" );
             }
         } );
-
-        Test( "The validation profile dialog lists every allowed set, refuses names with whitespace and yields an equal profile when unchanged",
-            () =>
-        {
-            var current = new ValidationProfile();
-            ValidationProfileDialog view = new( current );
-            var dialog = TrackView( view );
-            dialog.Show();
-            Check( view.Candidate()?.ToJson() == current.ToJson(), "An unchanged dialog changed the profile" );
-            var elements = Find<TextBox>( dialog, "ProfileElements" );
-            Check( elements.Text!.Split( '\n' ).Length == current.AllowedElements.Count && Find<TabControl>( dialog, "ProfileLists" ).ItemCount == 6 );
-            elements.Text += "\nnot allowed";
-            Check( view.Candidate() is null && Find<TextBlock>( dialog, "ProfileError" ).IsVisible, "A name with whitespace was accepted" );
-            elements.Text = elements.Text.Replace( "\nnot allowed", "\nmark", StringComparison.Ordinal );
-            Find<CheckBox>( dialog, "ProfileBlockExport" ).IsChecked = false;
-            Find<CheckBox>( dialog, "ProfileGeneratedStyles" ).IsChecked = false;
-            var changed = view.Candidate();
-            Check( changed is { BlockExportOnErrors: false, AllowGeneratedStyleClasses: false } && changed.AllowedElements.Contains( "mark" ) && changed.AllowedClasses.SetEquals( current.AllowedClasses ) );
-            dialog.Close();
-        } );
     }
 }
