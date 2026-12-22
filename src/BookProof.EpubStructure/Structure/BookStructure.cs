@@ -18,8 +18,8 @@ public sealed record StructureNode( StructureNodeKind Kind, string Id, string La
 
 /// <summary>
 /// The table of contents, spine and manifest of a revision as three distinct lists whose nodes are linked by the file
-/// they lead to (#463), with the reference that is broken stated on the node that holds it. It reads the committed book
-/// and changes nothing; reordering and editing stay with the operations that own them.
+/// they lead to (#463), with the reference that is broken stated on the node that holds it. It reads a book and changes
+/// nothing; reordering and editing stay with the operations that own them.
 /// </summary>
 public sealed record BookStructure( ImmutableArray<StructureNode> Contents, ImmutableArray<StructureNode> Spine, ImmutableArray<StructureNode> Manifest )
 {
@@ -31,8 +31,6 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
 
     public IEnumerable<StructureNode> Nodes => Contents.Concat( Spine ).Concat( Manifest );
 
-    public int Problems => Nodes.Count( node => node.Problem is not null );
-
     public ImmutableArray<StructureNode> Of( StructureNodeKind kind ) => kind switch
     {
         StructureNodeKind.Contents => Contents,
@@ -40,12 +38,8 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
         _ => Manifest
     };
 
-    /// <summary>The nodes of the other structures that lead to the same file as <paramref name="node"/>.</summary>
-    public ImmutableArray<StructureNode> Linked( StructureNode node ) => node.Path is null ? [] :
-        [ .. Nodes.Where( other => other.Kind != node.Kind && other.Path == node.Path ) ];
-
-    /// <summary>The first node of <paramref name="kind"/> that leads to <paramref name="path"/>, such as the active document.</summary>
-    public StructureNode? Find( StructureNodeKind kind, string? path ) => path is null ? null : Of( kind ).FirstOrDefault( node => node.Path == path );
+    /// <summary>The nodes of <paramref name="kind"/> that lead to <paramref name="path"/>. They link the structures with each other.</summary>
+    public IEnumerable<StructureNode> Leading( StructureNodeKind kind, string? path ) => path is null ? [] : Of( kind ).Where( node => node.Path == path );
 
     public static BookStructure Read( Book book )
     {

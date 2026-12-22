@@ -50,15 +50,15 @@ public sealed partial class EpubStructureSuite
             && structure.Manifest[ ^ 1 ].Problem == EpubStructureErrors.StructureFileNotInManifest,
             "The manifest does not list its items, the missing file and the file it does not name: " + ListedNodes( structure.Manifest ) );
         Assert.True( structure.Nodes.Select( node => node.Id ).Distinct().Count() == structure.Nodes.Count()
-            && structure.Problems == 8, "Node identifiers repeat, or the problems are miscounted: " + structure.Problems );
+            && structure.Nodes.Count( node => node.Problem is not null ) == 8, "Node identifiers repeat, or the problems are miscounted" );
         // The nodes of one file are linked across the structures and found for the active document.
-        var alpha = structure.Find( StructureNodeKind.Spine, "text/a.xhtml" )!;
+        var alpha = structure.Leading( StructureNodeKind.Spine, "text/a.xhtml" ).First();
         Assert.True( alpha.Id == "spine:a"
-            && structure.Linked( alpha ).Select( node => node.Id ).SequenceEqual( [ "toc:text/a.xhtml", "toc:text/a.xhtml#part", "toc:text/a.xhtml#lost", "toc:text/a.xhtml#2", "manifest:a" ] )
-            && structure.Linked( structure.Manifest[ ^ 1 ] ).IsEmpty
-            && structure.Linked( structure.Spine[ 2 ] ).IsEmpty
-            && structure.Find( StructureNodeKind.Contents, "text/b.xhtml" )?.Label == "Beta",
-            "The nodes of one file are not linked across the structures: " + ListedNodes( structure.Linked( alpha ) ) );
+            && Linked( alpha ).Select( node => node.Id ).SequenceEqual( [ "toc:text/a.xhtml", "toc:text/a.xhtml#part", "toc:text/a.xhtml#lost", "toc:text/a.xhtml#2", "manifest:a" ] )
+            && Linked( structure.Manifest[ ^ 1 ] ).IsEmpty
+            && Linked( structure.Spine[ 2 ] ).IsEmpty
+            && structure.Leading( StructureNodeKind.Contents, "text/b.xhtml" ).First().Label == "Beta",
+            "The nodes of one file are not linked across the structures: " + ListedNodes( Linked( alpha ) ) );
         // Identifiers hold when another item moves: the same nodes are found after the spine is reordered.
         var reordered = files.ToDictionary( file => file.Key, file => file.Key == "package.opf" ? file.Value.Replace( "<itemref idref='b'/><itemref idref='a'/>", "<itemref idref='a'/><itemref idref='b'/>" ) : file.Value );
         var moved = BookStructure.Read( await EpubBook( "structure.epub", "package.opf", reordered ) );
@@ -68,8 +68,13 @@ public sealed partial class EpubStructureSuite
             "A reordered spine changed the identifiers of the nodes: " + ListedNodes( moved.Spine ) );
         Assert.True( SameResources( book, before ), "Reading the structure changed the book" );
         var plain = await Book.LoadBytesAsync( "plain.html", Encoding.UTF8.GetBytes( Page( "<p>Plain</p>" ) ), ct: TestContext.Current.CancellationToken );
-        Assert.True( BookStructure.Read( plain ) is { Problems: 0 } none && !none.Nodes.Any(), "A book without a package has structure nodes" );
+        Assert.False( BookStructure.Read( plain ).Nodes.Any(), "A book without a package has structure nodes" );
         return;
+
+        // The nodes of the other structures that lead to the same file.
+        ImmutableArray<StructureNode> Linked( StructureNode node ) =>
+            [ .. Enum.GetValues<StructureNodeKind>().Where( kind => kind != node.Kind ).SelectMany( kind => structure.Leading( kind, node.Path ) ) ];
+
         string ListedNodes( ImmutableArray<StructureNode> nodes ) => string.Join( " | ",
             nodes.Select( node => $"{node.Id} → {node.Path}{( node.ElementId is null ? "" : "#" + node.ElementId )}{( node.Problem is null ? "" : " !" )}" ) );
     }

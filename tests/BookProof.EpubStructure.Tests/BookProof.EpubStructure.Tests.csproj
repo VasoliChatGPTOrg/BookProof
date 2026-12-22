@@ -10,6 +10,7 @@
     <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../../src/BookProof.Validation/BookProof.Validation.csproj" />
     <None Include="../../samples/revision.epub" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
     <BookProofModuleReference Include="BookProof.Module.EpubStructure" ProjectPath="../../src/BookProof.EpubStructure/BookProof.EpubStructure.csproj" />
   </ItemGroup>

@@ -34,7 +34,7 @@ public sealed partial class EpubStructureSuite
         async Task Change( EpubFileAction action, string? name, params string[] shown )
         {
             host.Name = _ => name;
-            await editor.ChangeFileAsync( action );
+            await editor.ChangeFileAsync( action, () => host.Selected );
             Assert.Equal( shown, host.Shown() );
         }
     } );
@@ -76,6 +76,27 @@ public sealed partial class EpubStructureSuite
         Assert.Empty( host.Shown() );
     } );
 
+    // #463 ("Reorder/split/merge ... through existing or individually tracked atomic operations; update nav and links safely"). A merge names both
+    // documents, and a move of the selected blocks opens the other document at them. Each one is a single Undo step.
+    [ Fact( DisplayName = "A merge and a move of selected blocks report their documents, and a refused one changes nothing" ) ]
+    public Task ReportsMovedContent() => WithRevision( async ( view, session ) =>
+    {
+        session.SetBook( BookSide.Revision, await ChapterBook( ( First, "<p>One</p>\n<p>Two</p>" ), ( Last, "<p>Three</p>" ) ) );
+        FileHost host = new( session, view );
+        var editor = host.Editor;
+        host.Select( "Two" );
+        await editor.MoveSelectedBlocksAsync( 1 );
+        Assert.Equal( [ $"open {Last}", "refresh", $"open {Last} at <p>Two", ControlsText.Format( EpubStructureText.BlocksMoved, Last ) ], host.Shown() );
+        await editor.MoveSelectedBlocksAsync( - 1 );
+        Assert.Equal( [ $"{host.BookTitle}: {EpubStructureText.FileOperationFailed}" ], host.Shown() );
+        await editor.ChangeFileAsync( EpubFileAction.MergeNext, () => First );
+        Assert.Equal( [ "refresh", ControlsText.Format( EpubStructureText.DocumentsMerged, Last, First ) ], host.Shown() );
+        Assert.True( session.Project.After!.Documents is [ { Path: First } ] && session.HistoryCount == 2 );
+        await editor.ChangeFileAsync( EpubFileAction.MergeNext, () => First );
+        Assert.Equal( [ $"{host.BookTitle}: {EpubStructureText.FileOperationFailed}" ], host.Shown() );
+        Assert.Equal( 2, session.HistoryCount );
+    } );
+
     // #581. Answers the name dialog, and the log keeps what the commands showed in the order in which they did it.
     private sealed class FileHost( EditingSession session, EpubStructureSession files ) : SelectedContent( session, First, TestContext.Current.CancellationToken ),
         IEpubStructureHost<object>, IEpubStructureDialogs<object>
@@ -114,8 +135,6 @@ public sealed partial class EpubStructureSuite
 
         public string[] Shown() => TakeShown( Log );
 
-        public string? SelectedFile() => Selected;
-
         public void SelectDocument( string path ) => Log.Add( "open " + path );
 
         public Task<FileNameChoice?> FileNameAsync( object owner, FileNameRequest request ) =>
@@ -144,7 +163,22 @@ public sealed partial class EpubStructureSuite
 
         public void FollowUp( string command ) => throw new InvalidOperationException();
 
-        public Task OpenAsync( DocumentLocation location ) => throw new InvalidOperationException();
+        /// <summary>Logs the text at the place up to the next tag, so a check sees that it is the exact one.</summary>
+        public Task OpenAsync( DocumentLocation location )
+        {
+            var place = "";
+            if ( location.SourceOffset is { } offset )
+            {
+                var source = Session.Open( location.Side, location.Path ).Draft;
+                var end = source.IndexOf( '<', offset + 1 );
+                place = " at " + ( end < 0 ? source[ offset .. ] : source[ offset .. end ] );
+            }
+
+            Log.Add( "open " + location.Path + ( location.ElementId is { } id ? "#" + id : place ) );
+            return Opened( location );
+        }
+
+        public Func<DocumentLocation, Task> Opened { get; set; } = _ => Task.CompletedTask;
 
         public Task<Func<Task>?> PrepareCoverAsync( EditingSession owner, BookCoverChoice choice ) => throw new InvalidOperationException();
     }

@@ -15,6 +15,7 @@ public sealed partial class StudioWindow
         views.Bind( () => Galleries );
         views.Bind( () => StyleClasses );
         views.Bind( () => BookIndex );
+        views.Bind( () => BookNodes );
 #if BOOKPROOF_REFERENCES
         views.Bind( () => ReferenceSources );
 #endif

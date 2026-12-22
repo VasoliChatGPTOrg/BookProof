@@ -41,11 +41,6 @@ public sealed class StyleSources
     public string Read( string path ) => _drafts.GetValueOrDefault( path ) ?? _book.GetResourceSource( path );
 
     /// <summary>Whether a place in this document or stylesheet still stands where it was read, in a source without an error.</summary>
-    public bool IsCurrent( IStyleTargetHost workspace, string path )
-    {
-        if ( workspace.Closed || !ReferenceEquals( workspace.Session, _session ) || !ReferenceEquals( _session.Project.After, _book ) || !_book.Resources.ContainsKey( path ) )
-            return false;
-        var buffer = _session.FindBuffer( BookSide.Revision, path );
-        return buffer?.Error is null && ( buffer?.Draft ?? _book.GetResourceSource( path ) ) == Read( path );
-    }
+    public bool IsCurrent( IStyleTargetHost workspace, string path ) => !workspace.Closed && ReferenceEquals( workspace.Session, _session ) && ReferenceEquals( _session.Project.After, _book ) &&
+        _book.Resources.ContainsKey( path ) && _session.StillHolds( path, Read( path ) );
 }

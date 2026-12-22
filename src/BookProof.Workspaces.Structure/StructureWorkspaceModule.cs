@@ -3,7 +3,7 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Workspaces.BookStructure;
 
-/// <summary>Contributes the EPUB entry tab with shared validation and optional editing tools.</summary>
+/// <summary>Contributes the EPUB entry tab with shared validation and optional editing tools. It opens with the structure of the book below the text (#463).</summary>
 public sealed class StructureWorkspaceModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.structure" ) );
@@ -13,5 +13,8 @@ public sealed class StructureWorkspaceModule : IBookProofModule
         StudioRibbonTab.Epub,
         [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
         [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Proofing ],
-        EditingArrangement.Validation ) );
+        EditingArrangement.Validation )
+    {
+        Panes = [ "module-structure" ]
+    } );
 }

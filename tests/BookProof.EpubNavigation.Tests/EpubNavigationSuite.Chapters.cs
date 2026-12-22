@@ -56,6 +56,19 @@ public sealed partial class EpubNavigationSuite
         await CheckUndo( session, original );
     }
 
+    // "atomic operations; update nav and links safely". Nothing leads to the second half of a document that was just split, so it needs no ID to be
+    // found by, and the halves become the same document again.
+    [ Fact( DisplayName = "A document that was split is the same again when its halves are merged" ) ]
+    public async Task MergesWhatWasSplit()
+    {
+        var session = await NovelSession( Chapter( "<h1>One</h1>\n<p>Before <a href='two.xhtml'>two</a></p>\n\n<p>After</p>" ), Chapter( "<p>Two</p>" ) );
+        var original = Files( session );
+        await session.SplitDocumentAsync( First, original[ First ], original[ First ].IndexOf( "<p>After", StringComparison.Ordinal ), "half.xhtml", ct: TestContext.Current.CancellationToken );
+        Assert.Equal( [ First, "text/half.xhtml", Second, Third ], session.Project.After!.Documents.Select( document => document.Path ) );
+        await session.MergeWithNextAsync( First, ct: TestContext.Current.CancellationToken );
+        Assert.Equal( original, Files( session ) );
+    }
+
     [ Theory( DisplayName = "Joined content gets its own section only when its body states something else than the body it comes to" ) ]
     [ InlineData( "3.0", " class='chapter'", " class='chapter'", "<p id='a'>A</p>\n<p id='b'>B</p>" ) ]
     [ InlineData( "3.0", " class='chapter'", "", "<p id='a'>A</p>\n<p id='b'>B</p>" ) ]

@@ -27,8 +27,4 @@ public interface IEpubStructureDialogs<in TOwner> : IDialogPresenter<TOwner>
 
     Task<TocForm?> TableOfContentsAsync( TOwner owner, TocDialogRequest request ) =>
         ShowAsync<TocForm?>( owner, new TableOfContentsDialog( request ) );
-
-    /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
-    Task<StructureOverviewChoice?> StructureOverviewAsync( TOwner owner, StructureOverviewRequest request ) =>
-        ShowAsync<StructureOverviewChoice?>( owner, new StructureOverviewDialog( request ) );
 }
