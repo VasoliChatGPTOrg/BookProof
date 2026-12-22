@@ -49,9 +49,11 @@ public sealed partial class ShellSuite
             case PendingWork.Background:
                 activity.WaitWhenIdle( () => work.Task );
                 break;
-            default:
+            case PendingWork.Operation:
                 _ = ReportAsync();
                 break;
+            default:
+                throw new ArgumentOutOfRangeException( nameof( kind ), kind, null );
         }
 
         var idle = activity.WhenIdleAsync();

@@ -41,7 +41,7 @@ public sealed partial class LexiconChecks
         Assert.True( library.Remove( selected.Path ) );
         Assert.Equal( [ extra ], new DictionaryPreferenceFile( preferences ).Current );
 
-        using ( PreferenceFile.LockForUpdate( first.SettingsPath ) )
+        await using ( PreferenceFile.LockForUpdate( first.SettingsPath ) )
         {
             Assert.False( library.Remove( extra.Path ) );
             Assert.Equal( [ extra ], library.Sources );
