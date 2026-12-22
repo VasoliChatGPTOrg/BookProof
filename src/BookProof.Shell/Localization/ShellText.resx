@@ -954,4 +954,25 @@
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
   </data>
+  <data name="CancelRunningWork" xml:space="preserve">
+    <value>Cancel the running operations</value>
+  </data>
+  <data name="RunningWorkCanceled" xml:space="preserve">
+    <value>Canceled the running operations · the workspace keeps the results it shows</value>
+  </data>
+  <data name="WorkWithOthers" xml:space="preserve">
+    <value>{0} (+{1})</value>
+  </data>
+  <data name="BookProofLicensesAndNotices" xml:space="preserve">
+    <value>BookProof licenses and notices</value>
+  </data>
+  <data name="NewWorkspaceName" xml:space="preserve">
+    <value>My workspace</value>
+  </data>
+  <data name="WorkspaceExported" xml:space="preserve">
+    <value>Workspace {0} exported to {1}.</value>
+  </data>
+  <data name="WorkspaceNoLongerKept" xml:space="preserve">
+    <value>That workspace is no longer kept.</value>
+  </data>
 </root>

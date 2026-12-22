@@ -15,15 +15,11 @@ public interface IFindPanelHost : ISearchResultHost
 
     IDisposable ReportSearch( Action cancel );
 
-    string? Failure( Exception exception );
-
     void FilterChanges( string query );
 
     object? ChangeFilter { get; }
 
     ( string Title, string Detail ) Describe( TextChange change );
-
-    void Report( string message );
 }
 
 /// <summary>Coordinates query changes, cancellation and navigation for one Find panel.</summary>
@@ -157,7 +153,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         }
         catch ( Exception ex )
         {
-            var failure = host.Failure( ex );
+            var failure = host.Failure( ex, NavigationText.Find, NavigationText.SearchFailed );
             if ( !ct.IsCancellationRequested && !host.Closed && failure is not null )
             {
                 panel.ShowResults( [], failure );

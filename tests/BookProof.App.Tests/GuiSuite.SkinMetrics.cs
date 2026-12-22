@@ -142,7 +142,7 @@ internal sealed partial class GuiSuite
                 ( "SourceViewDialog", () => new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) ),
                 ( "SourceTagDialog", () => new DialogViewWindow( new SourceTagDialog( true ) ) ),
                 ( "LanguageDialog", () => new DialogViewWindow( new LanguageDialog( "chapter.xhtml", target, true ) ) ),
-                ( "CommandPaletteWindow", () => new CommandPaletteWindow( _ => [] ) )
+                ( "CommandPaletteWindow", () => new DialogViewWindow( new SearchPalette( _ => [] ) ) )
             ];
             foreach ( var ( role, create ) in cases )
             {

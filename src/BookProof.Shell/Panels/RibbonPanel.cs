@@ -13,7 +13,7 @@ public sealed class RibbonPanel
     public Grid DocumentTitle { get; }
     public StyleGalleryPresentation CurrentGallery { get; private set; }
 
-    public RibbonPanel( INameScope names, string title, bool preview, Border mark, StyleGalleryPresentation gallery )
+    public RibbonPanel( INameScope names, string title, Border mark, StyleGalleryPresentation gallery )
     {
         Tabs = RegisterControl( names, "StudioRibbon", new TabControl
         {
@@ -30,7 +30,7 @@ public sealed class RibbonPanel
         } );
         Mark = RegisterControl( names, "StudioBrandMark", mark );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
-        Save = RegisterControl( names, "StudioSaveState", Text( preview ? ControlsText.Preview : ShellText.Saved, StudioClasses.Muted ) );
+        Save = RegisterControl( names, "StudioSaveState", Text( ShellText.Saved, StudioClasses.Muted ) );
         ComparisonOptions = RegisterControl( names, "StudioComparisonOptions", new MenuItem
         {
             Header = ShellText.Options

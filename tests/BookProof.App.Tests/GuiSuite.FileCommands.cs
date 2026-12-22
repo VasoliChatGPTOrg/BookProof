@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
             studio.KeyPress( Key.P, CommandKey | RawInputModifiers.Shift, PhysicalKey.P, "P" );
             Dispatcher.UIThread.RunJobs();
             var palette = studio.ActiveCommandPalette;
-            Check( palette is not null && palette.IsVisible );
+            Check( palette is not null && TopLevel.GetTopLevel( palette ) is Window { IsVisible: true } );
             palette!.Query.Text = "export";
             Dispatcher.UIThread.RunJobs();
             var result = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "export" );
@@ -150,7 +150,7 @@ internal sealed partial class GuiSuite
                 Key = Key.Enter
             } );
             Dispatcher.UIThread.RunJobs();
-            Check( palette.IsVisible && Find<TextBlock>( palette, "CommandHint" ).Text!.Contains( "revision EPUB" ) );
+            Check( ReferenceEquals( studio.ActiveCommandPalette, palette ) && Find<TextBlock>( palette, "CommandHint" ).Text!.Contains( "revision EPUB" ) );
             palette.RaiseEvent( new KeyEventArgs
             {
                 RoutedEvent = InputElement.KeyDownEvent,

@@ -5,22 +5,116 @@ namespace Vipl.BookProof.SourceEditing;
 /// <summary>The pane owns dialogs and opening resources. Navigation validates the captured editor across awaits.</summary>
 public interface ISourceNavigationHost
 {
+    EditingSession Session { get; }
     SourceSelectionState Selections { get; }
+
+    /// <summary>Whether the workspace is open and writes no file, so that it may show another place.</summary>
+    bool CanApply { get; }
 
     Task<( int Line, int Column )?> ChooseLineAsync( string path, int[] lengths, int line, int column );
 
-    Task<NativeCodeEditor?> OpenCodeAsync( DocumentLocation location );
+    /// <summary>Shows a place in Code and returns its editor, or null when the request stopped being current first.</summary>
+    Task<NativeCodeEditor?> OpenCodeAsync( DocumentLocation location, Func<bool> current );
+
+    /// <summary>Scrolls to the caret and unfolds the selected range.</summary>
+    void RevealCodeCaret( BookSide side, NativeCodeEditor editor );
 
     void Inspect( BookSide side, string path );
 
-    void SelectRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range );
+    /// <summary>The findings of the draft as its editor shows it now.</summary>
+    ImmutableArray<SourceDiagnostic> Findings( SourceBuffer buffer );
 
     void Report( string message );
+
+    /// <summary>The message for a failed navigation, or null when it was only cancelled.</summary>
+    string? NavigationFailure( Exception failure, string message );
 }
 
-public sealed class SourceNavigator( ISourceNavigationHost host )
+/// <summary>Opens places in Code: from the caret, from a listed finding and for the other tools of the workspace.</summary>
+public sealed class SourceNavigator( ISourceNavigationHost host, LatestOperation work )
 {
-    public async Task NavigateAsync( SourceContext context, SourceAction action, CancellationToken token )
+    /// <summary>Runs a navigation command from the caret. The next source command replaces it.</summary>
+    public async Task NavigateAsync( SourceAction action )
+    {
+        var context = host.Selections.CaptureCode();
+        using var operation = work.Begin();
+        try
+        {
+            await NavigateAsync( context, action, operation.Token );
+        }
+        catch ( OperationCanceledException )
+        {
+        }
+        catch ( Exception failure )
+        {
+            // The failure is recorded even when a newer command already owns the status.
+            var message = host.NavigationFailure( failure, SourceEditingText.SourceNavigationUnavailableMessage );
+            if ( operation.IsCurrent && message is not null )
+            {
+                host.Report( message );
+            }
+        }
+    }
+
+    /// <summary>Selects the exact range of a listed finding while the draft it describes is unchanged.</summary>
+    public async Task OpenAsync( SourceDiagnosticRow row )
+    {
+        if ( !host.CanApply )
+            return;
+        var session = host.Session;
+        try
+        {
+            if ( !row.IsCurrent( session, host.Findings ) )
+            {
+                host.Report( SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError );
+                return;
+            }
+            session.Workspace.ViewFor( row.Side, row.Path ).Editor = EditorView.Code;
+            var editor = await OpenAsync( new( row.Side, row.Path )
+            {
+                SourceOffset = row.Diagnostic.Offset
+            }, () => true );
+            if ( editor is null || !row.TrySelect( session, editor ) )
+                return;
+            host.RevealCodeCaret( row.Side, editor );
+            host.Report( ControlsText.Format( SourceEditingText.SourceError, row.Side, row.Path, row.Diagnostic.Line, row.Diagnostic.Column ) );
+        }
+        catch ( Exception failure )
+        {
+            if ( host.NavigationFailure( failure, SourceEditingText.CouldNotOpenSourceDiagnosticMessage ) is { } message )
+            {
+                host.Report( message );
+            }
+        }
+    }
+
+    /// <summary>Selects a source range in Code and reports whether its unchanged target was still active for it.</summary>
+    public async Task<bool> RevealAsync( DocumentLocation location, int length, Func<bool> current )
+    {
+        if ( await OpenAsync( location, current ) is not { } editor || location.SourceOffset is not { } offset )
+            return false;
+        new SourceSelection( offset, Math.Min( offset + length, editor.Text.Length ) ).Restore( editor, true );
+        return true;
+    }
+
+    /// <summary>Opens a place in Code and returns its editor while the source, its draft and the request are unchanged.</summary>
+    private async Task<NativeCodeEditor?> OpenAsync( DocumentLocation location, Func<bool> current )
+    {
+        var target = host.Selections.CaptureSource( host.Session.Open( location.Side, location.Path ) );
+        var editor = await host.OpenCodeAsync( location, OwnsTarget );
+        return OwnsTarget() ? editor : null;
+
+        bool OwnsTarget() => host.Selections.OwnsSource( target ) && target.DraftUnchanged && current();
+    }
+
+    /// <summary>Selects a range with the caret at its start, where the reader continues.</summary>
+    private void Select( NativeCodeEditor editor, BookSide side, SourceSpan range )
+    {
+        new SourceSelection( range.Offset + range.Length, range.Offset ).Restore( editor, true );
+        host.RevealCodeCaret( side, editor );
+    }
+
+    private async Task NavigateAsync( SourceContext context, SourceAction action, CancellationToken token )
     {
         if ( action == SourceAction.GoToLine )
         {
@@ -53,7 +147,7 @@ public sealed class SourceNavigator( ISourceNavigationHost host )
             return;
         }
         var target = SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
-        host.SelectRange( context.Editor, context.Buffer, new( target.Offset, 0 ) );
+        Select( context.Editor, context.Buffer.Side, new( target.Offset, 0 ) );
         host.Report( ControlsText.Format( SourceEditingText.SourcePositionStatus, context.Buffer.Side, context.Buffer.Path, target.Line, target.Column ) );
     }
 
@@ -75,7 +169,7 @@ public sealed class SourceNavigator( ISourceNavigationHost host )
             host.Report( SourceEditingText.SourceOrCaretChangedPairedSourceNavigationWasNot );
             return;
         }
-        host.SelectRange( context.Editor, context.Buffer, target.Range );
+        Select( context.Editor, context.Buffer.Side, target.Range );
         host.Report( target.Empty ? SourceEditingText.SelfClosingTagNoSeparateClosingTag : css ? SourceEditingText.PairedCSSBracket : ControlsText.Format( SourceEditingText.PairedXMLTag, target.Name ) );
     }
 
@@ -116,13 +210,13 @@ public sealed class SourceNavigator( ISourceNavigationHost host )
             return;
         }
         context.Session.Workspace.ViewFor( context.Buffer.Side, destination.Path ).Editor = EditorView.Code;
-        var targetEditor = await host.OpenCodeAsync( new DocumentLocation( context.Buffer.Side, destination.Path )
+        var targetEditor = await OpenAsync( new( context.Buffer.Side, destination.Path )
         {
             SourceOffset = range.Offset
-        } );
-        if ( token.IsCancellationRequested || !host.Selections.OwnsSource( target ) || !target.DraftUnchanged || targetEditor is null )
+        }, () => !token.IsCancellationRequested );
+        if ( targetEditor is null )
             return;
-        host.SelectRange( targetEditor, target.Buffer, range );
+        Select( targetEditor, context.Buffer.Side, range );
         host.Report( ControlsText.Format( SourceEditingText.LocalReferenceOpened, context.Buffer.Side, destination.Path, destination.Fragment is null ? "" : " #" + destination.Fragment ) );
     }
 }

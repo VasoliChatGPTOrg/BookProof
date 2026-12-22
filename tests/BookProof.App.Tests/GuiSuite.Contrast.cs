@@ -74,7 +74,7 @@ internal sealed partial class GuiSuite
                 new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ),
                 new DialogViewWindow( new SourceTagDialog( true ) ),
                 new DialogViewWindow( new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ) ),
-                new CommandPaletteWindow( studio.SearchCommandsFor )
+                new DialogViewWindow( new SearchPalette( studio.SearchCommandsFor ) )
             ];
             foreach ( var dialog in dialogs )
             {
