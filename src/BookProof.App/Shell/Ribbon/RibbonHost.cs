@@ -15,7 +15,7 @@ internal static class RibbonHost
     internal static void Register( IServiceCollection services )
     {
         services.AddSingleton( Catalog );
-        services.AddSingleton( new ApplicationMenuSection( "workspace", 50, () => UiText.Workspace ) );
+        services.AddSingleton( new ApplicationMenuSection( "workspace", 50, () => ShellText.Workspace ) );
         Catalog.RegisterStudioPages( services );
     }
 }

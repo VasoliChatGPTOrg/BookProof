@@ -1,3 +1,5 @@
+using Vipl.BookProof.Workspaces.Compare.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -58,7 +60,7 @@ public sealed partial class StudioWindow
         public Control ScanPane( string? name, Control content ) =>
             Window.Panes.Frame( SourcePaneKind.Pdf, Capitals( UiText.OriginalPDF ), name ?? UiText.PDF, content, role: ControlsText.ReadOnly );
 
-        public Button ThreeWayCommand() => Window.Cmd( "three-way", UiText.Label3Way, "three-way" );
+        public Button ThreeWayCommand() => Window.Cmd( "three-way", CompareWorkspaceText.Label3Way, "three-way" );
 
         public MenuItem CommandItem( string id, string label, bool check = false ) => Window.Buttons.CreateItem( id, label, check );
 

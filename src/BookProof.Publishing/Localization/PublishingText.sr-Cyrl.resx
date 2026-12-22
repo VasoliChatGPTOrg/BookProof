@@ -112,4 +112,19 @@
   <data name="RibbonPublication" xml:space="preserve">
     <value>Публикација</value>
   </data>
+  <data name="RibbonPublishing" xml:space="preserve">
+    <value>Објављивање</value>
+  </data>
+  <data name="RibbonPreflight" xml:space="preserve">
+    <value>Провера пре издавања</value>
+  </data>
+  <data name="EpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RibbonPrintAndPdf" xml:space="preserve">
+    <value>Штампа / PDF</value>
+  </data>
+  <data name="RibbonExportGroup" xml:space="preserve">
+    <value>Извоз</value>
+  </data>
 </root>

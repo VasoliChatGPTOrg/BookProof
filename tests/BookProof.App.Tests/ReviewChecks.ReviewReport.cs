@@ -44,7 +44,7 @@ public sealed partial class ReviewChecks
         studio.CloseTestSession();
 
         var single = OpenNavigationRevision();
-        Assert.True( single.SearchCommandsFor( "review-report" ).Single( match => match.Id == "review-report" ).DisabledReason == UiText.CompareBothBooksBeforeExportingTheReviewReport,
+        Assert.True( single.SearchCommandsFor( "review-report" ).Single( match => match.Id == "review-report" ).DisabledReason == ReviewText.CompareBothBooksBeforeExportingTheReviewReport,
             "The review report was offered without a comparison" );
     }
 }

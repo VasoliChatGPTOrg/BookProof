@@ -108,7 +108,7 @@ public sealed partial class SourceDraftCommands
         var review = FormatLinePreview( source, formatted );
         var change = new SourceFileTransformation( buffer.Path, source, formatted.Text, [ review ] );
         var report = ControlsText.Format( SourceEditingText.SourceFormattingLongLines, SourceFormatting.CountLongLines( formatted.Text, options ), options.Width );
-        ScopedSourcePreviewDialog dialog = new( host.FormatTitle, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
+        ScopedSourcePreviewDialog dialog = new( SourceEditingText.FormatSource, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
         if ( !await host.ShowAsync<bool>( dialog ) )
             return;
         if ( !work.IsCurrent || !Selections.OwnsSource( snapshot ) || !snapshot.DraftUnchanged )

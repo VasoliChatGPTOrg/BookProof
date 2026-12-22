@@ -14,7 +14,7 @@ public sealed partial class ProofingChecks
         var previous = definitions.Single( command => command.Id == "problem-previous" );
         var next = definitions.Single( command => command.Id == "problem-next" );
         Assert.True( previous.Shortcut == new CommandShortcut( Key.F8, ShortcutKeys.Shift ) && next.Shortcut == new CommandShortcut( Key.F8 ) );
-        Assert.True( previous.Title == UiText.PreviousValidationProblem && next.Title == UiText.NextValidationProblem );
+        Assert.True( previous.Title == FindingsText.PreviousValidationProblem && next.Title == FindingsText.NextValidationProblem );
         var ( studio, _ ) = ShowInspectingStudio();
         try
         {
@@ -63,7 +63,7 @@ public sealed partial class ProofingChecks
         Filter( row.DisplayName );
         Assert.True( ReferenceEquals( list.Items.Single(), row ), "Rule search did not return the published validation row" );
         Filter( FindingsText.RibbonAccessibilityAudit );
-        Assert.True( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
+        Assert.True( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == FindingsText.NoValidationProblemsListed,
             "Search did not scope the audit and validation navigation independently" );
         list.SelectedItem = audit;
         // Issue #464: editing search immediately removes a hidden row from navigation, before a deferred layout pass.
@@ -93,7 +93,7 @@ public sealed partial class ProofingChecks
         Assert.True( ReferenceEquals( list.SelectedItem, audit ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "<img src='a.png'/>",
             "Previous did not reveal the listed accessibility finding" );
         Execute( studio, "problem-filter-suggestions" );
-        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoAccessibilityProblemsListed );
+        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == FindingsText.NoAccessibilityProblemsListed );
         Execute( studio, "problem-filter-all" );
         Execute( studio, "problem-category-all" );
         Assert.True( list.ItemCount == 2 && Preserved( book, bytes ) && studio.Session.HistoryCount == history,

@@ -255,4 +255,10 @@
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Current XHTML</value>
   </data>
+  <data name="CommandStateOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="CommandStateOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
 </root>

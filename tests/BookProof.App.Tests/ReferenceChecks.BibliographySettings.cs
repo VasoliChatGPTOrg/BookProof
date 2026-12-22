@@ -176,7 +176,7 @@ public sealed partial class ReferenceChecks
     public void BibliographySettingsPreviewsHeading()
     {
         var empty = OpenStudio( "edit" );
-        Assert.True( empty.SearchCommandsFor( UiText.RibbonBibliographySettings ).Single( match => match.Id == SettingsCommand ).DisabledReason == ControlsText.OpenARevisionEPUBFirst,
+        Assert.True( empty.SearchCommandsFor( RibbonText.RibbonBibliographySettings ).Single( match => match.Id == SettingsCommand ).DisabledReason == ControlsText.OpenARevisionEPUBFirst,
             "Bibliography settings was offered without a revision" );
         empty.CloseTestSession();
 

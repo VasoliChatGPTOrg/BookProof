@@ -13,7 +13,6 @@ public interface ISourceCommandHost : ISourceDialogHost
     ViewChoice<string>[] SourceScopes { get; }
     SourceCommandWorkflows SourceEdits { get; }
     bool ActiveSourceIsCss { get; }
-    string FormatTitle { get; }
     string UndoShortcut { get; }
 
     /// <summary>The clock that times the pause before completion is offered while typing.</summary>

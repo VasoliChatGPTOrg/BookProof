@@ -16,7 +16,7 @@ public sealed partial class ReferenceChecks
         try
         {
             var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
-            var zotero = references.Children.OfType<RibbonGroup>().Single( group => AutomationProperties.GetName( group ) == UiText.RibbonZotero );
+            var zotero = references.Children.OfType<RibbonGroup>().Single( group => AutomationProperties.GetName( group ) == RibbonText.RibbonZotero );
             Assert.True( studio.Commands[ "zotero-update-records" ].Any( control => control.GetVisualAncestors().Contains( zotero ) ), "Update records is not in the Zotero group" );
             Assert.True( studio.CommandUnavailable( "zotero-update-records" ) == ZoteroUiText.ZoteroConnectFirst, "Update records is offered before Zotero is connected" );
             SetZoteroConnected( studio, true );

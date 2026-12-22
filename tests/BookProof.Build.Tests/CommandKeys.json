@@ -46,7 +46,11 @@
     "PdfEvidenceText",
     "ReviewText",
     "FindingsText",
-    "NavigationText"
+    "NavigationText",
+    "RibbonText",
+    "SynchronizationText",
+    "EditWorkspaceText",
+    "CompareWorkspaceText"
   ],
   "interfaceCatalogs": [
     "UiText",
@@ -65,7 +69,11 @@
     "PdfEvidenceText",
     "ReviewText",
     "FindingsText",
-    "NavigationText"
+    "NavigationText",
+    "RibbonText",
+    "SynchronizationText",
+    "EditWorkspaceText",
+    "CompareWorkspaceText"
   ],
   "groups": {
     "DocumentPaneCommands": {

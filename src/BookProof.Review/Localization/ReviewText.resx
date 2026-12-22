@@ -632,4 +632,118 @@ Revision: {5}</value>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Swap text panes</value>
   </data>
+  <data name="ApplyCorrectionAndNext" xml:space="preserve">
+    <value>Apply correction and next</value>
+  </data>
+  <data name="CompareFootnotesAndEndnotes" xml:space="preserve">
+    <value>Compare footnotes and endnotes</value>
+  </data>
+  <data name="CompareMainText" xml:space="preserve">
+    <value>Compare main text</value>
+  </data>
+  <data name="CompareMainTextAndFootnotes" xml:space="preserve">
+    <value>Compare main text and footnotes</value>
+  </data>
+  <data name="FirstVisibleChange" xml:space="preserve">
+    <value>First visible change</value>
+  </data>
+  <data name="LastVisibleChange" xml:space="preserve">
+    <value>Last visible change</value>
+  </data>
+  <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
+    <value>No changes match the current filters.</value>
+  </data>
+  <data name="OpenAnOriginalAndRevisionToCompareContent" xml:space="preserve">
+    <value>Open an original and revision to compare content.</value>
+  </data>
+  <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
+    <value>Restore original text for selected change</value>
+  </data>
+  <data name="SelectAVisibleChangeFirst" xml:space="preserve">
+    <value>Select a visible change first.</value>
+  </data>
+  <data name="ToggleChangesGroupingByFile" xml:space="preserve">
+    <value>Toggle Changes grouping by file</value>
+  </data>
+  <data name="ToggleIgnoringSoftHyphensInComparison" xml:space="preserve">
+    <value>Toggle ignoring soft hyphens in comparison</value>
+  </data>
+  <data name="ToggleIgnoringWhitespaceInComparison" xml:space="preserve">
+    <value>Toggle ignoring whitespace in comparison</value>
+  </data>
+  <data name="ToggleIncludingHiddenTextInComparison" xml:space="preserve">
+    <value>Toggle including hidden text in comparison</value>
+  </data>
+  <data name="ToggleReviewedStatus" xml:space="preserve">
+    <value>Toggle reviewed status</value>
+  </data>
+  <data name="CompareXhtmlAndCssSources" xml:space="preserve">
+    <value>Compare XHTML and CSS sources</value>
+  </data>
+  <data name="OpenAnOriginalAndARevisionToCompareTheirSources" xml:space="preserve">
+    <value>Open an Original and a revision to compare their sources.</value>
+  </data>
+  <data name="AcceptSelectedRevision" xml:space="preserve">
+    <value>Accept Revision for the selected change</value>
+  </data>
+  <data name="AcceptVisibleInFile" xml:space="preserve">
+    <value>Accept visible hunks in selected file…</value>
+  </data>
+  <data name="AcceptVisibleQueue" xml:space="preserve">
+    <value>Accept visible Changes queue…</value>
+  </data>
+  <data name="ReviewBatchSelectFile" xml:space="preserve">
+    <value>Select a visible change with a source file before previewing this scope.</value>
+  </data>
+  <data name="ReviewBatchPendingCorrection" xml:space="preserve">
+    <value>Apply the pending correction or restore its Revision text before accepting a batch.</value>
+  </data>
+  <data name="ReviewBatchChanged" xml:space="preserve">
+    <value>The comparison or batch scope changed. Reopen the batch preview.</value>
+  </data>
+  <data name="RibbonTextGranularity" xml:space="preserve">
+    <value>Text granularity</value>
+  </data>
+  <data name="RibbonConfirmChange" xml:space="preserve">
+    <value>Confirm change</value>
+  </data>
+  <data name="RibbonEditManually" xml:space="preserve">
+    <value>Edit manually</value>
+  </data>
+  <data name="RibbonSkipChange" xml:space="preserve">
+    <value>Skip change</value>
+  </data>
+  <data name="RibbonMarkUnresolved" xml:space="preserve">
+    <value>Mark unresolved</value>
+  </data>
+  <data name="RibbonSelectedChanges" xml:space="preserve">
+    <value>Selected changes</value>
+  </data>
+  <data name="RibbonReviewSelectedChanges" xml:space="preserve">
+    <value>Review selected changes</value>
+  </data>
+  <data name="RibbonComparisonReviewReport" xml:space="preserve">
+    <value>Comparison review report</value>
+  </data>
+  <data name="ChangeSkipped" xml:space="preserve">
+    <value>Skipped change {0}; it stays unreviewed and the books are unchanged.</value>
+  </data>
+  <data name="ChangeAlreadyUnresolved" xml:space="preserve">
+    <value>The selected change has no decision to clear.</value>
+  </data>
+  <data name="ChangeMarkedUnresolved" xml:space="preserve">
+    <value>Change {0} is unresolved again; the books keep every edit.</value>
+  </data>
+  <data name="ReviewBatchSelectChanges" xml:space="preserve">
+    <value>Select one or more changes in the Changes list; Ctrl or Shift adds to the selection.</value>
+  </data>
+  <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
+    <value>Open both books and let the comparison finish before exporting the review report.</value>
+  </data>
+  <data name="UniformTypography" xml:space="preserve">
+    <value>Uniform typography</value>
+  </data>
+  <data name="UniformTypographyRequiresCompare" xml:space="preserve">
+    <value>Open Compare to use uniform typography in both Design panes.</value>
+  </data>
 </root>

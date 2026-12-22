@@ -25,7 +25,7 @@ public sealed partial class PrintChecks
         studio.UpdateLayout();
         var epubCheck = CommandControls<Button>( studio, "validation-epubcheck", StudioRibbonTab.Publishing ).Single();
         var export = CommandControls<Button>( studio, "export", StudioRibbonTab.Publishing ).Single();
-        Assert.True( !epubCheck.IsEnabled && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable, "EPUBCheck does not wait with its reason" );
+        Assert.True( !epubCheck.IsEnabled && studio.CommandUnavailable( "validation-epubcheck" ) == FindingsText.EpubCheckUnavailable, "EPUBCheck does not wait with its reason" );
         Assert.True( export.IsEnabled == studio.CommandUnavailable( "export" ) is null && export.Classes.Contains( "studio-primary" ), "Export does not follow the export rules as the primary action" );
         SaveCapture( studio, "publishing-ribbon.png" );
         Assert.True( Preserved( studio.Session.Project.After!, revision ), "Placing the ribbon changed the book" );

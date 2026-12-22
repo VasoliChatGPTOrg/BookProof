@@ -40,7 +40,7 @@ public sealed partial class StyleChecks
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ribbon</title><style>.prose { font-family: serif; }</style></head><body><p class='prose'>Alpha</p></body></html>" );
         ResizeStudio( studio, studio.MinWidth );
         var homeTab = SelectRibbonPage( studio, StudioRibbonTab.Home );
-        var clipboard = OpenRibbonGroup( homeTab, UiText.Clipboard );
+        var clipboard = OpenRibbonGroup( homeTab, EditWorkspaceText.Clipboard );
         var homeControls = clipboard.GetLogicalDescendants().OfType<Control>().ToArray();
         Assert.True( homeControls.All( control => control.Name != "StudioStyleGallery"
             && !Equals( control.Tag, "find" ) && !Equals( control.Tag, "focus-find" ) ), "Home retained the full gallery or duplicate document Find action" );
@@ -59,11 +59,11 @@ public sealed partial class StyleChecks
         Assert.True( family.Width == StudioLayout.Number( "FontFamilyChoice.Width", studio ) && family.Bounds.Width is >= 190 and <= 220
             && size.Bounds.Width < family.Bounds.Width / 2, "The family or size choice ignored its themed geometry" );
         var styles = SelectRibbonPage( studio, StudioRibbonTab.Styles );
-        var galleryGroup = OpenRibbonGroup( styles, UiText.RibbonStyleGallery );
+        var galleryGroup = OpenRibbonGroup( styles, EditWorkspaceText.RibbonStyleGallery );
         var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );
         Assert.True( galleryGroup.GetLogicalDescendants().Contains( gallery ) && studio.Commands[ "select-style:class:prose" ].OfType<Button>().Any(),
             "Styles did not own the imported style preview" );
-        var definitions = OpenRibbonGroup( styles, UiText.RibbonDefinitions );
+        var definitions = OpenRibbonGroup( styles, EditWorkspaceText.RibbonDefinitions );
         foreach ( var id in new[]
         {
             "new-style", "modify-style", "duplicate-style", "rename-style", "find-style-instances", "delete-style"
@@ -72,7 +72,7 @@ public sealed partial class StyleChecks
             Assert.True( studio.Commands[ id ].Any( control => definitions.GetLogicalDescendants().Contains( control ) ),
                 "A style management command is absent from its ribbon: " + id );
         }
-        var library = OpenRibbonGroup( styles, UiText.RibbonLibrary );
+        var library = OpenRibbonGroup( styles, EditWorkspaceText.RibbonLibrary );
         Assert.True( new[] { "import-styles", "export-styles" }.All( id => studio.Commands[ id ].Any( control => library.GetLogicalDescendants().Contains( control ) ) ),
             "The style library lost import or export" );
         // Promoting a selection is an action of the shared gallery's footer, not a second control beside the active style.

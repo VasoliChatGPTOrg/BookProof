@@ -1,4 +1,5 @@
 using Vipl.BookProof.DocumentNavigation;
+using Vipl.BookProof.Synchronization.Localization;
 
 namespace Vipl.BookProof.Synchronization;
 
@@ -6,9 +7,6 @@ namespace Vipl.BookProof.Synchronization;
 public interface ISyncFollowers
 {
     EditingSession Session { get; }
-    string Aligned { get; }
-
-    string Describe( SyncNotice notice );
 
     List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct );
 
@@ -23,7 +21,7 @@ public sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? Pdf
     {
         ct.ThrowIfCancellationRequested();
         var session = followers.Session;
-        var messages = Messages.Select( followers.Describe ).ToList();
+        var messages = Messages.Select( Describe ).ToList();
         var motions = followers.MoveBooks( Targets, fraction, reading, messages, ct );
         ct.ThrowIfCancellationRequested();
         if ( ReferenceEquals( followers.Session, session ) && PdfPage is { } page && page != session.Project.PdfPage )
@@ -36,6 +34,16 @@ public sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? Pdf
         ct.ThrowIfCancellationRequested();
         if ( !ReferenceEquals( followers.Session, session ) )
             return null;
-        return messages.Count == 0 ? followers.Aligned : string.Join( " · ", messages );
+        return messages.Count == 0 ? SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages );
     }
+
+    private static string Describe( SyncNotice notice ) => notice switch
+    {
+        SyncNotice.NoOriginalAnchor => SynchronizationText.SyncNoOriginalAnchor,
+        SyncNotice.NoRevisionAnchor => SynchronizationText.SyncNoRevisionAnchor,
+        SyncNotice.PdfTextUnmatched => SynchronizationText.SyncPdfTextUnmatched,
+        SyncNotice.NoPdfMarker => SynchronizationText.SyncNoPdfMarker,
+        SyncNotice.NeedsPdfCalibration => SynchronizationText.SyncNeedsPdfCalibration,
+        _ => throw new ArgumentOutOfRangeException( nameof( notice ) )
+    };
 }

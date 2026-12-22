@@ -49,6 +49,8 @@ global using Vipl.BookProof.UI.Controls;
 global using Vipl.BookProof.UI.Diagnostics;
 global using Vipl.BookProof.UI.Dialogs;
 global using Vipl.BookProof.UI.Localization;
+global using Vipl.BookProof.Ribbon.Localization;
+global using Vipl.BookProof.Workspaces.Edit.Localization;
 global using Vipl.BookProof.UI.Themes;
 global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using Vipl.BookProof.App.Status;

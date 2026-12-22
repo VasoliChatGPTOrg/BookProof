@@ -134,7 +134,7 @@ public sealed partial class ReferenceChecks
     public void CitationStyleSearchesBundledStyles()
     {
         var empty = OpenStudio( "edit" );
-        Assert.True( empty.SearchCommandsFor( UiText.RibbonCitationStyle ).Single( match => match.Id == "citation-style" ).DisabledReason == ControlsText.OpenARevisionEPUBFirst,
+        Assert.True( empty.SearchCommandsFor( RibbonText.RibbonCitationStyle ).Single( match => match.Id == "citation-style" ).DisabledReason == ControlsText.OpenARevisionEPUBFirst,
             "The citation style was offered without a revision" );
         empty.CloseTestSession();
 

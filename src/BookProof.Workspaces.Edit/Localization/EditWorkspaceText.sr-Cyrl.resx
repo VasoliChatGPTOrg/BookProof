@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from EditWorkspaceText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Clipboard" xml:space="preserve">
+    <value>Остава</value>
+  </data>
+  <data name="Content" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Почетна</value>
+  </data>
+  <data name="PageMarker" xml:space="preserve">
+    <value>Ознака стране</value>
+  </data>
+  <data name="RibbonPasteAsPlainText" xml:space="preserve">
+    <value>Налепи као обичан текст</value>
+  </data>
+  <data name="RibbonPasteSpecial" xml:space="preserve">
+    <value>Посебно лепљење…</value>
+  </data>
+  <data name="RibbonFormatPainter" xml:space="preserve">
+    <value>Пренос форматирања</value>
+  </data>
+  <data name="RibbonDecreaseIndent" xml:space="preserve">
+    <value>Смањи увлачење</value>
+  </data>
+  <data name="RibbonIncreaseIndent" xml:space="preserve">
+    <value>Повећај увлачење</value>
+  </data>
+  <data name="RibbonBefore" xml:space="preserve">
+    <value>Пре…</value>
+  </data>
+  <data name="RibbonAfter" xml:space="preserve">
+    <value>После…</value>
+  </data>
+  <data name="RibbonParagraphSpacing" xml:space="preserve">
+    <value>Размак пасуса</value>
+  </data>
+  <data name="RibbonBlockProperties" xml:space="preserve">
+    <value>Својства блока</value>
+  </data>
+  <data name="RibbonUpdateFromSelection" xml:space="preserve">
+    <value>Ажурирај из избора</value>
+  </data>
+  <data name="RibbonActiveStyle" xml:space="preserve">
+    <value>Активни стил</value>
+  </data>
+  <data name="RibbonStyleGallery" xml:space="preserve">
+    <value>Галерија стилова</value>
+  </data>
+  <data name="RibbonModify" xml:space="preserve">
+    <value>Измени</value>
+  </data>
+  <data name="RibbonFindInstances" xml:space="preserve">
+    <value>Пронађи примене</value>
+  </data>
+  <data name="RibbonDefinitions" xml:space="preserve">
+    <value>Дефиниције</value>
+  </data>
+  <data name="RibbonMergeSimilar" xml:space="preserve">
+    <value>Споји сличне</value>
+  </data>
+  <data name="RibbonReplace" xml:space="preserve">
+    <value>Замени</value>
+  </data>
+  <data name="RibbonRemoveUnused" xml:space="preserve">
+    <value>Уклони некоришћене</value>
+  </data>
+  <data name="RibbonStyleUsage" xml:space="preserve">
+    <value>Употреба стилова</value>
+  </data>
+  <data name="RibbonOptimization" xml:space="preserve">
+    <value>Оптимизација</value>
+  </data>
+  <data name="RibbonLibrary" xml:space="preserve">
+    <value>Библиотека</value>
+  </data>
+  <data name="RibbonBookThemeGallery" xml:space="preserve">
+    <value>Галерија дизајна књиге</value>
+  </data>
+  <data name="RibbonApplyTheme" xml:space="preserve">
+    <value>Примени дизајн</value>
+  </data>
+  <data name="RibbonThemeProperties" xml:space="preserve">
+    <value>Својства дизајна</value>
+  </data>
+  <data name="RibbonThemeDefinitions" xml:space="preserve">
+    <value>Дефиниције дизајна</value>
+  </data>
+  <data name="RibbonImportTheme" xml:space="preserve">
+    <value>Увези дизајн</value>
+  </data>
+  <data name="RibbonExportTheme" xml:space="preserve">
+    <value>Извези дизајн</value>
+  </data>
+  <data name="RibbonInsertTable" xml:space="preserve">
+    <value>Уметни табелу…</value>
+  </data>
+  <data name="RibbonFromClipboard" xml:space="preserve">
+    <value>Из привремене меморије</value>
+  </data>
+  <data name="RibbonUnicode" xml:space="preserve">
+    <value>Уникод…</value>
+  </data>
+  <data name="RibbonSymbol" xml:space="preserve">
+    <value>Симбол</value>
+  </data>
+  <data name="RibbonInsertMarker" xml:space="preserve">
+    <value>Уметни ознаку</value>
+  </data>
+  <data name="RibbonAutoIncrement" xml:space="preserve">
+    <value>Аутоматско увећање</value>
+  </data>
+  <data name="RibbonUsePdfPage" xml:space="preserve">
+    <value>Користи PDF страну…</value>
+  </data>
+  <data name="RibbonLinks" xml:space="preserve">
+    <value>Везе</value>
+  </data>
+  <data name="RibbonStyleActions" xml:space="preserve">
+    <value>Радње над стилом</value>
+  </data>
+  <data name="StyleInventoryCommandTitle" xml:space="preserve">
+    <value>Попис класа</value>
+  </data>
+</root>

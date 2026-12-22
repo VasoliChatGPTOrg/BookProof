@@ -37,6 +37,8 @@ public sealed class SerbianCatalogTests
         // #649: Review owns the text of its dialogs, so its catalog (ReviewText) joins the set.
         // #649: Findings owns the text of its dialogs, so its catalog (FindingsText) joins the set.
         // #649: Navigation owns the text of its dialogs, so its catalog (NavigationText) joins the set.
+        // #649: the ribbon, the synchronization and the Edit and Compare workspaces own their captions and refusals, so their
+        // catalogs (RibbonText, SynchronizationText, EditWorkspaceText, CompareWorkspaceText) join the set.
         // #521. Include the catalogs extracted into PrintSetup (ae2bbb07), Publishing (23b831d7) and Shell (2a449996).
         // #643. The modules own their translated errors alongside their code.
         string[] expected =
@@ -44,11 +46,13 @@ public sealed class SerbianCatalogTests
             "AutomationText.sr-Cyrl.resx",
             "BlockEditingErrors.sr-Cyrl.resx",
             "BookModelErrors.sr-Cyrl.resx",
+            "CompareWorkspaceText.sr-Cyrl.resx",
             "ControlsText.sr-Cyrl.resx",
             "DictionaryUiText.sr-Cyrl.resx",
             "DocumentModelErrors.sr-Cyrl.resx",
             "DocumentNavigationErrors.sr-Cyrl.resx",
             "DocumentSurfacesText.sr-Cyrl.resx",
+            "EditWorkspaceText.sr-Cyrl.resx",
             "EpubNavigationErrors.sr-Cyrl.resx",
             "EpubStructureErrors.sr-Cyrl.resx",
             "EpubStructureText.sr-Cyrl.resx",
@@ -73,6 +77,7 @@ public sealed class SerbianCatalogTests
             "ReviewEngineErrors.sr-Cyrl.resx",
             "ReviewText.sr-Cyrl.resx",
             "RibbonContractsErrors.sr-Cyrl.resx",
+            "RibbonText.sr-Cyrl.resx",
             "RichContentText.sr-Cyrl.resx",
             "ShellText.sr-Cyrl.resx",
             "SourceEditingErrors.sr-Cyrl.resx",
@@ -81,6 +86,7 @@ public sealed class SerbianCatalogTests
             "StarDictText.sr-Cyrl.resx",
             "StorageErrors.sr-Cyrl.resx",
             "StyleEngineErrors.sr-Cyrl.resx",
+            "SynchronizationText.sr-Cyrl.resx",
             "TypographyErrors.sr-Cyrl.resx",
             "UiText.sr-Cyrl.resx",
             "ValidationErrors.sr-Cyrl.resx",

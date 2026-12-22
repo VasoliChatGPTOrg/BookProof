@@ -63,7 +63,7 @@ public sealed partial class ReviewChecks
         };
         Execute( studio, "accept-visible" );
         Assert.True( studio.Session.Project.Reviewed.Count == 0 && !studio.Session.CanUndo, "Stale approval recorded another scope" );
-        Assert.True( studio.GlobalStatus.Text == UiText.ReviewBatchChanged, "The changed scope did not explain why approval was refused" );
+        Assert.True( studio.GlobalStatus.Text == ReviewText.ReviewBatchChanged, "The changed scope did not explain why approval was refused" );
         var correction = Find<TextBox>( studio, "StudioAfterChange" );
         correction.Text = "pending correction";
         var called = false;
@@ -74,7 +74,7 @@ public sealed partial class ReviewChecks
         };
         Execute( studio, "accept-visible" );
         Assert.True( !called && correction.Text == "pending correction", "Batch acceptance discarded the unapplied correction" );
-        Assert.True( studio.GlobalStatus.Text == UiText.ReviewBatchPendingCorrection, "The pending-correction policy was not explained" );
+        Assert.True( studio.GlobalStatus.Text == ReviewText.ReviewBatchPendingCorrection, "The pending-correction policy was not explained" );
     }
 
     [ AvaloniaFact( DisplayName = "Committed batch review excludes and preserves invalid source drafts" ) ]
@@ -155,7 +155,7 @@ public sealed partial class ReviewChecks
         Execute( studio, "accept-visible" );
         Assert.True( asked && studio.Session.Project.Reviewed.Count == 0 );
         Assert.True( studio.State.SkippedChanges.Contains( skipped ) && !studio.Session.CanUndo );
-        Assert.True( studio.GlobalStatus.Text == UiText.ReviewBatchChanged );
+        Assert.True( studio.GlobalStatus.Text == ReviewText.ReviewBatchChanged );
     }
 
     /// <summary>Approves the batch that a command offers and returns what its preview showed.</summary>

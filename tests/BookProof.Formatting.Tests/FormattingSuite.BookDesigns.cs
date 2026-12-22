@@ -103,7 +103,7 @@ public sealed partial class FormattingSuite
 
         LibraryHost empty = new( new() );
         ( _, router ) = Registered( new( empty, designs.Dialogs ), empty );
-        Refuses( empty.RevisionRequired, [ .. ids, "apply-design:" + design.Id, "book-colors:" + palette.Key ] );
+        Refuses( ControlsText.OpenARevisionEPUBFirst, [ .. ids, "apply-design:" + design.Id, "book-colors:" + palette.Key ] );
         return;
 
         static ( BookDesignCommands Commands, CommandRegistry<ICommandDeclaration> Router ) Registered( BookDesignWorkflows workflows, LibraryHost host )

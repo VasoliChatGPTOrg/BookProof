@@ -259,7 +259,7 @@ public sealed partial class ShellChecks
         void CheckInterfaceText( string culture, string noDocument, string currentHtml, string pdfStatus )
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
-            Assert.True( UiText.NoDocumentSelected == noDocument && ControlsText.CurrentHtml == currentHtml );
+            Assert.True( DocumentSurfacesText.NoDocumentSelected == noDocument && ControlsText.CurrentHtml == currentHtml );
             Assert.True( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, PdfEvidenceText.PdfOriginalColors ) == pdfStatus );
         }
     }

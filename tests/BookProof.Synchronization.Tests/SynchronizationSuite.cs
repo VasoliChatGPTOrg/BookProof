@@ -3,6 +3,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Projection;
+using Vipl.BookProof.Synchronization.Localization;
 using Vipl.BookProof.TestFixtures;
 using Xunit;
 
@@ -59,6 +60,27 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.True( coordinator.ShouldFollow );
     }
 
+    // #649, #656 and #523. The module owns these words. A leader without a place or with an invalid draft is explained,
+    // and the refused alignment neither moves another pane nor builds a map.
+    [ Fact( DisplayName = "A manual alignment explains a source without a place and an invalid draft and moves nothing" ) ]
+    public async Task ExplainsLeaderWithoutTarget()
+    {
+        const string chapter = "main.xhtml";
+        WaitingView view = new();
+        view.Session.SetBook( BookSide.Revision, await ChapterBook( ( chapter, "<p>Paragraph</p>" ) ) );
+        var buffer = view.Session.Open( BookSide.Revision, chapter );
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
+        await coordinator.Start( true );
+        Assert.Equal( ( SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText, true ), view.Last );
+
+        view.Session.Workspace.ViewFor( BookSide.Revision, chapter ).Position = new( BookSide.Revision, chapter, TextOffset: 1 );
+        view.Session.UpdateDraft( buffer, "<p>" );
+        await coordinator.Start( true );
+        Assert.Equal( ( SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning, true ), view.Last );
+        Assert.Null( maps.Build );
+    }
+
     // #656 and #523. The live Studio used to schedule these motions. Keep both in flight and
     // report success only after the slower view settles, even if the PDF finished first.
     [ Fact( DisplayName = "The plan waits for both followers and never renders an unchanged PDF page" ) ]
@@ -72,12 +94,13 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         view.Scan.SetResult();
         Assert.False( result.IsCompleted );
         view.Book.SetResult();
-        Assert.True( await result == view.Aligned );
-        Assert.True( await plan.ApplyAsync( view, 0.25, true, CancellationToken.None ) == view.Aligned );
+        // #649. The module owns what it reports; the view only shows it.
+        Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await result );
+        Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await plan.ApplyAsync( view, 0.25, true, CancellationToken.None ) );
         Assert.Single( view.Moves );
         view.Session.Workspace.SmoothSync = false;
         SyncPlan next = new( [], 4, [ SyncNotice.NoOriginalAnchor, SyncNotice.NoRevisionAnchor ] );
-        Assert.Equal( "NoOriginalAnchor · NoRevisionAnchor", await next.ApplyAsync( view, 0, false, CancellationToken.None ) );
+        Assert.Equal( $"{SynchronizationText.SyncNoOriginalAnchor} · {SynchronizationText.SyncNoRevisionAnchor}", await next.ApplyAsync( view, 0, false, CancellationToken.None ) );
         Assert.True( view.Moves is [ ( 3, true ), ( 4, false ) ] );
     }
 
@@ -257,14 +280,10 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     {
         public EditingSession Session { get; set; } = new();
 
-        public string Aligned => "Aligned";
-
         internal TaskCompletionSource Book { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
         internal TaskCompletionSource Scan { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
         internal List<( int Page, bool Smooth )> Moves { get; } = [];
         internal ( string Path, double Fraction, bool Reading )? BookPosition { get; private set; }
-
-        public string Describe( SyncNotice notice ) => notice.ToString();
 
         public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct )
         {
@@ -315,8 +334,6 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         public void ActivatePdfSource() => ActiveSyncPane = SyncPanes.Pdf;
 
         public string? Unavailable() => Reason;
-
-        public string Describe( SyncStatus status ) => status.ToString();
 
         public void Report( string message, bool manual ) => Last = ( message, manual );
         // #656. The fake host reports every failure using the non-null exception message.

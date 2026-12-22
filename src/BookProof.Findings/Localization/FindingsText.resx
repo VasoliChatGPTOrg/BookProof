@@ -363,4 +363,40 @@
   <data name="EditValidationProfile" xml:space="preserve">
     <value>Edit validation profile…</value>
   </data>
+  <data name="PreviousValidationProblem" xml:space="preserve">
+    <value>Open the previous listed validation problem</value>
+  </data>
+  <data name="NextValidationProblem" xml:space="preserve">
+    <value>Open the next listed validation problem</value>
+  </data>
+  <data name="NoValidationProblemsListed" xml:space="preserve">
+    <value>No validation problems are listed. Run Validation or choose another severity or category.</value>
+  </data>
+  <data name="NoAccessibilityProblemsListed" xml:space="preserve">
+    <value>No accessibility findings are listed. Run the accessibility audit or change the filters.</value>
+  </data>
+  <data name="ListProblemsOfEverySeverity" xml:space="preserve">
+    <value>List validation problems of every severity</value>
+  </data>
+  <data name="ListOnlyValidationErrors" xml:space="preserve">
+    <value>List only validation errors</value>
+  </data>
+  <data name="ListOnlyValidationWarnings" xml:space="preserve">
+    <value>List only validation warnings</value>
+  </data>
+  <data name="ListOnlyValidationSuggestions" xml:space="preserve">
+    <value>List only validation suggestions</value>
+  </data>
+  <data name="RunEpubCheck" xml:space="preserve">
+    <value>Run EPUBCheck</value>
+  </data>
+  <data name="EpubCheckUnavailable" xml:space="preserve">
+    <value>EPUBCheck is not included in this build. BookProof internal checks are not EPUBCheck and never report its result; run EPUBCheck separately before publishing.</value>
+  </data>
+  <data name="CancelRunningValidation" xml:space="preserve">
+    <value>Cancel the running validation</value>
+  </data>
+  <data name="NoValidationRunning" xml:space="preserve">
+    <value>No validation is running.</value>
+  </data>
 </root>

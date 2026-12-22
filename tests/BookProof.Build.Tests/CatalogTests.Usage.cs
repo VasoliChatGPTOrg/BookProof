@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class CatalogTests
 {
-    private static readonly Lazy<Dictionary<string, HashSet<string>>> Reads = new( ReadAccessors );
+    private static readonly Lazy<( Dictionary<string, HashSet<string>> Keys, List<string> Foreign )> Reads = new( ReadAccessors );
 
     // #649. A key needs a consumer in code, a registered command or a known composition rule.
     [ Theory, MemberData( nameof( CatalogNames ) ) ]
@@ -29,7 +29,7 @@ public sealed partial class CatalogTests
         {
             Assert.Equal( keys.Order(), dynamicKeys.Distinct().Order() );
         }
-        var unused = keys.Except( dynamicKeys ).Except( Reads.Value[ catalog ] );
+        var unused = keys.Except( dynamicKeys ).Except( Reads.Value.Keys[ catalog ] );
         if ( Interfaces.Contains( catalog ) )
         {
             unused = unused.Except( Commands.Value.Values.SelectMany( group => group ) );
@@ -37,9 +37,14 @@ public sealed partial class CatalogTests
         Assert.Empty( unused.Order() );
     }
 
-    private static Dictionary<string, HashSet<string>> ReadAccessors()
+    // #649. A key moves with its owner; the catalog that it left answers a lookup by name with null.
+    [ Fact ]
+    public void LookupsReadTheCatalogOfTheirKey() => Assert.Empty( Reads.Value.Foreign );
+
+    private static ( Dictionary<string, HashSet<string>> Keys, List<string> Foreign ) ReadAccessors()
     {
         var reads = Catalogs.Keys.ToDictionary( name => name, _ => new HashSet<string>() );
+        var foreign = new List<string>();
         var catalogNames = SearchValues.Create( [ .. Catalogs.Keys ], StringComparison.Ordinal );
         foreach ( var file in Repository.Files( "*.cs" ) )
         {
@@ -59,9 +64,21 @@ public sealed partial class CatalogTests
                     keys.Add( access.Name.Identifier.ValueText );
                 }
             }
+            foreign.AddRange( root.DescendantNodes().OfType<InvocationExpressionSyntax>().Where( ReadsForeignKey )
+                .Select( call => $"{Path.GetRelativePath( Repository.Root, file )}: {call}" ) );
         }
-        return reads;
+        return ( reads, foreign );
     }
+
+    // UiText.Resources.GetString( nameof( ShellText.Saved ), … )
+    private static bool ReadsForeignKey( InvocationExpressionSyntax call ) =>
+        call is
+        {
+            Expression: MemberAccessExpressionSyntax { Expression: MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax catalog, Name.Identifier.ValueText: "Resources" } },
+            ArgumentList.Arguments: [ { Expression: InvocationExpressionSyntax { ArgumentList.Arguments: [ { Expression: MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax owner } } ] } }, .. ]
+        }
+        && Catalogs.ContainsKey( owner.Identifier.ValueText )
+        && catalog.Identifier.ValueText != owner.Identifier.ValueText;
 
     private static IEnumerable<string> DictionaryKeys() => Repository.Parse( "Lexicon", "StarDictDictionary.cs" )
         .DescendantNodes().OfType<InvocationExpressionSyntax>().Where( call => call.Expression.ToString() == "StarDictText.Message" )

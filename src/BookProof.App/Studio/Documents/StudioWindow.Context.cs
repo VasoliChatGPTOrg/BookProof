@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         var scope = Session.BookFor( State.ActiveSide ) is { } book ? State.ScopeFor( State.ActiveSide, book ) : State.Scope;
         var text = PdfFocused
             ? DocumentStatusText.Pdf( Session.Project, PdfPages.Scan.PageCount, State.PdfView.NightColors )
-            : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
+            : path is null ? DocumentSurfacesText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
 
         var language = EffectiveLanguage( element );
         _status.ShowContext( new( language, State.Mode == WorkMode.Compare && LiveComparison is { } comparison ? ( Session.Project.Reviewed.Count, comparison.Changes.Count ) : null ) );
@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
             text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
         _sourceTool?.Refresh();
-        _proofingIssuesPanel?.ShowContext( path ?? UiText.NoDocumentSelected, language, ClipboardCommands.SelectedText ?? UiText.NoSelectedText );
+        _proofingIssuesPanel?.ShowContext( path ?? DocumentSurfacesText.NoDocumentSelected, language, ClipboardCommands.SelectedText ?? UiText.NoSelectedText );
         var drafts = Session.Buffers.Count( source => source.Modified );
         if ( drafts > 0 )
         {

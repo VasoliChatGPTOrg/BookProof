@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
+    <value>Nacrt aktivnog izvora nije ispravan; ispravite ga pre poravnavanja iz Koda.</value>
+  </data>
+  <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
+    <value>Zaključana sinhronizacija: prati navigaciju</value>
+  </data>
+  <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
+    <value>Ručna sinhronizacija: zadrži nezavisne pozicije</value>
+  </data>
+  <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
+    <value>U aktivnom dokumentu nema semantičke lokacije. Izaberite tekst ili pomerite prikaz do pasusa.</value>
+  </data>
+  <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
+    <value>Otvorite dokument u svakom izabranom izvoru knjige pre sinhronizacije.</value>
+  </data>
+  <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
+    <value>Izabrani izvori su poravnati · PDF veza koristi sidra strana</value>
+  </data>
+  <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
+    <value>Prikažite i učitajte najmanje dva izabrana izvora za sinhronizaciju.</value>
+  </data>
+  <data name="SyncAllLabel" xml:space="preserve">
+    <value>PDF + Original + Revizija</value>
+  </data>
+  <data name="SyncBooksLabel" xml:space="preserve">
+    <value>Original + Revizija</value>
+  </data>
+  <data name="SyncGroupOriginalRevision" xml:space="preserve">
+    <value>Grupa sinhronizacije: Original + Revizija</value>
+  </data>
+  <data name="SyncGroupPDFOriginal" xml:space="preserve">
+    <value>Grupa sinhronizacije: PDF + Original</value>
+  </data>
+  <data name="SyncGroupPDFOriginalRevision" xml:space="preserve">
+    <value>Grupa sinhronizacije: PDF + Original + Revizija</value>
+  </data>
+  <data name="SyncGroupPDFRevision" xml:space="preserve">
+    <value>Grupa sinhronizacije: PDF + Revizija</value>
+  </data>
+  <data name="SyncLockedMenu" xml:space="preserve">
+    <value>Zaključano — prati navigaciju</value>
+  </data>
+  <data name="SyncManualMenu" xml:space="preserve">
+    <value>Ručno — poravnaj na zahtev</value>
+  </data>
+  <data name="SyncNeedsPdfCalibration" xml:space="preserve">
+    <value>PDF: potrebna je kalibracija strane</value>
+  </data>
+  <data name="SyncNoPdfMarker" xml:space="preserve">
+    <value>PDF: nema oznake strane izvora</value>
+  </data>
+  <data name="SyncNoOriginalAnchor" xml:space="preserve">
+    <value>Original: nema jednoznačnog sidra teksta/strane</value>
+  </data>
+  <data name="SyncNoRevisionAnchor" xml:space="preserve">
+    <value>Revizija: nema jednoznačnog sidra teksta/strane</value>
+  </data>
+  <data name="SyncNowFromTheActiveSource" xml:space="preserve">
+    <value>Sinhronizuj sada iz aktivnog izvora</value>
+  </data>
+  <data name="SyncPdfOriginalLabel" xml:space="preserve">
+    <value>PDF + Original</value>
+  </data>
+  <data name="SyncPdfRevisionLabel" xml:space="preserve">
+    <value>PDF + Revizija</value>
+  </data>
+  <data name="SyncPreparing" xml:space="preserve">
+    <value>Priprema se sinhronizacija ovih knjiga…</value>
+  </data>
+  <data name="SyncPdfTextUnmatched" xml:space="preserve">
+    <value>PDF: nijedna strana teksta skena ne odgovara ovom odlomku</value>
+  </data>
+  <data name="SmoothSynchronizedScrolling" xml:space="preserve">
+    <value>Glatko sinhronizovano pomeranje</value>
+  </data>
+  <data name="SyncScrolling" xml:space="preserve">
+    <value>Sinhronizuj pomeranje</value>
+  </data>
+  <data name="Synchronization" xml:space="preserve">
+    <value>Sinhronizacija</value>
+  </data>
+  <data name="SynchronizationFailed" xml:space="preserve">
+    <value>Sinhronizacija nije uspela: {0}</value>
+  </data>
+  <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
+    <value>Aktivno okno je van vidljive grupe sinhronizacije.</value>
+  </data>
+</root>

@@ -664,4 +664,118 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SourceHasNoDiagnostics" xml:space="preserve">
     <value>U izvoru {0} nema dijagnostičkih nalaza.</value>
   </data>
+  <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
+    <value>Dovršava XHTML nazive, klase, ID-ove, veze i resurse</value>
+  </data>
+  <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
+    <value>Uključite sklapanje u podešavanjima Koda i Podeljenog prikaza za ovaj XML/CSS resurs.</value>
+  </data>
+  <data name="FindInCurrentRawSource" xml:space="preserve">
+    <value>Pronađi u trenutnom sirovom izvoru</value>
+  </data>
+  <data name="FixTheActiveXHTMLDraftBeforeChangingItsLanguage" xml:space="preserve">
+    <value>Ispravite aktivni XHTML nacrt pre promene njegovog jezika.</value>
+  </data>
+  <data name="FixTheInvalidSourceDraftBeforeChangingStructure" xml:space="preserve">
+    <value>Ispravite neispravan nacrt izvora pre promene strukture.</value>
+  </data>
+  <data name="FixTheInvalidSourceDraftBeforeTransformingIt" xml:space="preserve">
+    <value>Ispravite neispravan nacrt izvora pre njegove transformacije.</value>
+  </data>
+  <data name="FormatSource" xml:space="preserve">
+    <value>Formatiraj izvor</value>
+  </data>
+  <data name="FormatXHTMLAttributesWithoutChangingText" xml:space="preserve">
+    <value>Formatiraj XHTML atribute bez menjanja teksta</value>
+  </data>
+  <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
+    <value>Idi na odgovarajuću XML oznaku ili CSS zagradu</value>
+  </data>
+  <data name="GoToSourceLineAndColumn" xml:space="preserve">
+    <value>Idi na red i kolonu izvora</value>
+  </data>
+  <data name="MatchingTagsRequiresXMLOrXHTMLSource" xml:space="preserve">
+    <value>Uparivanje oznaka zahteva XML ili XHTML izvor.</value>
+  </data>
+  <data name="OpenLocalSourceReference" xml:space="preserve">
+    <value>Otvori lokalnu referencu izvora</value>
+  </data>
+  <data name="OpenStylesheetSource" xml:space="preserve">
+    <value>Otvori izvor stilskog lista</value>
+  </data>
+  <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
+    <value>Pregled transformacija čišćenja HTML-a</value>
+  </data>
+  <data name="RenameContainingSourceTag" xml:space="preserve">
+    <value>Preimenuj oznaku izvora koja sadrži izbor</value>
+  </data>
+  <data name="ReplaceInCurrentRawSource" xml:space="preserve">
+    <value>Zameni u trenutnom sirovom izvoru</value>
+  </data>
+  <data name="SelectARevisionParagraphInDesignOrCodeFirst" xml:space="preserve">
+    <value>Prvo izaberite pasus revizije u Dizajnu ili Kodu.</value>
+  </data>
+  <data name="SelectARevisionParagraphInDesignOrPlaceThe" xml:space="preserve">
+    <value>Izaberite pasus revizije u Dizajnu ili postavite kursor Koda u element.</value>
+  </data>
+  <data name="SelectAWritableRevisionXHTMLResourceFirst" xml:space="preserve">
+    <value>Prvo izaberite XHTML resurs revizije u koji se može pisati.</value>
+  </data>
+  <data name="SelectWritableRevisionXHTMLInCodeOrSplitFirst" xml:space="preserve">
+    <value>Prvo izaberite XHTML revizije u koji se može pisati u Kodu ili Podeljenom prikazu.</value>
+  </data>
+  <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
+    <value>Postavi jezik trenutnog HTML dokumenta</value>
+  </data>
+  <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
+    <value>Postavi jezik izabranog XHTML elementa</value>
+  </data>
+  <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
+    <value>Sklapanje izvora se osvežava; pokušajte ponovo uskoro.</value>
+  </data>
+  <data name="ThisRevisionHasNoStylesheetResource" xml:space="preserve">
+    <value>Ova revizija nema resurs stilskog lista.</value>
+  </data>
+  <data name="ThisSourceHasNoCompleteMultilineFoldableRegions" xml:space="preserve">
+    <value>Ovaj izvor nema potpune višeredne oblasti za sklapanje.</value>
+  </data>
+  <data name="ThisSourceIsReadOnlyUseFindToInspect" xml:space="preserve">
+    <value>Ovaj izvor je samo za čitanje. Koristite Pronađi za pregled; zamena zahteva XHTML revizije u koji se može pisati.</value>
+  </data>
+  <data name="ToggleCurrentSourceFolding" xml:space="preserve">
+    <value>Uključi ili isključi sklapanje trenutnog izvora</value>
+  </data>
+  <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
+    <value>Ukloni inline element izvora koji sadrži izbor</value>
+  </data>
+  <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
+    <value>Prvo koristite Kod ili Podeljeno u tekstualnom resursu knjige.</value>
+  </data>
+  <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
+    <value>Obuhvati izbor u izvoru inline oznakom</value>
+  </data>
+  <data name="PasteContextChanged" xml:space="preserve">
+    <value>Izvor ili izbor se promenio dok su opcije lepljenja bile otvorene. Novije izmene su sačuvane.</value>
+  </data>
+  <data name="PasteAddedToDraft" xml:space="preserve">
+    <value>Sadržaj ostave je dodat u nacrt revizije.</value>
+  </data>
+  <data name="SelectXhtmlForFormatting" xml:space="preserve">
+    <value>Izaberite XHTML pasus u prikazu dizajna, koda ili podeljenom prikazu.</value>
+  </data>
+  <data name="RibbonValidateSource" xml:space="preserve">
+    <value>Proveri izvor</value>
+  </data>
+  <data name="RibbonSourceOperationScope" xml:space="preserve">
+    <value>Opseg izmene izvora</value>
+  </data>
+  <data name="CompleteWhileTypingCommand" xml:space="preserve">
+    <value>Dopunjavaj tokom kucanja</value>
+  </data>
+  <data name="CompletionOfferedWhileTyping" xml:space="preserve">
+    <value>Dopunjavanje se nudi tokom kucanja oznaka i atributa.</value>
+  </data>
+  <data name="CompletionOnRequestOnly" xml:space="preserve">
+    <value>Dopunjavanje se nudi samo na zahtev.</value>
+  </data>
 </root>

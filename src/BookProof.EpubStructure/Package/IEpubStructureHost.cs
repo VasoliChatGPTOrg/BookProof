@@ -12,7 +12,6 @@ public interface IEpubStructureHost<TOwner> : IContentEditHost
     IEpubStructureDialogs<TOwner> Dialogs { get; }
     bool Closed { get; }
     string? Status { get; set; }
-    string ContentsTitle { get; }
     string BookTitle { get; }
 
     /// <summary>The revision file selected in the book tree, or the document of a selected heading.</summary>

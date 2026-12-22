@@ -1,5 +1,6 @@
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Synchronization;
+using Vipl.BookProof.Synchronization.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -39,7 +40,7 @@ public sealed partial class StudioWindow
 
     private string? SyncUnavailable() => SyncSession is { } current
         ? current.Unavailable( ActiveSyncPane, VisibleSyncPanes, UiText.Lookup )
-        : UiText.ShowAndLoadAtLeastTwoSelectedSourcesTo;
+        : SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo;
 
     private SyncCoordinator Synchronizer => field ??= _owned.Add( new SyncCoordinator( SyncAdapter, Maps ) );
 
@@ -109,31 +110,11 @@ public sealed partial class StudioWindow
 
         public string? Unavailable() => Window.SyncUnavailable();
 
-        public string Describe( SyncStatus status ) => status switch
-        {
-            SyncStatus.NoLocation => UiText.NoSemanticLocationInTheActiveDocumentSelectText,
-            SyncStatus.InvalidDraft => UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning,
-            SyncStatus.Preparing => UiText.SyncPreparing,
-            _ => throw new ArgumentOutOfRangeException( nameof( status ) )
-        };
-
         public void Report( string message, bool manual ) => Window.SyncFeedback.ShowResult( message, manual );
 
-        public string? Failure( Exception exception ) => Window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
+        public string? Failure( Exception exception ) => Window.OperationFailure( exception, SynchronizationText.SyncScrolling, SynchronizationText.SynchronizationFailed );
 
         public ISyncFollowers Followers => this;
-
-        public string Aligned => UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors;
-
-        public string Describe( SyncNotice notice ) => notice switch
-        {
-            SyncNotice.NoOriginalAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
-            SyncNotice.NoRevisionAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
-            SyncNotice.PdfTextUnmatched => UiText.SyncPdfTextUnmatched,
-            SyncNotice.NoPdfMarker => UiText.SyncNoPdfMarker,
-            SyncNotice.NeedsPdfCalibration => UiText.SyncNeedsPdfCalibration,
-            _ => throw new ArgumentOutOfRangeException( nameof( notice ) )
-        };
 
         public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct ) =>
             Books.Apply( targets, fraction, reading, messages, ct );

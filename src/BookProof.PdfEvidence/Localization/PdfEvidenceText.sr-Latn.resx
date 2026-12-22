@@ -328,4 +328,67 @@
   <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
     <value>Sačekajte upis datoteke pre zamene izvornog PDF-a.</value>
   </data>
+  <data name="ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte revizije pre beleženja PDF provere.</value>
+  </data>
+  <data name="CalibratePDFPageAnchor" xml:space="preserve">
+    <value>Kalibriši sidro PDF strane</value>
+  </data>
+  <data name="ClearPDFReferenceRectangle" xml:space="preserve">
+    <value>Ukloni referentni pravougaonik PDF-a</value>
+  </data>
+  <data name="FitPDFWidth" xml:space="preserve">
+    <value>Uklopi širinu PDF-a</value>
+  </data>
+  <data name="NoExplicitAnchorsToReset" xml:space="preserve">
+    <value>Nema eksplicitnih sidara za vraćanje.</value>
+  </data>
+  <data name="OpenAnOriginalPDFFirst" xml:space="preserve">
+    <value>Prvo otvorite originalni PDF.</value>
+  </data>
+  <data name="RemovePDFPageAnchor" xml:space="preserve">
+    <value>Ukloni sidro PDF strane</value>
+  </data>
+  <data name="RenderThisPDFPageAgain" xml:space="preserve">
+    <value>Ponovo iscrtaj ovu PDF stranu</value>
+  </data>
+  <data name="ResetPDFPageAnchors" xml:space="preserve">
+    <value>Vrati sidra PDF strana na početno</value>
+  </data>
+  <data name="SelectACommittedChangeFirst" xml:space="preserve">
+    <value>Prvo izaberite potvrđenu izmenu.</value>
+  </data>
+  <data name="SelectAnOriginalPageMarkerOrAChangeWith" xml:space="preserve">
+    <value>Prvo izaberite originalnu oznaku strane ili izmenu sa poznatom stranom izvora.</value>
+  </data>
+  <data name="SelectAnUnambiguousOriginalPageMarkerFirst" xml:space="preserve">
+    <value>Prvo izaberite jednoznačnu originalnu oznaku strane.</value>
+  </data>
+  <data name="SetPDFReferenceRectangle" xml:space="preserve">
+    <value>Postavi referentni pravougaonik PDF-a</value>
+  </data>
+  <data name="ShowTheOriginalPDFInThreeWayCompareFirst" xml:space="preserve">
+    <value>Prvo prikažite originalni PDF u trosmernom Poređenju.</value>
+  </data>
+  <data name="ShowTheSelectedChangeSResolvedPhysicalPDFPage" xml:space="preserve">
+    <value>Prikažite razrešenu fizičku PDF stranu izabrane izmene ili prvo kalibrišite njeno sidro strane.</value>
+  </data>
+  <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
+    <value>Prebacite PDF na prikaz jedne strane da biste postavili ili uklonili referentni pravougaonik.</value>
+  </data>
+  <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
+    <value>Ova oznaka nema eksplicitno sidro.</value>
+  </data>
+  <data name="ToggleManualVerificationOfSelectedChangeAgainstPDF" xml:space="preserve">
+    <value>Uključi ili isključi ručnu proveru izabrane izmene prema PDF-u</value>
+  </data>
+  <data name="TogglePDFNightColorsDisplayOnly" xml:space="preserve">
+    <value>Uključi ili isključi noćne boje PDF-a (samo prikaz)</value>
+  </data>
+  <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
+    <value>Sačekajte da se izabrana PDF strana uspešno iscrta.</value>
+  </data>
+  <data name="RibbonRemoveScannedPdf" xml:space="preserve">
+    <value>Ukloni skenirani PDF</value>
+  </data>
 </root>

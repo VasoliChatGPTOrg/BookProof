@@ -47,7 +47,7 @@ public sealed partial class EditingChecks
         var newer = buffer.Draft;
         answer.SetResult( PasteMode.SupportedFormatting );
         Pump( pasting );
-        Assert.True( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.PasteContextChanged );
+        Assert.True( buffer.Draft == newer && studio.GlobalStatus.Text == SourceEditingText.PasteContextChanged );
     }
 
     // Introduced by fd52392b "Add sanitized paste choices with shared source ranges and clipboard injection" (no issue

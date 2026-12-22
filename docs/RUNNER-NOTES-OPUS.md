@@ -41,6 +41,25 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   the picker marked both. It returns to the built-in workspace now.
 - Visual parity with V8.2 is #471, which stays open.
 
+## 2026-12-22 — modules own their texts and their looks (#649)
+
+- **Assignment.** Claimed on #675 (7956588071). Most modules had a catalog and a theme file since #644 and #677, but the
+  application still held 593 entries, and most of them served one module.
+- **Texts.** An entry belongs to the module whose sources alone read it. 397 entries moved with their translations; the ribbon, the
+  synchronization and the Edit and Compare workspaces got a catalog. A module words its refusals itself, so members such as `Describe`,
+  `SyncStatus` and `PinLabel` left the host interfaces.
+- **A lookup by name does not follow a key.** `UiText.Resources.GetString( nameof( EditWorkspaceText.Home ) )` compiles after the move and
+  answers with null. The language checks found three such lookups. A fourth stood in `DistributionVerification`, which only the packaging jobs
+  run: it compared null with null and would have reported a missing Serbian catalog. 323b19c9 had the same defect in December.
+  `CatalogTests.LookupsReadTheCatalogOfTheirKey` refuses it now.
+- **Lists that name every catalog:** `tests/BookProof.Build.Tests/CommandKeys.json` (two), `SerbianCatalogTests`, and the dependency table in
+  `module-isolation.test.cjs` for the generator.
+- **Checks of these commits and of the ones for #581, #646, #662 and #412, all local.** Release build of the solution without a warning. All 69 module
+  suites and contracts, Build.Tests 572. The GUI suite in its three parts: 868 passed, 10 need the Kant corpus, two language checks failed and
+  pass after the correction above. Single view 17; the desktop also builds without References and without Zotero. The 17 approved captures match.
+  `BookProof --verify-distribution` passes. InspectCode has no finding in the changed files, nor with the solution-wide rules in the 26 changed
+  modules.
+
 ## 2026-12-22 — the GUI suite runs on xUnit (#667)
 
 - **Assignment.** Claimed on #675 (7941539870) and started once the GUI files were free (7951382581). The two GUI matrices of

@@ -1014,4 +1014,31 @@
   <data name="WorkspaceNoLongerKept" xml:space="preserve">
     <value>Taj radni prostor više nije sačuvan.</value>
   </data>
+  <data name="Compare" xml:space="preserve">
+    <value>Poređenje</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Iseci</value>
+  </data>
+  <data name="EPUB" xml:space="preserve">
+    <value>EPUB</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Uređivanje</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Datoteka</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Izaberi sve</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Izvor</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Radni prostor</value>
+  </data>
 </root>

@@ -10,7 +10,7 @@ internal sealed class StudioWorkspaces( IEnumerable<WorkspaceDescriptor> contrib
 
     /// <summary>All editions keep the same command identities. Only the picker filters by installed layout.</summary>
     internal static IEnumerable<CommandDefinition> Definitions => WorkspaceRegistry.Definitions.Select( entry =>
-        new CommandDefinition( entry.Command, UiText.Format( UiText.WorkspaceCommandTitle, Title( entry.Kind ) ), UiText.Workspace, Icon: entry.Icon ) );
+        new CommandDefinition( entry.Command, UiText.Format( UiText.WorkspaceCommandTitle, Title( entry.Kind ) ), ShellText.Workspace, Icon: entry.Icon ) );
 
     internal IEnumerable<( WorkspaceKind Kind, string Command, string Icon )> Choices => _registry.Choices;
 

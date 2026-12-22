@@ -31,7 +31,7 @@ public sealed partial class NavigationChecks
         // Table, image, proofing and review actions have no target in a plain paragraph, so they and their dividers are absent.
         foreach ( var caption in new[]
         {
-            UiText.Table, UiText.Image, UiText.Proofing, ControlsText.Review
+            RibbonText.Table, RibbonText.Image, RibbonText.Proofing, ControlsText.Review
         } )
         {
             var group = Group( plain, caption );
@@ -52,8 +52,8 @@ public sealed partial class NavigationChecks
 
         // Inside a table cell the table actions appear and act on that table.
         var cell = MenuAt( "cell" );
-        var table = Group( cell, UiText.Table );
-        Assert.True( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 9 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, UiText.Image ).IsVisible,
+        var table = Group( cell, RibbonText.Table );
+        Assert.True( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 9 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, RibbonText.Image ).IsVisible,
             "The table actions are missing inside a table cell" );
         Entry( table, "table-row-below" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         PumpCommand( studio );

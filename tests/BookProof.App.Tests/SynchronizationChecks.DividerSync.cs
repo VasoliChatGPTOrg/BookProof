@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
+using Vipl.BookProof.Synchronization.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -123,7 +124,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged, "Clearing plain text was not refused: " + studio.GlobalStatus.Text );
         SettleSynchronization( studio );
         var automatic = SyncDetail();
-        Assert.True( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( UiText.SyncPreparing, StringComparison.Ordinal ),
+        Assert.True( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( SynchronizationText.SyncPreparing, StringComparison.Ordinal ),
             $"Automatic synchronization replaced the refused command's status or left no result: {studio.GlobalStatus.Text} · detail {automatic}" );
 
         // Synchronizing on request reports its result in the global status and in the detail.
