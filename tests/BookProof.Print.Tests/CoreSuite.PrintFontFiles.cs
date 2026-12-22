@@ -35,4 +35,17 @@ public sealed partial class CoreSuite
 
         static bool NearlyEqual( double expected, double actual ) => Math.Abs( expected - actual ) < 0.02;
     }
+
+    // Issue #688 (the title's "advanced output fidelity"; #592 "Test font licensing/subsetting/embedding"): an OpenType font with
+    // PostScript outlines, which most .otf files are, used to go into the PDF whole, and as a kind of font ISO 32000-1 (Table 126) does
+    // not allow for such outlines. The PDF holds only the glyphs of the text now, and the text still reads back.
+    [ Fact( DisplayName = "An OpenType font with PostScript outlines goes into the PDF with only the glyphs the text uses, and the text reads back" ) ]
+    public async Task PostScriptOutlinesAreSubset()
+    {
+        var font = PrintTestFont( "SourceCodePro-Regular.otf" );
+        var output = await PrintOnA6( await PrintFontBook( PrintTestFace, PrintMixedScripts, font ), PrintProfileStating() );
+        Assert.Contains( output.Layout.Fonts, used => used.Face == "Source Code Pro" );
+        Assert.True( PdfHoldsText( output.Pdf, "/CIDFontType0C" ) && output.Pdf.Length < font.Length / 4, $"A PDF of {output.Pdf.Length} bytes holds more than the glyphs of its text" );
+        Assert.Contains( "Štampa kurzivom i Друго поглавље.", PdfText( output ), StringComparison.Ordinal );
+    }
 }
