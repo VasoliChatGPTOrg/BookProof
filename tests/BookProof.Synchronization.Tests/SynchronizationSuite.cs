@@ -60,6 +60,27 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.True( coordinator.ShouldFollow );
     }
 
+    // #649, #656 and #523. The module owns these words. A leader without a place or with an invalid draft is explained,
+    // and the refused alignment neither moves another pane nor builds a map.
+    [ Fact( DisplayName = "A manual alignment explains a source without a place and an invalid draft and moves nothing" ) ]
+    public async Task ExplainsLeaderWithoutTarget()
+    {
+        const string chapter = "main.xhtml";
+        WaitingView view = new();
+        view.Session.SetBook( BookSide.Revision, await ChapterBook( ( chapter, "<p>Paragraph</p>" ) ) );
+        var buffer = view.Session.Open( BookSide.Revision, chapter );
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
+        await coordinator.Start( true );
+        Assert.Equal( ( SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText, true ), view.Last );
+
+        view.Session.Workspace.ViewFor( BookSide.Revision, chapter ).Position = new( BookSide.Revision, chapter, TextOffset: 1 );
+        view.Session.UpdateDraft( buffer, "<p>" );
+        await coordinator.Start( true );
+        Assert.Equal( ( SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning, true ), view.Last );
+        Assert.Null( maps.Build );
+    }
+
     // #656 and #523. The live Studio used to schedule these motions. Keep both in flight and
     // report success only after the slower view settles, even if the PDF finished first.
     [ Fact( DisplayName = "The plan waits for both followers and never renders an unchanged PDF page" ) ]
