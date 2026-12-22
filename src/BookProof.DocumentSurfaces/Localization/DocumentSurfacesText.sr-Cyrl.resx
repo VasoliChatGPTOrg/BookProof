@@ -301,9 +301,6 @@
   <data name="Zoom" xml:space="preserve">
     <value>Увећање</value>
   </data>
-  <data name="DesignRangeEdited" xml:space="preserve">
-    <value>Изабрани блокови су измењени.</value>
-  </data>
   <data name="DesignRangeResourceBoundary" xml:space="preserve">
     <value>Селекција мора остати у једном XHTML ресурсу.</value>
   </data>
@@ -717,5 +714,11 @@
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Изаберите отворен документ књиге који ће добити свој прозор.</value>
+  </data>
+  <data name="LocationSelected" xml:space="preserve">
+    <value>{0} · {1}{2} · локација је изабрана</value>
+  </data>
+  <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
+    <value>Овај елемент нема видљив блок у Дизајну. За преглед његовог извора користите Код.</value>
   </data>
 </root>

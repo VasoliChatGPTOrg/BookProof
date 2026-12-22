@@ -5,7 +5,6 @@ using Avalonia.Threading;
 using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Panels;
 using Vipl.BookProof.Shell.Status;
-using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Diagnostics;
 using Vipl.BookProof.UI.Localization;
 using Xunit;
@@ -50,9 +49,11 @@ public sealed partial class ShellSuite
             case PendingWork.Background:
                 activity.WaitWhenIdle( () => work.Task );
                 break;
-            default:
+            case PendingWork.Operation:
                 _ = ReportAsync();
                 break;
+            default:
+                throw new ArgumentOutOfRangeException( nameof( kind ), kind, null );
         }
 
         var idle = activity.WhenIdleAsync();
@@ -65,7 +66,7 @@ public sealed partial class ShellSuite
 
         async Task ReportAsync()
         {
-            using ( reported.Begin( WorkKind.Searching, "search", () => { } ) )
+            using ( reported.Begin( WorkKind.Searching, "search", () => Assert.Fail( "A wait cancels nothing." ) ) )
             {
                 await work.Task;
             }
@@ -96,7 +97,7 @@ public sealed partial class ShellSuite
 
         static WorkspaceActivity Activity( Func<Task> followUp )
         {
-            WorkspaceActivity activity = new( new(), new( _ => { } ), () => Task.CompletedTask );
+            WorkspaceActivity activity = new( new(), new( failure => Assert.Fail( failure.Message ) ), () => Task.CompletedTask );
             activity.WaitWhenSettled( followUp );
             return activity;
         }

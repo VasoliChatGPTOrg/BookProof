@@ -1,14 +1,8 @@
-using Vipl.BookProof.Ribbon;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
     private ReadingFields ReadingControls => field ??= new( new ReadingFieldHost( this ) );
-
-    private Control CreateReadingField( RibbonFieldKind kind ) => ReadingControls.CreateReadingField( kind );
-
-    private void ShowReadingToggles() => ReadingControls.ShowReadingToggles();
 
     private void RegisterReadingRibbonCommands()
     {

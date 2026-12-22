@@ -1,4 +1,5 @@
 using Vipl.BookProof.DocumentNavigation;
+using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App;
 
@@ -21,7 +22,7 @@ public sealed partial class StudioWindow
         // A queued layout/caret reveal must not replace explicit review navigation.
         if ( !PdfFocused )
         {
-            SuppressBookRevealReads( State.ActiveSide );
+            Positions.SuppressBookRevealReads( State.ActiveSide );
         }
 
         ChangeNavigation.Navigate( _liveChange, _activeText?.IsKeyboardFocusWithin == true );
@@ -29,7 +30,7 @@ public sealed partial class StudioWindow
 
     private void UpdateSelectedChangeDetails( string? navigation = null )
     {
-        UpdatePdfVerificationControls();
+        PdfPages.UpdatePdfVerificationControls();
         var label = _inspector.ChangeDetails;
         var change = _liveChange;
         var comparison = LiveComparison;
@@ -41,7 +42,7 @@ public sealed partial class StudioWindow
 
         var drafts = Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } );
         var verification = CurrentPdfVerification();
-        label.Text = ChangeEvidenceText.Describe( change, comparison, drafts, verification, verification is null && HasStalePdfVerification(), navigation );
+        label.Text = ChangeEvidenceText.Describe( change, comparison, drafts, verification, verification is null && PdfPages.HasStalePdfVerification(), navigation );
         Describe( label, label.Text );
     }
 
@@ -59,7 +60,7 @@ public sealed partial class StudioWindow
 
         public IReadOnlyList<PageMarker> Pages => Window._liveBaselinePages;
 
-        SyncPanes IChangeNavigationHost.PaneFor( BookSide side ) => PaneFor( side );
+        public SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 
@@ -75,7 +76,7 @@ public sealed partial class StudioWindow
             Window.Synchronizer.UseCaret( location.Side );
             if ( Window.State.ActiveSide != location.Side || PdfFocused || location.BlockIndex is not { } index )
                 return;
-            Window.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
+            Window.StyleInspector.StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
             Window.UpdateStyleInspector();
         }
 

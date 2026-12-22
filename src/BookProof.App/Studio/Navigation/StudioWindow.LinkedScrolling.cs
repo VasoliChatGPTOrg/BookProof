@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         Positions.EndReveal( side );
         view.Editor = Linked.HasSplit( side, path ) ? EditorView.Split : renderer;
         ActivateBookSource( side, path );
-        UpdateActiveDocumentTabs();
+        TabActions.UpdateActiveDocumentTabs();
     }
 
     private void ToggleSplitScrolling()

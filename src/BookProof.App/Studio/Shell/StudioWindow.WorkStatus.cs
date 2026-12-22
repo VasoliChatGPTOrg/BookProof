@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
             FindingsText.ValidationPending,
             Announcer.Region,
             // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
-            Row( SyncStatusButton() ),
+            Row( AlignmentMenu.StatusButton() ),
             Work );
         Track( "validation", status.ValidationStatus );
         status.SaveState.Bind( TextBlock.TextProperty, SaveLabel.GetObservable( TextBlock.TextProperty ) );

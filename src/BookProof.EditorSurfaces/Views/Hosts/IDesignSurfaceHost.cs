@@ -48,8 +48,6 @@ public interface IDesignSurfaceHost
 
     void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer );
 
-    void AttachDesignParagraphKeys( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element );
-
     void ActivateEditor( TextBox editor );
 
     void ShowStatus( string message );

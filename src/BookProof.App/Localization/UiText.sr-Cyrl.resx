@@ -280,9 +280,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Повезани преглед · може се уређивати</value>
   </data>
-  <data name="LocationSelected" xml:space="preserve">
-    <value>{0} · {1}{2} · локација је изабрана</value>
-  </data>
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Закључана синхронизација: прати навигацију</value>
   </data>
@@ -652,9 +649,6 @@
 
 Овај документ има непримењени нацрт. Сачувај пројекат обухвата све отворене нацрте. Одбаци утиче само на овај нацрт. Затварање никада не уклања ресурс из EPUB-а.</value>
   </data>
-  <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
-    <value>Овај елемент нема видљив блок у Дизајну. За преглед његовог извора користите Код.</value>
-  </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>Овај налаз описује потврђени садржај; његов извор има нацрт на чекању. Примените или одбаците тај нацрт и покрените Валидацију, или користите тренутну дијагностику синтаксе извора.</value>
   </data>
@@ -889,9 +883,6 @@
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>радња у интерфејсу</value>
   </data>
-  <data name="HeadingLevel" xml:space="preserve">
-    <value>Наслов {0}</value>
-  </data>
   <data name="SelectTextToCopyOrCut" xml:space="preserve">
     <value>Изаберите текст у Коду или Дизајну да бисте га копирали или исекли.</value>
   </data>
@@ -942,9 +933,6 @@
   </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Пренос форматирања</value>
-  </data>
-  <data name="RibbonCustom" xml:space="preserve">
-    <value>Прилагођено</value>
   </data>
   <data name="RibbonDecreaseIndent" xml:space="preserve">
     <value>Смањи увлачење</value>
@@ -1545,15 +1533,6 @@
   </data>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Отворите обе књиге и сачекајте да се поређење заврши пре извоза извештаја о прегледу.</value>
-  </data>
-  <data name="DesignParagraphBreakInserted" xml:space="preserve">
-    <value>Уметнут је прелом пасуса.</value>
-  </data>
-  <data name="DesignSoftBreakInserted" xml:space="preserve">
-    <value>Уметнут је прелом реда.</value>
-  </data>
-  <data name="DesignParagraphsMerged" xml:space="preserve">
-    <value>Пасуси су спојени.</value>
   </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Уједначена типографија</value>

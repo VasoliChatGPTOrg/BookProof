@@ -17,7 +17,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     public bool FocusDocument { get; set; }
 
     /// <summary>Draft edits already hold the current caret. Only structural edits need a fresh reading snapshot (#639).</summary>
-    public void Rebuild( bool captureLocations, SuppressionScope restoring, SuppressionScope rendering, Action rebuild )
+    public void Rebuild( bool captureLocations, SuppressionScope rendering, Action rebuild )
     {
         if ( captureLocations )
         {
@@ -26,7 +26,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
         try
         {
-            using ( restoring.Enter() )
+            using ( host.Restoring.Enter() )
             {
                 using ( rendering.Enter() )
                 {
@@ -87,7 +87,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         if ( !host.Closed )
         {
             host.UpdateLayout();
-            if ( host is { Rendering: false, Restoring: false } && ReadCodeViewport( side ) is { } revealed )
+            if ( host is { Rendering: false, Restoring.Suppressed: false } && ReadCodeViewport( side ) is { } revealed )
             {
                 DocumentViewport.Store( State, revealed, EditorView.Code, Linked.ReadingInput( side ) == EditorView.Code );
             }
@@ -104,7 +104,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     public void QueueViewportReading( BookSide side, EditorView renderer )
     {
-        if ( host.Rendering || host.Restoring || host.Capturing.Suppressed || host.Closed || host.PdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || Linked.ReadingInput( side ) != renderer )
+        if ( host.Rendering || host.Restoring.Suppressed || host.Capturing.Suppressed || host.Closed || host.PdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || Linked.ReadingInput( side ) != renderer )
             return;
         var key = ( side, renderer );
         if ( _pendingViewportReads.ContainsKey( key ) )
@@ -116,7 +116,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             if ( !_pendingViewportReads.TryGetValue( key, out var pending ) || pending != sequence )
                 return;
             _pendingViewportReads.Remove( key );
-            if ( host.Closed || host.Rendering || host.Restoring || _bookRevealReads.Contains( side ) || Linked.ReadingInput( side ) != renderer )
+            if ( host.Closed || host.Rendering || host.Restoring.Suppressed || _bookRevealReads.Contains( side ) || Linked.ReadingInput( side ) != renderer )
                 return;
             if ( renderer == EditorView.Code )
             {
@@ -132,7 +132,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     public void CaptureWorkspaceReading()
     {
-        if ( host.Restoring )
+        if ( host.Restoring.Suppressed )
             return;
         host.CapturePanels();
         _pendingViewportReads.Clear();
@@ -160,7 +160,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private void CaptureDesignReading( BookSide side )
     {
-        if ( host is { Rendering: false, Restoring: false } && ReadDesignViewport( side ) is { } reading )
+        if ( host is { Rendering: false, Restoring.Suppressed: false } && ReadDesignViewport( side ) is { } reading )
         {
             PublishReading( reading, EditorView.Design );
         }
@@ -175,7 +175,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private void CaptureCodeReading( BookSide side )
     {
-        if ( host is { Rendering: false, Restoring: false } && ReadCodeViewport( side ) is { } reading )
+        if ( host is { Rendering: false, Restoring.Suppressed: false } && ReadCodeViewport( side ) is { } reading )
         {
             PublishReading( reading, EditorView.Code );
         }
@@ -239,7 +239,49 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         if ( !DocumentViewport.Store( State, reading, renderer, active ) )
             return;
         Linked.FollowSplitViewport( reading, renderer );
-        host.ReadingChanged( side );
+        host.ReadingChanged( side, revealed: false );
+    }
+
+    /// <summary>Shows a place in every editor that is open for its resource. The place stays the reading position, whatever the editors scroll to.</summary>
+    public void Reveal( DocumentLocation location, SourceBuffer buffer )
+    {
+        var ( side, path ) = ( location.Side, location.Path );
+        SuppressBookRevealReads( side );
+        var reading = Linked.SourceLocation( buffer, Linked.ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
+        bool found;
+        using ( host.Restoring.Enter() )
+        {
+            host.UpdateLayout();
+            found = State.Editor is EditorView.Code or EditorView.Split && Linked.RevealInCode( location );
+            if ( State.Editor is EditorView.Design or EditorView.Split && DesignBlockAt( location, buffer ) is var ( index, block ) )
+            {
+                block.BringIntoView();
+                host.SelectParagraph( buffer, index );
+                reading = reading with
+                {
+                    BlockIndex = index
+                };
+                found = true;
+            }
+            host.UpdateLayout();
+        }
+
+        State.ViewFor( side, path ).Position = location;
+        if ( found )
+        {
+            StoreReading( new( reading ) );
+        }
+
+        host.ShowStatus( found ? ControlsText.Format( DocumentSurfacesText.LocationSelected, side, path, location.ElementId is { } id ? " #" + id : "" ) :
+            DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode );
+        host.ReadingChanged( side, revealed: true );
+    }
+
+    private ( int Index, Control Block )? DesignBlockAt( DocumentLocation location, SourceBuffer buffer )
+    {
+        using var model = new DesignDocument( buffer.ValidPreview, Session.BookFor( location.Side ), location.Path );
+        return model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index &&
+            Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var block ) ? ( index, block ) : null;
     }
 
     public void RestoreWorkspaceReading()

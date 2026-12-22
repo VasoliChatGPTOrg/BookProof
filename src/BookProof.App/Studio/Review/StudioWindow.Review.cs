@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
             Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } ),
             LiveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
             CurrentDraftReview is { } preview ? ValidationStatusText.DraftSummary( preview ) : null );
-        UpdateReviewCommandAvailability();
+        ReviewActions.RefreshAvailability();
     }
 
     private void UpdateLiveCorrection()
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
         UpdateSelectedChangeDetails();
         _correction.ShowChange( _liveChange, LiveComparison?.Changes.Count ?? 0, Session.Project, Commands,
             text => Announcer.Announce( AnnouncementTopic.Selection, text ) );
-        UpdateReviewCommandAvailability();
+        ReviewActions.RefreshAvailability();
         CorrectionPanel.ShowPosition( _navigation.Changes.Results, _changePosition, Commands,
             id => StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Shortcut?.ToString() );
     }

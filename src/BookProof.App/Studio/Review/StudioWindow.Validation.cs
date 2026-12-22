@@ -4,8 +4,6 @@ public sealed partial class StudioWindow
 {
     private readonly ReviewAnalysis _analysis;
 
-    private string ValidationProfileKey() => Session.Project.Profile.ToJson();
-
     private void RenderValidationState()
     {
         _problems.Show( CurrentFindings( FindingSource.Validation ), _analysis.Validation, Session.Project.After is not null );

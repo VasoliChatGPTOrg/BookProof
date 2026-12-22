@@ -9,27 +9,21 @@ public sealed partial class StudioWindow
 
     private void CaptureWorkspaceReading() => Positions.CaptureWorkspaceReading();
 
-    private void RestoreWorkspaceReading() => Positions.RestoreWorkspaceReading();
-
-    private void QueueViewportReading( BookSide side, EditorView renderer ) => Positions.QueueViewportReading( side, renderer );
-
-    private void StoreReading( ReadingPosition reading ) => Positions.StoreReading( reading );
-
-    private void SuppressBookRevealReads( BookSide side ) => Positions.SuppressBookRevealReads( side );
-
     private sealed class ReadingPositionHost( StudioWindow window ) : FeatureHost( window ), IReadingPositionHost
     {
         public SuppressionScope Capturing => Window._capturingWorkspaceReading;
 
-        public bool Restoring => Window._restoringLocations.Suppressed;
+        public SuppressionScope Restoring => Window._restoringLocations;
 
-        public void CaptureCompanion() => Window.CapturePdfReading();
+        public void CaptureCompanion() => Window.PdfPages.CapturePdfReading();
 
-        public void RestoreCompanion() => Window.RestorePdfReading();
+        public void RestoreCompanion() => Window.PdfPages.RestorePdfReading();
 
-        public void ReadingChanged( BookSide side )
+        public void SelectParagraph( SourceBuffer buffer, int index ) => Window.SelectParagraph( buffer, index );
+
+        public void ReadingChanged( BookSide side, bool revealed )
         {
-            Window.NavigationChanged( side, true );
+            Window.NavigationChanged( side, reading: !revealed, explicitReveal: revealed );
             Window.PositionIndicator.Queue();
         }
 

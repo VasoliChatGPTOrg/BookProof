@@ -1,5 +1,3 @@
-using Avalonia.Controls.Presenters;
-using Avalonia.VisualTree;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -20,8 +18,5 @@ public sealed partial class StudioWindow
     } );
 
     private void AttachDesignAutocorrect( DesignParagraphTextBox editor, SourceBuffer buffer, Func<string?> language ) =>
-        TypedCorrections.AttachDesign( editor, buffer, language, () => DesignCompositionActive( editor ) );
-
-    private static bool DesignCompositionActive( Control editor ) =>
-        editor.GetVisualDescendants().OfType<TextPresenter>().Any( presenter => !string.IsNullOrEmpty( presenter.PreeditText ) );
+        TypedCorrections.AttachDesign( editor, buffer, language, () => editor.Composing );
 }

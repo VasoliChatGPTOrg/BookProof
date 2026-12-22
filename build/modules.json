@@ -889,7 +889,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.Formatting.resources.dll"
       ],
       "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.StyleEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Typography", "BookProof.Module.DocumentSurfaces", "BookProof.Module.EditorSurfaces", "BookProof.Module.SourceEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.TextComparison"],
-      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.SourceEditing.Tests/DesignSelectionHost.cs", "tests/BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"],
       "tests": [
         {
           "project": "tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj",

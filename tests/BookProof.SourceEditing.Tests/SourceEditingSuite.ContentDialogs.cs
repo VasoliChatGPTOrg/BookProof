@@ -19,7 +19,7 @@ public sealed partial class SourceEditingSuite
     {
         var ( session, buffer, view ) = await DesignSelectionAsync();
         Select( "After" );
-        using var host = new DialogHost( session );
+        using var host = new DesignHost( session );
         var editor = new SourceAttributeEditor( host );
         var target = default( AttributeTarget );
         host.Attributes = request =>
@@ -70,7 +70,7 @@ public sealed partial class SourceEditingSuite
         session.Workspace.Editor = EditorView.Design;
         var buffer = session.Open( BookSide.Revision, Path );
         var view = session.Workspace.ViewFor( buffer.Side, Path );
-        using var host = new DialogHost( session );
+        using var host = new DesignHost( session );
         var review = new SourceLanguageReview( host );
         SelectText( buffer, view, text );
         host.Answer = _ => null;
@@ -105,7 +105,7 @@ public sealed partial class SourceEditingSuite
         session.SetBook( BookSide.Revision, await ChapterBook( ( Path, body ) ) );
         var source = session.Project.After!.GetDocumentSource( Path );
         var german = ContentLanguages.Read( Path, source ).Single( use => use.Language == "de" );
-        using var host = new DialogHost( session );
+        using var host = new DesignHost( session );
         var review = new SourceLanguageReview( host );
         using LatestOperation requests = new();
         host.Answer = dialog => dialog is LanguageInventoryDialog ? german : throw new InvalidOperationException();
@@ -155,11 +155,11 @@ public sealed partial class SourceEditingSuite
 
     // #581. The commands run in Design, where the position is the target. The check answers their dialogs, and the log keeps what
     // they showed in the order in which they did it.
-    private sealed class DialogHost( EditingSession session ) : ISourceDialogHost, IDisposable
+    private sealed class DesignHost( EditingSession session ) : ISourceDialogHost, IDesignTypingHost, IDisposable
     {
         private readonly List<string> _log = [];
 
-        private SelectionHost Selection => field ??= new( session, _log );
+        private DesignSelectionHost Selection => field ??= new( session, _log );
 
         public EditingSession Session => session;
 
@@ -171,6 +171,9 @@ public sealed partial class SourceEditingSuite
 
         public bool Refused { get; set; }
 
+        /// <summary>Why typing cannot edit now.</summary>
+        public string? Unavailable { get; set; }
+
         /// <summary>Answers the attribute dialog.</summary>
         public Func<AttributeDialogRequest, ImmutableArray<ElementAttribute>?> Attributes { get; set; } = _ => throw new InvalidOperationException();
 
@@ -181,6 +184,10 @@ public sealed partial class SourceEditingSuite
         public string[] Shown() => TakeShown( _log );
 
         public bool CommandRefused( string id ) => Refused;
+
+        public string? EditingUnavailable() => Unavailable;
+
+        public void ResumeParagraph( SourceBuffer buffer ) => _log.Add( "resume" );
 
         public Task<T> ShowAsync<T>( DialogView view ) => Task.FromResult( ( T ) Answer( view )! );
 

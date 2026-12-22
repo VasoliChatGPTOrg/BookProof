@@ -10,8 +10,6 @@ public sealed partial class StudioWindow
 
     internal IEnumerable<string> SavedLayoutNames() => LayoutsByName.Read().Select( layout => layout.Name );
 
-    private static string LayoutCommand( WorkspaceLayoutKind kind ) => WorkspaceLayoutChoice.CommandFor( kind );
-
     private Task SaveLayoutAsAsync() => ShowLayoutResultAsync( LayoutsByName.SaveAsAsync( request => Dialogs.LayoutNameAsync( this, request ), () => Arrangement.Capture() ) );
 
     private Task ApplyNamedLayoutAsync( string name ) => ShowLayoutResultAsync( LayoutsByName.ApplyAsync( name, Layouts ) );

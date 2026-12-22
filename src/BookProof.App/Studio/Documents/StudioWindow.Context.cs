@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
     private void RefreshDocumentCommands()
     {
         Views.UpdateHeaders( Session, PdfFocused );
-        UpdateDocumentTabStates();
+        TabActions.UpdateDocumentTabStates();
         UpdateSourceDiagnostics();
         UpdateHistoryCommands();
         UpdateContentCommands();

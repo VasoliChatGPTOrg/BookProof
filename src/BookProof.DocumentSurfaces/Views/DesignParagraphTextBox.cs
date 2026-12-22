@@ -2,6 +2,7 @@ using AngleSharp.Dom;
 using Avalonia.Controls.Presenters;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Utilities;
+using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.DocumentSurfaces;
 
@@ -26,6 +27,9 @@ public sealed partial class DesignParagraphTextBox : TextBox
     private readonly bool _uniformTypography;
 
     protected override Type StyleKeyOverride => typeof( TextBox );
+
+    /// <summary>Whether an input method still composes text here. Its keys belong to the composition and do not edit the paragraph.</summary>
+    public bool Composing => this.GetVisualDescendants().OfType<TextPresenter>().Any( presenter => !string.IsNullOrEmpty( presenter.PreeditText ) );
 
     public DesignParagraphTextBox( IElement element, SelectableTextBlock display, bool uniformTypography )
     {
