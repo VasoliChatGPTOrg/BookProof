@@ -4,7 +4,6 @@ using Avalonia.Headless.XUnit;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Typography.Localization;
-using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 using Xunit;
@@ -13,7 +12,7 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite
 {
-    private static readonly string[] _caseCommands = [ "change-case", "case-sentence", "case-lower", "case-upper" ];
+    private static readonly string[] CaseCommands = [ "change-case", "case-sentence", "case-lower", "case-upper" ];
 
     // #646, #471 and #632. The three case menu choices are exact handlers alongside the searchable commands. The module registers
     // all of them itself (#581), so each one is checked by the dialog that it opens.
@@ -22,7 +21,7 @@ public sealed partial class FormattingSuite
     {
         using var host = await CharacterHost.OpenAsync( "<p>Alpha beta</p>" );
         var router = TypographyRouter( host );
-        string[] ranges = [ .. _caseCommands, "expand-ligatures" ];
+        string[] ranges = [ .. CaseCommands, "expand-ligatures" ];
         string[] carets = [ "insert-nbsp", "insert-soft-hyphen" ];
         string[] both = [ "insert-symbol", "insert-dash", "dash-variants", "quote-pairs", "typography", "dehyphenate", "transliterate",
             "transliterate-to-cyrillic", "transliterate-to-latin", "cleanup-confusables", "cleanup-whitespace", "cleanup-unicode" ];
@@ -34,9 +33,9 @@ public sealed partial class FormattingSuite
         host.PlaceCaret( "Alpha" );
         Assert.All( ranges, id => Assert.Equal( English( nameof( FormattingText.SelectTextForInlineFormatting ) ), router.Unavailable( id ) ) );
         Assert.All( [ .. carets, .. both ], id => Assert.Null( router.Unavailable( id ) ) );
-        host.Refusal = "invalid";
+        host.EditRefusal = "invalid";
         Assert.All( ids, id => Assert.Equal( "invalid", router.Unavailable( id ) ) );
-        host.Refusal = null;
+        host.EditRefusal = null;
         Speak( "sr-Latn" );
         host.Select( "Alpha" );
         Assert.All( carets, id => Assert.Equal( TypographyErrors.PlaceCaretForAuthorCharacter, router.Unavailable( id ) ) );
@@ -44,9 +43,9 @@ public sealed partial class FormattingSuite
 
         string[] cases = [ Serbian( nameof( FormattingText.RibbonSentenceCase ) ), Serbian( nameof( FormattingText.RibbonLowercase ) ),
             Serbian( nameof( FormattingText.RibbonUppercase ) ) ];
-        for ( var index = 0; index < _caseCommands.Length; index ++ )
+        for ( var index = 0; index < CaseCommands.Length; index ++ )
         {
-            await Offers( _caseCommands[ index ], FormattingText.RibbonChangeCase, index == 0 ? cases : [ cases[ index - 1 ] ] );
+            await Offers( CaseCommands[ index ], FormattingText.RibbonChangeCase, index == 0 ? cases : [ cases[ index - 1 ] ] );
         }
 
         await Offers( "expand-ligatures", FormattingText.RibbonLigatures, ControlsText.OptimizationSelection );
@@ -68,12 +67,11 @@ public sealed partial class FormattingSuite
             string[] offered = [];
             host.Answer = view =>
             {
-                Assert.Equal( title, view.Title );
-                offered = [ .. Choices( view ).Items.Select( choice => choice!.ToString()! ) ];
+                offered = [ view.Title!, .. Choices( view ).Items.Select( choice => choice!.ToString()! ) ];
                 return null;
             };
             Assert.Null( await router.ExecuteAsync( id ) );
-            Assert.Equal( expected, offered );
+            Assert.Equal( [ title, .. expected ], offered );
         }
     }
 
@@ -114,9 +112,9 @@ public sealed partial class FormattingSuite
         Assert.Null( await router.ExecuteAsync( "insert-soft-hyphen" ) );
         Assert.Contains( "<p>Al\u00ADpha ", host.Buffer.Draft, StringComparison.Ordinal );
         Assert.Equal( [ FormattingText.SoftHyphenInserted, "status", "resumed" ], host.Shown() );
-        host.PlaceCaret( " <em>" );
+        host.PlaceCaret( "<em>" );
         Assert.Null( await router.ExecuteAsync( "insert-nbsp" ) );
-        Assert.Contains( "<p>Al\u00ADpha\u00A0 <em>", host.Buffer.Draft, StringComparison.Ordinal );
+        Assert.Contains( "<p>Al\u00ADpha \u00A0<em>", host.Buffer.Draft, StringComparison.Ordinal );
         Assert.Equal( [ FormattingText.NonbreakingSpaceInserted, "status", "resumed" ], host.Shown() );
         return;
 
@@ -135,6 +133,19 @@ public sealed partial class FormattingSuite
             Click( view.GetLogicalDescendants().OfType<Button>().Single( button => button.IsDefault ) );
             return Assert.Single( closed );
         }
+    }
+
+    // #355 (d61c4aa88) keeps whole child elements inside the marks. A selection of exactly one such element was refused (found with #646).
+    [ Theory( DisplayName = "Quotation marks go around one whole inline element and stand directly before it" ) ]
+    [ InlineData( "<p>Alpha |<em>beta</em>|</p>", "<p>Alpha “<em>beta</em>”</p>" ) ]
+    [ InlineData( "<p>Alpha |<em>beta</em></p>", "<p>Alpha “”<em>beta</em></p>" ) ]
+    public void QuotesInlineElement( string marked, string expected )
+    {
+        var ( source, start, end ) = MarkedSource( marked );
+        var pair = SourceQuotes.Pairs.First( pair => pair is { Open: "“", Close: "”" } );
+        var result = SourceQuotes.Wrap( source, end, start, pair, TestContext.Current.CancellationToken );
+        Assert.Contains( expected, result.Text, StringComparison.Ordinal );
+        Assert.Equal( ( start + 1, end + 1 ), ( result.Anchor, result.Active ) );
     }
 
     private static CommandRegistry<ICommandDeclaration> TypographyRouter( ITypographyHost host )
