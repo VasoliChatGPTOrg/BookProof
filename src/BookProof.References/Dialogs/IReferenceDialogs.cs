@@ -26,8 +26,8 @@ public interface IReferenceDialogs<in TOwner> : IDialogPresenter<TOwner>
     Task<BibliographySettings?> BibliographySettingsAsync( TOwner owner, BibliographySettings saved, CitationStyleResolution style, ImmutableArray<BibliographicItem> records )
         => ShowAsync<BibliographySettings?>( owner, new BibliographySettingsDialog( Title( "RibbonBibliographySettings" ), saved, style.Option, style.Problem, records ) );
 
-    Task<CitationInsertChoice?> CitationInsertAsync( TOwner owner, CitationInsertionContext context )
-        => ShowAsync<CitationInsertChoice?>( owner, new CitationInsertDialog( Title( "RibbonAddCitation" ), context ) );
+    Task<CitationInsertChoice?> CitationInsertAsync( TOwner owner, CitationInsertionContext context, string? source )
+        => ShowAsync<CitationInsertChoice?>( owner, new CitationInsertDialog( Title( "RibbonAddCitation" ), context, source ) );
 
     Task<CitationItem[]?> CitationLinkAsync( TOwner owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => ShowAsync<CitationItem[]?>( owner, new CitationLinkDialog( Title( "RibbonLinkExistingCitation" ), target, records ) );
@@ -37,8 +37,6 @@ public interface IReferenceDialogs<in TOwner> : IDialogPresenter<TOwner>
 
     Task<CitationUnlinkScope?> UnlinkCitationsAsync( TOwner owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
         => ShowAsync<CitationUnlinkScope?>( owner, new UnlinkCitationsDialog( Title( "RibbonUnlinkCitations" ), scopes, initial ) );
-
-    Task<ReferenceLocation?> ReferenceUsageAsync( TOwner owner, ReferenceUsage usage ) => ShowAsync<ReferenceLocation?>( owner, new ReferenceUsageDialog( Title( "ReferenceUsageCommandTitle" ), usage ) );
 
     Task<Guid?> SourceCoordinatesAsync( TOwner owner, SourceCoordinateWorkbench workbench ) => ShowAsync<Guid?>( owner, new SourceCoordinatesDialog( Title( "SourceCoordinatesTitle" ), workbench ) );
 

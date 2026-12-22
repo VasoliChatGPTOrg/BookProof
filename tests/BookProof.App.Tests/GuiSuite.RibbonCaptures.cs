@@ -26,6 +26,16 @@ public abstract partial class GuiSuite
         }
     }
 
+    /// <summary>The window with a docked pane in every theme (#599, #467).</summary>
+    private protected static void CapturePane( GuiCaptureReport report, StudioWindow studio, string name )
+    {
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            studio.UpdateLayout();
+            report.Add( studio, name + "-" + theme, "panel", theme );
+        }
+    }
+
     /// <summary>Checks that there are labels and that each shows its whole text, wrapped where it is wider than the panel.</summary>
     private protected static void CheckNotCutOff( IReadOnlyCollection<TextBlock> labels, string message )
     {

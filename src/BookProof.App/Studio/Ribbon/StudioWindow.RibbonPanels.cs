@@ -14,6 +14,10 @@ public sealed partial class StudioWindow
         views.Bind( CreateSourceTool );
         views.Bind( () => Galleries );
         views.Bind( () => StyleClasses );
+        views.Bind( () => BookIndex );
+#if BOOKPROOF_REFERENCES
+        views.Bind( () => ReferenceSources );
+#endif
         views.Bind( CreateProofingPanel );
 #if BOOKPROOF_PUBLISHING
         views.Bind( () => PublicationPanel );
