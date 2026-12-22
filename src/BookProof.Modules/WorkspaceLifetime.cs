@@ -34,17 +34,26 @@ public sealed class WorkspaceLifetime : IDisposable
     {
         if ( Interlocked.Exchange( ref _configuration, null ) is { } configuration )
         {
-            Release( _provider, configuration, startupFailure );
+            Release( [ _provider, configuration ], startupFailure );
         }
     }
 
     /// <summary>Attempt each cleanup in order. A rollback error never hides the original failure.</summary>
-    internal static void Release( IDisposable? provider, IDisposable? configuration, Exception? startupFailure )
+    internal static void Release( IReadOnlyList<IDisposable?> resources, Exception? startupFailure )
     {
-        List<Exception>? failures = null;
-        TryDispose( provider );
-        TryDispose( configuration );
-        if ( failures is null )
+        List<Exception> failures = [];
+        foreach ( var resource in resources )
+        {
+            try
+            {
+                resource?.Dispose();
+            }
+            catch ( Exception error )
+            {
+                failures.Add( error );
+            }
+        }
+        if ( failures.Count == 0 )
             return;
         if ( startupFailure is not null )
         {
@@ -55,17 +64,5 @@ public sealed class WorkspaceLifetime : IDisposable
             ExceptionDispatchInfo.Throw( failures[ 0 ] );
         }
         throw new AggregateException( failures );
-
-        void TryDispose( IDisposable? resource )
-        {
-            try
-            {
-                resource?.Dispose();
-            }
-            catch ( Exception error )
-            {
-                ( failures ??= [] ).Add( error );
-            }
-        }
     }
 }

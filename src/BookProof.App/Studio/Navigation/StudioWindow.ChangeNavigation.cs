@@ -5,13 +5,12 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private readonly SuppressionScope _applyingChangeNavigation = new();
-    private ChangeNavigator? _changeNavigator;
 
-    private ChangeNavigator ChangeNavigation => _changeNavigator ??= new( new ChangeHost( this ), Views, _applyingChangeNavigation, _restoringLocations );
+    private ChangeNavigator ChangeNavigation => field ??= _owned.Add( new ChangeNavigator( new ChangeHost( this ), Views, _applyingChangeNavigation, _restoringLocations ) );
 
-    internal Task SelectedChangeTask => _changeNavigator?.Completion ?? Task.CompletedTask;
+    internal Task SelectedChangeTask => ChangeNavigation.Completion;
 
-    private void CancelChangeNavigation() => _changeNavigator?.Cancel();
+    private void CancelChangeNavigation() => ChangeNavigation.Cancel();
 
     private void QueueSelectedChange()
     {

@@ -1,12 +1,18 @@
+using Vipl.BookProof.Modules;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow : IDisposable
 {
+    /// <summary>The owners that the features create for this window when they are first used; each ends with it.</summary>
+    private readonly OwnedResources _owned = new();
+
     private bool _disposed;
 
     /// <summary>
     /// Releases the background work, PDF scan and services this window owns. Closing calls it once, after the close handlers
-    /// have cleaned up the views; CA2213 keeps the list complete as fields are added.
+    /// have cleaned up the views. What a feature creates on first use it adds to <see cref="_owned"/>; CA2213 keeps the rest of
+    /// the list complete as fields are added.
     /// </summary>
     public void Dispose()
     {
@@ -14,20 +20,11 @@ public sealed partial class StudioWindow : IDisposable
             return;
         _disposed = true;
         StopObservingFileSession();
-        _changeTypes?.Dispose();
-        _changeNavigator?.Dispose();
         _printing?.Dispose();
         _browserPrintFile?.Dispose();
-#if BOOKPROOF_PUBLISHING
-        _publicationPanel?.Dispose();
-#endif
         _inputReplacement.Dispose();
         _liveProofing.Dispose();
         _pdfDisplayOperation.Dispose();
-        ScanText.Dispose();
-        PositionIndicator.Dispose();
-        _resourcePreview?.Dispose();
-        _reviewWorkflow?.Dispose();
         _reviewRefresh.Dispose();
         _sourceEdits.Dispose();
         _sourceCompletion.Dispose();
@@ -35,13 +32,8 @@ public sealed partial class StudioWindow : IDisposable
         _zoteroWorkflow?.Dispose();
 #endif
         _sourceWork.Dispose();
-        _coordinator?.Dispose();
-        _uniformLayout?.Dispose();
-        _maps?.Dispose();
-        _dockReading?.Dispose();
-        _dockReading = null;
+        _owned.Dispose();
         _recovery?.Dispose();
-        _pdfPages?.Dispose();
         _pdfDisplayGate.Dispose();
         _scan.Dispose();
         Announcer.Dispose();

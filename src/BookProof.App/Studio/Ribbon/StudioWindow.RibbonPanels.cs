@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         views.Bind( () => Galleries );
         views.Bind( CreateProofingPanel );
 #if BOOKPROOF_PUBLISHING
-        views.Bind( CreatePublicationPanel );
+        views.Bind( () => PublicationPanel );
 #endif
         views.Bind( () => Reader );
         views.Bind( () => Notes );

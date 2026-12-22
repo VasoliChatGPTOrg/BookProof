@@ -68,6 +68,25 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
         }
     }
 
+    private IReadOnlyList<MonitorWorkArea> _monitors = [];
+
+    /// <summary>
+    /// Keeps the floating tools reachable when the monitors are others than at the last call; true when they are. Nothing is read while
+    /// the layout cannot change, so a monitor that goes meanwhile is noticed by the next call.
+    /// </summary>
+    public bool FollowMonitors( Func<IReadOnlyList<MonitorWorkArea>> read )
+    {
+        if ( CanModifyLayout?.Invoke() == false )
+            return false;
+        var monitors = read();
+        if ( monitors.SequenceEqual( _monitors ) )
+            return false;
+
+        _monitors = monitors;
+        EnsureFloatingReachable( monitors );
+        return true;
+    }
+
     public void EnsureFloatingReachable( IReadOnlyList<MonitorWorkArea>? screens = null )
     {
         if ( CanModifyLayout?.Invoke() == false )

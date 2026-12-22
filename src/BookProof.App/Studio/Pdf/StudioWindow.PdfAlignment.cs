@@ -4,6 +4,12 @@ public sealed partial class StudioWindow
 {
     private readonly PdfAlignmentPanel _pdfAlignment;
 
+    private PdfAlignmentPanel BuildPdfAlignment() => new( _names,
+        Cmd( "set-anchor", UiText.SetUpdateAnchor, "page-anchor" ),
+        Cmd( "remove-anchor", UiText.RemoveAnchor ),
+        Cmd( "reset-anchors", UiText.ResetAnchors ),
+        Cmd( "verify-pdf", UiText.VerifySelectedChange, "reviewed" ) );
+
     private void AttachPdfAlignmentActions()
     {
         var tabs = _document.Tools;

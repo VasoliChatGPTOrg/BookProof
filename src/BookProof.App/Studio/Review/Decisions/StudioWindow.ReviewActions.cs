@@ -4,9 +4,7 @@ public sealed partial class StudioWindow
 {
     private ReviewSession? Decisions => SessionParticipants?.Find<ReviewSession>();
 
-    private ReviewWorkflow? _reviewWorkflow;
-
-    private ReviewWorkflow ReviewActions => _reviewWorkflow ??= new( new ReviewHost( this ), UiText.Lookup );
+    private ReviewWorkflow ReviewActions => field ??= _owned.Add( new ReviewWorkflow( new ReviewHost( this ), UiText.Lookup ) );
 
     private sealed class ReviewHost( StudioWindow window ) : FeatureHost( window ), IReviewWorkspaceHost
     {
@@ -55,5 +53,5 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void UpdateReviewCommandAvailability() => _reviewWorkflow?.RefreshAvailability();
+    private void UpdateReviewCommandAvailability() => ReviewActions.RefreshAvailability();
 }
