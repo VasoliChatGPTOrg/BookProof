@@ -1,5 +1,3 @@
-using System.Net;
-using System.Text.RegularExpressions;
 using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.References.Localization;
 
@@ -15,15 +13,12 @@ public sealed record CitationLinkTarget( string Path, string ElementId, string T
 }
 
 /// <summary>Links printed or OCR citation text to bibliographic records without rewriting it.</summary>
-public static partial class CitationLinks
+public static class CitationLinks
 {
     private const string LinkIdStem = "bookproof-citation";
 
     /// <summary>The CSL locator terms a linked citation may name.</summary>
     public static ImmutableArray<string> LocatorTypes { get; } = [ "page", "chapter", "section", "paragraph", "volume" ];
-
-    [ GeneratedRegex( "<[^>]*>" ) ]
-    private static partial Regex Tags();
 
     /// <summary>The anchor for the selected range, refusing an empty or tag-splitting selection.</summary>
     public static CitationLinkTarget Describe( Book revision, string path, string source, int anchor, int active, CancellationToken ct = default )
@@ -35,7 +30,7 @@ public static partial class CitationLinks
             throw new InvalidDataException( ReferencesErrors.SelectExistingCitationText );
         }
 
-        var text = Visible( source, start, end );
+        var text = SourceText.Visible( source, start, end );
         if ( string.IsNullOrWhiteSpace( text ) )
         {
             throw new InvalidDataException( ReferencesErrors.SelectExistingCitationText );
@@ -47,7 +42,7 @@ public static partial class CitationLinks
             .ToArray();
         var block = containers.FirstOrDefault( element => element.Id is not null || HtmlGrammar.ContextTextBlocks.Contains( element.Local ) )
             ?? throw new InvalidDataException( ReferencesErrors.SelectExistingCitationText );
-        var offset = Visible( source, block.OpenEnd, start ).Length;
+        var offset = SourceText.Visible( source, block.OpenEnd, start ).Length;
         if ( block.Id is { } id )
             return new( path, id, text, offset, null, block.Start );
 
@@ -95,7 +90,4 @@ public static partial class CitationLinks
     /// <summary>Whether the offset lies inside the element's start or end tag.</summary>
     public static bool InsideTag( SourceElement element, int offset ) =>
         offset > element.Start && offset < element.OpenEnd || offset > element.CloseStart && offset < element.End;
-
-    /// <summary>The DOM text of a source range: markup removed and character references decoded.</summary>
-    public static string Visible( string source, int start, int end ) => WebUtility.HtmlDecode( Tags().Replace( source[ start .. end ], "" ) );
 }

@@ -60,6 +60,9 @@
   <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
     <value>Prelom odeljka ide između blokova najvišeg nivoa u telu, ili na početak ili kraj jednog od njih, sa sadržajem sa obe strane.</value>
   </data>
+  <data name="SelectTheBlocksToMove" xml:space="preserve">
+    <value>Postavite kursor u pasus, naslov ili drugi blok, ili izaberite više njih, da biste ih premestili u drugi dokument.</value>
+  </data>
   <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
     <value>Stavka {0} ({1}): {2}</value>
   </data>
@@ -81,8 +84,29 @@
   <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
     <value>{0} ne može dalje da se pomeri u redosledu čitanja.</value>
   </data>
+  <data name="TheDocumentHasAMediaOverlay" xml:space="preserve">
+    <value>{0} ima zvučno čitanje, pa njegov sadržaj ne može da se premesti u dokument koji ga nema.</value>
+  </data>
+  <data name="TheDocumentHasNoBody" xml:space="preserve">
+    <value>{0} nema telo koje može da sadrži tekst.</value>
+  </data>
   <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
     <value>{0} nije u redosledu čitanja.</value>
+  </data>
+  <data name="TheDocumentIsTheFirst" xml:space="preserve">
+    <value>{0} je prvi dokument u redosledu čitanja.</value>
+  </data>
+  <data name="TheDocumentIsTheLast" xml:space="preserve">
+    <value>{0} je poslednji dokument u redosledu čitanja.</value>
+  </data>
+  <data name="TheDocumentLacksWhatTheContentUses" xml:space="preserve">
+    <value>{0} ne koristi {1}, a to je sadržaju iz {2} potrebno da bi izgledao i radio isto. Prvo to dodajte tamo.</value>
+  </data>
+  <data name="TheDocumentNeedsABlock" xml:space="preserve">
+    <value>U dokumentu {0} mora da ostane bar jedan blok. Spojite dokumente da biste premestili sve.</value>
+  </data>
+  <data name="TheDocumentsUseAPrefixDifferently" xml:space="preserve">
+    <value>Prefiks {0} u dokumentu {1} znači nešto drugo, pa ovaj sadržaj ne može tamo da se premesti.</value>
   </data>
   <data name="TheFileBelongsToTheContainer" xml:space="preserve">
     <value>{0} pripada EPUB kontejneru i ne može da se preimenuje ili ukloni.</value>

@@ -3,27 +3,24 @@ namespace Vipl.BookProof.Projects;
 public sealed partial class EditingSession
 {
     /// <summary>
-    /// Commits a change to one resource. A destination redirects matching citation and coordinate anchors.
-    /// The workspace follows a rename and keeps its current document after a split. A removal has no destination.
+    /// Commits an edit that takes content from one resource of the revision to another, as it returns, or that returns null because it only
+    /// removes a resource. Citations and coordinates, the reader's marks and the open documents follow the content, and go back with Undo.
     /// </summary>
-    public async Task<string?> EditResourcePathAsync( string path, Func<Book, string?> edit, string staleMessage, CancellationToken ct = default )
+    public async Task<ResourceMove?> EditResourcesAsync( Func<Book, ResourceMove?> edit, string staleMessage, CancellationToken ct = default )
     {
-        string? destination = null;
-        await RevisionTransactionAsync( ( book, _ ) =>
-            {
-                destination = edit( book );
-                return Task.FromResult( new RevisionEdit( book, [], destination is null ? null : ( path, destination ) ) );
-            },
-            staleMessage,
-            ct );
-        if ( Project.After?.Resources.ContainsKey( path ) == true )
-            return destination;
-        if ( destination is not null )
-        {
-            Workspace.RenameResource( BookSide.Revision, path, destination );
-        }
+        ResourceMove? move = null;
+        await RevisionTransactionAsync( ( book, _ ) => Task.FromResult( new RevisionEdit( book, [], move = edit( book ) ) ), staleMessage, ct );
         ReleaseMissingBuffers();
-        return destination;
+        return move;
+    }
+
+    /// <summary>Lets the workspace show content that moved where it is now, before anybody hears of the change.</summary>
+    private void FollowContent( MovedContent? content )
+    {
+        if ( content is not null )
+        {
+            Workspace.Follow( BookSide.Revision, content, Project.After?.Resources.ContainsKey( content.Move.From.Path ) != true );
+        }
     }
 
     /// <summary>Drops the clean revision buffers of files that a file operation renamed or removed.</summary>
