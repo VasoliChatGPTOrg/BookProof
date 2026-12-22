@@ -1209,9 +1209,9 @@ jobs:
             await core.summary.addHeading('Code size and density', 3)
               .addTable([headers.map(data => ({data, header: true})), ...rows]).write();
 
-  # The headless GUI suite in parallel shards (#676). BOOKPROOF_TEST_SHARD names this job's part as index/count; the
-  # shards of a matrix partition the suite's top-level checks exactly, so the matrix lists 1 to its own job total
-  # (BookProof.Build.Tests/WorkflowTests.cs). Each shard builds the GUI test project and what it references, nothing else.
+  # The headless GUI suite in parallel shards (#676). Each shard runs the classes its filter names, and a matrix names
+  # every class exactly once (BookProof.Build.Tests/WorkflowTests.cs). Each shard builds the GUI test project and what it
+  # references, nothing else.
   gui-linux:
     name: GUI tests (Linux ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]
@@ -1220,7 +1220,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        include:
+          - shard: 1
+            checks: .ShellChecks.|.PrintChecks.|.StyleChecks.
+          - shard: 2
+            checks: .EditingChecks.|.NavigationChecks.|.ReviewChecks.
+          - shard: 3
+            checks: .PreparationChecks.|.ProofingChecks.|.ReadingChecks.|.ReferenceChecks.|.SynchronizationChecks.
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1236,9 +1242,17 @@ jobs:
         run: dotnet build tests/BookProof.App.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run GUI tests
         env:
-          BOOKPROOF_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
-          BOOKPROOF_COMPARE_CAPTURE_DIR: artifacts/compare-captures
-        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+          BOOKPROOF_COMPARE_CAPTURE_DIR: ${{ github.workspace }}/artifacts/compare-captures
+        run: >-
+          dotnet test tests/BookProof.App.Tests -c Release --no-build --results-directory artifacts/gui-tests
+          --filter "${{ matrix.checks }}" -- RunConfiguration.TreatNoTestsAsError=true
+      - name: Retain the GUI test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: gui-tests-linux-${{ matrix.shard }}
+          path: artifacts/gui-tests/*.trx
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -1318,7 +1332,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        include:
+          - shard: 1
+            checks: .ShellChecks.|.PrintChecks.|.ProofingChecks.|.ReferenceChecks.|.StyleChecks.
+          - shard: 2
+            checks: .EditingChecks.|.NavigationChecks.|.PreparationChecks.|.ReadingChecks.|.ReviewChecks.|.SynchronizationChecks.
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1333,9 +1351,16 @@ jobs:
       - name: Build the GUI tests
         run: dotnet build tests/BookProof.App.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run GUI tests
-        env:
-          BOOKPROOF_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
-        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+        run: >-
+          dotnet test tests/BookProof.App.Tests -c Release --no-build --results-directory artifacts/gui-tests
+          --filter "${{ matrix.checks }}" -- RunConfiguration.TreatNoTestsAsError=true
+      - name: Retain the GUI test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: gui-tests-macos-${{ matrix.shard }}
+          path: artifacts/gui-tests/*.trx
+          if-no-files-found: error
 
   test-macos:
     needs: [macos-checks, gui-macos]
