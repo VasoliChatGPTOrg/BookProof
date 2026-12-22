@@ -533,6 +533,15 @@
   <Style Selector="Window.studio TreeView">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
   </Style>
+  <!-- Selected text looks as it does in Code. The accent, which the theme shows behind the ink of the text, leaves too little contrast (#573). -->
+  <Style Selector="TextBox">
+    <Setter Property="SelectionBrush" Value="{DynamicResource Studio.Editor.Selection}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Studio.Editor.SelectionInk}" />
+  </Style>
+  <Style Selector="SelectableTextBlock">
+    <Setter Property="SelectionBrush" Value="{DynamicResource Studio.Editor.Selection}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Studio.Editor.SelectionInk}" />
+  </Style>
   <!-- Tooltips open in their own popup, outside the window, and use the interface surface and ink. -->
   <Style Selector="ToolTip">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
