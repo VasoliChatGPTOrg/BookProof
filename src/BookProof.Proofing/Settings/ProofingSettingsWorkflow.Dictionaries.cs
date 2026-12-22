@@ -24,30 +24,31 @@ public sealed partial class ProofingSettingsWorkflow
     private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms ) =>
         ChangeProofingSettings( () => State.ProjectDictionary = [ .. terms ] );
 
-    private Task AddProofingTermAsync( string command ) => host.WithSelectionAsync( command,
-        async ( target, current, token ) =>
+    private Task AddProofingTermAsync( string command ) => host.RunAtSelectionAsync( command,
+        async edit =>
     {
-        var selected = await Task.Run( () => ProofingSelection.CaptureSelection( target.Text, target.Anchor, target.Active, target.BookLanguage, token ), token );
-        if ( !current() )
+        var language = edit.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
+        var selected = await edit.DescribeAsync( ( source, anchor, active, ct ) => ProofingSelection.CaptureSelection( source, anchor, active, language, ct ) );
+        if ( !edit.IsCurrent )
             return;
         var personal = command == ProofingSettingsCommands.PersonalWord;
-        var dictionary = personal ? await host.Personal.RefreshAsync( token ) : State.ProjectDictionary.ToArray();
-        if ( !current() )
+        var dictionary = personal ? await host.Personal.RefreshAsync( edit.Cancellation ) : State.ProjectDictionary.ToArray();
+        if ( !edit.IsCurrent )
             return;
         var title = personal ? ProofingText.RibbonPersonalDictionary : ProofingText.RibbonProjectDictionary;
         var dialog = new ProofingTermDialog( title, selected.Text, selected.Language );
-        if ( await host.ShowAsync<ProofingTerm?>( dialog ) is not { } term || !current() )
+        if ( await host.ShowAsync<ProofingTerm?>( dialog ) is not { } term || !edit.IsCurrent )
             return;
         if ( dictionary.Any( term.SameAs ) )
         {
-            host.Report( ProofingText.ProofingDictionaryDuplicate );
+            edit.Report( ProofingText.ProofingDictionaryDuplicate );
             return;
         }
         ProofingTerm[] updated = [ .. dictionary, term ];
         if ( personal )
         {
-            await host.Personal.ReplaceAsync( dictionary, updated, token );
-            if ( !current() )
+            await host.Personal.ReplaceAsync( dictionary, updated, edit.Cancellation );
+            if ( !edit.IsCurrent )
                 return;
         }
         else
@@ -55,7 +56,7 @@ public sealed partial class ProofingSettingsWorkflow
             ReplaceProjectDictionary( updated );
         }
         host.UpdateContentCommands();
-        host.Report( ProofingText.ProofingDictionaryTermAdded );
+        edit.Report( ProofingText.ProofingDictionaryTermAdded );
     } );
 
     private Task ImportProofingDictionaryAsync() => RunProofingProjectDialogAsync( "import-dictionary",

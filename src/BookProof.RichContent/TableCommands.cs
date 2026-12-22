@@ -15,8 +15,13 @@ public sealed record TableCommand( string Id, TableOperation Operation, string T
         : Operation == TableOperation.Insert;
 }
 
-public sealed class TableCommands( Func<RichContentSession?> current, Func<string?> editingUnavailable, Func<bool> inTable, Func<string, string> text )
+/// <summary>The commands of the tables, captions and the list of figures in the content.</summary>
+public static class TableCommands
 {
+    public const string Delete = "table-delete";
+    public const string InsertCaption = "insert-caption";
+    public const string FigureList = "list-of-figures";
+
     public static ImmutableArray<TableCommand> Actions { get; } = [
         new( "insert-table", TableOperation.Insert, nameof( RichContentText.InsertOrEditTable ) ),
         new( "table-row-above", TableOperation.RowAbove, nameof( RichContentText.AddTableRowAbove ) ),
@@ -34,24 +39,4 @@ public sealed class TableCommands( Func<RichContentSession?> current, Func<strin
 
     public static TableOperation InitialOperation( bool existing, TableOperation requested ) =>
         existing && requested == TableOperation.Insert ? TableOperation.RowBelow : requested;
-
-    public ImmutableArray<string> Register<T>( CommandRegistry<T> router, Func<TableCommand, Task> dialog, Func<TableTransform, Task> transform )
-        where T : ICommandDeclaration => router.RegisterGroup( () =>
-    {
-        foreach ( var action in Actions )
-        {
-            router.Register( action.Id, () => Execute( action ), () => Unavailable( action ) );
-        }
-        return;
-
-        Task Execute( TableCommand action )
-        {
-            if ( action.OpensDialog )
-                return dialog( action );
-            return current()?.Prepare( action ) is { } edit ? transform( edit ) : Task.CompletedTask;
-        }
-    } );
-
-    private string? Unavailable( TableCommand action ) => current() is null ? text( "WorkspaceNotIncluded" )
-        : editingUnavailable() ?? ( action.Operation == TableOperation.Insert || inTable() ? null : text( "SelectMatchingDocumentObject" ) );
 }

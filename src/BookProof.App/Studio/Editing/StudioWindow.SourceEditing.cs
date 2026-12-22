@@ -31,8 +31,6 @@ public sealed partial class StudioWindow
     /// <summary>The clock of the typing pause. A GUI test holds it to act while a keystroke's completion is still queued (#640).</summary>
     internal TimeProvider SourceTypingClock { get; set; } = TimeProvider.System;
 
-    private string? ProfileElementsUnavailable( string[] tags ) => SourceDraftActions.ProfileElementsUnavailable( tags );
-
     private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
     {
         var editors = Views[ buffer.Side ].Editors;
@@ -81,7 +79,8 @@ public sealed partial class StudioWindow
         Activity.WaitWhenSettled( () => TypingCompletionTask );
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
-        languages.Register( _commandRouter, () => OpenCommandMenu( SourceLanguageCommands.Menu ), EditLanguageAsync, LanguageReview.DetectAsync );
+        languages.Register( _commandRouter, () => OpenCommandMenu( SourceLanguageCommands.Menu ), EditLanguageAsync, LanguageReview.DetectAsync,
+            () => _sourceWork.RunAsync( LanguageReview.ShowInventoryAsync ) );
         SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, SourceDraftActions.Actions );
@@ -118,7 +117,7 @@ public sealed partial class StudioWindow
 
         public SourceBuffer? ActiveBuffer => Window.ActiveBuffer;
 
-        public ViewChoice<string>[] SourceScopes => [ new( SourceTransformCommands.Chapter, FormattingText.OptimizationCurrentHtml ),
+        public ViewChoice<string>[] SourceScopes => [ new( SourceTransformCommands.Chapter, ControlsText.OptimizationCurrentHtml ),
             new( SourceTransformCommands.Book, UiText.RibbonWholeBook ), new( SourceTransformCommands.Selection, ControlsText.OptimizationSelection ) ];
 
         public SourceCommandWorkflows SourceEdits => Window._sourceEdits;

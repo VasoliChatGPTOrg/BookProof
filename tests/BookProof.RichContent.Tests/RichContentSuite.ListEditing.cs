@@ -2,7 +2,7 @@ using System.Xml.Linq;
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
+using Vipl.BookProof.RichContent.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.RichContent.Tests;
@@ -36,72 +36,62 @@ public sealed partial class RichContentSuite
         };
     }
 
-    // #646 and #471. Preserve the order and icons from 6eec3d85 and check refusals again after the palette opens.
+    // #646 and #471. Preserve the order and icons from 6eec3d85 and check refusals again after the palette opens. Each command
+    // changes the list by its own operation, and the toggles follow the list at the caret.
     [ Fact( DisplayName = "Nesting follows the current selection and list creation respects the active profile" ) ]
     public async Task Nesting()
     {
-        using var scope = new SessionScope<EditingSession>( Factory, new EditingSession() );
-        var items = false;
-        var restricted = true;
-        string? refusal = null;
-        RichContentSession? view = null;
-        ListCommands commands = new( () => view, () => refusal, () => items, tags => restricted
-            && tags is [ "ol", "li" ] ? "Profile" : null, key => "sr " + key );
-        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-        List<ListEdit> applied = [];
-        var ids = commands.Register( router, edit =>
-        {
-            applied.Add( edit.Operation );
-            return Task.CompletedTask;
-        } );
+        using var workspace = await WorkspaceAsync( "<p>Plain</p><ol><li><p>One</p><ul><li>Nested</li></ul></li><li>Two</li></ol>" );
+        var router = workspace.Router;
         Assert.True( ListCommands.Definitions is [ ( "list", "BulletedList", "list" ), ( "ordered-list", "NumberedList", "ordered-list" ), ( "indent-list", "IndentListItems", "indent" ), ( "outdent-list", "OutdentListItems", "outdent" ) ] );
-        Assert.Equal( ids, ListCommands.Definitions.Select( entry => entry.Id ) );
         Assert.False( router.HasHandler( "indent-list-more" ) );
-        Assert.True( ids.All( id => router.Unavailable( id ) == "sr WorkspaceNotIncluded" ) );
-        view = scope.Find<RichContentSession>();
-        refusal = "ReadOnly";
-        Assert.True( ids.All( id => router.Unavailable( id ) == refusal ) );
-        refusal = null;
-        Assert.True( router.Unavailable( "list" ) is null && await router.ExecuteAsync( "ordered-list" ) == "Profile" );
-        Assert.True( await router.ExecuteAsync( "indent-list" ) == BlockEditingErrors.SelectListItemsToChangeNesting );
-        Assert.Empty( applied );
-        items = true;
-        restricted = false;
-        foreach ( var id in ids )
+        workspace.Select( "Plain" );
+        await workspace.AssertReadOnlyAsync( [ .. ListCommands.Definitions.Select( entry => entry.Id ) ] );
+        workspace.ElementRefusal = tags => tags is [ "ol", "li" ] ? "Profile" : null;
+        Assert.Null( router.Unavailable( "list" ) );
+        Assert.Equal( "Profile", await router.ExecuteAsync( "ordered-list" ) );
+        Assert.Equal( BlockEditingErrors.SelectListItemsToChangeNesting, await router.ExecuteAsync( "indent-list" ) );
+        Assert.Empty( workspace.Shown() );
+        workspace.ElementRefusal = _ => null;
+        var source = workspace.Buffer.Draft;
+        foreach ( var ( id, at, operation, bulleted, numbered ) in new[]
         {
-            Assert.True( await router.ExecuteAsync( id ) is null );
+            ( "list", "Plain", ListEdit.Unordered, false, false ),
+            ( "ordered-list", "Plain", ListEdit.Ordered, false, false ),
+            ( "indent-list", "Two", ListEdit.Indent, false, true ),
+            ( "outdent-list", "Nested", ListEdit.Outdent, true, false )
+        } )
+        {
+            workspace.Select( at );
+            workspace.Commands.ShowLists();
+            Assert.Equal( ( at, bulleted, numbered ), ( at, workspace.Toggles[ "list" ], workspace.Toggles[ "ordered-list" ] ) );
+            var expected = SourceLists.Apply( source, workspace.Anchor, workspace.Active, operation, TestContext.Current.CancellationToken );
+            Assert.Null( await router.ExecuteAsync( id ) );
+            Assert.Equal( expected.Text, workspace.Buffer.Draft );
+            Assert.Equal( [ RichContentText.ListStructureUpdatedDraft ], workspace.Shown() );
+            Assert.True( workspace.Session.UndoDraft( workspace.Buffer ) );
         }
 
-        Assert.True( applied is [ ListEdit.Unordered, ListEdit.Ordered, ListEdit.Indent, ListEdit.Outdent ] );
-        items = false;
-        Assert.True( await router.ExecuteAsync( "outdent-list" ) == BlockEditingErrors.SelectListItemsToChangeNesting && applied.Count == 4 );
+        workspace.Select( "Plain" );
+        Assert.Equal( BlockEditingErrors.SelectListItemsToChangeNesting, await router.ExecuteAsync( "outdent-list" ) );
+        Assert.Equal( source, workspace.Buffer.Draft );
     }
 
-    // #646 and #648. The list worker shares the view and revision checks added for tables in 6eec3d85.
-    [ Fact( DisplayName = "A prepared list edit keeps inline text and loses ownership after a concurrent draft change" ) ]
+    // #646 and 6eec3d85. A list keeps the inline text and the direction of the selection, which Design shows again. Whose edit it is
+    // belongs to SourceEditingSuite.EditOwnership.
+    [ Fact( DisplayName = "A list edit keeps inline text and the direction of the selection" ) ]
     public async Task PreparedListEdit()
     {
-        var ( session, buffer ) = await OpenChapterAsync( "<p>First</p><p><em>Second</em></p>" );
-        using var scope = new SessionScope<EditingSession>( Factory, session );
-        ListCommands commands = new( scope.Find<RichContentSession>, () => null, () => false, _ => null, key => key );
-        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-        ListTransform? pending = null;
-        commands.Register( router, edit =>
-        {
-            pending = edit;
-            return Task.CompletedTask;
-        } );
-        Assert.True( await router.ExecuteAsync( "ordered-list" ) is null );
-        var source = buffer.Draft;
-        var result = pending!.Apply( source, OffsetOf( source, "Second" ) + 2, OffsetOf( source, "First" ), CancellationToken.None );
+        using var workspace = await WorkspaceAsync( "<p>First</p><p><em>Second</em></p>" );
+        workspace.Select( "Second", "First" );
+        Assert.Null( await workspace.Router.ExecuteAsync( "ordered-list" ) );
         XNamespace html = XmlNamespaces.Xhtml;
-        var list = XDocument.Parse( result.Text ).Descendants( html + "ol" ).Single();
+        var draft = workspace.Buffer.Draft;
+        var list = XDocument.Parse( draft ).Descendants( html + "ol" ).Single();
         var items = list.Elements( html + "li" ).ToArray();
         Assert.True( items is [ { Value: "First" }, { Value: "Second" } ] );
         Assert.Equal( "Second", items[ 1 ].Descendants( html + "em" ).Single().Value );
-        Assert.True( result.Anchor > result.Active && result.Active == OffsetOf( result.Text, "First" ) );
-        Assert.True( pending.IsCurrent() && source == buffer.Draft );
-        session.UpdateDraft( buffer, source.Replace( "First", "Updated", StringComparison.Ordinal ) );
-        Assert.False( pending.IsCurrent() );
+        Assert.True( workspace.Anchor > workspace.Active && workspace.Active == OffsetOf( draft, "First" ) + 1 );
+        Assert.Equal( [ RichContentText.ListStructureUpdatedDraft, "range" ], workspace.Shown() );
     }
 }

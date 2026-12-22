@@ -58,6 +58,8 @@ public sealed partial class StudioWindow
 
         public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => Window._sourceEdits.RunAsync( workflow );
 
+        public Task RunAtSelectionAsync( string command, Func<IContentEdit, Task> edit ) => Window.ContentEdits.RunAsync( command, edit );
+
         public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( Window, view );
 
         public void Report( string message ) => Window.GlobalStatus.Text = message;

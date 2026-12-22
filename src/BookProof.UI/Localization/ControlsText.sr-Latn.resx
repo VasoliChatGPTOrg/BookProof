@@ -249,4 +249,10 @@
   <data name="TypographyContextChanged" xml:space="preserve">
     <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
   </data>
+  <data name="SelectMatchingDocumentObject" xml:space="preserve">
+    <value>Izaberite odgovarajući objekat u dokumentu.</value>
+  </data>
+  <data name="OptimizationCurrentHtml" xml:space="preserve">
+    <value>Trenutni XHTML</value>
+  </data>
 </root>

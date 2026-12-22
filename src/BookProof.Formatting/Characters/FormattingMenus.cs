@@ -13,7 +13,7 @@ public static class FormattingMenus
         ( FormattingText.ColorDarkBlue, TextColorPrefix + "#00008b" ),
         ( FormattingText.ColorDarkGreen, TextColorPrefix + "#006400" ),
         ( FormattingText.ColorGray, TextColorPrefix + "#555555" ),
-        ( FormattingText.RibbonDefault, "color-default" ),
+        ( FormattingText.RibbonDefault, CharacterFormatting.DefaultTextColor ),
         ( FormattingText.RibbonCustom, CharacterFormatting.CustomTextColor ),
         ( FormattingText.RibbonRed, TextColorPrefix + "#ff0000" )
     ];
