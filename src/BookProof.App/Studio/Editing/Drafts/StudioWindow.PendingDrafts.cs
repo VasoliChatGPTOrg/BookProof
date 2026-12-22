@@ -9,11 +9,7 @@ public sealed partial class StudioWindow
         DraftCommands drafts = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules,
             () => PdfFocused, ContentEditingUnavailable, UiText.Lookup );
         PendingDraftActions pending = new( new PendingDraftHost( this ) );
-        drafts.Register( _commandRouter, new( pending.ReviewAsync, ApplySelectedAsync, pending.ApplyAllAsync, RefreshAfterStructureChangeAsync, UndoOrRedoAsync ) );
-        return;
-
-        Task ApplySelectedAsync() => ContentEdits.RunDialogAsync( DraftCommands.Selected,
-            ( context, work ) => pending.ApplySelectedAsync( context.Selection.Source.Buffer.Path, () => work.IsCurrent && ContentEdits.IsCurrent( context ), work.Token ) );
+        drafts.Register( _commandRouter, new( pending.ReviewAsync, pending.ApplySelectedAsync, pending.ApplyAllAsync, RefreshAfterStructureChangeAsync, UndoOrRedoAsync ) );
     }
 
     private sealed class PendingDraftHost( StudioWindow window ) : FeatureHost( window ), IPendingDraftHost

@@ -7,17 +7,8 @@ public sealed partial class StudioWindow
     private void RegisterFileStructureCommands()
     {
         EpubFileCommands commands = new( () => StructureSession, SelectedRevisionFile, UiText.Lookup );
-        commands.Register( _commandRouter, StructureEditor.ChangeFileAsync, FindSelectedFileReferencesAsync, InsertSectionBreakAsync, ContentEditingUnavailable );
+        commands.Register( _commandRouter, StructureEditor.ChangeFileAsync, FindSelectedFileReferencesAsync, StructureEditor.InsertSectionBreakAsync, ContentEditingUnavailable );
     }
-
-    private Task InsertSectionBreakAsync() => ContentEdits.RunDialogAsync( EpubFileCommands.SectionBreak,
-        ( context, work ) =>
-    {
-        var ( source, range ) = ( context.Selection.Source, context.Selection.Range );
-        return StructureEditor.InsertSectionBreakAsync( new( source.Buffer.Path, source.Text, Math.Max( range.Anchor, range.Active ) ),
-            () => work.IsCurrent && ContentEdits.IsCurrent( context ),
-            work.Token );
-    } );
 
     /// <summary>The revision file selected in Book, or the document of a selected heading.</summary>
     private string? SelectedRevisionFile() => ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag switch

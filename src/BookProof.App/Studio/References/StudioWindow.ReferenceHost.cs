@@ -11,11 +11,13 @@ public sealed partial class StudioWindow
 
         private string? CurrentScan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
 
-        CitationSourceRange? IReferenceCommandHost<Window>.Selection( bool editable ) =>
-            Window.ContentEdits.Unavailable( editable, UiText.Lookup ) is null ? CitationSelection.Read( Window.Selections.Peek() ) : null;
-
-        Task ICitationCommandHost<Window>.RunAtSelectionAsync( string command, Func<ICitationSelection, LatestOperation.Ticket, Task> workflow ) =>
-            Window.ContentEdits.RunDialogAsync( command, ( context, work ) => workflow( new CitationSelection( Window.ContentEdits, context ), work ) );
+        CitationSourceRange? IReferenceCommandHost<Window>.Selection( bool editable )
+        {
+            if ( ContentEdits.Unavailable( editable, UiText.Lookup ) is not null )
+                return null;
+            var ( source, range, _, _ ) = Selections.Peek();
+            return new( source.Buffer, source.Text, range.Anchor, range.Active );
+        }
 
         Task<string?> ICitationCommandHost<Window>.PickLibraryAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
@@ -130,29 +132,4 @@ public sealed partial class StudioWindow
 
     /// <summary>Writes a reference copy to a path without the locator dialog.</summary>
     internal Task ExportReferencesToAsync( string path, string scheme, bool pageList ) => ReferencePlaces.ExportAsync( ReferenceExportTo( path ), scheme, pageList );
-
-    /// <summary>A Code or Design selection a citation or bibliography dialog was opened for.</summary>
-    private sealed class CitationSelection( SourceContentEdits edits, ContentDialogContext context ) : ICitationSelection
-    {
-        private ContentSelection Captured => context.Selection;
-
-        Book ICitationSelection.Book => Captured.Source.Book;
-
-        CitationSourceRange ICitationSelection.Range => Read( Captured );
-
-        CitationSourceRange ICitationSelection.TextRange => Read( Captured, SourceSelectionState.TextRange( Captured ) );
-
-        bool ICitationSelection.IsCurrent => edits.IsCurrent( context );
-
-        public static CitationSourceRange Read( ContentSelection selection, SourceSelection? range = null )
-        {
-            var ( anchor, active ) = range ?? selection.Range;
-            return new( selection.Source.Buffer, selection.Source.Text, anchor, active );
-        }
-
-        Task ICitationSelection.ShowAsync( SourceStructureResult change, string message ) => edits.ShowTransactionAsync( Captured, change, message );
-
-        Task ICitationSelection.EditAsync( Func<string, int, int, CancellationToken, SourceStructureResult> edit, string message, Func<bool> current ) =>
-            edits.TransformAsync( Captured, edit, message, current );
-    }
 }
