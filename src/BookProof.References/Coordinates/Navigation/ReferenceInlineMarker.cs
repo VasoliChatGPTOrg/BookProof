@@ -7,7 +7,7 @@ namespace Vipl.BookProof.References;
 /// scheme repeats or that has other readings: it is shown as uncertain, never hidden and never resolved by a guess. A coordinate
 /// that is unplaced, missing or changed in the revision has no place and therefore no marker.
 /// </summary>
-public readonly record struct ReferenceInlineMarker( int Offset, string Scheme, string Label, bool Ambiguous )
+internal readonly record struct ReferenceInlineMarker( int Offset, string Scheme, string Label, bool Ambiguous )
 {
     /// <summary>The markers of one document in source order; labels at the same offset keep the order of their schemes in the library.</summary>
     internal static ImmutableArray<ReferenceInlineMarker> In( IEnumerable<ReferenceMap> maps, string path ) => [ .. maps

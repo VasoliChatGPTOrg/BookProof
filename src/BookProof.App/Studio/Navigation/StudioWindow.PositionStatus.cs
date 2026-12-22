@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         public Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct )
         {
 #if BOOKPROOF_REFERENCES
-            return Window.CanonicalReferencesAsync( side, path, location, ct );
+            return Window.ReferenceMarks.LabelsAsync( side, path, location, ct );
 #else
             return Task.FromResult( ImmutableArray<string>.Empty );
 #endif

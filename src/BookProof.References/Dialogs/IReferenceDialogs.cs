@@ -7,10 +7,12 @@ public interface IReferenceDialogs<in TOwner> : IDialogPresenter<TOwner>
 {
     string Title( string key );
 
+    string ImportTitle => Title( "ImportBibliographicLibrary" );
+
     Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Visual owner, CancellationToken ct );
 
     Task<ReferenceImportScope?> ImportReferencesAsync( TOwner owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
-        => ShowAsync<ReferenceImportScope?>( owner, new ReferenceImportDialog( Title( "ImportBibliographicLibrary" ), filename, local, project ) );
+        => ShowAsync<ReferenceImportScope?>( owner, new ReferenceImportDialog( ImportTitle, filename, local, project ) );
 
     Task<CitationStyleChoice?> CitationStyleAsync( TOwner owner, CitationStyleOptions options ) =>
         ShowAsync<CitationStyleChoice?>( owner, new CitationStyleDialog( Title( "RibbonCitationStyle" ), options, ReadCitationStyleFileAsync ) );

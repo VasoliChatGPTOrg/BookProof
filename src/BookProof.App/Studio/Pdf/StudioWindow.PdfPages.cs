@@ -98,8 +98,6 @@ public sealed partial class StudioWindow
 
         public SyncPanes ActiveSyncPane => Window.ActiveSyncPane;
 
-        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
-
         public void MarkUnsaved() => Window.SaveLabel.Text = ShellText.Unsaved;
 
         public void SelectSyncGroup( SyncPanes panes ) => Window.SelectSyncGroup( panes );

@@ -3,10 +3,10 @@ using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>A dismissed or superseded preview has no status to publish to the active workspace.</summary>
-public readonly record struct CitationRefreshResult( string? Message, bool Applied = false );
+internal readonly record struct CitationRefreshResult( string? Message, bool Applied = false );
 
 /// <summary>Prepares an offline refresh and keeps the preview and its transaction in the invoking session.</summary>
-public sealed class CitationRefreshWorkflow( Func<EditingSession> currentSession, Func<string?> unavailable, Func<CitationRefreshPlan, Task<bool?>> preview )
+internal sealed class CitationRefreshWorkflow( Func<EditingSession> currentSession, Func<string?> unavailable, Func<CitationRefreshPlan, Task<bool?>> preview )
 {
     public async Task<CitationRefreshResult> RunAsync( CancellationToken ct = default )
     {

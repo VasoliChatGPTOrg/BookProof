@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.References;
 
 /// <summary>Previews project citation settings and commits only in the session and book that opened the dialog.</summary>
-public sealed class CitationSettingsWorkflow( Func<EditingSession?> currentSession )
+internal sealed class CitationSettingsWorkflow( Func<EditingSession?> currentSession )
 {
     public async Task<string?> ChooseStyleAsync( Func<CitationStyleOptions, Task<CitationStyleChoice?>> choose, CancellationToken ct )
     {

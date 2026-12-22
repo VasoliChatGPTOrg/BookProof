@@ -118,8 +118,6 @@ public sealed partial class StudioWindow
 
         public void StoreReading( ReadingPosition reading ) => Window.StoreReading( reading );
 
-        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
-
         public void EndReveal( BookSide side ) => Window.Positions.EndReveal( side );
 
         public void ActivatePdfSource() => Window.ActivatePdfSource();

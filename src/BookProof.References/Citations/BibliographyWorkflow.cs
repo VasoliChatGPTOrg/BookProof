@@ -3,13 +3,13 @@ using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>The editor owns selection tracking and the final draft edit at its retained caret.</summary>
-public sealed record BibliographyCaret( string Path, Func<bool> IsCurrent );
+internal sealed record BibliographyCaret( string Path, Func<bool> IsCurrent );
 
 /// <summary>Return a confirmed caret insertion or the outcome of a whole-book transaction.</summary>
-public readonly record struct BibliographyResult( string? Message, GeneratedBibliography? AtCaret = null, bool Placed = false );
+internal readonly record struct BibliographyResult( string? Message, GeneratedBibliography? AtCaret = null, bool Placed = false );
 
 /// <summary>Keep the preview, heading and destination tied to the invoking view and revision (#392, #393).</summary>
-public sealed class BibliographyWorkflow( Func<EditingSession?> currentSession, Func<BibliographyPreview, Task<string?>> chooseHeading )
+internal sealed class BibliographyWorkflow( Func<EditingSession?> currentSession, Func<BibliographyPreview, Task<string?>> chooseHeading )
 {
     public async Task<BibliographyResult> RunAsync( BibliographyCaret? caret, CancellationToken ct = default )
     {

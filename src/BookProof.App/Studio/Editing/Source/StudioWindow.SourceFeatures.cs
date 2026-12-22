@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         public IBrush AnnotationBrush( string color ) => Window.AnnotationBrush( color );
 
 #if BOOKPROOF_REFERENCES
-        IReadOnlyList<SourceMark> ICodeSurfaceHost.SourceMarks( SourceBuffer buffer ) => Window.ReferenceMarks( buffer );
+        IReadOnlyList<SourceMark> ICodeSurfaceHost.SourceMarks( SourceBuffer buffer ) => Window.ReferenceMarks.In( buffer );
 #endif
 
         public void ApplyGuides( TextEditor editor ) => Window.ApplyCodeGuides( editor );

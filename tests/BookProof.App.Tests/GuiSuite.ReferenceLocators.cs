@@ -221,14 +221,14 @@ internal sealed partial class GuiSuite
             offered.ShowStatus = true;
             return null;
         } );
-        Check( studio.ReferenceStatusVisible && studio.Session.HistoryCount == history, "Choosing the status display was not kept in the project or added an Undo step" );
+        Check( ReferenceViewChoices.StatusVisible( studio.Session.Project ) && studio.Session.HistoryCount == history, "Choosing the status display was not kept in the project or added an Undo step" );
         var chosen = Path.Combine( TempDirectory, "reference-status-chosen.bookproof" );
         Pump( studio.SaveProjectToAsync( chosen ) );
 
         var references = UiText.Format( NavigationText.CanonicalReferencePosition, "A341 · B274" );
-        Check( !StatusAtIdealism( unchosen ).Contains( references, StringComparison.Ordinal ) && !studio.ReferenceStatusVisible,
+        Check( !StatusAtIdealism( unchosen ).Contains( references, StringComparison.Ordinal ) && !ReferenceViewChoices.StatusVisible( studio.Session.Project ),
             "A project saved before the choice shows references in the status bar: " + studio.PositionStatus.Text );
-        Check( StatusAtIdealism( chosen ).Contains( references, StringComparison.Ordinal ) && studio.ReferenceStatusVisible,
+        Check( StatusAtIdealism( chosen ).Contains( references, StringComparison.Ordinal ) && ReferenceViewChoices.StatusVisible( studio.Session.Project ),
             "The reopened project did not show the chosen references in the status bar: " + studio.PositionStatus.Text );
         studio.CloseTestSession();
         return;
@@ -312,7 +312,7 @@ internal sealed partial class GuiSuite
         editor.Select( LocatorSource.IndexOf( "idealism", StringComparison.Ordinal ), 0 );
         Dispatcher.UIThread.RunJobs();
         Settle( studio );
-        Check( studio.ReferenceStatusVisible && studio.PositionStatus.Text!.Contains( UiText.Format( NavigationText.CanonicalReferencePosition, "A341 · B274" ), StringComparison.Ordinal ) &&
+        Check( ReferenceViewChoices.StatusVisible( studio.Session.Project ) && studio.PositionStatus.Text!.Contains( UiText.Format( NavigationText.CanonicalReferencePosition, "A341 · B274" ), StringComparison.Ordinal ) &&
             studio.PositionStatus.Text.Contains( UiText.Format( ControlsText.PdfPositionLabel, NavigationText.PrintedLabelUnknown ), StringComparison.Ordinal ),
             "The status bar did not show the canonical references beside the printed page: " + studio.PositionStatus.Text );
 

@@ -4,7 +4,7 @@ namespace Vipl.BookProof.References;
 /// A locator choice belongs to the revision, references and drafts shown when the dialog opened.
 /// Both picking a destination and opening an editor can give another operation time to replace them.
 /// </summary>
-public sealed class ReferenceLocatorRequest( EditingSession session, Func<EditingSession?> currentSession )
+internal sealed class ReferenceLocatorRequest( EditingSession session, Func<EditingSession?> currentSession )
 {
     private readonly Book? _revision = session.Project.After;
     private readonly ReferenceSystemLibrary _library = session.Project.References;

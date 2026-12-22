@@ -9,7 +9,7 @@ namespace Vipl.BookProof.References;
 /// Design view of a large book share the one build, and a reader who moves on before it ends does not start it over. Closed sessions
 /// do not keep their books alive here.
 /// </summary>
-public sealed class ReferencePositionStatus
+internal sealed class ReferencePositionStatus
 {
     private sealed record Snapshot( Book Book, ReferenceSystemLibrary Library, ImmutableArray<ReferenceMap> Maps )
     {

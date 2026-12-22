@@ -56,6 +56,8 @@ public sealed partial class StudioWindow
 
         public void ShowStatus( string message ) => Window.GlobalStatus.Text = message;
 
+        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
+
         public void UpdateDocumentStatus() => Window.UpdateDocumentStatus();
 
         public void UpdateLayout() => Window.UpdateLayout();
