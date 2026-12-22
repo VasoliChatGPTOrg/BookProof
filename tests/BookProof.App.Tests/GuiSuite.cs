@@ -154,7 +154,7 @@ public abstract partial class GuiSuite : IDisposable
     /// Loads the sample Original and Revision; the Original and its bytes from before the check are returned. A step shared by
     /// checks of several requirements (#675 test duplication); each check states its own provenance.
     /// </summary>
-    private protected ( Book Original, Dictionary<string, byte[]> OriginalBytes ) LoadSamples( StudioWindow studio )
+    private protected static ( Book Original, Dictionary<string, byte[]> OriginalBytes ) LoadSamples( StudioWindow studio )
     {
         var loaded = LoadSnapshot( studio, BookSide.Original, Sample( "original.html" ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );

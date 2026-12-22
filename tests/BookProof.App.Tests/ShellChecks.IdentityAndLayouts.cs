@@ -33,7 +33,7 @@ public sealed partial class ShellChecks
     private static void ShowOriginalBookInCode( StudioWindow studio ) => studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
 
     /// <summary>Loads the sample scan under a name, shows it in three-way comparison and activates it.</summary>
-    private void ShowSampleScanThreeWay( StudioWindow studio, string name )
+    private static void ShowSampleScanThreeWay( StudioWindow studio, string name )
     {
         LoadSampleScan( studio, name );
         Execute( studio, "three-way" );

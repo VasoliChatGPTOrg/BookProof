@@ -15,7 +15,7 @@ public abstract partial class GuiSuite
     }
 
     /// <summary>Loads the sample original with its second printed page relabelled ii, and the sample revision.</summary>
-    private protected void LoadRomanBooks( StudioWindow studio )
+    private protected static void LoadRomanBooks( StudioWindow studio )
     {
         var source = File.ReadAllText( Path.Combine( RepositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
         LoadOriginalSource( studio, "roman.html", source );
@@ -48,7 +48,7 @@ public abstract partial class GuiSuite
         SelectTreeHeading( tree, location => location.Side == side && location.Path == path && location.ElementId == id );
 
     /// <summary>Opens the sample scan in three-way comparison and calibrates its second page to the selected printed page.</summary>
-    private protected void AnchorRomanPdfPage( StudioWindow studio )
+    private protected static void AnchorRomanPdfPage( StudioWindow studio )
     {
         Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
         Execute( studio, "three-way" );

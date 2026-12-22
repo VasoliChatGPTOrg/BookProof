@@ -102,7 +102,7 @@ public sealed partial class EditingChecks
             "The inspector did not follow the Code caret into the heading: " + css );
     }
 
-    private Book ParagraphFormattingBook()
+    private static Book ParagraphFormattingBook()
     {
         var book = Sample( "revision.epub" );
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><style>p{text-align:right;margin-right:20px;text-indent:8px;margin-top:4px;margin-bottom:9px;} #a{margin-left:12px;line-height:1.75;} #b{margin-left:24px;line-height:2;} em{line-height:3;}</style></head><body><p id='a'><em>Alpha</em> paragraph</p><p id='b'>Beta paragraph</p></body></html>";
