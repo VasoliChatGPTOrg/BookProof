@@ -33,6 +33,9 @@ public interface IPrintWorkspaceHost
 
     Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report );
 
+    /// <summary>Shows the paper catalog; null when it is cancelled.</summary>
+    Task<PaperChoice?> ChoosePaperAsync( PaperCatalogRequest request );
+
     Task<string?> PickProfileInputAsync( PrintProfileInput input );
 
     Task<ImmutableArray<byte>> ReadProfileInputAsync( PrintProfileInput input, string path );

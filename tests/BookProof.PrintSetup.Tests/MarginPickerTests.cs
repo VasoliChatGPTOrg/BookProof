@@ -3,16 +3,11 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
-using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
-using Avalonia.Themes.Fluent;
-using Avalonia.Threading;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup.Localization;
 using Vipl.BookProof.UI.Controls;
-using Vipl.BookProof.UI.Themes;
 using Xunit;
 
 namespace Vipl.BookProof.PrintSetup.Tests;
@@ -20,16 +15,10 @@ namespace Vipl.BookProof.PrintSetup.Tests;
 /// <summary>Issue #416 (margin presets, mirrored book margins, gutter and page setup): the presets and the editable edges in the inspector and behind the ribbon's Margins button.</summary>
 public sealed class MarginPickerTests
 {
-    private static void LoadPrintStyles()
-    {
-        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "en" );
-        Application.Current!.Styles.Add( new PrintSetupModule().CreateStyles() );
-    }
-
     /// <summary>The settings inspector of a profile with these margins on this paper, measured in this unit.</summary>
     private static PrintSettingsPanel Inspector( string margins, string unit = "mm", string paper = "A5" )
     {
-        LoadPrintStyles();
+        RibbonMenu.LoadStyles();
         PrintSettingsPanel panel = new( new NameScope(), new Favorites() );
         var profile = PrintProfiles.Create( "novel", "Novel" );
         profile = PrintProfiles.Set( profile, "unit", PrintSettingValue.Of( unit ) );
@@ -176,62 +165,25 @@ public sealed class MarginPickerTests
     [ AvaloniaFact( DisplayName = "The ribbon's Margins button offers every preset with the current one marked, edits the profile in one undoable step and ends with the command for custom margins" ) ]
     public void RibbonOffersPresets()
     {
-        LoadPrintStyles();
-        // The button opens a flyout, which needs the overlay layer of a templated window.
-        Application.Current!.Styles.Insert( 0, new FluentTheme() );
         PrintSettingsPanel panel = new( new NameScope(), new Favorites() );
-        PrintProfileEditor editor = new( panel, Nothing, Nothing, Nothing );
-        Dictionary<string, Control> tracked = [];
-        List<PrintRibbonCommand> placed = [];
-        PrintRibbonView ribbon = new( () => editor, tracked.Add, Host, Host, Host, ( _, title, _ ) => title );
-        var button = Assert.IsType<SplitButton>( ribbon.Create( new( "print-margins", PrintRibbonSize.Large ) ) );
-        Assert.Same( button, tracked[ "print-margins" ] );
-        Assert.Equal( "print-margins", button.Tag );
-        Assert.Equal( ribbon.Commands[ "print-margins" ].Title, AutomationProperties.GetName( button ) );
-        Assert.Equal( ( "print-margins", PrintSetupText.PrintMarginCustomCommand ), Assert.Single( placed.Select( command => ( command.Id, command.Label ) ) ) );
+        using RibbonMenu menu = new( panel, "print-margins" );
+        Assert.Equal( menu.Ribbon.Commands[ "print-margins" ].Title, AutomationProperties.GetName( menu.Opener ) );
+        Assert.Equal( ( "print-margins", PrintSetupText.PrintMarginCustomCommand ), Assert.Single( menu.Placed.Select( command => ( command.Id, command.Label ) ) ) );
 
-        Window window = new()
-        {
-            Width = 900,
-            Height = 700,
-            Content = button
-        };
-        window.Show();
-        var flyout = Assert.IsType<Flyout>( button.Flyout );
-        Open();
-        Assert.Equal( PrintMargins.All.Select( preset => preset.Id ), Presets().Select( preset => preset.Tag ) );
-        Assert.Equal( [ "mirrored-book" ], Marked() );
-        CheckSketches( Presets() );
+        menu.Open();
+        Assert.Equal( PrintMargins.All.Select( preset => preset.Id ), menu.Choices.Select( preset => preset.Tag ) );
+        Assert.Equal( [ "mirrored-book" ], menu.Marked );
+        CheckSketches( menu.Choices );
 
         var initial = panel.Profile;
-        Presets().Single( preset => preset.Tag is "wide" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Assert.False( flyout.IsOpen );
+        menu.Choose( "wide" );
         Assert.Equal( "wide", PrintProfiles.Value( panel.Profile, "margin" ).Text );
         Assert.True( panel.UndoChange() );
         Assert.Equal( initial, panel.Profile );
         Assert.False( panel.UndoChange() );
         Assert.True( panel.RedoChange() );
-        Open();
-        Assert.Equal( [ "wide" ], Marked() );
-        window.Close();
-        return;
-
-        Button Host( PrintRibbonCommand command )
-        {
-            placed.Add( command );
-            return new();
-        }
-
-        void Open()
-        {
-            button.RaiseEvent( new RoutedEventArgs( SplitButton.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-            Assert.True( flyout.IsOpen );
-        }
-
-        Button[] Presets() => [ .. ( ( Control ) flyout.Content! ).GetLogicalDescendants().OfType<UniformGrid>().Single().Children.OfType<Button>() ];
-
-        string[] Marked() => [ .. Presets().Where( preset => preset.Classes.Contains( StudioClasses.Selected ) ).Select( preset => ( string ) preset.Tag! ) ];
+        menu.Open();
+        Assert.Equal( [ "wide" ], menu.Marked );
     }
 
     /// <summary>
@@ -279,14 +231,6 @@ public sealed class MarginPickerTests
         {
             PageCount = 1
         }, profile, PrintPreviewSurface.Pages ).Items );
-    }
-
-    private static void Nothing()
-    {
-    }
-
-    private static void Nothing( string message )
-    {
     }
 
     private static string[] Listed( PrintSettingsPanel panel ) => [ .. Picker( panel ).Presets.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];

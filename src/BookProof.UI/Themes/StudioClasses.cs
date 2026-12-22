@@ -189,6 +189,10 @@ public static class StudioClasses
     public const string PanelHeading = "studio-panel-heading";
     public const string PanelShown = "studio-panel-shown";
     public const string Paper = "studio-paper";
+    public const string PaperCatalog = "studio-paper-catalog";
+    public const string PaperCatalogDetail = "studio-paper-catalog-detail";
+    public const string PaperCatalogDialog = "studio-paper-catalog-dialog";
+    public const string PaperMark = "studio-paper-mark";
     public const string PaperPicker = "studio-paper-picker";
     public const string PaperPickerLine = "studio-paper-picker-line";
     public const string ParagraphFormattingDialog = "studio-paragraph-formatting-dialog";
@@ -232,6 +236,7 @@ public static class StudioClasses
     public const string Primary = "studio-primary";
     public const string PrintFieldChoice = "studio-print-field-choice";
     public const string PrintFieldNumber = "studio-print-field-number";
+    public const string PrintMenu = "studio-print-menu";
     public const string PrintPreflightDialog = "studio-print-preflight-dialog";
     public const string PrintPreview = "studio-print-preview";
     public const string PrintPreviewProblems = "studio-print-preview-problems";
