@@ -4,7 +4,8 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite
 {
-    // #466, #599, #677. A class inspection and the two usage commands must share the same draft offsets.
+    // #466, #599, #677. A class inspection and the two usage commands must share the same draft offsets. The Classes pane took
+    // the place of the inventory dialog (#599, "docked Styles surface"), so the first use opens from what the pane reads.
     [ Fact ]
     public async Task StyleCommandsNavigateTheLiveDraft()
     {
@@ -16,16 +17,13 @@ public sealed partial class FormattingSuite
         library.Session.UpdateDraft( buffer, draft );
         var history = library.Session.HistoryCount;
         library.Dialogs.Usage = entries => Assert.Single( Assert.Single( entries ).Uses );
-        await library.Workflows.FindInstancesAsync();
+        await library.Workflows.FindInstancesAsync( library.Lead.Id );
         library.Dialogs.Usage = entries => Assert.Single( entries.Single( entry => entry.Style.Id == library.Lead.Id ).Uses );
         await library.Workflows.ShowUsageAsync();
-        library.Dialogs.Inventory = request =>
-        {
-            Assert.Equal( library.Lead.ClassName, request.SelectedClass );
-            var use = Assert.IsType<StyleClassEffect>( request.Effect( library.Lead.ClassName ) ).Use;
-            return new( use.Path, use.SourceOffset, use.BlockIndex );
-        };
-        await library.Workflows.ShowInventoryAsync();
+        var inventory = Inventory( library.Session );
+        var lead = inventory.Classes.Single( entry => entry.ClassName == library.Lead.ClassName );
+        await library.Workflows.OpenAsync( inventory.Sources, Assert.IsType<StyleClassEffect>( inventory.Effect( lead ) ).Use.Location, "opened", "refused" );
+        Assert.Equal( "opened", library.LastReport );
         Assert.Equal( 3, library.Host.Locations.Count );
         Assert.All( library.Host.Locations,
             location =>
@@ -53,14 +51,19 @@ public sealed partial class FormattingSuite
             library.Session.UpdateDraft( buffer, "<broken" );
             return Assert.Single( entries.Single( entry => entry.Style.Id == library.Lead.Id ).Uses );
         };
-        library.Dialogs.Inventory = _ =>
+        if ( inventory )
         {
+            var sources = Inventory( library.Session ).Sources;
             library.Session.UpdateDraft( buffer, "<broken" );
-            return new( LibraryChapter, 0 );
-        };
-        await ( inventory ? library.Workflows.ShowInventoryAsync() : library.Workflows.ShowUsageAsync() );
+            await library.Workflows.OpenAsync( sources, new( Revision, LibraryChapter ), "opened", "refused" );
+        }
+        else
+        {
+            await library.Workflows.ShowUsageAsync();
+        }
+
         Assert.Empty( library.Host.Locations );
-        Assert.Equal( FormattingText.StyleUsageContextChanged, library.LastReport );
+        Assert.Equal( inventory ? "refused" : FormattingText.StyleUsageContextChanged, library.LastReport );
         Assert.Equal( "<broken", buffer.Draft );
     }
 }

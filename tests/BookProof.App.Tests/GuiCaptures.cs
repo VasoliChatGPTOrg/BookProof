@@ -53,6 +53,7 @@ internal sealed class GuiCaptures
         captures.Capture<ReferenceChecks>( "The bibliography dialog with its heading, cited entries and findings renders in each application theme", ( checks, report ) => checks.CaptureBibliography( report ) );
         captures.Capture<ReferenceChecks>( "The bibliography settings dialog with its preview and the style's citation format renders in each application theme", ( checks, report ) => checks.CaptureBibliographySettings( report ) );
         captures.Capture<ReferenceChecks>( "The citation refresh preview with its changes, kept linked text and findings renders in each application theme", ( checks, report ) => checks.CaptureCitationRefresh( report ) );
+        captures.Capture<StyleChecks>( "The Classes pane with a class of every origin beside the text renders in each application theme", ( checks, report ) => checks.CaptureStyleInventory( report ) );
         return captures.Complete();
     }
 

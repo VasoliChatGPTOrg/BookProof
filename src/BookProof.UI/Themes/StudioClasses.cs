@@ -366,9 +366,6 @@ public static class StudioClasses
     public const string StyleEditorSwatch = "studio-style-editor-swatch";
     public const string StyleGallery = "studio-style-gallery";
     public const string StyleGalleryViewport = "studio-style-gallery-viewport";
-    public const string StyleInventory = "studio-style-inventory";
-    public const string StyleInventoryDetails = "studio-style-inventory-details";
-    public const string StyleInventoryDialog = "studio-style-inventory-dialog";
     public const string StyleMergeDialog = "studio-style-merge-dialog";
     public const string StyleOptimizationOptions = "studio-style-optimization-options";
     public const string StyleOptimizationPreview = "studio-style-optimization-preview";

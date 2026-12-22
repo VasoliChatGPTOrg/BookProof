@@ -28,6 +28,10 @@ public static partial class CharacterStyles
     /// <summary>Whether a managed style is a character style rather than a paragraph style.</summary>
     public static bool Owns( NamedStyle style ) => style.Id.StartsWith( IdPrefix, StringComparison.Ordinal );
 
+    /// <summary>Whether a class is one that a character style writes on selected text or a paragraph.</summary>
+    public static bool OwnsClass( string className ) => new[] { FontClassPrefix, SizeClassPrefix, AlignmentClassPrefix }
+        .Any( prefix => className.StartsWith( prefix, StringComparison.Ordinal ) );
+
     /// <summary>The CSS value that selects one family: a generic family as written, any other family quoted.</summary>
     public static string FamilyValue( string family ) => CssFontFamilies.IsGeneric( family ) ? family.ToLowerInvariant() : "\"" + family + "\"";
 
