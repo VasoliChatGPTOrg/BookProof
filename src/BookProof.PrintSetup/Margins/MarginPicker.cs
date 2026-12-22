@@ -7,7 +7,9 @@ namespace Vipl.BookProof.PrintSetup;
 /// The editor of the margin setting (#416): the presets with their sketches, names and exact edges, and the four edges
 /// themselves, typed in the profile's unit. An edited edge states custom margins, or the preset that has exactly those
 /// edges. The edges a person leaves alone keep their whole micrometers in every unit, and nothing is clamped: a text the
-/// profile file holds that names no margins stays listed as it is, beside the edges the print uses instead.
+/// profile file holds that names no margins stays listed as it is, beside the edges the print uses instead. A proportional
+/// preset shows the lengths it has on the profile's page; where one is wider than custom margins may be, as on a poster,
+/// the edges can be read but not edited, because no value could state the result.
 /// </summary>
 public sealed class MarginPicker
 {
@@ -19,6 +21,8 @@ public sealed class MarginPicker
     private readonly SuppressionScope _showing = new();
     private readonly TextBlock _rightLabel = Text( "", StudioClasses.Muted );
     private readonly TextBlock _leftLabel = Text( "", StudioClasses.Muted );
+    private readonly TextBlock _limit;
+    private readonly Grid _edges;
     private string _value;
     private PrintMarginPreset _margins = PrintMargins.Default;
 
@@ -42,7 +46,7 @@ public sealed class MarginPicker
         {
             Content = PrintSetupText.PrintMarginMirror
         };
-        var edges = new Grid
+        _edges = new()
         {
             ColumnDefinitions = new( "*,*" ),
             RowDefinitions = new( "Auto,Auto" ),
@@ -52,15 +56,18 @@ public sealed class MarginPicker
                 Labelled( Text( EdgeName( PrintSetupText.PrintMarginTop ), StudioClasses.Muted ), Top )
             }
         };
-        Place( edges, Labelled( Text( EdgeName( PrintSetupText.PrintMarginBottom ), StudioClasses.Muted ), Bottom ), 0, 1 );
-        Place( edges, Labelled( _leftLabel, Left ), 1 );
-        Place( edges, Labelled( _rightLabel, Right ), 1, 1 );
+        Place( _edges, Labelled( Text( EdgeName( PrintSetupText.PrintMarginBottom ), StudioClasses.Muted ), Bottom ), 0, 1 );
+        Place( _edges, Labelled( _leftLabel, Left ), 1 );
+        Place( _edges, Labelled( _rightLabel, Right ), 1, 1 );
         Describe( Top, EdgeName( PrintSetupText.PrintMarginTop ) );
         Describe( Bottom, EdgeName( PrintSetupText.PrintMarginBottom ) );
+        _limit = Text( ControlsText.Format( PrintSetupText.PrintMarginEdgeLimit, PaperUnits.FromMicrometers( PrintMargins.MaximumCustomEdgeMicrometers, _unit ), PaperUnits.Symbol( _unit ) ),
+            StudioClasses.Muted );
+        _limit.TextWrapping = TextWrapping.Wrap;
         Root = new()
         {
             Classes = { StudioClasses.PaperPicker },
-            Children = { Presets, edges, Mirrored }
+            Children = { Presets, _edges, Mirrored, _limit }
         };
         Show();
         Presets.SelectionChanged += ( _, _ ) => Pick();
@@ -99,6 +106,9 @@ public sealed class MarginPicker
     public NumericUpDown Left { get; }
 
     public CheckBox Mirrored { get; }
+
+    /// <summary>Why the edges cannot be edited, or null where they can.</summary>
+    public string? Limit => _limit.IsVisible ? _limit.Text : null;
 
     /// <summary>The names the two side edges have now, as their fields show them.</summary>
     public ( string? Left, string? Right ) SideNames => ( _leftLabel.Text, _rightLabel.Text );
@@ -150,11 +160,11 @@ public sealed class MarginPicker
 
     private ViewChoice<string> Choice( string value ) => new( value, PrintMargins.Find( value ) is { } margins ? PrintSettingText.Margins( margins, _unit ) : value );
 
-    /// <summary>Lists the presets, with the stated value first where it is none of them, and shows the edges the print uses.</summary>
-    private void Show()
+    /// <summary>Lists the presets, with the stated value first where it is none of them, and shows the edges the print uses on the page as it is now.</summary>
+    internal void Show()
     {
         using var showing = _showing.Enter();
-        _margins = PrintMargins.Find( _value ) ?? PrintMargins.Default;
+        _margins = OnPage( PrintMargins.Find( _value ) ?? PrintMargins.Default );
         var listed = PrintMargins.All.Select( preset => preset.Id );
         var choices = ( PrintMargins.All.Any( preset => preset.Id == _value ) ? listed : listed.Prepend( _value ) ).Select( Choice ).ToArray();
         Presets.ItemsSource = choices;
@@ -164,11 +174,19 @@ public sealed class MarginPicker
         ShowEdge( Bottom, _margins.Bottom );
         ShowEdge( Left, _margins.Left );
         Mirrored.IsChecked = _margins.Mirrored;
+        var editable = _margins.Widest <= PrintMargins.MaximumCustomEdgeMicrometers;
+        ( _edges.IsEnabled, Mirrored.IsEnabled, _limit.IsVisible ) = ( editable, editable, !editable );
         ( _leftLabel.Text, _rightLabel.Text ) = _margins.Mirrored
             ? ( EdgeName( PrintSetupText.PrintMarginInside ), EdgeName( PrintSetupText.PrintMarginOutside ) )
             : ( EdgeName( PrintSetupText.PrintMarginLeft ), EdgeName( PrintSetupText.PrintMarginRight ) );
         Describe( Left, _leftLabel.Text );
         Describe( Right, _rightLabel.Text );
+    }
+
+    private PrintMarginPreset OnPage( PrintMarginPreset margins )
+    {
+        var page = _page();
+        return margins.On( page.WidthMicrometers, page.HeightMicrometers );
     }
 
     /// <summary>Shows an edge unless its field already holds that length, so that the text being typed is never rewritten.</summary>
@@ -203,7 +221,7 @@ public sealed class MarginPicker
         var preset = PrintMargins.All.FirstOrDefault( preset => edges with
         {
             Id = preset.Id
-        } == preset );
+        } == OnPage( preset ) );
         Choose( preset?.Id ?? PrintMargins.Custom( edges.Top, edges.Right, edges.Bottom, edges.Left, edges.Mirrored ) );
     }
 

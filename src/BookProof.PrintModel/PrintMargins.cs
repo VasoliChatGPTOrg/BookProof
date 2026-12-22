@@ -8,7 +8,27 @@ namespace Vipl.BookProof.PrintModel;
 /// so the two swap on an even page and on an odd page bound on the right; the edges of a preset that is not mirrored stay
 /// where they are on every page.
 /// </summary>
-public sealed record PrintMarginPreset( string Id, long Top, long Right, long Bottom, long Left, bool Mirrored );
+public sealed record PrintMarginPreset( string Id, long Top, long Right, long Bottom, long Left, bool Mirrored )
+{
+    /// <summary>
+    /// The equal parts the page is divided into where the edges count such parts of its width and height instead of
+    /// micrometers (#416: "proportional/classical book design presets only with documented formula"); zero for stated lengths.
+    /// </summary>
+    public int PageParts { get; init; }
+
+    /// <summary>The widest edge, as a length or in parts of the page.</summary>
+    public long Widest => Math.Max( Math.Max( Top, Bottom ), Math.Max( Left, Right ) );
+
+    /// <summary>The margins as lengths on a page of this size: a proportional preset resolved, any other as it is.</summary>
+    public PrintMarginPreset On( long pageWidthMicrometers, long pageHeightMicrometers ) => PageParts == 0 ? this : this with
+    {
+        Top = Top * pageHeightMicrometers / PageParts,
+        Right = Right * pageWidthMicrometers / PageParts,
+        Bottom = Bottom * pageHeightMicrometers / PageParts,
+        Left = Left * pageWidthMicrometers / PageParts,
+        PageParts = 0
+    };
+}
 
 /// <summary>The margins of one page, in whole micrometers from each edge of the trim.</summary>
 public readonly record struct PrintPageMargins( long Top, long Right, long Bottom, long Left )
@@ -18,8 +38,9 @@ public readonly record struct PrintPageMargins( long Top, long Right, long Botto
 
 /// <summary>
 /// The margin presets of the V17 page setup and the margins they give each page. The binding gutter is added to the
-/// inside edge of a mirrored preset and to the bound edge of any other one. The odd/even shift (#416) then moves the text
-/// area of odd pages right and of even pages left by the same amount, so the margins of a page can come out negative.
+/// inside edge of a mirrored preset and to the bound edge of any other one, or to the top of every page of a book bound
+/// there (#416: "gutter value/position"). The odd/even shift (#416) then moves the text area of odd pages right and of
+/// even pages left by the same amount, so the margins of a page can come out negative.
 /// </summary>
 public static class PrintMargins
 {
@@ -27,13 +48,15 @@ public static class PrintMargins
     public const string SettingKey = "margin";
 
     private const string GutterKey = "gutter";
+    private const string GutterPositionKey = "gutterPosition";
     private const string BindingKey = "binding";
     private const string OddEvenShiftKey = "oddEven";
     private const string RightBinding = "right";
+    private const string TopPosition = "top";
     private const long MicrometersPerMillimeter = 1_000;
 
     /// <summary>The settings read here, by key.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, BindingKey, OddEvenShiftKey ];
+    public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, GutterPositionKey, BindingKey, OddEvenShiftKey ];
 
     /// <summary>The prefix of a margin value that states its own edges rather than naming a preset (#416).</summary>
     public const string CustomPrefix = "custom:";
@@ -51,6 +74,12 @@ public static class PrintMargins
     /// of Word's margin gallery; office-2003 is its "Office 2003 Default" (1 in top and bottom, 1.25 in sides) and
     /// word-mirrored its "Mirrored" (1 in top, bottom and outside, 1.25 in inside). The metric presets are symmetric at
     /// the millimeters they name. The book presets are BookProof's own binding-oriented text blocks.
+    /// classical-ninths is the construction of J. A. van de Graaf that Jan Tschichold made known: one ninth of the page's
+    /// width inside and two ninths outside, one ninth of its height at the top and two ninths at the bottom, so the text area
+    /// has the proportions of the page ("Canons of page construction", Wikipedia, read 2026-12-22, which also says that its
+    /// use by early printers is a reconstruction). thesis-bound is what graduate schools ask of a bound thesis, such as the
+    /// University of Missouri ("Body Format for Thesis or Dissertation", read 2026-12-22): 1.5 in at the left, 1 in on the
+    /// other sides. A manuscript of 1 in on every side is the normal preset.
     /// </summary>
     public static ImmutableArray<PrintMarginPreset> All { get; } =
     [
@@ -69,6 +98,11 @@ public static class PrintMargins
         new( "mirrored-book", 18_000, 16_000, 22_000, 23_000, true ),
         new( "book-compact", 12_000, 12_000, 16_000, 18_000, true ),
         new( "book-generous", 24_000, 22_000, 30_000, 30_000, true ),
+        new( "classical-ninths", 1, 2, 2, 1, true )
+        {
+            PageParts = 9
+        },
+        new( "thesis-bound", 25_400, 25_400, 25_400, 38_100, false ),
         new( "borderless", 0, 0, 0, 0, false )
     ];
 
@@ -121,14 +155,22 @@ public static class PrintMargins
     /// <summary>The preset the <c>margin</c> setting has by default.</summary>
     public static PrintMarginPreset Default { get; } = Find( PrintSettingRegistry.Find( SettingKey )!.Default.Text )!;
 
+    /// <summary>The strip along the top of every page that a binding there takes, in micrometers; zero for a book bound at its side.</summary>
+    public static long TopGutter( PrintProfile profile ) => PrintProfiles.Value( profile, GutterPositionKey ).Text == TopPosition ? Micrometers( profile, GutterKey ) : 0;
+
     /// <summary>
     /// The margins of an odd page (the first page and every second one after it) or of an even page, with the profile's
     /// gutter, binding edge and odd/even shift. Issue #416 (V17 oddEven: "Positive values move odd pages right and even pages
     /// left"): the shift is added to the left margin of an odd page and taken from its right one, and the reverse on an even page.
     /// </summary>
+    /// <param name="preset">The margins as lengths: a proportional preset must be resolved on its page first.</param>
+    /// <param name="profile">The profile whose gutter, binding edge and shift apply.</param>
+    /// <param name="oddPage">Whether the page is an odd one.</param>
     public static PrintPageMargins ForPage( PrintMarginPreset preset, PrintProfile profile, bool oddPage )
     {
-        var gutter = Micrometers( profile, GutterKey );
+        ArgumentOutOfRangeException.ThrowIfNotEqual( preset.PageParts, 0 );
+        var top = preset.Top + TopGutter( profile );
+        var gutter = Micrometers( profile, GutterKey ) - TopGutter( profile );
         var shift = oddPage ? Micrometers( profile, OddEvenShiftKey ) : - Micrometers( profile, OddEvenShiftKey );
         var boundRight = BoundRight( profile );
 
@@ -137,8 +179,8 @@ public static class PrintMargins
         var ( left, right ) = swapped ? ( preset.Right, preset.Left ) : ( preset.Left, preset.Right );
         var gutterOnLeft = preset.Mirrored ? oddPage != boundRight : !boundRight;
         return gutterOnLeft
-            ? new( preset.Top, right - shift, preset.Bottom, left + gutter + shift )
-            : new( preset.Top, right + gutter - shift, preset.Bottom, left + shift );
+            ? new( top, right - shift, preset.Bottom, left + gutter + shift )
+            : new( top, right + gutter - shift, preset.Bottom, left + shift );
     }
 
     private static long Micrometers( PrintProfile profile, string key ) =>

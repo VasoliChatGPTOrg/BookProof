@@ -72,6 +72,9 @@
   <data name="PrintChoiceBeginning" xml:space="preserve">
     <value>Beginning</value>
   </data>
+  <data name="PrintChoiceBindingEdge" xml:space="preserve">
+    <value>At the binding edge</value>
+  </data>
   <data name="PrintChoiceBookTitle" xml:space="preserve">
     <value>Book title</value>
   </data>
@@ -254,6 +257,9 @@
   </data>
   <data name="PrintChoiceSourceExisting" xml:space="preserve">
     <value>Source / existing</value>
+  </data>
+  <data name="PrintChoiceTop" xml:space="preserve">
+    <value>At the top</value>
   </data>
   <data name="PrintChoiceTrace" xml:space="preserve">
     <value>Trace</value>
@@ -732,11 +738,17 @@
   <data name="PrintMarginBottom" xml:space="preserve">
     <value>Bottom</value>
   </data>
+  <data name="PrintMarginClassicalNinths" xml:space="preserve">
+    <value>Classical ninths</value>
+  </data>
   <data name="PrintMarginCustom" xml:space="preserve">
     <value>Custom</value>
   </data>
   <data name="PrintMarginCustomCommand" xml:space="preserve">
     <value>Custom margins…</value>
+  </data>
+  <data name="PrintMarginEdgeLimit" xml:space="preserve">
+    <value>Custom margins are at most {0:0.###} {1} wide. Choose another preset to edit its edges.</value>
   </data>
   <data name="PrintMarginEdges" xml:space="preserve">
     <value>Top {0:0.###} · right {1:0.###} · bottom {2:0.###} · left {3:0.###} {4}</value>
@@ -746,6 +758,9 @@
   </data>
   <data name="PrintMarginEdgesInOrder" xml:space="preserve">
     <value>{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginEdgesInParts" xml:space="preserve">
+    <value>Top {0}/{4} · outside {1}/{4} · bottom {2}/{4} · inside {3}/{4} of the page</value>
   </data>
   <data name="PrintMarginEdgesMirrored" xml:space="preserve">
     <value>Top {0:0.###} · outside {1:0.###} · bottom {2:0.###} · inside {3:0.###} {4}</value>
@@ -786,11 +801,17 @@
   <data name="PrintMarginOutside" xml:space="preserve">
     <value>Outside</value>
   </data>
+  <data name="PrintMarginPartsInOrder" xml:space="preserve">
+    <value>{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} of the page</value>
+  </data>
   <data name="PrintMarginPresets" xml:space="preserve">
     <value>Margin presets</value>
   </data>
   <data name="PrintMarginRight" xml:space="preserve">
     <value>Right</value>
+  </data>
+  <data name="PrintMarginThesisBound" xml:space="preserve">
+    <value>Thesis · bound</value>
   </data>
   <data name="PrintMarginTop" xml:space="preserve">
     <value>Top</value>
@@ -1158,6 +1179,12 @@
   <data name="PrintSettingGutter" xml:space="preserve">
     <value>Binding gutter</value>
   </data>
+  <data name="PrintSettingGutterPosition" xml:space="preserve">
+    <value>Gutter position</value>
+  </data>
+  <data name="PrintSettingGutterPositionHelp" xml:space="preserve">
+    <value>At the top adds the binding gutter to the top margin of every page, for a book or pad bound along its upper edge.</value>
+  </data>
   <data name="PrintSettingHardMargin" xml:space="preserve">
     <value>Printer hard margin</value>
   </data>
@@ -1231,7 +1258,7 @@
     <value>Margin preset</value>
   </data>
   <data name="PrintSettingMarginHelp" xml:space="preserve">
-    <value>Presets are conventions, not paper standards. Editing an edge makes the margins custom. The binding gutter is added to the inside edge.</value>
+    <value>Presets are conventions, not paper standards. Editing an edge makes the margins custom. The binding gutter is added to the inside edge, or to the top one where its position says so.</value>
   </data>
   <data name="PrintSettingMetaAuthor" xml:space="preserve">
     <value>Author override</value>

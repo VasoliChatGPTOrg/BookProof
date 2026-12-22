@@ -42,7 +42,8 @@ public sealed partial class MarginSketch : Control
     public ImmutableArray<( Rect Page, Rect Text )> Pages()
     {
         var page = _page();
-        var count = _margins.Mirrored ? FacingPages : 1;
+        var margins = _margins.On( page.WidthMicrometers, page.HeightMicrometers );
+        var count = margins.Mirrored ? FacingPages : 1;
         var scale = Math.Min( Width / ( count * page.WidthMicrometers ), Height / page.HeightMicrometers );
         var ( width, height ) = ( page.WidthMicrometers * scale, page.HeightMicrometers * scale );
         var ( left, top ) = ( ( Width - count * width ) / 2, ( Height - height ) / 2 );
@@ -51,13 +52,13 @@ public sealed partial class MarginSketch : Control
         ( Rect Page, Rect Text ) Drawn( int index )
         {
             // The facing page on the left is an even one, whose outside edge is on its left.
-            var even = _margins.Mirrored && index == 0;
-            var ( leftEdge, rightEdge ) = even ? ( _margins.Right, _margins.Left ) : ( _margins.Left, _margins.Right );
+            var even = margins.Mirrored && index == 0;
+            var ( leftEdge, rightEdge ) = even ? ( margins.Right, margins.Left ) : ( margins.Left, margins.Right );
             var box = new Rect( left + index * width, top, width, height );
             var text = new Rect( box.X + leftEdge * scale,
-                box.Y + _margins.Top * scale,
+                box.Y + margins.Top * scale,
                 Math.Max( width - ( leftEdge + rightEdge ) * scale, 0 ),
-                Math.Max( height - ( _margins.Top + _margins.Bottom ) * scale, 0 ) );
+                Math.Max( height - ( margins.Top + margins.Bottom ) * scale, 0 ) );
             return ( box, text );
         }
     }

@@ -400,7 +400,7 @@ spacing mode…" and "…lists the print-only CSS and property name problems…"
 ### Print settings inspector
 
 The Inspector's Print tab (`InspectorTab.Print`, `Shell/Panels/Print/PrintSettingsPanel`) lists the settings of the
-Core registry (the 138 of the V17 reference, the footnote numbering and the notes heading of #594, the index heading of #595, the settings #596 and #597 added and the page size on the sheet of #419) by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
+Core registry (the 138 of the V17 reference, the footnote numbering and the notes heading of #594, the index heading of #595, the settings #596 and #597 added, the page size on the sheet of #419 and the gutter position of #416) by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
 searches labels, help, category names and keys, filters to settings that differ from their default, says for each
 field whether it is inherited, stated or changed, and resets one field or the listed category. It follows the print
 ribbon that is opened (Page Layout: page setup; Typography: fonts, paragraphs, CSS; Preparation: normalization,
@@ -447,7 +447,8 @@ custom size in the profile's unit, stored portrait in whole micrometers. The inp
 the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
 device-sized document, and never changes the sheet or the image resolution. The margins are chosen in a margin picker
 ([#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416)): it lists the presets with a sketch of the profile's
-page, and its four edges are typed in the profile's unit. An edited edge states `custom:` margins, or the preset that has
+page, among them the classical ninths, which are proportions of that page, and its four edges are typed in the profile's
+unit. An edited edge states `custom:` margins, or the preset that has
 exactly those edges, and the edges left alone keep their whole micrometers. Text closer to the edge of the page than the
 printer can print is a warning of the preview and of the preflight of the pages. The text rule editor can reorder literal
 and regex rules, scope them to documents, and preview exact changes with accept and reject controls. Apply commits accepted changes
@@ -506,7 +507,7 @@ The settings behind the print ribbons and the inspector are one typed model in `
 
 | Concern | Owner | Status |
 | --- | --- | --- |
-| The 138 settings of the V17 reference, with `footnoteNumbering` and `footnoteTitle` (#594), `indexTitle` (#595) and `sheetScale` (#419), in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
+| The 138 settings of the V17 reference, with `footnoteNumbering` and `footnoteTitle` (#594), `indexTitle` (#595), `sheetScale` (#419) and `gutterPosition` (#416), in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
 | A profile states only what it is told; an explicit zero or empty text is stated, an absent setting inherits; values outside a setting's kind, range, choices or length are refused | `PrintProfile`, `PrintProfiles` | Implemented |
 | Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )`, `PrintRibbons.Of( group )` | Implemented; the print ribbons are built from it (#442) |
 | Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |

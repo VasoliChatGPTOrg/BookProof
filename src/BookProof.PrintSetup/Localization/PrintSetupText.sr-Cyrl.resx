@@ -73,6 +73,9 @@
   <data name="PrintChoiceBeginning" xml:space="preserve">
     <value>На почетку</value>
   </data>
+  <data name="PrintChoiceBindingEdge" xml:space="preserve">
+    <value>Уз повез</value>
+  </data>
   <data name="PrintChoiceBookTitle" xml:space="preserve">
     <value>Наслов књиге</value>
   </data>
@@ -255,6 +258,9 @@
   </data>
   <data name="PrintChoiceSourceExisting" xml:space="preserve">
     <value>Изворне / постојеће</value>
+  </data>
+  <data name="PrintChoiceTop" xml:space="preserve">
+    <value>На врху</value>
   </data>
   <data name="PrintChoiceTrace" xml:space="preserve">
     <value>Праћење</value>
@@ -733,11 +739,17 @@
   <data name="PrintMarginBottom" xml:space="preserve">
     <value>Доле</value>
   </data>
+  <data name="PrintMarginClassicalNinths" xml:space="preserve">
+    <value>Класичне деветине</value>
+  </data>
   <data name="PrintMarginCustom" xml:space="preserve">
     <value>Сопствене</value>
   </data>
   <data name="PrintMarginCustomCommand" xml:space="preserve">
     <value>Сопствене маргине…</value>
+  </data>
+  <data name="PrintMarginEdgeLimit" xml:space="preserve">
+    <value>Сопствене маргине широке су највише {0:0.###} {1}. Изаберите други шаблон да бисте мењали његове ивице.</value>
   </data>
   <data name="PrintMarginEdges" xml:space="preserve">
     <value>Горе {0:0.###} · десно {1:0.###} · доле {2:0.###} · лево {3:0.###} {4}</value>
@@ -747,6 +759,9 @@
   </data>
   <data name="PrintMarginEdgesInOrder" xml:space="preserve">
     <value>{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}</value>
+  </data>
+  <data name="PrintMarginEdgesInParts" xml:space="preserve">
+    <value>Горе {0}/{4} · споља {1}/{4} · доле {2}/{4} · унутра {3}/{4} стране</value>
   </data>
   <data name="PrintMarginEdgesMirrored" xml:space="preserve">
     <value>Горе {0:0.###} · споља {1:0.###} · доле {2:0.###} · унутра {3:0.###} {4}</value>
@@ -787,11 +802,17 @@
   <data name="PrintMarginOutside" xml:space="preserve">
     <value>Споља</value>
   </data>
+  <data name="PrintMarginPartsInOrder" xml:space="preserve">
+    <value>{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} стране</value>
+  </data>
   <data name="PrintMarginPresets" xml:space="preserve">
     <value>Шаблони маргина</value>
   </data>
   <data name="PrintMarginRight" xml:space="preserve">
     <value>Десно</value>
+  </data>
+  <data name="PrintMarginThesisBound" xml:space="preserve">
+    <value>Теза · повезана</value>
   </data>
   <data name="PrintMarginTop" xml:space="preserve">
     <value>Горе</value>
@@ -1159,6 +1180,12 @@
   <data name="PrintSettingGutter" xml:space="preserve">
     <value>Маргина повеза</value>
   </data>
+  <data name="PrintSettingGutterPosition" xml:space="preserve">
+    <value>Положај маргине повеза</value>
+  </data>
+  <data name="PrintSettingGutterPositionHelp" xml:space="preserve">
+    <value>На врху додаје маргину повеза горњој маргини сваке стране, за књигу или блок повезан уз горњу ивицу.</value>
+  </data>
   <data name="PrintSettingHardMargin" xml:space="preserve">
     <value>Нештампајућа маргина штампача</value>
   </data>
@@ -1232,7 +1259,7 @@
     <value>Шаблон маргина</value>
   </data>
   <data name="PrintSettingMarginHelp" xml:space="preserve">
-    <value>Шаблони су конвенције, а не стандарди папира. Измена ивице прави сопствене маргине. Маргина повеза додаје се унутрашњој ивици.</value>
+    <value>Шаблони су конвенције, а не стандарди папира. Измена ивице прави сопствене маргине. Маргина повеза додаје се унутрашњој ивици, или горњој ако је тако задат њен положај.</value>
   </data>
   <data name="PrintSettingMetaAuthor" xml:space="preserve">
     <value>Замена аутора</value>

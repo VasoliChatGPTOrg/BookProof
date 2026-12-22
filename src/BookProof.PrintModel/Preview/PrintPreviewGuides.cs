@@ -76,7 +76,8 @@ public static class PrintPreviewGuides
     public static PrintPageGuides ForPage( PrintProfile profile, int pageIndex, long pageWidthMicrometers, long pageHeightMicrometers )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        var margins = PrintMargins.ForPage( PrintMargins.Preset( profile ) ?? PrintMargins.Default, profile, pageIndex % 2 == 0 );
+        var preset = ( PrintMargins.Preset( profile ) ?? PrintMargins.Default ).On( pageWidthMicrometers, pageHeightMicrometers );
+        var margins = PrintMargins.ForPage( preset, profile, pageIndex % 2 == 0 );
         var sheet = PrintImpositionSettings.Read( profile );
         var bleed = sheet.BleedMicrometers;
         var trim = new PrintBox( 0, 0, pageWidthMicrometers, pageHeightMicrometers );

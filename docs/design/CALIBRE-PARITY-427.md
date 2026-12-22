@@ -15,7 +15,7 @@ option lives in BookProof; it does not claim that a setting reproduces Calibre's
   - `calibre/ebooks/conversion/plugins/pdf_output.py`: PDF output;
   - `calibre/ebooks/conversion/plugins/epub_input.py`: EPUB input. It declares no options of its own; it only
     recommends `page_breaks_before = /` at medium priority.
-- **BookProof** print settings registry `src/BookProof.PrintModel/PrintSettings.json` (150 settings) and its ribbon
+- **BookProof** print settings registry `src/BookProof.PrintModel/PrintSettings.json` (151 settings) and its ribbon
   commands in `src/BookProof.PrintModel/PrintRibbons.cs`, as of 22 December 2026. Every setting is also reachable by
   its key in the searchable print settings inspector, so a setting without a ribbon command is not hidden.
 - The "Line" column is the line of the option's `OptionRecommendation` in the Calibre 9.19.0 file of its section.
@@ -171,7 +171,7 @@ owns them. No Calibre EPUB→PDF option maps to them.
 These settings have no counterpart among Calibre's EPUB→PDF options. They come from the physical-book, print and
 accessibility requirements of #415–#419, #589–#597 and #688.
 
-- **Page setup:** `orientation`, `binding`, `columns`, `columnGap`.
+- **Page setup:** `orientation`, `gutterPosition`, `binding`, `columns`, `columnGap`.
 - **Fonts and paragraphs:** `font` (body family), `fontLigatures`, `leading`, `spaceBefore`, `spaceAfter`,
   `longWords`, `widows`, `orphans`, `keepNext`, `keepTogether`, `sourceCss`.
 - **Contents and index:** `pdfOutline` (Calibre always writes an outline), `printIndex`, `indexTitle`.

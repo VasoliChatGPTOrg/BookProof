@@ -3,6 +3,7 @@
   {"key": "orientation", "category": "PageSetup", "kind": "Choice", "default": "portrait", "choices": ["portrait", "landscape"], "documentCanSupply": true},
   {"key": "margin", "category": "PageSetup", "kind": "Margins", "default": "mirrored-book", "documentCanSupply": true, "yieldsToDocumentWhen": "docMargins", "help": true},
   {"key": "gutter", "category": "PageSetup", "kind": "Number", "default": 4, "minimum": 0, "maximum": 50, "step": 0.5, "unit": "mm"},
+  {"key": "gutterPosition", "category": "PageSetup", "kind": "Choice", "default": "binding-edge", "choices": ["binding-edge", "top"], "help": true},
   {"key": "binding", "category": "PageSetup", "kind": "Choice", "default": "left", "choices": ["left", "right"]},
   {"key": "columns", "category": "PageSetup", "kind": "Number", "default": 1, "minimum": 1, "maximum": 3, "step": 1, "documentCanSupply": true},
   {"key": "columnGap", "category": "PageSetup", "kind": "Number", "default": 3.175, "minimum": 0, "maximum": 25, "step": 0.25, "unit": "mm", "documentCanSupply": true},

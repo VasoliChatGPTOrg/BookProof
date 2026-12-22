@@ -13,13 +13,14 @@ public sealed partial class PrintModelSuite
     // ("user-defined signatures, N-up beyond two", "offsets/calibration") adds gridColumns, gridRows, signaturePages and
     // the four printer offsets frontOffsetX, frontOffsetY, backOffsetX and backOffsetY, which imposition reads. Issue #595
     // open point "heading for an index without a section of its own" (owner decision 2026-12-09) adds indexTitle. Issue #419
-    // ("actual size/fit policy") adds sheetScale, so the registry holds 150 settings where it held 149.
+    // ("actual size/fit policy") adds sheetScale, so the registry holds 150 settings where it held 149; #416 ("gutter
+    // value/position") adds gutterPosition, the 151st.
     [ Fact( DisplayName = "The print setting registry lists every V17 setting once with a default it accepts itself" ) ]
     public void RegistersAllSettings()
     {
         var all = PrintSettingRegistry.All;
-        Assert.True( all.Length == 150
-            && all.Select( definition => definition.Key ).Distinct( StringComparer.Ordinal ).Count() == all.Length, "The registry does not hold the 150 distinct settings" );
+        Assert.True( all.Length == 151
+            && all.Select( definition => definition.Key ).Distinct( StringComparer.Ordinal ).Count() == all.Length, "The registry does not hold the 151 distinct settings" );
         Assert.True( all.All( definition => definition.Accepts( definition.Default ) ),
             "A default is refused by its own setting: " + string.Join( ", ", all.Where( definition => !definition.Accepts( definition.Default ) ).Select( definition => definition.Key ) ) );
         Assert.True( Enum.GetValues<PrintSettingCategory>().Where( category => category != PrintSettingCategory.TransformRules ).All( category => PrintSettingRegistry.In( category ).Any() )

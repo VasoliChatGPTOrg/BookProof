@@ -15,6 +15,9 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     private const string DocumentMarginsKey = "docMargins";
     private const double PointsPerInch = 72;
 
+    /// <summary>The part of every top margin that a binding along the top takes (#416), where no running text can stand.</summary>
+    public long TopGutterMicrometers { get; init; }
+
     /// <summary>The named page of the replacement cover (#593), which always has the profile's margins of a right-hand page.</summary>
     private const string CoverPageName = "bookproof-cover";
 
@@ -24,12 +27,15 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     internal static PrintPageStyle Resolve( PrintProfile profile, PrintAuthorStyle author, ImmutableArray<PrintFinding>.Builder findings )
     {
         var trim = PrintPageSizes.Trim( profile, author );
-        var preset = PrintMargins.Preset( profile ) ?? DefaultPreset( profile, findings );
+        var preset = ( PrintMargins.Preset( profile ) ?? DefaultPreset( profile, findings ) ).On( trim.WidthMicrometers, trim.HeightMicrometers );
         return new( Points( trim.WidthMicrometers ),
             Points( trim.HeightMicrometers ),
             WithinTrim( PrintMargins.ForPage( preset, profile, true ), findings ),
             WithinTrim( PrintMargins.ForPage( preset, profile, false ), findings ),
-            PrintProfiles.Value( profile, DocumentMarginsKey ).Flag );
+            PrintProfiles.Value( profile, DocumentMarginsKey ).Flag )
+        {
+            TopGutterMicrometers = PrintMargins.TopGutter( profile )
+        };
     }
 
     /// <summary>

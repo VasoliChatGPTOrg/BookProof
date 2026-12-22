@@ -26,12 +26,15 @@ public sealed class MarginPickerTests
         Application.Current!.Styles.Add( new PrintSetupModule().CreateStyles() );
     }
 
-    /// <summary>The settings inspector of an A5 profile with these margins, measured in this unit.</summary>
-    private static PrintSettingsPanel Inspector( string margins, string unit = "mm" )
+    /// <summary>The settings inspector of a profile with these margins on this paper, measured in this unit.</summary>
+    private static PrintSettingsPanel Inspector( string margins, string unit = "mm", string paper = "A5" )
     {
         LoadPrintStyles();
         PrintSettingsPanel panel = new( new NameScope(), new Favorites() );
-        panel.Show( PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Create( "novel", "Novel" ), "unit", PrintSettingValue.Of( unit ) ), "margin", PrintSettingValue.Of( margins ) ) );
+        var profile = PrintProfiles.Create( "novel", "Novel" );
+        profile = PrintProfiles.Set( profile, "unit", PrintSettingValue.Of( unit ) );
+        profile = PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( paper ) );
+        panel.Show( PrintProfiles.Set( profile, "margin", PrintSettingValue.Of( margins ) ) );
         return panel;
     }
 
@@ -122,6 +125,50 @@ public sealed class MarginPickerTests
         Assert.False( panel.UndoChange() );
     }
 
+    // #416: "Include proportional/classical book design presets only with documented formula and clear names"; "exact
+    // values"; "make user presets editable". The name of the ninths comes with the parts of the page they are, and the fields
+    // show the lengths of those parts on the page as it is now. Another paper changes the lengths and not the setting; an
+    // edited edge states the lengths, and the lengths of the ninths state the ninths again.
+    [ AvaloniaFact( DisplayName = "Proportional margins show their lengths on the profile's page, follow another paper without being restated and become custom lengths once an edge is edited" ) ]
+    public void FollowsPage()
+    {
+        var panel = Inspector( "classical-ninths" );
+        Assert.Equal( "Classical ninths · Top 1/9 · outside 2/9 · bottom 2/9 · inside 1/9 of the page", PrintSettingText.Margins( PrintMargins.Find( "classical-ninths" )!, PaperUnit.Millimeter ) );
+        Assert.Equal( ( 23.333m, 32.888m, 46.666m, 16.444m ), Edges() );
+        Assert.True( Picker( panel ).Mirrored.IsChecked );
+
+        var papers = panel.PaperPickerOf( "paper" )!.Formats;
+        papers.SelectedItem = papers.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "A4" );
+        Assert.Equal( ( 33m, 46.666m, 66m, 23.333m ), Edges() );
+        Assert.Equal( "classical-ninths", Stated( panel ) );
+
+        Picker( panel ).Top.Value = 30;
+        Assert.Equal( "custom:30000,46666,66000,23333,mirrored", Stated( panel ) );
+        Picker( panel ).Top.Value = 33;
+        Assert.Equal( "classical-ninths", Stated( panel ) );
+        return;
+
+        ( decimal? Top, decimal? Right, decimal? Bottom, decimal? Left ) Edges() => ( Picker( panel ).Top.Value, Picker( panel ).Right.Value, Picker( panel ).Bottom.Value, Picker( panel ).Left.Value );
+    }
+
+    // #416: "large/small formats"; "show meaningful warnings, no silent clamping". Two ninths of an A0 sheet are wider than
+    // custom margins may be, so an edited edge could not be stated. The fields then show the lengths and take no edit, the
+    // line below them says why, and the presets stay available; on a page where the edges can be stated they open again.
+    [ AvaloniaFact( DisplayName = "Margins wider than custom ones may be are shown but not edited, with the reason below them, until another preset or page makes them editable" ) ]
+    public void ExplainsEdgeLimit()
+    {
+        var panel = Inspector( "classical-ninths", paper: "A0" );
+        Assert.Equal( 264.222m, Picker( panel ).Bottom.Value );
+        Assert.Equal( "Custom margins are at most 200 mm wide. Choose another preset to edit its edges.", Picker( panel ).Limit );
+        Assert.False( Picker( panel ).Top.IsEffectivelyEnabled || Picker( panel ).Mirrored.IsEffectivelyEnabled );
+        Assert.False( panel.UndoChange() );
+
+        Pick( panel, "wide" );
+        Assert.Null( Picker( panel ).Limit );
+        Assert.True( Picker( panel ).Top.IsEffectivelyEnabled && Picker( panel ).Mirrored.IsEffectivelyEnabled );
+        Assert.Equal( "wide", Stated( panel ) );
+    }
+
     // #416: "compact Margins dropdown with common named presets, visual diagrams, exact values, current selection and
     // More/Custom"; "Change updates preview"; "undo or revert profile". The ribbon button opens the presets for the profile as
     // it stands, one click is one undoable edit of the inspector's profile, and the last row is the host's own command
@@ -205,6 +252,9 @@ public sealed class MarginPickerTests
         Assert.Equal( 23.0 / 148, ( evenPage.Right - evenText.Right ) / evenPage.Width, 0.001 );
         Assert.Equal( 23.0 / 148, ( oddText.Left - oddPage.Left ) / oddPage.Width, 0.001 );
         Assert.Equal( 16.0 / 148, ( oddPage.Right - oddText.Right ) / oddPage.Width, 0.001 );
+        var ( ninthsPage, ninthsText ) = Pages( "classical-ninths" )[ 1 ];
+        Assert.Equal( 1.0 / 9, ( ninthsText.Left - ninthsPage.Left ) / ninthsPage.Width, 0.001 );
+        Assert.Equal( 2.0 / 9, ( ninthsPage.Bottom - ninthsText.Bottom ) / ninthsPage.Height, 0.001 );
         return;
 
         ImmutableArray<( Rect Page, Rect Text )> Pages( string value ) =>

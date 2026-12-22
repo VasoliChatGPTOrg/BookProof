@@ -440,6 +440,15 @@ public sealed class PrintSettingsPanel
                 ShowState( listed );
             }
 
+            if ( PrintPageSizes.SettingKeys.Contains( definition.Key ) )
+            {
+                // Proportional margins keep their value on another page and have other lengths there (#416).
+                foreach ( var margins in _marginPickers.Values )
+                {
+                    margins.Show();
+                }
+            }
+
             ShowStatus();
         }
 

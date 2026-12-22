@@ -224,17 +224,27 @@ public static class PrintSettingText
         "mirrored-book" => PrintSetupText.PrintMarginMirroredBook,
         "book-compact" => PrintSetupText.PrintMarginBookCompact,
         "book-generous" => PrintSetupText.PrintMarginBookGenerous,
+        "classical-ninths" => PrintSetupText.PrintMarginClassicalNinths,
+        "thesis-bound" => PrintSetupText.PrintMarginThesisBound,
         "borderless" => PrintSetupText.PrintMarginBorderless,
         _ when margins.Id.StartsWith( MetricMargins, StringComparison.Ordinal ) => ControlsText.Format( PrintSetupText.PrintMarginMetric, margins.Id[ MetricMargins.Length .. ] ),
         _ => PrintSetupText.PrintMarginCustom
     };
 
-    /// <summary>The exact edges of margins in <paramref name="unit"/> (#416: "exact values"): inside and outside where they mirror, one length where all are equal.</summary>
-    public static string MarginEdges( PrintMarginPreset margins, PaperUnit unit ) =>
-        Edges( margins, unit, margins.Mirrored ? PrintSetupText.PrintMarginEdgesMirrored : PrintSetupText.PrintMarginEdges );
+    /// <summary>
+    /// The exact edges of margins in <paramref name="unit"/> (#416: "exact values"): inside and outside where they mirror, one
+    /// length where all are equal, and the parts of the page of a proportional preset, which has no length of its own.
+    /// </summary>
+    public static string MarginEdges( PrintMarginPreset margins, PaperUnit unit ) => margins.PageParts > 0
+        ? Parts( margins, PrintSetupText.PrintMarginEdgesInParts )
+        : Edges( margins, unit, margins.Mirrored ? PrintSetupText.PrintMarginEdgesMirrored : PrintSetupText.PrintMarginEdges );
 
     /// <summary>The same edges without their names, in the order top, right or outside, bottom, left or inside, as the V17 margin menu lists its presets.</summary>
-    public static string MarginEdgesInOrder( PrintMarginPreset margins, PaperUnit unit ) => Edges( margins, unit, PrintSetupText.PrintMarginEdgesInOrder );
+    public static string MarginEdgesInOrder( PrintMarginPreset margins, PaperUnit unit ) => margins.PageParts > 0
+        ? Parts( margins, PrintSetupText.PrintMarginPartsInOrder )
+        : Edges( margins, unit, PrintSetupText.PrintMarginEdgesInOrder );
+
+    private static string Parts( PrintMarginPreset margins, string format ) => ControlsText.Format( format, margins.Top, margins.Right, margins.Bottom, margins.Left, margins.PageParts );
 
     private static string Edges( PrintMarginPreset margins, PaperUnit unit, string format )
     {
