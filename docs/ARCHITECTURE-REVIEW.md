@@ -65,6 +65,12 @@ its field whether a replacement of the session resets it or why it is kept. The
 finds the fields itself, refuses one without a policy and follows each stated
 reset from the replacement to the cancellation (#634).
 
+An owner that a window feature creates on first use ends with the window. The
+property that creates it adds it to the window's
+[owned resources](../src/BookProof.Modules/OwnedResources.cs), which release the
+latest one first (#581). CA2213 keeps the declared fields complete. It does not
+see what a property creates for itself, so the lifecycle check covers those.
+
 ## Measurements
 
 | Application metric | Original `9c505b3` | Baseline `5c2a070` | Verified `cc2f257` |

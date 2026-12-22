@@ -2,9 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private PdfPagePresenter? _pdfPages;
-
-    private PdfPagePresenter PdfPages => _pdfPages ??= new( new PdfPageHost( this ) );
+    private PdfPagePresenter PdfPages => field ??= _owned.Add( new PdfPagePresenter( new PdfPageHost( this ) ) );
 
     internal Task PdfRenderTask => PdfPages.PdfRenderTask;
 

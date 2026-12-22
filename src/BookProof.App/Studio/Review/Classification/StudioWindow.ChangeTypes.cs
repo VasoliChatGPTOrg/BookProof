@@ -2,12 +2,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ChangeTypeAnalysis? _changeTypes;
+    private ChangeTypeAnalysis ChangeTypes => field ??= _owned.Add( new ChangeTypeAnalysis( () => Session, () => LiveComparison, () => _closed,
+        report => Dialogs.ComparisonDetailsAsync( this, report ), OpenAnalyzedSourceAsync ) );
 
-    private Task ShowChangeTypesAsync()
-    {
-        _changeTypes ??= new( () => Session, () => LiveComparison, () => _closed,
-            report => Dialogs.ComparisonDetailsAsync( this, report ), OpenAnalyzedSourceAsync );
-        return _changeTypes.ShowAsync( GlobalStatus );
-    }
+    private Task ShowChangeTypesAsync() => ChangeTypes.ShowAsync( GlobalStatus );
 }

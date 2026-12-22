@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         public SuppressionScope Restoring => Window._restoringLocations;
 
         public bool ScrollBlocked => Window._capturingWorkspaceReading.Suppressed || Window._closed || Window.FileWriteInProgress || Window.PdfFocused ||
-            !Window.SelectedChangeTask.IsCompleted && Window._changeNavigator?.IsRunning == true;
+            !Window.SelectedChangeTask.IsCompleted && Window.ChangeNavigation.IsRunning;
 
         public ( int Anchor, int Active ) Capture( TextEditor editor )
         {

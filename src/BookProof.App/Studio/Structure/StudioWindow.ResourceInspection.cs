@@ -3,9 +3,8 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private ExplorerResource? _inspectedResource;
-    private ResourcePreviewPresenter? _resourcePreview;
 
-    private ResourcePreviewPresenter PreviewPresenter => _resourcePreview ??= new( _inspector.ResourcePreview, _inspector.ResourceStatus );
+    private ResourcePreviewPresenter PreviewPresenter => field ??= _owned.Add( new ResourcePreviewPresenter( _inspector.ResourcePreview, _inspector.ResourceStatus ) );
 
     private void RegisterResourceCommands()
     {
@@ -67,7 +66,7 @@ public sealed partial class StudioWindow
     private void ClearResourceInspection()
     {
         _inspectedResource = null;
-        _resourcePreview?.Clear();
+        PreviewPresenter.Clear();
         _inspector.Resource.IsVisible = false;
         _inspector.StructurePanel.IsVisible = true;
     }

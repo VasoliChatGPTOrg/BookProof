@@ -25,6 +25,27 @@ public sealed class DockWorkspace : DockLayout<FloatingToolWindow>
         owner.Closed += ( _, _ ) => CloseFloatingTools();
     }
 
+    /// <summary>
+    /// Reads the monitors at an interval until the owner closes, since not every platform tells when one is removed, moved or rescaled,
+    /// and reports that the floating tools were kept reachable on others than before.
+    /// </summary>
+    internal void WatchMonitors( TimeSpan interval, Action moved )
+    {
+        DispatcherTimer watch = new()
+        {
+            Interval = interval
+        };
+        watch.Tick += ( _, _ ) =>
+        {
+            if ( FollowMonitors( () => FloatingWindowPlacement.WorkAreas( _owner ) ) )
+            {
+                moved();
+            }
+        };
+        _owner.Closed += ( _, _ ) => watch.Stop();
+        watch.Start();
+    }
+
     protected override FloatingToolWindow CreateWindow( string title, Control header, Control content, Func<FloatingToolWindow, bool> canClose )
     {
         FloatingToolWindow window = new( _owner, title, header, content );
