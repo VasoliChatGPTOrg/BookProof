@@ -11,8 +11,8 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite
 {
-    // 206bf6924 and #581. The painter keeps the format of one selection and gives it to another one. It has nothing to give
-    // before the first copy, and applying is a draft edit like any other.
+    // 206bf6924 and #581. The painter keeps the look of one selection and gives it to another one, without its meaning: strong text
+    // gives bold. It has nothing to give before the first copy, and applying is a draft edit like any other.
     [ Fact( DisplayName = "The painter gives the copied format to a later selection" ) ]
     public async Task PaintsCopiedFormat()
     {
@@ -27,11 +27,11 @@ public sealed partial class FormattingSuite
 
         host.Select( "beta" );
         Assert.Null( await router.ExecuteAsync( InlineFormattingCommands.Apply ) );
-        Assert.Contains( "<strong>Alpha</strong> <strong>beta</strong>", host.Buffer.Draft, StringComparison.Ordinal );
+        Assert.Contains( "<p><strong>Alpha</strong> <b>beta</b></p>", host.Buffer.Draft, StringComparison.Ordinal );
         Assert.Equal( [ FormattingText.CopiedFormattingApplied, "status" ], host.Shown() );
-        host.Select( "Alpha" );
+        host.Select( "beta" );
         Assert.Null( await router.ExecuteAsync( InlineFormattingCommands.Clear ) );
-        Assert.Contains( "<p>Alpha <strong>beta</strong></p>", host.Buffer.Draft, StringComparison.Ordinal );
+        Assert.Contains( "<p><strong>Alpha</strong> beta</p>", host.Buffer.Draft, StringComparison.Ordinal );
         Assert.Equal( [ FormattingText.InlineFormattingCleared, "status" ], host.Shown() );
     }
 
@@ -52,11 +52,11 @@ public sealed partial class FormattingSuite
         characters.ShowScripts();
         Assert.Equal( ( false, null ), Superscript() );
 
-        var project = host.Session.Project;
-        project.Profile = project.Profile with
+        var profile = host.Session.Project.Profile;
+        host.Session.ChangeValidationProfile( profile with
         {
-            AllowedElements = project.Profile.AllowedElements.Where( element => element != HtmlTags.Superscript ).ToHashSet()
-        };
+            AllowedElements = profile.AllowedElements.Where( element => element != HtmlTags.Superscript ).ToHashSet()
+        } );
         var refused = await Assert.ThrowsAsync<InvalidDataException>( () => characters.Actions.Toggle( InlineFormattingCommands.Superscript, InlineFormat.Superscript ) );
         Assert.Equal( ValidationErrors.ProfileDisallowsInlineFormatting, refused.Message );
         Assert.False( host.Buffer.Modified );

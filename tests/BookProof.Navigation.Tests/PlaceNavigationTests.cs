@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.Ribbon;
 using Xunit;
 

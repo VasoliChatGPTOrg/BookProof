@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.UI.Dialogs;
 using Xunit;

@@ -3,6 +3,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Shell.Routing;
+using Vipl.BookProof.UI.Controls;
 using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;

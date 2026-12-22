@@ -51,9 +51,9 @@ public sealed partial class EditorSurfacesSuite
         {
             var element = document.Model.Blocks[ index ];
             DesignParagraphTextBox box = new( element, new SelectableTextBlock(), false );
-            ranges.AttachParagraph( box, document, element );
-            // The text box itself needs a running platform, so no key goes further than this.
+            // The text box itself needs a running platform, so no key goes further than this. The handler that was added last runs first.
             box.AddHandler( InputElement.KeyDownEvent, ( _, args ) => ( taken, args.Handled ) = ( args.Handled, true ), RoutingStrategies.Tunnel, true );
+            ranges.AttachParagraph( box, document, element );
             return box;
         }
 
