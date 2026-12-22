@@ -44,16 +44,29 @@ public interface IPreparationReviewHost
 /// <summary>Owns rule editing and the review and application of proposed preparation changes.</summary>
 public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles files )
 {
-    public const string TextRulesCommand = "print-text-rules";
-    public const string AddTextRuleCommand = "print-add-rule";
-    public const string CssRulesCommand = "print-css-rules";
-    public const string HtmlRulesCommand = "print-html-rules";
-    public const string MoveElementsCommand = "print-move-elements";
+    private const string TextRulesCommand = "print-text-rules";
+    private const string AddTextRuleCommand = "print-add-rule";
+    private const string CssRulesCommand = "print-css-rules";
+    private const string HtmlRulesCommand = "print-html-rules";
+    private const string MoveElementsCommand = "print-move-elements";
 
-    public const string NormalizeTextCommand = "print-normalize-text";
-    public const string HeuristicsCommand = "print-heuristics";
-    public const string DetectChaptersCommand = "print-detect-chapters";
-    public const string PageBreakRulesCommand = "print-page-break-rules";
+    private const string NormalizeTextCommand = "print-normalize-text";
+    private const string HeuristicsCommand = "print-heuristics";
+    private const string DetectChaptersCommand = "print-detect-chapters";
+    private const string PageBreakRulesCommand = "print-page-break-rules";
+
+    public void Register<T>( CommandRegistry<T> router, Func<string?> unavailable ) where T : ICommandDeclaration
+    {
+        router.Register( TextRulesCommand, () => OpenRuleEditorAsync( TextRulesCommand, AutomationStageKind.Text ), unavailable );
+        router.Register( AddTextRuleCommand, () => OpenRuleEditorAsync( AddTextRuleCommand, AutomationStageKind.Text ), unavailable );
+        router.Register( CssRulesCommand, () => OpenRuleEditorAsync( CssRulesCommand, AutomationStageKind.Css ), unavailable );
+        router.Register( HtmlRulesCommand, () => OpenRuleEditorAsync( HtmlRulesCommand, AutomationStageKind.Html ), unavailable );
+        router.Register( MoveElementsCommand, MoveElementsAsync, unavailable );
+        router.Register( NormalizeTextCommand, NormalizeTextAsync, unavailable );
+        router.Register( HeuristicsCommand, ReviewHeuristicsAsync, unavailable );
+        router.Register( DetectChaptersCommand, () => ReviewStructureAsync( DetectChaptersCommand ), unavailable );
+        router.Register( PageBreakRulesCommand, () => ReviewStructureAsync( PageBreakRulesCommand ), unavailable );
+    }
 
     private EditingSession Session => host.Session;
 
@@ -87,14 +100,6 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
                 : null
         };
     }
-
-    public Task EditTextAsync() => OpenRuleEditorAsync( TextRulesCommand, AutomationStageKind.Text );
-
-    public Task AddTextRuleAsync() => OpenRuleEditorAsync( AddTextRuleCommand, AutomationStageKind.Text );
-
-    public Task EditCssAsync() => OpenRuleEditorAsync( CssRulesCommand, AutomationStageKind.Css );
-
-    public Task EditHtmlAsync() => OpenRuleEditorAsync( HtmlRulesCommand, AutomationStageKind.Html );
 
     /// <summary>
     /// The project's text transform rules (#585). The editor starts from them and keeps them when the user confirms a review
@@ -277,7 +282,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// and the plan it returns is written as one undoable step only while no document refuses it and every document it changes
     /// still reads as it did.
     /// </summary>
-    public Task MoveElementsAsync() => EditRulesAsync( MoveElementsCommand,
+    private Task MoveElementsAsync() => EditRulesAsync( MoveElementsCommand,
         async ( session, _, _ ) =>
     {
         if ( await host.MoveElementsAsync( new( session.PreviewHtmlMoveAsync ) ) is not { } plan )
@@ -351,7 +356,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// suggests. Its previews read copies of the Revision with its valid drafts and change nothing; the accepted changes are
     /// written as one undoable step only while every document they change still reads as it did in the preview.
     /// </summary>
-    public Task NormalizeTextAsync() => EditRulesAsync( NormalizeTextCommand,
+    private Task NormalizeTextAsync() => EditRulesAsync( NormalizeTextCommand,
         async ( session, _, _ ) =>
     {
         var options = new TextNormalizationOptions( SuggestedNormalization( host.Profile ),
@@ -365,7 +370,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// every rule is off unless the profile switched heuristic processing and the rule on. Its previews change nothing; the
     /// accepted proposals are written as one undoable step only while every document they change still reads as previewed.
     /// </summary>
-    public Task ReviewHeuristicsAsync() => EditRulesAsync( HeuristicsCommand,
+    private Task ReviewHeuristicsAsync() => EditRulesAsync( HeuristicsCommand,
         async ( session, _, _ ) =>
     {
         var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( host.Profile ), session.PreviewOcrHeuristicsAsync );
@@ -380,7 +385,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// print output, so Apply stores the previewed settings in the project's print profile as one step that the inspector's
     /// Undo returns; the book, its drafts, its table of contents and its history are never changed.
     /// </summary>
-    public async Task ReviewStructureAsync( string command )
+    private async Task ReviewStructureAsync( string command )
     {
         if ( host.CommandRefused( command ) )
             return;

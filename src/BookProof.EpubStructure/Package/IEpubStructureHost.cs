@@ -21,6 +21,12 @@ public interface IEpubStructureHost<TOwner> : IContentEditHost
     /// <summary>Makes a new document the active one. The refresh that follows shows it.</summary>
     void SelectDocument( string path );
 
+    /// <summary>Shows the committed content of the inspected resource; <paramref name="reveal"/> also brings the inspector forward.</summary>
+    void ShowResource( Book book, DocumentLocation location, BookResource resource, string? replacementUnavailable, bool reveal );
+
+    /// <summary>Clears the inspector of a resource that is no longer in its book.</summary>
+    void HideResource();
+
     Task<string?> PickResourceAsync( string title, string[] patterns );
 
     Task<ImmutableArray<byte>> ReadResourceAsync( string file );

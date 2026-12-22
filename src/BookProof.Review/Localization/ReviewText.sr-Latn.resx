@@ -629,4 +629,7 @@ Revizija: {5}</value>
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Izmena 1 od 24 · OCR ispravka</value>
   </data>
+  <data name="SwapTextPanes" xml:space="preserve">
+    <value>Zameni mesta tekstualnim panelima</value>
+  </data>
 </root>

@@ -375,4 +375,7 @@
   <data name="SectionBreakTargetChanged" xml:space="preserve">
     <value>Извор или курсор су се променили док је нови документ именован; ништа није подељено.</value>
   </data>
+  <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
+    <value>Замени изабрану слику или фонт</value>
+  </data>
 </root>

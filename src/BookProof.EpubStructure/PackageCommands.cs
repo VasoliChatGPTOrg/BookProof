@@ -13,11 +13,14 @@ public sealed class PackageCommands( Func<EditingSession> session, Func<string, 
     private const string Metadata = "metadata";
     private const string Cover = "book-cover";
     private const string Manifest = "edit-manifest";
+    internal const string Replace = "replace-resource";
 
     public static ImmutableArray<PackageEntry> Assets { get; } = [
         ( Cover, "RibbonBookCover", "image" ),
         ( Manifest, "RibbonManifest", "list" )
     ];
+
+    public static ImmutableArray<PackageEntry> Resources { get; } = [ ( Replace, "ReplaceTheSelectedImageOrFont", "replace" ) ];
 
     public static ImmutableArray<PackageEntry> Description { get; } = [
         ( Metadata, "EditBookMetadata", "metadata" )

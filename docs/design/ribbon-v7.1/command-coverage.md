@@ -19,12 +19,12 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Window and keyboard / Open hidden tabs | `header-tabs-overflow` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Collapse or pin ribbon / Ctrl or Cmd + F1 | `collapse-ribbon` | Window open | `PanelLayoutCommands`, `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Open collapsed page temporarily / Escape / outside click | `ribbon-peek` | Window open | `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / B / Alt+F | `application-menu` | Window open | `StudioWindow.RibbonHeader` | Implemented |
+| Window and keyboard / B / Alt+F | `application-menu` | Window open | `QuickAccessMenu` | Implemented |
 | Window and keyboard / Undo | `undo` | Available draft or project undo step | `DraftCommands` | Implemented |
 | Window and keyboard / Redo | `redo` | Available draft or project redo step | `DraftCommands` | Implemented |
 | Window and keyboard / Save project | `save` | Window open | `ProjectFileCommands`, `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / Command search / Ctrl or Cmd + K | `command-search` | Window open | `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / Search everywhere / double Shift | `search-everywhere` | Window open | `StudioWindow.RibbonHeader` | Implemented |
+| Window and keyboard / Command search / Ctrl or Cmd + K | `command-search` | Window open | `SearchEverywhereWorkflow` | Implemented |
+| Window and keyboard / Search everywhere / double Shift | `search-everywhere` | Window open | `SearchEverywhereWorkflow` | Implemented |
 | Tabs / Home | `tab:home` | Window open | `StudioWindow.Ribbon` | Implemented |
 | Tabs / Styles | `tab:styles` | Window open | `StudioWindow.Ribbon` | Implemented |
 | Tabs / Design | `tab:design` | Window open | `StudioWindow.Ribbon` | Implemented |
@@ -106,7 +106,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Paragraph / Paragraph spacing / Before… | `paragraph-properties` | Editable revision selection or block, as required by the command | `StudioWindow.DirectParagraphFormatting` | Implemented |
 | Paragraph / Paragraph spacing / After… | `paragraph-properties` | Editable revision selection or block, as required by the command | `StudioWindow.DirectParagraphFormatting` | Implemented |
 | Structure / Block element | `paragraph-tag:{tag}` | Editable revision selection or block, as required by the command | `StudioWindow.ParagraphCommands` | Implemented |
-| Structure / Block properties | `element-attributes` | Editable revision selection or block, as required by the command | `StudioWindow.Attributes` | Implemented |
+| Structure / Block properties | `element-attributes` | Editable revision selection or block, as required by the command | `SourceAttributeEditor` | Implemented |
 | Active style / Active style | `select-style:{id}` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Active style / Update from selection | `update-style-from-selection` | Editable revision selection or block, as required by the command | `StudioWindow.StylePromotion` | Implemented |
 | Active style / Create style | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Implemented [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
@@ -408,7 +408,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Document / Presentation / Fit width | `reading-fit-width` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Appearance / Application theme | `theme-{variant}` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Appearance / Reading style | `reading-{scheme}` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Display / Page markers | `toggle-page-markers` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
+| Display / Page markers | `toggle-page-markers` | Window, command-specific source or panel | `DocumentFlowCommands` | Implemented |
 | Display / Block boundaries | `show-blocks` | Active Design or Split book pane | `StudioWindow.EditingGuides / DocumentFlowPanel`, `DocumentFlowCommands` | Implemented [#326](https://github.com/VasoliChatGPTOrg/BookProof/issues/326) |
 | Display / Formatting marks | `formatting-marks` | Window, command-specific source or panel | `StudioWindow.EditingGuides`, `DocumentFlowCommands` | Implemented |
 | Display / Whitespace | `whitespace` | Window, command-specific source or panel | `StudioWindow.Review`, `DocumentFlowCommands` | Implemented |
@@ -497,7 +497,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Rows & columns / Delete column | `table-delete-column` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
 | Cells / Merge cells | `table-merge-cells` | Table | `SourceTables.Apply` | Implemented [#335](https://github.com/VasoliChatGPTOrg/BookProof/issues/335) |
 | Cells / Split cell | `table-split-cell` | Table | `SourceTables.Apply` | Implemented [#336](https://github.com/VasoliChatGPTOrg/BookProof/issues/336) |
-| Cells / Cell properties | `element-attributes` | Selected table or cell | `StudioWindow.Attributes` | Implemented |
+| Cells / Cell properties | `element-attributes` | Selected table or cell | `SourceAttributeEditor` | Implemented |
 | Table / Header row | `table-header-row` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
 | Table / Table properties | `insert-table` | Selected table or cell | `StudioWindow.TableEditing` | Implemented |
 | Table / Delete table | `table-delete` | Table | `StudioWindow.TableEditing / EditingSession.DeleteTableAsync` | Implemented [#337](https://github.com/VasoliChatGPTOrg/BookProof/issues/337) |
@@ -539,7 +539,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Editing / Discard draft | `discard-draft` | Active writable book draft and no active write | `DraftCommands` | Implemented |
 | Navigation / Go to line | `source-go-line` | Focused source editor | `SourceCommands` | Implemented |
 | Navigation / Find in source | `source-find` | Focused source editor | `SourceCommands` | Implemented |
-| Navigation / Validate source | `validate-active-source` | Focused source editor | `StudioWindow.RibbonCommands` | Implemented |
+| Navigation / Validate source | `validate-active-source` | Focused source editor | `SourceNavigator` | Implemented |
 
 ## Status and document
 

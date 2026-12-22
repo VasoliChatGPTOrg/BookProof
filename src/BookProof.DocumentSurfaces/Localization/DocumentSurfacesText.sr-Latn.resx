@@ -720,4 +720,16 @@
   <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
     <value>Ovaj element nema vidljiv blok u Dizajnu. Za pregled njegovog izvora koristite Kod.</value>
   </data>
+  <data name="ToggleCodeAndDesignLinkedScrolling" xml:space="preserve">
+    <value>Uključi ili isključi povezano pomeranje Koda i Dizajna</value>
+  </data>
+  <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
+    <value>Pomeranje Koda i Dizajna je povezano za ovaj izvor</value>
+  </data>
+  <data name="CodeAndDesignScrollIndependentlyForThisSource" xml:space="preserve">
+    <value>Kod i Dizajn se pomeraju nezavisno za ovaj izvor</value>
+  </data>
+  <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
+    <value>Koristite Podeljeno u izvoru knjige da povežete prikaze Koda i Dizajna.</value>
+  </data>
 </root>

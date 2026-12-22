@@ -18,20 +18,6 @@ public sealed partial class StudioWindow
         TabActions.UpdateActiveDocumentTabs();
     }
 
-    private void ToggleSplitScrolling()
-    {
-        if ( SplitScrollingUnavailable() is { } unavailable )
-        {
-            GlobalStatus.Text = unavailable;
-            return;
-        }
-        State.SplitScrollLinks[ State.ActiveSide ] = !State.IsSplitScrollLinked( State.ActiveSide );
-        AlignmentMenu.Refresh();
-        GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? UiText.CodeAndDesignScrollingLinkedForThisSource : UiText.CodeAndDesignScrollIndependentlyForThisSource;
-    }
-
-    private string? SplitScrollingUnavailable() => PdfFocused || State.ActivePath is not { } path || !Linked.HasSplit( State.ActiveSide, path ) ? UiText.UseSplitInABookSourceToLinkIts : null;
-
     private sealed class LinkedHost( StudioWindow window ) : FeatureHost( window ), ILinkedEditorHost
     {
         public bool ScrollBlocked => Window._capturingWorkspaceReading.Suppressed || Window._closed || Window.FileWriteInProgress || Window.PdfFocused ||
@@ -61,6 +47,8 @@ public sealed partial class StudioWindow
             }
             Window.NavigationChanged( side, false );
         }
+
+        public void ScrollLinkChanged() => Window.AlignmentMenu.Refresh();
 
         public void Store( ReadingPosition reading, EditorView renderer, bool logical ) => DocumentViewport.Store( Window.State, reading, renderer, logical );
     }
