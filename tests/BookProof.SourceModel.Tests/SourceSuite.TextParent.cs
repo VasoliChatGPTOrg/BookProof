@@ -24,10 +24,8 @@ public sealed partial class SourceSuite
     [ InlineData( "<p>Alpha</p>|<ul><li>beta</li></ul>", null ) ]
     public void TextBeforeInlineElement( string marked, string? expected )
     {
-        var parts = XhtmlSource( marked ).Split( '|' );
-        var start = parts[ 0 ].Length;
-        var end = parts.Length == 3 ? start + parts[ 1 ].Length : start;
-        SourceElement[] elements = [ .. SourceXml.Read( string.Concat( parts ), TestContext.Current.CancellationToken ) ];
+        var ( source, start, end ) = MarkedSource( marked );
+        SourceElement[] elements = [ .. SourceXml.Read( source, TestContext.Current.CancellationToken ) ];
         Assert.Equal( expected, SourceStructure.TextParent( elements, start, end )?.Local );
     }
 }

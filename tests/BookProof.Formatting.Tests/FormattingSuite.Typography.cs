@@ -143,11 +143,9 @@ public sealed partial class FormattingSuite
     [ InlineData( "<p>Alpha |<em>beta</em></p>", "<p>Alpha “”<em>beta</em></p>" ) ]
     public void QuotesInlineElement( string marked, string expected )
     {
-        var parts = XhtmlSource( marked ).Split( '|' );
-        var start = parts[ 0 ].Length;
-        var end = parts.Length == 3 ? start + parts[ 1 ].Length : start;
+        var ( source, start, end ) = MarkedSource( marked );
         var pair = SourceQuotes.Pairs.First( pair => pair is { Open: "“", Close: "”" } );
-        var result = SourceQuotes.Wrap( string.Concat( parts ), end, start, pair, TestContext.Current.CancellationToken );
+        var result = SourceQuotes.Wrap( source, end, start, pair, TestContext.Current.CancellationToken );
         Assert.Contains( expected, result.Text, StringComparison.Ordinal );
         Assert.Equal( ( start + 1, end + 1 ), ( result.Anchor, result.Active ) );
     }
