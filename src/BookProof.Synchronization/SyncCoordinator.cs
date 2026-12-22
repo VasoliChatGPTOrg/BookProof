@@ -39,6 +39,7 @@ public interface ISyncHost
 /// <summary>Coalesces locked scrolling and checks session, leader and group ownership after the shared map is built.</summary>
 public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) : IDisposable
 {
+    // Session: reset by Reset.
     private readonly LatestOperation _syncWork = new();
     private readonly Dictionary<BookSide, bool> _reading = [];
     private bool _syncWaiting;

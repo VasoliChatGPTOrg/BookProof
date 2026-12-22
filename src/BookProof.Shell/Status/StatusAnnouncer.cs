@@ -20,6 +20,7 @@ public sealed class StatusAnnouncer : IDisposable
     /// <summary>How long updates must pause before the latest ones are spoken.</summary>
     public static readonly TimeSpan QuietPeriod = TimeSpan.FromMilliseconds( 600 );
 
+    // Session: kept, it speaks the latest status of the window, whichever book it shows.
     private readonly LatestOperation _quiet = new();
     private readonly Dictionary<AnnouncementTopic, string> _spoken = [];
     private readonly SortedDictionary<AnnouncementTopic, string> _pending = [];

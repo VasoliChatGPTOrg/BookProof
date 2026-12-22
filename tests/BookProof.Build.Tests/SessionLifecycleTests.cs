@@ -5,10 +5,25 @@ using Xunit;
 
 namespace Vipl.BookProof.Build.Tests;
 
-// TD-81 (#634, #648). Follow the original 22 operations from dc266caf across the module boundaries.
+// TD-81 (#634, #648). Follow the original 22 operations from dc266caf across the module boundaries, and every later one.
 public sealed class SessionLifecycleTests
 {
-    private static readonly Owner Window = ReadOwner( "App", "StudioWindow" );
+    private const string Kept = "// Session: kept, ";
+    private const string Reset = "// Session: reset by ";
+    private const string Participant = "ISessionParticipant<EditingSession>";
+
+    private static readonly CSharpParseOptions Options = new( LanguageVersion.Preview,
+        preprocessorSymbols: [ "BOOKPROOF_PUBLISHING", "BOOKPROOF_REFERENCES", "BOOKPROOF_ZOTERO" ] );
+
+    /// <summary>The classes of the application by module and name, each with all its parts.</summary>
+    private static readonly Dictionary<( string Module, string Name ), Owner> Owners = Repository.Files( "*.cs" )
+        .Select( path => ( Path: path, Folders: Path.GetRelativePath( Repository.Root, path ).Split( Path.DirectorySeparatorChar ) ) )
+        .Where( file => file.Folders[ 0 ] == "src" )
+        .SelectMany( file => Classes( File.ReadAllText( file.Path ) ), ( file, type ) => ( Module: file.Folders[ 1 ][ "BookProof.".Length .. ], Type: type ) )
+        .GroupBy( part => ( part.Module, part.Type.Identifier.ValueText ), part => part.Type )
+        .ToDictionary( parts => parts.Key, parts => new Owner( [ .. parts ] ) );
+
+    private static readonly Owner Window = Owners[ ( "App", "StudioWindow" ) ];
 
     // #648 and #661 supersede the direct calls of #634: the replacement opens the views that the window features
     // registered, so an operation is reset from the replacement itself, from the retired workspace or from such a view.
@@ -19,50 +34,55 @@ public sealed class SessionLifecycleTests
     // are no roots of the reset checks: a reset reached only from a change would not run when the document is replaced.
     private static readonly string[] Reactions = Window.RegisteredReactions( "SessionViews" );
 
-    [ Fact ]
-    public void EveryWindowOperationHasAnExplicitSessionPolicy()
-    {
-        var replacement = Window.Reachable( Roots );
-        Assert.Subset( replacement, new HashSet<string>( Roots ) );
-        Assert.Subset( Window.Fields.Keys.ToHashSet(), new HashSet<string>
-        {
-            "_inputReplacement", "_reviewRefresh", "_liveProofing", "_pdfDisplayOperation", "_sourceCompletion", "_sourceWork"
-        } );
-        foreach ( var ( field, policy ) in Window.Fields )
-        {
-            const string kept = "// Session: kept, ";
-            const string reset = "// Session: reset by ";
-            Assert.True( policy.EndsWith( '.' ), $"{field} needs a session policy." );
-            if ( policy.StartsWith( kept, StringComparison.Ordinal ) )
-            {
-                Assert.NotEmpty( policy[ kept.Length .. ^ 1 ].Trim() );
-                continue;
-            }
+    public static TheoryData<string, string, string> Operations =>
+        [ .. Owners.SelectMany( owner => owner.Value.Operations.Keys, ( owner, operation ) => ( owner.Key.Module, owner.Key.Name, operation ) ) ];
 
-            Assert.StartsWith( reset, policy );
-            var method = policy[ reset.Length .. ^ 1 ].Split( ',' )[ 0 ];
-            Assert.Contains( method, replacement );
-            Window.AssertCall( field, "Cancel", method );
-        }
+    // #634 ("The new check fails when a LatestOperation is added without a classification"). Since #643 most operations
+    // belong to a module, so the source tree supplies the rows. An operation ends with its owner (#648). The comment beside
+    // it says what a replacement of the session does to it, unless the owner itself ends with the session.
+    [ Theory ]
+    [ MemberData( nameof( Operations ) ) ]
+    public void EveryOperationHasAnExplicitSessionPolicy( string module, string name, string field )
+    {
+        var problem = PolicyProblem( module, name, Owners[ ( module, name ) ], field );
+        Assert.True( problem is null, problem );
     }
 
-    // #634. Both the window call and the cancellation inside the module must survive extraction.
+    // #634. A policy that is missing, gives no reason or names a reset that does not happen is refused.
     [ Theory ]
-    [ InlineData( "DocumentSurfaces", "ResourcePreviewPresenter", "_resourcePreviewWork", "_resourcePreview", "Clear" ) ]
-    [ InlineData( "EditorSurfaces", "ChangeNavigator", "_changeWork", "_changeNavigator", "Cancel" ) ]
-    [ InlineData( "EditorSurfaces", "UniformComparisonLayout", "_uniformMatchWork", "_uniformLayout", "Reset" ) ]
-    [ InlineData( "Navigation", "PositionStatusPresenter", "_positionWork", "PositionIndicator", "Cancel" ) ]
-    [ InlineData( "PdfEvidence", "ScanTextLayer", "_pdfTextWork", "ScanText", "ForgetPdfText" ) ]
-    [ InlineData( "Synchronization", "NavigationMapCache", "_navigationMapWork", "_maps", "Retire" ) ]
-    // The replacement resets the coordinator, and its reset cancels the work. The row named Cancel, which the window
-    // reached from the replacement only through the change refresh inside ObserveFileSession until #648 moved it out.
-    [ InlineData( "Synchronization", "SyncCoordinator", "_syncWork", "_coordinator", "Reset" ) ]
-    public void ReplacementCancelsModuleWork( string module, string owner, string field, string receiver, string reset )
+    [ InlineData( "", "needs a session policy" ) ]
+    [ InlineData( "// Session: kept, .", "needs a session policy" ) ]
+    [ InlineData( "// Session: reset by Stop", "needs a session policy" ) ]
+    [ InlineData( "// Session: reset by Show.", "Show must reach _work.Cancel()" ) ]
+    [ InlineData( "// Session: reset by Stop.", "must reach Example.Stop()" ) ]
+    public void AnIncompletePolicyIsRefused( string policy, string problem )
     {
-        Window.AssertCall( receiver, reset, Roots );
-        var feature = ReadOwner( module, owner );
-        Assert.Contains( field, feature.Fields.Keys );
-        feature.AssertCall( field, "Cancel", reset );
+        var owner = new Owner( [ .. Classes( $$"""
+            class Example
+            {
+                {{policy}}
+                LatestOperation _work = new();
+                void Show() { }
+                void Stop() => _work.Cancel();
+                void Dispose() => _work.Dispose();
+            }
+            """ ) ] );
+        Assert.Contains( problem, PolicyProblem( "Example", "Example", owner, "_work" ) );
+    }
+
+    // dc266caf. A replacement resets these. Keeping one of them needs a changed requirement, not only another comment.
+    [ Fact ]
+    public void TheOriginalResetsRemain()
+    {
+        var resets = Owners.Values
+            .SelectMany( owner => owner.Operations )
+            .Where( operation => operation.Value.StartsWith( Reset, StringComparison.Ordinal ) )
+            .Select( operation => operation.Key );
+        Assert.Subset( resets.ToHashSet(), new HashSet<string>
+        {
+            "_changeWork", "_liveProofing", "_navigationMapWork", "_pdfDisplayOperation", "_pdfTextWork", "_positionWork",
+            "_resourcePreviewWork", "_sourceCompletion", "_sourceWork", "_syncWork", "_uniformMatchWork"
+        } );
     }
 
     // #648 and #661 ("no global fan-out list"). The owner of the replacement names no feature: it opens whatever the
@@ -71,6 +91,7 @@ public sealed class SessionLifecycleTests
     public void ReplacementOpensTheRegisteredViewsAndNamesNone()
     {
         Assert.NotEmpty( Views );
+        Assert.Subset( Window.Reachable( Roots ), Roots.ToHashSet() );
         Assert.Equal( Views.Length, Views.Distinct().Count() );
         Assert.True( Window.Reaches( "SessionViews", "OpenIn", 1, "ObserveFileSession" ), "ObserveFileSession must open the registered views." );
         Assert.Empty( Window.Reachable( "ObserveFileSession" ).Intersect( Views ) );
@@ -87,84 +108,89 @@ public sealed class SessionLifecycleTests
     }
 
     // #648. The retiring session releases its participants through the scope, and the window views with them.
-    [ Fact ]
-    public void ReplacementDisposesThePreviousScope()
-    {
-        Window.AssertCall( "previous", "Dispose", "ObserveFileSession" );
-        ReadOwner( "Shell", "SessionObservation" ).AssertCall( "view", "Dispose", "Dispose" );
-        ReadOwner( "Shell", "SessionObservation" ).AssertCall( "Participants", "Dispose", "Dispose" );
-        ReadOwner( "Modules", "SessionScope" ).AssertCall( "_scope", "Dispose", "Dispose" );
-    }
-
     [ Theory ]
-    [ InlineData( "Findings", "DraftReviewMonitor" ) ]
-    [ InlineData( "Navigation", "FindSession" ) ]
-    public void SessionParticipantsAreScoped( string module, string owner )
-    {
-        var calls = Repository.Parse( module, module + "Module.cs" ).DescendantNodes().OfType<InvocationExpressionSyntax>();
-        var registration = SyntaxFactory.ParseName( $"AddScoped<ISessionParticipant<EditingSession>, {owner}>" );
-        Assert.Contains( calls, call => call.Expression is MemberAccessExpressionSyntax access &&
-            access.Name.IsEquivalentTo( registration ) );
-    }
-
-    // #648. Scoped operations and work retained for a snapshot or application lifetime all end with their owner.
-    [ Theory ]
-    [ InlineData( "Findings", "DraftReviewMonitor", "_refresh" ) ]
-    [ InlineData( "Navigation", "FindSession", "_work" ) ]
-    [ InlineData( "PrintSetup", "PrintWorkspace", "_printPreviewRefresh" ) ]
-    [ InlineData( "PrintSetup", "PrintWorkspace", "_printOutput" ) ]
-    [ InlineData( "Review", "ChangeTypeAnalysis", "_work" ) ]
-    [ InlineData( "Review", "ReviewWorkflow", "_reviewActions" ) ]
-    [ InlineData( "Review", "ReviewWorkflow", "_reviewBatches" ) ]
-    [ InlineData( "Shell", "WorkspaceRecovery", "_recoveryWork" ) ]
-    [ InlineData( "Zotero", "ZoteroConnectionWorkflow", "_zoteroWebWork" ) ]
-    public void OwnerDisposesItsOperation( string module, string owner, string field )
-    {
-        var feature = ReadOwner( module, owner );
-        Assert.Contains( field, feature.Fields.Keys );
-        feature.AssertCall( field, "Dispose", "Dispose" );
-    }
+    [ InlineData( "App", "StudioWindow", "ObserveFileSession", "previous" ) ]
+    [ InlineData( "Shell", "SessionObservation", "Dispose", "view" ) ]
+    [ InlineData( "Shell", "SessionObservation", "Dispose", "Participants" ) ]
+    [ InlineData( "Modules", "SessionScope", "Dispose", "_scope" ) ]
+    public void ReplacementDisposesThePreviousScope( string module, string name, string method, string receiver ) =>
+        Assert.True( Owners[ ( module, name ) ].Reaches( receiver, "Dispose", 0, method ), $"{method} must reach {receiver}.Dispose()." );
 
     // #667. A call on another object or text resembling a call cannot establish a reset path.
     [ Fact ]
     public void ReachabilityFollowsOnlyLocalCalls()
     {
-        var source = SyntaxFactory.ParseCompilationUnit( """
+        var owner = new Owner( [ .. Classes( """
             class Example
             {
                 void Start() { other.Reset(); Log("Reset()"); this.Local(); }
                 void Local() => Start();
                 void Reset() => work.Cancel();
             }
-            """ );
-        var owner = new Owner( source.DescendantNodes().OfType<MethodDeclarationSyntax>().ToLookup( method => method.Identifier.Text ), [] );
+            """ ) ] );
         Assert.Equal( 2, owner.Reachable( "Start" ).Count );
         Assert.DoesNotContain( "Reset", owner.Reachable( "Start" ) );
     }
 
-    private static Owner ReadOwner( string module, string owner )
+    private static IEnumerable<ClassDeclarationSyntax> Classes( string source ) =>
+        SyntaxFactory.ParseCompilationUnit( source, options: Options ).DescendantNodes().OfType<ClassDeclarationSyntax>();
+
+    /// <summary>Why the session policy of an operation is missing or does not hold, or null.</summary>
+    private static string? PolicyProblem( string module, string name, Owner owner, string field )
     {
-        var options = new CSharpParseOptions( LanguageVersion.Preview,
-            preprocessorSymbols: [ "BOOKPROOF_PUBLISHING", "BOOKPROOF_REFERENCES", "BOOKPROOF_ZOTERO" ] );
-        var members = Directory.EnumerateFiles( Repository.Source( module, "" ), "*.cs", SearchOption.AllDirectories )
-            .Where( path => !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "obj" or "bin" ) )
-            .Select( File.ReadAllText )
-            .Where( text => text.Contains( owner, StringComparison.Ordinal ) )
-            .SelectMany( text => SyntaxFactory.ParseCompilationUnit( text, options: options ).DescendantNodes().OfType<ClassDeclarationSyntax>() )
-            .Where( type => type.Identifier.ValueText == owner )
-            .SelectMany( type => type.Members )
-            .ToArray();
-        var fields = members.OfType<FieldDeclarationSyntax>()
-            .Where( field => field.Declaration.Type.GetLastToken().ValueText == "LatestOperation" )
-            .SelectMany( field => field.Declaration.Variables, ( field, variable ) => ( field, variable ) )
-            .ToDictionary( item => item.variable.Identifier.ValueText,
-                item => item.field.GetLeadingTrivia()
-                .LastOrDefault( trivia => trivia.IsKind( SyntaxKind.SingleLineCommentTrivia ) ).ToString().Trim() );
-        return new Owner( members.OfType<MethodDeclarationSyntax>().ToLookup( method => method.Identifier.ValueText ), fields );
+        if ( !owner.Reaches( field, "Dispose", 0, "Dispose" ) )
+            return $"{name}.Dispose must reach {field}.Dispose().";
+        if ( owner.EndsWithSession )
+            return Registers( module, $"AddScoped<{Participant}, {name}>" ) ? null : $"{module}Module must register {name} in the session scope.";
+        var policy = owner.Operations[ field ] is [ .. var stated, '.' ] ? stated : "";
+        if ( policy.StartsWith( Kept, StringComparison.Ordinal ) && policy.Length > Kept.Length )
+            return null;
+        if ( !policy.StartsWith( Reset, StringComparison.Ordinal ) )
+            return $"{name}.{field} needs a session policy: \"{Reset}Method.\" or \"{Kept}reason.\"";
+        var method = policy[ Reset.Length .. ].Split( ',' )[ 0 ];
+        if ( !owner.Reaches( field, "Cancel", 0, method ) )
+            return $"{name}.{method} must reach {field}.Cancel().";
+        var replaced = ReferenceEquals( owner, Window ) ? Window.Reachable( Roots ).Contains( method )
+            : Window.Holders( name ).Any( holder => Window.Reaches( holder, method, 0, Roots ) );
+        return replaced ? null : $"The replacement of a session must reach {name}.{method}().";
     }
 
-    private sealed record Owner( ILookup<string, MethodDeclarationSyntax> Methods, Dictionary<string, string> Fields )
+    private static bool Registers( string module, string registration )
     {
+        var expected = SyntaxFactory.ParseName( registration );
+        return Repository.Parse( module, module + "Module.cs" )
+            .DescendantNodes()
+            .OfType<InvocationExpressionSyntax>()
+            .Any( call => call.Expression is MemberAccessExpressionSyntax access && access.Name.IsEquivalentTo( expected ) );
+    }
+
+    private sealed class Owner( ClassDeclarationSyntax[] parts )
+    {
+        private readonly MemberDeclarationSyntax[] _members = [ .. parts.SelectMany( part => part.Members ) ];
+
+        private ILookup<string, MethodDeclarationSyntax> Methods => field ??= _members.OfType<MethodDeclarationSyntax>()
+            .ToLookup( method => method.Identifier.ValueText );
+
+        internal bool EndsWithSession => parts.Any( part => part.BaseList?.Types.Any( type => type.Type.ToString() == Participant ) == true );
+
+        /// <summary>The operations this class holds in a field, each with the comment beside it.</summary>
+        internal Dictionary<string, string> Operations => field ??= _members.OfType<FieldDeclarationSyntax>()
+            .Where( held => Declares( held.Declaration.Type, "LatestOperation" ) )
+            .SelectMany( held => held.Declaration.Variables, ( held, variable ) => ( held, variable ) )
+            .ToDictionary( item => item.variable.Identifier.ValueText,
+                item => item.held.GetLeadingTrivia()
+                .LastOrDefault( trivia => trivia.IsKind( SyntaxKind.SingleLineCommentTrivia ) ).ToString().Trim() );
+
+        /// <summary>The fields and properties of this class that hold an object of the given type.</summary>
+        internal IEnumerable<string> Holders( string type ) => _members.SelectMany( member => member switch
+        {
+            FieldDeclarationSyntax held when Declares( held.Declaration.Type, type ) => held.Declaration.Variables.Select( variable => variable.Identifier.ValueText ),
+            PropertyDeclarationSyntax held when Declares( held.Type, type ) => [ held.Identifier.ValueText ],
+            _ => []
+        } );
+
+        private static bool Declares( TypeSyntax declared, string type ) => declared.ToString().TrimEnd( '?' ) == type;
+
         internal HashSet<string> Reachable( params string[] roots )
         {
             var seen = new HashSet<string>();
@@ -192,9 +218,6 @@ public sealed class SessionLifecycleTests
 
             return seen;
         }
-
-        internal void AssertCall( string receiver, string action, params string[] roots ) =>
-            Assert.True( Reaches( receiver, action, 0, roots ), $"{string.Join( ", ", roots )} must reach {receiver}.{action}()." );
 
         internal bool Reaches( string receiver, string action, int arguments, params string[] roots ) => Reachable( roots )
             .SelectMany( Calls )

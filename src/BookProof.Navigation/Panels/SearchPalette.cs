@@ -27,6 +27,7 @@ public sealed class SearchPalette : DialogView
     private readonly TextBlock _hint;
     private readonly Func<string, IReadOnlyList<CommandMatch>> _commands;
     private readonly PlaceSearch? _places;
+    // Session: kept, the palette is modal and cancels it when it closes.
     private readonly LatestOperation _placeWork = new();
 
     public SearchPalette( Func<string, IReadOnlyList<CommandMatch>> commands, PlaceSearch? places = null, SearchCategory category = SearchCategory.Actions, ImmutableArray<SearchCategory> categories = default )

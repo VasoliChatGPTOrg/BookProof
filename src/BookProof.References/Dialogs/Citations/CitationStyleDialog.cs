@@ -13,7 +13,9 @@ public sealed class CitationStyleDialog : DialogView
 {
     private readonly CitationStyleOptions _options;
     private readonly Func<Visual, CancellationToken, Task<ImmutableArray<byte>?>> _readStyleFile;
+    // Session: kept, the dialog is modal and cancels it when it closes.
     private readonly LatestOperation _previews = new();
+    // Session: kept, the dialog is modal and cancels it when it closes.
     private readonly LatestOperation _imports = new();
     private readonly TextBox _search;
     private readonly ListBox _list;
