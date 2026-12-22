@@ -22,6 +22,10 @@ public static class TableCommands
     public const string InsertCaption = "insert-caption";
     public const string FigureList = "list-of-figures";
 
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Captions { get; } = [ ( InsertCaption, "RibbonInsertCaption", "comment" ) ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Figures { get; } = [ ( FigureList, "RibbonListOfFigures", "list" ) ];
+
     public static ImmutableArray<TableCommand> Actions { get; } = [
         new( "insert-table", TableOperation.Insert, nameof( RichContentText.InsertOrEditTable ) ),
         new( "table-row-above", TableOperation.RowAbove, nameof( RichContentText.AddTableRowAbove ) ),

@@ -658,4 +658,10 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="DesignRangeEdited" xml:space="preserve">
     <value>Izabrani blokovi su izmenjeni.</value>
   </data>
+  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
+    <value>Uredi atribute izabranog elementa</value>
+  </data>
+  <data name="SourceHasNoDiagnostics" xml:space="preserve">
+    <value>U izvoru {0} nema dijagnostičkih nalaza.</value>
+  </data>
 </root>

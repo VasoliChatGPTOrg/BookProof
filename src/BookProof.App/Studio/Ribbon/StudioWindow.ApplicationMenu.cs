@@ -39,9 +39,6 @@ public sealed partial class StudioWindow
                 UiText.PDF ) );
     }
 
-    private void RegisterApplicationMenu()
-    {
-        _commandRouter.Register( "application-menu", () => QuickAccess.Show( _names.Find<Button>( "StudioApplicationMenu" )! ) );
-        QuickAccess.RegisterRecent( _commandRouter, path => LoadProjectLiveAsync( path, true ), OpenPdfFromPathAsync, OpenBookFromPathAsync );
-    }
+    private void RegisterApplicationMenu() =>
+        QuickAccess.Register( _commandRouter, path => LoadProjectLiveAsync( path, true ), OpenPdfFromPathAsync, OpenBookFromPathAsync );
 }

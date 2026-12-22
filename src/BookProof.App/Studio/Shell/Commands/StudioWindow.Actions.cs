@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
         Activity.WaitWhenIdle( () => SelectedChangeTask );
         Activity.WaitWhenIdle( () => ProblemNavigationTask );
         Activity.WaitWhenSettled( () => PositionStatusTask );
-        Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
+        Explorer.Attach( _navigation.Tree, NavigationHost, InspectResource, () => UiText.Book );
         ReviewActions.Attach();
     }
 
@@ -140,8 +140,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "licenses", () => DialogViewWindow.ShowAsync<object?>( this,
             new LicensesDialog( BundledAssets.LicenseNames.Select( name => ( name, BundledAssets.License( name ) ) ) ) ) );
         RegisterReferenceCommands();
-        _commandRouter.Register( "command-search", () => PlaceSearch.ShowAsync( SearchCategory.Actions ), CommandExecutionMode.Picker );
-        _commandRouter.Register( "search-everywhere", () => PlaceSearch.ShowAsync( SearchCategory.All ), CommandExecutionMode.Picker );
+        PlaceSearch.Register( _commandRouter );
         _commandRouter.VerifyCatalog( Commands.Keys );
     }
 

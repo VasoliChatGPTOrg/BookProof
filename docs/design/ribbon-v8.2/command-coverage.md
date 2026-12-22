@@ -20,7 +20,7 @@ startup verification refuses a control without one, so no placement is missing i
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Workspace layout picker / Editing, Reading, Source editing, Proofreading, Full comparison, PDF 3-way, Validation | `layout-edit`, `layout-reading`, `layout-source`, `layout-proofreading`, `layout-compare`, `layout-pdf`, `layout-validation` | Window open; comparison layouts need their sources | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented; named reusable presets tracked in #363 |
-| Workspace layout picker / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
+| Workspace layout picker / Maximize editor | `maximize-editor` | Window open | `PanelLayoutCommands` | Implemented |
 | Workspace layout picker / Save layout, Reset layout, Manage layouts | `layout-save`, `layout-reset`, `tool-docking` | Window open | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
 | Workspace layout picker / Automatic panel layout, Resize and Balance source columns | `auto-panels`, `focus-source-divider`, `balance-source-columns` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
 
@@ -35,7 +35,7 @@ The other header controls are unchanged from the V7.1 matrix.
 | Header / Workspace layout picker / Full comparison, PDF 3-way | `layout-compare`, `layout-pdf` | Sources attached | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
 | Compare / Batch / Return to editor | `mode-edit` | Revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
 
-| Compare / Comparison / Swap text panes | `swap-text-panes` | Comparison | `StudioWindow.RibbonCommands` | Implemented |
+| Compare / Comparison / Swap text panes | `swap-text-panes` | Comparison | `ComparisonTools` | Implemented |
 
 Compare panes are titled by role (Original OCR or Original EPUB, Current EPUB) with the book's file name and the open
 resource; swapping changes their order only.
@@ -59,7 +59,7 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | --- | --- | --- | --- | --- |
 | Tab menu / Close, Move left, Move right | `close-document`, tab move | Open tab for Close, adjacent unpinned positions for Move | `DocumentTabCommands`, `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Close others | tab action | More than one tab | `StudioWindow.DocumentTabs` | Implemented |
-| Tab menu / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
+| Tab menu / Maximize editor | `maximize-editor` | Window open | `PanelLayoutCommands` | Implemented |
 | Tab menu / Reveal in Resources | `focus-book` for that tab | Tab open | `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Pin tab | `pin-document-tab` | Book | `DocumentTabCommands`, `StudioWindow.DocumentTabs` | Implemented, #422 |
 | Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | An open book document in Edit | `StudioWindow.DocumentSplit`, `WorkspaceState.DocumentSplit` | Implemented, [#578](https://github.com/VasoliChatGPTOrg/BookProof/issues/578) (#423): a second Code view of the same draft and history, its own caret and scroll, saved with the workspace; `DocumentSplitViews` (ShellChecks.DocumentSplit.cs). The second view is Code only; one document is split at a time, in the current-HTML scope |
@@ -100,7 +100,7 @@ does not resolve relative paths, so a file with the same name in another folder 
 | Font / Small caps | `small-caps` | Selection | `StudioWindow.Fonts` | Implemented |
 | Paragraph / Alignment, line spacing, lists, indentation, spacing | `align-left`, `align-center`, `align-right`, `justify`, `line-spacing`, `list`, `ordered-list`, `outdent-list`, `indent-list`, `paragraph-properties` | Editable | `StudioWindow.FormatCommands` | Implemented |
 | Structure / Block selector | `paragraph-tag:*` | Editable | `StudioWindow.Galleries` | Implemented |
-| Structure / Block properties | `element-attributes` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Structure / Block properties | `element-attributes` | Editable | `SourceAttributeEditor` | Implemented |
 | Active style / Style selector | `select-style:*` | Editable | `StudioWindow.Galleries` | Implemented; quick gallery tracked in #374 |
 | Active style / Style actions (Update from selection, Create style) | `update-style-from-selection`, `style-from-selection` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
 | Typography / Change case | `case-sentence`, `case-lower`, `case-upper` | Selection | `TypographyCommands`, `StudioWindow.AuthoringRibbon` | Implemented |

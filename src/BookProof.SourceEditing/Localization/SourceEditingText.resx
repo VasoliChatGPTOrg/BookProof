@@ -658,4 +658,10 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="DesignRangeEdited" xml:space="preserve">
     <value>The selected blocks were edited.</value>
   </data>
+  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
+    <value>Edit attributes of the selected element</value>
+  </data>
+  <data name="SourceHasNoDiagnostics" xml:space="preserve">
+    <value>No source diagnostics in {0}.</value>
+  </data>
 </root>

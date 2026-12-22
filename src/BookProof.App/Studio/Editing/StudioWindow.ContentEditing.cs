@@ -38,7 +38,7 @@ public sealed partial class StudioWindow : IContentCommandHost
         RegisterContentCommands();
         RegisterInkCommands();
         RegisterRichContentCommands();
-        RegisterAttributeCommands();
+        new SourceAttributeEditor( SourceHost ).Register( _commandRouter, ContentEditingUnavailable );
     }
 
     private void UpdateContentCommands()

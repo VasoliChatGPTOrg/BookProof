@@ -5,7 +5,11 @@ namespace Vipl.BookProof.SourceEditing;
 /// <summary>Edits the attributes of the element at the Code or Design selection.</summary>
 public sealed class SourceAttributeEditor( ISourceDialogHost host )
 {
-    public const string Command = "element-attributes";
+    private const string Command = "element-attributes";
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [ ( Command, "EditAttributesOfTheSelectedElement", "code" ) ];
+
+    public void Register<T>( CommandRegistry<T> router, Func<string?> unavailable ) where T : ICommandDeclaration => router.Register( Command, EditAsync, unavailable );
 
     /// <summary>
     /// Offers the element's attributes. Applying commits pending drafts with the change as one undoable transaction that also updates

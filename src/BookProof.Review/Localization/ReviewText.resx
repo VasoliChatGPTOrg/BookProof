@@ -629,4 +629,7 @@ Revision: {5}</value>
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Change 1 of 24 · OCR correction</value>
   </data>
+  <data name="SwapTextPanes" xml:space="preserve">
+    <value>Swap text panes</value>
+  </data>
 </root>

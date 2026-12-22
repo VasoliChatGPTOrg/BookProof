@@ -56,7 +56,7 @@ public sealed partial class NavigationChecks
         var version = studio.Session.ChangeVersion;
         Execute( studio, "replace-resource" );
         Assert.True( !replace.IsEnabled && offered is null && details.Text!.Contains( EpubStructureText.OriginalResourcesAreReadOnly, StringComparison.Ordinal ) && studio.Session.ChangeVersion == version
-            && studio.SearchCommandsFor( UiText.ReplaceTheSelectedImageOrFont ).Single( match => match.Id == "replace-resource" ).DisabledReason == EpubStructureText.OriginalResourcesAreReadOnly,
+            && studio.SearchCommandsFor( EpubStructureText.ReplaceTheSelectedImageOrFont ).Single( match => match.Id == "replace-resource" ).DisabledReason == EpubStructureText.OriginalResourcesAreReadOnly,
             "An Original resource was offered for replacement" );
 
         Inspect( BookSide.Revision, "images/cover.png" );

@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Shell;
 public sealed record PanelCommand( string Id, string TitleKey, string? Icon = null, ConsoleKey? Key = null, bool ExplorerOnly = false );
 
 public sealed record PanelLayoutActions( Action<bool> CollapseRibbon, Action ApplyLayout, Action ShowDocking,
-    Func<Task> HideInspector, Action BalanceColumns, Action FocusDivider, Action RefreshOutline, Action<string> Notify );
+    Func<Task> HideInspector, Action BalanceColumns, Action FocusDivider, Action RefreshOutline, Action MaximizeEditor, Action<string> Notify );
 
 /// <summary>Each group occupies its original palette slot. The host supplies only the live surface operations.</summary>
 public sealed class PanelLayoutCommands( Func<ShellSession?> current, Func<bool> hasColumns, Func<string, string> text )
@@ -16,6 +16,7 @@ public sealed class PanelLayoutCommands( Func<ShellSession?> current, Func<bool>
     private const string Balance = "balance-source-columns";
     private const string Divider = "focus-source-divider";
     internal const string Refresh = "refresh-outline";
+    private const string Maximize = "maximize-editor";
     private const string Automatic = "auto-panels";
     private const string Collapse = "collapse-ribbon";
 
@@ -27,6 +28,7 @@ public sealed class PanelLayoutCommands( Func<ShellSession?> current, Func<bool>
         new( Divider, "ResizeSourceColumnsWithKeyboard", "split" )
     ];
 
+    public static ImmutableArray<PanelCommand> Editor { get; } = [ new( Maximize, "MaximizeEditor", "fit-width" ) ];
     public static ImmutableArray<PanelCommand> Outline { get; } = [ new( Refresh, "RefreshBookOutline", "structure", ConsoleKey.F5, ExplorerOnly: true ) ];
     public static ImmutableArray<PanelCommand> Panels { get; } = [ new( Automatic, "AutomaticPanelLayout", "panels" ) ];
     public static ImmutableArray<PanelCommand> Ribbon { get; } = [ new( Collapse, "CollapseOrExpandRibbon", "chevron-down", ConsoleKey.F1 ) ];
@@ -42,6 +44,7 @@ public sealed class PanelLayoutCommands( Func<ShellSession?> current, Func<bool>
             actions.RefreshOutline();
             actions.Notify( text( "BookOutlineRefreshedFromCurrentDrafts" ) );
         }, Unavailable );
+        router.Register( Maximize, actions.MaximizeEditor, Unavailable );
         router.Register( Automatic, () => Restore( actions ), Unavailable );
         router.Register( Collapse, () =>
         {
