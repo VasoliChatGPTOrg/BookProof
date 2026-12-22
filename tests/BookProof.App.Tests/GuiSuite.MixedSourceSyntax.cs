@@ -48,19 +48,6 @@ internal sealed partial class GuiSuite
             CheckSourceToken( split, "</body>", "XmlTag" );
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Error is null );
         } );
-
-        Test( "Resource grammar recognizes EPUB XML media types and leaves plain text plain",
-            () =>
-        {
-            foreach ( var mediaType in new[]
-            {
-                "application/oebps-package+xml", "application/x-dtbncx+xml", "image/svg+xml", "application/xml", "text/xml"
-            } )
-            {
-                Check( SourceEditingSession.GrammarFor( new( "resource", ResourceGroup.Other, mediaType, 0, null, true, false ) ) == SourceGrammar.Xml, mediaType );
-            }
-            Check( SourceEditingSession.GrammarFor( new( "notes.txt", ResourceGroup.Other, "text/plain", 0, null, true, false ) ) == SourceGrammar.PlainText );
-        } );
     }
 
     private static void CheckMixedTokens( NativeCodeEditor editor )
