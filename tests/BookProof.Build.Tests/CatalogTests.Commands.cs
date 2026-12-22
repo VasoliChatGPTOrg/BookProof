@@ -106,6 +106,8 @@ public sealed partial class CatalogTests
         {
             "Severity" when args[ 0 ].Expression is LiteralExpressionSyntax => KeyAt( args, 2 ),
             "WorkspaceRibbon" => tuple.Parent?.Parent?.Parent is InvocationExpressionSyntax call && call.Expression.ToString() == "tools.Pair" ? KeyAt( args, 1 ) : null,
+            // #646. The shell states the title of a single command beside its category, so the ID is a member of the class that owns the command.
+            "ShellCatalog" when args[ 0 ].Expression is MemberAccessExpressionSyntax => KeyAt( args, 1 ),
             _ when args[ 0 ].Expression is IdentifierNameSyntax && args.Count is 2 or 3 => KeyAt( args, 1 ),
             _ => null
         };

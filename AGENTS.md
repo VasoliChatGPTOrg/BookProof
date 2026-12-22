@@ -75,9 +75,10 @@
   needs a theme selector, a marker needs a GUI test or behavior that reads it, and no class literal
   appears elsewhere. Verify the selector or reader when changing a class.
 - Put shared-control geometry and the geometry of the application's own dialogs in
-  Themes/StudioLayout.axaml. A module states the geometry of the dialogs it owns in its own
-  `Themes` layout file and gives it to the host through `IStyledModule` (#677). Resource defaults
-  must yield to explicit user/saved sizes; main-window startup geometry uses typed options.
+  Themes/StudioLayout.axaml. A module states the looks and the geometry of the controls and dialogs
+  it owns, with their touch and phone values, in its own `Themes` file and gives it to the host
+  through `IStyledModule` (#677, #649). Resource defaults must yield to explicit user/saved sizes;
+  main-window startup geometry uses typed options.
 - Group files by responsibility. StudioWindow partial declarations keep their common
   namespace; other desktop components use the namespace of their owning module.
 - Every first-party namespace starts with `Vipl.` (`Vipl.BookProof.Core`, `Vipl.BookProof.App`, …).

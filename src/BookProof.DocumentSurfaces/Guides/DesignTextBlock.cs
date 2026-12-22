@@ -73,6 +73,29 @@ public sealed partial class DesignTextBlock : SelectableTextBlock
     /// <summary>Whether this block is losing focus, while the selection it keeps for a command must not be remembered as a new one.</summary>
     public bool ReleasingFocus => _releasingFocus.Suppressed;
 
+    private DesignTouchSelection? _touch;
+
+    /// <summary>Only a mouse draws a selection. A finger may be about to scroll, so its tap and its hold select.</summary>
+    protected override void OnPointerPressed( PointerPressedEventArgs e )
+    {
+        if ( e.Pointer.Type == PointerType.Mouse )
+        {
+            base.OnPointerPressed( e );
+            return;
+        }
+
+        _touch ??= new( this );
+        _touch.Begin( e );
+    }
+
+    protected override void OnPointerMoved( PointerEventArgs e )
+    {
+        if ( e.Pointer.Type == PointerType.Mouse )
+        {
+            base.OnPointerMoved( e );
+        }
+    }
+
     protected override void OnLostFocus( FocusChangedEventArgs e )
     {
         var anchor = SelectionStart;

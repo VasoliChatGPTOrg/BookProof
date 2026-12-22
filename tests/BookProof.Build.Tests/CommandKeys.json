@@ -1033,20 +1033,19 @@
         "ValidateCommittedRevision"
       ]
     },
-    "HistoryCommand": {
+    "ShellCatalog": {
       "sources": [
-        "BookProof.Shell/Dialogs/History/HistoryCommand.cs"
+        "BookProof.Shell/Routing/ShellCommandCatalog.cs"
       ],
       "required": [
-        "History"
-      ]
-    },
-    "ApplicationMenu": {
-      "sources": [
-        "BookProof.Shell/Panels/QuickAccessMenu.cs"
-      ],
-      "required": [
-        "ApplicationMenu"
+        "ApplicationMenu",
+        "Compare",
+        "EPUB",
+        "Edit",
+        "File",
+        "History",
+        "Source",
+        "Workspace"
       ]
     }
   }

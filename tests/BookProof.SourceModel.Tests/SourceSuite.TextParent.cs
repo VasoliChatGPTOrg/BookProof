@@ -1,4 +1,3 @@
-using Vipl.BookProof.BookModel;
 using Xunit;
 
 namespace Vipl.BookProof.SourceModel.Tests;

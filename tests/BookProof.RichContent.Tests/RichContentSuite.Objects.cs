@@ -1,6 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.BlockEditing;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.RichContent.Localization;
 using Vipl.BookProof.UI.Localization;
 using Xunit;

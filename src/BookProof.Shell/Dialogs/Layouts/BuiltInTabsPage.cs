@@ -1,4 +1,3 @@
-using Avalonia.Layout;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
@@ -18,7 +17,7 @@ internal sealed class BuiltInTabsPage
     private readonly SuppressionScope _showing = new();
     private CustomWorkspace _workspace;
 
-    /// <param name="change">Applies a changed definition, which the designer can undo; null changes nothing.</param>
+    // The designer applies each changed definition and can undo it; null changes nothing.
     public BuiltInTabsPage( DialogForms forms, WorkspaceDesignRequest request, Action<CustomWorkspace?> change )
     {
         _request = request;

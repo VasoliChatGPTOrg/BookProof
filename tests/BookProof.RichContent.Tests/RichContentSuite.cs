@@ -60,7 +60,8 @@ public sealed partial class RichContentSuite : BookFixtureSuite
         workspace.Select( "passage" );
         workspace.Answer = request =>
         {
-            Assert.True( request is SourceFootnoteTarget { Existing: false, ReferencePath: Chapter } );
+            var target = Assert.IsType<SourceFootnoteTarget>( request );
+            Assert.True( target is { Existing: false, ReferencePath: Chapter } );
             workspace.Stays = false;
             return new FootnoteEdit( "1", "Note" );
         };

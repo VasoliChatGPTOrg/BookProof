@@ -15,7 +15,8 @@ internal sealed record Module( string Id, string Version, string Fingerprint, st
 internal sealed record ModulePlan( Module[] Modules, Contract[] Contracts );
 
 [ JsonUnmappedMemberHandling( JsonUnmappedMemberHandling.Disallow ) ]
-internal sealed record Evidence( string Fingerprint, string Sha256, string SourceCommit, Dictionary<string, string> TestedDependencies, string? Binary = null );
+internal sealed record Evidence( string Fingerprint, string Sha256, string SourceCommit, Dictionary<string, string> TestedDependencies,
+    string? Binary = null, ReferenceProof? Reference = null );
 
 internal sealed record LockedModule( string Id, string Version, Dictionary<string, string> Dependencies, string Package,
     string Fingerprint, string Sha256, string SourceCommit, Dictionary<string, string> TestedDependencies );
@@ -28,4 +29,5 @@ internal sealed record Composition( int Schema, LockedModule[] Modules );
 [ JsonSerializable( typeof( ModulePlan ) ) ]
 [ JsonSerializable( typeof( Evidence ) ) ]
 [ JsonSerializable( typeof( Composition ) ) ]
+[ JsonSerializable( typeof( SymbolIndex ) ) ]
 internal sealed partial class BuildJson : JsonSerializerContext;

@@ -44,9 +44,9 @@ public sealed partial class FormattingSuite
         Assert.Equal( Serbian( nameof( FormattingText.CopyInlineFormattingFirst ) ), router.Unavailable( "apply-formatting" ) );
         Assert.Null( await router.ExecuteAsync( "copy-formatting" ) );
         Assert.Equal( Serbian( nameof( FormattingText.SelectTextForInlineFormatting ) ), router.Unavailable( "apply-formatting" ) );
-        host.Refusal = "read-only";
+        host.EditRefusal = "read-only";
         Assert.All( [ .. formats, "apply-formatting" ], id => Assert.Equal( "read-only", router.Unavailable( id ) ) );
-        host.Refusal = null;
+        host.EditRefusal = null;
         foreach ( var ( id, format ) in toggles )
         {
             host.Select( "beta" );

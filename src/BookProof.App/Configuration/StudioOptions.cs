@@ -18,14 +18,6 @@ internal sealed class StudioOptions
     internal bool IsValid => Window.IsValid && Timing.IsValid && Pdf.IsValid && Design.IsValid && Print.IsValid;
 }
 
-internal sealed class DesignViewOptions
-{
-    public int VirtualizationThreshold { get; set; } = 200;
-    public double OverscanViewports { get; set; } = 1;
-
-    internal bool IsValid => VirtualizationThreshold > 0 && double.IsFinite( OverscanViewports ) && OverscanViewports >= 0;
-}
-
 internal sealed class StudioWindowOptions
 {
     public double Width { get; set; }

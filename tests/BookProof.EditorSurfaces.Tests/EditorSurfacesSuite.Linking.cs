@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.DocumentSurfaces.Localization;
 using Vipl.BookProof.Modules;
 using Xunit;

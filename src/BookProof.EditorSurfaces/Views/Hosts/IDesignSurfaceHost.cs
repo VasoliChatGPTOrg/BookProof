@@ -15,8 +15,7 @@ public interface IDesignSurfaceHost
     LinkedEditors Linked { get; }
     DesignInkController InkInput { get; }
     DesignRangeController DesignRanges { get; }
-    int VirtualizationThreshold { get; }
-    double OverscanViewports { get; }
+    DesignViewOptions Options { get; }
     bool Closed { get; }
     bool Rendering { get; }
     SuppressionScope Restoring { get; }

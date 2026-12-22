@@ -1,6 +1,6 @@
 using Vipl.BookProof.DocumentNavigation;
-using Vipl.BookProof.Synchronization.Localization;
 using Vipl.BookProof.Synchronization;
+using Vipl.BookProof.Synchronization.Localization;
 
 namespace Vipl.BookProof.App;
 

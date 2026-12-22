@@ -13,6 +13,7 @@ public sealed partial class StudioWindow
         views.Bind<PanelHost<INameScope, Button>>( () => new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer ) );
         views.Bind( CreateSourceTool );
         views.Bind( () => Galleries );
+        views.Bind( () => StyleClasses );
         views.Bind( CreateProofingPanel );
 #if BOOKPROOF_PUBLISHING
         views.Bind( () => PublicationPanel );

@@ -1,6 +1,5 @@
 using Avalonia.Input;
 using AvaloniaEdit.CodeCompletion;
-using Vipl.BookProof.Formatting.Localization;
 using NativeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;

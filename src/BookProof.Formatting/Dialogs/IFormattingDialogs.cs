@@ -9,10 +9,6 @@ public interface IFormattingDialogs<in TOwner> : IDialogPresenter<TOwner>
     Task<StyleUse?> StyleUsageAsync( TOwner owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId ) =>
         ShowAsync<StyleUse?>( owner, new StyleUsageDialog( title, usage, selectedStyleId ) );
 
-    /// <summary>Shows the classes of the book; the result is the rule or use to open, or null.</summary>
-    Task<StyleInventoryChoice?> StyleInventoryAsync( TOwner owner, StyleInventoryRequest request ) =>
-        ShowAsync<StyleInventoryChoice?>( owner, new StyleInventoryDialog( request ) );
-
     Task<UnusedStyleRemoval?> UnusedStylesAsync( TOwner owner, UnusedStyles unused ) =>
         ShowAsync<UnusedStyleRemoval?>( owner, new UnusedStylesDialog( unused ) );
 

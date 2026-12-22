@@ -88,10 +88,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-deu
           tesseract --list-langs
+      - name: Restore scoped inspection and symbol index
+        id: semantic
+        if: ${{ !inputs.rebuild_modules && steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+        uses: actions/cache/restore@v5
+        with:
+          path: .bookproof/semantic-cache
+          key: bookproof-symbols-v1-${{ inputs.module }}-lookup
+          restore-keys: bookproof-symbols-v1-${{ inputs.module }}-
       - name: Clean, inspect, build and test the module
         id: worker
         if: steps.receipt.outputs.verified == 'false'
         env:
+          # #703. Reuse verified scoped results on main pushes. Rebuilds bypass the index.
+          BOOKPROOF_IMPACT: ${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || 'off' }}
+          IMPACT_MATCH: ${{ steps.semantic.outputs.cache-matched-key }}
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
           CODEQL: ${{ steps.codeql.outputs.codeql-path }}
         run: node scripts/module-worker.cjs
@@ -144,6 +155,7 @@ jobs:
           path: |
             .bookproof/module-cache/${{ steps.cache-key.outputs.filename }}
             .bookproof/module-cache/${{ steps.cache-key.outputs.filename }}.json
+            .bookproof/module-cache/${{ inputs.module }}.impact.json
           include-hidden-files: true
           overwrite: true
           if-no-files-found: error
@@ -153,6 +165,12 @@ jobs:
         with:
           path: .bookproof/module-cache
           key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Cache verified scoped analysis
+        if: steps.worker.outputs.semantic != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/semantic-cache
+          key: ${{ steps.worker.outputs.semantic }}
       - name: Retain module inspection reports
         if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' }}
         uses: actions/upload-artifact@v7

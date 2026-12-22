@@ -29,7 +29,7 @@ public abstract class KeptListDialog<T> : DialogView where T : class
     private readonly Button _rename, _duplicate, _delete;
     private ImmutableArray<T> _entries;
 
-    /// <param name="id">The start of every control's name, such as ManagedLayout.</param>
+    // The ID starts every control's name, such as ManagedLayout.
     private protected KeptListDialog( string id, IEnumerable<T> entries, KeptListTexts texts, KeptListRules<T> rules )
     {
         CanResize = true;
@@ -47,7 +47,7 @@ public abstract class KeptListDialog<T> : DialogView where T : class
             () =>
         {
             var renamed = _name.Text!.Trim();
-            Edit( ( entries, entry ) => rules.Rename( entries, entry, renamed ), renamed );
+            Edit( ( current, entry ) => rules.Rename( current, entry, renamed ), renamed );
         } );
         _duplicate = Forms.ActionButton( id + "Duplicate", ShellText.DuplicateStyle, () => Edit( rules.Duplicate, SelectedName ) );
         _delete = Forms.ActionButton( id + "Delete", ShellText.RibbonDelete, () => Edit( rules.Delete, null ) );

@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
@@ -11,12 +12,14 @@ using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Shell.Localization;
+using Vipl.BookProof.Shell.Panels;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
+using Vipl.BookProof.UI.Themes;
 using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;
@@ -153,6 +156,31 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.Equal( WorkspaceFormFactor.Phone, WorkspaceFormFactors.Classify( new( 900, 599 ), true ) );
         Assert.Equal( WorkspaceFormFactor.Phone, WorkspaceFormFactors.Classify( new( 599, 900 ), false ) );
         Assert.Equal( WorkspaceFormFactor.Desktop, WorkspaceFormFactors.Classify( new( 900, 599 ), false ) );
+    }
+
+    // #573 and #649: a module states the touch and phone values of its own metrics, and a view gets them together with the shared ones.
+    [ AvaloniaFact( DisplayName = "A form factor gives a view the touch values of the shared layout and of the modules" ) ]
+    public void FormFactorCollectsModules()
+    {
+        IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
+        Application.Current!.Styles.AddRange( themes );
+        try
+        {
+            ResourceDictionary view = [];
+            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Tablet );
+            Assert.True( Value( "Command.MinHeight" ) is 40d && Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Shell.SingleToolPanel" ) is null );
+            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Phone );
+            Assert.True( Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Workspace.PhoneMinimumWidth" ) is 320d && Value( "Shell.SingleToolPanel" ) is true );
+            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Desktop );
+            Assert.Empty( view.MergedDictionaries );
+            return;
+
+            object? Value( string name ) => view.TryGetResource( "Studio.Layout." + name, null, out var value ) ? value : null;
+        }
+        finally
+        {
+            Application.Current.Styles.RemoveAll( themes );
+        }
     }
 
     // #646 and #651: shortcuts and palette results resolve against this window's contributed catalog, including replacements.
@@ -293,6 +321,38 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.True( WorkspacePanelLayout.SinglePanel( false, false, false, DockRegion.Bottom ) == ( false, true, true ) );
         Assert.True( WorkspacePanelLayout.SinglePanel( true, false, true, DockRegion.Left ) == ( true, false, true ) );
         Assert.True( WorkspacePanelLayout.SinglePanel( true, true, true, null ) == ( true, true, false ) );
+    }
+
+    // #573, criterion 3. The tools below the document leave their height to the typing above the on-screen keyboard. They stay open at their
+    // height, take no key while nobody sees them, and answer a command that asks for one of them.
+    [ AvaloniaFact( DisplayName = "Folded bottom tools stay open at their height and unfold when a command asks for one" ) ]
+    public void FoldsBottomTools()
+    {
+        IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
+        Application.Current!.Styles.AddRange( themes );
+        try
+        {
+            Grid body = new()
+            {
+                ColumnDefinitions = new( "200,5,*,5,200" )
+            };
+            DocumentSurface document = new( new NameScope(), body );
+            StackPanel tools = new();
+            document.Bottom.Content = tools;
+            WorkspacePanelLayout panels = new( body, document, new Border(), new Border(), body );
+            panels.SetBottom( true, 240 );
+            panels.BottomFolded = true;
+            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
+            var row = document.Root.RowDefinitions[ DocumentSurface.DocumentToolRow ];
+            Assert.True( row is { Height.Value: 240, MaxHeight: 0 } && document.Bottom.IsVisible && !tools.IsVisible && !panels.BottomShown );
+            panels.ShowBottom( null );
+            panels.Arrange<TestFloatingTool>( 1400, new(), null, false );
+            Assert.True( row.Height.Value is 240 && double.IsPositiveInfinity( row.MaxHeight ) && tools.IsVisible && panels is { BottomFolded: false, BottomShown: true } );
+        }
+        finally
+        {
+            Application.Current.Styles.RemoveAll( themes );
+        }
     }
 
     // #651 moves the tab-strip, hidden-region and insertion checks from GuiSuite.Docking (850b1229)

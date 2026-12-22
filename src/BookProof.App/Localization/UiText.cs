@@ -21,9 +21,9 @@ internal static partial class UiText
 
     private static string Caption( EditorView view ) => view switch
     {
-        EditorView.Code => Code,
-        EditorView.Split => Split,
-        _ => Design
+        EditorView.Code => DocumentSurfacesText.Code,
+        EditorView.Split => DocumentSurfacesText.Split,
+        _ => DocumentSurfacesText.Design
     };
 
     internal static string Caption( AppearancePreference preference ) => preference switch

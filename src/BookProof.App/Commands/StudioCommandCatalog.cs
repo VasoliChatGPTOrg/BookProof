@@ -7,8 +7,8 @@ using Vipl.BookProof.Modules;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
-using Vipl.BookProof.Synchronization.Localization;
 using Vipl.BookProof.Synchronization;
+using Vipl.BookProof.Synchronization.Localization;
 using Vipl.BookProof.Workspaces.Compare;
 
 namespace Vipl.BookProof.App.Commands;

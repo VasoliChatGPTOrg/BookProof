@@ -1,5 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.Navigation.Themes.NavigationLayout">
-  <!-- Geometry of the Find panel Navigation owns (#649). The host adds these styles after its own; a view that
+  <!-- Geometry of the Find panel, the contents list and the book views Navigation owns (#649). The host adds these styles after its own; a view that
        hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.FindPanel.Field.Width">170</x:Double>
@@ -23,7 +23,29 @@
     <Thickness x:Key="Studio.Layout.CommandPalette.Icon.Margin">0,1,10,0</Thickness>
     <x:Double x:Key="Studio.Layout.CommandPalette.Icon.Size">16</x:Double>
     <x:Double x:Key="Studio.Layout.CommandPalette.Query.MinHeight">36</x:Double>
+    <x:Double x:Key="Studio.Layout.Contents.Indent">14</x:Double>
+    <x:Double x:Key="Studio.Layout.Contents.RowHeight">28</x:Double>
+    <Thickness x:Key="Studio.Layout.Contents.RowPadding">12,4</Thickness>
+    <Thickness x:Key="Studio.Layout.Contents.ViewsMargin">8,2,8,4</Thickness>
+    <Thickness x:Key="Studio.Layout.Contents.ViewPadding">8,2</Thickness>
+    <!-- The touch layouts replace the metrics above with these (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:Double x:Key="Studio.Layout.Contents.RowHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.CommandPalette.Query.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">40</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
+  <Style Selector="Window.studio StackPanel.studio-book-views">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Contents.ViewsMargin}" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton.studio-book-view">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.ViewPadding}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-contents-list ListBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Contents.RowHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.RowPadding}" />
+  </Style>
   <Style Selector="Window.studio :is(Grid).studio-find-panel">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Inset}" />
   </Style>

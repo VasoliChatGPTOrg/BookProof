@@ -28,8 +28,6 @@ public interface IStyleLibraryDialogs
 {
     Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId );
 
-    Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request );
-
     Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context );
 
     Task<string?> RenameAsync( NamedStyle style );

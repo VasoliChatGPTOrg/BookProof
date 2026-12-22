@@ -22,14 +22,14 @@ public sealed partial class RichContentSuite
         string[] writing = [ "insert-footnote", "insert-endnote", "insert-index-entry", "insert-index" ];
         workspace.Select( "Alpha" );
         Assert.Equal( ControlsText.SelectMatchingDocumentObject, await router.ExecuteAsync( "footnote-remove" ) );
-        workspace.Refusal = "read-only";
+        workspace.EditRefusal = "read-only";
         Assert.All( writing, id => Assert.Equal( "read-only", router.Unavailable( id ) ) );
         Assert.Equal( ControlsText.SelectMatchingDocumentObject, router.Unavailable( "footnote-remove" ) );
         Assert.Empty( workspace.Shown() );
         await AssertAsksAsync( workspace, "footnote-renumber", "numbering" );
         workspace.Select( "4</a></p>" );
         Assert.Equal( "read-only", router.Unavailable( "footnote-remove" ) );
-        workspace.Refusal = null;
+        workspace.EditRefusal = null;
         await AssertAsksAsync( workspace, "footnote-remove", ControlsText.Format( RichContentText.RemoveFootnoteAndBody, "4", Chapter, "One" ) );
         await AssertAsksAsync( workspace, "insert-footnote", "note in " + Chapter );
         await AssertAsksAsync( workspace, "insert-endnote", NotesErrors.FootnoteCaretRequired );
@@ -71,7 +71,8 @@ public sealed partial class RichContentSuite
 
         workspace.Answer = asked =>
         {
-            Assert.True( asked is FootnoteNumberingPreview { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
+            var preview = Assert.IsType<FootnoteNumberingPreview>( asked );
+            Assert.True( preview is { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
             return ImmutableHashSet<string>.Empty;
         };
         Assert.Equal( [ "numbering", "refresh", ControlsText.Format( RichContentText.FootnotesRenumbered, 1 ) ], await RenumberAsync( workspace ) );

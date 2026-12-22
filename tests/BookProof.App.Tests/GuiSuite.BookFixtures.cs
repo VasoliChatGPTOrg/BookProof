@@ -199,7 +199,7 @@ public abstract partial class GuiSuite
         ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: var id } && id == elementId ).Value;
 
     /// <summary>Loads the sample scan under a name with the test page renderer.</summary>
-    private protected void LoadSampleScan( StudioWindow studio, string name )
+    private protected static void LoadSampleScan( StudioWindow studio, string name )
     {
         studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
         Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), name ) );

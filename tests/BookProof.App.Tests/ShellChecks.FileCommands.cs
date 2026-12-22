@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     /// <summary>The sample revision with a cover image that is not text.</summary>
-    private Book SampleWithCover()
+    private static Book SampleWithCover()
     {
         var book = Sample( "revision.epub" );
         book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];

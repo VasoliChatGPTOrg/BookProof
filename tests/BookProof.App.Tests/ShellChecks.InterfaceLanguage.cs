@@ -140,7 +140,7 @@ public sealed partial class ShellChecks
             var ( session, state, draft ) = ( studio.Session, studio.State, buffer.Draft );
             var translated = HandOver( studio, "interface-language-serbian" );
             Assert.True( setting.Saved == InterfaceLanguage.Serbian && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianLatinTag
-                && Home( translated ) == UiText.Resources.GetString( nameof( EditWorkspaceText.Home ), serbian ),
+                && Home( translated ) == EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), serbian ),
                 "The open workspace did not switch to Serbian: " + Home( translated ) );
             Assert.True( ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state ) && buffer.Draft == draft && buffer.Modified,
                 "The workspace or its draft did not survive the language change" );
@@ -156,7 +156,7 @@ public sealed partial class ShellChecks
             var english = translated.Successor;
             Assert.True( english is not null, "Choosing English did not hand the workspace back" );
             Pump( english.AdoptionTask );
-            Assert.True( setting.Saved == InterfaceLanguage.English && Home( english ) == UiText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture )
+            Assert.True( setting.Saved == InterfaceLanguage.English && Home( english ) == EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture )
                 && ReferenceEquals( english.Session, session ) && buffer.Draft == draft,
                 "The workspace did not return to English with its draft" );
             Assert.True( OceanPalette( english ) == englishOcean, $"The preset palette caption stayed in Serbian: {OceanPalette( english )}" );
@@ -190,7 +190,7 @@ public sealed partial class ShellChecks
             var translated = HandOver( studio, "interface-language-serbian-cyrillic" );
             var home = ( string ) translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
             Assert.True( setting.Saved == InterfaceLanguage.SerbianCyrillic && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianCyrillicTag
-                && home == UiText.Resources.GetString( nameof( EditWorkspaceText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
+                && home == EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
                 "The open workspace did not switch to Serbian Cyrillic: " + home );
             Assert.True( ReferenceEquals( translated.Session, session ) && buffer.Draft == draft && buffer.Modified, "The workspace or its draft did not survive the change to Cyrillic" );
             Assert.True( translated.GlobalStatus.Text?.Contains( ShellText.SerbianCyrillicLanguageName, StringComparison.Ordinal ), translated.GlobalStatus.Text ?? "" );
@@ -256,13 +256,14 @@ public sealed partial class ShellChecks
         {
             setting.Apply();
             var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-            // #651 and #521: the save state comes from the shell and Home still checks the host satellite.
+            // #651, #649 and #521: the save state comes from the shell and Home from the Edit workspace; the host satellite has a text of its own.
+            Assert.NotEqual( UiText.Resources.GetString( nameof( UiText.TheSerbianInterfaceCatalogIsMissing ), CultureInfo.InvariantCulture ), UiText.TheSerbianInterfaceCatalogIsMissing );
             var englishSaved = ShellText.Resources.GetString( nameof( ShellText.Saved ), CultureInfo.InvariantCulture );
             Assert.True( CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag && ShellText.Saved != englishSaved
                 && ShellText.Saved == ShellText.Resources.GetString( nameof( ShellText.Saved ), serbian ) );
             var translated = OpenStudio();
             var homeTab = translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home );
-            Assert.True( EditWorkspaceText.Home != UiText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture ) && Equals( homeTab.Header, EditWorkspaceText.Home ),
+            Assert.True( EditWorkspaceText.Home != EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture ) && Equals( homeTab.Header, EditWorkspaceText.Home ),
                 "The next workspace did not open in Serbian" );
             Pump( translated.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
             Pump( translated.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );

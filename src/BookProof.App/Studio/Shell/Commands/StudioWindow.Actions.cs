@@ -1,6 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.Modules;
-using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 

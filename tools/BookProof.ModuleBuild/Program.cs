@@ -22,6 +22,9 @@ var module = plan.Modules.Single( item => item.Id == args[ 1 ] );
 
 switch ( args )
 {
+    case [ "index", _, var origin ]:
+        store.Index( module, origin );
+        break;
     case [ "upstream", _ ]:
         Console.WriteLine( JsonSerializer.Serialize( store.Upstream( module, false ), BuildJson.Default.PackageHashes ) );
         break;

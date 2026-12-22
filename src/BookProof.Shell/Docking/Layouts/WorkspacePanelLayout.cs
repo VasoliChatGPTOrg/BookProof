@@ -16,6 +16,12 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
     private double Width( int column, GridLength remembered, double fallback ) =>
         body.ColumnDefinitions[ column ].Width.Value > 0 ? body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
 
+    /// <summary>Whether the bottom tools leave their height to the document for now, although they stay open (#573). Asking for one of them unfolds them.</summary>
+    public bool BottomFolded { get; set; }
+
+    /// <summary>Whether a person sees the bottom tools: they are open, and neither folded nor behind the one panel that a phone shows.</summary>
+    public bool BottomShown => document.Bottom.IsVisible && document.Root.RowDefinitions[ DocumentToolRow ].MaxHeight > 0;
+
     public void RestoreWidths( WorkspaceToolLayout tools )
     {
         _navigatorPanelWidth = new( tools.NavigatorWidth );
@@ -34,6 +40,7 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
     public void ShowBottom( WorkspaceToolLayout? tools )
     {
         var current = document.Root.RowDefinitions[ DocumentToolRow ].Height;
+        BottomFolded = false;
         document.Bottom.IsVisible = true;
         if ( current.Value < WorkspaceToolLayout.MinimumBottomHeight )
         {
@@ -64,7 +71,7 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
             ( hideNavigator, hideInspector, hideBottom ) = OneToolPanel( hideNavigator, hideInspector, dock );
         }
 
-        SuppressBottomTools( hideBottom );
+        SuppressBottomTools( hideBottom || BottomFolded );
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
         ApplyPanel( navigator, 0, 1, hideNavigator, ref _navigatorPanelWidth );
         ApplyPanel( inspector, 4, 3, hideInspector, ref _inspectorPanelWidth );
@@ -103,6 +110,11 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
         var limit = suppress ? 0 : double.PositiveInfinity;
         editor.RowDefinitions[ DocumentToolRow ].MaxHeight = limit;
         editor.RowDefinitions[ DocumentToolDividerRow ].MaxHeight = limit;
+        // Neither the keyboard nor a screen reader may enter tools that nobody sees.
+        if ( document.Bottom.Content is Control tools )
+        {
+            tools.IsVisible = !suppress;
+        }
     }
 
     private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )

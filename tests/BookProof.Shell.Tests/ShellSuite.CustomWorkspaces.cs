@@ -6,7 +6,6 @@ using Avalonia.Threading;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Localization;
-using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Xunit;
 
@@ -45,7 +44,7 @@ public sealed partial class ShellSuite
 
         // The buttons say how far the selected tab can move, and a hidden tab has no place to move from.
         Assert.True( Moves() == ( false, true ) && ReferenceEquals( tabs.SelectedItem, tabs.Items[ 0 ] ) );
-        Press( "WorkspaceDesignerTabLater" );
+        PressNamed( "WorkspaceDesignerTabLater" );
         Assert.True( Moves() == ( true, false ) && Selected() == Row( "Home", ShellText.TabInHeader ) );
         Select( "Insert" );
         Assert.Equal( ( false, false ), Moves() );
@@ -59,11 +58,11 @@ public sealed partial class ShellSuite
         Assert.True( Selected() == Row( "Proofing", ShellText.TabUnderMoreTabs ) && designer.Candidate() is { InitialTab: nameof( StudioRibbonTab.Home ) } built
             && built.Tabs.SequenceEqual( [ StudioRibbonTab.View, StudioRibbonTab.Home, StudioRibbonTab.Insert ] ) && built.Optional.SequenceEqual( [ StudioRibbonTab.Proofing ] ) );
 
-        Press( "WorkspaceDesignerBlank" );
+        PressNamed( "WorkspaceDesignerBlank" );
         Assert.True( Rows().All( row => row.EndsWith( ShellText.TabHidden, StringComparison.Ordinal ) ) && !Named<Button>( "WorkspaceDesignerSave" ).IsEnabled
             && !string.IsNullOrEmpty( Named<TextBlock>( "WorkspaceDesignerError" ).Text ),
             "A workspace without a tab can be saved" );
-        Press( "WorkspaceDesignerReset" );
+        PressNamed( "WorkspaceDesignerReset" );
         Assert.True( Named<Button>( "WorkspaceDesignerSave" ).IsEnabled && designer.Candidate() is { Id: "desk", Name: "Desk", InitialTab: nameof( StudioRibbonTab.Home ) } again
             && again.Tabs.SequenceEqual( basis.Tabs ) && again.Optional.SequenceEqual( basis.Optional ) );
 
@@ -71,7 +70,7 @@ public sealed partial class ShellSuite
         for ( var step = 0; step < 5; step ++ )
         {
             Assert.True( Named<Button>( "WorkspaceDesignerUndo" ).IsEnabled, "Only " + step + " steps can be undone" );
-            Press( "WorkspaceDesignerUndo" );
+            PressNamed( "WorkspaceDesignerUndo" );
         }
 
         Assert.False( Named<Button>( "WorkspaceDesignerUndo" ).IsEnabled );
@@ -80,7 +79,7 @@ public sealed partial class ShellSuite
 
         T Named<T>( string name ) where T : Control => designer.Names.Find<T>( name )!;
 
-        void Press( string name ) => PressButton( Named<Button>( name ) );
+        void PressNamed( string name ) => PressButton( Named<Button>( name ) );
 
         string[] Rows() => [ .. tabs.Items.Select( row => row!.ToString()! ) ];
 
@@ -115,7 +114,7 @@ public sealed partial class ShellSuite
         list.SelectedIndex = 2;
         PressButton( Named<Button>( "ManagedWorkspaceDelete" ) );
         PressButton( Named<Button>( "ManagedWorkspacesApply" ) );
-        Assert.True( result is ImmutableArray<CustomWorkspace> and [ { Id: "desk", Name: "Evening" }, { Name: "Evening (2)" } copy ] && copy.Id is not ( "desk" or "bench" ) );
+        Assert.True( result is ImmutableArray<CustomWorkspace> and [ { Id: "desk", Name: "Evening" }, { Name: "Evening (2)", Id: not ( "desk" or "bench" ) } ] );
         Assert.Equal( [ "Desk", "Bench" ], kept.Select( workspace => workspace.Name ) );
 
         list.SelectedIndex = 0;
@@ -143,7 +142,6 @@ public sealed partial class ShellSuite
         ImmutableArray<CustomWorkspace> kept = [ desk, Desk( "bench", "Bench" ) ];
         var ( writes, closed, stored ) = ( 0, false, true );
         List<string?> followed = [];
-        string? status = null;
         WorkspaceLibrary library = new( () => kept, next =>
         {
             writes ++;
@@ -184,7 +182,7 @@ public sealed partial class ShellSuite
 
         async Task<string?> Manage( CustomWorkspace? open, Func<ImmutableArray<CustomWorkspace>, ImmutableArray<CustomWorkspace>?> edit )
         {
-            status = null;
+            string? status = null;
             await library.ManageAsync( open, entries => Task.FromResult( edit( entries ) ), workspace => followed.Add( workspace?.Name ), message => status = message );
             return status;
         }

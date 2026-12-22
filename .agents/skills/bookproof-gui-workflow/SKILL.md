@@ -17,7 +17,7 @@ Apply the general, C#, Avalonia and BookProof coding-style skills first. This sk
 
 - `StudioWindow` is the only production UI. Reach it through `App.CreateMainWindow`; `--demo` and `--mockup` use the same shell.
 - Reuse the shared ribbon components in `src/BookProof.App/Shell/Ribbon` and the command catalog in `src/BookProof.App/Commands/StudioCommandCatalog.cs`. A command has one catalog definition: stable ID, label, icon, tone and shortcut. Ribbon buttons, menus and command search are placements of that definition, never copies of its logic.
-- Take colors, brushes, spacing, typography and control metrics from the theme dictionaries in `src/BookProof.App/Themes` (`StudioLayout.axaml` for geometry) through `DynamicResource`. Add a named resource instead of a literal value.
+- Take colors, brushes, spacing, typography and control metrics from the theme dictionaries in `src/BookProof.UI/Themes` (`StudioLayout.axaml` for geometry) and in the `Themes` folder of the owning module through `DynamicResource`. Add a named resource instead of a literal value.
 - The project sets `AvaloniaUseCompiledBindingsByDefault` to false and builds most of the shell in C#. Where a view binds in AXAML, declare `x:DataType` and use compiled bindings so that a wrong path fails the build.
 - Put visible text in `Localization/UiText.resx`. Give every interactive control an accessible name; icon-only commands also need a tooltip.
 - Declare styled properties as `[ StyledProperty ]` partial properties.

@@ -49,9 +49,7 @@ public sealed partial class StudioWindow
 
         public DesignRangeController DesignRanges => Window.DesignRanges;
 
-        public int VirtualizationThreshold => Window.Options.Design.VirtualizationThreshold;
-
-        public double OverscanViewports => Window.Options.Design.OverscanViewports;
+        public DesignViewOptions Options => Window.Options.Design;
 
         public string CopyShortcut => ShortcutConvention.Current.Describe( Key.C, ShortcutKeys.Command );
 

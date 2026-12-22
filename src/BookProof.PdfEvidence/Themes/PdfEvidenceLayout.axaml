@@ -1,5 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.PdfEvidence.Themes.PdfEvidenceLayout">
-  <!-- Geometry of the PDF panels PdfEvidence owns (#649). The host adds these styles after its own; a view that
+  <!-- Geometry and colors of the PDF pages, toolbars and panels PdfEvidence owns (#649). The host adds these styles after its own; a view that
        hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
   <Styles.Resources>
     <Thickness x:Key="Studio.Layout.Pdf.Action.Margin">2</Thickness>
@@ -24,7 +24,47 @@
     <x:Double x:Key="Studio.Layout.PdfRegionDialog.Width">460</x:Double>
     <x:Double x:Key="Studio.Layout.PdfRegionDialog.Height">500</x:Double>
     <x:Double x:Key="Studio.Layout.PdfRegion.Label.Width">90</x:Double>
+    <x:Double x:Key="Studio.Layout.PdfViewport.FallbackHeight">600</x:Double>
+    <x:Double x:Key="Studio.Layout.PdfViewport.FallbackWidth">300</x:Double>
+    <x:Double x:Key="Studio.Layout.PdfViewport.FitInset">20</x:Double>
+    <x:Double x:Key="Studio.Layout.PdfContinuous.PageGap">12</x:Double>
+    <x:Double x:Key="Studio.Layout.PdfViewport.MinimumFit">100</x:Double>
+    <Thickness x:Key="Studio.Layout.Pdf.Toolbar.Inset">4</Thickness>
+    <x:Double x:Key="Studio.Layout.Pdf.PageInput.Width">62</x:Double>
+    <x:Double x:Key="Studio.Layout.Pdf.PageInput.MinHeight">27</x:Double>
+    <x:Double x:Key="Studio.Layout.Pdf.IconCommand.Size">27</x:Double>
+    <Thickness x:Key="Studio.Layout.Pdf.IconCommand.Padding">4</Thickness>
+    <Thickness x:Key="Studio.Layout.Pdf.Image.Margin">8</Thickness>
+    <Thickness x:Key="Studio.Layout.Pdf.RenderStatus.Inset">16</Thickness>
+    <x:Double x:Key="Studio.Layout.Pdf.RenderStatus.Gap">8</x:Double>
+    <!-- The touch layouts replace the metrics above with these (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:Double x:Key="Studio.Layout.Pdf.IconCommand.Size">40</x:Double>
+      <x:Double x:Key="Studio.Layout.PdfAlignment.Markers.MinHeight">40</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
+  <Style Selector="Window.studio Button.studio-pdf-icon-command.selected">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+  </Style>
+  <Style Selector="Window.studio WrapPanel.studio-pdf-toolbar">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.Toolbar.Inset}" />
+  </Style>
+  <Style Selector="Window.studio NumericUpDown.studio-pdf-page-input">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Pdf.PageInput.Width}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Pdf.PageInput.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-pdf-icon-command">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Pdf.IconCommand.Size}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Pdf.IconCommand.Size}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Pdf.IconCommand.Padding}" />
+  </Style>
+  <Style Selector="Window.studio :is(Control).studio-pdf-image">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.Image.Margin}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-pdf-render-status">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.RenderStatus.Inset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Pdf.RenderStatus.Gap}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-pdf-continuous-page">
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.PdfContinuous.PageBorder}" />
   </Style>

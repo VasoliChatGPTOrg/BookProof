@@ -1,0 +1,88 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+
+namespace Vipl.BookProof.View.TestFixtures;
+
+/// <summary>What a platform reports while a finger taps, slides over or holds a point of a headless window (#573).</summary>
+public static class FingerGestures
+{
+    /// <summary>The moves that the platform reports while a finger drags something, and while it flicks a page.</summary>
+    public const int SlowMoves = 30;
+    public const int FastMoves = 4;
+
+    /// <summary>More taps than even a busy machine needs until two of them follow each other as fast as a person taps.</summary>
+    private const int MostTaps = 20;
+
+    private static readonly TimeSpan LongestHold = TimeSpan.FromSeconds( 30 );
+
+    public static void Tap( Window window, Point point )
+    {
+        window.TouchEnd( window.TouchBegin( point ), point );
+        Settle( window );
+    }
+
+    /// <summary>Taps until the platform takes two taps for one gesture.</summary>
+    public static void DoubleTap( Window window, Point point )
+    {
+        var taken = false;
+        window.AddHandler( InputElement.DoubleTappedEvent, Notice, RoutingStrategies.Bubble, true );
+        for ( var tap = 0; tap < MostTaps && !taken; tap ++ )
+        {
+            window.TouchEnd( window.TouchBegin( point ), point );
+        }
+        window.RemoveHandler( InputElement.DoubleTappedEvent, Notice );
+        if ( !taken )
+        {
+            throw new TimeoutException( "The platform took no two taps for a double tap." );
+        }
+        Settle( window );
+        return;
+
+        void Notice( object? sender, TappedEventArgs e ) => taken = true;
+    }
+
+    public static void Slide( Window window, Point from, Vector by, int moves = SlowMoves ) => Slide( window, window.TouchBegin( from ), from, by, moves );
+
+    private static void Slide( Window window, IHeadlessTouchPointer finger, Point from, Vector by, int moves )
+    {
+        for ( var move = 1; move <= moves; move ++ )
+        {
+            window.TouchMove( finger, from + by * move / moves );
+            Dispatcher.UIThread.RunJobs();
+        }
+        window.TouchEnd( finger, from + by );
+        Settle( window );
+    }
+
+    /// <summary>Holds a finger still until the platform's time for a hold has passed, and lifts it there or at the end of a slide.</summary>
+    public static async Task HoldAsync( Window window, Point point, Vector by = default )
+    {
+        TaskCompletionSource held = new();
+        window.AddHandler( InputElement.HoldingEvent, Notice, RoutingStrategies.Bubble, true );
+        var finger = window.TouchBegin( point );
+        await held.Task.WaitAsync( LongestHold );
+        window.RemoveHandler( InputElement.HoldingEvent, Notice );
+        Settle( window );
+        Slide( window, finger, point, by, by == default ? 0 : SlowMoves );
+        return;
+
+        void Notice( object? sender, HoldingRoutedEventArgs e )
+        {
+            if ( e.HoldingState == HoldingState.Started )
+            {
+                held.TrySetResult();
+            }
+        }
+    }
+
+    private static void Settle( Window window )
+    {
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+    }
+}

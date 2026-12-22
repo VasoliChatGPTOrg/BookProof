@@ -33,7 +33,7 @@ public sealed partial class RichContentSuite
         /// <summary>The user's answer to a dialog that shows this request. A null cancels it.</summary>
         public Func<object?, object?> Answer { get; set; } = _ => null;
 
-        public string? Refusal { get; set; }
+        public string? EditRefusal { get; set; }
 
         public Func<string[], string?> ElementRefusal { get; set; } = _ => null;
 
@@ -55,12 +55,10 @@ public sealed partial class RichContentSuite
         {
             get
             {
-                if ( _document?.ReadFrom( Buffer.Draft ) != true )
-                {
-                    _document?.Dispose();
-                    _document = new( Buffer.Draft );
-                }
-                return _document;
+                if ( _document?.ReadFrom( Buffer.Draft ) == true )
+                    return _document;
+                _document?.Dispose();
+                return _document = new( Buffer.Draft );
             }
         }
 
@@ -69,19 +67,19 @@ public sealed partial class RichContentSuite
         /// <summary>The state of the editor refuses the commands before they look at the selection.</summary>
         public async Task AssertReadOnlyAsync( params string[] commands )
         {
-            Refusal = "read-only";
+            EditRefusal = "read-only";
             foreach ( var id in commands )
             {
-                Assert.Equal( Refusal, Router.Unavailable( id ) );
-                Assert.Equal( Refusal, await Router.ExecuteAsync( id ) );
+                Assert.Equal( EditRefusal, Router.Unavailable( id ) );
+                Assert.Equal( EditRefusal, await Router.ExecuteAsync( id ) );
             }
-            Refusal = null;
+            EditRefusal = null;
         }
 
         /// <summary>The log since the last call, so that each step of a check names only its own lines.</summary>
         public string[] Shown() => TakeShown( Log );
 
-        public string? EditingUnavailable() => Refusal;
+        public string? EditingUnavailable() => EditRefusal;
 
         public string? ElementsUnavailable( string[] elements ) => ElementRefusal( elements );
 

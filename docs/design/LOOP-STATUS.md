@@ -93,7 +93,8 @@ Formatting owns galleries and paragraph inspection (#677). DocumentSurfaces
 owns the role, order, buffers, source header and mode commands of a book pane.
 Zoom dispatch uses the active book or PDF through document capabilities (#652).
 Shell owns project inputs and recent files. UI supplies the palette, shared
-metrics and theme selection. Six packages contribute dialog geometry (#649).
+metrics and theme selection. A package states the looks and geometry of its own
+controls and dialogs (#649).
 Lexicon, Navigation and SourceEditing run dialog checks in a headless module
 host. Studio retains the corresponding cross-module interactions (#667).
 

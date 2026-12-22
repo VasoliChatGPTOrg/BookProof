@@ -88,12 +88,9 @@ public sealed partial class FormattingSuite
     private sealed class LibraryDialogs : IStyleLibraryDialogs
     {
         internal Func<IReadOnlyList<StyleUsageEntry>, StyleUse?>? Usage { get; set; }
-        internal Func<StyleInventoryRequest, StyleInventoryChoice?>? Inventory { get; set; }
 
         public Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId ) =>
             Task.FromResult( Scripted( Usage )( usage ) );
-
-        public Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request ) => Task.FromResult( Scripted( Inventory )( request ) );
 
         internal Func<NamedStyle, bool, StyleEditorContext, NamedStyle?>? Edit { get; set; }
         internal Func<NamedStyle, string?>? Rename { get; set; }

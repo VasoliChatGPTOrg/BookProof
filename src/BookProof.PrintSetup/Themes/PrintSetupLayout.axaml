@@ -38,6 +38,12 @@
     <Thickness x:Key="Studio.Layout.PrintPreview.StatusInset">8,4</Thickness>
     <Thickness x:Key="Studio.Layout.PrintPreview.MessageInset">24</Thickness>
   </Styles.Resources>
+  <Style Selector="Window.studio TextBlock.studio-print-preview-problems">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport">
+    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
+  </Style>
   <Style Selector="Window.studio StackPanel.studio-print-settings">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>

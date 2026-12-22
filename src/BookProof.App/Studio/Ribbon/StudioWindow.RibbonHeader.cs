@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
 
     private IElement? RibbonElement()
     {
-        if ( PdfFocused || SelectedContent() is not ( var model, var range ) )
+        if ( PdfFocused || SelectedContent() is not var ( model, range ) )
             return null;
         var position = range.Active;
         var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );

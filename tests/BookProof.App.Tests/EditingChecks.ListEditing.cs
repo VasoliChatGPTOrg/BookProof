@@ -106,7 +106,7 @@ public sealed partial class EditingChecks
         PumpCommand( studio );
     }
 
-    private Book ListBook()
+    private static Book ListBook()
     {
         var book = Sample( "revision.epub" );
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Lists</title></head><body><p id='a'>Alpha <strong id='mark'>bold</strong></p><p id='b'>Beta <a id='link' href='#a'>link</a></p></body></html>" ) );

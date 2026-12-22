@@ -1,0 +1,76 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.EditorSurfaces.Themes.EditorSurfacesLayout">
+  <!-- Looks and geometry of the document panes: their headers, badges, modes and placeholders (#649). The host adds these styles after the shared
+       ones; a view that hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
+  <Styles.Resources>
+    <x:String x:Key="Studio.Layout.SourcePane.Rows">30,*</x:String>
+    <Thickness x:Key="Studio.Layout.SourcePane.LabelInset">8,0,0,0</Thickness>
+    <Thickness x:Key="Studio.Layout.SourcePane.BadgePadding">5,1</Thickness>
+    <x:Double x:Key="Studio.Layout.SourcePane.BookNameMaxWidth">220</x:Double>
+    <Thickness x:Key="Studio.Layout.SourcePane.EmptyInset">20</Thickness>
+    <x:String x:Key="Studio.Layout.Ruler.Rows">20,*</x:String>
+    <x:Double x:Key="Studio.Layout.ResourceStack.Gap">10</x:Double>
+    <Thickness x:Key="Studio.Layout.PreviewState.Margin">8,4</Thickness>
+    <x:String x:Key="Studio.Layout.SourcePane.HeaderColumns">Auto,*,Auto</x:String>
+    <Thickness x:Key="Studio.Layout.ResourceBoundary.DesignInset">0,12,0,4</Thickness>
+    <!-- The touch layouts replace the metrics above with these (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:String x:Key="Studio.Layout.SourcePane.Rows">48,*</x:String>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Window.studio Border.studio-source-badge">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-badge TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-read-only Border.studio-source-badge">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-read-only Border.studio-source-badge TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-revision-header">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source.studio-active-source">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-revision-header Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton.studio-pane-mode">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-filename, Window.studio TextBlock.studio-source-book">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.LabelInset}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-book">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.SourcePane.BookNameMaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-badge">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.LabelInset}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.SourcePane.BadgePadding}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-badge TextBlock">
+    <Setter Property="FontSize" Value="10" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-source-placeholder">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.EmptyInset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.SourcePane.EmptyGap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-design-resource-boundary">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ResourceBoundary.DesignInset}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-resource-stack">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ResourceStack.Gap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-preview-state">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PreviewState.Margin}" />
+  </Style>
+</Styles>

@@ -169,7 +169,7 @@ public sealed partial class FormattingSuite
         /// <summary>Ends when the user closes the open dialog.</summary>
         public Task Closing { get; set; } = Task.CompletedTask;
 
-        public string? Refusal { get; set; }
+        public string? EditRefusal { get; set; }
 
         public string? PositionRefusal { get; set; }
 
@@ -200,7 +200,7 @@ public sealed partial class FormattingSuite
 
         public string[] Shown() => TakeShown( _log );
 
-        public string? EditingUnavailable() => Refusal;
+        public string? EditingUnavailable() => EditRefusal;
 
         public string? SelectionUnavailable() => PositionRefusal;
 

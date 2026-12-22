@@ -32,7 +32,7 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
 
     private async Task NavigateAsync( bool? forward )
     {
-        if ( current() is not { } session || session.ActiveBuffer is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
+        if ( current() is not { ActiveBuffer: { } buffer } session || session.BookFor( buffer.Side ) is not { } book )
             return;
         var side = buffer.Side;
         var set = Read();

@@ -418,6 +418,7 @@
     "Register -> router.RegisterGroup(lambda)",
     "Register -> router.RegisterPrefix(DeletePrefix)",
     "Register -> router.RegisterPrefix(DuplicatePrefix)",
+    "Register -> router.RegisterPrefix(InstancesPrefix)",
     "Register -> router.RegisterPrefix(ModifyPrefix)",
     "Register -> router.RegisterPrefix(RenamePrefix)",
     "Register -> router.RegisterPrefix(SelectPrefix)",

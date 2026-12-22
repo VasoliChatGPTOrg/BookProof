@@ -39,7 +39,7 @@ function fixture(t, defect) {
     if (args[0].endsWith('.dll')) {
       if (args[1] === 'retest') return defect === 'retest' ? 'b'.repeat(40) : '';
       if (args[1] === 'status') return String(defect === 'hit');
-      return 'candidate-hash';
+      return defect === 'semantic' ? 'c'.repeat(64) : 'candidate-hash';
     }
     if (args[0] === 'scripts/cleanup.cjs') {
       assert.equal(options.env.BookProofBuildingModule, owner);
@@ -57,7 +57,8 @@ function fixture(t, defect) {
     if (args[0] === 'test' && defect === 'failure') throw new Error('test failed');
     return '';
   }
-  return {job: worker(root, owner, {modules: [entry]}, env, execute), calls, env, root};
+  const make = () => worker(root, owner, {modules: [entry]}, env, execute);
+  return {job: make(), calls, env, root, make, entry};
 }
 
 // #670. Cache hits must not manufacture phase durations. A different owner must not write to this job.
@@ -118,4 +119,34 @@ test('a verified binary is retested without changing its origin', t => {
   assert.equal(calls.filter(call => call[1] === 'test').length, 2);
   assert.ok(!calls.some(call => call[1] === 'pack'));
   assert.deepEqual(calls.at(-1).slice(-2), ['b'.repeat(40), 'candidate-hash']);
+});
+
+// #703. Observation runs both inspectors. A future hit must still run security checks and test the packed binary.
+test('semantic evidence applies only to scoped source InspectCode after mandatory cleanup', t => {
+  const {calls, env, root, make, entry} = fixture(t, 'semantic');
+  Object.assign(env, {BOOKPROOF_IMPACT: 'observe', GITHUB_REF: 'refs/heads/main',
+    GITHUB_EVENT_NAME: 'push', GITHUB_RUN_NUMBER: '17', GITHUB_OUTPUT: join(root, 'outputs')});
+  entry.local = '1'.repeat(64);
+  entry.binary = '2'.repeat(64);
+  entry.fingerprint = '3'.repeat(64);
+  mkdirSync(join(root, 'resharper'));
+  writeFileSync(join(root, 'resharper/jb'), 'tool');
+  mkdirSync(join(root, '.bookproof/impact'), {recursive: true});
+  writeFileSync(join(root, '.bookproof/impact/index.json'), JSON.stringify({
+    context: 'a'.repeat(64), fallback: [], symbols: [{id: 'Sample', accessibility: 'Public', contract: 'value', dependencies: []}]}));
+  make().build();
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('=')[1];
+  for (const mode of ['observe', 'reuse']) {
+    calls.length = 0;
+    env.BOOKPROOF_IMPACT = mode;
+    make().build();
+    const cleanup = calls.findIndex(call => call[1] === 'scripts/cleanup.cjs');
+    const index = calls.findIndex(call => call[2] === 'index');
+    assert.ok(cleanup >= 0 && index > cleanup);
+    assert.equal(calls.filter(call => call[1] === 'inspectcode').length, mode === 'observe' ? 2 : 1);
+    assert.equal(calls.filter(call => call[1] === 'test').length, 2);
+    assert.equal(calls.filter(call => call[2] === 'analyze').length, 2);
+    assert.equal(calls.filter(call => call[0] === 'docker').length, 2);
+    assert.equal(calls.at(-1)[2], 'promote');
+  }
 });

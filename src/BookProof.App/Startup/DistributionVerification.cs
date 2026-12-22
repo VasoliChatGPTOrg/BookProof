@@ -64,7 +64,7 @@ internal static partial class DistributionVerification
         }
 
         var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-        if ( UiText.Resources.GetString( nameof( EditWorkspaceText.Home ), serbian ) == UiText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture )
+        if ( UiText.Resources.GetString( nameof( UiText.TheSerbianInterfaceCatalogIsMissing ), serbian ) == UiText.Resources.GetString( nameof( UiText.TheSerbianInterfaceCatalogIsMissing ), CultureInfo.InvariantCulture )
             || ShellText.Resources.GetString( nameof( ShellText.Saved ), serbian ) == ShellText.Resources.GetString( nameof( ShellText.Saved ), CultureInfo.InvariantCulture )
             || BookModelErrors.Resources.GetString( nameof( BookModelErrors.AnXMLTagIsIncomplete ), serbian ) == BookModelErrors.Resources.GetString( nameof( BookModelErrors.AnXMLTagIsIncomplete ), CultureInfo.InvariantCulture ) )
         {

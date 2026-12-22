@@ -13,13 +13,13 @@ public sealed partial class ReferenceSuite
 {
     private sealed class CommandWorkspace : ICitationCommandHost<object>, IReferenceNavigationHost<object>, IReferenceMarkHost
     {
+        private readonly List<string> _log = [];
+
         public CommandWorkspace( EditingSession session )
         {
             Session = session;
-            Events = new( error => Log.Add( "failed " + error.Message ) );
+            Events = new( error => _log.Add( "failed " + error.Message ) );
         }
-
-        public List<string> Log { get; } = [];
 
         /// <summary>The commands that are refused although their buttons were pressed.</summary>
         public HashSet<string> RefusedCommands { get; } = new( StringComparer.Ordinal );
@@ -68,7 +68,7 @@ public sealed partial class ReferenceSuite
 
         public Task<string?> PickLibraryAsync( string title, string[] patterns )
         {
-            Log.Add( "pick " + title );
+            _log.Add( "pick " + title );
             return PickReferences( [ .. patterns ] );
         }
 
@@ -94,12 +94,12 @@ public sealed partial class ReferenceSuite
 
         public bool Shows( BookSide side ) => true;
 
-        public void SelectText( SourceBuffer buffer, int offset, int endOffset ) => Log.Add( $"select {buffer.Side} {buffer.Draft[ offset .. endOffset ]}" );
+        public void SelectText( SourceBuffer buffer, int offset, int endOffset ) => _log.Add( $"select {buffer.Side} {buffer.Draft[ offset .. endOffset ]}" );
 
         public Task<bool> RevealAsync( DocumentLocation start, int length, Func<bool> current )
         {
             var source = Session.BookFor( start.Side )!.GetDocumentSource( start.Path );
-            Log.Add( $"reveal {start.Side} {source.Substring( start.SourceOffset!.Value, length )}" );
+            _log.Add( $"reveal {start.Side} {source.Substring( start.SourceOffset!.Value, length )}" );
             return Task.FromResult( current() );
         }
 
@@ -111,27 +111,27 @@ public sealed partial class ReferenceSuite
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => location.SourceOffset ?? 0;
 
-        public void UpdateContentCommands() => Log.Add( "commands" );
+        public void UpdateContentCommands() => _log.Add( "commands" );
 
-        public void UpdateDocumentStatus() => Log.Add( "document" );
+        public void UpdateDocumentStatus() => _log.Add( "document" );
 
-        public void UpdatePosition() => Log.Add( "position" );
+        public void UpdatePosition() => _log.Add( "position" );
 
-        public void RedrawMarks() => Log.Add( "marks" );
+        public void RedrawMarks() => _log.Add( "marks" );
 
-        public void Report( string message ) => Log.Add( "report " + message );
+        public void Report( string message ) => _log.Add( "report " + message );
 
         /// <summary>The log since the last call, so that each step of a check names only its own lines.</summary>
         public string[] Shown()
         {
-            string[] shown = [ .. Log ];
-            Log.Clear();
+            string[] shown = [ .. _log ];
+            _log.Clear();
             return shown;
         }
 
         private async Task WaitFor( string step )
         {
-            Log.Add( step );
+            _log.Add( step );
             await Task.Yield();
             Meanwhile?.Invoke();
         }

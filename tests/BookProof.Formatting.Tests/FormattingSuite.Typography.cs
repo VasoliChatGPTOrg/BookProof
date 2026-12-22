@@ -4,7 +4,6 @@ using Avalonia.Headless.XUnit;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Typography.Localization;
-using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 using Xunit;
@@ -13,7 +12,7 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite
 {
-    private static readonly string[] _caseCommands = [ "change-case", "case-sentence", "case-lower", "case-upper" ];
+    private static readonly string[] CaseCommands = [ "change-case", "case-sentence", "case-lower", "case-upper" ];
 
     // #646, #471 and #632. The three case menu choices are exact handlers alongside the searchable commands. The module registers
     // all of them itself (#581), so each one is checked by the dialog that it opens.
@@ -22,7 +21,7 @@ public sealed partial class FormattingSuite
     {
         using var host = await CharacterHost.OpenAsync( "<p>Alpha beta</p>" );
         var router = TypographyRouter( host );
-        string[] ranges = [ .. _caseCommands, "expand-ligatures" ];
+        string[] ranges = [ .. CaseCommands, "expand-ligatures" ];
         string[] carets = [ "insert-nbsp", "insert-soft-hyphen" ];
         string[] both = [ "insert-symbol", "insert-dash", "dash-variants", "quote-pairs", "typography", "dehyphenate", "transliterate",
             "transliterate-to-cyrillic", "transliterate-to-latin", "cleanup-confusables", "cleanup-whitespace", "cleanup-unicode" ];
@@ -34,9 +33,9 @@ public sealed partial class FormattingSuite
         host.PlaceCaret( "Alpha" );
         Assert.All( ranges, id => Assert.Equal( English( nameof( FormattingText.SelectTextForInlineFormatting ) ), router.Unavailable( id ) ) );
         Assert.All( [ .. carets, .. both ], id => Assert.Null( router.Unavailable( id ) ) );
-        host.Refusal = "invalid";
+        host.EditRefusal = "invalid";
         Assert.All( ids, id => Assert.Equal( "invalid", router.Unavailable( id ) ) );
-        host.Refusal = null;
+        host.EditRefusal = null;
         Speak( "sr-Latn" );
         host.Select( "Alpha" );
         Assert.All( carets, id => Assert.Equal( TypographyErrors.PlaceCaretForAuthorCharacter, router.Unavailable( id ) ) );
@@ -44,9 +43,9 @@ public sealed partial class FormattingSuite
 
         string[] cases = [ Serbian( nameof( FormattingText.RibbonSentenceCase ) ), Serbian( nameof( FormattingText.RibbonLowercase ) ),
             Serbian( nameof( FormattingText.RibbonUppercase ) ) ];
-        for ( var index = 0; index < _caseCommands.Length; index ++ )
+        for ( var index = 0; index < CaseCommands.Length; index ++ )
         {
-            await Offers( _caseCommands[ index ], FormattingText.RibbonChangeCase, index == 0 ? cases : [ cases[ index - 1 ] ] );
+            await Offers( CaseCommands[ index ], FormattingText.RibbonChangeCase, index == 0 ? cases : [ cases[ index - 1 ] ] );
         }
 
         await Offers( "expand-ligatures", FormattingText.RibbonLigatures, ControlsText.OptimizationSelection );
@@ -68,12 +67,11 @@ public sealed partial class FormattingSuite
             string[] offered = [];
             host.Answer = view =>
             {
-                Assert.Equal( title, view.Title );
-                offered = [ .. Choices( view ).Items.Select( choice => choice!.ToString()! ) ];
+                offered = [ view.Title!, .. Choices( view ).Items.Select( choice => choice!.ToString()! ) ];
                 return null;
             };
             Assert.Null( await router.ExecuteAsync( id ) );
-            Assert.Equal( expected, offered );
+            Assert.Equal( [ title, .. expected ], offered );
         }
     }
 

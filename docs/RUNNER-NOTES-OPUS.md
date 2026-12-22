@@ -27,6 +27,102 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — the classes of a book are a docked pane that follows the drafts (#599)
+
+- **Assignment.** Claimed on #675 (7963289203), follow-up to #466. The places of nested rules and the drafts of the class list were on main
+  (5ab1c3a). The effect of a class was still that of the committed stylesheets, every style of the catalog counted as named by the user, and the
+  list was a modal dialog.
+- **One snapshot.** `StyleSources` holds what the book said at one moment: the catalog, and the documents and stylesheets with their valid
+  drafts. The class list, the cascade at the first use, the usage list and the check before a place opens read the same snapshot, so they
+  cannot disagree. It never changes, so the classes are read away from the editor thread.
+- **Origins.** The style catalog offers every class that a paragraph of the committed book carries as a style, so a catalog style alone does not
+  make a class the user's. A class is named, built in, of the author, generated or undefined now. The classes of character formatting
+  (`bp-font-…`, `bp-size-…`, `bp-align-…`) counted as undefined before. Modify definition also gives an undefined class its first definition.
+- **The pane.** `module-style-inventory` stays beside the documents, reads after a pause in typing and only while it is shown, and keeps the chosen
+  class. A source that did not change is not parsed again, and a replaced book is let go of at once. The pane took the place of the dialog, so the
+  dialog, its request and its styles are gone.
+- **Edits.** The pane changes nothing itself. Modify definition, Find instances and the menu of a class start the commands of the style library for
+  the style of the class, each of them one undoable step. A class without a style says why it has none to modify.
+- **Commands.** `find-style-instances:<id>` joins the other commands that name their style. A refused command of this kind showed its ID, such as
+  `modify-style:quote`. It shows its title now, or the name of the control that starts it when the catalog declares no title
+  (`CommandRouter.TitleOf`).
+- *Test changes (traceability).* The checks of #466 and #599 keep their assertions. They read a session with real drafts where they passed replaced
+  sources, and press the buttons of the pane where they answered the dialog, because #599 asks for a docked surface.
+- **Checks, all local.** 69 module suites and contracts with 2,832 cases, the GUI suite (871 passed, 10 skipped without the Kant
+  corpus), the single-view suite (29), the four reduced editions, all 17 approved baselines, style, clones and policies, and InspectCode
+  with the solution-wide rules for the changed modules (no finding).
+- **Open.** A person approves the look of the pane (`style-inventory-light`, `-dark`, `-graphite` and `-warmlight`).
+
+## 2026-12-22 — a finger selects text, and the workspace makes room for the on-screen keyboard (#573)
+
+- **Assignment.** Claimed on #675 (7960897872) for criterion 3: selection handles, the on-screen keyboard, and scrolling or zooming in Design and
+  Code. The touch sizes, the phone layout, pinch zoom and the layout reports of the three form factors were on main since 3022b5cc.
+- **The text controls have no touch selection.** The editor control of Code only moves its caret for a finger, and the text that Design displays
+  selected where a finger came to scroll. `TouchSelection` in BookProof.UI adds what the text boxes of the platform do. Code and the displayed
+  text state only their geometry to it.
+- **A recognizer of the platform does not ask who handled an event.** Taps, holds and the scrolling of a `ScrollViewer` run whatever `Handled` says.
+  A control that wants a finger to itself has to capture it (the handles do), and one that wants the page to scroll has to leave the finger alone.
+- **A held row opens the menu of another row.** The platform selects a row of a list or a tree when a finger leaves it, which is after its hold has
+  opened the menu, and every menu of ours acts on the selected row. `RowMenus` selects the held row first. A right click was right before.
+- **Keyboard.** A docked keyboard takes its height from the workspace, not from the scale. Android and the browser had to stop resizing the view as
+  well, or the same height went twice. Avalonia reads the keyboard of a browser only from `navigator.virtualKeyboard`, which only Chromium has.
+- **Colours.** A text box showed selected text at a contrast of about 2.5:1 in the light theme. It has the selection colours of Code now, in every theme.
+- **Seen and left.** A phone in landscape keeps a strip of about 18 DIP of the document above the bottom tools while no keyboard is shown, as before.
+  Text in the text boxes of a dialog without a scroll area stands about 3 px high on the desktop (#431).
+- **Checks, all local.** The single-view suite with its touch, keyboard and form factor checks (28), the GUI suite (870 passed, 10 skipped
+  without the Kant corpus), 547 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode with the
+  solution-wide rules for the changed modules (no finding).
+- **Not verified here.** A real finger, the keyboard of a device and its animation. The container has no Android SDK, and an iPhone needs a hosted Mac.
+
+## 2026-12-22 — kept workspaces are managed, the designer orders the built-in tabs (#412)
+
+- **Assignment.** Claimed on #675 (7952797085). The picker, the ribbon editor, the workspace files and the tab order of the header were on main
+  (#430, #431, #432, #470, #647). The ticket still asked for the order and place of the built-in tabs, a blank start, reset, and rename,
+  duplicate and delete.
+- **One dialog for kept things.** Saved layouts already had a dialog that renames, copies and deletes. `KeptListDialog` is that dialog with the
+  item type open, so saved layouts and kept workspaces share its controls and its rules.
+- **The confirmed list is written once.** The dialog works on its own copy. Applying compares it with what is stored now, so a workspace that
+  another window added or changed meanwhile stays.
+- **The header follows the open workspace.** It takes the tab order of a custom workspace and gets its own order (#470) back afterwards.
+- **A defect found on the way.** Choosing the built-in workspace while a custom one based on it is open only said that it was already open, and
+  the picker marked both. It returns to the built-in workspace now.
+- Visual parity with V8.2 is #471, which stays open.
+
+## 2026-12-22 — modules own their texts and their looks (#649)
+
+- **Assignment.** Claimed on #675 (7956588071). Most modules had a catalog and a theme file since #644 and #677, but the
+  application still held 593 entries, and most of them served one module.
+- **Texts.** An entry belongs to the module whose sources alone read it. 397 entries moved with their translations; the ribbon, the
+  synchronization and the Edit and Compare workspaces got a catalog. A module words its refusals itself, so members such as `Describe`,
+  `SyncStatus` and `PinLabel` left the host interfaces.
+- **A lookup by name does not follow a key.** `UiText.Resources.GetString( nameof( EditWorkspaceText.Home ) )` compiles after the move and
+  answers with null. The language checks found three such lookups. A fourth stood in `DistributionVerification`, which only the packaging jobs
+  run: it compared null with null and would have reported a missing Serbian catalog. 323b19c9 had the same defect in December.
+  `CatalogTests.LookupsReadTheCatalogOfTheirKey` refuses it now.
+- **Looks and geometry.** The two shared theme files held 358 styles and 305 metrics. 210 of the styles and 187 of the metrics serve one
+  module and stand in its theme file now. The shared files keep the shared controls, the dialogs of the application and what several modules use.
+- **The order of the styles decides.** Avalonia gives the later of two matching styles the last word, whatever their selectors are. The host adds the
+  modules after the shared styles, so the ten rules for the state of a control (focus, chosen, disabled, selected, pressed) moved to
+  `StudioStates.axaml`, which it adds last. An image in Design and a recent file in the application menu show the focus ring for this reason; their
+  own frame hid it before.
+- **Touch and phone values** stand with the metric that they replace, and `StudioLayout.Replacements` collects them. Eight sizes and two controls
+  of modules had none, so a module style took the place of the touch target of 40.
+- **Policies.** `StudioPolicyTests.Themes.cs` refuses a shared style or metric that serves one module, a metric that nothing reads, a touch value away
+  from its metric, and a module that makes a button or a field smaller than the touch target. A deliberate defect of each kind fails its check.
+- **Options.** `DesignViewOptions` stands in EditorSurfaces, whose Design view reads it. The values stay in the one `appsettings.json` of the application.
+- **Lists that name every catalog:** `tests/BookProof.Build.Tests/CommandKeys.json` (two), `SerbianCatalogTests`, and the dependency table in
+  `module-isolation.test.cjs` for the generator.
+- **Checks of these commits and of the ones for #581, #646, #662 and #412, all local.** Release build of the solution without a warning. All 69 module
+  suites and contracts, Build.Tests 572. The GUI suite in its three parts: 868 passed, 10 need the Kant corpus, two language checks failed and
+  pass after the correction above. Single view 17; the desktop also builds without References and without Zotero. The 17 approved captures match.
+  `BookProof --verify-distribution` passes. InspectCode has no finding in the changed files, nor with the solution-wide rules in the 26 changed
+  modules.
+- **Checks of the commit with the looks and the geometry, all local.** Release build without a warning. 69 module suites and contracts with 2,817
+  cases, Build.Tests 576. The GUI suite: 870 passed, 10 need the Kant corpus. Single view 17. The 547 captures before and after the move differ
+  only where two captures of the same code differ, in a few pixels and the name of a temporary folder; the 17 approved ones match. These suites ran
+  before the rebase on 1e6c00918. The Debug build, the inspection of the changed files and of the six modules with changed code, and the policies ran
+  after it, without a finding left.
+
 ## 2026-12-22 — the GUI suite runs on xUnit (#667)
 
 - **Assignment.** Claimed on #675 (7941539870) and started once the GUI files were free (7951382581). The two GUI matrices of
@@ -134,6 +230,22 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     matrix pass. After the merges with 1487d3029 and 2299aa693 Build (568/568), the suites of References, Print, PdfEvidence
     and Automation and the GUI checks of references, citations, scans, print and automation ran again.
     InspectCode without solution-wide analysis over the changed C# files gave four hints; all are fixed.
+- **Fifth set of commits: a feature registers its own commands (#646).** Three commits move commands, one corrects a defect.
+  - RichContent, the book design, colors, typography, citations, the section break, the chosen drafts, paste, attributes, language detection
+    and the cleanup register their commands with the reasons why one is unavailable. The window did this for them. Afterwards the commands
+    without a selection followed: replacing a resource, the preparation reviews, source checks, page markers, linked scrolling, text panes,
+    the application menu and the search.
+  - A command that writes at the selection receives it as one `IContentEdit`. It applies one Undo step, or nothing when the place, the text
+    or the command is no longer current. Four other forms of this contract are gone.
+  - The command matrix finds the handler of 371 of the 374 catalog commands in a module. The window handles the licences and the two
+    reference sources. Outside the catalog it keeps the zoom presets (#652), the adapter for commands of installed modules, five menus that
+    group commands of other owners, and the prefixes of kept layouts and workspaces.
+  - `command-matrix` stops when a command has two handler files. A table of IDs and its registration must stand in one file, as in
+    `PackageCommands`.
+  - The exported catalog has the same 373 IDs, categories and order before and after. `workspace-manage` (#412) is the only new one.
+  - The defect: a caret directly before an inline element, such as emphasis, refused a symbol, a note or an image. The search for the
+    enclosing element returned the one that starts at the caret. `SourceStructure.TextParent` states the rule once now.
+  - Measured: 5,608 nonblank lines in 117 files, 70 fields, 22 of them mutable. With #412 it has 5,639 lines.
 - **Two defects that the pictures for approval showed.** The labels beside a narrow page (#686) scale down to 70 % before
   they are cut, and the buttons of the edition comparison wrap to a second row. The headings of a narrow panel wrap (#598).
   The existing GUI checks of these three views now ask for whole labels, visible buttons and headings.

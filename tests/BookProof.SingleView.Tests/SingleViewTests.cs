@@ -95,5 +95,47 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "Pinching Design and Code zooms the document; both scroll by touch" ) ]
     public void TouchZoom() => _suite.TouchZoom();
 
+    // Issue #573, criterion 3: the editor control of Code only moves its caret for a finger, so the application adds the word of a hold or a double tap and
+    // the handles of the caret and the selection. A swipe must scroll and leave the caret alone.
+    [ AvaloniaFact( DisplayName = "A finger selects, edits and scrolls Code" ) ]
+    public Task CodeByTouch() => _suite.CodeByTouch();
+
+    // Issue #573, criterion 3: a paragraph of Design becomes a text box when it is edited. Holding a word of a closed paragraph selects it there with the handles
+    // of the platform, and a swipe over the text neither selects nor opens it.
+    [ AvaloniaFact( DisplayName = "A finger selects a word of a closed Design paragraph and scrolls Design" ) ]
+    public Task DesignByTouch() => _suite.DesignByTouch();
+
+    // Issue #573, criterion 3: the read-only original has no text box, so its text gets handles of its own and offers to copy the selection.
+    [ AvaloniaFact( DisplayName = "A finger selects text of the original with handles and can copy it" ) ]
+    public Task OriginalByTouch() => _suite.OriginalByTouch();
+
+    // Issue #573, criterion 3: a finger has no right button, so it holds a row for its menu. The menus of the book tree and of the lists act on the selected row,
+    // and the platform selects a row only when the finger leaves it, after the menu has opened.
+    [ AvaloniaFact( DisplayName = "The menu of a held row acts on that row" ) ]
+    public Task RowMenuByTouch() => _suite.RowMenuByTouch();
+
+    // Issue #573, criterion 3: a keyboard takes up to half of a phone. The workspace gives the rest to the text that takes the typing: the ribbon keeps its tabs, the
+    // bottom tools and the status bar fold, the caret stays in view, and closing the keyboard brings everything back as the person had it.
+    [ AvaloniaTheory( DisplayName = "The on-screen keyboard leaves its height to the text of Design" ) ]
+    [ InlineData( "phone-portrait", 390, 844, 336 ) ]
+    [ InlineData( "phone-landscape", 844, 390, 190 ) ]
+    [ InlineData( "tablet-landscape", 1280, 800, 400 ) ]
+    public void TypingInDesign( string name, int width, int height, int keyboard ) => _suite.TypingInDesign( name, width, height, keyboard );
+
+    // Issue #573, criterion 3, as above: Code scrolls the line of the caret above the keyboard.
+    [ AvaloniaTheory( DisplayName = "The on-screen keyboard leaves its height to the text of Code" ) ]
+    [ InlineData( "phone-portrait", 390, 844, 336 ) ]
+    [ InlineData( "phone-landscape", 844, 390, 190 ) ]
+    [ InlineData( "tablet-landscape", 1280, 800, 400 ) ]
+    public void TypingInCode( string name, int width, int height, int keyboard ) => _suite.TypingInCode( name, width, height, keyboard );
+
+    // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
+    [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]
+    public void TypingInTools() => _suite.TypingInTools();
+
+    // Issue #573, criterion 3: the dialog fits above the keyboard, and the typing continues in the text after it.
+    [ AvaloniaFact( DisplayName = "A dialog stays above the keyboard and returns the typing to its text" ) ]
+    public void TypingInDialog() => _suite.TypingInDialog();
+
 #endif
 }

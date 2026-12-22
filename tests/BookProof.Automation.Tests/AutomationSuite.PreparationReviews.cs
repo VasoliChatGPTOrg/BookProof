@@ -112,14 +112,12 @@ public sealed partial class AutomationSuite
     {
         var session = await RevisionSessionAsync();
         List<string> opened = [];
-        using ReviewHost host = new( session )
+        using ReviewHost host = new( session );
+        host.CancelledReviews = opened;
+        host.Edit = request =>
         {
-            Cancelled = opened,
-            Edit = request =>
-            {
-                opened.Add( request.AddRule ? "text with a new rule" : "text" );
-                return Task.FromResult<TransformRulesChoice?>( null );
-            }
+            opened.Add( request.AddRule ? "text with a new rule" : "text" );
+            return Task.FromResult<TransformRulesChoice?>( null );
         };
         var version = session.ChangeVersion;
         Assert.Equal( "no revision", await ExecuteAsync( host.Reviews(), command, "no revision" ) );
@@ -149,7 +147,7 @@ public sealed partial class AutomationSuite
         public PrintProfile Profile => PrintProfiles.Create( "review", "Review" );
 
         /// <summary>Notes each review that opens and is cancelled. Without it a check expects none but the one that it answers.</summary>
-        internal List<string>? Cancelled { get; init; }
+        internal List<string>? CancelledReviews { get; set; }
 
         internal UserRuleLibrary Library { get; private set; } = new();
         internal string? Status { get; private set; }
@@ -173,7 +171,7 @@ public sealed partial class AutomationSuite
         public Task<CssRulesChoice?> CssRulesAsync( CssRulesRequest request )
         {
             CssVisits ++;
-            Cancelled?.Add( "css" );
+            CancelledReviews?.Add( "css" );
             return Task.FromResult<CssRulesChoice?>( null );
         }
 
@@ -195,7 +193,7 @@ public sealed partial class AutomationSuite
 
         private Task<T?> CancelAsync<T>( string review ) where T : class
         {
-            ( Cancelled ?? throw new NotSupportedException( review ) ).Add( review );
+            ( CancelledReviews ?? throw new NotSupportedException( review ) ).Add( review );
             return Task.FromResult<T?>( null );
         }
 

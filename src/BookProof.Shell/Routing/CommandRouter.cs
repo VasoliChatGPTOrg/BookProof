@@ -97,14 +97,27 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
         IReadOnlyDictionary<string, List<Control>> controls, string category )
     {
         var known = Definitions.Concat( extra ).Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
-        var additional = controls.Where( entry => !known.Contains( entry.Key ) && HasHandler( entry.Key ) ).Select( entry =>
-        {
-            var title = entry.Value.Select( control => control is MenuItem { Header: string label } ? label : AutomationProperties.GetName( control ) )
-                .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
-            return title is null ? null : new CommandDefinition( entry.Key, title, category );
-        } ).OfType<CommandDefinition>();
+        var additional = controls.Where( entry => !known.Contains( entry.Key ) && HasHandler( entry.Key ) )
+            .Select( entry => PlacedTitle( entry.Value ) is { } title ? new CommandDefinition( entry.Key, title, category ) : null )
+            .OfType<CommandDefinition>();
         return Search( query, extra.Concat( additional ) );
     }
+
+    /// <summary>
+    /// What a message calls a command: its declared title, else the name of a control that starts it. A command that names
+    /// what it acts on, such as one style, is called as the command without that name. Null when nothing names it.
+    /// </summary>
+    public string? TitleOf( string id, IReadOnlyDictionary<string, List<Control>> controls )
+    {
+        return Named( id ) ?? Named( id.Split( ':' )[ 0 ] );
+
+        string? Named( string command ) => Definitions.FirstOrDefault( definition => definition.Id == command )?.Title
+            ?? ( controls.TryGetValue( command, out var placed ) ? PlacedTitle( placed ) : null );
+    }
+
+    private static string? PlacedTitle( IEnumerable<Control> controls ) =>
+        controls.Select( control => control is MenuItem { Header: string label } ? label : AutomationProperties.GetName( control ) )
+            .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
 
     public string? Shortcut( KeyEventArgs key, bool source = false )
     {

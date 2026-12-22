@@ -1,0 +1,42 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.UI.Themes.StudioStates">
+  <!-- How every control shows that it has the keyboard focus or is chosen, disabled, selected or pressed (#649). Of two matching styles the later one
+       wins, so the host adds these after the styles of the modules: a module frames and colors its controls, and their state still shows. -->
+  <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Window.studio Button:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon, Window.studio Button.studio-panel-shown Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
+  </Style>
+  <Style Selector="Window.studio Button:disabled Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="Window.studio Button:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="Window.studio Button:disabled TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <!-- Selected rows and pressed buttons use the Studio selection surface, where text keeps 4.5:1 and semantic icons 3:1 in every theme. -->
+  <Style Selector="Window.studio ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <Style Selector="Window.studio ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter, Window.studio ToggleButton.studio-command:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <!-- The primary command keeps its primary surface while hovered or pressed, where its ink is designed to stay readable. -->
+  <Style Selector="Window.studio Button.studio-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.studio Button.studio-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
+  </Style>
+</Styles>

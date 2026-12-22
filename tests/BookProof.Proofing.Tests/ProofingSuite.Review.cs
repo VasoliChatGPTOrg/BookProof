@@ -122,7 +122,7 @@ public sealed partial class ProofingSuite
         host.Select( "Before", "adjacent" );
         host.Moves = true;
         Assert.Empty( await Search( host.Review.FindMixedScriptsAsync, 1, ControlsText.OptimizationSelection ) );
-        Assert.True( !session.CanUndo && !session.HasDrafts );
+        Assert.True( session is { CanUndo: false, HasDrafts: false } );
         return;
 
         async Task<string[]> Search( Func<Task> search, int found, string scope )

@@ -118,7 +118,7 @@ internal sealed partial class PackageStore
         Directory.CreateDirectory( _cache );
         var path = Path.Combine( _cache, module.FileName );
         File.Copy( Path.Combine( Feed, module.FileName ), path, true );
-        var receipt = new Evidence( module.Fingerprint, candidate, commit, dependencies, module.Binary );
+        var receipt = new Evidence( module.Fingerprint, candidate, commit, dependencies, module.Binary, ReferenceProof.Read( root, module, path, commit ) );
         File.WriteAllBytes( path + ".json", JsonSerializer.SerializeToUtf8Bytes( receipt, BuildJson.Default.Evidence ) );
     }
 }

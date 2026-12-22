@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
 
         public IElement? SelectedElement => Window.RibbonElement();
 
-        public ListSelectionState SelectedLists => Window.SelectedContent() is ( var model, var range ) ? ListSelectionState.Read( model, range ) : ListSelectionState.Empty;
+        public ListSelectionState SelectedLists => Window.SelectedContent() is var ( model, range ) ? ListSelectionState.Read( model, range ) : ListSelectionState.Empty;
 
         public string? ElementsUnavailable( string[] elements ) => Window.SourceDraftActions.ProfileElementsUnavailable( elements );
 
