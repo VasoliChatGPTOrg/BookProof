@@ -6,7 +6,7 @@ using AngleSharp.Css.Parser;
 
 namespace Vipl.BookProof.PrintModel;
 
-/// <summary>Which rule of the book's author CSS states a print value.</summary>
+/// <summary>Where the book states a print value: the rule of its author CSS, or its package.</summary>
 public enum PrintAuthorSource
 {
     /// <summary>A style rule for the root element or the body, whose values the whole text inherits.</summary>
@@ -16,10 +16,13 @@ public enum PrintAuthorSource
     PageRule,
 
     /// <summary>A style rule for the paragraph element <c>p</c>, which states the paragraph settings of the body text.</summary>
-    ParagraphRule
+    ParagraphRule,
+
+    /// <summary>The spine of the package, whose page progression says on which edge the book is bound (#618).</summary>
+    PageProgression
 }
 
-/// <summary>A value the book's author CSS states for a print setting, and the kind of rule that states it.</summary>
+/// <summary>A value the book states for a print setting, and what states it.</summary>
 public readonly record struct AuthorPrintValue( PrintSettingValue Value, PrintAuthorSource Source );
 
 /// <summary>
@@ -47,6 +50,8 @@ public readonly record struct AuthorPrintValue( PrintSettingValue Value, PrintAu
 /// and a font family or alignment among the setting's choices. A winning declaration that does not convert, such as a
 /// relative length, <c>normal</c> or a family the setting does not offer, states nothing and still hides weaker
 /// declarations, as in the cascade.</item>
+/// <item>Issue #618: the binding edge comes from the package of the book rather than from its CSS: a spine whose pages progress
+/// from right to left states the right edge (<see cref="PrintMargins.BindingOf"/>).</item>
 /// <item>A stylesheet longer than <see cref="MaximumStylesheetLength"/> takes no part and is counted in
 /// <see cref="TooLargeStylesheets"/>; malformed CSS is read as CSS error recovery reads it, so a broken rule states nothing.</item>
 /// </list>
@@ -129,10 +134,10 @@ public sealed class PrintAuthorStyle
     /// <summary>How many stylesheets took no part because they are longer than <see cref="MaximumStylesheetLength"/>.</summary>
     public int TooLargeStylesheets { get; }
 
-    /// <summary>The settings author CSS can state here, by key; the registry marks each as one the document can supply.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ PaperKey, OrientationKey, .. TextSettings.Select( setting => setting.Key ) ];
+    /// <summary>The settings the book can state here, by key; the registry marks each as one the document can supply.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } = [ PaperKey, OrientationKey, .. TextSettings.Select( setting => setting.Key ), PrintMargins.BindingKey ];
 
-    /// <summary>The values the author CSS states, by setting key; each is one its setting accepts.</summary>
+    /// <summary>The values the book states, by setting key; each is one its setting accepts.</summary>
     public ImmutableDictionary<string, AuthorPrintValue> Values { get; }
 
     /// <summary>What the author CSS states for the setting and the rule that states it, or null where it states nothing read here.</summary>
@@ -182,13 +187,17 @@ public sealed class PrintAuthorStyle
     /// <summary>
     /// Reads the CSS a print of the book uses: for each document in reading order, its linked local stylesheets and its own
     /// style elements in the order they come, each stylesheet once, where it is first linked. A remote stylesheet, one
-    /// whose bytes do not decode and the styles this application adds for display take no part. The book is only read.
+    /// whose bytes do not decode and the styles this application adds for display take no part. The page progression of its
+    /// package states the binding edge (#618). The book is only read.
     /// </summary>
     public static PrintAuthorStyle Read( Book book, CancellationToken cancellationToken = default )
     {
         ArgumentNullException.ThrowIfNull( book );
         var read = Read( StylesheetsOf( book, cancellationToken ), cancellationToken );
-        return new( read.Values, read.TooLargeStylesheets, read.Stylesheets, [ .. StyleAttributesOf( book, cancellationToken ) ] );
+        var values = PrintMargins.BindingOf( TextDirection.PagesProgressRightToLeft( book ) ) is { } binding
+            ? read.Values.SetItem( PrintMargins.BindingKey, new( binding, PrintAuthorSource.PageProgression ) )
+            : read.Values;
+        return new( values, read.TooLargeStylesheets, read.Stylesheets, [ .. StyleAttributesOf( book, cancellationToken ) ] );
     }
 
     /// <summary>The style attributes of the book's documents in reading order, as written.</summary>

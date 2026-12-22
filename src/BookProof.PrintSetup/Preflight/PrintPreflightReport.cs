@@ -227,7 +227,7 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
     /// </summary>
     private static IEnumerable<PrintGuideProblem> MarginProblems( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface ) =>
         Enumerable.Range( 0, Math.Min( print.PageCount, OddAndEvenPage ) )
-            .SelectMany( page => PrintPreviewGuides.ForPage( profile, page, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems )
+            .SelectMany( page => PrintPreviewGuides.ForPage( print, profile, page ).Problems )
             .Where( problem => surface == PrintPreviewSurface.Pages || problem != PrintGuideProblem.TextAreaInPrinterMargin )
             .Distinct();
 

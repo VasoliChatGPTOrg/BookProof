@@ -407,7 +407,13 @@ public static class BookPrintService
             // An image drawn smaller than its pixels is resampled to the resolution the profile states (#596); zero keeps it as the book has it.
             DownscaleImages = settings.ImageResolution > 0,
             MaximumDownscaleMultiplier = settings.ImageResolution > 0 ? settings.ImageResolution / EngineImagePixelsPerInch : 1,
-            DownscaleQuality = settings.ImageQuality
+            DownscaleQuality = settings.ImageQuality,
+            Viewer = settings.ReadsRightToLeft
+                ? new()
+                {
+                    ReadsRightToLeft = true
+                }
+                : null
         };
         if ( settings.IsPdfA )
         {

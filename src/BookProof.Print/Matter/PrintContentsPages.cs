@@ -26,12 +26,12 @@ internal static class PrintContentsPages
     private const double LevelIndentEms = 1.5;
 
     /// <summary>
-    /// The style of the printed contents: one line for each entry, leader dots to its page at the right edge (#589). The
-    /// page is the engine's own page number of the place, or the label the entry states, and nothing where that is empty.
-    /// The page stands in an element of its own behind the entry's link, so the layout reads the label and the page as two
-    /// texts rather than one word across the leader.
+    /// The style of the printed contents: one line for each entry, leader dots to its page at the end of the line (#589), which
+    /// is the left edge in a language written from right to left (#618). The page is the engine's own page number of the place,
+    /// or the label the entry states, and nothing where that is empty. The page stands in an element of its own behind the
+    /// entry's link, so the layout reads the label and the page as two texts rather than one word across the leader.
     /// </summary>
-    internal static readonly string Style = "." + PageClass + " h1 { break-after: avoid } ." + EntryClass + " { text-indent: 0; text-align: left; margin-top: 0; margin-bottom: 0.2em; hyphens: none } ."
+    internal static readonly string Style = "." + PageClass + " h1 { break-after: avoid } ." + EntryClass + " { text-indent: 0; text-align: start; margin-top: 0; margin-bottom: 0.2em; hyphens: none } ."
         + EntryClass + " a { color: inherit; text-decoration: none } " + PageNumberStyle( PageNumberClass, "leader(dotted) \" \" " );
 
     /// <summary>
@@ -82,7 +82,7 @@ internal static class PrintContentsPages
         {
             var line = flow.CreateElement( HtmlTags.Paragraph );
             line.ClassName = EntryClass;
-            line.SetAttribute( MarkupAttributes.Style, string.Create( CultureInfo.InvariantCulture, $"margin-left: {( target.Level - 1 ) * LevelIndentEms}em" ) );
+            line.SetAttribute( MarkupAttributes.Style, string.Create( CultureInfo.InvariantCulture, $"margin-inline-start: {( target.Level - 1 ) * LevelIndentEms}em" ) );
             if ( target.ElementId is not { } elementId )
             {
                 line.AppendChild( flow.CreateTextNode( target.Label ) );

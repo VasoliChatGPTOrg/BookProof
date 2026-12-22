@@ -1635,6 +1635,9 @@
   <data name="PrintSettingStateFromDevice" xml:space="preserve">
     <value>From the output device: {0}</value>
   </data>
+  <data name="PrintSettingStateFromPageDirection" xml:space="preserve">
+    <value>From the page direction of the book: {0}</value>
+  </data>
   <data name="PrintSettingStateInherited" xml:space="preserve">
     <value>Inherited (default {0})</value>
   </data>
@@ -1646,6 +1649,9 @@
   </data>
   <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
     <value>Set in the profile; replaces {0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingStateOverridesPageDirection" xml:space="preserve">
+    <value>Set in the profile; replaces {0} from the page direction of the book</value>
   </data>
   <data name="PrintSettingStateRefused" xml:space="preserve">
     <value>The profile's value {0} is not accepted and has no effect. {1}</value>
@@ -1805,6 +1811,9 @@
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>No print setting matches.</value>
+  </data>
+  <data name="PrintSettingsPagesRightToLeft" xml:space="preserve">
+    <value>The pages of the book run from right to left, so it is bound on its right edge unless the profile sets the edge.</value>
   </data>
   <data name="PrintSettingsRedo" xml:space="preserve">
     <value>Redo print setting change</value>

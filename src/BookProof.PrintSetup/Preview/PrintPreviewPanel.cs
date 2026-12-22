@@ -49,8 +49,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
     /// <summary>The way through a print without pages, which keeps a view's arrangement, surface, scale and guides until a print is shown.</summary>
     private static readonly PrintPreviewPlan NoPrint = PrintPreviewPlan.Create( 0,
-        PrintImpositionPlan.Create( 0, 0, 0, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) ),
-        false );
+        PrintImpositionPlan.Create( 0, 0, 0, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) ) );
 
     private readonly PrintPreviewOptions _options;
     private readonly PrintPreviewImages _images, _beforeImages;
@@ -204,7 +203,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         Before = before;
         BeforeNote = before is null ? beforeNote : null;
         Stale = PartialPreview = partialPreview;
-        Plan = PrintPreviewPlan.Create( artifacts.PageCount, artifacts.Sheets, PrintMargins.BoundRight( profile ) );
+        Plan = PrintPreviewPlan.Create( artifacts.PageCount, artifacts.Sheets );
         View = View.Surface == PrintPreviewSurface.Pages && artifacts.PageFor( position ) is { } page ? Plan.Go( View, page ) : Plan.Normalize( View );
         ShowView( true );
     }
@@ -484,6 +483,12 @@ public sealed class PrintPreviewPanel : Border, IDisposable
                 shown.Scale( unit, pixelsPerPoint );
             }
 
+            // The empty place of a spread keeps the width of a page, so the page beside it stands on its own side of the spine (#618).
+            foreach ( var column in half.Units.ColumnDefinitions )
+            {
+                column.MinWidth = unit.Width * pixelsPerPoint;
+            }
+
             var dpi = PrintPreviewScale.RasterDpi( pixelsPerPoint, renderScaling, _options.PreviewDpi, _options.MaximumZoomDpi, unit.Width, unit.Height );
             if ( dpi == half.Dpi )
                 continue;
@@ -531,7 +536,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     {
         if ( View.Surface == PrintPreviewSurface.Pages )
         {
-            var page = PrintPreviewGuides.ForPage( profile, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers );
+            var page = PrintPreviewGuides.ForPage( artifacts, profile, unit );
             return [ new( PrintGuideKind.Bleed, page.Bleed ), new( PrintGuideKind.Text, page.Text ), new( PrintGuideKind.Trim, page.Trim ) ];
         }
 
@@ -545,7 +550,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     }
 
     private IEnumerable<PrintGuideProblem> GuideProblems( PrintArtifacts artifacts, int unit ) => View.Surface == PrintPreviewSurface.Pages
-        ? PrintPreviewGuides.ForPage( _profile!, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).Problems
+        ? PrintPreviewGuides.ForPage( artifacts, _profile!, unit ).Problems
         : PrintPreviewGuides.ForSide( artifacts.Sheets, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).Problems;
 
     /// <summary>What a unit is called where it is shown: its place in the print and, comparing, that it differs.</summary>
@@ -607,7 +612,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             problems.Add( PrintProblemText.SheetNote( artifacts ) );
         }
 
-        if ( View is { Guides: true, Surface: PrintPreviewSurface.Pages } && PrintPreviewGuides.ForPage( _profile!, View.Page, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).BookMarginsMayDiffer )
+        if ( View is { Guides: true, Surface: PrintPreviewSurface.Pages } && PrintPreviewGuides.ForPage( artifacts, _profile!, View.Page ).BookMarginsMayDiffer )
         {
             problems.Add( PrintSetupText.PrintPreviewBookMargins );
         }

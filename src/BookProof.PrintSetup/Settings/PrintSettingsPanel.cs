@@ -533,8 +533,8 @@ public sealed class PrintSettingsPanel
     }
 
     /// <summary>
-    /// Names the profile and the book's CSS, lists what the profile keeps without supporting, and offers the resets, undo
-    /// and redo while they would change something.
+    /// Names the profile, what the book's CSS states and that its pages run from right to left (#618), lists what the profile
+    /// keeps without supporting, and offers the resets, undo and redo while they would change something.
     /// </summary>
     private void ShowStatus()
     {
@@ -552,6 +552,11 @@ public sealed class PrintSettingsPanel
         if ( _bookOpen && _bookStyle.TooLargeStylesheets > 0 )
         {
             BookStyle.Text += " " + ControlsText.Format( PrintSetupText.PrintSettingsBookCssTooLarge, _bookStyle.TooLargeStylesheets, PrintAuthorStyle.MaximumStylesheetLength );
+        }
+
+        if ( _bookStyle.Find( PrintMargins.BindingKey ) is not null )
+        {
+            BookStyle.Text += " " + PrintSetupText.PrintSettingsPagesRightToLeft;
         }
 
         Findings.Show( Profile );

@@ -1636,6 +1636,9 @@
   <data name="PrintSettingStateFromDevice" xml:space="preserve">
     <value>Из излазног уређаја: {0}</value>
   </data>
+  <data name="PrintSettingStateFromPageDirection" xml:space="preserve">
+    <value>Из смера страна књиге: {0}</value>
+  </data>
   <data name="PrintSettingStateInherited" xml:space="preserve">
     <value>Наслеђено (подразумевано {0})</value>
   </data>
@@ -1647,6 +1650,9 @@
   </data>
   <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
     <value>Постављено у профилу; замењује {0} из CSS-а књиге</value>
+  </data>
+  <data name="PrintSettingStateOverridesPageDirection" xml:space="preserve">
+    <value>Постављено у профилу; замењује {0} из смера страна књиге</value>
   </data>
   <data name="PrintSettingStateRefused" xml:space="preserve">
     <value>Вредност {0} из профила није прихваћена и нема дејство. {1}</value>
@@ -1806,6 +1812,9 @@
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>Ниједно подешавање штампе не одговара.</value>
+  </data>
+  <data name="PrintSettingsPagesRightToLeft" xml:space="preserve">
+    <value>Стране књиге иду здесна налево, па се књига повезује на десној ивици ако профил не поставља ивицу.</value>
   </data>
   <data name="PrintSettingsRedo" xml:space="preserve">
     <value>Понови измену подешавања штампе</value>

@@ -10,10 +10,13 @@ public sealed partial class PrintModelSuite
     private static string PrintSpreads( PrintPreviewPlan plan, PrintPreviewArrangement arrangement, PrintPreviewSurface surface ) => string.Join( " ",
         plan.Spreads( arrangement, surface ).Select( spread => $"[{string.Join( ",", spread.Units.Select( unit => unit is { } index ? ( index + 1 ).ToString( CultureInfo.InvariantCulture ) : "-" ) )}]" ) );
 
-    private static PrintPreviewPlan PrintPreviewOf( int pages, bool boundRight = false, params ( string Key, object Value )[] settings ) => PrintPreviewPlan.Create( pages, PrintPlan( pages, settings ), boundRight );
+    private static PrintPreviewPlan PrintPreviewOf( int pages, params ( string Key, object Value )[] settings ) => PrintPreviewPlan.Create( pages, PrintPlan( pages, settings ) );
+
     // Issue #446 ("independent logical/sheet view", "thumbnail list actual count", "page/sheet side navigation";
     // #418 "single/facing/multi-page grid"): the groups each arrangement shows come from the count of pages and the
-    // plan of the sheets alone, so the preview has exactly the pages and sides of the output.
+    // plan of the sheets alone, so the preview has exactly the pages and sides of the output. Issue #618
+    // ("page-progression-direction="rtl" orders ... page sheets from right to left"): the spreads take their binding edge
+    // from that plan too, which has it from the book where the profile states none.
     [ Fact( DisplayName = "The print preview groups pages as single units or bound spreads and sides as single units or the two sides of a sheet" ) ]
     public void GroupsSpreads()
     {
@@ -25,15 +28,15 @@ public sealed partial class PrintModelSuite
             "Single and multiple arrangements do not list every page once, the grid by eight" );
         Assert.True( PrintSpreads( five, PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ) == "[-,1] [2,3] [4,5]"
             && PrintSpreads( PrintPreviewOf( 6 ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ) == "[-,1] [2,3] [4,5] [6,-]"
-            && PrintSpreads( PrintPreviewOf( 5, true ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ) == "[1,-] [3,2] [5,4]",
-            "Facing pages are not the spreads of the bound book: " + PrintSpreads( PrintPreviewOf( 5, true ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ) );
+            && PrintSpreads( PrintPreviewOf( 5, ( "binding", "right" ) ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ) == "[1,-] [3,2] [5,4]",
+            "Facing pages are not the spreads of the bound book: " + PrintSpreads( PrintPreviewOf( 5, ( "binding", "right" ) ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ) );
         // Three pages on both sides of two sheets: 1F[1] 1B[2] 2F[3] 2B[-]; printed by hand, every front comes first.
         var three = PrintPreviewOf( 3 );
         Assert.True( three.UnitCount( PrintPreviewSurface.Sheets ) == 4
             && PrintSpreads( three, PrintPreviewArrangement.Single, PrintPreviewSurface.Sheets ) == "[1] [2] [3] [4]"
             && PrintSpreads( three, PrintPreviewArrangement.Facing, PrintPreviewSurface.Sheets ) == "[1,2] [3,4]"
-            && PrintSpreads( PrintPreviewOf( 3, false, ( "duplex", "manual" ) ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Sheets ) == "[1,3] [2,4]"
-            && PrintSpreads( PrintPreviewOf( 3, false, ( "duplex", "off" ) ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Sheets ) == "[1] [2] [3]",
+            && PrintSpreads( PrintPreviewOf( 3, ( "duplex", "manual" ) ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Sheets ) == "[1,3] [2,4]"
+            && PrintSpreads( PrintPreviewOf( 3, ( "duplex", "off" ) ), PrintPreviewArrangement.Facing, PrintPreviewSurface.Sheets ) == "[1] [2] [3]",
             "Facing sides are not the front and back of one sheet" );
         var empty = PrintPreviewOf( 0 );
         Assert.True( empty.Spreads( PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ).IsEmpty
@@ -52,7 +55,7 @@ public sealed partial class PrintModelSuite
     public void NavigatesByGroup()
     {
         // Eight pages as a booklet: 1F[8,1] 1B[2,7] 2F[6,3] 2B[4,5].
-        var booklet = PrintPreviewOf( 8, false, ( "imposition", "booklet" ) );
+        var booklet = PrintPreviewOf( 8, ( "imposition", "booklet" ) );
         var sides = PrintSides( booklet.Sheets );
         var view = PrintPreviewView.Default;
         Assert.True( view is { Page: 0, Side: 0, Unit: 0 }
@@ -114,7 +117,7 @@ public sealed partial class PrintModelSuite
             && PrintSides( booklet.Sheets ) == sides, "Moving through the preview changed the sheets" );
         // A long book in signatures: every page is in exactly one spread and on a side, and stepping visits each page once.
         const int pages = 2001;
-        var longBook = PrintPreviewOf( pages, false, ( "imposition", "signature-16" ) );
+        var longBook = PrintPreviewOf( pages, ( "imposition", "signature-16" ) );
         var inSpreads = longBook.Spreads( PrintPreviewArrangement.Facing, PrintPreviewSurface.Pages ).SelectMany( spread => spread.Units.OfType<int>() ).ToArray();
         var steps = 0;
         for ( var walking = PrintPreviewView.Default; longBook.CanStep( walking, true ); walking = longBook.Step( walking, true ) )

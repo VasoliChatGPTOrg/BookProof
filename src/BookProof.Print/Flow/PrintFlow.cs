@@ -304,6 +304,7 @@ internal sealed class PrintFlow
         findings.AddRange( targets.Where( target => target.ElementId is null )
             .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( PrintText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
         AddGeneratedPages( flow, titlePage, additions, targets, ids );
+        DirectGeneratedPages( flow );
 
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
@@ -400,6 +401,18 @@ internal sealed class PrintFlow
         else
         {
             body.AppendChild( page );
+        }
+    }
+
+    /// <summary>
+    /// Gives the pages the print writes itself (title page, contents, collected notes and an index of its own) the direction their
+    /// language is written in (#618), which the layout takes from <c>dir</c> alone. The documents of the book keep what they state.
+    /// </summary>
+    private static void DirectGeneratedPages( IDocument flow )
+    {
+        foreach ( var page in flow.Body!.Children.Where( page => !page.HasAttribute( DocumentPathAttribute ) && TextDirection.IsRightToLeft( page ) ) )
+        {
+            page.SetAttribute( MarkupAttributes.Direction, TextDirection.RightToLeft );
         }
     }
 

@@ -42,6 +42,9 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
 
     private const char FragmentStart = '#';
 
+    /// <summary>The elements that state the direction of their text.</summary>
+    private const string Directed = "[" + MarkupAttributes.Direction + "]";
+
     /// <summary>The brackets around a call's label that its backlink leaves out, so a call [1] returns from a note that starts with 1.</summary>
     private static readonly char[] LabelBrackets = [ '[', ']', '(', ')' ];
 
@@ -181,6 +184,13 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
         foreach ( var ( reference, note ) in called )
         {
             AddBacklink( document, reference, note );
+
+            // Behind the book a note stands outside its document, so it keeps the direction it has from there (#618).
+            if ( note.Closest( Directed )?.GetAttribute( MarkupAttributes.Direction ) is { } direction )
+            {
+                note.SetAttribute( MarkupAttributes.Direction, direction );
+            }
+
             note.Remove();
         }
 

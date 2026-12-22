@@ -34,7 +34,7 @@ internal static class PrintRunningOverlay
         + string.Create( CultureInfo.InvariantCulture,
             $".{HeaderClass}, .{FooterClass} {{ position: absolute; margin: 0; font-size: {FontSizePoints}pt; line-height: {LineHeight}; text-align: center; text-indent: 0; white-space: nowrap; overflow: hidden }}" );
 
-    /// <summary>The layer as an XHTML document, in the language of the book: one page for each of the given pages of the book, which are the ones that carry a header or a footer.</summary>
+    /// <summary>The layer as an XHTML document, in the language of the book and the direction it is written in (#618): one page for each of the given pages of the book, which are the ones that carry a header or a footer.</summary>
     /// <param name="pages">What the pages of the book carry, by physical position.</param>
     /// <param name="carrying">The physical positions of the pages the layer holds, in order.</param>
     /// <param name="page">The page geometry of the book's layout.</param>
@@ -46,6 +46,10 @@ internal static class PrintRunningOverlay
         if ( !string.IsNullOrWhiteSpace( language ) )
         {
             markup.Append( CultureInfo.InvariantCulture, $" lang=\"{WebUtility.HtmlEncode( language )}\"" );
+            if ( TextDirection.IsRightToLeftLanguage( language ) )
+            {
+                markup.Append( " dir=\"" + TextDirection.RightToLeft + "\"" );
+            }
         }
 
         markup.Append( "><head><title></title></head><body>" );

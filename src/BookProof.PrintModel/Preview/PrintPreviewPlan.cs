@@ -29,11 +29,10 @@ public sealed class PrintPreviewPlan
 
     private readonly Lazy<ImmutableArray<PrintPreviewSpread>> _pages, _sides, _facingPages, _facingSides, _manyPages, _manySides;
 
-    private PrintPreviewPlan( int pageCount, PrintImpositionPlan sheets, bool boundRight )
+    private PrintPreviewPlan( int pageCount, PrintImpositionPlan sheets )
     {
         PageCount = pageCount;
         Sheets = sheets;
-        BoundRight = boundRight;
         _pages = new( () => Groups( PageCount, 1 ) );
         _sides = new( () => Groups( Sheets.Sides.Length, 1 ) );
         _manyPages = new( () => Groups( PageCount, MultipleUnits ) );
@@ -46,17 +45,13 @@ public sealed class PrintPreviewPlan
 
     public PrintImpositionPlan Sheets { get; }
 
-    /// <summary>Whether the book is bound on its right edge, so that its first page is a left-hand page.</summary>
-    private bool BoundRight { get; }
-
     /// <param name="pageCount">The count of pages of the layout.</param>
-    /// <param name="sheets">The plan of the sheets of the same layout.</param>
-    /// <param name="boundRight">Whether the book is bound on its right edge.</param>
-    public static PrintPreviewPlan Create( int pageCount, PrintImpositionPlan sheets, bool boundRight )
+    /// <param name="sheets">The plan of the sheets of the same layout, whose binding edge the spreads have too (#618).</param>
+    public static PrintPreviewPlan Create( int pageCount, PrintImpositionPlan sheets )
     {
         ArgumentOutOfRangeException.ThrowIfNegative( pageCount );
         ArgumentNullException.ThrowIfNull( sheets );
-        return new( pageCount, sheets, boundRight );
+        return new( pageCount, sheets );
     }
 
     public int UnitCount( PrintPreviewSurface surface ) => surface == PrintPreviewSurface.Sheets ? Sheets.Sides.Length : PageCount;
@@ -165,7 +160,7 @@ public sealed class PrintPreviewPlan
         {
             int? before = outer >= 0 ? outer : null;
             int? after = outer + 1 < PageCount ? outer + 1 : null;
-            spreads.Add( new( BoundRight ? [ after, before ] : [ before, after ] ) );
+            spreads.Add( new( Sheets.Settings.BoundRight ? [ after, before ] : [ before, after ] ) );
         }
 
         return spreads.ToImmutable();
