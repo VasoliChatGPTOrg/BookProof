@@ -32,9 +32,12 @@ public sealed partial class StudioWindow
 
         public Task<PaperChoice?> ChoosePaperAsync( PaperCatalogRequest request ) => Window.Dialogs.PaperCatalogAsync( Window, request );
 
-        public Task<string?> PickProfileInputAsync( PrintProfileInput input ) => input == PrintProfileInput.Cover
-            ? Window.PickLiveAsync( PrintSetupText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] )
-            : Window.PickLiveAsync( PrintSetupText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] );
+        public Task<string?> PickProfileInputAsync( PrintProfileInput input ) => input switch
+        {
+            PrintProfileInput.Cover => Window.PickLiveAsync( PrintSetupText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] ),
+            PrintProfileInput.Metadata => Window.PickLiveAsync( PrintSetupText.PrintProfileImportMetadata, [ FilePatterns.PackagePattern ] ),
+            _ => Window.PickLiveAsync( PrintSetupText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] )
+        };
 
         public async Task<ImmutableArray<byte>> ReadProfileInputAsync( PrintProfileInput input, string path ) => input == PrintProfileInput.Cover
             ? ( await Window.Storage.ReadImageAsync( path, CancellationToken.None ) ).Bytes

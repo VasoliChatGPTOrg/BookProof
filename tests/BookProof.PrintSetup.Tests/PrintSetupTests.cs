@@ -85,13 +85,18 @@ public sealed class PrintSetupTests
     }
 
     // #700 and #443. Reopening a profile menu must observe saved presets without issuing a command.
+    // #701 ("a clear user-visible command in the Print workspace") adds the import of an OPF file between the two file commands.
     [ Fact ]
     public void ProfileMenuTracksPresetsAndLocale()
     {
         ImmutableArray<PrintProfile> presets = [];
         List<string> invoked = [];
-        PrintProfileMenu profileMenu = new( () => presets, preset => invoked.Add( preset.Id ), () => invoked.Add( "import" ), () => invoked.Add( "cover" ) );
-        Assert.True( profileMenu.Choices().Count == 2, "An empty menu offers import and cover" );
+        PrintProfileMenu profileMenu = new( () => presets,
+            preset => invoked.Add( preset.Id ),
+            () => invoked.Add( "import" ),
+            () => invoked.Add( "metadata" ),
+            () => invoked.Add( "cover" ) );
+        Assert.True( profileMenu.Choices().Count == 3, "An empty menu offers both imports and the cover" );
         presets = [ PrintProfiles.Create( PrintProfiles.NewId(), "My profile" ) ];
         var optionsBeforeLanguageChange = profileMenu.Choices();
         Assert.True( optionsBeforeLanguageChange[ 0 ].Label == presets[ 0 ].Name && invoked.Count == 0, "A saved preset is offered first without applying it" );
@@ -100,14 +105,14 @@ public sealed class PrintSetupTests
             choice.Run();
         }
 
-        Assert.True( invoked.SequenceEqual( [ presets[ 0 ].Id, "import", "cover" ] ), "Each menu item runs its own action once" );
+        Assert.True( invoked.SequenceEqual( [ presets[ 0 ].Id, "import", "metadata", "cover" ] ), "Each menu item runs its own action once" );
         foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" }
 
         )
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
             // #700 and #521. An existing menu follows all three interface languages before the next opening.
-            Assert.True( profileMenu.Choices().Select( choice => choice.Label ).SequenceEqual( [ presets[ 0 ].Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileEmbedCover ] ),
+            Assert.True( profileMenu.Choices().Select( choice => choice.Label ).SequenceEqual( [ presets[ 0 ].Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileImportMetadata, PrintSetupText.PrintProfileEmbedCover ] ),
                 $"Print menu language in {language}" );
             Assert.True( PrintSettingRegistry.All.All( HasCaptions ), $"Setting labels and help in {language}" );
             Assert.True( Enum.GetValues<PrintSettingCategory>().All( category => PrintSettingText.Category( category ).Length > 0 ), $"Category names in {language}" );

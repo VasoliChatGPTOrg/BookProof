@@ -55,6 +55,12 @@ These files hold the print settings, the checks of the written PDF, its fonts, p
   <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
     <value>The license of the font “{0}” permits embedding bitmaps only (OS/2 fsType {1}), and the PDF embeds outlines.</value>
   </data>
+  <data name="PrintMetadataFileNotPackage" xml:space="preserve">
+    <value>The file is not an OPF package document.</value>
+  </data>
+  <data name="PrintMetadataFileStatesNothing" xml:space="preserve">
+    <value>The OPF file states no metadata a print uses.</value>
+  </data>
   <data name="PrintOnlyCssImportRefused" xml:space="preserve">
     <value>Print-only CSS, line {0}: @import is not used, because print-only CSS loads no other stylesheet.</value>
   </data>

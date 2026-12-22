@@ -1033,6 +1033,15 @@
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Профил књиге</value>
   </data>
+  <data name="PrintProfileImportMetadata" xml:space="preserve">
+    <value>Увези метаподатке из OPF датотеке…</value>
+  </data>
+  <data name="PrintProfileMetadataImported" xml:space="preserve">
+    <value>Метаподаци за штампу увезени из {0}: {1}.</value>
+  </data>
+  <data name="PrintProfileMetadataNotUsable" xml:space="preserve">
+    <value>Штампа не може да користи вредност поља: {0}.</value>
+  </data>
   <data name="PrintSettingAlign" xml:space="preserve">
     <value>Поравнање</value>
   </data>

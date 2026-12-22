@@ -56,6 +56,12 @@
   <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
     <value>Лиценца фонта „{0}“ дозвољава уграђивање само битмапа (OS/2 fsType {1}), а PDF уграђује контуре.</value>
   </data>
+  <data name="PrintMetadataFileNotPackage" xml:space="preserve">
+    <value>Датотека није OPF документ пакета.</value>
+  </data>
+  <data name="PrintMetadataFileStatesNothing" xml:space="preserve">
+    <value>OPF датотека не наводи ниједан метаподатак који штампа користи.</value>
+  </data>
   <data name="PrintOnlyCssImportRefused" xml:space="preserve">
     <value>CSS само за штампу, ред {0}: @import се не користи, јер CSS само за штампу не учитава друге стилове.</value>
   </data>

@@ -1032,6 +1032,15 @@
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Book profile</value>
   </data>
+  <data name="PrintProfileImportMetadata" xml:space="preserve">
+    <value>Import metadata from OPF file…</value>
+  </data>
+  <data name="PrintProfileMetadataImported" xml:space="preserve">
+    <value>Print metadata imported from {0}: {1}.</value>
+  </data>
+  <data name="PrintProfileMetadataNotUsable" xml:space="preserve">
+    <value>The print cannot use the value of: {0}.</value>
+  </data>
   <data name="PrintSettingAlign" xml:space="preserve">
     <value>Alignment</value>
   </data>

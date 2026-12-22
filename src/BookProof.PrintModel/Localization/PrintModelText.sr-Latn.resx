@@ -55,6 +55,12 @@ Ove datoteke sadrže podešavanja štampe, provere upisanog PDF-a, njegove fonto
   <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
     <value>Licenca fonta „{0}“ dozvoljava ugrađivanje samo bitmapa (OS/2 fsType {1}), a PDF ugrađuje konture.</value>
   </data>
+  <data name="PrintMetadataFileNotPackage" xml:space="preserve">
+    <value>Datoteka nije OPF dokument paketa.</value>
+  </data>
+  <data name="PrintMetadataFileStatesNothing" xml:space="preserve">
+    <value>OPF datoteka ne navodi nijedan metapodatak koji štampa koristi.</value>
+  </data>
   <data name="PrintOnlyCssImportRefused" xml:space="preserve">
     <value>CSS samo za štampu, red {0}: @import se ne koristi, jer CSS samo za štampu ne učitava druge stilove.</value>
   </data>

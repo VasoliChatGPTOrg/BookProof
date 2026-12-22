@@ -5,19 +5,10 @@ namespace Vipl.BookProof.PrintModel;
 
 /// <summary>
 /// The metadata of a print output (#457, #593): each field is what the profile states for it, or else what the book's own
-/// metadata holds. An override exists only in the output; the book's metadata is read and never written, and is edited
-/// in the Publishing editor. An empty field is one neither states.
-/// <list type="bullet">
-/// <item>Title: the first <c>dc:title</c>, or the book's name. Author: every <c>dc:creator</c>, in order.</item>
-/// <item>Publisher, language, publication date and description: the first of each Dublin Core element.</item>
-/// <item>ISBN: the <c>dc:identifier</c> that names itself an ISBN, by a <c>urn:isbn:</c> value or an ISBN scheme.</item>
-/// <item>Series and its index: <c>belongs-to-collection</c> and <c>group-position</c>. Tags: every <c>dc:subject</c>.</item>
-/// <item>Title sort: the <c>file-as</c> refinement of the first title, or Calibre's <c>calibre:title_sort</c>. Author sort:
-/// the <c>file-as</c> of every creator (an EPUB 2 attribute or an EPUB 3 refinement), joined as Calibre joins them, and
-/// only when every creator states one. Rating: Calibre's <c>calibre:rating</c>, which counts half stars, as stars.</item>
-/// <item>Rights: the first <c>dc:rights</c>, the book's licence, which no setting overrides; the output carries it as the book states it.</item>
-/// <item>Producer has no place in the book's metadata; it is what the profile states.</item>
-/// </list>
+/// metadata holds, as <see cref="PrintPackageMetadata"/> reads it. An override exists only in the output; the book's metadata
+/// is read and never written, and is edited in the Publishing editor. An empty field is one neither states. A book without a
+/// title has its name for one. The first <c>dc:rights</c> is the book's licence, which no setting overrides; the output
+/// carries it as the book states it.
 /// A language override that is no language tag takes no part and <see cref="LanguageNotValid"/> reports it. A publication
 /// date that is no date and a rating that is no number of stars from 0 to 5 are kept as text for the title page but stated
 /// in no PDF field; <see cref="PublicationDateNotValid"/> and <see cref="RatingNotValid"/> report them.
@@ -43,25 +34,14 @@ public sealed partial record PrintOutputMetadata( string Title,
     /// <summary>The Dublin Core element of the book's licence, which names the field where no setting does.</summary>
     public const string RightsElement = "rights";
 
-    private const string PublisherElement = "publisher", SubjectElement = "subject", DateElement = "date", DescriptionElement = "description", Collection = "belongs-to-collection", GroupPosition = "group-position";
-    private const string IsbnUrn = "urn:isbn:", IsbnScheme = "isbn", ListSeparator = ", ";
-    private const string FileAs = "file-as", Refines = "refines", IdAttribute = "id", ContentAttribute = "content", FragmentStart = "#";
-    private const string CalibreTitleSort = "calibre:title_sort", CalibreRating = "calibre:rating";
-
     /// <summary>The Serbian language subtag, its two script tags and the region whose likely script is Latin (#689).</summary>
     private const string SerbianLanguage = "sr", SerbianLatin = "sr-Latn", SerbianCyrillic = "sr-Cyrl", Montenegro = "ME", SubtagSeparator = "-";
 
     /// <summary>The length of a script subtag, which tells it from a region or variant subtag.</summary>
     private const int ScriptSubtagLength = 4;
 
-    /// <summary>How Calibre joins the sort names of several authors, which a person reading the field recognizes.</summary>
-    public const string AuthorSortSeparator = " & ";
-
-    /// <summary>The separator between the name and the value of one attribute in <see cref="MetadataItem.Attributes"/>, and between attributes.</summary>
-    private const string AttributeSeparator = "; ", AttributeAssignment = "=";
-
-    /// <summary>The most stars a rating gives, as XMP's <c>xmp:Rating</c> counts them; Calibre counts half stars, twice as many.</summary>
-    public const decimal MaximumRating = 5, CalibreRatingScale = 2;
+    /// <summary>The most stars a rating gives, as XMP's <c>xmp:Rating</c> counts them.</summary>
+    public const decimal MaximumRating = 5;
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } =
@@ -104,53 +84,44 @@ public sealed partial record PrintOutputMetadata( string Title,
         ArgumentNullException.ThrowIfNull( profile );
         ArgumentNullException.ThrowIfNull( bookName );
         var overridden = ImmutableArray.CreateBuilder<string>();
+        var book = PrintPackageMetadata.Read( metadata );
 
-        var bookLanguage = First( EpubElements.Language );
         var statedLanguage = PrintProfiles.Value( profile, LanguageKey ).Text.Trim();
-        var languageValid = statedLanguage.Length == 0 || LanguageTag().IsMatch( statedLanguage );
-        var title = Field( TitleKey, First( EpubElements.Title ) is { Length: > 0 } stated ? stated : bookName );
-        var author = Field( AuthorKey, string.Join( ListSeparator, All( EpubElements.Creator ) ) );
-        var authorSort = Field( AuthorSortKey, BookAuthorSort( metadata ) );
-        var titleSort = Field( TitleSortKey, BookTitleSort( metadata ) );
-        var publisher = Field( PublisherKey, First( PublisherElement ) );
-        var language = languageValid ? Field( LanguageKey, bookLanguage ) : bookLanguage;
-        var isbn = Field( IsbnKey, BookIsbn( metadata ) );
-        var series = Field( SeriesKey, Refined( Collection ) );
-        var seriesIndex = Field( SeriesIndexKey, Refined( GroupPosition ) );
-        var tags = Field( TagsKey, string.Join( ListSeparator, All( SubjectElement ) ) );
-        var date = Field( DateKey, First( DateElement ) );
-        var producer = Field( ProducerKey, "" );
-        var description = Field( DescriptionKey, First( DescriptionElement ) );
-        var rating = Field( RatingKey, BookRating( metadata ) );
+        var languageValid = statedLanguage.Length == 0 || IsLanguage( statedLanguage );
+        var title = Field( TitleKey, bookName );
+        var author = Field( AuthorKey );
+        var authorSort = Field( AuthorSortKey );
+        var titleSort = Field( TitleSortKey );
+        var publisher = Field( PublisherKey );
+        var language = languageValid ? Field( LanguageKey ) : book.GetValueOrDefault( LanguageKey, "" );
+        var isbn = Field( IsbnKey );
+        var series = Field( SeriesKey );
+        var seriesIndex = Field( SeriesIndexKey );
+        var tags = Field( TagsKey );
+        var date = Field( DateKey );
+        var producer = Field( ProducerKey );
+        var description = Field( DescriptionKey );
+        var rating = Field( RatingKey );
         var published = PrintPublicationDate.Parse( date );
         return new( title, author, publisher, language, isbn, series, seriesIndex, tags, date, producer, description, overridden.ToImmutable(), !languageValid )
         {
             TitleSort = titleSort,
             AuthorSort = authorSort,
             Rating = rating,
-            Rights = First( RightsElement ),
+            Rights = PrintPackageMetadata.First( metadata, RightsElement ),
             Published = published,
             PublicationDateNotValid = date.Length > 0 && published is null,
             RatingNotValid = rating.Length > 0 && !IsRating( rating )
         };
 
-        string Field( string key, string inherited )
+        string Field( string key, string otherwise = "" )
         {
             var value = PrintProfiles.Value( profile, key ).Text.Trim();
             if ( value.Length == 0 )
-                return inherited;
+                return book.GetValueOrDefault( key, otherwise );
             overridden.Add( key );
             return value;
         }
-
-        IEnumerable<string> All( string name ) => metadata
-            .Where( item => item.Name == name && item.Property is null )
-            .Select( item => item.Value.Trim() )
-            .Where( value => value.Length > 0 );
-
-        string First( string name ) => All( name ).FirstOrDefault() ?? "";
-
-        string Refined( string property ) => metadata.FirstOrDefault( item => item.Property == property )?.Value.Trim() ?? "";
     }
 
     /// <summary>
@@ -178,65 +149,12 @@ public sealed partial record PrintOutputMetadata( string Title,
 
     private static string LikelySerbianScript( string name ) => name.Split( SubtagSeparator ).Skip( 1 ).Contains( Montenegro, StringComparer.OrdinalIgnoreCase ) ? SerbianLatin : SerbianCyrillic;
 
+    /// <summary>Whether a text is a language tag, the only kind of language an output states.</summary>
+    internal static bool IsLanguage( string text ) => LanguageTag().IsMatch( text );
+
     /// <summary>Whether a text is a number of stars from 0 to <see cref="MaximumRating"/>, written with digits and a decimal point.</summary>
     public static bool IsRating( string text ) =>
         decimal.TryParse( text.Trim(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var stars ) && stars <= MaximumRating;
-
-    /// <summary>The ISBN among the book's identifiers: the value after <c>urn:isbn:</c>, or the value of an identifier whose attributes name the ISBN scheme.</summary>
-    private static string BookIsbn( ImmutableArray<MetadataItem> metadata )
-    {
-        foreach ( var identifier in metadata.Where( item => item is { Name: EpubElements.Identifier, Property: null } ) )
-        {
-            var value = identifier.Value.Trim();
-            if ( value.StartsWith( IsbnUrn, StringComparison.OrdinalIgnoreCase ) )
-                return value[ IsbnUrn.Length .. ];
-            if ( identifier.Attributes.Contains( IsbnScheme, StringComparison.OrdinalIgnoreCase ) )
-                return value;
-        }
-
-        return "";
-    }
-
-    /// <summary>The <c>file-as</c> of the first title, or Calibre's title sort.</summary>
-    private static string BookTitleSort( ImmutableArray<MetadataItem> metadata )
-    {
-        var title = metadata.FirstOrDefault( item => item is { Name: EpubElements.Title, Property: null } );
-        return ( title is null ? null : SortName( metadata, title ) ) ?? Calibre( metadata, CalibreTitleSort );
-    }
-
-    /// <summary>The <c>file-as</c> of every creator, joined; empty unless every creator states one.</summary>
-    private static string BookAuthorSort( ImmutableArray<MetadataItem> metadata )
-    {
-        var creators = metadata.Where( item => item is { Name: EpubElements.Creator, Property: null } && item.Value.Trim().Length > 0 ).ToArray();
-        var sorted = creators.Select( creator => SortName( metadata, creator ) ).OfType<string>().ToArray();
-        return creators.Length > 0 && sorted.Length == creators.Length ? string.Join( AuthorSortSeparator, sorted ) : "";
-    }
-
-    /// <summary>Calibre's rating, which counts half stars, as stars; empty when the book states none or no number.</summary>
-    private static string BookRating( ImmutableArray<MetadataItem> metadata ) =>
-        decimal.TryParse( Calibre( metadata, CalibreRating ), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var halfStars )
-            ? ( halfStars / CalibreRatingScale ).ToString( "0.#", CultureInfo.InvariantCulture )
-            : "";
-
-    /// <summary>The sort name of an element: its EPUB 2 <c>file-as</c> attribute or the EPUB 3 <c>file-as</c> refinement of its ID.</summary>
-    private static string? SortName( ImmutableArray<MetadataItem> metadata, MetadataItem element )
-    {
-        if ( AttributeOf( element, FileAs ) is { Length: > 0 } attribute )
-            return attribute;
-        if ( AttributeOf( element, IdAttribute ) is not { Length: > 0 } id )
-            return null;
-        return metadata.FirstOrDefault( item => item.Property == FileAs && AttributeOf( item, Refines ) == FragmentStart + id )?.Value.Trim() is { Length: > 0 } refined ? refined : null;
-    }
-
-    /// <summary>The content of a Calibre <c>meta name="…"</c> entry, or empty.</summary>
-    private static string Calibre( ImmutableArray<MetadataItem> metadata, string name ) =>
-        metadata.FirstOrDefault( item => item.Name == EpubElements.Meta && item.Property == name ) is { } meta ? AttributeOf( meta, ContentAttribute )?.Trim() ?? "" : "";
-
-    /// <summary>The value of one attribute among those <see cref="MetadataItem.Attributes"/> lists by local name, or null.</summary>
-    private static string? AttributeOf( MetadataItem item, string name ) => item.Attributes
-        .Split( AttributeSeparator, StringSplitOptions.RemoveEmptyEntries )
-        .Select( pair => pair.Split( AttributeAssignment, 2 ) )
-        .FirstOrDefault( pair => pair.Length == 2 && pair[ 0 ] == name )?[ 1 ];
 }
 
 /// <summary>
