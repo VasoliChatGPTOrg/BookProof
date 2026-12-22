@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Vipl.BookProof.Modules;
 using Vipl.BookProof.Notes;
 using Vipl.BookProof.Notes.Localization;
 using Vipl.BookProof.RichContent.Localization;
@@ -10,34 +9,37 @@ namespace Vipl.BookProof.RichContent.Tests;
 
 public sealed partial class RichContentSuite
 {
+    private const string NoteMarkup = "<p xmlns:epub='http://www.idpf.org/2007/ops'>Alpha<a id='r1' epub:type='noteref' href='#n1'>4</a></p>"
+        + "<aside xmlns:epub='http://www.idpf.org/2007/ops' id='n1' epub:type='footnote'><p>One</p><a epub:type='backlink' href='#r1'>4</a></aside>";
+
     // #646, #471 and #632. RichContent owns the six note and index handlers. Renumbering depends on the revision only,
     // writing depends on the content position, and removal first needs the caret in a footnote (ribbon-v8.2 Footnote tab).
     [ Fact( DisplayName = "Note and index commands separate the revision, the content position and the footnote context" ) ]
     public async Task ApparatusCommandTargets()
     {
-        string? revision = null;
-        string? editing = null;
-        var footnote = "outside a footnote";
-        ApparatusCommands commands = new( () => revision, () => editing, () => footnote );
-        var ( router, record, last ) = Recorder();
-        ( string Id, string Target )[] writing = [ ( "insert-footnote", "footnote" ), ( "insert-endnote", "endnote" ), ( "insert-index-entry", "entry" ), ( "insert-index", "index" ) ];
-        commands.Register( router, new( record( "footnote" ), record( "endnote" ), record( "remove" ), record( "renumber" ), record( "entry" ), record( "index" ) ) );
-        Assert.True( await router.ExecuteAsync( "footnote-remove" ) == footnote && last() is null );
-        editing = "read-only";
-        Assert.True( writing.All( command => router.Unavailable( command.Id ) == editing ) );
-        Assert.True( router.Unavailable( "footnote-remove" ) == footnote );
-        Assert.True( await router.ExecuteAsync( "footnote-renumber" ) is null && last() == "renumber" );
-        footnote = null;
-        Assert.True( router.Unavailable( "footnote-remove" ) == editing );
-        revision = "no revision";
-        Assert.True( router.Unavailable( "footnote-renumber" ) == revision );
-        editing = null;
-        foreach ( var ( id, target ) in writing )
-        {
-            Assert.True( await router.ExecuteAsync( id ) is null && last() == target );
-        }
-
-        Assert.True( await router.ExecuteAsync( "footnote-remove" ) is null && last() == "remove" );
+        using var workspace = await WorkspaceAsync( NoteMarkup );
+        var router = workspace.Router;
+        string[] writing = [ "insert-footnote", "insert-endnote", "insert-index-entry", "insert-index" ];
+        workspace.Select( "Alpha" );
+        Assert.Equal( ControlsText.SelectMatchingDocumentObject, await router.ExecuteAsync( "footnote-remove" ) );
+        workspace.Refusal = "read-only";
+        Assert.All( writing, id => Assert.Equal( "read-only", router.Unavailable( id ) ) );
+        Assert.Equal( ControlsText.SelectMatchingDocumentObject, router.Unavailable( "footnote-remove" ) );
+        Assert.Empty( workspace.Shown() );
+        await AssertAsksAsync( workspace, "footnote-renumber", "numbering" );
+        workspace.Select( "4</a></p>" );
+        Assert.Equal( "read-only", router.Unavailable( "footnote-remove" ) );
+        workspace.Refusal = null;
+        await AssertAsksAsync( workspace, "footnote-remove", ControlsText.Format( RichContentText.RemoveFootnoteAndBody, "4", Chapter, "One" ) );
+        await AssertAsksAsync( workspace, "insert-footnote", "note in " + Chapter );
+        await AssertAsksAsync( workspace, "insert-endnote", NotesErrors.FootnoteCaretRequired );
+        workspace.Select( "Alpha" );
+        await AssertAsksAsync( workspace, "insert-endnote", "note in " + Chapter );
+        await AssertAsksAsync( workspace, "insert-index", RichContentText.NoIndexTerms );
+        workspace.Select( "Alpha", "ha<a" );
+        await AssertAsksAsync( workspace, "insert-index-entry", "index entry lph" );
+        workspace.Session = new();
+        Assert.Equal( ControlsText.OpenARevisionEPUBFirst, router.Unavailable( "footnote-renumber" ) );
     }
 
     // #340 (95955eae4) and #581. The preview reads the committed revision. A book without numbered notes asks nothing, an answer for another
@@ -45,59 +47,42 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "Renumbering asks with the proposed labels, commits them once and refuses an answer for a changed book" ) ]
     public async Task RenumbersAfterReview()
     {
-        var refreshed = 0;
-        var active = true;
-        var ( plain, _ ) = await OpenChapterAsync( "<p>No notes</p>" );
-        Assert.Equal( NotesErrors.NoNumberedFootnotes, await ApparatusEdits.RenumberAsync( plain, () => true, _ => throw new InvalidOperationException(), Refresh ) );
+        using var plain = await WorkspaceAsync( "<p>No notes</p>" );
+        Assert.Equal( [ NotesErrors.NoNumberedFootnotes ], await RenumberAsync( plain ) );
 
-        var ( session, _ ) = await OpenChapterAsync( "<p xmlns:epub='http://www.idpf.org/2007/ops'>A<a id='r1' epub:type='noteref' href='#n1'>4</a></p>"
-            + "<aside xmlns:epub='http://www.idpf.org/2007/ops' id='n1' epub:type='footnote'><p>One</p><a epub:type='backlink' href='#r1'>4</a></aside>" );
-        var source = session.Project.After!.GetDocumentSource( Chapter );
-        Assert.Null( await Renumber( _ => null ) );
-        Assert.Equal( RichContentText.FootnoteEditContextChanged, await Renumber( _ =>
+        using var workspace = await WorkspaceAsync( NoteMarkup );
+        var session = workspace.Session;
+        var source = workspace.Book.GetDocumentSource( Chapter );
+        Assert.Equal( [ "numbering" ], await RenumberAsync( workspace ) );
+        workspace.Answer = _ =>
         {
-            active = false;
-            return [];
-        } ) );
-        active = true;
-        Assert.Equal( RichContentText.FootnoteEditContextChanged, await Renumber( _ =>
+            workspace.Session = new();
+            return ImmutableHashSet<string>.Empty;
+        };
+        Assert.Equal( [ "numbering", RichContentText.FootnoteEditContextChanged ], await RenumberAsync( workspace ) );
+        workspace.Session = session;
+        workspace.Answer = _ =>
         {
             session.Touch();
-            return [];
-        } ) );
-        Assert.True( refreshed == 0 && !session.CanUndo );
+            return ImmutableHashSet<string>.Empty;
+        };
+        Assert.Equal( [ "numbering", RichContentText.FootnoteEditContextChanged ], await RenumberAsync( workspace ) );
+        Assert.False( session.CanUndo );
 
-        FootnoteNumberingPreview? asked = null;
-        Assert.Equal( ControlsText.Format( RichContentText.FootnotesRenumbered, 1 ), await Renumber( preview =>
+        workspace.Answer = asked =>
         {
-            asked = preview;
-            return [];
-        } ) );
-        Assert.True( asked is { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
-        Assert.Equal( source.Replace( ">4</a>", ">1</a>", StringComparison.Ordinal ), session.Project.After!.GetDocumentSource( Chapter ) );
-        Assert.Equal( 1, refreshed );
+            Assert.True( asked is FootnoteNumberingPreview { Changed: 1, Labels: [ { Current: "4", Proposed: "1" } ] } );
+            return ImmutableHashSet<string>.Empty;
+        };
+        Assert.Equal( [ "numbering", "refresh", ControlsText.Format( RichContentText.FootnotesRenumbered, 1 ) ], await RenumberAsync( workspace ) );
+        Assert.Equal( source.Replace( ">4</a>", ">1</a>", StringComparison.Ordinal ), workspace.Book.GetDocumentSource( Chapter ) );
         await CheckOnlyEditUndoneAsync( session, Chapter, source, TestContext.Current.CancellationToken );
         return;
 
-        Task<string?> Renumber( Func<FootnoteNumberingPreview, ImmutableHashSet<string>?> answer ) =>
-            ApparatusEdits.RenumberAsync( session, () => active, preview => Task.FromResult( answer( preview( ImmutableHashSet<string>.Empty ) ) ), Refresh );
-
-        Task Refresh()
+        static async Task<string[]> RenumberAsync( CommandWorkspace workspace )
         {
-            refreshed ++;
-            return Task.CompletedTask;
+            Assert.Null( await workspace.Router.ExecuteAsync( ApparatusCommands.Renumber ) );
+            return workspace.Shown();
         }
-    }
-
-    /// <summary>A router for handler tests with actions that record the name they were created with.</summary>
-    private static ( CommandRegistry<ICommandDeclaration> Router, Func<string, Func<Task>> Record, Func<string?> Last ) Recorder()
-    {
-        string? action = null;
-        return ( new( () => null, () => [] ), Record, () => action );
-        Func<Task> Record( string id ) => () =>
-        {
-            action = id;
-            return Task.CompletedTask;
-        };
     }
 }

@@ -2,8 +2,8 @@ using LinkEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.RichContent;
 
-/// <summary>A link and a cross-reference are both written at an editable content position.</summary>
-public sealed class LinkCommands( Func<string?> editingUnavailable )
+/// <summary>The commands that link the content to a place in the book or outside it.</summary>
+public static class LinkCommands
 {
     public const string Link = "insert-link";
     public const string CrossReference = "insert-cross-reference";
@@ -15,10 +15,4 @@ public sealed class LinkCommands( Func<string?> editingUnavailable )
     public static ImmutableArray<LinkEntry> References { get; } = [
         ( CrossReference, "RibbonCrossReference", "link" )
     ];
-
-    public void Register<T>( CommandRegistry<T> router, Func<Task> link, Func<Task> crossReference ) where T : ICommandDeclaration
-    {
-        router.Register( Link, link, editingUnavailable );
-        router.Register( CrossReference, crossReference, editingUnavailable );
-    }
 }

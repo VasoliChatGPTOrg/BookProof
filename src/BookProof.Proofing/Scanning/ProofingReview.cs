@@ -20,6 +20,8 @@ public interface IProofingReviewHost
 
     Task<T> ShowAsync<T>( DialogView dialog );
 
+    Task RunAtSelectionAsync( string command, Func<IContentEdit, Task> edit );
+
     Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding );
 
     Task RevealAsync( DocumentLocation location );

@@ -4,302 +4,205 @@ using Vipl.BookProof.SourceEditing;
 
 namespace Vipl.BookProof.Formatting;
 
+/// <summary>What the typography commands need from the workspace: its selected content, its dialogs and the paragraph being typed in.</summary>
 public interface ITypographyHost
 {
+    SourceContentEdits ContentEdits { get; }
     bool DesignFocused { get; }
 
-    void ResumeParagraph( SourceBuffer buffer );
+    /// <summary>Why the selected content cannot be edited now, or null.</summary>
+    string? EditingUnavailable();
 
-    void Report( string status );
+    void ResumeParagraph( SourceBuffer buffer );
 
     Task<T> ShowAsync<T>( DialogView view );
 
     Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request );
-
-    Task NavigateAsync( DocumentLocation location );
 }
 
 /// <summary>Reviews typography changes and applies the approved preview to the same live selection.</summary>
-public sealed class TypographyWorkflows( ITypographyHost host, SourceContentEdits edits )
+internal sealed class TypographyWorkflows( ITypographyHost host )
 {
-    public TypographyActions Actions => new( PreviewCaseAsync, () => InsertCharacterAsync( TypographyCommands.Symbol, ChooseSymbolAsync ),
-        InsertDashAsync, InsertDashVariantAsync, WrapInQuotationMarksAsync, EditTypographyAsync, InsertAuthorCharacterAsync );
-
-    private Task EditTypographyAsync() => edits.RunDialogAsync( TypographyCommands.Review,
-        async ( context, work ) =>
+    public Task CorrectAsync() => host.ContentEdits.RunAsync( TypographyCommands.Review,
+        async edit =>
     {
-        var input = context.Selection;
         var resumeEditing = host.DesignFocused;
-        var language = await SourceContentEdits.DescribeAsync( input, work, TypographyText.LanguageAt );
-        if ( !Current() )
+        var workspace = edit.Session.Workspace;
+        var language = await edit.DescribeAsync( TypographyText.LanguageAt );
+        if ( !edit.IsCurrent )
             return;
-        var preview = await host.ReviewAsync( new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, input.Source.Session.Workspace.TypographyCorrections ) );
-        if ( preview is null )
+        var preview = await host.ReviewAsync( new( edit.Text, edit.Anchor, edit.Active, language, workspace.TypographyCorrections ) );
+        if ( preview is null || !edit.CanApply( ControlsText.TypographyContextChanged ) )
             return;
-        if ( !Current() )
-        {
-            host.Report( ControlsText.TypographyContextChanged );
-            return;
-        }
-        if ( preview.Before != input.Source.Text )
+        if ( preview.Before != edit.Text )
         {
             throw new InvalidDataException( FormattingText.TypographyPreviewDoesNotMatchDraft );
         }
-        var applied = await edits.TransformAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
-            ControlsText.Format( ControlsText.TypographyApplied, preview.Changes.Length ), Current );
-        if ( !applied || !edits.OwnsSource( input.Source ) )
+        if ( !await edit.TransformAsync( ( _, anchor, active, _ ) => preview.Result( anchor, active ), Applied( preview.Changes.Length ) ) || !edit.OwnsDocument )
             return;
-        input.Source.Session.Workspace.TypographyCorrections = preview.Options;
+        workspace.TypographyCorrections = preview.Options;
         if ( resumeEditing )
         {
-            host.ResumeParagraph( input.Source.Buffer );
+            host.ResumeParagraph( edit.Buffer );
         }
-
-        return;
-
-        bool Current() => work.IsCurrent && edits.IsCurrent( context );
     } );
 
-    private async Task InsertAuthorCharacterAsync( string command, AuthorCharacter character, string message )
+    public Task InsertAuthorCharacterAsync( string command, AuthorCharacter character, string message ) => host.ContentEdits.RunAsync( command,
+        async edit =>
     {
-        if ( edits.Capture( command ) is not { } input )
-            return;
         var resumeEditing = host.DesignFocused;
-        var applied = await edits.TransformAsync( input,
-            ( source, _, _, ct ) =>
-            {
-                var range = SourceSelectionState.TextRange( input );
-                return SourceCharacters.Insert( source, range.Anchor, range.Active, character, ct );
-            },
-            message );
-        if ( applied && resumeEditing && edits.OwnsSource( input.Source ) )
+        var applied = await edit.TransformAsync( ( source, _, _, ct ) =>
         {
-            host.ResumeParagraph( input.Source.Buffer );
+            var ( anchor, active ) = edit.ReadInsertion();
+            return SourceCharacters.Insert( source, anchor, active, character, ct );
+        },
+            message );
+        if ( applied && resumeEditing && edit.OwnsDocument )
+        {
+            host.ResumeParagraph( edit.Buffer );
         }
-    }
+    } );
 
-    private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash,
-        () => host.ShowAsync<string?>( new TextChoiceDialog( FormattingText.RibbonDash,
-            [ new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) ], ControlsText.Insert ) ) );
+    public Task InsertDashAsync() => InsertChoiceAsync( TypographyCommands.Dash, new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) );
+
+    public Task InsertDashVariantAsync() => InsertChoiceAsync( TypographyCommands.Variants,
+        DashChoice( SourceDashes.HyphenMinus, FormattingText.DashHyphenMinus ),
+        DashChoice( SourceDashes.Hyphen, FormattingText.DashHyphen ),
+        DashChoice( SourceDashes.NonbreakingHyphen, FormattingText.DashNonbreakingHyphen ),
+        DashChoice( SourceDashes.FigureDash, FormattingText.DashFigure ),
+        DashChoice( SourceDashes.EnDash, FormattingText.DashEn ),
+        DashChoice( SourceDashes.EmDash, FormattingText.DashEm ),
+        DashChoice( SourceDashes.HorizontalBar, FormattingText.DashHorizontalBar ),
+        DashChoice( SourceDashes.Minus, FormattingText.DashMinus ),
+        DashChoice( SourceDashes.SoftHyphen, FormattingText.DashSoftHyphen ) );
+
+    public Task InsertSymbolAsync() => InsertAsync( TypographyCommands.Symbol, () => host.ShowAsync<string?>( new UnicodeInsertionDialog() ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
         new( character, ControlsText.Format( FormattingText.CharacterChoice, character == SourceDashes.SoftHyphen ? FormattingText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
 
-    private Task InsertDashVariantAsync() => InsertCharacterAsync( TypographyCommands.Variants,
-        () => host.ShowAsync<string?>( new TextChoiceDialog( FormattingText.RibbonDash,
-            [
-                DashChoice( SourceDashes.HyphenMinus, FormattingText.DashHyphenMinus ),
-                DashChoice( SourceDashes.Hyphen, FormattingText.DashHyphen ),
-                DashChoice( SourceDashes.NonbreakingHyphen, FormattingText.DashNonbreakingHyphen ),
-                DashChoice( SourceDashes.FigureDash, FormattingText.DashFigure ),
-                DashChoice( SourceDashes.EnDash, FormattingText.DashEn ),
-                DashChoice( SourceDashes.EmDash, FormattingText.DashEm ),
-                DashChoice( SourceDashes.HorizontalBar, FormattingText.DashHorizontalBar ),
-                DashChoice( SourceDashes.Minus, FormattingText.DashMinus ),
-                DashChoice( SourceDashes.SoftHyphen, FormattingText.DashSoftHyphen )
-        ],
-            ControlsText.Insert ) ) );
+    private Task InsertChoiceAsync( string command, params ViewChoice<string>[] choices ) => InsertAsync( command, () => ChooseAsync( FormattingText.RibbonDash, choices ) );
+
+    private Task<string?> ChooseAsync( string title, ViewChoice<string>[] choices ) => host.ShowAsync<string?>( new TextChoiceDialog( title, choices, ControlsText.Insert ) );
+
+    private Task InsertAsync( string command, Func<Task<string?>> choose ) => host.ContentEdits.RunAsync( command,
+        async edit =>
+    {
+        if ( await choose() is not { } character || !edit.CanApply( ControlsText.TypographyContextChanged ) )
+            return;
+        var ( anchor, active ) = edit.ReadInsertion();
+        await edit.TransformAsync( ( source, _, _, ct ) => SourcePaste.Apply( source, anchor, active, new( character, null ), PasteMode.MatchTargetStyle, edit.Profile, ct ),
+            FormattingText.CharacterInserted );
+    } );
 
     /// <summary>The author picks a pair by its exact characters; the locale in a label describes common use, not a rule.</summary>
-    private static ViewChoice<string>[] QuotationChoices()
+    public Task WrapInQuotationMarksAsync() => host.ContentEdits.RunAsync( TypographyCommands.Quotes,
+        async edit =>
     {
         string[] names = [ FormattingText.QuoteEnglishDouble, FormattingText.QuoteEnglishSingle, FormattingText.QuoteLowHighSerbian, FormattingText.QuoteLowHighCentral, FormattingText.QuoteGuillemets,
             FormattingText.QuoteReversedGuillemets, FormattingText.QuoteSingleGuillemets, FormattingText.QuoteStraightDouble, FormattingText.QuoteStraightSingle ];
-        return [ .. SourceQuotes.Pairs.Select( ( pair, index ) => new ViewChoice<string>( index.ToString( CultureInfo.InvariantCulture ),
-            ControlsText.Format( FormattingText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
+        var chosen = await ChooseAsync( FormattingText.RibbonQuotes,
+            [ .. SourceQuotes.Pairs.Select( ( pair, index ) => new ViewChoice<string>( index.ToString( CultureInfo.InvariantCulture ),
+                ControlsText.Format( FormattingText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ] );
+        if ( chosen is null || !edit.CanApply( ControlsText.TypographyContextChanged ) )
+            return;
+        var marks = SourceQuotes.Pairs[ int.Parse( chosen, CultureInfo.InvariantCulture ) ];
+        var ( anchor, active ) = edit.ReadInsertion();
+        await edit.TransformAsync( ( source, _, _, ct ) => SourceQuotes.Wrap( source, anchor, active, marks, ct ), FormattingText.QuotationMarksInserted );
+    } );
+
+    public Task ChangeCaseAsync( string command, ImmutableArray<TextTransform> cases ) => PreviewAsync( command,
+        FormattingText.RibbonChangeCase,
+        edit => cases.Select( transform => new ViewChoice<SourceCleanupPreview>(
+            SourceTextTransform.Preview( edit.Text, edit.Anchor, edit.Active, transform, Languages( edit.Book ).FirstOrDefault(), edit.Cancellation ),
+            transform switch
+            {
+                TextTransform.SentenceCase => FormattingText.RibbonSentenceCase,
+                TextTransform.Lowercase => FormattingText.RibbonLowercase,
+                _ => FormattingText.RibbonUppercase
+            } ) ) );
+
+    public Task ExpandLigaturesAsync() => PreviewAsync( TypographyCommands.Ligatures,
+        FormattingText.RibbonLigatures,
+        edit => [ new( SourceTextTransform.Preview( edit.Text, edit.Anchor, edit.Active, TextTransform.ExpandLigatures, ct: edit.Cancellation ), ControlsText.OptimizationSelection ) ],
+        selectOccurrences: true );
+
+    public Task NormalizeUnicodeAsync() => CleanUpAsync( TypographyCommands.Normalization,
+        FormattingText.RibbonUnicodeNormalization,
+        [ ( TextTransform.Compose, FormattingText.NormalizationCompose ), ( TextTransform.Decompose, FormattingText.NormalizationDecompose ) ],
+        ( edit, start, end, transform ) => SourceTextTransform.Preview( edit.Text, start, end, transform, ct: edit.Cancellation ) );
+
+    public Task NormalizeWhitespaceAsync() => CleanUpAsync( TypographyCommands.Whitespace,
+        FormattingText.RibbonWhitespaceCleanup,
+        [ ( false, FormattingText.NormalizeWhitespaceKeepNonbreaking ), ( true, FormattingText.NormalizeWhitespaceIncludeNonbreaking ) ],
+        ( edit, start, end, nonbreaking ) => SourceTextTransform.PreviewWhitespace( edit.Text, start, end, edit.Book, edit.Buffer.Path, nonbreaking, edit.Cancellation ) );
+
+    public Task DehyphenateAsync() => CleanUpAsync( TypographyCommands.Dehyphenate,
+        FormattingText.RibbonDehyphenate,
+        [ ( false, FormattingText.JoinOcrLineWraps ), ( true, FormattingText.RemoveDiscretionaryHyphens ) ],
+        ( edit, start, end, softHyphens ) => OcrHyphenation.Preview( edit.Text, start, end, softHyphens, edit.Cancellation ),
+        selectOccurrences: true );
+
+    /// <summary>Offers the script that the command names, or both. Text without a language counts as Serbian in a Serbian book and in a selection.</summary>
+    public Task TransliterateAsync( string command )
+    {
+        var cyrillic = ( true, FormattingText.RibbonLatinCyrillic );
+        var latin = ( false, FormattingText.RibbonCyrillicLatin );
+        return CleanUpAsync<bool>( command,
+            FormattingText.RibbonTransliterate,
+            command switch
+            {
+                TypographyCommands.ToCyrillic => [ cyrillic ],
+                TypographyCommands.ToLatin => [ latin ],
+                _ => [ cyrillic, latin ]
+            },
+            ( edit, start, end, toCyrillic ) => SerbianTransliteration.Preview( edit.Text,
+                start,
+                end,
+                toCyrillic,
+                edit.Anchor != edit.Active
+                || Languages( edit.Book ).Any( language => language == "sr" || language.StartsWith( "sr-", StringComparison.OrdinalIgnoreCase ) ),
+                edit.Cancellation ),
+            selectOccurrences: true );
     }
 
-    private Task WrapInQuotationMarksAsync() => edits.RunDialogAsync( TypographyCommands.Quotes,
-        async ( context, work ) =>
-    {
-        if ( await host.ShowAsync<string?>( new TextChoiceDialog( FormattingText.RibbonQuotes, QuotationChoices(), ControlsText.Insert ) ) is not { } chosen )
-            return;
-        if ( !Current() )
-        {
-            host.Report( ControlsText.TypographyContextChanged );
-            return;
-        }
-        var pair = SourceQuotes.Pairs[ int.Parse( chosen, CultureInfo.InvariantCulture ) ];
-        var input = context.Selection;
-        var range = SourceSelectionState.TextRange( input );
-        await edits.TransformAsync( input,
-            ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
-            FormattingText.QuotationMarksInserted,
-            Current );
-        return;
-        bool Current() => work.IsCurrent && edits.IsCurrent( context );
-    } );
-
-    private Task<string?> ChooseSymbolAsync() => host.ShowAsync<string?>( new UnicodeInsertionDialog() );
-
-    private Task InsertCharacterAsync( string command, Func<Task<string?>> chooseCharacter ) => edits.RunDialogAsync( command,
-        async ( context, work ) =>
-    {
-        if ( await chooseCharacter() is not { } character )
-            return;
-        if ( !Current() )
-        {
-            host.Report( ControlsText.TypographyContextChanged );
-            return;
-        }
-        var input = context.Selection;
-        var range = SourceSelectionState.TextRange( input );
-        await edits.TransformAsync( input,
-            ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
-            FormattingText.CharacterInserted,
-            Current );
-        return;
-        bool Current() => work.IsCurrent && edits.IsCurrent( context );
-    } );
-
-    private Task PreviewCaseAsync( string command, ImmutableArray<CaseChoice> choices ) => PreviewTextTransformAsync( command,
-        FormattingText.RibbonChangeCase,
-        ( input, ct ) =>
-        [
-            .. choices
-                .Select( option => new ViewChoice<SourceCleanupPreview>(
-                    SourceTextTransform.Preview( input.Source.Text,
-                        input.Range.Anchor,
-                        input.Range.Active,
-                        option.Mode,
-                        input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
-                        ct ),
-                    option.Label ) )
-        ] );
-
-    private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan, bool selectOccurrences = false ) =>
-        edits.RunDialogAsync( command,
-            async ( context, work ) =>
-        {
-            var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token );
-            if ( !Current() )
-                return;
-            var result = await host.ShowAsync<SourceCleanupPreview?>( new TextTransformDialog( title, choices, selectOccurrences ) );
-            if ( result is null )
-                return;
-            if ( !Current() )
-            {
-                host.Report( ControlsText.TypographyContextChanged );
-                return;
-            }
-            await edits.TransformAsync( context.Selection,
-                ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
-                ControlsText.Format( ControlsText.TypographyApplied, result.Changes.Count ),
-                Current );
-            return;
-            bool Current() => work.IsCurrent && edits.IsCurrent( context );
-        } );
-
-    private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
-        input.Range.Anchor != input.Range.Active
-            ? ( input.Range.Anchor, input.Range.Active, ControlsText.OptimizationSelection )
-            : ( 0, input.Source.Text.Length, FormattingText.OptimizationCurrentHtml );
-
-    public Task PreviewNormalizationAsync() => PreviewTextTransformAsync( "cleanup-unicode",
-        FormattingText.RibbonUnicodeNormalization,
-        ( input, ct ) =>
-        {
-            var ( start, end, scope ) = ReviewTextScope( input );
-            return
-            [
-                .. new[]
-                {
-                    ( TextTransform.Compose, FormattingText.NormalizationCompose ), ( TextTransform.Decompose, FormattingText.NormalizationDecompose )
-                }
-                    .Select( option => new ViewChoice<SourceCleanupPreview>(
-                        SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
-                        ControlsText.Format( ControlsText.TwoPartDetail, option.Item2, scope ) ) )
-            ];
-        } );
-
-    public Task PreviewLigaturesAsync() => PreviewTextTransformAsync( "expand-ligatures",
-        FormattingText.RibbonLigatures,
-        ( input, ct ) => [ new( SourceTextTransform.Preview( input.Source.Text, input.Range.Anchor, input.Range.Active, TextTransform.ExpandLigatures, ct: ct ),
-            ControlsText.OptimizationSelection ) ],
-        selectOccurrences: true );
-
-    public Task PreviewWhitespaceAsync() => PreviewTextTransformAsync( "cleanup-whitespace",
-        FormattingText.RibbonWhitespaceCleanup,
-        ( input, ct ) =>
-        {
-            var ( start, end, scope ) = ReviewTextScope( input );
-            return
-            [
-                Choice( false, FormattingText.NormalizeWhitespaceKeepNonbreaking ),
-                Choice( true, FormattingText.NormalizeWhitespaceIncludeNonbreaking )
-            ];
-
-            ViewChoice<SourceCleanupPreview> Choice( bool includeNonbreaking, string caption ) => new(
-                SourceTextTransform.PreviewWhitespace( input.Source.Text, start, end, input.Source.Book, input.Source.Buffer.Path, includeNonbreaking, ct ),
-                ControlsText.Format( ControlsText.TwoPartDetail, caption, scope ) );
-        } );
-
-    public Task InspectTextAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect,
-        Func<ImmutableArray<T>, string, DialogView> createDialog ) => edits.RunDialogAsync( command,
-            async ( context, work ) =>
-    {
-        var input = context.Selection;
-        var ( start, end, scope ) = ReviewTextScope( input );
-        var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token );
-        if ( !Current() )
-            return;
-        if ( await host.ShowAsync<SourceTextRange?>( createDialog( findings, scope ) ) is { } target && Current() )
-        {
-            await host.NavigateAsync( new DocumentLocation( input.Source.Buffer.Side, input.Source.Buffer.Path )
-            {
-                SourceOffset = target.Offset
-            } );
-        }
-
-        return;
-
-        bool Current() => work.IsCurrent && edits.IsCurrent( context );
-    } );
-
-    public Task PreviewConfusablesAsync() => PreviewTextTransformAsync( "cleanup-confusables",
+    public Task ReplaceConfusablesAsync() => PreviewAsync( TypographyCommands.Confusables,
         FormattingText.RibbonConfusableCharacters,
-        ( input, ct ) =>
+        edit =>
         {
-            var ( start, end, scope ) = ReviewTextScope( input );
-            return [ new( ScriptDiagnostics.PreviewConfusables( input.Source.Text, start, end, ct ), scope ) ];
+            var ( start, end, scope ) = CleanupScope( edit );
+            return [ new( ScriptDiagnostics.PreviewConfusables( edit.Text, start, end, edit.Cancellation ), scope ) ];
         },
         selectOccurrences: true );
 
-    public Task PreviewTransliterationAsync( string command ) => PreviewTextTransformAsync( command,
-        FormattingText.RibbonTransliterate,
-        ( input, ct ) =>
-        {
-            var ( start, end, scope ) = ReviewTextScope( input );
-            var includeUnspecified = input.Range.Anchor != input.Range.Active ||
-                input.Source.Book.Metadata.Any( item => item.Name == "language" && ( item.Value == "sr" || item.Value.StartsWith( "sr-", StringComparison.OrdinalIgnoreCase ) ) );
-            return
-            [
-                .. new[]
-                {
-                    ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: FormattingText.RibbonLatinCyrillic ),
-                    ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: FormattingText.RibbonCyrillicLatin )
-                }
-                    .Where( option => command == "transliterate" || option.Id == command )
-                    .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
-                        ControlsText.Format( ControlsText.TwoPartDetail, option.Caption, scope ) ) )
-            ];
-        },
-        selectOccurrences: true );
+    private static string Applied( int changes ) => ControlsText.Format( ControlsText.TypographyApplied, changes );
 
-    public Task PreviewDehyphenationAsync() => PreviewTextTransformAsync( "dehyphenate",
-        FormattingText.RibbonDehyphenate,
-        ( input, ct ) =>
-        {
-            var ( start, end, scope ) = ReviewTextScope( input );
-            return
-            [
-                Choice( false, FormattingText.JoinOcrLineWraps ),
-                Choice( true, FormattingText.RemoveDiscretionaryHyphens )
-            ];
+    private static IEnumerable<string> Languages( Book book ) => book.Metadata.Where( entry => entry.Name == "language" ).Select( entry => entry.Value );
 
-            ViewChoice<SourceCleanupPreview> Choice( bool softHyphens, string caption ) => new(
-                OcrHyphenation.Preview( input.Source.Text, start, end, softHyphens, ct ),
-                ControlsText.Format( ControlsText.TwoPartDetail, caption, scope ) );
-        },
-        selectOccurrences: true );
+    private static ( int Start, int End, string Scope ) CleanupScope( IContentEdit edit ) => edit.Anchor != edit.Active
+        ? ( edit.Anchor, edit.Active, ControlsText.OptimizationSelection )
+        : ( 0, edit.Text.Length, ControlsText.OptimizationCurrentHtml );
+
+    /// <summary>Previews each way to clean up the selected text or the whole chapter, and names it together with what it covers.</summary>
+    private Task CleanUpAsync<TWay>( string command, string title, ( TWay Way, string Name )[] ways, Func<IContentEdit, int, int, TWay, SourceCleanupPreview> preview,
+        bool selectOccurrences = false ) => PreviewAsync( command,
+            title,
+            edit =>
+            {
+                var ( start, end, scope ) = CleanupScope( edit );
+                return ways.Select( choice => new ViewChoice<SourceCleanupPreview>( preview( edit, start, end, choice.Way ), ControlsText.Format( ControlsText.TwoPartDetail, choice.Name, scope ) ) );
+            },
+            selectOccurrences );
+
+    private Task PreviewAsync( string command, string title, Func<IContentEdit, IEnumerable<ViewChoice<SourceCleanupPreview>>> plan, bool selectOccurrences = false ) =>
+        host.ContentEdits.RunAsync( command,
+            async edit =>
+    {
+        var choices = await Task.Run( () => plan( edit ).ToArray(), edit.Cancellation );
+        if ( edit.IsCurrent && await host.ShowAsync<SourceCleanupPreview?>( new TextTransformDialog( title, choices, selectOccurrences ) ) is { } result
+            && edit.CanApply( ControlsText.TypographyContextChanged ) )
+        {
+            await edit.TransformAsync( ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ), Applied( result.Changes.Count ) );
+        }
+    } );
 }

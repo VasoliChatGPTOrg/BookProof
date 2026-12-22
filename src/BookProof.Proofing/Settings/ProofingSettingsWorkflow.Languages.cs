@@ -12,7 +12,7 @@ public sealed partial class ProofingSettingsWorkflow
             return;
         if ( host.Closed || !project.IsCurrent() || State.Proofing != current )
         {
-            host.Report( host.ContextChanged );
+            host.Report( ControlsText.TypographyContextChanged );
             return;
         }
         State.Proofing = answer;

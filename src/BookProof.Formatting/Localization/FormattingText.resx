@@ -1228,9 +1228,6 @@ A named style keeps your book consistent.</value>
   <data name="FontStyle" xml:space="preserve">
     <value>Font style</value>
   </data>
-  <data name="OptimizationCurrentHtml" xml:space="preserve">
-    <value>Current XHTML</value>
-  </data>
   <data name="RibbonEditTheme" xml:space="preserve">
     <value>Edit theme</value>
   </data>
@@ -1338,5 +1335,17 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="RibbonCustom" xml:space="preserve">
     <value>Custom</value>
+  </data>
+  <data name="RibbonCustomizeBookColors" xml:space="preserve">
+    <value>Customize book colors</value>
+  </data>
+  <data name="RibbonExportBookDesign" xml:space="preserve">
+    <value>Export book design</value>
+  </data>
+  <data name="RibbonRenameBookDesign" xml:space="preserve">
+    <value>Rename book design</value>
+  </data>
+  <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
+    <value>Restore original book design</value>
   </data>
 </root>
