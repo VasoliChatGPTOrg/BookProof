@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.EpubStructure.Localization;
+using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Xunit;
@@ -46,19 +47,21 @@ public sealed partial class EpubStructureSuite
         session.SetBook( BookSide.Revision, await ChapterBook( ( First, "<p>A</p><p>B</p>" ), ( Last, "<p>C</p>" ) ) );
         FileHost host = new( session, view );
         var editor = host.Editor;
-        var source = session.Project.After!.GetDocumentSource( First );
-        SectionBreakTarget target = new( First, source, source.IndexOf( "</p>", StringComparison.Ordinal ) );
+        var caret = host.Buffer.Draft.IndexOf( "</p>", StringComparison.Ordinal );
+        host.Select( caret, caret );
         List<string> proposed = [];
         host.Name = request =>
         {
             proposed.Add( request.Name );
             return request.Name;
         };
-        await editor.InsertSectionBreakAsync( target, () => false, TestContext.Current.CancellationToken );
+        host.Stays = false;
+        await editor.InsertSectionBreakAsync();
         Assert.Equal( [ EpubStructureText.SectionBreakTargetChanged ], host.Shown() );
         Assert.False( session.CanUndo );
 
-        await editor.InsertSectionBreakAsync( target, () => true, TestContext.Current.CancellationToken );
+        host.Stays = true;
+        await editor.InsertSectionBreakAsync();
         Assert.Equal( [ "open first-2.xhtml", "refresh", ControlsText.Format( EpubStructureText.SectionBreakInserted, First, "first-2.xhtml" ) ], host.Shown() );
         Assert.True( session.Project.After!.Documents.Select( document => document.Path ).SequenceEqual( [ First, "first-2.xhtml", Last ] ) );
         Assert.Equal( 1, session.HistoryCount );
@@ -68,19 +71,16 @@ public sealed partial class EpubStructureSuite
             proposed.Add( request.Name );
             return null;
         };
-        await editor.InsertSectionBreakAsync( target, () => true, TestContext.Current.CancellationToken );
+        await editor.InsertSectionBreakAsync();
         Assert.Equal( [ "first-2.xhtml", "first-2.xhtml", "first-3.xhtml" ], proposed );
         Assert.Empty( host.Shown() );
     } );
 
     // #581. Answers the name dialog, and the log keeps what the commands showed in the order in which they did it.
-    private sealed class FileHost( EditingSession session, EpubStructureSession files ) : IEpubStructureHost<object>, IEpubStructureDialogs<object>
+    private sealed class FileHost( EditingSession session, EpubStructureSession files ) : SelectedContent( session, First, TestContext.Current.CancellationToken ),
+        IEpubStructureHost<object>, IEpubStructureDialogs<object>
     {
-        private readonly List<string> _log = [];
-
-        public EpubStructureEditor<object> Editor => new( this, new( () => session, key => key ) );
-
-        public EditingSession Session => session;
+        public EpubStructureEditor<object> Editor => new( this, new( () => Session, key => key ) );
 
         public EpubStructureSession Files => files;
 
@@ -96,7 +96,7 @@ public sealed partial class EpubStructureSuite
             set
             {
                 field = value;
-                _log.Add( value! );
+                Log.Add( value! );
             }
         }
 
@@ -109,24 +109,24 @@ public sealed partial class EpubStructureSuite
         /// <summary>Answers the name dialog; no name cancels it.</summary>
         public Func<FileNameRequest, string?> Name { get; set; } = _ => throw new InvalidOperationException();
 
-        public string[] Shown() => TakeShown( _log );
+        public string[] Shown() => TakeShown( Log );
 
         public string? SelectedFile() => Selected;
 
-        public void SelectDocument( string path ) => _log.Add( "open " + path );
+        public void SelectDocument( string path ) => Log.Add( "open " + path );
 
         public Task<FileNameChoice?> FileNameAsync( object owner, FileNameRequest request ) =>
             Task.FromResult( Name( request ) is { } name ? new FileNameChoice( name, request.DocumentTitle ) : null );
 
         public Task RefreshAfterStructureChangeAsync()
         {
-            _log.Add( "refresh" );
+            Log.Add( "refresh" );
             return Task.CompletedTask;
         }
 
         public bool IsExpected( Exception failure ) => failure is InvalidDataException or BookOperationRefusedException;
 
-        public void Report( Exception failure, string operation, string context ) => _log.Add( $"{operation}: {context}" );
+        public void Report( Exception failure, string operation, string context ) => Log.Add( $"{operation}: {context}" );
 
         public Task<T> ShowAsync<T>( object owner, DialogView view ) => throw new InvalidOperationException();
 

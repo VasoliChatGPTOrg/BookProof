@@ -185,7 +185,7 @@ public static class SourceFootnotes
         var source = sources.Source( path );
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         SourceStructure.PhrasingParent( elements, anchor, active, NotesErrors.FootnoteCaretRequired );
-        if ( elements.Any( element => element.Local == HtmlTags.Anchor && element.Start <= anchor && element.End > anchor ) )
+        if ( elements.Any( element => element.Local == HtmlTags.Anchor && element.Start < anchor && element.End > anchor ) )
         {
             throw new InvalidDataException( NotesErrors.FootnoteCaretRequired );
         }

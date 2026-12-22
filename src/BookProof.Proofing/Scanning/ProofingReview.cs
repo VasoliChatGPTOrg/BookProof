@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.Proofing;
 
 /// <summary>Window services needed to check the active workspace and to review the results.</summary>
-public interface IProofingReviewHost
+public interface IProofingReviewHost : IContentEditHost
 {
     EditingSession? Current { get; }
     ProofingSession? Participant { get; }
@@ -19,8 +19,6 @@ public interface IProofingReviewHost
     string? EditingUnavailable();
 
     Task<T> ShowAsync<T>( DialogView dialog );
-
-    Task RunAtSelectionAsync( string command, Func<IContentEdit, Task> edit );
 
     Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding );
 

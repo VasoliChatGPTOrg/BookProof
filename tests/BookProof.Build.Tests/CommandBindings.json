@@ -755,7 +755,8 @@
     "Register -> router.Register(Document)",
     "Register -> router.Register(Element)",
     "Register -> router.Register(Inventory)",
-    "Register -> router.Register(Menu)"
+    "Register -> router.Register(Menu)",
+    "Register -> router.RegisterContentGroup(lambda)"
   ],
   "src/BookProof.SourceEditing/SourceTransformCommands.cs": [
     "Register -> router.Register(Clean)",

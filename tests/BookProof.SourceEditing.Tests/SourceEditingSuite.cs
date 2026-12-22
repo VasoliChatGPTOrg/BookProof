@@ -308,7 +308,7 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
     }
 
     // #176 and #646. Keep the inline selection guard and await the active language dialog. The language inventory (#239, 8891740c6) reads
-    // the whole revision, so it needs neither a selection nor the revision's pane.
+    // the whole revision, so it needs neither a selection nor the revision's pane, and its button follows the opened book.
     [ Fact( DisplayName = "Language detection follows the current selection and the editor waits for its own dialog" ) ]
     public async Task AwaitsLanguageDialog()
     {
@@ -329,6 +329,7 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
             view.Pdf = false;
             session.Workspace.ActiveSide = BookSide.Original;
             Assert.Equal( "sr SelectAWritableRevisionXHTMLResourceFirst", view.Router.Unavailable( "document-language" ) );
+            Assert.Contains( "book-languages", view.Router.ContentChangeCommands );
             await view.Execute( "book-languages" );
             Assert.Equal( "inventory", view.Languages.Last() );
             session.RemoveBook( BookSide.Revision );

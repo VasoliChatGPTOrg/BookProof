@@ -9,11 +9,13 @@ public sealed partial class StudioWindow
 
         public string? Scan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
 
-        public CitationSourceRange? Selection( bool editable ) =>
-            Window.ContentEdits.Unavailable( editable, UiText.Lookup ) is null ? CitationSelection.Read( Window.Selections.Peek() ) : null;
-
-        public Task RunAtSelectionAsync( string command, Func<ICitationSelection, LatestOperation.Ticket, Task> workflow ) =>
-            Window.ContentEdits.RunDialogAsync( command, ( context, work ) => workflow( new CitationSelection( Window.ContentEdits, context ), work ) );
+        public CitationSourceRange? Selection( bool editable )
+        {
+            if ( ContentEdits.Unavailable( editable, UiText.Lookup ) is not null )
+                return null;
+            var ( source, range, _, _ ) = Selections.Peek();
+            return new( source.Buffer, source.Text, range.Anchor, range.Active );
+        }
 
         public Task<string?> PickLibraryAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
@@ -124,29 +126,4 @@ public sealed partial class StudioWindow
 
     /// <summary>Writes a reference copy to a path without the locator dialog.</summary>
     internal Task ExportReferencesToAsync( string path, string scheme, bool pageList ) => ReferencePlaces.ExportAsync( ReferenceExportTo( path ), scheme, pageList );
-
-    /// <summary>A Code or Design selection a citation or bibliography dialog was opened for.</summary>
-    private sealed class CitationSelection( SourceContentEdits edits, ContentDialogContext context ) : ICitationSelection
-    {
-        private ContentSelection Captured => context.Selection;
-
-        public Book Book => Captured.Source.Book;
-
-        public CitationSourceRange Range => Read( Captured );
-
-        public CitationSourceRange TextRange => Read( Captured, SourceSelectionState.TextRange( Captured ) );
-
-        public bool IsCurrent => edits.IsCurrent( context );
-
-        public static CitationSourceRange Read( ContentSelection selection, SourceSelection? range = null )
-        {
-            var ( anchor, active ) = range ?? selection.Range;
-            return new( selection.Source.Buffer, selection.Source.Text, anchor, active );
-        }
-
-        public Task ShowAsync( SourceStructureResult change, string message ) => edits.ShowTransactionAsync( Captured, change, message );
-
-        public Task EditAsync( Func<string, int, int, CancellationToken, SourceStructureResult> edit, string message, Func<bool> current ) =>
-            edits.TransformAsync( Captured, edit, message, current );
-    }
 }

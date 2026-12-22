@@ -31,9 +31,7 @@ public static class SourceQuotes
         SourceTextRuns.CheckBoundary( source, start );
         SourceTextRuns.CheckBoundary( source, end );
         // Both ends lie in the text of one phrasing element, so whole child elements stay inside the marks.
-        var parent = SourceXml.At( elements, start, end );
-        if ( parent is null || parent.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.PhrasingParents.Contains( parent.Local ) ||
-            !( parent.InBody || parent.Local == HtmlTags.Body ) || start < parent.OpenEnd || end > parent.CloseStart )
+        if ( SourceStructure.TextParent( elements, start, end ) is null )
         {
             throw new InvalidDataException( FormattingText.SelectTextInOneElementForQuotationMarks );
         }

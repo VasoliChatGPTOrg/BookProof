@@ -44,7 +44,7 @@ public sealed partial class ReferenceSuite
         workspace.Meanwhile = null;
         workspace.Session = session;
         var chapter = session.Open( BookSide.Revision, LocatorChapterTwo );
-        workspace.Selected = new( workspace, new( chapter, chapter.Draft, 3, 5 ) );
+        workspace.Select( chapter.Path, 3, 5 );
         await Navigation( workspace,
             shown =>
         {
@@ -66,7 +66,7 @@ public sealed partial class ReferenceSuite
         var ( history, version ) = ( session.HistoryCount, session.ChangeVersion );
         var chapter = session.Open( BookSide.Revision, LocatorChapterOne );
         var start = OffsetOf( chapter.Draft, "Zweiter Absatz" );
-        workspace.Selected = new( workspace, new( chapter, chapter.Draft, start, start + "Zweiter".Length ) );
+        workspace.Select( chapter.Path, start, start + "Zweiter".Length );
         await Navigation( workspace,
             shown =>
         {

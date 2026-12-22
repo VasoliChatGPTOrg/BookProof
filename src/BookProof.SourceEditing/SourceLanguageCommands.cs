@@ -28,7 +28,8 @@ public sealed class SourceLanguageCommands( Func<SourceEditingSession?> current,
         router.Register( Document, () => edit( true ), () => Unavailable( true ) );
         router.Register( Element, () => edit( false ), () => Unavailable( false ) );
         router.Register( Detect, detect, DetectionUnavailable );
-        router.Register( Inventory, inventory, () => current()?.Editing is { Project.After: not null } ? null : text( "OpenARevisionEPUBFirst" ) );
+        router.RegisterContentGroup( () => router.Register( Inventory, inventory,
+            () => current()?.Editing is { Project.After: not null } ? null : text( "OpenARevisionEPUBFirst" ) ) );
     }
 
     private string? DetectionUnavailable()

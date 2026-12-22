@@ -4,7 +4,7 @@ using Vipl.BookProof.Shell.Dialogs;
 namespace Vipl.BookProof.Shell;
 
 /// <summary>What the pending draft commands need from the workspace (#581).</summary>
-public interface IPendingDraftHost
+public interface IPendingDraftHost : IContentEditHost
 {
     EditingSession Session { get; }
     bool Closed { get; }
@@ -35,21 +35,21 @@ public sealed class PendingDraftActions( IPendingDraftHost host )
         await host.RefreshAfterStructureChangeAsync();
     }
 
-    /// <summary>Applies the drafts chosen from the list; <paramref name="current"/> rechecks the list once it closes.</summary>
-    public async Task ApplySelectedAsync( string activePath, Func<bool> current, CancellationToken ct )
+    /// <summary>Applies the drafts chosen from the list, unless the selection or a draft changed while it was open.</summary>
+    public Task ApplySelectedAsync() => host.RunAtSelectionAsync( DraftCommands.Selected,
+        async edit =>
     {
-        var session = host.Session;
-        PendingDraftsDialog dialog = new( session.CaptureChanges(), activePath, selectSubset: true );
+        PendingDraftsDialog dialog = new( edit.Session.CaptureChanges(), edit.Buffer.Path, selectSubset: true );
         if ( await host.ShowAsync<PendingDraftChoice?>( dialog ) is not { SelectedPaths: { Count: > 0 } selected } )
             return;
-        if ( !current() || host.CommandRefused( DraftCommands.Selected ) )
+        if ( !edit.IsCurrent || host.CommandRefused( DraftCommands.Selected ) )
         {
-            host.Report( ShellText.PendingDraftListChanged );
+            edit.Report( ShellText.PendingDraftListChanged );
             return;
         }
-        await session.ApplySelectedDraftsAsync( selected, ct );
+        await edit.Session.ApplySelectedDraftsAsync( selected, edit.Cancellation );
         await host.RefreshAfterDraftEditAsync();
-    }
+    } );
 
     public async Task ReviewAsync()
     {
