@@ -6,7 +6,7 @@ namespace Vipl.BookProof.WorkspaceModel;
 /// A named place in one book resource. Id is the stable identity; Offset and Length were the source range when the bookmark
 /// was last placed, and Excerpt holds the marked text, or the text after the caret, used to find the range again after edits.
 /// </summary>
-public sealed partial record BookBookmark( string Id, BookSide Side, string Path, int Offset, int Length, string Label, string Excerpt )
+public sealed partial record BookBookmark( string Id, BookSide Side, string Path, int Offset, int Length, string Label, string Excerpt ) : ISourceMark<BookBookmark>
 {
     /// <summary>The name of the book the bookmark was placed in; older bookmarks have none.</summary>
     public string? Book { get; init; }
@@ -22,6 +22,14 @@ public sealed partial record BookBookmark( string Id, BookSide Side, string Path
             .Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
         return text.Length == 0 ? System.IO.Path.GetFileName( path ) : text.Length <= LabelLength ? text : text[ .. LabelLength ] + "…";
     }
+
+    public BookBookmark At( string path, int offset, int length, string excerpt ) => this with
+    {
+        Path = path,
+        Offset = offset,
+        Length = length,
+        Excerpt = excerpt
+    };
 
     [ GeneratedRegex( "<[^>]*>?" ) ]
     private static partial Regex MarkupTags();
@@ -78,21 +86,6 @@ public readonly record struct BookmarkPlace( BookmarkState State, int Offset, in
 
 internal static class BookmarkStorage
 {
-    /// <summary>Points the bookmarks of a renamed resource at its new path.</summary>
-    internal static void Rename( List<BookBookmark> bookmarks, BookSide side, string from, string to )
-    {
-        for ( var index = 0; index < bookmarks.Count; index ++ )
-        {
-            if ( bookmarks[ index ].Side == side && bookmarks[ index ].Path == from )
-            {
-                bookmarks[ index ] = bookmarks[ index ] with
-                {
-                    Path = to
-                };
-            }
-        }
-    }
-
     internal static List<BookBookmark> Restore( IEnumerable<BookBookmark>? bookmarks ) =>
         bookmarks?
             .Where( bookmark => !string.IsNullOrWhiteSpace( bookmark.Id ) && Enum.IsDefined( bookmark.Side ) &&

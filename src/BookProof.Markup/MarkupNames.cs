@@ -83,6 +83,8 @@ public static class HtmlTags
     public const string Object = "object";
     public const string Embed = "embed";
     public const string Base = "base";
+    public const string Form = "form";
+    public const string Area = "area";
 }
 
 public static class MarkupAttributes
@@ -102,6 +104,9 @@ public static class MarkupAttributes
     public const string AriaLabel = "aria-label";
     public const string AriaLabelledby = "aria-labelledby";
     public const string AriaDescribedby = "aria-describedby";
+    public const string AriaControls = "aria-controls";
+    public const string AriaOwns = "aria-owns";
+    public const string AriaFlowto = "aria-flowto";
     public const string AriaHidden = "aria-hidden";
     public const string Xmlns = "xmlns";
     public const string XmlnsEpub = "xmlns:epub";
@@ -122,6 +127,7 @@ public static class MarkupAttributes
     public const string Rowspan = "rowspan";
     public const string Scope = "scope";
     public const string Headers = "headers";
+    public const string For = "for";
     public const string Abbr = "abbr";
     public const string Span = "span";
     public const string Start = "start";
@@ -135,6 +141,7 @@ public static class MarkupAttributes
     public const string DataBookproofInjected = "data-bookproof-injected";
     public const string DataBookproofGenerated = "data-bookproof-generated";
     public const string MediaType = "media-type";
+    public const string MediaOverlay = "media-overlay";
     public const string FullPath = "full-path";
     public const string Idref = "idref";
     public const string Toc = "toc";
@@ -211,6 +218,15 @@ public static class EncryptionNames
 
     /// <summary>The older obfuscation of Adobe's tools, which readers accept beside that of the specification.</summary>
     public const string AdobeObfuscation = "http://ns.adobe.com/pdf/enc#RC";
+}
+
+/// <summary>What a manifest item states about the content of its document (EPUB 3.3, section 5.6.2).</summary>
+public static class ManifestProperties
+{
+    public const string MathMl = "mathml";
+    public const string Svg = "svg";
+    public const string Scripted = "scripted";
+    public const string RemoteResources = "remote-resources";
 }
 
 public static class XmlNamespaces

@@ -40,6 +40,9 @@ public static class SourceNavigation
     public static LocalSourceTarget Resolve( Book book, string from, string reference )
         => Resolve( book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal ), from, reference );
 
+    /// <summary>Whether a reference names no file of the book, as a web address does, or data that is written into the reference itself.</summary>
+    public static bool IsExternal( string reference ) => reference.StartsWith( "//", StringComparison.Ordinal ) || Uri.TryCreate( reference, UriKind.Absolute, out _ );
+
     public static bool DeclaresBase( SourceElement element ) => element.Attribute( "base", XmlNamespaces.Xml ) is not null ||
         element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
 
@@ -50,7 +53,7 @@ public static class SourceNavigation
             throw new InvalidDataException( BookModelErrors.UseAnExplicitLocalReferenceWithoutLeadingOrTrailing );
         }
 
-        if ( reference.StartsWith( "//", StringComparison.Ordinal ) || Uri.TryCreate( reference, UriKind.Absolute, out _ ) )
+        if ( IsExternal( reference ) )
         {
             throw new InvalidDataException( BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan );
         }

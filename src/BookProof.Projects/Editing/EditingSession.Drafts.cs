@@ -110,7 +110,7 @@ public sealed partial class EditingSession
 
     /// <summary>Adopts the staged content and its matching review decisions as one history transaction.</summary>
     private void CommitRevision( Snapshot snapshot, PreparedRevision staged, Action? acceptCommittedBuffers = null,
-        ImmutableArray<SourceFileTransformation> transformations = default, ProjectSections? sections = null )
+        ImmutableArray<SourceFileTransformation> transformations = default, ProjectSections? sections = null, MovedContent? content = null )
     {
         if ( sections is not null )
         {
@@ -120,9 +120,13 @@ public sealed partial class EditingSession
             };
             Project.Sections = sections;
         }
-        _history.Push( snapshot );
+        _history.Push( snapshot with
+        {
+            Move = content?.Move.Reversed
+        } );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
+        FollowContent( content );
         Touch( SessionChangeKind.RevisionCommitted, BookSide.Revision );
         if ( acceptCommittedBuffers is not null )
         {

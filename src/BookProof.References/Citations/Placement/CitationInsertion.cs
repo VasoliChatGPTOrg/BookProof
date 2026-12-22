@@ -84,7 +84,7 @@ public sealed class CitationInsertionContext
         Language = language;
         ReplaceRefusal = replaceRefusal;
         LeftOut = leftOut;
-        SelectedText = CitationLinks.Visible( source, Math.Min( anchor, caret ), Math.Max( anchor, caret ) );
+        SelectedText = SourceText.Visible( source, Math.Min( anchor, caret ), Math.Max( anchor, caret ) );
     }
 
     public string Path { get; }
@@ -133,9 +133,9 @@ public sealed class CitationInsertionContext
         var id = Guid.NewGuid();
         var rendered = Render( id, items, ct );
         var inline = CitationNotes.InlineMarkup( _newId, rendered.Xhtml );
-        var text = CitationLinks.Visible( inline, 0, inline.Length );
+        var text = SourceText.Visible( inline, 0, inline.Length );
         var markup = _note is null ? inline : CitationNotes.ReferenceMarkup( _note.ReferenceId, _note.NoteId, CitationNotes.Label( _before.Length + 1 ) );
-        var shown = CitationLinks.Visible( markup, 0, markup.Length );
+        var shown = SourceText.Visible( markup, 0, markup.Length );
         var ( start, end ) = ( Math.Min( _anchor, _caret ), Math.Max( _anchor, _caret ) );
         var at = replace ? start : _caret;
         var removedSource = replace ? end - start : 0;
@@ -250,7 +250,7 @@ public static class CitationInsertion
         return new( library, choice, path, source, anchor, active, language, refusal, placed, enclosing, newId, note, order.LeftOut );
 
         int TextOffset( AnchoredCitation entry, int offset ) =>
-            CitationLinks.Visible( source, entry.ContentStart, Math.Clamp( offset, entry.ContentStart, entry.ContentEnd ) ).Length;
+            SourceText.Visible( source, entry.ContentStart, Math.Clamp( offset, entry.ContentStart, entry.ContentEnd ) ).Length;
     }
 
     /// <summary>

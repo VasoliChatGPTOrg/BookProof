@@ -28,7 +28,7 @@ public sealed class CitationAnchorSelection
              SourceXml.Read( source, ct ).Any( element => CitationLinks.InsideTag( element, start ) || CitationLinks.InsideTag( element, end ) ) )
             return null;
 
-        return CitationLinks.Visible( source, start, end );
+        return SourceText.Visible( source, start, end );
     }
 
     public bool Overlaps( string elementId ) => _elements.ContainsKey( elementId );
@@ -40,7 +40,7 @@ public sealed class CitationAnchorSelection
             !_elements.TryGetValue( id, out var element ) || _start < element.OpenEnd || _start > element.CloseStart )
             return false;
 
-        var offset = CitationLinks.Visible( _source, element.OpenEnd, _start ).Length;
+        var offset = SourceText.Visible( _source, element.OpenEnd, _start ).Length;
         return offset >= from && offset <= from + length;
     }
 }

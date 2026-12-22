@@ -28,6 +28,18 @@ public static class HtmlGrammar
     ];
     public static ImmutableArray<string> Paragraphs { get; } = [ HtmlTags.Paragraph, .. Headings ];
     public static ImmutableArray<string> ResourceReferenceAttributes { get; } = [ MarkupAttributes.Src, MarkupAttributes.Href, MarkupAttributes.Poster, MarkupAttributes.Data ];
+
+    /// <summary>Attributes whose value lists IDs in the same document.</summary>
+    public static ImmutableArray<string> IdListAttributes { get; } = [
+        MarkupAttributes.AriaLabelledby,
+        MarkupAttributes.AriaDescribedby,
+        MarkupAttributes.AriaControls,
+        MarkupAttributes.AriaOwns,
+        MarkupAttributes.AriaFlowto,
+        MarkupAttributes.Headers,
+        MarkupAttributes.For
+    ];
+
     public static FrozenSet<string> Phrasing { get; } = Set( [ .. EditableInline,
         HtmlTags.Anchor,
         HtmlTags.Image,
