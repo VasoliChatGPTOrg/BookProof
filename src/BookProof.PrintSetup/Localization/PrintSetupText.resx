@@ -702,6 +702,9 @@
   <data name="PrintCompareShownSame" xml:space="preserve">
     <value>the pages shown are the same</value>
   </data>
+  <data name="PrintCompareUnitDiffers" xml:space="preserve">
+    <value>{0}, differs</value>
+  </data>
   <data name="PrintCoverEmbedded" xml:space="preserve">
     <value>Embedded cover · {0}</value>
   </data>

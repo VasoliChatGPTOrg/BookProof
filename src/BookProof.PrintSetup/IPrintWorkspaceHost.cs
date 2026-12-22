@@ -26,6 +26,9 @@ public interface IPrintWorkspaceHost
     bool IsSupported { get; }
     bool Closed { get; }
 
+    /// <summary>The message the status line shows now, whoever reported it.</summary>
+    string? Status { get; }
+
     string? RevisionUnavailable();
 
     void ViewChanged();

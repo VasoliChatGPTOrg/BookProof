@@ -15,6 +15,7 @@ using Vipl.BookProof.Preferences;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup.Localization;
 using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 [ assembly: AvaloniaTestIsolation( AvaloniaTestIsolationLevel.PerTest ) ]
@@ -364,6 +365,70 @@ public sealed class PrintSetupTests
         await workspace.PrintPreviewTask;
         Assert.Equal( 1, chapters );
         Assert.Equal( 1, workspace.PrintPreview.View.Page );
+    }
+
+    // #688, "preview readiness", from #591: "In one capture, the window status bar still says 'Preparing…' after the preview
+    // has finished." The line follows a preview command through the partial print to the complete one, and to a failure. It
+    // leaves alone what has been reported while the print was still awaited.
+    [ AvaloniaFact( DisplayName = "The status line follows a preview command to the print it waits for and keeps what has been reported since" ) ]
+    public async Task StatusFollowsTheAwaitedPrint()
+    {
+        var host = await LongBookHostAsync();
+        using var workspace = new PrintWorkspace( host );
+        var panel = workspace.PrintPreview;
+        PrintArtifacts print = new( [ 1 ], [], 2, 100, 100, PreviewSheets( 2 ), [], [] );
+        Queue<TaskCompletionSource<PrintArtifacts>> renders = [];
+        TaskCompletionSource asked = new();
+        host.RenderAsyncOverride = ( _, token ) =>
+        {
+            TaskCompletionSource<PrintArtifacts> render = new();
+            renders.Enqueue( render );
+            asked.SetResult();
+            return render.Task.WaitAsync( token );
+        };
+
+        workspace.QueuePrintPreview();
+        workspace.RunPrintPreviewCommand( PrintPreviewCommand.Guides );
+        Assert.Equal( PrintSetupText.PrintPreviewPreparing, host.Status );
+        ( await AskedAsync() ).SetResult( print );
+        var complete = await AskedAsync();
+        Assert.Equal( PrintSetupText.PrintPreviewPartial, host.Status );
+        complete.SetResult( print );
+        await workspace.PrintPreviewTask;
+        Assert.StartsWith( ControlsText.Format( PrintSetupText.PrintPreviewPageOf, 1, 2 ), host.Status );
+        Assert.Equal( panel.StatusText, host.Status );
+
+        // A report from elsewhere stays, although the command before it waited for this print.
+        var next = await ChangedAsync( 11m );
+        Assert.EndsWith( PrintSetupText.PrintPreviewUpdating, host.Status );
+        host.Report( "Saved" );
+        next.SetResult( print );
+        await workspace.PrintPreviewTask;
+        Assert.Equal( "Saved", host.Status );
+
+        ( await ChangedAsync( 12m ) ).SetException( new InvalidDataException( "No pages" ) );
+        await workspace.PrintPreviewTask;
+        Assert.Equal( ControlsText.Format( PrintSetupText.PrintPreviewFailed, "No pages" ), host.Status );
+        return;
+
+        async Task<TaskCompletionSource<PrintArtifacts>> AskedAsync()
+        {
+            await asked.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
+            asked = new();
+            return renders.Dequeue();
+        }
+
+        // Changes the profile, runs a preview command while the complete print of the new profile is awaited, and returns that print.
+        async Task<TaskCompletionSource<PrintArtifacts>> ChangedAsync( decimal gutter )
+        {
+            host.Settings.Change( PrintProfiles.Edit( host.Settings.Profile, "gutter", PrintSettingValue.Of( gutter ) ), "Gutter" );
+            host.Session.Workspace.PrintProfile = PrintProfileFile.Serialize( host.Settings.Profile );
+            workspace.QueuePrintPreview();
+            ( await AskedAsync() ).SetException( new InvalidDataException() );
+            var render = await AskedAsync();
+            workspace.RunPrintPreviewCommand( PrintPreviewCommand.Guides );
+            return render;
+        }
     }
 
     private async Task<PreviewHost> LongBookHostAsync()

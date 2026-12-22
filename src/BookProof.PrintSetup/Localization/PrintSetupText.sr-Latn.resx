@@ -702,6 +702,9 @@
   <data name="PrintCompareShownSame" xml:space="preserve">
     <value>prikazane strane su iste</value>
   </data>
+  <data name="PrintCompareUnitDiffers" xml:space="preserve">
+    <value>{0}, razlikuje se</value>
+  </data>
   <data name="PrintCoverEmbedded" xml:space="preserve">
     <value>Ugrađena korica · {0}</value>
   </data>

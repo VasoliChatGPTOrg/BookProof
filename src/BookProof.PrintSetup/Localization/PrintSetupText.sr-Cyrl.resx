@@ -703,6 +703,9 @@
   <data name="PrintCompareShownSame" xml:space="preserve">
     <value>приказане стране су исте</value>
   </data>
+  <data name="PrintCompareUnitDiffers" xml:space="preserve">
+    <value>{0}, разликује се</value>
+  </data>
   <data name="PrintCoverEmbedded" xml:space="preserve">
     <value>Уграђена корица · {0}</value>
   </data>

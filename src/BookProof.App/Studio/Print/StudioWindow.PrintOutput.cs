@@ -21,6 +21,8 @@ public sealed partial class StudioWindow
 
         public bool IsSupported => PrintEngine.IsSupported;
 
+        public string? Status => Window.GlobalStatus.Text;
+
         public string? RevisionUnavailable() => Window.RevisionUnavailable();
 
         public void ViewChanged() => Window.ShowPrintPreviewState();

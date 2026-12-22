@@ -12,11 +12,12 @@ public enum PrintGuideKind
 
 /// <summary>
 /// One page or sheet side of the print preview: its image at the size the view's scale gives it, and its guides drawn
-/// over the image, each kind in its own color. The guides may reach outside the image, as a bleed does.
+/// over the image, each kind in its own color. The guides may reach outside the image, as a bleed does. A frame marks a
+/// unit that differs between two compared prints.
 /// </summary>
 public sealed partial class PrintPreviewUnit : Panel
 {
-    private const double GuideThickness = 1;
+    private const double GuideThickness = 1, InnerRuleThickness = 1;
     private static readonly DashStyle GuideDashes = new( [ 4, 3 ], 0 );
 
     [ StyledProperty ]
@@ -65,6 +66,9 @@ public sealed partial class PrintPreviewUnit : Panel
 
     public bool GuidesShown => _overlay.IsVisible;
 
+    /// <summary>Whether the unit is marked as one that differs between two compared prints.</summary>
+    public bool Differs { get; private set; }
+
     public Bitmap? Image
     {
         get => _image.Source as Bitmap;
@@ -73,6 +77,37 @@ public sealed partial class PrintPreviewUnit : Panel
             var shown = _image.Source as IDisposable;
             _image.Source = value;
             shown?.Dispose();
+        }
+    }
+
+    /// <summary>The ink and the ground of what only one of two compared prints says, as in the text comparison.</summary>
+    internal static ( string Ink, string Ground ) ChangeColors( bool before ) => before
+        ? ( "Studio.Diff.DeleteText", "Studio.Diff.DeleteBackground" )
+        : ( "Studio.Diff.InsertText", "Studio.Diff.InsertBackground" );
+
+    /// <summary>
+    /// Frames a unit that differs between two compared prints (#688). The paper is white in every theme, so the frame has
+    /// two rules in the ink and the ground between them: one of the two stands out from the paper and one from the pane.
+    /// It stays within the unit, because the page that faces it touches it and may be the same.
+    /// </summary>
+    internal void MarkDifferent( bool before )
+    {
+        var ( ink, ground ) = ChangeColors( before );
+        Differs = true;
+        Children.Insert( Children.IndexOf( _overlay ),
+            Rule( ink, StudioLayout.Number( "PrintPreview.ChangeFrame" ), Rule( ground, InnerRuleThickness, Rule( ink, InnerRuleThickness, null ) ) ) );
+        return;
+
+        static Border Rule( string color, double thickness, Border? inside )
+        {
+            Border rule = new()
+            {
+                BorderThickness = new( thickness ),
+                Child = inside,
+                IsHitTestVisible = false
+            };
+            rule.Bind( Border.BorderBrushProperty, rule.GetResourceObservable( color ) );
+            return rule;
         }
     }
 
