@@ -223,6 +223,10 @@ internal sealed partial class GuiSuite
             "The dry run did not report both stages and the exact changed lines, or it changed the book: " + string.Join( " | ", Rows( results ) ) );
         SaveCapture( studio, "automation-panel.png" );
 
+        // The approval captures of 2026-12-22 (#598) showed the heading of the chosen documents cut at the edge of the narrow panel.
+        CheckNotCutOff( [ .. studio.GetVisualDescendants().OfType<TextBlock>().Where( text => text.Classes.Contains( StudioClasses.PanelHeading ) && text.IsEffectivelyVisible ) ],
+            "A panel heading is cut off at the panel width" );
+
         // Apply writes only the chosen stage as one undoable step.
         results.Selection.Deselect( 1 );
         Check( studio.CommandUnavailable( "automation-apply" ) is null, "Apply is not offered for a chosen stage" );
@@ -389,9 +393,10 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
-    // Issue #598 (large-book GUI coverage; progress, atomic apply/Undo), on the #469 large-book Core check: a two-stage plan over
-    // a book of two hundred added chapters dry runs through the panel, reports every changed chapter, applies as one undoable
-    // step and is undone whole.
+    // Issue #598 (large-book GUI coverage; progress, atomic apply/Undo, per-change staged selection), on the #469 large-book Core
+    // check: a two-stage plan over a book of two hundred added chapters dry runs through the panel and reports every changed
+    // chapter; unchecking the first stage's change of the last chapter also drops the second stage's change that read it; the rest
+    // applies as one undoable step and is undone whole.
     private void AutomationLargeBook() => Test( "A two-stage plan over two hundred chapters dry runs in the panel, applies as one step and is undone whole",
         () =>
     {
@@ -416,11 +421,23 @@ internal sealed partial class GuiSuite
                && preview.Stages.All( stage => stage.Ran ) && Find<ListBox>( studio, "StudioAutomationFiles" ).ItemCount == preview.Files.Length,
             "The dry run did not report every changed chapter: " + studio.GlobalStatus.Text );
 
+        var changes = Find<ListBox>( studio, "StudioAutomationChanges" );
+        var last = changes.Items.OfType<ViewChoice<AutomationChange>>().Single( row => row.Value.Path == $"large{chapters}.xhtml" && row.Value.Before == "Alpha" );
+        changes.SelectedItems!.Remove( last );
+        WaitForUi( () => studio.ShownAutomationPreview is { Rejected.Count: 1 }, () => studio.GlobalStatus.Text ?? "" );
+        Settle( studio );
+        Check( studio.ShownAutomationPreview!.NoLongerProposed is [ { Before: "Gamma of" } dropped ] && dropped.Path == last.Value.Path,
+            "Unchecking a change of the last chapter did not drop the change that read it: " + studio.GlobalStatus.Text );
+
         Execute( studio, "automation-apply" );
         Settle( studio );
-        Check( studio.Session.HistoryCount == 1 && studio.Session.Project.After!.GetDocumentSource( $"large{chapters}.xhtml" ).Contains( $"Delta of chapter {chapters}.", StringComparison.Ordinal ),
-            "The plan was not applied to every chapter as one step: " + studio.GlobalStatus.Text );
+        Check( studio.Session.HistoryCount == 1 && Chapter( 1 ) && Chapter( chapters - 1 ) && !Chapter( chapters ),
+            "The plan was not applied to every chapter but the last as one step: " + studio.GlobalStatus.Text );
         UndoRestoresBookAndCloses( studio, revision, "Undo did not restore every chapter" );
+        return;
+
+        bool Chapter( int number ) =>
+            studio.Session.Project.After!.GetDocumentSource( $"large{number}.xhtml" ).Contains( $"Delta of chapter {number}.", StringComparison.Ordinal );
     } );
 
     /// <summary>Undoes the one written step, checks that every byte of the Revision and the empty history came back, and closes the window.</summary>
