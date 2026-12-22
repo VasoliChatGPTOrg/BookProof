@@ -9,8 +9,6 @@ public interface IParagraphInspectorHost
     DocumentViews Views { get; }
     LinkedEditors Linked { get; }
     IParagraphFields Fields { get; }
-    ParagraphSelection? StyleSelection { get; set; }
-    string SelectedStyleId { get; set; }
     bool Rendering { get; }
     bool PdfFocused { get; }
     IReadOnlyDictionary<string, List<Control>> Commands { get; }
@@ -50,11 +48,11 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
 
     private WorkspaceState State => Session.Workspace;
 
-    private ParagraphSelection? StyleSelection
-    {
-        get => host.StyleSelection;
-        set => host.StyleSelection = value;
-    }
+    /// <summary>The paragraph that the style and paragraph commands act on.</summary>
+    public ParagraphSelection? StyleSelection { get; set; }
+
+    /// <summary>The style that a command without a style of its own acts on.</summary>
+    public string SelectedStyleId { get; set; } = BookStyles.BodyId;
 
     private static string SelectStyleCommand( string styleId ) => StyleCommands.SelectPrefix + styleId;
 
@@ -193,7 +191,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
     /// <summary>Shows the paragraph's named style in the ribbon galleries, the Inspector choice and the style commands.</summary>
     private void SelectParagraphStyle( IReadOnlyList<NamedStyle> catalog, string styleId )
     {
-        host.SelectedStyleId = styleId;
+        SelectedStyleId = styleId;
         host.Fields.Style.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
         var selectedCommand = SelectStyleCommand( styleId );
         foreach ( var ( id, control ) in StyleSelectionControls() )
@@ -237,7 +235,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         }
 
         await Session.ApplyStyleAsync( selection, id );
-        host.SelectedStyleId = id;
+        SelectedStyleId = id;
         StyleSelection = selection with
         {
             Revision = Session.Open( selection.Side, selection.Path ).Revision

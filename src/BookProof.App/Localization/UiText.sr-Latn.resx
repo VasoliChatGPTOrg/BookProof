@@ -279,9 +279,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Povezani pregled · može se uređivati</value>
   </data>
-  <data name="LocationSelected" xml:space="preserve">
-    <value>{0} · {1}{2} · lokacija je izabrana</value>
-  </data>
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Zaključana sinhronizacija: prati navigaciju</value>
   </data>
@@ -651,9 +648,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
 
 Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene nacrte. Odbaci utiče samo na ovaj nacrt. Zatvaranje nikada ne uklanja resurs iz EPUB-a.</value>
   </data>
-  <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
-    <value>Ovaj element nema vidljiv blok u Dizajnu. Za pregled njegovog izvora koristite Kod.</value>
-  </data>
   <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
     <value>Ovaj nalaz opisuje potvrđeni sadržaj; njegov izvor ima nacrt na čekanju. Primenite ili odbacite taj nacrt i pokrenite Validaciju, ili koristite trenutnu dijagnostiku sintakse izvora.</value>
   </data>
@@ -888,9 +882,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>radnja u interfejsu</value>
   </data>
-  <data name="HeadingLevel" xml:space="preserve">
-    <value>Naslov {0}</value>
-  </data>
   <data name="SelectTextToCopyOrCut" xml:space="preserve">
     <value>Izaberite tekst u Kodu ili Dizajnu da biste ga kopirali ili isekli.</value>
   </data>
@@ -941,9 +932,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Prenos formatiranja</value>
-  </data>
-  <data name="RibbonCustom" xml:space="preserve">
-    <value>Prilagođeno</value>
   </data>
   <data name="RibbonDecreaseIndent" xml:space="preserve">
     <value>Smanji uvlačenje</value>
@@ -1544,15 +1532,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Otvorite obe knjige i sačekajte da se poređenje završi pre izvoza izveštaja o pregledu.</value>
-  </data>
-  <data name="DesignParagraphBreakInserted" xml:space="preserve">
-    <value>Umetnut je prelom pasusa.</value>
-  </data>
-  <data name="DesignSoftBreakInserted" xml:space="preserve">
-    <value>Umetnut je prelom reda.</value>
-  </data>
-  <data name="DesignParagraphsMerged" xml:space="preserve">
-    <value>Pasusi su spojeni.</value>
   </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Ujednačena tipografija</value>

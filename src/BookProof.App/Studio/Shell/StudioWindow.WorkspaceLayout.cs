@@ -1,4 +1,3 @@
-using Avalonia.Input;
 using Vipl.BookProof.Shell;
 using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
@@ -25,7 +24,7 @@ public sealed partial class StudioWindow
         // Holds one reading open from the start of a dock drag until its regions settle.
         var reading = _owned.Add( new DockReading( _restoringLocations,
             () => !_rendering.Suppressed && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed && !_closed,
-            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, RestoreWorkspaceReading ) );
+            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, Positions.RestoreWorkspaceReading ) );
         ToolsDocking.Initialize( InspectorHost,
             _ribbonToolPanes,
             ( regions, panes ) =>
@@ -39,21 +38,9 @@ public sealed partial class StudioWindow
             UpdatePanelToggles );
         ToolDock!.LayoutChanging += reading.Begin;
         ToolDock.LayoutMutationCompleted += reading.End;
-        ToolDock.FloatingKeyDown += ( _, e ) => Events.Start( () => ExecuteFloatingShortcutAsync( e ) );
+        ToolDock.FloatingKeyDown += ( _, e ) => Shortcuts.RunFromTool( e );
         ToolsDocking.UpdateDockRegions();
         ToolDock.WatchMonitors( TimeSpan.FromMilliseconds( Options.Timing.DockScreenPollMilliseconds ), CaptureToolDockState );
-    }
-
-    /// <summary>Command shortcuts keep working while a floating tool window has keyboard focus.</summary>
-    private async Task ExecuteFloatingShortcutAsync( KeyEventArgs e )
-    {
-        if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
-            return;
-        var id = _commandRouter.Shortcut( e );
-        if ( id is null )
-            return;
-        e.Handled = true;
-        await ExecuteAsync( id );
     }
 
     private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _document.Tools ) == FindPane );
@@ -81,7 +68,7 @@ public sealed partial class StudioWindow
     {
         using ( _restoringLocations.Enter() )
         {
-            RestoreWorkspaceReading();
+            Positions.RestoreWorkspaceReading();
         }
     }
 
@@ -150,7 +137,7 @@ public sealed partial class StudioWindow
         _ribbon.DocumentTitle.IsVisible = !phoneChrome;
 
         TabHeader.Fit();
-        ArrangeGlobalStatus( width );
+        _status.Arrange( width );
         _panels.Arrange( width, State, ToolDock, EditorMaximized );
         UpdatePanelToggles();
     }

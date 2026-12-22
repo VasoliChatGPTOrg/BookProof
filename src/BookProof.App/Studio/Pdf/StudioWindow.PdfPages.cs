@@ -20,12 +20,6 @@ public sealed partial class StudioWindow
         PdfPages.AttachPdfInputEvents();
     }
 
-    private void CapturePdfReading() => PdfPages.CapturePdfReading();
-
-    private void RestorePdfReading() => PdfPages.RestorePdfReading();
-
-    private void SetManualPdfZoom( double zoom ) => PdfPages.SetManualPdfZoom( zoom );
-
     private sealed class PdfPageHost( StudioWindow window ) : FeatureHost( window ), IPdfPageHost
     {
         public LivePdfScan Scan => Window._scan;

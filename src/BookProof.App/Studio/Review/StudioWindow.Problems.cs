@@ -58,6 +58,4 @@ public sealed partial class StudioWindow
     private Task StepProblemAsync( int direction ) => _problems.OpenStep( direction ) ? ProblemNavigationTask : Task.CompletedTask;
 
     internal Task NavigateProblemAsync( InspectionRow row ) => ProblemNavigation.NavigateAsync( row );
-
-    private Task NavigateAccessibilityFindingAsync( AccessibilityAuditFinding finding ) => ProblemNavigation.NavigateAsync( finding );
 }

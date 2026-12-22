@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
             DescribeCodeInput( editor );
             Window.AttachSourceContextMenu( editor, buffer, syntax );
             Window.Completion.AttachSourceCompletion( editor, buffer );
-            Window.AttachSourceNavigation( editor, buffer );
+            Views.Own( Window.Shortcuts.AttachSource( editor, () => Window.ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ) ) );
         }
 
         public void Register( TextEditor editor, SourceBuffer buffer, DocumentViewState state )
@@ -73,9 +73,9 @@ public sealed partial class StudioWindow
 
         public void Activate( SourceBuffer buffer ) => Window.ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
 
-        public void SelectParagraph( SourceBuffer buffer, int offset ) => Window.SelectCodeParagraph( buffer, offset );
+        public void SelectParagraph( SourceBuffer buffer, int offset ) => Window.StyleInspector.SelectCodeParagraph( buffer, offset );
 
-        public void QueueReading( BookSide side ) => Window.QueueViewportReading( side, EditorView.Code );
+        public void QueueReading( BookSide side ) => Window.Positions.QueueViewportReading( side, EditorView.Code );
 
         public void RevealCodeCaret( BookSide side, TextEditor editor ) => Window.Linked.RevealCodeCaret( side, editor );
 

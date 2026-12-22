@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         RegisterProofingScans();
         _commandRouter.Register( "expand-ligatures", workflow.PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", workflow.PreviewNormalizationAsync, ContentEditingUnavailable );
-        TypographyCommands typography = new( ContentEditingUnavailable, HasInlineSelection );
+        TypographyCommands typography = new( ContentEditingUnavailable, () => ContentEdits.HasSelectedText );
         typography.Register( _commandRouter, workflow.Actions );
     }
 }

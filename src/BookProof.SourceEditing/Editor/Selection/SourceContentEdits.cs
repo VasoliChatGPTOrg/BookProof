@@ -47,6 +47,20 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
         return view.Selection is not null || view.Position is not null ? null : text( "SelectARevisionParagraphInDesignOrCodeFirst" );
     }
 
+    /// <summary>Whether text is selected in the active source, not only a place in it.</summary>
+    public bool HasSelectedText
+    {
+        get
+        {
+            var state = host.Session.Workspace;
+            if ( host.Session.FindBuffer( state.ActiveSide, state.ActivePath ) is not { } buffer )
+                return false;
+            if ( Selections.UsesCode )
+                return host.FindEditor( buffer ) is { SelectionLength: > 0 };
+            return state.ViewFor( buffer.Side, buffer.Path ).Selection is { } selection && selection.Anchor != selection.Active;
+        }
+    }
+
     public bool OwnsSource( SourceSnapshot source ) => Selections.OwnsSource( source );
 
     public ContentSelection? Capture( string command ) => host.CommandRefused( command ) ? null : Selections.Capture();

@@ -114,6 +114,22 @@ public sealed partial class LinkedEditors
         }
     }
 
+    /// <summary>Puts the caret at a place in the Code editor of its resource; false when no Code editor shows it.</summary>
+    public bool RevealInCode( DocumentLocation location )
+    {
+        if ( !host.Views[ location.Side ].Editors.TryGetValue( location.Path, out var code ) )
+            return false;
+        if ( location.SourceOffset is { } offset )
+        {
+            var caret = Math.Clamp( offset, 0, code.Text.Length );
+            host.Restore( code, caret, caret );
+        }
+
+        code.TextArea.Focus();
+        RevealCodeCaret( location.Side, code );
+        return true;
+    }
+
     public void RevealCodeCaret( BookSide side, TextEditor code )
     {
         host.Reveal( code );

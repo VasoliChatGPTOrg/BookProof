@@ -300,9 +300,6 @@
   <data name="Zoom" xml:space="preserve">
     <value>Zoom</value>
   </data>
-  <data name="DesignRangeEdited" xml:space="preserve">
-    <value>The selected blocks were edited.</value>
-  </data>
   <data name="DesignRangeResourceBoundary" xml:space="preserve">
     <value>This selection must stay in one XHTML resource.</value>
   </data>
@@ -716,5 +713,11 @@
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Select an open book document to float.</value>
+  </data>
+  <data name="LocationSelected" xml:space="preserve">
+    <value>{0} · {1}{2} · location selected</value>
+  </data>
+  <data name="ThisElementHasNoVisibleDesignBlockUseCode" xml:space="preserve">
+    <value>This element has no visible Design block. Use Code to inspect its source.</value>
   </data>
 </root>

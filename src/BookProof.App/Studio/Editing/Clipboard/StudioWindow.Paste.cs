@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
             preview => Dialogs.PasteAsync( this, preview ),
             DesignRangeController.AcrossBlocks,
             () => !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true,
-            ResumeContentParagraph,
+            DesignRanges.ResumeParagraph,
             message => GlobalStatus.Text = message,
             UiText.Lookup );
         commands.Register( _commandRouter, ContentEditingUnavailable, ClipboardTables.Read,

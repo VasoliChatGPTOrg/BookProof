@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private EditorClipboard ClipboardCommands => field ??= new( new DesignRangeHost( this ), Views, DesignRanges,
+    private EditorClipboard ClipboardCommands => field ??= new( TypingHost, Views, DesignRanges,
         CommandRefused, ContentEditingUnavailable, UiText.Lookup, WriteDesignRangeAsync );
 
     private void RegisterClipboardCommands() => ClipboardCommands.Register( _commandRouter );

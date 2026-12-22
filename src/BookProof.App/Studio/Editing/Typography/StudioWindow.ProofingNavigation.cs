@@ -37,8 +37,6 @@ public sealed partial class StudioWindow
 
         public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) => Window.Selections.ReadRevision( book, path );
 
-        public string? EditingUnavailable() => Window.ContentEditingUnavailable();
-
         public Task RevealAsync( ProofingQueue queue, ProofingDiagnostic finding ) => Window.RevealProofingIssueAsync( queue, finding );
 
         public Task RevealAsync( DocumentLocation location )

@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         public void UpdateAvailability()
         {
             Window.UpdateFileCommands();
-            Window.UpdateReviewCommandAvailability();
+            Window.ReviewActions.RefreshAvailability();
         }
 
         public void Refilter( bool selectFirst ) => Window.FilterLiveChanges( selectFirst );
@@ -52,6 +52,4 @@ public sealed partial class StudioWindow
             return Window.SelectedChangeTask;
         }
     }
-
-    private void UpdateReviewCommandAvailability() => ReviewActions.RefreshAvailability();
 }

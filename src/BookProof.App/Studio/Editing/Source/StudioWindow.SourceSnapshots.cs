@@ -12,8 +12,6 @@ public sealed partial class StudioWindow
 
     private sealed class SelectionHost( StudioWindow window ) : FeatureHost( window ), ISourceSelectionHost, ISourceEditHost, ISourceNavigationHost
     {
-        public SourceSelectionState Selections => Window.Selections;
-
         public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path );
 
         public bool CanEdit => Window.ContentEditingUnavailable() is null;

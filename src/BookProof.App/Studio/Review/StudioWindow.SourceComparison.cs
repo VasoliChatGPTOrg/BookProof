@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
             State.UniformComparison = settings;
             if ( !settings.Enabled )
             {
-                Window.ResetUniformMatches();
+                Window.UniformLayout.Reset();
             }
             return RefreshAfterDraftEditAsync();
         }

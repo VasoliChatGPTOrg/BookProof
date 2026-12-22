@@ -1334,4 +1334,10 @@ ID: {1}
   <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
     <value>Изаберите текст унутар једног елемента или поставите курсор у текст тела да бисте додали наводнике.</value>
   </data>
+  <data name="HeadingLevel" xml:space="preserve">
+    <value>Наслов {0}</value>
+  </data>
+  <data name="RibbonCustom" xml:space="preserve">
+    <value>Прилагођено</value>
+  </data>
 </root>

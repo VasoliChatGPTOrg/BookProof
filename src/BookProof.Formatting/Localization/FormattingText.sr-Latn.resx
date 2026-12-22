@@ -1333,4 +1333,10 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
     <value>Izaberite tekst unutar jednog elementa ili postavite kursor u tekst tela da biste dodali navodnike.</value>
   </data>
+  <data name="HeadingLevel" xml:space="preserve">
+    <value>Naslov {0}</value>
+  </data>
+  <data name="RibbonCustom" xml:space="preserve">
+    <value>Prilagođeno</value>
+  </data>
 </root>
