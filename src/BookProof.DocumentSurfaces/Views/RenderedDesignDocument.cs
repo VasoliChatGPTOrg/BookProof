@@ -133,9 +133,11 @@ public sealed class EditableDesignParagraph : Grid
         ToolTip.SetTip( this, DocumentSurfacesText.EditDesignParagraphHelp );
         AutomationProperties.SetHelpText( display, DocumentSurfacesText.EditDesignParagraphHelp );
         ( IPointer Pointer, int Offset )? click = null;
+        HoldingRoutedEventArgs? hold = null;
         display.AddHandler( PointerPressedEvent, RememberPress, RoutingStrategies.Tunnel, true );
         display.AddHandler( PointerReleasedEvent, EditAtPointer, RoutingStrategies.Bubble, true );
         display.AddHandler( KeyDownEvent, EditSelection, RoutingStrategies.Tunnel, true );
+        Holding += EditHeldWord;
         return;
 
         void RememberPress( object? sender, PointerPressedEventArgs args )
@@ -149,13 +151,36 @@ public sealed class EditableDesignParagraph : Grid
             var press = click;
             click = null;
             if ( args.Handled || press is not { } start || start.Pointer != args.Pointer || args.InitialPressMouseButton != MouseButton.Left ||
-                args.KeyModifiers != KeyModifiers.None || display.SelectionStart != display.SelectionEnd || !canEdit() )
+                args.KeyModifiers != KeyModifiers.None || args.Pointer.Type == PointerType.Mouse && display.SelectionStart != display.SelectionEnd || !canEdit() )
                 return;
             var offset = DesignTextSelection.EditorOffsetAt( display, args.GetPosition( display ) );
             if ( start.Offset != offset )
                 return;
             OpenAtOffsets( offset, offset );
             args.Handled = true;
+        }
+
+        // The display selects a word that a finger holds. When the finger leaves, the paragraph opens, and its text box takes the same gesture, for which it
+        // selects the word and shows its own handles (#573).
+        void EditHeldWord( object? sender, HoldingRoutedEventArgs args )
+        {
+            if ( args.HoldingState == HoldingState.Started )
+            {
+                hold = click is not null && canEdit() ? args : null;
+                click = null;
+                args.Handled |= hold is not null;
+                return;
+            }
+
+            var held = hold;
+            hold = null;
+            if ( held is null || args.HoldingState != HoldingState.Completed )
+                return;
+            OpenAtOffsets( 0, 0 );
+            UpdateLayout();
+            held.Handled = false;
+            editor.RaiseEvent( held );
+            editor.RaiseEvent( args );
         }
 
         void EditSelection( object? sender, KeyEventArgs args )

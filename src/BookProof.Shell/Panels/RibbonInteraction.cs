@@ -11,6 +11,22 @@ public sealed class RibbonInteraction( Control owner, Grid shell, TabControl rib
 {
     private WorkspaceState State => current();
 
+    /// <summary>
+    /// Whether the ribbon shows its tabs alone for now, whatever the person chose, because the on-screen keyboard leaves no height for its commands (#573).
+    /// </summary>
+    public bool Folded
+    {
+        get;
+        set
+        {
+            field = value;
+            shell.RowDefinitions[ 0 ].MaxHeight = value ? StudioLayout.Number( "Ribbon.TabHeight", owner ) : double.PositiveInfinity;
+            ShowTabsAlone();
+        }
+    }
+
+    private void ShowTabsAlone() => ribbon.Classes.Set( StudioClasses.Collapsed, State.RibbonCollapsed || Folded );
+
     public void Select( StudioRibbonTab tab, StudioRibbonTab first, Func<TabItem, bool> available )
     {
         tab = WorkspaceTabs.NormalizeRibbon( tab );
@@ -100,7 +116,7 @@ public sealed class RibbonInteraction( Control owner, Grid shell, TabControl rib
         State.RibbonCollapsed = collapsed;
         PeekRibbon( false );
         ApplyRibbonHeight();
-        ribbon.Classes.Set( StudioClasses.Collapsed, collapsed );
+        ShowTabsAlone();
         var label = collapsed ? ShellText.ExpandRibbon : ShellText.CollapseRibbon;
         foreach ( var button in toggles() )
         {

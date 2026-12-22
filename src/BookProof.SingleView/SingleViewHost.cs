@@ -65,6 +65,9 @@ public sealed partial class SingleViewHost : Panel
     /// <summary>The workspace window that currently fills the view.</summary>
     public Window? Workspace { get; private set; }
 
+    /// <summary>The smallest size at which the form factor lays the workspace out. The window itself takes less height above the on-screen keyboard.</summary>
+    private Size _smallestWorkspace;
+
     /// <summary>
     /// Places a new window in the view before it is shown, so that it resolves application resources and its content is
     /// styled while its constructor builds it; the window's own styling follows when it is shown. A window that is never
@@ -94,7 +97,7 @@ public sealed partial class SingleViewHost : Panel
         if ( window.Owner is null )
         {
             ShowWorkspace( window, layer );
-            ( window as StudioWindow )?.ApplyFormFactor( FormFactor );
+            ApplyFormFactor( window );
         }
         else
         {
@@ -102,8 +105,8 @@ public sealed partial class SingleViewHost : Panel
             layer.Background = window.IsModal ? Scrim : null;
             BringToFront( window );
         }
-        Fit( window, layer );
         layer.IsVisible = true;
+        FitWindows();
         window.Focus();
     }
 
@@ -116,6 +119,7 @@ public sealed partial class SingleViewHost : Panel
         if ( _layers.Remove( window, out var layer ) )
         {
             Children.Remove( layer );
+            FitWindows();
         }
     }
 
@@ -163,11 +167,17 @@ public sealed partial class SingleViewHost : Panel
             window.Classes.Set( StudioClasses.Touch, formFactor != WorkspaceFormFactor.Desktop );
         }
 
-        if ( Workspace is StudioWindow studio )
+        if ( Workspace is { } workspace )
         {
-            studio.ApplyFormFactor( formFactor );
-            Fit( studio, _layers[ studio ] );
+            ApplyFormFactor( workspace );
+            Fit( workspace, _layers[ workspace ] );
         }
+    }
+
+    private void ApplyFormFactor( Window workspace )
+    {
+        ( workspace as StudioWindow )?.ApplyFormFactor( FormFactor );
+        _smallestWorkspace = new( workspace.MinWidth, workspace.MinHeight );
     }
 
     private void NoticeTouch( object? sender, PointerPressedEventArgs e )
@@ -193,28 +203,42 @@ public sealed partial class SingleViewHost : Panel
     /// <summary>
     /// Sizes a window for the free part of the view. The workspace fills it and a dialog stays inside it; a window whose
     /// minimum size exceeds it is laid out at that minimum and scaled down, so a phone shows the whole surface instead of
-    /// cutting it off.
+    /// cutting it off. The on-screen keyboard takes height from the workspace and leaves its scale, so that the text does not
+    /// change its size under the typing.
     /// </summary>
     private void Fit( Window window, Panel layer )
     {
         var workspace = ReferenceEquals( window, Workspace );
         var inset = workspace ? 0 : DialogInset * 2;
-        var available = new Size( Math.Max( 1, ViewSize.Width - inset ), Math.Max( 1, ViewSize.Height - inset ) );
-        var scale = Math.Min( 1, Math.Min( Ratio( available.Width, window.MinWidth ), Ratio( available.Height, window.MinHeight ) ) );
+        var covered = CoveredEdges( layer );
+        var available = Available( covered );
+        var ( space, smallest ) = workspace ? ( Available( Padding ), _smallestWorkspace ) : ( available, new( window.MinWidth, window.MinHeight ) );
+        var scale = Math.Min( 1, Math.Min( Ratio( space.Width, smallest.Width ), Ratio( space.Height, smallest.Height ) ) );
         var transform = ( LayoutTransformControl ) layer.Children[ 0 ];
-        transform.Margin = Padding;
+        transform.Margin = covered;
         transform.LayoutTransform = scale < 1 ? new ScaleTransform( scale, scale ) : null;
         transform.HorizontalAlignment = workspace ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
         transform.VerticalAlignment = workspace ? VerticalAlignment.Stretch : VerticalAlignment.Center;
         if ( workspace )
         {
+            var height = available.Height / scale;
+            window.MinHeight = Math.Min( smallest.Height, height );
+            ( window as StudioWindow )?.MakeRoomForTyping( covered != Padding && height < StudioLayout.Number( "Workspace.FoldBelow", window ) );
             window.Width = available.Width / scale;
-            window.Height = available.Height / scale;
+            window.Height = height;
         }
         else
         {
             window.MaxWidth = available.Width / scale;
             window.MaxHeight = available.Height / scale;
+        }
+
+        return;
+
+        Size Available( Thickness edges )
+        {
+            var free = FullSize.Deflate( edges );
+            return new( Math.Max( 1, free.Width - inset ), Math.Max( 1, free.Height - inset ) );
         }
 
         static double Ratio( double space, double minimum ) => minimum > 0 && double.IsFinite( minimum ) ? space / minimum : 1;

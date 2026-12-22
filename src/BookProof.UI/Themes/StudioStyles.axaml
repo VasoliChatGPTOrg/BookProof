@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:studio="using:Vipl.BookProof.UI.Themes" x:Class="Vipl.BookProof.UI.Themes.StudioPalette">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:studio="using:Vipl.BookProof.UI.Themes" xmlns:controls="using:Vipl.BookProof.UI.Controls" x:Class="Vipl.BookProof.UI.Themes.StudioPalette">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -541,6 +541,30 @@
   <Style Selector="SelectableTextBlock">
     <Setter Property="SelectionBrush" Value="{DynamicResource Studio.Editor.Selection}" />
     <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Studio.Editor.SelectionInk}" />
+  </Style>
+  <!-- The handles of a selection made by touch hang from the text by a corner; the one of the caret has it in the middle (#573). -->
+  <Style Selector="controls|TouchSelectionHandle">
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Border Name="PART_Mark" Background="{TemplateBinding Background}" VerticalAlignment="Top" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^ /template/ Border#PART_Mark">
+      <Setter Property="CornerRadius" Value="0,10,10,10" />
+      <Setter Property="RenderTransform" Value="rotate(45deg)" />
+    </Style>
+    <Style Selector="^:start /template/ Border#PART_Mark">
+      <Setter Property="CornerRadius" Value="10,0,10,10" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="RenderTransform" Value="none" />
+    </Style>
+    <Style Selector="^:end /template/ Border#PART_Mark">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="RenderTransform" Value="none" />
+    </Style>
   </Style>
   <!-- Tooltips open in their own popup, outside the window, and use the interface surface and ink. -->
   <Style Selector="ToolTip">
