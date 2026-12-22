@@ -27,6 +27,9 @@
   <data name="ApplyTableOfContents" xml:space="preserve">
     <value>Primeni sadržaj</value>
   </data>
+  <data name="BlocksMoved" xml:space="preserve">
+    <value>Sadržina je premeštena u {0} zajedno sa vezama. Opozovi je vraća.</value>
+  </data>
   <data name="BookCoverHelp" xml:space="preserve">
     <value>Izabrana slika dobija EPUB svojstvo naslovne strane; njene druge upotrebe u tekstu i njeni bajtovi ostaju nepromenjeni.</value>
   </data>
@@ -72,6 +75,9 @@
   <data name="DocumentTitle" xml:space="preserve">
     <value>Naslov</value>
   </data>
+  <data name="DocumentsMerged" xml:space="preserve">
+    <value>Sadržina dokumenta {0} je dodata na kraj dokumenta {1}, a sve veze ka njoj je prate. Opozovi ih ponovo razdvaja.</value>
+  </data>
   <data name="EditTableOfContents" xml:space="preserve">
     <value>Uredi sadržaj</value>
   </data>
@@ -102,6 +108,12 @@
   <data name="ManifestSummary" xml:space="preserve">
     <value>Stavki: {0}; sa problemima: {1}.</value>
   </data>
+  <data name="MergeTheSelectedDocumentWithTheNext" xml:space="preserve">
+    <value>Spoji izabrani dokument sa sledećim</value>
+  </data>
+  <data name="MergeWithNextDocument" xml:space="preserve">
+    <value>Spoji sa sledećim dokumentom</value>
+  </data>
   <data name="MetadataAuthor" xml:space="preserve">
     <value>Autor</value>
   </data>
@@ -120,11 +132,23 @@
   <data name="MetadataTitle" xml:space="preserve">
     <value>Naslov</value>
   </data>
+  <data name="MoveBlocksToNextDocument" xml:space="preserve">
+    <value>Premesti u sledeći dokument</value>
+  </data>
+  <data name="MoveBlocksToPreviousDocument" xml:space="preserve">
+    <value>Premesti u prethodni dokument</value>
+  </data>
   <data name="MoveContentsEntryDown" xml:space="preserve">
     <value>Pomeri dole</value>
   </data>
   <data name="MoveContentsEntryUp" xml:space="preserve">
     <value>Pomeri gore</value>
+  </data>
+  <data name="MoveTheSelectedBlocksToTheNextDocument" xml:space="preserve">
+    <value>Premesti izabrane blokove u sledeći dokument</value>
+  </data>
+  <data name="MoveTheSelectedBlocksToThePreviousDocument" xml:space="preserve">
+    <value>Premesti izabrane blokove u prethodni dokument</value>
   </data>
   <data name="OtherMetadata" xml:space="preserve">
     <value>Ostali metapodaci</value>
@@ -161,6 +185,51 @@
   </data>
   <data name="RibbonPageList" xml:space="preserve">
     <value>Spisak strana</value>
+  </data>
+  <data name="SplitBeforeBlock" xml:space="preserve">
+    <value>Podeli ispred ovog bloka</value>
+  </data>
+  <data name="SplitBeforeBlockHeading" xml:space="preserve">
+    <value>Podeli {0} ispred izabranog bloka u novi dokument</value>
+  </data>
+  <data name="StructureBlocks" xml:space="preserve">
+    <value>Blokovi dokumenta</value>
+  </data>
+  <data name="StructureBrokenLinks" xml:space="preserve">
+    <value>neispravne veze: {0}</value>
+  </data>
+  <data name="StructureDraftInvalid" xml:space="preserve">
+    <value>Skica za {0} ima grešku. Prikazan je njen poslednji ispravan tekst.</value>
+  </data>
+  <data name="StructureDraftOfPackage" xml:space="preserve">
+    <value>Skica paketa ne može da se pročita, pa je prikazana primenjena struktura: {0}</value>
+  </data>
+  <data name="StructureLanguage" xml:space="preserve">
+    <value>jezik {0}</value>
+  </data>
+  <data name="StructureLinkFrom" xml:space="preserve">
+    <value>{0} u {1}</value>
+  </data>
+  <data name="StructureLinks" xml:space="preserve">
+    <value>Veze datoteke</value>
+  </data>
+  <data name="StructureNextProblem" xml:space="preserve">
+    <value>Sledeći problem</value>
+  </data>
+  <data name="StructureNoBlocks" xml:space="preserve">
+    <value>Izaberite dokument da biste videli njegove blokove.</value>
+  </data>
+  <data name="StructureNoContents" xml:space="preserve">
+    <value>Knjiga nema sadržaj.</value>
+  </data>
+  <data name="StructureNoLinks" xml:space="preserve">
+    <value>Nijedna veza ne povezuje ovu datoteku sa drugom.</value>
+  </data>
+  <data name="StructureNotLinear" xml:space="preserve">
+    <value>van linearnog redosleda čitanja</value>
+  </data>
+  <data name="StructureOpened" xml:space="preserve">
+    <value>Otvoreno: {0}.</value>
   </data>
   <data name="StructureOverviewCommandTitle" xml:space="preserve">
     <value>Pregled strukture</value>
@@ -203,6 +272,24 @@
   </data>
   <data name="StructureOverviewSummary" xml:space="preserve">
     <value>Stavke sadržaja: {0}; stavke redosleda čitanja: {1}; stavke manifesta: {2}; neispravne veze: {3}.</value>
+  </data>
+  <data name="StructurePane" xml:space="preserve">
+    <value>Struktura</value>
+  </data>
+  <data name="StructurePlaceChanged" xml:space="preserve">
+    <value>{0} je promenjen otkad je pročitan, pa ništa nije otvoreno.</value>
+  </data>
+  <data name="StructureReading" xml:space="preserve">
+    <value>Čitam strukturu knjige…</value>
+  </data>
+  <data name="StructureTitle" xml:space="preserve">
+    <value>naslov „{0}“</value>
+  </data>
+  <data name="StructureUsedBy" xml:space="preserve">
+    <value>Koristi je {0} ({1})</value>
+  </data>
+  <data name="StructureUses" xml:space="preserve">
+    <value>Koristi {0} ({1})</value>
   </data>
   <data name="TableOfContents" xml:space="preserve">
     <value>Sadržaj</value>
