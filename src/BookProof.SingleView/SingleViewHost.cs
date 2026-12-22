@@ -1,15 +1,17 @@
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Vipl.BookProof.Shell.Themes;
+using Vipl.BookProof.UI.Controls;
 
 namespace Vipl.BookProof.App;
 
 /// <summary>
-/// The application's main view on platforms with one native view. It shows the workspace window edge to edge and stacks
-/// tool panels and modal dialogs above it, each within the view's bounds.
+/// The application's main view on platforms with one native view. The workspace window fills it, and tool panels and modal
+/// dialogs are stacked above, each inside the part of the view that the system leaves free.
 /// </summary>
-public sealed class SingleViewHost : Panel
+public sealed partial class SingleViewHost : Panel
 {
     /// <summary>Space kept between an in-app dialog and the edge of the view.</summary>
     private const double DialogInset = 12;
@@ -24,20 +26,23 @@ public sealed class SingleViewHost : Panel
     {
         _current = this;
         AddHandler( PointerPressedEvent, NoticeTouch, RoutingStrategies.Tunnel, true );
-        SizeChanged += ( _, _ ) =>
-        {
-            UpdateFormFactor();
-            foreach ( var ( window, layer ) in _layers.Where( entry => entry.Value.IsVisible ).ToArray() )
-            {
-                Fit( window, layer );
-            }
-        };
+        SizeChanged += ( _, _ ) => FitWindows();
     }
 
     internal static SingleViewHost Current => _current ?? throw new InvalidOperationException( "The single-view host has not been created." );
 
-    /// <summary>The view's size, its top level's before the view is laid out, or a tablet-sized assumption until either is measured.</summary>
-    internal Size ViewSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size
+    /// <summary>
+    /// The edges that system bars or a display cutout cover. The top level writes its safe area to this property of the view
+    /// it shows (#651). Windows stay inside it; the workspace's colour and the scrim of a dialog reach the view's edges.
+    /// </summary>
+    [ StyledProperty( typeof( Decorator ) ) ]
+    public partial Thickness Padding { get; set; }
+
+    /// <summary>The space windows can use: the view without the edges that the system covers.</summary>
+    internal Size ViewSize => FullSize.Deflate( Padding );
+
+    /// <summary>The whole view's size, its top level's before the view is laid out, or a tablet-sized assumption until either is measured.</summary>
+    private Size FullSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size
         : TopLevel.GetTopLevel( this )?.ClientSize is { Width: > 0, Height: > 0 } client ? client : UnmeasuredViewSize;
 
     /// <summary>
@@ -123,13 +128,32 @@ public sealed class SingleViewHost : Panel
         }
     }
 
+    protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
+    {
+        base.OnPropertyChanged( change );
+        if ( change.Property == PaddingProperty )
+        {
+            FitWindows();
+        }
+    }
+
+    private void FitWindows()
+    {
+        UpdateFormFactor();
+        foreach ( var ( window, layer ) in _layers.Where( entry => entry.Value.IsVisible ).ToArray() )
+        {
+            Fit( window, layer );
+        }
+    }
+
     /// <summary>
     /// Chooses the form factor for the view's current size and input and, when it changes, gives the view that form
-    /// factor's layout metrics and lays the workspace out for it. Dialogs share the view's metrics.
+    /// factor's layout metrics and lays the workspace out for it. Dialogs share the view's metrics. The size is the whole
+    /// view's, because system bars that move when a device turns do not make a tablet a phone.
     /// </summary>
     internal void UpdateFormFactor()
     {
-        var formFactor = WorkspaceFormFactors.Classify( ViewSize, TouchInput );
+        var formFactor = WorkspaceFormFactors.Classify( FullSize, TouchInput );
         if ( formFactor == FormFactor )
             return;
         FormFactor = formFactor;
@@ -161,13 +185,15 @@ public sealed class SingleViewHost : Panel
             replaced.IsVisible = false;
         }
         Workspace = window;
+        layer[ !BackgroundProperty ] = window[ !TemplatedControl.BackgroundProperty ];
         Children.Remove( layer );
         Children.Insert( 0, layer );
     }
 
     /// <summary>
-    /// Sizes a window for the view. The workspace fills it and a dialog stays inside it; a window whose minimum size exceeds
-    /// the view is laid out at that minimum and scaled down, so a phone shows the whole surface instead of cutting it off.
+    /// Sizes a window for the free part of the view. The workspace fills it and a dialog stays inside it; a window whose
+    /// minimum size exceeds it is laid out at that minimum and scaled down, so a phone shows the whole surface instead of
+    /// cutting it off.
     /// </summary>
     private void Fit( Window window, Panel layer )
     {
@@ -176,6 +202,7 @@ public sealed class SingleViewHost : Panel
         var available = new Size( Math.Max( 1, ViewSize.Width - inset ), Math.Max( 1, ViewSize.Height - inset ) );
         var scale = Math.Min( 1, Math.Min( Ratio( available.Width, window.MinWidth ), Ratio( available.Height, window.MinHeight ) ) );
         var transform = ( LayoutTransformControl ) layer.Children[ 0 ];
+        transform.Margin = Padding;
         transform.LayoutTransform = scale < 1 ? new ScaleTransform( scale, scale ) : null;
         transform.HorizontalAlignment = workspace ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
         transform.VerticalAlignment = workspace ? VerticalAlignment.Stretch : VerticalAlignment.Center;

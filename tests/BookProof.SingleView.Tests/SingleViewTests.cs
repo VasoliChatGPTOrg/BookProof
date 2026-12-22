@@ -43,6 +43,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "A dialog opens inside the view above a scrim, stays within its bounds and returns its result" ) ]
     public void InViewDialog() => _suite.InViewDialog();
 
+    // Issue #651, safe area: run 2464 (ios-smoke iPhone 157232024313) showed the workspace under the iOS status bar, with the
+    // clock over Undo and the battery over the quick-access buttons, because the view ignored the safe area of its top level.
+    [ AvaloniaFact( DisplayName = "The workspace and its dialogs stay inside the safe area and follow it when the device turns" ) ]
+    public void SafeArea() => _suite.SafeArea();
+
     // Issue #610 (single-view build regression from the explicit online dictionary lookup of #440): on the browser,
     // Android and iOS heads the shared StudioWindow is a view inside the host's top level, not a TopLevel itself, so the
     // explicit "open online" action must reach the host's launcher through the asking view, and a launcher that cannot

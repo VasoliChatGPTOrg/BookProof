@@ -143,6 +143,10 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   the engine (#700, #647) and say that print needs the desktop.
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
+- **Safe area (#651).** The view reaches behind the status bar, a camera cutout and the home indicator, and
+  continues the workspace's colour there. The workspace and its dialogs stay inside the safe area that the
+  platform reports and follow it when the device turns. The headless checks set that area themselves; the
+  screenshots of the iOS and Android smoke jobs show the real one.
 - **Size.** The browser build is fully trimmed (`TrimMode=full`, #576), the application's own
   assemblies included and none rooted by hand: JSON goes through generated serializer contexts,
   `StudioOptions` through the configuration binding generator and AXAML bindings are compiled.
@@ -179,7 +183,7 @@ node tests/browser/smoke.mjs artifacts/browser/site
 dotnet test tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
 
-Set `BOOKPROOF_SINGLE_VIEW_CAPTURES` to an absolute directory to keep the six PNG files, control trees and manifest.
+Set `BOOKPROOF_SINGLE_VIEW_CAPTURES` to an absolute directory to keep the PNG files, control trees and manifest.
 The Linux job also runs separate tests with Lexicon, Publishing, References and Zotero omitted one at a time.
 
 The Android mobile job installs the built APK on an Android 12 x64 AOSP emulator without Google Play services.

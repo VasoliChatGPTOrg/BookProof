@@ -36,11 +36,13 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
     {
         var ( view, host, studio ) = Open( width, height, touch );
         Assert.True( ReferenceEquals( host.Workspace, studio ), "The workspace window is not the view's workspace" );
-        var shown = studio.GetTransformedBounds()!.Value;
-        var onScreen = shown.Bounds.TransformToAABB( shown.Transform );
+        var onScreen = OnScreen( studio );
         Assert.True( Math.Abs( onScreen.Width - width ) < 1 && Math.Abs( onScreen.Height - height ) < 1 && onScreen.Position == default,
             "The workspace covers " + onScreen + " of a " + width + "x" + height + " view" );
         Assert.True( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
+        // #399, #651: the single view shows the shared theme, so its window keeps the colour that Window.studio gives the desktop window.
+        Assert.True( studio.TryFindResource( "Studio.Canvas", studio.ActualThemeVariant, out var canvas ) && ReferenceEquals( studio.Background, canvas ),
+            "The workspace shows " + studio.Background + " instead of the theme's canvas" );
         Assert.True( studio.Session.Project.After is not null, "The demo book did not open" );
         // #647 and #441 extend the reduced edition checks to both pages in a single package.
         CheckWorkspacePage( studio, StudioRibbonTab.Reading, "reading" );
@@ -60,17 +62,7 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
     internal void InViewDialog()
     {
         var ( view, host, studio ) = Open( 800, 1280 );
-        var dialog = new Vipl.BookProof.App.Window
-        {
-            Title = "Fixture",
-            Width = 2000,
-            Height = 300,
-            Content = new TextBlock
-            {
-                Text = "In-app dialog"
-            }
-        };
-        var answer = dialog.ShowDialog<string>( studio );
+        var ( dialog, answer ) = ShowFixture( studio, 300 );
         Settle( view );
         Assert.True( dialog.IsOpen && dialog.IsModal && host.GetVisualDescendants().Contains( dialog ), "The dialog is not shown inside the view" );
         Assert.True( dialog.Bounds.Width <= 800 && dialog.TranslatePoint( default, host ) is { X: >= 0, Y: >= 0 }, "The dialog leaves the view: " + dialog.Bounds );
@@ -87,6 +79,22 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         Assert.True( !dialog.IsOpen && !host.GetVisualDescendants().Contains( dialog ), "The closed dialog is still in the view" );
         Assert.True( answer.IsCompleted && answer.Result == "accepted", "The dialog result was lost" );
         view.Close();
+    }
+
+    /// <summary>Asks through a dialog that is wider than any view.</summary>
+    private static ( Vipl.BookProof.App.Window Dialog, Task<string> Answer ) ShowFixture( StudioWindow studio, double height )
+    {
+        var dialog = new Vipl.BookProof.App.Window
+        {
+            Title = "Fixture",
+            Width = 2000,
+            Height = height,
+            Content = new TextBlock
+            {
+                Text = "In-app dialog"
+            }
+        };
+        return ( dialog, dialog.ShowDialog<string>( studio ) );
     }
 
     internal void ExternalLinks()
@@ -297,6 +305,13 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         Wait( () => idle );
         Settle( view );
         return ( view, host, studio );
+    }
+
+    /// <summary>The part of the view a window covers, with the scale it is shown at.</summary>
+    private static Rect OnScreen( Vipl.BookProof.App.Window window )
+    {
+        var shown = window.GetTransformedBounds()!.Value;
+        return shown.Bounds.TransformToAABB( shown.Transform );
     }
 
     private static void Wait( Func<Task?> pending )
