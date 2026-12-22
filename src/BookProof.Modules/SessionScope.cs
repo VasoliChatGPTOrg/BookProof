@@ -36,7 +36,7 @@ public sealed class SessionScope<TSession> : IDisposable where TSession : class
         }
         catch ( Exception activationFailure )
         {
-            WorkspaceLifetime.Release( _scope, null, activationFailure );
+            WorkspaceLifetime.Release( [ _scope ], activationFailure );
             throw;
         }
     }

@@ -1,6 +1,5 @@
 using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 using Avalonia.Input;
-using Avalonia.Threading;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -23,9 +22,10 @@ public sealed partial class StudioWindow
 
     private void InitializeToolDocking()
     {
-        _dockReading = new DockReading( _restoringLocations,
+        // Holds one reading open from the start of a dock drag until its regions settle.
+        var reading = _owned.Add( new DockReading( _restoringLocations,
             () => !_rendering.Suppressed && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed && !_closed,
-            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, RestoreWorkspaceReading );
+            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, RestoreWorkspaceReading ) );
         ToolsDocking.Initialize( InspectorHost,
             _ribbonToolPanes,
             ( regions, panes ) =>
@@ -37,11 +37,11 @@ public sealed partial class StudioWindow
             return ToolDock;
         },
             UpdatePanelToggles );
-        ToolDock!.LayoutChanging += _dockReading.Begin;
-        ToolDock.LayoutMutationCompleted += _dockReading.End;
+        ToolDock!.LayoutChanging += reading.Begin;
+        ToolDock.LayoutMutationCompleted += reading.End;
         ToolDock.FloatingKeyDown += ( _, e ) => Events.Start( () => ExecuteFloatingShortcutAsync( e ) );
         ToolsDocking.UpdateDockRegions();
-        StartDockScreenTracking();
+        ToolDock.WatchMonitors( TimeSpan.FromMilliseconds( Options.Timing.DockScreenPollMilliseconds ), CaptureToolDockState );
     }
 
     /// <summary>Command shortcuts keep working while a floating tool window has keyboard focus.</summary>
@@ -68,12 +68,6 @@ public sealed partial class StudioWindow
 
     private void OpenToolDockOptions() => ToolsDocking.OpenOptions( Commands[ "tool-docking" ], GlobalStatus );
 
-    /// <summary>The reading restore a dock drag holds open from its start until its regions settle.</summary>
-    private DockReading? _dockReading;
-
-    private DispatcherTimer? _dockScreenTimer;
-    private string? _dockScreenSignature;
-
     private void CaptureToolDockState()
     {
         CaptureFloatingDocumentBounds();
@@ -91,35 +85,11 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void StartDockScreenTracking()
-    {
-        _dockScreenTimer = new DispatcherTimer
-        {
-            Interval = TimeSpan.FromMilliseconds( Options.Timing.DockScreenPollMilliseconds )
-        };
-        _dockScreenTimer.Tick += ( _, _ ) =>
-        {
-            if ( _closed || FileWriteInProgress || ToolDock is null )
-                return;
-            var signature = string.Join( "|", Screens.All.Select( screen => screen.WorkingArea + ":" + screen.Scaling ) );
-            if ( signature == _dockScreenSignature )
-                return;
-            _dockScreenSignature = signature;
-            ToolDock.EnsureFloatingReachable();
-            CaptureToolDockState();
-        };
-        _dockScreenTimer.Start();
-        Closed += ( _, _ ) => _dockScreenTimer.Stop();
-    }
-
     private readonly SuppressionScope _restoringToolLayout = new();
 
-    private WorkspaceArrangement<FloatingToolWindow>? _arrangement;
+    private WorkspaceArrangement<FloatingToolWindow> Arrangement => field ??= new( PanelHost, ToolsDocking, _panels, _document, _inspector.Tabs, _restoringToolLayout );
 
-    private WorkspaceArrangement<FloatingToolWindow> Arrangement => _arrangement ??=
-        new( PanelHost, ToolsDocking, _panels, _document, _inspector.Tabs, _restoringToolLayout );
-
-    internal bool EditorMaximized => _arrangement?.EditorMaximized == true;
+    internal bool EditorMaximized => Arrangement.EditorMaximized;
 
     private void ToggleEditorMaximized() => Arrangement.ToggleEditorMaximized();
 

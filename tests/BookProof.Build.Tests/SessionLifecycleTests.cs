@@ -132,6 +132,17 @@ public sealed class SessionLifecycleTests
         Assert.DoesNotContain( "Reset", owner.Reachable( "Start" ) );
     }
 
+    // #484 (CA2213, "every disposable field is released") and #581. CA2213 does not see what a property creates for itself on
+    // first use, so the window hands each such owner to its owned resources, which end with the window.
+    [ Fact ]
+    public void TheWindowOwnsWhatItCreatesOnFirstUse()
+    {
+        var released = Owners.Where( owner => owner.Value.IsReleased ).Select( owner => owner.Key.Name ).ToHashSet( StringComparer.Ordinal );
+        var created = Window.CreatedOnFirstUse.Where( item => released.Contains( item.Type ) ).ToArray();
+        Assert.NotEmpty( created );
+        Assert.Empty( created.Where( item => !item.Owned ).Select( item => item.Type ) );
+    }
+
     private static IEnumerable<ClassDeclarationSyntax> Classes( string source ) =>
         SyntaxFactory.ParseCompilationUnit( source, options: Options ).DescendantNodes().OfType<ClassDeclarationSyntax>();
 
@@ -180,6 +191,15 @@ public sealed class SessionLifecycleTests
             .ToDictionary( item => item.variable.Identifier.ValueText,
                 item => item.held.GetLeadingTrivia()
                 .LastOrDefault( trivia => trivia.IsKind( SyntaxKind.SingleLineCommentTrivia ) ).ToString().Trim() );
+
+        internal bool IsReleased => Methods[ "Dispose" ].Any( method => method.ParameterList.Parameters.Count == 0 );
+
+        /// <summary>The types that properties of this class create in their own storage, and whether the owned resources take them over.</summary>
+        internal IEnumerable<( string Type, bool Owned )> CreatedOnFirstUse =>
+            from property in _members.OfType<PropertyDeclarationSyntax>()
+            let created = property.ExpressionBody?.Expression as AssignmentExpressionSyntax
+            where created?.Left is FieldExpressionSyntax
+            select ( property.Type.GetFirstToken().ValueText, created.Right is InvocationExpressionSyntax { Expression: var method } && method.ToString() == "_owned.Add" );
 
         /// <summary>The fields and properties of this class that hold an object of the given type.</summary>
         internal IEnumerable<string> Holders( string type ) => _members.SelectMany( member => member switch

@@ -120,6 +120,23 @@ public sealed partial class ModuleChecks
         Assert.Fail( "Activation returned a workspace after failure" );
     }
 
+    // #581 (TD-28). A workspace creates an owner when a feature is first used, so its cleanup cannot name them all. Each ends once with
+    // the workspace, the latest first, also when another one fails and when it is created after the end.
+    [ Fact( DisplayName = "Owned resources end once with their workspace, the latest first, even after a failure or when created late" ) ]
+    public void ReleasesOwnedResources()
+    {
+        List<string> events = [];
+        OwnedResources owned = new();
+        TestStartup first = new( "first", events );
+        Assert.Same( first, owned.Add( first ) );
+        owned.Add( new TestStartup( "second", events, failDisposal: true ) );
+        owned.Add( new TestStartup( "third", events ) );
+        Assert.Equal( "dispose second", Assert.Throws<InvalidOperationException>( owned.Dispose ).Message );
+        owned.Dispose();
+        owned.Add( new TestStartup( "late", events ) );
+        Assert.Equal( [ "dispose third", "dispose second", "dispose first", "dispose late" ], events );
+    }
+
     // #484 (4303454a): slots retired while jobs hold them stay usable for those jobs and refuse new ones. The check
     // moved here from GuiSuite.WindowDisposal with the slots (#649); it waits on the tasks instead of pumping a UI thread.
     [ Fact( DisplayName = "Worker slots retired while jobs hold them let those jobs finish, hand a waiting slot on and refuse new jobs" ) ]

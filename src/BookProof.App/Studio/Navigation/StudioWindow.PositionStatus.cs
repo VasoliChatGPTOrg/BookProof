@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private PositionStatusPresenter PositionIndicator => field ??= new( new PositionHost( this ) );
+    private PositionStatusPresenter PositionIndicator => field ??= _owned.Add( new PositionStatusPresenter( new PositionHost( this ) ) );
 
     internal Task PositionStatusTask => PositionIndicator.Pending;
 

@@ -7,6 +7,8 @@ internal sealed partial class GuiSuite
     /// <summary>How many times a window is opened and closed to show that closing releases the same holders every time.</summary>
     private const int RepeatedWindowCloses = 3;
 
+    // #484 (4303454a): closing a window releases every holder it owns. #581 (TD-28): the owners that the features create on first use
+    // are released through the window's owned resources, and an operation of a closed window must also refuse another start.
     private void WindowDisposalChecks()
     {
         Test( "Closing a studio window repeatedly while its work runs leaves no running operation, open worker slot or retained scan",
@@ -30,14 +32,28 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    /// <summary>Whether a holder the window owned keeps no work, slot or raster.</summary>
+    /// <summary>Whether a holder the window owned keeps no work, slot or raster, and starts none again.</summary>
     private static bool Released( object? holder ) => holder switch
     {
-        LatestOperation operation => !operation.IsRunning,
+        LatestOperation operation => Ended( operation ),
+        OwnedResources resources => Ended( resources.Add( new LatestOperation() ) ),
         WorkerSlots slots => slots.Retired,
         LivePdfScan scan => scan.Raster is null,
         _ => true
     };
+
+    private static bool Ended( LatestOperation operation )
+    {
+        try
+        {
+            using var request = operation.Begin();
+            return false;
+        }
+        catch ( ObjectDisposedException )
+        {
+            return true;
+        }
+    }
 
     /// <summary>Every disposable field the window declares, read after it closed.</summary>
     private static IEnumerable<( string Name, object? Value )> OwnedDisposables( StudioWindow studio ) =>

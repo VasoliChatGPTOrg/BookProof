@@ -47,29 +47,24 @@ public sealed partial class StudioWindow
         ? current.Unavailable( ActiveSyncPane, VisibleSyncPanes, UiText.Lookup )
         : UiText.ShowAndLoadAtLeastTwoSelectedSourcesTo;
 
-    // Session: reset by CancelSynchronization.
-    private SyncCoordinator? _coordinator;
-
-    private SyncCoordinator Synchronizer => _coordinator ??= new( SyncAdapter, Maps );
+    private SyncCoordinator Synchronizer => field ??= _owned.Add( new SyncCoordinator( SyncAdapter, Maps ) );
 
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
 
-    private NavigationMapCache? _maps;
+    private NavigationMapCache Maps => field ??= _owned.Add( new NavigationMapCache( () => Session, () => ScanText.Text, () => _closed ) );
 
-    private NavigationMapCache Maps => _maps ??= new( () => Session, () => ScanText.Text, () => _closed );
-
-    internal Task SynchronizationTask => _coordinator?.Completion ?? Task.CompletedTask;
+    internal Task SynchronizationTask => Synchronizer.Completion;
 
     private void CancelSynchronization()
     {
-        _coordinator?.Cancel();
+        Synchronizer.Cancel();
         CancelChangeNavigation();
     }
 
     private void DisposeSynchronization()
     {
-        _coordinator?.Reset();
+        Synchronizer.Reset();
         CancelChangeNavigation();
         _syncScroll.StopAll();
         PositionIndicator.Cancel();
@@ -84,7 +79,7 @@ public sealed partial class StudioWindow
         if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _synchronizing.Suppressed || _applyingChangeNavigation.Suppressed || _closed || FileWriteInProgress )
             return;
         Synchronizer.BookMoved( side, reading, explicitReveal,
-            reading && ( Positions.Revealing( side ) || !SelectedChangeTask.IsCompleted && _changeNavigator?.IsRunning == true ) );
+            reading && ( Positions.Revealing( side ) || !SelectedChangeTask.IsCompleted && ChangeNavigation.IsRunning ) );
     }
 
     private void PdfNavigationChanged()
@@ -96,9 +91,9 @@ public sealed partial class StudioWindow
 
     private Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null ) => Maps.GetAsync( ct, waiting );
 
-    internal Task<NavigationMap>? NavigationMapBuild => _maps?.Build;
+    internal Task<NavigationMap>? NavigationMapBuild => Maps.Build;
 
-    private void RetireNavigationMap() => _maps?.Retire();
+    private void RetireNavigationMap() => Maps.Retire();
 
     private SyncHost SyncAdapter => field ??= new( this );
 
