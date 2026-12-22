@@ -43,7 +43,7 @@ public static class BookPrintService
     /// The output copy with the profile's rules, normalizations and heuristics applied (#444, #690); proposals left for the review and steps
     /// that could not run are findings, so nothing is skipped silently.
     /// </summary>
-    private static async Task<BookSnapshot> PrepareAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings,
+    private static async Task<PrintPreparationResult> PrepareAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings,
         CancellationToken cancellationToken )
     {
         var prepared = await PrintPreparation.PrepareAsync( book, profile, cancellationToken );
@@ -53,13 +53,15 @@ public static class BookPrintService
         }
 
         findings.AddRange( prepared.Refusals.Select( reason => new PrintFinding( PrintFindingKind.PreparationNotApplied, reason ) ) );
-        return prepared.Book;
+        return prepared;
     }
 
     private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintBundledFont> bundledFonts, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
-        book = await PrepareAsync( book, profile, findings, cancellationToken );
+        var prepared = await PrepareAsync( book, profile, findings, cancellationToken );
+        var preparationChanges = PrintPreparationChanges.Between( book, prepared, cancellationToken );
+        book = prepared.Book;
         var styles = PrintStyles.Read( profile );
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );
@@ -194,7 +196,8 @@ public static class BookPrintService
         }, pdf )
         {
             Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null,
-            CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings )
+            CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings ),
+            PreparationChanges = preparationChanges
         };
     }
 

@@ -363,7 +363,7 @@ public sealed class PrintSettingsPanel
         return toggle;
     }
 
-    private static Button IconButton( string glyph, string name )
+    internal static Button IconButton( string glyph, string name )
     {
         var button = new Button
         {

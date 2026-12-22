@@ -238,6 +238,7 @@ public static class StudioClasses
     public const string PreviewSubtitle = "studio-preview-subtitle";
     public const string PreviewText = "studio-preview-text";
     public const string Primary = "studio-primary";
+    public const string PrintChangesDialog = "studio-print-changes-dialog";
     public const string PrintFieldChoice = "studio-print-field-choice";
     public const string PrintFieldNumber = "studio-print-field-number";
     public const string PrintMenu = "studio-print-menu";

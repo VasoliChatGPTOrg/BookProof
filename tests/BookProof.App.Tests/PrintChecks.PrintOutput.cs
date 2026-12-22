@@ -123,7 +123,8 @@ public sealed partial class PrintChecks
     }
 
     // Issue #470 (source and version guards in print preflight): a report prepared for an older profile cannot replace the
-    // user's existing file; a change from pages to sheets also requires a retry without changing the revision.
+    // user's existing file; a change from pages to sheets also requires a retry without changing the revision. The print laid
+    // out last serves the next output while nothing changed (#427), so a step that needs a layout under way states a new value first.
     [ AvaloniaFact( DisplayName = "Print preflight refuses a report when the profile or output surface changes" ) ]
     public void PrintOutputStaleChecks()
     {
@@ -138,6 +139,7 @@ public sealed partial class PrintChecks
         Pump( studio.ExportPrintReportToAsync( report ) );
         Assert.True( File.ReadAllText( report ) != previous && Preserved( book, bytes ) );
 
+        StatePrint( studio, ( "blankLine", PrintSettingValue.Of( true ) ) );
         RefusesAfter( () => ChangeSurface( PrintPreviewSurface.Sheets ),
             "The report switched to sheets during layout and replaced the destination" );
         Pump( studio.ExportPrintReportToAsync( report ) );
@@ -178,7 +180,7 @@ public sealed partial class PrintChecks
         {
             File.WriteAllText( report, previous );
             var pending = studio.ExportPrintReportToAsync( report );
-            Assert.False( pending.IsCompleted, "The report did not wait for background layout" );
+            Assert.True( !pending.IsCompleted && studio.GlobalStatus.Text == PrintSetupText.PrintOutputPreparing, "The report did not wait for background layout" );
             change();
             Pump( pending );
             Assert.True( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged, failure );

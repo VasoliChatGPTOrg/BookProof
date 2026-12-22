@@ -448,7 +448,7 @@ public sealed class PrintSetupTests
     private static PrintImpositionPlan PreviewSheets( int pages ) =>
         PrintImpositionPlan.Create( pages, 100, 100, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) );
 
-    private static async Task<Book> LongBookAsync()
+    internal static async Task<Book> LongBookAsync()
     {
         using MemoryStream bytes = new();
         await using ( ZipArchive archive = new( bytes, ZipArchiveMode.Create, true ) )
@@ -709,6 +709,17 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
     public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot, cancellationToken ) ?? Task.FromResult( Render!( snapshot ) );
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
+
+    public Func<PrintArtifacts, PrintChangesChoice?>? InspectChanges { get; set; }
+
+    /// <summary>The blocks of the Revision the workspace asked to open, in order.</summary>
+    public List<PrintPreparedBlock> OpenedSources { get; } = [];
+
+    public Task<PrintChangesChoice?> InspectChangesAsync( PrintArtifacts print ) => Task.FromResult( InspectChanges!( print ) );
+
+    public Task ShowPreviewAsync() => Task.CompletedTask;
+
+    public void OpenSource( PrintPreparedBlock block ) => OpenedSources.Add( block );
 
     public Func<PaperCatalogRequest, Task<PaperChoice?>>? ChoosePaper { get; set; }
 

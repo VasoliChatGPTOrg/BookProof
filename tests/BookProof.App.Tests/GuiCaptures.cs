@@ -51,6 +51,7 @@ internal sealed class GuiCaptures
         captures.Capture<PrintChecks>( "The print inspector's footnote fields with collected notes under a localized heading render in each application theme", ( checks, report ) => checks.CapturePrintCollectedNotes( report ) );
         captures.Capture<PrintChecks>( "The print sheet view with pages set to fit their sheet states their scale beside the inspector's field in each application theme", ( checks, report ) => checks.CapturePrintFittedSheets( report ) );
         captures.Capture<PrintChecks>( "Before and after renders the print of the Original beside the print of the Revision in each application theme and width", ( checks, report ) => checks.CapturePrintComparison( report ) );
+        captures.Capture<PrintChecks>( "What preparing a print changed is listed below its pages and in its dialog in each application theme and width", ( checks, report ) => checks.CapturePrintChanges( report ) );
         captures.Capture<PrintChecks>( "The facing pages of a right-to-left book render beside its binding edge in each application theme", ( checks, report ) => checks.CapturePrintRightToLeft( report ) );
         captures.Capture<ProofingChecks>( "The proofing findings panel with statuses and suggestion choices renders in each application theme", ( checks, report ) => checks.CaptureProofingFindings( report ) );
         captures.Capture<ProofingChecks>( "The shared Problems table renders accessibility and validation rows across themes and widths", ( checks, report ) => checks.CaptureAccessibilityProblems( report ) );

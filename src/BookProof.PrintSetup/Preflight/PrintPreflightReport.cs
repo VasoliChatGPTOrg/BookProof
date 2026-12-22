@@ -194,6 +194,10 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         items.AddRange( MarginProblems( print, profile, surface ).Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
 
         items.AddRange( print.Findings.Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
+        if ( print.PreparationChanges is { IsEmpty: false } changes )
+        {
+            items.Add( new( PrintPreflightSeverity.Note, PreparationNote( changes ) ) );
+        }
 
         // The settings that are not applied are findings above; the stated ones that are, are named once (#596).
         if ( PrintPdfSettings.StatedAndApplied( profile ) is { IsEmpty: false } applied )
@@ -218,6 +222,14 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             Inspection = inspection,
             Checks = checks
         };
+    }
+
+    /// <summary>How many blocks of the book preparing the print changed, in all and by kind (#427), without their text, which a saved report does not hold.</summary>
+    private static string PreparationNote( ImmutableArray<PrintPreparationChange> changes )
+    {
+        return ControlsText.Format( PrintSetupText.PrintPreflightChanges, changes.Length, Count( PrintPreparationChangeKind.Text ), Count( PrintPreparationChangeKind.Structure ), Count( PrintPreparationChangeKind.Style ) );
+
+        int Count( PrintPreparationChangeKind kind ) => changes.Count( change => change.Kind == kind );
     }
 
     /// <summary>

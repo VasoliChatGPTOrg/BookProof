@@ -147,6 +147,63 @@
   <data name="PaperUseUntrimmed" xml:space="preserve">
     <value>Untrimmed stock, cut to a smaller size after printing.</value>
   </data>
+  <data name="PrintChangesAdded" xml:space="preserve">
+    <value>Added for the print</value>
+  </data>
+  <data name="PrintChangesAfter" xml:space="preserve">
+    <value>Prepared output</value>
+  </data>
+  <data name="PrintChangesBefore" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="PrintChangesCompare" xml:space="preserve">
+    <value>Compare in the workspace</value>
+  </data>
+  <data name="PrintChangesCount" xml:space="preserve">
+    <value>changed blocks: {0}</value>
+  </data>
+  <data name="PrintChangesHelp" xml:space="preserve">
+    <value>Selecting a change shows its page. Enter or a double click opens its source in the EPUB.</value>
+  </data>
+  <data name="PrintChangesKind" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="PrintChangesLeftOut" xml:space="preserve">
+    <value>Left out of the print</value>
+  </data>
+  <data name="PrintChangesNone" xml:space="preserve">
+    <value>No block of the book was changed for the print. Typography and page settings show on the pages.</value>
+  </data>
+  <data name="PrintChangesOutputOnly" xml:space="preserve">
+    <value>Only in the print; the EPUB stays as it is</value>
+  </data>
+  <data name="PrintChangesPage" xml:space="preserve">
+    <value>p. {0}</value>
+  </data>
+  <data name="PrintChangesPartial" xml:space="preserve">
+    <value>The changes are listed once the whole print is prepared.</value>
+  </data>
+  <data name="PrintChangesRow" xml:space="preserve">
+    <value>{0}. Source: {1} Prepared output: {2}</value>
+  </data>
+  <data name="PrintChangesSpaces" xml:space="preserve">
+    <value>[nonbreaking spaces: {0}]</value>
+  </data>
+  <data name="PrintChangesStructure" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="PrintChangesStyle" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="PrintChangesSummary" xml:space="preserve">
+    <value>Blocks of the book changed for the print: {0}. The EPUB stays as it is.</value>
+  </data>
+  <data name="PrintChangesText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="PrintChangesTitle" xml:space="preserve">
+    <value>Preparation changes</value>
+  </data>
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2-up</value>
   </data>
@@ -555,9 +612,6 @@
   <data name="PrintCommandMetadataPage" xml:space="preserve">
     <value>Metadata page</value>
   </data>
-  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
-    <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
-  </data>
   <data name="PrintCommandNeedsPrinter" xml:space="preserve">
     <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
   </data>
@@ -923,6 +977,9 @@
   </data>
   <data name="PrintPreflightBlocking" xml:space="preserve">
     <value>Blocks the output: {0}</value>
+  </data>
+  <data name="PrintPreflightChanges" xml:space="preserve">
+    <value>Blocks of the book changed for the print: {0} (text {1}, structure {2}, style {3}).</value>
   </data>
   <data name="PrintPreflightClean" xml:space="preserve">
     <value>Nothing stands in the way of this print.</value>

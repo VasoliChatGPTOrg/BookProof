@@ -113,6 +113,13 @@ public sealed partial class PrintModelSuite
             Surface = PrintPreviewSurface.Sheets,
             Page = 2
         }, 3 ) is { Side: 3, Page: 2 }, "A blank side moved the page" );
+        // Issue #427 ("exact source/changed output anchors"): a change leads to its page on either surface. On the sheets the view
+        // keeps that page, where a step takes the first page of the side.
+        Assert.True( booklet.GoToPage( view, 6 ) is { Page: 6, Side: 1 }
+            && booklet.GoToPage( onSheets, 6 ) is { Page: 6, Side: 1, Unit: 1 }
+            && booklet.GoToPage( onSheets, 99 ) is { Page: 7, Side: 0 }
+            && PrintPreviewOf( 0 ).GoToPage( PrintPreviewView.Default, 3 ) == PrintPreviewView.Default,
+            "Going to a page of the book did not take that page and its side, or left the layout" );
         Assert.True( booklet.Sheets.Settings.Kind == PrintImpositionKind.Booklet
             && PrintSides( booklet.Sheets ) == sides, "Moving through the preview changed the sheets" );
         // A long book in signatures: every page is in exactly one spread and on a side, and stepping visits each page once.

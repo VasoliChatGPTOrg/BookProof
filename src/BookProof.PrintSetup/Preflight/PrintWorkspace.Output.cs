@@ -9,8 +9,9 @@ public sealed partial class PrintWorkspace
     private readonly LatestOperation _printOutput = new();
 
     /// <summary>
-    /// The print of the revision as it stands now: the one the preview shows when that is current, otherwise a new one laid
-    /// out in the background. Null when the work was replaced, the window closed or the print inputs changed meanwhile.
+    /// The print of the revision as it stands now: the one the preview shows when that is current, the one laid out last when
+    /// nothing changed since, otherwise a new one laid out in the background, which the preview then shows too. Null when the
+    /// work was replaced, the window closed or the print inputs changed meanwhile.
     /// </summary>
     private async Task<( PrintArtifacts Print, PrintProfile Profile )?> CurrentPrintAsync()
     {
@@ -32,6 +33,9 @@ public sealed partial class PrintWorkspace
             return null;
         }
 
+        if ( _laidOutPrint is { } laidOut && laidOut.Source == source )
+            return ( laidOut.Print, profile );
+
         PrintArtifacts? print = null;
         host.Report( PrintSetupText.PrintOutputPreparing );
         await _printOutput.RunAsync( async work =>
@@ -46,6 +50,7 @@ public sealed partial class PrintWorkspace
                 return;
             }
             print = rendered;
+            _laidOutPrint = ( source, rendered );
         } );
         return print is null ? null : ( print, profile );
     }
@@ -60,15 +65,22 @@ public sealed partial class PrintWorkspace
         }
 
         var surface = PrintPreview.View.Surface;
-        try
+        return await FromCurrentPrintAsync( ( print, profile ) =>
         {
-            if ( await CurrentPrintAsync() is not { } current || host.Closed )
-                return null;
             if ( surface == PrintPreview.View.Surface )
-                return PrintPreflightReport.Create( current.Print, current.Profile, surface );
+                return PrintPreflightReport.Create( print, profile, surface );
 
             host.Report( PrintSetupText.PrintOutputSourceChanged );
             return null;
+        } );
+    }
+
+    /// <summary>Reads something from the current print; null with the reason in the status when there is no print or it cannot be read.</summary>
+    private async Task<T?> FromCurrentPrintAsync<T>( Func<PrintArtifacts, PrintProfile, T?> read ) where T : class
+    {
+        try
+        {
+            return await CurrentPrintAsync() is { } current && !host.Closed ? read( current.Print, current.Profile ) : null;
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -106,9 +118,52 @@ public sealed partial class PrintWorkspace
                 }
 
                 break;
+            case PrintOutputCommand.Changes:
+                await InspectChangesAsync();
+                break;
             default:
                 throw new UnreachableException();
         }
+    }
+
+    /// <summary>Shows what preparing the current print changed in the book (#427), and lists it below the pages of the preview when the reader goes on there.</summary>
+    private async Task InspectChangesAsync()
+    {
+        if ( await FromCurrentPrintAsync( ( print, _ ) => print ) is not { } inspected || await host.InspectChangesAsync( inspected ) is not { } choice || host.Closed )
+            return;
+
+        await host.ShowPreviewAsync();
+        await PrintPreviewTask;
+        if ( host.Closed )
+            return;
+        PrintPreview.Change( ( view, _ ) => view with
+        {
+            Changes = true
+        } );
+        if ( choice.Selected is { } change )
+        {
+            PrintPreview.Changes.Select( change );
+        }
+
+        ReportView();
+    }
+
+    /// <summary>Opens the first block of a change in the Revision, as long as the print still shows the text the block was read from; a block that only the print has says so.</summary>
+    private void OpenChangeSource( PrintPreparationChange change )
+    {
+        if ( change.Before is not [ var block, .. ] )
+        {
+            host.Report( PrintSetupText.PrintChangesAdded );
+            return;
+        }
+
+        if ( PrintPreview.Stale || _printPreviewSource != PrintSourceStamp() )
+        {
+            host.Report( PrintSetupText.PrintOutputSourceChanged );
+            return;
+        }
+
+        host.OpenSource( block );
     }
 
     private async Task<string?> PickCurrentPrintPathAsync( PrintDestination destination )

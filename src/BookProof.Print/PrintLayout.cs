@@ -223,4 +223,7 @@ public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf )
 
     /// <summary>The creation date the PDF states, null where it states none; imposed sheets of the PDF state it too (#688).</summary>
     public DateTimeOffset? CreationDate { get; init; }
+
+    /// <summary>What preparing the printed copy changed in the content documents of the book, in reading order (#427).</summary>
+    public ImmutableArray<PrintPreparationChange> PreparationChanges { get; init; } = [];
 }

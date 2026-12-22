@@ -147,6 +147,63 @@
   <data name="PaperUseUntrimmed" xml:space="preserve">
     <value>Neobrezan tabak, koji se posle štampe seče na manji format.</value>
   </data>
+  <data name="PrintChangesAdded" xml:space="preserve">
+    <value>Dodato za štampu</value>
+  </data>
+  <data name="PrintChangesAfter" xml:space="preserve">
+    <value>Pripremljena štampa</value>
+  </data>
+  <data name="PrintChangesBefore" xml:space="preserve">
+    <value>Izvor</value>
+  </data>
+  <data name="PrintChangesCompare" xml:space="preserve">
+    <value>Uporedi u radnom prostoru</value>
+  </data>
+  <data name="PrintChangesCount" xml:space="preserve">
+    <value>izmenjenih blokova: {0}</value>
+  </data>
+  <data name="PrintChangesHelp" xml:space="preserve">
+    <value>Izbor izmene prikazuje njenu stranu. Enter ili dvostruki klik otvara njen izvor u EPUB-u.</value>
+  </data>
+  <data name="PrintChangesKind" xml:space="preserve">
+    <value>Izmena</value>
+  </data>
+  <data name="PrintChangesLeftOut" xml:space="preserve">
+    <value>Izostavljeno iz štampe</value>
+  </data>
+  <data name="PrintChangesNone" xml:space="preserve">
+    <value>Nijedan blok knjige nije izmenjen za štampu. Tipografija i podešavanja strane vide se na stranama.</value>
+  </data>
+  <data name="PrintChangesOutputOnly" xml:space="preserve">
+    <value>Samo u štampi; EPUB ostaje kakav jeste</value>
+  </data>
+  <data name="PrintChangesPage" xml:space="preserve">
+    <value>str. {0}</value>
+  </data>
+  <data name="PrintChangesPartial" xml:space="preserve">
+    <value>Izmene se navode kada se pripremi cela štampa.</value>
+  </data>
+  <data name="PrintChangesRow" xml:space="preserve">
+    <value>{0}. Izvor: {1} Pripremljena štampa: {2}</value>
+  </data>
+  <data name="PrintChangesSpaces" xml:space="preserve">
+    <value>[nerastavljivi razmaci: {0}]</value>
+  </data>
+  <data name="PrintChangesStructure" xml:space="preserve">
+    <value>Struktura</value>
+  </data>
+  <data name="PrintChangesStyle" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="PrintChangesSummary" xml:space="preserve">
+    <value>Blokovi knjige izmenjeni za štampu: {0}. EPUB ostaje kakav jeste.</value>
+  </data>
+  <data name="PrintChangesText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="PrintChangesTitle" xml:space="preserve">
+    <value>Izmene pripreme</value>
+  </data>
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2 na tabaku</value>
   </data>
@@ -555,9 +612,6 @@
   <data name="PrintCommandMetadataPage" xml:space="preserve">
     <value>Strana sa metapodacima</value>
   </data>
-  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
-    <value>„{0}“ još nije dostupno: štampa još ne primenjuje podešavanja pripreme i pravila transformacije, pa nema izmena pripreme koje bi se prikazale (GitHub prijava #{1}). Uređivači pravila za tekst, CSS i HTML prikazuju izmene svojih pravila pre primene.</value>
-  </data>
   <data name="PrintCommandNeedsPrinter" xml:space="preserve">
     <value>„{0}“ još nije dostupno: potrebno je slanje na štampač, koje još ne postoji (GitHub prijava #{1}). „Izvezi PDF“ upisuje istu štampu u datoteku.</value>
   </data>
@@ -923,6 +977,9 @@
   </data>
   <data name="PrintPreflightBlocking" xml:space="preserve">
     <value>Sprečava izlaz: {0}</value>
+  </data>
+  <data name="PrintPreflightChanges" xml:space="preserve">
+    <value>Blokovi knjige izmenjeni za štampu: {0} (tekst {1}, struktura {2}, stil {3}).</value>
   </data>
   <data name="PrintPreflightClean" xml:space="preserve">
     <value>Ništa ne stoji na putu ovoj štampi.</value>

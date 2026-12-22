@@ -36,7 +36,8 @@ public static class PrintEngine
             PageSources = [ .. pages.Select( page => page.TextRuns.Select( run => run.Source ).OfType<StructureAnchor>()
                 .Select( source => new PrintPosition( source.Path, source.Fragment ) ).Distinct().ToImmutableArray() ) ],
             FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
-            Stages = output.Stages
+            Stages = output.Stages,
+            PreparationChanges = output.PreparationChanges
         };
     }
 }

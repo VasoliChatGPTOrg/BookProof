@@ -12,8 +12,9 @@ namespace Vipl.BookProof.PrintSetup;
 /// <summary>
 /// The print preview (#446): the units of one print as thumbnails and, beside them, the group the view stands in, at the
 /// view's scale with its guides. Comparing (#591), the same group of the print it is compared with stands before it, at
-/// the same scale, and a frame marks the units that differ, there and among the thumbnails (#688). It shows the artifacts
-/// it is given and holds only the view; the profile, the book and the artifacts are never changed here. Page images are
+/// the same scale, and a frame marks the units that differ, there and among the thumbnails (#688). Below them it lists, where
+/// the view asks for it, what preparing the print changed in the book (#427); a change selected there leads to its page. It
+/// shows the artifacts it is given and holds only the view; the profile, the book and the artifacts are never changed here. Page images are
 /// rendered on workers from the same PDFs an output writes, again at a sharper resolution once the view is zoomed beyond
 /// the preview's own, and kept in bounded caches; an image that arrives for a print, a group or a resolution no longer
 /// shown is dropped.
@@ -66,6 +67,8 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     private readonly TextBlock _sheets = Text( "", StudioClasses.Muted );
     private readonly TextBlock _problems = Text( "", StudioClasses.PrintPreviewProblems );
     private readonly TextBlock _message = Text( "", StudioClasses.Muted );
+    private readonly TextBlock _changesHeading = Text( "", StudioClasses.Strong );
+    private readonly DockPanel _changesSection;
     private readonly List<Task> _loads = [];
     private PrintProfile? _profile;
     private int _generation;
@@ -117,15 +120,19 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             Classes = { StudioClasses.PrintPreviewStatus },
             Children = { _status, _sheets, _problems }
         };
+        _changesSection = ChangesSection();
+        SizeChanged += ( _, size ) => _changesSection.MaxHeight = size.NewSize.Height * StudioLayout.Number( "PrintChanges.Share" );
         var grid = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "PrintPreview.Columns" ),
-            RowDefinitions = new( "*,Auto" )
+            RowDefinitions = new( "*,Auto,Auto" )
         };
         Place( grid, _thumbnails, 0, 0 );
         Place( grid, _viewport, 0, 1 );
         Place( grid, _message, 0, 1 );
-        Place( grid, footer, 1, 0 );
+        Place( grid, _changesSection, 1, 0 );
+        Place( grid, footer, 2, 0 );
+        Grid.SetColumnSpan( _changesSection, 2 );
         Grid.SetColumnSpan( footer, 2 );
         Child = grid;
         ShowMessage( PrintSetupText.PrintPreviewPreparing );
@@ -175,6 +182,12 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     /// <summary>The captions over the two prints while comparing: before, then after.</summary>
     public IReadOnlyList<string> Captions => [ .. _halves.Select( half => half.Caption?.Text ).OfType<string>() ];
 
+    /// <summary>What preparing the shown print changed in the book, listed below its units while the view asks for it (#427).</summary>
+    public PrintChangesTable Changes { get; } = new();
+
+    /// <summary>What the list of changes is headed with, or null while it is not shown.</summary>
+    public string? ChangesHeading => _changesSection.IsVisible ? _changesHeading.Text : null;
+
     /// <summary>The resolution the images of the shown units are rendered at for the view's scale.</summary>
     public int StageDpi => _halves.FirstOrDefault( half => !half.Before )?.Dpi ?? _options.PreviewDpi;
 
@@ -190,6 +203,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     public event Action? ViewChanged;
 
     internal event Action<PrintPosition?>? PageRequested;
+
+    /// <summary>The reader asked for the source of a change that is listed below the units.</summary>
+    internal event Action<PrintPreparationChange>? SourceRequested;
 
     /// <summary>
     /// Shows a print, and the print it is compared with or why there is none. The view keeps its arrangement, surface,
@@ -221,6 +237,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         _showing = true;
         _thumbnails.ItemsSource = null;
         _showing = false;
+        ShowChanges();
         _status.Text = "";
         Say( _sheets, [] );
         Say( _problems, [] );
@@ -251,12 +268,14 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             return;
 
         var relaid = changed.Surface != View.Surface || changed.Compare != View.Compare;
-        var rescaled = changed with
+        var sameUnits = changed with
         {
             Zoom = View.Zoom,
-            ZoomPercent = View.ZoomPercent
+            ZoomPercent = View.ZoomPercent,
+            Changes = View.Changes
         } == View;
         var moved = changed.Page != View.Page;
+        var listed = changed.Changes != View.Changes;
         View = changed;
         if ( moved && View.Surface == PrintPreviewSurface.Pages )
         {
@@ -268,9 +287,16 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             return;
         }
 
-        if ( rescaled && _halves.Count > 0 )
+        if ( sameUnits && _halves.Count > 0 )
         {
-            // Only the scale changed: the shown units keep their images until sharper ones arrive.
+            // Only the scale changed, or the list below: the shown units keep their images until sharper ones arrive.
+            ShowChanges();
+            if ( listed )
+            {
+                // The list takes room from the units, and the status names the scale they then fit at.
+                UpdateLayout();
+            }
+
             ScaleStage();
             ViewChanged?.Invoke();
             return;
@@ -338,8 +364,54 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             _showing = false;
         }
 
+        ShowChanges();
         ShowStatus();
         ViewChanged?.Invoke();
+    }
+
+    /// <summary>The list of changes under its heading, with a button that hides it as its ribbon command does.</summary>
+    private DockPanel ChangesSection()
+    {
+        Changes.ChangeSelected += change =>
+        {
+            if ( Artifacts?.PageFor( change.Place ) is { } page )
+            {
+                Change( ( view, plan ) => plan.GoToPage( view, page ) );
+            }
+        };
+        Changes.ChangeOpened += change => SourceRequested?.Invoke( change );
+        var close = PrintSettingsPanel.IconButton( "close", ControlsText.CloseDialog );
+        close.Click += ( _, _ ) => Change( ( view, _ ) => view with
+        {
+            Changes = false
+        } );
+        var note = ChromeText( PrintSetupText.PrintChangesOutputOnly, StudioClasses.Muted );
+        var heading = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*,Auto" ),
+            ColumnSpacing = StudioLayout.Number( "PrintChanges.ColumnGap" )
+        };
+        Place( heading, _changesHeading, 0, 0 );
+        Place( heading, note, 0, 1 );
+        Place( heading, close, 0, 2 );
+        return new()
+        {
+            Name = "PrintChanges",
+            IsVisible = false,
+            Children = { Docked( heading, Dock.Top ), Changes }
+        };
+    }
+
+    /// <summary>Lists what preparing the shown print changed, while the view asks for it and there is a print.</summary>
+    private void ShowChanges()
+    {
+        _changesSection.IsVisible = View.Changes && Artifacts is not null;
+        if ( !_changesSection.IsVisible )
+            return;
+        Changes.Show( Artifacts!, PartialPreview );
+        _changesHeading.Text = PartialPreview
+            ? PrintSetupText.PrintChangesTitle
+            : ControlsText.Format( ControlsText.TwoPartDetail, PrintSetupText.PrintChangesTitle, Artifacts!.PreparationChanges.Length );
     }
 
     private void ClearStage()
@@ -591,7 +663,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         var scale = ControlsText.Format( PrintSetupText.PrintPreviewScale, ShownPercent );
         _status.Text = string.Join( " · ", new[]
         {
-            place, scale, ComparisonStatus(), Stale ? PrintSetupText.PrintPreviewUpdating : null
+            place, scale, ComparisonStatus(), ChangesStatus( artifacts ), Stale ? PrintSetupText.PrintPreviewUpdating : null
         }.OfType<string>() );
         Say( _sheets, View.Surface == PrintPreviewSurface.Sheets ? PrintProblemText.SheetFacts( artifacts ) : [] );
 
@@ -648,6 +720,10 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         var all = pages.Same ? PrintSetupText.PrintCompareSame : ControlsText.Format( PrintSetupText.PrintCompareDiffers, pages.ChangedPages.Length, Math.Max( pages.BeforePageCount, pages.AfterPageCount ) );
         return string.Join( " · ", all, ShownUnits.Any( unit => unit.Differs ) ? PrintSetupText.PrintCompareShownDiffer : PrintSetupText.PrintCompareShownSame );
     }
+
+    /// <summary>How many blocks of the book preparing the print changed, whether or not they are listed; null where it changed none.</summary>
+    private static string? ChangesStatus( PrintArtifacts artifacts ) =>
+        artifacts.PreparationChanges.IsEmpty ? null : ControlsText.Format( PrintSetupText.PrintChangesCount, artifacts.PreparationChanges.Length );
 
     /// <summary>Whether a unit of one of the compared prints holds a page that the other print has otherwise or not at all; false while the view does not compare.</summary>
     private bool Differs( PrintArtifacts artifacts, int unit ) => Comparing

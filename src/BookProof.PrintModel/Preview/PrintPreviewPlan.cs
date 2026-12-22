@@ -110,6 +110,18 @@ public sealed class PrintPreviewPlan
         };
     }
 
+    /// <summary>The view standing on a page of the book on either surface: on the page itself, or on the side that carries it.</summary>
+    public PrintPreviewView GoToPage( PrintPreviewView view, int page )
+    {
+        ArgumentNullException.ThrowIfNull( view );
+        page = Math.Clamp( page, 0, Math.Max( PageCount - 1, 0 ) );
+        return Normalize( view with
+        {
+            Page = page,
+            Side = SideOf( page )
+        } );
+    }
+
     /// <summary>The side that carries a page, in printing order, or -1 where the sheets cannot be printed and carry none.</summary>
     public int SideOf( int page )
     {

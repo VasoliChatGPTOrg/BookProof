@@ -72,6 +72,9 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     /// <summary>The stages of the conversion where <c>debugStages</c> kept them (#596); null otherwise.</summary>
     public PrintStages? Stages { get; init; }
 
+    /// <summary>What preparing the printed copy changed in the content documents, in reading order (#427); the book itself stays as it is.</summary>
+    public ImmutableArray<PrintPreparationChange> PreparationChanges { get; init; } = [];
+
     public long PageWidthMicrometers => ( long ) Math.Round( PageWidthPoints * MicrometersPerPoint );
 
     public long PageHeightMicrometers => ( long ) Math.Round( PageHeightPoints * MicrometersPerPoint );

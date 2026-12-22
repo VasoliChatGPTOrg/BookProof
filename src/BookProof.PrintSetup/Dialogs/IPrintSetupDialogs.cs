@@ -7,6 +7,9 @@ public interface IPrintSetupDialogs<in TOwner> : IDialogPresenter<TOwner>
     async Task<PrintPreflightChoice> PrintPreflightAsync( TOwner owner, PrintPreflightReport report ) =>
         await ShowAsync<PrintPreflightChoice?>( owner, new PrintPreflightDialog( report ) ) ?? new( PrintPreflightAction.Close );
 
+    /// <summary>Shows what preparing a print changed (#427); null when it is closed without going on beside the pages.</summary>
+    Task<PrintChangesChoice?> PrintChangesAsync( TOwner owner, PrintArtifacts print ) => ShowAsync<PrintChangesChoice?>( owner, new PrintChangesDialog( print ) );
+
     /// <summary>Shows the paper catalog (#415); null when it is cancelled.</summary>
     Task<PaperChoice?> PaperCatalogAsync( TOwner owner, PaperCatalogRequest request ) => ShowAsync<PaperChoice?>( owner, new PaperCatalogDialog( request ) );
 }
