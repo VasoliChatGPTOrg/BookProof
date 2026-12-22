@@ -27,6 +27,9 @@ public interface IContentCommandHost
     Task<bool> OpenAsync( Uri address );
 }
 
-/// <summary>The source snapshot and dialog lifetime the shell hands to a content command.</summary>
-public sealed record ContentCommandInvocation( IContentCommandHost Host, string Source, int Anchor, int Active, LatestOperation.Ticket Work,
-    Func<bool> SourceIsCurrent, Action<string> PublishStatus );
+/// <summary>
+/// The source snapshot and dialog lifetime the shell hands to a content command. The source is no longer the current one
+/// after it changed, after another document became active and after a newer command started.
+/// </summary>
+public sealed record ContentCommandInvocation( IContentCommandHost Host, string Source, int Anchor, int Active, Func<bool> SourceIsCurrent,
+    Action<string> PublishStatus, CancellationToken Cancellation );

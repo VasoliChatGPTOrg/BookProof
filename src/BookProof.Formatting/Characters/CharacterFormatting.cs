@@ -65,62 +65,54 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
 
     public static CharacterTarget Target( ContentSelection input ) => new( input.Source.Buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
 
-    private async Task ToggleAsync( string command, InlineFormat format )
+    private Task ToggleAsync( string command, InlineFormat format ) => host.ContentEdits.RunAsync( command,
+        edit =>
     {
-        if ( host.ContentEdits.Capture( command ) is not { } input )
-            return;
         var script = format switch
         {
             InlineFormat.Superscript => HtmlTags.Superscript,
             InlineFormat.Subscript => HtmlTags.Subscript,
             _ => null
         };
-        if ( script is not null && !host.Session.Project.Profile.AllowedElements.Contains( script ) )
+        if ( script is not null && !edit.Profile.AllowedElements.Contains( script ) )
         {
             throw new InvalidDataException( ValidationErrors.ProfileDisallowsInlineFormatting );
         }
 
-        await host.ContentEdits.TransformAsync( input, ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
-    }
+        return edit.TransformAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
+    } );
 
-    private Task ClearAsync() => host.ContentEdits.Capture( InlineFormattingCommands.Clear ) is { } input
-        ? host.ContentEdits.TransformAsync( input, SourceInlineFormatting.Clear, FormattingText.InlineFormattingCleared )
-        : Task.CompletedTask;
+    private Task ClearAsync() => host.ContentEdits.RunAsync( InlineFormattingCommands.Clear,
+        edit => edit.TransformAsync( SourceInlineFormatting.Clear, FormattingText.InlineFormattingCleared ) );
 
-    private Task CopyAsync() => host.ContentEdits.RunDialogAsync( InlineFormattingCommands.Copy,
-        async ( context, work ) =>
+    private Task CopyAsync() => host.ContentEdits.RunAsync( InlineFormattingCommands.Copy,
+        async edit =>
     {
-        var formats = await SourceContentEdits.DescribeAsync( context.Selection, work, SourceInlineFormatting.Capture );
-        if ( !work.IsCurrent || !host.Selections.IsCurrent( context.Selection ) )
+        var formats = await edit.DescribeAsync( SourceInlineFormatting.Capture );
+        if ( !edit.KeepsText )
             return;
         _copied = formats;
-        host.ShowStatus( FormattingText.InlineFormattingCopied );
+        edit.Report( FormattingText.InlineFormattingCopied );
         host.UpdateContentCommands();
     } );
 
-    private async Task ApplyCopiedAsync()
-    {
-        if ( host.ContentEdits.Capture( InlineFormattingCommands.Apply ) is not { } input || _copied is not { } formats )
-            return;
-        var profile = host.Session.Project.Profile;
-        var version = host.Session.ChangeVersion;
-        await host.ContentEdits.TransformAsync( input,
-            ( source, anchor, active, ct ) => ProfileFormatting.Paint( source, anchor, active, formats, profile, ct ),
-            FormattingText.CopiedFormattingApplied,
-            () => host.Session.ChangeVersion == version );
-    }
+    private Task ApplyCopiedAsync() => host.ContentEdits.RunAsync( InlineFormattingCommands.Apply,
+        edit => _copied is { } formats
+            ? edit.TransformAsync( ( source, anchor, active, ct ) => ProfileFormatting.Paint( source, anchor, active, formats, edit.Profile, ct ), FormattingText.CopiedFormattingApplied )
+            : Task.CompletedTask );
 
     /// <summary>
     /// Gives the selected text a CSS value through the isolated direct-formatting stylesheet. Pending drafts commit with the change
     /// as one undoable transaction, and the selection keeps covering the same text.
     /// </summary>
-    public Task ApplyAsync( string command, string property, string value ) => host.ContentEdits.RunDialogAsync( command,
-        async ( context, work ) =>
+    public Task ApplyAsync( string command, string property, string value ) => host.ContentEdits.RunAsync( command, edit => ApplyAsync( edit, property, value ) );
+
+    private async Task ApplyAsync( IContentEdit edit, string property, string value )
     {
         SourceStructureResult result;
         try
         {
-            result = await host.Session.ApplyCharacterStyleAsync( Target( context.Selection ), property, value, work.Token );
+            result = await edit.Session.ApplyCharacterStyleAsync( new( edit.Buffer.Path, edit.Text, edit.Anchor, edit.Active ), property, value, edit.Cancellation );
         }
         catch ( Exception error ) when ( host.IsExpected( error ) )
         {
@@ -128,18 +120,18 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
             return;
         }
 
-        await host.ContentEdits.ShowTransactionAsync( context.Selection, result, FormattingText.CharacterFormattingApplied );
-    } );
+        await edit.ShowAsync( result, FormattingText.CharacterFormattingApplied );
+    }
 
     /// <summary>Applies a picked text color or highlight if the selection it was picked for is still the current one.</summary>
-    private async Task ApplyPickedColorAsync( string command )
+    private Task ApplyPickedColorAsync( string command ) => host.ContentEdits.RunAsync( command,
+        async edit =>
     {
-        var target = host.Selections.Capture();
-        if ( await host.PickColorAsync() is { } color && host.ContentEdits.IsCurrent( target ) )
+        if ( await host.PickColorAsync() is { } color && edit.IsCurrent )
         {
-            await ApplyAsync( command, command == CustomHighlight ? CssProperties.BackgroundColor : CssProperties.Color, color );
+            await ApplyAsync( edit, command == CustomHighlight ? CssProperties.BackgroundColor : CssProperties.Color, color );
         }
-    }
+    } );
 
     /// <summary>Marks the script buttons whose format covers the selected text and names a format that covers only a part of it.</summary>
     public void ShowScripts()

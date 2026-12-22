@@ -18,13 +18,12 @@ public sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library, I
 
     public Task ExecuteAsync( ContentCommandInvocation invocation )
     {
-        var work = invocation.Work;
         DictionaryLookupHost host = new(
-            () => work.IsCurrent && invocation.SourceIsCurrent(),
+            invocation.SourceIsCurrent,
             request => dialogs.DictionaryLookupAsync( invocation.Host, request ),
             () => invocation.Host.PickAsync( DictionaryUiText.DictionaryLookupImportTitle, [ .. Library.FilePatterns ] ),
             invocation.Host.OpenAsync,
             invocation.PublishStatus );
-        return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, TypographyText.LanguageAt, work.Token );
+        return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, TypographyText.LanguageAt, invocation.Cancellation );
     }
 }

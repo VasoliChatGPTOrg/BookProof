@@ -1,26 +1,7 @@
 namespace Vipl.BookProof.References;
 
-/// <summary>The selection a citation or bibliography dialog was opened for, and the edit that returns to it.</summary>
-public interface ICitationSelection
-{
-    Book Book { get; }
-    CitationSourceRange Range { get; }
-
-    /// <summary>The same place inside the text of its paragraph, where a new citation is inserted.</summary>
-    CitationSourceRange TextRange { get; }
-
-    /// <summary>Whether the selection, its document and the project are still those the dialog was opened for.</summary>
-    bool IsCurrent { get; }
-
-    /// <summary>Shows and reports what a finished transaction changed at the selection.</summary>
-    Task ShowAsync( SourceStructureResult change, string message );
-
-    /// <summary>Edits the draft at the selection as one Undo step and reports it, unless either changed meanwhile.</summary>
-    Task EditAsync( Func<string, int, int, CancellationToken, SourceStructureResult> edit, string message, Func<bool> current );
-}
-
 /// <summary>What the commands of the bibliographic library and the citations need from their workspace.</summary>
-public interface ICitationCommandHost<out TOwner> : IReferenceCommandHost<TOwner>
+public interface ICitationCommandHost<out TOwner> : IReferenceCommandHost<TOwner>, IContentEditHost
 {
     /// <summary>Whether a file is being written, during which the project must not change.</summary>
     bool Writing { get; }
@@ -29,9 +10,6 @@ public interface ICitationCommandHost<out TOwner> : IReferenceCommandHost<TOwner
 
     /// <summary>Runs a command that may change the source, replacing the one before it.</summary>
     Task RunAsync( Func<LatestOperation.Ticket, Task> workflow );
-
-    /// <summary>Runs such a command for the present selection of the revision, unless the command is refused.</summary>
-    Task RunAtSelectionAsync( string command, Func<ICitationSelection, LatestOperation.Ticket, Task> workflow );
 
     Task RefreshAfterDraftEditAsync();
 
@@ -48,7 +26,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
 {
     public Task ImportAsync() => host.RunAsync( async work =>
     {
-        ReferenceImportWorkflow import = new( () => host.Writing ? null : Current( work ), device );
+        ReferenceImportWorkflow import = new( () => host.Writing ? null : Current( work.Token ), device );
         var result = await import.RunAsync( patterns => host.PickLibraryAsync( dialogs.ImportTitle, [ .. patterns ] ),
             host.ReadLibraryAsync,
             ( name, plan ) => dialogs.ImportReferencesAsync( host.Owner, name, plan.Local, plan.Project ),
@@ -63,33 +41,37 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
     } );
 
     public Task AddAsync() => RunAtSelectionAsync( ReferenceCommandBindings.Add,
-        ( workflow, selection, ct ) => workflow.InsertAsync( selection.TextRange, context => dialogs.CitationInsertAsync( host.Owner, context ), ct ) );
+        ( workflow, edit ) =>
+    {
+        var ( anchor, active ) = edit.ReadInsertion();
+        return workflow.InsertAsync( new( edit.Buffer, edit.Text, anchor, active ), context => dialogs.CitationInsertAsync( host.Owner, context ), edit.Cancellation );
+    } );
 
     public Task LinkAsync() => RunAtSelectionAsync( ReferenceCommandBindings.Link,
-        ( workflow, selection, ct ) => workflow.LinkAsync( selection.Range, ( link, records ) => dialogs.CitationLinkAsync( host.Owner, link, records ), ct ) );
+        ( workflow, edit ) => workflow.LinkAsync( Range( edit ), ( link, records ) => dialogs.CitationLinkAsync( host.Owner, link, records ), edit.Cancellation ) );
 
     public Task EditAsync() => RunAtSelectionAsync( ReferenceCommandBindings.Edit,
-        ( workflow, selection, ct ) => workflow.EditAsync( selection.Range, ( occurrence, records ) => dialogs.CitationEditAsync( host.Owner, occurrence, records ), ct ) );
+        ( workflow, edit ) => workflow.EditAsync( Range( edit ), ( occurrence, records ) => dialogs.CitationEditAsync( host.Owner, occurrence, records ), edit.Cancellation ) );
 
-    private Task RunAtSelectionAsync( string command, Func<CitationEditWorkflow, ICitationSelection, CancellationToken, Task<CitationEditResult?>> edit ) =>
-        host.RunAtSelectionAsync( command,
-            async ( selection, work ) =>
+    private static CitationSourceRange Range( IContentEdit edit ) => new( edit.Buffer, edit.Text, edit.Anchor, edit.Active );
+
+    private Task RunAtSelectionAsync( string command, Func<CitationEditWorkflow, IContentEdit, Task<CitationEditResult?>> change ) => host.RunAtSelectionAsync( command,
+        async edit =>
+    {
+        var result = await change( new( () => edit.IsCurrent ? edit.Session : null ), edit );
+        if ( result?.Source is { } source )
         {
-            CitationEditWorkflow workflow = new( () => work.IsCurrent && selection.IsCurrent ? host.Session : null );
-            var result = await edit( workflow, selection, work.Token );
-            if ( result?.Source is { } source )
-            {
-                await selection.ShowAsync( source, result.Message );
-                return;
-            }
-            Report( result );
-        } );
+            await edit.ShowAsync( source, result.Message );
+            return;
+        }
+        Report( result );
+    } );
 
     public Task UnlinkAsync() => host.RunAsync( async work =>
     {
         if ( host.CommandRefused( ReferenceCommandBindings.Unlink ) )
             return;
-        CitationEditWorkflow workflow = new( () => host.Writing ? null : Current( work ) );
+        CitationEditWorkflow workflow = new( () => host.Writing ? null : Current( work.Token ) );
         Report( await workflow.UnlinkAsync( host.Selection( editable: true ),
             ( scopes, initial ) => dialogs.UnlinkCitationsAsync( host.Owner, scopes, initial ),
             work.Token ) );
@@ -113,7 +95,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
     /// </summary>
     public Task ChooseStyleAsync() => host.RunAsync( async work =>
     {
-        CitationSettingsWorkflow settings = new( () => Current( work ) );
+        CitationSettingsWorkflow settings = new( () => Current( work.Token ) );
         if ( await settings.ChooseStyleAsync( options => dialogs.CitationStyleAsync( host.Owner, options ), work.Token ) is { } message )
         {
             host.Report( message );
@@ -132,17 +114,13 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
     /// that changed while the dialog was open leaves the draft as it is.
     /// </summary>
     private Task InsertBibliographyAtCaretAsync() => host.RunAtSelectionAsync( ReferenceCommandBindings.Bibliography,
-        async ( selection, work ) =>
+        async edit =>
     {
-        if ( await RunBibliographyAsync( work, new( selection.Range.Buffer.Path, Unchanged ) ) is not { } bibliography )
+        if ( await RunBibliographyAsync( new( edit.Buffer.Path, () => edit.IsCurrent ), edit.Cancellation ) is not { } bibliography )
             return;
 
-        await selection.EditAsync( ( source, anchor, active, ct ) => BibliographyGeneration.Insert( selection.Book, source, anchor, active, bibliography, ct ),
-            ReferenceUiText.Format( ReferenceUiText.BibliographyInserted, bibliography.Entries.Length ),
-            Unchanged );
-        return;
-
-        bool Unchanged() => work.IsCurrent && selection.IsCurrent;
+        await edit.TransformAsync( ( source, anchor, active, ct ) => BibliographyGeneration.Insert( edit.Book, source, anchor, active, bibliography, ct ),
+            ReferenceUiText.Format( ReferenceUiText.BibliographyInserted, bibliography.Entries.Length ) );
     } );
 
     /// <summary>
@@ -153,14 +131,14 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
     {
         if ( host.CommandRefused( ReferenceCommandBindings.Bibliography ) )
             return;
-        await RunBibliographyAsync( work, null );
+        await RunBibliographyAsync( null, work.Token );
     } );
 
-    private async Task<GeneratedBibliography?> RunBibliographyAsync( LatestOperation.Ticket work, BibliographyCaret? caret )
+    private async Task<GeneratedBibliography?> RunBibliographyAsync( BibliographyCaret? caret, CancellationToken ct )
     {
-        BibliographyWorkflow workflow = new( () => Current( work ),
+        BibliographyWorkflow workflow = new( () => Current( ct ),
             preview => dialogs.BibliographyHeadingAsync( host.Owner, preview.Bibliography, preview.Introduction, preview.CitationCount ) );
-        var result = await workflow.RunAsync( caret, work.Token );
+        var result = await workflow.RunAsync( caret, ct );
         if ( result.Placed )
         {
             // Refresh retires the source edit itself (#639). Its committed revision still owns the status.
@@ -181,7 +159,7 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
     /// <summary>Saves the bibliography options (#392, #393) as one library Undo step that preserves pending drafts.</summary>
     public Task EditBibliographySettingsAsync() => host.RunAsync( async work =>
     {
-        CitationSettingsWorkflow settings = new( () => Current( work ) );
+        CitationSettingsWorkflow settings = new( () => Current( work.Token ) );
         var message = await settings.EditBibliographyAsync(
             ( saved, style, records ) => dialogs.BibliographySettingsAsync( host.Owner, saved, style, records ), work.Token );
         if ( message is null )
@@ -214,5 +192,5 @@ public sealed class CitationCommands<TOwner>( ICitationCommandHost<TOwner> host,
     } );
 
     /// <summary>The session while the command that asked is the latest one and its workspace is open.</summary>
-    private EditingSession? Current( LatestOperation.Ticket work ) => work.IsCurrent && !host.Closed ? host.Session : null;
+    private EditingSession? Current( CancellationToken command ) => command.IsCancellationRequested || host.Closed ? null : host.Session;
 }

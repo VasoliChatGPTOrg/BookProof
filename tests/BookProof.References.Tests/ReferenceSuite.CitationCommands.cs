@@ -46,7 +46,8 @@ public sealed partial class ReferenceSuite
         CitationCommands<object> commands = new( workspace, new ScriptedDialogs( _ => answer ), new( new LocalStore() ) );
         Select( printed );
         await commands.LinkAsync();
-        Assert.Equal( [ "show " + printed, Reported( ReferenceUiText.CitationLinked, printed, 1 ) ], workspace.Shown() );
+        Assert.Equal( [ Reported( ReferenceUiText.CitationLinked, printed, 1 ) ], workspace.Shown() );
+        Assert.Equal( printed, buffer.Draft[ workspace.Selected!.Anchor .. workspace.Selected.Active ] );
 
         Select( printed );
         await commands.EditAsync();
@@ -59,10 +60,7 @@ public sealed partial class ReferenceSuite
 
         var text = buffer.Draft.IndexOf( "New", StringComparison.Ordinal ) + "New".Length;
         var paragraph = buffer.Draft.LastIndexOf( "<p", text, StringComparison.Ordinal );
-        workspace.Selected = new( workspace, new( buffer, buffer.Draft, paragraph, paragraph ) )
-        {
-            TextRange = new( buffer, buffer.Draft, text, text )
-        };
+        workspace.Select( buffer.Path, paragraph, paragraph ).Insertion = text;
         answer = new CitationInsertChoice( [ new( RecordKeys( session )[ 1 ] ) ], CitationPlacement.AtCaret );
         await commands.AddAsync();
         var inserted = Assert.Single( session.Project.Citations.Occurrences ).Anchor;
@@ -73,7 +71,7 @@ public sealed partial class ReferenceSuite
         void Select( string selected )
         {
             var start = buffer.Draft.IndexOf( selected, StringComparison.Ordinal );
-            workspace.Selected = new( workspace, new( buffer, buffer.Draft, start, start + selected.Length ) );
+            workspace.Select( buffer.Path, start, start + selected.Length );
         }
     }
 
@@ -96,11 +94,11 @@ public sealed partial class ReferenceSuite
         Assert.Equal( ( source, version ), ( buffer.Draft, session.ChangeVersion ) );
         return;
 
-        void Select() => workspace.Selected = new( workspace, new( buffer, source, start, start + "(Žić 2024)".Length ) );
+        void Select() => workspace.Select( buffer.Path, start, start + "(Žić 2024)".Length );
 
         object Outlive( object shown )
         {
-            workspace.Selected!.IsCurrent = false;
+            workspace.Selected!.Stays = false;
             return shown is GeneratedBibliography ? "Izvori" : new CitationItem[] { new( ZicRecord ) };
         }
     }
@@ -113,7 +111,7 @@ public sealed partial class ReferenceSuite
         var buffer = session.Open( BookSide.Revision, "a.xhtml" );
         var caret = buffer.Draft.IndexOf( "Drugo", StringComparison.Ordinal );
         CommandWorkspace workspace = new( session );
-        workspace.Selected = new( workspace, new( buffer, buffer.Draft, caret, caret ) );
+        workspace.Select( buffer.Path, caret, caret );
         CitationCommands<object> commands = new( workspace, new ScriptedDialogs( _ => "Izvori" ), new( new LocalStore() ) );
         await commands.InsertBibliographyAsync();
         Assert.Equal( [ Reported( ReferenceUiText.BibliographyInserted, 2 ) ], workspace.Shown() );
@@ -209,7 +207,7 @@ public sealed partial class ReferenceSuite
         var buffer = session.Open( BookSide.Revision, "a.xhtml" );
         var version = session.ChangeVersion;
         CommandWorkspace workspace = new( session );
-        workspace.Selected = new( workspace, new( buffer, buffer.Draft, 0, 0 ) );
+        workspace.Select( buffer.Path, 0, 0 );
         workspace.RefusedCommands.UnionWith( [ "add-citation", "link-citation", "edit-citation", "unlink-citations", "insert-bibliography", "refresh-citations" ] );
         CitationCommands<object> commands = new( workspace, ScriptedDialogs.None, new( new LocalStore() ) );
         foreach ( var command in new[]
