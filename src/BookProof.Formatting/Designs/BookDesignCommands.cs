@@ -69,5 +69,5 @@ public sealed class BookDesignCommands( BookDesignWorkflows workflows, IBookDesi
 
     private string? OriginalUnavailable() => Unavailable( book => BookDesignOrigin.IsAvailable( book ) ? null : FormattingText.TheBookHasNoOriginalDesign );
 
-    private string? Unavailable( Func<Book, string?> refusal ) => host.Session.Project.After is { } book ? refusal( book ) : host.RevisionRequired;
+    private string? Unavailable( Func<Book, string?> refusal ) => host.Session.Project.After is { } book ? refusal( book ) : ControlsText.OpenARevisionEPUBFirst;
 }

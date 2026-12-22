@@ -672,4 +672,25 @@
   <data name="AutomationNotImported" xml:space="preserve">
     <value>{0} nije uvezen: {1}</value>
   </data>
+  <data name="RibbonAutomation" xml:space="preserve">
+    <value>Automatizacija</value>
+  </data>
+  <data name="RibbonAutomationPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="RibbonAutomationRun" xml:space="preserve">
+    <value>Pokretanje</value>
+  </data>
+  <data name="AutomationPlanEmpty" xml:space="preserve">
+    <value>Plan automatizacije još nema faza.</value>
+  </data>
+  <data name="AutomationDryRunRunning" xml:space="preserve">
+    <value>Probno pokretanje plana je u toku.</value>
+  </data>
+  <data name="AutomationDryRunFirst" xml:space="preserve">
+    <value>Prvo probno pokrenite plan.</value>
+  </data>
+  <data name="AutomationNoStageChosen" xml:space="preserve">
+    <value>Izaberite bar jednu fazu koja je pokrenuta.</value>
+  </data>
 </root>

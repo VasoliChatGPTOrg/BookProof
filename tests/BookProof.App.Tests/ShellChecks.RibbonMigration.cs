@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Automation.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Rendering;
@@ -25,19 +26,19 @@ public sealed partial class ShellChecks
             Execute( studio, "workspace-automation" );
             var active = ( TabItem ) studio.Ribbon.SelectedItem!;
             ResizeStudio( studio, 480 );
-            Assert.True( Equals( active.Header, UiText.RibbonAutomation ) && active.IsEffectivelyVisible );
+            Assert.True( Equals( active.Header, AutomationText.RibbonAutomation ) && active.IsEffectivelyVisible );
             if ( App.DrawsWindowChrome )
             {
                 var close = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.WindowClose );
                 var right = close.TranslatePoint( default, studio )!.Value.X + close.Bounds.Width;
                 Assert.True( close is { IsEffectivelyVisible: true, Bounds.Width: > 0 } && right <= studio.Bounds.Width,
                     $"Close extends to {right} at {studio.Bounds.Width} DIP in {language}" );
-                var caption = active.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Text == UiText.RibbonAutomation );
-                Assert.True( ToolTip.GetTip( caption ) as string == UiText.RibbonAutomation );
+                var caption = active.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Text == AutomationText.RibbonAutomation );
+                Assert.True( ToolTip.GetTip( caption ) as string == AutomationText.RibbonAutomation );
             }
             SaveCapture( studio, $"automation-{language}.png" );
             ResizeStudio( studio, 1440 );
-            Assert.True( ReferenceEquals( active, studio.Ribbon.SelectedItem ) && double.IsPositiveInfinity( active.MaxWidth ) && Equals( active.Header, UiText.RibbonAutomation ) );
+            Assert.True( ReferenceEquals( active, studio.Ribbon.SelectedItem ) && double.IsPositiveInfinity( active.MaxWidth ) && Equals( active.Header, AutomationText.RibbonAutomation ) );
             studio.CloseTestSession();
         }
     } );
@@ -93,7 +94,7 @@ public sealed partial class ShellChecks
             ResizeStudio( studio, width );
             Assert.True( Math.Abs( studio.Ribbon.Bounds.Height - 108 ) < 1, $"Header and ribbon height at {width}: {studio.Ribbon.Bounds.Height}" );
             Assert.True( strip.Children.All( group => group.Bounds.X >= 0 && group.Bounds.Right <= strip.Bounds.Width + 1 ), $"A ribbon group exceeds {width} DIP" );
-            var clipboard = OpenRibbonGroup( tab, UiText.Clipboard );
+            var clipboard = OpenRibbonGroup( tab, EditWorkspaceText.Clipboard );
             Assert.Contains( clipboard.GetVisualDescendants().OfType<SplitButton>(), button => Equals( button.Tag, "paste" ) );
         }
     }
@@ -133,7 +134,7 @@ public sealed partial class ShellChecks
 
     // #647 and #432. A feature supplies a workspace without writing the person's library or extending WorkspaceKind.
     [ AvaloniaFact( DisplayName = "An installed workspace template opens by exact ID without an import" ) ]
-    public void InstalledWorkspaceTemplateOpensByExactIDWithoutImport()
+    public void InstalledWorkspaceTemplateOpensByExactIdWithoutImport()
     {
         CustomWorkspace template = new( "proof-desk", "Proof desk", WorkspaceKind.Edit, [ StudioRibbonTab.Proofing, StudioRibbonTab.View ],
             [], nameof( StudioRibbonTab.Proofing ), [], EditingArrangement.Editing, WorkspaceLayoutKind.Edit, null );
@@ -219,14 +220,14 @@ public sealed partial class ShellChecks
             services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, () =>
                 new( ShellText.View, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
             services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, () =>
-                new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
+                new( ShellText.Workspace, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
         } );
         var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
         var strip = ( RibbonStrip ) tab.Content!;
         var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
-        Assert.True( labels.SequenceEqual( [ NavigationText.RibbonNotes, UiText.Workspace, ShellText.View, UiText.RibbonCitations ] ) );
+        Assert.True( labels.SequenceEqual( [ NavigationText.RibbonNotes, ShellText.Workspace, ShellText.View, RibbonText.RibbonCitations ] ) );
         // The portable declaration has no control references. Exercise the button rendered in its actual group.
-        var content = OpenRibbonGroup( tab, UiText.Workspace );
+        var content = OpenRibbonGroup( tab, ShellText.Workspace );
         var action = content.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "maximize-editor" ) );
         Assert.Contains( action, studio.Commands[ "maximize-editor" ] );
         Assert.False( studio.EditorMaximized );
@@ -244,12 +245,12 @@ public sealed partial class ShellChecks
     {
         const StudioRibbonTab tab = StudioRibbonTab.Typesetting;
         var studio = OpenComposedStudio( services => services.AddRibbonGroup( tab, "styles", 15, () =>
-            new( UiText.Workspace, 1, new RibbonButton( "panel-styles", ShellText.View, "panels", RibbonCommandSize.Small ) ) ) );
+            new( ShellText.Workspace, 1, new RibbonButton( "panel-styles", ShellText.View, "panels", RibbonCommandSize.Small ) ) ) );
         Execute( studio, "workspace-print" );
         var strip = ( RibbonStrip ) SelectRibbonPage( studio, tab ).Content!;
         Settle( studio );
         var groups = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-        Assert.True( groups.Take( 3 ).SequenceEqual( [ UiText.PrintGroupFonts, UiText.Workspace, UiText.PrintGroupAlignment ] ) );
+        Assert.True( groups.Take( 3 ).SequenceEqual( [ UiText.PrintGroupFonts, ShellText.Workspace, UiText.PrintGroupAlignment ] ) );
         Assert.Equal( PrintSettingCategory.Fonts, studio.PrintSettings.ShownCategory );
     }
 
@@ -257,14 +258,14 @@ public sealed partial class ShellChecks
     // must fit between their built-in groups without replacing either validation command.
     [ AvaloniaFact( DisplayName = "Structure accepts one ordered contribution on EPUB and Validation" ) ]
     public void StructureAcceptsOneOrderedContributionOnEpub() => CheckOrderedGroups( "workspace-structure",
-        ( StudioRibbonTab.Epub, [ UiText.Source, NavigationText.RibbonNotes, SourceEditingText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
-        ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, NavigationText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) );
+        ( StudioRibbonTab.Epub, [ ShellText.Source, NavigationText.RibbonNotes, SourceEditingText.RibbonDrafts, RibbonText.Structure, RibbonText.RibbonPackage, ControlsText.Validation ] ),
+        ( StudioRibbonTab.Validation, [ RibbonText.RibbonChecks, NavigationText.RibbonNotes, RibbonText.RibbonFindings, RibbonText.RibbonValidationProfiles ] ) );
 
     // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement
     // on Proofing and View while keeping the dictionaries and panels in their original order.
     [ AvaloniaFact( DisplayName = "Review accepts one ordered contribution on Proofing and View" ) ]
     public void ReviewAcceptsOneOrderedContributionOnProofing() => CheckOrderedGroups( "workspace-review",
-        ( StudioRibbonTab.Proofing, [ UiText.Proofing, NavigationText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, ProofingText.RibbonIssues ] ),
+        ( StudioRibbonTab.Proofing, [ RibbonText.Proofing, NavigationText.RibbonNotes, RibbonText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, RibbonText.RibbonTextCleanup, ProofingText.RibbonIssues ] ),
         ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Appearance, ShellText.RibbonDisplay, ShellText.Panels ] ) );
 
     // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
@@ -280,7 +281,7 @@ public sealed partial class ShellChecks
         var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
         var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
         Assert.True( groups.Select( AutomationProperties.GetName ).SequenceEqual(
-            [ UiText.Clipboard, DocumentSurfacesText.Font, ControlsText.Preview, ControlsText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
+            [ EditWorkspaceText.Clipboard, DocumentSurfacesText.Font, ControlsText.Preview, ControlsText.Paragraph, RibbonText.Structure, EditWorkspaceText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
         var preview = OpenRibbonGroup( home, ControlsText.Preview );
         var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
         Assert.Contains( button, studio.Commands[ "maximize-editor" ] );
@@ -297,7 +298,7 @@ public sealed partial class ShellChecks
         var page = SelectRibbonPage( studio, StudioRibbonTab.Compare );
         var strip = ( RibbonStrip ) page.Content!;
         var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-        Assert.True( captions.SequenceEqual( [ UiText.Sources, ShellText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, ControlsText.Changes, ControlsText.Review, UiText.RibbonBatch ] ) );
+        Assert.True( captions.SequenceEqual( [ CompareWorkspaceText.Sources, ShellText.FindInEPUB, CompareWorkspaceText.Comparison, CompareWorkspaceText.UniformTypographyGroup, ControlsText.Changes, ControlsText.Review, CompareWorkspaceText.RibbonBatch ] ) );
         var search = OpenRibbonGroup( page, ShellText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
         Assert.Contains( search, studio.Commands[ "focus-find" ] );
     }
@@ -312,7 +313,7 @@ public sealed partial class ShellChecks
         Assert.Equal( WorkspaceKind.Automation, studio.State.ActiveWorkspace );
         Assert.True( studio.Ribbon.Items.OfType<TabItem>().All( item => !Equals( item.Tag, StudioRibbonTab.Automation ) ) );
         Assert.True( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.View, IsVisible: true } );
-        Assert.True( studio.CommandUnavailable( "automation-dry-run" ) == UiText.AutomationPlanEmpty );
+        Assert.True( studio.CommandUnavailable( "automation-dry-run" ) == AutomationText.AutomationPlanEmpty );
         Execute( studio, "workspace-edit" );
         Assert.Equal( WorkspaceKind.Edit, studio.State.ActiveWorkspace );
     }
@@ -377,7 +378,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Ribbon registrations identify the conflicting tab in each interface language" ) ]
     public void RibbonRegistrationsNameConflictingTab() => WithInterfaceLanguageRestored( () =>
     {
-        ContextRibbonTab table = new( StudioRibbonTab.Table, 10, () => UiText.Table );
+        ContextRibbonTab table = new( StudioRibbonTab.Table, 10, () => RibbonText.Table );
         RibbonSection section = new( table.Tab, "editing", 10, () => throw new InvalidOperationException() );
         foreach ( var language in new[]
         {

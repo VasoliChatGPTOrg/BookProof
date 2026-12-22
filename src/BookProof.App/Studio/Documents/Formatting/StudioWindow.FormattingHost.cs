@@ -47,8 +47,6 @@ public sealed partial class StudioWindow
 
         public string FormattingHelp => ShellText.ParagraphFormattingValuesHelp;
 
-        public string RevisionParagraphRequired => UiText.SelectARevisionParagraphInDesignOrCodeFirst;
-
         public void NavigationChanged( BookSide side ) => Window.NavigationChanged( side, false );
 
         public void UpdateSelectionCommands() => Window.UpdateCommandAvailability( Window.StyleCommands.SelectionCommands );
@@ -122,8 +120,6 @@ public sealed partial class StudioWindow
 
         public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) => RibbonGallery.Create( cards, title, expand, cancel, quick );
 
-        public string RevisionRequired => ControlsText.OpenARevisionEPUBFirst;
-
         public string SelectedStyleId
         {
             get => Window.StyleInspector.SelectedStyleId;
@@ -196,7 +192,7 @@ public sealed partial class StudioWindow
     private sealed class FormattingDialogs( StudioWindow window ) : IStyleLibraryDialogs, IBookDesignDialogs, IParagraphPropertyDialogs
     {
         public Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId ) =>
-            window.Dialogs.StyleUsageAsync( window, title ?? UiText.RibbonStyleUsage, usage, selectedStyleId );
+            window.Dialogs.StyleUsageAsync( window, title ?? EditWorkspaceText.RibbonStyleUsage, usage, selectedStyleId );
 
         public Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request ) => window.Dialogs.StyleInventoryAsync( window, request );
 

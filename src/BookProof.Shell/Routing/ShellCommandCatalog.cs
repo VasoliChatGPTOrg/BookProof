@@ -11,9 +11,9 @@ public sealed class ShellCommandCatalog( Func<string, string> text, bool publish
 {
     public IEnumerable<CommandDefinition> DraftSelection => Entries( DraftCommands.Selection, text( "EPUB" ), true );
 
-    public IEnumerable<CommandDefinition> ApplicationMenu => Entries( QuickAccessMenu.Definitions, text( "File" ), shortcut: _ => new( Key.F, ShortcutKeys.Alt ) );
+    public IEnumerable<CommandDefinition> ApplicationMenu => Entries( [ ( QuickAccessMenu.Command, "ApplicationMenu", "folder" ) ], text( "File" ), shortcut: _ => new( Key.F, ShortcutKeys.Alt ) );
 
-    public IEnumerable<CommandDefinition> History => Entries( HistoryCommand.Definitions, text( "Edit" ) );
+    public IEnumerable<CommandDefinition> History => Entries( [ ( HistoryCommand.Command, "History", "history" ) ], text( "Edit" ) );
 
     public IEnumerable<CommandDefinition> DraftHistory => Entries( DraftCommands.History, text( "Edit" ), shortcut: DraftShortcut );
 

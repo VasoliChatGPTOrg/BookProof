@@ -34,7 +34,7 @@ public sealed partial class ReviewChecks
         var revision = Sample( "revision.epub" );
         var ( originalBytes, revisionBytes ) = ( Snapshot( original ), Snapshot( revision ) );
         Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-        Assert.True( studio.SearchCommandsFor( UiText.CompareXhtmlAndCssSources ).Single( match => match.Id == "source-diff" ).DisabledReason == UiText.OpenAnOriginalAndARevisionToCompareTheirSources,
+        Assert.True( studio.SearchCommandsFor( ReviewText.CompareXhtmlAndCssSources ).Single( match => match.Id == "source-diff" ).DisabledReason == ReviewText.OpenAnOriginalAndARevisionToCompareTheirSources,
             "Source comparison was offered without a revision" );
         Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
         ImmutableArray<SourceFileComparison> shown = [];

@@ -49,7 +49,7 @@ public sealed partial class PreparationChecks
         var dirty = studio.Session.Dirty;
         var undo = studio.Session.CanUndo;
         var tab = SelectRibbonPage( studio, StudioRibbonTab.Compare );
-        OpenRibbonGroup( tab, UiText.UniformTypographyGroup );
+        OpenRibbonGroup( tab, CompareWorkspaceText.UniformTypographyGroup );
         ClickCommandButton( studio, UniformToggle );
         Settle( studio );
         WaitForUi( Aligned );
@@ -132,7 +132,7 @@ public sealed partial class PreparationChecks
         Execute( studio, "two-way" );
         ResizeStudio( studio, 1640 );
         var ribbon = SelectRibbonPage( studio, StudioRibbonTab.Compare );
-        var group = OpenRibbonGroup( ribbon, UiText.UniformTypographyGroup );
+        var group = OpenRibbonGroup( ribbon, CompareWorkspaceText.UniformTypographyGroup );
         var toggle = group.GetVisualDescendants().OfType<ToggleButton>().Single( item => Equals( item.Tag, UniformToggle ) );
         var dirty = studio.Session.Dirty;
         var undo = studio.Session.CanUndo;
@@ -141,13 +141,13 @@ public sealed partial class PreparationChecks
         var revisionBuffer = studio.Session.Open( BookSide.Revision, path );
         Assert.True( originalBuffer.ReadOnly && !revisionBuffer.ReadOnly );
         Assert.True( Block( BookSide.Original, "reading" ).FontSize != Block( BookSide.Revision, "reading" ).FontSize );
-        Assert.False( studio.SearchCommandsFor( UiText.UniformTypography ).Single( match => match.Id == UniformToggle ).Checked );
+        Assert.False( studio.SearchCommandsFor( ReviewText.UniformTypography ).Single( match => match.Id == UniformToggle ).Checked );
         Capture( "off" );
 
         ClickCommandButton( studio, UniformToggle );
         Settle( studio );
         Assert.True( toggle.IsChecked == true && studio.State.UniformComparison.Enabled );
-        Assert.True( studio.SearchCommandsFor( UiText.UniformTypography ).Single( match => match.Id == UniformToggle ).Checked );
+        Assert.True( studio.SearchCommandsFor( ReviewText.UniformTypography ).Single( match => match.Id == UniformToggle ).Checked );
         WaitForUi( MatchingLayout );
         Capture( "on" );
 

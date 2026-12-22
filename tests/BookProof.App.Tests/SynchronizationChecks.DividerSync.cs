@@ -1,12 +1,7 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
+using Vipl.BookProof.Synchronization.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -53,10 +48,11 @@ public sealed partial class SynchronizationChecks
         {
             var center = button.TranslatePoint( new Point( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
             var hit = studio.InputHitTest( center ) as Visual;
-            Assert.True( hit is not null && ( ReferenceEquals( hit, button ) || hit.GetVisualAncestors().Contains( button ) ),
+            Assert.True( hit is not null, $"Nothing takes the pointer at the {AutomationProperties.GetName( button )} button at {center} in {studio.Bounds}" );
+            Assert.True( ReferenceEquals( hit, button ) || hit.GetVisualAncestors().Contains( button ),
                 $"The divider does not pass the pointer to its {AutomationProperties.GetName( button )} button at {center} in {studio.Bounds}: "
                 + string.Join( " < ",
-                    ( hit is null ? [] : hit.GetVisualAncestors().Prepend( hit ) ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( visual.Classes.Select( name => "." + name ) ) ) )
+                    hit.GetVisualAncestors().Prepend( hit ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( visual.Classes.Select( name => "." + name ) ) ) )
                 + " · open popups: " + string.Join( ", ",
                     studio.GetLogicalDescendants().OfType<Popup>().Where( popup => popup.IsOpen ).Select( popup => ( popup.PlacementTarget ?? popup.Parent as Control )?.GetType().Name + "/" + popup.Child?.GetType().Name ) ) );
         }
@@ -108,7 +104,7 @@ public sealed partial class SynchronizationChecks
         Execute( studio, "sync-now" );
         Assert.True( ReferenceEquals( studio.NavigationMapBuild, rebuilt ), "The next synchronization started another map build instead of waiting for the current one" );
         Pump( studio.WhenIdleAsync() );
-        Assert.True( rebuilt!.IsCompletedSuccessfully && ReferenceEquals( studio.NavigationMapBuild, rebuilt ) && studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is not null,
+        Assert.True( rebuilt.IsCompletedSuccessfully && ReferenceEquals( studio.NavigationMapBuild, rebuilt ) && studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is not null,
             $"The cancelled synchronization stopped the shared map build: {rebuilt.Status} · {studio.GlobalStatus.Text}" );
     }
 
@@ -128,7 +124,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged, "Clearing plain text was not refused: " + studio.GlobalStatus.Text );
         SettleSynchronization( studio );
         var automatic = SyncDetail();
-        Assert.True( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( UiText.SyncPreparing, StringComparison.Ordinal ),
+        Assert.True( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( SynchronizationText.SyncPreparing, StringComparison.Ordinal ),
             $"Automatic synchronization replaced the refused command's status or left no result: {studio.GlobalStatus.Text} · detail {automatic}" );
 
         // Synchronizing on request reports its result in the global status and in the detail.

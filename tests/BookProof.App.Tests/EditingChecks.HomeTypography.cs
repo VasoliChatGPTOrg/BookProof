@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Formatting.Localization;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 

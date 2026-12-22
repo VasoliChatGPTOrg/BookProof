@@ -52,7 +52,10 @@ public sealed class ObfuscatedFonts
 
     private static ImmutableArray<byte>? Opened( ImmutableArray<byte> font, string method, string identifier ) => method switch
     {
+        // EPUB 3.3 §4.4.3 mandates SHA-1 for font interoperability. This identifier is never used for authentication.
+#pragma warning disable CA5350
         EncryptionNames.EpubObfuscation => Mixed( font, SHA1.HashData( Encoding.UTF8.GetBytes( WithoutWhiteSpace( identifier ) ) ), EpubLength ),
+#pragma warning restore CA5350
         EncryptionNames.AdobeObfuscation when Guid.TryParse( identifier[ ( identifier.LastIndexOf( ':' ) + 1 ) .. ], out var uuid ) => Mixed( font, uuid.ToByteArray( true ), AdobeLength ),
         _ => null
     };

@@ -72,6 +72,7 @@ public sealed class SearchPalette : DialogView
         Content = root;
         Query.TextChanged += ( _, _ ) => Refresh();
         Results.DoubleTapped += ( _, _ ) => Choose();
+        WindowKeyDown += HandlePaletteKey;
         Opened += ( _, _ ) =>
         {
             Query.Focus();
@@ -99,7 +100,7 @@ public sealed class SearchPalette : DialogView
         return strip;
     }
 
-    public override void HandleKeyDown( KeyEventArgs e )
+    private void HandlePaletteKey( KeyEventArgs e )
     {
         switch ( e )
         {

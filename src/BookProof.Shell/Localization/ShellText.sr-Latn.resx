@@ -219,6 +219,12 @@
   <data name="ManageLayoutsTitle" xml:space="preserve">
     <value>Upravljanje rasporedima</value>
   </data>
+  <data name="ManageWorkspacesTitle" xml:space="preserve">
+    <value>Upravljanje radnim prostorima</value>
+  </data>
+  <data name="ManageWorkspacesHelp" xml:space="preserve">
+    <value>Preimenujte, kopirajte ili obrišite sopstvene radne prostore. Ugrađeni radni prostori se ne mogu menjati.</value>
+  </data>
   <data name="MoveEntryEarlier" xml:space="preserve">
     <value>Pomeri ranije</value>
   </data>
@@ -236,6 +242,9 @@
   </data>
   <data name="NoSavedLayouts" xml:space="preserve">
     <value>Još nema sačuvanih rasporeda. Dodajte ga komandom „Sačuvaj trenutni raspored“.</value>
+  </data>
+  <data name="NoKeptWorkspaces" xml:space="preserve">
+    <value>Još nema sopstvenih radnih prostora. Napravite ga komandom „Prilagodi radni prostor i traku“.</value>
   </data>
   <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
     <value>Nema otkrivenih sintaksnih grešaka. Ovaj nacrt i dalje zahteva primenu i mora biti dozvoljen aktivnim profilom validacije.</value>
@@ -297,9 +306,6 @@
   <data name="SelectDraftsToApply" xml:space="preserve">
     <value>Označite ispravne nacrte koje želite da primenite. Ostali će ostati na čekanju.</value>
   </data>
-  <data name="ShowBuiltInTab" xml:space="preserve">
-    <value>Prikaži karticu {0}</value>
-  </data>
   <data name="Undo" xml:space="preserve">
     <value>Opozovi</value>
   </data>
@@ -323,6 +329,33 @@
   </data>
   <data name="WorkspaceOwnTabs" xml:space="preserve">
     <value>Sopstvene kartice, grupe i komande</value>
+  </data>
+  <data name="WorkspaceOwnTabsPage" xml:space="preserve">
+    <value>Sopstvene kartice</value>
+  </data>
+  <data name="WorkspaceBuiltInTabs" xml:space="preserve">
+    <value>Ugrađene kartice</value>
+  </data>
+  <data name="WorkspaceTabPlace" xml:space="preserve">
+    <value>Gde se kartica prikazuje</value>
+  </data>
+  <data name="TabInHeader" xml:space="preserve">
+    <value>U zaglavlju</value>
+  </data>
+  <data name="TabUnderMoreTabs" xml:space="preserve">
+    <value>U meniju „Još kartica“</value>
+  </data>
+  <data name="TabHidden" xml:space="preserve">
+    <value>Sakrivena</value>
+  </data>
+  <data name="StartBlankWorkspace" xml:space="preserve">
+    <value>Počni od praznog</value>
+  </data>
+  <data name="ResetWorkspaceTabs" xml:space="preserve">
+    <value>Vrati kartice</value>
+  </data>
+  <data name="WorkspaceTabsHelp" xml:space="preserve">
+    <value>Vrati kartice ponovo prikazuje kartice ugrađenog radnog prostora. Počni od praznog uklanja sve kartice. Oba uklanjaju i sopstvene kartice, a Opozovi ih vraća.</value>
   </data>
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Pregled trake za izabranu karticu</value>
@@ -834,6 +867,9 @@
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Sačuvani rasporedi ažurirani: {0}</value>
   </data>
+  <data name="KeptWorkspacesUpdated" xml:space="preserve">
+    <value>Sopstveni radni prostori ažurirani: {0}</value>
+  </data>
   <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
     <value>Završavanje upisa datoteke pre zatvaranja…</value>
   </data>
@@ -939,6 +975,9 @@
   <data name="ManageLayoutsCommand" xml:space="preserve">
     <value>Upravljaj rasporedima…</value>
   </data>
+  <data name="ManageWorkspacesCommand" xml:space="preserve">
+    <value>Upravljaj radnim prostorima…</value>
+  </data>
   <data name="SaveCurrentLayoutCommand" xml:space="preserve">
     <value>Sačuvaj trenutni raspored…</value>
   </data>
@@ -974,5 +1013,32 @@
   </data>
   <data name="WorkspaceNoLongerKept" xml:space="preserve">
     <value>Taj radni prostor više nije sačuvan.</value>
+  </data>
+  <data name="Compare" xml:space="preserve">
+    <value>Poređenje</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Iseci</value>
+  </data>
+  <data name="EPUB" xml:space="preserve">
+    <value>EPUB</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Uređivanje</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Datoteka</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Izaberi sve</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Izvor</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Radni prostor</value>
   </data>
 </root>

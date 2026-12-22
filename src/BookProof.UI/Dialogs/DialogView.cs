@@ -56,10 +56,11 @@ public class DialogView : ContentControl, IDisposable
     /// <summary>The host reports that the window that shows the view has opened.</summary>
     public void ReportOpened() => Opened?.Invoke( this, EventArgs.Empty );
 
-    /// <summary>The host reports a key that its window received, also one raised while no control of the view has focus.</summary>
-    public virtual void HandleKeyDown( KeyEventArgs e )
-    {
-    }
+    /// <summary>A key received by the host, even when no control in this view has focus.</summary>
+    protected event Action<KeyEventArgs>? WindowKeyDown;
+
+    /// <summary>Forwards the original event so the view can mark it handled.</summary>
+    public void HandleKeyDown( KeyEventArgs e ) => WindowKeyDown?.Invoke( e );
 
     /// <summary>Asks the host to close the dialog with <paramref name="result"/>.</summary>
     public void Close( object? result = null ) => CloseRequested?.Invoke( result );

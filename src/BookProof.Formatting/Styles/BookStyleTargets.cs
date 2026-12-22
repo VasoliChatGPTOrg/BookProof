@@ -14,9 +14,6 @@ public interface IStyleTargetHost
     /// <summary>Whether the workspace has closed, so a late answer must change nothing.</summary>
     bool Closed { get; }
 
-    /// <summary>The refusal shown when no revision is open.</summary>
-    string RevisionRequired { get; }
-
     ParagraphSelection? StyleSelection { get; set; }
 
     void Report( string status );
@@ -32,7 +29,7 @@ public interface IStyleTargetHost
 public sealed class BookStyleTargets( IStyleTargetHost host )
 {
     public StyleTarget Capture() => new( host.Session,
-        host.Session.Project.After ?? throw new BookOperationRefusedException( host.RevisionRequired ),
+        host.Session.Project.After ?? throw new BookOperationRefusedException( ControlsText.OpenARevisionEPUBFirst ),
         host.Session.ChangeVersion, host.StyleSelection );
 
     public bool IsCurrent( StyleTarget target ) => !host.Closed && ReferenceEquals( host.Session, target.Session )

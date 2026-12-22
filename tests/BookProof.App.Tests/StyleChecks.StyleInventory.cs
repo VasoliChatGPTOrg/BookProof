@@ -19,7 +19,7 @@ public sealed partial class StyleChecks
         var baseline = Snapshot( studio.Session.Project.After! );
         var undoDepth = studio.Session.HistoryCount;
         Assert.True( buffer.Modified && studio.CommandUnavailable( "style-inventory" ) is null
-            && studio.SearchCommandsFor( UiText.StyleInventoryCommandTitle ).Any( match => match is { Id: "style-inventory", DisabledReason: null } ),
+            && studio.SearchCommandsFor( EditWorkspaceText.StyleInventoryCommandTitle ).Any( match => match is { Id: "style-inventory", DisabledReason: null } ),
             "The class inventory is not an available, searchable command over a revision" );
 
         // The request holds the classes of the draft; the chosen rule is opened where it stands.

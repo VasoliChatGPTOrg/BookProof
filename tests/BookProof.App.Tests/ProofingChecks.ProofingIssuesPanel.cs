@@ -165,12 +165,7 @@ public sealed partial class ProofingChecks
         editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         editor.Select( 0, 0 );
         // Issue #464: the apply-drafts shortcut is a workspace command, even with a proofing row selected.
-        list.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( list, Key.Enter, CommandKeyModifiers );
         PumpCommand( studio );
         Assert.True( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 0 && studio.Session.HistoryCount == history, "Modified Enter opened the proofing range" );
         var enter = new KeyEventArgs

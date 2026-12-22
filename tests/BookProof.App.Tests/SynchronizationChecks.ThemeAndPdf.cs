@@ -1,13 +1,9 @@
-using System.Diagnostics;
-using System.Text;
-using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using AvaloniaEdit.Highlighting;
-using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -38,7 +34,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "book.xhtml", out var xml ), studio.GlobalStatus.Text! );
         var original = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        xml!.Text += "<!-- pending invalid source";
+        xml.Text += "<!-- pending invalid source";
         xml.Select( 20, 5 );
         xml.CaretOffset = 25;
         xml.TextArea.Focus();
@@ -136,17 +132,9 @@ public sealed partial class SynchronizationChecks
             using var frame = studio.CaptureRenderedFrame();
             Assert.True( frame is not null && map.SamplesDrawn is > 0 and <= 512 );
             Assert.True( map is { Surface: ISolidColorBrush, Density: ISolidColorBrush, Accent: ISolidColorBrush, Error: ISolidColorBrush } );
-            map.RaiseEvent( new KeyEventArgs
-            {
-                RoutedEvent = InputElement.KeyDownEvent,
-                Key = Key.End
-            } );
+            SendKey( map, Key.End );
             Assert.True( editor.TextArea.Caret.Line == editor.Document.LineCount && editor.IsKeyboardFocusWithin );
-            map.RaiseEvent( new KeyEventArgs
-            {
-                RoutedEvent = InputElement.KeyDownEvent,
-                Key = Key.Home
-            } );
+            SendKey( map, Key.Home );
             Assert.Equal( 0, editor.CaretOffset );
             var point = map.TranslatePoint( new Point( 8, map.Bounds.Height / 2 ), studio )!.Value;
             ClickAt( studio, point );
@@ -156,11 +144,7 @@ public sealed partial class SynchronizationChecks
             studio.UpdateLayout();
             Assert.True( ( ( ISolidColorBrush ) map.Density! ).Color != color && editor.Opacity < 1 );
             var caret = editor.CaretOffset;
-            map.RaiseEvent( new KeyEventArgs
-            {
-                RoutedEvent = InputElement.KeyDownEvent,
-                Key = Key.End
-            } );
+            SendKey( map, Key.End );
             Assert.True( editor.CaretOffset == caret );
             studio.DocumentHost.IsEnabled = true;
         }
@@ -172,11 +156,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview && studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Count() == 1 && bytes.All( item => studio.Session.Project.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
         var current = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         var offset = current.CaretOffset;
-        map.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.End
-        } );
+        SendKey( map, Key.End );
         Assert.True( current.CaretOffset == offset, "Retired overview navigated the reopened editor" );
         studio.DialogAnswers.SourceView = choice => Task.FromResult<SourceViewChoice?>( choice with
         {
@@ -239,11 +219,7 @@ public sealed partial class SynchronizationChecks
         } );
         Execute( studio, "source-view-preferences" );
         var map = studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();
-        map.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.End
-        } );
+        SendKey( map, Key.End );
         Assert.True( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsReadOnly && AutomationProperties.GetName( map )!.Contains( "read-only" ) && Preserved( original, bytes ) && !studio.Session.HasDrafts );
     }
 

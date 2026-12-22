@@ -28,7 +28,7 @@ public sealed partial class ReviewChecks
         Assert.True( ReferenceEquals( revision, studio.Session.Project.After ) && !studio.Session.HasDrafts, "Accept applied content or created drafts" );
         var labels = studio.Commands[ "accept" ].OfType<Button>().Select( button => button.Content ).OfType<Panel>()
             .SelectMany( panel => panel.Children.OfType<TextBlock>() );
-        Assert.True( labels.Any( label => label.Text == UiText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
+        Assert.True( labels.Any( label => label.Text == ReviewText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
         Assert.Contains( studio.Commands[ "accept" ].OfType<Button>(), button => AutomationProperties.GetHelpText( button ) == ReviewText.AcceptKeepsTheRevision );
     }
 

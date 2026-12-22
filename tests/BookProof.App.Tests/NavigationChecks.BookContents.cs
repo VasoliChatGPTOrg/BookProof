@@ -70,8 +70,9 @@ public sealed partial class NavigationChecks
         Dispatcher.UIThread.RunJobs();
         Pump( studio.RefreshLiveAsync() );
         var next = Marked();
-        Assert.True( next is not null && !Equals( next.Location, first!.Location ) && studio.State.ActivePath == next.Location.Path,
-            $"Down did not open the next entry: {next?.Label} · {studio.State.ActivePath}" );
+        Assert.True( next is not null, "Down left no entry marked: " + studio.State.ActivePath );
+        Assert.True( !Equals( next.Location, first.Location ) && studio.State.ActivePath == next.Location.Path,
+            $"Down did not open the next entry: {next.Label} · {studio.State.ActivePath}" );
 
         // A comparison lists the contents of the source being read, named by its file.
         Execute( studio, "two-way" );
@@ -240,7 +241,7 @@ public sealed partial class NavigationChecks
         Execute( studio, "layout-edit" );
 
         // A built-in name is refused and nothing is stored.
-        studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( UiText.RibbonEditing );
+        studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( RibbonText.RibbonEditing );
         Execute( studio, "layout-save-as" );
         Assert.True( Saved().Length == 0 && studio.GlobalStatus.Text == ShellText.LayoutNameReserved, "A built-in layout name was accepted: " + studio.GlobalStatus.Text );
 
@@ -252,7 +253,7 @@ public sealed partial class NavigationChecks
             return Task.FromResult<string?>( " Quiet desk " );
         };
         Execute( studio, "layout-save-as" );
-        Assert.True( asked is { Renaming: null } && asked.Reserved.Contains( UiText.RibbonEditing ) && Saved().SequenceEqual( [ "Quiet desk" ] ) && File.Exists( store ),
+        Assert.True( asked is { Renaming: null } && asked.Reserved.Contains( RibbonText.RibbonEditing ) && Saved().SequenceEqual( [ "Quiet desk" ] ) && File.Exists( store ),
             "The layout was not saved under its trimmed name: " + studio.GlobalStatus.Text );
         Assert.True( PickerRows().SequenceEqual( [ "layout-named:Quiet desk" ] ), "The picker does not list the saved layout: " + string.Join( ", ", PickerRows() ) );
 
@@ -529,10 +530,10 @@ public sealed partial class NavigationChecks
         SelectRibbonPage( studio, StudioRibbonTab.View );
         var blocks = studio.Commands[ "show-blocks" ].OfType<ToggleButton>().First();
         var on = studio.State.ShowBlockBoundaries;
-        Assert.True( State().EndsWith( on ? UiText.CommandStateOn : UiText.CommandStateOff, StringComparison.Ordinal ) && State().StartsWith( UiText.RibbonBlockBoundaries, StringComparison.Ordinal ),
+        Assert.True( State().EndsWith( on ? ControlsText.CommandStateOn : ControlsText.CommandStateOff, StringComparison.Ordinal ) && State().StartsWith( RibbonText.RibbonBlockBoundaries, StringComparison.Ordinal ),
             "The toggle tip does not say its state: " + State() );
         Execute( studio, "show-blocks" );
-        Assert.True( State().EndsWith( on ? UiText.CommandStateOff : UiText.CommandStateOn, StringComparison.Ordinal ), "The toggle tip kept the previous state: " + State() );
+        Assert.True( State().EndsWith( on ? ControlsText.CommandStateOff : ControlsText.CommandStateOn, StringComparison.Ordinal ), "The toggle tip kept the previous state: " + State() );
         studio.CloseTestSession();
         return;
         string State() => ( string ) ToolTip.GetTip( blocks )!;
@@ -579,13 +580,13 @@ public sealed partial class NavigationChecks
         Settle( studio );
         var revision = Snapshot( studio.Session.Project.After! );
 
-        Assert.True( Dividers().Length == 1 && Uniform( Dividers()[ 0 ] ) is { IsEffectivelyVisible: true } first && AutomationProperties.GetName( first ) == UiText.UniformTypography, "The text divider has no A=A switch" );
+        Assert.True( Dividers().Length == 1 && Uniform( Dividers()[ 0 ] ) is { IsEffectivelyVisible: true } first && AutomationProperties.GetName( first ) == ReviewText.UniformTypography, "The text divider has no A=A switch" );
         var enabled = studio.State.UniformComparison.Enabled;
         Uniform( Dividers()[ 0 ] )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         PumpCommand( studio );
         Settle( studio );
         var uniform = Uniform( Dividers()[ 0 ] )!;
-        Assert.True( studio.State.UniformComparison.Enabled == !enabled && uniform.Classes.Contains( "locked" ) == !enabled && ( ( string ) ToolTip.GetTip( uniform )! ).EndsWith( enabled ? UiText.CommandStateOff : UiText.CommandStateOn, StringComparison.Ordinal ),
+        Assert.True( studio.State.UniformComparison.Enabled == !enabled && uniform.Classes.Contains( "locked" ) == !enabled && ( ( string ) ToolTip.GetTip( uniform )! ).EndsWith( enabled ? ControlsText.CommandStateOff : ControlsText.CommandStateOn, StringComparison.Ordinal ),
             "A=A did not switch uniform typography and show its state: " + studio.GlobalStatus.Text );
         Assert.True( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Uniform typography touched the book or made a draft" );
 

@@ -50,12 +50,12 @@ public sealed partial class EditingChecks
         // Manual-only is a kept preference: typing offers nothing, the shortcut command still does.
         Restart( baseline, bodyEnd );
         Execute( studio, "source-auto-complete" );
-        Assert.True( studio.State.ManualCompletionOnly && studio.GlobalStatus.Text == UiText.CompletionOnRequestOnly && Typed( "<" ) is null, "Manual-only completion still opens while typing" );
+        Assert.True( studio.State.ManualCompletionOnly && studio.GlobalStatus.Text == SourceEditingText.CompletionOnRequestOnly && Typed( "<" ) is null, "Manual-only completion still opens while typing" );
         Execute( studio, "source-complete" );
         Assert.True( studio.ActiveSourceCompletion is not null, "The completion command does not work in manual-only mode" );
         studio.ActiveSourceCompletion?.Close();
         Execute( studio, "source-auto-complete" );
-        Assert.True( !studio.State.ManualCompletionOnly && studio.GlobalStatus.Text == UiText.CompletionOfferedWhileTyping && book.GetDocumentSource( "book.xhtml" ) == baseline, "The preference did not switch back, or the committed book changed" );
+        Assert.True( !studio.State.ManualCompletionOnly && studio.GlobalStatus.Text == SourceEditingText.CompletionOfferedWhileTyping && book.GetDocumentSource( "book.xhtml" ) == baseline, "The preference did not switch back, or the committed book changed" );
         studio.CloseTestSession();
         return;
 

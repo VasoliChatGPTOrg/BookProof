@@ -350,12 +350,16 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
         DocumentFlowCommands commands = new( () => view, () => false, () => true, key => key );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var refreshes = 0;
-        commands.Register( router, new( () =>
+        commands.Register( router,
+            new( () =>
         {
             refreshes ++;
             return Task.CompletedTask;
-        }, _ => throw new InvalidOperationException(), () => throw new InvalidOperationException(), () => throw new InvalidOperationException(),
-            _ => throw new InvalidOperationException() ) );
+        },
+                _ => throw new InvalidOperationException(),
+                () => throw new InvalidOperationException(),
+                () => throw new InvalidOperationException(),
+                _ => throw new InvalidOperationException() ) );
         state.PageBreaks = PageBreakDisplay.Line;
         Assert.True( await router.ExecuteAsync( toggle ) is null && state.PageBreaks == PageBreakDisplay.Hidden );
         Assert.True( await router.ExecuteAsync( toggle ) is null && state.PageBreaks == PageBreakDisplay.Zigzag && refreshes == 2 );

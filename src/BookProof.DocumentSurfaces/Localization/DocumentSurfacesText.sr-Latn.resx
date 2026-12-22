@@ -732,4 +732,28 @@
   <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
     <value>Koristite Podeljeno u izvoru knjige da povežete prikaze Koda i Dizajna.</value>
   </data>
+  <data name="Code" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="Design" xml:space="preserve">
+    <value>Dizajn</value>
+  </data>
+  <data name="NoDocumentSelected" xml:space="preserve">
+    <value>Nijedan dokument nije izabran</value>
+  </data>
+  <data name="Split" xml:space="preserve">
+    <value>Podeljeno</value>
+  </data>
+  <data name="SelectTextToCopyOrCut" xml:space="preserve">
+    <value>Izaberite tekst u Kodu ili Dizajnu da biste ga kopirali ili isekli.</value>
+  </data>
+  <data name="OpenTheParagraphToCutText" xml:space="preserve">
+    <value>Otvorite pasus za uređivanje ili koristite Kod da biste isekli tekst.</value>
+  </data>
+  <data name="SelectionCut" xml:space="preserve">
+    <value>Izabrani tekst je isečen u ostavu.</value>
+  </data>
+  <data name="SelectionCopied" xml:space="preserve">
+    <value>Izabrani tekst je kopiran u ostavu.</value>
+  </data>
 </root>

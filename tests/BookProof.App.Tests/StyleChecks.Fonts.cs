@@ -1,4 +1,3 @@
-using System.Xml.Linq;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Vipl.BookProof.Formatting.Localization;
@@ -99,7 +98,7 @@ public sealed partial class StyleChecks
         Dispatcher.UIThread.RunJobs();
         Assert.True( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && new[]
         {
-            FormattingText.SelectTextForInlineFormatting, UiText.SelectARevisionParagraphInDesignOrCodeFirst
+            FormattingText.SelectTextForInlineFormatting, SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst
         }.Contains( studio.GlobalStatus.Text ?? "" ),
             "A font pick without selected text changed the book or gave no reason: " + studio.GlobalStatus.Text );
 

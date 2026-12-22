@@ -1,10 +1,5 @@
-using System.Diagnostics;
-using System.Text;
 using System.Xml.Linq;
 using Avalonia.Automation;
-using Avalonia.Media.Imaging;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -24,21 +19,16 @@ public sealed partial class EditingChecks
         Assert.True( Preserved( original, baseline ) );
         ChangeProfile( studio, NoElementsAllowed );
         code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ), 5 );
-        studio.DialogAnswers.Link = request =>
-        {
-            Assert.False( request.CanSet );
-            return Task.FromResult<LinkEdit?>( new( "#target" ) );
-        };
+        var restricted = new AskedDialog<LinkDialogRequest>();
+        studio.DialogAnswers.Link = request => restricted.Answer( request, new LinkEdit( "#target" ) );
         var before = buffer.Draft;
         Execute( studio, "insert-link" );
-        Assert.True( buffer.Draft == before );
+        Assert.True( buffer.Draft == before && !restricted.Request.CanSet );
         PlaceCaretInText( code, "existing", 2 );
-        studio.DialogAnswers.Link = request =>
-        {
-            Assert.True( request.Target.Existing && !request.CanSet );
-            return Task.FromResult<LinkEdit?>( new( "", Remove: true ) );
-        };
+        var removing = new AskedDialog<LinkDialogRequest>();
+        studio.DialogAnswers.Link = request => removing.Answer( request, new LinkEdit( "", Remove: true ) );
         Execute( studio, "insert-link" );
+        Assert.True( removing.Request.Target.Existing && !removing.Request.CanSet );
         var xml = XDocument.Parse( buffer.Draft );
         Assert.True( GuiListElement( xml, "old" ).Name.LocalName == "span" && GuiListElement( xml, "old" ).Value == "existing", studio.GlobalStatus.Text ?? "Link removal did not update the active draft" );
     }
@@ -121,23 +111,19 @@ public sealed partial class EditingChecks
             var paragraph = RevisionDesignParagraph( studio, "a" );
             paragraph.OpenEditor( 5, 0 );
         }
-        studio.DialogAnswers.Link = request =>
-        {
-            Assert.True( !request.Target.Existing && request.CanSet && request.Targets.Contains( "#target" ) );
-            return Task.FromResult<LinkEdit?>( new( "#target" ) );
-        };
+        var inserting = new AskedDialog<LinkDialogRequest>();
+        studio.DialogAnswers.Link = request => inserting.Answer( request, new LinkEdit( "#target" ) );
         Execute( studio, "insert-link" );
+        Assert.True( !inserting.Request.Target.Existing && inserting.Request.CanSet && inserting.Request.Targets.Contains( "#target" ) );
         var buffer = ModifiedValidDraft( studio, "book.xhtml", () => Preserved( book, baseline ) );
         var inserted = buffer.Draft;
         var xml = XDocument.Parse( inserted );
         var anchor = GuiListElement( xml, "a" ).Descendants().Single( element => element.Name.LocalName == "a" );
         Assert.True( anchor.Attribute( "href" )?.Value == "#target" && anchor.Value == "Alpha" );
-        studio.DialogAnswers.Link = request =>
-        {
-            Assert.True( request.Target is { Existing: true, Href: "#target" } );
-            return Task.FromResult<LinkEdit?>( new( "https://example.com/" ) );
-        };
+        var editing = new AskedDialog<LinkDialogRequest>();
+        studio.DialogAnswers.Link = request => editing.Answer( request, new LinkEdit( "https://example.com/" ) );
         Execute( studio, "insert-link" );
+        Assert.True( editing.Request.Target is { Existing: true, Href: "#target" } );
         var edited = buffer.Draft;
         xml = XDocument.Parse( edited );
         Assert.Equal( "https://example.com/", GuiListElement( xml, "a" ).Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value );
@@ -217,6 +203,14 @@ public sealed partial class EditingChecks
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var ( draft, xml ) = ParsedDraft( buffer );
         return ( buffer, draft, xml );
+    }
+
+    /// <summary>Inserts through a dialog on the link book. The dialog opens once, for a target that does not exist yet and can be set.</summary>
+    private static ( SourceBuffer Buffer, string Draft, XDocument Xml ) InsertOnLinkBook( StudioWindow studio, string command, AskedDialog<( bool Existing, bool CanSet )> dialog )
+    {
+        var inserted = ExecuteOnLinkBook( studio, command );
+        Assert.Equal( ( false, true ), dialog.Request );
+        return inserted;
     }
 
     /// <summary>A draft as it stands with its parsed markup.</summary>

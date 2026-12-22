@@ -1,23 +1,8 @@
-using System.Collections;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using Avalonia.Styling;
-using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.BookModel.Localization;
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Modules;
-using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Ribbon.Rendering;
-using SourceTextArea = AvaloniaEdit.Editing.TextArea;
 
 namespace Vipl.BookProof.App.Tests;
 

@@ -68,9 +68,10 @@ public sealed partial class EditingChecks
         var line = editor.Document.GetLineByOffset( offset );
         var source = editor.TextArea.TextView.GetService( typeof( IHighlighter ) ) as IHighlighter;
         Assert.True( source is not null, "The rendered native editor has no highlighter" );
-        var token = source!.HighlightLine( line.LineNumber ).Sections.LastOrDefault( section => section.Offset <= offset && section.Offset + section.Length > offset );
-        Assert.True( token is not null && token.Color.Name == role &&
+        var token = source.HighlightLine( line.LineNumber ).Sections.LastOrDefault( section => section.Offset <= offset && section.Offset + section.Length > offset );
+        Assert.True( token is not null, $"Expected {role} at {text}, found no highlighting" );
+        Assert.True( token.Color.Name == role &&
             token.Color.Foreground!.GetColor( null ) == editor.SyntaxHighlighting.GetNamedColor( role ).Foreground!.GetColor( null ),
-            $"Expected {role} at {text}, found {token?.Color.Name}" );
+            $"Expected {role} at {text}, found {token.Color.Name}" );
     }
 }

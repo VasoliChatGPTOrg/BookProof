@@ -11,7 +11,6 @@ public interface IDocumentTabHost
     SuppressionScope Rendering { get; }
     bool Closed { get; }
     bool Writing { get; }
-    string PinLabel { get; }
 
     void UpdateBookTabs();
 

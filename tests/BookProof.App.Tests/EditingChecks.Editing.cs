@@ -1,18 +1,10 @@
-using System.IO.Compression;
-using System.Text;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -505,13 +497,13 @@ public sealed partial class EditingChecks
         Assert.True( ids.Count == manifestIds.Length && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
         var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
         studio.UpdateLayout();
-        var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
+        var placed = studio.GetVisualDescendants().OfType<Path>().Select( path => path.Data ).ToHashSet();
 
         // Other ribbon tabs, dock menus and validation rows exist only while shown, so their sources name the placement.
         // Issues #646 and #677: ribbons and dialogs that place icons live in module packages, so every source
         // project is read, not only the application's.
-        var sourcePlaced = Directory.EnumerateFiles( Path.Combine( RepositoryRoot, "src" ), "*.cs", SearchOption.AllDirectories )
-            .Where( path => !path.Split( Path.DirectorySeparatorChar ).Intersect( [ "bin", "obj" ] ).Any() )
+        var sourcePlaced = Directory.EnumerateFiles( System.IO.Path.Combine( RepositoryRoot, "src" ), "*.cs", SearchOption.AllDirectories )
+            .Where( path => !path.Split( System.IO.Path.DirectorySeparatorChar ).Intersect( [ "bin", "obj" ] ).Any() )
             .SelectMany( path => PlacedIconSource().Matches( File.ReadAllText( path ) ) )
             .Select( match => match.Groups[ "icon" ].Value )
             .ToHashSet( StringComparer.Ordinal );
@@ -533,17 +525,17 @@ public sealed partial class EditingChecks
     {
         var ids = ManifestIconIds();
         Assert.True( ids.Length > 0 );
-        var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
+        Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
         var panel = new WrapPanel();
-        var paths = new List<Avalonia.Controls.Shapes.Path>();
+        var paths = new List<Path>();
         foreach ( var id in ids )
         {
             foreach ( var size in new[] { 16d, 20d, 24d } )
             {
                 var icon = StudioControls.Glyph( id );
                 icon.Width = icon.Height = size;
-                var path = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
-                var second = ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( id ).Child!;
+                var path = ( Path ) icon.Child!;
+                var second = ( Path ) StudioControls.Glyph( id ).Child!;
                 Assert.True( path.Data is StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill is null && path.StrokeThickness == 1.75 );
                 paths.Add( path );
                 panel.Children.Add( icon );
@@ -568,8 +560,8 @@ public sealed partial class EditingChecks
         Dispatcher.UIThread.RunJobs();
         gallery.UpdateLayout();
         Assert.True( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( ISolidColorBrush ) p.Stroke! ).Color == Color.Parse( "#E4E8EF" ) ).All( v => v ) );
-        Assert.True( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "unknown-icon" ).Child! ).Data,
-            ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "document" ).Child! ).Data ) );
+        Assert.True( ReferenceEquals( ( ( Path ) StudioControls.Glyph( "unknown-icon" ).Child! ).Data,
+            ( ( Path ) StudioControls.Glyph( "document" ).Child! ).Data ) );
         gallery.Close();
         StudioAppearance.Show( AppearancePreference.Light );
     }
@@ -577,10 +569,10 @@ public sealed partial class EditingChecks
     [ AvaloniaFact( DisplayName = "Semantic icon brushes match the shared light dark tokens and disabled command state" ) ]
     public void SemanticIconBrushesMatchSharedLightDarkTokens()
     {
-        using var tokens = JsonDocument.Parse( File.ReadAllText( Path.Combine( RepositoryRoot, "src/BookProof.UI/Assets/Icons/themes.json" ) ) );
+        using var tokens = JsonDocument.Parse( File.ReadAllText( System.IO.Path.Combine( RepositoryRoot, "src/BookProof.UI/Assets/Icons/themes.json" ) ) );
         var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
         var panel = new StackPanel();
-        var paths = new Dictionary<string, Avalonia.Controls.Shapes.Path>();
+        var paths = new Dictionary<string, Path>();
         foreach ( var role in new[]
         {
             "normal",
@@ -593,7 +585,7 @@ public sealed partial class EditingChecks
         } )
         {
             var icon = StudioControls.Glyph( "document", role == "normal" ? null : role );
-            paths[ role ] = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
+            paths[ role ] = ( Path ) icon.Child!;
             panel.Children.Add( icon );
         }
         var button = studio.Cmd( "accept", "Accept", "accept" );
@@ -630,7 +622,7 @@ public sealed partial class EditingChecks
                 };
                 Assert.True( Drawn( path, token ), key + " " + role );
             }
-            var glyph = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
+            var glyph = button.GetVisualDescendants().OfType<Path>().Single();
             Assert.True( Drawn( glyph, "disabled" ) );
             button.IsEnabled = true;
             Dispatcher.UIThread.RunJobs();
@@ -638,7 +630,7 @@ public sealed partial class EditingChecks
             button.IsEnabled = false;
             continue;
 
-            bool Drawn( Avalonia.Controls.Shapes.Path icon, string token ) =>
+            bool Drawn( Path icon, string token ) =>
                 ( ( ISolidColorBrush ) icon.Stroke! ).Color == Color.Parse( theme.GetProperty( token ).GetString()! );
         }
         gallery.Close();
@@ -728,7 +720,7 @@ public sealed partial class EditingChecks
     {
         var ( studio, book ) = OpenEditNavigationRevision();
         var baseline = Snapshot( book );
-        var before = Path.Combine( TempDirectory, "before-presentation.epub" );
+        var before = System.IO.Path.Combine( TempDirectory, "before-presentation.epub" );
         Pump( studio.ExportRevisionToAsync( before ) );
         Execute( studio, "view-split" );
         studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 23, 1.7, true ) );
@@ -748,7 +740,7 @@ public sealed partial class EditingChecks
             },
             1.4 );
         Execute( studio, "document-view-preferences", "ruler", "paper-theme", "theme-dark", "entire-epub", "continuous" );
-        var after = Path.Combine( TempDirectory, "after-presentation.epub" );
+        var after = System.IO.Path.Combine( TempDirectory, "after-presentation.epub" );
         Pump( studio.ExportRevisionToAsync( after ) );
         var first = Task.Run( () => Book.LoadAsync( before ) ).GetAwaiter().GetResult();
         var second = Task.Run( () => Book.LoadAsync( after ) ).GetAwaiter().GetResult();

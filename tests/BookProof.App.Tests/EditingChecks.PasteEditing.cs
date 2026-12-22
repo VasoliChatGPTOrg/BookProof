@@ -47,7 +47,7 @@ public sealed partial class EditingChecks
         var newer = buffer.Draft;
         answer.SetResult( PasteMode.SupportedFormatting );
         Pump( pasting );
-        Assert.True( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.PasteContextChanged );
+        Assert.True( buffer.Draft == newer && studio.GlobalStatus.Text == SourceEditingText.PasteContextChanged );
     }
 
     // Introduced by fd52392b "Add sanitized paste choices with shared source ranges and clipboard injection" (no issue
@@ -141,12 +141,10 @@ public sealed partial class EditingChecks
         }
         var clipboard = ( ScriptedClipboard ) studio.ClipboardService;
         clipboard.Content = new( "NEW", "<em id='clipboard-id' onclick='run()'>NEW</em>" );
-        studio.DialogAnswers.Paste = preview =>
-        {
-            Assert.True( preview is { Text: "NEW", HasFormatting: true } );
-            return Task.FromResult<PasteMode?>( mode );
-        };
+        var pasting = new AskedDialog<SanitizedClipboard>();
+        studio.DialogAnswers.Paste = preview => pasting.Answer<PasteMode?>( preview, mode );
         Execute( studio, "paste" );
+        Assert.True( pasting.Request is { Text: "NEW", HasFormatting: true } );
         var updated = buffer.Draft;
         var xml = XDocument.Parse( updated );
         Assert.True( buffer is { Modified: true, Error: null } && GuiListElement( xml, "a" ).Value == "Alpha boNEWld", studio.GlobalStatus.Text ?? "Paste did not update the draft" );

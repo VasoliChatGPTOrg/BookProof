@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from SynchronizationText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
+    <value>Нацрт активног извора није исправан; исправите га пре поравнавања из Кода.</value>
+  </data>
+  <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
+    <value>Закључана синхронизација: прати навигацију</value>
+  </data>
+  <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
+    <value>Ручна синхронизација: задржи независне позиције</value>
+  </data>
+  <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
+    <value>У активном документу нема семантичке локације. Изаберите текст или померите приказ до пасуса.</value>
+  </data>
+  <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
+    <value>Отворите документ у сваком изабраном извору књиге пре синхронизације.</value>
+  </data>
+  <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
+    <value>Изабрани извори су поравнати · PDF веза користи сидра страна</value>
+  </data>
+  <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
+    <value>Прикажите и учитајте најмање два изабрана извора за синхронизацију.</value>
+  </data>
+  <data name="SyncAllLabel" xml:space="preserve">
+    <value>PDF + Оригинал + Ревизија</value>
+  </data>
+  <data name="SyncBooksLabel" xml:space="preserve">
+    <value>Оригинал + Ревизија</value>
+  </data>
+  <data name="SyncGroupOriginalRevision" xml:space="preserve">
+    <value>Група синхронизације: Оригинал + Ревизија</value>
+  </data>
+  <data name="SyncGroupPDFOriginal" xml:space="preserve">
+    <value>Група синхронизације: PDF + Оригинал</value>
+  </data>
+  <data name="SyncGroupPDFOriginalRevision" xml:space="preserve">
+    <value>Група синхронизације: PDF + Оригинал + Ревизија</value>
+  </data>
+  <data name="SyncGroupPDFRevision" xml:space="preserve">
+    <value>Група синхронизације: PDF + Ревизија</value>
+  </data>
+  <data name="SyncLockedMenu" xml:space="preserve">
+    <value>Закључано — прати навигацију</value>
+  </data>
+  <data name="SyncManualMenu" xml:space="preserve">
+    <value>Ручно — поравнај на захтев</value>
+  </data>
+  <data name="SyncNeedsPdfCalibration" xml:space="preserve">
+    <value>PDF: потребна је калибрација стране</value>
+  </data>
+  <data name="SyncNoPdfMarker" xml:space="preserve">
+    <value>PDF: нема ознаке стране извора</value>
+  </data>
+  <data name="SyncNoOriginalAnchor" xml:space="preserve">
+    <value>Оригинал: нема једнозначног сидра текста/стране</value>
+  </data>
+  <data name="SyncNoRevisionAnchor" xml:space="preserve">
+    <value>Ревизија: нема једнозначног сидра текста/стране</value>
+  </data>
+  <data name="SyncNowFromTheActiveSource" xml:space="preserve">
+    <value>Синхронизуј сада из активног извора</value>
+  </data>
+  <data name="SyncPdfOriginalLabel" xml:space="preserve">
+    <value>PDF + Оригинал</value>
+  </data>
+  <data name="SyncPdfRevisionLabel" xml:space="preserve">
+    <value>PDF + Ревизија</value>
+  </data>
+  <data name="SyncPreparing" xml:space="preserve">
+    <value>Припрема се синхронизација ових књига…</value>
+  </data>
+  <data name="SyncPdfTextUnmatched" xml:space="preserve">
+    <value>PDF: ниједна страна текста скена не одговара овом одломку</value>
+  </data>
+  <data name="SmoothSynchronizedScrolling" xml:space="preserve">
+    <value>Глатко синхронизовано померање</value>
+  </data>
+  <data name="SyncScrolling" xml:space="preserve">
+    <value>Синхронизуј померање</value>
+  </data>
+  <data name="Synchronization" xml:space="preserve">
+    <value>Синхронизација</value>
+  </data>
+  <data name="SynchronizationFailed" xml:space="preserve">
+    <value>Синхронизација није успела: {0}</value>
+  </data>
+  <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
+    <value>Активно окно је ван видљиве групе синхронизације.</value>
+  </data>
+</root>

@@ -21,6 +21,10 @@ public interface IShellDialogs<in TOwner> : IDialogPresenter<TOwner>
     Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( TOwner owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle ) =>
         ShowAsync<ImmutableArray<NamedWorkspaceLayout>?>( owner, new ManageLayoutsDialog( request.Layouts, request.Reserved, kindTitle ) );
 
+    /// <summary>The edited list of kept workspaces, or null when cancelled.</summary>
+    Task<ImmutableArray<CustomWorkspace>?> ManageWorkspacesAsync( TOwner owner, ImmutableArray<CustomWorkspace> kept, Func<WorkspaceKind, string> kindTitle ) =>
+        ShowAsync<ImmutableArray<CustomWorkspace>?>( owner, new ManageWorkspacesDialog( kept, kindTitle ) );
+
     Task<PendingDraftChoice?> PendingDraftsAsync( TOwner owner, PendingChanges changes, string? activePath ) =>
         ShowAsync<PendingDraftChoice?>( owner, new PendingDraftsDialog( changes, activePath ) );
 

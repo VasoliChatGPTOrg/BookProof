@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.EditorSurfaces;

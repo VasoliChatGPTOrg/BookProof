@@ -1,14 +1,9 @@
-using System.Diagnostics;
-using System.Text;
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -399,12 +394,7 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         var floating = workspace.FloatingWindow( "html" )!;
         Assert.True( floating.IsVisible && source.Text == "Pending source" );
-        floating.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.F1,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( floating, Key.F1, CommandKeyModifiers );
         Assert.True( shortcut );
         floating.Close();
         Dispatcher.UIThread.RunJobs();

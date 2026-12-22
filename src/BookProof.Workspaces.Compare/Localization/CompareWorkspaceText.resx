@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Comparison" xml:space="preserve">
+    <value>Comparison</value>
+  </data>
+  <data name="ReturnToEditor" xml:space="preserve">
+    <value>Return to editor</value>
+  </data>
+  <data name="Label2Way" xml:space="preserve">
+    <value>2-way</value>
+  </data>
+  <data name="Label3Way" xml:space="preserve">
+    <value>3-way</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="BatchReview" xml:space="preserve">
+    <value>Batch review</value>
+  </data>
+  <data name="RibbonChooseFile" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="RibbonSourceProperties" xml:space="preserve">
+    <value>Source properties</value>
+  </data>
+  <data name="RibbonRemoveSource" xml:space="preserve">
+    <value>Remove source</value>
+  </data>
+  <data name="RibbonOriginalOcr" xml:space="preserve">
+    <value>Original OCR</value>
+  </data>
+  <data name="RibbonCurrentEpub" xml:space="preserve">
+    <value>Current EPUB</value>
+  </data>
+  <data name="RibbonScannedPdf" xml:space="preserve">
+    <value>Scanned PDF</value>
+  </data>
+  <data name="RibbonStyleComparison" xml:space="preserve">
+    <value>Style comparison</value>
+  </data>
+  <data name="RibbonHtmlStructure" xml:space="preserve">
+    <value>HTML structure</value>
+  </data>
+  <data name="RibbonDiffOptions" xml:space="preserve">
+    <value>Diff options</value>
+  </data>
+  <data name="RibbonFirstChange" xml:space="preserve">
+    <value>First change</value>
+  </data>
+  <data name="RibbonLastChange" xml:space="preserve">
+    <value>Last change</value>
+  </data>
+  <data name="RibbonAllChanges" xml:space="preserve">
+    <value>All changes</value>
+  </data>
+  <data name="RibbonConfirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="RibbonRestored" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="RibbonSkipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="RibbonChangeStatus" xml:space="preserve">
+    <value>Change status</value>
+  </data>
+  <data name="RibbonFormatting" xml:space="preserve">
+    <value>Formatting</value>
+  </data>
+  <data name="RibbonTypes" xml:space="preserve">
+    <value>Types</value>
+  </data>
+  <data name="RibbonVisibleChanges" xml:space="preserve">
+    <value>Visible changes</value>
+  </data>
+  <data name="RibbonReviewReport" xml:space="preserve">
+    <value>Review report</value>
+  </data>
+  <data name="RibbonBatch" xml:space="preserve">
+    <value>Batch</value>
+  </data>
+  <data name="UniformTypographyGroup" xml:space="preserve">
+    <value>Line-by-line reading</value>
+  </data>
+  <data name="VisibleReferenceSources" xml:space="preserve">
+    <value>Visible reference sources</value>
+  </data>
+  <data name="ShowOriginalReference" xml:space="preserve">
+    <value>Show the original reference</value>
+  </data>
+  <data name="ShowPdfReference" xml:space="preserve">
+    <value>Show the scanned PDF reference</value>
+  </data>
+  <data name="KeepOneReferenceVisible" xml:space="preserve">
+    <value>Keep at least one reference source visible.</value>
+  </data>
+  <data name="OriginalReferenceHiddenStatus" xml:space="preserve">
+    <value>The original is out of view. It stays attached and the comparison is unchanged.</value>
+  </data>
+  <data name="OriginalReferenceShownStatus" xml:space="preserve">
+    <value>The original is in view again.</value>
+  </data>
+  <data name="PdfReferenceHiddenStatus" xml:space="preserve">
+    <value>The scanned PDF is out of view. It stays attached with its alignment.</value>
+  </data>
+  <data name="PdfReferenceShownStatus" xml:space="preserve">
+    <value>The scanned PDF is in view.</value>
+  </data>
+  <data name="AttachOriginalToShowIt" xml:space="preserve">
+    <value>Attach an original before showing it.</value>
+  </data>
+  <data name="AttachPdfToShowIt" xml:space="preserve">
+    <value>Attach a scanned PDF before showing it.</value>
+  </data>
+  <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
+    <value>Open the Compare workspace to choose its visible reference sources.</value>
+  </data>
+</root>

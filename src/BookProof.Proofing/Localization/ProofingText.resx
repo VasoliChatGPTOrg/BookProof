@@ -426,4 +426,19 @@ Suggestion: {4}</value>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Select a proofing finding first.</value>
   </data>
+  <data name="RibbonLiveCheck" xml:space="preserve">
+    <value>Live check</value>
+  </data>
+  <data name="RibbonPreviousIssue" xml:space="preserve">
+    <value>Previous issue</value>
+  </data>
+  <data name="RibbonNextIssue" xml:space="preserve">
+    <value>Next issue</value>
+  </data>
+  <data name="RibbonTypographyChecks" xml:space="preserve">
+    <value>Typography checks</value>
+  </data>
+  <data name="RibbonNavigateProofingIssues" xml:space="preserve">
+    <value>Navigate proofing issues</value>
+  </data>
 </root>

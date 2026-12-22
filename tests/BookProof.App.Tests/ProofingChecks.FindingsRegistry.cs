@@ -14,7 +14,7 @@ public sealed partial class ProofingChecks
         var previous = definitions.Single( command => command.Id == "problem-previous" );
         var next = definitions.Single( command => command.Id == "problem-next" );
         Assert.True( previous.Shortcut == new CommandShortcut( Key.F8, ShortcutKeys.Shift ) && next.Shortcut == new CommandShortcut( Key.F8 ) );
-        Assert.True( previous.Title == UiText.PreviousValidationProblem && next.Title == UiText.NextValidationProblem );
+        Assert.True( previous.Title == FindingsText.PreviousValidationProblem && next.Title == FindingsText.NextValidationProblem );
         var ( studio, _ ) = ShowInspectingStudio();
         try
         {
@@ -63,7 +63,7 @@ public sealed partial class ProofingChecks
         Filter( row.DisplayName );
         Assert.True( ReferenceEquals( list.Items.Single(), row ), "Rule search did not return the published validation row" );
         Filter( FindingsText.RibbonAccessibilityAudit );
-        Assert.True( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
+        Assert.True( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == FindingsText.NoValidationProblemsListed,
             "Search did not scope the audit and validation navigation independently" );
         list.SelectedItem = audit;
         // Issue #464: editing search immediately removes a hidden row from navigation, before a deferred layout pass.
@@ -93,7 +93,7 @@ public sealed partial class ProofingChecks
         Assert.True( ReferenceEquals( list.SelectedItem, audit ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "<img src='a.png'/>",
             "Previous did not reveal the listed accessibility finding" );
         Execute( studio, "problem-filter-suggestions" );
-        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoAccessibilityProblemsListed );
+        Assert.True( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == FindingsText.NoAccessibilityProblemsListed );
         Execute( studio, "problem-filter-all" );
         Execute( studio, "problem-category-all" );
         Assert.True( list.ItemCount == 2 && Preserved( book, bytes ) && studio.Session.HistoryCount == history,
@@ -254,7 +254,7 @@ public sealed partial class ProofingChecks
         findings.SelectedIndex = 0;
         Execute( studio, "ignore-once" );
         var resolved = studio.Findings.Current( studio.Session, FindingSource.Proofing )!;
-        Assert.True( resolved.Run == proofing!.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
+        Assert.True( resolved.Run == proofing.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
             && findings.ItemCount == 2 && studio.Findings.Counts( studio.Session, FindingSource.Proofing ).Suggestions == 1,
             "Ignoring a finding did not record its resolution in the registry result" );
         // Issue #602: the published proofing result and the shared registry report the same unresolved count.
@@ -363,12 +363,7 @@ public sealed partial class ProofingChecks
         Assert.True( !DoubleTapFinding( studio, list ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ),
             "Double-tapping the empty table opened the selected finding" );
         // Issue #464: modified Enter belongs to the workspace shortcut, not the selected finding.
-        list.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( list, Key.Enter, CommandKeyModifiers );
         Assert.True( ReferenceEquals( studio.ProblemNavigationTask, navigation ), "Modified Enter opened the selected finding" );
         var row = list.ContainerFromIndex( list.SelectedIndex ) ?? throw new CheckFailedException( "The selected finding had no row" );
         DoubleTapFinding( studio, row );

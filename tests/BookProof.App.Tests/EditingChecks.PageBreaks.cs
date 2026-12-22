@@ -67,7 +67,7 @@ public sealed partial class EditingChecks
         Execute( studio, "page-breaks-hidden" );
         flow = RevisionFlow( studio );
         var hidden = RenderPixels( flow, 1, out _ );
-        var band = new PixelRect( ( int ) opened.Left, ( int ) ( between!.Value.Top - 4 ), ( int ) opened.Width, 9 );
+        var band = new PixelRect( ( int ) opened.Left, ( int ) ( between.Value.Top - 4 ), ( int ) opened.Width, 9 );
         Assert.True( studio.State.PageBreaks == PageBreakDisplay.Hidden && flow.PageBreaks == PageBreakDisplay.Hidden
             && MenuChecked( studio, "page-breaks-hidden" ) && !MenuChecked( studio, "page-breaks-zigzag" ) && !MenuChecked( studio, "page-breaks-line" ),
             "The page break commands did not choose and show the hidden display" );

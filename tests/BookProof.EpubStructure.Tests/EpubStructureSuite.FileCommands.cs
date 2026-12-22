@@ -100,8 +100,6 @@ public sealed partial class EpubStructureSuite
             }
         }
 
-        public string ContentsTitle => "contents";
-
         public string BookTitle => "book";
 
         public string? Selected { get; set; }

@@ -15,18 +15,24 @@ namespace Vipl.BookProof.Shell.Dialogs;
 public sealed record WorkspaceRibbonPreview( Func<CustomRibbonTab, Control> Draw, Action<Control> Release );
 
 /// <summary>
-/// What the ribbon editor works on: the definition, the commands it may place, the built-in tabs the workspace's kind
-/// of work can show with their titles, the names other kept workspaces already use, and the ribbon's renderer.
+/// What the ribbon editor works on: the definition, the built-in workspace it is based on, the commands it may place, the
+/// built-in tabs it names or its base has with their titles, the names other kept workspaces already use, and the
+/// ribbon's renderer.
 /// </summary>
 public sealed record WorkspaceDesignRequest( CustomWorkspace Workspace,
+    WorkspaceDescriptor Basis,
     IReadOnlyList<ISearchableCommand> Catalog,
     IReadOnlyList<( StudioRibbonTab Tab, string Title )> BuiltIn,
     IReadOnlyList<string> TakenNames,
-    WorkspaceRibbonPreview? Preview = null );
+    WorkspaceRibbonPreview? Preview = null )
+{
+    /// <summary>The tab's title, or its stable name when this application does not have the page.</summary>
+    internal string TabTitle( StudioRibbonTab tab ) => BuiltIn.FirstOrDefault( entry => entry.Tab == tab ).Title ?? tab.ToString();
+}
 
 /// <summary>
-/// Edits a workspace's name, the built-in tabs it shows, its own tabs, groups and command placements, and the tab it
-/// opens with. Every edit has a button, so nothing needs dragging, and an entry can also be dragged onto the place it
+/// Edits a workspace's name, the tab it opens with, the built-in tabs it shows and their order, and its own tabs, groups
+/// and command placements. Every edit has a button, so nothing needs dragging, and an entry can also be dragged onto the place it
 /// should take. The selected tab is previewed as the ribbon will draw it. Undo steps back through the edits, and
 /// nothing is kept until the dialog is confirmed with a definition that validates.
 /// </summary>
@@ -42,7 +48,7 @@ public sealed class WorkspaceDesignerDialog : DialogView
     private readonly TextBlock _error;
     private readonly Border _preview;
     private RibbonEntry? _dragged;
-    private readonly Dictionary<StudioRibbonTab, CheckBox> _builtIn = [];
+    private readonly BuiltInTabsPage _builtIn;
     private readonly Button _save, _addGroup, _addCommand, _moveUp, _moveDown, _remove, _undoButton;
     private CustomWorkspace _workspace;
     private RibbonEntry? _selected;
@@ -61,21 +67,7 @@ public sealed class WorkspaceDesignerDialog : DialogView
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
         }, ShellText.WorkspaceOpensWith );
-        var builtIn = new WrapPanel
-        {
-            Classes = { StudioClasses.WorkspaceDesignerTabs }
-        };
-        foreach ( var ( tab, title ) in request.BuiltIn )
-        {
-            var shown = Forms.Register( "WorkspaceDesignerTab_" + tab, new CheckBox
-            {
-                Content = title
-            }, ControlsText.Format( ShellText.ShowBuiltInTab, title ) );
-            shown.IsCheckedChanged += ( _, _ ) => Edit( () => ( CustomRibbonEditing.ShowBuiltIn( _workspace, tab, shown.IsChecked == true ), _selected ) );
-            _builtIn[ tab ] = shown;
-            builtIn.Children.Add( shown );
-        }
-
+        _builtIn = new( Forms, request, Change );
         _structure = Forms.Register( "WorkspaceDesignerStructure", new ListBox(), ShellText.WorkspaceOwnTabs );
         _entryName = Forms.TextField( "WorkspaceDesignerEntryName", "", ShellText.WorkspaceEntryName );
         _entryName.MaxLength = CustomWorkspaces.MaximumNameLength;
@@ -148,7 +140,7 @@ public sealed class WorkspaceDesignerDialog : DialogView
             Children =
             {
                 Docked( Text( ShellText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
-                Docked( Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
+                Docked( Row( _moveUp, _moveDown, _remove ), Dock.Bottom ),
                 Docked( Pair( ShellText.WorkspaceEntryName, _entryName, ShellText.CommandSize, _size ), Dock.Bottom ),
                 Docked( Row( addTab, _addGroup ), Dock.Bottom ),
                 _structure
@@ -172,9 +164,28 @@ public sealed class WorkspaceDesignerDialog : DialogView
             Children = { own }
         };
         Place( columns, commands, 0, 1 );
-        Content = Forms.PreviewForm( [ DialogTitle( Title ), Pair( ShellText.WorkspaceName, _name, ShellText.WorkspaceOpensWith, _initial ), builtIn, _preview, _error ], _save, columns );
+        var ownTabs = new DockPanel
+        {
+            Children = { Docked( _preview, Dock.Top ), columns }
+        };
+        var pages = Forms.Register( "WorkspaceDesignerPages", new TabControl
+        {
+            Classes = { StudioClasses.WorkspaceDesignerTabs },
+            Items =
+            {
+                Page( ShellText.WorkspaceBuiltInTabs, _builtIn.View ), Page( ShellText.WorkspaceOwnTabsPage, ownTabs )
+            }
+        } );
+        Content = Forms.PreviewForm( [ DialogTitle( Title ), Pair( ShellText.WorkspaceName, _name, ShellText.WorkspaceOpensWith, _initial ), _error ], _save, pages, _undoButton );
         ShowCatalog();
         ShowDesign();
+        return;
+
+        static TabItem Page( string title, Control content ) => new()
+        {
+            Header = title,
+            Content = content
+        };
     }
 
     /// <summary>The definition as it would be kept now, or null while it does not validate or its name is taken.</summary>
@@ -303,12 +314,8 @@ public sealed class WorkspaceDesignerDialog : DialogView
             var selected = rows.FirstOrDefault( row => row.Value == _selected );
             _structure.SelectedItem = selected;
             _selected = selected?.Value;
-            foreach ( var ( tab, shown ) in _builtIn )
-            {
-                shown.IsChecked = _workspace.Tabs.Contains( tab );
-            }
-
-            DialogOption<string>[] openings = [ .. _workspace.Tabs.Select( tab => new DialogOption<string>( tab.ToString(), _request.BuiltIn.FirstOrDefault( entry => entry.Tab == tab ).Title ?? tab.ToString() ) ),
+            _builtIn.Show( _workspace );
+            DialogOption<string>[] openings = [ .. _workspace.Tabs.Select( tab => new DialogOption<string>( tab.ToString(), _request.TabTitle( tab ) ) ),
                 .. _workspace.Ribbons.Select( ribbon => new DialogOption<string>( ribbon.Id, ribbon.Name ) ) ];
             _initial.ItemsSource = openings;
             _initial.SelectedItem = openings.FirstOrDefault( opening => opening.Value == _workspace.InitialTab );

@@ -1,19 +1,8 @@
-using System.Diagnostics;
-using System.Globalization;
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
-using System.Xml.Linq;
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using AvaloniaEdit;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
-using Microsoft.Extensions.DependencyInjection;
-using SkiaSharp;
-using Vipl.BookProof.Ribbon.Rendering;
+using Vipl.BookProof.Synchronization.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -50,12 +39,12 @@ public sealed partial class SynchronizationChecks
         language =>
     {
         var studio = OpenStudio();
-        CheckCaption( "sync-locked", UiText.SyncLockedMenu );
-        CheckCaption( "sync-manual", UiText.SyncManualMenu );
-        CheckCaption( "sync-books", UiText.SyncBooksLabel );
-        CheckCaption( "sync-pdf-original", UiText.SyncPdfOriginalLabel );
-        CheckCaption( "sync-pdf-revision", UiText.SyncPdfRevisionLabel );
-        CheckCaption( "sync-all", UiText.SyncAllLabel );
+        CheckCaption( "sync-locked", SynchronizationText.SyncLockedMenu );
+        CheckCaption( "sync-manual", SynchronizationText.SyncManualMenu );
+        CheckCaption( "sync-books", SynchronizationText.SyncBooksLabel );
+        CheckCaption( "sync-pdf-original", SynchronizationText.SyncPdfOriginalLabel );
+        CheckCaption( "sync-pdf-revision", SynchronizationText.SyncPdfRevisionLabel );
+        CheckCaption( "sync-all", SynchronizationText.SyncAllLabel );
         return;
 
         // #656: the menu contributed by Review must register its choices even before the first divider opens.

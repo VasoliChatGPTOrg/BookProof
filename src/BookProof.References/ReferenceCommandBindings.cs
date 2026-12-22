@@ -88,8 +88,7 @@ public sealed class ReferenceCommandBindings( Func<EditingSession?> current, Fun
             return text( "WorkspaceNotIncluded" );
         if ( session.Project.After is null )
             return text( "OpenARevisionEPUBFirst" );
-        var state = session.Workspace;
-        return pdfFocused() || state.ActiveSide != BookSide.Revision || session.FindBuffer( state.ActiveSide, state.ActivePath ) is { ReadOnly: true }
+        return pdfFocused() || session.Workspace.ActiveSide != BookSide.Revision || session.ActiveBuffer is { ReadOnly: true }
             ? ReferenceUiText.RefreshCitationsRevisionOnly : null;
     }
 }

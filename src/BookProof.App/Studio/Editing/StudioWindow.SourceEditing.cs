@@ -100,7 +100,7 @@ public sealed partial class StudioWindow
         return RefreshAfterStructureChangeAsync();
     }
 
-    private SourceBuffer? ActiveBuffer => Session.FindBuffer( State.ActiveSide, State.ActivePath );
+    private SourceBuffer? ActiveBuffer => Session.ActiveBuffer;
 
     private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && Selections.ActiveHtml;
 
@@ -119,13 +119,11 @@ public sealed partial class StudioWindow
         public SourceBuffer? ActiveBuffer => Window.ActiveBuffer;
 
         public ViewChoice<string>[] SourceScopes => [ new( SourceTransformCommands.Chapter, ControlsText.OptimizationCurrentHtml ),
-            new( SourceTransformCommands.Book, UiText.RibbonWholeBook ), new( SourceTransformCommands.Selection, ControlsText.OptimizationSelection ) ];
+            new( SourceTransformCommands.Book, RibbonText.RibbonWholeBook ), new( SourceTransformCommands.Selection, ControlsText.OptimizationSelection ) ];
 
         public SourceCommandWorkflows SourceEdits => Window._sourceEdits;
 
         public bool ActiveSourceIsCss => !Window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
-
-        public string FormatTitle => UiText.FormatSource;
 
         public string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
 

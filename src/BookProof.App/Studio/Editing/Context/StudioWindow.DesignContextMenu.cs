@@ -14,12 +14,12 @@ public sealed partial class StudioWindow
         new( FormattingText.Styles, null, "update-style-from-selection", "new-style", "modify-style" ),
         new( null, null, [ "element-language", .. StudioCommandCatalog.On( StudioCommandSurface.DesignText ).Select( command => command.Id ),
             "insert-link", "insert-footnote", "element-attributes" ] ),
-        new( UiText.Table, () => ContextUnavailable( StudioRibbonTab.Table ) is null,
+        new( RibbonText.Table, () => ContextUnavailable( StudioRibbonTab.Table ) is null,
             "table-row-above", "table-row-below", "table-column-before", "table-column-after", "table-delete-row", "table-delete-column", "table-merge-cells", "table-split-cell", "table-caption" ),
-        new( UiText.Image, () => AnyAvailable( "image-align", "replace-resource" ), "image-align", "replace-resource" ),
+        new( RibbonText.Image, () => AnyAvailable( "image-align", "replace-resource" ), "image-align", "replace-resource" ),
         new( null, () => AnyAvailable( "footnote-remove" ), "footnote-remove" ),
         // Adding a word is always possible, so the finding itself decides whether the proofing actions belong here.
-        new( UiText.Proofing, () => AnyAvailable( "ignore-once" ), "replace-proof-issue", "ignore-once", "ignore-all", "add-project-word" ),
+        new( RibbonText.Proofing, () => AnyAvailable( "ignore-once" ), "replace-proof-issue", "ignore-once", "ignore-all", "add-project-word" ),
         new( ControlsText.Review, () => AnyAvailable( "accept", "restore", "skip-change", "mark-unresolved" ), "accept", "restore", "skip-change", "mark-unresolved" ),
         new( null, null, "view-code" )
     ];

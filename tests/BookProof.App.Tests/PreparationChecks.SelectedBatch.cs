@@ -16,7 +16,7 @@ public sealed partial class PreparationChecks
         var ( books, revision ) = SnapshotBooks( studio );
         list.SelectedItems!.Clear();
         Dispatcher.UIThread.RunJobs();
-        Assert.True( studio.SearchCommandsFor( "batch-selected" ).Single( match => match.Id == "batch-selected" ).DisabledReason == UiText.ReviewBatchSelectChanges, "Batch was offered without a selection" );
+        Assert.True( studio.SearchCommandsFor( "batch-selected" ).Single( match => match.Id == "batch-selected" ).DisabledReason == ReviewText.ReviewBatchSelectChanges, "Batch was offered without a selection" );
 
         TextChange[] chosen = [ all[ 0 ], all[ 2 ] ];
         foreach ( var change in chosen )
@@ -36,7 +36,7 @@ public sealed partial class PreparationChecks
             return true;
         };
         Execute( studio, "batch-selected" );
-        Assert.True( studio.Session.Project.Reviewed.Count == 0 && !studio.Session.CanUndo && studio.GlobalStatus.Text == UiText.ReviewBatchChanged, "A changed selection still recorded the batch" );
+        Assert.True( studio.Session.Project.Reviewed.Count == 0 && !studio.Session.CanUndo && studio.GlobalStatus.Text == ReviewText.ReviewBatchChanged, "A changed selection still recorded the batch" );
 
         list.SelectedItems.Add( chosen[ 1 ] );
         Dispatcher.UIThread.RunJobs();

@@ -141,6 +141,22 @@ public static class CustomWorkspaces
     public static ImmutableArray<CustomWorkspace> Collisions( IEnumerable<CustomWorkspace> kept, CustomWorkspace incoming ) =>
         [ .. kept.Where( workspace => workspace.Id == incoming.Id || string.Equals( workspace.Name, incoming.Name, StringComparison.OrdinalIgnoreCase ) ) ];
 
+    /// <summary>Whether a kept workspace can take the name: it is usable, and no other kept workspace has it.</summary>
+    public static bool CanRename( ImmutableArray<CustomWorkspace> kept, CustomWorkspace workspace, string? name ) => ValidName( name ) is { } renamed
+        && !kept.Any( other => other.Id != workspace.Id && string.Equals( other.Name, renamed, StringComparison.OrdinalIgnoreCase ) );
+
+    public static ImmutableArray<CustomWorkspace> Rename( ImmutableArray<CustomWorkspace> kept, CustomWorkspace workspace, string name ) =>
+        kept.Replace( workspace, workspace with
+        {
+            Name = CheckedName( name )
+        } );
+
+    /// <summary>Adds a copy after the workspace, with its own ID and the first free numbered name; a full list stays as it is.</summary>
+    public static ImmutableArray<CustomWorkspace> Duplicate( ImmutableArray<CustomWorkspace> kept, CustomWorkspace workspace ) =>
+        kept.Length < MaximumCount ? kept.Insert( kept.IndexOf( workspace ) + 1, Copy( kept, workspace ) ) : kept;
+
+    public static ImmutableArray<CustomWorkspace> Delete( ImmutableArray<CustomWorkspace> kept, CustomWorkspace workspace ) => kept.Remove( workspace );
+
     /// <summary>
     /// Adds a validated workspace to the kept list. A collision replaces the kept workspaces it collides with, or keeps
     /// them and gives the incoming one a new ID and the first free numbered name.
@@ -152,18 +168,7 @@ public static class CustomWorkspaces
         var added = incoming;
         if ( collided.Length > 0 && collision == WorkspaceCollision.KeepBoth )
         {
-            var taken = kept.Select( workspace => workspace.Name ).ToHashSet( StringComparer.OrdinalIgnoreCase );
-            var name = incoming.Name;
-            for ( var suffix = 2; taken.Contains( name ); suffix ++ )
-            {
-                name = ErrorText.Format( RibbonContractsErrors.NumberedWorkspaceName, incoming.Name, suffix );
-            }
-
-            added = incoming with
-            {
-                Id = NewId(),
-                Name = CheckedName( name )
-            };
+            added = Copy( kept, incoming );
             collided = [];
         }
 
@@ -171,11 +176,30 @@ public static class CustomWorkspaces
         return result.Length <= MaximumCount ? result : throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.TooManyCustomWorkspaces, MaximumCount ) );
     }
 
+    /// <summary>The workspace under a new ID and the first free name. A long name is shortened, so that its number still fits.</summary>
+    private static CustomWorkspace Copy( ImmutableArray<CustomWorkspace> kept, CustomWorkspace workspace )
+    {
+        var taken = kept.Select( other => other.Name ).ToHashSet( StringComparer.OrdinalIgnoreCase );
+        var name = workspace.Name;
+        for ( var number = 2; taken.Contains( name ); number ++ )
+        {
+            var room = MaximumNameLength - ErrorText.Format( RibbonContractsErrors.NumberedWorkspaceName, "", number ).Length;
+            name = ErrorText.Format( RibbonContractsErrors.NumberedWorkspaceName, workspace.Name[ .. Math.Min( workspace.Name.Length, room ) ], number );
+        }
+
+        return workspace with
+        {
+            Id = NewId(),
+            Name = name
+        };
+    }
+
     private static ImmutableArray<T> Listed<T>( ImmutableArray<T> values ) => values.IsDefault ? [] : values;
 
-    private static string CheckedName( string? name ) => name?.Trim() is { Length: > 0 and <= MaximumNameLength } trimmed && !trimmed.Any( char.IsControl )
-        ? trimmed
-        : throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceNameIsInvalid, MaximumNameLength ) );
+    private static string? ValidName( string? name ) => name?.Trim() is { Length: > 0 and <= MaximumNameLength } trimmed && !trimmed.Any( char.IsControl ) ? trimmed : null;
+
+    private static string CheckedName( string? name ) => ValidName( name )
+        ?? throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceNameIsInvalid, MaximumNameLength ) );
 
     private static void RefuseDuplicates( IEnumerable<string> ids )
     {

@@ -35,11 +35,7 @@ public sealed partial class NavigationChecks
 
         var heading = Search( "editorial", SearchCategory.Structure ).First( place => place.Target is DocumentLocation { Side: BookSide.Revision } );
         palette.Results.SelectedItem = heading;
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Pump( task );
         Assert.True( studio.ActiveCommandPalette is null && studio.State is { ActiveSide: BookSide.Revision, ActivePath: "book.xhtml" }
                                                    && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.SourceOffset == ( ( DocumentLocation ) heading.Target ).SourceOffset,
@@ -75,11 +71,7 @@ public sealed partial class NavigationChecks
         KeyStroke( studio, Key.LeftShift, RawInputModifiers.Shift, PhysicalKey.ShiftLeft, null );
         var palette = studio.ActiveCommandPalette;
         Assert.True( palette is { Category: SearchCategory.All }, "Double Shift did not open Search Everywhere on All" );
-        palette!.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Escape
-        } );
+        SendKey( palette, Key.Escape );
         Dispatcher.UIThread.RunJobs();
         Assert.True( studio.ActiveCommandPalette is null, "Escape did not close Search Everywhere" );
     }

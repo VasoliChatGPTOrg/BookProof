@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     private static string DescribeCommandState( string id, string name, bool? active )
     {
         var tip = CommandTip( id, name );
-        return active is { } on ? UiText.Format( ControlsText.TwoPartDetail, tip, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : tip;
+        return active is { } on ? UiText.Format( ControlsText.TwoPartDetail, tip, on ? ControlsText.CommandStateOn : ControlsText.CommandStateOff ) : tip;
     }
 
     private void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string>? help = null ) => PlacedCommands.Refresh( ids, help );

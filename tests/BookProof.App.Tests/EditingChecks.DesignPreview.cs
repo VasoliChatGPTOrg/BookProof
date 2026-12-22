@@ -42,11 +42,7 @@ public sealed partial class EditingChecks
 
         // Keyboard focus previews as the pointer does; Escape and moving focus away both restore.
         Assert.True( PreviewsWhenFocused( distinct[ 0 ] ), "Focusing a card did not preview its design" );
-        distinct[ 0 ].RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Escape
-        } );
+        SendKey( distinct[ 0 ], Key.Escape );
         Assert.True( Look() == original, "Escape did not restore the pane" );
         Assert.True( PreviewsWhenFocused( distinct[ 1 ] ), "Focusing the next card did not preview it" );
         studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => !button.Classes.Contains( "studio-design-card" ) && button is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, Focusable: true } ).Focus();

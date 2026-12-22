@@ -377,4 +377,40 @@
   <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
     <value>Zameni izabranu sliku ili font</value>
   </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste uredili metapodatke paketa.</value>
+  </data>
+  <data name="ApplyOrDiscardThePackageDraftFirst" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt dokumenta paketa pre uređivanja metapodataka.</value>
+  </data>
+  <data name="EditBookMetadata" xml:space="preserve">
+    <value>Uredi metapodatke knjige</value>
+  </data>
+  <data name="AddADocumentAfterTheSelection" xml:space="preserve">
+    <value>Dodaj dokument posle izabranog</value>
+  </data>
+  <data name="RenameTheSelectedFile" xml:space="preserve">
+    <value>Preimenuj izabranu datoteku</value>
+  </data>
+  <data name="RemoveTheSelectedFile" xml:space="preserve">
+    <value>Ukloni izabranu datoteku</value>
+  </data>
+  <data name="MoveTheSelectedDocumentEarlier" xml:space="preserve">
+    <value>Pomeri izabrani dokument ranije</value>
+  </data>
+  <data name="MoveTheSelectedDocumentLater" xml:space="preserve">
+    <value>Pomeri izabrani dokument kasnije</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste dodali, preimenovali, uklonili ili preuredili njene datoteke.</value>
+  </data>
+  <data name="SelectARevisionFileInBook" xml:space="preserve">
+    <value>Prvo izaberite datoteku revizije u panelu Knjiga.</value>
+  </data>
+  <data name="RibbonSectionBreak" xml:space="preserve">
+    <value>Prelom odeljka</value>
+  </data>
+  <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
+    <value>Pronađi reference na izabranu datoteku</value>
+  </data>
 </root>

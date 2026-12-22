@@ -31,12 +31,12 @@ public sealed class ShellCommandCatalogTests
         Assert.True( Assert.Single( catalog.DraftReset ).RefreshOnContentChange );
     }
 
-    // #646. Reset has its own slot in the preset group and appears only once in the picker.
+    // #646. Reset has its own slot in the preset group and appears only once in the picker. #412 adds the management of kept workspaces.
     [ Fact ]
     public void SharesLayoutPickerActions()
     {
         var actions = WorkspaceManagementMenu.Layouts.Concat( WorkspaceManagementMenu.Workspaces ).ToArray();
-        Assert.Equal( [ "layout-save-as", "layout-manage", "workspace-customize", "workspace-import", "workspace-export" ], actions.Select( item => item.Id ) );
+        Assert.Equal( [ "layout-save-as", "layout-manage", "workspace-customize", "workspace-manage", "workspace-import", "workspace-export" ], actions.Select( item => item.Id ) );
         Assert.Equal( WorkspaceManagementMenu.Definitions( "workspace" ).Select( item => ( item.Id, item.Title, item.Icon ) ),
             actions.Select( item => ( item.Id, item.Title, ( string? ) item.Icon ) ) );
     }

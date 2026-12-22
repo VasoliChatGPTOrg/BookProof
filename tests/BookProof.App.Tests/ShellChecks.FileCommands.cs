@@ -1,13 +1,4 @@
-using System.IO.Compression;
-using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -133,23 +124,15 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         var palette = studio.ActiveCommandPalette;
         Assert.True( palette is not null && TopLevel.GetTopLevel( palette ) is Window { IsVisible: true } );
-        palette!.Query.Text = "export";
+        palette.Query.Text = "export";
         Dispatcher.UIThread.RunJobs();
         var result = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "export" );
         Assert.True( result.DisabledReason is not null );
         palette.Results.SelectedItem = result;
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Dispatcher.UIThread.RunJobs();
         Assert.True( ReferenceEquals( studio.ActiveCommandPalette, palette ) && Find<TextBlock>( palette, "CommandHint" ).Text!.Contains( "revision EPUB" ) );
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Escape
-        } );
+        SendKey( palette, Key.Escape );
         Dispatcher.UIThread.RunJobs();
         Assert.True( studio.ActiveCommandPalette is null && !studio.Session.Dirty );
     }
@@ -166,11 +149,7 @@ public sealed partial class ShellChecks
         palette.Query.Text = "footnotes";
         Dispatcher.UIThread.RunJobs();
         palette.Results.SelectedItem = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "compare-notes" );
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Pump( task );
         Assert.True( studio.Session.Project.Options.Scope == TextScope.Footnotes && buffer.Modified && buffer.Draft == draft );
         Execute( studio, "three-way" );
@@ -181,11 +160,7 @@ public sealed partial class ShellChecks
         palette.Query.Text = "inspector";
         Dispatcher.UIThread.RunJobs();
         palette.Results.SelectedIndex = 0;
-        palette.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.Enter
-        } );
+        SendKey( palette, Key.Enter );
         Pump( task );
         Assert.True( studio.InspectorHost.IsVisible && studio.State is { ThreeWay: true, InspectorPinned: true } && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 );
         Pump( studio.RefreshLiveAsync() );
@@ -312,12 +287,7 @@ public sealed partial class ShellChecks
                     exports ++;
                     return Task.CompletedTask;
                 };
-        studio.RaiseEvent( new KeyEventArgs
-        {
-            RoutedEvent = InputElement.KeyDownEvent,
-            Key = Key.S,
-            KeyModifiers = CommandKeyModifiers
-        } );
+        SendKey( studio, Key.S, CommandKeyModifiers );
         Pump( studio.WhenIdleAsync() );
         Assert.True( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Code } && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "wrong" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin );
         Assert.True( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && studio.GlobalStatus.Text!.Contains( "No files were written" ) && studio.GlobalStatus.Text.Contains( "second.xhtml" ) );

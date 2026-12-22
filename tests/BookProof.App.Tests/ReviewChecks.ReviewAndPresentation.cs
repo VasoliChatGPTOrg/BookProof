@@ -1,15 +1,9 @@
-using System.IO.Compression;
 using System.Text;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -500,7 +494,7 @@ public sealed partial class ReviewChecks
         dialog.Close();
         var studio = OpenRevision( Sample( "revision.epub" ) );
         studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
-        var definitions = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Styles ), UiText.RibbonDefinitions );
+        var definitions = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Styles ), EditWorkspaceText.RibbonDefinitions );
         var modify = definitions.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "modify-style" ) );
         modify.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
@@ -540,7 +534,7 @@ public sealed partial class ReviewChecks
         dialog.Close();
 
         var studio = OpenRevision( Sample( "revision.epub" ) );
-        var buffer = SelectBookParagraph( studio, 1 );
+        SelectBookParagraph( studio, 1 );
         Assert.EndsWith( FormattingText.NoNamedClassSuffix, ParagraphValue( studio, "Selection" ), StringComparison.Ordinal );
         Assert.True( ParagraphValue( studio, "Font" ) == ControlsText.Inherited && ParagraphValue( studio, "Spacing" ) == "1.5" );
         studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );

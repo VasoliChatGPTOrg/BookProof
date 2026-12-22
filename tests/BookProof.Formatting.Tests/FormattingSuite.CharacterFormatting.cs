@@ -107,10 +107,8 @@ public sealed partial class FormattingSuite
 
     // #218 and #646. A color in the menu is its own command, whose value follows the prefix.
     [ Theory( DisplayName = "Each color command writes its own property and value" ) ]
-    [ InlineData( "text-color:#8b0000", "color", "#8b0000" ) ]
-    [ InlineData( "highlight:#fff59d", "background-color", "#fff59d" ) ]
-    [ InlineData( "color-default", "color", "inherit" ) ]
-    [ InlineData( "custom-text-color", "color", "#112233" ) ]
+    [ InlineData( "text-color:#8b0000", "color", "#8b0000" ), InlineData( "highlight:#fff59d", "background-color", "#fff59d" ) ]
+    [ InlineData( "color-default", "color", "inherit" ), InlineData( "custom-text-color", "color", "#112233" ) ]
     public async Task ColorCommands( string command, string property, string value )
     {
         using var host = await CharacterHost.OpenAsync( "<p>Alpha beta</p>" );

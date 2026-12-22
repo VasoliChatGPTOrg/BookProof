@@ -38,7 +38,7 @@ public sealed partial class EditingChecks
             Execute( studio, menu );
             var opened = studio.Commands[ menu ].OfType<Button>().Select( button => button.ContextMenu ).FirstOrDefault( context => context?.IsOpen == true );
             Assert.True( opened is { ItemCount: > 1 }, $"The {menu} command did not open its menu" );
-            opened!.Close();
+            opened.Close();
         }
         Execute( studio, "paragraph-tag:h3" );
         Assert.True( ParagraphValue( studio, "Tag" ) == "h3", "The heading menu's tag command did not retag the paragraph" );
@@ -50,12 +50,12 @@ public sealed partial class EditingChecks
         Dispatcher.UIThread.RunJobs();
         Assert.True( studio.Commands[ "copy" ].All( control => control.IsEnabled ) && studio.Commands[ "cut" ].All( control => control.IsEnabled ) );
         Execute( studio, "copy" );
-        Assert.True( studio.GlobalStatus.Text == UiText.SelectionCopied && editor.Text.Contains( "Second paragraph", StringComparison.Ordinal ), "Copy changed the source or gave no confirmation" );
+        Assert.True( studio.GlobalStatus.Text == DocumentSurfacesText.SelectionCopied && editor.Text.Contains( "Second paragraph", StringComparison.Ordinal ), "Copy changed the source or gave no confirmation" );
         Execute( studio, "cut" );
-        Assert.True( studio.GlobalStatus.Text == UiText.SelectionCut && !editor.Text.Contains( "Second paragraph", StringComparison.Ordinal ), "Cut did not remove the selected text" );
+        Assert.True( studio.GlobalStatus.Text == DocumentSurfacesText.SelectionCut && !editor.Text.Contains( "Second paragraph", StringComparison.Ordinal ), "Cut did not remove the selected text" );
         editor.Select( 0, 0 );
         Execute( studio, "copy" );
-        Assert.True( studio.GlobalStatus.Text == UiText.SelectTextToCopyOrCut, "Copy without selected text gave no reason" );
+        Assert.True( studio.GlobalStatus.Text == DocumentSurfacesText.SelectTextToCopyOrCut, "Copy without selected text gave no reason" );
         return;
         Color? RunColor( Func<Run, IBrush?> brush ) => brush( SelectDesignText( studio, "a", "Alpha ".Length, "Alpha beta".Length ).Display.Inlines!.OfType<Run>().Single( run => run.Text == "beta" ) ) is ISolidColorBrush solid ? solid.Color : null;
     }

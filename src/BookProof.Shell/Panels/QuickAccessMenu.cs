@@ -25,9 +25,7 @@ public interface IQuickAccessHost
 /// <summary>The application menu rechecks commands and refreshes recent files on each opening.</summary>
 public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles recentFiles )
 {
-    private const string Command = "application-menu";
-
-    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [ ( Command, "ApplicationMenu", "folder" ) ];
+    internal const string Command = "application-menu";
 
     private Button? _trigger;
 

@@ -44,7 +44,7 @@ public sealed class SourceToolPanel
     {
         var session = _session();
         var state = session.Workspace;
-        var buffer = session.FindBuffer( state.ActiveSide, state.ActivePath ) ?? ( state.ActivePath is { } path && session.BookFor( state.ActiveSide ) is { } book && book.FindResource( path ) is { IsText: true }
+        var buffer = session.ActiveBuffer ?? ( state.ActivePath is { } path && session.BookFor( state.ActiveSide ) is { } book && book.FindResource( path ) is { IsText: true }
             ? session.Open( state.ActiveSide, path )
             : null );
         Show( buffer );

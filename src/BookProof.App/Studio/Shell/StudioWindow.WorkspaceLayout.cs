@@ -110,9 +110,9 @@ public sealed partial class StudioWindow
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch
     {
-        WorkspaceLayoutKind.Edit => UiText.Edit,
+        WorkspaceLayoutKind.Edit => ShellText.Edit,
         WorkspaceLayoutKind.PdfCompare => UiText.PdfThreeWayLayout,
-        _ => UiText.Compare
+        _ => ShellText.Compare
     };
 
     private readonly WorkspacePanelLayout _panels;
@@ -171,7 +171,7 @@ public sealed partial class StudioWindow
         {
             State.DarkPaper = !State.DarkPaper;
             await RefreshAfterStructureChangeAsync();
-            GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
+            GlobalStatus.Text = State.DarkPaper ? RibbonText.DarkDocumentPaper : UiText.LightDocumentPaper;
         } );
     }
 

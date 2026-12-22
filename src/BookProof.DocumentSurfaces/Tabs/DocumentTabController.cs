@@ -295,7 +295,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         var closeOthers = Item( DocumentSurfacesText.CloseOtherTabs, () => CloseOtherDocumentTabsAsync( location ) );
         menu.Items.Add( new Separator() );
         menu.Items.Add( closeOthers );
-        var pin = Item( State.IsPinned( location.Side, location.Path ) ? DocumentSurfacesText.UnpinTab : host.PinLabel, () => ToggleDocumentTabPinAsync( location ) );
+        var pin = Item( State.IsPinned( location.Side, location.Path ) ? DocumentSurfacesText.UnpinTab : DocumentSurfacesText.PinTab, () => ToggleDocumentTabPinAsync( location ) );
         pin.Tag = PinMenuItem;
         menu.Items.Add( pin );
         menu.Items.Add( Item( DocumentSurfacesText.SplitRight, () => host.ExecuteAsync( "split-document-right" ) ) );
@@ -435,7 +435,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         var pinned = State.IsPinned( location.Side, location.Path );
         tab.Classes.Set( StudioClasses.Pinned, pinned );
         // The tab's menu names the action that is possible now.
-        tab.ContextMenu?.Items.OfType<MenuItem>().FirstOrDefault( item => Equals( item.Tag, PinMenuItem ) )?.Header = pinned ? DocumentSurfacesText.UnpinTab : host.PinLabel;
+        tab.ContextMenu?.Items.OfType<MenuItem>().FirstOrDefault( item => Equals( item.Tag, PinMenuItem ) )?.Header = pinned ? DocumentSurfacesText.UnpinTab : DocumentSurfacesText.PinTab;
         if ( pinned )
         {
             AutomationProperties.SetHelpText( tab, DocumentSurfacesText.PinnedTabHelpPrefix + AutomationProperties.GetHelpText( tab ) );

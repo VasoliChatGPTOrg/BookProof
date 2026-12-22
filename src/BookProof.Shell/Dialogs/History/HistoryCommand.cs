@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Shell.Dialogs;
@@ -7,9 +6,7 @@ namespace Vipl.BookProof.Shell.Dialogs;
 public sealed class HistoryCommand( Func<EditingSession?> current, Func<SourceBuffer?> active,
     Func<HistoryOverview, Task<HistoryDirection?>> prompt, Func<bool, Task> step, Action<string> report )
 {
-    private const string Command = "history";
-
-    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [ ( Command, "History", "history" ) ];
+    internal const string Command = "history";
 
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration => router.Register( Command, ShowAsync, Unavailable );
 

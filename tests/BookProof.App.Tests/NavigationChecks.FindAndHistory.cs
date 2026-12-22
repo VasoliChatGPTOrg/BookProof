@@ -1,25 +1,16 @@
-using System.IO.Compression;
-using System.Text;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
-using AvaloniaEdit.Editing;
-using Vipl.BookProof.Ribbon.Rendering;
-using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class NavigationChecks
 {
-    /// <summary>As <see cref="OpenEditNavigationRevision"/>, with the book's bytes taken before it is loaded.</summary>
+    /// <summary>Opens the navigation book as the Revision of an editing window, with its bytes taken before it is loaded.</summary>
     private ( StudioWindow Studio, Book Book, Dictionary<string, byte[]> Bytes ) OpenEditNavigationRevisionSnapshot()
     {
         var studio = OpenStudio( "edit" );
@@ -667,12 +658,10 @@ public sealed partial class NavigationChecks
         foreach ( var ( extension, command ) in new[] { ( ".html", "report-html" ), ( ".txt", "report-text" ) } )
         {
             var destination = Path.ChangeExtension( path, extension );
-            studio.Files.SavePath = ( _, pattern ) =>
-            {
-                Assert.True( pattern == "*" + extension );
-                return Task.FromResult<string?>( destination );
-            };
+            var saving = new AskedDialog<string>();
+            studio.Files.SavePath = ( _, pattern ) => saving.Answer( pattern, destination );
             Execute( studio, command );
+            Assert.Equal( "*" + extension, saving.Request );
             var document = File.ReadAllText( destination );
             Assert.True( document.Length > 0 && buffer.Modified && ( extension == ".html" ? document.Contains( "<table>", StringComparison.Ordinal ) : !document.StartsWith( "<!doctype", StringComparison.Ordinal ) ) );
         }

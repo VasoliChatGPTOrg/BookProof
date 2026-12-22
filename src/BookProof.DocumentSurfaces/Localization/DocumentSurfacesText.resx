@@ -732,4 +732,28 @@
   <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
     <value>Use Split in a book source to link its Code and Design viewports.</value>
   </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Design" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="NoDocumentSelected" xml:space="preserve">
+    <value>No document selected</value>
+  </data>
+  <data name="Split" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="SelectTextToCopyOrCut" xml:space="preserve">
+    <value>Select text in Code or Design to copy or cut it.</value>
+  </data>
+  <data name="OpenTheParagraphToCutText" xml:space="preserve">
+    <value>Open the paragraph for editing, or use Code, to cut text.</value>
+  </data>
+  <data name="SelectionCut" xml:space="preserve">
+    <value>Cut the selected text to the clipboard.</value>
+  </data>
+  <data name="SelectionCopied" xml:space="preserve">
+    <value>Copied the selected text to the clipboard.</value>
+  </data>
 </root>

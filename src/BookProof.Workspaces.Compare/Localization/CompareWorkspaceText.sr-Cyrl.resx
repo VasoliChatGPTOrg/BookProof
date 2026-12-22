@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from CompareWorkspaceText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Comparison" xml:space="preserve">
+    <value>Поређење</value>
+  </data>
+  <data name="ReturnToEditor" xml:space="preserve">
+    <value>Назад у уређивач</value>
+  </data>
+  <data name="Label2Way" xml:space="preserve">
+    <value>Двосмерно</value>
+  </data>
+  <data name="Label3Way" xml:space="preserve">
+    <value>Тросмерно</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Извори</value>
+  </data>
+  <data name="BatchReview" xml:space="preserve">
+    <value>Групни преглед</value>
+  </data>
+  <data name="RibbonChooseFile" xml:space="preserve">
+    <value>Изабери датотеку…</value>
+  </data>
+  <data name="RibbonSourceProperties" xml:space="preserve">
+    <value>Својства извора</value>
+  </data>
+  <data name="RibbonRemoveSource" xml:space="preserve">
+    <value>Уклони извор</value>
+  </data>
+  <data name="RibbonOriginalOcr" xml:space="preserve">
+    <value>Изворни OCR</value>
+  </data>
+  <data name="RibbonCurrentEpub" xml:space="preserve">
+    <value>Текући EPUB</value>
+  </data>
+  <data name="RibbonScannedPdf" xml:space="preserve">
+    <value>Скенирани PDF</value>
+  </data>
+  <data name="RibbonStyleComparison" xml:space="preserve">
+    <value>Поређење стилова</value>
+  </data>
+  <data name="RibbonHtmlStructure" xml:space="preserve">
+    <value>HTML структура</value>
+  </data>
+  <data name="RibbonDiffOptions" xml:space="preserve">
+    <value>Опције поређења</value>
+  </data>
+  <data name="RibbonFirstChange" xml:space="preserve">
+    <value>Прва промена</value>
+  </data>
+  <data name="RibbonLastChange" xml:space="preserve">
+    <value>Последња промена</value>
+  </data>
+  <data name="RibbonAllChanges" xml:space="preserve">
+    <value>Све промене</value>
+  </data>
+  <data name="RibbonConfirmed" xml:space="preserve">
+    <value>Потврђено</value>
+  </data>
+  <data name="RibbonRestored" xml:space="preserve">
+    <value>Враћено</value>
+  </data>
+  <data name="RibbonSkipped" xml:space="preserve">
+    <value>Прескочено</value>
+  </data>
+  <data name="RibbonChangeStatus" xml:space="preserve">
+    <value>Статус промене</value>
+  </data>
+  <data name="RibbonFormatting" xml:space="preserve">
+    <value>Форматирање</value>
+  </data>
+  <data name="RibbonTypes" xml:space="preserve">
+    <value>Типови</value>
+  </data>
+  <data name="RibbonVisibleChanges" xml:space="preserve">
+    <value>Видљиве промене</value>
+  </data>
+  <data name="RibbonReviewReport" xml:space="preserve">
+    <value>Извештај о верификацији</value>
+  </data>
+  <data name="RibbonBatch" xml:space="preserve">
+    <value>Групни преглед</value>
+  </data>
+  <data name="UniformTypographyGroup" xml:space="preserve">
+    <value>Читање ред по ред</value>
+  </data>
+  <data name="VisibleReferenceSources" xml:space="preserve">
+    <value>Видљиви референтни извори</value>
+  </data>
+  <data name="ShowOriginalReference" xml:space="preserve">
+    <value>Прикажи референтни оригинал</value>
+  </data>
+  <data name="ShowPdfReference" xml:space="preserve">
+    <value>Прикажи референтни скенирани PDF</value>
+  </data>
+  <data name="KeepOneReferenceVisible" xml:space="preserve">
+    <value>Задржите видљивим бар један референтни извор.</value>
+  </data>
+  <data name="OriginalReferenceHiddenStatus" xml:space="preserve">
+    <value>Оригинал је склоњен из приказа. Остаје прикључен и поређење је непромењено.</value>
+  </data>
+  <data name="OriginalReferenceShownStatus" xml:space="preserve">
+    <value>Оригинал је поново приказан.</value>
+  </data>
+  <data name="PdfReferenceHiddenStatus" xml:space="preserve">
+    <value>Скенирани PDF је склоњен из приказа. Остаје прикључен са својим поравнањем.</value>
+  </data>
+  <data name="PdfReferenceShownStatus" xml:space="preserve">
+    <value>Скенирани PDF је приказан.</value>
+  </data>
+  <data name="AttachOriginalToShowIt" xml:space="preserve">
+    <value>Прикључите оригинал пре приказивања.</value>
+  </data>
+  <data name="AttachPdfToShowIt" xml:space="preserve">
+    <value>Прикључите скенирани PDF пре приказивања.</value>
+  </data>
+  <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
+    <value>Отворите радни простор Поређење да бисте изабрали видљиве референтне изворе.</value>
+  </data>
+</root>

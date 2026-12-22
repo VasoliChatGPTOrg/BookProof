@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Vipl.BookProof.Ribbon.Workspaces;
 
 /// <summary>Resolve an imported layout against this edition without changing its portable definition.</summary>
@@ -33,5 +35,15 @@ public sealed record WorkspaceRibbonLayout( WorkspaceDescriptor Descriptor, stri
             Optional = saved.Optional,
             First = first
         }, custom?.Id );
+    }
+
+    /// <summary>
+    /// The installed pages in the workspace's order: the tabs of its header, those under More tabs, then the pages it
+    /// hides in the order they came.
+    /// </summary>
+    public ImmutableArray<T> Arranged<T>( IEnumerable<T> pages, Func<T, StudioRibbonTab> tab )
+    {
+        ImmutableArray<StudioRibbonTab> order = [ .. Descriptor.Tabs, .. Descriptor.Optional ];
+        return [ .. pages.OrderBy( page => order.IndexOf( tab( page ) ) is >= 0 and var place ? place : order.Length ) ];
     }
 }

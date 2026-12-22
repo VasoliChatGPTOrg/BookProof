@@ -121,7 +121,7 @@ public abstract partial class GuiSuite
     /// <summary>Opens the expanded style gallery of Home's Active style group and returns the group, the gallery and its panel.</summary>
     private protected static ( Control Group, Flyout Gallery, Control Panel ) ExpandHomeStyleGallery( StudioWindow studio )
     {
-        var group = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Home ), UiText.RibbonActiveStyle );
+        var group = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Home ), EditWorkspaceText.RibbonActiveStyle );
         studio.UpdateLayout();
         var expand = group.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is Flyout );
         var gallery = ( Flyout ) expand.Tag!;

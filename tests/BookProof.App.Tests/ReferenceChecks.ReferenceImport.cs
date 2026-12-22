@@ -44,15 +44,11 @@ public sealed partial class ReferenceChecks
         File.WriteAllText( path, "@book{one, title={Jedan}}" );
         var version = studio.Session.ChangeVersion;
         studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( path );
-        var asked = false;
-        studio.DialogAnswers.ReferenceDestination = project =>
-        {
-            Assert.True( project is null, "An empty window offered a project library" );
-            asked = true;
-            return Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Project );
-        };
+        var asked = new AskedDialog<ReferenceImportPreview?>();
+        studio.DialogAnswers.ReferenceDestination = project => asked.Answer<ReferenceImportScope?>( project, ReferenceImportScope.Project );
         Execute( studio, "import-references" );
-        Assert.True( asked && studio.Session.ChangeVersion == version && !File.Exists( local ), "An unavailable project destination wrote a library" );
+        Assert.True( asked.Request is null, "An empty window offered a project library" );
+        Assert.True( studio.Session.ChangeVersion == version && !File.Exists( local ), "An unavailable project destination wrote a library" );
 
         studio.DialogAnswers.ReferenceDestination = _ => Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local );
         Execute( studio, "import-references" );

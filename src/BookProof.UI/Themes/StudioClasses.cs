@@ -164,6 +164,7 @@ public static class StudioClasses
     public const string InspectorFont = "studio-inspector-font";
     public const string InspectorOnlyDock = "studio-inspector-only-dock";
     public const string InspectorText = "studio-inspector-text";
+    public const string KeptListDialog = "studio-kept-list-dialog";
     public const string LanguageDialog = "studio-language-dialog";
     public const string LayoutChoice = "studio-layout-choice";
     public const string LayoutPanel = "studio-layout-panel";

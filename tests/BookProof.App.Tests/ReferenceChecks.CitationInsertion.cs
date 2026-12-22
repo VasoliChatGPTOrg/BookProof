@@ -132,14 +132,14 @@ public sealed partial class ReferenceChecks
         GiveCitationRecords( studio );
         studio.DialogAnswers.CitationInsert = _ => throw new CheckFailedException( "A refused source opened the citation dialog" );
         PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", CitationInsertCaret, 0 );
-        Assert.True( AddCitationRefusal( studio ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only Original" );
+        Assert.True( AddCitationRefusal( studio ) == SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only Original" );
 
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", CitationInsertCaret, 0 );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         code.Text = "<html";
         Dispatcher.UIThread.RunJobs();
         Execute( studio, "add-citation" );
-        Assert.True( AddCitationRefusal( studio ) == UiText.FixTheInvalidSourceDraftBeforeTransformingIt && buffer is { Draft: "<html", Error: not null },
+        Assert.True( AddCitationRefusal( studio ) == SourceEditingText.FixTheInvalidSourceDraftBeforeTransformingIt && buffer is { Draft: "<html", Error: not null },
             "An invalid draft was offered the citation or lost" );
         Execute( studio, "undo" );
 
@@ -158,7 +158,7 @@ public sealed partial class ReferenceChecks
         studio.CloseTestSession();
 
         var demo = PdfFocusedDemo();
-        Assert.True( demo.State.PdfFocused && AddCitationRefusal( demo ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only PDF" );
+        Assert.True( demo.State.PdfFocused && AddCitationRefusal( demo ) == SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only PDF" );
     }
 
     // Issue #388 (V17: Add Citation works against the actual editable document and exact selection in Edit and References with the

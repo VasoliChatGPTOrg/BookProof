@@ -37,11 +37,9 @@ public sealed class SourceNavigator( ISourceNavigationHost host, LatestOperation
 {
     private const string Validate = "validate-active-source";
 
-    private SourceBuffer? ActiveBuffer => host.Session.FindBuffer( host.Session.Workspace.ActiveSide, host.Session.Workspace.ActivePath );
-
     /// <summary>The command follows the caret and the drafts, so it is offered again after each of their changes.</summary>
     public void Register<T>( CommandRegistry<T> router, Func<string, string> text ) where T : ICommandDeclaration => router.RegisterContentGroup( () =>
-        router.Register( Validate, () => ValidateAsync( ActiveBuffer!, text( "RibbonValidateSource" ) ), () => ActiveBuffer is null ? text( "NoDocumentSelected" ) : null ) );
+        router.Register( Validate, () => ValidateAsync( host.Session.ActiveBuffer!, text( "RibbonValidateSource" ) ), () => host.Session.ActiveBuffer is null ? text( "NoDocumentSelected" ) : null ) );
 
     /// <summary>Opens the place where the active source does not parse, or says that it does.</summary>
     private Task ValidateAsync( SourceBuffer buffer, string title ) => buffer.Diagnostic is { } diagnostic

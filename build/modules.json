@@ -47,8 +47,12 @@
       "id": "BookProof.Module.Workspaces.Edit",
       "version": "1.0.0",
       "project": "src/BookProof.Workspaces.Edit/BookProof.Workspaces.Edit.csproj",
-      "assets": ["lib/net11.0/BookProof.Workspaces.Edit.dll"],
-      "dependencies": ["BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Ribbon.Contracts"],
+      "assets": [
+        "lib/net11.0/BookProof.Workspaces.Edit.dll",
+        "lib/net11.0/sr-Latn/BookProof.Workspaces.Edit.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Workspaces.Edit.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators"],
       "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
@@ -61,8 +65,12 @@
       "id": "BookProof.Module.Workspaces.Compare",
       "version": "1.0.0",
       "project": "src/BookProof.Workspaces.Compare/BookProof.Workspaces.Compare.csproj",
-      "assets": ["lib/net11.0/BookProof.Workspaces.Compare.dll"],
-      "dependencies": ["BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Ribbon.Contracts"],
+      "assets": [
+        "lib/net11.0/BookProof.Workspaces.Compare.dll",
+        "lib/net11.0/sr-Latn/BookProof.Workspaces.Compare.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Workspaces.Compare.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators"],
       "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
@@ -460,8 +468,12 @@
       "id": "BookProof.Module.Ribbon",
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon/BookProof.Ribbon.csproj",
-      "assets": ["lib/net11.0/BookProof.Ribbon.dll"],
-      "dependencies": ["BookProof.Module.Markup", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.UI"],
+      "assets": [
+        "lib/net11.0/BookProof.Ribbon.dll",
+        "lib/net11.0/sr-Latn/BookProof.Ribbon.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Ribbon.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Markup", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.UI", "BookProof.Module.Generators"],
       "inputs": ["build/test-host"],
       "tests": [
         {
@@ -830,8 +842,12 @@
       "id": "BookProof.Module.Synchronization",
       "version": "1.0.0",
       "project": "src/BookProof.Synchronization/BookProof.Synchronization.csproj",
-      "assets": ["lib/net11.0/BookProof.Synchronization.dll"],
-      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Projection", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Markup", "BookProof.Module.Validation"],
+      "assets": [
+        "lib/net11.0/BookProof.Synchronization.dll",
+        "lib/net11.0/sr-Latn/BookProof.Synchronization.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Synchronization.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Projection", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Markup", "BookProof.Module.Validation", "BookProof.Module.Generators"],
       "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {

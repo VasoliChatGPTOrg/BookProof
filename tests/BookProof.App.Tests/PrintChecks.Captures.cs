@@ -1,11 +1,5 @@
-using System.Runtime.CompilerServices;
-using Avalonia.Automation;
-using Avalonia.LogicalTree;
-using Avalonia.Media.Imaging;
 using PeachDrawing.PDF;
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Print;
-using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -40,9 +34,9 @@ public sealed partial class PrintChecks
     // Issue #416 ("visual diagrams, exact values, current selection"): the V17 margin menu, opened from the ribbon, rendered in
     // every theme and once from the folded group of a narrow window.
     internal void CapturePrintMarginGallery( GuiCaptureReport report ) => CapturePrintMenu( report,
-        ( studio, name, report ) =>
+        ( studio, name, capture ) =>
         {
-            report( TopLevel.GetTopLevel( OpenPrintMargins( studio ) )!, "print-margin-presets-" + name );
+            capture( TopLevel.GetTopLevel( OpenPrintMargins( studio ) )!, "print-margin-presets-" + name );
             ClosePrintMenu( studio, "print-margins" );
         } );
 
@@ -50,9 +44,9 @@ public sealed partial class PrintChecks
     // is the current one and a person's own, and the paper catalog at that size, at a search and at a search that finds
     // nothing, rendered in every theme and in a narrow window.
     internal void CapturePrintPaper( GuiCaptureReport report ) => CapturePrintMenu( report,
-        ( studio, name, report ) =>
+        ( studio, name, capture ) =>
         {
-            report( TopLevel.GetTopLevel( OpenPaperMenu( studio ) )!, "print-paper-sizes-" + name );
+            capture( TopLevel.GetTopLevel( OpenPaperMenu( studio ) )!, "print-paper-sizes-" + name );
             ClosePrintMenu( studio, "print-paper" );
             foreach ( var search in new[] { "", "b5", "foolscap" } )
             {
@@ -65,7 +59,7 @@ public sealed partial class PrintChecks
                 ViewOf<PaperCatalogDialog>( dialog ).Search.Text = search;
                 Dispatcher.UIThread.RunJobs();
                 dialog.UpdateLayout();
-                report( dialog, "print-paper-catalog-" + ( search.Length == 0 ? "own-" : search + "-" ) + name );
+                capture( dialog, "print-paper-catalog-" + ( search.Length == 0 ? "own-" : search + "-" ) + name );
                 dialog.Close();
                 Pump( studio.WhenIdleAsync() );
             }

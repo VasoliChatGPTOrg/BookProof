@@ -119,11 +119,40 @@ public sealed partial class StudioWindow
             message => GlobalStatus.Text = message );
     }
 
+    /// <summary>Installed templates are not kept, so the open one stays as it is whatever happens to the kept workspaces.</summary>
+    private Task ManageWorkspacesAsync() => Library.ManageAsync( TemplateSelected ? null : CustomTabs.Workspace,
+        kept => Dialogs.ManageWorkspacesAsync( this, kept, StudioWorkspaces.Title ),
+        FollowOpenWorkspace,
+        message => GlobalStatus.Text = message );
+
+    /// <summary>The open workspace takes its new name; a deleted one gives way to its built-in workspace.</summary>
+    private void FollowOpenWorkspace( CustomWorkspace? kept )
+    {
+        if ( kept is null )
+        {
+            LeaveCustomWorkspace();
+            return;
+        }
+
+        CustomTabs.Rename( kept.Name );
+        LayoutPicker.Refresh();
+    }
+
+    /// <summary>Goes back from a custom workspace to the built-in one it is based on. The panels and the views stay as they are.</summary>
+    private void LeaveCustomWorkspace()
+    {
+        var shown = SelectedRibbonTab;
+        ShowCustomWorkspace( null );
+        SelectRibbonTab( WorkspaceCatalog.Ribbon( ActiveWorkspace, shown ) );
+        TabHeader.Fit();
+        UpdateRibbonAvailability();
+    }
+
     private bool TemplateSelected => _runtime.WorkspaceTemplates.Any( template => ReferenceEquals( template, CustomTabs.Workspace ) );
 
     private void RegisterCustomWorkspaces()
     {
-        WorkspaceManagementMenu.RegisterWorkspaces( _commandRouter, CustomizeWorkspaceAsync, ExportWorkspaceAsync, ImportWorkspaceAsync );
+        WorkspaceManagementMenu.RegisterWorkspaces( _commandRouter, CustomizeWorkspaceAsync, ManageWorkspacesAsync, ExportWorkspaceAsync, ImportWorkspaceAsync );
         foreach ( var template in _runtime.WorkspaceTemplates )
         {
             _commandRouter.Register( TemplatePrefix + template.Id, () => OpenWorkspaceDefinitionAsync( template ), () => WorkspaceUnavailable( template.Base ) );

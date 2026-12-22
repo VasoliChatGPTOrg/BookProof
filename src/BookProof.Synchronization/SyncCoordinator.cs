@@ -1,15 +1,9 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Synchronization.Localization;
 
 namespace Vipl.BookProof.Synchronization;
-
-public enum SyncStatus
-{
-    NoLocation,
-    InvalidDraft,
-    Preparing
-}
 
 /// <summary>Reads live source positions and applies a semantic plan through the current view's scroll and PDF adapters.</summary>
 public interface ISyncHost
@@ -28,8 +22,6 @@ public interface ISyncHost
     void ActivatePdfSource();
 
     string? Unavailable();
-
-    string Describe( SyncStatus status );
 
     void Report( string message, bool manual );
 
@@ -148,15 +140,15 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             var ( path, location, fraction ) = DocumentPosition.Resolve( state, side, resource, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {
-                host.Report( host.Describe( SyncStatus.NoLocation ), manual );
+                host.Report( SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText, manual );
                 return;
             }
             if ( leader != SyncPanes.Pdf && session.FindBuffer( side, location!.Path ) is { Error: not null } && ( !reading || path is not null && state.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
             {
-                host.Report( host.Describe( SyncStatus.InvalidDraft ), manual );
+                host.Report( SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning, manual );
                 return;
             }
-            var map = await maps.GetAsync( ct, () => host.Report( host.Describe( SyncStatus.Preparing ), manual ) );
+            var map = await maps.GetAsync( ct, () => host.Report( SynchronizationText.SyncPreparing, manual ) );
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) || host.ActiveSyncPane != leader || group != ( state.EffectiveSyncGroup & host.Visible ) )
                 return;

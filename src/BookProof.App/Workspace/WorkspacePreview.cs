@@ -42,7 +42,7 @@ internal sealed class WorkspacePreview( DocumentPanes panes, Func<string, string
     {
         "edit" => Side( BookSide.Revision, Book.Paper( false, true ) ),
         "split" => Columns( panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, Resource, Book.Code() ),
-            panes.Frame( SourcePaneKind.Design, Capitals( UiText.Design ), UiText.LinkedPreviewEditable, Book.Paper( false, false ) ) ),
+            panes.Frame( SourcePaneKind.Design, Capitals( DocumentSurfacesText.Design ), UiText.LinkedPreviewEditable, Book.Paper( false, false ) ) ),
         "code" => Columns( Side( BookSide.Original, Book.Code( true ) ), Side( BookSide.Revision, Book.Code() ) ),
         "pdf" => Columns( panes.Frame( SourcePaneKind.Pdf, Capitals( UiText.OriginalPDF ), "Kant_scan.pdf", Scan() ),
             panes.Frame( SourcePaneKind.Original, DocumentSurfacesText.OriginalEpubSourceHeader, OriginalFile, Book.Paper( true, false ) ),

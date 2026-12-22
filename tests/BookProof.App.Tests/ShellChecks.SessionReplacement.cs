@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
-    /// <summary>A delay far beyond <see cref="UiWaitTimeout"/>: work queued with it cannot end by itself while a check waits.</summary>
+    /// <summary>A delay far beyond the longest wait of a check: work queued with it cannot end by itself while the check runs.</summary>
     private const int DelayBeyondAnyWait = 60_000;
 
     // TD-81 (#634), verification: "A GUI regression that replaces the session while draft review, find and live proofing are

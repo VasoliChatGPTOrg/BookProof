@@ -1,17 +1,13 @@
 using System.Globalization;
-using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -44,6 +40,15 @@ public sealed partial class ShellChecks
         var studio = OpenRevision( NavigationBook() );
         Execute( studio, "view-code" );
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
+    /// <summary>Answers the language dialog of a command with a tag and returns the target it was opened for.</summary>
+    private static SourceLanguageTarget SetLanguageTag( StudioWindow studio, string command, string tag )
+    {
+        var asked = new AskedDialog<SourceLanguageTarget>();
+        studio.DialogAnswers.Language = target => asked.Answer( target, new LanguageSetting( LanguageMode.Tag, tag ) );
+        Execute( studio, command );
+        return asked.Request;
     }
 
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
@@ -109,12 +114,7 @@ public sealed partial class ShellChecks
         SelectBackward( editor, "😀" );
         editor.TextArea.Focus();
         var culture = CultureInfo.CurrentUICulture;
-        studio.DialogAnswers.Language = target =>
-                {
-                    Assert.True( target is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "SR-latn" ) );
-                };
-        Execute( studio, "element-language" );
+        Assert.True( SetLanguageTag( studio, "element-language", "SR-latn" ) is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
         var changed = source.Replace( "<span id='s'>", "<span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">" );
         Assert.True( buffer.Draft == changed && editor.SelectedText == "😀" && editor.CaretOffset == editor.SelectionStart && other.Draft == pending && other.Error is not null, "Language edit lost the exact source target, reverse selection or unrelated draft" );
         Assert.True( book.Resources[ book.PackagePath! ].SequenceEqual( package ) && Preserved( original, bytes ) && ReferenceEquals( culture, CultureInfo.CurrentUICulture ) );
@@ -137,26 +137,15 @@ public sealed partial class ShellChecks
         var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         var source = buffer.Draft;
         var otherSource = other.Draft;
-        studio.DialogAnswers.Language = target =>
-                {
-                    Assert.True( target is { Document: true, LocalName: "html" } );
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-CYRL-rs" ) );
-                };
-        Execute( studio, "document-language" );
+        Assert.True( SetLanguageTag( studio, "document-language", "sr-CYRL-rs" ) is { Document: true, LocalName: "html" } );
         var xml = XDocument.Parse( buffer.Draft );
         Assert.True( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
         studio.SelectParagraph( buffer, 0 );
-        SourceLanguageTarget? selectedTarget = null;
-        studio.DialogAnswers.Language = target =>
-                {
-                    selectedTarget = target;
-                    return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "en-GB" ) );
-                };
-        Execute( studio, "element-language" );
+        var selectedTarget = SetLanguageTag( studio, "element-language", "en-GB" );
         using ( var model = new DesignDocument( buffer.Draft ) )
         {
             Assert.True( selectedTarget is { Document: false, LocalName: "h1", InheritedLanguage: "sr-Cyrl-RS" } && model.Blocks[ 0 ].GetAttribute( "lang" ) == "en-GB" && model.Blocks[ 0 ].GetAttribute( "xml:lang" ) == "en-GB",
-                $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selectedTarget?.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
+                $"{studio.GlobalStatus.Text}; target={selectedTarget.Name}, inherited={selectedTarget.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
         }
         studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Unknown ) );
         Execute( studio, "element-language" );
@@ -314,7 +303,7 @@ public sealed partial class ShellChecks
         RunFind( owner, "", 1 );
         Assert.True( status.Text == UiText.Format( NavigationText.FindEnterTextStatus, NavigationText.RevisionEpubTarget, NavigationText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
         RunFind( owner, "judgement", 1 );
-        Assert.True( status.Text!.StartsWith( UiText.Format( UiText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
+        Assert.True( status.Text!.StartsWith( UiText.Format( NavigationText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
             && status.Text.Contains( NavigationText.FindRawResultMode, StringComparison.Ordinal )
             && status.Text.EndsWith( UiText.Format( NavigationText.FindSettingsSuffix, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), StringComparison.Ordinal ),
             "Find results status was " + status.Text );
@@ -323,7 +312,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Formatted domain values dialog choices and region labels come from the UI catalog" ) ]
     public void DomainValuesComeFromCatalog()
     {
-        Assert.True( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, ReviewText.ChangeAdded ),
+        Assert.True( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, DocumentSurfacesText.Code, ReviewText.ChangeAdded ),
             "Templates received invariant enum names" );
         var owner = OpenStudio( "edit" );
         var dialog = new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) );
@@ -466,7 +455,7 @@ public sealed partial class ShellChecks
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
-                frame!.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
+                frame.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
             }
             var margin = editor.TextArea.LeftMargins.OfType<FoldingMargin>().Single();
             Assert.True( ( ( ISolidColorBrush ) margin.FoldingMarkerBrush ).Color == ( ( ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Muted" )! ).Color );
