@@ -88,6 +88,18 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
         UpdateDockRegions();
     }
 
+    /// <summary>
+    /// Shows the installed ones of these panes, the last one in front. It opens no region: a window that has no room for tools beside the
+    /// document, such as a phone, shows them once the reader asks for the region.
+    /// </summary>
+    public void Offer( IEnumerable<string> panes )
+    {
+        foreach ( var id in panes.Where( id => Layout?.PaneIds.Contains( id ) == true ) )
+        {
+            Select( id, false );
+        }
+    }
+
     public void Select( string id, bool activate = true )
     {
         if ( Layout is null )

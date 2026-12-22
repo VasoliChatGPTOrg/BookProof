@@ -87,6 +87,18 @@ public sealed partial class ShellChecks
         }
     }
 
+    // Issue #467: a workspace states its panes by their IDs, because its module knows no module of a pane. A reduced edition leaves out the
+    // pane of a module that it does not have. The full edition has all of them.
+    [ AvaloniaFact( DisplayName = "Every pane that a workspace opens with is installed in the full edition" ) ]
+    public void WorkspacePanesAreInstalled()
+    {
+        var stated = FullWorkspaceLayouts().SelectMany( descriptor => descriptor.Panes ).ToArray();
+        var studio = OpenStudio( "edit" );
+        Assert.NotEmpty( stated );
+        Assert.Empty( stated.Except( studio.ToolDock!.PaneIds ) );
+        studio.CloseTestSession();
+    }
+
     // Issue #470 (shared contextual validation ribbon): the V17 reference shows one Validation ribbon in the Structure,
     // Review, Publishing, Accessibility and Automation workspaces and offers it in Print and Compare, so each context
     // reaches the same validation commands without the EPUB ribbon; Accessibility opens with it.

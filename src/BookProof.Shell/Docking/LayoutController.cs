@@ -8,10 +8,14 @@ public sealed class LayoutController( Func<EditingSession?> current,
     Action prepare,
     Func<WorkspaceLayoutPreset> capture,
     Func<WorkspaceLayoutKind, WorkspaceLayoutPreset, Task> apply,
+    Action openPanes,
     Func<WorkspaceLayoutKind, string> title,
     Func<string, string> text )
 {
     internal void Prepare() => prepare();
+
+    /// <summary>Shows the panes the active workspace opens with, which are a part of its default layout.</summary>
+    internal void OpenPanes() => openPanes();
 
     internal WorkspaceSurfaceState Capture( WorkspaceState state, StudioRibbonTab tab ) => new()
     {
@@ -69,7 +73,9 @@ public sealed class LayoutController( Func<EditingSession?> current,
         await apply( kind, preset );
         if ( !ReferenceEquals( current(), session ) )
             return null;
-        return reset ? ControlsText.Format( ShellText.DefaultLayoutRestoredSavedSlotsRetained, title( kind ) )
-            : ControlsText.Format( ShellText.LayoutLoadedDraftsAndReadingPositionsRetained, title( kind ), custom ? ShellText.SavedLayoutSuffix : ShellText.DefaultLayoutSuffix );
+        if ( !reset )
+            return ControlsText.Format( ShellText.LayoutLoadedDraftsAndReadingPositionsRetained, title( kind ), custom ? ShellText.SavedLayoutSuffix : ShellText.DefaultLayoutSuffix );
+        OpenPanes();
+        return ControlsText.Format( ShellText.DefaultLayoutRestoredSavedSlotsRetained, title( kind ) );
     }
 }

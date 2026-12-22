@@ -39,13 +39,15 @@ public sealed class WorkspaceActivation( Func<ShellSession?> current,
         {
             await layouts.RestoreAsync( state, saved.Layout, saved.Arrangement, saved.Preset );
         }
-        else if ( target.Mode == WorkMode.Compare )
-        {
-            await changeLayout( state.ThreeWay && LayoutCommands.HasPdfLayout( session.Project ) ? "layout-pdf" : "layout-compare" );
-        }
         else
         {
-            await ArrangeAsync( state, WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, target.Arrangement ).Id, IsCurrent );
+            await ( target.Mode == WorkMode.Compare
+                ? changeLayout( state.ThreeWay && LayoutCommands.HasPdfLayout( session.Project ) ? "layout-pdf" : "layout-compare" )
+                : ArrangeAsync( state, WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, target.Arrangement ).Id, IsCurrent ) );
+            if ( IsCurrent() )
+            {
+                layouts.OpenPanes();
+            }
         }
 
         if ( !IsCurrent() )

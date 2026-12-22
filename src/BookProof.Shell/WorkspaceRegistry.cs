@@ -34,6 +34,7 @@ public sealed class WorkspaceRegistry
             if ( !Enum.IsDefined( workspace.Kind ) || !Enum.IsDefined( workspace.Arrangement ) || WorkspaceCatalog.ModeFor( workspace.Kind ) != workspace.Mode ||
                 workspace.Tabs.IsDefaultOrEmpty || workspace.Optional.IsDefault || !workspace.Tabs.Contains( workspace.First ) ||
                 !workspace.Tabs.Contains( StudioRibbonTab.View ) || !ValidTabs( workspace ) ||
+                workspace.Panes.IsDefault || !workspace.Panes.All( WorkspaceDockingState.KnownPane ) ||
                 !_layouts.TryAdd( workspace.Kind, workspace ) )
             {
                 throw new InvalidOperationException( invalid( workspace.Kind ) );

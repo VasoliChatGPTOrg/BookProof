@@ -29,6 +29,12 @@ public sealed record WorkspaceDescriptor( WorkspaceKind Kind,
     ImmutableArray<StudioRibbonTab> Optional,
     EditingArrangement Arrangement = EditingArrangement.Editing )
 {
+    /// <summary>
+    /// The tool panes the workspace opens with, the last one in front (#421, #467). An edition may leave out the module of a pane, so a pane
+    /// is named by the ID under which a project saves its place.
+    /// </summary>
+    public ImmutableArray<string> Panes { get; init; } = [];
+
     /// <summary>Whether the workspace can show the tab at all, in its header or on request.</summary>
     public bool Offers( StudioRibbonTab tab ) => Tabs.Contains( tab ) || Optional.Contains( tab );
 }
