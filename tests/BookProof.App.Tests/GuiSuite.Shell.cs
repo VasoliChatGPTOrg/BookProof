@@ -126,7 +126,7 @@ public abstract partial class GuiSuite
     private protected const int BytesPerPixel = 4;
 
     /// <summary>The ids of the supplied icon geometries, in the order of the icon manifest.</summary>
-    private protected string[] ManifestIconIds()
+    private protected static string[] ManifestIconIds()
     {
         using var manifest = JsonDocument.Parse( File.ReadAllText( Path.Combine( RepositoryRoot, "src/BookProof.UI/Assets/Icons/icons.json" ) ) );
         return

@@ -78,7 +78,6 @@ global using Vipl.BookProof.EditorSurfaces;
 global using Vipl.BookProof.DocumentSurfaces.Localization;
 global using Vipl.BookProof.PdfEvidence;
 global using Vipl.BookProof.PdfEvidence.Localization;
-global using WorkerSlots = Vipl.BookProof.Modules.WorkerSlots;
 global using Vipl.BookProof.Findings.Localization;
 global using Vipl.BookProof.Navigation;
 global using Vipl.BookProof.Navigation.Localization;

@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
     private WorkProgress Work { get; } = new();
 
     /// <summary>What a wait for this window covers (TD-87, #640). Each feature registers its own background work here.</summary>
-    internal WorkspaceActivity Activity => field ??= new( Work, Events, () => CommandTask );
+    private WorkspaceActivity Activity => field ??= new( Work, Events, () => CommandTask );
 
     private void WaitWhenIdle( Func<Task> pending ) => Activity.WaitWhenIdle( pending );
 

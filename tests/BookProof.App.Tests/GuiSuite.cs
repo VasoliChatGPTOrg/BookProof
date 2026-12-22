@@ -46,9 +46,9 @@ public abstract partial class GuiSuite : IDisposable
     /// <summary>Tracks the window that shows a dialog view a module owns, so the check closes it when it ends.</summary>
     private protected DialogViewWindow TrackView( DialogView view ) => Track( new DialogViewWindow( view ) );
 
-    private protected Book Sample( string name ) => Task.Run( () => Book.LoadAsync( Path.Combine( RepositoryRoot, "samples", name ) ) ).GetAwaiter().GetResult();
+    private protected static Book Sample( string name ) => Task.Run( () => Book.LoadAsync( Path.Combine( RepositoryRoot, "samples", name ) ) ).GetAwaiter().GetResult();
 
-    private protected byte[] SampleBytes( string name ) => File.ReadAllBytes( Path.Combine( RepositoryRoot, "samples", name ) );
+    private protected static byte[] SampleBytes( string name ) => File.ReadAllBytes( Path.Combine( RepositoryRoot, "samples", name ) );
 
     /// <summary>Registers the scripted services with this test's directory.</summary>
     private protected void Scripted( IServiceCollection services ) => ScriptedServices.Register( services, TempDirectory );
