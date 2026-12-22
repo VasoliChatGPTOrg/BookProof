@@ -194,10 +194,10 @@ documented exception to the generator instead of editing the generated file.
 3. **Words** (letters, marks, digits) are decided one by one; a hyphenated compound is decided part by part, so
    `PDF-a` → `PDF-а`, `ID-jevi` → `ID-јеви`, `BookProof-u` → `BookProof-у`:
    - a word with a digit or underscore stays (`h2`, `A51`, `WOFF2`);
-   - a listed kept word stays, matched with its case: acronyms, units (`mm`, `pt`, `px`, `ppi`, `dpi`, `MB`, `cicero`),
-     keys (`Enter`, `Shift`), the English setting names of Zotero and the project file fields that the Latin text quotes, markup, CSS
-     and EPUB vocabulary (`href`, `span`, `inline`, `spine`, `media type`), and product names with their case forms
-     (`Zotero`, `Zoteru`, `Unicode`);
+   - a listed kept word stays, matched with its case: acronyms, paper sizes as their standards write them (`ARCH`, `CAN`, `DL`,
+     `RA`, `SRA`), units (`mm`, `pt`, `px`, `ppi`, `dpi`, `MB`, `cicero`), keys (`Enter`, `Shift`), the English setting names of
+     Zotero and the project file fields that the Latin text quotes, markup, CSS and EPUB vocabulary (`href`, `span`, `inline`,
+     `spine`, `media type`), and product names with their case forms (`Zotero`, `Zoteru`, `Unicode`);
    - a word in capitals converts only when it is a listed Serbian capital word (`NAZIV`, `VREDNOST`, `IZVOR` …); an unlisted
      one is refused until it is classified, because it may be an acronym (`RTF`) or a Serbian word;
    - a word that mixes capitals with small letters stays (`BookProof`, `macOS`, `XPath`, `GitHub`, `KWallet`);
@@ -211,10 +211,11 @@ documented exception to the generator instead of editing the generated file.
    the exception list in `SerbianScript` rather than the catalog. The current Serbian Latin corpus has no such undecided word.
 5. **Reviewed passages** (`KeptPhrases`) decide what the word rules cannot: bracketed parts stay Latin, the rest converts.
    They cover `PDF/A`, the macOS prompt answer `[d/N]`, the Roman numeral of `Poglavlje I`, page-number prefixes `(A, B)`,
-   element names that are also Serbian words (`elemente a, aside, p i span`, `href, src, poster ili data`, `b/i`), the
-   English syntax of the HTML and CSS rule examples (`rename to`, `set NAZIV=VREDNOST`, the page-map example), the quoted
-   Zotero setting, the ASCII folding example (`đ kao dj i ß kao ss`) and the Serbian letters of the font preview sample. A
-   passage that no longer occurs in any catalog is refused, so a stale exception does not linger.
+   the letter of a paper series (`serija A`), the Chinese standard `GB/T`, element names that are also Serbian words
+   (`elemente a, aside, p i span`, `href, src, poster ili data`, `b/i`), the English syntax of the HTML and CSS rule
+   examples (`rename to`, `set NAZIV=VREDNOST`, the page-map example), the quoted Zotero setting, the ASCII folding example
+   (`đ kao dj i ß kao ss`) and the Serbian letters of the font preview sample. A passage that no longer occurs in any catalog
+   is refused, so a stale exception does not linger.
 6. **Kept entries**: `SerbianLanguageName` stays `Srpski (latinica)`, the Latin autonym. `SerbianCyrillicLanguageName` is
    written in Cyrillic in every catalog, the Serbian Latin one included.
 

@@ -10,9 +10,6 @@ namespace Vipl.BookProof.PrintSetup;
 /// </summary>
 public sealed class PaperPicker
 {
-    /// <summary>The step of the custom dimension fields in the profile's unit.</summary>
-    private const decimal CustomSizeIncrement = 1;
-
     private readonly IPaperFavorites _favorites;
     private readonly PaperUnit _unit;
     private readonly Action<PrintSettingValue> _state;
@@ -30,12 +27,7 @@ public sealed class PaperPicker
             PlaceholderText = PrintSetupText.PaperPickerSearch
         };
         Describe( Search, PrintSetupText.PaperPickerSearch );
-        Favorite = new ToggleButton
-        {
-            Content = Glyph( "bookmark" ),
-            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
-        };
-        Describe( Favorite, PrintSetupText.PaperPickerFavorite );
+        Favorite = PrintSettingsPanel.IconToggle( "bookmark", PrintSetupText.PaperPickerFavorite );
         Formats = new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
@@ -90,15 +82,7 @@ public sealed class PaperPicker
 
     private NumericUpDown CustomEdge( string name )
     {
-        var edge = new NumericUpDown
-        {
-            Minimum = PaperUnits.FromMicrometers( PaperCatalog.MinimumEdgeMicrometers, _unit ),
-            Maximum = PaperUnits.FromMicrometers( PaperCatalog.MaximumEdgeMicrometers, _unit ),
-            Increment = CustomSizeIncrement,
-            ShowButtonSpinner = false,
-            MinWidth = 0,
-            HorizontalAlignment = HorizontalAlignment.Stretch
-        };
+        var edge = LengthField.Create( _unit, PaperCatalog.MinimumEdgeMicrometers, PaperCatalog.MaximumEdgeMicrometers );
         Describe( edge, ControlsText.Format( PrintSetupText.LabelWithUnit, name, PaperUnits.Symbol( _unit ) ) );
         return edge;
     }
@@ -108,7 +92,7 @@ public sealed class PaperPicker
     {
         using ( _listing.Enter() )
         {
-            var found = PaperCatalog.Search( Search.Text ?? "" )
+            var found = PaperCatalog.Search( Search.Text ?? "", format => PaperText.Searchable( format, _unit ) )
                 .OrderBy( format => _favorites.Contains( format.Id ) ? 0 : 1 )
                 .ToList();
             if ( PaperCatalog.Resolve( _value ) is { } current && found.All( format => format.Id != current.Id ) )
@@ -116,7 +100,7 @@ public sealed class PaperPicker
                 found.Insert( 0, current );
             }
 
-            var choices = found.Select( format => new ViewChoice<string>( format.Id, PrintSettingText.Paper( format, _unit, _favorites.Contains( format.Id ) ) ) ).ToArray();
+            var choices = found.Select( format => new ViewChoice<string>( format.Id, PaperText.Listed( format, _unit, _favorites.Contains( format.Id ) ) ) ).ToArray();
             Formats.ItemsSource = choices;
             Formats.SelectedItem = choices.FirstOrDefault( choice => choice.Value == _value );
             Favorite.IsChecked = _favorites.Contains( _value );
@@ -128,8 +112,8 @@ public sealed class PaperPicker
     {
         if ( PaperCatalog.Resolve( _value ) is not { } format )
             return;
-        CustomWidth.Value = PaperUnits.FromMicrometers( format.WidthMicrometers, _unit );
-        CustomHeight.Value = PaperUnits.FromMicrometers( format.HeightMicrometers, _unit );
+        CustomWidth.ShowLength( format.WidthMicrometers, _unit );
+        CustomHeight.ShowLength( format.HeightMicrometers, _unit );
     }
 
     private void Pick()
@@ -142,12 +126,9 @@ public sealed class PaperPicker
     /// <summary>States the typed dimensions: a catalog format when one has them, otherwise a custom size.</summary>
     private void StateCustomSize()
     {
-        if ( CustomWidth.Value is not { } width || CustomHeight.Value is not { } height )
-            return;
-        var ( widthMicrometers, heightMicrometers ) = ( PaperUnits.ToMicrometers( width, _unit ), PaperUnits.ToMicrometers( height, _unit ) );
-        if ( PaperCatalog.IsCustomSize( widthMicrometers, heightMicrometers ) )
+        if ( CustomWidth.Length( _unit ) is { } width && CustomHeight.Length( _unit ) is { } height && PaperCatalog.IsCustomSize( width, height ) )
         {
-            Choose( PaperCatalog.Custom( widthMicrometers, heightMicrometers ).Id );
+            Choose( PaperCatalog.Custom( width, height ).Id );
         }
     }
 

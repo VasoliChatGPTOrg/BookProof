@@ -18,7 +18,7 @@ public sealed partial class SourceEditingSuite
         var navigation = host.Navigator.NavigateAsync( SourceAction.GoToLine );
         if ( moveCaret )
         {
-            host.Editor.CaretOffset = 1;
+            host.Code.CaretOffset = 1;
         }
         host.Answer.SetResult( ( 1, 3 ) );
         await navigation;
@@ -44,7 +44,7 @@ public sealed partial class SourceEditingSuite
             $"reveal {offset}..{offset + 5}",
             ControlsText.Format( SourceEditingText.SourceError, BookSide.Revision, Path, finding.Line, finding.Column ) ],
             host.Shown() );
-        Assert.Equal( "After", host.Editor.SelectedText );
+        Assert.Equal( "After", host.Code.SelectedText );
 
         host.Opening = () => throw new IOException( "unreadable" );
         await host.Navigator.OpenAsync( row );
@@ -54,11 +54,11 @@ public sealed partial class SourceEditingSuite
         await host.Navigator.OpenAsync( row );
         Assert.Empty( host.Shown() );
         host.CanApply = true;
-        host.Editor.Select( 0, 0 );
+        host.Code.Select( 0, 0 );
         host.Opening = () => host.Session.UpdateDraft( host.Buffer, host.Buffer.Draft + " " );
         await host.Navigator.OpenAsync( row );
         Assert.Equal( [ $"open {offset}" ], host.Shown() );
-        Assert.Equal( 0, host.Editor.SelectionLength );
+        Assert.Equal( 0, host.Code.SelectionLength );
     } );
 
     // #438 and #464 (annotations), #467 (citations), #468 (accessibility findings) and #581. The tools of other modules open their
@@ -74,10 +74,10 @@ public sealed partial class SourceEditingSuite
             SourceOffset = draft.IndexOf( "After", StringComparison.Ordinal )
         };
         Assert.True( await host.Navigator.RevealAsync( place, 5, () => true ) );
-        Assert.Equal( ( "After", place.SourceOffset + 5 ), ( host.Editor.SelectedText, host.Editor.CaretOffset ) );
+        Assert.Equal( ( "After", place.SourceOffset + 5 ), ( host.Code.SelectedText, host.Code.CaretOffset ) );
         Assert.True( await host.Navigator.RevealAsync( place, draft.Length, () => true ) );
-        Assert.Equal( draft[ place.SourceOffset.Value .. ], host.Editor.SelectedText );
-        host.Editor.Select( 0, 0 );
+        Assert.Equal( draft[ place.SourceOffset.Value .. ], host.Code.SelectedText );
+        host.Code.Select( 0, 0 );
         Assert.False( await host.Navigator.RevealAsync( place with
         {
             SourceOffset = null
@@ -88,7 +88,7 @@ public sealed partial class SourceEditingSuite
         Assert.False( await host.Navigator.RevealAsync( place, 5, () => current ) );
         host.Opening = () => host.Session.UpdateDraft( host.Buffer, draft + " " );
         Assert.False( await host.Navigator.RevealAsync( place, 5, () => true ) );
-        Assert.Equal( 0, host.Editor.SelectionLength );
+        Assert.Equal( 0, host.Code.SelectionLength );
     } );
 
     /// <summary>One open chapter in Code. The check decides what happens while a document opens.</summary>
@@ -103,7 +103,7 @@ public sealed partial class SourceEditingSuite
             Buffer = session.Open( BookSide.Revision, Path );
             session.Workspace.ActiveSide = Buffer.Side;
             session.Workspace.ActivePath = Buffer.Path;
-            Editor = new()
+            Code = new()
             {
                 Text = Buffer.Draft
             };
@@ -115,7 +115,7 @@ public sealed partial class SourceEditingSuite
 
         public SourceBuffer Buffer { get; }
 
-        public NativeCodeEditor Editor { get; }
+        public NativeCodeEditor Code { get; }
 
         public SourceNavigator Navigator => field ??= new( this, _work );
 
@@ -142,7 +142,7 @@ public sealed partial class SourceEditingSuite
         {
             _log.Add( $"open {location.SourceOffset}" );
             Opening();
-            return Task.FromResult( current() ? Editor : null );
+            return Task.FromResult( current() ? Code : null );
         }
 
         public void RevealCodeCaret( BookSide side, NativeCodeEditor editor ) =>
@@ -154,9 +154,9 @@ public sealed partial class SourceEditingSuite
 
         public string NavigationFailure( Exception failure, string message ) => ControlsText.Format( message, failure.Message );
 
-        public NativeCodeEditor EditorFor( SourceBuffer buffer ) => Editor;
+        public NativeCodeEditor EditorFor( SourceBuffer buffer ) => Code;
 
-        public bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor ) => ReferenceEquals( editor, Editor );
+        public bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor ) => ReferenceEquals( editor, Code );
 
         public void BeginCodeEdit()
         {

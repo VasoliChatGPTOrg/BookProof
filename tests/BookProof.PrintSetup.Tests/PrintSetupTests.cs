@@ -54,15 +54,33 @@ public sealed class PrintSetupTests
             {
                 Assert.True( first.GetRequiredService<PrintProfileStore>().Write( [ profile ] ), "Keep a portable print profile" );
                 first.GetRequiredService<PaperFavorites>().SetFavorite( paper, true );
+                UseSizes( first.GetRequiredService<PaperRecents>() );
             }
 
             await using var reopened = OpenHost();
             Assert.True( reopened.GetRequiredService<PrintProfileStore>().Read().Single().Id == profile.Id, "Reload the print profile in another host" );
             Assert.True( reopened.GetRequiredService<PaperFavorites>().Contains( paper ), "Reload the favorite paper in another host" );
+            Assert.Equal( [ "custom:170000x240000", "B7", "JIS-B5", "SRA3", "DL" ], reopened.GetRequiredService<PaperRecents>().Ids );
         }
         finally
         {
             directory.Delete( true );
+        }
+
+        return;
+
+        // #415: "recently used"; "persistence". The latest five sizes, each once, are kept with their latest use first. The
+        // menu always offers the common formats, so choosing one of them takes no place among the recent ones, and a text
+        // that names no size is not kept.
+        static void UseSizes( PaperRecents recents )
+        {
+            foreach ( var size in new[]
+            {
+                "C5", "JIS-B5", "DL", "SRA3", "JIS-B5", "B7", "A4", "custom:170000x240000", "custom:170000x240000", "foolscap"
+            } )
+            {
+                recents.Use( size );
+            }
         }
     }
 
@@ -109,8 +127,13 @@ public sealed class PrintSetupTests
         Button large = new();
         Button small = new();
         Button icon = new();
-        PrintRibbonView ribbon = new( () => throw new InvalidOperationException(), fields.Add,
-            _ => large, _ => small, _ => icon, ( _, title, _ ) => title );
+        PrintRibbonView ribbon = new( () => throw new InvalidOperationException(),
+            fields.Add,
+            _ => large,
+            _ => small,
+            _ => icon,
+            ( _, _ ) => throw new InvalidOperationException(),
+            ( _, title, _ ) => title );
         Assert.Same( large, ribbon.Create( new( "print-contents", PrintRibbonSize.Large ) ) );
         Assert.Same( small, ribbon.Create( new( "print-toc-detection", PrintRibbonSize.Small ) ) );
         Assert.Equal( ribbon.Commands[ "print-toc-detection" ].Title, AutomationProperties.GetName( small ) );
@@ -560,23 +583,29 @@ internal sealed record PrintDeclaration( string Id, string? MissingHandlerReason
 
 internal sealed record Preferences( string SettingsPath ) : IWorkspacePreferences;
 
-internal sealed class Favorites : IPaperFavorites
+internal sealed class Favorites( params string[] ids ) : IPaperFavorites
 {
-    private readonly HashSet<string> _formats = new( StringComparer.Ordinal );
+    private readonly List<string> _formats = [ .. ids ];
+
+    public IReadOnlyList<string> Ids => _formats;
 
     public bool Contains( string id ) => _formats.Contains( id );
 
     public void SetFavorite( string id, bool favorite )
     {
+        _formats.Remove( id );
         if ( favorite )
         {
             _formats.Add( id );
         }
-        else
-        {
-            _formats.Remove( id );
-        }
     }
+}
+
+internal sealed class Recents( params string[] ids ) : IPaperRecents
+{
+    public IReadOnlyList<string> Ids { get; private set; } = ids;
+
+    public void Use( string id ) => Ids = [ id, .. Ids ];
 }
 
 internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspaceHost
@@ -610,6 +639,10 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
     public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot, cancellationToken ) ?? Task.FromResult( Render!( snapshot ) );
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
+
+    public Func<PaperCatalogRequest, Task<PaperChoice?>>? ChoosePaper { get; set; }
+
+    public Task<PaperChoice?> ChoosePaperAsync( PaperCatalogRequest request ) => ChoosePaper?.Invoke( request ) ?? throw new NotSupportedException();
 
     public Func<Task<string?>>? PickInput { get; set; }
 

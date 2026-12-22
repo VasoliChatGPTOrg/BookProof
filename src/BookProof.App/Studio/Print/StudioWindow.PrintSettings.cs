@@ -17,7 +17,8 @@ public sealed partial class StudioWindow
         var panel = new PrintSettingsPanel( _names,
             _runtime.PaperFavorites,
             () => Storage.PickAsync( StorageProvider, UiText.PrintCoverFilePick, [ .. ImageAsset.FilePatterns ] ),
-            () => PrintEngine.InstalledFonts );
+            () => PrintEngine.InstalledFonts,
+            _runtime.PaperRecents );
         panel.Edited += profile => ProfileEditor.KeepProfile( Session, profile );
         return panel;
     }

@@ -112,6 +112,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintRibbonFields();
         PrintPreviewChecks();
         PrintMarginChecks();
+        PrintPaperChecks();
         PrintImpositionChecks();
         PrintSheetScalingChecks();
         PrintComparisonChecks();

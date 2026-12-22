@@ -40,6 +40,7 @@ public sealed class PrintSettingsPanel
     private readonly Dictionary<string, MarginPicker> _marginPickers = new( StringComparer.Ordinal );
     private readonly Dictionary<string, PrintFileField> _fileFields = new( StringComparer.Ordinal );
     private readonly IPaperFavorites _paperFavorites;
+    private readonly IPaperRecents? _paperRecents;
     private readonly Func<Task<string?>>? _pickImage;
     private readonly Lazy<PrintFontCatalog> _fonts;
     private readonly PrintProfileHistory _history = new();
@@ -59,9 +60,11 @@ public sealed class PrintSettingsPanel
     /// The font families the print can use on this system (#592), asked for when a font field is first shown; without it,
     /// the font fields offer their listed choices and report no missing or restricted family.
     /// </param>
-    public PrintSettingsPanel( INameScope names, IPaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null, Func<PrintFontCatalog>? fonts = null )
+    /// <param name="paperRecents">The sizes the person chose last (#415); without it, the paper menus offer the favorites and the common formats.</param>
+    public PrintSettingsPanel( INameScope names, IPaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null, Func<PrintFontCatalog>? fonts = null, IPaperRecents? paperRecents = null )
     {
         _paperFavorites = paperFavorites;
+        _paperRecents = paperRecents;
         _pickImage = pickImage;
         _fonts = new( fonts ?? ( () => PrintFontCatalog.Empty ) );
         Profile = PrintProfiles.Create( PrintProfiles.NewId(), PrintSetupText.PrintProfileDefaultName );
@@ -231,6 +234,20 @@ public sealed class PrintSettingsPanel
         return PrintSettingStatuses.Of( Profile, definition, _bookStyle, PrintFontStyle.NamesFamily( definition ) ? _fonts.Value : null );
     }
 
+    /// <summary>The paper a paper setting resolves to, as its own orientation setting lays it.</summary>
+    internal PaperChoice PaperOf( string key ) =>
+        new( PaperCatalog.Resolve( StatusOf( key ).Effective.Value.Text )!, PrintPageSizes.IsLandscape( StatusOf( PrintPageSizes.OrientationKeyOf( key ) ).Effective.Value ) );
+
+    /// <summary>The few sizes a paper menu offers (#415): the favorites, those used last and the common formats.</summary>
+    internal IEnumerable<( PaperFormat Format, bool Favorite )> OfferedPapers =>
+        PaperCatalog.ShortList( _paperFavorites.Ids, _paperRecents?.Ids ?? [] ).Select( format => ( format, _paperFavorites.Contains( format.Id ) ) );
+
+    /// <summary>What the paper catalog is opened with for a paper setting.</summary>
+    internal PaperCatalogRequest PaperRequest( string key, PaperCatalogStart start ) => new( PrintSettingRegistry.Find( key )!, PaperOf( key ), UnitOf( Profile ), _paperFavorites, start );
+
+    /// <summary>Counts a size among those used last, which the paper menus offer.</summary>
+    internal void UsePaper( string id ) => _paperRecents?.Use( id );
+
     /// <summary>
     /// Shows another project's profile, or the same one after the window changed its view of it, keeping the search and the
     /// category. The undo steps belong to the profile shown before, so they are forgotten.
@@ -335,7 +352,7 @@ public sealed class PrintSettingsPanel
         }
     }
 
-    private static ToggleButton IconToggle( string glyph, string name )
+    internal static ToggleButton IconToggle( string glyph, string name )
     {
         var toggle = new ToggleButton
         {
@@ -660,7 +677,14 @@ public sealed class PrintSettingsPanel
                 var devices = input ? DeviceProfileCatalog.Inputs : DeviceProfileCatalog.Outputs;
                 return ChoiceBox( definition, devices.Select( device => new ViewChoice<string>( device.Id, PrintSettingText.Device( device, input ) ) ), value );
             case PrintSettingKind.Paper:
-                var paper = new PaperPicker( value.Text, UnitOf( Profile ), _paperFavorites, stated => State( definition, stated ) );
+                var paper = new PaperPicker( value.Text,
+                    UnitOf( Profile ),
+                    _paperFavorites,
+                    stated =>
+                    {
+                        State( definition, stated );
+                        UsePaper( stated.Text );
+                    } );
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
             case PrintSettingKind.Margins:

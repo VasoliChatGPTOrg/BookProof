@@ -15,10 +15,19 @@ public static class PrintPageSizes
     private const string OrientationKey = "orientation";
     private const string OutputDeviceKey = "outputProfile";
     private const string SheetKey = "sheetPaper";
-    private const string Landscape = "landscape";
+    private const string Landscape = "landscape", Portrait = "portrait";
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ PaperKey, OrientationKey, OutputDeviceKey, SheetKey ];
+
+    /// <summary>The setting that says how the paper of a paper setting lies: the trim and the sheet each have their own (#415: "orientation").</summary>
+    public static string OrientationKeyOf( string paperKey ) => paperKey == SheetKey ? PrintImpositionSettings.SheetOrientationKey : OrientationKey;
+
+    /// <summary>Whether an orientation lays the paper on its long edge.</summary>
+    public static bool IsLandscape( PrintSettingValue orientation ) => orientation.Text == Landscape;
+
+    /// <summary>The value an orientation setting states.</summary>
+    public static PrintSettingValue Orientation( bool landscape ) => PrintSettingValue.Of( landscape ? Landscape : Portrait );
 
     /// <summary>The trim size of each page.</summary>
     /// <param name="profile">The print profile whose paper, orientation and output device settings are read.</param>
@@ -29,7 +38,7 @@ public static class PrintPageSizes
         var definition = Definition( PaperKey );
         var paper = PrintSettingResolver.Resolve( profile, definition, Offered( documentPaper ), DeviceOffer( profile, definition ) );
         var orientation = PrintSettingResolver.Resolve( profile, Definition( OrientationKey ), Offered( documentOrientation ) );
-        return Oriented( PaperCatalog.Resolve( paper.Value.Text )!, orientation.Value.Text == Landscape, paper.Origin );
+        return Oriented( PaperCatalog.Resolve( paper.Value.Text )!, IsLandscape( orientation.Value ), paper.Origin );
     }
 
     /// <summary>The trim size of each page where the book's <c>@page</c> rule may state the paper and the orientation.</summary>

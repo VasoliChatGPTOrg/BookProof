@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 
 namespace Vipl.BookProof.App.Tests;
@@ -17,22 +16,16 @@ internal sealed partial class GuiSuite
         ( studio, preview ) =>
     {
         var panel = studio.PrintSettings;
-        foreach ( var width in new[] { 480d, 1440d } )
-        {
-            ResizeStudio( studio, width );
-            var gallery = OpenMargins();
-            var presets = Presets( gallery );
-            Check( presets.Select( preset => preset.Tag ).SequenceEqual( PrintMargins.All.Select( preset => preset.Id ) )
-                   && presets.Single( preset => preset.Classes.Contains( StudioClasses.Selected ) ).Tag is "mirrored-book",
-                $"The Margins button does not open every preset with the current one marked at {width}" );
-            Check( gallery.Bounds.Width > 0 && gallery.Bounds.Width <= studio.ClientSize.Width && presets.All( preset => preset.Bounds.Right <= gallery.Bounds.Width + 0.5 ),
-                $"The margin presets do not fit a window of {width}: {gallery.Bounds.Width}" );
-            CloseMargins();
-        }
+        CheckPrintMenuAtWidths( studio,
+            "print-margins",
+            OpenPrintMargins,
+            ( presets, width ) => Check( presets.Select( preset => preset.Tag ).SequenceEqual( PrintMargins.All.Select( preset => preset.Id ) )
+                && presets.Single( preset => preset.Classes.Contains( StudioClasses.Selected ) ).Tag is "mirrored-book",
+                $"The Margins button does not open every preset with the current one marked at {width}" ) );
 
         // A preset is one step of the inspector's history, and the preview's text area follows it.
         var initial = panel.Profile;
-        Click( Presets( OpenMargins() ).Single( preset => preset.Tag is "wide" ) );
+        ClickPrintMenu( PrintMenuChoices( OpenMargins() ).Single( preset => preset.Tag is "wide" ) );
         Pump( studio.WhenIdleAsync() );
         Check( PrintProfiles.Value( panel.Profile, PrintMargins.SettingKey ).Text == "wide" && studio.GlobalStatus.Text!.Contains( PrintSettingText.Margins( PrintMargins.Find( "wide" )!, PaperUnit.Millimeter ), StringComparison.Ordinal ),
             "A picked preset was not stated with its exact values: " + studio.GlobalStatus.Text );
@@ -42,9 +35,8 @@ internal sealed partial class GuiSuite
         Check( TextArea() == ExpectedTextArea( "mirrored-book" ), "The preview did not follow the undone margins" );
 
         // Custom margins closes the menu and reveals the edges with the focus on the presets; an edge edited there reaches the preview.
-        Click( OpenMargins().GetLogicalDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == PrintSetupText.PrintMarginCustomCommand ) );
-        Dispatcher.UIThread.RunJobs();
-        Check( !Menu().Flyout!.IsOpen && panel.ShownCategory == PrintSettingCategory.PageSetup && panel.MarginPickerOf( PrintMargins.SettingKey ) is { Presets.IsFocused: true },
+        ClickPrintMenu( OpenMargins().GetLogicalDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == PrintSetupText.PrintMarginCustomCommand ) );
+        Check( !PrintMenu( studio, "print-margins" ).Flyout!.IsOpen && panel.ShownCategory == PrintSettingCategory.PageSetup && panel.MarginPickerOf( PrintMargins.SettingKey ) is { Presets.IsFocused: true },
             "Custom margins did not close the menu and reveal the margins in the inspector" );
         var picker = panel.MarginPickerOf( PrintMargins.SettingKey )!;
         picker.Right.Value = 2;
@@ -68,35 +60,8 @@ internal sealed partial class GuiSuite
             preview.Artifacts!.PageWidthMicrometers,
             preview.Artifacts.PageHeightMicrometers ).Text;
 
-        SplitButton Menu() => studio.Commands[ "print-margins" ].OfType<SplitButton>().Last();
-
         Control OpenMargins() => OpenPrintMargins( studio );
-
-        void CloseMargins()
-        {
-            Menu().Flyout!.Hide();
-            Dispatcher.UIThread.RunJobs();
-        }
-
-        static Button[] Presets( Control gallery ) => [ .. gallery.GetLogicalDescendants().OfType<UniformGrid>().Single().Children.OfType<Button>() ];
-
-        static void Click( Button button )
-        {
-            button.RaiseEvent( new( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-        }
     } );
 
-    /// <summary>Opens the presets from the Page Layout ribbon as a click does, also from a group a narrow ribbon folds, and returns their panel laid out.</summary>
-    private static Control OpenPrintMargins( StudioWindow studio )
-    {
-        OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.PageLayout ), UiText.PrintGroupPageSetup );
-        var menu = studio.Commands[ "print-margins" ].OfType<SplitButton>().Last();
-        menu.RaiseEvent( new( SplitButton.ClickEvent ) );
-        Dispatcher.UIThread.RunJobs();
-        var gallery = ( Control ) ( ( Flyout ) menu.Flyout! ).Content!;
-        Check( menu.Flyout!.IsOpen && TopLevel.GetTopLevel( gallery ) is { IsVisible: true }, "The Margins button did not open its presets" );
-        TopLevel.GetTopLevel( gallery )!.UpdateLayout();
-        return gallery;
-    }
+    private static Control OpenPrintMargins( StudioWindow studio ) => OpenPrintMenu( studio, StudioRibbonTab.PageLayout, UiText.PrintGroupPageSetup, "print-margins" );
 }

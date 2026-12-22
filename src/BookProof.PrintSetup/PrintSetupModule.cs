@@ -20,6 +20,7 @@ public sealed class PrintSetupModule : IBookProofModule, ILocalizedModule, IStyl
     {
         services.AddSingleton( provider => new PrintProfileStore( PreferencePath( provider, PrintProfileStore.SettingsFileName ) ) );
         services.AddSingleton( provider => new PaperFavorites( PreferencePath( provider, PaperFavorites.SettingsFileName ) ) );
+        services.AddSingleton( provider => new PaperRecents( PreferencePath( provider, PaperRecents.SettingsFileName ) ) );
     }
 
     private static string PreferencePath( IServiceProvider provider, string fileName )

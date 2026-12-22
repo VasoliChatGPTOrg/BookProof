@@ -16,6 +16,26 @@ public sealed partial class PrintWorkspace
 
     public Task EmbedPrintCoverAsync() => EditProfileAsync( PrintProfileInput.Cover );
 
+    /// <summary>Opens the paper catalog for a paper setting (#415). The chosen paper is stated only in the profile the catalog was opened for.</summary>
+    public async Task ChoosePaperAsync( PrintProfileEditor editor, string key, PaperCatalogStart start )
+    {
+        var session = Session;
+        var profile = PrintSettings.Profile;
+        var chosen = await host.ChoosePaperAsync( PrintSettings.PaperRequest( key, start ) );
+        if ( !PrintProfileEditIsCurrent( session, profile ) )
+            return;
+
+        if ( chosen is null )
+        {
+            // A cancelled catalog may still have changed the favorites, which the pickers of the inspector list first.
+            PrintSettings.Show( profile );
+        }
+        else
+        {
+            editor.ChoosePaper( key, chosen );
+        }
+    }
+
     /// <summary>Commit only to the session and exact inspector revision that requested the file.</summary>
     private async Task EditProfileAsync( PrintProfileInput input )
     {

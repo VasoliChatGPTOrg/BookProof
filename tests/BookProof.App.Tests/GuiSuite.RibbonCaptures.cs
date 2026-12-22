@@ -41,6 +41,7 @@ internal sealed partial class GuiSuite
         CapturePrintColumns();
         CapturePrintMargins();
         CapturePrintMarginGallery();
+        CapturePrintPaper();
         CaptureTransformRules();
         CaptureTextNormalization();
         CaptureOcrHeuristics();
@@ -165,12 +166,56 @@ internal sealed partial class GuiSuite
 
     // Issue #416 ("visual diagrams, exact values, current selection"): the V17 margin menu, opened from the ribbon, rendered in
     // every theme and once from the folded group of a narrow window.
-    private void CapturePrintMarginGallery() => Test( "The ribbon's margin presets render with their sketches and exact edges in each application theme and in a narrow window",
+    private void CapturePrintMarginGallery() => CapturePrintMenu( "The ribbon's margin presets render with their sketches and exact edges in each application theme and in a narrow window",
+        ( studio, name, report ) =>
+        {
+            report( TopLevel.GetTopLevel( OpenPrintMargins( studio ) )!, "print-margin-presets-" + name );
+            ClosePrintMenu( studio, "print-margins" );
+        } );
+
+    // Issue #415 ("screenshot of compact menu and full catalog"): the size menu with a favorite and the size used last, which
+    // is the current one and a person's own, and the paper catalog at that size, at a search and at a search that finds
+    // nothing, rendered in every theme and in a narrow window.
+    private void CapturePrintPaper() => CapturePrintMenu( "The ribbon's size menu and the paper catalog render in each application theme and in a narrow window",
+        ( studio, name, report ) =>
+        {
+            report( TopLevel.GetTopLevel( OpenPaperMenu( studio ) )!, "print-paper-sizes-" + name );
+            ClosePrintMenu( studio, "print-paper" );
+            foreach ( var search in new[] { "", "b5", "foolscap" } )
+            {
+                var dialog = OpenPaperCatalog( studio, PrintSetupText.PaperMenuMore );
+                if ( name == "narrow" )
+                {
+                    ( dialog.Width, dialog.Height ) = ( dialog.MinWidth, dialog.MinHeight );
+                }
+
+                ViewOf<PaperCatalogDialog>( dialog ).Search.Text = search;
+                Dispatcher.UIThread.RunJobs();
+                dialog.UpdateLayout();
+                report( dialog, "print-paper-catalog-" + ( search.Length == 0 ? "own-" : search + "-" ) + name );
+                dialog.Close();
+                Pump( studio.WhenIdleAsync() );
+            }
+        },
+        studio =>
+        {
+            var dialog = OpenPaperCatalog( studio, PrintSetupText.PaperMenuCustom );
+            var catalog = ViewOf<PaperCatalogDialog>( dialog );
+            catalog.Search.Text = "JIS B5";
+            Dispatcher.UIThread.RunJobs();
+            catalog.Favorite.IsChecked = true;
+            ( catalog.CustomWidth.Value, catalog.CustomHeight.Value ) = ( 170, 240 );
+            InvokeTextDialogButton( dialog, PrintSetupText.PaperPickerApplyCustom, studio.WhenIdleAsync() );
+        } );
+
+    /// <summary>Renders what a menu of the print ribbon opens in each application theme, and once from the folded group of a narrow window.</summary>
+    private void CapturePrintMenu( string description, Action<StudioWindow, string, Action<TopLevel, string>> capture, Action<StudioWindow>? prepare = null ) => Test( description,
         () =>
     {
-        var report = _captureReport ?? throw new InvalidOperationException( "Margin captures need a capture report." );
+        var report = _captureReport ?? throw new InvalidOperationException( "Captures of the print menus need a capture report." );
         var studio = OpenDemoDesign();
         Execute( studio, "workspace-print" );
+        prepare?.Invoke( studio );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
             Capture( theme, 1440 );
@@ -184,10 +229,7 @@ internal sealed partial class GuiSuite
         {
             ResizeStudio( studio, width );
             SettlePrintPreview( studio );
-            var popup = TopLevel.GetTopLevel( OpenPrintMargins( studio ) )!;
-            report.Add( popup, "print-margin-presets-" + name, "popup-or-dialog", StudioAppearance.Current.ToString().ToLowerInvariant() );
-            studio.Commands[ "print-margins" ].OfType<SplitButton>().Last().Flyout!.Hide();
-            Dispatcher.UIThread.RunJobs();
+            capture( studio, name, ( shown, file ) => report.Add( shown, file, "popup-or-dialog", StudioAppearance.Current.ToString().ToLowerInvariant() ) );
         }
     } );
 

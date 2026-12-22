@@ -78,12 +78,15 @@ public sealed record PrintImpositionSettings( PrintImpositionKind Kind,
     /// <summary>The length of a crop or fold mark and its distance from the bleed of the block it marks: 5 mm and 2 mm. A mark is not scaled with the pages.</summary>
     public const long MarkLengthMicrometers = 5_000, MarkGapMicrometers = 2_000;
 
-    private const string ImpositionKey = "imposition", DuplexKey = "duplex", SheetPaperKey = "sheetPaper", SheetOrientationKey = "sheetOrientation", HardMarginKey = "hardMargin", BleedKey = "bleed",
+    private const string ImpositionKey = "imposition", DuplexKey = "duplex", SheetPaperKey = "sheetPaper", HardMarginKey = "hardMargin", BleedKey = "bleed",
         CreepKey = "creep", CropMarksKey = "cropMarks", SignaturePagesKey = "signaturePages", GridColumnsKey = "gridColumns", GridRowsKey = "gridRows", BindingKey = "binding",
         FrontOffsetXKey = "frontOffsetX", FrontOffsetYKey = "frontOffsetY", BackOffsetXKey = "backOffsetX", BackOffsetYKey = "backOffsetY",
         SheetScaleKey = "sheetScale";
 
-    private const string Landscape = "landscape", FitToSheet = "fit";
+    /// <summary>The setting that says how the press sheet lies.</summary>
+    internal const string SheetOrientationKey = "sheetOrientation";
+
+    private const string FitToSheet = "fit";
     private const int MicrometersPerMillimeter = 1000;
 
     /// <summary>The settings read here, by key.</summary>
@@ -139,7 +142,7 @@ public sealed record PrintImpositionSettings( PrintImpositionKind Kind,
         };
         var sheet = PrintPageSizes.Sheet( profile );
         var ( shortEdge, longEdge ) = ( Math.Min( sheet.WidthMicrometers, sheet.HeightMicrometers ), Math.Max( sheet.WidthMicrometers, sheet.HeightMicrometers ) );
-        var landscape = PrintProfiles.Value( profile, SheetOrientationKey ).Text == Landscape;
+        var landscape = PrintPageSizes.IsLandscape( PrintProfiles.Value( profile, SheetOrientationKey ) );
         var grid = kind == PrintImpositionKind.Grid;
         return new( kind,
             signature,
