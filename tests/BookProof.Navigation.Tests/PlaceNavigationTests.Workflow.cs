@@ -11,6 +11,23 @@ namespace Vipl.BookProof.Navigation.Tests;
 
 public sealed partial class PlaceNavigationTests
 {
+    // #581 and #675, run 2485. The window forwards the original key before a search field has focus.
+    [ AvaloniaFact ]
+    public void EscapeClosesThePaletteWithoutFocus()
+    {
+        using DialogView view = new SearchPalette( _ => [] );
+        var closes = 0;
+        view.CloseRequested += _ => closes ++;
+        var escape = new KeyEventArgs
+        {
+            RoutedEvent = InputElement.KeyDownEvent,
+            Key = Key.Escape
+        };
+        view.HandleKeyDown( escape );
+        Assert.True( escape.Handled );
+        Assert.Equal( 1, closes );
+    }
+
     // #223 (84bf36b9) and #581. The chosen command runs once the palette closed, unless it is refused by then or the workspace
     // closed meanwhile. A command that shows the source leaves the caret there.
     [ AvaloniaFact( DisplayName = "Search Everywhere runs the chosen command only in a workspace that still accepts it" ) ]
