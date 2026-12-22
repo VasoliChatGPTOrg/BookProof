@@ -615,4 +615,16 @@
   <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
     <value>Извештај о прегледу поређења мора користити другу путању од оригинала, ревизије, PDF-а или пројекта.</value>
   </data>
+  <data name="ReviewReportComparisonChanged" xml:space="preserve">
+    <value>Поређење се променило током избора одредишта; поново извезите извештај о прегледу.</value>
+  </data>
+  <data name="ReviewReportExported" xml:space="preserve">
+    <value>Извештај о прегледу је извезен: {0} разлика ({1} нерешених, {2} прегледаних, {3} прескочених, {4} враћених).</value>
+  </data>
+  <data name="SourceFilesDiffer" xml:space="preserve">
+    <value>Разликује се изворних датотека: {0}.</value>
+  </data>
+  <data name="TheSourcesAreIdentical" xml:space="preserve">
+    <value>XHTML и CSS изворни код су исти.</value>
+  </data>
 </root>

@@ -45,7 +45,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "source-diff" );
             Check( shown is [ { BeforePath: "original.html", AfterPath: "book.xhtml" }, { BeforePath: null, AfterPath: "nav.xhtml" } ]
-                   && studio.GlobalStatus.Text == UiText.Format( UiText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
+                   && studio.GlobalStatus.Text == UiText.Format( ReviewText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
                 "The changed source files were not listed: " + string.Join( ", ", shown.Select( file => file.Path ) ) );
         } );
 

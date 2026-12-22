@@ -69,9 +69,9 @@ internal sealed partial class GuiSuite
     private static Point Origin( Control control, Visual relativeTo ) => control.TranslatePoint( default, relativeTo )!.Value;
 
     /// <summary>Shows a command palette over <paramref name="studio"/> that lists only <paramref name="match"/>, with its row.</summary>
-    private ( CommandPaletteWindow Palette, Grid Row ) ShowPaletteRow( StudioWindow studio, CommandMatch match )
+    private ( DialogViewWindow Palette, Grid Row ) ShowPaletteRow( StudioWindow studio, CommandMatch match )
     {
-        var palette = Track( new CommandPaletteWindow( _ => [ match ] ) );
+        var palette = Track( new DialogViewWindow( new SearchPalette( _ => [ match ] ) ) );
         palette.Show( studio );
         Dispatcher.UIThread.RunJobs();
         return ( palette, palette.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-command-palette-row" ) ) );

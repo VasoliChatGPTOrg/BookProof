@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App.Dialogs;
 /// Shows the dialog content a module owns in a window of this application. The window takes the view's title, sizing
 /// hints, classes and registered names, closes with the view's result and releases the work the view owns.
 /// </summary>
-internal class DialogViewWindow : StudioDialog, IDisposable
+internal sealed class DialogViewWindow : StudioDialog, IDisposable
 {
     private readonly DialogView _view;
 
@@ -21,6 +21,7 @@ internal class DialogViewWindow : StudioDialog, IDisposable
         view.FailureReport = ReportEventFailure;
         view.CloseRequested += Close;
         Opened += ( _, _ ) => view.ReportOpened();
+        KeyDown += ( _, e ) => view.HandleKeyDown( e );
         Content = view;
     }
 

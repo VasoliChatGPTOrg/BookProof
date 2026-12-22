@@ -216,7 +216,10 @@ public static class StudioControls
     }
 
     /// <summary>The caption of a group of property rows.</summary>
-    public static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( CultureInfo.CurrentUICulture ), StudioClasses.PropertySection );
+    /// <summary>A caption in the capitals of the interface language, as section and source headings show it.</summary>
+    public static string Capitals( string caption ) => caption.ToUpper( CultureInfo.CurrentUICulture );
+
+    public static TextBlock PropertySection( string caption ) => Text( Capitals( caption ), StudioClasses.PropertySection );
 
     public static Control Labeled( string label, Control control )
     {

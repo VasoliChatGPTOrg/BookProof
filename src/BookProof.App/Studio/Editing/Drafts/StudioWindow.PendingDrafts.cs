@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
         public Task OpenDraftAsync( SourceBuffer draft )
         {
             if ( draft.Diagnostic is { } diagnostic )
-                return Window.NavigateSourceDiagnosticAsync( new( draft, draft.Draft, diagnostic, draft.Modified ) );
+                return Window.Navigator.OpenAsync( new SourceDiagnosticRow( draft, draft.Draft, diagnostic, draft.Modified ) );
             ActivateBookSource( BookSide.Revision, draft.Path );
             return Window.SetActiveEditorAsync( EditorView.Code );
         }

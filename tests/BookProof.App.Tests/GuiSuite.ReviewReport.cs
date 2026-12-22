@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<string?>( path );
             };
             Execute( studio, "review-report" );
-            Check( !File.Exists( path ) && studio.GlobalStatus.Text == UiText.ReviewReportComparisonChanged, "A report captured before the comparison changed was written" );
+            Check( !File.Exists( path ) && studio.GlobalStatus.Text == ReviewText.ReviewReportComparisonChanged, "A report captured before the comparison changed was written" );
             studio.Session.MarkReviewed( second, false );
 
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
                 .ToDictionary( row => row.GetProperty( "id" ).GetString()!, row => row.GetProperty( "status" ).GetString() );
             Check( report.RootElement.GetProperty( "format" ).GetString() == ComparisonReviewReports.FormatName
                 && statuses[ first.Fingerprint ] == "reviewed" && statuses[ second.Fingerprint ] == "skipped" && BooksPreserved( studio, original, revision )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.ReviewReportExported, 2, 0, 1, 1, 0 ),
+                && studio.GlobalStatus.Text == UiText.Format( ReviewText.ReviewReportExported, 2, 0, 1, 1, 0 ),
                 "The exported report lost a decision: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
 

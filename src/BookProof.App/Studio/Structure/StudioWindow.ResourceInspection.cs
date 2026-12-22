@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
         }
 
         PreviewPresenter.Show( selected.Side, resource, book.Resources[ resource.Path ] );
-        _ = TrackStarted( PreviewPresenter.Loading );
+        _ = Activity.Track( PreviewPresenter.Loading );
         if ( !reveal )
             return;
         State.InspectorHidden = false;
