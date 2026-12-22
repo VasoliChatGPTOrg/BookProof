@@ -29,6 +29,15 @@
     <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.Text/PeachDrawing.Text.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
     <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.Text.Brotli/PeachDrawing.Text.Brotli.csproj" AdditionalProperties="PeachRuntimeAsync=false" />
   </ItemGroup>
+  <!-- #675. The verified Print package embeds desktop copies of the fork. Keep BookProof.Print and its data,
+       but let the browser projects above supply the assemblies that execute inside WebAssembly. -->
+  <Target Name="DropPackagedRuntimeAsyncFork" AfterTargets="ResolvePackageAssets" Condition="'$(BookProofUsePrebuiltModules)' == 'true'">
+    <ItemGroup>
+      <_DesktopFork Include="@(RuntimeCopyLocalItems)" Condition="'%(RuntimeCopyLocalItems.NuGetPackageId)' == 'BookProof.Module.Print' And $([System.String]::Copy('%(RuntimeCopyLocalItems.Filename)').StartsWith('Peach')) And '%(RuntimeCopyLocalItems.Filename)' != 'PeachDrawing.Text.Data'" />
+      <ResolvedCompileFileDefinitions Remove="@(_DesktopFork)" />
+      <RuntimeCopyLocalItems Remove="@(_DesktopFork)" />
+    </ItemGroup>
+  </Target>
   <!-- The same fork projects also arrive transitively through BookProof.Print, without the property; those copies are dropped. -->
   <Target Name="DropRuntimeAsyncForkReferences" AfterTargets="IncludeTransitiveProjectReferences">
     <ItemGroup>
