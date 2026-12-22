@@ -37,7 +37,12 @@ public sealed partial class PdfEvidenceSuite
                 ConcurrentRenders = 2,
                 MaximumInputMiB = 1
             };
-            Pages = new( this, new NameScope(), new( limits, render ), new( limits ) );
+            PdfInputReader reader = new( limits );
+            Pages = new( this, new NameScope(), new( limits, render ), ( pdf, cancellation ) =>
+            {
+                Preparing?.Invoke();
+                return reader.PrepareAsync( pdf, cancellation );
+            } );
             Pages.RegisterCommands( Router, key => key );
             Session.Workspace.ThreeWay = true;
             Session.Workspace.Mode = WorkMode.Compare;
@@ -59,6 +64,9 @@ public sealed partial class PdfEvidenceSuite
 
         /// <summary>Opens the scan with two laid-out pages under a name, as a file the user chose.</summary>
         internal Task OpenAsync( string name ) => Pages.OpenAsync( LaidOutPdf(), name );
+
+        /// <summary>Runs while a chosen scan is prepared, before the presenter can go on with it.</summary>
+        internal Action? Preparing { get; set; }
 
         internal Func<Task<bool>> Confirm { get; set; } = () => Task.FromResult( false );
 

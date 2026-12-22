@@ -33,9 +33,8 @@ public sealed partial class PdfEvidenceSuite
         await scan.OpenAsync( "second.pdf" );
         Assert.True( project is { PdfName: "second.pdf", PageMapping.Offset: 0 } && !scan.View.NightColors );
         Assert.Equal( [ PdfEvidenceText.PDFReplacedCalibrationResetForTheNewScan ], scan.Statuses );
-        var late = scan.OpenAsync( "third.pdf" );
-        scan.Close();
-        await late;
+        scan.Preparing = scan.Close;
+        await scan.OpenAsync( "third.pdf" );
         Assert.Equal( "second.pdf", project.PdfName );
     } );
 

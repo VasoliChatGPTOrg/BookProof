@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal PdfPagePresenter PdfPages => field ??= _owned.Add( new PdfPagePresenter( new PdfPageHost( this ), _names, _runtime.Pdf, _files.Scans ) );
+    internal PdfPagePresenter PdfPages => field ??= _owned.Add( new PdfPagePresenter( new PdfPageHost( this ), _names, _runtime.Pdf, _files.Scans.PrepareAsync ) );
 
     private bool PdfFocused
     {
