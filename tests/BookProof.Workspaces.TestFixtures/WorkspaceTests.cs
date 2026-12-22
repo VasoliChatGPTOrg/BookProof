@@ -24,6 +24,7 @@ public abstract class WorkspaceTests( IBookProofModule module, WorkspaceDescript
         Assert.Equal( expected.First, layout.First );
         Assert.Equal<StudioRibbonTab>( expected.Tabs, layout.Tabs );
         Assert.Equal<StudioRibbonTab>( expected.Optional, layout.Optional );
+        Assert.Equal<string>( expected.Panes, layout.Panes );
     }
 
     // #430 and #470. The validation tab is mandatory in some workspaces and optional in others.

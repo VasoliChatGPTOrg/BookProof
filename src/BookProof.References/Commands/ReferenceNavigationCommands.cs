@@ -57,15 +57,15 @@ public interface IReferenceNavigationHost<out TOwner> : IReferenceCommandHost<TO
 public sealed class ReferenceNavigationCommands<TOwner>( IReferenceNavigationHost<TOwner> host, IReferenceDialogs<TOwner> dialogs, ReferenceMarks marks )
 {
     /// <summary>
-    /// Shows the library's records with the places of the committed revision that cite them (#467) and opens the chosen
-    /// place in Code with the cited text selected. A place is opened only while the book and library it was read from are current.
+    /// Opens a place of the Sources pane (#467): the generated bibliography, or the text of the citation with this ID, which is selected in
+    /// Code. A citation is opened only while the book and the library it was found in are current.
     /// </summary>
-    public async Task ShowUsageAsync()
+    public async Task OpenPlaceAsync( string place )
     {
         ReferenceUsageNavigation navigation = new( Open );
-        Report( await navigation.ShowAsync( usage => dialogs.ReferenceUsageAsync( host.Owner, usage ),
-            RevealRevisionAsync,
-            ( anchor, current ) => host.OpenAsync( new( BookSide.Revision, anchor.Path, anchor.ElementId ), current ) ) );
+        Report( place == ReferenceCommandBindings.BibliographyPlace
+            ? await navigation.OpenBibliographyAsync( host.OpenAsync )
+            : await navigation.OpenAsync( Guid.Parse( place ), RevealRevisionAsync, host.OpenAsync ) );
     }
 
     /// <summary>

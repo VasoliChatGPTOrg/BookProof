@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Catalog.TestFixtures;
@@ -11,7 +12,6 @@ using Vipl.BookProof.UI.Diagnostics;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.UI.Themes;
-using Vipl.BookProof.View.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.UI.Tests;
@@ -110,11 +110,12 @@ public sealed class UiTests
         await SerbianCatalogChecks.Verify( ControlsText.Resources );
     }
 
-    // #667: the package uses the same isolated host as each feature view.
-    [ Fact ]
+    // #667: the package uses the same isolated host as each feature view. The headless xUnit platform runs it now, because the checks of
+    // the docked panes (#599, #467) share the process.
+    [ AvaloniaFact ]
     public async Task StandaloneControlsAndDialogLifecycle()
     {
-        ViewTestHost.Start( () => new StudioPalette(), () => new StudioMetrics() );
+        Application.Current!.Styles.AddRange( [ new StudioPalette(), new StudioMetrics() ] );
         // #655 and #649. The annotation swatches use two rows in a ribbon column without importing the ribbon renderer.
         var top = StudioControls.Row();
         var bottom = StudioControls.Row();
@@ -130,7 +131,7 @@ public sealed class UiTests
             "The shared package supplies Studio themes and document layout without the application" );
         // 7230f37a: geometry comes from the Studio.Layout resources; a missing or negative metric is refused with its full
         // resource name in the interface language instead of a silent default, and a host's own value precedes the application's.
-        Application.Current!.Resources[ "Studio.Layout.Test.Width" ] = 320d;
+        Application.Current.Resources[ "Studio.Layout.Test.Width" ] = 320d;
         Application.Current.Resources[ "Studio.Layout.Test.Columns" ] = "2*,Auto,*";
         Application.Current.Resources[ "Studio.Layout.Test.Negative" ] = - 1d;
         Border host = new()

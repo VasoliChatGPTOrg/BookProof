@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Themes.Fluent;
 using Vipl.BookProof.UI.Diagnostics;
+using Vipl.BookProof.View.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;
@@ -38,9 +39,7 @@ public sealed partial class FormattingSuite
     /// <summary>A pane that is shown in a window over the style library of a small book.</summary>
     private sealed class PaneCase : IDisposable
     {
-        private readonly NameScope _names = new();
         private readonly List<Exception> _failures = [];
-        private readonly Window _window;
 
         internal PaneCase( LibraryCase library )
         {
@@ -48,13 +47,10 @@ public sealed partial class FormattingSuite
             Application.Current!.Styles.AddRange( [ new FluentTheme(), new FormattingModule().CreateStyles() ] );
             Library = library;
             Host = new( library.Session, new( _failures.Add ) );
-            Pane = new( Host, library.Workflows, _names );
+            NameScope names = new();
+            Pane = new( Host, library.Workflows, names );
             ChapterBuffer = library.Session.Open( Revision, LibraryChapter );
-            _window = new()
-            {
-                Content = Pane.Content
-            };
-            _window.Show();
+            Window = new( Pane.Content, names, "StudioStyleInventory", SettleAsync );
         }
 
         internal LibraryCase Library { get; }
@@ -63,32 +59,11 @@ public sealed partial class FormattingSuite
 
         internal StyleInventoryPanel Pane { get; }
 
+        internal PaneWindow Window { get; }
+
         internal SourceBuffer ChapterBuffer { get; }
 
-        internal bool Shown
-        {
-            set => _window.Content = value ? Pane.Content : null;
-        }
-
-        internal T Find<T>( string name ) where T : Control => _names.Find<T>( "StudioStyleInventory" + name ) ?? throw new InvalidOperationException( name );
-
-        internal string[] Rows( string list ) => [ .. Find<ListBox>( list ).Items.Select( item => item!.ToString()! ) ];
-
-        internal bool Enabled( string button ) => Find<Button>( button ).IsEnabled;
-
-        internal async Task PressAsync( string button )
-        {
-            Find<Button>( button ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            await SettleAsync();
-        }
-
-        internal async Task ChooseAsync( string name )
-        {
-            var classes = Find<ListBox>( "Classes" );
-            classes.SelectedIndex = Array.FindIndex( Rows( "Classes" ), row => row.StartsWith( name + " · ", StringComparison.Ordinal ) );
-            Assert.True( classes.SelectedIndex >= 0, name );
-            await SettleAsync();
-        }
+        internal Task ChooseAsync( string name ) => Window.ChooseAsync( "Classes", name + " · " );
 
         /// <summary>Edits the chapter as the editor does, which refreshes the pane after every change of the session.</summary>
         internal async Task TypeAsync( string source )
@@ -107,9 +82,12 @@ public sealed partial class FormattingSuite
             Assert.Empty( _failures );
         }
 
+        /// <summary>The pane lists no class and says why.</summary>
+        internal void AssertEmpty( string reason ) => Assert.True( Window.Rows( "Classes" ) is [] && Window.Visible( "Note" ) && Window.Text( "Note" ) == reason, Window.Text( "Note" ) );
+
         public void Dispose()
         {
-            _window.Close();
+            Window.Dispose();
             Pane.Dispose();
         }
     }
@@ -121,27 +99,27 @@ public sealed partial class FormattingSuite
     {
         using PaneCase shown = new( await LibraryAsync() );
         await shown.SettleAsync();
-        var ( classes, session, committed ) = ( shown.Find<ListBox>( "Classes" ), shown.Library.Session, shown.ChapterBuffer.Draft );
+        var ( classes, session, committed ) = ( shown.Window.Find<ListBox>( "Classes" ), shown.Library.Session, shown.ChapterBuffer.Draft );
         var history = session.HistoryCount;
         var lead = ClassRow( "Lead", FormattingText.StyleOriginNamed, 0, 0 );
-        Assert.Equal( [ lead ], shown.Rows( "Classes" ) );
-        Assert.True( classes.SelectedIndex == 0 && shown.Rows( "Rules" ) is [ var rule ] && rule.Contains( shown.Library.Lead.ClassName, StringComparison.Ordinal ) );
-        Assert.Equal( FormattingText.StyleInventoryNoUse, shown.Find<TextBlock>( "Use" ).Text );
-        Assert.True( shown.Enabled( "OpenRule" ) && !shown.Enabled( "GoToUse" ) && shown.Enabled( "Modify" ) && shown.Enabled( "FindInstances" ) );
+        Assert.Equal( [ lead ], shown.Window.Rows( "Classes" ) );
+        Assert.True( classes.SelectedIndex == 0 && shown.Window.Rows( "Rules" ) is [ var rule ] && rule.Contains( shown.Library.Lead.ClassName, StringComparison.Ordinal ) );
+        Assert.Equal( FormattingText.StyleInventoryNoUse, shown.Window.Text( "Use" ) );
+        Assert.True( shown.Window.Enabled( "OpenRule" ) && !shown.Window.Enabled( "GoToUse" ) && shown.Window.Enabled( "Modify" ) && shown.Window.Enabled( "FindInstances" ) );
 
         // A class that only a draft uses is listed while the user types, beside the chosen one.
         var draft = committed.Replace( "<p>Beta", "<p class=\"ghost\" style=\"color: navy\">Beta", StringComparison.Ordinal );
         await shown.TypeAsync( draft );
         var ghost = ClassRow( ".ghost", FormattingText.StyleOriginUndefined, 1, 1 );
-        Assert.Equal( [ lead, ghost ], shown.Rows( "Classes" ) );
+        Assert.Equal( [ lead, ghost ], shown.Window.Rows( "Classes" ) );
         Assert.Equal( 0, classes.SelectedIndex );
         await shown.ChooseAsync( ".ghost" );
-        Assert.Equal( "styles.xhtml · paragraph 2 · <p> Beta", shown.Find<TextBlock>( "Use" ).Text );
-        Assert.True( shown.Rows( "Rules" ) is [] && shown.Rows( "Effect" ) is [ var color ] && color.StartsWith( "color: rgba(0, 0, 128, 1)", StringComparison.Ordinal ) && shown.Enabled( "GoToUse" ) && !shown.Enabled( "OpenRule" ),
-            string.Join( " | ", shown.Rows( "Effect" ) ) );
-        Assert.True( !shown.Enabled( "Modify" ) && !shown.Enabled( "FindInstances" ) );
-        Assert.Equal( FormattingText.StyleInventoryNoStyle, AutomationProperties.GetHelpText( shown.Find<Button>( "Modify" ) ) );
-        await shown.PressAsync( "GoToUse" );
+        Assert.Equal( "styles.xhtml · paragraph 2 · <p> Beta", shown.Window.Text( "Use" ) );
+        Assert.True( shown.Window.Rows( "Rules" ) is [] && shown.Window.Rows( "Effect" ) is [ var color ] && color.StartsWith( "color: rgba(0, 0, 128, 1)", StringComparison.Ordinal ) && shown.Window.Enabled( "GoToUse" ) && !shown.Window.Enabled( "OpenRule" ),
+            string.Join( " | ", shown.Window.Rows( "Effect" ) ) );
+        Assert.True( !shown.Window.Enabled( "Modify" ) && !shown.Window.Enabled( "FindInstances" ) );
+        Assert.Equal( FormattingText.StyleInventoryNoStyle, AutomationProperties.GetHelpText( shown.Window.Find<Button>( "Modify" ) ) );
+        await shown.Window.PressAsync( "GoToUse" );
         Assert.Equal( ( LibraryChapter, 1 ), ( shown.Library.Host.Locations.Single().Path, shown.Library.Host.Locations.Single().BlockIndex ) );
         Assert.Equal( ControlsText.Format( FormattingText.StyleInventoryOpened, LibraryChapter ), shown.Library.LastReport );
 
@@ -149,26 +127,26 @@ public sealed partial class FormattingSuite
         var rows = classes.ItemsSource;
         await shown.TypeAsync( draft.Replace( "Beta", "Beta and more", StringComparison.Ordinal ) );
         Assert.Same( rows, classes.ItemsSource );
-        Assert.Equal( "styles.xhtml · paragraph 2 · <p> Beta and more", shown.Find<TextBlock>( "Use" ).Text );
+        Assert.Equal( "styles.xhtml · paragraph 2 · <p> Beta and more", shown.Window.Text( "Use" ) );
 
         // A place that moved after it was read, or that stands in an invalid draft, is not opened. The invalid draft counts as it last was valid.
         foreach ( var source in new[] { draft.Replace( "Alpha", "Longer than before", StringComparison.Ordinal ), "<broken" } )
         {
             session.UpdateDraft( shown.ChapterBuffer, source );
-            await shown.PressAsync( "GoToUse" );
+            await shown.Window.PressAsync( "GoToUse" );
             Assert.Equal( ControlsText.Format( FormattingText.StyleInventoryPlaceChanged, LibraryChapter ), shown.Library.LastReport );
         }
 
         Assert.Single( shown.Library.Host.Locations );
         await shown.TypeAsync( "<broken" );
-        Assert.Equal( [ lead, ghost ], shown.Rows( "Classes" ) );
-        await shown.PressAsync( "GoToUse" );
+        Assert.Equal( [ lead, ghost ], shown.Window.Rows( "Classes" ) );
+        await shown.Window.PressAsync( "GoToUse" );
         Assert.Single( shown.Library.Host.Locations );
 
         // Taking the draft back removes its class. The class that took its place is chosen.
         await shown.TypeAsync( committed );
-        Assert.Equal( [ lead ], shown.Rows( "Classes" ) );
-        Assert.True( classes.SelectedIndex == 0 && shown.Rows( "Rules" ).Length == 1 );
+        Assert.Equal( [ lead ], shown.Window.Rows( "Classes" ) );
+        Assert.True( classes.SelectedIndex == 0 && shown.Window.Rows( "Rules" ).Length == 1 );
         Assert.True( !shown.ChapterBuffer.Modified && session.HistoryCount == history );
     }
 
@@ -186,23 +164,23 @@ public sealed partial class FormattingSuite
         session.UpdateDraft( shown.ChapterBuffer, committed.Replace( "<p>Beta", "<p class=\"first\">Beta", StringComparison.Ordinal ) );
         shown.Pane.Refresh();
         shown.Pane.Refresh();
-        Assert.True( pauses == 1 && shown.Rows( "Classes" ).Length == 1, "The pane read the classes before the pause, or it waited twice for one change" );
+        Assert.True( pauses == 1 && shown.Window.Rows( "Classes" ).Length == 1, "The pane read the classes before the pause, or it waited twice for one change" );
         // The next key ends the wait of the one before it.
         shown.Host.Pause = _ => Task.CompletedTask;
         await shown.TypeAsync( committed.Replace( "<p>Beta", "<p class=\"second\">Beta", StringComparison.Ordinal ) );
-        Assert.Contains( ClassRow( ".second", FormattingText.StyleOriginUndefined, 1, 1 ), shown.Rows( "Classes" ) );
-        Assert.Equal( 2, shown.Rows( "Classes" ).Length );
+        Assert.Contains( ClassRow( ".second", FormattingText.StyleOriginUndefined, 1, 1 ), shown.Window.Rows( "Classes" ) );
+        Assert.Equal( 2, shown.Window.Rows( "Classes" ).Length );
 
-        shown.Shown = false;
+        shown.Window.Shown = false;
         await shown.TypeAsync( committed );
-        Assert.Equal( 2, shown.Rows( "Classes" ).Length );
-        shown.Shown = true;
+        Assert.Equal( 2, shown.Window.Rows( "Classes" ).Length );
+        shown.Window.Shown = true;
         await shown.SettleAsync();
-        Assert.Single( shown.Rows( "Classes" ) );
+        Assert.Single( shown.Window.Rows( "Classes" ) );
         session.RemoveBook( Revision );
         shown.Pane.Refresh();
         await shown.SettleAsync();
-        Assert.True( shown.Rows( "Classes" ) is [] && shown.Find<TextBlock>( "Note" ) is { IsVisible: true } note && note.Text == ControlsText.OpenARevisionEPUBFirst );
+        shown.AssertEmpty( ControlsText.OpenARevisionEPUBFirst );
     }
 
     // TD-81 (#634): work for a replaced book ends with it, here also the wait for a pause in typing. None of its classes and
@@ -213,7 +191,7 @@ public sealed partial class FormattingSuite
         using PaneCase shown = new( await LibraryAsync() );
         await shown.TypeAsync( "<p>Beta", "<p class=\"earlier\">Beta" );
         await shown.ChooseAsync( ".earlier" );
-        Assert.True( shown.Enabled( "GoToUse" ) );
+        Assert.True( shown.Window.Enabled( "GoToUse" ) );
         shown.Host.Pause = cancellation => Task.Delay( Timeout.Infinite, cancellation );
         shown.Library.Session.UpdateDraft( shown.ChapterBuffer, shown.ChapterBuffer.Draft.Replace( "Beta", "Beta and more", StringComparison.Ordinal ) );
         shown.Pane.Refresh();
@@ -223,10 +201,10 @@ public sealed partial class FormattingSuite
         next.UpdateDraft( chapter, chapter.Draft.Replace( "<p>Alpha", "<p class=\"later\">Alpha", StringComparison.Ordinal ) );
         shown.Host.Session = next;
         shown.Pane.Reset();
-        Assert.True( shown.Rows( "Classes" ) is [] && shown.Find<TextBlock>( "Note" ) is { IsVisible: true } note && note.Text == FormattingText.StyleInventoryReading );
-        Assert.False( shown.Enabled( "GoToUse" ) || shown.Enabled( "OpenRule" ) || shown.Enabled( "Modify" ) || shown.Enabled( "FindInstances" ) );
+        shown.AssertEmpty( FormattingText.StyleInventoryReading );
+        Assert.False( shown.Window.Enabled( "GoToUse" ) || shown.Window.Enabled( "OpenRule" ) || shown.Window.Enabled( "Modify" ) || shown.Window.Enabled( "FindInstances" ) );
         await shown.SettleAsync();
-        Assert.Equal( [ ClassRow( "Lead", FormattingText.StyleOriginNamed, 0, 0 ), ClassRow( ".later", FormattingText.StyleOriginUndefined, 1, 1 ) ], shown.Rows( "Classes" ) );
+        Assert.Equal( [ ClassRow( "Lead", FormattingText.StyleOriginNamed, 0, 0 ), ClassRow( ".later", FormattingText.StyleOriginUndefined, 1, 1 ) ], shown.Window.Rows( "Classes" ) );
     }
 
     [ AvaloniaFact( DisplayName = "The Classes pane chooses the class of a style and edits it through the commands of the style library" ) ]
@@ -235,14 +213,14 @@ public sealed partial class FormattingSuite
         using PaneCase shown = new( await LibraryAsync() );
         await shown.TypeAsync( "<p>Alpha", "<p class=\"ghost\">Alpha" );
         await shown.ChooseAsync( ".ghost" );
-        var classes = shown.Find<ListBox>( "Classes" );
+        var classes = shown.Window.Find<ListBox>( "Classes" );
         classes.RaiseEvent( new ContextRequestedEventArgs() );
         Assert.False( classes.ContextMenu!.IsOpen, "A class without a style of the catalog opened an empty menu" );
         shown.Pane.Choose( shown.Library.Lead.Id );
         await shown.SettleAsync();
         Assert.Equal( 0, classes.SelectedIndex );
-        await shown.PressAsync( "Modify" );
-        await shown.PressAsync( "FindInstances" );
+        await shown.Window.PressAsync( "Modify" );
+        await shown.Window.PressAsync( "FindInstances" );
         Assert.Equal( [ StyleCommands.ModifyPrefix + shown.Library.Lead.Id, StyleCommands.InstancesPrefix + shown.Library.Lead.Id ], shown.Host.Started );
 
         // The menu of a class offers what the style galleries offer for its style.
@@ -254,6 +232,6 @@ public sealed partial class FormattingSuite
         classes.ContextMenu.Close();
         shown.Host.Editable = false;
         shown.Pane.Refresh();
-        Assert.True( !shown.Enabled( "Modify" ) && !shown.Enabled( "FindInstances" ) );
+        Assert.True( !shown.Window.Enabled( "Modify" ) && !shown.Window.Enabled( "FindInstances" ) );
     }
 }

@@ -23,4 +23,23 @@ public sealed partial class NotesSuite
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( chapter.Draft == chapterSource && notes.Draft == notesSource, "Undo did not restore both documents" );
     }
+
+    // #467 ("notes/index/bibliography", "linked document locations"). The Index pane lists what updating the index would write, so the plan
+    // names every marked place with the words of its paragraph, also a place that the index does not list yet.
+    [ Fact( DisplayName = "The planned index names every marked place with the words around it and counts the marks it adds and the locators it removes" ) ]
+    public async Task PlansIndexPlaces()
+    {
+        const string marks = "<p>One two three four five six seven eight nine the <span id='i1' epub:type='index-term'>judgement</span> of taste claims the assent of everyone, which no concept supplies.</p>"
+            + "<h2><em><span id='i2' epub:type='index-term'>judgement</span></em></h2><p>(<span id='i3' epub:type='index-term'>taste</span>)</p>";
+        const string index = "<section epub:type='index'><ul epub:type='index-entry-list'><li epub:type='index-entry'><span epub:type='index-term'>taste</span>"
+            + " <a epub:type='index-locator' href='chapter.xhtml#i3'>1</a>, <a epub:type='index-locator' href='chapter.xhtml#gone'>2</a></li><li epub:type='index-entry'>See also: beauty</li></ul></section>";
+        const string epub = " xmlns:epub='http://www.idpf.org/2007/ops'";
+        var ( session, _, _, _, _ ) = await NotesSession( $"<div{epub}>{marks}</div>", $"<div{epub}>{index}</div>" );
+        var plan = SourceIndex.Plan( session.Project.After!, TestContext.Current.CancellationToken );
+        Assert.Equal( ( "notes.xhtml", 2, 1 ), ( plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators ) );
+        Assert.Equal( [ "judgement", "See also: beauty", "taste" ], plan.Entries.Select( entry => entry.Term ) );
+        Assert.Equal( [ new( "chapter.xhtml", "i1", "… three four five six seven eight nine the judgement of taste claims the assent of everyone, …" ), new( "chapter.xhtml", "i2", "judgement" ) ], plan.Entries[ 0 ].Places );
+        Assert.Empty( plan.Entries[ 1 ].Places );
+        Assert.Equal( new( "chapter.xhtml", "i3", "(taste)" ), Assert.Single( plan.Entries[ 2 ].Places ) );
+    }
 }

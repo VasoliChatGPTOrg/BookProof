@@ -7,6 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
     <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../../src/BookProof.UI/BookProof.UI.csproj" />
   </ItemGroup>
 </Project>
