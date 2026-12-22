@@ -200,9 +200,13 @@ public sealed partial class FormattingSuite
         var chapter = next.Open( Revision, LibraryChapter );
         next.UpdateDraft( chapter, chapter.Draft.Replace( "<p>Alpha", "<p class=\"later\">Alpha", StringComparison.Ordinal ) );
         shown.Host.Session = next;
+
+        // The next book is read only when the pane is shown again, so what the pane offers until then can be seen.
+        shown.Window.Shown = false;
         shown.Pane.Reset();
         shown.AssertEmpty( FormattingText.StyleInventoryReading );
         Assert.False( shown.Window.Enabled( "GoToUse" ) || shown.Window.Enabled( "OpenRule" ) || shown.Window.Enabled( "Modify" ) || shown.Window.Enabled( "FindInstances" ) );
+        shown.Window.Shown = true;
         await shown.SettleAsync();
         Assert.Equal( [ ClassRow( "Lead", FormattingText.StyleOriginNamed, 0, 0 ), ClassRow( ".later", FormattingText.StyleOriginUndefined, 1, 1 ) ], shown.Window.Rows( "Classes" ) );
     }

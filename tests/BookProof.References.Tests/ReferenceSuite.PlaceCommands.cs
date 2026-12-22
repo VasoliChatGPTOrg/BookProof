@@ -21,9 +21,10 @@ public sealed partial class ReferenceSuite
         CommandWorkspace workspace = new( session );
         workspace.Select( caret.Path, 0, 0 );
         CitationItem[]? answer = null;
-        CitationCommands<object> commands = new( workspace, new ScriptedDialogs( shown =>
+        List<object> shown = [];
+        CitationCommands<object> commands = new( workspace, new ScriptedDialogs( occurrence =>
         {
-            Assert.Same( edited, shown );
+            shown.Add( occurrence );
             return answer;
         } ), new( new LocalStore() ) );
         await commands.EditAsync( edited.Id );
@@ -37,6 +38,7 @@ public sealed partial class ReferenceSuite
             Items = [ .. answer ]
         }, session.Project.Citations.Occurrences[ 0 ] );
         await UndoAssociationsAsync( session, library );
+        Assert.Equal( [ edited, edited ], shown );
 
         await commands.UnlinkAsync( edited.Id );
         Assert.Equal( [ "commands", Reported( ReferenceUiText.CitationsUnlinked, 1 ) ], workspace.Shown() );
@@ -74,7 +76,7 @@ public sealed partial class ReferenceSuite
     {
         var ( session, library ) = await StyledCitationSession();
         EditingSession current = new();
-        string? editor = "no editor";
+        var editor = "no editor";
         Dictionary<string, ( Func<string, Task> Run, Func<string?> Unavailable )> places = new( StringComparer.Ordinal );
         List<string> calls = [];
         new ReferenceCommandBindings( () => current, () => editor, () => null, () => false, false, key => key ).RegisterPlaces(
@@ -91,12 +93,12 @@ public sealed partial class ReferenceSuite
         Assert.Equal<IEnumerable<string?>>( [ noLibrary, noLibrary, ReferenceUiText.NoLinkedCitations, ReferenceUiText.NoLinkedCitations ], Reasons() );
         ( current, editor ) = ( session, "no caret in the text" );
         Assert.Equal<IEnumerable<string?>>( [ null, editor, null, null ], Reasons() );
-        var ( source, citation ) = ( CslItemData.IdOf( ZicRecord ), library.Occurrences[ 0 ].Id );
+        var ( record, occurrence ) = ( CslItemData.IdOf( ZicRecord ), library.Occurrences[ 0 ].Id );
         await RunAsync( ReferenceCommandBindings.UsagePrefix, ReferenceCommandBindings.BibliographyPlace );
-        await RunAsync( ReferenceCommandBindings.AddPrefix, source );
-        await RunAsync( ReferenceCommandBindings.EditPrefix, citation.ToString() );
-        await RunAsync( ReferenceCommandBindings.UnlinkPrefix, citation.ToString() );
-        Assert.Equal( [ "open bibliography", "cite " + source, $"edit {citation}", $"unlink {citation}" ], calls );
+        await RunAsync( ReferenceCommandBindings.AddPrefix, record );
+        await RunAsync( ReferenceCommandBindings.EditPrefix, occurrence.ToString() );
+        await RunAsync( ReferenceCommandBindings.UnlinkPrefix, occurrence.ToString() );
+        Assert.Equal( [ "open bibliography", "cite " + record, $"edit {occurrence}", $"unlink {occurrence}" ], calls );
         return;
 
         string?[] Reasons() =>

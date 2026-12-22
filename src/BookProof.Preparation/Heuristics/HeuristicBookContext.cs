@@ -121,7 +121,7 @@ internal sealed class HeuristicBookContext
                 {
                     AddLink( paths, path, attribute.Value );
                 }
-                else if ( attribute.Namespace.Length == 0 && ElementAttributes.IdListAttributes.Contains( attribute.Local ) )
+                else if ( attribute.Namespace.Length == 0 && HtmlGrammar.IdListAttributes.Contains( attribute.Local ) )
                 {
                     _targets.UnionWith( attribute.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Select( id => ( path, id ) ) );
                 }

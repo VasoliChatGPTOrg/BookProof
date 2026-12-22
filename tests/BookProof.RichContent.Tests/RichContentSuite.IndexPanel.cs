@@ -18,17 +18,17 @@ public sealed partial class RichContentSuite
 
     private sealed class IndexCase : IIndexHost, IDisposable
     {
+        private readonly CommandWorkspace _workspace;
+
         internal IndexCase( CommandWorkspace workspace )
         {
             Application.Current!.Styles.Add( new RichContentModule().CreateStyles() );
-            Workspace = workspace;
+            _workspace = workspace;
             Events = new( error => workspace.Log.Add( "failed " + error.Message ) );
             NameScope names = new();
             Pane = new( this, names );
             Window = new( Pane.Content, names, "StudioIndex", Events.WhenIdle );
         }
-
-        internal CommandWorkspace Workspace { get; }
 
         internal IndexPanel Pane { get; }
 
@@ -39,30 +39,30 @@ public sealed partial class RichContentSuite
         /// <summary>The chosen term with the words of its chosen place.</summary>
         internal ( string? Term, string? Place ) Chosen => ( Window.Chosen( "Terms" ), Window.Chosen( "Places" ) );
 
-        public EditingSession Session => Workspace.Session;
+        public EditingSession Session => _workspace.Session;
 
         public EventWork Events { get; }
 
         public Task WaitForPauseAsync( CancellationToken cancellation ) => Task.CompletedTask;
 
-        public bool Available( string command ) => Workspace.Router.Unavailable( command ) is null;
+        public bool Available( string command ) => _workspace.Router.Unavailable( command ) is null;
 
-        public void StartCommand( string id ) => Events.Start( () => Workspace.Router.ExecuteAsync( id ) );
+        public void StartCommand( string id ) => Events.Start( () => _workspace.Router.ExecuteAsync( id ) );
 
         /// <summary>Logs the text at the place that the pane opens, so a check sees that the caret lands at the marked term.</summary>
         public Task OpenAsync( DocumentLocation location )
         {
-            Workspace.Log.Add( "open " + location.ElementId + " " + Workspace.Buffer.Draft[ location.SourceOffset!.Value .. ].Split( ' ' )[ 0 ] );
+            _workspace.Log.Add( "open " + location.ElementId + " " + _workspace.Buffer.Draft[ location.SourceOffset!.Value .. ].Split( ' ' )[ 0 ] );
             return Task.CompletedTask;
         }
 
-        public void Report( string message ) => Workspace.Log.Add( message );
+        public void Report( string message ) => _workspace.Log.Add( message );
 
         /// <summary>Runs an index command with this answer to its dialog and lets the pane follow it.</summary>
         internal async Task RunAsync( string command, object answer )
         {
-            Workspace.Answer = _ => answer;
-            await Workspace.Router.ExecuteAsync( command );
+            _workspace.Answer = _ => answer;
+            await _workspace.Router.ExecuteAsync( command );
             await RefreshAsync();
         }
 

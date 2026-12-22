@@ -18,7 +18,7 @@ public sealed partial class ReferenceSuite
     private sealed class SourcesHost : ISourcesHost
     {
         private readonly CommandWorkspace _workspace;
-        private readonly Dictionary<string, ( Func<string, Task> Run, Func<string?> Unavailable )> Commands = new( StringComparer.Ordinal );
+        private readonly Dictionary<string, ( Func<string, Task> Run, Func<string?> Unavailable )> _commands = new( StringComparer.Ordinal );
 
         internal SourcesHost( CommandWorkspace workspace, ScriptedDialogs dialogs )
         {
@@ -26,7 +26,7 @@ public sealed partial class ReferenceSuite
             CitationCommands<object> citations = new( workspace, dialogs, new( new LocalStore() ) );
             ReferenceNavigationCommands<object> places = new( workspace, dialogs, new( workspace ) );
             new ReferenceCommandBindings( () => workspace.Session, () => EditorError, () => null, () => false, false, key => key ).RegisterPlaces(
-                ( prefix, action, unavailable ) => Commands.Add( prefix, ( action, unavailable ) ),
+                ( prefix, action, unavailable ) => _commands.Add( prefix, ( action, unavailable ) ),
                 new( places.OpenPlaceAsync, citations.AddAsync, citations.EditAsync, citations.UnlinkAsync ) );
         }
 
@@ -46,7 +46,7 @@ public sealed partial class ReferenceSuite
 
         public void StartCommand( string id ) => Events.Start( () => Command( id ).Run( id ) );
 
-        private ( Func<string, Task> Run, Func<string?> Unavailable ) Command( string id ) => Commands[ id[ .. ( id.IndexOf( ':', StringComparison.Ordinal ) + 1 ) ] ];
+        private ( Func<string, Task> Run, Func<string?> Unavailable ) Command( string id ) => _commands[ id[ .. ( id.IndexOf( ':', StringComparison.Ordinal ) + 1 ) ] ];
     }
 
     /// <summary>The pane in a window over a project, refreshed as the window refreshes it after every change.</summary>
@@ -131,7 +131,7 @@ public sealed partial class ReferenceSuite
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         using SourcesCase shown = new( session );
         await shown.RefreshAsync();
-        Assert.True( shown.Records is [] && shown.Offered == "" && !shown.Window.Visible( "Filter" ) && shown.Window.Text( "Note" ) == ReferenceUiText.ImportABibliographicLibraryFirst );
+        Assert.True( shown is { Records: [], Offered: "" } && !shown.Window.Visible( "Filter" ) && shown.Window.Text( "Note" ) == ReferenceUiText.ImportABibliographicLibraryFirst );
 
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         await shown.RefreshAsync();

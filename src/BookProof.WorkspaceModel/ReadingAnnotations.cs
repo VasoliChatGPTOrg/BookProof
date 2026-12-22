@@ -19,9 +19,18 @@ public enum AnnotationMargin
 /// marked text used to find the range again after edits, as for bookmarks.
 /// </summary>
 public sealed record ReadingAnnotation( string Id, AnnotationKind Kind, string Color, BookSide Side, string Path, int Offset, int Length, string Excerpt, string? Note )
+    : ISourceMark<ReadingAnnotation>
 {
     /// <summary>The name of the book the annotation was made in; it is shown only while that book is open.</summary>
     public string? Book { get; init; }
+
+    public ReadingAnnotation At( string path, int offset, int length, string excerpt ) => this with
+    {
+        Path = path,
+        Offset = offset,
+        Length = length,
+        Excerpt = excerpt
+    };
 }
 
 /// <summary>Display options of the reader's annotations, saved with the project.</summary>
@@ -98,13 +107,6 @@ public static class ReadingAnnotations
             Color = Colors.Contains( edited.Color ) ? edited.Color : annotations[ index ].Color
         } );
     }
-
-    /// <summary>Points the annotations of a renamed resource at its new path.</summary>
-    public static ImmutableArray<ReadingAnnotation> Rename( ImmutableArray<ReadingAnnotation> annotations, BookSide side, string from, string to ) =>
-        [ .. annotations.Select( annotation => annotation.Side == side && annotation.Path == from ? annotation with
-        {
-            Path = to
-        } : annotation ) ];
 
     internal static ImmutableArray<ReadingAnnotation> Restore( IEnumerable<ReadingAnnotation>? saved ) =>
         [ .. saved?

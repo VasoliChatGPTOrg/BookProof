@@ -25,7 +25,7 @@ public sealed partial class ReferenceChecks
         new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "book.xhtml", element, text, lead.Length ), [ .. items ] );
 
     /// <summary>Deletes the paragraph of the third citation in the editor, which leaves its citation without a place.</summary>
-    private void LoseThirdCitation( StudioWindow studio )
+    private static void LoseThirdCitation( StudioWindow studio )
     {
         Execute( studio, "view-code" );
         var edited = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
@@ -214,10 +214,10 @@ public sealed partial class ReferenceChecks
             "The pane does not list the new citation: " + string.Join( " | ", sources.Rows( "Records" ) ) );
         return;
 
-        void AssertFollows( string source, string place )
+        void AssertFollows( string record, string place )
         {
             Pump( studio.WhenIdleAsync() );
-            Assert.Equal( ( source, place ), ( sources.Chosen( "Records" ), sources.Chosen( "Places" ) ) );
+            Assert.Equal( ( record, place ), ( sources.Chosen( "Records" ), sources.Chosen( "Places" ) ) );
         }
     }
 

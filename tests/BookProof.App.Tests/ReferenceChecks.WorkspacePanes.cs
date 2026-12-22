@@ -96,12 +96,12 @@ public sealed partial class ReferenceChecks
             + "<ul epub:type='index-entry-list'><li epub:type='index-entry'><span epub:type='index-term'>beautiful</span> <a epub:type='index-locator' href='book.xhtml#i2'>1</a></li><li epub:type='index-entry'>See also: aesthetics</li></ul></section>" );
         var studio = OpenRevision( book );
 
-        // The workspace opens with the sources in front. Showing the index again brings it there.
-        Execute( studio, "view-design", "workspace-references", "toggle-panel:" + RichContentModule.IndexPane, "toggle-panel:" + RichContentModule.IndexPane );
+        // The workspace opens with the sources in front.
+        Execute( studio, "view-design", "workspace-references", "toggle-panel:" + RichContentModule.IndexPane );
         var index = Index( studio );
         Pump( index.ChooseAsync( "Terms", "beautiful" ) );
         Pump( index.PressAsync( "GoTo" ) );
-        Assert.True( index.Rows( "Places" ).Length == 2 && index.Enabled( "GoTo" ), "The capture has no places: " + string.Join( " | ", index.Rows( "Terms" ) ) );
+        Assert.True( studio.ToolDock!.IsSelected( RichContentModule.IndexPane ) && index.Rows( "Places" ).Length == 2 && index.Enabled( "GoTo" ), "The capture has no places: " + string.Join( " | ", index.Rows( "Terms" ) ) );
         CapturePane( report, studio, "index" );
     }
 }

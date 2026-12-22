@@ -139,7 +139,7 @@ public sealed class SourcesPanel : DockedPane, IDisposable
 
     protected override object Source => ( _host.Session, _host.Session.Project.After, _host.Session.Project.Citations );
 
-    private bool HasLibrary => _host.Session.Project is { After: not null } project && !project.Citations.Items.IsEmpty;
+    private bool HasLibrary => _host.Session.Project is { After: not null, Citations.Items.IsEmpty: false };
 
     private string? Cite => _source is { } source ? ReferenceCommandBindings.AddPrefix + source : null;
 
