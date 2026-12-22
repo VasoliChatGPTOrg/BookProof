@@ -52,9 +52,9 @@ public sealed partial class SourceSuite
         Assert.Equal( "noteref", reference.Attribute( XName.Get( "type", NoteNamespace ) )?.Value );
         Assert.True( ListElement( xml, "back" ).Attribute( "href" )?.Value == "#ref" && ListElement( xml, "page" ).Attribute( "aria-label" )?.Value == "3" );
         var original = XDocument.Parse( source );
-        var ids = xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
+        var ids = ElementIds( xml );
         Assert.Distinct( ids, StringComparer.Ordinal );
-        Assert.Equal( original.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Order( StringComparer.Ordinal ), ids.Order( StringComparer.Ordinal ) );
+        Assert.Equal( ElementIds( original ).Order( StringComparer.Ordinal ), ids.Order( StringComparer.Ordinal ) );
         Assert.Equal( original.Root!.Value, xml.Root!.Value );
         Assert.True( result.Anchor > result.Active );
         Assert.EndsWith( source[ source.IndexOf( "<aside", StringComparison.Ordinal ) .. ], result.Text, StringComparison.Ordinal );

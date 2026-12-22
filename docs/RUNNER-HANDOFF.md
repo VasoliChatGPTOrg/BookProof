@@ -105,7 +105,7 @@ every `GUI tests (Linux n)` shard (#675, #676). Check `source-checks` for
 policy and duplicate code failures even when a package blocks integration. Each check runs even after an earlier one fails,
 so read every failed step of a run before pushing a fix; the .NET suites are
 skipped only when their build fails. A GUI check runs in exactly one shard;
-`BOOKPROOF_TEST_SHARD=index/count` reproduces a shard locally. When GitHub combines pushes,
+the shard's filter in `build.yml` reproduces it locally with `dotnet test`. When GitHub combines pushes,
 verify the tested SHA contains the change. Read failing logs selectively, push the fix, and track
 the corrected run. Local builds and test suites require an explicit user request.
 The test job also measures application syntax tokens; read that report as a

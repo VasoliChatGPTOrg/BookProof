@@ -211,7 +211,7 @@ public sealed partial class StudioWindow
         public Task SaveAsync() => Window.SaveLiveAsync();
 
         public Task PresentProjectAsync( ReviewProject project, string path, PdfSourceInfo? pdf, Action finish ) =>
-            Window.PresentWorkspaceAsync( () => Window.AdoptProject( project, path ), () => Window.ShowProjectAsync( project, pdf ), finish );
+            Window.PresentWorkspaceAsync( () => Window.AdoptProject( project, path ), () => Window.ShowProjectAsync( pdf ), finish );
 
         public Task LoadBookAsync( BookSide side, Book book ) => Window.LoadBookAsync( side, book );
 
@@ -268,7 +268,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Shows the project with its prepared scan, keeping the saved PDF mapping, or refreshes it without a scan.</summary>
-    private Task ShowProjectAsync( ReviewProject project, PdfSourceInfo? pdf ) => pdf is null
+    private Task ShowProjectAsync( PdfSourceInfo? pdf ) => pdf is null
         ? RefreshAfterStructureChangeAsync()
         : PdfPages.RestoreAsync( prepared: pdf );
 

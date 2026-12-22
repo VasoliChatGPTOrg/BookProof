@@ -5,11 +5,13 @@ public sealed partial class StudioWindow
     /// <summary>What the References module asks of this window for its commands and its labels.</summary>
     private sealed class ReferenceHost( StudioWindow window ) : FeatureHost( window ), ICitationCommandHost<Window>, IReferenceNavigationHost<Window>, IReferenceMarkHost
     {
-        public Window Owner => Window;
+        Window IReferenceCommandHost<Window>.Owner => Window;
 
-        public string? Scan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
+        string? IReferenceNavigationHost<Window>.Scan => CurrentScan;
 
-        public CitationSourceRange? Selection( bool editable )
+        private string? CurrentScan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
+
+        CitationSourceRange? IReferenceCommandHost<Window>.Selection( bool editable )
         {
             if ( ContentEdits.Unavailable( editable, UiText.Lookup ) is not null )
                 return null;
@@ -17,18 +19,18 @@ public sealed partial class StudioWindow
             return new( source.Buffer, source.Text, range.Anchor, range.Active );
         }
 
-        public Task<string?> PickLibraryAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
+        Task<string?> ICitationCommandHost<Window>.PickLibraryAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
-        public Task<ImmutableArray<byte>> ReadLibraryAsync( string path, CancellationToken cancellation ) => Window.Storage.ReadResourceAsync( path, cancellation );
+        Task<ImmutableArray<byte>> ICitationCommandHost<Window>.ReadLibraryAsync( string path, CancellationToken cancellation ) => Window.Storage.ReadResourceAsync( path, cancellation );
 
         /// <summary>
         /// The scan's own bytes are rendered and measured page by page off the UI thread (#686). The OCR languages offered are those of
         /// the revision's declared language.
         /// </summary>
-        public async Task<ReferenceScan?> ReadScanAsync()
+        async Task<ReferenceScan?> IReferenceNavigationHost<Window>.ReadScanAsync()
         {
             await Window.PdfPages.TextLayer.Pending;
-            if ( Closed || Scan is not { } scan )
+            if ( Closed || CurrentScan is not { } scan )
                 return null;
 
             var project = Session.Project;
@@ -49,15 +51,15 @@ public sealed partial class StudioWindow
                 .Select( rectangle => rectangle is { } measured ? new ReferenceScanRegion( measured.X, measured.Y, measured.Width, measured.Height ) : null )
         ];
 
-        public Task ShowScanPageAsync( int page ) => Window.PdfPages.SetLivePdfPageAsync( page, false );
+        Task IReferenceNavigationHost<Window>.ShowScanPageAsync( int page ) => Window.PdfPages.SetLivePdfPageAsync( page, false );
 
-        public Task ShowScanEvidenceAsync( int page, ReferenceScanRegion? region ) =>
+        Task IReferenceNavigationHost<Window>.ShowScanEvidenceAsync( int page, ReferenceScanRegion? region ) =>
             Window.PdfPages.ShowLabelEvidenceAsync( page, region is null ? null : new Rect( region.Left, region.Top, region.Width, region.Height ) );
 
-        public bool Shows( BookSide side ) => Views[ side ].Host is not null;
+        bool IReferenceNavigationHost<Window>.Shows( BookSide side ) => Views[ side ].Host is not null;
 
         /// <summary>Moves just the selected edition's pane, with synchronization held back.</summary>
-        public void SelectText( SourceBuffer buffer, int offset, int endOffset )
+        void IReferenceNavigationHost<Window>.SelectText( SourceBuffer buffer, int offset, int endOffset )
         {
             var side = buffer.Side;
             DocumentLocation start = new( side, buffer.Path )
@@ -89,14 +91,14 @@ public sealed partial class StudioWindow
             }
         }
 
-        public Task<bool> RevealAsync( DocumentLocation start, int length, Func<bool> current ) => Window.Navigator.RevealAsync( start, length, current );
+        Task<bool> IReferenceNavigationHost<Window>.RevealAsync( DocumentLocation start, int length, Func<bool> current ) => Window.Navigator.RevealAsync( start, length, current );
 
-        public Task OpenAsync( DocumentLocation location, Func<bool> current ) => Window.OpenExplorerLocationAsync( location, current );
+        Task IReferenceNavigationHost<Window>.OpenAsync( DocumentLocation location, Func<bool> current ) => Window.OpenExplorerLocationAsync( location, current );
 
-        public Task CopyAsync( string text ) => Window.ClipboardService.WriteTextAsync( Window, text );
+        Task IReferenceNavigationHost<Window>.CopyAsync( string text ) => Window.ClipboardService.WriteTextAsync( Window, text );
 
         /// <summary>Where the application saves to no path (the browser, #686), the save picker's file takes the copy.</summary>
-        public async Task<ReferenceExportTarget?> PickExportAsync( Book book )
+        async Task<ReferenceExportTarget?> IReferenceNavigationHost<Window>.PickExportAsync( Book book )
         {
             var name = FilePatterns.ExportBookFileName( book.Name, State.Mode );
             if ( Window.Storage.SavesToPaths )
@@ -107,9 +109,13 @@ public sealed partial class StudioWindow
                 : null;
         }
 
-        public void UpdatePosition() => Window.PositionIndicator.Queue();
+        void IReferenceNavigationHost<Window>.UpdatePosition() => QueuePosition();
 
-        public void RedrawMarks()
+        void IReferenceMarkHost.UpdatePosition() => QueuePosition();
+
+        private void QueuePosition() => Window.PositionIndicator.Queue();
+
+        void IReferenceMarkHost.RedrawMarks()
         {
             Window.CodeView.RedrawSourceMarks();
             foreach ( var flow in Views.DesignFlows )

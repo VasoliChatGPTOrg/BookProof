@@ -136,7 +136,7 @@ public abstract partial class BookFixtureSuite
 
 
     // Shared by SourceSession and the draft and replacement preview tests: one owner for an editing session whose only
-    // book is the given revision, required by the duplicate-code gate (scripts/check_clones.py);
+    // book is the given revision, required by the duplicate-code gate (tools/BookProof.CodeMetrics);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
     protected static EditingSession RevisionSession( Book book )
     {

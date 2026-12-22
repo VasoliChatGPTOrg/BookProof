@@ -702,6 +702,9 @@
   <data name="PrintCompareShownSame" xml:space="preserve">
     <value>the pages shown are the same</value>
   </data>
+  <data name="PrintCompareUnitDiffers" xml:space="preserve">
+    <value>{0}, differs</value>
+  </data>
   <data name="PrintCoverEmbedded" xml:space="preserve">
     <value>Embedded cover · {0}</value>
   </data>
@@ -1031,6 +1034,15 @@
   </data>
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Book profile</value>
+  </data>
+  <data name="PrintProfileImportMetadata" xml:space="preserve">
+    <value>Import metadata from OPF file…</value>
+  </data>
+  <data name="PrintProfileMetadataImported" xml:space="preserve">
+    <value>Print metadata imported from {0}: {1}.</value>
+  </data>
+  <data name="PrintProfileMetadataNotUsable" xml:space="preserve">
+    <value>The print cannot use the value of: {0}.</value>
   </data>
   <data name="PrintSettingAlign" xml:space="preserve">
     <value>Alignment</value>

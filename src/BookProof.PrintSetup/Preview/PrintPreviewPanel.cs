@@ -12,14 +12,15 @@ namespace Vipl.BookProof.PrintSetup;
 /// <summary>
 /// The print preview (#446): the units of one print as thumbnails and, beside them, the group the view stands in, at the
 /// view's scale with its guides. Comparing (#591), the same group of the print it is compared with stands before it, at
-/// the same scale. It shows the artifacts it is given and holds only the view; the profile, the book and the artifacts
-/// are never changed here. Page images are rendered on workers from the same PDFs an output writes, again at a sharper
-/// resolution once the view is zoomed beyond the preview's own, and kept in bounded caches; an image that arrives for a
-/// print, a group or a resolution no longer shown is dropped.
+/// the same scale, and a frame marks the units that differ, there and among the thumbnails (#688). It shows the artifacts
+/// it is given and holds only the view; the profile, the book and the artifacts are never changed here. Page images are
+/// rendered on workers from the same PDFs an output writes, again at a sharper resolution once the view is zoomed beyond
+/// the preview's own, and kept in bounded caches; an image that arrives for a print, a group or a resolution no longer
+/// shown is dropped.
 /// </summary>
 public sealed class PrintPreviewPanel : Border, IDisposable
 {
-    private sealed record Thumbnail( int Unit );
+    private sealed record Thumbnail( int Unit, string Name, bool Differs );
 
     /// <summary>
     /// The units of one print in the group the stage shows, with the print they come from and the resolution of their
@@ -82,6 +83,13 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         {
             // A recycled container is built once without its item.
             ItemTemplate = new FuncDataTemplate<Thumbnail?>( ( thumbnail, _ ) => thumbnail is null ? new StackPanel() : ThumbnailRow( thumbnail ) )
+        };
+        _thumbnails.ContainerPrepared += ( _, prepared ) =>
+        {
+            if ( _thumbnails.Items[ prepared.Index ] is not Thumbnail thumbnail )
+                return;
+            AutomationProperties.SetName( prepared.Container, thumbnail.Name );
+            ToolTip.SetTip( prepared.Container, thumbnail.Name );
         };
         AutomationProperties.SetName( _thumbnails, PrintSetupText.PrintPreviewThumbnails );
         _thumbnails.SelectionChanged += ( _, _ ) =>
@@ -243,7 +251,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         if ( changed == View )
             return;
 
-        var relaid = changed.Surface != View.Surface;
+        var relaid = changed.Surface != View.Surface || changed.Compare != View.Compare;
         var rescaled = changed with
         {
             Zoom = View.Zoom,
@@ -297,17 +305,21 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         _viewport.IsVisible = false;
     }
 
-    /// <summary>Shows the view: the thumbnails of its surface, the group it stands in and the status.</summary>
-    private void ShowView( bool surfaceChanged )
+    /// <summary>Shows the view: the thumbnails of its surface, which are made again when they show or mark something else, the group it stands in and the status.</summary>
+    private void ShowView( bool thumbnailsChanged )
     {
         var ( artifacts, plan ) = ( Artifacts!, Plan! );
         var pdf = artifacts.Pdf( View.Surface );
-        if ( _images.Bind( pdf ) || surfaceChanged )
+        if ( _images.Bind( pdf ) || thumbnailsChanged )
         {
             // Another PDF: every image asked for so far belongs to the one before it.
             _generation ++;
             _showing = true;
-            _thumbnails.ItemsSource = pdf.IsDefaultOrEmpty ? null : Enumerable.Range( 0, plan.UnitCount( View.Surface ) ).Select( unit => new Thumbnail( unit ) ).ToArray();
+            _thumbnails.ItemsSource = pdf.IsDefaultOrEmpty
+                ? null
+                : Enumerable.Range( 0, plan.UnitCount( View.Surface ) )
+                    .Select( unit => new Thumbnail( unit, UnitName( artifacts, unit ), Differs( artifacts, unit ) ) )
+                    .ToArray();
             _showing = false;
         }
 
@@ -356,8 +368,8 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         {
             var before = Before!;
             _beforeImages.Bind( before.Artifacts.Pdf( View.Surface ) );
-            AddHalf( new( before.Artifacts, before.Profile, _beforeImages, StageGrid(), Text( before.Caption, StudioClasses.Muted ), true ), spread );
-            AddHalf( new( artifacts, _profile!, _images, StageGrid(), Text( PrintSetupText.PrintCompareAfter, StudioClasses.Muted ), false ), spread );
+            AddHalf( new( before.Artifacts, before.Profile, _beforeImages, StageGrid(), HalfCaption( before.Caption, true ), true ), spread );
+            AddHalf( new( artifacts, _profile!, _images, StageGrid(), HalfCaption( PrintSetupText.PrintCompareAfter, false ), false ), spread );
         }
         else
         {
@@ -365,6 +377,18 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         }
 
         ScaleStage();
+    }
+
+    /// <summary>The caption over one of the compared prints, in the colors of the frames below it.</summary>
+    private static TextBlock HalfCaption( string text, bool before )
+    {
+        var ( ink, ground ) = PrintPreviewUnit.ChangeColors( before );
+        var caption = Text( text, StudioClasses.Muted );
+        caption.HorizontalAlignment = HorizontalAlignment.Left;
+        caption.Padding = StudioLayout.Metric<Thickness>( "PrintPreview.CaptionInset" );
+        caption.Bind( TextBlock.ForegroundProperty, caption.GetResourceObservable( ink ) );
+        caption.Bind( TextBlock.BackgroundProperty, caption.GetResourceObservable( ground ) );
+        return caption;
     }
 
     private Grid StageGrid()
@@ -399,6 +423,11 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
             var present = unit < count;
             var shown = new PrintPreviewUnit( unit, present ? Guides( half.Artifacts, half.Profile, unit ) : [], View.Guides );
+            if ( present && Differs( half.Artifacts, unit ) )
+            {
+                shown.MarkDifferent( half.Before );
+            }
+
             var name = present ? UnitName( half.Artifacts, unit ) : PrintSetupText.PrintCompareNoUnit;
             AutomationProperties.SetName( shown, half.Before ? ControlsText.Format( PrintSetupText.PrintCompareBeforeUnit, name ) : name );
             shown.PointerPressed += ( _, _ ) => Change( ( view, way ) => way.Go( view, unit ) );
@@ -519,7 +548,14 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         ? PrintPreviewGuides.ForPage( _profile!, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).Problems
         : PrintPreviewGuides.ForSide( artifacts.Sheets, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).Problems;
 
+    /// <summary>What a unit is called where it is shown: its place in the print and, comparing, that it differs.</summary>
     private string UnitName( PrintArtifacts artifacts, int unit )
+    {
+        var place = UnitPlace( artifacts, unit );
+        return Differs( artifacts, unit ) ? ControlsText.Format( PrintSetupText.PrintCompareUnitDiffers, place ) : place;
+    }
+
+    private string UnitPlace( PrintArtifacts artifacts, int unit )
     {
         if ( View.Surface == PrintPreviewSurface.Pages )
             return ControlsText.Format( PrintSetupText.PrintPreviewPageOf, unit + 1, artifacts.PageCount );
@@ -546,11 +582,11 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             return;
         }
 
-        var place = UnitName( artifacts, View.Unit );
+        var place = UnitPlace( artifacts, View.Unit );
         var scale = ControlsText.Format( PrintSetupText.PrintPreviewScale, ShownPercent );
         _status.Text = string.Join( " · ", new[]
         {
-            place, scale, ComparisonStatus( artifacts ), Stale ? PrintSetupText.PrintPreviewUpdating : null
+            place, scale, ComparisonStatus(), Stale ? PrintSetupText.PrintPreviewUpdating : null
         }.OfType<string>() );
         Say( _sheets, View.Surface == PrintPreviewSurface.Sheets ? PrintProblemText.SheetFacts( artifacts ) : [] );
 
@@ -598,30 +634,45 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     }
 
     /// <summary>What the comparison finds: how many pages differ in all, and whether the units shown differ; null while the view does not compare.</summary>
-    private string? ComparisonStatus( PrintArtifacts artifacts )
+    private string? ComparisonStatus()
     {
         if ( !Comparing )
             return null;
 
         var pages = Before!.Pages;
         var all = pages.Same ? PrintSetupText.PrintCompareSame : ControlsText.Format( PrintSetupText.PrintCompareDiffers, pages.ChangedPages.Length, Math.Max( pages.BeforePageCount, pages.AfterPageCount ) );
-        var shownDiffer = ShownUnits.Any( unit => View.Surface == PrintPreviewSurface.Sheets ? pages.Differs( artifacts.Sheets.Sides[ unit.Unit ] ) : pages.Differs( unit.Unit ) );
-        return string.Join( " · ", all, shownDiffer ? PrintSetupText.PrintCompareShownDiffer : PrintSetupText.PrintCompareShownSame );
+        return string.Join( " · ", all, ShownUnits.Any( unit => unit.Differs ) ? PrintSetupText.PrintCompareShownDiffer : PrintSetupText.PrintCompareShownSame );
     }
 
-    private StackPanel ThumbnailRow( Thumbnail thumbnail )
+    /// <summary>Whether a unit of one of the compared prints holds a page that the other print has otherwise or not at all; false while the view does not compare.</summary>
+    private bool Differs( PrintArtifacts artifacts, int unit ) => Comparing
+        && ( View.Surface == PrintPreviewSurface.Sheets ? Before!.Pages.Differs( artifacts.Sheets.Sides[ unit ] ) : Before!.Pages.Differs( unit ) );
+
+    private Border ThumbnailRow( Thumbnail thumbnail )
     {
         var image = new Image
         {
             Classes = { StudioClasses.PrintPreviewThumbnail }
         };
-        var row = new StackPanel
+        var frame = new Thickness( StudioLayout.Number( "PrintPreview.ChangeFrame" ) );
+        var row = new Border
         {
-            Children =
+            // Without ink the frame only keeps the rows where they are when a comparison starts or ends.
+            BorderThickness = frame,
+            Padding = frame,
+            Child = new StackPanel
             {
-                image, Text( ( thumbnail.Unit + 1 ).ToString( CultureInfo.CurrentCulture ), StudioClasses.Muted )
+                Children =
+                {
+                    image, Text( ( thumbnail.Unit + 1 ).ToString( CultureInfo.CurrentCulture ), StudioClasses.Muted )
+                }
             }
         };
+        if ( thumbnail.Differs )
+        {
+            row.Bind( BorderBrushProperty, row.GetResourceObservable( PrintPreviewUnit.ChangeColors( false ).Ink ) );
+        }
+
         bool attached;
 
         row.AttachedToVisualTree += ( _, _ ) =>

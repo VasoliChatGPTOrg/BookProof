@@ -18,7 +18,7 @@ public sealed partial class PdfPagePresenter
             throw new BookOperationRefusedException( PdfEvidenceText.WaitForTheFileWriteBeforeReplacingTheSource );
         }
 
-        prepared ??= await scans.PrepareAsync( pdf, CancellationToken.None );
+        prepared ??= await prepare( pdf, CancellationToken.None );
         if ( _retired )
             return;
         var replaced = !restored && !Session.Project.PdfContent.IsDefault;

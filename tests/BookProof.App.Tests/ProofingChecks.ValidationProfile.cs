@@ -1,0 +1,85 @@
+
+
+namespace Vipl.BookProof.App.Tests;
+
+public sealed partial class ProofingChecks
+{
+    [ AvaloniaFact( DisplayName = "Validation profile changes are explicit, validate again under the active profile, decide whether Export is blocked and are saved with the project" ) ]
+    public void ValidationProfileChangesAreExplicit()
+    {
+        var studio = OpenStudio( "edit" );
+        var book = NavigationBook();
+        var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p><mark>Marked</mark></p><p id='target-paragraph'>Duplicate</p></body>", StringComparison.Ordinal );
+        Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        Execute( studio, "validation" );
+        var problems = Find<ListBox>( studio, "StudioProblems" );
+        Assert.True( MarkReported() && ExportRefusal() == ShellText.ValidationExportBlocked, "The default profile did not report the element or block Export on the duplicate ID" );
+
+        var original = studio.Session.Project.Profile;
+        var version = studio.Session.ChangeVersion;
+        studio.DialogAnswers.Profile = _ => Task.FromResult<ValidationProfile?>( null );
+        Execute( studio, "validation-profile" );
+        Assert.True( ReferenceEquals( studio.Session.Project.Profile, original ) && studio.Session.ChangeVersion == version, "Cancelling the profile dialog changed the profile" );
+
+        studio.DialogAnswers.Profile = current => Task.FromResult<ValidationProfile?>( current with
+        {
+            AllowedElements = ValidationProfile.Set( current.AllowedElements.Append( "mark" ) )
+        } );
+        Execute( studio, "validation-profile" );
+        Assert.True( studio.Session.Project.Profile.AllowedElements.Contains( "mark" ) && studio.Session.ChangeVersion > version && studio.Session.Dirty
+            && studio.GlobalStatus.Text == UiText.ValidationProfileChanged, "Applying a profile was not recorded as an unsaved change" );
+        Assert.True( !MarkReported() && ExportRefusal() == ShellText.ValidationExportBlocked, "Validation did not run again under the active profile" );
+
+        studio.DialogAnswers.Profile = current => Task.FromResult<ValidationProfile?>( current with
+        {
+            BlockExportOnErrors = false
+        } );
+        Execute( studio, "validation-profile" );
+        Assert.True( ExportRefusal() is null, "Export stayed blocked after the profile explicitly stopped blocking it" );
+
+        var path = Path.Combine( TempDirectory, "profile.bookproof" );
+        Pump( studio.SaveProjectToAsync( path ) );
+        var saved = Completed( ReviewProject.LoadAsync( path ) ).Profile;
+        Assert.True( saved.ToJson() == studio.Session.Project.Profile.ToJson() && !saved.BlockExportOnErrors && saved.AllowedElements.Contains( "mark" ), "The project did not keep the changed profile" );
+        return;
+        string? ExportRefusal() => studio.SearchCommandsFor( "export" ).Single( match => match.Id == "export" ).DisabledReason;
+        bool MarkReported() => problems.Items.OfType<InspectionRow>().Any( row => row.Name == "Unapproved element" && row.Value.Contains( "mark", StringComparison.Ordinal ) );
+    }
+
+    [ AvaloniaFact( DisplayName = "Wrap and list commands refuse elements the active profile does not permit before the draft changes, and Apply refuses typed ones by name" ) ]
+    public void WrapAndListCommandsFollowProfile()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        ChangeProfile( studio, profile => profile with
+        {
+            AllowedElements = ValidationProfile.Set( profile.AllowedElements.Where( tag => tag is not ( HtmlTags.UnorderedList or HtmlTags.Superscript ) ) )
+        } );
+        var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
+        var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
+        var draft = buffer.Draft;
+        editor.TextArea.Focus();
+        editor.Select( editor.Text.IndexOf( "OCR error", StringComparison.Ordinal ), "OCR".Length );
+        studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( HtmlTags.Superscript );
+        Execute( studio, "source-wrap" );
+        // #654. Both source edits and list commands use the profile refusal from SourceEditing.
+        CheckRefusal( "<sup>" );
+        editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
+        Execute( studio, "list" );
+        CheckRefusal( "<ul>" );
+
+        var typed = draft.Replace( "</body>", "<ul><li>Typed list</li></ul></body>", StringComparison.Ordinal );
+        studio.Session.UpdateDraft( buffer, typed );
+        var committed = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "apply-drafts" );
+        Assert.True( buffer.Draft == typed && Preserved( studio.Session.Project.After!, committed ) && studio.GlobalStatus.Text?.Contains( "<ul>", StringComparison.Ordinal ) == true,
+            "Apply did not refuse a typed element by name: " + studio.GlobalStatus.Text );
+        return;
+
+        void CheckRefusal( string element )
+        {
+            Assert.True( buffer.Draft == draft, $"Refusing {element} changed the draft" );
+            Assert.True( studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, element ), $"Unexpected refusal for {element} in {studio.GlobalStatus.Text}" );
+        }
+    }
+}

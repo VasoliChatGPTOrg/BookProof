@@ -55,7 +55,7 @@ internal sealed class RibbonMenu : IDisposable
     /// <summary>The commands the menu asked the host for a button of its own for.</summary>
     public List<PrintRibbonCommand> Placed { get; } = [];
 
-    public Flyout Flyout => Assert.IsType<Flyout>( Opener.Flyout );
+    private Flyout Flyout => Assert.IsType<Flyout>( Opener.Flyout );
 
     /// <summary>The choices of the menu as they are listed now.</summary>
     public Button[] Choices => [ .. Buttons.Where( button => button.Tag is string ) ];

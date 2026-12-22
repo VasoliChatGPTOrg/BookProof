@@ -26,7 +26,7 @@ Apply the general, C#, Avalonia and BookProof coding-style skills first. This sk
 
 1. Make a localized AXAML or C# change.
 2. Build with warnings as errors: `dotnet build BookProof.slnx -c Release` and `dotnet build tests/BookProof.SingleView.Tests -c Release`, because the single-view build compiles the same sources outside the solution.
-3. Run the GUI checks that cover the change: `BOOKPROOF_TEST_FILTER="<part of a test name>" dotnet run --project tests/BookProof.App.Tests -c Release --no-build`. Add or extend a regression in `tests/BookProof.App.Tests` for the changed behavior.
+3. Run the GUI checks that cover the change: `dotnet test tests/BookProof.App.Tests -c Release --no-build --filter "DisplayName~<part of a title>"`. Add or extend a regression in `tests/BookProof.App.Tests` for the changed behavior.
 4. Render the real window: `dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --capture-gui`. It writes `artifacts/gui-captures/` with one PNG and one `.tree.json` per capture and a `manifest.json`.
 5. Inspect the result yourself. Open the PNGs of the surfaces you changed in every theme and at the narrow, normal and wide widths. Read the control report: `clipped` marks a control cut off by an ancestor that does not scroll, `scrolledOut` one that a scroll viewport hides on purpose, and `unnamed` an interactive control without an accessible name.
 6. Compare with the design reference and with the previous capture of the same name. Correct the defects and repeat from step 2.
@@ -38,4 +38,4 @@ GitHub Actions runs the whole suite and publishes the same captures as the `gui-
 
 - The headless renderer draws the real controls with Skia but has no native window chrome, native file dialogs, operating-system input methods or separate floating windows on a real desktop. Report those as unverified unless a native session was used.
 - A person approves subjective design changes. Captures support that decision; they do not replace it.
-- New capture surfaces belong in `tests/BookProof.App.Tests/GuiSuite.RibbonCaptures.cs`, recorded through `GuiCaptureReport`. Captures use the bundled demo book and synthetic fixtures only.
+- New capture surfaces belong in `tests/BookProof.App.Tests`, in the checks of their area: a method that takes the `GuiCaptureReport`, listed in `GuiCaptures.cs`. Captures use the bundled demo book and synthetic fixtures only.

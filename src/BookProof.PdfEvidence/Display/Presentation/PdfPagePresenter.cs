@@ -9,9 +9,11 @@ namespace Vipl.BookProof.PdfEvidence;
 
 /// <summary>
 /// Owns the scan of one workspace: its rendered pages and text, the single-page and continuous surfaces with the inspector and
-/// alignment panels, page switches, raster publication and viewport state.
+/// alignment panels, page switches, raster publication and viewport state. A scan that arrives without its measured pages goes
+/// through <paramref name="prepare"/> first.
 /// </summary>
-public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope names, PdfPageCache pages, PdfInputReader scans ) : IDisposable
+public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope names, PdfPageCache pages,
+    Func<ImmutableArray<byte>, CancellationToken, Task<PdfSourceInfo>> prepare ) : IDisposable
 {
     // Session: reset by Clear.
     private readonly LatestOperation _pdfDisplayOperation = new();
@@ -30,7 +32,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
     public PdfPageCache Renderer { get; set; } = pages;
 
     /// <summary>The scan's text; once it is read, the next synchronization maps the scan's pages to the books by it.</summary>
-    public ScanTextLayer TextLayer => field ??= new( pdf => !host.Closed && pdf == Session.Project.PdfContent, host.ScanTextRead, ( exception, message ) => ReportFailure( exception, message ) );
+    public ScanTextLayer TextLayer => field ??= new( pdf => !host.Closed && pdf == Session.Project.PdfContent, host.ScanTextRead, ReportFailure );
 
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;

@@ -197,6 +197,22 @@ public static class EpubElements
     public const string Meta = "meta";
 }
 
+/// <summary>The names of the container's encryption file (EPUB 3.3, section 4.2.6.3.2) and the methods it states for obfuscated fonts.</summary>
+public static class EncryptionNames
+{
+    public const string EncryptedData = "EncryptedData";
+    public const string EncryptionMethod = "EncryptionMethod";
+    public const string CipherReference = "CipherReference";
+    public const string Algorithm = "Algorithm";
+    public const string Uri = "URI";
+
+    /// <summary>The obfuscation of the EPUB specification (section 4.4).</summary>
+    public const string EpubObfuscation = "http://www.idpf.org/2008/embedding";
+
+    /// <summary>The older obfuscation of Adobe's tools, which readers accept beside that of the specification.</summary>
+    public const string AdobeObfuscation = "http://ns.adobe.com/pdf/enc#RC";
+}
+
 public static class XmlNamespaces
 {
     public const string Xhtml = "http://www.w3.org/1999/xhtml";

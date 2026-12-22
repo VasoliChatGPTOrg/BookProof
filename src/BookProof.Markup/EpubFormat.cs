@@ -17,6 +17,7 @@ public static class EpubFormat
     public const string JsonExtension = ".json";
     public const string ContainerDirectory = "META-INF/";
     public const string ContainerPath = ContainerDirectory + "container.xml";
+    public const string EncryptionPath = ContainerDirectory + "encryption.xml";
     public const string MimetypePath = "mimetype";
     public const string MimeType = "application/epub+zip";
     public const string Html = "text/html";

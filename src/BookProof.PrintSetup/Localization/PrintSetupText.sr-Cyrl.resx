@@ -703,6 +703,9 @@
   <data name="PrintCompareShownSame" xml:space="preserve">
     <value>приказане стране су исте</value>
   </data>
+  <data name="PrintCompareUnitDiffers" xml:space="preserve">
+    <value>{0}, разликује се</value>
+  </data>
   <data name="PrintCoverEmbedded" xml:space="preserve">
     <value>Уграђена корица · {0}</value>
   </data>
@@ -1032,6 +1035,15 @@
   </data>
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Профил књиге</value>
+  </data>
+  <data name="PrintProfileImportMetadata" xml:space="preserve">
+    <value>Увези метаподатке из OPF датотеке…</value>
+  </data>
+  <data name="PrintProfileMetadataImported" xml:space="preserve">
+    <value>Метаподаци за штампу увезени из {0}: {1}.</value>
+  </data>
+  <data name="PrintProfileMetadataNotUsable" xml:space="preserve">
+    <value>Штампа не може да користи вредност поља: {0}.</value>
   </data>
   <data name="PrintSettingAlign" xml:space="preserve">
     <value>Поравнање</value>

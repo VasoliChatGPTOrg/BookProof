@@ -58,7 +58,10 @@ public sealed record PrintStyleText( string Text, int Removed, int Expanded, int
     /// <summary>Issue #417 (input device profile): how many declarations had their pixel lengths read as the source device's pixels.</summary>
     public int Reinterpreted { get; init; }
 
-    public bool Changed => Removed + Expanded + Rescaled + Raised + Reinterpreted > 0;
+    /// <summary>Issue #688: how many declarations asked for ligatures by their tags, which a profile without shaping ligatures takes out of them.</summary>
+    public int Unligated { get; init; }
+
+    public bool Changed => Removed + Expanded + Rescaled + Raised + Reinterpreted + Unligated > 0;
 }
 
 /// <summary>
@@ -91,6 +94,8 @@ public sealed record PrintStyleReview( int Raised, int NotRaised, int NotFiltere
 /// the book's rules and kept style attributes that is below it, as <see cref="PrintLineHeightFloor"/> describes.</item>
 /// <item>Issue #417 (input device profile): a stated source device writes the pixel lengths of the book's rules and kept style
 /// attributes as CSS pixels of the same physical length, as <see cref="PrintSourcePixels"/> describes.</item>
+/// <item>Issue #688: a profile that switches shaping ligatures off takes the ligatures a book asks for by tag out of its
+/// feature settings, as <see cref="PrintFontStyle.WithoutLigatureFeatures"/> describes; the other features stay.</item>
 /// </list>
 /// </summary>
 public sealed partial class PrintStylePolicy
@@ -151,7 +156,8 @@ public sealed partial class PrintStylePolicy
         {
             FontScale = scale,
             LineHeightFloor = floor,
-            SourcePixels = SourcePixels
+            SourcePixels = SourcePixels,
+            KeepsLigatureFeatures = KeepsLigatureFeatures
         };
 
     /// <summary>A print that keeps style attributes and changes no style.</summary>
@@ -182,9 +188,12 @@ public sealed partial class PrintStylePolicy
     /// <summary>Issue #417: how the book's pixel lengths are read; null where they stay CSS pixels.</summary>
     public PrintSourcePixels? SourcePixels { get; private init; }
 
+    /// <summary>Issue #688: whether the ligatures the book asks for by their tags stay in its feature settings.</summary>
+    public bool KeepsLigatureFeatures { get; private init; } = true;
+
     /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
     public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null || LineHeightFloor is not null
-        || SourcePixels is not null;
+        || SourcePixels is not null || !KeepsLigatureFeatures;
 
     [ GeneratedRegex( "^(?:--[A-Za-z0-9_-]+|-?[A-Za-z_][A-Za-z0-9_-]*)$" ) ]
     private static partial Regex PropertyName();
@@ -197,7 +206,8 @@ public sealed partial class PrintStylePolicy
         return new( PrintProfiles.Value( profile, KeepInlineKey ).Flag, filters, PrintProfiles.Value( profile, OtherPropertiesKey ).Text, PrintProfiles.Value( profile, ExpandKey ).Flag )
         {
             LineHeightFloor = PrintLineHeightFloor.Read( profile ),
-            SourcePixels = PrintSourcePixels.Read( profile )
+            SourcePixels = PrintSourcePixels.Read( profile ),
+            KeepsLigatureFeatures = PrintFontStyle.KeepsShapingLigatures( profile )
         };
     }
 
@@ -317,7 +327,8 @@ public sealed partial class PrintStylePolicy
             NotFiltered = counts.NotFilteredAt.Count,
             NotRaisedAt = [ .. counts.NotRaisedAt.Order() ],
             NotFilteredAt = [ .. counts.NotFilteredAt.Order() ],
-            Reinterpreted = counts.Reinterpreted
+            Reinterpreted = counts.Reinterpreted,
+            Unligated = counts.Unligated
         };
     }
 
@@ -336,10 +347,17 @@ public sealed partial class PrintStylePolicy
 
     /// <summary>
     /// Whether a value-rewriting policy owns the declaration, and the value it writes instead, if any: a font size that
-    /// follows the base size (#447), a line height raised to the minimum (#587). An owned declaration is not expanded.
+    /// follows the base size (#447), a line height raised to the minimum (#587), feature settings without ligatures (#688).
+    /// An owned declaration is not expanded.
     /// </summary>
     private ( bool Handled, string? Replacement ) Rewritten( string name, string value, FilterCounts counts )
     {
+        if ( !KeepsLigatureFeatures && PrintFontStyle.WithoutLigatureFeatures( name, value ) is { } features )
+        {
+            counts.Unligated ++;
+            return ( true, features );
+        }
+
         if ( FontScale is not null && name == CssProperties.FontSize )
         {
             var size = FontScale.Rescale( value );
@@ -396,6 +414,7 @@ public sealed partial class PrintStylePolicy
         public int Rescaled { get; set; }
         public int Raised { get; set; }
         public int Reinterpreted { get; set; }
+        public int Unligated { get; set; }
 
         /// <summary>The offset of the declaration being rewritten, where what it cannot do is recorded.</summary>
         public int Declaration { get; set; }

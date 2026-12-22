@@ -19,6 +19,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
 
     private void StopPreview()
     {
+        _awaitedStatus = null;
         _refreshRange = null;
         _priority.Cancel();
         _printPreviewRefresh.Cancel();
@@ -42,6 +43,8 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     private PrintPosition? _editorPosition;
     private Func<Task>? _refreshRange;
     private ImmutableArray<string> _previewDocuments = [];
+    // What a preview command reported while a print was still being laid out; the print it waits for replaces it.
+    private string? _awaitedStatus;
 
     /// <summary>The revision, its resources, documents and drafts, and the profile the shown or awaited print was asked for.</summary>
     private ( EditingSession? Session, Book? Book, long Resources, long Documents, int Drafts, string? Profile ) _printPreviewSource;
@@ -196,6 +199,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                             {
                                 _previewDocuments = range.ReadingOrder;
                                 PrintPreview.Show( draft, profile, partialPreview: true, position: _requested );
+                                ReplaceAwaitedStatus( true );
                             }
                         } );
                         await _refreshRange();
@@ -212,7 +216,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                 _refreshRange = null;
                 _priority.Cancel();
                 PrintPreview.ShowMessage( ControlsText.Format( PrintSetupText.PrintPreviewFailed, error.Message ) );
-
+                ReplaceAwaitedStatus( false );
                 return;
             }
 
@@ -225,7 +229,35 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             if ( !work.IsCurrent || host.Closed || source != PrintSourceStamp() )
                 return;
             PrintPreview.Show( artifacts, profile, compared, note, position: compare ? null : _requested );
+            ReplaceAwaitedStatus( false );
         } );
+    }
+
+    /// <summary>States in the status line what the preview shows, or that it is being prepared, after a preview command.</summary>
+    private void ReportView()
+    {
+        var status = PrintPreview.Message ?? PrintPreview.StatusText;
+        host.Report( status );
+        _awaitedStatus = PrintPreviewTask.IsCompleted ? null : status;
+    }
+
+    /// <summary>
+    /// Issue #688 (preview readiness): a command that ran while a print was being laid out said so in the status line. Once
+    /// the print is shown, the line states what it shows, unless something else has been reported in the meantime.
+    /// </summary>
+    /// <param name="partial">Whether only a part of the print is shown, and the rest is still awaited.</param>
+    private void ReplaceAwaitedStatus( bool partial )
+    {
+        if ( _awaitedStatus is null )
+            return;
+        if ( host.Status != _awaitedStatus )
+        {
+            _awaitedStatus = null;
+            return;
+        }
+
+        ReportView();
+        _awaitedStatus = partial ? _awaitedStatus : null;
     }
 
     /// <summary>
@@ -350,7 +382,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             QueuePrintPreview();
         }
 
-        host.Report( PrintPreview.Message ?? PrintPreview.StatusText );
+        ReportView();
     }
 
     /// <summary>Whether a preview command states what the view shows now.</summary>

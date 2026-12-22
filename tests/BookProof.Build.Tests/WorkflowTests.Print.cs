@@ -108,6 +108,19 @@ public sealed partial class WorkflowTests
         return Field( checkout[ "with" ], "submodules" );
     }
 
+    // #675. Run 2479 restored another composition's assembly index through the branch fallback.
+    [ Fact ]
+    public void QodanaCacheFollowsVerifiedPackages()
+    {
+        var steps = Steps( Load( "qodana.yml" )[ "jobs" ][ "qodana" ] ).ToList();
+        var scan = Assert.Single( steps, step => Field( step, "name" ) == "Qodana Scan" );
+        var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );
+        Assert.True( steps.IndexOf( restore ) < steps.IndexOf( scan ) );
+        var fallback = Field( scan[ "with" ], "additional-cache-key" );
+        Assert.Contains( "hashFiles('.bookproof/modules/feed/*.nupkg')", fallback, StringComparison.Ordinal );
+        Assert.Equal( fallback + "${{ github.sha }}", Field( scan[ "with" ], "primary-cache-key" ) );
+    }
+
     // #522 and #667. Reusable Qodana keeps a complete source checkout unless the caller supplies Print.
     [ Fact ]
     public void QodanaDefaultsToPrintSources()
