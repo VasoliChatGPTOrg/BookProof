@@ -3,6 +3,12 @@ namespace Vipl.BookProof.References;
 /// <summary>Only the host knows the command registry and the native selection. Offline references have no provider dependency.</summary>
 public delegate void RegisterReferenceCommand( string id, Func<Task> action, Func<string?> unavailable );
 
+/// <summary>Registers a command for every ID with a prefix. The action receives the whole ID.</summary>
+public delegate void RegisterReferencePrefix( string prefix, Func<string, Task> action, Func<string?> unavailable );
+
+/// <summary>What the Sources pane asks for one record or one citation, each named by its ID (#467).</summary>
+public sealed record ReferencePlaceActions( Func<string, Task> Open, Func<string, Task> Cite, Func<Guid, Task> Edit, Func<Guid, Task> Unlink );
+
 public sealed record ReferenceNavigationActions( Func<Task> Usage, Func<Task> Coordinates, Func<Task> Locators, Func<Task> Compare );
 
 public sealed record CitationEditingActions( Func<Task> Unlink, Func<Task> Edit, Func<Task> Style, Func<Task> Bibliography,
@@ -11,7 +17,7 @@ public sealed record CitationEditingActions( Func<Task> Unlink, Func<Task> Edit,
 public sealed class ReferenceCommandBindings( Func<EditingSession?> current, Func<string?> editingUnavailable,
     Func<string?> pdfUnavailable, Func<bool> pdfFocused, bool browser, Func<string, string> text )
 {
-    private const string Import = "import-references";
+    public const string Import = "import-references";
     public const string Add = "add-citation";
     public const string Link = "link-citation";
     public const string Unlink = "unlink-citations";
@@ -21,6 +27,13 @@ public sealed class ReferenceCommandBindings( Func<EditingSession?> current, Fun
     private const string Settings = "bibliography-settings";
     public const string Refresh = "refresh-citations";
     private const string Usage = "reference-usage";
+    public const string AddPrefix = Add + ":";
+    public const string EditPrefix = Edit + ":";
+    public const string UnlinkPrefix = Unlink + ":";
+    public const string UsagePrefix = Usage + ":";
+
+    /// <summary>Stands for the generated bibliography after <see cref="UsagePrefix"/>, where a citation has its ID.</summary>
+    public const string BibliographyPlace = "bibliography";
     private const string Coordinates = "source-coordinates";
     private const string Locators = "reference-locators";
     private const string Compare = "compare-editions";
@@ -34,17 +47,36 @@ public sealed class ReferenceCommandBindings( Func<EditingSession?> current, Fun
 
     public void RegisterTools( RegisterReferenceCommand register, ReferenceNavigationActions navigation, CitationEditingActions citations )
     {
-        register( Usage, navigation.Usage, () => RevisionUnavailable() ?? LibraryUnavailable() );
+        register( Usage, navigation.Usage, LibraryPlaceUnavailable );
         register( Coordinates, navigation.Coordinates, () => RevisionUnavailable() ?? pdfUnavailable() );
         register( Locators, navigation.Locators, SchemeUnavailable );
         register( Compare, navigation.Compare, SchemeUnavailable );
-        register( Unlink, citations.Unlink, () => RevisionUnavailable() ?? LinksUnavailable() );
+        register( Unlink, citations.Unlink, LinkedPlaceUnavailable );
         register( Edit, citations.Edit, () => EditorUnavailable() ?? LinksUnavailable() );
         register( Style, citations.Style, RevisionUnavailable );
         register( Bibliography, citations.Bibliography, BibliographyUnavailable );
         register( Settings, citations.Settings, RevisionUnavailable );
         register( Refresh, citations.Refresh, RefreshUnavailable );
     }
+
+    /// <summary>
+    /// The commands of the Sources pane (#467). They need no caret at a citation, so one is edited and unlinked while the original or
+    /// another document is active.
+    /// </summary>
+    public void RegisterPlaces( RegisterReferencePrefix register, ReferencePlaceActions places )
+    {
+        Place( UsagePrefix, places.Open, LibraryPlaceUnavailable );
+        Place( AddPrefix, places.Cite, CitationUnavailable );
+        Place( EditPrefix, citation => places.Edit( Guid.Parse( citation ) ), LinkedPlaceUnavailable );
+        Place( UnlinkPrefix, citation => places.Unlink( Guid.Parse( citation ) ), LinkedPlaceUnavailable );
+        return;
+
+        void Place( string prefix, Func<string, Task> action, Func<string?> unavailable ) => register( prefix, id => action( id[ prefix.Length .. ] ), unavailable );
+    }
+
+    private string? LibraryPlaceUnavailable() => RevisionUnavailable() ?? LibraryUnavailable();
+
+    private string? LinkedPlaceUnavailable() => RevisionUnavailable() ?? LinksUnavailable();
 
     private string? ImportUnavailable() => current() is null ? text( "WorkspaceNotIncluded" )
         : browser ? ReferenceUiText.ReferenceImportDesktopOnly : null;

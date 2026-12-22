@@ -7,6 +7,7 @@ global using Vipl.BookProof.Notes;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Markup;
 global using Vipl.BookProof.RichContent.Localization;
+global using Vipl.BookProof.UI.Controls;
 global using Vipl.BookProof.UI.Dialogs;
 global using Vipl.BookProof.UI.Localization;
 global using Vipl.BookProof.UI.Themes;

@@ -1,24 +1,11 @@
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
-using Avalonia.VisualTree;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.UI.Diagnostics;
 
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>What the Classes pane needs from the workspace that hosts it.</summary>
-public interface IStyleInventoryHost
+public interface IStyleInventoryHost : IPaneHost
 {
     EditingSession Session { get; }
-
-    EventWork Events { get; }
-
-    /// <summary>Waits until typing has paused, so the classes are not read again for every key.</summary>
-    Task WaitForPauseAsync( CancellationToken cancellation );
-
-    bool Available( string command );
-
-    void StartCommand( string id );
 }
 
 /// <summary>
@@ -27,7 +14,7 @@ public interface IStyleInventoryHost
 /// A rule or a use opens in the editor. The pane changes nothing itself: a definition is edited by the commands of the style
 /// library, each of them one undoable step.
 /// </summary>
-public sealed class StyleInventoryPanel : IDisposable
+public sealed class StyleInventoryPanel : DockedPane, IDisposable
 {
     /// <summary>A class as the list shows it. It holds only its text, so an edit that changes no row leaves the list as it is.</summary>
     private sealed record ClassRow( string ClassName, string Name, string Details )
@@ -41,7 +28,6 @@ public sealed class StyleInventoryPanel : IDisposable
     private readonly LatestOperation _reading = new();
     // Session: reset by Reset.
     private readonly LatestOperation _effectReading = new();
-    private readonly SuppressionScope _showing = new();
     private readonly TextBlock _note;
     private readonly ListBox _classes;
     private readonly StackPanel _details;
@@ -54,8 +40,6 @@ public sealed class StyleInventoryPanel : IDisposable
     private readonly TextBlock _use;
     private readonly ListBox _effect;
 
-    private bool _attached;
-    private ( EditingSession Session, Book? Book, long Version )? _requested;
     private string? _wantedStyle;
     private StyleInventory? _inventory;
     private StyleClassEntry? _chosen;
@@ -63,20 +47,20 @@ public sealed class StyleInventoryPanel : IDisposable
     /// <summary>The effect the pane shows, with the inventory whose sources hold its place.</summary>
     private ( StyleInventory Inventory, StyleClassEffect Effect )? _shownEffect;
 
-    public StyleInventoryPanel( IStyleInventoryHost host, StyleLibraryWorkflows library, INameScope names )
+    public StyleInventoryPanel( IStyleInventoryHost host, StyleLibraryWorkflows library, INameScope names ) : base( host, names, "StudioStyleInventory" )
     {
-        ArgumentNullException.ThrowIfNull( host );
         ArgumentNullException.ThrowIfNull( library );
         _host = host;
         _library = library;
-        _note = RegisterControl( names, "StudioStyleInventoryNote", Muted( FormattingText.StyleInventoryReading ) );
+        _note = Named( "Note", Muted( FormattingText.StyleInventoryReading ) );
         _goToUse = Action( "GoToUse", FormattingText.StyleInventoryGoToUse, GoToUse );
-        _findInstances = Action( "FindInstances", FormattingText.StyleInventoryFindInstances, () => StartForStyle( StyleCommands.InstancesPrefix ) );
-        _modify = Action( "Modify", FormattingText.StyleInventoryModify, () => StartForStyle( StyleCommands.ModifyPrefix ) );
+        _findInstances = Action( "FindInstances", FormattingText.StyleInventoryFindInstances, () => Start( ForStyle( StyleCommands.InstancesPrefix ) ) );
+        _modify = Action( "Modify", FormattingText.StyleInventoryModify, () => Start( ForStyle( StyleCommands.ModifyPrefix ) ) );
         _openRule = Action( "OpenRule", FormattingText.StyleInventoryOpenRule, OpenRule );
         _classes = Rows<ClassRow>( "Classes",
             StudioLayout.Number( "StyleInventory.ClassesHeight" ),
             FormattingText.StyleInventoryClasses,
+            ShowChosenClass,
             GoToUse,
             row => new StackPanel
             {
@@ -86,19 +70,11 @@ public sealed class StyleInventoryPanel : IDisposable
                 }
             } );
         Describe( _classes, FormattingText.StyleInventoryClasses, FormattingText.StyleInventoryHelp );
-        _classes.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_showing.Suppressed )
-            {
-                ShowChosenClass();
-            }
-        };
         _classes.ContextMenu = StyleMenu();
-        _rules = Rows<ViewChoice<StyleClassRule>>( "Rules", StudioLayout.Number( "StyleInventory.RulesHeight" ), FormattingText.StyleInventoryRules, OpenRule, rule => WrappedText( rule.Caption ) );
-        _rules.SelectionChanged += ( _, _ ) => ShowAvailability();
-        _noRules = RegisterControl( names, "StudioStyleInventoryNoRules", Muted( FormattingText.StyleInventoryNoRules ) );
-        _use = RegisterControl( names, "StudioStyleInventoryUse", Muted( "" ) );
-        _effect = Rows<string>( "Effect", StudioLayout.Number( "StyleInventory.EffectHeight" ), FormattingText.StyleInventoryEffect, null, WrappedText );
+        _rules = Rows<ViewChoice<StyleClassRule>>( "Rules", StudioLayout.Number( "StyleInventory.RulesHeight" ), FormattingText.StyleInventoryRules, ShowAvailability, OpenRule, rule => WrappedText( rule.Caption ) );
+        _noRules = Named( "NoRules", Muted( FormattingText.StyleInventoryNoRules ) );
+        _use = Named( "Use", Muted( "" ) );
+        _effect = Rows<string>( "Effect", StudioLayout.Number( "StyleInventory.EffectHeight" ), FormattingText.StyleInventoryEffect, null, null, WrappedText );
         _details = new()
         {
             Classes = { StudioClasses.DialogForm },
@@ -114,53 +90,17 @@ public sealed class StyleInventoryPanel : IDisposable
                 _effect
             }
         };
-        Content = new StackPanel
-        {
-            Classes = { StudioClasses.DialogForm },
-            Children = { _note, _classes, _details }
-        };
-        Content.AttachedToVisualTree += ( _, _ ) =>
-        {
-            _attached = true;
-            Refresh();
-        };
-        Content.DetachedFromVisualTree += ( _, _ ) => _attached = false;
+        Content.Children.AddRange( [ _note, _classes, _details ] );
         ShowClasses( FormattingText.StyleInventoryReading );
-        return;
-
-        Button Action( string name, string label, Action run ) => PanelAction( names, "StudioStyleInventory" + name, label, run );
-
-        ListBox Rows<T>( string name, double height, string label, Action? open, Func<T, Control> row )
-            where T : class
-        {
-            var list = RegisterControl( names,
-                "StudioStyleInventory" + name,
-                new ListBox
-                {
-                    MaxHeight = height,
-                    ItemTemplate = new FuncDataTemplate<T?>( ( item, _ ) => item is null ? new Panel() : row( item ) ),
-                    [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = ScrollBarVisibility.Disabled
-                } );
-            Describe( list, label );
-            list.DoubleTapped += ( _, args ) =>
-            {
-                if ( ( args.Source as Visual )?.FindAncestorOfType<ListBoxItem>( includeSelf: true ) is not null )
-                {
-                    open?.Invoke();
-                }
-            };
-            return list;
-        }
     }
 
-    public Control Content { get; }
+    protected override object Source => ( _host.Session, _host.Session.Project.After, _host.Session.ChangeVersion );
 
     /// <summary>Chooses the class of a style of the book as soon as the classes are read.</summary>
     public void Choose( string styleId )
     {
         _wantedStyle = styleId;
-        _requested = null;
-        Refresh();
+        ReadAgain();
     }
 
     /// <summary>Lets go of a replaced book, so none of its classes and places is offered while those of the next one are read.</summary>
@@ -168,26 +108,14 @@ public sealed class StyleInventoryPanel : IDisposable
     {
         _reading.Cancel();
         _effectReading.Cancel();
-        _requested = null;
         _inventory = null;
         ShowClasses( FormattingText.StyleInventoryReading );
-        Refresh();
+        ReadAgain();
     }
 
-    /// <summary>Reads the classes again when the revision has changed since they were read. A pane that is not shown reads nothing.</summary>
-    public void Refresh()
-    {
-        if ( !_attached )
-            return;
-        ShowAvailability();
-        var revision = ( _host.Session, _host.Session.Project.After, _host.Session.ChangeVersion );
-        if ( _requested == revision )
-            return;
-        _requested = revision;
-        _host.Events.Start( () => _reading.RunAsync( ReadAsync ) );
-    }
+    protected override Task ReadAsync() => _reading.RunAsync( ReadClassesAsync );
 
-    private async Task ReadAsync( LatestOperation.Ticket ticket )
+    private async Task ReadClassesAsync( LatestOperation.Ticket ticket )
     {
         if ( _inventory is not null && _wantedStyle is null )
         {
@@ -222,11 +150,7 @@ public sealed class StyleInventoryPanel : IDisposable
         _wantedStyle = _inventory is null ? _wantedStyle : null;
         ClassRow[] rows = [ .. classes.Select( Row ) ];
         var index = Array.FindIndex( rows, row => row.ClassName == chosen );
-        using ( _showing.Enter() )
-        {
-            Show( _classes, rows, index >= 0 ? index : Math.Max( 0, _classes.SelectedIndex ) );
-        }
-
+        Show( _classes, rows, index >= 0 ? index : Math.Max( 0, _classes.SelectedIndex ) );
         _note.Text = withoutClasses;
         _note.IsVisible = rows.Length == 0;
         _classes.IsVisible = rows.Length > 0;
@@ -275,39 +199,24 @@ public sealed class StyleInventoryPanel : IDisposable
         ShowAvailability();
     }
 
-    /// <summary>Replaces the rows of a list only when they differ, so an edit elsewhere in the book leaves its place and its focus.</summary>
-    private static void Show<T>( ListBox list, T[] rows, int selected )
-    {
-        if ( !rows.SequenceEqual( list.Items.OfType<T>() ) )
-        {
-            list.ItemsSource = rows;
-        }
-
-        list.SelectedIndex = Math.Min( selected, rows.Length - 1 );
-    }
+    protected override void Follow() => ShowAvailability();
 
     private void ShowAvailability()
     {
         _goToUse.IsEnabled = _shownEffect is not null;
         _openRule.IsEnabled = _rules.SelectedItem is not null;
-        Offer( _findInstances, StyleCommands.InstancesPrefix, FormattingText.StyleInventoryFindInstances );
-        Offer( _modify, StyleCommands.ModifyPrefix, FormattingText.StyleInventoryModify );
+        OfferForStyle( _findInstances, StyleCommands.InstancesPrefix, FormattingText.StyleInventoryFindInstances );
+        OfferForStyle( _modify, StyleCommands.ModifyPrefix, FormattingText.StyleInventoryModify );
         return;
 
-        void Offer( Button button, string prefix, string label )
+        void OfferForStyle( Button button, string prefix, string label )
         {
-            button.IsEnabled = _chosen?.Style is { } style && _host.Available( prefix + style.Id );
+            Offer( button, ForStyle( prefix ) );
             Describe( button, label, _chosen is { Style: null } ? FormattingText.StyleInventoryNoStyle : label );
         }
     }
 
-    private void StartForStyle( string prefix )
-    {
-        if ( _chosen?.Style is { } style )
-        {
-            _host.StartCommand( prefix + style.Id );
-        }
-    }
+    private string? ForStyle( string prefix ) => _chosen?.Style is { } style ? prefix + style.Id : null;
 
     private void GoToUse()
     {
@@ -356,13 +265,6 @@ public sealed class StyleInventoryPanel : IDisposable
             }
         };
         return menu;
-    }
-
-    private static TextBlock Muted( string text )
-    {
-        var block = WrappedText( text );
-        block.Classes.Add( StudioClasses.Muted );
-        return block;
     }
 
     /// <summary>A style of the catalog shows its name, any other class its selector.</summary>

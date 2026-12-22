@@ -49,6 +49,7 @@ global using Vipl.BookProof.Ribbon.Localization;
 global using Vipl.BookProof.Workspaces.Edit.Localization;
 global using Vipl.BookProof.Workspaces.Compare.Localization;
 global using Vipl.BookProof.UI.Themes;
+global using Vipl.BookProof.View.TestFixtures;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.References;
 global using Vipl.BookProof.Zotero;

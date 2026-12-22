@@ -271,8 +271,6 @@ public static class StudioClasses
     public const string ReadingForm = "studio-reading-form";
     public const string ReadingReset = "studio-reading-reset";
     public const string ReadingSample = "studio-reading-sample";
-    public const string ReferenceUsage = "studio-reference-usage";
-    public const string ReferenceUsageDialog = "studio-reference-usage-dialog";
     public const string RenameStyleDialog = "studio-rename-style-dialog";
     public const string ReplacePdfDialog = "studio-replace-pdf-dialog";
     public const string ReplacePreviewAfter = "studio-replace-preview-after";
