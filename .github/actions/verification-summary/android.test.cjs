@@ -45,6 +45,12 @@ case "$*" in
     touch "$TMPDIR/home" ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.demo true')
+    if [[ $BOOKPROOF_SMOKE_TEST == cold-* ]]; then
+      [[ ! -e $TMPDIR/launched ]] || exit 1
+      touch "$TMPDIR/launched"
+      printf 'Status: timeout\r\nLaunchState: UNKNOWN (-1)\r\nActivity: org.bookproof.app/.MainActivity\r\nWaitTime: 10056\r\nComplete\r\n'
+      exit 0
+    fi
     if [[ ! -f $TMPDIR/home || $BOOKPROOF_SMOKE_TEST == 'launch-timeout' ]]; then
       printf 'Status: timeout\n'
       exit 0
@@ -57,7 +63,17 @@ case "$*" in
     fi
     printf '42\n' ;;
   'shell dumpsys activity activities')
+    if [[ $BOOKPROOF_SMOKE_TEST == cold-background ]]; then
+      printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.OtherActivity}\n'
+      exit 0
+    fi
     printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.MainActivity}\n' ;;
+  'shell dumpsys window windows')
+    printf '  Window #0 Window{aa u0 org.bookproof.app/.MainActivity}:\n'
+    if [[ $BOOKPROOF_SMOKE_TEST == cold-undrawn ]]; then
+      printf '    mDrawState=DRAW_PENDING\n  Window #1 Window{bb u0 other/.Activity}:\n'
+    fi
+    printf '    mDrawState=HAS_DRAWN\n' ;;
   'logcat -d --pid=42')
     if [[ $BOOKPROOF_SMOKE_TEST != 'demo-not-ready' ]]; then
       printf 'I mono-stdout: BookProof demo loaded.\n'
@@ -113,6 +129,15 @@ function smoke(t, scenario) {
   };
 }
 
+// #675, #575. In 2464 the device stopped waiting before the host deadline.
+test('Android verifies the original cold launch after the device wait expires', t => {
+  const {status, error, read, has} = smoke(t, 'cold-start');
+  assert.equal(status, 0, error);
+  assert.match(read('launch.log'), /Status: timeout/);
+  assert.match(read('windows.txt'), /mDrawState=HAS_DRAWN/);
+  assert.ok(has('workspace.png'));
+});
+
 test('Android 12 AOSP starts the demo without Play services and captures evidence', t => {
   const {status, error, read} = smoke(t, 'running');
   assert.equal(status, 0, error);
@@ -133,6 +158,8 @@ for (const [scenario, message, file, detail] of [
   // #575, run 2390. The SIM dialog took focus before the demo could start.
   ['busy', 'broadcasts did not settle', 'broadcasts.log', 'boot broadcast pending'],
   ['launch-timeout', 'activity failed to start', 'launch.log', 'Status: timeout'],
+  ['cold-undrawn', 'did not draw its window', 'windows.txt', 'DRAW_PENDING'],
+  ['cold-background', 'did not remain in the foreground', 'activities.txt', 'OtherActivity'],
   ['demo-not-ready', 'demo did not finish opening', 'launch.log', 'Status: ok'],
   ['bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer'],
   ['google-play', 'Google Play services'],

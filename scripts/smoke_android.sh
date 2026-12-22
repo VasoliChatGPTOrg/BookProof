@@ -91,10 +91,22 @@ if [[ $activity != "$package/"* ]]; then
     exit 1
 fi
 
-if ! timeout 40 adb shell am start -W -n "$activity" --ez "$package.demo" true >"$output/launch.log" 2>&1 ||
-    ! grep -Eq '^Status: ok[[:space:]]*$' "$output/launch.log"; then
+launch="$output/launch.log"
+if ! timeout 40 adb shell am start -W -n "$activity" --ez "$package.demo" true >"$launch" 2>&1; then
     printf 'The Android activity failed to start. See launch.log.\n' >&2
     exit 1
+fi
+# #675, #575. Android 12 can stop waiting after 10s while the cold process is
+# still loading. Keep the original launch and require its window to finish drawing.
+cold_launch=false
+if ! grep -Eq '^Status: ok[[:space:]]*$' "$launch"; then
+    if ! grep -Eq '^Status: timeout[[:space:]]*$' "$launch" ||
+        ! tr -d '\r' <"$launch" | grep -Fx "Activity: $activity" >/dev/null; then
+        printf 'The Android activity failed to start. See launch.log.\n' >&2
+        exit 1
+    fi
+    cold_launch=true
+    printf 'Android stopped waiting for %s. Checking the original process and its window.\n' "$activity"
 fi
 
 app_pid=$(adb shell pidof -s "$package" | tr -d '\r' || true)
@@ -119,9 +131,23 @@ if (( check == demo_checks )); then
 fi
 
 adb shell dumpsys activity activities >"$output/activities.txt"
-if ! grep -E 'mResumedActivity|topResumedActivity' "$output/activities.txt" | grep -F "$package/" >/dev/null; then
+if ! awk -v activity="$activity" '
+    /mResumedActivity|topResumedActivity/ && (index($0, " " activity " ") || index($0, " " activity "}")) { found = 1 }
+    END { exit !found }
+' "$output/activities.txt"; then
     printf 'BookProof did not remain in the foreground. See activities.txt.\n' >&2
     exit 1
+fi
+if [[ $cold_launch == true ]]; then
+    timeout 10 adb shell dumpsys window windows >"$output/windows.txt"
+    if ! awk -v activity="$activity" '
+        /Window #[0-9]+ Window\{/ { target = index($0, " " activity "}") > 0 }
+        target && /mDrawState=HAS_DRAWN/ { drawn = 1 }
+        END { exit !drawn }
+    ' "$output/windows.txt"; then
+        printf 'The Android activity did not draw its window. See windows.txt.\n' >&2
+        exit 1
+    fi
 fi
 screenshot="$output/workspace.png.partial"
 if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.log" ||
