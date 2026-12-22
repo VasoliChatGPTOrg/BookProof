@@ -61,11 +61,16 @@ public sealed partial class CoreSuite
             .Where( pair => pair.Line.Text.EndsWith( '-' ) )
             .Select( pair => ( pair.Cyrillic, Word: pair.Line.Text.Split( ' ' )[ ^ 1 ].TrimEnd( '-' ) + pair.Next.Text.Split( ' ' )[ 0 ].TrimEnd( ',', '.' ) ) )
             .ToArray();
-        var words = string.Join( " ", PrintLatinParagraph, PrintCyrillicParagraph, "Prvo poglavlje Друго поглавље" ).Split( ' ' ).Select( word => word.TrimEnd( ',', '.' ) ).ToHashSet( StringComparer.Ordinal );
+        // #675, macOS run 2479. A different font can also break words in the missing-glyph paragraph or footnote.
+        var chapters = snapshot.ReadingOrder.Select( path => Book.ReadXml( snapshot.Resources[ path ] )
+            .Descendants( "{http://www.w3.org/1999/xhtml}body" ).DescendantNodes().OfType<XText>()
+            .SelectMany( text => text.Value.Split( ' ', StringSplitOptions.RemoveEmptyEntries ) )
+            .Select( word => word.TrimEnd( ',', '.' ) )
+            .ToHashSet( StringComparer.Ordinal ) ).ToArray();
         Assert.True( cyrillic > 0
             && layout.Pages.All( page => Math.Abs( page.WidthPoints - 70 * 72 / 25.4 ) < 0.01 ), "The page is not the custom trim of the profile" );
         Assert.True( broken.Any( word => !word.Cyrillic ) && broken.Any( word => word.Cyrillic ), "Neither or only one script was hyphenated" );
-        Assert.True( broken.All( word => words.Contains( word.Word ) ), "A hyphenated line does not continue a word of the source: " + string.Join( ", ", broken.Select( word => word.Word ) ) );
+        Assert.All( broken, word => Assert.Contains( word.Word, chapters[ word.Cyrillic ? 1 : 0 ] ) );
     }
 
     // Issue #567 (restored #522), open point 2 of its 17 December audit: "nothing in tests/BookProof.Print.Tests checks that
