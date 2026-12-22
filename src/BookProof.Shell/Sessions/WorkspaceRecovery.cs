@@ -24,6 +24,7 @@ public sealed class WorkspaceRecovery( string root,
     Func<int> delayMilliseconds,
     Action<Exception> writeFailed ) : IDisposable
 {
+    // Session: kept, a pending write records the work that is current when its pause ends.
     private readonly LatestOperation _recoveryWork = new();
     private readonly RecoverySession _recovery = RecoverySession.Start( root );
     private Task _recoveryWrite = Task.CompletedTask;

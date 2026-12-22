@@ -39,6 +39,7 @@ public interface IChangeNavigationHost
 /// <summary>Follows a committed difference in the visible editor panes and keeps the original typing focus.</summary>
 public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews views, SuppressionScope applying, SuppressionScope restoring ) : IDisposable
 {
+    // Session: reset by Cancel.
     private readonly LatestOperation _changeWork = new();
     private CancellationTokenSource? _changeGlides;
 

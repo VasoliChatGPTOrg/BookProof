@@ -36,6 +36,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     // Session: kept, the session's Changed refresh queues a new preview on this slot, and a preview is shown only for its own source stamp.
     private readonly LatestOperation _printPreviewRefresh = new();
     private PrintPreviewPanel? _printPreview;
+    // Session: kept, a part of a preview is shown only for the source stamp of that preview.
     private readonly LatestOperation _priority = new();
     private PrintPosition? _requested;
     private PrintPosition? _editorPosition;

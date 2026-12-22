@@ -33,6 +33,7 @@ public sealed class ZoteroConnectionWorkflow( ReferenceProviders providers, Zote
     }
 
     /// <summary>The background work of the web API commands; closing the window or a newer request cancels it.</summary>
+    // Session: kept, the Zotero web connection belongs to the application, not to a session.
     private readonly LatestOperation _zoteroWebWork = new();
 
     private ZoteroWebConnection ZoteroWeb => providers.Web;

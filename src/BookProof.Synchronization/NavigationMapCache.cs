@@ -7,6 +7,7 @@ namespace Vipl.BookProof.Synchronization;
 /// <summary>Shares the current map across synchronization, status and navigation requests on one dispatcher.</summary>
 public sealed class NavigationMapCache( Func<EditingSession> currentSession, Func<PdfTextLayer?> pdfLayer, Func<bool> closed ) : IDisposable
 {
+    // Session: reset by Retire.
     private readonly LatestOperation _navigationMapWork = new();
     private NavigationInput? _navigationBefore, _navigationAfter;
     private PdfTextLayer? _navigationPdf;

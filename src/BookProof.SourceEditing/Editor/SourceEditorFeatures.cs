@@ -22,6 +22,7 @@ public sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
     private readonly Func<bool> _current;
     private readonly DispatcherTimer _timer;
     private readonly List<IDisposable> _bindings = [];
+    // Session: kept, it ends with its editor, which the replacement detaches.
     private readonly LatestOperation _work = new();
     private SourceLayoutAnalysis? _analysis;
     private bool _disposed;

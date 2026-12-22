@@ -38,7 +38,9 @@ public interface IReviewWorkspaceHost
 /// <summary>Runs decisions against the captured book and restores the queue cursor only while that book remains active.</summary>
 public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, string> text ) : IDisposable
 {
+    // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _reviewActions = new();
+    // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _reviewBatches = new();
 
     private ImmutableArray<string> _navigation = [];

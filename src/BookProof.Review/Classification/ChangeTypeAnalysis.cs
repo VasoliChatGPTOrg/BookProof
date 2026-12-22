@@ -9,6 +9,7 @@ public sealed class ChangeTypeAnalysis( Func<EditingSession> sessionForView,
     Func<ComparisonDetails, Task<InspectionSource?>> review,
     Func<InspectionSource, Func<bool>, string, Task> open ) : IDisposable
 {
+    // Session: kept, a command run that reads the comparison when it starts.
     private readonly LatestOperation _work = new();
 
     public void Dispose() => _work.Dispose();
