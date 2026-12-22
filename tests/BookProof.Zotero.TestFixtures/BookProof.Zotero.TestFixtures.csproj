@@ -3,4 +3,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../../src/BookProof.Zotero/BookProof.Zotero.csproj" />
+  </ItemGroup>
 </Project>

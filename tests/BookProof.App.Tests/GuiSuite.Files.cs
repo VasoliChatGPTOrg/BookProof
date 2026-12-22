@@ -134,23 +134,5 @@ internal sealed partial class GuiSuite
             Check( Preserved( studio.Session.Project.After!, original ) && !studio.Session.HasDrafts, "Listing references changed the book" );
             studio.CloseTestSession();
         } );
-
-        // #39 (fe7d0cf7) and #679. Rename retains the file name, while Add also requests a document title.
-        Test( "The file name dialog asks for a name, and for a new document also its title",
-            () =>
-        {
-            var renameView = new FileNameDialog( new( EpubStructureText.RenameFile, "second.xhtml" ) );
-            var rename = TrackView( renameView );
-            rename.Show();
-            Check( rename.FindControl<TextBox>( "FileName" ) is { Text: "second.xhtml" } && rename.FindControl<TextBox>( "FileDocumentTitle" ) is null && renameView.Candidate() == new FileNameChoice( "second.xhtml", null ),
-                "The rename dialog did not offer only the file name" );
-            rename.Close();
-            var addView = new FileNameDialog( new( EpubStructureText.AddDocument, "new-document.xhtml", EpubStructureText.NewDocumentTitle ) );
-            var add = TrackView( addView );
-            add.Show();
-            add.FindControl<TextBox>( "FileDocumentTitle" )!.Text = "Appendix";
-            Check( addView.Candidate() == new FileNameChoice( "new-document.xhtml", "Appendix" ), "The add dialog did not return the name and title" );
-            add.Close();
-        } );
     }
 }

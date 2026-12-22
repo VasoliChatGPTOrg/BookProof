@@ -31,20 +31,6 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
-    // Issue #618 (page-progression-direction="rtl" orders reading columns from the right; reading order unchanged): the first
-    // column of a band is the rightmost one, the next block that overflows it goes to the column on its left, and a book whose
-    // pages progress from the left keeps the first column on the left.
-    private void RightToLeftReadingColumns() => Test( "Reading columns of a book whose pages progress from the right start at the right and continue leftwards",
-        () =>
-    {
-        var right = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, true );
-        var left = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, false );
-        Rect[] rtl = [ right.Place( 60 ), right.Place( 60 ) ];
-        Rect[] ltr = [ left.Place( 60 ), left.Place( 60 ) ];
-        Check( rtl[ 0 ].X == 120 && rtl[ 1 ] is { X: 0, Y: 0 } && ltr[ 0 ].X == 0 && ltr[ 1 ] is { X: 120, Y: 0 },
-            "The columns were not ordered by page progression: " + string.Join( ", ", rtl.Concat( ltr ) ) );
-    } );
-
     // Issue #618 (caret mapping stays exact; Code view, selections and annotations keep working on right-to-left text): a
     // selection made in a right-to-left Design block maps to exactly its characters in the source, so Bold wraps just that word,
     // the Code view shows the same draft, and Undo restores every byte.

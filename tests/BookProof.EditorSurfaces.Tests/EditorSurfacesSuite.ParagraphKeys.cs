@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.DocumentSurfaces;
@@ -10,7 +11,7 @@ public sealed partial class EditorSurfacesSuite
 {
     // #344, #347 and #581. Only a break and a join at the edge of a paragraph leave the text box, which keeps every other key and
     // all keys of preformatted text. They edit the draft that the paragraph was drawn from, so an older drawing swallows them.
-    [ Fact( DisplayName = "Paragraph keys reach the source only at the edge of a paragraph of the current draft" ) ]
+    [ AvaloniaFact( DisplayName = "Paragraph keys reach the source only at the edge of a paragraph of the current draft" ) ]
     public async Task RoutesParagraphKeys()
     {
         var session = RevisionSession( await ChapterBook( ( First.Path, "<p>Alpha</p><pre>Code</pre>" ) ) );

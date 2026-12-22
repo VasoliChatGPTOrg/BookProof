@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Projection;
 using Vipl.BookProof.TestFixtures;
 using Xunit;
 
@@ -99,6 +100,28 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         moving.Scan.SetResult();
         moving.Book.SetResult();
         Assert.True( await result is null && moving.Session.Project.PdfPage == 1 );
+    }
+
+    // TD-01 (docs/design/LOOP-STATUS.md) gave the plan an owner outside the window: the leader and the panes outside the group stay where
+    // they are, and the scan moves only to a page that a marker or the text resolves. Moved here from GuiSuite.Synchronization (#667).
+    [ Fact( DisplayName = "Sync planning skips the leader and excluded panes and moves the PDF only to a resolved scan page" ) ]
+    public async Task PlansLinkedPanes()
+    {
+        var book = await ChapterBook( ( "first.xhtml", "<h1>Shared title</h1><p>Opening passage.</p>" ), ( "second.xhtml", "<h1>Shared title</h1><p id='target-paragraph'>Target passage.</p>" ) );
+        using NavigationMap map = new( NavigationInput.Capture( book, [] ), NavigationInput.Capture( book, [] ) );
+        DocumentLocation location = new( BookSide.Original, "second.xhtml", "target-paragraph" );
+        var all = Plan( SyncPanes.Original, SyncPanes.All, location );
+        Assert.True( all is { Targets: [ { Location: { Side: BookSide.Revision, Path: "second.xhtml" } } ], PdfPage: null, Messages.Count: 1 } );
+        var books = Plan( SyncPanes.Original, SyncPanes.Original | SyncPanes.Revision, location );
+        Assert.True( books is { Targets.Count: 1, PdfPage: null, Messages.Count: 0 } );
+        var excluded = Plan( SyncPanes.Original, SyncPanes.Original | SyncPanes.Pdf, location );
+        Assert.True( excluded is { Targets.Count: 0, Messages.Count: 1 } );
+        var fromPdf = Plan( SyncPanes.Pdf, SyncPanes.All, null, PageMapping.MaximumOffset, 1 );
+        Assert.True( fromPdf is { Targets.Count: 0, PdfPage: null, Messages.Count: 2 } );
+        return;
+
+        SyncPlan Plan( SyncPanes leader, SyncPanes group, DocumentLocation? from, int shownPage = 1, int pages = 0 ) =>
+            SyncPlanner.Plan( map, leader, group, from, shownPage, new(), pages );
     }
 
     // #656 and #523. A second consumer shares the build, while changed PDF text or an explicit retirement replaces it.

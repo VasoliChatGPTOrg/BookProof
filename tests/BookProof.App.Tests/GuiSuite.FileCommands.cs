@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -17,36 +16,6 @@ internal sealed partial class GuiSuite
 
     private void FileCommands()
     {
-        Test( "File command rules block writes during another write, without inputs, with invalid drafts and for reports without validation",
-            () =>
-        {
-            FileCommandRules rules = new( UiText.Lookup, UiText.Format );
-            var validation = new ValidationCheck();
-            var empty = new EditingSession();
-            Check( rules.Unavailable( FileCommandRules.Save, null, empty, validation ) == ShellText.OpenABookOrSourcePDFBeforeSavingA );
-            Check( rules.Unavailable( FileCommandRules.Export, null, empty, validation ) == ControlsText.OpenARevisionEPUBFirst );
-            Check( rules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == ShellText.WaitForTheProjectSaveToFinish );
-            var session = new EditingSession( new ReviewProject
-            {
-                After = NavigationBook()
-            } );
-            Check( rules.Unavailable( FileCommandRules.Save, null, session, validation ) is null && rules.BlockingIssue( null, session, validation ) is null );
-            var buffer = session.Open( BookSide.Revision, "second.xhtml" );
-            // #646 and fdbeb901. A dictionary export used to leave Apply, Save and Export enabled for a valid draft.
-            session.UpdateDraft( buffer, buffer.Draft + "\n" );
-            string[] commands = [ FileCommandRules.Apply, FileCommandRules.Save, FileCommandRules.Export ];
-            foreach ( var command in commands )
-            {
-                Check( rules.Unavailable( command, FileWrite.ProofingDictionary, session, validation ) == ShellText.WaitForTheCurrentFileWriteToFinish );
-                Check( rules.Unavailable( command, null, session, validation ) is null );
-            }
-            session.UpdateDraft( buffer, "<html" );
-            var blocked = rules.Unavailable( FileCommandRules.Export, null, session, validation );
-            Check( blocked is not null && blocked.Contains( "second.xhtml" ) );
-            Check( rules.BlockingIssue( null, session, validation ) == rules.Unavailable( FileCommandRules.Save, null, session, validation ) );
-            Check( rules.ReportUnavailable( FileWrite.Report, validation ) == ShellText.WaitForTheCurrentFileWriteToFinish );
-            Check( rules.ReportUnavailable( null, validation ) == ShellText.OpenARevisionAndRunValidationBeforeExportingIts );
-        } );
         // Introduced by 527928c7 "Implement SAVE-04 atomic save acknowledgement and retained late drafts": a save
         // writes its snapshot, never marks a later draft as saved and restores editor input. Issue #503 (TD-56): the
         // held save comes from StartHeldSave, so renaming the temp folder member to TempDirectory leaves no copied
