@@ -14,6 +14,11 @@ public interface ISearchResultHost
     void SelectChange( TextChange change );
 
     Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books );
+
+    /// <summary>The message for a failed operation, or null for a cancellation, which is not reported.</summary>
+    string? Failure( Exception exception, string operation, string? context = null );
+
+    void Report( string message );
 }
 
 public interface IPlaceNavigationHost : ISearchResultHost
@@ -23,12 +28,6 @@ public interface IPlaceNavigationHost : ISearchResultHost
     void ClearChangeQuery();
 
     Task OpenLocationAsync( DocumentLocation location, Func<bool> current );
-
-    void SearchFailed( Exception exception );
-
-    void Unavailable();
-
-    void ChangeHidden();
 }
 
 /// <summary>One palette searches and opens places only in the document that supplied its groups.</summary>
@@ -57,9 +56,9 @@ public sealed class PlaceNavigation( IPlaceNavigationHost host, SearchGroups gro
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
             ct.ThrowIfCancellationRequested();
-            if ( ReferenceEquals( host.AvailableSession, _owner ) )
+            if ( ReferenceEquals( host.AvailableSession, _owner ) && host.Failure( error, NavigationText.SearchEverywhere, NavigationText.SearchFailed ) is { } message )
             {
-                host.SearchFailed( error );
+                host.Report( message );
             }
         }
         return ReferenceEquals( host.AvailableSession, _owner ) ? results : [];
@@ -69,7 +68,7 @@ public sealed class PlaceNavigation( IPlaceNavigationHost host, SearchGroups gro
     {
         if ( !Current() )
         {
-            host.Unavailable();
+            host.Report( NavigationText.SearchEverywherePlaceUnavailable );
             return;
         }
 
@@ -82,10 +81,10 @@ public sealed class PlaceNavigation( IPlaceNavigationHost host, SearchGroups gro
                 await host.OpenLocationAsync( location, Current );
                 break;
             case TextChange change:
-                await OpenChangeAsync( host, change, Current, host.ChangeHidden, host.ClearChangeQuery );
+                await OpenChangeAsync( host, change, Current, () => host.Report( NavigationText.SearchEverywhereChangeHidden ), host.ClearChangeQuery );
                 break;
             default:
-                host.Unavailable();
+                host.Report( NavigationText.SearchEverywherePlaceUnavailable );
                 break;
         }
         return;

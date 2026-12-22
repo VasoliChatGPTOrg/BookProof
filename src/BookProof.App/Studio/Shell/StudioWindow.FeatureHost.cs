@@ -54,6 +54,8 @@ public sealed partial class StudioWindow
 
         public void Report( string message ) => Window.GlobalStatus.Text = message;
 
+        public string? Failure( Exception exception, string operation, string? context = null ) => Window.OperationFailure( exception, operation, context );
+
         public void ShowStatus( string message ) => Window.GlobalStatus.Text = message;
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );

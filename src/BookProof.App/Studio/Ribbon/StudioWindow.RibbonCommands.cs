@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
             var buffer = ActiveBuffer!;
             if ( buffer.Diagnostic is { } diagnostic )
             {
-                await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
+                await Navigator.OpenAsync( new SourceDiagnosticRow( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
             }
             else
             {

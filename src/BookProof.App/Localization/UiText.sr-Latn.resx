@@ -42,9 +42,6 @@
   <data name="BookProof" xml:space="preserve">
     <value>{0} · BookProof</value>
   </data>
-  <data name="BookProofLicensesAndNotices" xml:space="preserve">
-    <value>Licence i napomene za BookProof</value>
-  </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Priložene knjige nisu dale očekivane uredničke razlike.</value>
   </data>
@@ -113,9 +110,6 @@
   </data>
   <data name="CouldNotOpenResourceMessage" xml:space="preserve">
     <value>Resurs nije moguće otvoriti: {0}</value>
-  </data>
-  <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
-    <value>Dijagnostiku izvora nije moguće otvoriti: {0}</value>
   </data>
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Trenutni dokument · prvo izaberite izvor originalne ili revidirane knjige. PDF nije cilj pretrage teksta.</value>
@@ -471,9 +465,6 @@
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Sačuvati trenutni projekat pre zamene PDF-a? Zamena bez čuvanja zadržava sve nacrte knjige, ali vraća kalibraciju i PDF proveru na početno za novi sken.</value>
   </data>
-  <data name="SearchFailed" xml:space="preserve">
-    <value>Pretraga nije uspela: {0}</value>
-  </data>
   <data name="SelectACommittedChangeFirst" xml:space="preserve">
     <value>Prvo izaberite potvrđenu izmenu.</value>
   </data>
@@ -543,12 +534,6 @@
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Kolone izvora su uravnotežene</value>
   </data>
-  <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
-    <value>Dijagnostika izvora je zastarela; izaberite trenutnu grešku.</value>
-  </data>
-  <data name="SourceError" xml:space="preserve">
-    <value>{0} · {1} · greška izvora {2}:{3}</value>
-  </data>
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Sklapanje izvora se osvežava; pokušajte ponovo uskoro.</value>
   </data>
@@ -557,9 +542,6 @@
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Sklapanje izvora je ažurirano · tekst knjige i istorija nacrta su nepromenjeni{0}</value>
-  </data>
-  <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
-    <value>Navigacija kroz izvor nije dostupna: {0}</value>
   </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Izvor {2}:{3}</value>
@@ -852,12 +834,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="OpenAnOriginalAndARevisionToCompareTheirSources" xml:space="preserve">
     <value>Otvorite original i reviziju da biste uporedili njihov izvorni kod.</value>
   </data>
-  <data name="TheSourcesAreIdentical" xml:space="preserve">
-    <value>XHTML i CSS izvorni kod su isti.</value>
-  </data>
-  <data name="SourceFilesDiffer" xml:space="preserve">
-    <value>Razlikuje se izvornih datoteka: {0}.</value>
-  </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
   </data>
@@ -893,15 +869,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SelectedTextFont" xml:space="preserve">
     <value>Font teksta</value>
-  </data>
-  <data name="CancelRunningWork" xml:space="preserve">
-    <value>Otkaži operacije u toku</value>
-  </data>
-  <data name="RunningWorkCanceled" xml:space="preserve">
-    <value>Operacije u toku su otkazane · radni prostor zadržava prikazane rezultate</value>
-  </data>
-  <data name="WorkWithOthers" xml:space="preserve">
-    <value>{0} (+{1})</value>
   </data>
   <data name="WorkOpening" xml:space="preserve">
     <value>Otvaranje…</value>
@@ -944,12 +911,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SearchLoadedBooks" xml:space="preserve">
     <value>učitane knjige</value>
-  </data>
-  <data name="SearchEverywherePlaceUnavailable" xml:space="preserve">
-    <value>Taj rezultat više nije dostupan; pretražite ponovo.</value>
-  </data>
-  <data name="SearchEverywhereChangeHidden" xml:space="preserve">
-    <value>Izmena više nije na listi izmena; pretražite ponovo.</value>
   </data>
   <data name="PageBreaksHelp" xml:space="preserve">
     <value>Crta sopstvene markere štampanih strana knjige (doc-pagebreak) sa oznakama strana. BookProof nikada ne izmišlja prelome strana: knjiga bez markera ih nema.</value>
@@ -1584,12 +1545,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Otvorite obe knjige i sačekajte da se poređenje završi pre izvoza izveštaja o pregledu.</value>
   </data>
-  <data name="ReviewReportComparisonChanged" xml:space="preserve">
-    <value>Poređenje se promenilo tokom izbora odredišta; ponovo izvezite izveštaj o pregledu.</value>
-  </data>
-  <data name="ReviewReportExported" xml:space="preserve">
-    <value>Izveštaj o pregledu je izvezen: {0} razlika ({1} nerešenih, {2} pregledanih, {3} preskočenih, {4} vraćenih).</value>
-  </data>
   <data name="DesignParagraphBreakInserted" xml:space="preserve">
     <value>Umetnut je prelom pasusa.</value>
   </data>
@@ -1764,9 +1719,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Pretraga navodi {1} mesta na kojima Revizija pominje {0}.</value>
   </data>
-  <data name="WorkspaceExported" xml:space="preserve">
-    <value>Radni prostor {0} je izvezen u {1}.</value>
-  </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Neispravna ili ponovljena kategorija pretrage {0}.</value>
   </data>
@@ -1779,9 +1731,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
     <value>Registracija radnog prostora {0} nedostaje, ponavlja se ili je neispravna.</value>
   </data>
-  <data name="WorkspaceNoLongerKept" xml:space="preserve">
-    <value>Taj radni prostor više nije sačuvan.</value>
-  </data>
   <data name="WorkspaceCollisionQuestion" xml:space="preserve">
     <value>Radni prostor s nazivom {0}, ili istog identiteta, već je sačuvan. Zameniti ga ili zadržati oba pod numerisanim nazivom?</value>
   </data>
@@ -1790,9 +1739,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Zadrži oba</value>
-  </data>
-  <data name="NewWorkspaceName" xml:space="preserve">
-    <value>Moj radni prostor</value>
   </data>
   <data name="CompleteWhileTypingCommand" xml:space="preserve">
     <value>Dopunjavaj tokom kucanja</value>

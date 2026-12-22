@@ -634,4 +634,16 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Knjiga je izmenjena. Ponovo otvorite popis jezika za navigaciju.</value>
   </data>
+  <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
+    <value>Dijagnostiku izvora nije moguće otvoriti: {0}</value>
+  </data>
+  <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
+    <value>Dijagnostika izvora je zastarela; izaberite trenutnu grešku.</value>
+  </data>
+  <data name="SourceError" xml:space="preserve">
+    <value>{0} · {1} · greška izvora {2}:{3}</value>
+  </data>
+  <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
+    <value>Navigacija kroz izvor nije dostupna: {0}</value>
+  </data>
 </root>

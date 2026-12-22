@@ -1,4 +1,5 @@
 using System.Runtime.ExceptionServices;
+using Avalonia.Input;
 using Avalonia.Threading;
 
 namespace Vipl.BookProof.UI.Dialogs;
@@ -54,6 +55,11 @@ public class DialogView : ContentControl, IDisposable
 
     /// <summary>The host reports that the window that shows the view has opened.</summary>
     public void ReportOpened() => Opened?.Invoke( this, EventArgs.Empty );
+
+    /// <summary>The host reports a key that its window received, also one raised while no control of the view has focus.</summary>
+    public virtual void HandleKeyDown( KeyEventArgs e )
+    {
+    }
 
     /// <summary>Asks the host to close the dialog with <paramref name="result"/>.</summary>
     public void Close( object? result = null ) => CloseRequested?.Invoke( result );

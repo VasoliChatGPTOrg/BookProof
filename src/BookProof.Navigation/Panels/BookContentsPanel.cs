@@ -1,4 +1,3 @@
-using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -158,7 +157,7 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
     {
         _contentsSide = Session.BookFor( State.ActiveSide ) is not null ? State.ActiveSide : Session.Project.After is not null ? BookSide.Revision : BookSide.Original;
         var book = Session.BookFor( _contentsSide );
-        _contentsBook.Text = book is null ? ControlsText.NoBookSelected : book.Name.ToUpper( CultureInfo.CurrentUICulture );
+        _contentsBook.Text = book is null ? ControlsText.NoBookSelected : Capitals( book.Name );
         _contentsEntries = book is null ? [] : BookContents.Read( book, ContentsDocumentSource );
         // Headings stand in for a missing table of contents, and the panel says so.
         _contentsSource.IsVisible = book is not null && !BookContents.Listed( book );

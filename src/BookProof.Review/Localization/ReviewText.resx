@@ -614,4 +614,16 @@ Revision: {5}</value>
   <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
     <value>The comparison review report must use a different path from the original, revision, PDF, or project input.</value>
   </data>
+  <data name="ReviewReportComparisonChanged" xml:space="preserve">
+    <value>The comparison changed while choosing the destination; export the review report again.</value>
+  </data>
+  <data name="ReviewReportExported" xml:space="preserve">
+    <value>Review report exported: {0} differences ({1} unresolved, {2} reviewed, {3} skipped, {4} restored).</value>
+  </data>
+  <data name="SourceFilesDiffer" xml:space="preserve">
+    <value>{0} source files differ.</value>
+  </data>
+  <data name="TheSourcesAreIdentical" xml:space="preserve">
+    <value>The XHTML and CSS sources are identical.</value>
+  </data>
 </root>

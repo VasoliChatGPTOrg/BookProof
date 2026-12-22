@@ -11,37 +11,7 @@ public sealed partial class StudioWindow
 
     private void CancelSourceWork() => _sourceWork.Cancel();
 
-    private SourceNavigator Navigator => field ??= new( SourceSelectionHost );
-
-    private async Task NavigateSourceAsync( SourceAction action )
-    {
-        var context = Selections.CaptureCode();
-        using var operation = _sourceWork.Begin();
-        try
-        {
-            await Navigator.NavigateAsync( context, action, operation.Token );
-        }
-        catch ( OperationCanceledException )
-        {
-        }
-        catch ( Exception ex )
-        {
-            var failure = OperationFailure( ex, UiText.Source, UiText.SourceNavigationUnavailableMessage );
-            if ( !_closed && operation.IsCurrent && failure is not null )
-            {
-                GlobalStatus.Text = failure;
-            }
-        }
-    }
-
-    private void SelectSourceRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range )
-    {
-        CodeView.Tools.GetValueOrDefault( editor )?.Features.Reveal( range.Offset, range.Length );
-        editor.Select( range.Offset, range.Length );
-        editor.CaretOffset = range.Offset;
-        editor.TextArea.Focus();
-        Linked.RevealCodeCaret( buffer.Side, editor );
-    }
+    internal SourceNavigator Navigator => field ??= new( SourceSelectionHost, _sourceWork );
 
     private void AttachSourceNavigation( NativeCodeEditor editor, SourceBuffer buffer )
     {

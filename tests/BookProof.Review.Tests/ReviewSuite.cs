@@ -480,10 +480,9 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             session.Workspace.Mode = WorkMode.Compare;
             var initial = session.Workspace.UniformComparison;
             TaskCompletionSource<UniformComparison?> dialog = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            var router = Tools( decisions, () => view, edit: _ => dialog.Task, apply: settings =>
+            var router = Tools( new ToolsHost( decisions, session, view )
             {
-                session.Workspace.UniformComparison = settings;
-                return Task.CompletedTask;
+                Edit = _ => dialog.Task
             } );
             Assert.True( await router.ExecuteAsync( "uniform-typography" ) is null );
             var next = session.Workspace.UniformComparison;
@@ -508,74 +507,105 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
         } );
     }
 
-    // #646 and #471. Source comparisons need committed books, classification and export need current evidence.
+    // #646 and #471. Source comparisons need committed books, classification and export need current evidence. A report captured before
+    // the comparison changed is not written (#325). #581 moved that refusal and the report's result here from the window.
     [ Fact( DisplayName = "Comparison tools distinguish stale evidence, active writes and source-only comparisons" ) ]
     public async Task ValidatesComparisonTools()
     {
         await WithQueue( async ( decisions, session, view ) =>
         {
-            var writing = true;
-            var shown = 0;
-            var valid = () => false;
-            var router = Tools( decisions,
-                () => view,
-                busy: () => writing,
-                show: files =>
+            ToolsHost host = new( decisions, session, view )
             {
-                shown = files.Length;
-                return Task.CompletedTask;
-            },
-                export: ( report, current ) =>
-            {
-                Assert.True( report.Rows.Length == view.VisibleCount && current() );
-                valid = current;
-                return Task.CompletedTask;
-            } );
+                Writing = true
+            };
+            var router = Tools( host );
             Assert.Equal( "WaitForTheCurrentFileWriteToFinish", await router.ExecuteAsync( "review-report" ) );
-            writing = false;
-            Assert.True( await router.ExecuteAsync( "review-report" ) is null && valid() );
-            view = view with
-            {
-                IsCurrent = false
-            };
-            Assert.True( !valid() && await router.ExecuteAsync( "review-report" ) == "CompareBothBooksBeforeExportingTheReviewReport" );
+            host.Writing = false;
+            Assert.True( await router.ExecuteAsync( "review-report" ) is null && host.Log.Count == 0 );
+            Assert.Equal( [ ControlsText.Format( ReviewText.ReviewReportExported, view.VisibleCount, view.VisibleCount, 0, 0, 0 ) ], await ExportAsync( () => { } ) );
+            Assert.Equal( [ ReviewText.ReviewReportComparisonChanged ],
+                await ExportAsync( () => host.View = view with
+                {
+                    IsCurrent = false
+                } ) );
+            Assert.Equal( "CompareBothBooksBeforeExportingTheReviewReport", await router.ExecuteAsync( "review-report" ) );
             Assert.Equal( "ChangeTypesStale", await router.ExecuteAsync( "change-types" ) );
-            Assert.True( await router.ExecuteAsync( "source-diff" ) is null && shown == 2 );
-            view = view with
-            {
-                IsCurrent = true
-            };
-            session.MarkReviewed( view.Focus!, true );
-            Assert.False( valid() );
-            view = view with
+            Assert.True( await router.ExecuteAsync( "source-diff" ) is null );
+            Assert.Equal( [ ControlsText.Format( ReviewText.SourceFilesDiffer, 2 ), "2 sources" ], TakeShown( host.Log ) );
+            host.View = view;
+            Assert.Equal( [ ReviewText.ReviewReportComparisonChanged ], await ExportAsync( () => session.MarkReviewed( view.Focus!, true ) ) );
+            host.View = view with
             {
                 Comparison = null
             };
             Assert.Equal( "ChangeTypesUnavailable", await router.ExecuteAsync( "change-types" ) );
             await AssertDisposedCommandAsync( decisions, router, "source-diff", "OpenAnOriginalAndARevisionToCompareTheirSources" );
+            return;
+
+            async Task<string[]> ExportAsync( Action meanwhile )
+            {
+                host.Pick = () =>
+                {
+                    meanwhile();
+                    return "review.json";
+                };
+                Assert.True( await router.ExecuteAsync( "review-report" ) is null );
+                return TakeShown( host.Log );
+            }
         } );
     }
 
     private static Task<Book> QueueBook( string first, string last ) => ChapterBook( ( "a.xhtml", $"<p>Alpha {first} end.</p>" ), ( "b.xhtml", $"<p>Beta {last} end.</p>" ) );
 
-    private static CommandRegistry<ICommandDeclaration> Tools( ReviewSession decisions,
-        Func<ReviewQueue> current,
-        Func<UniformComparison, Task<UniformComparison?>>? edit = null,
-        Func<UniformComparison, Task>? apply = null,
-        Func<bool>? busy = null,
-        Func<ImmutableArray<SourceFileComparison>, Task>? show = null,
-        Func<ComparisonReviewReport, Func<bool>, Task>? export = null )
+    private static CommandRegistry<ICommandDeclaration> Tools( IComparisonToolsHost host )
     {
-        ComparisonTools commands = new( () => decisions, current, key => key );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-        commands.Register( router,
-            show ?? ( _ => throw new InvalidOperationException() ),
-            () => throw new InvalidOperationException(),
-            busy ?? ( () => false ),
-            export ?? ( ( _, _ ) => throw new InvalidOperationException() ),
-            edit ?? ( _ => throw new InvalidOperationException() ),
-            apply ?? ( _ => throw new InvalidOperationException() ) );
+        new ComparisonTools( host, key => key ).Register( router );
         return router;
+    }
+
+    // #646 and #581. The comparison commands ask the window for its queue, dialogs and files. The log keeps what it would show.
+    private sealed class ToolsHost( ReviewSession decisions, EditingSession session, ReviewQueue view ) : IComparisonToolsHost
+    {
+        public ReviewQueue View { get; set; } = view;
+
+        public Func<string?> Pick { get; set; } = () => null;
+
+        public Func<UniformComparison, Task<UniformComparison?>> Edit { get; init; } = _ => throw new InvalidOperationException();
+
+        public List<string> Log { get; } = [];
+
+        public ReviewSession Decisions => decisions;
+
+        public bool Writing { get; set; }
+
+        public ReviewQueue Queue() => View;
+
+        public Task ShowSourcesAsync( ImmutableArray<SourceFileComparison> files )
+        {
+            Report( files.Length + " sources" );
+            return Task.CompletedTask;
+        }
+
+        public Task ShowTypesAsync() => throw new InvalidOperationException();
+
+        public Task<string?> PickReportAsync() => Task.FromResult( Pick() );
+
+        public Task WriteReportAsync( ComparisonReviewReport report, string path, string written )
+        {
+            Report( written );
+            return Task.CompletedTask;
+        }
+
+        public Task<UniformComparison?> EditAsync( UniformComparison settings ) => Edit( settings );
+
+        public Task ApplyAsync( UniformComparison settings )
+        {
+            session.Workspace.UniformComparison = settings;
+            return Task.CompletedTask;
+        }
+
+        public void Report( string message ) => Log.Add( message );
     }
 
     private async Task WithQueue( Func<ReviewSession, EditingSession, ReviewQueue, Task> verify )

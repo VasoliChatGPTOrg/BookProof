@@ -18,23 +18,4 @@ public sealed partial class StudioWindow
     private double? UniformZoomFor( BookSide side, string path ) =>
         ActiveUniformComparison is { } uniform && State.ViewFor( side, path ).Editor != EditorView.Code && Session.BookFor( side )?.FindDocument( path ) is not null
             ? uniform.Zoom : null;
-
-    private async Task<UniformComparison?> EditUniformComparisonAsync( UniformComparison original )
-    {
-        var settings = await DialogViewWindow.ShowAsync<UniformComparison?>( this, new UniformComparisonDialog( original ) );
-        return _closed ? null : settings;
-    }
-
-    private async Task ChangeUniformComparisonAsync( UniformComparison settings )
-    {
-        if ( settings == State.UniformComparison )
-            return;
-        CaptureWorkspaceReading();
-        State.UniformComparison = settings;
-        if ( !settings.Enabled )
-        {
-            ResetUniformMatches();
-        }
-        await RefreshAfterDraftEditAsync();
-    }
 }

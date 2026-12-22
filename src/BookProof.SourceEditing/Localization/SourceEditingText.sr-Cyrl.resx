@@ -635,4 +635,16 @@
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Књига је измењена. Поново отворите попис језика за навигацију.</value>
   </data>
+  <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
+    <value>Дијагностику извора није могуће отворити: {0}</value>
+  </data>
+  <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
+    <value>Дијагностика извора је застарела; изаберите тренутну грешку.</value>
+  </data>
+  <data name="SourceError" xml:space="preserve">
+    <value>{0} · {1} · грешка извора {2}:{3}</value>
+  </data>
+  <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
+    <value>Навигација кроз извор није доступна: {0}</value>
+  </data>
 </root>

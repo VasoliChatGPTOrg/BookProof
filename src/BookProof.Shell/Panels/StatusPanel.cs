@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Status;
 
 namespace Vipl.BookProof.Shell.Panels;
 
@@ -32,7 +33,7 @@ public sealed class StatusPanel
     public TextBlock ValidationText { get; }
     public TextBlock ZoomLabel { get; }
 
-    public StatusPanel( INameScope names, StatusContributions contributions, bool preview, string validationPending, Control announcer, Control views, Control work )
+    public StatusPanel( INameScope names, StatusContributions contributions, string validationPending, Control announcer, Control views, WorkProgress work )
     {
         Root = new Grid
         {
@@ -40,7 +41,7 @@ public sealed class StatusPanel
             RowDefinitions = new( "Auto,Auto,Auto,Auto" ),
             Classes = { StudioClasses.Status }
         };
-        GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? ShellText.StaticPreviewStatus : ShellText.LocalProcessing, StudioClasses.Muted ) );
+        GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( ShellText.LocalProcessing, StudioClasses.Muted ) );
         ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( validationPending, StudioClasses.Muted ) );
         ValidationText.TextTrimming = TextTrimming.CharacterEllipsis;
         ValidationStatus = RegisterControl( names, "StudioValidationStatus", new Button
@@ -112,7 +113,7 @@ public sealed class StatusPanel
         AutomationProperties.SetName( localProcessing, ShellText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( Root,
-            Work = Row( [ work,
+            Work = Row( [ WorkIndicator.Create( names, work, message => GlobalStatus.Text = message ),
                 localProcessing,
                 Separator(),
                 .. CreateFields( StatusPosition.BeforePosition ),
@@ -163,7 +164,6 @@ public sealed class StatusPanel
         Classes = { StudioClasses.StatusSeparator }
     };
 
-    /// <summary>A button beside the zoom slider that moves it by one of the slider's own steps.</summary>
     /// <summary>Only a user gesture requests a new zoom. Projecting another pane's current value is silent.</summary>
     public void OnZoomChanged( Action changed ) => ZoomSlider.PropertyChanged += ( _, change ) =>
     {
@@ -187,6 +187,7 @@ public sealed class StatusPanel
         }
     }
 
+    /// <summary>A button beside the zoom slider that moves it by one of the slider's own steps.</summary>
     private Button ZoomStep( string icon, string title, int direction )
     {
         var button = new Button

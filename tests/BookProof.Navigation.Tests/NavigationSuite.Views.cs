@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.View.TestFixtures;
@@ -9,10 +11,10 @@ namespace Vipl.BookProof.Navigation.Tests;
 public sealed partial class NavigationSuite
 {
     // #684 and #667: the bounds check from GuiSuite.LanguageAndSource. Cancellation and editor focus stay in Studio.
-    [ Fact( DisplayName = "The source line dialog bounds the column to the selected line" ) ]
+    [ AvaloniaFact( DisplayName = "The source line dialog bounds the column to the selected line" ) ]
     public async Task BoundsSourceColumn()
     {
-        ViewTestHost.Start( new NavigationModule().CreateStyles );
+        Application.Current!.Styles.Add( new NavigationModule().CreateStyles() );
         // #649: The dialog must find its sizing resources even when Studio is absent.
         Assert.True( StudioLayout.Number( "SourceLineDialog.Width" ) > 0 );
         // #651 and #684. The module creates the view and passes the request to the supplied presenter.

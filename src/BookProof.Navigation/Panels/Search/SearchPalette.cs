@@ -99,7 +99,7 @@ public sealed class SearchPalette : DialogView
         return strip;
     }
 
-    public void HandleKeyDown( KeyEventArgs e )
+    public override void HandleKeyDown( KeyEventArgs e )
     {
         switch ( e )
         {
