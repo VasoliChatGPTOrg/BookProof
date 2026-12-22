@@ -213,7 +213,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
     private void ShowAutomationChange( AutomationPlan plan, int selected, string status )
     {
-        if ( host.IsClosed || !ReferenceEquals( Automation?.Plan, plan ) )
+        if ( host.Closed || !ReferenceEquals( Automation?.Plan, plan ) )
             return;
         _automationState?.Text = AutomationText.AutomationDryRunRequired;
         Refresh();

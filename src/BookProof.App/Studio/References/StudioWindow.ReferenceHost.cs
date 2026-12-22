@@ -7,15 +7,13 @@ public sealed partial class StudioWindow
     {
         public Window Owner => Window;
 
-        public string? Scan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window._scan.Identity;
+        public string? Scan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
 
         public CitationSourceRange? Selection( bool editable ) =>
             Window.ContentEdits.Unavailable( editable, UiText.Lookup ) is null ? CitationSelection.Read( Window.Selections.Peek() ) : null;
 
         public Task RunAtSelectionAsync( string command, Func<ICitationSelection, LatestOperation.Ticket, Task> workflow ) =>
             Window.ContentEdits.RunDialogAsync( command, ( context, work ) => workflow( new CitationSelection( Window.ContentEdits, context ), work ) );
-
-        public void UpdateCommands() => Window.UpdateContentCommands();
 
         public Task<string?> PickLibraryAsync( string title, string[] patterns ) => Window.PickLiveAsync( title, patterns );
 
@@ -27,7 +25,7 @@ public sealed partial class StudioWindow
         /// </summary>
         public async Task<ReferenceScan?> ReadScanAsync()
         {
-            await Window.PdfTextTask;
+            await Window.PdfPages.TextLayer.Pending;
             if ( Closed || Scan is not { } scan )
                 return null;
 
@@ -35,7 +33,7 @@ public sealed partial class StudioWindow
             var pdf = project.PdfContent;
             return new( scan,
                 project.PdfName ?? PdfEvidenceText.PDFSource,
-                Window.ScanText.Text,
+                Window.PdfPages.TextLayer.Text,
                 new( Window._runtime.ScanOcr,
                     ( page, ct ) => Task.Run( () => PdfRasterizer.PageImage( pdf, page, ScanOcrFallback.PageImageDpi ), ct ),
                     ScanOcrFallback.LanguagesFor( TextNormalization.BookLanguage( project.After?.Metadata ?? [] ) ) ),

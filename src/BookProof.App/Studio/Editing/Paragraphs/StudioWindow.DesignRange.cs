@@ -10,8 +10,6 @@ public sealed partial class StudioWindow
     {
         private DesignTyping Typing => field ??= new( this );
 
-        public SuppressionScope Restoring => Window._restoringLocations;
-
         public bool UsesCode => Selections.UsesCode;
 
         public void SelectParagraph( SourceBuffer buffer, int index ) => Window.SelectParagraph( buffer, index, preserveSelection: true );

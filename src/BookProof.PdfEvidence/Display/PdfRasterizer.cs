@@ -14,16 +14,22 @@ public static class PdfRasterizer
 {
     private const int LosslessPngQuality = 100;
 
+    /// <summary>PDF page sizes are in points, 72 to the inch.</summary>
+    private const double PdfPointsPerInch = 72;
+
     public static int PageCount( Stream pdf ) => Conversion.GetPageCount( pdf );
 
-    /// <summary>Each page's size in PDF points.</summary>
-    public static IReadOnlyList<Size> PageSizes( byte[] pdf ) =>
-        [ .. Conversion.GetPageSizes( pdf ).Select( size => new Size( size.Width, size.Height ) ) ];
+    /// <summary>Each page's size as a raster at <paramref name="dpi"/> shows it.</summary>
+    public static ImmutableArray<Size> PageSizes( ImmutableArray<byte> pdf, int dpi )
+    {
+        using var stream = Open( pdf );
+        return [ .. Conversion.GetPageSizes( stream ).Select( size => new Size( size.Width, size.Height ) * ( dpi / PdfPointsPerInch ) ) ];
+    }
 
-    /// <summary>One page, counted from zero, as a PNG image. PDFium reads the PDF's own bytes in place and never writes to them.</summary>
+    /// <summary>One page, counted from zero, as a PNG image.</summary>
     public static byte[] RenderPagePng( ImmutableArray<byte> pdf, int pageIndex, int dpi )
     {
-        using var stream = new MemoryStream( ImmutableCollectionsMarshal.AsArray( pdf ) ?? [], writable: false );
+        using var stream = Open( pdf );
         using var bitmap = Conversion.ToImage( stream, page: pageIndex, options: new RenderOptions( Dpi: dpi ) );
         using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, quality: LosslessPngQuality );
         return encoded.ToArray();
@@ -44,4 +50,7 @@ public static class PdfRasterizer
             return null;
         }
     }
+
+    /// <summary>PDFium reads the PDF's own bytes in place and never writes to them.</summary>
+    private static MemoryStream Open( ImmutableArray<byte> pdf ) => new( ImmutableCollectionsMarshal.AsArray( pdf ) ?? [], writable: false );
 }

@@ -686,7 +686,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             RunFind( studio, "error", 0 );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "PDF is not a text search target" ) );
             studio.Session.Project.After!.Resources[ "unreadable.css" ] = [ 0xff, 0xff ];
@@ -800,7 +800,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5 && studio.State.ViewFor( BookSide.Original, "original.html" ).Zoom == 1 );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
@@ -819,7 +819,7 @@ internal sealed partial class GuiSuite
                 $"PDF restore: zoom={studio.State.PdfView.Zoom}, y={viewport.Offset.Y}, savedY={studio.State.PdfView.ViewportY}, before={beforeY}/{beforeStored}, hidden={hiddenStored}, page={studio.Session.Project.PdfPage}/{page}, bookZoom={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom}" );
             var path = Path.Combine( TempDirectory, "view-continuity.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
-            studio.ActivatePdfSource();
+            studio.PdfPages.ActivatePdfSource();
             studio.ZoomSlider.Value = 50;
             Dispatcher.UIThread.RunJobs();
             Pump( studio.LoadProjectLiveAsync( path ) );

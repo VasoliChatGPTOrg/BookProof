@@ -76,7 +76,7 @@ public sealed partial class StudioWindow
     {
         Positions.Rebuild( captureLocations, _rendering, () => RebuildWorkspace( previous ) );
         PositionIndicator.Queue();
-        await FollowLivePdfAsync();
+        await PdfPages.FollowLivePdfAsync();
     }
 
     /// <summary>Rebuilds panes, changes, explorer, tabs, status and commands for the prepared comparison.</summary>
@@ -116,7 +116,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = State.Mode == WorkMode.Edit && !selectionLost
             ? after is null ? ShellText.LocalProcessing : ShellText.EditingEpubLocalProcessing
             : ComparisonSelection.Status( selectionLost, LiveComparison );
-        UpdateLivePdfControls();
+        PdfPages.UpdateLivePdfControls();
         UpdateFileCommands();
         Panes.AttachLiveBooks( before, after );
     }

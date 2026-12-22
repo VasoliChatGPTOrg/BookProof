@@ -7,16 +7,30 @@ using Avalonia.Media.Imaging;
 
 namespace Vipl.BookProof.PdfEvidence;
 
-/// <summary>Owns the single-page and continuous scan surfaces, page switches, raster publication and viewport state.</summary>
-public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
+/// <summary>
+/// Owns the scan of one workspace: its rendered pages and text, the single-page and continuous surfaces with the inspector and
+/// alignment panels, page switches, raster publication and viewport state.
+/// </summary>
+public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope names, PdfPageCache pages, PdfInputReader scans ) : IDisposable
 {
+    // Session: reset by Clear.
+    private readonly LatestOperation _pdfDisplayOperation = new();
+    private readonly WorkerSlots _displayGate = new( 1 );
+    private readonly SuppressionScope _restoring = new();
+    private bool _retired;
+
     private EditingSession Session => host.Session;
 
     private WorkspaceState State => Session.Workspace;
 
-    private LivePdfScan Scan => host.Scan;
+    /// <summary>What the loaded scan is, its displayed page and that page's raster.</summary>
+    public LivePdfScan Scan { get; } = new();
 
-    private PdfPageCache PdfRenderer => host.PdfRenderer;
+    /// <summary>Renders the scan's pages and keeps the latest ones; a successor window continues with the same cache.</summary>
+    public PdfPageCache Renderer { get; set; } = pages;
+
+    /// <summary>The scan's text; once it is read, the next synchronization maps the scan's pages to the books by it.</summary>
+    public ScanTextLayer TextLayer => field ??= new( pdf => !host.Closed && pdf == Session.Project.PdfContent, host.ScanTextRead, ( exception, message ) => ReportFailure( exception, message ) );
 
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;
@@ -24,9 +38,9 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
 
-    public Image? DisplayedImage { get; private set; }
+    private Image? DisplayedImage { get; set; }
 
-    public TextBlock? ZoomLabel { get; private set; }
+    private TextBlock? ZoomLabel { get; set; }
 
     /// <summary>The scan's pages in one scrolling column, while the PDF view is continuous.</summary>
     public PdfContinuousView? Continuous { get; private set; }
@@ -47,14 +61,20 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         Continuous?.Dispose();
         Continuous = null;
         Detach();
+        TextLayer.Dispose();
+        _pdfDisplayOperation.Dispose();
+        _displayGate.Dispose();
+        Scan.Dispose();
     }
+
+    private void ReportFailure( Exception failure, string? message = null ) => host.ReportFailure( failure, PdfEvidenceText.PDFSource, message );
 
     public Control LivePdfPane()
     {
         if ( Session.Project.PdfContent.IsDefault )
         {
             return host.EmptyPane( PdfEvidenceText.NoPDFLoaded2,
-                PdfEvidenceText.OpenTheOriginalScannedPDFToCompareAllThree, host.Cmd( "open-pdf", host.OpenTitle, "pdf-source" ) );
+                PdfEvidenceText.OpenTheOriginalScannedPDFToCompareAllThree, host.Command( "open-pdf", PdfEvidenceText.OpenPDF, "pdf-source" ) );
         }
 
         var grid = new Grid
@@ -62,11 +82,11 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             RowDefinitions = new( "Auto,*" )
         };
         grid.Children.Add( LivePdfToolbar() );
-        var continuous = State.PdfView.Continuous && Scan.PageCount > 0 && Scan.PageSizes.Count == Scan.PageCount;
+        var continuous = State.PdfView.Continuous && Scan.PageCount > 0;
         Place( grid, continuous ? LivePdfContinuous() : LivePdfViewport( LivePdfImage() ), 1 );
         Place( grid, LivePdfRenderStatus(), 1 );
         UpdatePdfRenderStatus();
-        var pane = host.ScanPane( Session.Project.PdfName ?? host.PdfTitle, grid );
+        var pane = host.ScanPane( Session.Project.PdfName, grid );
         ActivateOnPdfInput( pane );
         return pane;
     }
@@ -98,21 +118,29 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         ZoomLabel = Text( ControlsText.FitWidth, StudioClasses.Muted );
         foreach ( var control in new Control[]
         {
-            host.PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
+            PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
             _livePdfPageInput,
             Text( ControlsText.Format( PdfEvidenceText.PdfPageCount, Scan.PageCount ), StudioClasses.Muted ),
-            host.PdfIconButton( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
-            host.PdfIconButton( "pdf-fit", ControlsText.FitWidth, "fit-width" ),
-            host.PdfIconButton( "pdf-fit-page", PdfEvidenceText.FitPDFPage, "pages" ),
-            host.PdfIconButton( "pdf-continuous", PdfEvidenceText.ContinuousPdfView, "continuous" ),
-            host.PdfIconButton( "pdf-zoom-out", PdfEvidenceText.ZoomOutPDF, "zoom-out" ),
-            host.PdfIconButton( "pdf-zoom-in", PdfEvidenceText.ZoomInPDF, "zoom-in" ),
+            PdfIconButton( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
+            PdfIconButton( "pdf-fit", ControlsText.FitWidth, "fit-width" ),
+            PdfIconButton( "pdf-fit-page", PdfEvidenceText.FitPDFPage, "pages" ),
+            PdfIconButton( "pdf-continuous", PdfEvidenceText.ContinuousPdfView, "continuous" ),
+            PdfIconButton( "pdf-zoom-out", PdfEvidenceText.ZoomOutPDF, "zoom-out" ),
+            PdfIconButton( "pdf-zoom-in", PdfEvidenceText.ZoomInPDF, "zoom-in" ),
             ZoomLabel
         } )
         {
             toolbar.Children.Add( control );
         }
         return toolbar;
+    }
+
+    private Button PdfIconButton( string id, string label, string icon )
+    {
+        var button = host.Command( id, label, icon );
+        button.Content = Glyph( icon );
+        button.Classes.Add( StudioClasses.PdfIconCommand );
+        return button;
     }
 
     /// <summary>The page raster with its reference-rectangle and night-color context menu.</summary>
@@ -135,10 +163,10 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             ( "pdf-clear-region", PdfEvidenceText.ClearReferenceRectangle )
         } )
         {
-            regionMenu.Items.Add( host.PdfMenuItem( id, label ) );
+            regionMenu.Items.Add( host.CommandItem( id, label ) );
         }
         regionMenu.Items.Add( new Separator() );
-        regionMenu.Items.Add( host.PdfMenuItem( "pdf-night-colors", PdfEvidenceText.PdfNightColors, true ) );
+        regionMenu.Items.Add( host.CommandItem( "pdf-night-colors", PdfEvidenceText.PdfNightColors, true ) );
         image.ContextMenu = regionMenu;
         DisplayedImage = image;
         UpdatePdfReferenceRegion();
@@ -167,7 +195,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         {
             TextWrapping = TextWrapping.Wrap
         };
-        _livePdfRetry = host.Cmd( "pdf-retry", PdfEvidenceText.RetryPage, "redo" );
+        _livePdfRetry = host.Command( "pdf-retry", PdfEvidenceText.RetryPage, "redo" );
         _livePdfRetry.HorizontalAlignment = HorizontalAlignment.Left;
         return new StackPanel
         {
@@ -184,18 +212,18 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         pane.AddHandler( InputElement.PointerPressedEvent, ( _, _ ) =>
         {
             host.CancelChangeNavigation();
-            host.ActivatePdfSource();
+            ActivatePdfSource();
         }, RoutingStrategies.Bubble, true );
         pane.AddHandler( InputElement.PointerWheelChangedEvent, ( _, _ ) =>
         {
             host.CancelChangeNavigation();
-            host.ActivatePdfSource();
+            ActivatePdfSource();
         }, RoutingStrategies.Tunnel, true );
         pane.GotFocus += ( _, _ ) =>
         {
-            if ( host is { Rendering: false, RestoringLocations: false, Synchronizing: false } )
+            if ( host is { Rendering: false, Restoring.Suppressed: false, Synchronizing: false } )
             {
-                host.ActivatePdfSource();
+                ActivatePdfSource();
             }
         };
     }
@@ -216,15 +244,15 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             return;
         }
 
-        using var display = host.DisplayOperation.Begin();
-        using var report = host.BeginRender( host.DisplayOperation.Cancel );
+        using var display = _pdfDisplayOperation.Begin();
+        using var report = host.BeginRender( _pdfDisplayOperation.Cancel );
         var night = State.PdfView.NightColors;
         MoveLivePdfToPage( page );
         Scan.BeginRender();
         UpdatePdfRenderStatus();
         try
         {
-            var png = await PdfRenderer.GetAsync( page );
+            var png = await Renderer.GetAsync( page );
             if ( !Current() )
                 return;
             var image = await CreatePdfDisplayBitmapAsync( png, night, Current, display.Token );
@@ -251,7 +279,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
 
         return;
 
-        bool Current() => display.IsCurrent && !host.Retired && bytes == Session.Project.PdfContent;
+        bool Current() => display.IsCurrent && !_retired && bytes == Session.Project.PdfContent;
     }
 
     /// <summary>A different page starts at its top-left corner.</summary>
@@ -267,7 +295,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
     /// <summary>Prepares one display bitmap at a time; returns null when the render became stale while it waited.</summary>
     private async Task<Bitmap?> CreatePdfDisplayBitmapAsync( byte[] png, bool night, Func<bool> current, CancellationToken ct )
     {
-        using var slot = await host.DisplayGate.EnterAsync( ct );
+        using var slot = await _displayGate.EnterAsync( ct );
         if ( !current() )
             return null;
         return await Task.Run( () => PdfDisplayBitmap.Create( png, night ), ct );
@@ -276,7 +304,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
     /// <summary>Swaps the displayed scan, releases the previous raster and restores the PDF reading position on the new page.</summary>
     private void ShowLivePdfPage( int page, Bitmap image )
     {
-        using ( host.RestoringPdf.Enter() )
+        using ( _restoring.Enter() )
         {
             var old = Scan.Show( page, image );
             DisplayedImage?.Source = image;
@@ -296,7 +324,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         }
         host.QueuePositionStatus();
         host.UpdateSelectedChangeDetails();
-        if ( host.PdfFocused )
+        if ( State.PdfFocused )
         {
             host.UpdateDocumentStatus();
         }
@@ -316,7 +344,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
     }
 
-    public void ApplyLivePdfZoom()
+    private void ApplyLivePdfZoom()
     {
         if ( Continuous is { } continuous )
         {
@@ -339,7 +367,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         host.UpdateZoomStatus();
     }
 
-    public Task MoveLivePdfAsync( int delta ) =>
+    private Task MoveLivePdfAsync( int delta ) =>
         SetLivePdfPageAsync( Session.Project.PdfPage + delta, State is { ThreeWay: true, Mode: WorkMode.Compare } );
 
     public async Task SetLivePdfPageAsync( int requested, bool synchronize )
@@ -362,7 +390,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         }
         catch ( Exception error )
         {
-            host.ReportFailure( error );
+            ReportFailure( error );
         }
     }
 
@@ -373,7 +401,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         RestorePdfReading();
     }
 
-    public void SetManualPdfZoom( double zoom )
+    private void SetManualPdfZoom( double zoom )
     {
         var view = State.PdfView;
         view.FitWidth = view.FitPage = false;
@@ -385,7 +413,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
     {
         if ( Continuous is { } continuous )
         {
-            if ( host is { Rendering: false, RestoringLocations: false, RestoringPdf.Suppressed: false } )
+            if ( host is { Rendering: false, Restoring.Suppressed: false } && !_restoring.Suppressed )
             {
                 CaptureContinuousPdfReading( continuous );
             }
@@ -393,7 +421,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             return;
         }
 
-        if ( host.Rendering || host.RestoringLocations || host.RestoringPdf.Suppressed || Scan.Rendering || Scan.RenderError is not null || _livePdfViewport is null || DisplayedImage is null || !double.IsFinite( DisplayedImage.Width ) || !double.IsFinite( DisplayedImage.Height ) || DisplayedImage.Width <= 0 || DisplayedImage.Height <= 0 )
+        if ( host.Rendering || host.Restoring.Suppressed || _restoring.Suppressed || Scan.Rendering || Scan.RenderError is not null || _livePdfViewport is null || DisplayedImage is null || !double.IsFinite( DisplayedImage.Width ) || !double.IsFinite( DisplayedImage.Height ) || DisplayedImage.Width <= 0 || DisplayedImage.Height <= 0 )
             return;
         var view = State.PdfView;
         view.Page = Session.Project.PdfPage;

@@ -11,9 +11,12 @@
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PdfEvidence" ProjectPath="../../src/BookProof.PdfEvidence/BookProof.PdfEvidence.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
     <!-- The module compiles against SkiaSharpApiVersion and a head brings the native library. For its own tests this project is
-         the head: PDFtoImage alone would bring an earlier Linux library, which that SkiaSharp refuses to load, so no page
-         could be rendered here (#686, text rectangles held against the rendered page). -->
+         the head: PDFtoImage and Avalonia.Skia would each bring an earlier Linux library, which that SkiaSharp refuses to load,
+         so no page could be rendered or shown here (#686, text rectangles held against the rendered page; #581, the scan's view). -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpApiVersion)" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(SkiaSharpApiVersion)" />
   </ItemGroup>
 </Project>

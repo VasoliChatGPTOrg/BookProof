@@ -33,7 +33,7 @@ public interface IEpubStructureHost<TOwner>
 
     Task OpenAsync( DocumentLocation location );
 
-    Task RefreshAsync();
+    Task RefreshAfterStructureChangeAsync();
 
     /// <summary>Prepares an imported or existing cover. Apply it only after rechecking the captured session and version.</summary>
     Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice );

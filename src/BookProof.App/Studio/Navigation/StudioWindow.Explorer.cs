@@ -12,10 +12,6 @@ public sealed partial class StudioWindow
 
     private sealed class BookNavigationHost( StudioWindow window ) : FeatureHost( window ), IBookNavigationHost
     {
-        public bool IsClosed => Window._closed;
-
-        public bool IsRendering => Window._rendering.Suppressed;
-
         public T Named<T>( string name, T control ) where T : Control => Window.Named( name, control );
 
         public Task OpenAsync( object target ) => Window.OpenExplorerLocationAsync( target );

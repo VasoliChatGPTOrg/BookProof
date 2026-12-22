@@ -700,17 +700,6 @@ internal sealed partial class GuiSuite : IDisposable
         return encoded.ToArray();
     }
 
-    private static byte[] PdfColorPng()
-    {
-        using var bitmap = new SKBitmap( 4, 1 );
-        bitmap.SetPixel( 0, 0, SKColors.Black );
-        bitmap.SetPixel( 1, 0, SKColors.White );
-        bitmap.SetPixel( 2, 0, SKColors.Red );
-        bitmap.SetPixel( 3, 0, new SKColor( 100, 120, 140 ) );
-        using var data = bitmap.Encode( SKEncodedImageFormat.Png, 100 );
-        return data.ToArray();
-    }
-
     private static SKColor PdfPixel( Bitmap bitmap, int x )
     {
         using var stream = new MemoryStream();

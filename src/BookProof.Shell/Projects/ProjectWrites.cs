@@ -15,7 +15,7 @@ public interface IProjectWriteHost
 
     void CaptureReading();
 
-    Task RefreshAsync();
+    Task RefreshAfterStructureChangeAsync();
 
     Task SaveAsync( ReviewProject project, string path );
 
@@ -53,7 +53,7 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
                 validateDestination( book, protectedPaths );
                 await session.ApplyDraftsAsync();
                 book = session.Project.After!;
-                await host.RefreshAsync();
+                await host.RefreshAfterStructureChangeAsync();
                 var check = host.Validation;
                 if ( check.Failure is not null )
                 {
@@ -118,7 +118,7 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
 
                 if ( host.Closed )
                     return;
-                await host.RefreshAsync();
+                await host.RefreshAfterStructureChangeAsync();
                 if ( !host.Closed && ReferenceEquals( host.Session, session ) )
                 {
                     host.ReportSave( current );
@@ -145,7 +145,7 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
             state.RecordFailure( kind, error.Message );
             if ( kind == FileWrite.Project )
             {
-                await host.RefreshAsync();
+                await host.RefreshAfterStructureChangeAsync();
             }
             var message = kind switch
             {

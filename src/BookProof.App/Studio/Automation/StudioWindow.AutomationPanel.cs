@@ -18,8 +18,6 @@ public sealed partial class StudioWindow
 
         public EditingSession Editing => Window.Session;
 
-        public bool IsClosed => Window._closed;
-
         public void UpdateCommands() => Window.UpdateAutomationCommands();
 
         public string? RevisionUnavailable() => Window.RevisionUnavailable();

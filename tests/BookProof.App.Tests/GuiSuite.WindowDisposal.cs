@@ -17,7 +17,7 @@ internal sealed partial class GuiSuite
             for ( var round = 0; round < RepeatedWindowCloses; round ++ )
             {
                 var studio = StartupDemo();
-                Check( studio.LivePdfCount > 0, "The demo did not load its PDF scan." );
+                Check( studio.PdfPages.Scan.PageCount > 0, "The demo did not load its PDF scan." );
                 _ = studio.ExecuteAsync( "sync-pdf-revision" );
                 _ = studio.ExecuteAsync( "pdf-next" );
                 studio.CloseTestSession();

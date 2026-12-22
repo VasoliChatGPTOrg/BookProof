@@ -59,7 +59,7 @@ internal sealed partial class GuiSuite
             SelectChange( list, change );
             Execute( studio, "reviewed" );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() is { } proof && proof.Page == studio.Session.Project.PdfPage,
+            Check( studio.PdfPages.CurrentPdfVerification() is { } proof && proof.Page == studio.Session.Project.PdfPage,
                 $"The change at {position:P0} was not verified against the shown scan page: {studio.GlobalStatus.Text}" );
 
             reviewed.Add( change.Fingerprint );

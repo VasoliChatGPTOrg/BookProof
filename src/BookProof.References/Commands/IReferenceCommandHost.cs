@@ -15,7 +15,7 @@ public interface IReferenceCommandHost<out TOwner>
     /// </summary>
     CitationSourceRange? Selection( bool editable );
 
-    void UpdateCommands();
+    void UpdateContentCommands();
 
     void Report( string message );
 }

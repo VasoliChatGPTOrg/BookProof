@@ -260,7 +260,7 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             var bytes = SampleBytes( "source.pdf" );
             var calls = 0;
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) =>
+            studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) =>
                     {
                         Interlocked.Increment( ref calls );
                         return PdfPng( 80 + page );
@@ -270,7 +270,7 @@ internal sealed partial class GuiSuite
             editor.Select( 15, 5 );
             editor.CaretOffset = 20;
             var raster = preview.Source;
-            Check( raster is not null && status.Text!.Contains( "PDF page 1 of " + studio.LivePdfCount ) && calls == 1 );
+            Check( raster is not null && status.Text!.Contains( "PDF page 1 of " + studio.PdfPages.Scan.PageCount ) && calls == 1 );
             var version = studio.Session.ChangeVersion;
             expander.IsExpanded = false;
             Check( preview.Source is null );
@@ -309,7 +309,7 @@ internal sealed partial class GuiSuite
             var release = new ManualResetEventSlim();
             var started = new ManualResetEventSlim();
             var block = true;
-            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf,
+            studio.PdfPages.Renderer = new PdfPageCache( studio.Options.Pdf,
                 ( _, page ) =>
                     {
                         if ( page != 2 || !block )
@@ -345,27 +345,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
         } );
-        Test( "PDF night display transforms a copy while original raster colors dimensions and cache input remain intact",
-            () =>
-        {
-            var png = PdfColorPng();
-            var copy = png.ToArray();
-            using var original = PdfDisplayBitmap.Create( png, false );
-            using var night = PdfDisplayBitmap.Create( png, true );
-            Check( original.PixelSize == night.PixelSize && night.PixelSize == new PixelSize( 4, 1 ) && png.SequenceEqual( copy ) );
-            Check( PdfPixel( original, 0 ) == SKColors.Black && PdfPixel( original, 1 ) == SKColors.White );
-            var paper = PdfPixel( night, 1 );
-            var ink = PdfPixel( night, 0 );
-            Check( Math.Abs( paper.Red - 27 ) <= 1 && Math.Abs( paper.Green - 36 ) <= 1 && Math.Abs( paper.Blue - 43 ) <= 1,
-                $"Night paper was {paper}" );
-            Check( Math.Abs( ink.Red - 217 ) <= 1 && Math.Abs( ink.Green - 227 ) <= 1 && Math.Abs( ink.Blue - 234 ) <= 1,
-                $"Night ink was {ink}" );
-            using var restored = PdfDisplayBitmap.Create( png, false );
-            for ( var x = 0; x < 4; x ++ )
-            {
-                Check( PdfPixel( restored, x ) == PdfPixel( original, x ) );
-            }
-        } );
         // Introduced by fd684144 "Add independent display-only PDF night colors without altering scans" (no issue
         // cited): PDF night colors stay independent of the app and paper themes, keep drafts and reopen with the
         // project. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp
@@ -378,14 +357,14 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );
             var calls = 0;
-            var png = PdfColorPng();
-            studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( studio.Options.Pdf, ( _, _ ) =>
+            var png = PdfPng( 4 );
+            studio.PdfPages.Renderer.Dispose();
+            studio.PdfPages.Renderer = new( studio.Options.Pdf, ( _, _ ) =>
                     {
                         Interlocked.Increment( ref calls );
                         return png;
                     } );
-            studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
+            studio.PdfPages.Renderer.Bind( studio.Session.Project.PdfContent );
             Execute( studio, "pdf-retry" );
             var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             var original = image.Source;
@@ -400,11 +379,11 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             source.TextArea.Focus();
             var page = studio.Session.Project.PdfPage;
-            var cached = studio.PdfRenderer.CachedBytes;
+            var cached = studio.PdfPages.Renderer.CachedBytes;
             var zoom = studio.State.PdfView.Zoom;
             var command = studio.ExecuteAsync( "pdf-night-colors" );
             Pump( command );
-            Check( studio.State.PdfView.NightColors && calls == 1 && studio.PdfRenderer.CachedBytes == cached && studio.Session.Project.PdfPage == page && studio.State.PdfView.Zoom == zoom );
+            Check( studio.State.PdfView.NightColors && calls == 1 && studio.PdfPages.Renderer.CachedBytes == cached && studio.Session.Project.PdfPage == page && studio.State.PdfView.Zoom == zoom );
             Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.IsKeyboardFocusWithin && buffer.Draft == draft && Preserved( book, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             Check( PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 && AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var item = studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single();
@@ -433,46 +412,6 @@ internal sealed partial class GuiSuite
             Check( !studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
         } );
-        Test( "PDF night display cannot be replaced by a late original-color page request",
-            () =>
-        {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.Session.ShowPdfPage( 1 );
-            using var gate = new ManualResetEventSlim();
-            var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( studio.Options.Pdf,
-                ( _, page ) =>
-                    {
-                        if ( page != 2 )
-                        {
-                            return PdfColorPng();
-                        }
-
-                        entered.TrySetResult();
-                        gate.Wait();
-                        return PdfColorPng();
-                    } );
-            studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
-            Execute( studio, "pdf-retry" );
-            var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
-            input.Value = 2;
-            Dispatcher.UIThread.RunJobs();
-            var old = studio.PdfRenderTask;
-            Pump( entered.Task );
-            var night = studio.ExecuteAsync( "pdf-night-colors" );
-            input.Value = 1;
-            Dispatcher.UIThread.RunJobs();
-            Pump( studio.PdfRenderTask );
-            var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
-            Check( studio.State.PdfView.NightColors && PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 );
-            gate.Set();
-            Pump( old );
-            Pump( night );
-            Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.NightColors && PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 );
-        } );
-
         // The themed brand mark of 437b68eb. #503 (TD-56: no local function hides a suite member): the contrast checks call
         // the suite's WCAG 2 helper instead of the identical local copy that hid it, so the 4.5 and 3 thresholds are unchanged.
         Test( "Brand logo uses an independent vector asset with live themed contrast at compact sizes",

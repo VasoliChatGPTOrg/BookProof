@@ -39,7 +39,7 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
             return;
         }
 
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = ControlsText.Format( EpubStructureText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) );
     }
 
@@ -77,7 +77,7 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
             return;
         }
 
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = ControlsText.Format( EpubStructureText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
     }
 
@@ -124,7 +124,7 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
             return;
         }
 
-        await host.RefreshAsync();
+        await host.RefreshAfterStructureChangeAsync();
         host.Status = EpubStructureText.MetadataChanged;
     }
 }

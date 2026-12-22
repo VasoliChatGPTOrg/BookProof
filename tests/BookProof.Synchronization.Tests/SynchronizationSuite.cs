@@ -31,7 +31,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         coordinator.BookMoved( BookSide.Revision, false, false, false );
         Assert.Equal( BookSide.Revision, view.Ended );
         coordinator.PdfMoved();
-        Assert.Equal( SyncPanes.Pdf, view.Active );
+        Assert.Equal( SyncPanes.Pdf, view.ActiveSyncPane );
         Assert.Equal( 4, view.Cancellations );
         Assert.Same( pending, coordinator.Completion );
         coordinator.Reset();
@@ -294,7 +294,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
 
         public NavigationMapCache CreateMaps() => new( () => Session, () => null, () => false );
 
-        public SyncPanes Active { get; private set; } = SyncPanes.Revision;
+        public SyncPanes ActiveSyncPane { get; private set; } = SyncPanes.Revision;
 
         public SyncPanes Visible => SyncPanes.Books;
 
@@ -312,7 +312,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
 
         public void EndReveal( BookSide side ) => Ended = side;
 
-        public void ActivatePdfSource() => Active = SyncPanes.Pdf;
+        public void ActivatePdfSource() => ActiveSyncPane = SyncPanes.Pdf;
 
         public string? Unavailable() => Reason;
 

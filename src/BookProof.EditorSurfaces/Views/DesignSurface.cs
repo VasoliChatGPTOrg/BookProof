@@ -246,7 +246,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
     }
 
     private bool CanRememberDesignSelection( RenderedDesignDocument document, int block, Control control ) =>
-        document.IsCurrent && document.OwnsControl( block, control ) && host is { Rendering: false, RestoringLocations: false };
+        document.IsCurrent && document.OwnsControl( block, control ) && host is { Rendering: false, Restoring.Suppressed: false };
 
     private void ActivateDesignParagraph( SourceBuffer buffer, int blockIndex )
     {
@@ -260,7 +260,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var buffer = document.Buffer;
         display.GotFocus += ( _, _ ) =>
         {
-            if ( document.IsOpen && document.OwnsControl( blockIndex, display ) && host is { Rendering: false, RestoringLocations: false } )
+            if ( document.IsOpen && document.OwnsControl( blockIndex, display ) && host is { Rendering: false, Restoring.Suppressed: false } )
             {
                 ActivateDesignParagraph( buffer, blockIndex );
             }

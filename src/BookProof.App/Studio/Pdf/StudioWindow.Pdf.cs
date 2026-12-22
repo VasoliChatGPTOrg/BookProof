@@ -2,14 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly LivePdfScan _scan = new();
-
-    internal PdfPageCache PdfRenderer { get; set; }
-
-    // Session: reset by ClearLivePdfData.
-    private readonly LatestOperation _pdfDisplayOperation = new();
-    private bool _pdfRetired;
-    private readonly SuppressionScope _restoringPdf = new();
+    internal PdfPagePresenter PdfPages => field ??= _owned.Add( new PdfPagePresenter( new PdfPageHost( this ), _names, _runtime.Pdf, _files.Scans ) );
 
     private bool PdfFocused
     {
@@ -17,143 +10,92 @@ public sealed partial class StudioWindow
         set => State.PdfFocused = value;
     }
 
-    internal int LivePdfCount => _scan.PageCount;
-
-    internal Task LoadLivePdfAsync( byte[] bytes, string name, bool markDirty = true, string? sourcePath = null )
-        => LoadLivePdfContentAsync( [ .. bytes ], name, markDirty: markDirty, sourcePath: sourcePath );
-
-    private async Task LoadLivePdfContentAsync( ImmutableArray<byte> bytes, string name, bool preserveMapping = false, bool markDirty = true, string? sourcePath = null, PdfSourceInfo? prepared = null )
-    {
-        if ( FileWriteInProgress )
-        {
-            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
-        }
-
-        var ( count, identity ) = prepared ?? await _files.Scans.PrepareAsync( bytes, CancellationToken.None );
-        var pageSizes = await Task.Run( () => PdfPages.PdfPageSizes( bytes ) );
-        if ( _pdfRetired )
-            return;
-        var replaced = !Session.Project.PdfContent.IsDefault && !preserveMapping;
-        if ( !preserveMapping )
-        {
-            CaptureWorkspaceReading();
-        }
-
-        _pdfDisplayOperation.Cancel();
-        PdfRenderer.Bind( bytes );
-        _scan.Bind( count, identity, sourcePath, pageSizes );
-        if ( !preserveMapping )
-        {
-            State.PdfView = new();
-        }
-
-        Session.ReplacePdf( bytes, name, count, preserveMapping, markDirty );
-        // The read keeps its text layer only for the scan the session holds, and a short read can finish before its
-        // continuation is awaited, so it starts once the session holds these bytes.
-        ScanText.ReadPdfText( bytes );
-
-        using ( _restoringPdf.Enter() )
-        {
-            await RenderLivePdfAsync();
-            if ( !_pdfRetired && bytes == Session.Project.PdfContent )
-            {
-                await RefreshAfterDraftEditAsync();
-            }
-        }
-        if ( replaced )
-        {
-            GlobalStatus.Text = UiText.PDFReplacedCalibrationResetForTheNewScan;
-        }
-    }
-
-    private Button PdfIconButton( string id, string label, string icon ) => IconCommand( id, label, icon, StudioClasses.PdfIconCommand );
-
-    internal void ActivatePdfSource()
-    {
-        // The reader takes the scan over from a synchronization that is still moving it.
-        if ( PdfPages.Continuous is { } continuous )
-        {
-            _syncScroll.Stop( continuous.Viewport );
-        }
-
-        if ( !PdfFocused )
-        {
-            CancelSynchronization();
-        }
-
-        PdfFocused = true;
-        UpdateDocumentStatus();
-        UpdateEditorContext();
-        UpdateStyleInspector();
-    }
-
-    private void UpdateLivePdfControls() => PdfPages.UpdateLivePdfControls();
-
-    internal Task FollowLivePdfAsync( bool allowNavigation = true ) => PdfPages.FollowLivePdfAsync( allowNavigation );
-
-    private async Task<bool> ConfirmPdfRemovalAsync( string? name ) =>
-        await Choices.RemoveSourceAsync( this, name ?? UiText.PDF, UiText.RemovePdfConsequence ) == ConfirmationChoice.Discard && !_closed;
-
-    private async Task RefreshRemovedPdfAsync()
-    {
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.PdfSourceRemoved;
-    }
-
-    private void ClearLivePdfData()
-    {
-        _scan.Clear();
-        ScanText.ForgetPdfText();
-        _pdfDisplayOperation.Cancel();
-        PdfRenderer.Bind( default );
-        PdfPages.DisplayedImage?.Source = null;
-
-        _pdfInspection.Image.Source = null;
-
-        _scan.ReleaseRaster();
-        PdfPages.UpdatePdfInspector();
-    }
-
-    private void DisposeLivePdf()
-    {
-        _pdfRetired = true;
-        _pdfDisplayOperation.Cancel();
-        PdfPages.DisplayedImage?.Source = null;
-
-        _pdfInspection.Image.Source = null;
-
-        _scan.ReleaseRaster();
-        // A successor window renders the same PDF through the shared page cache and releases it when it closes.
-        if ( !_handedOver )
-        {
-            PdfRenderer.Dispose();
-        }
-    }
-
     private PdfEvidenceSession? ScanSession => SessionParticipants?.Find<PdfEvidenceSession>();
 
-    private void RegisterPdfCommands()
-    {
-        PdfCommands commands = new( () => ScanSession, () => FileWriteInProgress, UiText.Lookup );
-        commands.Register( _commandRouter,
-            new( PdfPages.MoveLivePdfAsync, PdfPages.ApplyLivePdfZoom, zoomIn => PdfPages.SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, zoomIn ) ),
-                RenderLivePdfAsync, PdfPages.TogglePdfNightColorsAsync, PdfPages.TogglePdfContinuousAsync ),
-            new( PdfPages.SelectedLiveSourceMarker, () => PdfPages.SelectedAnchor, () => PdfPages.SelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
-            new( ConfirmPdfRemovalAsync, ClearLivePdfData, RefreshRemovedPdfAsync ),
-            new( PdfPages.PdfPageReady,
-                () => _liveChange is not null,
-                () => CurrentPdfVerification() is not null,
-                () => PdfPages.VerificationContext( Session.Project.PdfPage ) is not null,
-                PdfPages.EditPdfRegionAsync,
-                PdfPages.VerifySelectedChange ) );
-    }
-
-    /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>
-    private Task ShowChangedMappingAsync()
-    {
-        SaveLabel.Text = ShellText.Unsaved;
-        return FollowLivePdfAsync();
-    }
-
     private string? PdfUnavailable() => PdfCommands.Unavailable( ScanSession, UiText.Lookup );
+
+    /// <summary>
+    /// Attaches the scan's input and makes its latest page render and the read of its text layer part of the idle wait
+    /// (TD-87, #640): a finished text read retires the navigation map and queues the position status, so work that follows
+    /// a scan load must not overlap it.
+    /// </summary>
+    private void AttachPdfActions()
+    {
+        var tabs = _document.Tools;
+        tabs.SelectionChanged += ( _, e ) =>
+        {
+            if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( WorkspaceDockingState.PdfAlignmentPane ) )
+            {
+                EnsurePdfAlignmentSpace();
+            }
+        };
+        Activity.WaitWhenIdle( () => PdfPages.PdfRenderTask );
+        Activity.WaitWhenIdle( () => PdfPages.TextLayer.Pending );
+        PdfPages.Attach();
+    }
+
+    private void EnsurePdfAlignmentSpace() => EnsureBottomToolSpace( WorkspaceDockingState.PdfAlignmentPane, "Panel.PdfAlignmentMinimumHeight" );
+
+    private sealed class PdfPageHost( StudioWindow window ) : FeatureHost( window ), IPdfPageHost
+    {
+        public PdfEvidenceSession? Evidence => Window.ScanSession;
+
+        public TextChange? Change => Window._liveChange;
+
+        public bool ComparisonCurrent => Window._analysis.IsComparisonCurrent( Window.Session.Project );
+
+        public IReadOnlyList<PageMarker> BaselinePages => Window._liveBaselinePages;
+
+        public Control Theme => Window;
+
+        public bool Synchronizing => Window._synchronizing.Suppressed;
+
+        public SyncScrollAnimator Scroll => Window._syncScroll;
+
+        public Control EmptyPane( string title, string message, Button action ) =>
+            Window.Panes.Frame( SourcePaneKind.Pdf, Capitals( UiText.OriginalPDF ), title, DocumentPanes.Placeholder( message, action ) );
+
+        public Control ScanPane( string? name, Control content ) =>
+            Window.Panes.Frame( SourcePaneKind.Pdf, Capitals( UiText.OriginalPDF ), name ?? UiText.PDF, content, role: ControlsText.ReadOnly );
+
+        public Button ThreeWayCommand() => Window.Cmd( "three-way", UiText.Label3Way, "three-way" );
+
+        public MenuItem CommandItem( string id, string label, bool check = false ) => Window.Buttons.CreateItem( id, label, check );
+
+        public IDisposable BeginRender( Action cancel ) => Window.Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, cancel );
+
+        public async Task<bool> ConfirmRemovalAsync( string? name ) =>
+            await Window.Choices.RemoveSourceAsync( Window, name ?? UiText.PDF, PdfEvidenceText.RemovePdfConsequence ) == ConfirmationChoice.Discard && !Closed;
+
+        public Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages ) => Window.Dialogs.PdfRegionAsync( Window, current, pages );
+
+        public void ScanActivated()
+        {
+            Window.UpdateDocumentStatus();
+            Window.UpdateEditorContext();
+            Window.UpdateStyleInspector();
+        }
+
+        public void ScanTextRead()
+        {
+            Window.Maps.Retire();
+            Window.PositionIndicator.Queue();
+        }
+
+        public void QueuePositionStatus() => Window.PositionIndicator.Queue();
+
+        public void UpdateSelectedChangeDetails() => Window.UpdateSelectedChangeDetails();
+
+        public void UpdateZoomStatus() => Window.UpdateZoomStatus();
+
+        public void PdfNavigationChanged() => Window.PdfNavigationChanged();
+
+        public void MarkUnsaved() => Window.SaveLabel.Text = ShellText.Unsaved;
+
+        public void SelectSyncGroup( SyncPanes panes ) => Window.SelectSyncGroup( panes );
+
+        public void CancelSynchronization() => Window.CancelSynchronization();
+
+        public void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help ) => Window.UpdateCommandAvailability( ids, help );
+    }
 }

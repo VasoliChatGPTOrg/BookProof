@@ -39,7 +39,7 @@ public interface ISourceCommandHost : ISourceDialogHost
 
     string Text( string key );
 
-    void CaptureWorkspaceReading();
+    void CaptureReading();
 
     Task RefreshAfterDraftEditAsync();
 
