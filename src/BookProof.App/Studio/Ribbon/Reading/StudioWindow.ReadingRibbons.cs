@@ -6,10 +6,6 @@ public sealed partial class StudioWindow
 {
     private ReadingFields ReadingControls => field ??= new( new ReadingFieldHost( this ) );
 
-    private Control CreateReadingField( RibbonFieldKind kind ) => ReadingControls.CreateReadingField( kind );
-
-    private void ShowReadingToggles() => ReadingControls.ShowReadingToggles();
-
     private void RegisterReadingRibbonCommands()
     {
         ReadingNavigationCommands navigation = new( () => _closed ? null : Session, UiText.Lookup );

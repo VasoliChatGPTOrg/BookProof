@@ -13,8 +13,6 @@ public sealed partial class StudioWindow
 
     private readonly CommandRouter _commandRouter;
 
-    private bool CommandExecuting => _commandRouter.IsExecuting;
-
     internal Task CommandTask => _commandRouter.LastExecution;
 
     private bool _liveClosingApproved;
@@ -153,7 +151,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            QueueDraftStyles();
+            DraftStyles.Queue();
         }
     }
 

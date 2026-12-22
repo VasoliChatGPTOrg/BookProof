@@ -637,8 +637,8 @@ internal sealed partial class GuiSuite
             Pump( navigation );
             var status = studio.GlobalStatus.Text ?? "";
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == originalPath && studio.State.Editor == EditorView.Design &&
-                status != UiText.ThisElementHasNoVisibleDesignBlockUseCode &&
-                status != UiText.Format( UiText.LocationSelected, BookSide.Revision, "book.xhtml", "" ) &&
+                status != DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode &&
+                status != UiText.Format( DocumentSurfacesText.LocationSelected, BookSide.Revision, "book.xhtml", "" ) &&
                 !status.EndsWith( UiText.CheckedSourceSelectedSuffix, StringComparison.Ordinal ),
                 "The superseded Validation finding restored its location or reclaimed the editor" );
             studio.CloseTestSession();

@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         // Holds one reading open from the start of a dock drag until its regions settle.
         var reading = _owned.Add( new DockReading( _restoringLocations,
             () => !_rendering.Suppressed && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed && !_closed,
-            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, RestoreWorkspaceReading ) );
+            CaptureWorkspaceReading, ToolsDocking.UpdateDockRegions, Positions.RestoreWorkspaceReading ) );
         ToolsDocking.Initialize( InspectorHost,
             _ribbonToolPanes,
             ( regions, panes ) =>
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
     {
         using ( _restoringLocations.Enter() )
         {
-            RestoreWorkspaceReading();
+            Positions.RestoreWorkspaceReading();
         }
     }
 
@@ -150,7 +150,7 @@ public sealed partial class StudioWindow
         _ribbon.DocumentTitle.IsVisible = !phoneChrome;
 
         TabHeader.Fit();
-        ArrangeGlobalStatus( width );
+        _status.Arrange( width );
         _panels.Arrange( width, State, ToolDock, EditorMaximized );
         UpdatePanelToggles();
     }

@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
 
         public bool Available( WorkspaceKind kind ) => window.WorkspaceUnavailable( kind ) is null;
 
-        public bool Available( WorkspaceLayoutKind kind ) => window.WorkspaceLayoutUnavailable( LayoutCommand( kind ) ) is null;
+        public bool Available( WorkspaceLayoutKind kind ) => window.WorkspaceLayoutUnavailable( WorkspaceLayoutChoice.CommandFor( kind ) ) is null;
 
         public string Title( WorkspaceKind kind ) => StudioWorkspaces.Title( kind );
 

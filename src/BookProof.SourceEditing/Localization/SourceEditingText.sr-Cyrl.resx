@@ -647,4 +647,16 @@
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Навигација кроз извор није доступна: {0}</value>
   </data>
+  <data name="DesignParagraphBreakInserted" xml:space="preserve">
+    <value>Уметнут је прелом пасуса.</value>
+  </data>
+  <data name="DesignParagraphsMerged" xml:space="preserve">
+    <value>Пасуси су спојени.</value>
+  </data>
+  <data name="DesignSoftBreakInserted" xml:space="preserve">
+    <value>Уметнут је прелом реда.</value>
+  </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>Изабрани блокови су измењени.</value>
+  </data>
 </root>

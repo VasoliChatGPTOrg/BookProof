@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
         RibbonControl<PrintRibbonPlacement> print => PrintRibbon.Create( print.Placement ),
         RibbonField { Kind: RibbonFieldKind.ComparisonOptions } => CompareOptionsMenu(),
         RibbonField { Kind: RibbonFieldKind.ChangePosition } => _changePosition,
-        RibbonField field => CreateReadingField( field.Kind ),
+        RibbonField field => ReadingControls.CreateReadingField( field.Kind ),
         _ => throw new ArgumentOutOfRangeException( nameof( item ) )
     };
 }

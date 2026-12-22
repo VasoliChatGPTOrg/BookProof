@@ -17,19 +17,13 @@ public sealed partial class StudioWindow
         {
             if ( e.Property == Expander.IsExpandedProperty )
             {
-                UpdatePdfInspector();
+                PdfPages.UpdatePdfInspector();
             }
         };
         return inspection;
     }
 
     internal PdfVerification? CurrentPdfVerification() => PdfPages.CurrentPdfVerification();
-
-    private bool HasStalePdfVerification() => PdfPages.HasStalePdfVerification();
-
-    private void UpdatePdfVerificationControls() => PdfPages.UpdatePdfVerificationControls();
-
-    private void UpdatePdfInspector() => PdfPages.UpdatePdfInspector();
 
     private readonly WorkerSlots _pdfDisplayGate = new( 1 );
 

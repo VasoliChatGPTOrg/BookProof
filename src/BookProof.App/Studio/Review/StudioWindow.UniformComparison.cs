@@ -7,10 +7,6 @@ public sealed partial class StudioWindow
     private UniformComparisonLayout UniformLayout => field ??= _owned.Add( new UniformComparisonLayout( Views, () => !_closed && ActiveUniformComparison is not null,
         () => _closed ? null : LiveComparison, _restoringLocations, _rendering, Positions.ReadDesignViewport, Linked.RestoreDesignViewport, UpdateLayout ) );
 
-    private void QueueUniformComparisonWidth() => UniformLayout.QueueLayout();
-
-    private void ResetUniformMatches() => UniformLayout.Reset();
-
     private UniformComparison? ActiveUniformComparison =>
         State is { Mode: WorkMode.Compare, UniformComparison.Enabled: true } && ComparisonContentUnavailable() is null
             ? State.UniformComparison : null;

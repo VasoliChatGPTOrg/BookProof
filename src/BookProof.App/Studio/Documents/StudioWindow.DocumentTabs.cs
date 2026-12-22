@@ -16,10 +16,6 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentTabActions() => TabActions.Attach( this, e => _commandRouter.Shortcut( e ) );
 
-    private void UpdateActiveDocumentTabs() => TabActions.UpdateActiveDocumentTabs();
-
-    private void UpdateDocumentTabStates() => TabActions.UpdateDocumentTabStates();
-
     internal Task CloseDocumentTabAsync( DocumentLocation location ) => TabActions.CloseDocumentTabAsync( location );
 
     internal Task OpenDocumentTabAsync( DocumentLocation location ) => TabActions.OpenDocumentTabAsync( location );

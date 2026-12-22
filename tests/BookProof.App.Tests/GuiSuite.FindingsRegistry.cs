@@ -387,8 +387,8 @@ internal sealed partial class GuiSuite
                 gate.WhilePaused( reveal, () => studio.Session.UpdateDraft( buffer, draft ) );
                 Check( studio.State.Editor == EditorView.Design && buffer.Draft == draft && buffer.Modified,
                     "An outdated finding switched to Code or changed the newer draft" );
-                var revealed = UiText.Format( UiText.LocationSelected, BookSide.Revision, buffer.Path, "" );
-                Check( studio.GlobalStatus.Text != revealed && studio.GlobalStatus.Text != UiText.ThisElementHasNoVisibleDesignBlockUseCode,
+                var revealed = UiText.Format( DocumentSurfacesText.LocationSelected, BookSide.Revision, buffer.Path, "" );
+                Check( studio.GlobalStatus.Text != revealed && studio.GlobalStatus.Text != DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode,
                     "An outdated proofing location was revealed after the workspace refreshed" );
                 studio.CloseTestSession();
             } );

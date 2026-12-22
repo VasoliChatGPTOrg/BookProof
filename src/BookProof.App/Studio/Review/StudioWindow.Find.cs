@@ -103,7 +103,7 @@ public sealed partial class StudioWindow
 
         public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? books ) => Window.NavigateSourceMatchAsync( hit, books );
 
-        public bool CommandExecuting => Window.CommandExecuting;
+        public bool CommandExecuting => Window._commandRouter.IsExecuting;
 
         public IReadOnlyList<CommandMatch> SearchCommands( string query ) => Window.SearchCommandsFor( query );
 
@@ -135,8 +135,8 @@ public sealed partial class StudioWindow
             StyleSelection = new( side, path, block, buffer.Revision );
             UpdateStyleInspector();
         }
-        StoreReading( new( selection.Active ) );
-        SuppressBookRevealReads( side );
+        Positions.StoreReading( new( selection.Active ) );
+        Positions.SuppressBookRevealReads( side );
         NavigationChanged( side, false, true );
         UpdateDocumentStatus();
     }

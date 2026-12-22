@@ -3,60 +3,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private BookLocationNavigator BookLocations => field ??= new( () => _closed ? null : Session,
-        RefreshBookOutline, CaptureWorkspaceReading, ActivateBookSource, Linked.SourceLocation, RefreshAfterDraftEditAsync, NavigateToBookLocation );
+        RefreshBookOutline, CaptureWorkspaceReading, ActivateBookSource, Linked.SourceLocation, RefreshAfterDraftEditAsync, Positions.Reveal );
 
     private Task OpenExplorerLocationAsync( object? selected, Func<bool>? mayRestore = null ) => BookLocations.OpenAsync( selected, mayRestore );
-
-    private void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer )
-    {
-        var restoring = _restoringLocations.Enter();
-        SuppressBookRevealReads( location.Side );
-        var found = false;
-        var reading = Linked.SourceLocation( buffer, Linked.ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
-        try
-        {
-            UpdateLayout();
-            if ( State.Editor is EditorView.Code or EditorView.Split && Views[ location.Side ].Editors.TryGetValue( location.Path, out var editor ) )
-            {
-                if ( location.SourceOffset is { } offset )
-                {
-                    var target = Math.Clamp( offset, 0, editor.Text.Length );
-                    new SourceSelection( target, target ).Restore( editor );
-                }
-
-                editor.TextArea.Focus();
-                found = true;
-                Linked.RevealCodeCaret( location.Side, editor );
-            }
-            if ( State.Editor is EditorView.Design or EditorView.Split )
-            {
-                using var model = new DesignDocument( buffer.ValidPreview, Session.BookFor( location.Side ), location.Path );
-                if ( model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index && Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var target ) )
-                {
-                    target.BringIntoView();
-                    SelectParagraph( buffer, index );
-                    reading = reading with
-                    {
-                        BlockIndex = index
-                    };
-                    found = true;
-                }
-            }
-            UpdateLayout();
-        }
-        finally
-        {
-            restoring.Dispose();
-        }
-        State.ViewFor( location.Side, location.Path ).Position = location;
-        if ( found )
-        {
-            StoreReading( new( reading ) );
-        }
-
-        GlobalStatus.Text = found ? UiText.Format( UiText.LocationSelected, location.Side, location.Path, location.ElementId is not null ? " #" + location.ElementId : "" ) :
-                    UiText.ThisElementHasNoVisibleDesignBlockUseCode;
-        NavigationChanged( location.Side, false, true );
-        PositionIndicator.Queue();
-    }
 }

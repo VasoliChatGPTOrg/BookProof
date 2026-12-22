@@ -1333,4 +1333,10 @@ A named style keeps your book consistent.</value>
   <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
     <value>Select text inside one element, or place the caret in body text, to add quotation marks.</value>
   </data>
+  <data name="HeadingLevel" xml:space="preserve">
+    <value>Heading {0}</value>
+  </data>
+  <data name="RibbonCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
 </root>

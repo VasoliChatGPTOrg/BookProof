@@ -15,7 +15,7 @@ public sealed partial class SourceEditingSuite
     public async Task RetiresTablePasteWhenSelectionChanges( bool duringRead )
     {
         var ( session, buffer, view ) = await DesignSelectionAsync();
-        using var host = new SelectionHost( session );
+        using var host = new DesignSelectionHost( session );
         var edits = host.Edits;
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var prompted = false;

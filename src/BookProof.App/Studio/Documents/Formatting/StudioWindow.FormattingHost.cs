@@ -25,8 +25,24 @@ public sealed partial class StudioWindow
         FormattingGallery.StyleActions( style ).Select( action => new CommandDefinition( action.Id, action.Title, FormattingText.Styles ) );
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : FeatureHost( window ), IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost
+    private sealed class FormattingHost( StudioWindow window ) : FeatureHost( window ), IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost, ICharacterFormattingHost, IDraftStyleHost
     {
+        public string? SelectionUnavailable() => Window.ContentSelectionUnavailable();
+
+        public void UpdateContentCommands() => Window.UpdateContentCommands();
+
+        public Task<string?> PickColorAsync() => Window.Dialogs.ColorAsync( Window );
+
+        public bool IsExpected( Exception failure ) => CommandFailurePolicy.IsExpected( failure );
+
+        public DraftStyleOptimizer? Optimizer => Window.SessionParticipants?.Find<DraftStyleOptimizer>();
+
+        public bool Busy => Writing || Window._commandRouter.IsExecuting || Window._inputGate.IsLocked;
+
+        public void CaptureReading() => Window.CaptureWorkspaceReading();
+
+        public void RefreshStyles() => Window.UpdateStyleInspector();
+
         public IParagraphFields Fields => Window._inspector;
 
         public IEnumerable<Control> AlignmentControls => Window.AlignmentControls;
@@ -69,7 +85,7 @@ public sealed partial class StudioWindow
 
         public bool DesignFocused => !Window.Selections.UsesCode && Window._activeText?.IsKeyboardFocusWithin == true;
 
-        public void ResumeParagraph( SourceBuffer buffer ) => Window.ResumeContentParagraph( buffer );
+        public void ResumeParagraph( SourceBuffer buffer ) => Window.DesignRanges.ResumeParagraph( buffer );
 
         public Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request ) => Window.Dialogs.TypographyAsync( Window, request );
 

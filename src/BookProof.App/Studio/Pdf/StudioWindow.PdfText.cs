@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
         pdf => !_closed && pdf == Session.Project.PdfContent,
         () =>
         {
-            RetireNavigationMap();
+            Maps.Retire();
             PositionIndicator.Queue();
         },
         ( exception, message ) => ShowOperationFailure( exception, PdfEvidenceText.PDFSource, message ) ) );

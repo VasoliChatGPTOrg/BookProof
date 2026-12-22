@@ -24,7 +24,7 @@ public sealed partial class EditorSurfacesSuite
             BlockIndex = 0,
             TextOffset = 1
         } );
-        var host = new ClipboardHost( session );
+        var host = new RangeHost( session );
         DocumentViews views = new();
         DesignRangeController ranges = new( host, views, new( error => throw error ) );
         string? copied = null;
@@ -59,28 +59,47 @@ public sealed partial class EditorSurfacesSuite
         }
     }
 
-    private sealed class ClipboardHost( EditingSession session ) : IDesignRangeHost
+    private sealed class RangeHost( EditingSession session ) : IDesignRangeHost
     {
         public EditingSession Session => session;
 
-        public bool UsesCode => false;
+        public LinkedEditors Linked => throw new InvalidOperationException();
+
+        public SuppressionScope Restoring => throw new InvalidOperationException();
+
+        public bool UsesCode { get; set; }
 
         internal string? Replacement { get; private set; }
 
-        public Task ReplaceAsync( string value )
+        /// <summary>The paragraph edits that the keys asked for.</summary>
+        internal List<string> Edits { get; } = [];
+
+        public Task ReplaceRangeAsync( string value )
         {
             Replacement = value;
             return Task.CompletedTask;
         }
 
+        public Task BreakAsync( bool soft )
+        {
+            Edits.Add( soft ? "soft break" : "break" );
+            return Task.CompletedTask;
+        }
+
+        public Task MergeAsync( int opening, bool backward )
+        {
+            Edits.Add( ( backward ? "join before " : "join after " ) + opening );
+            return Task.CompletedTask;
+        }
+
         public void Report( string message ) => throw new InvalidOperationException();
 
-        public void ShowRange( SourceBuffer buffer, DocumentSelection selection, bool focus ) => throw new InvalidOperationException();
+        public void SelectParagraph( SourceBuffer buffer, int index ) => throw new InvalidOperationException();
 
-        public void ResumeParagraph( SourceBuffer buffer ) => throw new InvalidOperationException();
+        public void UpdateDocumentStatus() => throw new InvalidOperationException();
 
         public Task ExecuteAsync( string command ) => throw new InvalidOperationException();
 
-        public Task InsertBreakAsync( bool soft ) => throw new InvalidOperationException();
+        public Task BreakRangeAsync( bool soft ) => throw new InvalidOperationException();
     }
 }

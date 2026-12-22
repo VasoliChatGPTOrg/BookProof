@@ -95,7 +95,7 @@ public sealed partial class StudioWindow : Window
         _sourceDiagnostics = new( _names, row => Activity.Track( Navigator.OpenAsync( row ) ) );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
-            finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
+            finding => ProblemNavigationTask = ProblemNavigation.NavigateAsync( finding ) );
         _problems.SetContext( State, null );
         Shell = new Grid
         {
@@ -169,8 +169,6 @@ public sealed partial class StudioWindow : Window
         Place( Body, Splitter(), 0, 3 );
         Place( Body, InspectorHost, 0, 4 );
     }
-
-    private void ArrangeGlobalStatus( double width ) => _status.Arrange( width );
 
     private Border BuildNavigation()
     {

@@ -646,4 +646,16 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>
   </data>
+  <data name="DesignParagraphBreakInserted" xml:space="preserve">
+    <value>Paragraph break inserted.</value>
+  </data>
+  <data name="DesignParagraphsMerged" xml:space="preserve">
+    <value>Paragraphs joined.</value>
+  </data>
+  <data name="DesignSoftBreakInserted" xml:space="preserve">
+    <value>Line break inserted.</value>
+  </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>The selected blocks were edited.</value>
+  </data>
 </root>

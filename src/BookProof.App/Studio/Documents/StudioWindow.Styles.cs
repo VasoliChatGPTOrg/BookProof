@@ -28,8 +28,6 @@ public sealed partial class StudioWindow
 
     internal void SelectParagraph( SourceBuffer buffer, int index, bool preserveSelection = false ) => StyleInspector.SelectParagraph( buffer, index, preserveSelection );
 
-    private void SelectCodeParagraph( SourceBuffer buffer, int offset ) => StyleInspector.SelectCodeParagraph( buffer, offset );
-
     private void UpdateStyleInspector() => StyleInspector.Refresh();
 
     private bool CanApplyNamedStyle() => StyleInspector.CanApplyNamedStyle();
@@ -40,7 +38,7 @@ public sealed partial class StudioWindow
     private void RegisterStyleCommands()
     {
         SessionViews.Add( ObserveDraftStyles );
-        Activity.WaitWhenSettled( () => _draftStylePass );
+        Activity.WaitWhenSettled( () => DraftStyles.Completion );
         StyleCommands styles = new( RevisionUnavailable,
             () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null,
             CanApplyNamedStyle,

@@ -105,7 +105,7 @@ public sealed partial class StudioWindow
         }
 
         Views.UpdateHeaders( Session, PdfFocused );
-        UpdateDocumentTabStates();
+        TabActions.UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();
         UpdateCommandAvailability( _styleManagementCommands );
@@ -170,8 +170,6 @@ public sealed partial class StudioWindow
         }
 
         public void ReportExport( string message ) => Window.GlobalStatus.Text = message;
-
-        public void ReportFailure( Exception failure, string operation, string message ) => Window.ShowOperationFailure( failure, operation, message );
 
         public IDisposable SuspendInput()
         {
@@ -297,7 +295,7 @@ public sealed partial class StudioWindow
     private string? BlockingFileIssue() => FileRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
 
     private Task ShowFileBlockAsync( string reason ) =>
-        FileBlocks.ShowAsync( reason, !CommandExecuting || _commandRouter.CurrentId == "show-blocking-error" );
+        FileBlocks.ShowAsync( reason, !_commandRouter.IsExecuting || _commandRouter.CurrentId == "show-blocking-error" );
 
     private string? ReportUnavailable() => FileRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
 
