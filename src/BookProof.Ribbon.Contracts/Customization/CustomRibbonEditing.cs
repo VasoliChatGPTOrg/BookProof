@@ -8,6 +8,12 @@ public readonly record struct RibbonEntry( int Tab, int? Group = null, int? Comm
     public bool IsCommand => Command is not null;
 }
 
+/// <summary>Where a workspace shows a built-in tab: in the header, on request under More tabs, or nowhere.</summary>
+public enum BuiltInTabPlace
+{
+    Header, MoreTabs, Hidden
+}
+
 /// <summary>
 /// The edits a ribbon editor makes to a workspace definition. Each returns a new definition and the entry to select next,
 /// or null when the edit does not apply; the definition it was given is never changed, so Cancel and Undo keep it.
@@ -213,12 +219,66 @@ public static class CustomRibbonEditing
         } ), new( onto.Tab, place ) );
     }
 
-    /// <summary>Shows or hides a built-in tab in the header. A workspace that opened with a hidden tab opens with its first remaining one.</summary>
-    public static CustomWorkspace ShowBuiltIn( CustomWorkspace workspace, StudioRibbonTab tab, bool shown ) => Opening( workspace with
+    public static BuiltInTabPlace PlaceOf( CustomWorkspace workspace, StudioRibbonTab tab )
     {
-        Tabs = shown ? workspace.Tabs.Contains( tab ) ? workspace.Tabs : workspace.Tabs.Add( tab ) : workspace.Tabs.Remove( tab ),
-        Optional = workspace.Optional.Remove( tab )
-    } );
+        if ( workspace.Tabs.Contains( tab ) )
+            return BuiltInTabPlace.Header;
+        return workspace.Optional.Contains( tab ) ? BuiltInTabPlace.MoreTabs : BuiltInTabPlace.Hidden;
+    }
+
+    /// <summary>
+    /// Shows a built-in tab in the header, offers it under More tabs or hides it, after the tabs that are already there.
+    /// A workspace that opened with a tab its header no longer shows opens with its first remaining one.
+    /// </summary>
+    public static CustomWorkspace PlaceBuiltIn( CustomWorkspace workspace, StudioRibbonTab tab, BuiltInTabPlace place )
+    {
+        if ( PlaceOf( workspace, tab ) == place )
+            return workspace;
+        var tabs = workspace.Tabs.Remove( tab );
+        var optional = workspace.Optional.Remove( tab );
+        return Opening( workspace with
+        {
+            Tabs = place == BuiltInTabPlace.Header ? tabs.Add( tab ) : tabs,
+            Optional = place == BuiltInTabPlace.MoreTabs ? optional.Add( tab ) : optional
+        } );
+    }
+
+    /// <summary>Moves a built-in tab one place earlier or later among the header's tabs, or among those under More tabs.</summary>
+    public static CustomWorkspace? MoveBuiltIn( CustomWorkspace workspace, StudioRibbonTab tab, int direction )
+    {
+        if ( Swapped( workspace.Tabs, workspace.Tabs.IndexOf( tab ), direction ) is { } tabs )
+        {
+            return workspace with
+            {
+                Tabs = tabs
+            };
+        }
+
+        return Swapped( workspace.Optional, workspace.Optional.IndexOf( tab ), direction ) is { } optional
+            ? workspace with
+            {
+                Optional = optional
+            }
+            : null;
+    }
+
+    /// <summary>The definition without any tab, to build a workspace from nothing. It can be kept again once it shows a tab.</summary>
+    public static CustomWorkspace Blank( CustomWorkspace workspace ) => workspace with
+    {
+        Tabs = [],
+        Optional = [],
+        InitialTab = "",
+        Ribbons = []
+    };
+
+    /// <summary>The tabs of the built-in workspace in its order and the tab it opens with, without any tab of the definition's own.</summary>
+    public static CustomWorkspace Reset( CustomWorkspace workspace, WorkspaceDescriptor basis ) => workspace with
+    {
+        Tabs = basis.Tabs,
+        Optional = basis.Optional,
+        InitialTab = basis.First.ToString(),
+        Ribbons = []
+    };
 
     /// <summary>The tabs a workspace can open with: the built-in tabs it shows, then its own.</summary>
     private static IEnumerable<string> OpeningTabs( CustomWorkspace workspace ) =>

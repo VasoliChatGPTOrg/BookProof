@@ -306,6 +306,25 @@ public sealed class RibbonTests
         }, [ epub.Page ] ).CustomTabId == "tools", "An explicit custom opening page keeps precedence over installed pages" );
     }
 
+    // #412: "reorder tabs". The header follows the order that an open workspace names. The pages it hides keep the header's own
+    // order (#470), so a tab opened from elsewhere still finds its place.
+    [ Fact ]
+    public void WorkspaceOrdersInstalledPages()
+    {
+        var basis = WorkspaceCatalog.LegacyLayout( WorkMode.Edit );
+        StudioRibbonTab[] header = [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Insert, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ];
+        Assert.Equal( [ StudioRibbonTab.Insert, StudioRibbonTab.Home, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.Styles, StudioRibbonTab.View ],
+            Arranged( [ StudioRibbonTab.Insert, StudioRibbonTab.Automation, StudioRibbonTab.Home ], [ StudioRibbonTab.Proofing, StudioRibbonTab.Epub ] ) );
+        Assert.Equal( header, Arranged( [], [] ) );
+        return;
+
+        IEnumerable<StudioRibbonTab> Arranged( StudioRibbonTab[] tabs, StudioRibbonTab[] optional ) => new WorkspaceRibbonLayout( basis with
+        {
+            Tabs = [ .. tabs ],
+            Optional = [ .. optional ]
+        }, null ).Arranged( header, tab => tab );
+    }
+
     // #667 moves the #647 registry cases from bf8cd0d6 and 94b02abd here. Only populated
     // contexts appear. The same group ID is valid on two tabs and no factory runs during registration.
     [ Fact ]

@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Ribbon.Rendering;
@@ -11,6 +12,9 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
     Action<string, Button> release, Action<TabItem> forgetWidth, Func<string, string> unresolved )
 {
     private readonly List<TabItem> _tabs = [];
+
+    /// <summary>The installed pages in the header's own order, kept while a workspace shows them in its order.</summary>
+    private ImmutableArray<TabItem> _pages = [];
 
     public CustomWorkspace? Workspace { get; private set; }
 
@@ -32,10 +36,20 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
         Workspace = workspace;
         Descriptor = null;
         if ( workspace is null )
+        {
+            Arrange( ribbon, _pages );
+            _pages = [];
             return;
+        }
 
         var layout = restore( workspace );
         Descriptor = layout.Descriptor;
+        if ( _pages.IsEmpty )
+        {
+            _pages = [ .. ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab page && !RibbonContext.Supports( page ) ) ];
+        }
+
+        Arrange( ribbon, layout.Arranged( _pages, page => ( StudioRibbonTab ) page.Tag! ) );
         foreach ( var tab in workspace.Ribbons.Select( CreateTab ) )
         {
             _tabs.Add( tab );
@@ -49,6 +63,34 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
         else
         {
             select( layout.Descriptor.First );
+        }
+    }
+
+    /// <summary>The open workspace takes the name it was given; its tabs and the selected one stay as they are.</summary>
+    public void Rename( string name ) => Workspace = Workspace! with
+    {
+        Name = name
+    };
+
+    /// <summary>
+    /// Puts the pages in the given order. The selected page stays attached and the others move around it, so the ribbon
+    /// keeps its selection and announces no other tab meanwhile.
+    /// </summary>
+    private static void Arrange( TabControl ribbon, ImmutableArray<TabItem> order )
+    {
+        if ( ribbon.Items.OfType<TabItem>().Where( order.Contains ).SequenceEqual( order ) )
+            return;
+        var selected = ribbon.SelectedItem is TabItem tab ? order.IndexOf( tab ) : - 1;
+        foreach ( var page in order.Take( selected ) )
+        {
+            ribbon.Items.Remove( page );
+            ribbon.Items.Insert( ribbon.Items.IndexOf( ribbon.SelectedItem ), page );
+        }
+
+        foreach ( var page in order.Skip( selected + 1 ).Reverse() )
+        {
+            ribbon.Items.Remove( page );
+            ribbon.Items.Insert( selected < 0 ? 0 : ribbon.Items.IndexOf( ribbon.SelectedItem ) + 1, page );
         }
     }
 

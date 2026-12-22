@@ -70,7 +70,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         return picker;
     }
 
-    /// <summary>The picker's workspace section: every built-in workspace, the open one marked.</summary>
+    /// <summary>The picker's workspace section: the built-in workspaces, then installed templates and kept ones, with the open one marked.</summary>
     private UniformGrid WorkspaceChoices( Flyout flyout )
     {
         var grid = new UniformGrid
@@ -81,7 +81,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         {
             var row = WorkspaceChoice( command, host.Title( kind ), icon, flyout );
             row.Name = "StudioWorkspace" + kind;
-            row.Classes.Set( StudioClasses.Selected, kind == host.Workspace );
+            row.Classes.Set( StudioClasses.Selected, host.Custom is null && kind == host.Workspace );
             grid.Children.Add( row );
         }
 
