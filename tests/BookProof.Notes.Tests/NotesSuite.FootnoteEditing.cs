@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.SourceModel;
 using Xunit;
 
 namespace Vipl.BookProof.Notes.Tests;
@@ -53,6 +54,26 @@ public sealed partial class NotesSuite
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text && reloaded.GetDocumentSource( other.Path ) == otherDraft );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path && entry.Key != other.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
         Assert.True( originalBytes.All( entry => original.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
+    }
+
+    // caf1dd504 refuses a note inside a link. The place directly before the link is outside it (found with #646).
+    [ Fact( DisplayName = "A note can stand directly before a link but not inside it" ) ]
+    public async Task PlacesNoteBeforeLink()
+    {
+        const string link = "<a href='#beta'>link</a>";
+        var session = await NoteSession( "<p>Alpha" + link + "</p><p id='beta'>Beta</p>" );
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var source = buffer.Draft;
+        var before = source.IndexOf( link, StringComparison.Ordinal );
+        var inside = source.IndexOf( "link", StringComparison.Ordinal );
+        await Assert.ThrowsAsync<InvalidDataException>( () => Insert( inside ) );
+        Assert.Equal( source, buffer.Draft );
+        var result = await Insert( before );
+        Assert.StartsWith( source[ .. before ] + "<a ", result.Text, StringComparison.Ordinal );
+        Assert.Contains( ">1</a>" + link + "</p>", result.Text, StringComparison.Ordinal );
+        return;
+
+        Task<SourceStructureResult> Insert( int caret ) => session.EditFootnoteAsync( buffer, caret, caret, new( "1", "Note" ), ct: TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "Footnote IDs avoid collisions across all content resources and remain unique on repeated insertion" ) ]

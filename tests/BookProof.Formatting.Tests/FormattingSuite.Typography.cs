@@ -114,9 +114,9 @@ public sealed partial class FormattingSuite
         Assert.Null( await router.ExecuteAsync( "insert-soft-hyphen" ) );
         Assert.Contains( "<p>Al\u00ADpha ", host.Buffer.Draft, StringComparison.Ordinal );
         Assert.Equal( [ FormattingText.SoftHyphenInserted, "status", "resumed" ], host.Shown() );
-        host.PlaceCaret( " <em>" );
+        host.PlaceCaret( "<em>" );
         Assert.Null( await router.ExecuteAsync( "insert-nbsp" ) );
-        Assert.Contains( "<p>Al\u00ADpha\u00A0 <em>", host.Buffer.Draft, StringComparison.Ordinal );
+        Assert.Contains( "<p>Al\u00ADpha \u00A0<em>", host.Buffer.Draft, StringComparison.Ordinal );
         Assert.Equal( [ FormattingText.NonbreakingSpaceInserted, "status", "resumed" ], host.Shown() );
         return;
 
@@ -135,6 +135,21 @@ public sealed partial class FormattingSuite
             Click( view.GetLogicalDescendants().OfType<Button>().Single( button => button.IsDefault ) );
             return Assert.Single( closed );
         }
+    }
+
+    // #355 (d61c4aa88) keeps whole child elements inside the marks. A selection of exactly one such element was refused (found with #646).
+    [ Theory( DisplayName = "Quotation marks go around one whole inline element and stand directly before it" ) ]
+    [ InlineData( "<p>Alpha |<em>beta</em>|</p>", "<p>Alpha “<em>beta</em>”</p>" ) ]
+    [ InlineData( "<p>Alpha |<em>beta</em></p>", "<p>Alpha “”<em>beta</em></p>" ) ]
+    public void QuotesInlineElement( string marked, string expected )
+    {
+        var parts = XhtmlSource( marked ).Split( '|' );
+        var start = parts[ 0 ].Length;
+        var end = parts.Length == 3 ? start + parts[ 1 ].Length : start;
+        var pair = SourceQuotes.Pairs.First( pair => pair is { Open: "“", Close: "”" } );
+        var result = SourceQuotes.Wrap( string.Concat( parts ), end, start, pair, TestContext.Current.CancellationToken );
+        Assert.Contains( expected, result.Text, StringComparison.Ordinal );
+        Assert.Equal( ( start + 1, end + 1 ), ( result.Anchor, result.Active ) );
     }
 
     private static CommandRegistry<ICommandDeclaration> TypographyRouter( ITypographyHost host )
