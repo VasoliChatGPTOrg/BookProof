@@ -3,6 +3,7 @@ using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.SourceEditing;
 using Vipl.BookProof.SourceEditing.Tests;
+using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Validation.Localization;
 using Xunit;
@@ -17,9 +18,7 @@ public sealed partial class FormattingSuite
     public async Task PaintsCopiedFormat()
     {
         using var host = await CharacterHost.OpenAsync( "<p><strong>Alpha</strong> beta</p>" );
-        CharacterFormatting characters = new( host );
-        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-        characters.Commands.Register( router, characters.Actions );
+        var router = CharacterRouter( new( host ) );
         host.Select( "Alpha" );
         Assert.Equal( FormattingText.CopyInlineFormattingFirst, router.Unavailable( InlineFormattingCommands.Apply ) );
         Assert.Null( await router.ExecuteAsync( InlineFormattingCommands.Copy ) );
@@ -42,6 +41,7 @@ public sealed partial class FormattingSuite
     {
         using var host = await CharacterHost.OpenAsync( "<p>Alpha <sup>beta</sup></p>" );
         CharacterFormatting characters = new( host );
+        var router = CharacterRouter( characters );
         host.Select( "beta" );
         characters.ShowScripts();
         Assert.Equal( ( true, null ), Superscript() );
@@ -57,10 +57,10 @@ public sealed partial class FormattingSuite
         {
             AllowedElements = profile.AllowedElements.Where( element => element != HtmlTags.Superscript ).ToHashSet()
         } );
-        var refused = await Assert.ThrowsAsync<InvalidDataException>( () => characters.Actions.Toggle( InlineFormattingCommands.Superscript, InlineFormat.Superscript ) );
+        var refused = await Assert.ThrowsAsync<InvalidDataException>( () => router.ExecuteAsync( InlineFormattingCommands.Superscript ) );
         Assert.Equal( ValidationErrors.ProfileDisallowsInlineFormatting, refused.Message );
         Assert.False( host.Buffer.Modified );
-        await characters.Actions.Toggle( InlineFormattingCommands.Subscript, InlineFormat.Subscript );
+        Assert.Null( await router.ExecuteAsync( InlineFormattingCommands.Subscript ) );
         Assert.Contains( "<sub>Alpha</sub>", host.Buffer.Draft, StringComparison.Ordinal );
         return;
 
@@ -78,20 +78,21 @@ public sealed partial class FormattingSuite
     {
         using var host = await CharacterHost.OpenAsync( "<p>Alpha beta</p>" );
         CharacterFormatting characters = new( host );
+        var router = CharacterRouter( characters );
         host.Select( "Alpha" );
         host.Pick = () => null;
-        await characters.ApplyPickedColorAsync( CharacterFormatting.CustomHighlight );
+        await router.ExecuteAsync( CharacterFormatting.CustomHighlight );
         host.Pick = () =>
         {
             host.Select( "beta" );
             return "#112233";
         };
-        await characters.ApplyPickedColorAsync( CharacterFormatting.CustomHighlight );
+        await router.ExecuteAsync( CharacterFormatting.CustomHighlight );
         Assert.Empty( host.Shown() );
         Assert.Equal( 0, host.Session.HistoryCount );
 
         host.Pick = () => "#112233";
-        await characters.ApplyPickedColorAsync( CharacterFormatting.CustomHighlight );
+        await router.ExecuteAsync( CharacterFormatting.CustomHighlight );
         Assert.Equal( [ FormattingText.CharacterFormattingApplied ], host.Shown() );
         Assert.Equal( 1, host.Session.HistoryCount );
         Assert.Contains( host.Session.Project.After!.Resources,
@@ -104,8 +105,30 @@ public sealed partial class FormattingSuite
         Assert.Equal( 1, host.Session.HistoryCount );
     }
 
-    /// <summary>A chapter in Design with a text selected in it. The log keeps what the formatting showed.</summary>
-    private sealed class CharacterHost : ICharacterFormattingHost, IDisposable
+    // #218 and #646. A color in the menu is its own command, whose value follows the prefix.
+    [ Theory( DisplayName = "Each color command writes its own property and value" ) ]
+    [ InlineData( "text-color:#8b0000", "color", "#8b0000" ), InlineData( "highlight:#fff59d", "background-color", "#fff59d" ) ]
+    [ InlineData( "color-default", "color", "inherit" ), InlineData( "custom-text-color", "color", "#112233" ) ]
+    public async Task ColorCommands( string command, string property, string value )
+    {
+        using var host = await CharacterHost.OpenAsync( "<p>Alpha beta</p>" );
+        host.Select( "beta" );
+        host.Pick = () => "#112233";
+        Assert.Null( await CharacterRouter( new( host ) ).ExecuteAsync( command ) );
+        Assert.Equal( [ FormattingText.CharacterFormattingApplied ], host.Shown() );
+        var styles = host.Session.Project.After!.Resources.Where( resource => resource.Key.EndsWith( ".css", StringComparison.Ordinal ) ).Select( resource => Book.Decode( resource.Value ) );
+        Assert.Matches( $@"[{{;\s]{property}:\s*{value}\s*[;}}]", string.Concat( styles ) );
+    }
+
+    private static CommandRegistry<ICommandDeclaration> CharacterRouter( CharacterFormatting characters )
+    {
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        characters.Register( router );
+        return router;
+    }
+
+    /// <summary>A chapter in Design with a text selected in it. The log keeps what the formatting and the typography showed.</summary>
+    private sealed class CharacterHost : ICharacterFormattingHost, ITypographyHost, IDisposable
     {
         private readonly List<string> _log = [];
         private readonly DesignSelectionHost _selection;
@@ -140,11 +163,32 @@ public sealed partial class FormattingSuite
         /// <summary>Answers the color picker.</summary>
         public Func<string?> Pick { get; set; } = () => throw new InvalidOperationException();
 
+        /// <summary>Answers a dialog. A null cancels it.</summary>
+        public Func<DialogView, object?> Answer { get; set; } = _ => null;
+
+        /// <summary>Ends when the user closes the open dialog.</summary>
+        public Task Closing { get; set; } = Task.CompletedTask;
+
+        public string? EditRefusal { get; set; }
+
+        public string? PositionRefusal { get; set; }
+
+        public bool DesignFocused { get; set; }
+
+        /// <summary>Puts the caret into the text block that Design shows for this place of the source.</summary>
+        public void PlaceCaret( string before )
+        {
+            using DesignDocument design = new( Buffer.Draft );
+            var view = Session.Workspace.ViewFor( Buffer.Side, Buffer.Path );
+            view.Selection = null;
+            view.Position = design.LocationAtSource( Buffer.Side, Buffer.Path, OffsetOf( Buffer.Draft, before ) );
+        }
+
         public void Select( string text )
         {
             DocumentLocation first = new( Buffer.Side, Buffer.Path )
             {
-                SourceOffset = Buffer.Draft.IndexOf( text, StringComparison.Ordinal )
+                SourceOffset = OffsetOf( Buffer.Draft, text )
             };
             var view = Session.Workspace.ViewFor( Buffer.Side, Buffer.Path );
             view.Selection = new( first, first with
@@ -156,9 +200,19 @@ public sealed partial class FormattingSuite
 
         public string[] Shown() => TakeShown( _log );
 
-        public string? EditingUnavailable() => null;
+        public string? EditingUnavailable() => EditRefusal;
 
-        public string? SelectionUnavailable() => null;
+        public string? SelectionUnavailable() => PositionRefusal;
+
+        public void ResumeParagraph( SourceBuffer buffer ) => _log.Add( "resumed" );
+
+        public async Task<T> ShowAsync<T>( DialogView view )
+        {
+            await Closing;
+            return ( T ) Answer( view )!;
+        }
+
+        public Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request ) => throw new InvalidOperationException();
 
         public void UpdateContentCommands() => _log.Add( "commands" );
 

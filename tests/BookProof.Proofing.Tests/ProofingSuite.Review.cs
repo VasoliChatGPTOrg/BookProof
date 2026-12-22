@@ -9,6 +9,7 @@ using Vipl.BookProof.Findings;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Proofing.Localization;
+using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.UI.Themes;
@@ -102,6 +103,40 @@ public sealed partial class ProofingSuite
         Task Replace() => host.RunAsync( review.Replacements.ReplaceAsync, _ => ConfirmationChoice.Discard );
     }
 
+    // #239 (8891740c6), #310 (44668f82a) and #646. The searches for mixed alphabets and repeated passages cover the selected text or the
+    // whole chapter. They only open the chosen place, and only while the user stays where the search was started.
+    [ AvaloniaFact( DisplayName = "Mixed alphabets and repeated passages are found in the selection or the chapter and open the chosen place" ) ]
+    public async Task FindsSuspectPassages()
+    {
+        const string repeated = "<p>An adjacent duplicate passage</p>";
+        var session = await RevisionSession( ( Chapter, "<h1>Head</h1><p lang='en'>Before pаssage</p>" + repeated + repeated ) );
+        var source = session.Project.After!.GetDocumentSource( Chapter );
+        var second = source.LastIndexOf( "An adjacent", StringComparison.Ordinal );
+        ReviewHost host = new( session, null );
+
+        Assert.Equal( [ Chapter + ":" + source.IndexOf( "pаssage", StringComparison.Ordinal ) ], await Search( host.Review.FindMixedScriptsAsync, 1, ControlsText.OptimizationCurrentHtml ) );
+        Assert.Equal( [ Chapter + ":" + second ], await Search( host.Review.FindRepeatedPassagesAsync, 1, ControlsText.OptimizationCurrentHtml ) );
+        host.Select( "Head", "Before" );
+        Assert.Empty( await Search( host.Review.FindMixedScriptsAsync, 0, ControlsText.OptimizationSelection ) );
+        Assert.Empty( await Search( host.Review.FindRepeatedPassagesAsync, 0, ControlsText.OptimizationSelection ) );
+        host.Select( "Before", "adjacent" );
+        host.Moves = true;
+        Assert.Empty( await Search( host.Review.FindMixedScriptsAsync, 1, ControlsText.OptimizationSelection ) );
+        Assert.True( session is { CanUndo: false, HasDrafts: false } );
+        return;
+
+        async Task<string[]> Search( Func<Task> search, int found, string scope )
+        {
+            await host.RunAsync( _ => search(),
+                view =>
+            {
+                Assert.Contains( scope, view.GetLogicalDescendants().OfType<TextBlock>().Select( block => block.Text ) );
+                return Confirm( view, list => Assert.Equal( found, list.ItemCount ) );
+            } );
+            return TakeShown( host.Log );
+        }
+    }
+
     /// <summary>Changes the list of a dialog, presses its action and returns what the dialog closes with.</summary>
     private static object? Confirm( DialogView view, Action<ListBox>? edit = null )
     {
@@ -112,25 +147,26 @@ public sealed partial class ProofingSuite
         return result;
     }
 
-    // #581. The review asks the window for the active pane, its texts and dialogs. The log keeps what it would show.
-    private sealed class ReviewHost : IProofingReviewHost, IWorkspacePreferences
+    // #581 and #646. The review asks the window for the active pane, its selected content, texts and dialogs. The log keeps what it would
+    // show.
+    private sealed class ReviewHost : SelectedContent, IProofingReviewHost, IWorkspacePreferences
     {
         private Func<DialogView, object?> _answer = _ => null;
 
-        public ReviewHost( EditingSession session, ProofingSession? participant )
+        public ReviewHost( EditingSession session, ProofingSession? participant ) : base( session, Chapter, TestContext.Current.CancellationToken )
         {
             // The lists take their height from the shared layout.
             Application.Current!.Styles.Add( new StudioMetrics() );
-            Current = session;
             Participant = participant;
             Review = new( this, new(), new(), new( this ) );
         }
 
         public ProofingReview Review { get; }
 
-        public List<string> Log { get; } = [];
+        public EditingSession Current => Session;
 
-        public EditingSession Current { get; }
+        /// <summary>Whether the user goes to another place while a dialog is open.</summary>
+        public bool Moves { get; set; }
 
         public ProofingSession? Participant { get; }
 
@@ -145,7 +181,11 @@ public sealed partial class ProofingSuite
             await work.RunAsync( action );
         }
 
-        public Task<T> ShowAsync<T>( DialogView dialog ) => Task.FromResult( ( T ) _answer( dialog )! );
+        public Task<T> ShowAsync<T>( DialogView dialog )
+        {
+            Stays = !Moves;
+            return Task.FromResult( ( T ) _answer( dialog )! );
+        }
 
         public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) =>
             [ .. book.Documents.Where( document => path is null || document.Path == path ).Select( document => ( document.Path, book.GetDocumentSource( document.Path ) ) ) ];
@@ -161,8 +201,6 @@ public sealed partial class ProofingSuite
             Log.Add( "refreshed" );
             return Task.CompletedTask;
         }
-
-        public void Report( string message ) => Log.Add( message );
 
         public bool Refused( string command ) => false;
 

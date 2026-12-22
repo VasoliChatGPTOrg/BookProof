@@ -441,4 +441,43 @@
   <data name="RibbonRemoveFootnote" xml:space="preserve">
     <value>Remove footnote</value>
   </data>
+  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
+    <value>Delete the selected table, including its rows and caption?</value>
+  </data>
+  <data name="ListStructureUpdatedDraft" xml:space="preserve">
+    <value>List structure updated in the shared draft. Undo is available; apply to commit.</value>
+  </data>
+  <data name="PageFromPdfRequiresScan" xml:space="preserve">
+    <value>Open the scanned PDF and calibrate its pages before using a PDF page for a marker.</value>
+  </data>
+  <data name="PdfPageHasNoPrintedLabel" xml:space="preserve">
+    <value>PDF page {0} has no calibrated printed label; calibrate it before inserting a marker from it.</value>
+  </data>
+  <data name="PdfPageLabelAmbiguous" xml:space="preserve">
+    <value>Several printed labels map to PDF page {0}; choose the label in the marker editor instead.</value>
+  </data>
+  <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
+    <value>Remove the selected image from this document? The image file will remain in the book.</value>
+  </data>
+  <data name="RibbonDeleteTable" xml:space="preserve">
+    <value>Delete table</value>
+  </data>
+  <data name="RibbonInsertCaption" xml:space="preserve">
+    <value>Insert caption</value>
+  </data>
+  <data name="RibbonListOfFigures" xml:space="preserve">
+    <value>List of figures</value>
+  </data>
+  <data name="RibbonRemoveImage" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="SelectedImageRemoved" xml:space="preserve">
+    <value>Selected image removed</value>
+  </data>
+  <data name="SelectedTableDeleted" xml:space="preserve">
+    <value>Selected table deleted</value>
+  </data>
+  <data name="ThematicBreakInserted" xml:space="preserve">
+    <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
+  </data>
 </root>

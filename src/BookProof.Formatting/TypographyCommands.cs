@@ -4,18 +4,11 @@ using TypographyEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.Formatting;
 
-public readonly record struct CaseChoice( TextTransform Mode, string Label );
-
-public sealed record TypographyActions( Func<string, ImmutableArray<CaseChoice>, Task> PreviewCase,
-    Func<Task> Symbol,
-    Func<Task> Dash,
-    Func<Task> Variants,
-    Func<Task> Quotes,
-    Func<Task> Review,
-    Func<string, AuthorCharacter, string, Task> Insert );
-
-/// <summary>Text transforms need a range. Explicit author characters need a single caret. The editor supplies the live selection.</summary>
-public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<bool> hasSelection )
+/// <summary>
+/// The commands that change letters, characters and spacing in the content. A letter case and a ligature need a range, and an author
+/// character needs a single caret. A cleanup takes the selected text, or the whole chapter without a selection.
+/// </summary>
+public sealed class TypographyCommands( ITypographyHost host )
 {
     public const string Review = "typography";
     private const string ChangeCase = "change-case";
@@ -25,6 +18,14 @@ public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<b
     public const string Quotes = "quote-pairs";
     private const string Space = "insert-nbsp";
     private const string Hyphen = "insert-soft-hyphen";
+    public const string Dehyphenate = "dehyphenate";
+    private const string Transliterate = "transliterate";
+    public const string ToCyrillic = "transliterate-to-cyrillic";
+    public const string ToLatin = "transliterate-to-latin";
+    public const string Confusables = "cleanup-confusables";
+    public const string Whitespace = "cleanup-whitespace";
+    public const string Normalization = "cleanup-unicode";
+    public const string Ligatures = "expand-ligatures";
 
     public static ImmutableArray<TypographyEntry> Corrections { get; } = [
         ( Review, nameof( FormattingText.TypographyCorrections ), "quote" )
@@ -43,28 +44,32 @@ public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<b
         ( Hyphen, nameof( FormattingText.InsertSoftHyphen ), "typography" )
     ];
 
-    public void Register<T>( CommandRegistry<T> router, TypographyActions actions ) where T : ICommandDeclaration
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {
-        router.Register( ChangeCase, () => actions.PreviewCase( ChangeCase, [ Sentence(), Lower(), Upper() ] ), RangeUnavailable );
-        router.Register( "case-sentence", () => actions.PreviewCase( "case-sentence", [ Sentence() ] ), RangeUnavailable );
-        router.Register( "case-lower", () => actions.PreviewCase( "case-lower", [ Lower() ] ), RangeUnavailable );
-        router.Register( "case-upper", () => actions.PreviewCase( "case-upper", [ Upper() ] ), RangeUnavailable );
-        router.Register( Symbol, actions.Symbol, editingUnavailable );
-        router.Register( Dash, actions.Dash, editingUnavailable );
-        router.Register( Variants, actions.Variants, editingUnavailable );
-        router.Register( Quotes, actions.Quotes, editingUnavailable );
-        router.Register( Review, actions.Review, editingUnavailable );
-        router.Register( Space, () => actions.Insert( Space, AuthorCharacter.NonbreakingSpace, FormattingText.NonbreakingSpaceInserted ), CaretUnavailable );
-        router.Register( Hyphen, () => actions.Insert( Hyphen, AuthorCharacter.SoftHyphen, FormattingText.SoftHyphenInserted ), CaretUnavailable );
+        TypographyWorkflows workflow = new( host );
+        RegisterCase( ChangeCase, TextTransform.SentenceCase, TextTransform.Lowercase, TextTransform.Uppercase );
+        RegisterCase( "case-sentence", TextTransform.SentenceCase );
+        RegisterCase( "case-lower", TextTransform.Lowercase );
+        RegisterCase( "case-upper", TextTransform.Uppercase );
+        router.Register( Ligatures, workflow.ExpandLigaturesAsync, RangeUnavailable );
+        router.Register( Space, () => workflow.InsertAuthorCharacterAsync( Space, AuthorCharacter.NonbreakingSpace, FormattingText.NonbreakingSpaceInserted ), CaretUnavailable );
+        router.Register( Hyphen, () => workflow.InsertAuthorCharacterAsync( Hyphen, AuthorCharacter.SoftHyphen, FormattingText.SoftHyphenInserted ), CaretUnavailable );
+        router.Register( Symbol, workflow.InsertSymbolAsync, host.EditingUnavailable );
+        router.Register( Dash, workflow.InsertDashAsync, host.EditingUnavailable );
+        router.Register( Variants, workflow.InsertDashVariantAsync, host.EditingUnavailable );
+        router.Register( Quotes, workflow.WrapInQuotationMarksAsync, host.EditingUnavailable );
+        router.Register( Review, workflow.CorrectAsync, host.EditingUnavailable );
+        router.Register( Dehyphenate, workflow.DehyphenateAsync, host.EditingUnavailable );
+        router.Register( [ Transliterate, ToCyrillic, ToLatin ], workflow.TransliterateAsync, _ => host.EditingUnavailable() );
+        router.Register( Confusables, workflow.ReplaceConfusablesAsync, host.EditingUnavailable );
+        router.Register( Whitespace, workflow.NormalizeWhitespaceAsync, host.EditingUnavailable );
+        router.Register( Normalization, workflow.NormalizeUnicodeAsync, host.EditingUnavailable );
+        return;
+
+        void RegisterCase( string id, params ImmutableArray<TextTransform> cases ) => router.Register( id, () => workflow.ChangeCaseAsync( id, cases ), RangeUnavailable );
     }
 
-    private static CaseChoice Sentence() => new( TextTransform.SentenceCase, FormattingText.RibbonSentenceCase );
+    private string? RangeUnavailable() => host.EditingUnavailable() ?? ( host.ContentEdits.HasSelectedText ? null : FormattingText.SelectTextForInlineFormatting );
 
-    private static CaseChoice Lower() => new( TextTransform.Lowercase, FormattingText.RibbonLowercase );
-
-    private static CaseChoice Upper() => new( TextTransform.Uppercase, FormattingText.RibbonUppercase );
-
-    private string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : FormattingText.SelectTextForInlineFormatting );
-
-    private string? CaretUnavailable() => editingUnavailable() ?? ( hasSelection() ? TypographyErrors.PlaceCaretForAuthorCharacter : null );
+    private string? CaretUnavailable() => host.EditingUnavailable() ?? ( host.ContentEdits.HasSelectedText ? TypographyErrors.PlaceCaretForAuthorCharacter : null );
 }

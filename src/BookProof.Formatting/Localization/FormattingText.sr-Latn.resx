@@ -1228,9 +1228,6 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="FontStyle" xml:space="preserve">
     <value>Stil fonta</value>
   </data>
-  <data name="OptimizationCurrentHtml" xml:space="preserve">
-    <value>Trenutni XHTML</value>
-  </data>
   <data name="RibbonEditTheme" xml:space="preserve">
     <value>Uredi dizajn</value>
   </data>
@@ -1338,5 +1335,17 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="RibbonCustom" xml:space="preserve">
     <value>Prilagođeno</value>
+  </data>
+  <data name="RibbonCustomizeBookColors" xml:space="preserve">
+    <value>Prilagodi boje knjige</value>
+  </data>
+  <data name="RibbonExportBookDesign" xml:space="preserve">
+    <value>Izvezi dizajn knjige</value>
+  </data>
+  <data name="RibbonRenameBookDesign" xml:space="preserve">
+    <value>Preimenuj dizajn knjige</value>
+  </data>
+  <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
+    <value>Vrati izvorni dizajn knjige</value>
   </data>
 </root>
