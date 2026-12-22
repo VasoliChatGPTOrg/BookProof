@@ -14,6 +14,7 @@ namespace Vipl.BookProof.SourceEditing;
 /// </remarks>
 public sealed class SourceCommandWorkflows : IDisposable
 {
+    // Session: reset by Cancel.
     private readonly LatestOperation _current = new();
 
     /// <summary>Supersedes the workflow in progress and runs <paramref name="workflow"/> with a new ticket.</summary>

@@ -27,6 +27,7 @@ public sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
     private readonly Func<( SourceLintRequest Request, Book? Book )?> _capture;
     private readonly Action _updated;
     private readonly DispatcherTimer _timer;
+    // Session: kept, it ends with its editor, which the replacement detaches.
     private readonly LatestOperation _work = new();
     private readonly DiagnosticMargin _margin;
     private bool _disposed;

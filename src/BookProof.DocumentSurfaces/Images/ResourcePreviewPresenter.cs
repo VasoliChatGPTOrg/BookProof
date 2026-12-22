@@ -5,6 +5,7 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Owns the preview bitmap and cancels decoding on a selection change or when the inspector closes.</summary>
 public sealed class ResourcePreviewPresenter( Image image, TextBlock status ) : IDisposable
 {
+    // Session: reset by Clear.
     private readonly LatestOperation _resourcePreviewWork = new();
     private ( BookSide Side, string Path, ImmutableArray<byte> Bytes )? _previewedResource;
     private ResourcePreview? _resourcePreview;

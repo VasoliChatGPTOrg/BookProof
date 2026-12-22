@@ -41,6 +41,7 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
 
     public void Dispose() => _positionWork.Dispose();
 
+    // Session: reset by Cancel.
     private readonly LatestOperation _positionWork = new();
     private bool _positionAfterFileWrite;
 

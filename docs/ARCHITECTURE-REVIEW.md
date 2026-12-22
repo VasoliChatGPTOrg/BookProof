@@ -59,8 +59,11 @@ the commit while the editor may still be refreshing buffers.
 
 [Draft review](../src/BookProof.Findings/DraftReviewMonitor.cs) and
 [style cleanup](../src/BookProof.Formatting/DraftStyleOptimizer.cs) use this
-lifetime. The remaining window operations still follow the
-[session replacement check](../tests/BookProof.Build.Tests/SessionLifecycleTests.cs).
+lifetime. Every other `LatestOperation`, in the window or in a module, says beside
+its field whether a replacement of the session resets it or why it is kept. The
+[session replacement check](../tests/BookProof.Build.Tests/SessionLifecycleTests.cs)
+finds the fields itself, refuses one without a policy and follows each stated
+reset from the replacement to the cancellation (#634).
 
 ## Measurements
 

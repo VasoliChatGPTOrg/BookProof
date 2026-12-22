@@ -22,6 +22,7 @@ public sealed class ZoteroLibraryDialog : DialogView
     private readonly Button _more;
     private readonly Button _add;
     private readonly ZoteroLibraryResults _results = new();
+    // Session: kept, the dialog is modal and cancels it when it closes.
     private readonly LatestOperation _requests = new();
     private bool _showing;
     private bool _pending;
