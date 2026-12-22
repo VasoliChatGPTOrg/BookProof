@@ -34,6 +34,9 @@ public sealed class BookSnapshot
     /// <summary>The book path of the EPUB 2 NCX the package names, or null for a book without one (#589).</summary>
     public string? NcxPath { get; }
 
+    /// <summary>Whether the spine of the revision states that its pages progress from right to left (#618).</summary>
+    public bool PagesProgressRightToLeft { get; }
+
     /// <summary>The package metadata of the revision.</summary>
     public ImmutableArray<MetadataItem> Metadata { get; }
 
@@ -69,6 +72,7 @@ public sealed class BookSnapshot
         Metadata = book.Metadata;
         NavigationPath = EpubNavigationFiles.NavigationPath( book );
         NcxPath = EpubNavigationFiles.NcxPath( book );
+        PagesProgressRightToLeft = TextDirection.PagesProgressRightToLeft( book );
         _warnings = [ .. book.ImportWarnings ];
         _classReferences = book.CaptureClassReferences( resources, ct );
     }
@@ -85,6 +89,7 @@ public sealed class BookSnapshot
         Metadata = captured.Metadata;
         NavigationPath = captured.NavigationPath;
         NcxPath = captured.NcxPath;
+        PagesProgressRightToLeft = captured.PagesProgressRightToLeft;
         _warnings = captured._warnings;
         _classReferences = captured._classReferences;
     }
