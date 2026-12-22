@@ -13,26 +13,8 @@ public sealed class WorkspaceShortcuts( CommandRouter commands, Action<string> s
     /// </summary>
     public void Attach( Control workspace, Control outline, IReadOnlyCollection<string> formatting, Func<bool> documentFocused )
     {
-        workspace.AddHandler( InputElement.KeyDownEvent,
-            ( _, e ) =>
-        {
-            // Alt with an arrow moves between the changes from an editor too. A choice opens its own list with it.
-            if ( e is { KeyModifiers: KeyModifiers.Alt, Key: Key.Down or Key.Up } && ( e.Source as Visual )?.FindAncestorOfType<ComboBox>( true ) is null )
-            {
-                Run( commands.Shortcut( e ), e );
-            }
-        },
-            RoutingStrategies.Tunnel,
-            true );
-        workspace.AddHandler( InputElement.KeyDownEvent,
-            ( _, e ) =>
-        {
-            if ( commands.Shortcut( e ) is { } id && formatting.Contains( id ) && documentFocused() )
-            {
-                Run( id, e );
-            }
-        },
-            RoutingStrategies.Tunnel );
+        workspace.AddHandler( InputElement.KeyDownEvent, MoveBetweenChanges, RoutingStrategies.Tunnel, true );
+        workspace.AddHandler( InputElement.KeyDownEvent, Format, RoutingStrategies.Tunnel );
         workspace.KeyDown += ( _, e ) =>
         {
             if ( outline.IsKeyboardFocusWithin && commands.ExplorerShortcut( e ) is { } refresh )
@@ -44,6 +26,24 @@ public sealed class WorkspaceShortcuts( CommandRouter commands, Action<string> s
                 Run( id, e );
             }
         };
+        return;
+
+        // Alt with an arrow moves between the changes from an editor too. A choice opens its own list with it.
+        void MoveBetweenChanges( object? sender, KeyEventArgs e )
+        {
+            if ( e is { KeyModifiers: KeyModifiers.Alt, Key: Key.Down or Key.Up } && ( e.Source as Visual )?.FindAncestorOfType<ComboBox>( true ) is null )
+            {
+                Run( commands.Shortcut( e ), e );
+            }
+        }
+
+        void Format( object? sender, KeyEventArgs e )
+        {
+            if ( commands.Shortcut( e ) is { } id && formatting.Contains( id ) && documentFocused() )
+            {
+                Run( id, e );
+            }
+        }
     }
 
     /// <summary>A floating tool passes on what it does not handle itself; only shortcuts with the command key act on the workspace.</summary>
@@ -56,16 +56,18 @@ public sealed class WorkspaceShortcuts( CommandRouter commands, Action<string> s
     }
 
     /// <summary>The source shortcuts act on <paramref name="editor"/>, so <paramref name="activate"/> makes it the active one first.</summary>
-    public IDisposable AttachSource( Interactive editor, Action activate ) => editor.AddDisposableHandler( InputElement.KeyDownEvent,
-        ( _, e ) =>
+    public IDisposable AttachSource( Interactive editor, Action activate )
     {
-        if ( commands.Shortcut( e, true ) is { } id )
+        return editor.AddDisposableHandler( InputElement.KeyDownEvent, RunInSource, RoutingStrategies.Tunnel );
+
+        void RunInSource( object? sender, KeyEventArgs e )
         {
+            if ( commands.Shortcut( e, true ) is not { } id )
+                return;
             activate();
             Run( id, e );
         }
-    },
-        RoutingStrategies.Tunnel );
+    }
 
     private void Run( string? id, KeyEventArgs e )
     {

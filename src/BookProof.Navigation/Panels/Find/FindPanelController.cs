@@ -85,16 +85,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
     public void Attach( Control workspace, ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
     {
         panel.Attach( () => Queue( true ), execute );
-        workspace.AddHandler( InputElement.KeyDownEvent,
-            ( _, e ) =>
-        {
-            if ( e.Key != Key.F3 || string.IsNullOrEmpty( panel.Query ) )
-                return;
-            e.Handled = true;
-            execute( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? FindCommands.Previous : FindCommands.Next );
-        },
-            RoutingStrategies.Tunnel,
-            true );
+        workspace.AddHandler( InputElement.KeyDownEvent, MoveThroughResults, RoutingStrategies.Tunnel, true );
         changeFilter.SelectionChanged += ( _, _ ) =>
         {
             if ( panel.Scope == FindScope.Changes )
@@ -110,6 +101,15 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
                 panel.Query = text;
             }
         };
+        return;
+
+        void MoveThroughResults( object? sender, KeyEventArgs e )
+        {
+            if ( e.Key != Key.F3 || string.IsNullOrEmpty( panel.Query ) )
+                return;
+            e.Handled = true;
+            execute( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? FindCommands.Previous : FindCommands.Next );
+        }
     }
 
     public void Reset()

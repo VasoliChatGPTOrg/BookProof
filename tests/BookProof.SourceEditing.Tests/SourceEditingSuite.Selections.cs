@@ -1,5 +1,4 @@
 using Xunit;
-using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
 
