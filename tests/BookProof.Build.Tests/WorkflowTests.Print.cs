@@ -15,6 +15,35 @@ public sealed partial class WorkflowTests
     private static IEnumerable<YamlNode> DesktopSteps() =>
         Steps( ReadYaml( Path.Combine( Repository.Root, ".github", "actions", "desktop-package", "action.yml" ) )[ "runs" ] );
 
+    // #63. The child starts in a new working directory. Preserve evidence even when a native dialog fails.
+    [ Theory ]
+    [ InlineData( "win-x64", "inputs.rid == 'win-x64'", "Resolve-Path" ) ]
+    [ InlineData( "macos", "${{ !cancelled() && steps.build.outcome == 'success' }}", "$GITHUB_WORKSPACE/" ) ]
+    public void NativeDesktopUsesAnAbsoluteProgramAndRetainsPictures( string platform, string condition, string root )
+    {
+        var windows = platform == "win-x64";
+        var steps = ( windows ? DesktopSteps() : Steps( Jobs[ "macos-checks" ] ) ).ToList();
+        var check = Assert.Single( steps, step => Field( step, "id" ) == "native" );
+        Assert.Equal( condition, Field( check, "if" ) );
+        Assert.Null( Field( check, "continue-on-error" ) );
+        var command = Field( check, "run" );
+        Assert.Contains( root, command );
+        Assert.Contains( "scripts/native-desktop.cjs", command );
+        Assert.Contains( "samples/revision.epub", command );
+        Assert.DoesNotContain( "Remove-Item", command );
+        if ( windows )
+        {
+            var verify = Assert.Single( steps, step => Field( step, "id" ) == "verify-windows" );
+            Assert.True( steps.IndexOf( check ) < steps.IndexOf( verify ) );
+        }
+
+        var upload = steps[ steps.IndexOf( check ) + 1 ];
+        Assert.Equal( "actions/upload-artifact@v7", Field( upload, "uses" ) );
+        Assert.Contains( "steps.native.outcome == 'failure'", Field( upload, "if" ) );
+        Assert.Equal( $"native-desktop-{platform}", Field( upload[ "with" ], "name" ) );
+        Assert.Equal( "${{ runner.temp }}/native-desktop/*.png", Field( upload[ "with" ], "path" ) );
+    }
+
     // #687 and #675. Linux skipped the native round trip in 2596. A skipped check must not certify either package.
     [ Theory ]
     [ InlineData( "Windows", "win-x64", "$counts.total -ne '1' -or $counts.passed -ne '1'" ) ]

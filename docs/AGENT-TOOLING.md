@@ -68,22 +68,51 @@ repeat the lookup with its project loaded. Verify behavior with
 
 ### Preview a rename without changing the checkout
 
-In the same LSP session, request Rename Symbol (`textDocument/rename`) at
-each call above. Append `Probe` to the name and inspect the returned
-`WorkspaceEdit` in the client's preview. Discard both previews. A client
-that applies edits immediately should use a disposable checkout for this check.
+For a public rename, check for consumers outside the sample first. At
+`c47741217`, the six projects above missed a call in
+[PrintChecks.PrintPreparationChanges.cs](../tests/BookProof.App.Tests/PrintChecks.PrintPreparationChanges.cs).
+Stop the server, add the GUI tests and a project with a same-name method
+to the temporary solution, then restart the server.
 
-At `1a7d37a20`, the six-project solution produced these edits.
+```bash
+git grep -nw PageFor -- src tests
+dotnet sln "$d/Print.slnx" add --include-references=false \
+  tests/BookProof.App.Tests src/BookProof.DocumentNavigation
+csharp-ls server --stdio --solution "$d/Print.slnx"
+```
 
-| Symbol | Declaration | Callers in the preview |
-| --- | --- | --- |
-| `TryStepBeyondRange` | `PrintWorkspace.Priority.cs` | `PrintWorkspace.cs` |
-| `PrintArtifacts.PageFor` | `PrintArtifacts.cs` | `PrintWorkspace.cs`, `PrintPreviewPanel.cs`, `CoreSuite.PrintStyles.cs` |
+In PrintWorkspace.cs, request Rename Symbol (`textDocument/rename`) at each
+call above. Append `Probe` and inspect the returned `WorkspaceEdit`. Discard
+the edits. If the client applies edits immediately, use a disposable checkout.
 
-Check both the declaration and the tests in the preview. A missing caller
-can mean its project is outside the loaded solution. For a real public API
-rename, load all consuming projects and repeat the preview before applying.
-`NavigationMap.PageFor` is a different symbol and must remain unchanged.
+| Symbol | Expected edits | First request | Repeat | Edit tokens | Text hits / files | Matching lines / full files in tokens |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| TryStepBeyondRange | 2 in 2 files | 67.38 s | 30 ms | 103 | 2 / 2 | 71 / 4,980 |
+| PrintArtifacts.PageFor | 9 in 8 files | 23.84 s | 326 ms | 428 | 13 / 11 | 556 / 39,293 |
+
+One Linux session with csharp-ls 0.30.0 and SDK 11.0.101 took 68.28 s from
+launch through the first private rename and 92.13 s through the public
+rename. The server restored the temporary solution and warned about missing
+PeachPDF metadata. The public preview included both PrintPreviewPanel calls
+and all three test calls. It excluded the four NavigationMap occurrences.
+Verify all consumers before applying a rename, especially with metadata warnings.
+
+Four runs of `git grep -nw` per symbol over src and tests plus reading matching
+C# files took 23–33 ms each. Text search was faster here. Only the semantic
+preview selected the right edits without manually classifying the four other
+matches. Counts use o200k_base on compact edit JSON, matching lines with
+paths and line numbers, or entire matching files. Timings exclude human
+review, applying changes and test execution.
+
+### Preview a code fix
+
+In the same workspace, insert `private StringBuilder Probe() => new();`
+inside PrintWorkspace before Cancel in an unsaved buffer. Request Quick Fix
+(`textDocument/codeAction`) on StringBuilder for CS0246. Preview the action
+that qualifies the return type as `System.Text.StringBuilder`. Reject actions
+that generate a new class. The request took 2.28 s in the warm session above.
+Discard the buffer. For real edits review the diff, refresh diagnostics and
+verify PrintSetup, Print and the affected GUI tests on CI.
 
 ## Workspace preflight
 

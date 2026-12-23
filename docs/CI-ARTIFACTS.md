@@ -69,6 +69,8 @@ and uncheck deletion. A normal manual run applies the policy immediately.
 
 ## Test and analysis results
 
+See the [toolchain inventory](TOOLCHAIN.md) for script ownership, runner entry points and migration checks.
+
 The prepare job runs the GitHub reporting tests with Node's test runner.
 The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.
@@ -150,6 +152,19 @@ package batch, individual package receipts, contract results and macOS test
 evidence. Workers still verify dependencies produced in this run. The previous
 plan remains available for comparison. Pushes keep normal incremental reuse.
 The rebuild option does not change release permissions.
+
+On the first day of each month at 09:41 UTC the scheduled quality review
+requests one such build on `main` with `keep` enabled. Manual reviews and
+repeat attempts skip that request. The request job only confirms dispatch.
+Check **BookProof checks** for the verification result and **BookProof
+applications** for the packaged binaries. This path cannot publish a release.
+
+The periodic CodeQL job traces the full solution, the SingleView tests and
+their host, and the browser, Android and iOS heads in separate databases.
+Each starts from source with a distinct code scanning category. The iOS
+target is the unsigned simulator. The platform scans run only as part of
+the quality review. Periodic Qodana and InspectCode still target the source
+solution, which excludes the platform heads and SingleView projects.
 
 ### Adding a capability
 

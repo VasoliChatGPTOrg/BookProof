@@ -71,6 +71,10 @@ protected from export/report overwrite. Portable archives do not retain external
 source paths, so this protection covers identities known in the current session.
 Choosing/canceling the destination precedes draft application.
 
+A recovery version is a project archive with `drafts.json` and `version.json` beside it. Its
+`source.pdf` is missing: all versions of a workspace share the scan as one file in their folder, which
+`version.json` names (#63). A version that names none holds its scan in the archive, as earlier releases wrote it.
+
 Unedited EPUB resources retain their bytes; ZIP compression/timestamps/layout may
 change. EPUB mimetype stays first and uncompressed. Unedited standalone HTML retains
 its original encoding/BOM/declaration/line endings. Edited documents use UTF-8 with

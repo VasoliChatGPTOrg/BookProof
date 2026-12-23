@@ -11,6 +11,8 @@
     <PublishTrimmed>true</PublishTrimmed>
     <TrimMode>full</TrimMode>
     <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <!-- The WebAssembly SDK drops the messages of .NET and shows their keys; the interface translates the messages (#521). -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
     <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
   </PropertyGroup>
   <ItemGroup>

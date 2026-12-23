@@ -349,6 +349,7 @@ public static class StudioClasses
     public const string StatusAction = "studio-status-action";
     public const string StatusDocument = "studio-status-document";
     public const string StatusDrafts = "studio-status-drafts";
+    public const string StatusFailure = "studio-status-failure";
     public const string StatusIssues = "studio-status-issues";
     public const string StatusLanguage = "studio-status-language";
     public const string StatusMessages = "studio-status-messages";
@@ -423,6 +424,7 @@ public static class StudioClasses
     public const string WorkspaceDesignerDialog = "studio-workspace-designer-dialog";
     public const string WorkspaceDesignerPreview = "studio-workspace-designer-preview";
     public const string WorkspaceDesignerTabs = "studio-workspace-designer-tabs";
+    public const string WrappingRow = "studio-wrapping-row";
     public const string WrapRow = "studio-wrap-row";
 
     /// <summary>Names without a theme selector that identify controls for application behavior or GUI test automation.</summary>

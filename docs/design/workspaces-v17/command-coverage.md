@@ -195,6 +195,40 @@ result and draft are current.
 | Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `NavigationChecks.Bookmarks` |
 | Source pages from the page list and markers, Roman and repeated labels, unresolved entries, next, previous and go to | `CoreSuite.Contents`, `SynchronizationChecks.SourcePages` |
 
+## All twelve workspaces together (#471)
+
+| Requirement | Evidence |
+| --- | --- |
+| Every command with its handler, owner, placements, tests, documents, document states and editions | [Command matrix](command-matrix.md), held by `ShellChecks.CommandMatrix` and `CommandMatrixTests`; no command is without a test or a description (#604) |
+| Ribbon, menu, search and shortcut agree for EPUB, Code and PDF | `ShellChecks.CommandMatrix`: “Content commands follow both books, PDF focus and the return to editing” and “The states of the command matrix tell an empty project, Design, Code and a scan apart”; every surface asks the same router |
+| A refused command changes nothing | `ShellChecks.CommandMatrix`: “Every catalog command is found by the command search under its title, and a command that is unavailable changes nothing when it is invoked” |
+| No control cut off, unnamed or covered by another | `ShellChecks.WorkspaceMatrix`: every workspace with every ribbon it shows at 480, 800, 1040, 1440 and 1920 DIP in English, both Serbian scripts and Hebrew, which mirrors the window; the four themes and the scales of 100, 150 and 200 percent take turns |
+| Session transitions keep drafts and books | The same walk with a valid and an invalid draft; `ShellChecks.Workspaces`; `ProofingChecks.PurposeWorkspaces` for one session through Structure, Review and Publishing up to the exported book |
+| Custom workspace round trip | `ShellChecks.CustomWorkspaces`, [Custom workspaces](#custom-workspaces) |
+| Reading and Print keep their own state, and neither reaches the book | `ShellChecks.WorkspaceMatrix`: “Reading settings and print settings do not reach each other, and neither reaches the exported book” |
+| Keyboard, high contrast, icon scale | `ShellChecks`: the keyboard route through document and ribbon tabs, high contrast tokens, icons at 100, 150 and 200 percent |
+| Touch, phone and tablet | `SingleViewTests` ([platforms](../../PLATFORMS.md#browser-android-and-ios)) |
+| Pictures for a person's review | `--capture-gui` writes `workspace-<name>-<theme>-<size>` for all twelve: the normal width in four themes and the narrow one in the light theme |
+
+At the smallest window of 480 DIP the document tabs scroll in one row and the chosen one stays in view, the title of a pane shortens
+before its buttons leave the pane, and the actions of a correction stand under its two texts. The status bar takes more rows while its
+parts do not fit (#61, #573). Where a pane is half of a phone, its header keeps Code, Split and Design; the comparison and the
+maximized editor stay on the ribbon.
+
+One fault is known and waits for the owner's word on the pictures that it changes: on the Home tab the lists are 3 DIP too high, so
+the second row of commands reaches into the captions Font and Structure (#399).
+
+Not covered by an automated check, by platform:
+
+| Platform | What stays open |
+| --- | --- |
+| Windows | Printing on a real printer; the tests check the job and not the paper ([printing](../../PLATFORMS.md#printing-418)) |
+| macOS | The native open and save panels, and the report beside an installed, signed bundle (#63) |
+| Linux | Printing on a real printer; CUPS is checked with stand-ins |
+| Browser | [What differs from the desktop](../../PLATFORMS.md#what-differs-from-the-desktop) |
+| Android, iOS | No print engine, so no print preview and no PDF; print settings can be edited ([editions](../EDITION-MATRIX-671.md)) |
+| All | A screen reader that a person listens to: the checks read names, roles and focus order only |
+
 ## Overview dialogs outside the ribbons
 
 These commands are in the command catalog and the command search; they have no ribbon button yet (placement is an open
@@ -205,7 +239,7 @@ design decision). The complete list of commands with handlers, placements and te
 | --- | --- | --- | --- | --- |
 | `publication-readiness` | Publication readiness | Always; states a missing EPUB revision | `Core/Publishing/PublicationReadiness`, `StudioWindow.Publication`, `PublicationReadinessDialog` | Implemented: checks that block exactly where the export refuses; settles a check or exports through the existing commands, [#465](https://github.com/VasoliChatGPTOrg/BookProof/issues/465); placed in the Publishing ribbon's Export group (#600) |
 | `automation-dry-run` | Dry run plan | A revision with a plan of at least one stage, while no dry run runs | `Core/Preparation/Automation` (`AutomationPipeline`), `StudioWindow.AutomationPanel` | Implemented (#598, UI of #469): runs the enabled stages over copies of the Revision with per-stage progress and Cancel; lists what each stage did, the changed documents and each one's exact changed lines; changes nothing |
-| `automation-apply` | Apply chosen stages | A current dry run without a refused stage and with a chosen stage that ran | `EditingSession.ApplyAutomationAsync`, `StudioWindow.AutomationPanel` | Implemented (#598): writes the chosen stages as one undoable step; a stale or foreign preview is refused unwritten; per-change choice across chained stages is still open on #598 |
+| `automation-apply` | Apply chosen stages | A current dry run without a refused stage and with a chosen stage that ran | `EditingSession.ApplyAutomationAsync`, `StudioWindow.AutomationPanel` | Implemented (#598): writes the chosen stages as one undoable step; a stale or foreign preview is refused unwritten; single changes can be chosen across chained stages |
 | `automation-import`, `automation-export` | Import plan, Export plan | Import always; export with at least one stage | `AutomationPlanFile` (`.bpautomation`), `StudioWindow.AutomationPanel` | Implemented (#598): a versioned plan file written atomically away from protected inputs; an unusable file changes nothing and is explained |
 | `structure-overview` | Structure overview | An EPUB revision | `ContentsCommands`, `BookProof.EpubStructure/Structure` (`StructurePanel`, `BookStructure`, `StructureReading`), `StudioWindow.Metadata` | Implemented ([#463](https://github.com/VasoliChatGPTOrg/BookProof/issues/463)): shows the docked Structure pane (`module-structure`), which the Structure workspace opens with. The pane links the table of contents, the reading order, the files of the manifest, the blocks of the chosen document and the links of its file. It reads valid drafts, names broken references, follows the caret in Code and Design, opens the exact place of what is chosen and starts the commands below for it. Contents entries and manifest items are edited with `toc` and `edit-manifest`, which the pane offers too. Covered by `EpubStructureSuite.StructurePane`, `EpubStructureSuite.BookStructure` and `NavigationChecks.StructurePane`. |
 | `file-merge-next` | Merge the selected document with the next one | A file of the revision is selected in Book | `EpubFileCommands`, `EpubStructureEditor.ChangeFileAsync`, `BookProof.EpubNavigation/Files` (`BookFiles.Chapters`, `ContentMove`) | Implemented (#463): the next document of the reading order joins the selected one in one undoable step. Contents, guide, page list, links, notes, citations, bookmarks and other marks follow their text; IDs that both documents use get a new one. Covered by `EpubNavigationSuite.Chapters` and `EpubStructureSuite.FileCommands`. |
@@ -239,7 +273,7 @@ Built-in tabs and Own tabs. Every edit is a named control, so nothing needs drag
 | `WorkspaceDesignerMoveUp`, `WorkspaceDesignerMoveDown`, `WorkspaceDesignerRemove` | Reorders or removes the selected entry. |
 | `WorkspaceDesignerUndo` | Steps back through the edits of this session of the dialog. |
 | `WorkspaceDesignerStructure` (drag) | Dragging a row onto another carries it there (`CustomRibbonEditing.Drop`): a placement to a place in its own or another group, a group to another place or tab, a tab to another tab's place. A drop that would repeat a command in a group, or exceed a limit, changes nothing. Move earlier / later remain the keyboard form. |
-| `WorkspaceDesignerPreview` | The selected own tab drawn by the ribbon's renderer (`StudioWindow.CustomRibbonStrip`), so sizes, icons and availability are those the header will show. It is display only and its controls leave the command registry when the drawing is replaced or the dialog closes. |
+| `WorkspaceDesignerPreview` | The selected own tab drawn by the ribbon's renderer (`CustomRibbonTabs`), so sizes, icons and availability are those the header will show. It is display only and its controls leave the command registry when the drawing is replaced or the dialog closes. |
 
 Save is available only while `CustomWorkspaces.Validate` accepts the definition. A saved definition replaces the kept
 one with the same identity (otherwise it is added) and opens at once; Cancel keeps the ribbon and the kept workspaces.
@@ -455,13 +489,9 @@ project's workspace state as a `.bpprint` profile file (`WorkspaceState.PrintPro
 changes, and the panel says that the print of the revision is laid out with these settings
 ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)) except those whose field says otherwise.
 
-Each registry row says what the print does with it ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)):
-`notApplied` names the issue that builds a setting the print stores but does not apply yet (the number of copies), and
-`interfaceOnly` marks the measurement unit,
-which changes only how the interface shows lengths. A Core test keeps these marks equal to the settings the engine
-mappings (`SettingKeys` of `PrintPageSizes`, `PrintMargins`, `PrintStylePolicy` and the others) read. The field, the
-ribbon command's tooltip, the status after a command stores the setting and the inspector status (which lists the
-stated settings the print does not apply yet) all say so with the issue. `excludes` makes no paragraph spacing and the
+The print applies every setting of the registry except the measurement unit
+([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). Its row is marked `interfaceOnly`, because it changes only
+how the interface shows lengths, and its field says so. `excludes` makes no paragraph spacing and the
 blank line between paragraphs mutually exclusive ([#448](https://github.com/VasoliChatGPTOrg/BookProof/issues/448)):
 switching one on switches the other off in the same undo step (`PrintProfiles.Edit`, used by the inspector and the
 ribbon), and
@@ -517,9 +547,8 @@ operation written as a line (`h2` or `rename to h2`, `wrap in div`, `unwrap`, `r
 It rewrites only the tags it changes, so every other character of the source stays as written; it never creates a script,
 an event handler, embedded content or a remote reference; a change that would take away an id a link in any content
 document points to is listed as one that cannot be accepted; and a result that is not well-formed is refused whole. All
-three editors keep their rules in the open window.
-Project persistence, rule file import and export in the editor (Core reads and writes both kinds of rules file), and the
-HTML editor (#456) are still separate work.
+three editors keep their rules in the project and in the user data settings, from which a project without rules starts, and
+import and export rules files (#585, `PreparationReviews`, `PreparationChecks.RuleFiles`).
 
 ### Footnote placement policy
 
@@ -567,7 +596,7 @@ The settings behind the print ribbons and the inspector are one typed model in `
 | Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )`, `PrintRibbons.Of( group )` | Implemented; the print ribbons are built from it (#442) |
 | Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented; the print runs the enabled rules in their order on its output copy (`PrintProfileTransforms`) |
 | What the preparation of the output copy changed (rules, normalization, heuristics, structure marks), block by block, each with its place in the book's source and the page of the print it is on | `PrintPreparationChanges`, `PrintPreparationChange`, `PrintChangesTable` | Implemented (#427); read from the print the preview, the export and the preflight share |
-| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | The inspector resolves the book's CSS and displays its origin (#443). Print output integration is tracked in #417 |
+| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | The inspector resolves the book's CSS and displays its origin (#443). The print uses the same resolved values (#417, #427) |
 | The book's author CSS as the document step: `size` of `@page` rules for every page (paper and orientation), and font, size, leading, alignment, indent, hyphenation, widows, orphans, columns and column gap from document-level `html`, `:root` and `body` rules, by the cascade, for print media, only where a value converts exactly | `PrintAuthorStyle`, `PrintPageSizes.Trim( profile, author )` | Implemented in Core; margins, paragraph spacing and per-element styles are read by the engine (#416, #417, #448) |
 | The binding edge of a book whose spine states `page-progression-direction="rtl"` is the right one until the profile states an edge. Facing pages, margins, running texts and sheets follow it, and the PDF tells its viewer to show two pages from the right. The pages the print writes itself read in the direction of the output language; a document of the book keeps the direction it states | `PrintMargins.ForBook`, `PrintAuthorStyle` (`PrintAuthorSource.PageProgression`), `TextDirection`, `PrintPdfSettings.ReadsRightToLeft` | Implemented ([#618](https://github.com/VasoliChatGPTOrg/BookProof/issues/618)). The book's own `@page :left`, `@page :right` and `break-before: left` or `right` still name the sides of a book bound on the left |
 | Versioned `.bpprint` file with a validated envelope. Unknown fields and invalid known values are preserved as raw JSON. A refused value inherits until it is corrected or reset explicitly | `PrintProfileFile.Findings`, `PrintProfileFindings` | The inspector shows each finding and lets the user reveal, repair or reset a refused known setting |
@@ -625,8 +654,8 @@ Each row names the handler and the GUI test that runs the command by its identif
 
 | Category | Stable ID | Handler | Test |
 | --- | --- | --- | --- |
-| Edit | `insert-nbsp` | `TypographyCommands.cs`, `StudioWindow.Typography.cs` | `ProofingChecks.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
-| Edit | `insert-soft-hyphen` | `TypographyCommands.cs`, `StudioWindow.Typography.cs` | `ProofingChecks.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
+| Edit | `insert-nbsp` | `TypographyCommands.cs`, `StudioWindow.ContentEditing.cs` | `ProofingChecks.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
+| Edit | `insert-soft-hyphen` | `TypographyCommands.cs`, `StudioWindow.ContentEditing.cs` | `ProofingChecks.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
 | Edit | `history` | `StudioWindow.History.cs` | `ShellChecks.SkinMetrics.cs`: “Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview”; checks the History dialog's shell; its undo and redo steps are TransactionalHistory's |
 | Source | `source-toggle-fold` | `SourceCommands.cs` | `ShellChecks.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |
 | Source | `source-collapse-folds` | `SourceCommands.cs` | `ShellChecks.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |

@@ -18,6 +18,7 @@ public sealed class DocumentSurface
             SelectedIndex = 0,
             Classes = { StudioClasses.Documents }
         } );
+        _ = new DocumentTabScrolling( Documents );
         Tools = RegisterControl( names, "StudioToolTabs", new TabControl
         {
             Classes = { StudioClasses.ToolTabs }

@@ -51,7 +51,7 @@ public sealed partial class Book
             }
             catch ( Exception error ) when ( error is XmlException or InvalidDataException )
             {
-                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, edit.Path, error.Message ), error );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, edit.Path, FailureReason.Of( error ) ), error );
             }
         }
         return reload ? await BookSnapshot.Capture( this, ct ).RestoreAsync( preserveMetadata: !reloadMetadata, ct ).ConfigureAwait( false ) : this;

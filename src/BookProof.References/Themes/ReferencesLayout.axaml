@@ -7,6 +7,7 @@
     <x:Double x:Key="Studio.Layout.CitationRefreshDialog.MinHeight">480</x:Double>
     <x:Double x:Key="Studio.Layout.CitationRefreshDialog.MinWidth">560</x:Double>
     <x:Double x:Key="Studio.Layout.CitationRefreshDialog.Width">760</x:Double>
+    <x:String x:Key="Studio.Layout.CitationStyleDialog.Columns">*,*</x:String>
     <x:Double x:Key="Studio.Layout.CitationStyleDialog.ColumnGap">16</x:Double>
     <x:Double x:Key="Studio.Layout.CitationStyleDialog.Height">640</x:Double>
     <x:Double x:Key="Studio.Layout.CitationStyleDialog.ListHeight">200</x:Double>
@@ -33,6 +34,17 @@
     <x:Double x:Key="Studio.Layout.SourceCoordinates.Width">1080</x:Double>
     <x:Double x:Key="Studio.Layout.Sources.PlacesHeight">200</x:Double>
     <x:Double x:Key="Studio.Layout.Sources.RecordsHeight">280</x:Double>
+    <!-- A phone shows these dialogs at full size: their panes stand under each other and scroll with the heading (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
+      <x:Double x:Key="Studio.Layout.CitationStyleDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.CitationStyleDialog.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.EditionComparison.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.EditionComparison.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.ReferenceLocators.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.ReferenceLocators.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.MinWidth">296</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-citation-style-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.CitationStyleDialog.Width}" />

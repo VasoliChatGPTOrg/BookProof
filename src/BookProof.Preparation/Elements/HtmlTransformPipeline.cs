@@ -161,7 +161,7 @@ public static class HtmlTransformPipeline
             }
             catch ( XmlException error )
             {
-                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, source.Path, error.Message ), error );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, source.Path, FailureReason.Of( error ) ), error );
             }
 
             var selectors = new DocumentSelectors( source );

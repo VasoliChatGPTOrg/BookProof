@@ -11,6 +11,7 @@ public sealed partial class ShellChecks
     // #471, #667. Export the Full host after startup, including module projections and optional providers.
     internal int ExportCommandCatalog( string path )
     {
+        var states = OfferedByState();
         var studio = OpenStudio( "edit" );
         try
         {
@@ -27,6 +28,12 @@ public sealed partial class ShellChecks
                 writer.WriteBoolean( "Registered", studio.HandlesCommand( definition.Id ) );
                 writer.WriteBoolean( "Placed", studio.Commands.ContainsKey( definition.Id ) );
                 writer.WriteBoolean( "RefreshOnContentChange", definition.RefreshOnContentChange );
+                writer.WriteStartArray( "WorksWith" );
+                foreach ( var state in states.Where( state => state.Offered.Contains( definition.Id ) ) )
+                {
+                    writer.WriteStringValue( state.State );
+                }
+                writer.WriteEndArray();
                 writer.WriteEndObject();
             }
             writer.WriteEndArray();
@@ -36,6 +43,55 @@ public sealed partial class ShellChecks
         {
             studio.CloseTestSession();
         }
+    }
+
+    /// <summary>
+    /// The commands that Full offers in each document state: no book, a marked word of an EPUB in Design and in Code, and a scan in focus beside both books. #471
+    /// asks for the document capabilities of every command, and a command states them through its own refusal.
+    /// </summary>
+    private ( string State, HashSet<string> Offered )[] OfferedByState()
+    {
+        var studio = OpenStudio( "edit" );
+        var empty = Offered( studio );
+        const string path = "book.xhtml";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Text</title></head><body><p id='p'>Marked words in a paragraph.</p></body></html>";
+        var book = Sample( "revision.epub" );
+        Pump( book.ReplaceDocumentSourceAsync( path, source ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        Execute( studio, "view-design" );
+        SelectDesignText( studio, "p", 0, "Marked".Length );
+        var design = Offered( studio );
+        var editor = OpenInCode( studio, BookSide.Revision, path );
+        editor.Select( editor.Text.IndexOf( "Marked", StringComparison.Ordinal ), "Marked".Length );
+        editor.TextArea.Focus();
+        Settle( studio );
+        var code = Offered( studio );
+        studio.CloseTestSession();
+        var scan = PdfFocusedDemo();
+        var pdf = Offered( scan );
+        scan.CloseTestSession();
+        return [ ( "none", empty ), ( "design", design ), ( "code", code ), ( "pdf", pdf ) ];
+
+        static HashSet<string> Offered( StudioWindow host ) =>
+        [
+            .. StudioCommandCatalog.Definitions.Select( definition => definition.Id ).Where( id => host.CommandUnavailable( id ) is null )
+        ];
+    }
+
+    // #471 (9 December: "EPUB/PDF/code adapter behavior is consistent across ribbon, menu, palette and shortcut"). The states of the matrix must
+    // tell the documents apart, and every surface asks the same router (ContentPlacementAvailability, CommandRouting).
+    [ AvaloniaFact( DisplayName = "The states of the command matrix tell an empty project, Design, Code and a scan apart" ) ]
+    public void CommandStatesDiffer()
+    {
+        var states = OfferedByState().ToDictionary( state => state.State, state => state.Offered );
+        Assert.All( states.Values, offered => Assert.Contains( "open-project", offered ) );
+        Assert.DoesNotContain( "none", WhereOffered( "metadata" ) );
+        Assert.Equal( [ "code", "design" ], WhereOffered( "bold" ) );
+        Assert.Equal( [ "code" ], WhereOffered( "source-find" ) );
+        Assert.Equal( [ "pdf" ], WhereOffered( "pdf-night-colors" ) );
+        return;
+
+        IEnumerable<string> WhereOffered( string id ) => states.Where( state => state.Value.Contains( id ) ).Select( state => state.Key ).Order( StringComparer.Ordinal );
     }
 
     private static void CheckCatalogRows( StudioWindow studio )

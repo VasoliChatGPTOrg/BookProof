@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia.Platform.Storage;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.RichContent;
 
@@ -99,7 +100,7 @@ public sealed class SourceImageDialog : OperationDialogView<LatestOperation>
         {
             if ( work.IsCurrent )
             {
-                _status.Text = error.Message;
+                _status.Text = FailureReason.Of( error );
             }
         }
         finally

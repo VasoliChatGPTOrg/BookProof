@@ -10,7 +10,7 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
     public delegate Control DecorateParagraph( int index, SelectableTextBlock display, IReadOnlyDictionary<IText, int>? positions );
 
     public static DocumentFlowPanel CreatePanel( WorkspaceState state, Book? book, DocumentPresentation presentation,
-        DesignTextRenderer renderer, Control theme, DesignAlignment? alignment = null )
+        DesignTextRenderer renderer, DesignAlignment? alignment = null )
     {
         var flow = new DocumentFlowPanel
         {
@@ -25,7 +25,7 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
             Edge = renderer.Edge,
             Ink = renderer.Ink
         };
-        flow.Bind( DocumentFlowPanel.ChangeAccentProperty, theme.GetResourceObservable( "Studio.Accent" ) );
+        flow.Bind( DocumentFlowPanel.ChangeAccentProperty, flow.GetResourceObservable( "Studio.Accent" ) );
         return flow;
     }
 

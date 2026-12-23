@@ -52,6 +52,17 @@ internal sealed class StatusLayout : Panel
         }
     }
 
+    /// <summary>Whether the message says why something failed. It then goes before the texts that trim, and gets a row of its own if that is not enough.</summary>
+    internal bool MessageFirst
+    {
+        get;
+        set
+        {
+            field = value;
+            InvalidateMeasure();
+        }
+    }
+
     protected override Size MeasureOverride( Size availableSize )
     {
         foreach ( var part in Children )
@@ -112,7 +123,14 @@ internal sealed class StatusLayout : Panel
             new( [], [], [ zoom ] ) ];
         var rows = WindowWidth >= StudioLayout.Number( "Status.SingleRowWidth", this ) && Fits( one ) ? one :
             WindowWidth >= StudioLayout.Number( "Status.StackedBelow", this ) && Fits( two ) ? two : stacked;
-        return [ .. rows.Select( row => row.Visible() ).Where( row => row.Groups > 0 ) ];
+        Row[] shown = [ .. rows.Select( row => row.Visible() ).Where( row => row.Groups > 0 ) ];
+        if ( !MessageFirst || shown.Any( row => row.State.Contains( message ) && Spare( row, width ) >= _natural[ message ] ) )
+            return shown;
+        return [ new( [ message ], [], [] ),
+            .. shown.Select( row => row with
+        {
+            State = [ .. row.State.Except( [ message ] ) ]
+        } ).Where( row => row.Groups > 0 ) ];
 
         bool Fits( Row[] layout ) => layout.Select( row => row.Visible() ).All( row => Spare( row, width ) >= 0 );
     }
@@ -133,7 +151,8 @@ internal sealed class StatusLayout : Panel
     private List<( Control Part, double Left, double Width )> Share( Row row, double width )
     {
         Dictionary<Control, double> widths = [];
-        var spare = Math.Max( 0, Spare( row, width ) );
+        var spoken = MessageFirst && row.State.Contains( _parts.Message ) ? _natural[ _parts.Message ] : 0;
+        var spare = Math.Max( 0, Spare( row, width ) - spoken );
         foreach ( var part in new[] { _parts.Position, _parts.Processing }.Where( row.End.Contains ) )
         {
             widths[ part ] = Math.Min( _natural[ part ], spare );
@@ -148,7 +167,7 @@ internal sealed class StatusLayout : Panel
         var end = row.End.Sum( part => widths[ part ] ) + PartGap * Math.Max( 0, row.End.Length - 1 );
         var room = width - end - GroupGap * ( row.Groups - 1 );
         var stated = row.State.Where( widths.ContainsKey ).Sum( part => widths[ part ] ) + PartGap * Math.Max( 0, row.State.Length - 1 );
-        var state = row.State.Length == 0 ? 0 : row.Location.Length == 0 ? room : Math.Min( Math.Max( room * StateShare, stated ), room - LocationWidth );
+        var state = row.State.Length == 0 ? 0 : !row.State.Contains( _parts.Message ) ? Math.Min( stated, room ) : row.Location.Length == 0 ? room : Math.Min( Math.Max( room * StateShare, stated + spoken ), room - LocationWidth );
         widths[ _parts.Message ] = Math.Max( 0, state - stated );
         widths[ _parts.Document ] = Math.Max( 0, room - state );
 

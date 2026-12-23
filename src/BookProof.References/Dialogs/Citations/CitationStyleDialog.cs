@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.References;
 
@@ -77,13 +78,10 @@ public sealed class CitationStyleDialog : DialogView
                 _bibliographyText,
                 _findings )
         };
-        var columns = new Grid
+        var columns = new DialogPanes( "CitationStyleDialog.Columns", true, ( null, choices ), ( null, preview ) )
         {
-            ColumnDefinitions = new( "*,*" ),
             Classes = { StudioClasses.CitationStyleColumns }
         };
-        columns.Children.Add( choices );
-        Place( columns, preview, 0, 1 );
         Content = Forms.PreviewForm( [ DialogTitle( Title ) ], _use, columns );
 
         _search.TextChanged += ( _, _ ) => ShowStyles();
@@ -206,7 +204,7 @@ public sealed class CitationStyleDialog : DialogView
         {
             if ( ticket.IsCurrent )
             {
-                _problem.Text = ReferenceUiText.Format( ReferenceUiText.CitationStyleImportFailed, error.Message );
+                _problem.Text = ReferenceUiText.Format( ReferenceUiText.CitationStyleImportFailed, FailureReason.Of( error ) );
             }
             return;
         }

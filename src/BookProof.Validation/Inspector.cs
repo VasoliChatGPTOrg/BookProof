@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Validation.Localization;
 using static Vipl.BookProof.Validation.InspectionRow;
 
@@ -437,7 +438,7 @@ public static partial class Inspector
                 }
                 catch ( Exception e ) when ( e is not OperationCanceledException )
                 {
-                    Issue( InspectionRule.CssParse, e.Message, source, ErrorSeverity );
+                    Issue( InspectionRule.CssParse, FailureReason.Of( e ), source, ErrorSeverity );
                 }
             }
         }

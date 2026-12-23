@@ -7,6 +7,9 @@ namespace Vipl.BookProof.PortableStorage.Tests;
 
 public sealed class StorageSuite
 {
+    /// <summary>How many bytes an entry holds, and how many its archive declares.</summary>
+    public static TheoryData<int, int> Lengths => [ ( 4, 4 ), ( 0, 0 ), ( 5, 4 ), ( 3, 4 ), ( 1, 0 ) ];
+
     // #643. Storage must resolve its own localized failure even when no application module is loaded.
     [ Theory ]
     [ InlineData( "sr-Latn" ) ]
@@ -20,24 +23,21 @@ public sealed class StorageSuite
     }
 
     // #513. The size limits of f19c93bd are checked against the length that an archive declares. They hold only if exactly that many bytes are read.
-    [ Theory( DisplayName = "Content that is as long as its container declares is read whole" ) ]
-    [ InlineData( 0 ) ]
-    [ InlineData( 4 ) ]
-    public async Task DeclaredLength( int length )
+    [ Theory( DisplayName = "Content is read only when it is as long as its container declares" ) ]
+    [ MemberData( nameof( Lengths ) ) ]
+    public async Task DeclaredLength( int real, int declared )
     {
-        var content = Enumerable.Range( 1, length ).Select( value => ( byte ) value ).ToArray();
-        Assert.Equal( content, await DeclaredContent.ReadAsync( new MemoryStream( content ), length, "a.css", TestContext.Current.CancellationToken ) );
-    }
+        var token = TestContext.Current.CancellationToken;
+        byte[] content = [ .. Enumerable.Range( 1, real ).Select( value => ( byte ) value ) ];
+        using var stream = new MemoryStream( content );
+        var reading = DeclaredContent.ReadAsync( stream, declared, "a.css", token );
+        if ( real == declared )
+        {
+            Assert.Equal( content, await reading );
+            return;
+        }
 
-    [ Theory( DisplayName = "Content that is longer or shorter than its container declares is refused by name and not read past its declared end" ) ]
-    [ InlineData( 1, 0 ) ]
-    [ InlineData( 5, 4 ) ]
-    [ InlineData( 3, 4 ) ]
-    public async Task OtherLength( int length, int declared )
-    {
-        using var stream = new MemoryStream( new byte[ length ] );
-        var refusal = await Assert.ThrowsAsync<InvalidDataException>( () => DeclaredContent.ReadAsync( stream, declared, "a.css", TestContext.Current.CancellationToken ) );
-        Assert.Equal( ErrorText.Format( StorageErrors.ArchiveEntryLengthDiffers, "a.css" ), refusal.Message );
-        Assert.True( stream.Position <= declared + 1 );
+        Assert.Equal( ErrorText.Format( StorageErrors.ArchiveEntryLengthDiffers, "a.css" ), ( await Assert.ThrowsAsync<InvalidDataException>( () => reading ) ).Message );
+        Assert.True( stream.Position <= declared + 1, "The content was read past its declared end" );
     }
 }

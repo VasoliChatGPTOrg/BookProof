@@ -13,7 +13,7 @@ function prohibited(file) {
 
 function tooling(file) {
   return /^\.github\/(?:workflows\/[^/]+|actions\/.*\/action)\.ya?ml$/i.test(file) ||
-    /\.(?:sh|bash|ps1|psm1|cmd|bat|props|targets|csproj|mjs|js|cjs)$/i.test(file) ||
+    /\.(?:sh|bash|ps1|psm1|cmd|bat|props|targets|proj|csproj|fsproj|vbproj|pubxml|mjs|js|cjs)$/i.test(file) ||
     /(?:^|\/)(?:package\.json|Dockerfile|Makefile)$/i.test(file);
 }
 
@@ -39,6 +39,8 @@ test('the toolchain gate detects Python across development, packaging and releas
     ['scripts/publish.ps1', 'py -3 package.py'],
     ['scripts/packaging/launcher.sh', '#!/usr/bin/env python3.13'],
     ['Directory.Build.targets', '<Exec Command="uv run build.py" />'],
+    ['build/Browser.proj', '<Exec Command="python3 scripts/publish_browser.py" />'],
+    ['Properties/PublishProfiles/Desktop.pubxml', '<Exec Command="python pack.py" />'],
     ['scripts/module.cjs', "execFileSync('python.exe', args)"]
   ]) {
     assert.ok(tooling(file), file);

@@ -84,8 +84,6 @@ public sealed partial class PdfEvidenceSuite
 
         public IReadOnlyList<PageMarker> BaselinePages => [];
 
-        public Control Theme { get; } = new Border();
-
         public bool Closed { get; private set; }
 
         public bool Writing { get; set; }

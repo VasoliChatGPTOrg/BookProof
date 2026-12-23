@@ -128,6 +128,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
                 data.Add( "references", [ "notes", "module-index", "module-sources" ], width, height );
                 data.Add( "accessibility", [ "module-structure", "validation" ], width, height );
                 data.Add( "automation", [ "automation" ], width, height );
+                // #471: the workspaces without a pane of their own; Structure is in WorkspacePane, and Compare needs a second book.
+                data.Add( "edit", [], width, height );
+                data.Add( "reading", [], width, height );
+                data.Add( "print", [], width, height );
+                data.Add( "designer", [], width, height );
             }
 
             return data;
@@ -141,11 +146,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     public void PurposeWorkspace( string workspace, string[] panes, int width, int height ) => _suite.PurposeWorkspace( workspace, panes, width, height );
 
     // Issue #573, criterion 1 (touch targets) and criterion 4 (names): a sweep of every command found check boxes of 32 DIP, step buttons of 34 and a
-    // text without a name in these dialogs. The workspace checks above do not open them.
+    // text without a name in these dialogs. The workspace checks above do not open them. It also found parts of Source coordinates, Citation style,
+    // Customize workspace and the audit out of reach on a phone (criterion 2, nothing is cut off), so every field has to come into view.
     [ AvaloniaTheory( DisplayName = "A finger can press the check boxes, the fields and the buttons of a dialog on a small screen" ) ]
     [ MemberData( nameof( SmallScreens ) ) ]
     public void DialogTargets( int width, int height ) => _suite.DialogTargets(
-        [ "validation-profile", "proof-options", "proof-rules", "manage-languages", "autocorrect-options", "ink-settings", "licenses" ], width, height );
+        [ "validation-profile", "proof-options", "proof-rules", "manage-languages", "autocorrect-options", "ink-settings", "licenses", "source-coordinates", "citation-style", "workspace-customize",
+            "accessibility-audit", "toc", "metadata", "zotero-web-connect" ], width, height );
 
     // #421, found while its workspaces were tried on a phone: the open tab cannot move into More tabs, so its caption gives way to the commands behind it.
     // The Serbian captions are the longest.
