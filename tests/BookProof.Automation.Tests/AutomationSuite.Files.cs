@@ -89,6 +89,39 @@ public sealed partial class AutomationSuite
         } );
     }
 
+    // #429 (the V17 reference's "Export report") and #648: the report is the run that was shown when the reader asked for it. A plan
+    // replaced meanwhile retires the outcome, as for the plan file, and without a dry run there is nothing to report.
+    [ Fact( DisplayName = "The dry run report needs a run, keeps the run that was shown and reports nothing for a replaced plan" ) ]
+    public async Task ExportsTheShownRun()
+    {
+        var session = await RevisionSessionAsync();
+        using SessionScope<EditingSession> view = new( Factory, session );
+        var editor = view.Find<AutomationSession>()!;
+        editor.Keep( Plan( "aroma" ) );
+        Assert.Null( await editor.ExportReportAsync( PickPlan, ( _, _ ) => throw new InvalidOperationException( "A report without a dry run" ) ) );
+        await editor.PreviewAsync( () =>
+        {
+        }, _ =>
+        {
+        } );
+        AutomationRunReport? written = null;
+        var exported = await editor.ExportReportAsync( PickPlan, ( report, _ ) =>
+        {
+            written = report;
+            return Task.CompletedTask;
+        } );
+        Assert.True( exported is { FileName: "chosen.bpautomation", Refusal: null } );
+        Assert.Equal( editor.Preview!.Changes.Length, written!.Changes.Length );
+        Assert.Equal( Path.GetFileName( session.Project.After!.Name ), written.Book );
+        IOException failure = new( "writer failure" );
+        Assert.Equal( ErrorText.Format( BookModelErrors.SystemReason, failure.Message ), ( await editor.ExportReportAsync( PickPlan, ( _, _ ) => Task.FromException( failure ) ) )?.Refusal );
+        Assert.Null( await editor.ExportReportAsync( PickPlan, ( _, _ ) =>
+        {
+            editor.Keep( Plan( "newer" ) );
+            return Task.CompletedTask;
+        } ) );
+    }
+
     // #598. Portable plans must remain usable before the first book opens.
     private async Task WithoutRevision( Func<EditingSession, SessionScope<EditingSession>, AutomationSession, Task> run )
     {

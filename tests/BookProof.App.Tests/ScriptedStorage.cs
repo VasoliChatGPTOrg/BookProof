@@ -89,6 +89,8 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => _native.WriteTransformRulesAsync( serialized, path, protectedPaths );
 
+    public Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths ) => _native.WriteAutomationReportAsync( report, path, protectedPaths );
+
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintProfileAsync( profile, path, protectedPaths );
 
     public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintPdfAsync( pdf, path, protectedPaths );

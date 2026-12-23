@@ -32,6 +32,10 @@ public sealed partial class StudioWindow
 
         public Task WritePlanAsync( AutomationPlan plan, string path ) => Window.Storage.WriteAutomationPlanAsync( plan, path, Window.ProtectedFileInputs() );
 
+        public Task<string?> SaveReportPathAsync() => Window.SaveLivePathAsync( FilePatterns.AutomationReportFileName, FilePatterns.AutomationReportPattern );
+
+        public Task WriteReportAsync( AutomationRunReport report, string path ) => Window.Storage.WriteAutomationReportAsync( report, path, Window.ProtectedFileInputs() );
+
         public Task RefreshEditorsAsync() => Window.RefreshAfterDraftEditAsync();
     }
 
@@ -62,6 +66,6 @@ public sealed partial class StudioWindow
         SessionViews.Add( ResetAutomationPanel );
         ContentRefreshing += RefreshAutomation;
         AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => Automation?.ChosenStages( PlanPanel.SelectedResultRows ).Length > 0, UiText.Lookup );
-        commands.Register( _commandRouter, PlanPanel.DryRunAsync, () => _sourceEdits.RunAsync( PlanPanel.ApplyAsync ), PlanPanel.ImportPlanAsync, PlanPanel.ExportPlanAsync );
+        commands.Register( _commandRouter, PlanPanel.DryRunAsync, () => _sourceEdits.RunAsync( PlanPanel.ApplyAsync ), PlanPanel.ImportPlanAsync, PlanPanel.ExportPlanAsync, PlanPanel.ExportReportAsync );
     }
 }

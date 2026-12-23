@@ -41,6 +41,8 @@ internal interface IWorkspaceStorage
 
     Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths );
 
+    Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths );
+
     Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths );
 
     Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths );

@@ -117,7 +117,9 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
                     HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
                     MaxHeight = StudioLayout.Number( "Automation.ComparisonHeight" )
                 },
-                Wrap( host.Command( AutomationCommands.Import, AutomationText.AutomationImport, "download" ), host.Command( AutomationCommands.Export, AutomationText.AutomationExport, "upload" ) )
+                Wrap( host.Command( AutomationCommands.Import, AutomationText.AutomationImport, "download" ),
+                    host.Command( AutomationCommands.Export, AutomationText.AutomationExport, "upload" ),
+                    host.Command( AutomationCommands.Report, AutomationText.AutomationReport, "export-epub" ) )
             }
         };
         panel.AttachedToVisualTree += ( _, _ ) => Refresh();
