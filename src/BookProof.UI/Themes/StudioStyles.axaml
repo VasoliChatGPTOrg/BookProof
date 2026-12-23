@@ -321,11 +321,12 @@
       <SolidColorBrush x:Key="Studio.Document.DarkCanvas">#151A20</SolidColorBrush>
     </ResourceDictionary>
   </Styles.Resources>
-  <!-- One keyboard focus ring for every control, in the accent color that keeps 3:1 in both themes. -->
+  <!-- One keyboard focus ring for every control, in the accent color that keeps 3:1 in both themes. It stands inside the control, because the platform
+       clips it to the bounds of every control that clips its own content, such as a toggle button or a row (#414). -->
   <Style Selector="Window.studio :is(Control)">
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
-        <Border BorderBrush="{DynamicResource Studio.Accent}" BorderThickness="2" CornerRadius="3" Margin="-2" />
+        <Border BorderBrush="{DynamicResource Studio.Accent}" BorderThickness="2" CornerRadius="3" />
       </FocusAdornerTemplate>
     </Setter>
   </Style>
