@@ -87,9 +87,6 @@
   <data name="BibliographySettingsNoBibliography" xml:space="preserve">
     <value>{0} defines no bibliography, so Insert bibliography is refused while it is the project style.</value>
   </data>
-  <data name="BibliographySettingsPreview" xml:space="preserve">
-    <value>Preview</value>
-  </data>
   <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
     <value>Placement: {0}</value>
   </data>
@@ -171,9 +168,6 @@
   <data name="CitationStyleFindings" xml:space="preserve">
     <value>The preview reports {0} things it does not render:</value>
   </data>
-  <data name="CitationStylePreview" xml:space="preserve">
-    <value>Preview</value>
-  </data>
   <data name="CitationStylePreviewChoose" xml:space="preserve">
     <value>Choose a style to preview the citations and bibliography.</value>
   </data>
@@ -185,9 +179,6 @@
   </data>
   <data name="CitationStylePreviewEmpty" xml:space="preserve">
     <value>The project has no references to preview.</value>
-  </data>
-  <data name="CitationStylePreviewBibliography" xml:space="preserve">
-    <value>Bibliography</value>
   </data>
   <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
     <value>This style defines no bibliography.</value>
@@ -423,7 +414,7 @@
   <data name="CitationReplaceSelection" xml:space="preserve">
     <value>Replace it with the citation</value>
   </data>
-  <data name="CitationPreview" xml:space="preserve">
+  <data name="Preview" xml:space="preserve">
     <value>Preview</value>
   </data>
   <data name="CitationPreviewEmpty" xml:space="preserve">
@@ -507,13 +498,10 @@
   <data name="ReferenceUsageEdit" xml:space="preserve">
     <value>Edit citation…</value>
   </data>
-  <data name="ReferenceUsageUnlink" xml:space="preserve">
-    <value>Unlink</value>
-  </data>
   <data name="ReferenceUsageUnlinkHelp" xml:space="preserve">
     <value>Removes the link between the citation and its source. The text of the book stays the same.</value>
   </data>
-  <data name="ReferenceUsageBibliography" xml:space="preserve">
+  <data name="BibliographyLabel" xml:space="preserve">
     <value>Bibliography</value>
   </data>
   <data name="ReferenceUsageBibliographyIn" xml:space="preserve">

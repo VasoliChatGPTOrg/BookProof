@@ -339,13 +339,23 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
         if ( element[ "variable" ] is not { } variable || Variable( variable, scope ) is not { } value )
             return CslResult.Empty();
         var term = variable == Locator ? LocatorLabel( scope ) : variable;
+        return Label( element,
+            term,
+            ( Variable: variable, Value: value ),
+            static input => input.Variable is "number-of-pages" or "number-of-volumes"
+            ? int.TryParse( input.Value, NumberStyles.None, CultureInfo.InvariantCulture, out var count ) && count > 1
+            : Several().IsMatch( input.Value ),
+            scope );
+    }
+
+    /// <summary>Renders either type of label with its own contextual plural rule and the same explicit overrides.</summary>
+    internal CslResult Label<T>( CslElement element, string term, T context, Func<T, bool> contextualPlural, CslScope scope )
+    {
         var plural = element[ "plural" ] switch
         {
             "always" => true,
             "never" => false,
-            _ => variable is "number-of-pages" or "number-of-volumes"
-                ? int.TryParse( value, NumberStyles.None, CultureInfo.InvariantCulture, out var count ) && count > 1
-                : Several().IsMatch( value )
+            _ => contextualPlural( context )
         };
         var text = Locale.Term( term, element[ "form" ] ?? "long", plural );
         return Decorate( element, CslResult.Of( string.IsNullOrEmpty( text ) ? [] : [ new( text ) ] ), scope );

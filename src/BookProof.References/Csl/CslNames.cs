@@ -125,7 +125,7 @@ internal static class CslNames
         {
             var rendered = NameList( evaluator, list, shown, options, nameElement, etAl, scope, Math.Clamp( replaced, 0, shown.Shown ) );
             replaced -= shown.Shown;
-            if ( label is not null && LabelFor( evaluator, label, list.Variable, list.Names.Length, scope ) is { IsEmpty: false } text )
+            if ( label is not null && evaluator.Label( label, list.Variable, list.Names.Length, static count => count > 1, scope ) is { IsEmpty: false } text )
             {
                 rendered = labelFirst ? [ .. text.Segments, .. rendered ] : [ .. rendered, .. text.Segments ];
             }
@@ -370,17 +370,5 @@ internal static class CslNames
             }
         }
         return initials.ToString().TrimEnd();
-    }
-
-    private static CslResult LabelFor( CslEvaluator evaluator, CslElement label, string variable, int count, CslScope scope )
-    {
-        var plural = label[ "plural" ] switch
-        {
-            "always" => true,
-            "never" => false,
-            _ => count > 1
-        };
-        var text = evaluator.Locale.Term( variable, label[ "form" ] ?? "long", plural );
-        return evaluator.Decorate( label, CslResult.Of( string.IsNullOrEmpty( text ) ? [] : [ new( text ) ] ), scope );
     }
 }
