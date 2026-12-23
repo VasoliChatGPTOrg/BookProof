@@ -270,7 +270,7 @@ public abstract partial class GuiSuite : IDisposable
     }
 
     /// <summary>Replaces the navigation document of the sample and reloads the book from its exported bytes.</summary>
-    private static async Task<Book> WithNavigationAsync( Book book, string navigation )
+    private protected static async Task<Book> WithNavigationAsync( Book book, string navigation )
     {
         book.Resources[ "nav.xhtml" ] = [ .. Encoding.UTF8.GetBytes( navigation ) ];
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );

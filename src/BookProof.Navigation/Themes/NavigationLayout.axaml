@@ -26,6 +26,13 @@
     <x:Double x:Key="Studio.Layout.Contents.Indent">14</x:Double>
     <x:Double x:Key="Studio.Layout.Contents.RowHeight">28</x:Double>
     <Thickness x:Key="Studio.Layout.Contents.RowPadding">12,4</Thickness>
+    <Thickness x:Key="Studio.Layout.Contents.TreeRowPadding">4,0,12,0</Thickness>
+    <x:Double x:Key="Studio.Layout.Contents.PickerWidth">150</x:Double>
+    <x:Double x:Key="Studio.Layout.Contents.FlyoutWidth">320</x:Double>
+    <x:Double x:Key="Studio.Layout.Contents.FlyoutHeight">420</x:Double>
+    <x:Double x:Key="Studio.Layout.Contents.FlyoutFrame">40</x:Double>
+    <x:Double x:Key="Studio.Layout.Contents.DrawerWidth">300</x:Double>
+    <Thickness x:Key="Studio.Layout.Contents.DrawerPadding">12</Thickness>
     <Thickness x:Key="Studio.Layout.Contents.ViewsMargin">8,2,8,4</Thickness>
     <Thickness x:Key="Studio.Layout.Contents.ViewPadding">8,2</Thickness>
     <!-- The touch layouts replace the metrics above with these (#573). -->
@@ -45,6 +52,31 @@
   <Style Selector="Window.studio ListBox.studio-contents-list ListBoxItem">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Contents.RowHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.RowPadding}" />
+  </Style>
+  <!-- Contents with levels (#414): each row begins with the button that folds the entries below it, or with the empty place of one. -->
+  <Style Selector="Window.studio ListBox.studio-contents-tree ListBoxItem">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.TreeRowPadding}" />
+  </Style>
+  <Style Selector="Panel.studio-contents-branch">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.IconCommand.Width}" />
+  </Style>
+  <!-- The contents in front of the text, and the picker of the Reading ribbon that opens them there. Its width does not follow the names of the sections. -->
+  <Style Selector="Grid.studio-contents-flyout">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Contents.FlyoutWidth}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-contents-picker Border.studio-choice-value TextBlock">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Contents.PickerWidth}" />
+  </Style>
+  <!-- The contents of the clean screen stand at its left edge, from the top to the bottom or to the bar under the page. -->
+  <Style Selector="Window.studio Border.studio-contents-drawer">
+    <Setter Property="Grid.Row" Value="1" />
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Contents.DrawerWidth}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.DrawerPadding}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="BoxShadow" Value="5 0 20 0 #50000000" />
   </Style>
   <Style Selector="Window.studio :is(Grid).studio-find-panel">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Inset}" />

@@ -203,8 +203,8 @@ public sealed partial class ReadingChecks
         RenderFrame( studio );
         var bar = studio.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( StudioClasses.CleanReadingBar ) && border.IsEffectivelyVisible );
         var tools = bar.GetVisualDescendants().OfType<Button>().ToArray();
-        // #414 ("transient toolbar with pen/note/navigation and clear exit") put the screens in front of them.
-        Assert.Equal( [ "read-previous-screen", "read-next-screen", "annotations-show", "annotate-note", "ink-pen", "ink-pencil", "ink-marker", "ink-eraser", "reading-clean" ], Offered() );
+        // #414 ("transient toolbar with pen/note/navigation and clear exit", "no permanent panel in clean mode") put the contents and the screens in front of them.
+        Assert.Equal( [ "book-contents", "read-previous-screen", "read-next-screen", "annotations-show", "annotate-note", "ink-pen", "ink-pencil", "ink-marker", "ink-eraser", "reading-clean" ], Offered() );
         Assert.True( bar.Opacity < .5, "The bar does not stand back while nobody uses it" );
         Press( "ink-marker" );
         Assert.True( ink.Page.TakesInk && Pressed( "ink-marker" ) && bar is { IsPointerOver: true, Opacity: 1 } );

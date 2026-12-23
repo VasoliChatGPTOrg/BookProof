@@ -13,7 +13,11 @@ public sealed record ReadingActions( Func<Task> ToggleJustification,
     Action<BookSide, bool> ScrollToBoundary,
     Func<BookSide, int, ScreenTurn> TurnScreen,
     Action<string> Report,
-    Action ToggleClean );
+    Action ToggleClean )
+{
+    /// <summary>Goes to a chapter that the reader asked for. A host that remembers where the reader has been records it, other than the turn of a page.</summary>
+    public Func<DocumentLocation, Task> Go { get; init; } = Open;
+}
 
 /// <summary>Navigate the active book's spine. A delayed open must not scroll a later document or a replacement session.</summary>
 public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Func<string, string> text )
@@ -60,17 +64,17 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
     {
         var session = current()!;
         var documents = session.BookFor( session.Workspace.ActiveSide )!.Documents;
-        return OpenAsync( actions, start ? documents[ 0 ] : documents[ ^ 1 ], start );
+        return OpenAsync( actions, actions.Go, start ? documents[ 0 ] : documents[ ^ 1 ], start );
     }
 
     /// <summary>Opens a chapter at its beginning or at its end.</summary>
-    private async Task OpenAsync( ReadingActions actions, ContentDocument document, bool start )
+    private async Task OpenAsync( ReadingActions actions, Func<DocumentLocation, Task> open, ContentDocument document, bool start )
     {
         var session = current()!;
         var state = session.Workspace;
         var side = state.ActiveSide;
         var book = session.BookFor( side )!;
-        await actions.Open( new( side, document.Path ) );
+        await open( new( side, document.Path ) );
         if ( ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( side ), book ) && state.ActiveSide == side && state.ActivePath == document.Path )
         {
             actions.ScrollToBoundary( side, start );
@@ -88,7 +92,7 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
 
         // The last screen of the whole book can begin with an earlier chapter than its last one.
         if ( index >= 0 && index < book.Documents.Count && !( turning && state.ScopeFor( side, book ) == BookViewScope.EntireEpub ) )
-            return turning ? OpenAsync( actions, book.Documents[ index ], direction > 0 ) : actions.Open( new( side, book.Documents[ index ].Path ) );
+            return turning ? OpenAsync( actions, actions.Open, book.Documents[ index ], direction > 0 ) : actions.Go( new( side, book.Documents[ index ].Path ) );
         actions.Report( direction < 0 ? text( "ReadAtFirstChapter" ) : text( "ReadAtLastChapter" ) );
         return Task.CompletedTask;
     }
