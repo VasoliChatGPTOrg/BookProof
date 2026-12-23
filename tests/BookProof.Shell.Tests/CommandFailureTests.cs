@@ -8,7 +8,7 @@ public sealed class CommandFailureTests
 {
     private sealed class NoReports : ICrashReports
     {
-        public string? Record( Exception exception, string origin ) => throw new InvalidOperationException( "An expected failure needs no report.", exception );
+        public string Record( Exception exception, string origin ) => throw new InvalidOperationException( "An expected failure needs no report.", exception );
     }
 
     // AGENTS.md: "user-facing errors belong in the owning localization catalog", and #521: "status/progress/error messages".

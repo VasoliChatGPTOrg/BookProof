@@ -12,7 +12,7 @@ namespace Vipl.BookProof.BookModel.Localization;
 /// words: an entry recognizes the message, and its translation says it with the same path, line and position. A reason
 /// that no entry recognizes is given as the system states it, after words that say so.
 /// </summary>
-public static class FailureReason
+public static partial class FailureReason
 {
     private const string OwnAssemblies = "BookProof";
 
@@ -141,12 +141,15 @@ public static class FailureReason
         return false;
     }
 
+    [ GeneratedRegex( @"\{\d\}" ) ]
+    private static partial Regex FormatItem();
+
     /// <summary>The English entry as an expression that matches its whole text with any arguments, which it returns in their order.</summary>
     private static Regex Wording( string key )
     {
         var english = BookModelErrors.Resources.GetString( key, CultureInfo.InvariantCulture )!;
         var expression = new StringBuilder( "^" );
-        foreach ( var ( index, part ) in Regex.Split( english, @"\{\d\}" ).Index() )
+        foreach ( var ( index, part ) in FormatItem().Split( english ).Index() )
         {
             expression.Append( index > 0 ? "(.*?)" : "" ).Append( Regex.Escape( part.Replace( "{{", "{", StringComparison.Ordinal ).Replace( "}}", "}", StringComparison.Ordinal ) ) );
         }

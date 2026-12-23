@@ -96,11 +96,10 @@ public sealed class FailureReasonTests : IDisposable
         {
             var damaged = archive.ToArray();
             damaged[ position ] ^= 0x5A;
-            if ( Record.Exception( () => ReadArchive( damaged ) ) is InvalidDataException error )
-            {
-                Assert.DoesNotContain( "Sistem javlja", await ReasonAsync( error, "sr-Latn" ) );
-                recognized ++;
-            }
+            if ( Record.Exception( () => ReadArchive( damaged ) ) is not InvalidDataException error )
+                continue;
+            Assert.DoesNotContain( "Sistem javlja", await ReasonAsync( error, "sr-Latn" ) );
+            recognized ++;
         }
         Assert.True( recognized > 100 );
     }
