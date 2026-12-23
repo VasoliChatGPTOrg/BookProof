@@ -1,0 +1,300 @@
+301	ID fragmen ambigu di sumber target saat ini: {0}
+302	ID fragmen tidak ada di sumber target saat ini: {0}
+303	Sumber daya ini hanya baca: {0}
+304	Sumber menyatakan pengodean “{0}” yang tidak dapat dibaca BookProof. Simpan file sebagai UTF-8 atau nyatakan pengodean yang didukung. Tidak ada yang diimpor.
+305	Gunakan referensi lokal yang eksplisit tanpa spasi kosong di awal atau akhir.
+306	Akar XHTML
+307	Sintaks XHTML
+308	Sintaks XML
+309	{0} Baris {1}, posisi {2}.
+310	Tag awal “{0}” di baris {1} posisi {2} tidak cocok dengan tag akhir “{3}”.
+311	File berakhir secara tak terduga. Elemen berikut belum ditutup: {0}.
+312	File berakhir secara tak terduga saat mengurai {0}.
+313	“{0}” adalah token yang tidak terduga. Token yang diharapkan adalah “{1}” atau “{2}”.
+314	“{0}” adalah token yang tidak terduga. Token yang diharapkan adalah “{1}”.
+315	“{0}” adalah token yang tidak terduga. Yang diharapkan adalah spasi kosong.
+316	“{0}”, nilai heksadesimal {1}, adalah karakter atribut yang tidak valid.
+317	“{0}”, nilai heksadesimal {1}, adalah karakter yang tidak valid.
+318	Nama tidak boleh diawali karakter “{0}”, nilai heksadesimal {1}.
+319	Karakter “{0}”, nilai heksadesimal {1}, tidak boleh ada dalam nama.
+320	“]]>” tidak diizinkan dalam data karakter.
+321	“{0}” adalah nama atribut ganda.
+322	“{0}” adalah awalan yang belum dideklarasikan.
+323	Referensi ke entitas yang belum dideklarasikan “{0}”.
+324	Terjadi kesalahan saat mengurai EntityName.
+325	Sintaks referensi entitas numerik heksadesimal tidak valid.
+326	Sintaks referensi entitas numerik desimal tidak valid.
+327	Ada lebih dari satu elemen akar.
+328	Elemen akar tidak ada.
+329	Data di tingkat akar tidak valid.
+330	Tag akhir tidak terduga.
+331	Ada string literal yang belum ditutup.
+332	Komentar XML tidak boleh memuat “--”, dan “-” tidak boleh menjadi karakter terakhir.
+333	Deklarasi XML tidak terduga. Deklarasi XML harus menjadi simpul pertama dalam dokumen, dan tidak boleh ada spasi kosong sebelumnya.
+334	Demi keamanan, DTD dilarang dalam dokumen XML ini. Untuk mengaktifkan pemrosesan DTD, atur properti DtdProcessing pada XmlReaderSettings ke Parse dan teruskan pengaturan itu ke metode XmlReader.Create.
+335	Karakter tidak valid dalam pengodean yang dinyatakan.
+336	Deklarasi namespace tidak valid.
+337	Nomor versi “{0}” tidak valid.
+338	Proses tidak dapat mengakses file “{0}” karena sedang dipakai proses lain.
+339	Tidak dapat menemukan file “{0}”.
+340	Tidak dapat menemukan bagian dari jalur “{0}”.
+341	Akses ke jalur “{0}” ditolak.
+342	File “{0}” sudah ada.
+343	Jalur “{0}” terlalu panjang, atau salah satu bagiannya terlalu panjang.
+344	Sistem file hanya baca: “{0}”
+345	Ruang disk tidak cukup untuk “{0}”.
+346	Ruang disk tidak cukup.
+347	Tidak dapat membaca melewati akhir aliran data.
+348	Header file lokal rusak.
+349	Rekaman akhir direktori pusat tidak ditemukan.
+350	Checksum CRC32 data yang diekstrak tidak cocok dengan nilai yang diharapkan dari arsip.
+351	Entri arsip dikompresi dengan metode kompresi yang tidak didukung.
+352	Pola “{0}” tidak valid pada posisi {1}. {2}
+353	Tanda ) kurang.
+354	Tanda ) terlalu banyak.
+355	Tidak ada apa pun sebelum kuantor “{0}”.
+356	Kuantor bersarang “{0}”.
+357	Himpunan [] tidak ditutup.
+358	Rentang [x-y] berurutan terbalik.
+359	Tidak dapat menyertakan kelas \\{0} dalam rentang karakter.
+360	{{x,y}} tidak sah dengan x > y.
+361	Nomor kuantor dan grup tangkapan harus kurang dari atau sama dengan Int32.MaxValue.
+362	\\ tidak sah di akhir pola.
+363	Urutan escape \\{0} tidak dikenali.
+364	Digit heksadesimal kurang atau tidak valid.
+365	Properti “{0}” tidak dikenal.
+366	Referensi ke nomor grup {0} yang tidak didefinisikan.
+367	Referensi ke nama grup “{0}” yang tidak didefinisikan.
+368	Nama grup tidak valid: nama grup harus diawali karakter kata.
+369	Konstruksi pengelompokan tidak dikenali.
+370	Mesin Regex kehabisan waktu saat mencocokkan pola dengan string input. Ini dapat terjadi karena banyak hal, termasuk input yang sangat besar atau penelusuran balik berlebihan akibat kuantor bersarang, referensi balik, dan faktor lain.
+371	Tidak dapat menerjemahkan byte {0} pada indeks {1} dari halaman kode yang ditentukan ke Unicode.
+372	Dilaporkan oleh sistem: {0}
+373	Direktori pusat rusak.
+374	Jumlah entri yang tercantum di akhir direktori pusat tidak sesuai dengan jumlah entri di direktori pusat.
+375	Offset ke direktori pusat tidak dapat ditampung dalam Int64.
+376	Arsip yang terpecah atau terbagi ke beberapa media tidak didukung.
+377	Kata sandi diperlukan untuk entri terenkripsi.
+378	Perbandingan
+379	Kembali ke editor
+380	2 arah
+381	3 arah
+382	Sumber
+383	Tinjauan massal
+384	Pilih file…
+385	Properti sumber
+386	Hapus sumber
+387	OCR asli
+388	EPUB saat ini
+389	PDF pindaian
+390	Perbandingan gaya
+391	Struktur HTML
+392	Opsi perbedaan
+393	Perubahan pertama
+394	Perubahan terakhir
+395	Semua perubahan
+396	Dikonfirmasi
+397	Dipulihkan
+398	Dilewati
+399	Status perubahan
+400	Pemformatan
+401	Jenis
+402	Perubahan terlihat
+403	Laporan tinjauan
+404	Massal
+405	Membaca baris demi baris
+406	Sumber referensi yang terlihat
+407	Tampilkan referensi asli
+408	Tampilkan referensi PDF pindaian
+409	Biarkan setidaknya satu sumber referensi terlihat.
+410	Teks asli disembunyikan dari tampilan. Teks itu tetap terlampir dan perbandingan tidak berubah.
+411	Teks asli terlihat lagi.
+412	PDF pindaian disembunyikan dari tampilan. PDF itu tetap terlampir beserta penyelarasannya.
+413	PDF pindaian terlihat.
+414	Lampirkan teks asli sebelum menampilkannya.
+415	Lampirkan PDF pindaian sebelum menampilkannya.
+416	Buka ruang kerja Bandingkan untuk memilih sumber referensi yang terlihat.
+417	Batal
+418	Sumber daya tata letak harus berupa bilangan positif yang terhingga: {0}
+419	Tutup
+420	Diwarisi
+421	Pratinjau
+422	Simpan
+423	Buka lokasi
+424	Penggunaan gaya yang dipilih
+425	Impor…
+426	{0} · {1}
+427	Terapkan
+428	[spasi tanpa putus]
+429	Pilih penggantian yang akan diterapkan
+430	Posisi sumber {0}: {1} · {2} → {3}
+431	HTML saat ini
+432	Sisipkan
+433	Bahasa
+434	Tidak ditentukan
+435	Bagian saat ini
+436	Seluruh buku
+437	Ekspor…
+438	{0} perubahan diusulkan
+439	Pilihan
+440	Rata tengah
+441	Rata kiri
+442	Rata kanan
+443	Terapkan ke draf
+444	Ekspor EPUB
+445	Buka EPUB revisi dahulu.
+446	Ganti nama
+447	Validasi
+448	Perataan
+449	File yang terpengaruh
+450	Kesalahan
+451	Peringatan
+452	miring
+453	Tempel dengan opsi
+454	Asli
+455	Revisi
+456	Draf
+457	Dapat diedit
+458	Hanya baca
+459	Catatan kaki
+460	{0} · {1} · {2} · {3}
+461	Teks
+462	{0} · {1} · {2}
+463	Draf tidak valid yang dikecualikan ({0})
+464	Opsi
+465	Perubahan
+466	Pindahkan elemen
+467	Aturan transformasi CSS
+468	Aturan transformasi HTML
+469	Aturan transformasi teks
+470	CSS
+471	Elemen
+472	Pemformatan
+473	Paragraf
+474	Gaya
+475	Tipografi
+476	Grup lainnya
+477	Item galeri berikutnya
+478	Item galeri sebelumnya
+479	Ukuran indentasi dalam kolom
+480	Margin kiri
+481	Spasi baris
+482	Margin kanan
+483	{0} {1}
+484	Nonaktif
+485	Aktif
+486	{0} · {1}
+487	Hlm. EPUB {0}
+488	Tinjau
+489	Setiap sumber daya HTML memiliki editor dan draf sendiri. Pemilihan, pengetikan, penempelan, dan pengeditan paragraf tetap berada di file itu. Menggabungkan atau memisahkan file EPUB memerlukan perintah struktural tersendiri dan tidak tersedia di sini.
+490	Tab lainnya
+491	Gelap
+492	Terang
+493	Daftar isi
+494	tidak ada buku yang dipilih
+495	Paskan lebar
+496	Koreksi yang diterapkan pada draf revisi: {0}.
+497	Sumber, pilihan, atau profil berubah saat koreksi terbuka. Pengeditan Anda yang lebih baru dipertahankan.
+498	Pilih objek yang bersesuaian di dokumen.
+499	XHTML saat ini
+500	Aktif
+501	Nonaktif
+502	Pengeditan yang belum diterapkan tidak disertakan.
+503	Cari kata di kamus saat diklik
+504	Klik kata untuk mencarinya di kamus, atau tekan F2 untuk mengedit teks.
+505	Saat diklik
+506	Bahasa kamus
+507	Otomatis
+508	Cari kata di kamus
+509	Mencari kata di kamus yang diimpor untuk bahasanya. Hanya file itu yang dibaca; kata dikirim ke wiktionary.org hanya saat Anda menekan Buka di Wiktionary. Kata yang tidak ada di kamus belum tentu salah. Kamus yang Anda tambahkan mendapat bahasa yang tercantum di bidang Bahasa.
+510	Kata
+511	Cari di kamus
+512	Artikel
+513	Kamus yang diimpor
+514	Tambah kamus…
+515	Hapus kamus
+516	Artikel yang ditemukan untuk “{1}”: {0}.
+517	Tidak ada kamus yang diimpor untuk bahasa ini yang memuat “{0}”. Itu tidak berarti katanya salah.
+518	Pencarian tidak dapat memeriksa semua kamus.
+519	Belum ada kamus yang diimpor untuk bahasa ini ({0}). Tambahkan kamus StarDict untuk mencari kata.
+520	bahasa belum diatur
+521	Ketik sebuah kata, atau letakkan kursor di dalam kata sebelum membuka pencarian kamus.
+522	{0} — {1} ({2})\n{3}
+523	persis
+524	kapitalisasi berbeda
+525	bentuk kata
+526	aksara lain
+527	{0} · {1} · lema: {2}
+528	{0} — tidak dapat dibaca: {1}
+529	Kamus “{0}” ditambahkan (lema: {1}).
+530	{0} dihapus dari daftar kamus; filenya tidak disentuh.
+531	Kamus yang dipilih telah berubah. Tinjau daftar terbaru dan coba lagi.
+532	Daftar kamus tidak dapat disimpan.
+533	Impor kamus StarDict (.ifo)
+534	Kamus tidak ditambahkan: {0}
+535	Buka di Wiktionary
+536	Membuka halaman kata ini di wiktionary.org di browser Anda. Kata dikirim hanya saat Anda menekan tombol ini.
+537	Halaman kata ini di {0} dibuka di browser.
+538	Browser tidak dapat dibuka untuk {0}; tidak ada yang dikirim.
+539	Cari kata di samping teks
+540	Sorotan
+541	Cari kata
+542	Pengaturan kamus
+543	Tambah catatan
+544	{0} · {1}
+545	Hanya kamus yang diimpor yang dibaca. Kata dikirim hanya saat Anda membuka Wiktionary.
+546	Kamus
+547	Edit paragraf ini di Kode untuk mempertahankan markup XHTML-nya.
+548	Paragraf yang dipilih tidak ada lagi.
+549	Penggantian tidak dapat melintasi batas file XHTML. Ganti di setiap file secara terpisah.
+550	Halaman EPUB {0}
+551	 · #{0}
+552	Buka EPUB revisi yang dapat diedit dahulu.
+553	Rentang penggantian tumpang tindih atau tidak valid di {0}
+554	Rentang teks hasil render tumpang tindih di {0}
+555	Substitusi tangkapan/konteks regex tidak didukung dalam teks pengganti. Gunakan pengganti literal tanpa $1, ${{name}}, $&, $$, atau sintaks substitusi sejenis.
+556	Pencarian hasil render
+557	Penggantian tidak dapat memecah skalar Unicode. Sesuaikan regex agar mencocokkan karakter utuh.
+558	Penggantian hanya tersedia untuk isi revisi yang dapat diedit.
+559	Pilih hasil pencarian di revisi dahulu.
+560	Rentang teks hasil render tidak dipetakan dengan aman. Jalankan Temukan lagi.
+561	Revisi berubah. Lakukan pratinjau penggantian lagi.
+562	Sumber berubah. Tidak ada yang diganti; lakukan pratinjau lagi: {0}
+563	Sumber berubah sejak pencarian. Jalankan Temukan lagi: {0}
+564	Kecocokan hasil render ini memuat pemisah buatan atau batas teks yang tidak didukung/tidak utuh. Pilih teks utuh di dalam satu file dan coba lagi.
+565	Sumber aktif.
+566	{0} · {1} · {2} · {3}
+567	Garis titik-titik vertikal menandai isi tanpa pasangan. Garis titik-titik horizontal menandai ruang yang ditambahkan untuk menyelaraskan teks yang cocok.
+568	Gambar buku
+569	Lihat referensi gambar untuk {0} di Kode.
+570	Halaman ini tidak memiliki teks atau gambar sebagai tempat tinta.
+571	Tinta di halaman
+572	Tidak dapat menampilkan {0}.
+573	Buka elemen <{0}> di Kode untuk melihat isinya.
+574	Teks paragraf
+575	{0} rentang pemformatan langsung
+576	Penggaris tampilan dokumen dalam piksel CSS
+577	Draf belum diterapkan.
+578	Klik di tempat Anda ingin mengetik, atau tekan F2 untuk mengedit teks yang dipilih.
+579	Pilih gambar ini, lalu gunakan Sisipkan atau edit gambar untuk mengubah sumber dan deskripsi aksesibilitasnya.
+580	{0} · ketebalan {1} · lebar {2} · {3} · {4:N0} glif
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	oblik
+583	tegak
+584	{0} × {1} piksel
+585	Draf tidak valid dan belum diterapkan.
+586	Tidak ada pratinjau untuk jenis sumber daya ini.
+587	Buka di Kode
+588	Pilih dan salin teks. Sumber ini tidak dapat diubah.
+589	Ubah ukuran kolom sumber {0} dan {1}
+590	Ubah ukuran panel Kode dan Desain
+591	Ubah ukuran kedua tampilan dokumen
+592	Seret atau gunakan tombol panah Kiri/Kanan untuk mengubah ukuran. Home atau klik dua kali menyeimbangkan panel.
+593	Seret atau gunakan tombol panah Atas/Bawah untuk mengubah ukuran. Home atau klik dua kali menyeimbangkan panel.
+594	Seret atau gunakan tombol panah Kiri/Kanan untuk mengubah ukuran. Home atau klik dua kali menyeimbangkan semua kolom sumber.
+595	{0} · {1}
+596	Tidak ada pratinjau: byte ini bukan font yang dapat dibaca.
+597	Tidak ada pratinjau: byte ini bukan gambar yang dapat dibaca.
+598	Pengeditan mengubah draf revisi. Terapkan, Simpan, dan Ekspor tidak pernah menimpa sumber asli.
+599	Draf tidak valid
+600	Sumber tidak valid

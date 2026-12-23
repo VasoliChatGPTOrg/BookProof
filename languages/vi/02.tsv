@@ -1,0 +1,300 @@
+301	ID phân đoạn không rõ ràng trong mã nguồn đích hiện tại: {0}
+302	Thiếu ID phân đoạn trong mã nguồn đích hiện tại: {0}
+303	Tài nguyên này chỉ đọc: {0}
+304	Mã nguồn khai báo bảng mã “{0}” mà BookProof không đọc được. Hãy lưu tệp dưới dạng UTF-8 hoặc khai báo bảng mã được hỗ trợ. Chưa nhập gì.
+305	Dùng tham chiếu cục bộ viết đầy đủ, không có khoảng trắng ở đầu hay cuối.
+306	Phần tử gốc XHTML
+307	Cú pháp XHTML
+308	Cú pháp XML
+309	{0} Dòng {1}, vị trí {2}.
+310	Thẻ mở “{0}” ở dòng {1} vị trí {2} không khớp với thẻ đóng “{3}”.
+311	Tệp kết thúc đột ngột. Các phần tử sau chưa được đóng: {0}.
+312	Tệp kết thúc đột ngột khi đang phân tích {0}.
+313	Không chờ đợi “{0}” ở đây. Cần có “{1}” hoặc “{2}”.
+314	Không chờ đợi “{0}” ở đây. Cần có “{1}”.
+315	Không chờ đợi “{0}” ở đây. Cần có khoảng trắng.
+316	“{0}”, giá trị thập lục phân {1}, là ký tự không hợp lệ trong thuộc tính.
+317	“{0}”, giá trị thập lục phân {1}, là ký tự không hợp lệ.
+318	Tên không thể bắt đầu bằng ký tự “{0}”, giá trị thập lục phân {1}.
+319	Tên không thể chứa ký tự “{0}”, giá trị thập lục phân {1}.
+320	Không được phép có “]]>” trong dữ liệu ký tự.
+321	Tên thuộc tính “{0}” bị trùng lặp.
+322	Tiền tố “{0}” chưa được khai báo.
+323	Tham chiếu đến thực thể chưa khai báo “{0}”.
+324	Đã xảy ra lỗi khi phân tích tên thực thể.
+325	Cú pháp tham chiếu thực thể dạng số thập lục phân không hợp lệ.
+326	Cú pháp tham chiếu thực thể dạng số thập phân không hợp lệ.
+327	Có nhiều phần tử gốc.
+328	Thiếu phần tử gốc.
+329	Dữ liệu ở cấp gốc không hợp lệ.
+330	Thẻ đóng không đúng chỗ.
+331	Có một chuỗi ký tự chưa được đóng.
+332	Chú thích XML không thể chứa “--” và “-” không thể là ký tự cuối cùng.
+333	Khai báo XML không đúng chỗ. Khai báo XML phải là nút đầu tiên trong tài liệu và không được có khoảng trắng phía trước.
+334	Vì lý do bảo mật, DTD bị cấm trong tài liệu XML này. Để bật xử lý DTD, hãy đặt thuộc tính DtdProcessing của XmlReaderSettings thành Parse rồi truyền các cài đặt vào phương thức XmlReader.Create.
+335	Ký tự không hợp lệ trong bảng mã đã cho.
+336	Khai báo không gian tên không hợp lệ.
+337	Số phiên bản “{0}” không hợp lệ.
+338	Không thể truy cập tệp “{0}” vì tệp đang được một tiến trình khác sử dụng.
+339	Không tìm thấy tệp “{0}”.
+340	Không tìm thấy một phần của đường dẫn “{0}”.
+341	Truy cập vào đường dẫn “{0}” bị từ chối.
+342	Tệp “{0}” đã tồn tại.
+343	Đường dẫn “{0}” quá dài, hoặc một thành phần của đường dẫn quá dài.
+344	Hệ thống tệp chỉ đọc: “{0}”
+345	Không đủ dung lượng đĩa cho “{0}”.
+346	Không đủ dung lượng đĩa.
+347	Không thể đọc quá điểm cuối của luồng.
+348	Một phần đầu tệp cục bộ bị hỏng.
+349	Không tìm thấy bản ghi cuối thư mục trung tâm (End of Central Directory).
+350	Tổng kiểm CRC32 của dữ liệu đã giải nén không khớp với giá trị trong tệp lưu trữ.
+351	Mục trong tệp lưu trữ được nén bằng phương pháp không được hỗ trợ.
+352	Mẫu “{0}” không hợp lệ tại vị trí {1}. {2}
+353	Thiếu dấu ).
+354	Thừa dấu ).
+355	Lượng từ “{0}” không đứng sau gì cả.
+356	Lượng từ lồng nhau “{0}”.
+357	Tập ký tự [] chưa được đóng.
+358	Khoảng [x-y] bị đảo thứ tự.
+359	Không thể đưa lớp \\{0} vào khoảng ký tự.
+360	{{x,y}} không hợp lệ vì x > y.
+361	Số của lượng từ và nhóm bắt phải nhỏ hơn hoặc bằng Int32.MaxValue.
+362	Dấu \\ không hợp lệ ở cuối mẫu.
+363	Không nhận ra chuỗi thoát \\{0}.
+364	Chữ số thập lục phân thiếu hoặc không hợp lệ.
+365	Thuộc tính không rõ “{0}”.
+366	Tham chiếu đến số nhóm chưa xác định {0}.
+367	Tham chiếu đến tên nhóm chưa xác định “{0}”.
+368	Tên nhóm không hợp lệ: tên nhóm phải bắt đầu bằng một ký tự từ.
+369	Không nhận ra cấu trúc nhóm.
+370	Bộ máy biểu thức chính quy đã hết thời gian chờ khi khớp mẫu với chuỗi đầu vào. Có nhiều nguyên nhân, chẳng hạn đầu vào rất lớn hoặc quay lui quá nhiều do lượng từ lồng nhau, tham chiếu ngược và các yếu tố khác.
+371	Không thể chuyển các byte {0} tại vị trí {1} từ trang mã đã chỉ định sang Unicode.
+372	Hệ thống báo: {0}
+373	Thư mục trung tâm của tệp lưu trữ bị hỏng.
+374	Số mục ghi ở bản ghi cuối thư mục trung tâm không khớp với số mục trong thư mục trung tâm.
+375	Độ lệch đến thư mục trung tâm không thể chứa trong Int64.
+376	Không hỗ trợ tệp lưu trữ chia nhỏ hoặc trải trên nhiều phần.
+377	Cần có mật khẩu cho các mục được mã hóa.
+378	So sánh
+379	Về trình soạn thảo
+380	2 bên
+381	3 bên
+382	Nguồn
+383	Duyệt hàng loạt
+384	Chọn tệp…
+385	Thuộc tính nguồn
+386	Gỡ bỏ nguồn
+387	OCR gốc
+388	EPUB hiện tại
+389	PDF quét
+390	So sánh kiểu
+391	Cấu trúc HTML
+392	Tùy chọn so sánh
+393	Thay đổi đầu
+394	Thay đổi cuối
+395	Mọi thay đổi
+396	Đã xác nhận
+397	Đã khôi phục
+398	Đã bỏ qua
+399	Trạng thái thay đổi
+400	Định dạng
+401	Loại
+402	Thay đổi hiển thị
+403	Báo cáo duyệt
+404	Hàng loạt
+405	Đọc từng dòng
+406	Nguồn đối chiếu hiển thị
+407	Hiện bản gốc để đối chiếu
+408	Hiện PDF quét để đối chiếu
+409	Giữ ít nhất một nguồn đối chiếu hiển thị.
+410	Bản gốc đã được ẩn. Bản gốc vẫn được đính kèm và phần so sánh không thay đổi.
+411	Bản gốc đã hiển thị trở lại.
+412	PDF quét đã được ẩn. PDF vẫn được đính kèm cùng phần căn khớp.
+413	PDF quét đang hiển thị.
+414	Đính kèm một bản gốc trước khi hiển thị.
+415	Đính kèm một PDF quét trước khi hiển thị.
+416	Mở không gian làm việc So sánh để chọn các nguồn đối chiếu hiển thị.
+417	Hủy
+418	Tài nguyên bố cục phải là một số dương hữu hạn: {0}
+419	Đóng
+420	Kế thừa
+421	Xem trước
+422	Lưu
+423	Đi đến
+424	Nơi dùng kiểu đã chọn
+425	Nhập…
+426	{0} · {1}
+427	Áp dụng
+428	[dấu cách không ngắt]
+429	Chọn các thay thế để áp dụng
+430	Vị trí nguồn {0}: {1} · {2} → {3}
+431	HTML hiện tại
+432	Chèn
+433	Ngôn ngữ
+434	Chưa xác định
+435	Phần hiện tại
+436	Toàn bộ sách
+437	Xuất…
+438	{0} thay đổi đề xuất
+439	Vùng chọn
+440	Căn giữa
+441	Căn trái
+442	Căn phải
+443	Áp dụng vào bản nháp
+444	Xuất EPUB
+445	Trước tiên hãy mở một EPUB làm Bản hiệu đính.
+446	Đổi tên
+447	Xác thực
+448	Căn chỉnh
+449	Tệp bị ảnh hưởng
+450	Lỗi
+451	Cảnh báo
+452	nghiêng
+453	Dán có tùy chọn
+454	Bản gốc
+455	Bản hiệu đính
+456	Bản nháp
+457	Sửa được
+458	Chỉ đọc
+459	Cước chú
+460	{0} · {1} · {2} · {3}
+461	Văn bản
+462	{0} · {1} · {2}
+463	Không tính bản nháp không hợp lệ ({0})
+464	Tùy chọn
+465	Thay đổi
+466	Di chuyển phần tử
+467	Quy tắc chuyển đổi CSS
+468	Quy tắc chuyển đổi HTML
+469	Quy tắc chuyển đổi văn bản
+470	CSS
+471	Phần tử
+472	Định dạng
+473	Đoạn văn
+474	Kiểu
+475	Trình bày chữ
+476	Nhóm khác
+477	Các mục tiếp theo trong bộ sưu tập
+478	Các mục trước trong bộ sưu tập
+479	Độ thụt lề tính bằng cột
+480	Lề trái
+481	Giãn dòng
+482	Lề phải
+483	{0} {1}
+484	Tắt
+485	Bật
+486	{0} · {1}
+487	EPUB tr. {0}
+488	Duyệt
+489	Mỗi tài nguyên HTML có trình soạn thảo và bản nháp riêng. Việc chọn, gõ, dán và sửa đoạn văn chỉ diễn ra trong tệp đó. Nối hoặc tách các tệp EPUB cần một lệnh cấu trúc riêng và không có ở đây.
+490	Tab khác
+491	Tối
+492	Sáng
+493	Mục lục
+494	chưa chọn sách
+495	Vừa chiều rộng
+496	Đã áp dụng nội dung sửa vào bản nháp hiệu đính: {0}.
+497	Nguồn, vùng chọn hoặc cấu hình đã thay đổi khi cửa sổ sửa đang mở. Các chỉnh sửa mới hơn của bạn được giữ lại.
+498	Chọn đối tượng tương ứng trong tài liệu.
+499	XHTML hiện tại
+500	Bật
+501	Tắt
+502	Không bao gồm các chỉnh sửa chưa áp dụng.
+503	Tra từ khi nhấp vào
+504	Nhấp vào một từ để tra, hoặc nhấn F2 để chỉnh sửa văn bản.
+505	Khi nhấp
+506	Ngôn ngữ từ điển
+507	Tự động
+508	Tra từ trong từ điển
+509	Tra từ trong các từ điển đã nhập cho ngôn ngữ của từ đó. Chỉ những tệp ấy được đọc; từ chỉ được gửi đến wiktionary.org khi bạn nhấn Mở trong Wiktionary. Từ không có trong từ điển không hẳn là lỗi. Từ điển bạn thêm được gán ngôn ngữ trong trường Ngôn ngữ.
+510	Từ
+511	Tra
+512	Mục từ
+513	Từ điển đã nhập
+514	Thêm từ điển…
+515	Gỡ bỏ từ điển
+516	Số mục từ tìm thấy cho “{1}”: {0}.
+517	Không từ điển đã nhập nào của ngôn ngữ này có “{0}”. Điều đó không có nghĩa từ này là lỗi.
+518	Không thể tra trong tất cả các từ điển.
+519	Chưa nhập từ điển nào cho ngôn ngữ này ({0}). Thêm một từ điển StarDict để tra từ.
+520	chưa đặt ngôn ngữ
+521	Nhập một từ, hoặc đặt con trỏ vào một từ trước khi mở phần tra từ.
+522	{0} — {1} ({2})\n{3}
+523	chính xác
+524	khác hoa thường
+525	dạng từ
+526	hệ chữ khác
+527	{0} · {1} · mục từ: {2}
+528	{0} — không đọc được: {1}
+529	Đã thêm từ điển “{0}” (mục từ: {1}).
+530	Đã gỡ {0} khỏi danh sách từ điển; các tệp của từ điển không bị động đến.
+531	Từ điển đã chọn đã thay đổi. Hãy xem lại danh sách cập nhật rồi thử lại.
+532	Không thể lưu danh sách từ điển.
+533	Nhập từ điển StarDict (.ifo)
+534	Chưa thêm được từ điển: {0}
+535	Mở trong Wiktionary
+536	Mở trang của từ trên wiktionary.org trong trình duyệt. Từ chỉ được gửi khi bạn nhấn nút này.
+537	Đã mở trang của từ trên {0} trong trình duyệt.
+538	Không thể mở trình duyệt cho {0}; chưa gửi gì.
+539	Tra từ bên cạnh văn bản
+540	Tô sáng
+541	Tra từ
+542	Cài đặt từ điển
+543	Thêm ghi chú
+544	{0} · {1}
+545	Chỉ đọc các từ điển đã nhập. Từ chỉ được gửi khi bạn mở Wiktionary.
+546	Từ điển
+547	Chỉnh sửa đoạn văn này trong Mã để giữ mã đánh dấu XHTML.
+548	Đoạn văn đã chọn không còn tồn tại.
+549	Không thể thay thế vượt qua ranh giới tệp XHTML. Hãy thay thế riêng trong từng tệp.
+550	Trang EPUB {0}
+551	 · #{0}
+552	Trước tiên hãy mở một EPUB hiệu đính sửa được.
+553	Các khoảng thay thế chồng lên nhau hoặc không hợp lệ trong {0}
+554	Các khoảng văn bản hiển thị chồng lên nhau trong {0}
+555	Nội dung thay thế không hỗ trợ phép thế nhóm bắt/ngữ cảnh của biểu thức chính quy. Hãy dùng nội dung nguyên văn, không có $1, ${{name}}, $&, $$ hay cú pháp thế tương tự.
+556	Tìm trong văn bản hiển thị
+557	Không thể thay thế làm tách một giá trị vô hướng Unicode. Hãy sửa biểu thức chính quy để khớp với ký tự trọn vẹn.
+558	Chỉ có thể thay thế trong nội dung hiệu đính sửa được.
+559	Trước tiên hãy chọn một kết quả tìm kiếm trong bản hiệu đính.
+560	Khoảng văn bản hiển thị không được ánh xạ chắc chắn. Hãy chạy Tìm lại.
+561	Bản hiệu đính đã thay đổi. Hãy xem trước lại phần thay thế.
+562	Nguồn đã thay đổi. Chưa thay thế gì; hãy xem trước lại: {0}
+563	Nguồn đã thay đổi kể từ lần tìm kiếm. Hãy chạy Tìm lại: {0}
+564	Kết quả khớp này chứa dấu phân cách được tạo tự động hoặc ranh giới văn bản không được hỗ trợ/không trọn vẹn. Hãy chọn văn bản trọn vẹn trong một tệp rồi thử lại.
+565	Nguồn đang hoạt động.
+566	{0} · {1} · {2} · {3}
+567	Đường chấm dọc đánh dấu nội dung không có cặp. Đường chấm ngang đánh dấu khoảng trống được thêm để căn khớp văn bản tương ứng.
+568	Hình ảnh trong sách
+569	Xem tham chiếu hình ảnh của {0} trong Mã.
+570	Trang này không có văn bản hay hình ảnh để đặt nét mực.
+571	Nét mực trên trang
+572	Không thể hiển thị {0}.
+573	Mở phần tử <{0}> trong Mã để xem nội dung.
+574	Văn bản của đoạn
+575	{0} khoảng định dạng trực tiếp
+576	Thước của dạng xem tài liệu, tính bằng pixel CSS
+577	Bản nháp chưa áp dụng.
+578	Nhấp vào nơi bạn muốn gõ, hoặc nhấn F2 để chỉnh sửa văn bản đã chọn.
+579	Chọn hình ảnh này, rồi dùng Chèn hoặc chỉnh sửa hình ảnh để thay đổi nguồn và mô tả trợ năng.
+580	{0} · độ đậm {1} · độ rộng {2} · {3} · {4:N0} ký hình
+581	AaBbCc 0123 ĂăÂâĐđÊêÔôƠơƯư
+582	xiên
+583	đứng
+584	{0} × {1} pixel
+585	Bản nháp chưa áp dụng không hợp lệ.
+586	Không có bản xem trước cho loại tài nguyên này.
+587	Mở trong Mã
+588	Chọn và sao chép văn bản. Không thể thay đổi nguồn này.
+589	Đổi cỡ cột nguồn {0} và {1}
+590	Đổi cỡ ngăn Mã và Thiết kế
+591	Đổi cỡ hai dạng xem của tài liệu
+592	Kéo hoặc dùng phím mũi tên trái/phải để đổi cỡ. Nhấn Home hoặc nhấp đúp để chia đều các ngăn.
+593	Kéo hoặc dùng phím mũi tên lên/xuống để đổi cỡ. Nhấn Home hoặc nhấp đúp để chia đều các ngăn.
+594	Kéo hoặc dùng phím mũi tên trái/phải để đổi cỡ. Nhấn Home hoặc nhấp đúp để chia đều mọi cột nguồn.
+595	{0} · {1}
+596	Không có bản xem trước: các byte này không phải là phông chữ đọc được.
+597	Không có bản xem trước: các byte này không phải là hình ảnh đọc được.
+598	Chỉnh sửa làm thay đổi bản nháp hiệu đính. Áp dụng, Lưu và Xuất không bao giờ ghi đè nguồn gốc.
+599	Bản nháp không hợp lệ
+600	Nguồn không hợp lệ

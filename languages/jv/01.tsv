@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Baris owahan liyane sing ora ditampilake: {0}.
+5	Gunakake ing tahap
+6	Ditampa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Ditolak · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Owahan {0} saka aturan “{1}” ing {2}: {3}. {4} sing lumaku sadurunge: {5}; sawise: {6}.
+9	Owahan {0} saka aturan “{1}” ing {2}: {3}. {4} sing lumaku sadurunge: {5}; sawise: {6}. Deklarasi lembar gaya sing ditandhani important ngalahake deklarasi anyar.
+10	{0} ({1})
+11	Operasi gaya
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Owahan sing diusulake: {0}. Elemen sing dipilih: {1}. Dokumen sing diowahi: {2}. Owahan sing dikalahake lembar gaya: {3}.
+15	Aturan dilakokake miturut urutan ing daptar. Saben aturan ngowahi atribut style saka elemen sing dipilih dening selektore ing dokumen konten Revisi; ora ana lembar gaya sing diedit lan ora ana sing dimuat utawa dilakokake. Uji coba ora ngowahi apa-apa; Trapake nulis owahan sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
+16	Profil validasi sing aktif ora ngidini gaya inline, mula Trapake bakal ditolak; idinana dhisik ing profil validasi.
+17	atribut style
+18	ora dideklarasikake
+19	Ditampa · {0}. {1} · {2} · {3}: {4} → {5}
+20	Ora bisa ditampa · {0}. {1} · {2} · {3}: ana link ing {5} sing tumuju menyang “{4}”
+21	Ditolak · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operasi
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor utawa XPath
+25	Owahan sing diusulake: {0}. Elemen sing dipilih: {1}. Dokumen sing diowahi: {2}. Owahan sing bakal ngrusak link: {3}.
+26	Aturan dilakokake miturut urutan ing daptar. Saben aturan milih elemen ing body dokumen konten Revisi, nganggo selektor CSS utawa ekspresi XPath sing diwiwiti nganggo garis miring (jeneng elemen nganggo ater-ater h:), banjur ngganti jenenge, mbungkus, mbukak bungkuse, nyopot, utawa ngowahi siji atribute. Selektor maca dokumen kaya kahanane sadurunge ana aturan sing dilakokake. Skrip, panangan prastawa, konten sing ditempelake lan referensi adoh ditolak, lan owahan sing bakal ngrusak link ora bisa ditampa. Uji coba ora ngowahi apa-apa; Trapake nulis owahan sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
+27	(dicopot)
+28	Tujuan
+29	Pindhah elemen sing dipilih dening selektor sumber menyang sadurunge, sawise utawa ing njero siji elemen sing dipilih dening selektor tujuan ing dokumen sing padha. Selektor CSS utawa ekspresi XPath sing diwiwiti nganggo / utawa ( bisa ditampa. Uji coba ora ngowahi apa-apa; id melu pindhah bareng elemene, mula link tetep lumaku.
+30	{0}: {1} ora bisa dipindhah: {2}
+31	{0}: {1} → {2}; id sing pindhah: {3}
+32	Baris asal lan baris panggonan sisipan
+33	ora ana
+34	Lakokake Pratinjau kanggo ndeleng apa sing bakal pindhah.
+35	Pilihan elemen sing arep dipindhah ora nemokake apa-apa ing buku.
+36	Posisi
+37	Sawise tujuan
+38	Sadurunge tujuan
+39	Ing wiwitan tujuan
+40	Ing pungkasan tujuan
+41	Pamindhahan sing direncanakake
+42	Elemen sing pindhah: {0}, ing dokumen: {1}.
+43	tujuan milih luwih saka siji elemen
+44	tujuan ana ing njero elemen sing dipindhah
+45	tujuan ora ana ing dokumen iki
+46	tujuan ora ngidini elemen iki ing panggonan kasebut
+47	Ana dokumen sing nolak pamindhahan; ora ana sing bisa ditulis.
+48	Elemen sing arep dipindhah
+49	Tampa
+50	Tampa kabeh
+51	Ditampa: {0} saka {1}.
+52	Trapake owahan sing ditampa
+53	Ditampa · {0}. {1} · {2}: “{3}” → “{4}”
+54	Ditolak · {0}. {1} · {2}: “{3}” → “{4}”
+55	ditampa
+56	ditolak
+57	Owahan sing diusulake
+58	Sumber karo owahan sing ditampa
+59	Sumber sadurunge
+60	Owahan {0} saka aturan “{1}” ing {2}: {3}.
+61	Owahan {0} saka aturan “{1}” ing {2}: {3}. Owahan iki maca teks sing ditulis dening owahan {4}, mula mung ditampa bareng karo owahan kasebut lan ditampilake ing panggonan teks asline.
+62	Pilih owahan kanggo mbandhingake sumbere sadurunge lan sawise.
+63	Sumber kaya sing ditulis
+64	Uji coba
+65	{0} {1}
+66	Uji coba ditolak: {0}
+67	Lakokake uji coba kanggo ndhaptar owahan sing bakal digawe dening aturan. Ora ana sing owah nganti owahan ditrapake.
+68	Nglakokake aturan ing salinan Revisi…
+69	Mung “{0}” sing dilakokake; Trapake mung nulis owahan sing ditampa saka aturan iku.
+70	Uji coba aturan sing dipilih
+71	Aturan owah sawise uji coba. Lakokake maneh kanggo ndhaptar owahan saka aturan iki.
+72	Owahan sing diusulake: {0}. Sing cocok: {1}. Dokumen sing diowahi: {2}. Cocok kosong sing dilewati: {3}.
+73	↵
+74	Tolak
+75	Tolak kabeh
+76	Tambah aturan
+77	Aturan {0}
+78	Dokumen sing diwaca aturan
+79	Aturan aktif
+80	Cocok
+81	Aturan
+82	Teks harfiah
+83	Cocogake gedhe-cilik aksara
+84	Pindhah mudhun
+85	Pindhah munggah
+86	Jeneng
+87	Durung ana aturan. Tambah aturan kanggo miwiti.
+88	Golek
+89	Ekspresi reguler
+90	Copot aturan
+91	Ganti nganggo
+92	{0}. {1}
+93	{0} · owahan: {1}, cocok: {2}
+94	{0} (mati)
+95	{0} (ora bisa dilakokake)
+96	Cakupan
+97	Saben dokumen konten
+98	Dokumen sing dipilih
+99	Mung tembung wutuh
+100	Ekspor aturan
+101	Aturan sing diekspor menyang {1}: {0}.
+102	Aturan dilakokake miturut urutan ing daptar marang teks dokumen konten Revisi, ora tau marang markup. Uji coba ora ngowahi apa-apa; Trapake nulis owahan sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
+103	Impor aturan
+104	Aturan sing diimpor saka {1}: {0}; lakokake uji coba maneh.
+105	Aturan ora diekspor: {0}
+106	Aturan ora diimpor: {0}
+107	⇥
+108	{0}. Bukti: {1}
+109	{0} · {1}
+110	kapitayan dhuwur
+111	kapitayan endhek
+112	kapitayan sedheng
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Ngusulake perbaikan teks OCR ing saben dokumen konten Revisi. Saben aturan mati nganti diaktifake, lan mung ngusulake owahan yen buktine nyengkuyung. Cathetan, link lan tetenger kosong sing ana tegese dijaga. Pratinjau maca salinan Revisi lan draf sing valid. Tinjau saben usulan bareng buktine, banjur trapake sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
+119	Ejaan ASCII (ana sing ilang)
+120	Nulis aksara sing nganggo tandha dadi ASCII, kayata đ dadi dj lan ß dadi ss. Saben owahan ngilangi informasi lan diwenehi pepeling; tembung tanpa ejaan ASCII, kayata tembung Sirilik, ditinggal kaya sing ditulis.
+121	{0} ⚠
+122	Sirilik Serbia dadi Latin
+123	Nyeragamake teks panulis ing saben dokumen konten Revisi, ora tau markup, atribut, komentar, kode utawa alamate. Pratinjau maca salinan Revisi lan draf sing valid; tinjau saben owahan lan trapake sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
+124	Normalisasi
+125	Latin Serbia dadi Sirilik
+126	Manut aturan sing didokumentasikake tanpa mamang.
+127	Nulis saben tandha petik, elipsis lan tandha pisah nganggo ASCII, kanggo sistem sing ora nampa liyane.
+128	Tandha waca prasaja
+129	Ngowahi tembung wutuh saka teks sing basane Serbia. Teks basa liya, tembung manca, angka Romawi, kode lan alamat tetep kaya sing ditulis; lj, nj utawa dž sing ambigu utawa sing bisa uga angka Romawi diowahi nganggo pepeling.
+130	Nulis tandha petik, apostrof, tandha pisah lan elipsis miturut basa saben teks: „…“ ing basa Serbia, “…” ing basa Inggris. Teks tanpa basa manut basa buku; tandha tanpa pasangan ditinggal kaya sing ditulis.
+131	Tandha waca pinter
+132	Owahi uga teks sing ora nyebutake basa
+133	Owahan {0} ({1}) ing {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Ditinggal kaya sing ditulis
+137	Pratinjau
+138	Gawe pratinjau kanggo ndhaptar owahan. Ora ana sing owah nganti owahan sing ditampa ditrapake.
+139	Maca salinan Revisi…
+140	Opsi owah sawise pratinjau. Gawe pratinjau maneh kanggo ndhaptar owahan saka opsi iki.
+141	Owahan sing diusulake: {0}. Dokumen sing diowahi: {1}. Panggonan sing ditinggal kaya sing ditulis: {2}.
+142	Simpen setelan
+143	tanpa pamedhot
+144	pamedhot kaca sadurunge
+145	diwiwiti ing kaca tengen
+146	diwiwiti ing kaca kiwa
+147	 /
+148	Cocok {0}: {1} ing {2}, baris {3}, kolom {4}, elemen <{5}>, jangkar #{6}. Sumber ditampilake kaya sing ditulis; buku ora diowahi.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Gawe pratinjau setelan kanggo ndeleng apa sing cocok. Pratinjau ora ngowahi apa-apa.
+151	Setelan owah sawise pratinjau. Gawe pratinjau maneh kanggo ndeleng apa sing cocok karo setelan iki.
+152	Nampilake pratinjau panggonan asil cetak nemokake wiwitan bab, pamedhot kaca, wiwitan wacan, gambar pisanan lan entri daptar isi ing saben dokumen spine saka Revisi. Pratinjau maca salinan Revisi lan draf sing valid, banjur ndhaptar saben sing cocok bareng dokumen, baris, kolom lan elemene. Ora ana sing owah ing buku: Simpen setelan nyimpen setelan iki ing profil cetak minangka sawijining langkah sing bisa dibalekake nganggo Wurungake ing Inspektur. Asli ora tau diowahi.
+153	Deteksi struktur
+154	Wiwitan bab ({0})
+155	Tingkat daptar isi {0}
+156	Aturan pamedhot ({0})
+157	Gambar pisanan, ora melu dicetak: {0}
+158	Wacan diwiwiti ing kene
+159	aturan ing ndhuwur, {0}
+160	Wiwitan bab: {0}. Pamedhot kaca: {1}. Entri daptar isi miturut tingkat: {2}. Dokumen sing ora diwaca: {3}.
+161	Dokumen sing ora diwaca
+162	Tambah tahap CSS
+163	Tambah tahap HTML
+164	Tambah tahap pindhah
+165	Tambah tahap teks
+166	Tahap rencana sing ditrapake minangka sawijining langkah: {0}; dokumen: {1}.
+167	Trapake tahap sing dipilih
+168	{0} (adhedhasar owahan sing ditolak)
+169	{0} (anyar)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Dokumen sing diowahi rencana
+173	Owahan sing diusulake
+174	Ora diusulake maneh sawise panolakan sadurunge: {0}
+175	Rencana wis dilakokake maneh: ditulis {0}, ditolak {1}, ora diusulake maneh {2}.
+176	Baris sing owah ing dokumen sing dipilih
+177	Uji coba rencana
+178	Uji coba dibatalake; ora ana sing owah.
+179	Rencana ora bisa ditrapake: {0}
+180	Rencana owah; lakokake minangka uji coba sadurunge ditrapake.
+181	Tahap {0} saka {1}: {2}
+182	Miwiti uji coba…
+183	Uji coba: tahap sing dilakokake {0}, owahan {1}, dokumen {2}. Durung ana sing ditrapake.
+184	Edit aturan
+185	Ekspor rencana
+186	Impor rencana
+187	Pindhah
+188	Copot tahap
+189	{0}. {1}: owahan {2}, dokumen {3}
+190	{0}. {1}: ditolak — {2}
+191	{0}. {1}: ora dilakokake
+192	Uji coba saben tahap
+193	Tahap {0} dilakokake ing saben dokumen konten.
+194	Aturan tahap {0} disimpen; lakokake rencana maneh.
+195	Tahap {0} saiki dilakokake minangka tahap {1}.
+196	Tahap {0} dipateni.
+197	Tahap {0} dilakokake maneh.
+198	Tahap {0} dicopot saka rencana.
+199	Asil saben tahap; tahap sing dipilih bakal ditrapake
+200	{0}. {1} · {2} · aturan: {3}
+201	{0}. {1} · {2} · aturan: {3} · mati
+202	Dokumen kanggo tahap sing dipilih (yen ora ana sing dipilih: saben dokumen konten)
+203	Tahap {0} dilakokake ing dokumen sing dipilih: {1}.
+204	Tahap rencana
+205	Aktifake utawa pateni
+206	Owahan sing ditampa ora ngowahi dokumen apa wae, mula ora ana sing ditulis.
+207	Owahan CSS sing ditampa ({0}) wis ditrapake ing dokumen Revisi ({1}) minangka sawijining langkah sing bisa diwurungake.
+208	Usulan heuristik sing ditampa ({0}) wis ditrapake ing dokumen Revisi ({1}) minangka sawijining langkah sing bisa diwurungake.
+209	Owahan HTML sing ditampa ({0}) wis ditrapake ing dokumen Revisi ({1}) minangka sawijining langkah sing bisa diwurungake.
+210	Elemen sing dipindhah: {0}, ing dokumen: {1}.
+211	Owahan normalisasi sing ditampa ({0}) wis ditrapake ing dokumen Revisi ({1}) minangka sawijining langkah sing bisa diwurungake.
+212	Proyek owah nalika tinjauan struktur isih dibukak, mula setelane ora disimpen.
+213	Setelan struktur wis disimpen ing profil cetak; Wurungake ing Inspektur bisa mbalekake. Buku ora diowahi.
+214	Profil cetak wis ngemot setelan struktur iki, mula ora ana sing disimpen.
+215	Owahan transformasi sing ditampa ({0}) wis ditrapake ing dokumen Revisi ({1}) minangka sawijining langkah sing bisa diwurungake.
+216	Rencana otomatisasi
+217	Tahap sing diekspor menyang {1}: {0}.
+218	Tahap sing diimpor saka {1}: {0}.
+219	{0} ora diimpor: {1}
+220	Otomatisasi
+221	Rencana
+222	Lakokake
+223	Rencana otomatisasi durung duwe tahap.
+224	Uji coba rencana lagi dilakokake.
+225	Lakokake rencana minangka uji coba dhisik.
+226	Pilih paling ora siji tahap sing wis dilakokake.
+227	ID {0} wis digunakake ing dokumen iki.
+228	Jeneng jangkar kudu ID XML sing valid: aksara utawa garis ngisor, banjur aksara, angka, tandha hubung, titik utawa garis ngisor.
+229	Pilih elemen inline sing didhukung lan ora kosong kanggo dibukak bungkuse.
+230	Pilih bungkus inline sing didhukung.
+231	Pilih teks biasa, format sing didhukung utawa cocogake karo gaya target.
+232	Teks ing papan klip ngemot karakter sing ora bisa disimpen ing XHTML.
+233	Isi papan klip ngluwihi wates tempel. Tempel pilihan sing luwih cilik.
+234	Papan klip ora duwe teks sing didhukung kanggo ditempel.
+235	Markup papan klip susune jero banget. Tempel minangka teks biasa wae.
+236	Blok sing dipilih iki ora bisa diedit bareng tanpa kelangan struktur utawa identitase.
+237	Pilihan iki ora bisa dipisah utawa diwenehi pamedhot baris ing Desain.
+238	Blok iki ora bisa digabung tanpa kelangan struktur utawa atribute.
+239	Item pisanan mbutuhake item daptar ing sadurunge supaya bisa diinden.
+240	Target fragmen kudu nuduhake ID sing ana ing sumber daya XML.
+241	Link bisa nggunakake sumber daya lokal ing buku utawa URL http, https, mailto lan tel sing ditulis jangkep. Skema URL sing bisa dilakokake lan skema liyane diblokir.
+242	Ketik referensi link tanpa karakter kontrol lan tanpa spasi ing ngarep utawa mburi.
+243	Daptar iki ngemot anak saliyane item daptar. Tinjau strukture ing Kode.
+244	Kanggo ngurangi inden, daptar ing njero kudu dadi isi pungkasan saka item induke. Tinjau isi sawise iku ing Kode.
+245	Selehake kursor ing teks paragraf utawa irah-irahan kanggo nyisipake jangkar.
+246	Selehake kursor ing njero elemen XHTML utawa pilih isine.
+247	Selehake kursor ing njero elemen utawa tag XML.
+248	Selehake kursor ing panggonan pamedhot tema, tanpa pilihan.
+249	Profil validasi sing aktif ora ngidini struktur sing ditempel.
+250	Ganti jeneng tag panutup
+251	Ganti jeneng tag pambuka
+252	Ganti jeneng mung ing antarane tag inline sing didhukung utawa ing antarane tag paragraf/irah-irahan. Wadhah struktural lan elemen manca kudu diedit langsung ing sumber.
+253	Selehake kursor ing elemen body dokumen kanggo ngedit atribute.
+254	Pilih paragraf sing jejer utawa item ing siji daptar XHTML.
+255	Pilih item daptar kanggo nambah utawa ngurangi inden.
+256	Pilih isi sumber sing arep dibungkus dhisik.
+257	{0} ana kaping pindho ing daptar.
+258	{0} dudu jeneng utawa nilai atribut sing valid.
+259	Elemen owah sadurunge atribute ditrapake. Bukak Atribut maneh.
+260	ID {0} wis digunakake ing dokumen iki.
+261	{0} dudu ID sing valid; ID iku jeneng XML tanpa spasi utawa titik loro.
+262	{0} isih dirujuk dening link utawa referensi ID: {1}; owahi rujukan iku utawa ganti jeneng ID.
+263	Pamedhot tema dipasang ing teks paragraf utawa ing antarane blok body utawa bagean, dudu ing njero irah-irahan, daptar, tabel utawa format inline.
+264	Elemen iki ngemot blok utawa isi sing ora didhukung; ganti jenenge langsung ing sumber.
+265	Bukak bungkus mung kanggo isi frasa sing didhukung ing induk sing cocog.
+266	Mbukak bungkus bakal nyopot atribut kayata ID, basa, kelas utawa referensi. Edit dhisik atribut iku langsung ing sumber.
+267	Bungkus mung isi frasa sing jangkep ing njero body XHTML; blok utawa elemen sing ora didhukung kudu diedit langsung ing sumber.
+268	Dokumen konten EPUB kudu duwe root html ing namespace XHTML.
+269	Ana tag XML sing ora jangkep.
+270	Pilih kolom ing njero baris sumber sing dipilih.
+271	Pilih baris ing njero sumber saiki.
+272	Pilih file EPUB, HTML utawa XHTML.
+273	Pilih tujuan .epub kanggo salinan sing wis ditinjau.
+274	Sintaksis CSS
+275	Dokumen ngluwihi wates 64 MiB.
+276	Sumber daya EPUB dobel: {0}
+277	Sumber daya dobel: {0}
+278	EPUB ngluwihi wates ukuran sawise didekompresi.
+279	EPUB ora duwe dokumen XHTML sing bisa diwaca ing spine.
+280	EPUB ora duwe META-INF/container.xml.
+281	File paket EPUB ora ana.
+282	Jalur paket EPUB ora ana.
+283	Sumber EPUB mbutuhake root html ing namespace XHTML.
+284	Ekspor EPUB mbutuhake EPUB revisi.
+285	Ekspor kudu nggawe salinan ditinjau sing kapisah. Pilih jalur sing beda saka asli, revisi, PDF utawa input proyek.
+286	File ngluwihi wates input 512 MiB.
+287	Jalur EPUB absolut ora valid.
+288	Sintaksis CSS ora valid.
+289	Baris {0}, kolom {1}: {2}
+290	{0}: {1}
+291	Dokumen spine ilang: {0}
+292	Mung dokumen konten HTML/XHTML sing bisa diedit.
+293	Mung referensi menyang sumber daya ing buku sing dimuat iki sing bisa dibukak ing kene.
+294	Target referensi dudu sumber daya ing buku sing dimuat iki: {0}
+295	Sumber daya iki ora bisa didhaptar ing manifes EPUB Revisi.
+296	Isi sumber daya kudu diinisialisasi.
+297	Manifes duwe pandhaptaran sing bertabrakan kanggo sumber daya iki. Rampungake ing Kode sadurunge ngedit.
+298	Sumber daya wis ora ana: {0}
+299	Jalur sumber daya metu saka buku.
+300	Pilih dokumen konten HTML/XHTML.

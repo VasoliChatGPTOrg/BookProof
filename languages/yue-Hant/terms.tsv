@@ -1,0 +1,276 @@
+Original	原版
+Revision	修訂版
+Draft	草稿
+Comparison	比對
+Changes	改動
+Correction	更正
+Reviewed	已審閱
+Synchronization	同步
+Code	程式碼
+Design	設計
+Split	分割
+Workspace	工作區
+Panels	面板
+Inspector	檢閱器
+Recovery versions	回復版本
+Annotations	標註
+Highlight	螢光標示
+Bookmarks	書籤
+Ink	筆跡
+OCR	OCR
+Scan	掃描圖
+Source coordinates	出處座標
+Rules	規則
+Dry run	試行
+Accept	接受
+Reject	拒絕
+Soft hyphen	軟連字號
+Contents	目錄
+Index	索引
+Manifest	檔案清單
+Reading order (spine)	閱讀次序（spine）
+Page list	頁碼表
+Page marker	頁碼標記
+Page break	換頁
+Metadata	中繼資料
+Resources	資源
+Anchor	錨點
+Footnote	註腳
+Endnote	尾註
+Caption	圖表標題
+Heading	標題
+Styles	樣式
+Theme	主題
+Proofing	校對
+Spelling	串字
+Grammar	文法
+Dictionary	字典
+Suggestion	建議
+Validation	驗證
+Findings	檢查結果
+Problems	問題
+Citations	引用
+Bibliography	參考書目
+References	參考文獻
+Locator	引用位置
+Citation style	引用格式
+edition	版次
+Print profile	列印設定檔
+Preflight	印前檢查
+Imposition	拼版
+Signature 16	16 頁書帖
+Bleed	出血
+Crop marks	裁切標記
+Gutter	裝訂邊
+Creep per sheet	每張紙嘅爬移量
+Running header	書眉
+Duplex	雙面列印
+Booklet	小冊子
+Hyphenation	斷字
+Minimum widow lines	頁頂段尾最少行數
+Minimum orphan lines	頁底段頭最少行數
+PDF outline / bookmarks	PDF 大綱／書籤
+Transliteration	轉寫
+Accessibility	無障礙
+Image without alternative text	圖片冇替代文字
+Text with too little contrast	文字對比度唔夠
+Language	語言
+Open	開啟
+Save	儲存
+Save as	另存新檔
+Close	關閉
+Cancel	取消
+Apply	套用
+OK	確定
+Yes	係
+No	唔係
+Insert	插入
+Delete	刪除
+Remove	移除
+Replace	取代
+Edit	編輯
+Add	加入
+Undo	復原
+Redo	重做
+Copy	複製
+Cut	剪下
+Paste	貼上
+Find	搵
+Search	搜尋
+Filter	篩選
+Select	揀選
+Choose	揀
+Show	顯示
+Hide	隱藏
+Move up	上移
+Move down	下移
+Rename	改名
+Discard	捨棄
+Restore	還原
+Reset	重設
+Refresh	重新整理
+Update	更新
+Import	匯入
+Export	匯出
+Preview	預覽
+Print	列印
+Publish	發佈
+Run	執行
+Stop	停止
+Continue	繼續
+Retry	再試
+Browse	瀏覽
+New	新增
+Duplicate	建立複本
+Merge	合併
+Undock	取消停駐
+Zoom	縮放
+Settings	設定
+Preferences	偏好設定
+Options	選項
+Default	預設
+Custom	自訂
+Automatic	自動
+None	冇
+All	全部
+Current	目前
+Previous	上一個
+Next	下一個
+First	第一個
+Last	最後一個
+File	檔案
+Folder	資料夾
+Path	路徑
+Document	文件
+Book	書
+Project	專案
+Edition	版次
+Chapter	章
+Section	節
+Page	頁
+Paragraph	段落
+Sentence	句子
+Word	字詞
+Character	字元
+Line	行
+Column	欄
+Row	列
+Cell	儲存格
+Table	表格
+List	列表
+Image	圖片
+Cover	封面
+Link	連結
+Target	目標
+Label	標示
+Note	註釋
+Marker	標記
+Selection	選取範圍
+Caret	游標
+Range	範圍
+Block	區塊
+Element	元素
+Attribute	屬性
+Property	特性
+Value	值
+Class	類別
+Tag	標籤
+Selector	選擇器
+Style sheet	樣式表
+Source	原始碼
+Text	文字
+Font	字型
+Size	大小
+Spacing	間距
+Margin	邊界
+Indent	縮排
+Alignment	對齊
+Colour	顏色
+Border	框線
+Layout	版面配置
+Panel	面板
+Tab	分頁
+Window	視窗
+Dialog	對話框
+Ribbon	功能區
+Toolbar	工具列
+Status bar	狀態列
+Button	按鈕
+Field	欄位
+Shortcut	快捷鍵
+Command	指令
+View	檢視
+Theme	主題
+Light	淺色
+Dark	深色
+High contrast	高對比
+Error	錯誤
+Warning	警告
+Message	訊息
+Valid	有效
+Invalid	無效
+Unsaved	未儲存
+Saved	已儲存
+Applied	已套用
+Pending	未處理
+Missing	缺少
+Empty	空白
+Unknown	未知
+Available	用得
+Unavailable	用唔到
+Read only	唯讀
+Printer	打印機
+Paper	紙張
+Sheet	印張
+Header	頁首
+Footer	頁尾
+Outline	大綱
+Profile	設定檔
+Reader	閱讀器
+Editor	編輯器
+Author	作者
+Title	標題
+Publisher	出版社
+Year	年份
+Language	語言
+Library	書庫
+Collection	收藏集
+Record	記錄
+Item	項目
+Identifier	識別碼
+API key	API 金鑰
+Account	帳戶
+Password	密碼
+Rule	規則
+Pattern	模式
+Regular expression	正規表達式
+Match	符合項目
+Replacement	取代內容
+History	歷史記錄
+Version	版本
+Backup	備份
+Report	報告
+Result	結果
+Quotation marks	引號
+Dash	破折號
+Superscript	上標
+Subscript	下標
+Bold	粗體
+Italic	斜體
+Underline	底線
+! language	Write Hong Kong Cantonese 口語, never Mandarin or 書面語. Function words: 嘅 (的, 之), 唔 (不), 冇 (沒有, 無), 未 (還沒), 咗 (了), 緊 (正在), 喺 (在), 係 (是), 嚟 (來), 啲 (些), 呢個／呢啲 (這), 嗰個／嗰啲 (那), 佢／佢哋 (他, 它, 他們), 畀 (給, 被), 俾人／畀…verb (被), 將 (把), 同 (和, 與), 或者 (或), 由…到 (從…至), 都 (也), 仲 (還), 先 (才), 就 (則), 而家 (現在), 之後／跟住 (然後), 點樣 (如何), 邊個／邊度 (哪個, 哪裡), 乜嘢 (什麼), 係咪 (是否), 冇得／唔可以／verb + 唔到 (不能, 無法), 要 (需要, 必須), 唔使 (不必), 唔好 (請勿), 淨係 (僅, 只), 如果 (若), 因為 (由於), 即刻 (立即), 一齊 (一起), 完全冇 (毫無)
+! verbs	揀 (choose), 揀選 (select), 搵 (find, look for), 睇 (look, view), 改 (change), 整 (make), 用 (use), 試 (try), 撳 (press, click), 連按兩下 (double-click), 拖 (drag), 打／輸入 (type), 擺 (place), 執 (fix, tidy), 開 (open, in a sentence), 熄 (turn off), 留低 (keep), 郁 (move, change)
+! characters to avoid	的 不 沒 了 在 是 這 那 們 和 與 若 該 此 其 及 被 把 也 很 找 選擇. Only inside fixed words of Hong Kong: 選擇器, 目的, 了解, 其他, 及格
+! commands	Bare verb, verb + object: 開啟檔案, 匯出報告, 移除規則. No 請 and no particle in a caption
+! status	A short label may use 已／未: 已套用, 未儲存. A sentence uses 咗: 套用咗 {0} 項改動
+! address	你, only where it is needed; most sentences leave the reader out. No 您, seldom 請
+! punctuation	Full-width ，。：；！？（）、 and 「」, inner 『』. The ellipsis is one … as in English. The middle dot · keeps its spaces. A slash between Chinese words is ／
+! spaces	One space between Chinese and Latin letters or digits or an argument: 開啟 EPUB 檔案, {0} 個檔案. No space beside full-width punctuation. A space at the beginning or end of the English text stays
+! numbers	Number + classifier: {0} 個檔案, {0} 項改動, {0} 頁, {0} 行, {0} 份文件, {0} 個錯誤. A list of counts: 錯誤：{0}
+! foreign words	EPUB, HTML, CSS, OCR, PDF stay as they are and take 嘅 or a noun: EPUB 嘅檔案, EPUB 檔案
+! Source	Source 原始碼 is the HTML text; a compared file or a cited work is 來源
+! Note	A footnote or endnote is 註釋; what a reader writes is 筆記
+! Reference	A record of a cited source is 參考文獻; a link or ID reference inside the files is 參照
+! Tab	Tab of a window 分頁; page break 換頁
+! names of views and buttons in a sentence	In 「」: 喺「設計」檢視, 撳「套用」, 「復原」可以還原
+! package	套件, navigation document 導覽文件, content document 內容文件, spine alone 閱讀次序, table of contents 目錄, stage 階段, plan 計劃, find (results) 搜尋結果, override 蓋過, fragment 片段, URL 網址, stale 過時

@@ -1,0 +1,300 @@
+5101	Bahasa elemen terpilih…
+5102	Buka EPUB untuk memulai
+5103	Logo BookProof tidak memiliki jalur vektor.
+5104	Logo BookProof harus memakai view box kanonis 24 unit.
+5105	Katalog antarmuka Serbia tidak ada dalam build ini.
+5106	{0} · {1}\n\nDokumen ini memiliki draf yang belum diterapkan. Simpan proyek menyertakan semua draf yang terbuka. Buang hanya memengaruhi draf ini. Menutup tidak pernah menghapus sumber daya dari EPUB.
+5107	Temuan ini menggambarkan konten yang diterapkan; sumbernya memiliki draf tertunda. Terapkan atau buang draf itu dan jalankan Validasi, atau gunakan diagnostik sintaksis sumber saat ini.
+5108	Objek non-Exception tidak tertangani: {0}
+5109	UTF-8
+5110	UTF-8 saat Terapkan
+5111	Profil validasi berubah · validasi dan Ekspor memakainya · simpan proyek untuk mempertahankannya
+5112	Validasi: {0}
+5113	Tunggu operasi alat atau dokumen saat ini selesai.
+5114	XHTML
+5115	Papan klip sistem tidak tersedia.
+5116	Perintah ini tidak tersedia untuk sumber terpilih.
+5117	Ganti…
+5118	Gambar tidak dapat didekodekan.
+5119	Panduan khusus tampilan: · spasi, → tab, ° spasi tanpa putus, ¬ tanda hubung lunak, ↵ hentian baris, ¶ akhir paragraf. Salin dan ekspor mempertahankan teks aslinya.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Bahasa antarmuka: {0} · ruang kerja yang terbuka kini memakainya · bahasa buku tidak berubah
+5123	Ubah tag
+5124	Font teks
+5125	Membuka…
+5126	Dibatalkan · ruang kerja tidak memiliki hasil baru sampai penyegaran berikutnya
+5127	Membandingkan dan menata letak…
+5128	Memvalidasi…
+5129	Merender halaman PDF…
+5130	Mencari…
+5131	tindakan antarmuka
+5132	Cari di Mana Saja (Shift dua kali); hanya perintah: {0}
+5133	Menggambar penanda halaman cetak buku itu sendiri (doc-pagebreak) dengan label halamannya. BookProof tidak pernah mengarang hentian halaman: buku tanpa penanda tidak menampilkan apa pun.
+5134	macOS mengarantina salinan BookProof tanpa tanda tangan ini. Jika Anda memercayai sumbernya, izinkan hanya salinan ini dibuka? [y/N]
+5135	Jalankan BookProof.sh di Terminal untuk meninjau dan mengizinkan salinan unduhan ini sebelum membukanya.
+5136	Peluncuran BookProof dibatalkan.
+5137	macOS tidak dapat mengizinkan salinan BookProof ini. Pastikan Anda dapat mengubah foldernya, lalu jalankan BookProof.sh lagi.
+5138	Paket BookProof gagal dalam pemeriksaan integritas file. Periksa detail di atas, lalu unduh dan ekstrak salinan baru dari rilis resmi di GitHub.
+5139	Tema aplikasi
+5140	Kategori
+5141	{0} {1}
+5142	Temuan validasi menurut kategori: {0}
+5143	Daftar masalah validasi dari setiap kategori
+5144	Daftar hanya masalah validasi dalam {0}
+5145	Validasi dibatalkan · hasil lengkap terakhir dipertahankan
+5146	Draf ({0})
+5147	Minimalkan jendela
+5148	Maksimalkan atau pulihkan jendela
+5149	Tutup jendela
+5150	Bahasa {0}
+5151	Pita
+5152	Tidak ada teks terpilih
+5153	Menggarisbawahi teks yang diformat langsung, dengan atribut style atau kelas pemformatan buatan otomatis, berbeda dari teks yang hanya mewarisi gaya bernama. Tanda ini tidak pernah masuk ke buku.
+5154	Menandai teks yang berbeda antara buku yang dibandingkan. Mematikan tanda mempertahankan perbandingan, filternya, dan perubahan terpilih; tanda ini tidak pernah masuk ke buku.
+5155	Hapus {0} dari proyek?
+5156	Perbarui rekaman dari Zotero
+5157	Tinggi baris
+5158	Pilih buku atau PDF asli sebagai pembanding revisi
+5159	Edit
+5160	Bandingkan
+5161	Membaca
+5162	Cetak / Tata huruf
+5163	Struktur
+5164	Tinjauan / Pemeriksaan bahasa
+5165	Penerbitan
+5166	Gaya / Tipografi
+5167	Referensi / Riset
+5168	Aksesibilitas
+5169	Otomatisasi
+5170	Perancang Ruang Kerja
+5171	Ruang kerja {0}
+5172	Ruang kerja {0} sudah terbuka.
+5173	Temukan mencantumkan {1} tempat revisi menyebut {0}.
+5174	Kategori pencarian {0} tidak valid atau duplikat.
+5175	Pendaftaran menu aplikasi untuk {0} tidak valid atau duplikat.
+5176	Pendaftaran pita untuk {0} tidak valid atau duplikat.
+5177	Pendaftaran ruang kerja untuk {0} hilang, terduplikasi, atau tidak valid.
+5178	Ruang kerja bernama {0}, atau dengan identitas yang sama, sudah disimpan. Ganti ruang kerja itu, atau simpan keduanya dengan nama bernomor?
+5179	Ganti
+5180	Simpan keduanya
+5181	Tawarkan nama, atribut, kelas, ID, dan tautan XHTML saat mengetik tag. Tidak ada yang disisipkan sampai Anda memilih saran; {0}+Space selalu meminta saran.
+5182	Peluncuran pertama di macOS: jalankan BookProof.sh di Terminal. Build ini tidak memiliki tanda tangan Apple Developer ID dan tidak dinotarisasi. macOS mungkin menyebut aplikasi unduhan tanpa tanda tangan sebagai rusak. Peluncur memeriksa semua file aplikasi dalam paket, lalu bertanya sebelum menghapus karantina hanya dari BookProof.app ini. Setujui hanya unduhan yang sumbernya Anda percayai. Setelah disetujui, BookProof.app dapat dibuka seperti biasa.
+5183	Profil
+5184	Penyiapan halaman
+5185	Penjilidan
+5186	Kolom
+5187	Pratinjau
+5188	Pengaturan
+5189	Font
+5190	Perataan
+5191	Spasi
+5192	Aliran teks
+5193	CSS dan gaya
+5194	Teks
+5195	Heuristik
+5196	Struktur
+5197	Transformasi
+5198	Tinjauan
+5199	Sampul
+5200	Daftar isi dan indeks
+5201	Header dan footer
+5202	Keluaran
+5203	Lembar dan jilid
+5204	Rentang keluaran
+5205	Pemeriksaan pracetak
+5206	Cetak
+5207	Pilih gambar sampul pengganti
+5208	Pratinjau cetak
+5209	Edisi ini tidak menyertakan alat referensi.
+5210	Edisi ini tidak menyertakan Zotero.
+5211	Pendaftaran panel untuk {0} tidak valid atau duplikat.
+5212	Panel ini tidak terpasang dalam edisi ini.
+5213	Bandingkan edisi
+5214	Impor pustaka bibliografi
+5215	Penunjuk lokasi referensi
+5216	Sumber yang dipakai
+5217	Segarkan sitasi dan daftar pustaka
+5218	Koordinat sumber
+5219	Koneksi Zotero
+5220	Koneksi API web Zotero
+5221	Katalog antarmuka {0} tidak memiliki teks dalam {1}
+5222	EPUB 2 mengharuskan spine menunjuk ke item NCX dalam manifes.
+5223	NCX EPUB 2 harus memuat peta navigasi dengan setidaknya satu entri.
+5224	EPUB 2 tidak mendukung elemen XHTML ini: {0}.
+5225	EPUB 3 mengharuskan tepat satu item manifes dengan properti nav.
+5226	Dokumen navigasi EPUB 3 harus memuat elemen navigasi toc.
+5227	Paket OPF yang valid diperlukan untuk aturan EPUB ini.
+5228	Aturan yang dipilih memerlukan paket versi {0}. Ditemukan {1}.
+5229	Lembar gaya yang diimpor perlu ditinjau secara eksplisit; sumber daya bersarang tidak diambil.
+5230	Sebuah URL CSS mengarah ke luar buku.
+5231	{0}: periksa aturan content/counter secara terpisah dari perbedaan leksikal.
+5232	Metadata: {0}
+5233	Diubah
+5234	Tidak ada tautan balik ke referensi ini.
+5235	href tidak ada
+5236	(tanpa ID)
+5237	Halaman tidak dapat ditautkan dengan ID.
+5238	Tambahkan aria-label atau title ke penanda halaman.
+5239	CATATAN ASLI\n{0}\n\nCATATAN REVISI\n{1}
+5240	Metadata paket
+5241	{0} · verifikasi posisi penanda
+5242	{0}: {1} penanda. Dibedakan menurut dokumen dan ID.
+5243	Referensi catatan kaki rusak
+5244	Tautan internal rusak
+5245	CSS menyembunyikan konten
+5246	Impor CSS
+5247	Penguraian CSS
+5248	ID duplikat
+5249	Kompatibilitas konten EPUB
+5250	Navigasi EPUB
+5251	Versi paket EPUB
+5252	Penangan peristiwa
+5253	URL yang dapat dijalankan
+5254	Sumber daya CSS eksternal
+5255	Sumber daya eksternal
+5256	Catatan kaki ditambahkan
+5257	Konteks jangkar catatan kaki berubah
+5258	Isi catatan kaki
+5259	Label catatan kaki berubah
+5260	Catatan kaki dipindahkan
+5261	Catatan kaki dipindahkan ke dalam teks utama
+5262	Catatan kaki dipindahkan ke luar teks utama
+5263	Referensi catatan kaki
+5264	Catatan kaki dihapus
+5265	Teks catatan kaki berubah
+5266	Konten yang dihasilkan CSS
+5267	Konten tersembunyi
+5268	Impor
+5269	Gaya sebaris
+5270	Tautan balik catatan kaki tidak ada
+5271	Lembar gaya tidak ada
+5272	Konteks halaman berubah
+5273	ID halaman tidak ada
+5274	Label halaman berubah
+5275	Label halaman tidak ada
+5276	Target daftar halaman bukan penanda halaman
+5277	Penanda halaman ditambahkan
+5278	Penanda halaman dihapus
+5279	Label halaman berulang
+5280	Atribut tidak disetujui
+5281	Kelas tidak disetujui
+5282	Properti CSS tidak disetujui
+5283	Elemen tidak disetujui
+5284	Metadata tidak disetujui
+5285	Catatan kaki tanpa referensi
+5286	SEBELUM\n{0}\n\nSESUDAH\n{1}
+5287	Seluruh buku
+5288	Profil tidak valid.
+5289	Profil validasi aktif tidak mengizinkan tanda sebaris yang disalin.
+5290	{0} dan {1} lainnya
+5291	Profil validasi aktif tidak mengizinkan {0}. Edit draf atau ubah profil secara eksplisit; draf dipertahankan.
+5292	Menerapkan draf ini akan menimbulkan {0}. Perbaiki draf; draf dipertahankan dan buku tidak berubah.
+5293	Profil validasi tidak memiliki {0}.
+5294	Pemformatan sebaris yang disalin memuat tanda yang tidak didukung.
+5295	Setiap baris penggantian memerlukan tepat tiga kolom yang dipisahkan tab.
+5296	Kata {0} memiliki pengganti yang saling bertentangan untuk {1}.
+5297	Gambarlah di atas paragraf untuk menambah tinta.
+5298	Masukkan bahasa yang valid, satu kata sumber, dan pengganti yang dapat dipakai.
+5299	Kata pengikat harus berupa token tidak kosong tanpa spasi.
+5300	Masukkan istilah tidak kosong yang memuat huruf.
+5301	Pengaturan koreksi tipografi tidak valid.
+5302	Masukkan pola harfiah yang tidak kosong dan pengganti yang valid dengan bentuk lama => baru.
+5303	Temuan ini tidak menawarkan pengganti tersebut.
+5304	Pilih teks yang akan dianotasi terlebih dahulu.
+5305	Pilih setidaknya satu koreksi eksplisit sebelum melihat pratinjau.
+5306	Pilih tag bahasa yang valid untuk koreksi tanda kutip, pengikatan kata, atau OCR.
+5307	Penyimpanan kredensial sistem menolak atau gagal memproses permintaan.
+5308	Penyimpanan kredensial sistem tidak menjawab tepat waktu.
+5309	Nama kredensial terdiri dari 1 sampai 64 huruf ASCII, angka, tanda hubung, garis bawah, atau titik.
+5310	Sistem ini tidak menyediakan penyimpanan kredensial yang aman, sehingga rahasia tidak disimpan.
+5311	Pustaka referensi menjawab dalam bentuk yang tidak dibaca BookProof.
+5312	Pustaka referensi desktop hanya dibaca dari komputer ini.
+5313	Aplikasi pustaka referensi tidak menjawab di komputer ini.
+5314	Pustaka Saya
+5315	Pustaka referensi itu tidak termasuk yang ditawarkan penyedia ini.
+5316	Kunci API Zotero tidak diizinkan membaca pustaka mana pun.
+5317	Kunci API Zotero hanya terdiri dari huruf dan angka.
+5318	Zotero menolak kunci API. Kunci itu tidak dikirim lagi sampai Anda terhubung dengan kunci yang valid.
+5319	Zotero meminta BookProof menunggu sebelum meminta lagi. Coba lagi dalam beberapa menit.
+5320	API web Zotero tidak dapat dijangkau. Periksa koneksi internet.
+5321	Hubungkan
+5322	Putuskan
+5323	Periksa lagi
+5324	Mencari Zotero di komputer ini…
+5325	Zotero berjalan dan pustakanya dapat dibaca.
+5326	Zotero tidak berjalan di komputer ini.
+5327	Jalankan Zotero 7 atau yang lebih baru, lalu periksa lagi.
+5328	Zotero berjalan, tetapi tidak mengizinkan aplikasi lain membaca pustakanya.
+5329	Di Zotero, buka Settings, pilih Advanced, lalu aktifkan “Allow other applications on this computer to communicate with Zotero”, kemudian periksa lagi.
+5330	Versi Zotero ini menjawab dengan cara yang tidak dibaca BookProof.
+5331	Perbarui Zotero atau BookProof, lalu periksa lagi.
+5332	Program lain menjawab di tempat Zotero menerima permintaan.
+5333	Tutup program yang memakai port 23119 atau mulai ulang Zotero, lalu periksa lagi.
+5334	BookProof hanya membaca dari Zotero di komputer ini dan tidak pernah mengubah pustaka Anda. Memutuskan koneksi mempertahankan setiap rekaman dan sitasi yang sudah ada dalam proyek.
+5335	Zotero terhubung.
+5336	Zotero terputus; sitasi tersimpan tidak berubah.
+5337	Zotero Desktop hanya dapat dihubungkan di aplikasi desktop.
+5338	Pustaka
+5339	Koleksi
+5340	Semua item
+5341	Cari judul, pencipta, tahun, atau pengidentifikasi
+5342	Muat lebih banyak
+5343	Tambah ke proyek
+5344	Tambah {0} ke proyek
+5345	Menampilkan {0} dari {1} rekaman.
+5346	Zotero tidak menjawab. Menampilkan {0} dari {1} rekaman yang dibaca sebelumnya.
+5347	Zotero tidak menjawab, dan tidak ada rekaman yang dibaca sebelumnya yang cocok.
+5348	Tidak ada rekaman yang cocok.
+5349	{0} · dalam proyek
+5350	Hubungkan Zotero terlebih dahulu.
+5351	Zotero tidak menjawab dan pustakanya belum pernah dibaca. Periksa koneksi.
+5352	{0} rekaman ditambahkan ke proyek; {1} sudah ada, {2} berubah di Zotero dan dibiarkan untuk Perbarui dari Zotero.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero menolak kunci. Menampilkan {0} dari {1} rekaman yang dibaca sebelumnya.
+5357	Zotero meminta BookProof menunggu. Menampilkan {0} dari {1} rekaman yang dibaca sebelumnya.
+5358	Zotero tidak dapat dibaca sekarang, dan tidak ada rekaman yang dibaca sebelumnya yang cocok.
+5359	Buat kunci di zotero.org/settings/keys yang boleh membaca pustaka Anda dan grup yang Anda sitasi, lalu tempelkan di sini. Akses tulis tidak diperlukan.
+5360	Kunci API Zotero
+5361	Kunci API Zotero hanya terdiri dari huruf dan angka.
+5362	Menanyakan kepada Zotero apa yang boleh dibaca kunci ini…
+5363	API web Zotero terhubung sebagai {0}.
+5364	Zotero menolak kunci ini: kunci salah, dicabut, atau tidak boleh membaca pustaka mana pun. Kunci tidak dikirim lagi; hubungkan dengan kunci yang valid.
+5365	Zotero meminta BookProof menunggu sebelum meminta lagi. Rekaman yang dibaca sebelumnya tetap tersedia; segarkan dalam beberapa menit.
+5366	API web Zotero tidak dapat dijangkau. Rekaman yang dibaca sebelumnya tetap tersedia; segarkan saat koneksi pulih.
+5367	API web Zotero menjawab dengan cara yang tidak dibaca BookProof.
+5368	API web Zotero tidak terhubung.
+5369	Ingat kunci di perangkat ini
+5370	Perangkat ini tidak menyediakan penyimpanan kredensial yang aman bagi BookProof, sehingga kunci tidak akan diingat: kunci hanya disimpan sampai BookProof ditutup dan tidak pernah ditulis ke disk.
+5371	Kunci yang diingat disimpan di penyimpanan kredensial aman sistem ini (Credential Manager, Keychain, atau Secret Service) sampai Anda memutuskan koneksi, dan dikirim ke Zotero hanya saat Anda menyegarkan. Jika tidak, kunci hanya disimpan sampai BookProof ditutup.
+5372	Tidak ada Secret Service (seperti GNOME Keyring atau KWallet) yang menjawab melalui secret-tool dalam sesi ini, sehingga kunci tidak akan diingat: kunci hanya disimpan sampai BookProof ditutup dan tidak pernah ditulis ke disk.
+5373	BookProof hanya membaca pustaka Zotero Anda. BookProof tidak pernah mengirim teks buku dan tidak pernah mengubah pustaka Anda. Memutuskan koneksi menghapus kunci dan mempertahankan setiap rekaman dan sitasi yang sudah ada dalam proyek.
+5374	Kunci API web Zotero diingat di perangkat ini. Segarkan untuk terhubung dengannya.
+5375	Kunci diingat di perangkat ini sampai Anda memutuskan koneksi.
+5376	Penyimpanan kredensial sistem menolak menyimpan kunci, sehingga kunci tidak akan diingat dan hanya bertahan sampai BookProof ditutup.
+5377	Penyimpanan kredensial sistem menolak memberikan kunci yang diingat, sehingga tidak ada yang dikirim ke Zotero. Izinkan akses dan segarkan lagi, atau hubungkan dengan kunci.
+5378	API web Zotero terputus, tetapi penyimpanan kredensial sistem menolak menghapus kunci. BookProof tidak akan memakainya lagi; hapus entri “{0}” di sana.
+5379	API web Zotero terputus dan kuncinya dihapus; sitasi tersimpan tidak berubah.
+5380	Tidak ada kunci API web Zotero yang tersimpan. Hubungkan dengan kunci.
+5381	Hubungkan API web Zotero terlebih dahulu.
+5382	API web Zotero hanya dapat dihubungkan di aplikasi desktop.
+5383	Proyek tidak memiliki rekaman yang dibaca dari Zotero.
+5384	Berubah di Zotero: {0}; tidak berubah: {1}; tidak ada lagi di pustakanya: {2}; tidak dibaca: {3}. Perbarui hanya mengganti rekaman yang berubah, sebagai satu langkah Urungkan, dan mempertahankan yang lain sebagaimana tersimpan.
+5385	Rekaman proyek
+5386	Perbarui
+5387	Perbarui {0}
+5388	berubah di Zotero: {0}
+5389	tidak berubah
+5390	tidak ada lagi di pustaka Zotero-nya; rekaman tersimpan tetap ada
+5391	tidak dibaca karena pustakanya tidak dapat dibaca; rekaman tersimpan tetap ada
+5392	Rekaman diperbarui dari Zotero: {0}; tidak ada lagi di sana: {1}, tidak dibaca: {2}, keduanya dipertahankan sebagaimana tersimpan. Segarkan merender ulang sitasi.
+5393	jenis
+5394	judul
+5395	tanggal
+5396	edisi
+5397	bahasa
+5398	wadah
+5399	pencipta
+5400	versi

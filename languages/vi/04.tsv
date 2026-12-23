@@ -1,0 +1,300 @@
+901	{0} là tài liệu duy nhất trong thứ tự đọc.
+902	Tài liệu gói không có phần tử {0}.
+903	Tài liệu điều hướng đã thay đổi trước khi danh sách trang được áp dụng; hãy mở lại danh sách trang.
+904	Phần điều hướng page-list không có danh sách đánh số để chỉnh sửa.
+905	Tài liệu điều hướng đã thay đổi trước khi mục lục được áp dụng. Hãy mở lại Mục lục.
+906	EPUB này không có tài liệu điều hướng EPUB 3 để chỉnh sửa.
+907	Nhập mã định danh; EPUB bắt buộc phải có.
+908	Nhập tiêu đề; EPUB bắt buộc phải có.
+909	“{0}” không phải là ID XML hợp lệ.
+910	ID {0} được dùng cho nhiều hơn một mục.
+911	Không thể áp dụng {0}: {1}
+912	“{0}” không phải là kiểu phương tiện.
+913	Chỉ một mục XHTML mới có thể là tài liệu điều hướng.
+914	Chỉ một mục có thể là tài liệu điều hướng.
+915	{0} không có một giá trị duy nhất để chỉnh sửa nên được giữ nguyên.
+916	{0} không được để trống; BookProof giữ siêu dữ liệu hiện có chứ không gỡ bỏ.
+917	{0} chứa ký tự mà XML không thể lưu.
+918	Chỉ có thể thay thế hình ảnh PNG, JPEG, GIF và WebP cùng phông chữ TrueType, OpenType, WOFF và WOFF2; {0} là {1}.
+919	Tệp {0} không có phần tử nào có ID “{1}”.
+920	Tệp {0} không có trong sách.
+921	Bản kê khai không liệt kê tệp này.
+922	Mục {0} trong thứ tự đọc không phải là tài liệu XHTML đọc được.
+923	Thứ tự đọc nêu mục “{0}” nhưng bản kê khai không liệt kê mục này.
+924	Thứ tự đọc liệt kê {0} nhiều hơn một lần.
+925	Cấu hình xác thực đang dùng không cho phép siêu dữ liệu {0}.
+926	Gói đã thay đổi trước khi chỉnh sửa bản kê khai được áp dụng; hãy mở lại bản kê khai.
+927	Siêu dữ liệu gói đã thay đổi trước khi chỉnh sửa được áp dụng. Hãy mở lại Siêu dữ liệu.
+928	Tài liệu gói không có phần tử metadata.
+929	Tệp thay thế không được vượt quá giới hạn tài nguyên 64 MiB.
+930	Tệp thay thế là {0}, nhưng {1} là {2}. Hãy chọn tệp cùng định dạng để các tham chiếu và mục trong bản kê khai vẫn đúng.
+931	Tệp thay thế có các byte giống hệt {0}; không có gì thay đổi.
+932	Chọn hình ảnh PNG, JPEG, GIF hoặc WebP, hoặc phông chữ TrueType, OpenType, WOFF hoặc WOFF2 làm tệp thay thế.
+933	Bản hiệu đính đã thay đổi trước khi {0} được thay thế. Hãy chọn lại tệp thay thế.
+934	Thêm mục
+935	Thêm trang
+936	Áp dụng
+937	Áp dụng bản kê khai
+938	Áp dụng siêu dữ liệu
+939	Áp dụng danh sách trang
+940	Áp dụng mục lục
+941	Đã chuyển nội dung sang {0} cùng các liên kết. Hoàn tác sẽ chuyển lại.
+942	Hình ảnh đã chọn nhận thuộc tính bìa EPUB; những nơi khác dùng nó trong văn bản và các byte của nó không thay đổi.
+943	Hình bìa
+944	Sách không chỉ định hình bìa.
+945	Siêu dữ liệu sách
+946	Tạo từ mốc trang
+947	Nhãn
+948	Mục {0}: {1}
+949	Đích
+950	(không có nhãn)
+951	{0}, cấp {1}, {2}. {3}
+952	{0} · đứng trước mục liền trên trong thứ tự đọc
+953	{0}
+954	{0} · thứ tự đọc {1}
+955	Bìa hiện tại: {0}
+956	Tiêu đề
+957	Đã thêm nội dung của {0} vào cuối {1}, và mọi liên kết đến đó đều được cập nhật theo. Hoàn tác sẽ tách chúng ra lại.
+958	Chỉnh sửa mục lục
+959	Tên tệp
+960	Dùng chữ cái, chữ số, gạch nối, dấu gạch dưới và dấu chấm. Tệp được đổi tên vẫn ở trong thư mục của nó và giữ phần mở rộng, và mọi liên kết đến tệp được cập nhật trong cùng một bước.
+961	Nhập tệp hình ảnh…
+962	Thụt lề
+963	Chỉnh sửa ID, kiểu phương tiện và thuộc tính. ID đã đổi được thay trong thứ tự đọc và các tham chiếu khác của gói; muốn đổi href thì đổi tên tài nguyên.
+964	ID
+965	Kiểu phương tiện
+966	Thuộc tính
+967	{0} mục; {1} có vấn đề.
+968	Gộp tài liệu đã chọn với tài liệu tiếp theo
+969	Gộp với tài liệu tiếp theo
+970	Tác giả
+971	Các giá trị đã đổi được ghi vào gói trong một bước có thể hoàn tác. Mọi phần tử, thuộc tính và chi tiết siêu dữ liệu khác được giữ lại, không có gì bị gỡ bỏ.
+972	Mã định danh
+973	Giữ nguyên: {0}
+974	Ngôn ngữ (BCP 47)
+975	Tiêu đề
+976	Chuyển sang tài liệu tiếp theo
+977	Chuyển sang tài liệu trước
+978	Chuyển xuống
+979	Chuyển lên
+980	Chuyển các khối đã chọn sang tài liệu tiếp theo
+981	Chuyển các khối đã chọn sang tài liệu trước
+982	Siêu dữ liệu khác
+983	Giảm thụt lề
+984	Mỗi hàng nêu một trang in đúng một lần và liên kết đến mốc trang của nó theo thứ tự đọc. Mục lục và thứ tự đọc không thay đổi.
+985	Nhãn trang
+986	{0} trang; {1} có vấn đề.
+987	Liên kết mốc trang
+988	Gỡ bỏ
+989	Gỡ bỏ
+990	Bìa sách
+991	Tạo mục lục
+992	Bản kê khai
+993	Danh sách trang
+994	Tách trước khối này
+995	Tách {0} trước khối đã chọn thành một tài liệu mới
+996	Các khối của tài liệu
+997	liên kết hỏng: {0}
+998	Bản nháp của {0} có lỗi. Đang hiển thị văn bản hợp lệ gần nhất.
+999	Không đọc được bản nháp của gói nên đang hiển thị cấu trúc đã áp dụng: {0}
+1000	ngôn ngữ {0}
+1001	{0} trong {1}
+1002	Liên kết của tệp
+1003	Vấn đề tiếp theo
+1004	Chọn một tài liệu để xem các khối của nó.
+1005	Sách không có mục lục.
+1006	Không có liên kết nào nối tệp này với tệp khác.
+1007	ngoài thứ tự đọc tuyến tính
+1008	Đã mở {0}.
+1009	Tổng quan cấu trúc
+1010	Mục lục
+1011	Chỉnh sửa bản kê khai
+1012	Bản hiệu đính không có nút cấu trúc nào.
+1013	Đi đến
+1014	Tệp (bản kê khai)
+1015	{0} — vấn đề: {1}
+1016	Thứ tự đọc (spine)
+1017	{0}. {1}
+1018	Mục trong mục lục: {0}; tài liệu trong thứ tự đọc: {1}; tệp: {2}; vấn đề: {3}.
+1019	Cấu trúc
+1020	{0} đã thay đổi kể từ khi được đọc nên không có gì được mở.
+1021	Đang đọc cấu trúc của sách…
+1022	tiêu đề “{0}”
+1023	Được dùng bởi {0} ({1})
+1024	Dùng {0} ({1})
+1025	Mục lục
+1026	Mỗi mục liên kết đến một tài liệu trong thứ tự đọc hoặc một đề mục của tài liệu đó. Một mục chỉ được sâu hơn mục đứng trước tối đa một cấp; những mục đứng trước mục liền trên trong thứ tự đọc sẽ được đánh dấu. Chỉ danh sách toc được ghi lại, trong một bước có thể hoàn tác.
+1027	Bao gồm đề mục
+1028	Các mục được lấy từ đề mục theo thứ tự đọc và mở trong trình soạn mục lục để bạn xem lại. Nhãn của các mục hiện có và các mục hợp lệ thêm thủ công được giữ; không có gì được ghi cho đến khi bạn áp dụng.
+1029	Đề mục 1 đến {0}
+1030	Dùng làm bìa
+1031	›
+1032	{0} phần tử khác
+1033	Chọn {0}
+1034	Áp dụng hoặc bỏ bản nháp của tài liệu điều hướng trước khi chỉnh sửa mục lục.
+1035	Đã đặt bìa là {0}.
+1036	Bản hiệu đính đã thay đổi trong khi chọn bìa; hãy chọn lại.
+1037	Không thể thay đổi bìa.
+1038	Đã cập nhật bản kê khai: {0} mục thay đổi.
+1039	Không thể thay đổi bản kê khai.
+1040	Bản kê khai không thay đổi.
+1041	Siêu dữ liệu
+1042	Đã thay đổi siêu dữ liệu. Hoàn tác sẽ đảo lại thay đổi, còn Lưu sẽ giữ nó trong dự án.
+1043	Không thể thay đổi siêu dữ liệu: {0}
+1044	Siêu dữ liệu không thay đổi.
+1045	Mở một EPUB hiệu đính có tài liệu điều hướng để chỉnh sửa mục lục.
+1046	Đã áp dụng danh sách trang với {0} trang.
+1047	Không thể thay đổi danh sách trang.
+1048	Danh sách trang không thay đổi.
+1049	Đã thay đổi mục lục. Hoàn tác sẽ đảo lại thay đổi, còn Lưu sẽ giữ nó trong dự án.
+1050	Không thể thay đổi mục lục: {0}
+1051	Mục lục không thay đổi.
+1052	{0} Đề mục bị bỏ qua vì không có ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte đã áp dụng\n\n{6}
+1054	Chỉ có thể thay thế hình ảnh PNG, JPEG, GIF và WebP cùng phông chữ TrueType, OpenType, WOFF và WOFF2.
+1055	Tài nguyên của bản gốc chỉ đọc.
+1056	Thay thế {0}
+1057	Thay thế sẽ giữ đường dẫn này, các tham chiếu và mục trong bản kê khai; Hoàn tác sẽ khôi phục các byte trước đó.
+1058	Không thể thay thế tài nguyên: {0}
+1059	{0} · {1} · siêu dữ liệu tài nguyên trong Trình kiểm tra
+1060	Đã thay thế {0} bằng {1:N0} byte; đường dẫn, tham chiếu và mục trong bản kê khai không thay đổi. Hoàn tác sẽ khôi phục các byte trước đó.
+1061	Chọn một hình ảnh hoặc phông chữ của bản hiệu đính trong Sách để thay thế.
+1062	Thêm tài liệu
+1063	Tìm tham chiếu
+1064	Chuyển lên trước trong thứ tự đọc
+1065	Chuyển ra sau trong thứ tự đọc
+1066	Gỡ bỏ tệp
+1067	Đổi tên tệp
+1068	Đã thêm {0}. Hoàn tác sẽ gỡ bỏ lại.
+1069	Đã di chuyển {0} trong thứ tự đọc. Hoàn tác sẽ chuyển lại.
+1070	Thao tác với tệp chưa được áp dụng: {0}
+1071	Đã gỡ bỏ {0} cùng mục của tệp trong bản kê khai. Hoàn tác sẽ khôi phục.
+1072	Đã đổi tên {0} thành {1} cùng mọi liên kết đến tệp. Hoàn tác sẽ khôi phục tên cũ.
+1073	Tài liệu mới
+1074	Tách {0} tại con trỏ thành một tài liệu mới
+1075	Đã tách {0}; phần còn lại tiếp tục trong {1}, đứng ngay sau trong thứ tự đọc, và liên kết đến các ID đã chuyển được cập nhật theo.
+1076	Nguồn hoặc con trỏ đã thay đổi trong khi đặt tên cho tài liệu mới; chưa tách gì.
+1077	Thay thế hình ảnh hoặc phông chữ đã chọn
+1078	Mở một EPUB hiệu đính để chỉnh sửa siêu dữ liệu gói.
+1079	Áp dụng hoặc bỏ bản nháp của tài liệu gói trước khi chỉnh sửa siêu dữ liệu.
+1080	Chỉnh sửa siêu dữ liệu sách
+1081	Thêm tài liệu sau tài liệu đã chọn
+1082	Đổi tên tệp đã chọn
+1083	Gỡ bỏ tệp đã chọn
+1084	Chuyển tài liệu đã chọn lên trước
+1085	Chuyển tài liệu đã chọn ra sau
+1086	Mở một EPUB hiệu đính để thêm, đổi tên, gỡ bỏ hoặc sắp xếp lại các tệp.
+1087	Trước tiên hãy chọn một tệp của bản hiệu đính trong Sách.
+1088	Ngắt phần
+1089	Tìm tham chiếu đến tệp đã chọn
+1090	Các phát hiện nêu rõ thiếu gì và ở đâu; không mô tả nào được tự đặt ra. Độ tương phản được kiểm tra với những màu mà sách nêu; văn bản không có màu được coi là đen, trang được coi là trắng. Hãy tự kiểm tra bằng mắt văn bản nằm trên hình ảnh và văn bản có màu trong suốt.
+1091	Kiểm tra trợ năng: {0} lỗi, {1} cảnh báo.
+1092	Đề mục lặp lại ở cùng cấp
+1093	Đề mục trống
+1094	{0} · {1} · {2} · {3}
+1095	Hình ảnh không có văn bản thay thế
+1096	Liên kết không có văn bản
+1097	Văn bản có độ tương phản quá thấp
+1098	Gói không khai báo ngôn ngữ của sách
+1099	Tài liệu không khai báo ngôn ngữ
+1100	Đề mục nhảy cấp
+1101	SVG không có tiêu đề hoặc nhãn
+1102	Bảng không có ô tiêu đề
+1103	Mọi loại
+1104	Mọi mức độ
+1105	Cho phép thuộc tính style nội tuyến
+1106	Cho phép các lớp kiểu được tạo đã xác minh
+1107	Thuộc tính
+1108	Lớp
+1109	Thuộc tính CSS
+1110	Phần tử
+1111	Siêu dữ liệu
+1112	Thuộc tính siêu dữ liệu
+1113	Áp dụng cấu hình
+1114	Chặn xuất khi xác thực báo lỗi
+1115	Bản hiệu đính đã áp dụng
+1116	Bản hiệu đính đã áp dụng + kiểm tra ngữ nghĩa bản gốc
+1117	Chi tiết
+1118	Không phân tích được bản nháp. {0}
+1119	Xem trước bản nháp · {0} thay đổi · {1} lỗi · {2} cảnh báo
+1120	Xem trước bản nháp · {0} lỗi · {1} cảnh báo
+1121	Lỗi
+1122	Lỗi
+1123	Lọc vấn đề xác thực theo loại
+1124	Lọc vấn đề xác thực theo mức độ
+1125	Hiện tại
+1126	Đã cũ
+1127	Loại
+1128	Mức độ
+1129	Trạng thái
+1130	 · Kiểm tra nội bộ của BookProof · chưa chạy EPUBCheck
+1131	Không có phát hiện nào về trợ năng trong XHTML của sách.
+1132	Chưa xác thực bản hiệu đính nào.
+1133	Chưa xác thực bản hiệu đính nào
+1134	Mở một bản hiệu đính để xác thực.
+1135	Mở nguồn của vấn đề đã chọn
+1136	Mở nguồn
+1137	“{0}” trong {1} chứa khoảng trắng; hãy viết mỗi tên trên một dòng.
+1138	Bản hiệu đính chưa được xác thực.
+1139	Kiểm tra trợ năng
+1140	Tìm kiếm vấn đề
+1141	Lọc bảng theo nội dung phát hiện, quy tắc, mức độ, loại, trạng thái hoặc vị trí nguồn.
+1142	Gợi ý
+1143	Gợi ý
+1144	{0}. Kích hoạt để xác thực nội dung đã áp dụng và mở Xác thực. Các bản nháp đang chờ được giữ lại và không nằm trong lần kiểm tra này.
+1145	{0} · phát hiện cho toàn bộ sách
+1146	{0} · phiên bản dự án {1} · {2} lỗi · {3} cảnh báo
+1147	{0} lỗi · {1} cảnh báo
+1148	Bản nháp chưa xác thực · lần kiểm tra nội dung đã áp dụng gần nhất: {0}
+1149	Bản nháp chưa xác thực
+1150	Xác thực thất bại
+1151	Xác thực thất bại · không có kết quả · {0}
+1152	Xác thực thất bại · không có kết quả
+1153	CSS
+1154	Liên kết và ID
+1155	Mã đánh dấu
+1156	Ghi chú
+1157	Kiểm tra bản gốc
+1158	Khác
+1159	Gói
+1160	Trang
+1161	 · Bản nháp chưa xác thực ({0} đang chờ, {1} không hợp lệ)
+1162	Xác thực: không có bản hiệu đính
+1163	Đang chờ xác thực
+1164	 · Bản nháp chưa xác thực ({0} đang chờ)
+1165	{0} lỗi · {1} cảnh báo · {2} gợi ý
+1166	Vấn đề xác thực
+1167	Lỗi, cảnh báo và gợi ý từ nội dung đã áp dụng. Nhấn Enter hoặc nhấp đúp để mở nguồn đã kiểm tra. Các bản nháp đang chờ được giữ lại.
+1168	Cấu hình xác thực
+1169	Xác thực và Xuất kiểm tra bản hiệu đính theo cấu hình này. Khi áp dụng, thay đổi được ghi vào dự án này và lưu cùng dự án; mỗi dòng một tên.
+1170	Quy tắc: {0}
+1171	Kết quả xác thực đã cũ
+1172	 · Kết quả đã cũ; hãy chạy Xác thực
+1173	Kết quả đã cũ · hãy chạy Xác thực
+1174	Cho phép các lớp từ những biểu định kiểu do BookProof tạo cho kiểu có tên và định dạng trực tiếp, nếu chưa bị thay đổi. Khai báo trong đó phải dùng các thuộc tính CSS mà cấu hình này cho phép. Chỉ riêng tiền tố lớp thì chưa đủ để được chấp thuận.
+1175	Cảnh báo
+1176	Cảnh báo
+1177	Sách đã thay đổi sau lần kiểm tra; hãy chạy lại.
+1178	Không thể mở vấn đề xác thực: {0}
+1179	Đây là phát hiện cho toàn bộ sách, không có một vị trí nguồn riêng. Hãy xem quy tắc và chi tiết của nó.
+1180	Vấn đề xác thực đã cũ; hãy chạy Xác thực và chọn phát hiện hiện tại.
+1181	Nguồn xác thực đã thay đổi; hãy chạy Xác thực trước khi đi đến phát hiện này.
+1182	Chưa có bản chụp xác thực. Trước tiên hãy chạy Xác thực.
+1183	 · không gồm bản nháp
+1184	 · có ghi rõ kết quả đã cũ của nội dung đã áp dụng
+1185	Đã xuất báo cáo xác thực dưới dạng HTML
+1186	Đã xuất báo cáo xác thực JSON · {0} · phiên bản dự án được chụp {1}{2}{3}
+1187	Nguồn hoặc kết quả xác thực đã thay đổi trong khi chọn nơi lưu. Hãy xuất lại báo cáo.
+1188	Đã xuất báo cáo xác thực dưới dạng văn bản
+1189	{0} {1}. Chưa ghi tệp nào.
+1190	{0} {1}. Chưa ghi tệp nào; mọi bản nháp vẫn đang chờ.
+1191	{0} Hãy xem lại vấn đề xác thực đã chọn của toàn bộ sách. Chưa ghi tệp nào.
+1192	Bản nháp đã thay đổi trong khi mở lỗi của nó. Hãy thử Lưu hoặc Xuất lại với nguồn hiện tại.
+1193	Xuất báo cáo xác thực HTML
+1194	Xuất báo cáo xác thực dạng văn bản
+1195	Xuất bản chụp xác thực dưới dạng JSON; phạm vi, phiên bản, vị trí, trạng thái đã cũ và các bản nháp không được tính đều được ghi rõ. Lệnh này không áp dụng bản nháp và không lưu dự án.
+1196	Không xuất được báo cáo: {0} Hãy thử lại khi sẵn sàng.
+1197	Xuất báo cáo xác thực JSON
+1198	Chọn đích JSON, HTML hoặc văn bản cho báo cáo xác thực.
+1199	Báo cáo phải dùng đường dẫn khác với bản gốc, bản hiệu đính, PDF và dự án đầu vào.
+1200	Mức độ|Quy tắc|Vị trí|Thông báo|Chi tiết

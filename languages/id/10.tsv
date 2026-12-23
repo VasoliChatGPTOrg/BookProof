@@ -1,0 +1,300 @@
+2701	Jika kosong, metadata buku digunakan.
+2702	Peringkat (pengganti)
+2703	Jika kosong, peringkat Calibre buku digunakan. Bintang dari 0 sampai 5, seperti 4.5.
+2704	Seri (pengganti)
+2705	Jika kosong, metadata buku digunakan.
+2706	Nomor seri (pengganti)
+2707	Jika kosong, metadata buku digunakan.
+2708	Tag (pengganti)
+2709	Jika kosong, metadata buku digunakan.
+2710	Judul (pengganti)
+2711	Jika kosong, metadata buku digunakan.
+2712	Urutan judul (pengganti)
+2713	Jika kosong, metadata buku digunakan.
+2714	Tinggi baris minimum
+2715	Keluarga monospace
+2716	Ukuran monospace
+2717	Hapus jarak paragraf
+2718	Nomor cetak pertama
+2719	Geseran ganjil / genap
+2720	Nilai positif menggeser halaman ganjil ke kanan dan halaman genap ke kiri.
+2721	nonaktif
+2722	aktif
+2723	Orientasi
+2724	Minimum baris yatim
+2725	Properti CSS lain yang dihapus
+2726	Profil perangkat keluaran
+2727	Peta nomor halaman lanjutan
+2728	Satu pernyataan pada setiap baris atau di antara titik koma; # mengawali komentar. Penomoran menurut halaman fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pencerminan: align = outside, inside atau center. Templat juga dapat menyebut {{physical}} dan {{historical}}. Tidak ada isi peta yang dijalankan sebagai kode.
+2729	Ukuran potong
+2730	Kompres keluaran
+2731	Kesesuaian keluaran
+2732	DPI target gambar (0 = asli)
+2733	Kualitas JPEG gambar yang dicuplik ulang
+2734	Pertahankan hyperlink
+2735	Kerangka PDF / bookmark
+2736	Markup antara yang mudah dibaca
+2737	PDF bertag
+2738	Utamakan gambar sampul sumber
+2739	Jika aktif, gambar pengganti hanya dicetak untuk buku tanpa halaman sampul sendiri; jika nonaktif, gambar itu menggantikan halaman sampul buku.
+2740	Pertahankan ukuran font sumber
+2741	Buat indeks cetak
+2742	Gunakan dimensi perangkat keluaran
+2743	Untuk PDF yang ditujukan bagi perangkat, bukan untuk dicetak.
+2744	Tanda baca
+2745	Rentang halaman
+2746	Rentang halaman kustom
+2747	Halaman yang dipilih sesuai hitungan pratinjau, mulai dari 1. 5-9, 12 menulis halaman 5 sampai 9 dan halaman 12, 20- menulis halaman 20 dan semua setelahnya, dan -4 menulis empat halaman pertama.
+2748	Yang ditulis Ekspor PDF: semua halaman, halaman yang ditampilkan pratinjau, atau halaman yang disebut dalam rentang halaman kustom. Tata letak dan nomor halaman tetap seperti pada seluruh cetakan. Pada lembar, keluarannya adalah setiap lembar yang memuat salah satu halaman itu, dengan kedua sisinya.
+2749	Hapus gambar pertama
+2750	Perbaiki urutan tingkat judul
+2751	Keluarga sans-serif
+2752	Normalkan jeda adegan
+2753	Pengganti jeda adegan
+2754	Keluarga serif
+2755	Orientasi lembar
+2756	Lembar fisik
+2757	Ukuran halaman pada lembar
+2758	Paskan ke lembar menskalakan halaman secara merata, membesar atau mengecil, untuk mengisi area yang dapat dicetak printer. Tampilan lembar dan pemeriksaan pracetak menyatakan skalanya. Pada ukuran sebenarnya tidak ada yang diskalakan.
+2759	Halaman per katern
+2760	Digunakan oleh katern kustom: kelipatan empat, karena setiap lembar lipat memuat empat halaman.
+2761	Ukuran dasar
+2762	Skala ukuran font
+2763	Ukuran yang dipetakan dari tingkat font logis.
+2764	Halaman pembuka tanpa nomor
+2765	Pertahankan gaya inline sumber
+2766	aturan @page
+2767	aturan untuk p
+2768	aturan untuk html atau body
+2769	Sesudah paragraf
+2770	Sebelum paragraf
+2771	Lokasi awal membaca (XPath)
+2772	Diubah dari {0}
+2773	Bertentangan dengan {0}, yang juga aktif: cetakan tidak menerapkan keduanya
+2774	Secara eksplisit kosong atau nol dalam profil; menggantikan {0}
+2775	Dari CSS buku ({1}): {0}
+2776	Dari perangkat keluaran: {0}
+2777	Dari arah halaman buku: {0}
+2778	Diwarisi (default {0})
+2779	Hanya mengubah cara antarmuka menampilkan nilai; cetakan tidak menggunakannya
+2780	Diatur dalam profil; menggantikan {0} dari CSS buku
+2781	Diatur dalam profil; menggantikan {0} dari arah halaman buku
+2782	Nilai {0} pada profil tidak diterima dan tidak berpengaruh. {1}
+2783	Diatur dalam profil
+2784	Hanya berlaku selama {0} aktif
+2785	Hanya berlaku selama {0} adalah “{1}”
+2786	Dari CSS buku: {0}, karena “{1}” aktif. {2} pada profil tidak berlaku.
+2787	Dari perangkat keluaran: {0}, karena “{1}” aktif. {2} pada profil tidak berlaku.
+2788	{0}: {1}. Disimpan dalam profil cetak; cetakan revisi menggunakannya.
+2789	Jadikan font tersemat subset
+2790	Sertakan bab yang terdeteksi
+2791	Izinkan label ganda, target berbeda
+2792	Kecualikan judul (regex)
+2793	XPath tingkat 1
+2794	XPath tingkat 2
+2795	XPath tingkat 3
+2796	Maksimum tautan daftar isi cadangan
+2797	Sumber daftar isi
+2798	Daftar isi untuk cetakan
+2799	Ambang tautan cadangan
+2800	Judul daftar isi
+2801	Transliterasi
+2802	Satuan tampilan
+2803	Gabungkan baris terputus
+2804	Faktor penggabungan baris
+2805	Tingkat log
+2806	Minimum baris janda
+2807	CSS buku tidak menyatakan satu pun pengaturan cetak ini.
+2808	CSS buku menyatakan {0}. Pengaturan yang tidak ditetapkan profil mewarisinya.
+2809	Lembar gaya yang lebih panjang dari {1} karakter tidak diikutsertakan: {0}.
+2810	Daftar isi dan indeks
+2811	Sampul dan metadata
+2812	CSS dan gaya
+2813	Diagnostik
+2814	Font
+2815	Heuristik
+2816	Kategori pengaturan cetak
+2817	Penyiapan halaman
+2818	Paragraf
+2819	Pengaturan PDF
+2820	Teks berjalan
+2821	Lembar dan penjilidan
+2822	Deteksi struktur
+2823	Normalisasi teks
+2824	Aturan transformasi
+2825	Ubah {0}
+2826	{0} ({1}): nilai {2} tidak diterima, sehingga bidang ini mewarisi nilainya
+2827	{0}: pengaturan tidak didukung, dipertahankan tanpa perubahan
+2828	Bidang ini tidak berpengaruh di sini dan ditulis kembali tanpa perubahan saat diekspor. Pilih nilai yang ditolak untuk menampilkan bidangnya; Enter berpindah ke sana.
+2829	Temuan profil ({0})
+2830	Grup pengaturan cetak
+2831	Pertahankan kategori ini saat pita cetak lain dibuka
+2832	Hanya pengaturan yang diubah
+2833	Tidak ada buku yang terbuka, sehingga pengaturan hanya mewarisi dari perangkat dan nilai default.
+2834	Tidak ada pengaturan cetak yang cocok.
+2835	Halaman buku berurutan dari kanan ke kiri, sehingga buku dijilid di sisi kanan kecuali profil menetapkan sisinya.
+2836	Ulangi perubahan pengaturan cetak
+2837	Ulangi perubahan pengaturan cetak: {0}
+2838	Atur ulang kategori
+2839	Atur ulang {0}
+2840	Atur ulang grup
+2841	Profil menyimpan {0} aturan transformasi. Aturan ini diedit dengan perintah aturan Teks, CSS, dan HTML (issue #454–#456).
+2842	Temukan pengaturan cetak
+2843	Disimpan dalam profil cetak “{0}”. Cetakan revisi ditata dengan pengaturan ini, kecuali yang menurut keterangan bidangnya belum diterapkan cetakan.
+2844	Urungkan perubahan pengaturan cetak
+2845	Urungkan perubahan pengaturan cetak: {0}
+2846	{0}: tidak didukung, dipertahankan tanpa perubahan
+2847	Posisi tanpa halaman: {0}.
+2848	Halaman dicetak pada {0}% dari ukurannya agar pas dengan lembar.
+2849	Katern terakhir memuat {0} dari {1} halaman.
+2850	Bagian Buku
+2851	Tata Letak Halaman
+2852	Penyiapan
+2853	Keluaran Cetak
+2854	Tipografi
+2855	Normalisasi teks, heuristik, dan deteksi struktur kembali mewarisi nilainya.
+2856	Proyek menggunakan profil cetak tersimpan “{0}”.
+2857	Profil cetak tidak dapat disimpan.
+2858	Profil cetak “{0}” adalah salinan dari profil sebelumnya.
+2859	Profil cetak “{0}” disimpan bersama prasetel Anda.
+2860	Profil cetak
+2861	Profil cetak baru “{0}”: setiap pengaturan mewarisi nilainya.
+2862	{0} tidak diubah: {1}
+2863	{0} ada di inspektur pengaturan cetak.
+2864	Gunakan profil “{0}”
+2865	Sebelum: Asli
+2866	Sebelum: profil sebelum “{0}”
+2867	Cetakan pembanding tidak dapat dibuat: {0}
+2868	{0} memerlukan teks asli, atau pengaturan cetak yang diubah dalam proyek ini, sebagai pembanding cetakan.
+2869	Tidak ada pembanding untuk cetakan: proyek tidak memiliki teks asli maupun profil sebelumnya.
+2870	Diagnostik cetak disimpan ke {0}.
+2871	Diagnostik cetak tidak disimpan: {0}
+2872	Menata cetakan…
+2873	Buku, draf, profil cetak, atau tampilan cetak berubah. Coba lagi.
+2874	Pemeriksaan pracetak mencantumkan {0} peringatan.
+2875	PDF berisi {0} halaman diekspor ke {1}.
+2876	PDF berisi {0} sisi lembar diekspor ke {1}.
+2877	Pratinjau cetak tidak dapat dibuat: {0}
+2878	Pencetakan memerlukan aplikasi desktop; versi ini tidak memiliki mesin cetak.
+2879	Laporan cetak disimpan ke {0}.
+2880	Laporan cetak tidak disimpan: {0}
+2881	{0} disematkan dalam profil cetak.
+2882	Sampul tidak dapat disematkan. {0}
+2883	Sematkan sampul dari file…
+2884	Profil cetak “{0}” diekspor ke {1}.
+2885	Impor file profil…
+2886	Profil cetak “{0}” diimpor dari {1}.
+2887	{0} tidak dapat diimpor: {1}
+2888	Cetakan menerapkan pengaturan PDF dan diagnostik yang dinyatakan profil: {0}.
+2889	Printer
+2890	Sisi kertas
+2891	Kertas
+2892	Penskalaan
+2893	Paskan ke kertas
+2894	Cetak
+2895	Tidak ada printer yang tersedia di sini. Ekspor PDF menyimpan cetakan yang sama ke file, yang dapat dicetak dengan program apa pun.
+2896	Menanyakan kemampuan printer…
+2897	Satu sisi
+2898	Kedua sisi, dibalik pada sisi panjang
+2899	Kedua sisi, dibalik pada sisi pendek
+2900	Sesuai halaman, {0}
+2901	Kertas di dalam printer
+2902	Halaman, {0}, lebih besar dari kertas dan tepinya hilang pada ukuran sebenarnya.
+2903	Halaman, {0}, lebih kecil dari kertas dan dicetak di tengahnya.
+2904	Printer ini mengosongkan {0} {2} di sepanjang tepi, lebih dari {1} {2} yang diperhitungkan profil.
+2905	Printer ini tidak membalik kertas sendiri, sehingga mencetak pada satu sisi.
+2906	Cetakan sebelumnya masih dikirim ke printer.
+2907	Tidak dicetak: {0}
+2908	Cetakan dikirim ke {0}.
+2909	Cetakan diserahkan ke dialog cetak perangkat ini.
+2910	Menata cetakan…
+2911	Mengirim cetakan…
+2912	Penataan cetakan dihentikan. Penataan dimulai lagi pada perubahan buku atau profil berikutnya.
+2913	Tidak ada font yang memiliki glif untuk “{0}” (U+{1}); halaman menampilkan kotak kosong di tempatnya.
+2914	Profil menyatakan PDF/UA-1, yang memerlukan bahasa teks, tetapi buku maupun profil tidak menyatakannya; file bertag, tetapi tidak mengklaim PDF/UA-1.
+2915	{0} Cetakan tidak menggunakan file font buku ini dan menata teksnya dengan font cadangan.
+2916	File font “{0}” milik buku tidak dapat digunakan: rusak, terenkripsi, atau berjenis yang tidak didukung BookProof. Cetakan menata teksnya dengan font cadangan.
+2917	File font “{0}” milik buku tidak menyatakan hak penyematan yang dapat dibaca BookProof. Cetakan menggunakannya tanpa memastikan bahwa lisensinya mengizinkan penyematan.
+2918	Entri daftar isi “{0}” tidak mengarah ke tempat mana pun dalam buku cetak; entri ini tidak memiliki halaman.
+2919	Filter daftar isi “{0}” bukan ekspresi reguler yang dapat digunakan; tidak ada entri yang dihilangkan.
+2920	Label halaman daftar isi cetak tidak mencapai hasil tetap: halaman yang disebut beberapa entri mungkin berbeda dari halaman yang ditujunya.
+2921	{0} sudah berupa teks Unicode; pengodean masukan {1} tidak diterapkan padanya.
+2922	{0} tidak dapat dibaca sebagai {1}; dicetak menurut pengodean yang dinyatakannya sendiri.
+2923	Profil menonaktifkan penyematan atau subset font. PDF tetap menyematkan subset dari font yang digunakannya.
+2924	Skala ukuran font harus mencantumkan {0} ukuran dalam poin, dari yang terkecil. Skala default digunakan.
+2925	Catatan kaki “{0}” di {1} lebih tinggi dari bagian kaki halaman dan tidak dapat dipisah, sehingga tidak ada dalam cetakan. Tempatkan catatan kaki di akhir bab, di akhir buku, atau di tempat rujukannya.
+2926	Catatan kaki “{0}” di {1} dicetak pada halaman PDF {2}. Rujukan pertamanya ada di halaman PDF {3}.
+2927	Pemenggalan kata aktif, tetapi sebagian teks tidak menyatakan bahasanya. Kata-kata itu hanya dipenggal di tempat teks memuat tanda hubung lunak.
+2928	Pemenggalan kata otomatis tidak menemukan titik penggalan pada kata sampel untuk bahasa {0}.
+2929	Indeks mencantumkan istilah “{0}” dalam {1} entri; indeks cetak menggabungkan halamannya dalam satu entri.
+2930	Indeks cetak aktif, tetapi buku tidak menandai istilah indeks; indeks tidak dicetak.
+2931	Entri indeks “{0}” menyebut tempat yang tidak ada dalam buku cetak; entri ini tidak memiliki halaman di sana.
+2932	Entri indeks “{0}” kembali menunjuk ke {1}, yang sudah disebut penunjuk lokasi sebelumnya; indeks cetak menyebut halaman itu satu kali.
+2933	Entri indeks “{0}” menunjuk ke {1}, tempat buku tidak menandai istilah indeks; indeks cetak tidak menyertakan halaman itu.
+2934	Label halaman indeks cetak tidak mencapai hasil tetap: halaman yang disebut beberapa entri mungkin berbeda dari halaman istilahnya.
+2935	Buku tidak memiliki bagian indeks; indeks cetak ditempatkan dalam dokumen tersendiri setelah dokumen terakhir, di bawah judul indeks dari profil.
+2936	{0} Cetakan menata teks dengan font terpasang ini, dan mesin cetak tidak dapat mengeluarkan font yang digunakannya dari PDF. Pilih font lain sebelum menyebarkan PDF.
+2937	PDF hanya menyatakan metadata XMP jika ada tanggal terbit, sehingga bidang keluaran ini tidak ditulis ke PDF: {0}.
+2938	PDF/A hanya mengizinkan skema metadata yang dinyatakannya, sehingga bidang keluaran ini tidak ditulis ke PDF: {0}.
+2939	Rujukan catatan “{0}” di {1} tidak mengarah ke catatan dalam buku cetak; tautannya tidak menuju ke mana pun.
+2940	Rujukan catatan “{0}” di {1} mengarah ke ID yang dimiliki {2} elemen dalam dokumennya; cetakan menautkannya ke yang pertama.
+2941	Bahasa keluaran pada profil bukan tag bahasa seperti “sr-Latn”. Bahasa buku digunakan.
+2942	Profil mengaktifkan “tanpa jarak paragraf” sekaligus “baris kosong di antara paragraf”. Keduanya bertentangan, sehingga tidak ada yang diterapkan.
+2943	Cetakan tidak menerapkan pengaturan “{0}” seperti yang dinyatakan profil: versi ini tidak dapat melakukannya.
+2944	Aturan CSS dalam profil cetak mengharuskan gaya inline dipertahankan.
+2945	Heuristik tidak dapat membaca {0}; dicetak seperti tertulis.
+2946	Indentasi ketikan tetap seperti tertulis dalam cetakan karena indentasi CSS-nya tidak dapat diatur: {0}
+2947	{0} usulan heuristik tidak cukup kuat untuk diterapkan pada cetakan secara otomatis; tinjau dengan Pemrosesan heuristik.
+2948	Hanya aturan teks dalam profil cetak yang mendukung ekspresi reguler.
+2949	Aturan cetak {0}
+2950	Aturan cetak {0} tidak diterapkan. {1}
+2951	Header atau footer tidak muat: margin tidak memiliki ruang untuknya pada jaraknya, atau teksnya lebih lebar dari area teks.
+2952	Header atau footer menyebut “{0}”, yang bukan token; dicetak seperti tertulis.
+2953	{0} deklarasi ringkas di {1} dipertahankan seperti tertulis, karena nilainya tidak dapat diuraikan dengan pasti.
+2954	{0} tinggi baris di {1} tidak dapat dibandingkan dengan tinggi baris minimum dan dipertahankan seperti tertulis.
+2955	{0} deklarasi ringkas di {1} mempertahankan warnanya, karena filter warna tidak mengambil warna dari penulisan ringkas yang tidak diuraikannya.
+2956	{0}, baris {1}
+2957	{0} tidak menautkan lembar gaya yang sama dengan dokumen pertama; dalam tata letak cetak setiap lembar gaya berlaku untuk seluruh buku.
+2958	Tata letak cetak tidak dapat menggambar gambar {0}.
+2959	Tata letak cetak tidak dapat memuat {0}; yang merujuk kepadanya dicetak tanpanya.
+2960	{0} tidak dapat didekode dengan pengodean yang dinyatakannya; dokumen ini tidak dicetak.
+2961	{1} memiliki konten yang tidak dapat ditata cetakan sebagaimana dimaksud buku: <{0}>, {2}×. Bandingkan halaman cetak dengan buku.
+2962	Rumus di {0} lebih lebar dari halamannya, sehingga terpotong.
+2963	Teks “{0}” terpotong oleh kotak yang memuatnya.
+2964	Tata letak cetak tidak menerapkan atribut {1} dari elemen root atau body di {0}.
+2965	Urutan baca mencantumkan {0}, yang tidak ada dalam buku; dokumen ini tidak dicetak.
+2966	Prasetel margin “{0}” tidak dikenal; halaman menggunakan margin “{1}”.
+2967	Geseran ganjil/genap memindahkan teks {0:0.#} pt melewati garis potong; margin itu dicetak sebagai nol.
+2968	Daftar isi
+2969	Indeks
+2970	Catatan
+2971	Ekspresi awal membaca “{0}” tidak memilih elemen; PDF terbuka di halaman pertamanya.
+2972	Identitas jangkar kalibrasi ambigu.
+2973	Catatan kaki {0}
+2974	Label cetak yang bukan angka memerlukan kalibrasi.
+2975	Pemetaan tidak menghasilkan indeks PDF fisik yang positif.
+2976	Penelusuran proyeksi memerlukan dokumen.
+2977	Identitas penanda sumber ambigu.
+2978	Penanda sumber hilang.
+2979	Catatan tanpa rujukan {0}
+2980	Lampiran proyek yang disimpan bertentangan dengan entri saat ini: {0}
+2981	Anotasi telah berubah sementara itu; coba lagi.
+2982	Terapkan atau buang draf sebelum mengganti buku.
+2983	Terapkan atau buang draf {0} sebelum mengurungkan atau mengulangi perubahan yang telah diterapkan.
+2984	Buffer milik sesi lain.
+2985	Simpan salinan kompatibilitas dengan nama file lain. Proyek asli dilindungi agar tidak tertimpa.
+2986	Perbaiki draf sumber yang tidak valid sebelum mengedit konten ini.
+2987	Konflik draf di {0}; muat ulang atau buang draf.
+2988	Riwayat draf tidak lagi sesuai dengan sumber.
+2989	{0} memiliki draf yang tidak valid. Perbaiki atau buang sebelum revisi berubah; draf yang valid diterapkan bersama perubahan.
+2990	Tinta telah berubah sementara itu; coba lagi.
+2991	Manifes proyek tidak valid.
+2992	Pengaturan ruang kerja tidak valid; tampilan default dipulihkan.
+2993	Buku hilang: {0}
+2994	Tidak ada buku di sisi itu untuk dihapus.
+2995	Bukan proyek BookProof.
+2996	Buka buku dahulu.
+2997	Buka EPUB revisi dahulu.
+2998	Buka revisi dahulu.
+2999	Revisi, draf, atau profil berubah. Buka lagi pratinjau pengoptimalan.
+3000	Cakupan perbandingan proyek tidak didukung. Proyek tidak dibuka atau diubah.

@@ -1,0 +1,273 @@
+Original	Asli
+Revision	Revisi
+Draft	Draf
+Comparison	Bandhingan
+Changes	Owahan
+Correction	Koreksi
+Reviewed	Wis ditinjau
+Synchronization	Sinkronisasi
+Code	Kode
+Design	Desain
+Split	Pisah
+Workspace	Ruang kerja
+Panels	Panel
+Inspector	Inspektur
+Recovery versions	Versi pamulihan
+Annotations	Anotasi
+Highlight	Sorotan
+Bookmarks	Bookmark
+Ink	Tinta
+OCR	OCR
+Scan	Pindaian
+Source coordinates	Koordinat sumber
+Rules	Aturan
+Dry run	Uji coba
+Accept	Tampa
+Reject	Tolak
+Soft hyphen	Tandha hubung alus
+Contents	Daptar isi
+Index	Indeks
+Manifest	Manifes
+Reading order (spine)	Urutan maca (spine)
+Page list	Daptar kaca
+Page marker	Tetenger kaca
+Page break	Pamedhot kaca
+Metadata	Metadata
+Resources	Sumber daya
+Anchor	Jangkar
+Footnote	Cathetan sikil
+Endnote	Cathetan pungkasan
+Caption	Katrangan
+Heading	Irah-irahan
+Styles	Gaya
+Theme	Tema
+Proofing	Pamriksan basa
+Spelling	Ejaan
+Grammar	Tata basa
+Dictionary	Kamus
+Suggestion	Saran
+Validation	Validasi
+Findings	Temuan
+Problems	Masalah
+Citations	Sitasi
+Bibliography	Daptar pustaka
+References	Referensi
+Locator	Lokator
+Citation style	Gaya sitasi
+edition	edisi
+Print profile	Profil cetak
+Preflight	Priksa pracetak
+Imposition	Imposisi
+Signature 16	Kateren 16
+Bleed	Luwihan kethok
+Crop marks	Tandha kethok
+Gutter	Pinggir jilid
+Creep per sheet	Geseran saben lembar
+Running header	Header kaca
+Duplex	Bolak-balik
+Booklet	Buklet
+Hyphenation	Pamedhotan tembung
+Minimum widow lines	Minimal baris randha
+Minimum orphan lines	Minimal baris lola
+PDF outline / bookmarks	Kerangka / bookmark PDF
+Transliteration	Transliterasi
+Accessibility	Aksesibilitas
+Image without alternative text	Gambar tanpa teks alternatif
+Text with too little contrast	Teks sing kontrase kurang
+Language	Basa
+Open	Buka
+Save	Simpen
+Save as	Simpen minangka
+Close	Tutup
+Cancel	Batal
+Apply	Trapake
+OK	OK
+Yes	Iya
+No	Ora
+Insert	Sisipake
+Delete	Busak
+Remove	Copot
+Replace	Ganti
+Edit	Edit
+Add	Tambah
+Undo	Wurungake
+Redo	Baleni
+Copy	Salin
+Cut	Kethok
+Paste	Tempel
+Find	Golek
+Search	Telusuri
+Filter	Saring
+Select	Pilih
+Choose	Pilih
+Show	Tampilake
+Hide	Dhelikake
+Move up	Pindhah munggah
+Move down	Pindhah mudhun
+Rename	Ganti jeneng
+Discard	Buwang
+Restore	Pulihake
+Reset	Reset
+Refresh	Segerake
+Update	Anyari
+Import	Impor
+Export	Ekspor
+Preview	Pratinjau
+Print	Cetak
+Publish	Terbitake
+Run	Lakokake
+Stop	Endhegake
+Continue	Lanjutake
+Retry	Coba maneh
+Browse	Jlajahi
+New	Anyar
+Duplicate	Duplikat
+Merge	Gabung
+Undock	Uculake
+Zoom	Zoom
+Settings	Setelan
+Preferences	Preferensi
+Options	Opsi
+Default	Default
+Custom	Khusus
+Automatic	Otomatis
+None	Ora ana
+All	Kabeh
+Current	Saiki
+Previous	Sadurunge
+Next	Sabanjure
+First	Pisanan
+Last	Pungkasan
+File	File
+Folder	Folder
+Path	Jalur
+Document	Dokumen
+Book	Buku
+Project	Proyek
+Edition	Edisi
+Chapter	Bab
+Section	Bagean
+Page	Kaca
+Paragraph	Paragraf
+Sentence	Ukara
+Word	Tembung
+Character	Karakter
+Line	Baris
+Column	Kolom
+Row	Larik
+Cell	Sel
+Table	Tabel
+List	Daptar
+Image	Gambar
+Cover	Sampul
+Link	Link
+Target	Target
+Label	Label
+Note	Cathetan
+Marker	Tetenger
+Selection	Pilihan
+Caret	Kursor
+Range	Rentang
+Block	Blok
+Element	Elemen
+Attribute	Atribut
+Property	Properti
+Value	Nilai
+Class	Kelas
+Tag	Tag
+Selector	Selektor
+Style sheet	Lembar gaya
+Source	Sumber
+Text	Teks
+Font	Font
+Size	Ukuran
+Spacing	Jarak
+Margin	Margin
+Indent	Inden
+Alignment	Perataan
+Colour	Werna
+Border	Garis pinggir
+Layout	Tata letak
+Panel	Panel
+Tab	Tab
+Window	Jendhela
+Dialog	Dialog
+Ribbon	Pita
+Toolbar	Bilah piranti
+Status bar	Bilah status
+Button	Tombol
+Field	Isian
+Shortcut	Trabasan
+Command	Printah
+View	Tampilan
+Theme	Tema
+Light	Padhang
+Dark	Peteng
+High contrast	Kontras dhuwur
+Error	Kesalahan
+Warning	Pepeling
+Message	Pesen
+Valid	Valid
+Invalid	Ora valid
+Unsaved	Durung disimpen
+Saved	Disimpen
+Applied	Ditrapake
+Pending	Ngenteni
+Missing	Ilang
+Empty	Kosong
+Unknown	Ora dingerteni
+Available	Kasedhiya
+Unavailable	Ora kasedhiya
+Read only	Mung diwaca
+Printer	Printer
+Paper	Kertas
+Sheet	Lembar
+Header	Header
+Footer	Footer
+Outline	Kerangka
+Profile	Profil
+Reader	Pamaca
+Editor	Editor
+Author	Panulis
+Title	Judhul
+Publisher	Panerbit
+Year	Taun
+Language	Basa
+Library	Pustaka
+Collection	Koleksi
+Record	Rekaman
+Item	Item
+Identifier	Pengenal
+API key	Kunci API
+Account	Akun
+Password	Sandhi
+Rule	Aturan
+Pattern	Pola
+Regular expression	Ekspresi reguler
+Match	Cocok
+Replacement	Pangganti
+History	Riwayat
+Version	Versi
+Backup	Cadangan
+Report	Laporan
+Result	Asil
+Quotation marks	Tandha petik
+Dash	Tandha pisah
+Superscript	Superskrip
+Subscript	Subskrip
+Bold	Kandel
+Italic	Miring
+Underline	Garis ngisor
+! Register	Ngoko alus everywhere, as in the Javanese interface of Android and Google: ngoko words (ora, bisa, iki, sing, wis, durung, yen, kanggo, saka, karo), never krama forms (mboten, saged, menika, ingkang)
+! Address	Avoid the pronoun; where it is needed write “panjenengan” (possessive: “… panjenengan”), never “kowe” or “sampeyan”
+! Orthography	Latin script without accents on e (Google practice): dheweke, dhelikake; keep dh and th; ditrapake, diowahi
+! Commands	Bare verb without nasal prefix: Buka, Simpen, Pilih, Trapake, Tampilake, Owahi (Change), Goleki (Find + object), Tambah. Suffix -ake, not -na. In running text the verb after “kanggo”, “bisa” etc. has its nasal form: nyimpen, mbukak, ngowahi
+! Passive	di- + verb: disimpen, dibukak, ditrapake, diganti, dicopot, diedit
+! Undo in sentences	“one step that Undo reverses” = “sawijining langkah sing bisa diwurungake”; the command itself is Wurungake
+! Quotation marks	“…”; inside them ‘…’
+! Numbers	Noun and colon before the number: “Draf: {0}”. No plural marking
+! Foreign words	EPUB, HTML, CSS, OCR, PDF, spine take no hyphenated ending; write “EPUB iki”, not “EPUB-e”
+! Prohibition and failure	“could not be …” = “ora bisa di…”; “must not” = “ora kena”
+! committed	ditetepake (committed revision = revisi sing wis ditetepake)
+! stale	kadaluwarsa
+! Correlated terms	entry = entri; stage = tahap; plan = rencana; scope = cakupan; package = paket; content document = dokumen konten; proposal = usulan; proposed changes = owahan sing diusulake; built-in = gawan; severity = tingkat; pane = panel; section break = pamedhot bagean; nonbreaking space = spasi tanpa pedhot; stylesheet = lembar gaya; outdent = kurangi inden; review = tinjau; line of a table = larik

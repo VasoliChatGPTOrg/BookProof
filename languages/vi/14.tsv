@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Thay đổi hiển thị tiếp theo ({0})
+3903	Chưa chọn thay đổi
+3904	Đang chờ
+3905	Thay đổi hiển thị trước đó ({0})
+3906	Sao chép văn bản Bản gốc vào bản hiệu đính (Bản gốc → Bản hiệu đính); Bản gốc không bao giờ thay đổi.
+3907	Khôi phục bản gốc
+3908	Đã duyệt
+3909	Liên kết cuộn Mã và Thiết kế
+3910	Liên kết các vùng nhìn trong nguồn này. Thay đổi tùy chọn này vẫn giữ cả hai vị trí.
+3911	Đồng bộ
+3912	{0} · {1}. {2}
+3913	Đồng bộ ngay sẽ căn theo ngăn hiện hoạt. Các ngăn bị loại trừ vẫn độc lập.
+3914	Khóa
+3915	Thủ công
+3916	Đồng bộ ngay
+3917	Căn các nguồn đã chọn theo ngăn hiện hoạt.
+3918	Tùy chọn đồng bộ
+3919	A=A
+3920	{0} thay đổi · xử lý cục bộ
+3921	Thay đổi đã chọn không còn điểm neo duy nhất trong bản gốc. Hãy chọn một thay đổi hiện tại.
+3922	Việc di chuyển trong một nguồn đã chọn tự động kéo theo các nguồn khác.
+3923	Các vị trí độc lập cho đến khi bạn chọn Đồng bộ ngay.
+3924	Đồng bộ {0} · {1}
+3925	Nhóm đồng bộ: {0} · các ngăn bị loại trừ vẫn độc lập
+3926	Các ngăn đồng bộ trượt êm đến đoạn của ngăn dẫn.
+3927	Các ngăn đồng bộ hiện ngay đoạn của ngăn dẫn.
+3928	Đã duyệt {0}/{1}
+3929	Chọn nơi lưu .json cho báo cáo duyệt so sánh.
+3930	Báo cáo duyệt so sánh phải dùng đường dẫn khác với bản gốc, bản hiệu đính, PDF hoặc tệp dự án đầu vào.
+3931	Kết quả so sánh đã thay đổi trong khi chọn nơi lưu; hãy xuất lại báo cáo duyệt.
+3932	Đã xuất báo cáo duyệt: {0} khác biệt ({1} chưa giải quyết, {2} đã duyệt, {3} đã bỏ qua, {4} đã khôi phục).
+3933	{0} tệp nguồn khác nhau.
+3934	Các nguồn XHTML và CSS giống hệt nhau.
+3935	Thay đổi 1/24 · Sửa lỗi OCR
+3936	Đổi chỗ các ngăn văn bản
+3937	Áp dụng nội dung sửa và sang tiếp
+3938	So sánh cước chú và chú thích cuối
+3939	So sánh văn bản chính
+3940	So sánh văn bản chính và cước chú
+3941	Thay đổi hiển thị đầu tiên
+3942	Thay đổi hiển thị cuối cùng
+3943	Không có thay đổi nào khớp với bộ lọc hiện tại.
+3944	Mở bản gốc và bản hiệu đính để so sánh nội dung.
+3945	Khôi phục văn bản gốc cho thay đổi đã chọn
+3946	Chọn một thay đổi hiển thị trước.
+3947	Bật/tắt nhóm thay đổi theo tệp
+3948	Bật/tắt bỏ qua gạch nối mềm khi so sánh
+3949	Bật/tắt bỏ qua khoảng trắng khi so sánh
+3950	Bật/tắt gồm văn bản ẩn khi so sánh
+3951	Bật/tắt trạng thái đã duyệt
+3952	So sánh nguồn XHTML và CSS
+3953	Mở Bản gốc và bản hiệu đính để so sánh nguồn của chúng.
+3954	Chấp nhận Bản hiệu đính cho thay đổi đã chọn
+3955	Chấp nhận các đoạn khác biệt hiển thị trong tệp đã chọn…
+3956	Chấp nhận hàng đợi Thay đổi hiển thị…
+3957	Chọn một thay đổi hiển thị có tệp nguồn trước khi xem trước phạm vi này.
+3958	Áp dụng nội dung sửa đang chờ hoặc khôi phục văn bản Bản hiệu đính của nó trước khi chấp nhận cả loạt.
+3959	Kết quả so sánh hoặc phạm vi của loạt đã thay đổi. Hãy mở lại bản xem trước của loạt.
+3960	Mức chi tiết
+3961	Xác nhận thay đổi
+3962	Sửa thủ công
+3963	Bỏ qua thay đổi
+3964	Đánh dấu chưa giải quyết
+3965	Thay đổi đã chọn
+3966	Duyệt thay đổi đã chọn
+3967	Báo cáo duyệt so sánh
+3968	Đã bỏ qua thay đổi {0}; nó vẫn chưa duyệt và các sách không thay đổi.
+3969	Thay đổi đã chọn không có quyết định nào để xóa.
+3970	Thay đổi {0} trở lại trạng thái chưa giải quyết; các sách giữ mọi chỉnh sửa.
+3971	Chọn một hoặc nhiều thay đổi trong danh sách Thay đổi; giữ Ctrl hoặc Shift để chọn thêm.
+3972	Mở cả hai sách và chờ so sánh xong trước khi xuất báo cáo duyệt.
+3973	Trình bày chữ đồng nhất
+3974	Mở So sánh để dùng cách trình bày chữ đồng nhất trong cả hai ngăn Thiết kế.
+3975	Chọn một tệp .bpworkspace cho không gian làm việc.
+3976	{0} ({1})
+3977	Không thể đọc tệp không gian làm việc.
+3978	Tệp không gian làm việc lớn hơn {0} ký tự.
+3979	Tệp không gian làm việc phải dùng đường dẫn khác với các nguồn đang mở.
+3980	Không thể giữ hơn {0} không gian làm việc tùy chỉnh.
+3981	Tệp không gian làm việc phiên bản {0} không được hỗ trợ.
+3982	Không gian làm việc nêu {0} nhiều hơn một lần.
+3983	Mục “{0}” của không gian làm việc không hợp lệ.
+3984	Không gian làm việc không hiện tab dải băng nào.
+3985	Không gian làm việc mở với tab “{0}” mà nó không hiện.
+3986	Bố cục của không gian làm việc không thuộc loại công việc của nó.
+3987	Không gian làm việc, tab hoặc nhóm dải băng cần có tên dài tối đa {0} ký tự.
+3988	Áp dụng bản nháp
+3989	Dọn HTML
+3990	Liên tục
+3991	Nền tài liệu tối
+3992	Bỏ bản nháp
+3993	Toàn bộ EPUB
+3994	Cước chú
+3995	HTML
+3996	Hình ảnh
+3997	Liên kết
+3998	Trình bày
+3999	Soát lỗi
+4000	Đổi cỡ các cột nguồn…
+4001	Thước
+4002	Cỡ
+4003	Cấu trúc
+4004	Bảng
+4005	Cấu hình
+4006	Mục trong mục lục
+4007	Tài liệu tham khảo
+4008	Siêu liên kết
+4009	Sửa CSS
+4010	Toàn bộ sách
+4011	Phạm vi nguồn
+4012	Áp dụng mục đã chọn
+4013	Áp dụng tất cả
+4014	Sửa mục lục
+4015	Thứ tự đọc
+4016	Ngôn ngữ sách
+4017	Bìa
+4018	Mã định danh
+4019	Gói
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Xuất báo cáo
+4024	Phạm vi kiểm tra
+4025	Kiểm tra
+4026	Ngôn ngữ vùng chọn
+4027	Thêm từ
+4028	Bỏ qua
+4029	Danh sách thay thế…
+4030	Tự sửa
+4031	Sửa lỗi OCR
+4032	Chuẩn hóa trình bày chữ
+4033	Dọn dẹp
+4034	Tùy chọn…
+4035	Dọn văn bản
+4036	Vấn đề trước
+4037	Vấn đề tiếp
+4038	Phát hiện
+4039	Vấn đề
+4040	Mức độ
+4041	Cấu hình
+4042	EPUBCheck
+4043	Mọi vấn đề
+4044	OCR
+4045	Lọc vấn đề
+4046	Chia trang
+4047	Ranh giới khối
+4048	Định dạng trực tiếp
+4049	Khác biệt OCR
+4050	Ngăn tìm kiếm
+4051	Tìm kiếm
+4052	Ngăn khác
+4053	Soạn thảo
+4054	Soạn mã nguồn
+4055	Đọc soát
+4056	So sánh đầy đủ
+4057	Bố cục sẵn
+4058	Chèn hàng
+4059	Xóa hàng
+4060	Chèn cột
+4061	Xóa cột
+4062	Hàng & cột
+4063	Thuộc tính ô
+4064	Ô
+4065	Hàng tiêu đề
+4066	Thuộc tính bảng
+4067	Thay hình ảnh
+4068	Văn bản thay thế
+4069	Bố cục
+4070	Đến tham chiếu
+4071	Đánh số lại
+4072	Sửa tham chiếu
+4073	Sửa liên kết
+4074	Mở đích
+4075	Áp dụng bản nháp
+4076	Tìm trong nguồn
+4077	Trích dẫn
+4078	Làm mới
+4079	Chú thích & chỉ mục
+4080	Đánh dấu mục chỉ mục
+4081	Zotero
+4082	Kết nối
+4083	Cập nhật bản ghi
+4084	API web
+4085	Làm mới API web Zotero
+4086	Ngắt kết nối API web Zotero
+4087	Bắt đầu so sánh
+4088	Bố cục làm việc
+4089	{0} · hiện tại
+4090	So sánh ba bên
+4091	Không gian làm việc
+4092	{0} · hiện tại
+4093	Không gian làm việc: {0}. Bố cục: {1}.
+4094	Thêm trích dẫn
+4095	Danh mục tham khảo
+4096	Cài đặt danh mục tham khảo
+4097	Kiểu trích dẫn
+4098	Sửa trích dẫn
+4099	Liên kết có sẵn
+4100	Bỏ liên kết trích dẫn
+4101	Thư viện Zotero
+4102	Thêm vào chỉ mục
+4103	Thêm cột phía sau
+4104	Thêm cột phía trước
+4105	Thêm hàng phía trên
+4106	Thêm hàng phía dưới
+4107	Điểm neo trở thành đích liên kết trong {0}. ID của nó phải là duy nhất trong tài liệu này; văn bản và ID xung quanh không thay đổi.
+4108	ID điểm neo
+4109	Áp dụng cước chú
+4110	Áp dụng hình ảnh
+4111	Áp dụng mốc trang
+4112	Chọn một hình ảnh trong sách này
+4113	Hàng đầu: {0}
+4114	Dùng hàng đầu làm tiêu đề cột
+4115	{0} hàng × {1} cột
+4116	Văn bản đã chọn liên kết đến đích được chọn bằng tham chiếu nội bộ tương đối; bản thân văn bản không thay đổi.
+4117	Đích
+4118	{0} — {1}
+4119	Xóa cột của bảng
+4120	Xóa hàng của bảng
+4121	Sửa chú thích hình
+4122	Sửa chú thích bảng
+4123	Nhãn liên kết ngược
+4124	Văn bản cước chú
+4125	Tạo hoặc chỉnh sửa đồng thời tham chiếu, nội dung và các liên kết ngược của chú thích. Bản nháp hợp lệ đang chờ được áp dụng trước thành một bước Hoàn tác riêng. Định dạng nội tuyến và ID hiện có được giữ nguyên.
+4126	Số thứ tự theo thứ tự đọc; chú thích được tham chiếu nhiều lần giữ một số và các liên kết ngược hiện số đó. Bỏ chọn một hàng để giữ nhãn của nó. Ký hiệu không có chữ số không bao giờ bị thay đổi.
+4127	{0}: {1} → {2} ({3} liên kết ngược)
+4128	{0} tham chiếu có đánh số theo thứ tự đọc; {1} nhãn thay đổi.
+4129	Nhãn tham chiếu
+4130	Tham chiếu: {0} · Chú thích: {1} · Tham chiếu đến: {2}
+4131	Văn bản thay thế (để trống nếu là hình trang trí)
+4132	Mô tả (title)
+4133	Chọn một hình ảnh hiện có hoặc nhập tệp PNG, JPEG, GIF hay WebP. Đặt văn bản thay thế, kích thước tùy chọn và mô tả title. Hình ảnh đã đăng ký dùng chung bản nháp và lịch sử Hoàn tác.
+4134	Chiều cao tính bằng pixel (để trống nếu tự động)
+4135	Việc nhập hoặc đăng ký hình ảnh sẽ cập nhật bản kê khai EPUB và áp dụng các bản nháp hợp lệ đang chờ thành một điểm Hoàn tác riêng. Bản nháp không hợp lệ sẽ chặn việc nhập và được giữ nguyên.
+4136	Chiều rộng tính bằng pixel (để trống nếu tự động)
+4137	Nhập tệp hình ảnh
+4138	Chỉ mục trong {0} đã có thuật ngữ này với {1} vị trí; lần xuất hiện này trở thành vị trí tiếp theo.
+4139	Một mục mới cho thuật ngữ này được thêm vào chỉ mục trong {0}.
+4140	Thuật ngữ chỉ mục
+4141	Chèn
+4142	Chèn bảng
+4143	Chèn tham chiếu
+4144	Chèn hoặc sửa cước chú
+4145	Chèn hoặc sửa hình ảnh
+4146	Chèn hoặc sửa mốc trang
+4147	Chèn hoặc sửa bảng
+4148	Sách không có đề mục, hình, bảng hoặc điểm neo nào có ID duy nhất.
+4149	Chèn một dấu mốc ngữ nghĩa trống mà không thêm dấu cách hay văn bản nhìn thấy được. Chỉnh sửa nhãn in và ID XML duy nhất của nó. Các liên kết XML nội bộ đến ID được đổi tên sẽ được cập nhật cùng lúc; bản nháp hợp lệ tạo thành một bước Hoàn tác riêng.
+4150	ID dấu mốc (tên XML)
+4151	Nhãn trang in
+4152	Cấu hình xác thực đang dùng không cho phép các phần tử hoặc thuộc tính cần cho cước chú này.
+4153	Cấu hình xác thực đang dùng không cho phép phần tử hình ảnh có thuộc tính nguồn và văn bản thay thế.
+4154	Cấu hình đang dùng không cho phép các phần tử hoặc thuộc tính cần cho mốc trang này.
+4155	Đánh số lại
+4156	Điểm neo
+4157	Tham chiếu chéo
+4158	Căn chỉnh hình ảnh
+4159	Mục chỉ mục
+4160	Gộp ô
+4161	Đánh số lại cước chú
+4162	Tách ô
+4163	Bảng từ bảng nhớ tạm
+4164	Chú thích
+4165	Cột
+4166	Hàng, cột, tiêu đề và chú thích dùng chung lịch sử Hoàn tác của bản nháp. Nội dung ô gộp, nhóm hàng và liên kết tiêu đề được giữ ở những ô còn lại. Xóa một hàng hoặc cột sẽ gỡ bỏ các ô chỉ thuộc về nó. Các cấu trúc không được hỗ trợ vẫn có trong Mã.
+4167	Dùng hàng đầu làm tiêu đề cột
+4168	Đặt con trỏ trong một đoạn văn hoặc đề mục. Một bảng XHTML ngữ nghĩa mới được chèn vào sau đó.
+4169	Thao tác bảng
+4170	Hàng
+4171	Bảng có {0} hàng và {1} cột; ô đã chọn bắt đầu tại hàng {2}, cột {3}.
+4172	Bật/tắt cột tiêu đề của bảng
+4173	Bật/tắt hàng tiêu đề của bảng
+4174	Các đích ID có trong bản nháp hiện tại
+4175	Chèn hoặc sửa liên kết
+4176	Chọn một ID hiện có hoặc nhập tham chiếu nội bộ trong sách hay URL http, https, mailto hoặc tel. Đích nội bộ được xác thực theo bản nháp hiện tại. Các thay đổi dùng chung bản nháp và lịch sử Hoàn tác.
+4177	Tham chiếu liên kết
+4178	#existing-id, chapter.xhtml#existing-id hoặc https://example.com
+4179	Cấu hình xác thực đang dùng không cho phép liên kết mới hoặc thay đổi liên kết. Bạn có thể gỡ bỏ liên kết hiện có mà vẫn giữ văn bản và các thuộc tính của tác giả.
+4180	Gỡ bỏ liên kết
+4181	Đã chèn chú thích cuối; nội dung của nó nằm trong {0}.
+4182	Ngữ cảnh của cước chú đã thay đổi trong khi trình soạn thảo đang mở. Các chỉnh sửa mới hơn của bạn được giữ lại.
+4183	Đã cập nhật tham chiếu, nội dung và liên kết ngược của cước chú.
+4184	Đã thêm “{0}” vào chỉ mục trong {1}.
+4185	Đã tạo lại chỉ mục: {0} mục trong {1}.
+4186	Chỉ mục trong {1} sẽ có {0} mục. {2} vị trí đã đánh dấu được thêm và {3} vị trí không còn chỗ xuất hiện bị gỡ bỏ.
+4187	{0}  ({1})
+4188	Đến vị trí
+4189	Mục này không trỏ đến vị trí đánh dấu nào. Nó được giữ nguyên như đã viết.
+4190	Chỉ mục
+4191	Không tìm thấy vị trí này trong bản nháp hiện tại của {0}. Hãy sửa hoặc áp dụng bản nháp.
+4192	Vị trí đã đánh dấu
+4193	Đang đọc chỉ mục…
+4194	Chỉ mục trong {1} đã cập nhật và có {0} mục.
+4195	Các mục chỉ mục
+4196	Sách không có thuật ngữ chỉ mục nào được đánh dấu. Hãy đánh dấu thuật ngữ bằng Đánh dấu mục chỉ mục trước.
+4197	Gỡ bỏ tham chiếu {0}? Đây là tham chiếu cuối cùng đến chú thích của nó, nên nội dung chú thích trong {1} cũng bị xóa: “{2}”. Hoàn tác sẽ khôi phục cả hai.
+4198	Gỡ bỏ tham chiếu {0} và liên kết ngược của nó? Nội dung chú thích được giữ lại cho {1} tham chiếu khác.
+4199	Chèn chỉ mục
+4200	Cấu hình xác thực đang dùng không cho phép phần tử hoặc thuộc tính hình ảnh được yêu cầu.

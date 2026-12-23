@@ -1,0 +1,275 @@
+Original	Bản gốc
+Revision	Bản hiệu đính
+Draft	Bản nháp
+Comparison	So sánh
+Changes	Thay đổi
+Correction	Nội dung sửa
+Reviewed	Đã duyệt
+Synchronization	Đồng bộ
+Code	Mã
+Design	Thiết kế
+Split	Chia đôi
+Workspace	Không gian làm việc
+Panels	Ngăn
+Inspector	Trình kiểm tra
+Recovery versions	Phiên bản khôi phục
+Annotations	Chú giải
+Highlight	Tô sáng
+Bookmarks	Dấu trang
+Ink	Nét mực
+OCR	OCR
+Scan	Bản quét
+Source coordinates	Tọa độ nguồn
+Rules	Quy tắc
+Dry run	Chạy thử
+Accept	Chấp nhận
+Reject	Từ chối
+Soft hyphen	Gạch nối mềm
+Contents	Mục lục
+Index	Chỉ mục
+Manifest	Bản kê khai
+Reading order (spine)	Thứ tự đọc (spine)
+Page list	Danh sách trang
+Page marker	Mốc trang
+Page break	Ngắt trang
+Metadata	Siêu dữ liệu
+Resources	Tài nguyên
+Anchor	Điểm neo
+Footnote	Cước chú
+Endnote	Chú thích cuối
+Caption	Chú thích
+Heading	Đề mục
+Styles	Kiểu
+Theme	Chủ đề
+Proofing	Soát lỗi
+Spelling	Chính tả
+Grammar	Ngữ pháp
+Dictionary	Từ điển
+Suggestion	Gợi ý
+Validation	Xác thực
+Findings	Phát hiện
+Problems	Vấn đề
+Citations	Trích dẫn
+Bibliography	Danh mục tham khảo
+References	Tài liệu tham khảo
+Locator	Vị trí trích
+Citation style	Kiểu trích dẫn
+edition	ấn bản
+Print profile	Cấu hình in
+Preflight	Kiểm tra trước in
+Imposition	Bình trang
+Signature 16	Tay sách 16
+Bleed	Tràn lề
+Crop marks	Dấu xén
+Gutter	Lề gáy
+Creep per sheet	Độ trồi mỗi tờ
+Running header	Tiêu đề chạy
+Duplex	In hai mặt
+Booklet	Sách gấp
+Hyphenation	Gạch nối từ
+Minimum widow lines	Số dòng tối thiểu đầu trang
+Minimum orphan lines	Số dòng tối thiểu cuối trang
+PDF outline / bookmarks	Dàn ý / dấu trang PDF
+Transliteration	Chuyển tự
+Accessibility	Trợ năng
+Image without alternative text	Hình ảnh không có văn bản thay thế
+Text with too little contrast	Văn bản có độ tương phản quá thấp
+Language	Ngôn ngữ
+Open	Mở
+Save	Lưu
+Save as	Lưu dưới dạng
+Close	Đóng
+Cancel	Hủy
+Apply	Áp dụng
+OK	OK
+Yes	Có
+No	Không
+Insert	Chèn
+Delete	Xóa
+Remove	Gỡ bỏ
+Replace	Thay thế
+Edit	Chỉnh sửa
+Add	Thêm
+Undo	Hoàn tác
+Redo	Làm lại
+Copy	Sao chép
+Cut	Cắt
+Paste	Dán
+Find	Tìm
+Search	Tìm kiếm
+Filter	Lọc
+Select	Chọn
+Choose	Chọn
+Show	Hiện
+Hide	Ẩn
+Move up	Chuyển lên
+Move down	Chuyển xuống
+Rename	Đổi tên
+Discard	Bỏ
+Restore	Khôi phục
+Reset	Đặt lại
+Refresh	Làm mới
+Update	Cập nhật
+Import	Nhập
+Export	Xuất
+Preview	Xem trước
+Print	In
+Publish	Xuất bản
+Run	Chạy
+Stop	Dừng
+Continue	Tiếp tục
+Retry	Thử lại
+Browse	Duyệt tìm
+New	Mới
+Duplicate	Nhân đôi
+Merge	Gộp
+Undock	Tháo rời
+Zoom	Thu phóng
+Settings	Cài đặt
+Preferences	Tùy chọn
+Options	Tùy chọn
+Default	Mặc định
+Custom	Tùy chỉnh
+Automatic	Tự động
+None	Không có
+All	Tất cả
+Current	Hiện tại
+Previous	Trước
+Next	Tiếp
+First	Đầu
+Last	Cuối
+File	Tệp
+Folder	Thư mục
+Path	Đường dẫn
+Document	Tài liệu
+Book	Sách
+Project	Dự án
+Edition	Ấn bản
+Chapter	Chương
+Section	Phần
+Page	Trang
+Paragraph	Đoạn văn
+Sentence	Câu
+Word	Từ
+Character	Ký tự
+Line	Dòng
+Column	Cột
+Row	Hàng
+Cell	Ô
+Table	Bảng
+List	Danh sách
+Image	Hình ảnh
+Cover	Bìa
+Link	Liên kết
+Target	Đích
+Label	Nhãn
+Note	Ghi chú
+Marker	Dấu mốc
+Selection	Vùng chọn
+Caret	Con trỏ
+Range	Khoảng
+Block	Khối
+Element	Phần tử
+Attribute	Thuộc tính
+Property	Thuộc tính
+Value	Giá trị
+Class	Lớp
+Tag	Thẻ
+Selector	Bộ chọn
+Style sheet	Biểu định kiểu
+Source	Nguồn
+Text	Văn bản
+Font	Phông chữ
+Size	Cỡ
+Spacing	Khoảng cách
+Margin	Lề
+Indent	Thụt lề
+Alignment	Căn chỉnh
+Colour	Màu
+Border	Viền
+Layout	Bố cục
+Panel	Ngăn
+Tab	Tab
+Window	Cửa sổ
+Dialog	Hộp thoại
+Ribbon	Dải băng
+Toolbar	Thanh công cụ
+Status bar	Thanh trạng thái
+Button	Nút
+Field	Trường
+Shortcut	Phím tắt
+Command	Lệnh
+View	Dạng xem
+Light	Sáng
+Dark	Tối
+High contrast	Tương phản cao
+Error	Lỗi
+Warning	Cảnh báo
+Message	Thông báo
+Valid	Hợp lệ
+Invalid	Không hợp lệ
+Unsaved	Chưa lưu
+Saved	Đã lưu
+Applied	Đã áp dụng
+Pending	Đang chờ
+Missing	Thiếu
+Empty	Trống
+Unknown	Không rõ
+Available	Có sẵn
+Unavailable	Không khả dụng
+Read only	Chỉ đọc
+Printer	Máy in
+Paper	Giấy
+Sheet	Tờ
+Header	Đầu trang
+Footer	Chân trang
+Outline	Dàn ý
+Profile	Cấu hình
+Reader	Người đọc
+Editor	Trình soạn thảo
+Author	Tác giả
+Title	Tiêu đề
+Publisher	Nhà xuất bản
+Year	Năm
+Library	Thư viện
+Collection	Bộ sưu tập
+Record	Bản ghi
+Item	Mục
+Identifier	Mã định danh
+API key	Khóa API
+Account	Tài khoản
+Password	Mật khẩu
+Rule	Quy tắc
+Pattern	Mẫu
+Regular expression	Biểu thức chính quy
+Match	Kết quả khớp
+Replacement	Nội dung thay thế
+History	Lịch sử
+Version	Phiên bản
+Backup	Bản sao lưu
+Report	Báo cáo
+Result	Kết quả
+Quotation marks	Dấu ngoặc kép
+Dash	Gạch ngang
+Superscript	Chỉ số trên
+Subscript	Chỉ số dưới
+Bold	Đậm
+Italic	Nghiêng
+Underline	Gạch chân
+! Commands	Bare verb, capital only at the first word: Lưu, Mở tệp, Chèn bảng. No “hãy” on buttons; messages may begin directly with the verb (Chọn một đoạn văn trước.)
+! Address	“bạn”, and only where the sentence needs it. The program is “BookProof”, never “tôi/chúng tôi”
+! Quotation marks	“…” everywhere, also where English has '…'. No space before : ; ? !
+! Numbers	Vietnamese has no plural, so {0} stands directly before the noun: {0} thay đổi, {0} lỗi. No “các/những” after a number
+! Foreign words	EPUB, HTML, XHTML, CSS, PDF, OCR, ID, tab stay as they are, without endings: tệp EPUB, tài liệu XHTML, mã HTML
+! Spelling of tones	hủy, tùy, thụt, hóa, xóa (mark on the first vowel), i/y: kỹ, ký tự, lý do, quy tắc
+! Apply/commit	committed = đã áp dụng (bản hiệu đính đã áp dụng); unapplied = chưa áp dụng; pending drafts = bản nháp đang chờ
+! Undo reverses it	có thể hoàn tác / Hoàn tác sẽ khôi phục …
+! Spine in a sentence	thứ tự đọc; add (spine) only where English explains it. linear = tuyến tính
+! Review	verb and tab: Duyệt; “review the settings/list” = xem lại. Batch review = Duyệt hàng loạt
+! Reference	reference to an ID or file = tham chiếu; reference source (Original, PDF beside the Revision) = nguồn đối chiếu; bibliographic record = tài liệu tham khảo
+! Source	HTML text = mã nguồn or nguồn; cited work = nguồn
+! Editor	program part = trình soạn thảo; person in a citation = biên tập viên
+! Reader	person = người đọc; program or device = trình đọc; screen reader = trình đọc màn hình
+! Pane	ngăn; side (Original or Revision) = bên; side of the paper = mặt
+! Suggestion/proposal	suggestion = gợi ý; proposed change = thay đổi đề xuất
+! Other words	stage = giai đoạn; plan = kế hoạch; scope = phạm vi; override = ghi đè; inline = nội tuyến; stylesheet = biểu định kiểu; typography = trình bày chữ; stale = đã cũ; severity = mức độ; category = loại; audit = kiểm tra; snapshot = bản chụp; whitespace = khoảng trắng; nonbreaking space = dấu cách không ngắt; hyphen = gạch nối; table of contents = mục lục; package = gói; wrap/unwrap = bọc/bỏ bọc; draft discarded = đã bỏ bản nháp; palette = bảng màu; heuristic = phỏng đoán; redock = gắn lại; alternative text = văn bản thay thế; preview (noun) = bản xem trước; glyph = ký hình; encoding = bảng mã

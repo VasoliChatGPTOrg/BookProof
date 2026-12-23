@@ -1,0 +1,300 @@
+3601	tidak ada kecocokan dalam sumber ini
+3602	{0} · {1} · {2}: {3}
+3603	Padanan
+3604	Konfirmasikan bahwa penunjuk lokasi yang dibandingkan pada baris terpilih menunjuk bagian teks yang sama dengan penunjuk lokasi dari skema lain untuk karya ini, beserta dasar yang telah Anda periksa. Penunjuk lokasi dari skema karya lain dicatat sebagai paralel dan didaftar terpisah.
+3605	Skema padanan
+3606	Penunjuk lokasi padanan
+3607	Dasar (konkordansi, edisi, halaman)
+3608	Konfirmasi padanan
+3609	Hapus padanan
+3610	Tampilkan di panelnya
+3611	Tampilkan di setiap sumber
+3612	Pilih baris perbandingan terlebih dahulu.
+3613	Proyek berubah saat perbandingan edisi terbuka. Buka lagi.
+3614	{0} berubah sejak perbandingan dan dibiarkan apa adanya.
+3615	{0} tidak ditampilkan; tampilkan panelnya untuk melihat kecocokan.
+3616	{0} memiliki draf tertunda di sana; terapkan atau buang draf itu terlebih dahulu.
+3617	Menampilkan {0} di {1}.
+3618	Profil validasi aktif tidak mengizinkan elemen span dan atribut ID yang diperlukan sitasi.
+3619	Profil validasi aktif tidak mengizinkan markup catatan yang diperlukan sitasi dengan gaya catatan: elemen a, aside, p, dan span dengan atribut id, href, epub:type, role, dan xmlns:epub.
+3620	Buku ini sudah memuat daftar pustaka yang dibuat otomatis di {0}, dan satu buku hanya memuat satu. Edit atau hapus daftar itu sebelum membuat yang lain.
+3621	Dokumen ini sudah memuat daftar pustaka yang dibuat otomatis, dan satu buku hanya memuat satu. Edit atau hapus daftar itu sebelum membuat yang lain.
+3622	Daftar pustaka ditempatkan di antara blok atau di batas paragraf, bukan di dalam judul, daftar, tabel, atau elemen sebaris.
+3623	Buku ini tidak memiliki sitasi yang teridentifikasi atau rekaman yang disertakan secara eksplisit. Tautkan sitasi atau pilih rekaman di Pengaturan daftar pustaka.
+3624	Gaya ini menghasilkan entri kosong untuk setiap rekaman yang disitasi, sehingga daftar pustaka tidak disisipkan. Lengkapi metadata rekaman atau pilih gaya lain.
+3625	Tempatkan kursor di lokasi daftar pustaka, jangan memilih teks.
+3626	Dokumen ini menulis XHTML dengan prefiks namespace; daftar pustaka hanya dapat disisipkan dalam dokumen yang memakai namespace XHTML default.
+3627	Buku ini tidak memiliki dokumen spine yang dapat diedit untuk memuat daftar pustaka.
+3628	Gaya sitasi “{0}” tidak mendefinisikan daftar pustaka. Pilih gaya yang memiliki daftar pustaka.
+3629	Untuk menambah sitasi, tempatkan kursor dalam teks paragraf atau blok teks lain, di luar tag atau tautan.
+3630	Kursor berada di dalam teks sitasi lain. Tempatkan sebelum atau sesudah sitasi itu.
+3631	Dokumen ini tidak ada dalam urutan baca (spine) buku, sehingga sitasi di dalamnya tidak akan diberi nomor atau dicantumkan dalam daftar pustaka. Tambahkan sitasi dalam dokumen spine.
+3632	Terapkan atau buang draf {0} sebelum menyegarkan sitasi; penyegaran menulis ulang dokumen itu.
+3633	Buku ini tidak memiliki sitasi dalam urutan bacanya maupun daftar pustaka yang dibuat otomatis, sehingga tidak ada yang perlu disegarkan. Tambahkan atau tautkan sitasi terlebih dahulu.
+3634	Buku atau sitasinya berubah setelah pratinjau penyegaran. Segarkan lagi untuk meninjau perubahan saat ini.
+3635	Gaya sitasi tidak menghasilkan teks untuk rekaman ini. Pilih rekaman lain atau tambahkan metadatanya.
+3636	Hanya pilihan di dalam satu paragraf yang memuat elemen sebaris utuh tanpa ID dan tanpa teks sitasi yang dapat diganti. Tambahkan sitasi di posisi kursor saja.
+3637	Gaya sitasi proyek “{0}” tidak tersedia di BookProof ini. Pilih gaya lain; teks sitasi dalam buku tidak berubah.
+3638	Gaya sitasi impor proyek “{0}” tidak dapat dibaca: {1} Pilih gaya lain; teks sitasi dalam buku tidak berubah.
+3639	Pembedaan sitasi yang ambigu memerlukan lebih dari {0} perenderan sitasi.
+3640	Gaya atau lokal sitasi memiliki lebih dari {0} elemen atau penyarangannya lebih dari {1} tingkat.
+3641	Data bibliografi memuat ID item “{0}” lebih dari sekali.
+3642	“{0}” menghasilkan teks kosong dengan gaya ini karena metadatanya tidak ada.
+3643	Tidak ada lokal sitasi yang cocok dengan bahasa: {0}.
+3644	Tidak ada lokal sitasi yang mendefinisikan istilah “{0}”; istilah itu tidak menghasilkan teks.
+3645	Sebuah sitasi merujuk “{0}”, yang tidak ada dalam data bibliografi; rujukan itu dilewatkan.
+3646	Baris {1}: atribut gaya “{0}” tidak didukung dan tidak berpengaruh.
+3647	Baris {1}: elemen gaya “{0}” tidak didukung dan tidak menghasilkan teks.
+3648	Baris {1}: setelan gaya “{0}” tidak didukung; nilai default berlaku.
+3649	{0} temuan sitasi lainnya tidak dicantumkan.
+3650	Data bibliografi bukan CSL JSON yang valid, atau ada item tanpa ID.
+3651	Data bibliografi lebih besar dari {0} byte.
+3652	Lokal sitasi bukan file lokal CSL yang tersusun dengan benar.
+3653	Lokal sitasi lebih besar dari {0} karakter.
+3654	Gaya sitasi memerlukan lebih dari {0} langkah perenderan untuk satu sitasi atau entri.
+3655	Ini adalah gaya sitasi dependen. Pasang gaya induknya ({0}) dan pilih gaya itu.
+3656	Gaya sitasi memanggil makro secara rekursif atau lebih dari {0} tingkat.
+3657	Gaya sitasi bukan gaya CSL 1.0 yang tersusun dengan benar.
+3658	Gaya sitasi lebih besar dari {0} karakter.
+3659	Gaya sitasi memanggil makro “{0}” yang tidak didefinisikannya.
+3660	CSL versi “{0}” tidak didukung; pilih gaya CSL 1.0.
+3661	Lebih dari {0} item sitasi tidak dapat dirender sekaligus.
+3662	Lebih dari {0} item bibliografi tidak dapat dirender sekaligus.
+3663	{0} ditambahkan pada “{1}” di halaman PDF {2}.
+3664	Diimpor dari penanda buku: {0} ditambahkan, {1} sudah tercatat, {2} sesuai dengan lokasi yang ada, {3} bertentangan dengannya, {4} tidak ditempatkan, {5} bukan label skema.
+3665	{0} rentang ditambahkan tanpa akhirnya, yang tidak dapat dijangkarkan.
+3666	{0} penanda referensi menyebut skema lain ({1}).
+3667	Teks ini tidak dimuat.
+3668	Tempatkan kursor dalam teks dokumen yang termasuk urutan baca, bukan di dalam tag.
+3669	Tidak ada teks setelah kursor dalam dokumen ini.
+3670	Teks setelah kursor tidak berada dalam elemen yang memiliki ID; beri paragraf itu ID terlebih dahulu.
+3671	ID elemen di posisi kursor dipakai berulang, sehingga lokasinya tidak dapat dijangkarkan.
+3672	Label di lokasi yang sama
+3673	Konfirmasi pasangan terpilih
+3674	Tidak ada label lain di lokasi ini
+3675	Konfirmasi paralel antarkarya
+3676	Hapus paralel
+3677	Dicatat: {0} paralel dengan {1} dalam karya lain. Urungkan akan menghapusnya.
+3678	Paralel antara {0} dan {1} dihapus. Urungkan akan memulihkannya.
+3679	{0} · bagian paralel dari {1} dalam {2}: {3}
+3680	{0} = {1} (lokasi sama)
+3681	Label ini tidak lagi berada di satu lokasi, atau padanannya sudah dicatat.
+3682	Kedua label berada di lokasi yang sama dalam teks.
+3683	persegi pada halaman pindaian dicatat
+3684	OCR membaca {0} halaman tanpa lapisan teks; {1} tidak dapat dibaca.
+3685	Tesseract OCR tidak terpasang, sehingga halaman tanpa lapisan teks tidak dapat dibaca.
+3686	Bahasa OCR untuk halaman tanpa lapisan teks (kode Tesseract, seperti deu+lat)
+3687	“{0}” bukan daftar kode bahasa Tesseract seperti deu+lat; tidak ada yang diimpor.
+3688	Tesseract tidak memiliki data latih untuk bahasa OCR ini: {0}. Pasang datanya, atau ubah atau kosongkan bahasa OCR; tidak ada yang diimpor.
+3689	Bahasa OCR tidak ditentukan, sehingga halaman tanpa lapisan teks tidak dibaca.
+3690	Tambah di posisi kursor
+3691	Impor penanda dari revisi
+3692	Impor penanda dari teks asli
+3693	Tempatkan kursor dalam teks dokumen di tampilan Kode atau Desain, lalu buka lagi koordinat sumber.
+3694	di teks asli
+3695	Masukkan judul daftar pustaka paling banyak {0} karakter.
+3696	Judul daftar pustaka tidak boleh memuat karakter yang tidak valid dalam XHTML.
+3697	Pilih setidaknya satu rekaman dari pustaka bibliografi proyek.
+3698	Teks ini sudah ditautkan ke rekaman yang sama.
+3699	Rentang sitasi terpilih tidak lagi cocok dengan revisi. Pilih lagi.
+3700	Terapkan atau buang editan dokumen sitasi sebelum mengubah jangkarnya.
+3701	Pustaka sitasi berubah. Buka kembali dan coba lagi.
+3702	Pustaka sitasi memuat rekaman atau jangkar yang tidak valid atau tidak didukung.
+3703	Sistem referensi memuat karya, sumber, skema, label, atau koordinat yang tidak valid atau tidak didukung.
+3704	Sistem referensi proyek rusak di {0}.
+3705	Teks koordinat referensi tidak lagi cocok dengan revisi. Pilih lagi.
+3706	Terapkan atau buang editan dokumen koordinat referensi sebelum mengubah jangkarnya.
+3707	Bandingkan satu hingga {0} saksi teks yang berbeda.
+3708	Padanan ini sudah dicatat.
+3709	Padanan menghubungkan edisi dari satu karya. Pilih penunjuk lokasi dari skema karya yang sama.
+3710	Padanan menghubungkan penunjuk lokasi dari dua skema yang berbeda. Label dari satu skema sudah menunjuk bagian teks yang sama jika keduanya sama.
+3711	Pilih file BibTeX (.bib), RIS (.ris), atau CSL JSON (.json).
+3712	Daftar pustaka memuat data yang rusak atau tidak dikodekan sebagai UTF-8.
+3713	Label tidak dapat ditulis dalam skema referensi ini.
+3714	Dokumen terpilih memiliki draf tertunda. Terapkan atau buang draf itu sebelum mengutip, agar penunjuk lokasi sesuai dengan teks yang disitasi.
+3715	Skema tidak dapat didefinisikan: namanya harus berupa teks biasa dan prefiksnya harus menjaga label tetap terbaca.
+3716	Skema referensi tidak lagi didefinisikan. Buka kembali koordinat sumber dan coba lagi.
+3717	Skema referensi tidak lagi didefinisikan dalam proyek ini.
+3718	Sistem referensi berubah. Buka kembali dan coba lagi.
+3719	Pilih teks sitasi di dalam satu paragraf, tanpa memotong tag.
+3720	Pilih teks yang akan dikutip dalam dokumen revisi yang termasuk urutan baca, tanpa memotong tag.
+3721	Sistem referensi proyek memakai format versi {0}; BookProof ini membaca versi {1}. Buka proyek di BookProof yang lebih baru.
+3722	Paralel menghubungkan bagian teks dari dua karya yang berbeda. Untuk dua skema dari satu karya, konfirmasikan padanan.
+3723	Kumpulan tinjauan yang disetujui berubah. Lihat lagi pratinjau cakupannya saat ini.
+3724	Pilih file sumber untuk kumpulan tinjauan ini.
+3725	Buka buku asli dan revisi sebelum meninjau perubahan.
+3726	Sesi berubah saat perbedaan dikoreksi. Pekerjaan Anda saat ini dipertahankan; bandingkan lagi.
+3727	Perubahan ini melintasi batas dokumen XHTML. Edit dokumen yang terkait secara terpisah.
+3728	Perubahan ini usang; bandingkan lagi.
+3729	Perubahan ini hanya memengaruhi pemisah blok yang dibuat otomatis. Edit teks di sekitarnya saja.
+3730	Terima keputusan revisi ini
+3731	+
+3732	Semua jenis
+3733	Semua
+3734	Ditambahkan
+3735	Catatan kaki
+3736	Kemungkinan kata hilang
+3737	Hentian halaman cetak
+3738	Struktur paragraf
+3739	Tanda baca
+3740	Struktur semantik
+3741	Gaya
+3742	Teks
+3743	Diubah
+3744	Teks yang cocok memiliki tag blok yang berbeda. Peran semantiknya berubah; maksud penulis tetap perlu ditinjau.
+3745	Sumber CSS tersemat berbeda dalam sumber daya yang sama. Efek visual hasil hitungannya mungkin setara.
+3746	Sebuah catatan kaki revisi tidak memiliki pasangan dalam catatan atau teks utama buku asli. Pemasangan otomatis perlu ditinjau.
+3747	Sebuah catatan kaki buku asli tidak memiliki pasangan dalam catatan atau teks utama revisi. Pemasangan otomatis perlu ditinjau.
+3748	Sebuah catatan kaki berpindah di dalam filenya atau ke file lain; pasangannya ditemukan melalui teks dan referensinya, dan setiap perubahan teks di dalamnya ditampilkan di sini. Pemasangan otomatis perlu ditinjau.
+3749	Sebuah catatan kaki buku asli berada dalam teks utama revisi. Pemasangan otomatis perlu ditinjau.
+3750	Teks utama buku asli menjadi catatan kaki dalam revisi. Pemasangan otomatis perlu ditinjau.
+3751	Referensi ke catatan kaki yang berpasangan berada dalam teks yang berbeda.
+3752	Referensi ke catatan kaki yang berpasangan memiliki nomor atau label yang berbeda.
+3753	Teks catatan kaki yang berpasangan berbeda.
+3754	Tag semantik, bahasa, peran, atau target tautan berbeda dalam teks yang cocok. Kesesuaian dan maknanya perlu ditinjau.
+3755	Cakupan tebal, miring, superskrip, atau subskrip berbeda dalam teks cocok yang identik.
+3756	Revisi memiliki hentian halaman cetak tanpa kecocokan dalam buku asli. Pencocokan otomatis perlu ditinjau.
+3757	Sebuah hentian halaman cetak buku asli tidak memiliki kecocokan dalam revisi. Pencocokan otomatis perlu ditinjau.
+3758	Hentian halaman cetak yang cocok berada dalam teks yang berbeda: hentian itu berpindah.
+3759	Hentian halaman cetak yang cocok memiliki label halaman yang berbeda.
+3760	Paragraf digabungkan: teks yang cocok melintasi batas paragraf asli di dalam satu paragraf revisi. Batas sumber daya saja tidak dihitung.
+3761	Paragraf dipisah: teks yang cocok melintasi batas paragraf revisi di dalam satu paragraf asli. Batas sumber daya saja tidak dihitung.
+3762	Hanya tanda baca yang berbeda dalam potongan teks ini. Hal ini tidak menentukan versi mana yang benar.
+3763	Audit catatan atau metadata menemukan perbedaan. Pencocokan otomatis dan maknanya perlu ditinjau.
+3764	Deklarasi sumber kelas atau gaya sebaris berbeda dalam teks yang cocok. Efek visual hasil hitungannya mungkin setara.
+3765	Teks sumber CSS berbeda. Efek visual hasil hitungannya mungkin setara.
+3766	Teks berbeda. Penyebab dan kebenarannya perlu ditinjau.
+3767	Ada kata yang hanya muncul di satu sisi. Kemungkinan kata terlewat adalah saran otomatis; bisa juga penambahan atau penghapusan yang disengaja.
+3768	{0} · {1}
+3769	{0} · {1} perubahan
+3770	{0} · {1} perubahan
+3771	 · baris {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Asli: {0}\nRevisi: {1}
+3774	Ikhtisar perubahan. {0}
+3775	Pilih tanda untuk menemukan lokasi perubahan.
+3776	Tidak ada perubahan yang terlihat dalam ikhtisar.
+3777	Atas: Asli. Bawah: Revisi. Tanda berisi mencakup teks yang berubah; tanda berongga adalah jangkar penyisipan atau penghapusan. Garis bingkai menghubungkan perubahan terpilih. Tanda diagonal berarti sudah ditinjau. Klik jalur untuk memilih perubahan terlihat yang terdekat. Tombol panah bergerak menurut urutan perbandingan; Home/End melompat ke perubahan pertama/terakhir; Enter kembali ke perubahan terpilih. Tanda yang rapat dapat bertumpuk; keyboard mengunjungi setiap perubahan yang terlihat. Draf tertunda tidak disertakan.
+3778	{0} / {1} · {2}
+3779	Perubahan {0} dari {1}: {2}; {3}.\nAsli: {4}\nRevisi: {5}
+3780	 · halaman {0}
+3781	{0} · {1} ¶ {2}
+3782	Menunggu tinjauan
+3783	Dihapus
+3784	Ditinjau
+3785	Dilewati
+3786	Jenis perubahan
+3787	Perbedaan yang teramati
+3788	Saran — perlu ditinjau
+3789	Jenis perubahan dan bukti
+3790	Ikhtisar hanya baca dari bukti dalam teks yang diterapkan. Kemungkinan kata hilang perlu ditinjau. Perubahan pemformatan sebaris dan sumber CSS tidak membuktikan adanya kesalahan visual. Bukti paragraf mengabaikan batas file. Teks dan struktur mengikuti cakupan perbandingan yang dipilih; temuan halaman, catatan, dan metadata juga disertakan. Draf tertunda tidak disertakan.
+3791	{0} pengamatan · cakupan teks: {1}
+3792	Sumber daya tidak diketahui
+3793	Perbandingan menggambarkan sumber yang diterapkan saat ini.
+3794	Perbandingan menggambarkan sumber yang diterapkan; ada draf revisi tertunda yang belum dibandingkan.
+3795	 · diterapkan / draf tertunda
+3796	Sumber yang diterapkan berubah. Perbandingan akan diperbarui saat disegarkan.
+3797	 · usang
+3798	Sebaris
+3799	24 perubahan
+3800	8 dari 24 ditinjau
+3801	8 ditinjau
+3802	Teks utama
+3803	Teks utama + catatan kaki
+3804	Perubahan berikutnya
+3805	File berikutnya
+3806	Tanpa jangkar teks
+3807	Tidak ada pengamatan untuk jenis ini.
+3808	Buka referensi asli
+3809	Buka sumber asli
+3810	Buka referensi revisi
+3811	Buka sumber revisi
+3812	Tertunda
+3813	Gaya miring
+3814	Kata hilang
+3815	Koreksi OCR
+3816	Hentian paragraf
+3817	Tanda baca
+3818	Perubahan sebelumnya
+3819	File sebelumnya
+3820	−
+3821	{0} dipulihkan ke teks asli; tidak lagi berbeda
+3822	Dipulihkan
+3823	Potongan terlihat: {0}; keputusan baru: {1}; sudah ditinjau: {2}; file: {3}; potongan dikecualikan: {4}.
+3824	Draf sumber tertunda yang dikecualikan: {0}. Urungkan mengikuti kebijakan riwayat draf/revisi bersama.
+3825	{0} · potongan terlihat: {1} · keputusan baru: {2}
+3826	File dalam kumpulan ini
+3827	Hanya potongan dalam file yang tercantum dan cocok dengan filter Perubahan saat ini yang disertakan. Cakupan ini tidak bergantung pada bagian editor yang terlihat. Terima mempertahankan teks revisi dan mencatat keputusan tanpa menyalin isi sumber. Seluruh kumpulan menjadi satu langkah Urungkan; Urungkan hanya memulihkan keputusannya dan mempertahankan keputusan yang lebih baru di luar kumpulan.
+3828	Cakupan: hanya perubahan terpilih dalam daftar Perubahan yang ditampilkan filter saat ini.
+3829	Cakupan: potongan terlihat yang berjangkar di {0}. Revisi dipertahankan.
+3830	Pratinjau kumpulan keputusan revisi
+3831	Cakupan: antrean Perubahan yang cocok dengan filter saat ini, di semua file yang tercantum.
+3832	Tinjauan seluruh buku
+3833	Filter tinjauan
+3834	Ditinjau
+3835	{0} ditinjau
+3836	{0} dari {1} ditinjau
+3837	Cari perubahan…
+3838	Berdampingan
+3839	Dilewati
+3840	Perubahan {0} dari {1} · file {2} dari {3}
+3841	Membandingkan sumber XHTML dan CSS yang diterapkan baris demi baris, terpisah dari perbandingan teks. File dipasangkan menurut jalur, dan dokumen dengan nama berbeda mengikuti urutan baca. Nomor baris berlaku untuk masing-masing sisi.
+3842	{0} · {1} perubahan
+3843	File yang berubah
+3844	Tidak ada baris yang berubah dalam file ini.
+3845	Perbandingan sumber
+3846	{0} (hanya dalam revisi)
+3847	{0} → {1}
+3848	{0} (hanya dalam buku asli)
+3849	{0} dari {1} perubahan{2}
+3850	Perubahan {0} · {1} · {2}
+3851	Koreksi
+3852	Menganalisis jenis perubahan yang diterapkan…
+3853	Perbandingan berubah. Buka kembali jenis perubahan sebelum bernavigasi.
+3854	Isi perbandingan: {0} · sumber yang diterapkan
+3855	Opsi perbandingan
+3856	Isi perbandingan: {0}. Abaikan spasi kosong: {1}. Abaikan tanda hubung lunak: {2}. Teks tersembunyi: {3}. Sumber yang diterapkan; draf tertunda tidak dibandingkan. HTML saat ini / Seluruh EPUB hanya mengatur tampilan dokumen.
+3857	Opsi perbandingan diperbarui · sumber yang diterapkan · draf dipertahankan
+3858	 · Kustom
+3859	Perbedaan teks kini membandingkan {0}; sumber yang diterapkan dan draf dipertahankan.
+3860	karakter
+3861	kata
+3862	Dikecualikan
+3863	Catatan kaki/akhir
+3864	Kelompokkan perubahan menurut file
+3865	Abaikan tanda hubung lunak
+3866	Abaikan tanda hubung diskresioner U+00AD saat membandingkan teks. Tanda hubung biasa tetap diperhitungkan. Tanda hubung lunak dalam sumber dipertahankan.
+3867	Abaikan spasi kosong
+3868	Bandingkan token teks semantik tanpa token spasi kosong. Batas kata, huruf besar/kecil, tanda baca, dan angka tetap diperhitungkan. Teks buku dan spasi kosong yang diekspor tidak berubah.
+3869	Sertakan teks tersembunyi
+3870	Sertakan teks yang disembunyikan oleh aturan visibilitas CSS dan HTML yang didukung. Skrip dan kode gaya tetap dikecualikan; sumber daya tidak pernah dijalankan atau diambil.
+3871	Disertakan
+3872	Opsi · Semua teks
+3873	Opsi · Catatan
+3874	Teks semantik
+3875	Perbedaan sumber
+3876	Isi teks
+3877	Buka buku asli dan revisi untuk memeriksa jenis perubahan.
+3878	Koreksi diterapkan ke revisi.
+3879	Koreksi sama dengan revisi; buku tidak berubah.
+3880	Teks asli potongan ini dipulihkan ke revisi.
+3881	Memproses tindakan tinjauan yang dipilih…
+3882	Keputusan revisi dicatat: {0}; sudah ditinjau: {1}. Satu kali Urungkan memulihkan keputusan kumpulan ini.
+3883	Potongan dalam pratinjau sudah ditinjau. Tidak ada langkah Urungkan baru yang ditambahkan.
+3884	Filter tinjauan: {0}; pencarian: {1}; cakupan teks: {2}.
+3885	tidak ada
+3886	Isi perbandingan: {0}. Antrean saat ini menampilkan {1} perubahan. Kumpulan ini mencakup perubahan yang disembunyikan filter antrean.
+3887	Revisi dipertahankan; keputusan tinjauan dicatat.
+3888	Perubahan revisi ini sudah ditinjau.
+3889	Diverifikasi manual dengan halaman PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Verifikasi PDF sebelumnya usang untuk perubahan/konteks ini. Verifikasi lagi setelah memeriksa pindaian.
+3891	{0}: {1}
+3892	Perbandingan yang diterapkan · draf revisi tidak dilokalisasi
+3893	Perubahan {0} · {1} · Diterapkan
+3894	Mempertahankan teks revisi dan menandai perubahan sebagai ditinjau; tidak ada yang disalin ke arah mana pun.
+3895	Terapkan & lanjut
+3896	Menulis teks koreksi ke dalam revisi dan memilih perubahan berikutnya (koreksi → Revisi); teks asli tidak pernah berubah.
+3897	{0} dari {1}
+3898	Perubahan {0} dari {1} · {2} · {3} · {4}
+3899	Tandai tertunda
+3900	Tandai ditinjau

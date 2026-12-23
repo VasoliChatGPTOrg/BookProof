@@ -1,0 +1,300 @@
+3301	Bab sebelumnya
+3302	Judul sebelumnya
+3303	Layar sebelumnya
+3304	Bab
+3305	Layar bersih
+3306	Gambar
+3307	Aliran
+3308	Sorotan
+3309	Margin
+3310	Navigasi
+3311	Membaca
+3312	Tinjauan
+3313	Halaman sumber
+3314	Tanda teks
+3315	Garis bawah
+3316	Persempit margin catatan
+3317	Perlebar margin catatan
+3318	Buka sumber daya teks untuk menambah bookmark.
+3319	Ini bab pertama buku.
+3320	Ini bab terakhir buku.
+3321	Buka dahulu tampilan baca sebuah dokumen.
+3322	Pilih bookmark.
+3323	Pilih anotasi.
+3324	Pilih dahulu teks yang akan dianotasi.
+3325	Tidak ada halaman sumber berikutnya di buku.
+3326	Tidak ada halaman sumber sebelumnya di buku.
+3327	Buku ini tidak memiliki daftar halaman maupun penanda halaman.
+3328	{0} halaman berlabel {1}
+3329	Halaman sumber {0} · {1} dari {2}
+3330	Halaman sumber berubah; pilih kembali halamannya.
+3331	Daftar pustaka
+3332	Judul
+3333	Menyisipkan rekaman yang disitasi dan yang disertakan secara eksplisit, dirender dalam {0}, pada kursor di {1} sebagai satu pengeditan yang dapat diurungkan.
+3334	{0} entri · {1} sitasi tertaut
+3335	{0} sitasi tertaut tidak disertakan karena teksnya tidak ada lagi dalam urutan baca (spine) buku.
+3336	Entri
+3337	… dan {0} entri lagi.
+3338	Sisipkan daftar pustaka
+3339	Daftar pustaka berisi {0} entri disisipkan ke draf.
+3340	Dokumen atau kursor berubah saat dialog daftar pustaka terbuka, sehingga tidak ada yang disisipkan.
+3341	Menyisipkan rekaman yang disitasi dan yang disertakan secara eksplisit, dirender dalam {0}, setelah blok terakhir {1} sebagai satu perubahan yang dapat diurungkan.
+3342	Menyisipkan rekaman yang disitasi dan yang disertakan secara eksplisit, dirender dalam {0}, ke dokumen baru setelah {1} sebagai satu perubahan yang dapat diurungkan.
+3343	Daftar pustaka berisi {0} entri disisipkan di {1}.
+3344	Tingkat judul
+3345	Judul {0}
+3346	Penempatan
+3347	Pada kursor
+3348	Di akhir buku
+3349	Dalam dokumen tersendiri
+3350	Pengaturan ini disimpan bersama proyek. Gunakan Segarkan sitasi untuk menerapkan perubahan pada daftar pustaka buatan yang ada dan memperbarui sitasinya dalam langkah yang sama.
+3351	Sertakan juga rekaman ini meski tidak disitasi
+3352	Tautkan sitasi atau pilih rekaman di pengaturan daftar pustaka dahulu.
+3353	Tempatkan kursor di bab yang termasuk urutan baca buku, atau pilih penempatan lain di pengaturan daftar pustaka.
+3354	Format sitasi: {0}. {1} Gaya proyek {2} menentukan hal ini; pilih gaya lain di Gaya sitasi untuk mengubahnya.
+3355	Sitasi masuk ke catatan kaki.
+3356	Sitasi tetap di dalam teks.
+3357	{0} tidak mendefinisikan daftar pustaka, sehingga Sisipkan daftar pustaka ditolak selama gaya itu menjadi gaya proyek.
+3358	Penempatan: {0}
+3359	Gunakan pengaturan
+3360	Pengaturan daftar pustaka disimpan dalam proyek. Buku tidak berubah sampai Sisipkan daftar pustaka atau Segarkan menggunakannya.
+3361	Cari gaya
+3362	Gaya sitasi
+3363	Tidak ada gaya yang cocok dengan pencarian.
+3364	Impor file CSL…
+3365	File gaya tidak dapat digunakan: {0}
+3366	{0} (diimpor)
+3367	{0} · gaya proyek
+3368	Bahasa sitasi
+3369	Default gaya
+3370	Inggris (Amerika Serikat)
+3371	Serbia (Latin)
+3372	Serbia (Kiril)
+3373	{0} · {1} · diperbarui {2}
+3374	Gaya bawaan
+3375	Diimpor dari file lokal dan disimpan dalam proyek
+3376	penulis-tanggal
+3377	penulis
+3378	numerik
+3379	label
+3380	catatan
+3381	format sitasi tidak dinyatakan
+3382	Gaya bawaan telah berubah sejak dipilih proyek (versi tersimpan {0}). Menggunakannya lagi akan menyimpan versi saat ini.
+3383	Pratinjau merender setiap bagian gaya yang digunakannya.
+3384	Pratinjau melaporkan {0} hal yang tidak direndernya:
+3385	Pilih gaya untuk melihat pratinjau sitasi dan daftar pustaka.
+3386	Sitasi dalam buku ({0} pertama dari {1})
+3387	Buku belum memiliki sitasi tertaut; daftar pustaka menampilkan rekaman pertama dari pustaka.
+3388	Proyek tidak memiliki referensi untuk dipratinjau.
+3389	Gaya ini tidak mendefinisikan daftar pustaka.
+3390	Pratinjau tidak dapat dirender: {0}
+3391	Gunakan gaya
+3392	Gaya sitasi proyek sekarang {0}. Teks sitasi dalam buku tidak berubah.
+3393	Merender ulang sitasi dan daftar pustaka buatan BookProof dalam {0} ({1}), menurut urutan baca buku saat ini, sehingga nomor, posisi, dan akhiran tahunnya mengikuti buku. Teks sitasi tertaut dan sitasi buatan yang Anda edit tetap seperti tertulis. Tidak ada yang berubah sampai Anda menerapkan penyegaran, yang merupakan satu pengeditan yang dapat diurungkan.
+3394	Perubahan: {0}; dokumen: {1}.
+3395	Sitasi dan daftar pustaka buatan sudah sesuai dengan gaya proyek dan urutan baca buku.
+3396	Sitasi {0} · {1}#{2}
+3397	Entri daftar pustaka {0} · {1}#{2}
+3398	Bahasa daftar pustaka · {0}#{1}
+3399	Judul daftar pustaka · {0}#{1}
+3400	Nomor catatan sitasi {0} · {1}#{2}
+3401	Sitasi {0} dipindahkan ke catatan kaki · {1}#{2}
+3402	Sitasi {0} dipindahkan dari catatan kakinya ke teks · {1}#{2}
+3403	Sebelum: {0}
+3404	Sesudah: {0}
+3405	(tidak ada)
+3406	Dipertahankan seperti tertulis
+3407	Setiap sitasi buatan dan daftar pustaka dapat disegarkan.
+3408	Teks tertaut di {0}#{1} tetap “{2}”; gaya merender “{3}”.
+3409	Sitasi buatan di {0}#{1} telah diedit menjadi “{2}” dan dipertahankan; gaya merender “{3}”.
+3410	Sitasi buatan di {0}#{1} berada di dalam teks sitasi tertaut dan tetap “{2}”; gaya merender “{3}”.
+3411	Gaya tidak merender teks untuk {0}#{1}, yang tetap seperti tertulis.
+3412	Daftar pustaka buatan di {0}#{1} memuat konten selain entri buatannya dan tetap seperti tertulis.
+3413	Daftar pustaka buatan di {0}#{1} tidak diawali judul berupa teks biasa, sehingga judulnya “{2}” tetap seperti tertulis dan tidak diganti dengan “{3}” yang tersimpan.
+3414	Catatan kaki sitasi buatan di {0}#{1} memuat lebih dari sitasi “{2}” dan tetap seperti tertulis; gaya merender “{3}” dalam teks.
+3415	Terapkan penyegaran
+3416	Sitasi dan entri daftar pustaka yang disegarkan: {0}; dokumen: {1}.
+3417	Segarkan mengubah revisi. Pilih dokumen revisi; teks asli dan PDF hanya baca.
+3418	Impor pustaka bibliografi tersedia di aplikasi desktop.
+3419	Pustaka lokal
+3420	Pustaka proyek
+3421	Pilih tujuan
+3422	Tujuan impor
+3423	Rekaman: {0} · Akan diimpor: {1} · Duplikat: {2} · Konflik: {3} · Tidak valid: {4}. Hanya rekaman baru yang akan diimpor.
+3424	Rekaman bibliografi yang diimpor: {0}.
+3425	Pustaka lokal berubah saat impor terbuka. Mulai impor lagi untuk melihat rekaman saat ini.
+3426	Pustaka bibliografi lokal tidak dapat dibaca.
+3427	Impor dahulu pustaka bibliografi ke dalam proyek.
+3428	“{0}” ditautkan ke {1} rekaman tanpa mengubah teksnya.
+3429	Temukan rekaman
+3430	Rekaman bibliografi
+3431	Tanpa penunjuk lokasi
+3432	Penunjuk lokasi
+3433	Nilai penunjuk lokasi
+3434	Halaman
+3435	Bab
+3436	Bagian
+3437	Paragraf
+3438	Jilid
+3439	Tautkan
+3440	Teks sitasi “{0}” di {1}. Teksnya tidak ditulis ulang.
+3441	edisi {0}
+3442	Tidak ada sitasi tertaut dalam proyek ini.
+3443	Lepas tautan
+3444	Sitasi pada pilihan
+3445	Sitasi dalam dokumen ini
+3446	Semua sitasi dalam buku
+3447	Lepas tautan
+3448	Hanya tautan ke rekaman pustaka yang dihapus. Teks sitasi, daftar pustaka, catatan, ID, dan rekaman tetap seperti adanya.
+3449	{0} tautan sitasi akan dihapus.
+3450	{0} tautan sitasi dihapus; teks tidak berubah.
+3451	Rekaman yang disitasi, sesuai urutan
+3452	Awalan
+3453	Akhiran
+3454	Sembunyikan penulis
+3455	Pindah ke atas
+3456	Pindah ke bawah
+3457	Hapus
+3458	Tambah
+3459	Tidak ada satu sitasi tertaut pada pilihan. Pilih sitasinya, atau tautkan teks dengan Tautkan yang ada.
+3460	“{0}” diperbarui sehingga merujuk {1} rekaman; teks tidak berubah.
+3461	Pada kursor di {0}. Sitasi dirender dalam bahasa teksnya, “{1}”.
+3462	Teks terpilih: “{0}”
+3463	Teks terpilih
+3464	Pertahankan dan tambahkan sitasi pada kursor
+3465	Ganti dengan sitasi
+3466	Tambahkan rekaman untuk melihat sitasi.
+3467	Sisipkan
+3468	Kursor, draf, atau pustaka berubah saat sitasi disusun. Tidak ada yang disisipkan; tambahkan lagi.
+3469	Pilihan, draf, atau pustaka berubah. Pilih kembali sitasi untuk menautkannya.
+3470	Sitasi “{0}” disisipkan di {1}.
+3471	Rekaman dari pustaka proyek ini sendiri. Tidak ada yang dibaca dari pustaka daring. Klik ganda membuka tempat yang menyitasi rekaman.
+3472	Rekaman: {0} · disitasi: {1} · tidak disitasi: {2} · sitasi: {3} · tempat tidak ditemukan: {4}
+3473	Sumber
+3474	Tempat yang menyitasi sumber
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	teks sitasi tidak ada lagi di buku
+3479	teks sitasi tidak dapat lagi dibedakan dari teks yang sama di dekatnya
+3480	teks sitasi telah diubah
+3481	Buka sitasi
+3482	Sitasi di {0} dibuka.
+3483	Sitasi tidak dapat ditemukan dalam teks saat ini. Periksa sumber dan pengeditan yang tertunda.
+3484	Sumber ini tidak disitasi dalam revisi.
+3485	Cari sumber
+3486	Dari {0}, pustaka {1}
+3487	Sitasi: {0}
+3488	Tidak disitasi
+3489	Membaca sumber proyek…
+3490	Tidak ada sumber yang cocok dengan pencarian.
+3491	Sitasi sumber ini…
+3492	Edit sitasi…
+3493	Menghapus tautan antara sitasi dan sumbernya. Teks buku tetap sama.
+3494	Daftar pustaka
+3495	Daftar pustaka buatan ada di {0}.
+3496	Buku tidak memiliki daftar pustaka buatan.
+3497	Buka daftar pustaka
+3498	Daftar pustaka di {0} dibuka.
+3499	Ambil penanda rujukan dari lapisan teks pindaian, bandingkan masing-masing dengan halaman pindaiannya, lalu verifikasi atau koreksi. Label yang teramati dan yang disimpulkan tetap belum dikonfirmasi sampai Anda memverifikasinya; pindaian itu sendiri hanya dibaca.
+3500	Skema rujukan
+3501	Tentukan dahulu skema untuk pindaian: nama dan awalan yang tercetak sebelum nomornya (A, B), atau tanpa awalan untuk nomor halaman tercetak dari edisi itu.
+3502	Nama skema
+3503	Awalan penanda
+3504	Tentukan skema
+3505	Impor dari pindaian
+3506	Verifikasi
+3507	Koreksi label
+3508	Tambah di halaman pindaian ini
+3509	Label
+3510	Tampilkan di pindaian dan teks
+3511	Koordinat
+3512	Koordinat terpilih
+3513	{0} koordinat: {1} teramati, {2} disimpulkan, {3} terverifikasi, {4} tanpa asal-usul · {5} tidak pasti · {6} belum ditempatkan
+3514	teramati
+3515	disimpulkan
+3516	terverifikasi
+3517	tanpa asal-usul
+3518	Halaman PDF {0}
+3519	tercetak {0}
+3520	halaman tercetak tidak terbaca
+3521	tanpa halaman pindaian
+3522	dari pindaian lain
+3523	terbaca sebagai “{0}”
+3524	juga terbaca sebagai {0}
+3525	label berulang
+3526	{0}: “{1}”
+3527	belum ditempatkan dalam teks
+3528	tempatnya hilang dalam teks
+3529	Diimpor dari {0}: {1} ditambahkan, {2} sudah diambil, {3} sesuai dengan tempat yang ada, {4} bertentangan dengannya, {5} belum ditempatkan.
+3530	Label skema ini tidak dapat dibedakan dari angka biasa dalam pindaian; tambahkan di halaman pindaiannya.
+3531	Pindaian tidak memiliki lapisan teks untuk membaca penanda; tambahkan label di halaman pindaiannya.
+3532	{0} telah diverifikasi terhadap pindaian.
+3533	{0} telah dikoreksi dan diverifikasi.
+3534	{0} ditambahkan di halaman PDF {1}.
+3535	Skema {0} telah ditentukan.
+3536	“{0}” bukan label skema ini.
+3537	{0} ditampilkan di halaman PDF {1}.
+3538	Buku, pindaian, atau sistem rujukan berubah; tidak ada yang ditampilkan.
+3539	Temukan rujukan kanonis seperti A51, B75, 514a, atau A51–53 dalam skema rujukan proyek ini. Penunjuk lokasi hanya berasal dari teks: penataan ulang, font, zoom, tampilan baca, dan profil cetak tidak mengubahnya, dan penunjuk ini bukan penanda halaman sumber buku maupun nomor halaman cetak yang dibuat. Salin kutipan terpilih dengan penunjuk lokasinya, atau ekspor salinan EPUB yang menampilkan rujukan dari satu skema.
+3540	Skema
+3541	Semua skema
+3542	Penunjuk lokasi
+3543	Temukan
+3544	Hasil
+3545	Tampilkan di teks
+3546	Kutipan
+3547	Salin kutipan
+3548	Tampilkan rujukan pada kursor di bilah status
+3549	Pilihan bilah status tidak disimpan: proyek ini memuat pengaturan tampilan rujukan dari versi BookProof yang lebih baru.
+3550	Tampilkan label rujukan di samping teks dalam Kode dan Desain
+3551	Pilihan untuk menampilkan label di samping teks tidak disimpan: proyek ini memuat pengaturan tampilan rujukan dari versi BookProof yang lebih baru.
+3552	Tulis juga skema sebagai daftar halaman EPUB (hanya penomoran halaman satu edisi sumber)
+3553	Ekspor EPUB dengan rujukan…
+3554	Tidak ada skema rujukan terpilih yang membaca “{0}” sebagai label atau rentang.
+3555	{0} ditemukan, {1} ambigu, {2} tidak lengkap, {3} belum ditempatkan, {4} hilang.
+3556	{0} · {1} · ditemukan pada “{2}” di {3}
+3557	{0} · {1} · ambigu: {2} pada “{3}” di {4}
+3558	{0} · {1} · rentang tidak lengkap: {2} pada “{3}” di {4}
+3559	{0} · {1} · dikenal, tetapi belum ditempatkan dalam teks ({2})
+3560	{0} · {1} · tidak ada koordinat dengan label ini
+3561	Pada pilihan: {0}
+3562	Tidak ada koordinat rujukan yang mencakup pilihan.
+3563	Tentukan dahulu skema rujukan di Koordinat sumber.
+3564	Buku atau sistem rujukannya berubah saat penunjuk lokasi rujukan terbuka. Buka lagi.
+3565	Menampilkan {0} di {1}.
+3566	“{0}” ({1})
+3567	Pilih teks di revisi sebelum membuka penunjuk lokasi rujukan untuk mengutipnya beserta penunjuk lokasinya.
+3568	{0} berulang atau tidak pasti dalam skemanya; periksa sebelum menyitasi.
+3569	Tidak ada koordinat {0} yang mencakup pilihan.
+3570	Tidak ada skema terpilih yang memiliki koordinat yang mencakup pilihan, sehingga tidak ada penunjuk lokasi untuk disalin.
+3571	{0} disalin
+3572	Salinan EPUB diekspor dengan {0} penanda rujukan dari {1}, {2} di antaranya dalam daftar halaman. Proyek dan revisinya tidak berubah.
+3573	{0} penanda yang sudah ada di buku dipertahankan dan tidak ditulis lagi.
+3574	{0} koordinat tanpa tempat dalam teks tidak disertakan; {1} label yang berulang atau tidak pasti tidak memiliki semantik halaman; {2} penanda berada di awal elemennya.
+3575	Buku sudah memiliki daftar halaman atau penanda halaman, yang dipertahankan; rujukan hanya berupa penanda yang dapat dibaca.
+3576	{0} bersifat kanonis untuk karya, bukan penomoran halaman satu edisi, sehingga daftar halaman tidak ditulis.
+3577	Buku tidak memiliki dokumen navigasi, sehingga daftar halaman tidak ditulis.
+3578	Bandingkan rujukan kanonis seperti 1094a1 atau A19 di revisi, teks asli, dan pindaian. Label yang sama dari satu skema langsung cocok; skema lain hanya dicapai melalui padanan yang Anda konfirmasi, tidak pernah melalui teks yang mirip. Kecocokan yang hilang, berulang, tidak pasti, satu-ke-banyak, dan bertentangan dicantumkan, bukan ditebak. Menampilkan kecocokan hanya menggerakkan panel sumbernya.
+3579	Sumber yang dibandingkan
+3580	Pindaian
+3581	Bandingkan
+3582	Pilih setidaknya satu sumber untuk dibandingkan.
+3583	{0} tepat, {1} ambigu, {2} tidak lengkap, {3} belum ditempatkan, {4} hilang, {5} bertentangan.
+3584	Satu penunjuk lokasi berpadanan dengan beberapa di: {0}; pilih tempatnya.
+3585	“{0}” bukan penunjuk lokasi dari skema terpilih.
+3586	Dicatat: {0} berpadanan dengan {1}. Urungkan menghapusnya.
+3587	Padanan {0} = {1} dihapus. Urungkan memulihkannya.
+3588	{0} ({1})
+3589	label sama
+3590	padanan yang dikonfirmasi: {0}
+3591	dasar tidak dinyatakan
+3592	(mencakup lebih banyak atau lebih sedikit dari penunjuk lokasi yang dibandingkan)
+3593	pada “{0}” di {1}
+3594	di halaman pindaian {0}–{1}
+3595	di halaman pindaian {0}
+3596	tepat {0}
+3597	bertentangan dengan penunjuk lokasi yang dibandingkan, ditemukan {0}
+3598	ambigu: {0} tempat, belum ada yang dipilih
+3599	tidak lengkap: satu batas rentang belum ditempatkan
+3600	dikenal, tetapi belum ditempatkan dalam sumber ini

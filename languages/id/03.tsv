@@ -1,0 +1,300 @@
+601	Hanya baca · Sumber tidak valid
+602	{0} — di buku ini
+603	{0} — keluarga CSS generik
+604	{0} — tidak terpasang
+605	Hanya sumber buku yang aktif. Piksel tampilan mengatur geometri bacaan, bukan label halaman cetak atau CSS yang diekspor.
+606	Terapkan tampilan
+607	Font buku
+608	Tipografi EPUB
+609	Margin bawah
+610	Tengah
+611	Kode di atas Desain
+612	Preferensi Kode dan Terbagi
+613	Kode di samping Desain
+614	Ukuran font kode
+615	Ukuran font kode · sumber daya aktif
+616	Skala kode (%) · dikalikan dengan zoom dokumen
+617	Persentase skala kode
+618	Warna CSS (#RRGGBB)
+619	Preferensi tampilan dokumen
+620	Setiap margin paling banyak 30% dari dimensi kertasnya.
+621	Aktifkan pelipatan XML/CSS
+622	Ikuti CSS buku
+623	Font
+624	Sorot tag XML / kurung CSS yang berpasangan
+625	Kolom indentasi · Tab / Shift+Tab mengedit draf
+626	Rata kiri-kanan
+627	Monospasi
+628	Tampilan koreksi netral
+629	Peta baris opsional untuk sumber daya ini. Klik atau gunakan tombol panah untuk menelusuri baris sumber tanpa mengubah teks.
+630	Tinggi kertas
+631	Lebar kertas
+632	Tipografi
+633	Font bacaan
+634	Margin bacaan
+635	Monospasi
+636	Pembaca memilih ukuran, spasi, dan lebar teks tanpa mengubah satu byte pun di dalam buku.
+637	1 Catatan kaki disusun lebih kecil daripada teks isi.
+638	Paragraf kedua memperlihatkan jarak antarparagraf dan cara baris terputus pada lebar dan perataan yang dipilih.
+639	Ukuran sebuah halaman
+640	Sans-serif
+641	Sepia
+642	Serif
+643	Pengaturan bacaan
+644	Zoom bacaan (%)
+645	Sesuaikan kertas dengan lebar panel
+646	Penyesuaian membungkus teks di dalam panel. Lebar kertas tetap memungkinkan pengguliran horizontal. Kode dan PDF mempertahankan tata letaknya sendiri.
+647	Atur ulang kertas dan zoom
+648	Gaya bacaan
+649	Sans
+650	Serif
+651	Tampilkan garis bantu indentasi
+652	Tampilkan ikhtisar sumber
+653	Tampilkan ikhtisar sumber (peta baris)
+654	Tata letak terbagi
+655	Tata letak terbagi · sumber buku aktif
+656	Margin atas
+657	Lebar teks maksimum (px)
+658	Gunakan font, zoom, dan lebar kolom yang sama di kedua panel Desain. Margin bertitik menandai isi tanpa pasangan. Ruang kosong menyelaraskan kecocokan andal berikutnya. Gaya buku dan PDF mempertahankan pengaturannya sendiri.
+659	Ukuran font (pt)
+660	Pengaturan tipografi seragam
+661	Satuan
+662	Gunakan spasi saat mengindentasi
+663	Piksel tampilan
+664	Preferensi tampilan {0}
+665	Bungkus baris sumber
+666	Zoom
+667	Pilihan ini harus tetap di dalam satu sumber daya XHTML.
+668	Mode gambar aktif: gambar di mana saja pada halaman di Desain. Pilih alat ini lagi untuk memilih teks seperti biasa.
+669	Penghapus aktif: klik goresan di Desain atau seret melintasi beberapa goresan untuk menghapusnya seutuhnya. Pilih penghapus lagi untuk berhenti.
+670	Mode gambar nonaktif; penunjuk memilih teks.
+671	Tidak ada goresan tinta untuk dihapus di sini.
+672	Satu goresan tinta ditambahkan; buku tidak berubah.
+673	Satu goresan tinta dihapus.
+674	Tutup tampilan kedua
+675	Tampilan kedua ditutup.
+676	{0} ditampilkan di tampilan kedua dari draf yang sama.
+677	Tidak ada dokumen yang terbagi.
+678	Tampilan kedua
+679	Kode
+680	Desain
+681	Tampilan kedua: {0}
+682	Tampilan kedua: {0} {1}, draf yang sama
+683	Pilih dokumen buku yang terbuka untuk dibagi.
+684	Memuat pratinjau…
+685	Pratinjau {0}
+686	Perubahan terpilih ditemukan · hanya panel aktif
+687	Perubahan terpilih ditemukan · Grup terkunci
+688	Draf revisi dipertahankan; Terapkan/buang sebelum mencari lokasi perubahan yang diterapkan
+689	{0}: tidak ada jangkar teks yang terlihat
+690	PDF: tidak ada jangkar halaman yang pasti untuk perubahan ini
+691	{0}: pilihan berlanjut di luar rentang sumber ini
+692	Salin teks yang dipilih
+693	Dokumen berubah di tampilan lain; buka lagi paragraf ini sebelum mengedit.
+694	{0} · Pratinjau menampilkan XHTML valid terakhir. Perbaiki kesalahan sumber untuk melanjutkan pengeditan di Desain.
+695	Teks asli hanya baca · {0}. Pilih teks untuk disalin dengan {1} atau menu konteks. Isi buku tidak dapat diedit di sini.
+696	Pilih paragraf
+697	Dokumen aktif.
+698	{0} · {1}
+699	Tutup {0}
+700	Tutup dokumen
+701	Tutup dokumen {0} {1}
+702	Penutupan dokumen dibatalkan.
+703	Gagal menutup dokumen: {0}
+704	Tutup yang lain
+705	{0} ditutup · sumber daya EPUB dipertahankan
+706	Ambangkan
+707	Draf tidak valid dan belum diterapkan. Perbaiki sumbernya sebelum Terapkan, Simpan, atau Ekspor.
+708	Maksimalkan editor
+709	Pindahkan tab ke kiri
+710	Pindahkan tab ke kanan
+711	{0} dipindahkan ke tab {1} · draf dipertahankan
+712	Disematkan.
+713	Hanya baca. Pilih dan salin teks.
+714	Tampilkan di Sumber daya
+715	Bagi ke bawah
+716	Bagi ke kanan
+717	{0} disematkan di awal deretan tab
+718	{0} tidak lagi disematkan
+719	Dokumen berubah saat konfirmasi penutupan terbuka. Penutupan dibatalkan.
+720	Proyek tidak tersimpan sepenuhnya. Dokumen tetap terbuka.
+721	Draf belum diterapkan. Terapkan memperbarui buku; Simpan juga menyimpan proyek.
+722	Lepas sematan tab
+723	Tunggu operasi dokumen atau file yang sedang berjalan.
+724	Dapat diedit. Tidak ada draf yang belum diterapkan.
+725	Desain menampilkan XHTML valid terakhir · Kode tidak valid: {0}
+726	Draf yang tidak valid dipertahankan. Desain tidak dapat menggantikannya; perbaiki Kode atau buang draf secara eksplisit.
+727	Memperbarui pratinjau Desain…
+728	 · HTML tambahan · di luar spine
+729	 · Batas bab
+730	Pilih dokumen
+731	EPUB SAAT INI
+732	EPUB saat ini
+733	Tidak ada dokumen yang terbuka. Pilih sumber daya dari Buku.
+734	Belum ada {0} yang dimuat
+735	Buka {0}
+736	EPUB ASLI
+737	OCR ASLI
+738	teks asli
+739	Batas sumber daya {0}: {1}
+740	revisi
+741	 · Dokumen sumber
+742	Tampilan aktif.
+743	 (aktif)
+744	Tampilkan sumber daya saat ini sebagai kode sumber.
+745	Lihat pratinjau buku dengan tipografi dan warna yang didukung. Buka Kode atau Terbagi untuk XHTML dan CSS lengkap. Skrip buku tidak dijalankan di Desain.
+746	 Pilih sumber daya HTML dahulu.
+747	Tampilkan Kode dan Desain yang tertaut untuk HTML saat ini.
+748	Tampilan {0}{1}
+749	{0}{1} Pergantian tampilan mempertahankan draf.{2}
+750	{0}: sumber HTML tidak tersedia ({1})
+751	{0}: batas teks cocok yang terdekat
+752	{0}: draf Kode yang tidak valid dipertahankan
+753	Beralih ke Desain atau Terbagi untuk menampilkan batas blok.
+754	Tutup tab dokumen saat ini
+755	Preferensi tampilan Kode dan Terbagi diperbarui
+756	Tampilan Kode: HTML XML CSS
+757	Bandingkan membaca seluruh buku melintasi batas file XHTML. Beralih ke Edit untuk melihat hanya sumber daya HTML saat ini.
+758	Tata letak berkelanjutan
+759	File HTML saat ini
+760	Tampilan Desain · pratinjau XHTML
+761	Beralih ke Desain atau Terbagi untuk menampilkan pemformatan langsung.
+762	Kertas dan zoom dokumen diatur ulang
+763	Preferensi tampilan dokumen diperbarui · isi EPUB tidak berubah
+764	Tampilan seluruh EPUB
+765	Tanda pemformatan
+766	Tanda pemformatan disembunyikan; isi buku tidak berubah.
+767	Tanda pemformatan ditampilkan; isi buku tidak berubah.
+768	Pindahkan tab dokumen saat ini ke kiri
+769	Pindahkan tab dokumen saat ini ke kanan
+770	Pindahkan tab hanya di antara posisi yang tidak disematkan.
+771	Tab dokumen berikutnya
+772	Tanda perbedaan OCR menampilkan perbandingan; beralih ke Bandingkan.
+773	Beralih ke Desain atau Terbagi untuk menampilkan tanda perbedaan OCR.
+774	Buka dokumen lain untuk beralih tab.
+775	Sembunyikan hentian halaman
+776	Hentian halaman sebagai garis biasa
+777	Hentian halaman sebagai garis zigzag
+778	Halaman
+779	Halaman tersedia di tampilan Desain atau Terbagi. Kode memakai baris sumber yang berkelanjutan.
+780	Sematkan tab
+781	Tab dokumen sebelumnya
+782	Atur ulang kertas dan zoom dokumen
+783	Pilih sumber buku dahulu.
+784	Pilih sumber daya buku berupa teks dahulu.
+785	Pilih sumber EPUB untuk mengubah editor atau penyajian dokumennya. PDF memiliki kontrol halaman sendiri.
+786	Pilih dokumen buku HTML/XHTML dahulu.
+787	Pilih sumber buku HTML/XHTML dahulu.
+788	Pilih dokumen buku yang terbuka untuk ditutup.
+789	Pilih dokumen buku yang terbuka untuk diubah urutannya.
+790	Bungkus kata
+791	Tampilan Terbagi: Kode dan Desain
+792	Penggaris tersedia di Desain atau Terbagi.
+793	Tampilkan/sembunyikan penggaris dokumen
+794	Gunakan Desain atau Terbagi di sumber buku.
+795	Spasi kosong
+796	Spasi kosong disembunyikan; isi buku tidak berubah.
+797	Spasi kosong ditampilkan; isi buku tidak berubah.
+798	Data pratinjau buku tidak ada.
+799	──── {0} · Batas bab ────
+800	{0} ditampilkan di jendelanya sendiri.
+801	{0} kembali ke panel dokumen.
+802	{0} ditampilkan di jendelanya sendiri. Tambatkan lagi untuk mengembalikannya ke sini.
+803	Tidak ada dokumen di jendela tersendiri.
+804	Tambatkan lagi
+805	Seret ke tab dokumen untuk mengembalikan dokumen ke panel
+806	Pilih dokumen buku yang terbuka untuk diambangkan.
+807	{0} · {1}{2} · lokasi dipilih
+808	Elemen ini tidak memiliki blok yang terlihat di Desain. Gunakan Kode untuk memeriksa sumbernya.
+809	Aktifkan/nonaktifkan pengguliran tertaut Kode dan Desain
+810	Pengguliran Kode dan Desain tertaut untuk sumber ini
+811	Kode dan Desain digulir secara terpisah untuk sumber ini
+812	Gunakan Terbagi di sumber buku untuk menautkan area tampilan Kode dan Desainnya.
+813	Kode
+814	Desain
+815	Tidak ada dokumen yang dipilih
+816	Terbagi
+817	Pilih teks di Kode atau Desain untuk menyalin atau memotongnya.
+818	Buka paragraf untuk diedit, atau gunakan Kode, untuk memotong teks.
+819	Teks yang dipilih dipotong ke papan klip.
+820	Teks yang dipilih disalin ke papan klip.
+821	Papan klip
+822	Isi
+823	Beranda
+824	Penanda halaman
+825	Tempel sebagai teks biasa
+826	Tempel khusus…
+827	Kuas format
+828	Kurangi indentasi
+829	Tambah indentasi
+830	Sebelum…
+831	Sesudah…
+832	Spasi paragraf
+833	Properti blok
+834	Perbarui dari pilihan
+835	Gaya aktif
+836	Galeri gaya
+837	Ubah
+838	Temukan kemunculan
+839	Definisi
+840	Gabungkan yang mirip
+841	Ganti
+842	Hapus yang tak terpakai
+843	Penggunaan gaya
+844	Optimalisasi
+845	Pustaka
+846	Galeri tema buku
+847	Terapkan tema
+848	Properti tema
+849	Definisi tema
+850	Impor tema
+851	Ekspor tema
+852	Sisipkan tabel…
+853	Dari papan klip
+854	Unicode…
+855	Simbol
+856	Sisipkan penanda
+857	Naikkan otomatis
+858	Gunakan halaman PDF…
+859	Tautan
+860	Tindakan gaya
+861	Inventaris kelas
+862	{0} sudah ada di buku ini.
+863	Dokumen baru memerlukan ekstensi .xhtml.
+864	NCX harus memuat peta navigasi sebelum bab daftar pustaka dapat ditautkan darinya.
+865	Sampul harus berupa gambar JPEG, PNG, GIF, WebP, atau SVG di buku ini.
+866	Masukkan judul untuk dokumen baru.
+867	Masukkan nama file tanpa folder, dengan huruf, angka, tanda hubung, garis bawah, dan titik.
+868	Masukkan label halaman cetak.
+869	Masukkan label untuk entri.
+870	Pilih dokumen atau fragmen yang ditautkan entri.
+871	Pertahankan ekstensi {0} agar jenis file tidak berubah.
+872	Buka revisi EPUB untuk menambah, mengganti nama, menghapus, atau mengubah urutan filenya.
+873	Buka revisi EPUB untuk mengedit metadata paketnya.
+874	Menambah daftar halaman memerlukan dokumen navigasi dan buku yang belum memiliki penomoran halaman.
+875	Halaman {0} tidak dapat diterapkan: {1}
+876	Halaman {0} tercantum lebih dari satu kali.
+877	#{0} di {1} bukan penanda halaman.
+878	{0} menjadi target lebih dari satu halaman.
+879	Hentian bagian ditempatkan di antara blok tingkat atas dalam body, atau di awal atau akhir salah satunya, dengan isi di kedua sisi.
+880	Letakkan kursor di paragraf, judul, atau blok lain, atau pilih beberapa, untuk memindahkannya ke dokumen lain.
+881	Entri {0} ({1}): {2}
+882	Entri ini lebih dari satu tingkat lebih dalam daripada entri sebelumnya.
+883	{1} tidak memiliki elemen dengan ID {0}.
+884	{0}: “{1}” tidak memiliki ID untuk ditautkan
+885	{0} bukan dokumen isi.
+886	{0} tidak ada di spine, sehingga pembaca tidak dapat mencapainya dalam urutan baca.
+887	{0} tidak dapat dipindahkan lebih jauh di spine.
+888	{0} memiliki media overlay yang membacakan isinya, sehingga isinya tidak dapat dipindahkan ke dokumen tanpa overlay itu.
+889	{0} tidak memiliki body yang dapat memuat isi.
+890	{0} tidak ada di spine.
+891	{0} adalah dokumen pertama dalam urutan baca.
+892	{0} adalah dokumen terakhir dalam urutan baca.
+893	{0} tidak memakai {1}, yang diperlukan isi {2} agar tampak dan berfungsi sama. Tambahkan dahulu di sana.
+894	{0} harus menyisakan setidaknya satu blok. Gabungkan dokumen untuk memindahkan semuanya.
+895	Awalan {0} memiliki arti lain di {1}, sehingga isi ini tidak dapat dipindahkan ke sana.
+896	{0} adalah bagian dari kontainer EPUB dan tidak dapat diganti nama atau dihapus.
+897	{0} masih dirujuk {1} kali, misalnya dari {2}. Ubah atau hapus dahulu referensi itu.
+898	File buku berubah sebelum operasi diterapkan. Coba lagi.
+899	{0} adalah dokumen navigasi, yang diperlukan buku EPUB 3.
+900	Dokumen navigasi tidak memiliki nav toc dengan daftar entri.

@@ -1,0 +1,282 @@
+Original	원본
+Revision	수정본
+Draft	초안
+Comparison	비교
+Changes	변경 사항
+Correction	교정안
+Reviewed	검토됨
+Synchronization	동기화
+Code	코드
+Design	디자인
+Split	분할
+Workspace	작업 영역
+Panels	패널
+Inspector	속성 검사기
+Recovery versions	복구 버전
+Annotations	주석
+Highlight	강조 표시
+Bookmarks	책갈피
+Ink	잉크
+OCR	OCR
+Scan	스캔
+Source coordinates	원전 좌표
+Rules	규칙
+Dry run	모의 실행
+Accept	수락
+Reject	거부
+Soft hyphen	소프트 하이픈
+Contents	목차
+Index	색인
+Manifest	매니페스트
+Reading order (spine)	읽기 순서(spine)
+Page list	페이지 목록
+Page marker	페이지 표식
+Page break	페이지 나누기
+Metadata	메타데이터
+Resources	리소스
+Anchor	앵커
+Footnote	각주
+Endnote	미주
+Caption	캡션
+Heading	제목
+Styles	스타일
+Theme	테마
+Proofing	언어 교정
+Spelling	맞춤법
+Grammar	문법
+Dictionary	사전
+Suggestion	제안
+Validation	유효성 검사
+Findings	검사 결과
+Problems	문제
+Citations	인용
+Bibliography	참고 문헌
+References	참고 자료
+Locator	인용 위치
+Citation style	인용 스타일
+edition	판
+Print profile	인쇄 프로필
+Preflight	프리플라이트
+Imposition	터잡기
+Signature 16	16페이지 접지
+Bleed	도련
+Crop marks	재단선
+Gutter	제본 여백
+Creep per sheet	용지당 밀림
+Running header	머리글
+Duplex	양면 인쇄
+Booklet	소책자
+Hyphenation	하이픈 넣기
+Minimum widow lines	페이지 위 최소 줄 수
+Minimum orphan lines	페이지 아래 최소 줄 수
+PDF outline / bookmarks	PDF 개요/책갈피
+Transliteration	문자 변환
+Accessibility	접근성
+Image without alternative text	대체 텍스트가 없는 이미지
+Text with too little contrast	대비가 너무 낮은 텍스트
+Language	언어
+Open	열기
+Save	저장
+Save as	다른 이름으로 저장
+Close	닫기
+Cancel	취소
+Apply	적용
+OK	확인
+Yes	예
+No	아니요
+Insert	삽입
+Delete	삭제
+Remove	제거
+Replace	바꾸기
+Edit	편집
+Add	추가
+Undo	실행 취소
+Redo	다시 실행
+Copy	복사
+Cut	잘라내기
+Paste	붙여넣기
+Find	찾기
+Search	검색
+Filter	필터
+Select	선택
+Choose	선택
+Show	표시
+Hide	숨기기
+Move up	위로 이동
+Move down	아래로 이동
+Rename	이름 바꾸기
+Discard	버리기
+Restore	복원
+Reset	초기화
+Refresh	새로 고침
+Update	업데이트
+Import	가져오기
+Export	내보내기
+Preview	미리 보기
+Print	인쇄
+Publish	게시
+Run	실행
+Stop	중지
+Continue	계속
+Retry	다시 시도
+Browse	찾아보기
+New	새로 만들기
+Duplicate	복제
+Merge	병합
+Undock	분리
+Zoom	확대/축소
+Settings	설정
+Preferences	환경설정
+Options	옵션
+Default	기본값
+Custom	사용자 지정
+Automatic	자동
+None	없음
+All	모두
+Current	현재
+Previous	이전
+Next	다음
+First	처음
+Last	마지막
+File	파일
+Folder	폴더
+Path	경로
+Document	문서
+Book	책
+Project	프로젝트
+Edition	판
+Chapter	장
+Section	절
+Page	페이지
+Paragraph	단락
+Sentence	문장
+Word	단어
+Character	문자
+Line	줄
+Column	열
+Row	행
+Cell	셀
+Table	표
+List	목록
+Image	이미지
+Cover	표지
+Link	링크
+Target	대상
+Label	레이블
+Note	메모
+Marker	표식
+Selection	선택 영역
+Caret	커서
+Range	범위
+Block	블록
+Element	요소
+Attribute	속성
+Property	속성
+Value	값
+Class	클래스
+Tag	태그
+Selector	선택자
+Style sheet	스타일시트
+Source	소스
+Text	텍스트
+Font	글꼴
+Size	크기
+Spacing	간격
+Margin	여백
+Indent	들여쓰기
+Alignment	맞춤
+Colour	색
+Border	테두리
+Layout	레이아웃
+Panel	패널
+Tab	탭
+Window	창
+Dialog	대화 상자
+Ribbon	리본
+Toolbar	도구 모음
+Status bar	상태 표시줄
+Button	단추
+Field	필드
+Shortcut	바로 가기 키
+Command	명령
+View	보기
+Theme	테마
+Light	밝게
+Dark	어둡게
+High contrast	고대비
+Error	오류
+Warning	경고
+Message	메시지
+Valid	유효함
+Invalid	유효하지 않음
+Unsaved	저장되지 않음
+Saved	저장됨
+Applied	적용됨
+Pending	보류 중
+Missing	누락됨
+Empty	비어 있음
+Unknown	알 수 없음
+Available	사용 가능
+Unavailable	사용할 수 없음
+Read only	읽기 전용
+Printer	프린터
+Paper	용지
+Sheet	용지
+Header	머리글
+Footer	바닥글
+Outline	개요
+Profile	프로필
+Reader	리더
+Editor	편집기
+Author	저자
+Title	제목
+Publisher	출판사
+Year	연도
+Language	언어
+Library	라이브러리
+Collection	컬렉션
+Record	레코드
+Item	항목
+Identifier	식별자
+API key	API 키
+Account	계정
+Password	암호
+Rule	규칙
+Pattern	패턴
+Regular expression	정규식
+Match	일치 항목
+Replacement	바꿀 내용
+History	기록
+Version	버전
+Backup	백업
+Report	보고서
+Result	결과
+Quotation marks	따옴표
+Dash	대시
+Superscript	위 첨자
+Subscript	아래 첨자
+Bold	굵게
+Italic	기울임꼴
+Underline	밑줄
+! Commands and buttons	Noun form without 하다: 적용, 저장, 링크 삽입, 메모 삭제; native verbs take -기: 열기, 닫기, 바꾸기. Never 하기 after a Sino-Korean noun, never 하세요 on a button.
+! Sentences and address	합니다 style. Instructions end in -하세요/-으세요 (파일을 선택하세요.), questions in -시겠습니까? The reader is not addressed with a pronoun (no 당신, 귀하); leave it out.
+! Errors	~할 수 없습니다 / ~하지 못했습니다, then what to do: 다시 시도하세요.
+! States	-됨, -함, 중: 저장됨, 적용됨, 검색 중…; "already chosen" labels are nouns.
+! Quotation marks	“…” around titles and values, ‘…’ inside them. Colon without a space before and with one after it; ASCII comma, period, ? and !; ellipsis …; no space before an opening parenthesis: 읽기 순서(spine).
+! Numbers	Noun first where the counter is unclear: 초안: {0}. In sentences a counter follows the number directly: {0}개, {0}페이지, {0}줄, {0}행. Korean has no plural, so {0}개 fits every number; do not write 들 for plural things.
+! Particles after arguments and foreign words	After {0} write both forms, 을(를), 이(가), 은(는), 와(과), (으)로, or avoid the particle: ‘{0}’ 파일을. After Latin words use the form of the Korean reading: EPUB을, EPUB은, PDF를, HTML을, CSS를, XML을, OCR을, BookProof를, Zotero를, ID를, URL을, JSON을. No space before the particle.
+! Side (Original or Revision)	쪽; both sides 양쪽. A page is always 페이지, never 쪽.
+! Pane and panel	pane 창 (편집 창, 코드 창), panel 패널
+! Source	HTML text 소스; a cited work 출처; the original book 원본
+! Heading and title	Both 제목; where both appear, heading is 본문 제목 and title of the book 책 제목
+! Note	Reader's note 메모; footnote and endnote together 각주/미주
+! Attribute and property	Both 속성; where both appear, property is CSS 속성
+! Match (search)	일치 항목; Occurrence also 일치 항목
+! Stale	오래됨 (결과가 오래되었습니다)
+! Snapshot	스냅샷
+! Local	로컬
+! Glyph	글리프
+! Weight, slant (font)	두께, 기울기
+! Alternative text	대체 텍스트
+! Whitespace	공백
+! Word spacing	Compound nouns of interface terms are separated (작업 영역, 참고 문헌, 미리 보기); 스타일시트, 붙여넣기, 읽기 전용 as here.

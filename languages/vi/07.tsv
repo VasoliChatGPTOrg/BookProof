@@ -1,0 +1,300 @@
+1801	Không có lệnh phù hợp
+1802	Tìm theo lệnh, ngăn hoặc kiểu…
+1803	Loại tìm kiếm
+1804	Tìm lệnh
+1805	Tìm khắp nơi
+1806	Enter mở kết quả đã chọn · dải loại thu hẹp kết quả · Esc đóng
+1807	Không có kết quả phù hợp
+1808	Tìm văn bản, lệnh, đề mục, tệp và thay đổi…
+1809	Kết quả tìm kiếm
+1810	Đang tìm…
+1811	Nhiều mốc trang của EPUB gốc cùng ứng với trang vật lý này; không xác định được một vị trí nguồn duy nhất.
+1812	Nguồn {0}: {1}. {2}
+1813	T.chiếu {0}
+1814	Tham chiếu chuẩn tại đây (độc lập với trang nguồn và trang in): {0}
+1815	{0} · đang xác định tr. EPUB
+1816	Không có vị trí EPUB · Mã không hợp lệ
+1817	Không rõ vị trí EPUB
+1818	Vị trí này thuộc bản xem trước Thiết kế hợp lệ gần nhất; bản nháp Mã của nó không hợp lệ.
+1819	Trang PDF vật lý đã chọn: {0} trên {1}; ở chế độ Thủ công, trang này có thể độc lập.
+1820	Không có mốc trang nào của EPUB gốc ứng với trang vật lý này.
+1821	Không có mốc trang in EPUB tại vị trí này.
+1822	Không có vị trí trong sách.
+1823	Mở một PDF đối chiếu.
+1824	Nhãn trang in của EPUB gốc: {0}; nguồn: {1}; dấu mốc: {2}
+1825	Nguồn gốc: {0}; đoạn văn/khối được hỗ trợ: {1}.
+1826	¶{0}
+1827	Không rõ đoạn văn
+1828	Tr. EPUB không rõ ràng
+1829	Chưa tải PDF
+1830	Tr. EPUB chưa ánh xạ
+1831	Trang PDF {0}/{1}
+1832	Số thứ tự trang PDF vật lý: {0} trên {1}. {2}
+1833	Không tra được vị trí: {0}
+1834	Không có vị trí
+1835	không rõ
+1836	Nhãn trang in EPUB: {0}; dấu mốc: {1}.
+1837	Đang đọc {0}
+1838	Chọn văn bản hoặc chuyển đến một đoạn văn được hỗ trợ.
+1839	Bản nháp nguồn không hợp lệ. Vị trí trang in không được suy đoán từ bản xem trước hợp lệ gần nhất.
+1840	Không còn tham chiếu ghi chú nào phía sau trong sách này.
+1841	Không còn tham chiếu ghi chú nào phía trước trong sách này.
+1842	Tham chiếu ghi chú {0} trên {1}
+1843	ghi chú của tham chiếu này không có trong sách
+1844	Ghi chú tiếp
+1845	Ghi chú trước
+1846	Hiện ghi chú
+1847	Mục lục sách
+1848	Sửa hoặc bỏ bản nháp nguồn không hợp lệ trước khi chuyển đến một đề mục. Dàn ý phản ánh bản xem trước hợp lệ gần nhất.
+1849	Đề mục này đã thay đổi hoặc không rõ ràng trong bản nháp hiện tại. Dàn ý sách đã được làm mới; hãy chọn lại đề mục hiện tại.
+1850	Thay đổi này không còn trong danh sách Thay đổi; hãy tìm lại.
+1851	Kết quả đó không còn nữa; hãy tìm lại.
+1852	Tìm kiếm không thành công: {0}
+1853	Tài liệu hiện tại · chọn nguồn là sách gốc/hiệu đính trước. Không thể tìm văn bản trong PDF.
+1854	Phiên bản chương trình này không có chức năng Tìm.
+1855	EPUB hiệu đính · {0}
+1856	{0}: {1}
+1857	Bản nháp nguồn không hợp lệ; không thể tìm trong văn bản hiển thị.
+1858	Tìm trong văn bản hiển thị cần có nội dung HTML/XHTML.
+1859	EPUB hiệu đính · mở một bản hiệu đính trước.
+1860	Không có lần thay thế nào để hoàn tác trong dạng xem này.
+1861	{0} · {1} · dòng {2}
+1862	sách đã tải
+1863	Cấu hình xác thực đang dùng không cho phép cấu trúc cước chú này.
+1864	Cấu hình xác thực đang dùng không cho phép các phần tử mà mục từ của chỉ mục cần có.
+1865	Để chèn cước chú, đặt một con trỏ duy nhất trong văn bản của đoạn văn, bên ngoài các liên kết có sẵn.
+1866	Bản hiệu đính hoặc các bản nháp đã thay đổi trong khi chuẩn bị cước chú. Thử lại với nguồn hiện tại.
+1867	Không có tham chiếu nào dẫn đến ghi chú này. Thêm một tham chiếu ghi chú hợp lệ trong Mã trước.
+1868	Chọn một tham chiếu ghi chú hợp lệ, phần nội dung cước chú hoặc liên kết quay lại tương ứng.
+1869	Liên kết cước chú phải dẫn đến một ID duy nhất trong tài nguyên XHTML của sách.
+1870	Nhập nhãn tham chiếu, văn bản cước chú và nhãn liên kết quay lại.
+1871	Bản hiệu đính không có tham chiếu ghi chú đánh số nào để đánh số lại.
+1872	Chọn thuật ngữ cần đưa vào chỉ mục.
+1873	Sách không có thuật ngữ chỉ mục nào được đánh dấu.
+1874	Chưa có PDF nào được gắn với bộ kết xuất.
+1875	Không thể cấp phát hình ảnh hiển thị PDF.
+1876	Không thể giải mã hình ảnh trang PDF.
+1877	Chọn một mốc trang in EPUB mà không di chuyển tài liệu nào. Đặt / cập nhật sẽ neo mốc đó vào trang PDF vật lý hiện tại.
+1878	Các điểm neo hiệu chuẩn PDF hiện có
+1879	Độ lệch dự phòng
+1880	Đưa PDF vào nhóm đồng bộ
+1881	Chưa tải PDF.
+1882	Chưa chọn trang nguồn
+1883	Bản xem trước chỉ đọc, không bắt buộc, của trang PDF vật lý hiện tại. Mở rộng để đối chiếu nhanh hoặc dùng chế độ 3 bên để có cả cột nguồn.
+1884	Mốc trang của EPUB gốc để hiệu chuẩn PDF
+1885	Nguồn PDF
+1886	Xem trước nguồn PDF
+1887	Trang PDF vật lý
+1888	Chọn một điểm neo hiện có để điều chỉnh hoặc gỡ bỏ. Việc chọn giữ nguyên mọi vị trí trong tài liệu.
+1889	Nhập tỷ lệ phần trăm của trang quét, tính từ góc trên bên trái. Đây là đối chiếu thủ công, không phải OCR hay bằng chứng rằng văn bản tương đương.
+1890	Vùng đối chiếu PDF
+1891	Khung đối chiếu · trang PDF {0}
+1892	Chiều cao
+1893	{0} (%)
+1894	{0} tính theo phần trăm hình ảnh PDF
+1895	Chiều rộng
+1896	X
+1897	Y
+1898	Đặt khung đối chiếu
+1899	Dùng một khung không rỗng nằm hoàn toàn trong trang.
+1900	Xóa khung đối chiếu
+1901	Xem PDF liên tục
+1902	Vừa trang PDF
+1903	Trang PDF tiếp
+1904	Chưa tải PDF
+1905	Mở PDF quét gốc để so sánh cả ba nguồn.
+1906	Trang PDF
+1907	Các trang PDF được hiện trong một cột liên tục.
+1908	Màu ban đêm (chỉ hiển thị)
+1909	/ {0}
+1910	Không thể kết xuất trang PDF {0}. Dùng Kết xuất lại trang PDF này để thử lại.\n{1}
+1911	PDF được hiện từng trang một.
+1912	Trang PDF trước
+1913	Đang kết xuất trang PDF {0}…
+1914	Thử lại trang
+1915	Đặt khung đối chiếu…
+1916	Phóng to PDF
+1917	Thu nhỏ PDF
+1918	Xóa xác minh PDF
+1919	Gỡ bỏ xác minh thủ công với trang PDF {0}.
+1920	Ghi lại rõ ràng rằng bạn đã tự so sánh thay đổi đã áp dụng này với trang quét đang hiện. Việc này không chấp nhận bản hiệu đính.
+1921	Vừa trang
+1922	Đã đặt khung đối chiếu PDF thủ công · chưa ghi xác minh duyệt nào
+1923	Đã ghi xác minh PDF thủ công cho thay đổi {0} · trang PDF vật lý {1}
+1924	Không có vùng đối chiếu kèm tọa độ.
+1925	Mở một PDF trước.
+1926	Màu ban đêm của PDF · chỉ hiển thị · PDF gốc không đổi
+1927	Đã khôi phục màu gốc của PDF · PDF gốc không đổi
+1928	Đã xóa xác minh PDF
+1929	 {0}.
+1930	Chưa tải PDF. Mở bản quét nguồn để đối chiếu ở chế độ chỉ đọc.
+1931	Bản xem trước PDF chỉ đọc · trang vật lý {0} trên {1}. {2}.
+1932	Không có khung đối chiếu.
+1933	Khung đối chiếu thủ công; chưa ghi xác minh duyệt nào.
+1934	{0} · trang PDF {1} trên {2} · {3}
+1935	Không có bản xem trước PDF.
+1936	Màu ban đêm (chỉ hiển thị; tắt để xem màu gốc của bản quét)
+1937	Màu gốc của bản quét
+1938	 Khung nét đứt đánh dấu nơi đọc được nhãn tham chiếu đang hiện.
+1939	Khung đối chiếu thủ công. Khung này không đánh dấu thay đổi nào là đã xác minh.
+1940	Không đọc được lớp văn bản của PDF; bản quét chỉ đồng bộ theo các mốc trang đã hiệu chuẩn.
+1941	Trang PDF {0}, chỉ đọc.
+1942	PDF đã thay đổi hoặc khung không hợp lệ. Chọn lại vùng đối chiếu.
+1943	Xác minh thay đổi đã chọn với PDF
+1944	{0} điểm neo đặt riêng. Chọn một hàng để điều chỉnh hoặc gỡ bỏ.
+1945	Độ lệch dự phòng cho nhãn EPUB dạng số
+1946	Mốc trang gốc bị thiếu hoặc không rõ ràng · {0}
+1947	Không có điểm neo đặt riêng. Nhãn dạng số dùng độ lệch dự phòng.
+1948	Không có mốc trang nguồn tại vị trí/thay đổi này. Chọn một mốc trang của EPUB gốc.
+1949	Kết xuất PDF không thành công: {0}
+1950	Theo vị trí hiện tại trong bản gốc / thay đổi đã chọn
+1951	Tr. EPUB {0} → PDF {1} · {2}{3}
+1952	 · mốc trang không rõ ràng
+1953	 · thiếu mốc trang
+1954	 · ngoài PDF
+1955	Gỡ bỏ hiệu chuẩn đặt riêng này; ánh xạ dự phòng có thể được dùng.
+1956	Gỡ bỏ mọi hiệu chuẩn đặt riêng; giữ độ lệch dự phòng dạng số.
+1957	Liên kết mốc trang EPUB đã chọn với trang PDF vật lý hiện tại.
+1958	Dựa trên tr. EPUB {0} · {1} → PDF {2}.
+1959	Điểm neo hiệu chuẩn trực tiếp.
+1960	→ cần hiệu chuẩn
+1961	Chênh lệch nhãn số so với điểm neo hiệu chuẩn.
+1962	Nhãn EPUB dạng số + độ lệch dự phòng {0:+0;-0;0}.
+1963	Tiếp nối thứ tự mốc trang từ điểm neo hiệu chuẩn; nhãn trang in không phải dạng số.
+1964	 · ngoài PDF đã tải
+1965	→ Trang PDF vật lý {0}
+1966	Không có ánh xạ hiệu lực nào rõ ràng.
+1967	Tr. EPUB {0} · {1}
+1968	Thiếu mốc trang · {0}
+1969	Trang PDF vật lý để hiệu chuẩn
+1970	PDF vượt quá giới hạn {0} MiB.
+1971	PDF không có trang nào đọc được.
+1972	Mở PDF
+1973	Đã thay PDF · đặt lại hiệu chuẩn cho bản quét mới
+1974	Đã gỡ bỏ PDF quét khỏi dự án; lưu để giữ thay đổi này.
+1975	Gỡ bỏ điểm neo
+1976	Bản quét cùng hiệu chuẩn trang, các khung và xác minh của nó sẽ rời khỏi dự án, và phần so sánh trở lại hai cuốn sách. Cả hai cuốn sách và tệp PDF trên đĩa không thay đổi.
+1977	Đặt lại điểm neo
+1978	Đặt / cập nhật điểm neo
+1979	Xác minh thay đổi đã chọn
+1980	Đợi ghi tệp xong trước khi thay PDF nguồn.
+1981	Áp dụng hoặc bỏ các bản nháp hiệu đính trước khi ghi xác minh PDF.
+1982	Hiệu chuẩn điểm neo trang PDF
+1983	Xóa khung đối chiếu PDF
+1984	Vừa chiều rộng PDF
+1985	Không có điểm neo đặt riêng nào để đặt lại.
+1986	Mở một PDF gốc trước.
+1987	Gỡ bỏ điểm neo trang PDF
+1988	Kết xuất lại trang PDF này
+1989	Đặt lại điểm neo trang PDF
+1990	Chọn một thay đổi đã áp dụng trước.
+1991	Trước tiên, chọn một mốc trang gốc hoặc một thay đổi đã biết trang nguồn.
+1992	Chọn một mốc trang gốc rõ ràng trước.
+1993	Đặt khung đối chiếu PDF
+1994	Hiện PDF gốc trong So sánh ba bên trước.
+1995	Hiện trang PDF vật lý đã xác định của thay đổi được chọn, hoặc hiệu chuẩn điểm neo trang của nó trước.
+1996	Chuyển PDF sang dạng xem một trang để đặt hoặc xóa khung đối chiếu.
+1997	Mốc trang này không có điểm neo đặt riêng.
+1998	Bật/tắt xác minh thủ công thay đổi đã chọn với PDF
+1999	Bật/tắt màu ban đêm của PDF (chỉ hiển thị)
+2000	Đợi trang PDF đã chọn kết xuất xong.
+2001	Gỡ bỏ PDF quét
+2002	Không thể chuyển giai đoạn “{0}” trong {1}; kiểm tra bộ chọn và vị trí của giai đoạn.
+2003	Một kế hoạch tự động hóa chứa tối đa {0} giai đoạn.
+2004	Giai đoạn “{0}” giới hạn ở “{1}”, vốn không phải tài liệu nội dung của sách.
+2005	Chọn một tệp .bpautomation cho kế hoạch tự động hóa.
+2006	Chọn một tệp .bprules cho các quy tắc.
+2007	Thay đổi kiểu {0} dựa trên thay đổi {1}, vốn chưa được chấp nhận.
+2008	Quy tắc “{0}” không có thao tác về kiểu.
+2009	Quy tắc “{0}” không có bộ chọn.
+2010	Quy tắc “{0}” có một thao tác trên “{1}” không chạy được: tên thuộc tính không hợp lệ, hoặc giá trị bị trống, không cân ngoặc, trỏ ra ngoài hay chứa mã thực thi.
+2011	Quy tắc “{0}” có một bộ chọn không đọc được: {1}
+2012	Quy tắc “{0}” chọn một phần tử giả, vốn không có thuộc tính style để thay đổi.
+2013	Tài liệu không phải XHTML đúng cú pháp, nên không phỏng đoán nào đọc được và tài liệu giữ nguyên như đã viết.
+2014	Dấu mốc {0} ngắn và cũng có thể là văn bản thường.
+2015	Dấu hoa thị cũng dùng để đánh dấu ghi chú và hoa văn trang trí.
+2016	Dấu mốc nằm giữa hai đoạn văn bản.
+2017	Các đoạn trống ngăn cách {0:P0} số đoạn văn liền kề trong tài liệu này.
+2018	Sau khối này là văn bản chính.
+2019	Khối này viết toàn chữ hoa.
+2020	{0} là tiền tố thường giữ gạch nối.
+2021	Đoạn trống nằm ở đầu hoặc cuối phần chứa nó.
+2022	Chưa có đề mục loại này nào được đánh dấu, nên dùng cấp {0}.
+2023	Khối tiếp theo bắt đầu bằng chữ số ({0}), vốn cũng có thể mở đầu một danh sách hoặc một câu mới.
+2024	Đoạn văn không hiện văn bản hay nội dung nào khác.
+2025	Khối này nêu tên một đề mục: {0}.
+2026	Các đề mục loại này đã dùng cấp {0} trong sách.
+2027	Khối này chỉ chứa số chương ({0}).
+2028	Dạng có gạch nối {0} xuất hiện ở nơi khác trong sách (số lần: {1}).
+2029	Dạng có gạch nối {0} không xuất hiện ở nơi nào khác trong sách.
+2030	Đoạn văn có ngắt dòng và có thể là thơ được căn bằng dấu cách.
+2031	Khối này tách biệt với văn bản phía trước.
+2032	Các từ {0} nằm giữa hai dấu đánh dấu chữ nghiêng dạng văn bản thuần.
+2033	Từ viết liền {0} xuất hiện ở nơi khác trong sách (số lần: {1}).
+2034	Từ viết liền {0} không xuất hiện ở nơi nào khác trong sách.
+2035	Dòng kết thúc bằng gạch nối trong {0}.
+2036	Khối đầu đạt {0:P0} độ dài khối trung vị; hệ số nối dòng là {1:P0}.
+2037	Khối tiếp theo nối tiếp câu ({0}).
+2038	Một chữ số Ả Rập đứng riêng cũng có thể là số trang mà OCR để sót trong văn bản.
+2039	Dấu mốc không nằm giữa hai đoạn văn bản.
+2040	Khối này đứng sau văn bản có câu chưa kết thúc.
+2041	Khối đầu kết thúc khi câu chưa trọn ({0}).
+2042	Đoạn trống nằm cạnh một đoạn trống khác.
+2043	Tài liệu thụt lề {1} đoạn văn thêm {0} theo cách này.
+2044	Sách đánh dấu {1} cụm từ bằng {0} theo cách này.
+2045	Đoạn văn chỉ chứa dấu ngắt cảnh {0}.
+2046	Khối đầu chỉ đạt {0:P0} độ dài khối trung vị, dưới hệ số nối dòng {1:P0}.
+2047	Chỉ đoạn này thụt lề {0}, có thể là căn chỉnh có chủ ý.
+2048	Chỉ cụm từ này được đánh dấu bằng {0}, có thể là một ký tự thật trong văn bản.
+2049	Đề mục cấp trên của nó nằm trong tài liệu khác, vốn có thể được đánh số riêng.
+2050	Đề mục cấp {0} nằm dưới đề mục cấp {1} và bỏ qua một cấp.
+2051	Một đoạn trống đơn lẻ giữa văn bản có thể đánh dấu ngắt cảnh.
+2052	Đoạn trống có định dạng riêng ({0}) và có thể là khoảng cách có chủ ý.
+2053	Đoạn văn bắt đầu bằng {0} ký tự khoảng trắng rộng bằng {1}.
+2054	Có quá ít khối để so sánh độ dài dòng.
+2055	Khối đầu kết thúc bằng dấu hai chấm, vốn cũng có thể mở đầu một khối mới.
+2056	Đặt {0} thành chữ nghiêng và bỏ dấu đánh dấu
+2057	Nối các đoạn văn bị OCR tách: {0}
+2058	Nối từ bị tách {0}
+2059	Giữ gạch nối trong {0} và nối chỗ tách
+2060	Đánh dấu {0} là đề mục cấp {1}
+2061	Các đề xuất phỏng đoán đã chấp nhận bị chồng lấn. Chạy lại phỏng đoán.
+2062	Gỡ bỏ một đoạn trống
+2063	Đổi {0} thành đề mục cấp {1}
+2064	Thay thụt lề gõ tay bằng thụt lề CSS {0}
+2065	Thay dấu ngắt cảnh {0}
+2066	Nội dung thay dấu ngắt cảnh có tối đa {0} ký tự và không có ký tự điều khiển.
+2067	Không thể ghi việc di chuyển: một tài liệu từ chối hoặc không có gì được di chuyển.
+2068	Thay đổi {0} sẽ làm mất “{1}”, nơi một liên kết trong {2} trỏ đến. Sửa liên kết trước hoặc không dùng thay đổi này.
+2069	Thay đổi {0} sửa một phần tử mà thay đổi {1} sửa trước; hãy chấp nhận cả thay đổi {1}.
+2070	Quy tắc “{0}” không có thao tác nào chạy được. Viết tên phần tử hoặc “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” hay “unset NAME”; tập lệnh, trình xử lý sự kiện, nội dung nhúng và tham chiếu ra ngoài bị từ chối.
+2071	Các thay đổi đã chấp nhận sẽ làm {0} sai cú pháp: {1}
+2072	Không đọc được tài nguyên điều hướng {0}. Sửa tài nguyên này trước khi áp dụng quy tắc HTML.
+2073	Biến đổi phần tử không thể thay đổi tài liệu điều hướng {0}.
+2074	Không thể chuẩn bị {0}: {1}
+2075	Không đọc được tệp kế hoạch tự động hóa.
+2076	Kế hoạch tự động hóa phải được lưu vào tệp khác với sách hoặc nguồn đang mở.
+2077	Tệp này không phải tệp quy tắc biến đổi của BookProof.
+2078	Tệp quy tắc biến đổi lớn hơn {0} ký tự.
+2079	Các quy tắc phải được lưu vào tệp khác với sách hoặc nguồn đang mở.
+2080	Thay đổi {0} đọc văn bản mà thay đổi {1} ghi. Chấp nhận cả thay đổi {1} hoặc không dùng thay đổi {0}.
+2081	Mỗi tài liệu cần đường dẫn riêng.
+2082	Mỗi quy tắc biến đổi cần ID riêng gồm tối đa {0} chữ cái, chữ số, gạch nối hoặc gạch dưới.
+2083	Không có quy tắc nào có ID {0}
+2084	Biểu thức chính quy của quy tắc “{0}” không hợp lệ gần ký tự {1}.
+2085	Quy tắc “{0}” chỉ áp dụng cho tài nguyên trong danh sách nhưng danh sách trống.
+2086	Quy tắc biến đổi cần có tên dài tối đa {0} ký tự.
+2087	Quy tắc “{0}” không có văn bản cần tìm.
+2088	Nội dung thay thế của quy tắc “{0}” chứa ký tự mà văn bản XHTML không chấp nhận.
+2089	Quy tắc “{0}” liệt kê {1}, vốn không thuộc các tài liệu nội dung XHTML mà quy tắc có thể thay đổi.
+2090	Quy tắc “{0}” phải áp dụng cho mọi tài liệu nội dung hoặc liệt kê các đường dẫn tài nguyên khác nhau.
+2091	Quy tắc “{0}” sẽ cắt đôi một ký tự Unicode trong {1}. Sửa mẫu để khớp trọn ký tự.
+2092	Mẫu và nội dung thay thế của quy tắc “{0}” mỗi thứ có tối đa {1} ký tự.
+2093	Quy tắc “{0}” chạy quá lâu trên {1} nên đã bị dừng. Đơn giản hóa biểu thức chính quy của quy tắc.
+2094	Quy tắc “{0}” khớp hơn {1} lần. Thu hẹp mẫu hoặc phạm vi.
+2095	Nội dung thay thế của quy tắc “{0}” dùng “{1}”, vốn không thể điền được. Dùng $1 hoặc ${{name}} cho một nhóm của mẫu, $0 cho toàn bộ kết quả khớp và $$ cho dấu đô la.
+2096	Tệp kế hoạch tự động hóa có phiên bản {0}, ứng dụng này không đọc được.
+2097	Phiên bản BookProof này không hỗ trợ quy tắc biến đổi “{0}”.
+2098	Không hỗ trợ tệp quy tắc biến đổi phiên bản {0}.
+2099	“{0}” không phải XHTML đúng cú pháp nên không được tìm. Dòng {1}, cột {2}: {3}
+2100	Biểu thức XPath “{0}” đã dừng trong “{1}”: biểu thức chạy lâu hơn {2} ms trong một tài liệu. Thu hẹp biểu thức trước khi đầu ra dùng nó.

@@ -1,0 +1,300 @@
+901	{0} adalah satu-satunya dokumen di spine.
+902	Dokumen paket tidak memiliki elemen {0}.
+903	Dokumen navigasi berubah sebelum daftar halaman diterapkan; buka daftar halaman lagi.
+904	Navigasi page-list tidak memiliki daftar berurutan untuk diedit.
+905	Dokumen navigasi berubah sebelum daftar isi diterapkan. Buka Daftar isi lagi.
+906	EPUB ini tidak memiliki dokumen navigasi EPUB 3 untuk diedit.
+907	Masukkan pengidentifikasi; EPUB memerlukannya.
+908	Masukkan judul; EPUB memerlukannya.
+909	“{0}” bukan ID XML yang valid.
+910	ID {0} dipakai oleh lebih dari satu item.
+911	{0} tidak dapat diterapkan: {1}
+912	“{0}” bukan jenis media.
+913	Hanya item XHTML yang dapat menjadi dokumen navigasi.
+914	Hanya satu item yang dapat menjadi dokumen navigasi.
+915	{0} tidak memiliki nilai tunggal untuk diedit; dibiarkan tidak berubah.
+916	{0} tidak boleh kosong; BookProof mempertahankan metadata yang ada, bukan menghapusnya.
+917	{0} berisi karakter yang tidak dapat dimuat XML.
+918	Hanya gambar PNG, JPEG, GIF, dan WebP serta font TrueType, OpenType, WOFF, dan WOFF2 yang dapat diganti; {0} adalah {1}.
+919	File {0} tidak memiliki elemen dengan ID “{1}”.
+920	File {0} tidak ada di buku.
+921	Manifes tidak mencantumkan file ini.
+922	Item spine {0} bukan dokumen XHTML yang dapat dibaca.
+923	Spine menyebut item “{0}”, yang tidak tercantum di manifes.
+924	Spine mencantumkan {0} lebih dari satu kali.
+925	Profil validasi yang aktif tidak mengizinkan metadata {0}.
+926	Paket berubah sebelum pengeditan manifes diterapkan; buka manifes lagi.
+927	Metadata paket berubah sebelum pengeditan diterapkan. Buka Metadata lagi.
+928	Dokumen paket tidak memiliki elemen metadata.
+929	Pengganti tidak boleh melebihi batas sumber daya 64 MiB.
+930	Penggantinya {0}, tetapi {1} adalah {2}. Pilih file dengan format yang sama agar referensi dan entri manifesnya tetap benar.
+931	Pengganti memiliki byte yang sama dengan {0}; tidak ada yang diubah.
+932	Pilih gambar PNG, JPEG, GIF, atau WebP atau font TrueType, OpenType, WOFF, atau WOFF2 sebagai pengganti.
+933	Revisi berubah sebelum {0} diganti. Pilih pengganti lagi.
+934	Tambah entri
+935	Tambah halaman
+936	Terapkan
+937	Terapkan manifes
+938	Terapkan metadata
+939	Terapkan daftar halaman
+940	Terapkan daftar isi
+941	Isi dipindahkan ke {0} beserta tautannya. Urungkan mengembalikannya.
+942	Gambar yang dipilih mendapat properti sampul EPUB; pemakaian lainnya dalam teks dan byte-nya tetap tidak berubah.
+943	Gambar sampul
+944	Buku tidak menyebutkan gambar sampul.
+945	Metadata buku
+946	Buat dari penanda halaman
+947	Label
+948	Entri {0}: {1}
+949	Target
+950	(tanpa label)
+951	{0}, tingkat {1}, {2}. {3}
+952	{0} · sebelum entri sebelumnya dalam urutan baca
+953	{0}
+954	{0} · spine {1}
+955	Sampul saat ini: {0}
+956	Judul
+957	Isi {0} ditambahkan ke akhir {1}, dan setiap tautan ke sana ikut disesuaikan. Urungkan memisahkannya lagi.
+958	Edit daftar isi
+959	Nama file
+960	Gunakan huruf, angka, tanda hubung, garis bawah, dan titik. File yang diganti nama tetap di foldernya dan mempertahankan ekstensinya, dan setiap tautan ke file itu diperbarui dalam langkah yang sama.
+961	Impor file gambar…
+962	Tambah indentasi
+963	Edit ID, jenis media, dan properti. ID yang diubah diganti di spine dan referensi paket lainnya; ganti nama sumber daya untuk mengubah href-nya.
+964	ID
+965	Jenis media
+966	Properti
+967	{0} item; {1} bermasalah.
+968	Gabungkan dokumen yang dipilih dengan dokumen berikutnya
+969	Gabungkan dengan dokumen berikutnya
+970	Penulis
+971	Nilai yang diubah ditulis ke paket sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Semua elemen, atribut, dan perincian metadata lainnya dipertahankan, dan tidak ada yang dihapus.
+972	Pengidentifikasi
+973	Dibiarkan tidak berubah: {0}
+974	Bahasa (BCP 47)
+975	Judul
+976	Pindahkan ke dokumen berikutnya
+977	Pindahkan ke dokumen sebelumnya
+978	Pindah ke bawah
+979	Pindah ke atas
+980	Pindahkan blok yang dipilih ke dokumen berikutnya
+981	Pindahkan blok yang dipilih ke dokumen sebelumnya
+982	Metadata lainnya
+983	Kurangi indentasi
+984	Setiap baris menyebut satu halaman cetak satu kali dan menautkannya ke penanda halamannya dalam urutan baca. Daftar isi dan urutan spine tidak diubah.
+985	Label halaman
+986	{0} halaman; {1} bermasalah.
+987	Tautan penanda halaman
+988	Hapus
+989	Hapus
+990	Sampul buku
+991	Buat daftar isi
+992	Manifes
+993	Daftar halaman
+994	Pisahkan sebelum blok ini
+995	Pisahkan {0} sebelum blok yang dipilih menjadi dokumen baru
+996	Blok dokumen
+997	tautan rusak: {0}
+998	Draf {0} memiliki kesalahan. Teks valid terakhirnya ditampilkan.
+999	Draf paket tidak dapat dibaca, sehingga struktur yang diterapkan ditampilkan: {0}
+1000	bahasa {0}
+1001	{0} di {1}
+1002	Tautan file
+1003	Masalah berikutnya
+1004	Pilih dokumen untuk melihat bloknya.
+1005	Buku tidak memiliki daftar isi.
+1006	Tidak ada tautan yang menghubungkan file ini dengan file lain.
+1007	di luar urutan baca linear
+1008	{0} dibuka.
+1009	Ikhtisar struktur
+1010	Daftar isi
+1011	Edit manifes
+1012	Revisi tidak memiliki simpul struktur.
+1013	Buka lokasi
+1014	File (manifes)
+1015	{0} — masalah: {1}
+1016	Urutan baca (spine)
+1017	{0}. {1}
+1018	Entri daftar isi: {0}; dokumen dalam urutan baca: {1}; file: {2}; masalah: {3}.
+1019	Struktur
+1020	{0} telah berubah sejak dibaca, jadi tidak ada yang dibuka.
+1021	Membaca struktur buku…
+1022	judul “{0}”
+1023	Dipakai oleh {0} ({1})
+1024	Memakai {0} ({1})
+1025	Daftar isi
+1026	Setiap entri menautkan ke dokumen spine atau salah satu judul di dalamnya. Entri boleh paling banyak satu tingkat lebih dalam daripada entri sebelumnya, dan entri yang mendahului entri sebelumnya dalam urutan baca ditandai. Hanya daftar toc yang ditulis ulang, sebagai satu langkah yang dapat dibatalkan dengan Urungkan.
+1027	Sertakan judul bagian
+1028	Entri diambil dari judul bagian sesuai urutan spine dan dibuka di editor daftar isi untuk ditinjau. Label entri yang ada dan entri manual yang valid dipertahankan; tidak ada yang ditulis sampai Anda menerapkannya.
+1029	Judul 1 sampai {0}
+1030	Gunakan sebagai sampul
+1031	›
+1032	{0} elemen lainnya
+1033	Pilih {0}
+1034	Terapkan atau buang draf dokumen navigasi sebelum mengedit daftar isi.
+1035	Sampul diatur ke {0}.
+1036	Revisi berubah saat memilih sampul; pilih lagi.
+1037	Sampul tidak dapat diubah.
+1038	Manifes diperbarui: {0} item berubah.
+1039	Manifes tidak dapat diubah.
+1040	Manifes tidak berubah.
+1041	Metadata
+1042	Metadata diubah. Urungkan membatalkan perubahan, dan Simpan menyimpannya di proyek.
+1043	Metadata tidak dapat diubah: {0}
+1044	Metadata tidak berubah.
+1045	Buka revisi EPUB yang memiliki dokumen navigasi untuk mengedit daftar isinya.
+1046	Daftar halaman diterapkan dengan {0} halaman.
+1047	Daftar halaman tidak dapat diubah.
+1048	Daftar halaman tidak berubah.
+1049	Daftar isi diubah. Urungkan membatalkan perubahan, dan Simpan menyimpannya di proyek.
+1050	Daftar isi tidak dapat diubah: {0}
+1051	Daftar isi tidak berubah.
+1052	{0} Judul tanpa ID yang dilewati: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte yang diterapkan\n\n{6}
+1054	Hanya gambar PNG, JPEG, GIF, dan WebP serta font TrueType, OpenType, WOFF, dan WOFF2 yang dapat diganti.
+1055	Sumber daya asli hanya baca.
+1056	Ganti {0}
+1057	Ganti mempertahankan jalur, referensi, dan entri manifes ini; Urungkan memulihkan byte sebelumnya.
+1058	Tidak dapat mengganti sumber daya: {0}
+1059	{0} · {1} · metadata sumber daya di Inspektur
+1060	{0} diganti dengan {1:N0} byte; jalur, referensi, dan entri manifesnya tidak berubah. Urungkan memulihkan byte sebelumnya.
+1061	Pilih gambar atau font revisi di Buku untuk menggantinya.
+1062	Tambah dokumen
+1063	Temukan referensi
+1064	Majukan dalam urutan baca
+1065	Mundurkan dalam urutan baca
+1066	Hapus file
+1067	Ganti nama file
+1068	{0} ditambahkan. Urungkan menghapusnya lagi.
+1069	{0} dipindahkan dalam urutan baca. Urungkan mengembalikannya.
+1070	Operasi file tidak diterapkan: {0}
+1071	{0} dihapus beserta entri manifesnya. Urungkan memulihkannya.
+1072	Nama {0} diganti menjadi {1} beserta setiap tautan ke sana. Urungkan memulihkan nama lama.
+1073	Dokumen baru
+1074	Pisahkan {0} di posisi kursor menjadi dokumen baru
+1075	{0} dipisahkan; sisanya berlanjut di {1}, sesudahnya dalam urutan baca, dan tautan ke ID yang dipindahkan ikut disesuaikan.
+1076	Sumber atau kursor berubah saat dokumen baru sedang diberi nama; tidak ada yang dipisahkan.
+1077	Ganti gambar atau font yang dipilih
+1078	Buka revisi EPUB untuk mengedit metadata paketnya.
+1079	Terapkan atau buang draf dokumen paket sebelum mengedit metadata.
+1080	Edit metadata buku
+1081	Tambah dokumen setelah dokumen yang dipilih
+1082	Ganti nama file yang dipilih
+1083	Hapus file yang dipilih
+1084	Majukan dokumen yang dipilih
+1085	Mundurkan dokumen yang dipilih
+1086	Buka revisi EPUB untuk menambah, mengganti nama, menghapus, atau mengubah urutan filenya.
+1087	Pilih file revisi di Buku dahulu.
+1088	Hentian bagian
+1089	Temukan referensi ke file yang dipilih
+1090	Temuan menyebutkan apa yang kurang dan di mana; tidak ada deskripsi yang dibuat-buat. Kontras diperiksa untuk warna yang dinyatakan buku; teks tanpa warna dianggap hitam, halaman dianggap putih. Periksa sendiri teks di atas gambar dan teks berwarna tembus pandang.
+1091	Audit aksesibilitas: {0} kesalahan, {1} peringatan.
+1092	Judul berulang pada tingkat yang sama
+1093	Judul kosong
+1094	{0} · {1} · {2} · {3}
+1095	Gambar tanpa teks alternatif
+1096	Tautan tanpa teks
+1097	Teks dengan kontras terlalu rendah
+1098	Paket tidak menyatakan bahasa buku
+1099	Dokumen tidak menyatakan bahasa
+1100	Judul melompati satu tingkat
+1101	SVG tanpa judul atau label
+1102	Tabel tanpa sel header
+1103	Semua kategori
+1104	Semua tingkat keparahan
+1105	Izinkan atribut gaya sebaris
+1106	Izinkan kelas gaya buatan yang terverifikasi
+1107	Atribut
+1108	Kelas
+1109	Properti CSS
+1110	Elemen
+1111	Metadata
+1112	Properti metadata
+1113	Terapkan profil
+1114	Blokir ekspor selama validasi melaporkan kesalahan
+1115	Revisi yang diterapkan
+1116	Revisi yang diterapkan + audit semantik teks asli
+1117	Detail
+1118	Analisis draf gagal. {0}
+1119	Pratinjau draf · {0} perubahan · {1} kesalahan · {2} peringatan
+1120	Pratinjau draf · {0} kesalahan · {1} peringatan
+1121	Kesalahan
+1122	Kesalahan
+1123	Filter masalah validasi menurut kategori
+1124	Filter masalah validasi menurut keparahan
+1125	Terkini
+1126	Usang
+1127	Kategori
+1128	Keparahan
+1129	Status
+1130	 · Pemeriksaan internal BookProof · EPUBCheck tidak dijalankan
+1131	Tidak ada temuan aksesibilitas di XHTML buku.
+1132	Belum ada revisi yang divalidasi.
+1133	Belum ada revisi yang divalidasi
+1134	Buka revisi untuk memvalidasinya.
+1135	Buka sumber masalah yang dipilih
+1136	Buka sumber
+1137	“{0}” di {1} mengandung spasi kosong; tulis satu nama per baris.
+1138	Revisi belum divalidasi.
+1139	Audit aksesibilitas
+1140	Cari masalah
+1141	Filter tabel menurut teks temuan, aturan, keparahan, kategori, status, atau lokasi sumber.
+1142	Saran
+1143	Saran
+1144	{0}. Aktifkan untuk memvalidasi isi yang diterapkan dan membuka Validasi. Draf tertunda dipertahankan dan tidak disertakan dalam pemeriksaan ini.
+1145	{0} · temuan untuk seluruh buku
+1146	{0} · versi proyek {1} · {2} kesalahan · {3} peringatan
+1147	{0} kesalahan · {1} peringatan
+1148	Draf tidak divalidasi · pemeriksaan terakhir atas isi yang diterapkan: {0}
+1149	Draf belum divalidasi
+1150	Validasi gagal
+1151	Validasi gagal · hasil tidak tersedia · {0}
+1152	Validasi gagal · hasil tidak tersedia
+1153	CSS
+1154	Tautan dan ID
+1155	Markup
+1156	Catatan
+1157	Audit teks asli
+1158	Lainnya
+1159	Paket
+1160	Halaman
+1161	 · Draf tidak divalidasi ({0} tertunda, {1} tidak valid)
+1162	Validasi: tidak ada revisi
+1163	Validasi tertunda
+1164	 · Draf tidak divalidasi ({0} tertunda)
+1165	{0} kesalahan · {1} peringatan · {2} saran
+1166	Masalah validasi
+1167	Kesalahan, peringatan, dan saran dari isi yang diterapkan. Tekan Enter atau klik dua kali untuk membuka sumber yang diperiksa. Draf tertunda dipertahankan.
+1168	Profil validasi
+1169	Validasi dan Ekspor memeriksa revisi terhadap profil ini. Perubahan yang diterapkan dicatat di proyek ini dan disimpan bersamanya; satu nama per baris.
+1170	Aturan: {0}
+1171	Validasi usang
+1172	 · Hasil usang; jalankan Validasi
+1173	Hasil usang · jalankan Validasi
+1174	Izinkan kelas dari lembar gaya bernama dan lembar gaya pemformatan langsung buatan BookProof yang tidak diubah. Deklarasinya harus memakai properti CSS yang diizinkan profil ini. Awalan kelas saja tidak cukup untuk diizinkan.
+1175	Peringatan
+1176	Peringatan
+1177	Buku berubah setelah audit; jalankan lagi.
+1178	Tidak dapat membuka masalah validasi: {0}
+1179	Ini temuan untuk seluruh buku tanpa satu lokasi sumber. Tinjau aturan dan detailnya.
+1180	Masalah validasi sudah usang; jalankan Validasi dan pilih temuan terkini.
+1181	Sumber validasi berubah; jalankan Validasi sebelum membuka lokasi temuan ini.
+1182	Tidak ada snapshot validasi yang tersedia. Jalankan Validasi dahulu.
+1183	 · draf dikecualikan
+1184	 · hasil usang atas isi yang diterapkan ditandai
+1185	Laporan validasi diekspor sebagai HTML
+1186	Laporan validasi JSON diekspor · {0} · versi proyek yang direkam {1}{2}{3}
+1187	Sumber atau hasil validasi berubah saat memilih tujuan. Ekspor laporan lagi.
+1188	Laporan validasi diekspor sebagai teks
+1189	{0} {1}. Tidak ada file yang ditulis.
+1190	{0} {1}. Tidak ada file yang ditulis; semua draf tetap tertunda.
+1191	{0} Tinjau masalah validasi seluruh buku yang dipilih. Tidak ada file yang ditulis.
+1192	Draf berubah saat kesalahannya dibuka. Coba lagi Simpan atau Ekspor dengan sumber saat ini.
+1193	Ekspor laporan validasi HTML
+1194	Ekspor laporan validasi teks
+1195	Ekspor snapshot validasi yang direkam sebagai JSON; cakupan, versi, lokasi, status usang, dan draf yang dikecualikan dicantumkan secara eksplisit. Ini tidak menerapkan draf atau menyimpan proyek.
+1196	Ekspor laporan gagal: {0} Coba lagi bila sudah siap.
+1197	Ekspor laporan validasi JSON
+1198	Pilih tujuan JSON, HTML, atau teks untuk laporan validasi.
+1199	Laporan harus memakai jalur yang berbeda dari file asli, revisi, PDF, atau input proyek.
+1200	Keparahan|Aturan|Lokasi|Pesan|Detail

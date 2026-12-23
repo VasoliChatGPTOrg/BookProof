@@ -1,0 +1,300 @@
+1201	Temuan validasi
+1202	Draf belum divalidasi yang dikecualikan dari laporan
+1203	Tidak ada temuan validasi.
+1204	Divalidasi pada {0:u} · Versi proyek yang diperiksa {1} · Diekspor dari versi {2}
+1205	Hasil validasi atas isi yang diterapkan sudah usang.
+1206	Kesalahan: {0} · Peringatan: {1}
+1207	Laporan validasi BookProof
+1208	Validasi EPUB
+1209	Edit profil validasi…
+1210	Buka masalah validasi sebelumnya dalam daftar
+1211	Buka masalah validasi berikutnya dalam daftar
+1212	Tidak ada masalah validasi dalam daftar. Jalankan Validasi atau pilih keparahan atau kategori lain.
+1213	Tidak ada temuan aksesibilitas dalam daftar. Jalankan audit aksesibilitas atau ubah filter.
+1214	Daftar masalah validasi dengan semua tingkat keparahan
+1215	Daftar kesalahan validasi saja
+1216	Daftar peringatan validasi saja
+1217	Daftar saran validasi saja
+1218	Jalankan EPUBCheck
+1219	EPUBCheck tidak disertakan dalam build ini. Pemeriksaan internal BookProof bukan EPUBCheck dan tidak pernah melaporkan hasilnya; jalankan EPUBCheck secara terpisah sebelum menerbitkan.
+1220	Batalkan validasi yang sedang berjalan
+1221	Tidak ada validasi yang sedang berjalan.
+1222	Terapkan pemformatan sebaris yang disalin
+1223	Tebal
+1224	Tema buku
+1225	Hapus pemformatan sebaris langsung
+1226	Salin pemformatan sebaris
+1227	Salin dahulu pemformatan sebaris dari kursor teks atau pilihan.
+1228	Buat gaya bernama
+1229	Hapus gaya
+1230	Sisipkan spasi tanpa putus
+1231	Sisipkan tanda hubung lunak opsional
+1232	Miring
+1233	Ubah gaya bernama
+1234	Spasi tanpa putus disisipkan di draf.
+1235	Optimalkan gaya
+1236	Ubah kapitalisasi
+1237	Tanda pisah
+1238	Varian tanda pisah…
+1239	huruf kecil
+1240	Pasangan tanda kutip…
+1241	Kapital awal kalimat
+1242	Karakter khusus
+1243	Subskrip
+1244	Superskrip
+1245	HURUF BESAR
+1246	Pilih paragraf revisi yang dapat diedit dahulu.
+1247	Pilih teks yang akan diformat dahulu.
+1248	Tanda hubung lunak opsional disisipkan di draf.
+1249	Coret
+1250	Koreksi tipografi
+1251	Garis bawah
+1252	Perbarui gaya dari pilihan
+1253	Terapkan gaya: {0}
+1254	Terapkan optimalisasi
+1255	Terapkan properti: {0}
+1256	Terapkan ke paragraf yang dipilih
+1257	Terapkan koreksi yang ditinjau
+1258	Ikat kata yang ditentukan dengan kata berikutnya memakai spasi tanpa putus
+1259	Bidang kosong mewarisi nilai dari buku. Deklarasi sebaris yang ada dan aturan !important dapat mengalahkan gaya bernama.
+1260	Nama desain
+1261	Burgundi
+1262	Tinta klasik
+1263	Hutan
+1264	Monokrom
+1265	Samudra
+1266	Kantor
+1267	Batu pasir
+1268	Batu sabak
+1269	Buku atau drafnya berubah saat dialog gaya terbuka. Buka lagi dialog untuk meninjau gaya saat ini.
+1270	Telusuri tema…
+1271	Ubah…
+1272	{0}   {1} ({2})
+1273	Font diterapkan pada teks yang dipilih di revisi.
+1274	Font tidak dapat diterapkan: {0}
+1275	Karakter disisipkan
+1276	Gaya karakter
+1277	Pilih warna: {0}
+1278	Pilih keluarga font
+1279	Ciutkan galeri
+1280	Hitam
+1281	Biru tua
+1282	Hijau tua
+1283	Merah tua
+1284	Abu-abu
+1285	Pemformatan sebaris yang disalin diterapkan pada teks draf yang dipilih.
+1286	Buat gaya
+1287	Buat desain buku
+1288	Buat gaya dari pilihan
+1289	Tanda pisah em
+1290	Tanda pisah en
+1291	Tanda pisah angka
+1292	Garis horizontal
+1293	Tanda hubung
+1294	Tanda hubung-minus
+1295	Tanda minus
+1296	Tanda hubung tanpa putus
+1297	Tanda hubung lunak
+1298	Dekorasi
+1299	Kurangi {0}
+1300	Hapus {0}
+1301	Pemformatan langsung diterapkan pada paragraf yang dipilih.
+1302	{0} paragraf dipilih. Hanya properti yang dicentang yang berubah. Properti yang tidak dicentang dan gaya bernama bersama mempertahankan nilainya. Masukkan panjang CSS dengan satuan bila diperlukan.
+1303	Pilihan paragraf atau sumbernya berubah saat dialog terbuka. Buka lagi pemformatan paragraf untuk pilihan saat ini.
+1304	Duplikatkan {0}…
+1305	Tanda pisah em (—)
+1306	Tanda pisah en (–)
+1307	Tanda kutip lengkung Inggris
+1308	Gaya yang ada mempertahankan tag semantiknya. Buat gaya baru untuk memilih tag yang berbeda.
+1309	Keluarga font
+1310	Ukuran (em, pt, px, %)
+1311	Arahkan penunjuk untuk pratinjau · Klik untuk menerapkan
+1312	Guillemet
+1313	Judul
+1314	Sorotan
+1315	Biru
+1316	Hijau
+1317	Tanpa sorotan
+1318	Merah muda
+1319	Kuning
+1320	{0}\n\nID: {1}\nKelas: {2}
+1321	Tambah {0}
+1322	Pemformatan sebaris langsung dihapus di draf aktif.
+1323	Pemformatan sebaris disalin. Pilih teks tujuan, lalu pilih Terapkan pemformatan sebaris yang disalin.
+1324	Pemformatan sebaris diperbarui di draf bersama. Urungkan tersedia; terapkan draf untuk memasukkannya ke revisi.
+1325	 · elemen {0}
+1326	Masukkan titik kode Unicode yang dapat disimpan XHTML.
+1327	[tak terlihat]
+1328	Gabungkan baris yang kemungkinan terputus oleh OCR
+1329	Pertahankan tag yang ada
+1330	Indentasi kiri
+1331	Spasi baris paragraf yang dipilih diubah · Urungkan memulihkannya
+1332	Ganda
+1333	Tunggal
+1334	Tanda kutip bawah/atas
+1335	Kelola gaya
+1336	Campuran
+1337	{0} — campuran: {1}
+1338	Ubah {0}…
+1339	Ubah gaya
+1340	Gaya bernama yang tidak terpakai dihapus. Urungkan tersedia.
+1341	{0} diperbarui dari pilihan. Pemformatan lokal yang independen dipertahankan. Urungkan tersedia.
+1342	 · tanpa kelas bernama
+1343	Tidak ada paragraf yang dipilih.
+1344	Buku tidak memiliki gaya pengguna yang tidak terpakai.
+1345	Kata yang diikat, dipisahkan koma
+1346	NFC · Susun karakter
+1347	NFD · Urai karakter
+1348	Normalkan diakritik yang terurai (NFC)
+1349	Sertakan spasi tanpa putus
+1350	Pertahankan spasi tanpa putus
+1351	Substitusi literal opsional, satu per baris: lama => baru. Aturan dijalankan berurutan dan mencocokkan kapitalisasi secara persis. Normalisasi diakritik tidak pernah menebak tanda aksen yang hilang.
+1352	Substitusi OCR literal
+1353	Sesudah
+1354	Optimalisasi gaya diterapkan pada {0} file. Urungkan tersedia.
+1355	Sebelum
+1356	Pembersihan konservatif
+1357	Konsolidasikan pemformatan buatan
+1358	Seluruh EPUB
+1359	Lihat pratinjau pembersihan gaya buatan dalam cakupan yang dipilih. Gaya penulis, semantik, dan teks dipertahankan. Kasus yang tidak pasti dilewati. Mode refaktor mengusulkan gaya bernama dan selalu meminta persetujuan.
+1360	Mode optimalisasi
+1361	Menyiapkan pratinjau optimalisasi gaya…
+1362	Tinjau perubahan sumber persis yang diusulkan. Batal membiarkan revisi tidak berubah. Terapkan memasukkan semuanya sekaligus; Urungkan memulihkan revisi sebelumnya.
+1363	Saran refaktor
+1364	Pilih pola paragraf yang berulang dan setujui nama gaya barunya. Pratinjau menampilkan CSS bersama dan perubahan XHTML yang persis. CSS yang diimpor tetap utuh. Penerapannya membuat satu transaksi yang dapat dibatalkan.
+1365	Cakupan
+1366	Nama gaya yang disetujui
+1367	Properti dihapus: {0} · Span dihapus: {1} · Span digabungkan: {2} · Aturan tak terpakai dihapus: {3} · Pola dikonsolidasikan: {4} · Dilewati: {5}
+1368	Paragraf yang dipilih kini memulai halaman baru di pembaca berhalaman; Urungkan menghapus hentian ini.
+1369	Paragraf yang dipilih diratakan dengan kelas CSS yang dapat dipakai ulang · Urungkan memulihkannya
+1370	Perubahan paragraf tidak dapat diterapkan: {0}
+1371	Gaya paragraf diterapkan · CSS dapat dipakai ulang · Urungkan tersedia
+1372	Gaya paragraf
+1373	Tag paragraf
+1374	Tag paragraf yang dipilih diubah · Urungkan memulihkannya
+1375	Menyiapkan pratinjau koreksi…
+1376	Pratinjau koreksi
+1377	Diwarisi dari {0}: {1}
+1378	Ditetapkan pada elemen ini sendiri (atribut style): {0}. Nilai ini mengalahkan gaya elemen.
+1379	Ditetapkan oleh {0} di {1}, baris {2}: {3}
+1380	{0} … {1}   {2}
+1381	Tanda kutip disisipkan.
+1382	Konvensi tanda kutip
+1383	Ganda Inggris
+1384	Tunggal Inggris
+1385	Guillemet
+1386	Bawah-atas (Eropa Tengah)
+1387	Bawah-atas (Serbia, Jerman)
+1388	Guillemet terbalik
+1389	Guillemet tunggal
+1390	Ganda lurus
+1391	Tunggal lurus
+1392	Gunakan konvensi bahasa
+1393	Hapus tanda hubung opsional
+1394	Hapus tanda hubung lunak opsional
+1395	Hapus
+1396	Ganti nama desain
+1397	Desain mempertahankan identitas, gaya, dan status penerapannya; palet warna buku tidak diubah.
+1398	Ganti nama desain “{0}”
+1399	Ganti nama {0}
+1400	Ganti nama
+1401	Nama baru hanya mengubah cara BookProof menampilkan gaya. Selektornya {0} dan setiap referensi ke sana di dalam buku tetap tidak berubah.
+1402	Ganti tanda kutip lurus
+1403	Desain buku
+1404	Desain buku
+1405	Buat gaya dari pilihan
+1406	Default
+1407	Ekspor pustaka gaya
+1408	Impor pustaka gaya
+1409	Gabungkan gaya yang mirip
+1410	Gaya lainnya
+1411	Desain buku lainnya
+1412	Merah
+1413	Hapus gaya yang tak terpakai
+1414	Ganti gaya
+1415	Indentasi kanan
+1416	Simpan desain saat ini sebagai tema…
+1417	Simpan gaya
+1418	Gaya disimpan: {0} · {1} · CSS dapat dipakai ulang
+1419	Pilih paragraf di Desain atau letakkan kursor Kode di dalam paragraf.
+1420	Pilih paragraf di sumber aktif dahulu.
+1421	{0} · paragraf {1}{2}{3}
+1422	{0} · {1} paragraf dipilih
+1423	Teks yang dipilih
+1424	[tanda hubung lunak]
+1425	Spasi sesudah
+1426	Spasi sebelum
+1427	Gaya {0} dengan selektor {1} dibuat; terapkan dari galeri.
+1428	{0} properti dideklarasikan gaya ini. Diwarisi dari buku: {1}.
+1429	Gaya baru {0} bermula dari {1}. Centang properti lokal yang harus ditetapkannya; paragraf yang dipilih dan gaya lainnya tetap tidak berubah.
+1430	Varian {0}
+1431	Impor
+1432	Tambah
+1433	{0} — bentrok dengan {1}
+1434	Tambah sebagai salinan
+1435	Setiap definisi divalidasi sebelum ada yang berubah. Definisi yang bentrok awalnya diatur sebagai salinan dengan kelas baru sehingga gaya yang ada tetap; Ganti mempertahankan kelas yang ada dan referensinya. Impor ini satu langkah Urungkan.
+1436	Ganti definisi yang ada
+1437	Lewati
+1438	Kemunculan {0}
+1439	Kelas
+1440	Efek pada pemakaian pertama
+1441	Buku tidak memiliki kelas.
+1442	Temukan kemunculan…
+1443	Buka pemakaian pertama
+1444	Setiap kelas dalam buku: asalnya, aturan yang menyebutnya, seberapa sering dipakai, dan efeknya pada pemakaian pertama.
+1445	Ubah definisi…
+1446	Tidak ada lembar gaya buku yang mendefinisikan kelas ini.
+1447	Katalog gaya tidak memiliki gaya untuk kelas ini, sehingga kelas diedit di lembar gayanya.
+1448	Tidak ada elemen yang memakai kelas ini, jadi tidak ada efek untuk ditampilkan.
+1449	Buka aturan
+1450	{0} dibuka dari inventaris kelas.
+1451	{0} memiliki kesalahan atau telah berubah sejak kelas dibaca, jadi tidak ada yang dibuka.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Membaca kelas dalam buku…
+1454	{0} · pemakaian: {1} · dokumen: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · di dalam {3}
+1457	Aturan yang menyebut kelas ini
+1458	Ekspor
+1459	Definisi yang dicentang ditulis beserta selektor, satuan, dan nilai CSS-nya ke pustaka berversi yang dapat diimpor buku lain. Buku tidak berubah.
+1460	{0} definisi gaya diekspor ke {1}.
+1461	Gabungkan
+1462	Gaya yang menetapkan tag yang sama dengan properti yang sama sudah dicentang di awal. Judul, kutipan, dan peran lain tetap terpisah kecuali Anda mencentangnya.
+1463	Gaya yang digabungkan ke dalamnya
+1464	{0} referensi berpindah ke gaya yang dipertahankan; {1} definisi keluar dari katalog.
+1465	Gaya yang dipertahankan
+1466	Nama
+1467	Belum dipakai di buku ini.
+1468	CSS buku
+1469	Gaya bawaan
+1470	Pemformatan langsung
+1471	Gaya bernama
+1472	Tidak didefinisikan
+1473	{0} ¶
+1474	Pratinjau gaya
+1475	Nama gaya diganti menjadi {0}; selektornya {1} tidak berubah.
+1476	{0} referensi {1} diganti dengan {2}; Urungkan memulihkannya.
+1477	Ganti
+1478	Dokumen saat ini ({0})
+1479	Hanya kelas gaya yang dipilih yang berubah pada setiap elemen yang cocok. Kelas lain, gaya sebaris, dan penyesuaian lokal dipertahankan, dan penggantian ini satu langkah Urungkan.
+1480	Elemen yang cocok
+1481	Dipertahankan: {0} · paragraf {1} · <{2}> {3} (gaya pengganti memerlukan tag lain)
+1482	Ganti gaya
+1483	{0} referensi akan diganti; {1} dipertahankan.
+1484	Dengan gaya
+1485	{0} (gaya saat ini memakai {1})
+1486	Perbarui gaya bersama {0} ({1}) dari {2} paragraf yang dipilih. Gaya ini dipakai oleh {3} elemen di seluruh buku. Hanya properti lokal yang dicentang yang dipindahkan ke gaya; bidang campuran memerlukan nilai eksplisit. Penyesuaian lokal yang independen dipertahankan. Batal membiarkan buku tidak berubah.
+1487	Buku berubah saat penggunaan gaya terbuka; buka Penggunaan gaya lagi.
+1488	{0} dipakai oleh {1} paragraf
+1489	Menghitung setiap elemen buku yang diterapkan yang memakai kelas setiap gaya, termasuk pemakaian sebaris dan elemen dengan beberapa kelas. Paragraf tanpa kelas gaya memakai gaya default tagnya.
+1490	Gaya ini tidak dipakai di buku.
+1491	{0} — {1} pemakaian
+1492	Pemakaian gaya di {0}, paragraf {1}, dibuka.
+1493	{0} · paragraf {1} · <{2}> {3}
+1494	Dipakai oleh {0} elemen di buku ini; menyimpan akan mengubah semuanya.
+1495	{0} definisi gaya diimpor dari {1}; Urungkan menghapusnya.
+1496	{0} gaya digabungkan ke {1}; {2} referensi dipindahkan, dan Urungkan memulihkannya.
+1497	Penilaian selera\nGaya bernama menjaga buku Anda tetap konsisten.
+1498	{0} → {1} · {2}
+1499	Perubahan dijalankan hanya setelah Pratinjau dan Terapkan. Pilih bahasa untuk tanda kutip, pengikatan kata, dan aturan OCR; teks yang ditandai dengan bahasa lain tetap utuh. Teks tanpa penanda bahasa memakai bahasa yang dipilih. Bahasa Inggris, Serbia, Jerman, dan Prancis memiliki konvensi tanda kutip default. Kode, referensi, dan markup dilindungi.
+1500	Tag bahasa

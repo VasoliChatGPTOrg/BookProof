@@ -1,0 +1,300 @@
+2401	Giữ liền với đoạn sau
+2402	Chiều cao dòng khi in
+2403	Đường dẫn lề
+2404	Lề
+2405	Đánh dấu liên kết PDF
+2406	Ghi đè siêu dữ liệu
+2407	Trang siêu dữ liệu
+2408	Trang in tiếp
+2409	Chuẩn hóa văn bản sách
+2410	Hướng giấy
+2411	Quy tắc ngắt trang
+2412	Đánh số trang
+2413	Độ lệch trang
+2414	Khoảng trang
+2415	Thiết lập trang nâng cao
+2416	Khổ giấy
+2417	Cài đặt đoạn văn khi in
+2418	Định dạng PDF
+2419	Tùy chọn PDF
+2420	Kiểm tra trước in
+2421	Trang in trước
+2422	Hiệu chuẩn máy in
+2423	Cấu hình in
+2424	Nhân đôi cấu hình in
+2425	Xuất cấu hình in
+2426	Cấu hình in mới
+2427	Lưu cấu hình in
+2428	Chuẩn hóa dấu câu
+2429	Đặt lại tùy chọn chuyển đổi
+2430	Mẫu đầu trang và chân trang
+2431	Ngắt chương và phần
+2432	Hướng tờ giấy
+2433	Cài đặt tờ giấy
+2434	Khổ tờ giấy
+2435	Giữ kiểu của nguồn
+2436	Khoảng cách sau khi in
+2437	Khoảng cách trước khi in
+2438	Phát hiện mục lục
+2439	Vị trí mục lục
+2440	Chuyển tự
+2441	Nối dòng bị ngắt
+2442	Trang đối diện
+2443	Trang logic
+2444	Nhiều trang
+2445	Xem trước tờ
+2446	Một trang
+2447	Kiểm soát dòng lẻ đầu và cuối trang
+2448	Sau: Bản hiệu đính
+2449	Trước: {0}
+2450	{0} trên {1} trang khác nhau
+2451	Không có trong bản in này
+2452	không trang nào khác nhau
+2453	các trang đang hiện khác nhau
+2454	các trang đang hiện giống nhau
+2455	{0}, khác nhau
+2456	Bìa nhúng · {0}
+2457	Xem trước bìa thay thế
+2458	{0} × {1} px, {2}
+2459	Thêm quy tắc
+2460	Cạnh
+2461	So sánh thay đổi
+2462	Mục lục
+2463	Bìa
+2464	CSS
+2465	Bỏ gạch nối
+2466	Chương
+2467	Đề mục
+2468	Thụt lề
+2469	Phông chữ
+2470	Tùy chọn phông
+2471	Cỡ
+2472	Chân trang
+2473	Đầu trang
+2474	Phỏng đoán
+2475	Bật
+2476	HTML
+2477	Gạch nối từ
+2478	Trình kiểm tra
+2479	Giữ liền sau
+2480	Chiều cao dòng
+2481	Siêu dữ liệu
+2482	Ngắt
+2483	Độ lệch
+2484	Khổ
+2485	Dấu câu
+2486	Mẫu
+2487	Phần
+2488	Hướng
+2489	Kiểu nguồn
+2490	Văn bản
+2491	Phát hiện
+2492	Vị trí
+2493	Chuyển tự
+2494	Nối dòng
+2495	Sách · gọn
+2496	Sách · rộng rãi
+2497	Không lề
+2498	Dưới
+2499	Chia chín cổ điển
+2500	Tùy chỉnh
+2501	Lề tùy chỉnh…
+2502	Lề tùy chỉnh rộng tối đa {0:0.###} {1}. Chọn một mẫu đặt sẵn khác để chỉnh sửa các cạnh của nó.
+2503	Trên {0:0.###} · phải {1:0.###} · dưới {2:0.###} · trái {3:0.###} {4}
+2504	{0:0.###} {1} ở mọi cạnh
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Trên {0}/{4} · ngoài {1}/{4} · dưới {2}/{4} · trong {3}/{4} của trang
+2507	Trên {0:0.###} · ngoài {1:0.###} · dưới {2:0.###} · trong {3:0.###} {4}
+2508	Trong
+2509	Trái
+2510	{0} · {1}
+2511	{0} mm
+2512	Đối xứng trên trang đối diện
+2513	Sách đối xứng
+2514	Vừa phải
+2515	Hẹp
+2516	Bình thường
+2517	Trên / phải hoặc ngoài / dưới / trái hoặc trong. Đây là các quy ước có tên, không phải tiêu chuẩn giấy: sáu mẫu đầu là của bộ sưu tập lề trong Word.
+2518	Office 2003
+2519	Ngoài
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} của trang
+2521	Lề đặt sẵn
+2522	Phải
+2523	Luận văn · đóng gáy
+2524	Trên
+2525	Rộng
+2526	Đối xứng
+2527	Đã xuất sang {1}: trang {0}.
+2528	Đã xuất sang {1}: tờ {0}.
+2529	PDF chưa được ghi: {0}
+2530	Chặn đầu ra: {0}
+2531	Khối của sách đã thay đổi cho bản in: {0} (văn bản {1}, cấu trúc {2}, kiểu {3}).
+2532	Không có gì cản trở bản in này.
+2533	Phát hiện khi kiểm tra trước in
+2534	Bản in của bản hiệu đính này với cấu hình hiện tại chứa những gì, và những gì không thể in đúng như sách và cấu hình đã nêu. Không có gì bị thay đổi.
+2535	Kèm văn bản của sách trong dữ liệu chẩn đoán
+2536	Ghi chú: {0}
+2537	Xuất PDF sẽ ghi các trang của sách.
+2538	Xuất PDF sẽ ghi các mặt tờ đã bình trang.
+2539	Trang được ghi: {0} ({1} trên {2}).
+2540	Lưu dữ liệu chẩn đoán…
+2541	Lưu báo cáo…
+2542	Tờ được ghi: {0} ({1} trên {2}).
+2543	Cấu hình {0}: {1} trang trên {2} tờ ({3} mặt tờ).
+2544	Kiểm tra trước in
+2545	Cảnh báo: {0}
+2546	Cỡ thật chỉ đúng khi màn hình báo đúng mật độ điểm ảnh của nó.
+2547	mặt sau
+2548	Bố cục có phát hiện: {0}.
+2549	Tờ gấp cần cả hai mặt, nhưng cấu hình chỉ in một mặt.
+2550	mặt trước
+2551	Bản in không có trang nào.
+2552	Lề máy in không chừa lại vùng in được nào trên tờ giấy.
+2553	Lề máy in, độ lệch máy in và dấu xén không còn chỗ cho các trang trên tờ giấy này. Chọn tờ lớn hơn hoặc lề nhỏ hơn.
+2554	Các lề không chừa lại vùng nào cho văn bản.
+2555	Độ lệch máy in đẩy các trang và phần tràn lề vào lề máy in của tờ giấy: tính cả độ lệch, các trang cần {0} × {1} mm, nhưng vùng in được là {2} × {3} mm. Giảm độ lệch hoặc lề máy in, hoặc đặt các trang vừa với tờ; ở cỡ thật không có gì được co giãn.
+2556	Trang {0} trên {1}
+2557	Một trang cùng phần tràn lề vượt ra ngoài vùng in được của tờ giấy.
+2558	Tờ giấy không chứa được các trang này ở cỡ của chúng: các trang trên một mặt cần {0} × {1} mm cùng phần tràn lề, nhưng vùng in được của tờ là {2} × {3} mm. Chọn tờ lớn hơn, ít trang hơn trên mỗi mặt, lề máy in nhỏ hơn hoặc ít tràn lề hơn, hoặc đặt các trang vừa với tờ; ở cỡ thật không có gì được co giãn.
+2559	Đang chuẩn bị bản xem trước in…
+2560	{0} %
+2561	Không thể hiện các mặt tờ: các trang trên một mặt cần {0} × {1} mm cùng phần tràn lề, nhưng tờ giấy in được {2} × {3} mm.
+2562	Tờ {0} trên {1}, {2}
+2563	Không thể tạo tay sách {0} trang từ các tờ gấp trọn vẹn, mỗi tờ bốn trang. Chọn một bội số của bốn.
+2564	Văn bản lấn vào mép mà máy in không in được nếu các trang được in trên giấy đúng khổ trang. Chọn lề rộng hơn hoặc tờ lớn hơn.
+2565	Độ dịch lẻ/chẵn đẩy vùng văn bản ra ngoài mép trang.
+2566	Các trang của bản in
+2567	Bản xem trước một phần · Đang chuẩn bị toàn bộ sách…
+2568	{0}, không có trong đầu ra
+2569	đang cập nhật…
+2570	đầu ra: trang {0}
+2571	đầu ra: tờ {0}
+2572	đầu ra: trang này
+2573	đầu ra: tờ này
+2574	Cấu hình sách
+2575	Nhập siêu dữ liệu từ tệp OPF…
+2576	Đã nhập siêu dữ liệu in từ {0}: {1}.
+2577	Bản in không dùng được giá trị của: {0}.
+2578	Căn chỉnh
+2579	Điền văn bản thay thế còn thiếu từ siêu dữ liệu hình ảnh
+2580	Độ lệch ngang mặt sau
+2581	Hiệu chuẩn máy in cho mặt sau: in một tờ thử, đo xem mặt sau lệch bao nhiêu so với mặt trước rồi nhập khoảng cách ngược lại. Giá trị dương dịch sang phải và xuống dưới theo chiều in mặt sau.
+2582	Độ lệch dọc mặt sau
+2583	Cạnh đóng gáy
+2584	Chèn dòng trống giữa các đoạn văn
+2585	Chiều cao dòng trống
+2586	Gỡ bỏ đoạn trống thừa
+2587	Tràn lề
+2588	Chèn ngắt trước (XPath)
+2589	Duyệt tìm…
+2590	Chọn tệp cho {0}
+2591	Dấu phân cách chương
+2592	Phát hiện chương (XPath)
+2593	Khoảng cách cột
+2594	Cột
+2595	Trong bản in: một dòng trống cao {0} em giữa các đoạn văn
+2596	Trong bản in: chiều cao dòng của chính sách, {0} × cỡ chữ
+2597	Trong bản in: các dòng cách nhau đúng {0} pt
+2598	Trong bản in: chiều cao dòng {0} × cỡ chữ, được nâng lên mức tối thiểu
+2599	Trong bản in: không có khoảng cách giữa các đoạn văn
+2600	Trong bản in: chiều cao dòng {0} × cỡ chữ
+2601	Khai báo viết gọn của sách vẫn giữ màu vì bản in không tách chúng: {0}
+2602	Chiều cao dòng của sách không được so với mức tối thiểu vì không tính theo cỡ chữ: {0}
+2603	Chiều cao dòng trong quy tắc và kiểu của sách được nâng lên mức tối thiểu: {0}; sách giữ nguyên
+2604	Trong bản in: khoảng cách trước và sau mỗi đoạn văn
+2605	Thuộc tính style của sách mà bản in lược bỏ: {0}; sách giữ nguyên
+2606	Không dùng trong bản in khi {0} đang bật
+2607	Số bản
+2608	Giữ tỷ lệ khung hình của bìa
+2609	Đặt hình ảnh thay thế vừa vùng văn bản mà giữ tỷ lệ; khi tắt, hình ảnh lấp đầy vùng này. Trang bìa của chính sách được in theo kiểu của sách.
+2610	Hình ảnh bìa thay thế
+2611	Tệp PNG, JPEG, GIF hoặc WebP trên máy tính này, chỉ dùng cho bản in: cấu hình giữ đường dẫn, còn hình ảnh không được sao chép vào dự án hay EPUB. Bìa sách trong không gian làm việc Xuất bản thay đổi bìa của chính sách.
+2612	Bìa
+2613	Độ trồi mỗi tờ
+2614	Dấu xén và dấu gấp
+2615	Đánh dấu liên kết trong bản xem trước
+2616	Giữ các giai đoạn chuyển đổi trung gian
+2617	PDF không nén
+2618	Sửa gạch nối cuối dòng do OCR
+2619	Nối các từ bị gạch nối tách ở cuối dòng.
+2620	Phát hiện đề mục chưa định dạng
+2621	Dùng lề @page của tài liệu
+2622	Lề @page của chính sách được ưu tiên; lề của cấu hình là dự phòng.
+2623	In hai mặt
+2624	Nhúng mọi phông chữ được tham chiếu
+2625	Nhúng họ phông chữ chỉ định
+2626	Việc nhúng tùy thuộc vào giấy phép của phông chữ.
+2627	Bảng mã ký tự của nguồn
+2628	Dùng khi nhập nguồn; văn bản của EPUB đang mở không bao giờ được giải mã lại.
+2629	Thay thụt lề bằng thực thể bằng CSS
+2630	Chiều cao dòng chính xác (0 = tự động)
+2631	Mở rộng CSS viết gọn trong đầu ra trung gian
+2632	CSS bổ sung (chỉ để in)
+2633	Chỉ áp dụng cho đầu ra in; biểu định kiểu của sách không thay đổi.
+2634	Gỡ bỏ lề giả lặp lại
+2635	Họ phông chung mặc định
+2636	Lọc màu
+2637	Lọc float
+2638	Lọc khai báo phông chữ
+2639	Lọc lề
+2640	Lọc padding
+2641	Phông chữ thân bài
+2642	Chữ ghép của phông chữ
+2643	Chân trang đặt sẵn
+2644	Khoảng cách chân trang
+2645	Mẫu chân trang
+2646	Đánh số cước chú
+2647	Cước chú
+2648	Đề mục ghi chú
+2649	Độ lệch ngang mặt trước
+2650	Hiệu chuẩn máy in: dịch mặt trước của mỗi tờ khi in để bù cho vị trí máy in đặt nó. Giá trị dương dịch sang phải và xuống dưới.
+2651	Độ lệch dọc mặt trước
+2652	Số La Mã cho phần đầu sách
+2653	Số trang theo chiều ngang
+2654	Dùng cho kiểu bình lưới nhiều trang: số trang nằm cạnh nhau trên mỗi mặt tờ.
+2655	Số trang theo chiều dọc
+2656	Dùng cho kiểu bình lưới nhiều trang: số hàng trang trên mỗi mặt tờ.
+2657	Lề gáy đóng sách
+2658	Vị trí lề gáy
+2659	Ở phía trên thêm lề gáy vào lề trên của mọi trang, dành cho sách hoặc tập giấy đóng ở cạnh trên.
+2660	Lề cứng của máy in
+2661	Đầu trang đặt sẵn
+2662	Khoảng cách đầu trang
+2663	Mẫu đầu trang
+2664	Bật xử lý phỏng đoán
+2665	Gạch nối từ theo ngôn ngữ
+2666	Bình trang
+2667	Thụt lề dòng đầu
+2668	Đề mục chỉ mục
+2669	Đề mục của chỉ mục in khi sách không có phần chỉ mục riêng và chỉ mục đứng sau tài liệu cuối. Chỉ mục trong phần có sẵn của sách giữ đề mục của phần đó. Nếu chưa đặt, đề mục là từ chỉ mục trong ngôn ngữ đầu ra. Để trống thì không in đề mục.
+2670	{0} từ CSS của sách
+2671	mặc định {0}
+2672	{0} từ thiết bị đầu ra
+2673	Cấu hình thiết bị đầu vào
+2674	Cách hiểu các đơn vị phụ thuộc thiết bị của nguồn.
+2675	Nhận biết mẫu chữ nghiêng
+2676	Giữ chữ ghép Unicode
+2677	Giữ đề mục liền với đoạn sau
+2678	Giữ đoạn văn không bị tách
+2679	Giãn dòng
+2680	Tuyến tính hóa bảng bố cục
+2681	Bảng dữ liệu không bao giờ bị dàn phẳng nếu bạn không chọn rõ.
+2682	Ngắt từ dài
+2683	Lề đặt sẵn
+2684	Mẫu đặt sẵn là quy ước, không phải tiêu chuẩn giấy. Chỉnh sửa một cạnh sẽ chuyển lề thành tùy chỉnh. Lề gáy được thêm vào cạnh trong, hoặc cạnh trên nếu vị trí lề gáy chỉ định như vậy.
+2685	Ghi đè tác giả
+2686	Để trống thì kế thừa siêu dữ liệu của sách.
+2687	Ghi đè tên sắp xếp tác giả
+2688	Để trống thì kế thừa siêu dữ liệu của sách.
+2689	Ghi đè mô tả
+2690	Để trống thì kế thừa siêu dữ liệu của sách.
+2691	Ghi đè ISBN
+2692	Để trống thì kế thừa siêu dữ liệu của sách.
+2693	Ghi đè ngôn ngữ
+2694	Để trống thì kế thừa siêu dữ liệu của sách. Nêu ngôn ngữ của PDF và của trang tên sách được tạo; văn bản của sách được dàn trang và gạch nối theo ngôn ngữ của chính nó.
+2695	Chèn trang siêu dữ liệu
+2696	Ghi đè nhà sản xuất
+2697	Để trống thì kế thừa siêu dữ liệu của sách.
+2698	Ghi đè ngày xuất bản
+2699	Để trống thì kế thừa siêu dữ liệu của sách. Ngày dạng 2026-05-01, 2026-05 hoặc 2026, được PDF ghi làm ngày tạo.
+2700	Ghi đè nhà xuất bản

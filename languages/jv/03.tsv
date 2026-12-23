@@ -1,0 +1,300 @@
+601	Mung diwaca · Sumber ora valid
+602	{0} — ing buku iki
+603	{0} — kulawarga CSS umum
+604	{0} — ora dipasang
+605	Mung sumber buku sing aktif. Piksel tampilan ngatur geometri wacan, dudu label kaca cetak utawa CSS sing diekspor.
+606	Trapake tampilan
+607	Font buku
+608	Tipografi EPUB
+609	Margin ngisor
+610	Tengah
+611	Kode ing ndhuwur Desain
+612	Preferensi Kode lan Pisah
+613	Kode ing jejere Desain
+614	Ukuran font kode
+615	Ukuran font kode · sumber daya aktif
+616	Skala kode (%) · dipingake zoom dokumen
+617	Persen skala kode
+618	Werna CSS (#RRGGBB)
+619	Preferensi tampilan dokumen
+620	Saben margin paling akeh 30% saka ukuran kertase.
+621	Aktifake lempitan XML/CSS
+622	Manut CSS buku
+623	Font
+624	Soroti tag XML / kurung CSS sing cocok
+625	Kolom inden · Tab / Shift+Tab ngedit draf
+626	Rata kiwa-tengen
+627	Monospace
+628	Pamriksan netral
+629	Peta baris opsional kanggo sumber daya iki. Klik utawa gunakake tombol panah kanggo navigasi baris sumber tanpa ngowahi teks.
+630	Dhuwure kertas
+631	Jembare kertas
+632	Tipografi
+633	Font wacan
+634	Margin wacan
+635	Monospace
+636	Pamaca milih ukuran, jarak lan jembare teks tanpa ngowahi siji bita wae ing buku.
+637	1 Cathetan sikil dicetak luwih cilik tinimbang teks isi.
+638	Paragraf kapindho nuduhake jarak antarane paragraf lan carane baris pedhot ing jembar lan perataan sing dipilih.
+639	Ukurane sawijining kaca
+640	Sans-serif
+641	Sepia
+642	Serif
+643	Setelan wacan
+644	Zoom wacan (%)
+645	Paske kertas karo jembare panel
+646	Mode mili mbungkus teks ing njero panel. Jembar kertas tetep ngidini nggulung mendatar. Kode lan PDF tetep nganggo tata letake dhewe.
+647	Reset kertas lan zoom
+648	Gaya wacan
+649	Sans
+650	Serif
+651	Tampilake garis pandu inden
+652	Tampilake ringkesan sumber
+653	Tampilake ringkesan sumber (peta baris)
+654	Tata letak pisah
+655	Tata letak pisah · sumber buku aktif
+656	Margin ndhuwur
+657	Jembar teks maksimal (px)
+658	Gunakake font, zoom lan jembar kolom sing padha ing loro panel Desain. Margin titik-titik nandhani isi tanpa pasangan. Jarak njajarake cocok sabanjure sing bisa dipercaya. Gaya buku lan PDF tetep nganggo setelane dhewe.
+659	Ukuran font (pt)
+660	Setelan tipografi seragam
+661	Satuan
+662	Gunakake spasi kanggo inden
+663	Piksel tampilan
+664	Preferensi tampilan {0}
+665	Bungkus baris sumber
+666	Zoom
+667	Pilihan iki kudu tetep ing siji sumber daya XHTML.
+668	Nggambar aktif: gambaren ing ngendi wae ing kaca ing Desain. Pilih piranti iki maneh kanggo milih teks kaya biasane.
+669	Pambusak aktif: klik coretan ing Desain utawa seret ngliwati sawetara coretan kanggo mbusak wutuh. Pilih pambusak maneh kanggo mandheg.
+670	Nggambar mati; penunjuk milih teks.
+671	Ora ana coretan tinta ing kene sing bisa dibusak.
+672	Siji coretan tinta ditambahake; buku ora owah.
+673	Siji coretan tinta dibusak.
+674	Tutup tampilan kapindho
+675	Tampilan kapindho ditutup.
+676	{0} ditampilake ing tampilan kapindho saka draf sing padha.
+677	Ora ana dokumen sing dipisah.
+678	Tampilan kapindho
+679	Kode
+680	Desain
+681	Tampilan kapindho: {0}
+682	Tampilan kapindho: {0} {1}, draf padha
+683	Pilih dokumen buku sing dibukak kanggo dipisah.
+684	Ngemot pratinjau…
+685	Pratinjau {0}
+686	Owahan sing dipilih ditemokake · mung panel aktif
+687	Owahan sing dipilih ditemokake · grup kakunci
+688	Draf revisi dijaga; Trapake/buwang sadurunge nemokake owahan sing wis ditetepake
+689	{0}: ora ana jangkar teks sing katon
+690	PDF: ora ana jangkar kaca sing ketemu kanggo owahan iki
+691	{0}: pilihan terus ngluwihi rentang sumber iki
+692	Salin teks sing dipilih
+693	Dokumen owah ing tampilan liya; bukak maneh paragraf iki sadurunge ngedit.
+694	{0} · Pratinjau nampilake XHTML valid pungkasan. Dandani kesalahan sumber kanggo nerusake ngedit ing Desain.
+695	Asli mung diwaca · {0}. Pilih teks kanggo disalin nganggo {1} utawa menu konteks. Isi buku ora bisa diedit ing kene.
+696	Pilih paragraf
+697	Dokumen aktif.
+698	{0} · {1}
+699	Tutup {0}
+700	Tutup dokumen
+701	Tutup dokumen {0} {1}
+702	Nutup dokumen dibatalake.
+703	Nutup dokumen gagal: {0}
+704	Tutup liyane
+705	{0} ditutup · sumber daya EPUB dijaga
+706	Ngambang
+707	Draf ora valid, durung ditrapake. Dandani sumber sadurunge Trapake, Simpen utawa Ekspor.
+708	Gedhekake editor
+709	Pindhah tab mangiwa
+710	Pindhah tab manengen
+711	{0} dipindhah menyang tab {1} · draf dijaga
+712	Disematake.
+713	Mung diwaca. Pilih lan salin teks.
+714	Tuduhake ing Sumber daya
+715	Pisah mangisor
+716	Pisah manengen
+717	{0} disematake ing wiwitan tab
+718	{0} ora disematake maneh
+719	Dokumen owah nalika pitakon nutup isih dibukak. Nutup dibatalake.
+720	Proyek ora disimpen kabeh. Dokumen tetep dibukak.
+721	Draf durung ditrapake. Trapake nganyari buku; Simpen uga nyimpen proyek.
+722	Copot sematan tab
+723	Entenana operasi dokumen utawa file saiki.
+724	Bisa diedit. Ora ana draf sing durung ditrapake.
+725	Desain nampilake XHTML valid pungkasan · Kode ora valid: {0}
+726	Draf sing ora valid dijaga. Desain ora bisa ngganti draf iku; dandani Kode utawa buwang draf kanthi sengaja.
+727	Nganyari pratinjau Desain…
+728	 · HTML tambahan · ing sanjabane spine
+729	 · Wates bab
+730	Pilih dokumen
+731	EPUB SAIKI
+732	EPUB saiki
+733	Ora ana dokumen sing dibukak. Pilih sumber daya saka Buku.
+734	Ora ana {0} sing dimuat
+735	Bukak {0}
+736	EPUB ASLI
+737	OCR ASLI
+738	asli
+739	Wates sumber daya {0}: {1}
+740	revisi
+741	 · Dokumen sumber
+742	Tampilan aktif.
+743	 (aktif)
+744	Tampilake sumber daya saiki minangka kode sumber.
+745	Pratinjau buku nganggo tipografi lan werna sing didhukung. Bukak Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
+746	 Pilih sumber daya HTML dhisik.
+747	Tampilake Kode lan Desain sing kagandheng kanggo HTML saiki.
+748	Tampilan {0}{1}
+749	{0}{1} Ganti tampilan tetep njaga draf.{2}
+750	{0}: sumber HTML ora kasedhiya ({1})
+751	{0}: wates teks cocok sing paling cedhak
+752	{0}: draf Kode sing ora valid dijaga
+753	Pindhah menyang Desain utawa Pisah kanggo nampilake wates blok.
+754	Tutup tab dokumen saiki
+755	Preferensi tampilan Kode lan Pisah dianyari
+756	Tampilan kode: HTML XML CSS
+757	Bandhingake maca buku wutuh ngliwati wates file XHTML. Pindhah menyang Edit kanggo mung ndeleng sumber daya HTML saiki.
+758	Tata letak nyambung
+759	File HTML saiki
+760	Tampilan Desain · pratinjau XHTML
+761	Pindhah menyang Desain utawa Pisah kanggo nampilake format langsung.
+762	Kertas lan zoom dokumen direset
+763	Preferensi tampilan dokumen dianyari · isi EPUB ora owah
+764	Tampilan kabeh EPUB
+765	Tandha format
+766	Tandha format didhelikake; isi buku ora owah.
+767	Tandha format ditampilake; isi buku ora owah.
+768	Pindhah tab dokumen saiki mangiwa
+769	Pindhah tab dokumen saiki manengen
+770	Pindhah tab mung ing antarane posisi sing ora disematake.
+771	Tab dokumen sabanjure
+772	Tandha beda OCR nampilake bandhingan; pindhah menyang Bandhingake.
+773	Pindhah menyang Desain utawa Pisah kanggo nampilake tandha beda OCR.
+774	Bukak dokumen liya kanggo ganti tab.
+775	Dhelikake pamedhot kaca
+776	Pamedhot kaca minangka garis lurus
+777	Pamedhot kaca minangka garis zigzag
+778	Kaca
+779	Kaca kasedhiya ing tampilan Desain utawa Pisah. Kode nggunakake baris sumber sing nyambung.
+780	Sematake tab
+781	Tab dokumen sadurunge
+782	Reset kertas lan zoom dokumen
+783	Pilih sumber buku dhisik.
+784	Pilih sumber daya buku awujud teks dhisik.
+785	Pilih sumber EPUB kanggo ngowahi editor utawa tampilan dokumene. PDF duwe kontrol kaca dhewe.
+786	Pilih dokumen buku HTML/XHTML dhisik.
+787	Pilih sumber buku HTML/XHTML dhisik.
+788	Pilih dokumen buku sing dibukak kanggo ditutup.
+789	Pilih dokumen buku sing dibukak kanggo diurutake maneh.
+790	Bungkus tembung
+791	Tampilan pisah: Kode lan Desain
+792	Garisan kasedhiya ing Desain utawa Pisah.
+793	Aktifake/pateni garisan dokumen
+794	Gunakake Desain utawa Pisah ing sumber buku.
+795	Spasi kosong
+796	Spasi kosong didhelikake; isi buku ora owah.
+797	Spasi kosong ditampilake; isi buku ora owah.
+798	Data buku pratinjau ora ana.
+799	──── {0} · Wates bab ────
+800	{0} ditampilake ing jendhelane dhewe.
+801	{0} wis bali ing panel dokumen.
+802	{0} ditampilake ing jendhelane dhewe. Balekake bakal nggawa mrene maneh.
+803	Ora ana dokumen ing jendhelane dhewe.
+804	Balekake
+805	Seret menyang tab dokumen kanggo mbalekake dokumen menyang panel
+806	Pilih dokumen buku sing dibukak kanggo diambangake.
+807	{0} · {1}{2} · lokasi dipilih
+808	Elemen iki ora duwe blok Desain sing katon. Gunakake Kode kanggo mriksa sumbere.
+809	Aktifake/pateni gulungan Kode lan Desain sing kagandheng
+810	Gulungan Kode lan Desain kagandheng kanggo sumber iki
+811	Gulungan Kode lan Desain mlaku dhewe-dhewe kanggo sumber iki
+812	Gunakake Pisah ing sumber buku kanggo nggandheng tampilan Kode lan Desain.
+813	Kode
+814	Desain
+815	Ora ana dokumen sing dipilih
+816	Pisah
+817	Pilih teks ing Kode utawa Desain kanggo nyalin utawa ngethok.
+818	Bukak paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
+819	Teks sing dipilih dikethok menyang papan klip.
+820	Teks sing dipilih disalin menyang papan klip.
+821	Papan klip
+822	Isi
+823	Ngarep
+824	Tetenger kaca
+825	Tempel teks biasa
+826	Tempel mirunggan…
+827	Kuas format
+828	Kurangi inden
+829	Tambah inden
+830	Sadurunge…
+831	Sawise…
+832	Jarak paragraf
+833	Properti blok
+834	Anyari saka pilihan
+835	Gaya aktif
+836	Galeri gaya
+837	Owahi
+838	Goleki panggunaan
+839	Definisi
+840	Gabung sing mirip
+841	Ganti
+842	Copot sing nganggur
+843	Panggunaan gaya
+844	Optimalisasi
+845	Pustaka
+846	Galeri tema buku
+847	Trapake tema
+848	Properti tema
+849	Definisi tema
+850	Impor tema
+851	Ekspor tema
+852	Sisipake tabel…
+853	Saka papan klip
+854	Unicode…
+855	Simbol
+856	Sisipake tetenger
+857	Tambah otomatis
+858	Gunakake kaca PDF…
+859	Link
+860	Tindakan gaya
+861	Inventaris kelas
+862	{0} wis ana ing buku iki.
+863	Dokumen anyar mbutuhake ekstensi .xhtml.
+864	NCX kudu ngemot peta navigasi sadurunge bab daptar pustaka bisa digandheng saka kono.
+865	Sampul kudu gambar JPEG, PNG, GIF, WebP utawa SVG ing buku iki.
+866	Ketik judhul kanggo dokumen anyar.
+867	Ketik jeneng file tanpa folder, nganggo aksara, angka, tandha hubung, garis ngisor lan titik.
+868	Ketik label kaca cetak.
+869	Ketik label kanggo entri.
+870	Pilih dokumen utawa fragmen sing dituju link entri iki.
+871	Tetepake ekstensi {0} supaya jinis file ora owah.
+872	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+873	Bukak EPUB revisi kanggo ngedit metadata pakete.
+874	Nambah daptar kaca mbutuhake dokumen navigasi lan buku sing durung duwe nomer kaca.
+875	Kaca {0} ora bisa ditrapake: {1}
+876	Kaca {0} kadhaptar luwih saka sepisan.
+877	#{0} ing {1} dudu tetenger kaca.
+878	{0} dadi target luwih saka siji kaca.
+879	Pamedhot bagean dipasang ing antarane blok tingkat paling ndhuwur ing body, utawa ing wiwitan utawa pungkasane, lan kudu ana isi ing loro sisihe.
+880	Selehake kursor ing paragraf, irah-irahan utawa blok liya, utawa pilih sawetara, kanggo mindhah menyang dokumen liya.
+881	Entri {0} ({1}): {2}
+882	Entri iki luwih saka siji tingkat luwih jero tinimbang entri sadurunge.
+883	{1} ora duwe elemen kanthi ID {0}.
+884	{0}: “{1}” ora duwe ID kanggo digandheng
+885	{0} dudu dokumen konten.
+886	{0} ora ana ing spine, mula pamaca ora bisa nggayuh miturut urutan maca.
+887	{0} ora bisa dipindhah luwih adoh ing spine.
+888	{0} duwe overlay media sing macakake isine, mula isine ora bisa dipindhah menyang dokumen tanpa overlay iku.
+889	{0} ora duwe body sing bisa ngemot isi.
+890	{0} ora ana ing spine.
+891	{0} iku dokumen pisanan ing urutan maca.
+892	{0} iku dokumen pungkasan ing urutan maca.
+893	{0} ora nggunakake {1}, sing dibutuhake isi {2} supaya tetep katon lan lumaku padha. Tambahna dhisik ing kana.
+894	{0} kudu nyisakake paling ora siji blok. Gabung dokumen kanggo mindhah kabeh.
+895	Ater-ater {0} duwe teges liya ing {1}, mula isi iki ora bisa dipindhah mrana.
+896	{0} kalebu wadhah EPUB lan ora bisa diganti jenenge utawa dicopot.
+897	{0} isih dirujuk (cacahe: {1}), contone saka {2}. Owahi utawa copot dhisik referensi iku.
+898	File buku owah sadurunge operasi ditrapake. Coba maneh.
+899	{0} iku dokumen navigasi, sing dibutuhake buku EPUB 3.
+900	Dokumen navigasi ora duwe nav toc sing ngemot daptar entri.

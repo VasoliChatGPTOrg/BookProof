@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Perubahan terlihat berikutnya ({0})
+3903	Tidak ada perubahan terpilih
+3904	Tertunda
+3905	Perubahan terlihat sebelumnya ({0})
+3906	Menyalin teks asli ke dalam revisi (Asli → Revisi); teks asli tidak pernah berubah.
+3907	Pulihkan teks asli
+3908	Ditinjau
+3909	Kaitkan pengguliran Kode dan Desain
+3910	Kaitkan area tampilan di dalam sumber ini. Mengubah preferensi ini mempertahankan kedua posisi.
+3911	Sinkron
+3912	{0} · {1}. {2}
+3913	Sinkronkan sekarang menyelaraskan dari panel aktif. Panel yang dikecualikan tetap independen.
+3914	Terkunci
+3915	Manual
+3916	Sinkronkan sekarang
+3917	Selaraskan sumber terpilih dari panel aktif.
+3918	Opsi sinkronisasi
+3919	A=A
+3920	{0} perubahan · pemrosesan lokal
+3921	Perubahan terpilih tidak lagi memiliki jangkar unik dalam teks asli. Pilih perubahan yang masih berlaku.
+3922	Navigasi dalam sumber terpilih mengikuti secara otomatis.
+3923	Posisi tetap independen sampai Sinkronkan sekarang dijalankan.
+3924	Sinkron {0} · {1}
+3925	Grup sinkronisasi: {0} · panel yang dikecualikan tetap independen
+3926	Panel yang disinkronkan meluncur halus ke bagian teks di panel pemandu.
+3927	Panel yang disinkronkan langsung menampilkan bagian teks di panel pemandu.
+3928	{0} / {1} ditinjau
+3929	Pilih tujuan .json untuk laporan tinjauan perbandingan.
+3930	Laporan tinjauan perbandingan harus memakai jalur yang berbeda dari buku asli, revisi, PDF, atau proyek masukan.
+3931	Perbandingan berubah saat tujuan dipilih; ekspor lagi laporan tinjauan.
+3932	Laporan tinjauan diekspor: {0} perbedaan ({1} belum terselesaikan, {2} ditinjau, {3} dilewati, {4} dipulihkan).
+3933	{0} file sumber berbeda.
+3934	Sumber XHTML dan CSS identik.
+3935	Perubahan 1 dari 24 · Koreksi OCR
+3936	Tukar panel teks
+3937	Terapkan koreksi dan lanjut
+3938	Bandingkan catatan kaki dan catatan akhir
+3939	Bandingkan teks utama
+3940	Bandingkan teks utama dan catatan kaki
+3941	Perubahan terlihat pertama
+3942	Perubahan terlihat terakhir
+3943	Tidak ada perubahan yang cocok dengan filter saat ini.
+3944	Buka buku asli dan revisi untuk membandingkan isi.
+3945	Pulihkan teks asli untuk perubahan terpilih
+3946	Pilih perubahan yang terlihat terlebih dahulu.
+3947	Alihkan pengelompokan Perubahan menurut file
+3948	Alihkan pengabaian tanda hubung lunak dalam perbandingan
+3949	Alihkan pengabaian spasi kosong dalam perbandingan
+3950	Alihkan penyertaan teks tersembunyi dalam perbandingan
+3951	Alihkan status ditinjau
+3952	Bandingkan sumber XHTML dan CSS
+3953	Buka buku asli dan revisi untuk membandingkan sumbernya.
+3954	Terima revisi untuk perubahan terpilih
+3955	Terima potongan terlihat dalam file terpilih…
+3956	Terima antrean Perubahan yang terlihat…
+3957	Pilih perubahan terlihat yang memiliki file sumber sebelum melihat pratinjau cakupan ini.
+3958	Terapkan koreksi tertunda atau pulihkan teks revisinya sebelum menerima kumpulan.
+3959	Perbandingan atau cakupan kumpulan berubah. Buka kembali pratinjau kumpulan.
+3960	Kehalusan teks
+3961	Konfirmasi perubahan
+3962	Edit manual
+3963	Lewati perubahan
+3964	Tandai belum selesai
+3965	Perubahan terpilih
+3966	Tinjau perubahan terpilih
+3967	Laporan tinjauan perbandingan
+3968	Perubahan {0} dilewati; perubahan itu tetap belum ditinjau dan kedua buku tidak berubah.
+3969	Perubahan terpilih tidak memiliki keputusan untuk dihapus.
+3970	Perubahan {0} kembali belum terselesaikan; kedua buku mempertahankan setiap editan.
+3971	Pilih satu atau beberapa perubahan dalam daftar Perubahan; Ctrl atau Shift menambah pilihan.
+3972	Buka kedua buku dan tunggu perbandingan selesai sebelum mengekspor laporan tinjauan.
+3973	Tipografi seragam
+3974	Buka Bandingkan untuk memakai tipografi seragam di kedua panel Desain.
+3975	Pilih file .bpworkspace untuk ruang kerja.
+3976	{0} ({1})
+3977	File ruang kerja tidak dapat dibaca.
+3978	File ruang kerja lebih besar dari {0} karakter.
+3979	File ruang kerja harus memakai jalur yang berbeda dari sumber yang terbuka.
+3980	Tidak lebih dari {0} ruang kerja kustom dapat disimpan.
+3981	File ruang kerja versi {0} tidak didukung.
+3982	Ruang kerja menyebut {0} lebih dari sekali.
+3983	Entri ruang kerja “{0}” tidak valid.
+3984	Ruang kerja tidak menampilkan tab pita apa pun.
+3985	Ruang kerja dibuka dengan tab “{0}”, yang tidak ditampilkannya.
+3986	Tata letak ruang kerja tidak sesuai dengan jenis pekerjaannya.
+3987	Ruang kerja, tab pita, atau grup memerlukan nama paling banyak {0} karakter.
+3988	Terapkan draf
+3989	Bersihkan HTML
+3990	Kontinu
+3991	Kertas dokumen gelap
+3992	Buang draf
+3993	Seluruh EPUB
+3994	Catatan kaki
+3995	HTML
+3996	Gambar
+3997	Tautan
+3998	Penyajian
+3999	Pemeriksaan bahasa
+4000	Ubah ukuran kolom sumber…
+4001	Penggaris
+4002	Ukuran
+4003	Struktur
+4004	Tabel
+4005	Profil
+4006	Entri daftar isi
+4007	Referensi
+4008	Hyperlink
+4009	Edit CSS
+4010	Seluruh buku
+4011	Cakupan sumber
+4012	Terapkan terpilih
+4013	Terapkan semua
+4014	Edit daftar isi
+4015	Urutan spine
+4016	Bahasa buku
+4017	Sampul
+4018	Pengidentifikasi
+4019	Paket
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Ekspor laporan
+4024	Cakupan periksa
+4025	Pemeriksaan
+4026	Bahasa pilihan
+4027	Tambah kata
+4028	Abaikan
+4029	Daftar penggantian…
+4030	Koreksi otomatis
+4031	Perbaiki kesalahan OCR
+4032	Normalkan tipografi
+4033	Pembersihan
+4034	Opsi…
+4035	Pembersihan teks
+4036	Masalah sebelumnya
+4037	Masalah berikutnya
+4038	Temuan
+4039	Masalah
+4040	Keparahan
+4041	Profil
+4042	EPUBCheck
+4043	Semua masalah
+4044	OCR
+4045	Filter masalah
+4046	Per halaman
+4047	Batas blok
+4048	Pemformatan langsung
+4049	Perbedaan OCR
+4050	Panel pencarian
+4051	Cari
+4052	Panel lainnya
+4053	Pengeditan
+4054	Pengeditan sumber
+4055	Koreksi naskah
+4056	Perbandingan lengkap
+4057	Prasetel tata letak
+4058	Sisipkan baris
+4059	Hapus baris
+4060	Sisipkan kolom
+4061	Hapus kolom
+4062	Baris & kolom
+4063	Properti sel
+4064	Sel
+4065	Baris header
+4066	Properti tabel
+4067	Ganti gambar
+4068	Teks alternatif
+4069	Tata letak
+4070	Lompat ke referensi
+4071	Nomori ulang
+4072	Edit referensi
+4073	Edit tautan
+4074	Buka target
+4075	Terapkan draf
+4076	Temukan di sumber
+4077	Sitasi
+4078	Segarkan
+4079	Keterangan & indeks
+4080	Tandai entri indeks
+4081	Zotero
+4082	Hubungkan
+4083	Perbarui rekaman
+4084	API web
+4085	Segarkan API web Zotero
+4086	Putuskan API web Zotero
+4087	Mulai perbandingan
+4088	Tata letak ruang kerja
+4089	{0} · saat ini
+4090	Perbandingan tiga arah
+4091	Ruang kerja
+4092	{0} · saat ini
+4093	Ruang kerja: {0}. Tata letak: {1}.
+4094	Tambah sitasi
+4095	Daftar pustaka
+4096	Pengaturan daftar pustaka
+4097	Gaya sitasi
+4098	Edit sitasi
+4099	Tautkan yang ada
+4100	Lepaskan tautan sitasi
+4101	Pustaka Zotero
+4102	Tambah ke indeks
+4103	Tambah kolom sesudah
+4104	Tambah kolom sebelum
+4105	Tambah baris di atas
+4106	Tambah baris di bawah
+4107	Jangkar menjadi target tautan di {0}. ID-nya harus unik dalam dokumen ini; teks dan ID di sekitarnya tidak berubah.
+4108	ID jangkar
+4109	Terapkan catatan kaki
+4110	Terapkan gambar
+4111	Terapkan penanda halaman
+4112	Pilih gambar dalam buku ini
+4113	Baris pertama: {0}
+4114	Gunakan baris pertama sebagai header kolom
+4115	{0} baris × {1} kolom
+4116	Teks terpilih ditautkan ke target yang dipilih dengan referensi internal relatif; teks itu sendiri tidak berubah.
+4117	Target
+4118	{0} — {1}
+4119	Hapus kolom tabel
+4120	Hapus baris tabel
+4121	Edit keterangan gambar
+4122	Edit keterangan tabel
+4123	Label tautan balik
+4124	Teks catatan kaki
+4125	Buat atau edit referensi catatan, isi, dan tautan balik secara bersamaan. Draf tertunda yang valid diterapkan terlebih dahulu sebagai langkah Urungkan terpisah. Pemformatan sebaris dan ID yang ada dipertahankan.
+4126	Nomor mengikuti urutan baca spine; catatan yang dirujuk beberapa kali tetap memiliki satu nomor dan tautan baliknya menampilkan nomor itu. Hapus centang baris untuk mempertahankan labelnya. Simbol tanpa angka tidak pernah diubah.
+4127	{0}: {1} → {2} ({3} tautan balik)
+4128	{0} referensi bernomor dalam urutan baca; {1} label berubah.
+4129	Label referensi
+4130	Referensi: {0} · Catatan: {1} · Referensi masuk: {2}
+4131	Teks alternatif (kosong untuk gambar dekoratif)
+4132	Deskripsi (title)
+4133	Pilih gambar yang ada atau impor file PNG, JPEG, GIF, atau WebP. Tentukan teks alternatif, dimensi opsional, dan deskripsi title. Gambar yang sudah terdaftar memakai riwayat draf dan Urungkan bersama.
+4134	Tinggi dalam piksel (kosong untuk otomatis)
+4135	Mengimpor atau mendaftarkan gambar memperbarui manifes EPUB dan menerapkan draf tertunda yang valid sebagai titik Urungkan terpisah. Draf yang tidak valid menghalangi impor dan tetap utuh.
+4136	Lebar dalam piksel (kosong untuk otomatis)
+4137	Impor file gambar
+4138	Indeks di {0} sudah mencantumkan istilah ini dengan {1} penunjuk lokasi; kemunculan ini menjadi yang berikutnya.
+4139	Entri baru untuk istilah ini ditambahkan ke indeks di {0}.
+4140	Istilah indeks
+4141	Sisipkan
+4142	Sisipkan tabel
+4143	Sisipkan referensi
+4144	Sisipkan atau edit catatan kaki
+4145	Sisipkan atau edit gambar
+4146	Sisipkan atau edit penanda halaman
+4147	Sisipkan atau edit tabel
+4148	Buku ini tidak memiliki judul bagian, gambar, tabel, atau jangkar dengan ID unik.
+4149	Sisipkan penanda semantik kosong tanpa menambah spasi atau teks yang terlihat. Edit label cetak dan ID XML uniknya. Tautan XML lokal yang diganti namanya diperbarui bersama; draf yang valid menjadi langkah Urungkan terpisah.
+4150	ID penanda (nama XML)
+4151	Label halaman cetak
+4152	Profil validasi aktif tidak mengizinkan elemen atau atribut yang diperlukan untuk catatan kaki ini.
+4153	Profil validasi aktif tidak mengizinkan elemen gambar dengan atribut sumber dan teks alternatif.
+4154	Profil aktif tidak mengizinkan elemen atau atribut yang diperlukan untuk penanda halaman ini.
+4155	Nomori ulang
+4156	Jangkar
+4157	Referensi silang
+4158	Perataan gambar
+4159	Entri indeks
+4160	Gabungkan sel
+4161	Nomori ulang catatan kaki
+4162	Pisahkan sel
+4163	Tabel dari papan klip
+4164	Keterangan
+4165	Kolom
+4166	Baris, kolom, header, dan keterangan memakai riwayat Urungkan draf bersama. Isi sel gabungan, grup baris, dan asosiasi header dipertahankan selama selnya masih ada. Menghapus baris atau kolom menghapus sel yang tidak dipakai bersama. Struktur yang tidak didukung tetap tersedia di tampilan Kode.
+4167	Gunakan baris pertama sebagai header kolom
+4168	Tempatkan kursor dalam paragraf atau judul bagian. Tabel XHTML semantik baru disisipkan sesudahnya.
+4169	Operasi tabel
+4170	Baris
+4171	Tabel dengan {0} baris dan {1} kolom; sel terpilih dimulai di baris {2}, kolom {3}.
+4172	Alihkan kolom header tabel
+4173	Alihkan baris header tabel
+4174	Target ID yang ada dalam draf saat ini
+4175	Sisipkan atau edit tautan
+4176	Pilih ID yang ada atau masukkan referensi lokal buku atau URL http, https, mailto, atau tel. Target internal divalidasi terhadap draf saat ini. Perubahan memakai riwayat draf dan Urungkan bersama.
+4177	Referensi tautan
+4178	#id-yang-ada, bab.xhtml#id-yang-ada atau https://example.com
+4179	Profil validasi aktif tidak mengizinkan tautan baru atau tautan yang diubah. Anda dapat menghapus tautan yang ada dengan mempertahankan teks dan atribut penulisnya.
+4180	Hapus tautan
+4181	Catatan akhir disisipkan; isinya ada di {0}.
+4182	Konteks catatan kaki berubah saat editor terbuka. Editan Anda yang lebih baru dipertahankan.
+4183	Referensi, isi, dan tautan balik catatan kaki diperbarui.
+4184	“{0}” ditambahkan ke indeks di {1}.
+4185	Indeks dibuat ulang: {0} entri di {1}.
+4186	Indeks di {1} akan memuat {0} entri. {2} kemunculan bertanda ditambahkan dan {3} penunjuk lokasi tanpa kemunculan dihapus.
+4187	{0}  ({1})
+4188	Lompat ke lokasi
+4189	Entri ini tidak menunjuk ke lokasi bertanda. Entri dipertahankan sebagaimana ditulis.
+4190	Indeks
+4191	Lokasi ini tidak dapat ditemukan dalam draf {0} saat ini. Perbaiki atau terapkan draf itu.
+4192	Lokasi bertanda
+4193	Membaca indeks…
+4194	Indeks di {1} sudah mutakhir dan memuat {0} entri.
+4195	Entri indeks
+4196	Buku ini tidak memiliki istilah indeks bertanda. Tandai istilah dengan Tandai entri indeks terlebih dahulu.
+4197	Hapus referensi {0}? Ini referensi terakhir ke catatannya, sehingga isi catatan di {1} juga dihapus: “{2}”. Urungkan memulihkan keduanya.
+4198	Hapus referensi {0} dan tautan baliknya? Isi catatan tetap ada untuk {1} referensi lainnya.
+4199	Sisipkan indeks
+4200	Profil validasi aktif tidak mengizinkan elemen atau atribut gambar yang diminta.

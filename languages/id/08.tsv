@@ -1,0 +1,300 @@
+2101	Ekspresi XPath “{0}” menghasilkan angka, teks, atau nilai kebenaran, bukan memilih elemen.
+2102	“{0}” bukan ekspresi XPath 1.0 yang valid.
+2103	Ekspresi XPath boleh memuat paling banyak {0} karakter.
+2104	Ekspresi XPath “{0}” memanggil “{1}”, yang bukan fungsi XPath 1.0.
+2105	Ekspresi XPath “{0}” cocok dengan lebih dari {1} elemen dalam satu dokumen atau {2} dalam buku. Persempit sebelum digunakan untuk keluaran.
+2106	Ekspresi XPath “{0}” menguji lebih dari {1} ekspresi reguler yang berbeda. Persempit sebelum digunakan untuk keluaran.
+2107	Ekspresi XPath “{0}” meneruskan “{1}” dengan flag “{2}” ke re:test, yang bukan ekspresi reguler dengan flag g dan i.
+2108	Ekspresi XPath “{0}” berhenti: ekspresi reguler “{1}” berjalan lebih dari {2} md pada satu teks.
+2109	Ekspresi XPath “{0}” menggunakan awalan “{1}”, yang tidak didefinisikan. Awalan yang didefinisikan adalah {2}.
+2110	Ekspresi XPath “{0}” memilih teks, atribut, atau simpul lain yang bukan elemen.
+2111	Ekspresi XPath “{0}” menggunakan variabel “{1}”; deteksi struktur tidak memiliki variabel.
+2112	Pilih file .zip untuk diagnostik cetak.
+2113	Pilih file .pdf untuk cetakan.
+2114	Pilih file .bpprint untuk profil cetak.
+2115	Pilih file .txt untuk laporan cetak.
+2116	Gambar sampul pengganti “{0}” tidak ada. Cetakan menggunakan sampul buku itu sendiri.
+2117	Gambar sampul pengganti “{0}” tidak dinyatakan dengan jalur absolut. Cetakan menggunakan sampul buku itu sendiri.
+2118	Gambar sampul pengganti “{0}” bukan gambar PNG, JPEG, GIF, atau WebP. Cetakan menggunakan sampul buku itu sendiri.
+2119	Gambar sampul pengganti “{0}” lebih besar dari {1} MB. Cetakan menggunakan sampul buku itu sendiri.
+2120	Gambar sampul pengganti “{0}” tidak dapat dibaca. Cetakan menggunakan sampul buku itu sendiri.
+2121	Diagnostik cetak BookProof dengan teks buku.\nOrang yang menyimpan file ini memilih untuk menyertakan teks buku: temuan, laporan, dan tahap yang disimpan memuat isi buku. Bagikan hanya di tempat buku ini boleh dibagikan.\n
+2122	Diagnostik cetak BookProof tanpa teks buku.\nFile ini memuat pengaturan cetak, pemeriksaan PDF yang ditulis, font, kotak halaman dan gambarnya, serta jenis temuan. Pengaturan berupa teks bebas, penjelasan temuan, jalur dokumen, serta teks dan nilai atribut dari tahap yang disimpan dihilangkan atau diganti dengan panjangnya dalam tanda kurung.\n
+2123	Keluarga font “{0}” tidak terpasang dan buku tidak menyediakannya. Cetakan menggunakan font cadangan.
+2124	Lisensi font “{0}” tidak mengizinkan penyematan (OS/2 fsType {1}).
+2125	Lisensi font “{0}” hanya mengizinkan penyematan font secara utuh (OS/2 fsType {1}), sedangkan PDF menyematkan font hanya sebagai subset.
+2126	Lisensi font “{0}” hanya mengizinkan penyematan bitmap (OS/2 fsType {1}), sedangkan PDF menyematkan garis bentuk huruf.
+2127	File ini bukan dokumen paket OPF.
+2128	File OPF tidak menyatakan metadata yang digunakan cetakan.
+2129	CSS khusus cetak, baris {0}: @import tidak digunakan, karena CSS khusus cetak tidak memuat lembar gaya lain.
+2130	CSS khusus cetak memiliki blok, string, komentar, atau tanda kurung yang tidak ditutup; seluruhnya tidak digunakan.
+2131	CSS khusus cetak, baris {0}: “{1}” tidak digunakan, karena CSS khusus cetak tidak boleh menyebut sumber daya.
+2132	CSS khusus cetak, baris {0}: {1} tidak digunakan. CSS khusus cetak menerima aturan gaya, @media, @supports, dan @page.
+2133	CSS khusus cetak, baris {0}: “{1}” tidak digunakan, karena dapat menjalankan skrip atau menyembunyikan nilainya di balik escape.
+2134	CSS khusus cetak lebih panjang dari {0} karakter; seluruhnya tidak digunakan.
+2135	Peta halaman, baris {0}: “{1}” bukan perataan; tulis center, outside, atau inside.
+2136	Peta halaman, baris {0}: “{1}” bukan label halaman pertama: tulis none, angka hingga {2}, atau angka Romawi hingga {3}, boleh didahului awalan; awalan sebelum angka Romawi harus berakhir dengan karakter selain huruf.
+2137	Peta halaman, baris {0}: “{1}” bukan rentang halaman: halaman fisik dihitung dari 1 sampai {2}, dan rentang tidak boleh berakhir sebelum awalnya.
+2138	Peta halaman, baris {0}: halaman {1} sudah dinomori oleh baris sebelumnya; rentang ini tidak diterapkan.
+2139	Peta halaman, baris {0}: “{1}” bukan rentang halaman, varian header atau footer, atau perataan; tidak diterapkan.
+2140	Peta halaman, baris {0}: “{1}” mengulang yang sudah dinyatakan baris sebelumnya; tidak diterapkan.
+2141	Peta halaman memuat lebih dari {0} pernyataan; pernyataan setelahnya tidak diterapkan.
+2142	Profil menyatakan PDF/UA-1, tetapi file tidak mengklaimnya.
+2143	{0} × {1} mm
+2144	File mengklaim {0} tetapi bertentangan dengannya: {1}
+2145	Profil menyatakan {0}, tetapi file mengklaim {1}.
+2146	File mengklaim {0}. Klaim ini berasal dari mesin cetak dan di sini hanya diperiksa untuk persyaratan yang tercantum di atas; belum ada validator independen seperti veraPDF yang memeriksa file ini.
+2147	Gambar tanpa teks alternatif dalam file bertag: {0}; gambar di buku memerlukan teks alternatif yang menjelaskannya.
+2148	Font {0} tidak disematkan dalam file; penampil atau printer akan menggantinya dengan font sendiri.
+2149	Font dalam file: {0}, disematkan {1}, sebagai subset {2}: {3}.
+2150	Judul yang melewati satu tingkat dalam file bertag: {0}.
+2151	Gambar di halaman {0} dicetak pada {1} ppi ({2} × {3} px untuk {4} × {5} mm), di bawah {6} ppi yang dinyatakan profil: piksel gambar di buku terlalu sedikit.
+2152	Penempatan gambar dalam file: {0}; resolusi terendah {1} ppi; gambar yang ditampilkan lebih kecil dari pikselnya dicuplik ulang ke {2}.
+2153	tidak ada: gambar dipertahankan seperti di buku
+2154	file tidak meminta penampil untuk menunjukkan judulnya.
+2155	tidak semua font disematkan.
+2156	file tidak menyatakan bahasa.
+2157	file tidak menyatakan bahwa kontennya bertanda.
+2158	file tidak menyatakan output intent.
+2159	file tidak memiliki pohon struktur.
+2160	file tidak memiliki metadata XMP.
+2161	Profil menyatakan bleed {0} mm, tetapi file tidak memiliki kotak bleed: halamannya berakhir di garis potong.
+2162	tidak ada
+2163	tanpa kesesuaian standar
+2164	Profil meminta PDF bertag, tetapi file tidak memiliki pohon struktur.
+2165	Halaman dalam file: {0}; kotak media {1}, kotak potong {2}, kotak bleed {3}.
+2166	Halaman {0} dalam file berukuran {1}; profil menyatakan {2} × {3} mm.
+2167	Tabel tanpa sel header dalam file bertag: {0}.
+2168	File bertag: {0} elemen struktur ({1}).
+2169	Sampul tersemat memerlukan nama file yang valid dan gambar yang didukung berukuran paling besar 1 MiB.
+2170	Tanggal terbit “{0}” bukan tanggal seperti 2026-05-01. PDF tidak menyatakan tanggal terbit.
+2171	Halaman yang dipilih tidak dinyatakan. Sebutkan dalam rentang halaman kustom, seperti 5-9, 12 atau 20-, atau pilih semua halaman.
+2172	“{0}” dalam rentang halaman kustom tidak menyebut halaman. Nyatakan nomor dan rentang halaman, seperti 5-9, 12 atau 20-.
+2173	Rentang halaman kustom “{0}” tidak menyebut halaman dari cetakan ini. Halaman terakhirnya adalah {1}.
+2174	Rentang halaman kustom “{0}” melewati halaman terakhir, {1}. Keluaran berakhir di halaman tersebut.
+2175	Peringkat “{0}” bukan jumlah bintang dari 0 sampai {1}. PDF tidak menyatakan peringkat.
+2176	Profil menghilangkan sampul, sehingga gambar sampul pengganti tidak dicetak.
+2177	Buku memiliki halaman sampul sendiri dan profil mengutamakannya, sehingga gambar sampul pengganti tidak dicetak. Nonaktifkan “Utamakan gambar sampul sumber” untuk mencetak penggantinya.
+2178	Profil membuat halaman judul sebagai ganti sampul, sehingga gambar sampul pengganti tidak dicetak.
+2179	Pengaturan cetak tidak dikenal: {0}
+2180	Pengaturan cetak “{0}” tidak menerima nilai {1}.
+2181	“{0}” dalam daftar properti CSS yang akan dihapus bukan nama properti; diabaikan.
+2182	Deskripsi
+2183	ISBN
+2184	Bahasa
+2185	Tanggal terbit
+2186	Penerbit
+2187	Seri
+2188	Ukuran kertas kustom memerlukan sisi dari {0} mm sampai {1} mm.
+2189	Diagnostik cetak harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
+2190	Cetakan tidak memiliki halaman untuk ditulis.
+2191	PDF yang ditulis tidak dapat dibaca kembali untuk memeriksa isinya.
+2192	PDF harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
+2193	File ini bukan profil cetak BookProof.
+2194	File profil cetak lebih besar dari {0} karakter.
+2195	Profil cetak harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
+2196	Profil cetak memerlukan nama dengan paling banyak {0} karakter.
+2197	Aturan transformasi pada profil cetak tidak valid.
+2198	Laporan cetak harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
+2199	Tidak lebih dari {0} profil cetak dapat disimpan.
+2200	File profil cetak versi {0} tidak didukung.
+2201	Setiap margin kustom harus antara 0 dan {0} mikrometer.
+2202	Komputer ini tidak memiliki layanan printer.
+2203	Printer tidak menerima cetakan: {0}
+2204	Printer tidak menjawab.
+2205	Browser tidak menampilkan cetakan. Izinkan halaman ini membuka tab, atau gunakan Ekspor PDF lalu cetak filenya.
+2206	{0} · {1} × {2} px pada {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, tanpa layar tetap
+2208	{0} ({1})
+2209	Pindahkan
+2210	Disebut juga {0}.
+2211	Panjang sisi ukuran Anda sendiri bisa {0:0.###} hingga {1:0.###} {2}.
+2212	Tidak ada ukuran kertas yang cocok dengan “{0}”. Dimensinya dapat diketik di bawah.
+2213	Cari A5, JIS, ANSI, amplop, dimensi…
+2214	{0} · katalog
+2215	Kustom {0}
+2216	Arsitektur (ARCH)
+2217	Ukuran potong buku
+2218	Kanada (CAN/CGSB)
+2219	Kartu
+2220	Tiongkok (GB/T 148)
+2221	Amplop (seri C, DL)
+2222	Seri ISO A
+2223	Seri ISO B
+2224	Kertas ISO belum dipotong (RA, SRA)
+2225	Jepang (seri JIS B)
+2226	Amerika Utara
+2227	Cetakan foto
+2228	Swedia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	kebiasaan dagang
+2232	amplop
+2233	historis
+2234	belum dipotong
+2235	Dimensi kustom…
+2236	Ukuran kertas lainnya…
+2237	Gunakan ukuran
+2238	×
+2239	Tinggi kustom
+2240	Lebar kustom
+2241	Kertas favorit
+2242	Format kertas
+2243	Temukan kertas menurut nama, standar, atau ukuran
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Kebiasaan dagang, bukan standar: percetakan dapat memotongnya dengan dimensi yang sedikit berbeda.
+2247	Dimensi Anda sendiri.
+2248	{0}, standar yang sudah ditarik. {1} masih menetapkan ukuran ini.
+2249	{0}, standar yang berlaku.
+2250	{0}, standar yang sudah ditarik.
+2251	Amplop, bukan halaman buku.
+2252	Kertas belum dipotong, yang dipotong ke ukuran lebih kecil setelah dicetak.
+2253	Ditambahkan untuk cetakan
+2254	Keluaran yang disiapkan
+2255	Sumber
+2256	Bandingkan di ruang kerja
+2257	blok yang diubah: {0}
+2258	Memilih perubahan akan menampilkan halamannya. Enter atau klik ganda membuka sumbernya di EPUB.
+2259	Perubahan
+2260	Tidak disertakan dalam cetakan
+2261	Tidak ada blok buku yang diubah untuk cetakan. Tipografi dan pengaturan halaman terlihat pada halaman.
+2262	Hanya dalam cetakan; EPUB tetap seperti adanya
+2263	hlm. {0}
+2264	Perubahan akan didaftarkan setelah seluruh cetakan disiapkan.
+2265	{0}. Sumber: {1} Keluaran yang disiapkan: {2}
+2266	[spasi tak terpisah: {0}]
+2267	Struktur
+2268	Gaya
+2269	Blok buku yang diubah untuk cetakan: {0}. EPUB tetap seperti adanya.
+2270	Teks
+2271	Perubahan penyiapan
+2272	2-up
+2273	Ukuran sebenarnya
+2274	Semua halaman
+2275	ASCII (ada yang hilang)
+2276	Di tempat rujukan
+2277	Awal
+2278	Di sisi jilid
+2279	Judul buku
+2280	Buklet
+2281	Keduanya
+2282	Bawah halaman
+2283	Tengah
+2284	Judul bab
+2285	cicero
+2286	cm
+2287	Bersambung
+2288	Halaman saat ini
+2289	Kustom
+2290	Dinyatakan / otomatis
+2291	Terperinci
+2292	px perangkat
+2293	didot
+2294	Akhir
+2295	Akhir buku
+2296	Akhir bab
+2297	Paskan ke lembar
+2298	Paksakan aturan XPath
+2299	Buat dari judul bagian
+2300	Halaman judul buatan
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Rata kiri-kanan
+2305	Lanskap
+2306	Kiri
+2307	Sisi panjang
+2308	Manual
+2309	mm
+2310	Kisi N-up
+2311	Tidak ada
+2312	Normal
+2313	Nonaktif
+2314	Hilangkan
+2315	Hentian halaman
+2316	Nomor halaman
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Mulai ulang tiap bab
+2323	Tanda baca polos
+2324	Potret
+2325	Pertahankan
+2326	pt
+2327	Rekto
+2328	Kanan
+2329	Garis
+2330	Pilihan
+2331	Berurutan
+2332	Serbia Kiril → Latin
+2333	Sisi pendek
+2334	Katern 16
+2335	Katern 32
+2336	Katern kustom
+2337	Tanda baca cerdas
+2338	Seperti di buku
+2339	Sumber / yang ada
+2340	Di atas
+2341	Pelacakan
+2342	Gunakan yang ada
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Ukuran sebenarnya
+2350	Tambah aturan transformasi
+2351	Pengaturan PDF lanjutan
+2352	Perataan cetak: tengah
+2353	Perataan cetak: rata kiri-kanan
+2354	Perataan cetak: kiri
+2355	Perataan cetak: kanan
+2356	Semua aturan transformasi
+2357	Sisi jilid
+2358	Bleed dan margin printer
+2359	Penggal kata panjang
+2360	Jarak kolom
+2361	Kolom
+2362	Sebelum dan sesudah
+2363	Bandingkan perubahan penyiapan
+2364	Daftar isi cetak
+2365	Laporan konversi
+2366	Salinan
+2367	Sampul cetak
+2368	Mode sampul
+2369	Tanda potong
+2370	CSS cetak
+2371	Hapus tanda hubung akhir baris
+2372	Deteksi bab
+2373	Deteksi judul bagian
+2374	Diagnostik konversi
+2375	Cetak
+2376	Dupleks
+2377	Ekspor PDF
+2378	Hapus margin palsu
+2379	Saring gaya
+2380	Gambar pertama dan teks alternatif
+2381	Indentasi baris pertama cetakan
+2382	Paskan halaman
+2383	Font cetak
+2384	Perbesar ukuran font cetak
+2385	Skala, keluarga, dan penyematan font
+2386	Perkecil ukuran font cetak
+2387	Ukuran font cetak
+2388	Footer berjalan
+2389	Catatan kaki cetak
+2390	Margin jilid
+2391	Header berjalan
+2392	Pemrosesan heuristik
+2393	Aktifkan pemrosesan heuristik
+2394	Pemenggalan kata
+2395	Imposisi
+2396	Indeks cetak
+2397	Pengodean masukan
+2398	Periksa perubahan penyiapan
+2399	Inspektur pengaturan cetak
+2400	Jangan pisahkan

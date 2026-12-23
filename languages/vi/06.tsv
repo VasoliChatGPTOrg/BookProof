@@ -1,0 +1,300 @@
+1501	Xem trước nội dung sửa
+1502	Nội dung sửa được đề xuất: {0}
+1503	Bản xem trước nội dung sửa không khớp với bản nháp mã nguồn hiện tại.
+1504	Không thể xem trước nội dung sửa: {0}
+1505	Xem trước các cài đặt hiện tại trước khi áp dụng.
+1506	Phạm vi sửa
+1507	Dấu đầu dòng
+1508	Điểm mã Unicode
+1509	Ký hiệu bản quyền
+1510	Dấu ba chấm
+1511	Chữ omega hoa Hy Lạp
+1512	Dấu đoạn văn
+1513	Mũi tên phải
+1514	Tìm kiếm ký hiệu
+1515	Ký hiệu mục
+1516	Ký hiệu thương hiệu
+1517	{0} ({1})
+1518	Không XHTML, SVG nội tuyến hay biểu định kiểu nhúng nào của sách tham chiếu đến các kiểu người dùng này. Chỉ các kiểu được đánh dấu bị gỡ bỏ, trong một bước có thể hoàn tác.
+1519	Đã gỡ bỏ {0} kiểu không dùng; Hoàn tác sẽ khôi phục.
+1520	Không đọc được các tham chiếu trong {0} và chúng có thể vẫn dùng những kiểu này. Các kiểu được giữ trừ khi bạn đánh dấu chúng.
+1521	Cập nhật mọi đoạn văn dùng kiểu này. Bản xuất dùng một lớp CSS dùng lại được.
+1522	Cập nhật kiểu có tên
+1523	Cập nhật {0} cho khớp với vùng chọn
+1524	Áp dụng cho sách
+1525	Chủ đề sách có sẵn
+1526	Màu nhấn
+1527	Đề mục
+1528	Nhập màu thập lục phân sáu chữ số cho từng vai trò.
+1529	Liên kết
+1530	Nền trang
+1531	Văn bản chính
+1532	Đã áp dụng màu sách {0}; các thiết kế áp dụng sau này sẽ giữ những màu đó.
+1533	Đã xuất thiết kế {0} sang {1}.
+1534	“{0}” đã được dùng nên thiết kế được nhập với tên “{1}”.
+1535	Tệp không kèm bảng màu.
+1536	Bảng màu: {0}
+1537	Thiết kế “{0}” với {1} kiểu sẽ được lưu thành định nghĩa mới; các kiểu đã áp dụng của sách không thay đổi.
+1538	Đã nhập thiết kế {0}.
+1539	Đã đổi tên thiết kế thành {0}.
+1540	Tên bảng màu
+1541	Xem trước màu sách
+1542	Đã áp dụng chủ đề sách cho các kiểu có tên của EPUB. Định dạng cục bộ và CSS đã nhập của tác giả được giữ lại. Có thể hoàn tác.
+1543	Đã gỡ bỏ chủ đề sách đã lưu. Định dạng văn bản hiện tại không thay đổi; có thể hoàn tác.
+1544	Tên cho bộ kiểu đã lưu
+1545	Định nghĩa kiểu trong bộ này: {0}. Khi áp dụng, các định nghĩa dùng chung này được cập nhật trong toàn bộ sách; ghi đè cục bộ và CSS đã nhập vẫn còn.
+1546	Đã lưu bộ kiểu có tên hiện tại trong EPUB này. Có thể hoàn tác.
+1547	Các chủ đề này chỉ thay đổi định nghĩa kiểu có tên của EPUB khi bạn áp dụng một chủ đề. Lưu ghi lại các kiểu hiện tại do BookProof quản lý; xóa một bộ đã lưu không động đến CSS đã áp dụng. Giao diện ứng dụng và tùy chọn đọc là riêng biệt.
+1548	Đã gỡ bỏ bảng màu riêng của sách; màu theo thiết kế đã áp dụng.
+1549	Bảng màu tùy chỉnh
+1550	Xóa chủ đề đã lưu
+1551	Phông chữ văn bản
+1552	Văn bản chính: {0}
+1553	Bố cục trang
+1554	Màu giấy
+1555	Các phần của thiết kế
+1556	Chọn một phần của sách và đặt giá trị riêng cho phần đó. Trường để trống nhường thuộc tính cho sách quyết định; khi lưu, thiết kế được ghi lại mà không được áp dụng.
+1557	Thụt lề dòng đầu
+1558	Đoạn văn mẫu
+1559	Chương I
+1560	1. Cước chú
+1561	Một đoạn trích dẫn
+1562	CSS được tạo
+1563	Nhập thiết kế
+1564	Kế thừa
+1565	Bản sao của {0}
+1566	Chủ đề sách đã lưu
+1567	Kiểu mới
+1568	Đã khôi phục cách trình bày ban đầu của sách; các chỉnh sửa văn bản kể từ đó được giữ lại.
+1569	Xem trước thiết kế sách
+1570	Lưu và áp dụng
+1571	Lưu các kiểu hiện tại làm chủ đề mới
+1572	Màu chữ
+1573	Độ đậm
+1574	Học thuật
+1575	Đã có bảng màu mang tên này.
+1576	Một chủ đề sách đã lưu đang mang tên này. Hãy chọn tên khác hoặc tự xóa bộ đã lưu trước đó.
+1577	Một thiết kế dựng sẵn đã dùng tên này.
+1578	Không thể xóa hoặc ghi đè chủ đề sách dựng sẵn. Hãy lưu các kiểu hiện tại làm chủ đề mới.
+1579	Chọn đích .bpdesign cho thiết kế sách.
+1580	Cổ điển
+1581	Bản ghi thiết kế ban đầu {0} bị hỏng.
+1582	Danh mục bảng màu {0} bị hỏng.
+1583	Danh mục chủ đề sách đã lưu bị hỏng: {0}.
+1584	Chủ đề sách cần có danh tính hợp lệ, ít nhất một kiểu và tên dài tối đa {0} ký tự.
+1585	Chủ đề sách chứa định nghĩa kiểu có tên không hợp lệ hoặc bị lặp.
+1586	Văn học
+1587	Tối giản
+1588	Hiện đại
+1589	{0} ({1})
+1590	Kỹ thuật
+1591	Sách đã thay đổi trước khi màu được áp dụng; hãy chọn lại màu.
+1592	Không thể đọc tệp thiết kế sách.
+1593	Tệp thiết kế sách phải dùng đường dẫn khác với bản gốc, bản hiệu đính, PDF và dự án đầu vào.
+1594	Bảng màu của thiết kế cần có tên và năm màu thập lục phân.
+1595	Chưa có thiết kế nào được áp dụng kể từ khi sách được mở trong BookProof nên không có thiết kế ban đầu để khôi phục.
+1596	Sách đã dùng màu của thiết kế.
+1597	Không hỗ trợ tệp thiết kế sách phiên bản {0}.
+1598	Chọn kiểu thay thế có lớp khác.
+1599	Chọn đích .bpstyles cho thư viện kiểu.
+1600	Chọn ít nhất một kiểu để gộp, khác với kiểu được giữ.
+1601	{0} ({1})
+1602	Không phần tử nào trong phạm vi đã chọn có thể nhận kiểu thay thế.
+1603	Chọn ít nhất một kiểu để nhập.
+1604	Không thể nhập {0} theo cách đó; hãy thêm bản sao hoặc bỏ qua.
+1605	Áp dụng hoặc bỏ bản nháp của {0} trước khi thay thế kiểu ở đó.
+1606	Không thể đọc thư viện kiểu: thư viện cần các định nghĩa có mã định danh duy nhất và CSS được hỗ trợ.
+1607	Thư viện kiểu phải dùng đường dẫn khác với bản gốc, bản hiệu đính, PDF và dự án đầu vào.
+1608	Bản BookProof này đọc thư viện kiểu phiên bản 1, không đọc phiên bản {0}.
+1609	Vùng chọn không có thay đổi kiểu cục bộ được tạo nào để đưa vào kiểu. Trước tiên hãy áp dụng định dạng cục bộ.
+1610	Kiểu có tên không thể quyết định {0} trong {1} vì có quy tắc mạnh hơn của tác giả. Không có thay đổi nào được áp dụng.
+1611	Chỉ chọn các thuộc tính có trong bản xem trước định dạng cục bộ.
+1612	Chọn các đoạn văn đều dùng kiểu có tên đích trước khi cập nhật kiểu đó.
+1613	{0} là lớp trong biểu định kiểu của chính sách; hãy đổi tên lớp trong mã nguồn.
+1614	Chỉ có thể xóa các kiểu không dùng được tạo trong BookProof. Hãy nhân đôi kiểu đã nhập để quản lý một bản sao riêng.
+1615	Kiểu này vẫn được dùng trong sách. Áp dụng kiểu khác cho các đoạn văn đó trước khi xóa.
+1616	Không thể xác minh nơi dùng kiểu khi tập lệnh hoặc XML không đọc được có thể tham chiếu đến kiểu đó.
+1617	{0}: {1}
+1618	{0} kế thừa từ {1}
+1619	chỉ định {0}
+1620	Định dạng đoạn văn
+1621	Nhập thiết kế sách
+1622	Kiểu
+1623	Tạo kiểu
+1624	Cỡ chữ
+1625	Kiểu phông chữ
+1626	Chỉnh sửa chủ đề
+1627	Chủ đề mới
+1628	Biểu định kiểu
+1629	Ký tự đặc biệt…
+1630	Xóa định dạng
+1631	Màu
+1632	Tùy chỉnh màu
+1633	Dùng màu của thiết kế
+1634	Ký tự dễ nhầm lẫn
+1635	Kirin → Latinh
+1636	Bỏ gạch nối
+1637	Latinh → Kirin
+1638	Chữ ghép
+1639	Dấu ngoặc kép
+1640	Chuyển tự
+1641	Chuẩn hóa Unicode
+1642	Dọn khoảng trắng
+1643	được áp dụng: {0} {{ {1} }} · {2}:{3}
+1644	bị ghi đè: {0} {{ {1} }} · {2}:{3}
+1645	{0}, tính được {1}, chỉ định {2} {3}
+1646	Mở quy tắc: {0}
+1647	Sửa đổi kiểu…
+1648	Áp dụng màu
+1649	Áp dụng màu sách
+1650	Giảm cỡ chữ
+1651	Tăng cỡ chữ
+1652	Chữ hoa nhỏ
+1653	Chuyển mẫu đoạn văn lặp lại đã chấp thuận thành kiểu
+1654	{0} đoạn văn khớp
+1655	Kiểu tối ưu hóa
+1656	Không có mẫu đoạn văn lặp lại nào trong phạm vi này có thể chuyển thành kiểu một cách an toàn.
+1657	Chọn phạm vi và chế độ tối ưu hóa hợp lệ.
+1658	Chọn một mẫu được đề xuất và chấp thuận tên cho kiểu mới của mẫu đó.
+1659	Chọn văn bản trong một phần tử, hoặc đặt con trỏ vào văn bản chính, để thêm dấu ngoặc kép.
+1660	Đề mục {0}
+1661	Tùy chỉnh
+1662	Tùy chỉnh màu sách
+1663	Xuất thiết kế sách
+1664	Đổi tên thiết kế sách
+1665	Khôi phục thiết kế sách ban đầu
+1666	Ngắt trang
+1667	Bộ đếm của danh sách này vượt quá khoảng số nguyên được hỗ trợ. Hãy xem lại cách đánh số trong Mã.
+1668	Cần có ID mô-đun.
+1669	Mô-đun “{0}” được đăng ký hai lần.
+1670	Vòng phụ thuộc giữa các mô-đun: {0}.
+1671	Mô-đun “{0}” có ID phụ thuộc trống hoặc bị lặp.
+1672	Mô-đun “{0}” có ID khả năng trống hoặc bị lặp.
+1673	Mô-đun “{0}” cần mô-đun “{1}” đang bị tắt.
+1674	Đăng ký mỗi thành phần tham gia của “{0}” với một phạm vi riêng cho từng dạng xem tài liệu.
+1675	Mô-đun “{0}” cần mô-đun “{1}” đang bị thiếu.
+1676	Lệnh không có trình xử lý: {0}
+1677	Lệnh trùng lặp: {0}
+1678	Các vị trí lệnh đang chờ đã được triển khai hoặc không còn được đặt: {0}
+1679	Lệnh nội dung phải có mã định danh.
+1680	Lệnh nội dung “{0}” phải có định nghĩa trong danh mục lệnh.
+1681	Lệnh nội dung “{0}” phải khai báo một khả năng nguồn được hỗ trợ.
+1682	Lệnh nội dung “{0}” thiếu trình xử lý cho một khả năng nguồn bắt buộc.
+1683	Tiền tố lệnh “{0}” và “{1}” chồng lên nhau.
+1684	Lệnh phải có mã định danh.
+1685	Các định nghĩa lệnh lặp lại ID hoặc phím tắt: {0}
+1686	Một mô-đun đặt lệnh “{0}” trên “{1}”, nhưng lệnh hoặc bề mặt đó không tồn tại.
+1687	Lệnh “{0}” được các mô-đun đặt nhiều hơn một lần trên “{1}”.
+1688	Chọn một khả năng tài liệu cho lệnh.
+1689	Có nhiều hơn một trình xử lý nhận khả năng tài liệu “{0}” cho lệnh này.
+1690	Văn bản bất kỳ
+1691	Cấu trúc sách
+1692	Regex .NET
+1693	Tìm
+1694	Tìm…
+1695	Tài liệu hiện tại
+1696	 · khối {0}, văn bản {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Tùy chọn tìm
+1699	Khớp nguyên văn giữ chính xác các ký tự Unicode. Khớp cả từ coi chữ cái, dấu, chữ số Unicode và dấu gạch dưới là ký tự từ. Regex dùng cách khớp UTF-16 của .NET không phụ thuộc văn hóa, với neo nhiều dòng, dấu chấm không ngầm khớp ký tự xuống dòng và thời gian chờ {0} ms. Không bỏ dấu và không chuẩn hóa. Thay đổi dùng bộ lọc trích đoạn riêng, không phân biệt hoa thường.
+1700	nguồn thô gồm cả bản nháp · mở trong Mã
+1701	Nguồn thô
+1702	văn bản hiển thị để soát lỗi từ nguồn/bản nháp hợp lệ · mở trong trình soạn thảo đang hoạt động (khoảng Mã có thể gồm mã đánh dấu)
+1703	Văn bản hiển thị
+1704	Kết quả tìm
+1705	{0} · {1}{2} kết quả · {3}
+1706	EPUB hiệu đính
+1707	{0} · {1} · {2} · Unicode, không chuẩn hóa
+1708	 · {0}
+1709	 · {0} tài nguyên bị bỏ qua
+1710	 · {0} kết quả khớp vượt qua ranh giới tệp/ranh giới được tạo hoặc không có khoảng nguồn chắc chắn
+1711	 · {0} tài nguyên không đọc được
+1712	Không phân biệt hoa thường
+1713	Nguyên văn
+1714	Phân biệt hoa thường
+1715	Kết quả tiếp theo
+1716	Xem trước thay thế
+1717	Xem trước thay thế tất cả
+1718	Kết quả trước
+1719	Nguồn thô tìm trong thẻ, thuộc tính và chính xác các ký tự nguồn. Văn bản hiển thị tìm trong phần văn bản nhìn thấy khi soát lỗi, không gồm văn bản ẩn, thẻ, tập lệnh, nhãn trang/tham chiếu; khi đi đến nguồn, vùng chọn có thể gồm mã đánh dấu xen giữa.
+1720	Biểu thức chính quy (.NET)
+1721	Thay thế…
+1722	Nội dung thay thế là văn bản nguyên văn. Không hỗ trợ phép thế nhóm bắt/ngữ cảnh của biểu thức chính quy. Thay thế trong văn bản hiển thị giữ cấu trúc nội tuyến và thoát ký tự của văn bản được chèn; nguồn thô phải vẫn là XHTML hợp lệ.
+1723	Công cụ thay thế
+1724	Nguồn hiệu đính
+1725	Thao tác
+1726	Tất cả
+1727	Tệp
+1728	Dạng văn bản tìm kiếm
+1729	Nơi tìm kiếm
+1730	Chọn nơi tìm kiếm và nhập văn bản.
+1731	Hoàn tác thay thế
+1732	Unicode · không bỏ dấu, không chuẩn hóa
+1733	Cả từ
+1734	Cột
+1735	Đi đến dòng
+1736	Đi đến dòng nguồn
+1737	Dòng
+1738	Cột nguồn
+1739	Dòng nguồn
+1740	Mọi ghi chú
+1741	Phụ trợ ·
+1742	Sách {0} {1}{2}
+1743	Từ đề mục — sách không có mục lục
+1744	{0} (thiếu đích)
+1745	Không có đề mục nào khớp.
+1746	Mở rộng tất cả
+1747	Thu gọn tất cả
+1748	Mở rộng {0}
+1749	Thu gọn {0}
+1750	Hiện chương hiện tại
+1751	Đi đến chương hoặc phần
+1752	Bản hiệu đính sửa được
+1753	{0} · {1} · {2} · {3} · {4:N0} byte đã áp dụng
+1754	Lọc mục lục
+1755	Phông chữ
+1756	Đi đến tham chiếu
+1757	Đi đến ghi chú
+1758	Hình ảnh
+1759	Không có vị trí trước đó trong lịch sử mục lục.
+1760	Không có vị trí sau đó trong lịch sử mục lục.
+1761	Không có đề mục nào phía trước trong sách này.
+1762	Không có đề mục nào phía sau trong sách này.
+1763	Ghi chú không có trong sách
+1764	Tham chiếu không có mã định danh
+1765	Không có tham chiếu nào dẫn đến ghi chú này
+1766	Ghi chú không có tham chiếu
+1767	bản nháp chưa áp dụng không được liệt kê
+1768	Ghi chú hiển thị
+1769	Hiển thị {0}/{1} ghi chú · {2} có vấn đề
+1770	Có vấn đề
+1771	Khác
+1772	Gói và điều hướng
+1773	Nhãn trang in trong EPUB: {0}. Đây không phải là tờ của trình soạn thảo hay số trang thực trong PDF.\n{1} · dòng nguồn {2}
+1774	, chỉ đọc
+1775	 · Chỉ đọc
+1776	{0} ({1})
+1777	Chú thích cuối
+1778	Ghi chú
+1779	Tài nguyên
+1780	Tìm kiếm ghi chú
+1781	{0} · {1} · {2} · dòng nguồn {3} · {4}
+1782	{0}\n{1} · dòng nguồn {2}
+1783	Kiểu
+1784	Văn bản
+1785	Trích đoạn thay đổi đã áp dụng
+1786	Thay đổi · trước tiên hãy mở bản gốc và bản hiệu đính để so sánh.
+1787	Thay đổi · bộ lọc {0} · {1} kết quả · trích đoạn từ phần so sánh đã áp dụng
+1788	Tài liệu hiện tại · {0} · {1}
+1789	{0} · nhập văn bản. Tìm kiếm {1} · {2}
+1790	Nguồn thô
+1791	Văn bản hiển thị để soát lỗi
+1792	EPUB hiệu đính
+1793	Kết quả tìm kiếm đã thay đổi; hãy chạy Tìm lại.
+1794	Đang tìm kiếm… · xử lý trên máy
+1795	{0} · {1} · khớp trong văn bản hiển thị · {2} · nguồn {3}:{4}
+1796	{0} · {1} · khớp trong nguồn {2}:{3}
+1797	Sách đã thay đổi kể từ lần tìm trong văn bản hiển thị. Hãy chạy Tìm lại.
+1798	Nguồn đã thay đổi kể từ lần tìm kiếm này. Hãy chạy Tìm lại.
+1799	Enter chạy lệnh đã chọn · Esc để đóng
+1800	Lệnh khớp

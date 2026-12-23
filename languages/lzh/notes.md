@@ -1,0 +1,59 @@
+# Classical Chinese (lzh)
+
+## Orthography and register
+
+- Traditional characters in the received forms of printed books: 葉 for a page, 於, 徵, 注, 采, 錄, 鈔, 著.
+- Literary syntax: 之 for the attributive, 者 for the one who or that which, 所 before the verb for its object, 未 and 無 for what is not yet or not there, 勿 for a prohibition, 皆 for every, 若…則 for a condition. No measure words between a number and its noun, except the ordinal 第.
+- Commands are bare verbs. The reader is not addressed by a pronoun.
+- Modern punctuation in full width, as in present editions of classical texts; quotation marks 「」 and 『』. Names of formats and code stay in Latin letters.
+
+## Old words of books used here in their own sense
+
+原本 (the text before), 校本 (collated text), 對校 (collation of two copies), 異文 (variant readings), 校讎 (proofing), 草稿 (draft, in the *Shiji*), 目錄, 葉, 篇, 章, 書衣 (cover), 書腦 (the inner margin that the stitching takes), 天頭 and 地腳 (top and bottom margin), 低格 (indent), 提行 (new line), 函 (case for books: folder), 裝潢 (dressing of a book: theme), 副本, 錄副 (make a duplicate), 批註, 抹 (stroke of colour over a passage), 字書 (dictionary), 徵引, 綱目 (outline), 闕 (missing), 殘損 (damaged), 重出 (repeated), 見 with a verb for the passive.
+
+## New words for modern things
+
+| Word | Meaning | Formation |
+| --- | --- | --- |
+| 底文 | HTML source, view Code | the text that lies beneath the page, as 底本 is the text beneath an edition |
+| 版式 | view Design | the bibliographer's word for the form of a printed page |
+| 並觀 | view Split | "see side by side" |
+| 書案 | workspace | the writing desk with its things in order |
+| 屏, 察屏 | panel, inspector | standing screen; the screen for examining |
+| 籤 | tab | the slip that hangs from a scroll and names it; 籤文 (label) is its text |
+| 令帶 | ribbon | "band of commands" |
+| 況欄 | status bar | "column of circumstances" |
+| 問窗 | dialog | "window that asks" |
+| 檔 | file | the Qing word for a kept record |
+| 書件, 清冊 | resource, manifest | a piece of the book; the checked inventory of officials |
+| 讀次 | reading order, spine | "sequence of reading" |
+| 書志 | metadata | the bibliographer's record of a book |
+| 鉤連, 錨記, 斷連 | link, anchor, broken link | "hooked together"; "anchor mark"; "severed link" |
+| 筆位 | caret | "place of the brush" |
+| 文塊 | block | "piece of text" |
+| 元, 屬, 性 | element, attribute, property | the unit; what belongs to it; its nature |
+| 擇符 | selector | "sign that chooses" |
+| 體式, 式表 | style, stylesheet | form and manner; table of forms |
+| 範, 範式 | pattern, regular expression | mould; formula that serves as a mould |
+| 規式 | profile | rule and form |
+| 條例, 試行, 階, 計 | rule, dry run, stage, plan | statutes; trial; step of a stair; plan |
+| 偕行 | synchronization | "go together", *Book of Songs* |
+| 舒卷 | scrolling | unrolling and rolling a scroll |
+| 影本 | scan | a copy that keeps the likeness, as in 影寫 |
+| 救存本 | recovery version | "copy kept for rescue" |
+| 無礙 | accessibility | "without hindrance" |
+| 代文 | alternative text | "text in place" of the image |
+| 隱連號, 連號, 橫線 | soft hyphen, hyphen, dash | hidden joining mark; joining mark; horizontal line |
+| 上小字, 下小字 | superscript, subscript | small character above or below |
+| 斷字 | hyphenation | "cut the word" |
+| 轉寫 | transliteration | "write over" into another script |
+| 排葉, 帖, 溢邊, 裁記, 眉題 | imposition, signature, bleed, crop marks, running header | arranging leaves; folded bundle; overflowing edge; marks for cutting; title at the brow |
+| 印書規式, 印前檢 | print profile, preflight | rule for printing; check before printing |
+| 碼, 字碼, 碼位, 碼節 | code number, encoding, code point, byte | from 碼子, the merchants' numerals; its place; its segment |
+| 影點 | pixel | "point of the image" |
+| 機文, 機令 | computer code, script | text or order for the machine |
+| 覽網器, 貼板, 捷鍵 | browser, clipboard, shortcut | instrument for viewing the net; board for pasting; quick key |
+| 部, 司, 能 | module, handler, capability | division, office in charge, ability |
+| 匣 | archive (ZIP) | box in which files are packed |
+| 存照 | snapshot | the copy kept as evidence, on deeds |
+| 校事 | project | the business of collation |

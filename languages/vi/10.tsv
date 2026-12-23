@@ -1,0 +1,300 @@
+2701	Để trống thì kế thừa siêu dữ liệu của sách.
+2702	Ghi đè xếp hạng
+2703	Để trống thì kế thừa xếp hạng Calibre của sách. Số sao từ 0 đến 5, chẳng hạn 4.5.
+2704	Ghi đè bộ sách
+2705	Để trống thì kế thừa siêu dữ liệu của sách.
+2706	Ghi đè số trong bộ sách
+2707	Để trống thì kế thừa siêu dữ liệu của sách.
+2708	Ghi đè thẻ
+2709	Để trống thì kế thừa siêu dữ liệu của sách.
+2710	Ghi đè tiêu đề
+2711	Để trống thì kế thừa siêu dữ liệu của sách.
+2712	Ghi đè tiêu đề sắp xếp
+2713	Để trống thì kế thừa siêu dữ liệu của sách.
+2714	Chiều cao dòng tối thiểu
+2715	Họ phông đơn cách
+2716	Cỡ chữ đơn cách
+2717	Gỡ bỏ khoảng cách đoạn văn
+2718	Số trang in đầu tiên
+2719	Độ dịch lẻ / chẵn
+2720	Giá trị dương dịch trang lẻ sang phải và trang chẵn sang trái.
+2721	tắt
+2722	bật
+2723	Hướng giấy
+2724	Số dòng tối thiểu cuối trang
+2725	Thuộc tính CSS khác cần gỡ bỏ
+2726	Cấu hình thiết bị đầu ra
+2727	Bản đồ số trang nâng cao
+2728	Mỗi dòng một khai báo, hoặc ngăn cách bằng dấu chấm phẩy; # mở đầu chú thích. Đánh số theo trang vật lý: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Biến thể: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Đối xứng: align = outside, inside hoặc center. Mẫu cũng có thể dùng {{physical}} và {{historical}}. Không có gì trong bản đồ được thực thi.
+2729	Khổ thành phẩm
+2730	Nén đầu ra
+2731	Chuẩn tuân thủ của đầu ra
+2732	DPI đích của hình ảnh (0 = gốc)
+2733	Chất lượng JPEG của hình ảnh lấy mẫu lại
+2734	Giữ siêu liên kết
+2735	Dàn ý / dấu trang PDF
+2736	Mã đánh dấu trung gian dễ đọc
+2737	PDF có gắn thẻ
+2738	Ưu tiên hình ảnh bìa của nguồn
+2739	Khi bật, hình ảnh thay thế chỉ được in cho sách không có trang bìa riêng; khi tắt, nó thay cho trang bìa của sách.
+2740	Giữ cỡ chữ của nguồn
+2741	Tạo chỉ mục in
+2742	Dùng kích thước của thiết bị đầu ra
+2743	Dành cho PDF dùng trên thiết bị, không phải để in ra giấy.
+2744	Dấu câu
+2745	Khoảng trang
+2746	Khoảng trang tùy chỉnh
+2747	Các trang được chọn, theo cách đếm của bản xem trước, từ 1. 5-9, 12 ghi các trang từ 5 đến 9 và trang 12, 20- ghi trang 20 và mọi trang sau đó, còn -4 ghi bốn trang đầu.
+2748	Những gì Xuất PDF ghi: tất cả các trang, trang mà bản xem trước đang hiện, hoặc các trang nêu trong khoảng trang tùy chỉnh. Bố cục và số trang vẫn là của toàn bộ bản in. Khi in theo tờ, đầu ra gồm mọi tờ có chứa một trong các trang đó, với cả hai mặt.
+2749	Gỡ bỏ hình ảnh đầu tiên
+2750	Sửa thứ tự cấp đề mục
+2751	Họ phông không chân
+2752	Chuẩn hóa ngắt cảnh
+2753	Nội dung thay dấu ngắt cảnh
+2754	Họ phông có chân
+2755	Hướng tờ giấy
+2756	Tờ giấy vật lý
+2757	Cỡ trang trên tờ
+2758	Vừa với tờ co giãn đều các trang, lớn lên hoặc nhỏ đi, để lấp đầy vùng máy in in được. Dạng xem tờ và phần kiểm tra trước in nêu tỷ lệ. Ở cỡ thật không có gì được co giãn.
+2759	Số trang mỗi tay sách
+2760	Dùng cho tay sách tùy chỉnh: một bội số của bốn, vì mỗi tờ gấp có bốn trang.
+2761	Cỡ cơ sở
+2762	Thang cỡ chữ
+2763	Các cỡ tương ứng với các bậc cỡ chữ logic.
+2764	Số trang đầu không đánh số
+2765	Giữ kiểu nội tuyến của nguồn
+2766	quy tắc @page
+2767	quy tắc cho p
+2768	quy tắc cho html hoặc body
+2769	Sau đoạn văn
+2770	Trước đoạn văn
+2771	Vị trí bắt đầu đọc (XPath)
+2772	Đã thay đổi từ {0}
+2773	Loại trừ {0}, vốn cũng đang bật: bản in không áp dụng mục nào
+2774	Được đặt rõ là trống hoặc bằng không trong cấu hình; thay cho {0}
+2775	Từ CSS của sách ({1}): {0}
+2776	Từ thiết bị đầu ra: {0}
+2777	Từ hướng trang của sách: {0}
+2778	Kế thừa (mặc định {0})
+2779	Chỉ thay đổi cách giao diện hiện giá trị; bản in không dùng
+2780	Đặt trong cấu hình; thay cho {0} từ CSS của sách
+2781	Đặt trong cấu hình; thay cho {0} từ hướng trang của sách
+2782	Giá trị {0} của cấu hình không được chấp nhận và không có tác dụng. {1}
+2783	Đặt trong cấu hình
+2784	Chỉ có tác dụng khi {0} đang bật
+2785	Chỉ có tác dụng khi {0} là “{1}”
+2786	Từ CSS của sách: {0}, vì “{1}” đang bật. Giá trị {2} của cấu hình không được áp dụng.
+2787	Từ thiết bị đầu ra: {0}, vì “{1}” đang bật. Giá trị {2} của cấu hình không được áp dụng.
+2788	{0}: {1}. Đã lưu trong cấu hình in; bản in của bản hiệu đính dùng giá trị này.
+2789	Nhúng tập con của phông chữ
+2790	Gồm cả chương được phát hiện
+2791	Cho phép nhãn trùng, đích khác nhau
+2792	Loại trừ tiêu đề (regex)
+2793	XPath cấp 1
+2794	XPath cấp 2
+2795	XPath cấp 3
+2796	Số liên kết mục lục dự phòng tối đa
+2797	Nguồn mục lục
+2798	Mục lục để in
+2799	Ngưỡng liên kết dự phòng
+2800	Đề mục mục lục
+2801	Chuyển tự
+2802	Đơn vị hiển thị
+2803	Nối dòng bị ngắt
+2804	Hệ số nối dòng
+2805	Mức nhật ký
+2806	Số dòng tối thiểu đầu trang
+2807	CSS của sách không nêu cài đặt in nào trong số này.
+2808	CSS của sách nêu {0}. Cài đặt nào cấu hình không đặt sẽ kế thừa từ đó.
+2809	Biểu định kiểu dài hơn {1} ký tự không được tính đến: {0}.
+2810	Mục lục và chỉ mục
+2811	Bìa và siêu dữ liệu
+2812	CSS và kiểu
+2813	Chẩn đoán
+2814	Phông chữ
+2815	Phỏng đoán
+2816	Loại cài đặt in
+2817	Thiết lập trang
+2818	Đoạn văn
+2819	Cài đặt PDF
+2820	Đầu trang và chân trang
+2821	Tờ giấy và đóng gáy
+2822	Phát hiện cấu trúc
+2823	Chuẩn hóa văn bản
+2824	Quy tắc biến đổi
+2825	Thay đổi {0}
+2826	{0} ({1}): giá trị {2} không được chấp nhận, nên trường này kế thừa
+2827	{0}: cài đặt không được hỗ trợ, giữ nguyên
+2828	Các trường này không có tác dụng ở đây và được ghi lại nguyên vẹn khi xuất. Chọn một giá trị bị từ chối để hiện trường của nó; Enter chuyển đến trường đó.
+2829	Phát hiện về cấu hình ({0})
+2830	Nhóm cài đặt in
+2831	Giữ loại này khi mở dải băng in khác
+2832	Chỉ cài đặt đã thay đổi
+2833	Chưa mở sách nào, nên cài đặt chỉ kế thừa từ thiết bị và giá trị mặc định.
+2834	Không có cài đặt in nào phù hợp.
+2835	Các trang của sách chạy từ phải sang trái, nên sách được đóng ở cạnh phải trừ khi cấu hình đặt cạnh khác.
+2836	Làm lại thay đổi cài đặt in
+2837	Làm lại thay đổi cài đặt in: {0}
+2838	Đặt lại loại
+2839	Đặt lại {0}
+2840	Đặt lại nhóm
+2841	{0} quy tắc biến đổi được lưu trong cấu hình. Chỉnh sửa chúng bằng các lệnh quy tắc Văn bản, CSS và HTML (issues #454–#456).
+2842	Tìm cài đặt in
+2843	Đã lưu trong cấu hình in “{0}”. Bản in của bản hiệu đính được dàn trang theo các cài đặt này, trừ những cài đặt có trường cho biết bản in chưa áp dụng.
+2844	Hoàn tác thay đổi cài đặt in
+2845	Hoàn tác thay đổi cài đặt in: {0}
+2846	{0}: không được hỗ trợ, giữ nguyên
+2847	Vị trí không có trang: {0}.
+2848	Các trang được in ở {0} % cỡ của chúng để vừa với tờ.
+2849	Tay sách cuối chứa {0} trên {1} trang.
+2850	Thành phần sách
+2851	Bố cục trang
+2852	Chuẩn bị
+2853	Đầu ra in
+2854	Trình bày chữ
+2855	Chuẩn hóa văn bản, phỏng đoán và phát hiện cấu trúc lại được kế thừa.
+2856	Dự án dùng cấu hình in đã giữ “{0}”.
+2857	Không lưu được cấu hình in.
+2858	Cấu hình in “{0}” là bản sao của cấu hình trước.
+2859	Cấu hình in “{0}” được giữ cùng các mẫu đặt sẵn của bạn.
+2860	Cấu hình in
+2861	Cấu hình in mới “{0}”: mọi cài đặt đều kế thừa.
+2862	{0} không thay đổi: {1}
+2863	{0} nằm trong trình kiểm tra cài đặt in.
+2864	Dùng cấu hình “{0}”
+2865	Trước: Bản gốc
+2866	Trước: cấu hình trước “{0}”
+2867	Không tạo được bản in để so sánh: {0}
+2868	{0} cần Bản gốc, hoặc một cài đặt in đã thay đổi trong dự án này, để so sánh với bản in.
+2869	Không có gì để so sánh với bản in: dự án không có Bản gốc và không có cấu hình trước đó.
+2870	Đã lưu dữ liệu chẩn đoán in vào {0}.
+2871	Chưa lưu được dữ liệu chẩn đoán in: {0}
+2872	Đang dàn trang bản in…
+2873	Sách, bản nháp, cấu hình in hoặc dạng xem in đã thay đổi. Thử lại.
+2874	Kiểm tra trước in liệt kê {0} cảnh báo.
+2875	Đã xuất PDF gồm {0} trang sang {1}.
+2876	Đã xuất PDF gồm {0} mặt tờ sang {1}.
+2877	Không tạo được bản xem trước in: {0}
+2878	Muốn in cần có ứng dụng máy tính; bản dựng này không có bộ máy in.
+2879	Đã lưu báo cáo in vào {0}.
+2880	Chưa lưu được báo cáo in: {0}
+2881	Đã nhúng {0} vào cấu hình in.
+2882	Không nhúng được bìa. {0}
+2883	Nhúng bìa từ tệp…
+2884	Đã xuất cấu hình in “{0}” sang {1}.
+2885	Nhập tệp cấu hình…
+2886	Đã nhập cấu hình in “{0}” từ {1}.
+2887	Không nhập được {0}: {1}
+2888	Bản in áp dụng các cài đặt PDF và chẩn đoán mà cấu hình nêu: {0}.
+2889	Máy in
+2890	Mặt giấy
+2891	Giấy
+2892	Co giãn
+2893	Vừa với giấy
+2894	In
+2895	Không có máy in nào ở đây. Xuất PDF lưu cùng bản in đó vào một tệp mà mọi chương trình đều in được.
+2896	Đang hỏi máy in về các khả năng của nó…
+2897	Một mặt
+2898	Hai mặt, lật theo cạnh dài
+2899	Hai mặt, lật theo cạnh ngắn
+2900	Theo trang, {0}
+2901	Giấy trong máy in
+2902	Các trang, {0}, lớn hơn giấy và bị mất mép ở cỡ thật.
+2903	Các trang, {0}, nhỏ hơn giấy và được in ở giữa giấy.
+2904	Máy in này để trống {0} {2} dọc các mép, nhiều hơn {1} {2} mà cấu hình dự tính.
+2905	Máy in này không tự lật giấy, nên chỉ in một mặt.
+2906	Bản in trước vẫn đang được gửi đến máy in.
+2907	Chưa in: {0}
+2908	Đã gửi bản in đến {0}.
+2909	Đã chuyển bản in cho hộp thoại in của thiết bị này.
+2910	Đang dàn trang bản in…
+2911	Đang gửi bản in…
+2912	Việc dàn trang bản in đã dừng. Việc này sẽ bắt đầu lại khi sách hoặc cấu hình thay đổi lần tới.
+2913	Không phông chữ nào có ký hình cho “{0}” (U+{1}); trang hiện một ô trống ở chỗ đó.
+2914	Cấu hình nêu PDF/UA-1, vốn cần ngôn ngữ của văn bản, nhưng cả sách lẫn cấu hình đều không nêu; tệp có gắn thẻ nhưng không khai báo PDF/UA-1.
+2915	{0} Bản in không dùng tệp phông chữ này của sách và trình bày văn bản đó bằng phông chữ dự phòng.
+2916	Không dùng được tệp phông chữ “{0}” của sách: tệp bị hỏng, bị mã hóa hoặc thuộc loại BookProof không hỗ trợ. Bản in trình bày văn bản đó bằng phông chữ dự phòng.
+2917	Tệp phông chữ “{0}” của sách không nêu quyền nhúng mà BookProof đọc được. Bản in dùng tệp này mà chưa xác nhận giấy phép cho phép nhúng.
+2918	Mục “{0}” trong mục lục không dẫn đến nơi nào trong sách in; mục này không có số trang.
+2919	Bộ lọc mục lục “{0}” không phải biểu thức chính quy dùng được; không mục nào bị lược bỏ.
+2920	Nhãn trang của mục lục in không ổn định: số trang mà một số mục nêu có thể khác với trang mà chúng dẫn đến.
+2921	{0} đã là văn bản Unicode; bảng mã đầu vào {1} không được áp dụng cho nó.
+2922	Không đọc được {0} theo bảng mã {1}; tài liệu được in theo khai báo của chính nó.
+2923	Cấu hình tắt việc nhúng hoặc tạo tập con phông chữ. PDF vẫn nhúng tập con của các phông chữ được dùng.
+2924	Thang cỡ chữ phải liệt kê {0} cỡ tính bằng point, từ nhỏ nhất. Thang mặc định được dùng.
+2925	Cước chú “{0}” của {1} cao hơn phần chân của một trang, và bản in không tách được nó, nên nó bị thiếu trong bản in. Đặt cước chú sau chương, sau sách hoặc tại nguồn của chúng.
+2926	Cước chú “{0}” trong {1} được in ở trang PDF {2}. Tham chiếu đầu tiên của nó nằm ở trang PDF {3}.
+2927	Gạch nối từ đang bật, nhưng một số văn bản chưa khai báo ngôn ngữ. Các từ đó chỉ được gạch nối ở nơi văn bản có gạch nối mềm.
+2928	Gạch nối từ tự động không tìm thấy điểm ngắt nào trong các từ mẫu của ngôn ngữ {0}.
+2929	Chỉ mục liệt kê thuật ngữ “{0}” trong {1} mục; chỉ mục in gộp các trang của chúng vào một mục.
+2930	Chỉ mục in đang bật, nhưng sách không đánh dấu thuật ngữ chỉ mục nào; không có chỉ mục nào được in.
+2931	Mục chỉ mục “{0}” nêu một nơi không có trong sách in; mục này không có số trang ở đó.
+2932	Mục chỉ mục “{0}” lại trỏ đến {1}, nơi một vị trí trước đó đã nêu; chỉ mục in chỉ nêu trang đó một lần.
+2933	Mục chỉ mục “{0}” trỏ đến {1}, nơi sách không đánh dấu thuật ngữ chỉ mục nào; chỉ mục in lược bỏ trang đó.
+2934	Nhãn trang của chỉ mục in không ổn định: số trang mà một số mục nêu có thể khác với trang chứa thuật ngữ.
+2935	Sách không có phần chỉ mục; chỉ mục in nằm trong một tài liệu riêng sau tài liệu cuối, dưới đề mục chỉ mục của cấu hình.
+2936	{0} Bản in trình bày văn bản bằng phông chữ đã cài đặt này, và bộ máy in không thể loại khỏi PDF phông chữ mà nó dùng để vẽ. Chọn phông chữ khác trước khi phân phối PDF.
+2937	PDF chỉ nêu siêu dữ liệu XMP khi có ngày xuất bản, nên các trường đầu ra này không được ghi vào PDF: {0}.
+2938	PDF/A chỉ cho phép các lược đồ siêu dữ liệu mà nó khai báo, nên các trường đầu ra này không được ghi vào PDF: {0}.
+2939	Tham chiếu ghi chú “{0}” trong {1} không dẫn đến ghi chú nào của sách in; liên kết của nó không dẫn đến đâu.
+2940	Tham chiếu ghi chú “{0}” trong {1} dẫn đến một ID mà {2} phần tử trong tài liệu cùng mang; bản in liên kết đến phần tử đầu tiên.
+2941	Ngôn ngữ đầu ra của cấu hình không phải thẻ ngôn ngữ như “sr-Latn”. Ngôn ngữ của sách được dùng.
+2942	Cấu hình bật cả “không có khoảng cách đoạn văn” và “dòng trống giữa các đoạn văn”. Hai cài đặt này loại trừ nhau, nên không cài đặt nào được áp dụng.
+2943	Bản in không áp dụng cài đặt “{0}” như cấu hình nêu: phiên bản này không làm được điều đó.
+2944	Quy tắc CSS trong cấu hình in yêu cầu giữ kiểu nội tuyến.
+2945	Phỏng đoán không đọc được {0}; tài liệu được in như đã viết.
+2946	Các thụt lề gõ tay giữ nguyên trong bản in vì không đặt được thụt lề CSS của chúng: {0}
+2947	{0} đề xuất phỏng đoán không đủ chắc chắn để tự động áp dụng cho bản in; xem lại chúng bằng Xử lý phỏng đoán.
+2948	Chỉ quy tắc văn bản trong cấu hình in mới hỗ trợ biểu thức chính quy.
+2949	Quy tắc in {0}
+2950	Quy tắc in {0} không được áp dụng. {1}
+2951	Đầu trang hoặc chân trang không vừa: lề không đủ chỗ ở khoảng cách đã đặt, hoặc văn bản rộng hơn vùng văn bản.
+2952	Đầu trang hoặc chân trang nêu “{0}”, vốn không phải mã thay thế; nội dung này được in như đã viết.
+2953	{0} khai báo viết gọn trong {1} được giữ như đã viết vì không thể tách chắc chắn giá trị của chúng.
+2954	{0} chiều cao dòng trong {1} không so sánh được với chiều cao dòng tối thiểu nên được giữ như đã viết.
+2955	{0} khai báo viết gọn trong {1} vẫn giữ màu vì bộ lọc màu không bỏ màu khỏi khai báo viết gọn mà nó không mở rộng.
+2956	{0}, dòng {1}
+2957	{0} không liên kết cùng các biểu định kiểu như tài liệu đầu tiên; trong bố cục in, mọi biểu định kiểu áp dụng cho toàn bộ sách.
+2958	Bố cục in không vẽ được hình ảnh {0}.
+2959	Bố cục in không tải được {0}; phần tham chiếu đến nó được in mà không có nó.
+2960	Không giải mã được {0} bằng bảng mã mà nó khai báo; tài liệu này không được in.
+2961	{1} có nội dung mà bản in không thể trình bày đúng ý của sách: <{0}>, {2}×. So sánh các trang in với sách.
+2962	Một công thức trong {0} rộng hơn trang nên bị cắt bớt.
+2963	Văn bản “{0}” bị cắt bởi khung chứa nó.
+2964	Bố cục in không áp dụng các thuộc tính {1} của phần tử gốc hoặc phần tử body trong {0}.
+2965	Thứ tự đọc liệt kê {0}, vốn không có trong sách; tài liệu này không được in.
+2966	Không rõ mẫu lề “{0}”; các trang dùng lề “{1}”.
+2967	Độ dịch lẻ/chẵn đẩy văn bản {0:0.#} pt qua mép xén; lề đó được in bằng không.
+2968	Mục lục
+2969	Chỉ mục
+2970	Ghi chú
+2971	Biểu thức vị trí bắt đầu đọc “{0}” không chọn phần tử nào; PDF mở ở trang đầu.
+2972	Danh tính của điểm neo hiệu chuẩn không rõ ràng.
+2973	Cước chú {0}
+2974	Nhãn trang in không phải dạng số cần được hiệu chuẩn.
+2975	Ánh xạ không cho ra số thứ tự trang PDF vật lý dương.
+2976	Việc duyệt phép chiếu cần có tài liệu.
+2977	Danh tính của mốc trang nguồn không rõ ràng.
+2978	Thiếu mốc trang nguồn.
+2979	Ghi chú không được tham chiếu {0}
+2980	Một tệp đính kèm được giữ lại của dự án xung đột với mục hiện tại: {0}
+2981	Các chú giải đã thay đổi trong lúc đó; thử lại.
+2982	Áp dụng hoặc bỏ các bản nháp trước khi thay sách.
+2983	Áp dụng hoặc bỏ các bản nháp của {0} trước khi Hoàn tác hoặc Làm lại các thay đổi đã áp dụng.
+2984	Bộ đệm thuộc về một phiên khác.
+2985	Lưu một bản sao tương thích với tên tệp khác. Dự án gốc được bảo vệ khỏi bị ghi đè.
+2986	Sửa các bản nháp nguồn không hợp lệ trước khi chỉnh sửa nội dung này.
+2987	Xung đột bản nháp trong {0}; tải lại hoặc bỏ bản nháp.
+2988	Lịch sử bản nháp không còn khớp với nguồn.
+2989	{0} có bản nháp không hợp lệ. Sửa hoặc bỏ bản nháp đó trước khi Bản hiệu đính thay đổi; các bản nháp hợp lệ được áp dụng cùng với thay đổi.
+2990	Nét mực đã thay đổi trong lúc đó; thử lại.
+2991	Bản kê khai dự án không hợp lệ.
+2992	Cài đặt không gian làm việc không hợp lệ; đã khôi phục các dạng xem mặc định.
+2993	Thiếu sách: {0}
+2994	Không có sách ở bên đó để gỡ bỏ.
+2995	Không phải dự án BookProof.
+2996	Mở một cuốn sách trước.
+2997	Mở một EPUB hiệu đính trước.
+2998	Mở một bản hiệu đính trước.
+2999	Bản hiệu đính, bản nháp hoặc cấu hình đã thay đổi. Xem trước lại việc tối ưu hóa.
+3000	Phạm vi so sánh của dự án không được hỗ trợ. Dự án chưa được mở hay thay đổi.

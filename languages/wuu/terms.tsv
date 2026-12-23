@@ -1,0 +1,301 @@
+Original	原本
+Revision	修订本
+Draft	草稿
+Comparison	对照
+Changes	改动
+Correction	更正
+Reviewed	审过了
+Synchronization	同步
+Code	代码
+Design	设计
+Split	分屏
+Workspace	工作区
+Panels	面板
+Inspector	检查器
+Recovery versions	恢复版本
+Annotations	批注
+Highlight	高亮
+Bookmarks	书签
+Ink	墨迹
+OCR	OCR
+Scan	扫描件
+Source coordinates	来源坐标
+Rules	规则
+Dry run	试跑
+Accept	接受
+Reject	拒绝
+Soft hyphen	软连字符
+Contents	目录
+Index	索引
+Manifest	清单
+Reading order (spine)	阅读顺序（spine）
+Page list	页码表
+Page marker	页码标记
+Page break	分页符
+Metadata	元数据
+Resources	资源
+Anchor	锚点
+Footnote	脚注
+Endnote	尾注
+Caption	题注
+Heading	标题
+Styles	样式
+Theme	主题
+Proofing	校对
+Spelling	拼写
+Grammar	语法
+Dictionary	词典
+Suggestion	建议
+Validation	验证
+Findings	检查结果
+Problems	问题
+Citations	引文
+Bibliography	参考书目
+References	参考文献
+Locator	引文位置
+Citation style	引文格式
+edition	版次
+Print profile	打印配置
+Preflight	印前检查
+Imposition	拼版
+Signature 16	16 页书帖
+Bleed	出血
+Crop marks	裁切标记
+Gutter	装订边
+Creep per sheet	每张爬移量
+Running header	书眉
+Duplex	双面打印
+Booklet	小册子
+Hyphenation	断字
+Minimum widow lines	寡行最少行数
+Minimum orphan lines	孤行最少行数
+PDF outline / bookmarks	PDF 大纲/书签
+Transliteration	转写
+Accessibility	无障碍
+Image without alternative text	图片呒没替代文本
+Text with too little contrast	文本对比度忒低
+Language	语言
+Open	打开
+Save	保存
+Save as	另存为
+Close	关脱
+Cancel	取消
+Apply	应用
+OK	好
+Yes	是个
+No	勿是
+Insert	插入
+Delete	删脱
+Remove	拿脱
+Replace	替换
+Edit	编辑
+Add	添加
+Undo	撤销
+Redo	重做
+Copy	复制
+Cut	剪切
+Paste	粘贴
+Find	寻
+Search	搜索
+Filter	筛选
+Select	选中
+Choose	拣
+Show	显示
+Hide	囥起来
+Move up	朝上移
+Move down	朝下移
+Rename	改名
+Discard	掼脱
+Restore	恢复
+Reset	重置
+Refresh	刷新
+Update	更新
+Import	导入
+Export	导出
+Preview	预览
+Print	打印
+Publish	发布
+Run	运行
+Stop	停脱
+Continue	继续
+Retry	再试一趟
+Browse	浏览
+New	新建
+Duplicate	复制一份
+Merge	合并
+Undock	拆出来
+Zoom	缩放
+Settings	设置
+Preferences	偏好设置
+Options	选项
+Default	默认
+Custom	自定义
+Automatic	自动
+None	呒没
+All	全部
+Current	当前
+Previous	上一个
+Next	下一个
+First	第一个
+Last	最后一个
+File	文件
+Folder	文件夹
+Path	路径
+Document	文档
+Book	书
+Project	项目
+Edition	版本
+Chapter	章
+Section	节
+Page	页面
+Paragraph	段落
+Sentence	句子
+Word	词
+Character	字符
+Line	行
+Column	列
+Row	行
+Cell	单元格
+Table	表格
+List	列表
+Image	图片
+Cover	封面
+Link	链接
+Target	目标
+Label	标签
+Note	注释
+Marker	标记
+Selection	选中内容
+Caret	光标
+Range	范围
+Block	块
+Element	元素
+Attribute	属性
+Property	属性
+Value	值
+Class	类
+Tag	标签
+Selector	选择器
+Style sheet	样式表
+Source	源码
+Text	文本
+Font	字体
+Size	大小
+Spacing	间距
+Margin	边距
+Indent	缩进
+Alignment	对齐
+Colour	颜色
+Border	边框
+Layout	布局
+Panel	面板
+Tab	标签页
+Window	窗口
+Dialog	对话框
+Ribbon	功能区
+Toolbar	工具栏
+Status bar	状态栏
+Button	按钮
+Field	字段
+Shortcut	快捷键
+Command	命令
+View	视图
+Theme	主题
+Light	浅色
+Dark	深色
+High contrast	高对比度
+Error	错误
+Warning	警告
+Message	消息
+Valid	有效
+Invalid	无效
+Unsaved	还呒没保存
+Saved	保存好了
+Applied	应用好了
+Pending	等处理
+Missing	缺脱
+Empty	空个
+Unknown	勿晓得
+Available	可以用
+Unavailable	勿好用
+Read only	只读
+Printer	打印机
+Paper	纸头
+Sheet	印张
+Header	页眉
+Footer	页脚
+Outline	大纲
+Profile	配置
+Reader	阅读器
+Editor	编辑器
+Author	作者
+Title	题名
+Publisher	出版社
+Year	年份
+Language	语言
+Library	文库
+Collection	分类
+Record	记录
+Item	条目
+Identifier	标识符
+API key	API 密钥
+Account	账号
+Password	密码
+Rule	规则
+Pattern	模式
+Regular expression	正则表达式
+Match	匹配项
+Replacement	替换文本
+History	历史
+Version	版本
+Backup	备份
+Report	报告
+Result	结果
+Quotation marks	引号
+Dash	破折号
+Superscript	上标
+Subscript	下标
+Bold	粗体
+Italic	斜体
+Underline	下划线
+! Possession, attribution (of, 的)	个 — 文档个标题, 选中个文本. Never 的, 嘅, 葛, 箇. Leave it out in short captions (文档标题)
+! Not (不)	勿 — 勿会, 勿是, 勿好. Never 不, 弗, 伐. 不 stays only inside fixed Chinese compounds, and these are better avoided
+! Have not, there is no (没有)	呒没 — 呒没改动, 呒没保存. Not yet: 还呒没. Never 没有, 无没, 呒么
+! Do not (prohibition)	勿要
+! In, at (在)	辣 + place + 里向/浪 — 辣文档里向, 辣页面浪. Never 在, 勒, 垃
+! Being in a state, being done (着, 正在)	辣海 — 正辣海保存 (= is saving) is written 辣海保存; 文件还开辣海; 选项开辣海. Status line with an ellipsis: 辣海保存…
+! Inside, on, under, before, after, outside	里向, 浪 (after a noun), 下头, 前头, 后头, 外头; standing alone, above = 上头
+! Give, let, passive (给, 让, 被)	拨 — 拨图片加题注; 文件拨别个程序改过了. To let = 让. Never 给, 被
+! Object before the verb (把)	拿 — 拿草稿应用到修订本. Never 把, 将
+! All, both (都)	侪 — 草稿侪保存好了. As an attribute 全部 (全部文档), 所有 is not used
+! This, these, this kind, here, so	搿 + classifier: 搿个, 搿眼, 搿种, 搿搭, 搿能. Never 这, 迭, 辩, 葛
+! That, those, there	伊个, 伊眼, 伊面. Never 那
+! He, she, it; they	伊; 伊拉. For things better repeat the noun or leave the pronoun out. Never 他, 它, 他们
+! You	侬, only where the sentence needs it; mostly without a pronoun. No 您, no 请: the imperative stands bare. BookProof is named, never 阿拉
+! And, with (和, 与, 跟)	搭 — 原本搭修订本. For three things: A、B 搭 C. Never 和, 与, 跟. Or: 或者 (in short captions /)
+! Resultative "away, gone, finished off"	脱 — 删脱, 拿脱, 关脱, 掼脱, 停脱, 缺脱, 忘记脱
+! Completed action (了)	verb + 了 + object, and 了 at the end; done successfully: verb + 好了 (保存好了, 导出好了). Never 已 alone; already = 已经. Not 仔, so that there is one spelling
+! Cannot	verb + 勿 + result: 打勿开, 寻勿着, 读勿出, 保存勿了; otherwise 勿好 + verb (= may not, is not possible). Never 无法, 不能, 不可
+! Can, may	可以. Must, have to: 要 or 一定要. Need not: 勿需要
+! If; because; so; but; only	假使; 因为; 所以; 不过; 只. Never 如果, 若, 但是, 仅
+! When, while; before, after an action	…个辰光; …之前, …之后. Never 时候, 时. Time (clock) = 时间
+! What, which, how, why, where	啥, 阿里个, 哪能, 为啥, 阿里搭. Never 什么, 哪个, 怎么
+! Thing; self; other; together; a little	物事; 自家; 别个; 一道; 一眼
+! Again, once more; times	再 + verb + 一趟; 趟 is the counter for times (三趟). Never 次, 重新
+! Too, very, more	忒, 老, 更加. Never 太, 很
+! To look for, find	寻, found 寻着, not found 寻勿着. Never 找
+! Hide	囥 — 囥起来 as a command, 囥脱了 for hidden is not used: hidden = 囥起来个
+! To, from, towards	到; 从; 朝. By way of = 用
+! Every; same; different	每个; 一样个; 勿一样个
+! Commands and buttons	the bare verb first: 打开文档, 删脱脚注, 插入图片. No 一下, no 请, no final particle
+! Questions	V + 𠲎 is not used (rare character). Write 要勿要 + verb + ？ (要勿要掼脱草稿？), 是勿是
+! Source	code of a document 源码; a cited work 文献; a place of origin (where text or a file comes from) 来源; the original source file 源文件
+! Heading and Title	Heading inside the text 标题; Title of a book or work 题名; Caption of a table or an image 题注
+! Printing	Paper 纸头; page 页面, as a counter 页; sheet 印张; side of the paper 面. Side meaning Original or Revision: 一边
+! Quotation marks	“ ”, inside them ‘ ’
+! Punctuation	full-width ， 。 ： ； ？ ！ （ ） in sentences and captions; enumeration 、; ellipsis one character …; · and × stay as in English
+! Spaces	one space between Chinese characters and Latin letters, digits or {0} (打开 EPUB 文件, 第 {0} 页); no space beside full-width punctuation (草稿：{0})
+! Numbers and nouns	noun first, colon, number (草稿：{0}); in a sentence number + classifier ({0} 个文件, {0} 处改动, {0} 条警告, {0} 页). Chinese has no plural, so both are right for every number
+! Foreign words	EPUB, HTML, CSS, PDF, OCR stay Latin without endings: EPUB 个清单, PDF 文件
+! Full stop	a sentence in a help text or message ends with 。; captions and titles have none
+! Script	Simplified characters only. Do not use rare characters outside this list

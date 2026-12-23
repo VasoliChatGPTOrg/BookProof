@@ -1,0 +1,300 @@
+5101	Ngôn ngữ phần tử đã chọn…
+5102	Mở một EPUB để bắt đầu
+5103	Biểu trưng BookProof không có đường vectơ.
+5104	Biểu trưng BookProof phải dùng khung nhìn chuẩn 24 đơn vị.
+5105	Bản dựng này thiếu danh mục giao diện tiếng Serbia.
+5106	{0} · {1}\n\nTài liệu này có bản nháp chưa áp dụng. Lưu dự án gồm mọi bản nháp đang mở. Bỏ chỉ ảnh hưởng đến bản nháp này. Đóng không bao giờ gỡ bỏ tài nguyên khỏi EPUB.
+5107	Phát hiện này mô tả nội dung đã áp dụng; nguồn của nó có bản nháp đang chờ. Hãy áp dụng hoặc bỏ bản nháp đó rồi chạy Xác thực, hoặc dùng chẩn đoán cú pháp nguồn hiện tại của nó.
+5108	Đối tượng không phải Exception chưa được xử lý: {0}
+5109	UTF-8
+5110	UTF-8 khi Áp dụng
+5111	Đã đổi cấu hình xác thực · việc xác thực và Xuất dùng cấu hình này · lưu dự án để giữ
+5112	Xác thực: {0}
+5113	Chờ công cụ hoặc thao tác tài liệu hiện tại hoàn tất.
+5114	XHTML
+5115	Bảng nhớ tạm của hệ thống không khả dụng.
+5116	Lệnh này không khả dụng cho nguồn đã chọn.
+5117	Thay thế…
+5118	Không thể giải mã hình ảnh.
+5119	Dấu chỉ dẫn chỉ để xem: · dấu cách, → tab, ° dấu cách không ngắt, ¬ gạch nối mềm, ↵ ngắt dòng, ¶ cuối đoạn văn. Sao chép và xuất giữ nguyên văn bản ban đầu.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Ngôn ngữ giao diện: {0} · không gian làm việc đang mở giờ dùng ngôn ngữ này · ngôn ngữ sách không thay đổi
+5123	Đổi thẻ
+5124	Phông văn bản
+5125	Đang mở…
+5126	Đã hủy · không gian làm việc không có kết quả mới cho đến lần làm mới tiếp theo
+5127	Đang so sánh và dàn trang…
+5128	Đang xác thực…
+5129	Đang kết xuất trang PDF…
+5130	Đang tìm kiếm…
+5131	thao tác giao diện
+5132	Tìm kiếm mọi nơi (nhấn Shift hai lần); chỉ tìm lệnh: {0}
+5133	Vẽ các mốc trang bản in của chính sách (doc-pagebreak) cùng nhãn trang. BookProof không bao giờ tự đặt ra ngắt trang: sách không có mốc trang thì không hiện gì.
+5134	macOS đã cách ly bản BookProof chưa ký này. Nếu bạn tin cậy nguồn của nó, có cho phép chỉ riêng bản này mở không? [y/N]
+5135	Chạy BookProof.sh trong Terminal để xem xét và cho phép bản tải về này trước khi mở.
+5136	Đã hủy khởi chạy BookProof.
+5137	macOS không thể cho phép bản BookProof này. Hãy kiểm tra xem bạn có quyền sửa đổi thư mục của nó không, rồi chạy lại BookProof.sh.
+5138	Gói BookProof không vượt qua kiểm tra tính toàn vẹn của tệp. Hãy xem chi tiết ở trên, rồi tải về và giải nén một bản mới từ bản phát hành chính thức trên GitHub.
+5139	Chủ đề ứng dụng
+5140	Loại
+5141	{0} {1}
+5142	Phát hiện xác thực theo loại: {0}
+5143	Liệt kê vấn đề xác thực thuộc mọi loại
+5144	Chỉ liệt kê vấn đề xác thực thuộc {0}
+5145	Đã hủy xác thực · kết quả hoàn tất gần nhất được giữ lại
+5146	Bản nháp ({0})
+5147	Thu nhỏ cửa sổ
+5148	Phóng to hoặc khôi phục cửa sổ
+5149	Đóng cửa sổ
+5150	Ngôn ngữ {0}
+5151	Dải băng
+5152	Chưa chọn văn bản
+5153	Gạch chân văn bản được định dạng trực tiếp, bằng thuộc tính style hoặc lớp định dạng được tạo, để phân biệt với văn bản chỉ kế thừa kiểu có tên. Các dấu này không bao giờ được đưa vào sách.
+5154	Đánh dấu văn bản khác nhau giữa các sách được so sánh. Tắt dấu vẫn giữ kết quả so sánh, bộ lọc và thay đổi đã chọn; các dấu này không bao giờ được đưa vào sách.
+5155	Gỡ bỏ {0} khỏi dự án?
+5156	Cập nhật bản ghi từ Zotero
+5157	Chiều cao dòng
+5158	Chọn sách gốc hoặc PDF để so sánh với bản hiệu đính
+5159	Chỉnh sửa
+5160	So sánh
+5161	Đọc
+5162	In / Dàn trang
+5163	Cấu trúc
+5164	Duyệt / Soát lỗi
+5165	Xuất bản
+5166	Kiểu / Trình bày chữ
+5167	Tham khảo / Nghiên cứu
+5168	Trợ năng
+5169	Tự động hóa
+5170	Thiết kế không gian làm việc
+5171	Không gian làm việc {0}
+5172	Không gian làm việc {0} đang mở.
+5173	Tìm liệt kê {1} vị trí mà Bản hiệu đính nêu {0}.
+5174	Loại tìm kiếm {0} không hợp lệ hoặc bị trùng.
+5175	Đăng ký menu ứng dụng cho {0} không hợp lệ hoặc bị trùng.
+5176	Đăng ký dải băng cho {0} không hợp lệ hoặc bị trùng.
+5177	Đăng ký không gian làm việc cho {0} bị thiếu, bị trùng hoặc không hợp lệ.
+5178	Đã giữ một không gian làm việc có tên {0} hoặc cùng danh tính. Thay thế nó, hay giữ cả hai với tên có đánh số?
+5179	Thay thế
+5180	Giữ cả hai
+5181	Gợi ý tên, thuộc tính, lớp, ID và liên kết XHTML khi gõ thẻ. Không chèn gì cho đến khi bạn chọn một gợi ý; {0}+Space luôn yêu cầu gợi ý.
+5182	Lần khởi chạy đầu tiên trên macOS: chạy BookProof.sh trong Terminal. Bản dựng này không có chữ ký Apple Developer ID và chưa được Apple công chứng. macOS có thể báo ứng dụng tải về chưa ký là bị hỏng. Trình khởi chạy kiểm tra mọi tệp ứng dụng trong gói, rồi hỏi trước khi chỉ gỡ cách ly khỏi BookProof.app này. Chỉ chấp thuận bản tải về từ nguồn bạn tin cậy. Sau khi chấp thuận, có thể mở BookProof.app như bình thường.
+5183	Cấu hình
+5184	Thiết lập trang
+5185	Đóng sách
+5186	Cột
+5187	Xem trước
+5188	Cài đặt
+5189	Phông chữ
+5190	Căn chỉnh
+5191	Khoảng cách
+5192	Dòng văn bản
+5193	CSS và kiểu
+5194	Văn bản
+5195	Phỏng đoán
+5196	Cấu trúc
+5197	Biến đổi
+5198	Duyệt
+5199	Bìa
+5200	Mục lục và chỉ mục
+5201	Đầu và chân trang
+5202	Đầu ra
+5203	Tờ và đóng sách
+5204	Khoảng đầu ra
+5205	Kiểm tra trước in
+5206	In
+5207	Chọn hình ảnh bìa thay thế
+5208	Xem trước bản in
+5209	Phiên bản chương trình này không có công cụ tài liệu tham khảo.
+5210	Phiên bản chương trình này không có Zotero.
+5211	Đăng ký ngăn cho {0} không hợp lệ hoặc bị trùng.
+5212	Ngăn này không được cài đặt trong phiên bản chương trình này.
+5213	So sánh ấn bản
+5214	Nhập thư viện tài liệu tham khảo
+5215	Vị trí trích của tham chiếu
+5216	Nguồn đã dùng
+5217	Làm mới trích dẫn và danh mục tham khảo
+5218	Tọa độ nguồn
+5219	Kết nối Zotero
+5220	Kết nối API web Zotero
+5221	Danh mục giao diện {0} không có văn bản bằng {1}
+5222	EPUB 2 yêu cầu spine trỏ đến một mục NCX trong bản kê khai.
+5223	NCX của EPUB 2 phải chứa bản đồ điều hướng có ít nhất một mục.
+5224	EPUB 2 không hỗ trợ các phần tử XHTML này: {0}.
+5225	EPUB 3 yêu cầu đúng một mục trong bản kê khai có thuộc tính nav.
+5226	Tài liệu điều hướng EPUB 3 phải chứa phần tử điều hướng toc.
+5227	Các quy tắc EPUB này cần một gói OPF hợp lệ.
+5228	Các quy tắc đã chọn yêu cầu phiên bản gói {0}. Đã tìm thấy {1}.
+5229	Biểu định kiểu được nhập cần được xem lại riêng; các tài nguyên lồng nhau không được tải về.
+5230	Một URL trong CSS trỏ ra ngoài sách.
+5231	{0}: kiểm tra các quy tắc content/counter riêng với so sánh từ vựng.
+5232	Siêu dữ liệu: {0}
+5233	Đã đổi
+5234	Không có liên kết trở về tham chiếu này.
+5235	Thiếu href
+5236	(không có ID)
+5237	Không thể liên kết đến trang bằng ID.
+5238	Thêm aria-label hoặc title vào mốc trang.
+5239	CHÚ THÍCH BẢN GỐC\n{0}\n\nCHÚ THÍCH BẢN HIỆU ĐÍNH\n{1}
+5240	Siêu dữ liệu gói
+5241	{0} · kiểm tra vị trí dấu mốc
+5242	{0}: {1} dấu mốc. Phân biệt theo tài liệu và ID.
+5243	Tham chiếu cước chú hỏng
+5244	Liên kết nội bộ hỏng
+5245	CSS ẩn nội dung
+5246	Nhập CSS
+5247	Phân tích CSS
+5248	ID trùng lặp
+5249	Tính tương thích nội dung EPUB
+5250	Điều hướng EPUB
+5251	Phiên bản gói EPUB
+5252	Trình xử lý sự kiện
+5253	URL thực thi được
+5254	Tài nguyên CSS bên ngoài
+5255	Tài nguyên bên ngoài
+5256	Đã thêm cước chú
+5257	Ngữ cảnh điểm neo cước chú đã đổi
+5258	Nội dung cước chú
+5259	Nhãn cước chú đã đổi
+5260	Cước chú đã chuyển chỗ
+5261	Cước chú đã chuyển vào văn bản chính
+5262	Cước chú đã chuyển ra khỏi văn bản chính
+5263	Tham chiếu cước chú
+5264	Đã gỡ bỏ cước chú
+5265	Văn bản cước chú đã đổi
+5266	Nội dung do CSS tạo
+5267	Nội dung ẩn
+5268	Nhập
+5269	Kiểu nội tuyến
+5270	Thiếu liên kết ngược của cước chú
+5271	Thiếu biểu định kiểu
+5272	Ngữ cảnh trang đã đổi
+5273	Thiếu ID trang
+5274	Nhãn trang đã đổi
+5275	Thiếu nhãn trang
+5276	Đích của danh sách trang không phải mốc trang
+5277	Đã thêm mốc trang
+5278	Đã gỡ bỏ mốc trang
+5279	Nhãn trang lặp lại
+5280	Thuộc tính chưa được chấp thuận
+5281	Lớp chưa được chấp thuận
+5282	Thuộc tính CSS chưa được chấp thuận
+5283	Phần tử chưa được chấp thuận
+5284	Siêu dữ liệu chưa được chấp thuận
+5285	Cước chú không được tham chiếu
+5286	TRƯỚC\n{0}\n\nSAU\n{1}
+5287	Toàn bộ sách
+5288	Cấu hình không hợp lệ.
+5289	Cấu hình xác thực đang dùng không cho phép các dấu định dạng nội tuyến đã sao chép.
+5290	{0} và {1} mục khác
+5291	Cấu hình xác thực đang dùng không cho phép {0}. Hãy chỉnh sửa bản nháp hoặc chủ động đổi cấu hình; các bản nháp được giữ lại.
+5292	Áp dụng các bản nháp này sẽ gây ra {0}. Hãy sửa bản nháp; chúng được giữ lại và sách không thay đổi.
+5293	Cấu hình xác thực thiếu {0}.
+5294	Định dạng nội tuyến đã sao chép chứa một dấu định dạng không được hỗ trợ.
+5295	Mỗi hàng thay thế cần đúng ba cột phân cách bằng tab.
+5296	Từ {0} có các nội dung thay thế xung đột nhau cho {1}.
+5297	Vẽ trên một đoạn văn để thêm nét mực.
+5298	Nhập một ngôn ngữ hợp lệ, một từ nguồn và nội dung thay thế dùng được.
+5299	Các từ không tách dòng không được trống và không được chứa khoảng trắng.
+5300	Nhập một thuật ngữ không trống và có chữ cái.
+5301	Cài đặt sửa trình bày chữ không hợp lệ.
+5302	Nhập một mẫu nguyên văn không trống và nội dung thay thế hợp lệ theo dạng cũ => mới.
+5303	Phát hiện này không đưa ra nội dung thay thế đó.
+5304	Chọn văn bản cần chú giải trước.
+5305	Chọn ít nhất một mục sửa cụ thể trước khi xem trước.
+5306	Chọn một thẻ ngôn ngữ hợp lệ để sửa dấu ngoặc kép, từ không tách dòng hoặc lỗi OCR.
+5307	Kho thông tin xác thực của hệ thống đã từ chối hoặc không thực hiện được yêu cầu.
+5308	Kho thông tin xác thực của hệ thống không trả lời kịp thời.
+5309	Tên thông tin xác thực gồm từ 1 đến 64 chữ cái ASCII, chữ số, gạch nối, dấu gạch dưới hoặc dấu chấm.
+5310	Hệ thống này không có kho thông tin xác thực an toàn nên thông tin bí mật không được giữ lại.
+5311	Thư viện tài liệu tham khảo trả lời ở dạng mà BookProof không đọc được.
+5312	Thư viện tài liệu tham khảo trên máy tính chỉ được đọc từ chính máy tính này.
+5313	Ứng dụng thư viện tài liệu tham khảo không trả lời trên máy tính này.
+5314	Thư viện của tôi
+5315	Thư viện tài liệu tham khảo đó không có trong số các thư viện mà nhà cung cấp này đưa ra.
+5316	Khóa API Zotero không được phép đọc thư viện nào.
+5317	Khóa API Zotero chỉ gồm chữ cái và chữ số.
+5318	Zotero đã từ chối khóa API. Khóa sẽ không được gửi lại cho đến khi bạn kết nối bằng khóa hợp lệ.
+5319	Zotero yêu cầu BookProof chờ trước khi hỏi lại. Hãy thử lại sau vài phút.
+5320	Không thể kết nối tới API web Zotero. Hãy kiểm tra kết nối internet.
+5321	Kết nối
+5322	Ngắt kết nối
+5323	Kiểm tra lại
+5324	Đang tìm Zotero trên máy tính này…
+5325	Zotero đang chạy và có thể đọc thư viện của nó.
+5326	Zotero không chạy trên máy tính này.
+5327	Khởi động Zotero 7 trở lên, rồi kiểm tra lại.
+5328	Zotero đang chạy nhưng không cho ứng dụng khác đọc thư viện của nó.
+5329	Trong Zotero, mở Settings, chọn Advanced và bật “Allow other applications on this computer to communicate with Zotero”, rồi kiểm tra lại.
+5330	Phiên bản Zotero này trả lời theo cách mà BookProof không đọc được.
+5331	Cập nhật Zotero hoặc BookProof, rồi kiểm tra lại.
+5332	Có chương trình khác trả lời tại nơi Zotero lắng nghe.
+5333	Đóng chương trình đang dùng cổng 23119 hoặc khởi động lại Zotero, rồi kiểm tra lại.
+5334	BookProof chỉ đọc từ Zotero trên máy tính này và không bao giờ thay đổi thư viện của bạn. Ngắt kết nối vẫn giữ mọi bản ghi và trích dẫn đã có trong dự án.
+5335	Zotero đã kết nối.
+5336	Zotero đã ngắt kết nối; các trích dẫn đã lưu không thay đổi.
+5337	Chỉ có thể kết nối Zotero Desktop trong ứng dụng máy tính.
+5338	Thư viện
+5339	Bộ sưu tập
+5340	Mọi mục
+5341	Tìm kiếm tiêu đề, tác giả, năm hoặc mã định danh
+5342	Tải thêm
+5343	Thêm vào dự án
+5344	Thêm {0} vào dự án
+5345	Đang hiện {0}/{1} bản ghi.
+5346	Zotero không trả lời. Đang hiện {0}/{1} bản ghi đã đọc trước đó.
+5347	Zotero không trả lời, và không có bản ghi nào đã đọc trước đó khớp.
+5348	Không có bản ghi nào khớp.
+5349	{0} · có trong dự án
+5350	Kết nối Zotero trước.
+5351	Zotero không trả lời và các thư viện của nó chưa được đọc. Hãy kiểm tra kết nối.
+5352	Đã thêm {0} bản ghi vào dự án; {1} đã có sẵn, {2} đã thay đổi trong Zotero và để lại cho Cập nhật từ Zotero.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero đã từ chối khóa. Đang hiện {0}/{1} bản ghi đã đọc trước đó.
+5357	Zotero yêu cầu BookProof chờ. Đang hiện {0}/{1} bản ghi đã đọc trước đó.
+5358	Hiện không thể đọc Zotero, và không có bản ghi nào đã đọc trước đó khớp.
+5359	Tạo một khóa tại zotero.org/settings/keys có quyền đọc thư viện của bạn và các nhóm bạn trích dẫn, rồi dán vào đây. Không cần quyền ghi.
+5360	Khóa API Zotero
+5361	Khóa API Zotero chỉ gồm chữ cái và chữ số.
+5362	Đang hỏi Zotero xem khóa này được đọc những gì…
+5363	API web Zotero đã kết nối với tên {0}.
+5364	Zotero đã từ chối khóa này: khóa sai, đã bị thu hồi hoặc không được đọc thư viện nào. Khóa không được gửi lại; hãy kết nối bằng khóa hợp lệ.
+5365	Zotero yêu cầu BookProof chờ trước khi hỏi lại. Các bản ghi đã đọc trước đó vẫn dùng được; hãy làm mới sau vài phút.
+5366	Không thể kết nối tới API web Zotero. Các bản ghi đã đọc trước đó vẫn dùng được; hãy làm mới khi có kết nối trở lại.
+5367	API web Zotero trả lời theo cách mà BookProof không đọc được.
+5368	API web Zotero chưa được kết nối.
+5369	Ghi nhớ khóa trên thiết bị này
+5370	Thiết bị này không có kho thông tin xác thực an toàn cho BookProof nên khóa sẽ không được ghi nhớ: khóa chỉ được giữ cho đến khi BookProof đóng và không bao giờ được ghi vào đĩa.
+5371	Khóa được ghi nhớ nằm trong kho thông tin xác thực an toàn của hệ thống này (Credential Manager, Keychain hoặc Secret Service) cho đến khi bạn ngắt kết nối, và chỉ được gửi đến Zotero khi bạn làm mới. Nếu không, khóa chỉ được giữ cho đến khi BookProof đóng.
+5372	Không có Secret Service nào (chẳng hạn GNOME Keyring hoặc KWallet) trả lời qua secret-tool trong phiên này nên khóa sẽ không được ghi nhớ: khóa chỉ được giữ cho đến khi BookProof đóng và không bao giờ được ghi vào đĩa.
+5373	BookProof chỉ đọc các thư viện Zotero của bạn. Chương trình không bao giờ gửi văn bản sách và không bao giờ thay đổi thư viện của bạn. Ngắt kết nối sẽ gỡ bỏ khóa và giữ mọi bản ghi và trích dẫn đã có trong dự án.
+5374	Một khóa API web Zotero được ghi nhớ trên thiết bị này. Hãy làm mới để kết nối bằng khóa đó.
+5375	Khóa được ghi nhớ trên thiết bị này cho đến khi bạn ngắt kết nối.
+5376	Kho thông tin xác thực của hệ thống đã từ chối giữ khóa, nên khóa sẽ không được ghi nhớ và chỉ dùng được cho đến khi BookProof đóng.
+5377	Kho thông tin xác thực của hệ thống đã từ chối cung cấp khóa được ghi nhớ nên không có gì được gửi đến Zotero. Hãy cho phép truy cập và làm mới lại, hoặc kết nối bằng một khóa.
+5378	API web Zotero đã ngắt kết nối, nhưng kho thông tin xác thực của hệ thống đã từ chối gỡ bỏ khóa. BookProof sẽ không dùng lại khóa đó; hãy gỡ bỏ mục “{0}” tại đó.
+5379	API web Zotero đã ngắt kết nối và khóa của nó đã được gỡ bỏ; các trích dẫn đã lưu không thay đổi.
+5380	Không có khóa API web Zotero nào được lưu. Hãy kết nối bằng một khóa.
+5381	Kết nối API web Zotero trước.
+5382	Chỉ có thể kết nối API web Zotero trong ứng dụng máy tính.
+5383	Dự án không có bản ghi nào đọc từ Zotero.
+5384	Đã thay đổi trong Zotero: {0}; không thay đổi: {1}; không còn trong thư viện của chúng: {2}; chưa đọc: {3}. Cập nhật chỉ thay thế các bản ghi đã thay đổi, trong một bước Hoàn tác, và giữ các bản ghi khác như đã lưu.
+5385	Bản ghi của dự án
+5386	Cập nhật
+5387	Cập nhật {0}
+5388	đã thay đổi trong Zotero: {0}
+5389	không thay đổi
+5390	không còn trong thư viện Zotero của nó; bản ghi đã lưu được giữ lại
+5391	chưa đọc vì không thể đọc thư viện của nó; bản ghi đã lưu được giữ lại
+5392	Bản ghi đã cập nhật từ Zotero: {0}; không còn ở đó: {1}, chưa đọc: {2}, cả hai được giữ như đã lưu. Làm mới sẽ kết xuất lại các trích dẫn.
+5393	loại
+5394	tiêu đề
+5395	ngày
+5396	ấn bản
+5397	ngôn ngữ
+5398	nguồn chứa
+5399	tác giả
+5400	phiên bản

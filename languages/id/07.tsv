@@ -1,0 +1,300 @@
+1801	Tidak ada perintah yang cocok
+1802	Cari menurut perintah, panel, atau gaya…
+1803	Kategori pencarian
+1804	Cari perintah
+1805	Cari di Mana Saja
+1806	Enter membuka hasil yang dipilih · bilah kategori mempersempit hasil · Esc menutup
+1807	Tidak ada hasil yang cocok
+1808	Cari teks, perintah, judul, file, dan perubahan…
+1809	Hasil pencarian
+1810	Mencari…
+1811	Lebih dari satu penanda EPUB asli mengarah ke halaman fisik ini; lokasi sumber yang unik tidak dapat ditentukan.
+1812	Sumber {0}: {1}. {2}
+1813	Ref. {0}
+1814	Referensi kanonis di sini (tidak bergantung pada halaman sumber dan halaman cetak): {0}
+1815	{0} · hlm. EPUB sedang dicari
+1816	Posisi EPUB tidak tersedia · Kode tidak valid
+1817	Posisi EPUB tidak diketahui
+1818	Posisi ini merujuk ke pratinjau Desain terakhir yang valid; draf Kode-nya tidak valid.
+1819	Halaman PDF fisik yang dipilih: {0} dari {1}; halaman ini dapat tetap terpisah dalam mode Manual.
+1820	Tidak ada penanda EPUB asli yang mengarah ke halaman fisik ini.
+1821	Tidak ada penanda halaman cetak EPUB di lokasi ini.
+1822	Tidak ada posisi buku.
+1823	Buka PDF rujukan.
+1824	Label cetak EPUB asli: {0}; sumber: {1}; penanda: {2}
+1825	Sumber asli: {0}; paragraf/blok yang didukung: {1}.
+1826	¶{0}
+1827	Paragraf tidak diketahui
+1828	Hlm. EPUB ambigu
+1829	PDF belum dimuat
+1830	Hlm. EPUB belum dipetakan
+1831	Halaman PDF {0}/{1}
+1832	Indeks PDF fisik: {0} dari {1}. {2}
+1833	Gagal mencari posisi: {0}
+1834	Posisi tidak tersedia
+1835	tidak diketahui
+1836	Label cetak EPUB: {0}; penanda: {1}.
+1837	Membaca {0}
+1838	Pilih teks atau buka paragraf yang didukung.
+1839	Draf sumber tidak valid. Posisi halaman cetak tidak diperkirakan dari pratinjau terakhir yang valid.
+1840	Tidak ada rujukan catatan berikutnya di buku ini.
+1841	Tidak ada rujukan catatan sebelumnya di buku ini.
+1842	Rujukan catatan {0} dari {1}
+1843	catatannya tidak ada di buku
+1844	Catatan berikutnya
+1845	Catatan sebelumnya
+1846	Tampilkan catatan
+1847	Daftar isi buku
+1848	Perbaiki atau buang draf sumber yang tidak valid sebelum membuka judul. Kerangka menampilkan pratinjau terakhir yang valid.
+1849	Judul ini berubah atau ambigu dalam draf saat ini. Kerangka buku telah disegarkan; pilih kembali judul yang sekarang.
+1850	Perubahan ini tidak lagi tercantum di Perubahan; cari lagi.
+1851	Hasil itu tidak lagi tersedia; cari lagi.
+1852	Gagal mencari: {0}
+1853	Dokumen saat ini · pilih dahulu sumber buku asli/revisi. PDF bukan target pencarian teks.
+1854	Edisi ini tidak menyertakan Temukan.
+1855	EPUB revisi · {0}
+1856	{0}: {1}
+1857	Draf sumber tidak valid; pencarian dalam teks tertata tidak tersedia.
+1858	Pencarian dalam teks tertata memerlukan konten HTML/XHTML.
+1859	EPUB revisi · buka revisi dahulu.
+1860	Tidak ada penggantian yang dapat diurungkan di tampilan ini.
+1861	{0} · {1} · baris {2}
+1862	buku yang dimuat
+1863	Profil validasi aktif tidak mengizinkan struktur catatan kaki ini.
+1864	Profil validasi aktif tidak mengizinkan elemen yang diperlukan entri indeks.
+1865	Tempatkan satu kursor di dalam teks paragraf, di luar tautan yang ada, untuk menyisipkan catatan kaki.
+1866	Revisi atau drafnya berubah saat catatan kaki disiapkan. Coba lagi dengan sumber saat ini.
+1867	Catatan ini tidak memiliki rujukan masuk. Tambahkan dahulu rujukan catatan yang valid di Kode.
+1868	Pilih rujukan catatan, isi catatan kaki, atau tautan balik yang valid.
+1869	Tautan catatan kaki harus menuju ID unik di sumber daya XHTML lokal.
+1870	Masukkan label rujukan, teks catatan kaki, dan label tautan balik.
+1871	Revisi tidak memiliki rujukan catatan bernomor untuk dinomori ulang.
+1872	Pilih istilah yang akan diindeks.
+1873	Buku tidak memiliki istilah indeks yang ditandai.
+1874	Tidak ada PDF yang terhubung ke perender.
+1875	Memori untuk gambar tampilan PDF tidak dapat dialokasikan.
+1876	Gambar halaman PDF tidak dapat didekode.
+1877	Pilih penanda cetak EPUB tanpa memindahkan dokumen apa pun. Tetapkan / perbarui menambatkannya ke halaman PDF fisik saat ini.
+1878	Jangkar kalibrasi PDF yang ada
+1879	Selisih cadangan
+1880	Sertakan PDF dalam grup sinkronisasi
+1881	Tidak ada PDF yang dimuat.
+1882	Tidak ada halaman sumber yang dipilih
+1883	Pratinjau hanya baca opsional dari halaman PDF fisik saat ini. Bentangkan untuk rujukan ringkas atau gunakan 3 arah untuk kolom sumber penuh.
+1884	Penanda EPUB asli untuk kalibrasi PDF
+1885	Sumber PDF
+1886	Pratinjau sumber PDF
+1887	Halaman PDF fisik
+1888	Pilih jangkar yang ada untuk menyesuaikan atau menghapusnya. Pemilihan tidak mengubah posisi dokumen.
+1889	Masukkan persentase halaman pindaian, diukur dari sudut kiri atasnya. Ini rujukan manual, bukan OCR atau bukti kesamaan teks.
+1890	Area rujukan PDF
+1891	Kotak rujukan · halaman PDF {0}
+1892	Tinggi
+1893	{0} (%)
+1894	{0} persen dari gambar PDF
+1895	Lebar
+1896	X
+1897	Y
+1898	Tetapkan kotak rujukan
+1899	Gunakan kotak yang tidak kosong dan sepenuhnya berada di dalam halaman.
+1900	Hapus kotak rujukan
+1901	Tampilan PDF bersambung
+1902	Paskan halaman PDF
+1903	Halaman PDF berikutnya
+1904	Tidak ada PDF yang dimuat
+1905	Buka PDF pindaian asli untuk membandingkan ketiga sumber.
+1906	Halaman PDF
+1907	Halaman PDF ditampilkan dalam satu kolom bersambung.
+1908	Warna malam (hanya tampilan)
+1909	/ {0}
+1910	Halaman PDF {0} tidak dapat dirender. Gunakan Render ulang halaman PDF ini untuk mencoba lagi.\n{1}
+1911	PDF ditampilkan satu halaman setiap kali.
+1912	Halaman PDF sebelumnya
+1913	Merender halaman PDF {0}…
+1914	Coba lagi halaman
+1915	Tetapkan kotak rujukan…
+1916	Perbesar PDF
+1917	Perkecil PDF
+1918	Hapus verifikasi PDF
+1919	Hapus verifikasi manual terhadap halaman PDF {0}.
+1920	Catat secara eksplisit bahwa Anda telah membandingkan perubahan yang diterapkan ini dengan halaman pindaian yang terlihat. Tindakan ini tidak menerima revisi.
+1921	Paskan halaman
+1922	Kotak rujukan PDF manual ditetapkan · verifikasi tinjauan tidak dicatat
+1923	Verifikasi PDF manual dicatat untuk perubahan {0} · halaman PDF fisik {1}
+1924	Tidak ada area rujukan yang memiliki koordinat.
+1925	Buka PDF dahulu.
+1926	Warna malam PDF · hanya tampilan · PDF asli tidak berubah
+1927	Warna asli PDF dipulihkan · PDF asli tidak berubah
+1928	Verifikasi PDF dihapus
+1929	 {0}.
+1930	Tidak ada PDF yang dimuat. Buka pindaian sumber sebagai rujukan hanya baca.
+1931	Pratinjau PDF hanya baca · halaman fisik {0} dari {1}. {2}.
+1932	Tidak ada kotak rujukan.
+1933	Kotak rujukan manual; verifikasi tinjauan tidak dicatat.
+1934	{0} · halaman PDF {1} dari {2} · {3}
+1935	Pratinjau PDF tidak tersedia.
+1936	Warna malam (hanya tampilan; nonaktifkan untuk memeriksa warna pindaian asli)
+1937	Warna pindaian asli
+1938	 Kotak bergaris putus-putus menandai tempat label rujukan yang ditampilkan terbaca.
+1939	Kotak rujukan manual. Kotak ini tidak menandai perubahan apa pun sebagai terverifikasi.
+1940	Lapisan teks PDF tidak dapat dibaca; pindaian hanya disinkronkan menurut penanda halaman yang dikalibrasi.
+1941	Halaman PDF hanya baca {0}.
+1942	PDF berubah atau kotak tidak valid. Pilih kembali area rujukan.
+1943	Verifikasi perubahan terpilih terhadap PDF
+1944	Jangkar eksplisit: {0}. Pilih baris untuk menyesuaikan atau menghapusnya.
+1945	Selisih cadangan untuk label EPUB berupa angka
+1946	Penanda asli hilang atau ambigu · {0}
+1947	Tidak ada jangkar eksplisit. Label berupa angka menggunakan selisih cadangan.
+1948	Tidak ada penanda halaman sumber di lokasi/perubahan ini. Pilih penanda EPUB asli.
+1949	Gagal merender PDF: {0}
+1950	Dari lokasi asli saat ini / perubahan terpilih
+1951	Hlm. EPUB {0} → PDF {1} · {2}{3}
+1952	 · penanda ambigu
+1953	 · penanda hilang
+1954	 · di luar PDF
+1955	Hapus kalibrasi eksplisit ini; pemetaan cadangan mungkin berlaku.
+1956	Hapus semua kalibrasi eksplisit; selisih cadangan berupa angka dipertahankan.
+1957	Tautkan penanda EPUB yang dipilih ke halaman PDF fisik saat ini.
+1958	Berdasarkan hlm. EPUB {0} · {1} → PDF {2}.
+1959	Jangkar terkalibrasi langsung.
+1960	→ perlu kalibrasi
+1961	Selisih label angka dari jangkar terkalibrasi.
+1962	Label EPUB berupa angka + selisih cadangan {0:+0;-0;0}.
+1963	Kelanjutan urutan penanda dari jangkar terkalibrasi; label cetaknya bukan angka.
+1964	 · di luar PDF yang dimuat
+1965	→ Halaman PDF fisik {0}
+1966	Tidak ada pemetaan efektif yang pasti.
+1967	Hlm. EPUB {0} · {1}
+1968	Penanda hilang · {0}
+1969	Halaman PDF fisik untuk kalibrasi
+1970	PDF melebihi batas {0} MiB.
+1971	PDF tidak memiliki halaman yang dapat dibaca.
+1972	Buka PDF
+1973	PDF diganti · kalibrasi diatur ulang untuk pindaian baru
+1974	PDF pindaian dihapus dari proyek; simpan untuk mempertahankan perubahan.
+1975	Hapus jangkar
+1976	Pindaian, kalibrasi halaman, kotak, dan verifikasinya dihapus dari proyek, dan perbandingan kembali ke dua buku. Kedua buku dan file PDF di disk tidak berubah.
+1977	Atur ulang jangkar
+1978	Tetapkan / perbarui jangkar
+1979	Verifikasi perubahan terpilih
+1980	Tunggu hingga file selesai ditulis sebelum mengganti PDF sumber.
+1981	Terapkan atau buang draf revisi sebelum mencatat verifikasi PDF.
+1982	Kalibrasi jangkar halaman PDF
+1983	Hapus kotak rujukan PDF
+1984	Paskan lebar PDF
+1985	Tidak ada jangkar eksplisit untuk diatur ulang.
+1986	Buka PDF asli dahulu.
+1987	Hapus jangkar halaman PDF
+1988	Render ulang halaman PDF ini
+1989	Atur ulang jangkar halaman PDF
+1990	Pilih dahulu perubahan yang telah diterapkan.
+1991	Pilih dahulu penanda halaman asli atau perubahan yang halaman sumbernya diketahui.
+1992	Pilih dahulu penanda halaman asli yang tidak ambigu.
+1993	Tetapkan kotak rujukan PDF
+1994	Tampilkan dahulu PDF asli dalam Perbandingan tiga arah.
+1995	Tampilkan halaman PDF fisik untuk perubahan terpilih, atau kalibrasi dahulu jangkar halamannya.
+1996	Alihkan PDF ke tampilan satu halaman untuk menetapkan atau menghapus kotak rujukan.
+1997	Penanda ini tidak memiliki jangkar eksplisit.
+1998	Alihkan verifikasi manual perubahan terpilih terhadap PDF
+1999	Alihkan warna malam PDF (hanya tampilan)
+2000	Tunggu hingga halaman PDF yang dipilih berhasil dirender.
+2001	Hapus PDF pindaian
+2002	Tahap “{0}” tidak dapat dipindahkan di {1}; periksa selektor dan posisinya.
+2003	Rencana otomatisasi dapat memuat paling banyak {0} tahap.
+2004	Tahap “{0}” dibatasi pada “{1}”, yang bukan dokumen konten buku.
+2005	Pilih file .bpautomation untuk rencana otomatisasi.
+2006	Pilih file .bprules untuk aturan.
+2007	Perubahan gaya {0} bergantung pada perubahan {1}, yang belum diterima.
+2008	Aturan “{0}” tidak memiliki operasi gaya.
+2009	Aturan “{0}” tidak memiliki selektor.
+2010	Aturan “{0}” memiliki operasi pada “{1}” yang tidak dapat dijalankan: nama properti tidak valid, atau nilainya kosong, tidak berpasangan, dari jarak jauh, atau dapat dieksekusi.
+2011	Aturan “{0}” memiliki selektor yang tidak dapat dibaca: {1}
+2012	Aturan “{0}” memilih pseudo-elemen, yang tidak memiliki atribut style untuk diubah.
+2013	Dokumen ini bukan XHTML yang tersusun benar, sehingga tidak dibaca oleh heuristik dan tetap seperti tertulis.
+2014	Penanda {0} pendek dan bisa juga berupa teks biasa.
+2015	Tanda bintang juga menandai catatan dan ornamen.
+2016	Penanda berada di antara dua paragraf teks.
+2017	Paragraf kosong memisahkan {0:P0} paragraf yang bertetangga dalam dokumen ini.
+2018	Teks isi mengikuti blok ini.
+2019	Blok ditulis dengan huruf kapital.
+2020	{0} adalah awalan yang biasanya mempertahankan tanda hubungnya.
+2021	Paragraf kosong mengawali atau mengakhiri bagiannya.
+2022	Belum ada judul jenis ini yang ditandai, jadi tingkatnya {0}.
+2023	Blok berikutnya diawali angka ({0}), yang bisa juga membuka daftar atau kalimat baru.
+2024	Paragraf tidak menampilkan teks atau konten lain.
+2025	Blok menyebut kata judul: {0}.
+2026	Judul jenis ini sudah menggunakan tingkat {0} di buku.
+2027	Blok hanya memuat nomor bab ({0}).
+2028	Bentuk bertanda hubung {0} muncul di tempat lain dalam buku (kemunculan: {1}).
+2029	Bentuk bertanda hubung {0} tidak muncul di tempat lain dalam buku.
+2030	Paragraf memuat hentian baris dan mungkin berupa sajak yang diratakan dengan spasi.
+2031	Blok terpisah dari teks sebelumnya.
+2032	Kata {0} berada di antara dua penanda miring teks biasa.
+2033	Kata gabungan {0} muncul di tempat lain dalam buku (kemunculan: {1}).
+2034	Kata gabungan {0} tidak muncul di tempat lain dalam buku.
+2035	Baris berakhir dengan tanda hubung pada {0}.
+2036	Blok pertama mencapai {0:P0} dari median panjang blok; faktor penggabungan baris adalah {1:P0}.
+2037	Blok berikutnya melanjutkan kalimat ({0}).
+2038	Angka Arab saja bisa juga berupa nomor halaman yang ditinggalkan OCR dalam teks.
+2039	Penanda tidak berada di antara dua paragraf teks.
+2040	Blok mengikuti teks yang kalimatnya belum selesai.
+2041	Blok pertama berakhir tanpa menutup kalimatnya ({0}).
+2042	Paragraf kosong berada di sebelah paragraf kosong lain.
+2043	Dokumen mengindentasi {1} paragraf sebesar {0} dengan cara ini.
+2044	Buku menandai {1} frasa dengan {0} dengan cara ini.
+2045	Paragraf hanya memuat penanda jeda adegan {0}.
+2046	Blok pertama hanya mencapai {0:P0} dari median panjang blok, di bawah faktor penggabungan baris {1:P0}.
+2047	Hanya paragraf ini yang diindentasi sebesar {0}, yang mungkin merupakan perataan yang disengaja.
+2048	Hanya frasa ini yang ditandai dengan {0}, yang mungkin merupakan karakter harfiah.
+2049	Judul induknya berada di dokumen lain, yang mungkin memiliki penomoran sendiri.
+2050	Judul tingkat {0} berada di bawah judul tingkat {1} dan melewati satu tingkat.
+2051	Satu paragraf kosong di antara teks dapat menandai jeda adegan.
+2052	Paragraf kosong memiliki format sendiri ({0}) dan mungkin merupakan pemberi jarak yang disengaja.
+2053	Paragraf diawali {0} karakter spasi selebar {1}.
+2054	Blok terlalu sedikit untuk membandingkan panjang baris.
+2055	Blok pertama berakhir dengan titik dua, yang bisa juga mengantar blok baru.
+2056	Jadikan {0} miring tanpa penandanya
+2057	Gabungkan paragraf yang terpisah oleh OCR: {0}
+2058	Gabungkan kata terpisah {0}
+2059	Pertahankan tanda hubung dalam {0} dan gabungkan bagiannya
+2060	Tandai {0} sebagai judul tingkat {1}
+2061	Usulan heuristik yang diterima saling tumpang tindih. Jalankan heuristik lagi.
+2062	Hapus paragraf kosong
+2063	Jadikan {0} judul tingkat {1}
+2064	Ganti indentasi ketikan dengan indentasi CSS {0}
+2065	Ganti jeda adegan {0}
+2066	Pengganti jeda adegan boleh memuat paling banyak {0} karakter dan tidak boleh memuat karakter kontrol.
+2067	Pemindahan tidak dapat ditulis: dokumen menolaknya atau tidak ada yang akan dipindahkan.
+2068	Perubahan {0} akan menghilangkan “{1}”, yang dituju oleh tautan di {2}. Ubah dahulu tautannya atau jangan sertakan perubahan ini.
+2069	Perubahan {0} mengubah elemen yang lebih dahulu diubah oleh perubahan {1}; terima juga perubahan {1}.
+2070	Aturan “{0}” tidak memiliki operasi yang dapat dijalankan. Tulis nama elemen atau “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE”, atau “unset NAME”; skrip, penangan peristiwa, konten tersemat, dan rujukan jarak jauh ditolak.
+2071	Perubahan yang diterima akan membuat {0} tidak tersusun benar: {1}
+2072	Sumber daya navigasi {0} tidak dapat dibaca. Perbaiki sebelum menerapkan aturan HTML.
+2073	Transformasi elemen tidak dapat mengubah dokumen navigasi {0}.
+2074	{0} tidak dapat disiapkan: {1}
+2075	File rencana otomatisasi tidak dapat dibaca.
+2076	Rencana otomatisasi harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
+2077	File ini bukan file aturan transformasi BookProof.
+2078	File aturan transformasi lebih besar dari {0} karakter.
+2079	Aturan harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
+2080	Perubahan {0} membaca teks yang ditulis oleh perubahan {1}. Terima juga perubahan {1}, atau jangan sertakan perubahan {0}.
+2081	Setiap dokumen memerlukan jalurnya sendiri.
+2082	Setiap aturan transformasi memerlukan id sendiri yang terdiri dari paling banyak {0} huruf, angka, tanda hubung, atau garis bawah.
+2083	Tidak ada aturan dengan id {0}
+2084	Ekspresi reguler aturan “{0}” tidak valid di dekat karakter {1}.
+2085	Aturan “{0}” hanya berlaku untuk sumber daya yang didaftarkan, tetapi tidak mendaftarkan apa pun.
+2086	Aturan transformasi memerlukan nama dengan paling banyak {0} karakter.
+2087	Aturan “{0}” tidak memiliki teks untuk ditemukan.
+2088	Pengganti pada aturan “{0}” memuat karakter yang tidak boleh ada dalam teks XHTML.
+2089	Aturan “{0}” mendaftarkan {1}, yang bukan salah satu dokumen konten XHTML yang dapat diubahnya.
+2090	Aturan “{0}” harus berlaku untuk setiap dokumen konten atau mendaftarkan jalur sumber daya yang berbeda-beda.
+2091	Aturan “{0}” akan membelah karakter Unicode di {1}. Buat polanya cocok dengan karakter utuh.
+2092	Pola dan pengganti pada aturan “{0}” masing-masing boleh memuat paling banyak {1} karakter.
+2093	Aturan “{0}” terlalu lama memproses {1} dan dihentikan. Sederhanakan ekspresi regulernya.
+2094	Aturan “{0}” cocok lebih dari {1} kali. Persempit pola atau cakupannya.
+2095	Pengganti pada aturan “{0}” menggunakan “{1}”, yang tidak dapat diisi. Gunakan $1 atau ${{name}} untuk grup dalam pola, $0 untuk seluruh kecocokan, dan $$ untuk tanda dolar.
+2096	File rencana otomatisasi memiliki versi {0}, yang tidak dapat dibaca aplikasi ini.
+2097	Versi BookProof ini tidak mendukung aturan transformasi “{0}”.
+2098	File aturan transformasi versi {0} tidak didukung.
+2099	“{0}” bukan XHTML yang tersusun benar dan tidak ditelusuri. Baris {1}, kolom {2}: {3}
+2100	Ekspresi XPath “{0}” berhenti di “{1}”: berjalan lebih dari {2} md dalam satu dokumen. Persempit sebelum digunakan untuk keluaran.

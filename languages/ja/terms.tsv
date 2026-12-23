@@ -1,0 +1,295 @@
+Original	原本
+Revision	改訂版
+Draft	下書き
+Comparison	比較
+Changes	変更
+Correction	修正
+Reviewed	確認済み
+Synchronization	同期
+Code	コード
+Design	デザイン
+Split	分割
+Workspace	ワークスペース
+Panels	パネル
+Inspector	インスペクター
+Recovery versions	回復用バージョン
+Annotations	注釈
+Highlight	ハイライト
+Bookmarks	ブックマーク
+Ink	インク
+OCR	OCR
+Scan	スキャン
+Source coordinates	原典の位置
+Rules	ルール
+Dry run	試行
+Accept	承諾
+Reject	却下
+Soft hyphen	ソフトハイフン
+Contents	目次
+Index	索引
+Manifest	マニフェスト
+Reading order (spine)	読み順（spine）
+Page list	ページリスト
+Page marker	ページマーカー
+Page break	改ページ
+Metadata	メタデータ
+Resources	リソース
+Anchor	アンカー
+Footnote	脚注
+Endnote	文末脚注
+Caption	キャプション
+Heading	見出し
+Styles	スタイル
+Theme	テーマ
+Proofing	校正
+Spelling	スペル
+Grammar	文法
+Dictionary	辞書
+Suggestion	提案
+Validation	検証
+Findings	指摘事項
+Problems	問題
+Citations	引用
+Bibliography	参考文献一覧
+References	文献
+Locator	引用箇所
+Citation style	引用スタイル
+edition	版
+Print profile	印刷プロファイル
+Preflight	プリフライト
+Imposition	面付け
+Signature 16	16ページ折丁
+Bleed	裁ち落とし
+Crop marks	トンボ
+Gutter	とじしろ
+Creep per sheet	1枚ごとのクリープ
+Running header	柱
+Duplex	両面印刷
+Booklet	小冊子
+Hyphenation	ハイフネーション
+Minimum widow lines	ウィドウの最小行数
+Minimum orphan lines	オーファンの最小行数
+PDF outline / bookmarks	PDFアウトライン／しおり
+Transliteration	翻字
+Accessibility	アクセシビリティ
+Image without alternative text	代替テキストのない画像
+Text with too little contrast	コントラストが低すぎるテキスト
+Language	言語
+Open	開く
+Save	保存
+Save as	名前を付けて保存
+Close	閉じる
+Cancel	キャンセル
+Apply	適用
+OK	OK
+Yes	はい
+No	いいえ
+Insert	挿入
+Delete	削除
+Remove	削除
+Replace	置換
+Edit	編集
+Add	追加
+Undo	元に戻す
+Redo	やり直し
+Copy	コピー
+Cut	切り取り
+Paste	貼り付け
+Find	検索
+Search	検索
+Filter	フィルター
+Select	選択
+Choose	選択
+Show	表示
+Hide	非表示
+Move up	上へ移動
+Move down	下へ移動
+Rename	名前の変更
+Discard	破棄
+Restore	復元
+Reset	リセット
+Refresh	最新の情報に更新
+Update	更新
+Import	インポート
+Export	エクスポート
+Preview	プレビュー
+Print	印刷
+Publish	公開
+Run	実行
+Stop	停止
+Continue	続行
+Retry	再試行
+Browse	参照
+New	新規
+Duplicate	複製
+Merge	結合
+Undock	ドッキング解除
+Zoom	ズーム
+Settings	設定
+Preferences	環境設定
+Options	オプション
+Default	既定
+Custom	ユーザー設定
+Automatic	自動
+None	なし
+All	すべて
+Current	現在
+Previous	前へ
+Next	次へ
+First	最初
+Last	最後
+File	ファイル
+Folder	フォルダー
+Path	パス
+Document	文書
+Book	書籍
+Project	プロジェクト
+Edition	版
+Chapter	章
+Section	節
+Page	ページ
+Paragraph	段落
+Sentence	文
+Word	単語
+Character	文字
+Line	行
+Column	列
+Row	行
+Cell	セル
+Table	表
+List	リスト
+Image	画像
+Cover	表紙
+Link	リンク
+Target	対象
+Label	ラベル
+Note	注
+Marker	マーカー
+Selection	選択範囲
+Caret	カーソル
+Range	範囲
+Block	ブロック
+Element	要素
+Attribute	属性
+Property	プロパティ
+Value	値
+Class	クラス
+Tag	タグ
+Selector	セレクター
+Style sheet	スタイルシート
+Source	ソース
+Text	テキスト
+Font	フォント
+Size	サイズ
+Spacing	間隔
+Margin	余白
+Indent	インデント
+Alignment	配置
+Colour	色
+Border	罫線
+Layout	レイアウト
+Panel	パネル
+Tab	タブ
+Window	ウィンドウ
+Dialog	ダイアログ
+Ribbon	リボン
+Toolbar	ツールバー
+Status bar	ステータスバー
+Button	ボタン
+Field	フィールド
+Shortcut	ショートカット
+Command	コマンド
+View	表示
+Theme	テーマ
+Light	ライト
+Dark	ダーク
+High contrast	ハイコントラスト
+Error	エラー
+Warning	警告
+Message	メッセージ
+Valid	有効
+Invalid	無効
+Unsaved	未保存
+Saved	保存済み
+Applied	適用済み
+Pending	保留中
+Missing	見つかりません
+Empty	空
+Unknown	不明
+Available	利用可能
+Unavailable	利用不可
+Read only	読み取り専用
+Printer	プリンター
+Paper	用紙
+Sheet	シート
+Header	ヘッダー
+Footer	フッター
+Outline	アウトライン
+Profile	プロファイル
+Reader	リーダー
+Editor	エディター
+Author	著者
+Title	タイトル
+Publisher	出版社
+Year	年
+Language	言語
+Library	ライブラリ
+Collection	コレクション
+Record	レコード
+Item	項目
+Identifier	識別子
+API key	APIキー
+Account	アカウント
+Password	パスワード
+Rule	ルール
+Pattern	パターン
+Regular expression	正規表現
+Match	一致
+Replacement	置換
+History	履歴
+Version	バージョン
+Backup	バックアップ
+Report	レポート
+Result	結果
+Quotation marks	引用符
+Dash	ダッシュ
+Superscript	上付き
+Subscript	下付き
+Bold	太字
+Italic	斜体
+Underline	下線
+! commands	名詞止め（保存、適用、スタイルを作成）。「する」は付けない。サ変以外は終止形（開く、閉じる、元に戻す）。長い説明的なコマンドは「○○を△△」（選択したファイルを削除）
+! sentences	です・ます体。指示は「～してください」。読者を「あなた」と呼ばない。見出し・ラベル・状態表示は体言止めで句点なし。文には「。」を付ける
+! quotation marks	「…」。文中のファイル名・コマンド名・引数の名前は「{0}」で囲む。XMLなどの '…' も「…」にする
+! punctuation	読点は「、」、句点は「。」、コロンは全角「：」（後に空白なし）、かっこは全角（）、疑問符は全角「？」、省略は「…」。区切りの「 · 」と「 → 」「 — 」は英語のまま。行:列 など記号的な {3}:{4} は半角のまま
+! spaces	日本語と英数字・引数の間に空白を入れない（EPUBファイル、{0}個の変更）。数字は半角
+! numbers	引数の数に助数詞を付ける：変更・結果・一致・エラー・警告・目次項目は「件」、要素・ファイル・スタイル・ステージ・段落・文書は「個」、ページは「ページ」、文字は「文字」。ラベルなら「変更：{0}」
+! foreign words	EPUB、HTML、CSS、spine、toc はそのまま書き、助詞を直接付ける。カタカナ語の語尾の長音は付ける（フォルダー、エディター、フィルター、セレクター）。例外：ライブラリ、プロパティ
+! undo in sentences	「元に戻す」で取り消せます。
+! Unapplied draft	未適用の下書き
+! Committed	確定済み
+! Stale (result)	古い
+! Scope	対象範囲
+! Stage (automation)	ステージ
+! Plan (automation)	プラン
+! Automation	自動化
+! Review (ribbon, act)	校閲（リボンのタブと比較の作業）、文中の動詞は「確認する」
+! Audit	監査
+! Named style	名前付きスタイル
+! Direct formatting	直接書式
+! Formatting	書式
+! Match case	大文字と小文字を区別
+! Whole word	単語単位
+! Literal text	リテラル文字列
+! Occurrence, instance	使用箇所
+! Bibliographic note / footnote mark	注、参照（注番号）
+! Reference (link inside files)	参照
+! View (one of several)	ビュー
+! Redock / Float	再ドッキング / フロート
+! Preview	プレビュー（動詞は「プレビューする」）
+! Placeholder, look up	検索（辞書は「辞書を引く」、短い見出しは「辞書検索」）
+! Whitespace	空白文字
+! Nonbreaking space	改行なしスペース
+! Heading level	見出しレベル
+! Page marker / page label	ページマーカー / ページラベル
+! Local override	個別の上書き

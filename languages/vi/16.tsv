@@ -1,0 +1,300 @@
+4501	Hiển thị
+4502	Mốc trang
+4503	Không có bản nháp nào đã sửa đổi.
+4504	Việc xuất bị chặn bởi lỗi xác thực. Mở Xác thực để xem lại bản hiệu đính đã áp dụng.
+4505	Xác thực thất bại. Hãy chạy Xác thực sau khi sửa cấu hình/đầu vào: {0}
+4506	Dạng xem
+4507	Chờ tệp hiện tại ghi xong.
+4508	Chờ xuất EPUB xong.
+4509	Chờ lưu dự án xong.
+4510	Chờ xuất báo cáo xong.
+4511	Chờ xuất thư viện kiểu xong.
+4512	Phiên bản chương trình này không có không gian làm việc đó.
+4513	Dự án đã thay đổi trong khi hộp xác nhận đang mở. Hãy lặp lại thao tác.
+4514	Bố cục ngăn tự động
+4515	Đã khôi phục bố cục ngăn tự động · dùng Ngăn hoặc Tìm kiếm lệnh để hiện một công cụ
+4516	Cân bằng các cột nguồn
+4517	Ngăn trình duyệt sách
+4518	Đã làm mới dàn ý sách từ các bản nháp hiện tại
+4519	Ngăn Thay đổi
+4520	Thu gọn hoặc mở rộng dải băng
+4521	Chế độ so sánh
+4522	Ngăn nội dung sửa
+4523	Bỏ bản nháp hiện hoạt
+4524	Gắn thả nổi ghim hoặc ẩn công cụ của không gian làm việc
+4525	Chế độ chỉnh sửa
+4526	Ngăn tìm trong EPUB
+4527	Đến lỗi chặn Lưu hoặc Xuất
+4528	Ẩn Trình kiểm tra
+4529	Ngăn Trình kiểm tra
+4530	Tải bố cục đã lưu của không gian So sánh
+4531	Tải bố cục đã lưu của không gian Chỉnh sửa
+4532	Tải bố cục đã lưu của không gian PDF ba bên
+4533	Không có chỉnh sửa nào trong bản nháp hiện hoạt để làm lại; hãy áp dụng/bỏ bản nháp trước khi làm lại một giao dịch đã áp dụng.
+4534	Không có chỉnh sửa nào trong bản nháp hiện hoạt để hoàn tác; hãy áp dụng/bỏ bản nháp trước khi hoàn tác một giao dịch đã áp dụng.
+4535	Mở một nguồn sách trước khi dùng hoặc lưu bố cục không gian làm việc.
+4536	Mở một EPUB để dùng bố cục Chỉnh sửa.
+4537	Mở bản gốc, bản hiệu đính và PDF để dùng bố cục PDF ba bên.
+4538	Ngăn căn khớp PDF
+4539	Làm lại bản nháp hiện hoạt hoặc giao dịch đã áp dụng
+4540	Làm mới dàn ý sách
+4541	Đặt lại bố cục không gian làm việc hiện tại về mặc định
+4542	Đổi cỡ các cột nguồn bằng bàn phím
+4543	Gỡ bỏ nguồn EPUB hiện tại
+4544	Gỡ bỏ nguồn OCR gốc
+4545	Lưu bố cục không gian làm việc hiện tại vào dự án này
+4546	Hiện ít nhất hai cột nguồn trước.
+4547	Tài nguyên hiện hoạt không có bản nháp để bỏ.
+4548	So sánh PDF ba bên
+4549	So sánh hai bên
+4550	Hoàn tác bản nháp hiện hoạt hoặc giao dịch đã áp dụng
+4551	Ngăn xác thực
+4552	Đã khôi phục bố cục mặc định của {0} · các bố cục đã lưu được giữ lại
+4553	 mặc định
+4554	Đã tải bố cục {0}{1} · bản nháp và vị trí đọc được giữ lại
+4555	Đã đưa bố cục {0} vào dự án này · Lưu dự án để giữ lâu dài
+4556	Đã tải bố cục “{0}”; bản nháp và vị trí đọc được giữ lại
+4557	 đã lưu
+4558	Không thể ghi bố cục vào tùy chọn của bạn; chưa thay đổi gì
+4559	Bố cục “{0}” không còn được lưu
+4560	Đã lưu bố cục “{0}” cùng tùy chọn của bạn
+4561	Đã cập nhật các bố cục đã lưu: {0}
+4562	Đã cập nhật các không gian làm việc riêng: {0}
+4563	Đang ghi xong tệp trước khi đóng…
+4564	Đang ghi tệp. Các chỉnh sửa mới vẫn chưa lưu.
+4565	Chờ thay đổi tài liệu hoàn tất.
+4566	Làm mới dàn ý
+4567	Đã gỡ bỏ {0} khỏi dự án; hãy lưu để giữ thay đổi.
+4568	Bản gốc rời khỏi dự án cùng với hiệu chuẩn trang của nó, và kết quả so sánh cùng các quyết định đã duyệt không còn hiệu lực. Bản hiệu đính và tệp gốc trên đĩa không thay đổi.
+4569	Bản hiệu đính rời khỏi dự án cùng với lịch sử chỉnh sửa của nó, và kết quả so sánh cùng các quyết định đã duyệt không còn hiệu lực. Bản gốc và tệp EPUB trên đĩa không thay đổi; hãy xuất hoặc lưu trước để giữ các chỉnh sửa.
+4570	{0} bản nháp chưa áp dụng của bản hiệu đính sẽ bị bỏ.
+4571	Chờ ghi tệp xong trước khi thay thế sách.
+4572	Đang chỉnh sửa EPUB · xử lý cục bộ
+4573	Menu ứng dụng
+4574	Lưu hoặc mở một dự án trước.
+4575	Lịch sử đã thay đổi trong khi phần tổng quan đang mở. Hãy mở lại trước khi chọn một bước.
+4576	Phiên bản khôi phục bị hỏng và không thể khôi phục.
+4577	Chủ đề sáng
+4578	Chủ đề tối
+4579	Than chì
+4580	Sáng ấm
+4581	Chủ đề hệ thống
+4582	Bật/tắt nền tài liệu tối
+4583	Ngôn ngữ giao diện: Hệ thống
+4584	Ngôn ngữ giao diện: English
+4585	Ngôn ngữ giao diện: Srpski (latinica)
+4586	Ngôn ngữ giao diện: Српски (ћирилица)
+4587	{0} chỉnh sửa bản nháp {1} · lịch sử chung Mã/Thiết kế · sách đã áp dụng không thay đổi
+4588	Đã làm lại
+4589	Đã hoàn tác
+4590	Thu gọn dải băng
+4591	{0} ({1})
+4592	Mở rộng dải băng
+4593	Không thể hoàn tất {0}: {1}
+4594	Một lỗi không mong muốn đã làm gián đoạn {0}. Báo cáo chẩn đoán đã được lưu vào {1}.
+4595	Một lỗi không mong muốn đã làm gián đoạn {0}. Không thể lưu báo cáo chẩn đoán.
+4596	Đặt lại bố cục
+4597	Quản lý bố cục…
+4598	Quản lý không gian làm việc…
+4599	Lưu bố cục hiện tại…
+4600	Nhập không gian làm việc…
+4601	Xuất không gian làm việc…
+4602	Tùy chỉnh không gian làm việc và dải băng…
+4603	Các bản nháp đã thay đổi trong khi danh sách đang mở. Hãy mở lại trước khi chọn thao tác.
+4604	Hủy các thao tác đang chạy
+4605	Đã hủy các thao tác đang chạy · không gian làm việc giữ các kết quả đang hiện
+4606	{0} (+{1})
+4607	Giấy phép và thông báo của BookProof
+4608	Không gian làm việc của tôi
+4609	Đã xuất không gian làm việc {0} vào {1}.
+4610	Không gian làm việc đó không còn được giữ.
+4611	So sánh
+4612	Sao chép
+4613	Cắt
+4614	EPUB
+4615	Chỉnh sửa
+4616	Tệp
+4617	Chọn tất cả
+4618	Nguồn
+4619	Không gian làm việc
+4620	Chọn ngôn ngữ giao diện…
+4621	Tìm kiếm theo tên bản ngữ hoặc tên tiếng Anh
+4622	Hệ thống ({0})
+4623	{0} · hiện giao diện bằng {1}, không có bản dịch riêng
+4624	{0} · thiết bị này không có phông chữ cho hệ chữ này
+4625	Không có ngôn ngữ nào mang tên này.
+4626	Thay đổi có hiệu lực ngay. Sách, ngôn ngữ của sách và các bản nháp của bạn được giữ nguyên.
+4627	Liên kết “{0}” trỏ đến tài nguyên hoặc phân đoạn không có trong sách.
+4628	Liên kết hỏng
+4629	Không thể định vị chính xác thẻ nguồn; đã hủy việc dọn dẹp.
+4630	Chọn một phần tử XHTML hoặc tài liệu XHTML hiện tại.
+4631	Chọn ngôn ngữ theo Thẻ, Kế thừa hoặc Không rõ.
+4632	Việc dọn dẹp sẽ làm thay đổi nội dung văn bản; nguồn được giữ nguyên.
+4633	Kiểm tra CSS
+4634	ID “{0}” đã được dùng trong tài liệu này.
+4635	ID trùng lặp
+4636	Không thể định dạng CSS một cách an toàn. Nguồn được giữ nguyên.
+4637	Việc định dạng sẽ làm thay đổi nội dung XML; nguồn được giữ nguyên.
+4638	Kế thừa ngôn ngữ
+4639	Chỉnh sửa ngôn ngữ cần một phần tử gốc của tài liệu XHTML.
+4640	{0} tại vị trí nguồn {1}
+4641	Chọn văn bản trong một đoạn văn được hỗ trợ. Để các mốc trang, liên kết chú thích và phần tử trọn vẹn mang ID hiện có nằm ngoài khoảng được thay thế.
+4642	Gỡ bỏ thuộc tính class trống (bộ chọn thuộc tính có thể thay đổi)
+4643	Gỡ bỏ tên lớp lặp lại (bộ chọn theo giá trị chính xác có thể thay đổi)
+4644	Đổi tên {0} thành {1} (nhấn mạnh ngữ nghĩa; bộ chọn CSS có thể thay đổi)
+4645	Đặt ngôn ngữ
+4646	Định dạng thuộc tính của thẻ
+4647	Cấu hình đang dùng không cho phép cả hai thuộc tính ngôn ngữ trên phần tử này. Kế thừa có thể gỡ bỏ các thuộc tính ngôn ngữ hiện có.
+4648	Đích ngôn ngữ tài liệu đã cũ.
+4649	Đích ngôn ngữ không còn nữa.
+4650	Nguồn đã thay đổi. Hãy mở lại hộp thoại ngôn ngữ cho đích hiện tại.
+4651	Thuộc tính CSS không rõ “{0}”.
+4652	Thuộc tính được cấu hình đang dùng cho phép; hãy tự nhập giá trị
+4653	Tên thuộc tính
+4654	Giá trị {0}
+4655	Lớp từ cấu hình đang dùng, sách hoặc biểu định kiểu
+4656	Thẻ đóng
+4657	Quy tắc @
+4658	Quy tắc @ của CSS; hãy tự hoàn thành phần mở đầu và khối
+4659	Phần tử được cấu hình đang dùng cho phép
+4660	ID được dùng trong sách
+4661	Thuộc tính CSS
+4662	Thuộc tính CSS hoặc thuộc tính tùy chỉnh; hãy tự nhập giá trị
+4663	Tài nguyên nội bộ
+4664	Bộ chọn
+4665	Từ khóa mà thuộc tính này chấp nhận
+4666	Thuộc tính tùy chỉnh
+4667	Thuộc tính tùy chỉnh được khai báo trong biểu định kiểu của sách
+4668	Tên thẻ XHTML; hãy tự hoàn thành phần còn lại của thẻ
+4669	Tên phần tử
+4670	ID trong tài nguyên hiện tại
+4671	Tài nguyên EPUB nội bộ hoặc đích phân đoạn
+4672	ID chưa dùng trong tài nguyên hiện tại
+4673	Thuộc tính mà định dạng này định nghĩa cho phần tử; hãy tự nhập giá trị
+4674	Phần tử mà định dạng này cho phép ở đây; hãy tự hoàn thành phần còn lại của thẻ
+4675	Giá trị mà định dạng này định nghĩa cho thuộc tính
+4676	Khối CSS
+4677	Thêm thuộc tính
+4678	Áp dụng cho đích này và các phần tử con cháu của nó trong tệp này. Ngôn ngữ của gói EPUB và các tệp khác không thay đổi.
+4679	Áp dụng thuộc tính
+4680	Áp dụng ngôn ngữ cho đích
+4681	Áp dụng cho đích
+4682	Thay đổi, gỡ bỏ hoặc thêm các thuộc tính mà cấu hình đang dùng cho phép. ID đã đổi được cập nhật trong mọi liên kết và tham chiếu ID đến nó; không thể gỡ bỏ ID còn đang dùng, và các ID luôn là duy nhất. Khi áp dụng, các bản nháp đang chờ được áp dụng cùng thay đổi này trong một bước có thể hoàn tác.
+4683	Thuộc tính của <{0}>
+4684	Thẻ ngôn ngữ BCP 47
+4685	Chọn một thiết lập ngôn ngữ.
+4686	Dọn HTML · xem lại trước khi thay đổi bản nháp
+4687	Chuyển b/i thành strong/em ngữ nghĩa
+4688	Ngôn ngữ tài liệu HTML hiện tại
+4689	Tệp HTML hiện tại
+4690	Nguồn XHTML hiện tại
+4691	Không đủ căn cứ để gợi ý ngôn ngữ.
+4692	{0} ({1}) · {2}
+4693	Chọn một đoạn dài hơn để nhận diện ngôn ngữ.
+4694	Vùng chọn có nhiều hơn một hệ chữ viết.
+4695	Độ tin cậy trung bình
+4696	Độ tin cậy cao
+4697	Thuộc tính phần tử
+4698	 #{0}
+4699	Ngôn ngữ phần tử
+4700	Phần tử <{0}>
+4701	lang và xml:lang hiện có không khớp nhau; áp dụng một thẻ sẽ đặt cả hai thành giá trị đã chọn.
+4702	Kế thừa từ phần tử cha
+4703	Ngôn ngữ XHTML kế thừa: {0}
+4704	Ngôn ngữ của nội dung
+4705	{0} · {1} khoảng văn bản
+4706	Khai báo trên phần tử
+4707	Nội dung dùng nhiều ngôn ngữ.
+4708	Siêu dữ liệu gói EPUB · {0}
+4709	{0} · Vị trí nguồn {1} · Độ dài {2} · {3}
+4710	Thiết lập ngôn ngữ
+4711	Thẻ ngôn ngữ
+4712	Lỗi xác thực ngôn ngữ
+4713	Giá trị
+4714	chưa khai báo
+4715	Xem trước Dọn HTML
+4716	{0} chỉnh sửa đề xuất · các nút văn bản không đổi · không phần tử nào bị gỡ bỏ hay đổi thứ tự. Thuộc tính class và thẻ nhấn mạnh có thể làm thay đổi việc khớp CSS, ngữ nghĩa trợ năng và hình thức. Hãy xem kỹ mã nguồn chính xác bên dưới. EPUB đã áp dụng không thay đổi cho đến khi bạn chọn Áp dụng bản nháp.
+4717	Nguồn XHTML đề xuất
+4718	Gỡ bỏ
+4719	Gỡ bỏ thuộc tính class trống
+4720	Gỡ bỏ {0}
+4721	Gỡ bỏ tên lớp lặp lại
+4722	Gỡ bỏ các thuộc tính ngôn ngữ của đích này và dùng ngôn ngữ kế thừa.
+4723	Ngôn ngữ trong sách
+4724	Phát hiện ngôn ngữ
+4725	Tiếng Serbia (chữ Kirin)
+4726	Tiếng Serbia (chữ Latinh)
+4727	Đặt cả lang và xml:lang trên đích này. Chữ hoa/thường của thẻ ngôn ngữ được chuẩn hóa.
+4728	Đặt cả hai thuộc tính ngôn ngữ thành trống, đánh dấu rõ rằng ngôn ngữ của đích này là không rõ.
+4729	{0}{1} · nguồn {2}:{3}
+4730	Xem lại các thay đổi trước khi áp dụng. Văn xuôi trong tài liệu có kiểu của tác giả và nội dung khác nhạy cảm với khoảng trắng được giữ nguyên.
+4731	Tùy chọn định dạng nguồn
+4732	Ngắt các dòng nguồn dài
+4733	Thụt lề bằng tab
+4734	Độ rộng dòng mong muốn, tính bằng cột
+4735	{0} ({1} chỉnh sửa)
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Cấu hình đang dùng không cho phép thuộc tính ngôn ngữ ở đây. Kế thừa có thể gỡ bỏ chúng.
+4738	không rõ
+4739	Ngôn ngữ không rõ (thuộc tính trống)
+4740	Dùng bản xem trước làm bản nháp
+4741	Thiếu ngữ pháp mã nguồn đi kèm: {0}
+4742	Bấm để chọn một dòng nguồn. Up/Down, Page Up/Page Down, Home và End di chuyển giữa các dòng. Bản đồ này không phải bản đồ trang in hay PDF.
+4743	Thu gọn các vùng mã nguồn
+4744	Sao chép nguồn đã chọn
+4745	Mở rộng các vùng mã nguồn
+4746	Thu gọn mã
+4747	Đến thẻ XML tương ứng
+4748	 · chỉ đọc
+4749	Chọn nguồn của tài nguyên
+4750	Không thể thu gọn/ghép cặp trong nguồn: {0}
+4751	Thuộc tính…
+4752	Xem trước Dọn HTML…
+4753	Hoàn thành XHTML…
+4754	Ngôn ngữ tài liệu HTML hiện tại…
+4755	Ngôn ngữ phần tử…
+4756	Tìm trong nguồn hiện tại…
+4757	{0} · {1}: {2}
+4758	Định dạng thuộc tính trong nguồn
+4759	Đến dòng và cột…
+4760	Đến dấu ngoặc CSS tương ứng
+4761	Mở tham chiếu nội bộ
+4762	{0} · {1} · tổng quan nguồn · {2} dòng · con trỏ ở dòng {3}
+4763	Đổi tên phần tử chứa…
+4764	Thay thế trong nguồn hiện tại…
+4765	Thu gọn/mở rộng vùng hiện tại
+4766	Bỏ bọc phần tử nội tuyến chứa
+4767	Bọc vùng chọn…
+4768	 · lỗi cú pháp tại dòng {0}
+4769	Dán
+4770	Theo kiểu của đích
+4771	Chế độ dán
+4772	Văn bản thuần
+4773	Xem trước văn bản trong bảng nhớ tạm
+4774	Văn bản thuần dùng kiểu của đoạn văn. Định dạng được hỗ trợ giữ nhấn mạnh ngữ nghĩa và các liên kết ngoài an toàn. Theo kiểu của đích giữ kiểu nội tuyến hiện tại. Script, sự kiện, đối tượng nhúng, ID từ bảng nhớ tạm và CSS nhập vào đều bị gỡ bỏ. Dán vào một đoạn văn; các mốc trang, liên kết chú thích và ID hiện có luôn được bảo vệ.
+4775	Định dạng được hỗ trợ
+4776	Đổi tên phần tử
+4777	Đổi tên phần tử chứa vùng chọn trong nguồn. Thẻ nội tuyến có thể đổi thành thẻ nội tuyến khác được hỗ trợ; đoạn văn và đề mục có thể đổi thành thẻ đoạn văn/đề mục khác. ID và mọi thuộc tính được giữ lại. Việc khớp CSS và ngữ nghĩa có thể thay đổi.
+4778	Đổi tên phần tử nguồn
+4779	Bọc vùng chọn
+4780	Bọc nội dung nội tuyến trọn vẹn trong phần thân XHTML. Văn bản và mã đánh dấu hiện có được giữ lại. Thẻ ngữ nghĩa mới có thể làm thay đổi kiểu hiển thị.
+4781	Bọc vùng chọn trong nguồn
+4782	Thẻ XHTML
+4783	Sau
+4784	Sau · {0}
+4785	Trước
+4786	Trước · {0}
+4787	{0} kết quả khớp · {1} tệp · Trước / Sau · văn bản thay thế nguyên văn (không thay thế theo biểu thức chính quy)\nCác thay đổi vẫn là bản nháp nguồn. Hoàn tác thay thế sẽ khôi phục toàn bộ loạt này; Áp dụng bản nháp sẽ đưa loạt vào sách.
+4788	Xem trước nội dung thay thế
+4789	Thay thế tất cả cần kết quả đầy đủ, không bị cắt bớt, không có tài nguyên bị bỏ qua hay kết quả khớp qua nhiều tệp/không định vị được. Hãy thu hẹp tìm kiếm và thử lại.
+4790	Đã thay thế {0} kết quả khớp trong {1} tệp nháp của bản hiệu đính · Hoàn tác thay thế sẽ khôi phục cả loạt
+4791	Đã hoàn tác loạt thay thế · các bản nháp khác được giữ lại
+4792	Chạy Tìm trong phiên làm việc hiện tại trước khi thay thế.
+4793	Đã đưa {0} chỉnh sửa dọn dẹp vào bản nháp hiện hoạt · {1} để hoàn tác chỉnh sửa này
+4794	Đang thu thập gợi ý XHTML cục bộ…
+4795	Tài liệu HTML hiện tại
+4796	Đã hủy chỉnh sửa ngôn ngữ.
+4797	Đích ngôn ngữ đã thay đổi; hãy chọn đích hiện tại và thử lại.
+4798	Đã cập nhật ngôn ngữ của {0} trong bản nháp hiện hoạt · Hoàn tác sẽ khôi phục
+4799	{0} · {1} gợi ý cục bộ{2} · Enter/Tab để chèn, Escape để hủy
+4800	Chưa chọn thay đổi dọn dẹp nào

@@ -1,0 +1,300 @@
+3001	Dự án chứa mục lưu trữ trùng lặp: {0}
+3002	Dự án chứa đường dẫn lưu trữ không chuẩn tắc: {0}
+3003	Dự án vượt quá giới hạn dung lượng sau khi giải nén.
+3004	Bản kê khai dự án chứa trường trùng lặp: {0}
+3005	Bản kê khai dự án không tương thích hoặc sai cấu trúc tại {0}. Dự án chưa được mở hay thay đổi.
+3006	Ánh xạ trang của dự án chứa điểm neo hiệu chuẩn rỗng. Dự án chưa được mở hay thay đổi.
+3007	Trạng thái duyệt của dự án bị thiếu hoặc không hợp lệ (Options, Profile, Mapping hoặc Reviewed). Dự án chưa được mở hay thay đổi.
+3008	Cấu hình xác thực của dự án không hợp lệ: {0} Dự án chưa được mở hay thay đổi.
+3009	Phiên bản dự án bị thiếu hoặc không hợp lệ. BookProof hỗ trợ dự án phiên bản 1 và 2.
+3010	Không hỗ trợ dự án phiên bản {0}. BookProof này hỗ trợ phiên bản 1 và 2. Mở dự án bằng phiên bản BookProof tương thích; tệp và không gian làm việc hiện tại không thay đổi.
+3011	Nguồn đã thay đổi sau khi xem trước. Mở bản xem trước mới trước khi áp dụng chỉnh sửa.
+3012	Bản gốc chỉ đọc.
+3013	Bản kê khai dự án phải là một đối tượng JSON.
+3014	Bản hiệu đính đã thay đổi trong khi áp dụng bản nháp; thử lại với sách hiện tại.
+3015	Bản hiệu đính phải là EPUB.
+3016	Phiên làm việc đã thay đổi trong khi khôi phục lịch sử. Công việc hiện tại của bạn được giữ lại.
+3017	Cài đặt gắn ngăn không được hỗ trợ; đã khôi phục công cụ về mặc định an toàn. Lưu một bản sao tương thích.
+3018	Bố cục không gian làm việc đã lưu không được hỗ trợ; đã khôi phục mặc định an toàn cho bố cục đó.
+3019	Phiên bản cài đặt không gian làm việc không được hỗ trợ; đã khôi phục các dạng xem mặc định.
+3020	Không thể khôi phục đầy đủ cài đặt không gian làm việc. Lưu một bản sao tương thích với tên tệp khác; dự án gốc phải được giữ nguyên.
+3021	Bật tự động sửa cho từ đã gõ
+3022	Sửa cả khi gõ dấu câu sau từ
+3023	Nhập mỗi dòng một quy tắc gồm ngôn ngữ, từ nguồn và nội dung thay thế, ngăn cách bằng tab.
+3024	Các cài đặt này áp dụng cho dự án này và danh sách thay thế riêng của nó.
+3025	Giữ nguyên chữ hoa/thường khi khớp từ
+3026	Chẩn đoán OCR tích hợp
+3027	Không có nhà cung cấp ngữ pháp cho {0}.
+3028	Xem lại từng gợi ý trong ngữ cảnh trước khi chỉnh sửa tên hoặc thuật ngữ lạ.
+3029	Không tìm thấy từ trộn hệ chữ.
+3030	Không tìm thấy lỗi OCR khả nghi nào trong phạm vi này.
+3031	Không có mục bỏ qua soát lỗi nào đã lưu hoặc tạm thời.
+3032	{0} · {1} · {2} · {3}
+3033	Xem lại các lỗi OCR khả nghi này trong ngữ cảnh nguồn.
+3034	Bật nhà cung cấp OCR trong Tùy chọn soát lỗi để chạy kiểm tra OCR.
+3035	Có thể là ngắt dòng do OCR
+3036	Có thể là ký tự giống nhau khác hệ chữ
+3037	Có thể là văn bản trùng lặp
+3038	Các kiểm tra trong một lượt soát lỗi
+3039	Phạm vi kiểm tra mặc định
+3040	Từ điển này đã có thuật ngữ đó cho ngôn ngữ đã chọn.
+3041	Mục sẽ xuất: {0}.
+3042	Từ điển này không có mục nào để xuất.
+3043	Mục trùng trong tệp: {0}. Mục đã có: {1}. Mục mới: {2}.
+3044	Ngôn ngữ {0} · {1} · {2} mục
+3045	Mục mới
+3046	Gỡ bỏ mục
+3047	Phạm vi từ điển
+3048	Thuật ngữ
+3049	Lưu mục
+3050	Chọn một mục bỏ qua để tìm nguồn của nó hoặc gỡ bỏ.
+3051	{0} · Mục của dự án: {1} · Mục cá nhân: {2}
+3052	Chọn các thẻ ngôn ngữ được đưa vào soát lỗi tự động cho dự án này.
+3053	Chữ ghép trình bày
+3054	Nhà cung cấp OCR
+3055	Kiểm tra chính tả và ngữ pháp bị bỏ qua khi không có nhà cung cấp.
+3056	Từ điển của nhà cung cấp chỉ đọc.
+3057	Đã tắt
+3058	{0} · {1}\n{2} → {3}
+3059	Tất cả ngôn ngữ
+3060	Chọn các quy tắc chẩn đoán chạy cho mọi ngôn ngữ hoặc cho một ngôn ngữ cụ thể trong dự án này.
+3061	{0} mục khả nghi.
+3062	Đang kiểm tra phạm vi đã chọn
+3063	Các tùy chọn này được lưu cùng dự án.
+3064	Gỡ bỏ mọi mục bỏ qua
+3065	Gỡ bỏ mục bỏ qua đã chọn
+3066	Đoạn có thể bị lặp ({0})
+3067	Đóng phát hiện
+3068	{0} · Vị trí đầu {1} · Vị trí lặp {2}
+3069	Đến lần xuất hiện đầu
+3070	Đến đoạn lặp
+3071	Không còn phát hiện trùng lặp
+3072	Tùy chọn tự động sửa
+3073	Danh sách thay thế tự động sửa
+3074	Kiểm tra
+3075	Dọn chữ ghép trong phạm vi
+3076	Ngữ pháp
+3077	Quản lý từ điển
+3078	Quản lý danh sách bỏ qua
+3079	Quản lý ngôn ngữ
+3080	Trộn bảng chữ cái
+3081	Kiểm tra OCR
+3082	Lỗi OCR
+3083	Từ điển cá nhân
+3084	Từ điển dự án
+3085	Tùy chọn soát lỗi
+3086	Quy tắc soát lỗi
+3087	Văn bản lặp
+3088	Thay thế mọi phát hiện khớp
+3089	Chính tả
+3090	{0} · Hệ chữ {1} · Gợi ý {2} · Vị trí nguồn {3}
+3091	Không có nội dung thay thế đáng tin cậy
+3092	Không có từ điển chính tả cho {0}. Đặt tệp .bookproofdict của ngôn ngữ đó vào {1}.
+3093	Từ điển
+3094	Trình bày chữ
+3095	Lọc phát hiện
+3096	Chỉ hiện các phát hiện có văn bản, bằng chứng, tệp hoặc gợi ý chứa văn bản này; trước và tiếp đi theo danh sách đã lọc.
+3097	Phát hiện này không có nội dung thay thế tự động.
+3098	{0} ({1})
+3099	{0} · ký tự {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Ngôn ngữ {2}\n{3}\nGợi ý: {4}
+3103	dòng {0}, cột {1}
+3104	{0} · soát lỗi một cuốn sách theo từ điển và quy tắc; không cần sách đối chiếu.
+3105	Chạy Kiểm tra để lập danh sách vấn đề soát lỗi của bản hiệu đính hiện tại.
+3106	Đã chấp nhận
+3107	Đã bỏ qua
+3108	Gợi ý
+3109	Chọn nội dung thay thế để áp dụng cho phát hiện đã chọn và các phát hiện khớp với nó.
+3110	Chưa chọn gợi ý soát lỗi
+3111	Ngăn vấn đề soát lỗi
+3112	Chưa giải quyết
+3113	Từ điển cá nhân đã thay đổi. Mở lại từ điển trước khi lưu chỉnh sửa.
+3114	Vấn đề
+3115	Đã áp dụng thay thế soát lỗi: {0}.
+3116	Chấp nhận mọi gợi ý trong danh sách
+3117	Thay thế theo gợi ý soát lỗi
+3118	Ngữ cảnh nguồn
+3119	Văn bản đã chọn
+3120	Danh sách thay thế được nhập phải ở dạng UTF-8.
+3121	Gỡ bỏ mọi mục bỏ qua soát lỗi trong danh sách?
+3122	Gỡ bỏ mục bỏ qua soát lỗi này? {0}
+3123	Không tìm thấy vị trí nguồn hiện tại cho mục bỏ qua này.
+3124	Đã xuất từ điển sang {0}.
+3125	Mục từ điển đã nhập: {0}.
+3126	Đã thêm thuật ngữ vào từ điển.
+3127	Các phát hiện đã gỡ bỏ có thể xuất hiện lại ở lần kiểm tra sau.
+3128	{0} · {1} · {2} · {3}
+3129	Phiên này · {0} · {1} tại {2}
+3130	Sửa một từ đã gõ
+3131	Chọn tệp đích có phần mở rộng .bookproofdict.
+3132	Sự hòa hợp chủ ngữ–động từ trong “{0}”. Động từ gợi ý “{1}”.
+3133	Chọn một tệp từ điển BookProof được hỗ trợ.
+3134	Chọn đích của từ điển khác với dự án và các tệp đầu vào của dự án.
+3135	Tệp từ điển trống hoặc vượt quá giới hạn kích thước.
+3136	{0} → {1}
+3137	Chọn một thuật ngữ thuộc một ngôn ngữ duy nhất.
+3138	“{0}” không có trong từ điển chính tả đã cài đặt.
+3139	Hai dấu cách liền nhau
+3140	{0}: “{1}” → “{2}”
+3141	Thiếu dấu cách không ngắt trước dấu câu
+3142	Dấu cách trước dấu câu
+3143	Không có phát hiện soát lỗi nào khớp với bộ lọc này.
+3144	Lần xuất hiện này được bỏ qua trong phiên này.
+3145	Bỏ qua các phát hiện khớp với “{0}” ở {1} trong {2}?
+3146	Đã lưu quy tắc bỏ qua vào dự án này.
+3147	Kiểm tra trực tiếp nguồn đã thay đổi
+3148	Loại khoảng này khỏi kiểm tra
+3149	Khoảng này được loại khỏi soát lỗi trong dự án này.
+3150	Khoảng này lại theo cài đặt soát lỗi kế thừa.
+3151	Khôi phục soát lỗi kế thừa
+3152	Loại vùng chọn khỏi soát lỗi
+3153	Kiểm tra trực tiếp tạm dừng vì bản nháp không hợp lệ.
+3154	Đang chờ văn bản hiệu đính hợp lệ để kiểm tra.
+3155	Phát hiện này đã được chấp nhận hoặc bỏ qua.
+3156	Bản gốc và PDF chỉ đọc. Chuyển đến phát hiện trong bản hiệu đính để sửa hoặc bỏ qua.
+3157	Bỏ qua tất cả
+3158	Bỏ qua một lần
+3159	Chọn một phát hiện soát lỗi trước.
+3160	Kiểm tra trực tiếp
+3161	Vấn đề trước
+3162	Vấn đề tiếp
+3163	Kiểm tra trình bày chữ
+3164	Di chuyển giữa các vấn đề soát lỗi
+3165	Mục lục
+3166	Bìa
+3167	Tác giả
+3168	Bản nháp
+3169	Mã định danh
+3170	Bản hiệu đính
+3171	Tiêu đề
+3172	bản nháp không hợp lệ: {0}; hãy sửa hoặc bỏ
+3173	có trong tài liệu điều hướng
+3174	thiếu
+3175	mọi thay đổi đã được áp dụng
+3176	bản nháp đã sửa đổi: {0}; việc xuất sẽ áp dụng chúng
+3177	kết quả phản ánh bản hiệu đính đã áp dụng, không phải các bản nháp đã sửa đổi: {0}
+3178	lỗi chặn việc xuất: {0}
+3179	mới nhất, không có lỗi hay cảnh báo
+3180	lỗi: {0}; cấu hình vẫn cho phép xuất
+3181	không thành công: {0}
+3182	chưa chạy
+3183	đã cũ; hãy chạy lại
+3184	mới nhất, cảnh báo: {0}
+3185	Cần chú ý
+3186	Chặn xuất
+3187	Sẵn sàng
+3188	Có thể xuất. Mục cần chú ý: {0}.
+3189	Việc xuất bị chặn. Mục gây chặn: {0}.
+3190	Kiểm tra xuất bản
+3191	Mức sẵn sàng xuất bản
+3192	Bản hiệu đính có những gì và còn cần gì để xuất. Mục gây chặn sẽ ngăn việc xuất EPUB; các mục khác nên được xem qua trước khi xuất bản. Không có gì bị thay đổi ở đây.
+3193	Ấn phẩm đã sẵn sàng để xuất.
+3194	{0} · {1}: {2}
+3195	Giải quyết mục đã chọn
+3196	Ngăn ấn phẩm
+3197	{0} · {1} · {2} chương. Hiện theo bản hiệu đính đã áp dụng; {3} bản nháp đang chờ. {4}
+3198	Mức sẵn sàng xuất bản: {0}
+3199	Ấn phẩm
+3200	Xuất bản
+3201	Kiểm tra trước in
+3202	EPUBCheck
+3203	In / PDF
+3204	Xuất
+3205	Màu
+3206	Xanh dương
+3207	Xanh lục
+3208	Hồng
+3209	Vàng
+3210	Văn bản được chú giải: “{0}”
+3211	Ghi chú
+3212	Tên dấu trang
+3213	Rời màn hình gọn
+3214	Công cụ đọc
+3215	Đến trang nguồn
+3216	Nhập màu dạng #RRGGBB và độ rộng từ {0} đến {1}.
+3217	Không lưu được màu và độ rộng.
+3218	Mực hổ phách
+3219	Mực xanh dương
+3220	Màu dạng #RRGGBB
+3221	Mực xanh lục
+3222	Mực đỏ
+3223	Công cụ
+3224	Nét mực ({0})
+3225	Bút dạ
+3226	hình
+3227	Đã mở nét mực trên “{0}”.
+3228	Bút mực
+3229	Bút chì
+3230	Đã gỡ bỏ nét mực trên “{0}”; Hoàn tác sẽ khôi phục nó.
+3231	Văn bản dưới nét mực
+3232	Cài đặt bút mực và bút dạ
+3233	Độ rộng nét
+3234	Đổi tên dấu trang
+3235	Dấu trang giữ nguyên vị trí trong {0}. Để trống tên thì dùng lại văn bản được đánh dấu.
+3236	Thêm ghi chú
+3237	Nét mực
+3238	Nhãn trang
+3239	Trang nguồn
+3240	Sách không có danh sách trang; các trang lấy từ mốc trang của sách.
+3241	Các trang lấy từ danh sách trang của sách.
+3242	{0} mục trong danh sách trang không dẫn đến đâu và không được liệt kê.
+3243	Lọc dấu trang
+3244	Dấu trang
+3245	Đã chú giải “{0}”; sách không thay đổi.
+3246	Văn bản được chú giải xuất hiện nhiều lần; lần gần nhất được chọn.
+3247	Đã cập nhật chú giải trên “{0}”.
+3248	Tìm chú giải
+3249	Đã mở chú giải trên “{0}”.
+3250	Đã gỡ bỏ chú giải trên “{0}”.
+3251	Văn bản được chú giải “{0}” không còn trong {1}.
+3252	Đã thêm dấu trang: {0}
+3253	nhiều kết quả khớp
+3254	Nhiều nơi trong {1} khớp với “{0}”; nơi gần nhất được chọn và dấu trang không thay đổi.
+3255	{0}, từ {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	thiếu văn bản
+3259	đã di chuyển
+3260	Đã gỡ bỏ dấu trang: {0}
+3261	Đã đổi tên dấu trang: {0}
+3262	Văn bản được đánh dấu của “{0}” không còn trong {1}.
+3263	{0}%
+3264	Tiến độ đọc: {0}% cuốn sách · {1}
+3265	Tiến độ đọc: mở một tài liệu thuộc thứ tự đọc
+3266	Thêm dấu trang
+3267	Chú giải
+3268	Chỉnh sửa chú giải
+3269	Đến chú giải
+3270	Đến dấu trang
+3271	Gỡ bỏ chú giải
+3272	Gỡ bỏ dấu trang
+3273	Hiện chú giải
+3274	Không gian làm việc đã hiện trở lại.
+3275	Màn hình gọn: đưa con trỏ chuột lên mép trên để hiện dải băng; Escape khôi phục không gian làm việc.
+3276	Ghi chú ở cả hai lề
+3277	Ghi chú ở lề trái
+3278	Không có lề ghi chú
+3279	Ghi chú ở lề phải
+3280	Lề ghi chú
+3281	Độ rộng lề ghi chú
+3282	Cột
+3283	Cột tự động
+3284	{0} cột
+3285	Một cột
+3286	Ngắt cột theo trang nguồn
+3287	Chọn nhiều cột hoặc cột tự động trước.
+3288	Lùi trong mục lục
+3289	Tiến trong mục lục
+3290	Tẩy nét mực
+3291	Vẽ bằng bút dạ
+3292	Vẽ bằng bút mực
+3293	Vẽ bằng bút chì
+3294	Trang nguồn tiếp
+3295	Trang nguồn trước
+3296	Đầu sách
+3297	Cuối sách
+3298	Chương tiếp
+3299	Đề mục tiếp
+3300	Màn hình tiếp

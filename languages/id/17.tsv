@@ -1,0 +1,300 @@
+4801	Tidak ada pelengkapan XHTML lokal dalam konteks sumber ini
+4802	Membaca target bahasa…
+4803	Atribut sumber sudah diformat
+4804	 dari {0}; ketik lagi untuk mempersempit
+4805	Konteks sumber berubah; minta pelengkapan lagi.
+4806	Sumber/konteks berubah saat pratinjau pembersihan terbuka; buat pratinjau baru.
+4807	Sumber atau pilihan berubah; coba lagi perintah struktur dari pilihan saat ini.
+4808	Sumber, profil, atau pilihan berubah; editan bahasa tidak diterapkan.
+4809	Struktur sumber tidak berubah
+4810	Struktur sumber diperbarui dalam draf aktif · {0} mengurungkan editan ini
+4811	Atribut tag sumber diformat · spasi kosong teks dipertahankan · {0} mengurungkan editan ini
+4812	Bahasa target tidak berubah.
+4813	Profil validasi aktif tidak mengizinkan {0}. Ubah profil secara eksplisit untuk menambahkannya.
+4814	Pratinjau pembersihan tidak cocok dengan draf ini.
+4815	Paragraf terpilih tidak memiliki target sumber yang tepat.
+4816	Konten terpilih tidak berubah.
+4817	Draf yang dapat diedit
+4818	Sumber hanya baca. Pilih dan salin teks; isi buku tidak dapat diedit di sini.
+4819	Kode sumber {0} · {1} · {2}
+4820	{0} · {1} · baris sumber {2} · navigasi ikhtisar
+4821	Sumber yang diterapkan
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnostik sintaksis sumber
+4825	Kesalahan dan peringatan sumber · pilih untuk membuka rentang persisnya. Label draf/diterapkan menunjukkan teks yang diperiksa; pemeriksaan profil tetap terpisah.
+4826	Draf
+4827	Edit HTML
+4828	Editor sumber
+4829	Preferensi Kode dan Terbagi…
+4830	Warna sintaksis sumber tidak ada: {0}
+4831	URL dengan escape CSS memerlukan navigasi sumber daya secara eksplisit di Buku.
+4832	Tempatkan kursor di dalam CSS url(...) yang lengkap atau referensi @import bertanda kutip.
+4833	Tempatkan kursor di dalam nilai atribut href, src, poster, atau data yang lengkap.
+4834	Tempatkan kursor di dalam nilai referensi sumber daya lokal yang lengkap.
+4835	Atribut referensi terduplikasi; gunakan referensi yang tidak ambigu.
+4836	Mencari tag atau kurung sumber pasangan…
+4837	Menelusuri referensi sumber lokal…
+4838	Sumber atau kursor berubah; coba lagi Lompat ke baris dari editor saat ini.
+4839	{0} · {1} · sumber {2}:{3}
+4840	Pengindeksan kurung CSS mencapai batas wilayahnya. Gunakan koordinat sumber eksplisit.
+4841	Tempatkan kursor pada pembatas CSS yang berpasangan.
+4842	Kurung CSS pasangan
+4843	Sumber atau kursor berubah; navigasi ke pasangan dalam sumber tidak dilakukan.
+4844	Tag menutup sendiri · tanpa tag penutup terpisah
+4845	Tag XML pasangan · {0}
+4846	Sumber atau kursor berubah; navigasi referensi tidak dilakukan.
+4847	{0} · {1} · metadata sumber daya hanya baca
+4848	Sumber target memiliki draf yang tidak valid. Perbaiki sebelum bernavigasi ke fragmen.
+4849	Sumber atau target berubah; navigasi referensi tidak dilakukan.
+4850	{0} · {1}{2} · referensi lokal dibuka
+4851	Pilih rentang sumber yang akan diubah terlebih dahulu.
+4852	Baris yang masih lebih panjang dari {1} kolom setelah pemformatan: {0}.
+4853	Format batas baris sumber.
+4854	Atribut diubah, beserta setiap referensi ke ID yang diganti namanya. Urungkan membalikkan perubahan.
+4855	Pilihan berubah sebelum atribut diterapkan.
+4856	Atribut tidak dapat diubah: {0}
+4857	Atribut tidak berubah.
+4858	Bahasa diterapkan ke rentang terpilih.
+4859	Buku berubah. Buka kembali inventaris bahasa untuk bernavigasi.
+4860	Tidak dapat membuka diagnostik sumber: {0}
+4861	Diagnostik sumber usang; pilih kesalahan saat ini.
+4862	{0} · {1} · kesalahan sumber {2}:{3}
+4863	Navigasi sumber tidak tersedia: {0}
+4864	Hentian paragraf disisipkan.
+4865	Paragraf digabungkan.
+4866	Hentian baris disisipkan.
+4867	Blok terpilih telah diedit.
+4868	Edit atribut elemen terpilih
+4869	Tidak ada diagnostik sumber di {0}.
+4870	Lengkapi nama, kelas, ID, tautan, dan sumber daya XHTML
+4871	Aktifkan pelipatan di Preferensi Kode dan Terbagi untuk sumber daya XML/CSS ini.
+4872	Temukan di sumber mentah saat ini
+4873	Perbaiki draf XHTML aktif sebelum mengubah bahasanya.
+4874	Perbaiki draf sumber yang tidak valid sebelum mengubah struktur.
+4875	Perbaiki draf sumber yang tidak valid sebelum mentransformasikannya.
+4876	Format sumber
+4877	Format atribut XHTML tanpa mengubah teks
+4878	Lompat ke tag XML atau kurung CSS pasangan
+4879	Lompat ke baris dan kolom sumber
+4880	Pencocokan tag memerlukan sumber XML atau XHTML.
+4881	Buka referensi sumber lokal
+4882	Buka sumber lembar gaya
+4883	Pratinjau transformasi Bersihkan HTML
+4884	Ganti nama tag sumber yang melingkupi
+4885	Ganti di sumber mentah saat ini
+4886	Pilih paragraf revisi di Desain atau Kode terlebih dahulu.
+4887	Pilih paragraf revisi di Desain, atau tempatkan kursor Kode dalam elemen.
+4888	Pilih sumber daya XHTML revisi yang dapat ditulis terlebih dahulu.
+4889	Pilih XHTML revisi yang dapat ditulis di Kode atau Terbagi terlebih dahulu.
+4890	Tetapkan bahasa dokumen HTML saat ini
+4891	Tetapkan bahasa elemen XHTML terpilih
+4892	Pelipatan sumber sedang disegarkan; coba lagi sebentar lagi.
+4893	Revisi ini tidak memiliki sumber daya lembar gaya.
+4894	Sumber ini tidak memiliki wilayah multibaris lengkap yang dapat dilipat.
+4895	Sumber ini hanya baca. Gunakan Temukan untuk memeriksanya; penggantian memerlukan XHTML revisi yang dapat ditulis.
+4896	Alihkan pelipatan sumber saat ini
+4897	Buka bungkus elemen sebaris sumber yang melingkupi
+4898	Gunakan Kode atau Terbagi pada sumber daya teks buku terlebih dahulu.
+4899	Bungkus pilihan sumber dengan tag sebaris
+4900	Sumber atau pilihan berubah saat opsi tempel terbuka. Editan Anda yang lebih baru dipertahankan.
+4901	Isi papan klip ditambahkan ke draf revisi.
+4902	Pilih paragraf XHTML di Desain, Kode, atau Terbagi.
+4903	Validasi sumber
+4904	Cakupan operasi sumber
+4905	Lengkapi saat mengetik
+4906	Pelengkapan ditawarkan saat mengetik tag dan atribut.
+4907	Pelengkapan hanya ditawarkan saat diminta.
+4908	Alihkan pemformatan sebaris
+4909	Pilih teks isi XHTML yang didukung tanpa memotong markup.
+4910	Pilihan memotong referensi karakter XML. Pilih karakter yang utuh.
+4911	Masukkan tag bahasa BCP 47 yang tersusun dengan benar, seperti sr-Latn, sr-Cyrl, atau en-GB. Gunakan Warisi atau Tidak diketahui untuk setelan bahasa kosong.
+4912	Tag bahasa dibatasi hingga {0} karakter.
+4913	Normalkan kelas pemformatan yang dibuat otomatis
+4914	Hapus tag penutup
+4915	Hapus tag pembuka
+4916	Pilih teks yang akan diformat terlebih dahulu.
+4917	Pilihan memotong karakter Unicode.
+4918	Pilihan sumber sudah usang.
+4919	Sumber ini mendeklarasikan URI dasar. Gunakan Buku untuk menavigasi sumber dayanya; resolusi relatif tidak diasumsikan.
+4920	File StarDict {0} hilang.
+4921	File StarDict {0} lebih besar dari {1} MB yang didukung.
+4922	File StarDict {0} rusak.
+4923	Pilih file .ifo dari kamus StarDict.
+4924	{0} bukan file informasi kamus StarDict.
+4925	StarDict versi “{0}” tidak didukung.
+4926	Tidak dapat menentukan jalur ekspor: {0}
+4927	File rusak: panjang {0} tidak sesuai dengan yang dinyatakan arsip.
+4928	Gaya memerlukan satu token kelas yang valid.
+4929	Gaya bernama lain sudah memiliki kelas ini.
+4930	Teks isi
+4931	Tidak dapat menerapkan {0} di {1}: deklarasi dalam {2} ({3}) mengatur konten terpilih. Sesuaikan aturan itu atau pilih nilai lain.
+4932	Pemformatan langsung memerlukan EPUB revisi yang dapat diedit.
+4933	Nilai yang diminta untuk {0} di {1} tidak dapat ditentukan dalam model CSS yang didukung. Tidak ada yang diubah.
+4934	Lembar gaya pemformatan langsung “{0}” yang dibuat otomatis telah diubah di luar perintah pemformatan. CSS yang ada dipertahankan.
+4935	Lembar gaya pemformatan langsung “{0}” yang dibuat otomatis rusak. Perbaiki di tampilan Kode atau pulihkan sebelum menerapkan pemformatan langsung lagi.
+4936	Tautkan lembar gaya pemformatan langsung sesudah gaya lain dalam head buku.
+4937	Perbaiki draf XHTML sebelum menerapkan gaya paragraf.
+4938	Judul {0}
+4939	Revisi berubah saat gambar diimpor. Buku dan draf Anda saat ini dipertahankan.
+4940	Gaya bernama hanya dapat mengubah EPUB revisi.
+4941	{0} memerlukan head XHTML untuk tautan lembar gayanya.
+4942	Transformasi yang penampilan hasil hitungannya tidak dapat dipertahankan dilewati.
+4943	Gabungkan span buatan otomatis yang setara dan bersebelahan
+4944	Hapus span buatan otomatis yang berlebihan
+4945	Aturan yang tidak dipakai dipertahankan karena skrip atau XML yang tidak terbaca mungkin merujuk ke kelas buatan otomatis.
+4946	Dilewati: markup sumber, selektor penulis, aturan bersyarat, atau CSS yang tidak didukung menghalangi pembuktian penampilan yang andal.
+4947	Bagikan dasar buatan otomatis dengan markup tebal atau miring visual
+4948	Tempatkan kursor dalam teks isi untuk menyisipkan gambar, atau pilih gambar yang ada untuk mengedit atributnya.
+4949	Kutipan
+4950	Pilih paragraf XHTML.
+4951	Pilih setidaknya satu properti pemformatan langsung yang didukung dan memiliki nilai.
+4952	Gaya lain sudah bernama {0}.
+4953	Gaya memerlukan nama paling banyak {0} karakter dan ID yang tetap.
+4954	Model CSS yang didukung tidak dapat memastikan penampilan yang setara untuk pembersihan penggantian lokal. Tidak ada perubahan yang diterapkan.
+4955	Konten terpilih atau gaya bernama berubah saat pembaruannya disiapkan. Lihat lagi pratinjau untuk pilihan saat ini.
+4956	Subjudul
+4957	Dokumen berubah saat gaya diterapkan. Draf Anda dipertahankan; pilih paragraf dan coba lagi.
+4958	Lembar gaya bernama yang dibuat otomatis telah diubah di luar editor gaya; pertahankan dan tinjau di sumber sebelum mengedit gaya: {0}
+4959	Gaya bernama itu tidak ada lagi.
+4960	Katalog gaya bernama rusak: {0}
+4961	Pilihan paragraf usang; pilih lagi.
+4962	Teks berubah sebelum pemformatan karakternya diterapkan. Pilih lagi.
+4963	Tag gaya paragraf tidak didukung.
+4964	Nilai {0} tidak didukung: {1}
+4965	Draf sumber aktif tidak valid; perbaiki sebelum menyelaraskan dari Kode.
+4966	Sinkronisasi terkunci: ikuti navigasi
+4967	Sinkronisasi manual: pertahankan posisi independen
+4968	Tidak ada lokasi semantik dalam dokumen aktif. Pilih teks atau gulir ke paragraf.
+4969	Buka dokumen di setiap sumber buku terpilih sebelum menyinkronkan.
+4970	Sumber terpilih diselaraskan · pengaitan PDF memakai jangkar halaman
+4971	Tampilkan dan muat setidaknya dua sumber terpilih untuk menyinkronkan.
+4972	PDF + Asli + Revisi
+4973	Asli + Revisi
+4974	Grup sinkronisasi: Asli + Revisi
+4975	Grup sinkronisasi: PDF + Asli
+4976	Grup sinkronisasi: PDF + Asli + Revisi
+4977	Grup sinkronisasi: PDF + Revisi
+4978	Terkunci — ikuti navigasi
+4979	Manual — selaraskan saat diminta
+4980	PDF: perlu kalibrasi halaman
+4981	PDF: tidak ada penanda halaman sumber
+4982	Asli: tidak ada jangkar teks/halaman yang jelas
+4983	Revisi: tidak ada jangkar teks/halaman yang jelas
+4984	Sinkronkan sekarang dari sumber aktif
+4985	PDF + Asli
+4986	PDF + Revisi
+4987	Menyiapkan sinkronisasi untuk kedua buku ini…
+4988	PDF: tidak ada halaman teks pindaian yang cocok dengan bagian ini
+4989	Pengguliran sinkron yang halus
+4990	Sinkronkan pengguliran
+4991	Sinkronisasi
+4992	Sinkronisasi gagal: {0}
+4993	Panel aktif berada di luar grup sinkronisasi yang terlihat.
+4994	Terapkan koreksi tipografi yang ditinjau
+4995	Ejaan ASCII
+4996	Ada yang hilang: ejaan ASCII membuang tanda atau huruf yang tidak dapat dipulihkan darinya.
+4997	Dibiarkan seperti tertulis: kata ini memiliki huruf tanpa ejaan ASCII.
+4998	Normalisasi Unicode kanonis
+4999	{0} · {1} menjadi {2}
+5000	Uraikan ligatur presentasi
+5001	Gabungkan baris yang tampaknya dipecah OCR
+5002	Tempatkan satu kursor dalam teks isi XHTML untuk menyisipkan karakter ini.
+5003	Tanda baca sederhana
+5004	Dibiarkan seperti tertulis: tanda kutip untuk bahasa teks ini tidak diketahui. Deklarasikan bahasanya atau pilih tanda baca sederhana.
+5005	Dibiarkan seperti tertulis: tanda kutip ini tidak memiliki pasangan, atau dapat membuka maupun menutup kutipan.
+5006	Hapus tanda hubung diskresioner
+5007	Pilih konvensi tanda kutip yang eksplisit untuk bahasa ini.
+5008	Pilih teks penulis atau pilih sumber daya HTML saat ini sebagai cakupan koreksi.
+5009	Transliterasi Serbia
+5010	Perubahan huruf besar/kecil
+5011	Teks tidak dapat diubah karena XHTML tidak tersusun dengan benar di baris {0}, kolom {1}. Tidak ada yang diubah.
+5012	Dibiarkan seperti tertulis: perubahan akan memindahkan markup di dalam teks ini.
+5013	Periksa kata ini: sebuah prefiks mungkin berakhir di dalam lj, nj, atau dž, yang dibaca sebagai satu huruf.
+5014	Dibiarkan seperti tertulis: kata ini memiliki karakter di luar alfabet Serbia, seperti kata asing, rumus, atau nama dengan angka.
+5015	Periksa kata ini: mungkin angka Romawi, yang tetap ditulis dengan huruf Latin.
+5016	Pratinjau melebihi batas koreksi. Pilih rentang yang lebih kecil.
+5017	Tanda hubung dipakai sebagai tanda pisah
+5018	Apostrof lurus
+5019	Tanda kutip lurus
+5020	Tiga titik
+5021	Pilih spasi tanpa putus atau tanda hubung lunak diskresioner.
+5022	Normalkan spasi kosong
+5023	Lisensi yang disertakan hilang.
+5024	Penampilan: {0} · pemrosesan lokal
+5025	BookProof
+5026	Tersedia di tampilan Desain atau Terbagi; kode sumber bersifat kontinu.
+5027	Buku
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Buku bawaan tidak menghasilkan perbedaan editorial yang diharapkan.
+5032	Navigasi perubahan gagal: {0}
+5033	 · sumber yang diperiksa terpilih
+5034	Tampilan sumber mentah. Perubahan semantik disebutkan di Perubahan; gunakan Desain atau Terbagi untuk tanda perbedaan visual.
+5035	Alur editor kontinu tidak memiliki nomor lembar hasil render.
+5036	Tidak dapat membuka sumber daya: {0}
+5037	Demo
+5038	Demo tidak dapat dimuat: {0}
+5039	Demo dimuat · pemrosesan lokal
+5040	Desain dan Terbagi tersedia untuk dokumen HTML/XHTML. Sumber daya ini memakai Kode.
+5041	Di Desain, teks asli yang dihapus dicoret dan teks revisi yang disisipkan digarisbawahi. Warna adalah petunjuk tambahan. Perubahan juga menyebut teks yang Ditambahkan, Dihapus, atau Diubah.
+5042	Buang
+5043	Buang draf ini
+5044	Tampilkan kertas dokumen gelap tanpa mengubah warna buku atau pindaian PDF.
+5045	{0} · {1}
+5046	Dokumen
+5047	Panel yang diedit ini menampilkan drafnya atau pratinjau valid terakhir tanpa tanda perbedaan yang diterapkan. Perbandingan dan Perubahan memakai sumber yang diterapkan.
+5048	Dapat diedit · draf bersama
+5049	Font
+5050	Bantuan
+5051	SUMBER HTML
+5052	Gambar
+5053	Inspektur
+5054	Inspektur disembunyikan · Panel atau Cari perintah dapat menampilkannya lagi
+5055	Bahasa antarmuka: {0} · berlaku saat BookProof dimulai lagi · bahasa buku tidak berubah
+5056	Konfigurasi Studio tidak valid. Dimensi jendela, penundaan operasi, serta batas perenderan/cache PDF harus berupa nilai positif yang valid; jeda debounce boleh nol.
+5057	Bahasa…
+5058	Lisensi dan pemberitahuan pihak ketiga
+5059	Kertas dokumen terang
+5060	Pratinjau terkait · dapat diedit
+5061	Sumber daya bawaan hilang: {0}
+5062	Verifikasi PDF/gambar/font native gagal.
+5063	Verifikasi perenderan SVG native gagal.
+5064	Verifikasi pembentukan teks native gagal.
+5065	Tidak ada PDF
+5066	Editor EPUB
+5067	Buka lembar gaya
+5068	{0} dibuka
+5069	PDF asli
+5070	PDF
+5071	Penyelarasan PDF
+5072	Zoom PDF
+5073	package.opf
+5074	PDF · {0} · Hanya baca · Halaman PDF {1} dari {2} · {3}
+5075	PDF 3 arah
+5076	BookProof · Pratinjau desain
+5077	Snapshot proyek disimpan; perubahan yang lebih baru belum disimpan
+5078	Asli hanya baca
+5079	Versi pemulihan tidak dapat ditulis: {0}
+5080	Versi pemulihan tidak dapat dipulihkan: {0}
+5081	Lembar editor {0}/{1}
+5082	Lembar editor hasil render: {0} dari {1}; penomoran halaman ini hanya untuk tampilan.
+5083	Ganti tanpa menyimpan
+5084	Ganti PDF sumber
+5085	Ubah ukuran sumber yang terlihat tanpa mengganti editornya.
+5086	 · sumber daya dibuka; rentang persis tidak dilaporkan
+5087	EPUB REVISI
+5088	Simpan sebagai
+5089	Simpan proyek, lalu tutup
+5090	Simpan proyek saat ini sebelum melanjutkan? Simpan menyertakan semua draf sumber. Buang membuang semua draf sumber yang belum diterapkan di file terbuka dan tidak aktif. Batal mempertahankan sesi saat ini.
+5091	Simpan proyek saat ini sebelum mengganti PDF? Ganti tanpa menyimpan mempertahankan semua draf buku, tetapi mengatur ulang kalibrasi dan verifikasi PDF untuk pindaian baru.
+5092	Bagi buku menjadi halaman cetaknya menurut penanda halamannya sendiri; buku tanpa penanda tetap satu lembar
+5093	Tampilkan penggaris opsional
+5094	 · pelipatan/pencocokan tidak tersedia
+5095	Kolom sumber diseimbangkan
+5096	 · dibatasi hingga {0} wilayah
+5097	Pelipatan sumber diperbarui · teks buku dan riwayat draf tidak berubah{0}
+5098	{0} · {1} · Sumber {2}:{3}
+5099	\nHingga {0} wilayah lipatan dan pasangan tag/kurung diindeks.
+5100	 · batas wilayah lipatan/sorotan tercapai

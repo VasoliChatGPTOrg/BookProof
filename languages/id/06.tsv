@@ -1,0 +1,300 @@
+1501	Pratinjau koreksi
+1502	Koreksi yang diusulkan: {0}
+1503	Pratinjau koreksi tidak cocok dengan draf sumber saat ini.
+1504	Tidak dapat menampilkan pratinjau koreksi: {0}
+1505	Lihat pratinjau pengaturan saat ini sebelum menerapkan.
+1506	Cakupan koreksi
+1507	Butir
+1508	Titik kode Unicode
+1509	Tanda hak cipta
+1510	Elipsis
+1511	Omega kapital Yunani
+1512	Tanda paragraf
+1513	Panah kanan
+1514	Cari simbol
+1515	Tanda bagian
+1516	Tanda merek dagang
+1517	{0} ({1})
+1518	Gaya pengguna ini tidak dirujuk oleh XHTML, SVG sebaris, atau lembar gaya tertanam mana pun di buku. Hanya gaya yang dicentang yang dihapus, dalam satu langkah yang dapat dibatalkan dengan Urungkan.
+1519	{0} gaya yang tidak terpakai dihapus; Urungkan memulihkannya.
+1520	Referensi di {0} tidak dapat dibaca dan mungkin masih memakai gaya ini. Gaya dipertahankan kecuali Anda mencentangnya.
+1521	Perbarui setiap paragraf yang memakai gaya ini. Ekspor memakai kelas CSS yang dapat dipakai ulang.
+1522	Perbarui gaya bernama
+1523	Perbarui {0} agar sesuai dengan pilihan
+1524	Terapkan ke buku
+1525	Tema buku yang tersedia
+1526	Aksen
+1527	Judul
+1528	Masukkan warna heksadesimal enam digit untuk setiap peran.
+1529	Tautan
+1530	Latar belakang halaman
+1531	Teks isi
+1532	Warna buku {0} diterapkan; desain yang diterapkan kemudian mempertahankannya.
+1533	Desain {0} diekspor ke {1}.
+1534	“{0}” sudah dipakai, jadi desain diimpor sebagai “{1}”.
+1535	File tidak memuat palet.
+1536	Palet: {0}
+1537	Desain “{0}” dengan {1} gaya akan disimpan sebagai definisi baru; gaya buku yang diterapkan tidak berubah.
+1538	Desain {0} diimpor.
+1539	Nama desain diganti menjadi {0}.
+1540	Nama palet
+1541	Pratinjau warna buku
+1542	Tema buku diterapkan pada gaya bernama EPUB. Pemformatan lokal dan CSS penulis yang diimpor dipertahankan. Urungkan tersedia.
+1543	Tema buku yang disimpan dihapus. Pemformatan teks saat ini tidak berubah; Urungkan tersedia.
+1544	Nama untuk kumpulan gaya yang disimpan
+1545	Definisi gaya dalam kumpulan ini: {0}. Penerapannya memperbarui definisi bersama ini di seluruh buku; penyesuaian lokal dan CSS yang diimpor dipertahankan.
+1546	Kumpulan gaya bernama saat ini disimpan di EPUB ini. Urungkan tersedia.
+1547	Tema ini mengubah definisi gaya bernama EPUB hanya saat Anda menerapkannya. Simpan merekam gaya yang dimiliki saat ini; menghapus kumpulan yang disimpan membiarkan CSS yang diterapkan tetap utuh. Tampilan aplikasi dan preferensi membaca diatur terpisah.
+1548	Palet buku sendiri dihapus; warna mengikuti desain yang diterapkan.
+1549	Palet kustom
+1550	Hapus tema yang disimpan
+1551	Font isi
+1552	Teks isi: {0}
+1553	Tata letak halaman
+1554	Warna kertas
+1555	Bagian desain
+1556	Pilih bagian buku dan tetapkan nilainya sendiri. Bidang kosong menyerahkan properti itu kepada buku; menyimpan hanya menyimpan desain tanpa menerapkannya.
+1557	Indentasi baris pertama
+1558	Contoh paragraf
+1559	Bab I
+1560	1. Catatan kaki
+1561	Sebuah kutipan
+1562	CSS yang dibuat
+1563	Impor desain
+1564	Warisi
+1565	Salinan {0}
+1566	Tema buku yang disimpan
+1567	Gaya baru
+1568	Penataan gaya asli buku dipulihkan; pengeditan teks yang dibuat sejak itu dipertahankan.
+1569	Pratinjau desain buku
+1570	Simpan dan terapkan
+1571	Simpan gaya saat ini sebagai tema baru
+1572	Warna teks
+1573	Ketebalan
+1574	Akademis
+1575	Palet dengan nama ini sudah ada.
+1576	Tema buku yang disimpan sudah memakai nama ini. Pilih nama lain atau hapus secara eksplisit kumpulan yang disimpan sebelumnya.
+1577	Desain bawaan sudah memakai nama ini.
+1578	Tema buku bawaan tidak dapat dihapus atau ditimpa. Simpan gaya saat ini sebagai tema baru.
+1579	Pilih tujuan .bpdesign untuk desain buku.
+1580	Klasik
+1581	Rekaman desain asli {0} rusak.
+1582	Katalog palet {0} rusak.
+1583	Katalog tema buku yang disimpan rusak: {0}.
+1584	Tema buku memerlukan identitas yang valid, setidaknya satu gaya, dan nama paling banyak {0} karakter.
+1585	Tema buku berisi definisi gaya bernama yang tidak valid atau berulang.
+1586	Sastra
+1587	Minimalis
+1588	Modern
+1589	{0} ({1})
+1590	Teknis
+1591	Buku berubah sebelum warnanya diterapkan; pilih warna lagi.
+1592	File desain buku tidak dapat dibaca.
+1593	File desain buku harus memakai jalur yang berbeda dari file asli, revisi, PDF, atau input proyek.
+1594	Palet desain memerlukan nama dan lima warna heksadesimal.
+1595	Belum ada desain yang diterapkan sejak buku dibuka di BookProof, jadi tidak ada desain asli untuk dipulihkan.
+1596	Buku sudah memakai warna desainnya.
+1597	File desain buku versi {0} tidak didukung.
+1598	Pilih gaya pengganti dengan kelas lain.
+1599	Pilih tujuan .bpstyles untuk pustaka gaya.
+1600	Pilih setidaknya satu gaya untuk digabungkan, selain gaya yang dipertahankan.
+1601	{0} ({1})
+1602	Tidak ada elemen dalam cakupan yang dipilih yang dapat menerima gaya pengganti.
+1603	Pilih setidaknya satu gaya untuk diimpor.
+1604	{0} tidak dapat diimpor dengan cara itu; tambahkan salinan atau lewati.
+1605	Terapkan atau buang draf {0} sebelum mengganti gaya di sana.
+1606	Pustaka gaya tidak dapat dibaca: diperlukan definisi dengan identitas unik dan CSS yang didukung.
+1607	Pustaka gaya harus memakai jalur yang berbeda dari file asli, revisi, PDF, atau input proyek.
+1608	BookProof ini membaca pustaka gaya versi 1, bukan versi {0}.
+1609	Pilihan tidak memiliki perubahan gaya lokal buatan BookProof untuk dipindahkan ke gaya. Terapkan pemformatan lokal dahulu.
+1610	Gaya bernama tidak dapat menentukan {0} di {1} karena ada aturan penulis yang lebih kuat. Tidak ada perubahan yang diterapkan.
+1611	Pilih hanya properti yang ditawarkan pratinjau pemformatan lokal.
+1612	Pilih paragraf yang semuanya memakai gaya bernama tujuan sebelum memperbaruinya.
+1613	{0} adalah kelas dari lembar gaya buku sendiri; ganti nama kelas itu di sumber.
+1614	Hanya gaya tak terpakai yang dibuat di BookProof yang dapat dihapus. Duplikatkan gaya yang diimpor untuk mengelola salinan terpisah.
+1615	Gaya ini masih dipakai di buku. Terapkan gaya lain pada paragraf itu sebelum menghapusnya.
+1616	Penggunaan gaya tidak dapat diverifikasi selama skrip atau XML yang tidak terbaca mungkin merujuknya.
+1617	{0}: {1}
+1618	{0} diwarisi dari {1}
+1619	{0} ditentukan
+1620	Pemformatan paragraf
+1621	Impor desain buku
+1622	Gaya
+1623	Buat gaya
+1624	Ukuran font
+1625	Gaya font
+1626	Edit tema
+1627	Tema baru
+1628	Lembar gaya
+1629	Karakter khusus…
+1630	Hapus pemformatan
+1631	Warna
+1632	Sesuaikan warna
+1633	Gunakan warna desain
+1634	Karakter yang mirip
+1635	Kiril → Latin
+1636	Satukan pemenggalan
+1637	Latin → Kiril
+1638	Ligatur
+1639	Tanda kutip
+1640	Transliterasikan
+1641	Normalisasi Unicode
+1642	Pembersihan spasi kosong
+1643	diterapkan: {0} {{ {1} }} · {2}:{3}
+1644	dikalahkan: {0} {{ {1} }} · {2}:{3}
+1645	{0}, dihitung {1}, ditentukan {2} {3}
+1646	Buka aturan: {0}
+1647	Ubah gaya…
+1648	Terapkan warna
+1649	Terapkan warna buku
+1650	Perkecil ukuran font
+1651	Perbesar ukuran font
+1652	Kapital kecil
+1653	Jadikan pola paragraf berulang yang disetujui sebagai gaya
+1654	{0} paragraf yang cocok
+1655	Gaya yang dioptimalkan
+1656	Tidak ada pola paragraf berulang yang dapat dijadikan gaya dengan aman dalam cakupan ini.
+1657	Pilih cakupan dan mode optimalisasi yang valid.
+1658	Pilih pola yang ditawarkan dan setujui nama untuk gaya barunya.
+1659	Pilih teks di dalam satu elemen, atau letakkan kursor di teks isi, untuk menambahkan tanda kutip.
+1660	Judul {0}
+1661	Kustom
+1662	Sesuaikan warna buku
+1663	Ekspor desain buku
+1664	Ganti nama desain buku
+1665	Pulihkan desain buku asli
+1666	Hentian halaman
+1667	Penghitung daftar ini melebihi rentang bilangan bulat yang didukung. Tinjau penomorannya di Kode.
+1668	ID modul wajib ada.
+1669	Modul “{0}” terdaftar dua kali.
+1670	Siklus dependensi modul: {0}.
+1671	Modul “{0}” memiliki ID dependensi yang kosong atau berulang.
+1672	Modul “{0}” memiliki ID kemampuan yang kosong atau berulang.
+1673	Modul “{0}” memerlukan modul “{1}” yang dinonaktifkan.
+1674	Daftarkan setiap peserta untuk “{0}” dengan cakupan terpisah per tampilan dokumen.
+1675	Modul “{0}” memerlukan modul “{1}” yang tidak ada.
+1676	Perintah tanpa penangan: {0}
+1677	Perintah ganda: {0}
+1678	Penempatan perintah yang tertunda sudah diimplementasikan atau tidak lagi ditempatkan: {0}
+1679	Perintah isi harus memiliki pengidentifikasi.
+1680	Perintah isi “{0}” harus memiliki definisi di katalog perintah.
+1681	Perintah isi “{0}” harus menyatakan kemampuan sumber yang didukung.
+1682	Perintah isi “{0}” tidak memiliki penangan untuk kemampuan sumber yang diperlukan.
+1683	Awalan perintah “{0}” dan “{1}” tumpang tindih.
+1684	Perintah harus memiliki pengidentifikasi.
+1685	Definisi perintah mengulang ID atau pintasan: {0}
+1686	Sebuah modul menempatkan perintah “{0}” di “{1}”, tetapi perintah atau permukaannya tidak dikenal.
+1687	Perintah “{0}” ditempatkan lebih dari satu kali di “{1}” oleh modul.
+1688	Pilih kemampuan dokumen untuk perintah ini.
+1689	Lebih dari satu penangan mengklaim kemampuan dokumen “{0}” untuk perintah ini.
+1690	Teks apa pun
+1691	Struktur buku
+1692	Regex .NET
+1693	Temukan
+1694	Temukan…
+1695	Dokumen saat ini
+1696	 · blok {0}, teks {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Opsi pencarian
+1699	Pencocokan literal mempertahankan karakter Unicode secara persis. Kata utuh menganggap huruf, tanda, angka, dan garis bawah Unicode sebagai karakter kata. Regex memakai pencocokan UTF-16 .NET yang tidak bergantung budaya dengan jangkar multibaris, tanpa titik satu baris implisit, dan batas waktu {0} ms. Aksen tidak dihapus dan normalisasi tidak dilakukan. Perubahan memakai filter cuplikannya sendiri yang mengabaikan kapitalisasi.
+1700	sumber mentah termasuk draf · membuka Kode
+1701	Sumber mentah
+1702	teks koreksi hasil render dari sumber/draf yang valid · membuka editor aktif (rentang Kode dapat memuat markup)
+1703	Teks hasil render
+1704	Hasil pencarian
+1705	{0} · {1}{2} hasil · {3}
+1706	EPUB revisi
+1707	{0} · {1} · {2} · Unicode, tanpa normalisasi
+1708	 · {0}
+1709	 · {0} sumber daya dilewati
+1710	 · {0} kecocokan melintasi batas file/batas buatan atau tidak memiliki rentang sumber yang andal
+1711	 · {0} sumber daya tidak terbaca
+1712	Abaikan kapitalisasi
+1713	Literal
+1714	Cocokkan kapitalisasi
+1715	Hasil berikutnya
+1716	Pratinjau penggantian
+1717	Pratinjau ganti semua
+1718	Hasil sebelumnya
+1719	Sumber mentah mencari di tag, atribut, dan karakter sumber yang persis. Teks hasil render mencari di teks koreksi yang terlihat, tanpa teks tersembunyi, tag, skrip, serta label halaman/referensi; navigasi sumber dapat menyertakan markup di antaranya.
+1720	Ekspresi reguler (.NET)
+1721	Ganti…
+1722	Pengganti adalah teks literal. Substitusi tangkapan/konteks regex tidak didukung. Penggantian pada hasil render mempertahankan struktur sebaris dan meng-escape teks yang disisipkan; sumber mentah harus tetap berupa XHTML yang valid.
+1723	Alat penggantian
+1724	Sumber revisi
+1725	Tindakan
+1726	Semua
+1727	File
+1728	Representasi pencarian
+1729	Target pencarian
+1730	Pilih target pencarian dan masukkan teks.
+1731	Urungkan penggantian
+1732	Unicode · tanpa penghapusan aksen atau normalisasi
+1733	Kata utuh
+1734	Kolom
+1735	Buka baris
+1736	Buka baris sumber
+1737	Baris
+1738	Kolom sumber
+1739	Baris sumber
+1740	Semua catatan
+1741	Tambahan ·
+1742	Buku {0} {1}{2}
+1743	Dari judul bagian — buku tidak memiliki daftar isi
+1744	{0} (target tidak ada)
+1745	Tidak ada judul yang cocok.
+1746	Bentangkan semua
+1747	Ciutkan semua
+1748	Bentangkan {0}
+1749	Ciutkan {0}
+1750	Tampilkan bab saat ini
+1751	Buka bab atau bagian
+1752	Revisi yang dapat diedit
+1753	{0} · {1} · {2} · {3} · {4:N0} byte yang diterapkan
+1754	Filter daftar isi
+1755	Font
+1756	Buka referensi
+1757	Buka catatan
+1758	Gambar
+1759	Tidak ada tempat sebelumnya dalam riwayat daftar isi.
+1760	Tidak ada tempat sesudahnya dalam riwayat daftar isi.
+1761	Tidak ada judul bagian sebelumnya di buku ini.
+1762	Tidak ada judul bagian sesudahnya di buku ini.
+1763	Catatan tidak ada di buku
+1764	Referensi tidak memiliki pengidentifikasi
+1765	Tidak ada referensi yang mengarah ke catatan ini
+1766	Catatan tanpa referensi
+1767	draf yang belum diterapkan tidak dicantumkan
+1768	Catatan yang ditampilkan
+1769	{0} dari {1} catatan ditampilkan · {2} bermasalah
+1770	Bermasalah
+1771	Lainnya
+1772	Paket dan navigasi
+1773	Label EPUB cetak: {0}. Ini bukan lembar editor atau indeks fisik PDF.\n{1} · baris sumber {2}
+1774	, hanya baca
+1775	 · Hanya baca
+1776	{0} ({1})
+1777	Catatan akhir
+1778	Catatan
+1779	Sumber daya
+1780	Cari catatan
+1781	{0} · {1} · {2} · baris sumber {3} · {4}
+1782	{0}\n{1} · baris sumber {2}
+1783	Gaya
+1784	Teks
+1785	Cuplikan perubahan yang diterapkan
+1786	Perubahan · buka teks asli dan revisi untuk dibandingkan dahulu.
+1787	Perubahan · filter {0} · {1} hasil · cuplikan dari perbandingan isi yang diterapkan
+1788	Dokumen saat ini · {0} · {1}
+1789	{0} · masukkan teks. Pencarian {1} · {2}
+1790	Sumber mentah
+1791	Teks koreksi hasil render
+1792	EPUB revisi
+1793	Hasil pencarian berubah; jalankan Temukan lagi.
+1794	Mencari… · pemrosesan lokal
+1795	{0} · {1} · kecocokan teks hasil render · {2} · sumber {3}:{4}
+1796	{0} · {1} · kecocokan sumber {2}:{3}
+1797	Buku berubah sejak pencarian hasil render. Jalankan Temukan lagi.
+1798	Sumber berubah sejak pencarian ini. Jalankan Temukan lagi.
+1799	Enter menjalankan perintah yang dipilih · Esc menutup
+1800	Perintah yang cocok

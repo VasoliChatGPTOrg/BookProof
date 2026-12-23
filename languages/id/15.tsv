@@ -1,0 +1,300 @@
+4201	Profil validasi aktif tidak mengizinkan elemen jangkar dan atribut href.
+4202	Profil validasi aktif tidak mengizinkan elemen atau atribut tabel yang diminta perintah ini.
+4203	Profil validasi aktif tidak mengizinkan elemen keterangan ini.
+4204	Gambar atau tabel ini memiliki beberapa keterangan. Perbaiki XHTML-nya sebelum mengedit keterangan.
+4205	Pilih sumber daya gambar dalam buku yang dimuat ini.
+4206	Papan klip tidak memuat tabel atau teks yang dipisahkan tab.
+4207	Tabel yang disalin memiliki sel gabungan; salin tabel tanpa rentang baris atau kolom.
+4208	Edit metadata penanda halaman
+4209	Dimensi gambar harus berupa bilangan bulat piksel positif, atau kosong untuk ukuran otomatis.
+4210	Gambar yang diimpor tidak boleh melebihi batas sumber daya 64 MiB.
+4211	Pilih gambar PNG, JPEG, GIF, atau WebP.
+4212	Tempatkan kursor dalam paragraf isi atau judul bagian. Tabel baru disisipkan sesudah blok itu.
+4213	Pilih satu tautan yang ada untuk mengeditnya, atau pilih konten frasa tanpa tautan. Tautan bersarang dan tumpang tindih tidak didukung.
+4214	Tempatkan satu kursor dalam teks isi atau pilih penanda halaman yang ada.
+4215	Revisi atau drafnya berubah saat penanda halaman disiapkan. Coba lagi dengan sumber saat ini.
+4216	ID penanda harus unik dalam dokumen XHTML-nya.
+4217	Masukkan nama XML yang valid untuk ID penanda, tanpa spasi.
+4218	Masukkan label halaman cetak.
+4219	Profil validasi aktif tidak mengizinkan editan penanda halaman ini.
+4220	Pilih gambar atau tabel untuk mengedit keterangannya.
+4221	Pilih teks untuk ditautkan, atau tempatkan kursor di dalam tautan yang ada.
+4222	Untuk memisahkan sel, tempatkan kursor dalam sel yang merentang beberapa baris atau kolom.
+4223	Tempatkan kursor di dalam satu sel tabel terlebih dahulu.
+4224	Untuk menggabungkan sel, pilih teks yang melintasi dua sel atau lebih dalam satu tabel.
+4225	Pilih dimensi tabel positif dalam batas baris, kolom, dan sel yang didukung, dengan kursor penyisipan tanpa pilihan teks.
+4226	Sel terpilih berbeda dalam jenis header, cakupan, atau referensi header; tabel tidak diubah.
+4227	Penggabungan memerlukan persegi panjang dari sel utuh di dalam satu grup baris; tabel tidak diubah.
+4228	Tabel harus memiliki setidaknya satu baris dan satu kolom.
+4229	Struktur baris, kolom, atau rentang tabel ini tidak didukung atau tidak lengkap. Edit di tampilan Kode sebelum memakai perintah tabel.
+4230	Buku ini tidak memiliki gambar dengan keterangan.
+4231	Perbarui gambar sumber
+4232	Perbarui tautan sumber
+4233	Sumber, pilihan, draf target, atau profil berubah. Buka kembali editor tautan untuk konten saat ini.
+4234	Tautan diperbarui dalam draf aktif. Urungkan memulihkan markup sebelumnya.
+4235	Sumber, pilihan, sumber daya, atau profil validasi berubah. Buka kembali editor gambar untuk konten saat ini.
+4236	Gambar dan manifes diperbarui dalam satu transaksi. Urungkan memulihkan keadaan sumber sebelumnya.
+4237	Atribut gambar diperbarui dalam draf aktif. Urungkan memulihkan markup sebelumnya.
+4238	Tabel diperbarui dalam draf aktif. Urungkan memulihkan isi dan struktur sebelumnya.
+4239	Sumber, pilihan, atau profil validasi berubah. Buka kembali editor tabel untuk konten saat ini.
+4240	Perataan gambar diterapkan.
+4241	Referensi silang ke {0} ditambahkan ke draf.
+4242	Keterangan diterapkan.
+4243	Buku ini tidak memiliki gambar dengan keterangan, sehingga tidak ada yang dapat didaftar.
+4244	{0} gambar berketerangan akan didaftar menurut urutan baca.
+4245	{0} gambar berketerangan akan didaftar menurut urutan baca. {1} tidak memiliki pengidentifikasi unik dan akan didaftar tanpa tautan.
+4246	{0}. {1}  ({2})
+4247	Daftar {0} gambar dibuat.
+4248	Konteks penanda halaman berubah saat editor terbuka. Editan Anda yang lebih baru dipertahankan.
+4249	Penanda halaman diperbarui; teks dan spasi antarkata dipertahankan.
+4250	Sumber atau kursor berubah saat jangkar diberi nama; tidak ada yang disisipkan.
+4251	Jangkar {0} disisipkan dalam draf; kini tautan dapat mengarah ke sana.
+4252	Referensi catatan kaki dihapus.
+4253	Catatan kaki dinomori ulang dalam {0} dokumen.
+4254	Hapus catatan kaki
+4255	Hapus tabel terpilih, termasuk baris dan keterangannya?
+4256	Struktur daftar diperbarui dalam draf bersama. Urungkan tersedia; terapkan draf untuk memasukkannya ke revisi.
+4257	Buka PDF pindaian dan kalibrasikan halamannya sebelum memakai halaman PDF untuk penanda.
+4258	Halaman PDF {0} tidak memiliki label cetak yang dikalibrasi; kalibrasikan sebelum menyisipkan penanda darinya.
+4259	Beberapa label cetak mengacu ke halaman PDF {0}; pilih labelnya di editor penanda.
+4260	Hapus gambar terpilih dari dokumen ini? File gambar tetap ada dalam buku.
+4261	Hapus tabel
+4262	Sisipkan keterangan
+4263	Daftar gambar
+4264	Hapus gambar
+4265	Gambar terpilih dihapus
+4266	Tabel terpilih dihapus
+4267	Pemisah tematik disisipkan dalam draf; Urungkan menghapusnya beserta pemisahan paragraf yang timbul.
+4268	Daftar berpoin
+4269	Daftar bernomor
+4270	Tambah indentasi item daftar
+4271	Kurangi indentasi item daftar
+4272	Catatan akhir
+4273	Pemisah tematik
+4274	Naikkan halaman cetak otomatis
+4275	Gunakan halaman PDF untuk penanda
+4276	Zoom sumber aktif
+4277	Isi buku diproses secara lokal
+4278	Pratinjau hasil hitungan
+4279	Kaskade
+4280	Tambatkan di bawah
+4281	Tambatkan di kiri
+4282	Tambatkan di kanan
+4283	Alat tertambat memerlukan konten kontrol.
+4284	Seret untuk memindahkan tab ini; seret ke luar ruang kerja untuk mengapungkannya.
+4285	Apungkan di jendela terpisah
+4286	Sembunyikan panel
+4287	Sembunyikan panel (buka lagi dari Tampilan)
+4288	DOM
+4289	Item status {0} tidak valid atau duplikat.
+4290	Pemrosesan lokal
+4291	Pindahkan, apungkan, atau sembunyikan panel
+4292	Tidak ada perubahan terpilih.
+4293	Opsi ▾
+4294	Opsi panel untuk {0}
+4295	CSS penulis hasil hitungan untuk pilihan, sebelum font baca dan zoom diterapkan. Campuran berarti paragraf terpilih memiliki nilai yang berbeda.
+4296	Sematkan panel
+4297	Cetak
+4298	Pembacaan, pengeditan, perbandingan, validasi, dan perenderan PDF memproses isi buku secara lokal.
+4299	Atur ulang zoom
+4300	✓ Tersimpan
+4301	Pilih paragraf
+4302	Pilih paragraf untuk memeriksa strukturnya.
+4303	Pilih paragraf untuk memeriksa atau memberinya gaya.
+4304	Semantik
+4305	Pratinjau desain · tanpa tindakan buku · pemrosesan lokal
+4306	{0} draf
+4307	{0} masalah
+4308	Perbesar
+4309	Perkecil
+4310	Tambah grup
+4311	Tambah tab
+4312	Terapkan semua draf sumber
+4313	Perintah
+4314	Ukuran perintah
+4315	Hanya ikon
+4316	Besar
+4317	Kecil
+4318	Sesuaikan ruang kerja dan pita
+4319	Putuskan nanti
+4320	Buang semua versi
+4321	Penanda draf berarti editan sumber belum diterapkan. Terapkan memasukkan setiap draf revisi yang tertunda, termasuk CSS dan tab tidak aktif, setelah validasi. Simpan menulis proyek; Ekspor menulis salinan revisi. Menerapkan draf tidak menyimpan proyek.
+4322	Buka sumber revisi
+4323	ada kesalahan sintaksis
+4324	tanpa kesalahan sintaksis
+4325	Duplikatkan
+4326	Riwayat
+4327	tidak ada draf tertunda
+4328	{0} · {1} · Urungkan: {2} · Ulangi: {3}
+4329	Draf sumber aktif: {0}
+4330	Tidak ada langkah riwayat yang tersedia.
+4331	draf dengan kesalahan sintaksis
+4332	Riwayat yang diterapkan terhalang oleh draf yang belum diselesaikan.
+4333	Kode dan Desain berbagi riwayat draf untuk sumber aktif. Transaksi revisi yang diterapkan berbagi satu riwayat Urungkan/Ulangi terbatas untuk koreksi, penggantian, dan editan struktur. Selesaikan semua draf tertunda sebelum melangkah dalam riwayat yang diterapkan.
+4334	Transaksi revisi yang diterapkan
+4335	tersedia
+4336	tidak tersedia
+4337	Transaksi revisi: {0} Urungkan, {1} Ulangi · {2:0.0} MiB disimpan · {3} titik lama dipangkas.
+4338	draf tanpa kesalahan sintaksis
+4339	Nama tata letak
+4340	Tata letak menyimpan panel, ukuran, dan tampilan sumber. Tata letak disimpan bersama preferensi Anda dan dapat dipakai di setiap proyek.
+4341	Ada tata letak tersimpan dengan nama ini. Menyimpan akan menggantikannya.
+4342	Ini nama tata letak bawaan. Pilih nama lain.
+4343	Tata letak tersimpan lain memakai nama ini.
+4344	Nama terlalu panjang.
+4345	Ganti nama, salin, atau hapus tata letak tersimpan Anda. Tata letak bawaan tidak dapat diubah.
+4346	Kelola tata letak
+4347	Kelola ruang kerja
+4348	Ganti nama, salin, atau hapus ruang kerja Anda sendiri. Ruang kerja bawaan tidak dapat diubah.
+4349	Pindahkan ke depan
+4350	Pindahkan ke belakang
+4351	Grup baru
+4352	Tab baru
+4353	Tidak ada draf tertunda. Perubahan proyek yang diterapkan mungkin masih perlu disimpan.
+4354	Belum ada tata letak tersimpan. Gunakan Simpan tata letak saat ini untuk menambahkannya.
+4355	Anda belum memiliki ruang kerja sendiri. Gunakan Sesuaikan ruang kerja dan pita untuk membuatnya.
+4356	Tidak ada kesalahan sintaksis yang terdeteksi. Draf ini masih perlu diterapkan dan profil validasi aktif harus mengizinkannya.
+4357	Buka draf terpilih
+4358	{0} · {1} · {2}:{3}
+4359	{0} draf tertunda · {1} dengan kesalahan sintaksis
+4360	Draf tertunda
+4361	Tempatkan dalam grup terpilih
+4362	Proyek disimpan
+4363	Proyek memiliki perubahan yang belum disimpan.
+4364	Pulihkan pekerjaan yang belum disimpan
+4365	BookProof berakhir tanpa menutup pekerjaan ini. Pilih versi untuk membukanya sebagai pekerjaan yang belum disimpan; pemulihan tidak menyimpan proyek, dan proyek baru ditulis ketika Anda memilih Simpan.
+4366	{0:g} · {1} · {2} draf · {3} tidak valid
+4367	Versi pemulihan
+4368	Ulangi
+4369	Ganti nama tata letak “{0}”
+4370	Pulihkan versi terpilih
+4371	Terapkan draf terpilih
+4372	Hapus
+4373	Simpan tata letak saat ini
+4374	Cari perintah…
+4375	Pilih draf sumber valid yang akan diterapkan. Draf yang tidak dipilih tetap tertunda.
+4376	Urungkan
+4377	Perintah tidak diketahui: {0}
+4378	Proyek belum disimpan
+4379	Nama tab atau grup
+4380	Nama ruang kerja
+4381	Ruang kerja tersimpan lain sudah memakai nama ini.
+4382	Dibuka dengan
+4383	Tab, grup, dan perintah sendiri
+4384	Tab sendiri
+4385	Tab bawaan
+4386	Tempat tab ditampilkan
+4387	Di header
+4388	Di bawah Tab lainnya
+4389	Tersembunyi
+4390	Mulai kosong
+4391	Atur ulang tab
+4392	Atur ulang tab menampilkan kembali tab ruang kerja bawaan. Mulai kosong menghapus setiap tab. Keduanya juga menghapus tab Anda sendiri, dan Urungkan mengembalikannya.
+4393	Pratinjau pita dari tab terpilih
+4394	Versi dari {0:g} dipulihkan · belum disimpan · Simpan menulis proyek saat Anda memilihnya
+4395	Versi pemulihan dibuang
+4396	Ruang kerja {0} dibuka. {1} perintahnya tidak dikenal di sini dan ditampilkan nonaktif.
+4397	Ruang kerja tidak dapat disimpan bersama preferensi.
+4398	Impor {0} dibatalkan; ruang kerja tersimpan tidak berubah.
+4399	{0} tidak diimpor: {1}
+4400	Ruang kerja {0} diimpor dari {1}. Buka dari pemilih ruang kerja.
+4401	Ruang kerja {0} diimpor. {1} perintah tidak dikenal di sini dan tetap ada dalam definisi tanpa teridentifikasi: {2}.
+4402	Ruang kerja {0} disimpan dan terbuka. Draf, riwayat, dan posisi baca tidak berubah.
+4403	Tata letak tersimpan di {1} diimpor sebagai ruang kerja {0}.
+4404	Ruang kerja {0} dibuka. Draf, riwayat, dan posisi baca tidak berubah.
+4405	Apungkan
+4406	Sembunyikan
+4407	Panel {0} · {1}
+4408	Opsi panel
+4409	Sematkan
+4410	Tampilkan
+4411	Lepas sematan
+4412	Gagal mengekspor EPUB: {0}
+4413	Ekspor terhalang: selesaikan kesalahan validasi atau ubah profil secara eksplisit.
+4414	Gagal menyimpan proyek: {0}
+4415	Gagal mengekspor kamus.
+4416	Gagal mengekspor laporan: {0}
+4417	EPUB yang ditinjau telah diekspor · penyimpanan proyek terpisah
+4418	Snapshot EPUB yang ditinjau telah diekspor; perubahan yang lebih baru belum disimpan
+4419	Pustaka gaya tidak ditulis; tujuan dan buku tidak berubah.
+4420	Validasi gagal: {0}
+4421	Tunggu penulisan file saat ini selesai sebelum mengekspor.
+4422	Tunggu ekspor EPUB selesai sebelum menyimpan proyek.
+4423	Tunggu ekspor laporan selesai sebelum menyimpan proyek.
+4424	Alt+
+4425	{0} atau {1}
+4426	Ctrl+
+4427	 di Buku
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom {0} · {1}
+4433	Pilih buku atau PDF untuk di-zoom.
+4434	Pembukaan masukan dibatalkan karena sesi saat ini berubah atau penulisan file dimulai.
+4435	Proyek berubah saat penggantian PDF dikonfirmasi. Buka lagi.
+4436	Revisi harus berupa EPUB. Sesi saat ini tidak diubah.
+4437	Tunggu penulisan file selesai sebelum membuka proyek lain.
+4438	Tutup proyek
+4439	Preferensi tampilan dokumen…
+4440	Bahasa antarmuka
+4441	Aplikasi
+4442	Simpan & ekspor
+4443	Sumber
+4444	Proyek baru
+4445	Buka EPUB
+4446	Buka buku asli
+4447	Buka PDF asli
+4448	Buka proyek
+4449	Proyek
+4450	Properti proyek
+4451	Kembalikan ke proyek tersimpan
+4452	Simpan proyek
+4453	Simpan proyek sebagai…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Pengaturan
+4457	{0}: {1}
+4458	Sistem
+4459	Tema
+4460	Proyek BookProof
+4461	Tidak ada item terbaru
+4462	File terbaru
+4463	Proyek terbaru
+4464	{0} panel {1}
+4465	 Riwayat diterapkan yang disimpan: {0} snapshot, {1} MiB; {2} snapshot lama dipangkas. Setidaknya satu snapshot disimpan, termasuk yang melebihi ukuran.
+4466	ulangi transaksi buku terakhir yang diterapkan.
+4467	Ulangi editan draf dokumen
+4468	ulangi editan draf sumber daya aktif · satu riwayat bersama untuk Kode dan Desain.
+4469	Ulangi transaksi revisi yang diterapkan
+4470	Buku asli hanya baca; tidak ada riwayat draf yang dapat diedit.
+4471	urungkan transaksi buku terakhir yang diterapkan.
+4472	Urungkan editan draf dokumen
+4473	urungkan editan draf sumber daya aktif · satu riwayat bersama untuk Kode dan Desain.
+4474	Urungkan transaksi revisi yang diterapkan
+4475	Salinan kompatibilitas
+4476	Simpan salinan kompatibilitas dengan nama file yang berbeda. Pengaturan proyek asli dilindungi agar tidak tertimpa.
+4477	Terapkan draf yang valid, validasi, dan ekspor salinan EPUB tertinjau yang terpisah. Tindakan ini tidak menyimpan proyek.
+4478	Mengekspor…
+4479	Upaya terakhir gagal: {0} Coba lagi bila sudah siap.
+4480	Proyek memiliki {0} draf tertunda, termasuk {1} dengan kesalahan sintaksis. Buka Draf tertunda untuk memeriksa atau menelusurinya. Terapkan mengonfirmasi perubahan sumber; Simpan menulis proyek.
+4481	{0} proyek
+4482	Simpan proyek portabel dengan menerapkan draf yang valid. Ekspor adalah tindakan terpisah.
+4483	Proyek tidak memiliki perubahan isi yang tertunda.
+4484	Coba ekspor lagi
+4485	Coba simpan lagi
+4486	Gagal menyimpan
+4487	Menyimpan…
+4488	● Belum disimpan
+4489	Penampilan
+4490	Terapkan atau buang draf buku ini sebelum menghapusnya.
+4491	menerapkan.
+4492	mengekspor.
+4493	menyimpan.
+4494	Dokumen
+4495	Temukan di EPUB
+4496	Perbaiki atau buang draf yang tidak valid di {0} sebelum {1}
+4497	Tidak ada kesalahan sumber atau validasi yang menghalangi.
+4498	Buka buku atau PDF sumber sebelum menyimpan proyek.
+4499	Buka revisi dan jalankan Validasi sebelum mengekspor laporannya.
+4500	Panel

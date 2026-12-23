@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Còn {0} dòng thay đổi không được hiển thị.
+5	Dùng trong giai đoạn
+6	Đã chấp nhận · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Đã từ chối · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. {4} có hiệu lực trước: {5}; sau: {6}.
+9	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. {4} có hiệu lực trước: {5}; sau: {6}. Một khai báo được đánh dấu important trong biểu định kiểu ghi đè khai báo mới.
+10	{0} ({1})
+11	Thao tác kiểu
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Bộ chọn
+14	Thay đổi đề xuất: {0}. Phần tử được chọn: {1}. Tài liệu thay đổi: {2}. Thay đổi bị biểu định kiểu ghi đè: {3}.
+15	Các quy tắc chạy theo thứ tự trong danh sách. Mỗi quy tắc thay đổi thuộc tính style của những phần tử mà bộ chọn của nó chọn trong các tài liệu nội dung của Bản hiệu đính; không biểu định kiểu nào bị chỉnh sửa, không có gì được tải hay thực thi. Chạy thử không thay đổi gì; Áp dụng ghi các thay đổi đã chấp nhận trong một bước có thể hoàn tác. Bản gốc không bao giờ bị thay đổi.
+16	Cấu hình xác thực đang dùng không cho phép kiểu nội tuyến nên lệnh Áp dụng sẽ bị từ chối; trước tiên hãy cho phép chúng trong cấu hình xác thực.
+17	thuộc tính style
+18	chưa khai báo
+19	Đã chấp nhận · {0}. {1} · {2} · {3}: {4} → {5}
+20	Không thể chấp nhận · {0}. {1} · {2} · {3}: một liên kết trong {5} trỏ đến “{4}”
+21	Đã từ chối · {0}. {1} · {2} · {3}: {4} → {5}
+22	Thao tác
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Bộ chọn hoặc XPath
+25	Thay đổi đề xuất: {0}. Phần tử được chọn: {1}. Tài liệu thay đổi: {2}. Thay đổi sẽ làm hỏng liên kết: {3}.
+26	Các quy tắc chạy theo thứ tự trong danh sách. Mỗi quy tắc chọn các phần tử trong phần thân của tài liệu nội dung thuộc Bản hiệu đính, bằng bộ chọn CSS hoặc biểu thức XPath bắt đầu bằng dấu gạch chéo (tên phần tử có tiền tố h:), rồi đổi tên, bọc, bỏ bọc hay gỡ bỏ chúng hoặc thay đổi một thuộc tính. Bộ chọn đọc tài liệu ở trạng thái trước khi bất kỳ quy tắc nào chạy. Tập lệnh, trình xử lý sự kiện, nội dung nhúng và tham chiếu từ xa bị từ chối; thay đổi làm hỏng liên kết thì không thể chấp nhận. Chạy thử không thay đổi gì; Áp dụng ghi các thay đổi đã chấp nhận trong một bước có thể hoàn tác. Bản gốc không bao giờ bị thay đổi.
+27	(đã gỡ bỏ)
+28	Đích đến
+29	Di chuyển các phần tử được bộ chọn nguồn chọn đến trước, sau hoặc vào trong phần tử duy nhất được bộ chọn đích chọn trong cùng tài liệu. Chấp nhận bộ chọn CSS hoặc biểu thức XPath bắt đầu bằng / hoặc (. Chạy thử không thay đổi gì; ID di chuyển cùng phần tử nên các liên kết vẫn đúng.
+30	{0}: không thể di chuyển {1}: {2}
+31	{0}: {1} → {2}; ID di chuyển: {3}
+32	Các dòng được lấy đi và vị trí chèn
+33	không có
+34	Chạy Xem trước để biết những gì sẽ được di chuyển.
+35	Bộ chọn phần tử cần di chuyển không chọn được gì trong sách.
+36	Vị trí
+37	Sau đích đến
+38	Trước đích đến
+39	Ở đầu đích đến
+40	Ở cuối đích đến
+41	Các di chuyển dự kiến
+42	Sẽ di chuyển {0} phần tử trong {1} tài liệu.
+43	bộ chọn đích đến chọn nhiều hơn một phần tử
+44	đích đến nằm trong một phần tử được di chuyển
+45	đích đến không có trong tài liệu này
+46	đích đến không cho phép các phần tử này ở vị trí đó
+47	Một tài liệu không cho phép di chuyển; không thể ghi gì.
+48	Phần tử cần di chuyển
+49	Chấp nhận
+50	Chấp nhận tất cả
+51	Đã chấp nhận: {0}/{1}.
+52	Áp dụng thay đổi đã chấp nhận
+53	Đã chấp nhận · {0}. {1} · {2}: “{3}” → “{4}”
+54	Đã từ chối · {0}. {1} · {2}: “{3}” → “{4}”
+55	đã chấp nhận
+56	đã từ chối
+57	Thay đổi đề xuất
+58	Mã nguồn với các thay đổi đã chấp nhận
+59	Mã nguồn trước đó
+60	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}.
+61	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. Thay đổi này đọc văn bản do các thay đổi {4} ghi, nên chỉ được chấp nhận cùng với chúng và hiển thị tại vị trí văn bản gốc của chúng.
+62	Chọn một thay đổi để so sánh mã nguồn trước và sau.
+63	Mã nguồn nguyên trạng
+64	Chạy thử
+65	{0} {1}
+66	Lần chạy thử bị từ chối: {0}
+67	Chạy thử để liệt kê các thay đổi mà quy tắc sẽ thực hiện. Không có gì thay đổi cho đến khi bạn áp dụng.
+68	Đang chạy các quy tắc trên bản sao của Bản hiệu đính…
+69	Chỉ “{0}” đã chạy; Áp dụng chỉ ghi các thay đổi đã chấp nhận của quy tắc này.
+70	Chạy thử quy tắc đã chọn
+71	Các quy tắc đã thay đổi sau lần chạy thử. Chạy thử lại để liệt kê thay đổi của những quy tắc này.
+72	Thay đổi đề xuất: {0}. Kết quả khớp: {1}. Tài liệu thay đổi: {2}. Kết quả khớp trống bị bỏ qua: {3}.
+73	↵
+74	Từ chối
+75	Từ chối tất cả
+76	Thêm quy tắc
+77	Quy tắc {0}
+78	Tài liệu quy tắc đọc
+79	Bật quy tắc
+80	Cách khớp
+81	Quy tắc
+82	Văn bản nguyên văn
+83	Phân biệt hoa thường
+84	Chuyển xuống
+85	Chuyển lên
+86	Tên
+87	Chưa có quy tắc nào. Thêm một quy tắc để bắt đầu.
+88	Tìm
+89	Biểu thức chính quy
+90	Gỡ bỏ quy tắc
+91	Thay thế bằng
+92	{0}. {1}
+93	{0} · thay đổi: {1}, kết quả khớp: {2}
+94	{0} (tắt)
+95	{0} (không thể chạy)
+96	Phạm vi
+97	Mọi tài liệu nội dung
+98	Các tài liệu đã chọn
+99	Chỉ khớp cả từ
+100	Xuất quy tắc
+101	Đã xuất {0} quy tắc sang {1}.
+102	Các quy tắc chạy theo thứ tự trong danh sách trên văn bản của các tài liệu nội dung thuộc Bản hiệu đính, không bao giờ trên mã đánh dấu. Chạy thử không thay đổi gì; Áp dụng ghi các thay đổi đã chấp nhận trong một bước có thể hoàn tác. Bản gốc không bao giờ bị thay đổi.
+103	Nhập quy tắc
+104	Đã nhập {0} quy tắc từ {1}; hãy chạy thử lại.
+105	Chưa xuất được quy tắc: {0}
+106	Chưa nhập được quy tắc: {0}
+107	⇥
+108	{0}. Căn cứ: {1}
+109	{0} · {1}
+110	độ tin cậy cao
+111	độ tin cậy thấp
+112	độ tin cậy trung bình
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Đề xuất cách sửa văn bản OCR trong mọi tài liệu nội dung của Bản hiệu đính. Mỗi quy tắc đều tắt cho đến khi bạn bật, và chỉ đề xuất thay đổi khi có căn cứ. Ghi chú, liên kết và các dấu mốc trống có ý nghĩa được giữ lại. Bản xem trước đọc bản sao của Bản hiệu đính và các bản nháp hợp lệ. Xem lại từng đề xuất cùng căn cứ, rồi áp dụng những đề xuất đã chấp nhận trong một bước có thể hoàn tác. Bản gốc không bao giờ bị thay đổi.
+119	Cách viết ASCII (mất thông tin)
+120	Viết các chữ cái có dấu bằng ASCII, chẳng hạn đ thành dj và ß thành ss. Mọi thay đổi đều làm mất thông tin và kèm cảnh báo; từ không có cách viết ASCII, chẳng hạn từ chữ Kirin, được giữ nguyên.
+121	{0} ⚠
+122	Chữ Kirin Serbia sang chữ Latinh
+123	Chuẩn hóa phần văn bản của tác giả trong mọi tài liệu nội dung của Bản hiệu đính, không bao giờ động đến mã đánh dấu, thuộc tính, chú thích mã, mã hay địa chỉ. Bản xem trước đọc bản sao của Bản hiệu đính và các bản nháp hợp lệ; xem lại từng thay đổi và áp dụng những thay đổi đã chấp nhận trong một bước có thể hoàn tác. Bản gốc không bao giờ bị thay đổi.
+124	Chuẩn hóa
+125	Chữ Latinh Serbia sang chữ Kirin
+126	Thay đổi này tuân theo các quy tắc đã ghi, không có gì phải nghi ngờ.
+127	Viết mọi dấu ngoặc kép, dấu ba chấm và gạch ngang bằng ASCII, dành cho các hệ thống không chấp nhận ký tự khác.
+128	Dấu câu đơn giản
+129	Chuyển đổi trọn từ trong văn bản có ngôn ngữ là tiếng Serbia. Văn bản bằng ngôn ngữ khác, từ nước ngoài, số La Mã, mã và địa chỉ được giữ nguyên; lj, nj hoặc dž không rõ ràng hay chuỗi có thể là số La Mã được chuyển đổi kèm cảnh báo.
+130	Viết dấu ngoặc kép, dấu lược, gạch ngang và dấu ba chấm theo quy ước ngôn ngữ của từng văn bản: „…“ trong tiếng Serbia, “…” trong tiếng Anh. Văn bản không có ngôn ngữ thì theo ngôn ngữ của sách; dấu không có cặp được giữ nguyên.
+131	Dấu câu thông minh
+132	Chuyển đổi cả văn bản không khai báo ngôn ngữ
+133	Thay đổi {0} ({1}) trong {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Được giữ nguyên
+137	Xem trước
+138	Xem trước để liệt kê các thay đổi. Không có gì thay đổi cho đến khi bạn áp dụng những thay đổi đã chấp nhận.
+139	Đang đọc bản sao của Bản hiệu đính…
+140	Các tùy chọn đã thay đổi sau lần xem trước. Xem trước lại để liệt kê thay đổi theo những tùy chọn này.
+141	Thay đổi đề xuất: {0}. Tài liệu thay đổi: {1}. Vị trí được giữ nguyên: {2}.
+142	Lưu cài đặt
+143	không ngắt
+144	ngắt trang phía trước
+145	bắt đầu ở trang bên phải
+146	bắt đầu ở trang bên trái
+147	 /
+148	Kết quả khớp {0}: {1} trong {2}, dòng {3}, cột {4}, phần tử <{5}>, điểm neo #{6}. Mã nguồn được hiển thị nguyên trạng; sách không thay đổi.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Xem trước để biết các cài đặt khớp với những gì. Xem trước không thay đổi gì.
+151	Các cài đặt đã thay đổi sau lần xem trước. Xem trước lại để biết những cài đặt này khớp với những gì.
+152	Xem trước những nơi mà bản in tìm thấy đầu chương, ngắt trang, điểm bắt đầu đọc, hình ảnh đầu tiên và các mục trong mục lục, ở mọi tài liệu thuộc thứ tự đọc của Bản hiệu đính. Bản xem trước đọc bản sao của Bản hiệu đính và các bản nháp hợp lệ, rồi liệt kê từng kết quả khớp cùng tài liệu, dòng, cột và phần tử. Không có gì trong sách thay đổi: Lưu cài đặt ghi các cài đặt này vào cấu hình in trong một bước mà lệnh Hoàn tác của trình kiểm tra có thể đảo lại. Bản gốc không bao giờ bị thay đổi.
+153	Phát hiện cấu trúc
+154	Đầu chương ({0})
+155	Mục lục cấp {0}
+156	Quy tắc ngắt ({0})
+157	Hình ảnh đầu tiên, không đưa vào bản in: {0}
+158	Bắt đầu đọc từ đây
+159	đường kẻ phía trên, {0}
+160	Đầu chương: {0}. Ngắt trang: {1}. Mục trong mục lục theo cấp: {2}. Tài liệu không đọc được: {3}.
+161	Tài liệu không đọc được
+162	Thêm giai đoạn CSS
+163	Thêm giai đoạn HTML
+164	Thêm giai đoạn di chuyển
+165	Thêm giai đoạn văn bản
+166	Đã áp dụng {0} giai đoạn của kế hoạch cho {1} tài liệu trong một bước.
+167	Áp dụng giai đoạn đã chọn
+168	{0} (dựa trên một thay đổi đã từ chối)
+169	{0} (mới)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Tài liệu mà kế hoạch thay đổi
+173	Thay đổi đề xuất
+174	Không còn được đề xuất sau một lần từ chối trước đó: {0}
+175	Kế hoạch đã được chạy lại: {0} thay đổi được ghi, {1} bị từ chối, {2} không còn được đề xuất.
+176	Các dòng thay đổi của tài liệu đã chọn
+177	Chạy thử kế hoạch
+178	Đã hủy chạy thử; không có gì thay đổi.
+179	Không thể áp dụng kế hoạch: {0}
+180	Kế hoạch đã thay đổi; hãy chạy thử trước khi áp dụng.
+181	Giai đoạn {0}/{1}: {2}
+182	Đang bắt đầu chạy thử…
+183	Chạy thử: {0} giai đoạn đã chạy, {1} thay đổi trong {2} tài liệu. Chưa có gì được áp dụng.
+184	Chỉnh sửa quy tắc
+185	Xuất kế hoạch
+186	Nhập kế hoạch
+187	Di chuyển
+188	Gỡ bỏ giai đoạn
+189	{0}. {1}: thay đổi {2}, tài liệu {3}
+190	{0}. {1}: bị từ chối — {2}
+191	{0}. {1}: không chạy
+192	Chạy thử theo giai đoạn
+193	Giai đoạn {0} chạy trên mọi tài liệu nội dung.
+194	Đã giữ các quy tắc của giai đoạn {0}; hãy chạy lại kế hoạch.
+195	Giai đoạn {0} giờ chạy ở vị trí giai đoạn {1}.
+196	Giai đoạn {0} đã tắt.
+197	Giai đoạn {0} chạy trở lại.
+198	Đã gỡ bỏ giai đoạn {0} khỏi kế hoạch.
+199	Kết quả của từng giai đoạn; những giai đoạn đã chọn sẽ được áp dụng
+200	{0}. {1} · {2} · quy tắc: {3}
+201	{0}. {1} · {2} · quy tắc: {3} · tắt
+202	Tài liệu mà giai đoạn đã chọn chạy trên đó (không chọn: mọi tài liệu nội dung)
+203	Giai đoạn {0} chạy trên {1} tài liệu đã chọn.
+204	Các giai đoạn của kế hoạch
+205	Bật hoặc tắt
+206	Các thay đổi đã chấp nhận không làm tài liệu nào khác đi, nên không có gì được ghi.
+207	Đã áp dụng các thay đổi CSS đã chấp nhận ({0}) cho tài liệu của Bản hiệu đính ({1}) trong một bước; có thể hoàn tác.
+208	Đã áp dụng các đề xuất phỏng đoán đã chấp nhận ({0}) cho tài liệu của Bản hiệu đính ({1}) trong một bước; có thể hoàn tác.
+209	Đã áp dụng các thay đổi HTML đã chấp nhận ({0}) cho tài liệu của Bản hiệu đính ({1}) trong một bước; có thể hoàn tác.
+210	Đã di chuyển {0} phần tử trong {1} tài liệu.
+211	Đã áp dụng các thay đổi chuẩn hóa đã chấp nhận ({0}) cho tài liệu của Bản hiệu đính ({1}) trong một bước; có thể hoàn tác.
+212	Dự án đã thay đổi trong khi đang xem lại cấu trúc nên các cài đặt không được lưu.
+213	Đã lưu cài đặt cấu trúc vào cấu hình in; lệnh Hoàn tác của trình kiểm tra có thể đảo lại. Sách không thay đổi.
+214	Cấu hình in đã có sẵn các cài đặt cấu trúc này nên không có gì được lưu.
+215	Đã áp dụng các thay đổi chuyển đổi đã chấp nhận ({0}) cho tài liệu của Bản hiệu đính ({1}) trong một bước; có thể hoàn tác.
+216	Kế hoạch tự động hóa
+217	Đã xuất {0} giai đoạn sang {1}.
+218	Đã nhập {0} giai đoạn từ {1}.
+219	Chưa nhập được {0}: {1}
+220	Tự động hóa
+221	Kế hoạch
+222	Chạy
+223	Kế hoạch tự động hóa chưa có giai đoạn nào.
+224	Đang chạy thử kế hoạch.
+225	Trước tiên hãy chạy thử kế hoạch.
+226	Chọn ít nhất một giai đoạn đã chạy.
+227	ID {0} đã được dùng trong tài liệu này.
+228	Tên điểm neo phải là ID XML hợp lệ: một chữ cái hoặc dấu gạch dưới, tiếp theo là chữ cái, chữ số, gạch nối, dấu chấm hoặc dấu gạch dưới.
+229	Chọn một phần tử nội tuyến được hỗ trợ và không trống để bỏ bọc.
+230	Chọn một phần tử bọc nội tuyến được hỗ trợ.
+231	Chọn văn bản thuần, định dạng được hỗ trợ hoặc khớp với kiểu tại đích.
+232	Văn bản trong bảng tạm chứa ký tự không thể lưu trong XHTML.
+233	Nội dung bảng tạm vượt quá giới hạn dán. Hãy dán một phần nhỏ hơn.
+234	Bảng tạm không có văn bản được hỗ trợ để dán.
+235	Mã đánh dấu trong bảng tạm lồng quá sâu. Hãy dán dưới dạng văn bản thuần.
+236	Không thể chỉnh sửa cùng lúc các khối đã chọn mà không làm mất cấu trúc hoặc danh tính của chúng.
+237	Không thể tách vùng chọn này hoặc ngắt dòng trong Thiết kế.
+238	Không thể nối các khối này mà không làm mất cấu trúc hoặc thuộc tính của chúng.
+239	Mục đầu tiên cần có một mục danh sách đứng trước thì mới thụt lề được.
+240	Đích của phân đoạn phải là một ID có sẵn trong tài nguyên XML.
+241	Liên kết có thể dùng tài nguyên cục bộ của sách hoặc URL http, https, mailto và tel viết đầy đủ. URL thực thi và các giao thức khác bị chặn.
+242	Nhập tham chiếu liên kết không có khoảng trắng ở đầu hay cuối và không có ký tự điều khiển.
+243	Danh sách này chứa phần tử con không phải là mục danh sách. Hãy xem lại cấu trúc trong Mã.
+244	Để giảm thụt lề, danh sách lồng phải là nội dung cuối cùng trong mục cha. Hãy xem lại nội dung phía sau trong Mã.
+245	Đặt con trỏ vào văn bản của đoạn văn hoặc đề mục để chèn điểm neo.
+246	Đặt con trỏ vào trong một phần tử XHTML hoặc chọn nội dung của phần tử đó.
+247	Đặt con trỏ vào trong một phần tử hoặc thẻ XML.
+248	Đặt con trỏ tại nơi cần ngắt chủ đề, không chọn văn bản nào.
+249	Cấu hình xác thực đang dùng không cho phép cấu trúc được dán.
+250	Đổi tên thẻ đóng
+251	Đổi tên thẻ mở
+252	Chỉ đổi tên giữa các thẻ nội tuyến được hỗ trợ hoặc giữa các thẻ đoạn văn/đề mục. Phần tử chứa cấu trúc và phần tử ngoài XHTML phải được chỉnh sửa trực tiếp trong mã nguồn.
+253	Đặt con trỏ vào một phần tử trong phần thân tài liệu để chỉnh sửa thuộc tính của phần tử đó.
+254	Chọn các đoạn văn liền kề hoặc các mục trong cùng một danh sách XHTML.
+255	Chọn các mục danh sách để tăng hoặc giảm thụt lề.
+256	Trước tiên hãy chọn nội dung mã nguồn cần bọc.
+257	{0} được liệt kê hai lần.
+258	{0} không phải là tên hoặc giá trị thuộc tính hợp lệ.
+259	Phần tử đã thay đổi trước khi các thuộc tính được áp dụng. Hãy mở lại Thuộc tính.
+260	ID {0} đã được dùng trong tài liệu này.
+261	{0} không phải là ID hợp lệ; ID là tên XML không có dấu cách hay dấu hai chấm.
+262	{0} vẫn được {1} liên kết hoặc tham chiếu ID trỏ đến; hãy thay đổi chúng hoặc đổi tên ID.
+263	Ngắt chủ đề được đặt trong văn bản của đoạn văn hoặc giữa các khối của phần thân hay một phần, không đặt trong đề mục, danh sách, bảng hoặc định dạng nội tuyến.
+264	Phần tử này chứa khối hoặc nội dung không được hỗ trợ; hãy đổi tên trực tiếp trong mã nguồn.
+265	Chỉ bỏ bọc nội dung cấp cụm từ được hỗ trợ trong phần tử cha tương thích.
+266	Bỏ bọc sẽ làm mất các thuộc tính như ID, ngôn ngữ, lớp hoặc tham chiếu. Trước tiên hãy chỉnh sửa trực tiếp chúng trong mã nguồn.
+267	Chỉ bọc nội dung cấp cụm từ trọn vẹn trong phần thân XHTML; phần tử khối hoặc phần tử không được hỗ trợ phải được chỉnh sửa trực tiếp trong mã nguồn.
+268	Tài liệu nội dung EPUB phải có phần tử gốc html trong không gian tên XHTML.
+269	Một thẻ XML chưa hoàn chỉnh.
+270	Chọn một cột nằm trong dòng nguồn đã chọn.
+271	Chọn một dòng nằm trong mã nguồn hiện tại.
+272	Chọn một tệp EPUB, HTML hoặc XHTML.
+273	Chọn đích .epub cho bản sao đã duyệt.
+274	Cú pháp CSS
+275	Tài liệu vượt quá giới hạn 64 MiB.
+276	Tài nguyên EPUB trùng lặp: {0}
+277	Tài nguyên trùng lặp: {0}
+278	EPUB vượt quá giới hạn kích thước sau giải nén.
+279	EPUB không có tài liệu XHTML đọc được nào trong thứ tự đọc.
+280	EPUB thiếu META-INF/container.xml.
+281	EPUB thiếu tệp gói.
+282	EPUB thiếu đường dẫn đến tệp gói.
+283	Mã nguồn EPUB phải có phần tử gốc html trong không gian tên XHTML.
+284	Để xuất EPUB cần có một EPUB làm Bản hiệu đính.
+285	Lệnh xuất phải tạo một bản sao đã duyệt riêng. Chọn đường dẫn khác với bản gốc, bản hiệu đính, PDF và dự án đầu vào.
+286	Tệp vượt quá giới hạn đầu vào 512 MiB.
+287	Đường dẫn EPUB tuyệt đối không hợp lệ.
+288	Cú pháp CSS không hợp lệ.
+289	Dòng {0}, cột {1}: {2}
+290	{0}: {1}
+291	Thiếu tài liệu trong thứ tự đọc: {0}
+292	Chỉ có thể chỉnh sửa tài liệu nội dung HTML/XHTML.
+293	Ở đây chỉ mở được các tham chiếu đến tài nguyên trong sách đang mở.
+294	Đích tham chiếu không phải là tài nguyên trong sách đang mở: {0}
+295	Không thể đăng ký tài nguyên này trong bản kê khai của EPUB hiệu đính.
+296	Nội dung tài nguyên phải được khởi tạo.
+297	Bản kê khai có các mục đăng ký xung đột cho tài nguyên này. Hãy xử lý chúng trong Mã trước khi chỉnh sửa.
+298	Tài nguyên không còn tồn tại: {0}
+299	Đường dẫn tài nguyên nằm ngoài sách.
+300	Chọn một tài liệu nội dung HTML/XHTML.

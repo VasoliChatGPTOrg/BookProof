@@ -1,0 +1,300 @@
+4501	Tampilan layar
+4502	Penanda halaman
+4503	Tidak ada draf yang diubah.
+4504	Ekspor terhalang oleh kesalahan validasi. Buka Validasi untuk meninjau revisi yang diterapkan.
+4505	Validasi gagal. Jalankan Validasi setelah memperbaiki profil/masukan: {0}
+4506	Tampilan
+4507	Tunggu penulisan file saat ini selesai.
+4508	Tunggu ekspor EPUB selesai.
+4509	Tunggu penyimpanan proyek selesai.
+4510	Tunggu ekspor laporan selesai.
+4511	Tunggu ekspor pustaka gaya selesai.
+4512	Edisi ini tidak menyertakan ruang kerja itu.
+4513	Proyek berubah saat konfirmasi terbuka. Ulangi operasi.
+4514	Tata letak panel otomatis
+4515	Tata letak panel otomatis dipulihkan · gunakan Panel atau Cari perintah untuk menampilkan alat
+4516	Seimbangkan kolom sumber
+4517	Panel penjelajah buku
+4518	Kerangka buku disegarkan dari draf saat ini
+4519	Panel Perubahan
+4520	Ciutkan atau luaskan pita
+4521	Mode bandingkan
+4522	Panel Koreksi
+4523	Buang draf aktif
+4524	Tambatkan, apungkan, sematkan, atau sembunyikan alat ruang kerja
+4525	Mode edit
+4526	Panel Temukan di EPUB
+4527	Lompat ke kesalahan yang menghalangi Simpan atau Ekspor
+4528	Sembunyikan Inspektur
+4529	Panel Inspektur
+4530	Muat tata letak tersimpan ruang kerja Bandingkan
+4531	Muat tata letak tersimpan ruang kerja Edit
+4532	Muat tata letak tersimpan ruang kerja PDF 3 arah
+4533	Tidak ada editan draf aktif untuk diulangi; terapkan/buang draf sebelum mengulangi transaksi yang diterapkan.
+4534	Tidak ada editan draf aktif untuk diurungkan; terapkan/buang draf sebelum mengurungkan transaksi yang diterapkan.
+4535	Buka sumber buku sebelum memakai atau menyimpan tata letak ruang kerja.
+4536	Buka EPUB untuk memakai tata letak Edit.
+4537	Buka sumber asli, revisi, dan PDF untuk tata letak PDF 3 arah.
+4538	Panel penyelarasan PDF
+4539	Ulangi draf aktif atau transaksi yang diterapkan
+4540	Segarkan kerangka Buku
+4541	Atur ulang tata letak ruang kerja saat ini ke default
+4542	Ubah ukuran kolom sumber dengan keyboard
+4543	Hapus sumber EPUB saat ini
+4544	Hapus sumber OCR asli
+4545	Simpan tata letak ruang kerja saat ini dalam proyek ini
+4546	Tampilkan setidaknya dua kolom sumber terlebih dahulu.
+4547	Sumber daya aktif tidak memiliki draf untuk dibuang.
+4548	Perbandingan PDF tiga arah
+4549	Perbandingan dua arah
+4550	Urungkan draf aktif atau transaksi yang diterapkan
+4551	Panel Validasi
+4552	Tata letak default {0} dipulihkan · slot tersimpan dipertahankan
+4553	 default
+4554	Tata letak {0}{1} dimuat · draf dan posisi baca dipertahankan
+4555	Tata letak {0} disimpan dalam proyek ini · Simpan proyek agar tetap ada
+4556	Tata letak “{0}” dimuat; draf dan posisi baca dipertahankan
+4557	 tersimpan
+4558	Tata letak tidak dapat ditulis ke preferensi Anda; tidak ada yang diubah
+4559	Tata letak “{0}” tidak lagi disimpan
+4560	Tata letak “{0}” disimpan bersama preferensi Anda
+4561	Tata letak tersimpan diperbarui: {0}
+4562	Ruang kerja sendiri diperbarui: {0}
+4563	Menyelesaikan penulisan file sebelum menutup…
+4564	Penulisan file sedang berlangsung. Editan baru belum disimpan.
+4565	Tunggu perubahan dokumen selesai.
+4566	Segarkan kerangka
+4567	{0} dihapus dari proyek; simpan untuk mempertahankan perubahan ini.
+4568	Buku asli dikeluarkan dari proyek beserta kalibrasi halamannya, dan perbandingan serta keputusan tinjauannya tidak lagi berlaku. Revisi dan file asli pada disk tidak berubah.
+4569	Revisi dikeluarkan dari proyek beserta riwayat pengeditannya, dan perbandingan serta keputusan tinjauannya tidak lagi berlaku. Buku asli dan file EPUB pada disk tidak berubah; ekspor atau simpan dahulu untuk mempertahankan editan.
+4570	{0} draf revisi yang belum diterapkan dibuang.
+4571	Tunggu penulisan file selesai sebelum mengganti buku.
+4572	Mengedit EPUB · pemrosesan lokal
+4573	Menu aplikasi
+4574	Simpan atau buka proyek terlebih dahulu.
+4575	Riwayat berubah saat ikhtisarnya terbuka. Buka kembali sebelum memilih langkah.
+4576	Versi pemulihan rusak dan tidak dapat dipulihkan.
+4577	Tema terang
+4578	Tema gelap
+4579	Grafit
+4580	Terang hangat
+4581	Tema sistem
+4582	Alihkan kertas dokumen gelap
+4583	Bahasa antarmuka: Sistem
+4584	Bahasa antarmuka: English
+4585	Bahasa antarmuka: Srpski (latinica)
+4586	Bahasa antarmuka: Српски (ћирилица)
+4587	{0}: editan draf {1} · riwayat bersama Kode/Desain · buku yang diterapkan tidak berubah
+4588	Diulangi
+4589	Diurungkan
+4590	Ciutkan pita
+4591	{0} ({1})
+4592	Luaskan pita
+4593	Tidak dapat menyelesaikan {0}: {1}
+4594	Kesalahan tak terduga menghentikan {0}. Laporan diagnostik disimpan ke {1}.
+4595	Kesalahan tak terduga menghentikan {0}. Laporan diagnostik tidak dapat disimpan.
+4596	Atur ulang tata letak
+4597	Kelola tata letak…
+4598	Kelola ruang kerja…
+4599	Simpan tata letak saat ini…
+4600	Impor ruang kerja…
+4601	Ekspor ruang kerja…
+4602	Sesuaikan ruang kerja dan pita…
+4603	Draf berubah saat daftar terbuka. Buka kembali sebelum memilih tindakan.
+4604	Batalkan operasi yang berjalan
+4605	Operasi yang berjalan dibatalkan · ruang kerja mempertahankan hasil yang ditampilkannya
+4606	{0} (+{1})
+4607	Lisensi dan pemberitahuan BookProof
+4608	Ruang kerja saya
+4609	Ruang kerja {0} diekspor ke {1}.
+4610	Ruang kerja itu tidak lagi disimpan.
+4611	Bandingkan
+4612	Salin
+4613	Potong
+4614	EPUB
+4615	Edit
+4616	File
+4617	Pilih semua
+4618	Sumber
+4619	Ruang kerja
+4620	Pilih bahasa antarmuka…
+4621	Cari dengan nama asli atau nama Inggris
+4622	Sistem ({0})
+4623	{0} · menampilkan antarmuka dalam {1}, bukan dalam terjemahannya sendiri
+4624	{0} · perangkat ini tidak memiliki font untuk aksara ini
+4625	Tidak ada bahasa yang tersedia dengan nama ini.
+4626	Perubahan langsung berlaku. Buku, bahasanya, dan draf Anda tetap apa adanya.
+4627	Tautan “{0}” menyebut sumber daya atau fragmen yang tidak ada dalam buku.
+4628	Tautan rusak
+4629	Tidak dapat menemukan tag sumber yang tepat; pembersihan dibatalkan.
+4630	Pilih elemen XHTML atau dokumen XHTML saat ini.
+4631	Pilih Tag, Warisi, atau Bahasa tidak diketahui.
+4632	Pembersihan akan mengubah isi teks; sumber dipertahankan.
+4633	Lint CSS
+4634	ID “{0}” sudah dipakai dalam dokumen ini.
+4635	ID duplikat
+4636	CSS tidak dapat diformat dengan aman. Sumber dipertahankan.
+4637	Pemformatan akan mengubah isi XML; sumber dipertahankan.
+4638	Warisi bahasa
+4639	Pengeditan bahasa memerlukan satu akar dokumen XHTML.
+4640	{0} pada offset sumber {1}
+4641	Pilih teks dalam satu paragraf yang didukung. Pastikan penanda halaman, tautan catatan, dan elemen utuh pemilik ID yang ada tetap berada di luar rentang yang diganti.
+4642	Hapus atribut class yang kosong (selektor atribut dapat berubah)
+4643	Hapus token kelas yang berulang (selektor nilai persis dapat berubah)
+4644	Ganti nama {0} menjadi {1} (penekanan semantik; selektor CSS dapat berubah)
+4645	Tetapkan bahasa
+4646	Format atribut tag
+4647	Profil aktif tidak mengizinkan kedua atribut bahasa pada elemen ini. Warisi dapat menghapus atribut bahasa yang ada.
+4648	Target bahasa dokumen sudah usang.
+4649	Target bahasa tidak lagi tersedia.
+4650	Sumber berubah. Buka kembali dialog bahasa untuk target saat ini.
+4651	Properti CSS “{0}” tidak diketahui.
+4652	Atribut yang diizinkan profil aktif; masukkan nilainya secara eksplisit
+4653	Nama atribut
+4654	Nilai {0}
+4655	Kelas dari profil aktif, buku, atau lembar gaya
+4656	Tag penutup
+4657	Aturan at
+4658	Aturan at CSS; lengkapi prelude dan bloknya secara eksplisit
+4659	Elemen yang diizinkan profil aktif
+4660	ID yang dipakai dalam buku
+4661	Properti CSS
+4662	Properti CSS atau properti kustom; masukkan nilainya secara eksplisit
+4663	Sumber daya lokal
+4664	Selektor
+4665	Kata kunci yang diterima properti ini
+4666	Properti kustom
+4667	Properti kustom yang dideklarasikan dalam lembar gaya buku
+4668	Nama tag XHTML; lengkapi sisa sintaksis tag secara eksplisit
+4669	Nama elemen
+4670	ID dalam sumber daya saat ini
+4671	Sumber daya EPUB lokal atau target fragmen
+4672	ID yang tidak dipakai dalam sumber daya saat ini
+4673	Atribut yang didefinisikan format ini untuk elemen; masukkan nilainya secara eksplisit
+4674	Elemen yang diizinkan format ini di sini; lengkapi sisa sintaksis tag secara eksplisit
+4675	Nilai yang didefinisikan format ini untuk atribut
+4676	Blok CSS
+4677	Tambah atribut
+4678	Berlaku untuk target ini dan turunannya dalam file ini. Bahasa paket EPUB dan file lain tidak berubah.
+4679	Terapkan atribut
+4680	Terapkan bahasa ke target
+4681	Terapkan ke target
+4682	Ubah, hapus, atau tambahkan atribut yang diizinkan profil aktif. ID yang diubah diperbarui di setiap tautan dan referensi ID yang mengarah kepadanya; ID yang masih dipakai tidak dapat dihapus, dan ID tetap unik. Penerapan memasukkan draf tertunda bersama perubahan ini sebagai satu langkah yang dapat dibalikkan dengan Urungkan.
+4683	Atribut <{0}>
+4684	Tag bahasa BCP 47
+4685	Pilih setelan bahasa.
+4686	Bersihkan HTML · tinjau sebelum mengubah draf
+4687	Konversi b/i ke strong/em semantik
+4688	Bahasa dokumen HTML saat ini
+4689	File HTML saat ini
+4690	Sumber XHTML saat ini
+4691	Bukti tidak cukup untuk menyarankan bahasa.
+4692	{0} ({1}) · {2}
+4693	Pilih bagian teks yang lebih panjang untuk mengenali bahasa.
+4694	Pilihan memuat lebih dari satu sistem tulisan.
+4695	Keyakinan sedang
+4696	Keyakinan tinggi
+4697	Atribut elemen
+4698	 #{0}
+4699	Bahasa elemen
+4700	Elemen <{0}>
+4701	lang dan xml:lang yang ada tidak sama; menerapkan tag mengatur keduanya ke nilai yang dipilih.
+4702	Warisi dari induk
+4703	Bahasa XHTML yang diwarisi: {0}
+4704	Bahasa isi
+4705	{0} · {1} rentang teks
+4706	Dideklarasikan pada elemen
+4707	Isi memakai beberapa bahasa.
+4708	Metadata paket EPUB · {0}
+4709	{0} · Offset sumber {1} · Panjang {2} · {3}
+4710	Setelan bahasa
+4711	Tag bahasa
+4712	Kesalahan validasi bahasa
+4713	Nilai
+4714	tidak ada yang dideklarasikan
+4715	Pratinjau Bersihkan HTML
+4716	{0} editan diusulkan · simpul teks tidak berubah · tidak ada elemen yang dihapus atau diurutkan ulang. Atribut class dan tag penekanan dapat mengubah pencocokan CSS, semantik aksesibilitas, dan penampilan. Tinjau sumber persisnya di bawah. EPUB yang diterapkan tidak berubah sampai Terapkan draf dijalankan.
+4717	Sumber XHTML yang diusulkan
+4718	Hapus
+4719	Hapus atribut class yang kosong
+4720	Hapus {0}
+4721	Hapus token kelas yang berulang
+4722	Hapus atribut bahasa target ini dan gunakan bahasa yang diwarisinya.
+4723	Bahasa buku
+4724	Deteksi bahasa
+4725	Serbia (Kiril)
+4726	Serbia (Latin)
+4727	Atur lang dan xml:lang pada target ini. Huruf besar/kecil tag bahasa dinormalkan.
+4728	Kosongkan kedua atribut bahasa untuk menandai secara eksplisit bahwa bahasa target ini tidak diketahui.
+4729	{0}{1} · sumber {2}:{3}
+4730	Tinjau perubahan sebelum menerapkan. Prosa dalam dokumen dengan gaya penulis dan konten lain yang peka terhadap spasi kosong tetap utuh.
+4731	Opsi format sumber
+4732	Pecah baris sumber yang panjang
+4733	Indentasi dengan tab
+4734	Lebar baris yang diinginkan dalam kolom
+4735	{0} ({1} editan)
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Profil aktif tidak mengizinkan atribut bahasa di sini. Warisi dapat menghapusnya.
+4738	tidak diketahui
+4739	Bahasa tidak diketahui (atribut kosong)
+4740	Gunakan pratinjau sebagai draf
+4741	Tata bahasa sumber bawaan hilang: {0}
+4742	Klik untuk memilih baris sumber. Panah Atas/Bawah, Page Up/Page Down, Home, dan End menelusuri baris. Peta ini bukan peta halaman cetak atau PDF.
+4743	Ciutkan lipatan sumber
+4744	Salin sumber terpilih
+4745	Luaskan lipatan sumber
+4746	Pelipatan
+4747	Lompat ke tag XML pasangan
+4748	 · hanya baca
+4749	Pilih sumber dari sumber daya
+4750	Pelipatan/pencocokan sumber tidak tersedia: {0}
+4751	Atribut…
+4752	Pratinjau Bersihkan HTML…
+4753	Lengkapi XHTML…
+4754	Bahasa dokumen HTML saat ini…
+4755	Bahasa elemen…
+4756	Temukan di sumber saat ini…
+4757	{0} · {1}: {2}
+4758	Format atribut sumber
+4759	Lompat ke baris dan kolom…
+4760	Lompat ke kurung CSS pasangan
+4761	Buka referensi lokal
+4762	{0} · {1} · ikhtisar sumber · {2} baris · baris kursor {3}
+4763	Ganti nama elemen yang melingkupi…
+4764	Ganti di sumber saat ini…
+4765	Alihkan lipatan saat ini
+4766	Buka bungkus elemen sebaris yang melingkupi
+4767	Bungkus pilihan…
+4768	 · kesalahan sintaksis di baris {0}
+4769	Tempel
+4770	Sesuaikan dengan gaya target
+4771	Mode tempel
+4772	Teks biasa
+4773	Pratinjau teks papan klip
+4774	Teks biasa memakai gaya paragraf. Pemformatan yang didukung mempertahankan penekanan semantik dan tautan eksternal yang aman. Penyesuaian dengan target mempertahankan gaya sebaris saat ini. Skrip, peristiwa, objek tersemat, ID papan klip, dan CSS impor dihapus. Tempel ke dalam satu paragraf; penanda halaman, tautan catatan, dan ID yang ada tetap dilindungi.
+4775	Pemformatan yang didukung
+4776	Ganti nama elemen
+4777	Ganti nama elemen yang memuat pilihan sumber. Tag sebaris dapat menjadi tag sebaris lain yang didukung; paragraf dan judul bagian dapat menjadi tag paragraf/judul lain. ID dan semua atribut dipertahankan. Pencocokan CSS dan semantik dapat berubah.
+4778	Ganti nama elemen sumber
+4779	Bungkus pilihan
+4780	Bungkus konten frasa yang utuh di dalam body XHTML. Teks dan markup yang ada dipertahankan. Tag semantik baru dapat mengubah gaya.
+4781	Bungkus pilihan sumber
+4782	Tag XHTML
+4783	Sesudah
+4784	Sesudah · {0}
+4785	Sebelum
+4786	Sebelum · {0}
+4787	{0} kecocokan · {1} file · Sebelum / Sesudah · teks pengganti harfiah (tanpa substitusi regex)\nPerubahan tetap berupa draf sumber. Urungkan penggantian memulihkan seluruh kumpulan ini; Terapkan draf memasukkannya ke revisi.
+4788	Pratinjau penggantian
+4789	Ganti semua memerlukan hasil lengkap tanpa pemotongan, sumber daya yang dilewati, atau kecocokan lintas file/tak terpetakan. Persempit pencarian dan coba lagi.
+4790	{0} kecocokan diganti dalam {1} file draf revisi · Urungkan penggantian memulihkan kumpulan ini
+4791	Kumpulan penggantian diurungkan · draf lain dipertahankan
+4792	Jalankan Temukan dalam sesi saat ini sebelum mengganti.
+4793	{0} editan pembersihan ditempatkan dalam draf aktif · {1} mengurungkan editan ini
+4794	Mengumpulkan saran XHTML lokal…
+4795	Dokumen HTML saat ini
+4796	Pengeditan bahasa dibatalkan.
+4797	Target bahasa berubah; pilih target saat ini dan coba lagi.
+4798	Bahasa {0} diperbarui dalam draf aktif · Urungkan memulihkannya
+4799	{0} · {1} saran lokal{2} · Enter/Tab menyisipkan, Escape membatalkan
+4800	Tidak ada perubahan pembersihan yang dipilih

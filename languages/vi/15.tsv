@@ -1,0 +1,300 @@
+4201	Cấu hình xác thực đang dùng không cho phép phần tử neo và thuộc tính href.
+4202	Cấu hình xác thực đang dùng không cho phép các phần tử hoặc thuộc tính bảng mà lệnh này yêu cầu.
+4203	Cấu hình xác thực đang dùng không cho phép phần tử chú thích này.
+4204	Hình hoặc bảng này có nhiều chú thích. Hãy sửa XHTML của nó trước khi chỉnh sửa chú thích.
+4205	Chọn một tài nguyên hình ảnh trong sách đang mở này.
+4206	Bảng nhớ tạm không có bảng hay văn bản phân cách bằng tab.
+4207	Bảng đã sao chép có ô gộp; hãy sao chép bảng không có ô trải nhiều hàng hoặc cột.
+4208	Sửa siêu dữ liệu mốc trang
+4209	Kích thước hình ảnh phải là số pixel nguyên dương, hoặc để trống để tự động định cỡ.
+4210	Hình ảnh nhập vào không được vượt quá giới hạn tài nguyên 64 MiB.
+4211	Chọn hình ảnh PNG, JPEG, GIF hoặc WebP.
+4212	Đặt con trỏ trong một đoạn văn hoặc đề mục của phần thân. Bảng mới được chèn vào sau khối đó.
+4213	Chọn một liên kết hiện có để chỉnh sửa, hoặc chọn nội dung nội tuyến chưa có liên kết. Liên kết lồng nhau và chồng lấn không được hỗ trợ.
+4214	Đặt một con trỏ duy nhất trong văn bản thân hoặc chọn một mốc trang hiện có.
+4215	Bản hiệu đính hoặc bản nháp của nó đã thay đổi trong khi chuẩn bị mốc trang. Hãy thử lại với nguồn hiện tại.
+4216	ID dấu mốc phải là duy nhất trong tài liệu XHTML của nó.
+4217	Nhập tên XML hợp lệ, không có dấu cách, cho ID dấu mốc.
+4218	Nhập nhãn trang in.
+4219	Cấu hình xác thực đang dùng không cho phép chỉnh sửa mốc trang này.
+4220	Chọn một hình hoặc bảng để chỉnh sửa chú thích của nó.
+4221	Chọn văn bản cần liên kết, hoặc đặt con trỏ trong một liên kết hiện có.
+4222	Đặt con trỏ trong một ô trải nhiều hàng hoặc cột để tách ô đó.
+4223	Đặt con trỏ trong một ô của bảng trước.
+4224	Chọn văn bản trải qua hai hoặc nhiều ô của một bảng để gộp chúng.
+4225	Chọn kích thước bảng là số dương trong giới hạn hàng, cột và ô được hỗ trợ, với con trỏ chèn không có vùng chọn.
+4226	Các ô đã chọn khác nhau về loại tiêu đề, phạm vi hoặc tham chiếu tiêu đề; bảng không thay đổi.
+4227	Để gộp cần một hình chữ nhật gồm các ô trọn vẹn trong một nhóm hàng; bảng không thay đổi.
+4228	Bảng phải giữ ít nhất một hàng và một cột.
+4229	Bảng này có cấu trúc hàng, cột hoặc ô gộp không được hỗ trợ hay không đầy đủ. Hãy chỉnh sửa trong Mã trước khi dùng lệnh bảng.
+4230	Sách không có hình nào có chú thích.
+4231	Cập nhật hình ảnh trong nguồn
+4232	Cập nhật liên kết trong nguồn
+4233	Nguồn, vùng chọn, đích trong bản nháp hoặc cấu hình đã thay đổi. Hãy mở lại trình sửa liên kết cho nội dung hiện tại.
+4234	Đã cập nhật liên kết trong bản nháp hiện hoạt. Hoàn tác sẽ khôi phục mã đánh dấu trước đó.
+4235	Nguồn, vùng chọn, tài nguyên hoặc cấu hình xác thực đã thay đổi. Hãy mở lại trình sửa hình ảnh cho nội dung hiện tại.
+4236	Đã cập nhật hình ảnh và bản kê khai trong một giao dịch. Hoàn tác sẽ khôi phục trạng thái nguồn trước đó.
+4237	Đã cập nhật thuộc tính hình ảnh trong bản nháp hiện hoạt. Hoàn tác sẽ khôi phục mã đánh dấu trước đó.
+4238	Đã cập nhật bảng trong bản nháp hiện hoạt. Hoàn tác sẽ khôi phục nội dung và cấu trúc trước đó.
+4239	Nguồn, vùng chọn hoặc cấu hình xác thực đã thay đổi. Hãy mở lại trình sửa bảng cho nội dung hiện tại.
+4240	Đã áp dụng căn chỉnh hình ảnh.
+4241	Đã thêm tham chiếu chéo đến {0} vào bản nháp.
+4242	Đã áp dụng chú thích.
+4243	Sách không có hình nào có chú thích nên không có gì để liệt kê.
+4244	{0} hình có chú thích sẽ được liệt kê theo thứ tự đọc.
+4245	{0} hình có chú thích sẽ được liệt kê theo thứ tự đọc. {1} hình không có mã định danh duy nhất và sẽ được liệt kê không có liên kết.
+4246	{0}. {1}  ({2})
+4247	Đã tạo danh sách gồm {0} hình.
+4248	Ngữ cảnh của mốc trang đã thay đổi trong khi trình soạn thảo đang mở. Các chỉnh sửa mới hơn của bạn được giữ lại.
+4249	Đã cập nhật mốc trang; văn bản và khoảng cách từ được giữ nguyên.
+4250	Nguồn hoặc con trỏ đã thay đổi trong khi đặt tên điểm neo; chưa chèn gì.
+4251	Đã chèn điểm neo {0} vào bản nháp; giờ các liên kết có thể trỏ đến nó.
+4252	Đã gỡ bỏ tham chiếu cước chú.
+4253	Đã đánh số lại cước chú trong {0} tài liệu.
+4254	Gỡ bỏ cước chú
+4255	Xóa bảng đã chọn, gồm cả các hàng và chú thích?
+4256	Đã cập nhật cấu trúc danh sách trong bản nháp chung. Có thể hoàn tác; hãy áp dụng để đưa vào sách.
+4257	Mở PDF bản quét và hiệu chuẩn các trang trước khi dùng một trang PDF làm mốc.
+4258	Trang PDF {0} chưa có nhãn trang in được hiệu chuẩn; hãy hiệu chuẩn trước khi chèn mốc từ trang đó.
+4259	Nhiều nhãn trang in ứng với trang PDF {0}; hãy chọn nhãn trong trình sửa mốc.
+4260	Gỡ bỏ hình ảnh đã chọn khỏi tài liệu này? Tệp hình ảnh vẫn ở trong sách.
+4261	Xóa bảng
+4262	Chèn chú thích
+4263	Danh sách hình
+4264	Gỡ bỏ hình ảnh
+4265	Đã gỡ bỏ hình ảnh đã chọn
+4266	Đã xóa bảng đã chọn
+4267	Đã chèn ngắt chủ đề vào bản nháp; Hoàn tác sẽ gỡ bỏ nó cùng chỗ tách đoạn văn nếu có.
+4268	Danh sách dấu đầu dòng
+4269	Danh sách đánh số
+4270	Thụt lề mục danh sách
+4271	Giảm thụt lề mục danh sách
+4272	Chú thích cuối
+4273	Ngắt chủ đề
+4274	Tự tăng số trang in
+4275	Dùng trang PDF làm mốc
+4276	Thu phóng nguồn hiện hoạt
+4277	Nội dung sách được xử lý cục bộ
+4278	Xem trước kết quả tính
+4279	Phân tầng
+4280	Gắn xuống dưới
+4281	Gắn bên trái
+4282	Gắn bên phải
+4283	Công cụ được gắn cần có nội dung điều khiển.
+4284	Kéo để di chuyển tab này; kéo ra ngoài không gian làm việc để thả nổi.
+4285	Thả nổi trong cửa sổ riêng
+4286	Ẩn ngăn
+4287	Ẩn ngăn (mở lại từ Dạng xem)
+4288	DOM
+4289	Mục trạng thái {0} không hợp lệ hoặc bị trùng.
+4290	Xử lý cục bộ
+4291	Di chuyển, thả nổi hoặc ẩn ngăn
+4292	Chưa chọn thay đổi.
+4293	Tùy chọn ▾
+4294	Tùy chọn ngăn cho {0}
+4295	CSS của tác giả được tính cho vùng chọn, trước khi ghi đè phông chữ đọc và thu phóng. Hỗn hợp nghĩa là các đoạn văn đã chọn có giá trị khác nhau.
+4296	Ghim ngăn
+4297	In
+4298	Việc đọc, chỉnh sửa, so sánh, xác thực và kết xuất PDF đều xử lý nội dung sách cục bộ.
+4299	Đặt lại thu phóng
+4300	✓ Đã lưu
+4301	Chọn một đoạn văn
+4302	Chọn một đoạn văn để xem cấu trúc của nó.
+4303	Chọn một đoạn văn để xem hoặc định kiểu cho nó.
+4304	Ngữ nghĩa
+4305	Xem trước thiết kế · không có thao tác trên sách · xử lý cục bộ
+4306	{0} bản nháp
+4307	{0} vấn đề
+4308	Phóng to
+4309	Thu nhỏ
+4310	Thêm nhóm
+4311	Thêm tab
+4312	Áp dụng mọi bản nháp nguồn
+4313	Lệnh
+4314	Cỡ lệnh
+4315	Chỉ biểu tượng
+4316	Lớn
+4317	Nhỏ
+4318	Tùy chỉnh không gian làm việc và dải băng
+4319	Quyết định sau
+4320	Bỏ mọi phiên bản
+4321	Dấu bản nháp cho biết các chỉnh sửa nguồn chưa được áp dụng. Áp dụng sẽ đưa mọi bản nháp đang chờ của Bản hiệu đính vào sách sau khi xác thực, gồm cả CSS và các tab không hiện hoạt. Lưu ghi dự án; Xuất ghi một bản sao của Bản hiệu đính. Áp dụng bản nháp không lưu dự án.
+4322	Mở nguồn Bản hiệu đính
+4323	có lỗi cú pháp
+4324	không có lỗi cú pháp
+4325	Nhân đôi
+4326	Lịch sử
+4327	không có bản nháp đang chờ
+4328	{0} · {1} · Hoàn tác: {2} · Làm lại: {3}
+4329	Bản nháp nguồn hiện hoạt: {0}
+4330	Không có bước lịch sử nào.
+4331	bản nháp có lỗi cú pháp
+4332	Lịch sử đã áp dụng bị chặn bởi các bản nháp chưa giải quyết.
+4333	Mã và Thiết kế dùng chung lịch sử bản nháp của nguồn hiện hoạt. Các giao dịch đã áp dụng của Bản hiệu đính dùng chung một lịch sử Hoàn tác/Làm lại có giới hạn cho việc sửa, thay thế và chỉnh sửa cấu trúc. Hãy giải quyết mọi bản nháp đang chờ trước khi đi qua lịch sử đã áp dụng.
+4334	Giao dịch đã áp dụng của Bản hiệu đính
+4335	có sẵn
+4336	không khả dụng
+4337	Giao dịch của Bản hiệu đính: {0} Hoàn tác, {1} Làm lại · giữ {2:0.0} MiB · đã cắt bớt {3} điểm cũ hơn.
+4338	bản nháp không có lỗi cú pháp
+4339	Tên bố cục
+4340	Bố cục giữ các ngăn, kích thước và dạng xem nguồn. Nó được lưu cùng tùy chọn của bạn và dùng được trong mọi dự án.
+4341	Đã có bố cục được lưu với tên này. Lưu sẽ thay thế nó.
+4342	Đây là tên của một bố cục có sẵn. Hãy chọn tên khác.
+4343	Một bố cục đã lưu khác có tên này.
+4344	Tên quá dài.
+4345	Đổi tên, sao chép hoặc xóa các bố cục đã lưu của bạn. Không thể thay đổi bố cục có sẵn.
+4346	Quản lý bố cục
+4347	Quản lý không gian làm việc
+4348	Đổi tên, sao chép hoặc xóa không gian làm việc của riêng bạn. Không thể thay đổi không gian làm việc có sẵn.
+4349	Chuyển về trước
+4350	Chuyển về sau
+4351	Nhóm mới
+4352	Tab mới
+4353	Không có bản nháp đang chờ. Các thay đổi đã áp dụng của dự án có thể vẫn cần Lưu.
+4354	Chưa có bố cục nào được lưu. Dùng Lưu bố cục hiện tại để thêm.
+4355	Bạn chưa có không gian làm việc riêng nào. Dùng Tùy chỉnh không gian làm việc và dải băng để tạo.
+4356	Không phát hiện lỗi cú pháp. Bản nháp này vẫn cần Áp dụng và phải được cấu hình xác thực đang dùng cho phép.
+4357	Mở bản nháp đã chọn
+4358	{0} · {1} · {2}:{3}
+4359	{0} bản nháp đang chờ · {1} có lỗi cú pháp
+4360	Bản nháp đang chờ
+4361	Đặt vào nhóm đã chọn
+4362	Đã lưu dự án
+4363	Dự án có thay đổi chưa lưu.
+4364	Khôi phục công việc chưa lưu
+4365	BookProof đã kết thúc mà không đóng công việc này. Chọn một phiên bản để mở nó dưới dạng công việc chưa lưu; khôi phục không lưu dự án, và Lưu chỉ ghi khi bạn chọn.
+4366	{0:g} · {1} · {2} bản nháp · {3} không hợp lệ
+4367	Phiên bản khôi phục
+4368	Làm lại
+4369	Đổi tên bố cục “{0}”
+4370	Khôi phục phiên bản đã chọn
+4371	Áp dụng bản nháp đã chọn
+4372	Xóa
+4373	Lưu bố cục hiện tại
+4374	Tìm kiếm lệnh…
+4375	Chọn các bản nháp nguồn hợp lệ cần áp dụng. Các bản nháp không chọn vẫn đang chờ.
+4376	Hoàn tác
+4377	Lệnh không rõ: {0}
+4378	Dự án chưa lưu
+4379	Tên tab hoặc nhóm
+4380	Tên không gian làm việc
+4381	Một không gian làm việc khác được giữ đã có tên này.
+4382	Mở với
+4383	Tab, nhóm và lệnh riêng
+4384	Tab riêng
+4385	Tab có sẵn
+4386	Nơi hiện tab
+4387	Trên phần đầu
+4388	Trong Tab khác
+4389	Ẩn
+4390	Bắt đầu trống
+4391	Đặt lại tab
+4392	Đặt lại tab sẽ hiện lại các tab của không gian làm việc có sẵn. Bắt đầu trống sẽ gỡ bỏ mọi tab. Cả hai cũng gỡ bỏ các tab riêng của bạn, và Hoàn tác sẽ đưa chúng trở lại.
+4393	Xem trước dải băng của tab đã chọn
+4394	Đã khôi phục phiên bản từ {0:g} · chưa lưu · Lưu ghi dự án khi bạn chọn
+4395	Đã bỏ các phiên bản khôi phục
+4396	Đã mở không gian làm việc {0}. {1} lệnh của nó không được nhận biết ở đây và hiện ở trạng thái tắt.
+4397	Không thể lưu không gian làm việc cùng với tùy chọn.
+4398	Đã hủy việc nhập {0}; các không gian làm việc được giữ không thay đổi.
+4399	Chưa nhập {0}: {1}
+4400	Đã nhập không gian làm việc {0} từ {1}. Hãy mở nó từ bộ chọn không gian làm việc.
+4401	Đã nhập không gian làm việc {0}. {1} lệnh không được nhận biết ở đây và vẫn nằm trong định nghĩa mà chưa xác định được: {2}.
+4402	Không gian làm việc {0} đã được giữ và đang mở. Bản nháp, lịch sử và vị trí đọc không thay đổi.
+4403	Bố cục đã lưu trong {1} được nhập thành không gian làm việc {0}.
+4404	Đã mở không gian làm việc {0}. Bản nháp, lịch sử và vị trí đọc không thay đổi.
+4405	Thả nổi
+4406	Ẩn
+4407	Ngăn {0} · {1}
+4408	Tùy chọn ngăn
+4409	Ghim
+4410	Hiện
+4411	Bỏ ghim
+4412	Xuất EPUB thất bại: {0}
+4413	Việc xuất bị chặn: hãy xử lý các lỗi xác thực hoặc chủ động đổi cấu hình.
+4414	Lưu dự án thất bại: {0}
+4415	Xuất từ điển thất bại.
+4416	Xuất báo cáo thất bại: {0}
+4417	Đã xuất EPUB đã duyệt · việc lưu dự án là riêng
+4418	Đã xuất bản chụp EPUB đã duyệt; các thay đổi mới hơn vẫn chưa lưu
+4419	Chưa ghi thư viện kiểu; nơi lưu và sách không thay đổi.
+4420	Xác thực thất bại: {0}
+4421	Chờ tệp hiện tại ghi xong trước khi xuất.
+4422	Chờ xuất EPUB xong trước khi lưu dự án.
+4423	Chờ xuất báo cáo xong trước khi lưu dự án.
+4424	Alt+
+4425	{0} hoặc {1}
+4426	Ctrl+
+4427	 trong Sách
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Thu phóng {0} · {1}
+4433	Chọn một sách hoặc PDF để thu phóng.
+4434	Đã hủy việc mở tệp đầu vào vì phiên làm việc hiện tại đã thay đổi hoặc một tệp bắt đầu được ghi.
+4435	Dự án đã thay đổi trong khi xác nhận thay thế PDF. Hãy mở lại.
+4436	Bản hiệu đính phải là EPUB. Phiên làm việc hiện tại không thay đổi.
+4437	Chờ ghi tệp xong trước khi mở dự án khác.
+4438	Đóng dự án
+4439	Tùy chọn dạng xem tài liệu…
+4440	Ngôn ngữ giao diện
+4441	Ứng dụng
+4442	Lưu & xuất
+4443	Nguồn
+4444	Dự án mới
+4445	Mở EPUB
+4446	Mở sách gốc
+4447	Mở PDF gốc
+4448	Mở dự án
+4449	Dự án
+4450	Thuộc tính dự án
+4451	Trở về dự án đã lưu
+4452	Lưu dự án
+4453	Lưu dự án dưới dạng…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Cài đặt
+4457	{0}: {1}
+4458	Hệ thống
+4459	Chủ đề
+4460	Dự án BookProof
+4461	Không có mục gần đây
+4462	Tệp gần đây
+4463	Dự án gần đây
+4464	{0} ngăn {1}
+4465	 Lịch sử đã áp dụng được giữ: {0} bản chụp, {1} MiB; đã cắt bớt {2} bản chụp cũ hơn. Luôn giữ ít nhất một bản chụp, kể cả bản chụp quá cỡ.
+4466	làm lại giao dịch sách đã áp dụng gần nhất.
+4467	Làm lại chỉnh sửa bản nháp tài liệu
+4468	làm lại chỉnh sửa bản nháp của tài nguyên hiện hoạt · một lịch sử chung cho Mã và Thiết kế.
+4469	Làm lại giao dịch đã áp dụng của Bản hiệu đính
+4470	Bản gốc chỉ đọc; nó không có lịch sử bản nháp chỉnh sửa được.
+4471	hoàn tác giao dịch sách đã áp dụng gần nhất.
+4472	Hoàn tác chỉnh sửa bản nháp tài liệu
+4473	hoàn tác chỉnh sửa bản nháp của tài nguyên hiện hoạt · một lịch sử chung cho Mã và Thiết kế.
+4474	Hoàn tác giao dịch đã áp dụng của Bản hiệu đính
+4475	Bản sao tương thích
+4476	Lưu một bản sao tương thích với tên tệp khác. Cài đặt của dự án ban đầu được bảo vệ khỏi bị ghi đè.
+4477	Áp dụng các bản nháp hợp lệ, xác thực và xuất một bản sao EPUB đã duyệt riêng. Việc này không lưu dự án.
+4478	Đang xuất…
+4479	Lần thử cuối thất bại: {0} Hãy thử lại khi sẵn sàng.
+4480	Dự án có {0} bản nháp đang chờ, trong đó {1} bản có lỗi cú pháp. Mở Bản nháp đang chờ để xem hoặc đi đến chúng. Áp dụng xác nhận các thay đổi nguồn; Lưu ghi dự án.
+4481	{0} dự án
+4482	Lưu dự án di động và áp dụng các bản nháp hợp lệ. Xuất là thao tác riêng.
+4483	Dự án không có thay đổi nội dung đang chờ.
+4484	Thử xuất lại
+4485	Thử lưu lại
+4486	Lưu thất bại
+4487	Đang lưu…
+4488	● Chưa lưu
+4489	Giao diện
+4490	Áp dụng hoặc bỏ các bản nháp của sách này trước khi gỡ bỏ sách.
+4491	áp dụng.
+4492	xuất.
+4493	lưu.
+4494	Tài liệu
+4495	Tìm trong EPUB
+4496	Sửa hoặc bỏ bản nháp không hợp lệ trong {0} trước khi {1}
+4497	Không có lỗi nguồn hoặc lỗi xác thực nào gây chặn.
+4498	Mở một sách hoặc PDF nguồn trước khi lưu dự án.
+4499	Mở một bản hiệu đính và chạy Xác thực trước khi xuất báo cáo của nó.
+4500	Ngăn

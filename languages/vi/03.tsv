@@ -1,0 +1,300 @@
+601	Chỉ đọc · Nguồn không hợp lệ
+602	{0} — trong sách này
+603	{0} — họ phông chung của CSS
+604	{0} — chưa cài đặt
+605	Chỉ cho nguồn sách đang hoạt động. Pixel dạng xem điều khiển kích thước khi đọc, không phải nhãn trang in hay CSS được xuất.
+606	Áp dụng dạng xem
+607	Phông chữ của sách
+608	Trình bày chữ EPUB
+609	Lề dưới
+610	Giữa
+611	Mã ở trên Thiết kế
+612	Tùy chọn Mã và Chia đôi
+613	Mã bên cạnh Thiết kế
+614	Cỡ chữ của mã
+615	Cỡ chữ của mã · tài nguyên đang hoạt động
+616	Tỷ lệ mã (%) · nhân với mức thu phóng tài liệu
+617	Tỷ lệ phần trăm của mã
+618	Màu CSS (#RRGGBB)
+619	Tùy chọn dạng xem tài liệu
+620	Mỗi lề không được vượt quá 30% kích thước giấy tương ứng.
+621	Bật thu gọn mã XML/CSS
+622	Theo CSS của sách
+623	Phông chữ
+624	Tô sáng cặp thẻ XML / dấu ngoặc CSS khớp nhau
+625	Số cột thụt lề · Tab / Shift+Tab sửa bản nháp
+626	Căn đều
+627	Đơn cách
+628	Soát lỗi trung tính
+629	Bản đồ dòng tùy chọn cho tài nguyên này. Nhấp hoặc dùng phím mũi tên để di chuyển giữa các dòng nguồn mà không thay đổi văn bản.
+630	Chiều cao giấy
+631	Chiều rộng giấy
+632	Trình bày chữ
+633	Phông chữ đọc
+634	Lề khi đọc
+635	Đơn cách
+636	Người đọc chọn cỡ chữ, khoảng cách và chiều rộng của văn bản mà không thay đổi một byte nào của sách.
+637	1 Cước chú được đặt cỡ nhỏ hơn văn bản chính.
+638	Đoạn thứ hai cho thấy khoảng cách giữa các đoạn và cách ngắt dòng ở chiều rộng và kiểu căn chỉnh đã chọn.
+639	Kích thước của trang sách
+640	Không chân
+641	Nâu đỏ
+642	Có chân
+643	Cài đặt đọc
+644	Thu phóng khi đọc (%)
+645	Dàn lại giấy theo chiều rộng ngăn
+646	Dàn lại sẽ xuống dòng văn bản trong ngăn. Chiều rộng giấy cố định cho phép cuộn ngang. Mã và PDF giữ bố cục riêng.
+647	Đặt lại giấy và thu phóng
+648	Kiểu đọc
+649	Không chân
+650	Có chân
+651	Hiện đường gióng thụt lề
+652	Hiện tổng quan nguồn
+653	Hiện tổng quan nguồn (bản đồ dòng)
+654	Bố cục chia đôi
+655	Bố cục chia đôi · nguồn sách đang hoạt động
+656	Lề trên
+657	Chiều rộng văn bản tối đa (px)
+658	Dùng cùng phông chữ, mức thu phóng và chiều rộng cột trong cả hai ngăn Thiết kế. Lề chấm đánh dấu nội dung không có cặp. Khoảng trống căn khớp vị trí tương ứng chắc chắn tiếp theo. Kiểu của sách và PDF giữ cài đặt riêng.
+659	Cỡ chữ (pt)
+660	Cài đặt trình bày chữ thống nhất
+661	Đơn vị
+662	Dùng dấu cách khi thụt lề
+663	Pixel dạng xem
+664	Tùy chọn dạng xem {0}
+665	Tự xuống dòng trong nguồn
+666	Thu phóng
+667	Vùng chọn này phải nằm trong một tài nguyên XHTML.
+668	Chế độ vẽ đang bật: vẽ ở bất kỳ đâu trên trang trong Thiết kế. Chọn lại công cụ để chọn văn bản như thường.
+669	Tẩy đang bật: nhấp vào một nét trong Thiết kế hoặc kéo qua nhiều nét để xóa trọn từng nét. Chọn lại tẩy để dừng.
+670	Chế độ vẽ đã tắt; con trỏ chuột dùng để chọn văn bản.
+671	Ở đây không có nét mực nào để xóa.
+672	Đã thêm một nét mực; sách không thay đổi.
+673	Đã xóa một nét mực.
+674	Đóng dạng xem thứ hai
+675	Dạng xem thứ hai đã đóng.
+676	{0} được hiển thị trong dạng xem thứ hai của cùng bản nháp.
+677	Không có tài liệu nào được chia đôi.
+678	Dạng xem thứ hai
+679	Mã
+680	Thiết kế
+681	Dạng xem thứ hai: {0}
+682	Dạng xem thứ hai: {0} {1}, cùng bản nháp
+683	Chọn một tài liệu sách đang mở để chia đôi.
+684	Đang tải bản xem trước…
+685	Bản xem trước của {0}
+686	Đã định vị thay đổi đã chọn · chỉ trong ngăn đang hoạt động
+687	Đã định vị thay đổi đã chọn · nhóm đã khóa
+688	Bản nháp hiệu đính được giữ lại; hãy áp dụng hoặc bỏ chúng trước khi định vị thay đổi đã áp dụng
+689	{0}: không có điểm neo văn bản hiển thị
+690	PDF: không xác định được điểm neo trang cho thay đổi này
+691	{0}: vùng chọn tiếp tục ra ngoài khoảng nguồn này
+692	Sao chép văn bản đã chọn
+693	Tài liệu đã thay đổi trong một dạng xem khác; hãy mở lại đoạn văn này trước khi chỉnh sửa.
+694	{0} · Bản xem trước hiển thị XHTML hợp lệ gần nhất. Sửa lỗi trong mã nguồn để tiếp tục chỉnh sửa trong Thiết kế.
+695	Bản gốc chỉ đọc · {0}. Chọn văn bản để sao chép bằng {1} hoặc trình đơn ngữ cảnh. Không thể chỉnh sửa nội dung sách ở đây.
+696	Chọn đoạn văn
+697	Tài liệu đang hoạt động.
+698	{0} · {1}
+699	Đóng {0}
+700	Đóng tài liệu
+701	Đóng tài liệu {0} {1}
+702	Đã hủy đóng tài liệu.
+703	Không đóng được tài liệu: {0}
+704	Đóng các tab khác
+705	Đã đóng {0} · tài nguyên EPUB được giữ lại
+706	Tách ra
+707	Bản nháp chưa áp dụng không hợp lệ. Sửa mã nguồn trước khi Áp dụng, Lưu hoặc Xuất.
+708	Phóng to trình soạn thảo
+709	Chuyển tab sang trái
+710	Chuyển tab sang phải
+711	Đã chuyển {0} đến tab {1} · bản nháp được giữ lại
+712	Đã ghim.
+713	Chỉ đọc. Chọn và sao chép văn bản.
+714	Hiện trong Tài nguyên
+715	Chia xuống dưới
+716	Chia sang phải
+717	Đã ghim {0} vào đầu dãy tab
+718	{0} không còn được ghim
+719	Tài liệu đã thay đổi khi lời nhắc đóng đang mở. Đã hủy đóng.
+720	Dự án chưa được lưu hoàn toàn. Tài liệu vẫn mở.
+721	Bản nháp chưa áp dụng. Áp dụng cập nhật sách; Lưu còn ghi cả dự án.
+722	Bỏ ghim tab
+723	Chờ thao tác hiện tại với tài liệu hoặc tệp hoàn tất.
+724	Sửa được. Không có bản nháp chưa áp dụng.
+725	Thiết kế hiển thị XHTML hợp lệ gần nhất · Mã không hợp lệ: {0}
+726	Bản nháp không hợp lệ được giữ lại. Thiết kế không thể thay thế nó; hãy sửa Mã hoặc chủ động bỏ bản nháp.
+727	Đang cập nhật bản xem trước Thiết kế…
+728	 · HTML phụ trợ · ngoài thứ tự đọc
+729	 · Ranh giới chương
+730	Chọn một tài liệu
+731	EPUB HIỆN TẠI
+732	EPUB hiện tại
+733	Chưa mở tài liệu nào. Chọn một tài nguyên từ Sách.
+734	Chưa tải {0}
+735	Mở {0}
+736	EPUB GỐC
+737	OCR GỐC
+738	bản gốc
+739	Ranh giới tài nguyên {0}: {1}
+740	bản hiệu đính
+741	 · Tài liệu nguồn
+742	Dạng xem đang hoạt động.
+743	 (đang hoạt động)
+744	Hiện tài nguyên hiện tại dưới dạng mã nguồn.
+745	Xem trước sách với cách trình bày chữ và màu được hỗ trợ. Mở Mã hoặc Chia đôi để xem đầy đủ XHTML và CSS. Tập lệnh của sách không chạy trong Thiết kế.
+746	 Trước tiên hãy chọn một tài nguyên HTML.
+747	Hiện Mã và Thiết kế liên kết với nhau cho HTML hiện tại.
+748	Dạng xem {0}{1}
+749	{0}{1} Thay đổi dạng xem vẫn giữ bản nháp.{2}
+750	{0}: không có mã nguồn HTML ({1})
+751	{0}: ranh giới văn bản khớp gần nhất
+752	{0}: đã giữ lại bản nháp Mã không hợp lệ
+753	Chuyển sang Thiết kế hoặc Chia đôi để hiện ranh giới khối.
+754	Đóng tab tài liệu hiện tại
+755	Đã cập nhật tùy chọn dạng xem Mã và Chia đôi
+756	Dạng xem Mã: HTML XML CSS
+757	So sánh đọc trọn cả sách qua ranh giới các tệp XHTML. Chuyển sang Chỉnh sửa để chỉ xem tài nguyên HTML hiện tại.
+758	Bố cục liên tục
+759	Tệp HTML hiện tại
+760	Dạng xem Thiết kế · xem trước XHTML
+761	Chuyển sang Thiết kế hoặc Chia đôi để hiện định dạng trực tiếp.
+762	Đã đặt lại giấy và mức thu phóng của tài liệu
+763	Đã cập nhật tùy chọn dạng xem tài liệu · nội dung EPUB không thay đổi
+764	Dạng xem toàn bộ EPUB
+765	Dấu định dạng
+766	Đã ẩn dấu định dạng; nội dung sách không thay đổi.
+767	Đã hiện dấu định dạng; nội dung sách không thay đổi.
+768	Chuyển tab tài liệu hiện tại sang trái
+769	Chuyển tab tài liệu hiện tại sang phải
+770	Chỉ chuyển tab giữa các vị trí không ghim.
+771	Tab tài liệu tiếp theo
+772	Dấu khác biệt OCR cho thấy phần so sánh; hãy chuyển sang So sánh.
+773	Chuyển sang Thiết kế hoặc Chia đôi để hiện dấu khác biệt OCR.
+774	Mở một tài liệu khác để chuyển tab.
+775	Ẩn ngắt trang
+776	Ngắt trang dạng đường thẳng
+777	Ngắt trang dạng đường gấp khúc
+778	Trang
+779	Trang có trong dạng xem Thiết kế hoặc Chia đôi. Mã dùng các dòng nguồn liên tục.
+780	Ghim tab
+781	Tab tài liệu trước
+782	Đặt lại giấy và mức thu phóng của tài liệu
+783	Trước tiên hãy chọn một nguồn sách.
+784	Trước tiên hãy chọn một tài nguyên văn bản của sách.
+785	Chọn một nguồn EPUB để thay đổi trình soạn thảo hoặc cách hiển thị tài liệu. PDF có điều khiển trang riêng.
+786	Trước tiên hãy chọn một tài liệu sách HTML/XHTML.
+787	Trước tiên hãy chọn một nguồn sách HTML/XHTML.
+788	Chọn một tài liệu sách đang mở để đóng.
+789	Chọn một tài liệu sách đang mở để sắp xếp lại.
+790	Tự xuống dòng
+791	Dạng xem Chia đôi: Mã và Thiết kế
+792	Thước có trong Thiết kế hoặc Chia đôi.
+793	Bật/tắt thước tài liệu
+794	Dùng Thiết kế hoặc Chia đôi trong một nguồn sách.
+795	Khoảng trắng
+796	Đã ẩn khoảng trắng; nội dung sách không thay đổi.
+797	Đã hiện khoảng trắng; nội dung sách không thay đổi.
+798	Thiếu dữ liệu sách để xem trước.
+799	──── {0} · Ranh giới chương ────
+800	{0} được hiển thị trong cửa sổ riêng.
+801	{0} đã trở lại ngăn tài liệu.
+802	{0} được hiển thị trong cửa sổ riêng. Gắn lại sẽ đưa tài liệu về đây.
+803	Không có tài liệu nào ở cửa sổ riêng.
+804	Gắn lại
+805	Kéo vào dãy tab tài liệu để đưa tài liệu trở lại ngăn
+806	Chọn một tài liệu sách đang mở để tách ra.
+807	{0} · {1}{2} · đã chọn vị trí
+808	Phần tử này không có khối hiển thị trong Thiết kế. Dùng Mã để xem mã nguồn của nó.
+809	Bật/tắt cuộn đồng thời Mã và Thiết kế
+810	Mã và Thiết kế cuộn đồng thời cho nguồn này
+811	Mã và Thiết kế cuộn độc lập cho nguồn này
+812	Dùng Chia đôi trong một nguồn sách để liên kết khung nhìn Mã và Thiết kế.
+813	Mã
+814	Thiết kế
+815	Chưa chọn tài liệu
+816	Chia đôi
+817	Chọn văn bản trong Mã hoặc Thiết kế để sao chép hoặc cắt.
+818	Mở đoạn văn để chỉnh sửa, hoặc dùng Mã, để cắt văn bản.
+819	Đã cắt văn bản đã chọn vào bảng tạm.
+820	Đã sao chép văn bản đã chọn vào bảng tạm.
+821	Bảng tạm
+822	Nội dung
+823	Trang đầu
+824	Mốc trang
+825	Dán văn bản thuần
+826	Dán đặc biệt…
+827	Chổi định dạng
+828	Giảm thụt lề
+829	Tăng thụt lề
+830	Trước…
+831	Sau…
+832	Khoảng cách đoạn
+833	Thuộc tính khối
+834	Cập nhật từ vùng chọn
+835	Kiểu đang dùng
+836	Bộ sưu tập kiểu
+837	Sửa đổi
+838	Tìm nơi dùng
+839	Định nghĩa
+840	Gộp kiểu tương tự
+841	Thay thế
+842	Gỡ bỏ mục thừa
+843	Sử dụng kiểu
+844	Tối ưu hóa
+845	Thư viện
+846	Bộ sưu tập chủ đề sách
+847	Áp dụng chủ đề
+848	Thuộc tính chủ đề
+849	Định nghĩa chủ đề
+850	Nhập chủ đề
+851	Xuất chủ đề
+852	Chèn bảng…
+853	Từ bảng tạm
+854	Unicode…
+855	Ký hiệu
+856	Chèn dấu mốc
+857	Tự động tăng
+858	Dùng trang PDF…
+859	Liên kết
+860	Thao tác kiểu
+861	Danh mục lớp
+862	{0} đã tồn tại trong sách này.
+863	Tài liệu mới cần có phần mở rộng .xhtml.
+864	NCX phải có bản đồ điều hướng thì mới liên kết được chương danh mục tham khảo từ đó.
+865	Bìa phải là hình ảnh JPEG, PNG, GIF, WebP hoặc SVG trong sách này.
+866	Nhập tiêu đề cho tài liệu mới.
+867	Nhập tên tệp không kèm thư mục, dùng chữ cái, chữ số, gạch nối, dấu gạch dưới và dấu chấm.
+868	Nhập nhãn của trang in.
+869	Nhập nhãn cho mục.
+870	Chọn tài liệu hoặc phân đoạn mà mục liên kết đến.
+871	Giữ phần mở rộng {0} để tệp không đổi loại.
+872	Mở một EPUB hiệu đính để thêm, đổi tên, gỡ bỏ hoặc sắp xếp lại các tệp.
+873	Mở một EPUB hiệu đính để chỉnh sửa siêu dữ liệu gói.
+874	Để thêm danh sách trang cần có tài liệu điều hướng và sách chưa được đánh trang.
+875	Không thể áp dụng trang {0}: {1}
+876	Trang {0} được liệt kê nhiều hơn một lần.
+877	#{0} trong {1} không phải là mốc trang.
+878	{0} là đích của nhiều hơn một trang.
+879	Ngắt phần được đặt giữa các khối cấp cao nhất của phần thân, hoặc ở đầu hay cuối một khối, và phải có nội dung ở cả hai phía.
+880	Đặt con trỏ vào một đoạn văn, đề mục hoặc khối khác, hoặc chọn nhiều khối, để di chuyển chúng sang tài liệu khác.
+881	Mục {0} ({1}): {2}
+882	Mục này sâu hơn mục đứng trước quá một cấp.
+883	{1} không có phần tử nào có ID {0}.
+884	{0}: “{1}” không có ID để liên kết đến
+885	{0} không phải là tài liệu nội dung.
+886	{0} không nằm trong thứ tự đọc nên người đọc không thể lần lượt đọc tới.
+887	{0} không thể di chuyển thêm trong thứ tự đọc.
+888	{0} có lớp phủ phương tiện đọc to nội dung, nên nội dung đó không thể chuyển sang tài liệu không có lớp phủ ấy.
+889	{0} không có phần thân để chứa nội dung.
+890	{0} không nằm trong thứ tự đọc.
+891	{0} là tài liệu đầu tiên trong thứ tự đọc.
+892	{0} là tài liệu cuối cùng trong thứ tự đọc.
+893	{0} không dùng {1}, thứ mà nội dung của {2} cần để hiển thị và hoạt động như cũ. Trước tiên hãy thêm vào đó.
+894	{0} phải giữ lại ít nhất một khối. Để di chuyển tất cả, hãy gộp hai tài liệu.
+895	Tiền tố {0} có nghĩa khác trong {1}, nên nội dung này không thể chuyển sang đó.
+896	{0} thuộc về phần chứa EPUB nên không thể đổi tên hoặc gỡ bỏ.
+897	{0} vẫn được tham chiếu {1} lần, chẳng hạn từ {2}. Trước tiên hãy thay đổi hoặc gỡ bỏ các tham chiếu đó.
+898	Các tệp của sách đã thay đổi trước khi thao tác được áp dụng. Hãy thử lại.
+899	{0} là tài liệu điều hướng, thành phần bắt buộc của sách EPUB 3.
+900	Tài liệu điều hướng không có phần nav toc chứa danh sách các mục.

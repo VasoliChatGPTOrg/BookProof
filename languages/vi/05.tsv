@@ -1,0 +1,300 @@
+1201	Phát hiện khi xác thực
+1202	Bản nháp chưa xác thực không có trong báo cáo
+1203	Không có phát hiện nào khi xác thực.
+1204	Xác thực lúc {0:u} · Phiên bản dự án đã kiểm tra: {1} · Xuất từ phiên bản {2}
+1205	Kết quả xác thực nội dung đã áp dụng đã cũ.
+1206	Lỗi: {0} · Cảnh báo: {1}
+1207	Báo cáo xác thực của BookProof
+1208	Xác thực EPUB
+1209	Chỉnh sửa cấu hình xác thực…
+1210	Mở vấn đề xác thực trước trong danh sách
+1211	Mở vấn đề xác thực tiếp theo trong danh sách
+1212	Danh sách không có vấn đề xác thực nào. Hãy chạy Xác thực hoặc chọn mức độ hay loại khác.
+1213	Danh sách không có phát hiện nào về trợ năng. Hãy chạy kiểm tra trợ năng hoặc thay đổi bộ lọc.
+1214	Liệt kê vấn đề xác thực ở mọi mức độ
+1215	Chỉ liệt kê lỗi xác thực
+1216	Chỉ liệt kê cảnh báo xác thực
+1217	Chỉ liệt kê gợi ý xác thực
+1218	Chạy EPUBCheck
+1219	Bản dựng này không kèm EPUBCheck. Kiểm tra nội bộ của BookProof không phải là EPUBCheck và không bao giờ báo cáo kết quả của nó; hãy chạy riêng EPUBCheck trước khi xuất bản.
+1220	Hủy lần xác thực đang chạy
+1221	Không có lần xác thực nào đang chạy.
+1222	Áp dụng định dạng nội tuyến đã sao chép
+1223	Đậm
+1224	Chủ đề sách
+1225	Xóa định dạng nội tuyến trực tiếp
+1226	Sao chép định dạng nội tuyến
+1227	Trước tiên hãy sao chép định dạng nội tuyến từ con trỏ hoặc vùng chọn văn bản.
+1228	Tạo kiểu có tên
+1229	Xóa kiểu
+1230	Chèn dấu cách không ngắt
+1231	Chèn gạch nối mềm tùy chọn
+1232	Nghiêng
+1233	Sửa đổi kiểu có tên
+1234	Đã chèn dấu cách không ngắt vào bản nháp.
+1235	Tối ưu hóa kiểu
+1236	Đổi hoa thường
+1237	Gạch ngang
+1238	Các loại gạch ngang…
+1239	chữ thường
+1240	Cặp dấu ngoặc kép…
+1241	Viết hoa đầu câu
+1242	Ký tự đặc biệt
+1243	Chỉ số dưới
+1244	Chỉ số trên
+1245	CHỮ HOA
+1246	Trước tiên hãy chọn một đoạn văn sửa được của bản hiệu đính.
+1247	Trước tiên hãy chọn văn bản cần định dạng.
+1248	Đã chèn gạch nối mềm tùy chọn vào bản nháp.
+1249	Gạch ngang chữ
+1250	Sửa lỗi trình bày chữ
+1251	Gạch chân
+1252	Cập nhật kiểu từ vùng chọn
+1253	Áp dụng kiểu: {0}
+1254	Áp dụng tối ưu hóa
+1255	Áp dụng thuộc tính: {0}
+1256	Áp dụng cho các đoạn đã chọn
+1257	Áp dụng nội dung sửa đã duyệt
+1258	Gắn các từ đã cấu hình với từ tiếp theo bằng dấu cách không ngắt
+1259	Trường để trống kế thừa từ sách. Các khai báo nội tuyến hiện có và quy tắc !important có thể ghi đè kiểu có tên.
+1260	Tên thiết kế
+1261	Đỏ rượu vang
+1262	Mực cổ điển
+1263	Rừng
+1264	Đơn sắc
+1265	Đại dương
+1266	Văn phòng
+1267	Sa thạch
+1268	Đá phiến
+1269	Sách hoặc bản nháp của sách đã thay đổi khi hộp thoại kiểu đang mở. Mở lại hộp thoại để xem các kiểu hiện tại.
+1270	Duyệt tìm chủ đề…
+1271	Thay đổi…
+1272	{0}   {1} ({2})
+1273	Đã áp dụng phông chữ cho văn bản đã chọn trong bản hiệu đính.
+1274	Không thể áp dụng phông chữ: {0}
+1275	Đã chèn ký tự
+1276	Kiểu ký tự
+1277	Chọn màu: {0}
+1278	Chọn họ phông chữ
+1279	Thu gọn bộ sưu tập
+1280	Đen
+1281	Xanh dương đậm
+1282	Xanh lục đậm
+1283	Đỏ đậm
+1284	Xám
+1285	Đã áp dụng định dạng nội tuyến đã sao chép cho văn bản nháp đã chọn.
+1286	Tạo một kiểu
+1287	Tạo thiết kế sách
+1288	Tạo kiểu từ vùng chọn
+1289	Gạch ngang dài
+1290	Gạch ngang ngắn
+1291	Gạch ngang số
+1292	Thanh ngang
+1293	Gạch nối
+1294	Gạch nối-trừ
+1295	Dấu trừ
+1296	Gạch nối không ngắt
+1297	Gạch nối mềm
+1298	Trang trí
+1299	Giảm {0}
+1300	Xóa {0}
+1301	Đã áp dụng định dạng trực tiếp cho các đoạn đã chọn.
+1302	Đã chọn {0} đoạn văn. Chỉ các thuộc tính được đánh dấu thay đổi. Thuộc tính không đánh dấu và các kiểu có tên dùng chung giữ giá trị hiện có. Nhập độ dài CSS kèm đơn vị khi cần.
+1303	Vùng chọn đoạn văn hoặc mã nguồn của nó đã thay đổi khi hộp thoại đang mở. Hãy mở lại định dạng đoạn văn cho vùng chọn hiện tại.
+1304	Nhân đôi {0}…
+1305	Gạch ngang dài (—)
+1306	Gạch ngang ngắn (–)
+1307	Ngoặc kép cong kiểu Anh
+1308	Các kiểu hiện có giữ thẻ ngữ nghĩa của chúng. Hãy tạo kiểu mới để chọn thẻ khác.
+1309	Họ phông chữ
+1310	Cỡ (em, pt, px, %)
+1311	Di chuột để xem trước · Nhấp để áp dụng
+1312	Ngoặc kép góc
+1313	Đề mục
+1314	Tô sáng
+1315	Xanh dương
+1316	Xanh lục
+1317	Không tô sáng
+1318	Hồng
+1319	Vàng
+1320	{0}\n\nID: {1}\nLớp: {2}
+1321	Tăng {0}
+1322	Đã xóa định dạng nội tuyến trực tiếp trong bản nháp đang hoạt động.
+1323	Đã sao chép định dạng nội tuyến. Chọn văn bản đích rồi chọn Áp dụng định dạng nội tuyến đã sao chép.
+1324	Đã cập nhật định dạng nội tuyến trong bản nháp dùng chung. Có thể hoàn tác; hãy áp dụng để đưa vào sách.
+1325	 · phần tử {0}
+1326	Nhập một điểm mã Unicode mà XHTML có thể lưu.
+1327	[vô hình]
+1328	Nối các dòng có vẻ bị OCR ngắt
+1329	Giữ thẻ hiện có
+1330	Thụt lề trái
+1331	Đã thay đổi giãn dòng của các đoạn đã chọn · Hoàn tác sẽ khôi phục
+1332	Đôi
+1333	Đơn
+1334	Ngoặc kép dưới/trên
+1335	Quản lý kiểu
+1336	Hỗn hợp
+1337	{0} — hỗn hợp: {1}
+1338	Sửa đổi {0}…
+1339	Sửa đổi kiểu
+1340	Đã xóa kiểu có tên không dùng đến. Có thể hoàn tác.
+1341	Đã cập nhật {0} từ vùng chọn. Định dạng cục bộ độc lập được giữ lại. Có thể hoàn tác.
+1342	 · không có lớp có tên
+1343	Chưa chọn đoạn văn nào.
+1344	Sách không có kiểu người dùng nào bị thừa.
+1345	Các từ cần gắn, phân cách bằng dấu phẩy
+1346	NFC · Ghép ký tự
+1347	NFD · Phân tách ký tự
+1348	Chuẩn hóa dấu phụ bị phân tách (NFC)
+1349	Bao gồm dấu cách không ngắt
+1350	Giữ dấu cách không ngắt
+1351	Các phép thế nguyên văn tùy chọn, mỗi dòng một phép: cũ => mới. Quy tắc chạy theo thứ tự và phân biệt chính xác chữ hoa thường. Việc chuẩn hóa dấu phụ không bao giờ tự đoán dấu bị thiếu.
+1352	Phép thế OCR nguyên văn
+1353	Sau
+1354	Đã tối ưu hóa kiểu cho {0} tệp. Có thể hoàn tác.
+1355	Trước
+1356	Dọn dẹp thận trọng
+1357	Hợp nhất định dạng được tạo
+1358	Toàn bộ EPUB
+1359	Xem trước việc dọn dẹp các kiểu được tạo trong phạm vi đã chọn. Kiểu của tác giả, ngữ nghĩa và văn bản được giữ nguyên. Trường hợp không chắc chắn được bỏ qua. Chế độ tái cấu trúc đề xuất các kiểu có tên và luôn hỏi bạn chấp thuận.
+1360	Chế độ tối ưu hóa
+1361	Đang chuẩn bị bản xem trước tối ưu hóa kiểu…
+1362	Xem lại chính xác các thay đổi mã nguồn được đề xuất. Hủy giữ nguyên bản hiệu đính. Áp dụng ghi tất cả trong một lần; Hoàn tác sẽ khôi phục bản hiệu đính trước đó.
+1363	Gợi ý tái cấu trúc
+1364	Chọn một mẫu đoạn văn lặp lại và chấp thuận tên kiểu mới cho mẫu đó. Bản xem trước hiển thị CSS dùng chung và chính xác các thay đổi XHTML. CSS đã nhập được giữ nguyên. Việc áp dụng tạo một giao dịch duy nhất có thể đảo lại.
+1365	Phạm vi
+1366	Tên cho kiểu được chấp thuận
+1367	Thuộc tính đã gỡ bỏ: {0} · Span đã gỡ bỏ: {1} · Span đã gộp: {2} · Quy tắc thừa đã gỡ bỏ: {3} · Mẫu đã hợp nhất: {4} · Đã bỏ qua: {5}
+1368	Các đoạn đã chọn giờ bắt đầu ở trang mới trong trình đọc phân trang; Hoàn tác sẽ gỡ bỏ ngắt trang.
+1369	Đã căn chỉnh các đoạn đã chọn bằng một lớp CSS dùng lại được · Hoàn tác sẽ khôi phục
+1370	Không thể áp dụng thay đổi đoạn văn: {0}
+1371	Đã áp dụng kiểu đoạn văn · CSS dùng lại được · Có thể hoàn tác
+1372	Kiểu đoạn văn
+1373	Thẻ đoạn văn
+1374	Đã đổi thẻ của các đoạn đã chọn · Hoàn tác sẽ khôi phục
+1375	Đang chuẩn bị bản xem trước nội dung sửa…
+1376	Xem trước nội dung sửa
+1377	Kế thừa từ {0}: {1}
+1378	Đặt trên chính phần tử này (thuộc tính style): {0}. Giá trị này ghi đè các kiểu của phần tử.
+1379	Đặt bởi {0} trong {1}, dòng {2}: {3}
+1380	{0} … {1}   {2}
+1381	Đã chèn dấu ngoặc kép.
+1382	Quy ước ngoặc kép
+1383	Ngoặc kép kiểu Anh
+1384	Ngoặc đơn kiểu Anh
+1385	Ngoặc kép góc
+1386	Dưới-trên (Trung Âu)
+1387	Dưới-trên (Serbia, Đức)
+1388	Ngoặc kép góc đảo
+1389	Ngoặc góc đơn
+1390	Ngoặc kép thẳng
+1391	Ngoặc đơn thẳng
+1392	Dùng quy ước của ngôn ngữ
+1393	Gỡ bỏ gạch nối tùy chọn
+1394	Gỡ bỏ gạch nối mềm tùy chọn
+1395	Gỡ bỏ
+1396	Đổi tên thiết kế
+1397	Thiết kế giữ nguyên danh tính, các kiểu và trạng thái áp dụng; bảng màu của sách không thay đổi.
+1398	Đổi tên thiết kế “{0}”
+1399	Đổi tên {0}
+1400	Đổi tên
+1401	Tên mới chỉ thay đổi cách BookProof hiển thị kiểu. Bộ chọn {0} và mọi tham chiếu đến kiểu trong sách không thay đổi.
+1402	Thay thế ngoặc kép thẳng
+1403	Thiết kế sách
+1404	Thiết kế sách
+1405	Tạo kiểu từ vùng chọn
+1406	Mặc định
+1407	Xuất thư viện kiểu
+1408	Nhập thư viện kiểu
+1409	Gộp các kiểu tương tự
+1410	Kiểu khác
+1411	Thiết kế sách khác
+1412	Đỏ
+1413	Gỡ bỏ kiểu không dùng
+1414	Thay thế kiểu
+1415	Thụt lề phải
+1416	Lưu thiết kế hiện tại làm chủ đề…
+1417	Lưu kiểu
+1418	Đã lưu kiểu: {0} · {1} · CSS dùng lại được
+1419	Chọn một đoạn văn trong Thiết kế hoặc đặt con trỏ Mã vào trong một đoạn văn.
+1420	Trước tiên hãy chọn một đoạn văn trong nguồn đang hoạt động.
+1421	{0} · đoạn {1}{2}{3}
+1422	{0} · đã chọn {1} đoạn văn
+1423	Văn bản đã chọn
+1424	[gạch nối mềm]
+1425	Khoảng cách sau
+1426	Khoảng cách trước
+1427	Đã tạo kiểu {0} với bộ chọn {1}; hãy áp dụng từ bộ sưu tập.
+1428	Kiểu này khai báo {0} thuộc tính. Kế thừa từ sách: {1}.
+1429	Kiểu mới {0} bắt đầu từ {1}. Đánh dấu các thuộc tính cục bộ mà kiểu cần định nghĩa; các đoạn đã chọn và các kiểu khác không thay đổi.
+1430	Biến thể của {0}
+1431	Nhập
+1432	Thêm
+1433	{0} — xung đột với {1}
+1434	Thêm dưới dạng bản sao
+1435	Mỗi định nghĩa được xác thực trước khi có gì thay đổi. Các định nghĩa xung đột mặc định được thêm thành bản sao với lớp mới, nên các kiểu hiện có được giữ; Thay thế giữ lớp hiện có và các tham chiếu đến lớp đó. Việc nhập là một bước hoàn tác.
+1436	Thay thế định nghĩa hiện có
+1437	Bỏ qua
+1438	Nơi dùng {0}
+1439	Lớp
+1440	Hiệu quả ở lần dùng đầu tiên
+1441	Sách không có lớp nào.
+1442	Tìm nơi dùng…
+1443	Đi đến lần dùng đầu
+1444	Mọi lớp của sách: đến từ đâu, những quy tắc nào nhắc đến, được dùng bao nhiêu lần và có tác dụng gì ở lần dùng đầu tiên.
+1445	Sửa đổi định nghĩa…
+1446	Không biểu định kiểu nào của sách định nghĩa lớp này.
+1447	Danh mục kiểu không có kiểu cho lớp này nên lớp được chỉnh sửa trong biểu định kiểu của nó.
+1448	Không phần tử nào mang lớp này nên không có hiệu quả để hiển thị.
+1449	Mở quy tắc
+1450	Đã mở {0} từ danh mục lớp.
+1451	{0} có lỗi hoặc đã thay đổi kể từ khi các lớp được đọc, nên không có gì được mở.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Đang đọc các lớp của sách…
+1454	{0} · lần dùng: {1} · tài liệu: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · bên trong {3}
+1457	Quy tắc nhắc đến lớp
+1458	Xuất
+1459	Các định nghĩa được đánh dấu được ghi cùng bộ chọn, đơn vị và giá trị CSS vào một thư viện có phiên bản mà sách khác có thể nhập. Sách không thay đổi.
+1460	Đã xuất {0} định nghĩa kiểu sang {1}.
+1461	Gộp
+1462	Các kiểu định nghĩa cùng thẻ với cùng thuộc tính được đánh dấu sẵn. Đề mục, trích dẫn và các vai trò khác vẫn riêng biệt trừ khi bạn đánh dấu chúng.
+1463	Các kiểu được gộp vào
+1464	{0} tham chiếu chuyển sang kiểu được giữ; {1} định nghĩa rời khỏi danh mục.
+1465	Kiểu được giữ
+1466	Tên
+1467	Chưa được dùng trong sách này.
+1468	CSS của sách
+1469	Kiểu dựng sẵn
+1470	Định dạng trực tiếp
+1471	Kiểu có tên
+1472	Chưa định nghĩa
+1473	{0} ¶
+1474	Xem trước kiểu
+1475	Đã đổi tên kiểu thành {0}; bộ chọn {1} không thay đổi.
+1476	Đã thay thế {0} tham chiếu đến {1} bằng {2}; Hoàn tác sẽ khôi phục.
+1477	Thay thế
+1478	Tài liệu hiện tại ({0})
+1479	Chỉ lớp của kiểu đã chọn thay đổi trên mỗi phần tử khớp. Các lớp khác, kiểu nội tuyến và ghi đè cục bộ được giữ, và việc thay thế là một bước hoàn tác.
+1480	Phần tử khớp
+1481	Được giữ: {0} · đoạn {1} · <{2}> {3} (kiểu thay thế cần thẻ khác)
+1482	Thay thế kiểu
+1483	{0} tham chiếu sẽ được thay thế; {1} được giữ.
+1484	Bằng kiểu
+1485	{0} (kiểu hiện tại dùng {1})
+1486	Cập nhật kiểu dùng chung {0} ({1}) từ {2} đoạn văn đã chọn. Kiểu này được {3} phần tử trong toàn bộ sách sử dụng. Chỉ các thuộc tính cục bộ được đánh dấu mới được đưa vào kiểu; trường hỗn hợp cần một giá trị cụ thể. Các ghi đè cục bộ độc lập vẫn còn. Hủy giữ nguyên sách.
+1487	Sách đã thay đổi khi cửa sổ sử dụng kiểu đang mở; hãy mở lại Sử dụng kiểu.
+1488	{0} được dùng cho {1} đoạn văn
+1489	Đếm mọi phần tử của sách đã áp dụng mang lớp của từng kiểu, kể cả nơi dùng nội tuyến và phần tử có nhiều lớp. Đoạn văn không có lớp kiểu sẽ dùng kiểu mặc định của thẻ.
+1490	Kiểu này không được dùng trong sách.
+1491	{0} — {1} lần dùng
+1492	Đã mở nơi dùng kiểu trong {0}, đoạn {1}.
+1493	{0} · đoạn {1} · <{2}> {3}
+1494	Được {0} phần tử trong sách này sử dụng; khi lưu, tất cả đều thay đổi.
+1495	Đã nhập {0} định nghĩa kiểu từ {1}; Hoàn tác sẽ gỡ bỏ chúng.
+1496	Đã gộp {0} kiểu vào {1}; {2} tham chiếu đã chuyển, và Hoàn tác sẽ khôi phục.
+1497	Phán đoán về sở thích\nKiểu có tên giữ cho sách của bạn nhất quán.
+1498	{0} → {1} · {2}
+1499	Thay đổi chỉ chạy sau Xem trước và Áp dụng. Chọn ngôn ngữ cho dấu ngoặc kép, việc gắn từ và quy tắc OCR; văn bản gắn thẻ ngôn ngữ khác được giữ nguyên. Văn bản không gắn nhãn dùng ngôn ngữ đã chọn. Tiếng Anh, Serbia, Đức và Pháp có quy ước ngoặc kép mặc định. Mã, tham chiếu và mã đánh dấu được bảo vệ.
+1500	Thẻ ngôn ngữ

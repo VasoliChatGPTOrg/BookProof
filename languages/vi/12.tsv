@@ -1,0 +1,300 @@
+3301	Chương trước
+3302	Đề mục trước
+3303	Màn hình trước
+3304	Chương
+3305	Màn hình gọn
+3306	Vẽ
+3307	Dòng chảy
+3308	Tô sáng
+3309	Lề
+3310	Điều hướng
+3311	Đọc
+3312	Duyệt
+3313	Trang nguồn
+3314	Đánh dấu văn bản
+3315	Gạch chân
+3316	Thu hẹp lề ghi chú
+3317	Mở rộng lề ghi chú
+3318	Mở một tài nguyên văn bản để thêm dấu trang.
+3319	Đây là chương đầu của sách.
+3320	Đây là chương cuối của sách.
+3321	Mở dạng xem đọc của một tài liệu trước.
+3322	Chọn một dấu trang.
+3323	Chọn một chú giải.
+3324	Chọn văn bản cần chú giải trước.
+3325	Không còn trang nguồn nào phía sau trong sách.
+3326	Không còn trang nguồn nào phía trước trong sách.
+3327	Sách này không có danh sách trang và không có mốc trang.
+3328	{0} trang có nhãn {1}
+3329	Trang nguồn {0} · {1} trên {2}
+3330	Các trang nguồn đã thay đổi; chọn lại trang.
+3331	Danh mục tham khảo
+3332	Đề mục
+3333	Chèn các tài liệu được trích dẫn và các tài liệu được thêm riêng, trình bày theo {0}, tại con trỏ trong {1} bằng một chỉnh sửa có thể hoàn tác.
+3334	{0} mục · {1} trích dẫn đã liên kết
+3335	{0} trích dẫn đã liên kết bị lược bỏ vì văn bản của chúng không còn trong thứ tự đọc (spine) của sách.
+3336	Mục
+3337	… và {0} mục nữa.
+3338	Chèn danh mục tham khảo
+3339	Đã chèn danh mục tham khảo gồm {0} mục vào bản nháp.
+3340	Tài liệu hoặc con trỏ đã thay đổi trong khi hộp thoại danh mục tham khảo đang mở, nên chưa chèn gì.
+3341	Chèn các tài liệu được trích dẫn và các tài liệu được thêm riêng, trình bày theo {0}, sau khối cuối của {1} bằng một thay đổi có thể hoàn tác.
+3342	Chèn các tài liệu được trích dẫn và các tài liệu được thêm riêng, trình bày theo {0}, trong một tài liệu mới sau {1} bằng một thay đổi có thể hoàn tác.
+3343	Đã chèn danh mục tham khảo gồm {0} mục vào {1}.
+3344	Cấp đề mục
+3345	Đề mục {0}
+3346	Vị trí
+3347	Tại con trỏ
+3348	Ở cuối sách
+3349	Trong tài liệu riêng
+3350	Các cài đặt này được lưu cùng dự án. Dùng Làm mới trích dẫn để áp dụng thay đổi cho danh mục tham khảo đã tạo và cập nhật các trích dẫn trong cùng một bước.
+3351	Thêm cả các tài liệu này khi không được trích dẫn
+3352	Liên kết một trích dẫn hoặc chọn tài liệu tham khảo trong Cài đặt danh mục tham khảo trước.
+3353	Đặt con trỏ trong một chương thuộc thứ tự đọc của sách, hoặc chọn vị trí khác trong Cài đặt danh mục tham khảo.
+3354	Định dạng trích dẫn: {0}. {1} Kiểu {2} của dự án quyết định điều này; chọn kiểu khác ở Kiểu trích dẫn để thay đổi.
+3355	Trích dẫn nằm trong cước chú.
+3356	Trích dẫn nằm trong văn bản.
+3357	{0} không định nghĩa danh mục tham khảo, nên không thể dùng Chèn danh mục tham khảo khi đây là kiểu của dự án.
+3358	Vị trí: {0}
+3359	Dùng cài đặt
+3360	Cài đặt danh mục tham khảo đã được lưu trong dự án. Sách không thay đổi cho đến khi Chèn danh mục tham khảo hoặc Làm mới dùng các cài đặt này.
+3361	Tìm kiểu
+3362	Kiểu trích dẫn
+3363	Không có kiểu nào phù hợp.
+3364	Nhập tệp CSL…
+3365	Không dùng được tệp kiểu: {0}
+3366	{0} (đã nhập)
+3367	{0} · kiểu của dự án
+3368	Ngôn ngữ trích dẫn
+3369	Mặc định của kiểu
+3370	Tiếng Anh (Hoa Kỳ)
+3371	Tiếng Serbia (Latinh)
+3372	Tiếng Serbia (Kirin)
+3373	{0} · {1} · cập nhật {2}
+3374	Kiểu có sẵn
+3375	Được nhập từ tệp trên máy và giữ trong dự án
+3376	tác giả-năm
+3377	tác giả
+3378	số
+3379	nhãn
+3380	ghi chú
+3381	không nêu định dạng trích dẫn
+3382	Kiểu có sẵn đã thay đổi kể từ khi dự án chọn nó (phiên bản đã lưu {0}). Dùng lại kiểu này sẽ lưu phiên bản hiện tại.
+3383	Bản xem trước kết xuất mọi phần của kiểu mà nó dùng.
+3384	Bản xem trước báo {0} điểm không được kết xuất:
+3385	Chọn một kiểu để xem trước trích dẫn và danh mục tham khảo.
+3386	Trích dẫn trong sách ({0} đầu tiên trên {1})
+3387	Sách chưa có trích dẫn đã liên kết; danh mục tham khảo hiện các tài liệu đầu tiên của thư viện.
+3388	Dự án không có tài liệu tham khảo nào để xem trước.
+3389	Kiểu này không định nghĩa danh mục tham khảo.
+3390	Không kết xuất được bản xem trước: {0}
+3391	Dùng kiểu
+3392	Kiểu trích dẫn của dự án bây giờ là {0}. Văn bản trích dẫn trong sách không thay đổi.
+3393	Kết xuất lại các trích dẫn do BookProof tạo và danh mục tham khảo đã tạo theo {0} ({1}), theo thứ tự đọc hiện tại của sách, để số, vị trí và hậu tố năm của chúng khớp với sách. Văn bản trích dẫn đã liên kết và các trích dẫn đã tạo mà bạn chỉnh sửa giữ nguyên như đã viết. Không có gì thay đổi cho đến khi bạn áp dụng việc làm mới, vốn là một chỉnh sửa có thể hoàn tác.
+3394	Thay đổi: {0}; tài liệu: {1}.
+3395	Các trích dẫn và danh mục tham khảo đã tạo đã khớp với kiểu của dự án và thứ tự đọc của sách.
+3396	Trích dẫn {0} · {1}#{2}
+3397	Mục danh mục tham khảo {0} · {1}#{2}
+3398	Ngôn ngữ danh mục tham khảo · {0}#{1}
+3399	Đề mục danh mục tham khảo · {0}#{1}
+3400	Số ghi chú của trích dẫn {0} · {1}#{2}
+3401	Trích dẫn {0} chuyển vào cước chú · {1}#{2}
+3402	Trích dẫn {0} chuyển từ cước chú vào văn bản · {1}#{2}
+3403	Trước: {0}
+3404	Sau: {0}
+3405	(không có)
+3406	Giữ như đã viết
+3407	Có thể làm mới mọi trích dẫn đã tạo và danh mục tham khảo.
+3408	Văn bản đã liên kết tại {0}#{1} giữ nguyên “{2}”; kiểu kết xuất “{3}”.
+3409	Trích dẫn đã tạo tại {0}#{1} đã được chỉnh sửa thành “{2}” và giữ nguyên; kiểu kết xuất “{3}”.
+3410	Trích dẫn đã tạo tại {0}#{1} nằm trong văn bản trích dẫn đã liên kết và giữ nguyên “{2}”; kiểu kết xuất “{3}”.
+3411	Kiểu không kết xuất văn bản nào cho {0}#{1}, nên chỗ này giữ như đã viết.
+3412	Danh mục tham khảo đã tạo tại {0}#{1} chứa nội dung khác ngoài các mục đã tạo và giữ như đã viết.
+3413	Danh mục tham khảo đã tạo tại {0}#{1} không bắt đầu bằng đề mục văn bản thuần, nên đề mục “{2}” của nó giữ như đã viết thay vì “{3}” đã lưu.
+3414	Cước chú của trích dẫn đã tạo tại {0}#{1} chứa nhiều hơn trích dẫn “{2}” và giữ như đã viết; kiểu kết xuất “{3}” trong văn bản.
+3415	Áp dụng làm mới
+3416	Trích dẫn và mục danh mục tham khảo đã làm mới: {0}; tài liệu: {1}.
+3417	Làm mới sẽ thay đổi Bản hiệu đính. Chọn một tài liệu của Bản hiệu đính; Bản gốc và PDF chỉ đọc.
+3418	Chức năng nhập thư viện tài liệu tham khảo có trong ứng dụng máy tính.
+3419	Thư viện trên máy
+3420	Thư viện dự án
+3421	Chọn đích
+3422	Đích nhập
+3423	Bản ghi: {0} · Sẽ nhập: {1} · Trùng lặp: {2} · Xung đột: {3} · Không hợp lệ: {4}. Chỉ nhập các bản ghi mới.
+3424	Tài liệu tham khảo đã nhập: {0}.
+3425	Thư viện trên máy đã thay đổi trong khi đang mở phần nhập. Bắt đầu nhập lại để xem các bản ghi hiện tại.
+3426	Không đọc được thư viện tài liệu tham khảo trên máy.
+3427	Nhập một thư viện tài liệu tham khảo vào dự án trước.
+3428	Đã liên kết “{0}” với {1} tài liệu tham khảo mà không thay đổi văn bản.
+3429	Tìm tài liệu tham khảo
+3430	Tài liệu tham khảo
+3431	Không có vị trí trích
+3432	Vị trí trích
+3433	Giá trị vị trí trích
+3434	Trang
+3435	Chương
+3436	Phần
+3437	Đoạn văn
+3438	Tập
+3439	Liên kết
+3440	Văn bản trích dẫn “{0}” trong {1}. Văn bản không bị viết lại.
+3441	ấn bản {0}
+3442	Dự án này không có trích dẫn nào đã liên kết.
+3443	Hủy liên kết
+3444	Trích dẫn tại vùng chọn
+3445	Trích dẫn trong tài liệu này
+3446	Mọi trích dẫn trong sách
+3447	Hủy liên kết
+3448	Chỉ gỡ bỏ liên kết đến các bản ghi trong thư viện. Văn bản trích dẫn, danh mục tham khảo, ghi chú, ID và bản ghi giữ nguyên.
+3449	{0} liên kết trích dẫn sẽ bị gỡ bỏ.
+3450	Đã gỡ bỏ {0} liên kết trích dẫn; văn bản không thay đổi.
+3451	Tài liệu được trích dẫn, theo thứ tự
+3452	Tiền tố
+3453	Hậu tố
+3454	Ẩn tác giả
+3455	Chuyển lên
+3456	Chuyển xuống
+3457	Gỡ bỏ
+3458	Thêm
+3459	Tại vùng chọn không có đúng một trích dẫn đã liên kết. Chọn trích dẫn đó, hoặc liên kết văn bản bằng Liên kết có sẵn.
+3460	Đã cập nhật “{0}” để trích dẫn {1} tài liệu tham khảo; văn bản không thay đổi.
+3461	Tại con trỏ trong {0}. Trích dẫn được kết xuất bằng ngôn ngữ “{1}” của văn bản tại đó.
+3462	Văn bản đã chọn: “{0}”
+3463	Văn bản đã chọn
+3464	Giữ lại và thêm trích dẫn tại con trỏ
+3465	Thay thế bằng trích dẫn
+3466	Thêm một tài liệu tham khảo để xem trích dẫn.
+3467	Chèn
+3468	Con trỏ, bản nháp hoặc thư viện đã thay đổi trong khi soạn trích dẫn. Chưa chèn gì; hãy thêm lại.
+3469	Vùng chọn, bản nháp hoặc thư viện đã thay đổi. Chọn lại trích dẫn để liên kết.
+3470	Đã chèn trích dẫn “{0}” vào {1}.
+3471	Các bản ghi trong thư viện riêng của dự án này. Không có gì được đọc từ thư viện trực tuyến. Nhấp đúp để đến nơi trích dẫn bản ghi.
+3472	Bản ghi: {0} · được trích dẫn: {1} · không được trích dẫn: {2} · trích dẫn: {3} · nơi không tìm thấy: {4}
+3473	Nguồn
+3474	Các nơi trích dẫn nguồn
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	văn bản trích dẫn không còn trong sách
+3479	không còn phân biệt được văn bản trích dẫn với văn bản giống hệt ở gần đó
+3480	văn bản trích dẫn đã bị thay đổi
+3481	Đến trích dẫn
+3482	Đã mở trích dẫn trong {0}.
+3483	Không xác định được vị trí trích dẫn trong văn bản hiện tại. Kiểm tra nguồn và các chỉnh sửa đang chờ.
+3484	Nguồn này không được trích dẫn trong bản hiệu đính.
+3485	Tìm trong các nguồn
+3486	Từ {0}, thư viện {1}
+3487	Trích dẫn: {0}
+3488	Không được trích dẫn
+3489	Đang đọc các nguồn của dự án…
+3490	Không có nguồn nào phù hợp.
+3491	Trích dẫn nguồn này…
+3492	Chỉnh sửa trích dẫn…
+3493	Gỡ bỏ liên kết giữa trích dẫn và nguồn của nó. Văn bản của sách giữ nguyên.
+3494	Danh mục tham khảo
+3495	Danh mục tham khảo đã tạo nằm trong {0}.
+3496	Sách không có danh mục tham khảo đã tạo.
+3497	Đến danh mục tham khảo
+3498	Đã mở danh mục tham khảo trong {0}.
+3499	Thu thập các dấu mốc tham chiếu từ lớp văn bản của bản quét, so sánh từng dấu mốc với trang quét, rồi xác minh hoặc sửa. Nhãn quan sát được và nhãn suy ra vẫn là chưa xác nhận cho đến khi bạn xác minh; bản quét chỉ được đọc.
+3500	Hệ tham chiếu
+3501	Định nghĩa một hệ cho bản quét trước: tên và tiền tố in trước các số (A, B), hoặc không có tiền tố nếu là số trang in của ấn bản.
+3502	Tên hệ
+3503	Tiền tố dấu mốc
+3504	Định nghĩa hệ
+3505	Nhập từ bản quét
+3506	Xác minh
+3507	Sửa nhãn
+3508	Thêm trên trang quét này
+3509	Nhãn
+3510	Hiện trong bản quét và văn bản
+3511	Tọa độ
+3512	Tọa độ đã chọn
+3513	{0} tọa độ: {1} quan sát được, {2} suy ra, {3} đã xác minh, {4} không rõ xuất xứ · {5} không chắc chắn · {6} chưa đặt
+3514	quan sát được
+3515	suy ra
+3516	đã xác minh
+3517	không rõ xuất xứ
+3518	Trang PDF {0}
+3519	trang in {0}
+3520	không đọc được trang in
+3521	không có trang quét
+3522	từ bản quét khác
+3523	đọc là “{0}”
+3524	cũng đọc là {0}
+3525	nhãn bị lặp
+3526	{0}: “{1}”
+3527	chưa đặt trong văn bản
+3528	mất vị trí trong văn bản
+3529	Đã nhập từ {0}: {1} được thêm, {2} đã có từ trước, {3} khớp với vị trí hiện có, {4} xung đột với chúng, {5} chưa đặt.
+3530	Không thể phân biệt nhãn của hệ này với các số thường trong bản quét; hãy thêm chúng trên trang quét tương ứng.
+3531	Bản quét không có lớp văn bản để đọc dấu mốc; hãy thêm nhãn trên trang quét tương ứng.
+3532	{0} đã được xác minh với bản quét.
+3533	{0} đã được sửa và xác minh.
+3534	{0} đã được thêm trên trang PDF {1}.
+3535	Đã định nghĩa hệ {0}.
+3536	“{0}” không phải nhãn của hệ này.
+3537	{0} được hiện trên trang PDF {1}.
+3538	Sách, bản quét hoặc các hệ tham chiếu đã thay đổi; không có gì được hiện.
+3539	Tìm một tham chiếu chuẩn như A51, B75, 514a hoặc A51–53 trong các hệ tham chiếu của dự án này. Vị trí trích chỉ lấy từ văn bản: việc dàn lại dòng, phông chữ, thu phóng, dạng xem đọc và cấu hình in không làm chúng thay đổi, và chúng không phải là mốc trang nguồn của sách hay số trang in được tạo. Sao chép đoạn trích đã chọn cùng vị trí trích, hoặc xuất một bản sao EPUB hiện các tham chiếu của một hệ.
+3540	Hệ
+3541	Tất cả các hệ
+3542	Vị trí trích
+3543	Tìm
+3544	Kết quả
+3545	Hiện trong văn bản
+3546	Đoạn trích
+3547	Sao chép đoạn trích
+3548	Hiện các tham chiếu tại con trỏ trên thanh trạng thái
+3549	Lựa chọn về thanh trạng thái không được giữ: dự án này chứa cài đặt xem tham chiếu từ một phiên bản BookProof mới hơn.
+3550	Hiện nhãn tham chiếu bên cạnh văn bản trong Mã và Thiết kế
+3551	Lựa chọn hiện nhãn bên cạnh văn bản không được giữ: dự án này chứa cài đặt xem tham chiếu từ một phiên bản BookProof mới hơn.
+3552	Ghi cả hệ này thành danh sách trang EPUB (chỉ khi là số trang của một ấn bản nguồn)
+3553	Xuất EPUB kèm tham chiếu…
+3554	Không có hệ tham chiếu đã chọn nào đọc được “{0}” thành nhãn hoặc khoảng.
+3555	{0} tìm thấy, {1} không rõ ràng, {2} chưa đủ, {3} chưa đặt, {4} thiếu.
+3556	{0} · {1} · tìm thấy tại “{2}” trong {3}
+3557	{0} · {1} · không rõ ràng: {2} tại “{3}” trong {4}
+3558	{0} · {1} · khoảng chưa đủ: {2} tại “{3}” trong {4}
+3559	{0} · {1} · đã biết, nhưng chưa đặt trong văn bản ({2})
+3560	{0} · {1} · không có tọa độ nào mang nhãn này
+3561	Tại vùng chọn: {0}
+3562	Không có tọa độ tham chiếu nào chứa vùng chọn.
+3563	Định nghĩa một hệ tham chiếu trong Tọa độ nguồn trước.
+3564	Sách hoặc các hệ tham chiếu của nó đã thay đổi trong khi đang mở phần vị trí trích. Mở lại phần này.
+3565	Đang hiện {0} trong {1}.
+3566	“{0}” ({1})
+3567	Chọn văn bản trong bản hiệu đính trước khi mở phần vị trí trích để trích văn bản đó cùng vị trí trích.
+3568	{0} bị lặp hoặc không chắc chắn trong hệ của nó; hãy kiểm tra trước khi trích dẫn.
+3569	Không có tọa độ nào của {0} chứa vùng chọn.
+3570	Không có hệ đã chọn nào có tọa độ chứa vùng chọn, nên không có vị trí trích để sao chép.
+3571	Đã sao chép {0}
+3572	Đã xuất một bản sao EPUB với {0} dấu mốc tham chiếu của {1}, trong đó {2} có trong danh sách trang. Dự án và bản hiệu đính không thay đổi.
+3573	{0} dấu mốc sách đã có được giữ lại và không ghi lại lần nữa.
+3574	{0} tọa độ không có vị trí trong văn bản bị lược bỏ; {1} nhãn bị lặp hoặc không chắc chắn không có ngữ nghĩa trang; {2} dấu mốc nằm ở đầu phần tử chứa chúng.
+3575	Sách đã có danh sách trang hoặc mốc trang và chúng được giữ lại; các tham chiếu chỉ là dấu mốc đọc được.
+3576	{0} là hệ chuẩn của tác phẩm chứ không phải số trang của một ấn bản, nên không ghi danh sách trang.
+3577	Sách không có tài liệu điều hướng, nên không ghi danh sách trang.
+3578	So sánh một tham chiếu chuẩn như 1094a1 hoặc A19 giữa bản hiệu đính, bản gốc và bản quét. Các nhãn giống nhau của cùng một hệ khớp trực tiếp; hệ khác chỉ được đối chiếu qua các tương ứng bạn đã xác nhận, không bao giờ qua văn bản tương tự. Các kết quả thiếu, lặp, không chắc chắn, một-nhiều và xung đột được liệt kê, không suy đoán. Hiện một kết quả khớp chỉ di chuyển ngăn của nguồn đó.
+3579	Nguồn cần so sánh
+3580	Bản quét
+3581	So sánh
+3582	Chọn ít nhất một nguồn để so sánh.
+3583	{0} chính xác, {1} không rõ ràng, {2} chưa đủ, {3} chưa đặt, {4} thiếu, {5} xung đột.
+3584	Một vị trí trích ứng với nhiều vị trí trong: {0}; hãy chọn nơi cần dùng.
+3585	“{0}” không phải vị trí trích của hệ đã chọn.
+3586	Đã ghi: {0} tương ứng với {1}. Hoàn tác sẽ gỡ bỏ tương ứng này.
+3587	Đã gỡ bỏ tương ứng {0} = {1}. Hoàn tác sẽ khôi phục nó.
+3588	{0} ({1})
+3589	cùng nhãn
+3590	tương ứng đã xác nhận: {0}
+3591	không nêu căn cứ
+3592	(bao quát nhiều hơn hoặc ít hơn vị trí trích được so sánh)
+3593	tại “{0}” trong {1}
+3594	trên các trang quét {0}–{1}
+3595	trên trang quét {0}
+3596	chính xác {0}
+3597	xung đột với vị trí trích được so sánh, tìm thấy {0}
+3598	không rõ ràng: {0} nơi, chưa chọn nơi nào
+3599	chưa đủ: một đầu của khoảng chưa được đặt
+3600	đã biết, nhưng chưa đặt trong nguồn này

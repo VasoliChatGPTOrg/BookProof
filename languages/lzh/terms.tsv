@@ -1,0 +1,298 @@
+Original	原本
+Revision	校本
+Draft	草稿
+Comparison	對校
+Changes	異文
+Correction	訂正
+Reviewed	已審
+Synchronization	偕行
+Code	底文
+Design	版式
+Split	並觀
+Workspace	書案
+Panels	諸屏
+Inspector	察屏
+Recovery versions	救存本
+Annotations	批註
+Highlight	抹色
+Bookmarks	書籤
+Ink	墨跡
+OCR	OCR
+Scan	影本
+Source coordinates	原書葉行
+Rules	條例
+Dry run	試行
+Accept	采
+Reject	駁
+Soft hyphen	隱連號
+Contents	目錄
+Index	通檢
+Manifest	清冊
+Reading order (spine)	讀次（spine）
+Page list	葉表
+Page marker	葉記
+Page break	分葉
+Metadata	書志
+Resources	書件
+Anchor	錨記
+Footnote	葉下注
+Endnote	卷末注
+Caption	題識
+Heading	標題
+Styles	體式
+Theme	裝潢
+Proofing	校讎
+Spelling	正字
+Grammar	文法
+Dictionary	字書
+Suggestion	建議
+Validation	核驗
+Findings	所見
+Problems	諸疵
+Citations	徵引
+Bibliography	徵引書目
+References	所引書
+Locator	引處
+Citation style	徵引體例
+edition	版次
+Print profile	印書規式
+Preflight	印前檢
+Imposition	排葉
+Signature 16	十六葉帖
+Bleed	溢邊
+Crop marks	裁記
+Gutter	書腦
+Creep per sheet	每紙遞移
+Running header	眉題
+Duplex	兩面印
+Booklet	小冊
+Hyphenation	斷字
+Minimum widow lines	葉首孤行至少
+Minimum orphan lines	葉末孤行至少
+PDF outline / bookmarks	PDF 綱目／書籤
+Transliteration	轉寫
+Accessibility	無礙
+Image without alternative text	圖無代文
+Text with too little contrast	文與底色不甚分明
+Language	語言
+Open	開
+Save	存
+Save as	另存
+Close	閉
+Cancel	罷
+Apply	施行
+OK	諾
+Yes	然
+No	否
+Insert	插入
+Delete	刪
+Remove	除
+Replace	易
+Edit	修
+Add	增
+Undo	撤
+Redo	再施
+Copy	鈔
+Cut	剪
+Paste	貼
+Find	尋
+Search	搜
+Filter	篩
+Select	選
+Choose	擇
+Show	示
+Hide	隱
+Move up	上移
+Move down	下移
+Rename	更名
+Discard	捨
+Restore	復
+Reset	歸初
+Refresh	重讀
+Update	更新
+Import	納入
+Export	輸出
+Preview	預覽
+Print	印
+Publish	刊行
+Run	行
+Stop	止
+Continue	續
+Retry	再試
+Browse	瀏覽
+New	新
+Duplicate	錄副
+Merge	合
+Undock	離
+Zoom	縮放
+Settings	設置
+Preferences	所好
+Options	擇項
+Default	常設
+Custom	自定
+Automatic	自行
+None	無
+All	全
+Current	今
+Previous	前
+Next	次
+First	首
+Last	末
+File	檔
+Folder	函
+Path	徑
+Document	篇
+Book	書
+Project	校事
+Edition	版本
+Chapter	章
+Section	節
+Page	葉
+Paragraph	段
+Sentence	句
+Word	詞
+Character	字
+Line	行
+Column	欄
+Row	列
+Cell	格
+Table	表
+List	條列
+Image	圖
+Cover	書衣
+Link	鉤連
+Target	所指
+Label	籤文
+Note	注
+Marker	記號
+Selection	所選
+Caret	筆位
+Range	起訖
+Block	文塊
+Element	元
+Attribute	屬
+Property	性
+Value	值
+Class	類
+Tag	標記
+Selector	擇符
+Style sheet	式表
+Source	底文
+Text	文
+Font	字體
+Size	大小
+Spacing	間隔
+Margin	邊白
+Indent	低格
+Alignment	對齊
+Colour	色
+Border	邊欄
+Layout	布置
+Panel	屏
+Tab	籤
+Window	窗
+Dialog	問窗
+Ribbon	令帶
+Toolbar	器欄
+Status bar	況欄
+Button	鈕
+Field	填處
+Shortcut	捷鍵
+Command	令
+View	觀
+Theme	裝潢
+Light	明
+Dark	暗
+High contrast	黑白分明
+Error	誤
+Warning	警
+Message	報
+Valid	合式
+Invalid	違式
+Unsaved	未存
+Saved	已存
+Applied	已施
+Pending	待施
+Missing	闕
+Empty	空
+Unknown	未詳
+Available	可用
+Unavailable	不可用
+Read only	唯讀
+Printer	印機
+Paper	紙
+Sheet	張
+Header	眉題
+Footer	腳題
+Outline	綱目
+Profile	規式
+Reader	讀者
+Editor	編者
+Author	撰者
+Title	題名
+Publisher	刊者
+Year	年
+Language	語言
+Library	書庫
+Collection	集
+Record	錄
+Item	條
+Identifier	識號
+API key	API 鑰
+Account	戶
+Password	密語
+Rule	條例
+Pattern	範
+Regular expression	範式
+Match	相合
+Replacement	易文
+History	歷錄
+Version	版
+Backup	副本
+Report	報單
+Result	所得
+Quotation marks	引號
+Dash	橫線
+Superscript	上小字
+Subscript	下小字
+Bold	粗體
+Italic	斜體
+Underline	下線
+! Register	文言。用之、其、者、也、而、於、以、所、未、勿、無、皆、則、若；勿用的、了、是、在、沒有、這、們、把、被、請、您、和、跟、從…到。「與」 joins nouns, 「若…則」 makes conditions, 「故」 gives the reason
+! Commands and buttons	The bare verb, one or two characters, object after it: 存, 開檔, 增篇, 除其式表. Never 請
+! Address	No pronoun for the reader. What to do is a bare verb or 宜, 可, 當; a prohibition is 勿; 「先…而後…」 for an order of steps
+! Quotation marks	「…」, inside them 『…』. File names, code, ids without marks where English has none
+! Punctuation	Full width ，。；：、？（）; a sentence ends with 。, a caption has none. Ellipsis is the single … of English. The separator · with its spaces, →, — and | stay as in English
+! Spaces	One space between a Han character and a Latin word or number: 開 EPUB 檔; none beside full-width punctuation. A placeholder of text or number inside a sentence has no space unless English symbols surround it
+! Numbers	Noun, colon, number: 草稿：{0}. In a position 第{0}行, 第{0}葉. A column of a text line is 字: 第{0}行第{1}字; caption 字位. No measure word depends on the number
+! Foreign words	EPUB, HTML, XHTML, CSS, XML, PDF, JSON, URL, Unicode stay as they are, followed directly by the Han noun: EPUB 書, CSS 之性
+! Not done / done	未 before the verb for what has not happened, 已 for what has: 未存, 已采, 未施. Failure: 不能…, 不得…, 弗克 not used
+! State on / off	On 啟, Off 止; to turn on or off 啟止
+! It cannot be undone / Undo reverses it	撤則復. "As one step": 一舉而施
+! The Original is never changed	原本終不改。
+! Committed	已定 (已定之校本); applied 已施
+! Content document	正文篇; Document inside the book 篇; Resource 書件; File on the disk 檔; Folder 函
+! Compare (workspace) / Edit (workspace) / Book (panel)	對校書案 / 修書書案 / 書屏
+! Source	The HTML text and the view Code are both 底文. A book taken as a side of the comparison is 本; a cited work is 所引書
+! Formatting / Typography	格式 / 排印
+! Inline / Direct formatting / Named style	行內 / 直施格式 / 具名體式
+! Heading level	級: 第{0}級標題
+! Definition / Declaration	界說 / 申明
+! Inherit / Override	承 / 掩 (overridden 見掩)
+! Book design	書裝; saved book theme 書之裝潢
+! Stage / Plan / Automation	階 / 計 / 自行 (自行之計)
+! Reference to a file or id	引; a broken link 斷連
+! ID	識號, also for Identifier
+! Byte / Pixel / Encoding / Code point	碼節 / 影點 / 字碼 / 碼位
+! Computer code / Script	機文 / 機令
+! Browser / Clipboard	覽網器 / 貼板
+! Click / Double-click / Drag / Press / Arrow keys	點 / 連點 / 曳 / 按 / 矢鍵
+! Scrolling	舒卷
+! Severity / Category / Status / Details	輕重 / 門類 / 情狀 / 詳目
+! Damaged / Repeated / Overlapping	殘損 / 重出 / 相疊
+! Snapshot / Stale / Audit	存照 / 已舊 / 稽核
+! Module / Handler / Capability	部 / 司 / 能
+! Top margin / Bottom margin	天頭 / 地腳
+! Script of a language	字: Cyrillic 基里爾字, Latin 拉丁字; Serbian 塞爾維亞語, English 英語, German 德語, French 法語
+! Online / Network / Server / Download	網上 / 網 / 網主 / 取
+! Cancelled / Failed / Finished	已罷 / 不成 / 已畢

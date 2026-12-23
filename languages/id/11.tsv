@@ -1,0 +1,300 @@
+3001	Proyek memuat entri arsip ganda: {0}
+3002	Proyek memuat jalur arsip yang tidak kanonis: {0}
+3003	Proyek melebihi batas ukuran setelah dekompresi.
+3004	Manifes proyek memuat bidang ganda: {0}
+3005	Manifes proyek tidak kompatibel atau salah bentuk di {0}. Proyek tidak dibuka atau diubah.
+3006	Pemetaan halaman proyek memuat jangkar kalibrasi null. Proyek tidak dibuka atau diubah.
+3007	Status tinjauan proyek hilang atau tidak valid (Options, Profile, Mapping, atau Reviewed). Proyek tidak dibuka atau diubah.
+3008	Profil validasi proyek tidak valid: {0} Proyek tidak dibuka atau diubah.
+3009	Versi proyek hilang atau tidak valid. BookProof mendukung proyek versi 1 dan 2.
+3010	Proyek versi {0} tidak didukung. BookProof ini mendukung versi 1 dan 2. Buka dengan versi BookProof yang kompatibel; file dan ruang kerja saat ini tidak berubah.
+3011	Sumber berubah setelah pratinjau. Buka pratinjau baru sebelum menerapkan pengeditan.
+3012	Teks asli hanya baca.
+3013	Manifes proyek harus berupa objek JSON.
+3014	Revisi berubah saat draf diterapkan; coba lagi dengan buku saat ini.
+3015	Revisi harus berupa EPUB.
+3016	Sesi berubah saat riwayat dipulihkan. Pekerjaan Anda saat ini dipertahankan.
+3017	Pengaturan penempatan panel tidak didukung; nilai default alat yang aman dipulihkan. Simpan salinan kompatibilitas.
+3018	Tata letak ruang kerja yang tersimpan tidak didukung; nilai default yang aman dipulihkan untuk tata letak itu.
+3019	Versi pengaturan ruang kerja tidak didukung; tampilan default dipulihkan.
+3020	Pengaturan ruang kerja tidak dapat dipulihkan sepenuhnya. Simpan salinan kompatibilitas dengan nama file lain; proyek asli harus tetap tidak berubah.
+3021	Aktifkan koreksi otomatis untuk kata yang diketik
+3022	Koreksi juga sebelum tanda baca yang diketik
+3023	Masukkan satu aturan per baris dengan bahasa, kata sumber, dan pengganti yang dipisahkan tab.
+3024	Pengaturan ini berlaku untuk proyek ini dan daftar pengganti eksplisitnya.
+3025	Pertahankan huruf kapital saat mencocokkan kata
+3026	Diagnostik OCR bawaan
+3027	Penyedia tata bahasa tidak tersedia untuk {0}.
+3028	Tinjau setiap saran dalam konteksnya sebelum mengedit nama atau istilah yang tidak dikenal.
+3029	Tidak ditemukan kata dengan aksara campuran.
+3030	Tidak ditemukan kandidat OCR dalam cakupan ini.
+3031	Tidak ada pengabaian pemeriksaan bahasa yang tersimpan atau sementara.
+3032	{0} · {1} · {2} · {3}
+3033	Tinjau kemungkinan kesalahan OCR ini dalam konteks sumbernya.
+3034	Aktifkan penyedia OCR di opsi pemeriksaan bahasa untuk menjalankan pemeriksaan OCR.
+3035	Kemungkinan hentian baris OCR
+3036	Kemungkinan huruf mirip dari aksara lain
+3037	Kemungkinan teks ganda
+3038	Pemeriksaan yang disertakan saat menjalankan pemeriksaan bahasa
+3039	Cakupan pemeriksaan default
+3040	Kamus ini sudah memuat istilah itu untuk bahasa yang dipilih.
+3041	Entri yang akan diekspor: {0}.
+3042	Kamus ini tidak memiliki entri untuk diekspor.
+3043	Duplikat dalam file: {0}. Entri yang sudah ada: {1}. Entri baru: {2}.
+3044	Bahasa {0} · {1} · {2} entri
+3045	Entri baru
+3046	Hapus entri
+3047	Cakupan kamus
+3048	Istilah
+3049	Simpan entri
+3050	Pilih pengabaian untuk menemukan sumbernya atau menghapusnya.
+3051	{0} · Entri proyek: {1} · Entri pribadi: {2}
+3052	Pilih tag bahasa yang disertakan dalam pemeriksaan bahasa otomatis untuk proyek ini.
+3053	Ligatur presentasi
+3054	Penyedia OCR
+3055	Ejaan dan tata bahasa dilewati jika penyedianya tidak tersedia.
+3056	Kamus penyedia hanya baca.
+3057	Dinonaktifkan
+3058	{0} · {1}\n{2} → {3}
+3059	Semua bahasa
+3060	Pilih aturan diagnostik yang dijalankan untuk semua bahasa atau bahasa tertentu dalam proyek ini.
+3061	{0} kandidat diagnostik.
+3062	Memeriksa cakupan yang dipilih
+3063	Preferensi ini disimpan bersama proyek.
+3064	Hapus semua pengabaian
+3065	Hapus pengabaian terpilih
+3066	Kemungkinan bagian berulang ({0})
+3067	Tutup temuan
+3068	{0} · Offset pertama {1} · Offset pengulangan {2}
+3069	Buka kemunculan pertama
+3070	Buka bagian yang berulang
+3071	Tidak ada lagi temuan duplikat
+3072	Opsi koreksi otomatis
+3073	Daftar pengganti koreksi otomatis
+3074	Periksa
+3075	Bersihkan ligatur dalam cakupan
+3076	Tata bahasa
+3077	Kelola kamus
+3078	Kelola daftar pengabaian
+3079	Kelola bahasa
+3080	Alfabet campuran
+3081	Pemeriksaan OCR
+3082	Kesalahan OCR
+3083	Kamus pribadi
+3084	Kamus proyek
+3085	Opsi pemeriksaan bahasa
+3086	Aturan pemeriksaan bahasa
+3087	Teks berulang
+3088	Ganti semua temuan yang cocok
+3089	Ejaan
+3090	{0} · Aksara {1} · Saran {2} · Offset sumber {3}
+3091	Tidak ada pengganti yang meyakinkan
+3092	Tidak ada kamus ejaan untuk {0}. Tempatkan file .bookproofdict untuk bahasa itu di {1}.
+3093	Kamus
+3094	Tipografi
+3095	Saring temuan
+3096	Hanya menampilkan temuan yang teks, bukti, file, atau sarannya memuat teks ini; sebelumnya dan berikutnya mengikuti daftar yang disaring.
+3097	Temuan ini tidak memiliki pengganti otomatis.
+3098	{0} ({1})
+3099	{0} · karakter {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Bahasa {2}\n{3}\nSaran: {4}
+3103	baris {0}, kolom {1}
+3104	{0} · pemeriksaan bahasa satu buku berdasarkan kamus dan aturan; buku rujukan tidak diperlukan.
+3105	Jalankan Periksa untuk mengisi masalah bahasa pada revisi saat ini.
+3106	Diterima
+3107	Diabaikan
+3108	Saran
+3109	Pilih pengganti yang akan diterapkan pada temuan terpilih dan temuan yang cocok dengannya.
+3110	Tidak ada saran bahasa yang dipilih
+3111	Panel masalah bahasa
+3112	Belum selesai
+3113	Kamus pribadi berubah. Buka lagi sebelum menyimpan pengeditan.
+3114	Masalah
+3115	Penggantian yang diterapkan: {0}.
+3116	Terima semua saran yang tercantum
+3117	Ganti dengan saran bahasa
+3118	Konteks sumber
+3119	Teks terpilih
+3120	Daftar pengganti yang diimpor harus berformat UTF-8.
+3121	Hapus semua pengabaian pemeriksaan bahasa yang tercantum?
+3122	Hapus pengabaian pemeriksaan bahasa ini? {0}
+3123	Lokasi sumber saat ini untuk pengabaian ini tidak dapat ditemukan.
+3124	Kamus diekspor ke {0}.
+3125	Entri kamus yang diimpor: {0}.
+3126	Istilah ditambahkan ke kamus.
+3127	Temuan yang dihapus dapat muncul lagi pada pemeriksaan berikutnya.
+3128	{0} · {1} · {2} · {3}
+3129	Sesi · {0} · {1} di {2}
+3130	Koreksi kata yang diketik
+3131	Pilih tujuan yang berakhiran .bookproofdict.
+3132	Kesesuaian subjek dan verba dalam “{0}”. Verba yang disarankan: “{1}”.
+3133	Pilih file kamus BookProof yang didukung.
+3134	Pilih tujuan kamus yang berbeda dari proyek dan file masukannya.
+3135	File kamus kosong atau melebihi batas ukuran.
+3136	{0} → {1}
+3137	Pilih satu istilah dalam satu bahasa.
+3138	“{0}” tidak ada dalam kamus ejaan yang terpasang.
+3139	Spasi ganda
+3140	{0}: “{1}” → “{2}”
+3141	Spasi tak terpisah sebelum tanda baca hilang
+3142	Spasi sebelum tanda baca
+3143	Tidak ada temuan bahasa yang cocok dengan filter ini.
+3144	Kemunculan ini diabaikan untuk sesi ini.
+3145	Abaikan temuan yang cocok untuk “{0}” dalam {1} di {2}?
+3146	Aturan pengabaian disimpan ke proyek ini.
+3147	Pemeriksaan langsung atas sumber yang berubah
+3148	Kecualikan rentang ini dari pemeriksaan
+3149	Rentang ini dikecualikan dari pemeriksaan bahasa dalam proyek ini.
+3150	Rentang ini kembali mengikuti pemeriksaan bahasa yang diwarisi.
+3151	Pulihkan pemeriksaan bahasa yang diwarisi
+3152	Kecualikan pilihan dari pemeriksaan bahasa
+3153	Pemeriksaan langsung dijeda karena draf tidak valid.
+3154	Menunggu teks revisi yang valid untuk diperiksa.
+3155	Temuan ini sudah diterima atau diabaikan.
+3156	Teks asli dan PDF hanya baca. Buka temuan di revisi untuk mengoreksi atau mengabaikannya.
+3157	Abaikan semua
+3158	Abaikan sekali
+3159	Pilih temuan bahasa dahulu.
+3160	Pemeriksaan langsung
+3161	Masalah sebelumnya
+3162	Masalah berikutnya
+3163	Pemeriksaan tipografi
+3164	Telusuri masalah bahasa
+3165	Daftar isi
+3166	Sampul
+3167	Penulis
+3168	Draf
+3169	Pengidentifikasi
+3170	Revisi
+3171	Judul
+3172	draf tidak valid: {0}; perbaiki atau buang
+3173	tercantum dalam dokumen navigasi
+3174	hilang
+3175	setiap perubahan telah diterapkan
+3176	draf yang diubah: {0}; ekspor akan menerapkannya
+3177	hasil ini menggambarkan revisi yang telah diterapkan, bukan draf yang diubah: {0}
+3178	kesalahan yang menghalangi ekspor: {0}
+3179	terkini, tanpa kesalahan atau peringatan
+3180	kesalahan: {0}; profil mengizinkan ekspor
+3181	gagal: {0}
+3182	belum dijalankan
+3183	usang; jalankan lagi
+3184	terkini, peringatan: {0}
+3185	Perlu perhatian
+3186	Menghalangi ekspor
+3187	Siap
+3188	Ekspor dapat dilakukan. Item yang perlu diperhatikan: {0}.
+3189	Ekspor terhalang. Item yang menghalangi: {0}.
+3190	Pemeriksaan penerbitan
+3191	Kesiapan penerbitan
+3192	Yang dimiliki revisi dan yang masih diperlukan untuk ekspornya. Item yang menghalangi menghentikan ekspor EPUB; item lain perlu dilihat sebelum menerbitkan. Tidak ada yang diubah di sini.
+3193	Terbitan siap diekspor.
+3194	{0} · {1}: {2}
+3195	Selesaikan yang terpilih
+3196	Panel terbitan
+3197	{0} · {1} · {2} bab. Ditampilkan dari revisi yang telah diterapkan; {3} draf tertunda. {4}
+3198	Kesiapan penerbitan: {0}
+3199	Terbitan
+3200	Penerbitan
+3201	Pemeriksaan pracetak
+3202	EPUBCheck
+3203	Cetak / PDF
+3204	Ekspor
+3205	Warna
+3206	Biru
+3207	Hijau
+3208	Merah muda
+3209	Kuning
+3210	Teks beranotasi: “{0}”
+3211	Catatan
+3212	Nama bookmark
+3213	Keluar dari layar bersih
+3214	Alat baca
+3215	Buka halaman sumber
+3216	Masukkan warna sebagai #RRGGBB dan lebar dari {0} sampai {1}.
+3217	Warna dan lebar tidak dapat disimpan.
+3218	Tinta kuning tua
+3219	Tinta biru
+3220	Warna sebagai #RRGGBB
+3221	Tinta hijau
+3222	Tinta merah
+3223	Alat
+3224	Tinta ({0})
+3225	Spidol
+3226	gambar
+3227	Tinta pada “{0}” dibuka.
+3228	Pena
+3229	Pensil
+3230	Tinta pada “{0}” dihapus; Urungkan mengembalikannya.
+3231	Teks di bawah tinta
+3232	Pengaturan pena dan spidol
+3233	Lebar garis
+3234	Ganti nama bookmark
+3235	Bookmark tetap di tempatnya di {0}. Nama kosong mengembalikan teks yang ditandai.
+3236	Tambah catatan
+3237	Tinta
+3238	Label halaman
+3239	Halaman sumber
+3240	Buku tidak memiliki daftar halaman; halaman diambil dari penanda halamannya.
+3241	Halaman diambil dari daftar halaman buku.
+3242	{0} entri daftar halaman tidak mengarah ke mana pun dan tidak dicantumkan.
+3243	Saring bookmark
+3244	Bookmark
+3245	“{0}” diberi anotasi; buku tidak berubah.
+3246	Teks beranotasi muncul beberapa kali; kemunculan terdekat dipilih.
+3247	Anotasi pada “{0}” diperbarui.
+3248	Cari anotasi
+3249	Anotasi pada “{0}” dibuka.
+3250	Anotasi pada “{0}” dihapus.
+3251	Teks beranotasi “{0}” tidak ada lagi di {1}.
+3252	Bookmark ditambahkan: {0}
+3253	beberapa kecocokan
+3254	Beberapa tempat di {1} cocok dengan “{0}”; yang terdekat dipilih dan bookmark tidak berubah.
+3255	{0}, dari {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	teks hilang
+3259	dipindahkan
+3260	Bookmark dihapus: {0}
+3261	Nama bookmark diganti: {0}
+3262	Teks yang ditandai “{0}” tidak ada lagi di {1}.
+3263	{0}%
+3264	Kemajuan membaca: {0}% dari buku · {1}
+3265	Kemajuan membaca: buka dokumen dalam urutan baca
+3266	Tambah bookmark
+3267	Anotasi
+3268	Edit anotasi
+3269	Buka anotasi
+3270	Buka bookmark
+3271	Hapus anotasi
+3272	Hapus bookmark
+3273	Tampilkan anotasi
+3274	Ruang kerja ditampilkan kembali.
+3275	Layar bersih: gerakkan penunjuk ke tepi atas untuk menampilkan pita; Escape memulihkan ruang kerja.
+3276	Catatan di kedua margin
+3277	Catatan di margin kiri
+3278	Tanpa margin catatan
+3279	Catatan di margin kanan
+3280	Margin catatan
+3281	Lebar margin catatan
+3282	Kolom
+3283	Kolom otomatis
+3284	{0} kolom
+3285	Satu kolom
+3286	Pisahkan kolom pada halaman sumber
+3287	Pilih beberapa kolom atau kolom otomatis dahulu.
+3288	Mundur di daftar isi
+3289	Maju di daftar isi
+3290	Hapus goresan tinta
+3291	Gambar dengan spidol
+3292	Gambar dengan pena
+3293	Gambar dengan pensil
+3294	Halaman sumber berikutnya
+3295	Halaman sumber sebelumnya
+3296	Awal buku
+3297	Akhir buku
+3298	Bab berikutnya
+3299	Judul berikutnya
+3300	Layar berikutnya

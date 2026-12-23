@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	{0} baris berubah lainnya tidak ditampilkan.
+5	Gunakan di tahap
+6	Diterima · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Ditolak · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}. {4} efektif sebelumnya: {5}; sesudahnya: {6}.
+9	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}. {4} efektif sebelumnya: {5}; sesudahnya: {6}. Deklarasi lembar gaya yang ditandai important mengalahkan deklarasi baru.
+10	{0} ({1})
+11	Operasi gaya
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Perubahan yang diusulkan: {0}. Elemen yang dipilih: {1}. Dokumen yang berubah: {2}. Perubahan yang dikalahkan lembar gaya: {3}.
+15	Aturan dijalankan sesuai urutan daftar. Setiap aturan mengubah atribut style pada elemen yang dipilih selektornya dalam dokumen isi revisi; tidak ada lembar gaya yang diedit dan tidak ada yang dimuat atau dijalankan. Simulasi tidak mengubah apa pun; Terapkan menulis perubahan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
+16	Profil validasi yang aktif tidak mengizinkan gaya sebaris sehingga Terapkan akan ditolak; izinkan dahulu di profil validasi.
+17	atribut style
+18	tidak dideklarasikan
+19	Diterima · {0}. {1} · {2} · {3}: {4} → {5}
+20	Tidak dapat diterima · {0}. {1} · {2} · {3}: tautan di {5} mengarah ke “{4}”
+21	Ditolak · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operasi
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor atau XPath
+25	Perubahan yang diusulkan: {0}. Elemen yang dipilih: {1}. Dokumen yang berubah: {2}. Perubahan yang akan merusak tautan: {3}.
+26	Aturan dijalankan sesuai urutan daftar. Setiap aturan memilih elemen dalam body dokumen isi revisi, dengan selektor CSS atau ekspresi XPath yang diawali garis miring (nama elemen memakai awalan h:), lalu mengganti nama, membungkus, membuka bungkus, atau menghapus elemen itu, atau mengubah satu atribut. Selektor membaca dokumen sebagaimana adanya sebelum aturan apa pun dijalankan. Skrip, penangan peristiwa, konten tertanam, dan referensi jarak jauh ditolak, dan perubahan yang akan merusak tautan tidak dapat diterima. Simulasi tidak mengubah apa pun; Terapkan menulis perubahan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
+27	(dihapus)
+28	Tujuan
+29	Pindahkan elemen yang dipilih selektor sumber ke sebelum, sesudah, atau ke dalam satu elemen yang dipilih selektor tujuan di dokumen yang sama. Selektor CSS atau ekspresi XPath yang diawali / atau ( dapat dipakai. Simulasi tidak mengubah apa pun; ID ikut berpindah bersama elemennya sehingga tautan tetap berfungsi.
+30	{0}: {1} tidak dapat dipindahkan: {2}
+31	{0}: {1} → {2}; ID yang berpindah: {3}
+32	Baris asal dan baris penyisipan pemindahan
+33	tidak ada
+34	Jalankan Pratinjau untuk melihat apa yang akan dipindahkan.
+35	Selektor elemen yang akan dipindahkan tidak memilih apa pun di dalam buku.
+36	Posisi
+37	Setelah tujuan
+38	Sebelum tujuan
+39	Di awal tujuan
+40	Di akhir tujuan
+41	Rencana pemindahan
+42	{0} elemen berpindah di {1} dokumen.
+43	tujuan memilih lebih dari satu elemen
+44	tujuan berada di dalam elemen yang dipindahkan
+45	tujuan tidak ada di dokumen ini
+46	tujuan tidak mengizinkan elemen ini di tempat itu
+47	Sebuah dokumen menolak pemindahan; tidak ada yang dapat ditulis.
+48	Elemen yang akan dipindahkan
+49	Terima
+50	Terima semua
+51	Diterima: {0} dari {1}.
+52	Terapkan perubahan yang diterima
+53	Diterima · {0}. {1} · {2}: “{3}” → “{4}”
+54	Ditolak · {0}. {1} · {2}: “{3}” → “{4}”
+55	diterima
+56	ditolak
+57	Perubahan yang diusulkan
+58	Sumber dengan perubahan yang diterima
+59	Sumber sebelumnya
+60	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}.
+61	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}. Perubahan ini membaca teks yang ditulis oleh perubahan {4}, sehingga hanya diterima bersama perubahan itu dan ditampilkan di tempat teks semulanya.
+62	Pilih perubahan untuk membandingkan sumbernya sebelum dan sesudah.
+63	Sumber apa adanya
+64	Simulasi
+65	{0} {1}
+66	Simulasi ditolak: {0}
+67	Jalankan simulasi untuk mendaftar perubahan yang akan dibuat oleh aturan. Tidak ada yang berubah sampai Anda menerapkannya.
+68	Menjalankan aturan pada salinan revisi…
+69	Hanya “{0}” yang dijalankan; Terapkan hanya menulis perubahannya yang diterima.
+70	Simulasikan aturan terpilih
+71	Aturan berubah setelah simulasi. Jalankan lagi untuk mendaftar perubahan dari aturan ini.
+72	Perubahan yang diusulkan: {0}. Kecocokan: {1}. Dokumen yang berubah: {2}. Kecocokan kosong yang dilewati: {3}.
+73	↵
+74	Tolak
+75	Tolak semua
+76	Tambah aturan
+77	Aturan {0}
+78	Dokumen yang dibaca aturan
+79	Aturan aktif
+80	Pencocokan
+81	Aturan
+82	Teks literal
+83	Cocokkan kapitalisasi
+84	Pindah ke bawah
+85	Pindah ke atas
+86	Nama
+87	Belum ada aturan. Tambahkan aturan untuk memulai.
+88	Temukan
+89	Ekspresi reguler
+90	Hapus aturan
+91	Ganti dengan
+92	{0}. {1}
+93	{0} · perubahan: {1}, kecocokan: {2}
+94	{0} (nonaktif)
+95	{0} (tidak dapat dijalankan)
+96	Cakupan
+97	Semua dokumen isi
+98	Dokumen yang dipilih
+99	Hanya kata utuh
+100	Ekspor aturan
+101	{0} aturan diekspor ke {1}.
+102	Aturan dijalankan sesuai urutan daftar pada teks dokumen isi revisi, tidak pernah pada markupnya. Simulasi tidak mengubah apa pun; Terapkan menulis perubahan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
+103	Impor aturan
+104	{0} aturan diimpor dari {1}; jalankan simulasi lagi.
+105	Aturan tidak diekspor: {0}
+106	Aturan tidak diimpor: {0}
+107	⇥
+108	{0}. Bukti: {1}
+109	{0} · {1}
+110	keyakinan tinggi
+111	keyakinan rendah
+112	keyakinan sedang
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Mengusulkan perbaikan teks OCR di semua dokumen isi revisi. Setiap aturan nonaktif sampai Anda mengaktifkannya, dan aturan hanya mengusulkan perubahan jika didukung bukti. Catatan, tautan, dan penanda kosong yang bermakna dipertahankan. Pratinjau membaca salinan revisi dan drafnya yang valid. Tinjau setiap usulan beserta buktinya, lalu terapkan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
+119	Ejaan ASCII (ada yang hilang)
+120	Menulis huruf berdiakritik dalam ASCII, misalnya đ menjadi dj dan ß menjadi ss. Setiap perubahan menghilangkan informasi dan disertai peringatan; kata tanpa ejaan ASCII, misalnya kata Kiril, dibiarkan apa adanya.
+121	{0} ⚠
+122	Kiril Serbia ke Latin
+123	Menormalkan teks penulis di semua dokumen isi revisi, tidak pernah markup, atribut, komentar, kode, atau alamatnya. Pratinjau membaca salinan revisi dan drafnya yang valid; tinjau setiap perubahan dan terapkan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
+124	Normalisasi
+125	Latin Serbia ke Kiril
+126	Perubahan ini mengikuti aturan yang terdokumentasi tanpa keraguan.
+127	Menulis setiap tanda kutip, elipsis, dan tanda pisah dalam ASCII, untuk sistem yang tidak menerima selain itu.
+128	Tanda baca polos
+129	Mengonversi kata utuh dari teks yang berbahasa Serbia. Teks dalam bahasa lain, kata asing, angka Romawi, kode, dan alamat tetap apa adanya; lj, nj, atau dž yang ambigu atau yang mungkin angka Romawi dikonversi dengan peringatan.
+130	Menulis tanda kutip, apostrof, tanda pisah, dan elipsis sesuai kebiasaan bahasa setiap teks: „…“ dalam bahasa Serbia, “…” dalam bahasa Inggris. Teks tanpa bahasa mengikuti bahasa buku; tanda tanpa pasangan dibiarkan apa adanya.
+131	Tanda baca tipografis
+132	Konversi juga teks yang tidak menyatakan bahasa
+133	Perubahan {0} ({1}) di {2} berstatus {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Dibiarkan apa adanya
+137	Pratinjau
+138	Jalankan pratinjau untuk mendaftar perubahan. Tidak ada yang berubah sampai Anda menerapkan yang diterima.
+139	Membaca salinan revisi…
+140	Opsi berubah setelah pratinjau. Jalankan pratinjau lagi untuk mendaftar perubahan dari opsi ini.
+141	Perubahan yang diusulkan: {0}. Dokumen yang berubah: {1}. Tempat yang dibiarkan apa adanya: {2}.
+142	Simpan pengaturan
+143	tanpa hentian
+144	hentian halaman sebelumnya
+145	dimulai di halaman kanan
+146	dimulai di halaman kiri
+147	 /
+148	Kecocokan {0}: {1} di {2}, baris {3}, kolom {4}, elemen <{5}>, jangkar #{6}. Sumber ditampilkan apa adanya; buku tidak diubah.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Jalankan pratinjau untuk melihat apa yang cocok dengan pengaturan. Pratinjau tidak mengubah apa pun.
+151	Pengaturan berubah setelah pratinjau. Jalankan pratinjau lagi untuk melihat apa yang cocok dengan pengaturan ini.
+152	Menampilkan pratinjau tempat hasil cetak menemukan awal bab, hentian halaman, awal bacaan, gambar pertama, dan entri daftar isi di setiap dokumen spine revisi. Pratinjau membaca salinan revisi dan drafnya yang valid serta mendaftar setiap kecocokan dengan dokumen, baris, kolom, dan elemennya. Tidak ada yang berubah di dalam buku: Simpan pengaturan menyimpan pengaturan ini di profil cetak sebagai satu langkah yang dapat dibatalkan dengan Urungkan di inspektur. Teks asli tidak pernah diubah.
+153	Deteksi struktur
+154	Awal bab ({0})
+155	Tingkat daftar isi {0}
+156	Aturan hentian ({0})
+157	Gambar pertama, tidak ikut dicetak: {0}
+158	Bacaan dimulai di sini
+159	garis di atas, {0}
+160	Awal bab: {0}. Hentian halaman: {1}. Entri daftar isi per tingkat: {2}. Dokumen yang tidak terbaca: {3}.
+161	Dokumen yang tidak terbaca
+162	Tambah tahap CSS
+163	Tambah tahap HTML
+164	Tambah tahap pemindahan
+165	Tambah tahap teks
+166	{0} tahap rencana diterapkan pada {1} dokumen sebagai satu langkah.
+167	Terapkan tahap yang dipilih
+168	{0} (bergantung pada perubahan yang ditolak)
+169	{0} (baru)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Dokumen yang diubah rencana
+173	Perubahan yang diusulkan
+174	Tidak lagi diusulkan setelah penolakan sebelumnya: {0}
+175	Rencana dijalankan lagi: {0} perubahan ditulis, {1} ditolak, {2} tidak lagi diusulkan.
+176	Baris yang berubah di dokumen terpilih
+177	Simulasikan rencana
+178	Simulasi dibatalkan; tidak ada yang berubah.
+179	Rencana tidak dapat diterapkan: {0}
+180	Rencana berubah; jalankan sebagai simulasi sebelum menerapkannya.
+181	Tahap {0} dari {1}: {2}
+182	Memulai simulasi…
+183	Simulasi: {0} tahap dijalankan, {1} perubahan di {2} dokumen. Belum ada yang diterapkan.
+184	Edit aturan
+185	Ekspor rencana
+186	Impor rencana
+187	Pindahkan
+188	Hapus tahap
+189	{0}. {1}: perubahan {2}, dokumen {3}
+190	{0}. {1}: ditolak — {2}
+191	{0}. {1}: tidak dijalankan
+192	Simulasi per tahap
+193	Tahap {0} dijalankan pada semua dokumen isi.
+194	Aturan tahap {0} disimpan; jalankan rencana lagi.
+195	Tahap {0} kini dijalankan sebagai tahap {1}.
+196	Tahap {0} dinonaktifkan.
+197	Tahap {0} dijalankan lagi.
+198	Tahap {0} dihapus dari rencana.
+199	Hasil setiap tahap; tahap yang dipilih akan diterapkan
+200	{0}. {1} · {2} · aturan: {3}
+201	{0}. {1} · {2} · aturan: {3} · nonaktif
+202	Dokumen untuk tahap terpilih (jika tidak ada yang dipilih: semua dokumen isi)
+203	Tahap {0} dijalankan pada {1} dokumen terpilih.
+204	Tahap rencana
+205	Aktifkan atau nonaktifkan
+206	Perubahan yang diterima tidak mengubah dokumen mana pun, jadi tidak ada yang ditulis.
+207	Perubahan CSS yang diterima ({0}) diterapkan pada dokumen revisi ({1}) sebagai satu langkah; Urungkan membatalkannya.
+208	Usulan heuristik yang diterima ({0}) diterapkan pada dokumen revisi ({1}) sebagai satu langkah; Urungkan membatalkannya.
+209	Perubahan HTML yang diterima ({0}) diterapkan pada dokumen revisi ({1}) sebagai satu langkah; Urungkan membatalkannya.
+210	{0} elemen dipindahkan di {1} dokumen.
+211	Perubahan normalisasi yang diterima ({0}) diterapkan pada dokumen revisi ({1}) sebagai satu langkah; Urungkan membatalkannya.
+212	Proyek berubah saat tinjauan struktur terbuka, jadi pengaturannya tidak disimpan.
+213	Pengaturan struktur disimpan di profil cetak; Urungkan di inspektur membatalkannya. Buku tidak diubah.
+214	Profil cetak sudah memuat pengaturan struktur ini, jadi tidak ada yang disimpan.
+215	Perubahan transformasi yang diterima ({0}) diterapkan pada dokumen revisi ({1}) sebagai satu langkah; Urungkan membatalkannya.
+216	Rencana otomatisasi
+217	{0} tahap diekspor ke {1}.
+218	{0} tahap diimpor dari {1}.
+219	{0} tidak diimpor: {1}
+220	Otomatisasi
+221	Rencana
+222	Jalankan
+223	Rencana otomatisasi belum memiliki tahap.
+224	Simulasi rencana sedang berjalan.
+225	Jalankan rencana sebagai simulasi dahulu.
+226	Pilih setidaknya satu tahap yang sudah dijalankan.
+227	ID {0} sudah dipakai di dokumen ini.
+228	Nama jangkar harus berupa ID XML yang valid: huruf atau garis bawah, diikuti huruf, angka, tanda hubung, titik, atau garis bawah.
+229	Pilih elemen sebaris yang didukung dan tidak kosong untuk dibuka bungkusnya.
+230	Pilih pembungkus sebaris yang didukung.
+231	Pilih teks biasa, pemformatan yang didukung, atau penyesuaian dengan gaya tujuan.
+232	Teks papan klip berisi karakter yang tidak dapat disimpan dalam XHTML.
+233	Isi papan klip melebihi batas penempelan. Tempelkan pilihan yang lebih kecil.
+234	Papan klip tidak berisi teks yang didukung untuk ditempelkan.
+235	Markup di papan klip bersarang terlalu dalam. Tempelkan teks biasa saja.
+236	Blok yang dipilih ini tidak dapat diedit bersama tanpa kehilangan struktur atau identitasnya.
+237	Pilihan ini tidak dapat dipisah atau diberi ganti baris di Desain.
+238	Blok ini tidak dapat digabungkan tanpa kehilangan struktur atau atributnya.
+239	Item pertama memerlukan item daftar sebelumnya agar indentasinya dapat ditambah.
+240	Target fragmen harus menunjuk ID yang ada di sumber daya XML.
+241	Tautan dapat memakai sumber daya lokal buku atau URL http, https, mailto, dan tel yang eksplisit. Skema URL yang dapat dijalankan dan skema lainnya diblokir.
+242	Masukkan referensi tautan tanpa spasi di awal atau akhir dan tanpa karakter kontrol.
+243	Daftar ini berisi anak selain item daftar. Tinjau strukturnya di Kode.
+244	Indentasi hanya dapat dikurangi jika daftar bersarang merupakan isi terakhir item induknya. Tinjau isi sesudahnya di Kode.
+245	Letakkan kursor di teks paragraf atau judul untuk menyisipkan jangkar.
+246	Letakkan kursor di dalam elemen XHTML atau pilih isinya.
+247	Letakkan kursor di dalam elemen atau tag XML.
+248	Letakkan kursor di tempat jeda tematik akan disisipkan, tanpa pilihan.
+249	Profil validasi yang aktif tidak mengizinkan struktur yang ditempelkan.
+250	Ganti nama tag penutup
+251	Ganti nama tag pembuka
+252	Ganti nama hanya di antara tag sebaris yang didukung atau di antara tag paragraf/judul. Wadah struktural dan elemen asing harus diedit langsung di sumber.
+253	Letakkan kursor di sebuah elemen dalam body dokumen untuk mengedit atributnya.
+254	Pilih paragraf yang berdekatan atau item dalam satu daftar XHTML.
+255	Pilih item daftar untuk menambah atau mengurangi indentasi.
+256	Pilih isi sumber yang akan dibungkus dahulu.
+257	{0} tercantum dua kali.
+258	{0} bukan nama atau nilai atribut yang valid.
+259	Elemen berubah sebelum atributnya diterapkan. Buka Atribut lagi.
+260	ID {0} sudah dipakai di dokumen ini.
+261	{0} bukan ID yang valid; ID adalah nama XML tanpa spasi atau titik dua.
+262	{0} masih dirujuk oleh {1} tautan atau referensi ID; ubah rujukan itu atau ganti nama ID ini.
+263	Jeda tematik ditempatkan di teks paragraf atau di antara blok body atau bagian, bukan di dalam judul, daftar, tabel, atau pemformatan sebaris.
+264	Elemen ini berisi blok atau isi yang tidak didukung; ganti namanya langsung di sumber.
+265	Buka bungkus hanya untuk isi frasa yang didukung di dalam induk yang kompatibel.
+266	Membuka bungkus akan menghapus atribut seperti ID, bahasa, kelas, atau referensi. Edit dahulu atribut itu langsung di sumber.
+267	Bungkus hanya isi frasa yang lengkap di dalam body XHTML; elemen blok atau elemen yang tidak didukung harus diedit langsung di sumber.
+268	Dokumen isi EPUB harus memiliki akar html dalam namespace XHTML.
+269	Sebuah tag XML tidak lengkap.
+270	Pilih kolom di dalam baris sumber yang dipilih.
+271	Pilih baris di dalam sumber saat ini.
+272	Pilih file EPUB, HTML, atau XHTML.
+273	Pilih tujuan .epub untuk salinan yang sudah ditinjau.
+274	Sintaks CSS
+275	Dokumen melebihi batas 64 MiB.
+276	Sumber daya EPUB ganda: {0}
+277	Sumber daya ganda: {0}
+278	EPUB melebihi batas ukuran setelah didekompresi.
+279	EPUB tidak memiliki dokumen XHTML yang dapat dibaca di spine.
+280	EPUB tidak memiliki META-INF/container.xml.
+281	File paket EPUB tidak ada.
+282	Jalur paket EPUB tidak ada.
+283	Sumber EPUB harus memiliki akar html dalam namespace XHTML.
+284	Ekspor EPUB memerlukan EPUB revisi.
+285	Ekspor harus membuat salinan tinjauan yang terpisah. Pilih jalur yang berbeda dari file asli, revisi, PDF, atau input proyek.
+286	File melebihi batas input 512 MiB.
+287	Jalur absolut EPUB tidak valid.
+288	Sintaks CSS tidak valid.
+289	Baris {0}, kolom {1}: {2}
+290	{0}: {1}
+291	Dokumen spine tidak ada: {0}
+292	Hanya dokumen isi HTML/XHTML yang dapat diedit.
+293	Hanya referensi ke sumber daya dalam buku yang dimuat ini yang dapat dibuka di sini.
+294	Target referensi bukan sumber daya dalam buku yang dimuat ini: {0}
+295	Sumber daya ini tidak dapat didaftarkan di manifes EPUB revisi.
+296	Isi sumber daya harus diinisialisasi.
+297	Manifes memuat pendaftaran yang bertentangan untuk sumber daya ini. Selesaikan di Kode sebelum mengeditnya.
+298	Sumber daya tidak ada lagi: {0}
+299	Jalur sumber daya keluar dari buku.
+300	Pilih dokumen isi HTML/XHTML.

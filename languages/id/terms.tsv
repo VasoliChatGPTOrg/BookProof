@@ -1,0 +1,277 @@
+Original	Asli
+Revision	Revisi
+Draft	Draf
+Comparison	Perbandingan
+Changes	Perubahan
+Correction	Koreksi
+Reviewed	Ditinjau
+Synchronization	Sinkronisasi
+Code	Kode
+Design	Desain
+Split	Terbagi
+Workspace	Ruang kerja
+Panels	Panel
+Inspector	Inspektur
+Recovery versions	Versi pemulihan
+Annotations	Anotasi
+Highlight	Sorotan
+Bookmarks	Bookmark
+Ink	Tinta
+OCR	OCR
+Scan	Pindaian
+Source coordinates	Koordinat sumber
+Rules	Aturan
+Dry run	Simulasi
+Accept	Terima
+Reject	Tolak
+Soft hyphen	Tanda hubung lunak
+Contents	Daftar isi
+Index	Indeks
+Manifest	Manifes
+Reading order (spine)	Urutan baca (spine)
+Page list	Daftar halaman
+Page marker	Penanda halaman
+Page break	Hentian halaman
+Metadata	Metadata
+Resources	Sumber daya
+Anchor	Jangkar
+Footnote	Catatan kaki
+Endnote	Catatan akhir
+Caption	Keterangan
+Heading	Judul
+Styles	Gaya
+Theme	Tema
+Proofing	Pemeriksaan bahasa
+Spelling	Ejaan
+Grammar	Tata bahasa
+Dictionary	Kamus
+Suggestion	Saran
+Validation	Validasi
+Findings	Temuan
+Problems	Masalah
+Citations	Sitasi
+Bibliography	Daftar pustaka
+References	Referensi
+Locator	Penunjuk lokasi
+Citation style	Gaya sitasi
+edition	edisi
+Print profile	Profil cetak
+Preflight	Pemeriksaan pracetak
+Imposition	Imposisi
+Signature 16	Katern 16
+Bleed	Bleed
+Crop marks	Tanda potong
+Gutter	Margin jilid
+Creep per sheet	Geseran per lembar
+Running header	Header berjalan
+Duplex	Dupleks
+Booklet	Buklet
+Hyphenation	Pemenggalan kata
+Minimum widow lines	Minimum baris janda
+Minimum orphan lines	Minimum baris yatim
+PDF outline / bookmarks	Kerangka PDF / bookmark
+Transliteration	Transliterasi
+Accessibility	Aksesibilitas
+Image without alternative text	Gambar tanpa teks alternatif
+Text with too little contrast	Teks dengan kontras terlalu rendah
+Language	Bahasa
+Open	Buka
+Save	Simpan
+Save as	Simpan sebagai
+Close	Tutup
+Cancel	Batal
+Apply	Terapkan
+OK	OK
+Yes	Ya
+No	Tidak
+Insert	Sisipkan
+Delete	Hapus
+Remove	Hapus
+Replace	Ganti
+Edit	Edit
+Add	Tambah
+Undo	Urungkan
+Redo	Ulangi
+Copy	Salin
+Cut	Potong
+Paste	Tempel
+Find	Temukan
+Search	Cari
+Filter	Filter
+Select	Pilih
+Choose	Pilih
+Show	Tampilkan
+Hide	Sembunyikan
+Move up	Pindah ke atas
+Move down	Pindah ke bawah
+Rename	Ganti nama
+Discard	Buang
+Restore	Pulihkan
+Reset	Atur ulang
+Refresh	Segarkan
+Update	Perbarui
+Import	Impor
+Export	Ekspor
+Preview	Pratinjau
+Print	Cetak
+Publish	Terbitkan
+Run	Jalankan
+Stop	Hentikan
+Continue	Lanjutkan
+Retry	Coba lagi
+Browse	Telusuri
+New	Baru
+Duplicate	Duplikatkan
+Merge	Gabungkan
+Undock	Lepaskan
+Zoom	Zoom
+Settings	Pengaturan
+Preferences	Preferensi
+Options	Opsi
+Default	Default
+Custom	Kustom
+Automatic	Otomatis
+None	Tidak ada
+All	Semua
+Current	Saat ini
+Previous	Sebelumnya
+Next	Berikutnya
+First	Pertama
+Last	Terakhir
+File	File
+Folder	Folder
+Path	Jalur
+Document	Dokumen
+Book	Buku
+Project	Proyek
+Edition	Edisi
+Chapter	Bab
+Section	Bagian
+Page	Halaman
+Paragraph	Paragraf
+Sentence	Kalimat
+Word	Kata
+Character	Karakter
+Line	Baris
+Column	Kolom
+Row	Baris
+Cell	Sel
+Table	Tabel
+List	Daftar
+Image	Gambar
+Cover	Sampul
+Link	Tautan
+Target	Target
+Label	Label
+Note	Catatan
+Marker	Penanda
+Selection	Pilihan
+Caret	Kursor
+Range	Rentang
+Block	Blok
+Element	Elemen
+Attribute	Atribut
+Property	Properti
+Value	Nilai
+Class	Kelas
+Tag	Tag
+Selector	Selektor
+Style sheet	Lembar gaya
+Source	Sumber
+Text	Teks
+Font	Font
+Size	Ukuran
+Spacing	Spasi
+Margin	Margin
+Indent	Indentasi
+Alignment	Perataan
+Colour	Warna
+Border	Garis tepi
+Layout	Tata letak
+Panel	Panel
+Tab	Tab
+Window	Jendela
+Dialog	Dialog
+Ribbon	Pita
+Toolbar	Bilah alat
+Status bar	Bilah status
+Button	Tombol
+Field	Bidang
+Shortcut	Pintasan
+Command	Perintah
+View	Tampilan
+Theme	Tema
+Light	Terang
+Dark	Gelap
+High contrast	Kontras tinggi
+Error	Kesalahan
+Warning	Peringatan
+Message	Pesan
+Valid	Valid
+Invalid	Tidak valid
+Unsaved	Belum disimpan
+Saved	Tersimpan
+Applied	Diterapkan
+Pending	Tertunda
+Missing	Hilang
+Empty	Kosong
+Unknown	Tidak diketahui
+Available	Tersedia
+Unavailable	Tidak tersedia
+Read only	Hanya baca
+Printer	Printer
+Paper	Kertas
+Sheet	Lembar
+Header	Header
+Footer	Footer
+Outline	Kerangka
+Profile	Profil
+Reader	Pembaca
+Editor	Editor
+Author	Penulis
+Title	Judul
+Publisher	Penerbit
+Year	Tahun
+Language	Bahasa
+Library	Pustaka
+Collection	Koleksi
+Record	Rekaman
+Item	Item
+Identifier	Pengidentifikasi
+API key	Kunci API
+Account	Akun
+Password	Kata sandi
+Rule	Aturan
+Pattern	Pola
+Regular expression	Ekspresi reguler
+Match	Kecocokan
+Replacement	Pengganti
+History	Riwayat
+Version	Versi
+Backup	Cadangan
+Report	Laporan
+Result	Hasil
+Quotation marks	Tanda kutip
+Dash	Tanda pisah
+Superscript	Superskrip
+Subscript	Subskrip
+Bold	Tebal
+Italic	Miring
+Underline	Garis bawah
+! Commands	Bare verb without subject: Simpan, Buka, Terapkan, Sisipkan. Never infinitive with me- on buttons. A toggle or a group is a noun
+! Address	Anda, with a capital letter; leave it out where the sentence works without it. No "silakan" and no "mohon"; "Please" is not translated
+! Capitals	Sentence case: only the first word and names. Draf, Revisi and Asli are lower case inside sentences (teks asli, revisi, draf); Kode and Desain keep the capital when they name the view
+! Quotation marks	“…”, inner ‘…’
+! Numbers and nouns	No plural and no reduplication with a number. {0} halaman is right for every number, because Indonesian has no plural; in lists of figures use Halaman: {0}
+! Foreign words	No hyphen for a whole word: file EPUB, dokumen HTML. Prefix and suffix join an abbreviation with a hyphen: di-OCR, EPUB-nya
+! Original	As a noun in a sentence: teks asli or buku asli; as a label or name of the pane: Asli
+! Code view	Code and Design as views: tampilan Kode, tampilan Desain. code in other senses: kode
+! Outline	Of a document or PDF: kerangka. CSS outline of a box: garis luar
+! Heading and title	Both are Judul. Where they meet, a heading in the text is judul bagian and a book title is judul buku. Heading level: tingkat judul
+! Quote and citation	A citation is sitasi; quoted words are kutipan
+! Side	Original or Revision: sisi. Of paper: sisi kertas
+! Stale	usang
+! Committed	diterapkan (text that has been applied from the draft to the revision)
+! Unapplied	belum diterapkan
+! Whole book	seluruh buku
+! Failed	Gagal + verb: Gagal menyimpan. "Could not / cannot" is Tidak dapat + verb

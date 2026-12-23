@@ -1,0 +1,300 @@
+1501	Pratinjau koreksi
+1502	Koreksi sing diusulake: {0}
+1503	Pratinjau koreksi ora cocok karo draf sumber saiki.
+1504	Ora bisa nggawe pratinjau koreksi: {0}
+1505	Gawe pratinjau setelan saiki sadurunge nrapake.
+1506	Cakupan koreksi
+1507	Bulatan
+1508	Titik kode Unicode
+1509	Tandha hak cipta
+1510	Elipsis
+1511	Omega gedhe Yunani
+1512	Tandha paragraf
+1513	Panah nengen
+1514	Telusuri simbol
+1515	Tandha bagean
+1516	Tandha merek dagang
+1517	{0} ({1})
+1518	Gaya pangguna iki ora dirujuk dening XHTML, SVG inline utawa lembar gaya sing ditempelake ing buku. Mung gaya sing dicenthang sing dicopot, minangka sawijining langkah sing bisa diwurungake.
+1519	Gaya nganggur sing dicopot: {0}; Wurungake mulihake.
+1520	Referensi ing {0} ora bisa diwaca lan bisa uga isih nggunakake gaya iki. Gaya iku dijaga kajaba dicenthang.
+1521	Anyari saben paragraf sing nggunakake gaya iki. Ekspor nggunakake kelas CSS sing bisa dienggo maneh.
+1522	Anyari gaya kanthi jeneng
+1523	Anyari {0} supaya padha karo pilihan
+1524	Trapake ing buku
+1525	Tema buku sing kasedhiya
+1526	Aksen
+1527	Irah-irahan
+1528	Ketik werna heksadesimal enem digit kanggo saben peran.
+1529	Link
+1530	Latar mburi kaca
+1531	Teks isi
+1532	Werna buku {0} ditrapake; desain sing ditrapake sabanjure njaga werna iki.
+1533	Desain {0} diekspor menyang {1}.
+1534	“{0}” wis digunakake, mula desain diimpor minangka “{1}”.
+1535	File iki ora ngemot palet.
+1536	Palet: {0}
+1537	Desain “{0}” (gaya: {1}) bakal disimpen minangka definisi anyar; gaya sing ditrapake ing buku ora owah.
+1538	Desain {0} diimpor.
+1539	Jeneng desain diganti dadi {0}.
+1540	Jeneng palet
+1541	Pratinjau werna buku
+1542	Tema buku ditrapake ing gaya kanthi jeneng EPUB. Format lokal lan CSS panulis sing diimpor dijaga. Bisa diwurungake.
+1543	Tema buku sing disimpen wis dibusak. Format teks saiki ora owah; bisa diwurungake.
+1544	Jeneng kanggo set gaya sing disimpen
+1545	Definisi gaya ing set iki: {0}. Nrapake bakal nganyari definisi bareng iki ing kabeh buku; setelan lokal lan CSS sing diimpor tetep.
+1546	Set gaya kanthi jeneng saiki disimpen ing EPUB iki. Bisa diwurungake.
+1547	Tema iki ngowahi definisi gaya kanthi jeneng EPUB mung yen ditrapake. Simpen ngrekam gaya duweke buku saiki; mbusak set sing disimpen ora ngowahi CSS sing wis ditrapake. Tampilan aplikasi lan preferensi wacan iku kapisah.
+1548	Palet buku dhewe dicopot; werna manut desain sing ditrapake.
+1549	Palet khusus
+1550	Busak tema sing disimpen
+1551	Font teks isi
+1552	Teks isi: {0}
+1553	Tata letak kaca
+1554	Werna kertas
+1555	Bagean desain
+1556	Pilih bagean buku lan setel nilaine dhewe. Isian kosong masrahake properti marang buku; nyimpen mung nyimpen desain tanpa nrapake.
+1557	Inden baris pisanan
+1558	Conto paragraf
+1559	Bab I
+1560	1. Cathetan sikil
+1561	Kutipan
+1562	CSS gawean program
+1563	Impor desain
+1564	Warisi
+1565	Salinan {0}
+1566	Tema buku sing disimpen
+1567	Gaya anyar
+1568	Gaya asli buku dipulihake; editan teks sawise iku dijaga.
+1569	Pratinjau desain buku
+1570	Simpen lan trapake
+1571	Simpen gaya saiki minangka tema anyar
+1572	Werna teks
+1573	Bobot
+1574	Akademik
+1575	Palet kanthi jeneng iki wis ana.
+1576	Wis ana tema buku sing disimpen kanthi jeneng iki. Pilih jeneng liya utawa busak dhisik set lawas sing disimpen.
+1577	Desain gawan wis nganggo jeneng iki.
+1578	Tema buku gawan ora bisa dibusak utawa ditimpa. Simpen gaya saiki minangka tema anyar wae.
+1579	Pilih tujuan .bpdesign kanggo desain buku.
+1580	Klasik
+1581	Rekaman desain asli {0} rusak.
+1582	Katalog palet {0} rusak.
+1583	Katalog tema buku sing disimpen rusak: {0}.
+1584	Tema buku mbutuhake identitas sing valid, paling ora siji gaya lan jeneng paling dawa {0} karakter.
+1585	Tema buku ngemot definisi gaya kanthi jeneng sing ora valid utawa dobel.
+1586	Sastra
+1587	Minimalis
+1588	Modern
+1589	{0} ({1})
+1590	Teknis
+1591	Buku owah sadurunge wernane ditrapake; pilih wernane maneh.
+1592	File desain buku ora bisa diwaca.
+1593	File desain buku kudu nggunakake jalur sing beda saka asli, revisi, PDF utawa input proyek.
+1594	Palet desain mbutuhake jeneng lan limang werna heksadesimal.
+1595	Durung ana desain sing ditrapake wiwit buku dibukak ing BookProof, mula ora ana desain asli sing bisa dipulihake.
+1596	Buku wis nggunakake werna desaine.
+1597	File desain buku versi {0} ora didhukung.
+1598	Pilih gaya pangganti kanthi kelas liya.
+1599	Pilih tujuan .bpstyles kanggo pustaka gaya.
+1600	Pilih paling ora siji gaya sing arep digabung, saliyane gaya sing dijaga.
+1601	{0} ({1})
+1602	Ora ana elemen ing cakupan sing dipilih sing bisa nampa gaya pangganti.
+1603	Pilih paling ora siji gaya sing arep diimpor.
+1604	{0} ora bisa diimpor nganggo cara iku; tambah salinan utawa lewati.
+1605	Trapake utawa buwang draf {0} sadurunge ngganti gaya ing kana.
+1606	Pustaka gaya ora bisa diwaca: pustaka mbutuhake definisi kanthi pengenal unik lan CSS sing didhukung.
+1607	Pustaka gaya kudu nggunakake jalur sing beda saka asli, revisi, PDF utawa input proyek.
+1608	BookProof iki maca pustaka gaya versi 1, dudu versi {0}.
+1609	Pilihan iki ora duwe owahan gaya lokal gawean program sing bisa dilebokake ing gaya. Trapake format lokal dhisik.
+1610	Gaya kanthi jeneng ora bisa nemtokake {0} ing {1} amarga ana aturan panulis sing luwih kuwat. Ora ana owahan sing ditetepake.
+1611	Pilih mung properti sing ditawakake pratinjau format lokal.
+1612	Pilih paragraf sing kabeh nggunakake gaya target sadurunge nganyari gaya iku.
+1613	{0} iku kelas saka lembar gaya buku dhewe; ganti jeneng kelas iku ing sumber.
+1614	Mung gaya nganggur sing digawe ing BookProof sing bisa dibusak. Gawe duplikat gaya sing diimpor kanggo ngatur salinan sing kapisah.
+1615	Gaya iki isih digunakake ing buku. Trapake gaya liya ing paragraf iku sadurunge mbusak.
+1616	Panggunaan gaya ora bisa diverifikasi amarga skrip utawa XML sing ora bisa diwaca mungkin ngrujuk gaya iki.
+1617	{0}: {1}
+1618	{0} diwarisake saka {1}
+1619	{0} ditemtokake
+1620	Format paragraf
+1621	Impor desain buku
+1622	Gaya
+1623	Gawe gaya
+1624	Ukuran font
+1625	Gaya font
+1626	Edit tema
+1627	Tema anyar
+1628	Lembar gaya
+1629	Karakter khusus…
+1630	Resiki format
+1631	Werna
+1632	Setel werna
+1633	Gunakake werna desain
+1634	Karakter sing mirip
+1635	Sirilik → Latin
+1636	Copot pedhotan
+1637	Latin → Sirilik
+1638	Ligatur
+1639	Tandha petik
+1640	Transliterasi
+1641	Normalisasi Unicode
+1642	Reresik spasi
+1643	ditrapake: {0} {{ {1} }} · {2}:{3}
+1644	dikalahake: {0} {{ {1} }} · {2}:{3}
+1645	{0}, diitung {1}, ditemtokake {2} {3}
+1646	Bukak aturan: {0}
+1647	Owahi gaya…
+1648	Trapake werna
+1649	Trapake werna buku
+1650	Cilikake ukuran font
+1651	Gedhekake ukuran font
+1652	Kapital cilik
+1653	Dadekake gaya pola paragraf mbaleni sing disetujoni
+1654	Paragraf sing cocok: {0}
+1655	Gaya optimal
+1656	Ora ana pola paragraf mbaleni sing bisa didadekake gaya kanthi aman ing cakupan iki.
+1657	Pilih cakupan lan mode optimalisasi sing valid.
+1658	Pilih pola sing ditawakake lan setujoni jeneng kanggo gayane sing anyar.
+1659	Pilih teks ing njero siji elemen, utawa selehake kursor ing teks isi, kanggo nambah tandha petik.
+1660	Irah-irahan {0}
+1661	Khusus
+1662	Setel werna buku
+1663	Ekspor desain buku
+1664	Ganti jeneng desain buku
+1665	Pulihake desain buku asli
+1666	Pamedhot kaca
+1667	Pancacah daptar iki ngluwihi rentang wilangan wutuh sing didhukung. Tinjau panomerane ing Kode.
+1668	ID modul dibutuhake.
+1669	Modul ‘{0}’ didhaptar kaping pindho.
+1670	Gumantunge modul muter: {0}.
+1671	Modul ‘{0}’ duwe ID dependensi sing kosong utawa dobel.
+1672	Modul ‘{0}’ duwe ID kapabilitas sing kosong utawa dobel.
+1673	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing dipateni.
+1674	Dhaptar saben peserta kanggo ‘{0}’ nganggo cakupan kapisah saben tampilan dokumen.
+1675	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing ora ana.
+1676	Printah tanpa panangan: {0}
+1677	Printah dobel: {0}
+1678	Panggonan printah sing ngenteni wis diimplementasikake utawa ora dipasang maneh: {0}
+1679	Printah isi kudu duwe pengenal.
+1680	Printah isi ‘{0}’ kudu duwe definisi ing katalog printah.
+1681	Printah isi “{0}” kudu nyebutake kapabilitas sumber sing didhukung.
+1682	Printah isi ‘{0}’ ora duwe panangan kanggo kapabilitas sumber sing dibutuhake.
+1683	Ater-ater printah ‘{0}’ lan ‘{1}’ tumpang tindih.
+1684	Printah kudu duwe pengenal.
+1685	Definisi printah mbaleni ID utawa trabasan: {0}
+1686	Ana modul sing masang printah “{0}” ing “{1}”, nanging printah utawa panggonane ora dingerteni.
+1687	Printah “{0}” dipasang luwih saka sepisan ing “{1}” dening modul.
+1688	Pilih kapabilitas dokumen kanggo printah iki.
+1689	Luwih saka siji panangan ngaku kapabilitas dokumen “{0}” kanggo printah iki.
+1690	Teks apa wae
+1691	Struktur buku
+1692	Regex .NET
+1693	Golek
+1694	Golek…
+1695	Dokumen saiki
+1696	 · blok {0}, teks {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Opsi golek
+1699	Pancocogan harfiah njaga karakter Unicode kanthi pas. Tembung wutuh nganggep aksara, tandha, angka Unicode lan garis ngisor minangka karakter tembung. Regex nggunakake pancocogan .NET UTF-16 sing ora gumantung budaya, nganggo jangkar multibaris, tanpa titik siji baris implisit, lan wates wektu {0} ms. Ora ana aksen sing dicopot lan ora ana normalisasi. Owahan nggunakake saringan cuplikan dhewe sing ora mbedakake gedhe-cilik aksara.
+1700	sumber mentah kalebu draf · mbukak Kode
+1701	Sumber mentah
+1702	teks pamriksan sing dirender saka sumber/draf valid · mbukak editor aktif (rentang Kode bisa ngemot markup)
+1703	Teks sing dirender
+1704	Asil golek
+1705	{0} · asil: {1}{2} · {3}
+1706	EPUB revisi
+1707	{0} · {1} · {2} · Unicode, tanpa normalisasi
+1708	 · {0}
+1709	 · sumber daya sing dilewati: {0}
+1710	 · cocok sing nglangkahi wates file/gawean program utawa tanpa rentang sumber sing bisa dipercaya: {0}
+1711	 · sumber daya sing ora bisa diwaca: {0}
+1712	Ora mbedakake gedhe-cilik
+1713	Harfiah
+1714	Cocogake gedhe-cilik aksara
+1715	Asil sabanjure
+1716	Pratinjau ganti
+1717	Pratinjau ganti kabeh
+1718	Asil sadurunge
+1719	Sumber mentah nelusuri tag, atribut lan karakter sumber sing pas. Teks sing dirender nelusuri teks pamriksan sing katon, ora kalebu teks sing didhelikake, tag, skrip lan label kaca/ref; navigasi sumber bisa ngemot markup ing antarane.
+1720	Ekspresi reguler (.NET)
+1721	Ganti…
+1722	Pangganti iku teks harfiah. Substitusi tangkapan/konteks regex ora didhukung. Panggantian ing teks sing dirender njaga struktur inline lan ngowahi karakter khusus ing teks sisipan dadi aman; sumber mentah kudu tetep XHTML sing valid.
+1723	Piranti panggantian
+1724	Sumber revisi
+1725	Tindakan
+1726	Kabeh
+1727	File
+1728	Wujud teks sing ditelusuri
+1729	Target panelusuran
+1730	Pilih target panelusuran lan ketik teks.
+1731	Wurungake panggantian
+1732	Unicode · aksen ora dicopot, tanpa normalisasi
+1733	Tembung wutuh
+1734	Kolom
+1735	Menyang baris
+1736	Menyang baris sumber
+1737	Baris
+1738	Kolom sumber
+1739	Baris sumber
+1740	Kabeh cathetan
+1741	Tambahan ·
+1742	Buku {0} {1}{2}
+1743	Saka irah-irahan — buku ora duwe daptar isi
+1744	{0} (target ilang)
+1745	Ora ana irah-irahan sing cocok.
+1746	Bebere kabeh
+1747	Ciutake kabeh
+1748	Bebere {0}
+1749	Ciutake {0}
+1750	Tuduhake bab saiki
+1751	Menyang bab utawa bagean
+1752	Revisi sing bisa diedit
+1753	{0} · {1} · {2} · {3} · bita sing ditetepake: {4:N0}
+1754	Saring daptar isi
+1755	Font
+1756	Menyang referensi
+1757	Menyang cathetan
+1758	Gambar
+1759	Ora ana panggonan sadurunge ing riwayat daptar isi.
+1760	Ora ana panggonan sabanjure ing riwayat daptar isi.
+1761	Ora ana irah-irahan sadurunge ing buku iki.
+1762	Ora ana irah-irahan sabanjure ing buku iki.
+1763	Cathetan ora ana ing buku
+1764	Referensi ora duwe pengenal
+1765	Ora ana referensi sing tumuju menyang cathetan iki
+1766	Cathetan tanpa referensi
+1767	draf sing durung ditrapake ora didhaptar
+1768	Cathetan sing ditampilake
+1769	Cathetan sing ditampilake: {0} saka {1} · ana masalah: {2}
+1770	Ana masalah
+1771	Liyane
+1772	Paket lan navigasi
+1773	Label EPUB cetak: {0}. Iki dudu lembar editor utawa indeks fisik PDF.\n{1} · baris sumber {2}
+1774	, mung diwaca
+1775	 · Mung diwaca
+1776	{0} ({1})
+1777	Cathetan pungkasan
+1778	Cathetan
+1779	Sumber daya
+1780	Telusuri cathetan
+1781	{0} · {1} · {2} · baris sumber {3} · {4}
+1782	{0}\n{1} · baris sumber {2}
+1783	Gaya
+1784	Teks
+1785	Cuplikan owahan sing ditetepake
+1786	Owahan · bukak asli lan revisi kanggo dibandhingake dhisik.
+1787	Owahan · saringan {0} · asil: {1} · cuplikan saka bandhingan sing ditetepake
+1788	Dokumen saiki · {0} · {1}
+1789	{0} · ketik teks. Panelusuran {1} · {2}
+1790	Sumber mentah
+1791	Teks pamriksan sing dirender
+1792	EPUB revisi
+1793	Asil panelusuran owah; lakokake Golek maneh.
+1794	Nelusuri… · diproses lokal
+1795	{0} · {1} · cocok ing teks sing dirender · {2} · sumber {3}:{4}
+1796	{0} · {1} · cocok ing sumber {2}:{3}
+1797	Buku owah wiwit panelusuran teks render. Lakokake Golek maneh.
+1798	Sumber owah wiwit panelusuran iki. Lakokake Golek maneh.
+1799	Enter nglakokake printah sing dipilih · Esc nutup
+1800	Printah sing cocok

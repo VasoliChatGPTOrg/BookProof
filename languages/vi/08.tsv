@@ -1,0 +1,300 @@
+2101	Biểu thức XPath “{0}” tính ra số, văn bản hoặc giá trị đúng/sai thay vì chọn phần tử.
+2102	“{0}” không phải biểu thức XPath 1.0 hợp lệ.
+2103	Biểu thức XPath có tối đa {0} ký tự.
+2104	Biểu thức XPath “{0}” gọi “{1}”, vốn không phải hàm XPath 1.0.
+2105	Biểu thức XPath “{0}” khớp hơn {1} phần tử trong một tài liệu hoặc {2} trong cả sách. Thu hẹp biểu thức trước khi đầu ra dùng nó.
+2106	Biểu thức XPath “{0}” thử hơn {1} biểu thức chính quy khác nhau. Thu hẹp biểu thức trước khi đầu ra dùng nó.
+2107	Biểu thức XPath “{0}” truyền “{1}” với cờ “{2}” cho re:test, đây không phải biểu thức chính quy với cờ g và i.
+2108	Biểu thức XPath “{0}” đã dừng: biểu thức chính quy “{1}” chạy lâu hơn {2} ms trên một văn bản.
+2109	Biểu thức XPath “{0}” dùng tiền tố “{1}” chưa được định nghĩa. Các tiền tố đã định nghĩa là {2}.
+2110	Biểu thức XPath “{0}” chọn văn bản, thuộc tính hoặc nút khác không phải phần tử.
+2111	Biểu thức XPath “{0}” dùng biến “{1}”; việc phát hiện cấu trúc không có biến.
+2112	Chọn một tệp .zip cho dữ liệu chẩn đoán in.
+2113	Chọn một tệp .pdf cho bản in.
+2114	Chọn một tệp .bpprint cho cấu hình in.
+2115	Chọn một tệp .txt cho báo cáo in.
+2116	Hình ảnh bìa thay thế “{0}” không tồn tại. Bản in dùng bìa của chính sách.
+2117	Hình ảnh bìa thay thế “{0}” không được chỉ ra bằng đường dẫn tuyệt đối. Bản in dùng bìa của chính sách.
+2118	Hình ảnh bìa thay thế “{0}” không phải hình ảnh PNG, JPEG, GIF hoặc WebP. Bản in dùng bìa của chính sách.
+2119	Hình ảnh bìa thay thế “{0}” lớn hơn {1} MB. Bản in dùng bìa của chính sách.
+2120	Không đọc được hình ảnh bìa thay thế “{0}”. Bản in dùng bìa của chính sách.
+2121	Dữ liệu chẩn đoán in của BookProof, có văn bản của sách.\nNgười lưu các tệp này đã chọn kèm văn bản của sách: các phát hiện, báo cáo và các giai đoạn được giữ lại chứa nội dung của sách. Chỉ chia sẻ các tệp này ở nơi được phép chia sẻ sách.\n
+2122	Dữ liệu chẩn đoán in của BookProof, không có văn bản của sách.\nCác tệp này chứa cài đặt in, kết quả kiểm tra PDF đã ghi, phông chữ, hộp trang và hình ảnh của PDF, cùng các loại phát hiện. Cài đặt dạng văn bản tự do, phần giải thích phát hiện, đường dẫn tài liệu cùng văn bản và giá trị thuộc tính của các giai đoạn được giữ lại đều bị lược bỏ hoặc thay bằng độ dài đặt trong ngoặc.\n
+2123	Họ phông chữ “{0}” chưa được cài đặt và sách không cung cấp. Bản in dùng phông chữ dự phòng.
+2124	Giấy phép của phông chữ “{0}” không cho phép nhúng (OS/2 fsType {1}).
+2125	Giấy phép của phông chữ “{0}” chỉ cho phép nhúng toàn bộ phông chữ (OS/2 fsType {1}), còn PDF chỉ nhúng tập con của phông chữ.
+2126	Giấy phép của phông chữ “{0}” chỉ cho phép nhúng bitmap (OS/2 fsType {1}), còn PDF nhúng đường viền ký hình.
+2127	Tệp này không phải tài liệu gói OPF.
+2128	Tệp OPF không nêu siêu dữ liệu nào mà bản in dùng.
+2129	CSS chỉ để in, dòng {0}: @import không được dùng vì CSS chỉ để in không tải biểu định kiểu nào khác.
+2130	CSS chỉ để in có khối, chuỗi, chú thích hoặc dấu ngoặc chưa đóng; toàn bộ CSS này không được dùng.
+2131	CSS chỉ để in, dòng {0}: “{1}” không được dùng vì CSS chỉ để in không nêu tài nguyên nào.
+2132	CSS chỉ để in, dòng {0}: {1} không được dùng. CSS chỉ để in nhận quy tắc kiểu, @media, @supports và @page.
+2133	CSS chỉ để in, dòng {0}: “{1}” không được dùng vì có thể chạy tập lệnh hoặc giấu giá trị sau ký tự thoát.
+2134	CSS chỉ để in dài hơn {0} ký tự; toàn bộ CSS này không được dùng.
+2135	Bản đồ trang, dòng {0}: “{1}” không phải cách căn chỉnh; viết center, outside hoặc inside.
+2136	Bản đồ trang, dòng {0}: “{1}” không phải nhãn của trang đầu: viết none, một số đến {2} hoặc một số La Mã đến {3}, có thể đứng sau một tiền tố; tiền tố trước số La Mã phải kết thúc bằng ký tự không phải chữ cái.
+2137	Bản đồ trang, dòng {0}: “{1}” không phải khoảng trang: trang vật lý được đếm từ 1 đến {2}, và một khoảng không thể kết thúc trước khi bắt đầu.
+2138	Bản đồ trang, dòng {0}: các trang {1} đã được đánh số ở một dòng trước; khoảng này không được áp dụng.
+2139	Bản đồ trang, dòng {0}: “{1}” không phải khoảng trang, biến thể đầu trang hay chân trang hoặc cách căn chỉnh; dòng này không được áp dụng.
+2140	Bản đồ trang, dòng {0}: “{1}” lặp lại điều một dòng trước đã nêu; dòng này không được áp dụng.
+2141	Bản đồ trang có hơn {0} khai báo; các khai báo sau đó không được áp dụng.
+2142	Cấu hình nêu PDF/UA-1, nhưng tệp không khai báo tuân thủ chuẩn này.
+2143	{0} × {1} mm
+2144	Tệp khai báo {0} nhưng mâu thuẫn với khai báo đó: {1}
+2145	Cấu hình nêu {0}, nhưng tệp khai báo {1}.
+2146	Tệp khai báo {0}. Khai báo này là của bộ máy in, ở đây chỉ được kiểm tra theo các yêu cầu liệt kê ở trên; chưa có trình xác thực độc lập nào như veraPDF kiểm tra tệp này.
+2147	{0} hình trong tệp có gắn thẻ không có văn bản thay thế; hình ảnh trong sách cần văn bản thay thế mô tả chúng.
+2148	Phông chữ {0} không được nhúng trong tệp; trình xem hoặc máy in sẽ thay bằng phông chữ của mình.
+2149	Phông chữ trong tệp: {0}, đã nhúng {1}, dạng tập con {2}: {3}.
+2150	{0} đề mục trong tệp có gắn thẻ bỏ qua một cấp.
+2151	Một hình ảnh ở trang {0} được in ở {1} ppi ({2} × {3} px trên {4} × {5} mm), thấp hơn {6} ppi mà cấu hình nêu: hình ảnh trong sách có quá ít điểm ảnh.
+2152	Số lần đặt hình ảnh trong tệp: {0}; độ phân giải thấp nhất là {1} ppi; hình ảnh vẽ nhỏ hơn số điểm ảnh của nó được lấy mẫu lại thành {2}.
+2153	không gì cả: chúng được giữ như trong sách
+2154	tệp không yêu cầu trình xem hiện tiêu đề.
+2155	không phải mọi phông chữ đều được nhúng.
+2156	tệp không nêu ngôn ngữ.
+2157	tệp không cho biết nội dung đã được đánh dấu.
+2158	tệp không nêu mục đích đầu ra (output intent).
+2159	tệp không có cây cấu trúc.
+2160	tệp không có siêu dữ liệu XMP.
+2161	Cấu hình nêu phần tràn lề {0} mm, nhưng tệp không có hộp tràn lề: các trang kết thúc ở mép xén.
+2162	không có
+2163	không tuân thủ chuẩn nào
+2164	Cấu hình yêu cầu PDF có gắn thẻ, nhưng tệp không có cây cấu trúc.
+2165	{0} trang trong tệp: hộp giấy {1}, hộp xén {2}, hộp tràn lề {3}.
+2166	Trang {0} của tệp có cỡ {1}; cấu hình nêu {2} × {3} mm.
+2167	{0} bảng trong tệp có gắn thẻ không có ô tiêu đề.
+2168	Tệp có gắn thẻ: {0} phần tử cấu trúc ({1}).
+2169	Bìa nhúng cần tên tệp hợp lệ và hình ảnh được hỗ trợ có kích thước tối đa 1 MiB.
+2170	Ngày xuất bản “{0}” không phải ngày dạng 2026-05-01. PDF không nêu ngày xuất bản.
+2171	Chưa nêu các trang đã chọn. Nhập chúng vào khoảng trang tùy chỉnh, chẳng hạn 5-9, 12 hoặc 20-, hoặc chọn tất cả các trang.
+2172	“{0}” trong khoảng trang tùy chỉnh không chỉ ra trang nào. Nêu số trang và khoảng trang, chẳng hạn 5-9, 12 hoặc 20-.
+2173	Khoảng trang tùy chỉnh “{0}” không chỉ ra trang nào của bản in này. Trang cuối là {1}.
+2174	Khoảng trang tùy chỉnh “{0}” vượt quá trang cuối, {1}. Đầu ra kết thúc ở trang đó.
+2175	Xếp hạng “{0}” không phải số sao từ 0 đến {1}. PDF không nêu xếp hạng.
+2176	Cấu hình lược bỏ bìa, nên hình ảnh bìa thay thế không được in.
+2177	Sách có trang bìa riêng và cấu hình ưu tiên trang đó, nên hình ảnh bìa thay thế không được in. Tắt “Ưu tiên hình ảnh bìa của nguồn” để in hình ảnh thay thế.
+2178	Cấu hình tạo trang tên sách thay cho bìa, nên hình ảnh bìa thay thế không được in.
+2179	Cài đặt in không rõ: {0}
+2180	Cài đặt in “{0}” không chấp nhận giá trị {1}.
+2181	“{0}” trong danh sách thuộc tính CSS cần gỡ bỏ không phải tên thuộc tính; mục này bị bỏ qua.
+2182	Mô tả
+2183	ISBN
+2184	Ngôn ngữ
+2185	Ngày xuất bản
+2186	Nhà xuất bản
+2187	Bộ sách
+2188	Khổ giấy tùy chỉnh cần các cạnh từ {0} mm đến {1} mm.
+2189	Dữ liệu chẩn đoán in phải được lưu vào tệp khác với sách hoặc nguồn đang mở.
+2190	Bản in không có trang nào để ghi.
+2191	Không đọc lại được PDF đã ghi để kiểm tra nội dung.
+2192	PDF phải được lưu vào tệp khác với sách hoặc nguồn đang mở.
+2193	Tệp này không phải cấu hình in của BookProof.
+2194	Tệp cấu hình in lớn hơn {0} ký tự.
+2195	Cấu hình in phải được lưu vào tệp khác với sách hoặc nguồn đang mở.
+2196	Cấu hình in cần có tên dài tối đa {0} ký tự.
+2197	Các quy tắc biến đổi của cấu hình in không hợp lệ.
+2198	Báo cáo in phải được lưu vào tệp khác với sách hoặc nguồn đang mở.
+2199	Chỉ có thể giữ tối đa {0} cấu hình in.
+2200	Không hỗ trợ tệp cấu hình in phiên bản {0}.
+2201	Mỗi lề tùy chỉnh phải từ 0 đến {0} micromet.
+2202	Máy tính này không có dịch vụ in.
+2203	Máy in không chấp nhận bản in: {0}
+2204	Máy in không trả lời.
+2205	Trình duyệt không hiện bản in. Cho phép trang này mở tab, hoặc dùng Xuất PDF rồi in tệp đó.
+2206	{0} · {1} × {2} px ở {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, không có màn hình cố định
+2208	{0} ({1})
+2209	Di chuyển
+2210	Còn gọi là {0}.
+2211	Các cạnh của khổ giấy riêng có thể dài từ {0:0.###} đến {1:0.###} {2}.
+2212	Không có khổ giấy nào khớp với “{0}”. Bạn có thể nhập kích thước ở bên dưới.
+2213	Tìm A5, JIS, ANSI, phong bì, kích thước…
+2214	{0} · danh mục
+2215	{0} tùy chỉnh
+2216	Kiến trúc (ARCH)
+2217	Khổ sách thành phẩm
+2218	Canada (CAN/CGSB)
+2219	Thẻ
+2220	Trung Quốc (GB/T 148)
+2221	Phong bì (loạt C, DL)
+2222	Loạt ISO A
+2223	Loạt ISO B
+2224	Giấy ISO chưa xén (RA, SRA)
+2225	Nhật Bản (loạt JIS B)
+2226	Bắc Mỹ
+2227	Ảnh in
+2228	Thụy Điển (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	quy ước thương mại
+2232	phong bì
+2233	lịch sử
+2234	chưa xén
+2235	Kích thước tùy chỉnh…
+2236	Thêm khổ giấy…
+2237	Dùng khổ này
+2238	×
+2239	Chiều cao tùy chỉnh
+2240	Chiều rộng tùy chỉnh
+2241	Giấy ưa thích
+2242	Khổ giấy
+2243	Tìm giấy theo tên, tiêu chuẩn hoặc khổ
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Quy ước thương mại, không phải tiêu chuẩn: các nhà in có thể xén với kích thước hơi khác nhau.
+2247	Kích thước do bạn đặt.
+2248	{0}, tiêu chuẩn đã bị hủy bỏ. {1} vẫn quy định khổ này.
+2249	{0}, tiêu chuẩn hiện hành.
+2250	{0}, tiêu chuẩn đã bị hủy bỏ.
+2251	Phong bì, không phải trang sách.
+2252	Giấy chưa xén, được xén xuống khổ nhỏ hơn sau khi in.
+2253	Được thêm cho bản in
+2254	Đầu ra đã chuẩn bị
+2255	Nguồn
+2256	So sánh trong không gian làm việc
+2257	khối đã thay đổi: {0}
+2258	Chọn một thay đổi để hiện trang của nó. Enter hoặc nhấp đúp sẽ mở nguồn của thay đổi trong EPUB.
+2259	Thay đổi
+2260	Bị lược khỏi bản in
+2261	Không có khối nào của sách bị thay đổi cho bản in. Cài đặt trình bày chữ và trang thể hiện trên các trang.
+2262	Chỉ trong bản in; EPUB giữ nguyên
+2263	tr. {0}
+2264	Danh sách thay đổi xuất hiện khi toàn bộ bản in đã được chuẩn bị.
+2265	{0}. Nguồn: {1} Đầu ra đã chuẩn bị: {2}
+2266	[dấu cách không ngắt: {0}]
+2267	Cấu trúc
+2268	Kiểu
+2269	Khối của sách đã thay đổi cho bản in: {0}. EPUB giữ nguyên.
+2270	Văn bản
+2271	Thay đổi khi chuẩn bị
+2272	2 trang/mặt
+2273	Cỡ thật
+2274	Tất cả các trang
+2275	ASCII (mất dữ liệu)
+2276	Tại nguồn
+2277	Đầu sách
+2278	Ở cạnh đóng gáy
+2279	Tên sách
+2280	Sách gấp
+2281	Cả hai
+2282	Cuối trang
+2283	Giữa
+2284	Tên chương
+2285	cicero
+2286	cm
+2287	Liên tục
+2288	Trang hiện tại
+2289	Tùy chỉnh
+2290	Theo khai báo / tự động
+2291	Chi tiết
+2292	px thiết bị
+2293	didot
+2294	Cuối
+2295	Cuối sách
+2296	Cuối chương
+2297	Vừa với tờ
+2298	Buộc dùng quy tắc XPath
+2299	Tạo từ đề mục
+2300	Trang tên sách được tạo
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Căn đều
+2305	Ngang
+2306	Trái
+2307	Cạnh dài
+2308	Thủ công
+2309	mm
+2310	Lưới nhiều trang
+2311	Không có
+2312	Bình thường
+2313	Tắt
+2314	Lược bỏ
+2315	Ngắt trang
+2316	Số trang
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Bắt đầu lại mỗi chương
+2323	Dấu câu đơn giản
+2324	Dọc
+2325	Giữ nguyên
+2326	pt
+2327	Trang phải
+2328	Phải
+2329	Đường kẻ
+2330	Vùng chọn
+2331	Liên tiếp
+2332	Tiếng Serbia Kirin → Latinh
+2333	Cạnh ngắn
+2334	Tay sách 16
+2335	Tay sách 32
+2336	Tay sách tùy chỉnh
+2337	Dấu câu thông minh
+2338	Như trong sách
+2339	Nguồn / hiện có
+2340	Ở phía trên
+2341	Theo vết
+2342	Dùng cái hiện có
+2343	UTF-16
+2344	UTF-8
+2345	Trang trái
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Cỡ thật
+2350	Thêm quy tắc biến đổi
+2351	Cài đặt PDF nâng cao
+2352	Căn chỉnh khi in: giữa
+2353	Căn chỉnh khi in: đều
+2354	Căn chỉnh khi in: trái
+2355	Căn chỉnh khi in: phải
+2356	Tất cả quy tắc biến đổi
+2357	Cạnh đóng gáy
+2358	Tràn lề và lề máy in
+2359	Ngắt từ dài
+2360	Khoảng cách cột
+2361	Cột
+2362	Trước và sau
+2363	So sánh thay đổi khi chuẩn bị
+2364	Mục lục in
+2365	Báo cáo chuyển đổi
+2366	Số bản
+2367	Bìa in
+2368	Chế độ bìa
+2369	Dấu xén
+2370	CSS in
+2371	Gỡ bỏ gạch nối cuối dòng
+2372	Phát hiện chương
+2373	Phát hiện đề mục
+2374	Chẩn đoán chuyển đổi
+2375	In
+2376	In hai mặt
+2377	Xuất PDF
+2378	Gỡ bỏ lề giả
+2379	Lọc kiểu
+2380	Hình ảnh đầu và văn bản thay thế
+2381	Thụt lề dòng đầu khi in
+2382	Vừa trang
+2383	Phông chữ in
+2384	Tăng cỡ chữ in
+2385	Thang cỡ, họ và cách nhúng phông chữ
+2386	Giảm cỡ chữ in
+2387	Cỡ chữ in
+2388	Chân trang chạy
+2389	Cước chú in
+2390	Lề gáy
+2391	Tiêu đề chạy
+2392	Xử lý phỏng đoán
+2393	Bật xử lý phỏng đoán
+2394	Gạch nối từ
+2395	Bình trang
+2396	Chỉ mục in
+2397	Bảng mã đầu vào
+2398	Kiểm tra thay đổi khi chuẩn bị
+2399	Trình kiểm tra cài đặt in
+2400	Giữ liền nhau

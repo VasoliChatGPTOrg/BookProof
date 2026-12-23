@@ -1,0 +1,279 @@
+Original	ต้นฉบับ
+Revision	ฉบับแก้ไข
+Draft	ฉบับร่าง
+Comparison	การเปรียบเทียบ
+Changes	การเปลี่ยนแปลง
+Correction	คำแก้ไข
+Reviewed	ตรวจทานแล้ว
+Synchronization	การซิงค์
+Code	โค้ด
+Design	ออกแบบ
+Split	แยก
+Workspace	พื้นที่ทำงาน
+Panels	แผง
+Inspector	ตัวตรวจสอบ
+Recovery versions	เวอร์ชันกู้คืน
+Annotations	คำอธิบายประกอบ
+Highlight	ไฮไลต์
+Bookmarks	บุ๊กมาร์ก
+Ink	หมึก
+OCR	OCR
+Scan	ภาพสแกน
+Source coordinates	พิกัดในฉบับพิมพ์
+Rules	กฎ
+Dry run	ทดลองเรียกใช้
+Accept	ยอมรับ
+Reject	ปฏิเสธ
+Soft hyphen	ยัติภังค์เผื่อเลือก
+Contents	สารบัญ
+Index	ดัชนี
+Manifest	แมนิเฟสต์
+Reading order (spine)	ลำดับการอ่าน (spine)
+Page list	รายการหน้า
+Page marker	เครื่องหมายหน้า
+Page break	ตัวแบ่งหน้า
+Metadata	ข้อมูลเมตา
+Resources	ทรัพยากร
+Anchor	จุดยึด
+Footnote	เชิงอรรถ
+Endnote	อ้างอิงท้ายเรื่อง
+Caption	คำบรรยาย
+Heading	หัวเรื่อง
+Styles	สไตล์
+Theme	ธีม
+Proofing	การพิสูจน์อักษร
+Spelling	การสะกด
+Grammar	ไวยากรณ์
+Dictionary	พจนานุกรม
+Suggestion	คำแนะนำ
+Validation	การตรวจสอบความถูกต้อง
+Findings	สิ่งที่พบ
+Problems	ปัญหา
+Citations	การอ้างอิง
+Bibliography	บรรณานุกรม
+References	รายการอ้างอิง
+Locator	ตัวระบุตำแหน่ง
+Citation style	สไตล์การอ้างอิง
+edition	ฉบับพิมพ์
+Print profile	โปรไฟล์การพิมพ์
+Preflight	การตรวจก่อนพิมพ์
+Imposition	การจัดหน้ายก
+Signature 16	ยก 16 หน้า
+Bleed	ระยะตัดตก
+Crop marks	เครื่องหมายตัดเจียน
+Gutter	ขอบเย็บกระดาษ
+Creep per sheet	ระยะเหลื่อมต่อแผ่น
+Running header	หัวกระดาษประจำหน้า
+Duplex	การพิมพ์สองด้าน
+Booklet	สมุดเล่มเล็ก
+Hyphenation	การใส่ยัติภังค์
+Minimum widow lines	จำนวนบรรทัดขั้นต่ำที่ต้นหน้า
+Minimum orphan lines	จำนวนบรรทัดขั้นต่ำที่ท้ายหน้า
+PDF outline / bookmarks	เค้าร่าง/บุ๊กมาร์ก PDF
+Transliteration	การปริวรรตอักษร
+Accessibility	การช่วยการเข้าถึง
+Image without alternative text	รูปภาพที่ไม่มีข้อความแสดงแทน
+Text with too little contrast	ข้อความที่มีความคมชัดต่ำเกินไป
+Language	ภาษา
+Open	เปิด
+Save	บันทึก
+Save as	บันทึกเป็น
+Close	ปิด
+Cancel	ยกเลิก
+Apply	นำไปใช้
+OK	ตกลง
+Yes	ใช่
+No	ไม่ใช่
+Insert	แทรก
+Delete	ลบ
+Remove	เอาออก
+Replace	แทนที่
+Edit	แก้ไข
+Add	เพิ่ม
+Undo	เลิกทำ
+Redo	ทำซ้ำ
+Copy	คัดลอก
+Cut	ตัด
+Paste	วาง
+Find	ค้นหา
+Search	ค้นหา
+Filter	กรอง
+Select	เลือก
+Choose	เลือก
+Show	แสดง
+Hide	ซ่อน
+Move up	ย้ายขึ้น
+Move down	ย้ายลง
+Rename	เปลี่ยนชื่อ
+Discard	ละทิ้ง
+Restore	คืนค่า
+Reset	รีเซ็ต
+Refresh	รีเฟรช
+Update	อัปเดต
+Import	นำเข้า
+Export	ส่งออก
+Preview	แสดงตัวอย่าง
+Print	พิมพ์
+Publish	เผยแพร่
+Run	เรียกใช้
+Stop	หยุด
+Continue	ดำเนินการต่อ
+Retry	ลองใหม่
+Browse	เรียกดู
+New	ใหม่
+Duplicate	ทำสำเนา
+Merge	ผสาน
+Undock	ปลดออก
+Zoom	ซูม
+Settings	การตั้งค่า
+Preferences	การกำหนดลักษณะ
+Options	ตัวเลือก
+Default	ค่าเริ่มต้น
+Custom	กำหนดเอง
+Automatic	อัตโนมัติ
+None	ไม่มี
+All	ทั้งหมด
+Current	ปัจจุบัน
+Previous	ก่อนหน้า
+Next	ถัดไป
+First	แรก
+Last	สุดท้าย
+File	ไฟล์
+Folder	โฟลเดอร์
+Path	เส้นทาง
+Document	เอกสาร
+Book	หนังสือ
+Project	โครงการ
+Edition	ฉบับพิมพ์
+Chapter	บท
+Section	ส่วน
+Page	หน้า
+Paragraph	ย่อหน้า
+Sentence	ประโยค
+Word	คำ
+Character	อักขระ
+Line	บรรทัด
+Column	คอลัมน์
+Row	แถว
+Cell	เซลล์
+Table	ตาราง
+List	รายการ
+Image	รูปภาพ
+Cover	ปก
+Link	ลิงก์
+Target	เป้าหมาย
+Label	ป้ายชื่อ
+Note	บันทึกย่อ
+Marker	เครื่องหมาย
+Selection	ส่วนที่เลือก
+Caret	เคอร์เซอร์
+Range	ช่วง
+Block	บล็อก
+Element	องค์ประกอบ
+Attribute	แอตทริบิวต์
+Property	คุณสมบัติ
+Value	ค่า
+Class	คลาส
+Tag	แท็ก
+Selector	ซีเล็กเตอร์
+Style sheet	สไตล์ชีต
+Source	ซอร์ส
+Text	ข้อความ
+Font	ฟอนต์
+Size	ขนาด
+Spacing	ระยะห่าง
+Margin	ระยะขอบ
+Indent	การเยื้อง
+Alignment	การจัดแนว
+Colour	สี
+Border	เส้นขอบ
+Layout	เค้าโครง
+Panel	แผง
+Tab	แท็บ
+Window	หน้าต่าง
+Dialog	กล่องโต้ตอบ
+Ribbon	ริบบอน
+Toolbar	แถบเครื่องมือ
+Status bar	แถบสถานะ
+Button	ปุ่ม
+Field	ช่อง
+Shortcut	แป้นพิมพ์ลัด
+Command	คำสั่ง
+View	มุมมอง
+Theme	ธีม
+Light	สว่าง
+Dark	มืด
+High contrast	ความคมชัดสูง
+Error	ข้อผิดพลาด
+Warning	คำเตือน
+Message	ข้อความแจ้ง
+Valid	ถูกต้อง
+Invalid	ไม่ถูกต้อง
+Unsaved	ยังไม่ได้บันทึก
+Saved	บันทึกแล้ว
+Applied	นำไปใช้แล้ว
+Pending	รอดำเนินการ
+Missing	ขาดหายไป
+Empty	ว่าง
+Unknown	ไม่รู้จัก
+Available	พร้อมใช้งาน
+Unavailable	ไม่พร้อมใช้งาน
+Read only	อ่านอย่างเดียว
+Printer	เครื่องพิมพ์
+Paper	กระดาษ
+Sheet	แผ่น
+Header	หัวกระดาษ
+Footer	ท้ายกระดาษ
+Outline	เค้าร่าง
+Profile	โปรไฟล์
+Reader	ผู้อ่าน
+Editor	ตัวแก้ไข
+Author	ผู้เขียน
+Title	ชื่อเรื่อง
+Publisher	สำนักพิมพ์
+Year	ปี
+Language	ภาษา
+Library	ไลบรารี
+Collection	คอลเลกชัน
+Record	ระเบียน
+Item	รายการ
+Identifier	ตัวระบุ
+API key	คีย์ API
+Account	บัญชี
+Password	รหัสผ่าน
+Rule	กฎ
+Pattern	รูปแบบ
+Regular expression	นิพจน์ทั่วไป
+Match	รายการที่ตรงกัน
+Replacement	ข้อความแทนที่
+History	ประวัติ
+Version	เวอร์ชัน
+Backup	ข้อมูลสำรอง
+Report	รายงาน
+Result	ผลลัพธ์
+Quotation marks	เครื่องหมายคำพูด
+Dash	เครื่องหมายขีด
+Superscript	ตัวยก
+Subscript	ตัวห้อย
+Bold	ตัวหนา
+Italic	ตัวเอียง
+Underline	ขีดเส้นใต้
+! Commands	Bare verb without การ, กรุณา or โปรด: บันทึก, แทรกตาราง, นำไปใช้. Names of things, groups and dialogs may be nouns (การตั้งค่า, การจัดรูปแบบ).
+! Address	Leave the reader out where possible; otherwise คุณ. Neutral written Thai without ครับ/ค่ะ. Instructions are plain verbs (เลือก…, วางเคอร์เซอร์…); no โปรด.
+! Failure	cannot / could not = ไม่สามารถ…ได้ or short …ไม่ได้; “was not imported” = ไม่ได้นำเข้า…; “no longer” = …อีกต่อไป / …แล้ว.
+! Quotation marks	“…” everywhere, also where English has '…' around an argument.
+! Punctuation	No full stop at the end of a sentence; one space between sentences and clauses. No comma between clauses. Colon directly after the word, then a space. Ellipsis … directly after the word. Dates, code and formats keep their punctuation.
+! Numbers	{0} with a space on both sides and a classifier after it: เอกสาร {0} ฉบับ, การเปลี่ยนแปลง {0} รายการ, ไฟล์ {0} ไฟล์. In summaries: เอกสารที่เปลี่ยน: {0}. Ordinals: หน้า {0}, บรรทัด {0}.
+! Foreign words	Latin names stay in Latin letters with a space on both sides next to Thai letters: ไฟล์ EPUB นี้, โค้ด XHTML ที่. No plural or ending is added.
+! Repetition sign	Write ๆ with a space before and after it: ต่าง ๆ
+! The views	มุมมองโค้ด, มุมมองออกแบบ, มุมมองแยก in sentences; โค้ด, ออกแบบ, แยก as captions.
+! Source	ซอร์ส = the HTML text of a document. แหล่งข้อมูล = one of the compared books or files. แหล่งที่มา = a cited work.
+! Notes	บันทึกย่อ = a reader's own note; หมายเหตุ = notes inside the book and remarks.
+! active	ที่ใช้งานอยู่; current = ปัจจุบัน; selected and chosen = ที่เลือก.
+! Spine in sentences	ลำดับการอ่าน; the addition (spine) only where English explains it.
+! Preview as a noun	ตัวอย่าง; as a command แสดงตัวอย่าง.
+! Merge documents, join blocks	รวม; ผสาน is for table cells, styles and versions.
+! Pane	บานหน้าต่าง; panel = แผง; dock back (redock) = นำกลับเข้าที่; float = ลอย / แสดงในหน้าต่างแยก.
+! Reader as a program	โปรแกรมอ่าน; a person = ผู้อ่าน. Screen reader = โปรแกรมอ่านหน้าจอ.
+! Stage, plan	ขั้นตอน, แผน. Fragment = แฟรกเมนต์. Namespace = เนมสเปซ. Inline = อินไลน์. Wrap / unwrap an element = ครอบ / เลิกครอบ. Thematic break = เส้นคั่นเนื้อหา.
+! Undo in sentences	…ซึ่งเลิกทำได้ด้วย “เลิกทำ”; names of buttons inside a sentence stand in “…”.

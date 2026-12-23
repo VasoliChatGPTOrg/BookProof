@@ -1,0 +1,300 @@
+3601	không có đoạn khớp trong nguồn này
+3602	{0} · {1} · {2}: {3}
+3603	Tương ứng
+3604	Xác nhận rằng vị trí trích được so sánh ở hàng đã chọn chỉ cùng một đoạn với một vị trí trích trong lược đồ khác của tác phẩm, kèm căn cứ bạn đã kiểm tra. Vị trí trích trong lược đồ của tác phẩm khác được ghi nhận là đoạn song song và liệt kê riêng.
+3605	Lược đồ tương ứng
+3606	Vị trí trích tương ứng
+3607	Căn cứ (bảng đối chiếu, ấn bản, trang)
+3608	Xác nhận tương ứng
+3609	Gỡ bỏ tương ứng
+3610	Hiện trong ngăn của nó
+3611	Hiện trong từng nguồn
+3612	Chọn một hàng của bảng so sánh trước.
+3613	Dự án đã thay đổi trong khi bảng so sánh ấn bản đang mở. Hãy mở lại.
+3614	{0} đã thay đổi kể từ lần so sánh và được giữ nguyên.
+3615	{0} không được hiện; hãy hiện ngăn của nó để xem đoạn khớp.
+3616	{0} có bản nháp đang chờ ở đó; hãy áp dụng hoặc bỏ bản nháp trước.
+3617	Đang hiện {0} trong {1}.
+3618	Cấu hình xác thực đang dùng không cho phép phần tử span và thuộc tính ID mà trích dẫn cần.
+3619	Cấu hình xác thực đang dùng không cho phép mã đánh dấu chú thích mà trích dẫn theo kiểu chú thích cần: các phần tử a, aside, p và span với các thuộc tính id, href, epub:type, role và xmlns:epub.
+3620	Sách đã có danh mục tham khảo được tạo trong {0}, và mỗi sách chỉ chứa một danh mục. Hãy chỉnh sửa hoặc gỡ bỏ nó trước khi tạo danh mục khác.
+3621	Tài liệu này đã có danh mục tham khảo được tạo, và mỗi sách chỉ chứa một danh mục. Hãy chỉnh sửa hoặc gỡ bỏ nó trước khi tạo danh mục khác.
+3622	Danh mục tham khảo phải nằm giữa các khối hoặc ở ranh giới đoạn văn, không nằm trong đề mục, danh sách, bảng hay phần tử nội tuyến.
+3623	Sách không có trích dẫn nào đã xác định được nguồn hoặc tài liệu tham khảo nào được đưa vào riêng. Hãy liên kết một trích dẫn hoặc chọn tài liệu trong Cài đặt danh mục tham khảo.
+3624	Kiểu này cho ra mục trống với mọi tài liệu được trích dẫn, nên không có danh mục tham khảo nào được chèn. Hãy bổ sung siêu dữ liệu của tài liệu hoặc chọn kiểu khác.
+3625	Đặt con trỏ vào nơi cần chèn danh mục tham khảo thay vì chọn văn bản.
+3626	Tài liệu này viết XHTML với tiền tố không gian tên; danh mục tham khảo chỉ có thể chèn vào tài liệu dùng không gian tên XHTML mặc định.
+3627	Sách không có tài liệu nào trong thứ tự đọc chỉnh sửa được để chứa danh mục tham khảo.
+3628	Kiểu trích dẫn “{0}” không định nghĩa danh mục tham khảo. Hãy chọn kiểu có danh mục tham khảo.
+3629	Đặt con trỏ trong văn bản của một đoạn văn hoặc khối văn bản khác, ngoài thẻ và liên kết, để thêm trích dẫn.
+3630	Con trỏ nằm trong văn bản của một trích dẫn khác. Hãy đặt con trỏ trước hoặc sau trích dẫn đó.
+3631	Tài liệu này không nằm trong thứ tự đọc (spine) của sách, nên trích dẫn trong đó sẽ không được đánh số và không có trong danh mục tham khảo. Hãy thêm trích dẫn vào một tài liệu thuộc thứ tự đọc.
+3632	Áp dụng hoặc bỏ bản nháp của {0} trước khi làm mới trích dẫn; việc làm mới sẽ ghi lại tài liệu đó.
+3633	Sách không có trích dẫn trong thứ tự đọc và không có danh mục tham khảo được tạo, nên không có gì để làm mới. Hãy thêm hoặc liên kết trích dẫn trước.
+3634	Sách hoặc trích dẫn trong sách đã thay đổi sau khi xem trước lần làm mới. Hãy làm mới lại để xem các thay đổi hiện tại.
+3635	Kiểu trích dẫn không cho ra văn bản nào với các tài liệu này. Hãy chọn tài liệu khác hoặc bổ sung siêu dữ liệu.
+3636	Chỉ có thể thay thế vùng chọn nằm trong một đoạn văn, chứa trọn các phần tử nội tuyến không có ID và không có văn bản trích dẫn. Hãy thêm trích dẫn tại con trỏ.
+3637	Kiểu trích dẫn “{0}” của dự án không có trong bản BookProof này. Hãy chọn kiểu khác; văn bản trích dẫn trong sách không thay đổi.
+3638	Không thể đọc kiểu trích dẫn đã nhập “{0}” của dự án: {1} Hãy chọn kiểu khác; văn bản trích dẫn trong sách không thay đổi.
+3639	Việc phân biệt các trích dẫn cần hơn {0} lần kết xuất trích dẫn.
+3640	Kiểu trích dẫn hoặc tệp ngôn ngữ trích dẫn có hơn {0} phần tử hoặc lồng nhau sâu hơn {1} cấp.
+3641	Dữ liệu thư mục chứa ID mục “{0}” nhiều hơn một lần.
+3642	“{0}” cho kết quả trống với kiểu này vì thiếu siêu dữ liệu.
+3643	Không có tệp ngôn ngữ trích dẫn nào khớp với ngôn ngữ: {0}.
+3644	Không có tệp ngôn ngữ trích dẫn nào định nghĩa thuật ngữ “{0}”; thuật ngữ này không cho ra văn bản.
+3645	Một trích dẫn dẫn “{0}”, vốn không có trong dữ liệu thư mục; mục này bị bỏ qua.
+3646	Dòng {1}: thuộc tính kiểu “{0}” không được hỗ trợ và không có tác dụng.
+3647	Dòng {1}: phần tử kiểu “{0}” không được hỗ trợ và không cho ra văn bản.
+3648	Dòng {1}: thiết lập kiểu “{0}” không được hỗ trợ; giá trị mặc định được dùng.
+3649	Còn {0} phát hiện về trích dẫn không được liệt kê.
+3650	Dữ liệu thư mục không phải CSL JSON hợp lệ, hoặc có mục không có ID.
+3651	Dữ liệu thư mục lớn hơn {0} byte.
+3652	Tệp ngôn ngữ trích dẫn không phải tệp ngôn ngữ CSL đúng cú pháp.
+3653	Tệp ngôn ngữ trích dẫn lớn hơn {0} ký tự.
+3654	Kiểu trích dẫn cần hơn {0} bước kết xuất cho một trích dẫn hoặc một mục.
+3655	Đây là kiểu trích dẫn phụ thuộc. Hãy cài đặt kiểu gốc của nó ({0}) và chọn kiểu đó.
+3656	Kiểu trích dẫn gọi macro đệ quy hoặc sâu hơn {0} cấp.
+3657	Kiểu trích dẫn không phải kiểu CSL 1.0 đúng cú pháp.
+3658	Kiểu trích dẫn lớn hơn {0} ký tự.
+3659	Kiểu trích dẫn gọi macro “{0}” mà nó không định nghĩa.
+3660	Phiên bản CSL “{0}” không được hỗ trợ; hãy chọn kiểu CSL 1.0.
+3661	Không thể kết xuất cùng lúc hơn {0} mục được trích dẫn.
+3662	Không thể kết xuất cùng lúc hơn {0} mục thư mục.
+3663	Đã thêm {0} tại “{1}” trên trang PDF {2}.
+3664	Đã nhập từ dấu mốc của sách: {0} được thêm, {1} đã ghi từ trước, {2} khớp với vị trí hiện có, {3} xung đột với chúng, {4} chưa đặt được, {5} không phải nhãn của lược đồ.
+3665	{0} khoảng được thêm mà không có điểm cuối vì không thể neo điểm cuối.
+3666	{0} dấu mốc tham chiếu thuộc các lược đồ khác ({1}).
+3667	Văn bản này chưa được tải.
+3668	Đặt con trỏ trong văn bản của một tài liệu thuộc thứ tự đọc, không đặt trong thẻ.
+3669	Không có văn bản nào sau con trỏ trong tài liệu này.
+3670	Văn bản sau con trỏ không nằm trong phần tử nào có ID; hãy đặt ID cho đoạn văn trước.
+3671	ID của phần tử tại con trỏ bị lặp lại nên không thể neo vị trí.
+3672	Các nhãn ở cùng vị trí
+3673	Xác nhận cặp đã chọn
+3674	Không có nhãn nào khác ở vị trí này
+3675	Xác nhận đoạn song song giữa các tác phẩm
+3676	Gỡ bỏ đoạn song song
+3677	Đã ghi nhận: {0} song song với {1} trong tác phẩm khác. Hoàn tác sẽ gỡ bỏ.
+3678	Đã gỡ bỏ quan hệ song song giữa {0} và {1}. Hoàn tác sẽ khôi phục.
+3679	{0} · đoạn song song với {1} trong {2}: {3}
+3680	{0} = {1} (cùng vị trí)
+3681	Các nhãn này không còn ở cùng một vị trí, hoặc tương ứng đã được ghi nhận.
+3682	Cả hai nhãn ở cùng một vị trí trong văn bản.
+3683	đã ghi hình chữ nhật trên trang quét
+3684	OCR đã đọc {0} trang không có lớp văn bản; {1} trang không đọc được.
+3685	Tesseract OCR chưa được cài đặt nên không thể đọc các trang không có lớp văn bản.
+3686	Ngôn ngữ OCR cho các trang không có lớp văn bản (mã Tesseract, chẳng hạn deu+lat)
+3687	“{0}” không phải danh sách mã ngôn ngữ Tesseract như deu+lat; chưa nhập gì.
+3688	Tesseract không có dữ liệu huấn luyện cho các ngôn ngữ OCR này: {0}. Hãy cài đặt dữ liệu, hoặc đổi hay xóa ngôn ngữ OCR; chưa nhập gì.
+3689	Chưa chỉ định ngôn ngữ OCR nên các trang không có lớp văn bản không được đọc.
+3690	Thêm tại con trỏ
+3691	Nhập dấu mốc của bản hiệu đính
+3692	Nhập dấu mốc của bản gốc
+3693	Đặt con trỏ trong văn bản của tài liệu ở Mã hoặc Thiết kế, rồi mở lại tọa độ nguồn.
+3694	trong bản gốc
+3695	Nhập tiêu đề danh mục tham khảo dài tối đa {0} ký tự.
+3696	Tiêu đề danh mục tham khảo không được chứa ký tự không hợp lệ trong XHTML.
+3697	Chọn ít nhất một tài liệu trong thư viện tài liệu tham khảo của dự án.
+3698	Văn bản này đã được liên kết với chính các tài liệu đó.
+3699	Khoảng trích dẫn đã chọn không còn khớp với bản hiệu đính. Hãy chọn lại.
+3700	Áp dụng hoặc bỏ các chỉnh sửa trong tài liệu chứa trích dẫn trước khi thay đổi điểm neo của nó.
+3701	Thư viện trích dẫn đã thay đổi. Hãy mở lại và thử lại.
+3702	Thư viện trích dẫn chứa tài liệu hoặc điểm neo không hợp lệ hay không được hỗ trợ.
+3703	Hệ thống tham chiếu chứa tác phẩm, nguồn, lược đồ, nhãn hoặc tọa độ không hợp lệ hay không được hỗ trợ.
+3704	Hệ thống tham chiếu của dự án sai cú pháp tại {0}.
+3705	Văn bản của một tọa độ tham chiếu không còn khớp với bản hiệu đính. Hãy chọn lại.
+3706	Áp dụng hoặc bỏ các chỉnh sửa trong tài liệu chứa tọa độ tham chiếu trước khi thay đổi điểm neo của nó.
+3707	So sánh từ một đến {0} bản văn khác nhau.
+3708	Tương ứng này đã được ghi nhận.
+3709	Tương ứng nối các ấn bản của cùng một tác phẩm. Hãy chọn vị trí trích trong một lược đồ của cùng tác phẩm.
+3710	Tương ứng nối vị trí trích của hai lược đồ khác nhau. Trong cùng một lược đồ, các nhãn giống nhau vốn đã chỉ cùng một đoạn.
+3711	Chọn tệp BibTeX (.bib), RIS (.ris) hoặc CSL JSON (.json).
+3712	Danh mục tham khảo chứa dữ liệu sai cú pháp hoặc không được mã hóa bằng UTF-8.
+3713	Không thể viết nhãn này trong lược đồ tham chiếu này.
+3714	Tài liệu đã chọn có bản nháp đang chờ. Hãy áp dụng hoặc bỏ bản nháp trước khi trích, để vị trí trích mô tả đúng văn bản được dẫn.
+3715	Không thể định nghĩa lược đồ: tên phải là văn bản thuần và tiền tố phải giữ cho nhãn đọc được.
+3716	Lược đồ tham chiếu không còn được định nghĩa. Hãy mở lại tọa độ nguồn và thử lại.
+3717	Lược đồ tham chiếu không còn được định nghĩa trong dự án này.
+3718	Hệ thống tham chiếu đã thay đổi. Hãy mở lại và thử lại.
+3719	Chọn văn bản trích dẫn trong một đoạn văn, không cắt ngang thẻ.
+3720	Chọn văn bản cần trích trong một tài liệu của bản hiệu đính thuộc thứ tự đọc, không cắt ngang thẻ.
+3721	Hệ thống tham chiếu của dự án dùng phiên bản định dạng {0}; bản BookProof này đọc phiên bản {1}. Hãy mở dự án bằng BookProof mới hơn.
+3722	Quan hệ song song nối các đoạn của hai tác phẩm khác nhau. Với hai lược đồ của cùng một tác phẩm, hãy xác nhận tương ứng.
+3723	Loạt duyệt đã chấp thuận đã thay đổi. Hãy xem trước lại phạm vi hiện tại của nó.
+3724	Chọn một tệp nguồn cho loạt duyệt này.
+3725	Mở Bản gốc và Bản hiệu đính trước khi duyệt thay đổi.
+3726	Phiên làm việc đã thay đổi trong khi sửa điểm khác biệt. Công việc hiện tại của bạn được giữ lại; hãy so sánh lại.
+3727	Thay đổi này vượt qua ranh giới tài liệu XHTML. Hãy chỉnh sửa riêng từng tài liệu liên quan.
+3728	Thay đổi này đã cũ; hãy so sánh lại.
+3729	Thay đổi này chỉ ảnh hưởng đến dấu phân cách khối được tạo tự động. Hãy chỉnh sửa văn bản xung quanh.
+3730	Chấp nhận các quyết định này cho Bản hiệu đính
+3731	+
+3732	Mọi loại
+3733	Tất cả
+3734	Đã thêm
+3735	Cước chú
+3736	Từ có thể bị thiếu
+3737	Ngắt trang bản in
+3738	Cấu trúc đoạn văn
+3739	Dấu câu
+3740	Cấu trúc ngữ nghĩa
+3741	Kiểu
+3742	Văn bản
+3743	Đã đổi
+3744	Văn bản khớp có thẻ khối khác nhau. Vai trò ngữ nghĩa đã thay đổi; ý định của tác giả vẫn cần được xem xét.
+3745	Mã nguồn CSS nhúng khác nhau trong cùng một tài nguyên. Hiệu quả hiển thị tính được có thể vẫn tương đương.
+3746	Một cước chú của Bản hiệu đính không có cặp trong cước chú hay văn bản chính của Bản gốc. Việc ghép cặp tự động cần được xem xét.
+3747	Một cước chú của Bản gốc không có cặp trong cước chú hay văn bản chính của Bản hiệu đính. Việc ghép cặp tự động cần được xem xét.
+3748	Một cước chú đã chuyển chỗ trong tệp của nó hoặc sang tệp khác; cặp của nó được tìm theo văn bản và tham chiếu, và mọi thay đổi văn bản bên trong được hiện ở đây. Việc ghép cặp tự động cần được xem xét.
+3749	Một cước chú của Bản gốc nằm trong văn bản chính của Bản hiệu đính. Việc ghép cặp tự động cần được xem xét.
+3750	Một phần văn bản chính của Bản gốc là cước chú trong Bản hiệu đính. Việc ghép cặp tự động cần được xem xét.
+3751	Tham chiếu đến một cước chú đã ghép cặp nằm trong văn bản khác.
+3752	Tham chiếu đến một cước chú đã ghép cặp có số hoặc nhãn khác.
+3753	Văn bản của một cước chú đã ghép cặp khác nhau.
+3754	Thẻ ngữ nghĩa, ngôn ngữ, vai trò hoặc đích liên kết khác nhau trong văn bản khớp. Sự tương ứng và ý nghĩa của chúng cần được xem xét.
+3755	Phạm vi chữ đậm, nghiêng, chỉ số trên hoặc chỉ số dưới khác nhau trong văn bản khớp giống hệt.
+3756	Bản hiệu đính có một ngắt trang bản in không có kết quả khớp trong Bản gốc. Việc so khớp tự động cần được xem xét.
+3757	Một ngắt trang bản in của Bản gốc không có kết quả khớp trong Bản hiệu đính. Việc so khớp tự động cần được xem xét.
+3758	Một ngắt trang bản in đã khớp nằm trong văn bản khác: ngắt trang đã chuyển chỗ.
+3759	Một ngắt trang bản in đã khớp có nhãn trang khác.
+3760	Các đoạn văn đã được gộp: văn bản khớp vượt qua một chỗ ngắt đoạn của bản gốc trong cùng một đoạn văn của bản hiệu đính. Ranh giới tài nguyên đơn thuần không được tính.
+3761	Một đoạn văn đã được tách: văn bản khớp vượt qua một chỗ ngắt đoạn của bản hiệu đính trong cùng một đoạn văn của bản gốc. Ranh giới tài nguyên đơn thuần không được tính.
+3762	Chỉ có dấu câu khác nhau trong đoạn khác biệt này. Điều đó không cho biết phiên bản nào đúng.
+3763	Việc kiểm tra chú thích hoặc siêu dữ liệu đã tìm thấy điểm khác biệt. Kết quả so khớp tự động và ý nghĩa của nó cần được xem xét.
+3764	Lớp hoặc khai báo kiểu nội tuyến trong mã nguồn khác nhau ở văn bản khớp. Hiệu quả hiển thị tính được có thể vẫn tương đương.
+3765	Mã nguồn CSS khác nhau. Hiệu quả hiển thị tính được có thể vẫn tương đương.
+3766	Văn bản khác nhau. Nguyên nhân và tính đúng đắn cần được xem xét.
+3767	Có từ chỉ xuất hiện ở một bên. Khả năng bỏ sót chỉ là gợi ý tự động; cũng có thể đó là chủ ý thêm hoặc xóa.
+3768	{0} · {1}
+3769	{0} · {1} thay đổi
+3770	{0} · {1} thay đổi
+3771	 · dòng {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Bản gốc: {0}\nBản hiệu đính: {1}
+3774	Tổng quan thay đổi. {0}
+3775	Chọn một dấu để tìm đến thay đổi.
+3776	Không có thay đổi hiển thị trong tổng quan.
+3777	Trên: Bản gốc. Dưới: Bản hiệu đính. Dấu đặc phủ văn bản đã đổi; dấu rỗng là điểm neo của chỗ chèn hoặc xóa. Đường viền nối thay đổi đã chọn. Dấu chéo là thay đổi đã duyệt. Bấm vào một dải để chọn thay đổi hiển thị gần nhất. Phím mũi tên di chuyển theo thứ tự so sánh; Home/End nhảy đến thay đổi đầu/cuối; Enter trở lại thay đổi đã chọn. Các dấu dày đặc có thể chồng lên nhau; bàn phím đi qua mọi thay đổi hiển thị. Không tính bản nháp đang chờ.
+3778	{0} / {1} · {2}
+3779	Thay đổi {0}/{1}: {2}; {3}.\nBản gốc: {4}\nBản hiệu đính: {5}
+3780	 · trang {0}
+3781	{0} · {1} ¶ {2}
+3782	Đang chờ duyệt
+3783	Đã gỡ bỏ
+3784	Đã duyệt
+3785	Đã bỏ qua
+3786	Loại thay đổi
+3787	Khác biệt quan sát được
+3788	Gợi ý — cần xem xét
+3789	Loại thay đổi và căn cứ
+3790	Tổng quan chỉ đọc về các căn cứ trong nội dung đã áp dụng. Từ có thể bị thiếu cần được xem xét. Thay đổi về định dạng nội tuyến và mã nguồn CSS không có nghĩa là có lỗi hiển thị. Căn cứ về đoạn văn bỏ qua ranh giới tệp. Văn bản và cấu trúc theo phạm vi so sánh đã chọn; các phát hiện về trang, chú thích và siêu dữ liệu cũng được đưa vào. Không tính bản nháp đang chờ.
+3791	{0} quan sát · phạm vi văn bản: {1}
+3792	Tài nguyên không rõ
+3793	Kết quả so sánh mô tả các nguồn đã áp dụng hiện tại.
+3794	Kết quả so sánh mô tả các nguồn đã áp dụng; bản nháp của bản hiệu đính đang chờ và chưa được so sánh.
+3795	 · đã áp dụng / bản nháp đang chờ
+3796	Nguồn đã áp dụng đã thay đổi. Kết quả so sánh sẽ cập nhật khi làm mới.
+3797	 · đã cũ
+3798	Nội tuyến
+3799	24 thay đổi
+3800	Đã duyệt 8/24
+3801	Đã duyệt 8
+3802	Văn bản chính
+3803	Văn bản chính + cước chú
+3804	Thay đổi tiếp
+3805	Tệp tiếp
+3806	Không có điểm neo văn bản
+3807	Không có quan sát nào thuộc loại này.
+3808	Mở tham chiếu Bản gốc
+3809	Mở nguồn Bản gốc
+3810	Mở tham chiếu Bản hiệu đính
+3811	Mở nguồn Bản hiệu đính
+3812	Đang chờ
+3813	Kiểu nghiêng
+3814	Từ bị thiếu
+3815	Sửa lỗi OCR
+3816	Ngắt đoạn
+3817	Dấu câu
+3818	Thay đổi trước
+3819	Tệp trước
+3820	−
+3821	{0} thay đổi đã khôi phục về văn bản gốc; không còn khác biệt
+3822	Đã khôi phục
+3823	Đoạn khác biệt hiển thị: {0}; quyết định mới: {1}; đã duyệt từ trước: {2}; tệp: {3}; đoạn khác biệt bị loại trừ: {4}.
+3824	Bản nháp nguồn đang chờ bị loại trừ: {0}. Hoàn tác theo chính sách lịch sử chung của bản nháp và Bản hiệu đính.
+3825	{0} · đoạn khác biệt hiển thị: {1} · quyết định mới: {2}
+3826	Các tệp trong loạt này
+3827	Chỉ gồm các đoạn khác biệt trong các tệp được liệt kê và khớp với bộ lọc Thay đổi hiện tại. Phạm vi này không phụ thuộc vào vùng nhìn thấy của trình soạn thảo. Chấp nhận sẽ giữ văn bản Bản hiệu đính và ghi các quyết định mà không sao chép nội dung nguồn. Cả loạt là một bước Hoàn tác; Hoàn tác chỉ khôi phục các quyết định của loạt và giữ các quyết định sau đó nằm ngoài loạt.
+3828	Phạm vi: chỉ những thay đổi được chọn trong danh sách Thay đổi mà bộ lọc hiện tại hiển thị.
+3829	Phạm vi: các đoạn khác biệt hiển thị được neo trong {0}. Bản hiệu đính được giữ lại.
+3830	Xem trước loạt quyết định cho Bản hiệu đính
+3831	Phạm vi: hàng đợi Thay đổi khớp với bộ lọc hiện tại, trên các tệp được liệt kê.
+3832	Duyệt toàn bộ sách
+3833	Bộ lọc duyệt
+3834	Đã duyệt
+3835	Đã duyệt {0}
+3836	Đã duyệt {0}/{1}
+3837	Tìm kiếm thay đổi…
+3838	Cạnh nhau
+3839	Đã bỏ qua
+3840	Thay đổi {0}/{1} · tệp {2}/{3}
+3841	So sánh từng dòng mã nguồn XHTML và CSS đã áp dụng, tách biệt với so sánh văn bản. Các tệp được ghép cặp theo đường dẫn, còn tài liệu có tên khác nhau thì theo thứ tự đọc. Số dòng thuộc về từng bên.
+3842	{0} · {1} thay đổi
+3843	Tệp đã đổi
+3844	Tệp này không có dòng nào thay đổi.
+3845	So sánh nguồn
+3846	{0} (chỉ có trong bản hiệu đính)
+3847	{0} → {1}
+3848	{0} (chỉ có trong Bản gốc)
+3849	{0}/{1} thay đổi{2}
+3850	Thay đổi {0} · {1} · {2}
+3851	Nội dung sửa
+3852	Đang phân tích loại thay đổi đã áp dụng…
+3853	Kết quả so sánh đã thay đổi. Hãy mở lại loại thay đổi trước khi di chuyển.
+3854	Nội dung so sánh: {0} · nguồn đã áp dụng
+3855	Tùy chọn so sánh
+3856	Nội dung so sánh: {0}. Bỏ qua khoảng trắng: {1}. Bỏ qua gạch nối mềm: {2}. Văn bản ẩn: {3}. Dùng nguồn đã áp dụng; bản nháp đang chờ không được so sánh. HTML hiện tại / Toàn bộ EPUB chỉ điều khiển dạng xem tài liệu.
+3857	Đã cập nhật tùy chọn so sánh · nguồn đã áp dụng · bản nháp được giữ lại
+3858	 · Tùy chỉnh
+3859	Khác biệt văn bản giờ được so sánh theo {0}; nguồn đã áp dụng và bản nháp được giữ lại.
+3860	ký tự
+3861	từ
+3862	Loại trừ
+3863	Cước chú/chú thích cuối
+3864	Nhóm thay đổi theo tệp
+3865	Bỏ qua gạch nối mềm
+3866	Bỏ qua gạch nối tùy ý U+00AD khi so sánh văn bản. Gạch nối thông thường vẫn được tính. Gạch nối mềm trong nguồn được giữ nguyên.
+3867	Bỏ qua khoảng trắng
+3868	So sánh các đơn vị văn bản ngữ nghĩa, không tính khoảng trắng. Ranh giới từ, chữ hoa/thường, dấu câu và số vẫn được tính. Văn bản sách và khoảng trắng khi xuất không thay đổi.
+3869	Gồm văn bản ẩn
+3870	Gồm cả văn bản bị ẩn bởi các quy tắc hiển thị CSS và HTML được hỗ trợ. Script và mã kiểu vẫn bị loại trừ; tài nguyên không bao giờ được thực thi hay tải về.
+3871	Bao gồm
+3872	Tùy chọn · Toàn bộ văn bản
+3873	Tùy chọn · Chú thích
+3874	Văn bản ngữ nghĩa
+3875	Khác biệt nguồn
+3876	Nội dung văn bản
+3877	Mở Bản gốc và Bản hiệu đính để xem loại thay đổi.
+3878	Nội dung sửa đã được áp dụng vào Bản hiệu đính.
+3879	Nội dung sửa trùng với Bản hiệu đính; sách không thay đổi.
+3880	Văn bản Bản gốc của đoạn khác biệt đã được khôi phục vào Bản hiệu đính.
+3881	Đang xử lý thao tác duyệt đã chọn…
+3882	Đã ghi quyết định cho Bản hiệu đính: {0}; đã duyệt từ trước: {1}. Một lần Hoàn tác sẽ khôi phục các quyết định của loạt.
+3883	Các đoạn khác biệt đã xem trước đều đã được duyệt. Không thêm bước Hoàn tác mới.
+3884	Bộ lọc duyệt: {0}; tìm kiếm: {1}; phạm vi văn bản: {2}.
+3885	không có
+3886	Nội dung so sánh: {0}. Hàng đợi hiện tại hiện {1} thay đổi. Loạt này gồm cả các thay đổi bị bộ lọc hàng đợi ẩn đi.
+3887	Đã giữ bản hiệu đính; quyết định duyệt đã được ghi.
+3888	Thay đổi này của Bản hiệu đính đã được duyệt.
+3889	Đã đối chiếu thủ công với trang PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Lần đối chiếu PDF trước đã cũ đối với thay đổi/ngữ cảnh này. Hãy xác nhận lại sau khi kiểm tra bản quét.
+3891	{0}: {1}
+3892	So sánh nội dung đã áp dụng · chưa định vị bản nháp của bản hiệu đính
+3893	Thay đổi {0} · {1} · Đã áp dụng
+3894	Giữ văn bản của bản hiệu đính và đánh dấu thay đổi là đã duyệt; không sao chép gì theo cả hai chiều.
+3895	Áp dụng & tiếp
+3896	Ghi văn bản đã sửa vào bản hiệu đính và chọn thay đổi tiếp theo (nội dung sửa → Bản hiệu đính); Bản gốc không bao giờ thay đổi.
+3897	{0}/{1}
+3898	Thay đổi {0}/{1} · {2} · {3} · {4}
+3899	Đánh dấu đang chờ
+3900	Đánh dấu đã duyệt

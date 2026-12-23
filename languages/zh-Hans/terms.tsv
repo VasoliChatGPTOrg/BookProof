@@ -1,0 +1,285 @@
+Original	原版
+Revision	修订版
+Draft	草稿
+Comparison	比较
+Changes	更改
+Correction	更正
+Reviewed	已审阅
+Synchronization	同步
+Code	代码
+Design	设计
+Split	拆分
+Workspace	工作区
+Panels	面板
+Inspector	检查器
+Recovery versions	恢复版本
+Annotations	批注
+Highlight	高亮
+Bookmarks	书签
+Ink	墨迹
+OCR	OCR
+Scan	扫描件
+Source coordinates	来源坐标
+Rules	规则
+Dry run	试运行
+Accept	接受
+Reject	拒绝
+Soft hyphen	软连字符
+Contents	目录
+Index	索引
+Manifest	清单
+Reading order (spine)	阅读顺序（spine）
+Page list	页码列表
+Page marker	页码标记
+Page break	分页符
+Metadata	元数据
+Resources	资源
+Anchor	锚点
+Footnote	脚注
+Endnote	尾注
+Caption	题注
+Heading	标题
+Styles	样式
+Theme	主题
+Proofing	校对
+Spelling	拼写
+Grammar	语法
+Dictionary	词典
+Suggestion	建议
+Validation	验证
+Findings	检查结果
+Problems	问题
+Citations	引文
+Bibliography	参考文献表
+References	参考文献
+Locator	定位符
+Citation style	引文样式
+edition	版次
+Print profile	打印配置
+Preflight	印前检查
+Imposition	拼版
+Signature 16	16 页书帖
+Bleed	出血
+Crop marks	裁切标记
+Gutter	装订线
+Creep per sheet	每张爬移量
+Running header	页眉
+Duplex	双面打印
+Booklet	小册子
+Hyphenation	断字
+Minimum widow lines	最少寡行数
+Minimum orphan lines	最少孤行数
+PDF outline / bookmarks	PDF 大纲/书签
+Transliteration	转写
+Accessibility	无障碍
+Image without alternative text	图片缺少替代文本
+Text with too little contrast	文本对比度不足
+Language	语言
+Open	打开
+Save	保存
+Save as	另存为
+Close	关闭
+Cancel	取消
+Apply	应用
+OK	确定
+Yes	是
+No	否
+Insert	插入
+Delete	删除
+Remove	移除
+Replace	替换
+Edit	编辑
+Add	添加
+Undo	撤销
+Redo	重做
+Copy	复制
+Cut	剪切
+Paste	粘贴
+Find	查找
+Search	搜索
+Filter	筛选
+Select	选择
+Choose	选择
+Show	显示
+Hide	隐藏
+Move up	上移
+Move down	下移
+Rename	重命名
+Discard	放弃
+Restore	还原
+Reset	重置
+Refresh	刷新
+Update	更新
+Import	导入
+Export	导出
+Preview	预览
+Print	打印
+Publish	发布
+Run	运行
+Stop	停止
+Continue	继续
+Retry	重试
+Browse	浏览
+New	新建
+Duplicate	创建副本
+Merge	合并
+Undock	取消停靠
+Zoom	缩放
+Settings	设置
+Preferences	首选项
+Options	选项
+Default	默认
+Custom	自定义
+Automatic	自动
+None	无
+All	全部
+Current	当前
+Previous	上一个
+Next	下一个
+First	第一个
+Last	最后一个
+File	文件
+Folder	文件夹
+Path	路径
+Document	文档
+Book	书籍
+Project	项目
+Edition	版本
+Chapter	章
+Section	节
+Page	页面
+Paragraph	段落
+Sentence	句子
+Word	单词
+Character	字符
+Line	行
+Column	列
+Row	行
+Cell	单元格
+Table	表格
+List	列表
+Image	图片
+Cover	封面
+Link	链接
+Target	目标
+Label	标签
+Note	注释
+Marker	标记
+Selection	所选内容
+Caret	光标
+Range	范围
+Block	块
+Element	元素
+Attribute	属性
+Property	属性
+Value	值
+Class	类
+Tag	标签
+Selector	选择器
+Style sheet	样式表
+Source	源代码
+Text	文本
+Font	字体
+Size	大小
+Spacing	间距
+Margin	边距
+Indent	缩进
+Alignment	对齐方式
+Colour	颜色
+Border	边框
+Layout	布局
+Panel	面板
+Tab	选项卡
+Window	窗口
+Dialog	对话框
+Ribbon	功能区
+Toolbar	工具栏
+Status bar	状态栏
+Button	按钮
+Field	字段
+Shortcut	快捷键
+Command	命令
+View	视图
+Theme	主题
+Light	浅色
+Dark	深色
+High contrast	高对比度
+Error	错误
+Warning	警告
+Message	消息
+Valid	有效
+Invalid	无效
+Unsaved	未保存
+Saved	已保存
+Applied	已应用
+Pending	待处理
+Missing	缺失
+Empty	空
+Unknown	未知
+Available	可用
+Unavailable	不可用
+Read only	只读
+Printer	打印机
+Paper	纸张
+Sheet	印张
+Header	页眉
+Footer	页脚
+Outline	大纲
+Profile	配置
+Reader	阅读器
+Editor	编辑器
+Author	作者
+Title	标题
+Publisher	出版社
+Year	年份
+Language	语言
+Library	库
+Collection	集合
+Record	记录
+Item	条目
+Identifier	标识符
+API key	API 密钥
+Account	帐户
+Password	密码
+Rule	规则
+Pattern	模式
+Regular expression	正则表达式
+Match	匹配项
+Replacement	替换内容
+History	历史记录
+Version	版本
+Backup	备份
+Report	报告
+Result	结果
+Quotation marks	引号
+Dash	破折号
+Superscript	上标
+Subscript	下标
+Bold	加粗
+Italic	倾斜
+Underline	下划线
+! Commands	Bare verb phrase without 请: 保存、打开文件、应用更改. Instructions in messages also without 请, or 请 only in a message that asks for one action after an error
+! Address	Leave the reader out where possible; otherwise 您
+! Quotation marks	“…” everywhere, also where English has '…'; nested ‘…’
+! Punctuation	Full width ，。：；？！（） in Chinese text; ellipsis … (one character); the separator " · " stays with its spaces; ranges with –; a caption has no full stop, a sentence has one
+! Spaces	One space between Chinese characters and Latin words, digits or {0}: 打开 EPUB, 第 {0} 页, 已导出 {0}。No space beside full-width punctuation
+! Numbers	Measure words are fine in Chinese: {0} 个文档, {0} 条规则, {0} 处更改, {0} 项; in summaries noun before number: 错误：{0}
+! EPUB, HTML, CSS, OCR	Stay in Latin letters, no endings: EPUB 文件
+! Source	源代码 for the HTML text (source line = 源代码行); 来源 for a cited work, for the books and PDF put beside each other, and for origin
+! Side	One of the two books = 一方 (版本方 is not used); 面 only for paper
+! Spine	阅读顺序 in running text; （spine） only where English names the term beside it
+! Change	Noun: 更改 (更改 {0} 处); to change something: 更改 or 修改; unchanged = 保持不变/未更改
+! Review, reviewed	审阅, 已审阅; review a list or settings before applying = 检查
+! Reader	阅读器 for a program or device, 读者 for a person; screen reader = 屏幕阅读器
+! Title	标题 of a document or dialog; 书名 where only the title of the book is meant
+! Tab	选项卡 for ribbon and document tabs
+! Profile	配置: 验证配置, 打印配置
+! Committed, pending	已提交 (applied to the Revision), 待处理
+! Package	包; package document = 包文档
+! Label	标签; the printed page label = 页码
+! Highlight	高亮 for the reader's colour and the text colour
+! Float, redock	浮动, 重新停靠
+! Edition	版本 of the book; 版次 only as the field of a citation
+! Markup	标记; markup element tag = 标签
+! Alternative text	替代文本
+! User-made vs imported	内置, 自定义, 导入的

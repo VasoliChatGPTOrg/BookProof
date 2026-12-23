@@ -1,0 +1,300 @@
+301	ID fragmen ambigu ing sumber target saiki: {0}
+302	ID fragmen ora ana ing sumber target saiki: {0}
+303	Sumber daya iki mung diwaca: {0}
+304	Sumber nyebutake enkoding “{0}”, sing ora bisa diwaca BookProof. Simpen file minangka UTF-8 utawa sebutake enkoding sing didhukung. Ora ana sing diimpor.
+305	Gunakake referensi lokal sing jelas tanpa spasi ing ngarep utawa mburi.
+306	Root XHTML
+307	Sintaksis XHTML
+308	Sintaksis XML
+309	{0} Baris {1}, posisi {2}.
+310	Tag pambuka ‘{0}’ ing baris {1} posisi {2} ora cocok karo tag panutup ‘{3}’.
+311	File rampung tanpa dinyana. Elemen iki durung ditutup: {0}.
+312	File rampung tanpa dinyana nalika ngurai {0}.
+313	‘{0}’ iku token sing ora samesthine. Token sing samesthine yaiku ‘{1}’ utawa ‘{2}’.
+314	‘{0}’ iku token sing ora samesthine. Token sing samesthine yaiku ‘{1}’.
+315	‘{0}’ iku token sing ora samesthine. Samesthine ana spasi.
+316	‘{0}’, nilai heksadesimal {1}, iku karakter atribut sing ora valid.
+317	‘{0}’, nilai heksadesimal {1}, iku karakter sing ora valid.
+318	Jeneng ora bisa diwiwiti nganggo karakter ‘{0}’, nilai heksadesimal {1}.
+319	Karakter ‘{0}’, nilai heksadesimal {1}, ora bisa ana ing jeneng.
+320	‘]]>’ ora diidini ing data karakter.
+321	‘{0}’ iku jeneng atribut sing dobel.
+322	‘{0}’ iku ater-ater sing ora dideklarasikake.
+323	Referensi menyang entitas sing ora dideklarasikake ‘{0}’.
+324	Ana kesalahan nalika ngurai EntityName.
+325	Sintaksis referensi entitas angka heksadesimal ora valid.
+326	Sintaksis referensi entitas angka desimal ora valid.
+327	Ana luwih saka siji elemen root.
+328	Elemen root ora ana.
+329	Data ing tingkat root ora valid.
+330	Tag panutup sing ora samesthine.
+331	Ana string harfiah sing durung ditutup.
+332	Komentar XML ora kena ngemot ‘--’, lan ‘-’ ora kena dadi karakter pungkasan.
+333	Deklarasi XML sing ora samesthine. Deklarasi XML kudu dadi simpul pisanan ing dokumen, lan ora kena ana spasi ing ngarepe.
+334	Kanggo alesan keamanan, DTD dilarang ing dokumen XML iki. Kanggo ngaktifake pangolahan DTD, setel properti DtdProcessing ing XmlReaderSettings dadi Parse lan wenehake setelan iku menyang metode XmlReader.Create.
+335	Ana karakter sing ora valid ing enkoding sing diwenehake.
+336	Deklarasi namespace ora valid.
+337	Nomer versi ‘{0}’ ora valid.
+338	Proses iki ora bisa ngakses file ‘{0}’ amarga lagi digunakake dening proses liya.
+339	File ‘{0}’ ora ditemokake.
+340	Ana bagean jalur ‘{0}’ sing ora ditemokake.
+341	Akses menyang jalur ‘{0}’ ditolak.
+342	File ‘{0}’ wis ana.
+343	Jalur ‘{0}’ kedawan, utawa ana komponen jalur kasebut sing kedawan.
+344	Sistem file mung diwaca: ‘{0}’
+345	Papan ing disk ora cukup kanggo ‘{0}’.
+346	Papan ing disk ora cukup.
+347	Ora bisa maca ngluwihi pungkasane aliran data.
+348	Ana header file lokal sing rusak.
+349	Rekaman End of Central Directory ora ditemokake.
+350	Checksum CRC32 saka data sing diekstrak ora cocok karo nilai ing arsip.
+351	Entri arsip dikompresi nganggo cara kompresi sing ora didhukung.
+352	Pola ‘{0}’ ora valid ing offset {1}. {2}
+353	Tandha ) kurang.
+354	Tandha ) kakehan.
+355	Kuantor ‘{0}’ ora ngetutake apa-apa.
+356	Kuantor susun ‘{0}’.
+357	Himpunan [] durung ditutup.
+358	Rentang [x-y] urutane kuwalik.
+359	Kelas \\{0} ora bisa dilebokake ing rentang karakter.
+360	{{x,y}} ora sah yen x > y.
+361	Angka kuantor lan nomer grup tangkapan kudu kurang saka utawa padha karo Int32.MaxValue.
+362	Ana \\ sing ora sah ing pungkasan pola.
+363	Urutan escape \\{0} ora dikenal.
+364	Digit heksadesimal kurang utawa ora valid.
+365	Properti ‘{0}’ ora dingerteni.
+366	Referensi menyang nomer grup {0} sing ora ditemtokake.
+367	Referensi menyang jeneng grup ‘{0}’ sing ora ditemtokake.
+368	Jeneng grup ora valid: jeneng grup kudu diwiwiti nganggo karakter tembung.
+369	Konstruksi pangelompokan ora dikenal.
+370	Mesin ekspresi reguler kentekan wektu nalika nyocogake pola karo teks input. Iki bisa kedadeyan amarga akeh sebab, kalebu input sing gedhe banget utawa runut balik sing kakehan amarga kuantor susun, referensi balik lan faktor liyane.
+371	Ora bisa nerjemahake bita {0} ing indeks {1} saka code page sing ditemtokake menyang Unicode.
+372	Dilapurake dening sistem: {0}
+373	Central Directory rusak.
+374	Cacahe entri ing End Of Central Directory ora cocok karo cacahe entri ing Central Directory.
+375	Offset menyang Central Directory ora bisa disimpen ing Int64.
+376	Arsip sing dipisah utawa kapérang ora didhukung.
+377	Entri sing dienkripsi mbutuhake sandhi.
+378	Bandhingan
+379	Bali menyang editor
+380	2 arah
+381	3 arah
+382	Sumber
+383	Tinjauan massal
+384	Pilih file…
+385	Properti sumber
+386	Copot sumber
+387	OCR asli
+388	EPUB saiki
+389	PDF pindaian
+390	Bandhingan gaya
+391	Struktur HTML
+392	Opsi diff
+393	Owahan pisanan
+394	Owahan pungkasan
+395	Kabeh owahan
+396	Dikonfirmasi
+397	Dipulihake
+398	Dilewati
+399	Status owahan
+400	Format
+401	Jinis
+402	Owahan katon
+403	Laporan tinjauan
+404	Massal
+405	Maca baris mbaka baris
+406	Sumber referensi sing katon
+407	Tampilake referensi asli
+408	Tampilake referensi PDF pindaian
+409	Tampilake paling ora siji sumber referensi.
+410	Asli ora katon. Asli tetep dilampirake lan bandhingan ora owah.
+411	Asli wis katon maneh.
+412	PDF pindaian ora katon. PDF tetep dilampirake bareng jajarane.
+413	PDF pindaian wis katon.
+414	Lampirake asli sadurunge ditampilake.
+415	Lampirake PDF pindaian sadurunge ditampilake.
+416	Bukak ruang kerja Bandhingake kanggo milih sumber referensi sing katon.
+417	Batal
+418	Sumber daya tata letak kudu angka positif sing winates: {0}
+419	Tutup
+420	Warisan
+421	Pratinjau
+422	Simpen
+423	Menyang
+424	Panggunaan gaya sing dipilih
+425	Impor…
+426	{0} · {1}
+427	Trapake
+428	[spasi tanpa pedhot]
+429	Pilih panggantian sing arep ditrapake
+430	Offset sumber {0}: {1} · {2} → {3}
+431	HTML saiki
+432	Sisipake
+433	Basa
+434	Ora ditemtokake
+435	Bagean saiki
+436	Kabeh buku
+437	Ekspor…
+438	Owahan sing diusulake: {0}
+439	Pilihan
+440	Rata tengah
+441	Rata kiwa
+442	Rata tengen
+443	Trapake ing draf
+444	Ekspor EPUB
+445	Bukak EPUB revisi dhisik.
+446	Ganti jeneng
+447	Validasi
+448	Perataan
+449	File sing kena
+450	Kesalahan
+451	Pepeling
+452	miring
+453	Tempel nganggo opsi
+454	Asli
+455	Revisi
+456	Draf
+457	Bisa diedit
+458	Mung diwaca
+459	Cathetan sikil
+460	{0} · {1} · {2} · {3}
+461	Teks
+462	{0} · {1} · {2}
+463	Draf sing ora valid ora kalebu ({0})
+464	Opsi
+465	Owahan
+466	Pindhah elemen
+467	Aturan transformasi CSS
+468	Aturan transformasi HTML
+469	Aturan transformasi teks
+470	CSS
+471	Elemen
+472	Format
+473	Paragraf
+474	Gaya
+475	Tipografi
+476	Grup liyane
+477	Item galeri sabanjure
+478	Item galeri sadurunge
+479	Ukuran inden ing kolom
+480	Margin kiwa
+481	Jarak baris
+482	Margin tengen
+483	{0} {1}
+484	Mati
+485	Aktif
+486	{0} · {1}
+487	EPUB k. {0}
+488	Tinjau
+489	Saben sumber daya HTML duwe editor lan draf dhewe. Pilihan, ketikan, tempelan lan editan paragraf tetep ana ing file iku. Nggabung utawa misah file EPUB mbutuhake printah struktural sing kapisah lan ora kasedhiya ing kene.
+490	Tab liyane
+491	Peteng
+492	Padhang
+493	Daptar isi
+494	ora ana buku sing dipilih
+495	Paske jembare
+496	Koreksi sing ditrapake ing draf Revisi: {0}.
+497	Sumber, pilihan utawa profil owah nalika koreksi isih dibukak. Editan panjenengan sing luwih anyar dijaga.
+498	Pilih obyek sing cocog ing dokumen.
+499	XHTML saiki
+500	Aktif
+501	Mati
+502	Editan sing durung ditrapake ora kalebu.
+503	Goleki tembung nalika diklik
+504	Klik tembung kanggo nggoleki, utawa pencet F2 kanggo ngedit teks.
+505	Nalika diklik
+506	Basa kamus
+507	Otomatis
+508	Goleki tembung ing kamus
+509	Nggoleki tembung ing kamus sing diimpor kanggo basane. Mung file iku sing diwaca; tembung mung dikirim menyang wiktionary.org yen panjenengan mencet Bukak ing Wiktionary. Tembung sing ora ana ing kamus durung mesthi kliru. Kamus sing ditambahake diwenehi basa saka isian Basa.
+510	Tembung
+511	Goleki
+512	Artikel
+513	Kamus sing diimpor
+514	Tambah kamus…
+515	Copot kamus
+516	Artikel sing ditemokake kanggo “{1}”: {0}.
+517	Ora ana kamus basa iki sing diimpor sing ngemot “{0}”. Iku ora ateges tembunge kliru.
+518	Panggolekan ora bisa mriksa saben kamus.
+519	Ora ana kamus sing diimpor kanggo basa iki ({0}). Tambah kamus StarDict kanggo nggoleki tembung.
+520	basa durung disetel
+521	Ketik tembung, utawa selehake kursor ing tembung sadurunge mbukak panggolekan.
+522	{0} — {1} ({2})\n{3}
+523	pas
+524	beda gedhe-cilik aksara
+525	wujud tembung
+526	aksara liya
+527	{0} · {1} · lema: {2}
+528	{0} — ora bisa diwaca: {1}
+529	Kamus “{0}” wis ditambahake (lema: {1}).
+530	{0} dicopot saka daptar kamus; file-file ora diowahi.
+531	Kamus sing dipilih wis owah. Tinjau daptar sing dianyari lan coba maneh.
+532	Daptar kamus ora bisa disimpen.
+533	Impor kamus StarDict (.ifo)
+534	Kamus ora ditambahake: {0}
+535	Bukak ing Wiktionary
+536	Mbukak kaca tembung iki ing wiktionary.org ing browser panjenengan. Tembung mung dikirim yen tombol iki dipencet.
+537	Kaca tembung ing {0} dibukak ing browser.
+538	Browser ora bisa dibukak kanggo {0}; ora ana sing dikirim.
+539	Goleki tembung ing jejere teks
+540	Sorotan
+541	Goleki tembung
+542	Setelan kamus
+543	Tambah cathetan
+544	{0} · {1}
+545	Mung kamus sing diimpor sing diwaca. Tembung mung dikirim yen panjenengan mbukak Wiktionary.
+546	Kamus
+547	Edit paragraf iki ing Kode supaya markup XHTML dijaga.
+548	Paragraf sing dipilih wis ora ana.
+549	Panggantian ora bisa nglangkahi wates file XHTML. Ganti ing saben file kanthi kapisah.
+550	Kaca EPUB {0}
+551	 · #{0}
+552	Bukak EPUB revisi sing bisa diedit dhisik.
+553	Rentang panggantian tumpang tindih utawa ora valid ing {0}
+554	Rentang teks sing dirender tumpang tindih ing {0}
+555	Substitusi tangkapan/konteks regex ora didhukung ing teks pangganti. Gunakake pangganti harfiah tanpa $1, ${{name}}, $&, $$ utawa sintaksis substitusi sing padha.
+556	Panelusuran teks render
+557	Panggantian ora bisa misah skalar Unicode. Owahi regex supaya cocok karo karakter wutuh.
+558	Panggantian mung kasedhiya kanggo isi revisi sing bisa diedit.
+559	Pilih asil panelusuran revisi dhisik.
+560	Rentang teks sing dirender ora dipetakake kanthi aman. Lakokake Golek maneh.
+561	Revisi owah. Gawe pratinjau panggantian maneh.
+562	Sumber owah. Ora ana sing diganti; gawe pratinjau maneh: {0}
+563	Sumber owah wiwit panelusuran. Lakokake Golek maneh: {0}
+564	Asil render sing cocok iki ngemot pamisah gawean program utawa wates teks sing ora didhukung/ora jangkep. Pilih teks wutuh ing siji file lan coba maneh.
+565	Sumber aktif.
+566	{0} · {1} · {2} · {3}
+567	Garis titik-titik ngadeg nandhani isi tanpa pasangan. Garis titik-titik mendatar nandhani jarak sing ditambahake kanggo njajarake teks sing cocok.
+568	Gambar buku
+569	Deleng referensi gambar kanggo {0} ing Kode.
+570	Kaca iki ora duwe teks utawa gambar kanggo panggonan tinta.
+571	Tinta ing kaca
+572	Ora bisa nampilake {0}.
+573	Bukak elemen <{0}> ing Kode kanggo ndeleng isine.
+574	Teks paragraf
+575	Rentang format langsung: {0}
+576	Garisan tampilan dokumen ing piksel CSS
+577	Draf durung ditrapake.
+578	Klik ing panggonan sing arep diketik, utawa pencet F2 kanggo ngedit teks sing dipilih.
+579	Pilih gambar iki, banjur gunakake Sisipake utawa edit gambar kanggo ngowahi sumber lan katrangan aksesibel.
+580	{0} · bobot {1} · jembar {2} · {3} · glif: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	oblik
+583	jejeg
+584	{0} × {1} piksel
+585	Draf ora valid, durung ditrapake.
+586	Ora ana pratinjau kanggo jinis sumber daya iki.
+587	Bukak ing Kode
+588	Pilih lan salin teks. Sumber iki ora bisa diowahi.
+589	Owahi ukuran kolom sumber {0} lan {1}
+590	Owahi ukuran panel Kode lan Desain
+591	Owahi ukuran rong tampilan dokumen
+592	Seret utawa gunakake tombol panah Kiwa/Tengen kanggo ngowahi ukuran. Home utawa klik kaping pindho nyeimbangake panel.
+593	Seret utawa gunakake tombol panah Munggah/Mudhun kanggo ngowahi ukuran. Home utawa klik kaping pindho nyeimbangake panel.
+594	Seret utawa gunakake tombol panah Kiwa/Tengen kanggo ngowahi ukuran. Home utawa klik kaping pindho nyeimbangake kabeh kolom sumber.
+595	{0} · {1}
+596	Ora ana pratinjau: bita iki dudu font sing bisa diwaca.
+597	Ora ana pratinjau: bita iki dudu gambar sing bisa diwaca.
+598	Editan ngowahi draf revisi. Trapake, Simpen lan Ekspor ora tau nimpa sumber asli.
+599	Draf ora valid
+600	Sumber ora valid

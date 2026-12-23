@@ -1,0 +1,300 @@
+4801	Không có gợi ý hoàn thành XHTML cục bộ trong ngữ cảnh nguồn này
+4802	Đang đọc đích ngôn ngữ…
+4803	Các thuộc tính trong nguồn đã được định dạng
+4804	 trên tổng số {0}; gõ thêm để thu hẹp
+4805	Ngữ cảnh nguồn đã thay đổi; hãy yêu cầu hoàn thành lại.
+4806	Nguồn/ngữ cảnh đã thay đổi trong khi bản xem trước dọn dẹp đang mở; hãy tạo bản xem trước mới.
+4807	Nguồn hoặc vùng chọn đã thay đổi; hãy thử lại lệnh cấu trúc từ vùng chọn hiện tại.
+4808	Nguồn, cấu hình hoặc vùng chọn đã thay đổi; chỉnh sửa ngôn ngữ chưa được áp dụng.
+4809	Cấu trúc nguồn không thay đổi
+4810	Đã cập nhật cấu trúc nguồn trong bản nháp hiện hoạt · {0} để hoàn tác chỉnh sửa này
+4811	Đã định dạng thuộc tính của thẻ nguồn · khoảng trắng của văn bản được giữ nguyên · {0} để hoàn tác chỉnh sửa này
+4812	Ngôn ngữ của đích không thay đổi.
+4813	Cấu hình xác thực đang dùng không cho phép {0}. Hãy chủ động đổi cấu hình để thêm.
+4814	Bản xem trước dọn dẹp không khớp với bản nháp này.
+4815	Đoạn văn đã chọn không có đích chính xác trong nguồn.
+4816	Nội dung đã chọn không thay đổi.
+4817	Bản nháp chỉnh sửa được
+4818	Nguồn chỉ đọc. Có thể chọn và sao chép văn bản; không thể chỉnh sửa nội dung sách tại đây.
+4819	Mã nguồn {0} · {1} · {2}
+4820	{0} · {1} · dòng nguồn {2} · di chuyển bằng tổng quan
+4821	Nguồn đã áp dụng
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Chẩn đoán cú pháp nguồn
+4825	Lỗi và cảnh báo của nguồn · chọn để mở đúng khoảng. Nhãn bản nháp/đã áp dụng cho biết văn bản được kiểm tra; việc kiểm tra theo cấu hình là riêng.
+4826	Bản nháp
+4827	Sửa HTML
+4828	Trình soạn nguồn
+4829	Tùy chọn Mã và Chia đôi…
+4830	Thiếu màu cú pháp nguồn: {0}
+4831	URL thoát ký tự kiểu CSS cần được mở trực tiếp từ tài nguyên trong Sách.
+4832	Đặt con trỏ trong một tham chiếu CSS url(...) hoặc @import có ngoặc kép hoàn chỉnh.
+4833	Đặt con trỏ trong một giá trị thuộc tính href, src, poster hoặc data hoàn chỉnh.
+4834	Đặt con trỏ trong một giá trị tham chiếu tài nguyên nội bộ hoàn chỉnh.
+4835	Thuộc tính tham chiếu bị trùng; hãy dùng một tham chiếu rõ ràng.
+4836	Đang tìm thẻ hoặc dấu ngoặc ghép cặp trong nguồn…
+4837	Đang phân giải tham chiếu nội bộ trong nguồn…
+4838	Nguồn hoặc con trỏ đã thay đổi; hãy thử lại Đến dòng từ trình soạn thảo hiện tại.
+4839	{0} · {1} · nguồn {2}:{3}
+4840	Việc lập chỉ mục dấu ngoặc CSS đã đạt giới hạn số vùng. Hãy dùng tọa độ nguồn cụ thể.
+4841	Đặt con trỏ tại một dấu phân cách CSS có cặp.
+4842	Dấu ngoặc CSS ghép cặp
+4843	Nguồn hoặc con trỏ đã thay đổi; chưa chuyển đến phần ghép cặp trong nguồn.
+4844	Thẻ tự đóng · không có thẻ đóng riêng
+4845	Thẻ XML ghép cặp · {0}
+4846	Nguồn hoặc con trỏ đã thay đổi; chưa chuyển đến tham chiếu.
+4847	{0} · {1} · siêu dữ liệu tài nguyên chỉ đọc
+4848	Nguồn đích có bản nháp không hợp lệ. Hãy sửa nó trước khi chuyển đến một phân đoạn.
+4849	Nguồn hoặc đích đã thay đổi; chưa chuyển đến tham chiếu.
+4850	{0} · {1}{2} · đã mở tham chiếu nội bộ
+4851	Chọn khoảng nguồn cần biến đổi trước.
+4852	Số dòng vẫn dài hơn {1} cột sau khi định dạng: {0}.
+4853	Định dạng ranh giới dòng nguồn.
+4854	Đã thay đổi thuộc tính cùng mọi tham chiếu đến ID được đổi tên. Có thể hoàn tác thay đổi.
+4855	Vùng chọn đã thay đổi trước khi các thuộc tính được áp dụng.
+4856	Không thể thay đổi thuộc tính: {0}
+4857	Thuộc tính không thay đổi.
+4858	Đã áp dụng ngôn ngữ cho khoảng đã chọn.
+4859	Sách đã thay đổi. Hãy mở lại danh sách ngôn ngữ để di chuyển.
+4860	Không thể mở chẩn đoán nguồn: {0}
+4861	Chẩn đoán nguồn đã cũ; hãy chọn lỗi hiện tại.
+4862	{0} · {1} · lỗi nguồn {2}:{3}
+4863	Không thể di chuyển trong nguồn: {0}
+4864	Đã chèn ngắt đoạn.
+4865	Đã nối các đoạn văn.
+4866	Đã chèn ngắt dòng.
+4867	Đã chỉnh sửa các khối đã chọn.
+4868	Sửa thuộc tính của phần tử đã chọn
+4869	Không có chẩn đoán nguồn trong {0}.
+4870	Hoàn thành tên lớp ID liên kết và tài nguyên XHTML
+4871	Bật thu gọn mã trong tùy chọn Mã và Chia đôi cho tài nguyên XML/CSS này.
+4872	Tìm trong nguồn thô hiện tại
+4873	Sửa bản nháp XHTML hiện hoạt trước khi thay đổi ngôn ngữ của nó.
+4874	Sửa bản nháp nguồn không hợp lệ trước khi thay đổi cấu trúc.
+4875	Sửa bản nháp nguồn không hợp lệ trước khi biến đổi nó.
+4876	Định dạng nguồn
+4877	Định dạng thuộc tính XHTML mà không thay đổi văn bản
+4878	Đến thẻ XML hoặc dấu ngoặc CSS tương ứng
+4879	Đến dòng và cột trong nguồn
+4880	Ghép cặp thẻ cần nguồn XML hoặc XHTML.
+4881	Mở tham chiếu nội bộ trong nguồn
+4882	Mở nguồn biểu định kiểu
+4883	Xem trước các biến đổi Dọn HTML
+4884	Đổi tên thẻ nguồn chứa
+4885	Thay thế trong nguồn thô hiện tại
+4886	Chọn một đoạn văn của bản hiệu đính trong Thiết kế hoặc Mã trước.
+4887	Chọn một đoạn văn của bản hiệu đính trong Thiết kế, hoặc đặt con trỏ của Mã trong một phần tử.
+4888	Chọn một tài nguyên XHTML ghi được của bản hiệu đính trước.
+4889	Chọn XHTML ghi được của bản hiệu đính trong Mã hoặc Chia đôi trước.
+4890	Đặt ngôn ngữ tài liệu HTML hiện tại
+4891	Đặt ngôn ngữ phần tử XHTML đã chọn
+4892	Đang làm mới các vùng thu gọn mã; hãy thử lại sau giây lát.
+4893	Bản hiệu đính này không có tài nguyên biểu định kiểu.
+4894	Nguồn này không có vùng nhiều dòng hoàn chỉnh nào để thu gọn.
+4895	Nguồn này chỉ đọc. Dùng Tìm để xem; việc thay thế cần XHTML ghi được của bản hiệu đính.
+4896	Bật/tắt thu gọn mã của nguồn hiện tại
+4897	Bỏ bọc phần tử nội tuyến chứa trong nguồn
+4898	Dùng Mã hoặc Chia đôi trong một tài nguyên văn bản của sách trước.
+4899	Bọc vùng chọn nguồn trong thẻ nội tuyến
+4900	Nguồn hoặc vùng chọn đã thay đổi trong khi tùy chọn dán đang mở. Các chỉnh sửa mới hơn của bạn được giữ lại.
+4901	Đã thêm nội dung bảng nhớ tạm vào bản nháp của Bản hiệu đính.
+4902	Chọn một đoạn văn XHTML trong Thiết kế, Mã hoặc Chia đôi.
+4903	Xác thực nguồn
+4904	Phạm vi thao tác nguồn
+4905	Hoàn thành khi gõ
+4906	Gợi ý hoàn thành được đưa ra khi gõ thẻ và thuộc tính.
+4907	Gợi ý hoàn thành chỉ được đưa ra khi yêu cầu.
+4908	Bật/tắt định dạng nội tuyến
+4909	Chọn văn bản thân XHTML được hỗ trợ mà không cắt ngang mã đánh dấu.
+4910	Vùng chọn cắt đôi một tham chiếu ký tự XML. Hãy chọn trọn ký tự.
+4911	Nhập thẻ ngôn ngữ BCP 47 đúng cú pháp, chẳng hạn sr-Latn, sr-Cyrl hoặc en-GB. Dùng Kế thừa hoặc Không rõ cho thiết lập ngôn ngữ trống.
+4912	Thẻ ngôn ngữ dài tối đa {0} ký tự.
+4913	Chuẩn hóa các lớp định dạng được tạo
+4914	Gỡ bỏ thẻ đóng
+4915	Gỡ bỏ thẻ mở
+4916	Chọn văn bản cần định dạng trước.
+4917	Vùng chọn cắt đôi một ký tự Unicode.
+4918	Vùng chọn nguồn đã cũ.
+4919	Nguồn này khai báo một URI cơ sở. Hãy dùng Sách để đi đến tài nguyên của nó; đường dẫn tương đối không được suy đoán.
+4920	Thiếu tệp StarDict {0}.
+4921	Tệp StarDict {0} lớn hơn mức được hỗ trợ là {1} MB.
+4922	Tệp StarDict {0} bị hỏng.
+4923	Chọn tệp .ifo của một từ điển StarDict.
+4924	{0} không phải tệp thông tin từ điển StarDict.
+4925	Phiên bản StarDict “{0}” không được hỗ trợ.
+4926	Không thể phân giải đường dẫn xuất: {0}
+4927	Tệp bị hỏng: độ dài của {0} không đúng như kho nén ghi.
+4928	Kiểu cần một tên lớp hợp lệ duy nhất.
+4929	Một kiểu có tên khác đã sở hữu lớp này.
+4930	Văn bản thân
+4931	Không thể áp dụng {0} trong {1}: khai báo trong {2} ({3}) điều khiển nội dung đã chọn. Hãy điều chỉnh quy tắc đó hoặc chọn giá trị khác.
+4932	Định dạng trực tiếp cần một EPUB Bản hiệu đính chỉnh sửa được.
+4933	Không thể xác định giá trị được yêu cầu cho {0} trong {1} theo mô hình CSS được hỗ trợ. Chưa thay đổi gì.
+4934	Biểu định kiểu định dạng trực tiếp được tạo “{0}” đã bị thay đổi bên ngoài các lệnh định dạng. CSS hiện có của nó được giữ nguyên.
+4935	Biểu định kiểu định dạng trực tiếp được tạo “{0}” bị hỏng. Hãy sửa nó trong Mã hoặc khôi phục trước khi áp dụng thêm định dạng trực tiếp.
+4936	Liên kết biểu định kiểu định dạng trực tiếp sau các kiểu khác trong phần head của sách.
+4937	Sửa bản nháp XHTML trước khi áp dụng kiểu đoạn văn.
+4938	Đề mục {0}
+4939	Bản hiệu đính đã thay đổi trong khi nhập hình ảnh. Sách và bản nháp hiện tại của bạn được giữ lại.
+4940	Kiểu có tên chỉ có thể thay đổi EPUB bản hiệu đính.
+4941	{0} cần phần head XHTML để liên kết biểu định kiểu.
+4942	Đã bỏ qua các biến đổi không thể giữ nguyên hình thức tính được.
+4943	Gộp các span được tạo tương đương nằm cạnh nhau
+4944	Gỡ bỏ một span được tạo bị thừa
+4945	Các quy tắc không dùng được giữ lại vì script hoặc XML không đọc được có thể tham chiếu đến các lớp được tạo.
+4946	Đã bỏ qua: mã đánh dấu nguồn, bộ chọn của tác giả, quy tắc có điều kiện hoặc CSS không được hỗ trợ khiến không thể chứng minh chắc chắn hình thức được giữ nguyên.
+4947	Dùng chung một lớp nền được tạo với mã đánh dấu đậm hoặc nghiêng
+4948	Đặt con trỏ trong văn bản thân để chèn hình ảnh, hoặc chọn một hình ảnh hiện có để chỉnh sửa thuộc tính của nó.
+4949	Trích dẫn khối
+4950	Chọn một đoạn văn XHTML.
+4951	Chọn ít nhất một thuộc tính định dạng trực tiếp được hỗ trợ và có giá trị.
+4952	Một kiểu khác đã có tên {0}.
+4953	Kiểu cần có tên dài tối đa {0} ký tự và một ID ổn định.
+4954	Mô hình CSS được hỗ trợ không thể xác nhận hình thức tương đương khi dọn các ghi đè cục bộ. Chưa áp dụng thay đổi nào.
+4955	Nội dung đã chọn hoặc kiểu có tên đã thay đổi trong khi chuẩn bị cập nhật. Hãy xem trước lại vùng chọn hiện tại.
+4956	Phụ đề
+4957	Tài liệu đã thay đổi trong khi áp dụng kiểu. Các bản nháp của bạn được giữ lại; hãy chọn đoạn văn và thử lại.
+4958	Biểu định kiểu có tên được tạo đã bị thay đổi bên ngoài trình sửa kiểu; hãy giữ lại và xem lại nó trong nguồn trước khi chỉnh sửa kiểu: {0}
+4959	Kiểu có tên không còn tồn tại.
+4960	Danh mục kiểu có tên bị hỏng: {0}
+4961	Vùng chọn đoạn văn đã cũ; hãy chọn lại.
+4962	Văn bản đã thay đổi trước khi định dạng ký tự được áp dụng. Hãy chọn lại.
+4963	Thẻ kiểu đoạn văn không được hỗ trợ.
+4964	Giá trị {0} không được hỗ trợ: {1}
+4965	Bản nháp nguồn hiện hoạt không hợp lệ; hãy sửa trước khi căn theo Mã.
+4966	Đồng bộ khóa: theo sự di chuyển
+4967	Đồng bộ thủ công: giữ các vị trí độc lập
+4968	Không có vị trí ngữ nghĩa trong tài liệu hiện hoạt. Hãy chọn văn bản hoặc cuộn đến một đoạn văn.
+4969	Mở một tài liệu trong từng nguồn sách đã chọn trước khi đồng bộ.
+4970	Đã căn các nguồn đã chọn · liên kết PDF dùng điểm neo trang
+4971	Hiện và tải ít nhất hai nguồn đã chọn để đồng bộ.
+4972	PDF + Bản gốc + Bản hiệu đính
+4973	Bản gốc + Bản hiệu đính
+4974	Nhóm đồng bộ: Bản gốc + Bản hiệu đính
+4975	Nhóm đồng bộ: PDF + Bản gốc
+4976	Nhóm đồng bộ: PDF + Bản gốc + Bản hiệu đính
+4977	Nhóm đồng bộ: PDF + Bản hiệu đính
+4978	Khóa — theo sự di chuyển
+4979	Thủ công — căn khi yêu cầu
+4980	PDF: cần hiệu chuẩn trang
+4981	PDF: nguồn không có mốc trang
+4982	Bản gốc: không có điểm neo văn bản/trang rõ ràng
+4983	Bản hiệu đính: không có điểm neo văn bản/trang rõ ràng
+4984	Đồng bộ ngay từ nguồn hiện hoạt
+4985	PDF + Bản gốc
+4986	PDF + Bản hiệu đính
+4987	Đang chuẩn bị đồng bộ cho các sách này…
+4988	PDF: không có trang nào trong văn bản của bản quét khớp với đoạn này
+4989	Cuộn đồng bộ mượt
+4990	Đồng bộ cuộn
+4991	Đồng bộ
+4992	Đồng bộ thất bại: {0}
+4993	Ngăn hiện hoạt nằm ngoài nhóm đồng bộ đang hiện.
+4994	Áp dụng nội dung sửa trình bày chữ đã duyệt
+4995	Cách viết ASCII
+4996	Mất thông tin: cách viết ASCII bỏ các dấu hoặc chữ cái không thể khôi phục từ nó.
+4997	Giữ nguyên như đã viết: từ này có chữ cái không có cách viết ASCII.
+4998	Chuẩn hóa Unicode chính tắc
+4999	{0} · {1} thành {2}
+5000	Tách chữ ghép trình bày
+5001	Nối chỗ xuống dòng có thể do OCR
+5002	Đặt một con trỏ duy nhất trong văn bản thân XHTML để chèn ký tự này.
+5003	Dấu câu đơn giản
+5004	Giữ nguyên như đã viết: không biết dấu ngoặc kép của ngôn ngữ văn bản này. Hãy khai báo ngôn ngữ hoặc chọn dấu câu đơn giản.
+5005	Giữ nguyên như đã viết: dấu ngoặc kép này không có cặp, hoặc có thể là dấu mở hay dấu đóng.
+5006	Gỡ bỏ gạch nối tùy ý
+5007	Chọn rõ một quy ước dấu ngoặc kép cho ngôn ngữ này.
+5008	Chọn văn bản của tác giả hoặc chọn tài nguyên HTML hiện tại làm phạm vi sửa.
+5009	Chuyển tự tiếng Serbia
+5010	Đổi chữ hoa/thường
+5011	Không thể thay đổi văn bản vì XHTML sai cú pháp tại dòng {0}, cột {1}. Chưa thay đổi gì.
+5012	Giữ nguyên như đã viết: thay đổi này sẽ phải di chuyển mã đánh dấu bên trong văn bản.
+5013	Kiểm tra từ này: một tiền tố có thể kết thúc giữa lj, nj hoặc dž, vốn được đọc là một chữ cái.
+5014	Giữ nguyên như đã viết: từ này có ký tự ngoài bảng chữ cái tiếng Serbia, chẳng hạn từ nước ngoài, công thức hoặc tên có chữ số.
+5015	Kiểm tra từ này: có thể là số La Mã, vốn được giữ bằng chữ Latinh.
+5016	Bản xem trước vượt quá giới hạn số lần sửa. Hãy chọn khoảng nhỏ hơn.
+5017	Gạch nối dùng làm gạch ngang
+5018	Dấu nháy đơn thẳng
+5019	Dấu ngoặc kép thẳng
+5020	Ba dấu chấm
+5021	Chọn dấu cách không ngắt hoặc gạch nối mềm tùy ý.
+5022	Chuẩn hóa khoảng trắng
+5023	Thiếu một giấy phép đi kèm.
+5024	Giao diện: {0} · xử lý cục bộ
+5025	BookProof
+5026	Có trong dạng xem Thiết kế hoặc Chia đôi; mã nguồn hiện liên tục.
+5027	Sách
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Các sách đi kèm không cho ra những khác biệt biên tập như mong đợi.
+5032	Chuyển đến thay đổi thất bại: {0}
+5033	 · đã chọn nguồn được kiểm tra
+5034	Dạng xem nguồn thô. Các thay đổi ngữ nghĩa được nêu trong Thay đổi; dùng Thiết kế hoặc Chia đôi để xem dấu khác biệt trực quan.
+5035	Dòng soạn thảo liên tục không có số tờ hiển thị.
+5036	Không thể mở tài nguyên: {0}
+5037	Bản dùng thử
+5038	Không thể tải bản dùng thử: {0}
+5039	Đã tải bản dùng thử · xử lý cục bộ
+5040	Thiết kế và Chia đôi có cho tài liệu HTML/XHTML. Tài nguyên này dùng Mã.
+5041	Trong Thiết kế, văn bản Bản gốc bị gỡ bỏ được gạch ngang và văn bản Bản hiệu đính được chèn được gạch chân. Màu sắc là dấu hiệu bổ sung. Thay đổi cũng nêu rõ văn bản Đã thêm, Đã gỡ bỏ hoặc Đã đổi.
+5042	Bỏ
+5043	Bỏ bản nháp này
+5044	Hiện nền tài liệu tối mà không thay đổi màu của sách hoặc bản quét PDF.
+5045	{0} · {1}
+5046	Tài liệu
+5047	Ngăn đã chỉnh sửa này hiện bản nháp hoặc bản xem trước hợp lệ gần nhất, không có dấu khác biệt đã áp dụng. So sánh và Thay đổi dùng nguồn đã áp dụng.
+5048	Chỉnh sửa được · bản nháp chung
+5049	Phông chữ
+5050	Trợ giúp
+5051	NGUỒN HTML
+5052	Hình ảnh
+5053	Trình kiểm tra
+5054	Đã ẩn Trình kiểm tra · Ngăn hoặc Tìm kiếm lệnh có thể hiện lại
+5055	Ngôn ngữ giao diện: {0} · có hiệu lực khi BookProof khởi động lại · ngôn ngữ sách không thay đổi
+5056	Cấu hình Studio không hợp lệ. Kích thước cửa sổ, độ trễ thao tác và giới hạn kết xuất/bộ nhớ đệm PDF phải là giá trị dương hợp lệ; thời gian chờ gộp thao tác có thể bằng không.
+5057	Ngôn ngữ…
+5058	Giấy phép và thông báo của bên thứ ba
+5059	Nền tài liệu sáng
+5060	Bản xem trước liên kết · chỉnh sửa được
+5061	Thiếu tài nguyên đi kèm: {0}
+5062	Kiểm tra PDF/hình ảnh/phông chữ gốc của hệ thống thất bại.
+5063	Kiểm tra kết xuất SVG gốc của hệ thống thất bại.
+5064	Kiểm tra tạo hình chữ gốc của hệ thống thất bại.
+5065	Không có PDF
+5066	Trình soạn thảo EPUB
+5067	Mở biểu định kiểu
+5068	Đã mở {0}
+5069	PDF gốc
+5070	PDF
+5071	Căn khớp PDF
+5072	Thu phóng PDF
+5073	package.opf
+5074	PDF · {0} · Chỉ đọc · Trang PDF {1}/{2} · {3}
+5075	PDF ba bên
+5076	BookProof · Xem trước thiết kế
+5077	Đã lưu bản chụp dự án; các thay đổi mới hơn vẫn chưa lưu
+5078	Bản gốc chỉ đọc
+5079	Không thể ghi phiên bản khôi phục: {0}
+5080	Không thể khôi phục phiên bản khôi phục: {0}
+5081	Tờ soạn thảo {0}/{1}
+5082	Tờ soạn thảo hiển thị: {0}/{1}; việc chia trang này chỉ để xem.
+5083	Thay thế không lưu
+5084	Thay thế PDF nguồn
+5085	Đổi cỡ các nguồn đang hiện mà không thay trình soạn thảo của chúng.
+5086	 · đã mở tài nguyên; không có khoảng chính xác được báo
+5087	EPUB HIỆU ĐÍNH
+5088	Lưu dưới dạng
+5089	Lưu dự án rồi đóng
+5090	Lưu dự án hiện tại trước khi tiếp tục? Lưu gồm mọi bản nháp nguồn. Bỏ sẽ bỏ mọi bản nháp nguồn chưa áp dụng trong các tệp đang mở và không hiện hoạt. Hủy giữ phiên làm việc hiện tại.
+5091	Lưu dự án hiện tại trước khi thay thế PDF? Thay thế không lưu vẫn giữ mọi bản nháp sách, nhưng đặt lại hiệu chuẩn và kết quả đối chiếu PDF cho bản quét mới.
+5092	Chia sách thành các trang in theo mốc trang của chính nó; sách không có mốc trang vẫn là một tờ
+5093	Hiện thước tùy chọn
+5094	 · không thể thu gọn/ghép cặp
+5095	Đã cân bằng các cột nguồn
+5096	 · giới hạn ở {0} vùng
+5097	Đã cập nhật thu gọn mã nguồn · văn bản sách và lịch sử bản nháp không thay đổi{0}
+5098	{0} · {1} · Nguồn {2}:{3}
+5099	\nTối đa {0} vùng thu gọn và cặp thẻ/dấu ngoặc được lập chỉ mục.
+5100	 · đã đạt giới hạn số vùng thu gọn/tô sáng
