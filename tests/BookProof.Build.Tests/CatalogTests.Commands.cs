@@ -61,6 +61,25 @@ public sealed partial class CatalogTests
         }
     }
 
+    // #646 and #704. Direct command declarations can carry an operation after their title and icon.
+    [ Theory ]
+    [ InlineData( "SourceTransform", "SourceTagPrompt.Wrap" ) ]
+    [ InlineData( "ProofingScan", "ProofingDiagnosticKind.Spelling" ) ]
+    public void ReadsCommandTitlesFromTypedOwnerTables( string group, string operation )
+    {
+        var owner = SyntaxFactory.ParseCompilationUnit( $$"""
+            class Owner
+            {
+                static ImmutableArray<(string Id, string TitleKey, string Icon, object Operation)> Commands { get; } =
+                    [ ("actual-id", "CommandCaption", "icon", {{operation}}) ];
+                static ImmutableArray<(string Id, string Value, string Icon, object Operation)> Other { get; } =
+                    [ ("other-id", "UnrelatedText", "icon", {{operation}}) ];
+            }
+            """ );
+        var keys = owner.DescendantNodes().OfType<TupleExpressionSyntax>().Select( tuple => TupleKey( group, tuple ) ).ToArray();
+        Assert.Equal( new string?[] { "CommandCaption", null }, keys );
+    }
+
     private static IEnumerable<string> ReadCommands( string group, string path )
     {
         var root = SyntaxFactory.ParseCompilationUnit( File.ReadAllText( Path.Combine( Repository.Root, "src", path ) ) );
@@ -108,10 +127,18 @@ public sealed partial class CatalogTests
             "WorkspaceRibbon" => tuple.Parent?.Parent?.Parent is InvocationExpressionSyntax call && call.Expression.ToString() == "tools.Pair" ? KeyAt( args, 1 ) : null,
             // #646. The shell states the title of a single command beside its category, so the ID is a member of the class that owns the command.
             "ShellCatalog" when args[ 0 ].Expression is MemberAccessExpressionSyntax => KeyAt( args, 1 ),
+            "SourceTransform" or "ProofingScan" when args.Count == 4 && args[ 0 ].Expression is LiteralExpressionSyntax { Token.Value: string } &&
+                args[ 3 ].Expression is MemberAccessExpressionSyntax && IsTypedCommandRow( tuple ) => KeyAt( args, 1 ),
             _ when args[ 0 ].Expression is IdentifierNameSyntax && args.Count is 2 or 3 => KeyAt( args, 1 ),
             _ => null
         };
     }
+
+    private static bool IsTypedCommandRow( TupleExpressionSyntax tuple ) =>
+        tuple.Parent?.Parent?.Parent?.Parent is PropertyDeclarationSyntax
+        {
+            Type: GenericNameSyntax { Identifier.ValueText: "ImmutableArray", TypeArgumentList.Arguments: [ TupleTypeSyntax row ] }
+        } && row.Elements is [ { Identifier.ValueText: "Id" }, { Identifier.ValueText: "TitleKey" }, { Identifier.ValueText: "Icon" }, _ ];
 
     private static string? CreationKey( string group, SeparatedSyntaxList<ArgumentSyntax> args ) => group switch
     {
