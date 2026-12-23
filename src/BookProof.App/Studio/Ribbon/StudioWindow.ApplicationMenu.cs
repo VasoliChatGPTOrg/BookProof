@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
                 SaveProjectToAsync,
                 path => LoadProjectLiveAsync( path ),
                 () => FileCommandUnavailable( ProjectFileCommands.Save ),
-                message => new DialogViewWindow( new RibbonNoticeDialog( ShellText.ProjectProperties, message ) ).ShowDialog( this ),
+                message => DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( ShellText.ProjectProperties, message ) ),
                 UiText.PDF ) );
     }
 

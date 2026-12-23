@@ -19,6 +19,11 @@ public sealed class BookCoverDialog : DialogView
         apply.IsEnabled = options.Length > 0;
         var import = Forms.ActionButton( "BookCoverImport", EpubStructureText.ImportCoverImage, () => Close( new BookCoverChoice( null, true ) ) );
         var current = WrappedText( state.Path is null ? EpubStructureText.BookHasNoCover : ControlsText.Format( EpubStructureText.CurrentBookCover, state.Path ) );
-        Content = Forms.ScrollingForm( [ DialogTitle( Title ), current, WrappedText( EpubStructureText.BookCoverHelp ) ], apply, Row( images, import ) );
+        var fields = new StackPanel
+        {
+            Classes = { StudioClasses.DialogForm },
+            Children = { InColumns( "BookCover.Columns", StudioClasses.InlineRow, images, import ) }
+        };
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), current, WrappedText( EpubStructureText.BookCoverHelp ) ], apply, fields );
     }
 }

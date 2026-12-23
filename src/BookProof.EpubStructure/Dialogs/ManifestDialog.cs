@@ -34,16 +34,19 @@ public sealed class ManifestDialog : DialogView
         Validate();
     }
 
-    private StackPanel ItemEditor( int index )
+    private Grid ItemEditor( int index )
     {
         var item = _items[ index ];
+        var href = ChromeText( item.Href, StudioClasses.Muted );
+        // The name at the end tells the files of a folder apart.
+        href.TextTrimming = TextTrimming.PathSegmentEllipsis;
 
-        return Row(
+        return InColumns( "Manifest.Columns", StudioClasses.InlineRow,
             Field( "ManifestId", item.Id, EpubStructureText.ManifestId, ( entry, text ) => entry with
             {
                 Id = text
             } ),
-            Text( item.Href, StudioClasses.Muted ),
+            href,
             Field( "ManifestMediaType", item.MediaType, EpubStructureText.ManifestMediaType, ( entry, text ) => entry with
             {
                 MediaType = text

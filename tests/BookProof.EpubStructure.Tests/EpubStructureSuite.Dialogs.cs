@@ -92,6 +92,7 @@ public sealed partial class EpubStructureSuite
     [ AvaloniaFact( DisplayName = "The cover dialog of a book without an image offers only the import of one" ) ]
     public void ImportsFirstCover()
     {
+        Application.Current!.Styles.Add( new EpubStructureModule().CreateStyles() );
         using BookCoverDialog view = new( new( null, [] ) );
         Assert.True( view.FindControl<ComboBox>( "BookCoverImage" ) is { IsEnabled: false, SelectedItem: null }, "The dialog offers a choice among no images" );
         Assert.False( view.FindControl<Button>( "BookCoverApply" )!.IsEnabled );

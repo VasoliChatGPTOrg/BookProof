@@ -78,13 +78,13 @@ public sealed class DictionaryPopupView : DialogView
         var privacy = WrappedText( DictionaryUiText.DictionaryPopupPrivacy );
         privacy.Classes.Add( StudioClasses.Muted );
 
-        _query = InColumns( "DictionaryPopup.QueryColumns", _word, Action( "DictionaryPopupFind", DictionaryUiText.DictionaryLookupFind, LookUp ) );
+        _query = InColumns( "DictionaryPopup.QueryColumns", StudioClasses.DictionaryPopup, _word, Action( "DictionaryPopupFind", DictionaryUiText.DictionaryLookupFind, LookUp ) );
         Grid layout = new()
         {
             RowDefinitions = new( "Auto,Auto,Auto,Auto,*,Auto,Auto,Auto" ),
             Classes = { StudioClasses.DictionaryPopup }
         };
-        Place( layout, InColumns( "DictionaryPopup.HeadColumns", Glyph( "dictionary" ), Text( Title, StudioClasses.Strong ), CloseButton() ), 0 );
+        Place( layout, InColumns( "DictionaryPopup.HeadColumns", StudioClasses.DictionaryPopup, Glyph( "dictionary" ), Text( Title, StudioClasses.Strong ), CloseButton() ), 0 );
         Place( layout, new Separator(), 1 );
         Place( layout, _query, 2 );
         Place( layout, _status, 3 );
@@ -128,20 +128,6 @@ public sealed class DictionaryPopupView : DialogView
     {
         UpdateLayout();
         _page.Offset = new( 0, _query.Bounds.Top );
-    }
-
-    private static Grid InColumns( string columns, params Control[] controls )
-    {
-        Grid row = new()
-        {
-            ColumnDefinitions = StudioLayout.Columns( columns ),
-            Classes = { StudioClasses.DictionaryPopup }
-        };
-        for ( var column = 0; column < controls.Length; column ++ )
-        {
-            Place( row, controls[ column ], 0, column );
-        }
-        return row;
     }
 
     private Button Action( string name, string label, Action run )

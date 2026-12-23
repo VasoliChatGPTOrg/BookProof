@@ -5,6 +5,9 @@ namespace Vipl.BookProof.App;
 /// <summary>The desktop host: the workspace is the main native window of the classic desktop lifetime.</summary>
 public partial class App
 {
+    /// <summary>The control in a floating window that takes the keyboard back once the window with this property has it again after a dialog.</summary>
+    private static readonly AttachedProperty<Control?> KeyboardReturnProperty = AvaloniaProperty.RegisterAttached<App, Window, Control?>( "KeyboardReturn" );
+
     /// <summary>Whether the workspace draws its own title bar and window buttons; macOS keeps its native ones.</summary>
     internal static bool DrawsWindowChrome => !OperatingSystem.IsMacOS();
 
@@ -43,6 +46,68 @@ public partial class App
         {
             window.MaxHeight = Math.Min( window.MaxHeight, room.Height );
         }
+    }
+
+    /// <summary>The dialog that waits for an answer above a window. The system blocks the window itself meanwhile, but no other one of the workspace.</summary>
+    internal static Window? DialogAbove( Window owner ) =>
+        owner.OwnedWindows.FirstOrDefault( window => window.IsDialog ) is { } dialog ? DialogAbove( dialog ) ?? dialog : null;
+
+    /// <summary>The control that has the keyboard in a floating window, or gets it back there from a dialog that has just closed.</summary>
+    internal static Control? KeyboardBeside( Window owner ) =>
+        owner.OwnedWindows.FirstOrDefault( window => window.IsKeyboardFocusWithin )?.FocusManager?.GetFocusedElement() as Control ??
+        owner.GetValue( KeyboardReturnProperty );
+
+    /// <summary>
+    /// Asks with a dialog, which gives the keyboard to <paramref name="owner"/> as it closes. The floating window that had it before takes it
+    /// back, unless the command that asked has moved it within the owner by then (#63).
+    /// </summary>
+    internal static async Task<T> AskAsync<T>( Window owner, Func<Task<T>> ask )
+    {
+        var control = KeyboardBeside( owner );
+        owner.ClearValue( KeyboardReturnProperty );
+        var answer = await ask();
+        if ( control is null || TopLevel.GetTopLevel( control ) is not Window before )
+            return answer;
+        owner.SetValue( KeyboardReturnProperty, control );
+        owner.Activated += Return;
+        before.Activated += Return;
+        if ( owner.IsActive )
+        {
+            before.Activate();
+        }
+
+        return answer;
+
+        // One system activates the owner before the answer arrives, another only once the command has gone on with it, perhaps to the next question.
+        void Return( object? sender, EventArgs e )
+        {
+            owner.Activated -= Return;
+            before.Activated -= Return;
+            if ( !ReferenceEquals( owner.GetValue( KeyboardReturnProperty ), control ) )
+                return;
+            owner.ClearValue( KeyboardReturnProperty );
+            if ( ReferenceEquals( sender, owner ) && !owner.IsKeyboardFocusWithin )
+            {
+                before.Activate();
+            }
+        }
+    }
+
+    /// <summary>
+    /// A floating window that closes while the reader works in the application leaves the keyboard to its owner (#63). A window manager may be giving
+    /// it to the floating window at that moment, and no window would have it then.
+    /// </summary>
+    internal static void LeaveKeyboardToOwner( Window floating, Window owner )
+    {
+        var working = false;
+        floating.Closing += ( _, _ ) => working = floating.IsActive || owner.IsActive;
+        floating.Closed += ( _, _ ) =>
+        {
+            if ( working )
+            {
+                owner.Activate();
+            }
+        };
     }
 
     /// <summary>Makes a successor workspace the application's main window when it replaces the current one.</summary>

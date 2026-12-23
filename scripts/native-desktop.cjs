@@ -7,11 +7,13 @@
 // It types into the window in front, so nobody can use the desktop meanwhile. Linux needs a running window manager, xdotool, wmctrl, xprop
 // and ImageMagick, macOS the permission to control the computer for the terminal. It ends its own program and nothing else.
 const {spawn, spawnSync} = require('node:child_process');
-const {existsSync, mkdirSync, readFileSync, rmSync, statSync} = require('node:fs');
+const {existsSync, mkdirSync, readFileSync, rmSync} = require('node:fs');
 const {basename, dirname, join, resolve} = require('node:path');
 const {createInterface} = require('node:readline');
+const {inflateRawSync} = require('node:zlib');
 
 const LongestRunMinutes = 6;
+const Typed = '<!-- typed in the window of the document -->';
 const wait = milliseconds => new Promise(done => setTimeout(done, milliseconds));
 
 function run(command, args) {
@@ -22,11 +24,21 @@ function run(command, args) {
 
 /// X11: the window manager lists the windows, xdotool types.
 const linux = {
-  save: 'ctrl+s', open: 'ctrl+o', search: 'ctrl+k', enter: 'Return', escape: 'Escape', quit: 'alt+F4',
+  save: 'ctrl+s', open: 'ctrl+o', search: 'ctrl+k', line: 'ctrl+g', next: 'Tab', enter: 'Return', escape: 'Escape', quit: 'alt+F4',
   key: keys => run('xdotool', ['key', '--clearmodifiers', keys]),
   type: text => run('xdotool', ['type', '--delay', '12', text]),
   picture: file => run('import', ['-window', 'root', file]),
+  // A window can end while the system is asked about it. The next question finds the others.
   windows(pid) {
+    for (let question = 1; ; question++) {
+      try {
+        return this.list(pid);
+      } catch (error) {
+        if (question === 5 || !error.message.includes('BadWindow')) throw error;
+      }
+    }
+  },
+  list(pid) {
     const active = parseInt(run('xprop', ['-root', '_NET_ACTIVE_WINDOW']).split('# ')[1], 16);
     return run('wmctrl', ['-l', '-p']).trim().split('\n').map(line => line.trim().split(/\s+/)).filter(parts => Number(parts[2]) === pid).map(parts => {
       const properties = run('xprop', ['-id', parts[0], '_NET_WM_STATE', 'WM_TRANSIENT_FOR']);
@@ -54,7 +66,7 @@ const linux = {
 
 /// Windows: one PowerShell stays open, because its start and the declarations of the Windows functions take seconds.
 const windowsDesktop = {
-  save: '^s', open: '^o', search: '^k', enter: '{ENTER}', escape: '{ESC}', quit: '%{F4}',
+  save: '^s', open: '^o', search: '^k', line: '^g', next: '{TAB}', enter: '{ENTER}', escape: '{ESC}', quit: '%{F4}',
   ask(command, value) {
     if (!this.shell) {
       this.shell = spawn('pwsh', ['-NoProfile', '-NonInteractive', '-File', join(__dirname, 'native-desktop.ps1')], {stdio: ['pipe', 'pipe', 'inherit']});
@@ -80,7 +92,7 @@ const windowsDesktop = {
 
 /// macOS: System Events types and lists the windows. A window has no owner or taskbar entry there to ask for, and its title is its identity.
 const mac = {
-  save: ['s'], open: ['o'], search: ['k'], enter: 36, escape: 53, quit: ['q'],
+  save: ['s'], open: ['o'], search: ['k'], line: ['g'], next: 48, enter: 36, escape: 53, quit: ['q'],
   script: text => run('osascript', ['-l', 'JavaScript', '-e', `const events = Application('System Events');\n${text}`]).trim(),
   key(keys) {
     const modifiers = Array.isArray(keys) ? ', {using: ' + JSON.stringify(keys[1] ?? 'command down') + '}' : '';
@@ -95,7 +107,12 @@ const mac = {
       JSON.stringify(!program ? [] : program.windows().map(window => ({id: window.name() ?? '', title: window.name() ?? '', role: window.subrole(),
         active: program.frontmost() && (value(window, 'AXFocused') === true || value(window, 'AXMain') === true), sheets: window.sheets().length})))`));
   },
-  activate() { return this.script(`events.processes.whose({unixId: ${child.pid}})()[0].frontmost = true`); },
+  activate(title) {
+    return this.script(`
+      const [program] = events.processes.whose({unixId: ${child.pid}})();
+      program.frontmost = true;
+      program.windows.byName(${JSON.stringify(title)}).actions.byName('AXRaise').perform();`);
+  },
   // The screen counts from its lower edge in AppKit and from its upper edge in System Events.
   place(pid, title) {
     return JSON.parse(this.script(`
@@ -141,6 +158,8 @@ child.on('error', error => { exit = error.message; });
 child.on('exit', (code, signal) => { exit = signal ?? code; });
 const results = [];
 const windows = async () => await system.windows(child.pid);
+// The windows that the check has met and that are still open.
+const known = new Set();
 
 /// What the condition returns when it comes true. Nothing here waits for a fixed time where the system can be asked.
 async function until(what, condition, seconds = 20) {
@@ -167,26 +186,76 @@ async function settled(id, condition) {
   return window;
 }
 
-/// The window that is new beside the main one, and whether the window manager gives it the keyboard in a few seconds.
-async function added(main, what) {
-  const {id} = await until(what, async () => (await windows()).find(candidate => candidate.id !== main.id));
+/// The window that is new, and whether the window manager gives it the keyboard in a few seconds.
+async function added(what, seconds) {
+  const {id} = await until(what, async () => (await windows()).find(window => !known.has(window.id)), seconds);
+  known.add(id);
   return settled(id, window => window.active);
 }
 
+async function closed({id, title}) {
+  await until('end of ' + title, async () => !(await windows()).some(window => window.id === id));
+  known.delete(id);
+}
+
+/// The window has the keyboard, or gets it within a few seconds.
+async function hasKeyboard({id}, text) {
+  check((await settled(id, window => window.active)).active, text, await windows());
+}
+
+/// Presses a key until its window comes: the program refuses a command while it writes a file or opens a book.
+async function openedBy(key, what) {
+  for (let attempt = 1; ; attempt++) {
+    await system.key(key);
+    try {
+      return await added(what, 5);
+    } catch (error) {
+      if (attempt === 12 || exit !== undefined) throw error;
+    }
+  }
+}
+
 async function search(caption) {
-  await system.key(system.search);
-  await until('search window', async () => (await windows()).find(window => window.title === 'Search Everywhere' && window.active));
+  const palette = await openedBy(system.search, 'search window');
   await system.type(caption);
-  await wait(700);
   await system.key(system.enter);
-  await until('end of the search window', async () => !(await windows()).some(window => window.title === 'Search Everywhere'));
+  await closed(palette);
+}
+
+/// Waits until the program takes commands and text again.
+async function ready() {
+  const palette = await openedBy(system.search, 'search window');
+  await system.key(system.escape);
+  await closed(palette);
+}
+
+/// The files in a ZIP and in the ZIP files among them, because a project holds its books so.
+function unpacked(zip) {
+  const files = [], end = zip.lastIndexOf('PK\x05\x06', undefined, 'latin1');
+  for (let entry = end < 0 ? 0 : zip.readUInt32LE(end + 16); end >= 0 && zip.readUInt32LE(entry) === 0x02014b50; ) {
+    const size = zip.readUInt32LE(entry + 20), local = zip.readUInt32LE(entry + 42);
+    const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28), content = zip.subarray(start, start + size);
+    const file = zip.readUInt16LE(entry + 10) === 0 ? content : inflateRawSync(content);
+    files.push(file, ...unpacked(file));
+    entry += 46 + zip.readUInt16LE(entry + 28) + zip.readUInt16LE(entry + 30) + zip.readUInt16LE(entry + 32);
+  }
+  return files;
+}
+
+/// The files in the saved project, or none while it is being written.
+function saved() {
+  try {
+    return unpacked(readFileSync(project));
+  } catch {
+    return [];
+  }
 }
 
 const picture = name => system.picture(join(files, name + '.png'));
-const alone = async () => (await windows()).length === 1;
 
 async function main() {
   const {id} = await until('main window with the demo', async () => (await windows()).find(window => window.title.includes('BookProof')), 90);
+  known.add(id);
   // A program that a script starts does not always come to the front. A person clicks on it then.
   if (!(await settled(id, window => window.active)).active) await system.activate(id);
   const main = await settled(id, window => window.active);
@@ -198,50 +267,75 @@ async function main() {
   check(main.owned === undefined || (main.inTaskbar && !main.owned), 'The main window is a window of its own in the taskbar', main);
 
   await search('Float contents panel');
-  const panel = await added(main, 'floating panel');
+  const panel = await added('floating panel');
   await picture('2-panel');
   check(panel.active, 'A panel that was just floated has the keyboard', panel);
   check(panel.owned === undefined || (panel.owned && !panel.inTaskbar), 'A floating panel belongs to the main window and has no entry in the taskbar', panel);
   await search('Dock contents panel left');
-  await until('docked panel', alone);
+  await closed(panel);
   check(true, 'The panel returns to the workspace');
 
-  await system.key(system.save);
-  const save = await added(main, 'save dialog');
-  await picture('3-save');
+  await search('Float document');
+  const page = await added('floating document');
+  check(page.active, 'A document that was just floated has the keyboard', page);
+  const line = await openedBy(system.line, 'dialog that asks for a line');
+  await system.activate(page.id);
+  await system.type('x');
+  await picture('3-dialog');
+  await hasKeyboard(line, 'A floating document waits for the answer to a dialog');
+  await system.key(system.escape);
+  await closed(line);
+  await hasKeyboard(page, 'A dialog gives the keyboard back to the floating document');
+
+  const save = await openedBy(system.save, 'save dialog');
+  await picture('4-save');
   check(save.title === 'Save as' && save.active, 'The save dialog of the system has a title and the keyboard', save);
   await wait(500);
   await system.answer(project);
-  await until('saved project', () => existsSync(project) && statSync(project).size > 0);
-  check(readFileSync(project).subarray(0, 2).toString() === 'PK', 'The project is saved where the dialog says');
-  const saved = statSync(project);
-  await until('end of the save dialog', alone);
-
-  await system.key(system.open);
-  const open = await added(main, 'open dialog');
-  await picture('4-open');
-  check(open.title !== '' && open.active, 'The open dialog of the system has a title and the keyboard', open);
-  await wait(500);
-  await system.answer(resolve(epub));
-  await until('end of the open dialog', alone);
-  await wait(3000);
-
-  // The program asks before it replaces a project that is not saved. Its question comes as the dialog of the system goes.
-  await system.key(system.open);
-  await added(main, 'second open dialog');
-  await wait(500);
-  await system.answer(resolve(epub));
-  const {id: asked} = await until('question about the unsaved project', async () => (await windows()).find(window => window.title === 'Unsaved project'));
-  const question = await settled(asked, window => window.active);
-  await picture('5-question');
-  check(question.active, 'The question that follows a dialog of the system has the keyboard', question);
-  await system.key(system.escape);
-  await until('end of the question', alone);
-
+  await until('saved project', () => saved().length > 0);
+  check(true, 'The project is saved where the dialog says');
+  await closed(save);
+  await hasKeyboard(page, 'The dialog of the system gives the keyboard back to the floating document');
+  await ready();
+  await system.type(Typed);
   await system.key(system.save);
-  await until('project with the opened book', () => statSync(project).mtimeMs > saved.mtimeMs && statSync(project).size !== saved.size, 60);
-  await picture('6-opened');
-  check(true, 'An EPUB opened through the dialog of the system is in the saved project');
+  await until('text typed in the window of the document in the project', () => saved().some(file => file.includes(Typed)));
+  await picture('5-document');
+  check(true, 'What is typed in the window of a document is in the project that is saved there');
+
+  // The program asks before it replaces a book with drafts. Its question comes as the dialog of the system goes.
+  await ready();
+  await system.type(Typed);
+  const picker = await openedBy(system.open, 'open dialog');
+  await picture('6-open');
+  check(picker.title !== '' && picker.active, 'The open dialog of the system has a title and the keyboard', picker);
+  await wait(500);
+  await system.answer(resolve(epub));
+  await closed(picker);
+  const question = await added('question about the unsaved project');
+  await picture('7-question');
+  check(question.title === 'Unsaved project' && question.active, 'The question that follows a dialog of the system has the keyboard', question);
+  await system.key(system.escape);
+  await closed(question);
+  await hasKeyboard(page, 'The question gives the keyboard back to the floating document');
+  await search('Redock');
+  await closed(page);
+  await hasKeyboard(main, 'The document returns to the workspace, which has the keyboard again');
+
+  const second = await openedBy(system.open, 'second open dialog');
+  await wait(500);
+  await system.answer(resolve(epub));
+  await closed(second);
+  const answered = await added('second question about the unsaved project');
+  await system.key(system.next);
+  await system.key(system.enter);
+  await closed(answered);
+  await ready();
+  await system.key(system.save);
+  await until('opened book in the project', () => saved().some(file => file.equals(readFileSync(epub))) && !saved().some(file => file.includes(Typed)));
+  await picture('8-opened');
+  check(true, 'An EPUB opened through the dialog of the system replaces the book in the saved project');
+  await ready();
 
   await system.key(system.quit);
   await until('end of the program', () => exit !== undefined, 30);

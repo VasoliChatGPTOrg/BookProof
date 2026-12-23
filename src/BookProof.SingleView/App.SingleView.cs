@@ -1,4 +1,5 @@
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
 
@@ -55,4 +56,19 @@ public partial class App
     internal static readonly Action<Window, Window> KeepOnScreen = static ( _, _ ) =>
     {
     };
+
+    /// <summary>A dialog covers the whole view here, so no window beside it has to wait for it.</summary>
+    internal static readonly Func<Window, Window?> DialogAbove = static _ => null;
+
+    /// <summary>The control in a floating window, which is a layer above the workspace here, that has the keyboard.</summary>
+    internal static Control? KeyboardBeside( Window owner ) => TopLevel.GetTopLevel( owner )?.FocusManager?.GetFocusedElement() is Control focused &&
+        focused.FindAncestorOfType<Window>( true ) is { } window && !ReferenceEquals( window, owner ) ? focused : null;
+
+    /// <summary>A window returns the keyboard by itself here as it closes.</summary>
+    internal static readonly Action<Window, Window> LeaveKeyboardToOwner = static ( _, _ ) =>
+    {
+    };
+
+    /// <inheritdoc cref="LeaveKeyboardToOwner" />
+    internal static Task<T> AskAsync<T>( Window _, Func<Task<T>> ask ) => ask();
 }

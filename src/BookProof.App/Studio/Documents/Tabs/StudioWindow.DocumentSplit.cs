@@ -45,9 +45,7 @@ public sealed partial class StudioWindow
         {
             var view = Window.SecondCodeView( buffer, releaseWith );
             // The view takes the commands with the keyboard, so nothing is left to activate.
-            releaseWith( Window.Shortcuts.AttachSource( view, () =>
-            {
-            } ).Dispose );
+            releaseWith( Window.Shortcuts.AttachSource( view, () => true ).Dispose );
             return view;
         }
 

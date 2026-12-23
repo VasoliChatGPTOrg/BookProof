@@ -303,6 +303,25 @@ public static class StudioControls
     }
 
     /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>
+    /// <summary>
+    /// The controls in order, one in each column that the layout metric <paramref name="columns"/> states, so a long value is cut in its
+    /// own column and moves no control after it out of the window. <paramref name="style"/> gives the space between the columns.
+    /// </summary>
+    public static Grid InColumns( string columns, string style, params Control[] controls )
+    {
+        Grid row = new()
+        {
+            ColumnDefinitions = StudioLayout.Columns( columns ),
+            Classes = { style }
+        };
+        for ( var column = 0; column < controls.Length; column ++ )
+        {
+            Place( row, controls[ column ], 0, column );
+        }
+
+        return row;
+    }
+
     public static StackPanel Column( params Control[] controls )
     {
         var panel = new StackPanel
