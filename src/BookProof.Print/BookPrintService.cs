@@ -382,7 +382,10 @@ public static class BookPrintService
                     run.Baseline,
                     cursor.Next( run.ElementId ) ) )
                 .ToImmutableArray();
-            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs ) );
+            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs )
+            {
+                TextArea = new( page.PageArea.X, page.PageArea.Y, page.PageArea.Width, page.PageArea.Height )
+            } );
         }
         return pages.MoveToImmutable();
     }
