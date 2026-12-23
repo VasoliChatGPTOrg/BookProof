@@ -1,0 +1,300 @@
+1801	Nulle commando correspondente
+1802	Cercar per commando, pannello o stilo…
+1803	Categorias de recerca
+1804	Cercar commandos
+1805	Cercar ubique
+1806	Enter aperi le resultato seligite · le banda de categorias restringe le resultatos · Esc claude
+1807	Nulle resultato correspondente
+1808	Cercar texto, commandos, titulos, files e cambiamentos…
+1809	Resultatos del recerca
+1810	Recerca in curso…
+1811	Plus que un marcator del EPUB original corresponde a iste pagina physic; nulle loco unic del fonte es assertate.
+1812	Fonte {0}: {1}. {2}
+1813	Ref. {0}
+1814	Referentias canonic hic (independente del paginas del fonte e del impression): {0}
+1815	{0} · p. EPUB in determination
+1816	Position EPUB non disponibile · Codice invalide
+1817	Position EPUB incognite
+1818	Le position describe le ultime previsualisation valide de Designo; su schizzo de Codice es invalide.
+1819	Pagina physic seligite del PDF: {0} de {1}; in modo manual illo pote remaner independente.
+1820	Nulle marcator del EPUB original corresponde a iste pagina physic.
+1821	Nulle marcator de pagina imprimite del EPUB in iste loco.
+1822	Nulle position in le libro.
+1823	Aperi un PDF de referentia.
+1824	Etiquetta imprimite del EPUB original: {0}; fonte: {1}; marcator: {2}
+1825	Fonte original: {0}; paragrapho/bloco supportate: {1}.
+1826	¶{0}
+1827	Paragrapho incognite
+1828	P. EPUB ambigue
+1829	PDF non cargate
+1830	P. EPUB sin correspondentia
+1831	Pagina PDF {0}/{1}
+1832	Indice physic del PDF: {0} de {1}. {2}
+1833	Le determination del position ha fallite: {0}
+1834	Position non disponibile
+1835	incognite
+1836	Etiquetta EPUB imprimite: {0}; marcator: {1}.
+1837	Lectura {0}
+1838	Selige texto o naviga a un paragrapho supportate.
+1839	Le schizzo del fonte es invalide. Le positiones de paginas imprimite non es divinate ab su ultime previsualisation valide.
+1840	Il non ha un referentia de nota posterior in iste libro.
+1841	Il non ha un referentia de nota anterior in iste libro.
+1842	Referentia de nota {0} de {1}
+1843	su nota non es in le libro
+1844	Nota sequente
+1845	Nota precedente
+1846	Monstrar notas
+1847	Contento del libro
+1848	Corrige o abandona le schizzo invalide del fonte ante navigar a un titulo. Le schema describe le ultime previsualisation valide.
+1849	Iste titulo ha cambiate o es ambigue in le schizzo actual. Le schema del libro ha essite refrescate; selige de novo le titulo actual.
+1850	Le cambiamento non es plus listate in Cambiamentos; cerca de novo.
+1851	Iste resultato non es plus disponibile; cerca de novo.
+1852	Le recerca ha fallite: {0}
+1853	Documento actual · selige primo un fonte del libro in Original o Revision. Le recerca de texto non es possibile in le PDF.
+1854	Iste edition non include Trovar.
+1855	EPUB del Revision · {0}
+1856	{0}: {1}
+1857	Schizzo del fonte invalide; le recerca in le texto rendite non es disponibile.
+1858	Le recerca in le texto rendite require contento HTML/XHTML.
+1859	EPUB del Revision · aperi primo un revision.
+1860	Il ha nulle reimplaciamento a disfacer in iste vista.
+1861	{0} · {1} · linea {2}
+1862	libros cargate
+1863	Le profilo de validation active non permitte iste structura de nota al pede.
+1864	Le profilo de validation active non permitte le elementos que un entrata del indice require.
+1865	Placia un sol cursor in le texto de un paragrapho, foras de un ligamine existente, pro inserer un nota al pede.
+1866	Le Revision o su schizzos ha cambiate durante le preparation del nota al pede. Retenta con le fonte actual.
+1867	Nulle referentia duce a iste nota. Adde primo un referentia de nota valide in Codice.
+1868	Selige un referentia de nota valide, le texto de un nota al pede o su ligamine de retorno.
+1869	Un ligamine de nota al pede debe ducer a un ID unic in un ressource XHTML local.
+1870	Scribe le etiquetta del referentia, le texto del nota al pede e le etiquetta del ligamine de retorno.
+1871	Le revision non ha referentias de nota numerate a renumerar.
+1872	Selige le termino pro le indice.
+1873	Le libro non ha terminos marcate pro le indice.
+1874	Nulle PDF es ligate al motor de rendition.
+1875	Impossibile reservar memoria pro monstrar le imagine del PDF.
+1876	Le imagine del pagina PDF non pote esser decodificate.
+1877	Elige un marcator de pagina imprimite del EPUB sin mover alcun documento. Definir / actualisar lo ancora al pagina physic actual del PDF.
+1878	Ancoras de calibration PDF existente
+1879	Displaciamento de reserva
+1880	Includer le PDF in le gruppo de synchronisation
+1881	Nulle PDF cargate.
+1882	Nulle pagina del fonte seligite
+1883	Previsualisation optional, in sol lectura, del pagina physic actual del PDF. Expande lo pro un referentia compacte o usa le comparation triple pro le columna complete del fonte.
+1884	Marcator del EPUB original pro le calibration del PDF
+1885	Fonte PDF
+1886	Previsualisation del fonte PDF
+1887	Pagina physic del PDF
+1888	Selige un ancora existente pro adjustar o remover lo. Le selection conserva le position de omne documentos.
+1889	Scribe percentages del pagina scannate, mesurate ab su angulo superior sinistre. Isto es un referentia manual, non OCR ni un prova de equivalentia textual.
+1890	Region de referentia PDF
+1891	Rectangulo de referentia · pagina PDF {0}
+1892	Altor
+1893	{0} (%)
+1894	{0}, percentage del imagine PDF
+1895	Largor
+1896	X
+1897	Y
+1898	Definir rectangulo de referentia
+1899	Usa un rectangulo non vacue completemente intra le pagina.
+1900	Rader rectangulo de referentia
+1901	Vista PDF continue
+1902	Adaptar al pagina PDF
+1903	Pagina PDF sequente
+1904	Nulle PDF cargate
+1905	Aperi le PDF scannate original pro comparar omne tres fontes.
+1906	Pagina PDF
+1907	Le paginas PDF es monstrate in un sol columna continue.
+1908	Colores nocturne (solmente al schermo)
+1909	/ {0}
+1910	Le pagina PDF {0} non poteva esser rendite. Usa Render de novo iste pagina PDF pro retentar.\n{1}
+1911	Le PDF es monstrate pagina per pagina.
+1912	Pagina PDF precedente
+1913	Rendition del pagina PDF {0}…
+1914	Retentar pagina
+1915	Definir rectangulo de referentia…
+1916	Aggrandir PDF
+1917	Diminuer PDF
+1918	Rader verification PDF
+1919	Remove le verification manual con le pagina PDF {0}.
+1920	Registra explicitemente vostre comparation manual de iste cambiamento applicate con le pagina visibile del scannage. Isto non accepta le revision.
+1921	Adaptar al pagina
+1922	Rectangulo de referentia PDF manual definite · nulle verification registrate
+1923	Verification PDF manual registrate pro le cambiamento {0} · pagina physic del PDF {1}
+1924	Nulle region de referentia con coordinatas.
+1925	Aperi primo un PDF.
+1926	Colores nocturne del PDF · solmente al schermo · PDF original non cambiate
+1927	Colores original del PDF restaurate · PDF original non cambiate
+1928	Verification PDF radite
+1929	 {0}.
+1930	Nulle PDF cargate. Aperi le scannage del fonte como referentia in sol lectura.
+1931	Previsualisation PDF in sol lectura · pagina physic {0} de {1}. {2}.
+1932	Nulle rectangulo de referentia.
+1933	Rectangulo de referentia manual; nulle verification registrate.
+1934	{0} · pagina PDF {1} de {2} · {3}
+1935	Nulle previsualisation PDF disponibile.
+1936	Colores nocturne (solmente al schermo; disactiva los pro inspectar le colores original del scannage)
+1937	Colores original del scannage
+1938	 Le rectangulo a tractos marca ubi le etiquetta de referentia monstrate ha essite legite.
+1939	Rectangulo de referentia manual. Isto non marca alcun cambiamento como verificate.
+1940	Le strato de texto del PDF non poteva esser legite; le scannage se synchronisa solmente per marcatores de pagina calibrate.
+1941	Pagina PDF {0} in sol lectura.
+1942	Le PDF ha cambiate o le rectangulo es invalide. Selige de novo le region de referentia.
+1943	Verificar le cambiamento seligite con le PDF
+1944	Ancoras explicite: {0}. Selige un fila pro adjustar o remover lo.
+1945	Displaciamento de reserva pro etiquettas EPUB numeric
+1946	Marcator original mancante o ambigue · {0}
+1947	Nulle ancoras explicite. Le etiquettas numeric usa le displaciamento de reserva.
+1948	Nulle marcator de pagina del fonte in iste loco o cambiamento. Elige un marcator del EPUB original.
+1949	Le rendition del PDF ha fallite: {0}
+1950	Ab le loco actual in Original / le cambiamento seligite
+1951	P. EPUB {0} → PDF {1} · {2}{3}
+1952	 · marcator ambigue
+1953	 · marcator mancante
+1954	 · foras del PDF
+1955	Remove iste calibration explicite; le correspondentia de reserva pote applicar se.
+1956	Remove omne calibrationes explicite; conserva le displaciamento de reserva numeric.
+1957	Liga le marcator EPUB seligite al pagina physic actual del PDF.
+1958	Basate super p. EPUB {0} · {1} → PDF {2}.
+1959	Ancora calibrate directe.
+1960	→ calibration requirite
+1961	Differentia numeric del etiquetta ab le ancora calibrate.
+1962	Etiquetta EPUB numeric + displaciamento de reserva {0:+0;-0;0}.
+1963	Continuation secundo le ordine del marcatores ab le ancora calibrate; le etiquettas imprimite non es numeric.
+1964	 · foras del PDF cargate
+1965	→ Pagina physic del PDF {0}
+1966	Nulle correspondentia effective sin ambiguitate.
+1967	P. EPUB {0} · {1}
+1968	Marcator mancante · {0}
+1969	Pagina physic del PDF pro le calibration
+1970	Le PDF excede le limite de {0} MiB.
+1971	Le PDF non ha paginas legibile.
+1972	Aperir PDF
+1973	PDF reimplaciate · calibration reinitialisate pro le nove scannage
+1974	Le PDF scannate ha essite removite del projecto; salva pro conservar le cambiamento.
+1975	Remover ancora
+1976	Le scannage, su calibration de paginas, su rectangulos e su verificationes quita le projecto, e le comparation retorna a duo libros. Ambe libros e le file PDF in le disco remane non cambiate.
+1977	Reinitialisar ancoras
+1978	Definir / actualisar ancora
+1979	Verificar cambiamento seligite
+1980	Attende le fin del scriptura del file ante reimplaciar le PDF fonte.
+1981	Applica o abandona le schizzos del Revision ante registrar le verification PDF.
+1982	Calibrar ancora de pagina PDF
+1983	Rader rectangulo de referentia PDF
+1984	Adaptar al largor del PDF
+1985	Nulle ancoras explicite a reinitialisar.
+1986	Aperi primo un PDF original.
+1987	Remover ancora de pagina PDF
+1988	Render de novo iste pagina PDF
+1989	Reinitialisar ancoras de pagina PDF
+1990	Selige primo un cambiamento applicate.
+1991	Selige primo un marcator de pagina original o un cambiamento con un pagina del fonte cognoscite.
+1992	Selige primo un marcator de pagina original non ambigue.
+1993	Definir rectangulo de referentia PDF
+1994	Monstra primo le PDF original in le comparation triple.
+1995	Monstra le pagina physic del PDF determinate pro le cambiamento seligite, o calibra primo su ancora de pagina.
+1996	Passa le PDF al vista de un sol pagina pro definir o rader un rectangulo de referentia.
+1997	Iste marcator non ha un ancora explicite.
+1998	Activar o disactivar le verification manual del cambiamento seligite con le PDF
+1999	Activar o disactivar le colores nocturne del PDF (solmente al schermo)
+2000	Attende que le pagina PDF seligite sia rendite con successo.
+2001	Remover PDF scannate
+2002	Le movimento del etape “{0}” es refusate in {1}; controla su selectores e position.
+2003	Numero maxime de etapes in un plano de automation: {0}.
+2004	Le etape “{0}” es limitate a “{1}”, que non es un documento de contento del libro.
+2005	Elige un file .bpautomation pro le plano de automation.
+2006	Elige un file .bprules pro le regulas.
+2007	Le cambiamento de stilo {0} depende del cambiamento {1}, que non es acceptate.
+2008	Le regula “{0}” non ha un operation de stilo.
+2009	Le regula “{0}” non ha un selector.
+2010	Le regula “{0}” ha un operation super “{1}” que non pote esser executate: un nomine de proprietate non es valide, o un valor es vacue, non equilibrate, remote o executabile.
+2011	Le regula “{0}” ha un selector que non pote esser legite: {1}
+2012	Le regula “{0}” selige un pseudo-elemento, que non ha un attributo style a cambiar.
+2013	Le documento non es XHTML ben formate; dunque nulle heuristica lo ha legite e illo remane como scribite.
+2014	Le marcator {0} es curte e pote anque esser texto ordinari.
+2015	Asteriscos marca anque notas e ornamentos.
+2016	Le marcator sta inter duo paragraphos de texto.
+2017	Paragraphos vacue separa {0:P0} del paragraphos vicin in iste documento.
+2018	Texto principal seque le bloco.
+2019	Le bloco es componite in majusculas.
+2020	{0} es un prefixo que usualmente conserva su tracto de union.
+2021	Le paragrapho vacue comencia o fini su section.
+2022	Nulle titulo de iste genere es ancora marcate, dunque le nivello es {0}.
+2023	Le bloco sequente comencia con un cifra ({0}), que pote anque aperir un lista o un nove phrase.
+2024	Le paragrapho non monstra texto o altere contento.
+2025	Le bloco nomina un titulo: {0}.
+2026	Titulos de iste genere jam usa le nivello {0} in le libro.
+2027	Le bloco contine solmente un numero de capitulo ({0}).
+2028	Le forma con tracto de union {0} se trova alterubi in le libro (occurrentias: {1}).
+2029	Le forma con tracto de union {0} non se trova alterubi in le libro.
+2030	Le paragrapho contine saltos de linea e pote esser versos alineate con spatios.
+2031	Le bloco es separate del texto ante illo.
+2032	Le parolas {0} sta inter duo marcatores de italic in texto simple.
+2033	Le parola unite {0} se trova alterubi in le libro (occurrentias: {1}).
+2034	Le parola unite {0} non se trova alterubi in le libro.
+2035	Le linea fini con le tracto de union in {0}.
+2036	Le prime bloco attinge {0:P0} del longor median del blocos; le factor de reunion es {1:P0}.
+2037	Le bloco sequente continua le phrase ({0}).
+2038	Un sol numero arabe pote anque esser un numero de pagina que le OCR ha lassate in le texto.
+2039	Le marcator non sta inter duo paragraphos de texto.
+2040	Le bloco seque un texto cuje phrase es ancora aperte.
+2041	Le prime bloco fini sin clauder su phrase ({0}).
+2042	Le paragrapho vacue sta juxta un altere paragrapho vacue.
+2043	Paragraphos que le documento indenta per {0} in iste maniera: {1}.
+2044	Phrases que le libro marca con {0} in iste maniera: {1}.
+2045	Le paragrapho contine solmente le marcator de salto de scena {0}.
+2046	Le prime bloco attinge solmente {0:P0} del longor median del blocos, sub le factor de reunion de {1:P0}.
+2047	Solmente iste paragrapho es indentate per {0}; isto pote esser un alineamento intentional.
+2048	Solmente iste phrase es marcate con {0}, que pote esser un character litteral.
+2049	Le titulo superior es in un altere documento, que pote haber su proprie numeration.
+2050	Le titulo de nivello {0} sta sub un titulo de nivello {1} e salta un nivello.
+2051	Un sol paragrapho vacue inter textos pote marcar un salto de scena.
+2052	Le paragrapho vacue ha su proprie formatation ({0}) e pote esser un spatio intentional.
+2053	Le paragrapho comencia con spatios (numero: {0}) tanto large como {1}.
+2054	Il ha troppo pauc blocos pro comparar le longores de linea.
+2055	Le prime bloco fini con duo punctos, que pote anque introducer un nove bloco.
+2056	Poner {0} in italic sin su marcatores
+2057	Unir paragraphos dividite per le OCR: {0}
+2058	Unir le parola dividite {0}
+2059	Conservar le tracto de union in {0} e unir le division
+2060	Marcar {0} como titulo de nivello {1}
+2061	Le propositiones heuristic acceptate se superpone. Executa de novo le heuristicas.
+2062	Remover un paragrapho vacue
+2063	Facer de {0} un titulo de nivello {1}
+2064	Reimplaciar le indentation per spatios con le indentation CSS {0}
+2065	Reimplaciar le salto de scena {0}
+2066	Characteres permittite in le reimplaciamento de un salto de scena: al maximo {0}, sin characteres de controlo.
+2067	Le movimento non pote esser scribite: un documento lo refusa o nihil se moverea.
+2068	Le cambiamento {0} removerea “{1}”, al qual un ligamine in {2} duce. Cambia primo le ligamine o omitte iste cambiamento.
+2069	Le cambiamento {0} cambia un elemento que le cambiamento {1} cambia primo; accepta anque le cambiamento {1}.
+2070	Le regula “{0}” non ha un operation que illo pote executar. Scribe un nomine de elemento o “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” o “unset NAME”; scripts, gestores de eventos, contento incorporate e referentias remote es refusate.
+2071	Con le cambiamentos acceptate, {0} non plus esserea ben formate: {1}
+2072	Le ressource de navigation {0} non pote esser legite. Repara lo ante applicar regulas HTML.
+2073	Le transformationes de elementos non pote cambiar le documento de navigation {0}.
+2074	{0} non poteva esser preparate: {1}
+2075	Le file del plano de automation non pote esser legite.
+2076	Le plano de automation debe esser salvate in un file differente de un libro o fonte aperte.
+2077	Le file non es un file de regulas de transformation de BookProof.
+2078	Le file de regulas de transformation excede le maximo de characteres: {0}.
+2079	Le regulas debe esser salvate in un file differente de un libro o fonte aperte.
+2080	Le cambiamento {0} lege texto que le cambiamento {1} scribe. Accepta anque le cambiamento {1}, o omitte le cambiamento {0}.
+2081	Cata documento require su proprie percurso.
+2082	Cata regula de transformation require su proprie ID con litteras, cifras, tractos de union o tractos basse; characteres al maximo: {0}.
+2083	Nulle regula ha le ID {0}
+2084	Le expression regular del regula “{0}” non es valide presso le character {1}.
+2085	Le regula “{0}” se applica solmente a ressources listate ma lista nulle.
+2086	Un regula de transformation require un nomine; characteres al maximo: {0}.
+2087	Le regula “{0}” non ha texto a trovar.
+2088	Le reimplaciamento del regula “{0}” contine un character que texto XHTML non pote continer.
+2089	Le regula “{0}” lista {1}, que non es un del documentos de contento XHTML que illo pote cambiar.
+2090	Le regula “{0}” debe o applicar se a omne documento de contento o listar percursos distincte de ressources.
+2091	Le regula “{0}” dividerea un character Unicode in {1}. Face que le patrono corresponde a characteres integre.
+2092	Characteres al maximo in le patrono e in le reimplaciamento del regula “{0}”, cata un: {1}.
+2093	Le regula “{0}” ha durate troppo in {1} e ha essite stoppate. Simplifica su expression regular.
+2094	Le regula “{0}” ha plus correspondentias que le maximo de {1}. Restringe su patrono o su ambito.
+2095	Le reimplaciamento del regula “{0}” usa “{1}”, que illo non pote plenar. Usa $1 o ${{name}} pro un gruppo del patrono, $0 pro le correspondentia integre e $$ pro un signo de dollar.
+2096	Le file del plano de automation ha le version {0}, que iste application non lege.
+2097	Iste version de BookProof non supporta regulas de transformation “{0}”.
+2098	Files de regulas de transformation del version {0} non es supportate.
+2099	“{0}” non es XHTML ben formate e non ha essite percurrite. Linea {1}, columna {2}: {3}
+2100	Le expression XPath “{0}” se ha stoppate in “{1}”: illo durava plus que {2} ms in un documento. Restringe lo ante que le impression lo usa.
