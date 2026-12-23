@@ -5,6 +5,8 @@ using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.UI.Themes;
+using IconPath = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -65,7 +67,9 @@ internal sealed class GuiCaptureReport
             [ "renderScaling" ] = surface.RenderScaling,
             [ "controls" ] = controls.Count,
             [ "clippedControls" ] = Count( controls, "clipped" ),
-            [ "unnamedInteractiveControls" ] = Count( controls, "unnamed" )
+            [ "unnamedInteractiveControls" ] = Count( controls, "unnamed" ),
+            [ "overlappingControls" ] = controls.Count( control => control![ "overlaps" ] is not null ),
+            [ "emptyControls" ] = Count( controls, "empty" )
         } );
     }
 
@@ -85,29 +89,61 @@ internal sealed class GuiCaptureReport
         {
             var clipped = frame![ "clippedControls" ]!.GetValue<int>();
             var unnamed = frame[ "unnamedInteractiveControls" ]!.GetValue<int>();
-            if ( clipped > 0 || unnamed > 0 )
+            var overlapping = frame[ "overlappingControls" ]!.GetValue<int>();
+            var empty = frame[ "emptyControls" ]!.GetValue<int>();
+            if ( clipped + unnamed + overlapping + empty > 0 )
             {
-                Console.WriteLine( $"{frame[ "name" ]}: {clipped} clipped, {unnamed} unnamed interactive controls" );
+                Console.WriteLine( $"{frame[ "name" ]}: {clipped} clipped, {unnamed} unnamed, {overlapping} overlapping, {empty} empty controls" );
             }
         }
     }
 
     private static int Count( JsonArray controls, string flag ) => controls.Count( control => control![ flag ]?.GetValue<bool>() == true );
 
-    /// <summary>The clipped or unnamed controls of a surface, each named with its type, identity, bounds and clipping ancestor.</summary>
-    internal static string[] Faults( TopLevel surface ) => [ .. Describe( surface )
-        .Where( control => control![ "clipped" ]!.GetValue<bool>() || control[ "unnamed" ]!.GetValue<bool>() )
-        .Select( control => control![ "type" ] + " " + ( control[ "name" ] ?? control[ "automationName" ] ?? control[ "text" ] ) + " " + control[ "bounds" ]!.ToJsonString()
-            + ( control[ "clipped" ]!.GetValue<bool>() ? " clipped by " + control[ "clippedBy" ] : " unnamed" ) ) ];
+    /// <summary>
+    /// The clipped, unnamed, overlapping or empty controls of a surface, each named with its type, identity, bounds and the reason.
+    /// </summary>
+    internal static string[] Faults( TopLevel surface ) =>
+    [
+        .. Describe( surface )
+            .Select( control => ( Control: control!, Reasons: string.Join( " and ", Reasons( control! ) ) ) )
+            .Where( fault => fault.Reasons.Length > 0 )
+            .Select( fault => fault.Control[ "type" ] + " " + ( fault.Control[ "name" ] ?? fault.Control[ "automationName" ] ?? fault.Control[ "text" ] ) + " "
+                + fault.Control[ "bounds" ]!.ToJsonString() + " " + fault.Reasons )
+    ];
+
+    private static IEnumerable<string> Reasons( JsonNode control )
+    {
+        if ( control[ "clipped" ]!.GetValue<bool>() )
+        {
+            yield return "clipped by " + control[ "clippedBy" ];
+        }
+
+        if ( control[ "unnamed" ]!.GetValue<bool>() )
+        {
+            yield return "unnamed";
+        }
+
+        if ( control[ "overlaps" ] is { } other )
+        {
+            yield return "overlaps " + other;
+        }
+
+        if ( control[ "empty" ]!.GetValue<bool>() )
+        {
+            yield return "shows no icon or text";
+        }
+    }
 
     /// <summary>The named and interactive controls of a surface with their bounds, states and layout findings.</summary>
     internal static JsonArray Describe( TopLevel surface )
     {
         var controls = new JsonArray();
+        var placed = new List<( Control Control, Rect Place, JsonNode Node )>();
         var reported = surface.GetVisualDescendants()
             .OfType<Control>()
             .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } )
-            .Where( control => !IsScrollPart( control ) && ( IsInteractive( control ) || Identity( control ) is not null ) );
+            .Where( control => !IsScrollPart( control ) && ( IsInteractive( control ) || Identity( control ) is not null || control is TextBlock ) );
 
         foreach ( var control in reported )
         {
@@ -130,16 +166,72 @@ internal sealed class GuiCaptureReport
                 [ "clipped" ] = clipped && !scrollable,
                 [ "scrolledOut" ] = clipped && scrollable,
                 [ "clippedBy" ] = clipped ? clippedBy : null,
-                [ "unnamed" ] = NeedsName( control ) && AccessibleName( control ) is null
+                [ "unnamed" ] = NeedsName( control ) && AccessibleName( control ) is null,
+                [ "overlaps" ] = null,
+                [ "empty" ] = ShowsNothing( control )
             };
             if ( Checked( control ) is { } isChecked )
             {
                 node[ "checked" ] = isChecked;
             }
-            controls.Add( ( JsonNode ) node );
+            if ( IsPlaced( control ) )
+            {
+                var place = control is TextBlock text ? visible.Intersect( InkBounds( text, surface ) ) : visible;
+                if ( placed.FirstOrDefault( other => Collide( place, other.Place ) && !ShareLayers( control, other.Control ) ) is { Control: { } covered } collision )
+                {
+                    node[ "overlaps" ] = Label( covered );
+                    collision.Node[ "overlaps" ] ??= Label( control );
+                }
+                placed.Add( ( control, place, node ) );
+            }
+
+            if ( control is not TextBlock || Identity( control ) is not null || node[ "overlaps" ] is not null )
+            {
+                controls.Add( ( JsonNode ) node );
+            }
         }
         return controls;
     }
+
+    /// <summary>
+    /// Issue #399, section 4 ("unintended ... overlap", "account for intentionally overlapping layers"): commands, inputs and free
+    /// texts need a place of their own. A text inside a command belongs to the command, and a template part to its control.
+    /// </summary>
+    private static bool IsPlaced( Control control ) => control.TemplatedParent is null && ( IsInteractive( control ) || control is TextBlock { Text.Length: > 0 } )
+        && !control.GetVisualAncestors().OfType<Control>().Any( IsInteractive );
+
+    private static bool Collide( Rect first, Rect second ) => first.Intersect( second ) is { Width: > ClipTolerance, Height: > ClipTolerance };
+
+    /// <summary>
+    /// Whether two controls lie over each other on purpose: a plain panel and a canvas stack their children, and a z-index states an
+    /// order. The cells of a grid, a stack or a wrap panel are meant to stand beside each other.
+    /// </summary>
+    private static bool ShareLayers( Control first, Control second )
+    {
+        var shared = second.GetSelfAndVisualAncestors().ToHashSet();
+        var branch = first.GetSelfAndVisualAncestors().TakeWhile( visual => !shared.Contains( visual ) ).LastOrDefault();
+        if ( branch?.GetVisualParent() is not { } parent )
+            return true;
+        var other = second.GetSelfAndVisualAncestors().TakeWhile( visual => visual != parent ).LastOrDefault();
+        return other is null || parent is Canvas || parent.GetType() == typeof( Panel ) || branch.ZIndex != other.ZIndex;
+    }
+
+    /// <summary>The place of the drawn lines, because a text block is often stretched over its whole cell.</summary>
+    private static Rect InkBounds( TextBlock text, TopLevel surface )
+    {
+        var lines = text.TextLayout.HitTestTextRange( 0, text.Text!.Length ).ToArray();
+        return lines.Length == 0 || text.TransformToVisual( surface ) is not { } transform ? default
+            : lines.Aggregate( ( all, line ) => all.Union( line ) ).Translate( new( text.Padding.Left, text.Padding.Top ) ).TransformToAABB( transform );
+    }
+
+    /// <summary>
+    /// Issue #399, section 4 ("unintended empty icon cells"): a command without any content, or an icon whose geometry draws nothing.
+    /// </summary>
+    private static bool ShowsNothing( Control control ) => control.TemplatedParent is null && ( control is Button { Content: null or "" }
+        || IsInteractive( control ) && control.GetVisualDescendants().OfType<IconPath>().Any( icon => icon.Classes.Contains( StudioClasses.Icon )
+            && icon.IsEffectivelyVisible && icon.Data is not { Bounds: { Width: > 0 } or { Height: > 0 } } ) );
+
+    private static string Label( Control control ) => control.GetType().Name + " " + ( Identity( control ) ?? Text( control ) );
 
     /// <summary>Commands and inputs need a name of their own; list and tree items speak through their content.</summary>
     private static bool NeedsName( Control control ) =>

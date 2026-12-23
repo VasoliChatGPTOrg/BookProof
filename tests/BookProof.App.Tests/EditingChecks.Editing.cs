@@ -527,6 +527,9 @@ public sealed partial class EditingChecks
             .SelectMany( path => PlacedIconSource().Matches( File.ReadAllText( path ) ) )
             .Select( match => match.Groups[ "icon" ].Value )
             .ToHashSet( StringComparer.Ordinal );
+        // Issue #399 ("a missing icon"): an unknown id silently draws the document icon, so a misspelled one is found only here.
+        var unknown = sourcePlaced.Except( ids ).Where( id => !id.StartsWith( "studio-", StringComparison.Ordinal ) ).ToArray(); // Style classes, not icons.
+        Assert.True( unknown.Length == 0, "The sources place icons that are not supplied: " + string.Join( ", ", unknown ) );
         var unconnected = ids
             .Where( id => !commandIcons.Contains( id ) && !sourcePlaced.Contains( id ) && !placed.Contains( StudioControls.IconGeometry( id ) ) )
             .Order( StringComparer.Ordinal )

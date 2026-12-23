@@ -69,6 +69,79 @@ public sealed partial class ShellChecks
         bool Flag( JsonNode control, string flag ) => control[ flag ]!.GetValue<bool>();
     }
 
+    // Issue #399, acceptance "Automated ... layout ... tests demonstrate failures on representative defects and pass after correction"
+    // and section 4 (unintended clipping, overlap and empty icon cells; deliberate layers are no fault): a small toolbar is broken in
+    // one way at a time. The report must name exactly the broken control, and list nothing for the correct toolbar.
+    [ AvaloniaTheory( DisplayName = "The layout report names a clipped label, an overlap and a missing icon in a toolbar and accepts the corrected toolbar" ) ]
+    [ InlineData( "none", null ) ]
+    [ InlineData( "clipped label", "clipped by Slot" ) ]
+    [ InlineData( "overlap", "overlaps Button Save" ) ]
+    [ InlineData( "text overlap", "overlaps Button Save" ) ]
+    [ InlineData( "missing icon", "shows no icon or text" ) ]
+    [ InlineData( "empty command", "shows no icon or text" ) ]
+    [ InlineData( "layers", null ) ]
+    public void LayoutReportNamesRepresentativeDefects( string defect, string? expected )
+    {
+        var save = Command( "Save", StudioControls.Glyph( "save" ) );
+        var second = Command( "Undo", defect == "empty command" ? null : StudioControls.Glyph( "undo" ) );
+        if ( defect == "missing icon" )
+        {
+            ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) second.Content! ).Child! ).Data = null;
+        }
+
+        var note = StudioControls.Text( "Saved" );
+        var slot = new Border
+        {
+            Name = "Slot",
+            ClipToBounds = true,
+            Width = defect == "clipped label" ? 40 : 160,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Child = new Button
+            {
+                Content = "Export the book",
+                Width = 150
+            }
+        };
+        Panel toolbar = defect == "layers" ? new Panel() : new Grid
+        {
+            ColumnDefinitions = new( "40,40,200,*" )
+        };
+        toolbar.Children.AddRange( [ save, second, slot, note ] );
+        Grid.SetColumn( second, defect == "overlap" ? 0 : 1 );
+        Grid.SetColumn( slot, 2 );
+        Grid.SetColumn( note, defect == "text overlap" ? 0 : 3 );
+        var window = Track( new Window
+        {
+            Width = 500,
+            Height = 100,
+            Content = toolbar
+        } );
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+
+        var faults = GuiCaptureReport.Faults( window );
+
+        Assert.True( expected is null ? faults.Length == 0 : faults.Any( fault => fault.EndsWith( expected, StringComparison.Ordinal ) ),
+            defect + " was reported as: " + string.Join( "; ", faults ) );
+        Assert.True( faults.Length == ( expected is null ? 0 : defect.EndsWith( "overlap", StringComparison.Ordinal ) ? 2 : 1 ),
+            defect + " must name only the controls it breaks: " + string.Join( "; ", faults ) );
+        window.Close();
+        return;
+
+        Button Command( string name, Control? icon )
+        {
+            var button = new Button
+            {
+                Content = icon,
+                Width = 36,
+                Height = 32
+            };
+            StudioControls.Describe( button, name );
+            return button;
+        }
+    }
+
     // #667. Exercise approval only in the isolated case directory. A bad name must reject the entire list.
     [ AvaloniaFact( DisplayName = "Baseline approval copies only explicitly reviewed frames from the manifest" ) ]
     public void BaselineApprovalCopiesOnlyReviewedFrames()
