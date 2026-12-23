@@ -2,7 +2,7 @@
 
 // #575. Keep each attempt's diagnostics. Retry only CoreSimulator setup timeouts.
 const {execFileSync} = require('node:child_process');
-const {globSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
+const {copyFileSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 
@@ -44,6 +44,20 @@ function running(services, bundle, pid) {
   });
 }
 
+const WORKFLOW_MS = 240000;
+const STEPS = ['demo', 'edit', 'export', 'reopen', 'scan'];
+
+/** #575, acceptance 2. The lines are the contract of src/BookProof.SingleView/Startup/PackagedWorkflow.cs. */
+function report(text) {
+  const lines = text.split(/\r?\n/);
+  const failed = lines.find(line => line.startsWith('BookProof smoke failed: '));
+  if (failed) throw new Error(failed);
+  if (!lines.includes('BookProof smoke completed.')) return false;
+  const missing = STEPS.filter(step => !lines.some(line => line.startsWith('BookProof smoke passed: ' + step + ': ')));
+  if (missing.length) throw new Error('The workflow did not report ' + missing.join(', '));
+  return true;
+}
+
 async function attempt({app, bundle, executable}, device, output, run, now, sleep) {
   const {identifier, name, booted} = device;
   const screenshot = join(output, 'demo.png');
@@ -53,6 +67,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
   const save = (file, value) => writeFileSync(join(output, file), value);
   save('device.json', JSON.stringify(device, null, 2));
   let bootedSuccessfully = false;
+  let workflow;
   try {
     try {
       run('bootstatus', identifier, '-b');
@@ -62,6 +77,10 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       const installed = run('get_app_container', identifier, bundle, 'app').trim();
       if (!installed.endsWith('.app')) throw new Error('No installed application for ' + bundle);
       save('installed.txt', installed);
+      // The application writes its report and the exported book here. An earlier run must not stand in for this one.
+      const data = join(run('get_app_container', identifier, bundle, 'data').trim(), 'tmp');
+      workflow = {log: join(data, 'bookproof-smoke.log'), book: join(data, 'bookproof-smoke.epub')};
+      for (const file of Object.values(workflow)) rmSync(file, {force: true});
     } catch (error) {
       if (error.code === 'ETIMEDOUT') {
         error.setupTimeout = true;
@@ -69,7 +88,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       }
       throw error;
     }
-    const launch = run('launch', '--terminate-running-process', identifier, bundle, '--demo');
+    const launch = run('launch', '--terminate-running-process', identifier, bundle, '--smoke');
     save('launch.log', launch);
     const prefix = bundle + ':';
     const pid = launch.split(/\r?\n/).find(line => line.startsWith(prefix))?.slice(prefix.length).trim();
@@ -86,6 +105,17 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       else if (time >= deadline) throw new Error(bundle + ' did not register on ' + name);
       await sleep(1000);
     }
+    const workflowDeadline = now() + WORKFLOW_MS;
+    for (;;) {
+      const text = existsSync(workflow.log) ? readFileSync(workflow.log, 'utf8') : '';
+      save('workflow.txt', text);
+      if (report(text)) break;
+      if (!running(run('spawn', identifier, 'launchctl', 'list'), bundle, pid)) throw new Error(bundle + ' exited during the document workflow on ' + name);
+      if (now() >= workflowDeadline) throw new Error('The document workflow did not finish on ' + name);
+      await sleep(1000);
+    }
+    copyFileSync(workflow.book, join(output, 'exported.epub'));
+    if (readFileSync(workflow.book).subarray(0, 2).toString() !== 'PK') throw new Error('The exported EPUB is no archive on ' + name);
     run('io', identifier, 'screenshot', candidate);
     if (!readFileSync(candidate).subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
       throw new Error('Invalid PNG screenshot on ' + name);
@@ -140,4 +170,4 @@ function setup(output) {
   return {inventory: JSON.parse(json), target: {app, bundle: value('CFBundleIdentifier'), executable: value('CFBundleExecutable')}};
 }
 
-module.exports = {setup, smoke, devices, running};
+module.exports = {setup, smoke, devices, running, report};
