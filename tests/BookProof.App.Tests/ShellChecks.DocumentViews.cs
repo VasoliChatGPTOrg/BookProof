@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
+using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.EditorSurfaces;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
@@ -20,9 +21,9 @@ public sealed partial class ShellChecks
     {
         var studio = OpenLongDocument();
         Execute( studio, "view-code", "split-document-right" );
-        var first = FirstCode( studio );
-        ScrollTo( studio, first, 10 );
+        ScrollTo( studio, FirstCode( studio ), 10 );
         ChooseSecondView( studio, EditorView.Split );
+        var first = FirstCode( studio );
         Assert.True( studio.State.SplitOf( BookSide.Revision, LongDocument )?.View == EditorView.Split && SecondCode( studio ).Bounds.Height > 100 && SecondDesign( studio ).Bounds.Height > 100,
             "The second view did not show both" );
 
@@ -34,7 +35,8 @@ public sealed partial class ShellChecks
         studio.MouseWheel( design.TranslatePoint( new( design.Bounds.Width / 2, design.Bounds.Height / 2 ), studio )!.Value, new Vector( 0, 12 ) );
         Settle( studio );
         var read = TopParagraph( design );
-        Assert.True( read is > 10 and < 60 && TopParagraph( SecondCode( studio ) ) == read && TopParagraph( first ) == 10,
+        // A page can begin with the last pixels of a paragraph, where Code already begins with the next line.
+        Assert.True( read is > 10 and < 60 && TopParagraph( SecondCode( studio ) ) - read is 0 or 1 && TopParagraph( first ) == 10,
             $"Design at {read} did not lead its Code at {TopParagraph( SecondCode( studio ) )} beside the first view at {TopParagraph( first )}" );
 
         // Both halves show the one draft, an invalid one is named beside the last valid page, and Undo of the document serves this view as well.
@@ -50,8 +52,11 @@ public sealed partial class ShellChecks
         Settle( studio );
         Assert.True( draft.Draft == original && !DesignText().Contains( "Newly written.", StringComparison.Ordinal ), "Undo did not restore both halves" );
 
-        // The choice and the place come back with the project.
+        // The wheel over Design left the keyboard in Code, so a key makes Code lead again. The choice and the place come back with the project.
+        SecondCode( studio ).TextArea.Focus();
+        KeyStroke( studio, Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null );
         ScrollTo( studio, SecondCode( studio ), 40 );
+        Assert.Equal( 40, TopParagraph( SecondDesign( studio ) ) );
         ReopenProject( studio, "second-split-view.bookproof" );
         Settle( studio );
         Assert.Equal( ( 40, 40, 10 ), ( TopParagraph( SecondCode( studio ) ), TopParagraph( SecondDesign( studio ) ), TopParagraph( FirstCode( studio ) ) ) );
@@ -105,7 +110,7 @@ public sealed partial class ShellChecks
 
     // #623 ("drag floating window/tab back to strip redocks with focus, geometry and session preserved", "Verify … native drag"): the name in the header of the window is the handle. What the window
     // covers is no target, a drop beside the strip changes nothing, and a drop on the strip gives the tab the place where it fell. The pane goes on with the caret, the place and the keyboard of the
-    // window, the edit stays one step of the history, and the next window opens where this one stood.
+    // window, the edit stays one step of the history, and the next window opens where this one stood. Line 62 begins at 60.99999999999999 line heights, which was once read as the line above it.
     [ AvaloniaFact( DisplayName = "A floating document is dragged by its name back onto the tabs and goes on in the pane with its caret, place, focus and history" ) ]
     public void FloatingDocumentReturnsByDrag()
     {
@@ -119,23 +124,23 @@ public sealed partial class ShellChecks
         var view = studio.FloatingDocumentView!;
         Assert.True( TopParagraph( view ) == 20 && CaretParagraph( view ) == 22 && view.TextArea.IsKeyboardFocusWithin, "The window did not go on where the pane stood" );
 
-        var steps = studio.Session.CaptureHistory( null ).UndoTransactions;
+        var original = view.Text;
         PlaceCaret( view, 63 );
         view.Document.Insert( view.CaretOffset, "Newly written. " );
         ScrollTo( studio, view, 61 );
-        ( window.Width, window.Height ) = ( window.MinWidth, window.MinHeight );
-        Dispatcher.UIThread.RunJobs();
-        SaveCapture( window, "floating-document.png" );
 
         // The window covers the beginning of the strip.
+        PlaceWindow( window, studio.PointToScreen( new( 20, 10 ) ) );
+        SaveCapture( window, "floating-document.png" );
         var last = studio.DocumentTabs.Items.OfType<TabItem>().Last();
-        var onLast = last.TranslatePoint( new( last.Bounds.Width - 4, last.Bounds.Height / 2 ), studio )!.Value;
-        var strip = new Rect( studio.DocumentTabs.TranslatePoint( default, studio )!.Value, studio.DocumentTabs.Bounds.Size );
-        Point covered = new( window.Bounds.Width - 4, onLast.Y );
-        Assert.True( strip.Contains( covered ) && onLast.X > window.Bounds.Width && onLast.Y < window.Bounds.Height, $"The strip at {strip} does not stand partly under the window of {window.Bounds.Size}" );
+        var onLast = last.PointToScreen( new( last.Bounds.Width - 4, last.Bounds.Height / 2 ) );
+        var corner = window.PointToScreen( new( window.Bounds.Width, window.Bounds.Height ) );
+        PixelPoint covered = new( corner.X - 4, onLast.Y );
+        Assert.True( studio.DocumentTabs.PointToClient( covered ).X > 0 && onLast.X > corner.X && onLast.Y < corner.Y, $"The strip that ends at {onLast} does not stand partly under the window that ends at {corner}" );
         DragBack( covered, marked: false );
-        DragBack( new( onLast.X, window.Bounds.Height + 200 ), marked: false );
+        DragBack( new( onLast.X, corner.Y + 200 ), marked: false );
         Assert.True( ReferenceEquals( window, studio.FloatingDocumentWindow ) && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( [ LongDocument, "second.xhtml" ] ), "A drop beside the tabs returned the document" );
+        var stood = window.CaptureBounds();
         DragBack( onLast, marked: true );
         Settle( studio );
         var pane = FirstCode( studio );
@@ -143,18 +148,20 @@ public sealed partial class ShellChecks
             studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( [ "second.xhtml", LongDocument ] ), "The document did not return to the place in the strip where it was dropped" );
         Assert.True( TopParagraph( pane ) == 61 && CaretParagraph( pane ) == 63 && pane.TextArea.IsKeyboardFocusWithin,
             $"The pane shows {TopParagraph( pane )} with the caret in {CaretParagraph( pane )}, focus: {pane.TextArea.IsKeyboardFocusWithin}" );
-        Assert.True( studio.Session.CaptureHistory( null ).UndoTransactions == steps + 1 && pane.Text.Contains( "Newly written.", StringComparison.Ordinal ), "The edit of the window is no step of the history" );
+        Assert.Contains( "Newly written.", pane.Text, StringComparison.Ordinal );
         Execute( studio, "undo" );
-        Assert.True( !pane.Text.Contains( "Newly written.", StringComparison.Ordinal ) && Preserved( studio.Session.Project.After!, revision ), "Undo in the pane did not take the edit of the window back" );
+        Settle( studio );
+        Assert.True( FirstCode( studio ).Text == original && Preserved( studio.Session.Project.After!, revision ) &&
+            studio.Session.CaptureHistory( null ).Drafts.Single( draft => draft.Path == LongDocument ) is { CanUndo: false, CanRedo: true }, "The edit of the window is not the one step of the draft that Undo takes back in the pane" );
 
         Execute( studio, "float-document" );
-        Assert.True( studio.FloatingDocumentWindow is { } next && next.Bounds.Size == window.Bounds.Size, "The next window did not open with the size of the last one" );
+        StandsAt( stood, studio.FloatingDocumentWindow! );
         studio.CloseTestSession();
         return;
 
-        void DragBack( Point to, bool marked )
+        void DragBack( PixelPoint place, bool marked )
         {
-            Drag( window, window.GetVisualDescendants().OfType<Border>().Single( border => AutomationProperties.GetName( border ) == LongDocument ), to, () => Assert.Equal( marked, Marked() ) );
+            Drag( window, window.GetVisualDescendants().OfType<Border>().Single( border => AutomationProperties.GetName( border ) == LongDocument ), place, () => Assert.Equal( marked, Marked() ) );
             Pump( studio.WhenIdleAsync() );
         }
 
@@ -173,6 +180,7 @@ public sealed partial class ShellChecks
         var original = draft.Draft;
         Pump( studio.Clipboard!.SetTextAsync( "Pasted. " ) );
         ( ( ScriptedClipboard ) studio.ClipboardService ).Content = new( "Pasted. ", null );
+        studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.PlainText );
         Execute( studio, "view-design", "split-document-right" );
         Assert.True( studio.State.Editor == EditorView.Design && SecondCode( studio ).Text == original );
 
@@ -180,11 +188,11 @@ public sealed partial class ShellChecks
         SecondCode( studio ).SelectionLength = "Paragraph".Length;
         SecondCode( studio ).TextArea.Focus();
         Press( Key.B, PhysicalKey.B, "b" );
-        Assert.True( draft.Draft == original.Replace( "Paragraph 12.", "<strong>Paragraph</strong> 12.", StringComparison.Ordinal ) && SecondCode( studio ).SelectedText == "Paragraph",
+        Assert.True( draft.Draft == original.Replace( "Paragraph 12.", "<b>Paragraph</b> 12.", StringComparison.Ordinal ) && SecondCode( studio ).SelectedText == "Paragraph",
             "Bold did not act on the word that is selected in the second view" );
         CheckPane( "bold" );
         Press( Key.Z, PhysicalKey.Z, "z" );
-        Assert.True( draft.Draft == original, "Undo in the second view did not take its edit back" );
+        Assert.True( draft.Draft == original && SecondCode( studio ).SelectedText == "Paragraph", $"Undo in the second view did not take its edit back or left \"{SecondCode( studio ).SelectedText}\" selected" );
         CheckPane( "undo" );
         PlaceCaret( SecondCode( studio ), 30 );
         Press( Key.V, PhysicalKey.V, "v" );
@@ -248,6 +256,7 @@ public sealed partial class ShellChecks
         Execute( studio, "view-code", "float-document" );
         studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
         Pump( studio.RefreshLiveAsync() );
+        Execute( studio, "view-code" );
         Settle( studio );
         var window = studio.FloatingDocumentWindow!;
         var view = studio.FloatingDocumentView!;
@@ -267,14 +276,14 @@ public sealed partial class ShellChecks
             $"The window shows {TopParagraph( view )} with \"{view.SelectedText}\" selected: {studio.GlobalStatus.Text}" );
         Execute( studio, "bold" );
         Settle( studio );
-        Assert.True( draft.Draft == original.Replace( "Paragraph 70.", "<strong>Paragraph 70.</strong>", StringComparison.Ordinal ), "Bold did not act on the text that is selected in the window" );
+        Assert.True( draft.Draft == original.Replace( "Paragraph 70.", "<b>Paragraph 70.</b>", StringComparison.Ordinal ), "Bold did not act on the text that is selected in the window" );
         studio.CloseTestSession();
     }
 
-    /// <summary>A revision whose first document has 90 paragraphs, one in each line of its source, shown alone in the pane.</summary>
+    /// <summary>A revision whose first document has 120 paragraphs, one in each line of its source, shown alone in the pane. The end of the document limits no place that the checks read.</summary>
     private StudioWindow OpenLongDocument()
     {
-        var studio = OpenTwoChapterRevision( Document( 90 ), Document( 2 ) );
+        var studio = OpenTwoChapterRevision( Document( 120 ), Document( 2 ) );
         Execute( studio, "current-html" );
         return studio;
 

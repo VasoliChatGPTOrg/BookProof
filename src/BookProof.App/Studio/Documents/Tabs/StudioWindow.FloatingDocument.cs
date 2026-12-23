@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
         () => Events.Start( PaneCommands.RedockAsync ) );
 
     /// <summary>The floating document's window while it is open.</summary>
-    internal Window? FloatingDocumentWindow => FloatingDocument.Window;
+    internal FloatingToolWindow? FloatingDocumentWindow => FloatingDocument.Window;
 
     /// <summary>The floating window's view of the draft.</summary>
     internal NativeCodeEditor? FloatingDocumentView => FloatingDocument.View;

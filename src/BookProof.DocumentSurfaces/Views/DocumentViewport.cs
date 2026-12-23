@@ -3,8 +3,8 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Stores one logical reading position and independent scroll anchors for the rendered and source views.</summary>
 public static class DocumentViewport
 {
-    // Reflow can report the same anchor again with a rounding difference in the fraction of the top line.
-    private const double UnmovedFraction = 1e-6;
+    /// <summary>Reflow and the offset of a line report the same anchor with a rounding difference in the fraction of the top line.</summary>
+    public const double UnmovedFraction = 1e-6;
 
     /// <summary>When leaving continuous reading, keep each synchronized pane on its visible chapter.</summary>
     public static void ChangeScope( EditingSession session, BookViewScope scope, IReadOnlyDictionary<BookSide, bool> reading )

@@ -27,6 +27,24 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — a second view of its own, and a window that is dragged home (#623)
+
+- **Assignment.** #578 and #579 gave a document one second Code view and one window; ebe628c6, 1b1420c0 and 14149312 added its Design, a split for every open document and the scope of the whole book.
+  Left were Code and Design together, a place of its own, the way of a window back by drag, and checks over history, invalid drafts, comparison, the project and the single view.
+- **The second view** (`SecondDocumentView`) shows Code, Design or both, whatever the pane shows, and has its own caret, selection, place and divider. They are a `DocumentViewState` in the split of the
+  workspace, so they survive a rebuild, the move below or beside the first view, and the project. In its own Split the half in use leads the other. Its Design is for reading and copying.
+- **No second engine.** Both views show the one `SourceBuffer` of the document, with its one history. `LinkedEditors` places and reads any Code editor for any view state (`LinkedEditors.Places.cs`).
+- **The view in use.** Commands act where the keyboard was last. The workspace knows it (`WorkspaceState.WorkIn`, `ViewInUse`), and `DocumentViews.CodeInUse` gives its editor. Before, paste, the shortcuts
+  and the ribbon acted in the first view while the caret blinked in the second, and Undo in the second view turned a pane in Design into Code.
+- **A caret stays at its text** when the other view writes above it (`SourceSelection.Through`). It stayed at its offset before, so it drifted. Markup that is written around a selected word or taken away
+  leaves the word selected, so Undo of *Bold* does too.
+- **A place at the top of a line is that line.** The offset of line 62 is 60.99999999999999 line heights. That was read as the end of line 61, so the pane went on one line off.
+- **Drag home** (`HeaderDrag`, one handle for the window of a document and that of a panel). The name in the header is the handle; what the window covers is no target; a mark shows the place between the
+  tabs. The document returns with its caret, place and keyboard, and the next window opens where the last one stood.
+- **A window is a full place to work.** Undo steps its draft beside another chapter in the pane. A jump, a match and a finding go on in it; Find failed there before, because the pane has no editor for it.
+- **Limits.** The second view has no completion while typing, no context menu and no folding. Shortcuts other than Undo, Redo and those of the editor are not sent from the window to the workspace; the
+  ribbon commands act in it while its document is the active one.
+
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
 
 - **Assignment.** #687 collects what the audits of #603, #388 and the citation work left without evidence. Most of its points have checks. Three had none.

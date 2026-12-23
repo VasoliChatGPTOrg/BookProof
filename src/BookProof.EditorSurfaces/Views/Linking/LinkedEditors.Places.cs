@@ -77,7 +77,9 @@ public sealed partial class LinkedEditors
     {
         var text = editor.TextArea.TextView;
         var height = Math.Max( 1, text.DefaultLineHeight );
-        var line = editor.Document.GetLineByNumber( Math.Clamp( ( int ) ( corner.Y / height ) + 1, 1, editor.Document.LineCount ) );
+        var above = corner.Y / height;
+        var hidden = ( int ) ( above + DocumentViewport.UnmovedFraction );
+        var line = editor.Document.GetLineByNumber( Math.Clamp( hidden + 1, 1, editor.Document.LineCount ) );
         var raw = text.GetPosition( corner.WithY( corner.Y + height * ReadingProbeFraction ) ) is { } hit && hit.Line == line.LineNumber
             ? editor.Document.GetOffset( hit.Line, hit.Column ) : line.Offset;
         var place = SourceLocation( buffer, raw );
@@ -87,7 +89,7 @@ public sealed partial class LinkedEditors
             place = SourceLocation( buffer, opening );
         }
 
-        return new( place, corner.Y % height / height );
+        return new( place, Math.Max( 0, above - hidden ) );
     }
 
     /// <summary>The paragraph of Design that holds a place, or none while an invalid draft has no elements.</summary>

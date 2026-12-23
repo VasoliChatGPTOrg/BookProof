@@ -158,6 +158,8 @@ internal sealed class SecondDocumentView : IDisposable
     {
         half.AddHandler( InputElement.PointerPressedEvent, Take, RoutingStrategies.Tunnel, true );
         half.AddHandler( InputElement.PointerWheelChangedEvent, Take, RoutingStrategies.Tunnel, true );
+        // The wheel over the other half leaves the keyboard here.
+        half.AddHandler( InputElement.KeyDownEvent, Take, RoutingStrategies.Tunnel, true );
         half.AddHandler( InputElement.GotFocusEvent, Take, RoutingStrategies.Bubble, true );
         return;
 
