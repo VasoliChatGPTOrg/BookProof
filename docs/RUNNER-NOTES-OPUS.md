@@ -27,6 +27,19 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — agent tooling and shared controls audited (#399)
+
+- **Assignment.** Hold the 19 acceptance points of #399 against the product and close the gaps that belong to it.
+- **New.** The layout report also names overlapping controls and commands without an icon or text, on the desktop, the tablet and
+  the phone. `ComponentCatalog` shows 14 shared controls in up to six states in six themes and is part of `--capture-gui`. Each kind of
+  defect has a check, listed in [agent tooling](AGENT-TOOLING.md#which-check-reports-which-defect-399).
+- **Found by them.** Disabled toggles and the icon of a disabled split button looked available, and two captions of the Home tab
+  lay under the second row of buttons. Both are corrected in the shared styles. The 347 captures show no other accidental overlap.
+- **Published site.** Checked at its address: version 0.3.0.785 of 6 December works, but is not today's main
+  ([platforms](PLATFORMS.md#the-published-browser-site-on-23-december-2026-399)).
+- **Limits.** A divider handle, a layered panel and a window of the single view are no fault by rule. Not verified: real
+  devices, signing, Chinese Android systems, a native window on Windows and macOS.
+
 ## 2026-12-23 — four workspaces that open for their purpose (#421)
 
 - **Assignment.** Styles, References, Accessibility and Automation open with the panels and commands of their purpose. Only References did.

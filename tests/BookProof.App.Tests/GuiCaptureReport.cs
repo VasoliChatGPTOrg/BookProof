@@ -17,6 +17,8 @@ internal sealed class GuiCaptureReport
     private const int SchemaVersion = 1;
     // Borders and focus adorners overlap their hosts by a pixel or two on purpose.
     private const double ClipTolerance = 2;
+    /// <summary>The host exists only in the single-view build, and this file is compiled for both.</summary>
+    private const string SingleViewHostName = "SingleViewHost";
     private static readonly JsonSerializerOptions Indented = new()
     {
         WriteIndented = true
@@ -203,8 +205,9 @@ internal sealed class GuiCaptureReport
     private static bool Collide( Rect first, Rect second ) => first.Intersect( second ) is { Width: > ClipTolerance, Height: > ClipTolerance };
 
     /// <summary>
-    /// Whether two controls lie over each other on purpose: a plain panel and a canvas stack their children, and a z-index states an
-    /// order. The cells of a grid, a stack or a wrap panel are meant to stand beside each other.
+    /// Whether two controls lie over each other on purpose: a plain panel and a canvas stack their children, a z-index states an order,
+    /// and the handle of a divider reaches over the panes at its sides. A single view shows its windows as layers of one host. The
+    /// cells of a grid, a stack or a wrap panel are meant to stand beside each other.
     /// </summary>
     private static bool ShareLayers( Control first, Control second )
     {
@@ -213,8 +216,11 @@ internal sealed class GuiCaptureReport
         if ( branch?.GetVisualParent() is not { } parent )
             return true;
         var other = second.GetSelfAndVisualAncestors().TakeWhile( visual => visual != parent ).LastOrDefault();
-        return other is null || parent is Canvas || parent.GetType() == typeof( Panel ) || branch.ZIndex != other.ZIndex;
+        return other is null || parent is Canvas || parent.GetType().Name == SingleViewHostName || parent.GetType() == typeof( Panel ) || branch.ZIndex != other.ZIndex
+            || IsDividerHandle( branch ) || IsDividerHandle( other );
     }
+
+    private static bool IsDividerHandle( Visual branch ) => branch is Control control && control.Classes.Contains( StudioClasses.DividerSync );
 
     /// <summary>The place of the drawn lines, because a text block is often stretched over its whole cell.</summary>
     private static Rect InkBounds( TextBlock text, TopLevel surface )
