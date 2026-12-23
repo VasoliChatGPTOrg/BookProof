@@ -1,6 +1,9 @@
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Chrome;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
 
@@ -48,7 +51,7 @@ public partial class App
         if ( ( window.Screens.ScreenFromWindow( owner ) ?? window.Screens.Primary ) is not { } screen )
             return;
         window.ApplyStyling();
-        var frame = window.FrameSize is { } outer ? outer - window.ClientSize : default;
+        var frame = ( window.FrameSize is { } outer ? outer - window.ClientSize : default ) + DrawnFrame( window );
         var room = screen.WorkingArea.Size.ToSize( screen.Scaling ) - frame;
         window.MinWidth = Math.Min( window.MinWidth, room.Width );
         window.MinHeight = Math.Min( window.MinHeight, room.Height );
@@ -58,6 +61,17 @@ public partial class App
         {
             window.MaxHeight = Math.Min( window.MaxHeight, room.Height );
         }
+    }
+
+    /// <summary>
+    /// The edge and the shadow that Avalonia draws around the main window where the system draws no frame. The window of the system is larger by
+    /// them than the size that is asked for.
+    /// </summary>
+    private static Size DrawnFrame( Window window )
+    {
+        if ( window.IsExtendedIntoWindowDecorations || window.GetVisualParent()?.GetLogicalChildren().OfType<WindowDrawnDecorations>().FirstOrDefault() is not { } drawn )
+            return default;
+        return default( Size ).Inflate( ( drawn.HasBorder ? drawn.FrameThickness : default ) + ( drawn.HasShadow ? drawn.ShadowThickness : default ) );
     }
 
     /// <summary>The dialog that waits for an answer above a window. The system blocks the window itself meanwhile, but no other one of the workspace.</summary>

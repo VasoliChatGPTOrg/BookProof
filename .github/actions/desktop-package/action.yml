@@ -34,6 +34,29 @@ runs:
         $counts = $report.TestRun.ResultSummary.Counters
         if ($counts.total -ne '1' -or $counts.passed -ne '1') { throw 'Windows credential store verification did not pass.' }
         'Windows credential store test passed (1/1).' >> $env:GITHUB_STEP_SUMMARY
+    - name: Verify the Linux credential store
+      if: inputs.rid == 'linux-x64' && inputs.modules == 'true'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends dbus-daemon gnome-keyring libsecret-tools libxml2-utils
+        # #687. Keep the test collection off the runner's login bus and out of its profile.
+        store=$(mktemp -d "$RUNNER_TEMP/keyring.XXXXXXXX")
+        trap 'rm -rf "$store"' EXIT
+        export XDG_RUNTIME_DIR="$store" XDG_DATA_HOME="$store/data"
+        dbus-run-session -- bash -euo pipefail <<'CHECK'
+        openssl rand -hex 32 | gnome-keyring-daemon --unlock --components=secrets
+        gnome-keyring-daemon --start --components=secrets
+        dotnet test tests/BookProof.Zotero.Desktop.Tests -c Release -p:BookProofUsePrebuiltModules=true \
+          --filter 'FullyQualifiedName=Vipl.BookProof.Zotero.Desktop.Tests.DesktopStoreSuite.StoreOfThisSystem' \
+          --results-directory "$RUNNER_TEMP/credential-store" --logger 'trx;LogFileName=linux.trx'
+        CHECK
+        counts=$(xmllint --xpath 'count(//*[local-name()="Counters" and @total="1" and @passed="1"])' "$RUNNER_TEMP/credential-store/linux.trx")
+        if [[ "$counts" != 1 ]]; then
+          echo "::error::Linux credential store verification did not pass."
+          exit 1
+        fi
+        echo 'Linux credential store test passed (1/1).' >> "$GITHUB_STEP_SUMMARY"
     - name: Publish self-contained app
       shell: bash
       run: dotnet publish src/BookProof.App -c Release -r ${{ inputs.rid }} --self-contained true -p:BuildVersion=${{ inputs.version }} -o artifacts/publish/${{ inputs.rid }}

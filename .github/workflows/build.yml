@@ -59,7 +59,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Install pinned ReSharper command line tools
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
       - name: Build and apply full JetBrains cleanup
@@ -664,7 +664,7 @@ jobs:
           if-no-files-found: error
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Verify receipts and lock the complete composition
         shell: bash
         run: node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- lock
@@ -713,7 +713,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Run .NET build policy tests
         if: ${{ !cancelled() }}
         run: >-
@@ -748,7 +748,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - uses: ./.github/actions/restore-module-composition
       - name: Identify the exact contract package inputs
         id: contract-key
@@ -878,7 +878,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -936,7 +936,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - uses: ./.github/actions/restore-module-composition
       - name: Match the locked packages and test inputs to successful runs on this image
         id: select
@@ -978,7 +978,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - uses: ./.github/actions/restore-module-composition
         id: packages
       - name: Test ${{ matrix.suites[0].module }}
@@ -1061,8 +1061,7 @@ jobs:
           submodules: true
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1238,8 +1237,7 @@ jobs:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1298,8 +1296,7 @@ jobs:
           submodules: true
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1349,8 +1346,7 @@ jobs:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1405,8 +1401,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1500,7 +1495,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Restore verified prebuilt modules for integrated inspection
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1598,7 +1593,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Restore verified prebuilt modules for integrated CodeQL
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1645,8 +1640,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1703,8 +1697,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -1831,8 +1824,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition

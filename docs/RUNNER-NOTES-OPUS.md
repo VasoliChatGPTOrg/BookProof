@@ -49,6 +49,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Long books.** A long text beside one that shares only common words was compared without an end (`ExactDiffMaximumEdits`). Cancel left the previous book on
   the screen. The Inspector rebuilt hidden tabs with every key (`ShownContent`). A letter now shows after 0.1 to 0.2 s in most cases, before 0.45 to 0.6 s.
 - **Windows and dialogs.** `App.KeepOnScreen` limits the main window and every dialog to the work area. Six dialogs had no size of their own.
+- **Files of the user.** .NET names no folder for them when it does not exist yet, as on a new Linux account. Recovery versions then went to the folder in
+  which the program was started. `UserData.Folder` is the one owner of that path.
 - **Keyboard.** `App.AskAsync` gives the keyboard back to the floating window that had it. `AttachFloatingKeys` gives the window of a document the shortcuts.
   `UpdateFloatingInput` lets floating windows wait for a save, because a second save joins the running one and leaves out what was typed meanwhile.
 - **Crash.** The options of a docked panel ended the program: Avalonia opens a context menu only at a control that it belongs to. Use `OpenMenu` for a menu that
@@ -58,6 +60,20 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Limits.** The Windows and macOS parts of the script have run only against stand-ins for the functions of these systems (the real `native-desktop.ps1` under
   PowerShell 7.5, and the JavaScript for System Events in Node). Codex adds them to `build.yml`. No signed bundle was available for the place of the crash
   reports on macOS.
+
+## 2026-12-23 — agent tooling and shared controls audited (#399)
+
+- **Assignment.** Hold the 19 acceptance points of #399 against the product and close the gaps that belong to it.
+- **New.** The layout report also names overlapping controls and commands without an icon or text, on the desktop, the tablet and
+  the phone. `ComponentCatalog` shows 14 shared controls in up to six states in six themes and is part of `--capture-gui`. Each kind of
+  defect has a check, listed in [agent tooling](AGENT-TOOLING.md#which-check-reports-which-defect-399).
+- **Found by them.** Disabled toggles and the icon of a disabled split button look available, and two captions of the Home tab
+  lie 3 DIP under the second row of buttons. The checks list exactly these cases. The correction is on the progress branch and
+  changes nine approved pictures, which only the owner may approve. The 347 captures show no other accidental overlap.
+- **Published site.** Checked at its address: version 0.3.0.785 of 6 December works, but is not today's main
+  ([platforms](PLATFORMS.md#the-published-browser-site-on-23-december-2026-399)).
+- **Limits.** A divider handle, a layered panel and a window of the single view are no fault by rule. Not verified: real
+  devices, signing, Chinese Android systems, a native window on Windows and macOS.
 
 ## 2026-12-23 — a status bar whose texts keep apart (#61, #573)
 

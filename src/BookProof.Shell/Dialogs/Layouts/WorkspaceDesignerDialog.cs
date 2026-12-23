@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Modules.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Shell.Dialogs;
@@ -287,7 +288,7 @@ public sealed class WorkspaceDesignerDialog : DialogView
         var query = _search.Text?.Trim() ?? "";
         _catalog.ItemsSource = _request.Catalog
             .Where( definition => query.Length == 0 || definition.Title.Contains( query, StringComparison.CurrentCultureIgnoreCase ) || definition.Id.Contains( query, StringComparison.OrdinalIgnoreCase ) )
-            .OrderBy( definition => definition.Title, StringComparer.CurrentCultureIgnoreCase )
+            .OrderBy( definition => definition.Title, InterfaceOrder.Captions )
             .Select( definition => new DialogOption<string>( definition.Id, ControlsText.Format( ControlsText.TwoPartDetail, definition.Title, definition.Category ) ) )
             .ToArray();
     }
