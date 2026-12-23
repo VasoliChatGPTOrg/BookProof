@@ -53,7 +53,7 @@ public sealed partial class CoreSuite
         Assert.True( output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "printIndex", true ) ) ) ).Pdf )
             && PrintLeftBook( book, before )
             && PrintSettingsAreKnown( PrintIndex.SettingKeys )
-            && PrintSettingRegistry.Find( "printIndex" ) is { NotAppliedIssue: null },
+            && PrintSettingRegistry.Find( "printIndex" ) is { Printed: true },
             "The printed index is not stable, changed the book, or is still marked as not applied" );
     }
 
@@ -126,7 +126,7 @@ public sealed partial class CoreSuite
             && PrintPageTexts( titled ) is [ _, "Registar Z Zeta, 1" ]
             && PdfPageSource.Open( [ .. untitled.Pdf ] ).GetOutline().Select( entry => entry.Title ).SequenceEqual( [ "Glava" ] )
             && PrintSettingsAreKnown( PrintIndex.SettingKeys )
-            && PrintSettingRegistry.Find( "indexTitle" ) is { Kind: PrintSettingKind.Text, NotAppliedIssue: null, HasHelp: true },
+            && PrintSettingRegistry.Find( "indexTitle" ) is { Kind: PrintSettingKind.Text, Printed: true, HasHelp: true },
             "An empty or stated index heading is not printed as the profile states it: " + string.Join( " | ", PrintPageTexts( untitled.Layout ) ) + " / " + string.Join( " | ", PrintPageTexts( titled ) ) );
         var unmarked = ( await PrintOnA6( await PrintContentsBook( null, "<p>Bez pojmova.</p>" ), PrintProfileStating( ( "printIndex", true ) ) ) ).Layout;
         Assert.True( PrintPageTexts( unmarked ) is [ "Bez pojmova." ]

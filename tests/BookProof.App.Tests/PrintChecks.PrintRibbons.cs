@@ -45,42 +45,19 @@ public sealed partial class PrintChecks
         Assert.True( catalog.Select( command => command.Title ).Distinct().Count() == catalog.Length && catalog.Select( command => command.Id ).SequenceEqual( PrintModel.PrintRibbons.Commands.Select( command => command.Id ) ),
             "Two print commands share a title, or the interface catalog differs from the print model commands" );
 
-        // A command whose feature does not exist yet is disabled, says what it waits for and which issue builds it, wherever it
-        // is found, and running it changes nothing.
+        // Issue #442 (disabled commands state their missing prerequisite; no fake effects), changing this check of 5d4d26fc: it followed the
+        // commands that waited for a part of the application. The rule editors (#454, #455, #456), the preview (#446), the PDF, its preflight and
+        // its report (#418, #461), the comparison (#591) and the changes of the preparation (#427) left that list as they were built, and
+        // with a printer (#418) so did Print, the last one. Every print command is available over an open revision, except the two that wait
+        // for a state of the project, which their own checks cover, and Print is found by its title.
         ResizeStudio( studio, 1440 );
-        var waiting = catalog.Where( command => command.Binding.Action == PrintRibbonAction.Unavailable ).ToArray();
-        Assert.True( waiting.Length > 0 && waiting.All( command => command.Waiting!.Contains( "#" + command.Issue, StringComparison.Ordinal ) && command.Waiting.Contains( command.Title, StringComparison.Ordinal ) )
-            && catalog.Except( waiting ).All( command => command.Waiting is null ),
-            "A waiting print command does not name what it waits for and its issue" );
-        foreach ( var command in waiting )
-        {
-            Assert.True( studio.CommandUnavailable( command.Id ) == command.Waiting
-                && studio.Commands[ command.Id ].All( control => !control.IsEnabled && Equals( ToolTip.GetTip( control ), command.Waiting ) && ToolTip.GetShowOnDisabled( control ) ),
-                command.Id + " is not disabled with its reason" );
-        }
-
-        // Issue #454 (Transform rules Text tab): Add rule opens the text rule editor now, so the CSS rules command stands for the
-        // rule kinds that still wait; 5d4d26fc (#442) checked Add rule here.
-        // Issue #455 (Transform rules CSS tab): the CSS rule editor exists too, so the HTML rules command (#456) now stands for
-        // the rule kinds that still wait.
-        // Issue #456 (Transform rules HTML tab): every rule kind has its editor now, so no rule command waits; Compare changes
-        // (waits for the print engine, #454) takes the place of the Preparation-ribbon example of a waiting command.
-        // Issue #446 (print preview controls): the preview exists, so Fit page changes its view and no longer waits; Before
-        // and after took its place as the Preview-group example until #591 built the comparison of prints.
-        // Issues #418 and #461 (PDF export, preflight): Export PDF and Preflight work on the print now and no longer wait;
-        // Print (print-document, which waits for a printer) takes their place as the Print Output example.
-        // Issue #442 (disabled commands state their missing prerequisite; no fake effects): the command says so in search and the
-        // status too. Issue #591 (before/after print comparison): Before and after compares prints now and left this list, where
-        // 7a2514ab kept it waiting for the comparison. Issue #427 ("before/after inspection"): so did Compare changes and Inspect
-        // changes, which waited for a print that applies its preparation (#454) and list what that changed since there is one.
         var document = catalog.Single( entry => entry.Id == "print-document" );
-        Assert.True( studio.SearchCommandsFor( document.Title ).Any( match => match.Id == document.Id && match.Category == UiText.PrintCategory && match.DisabledReason == document.Waiting ),
-            "Print is not found by its title with its reason" );
-        Execute( studio, document.Id );
-        Assert.True( studio.GlobalStatus.Text == document.Waiting && !studio.OwnedWindows.Any(), "Print did more than say why it waits: " + studio.GlobalStatus.Text );
+        Assert.True( studio.CommandUnavailable( document.Id ) is null && studio.Commands[ document.Id ].All( control => control.IsEnabled )
+            && studio.SearchCommandsFor( document.Title ).Any( match => match.Id == document.Id && match.Category == UiText.PrintCategory && match.DisabledReason is null ),
+            "Print is not available, or is not found by its title" );
 
-        Assert.True( studio.State.PrintProfile is null && Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ),
-            "A waiting print command changed the profile, the book or a draft" );
+        Assert.True( studio.State.PrintProfile is null && !studio.OwnedWindows.Any() && Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ),
+            "Showing the print ribbons changed the profile, the book or a draft" );
 
         // Leaving Print takes its ribbons out of the header again.
         Execute( studio, "workspace-edit" );

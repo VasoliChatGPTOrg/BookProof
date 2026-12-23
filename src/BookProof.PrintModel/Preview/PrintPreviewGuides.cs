@@ -49,10 +49,10 @@ public enum PrintGuideProblem
 
 /// <summary>
 /// The guides of one page (#446), each a separate box: the trim (the page itself), the bleed around it and the text area
-/// inside its margins. The margins are the profile's; where the profile lets the book's own page margins decide, the
-/// text of the layout may stand elsewhere, which <see cref="BookMarginsMayDiffer"/> says.
+/// inside its margins. The text area is the one the print laid the page out with (#591: "actual rendered CSS page-margin
+/// guides rather than profile-only approximations"), or that of the profile's margins where there is no print of the page.
 /// </summary>
-public sealed record PrintPageGuides( PrintBox Trim, PrintBox Bleed, PrintBox Text, bool BookMarginsMayDiffer, ImmutableArray<PrintGuideProblem> Problems );
+public sealed record PrintPageGuides( PrintBox Trim, PrintBox Bleed, PrintBox Text, ImmutableArray<PrintGuideProblem> Problems );
 
 /// <summary>A page as it stands on a side of a sheet: its position in the book, or null for a blank, its trim and its bleed.</summary>
 public sealed record PrintPlacedPage( int? Page, PrintBox Trim, PrintBox Bleed );
@@ -67,8 +67,6 @@ public sealed record PrintSheetGuides( PrintBox Media, PrintBox Printable, Immut
 /// <summary>Works out the guides the print preview draws from the profile and the plan of the sheets; it reads and never clamps.</summary>
 public static class PrintPreviewGuides
 {
-    private const string DocumentMarginsKey = "docMargins";
-
     /// <summary>The guides of a page of a print, which has its binding edge from the profile or from its book (#618).</summary>
     /// <param name="print">The print the page belongs to.</param>
     /// <param name="profile">The profile the print was made with.</param>
@@ -76,7 +74,16 @@ public static class PrintPreviewGuides
     public static PrintPageGuides ForPage( PrintArtifacts print, PrintProfile profile, int pageIndex )
     {
         ArgumentNullException.ThrowIfNull( print );
-        return ForPage( PrintMargins.Bound( profile, print.Sheets.Settings.BoundRight ), pageIndex, print.PageWidthMicrometers, print.PageHeightMicrometers );
+        var stated = ForPage( PrintMargins.Bound( profile, print.Sheets.Settings.BoundRight ), pageIndex, print.PageWidthMicrometers, print.PageHeightMicrometers );
+        if ( pageIndex < 0 || pageIndex >= print.TextAreas.Length )
+            return stated;
+        var text = print.TextAreas[ pageIndex ];
+        var margins = new PrintPageMargins( text.Top, stated.Trim.Width - text.Left - text.Width, stated.Trim.Height - text.Top - text.Height, text.Left );
+        return stated with
+        {
+            Text = text,
+            Problems = Problems( text, stated.Problems.Contains( PrintGuideProblem.TextAreaOutsideTrim ), margins, PrintImpositionSettings.Read( profile ).HardMarginMicrometers )
+        };
     }
 
     /// <param name="profile">The print profile.</param>
@@ -95,11 +102,10 @@ public static class PrintPreviewGuides
         return new( trim,
             trim.Inset( - bleed, - bleed, - bleed, - bleed ),
             text,
-            PrintProfiles.Value( profile, DocumentMarginsKey ).Flag,
-            Problems( text, margins, sheet.HardMarginMicrometers ) );
+            Problems( text, margins.Left < 0 || margins.Right < 0, margins, sheet.HardMarginMicrometers ) );
     }
 
-    private static ImmutableArray<PrintGuideProblem> Problems( PrintBox text, PrintPageMargins margins, long hardMargin )
+    private static ImmutableArray<PrintGuideProblem> Problems( PrintBox text, bool outsideTrim, PrintPageMargins margins, long hardMargin )
     {
         var problems = ImmutableArray.CreateBuilder<PrintGuideProblem>();
         if ( text.IsEmpty )
@@ -107,7 +113,7 @@ public static class PrintPreviewGuides
             problems.Add( PrintGuideProblem.TextAreaIsEmpty );
         }
 
-        if ( margins.Left < 0 || margins.Right < 0 )
+        if ( outsideTrim )
         {
             problems.Add( PrintGuideProblem.TextAreaOutsideTrim );
         }

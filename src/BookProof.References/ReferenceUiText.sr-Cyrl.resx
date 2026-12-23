@@ -88,9 +88,6 @@
   <data name="BibliographySettingsNoBibliography" xml:space="preserve">
     <value>Стил {0} не дефинише библиографију, па се уметање библиографије одбија док је то стил пројекта.</value>
   </data>
-  <data name="BibliographySettingsPreview" xml:space="preserve">
-    <value>Преглед</value>
-  </data>
   <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
     <value>Место: {0}</value>
   </data>
@@ -172,9 +169,6 @@
   <data name="CitationStyleFindings" xml:space="preserve">
     <value>Преглед наводи {0} ставки које не приказује:</value>
   </data>
-  <data name="CitationStylePreview" xml:space="preserve">
-    <value>Преглед</value>
-  </data>
   <data name="CitationStylePreviewChoose" xml:space="preserve">
     <value>Изаберите стил да бисте видели преглед цитата и библиографије.</value>
   </data>
@@ -186,9 +180,6 @@
   </data>
   <data name="CitationStylePreviewEmpty" xml:space="preserve">
     <value>Пројекат нема референце за преглед.</value>
-  </data>
-  <data name="CitationStylePreviewBibliography" xml:space="preserve">
-    <value>Библиографија</value>
   </data>
   <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
     <value>Овај стил не дефинише библиографију.</value>
@@ -210,9 +201,6 @@
   </data>
   <data name="RefreshCitationsUpToDate" xml:space="preserve">
     <value>Генерисани цитати и библиографија већ одговарају стилу пројекта и редоследу читања књиге.</value>
-  </data>
-  <data name="RefreshCitationsChanges" xml:space="preserve">
-    <value>Измене</value>
   </data>
   <data name="RefreshCitationsCitationLocation" xml:space="preserve">
     <value>Цитат {0} · {1}#{2}</value>
@@ -424,9 +412,6 @@
   <data name="CitationReplaceSelection" xml:space="preserve">
     <value>Замени га цитатом</value>
   </data>
-  <data name="CitationPreview" xml:space="preserve">
-    <value>Преглед</value>
-  </data>
   <data name="CitationPreviewEmpty" xml:space="preserve">
     <value>Додајте запис да бисте видели цитат.</value>
   </data>
@@ -508,13 +493,10 @@
   <data name="ReferenceUsageEdit" xml:space="preserve">
     <value>Уреди цитат…</value>
   </data>
-  <data name="ReferenceUsageUnlink" xml:space="preserve">
-    <value>Раскини везу</value>
-  </data>
   <data name="ReferenceUsageUnlinkHelp" xml:space="preserve">
     <value>Уклања везу цитата са извором. Текст књиге остаје исти.</value>
   </data>
-  <data name="ReferenceUsageBibliography" xml:space="preserve">
+  <data name="BibliographyLabel" xml:space="preserve">
     <value>Библиографија</value>
   </data>
   <data name="ReferenceUsageBibliographyIn" xml:space="preserve">
@@ -771,12 +753,6 @@
   </data>
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Извори за поређење</value>
-  </data>
-  <data name="EditionComparisonOriginal" xml:space="preserve">
-    <value>Оригинал</value>
-  </data>
-  <data name="EditionComparisonRevision" xml:space="preserve">
-    <value>Ревизија</value>
   </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Скен</value>

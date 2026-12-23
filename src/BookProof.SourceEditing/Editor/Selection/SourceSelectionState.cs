@@ -71,9 +71,11 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
     {
         var book = Session.BookFor( State.ActiveSide )!;
         var buffer = Session.Open( State.ActiveSide, State.ActivePath! );
-        var editor = host.EditorFor( buffer );
-        return new( Session, book, buffer, editor, buffer.Draft, buffer.Revision, editor.CaretOffset, editor.SelectionStart, editor.SelectionLength );
+        return ReadCode( buffer, host.EditorFor( buffer ), book );
     }
+
+    internal SourceContext ReadCode( SourceBuffer buffer, NativeCodeEditor editor, Book book ) =>
+        new( Session, book, buffer, editor, buffer.Draft, buffer.Revision, editor.CaretOffset, editor.SelectionStart, editor.SelectionLength );
 
     /// <summary>Whether the window is open, no file write runs, and the snapshot's session and book are still loaded.</summary>
     public bool IsLive( SourceSnapshot snapshot ) => host.CanApply && ReferenceEquals( Session, snapshot.Session ) &&
@@ -92,12 +94,16 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
     public ( string Path, string Text )[] ReadRevision( Book book, string? path = null )
     {
         var drafts = Session.Buffers.Where( buffer => buffer.Side == BookSide.Revision ).ToDictionary( buffer => buffer.Path, StringComparer.Ordinal );
-        return
-        [
-            .. book.AllDocuments
-                .Where( document => ( path is null || document.Path == path ) && drafts.GetValueOrDefault( document.Path )?.Error is null )
-                .Select( document => ( document.Path, drafts.GetValueOrDefault( document.Path )?.Draft ?? book.GetDocumentSource( document.Path ) ) )
-        ];
+        List<( string Path, string Text )> sources = [];
+        foreach ( var document in book.AllDocuments.Where( document => path is null || document.Path == path ) )
+        {
+            var draft = drafts.GetValueOrDefault( document.Path );
+            if ( draft?.Error is null )
+            {
+                sources.Add( ( document.Path, draft?.Draft ?? document.Serialize() ) );
+            }
+        }
+        return [ .. sources ];
     }
 
     /// <summary>The content selection for presentation only: reading it leaves pending navigation running.</summary>

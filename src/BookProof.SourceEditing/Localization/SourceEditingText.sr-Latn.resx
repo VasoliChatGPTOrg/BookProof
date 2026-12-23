@@ -442,9 +442,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="LanguageEditCanceled" xml:space="preserve">
     <value>Izmena jezika je otkazana.</value>
   </data>
-  <data name="LanguageElementTarget" xml:space="preserve">
-    <value>Element &lt;{0}&gt;</value>
-  </data>
   <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
     <value>Cilj jezika se promenio; izaberite trenutni cilj i pokušajte ponovo.</value>
   </data>

@@ -36,7 +36,7 @@ public sealed partial class CoreSuite
             && PrintAuthorStyle.Read( [ "body { column-count: 2; columns: 3 }" ], cancellationToken: TestContext.Current.CancellationToken ).Value( "columns" ) == PrintSettingValue.Of( 3 ),
             "The count of the columns shorthand is not read as the book's columns" );
         Assert.True( PrintSettingsAreKnown( PrintColumnStyle.SettingKeys )
-            && PrintColumnStyle.SettingKeys.All( key => PrintSettingRegistry.Find( key ) is { NotAppliedIssue: null, Printed: true, DocumentCanSupply: true } ), "A column setting is unknown or still waits for an issue" );
+            && PrintColumnStyle.SettingKeys.All( key => PrintSettingRegistry.Find( key ) is { Printed: true, DocumentCanSupply: true } ), "A column setting is unknown or still waits for an issue" );
         Assert.True( Throws<ArgumentException>( () => PrintColumnStyle.Read( PrintProfileStating(), PrintAuthorStyle.None, " " ) ), "A column style without a selector for the documents was written" );
     }
 

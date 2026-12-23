@@ -204,9 +204,6 @@
   <data name="CreateBookDesign" xml:space="preserve">
     <value>Napravi dizajn knjige</value>
   </data>
-  <data name="CreateStyleAction" xml:space="preserve">
-    <value>Napravi stil</value>
-  </data>
   <data name="CreateStyleFromSelection" xml:space="preserve">
     <value>Napravi stil od selekcije</value>
   </data>
@@ -789,9 +786,6 @@ Klasa: {2}</value>
   <data name="StyleReplacementMatches" xml:space="preserve">
     <value>Pronađeni elementi</value>
   </data>
-  <data name="StyleReplacementRow" xml:space="preserve">
-    <value>{0} · pasus {1} · &lt;{2}&gt; {3}</value>
-  </data>
   <data name="StyleReplacementSkippedRow" xml:space="preserve">
     <value>Zadržano: {0} · pasus {1} · &lt;{2}&gt; {3} (zamenski stil traži drugu oznaku)</value>
   </data>
@@ -931,9 +925,6 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="BookColorAccent" xml:space="preserve">
     <value>Akcenat</value>
   </data>
-  <data name="BookColorEdit" xml:space="preserve">
-    <value>Prilagodi boje knjige</value>
-  </data>
   <data name="BookColorHeading" xml:space="preserve">
     <value>Naslovi</value>
   </data>
@@ -951,12 +942,6 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="BookColorsApplied" xml:space="preserve">
     <value>Boje knjige {0} su primenjene; kasnije primenjeni dizajni ih zadržavaju.</value>
-  </data>
-  <data name="BookDesignAfter" xml:space="preserve">
-    <value>Razmak posle</value>
-  </data>
-  <data name="BookDesignBefore" xml:space="preserve">
-    <value>Razmak pre</value>
   </data>
   <data name="BookDesignExported" xml:space="preserve">
     <value>Dizajn {0} je izvezen u {1}.</value>
@@ -981,9 +966,6 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="BookPaletteName" xml:space="preserve">
     <value>Naziv palete</value>
-  </data>
-  <data name="BookPaletteNameTaken" xml:space="preserve">
-    <value>Paleta sa ovim nazivom već postoji.</value>
   </data>
   <data name="BookPalettePreview" xml:space="preserve">
     <value>Pregled boja knjige</value>

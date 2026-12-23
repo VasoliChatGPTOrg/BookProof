@@ -27,7 +27,7 @@ public sealed class CitationInsertDialog : CitationDialog
             ? [ new( CitationPlacement.AtCaret, ReferenceUiText.CitationKeepSelection ), new( CitationPlacement.ReplaceSelection, ReferenceUiText.CitationReplaceSelection ) ]
             : [ new( CitationPlacement.AtCaret, ReferenceUiText.CitationKeepSelection ) ];
         var placement = Forms.ChoiceField( "CitationInsertPlacement", placements, CitationPlacement.AtCaret, ReferenceUiText.CitationPlacement );
-        var preview = Forms.Register( "CitationInsertPreview", WrappedText( "" ), ReferenceUiText.CitationPreview );
+        var preview = Forms.Register( "CitationInsertPreview", WrappedText( "" ), ControlsText.Preview );
         var insert = Forms.Register( "CitationInsertApply", Forms.PrimaryButton( ReferenceUiText.InsertCitation,
             () => new CitationInsertChoice( [ .. items ], ( ( DialogOption<CitationPlacement> ) placement.SelectedItem! ).Value ) ) );
         var editor = ClusterEditor( "CitationInsert", items, context.Records, Update );
@@ -50,7 +50,7 @@ public sealed class CitationInsertDialog : CitationDialog
             WrappedText( ReferenceUiText.Format( ReferenceUiText.CitationInsertionPoint, context.Path, context.Language ) ),
             new TextBlock
                 {
-                    Text = ReferenceUiText.CitationPreview,
+                    Text = ControlsText.Preview,
                     Classes = { StudioClasses.PropertySection }
                 },
             preview ],

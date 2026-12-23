@@ -32,19 +32,22 @@ internal sealed record ReadingOrderCitation( int Index, CitationOccurrence Occur
 /// </summary>
 public sealed class CitationReadingOrder
 {
-    private CitationReadingOrder( ImmutableArray<ReadingOrderCitation> citations, int leftOut )
+    private CitationReadingOrder( ImmutableArray<ReadingOrderCitation> citations, ImmutableArray<( CitationOccurrence Occurrence, CitationAnchorStatus Status )> omitted )
     {
         Citations = citations;
-        LeftOut = leftOut;
+        Omitted = omitted;
     }
 
     internal ImmutableArray<ReadingOrderCitation> Citations { get; }
+
+    /// <summary>The omitted citations keep their saved anchors and the outcome of the reading-order lookup.</summary>
+    internal ImmutableArray<( CitationOccurrence Occurrence, CitationAnchorStatus Status )> Omitted { get; }
 
     /// <summary>The citations in reading order, each with its anchor resolved to where its text is now.</summary>
     public ImmutableArray<CitationOccurrence> Occurrences => [ .. Citations.Select( citation => citation.Occurrence ) ];
 
     /// <summary>The library's citations left out because their anchor does not resolve in a spine document.</summary>
-    public int LeftOut { get; }
+    public int LeftOut => Omitted.Length;
 
     /// <summary>Orders the library's citations by spine document and text position, leaving out those that do not resolve.</summary>
     public static CitationReadingOrder Of( CitationLibrary library, Book revision, CancellationToken ct = default )
@@ -55,15 +58,17 @@ public sealed class CitationReadingOrder
         var textStarts = new Dictionary<string, Dictionary<string, int>>( StringComparer.Ordinal );
         var references = new Lazy<Dictionary<( string Path, string Id ), List<( int Document, int Offset )>>>( () => NoteReferences( revision, ct ) );
         List<( ReadingOrderCitation Citation, int Text )> located = [];
-        var leftOut = 0;
+        List<( CitationOccurrence Occurrence, CitationAnchorStatus Status )>? omitted = null;
         for ( var index = 0; index < library.Occurrences.Length; index ++ )
         {
             ct.ThrowIfCancellationRequested();
             var occurrence = library.Occurrences[ index ];
-            if ( CitationAnchors.Resolve( revision, occurrence.Anchor ) is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } ||
+            var resolution = CitationAnchors.Resolve( revision, occurrence.Anchor );
+            if ( resolution is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } ||
                 !spine.TryGetValue( path, out var document ) )
             {
-                leftOut ++;
+                var status = resolution.Status == CitationAnchorStatus.Resolved ? CitationAnchorStatus.Missing : resolution.Status;
+                ( omitted ??= [] ).Add( ( occurrence, status ) );
                 continue;
             }
 
@@ -91,7 +96,7 @@ public sealed class CitationReadingOrder
                 .ThenBy( entry => entry.Text )
                 .Select( entry => entry.Citation )
         ];
-        return new( ordered, leftOut );
+        return new( ordered, [ .. omitted ?? [] ] );
     }
 
     /// <summary>Whether a document is part of the reading order, so a citation in it is counted.</summary>

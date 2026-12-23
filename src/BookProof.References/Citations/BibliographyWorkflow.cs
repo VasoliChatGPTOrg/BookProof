@@ -55,7 +55,6 @@ internal sealed class BibliographyWorkflow( Func<EditingSession?> currentSession
 
         bool Active() => !ct.IsCancellationRequested && ReferenceEquals( currentSession(), session );
 
-        bool Current() => target.IsCurrent && session.ChangeVersion == version &&
-            ReferenceEquals( session.Project.Citations, target.Library ) && ( caret?.IsCurrent() ?? true );
+        bool Current() => target.LibraryIsCurrent && session.ChangeVersion == version && ( caret?.IsCurrent() ?? true );
     }
 }

@@ -728,11 +728,6 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             problems.Add( PrintProblemText.SheetNote( artifacts ) );
         }
 
-        if ( View is { Guides: true, Surface: PrintPreviewSurface.Pages } && PrintPreviewGuides.ForPage( artifacts, _profile!, View.Page ).BookMarginsMayDiffer )
-        {
-            problems.Add( PrintSetupText.PrintPreviewBookMargins );
-        }
-
         if ( View.Zoom == PrintPreviewZoom.ActualSize )
         {
             problems.Add( PrintSetupText.PrintPreviewActualSizeNote );

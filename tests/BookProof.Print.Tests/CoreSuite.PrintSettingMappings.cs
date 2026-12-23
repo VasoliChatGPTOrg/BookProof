@@ -24,8 +24,10 @@ public sealed partial class CoreSuite
     // #453 until #690 applied it too (PrintOutputStructure marks the reading start, the PDF opens there), so its check now
     // expects it applied. PrintInputEncoding applies the encoding override (#451) to the output copy.
     // Issue #418 ("print ranges"): an output writes the pages PrintOutputRange reads from range and rangeCustom, so both are
-    // applied and their notices are gone.
-    [ Fact( DisplayName = "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue" ) ]
+    // applied and their notices are gone. Issue #418 ("copies"): a job on a printer has as many copies as PrintJobDefaults reads, and with it
+    // the last setting that waited for its issue is applied. The registry has no mark for a waiting setting any more, so a setting that no
+    // mapping reads fails here unless it changes only the interface.
+    [ Fact( DisplayName = "Every print setting is applied by an engine mapping or says that it changes only the interface" ) ]
     public void SettingCoverage()
     {
         ImmutableArray<string>[] mappings = [ PrintMargins.SettingKeys,
@@ -49,19 +51,19 @@ public sealed partial class CoreSuite
             PrintRunningSettings.SettingKeys,
             PrintPdfSettings.SettingKeys,
             PrintImpositionSettings.SettingKeys,
-            PrintOutputRange.SettingKeys ];
+            PrintOutputRange.SettingKeys,
+            PrintJobDefaults.SettingKeys ];
         var applied = mappings.SelectMany( keys => keys ).Except( PrintPdfSettings.UnappliedKeys, StringComparer.Ordinal ).ToHashSet( StringComparer.Ordinal );
         // A toggle that hands an applied setting to the book or the device takes effect through the resolver.
         applied.UnionWith( PrintSettingRegistry.All.Where( definition => applied.Contains( definition.Key ) ).SelectMany( definition => new[] { definition.YieldsToDocumentWhen, definition.YieldsToDeviceWhen } ).OfType<string>() );
         var marked = PrintSettingRegistry.All.Where( definition => definition.Printed ).Select( definition => definition.Key ).ToHashSet( StringComparer.Ordinal );
         Assert.True( marked.SetEquals( applied ), "Marked as applied but read by no mapping: " + string.Join( ", ", marked.Except( applied ) ) + "; applied but marked otherwise: " + string.Join( ", ", applied.Except( marked ) ) );
-        Assert.True( PrintSettingRegistry.All.Where( definition => !definition.Printed ).All( definition => definition.NotAppliedIssue is > 0 != definition.InterfaceOnly )
-            && PrintSettingRegistry.All.Where( definition => definition.InterfaceOnly ).Select( definition => definition.Key ).SequenceEqual( [ "unit" ] )
-            && PrintSettingRegistry.Find( "startXpath" ) is { NotAppliedIssue: null, Printed: true }
-            && PrintSettingRegistry.Find( "fakeMargins" ) is { NotAppliedIssue: null, Printed: true }
-            && PrintSettingRegistry.Find( "heuristics" ) is { NotAppliedIssue: null, Printed: true }
-            && PrintSettingRegistry.Find( "hyphenation" ) is { NotAppliedIssue: null, Printed: true },
-            "A setting the print does not apply names no issue, or is marked both as waiting and as changing only the interface" );
+        Assert.True( PrintSettingRegistry.All.Where( definition => definition.InterfaceOnly ).Select( definition => definition.Key ).SequenceEqual( [ "unit" ] )
+            && PrintSettingRegistry.Find( "startXpath" ) is { Printed: true }
+            && PrintSettingRegistry.Find( "fakeMargins" ) is { Printed: true }
+            && PrintSettingRegistry.Find( "heuristics" ) is { Printed: true }
+            && PrintSettingRegistry.Find( "hyphenation" ) is { Printed: true },
+            "Another setting than the unit changes only the interface, or one the print applies is not marked so" );
         Assert.True( PrintRibbons.Commands.All( command => command.Setting is not { InterfaceOnly: true } ), "A print ribbon command states a setting that changes only the interface" );
     }
 }

@@ -87,9 +87,6 @@
   <data name="BibliographySettingsNoBibliography" xml:space="preserve">
     <value>Stil {0} ne definiše bibliografiju, pa se umetanje bibliografije odbija dok je to stil projekta.</value>
   </data>
-  <data name="BibliographySettingsPreview" xml:space="preserve">
-    <value>Pregled</value>
-  </data>
   <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
     <value>Mesto: {0}</value>
   </data>
@@ -171,9 +168,6 @@
   <data name="CitationStyleFindings" xml:space="preserve">
     <value>Pregled navodi {0} stavki koje ne prikazuje:</value>
   </data>
-  <data name="CitationStylePreview" xml:space="preserve">
-    <value>Pregled</value>
-  </data>
   <data name="CitationStylePreviewChoose" xml:space="preserve">
     <value>Izaberite stil da biste videli pregled citata i bibliografije.</value>
   </data>
@@ -185,9 +179,6 @@
   </data>
   <data name="CitationStylePreviewEmpty" xml:space="preserve">
     <value>Projekat nema reference za pregled.</value>
-  </data>
-  <data name="CitationStylePreviewBibliography" xml:space="preserve">
-    <value>Bibliografija</value>
   </data>
   <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
     <value>Ovaj stil ne definiše bibliografiju.</value>
@@ -209,9 +200,6 @@
   </data>
   <data name="RefreshCitationsUpToDate" xml:space="preserve">
     <value>Generisani citati i bibliografija već odgovaraju stilu projekta i redosledu čitanja knjige.</value>
-  </data>
-  <data name="RefreshCitationsChanges" xml:space="preserve">
-    <value>Izmene</value>
   </data>
   <data name="RefreshCitationsCitationLocation" xml:space="preserve">
     <value>Citat {0} · {1}#{2}</value>
@@ -423,9 +411,6 @@
   <data name="CitationReplaceSelection" xml:space="preserve">
     <value>Zameni ga citatom</value>
   </data>
-  <data name="CitationPreview" xml:space="preserve">
-    <value>Pregled</value>
-  </data>
   <data name="CitationPreviewEmpty" xml:space="preserve">
     <value>Dodajte zapis da biste videli citat.</value>
   </data>
@@ -507,13 +492,10 @@
   <data name="ReferenceUsageEdit" xml:space="preserve">
     <value>Uredi citat…</value>
   </data>
-  <data name="ReferenceUsageUnlink" xml:space="preserve">
-    <value>Raskini vezu</value>
-  </data>
   <data name="ReferenceUsageUnlinkHelp" xml:space="preserve">
     <value>Uklanja vezu citata sa izvorom. Tekst knjige ostaje isti.</value>
   </data>
-  <data name="ReferenceUsageBibliography" xml:space="preserve">
+  <data name="BibliographyLabel" xml:space="preserve">
     <value>Bibliografija</value>
   </data>
   <data name="ReferenceUsageBibliographyIn" xml:space="preserve">
@@ -770,12 +752,6 @@
   </data>
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Izvori za poređenje</value>
-  </data>
-  <data name="EditionComparisonOriginal" xml:space="preserve">
-    <value>Original</value>
-  </data>
-  <data name="EditionComparisonRevision" xml:space="preserve">
-    <value>Revizija</value>
   </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Sken</value>

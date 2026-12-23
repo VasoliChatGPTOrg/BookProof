@@ -48,7 +48,7 @@ public sealed record ReferenceUsage( ImmutableArray<UsedReference> References, i
     {
         cancellationToken.ThrowIfCancellationRequested();
         var order = CitationReadingOrder.Of( library, revision, cancellationToken );
-        var locations = Locations( library, revision, order, cancellationToken ).ToLookup( location => location.Item.Key );
+        var locations = Locations( order, cancellationToken ).ToLookup( location => location.Item.Key );
         var references = ImmutableArray.CreateBuilder<UsedReference>( library.Items.Length );
         foreach ( var item in library.Items )
         {
@@ -59,13 +59,13 @@ public sealed record ReferenceUsage( ImmutableArray<UsedReference> References, i
     }
 
     /// <summary>Index each cited item once. Missing places follow resolved ones in their original library order.</summary>
-    private static IEnumerable<ReferenceLocation> Locations( CitationLibrary library, Book revision, CitationReadingOrder order, CancellationToken ct )
+    private static IEnumerable<ReferenceLocation> Locations( CitationReadingOrder order, CancellationToken ct )
     {
-        var resolved = order.Occurrences;
+        var resolved = order.Citations;
         for ( var index = 0; index < resolved.Length; index ++ )
         {
             ct.ThrowIfCancellationRequested();
-            var occurrence = resolved[ index ];
+            var occurrence = resolved[ index ].Occurrence;
             foreach ( var item in occurrence.Items )
             {
                 yield return new( occurrence, item, CitationAnchorStatus.Resolved, index + 1 );
@@ -76,21 +76,16 @@ public sealed record ReferenceUsage( ImmutableArray<UsedReference> References, i
             yield break;
         }
 
-        var found = resolved.Select( occurrence => occurrence.Id ).ToHashSet();
-        foreach ( var occurrence in library.Occurrences )
+        var found = resolved.Select( citation => citation.Occurrence.Id ).ToHashSet();
+        foreach ( var ( occurrence, status ) in order.Omitted )
         {
             ct.ThrowIfCancellationRequested();
             if ( found.Contains( occurrence.Id ) )
                 continue;
-            var status = NotFoundStatus( revision, occurrence );
             foreach ( var item in occurrence.Items )
             {
                 yield return new( occurrence, item, status, null );
             }
         }
     }
-
-    /// <summary>Why a citation is outside the reading order; one whose text is found outside the spine counts as missing.</summary>
-    private static CitationAnchorStatus NotFoundStatus( Book revision, CitationOccurrence occurrence )
-        => CitationAnchors.Resolve( revision, occurrence.Anchor ).Status is var status and not CitationAnchorStatus.Resolved ? status : CitationAnchorStatus.Missing;
 }

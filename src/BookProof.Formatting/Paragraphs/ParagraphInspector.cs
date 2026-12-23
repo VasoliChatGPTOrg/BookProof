@@ -43,6 +43,9 @@ public interface IParagraphInspectorHost
 public sealed class ParagraphInspector( IParagraphInspectorHost host )
 {
     private readonly SuppressionScope _updatingStyleControls = new();
+    private ( BookRevision Book, IReadOnlyList<NamedStyle> Styles )? _styleCatalog;
+
+    private ShownContent Cascade => field ??= new( host.Fields.Cascade );
 
     private EditingSession Session => host.Session;
 
@@ -56,7 +59,22 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
 
     private static string SelectStyleCommand( string styleId ) => StyleCommands.SelectPrefix + styleId;
 
-    public IReadOnlyList<NamedStyle> CurrentStyleCatalog() => Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
+    /// <summary>The styles of the committed book. They are read from all its documents, so they are kept until one of these changes (#63).</summary>
+    public IReadOnlyList<NamedStyle> CurrentStyleCatalog()
+    {
+        if ( Session.Project.After is not { } book )
+        {
+            _styleCatalog = null;
+            return BookStyles.Defaults;
+        }
+
+        if ( _styleCatalog is not { } known || !known.Book.MatchesCurrent( book ) )
+        {
+            _styleCatalog = known = ( BookRevision.Capture( book ), BookStyles.Catalog( book ) );
+        }
+
+        return known.Styles;
+    }
 
     private IEnumerable<( string Id, Control Control )> StyleSelectionControls() => host.Commands
         .Where( pair => pair.Key.StartsWith( StyleCommands.SelectPrefix, StringComparison.Ordinal ) )
@@ -170,6 +188,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
 
         host.Fields.ParagraphStructure.Text = FormattingText.NoParagraphSelected;
         host.Fields.Css.Text = "";
+        Cascade.Forget();
         host.Fields.Cascade.Children.Clear();
     }
 
@@ -217,7 +236,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
             inspected.ClassName );
         host.Fields.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
         host.ShowStructure( selection.Side, selection.Path, model, inspected );
-        ShowCssCascade( selection.Side, selection.Path, model, inspected );
+        Cascade.Show( () => ShowCssCascade( selection.Side, selection.Path, model, inspected ) );
     }
 
     public bool CanApplyNamedStyle() => !host.PdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );

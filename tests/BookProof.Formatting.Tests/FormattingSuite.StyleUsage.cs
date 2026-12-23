@@ -14,7 +14,7 @@ public sealed partial class FormattingSuite
     [ Fact( DisplayName = "Style usage counts every element carrying a style's class, inline and multiple classes included, and locates each use" ) ]
     public async Task UsageCounts()
     {
-        var book = await ChapterBook( ( "one.xhtml", "<p class='prose lead'>First <span class='prose'>inline</span> words.</p><p>Plain body text.</p>" ), ( "two.xhtml", "<h1>Heading</h1><p class='prose'>Second chapter prose.</p>" ) );
+        var book = await ChapterBook( ( "one.xhtml", "<p class='prose lead prose'>First <span class='prose'>inline</span> words.</p><p>Plain body text.</p>" ), ( "two.xhtml", "<h1>Heading</h1><p class='prose'>Second chapter prose.</p>" ) );
         var catalog = BookStyles.Catalog( book );
         var counts = StyleUsage.Counts( book, catalog );
         Assert.True( counts[ "class:prose" ] == 3

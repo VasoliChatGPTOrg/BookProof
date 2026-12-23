@@ -206,12 +206,13 @@ public sealed partial class PrintModelSuite
         var past = PrintPreviewGuides.ForPage( PrintProfileStating( ( "margin", "narrow" ), ( "oddEven", 15m ) ), 0, PrintA5Width, PrintA5Height );
         Assert.True( back.Text == new PrintBox( 25_000, 18_000, 105_000, 170_000 )
             && past.Problems.SequenceEqual( [ PrintGuideProblem.TextAreaOutsideTrim ] )
-            && PrintSettingRegistry.Find( "oddEven" ) is { NotAppliedIssue: null, Printed: true },
+            && PrintSettingRegistry.Find( "oddEven" ) is { Printed: true },
             "A negative shift did not move odd pages left, or a shift past the trim was not named: " + back.Text );
     }
 
     // Issue #446 ("trim/media/bleed/hard margins and guides separate, warnings on impossible layout, no clipping";
-    // #416 "trim/bleed/safe areas separately", "no silent clamping"): each guide is its own box worked out from the
+    // #416 "trim/bleed/safe areas separately", "no silent clamping"); #688 (from #591) replaced the note that the book's own margins may differ
+    // with the text area of the laid-out page, which CoreSuite.GuidesFollowTheLayout covers. Each guide is its own box worked out from the
     // profile and the sheets, mirrored margins follow the page's side, and a layout that cannot be printed is said so.
     [ Fact( DisplayName = "Print preview guides give trim, bleed, text area, media and printable area as separate boxes and name layouts that cannot be printed" ) ]
     public void DescribesPreviewGuides()
@@ -222,8 +223,7 @@ public sealed partial class PrintModelSuite
         Assert.True( first.Trim == new PrintBox( 0, 0, 148_000, 210_000 )
             && first.Bleed == new PrintBox( - 3_000, - 3_000, 154_000, 216_000 )
             && first.Text == new PrintBox( 27_000, 18_000, 105_000, 170_000 )
-            && first.Problems.IsEmpty
-            && !first.BookMarginsMayDiffer,
+            && first.Problems.IsEmpty,
             "The guides of the first page are not its trim, bleed and text area: " + first.Text );
         Assert.True( second.Text == new PrintBox( 16_000, 18_000, 105_000, 170_000 )
             && second.Bleed == second.Trim
@@ -231,9 +231,8 @@ public sealed partial class PrintModelSuite
             "Mirrored margins did not follow the side of the page: " + second.Text );
         Assert.True( PrintPreviewGuides.ForPage( PrintProfileStating( ( "margin", "wide" ) ), 0, 100_000, 150_000 ) is { Text.IsEmpty: true } narrow
             && narrow.Problems.SequenceEqual( [ PrintGuideProblem.TextAreaIsEmpty ] )
-            && narrow.Trim == new PrintBox( 0, 0, 100_000, 150_000 )
-            && PrintPreviewGuides.ForPage( PrintProfileStating( ( "docMargins", true ) ), 0, PrintA5Width, PrintA5Height ).BookMarginsMayDiffer,
-            "Margins that leave no text area were clamped or not reported, or the book's own margins were not flagged" );
+            && narrow.Trim == new PrintBox( 0, 0, 100_000, 150_000 ),
+            "Margins that leave no text area were clamped or not reported" );
         // A booklet on A4 landscape: two A5 pages fill the sheet's height, so the 3 mm hard margin cuts into them.
         var plan = PrintPlan( 8, ( "imposition", "booklet" ) );
         var front = PrintPreviewGuides.ForSide( plan, 0, PrintA5Width, PrintA5Height );

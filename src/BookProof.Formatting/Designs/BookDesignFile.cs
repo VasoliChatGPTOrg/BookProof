@@ -26,7 +26,7 @@ public static partial class BookDesignFile
     private static string Serialize( BookTheme design, BookDesignPalette? palette )
     {
         var valid = BookThemes.Validate( design );
-        return JsonSerializer.Serialize( new BookDesignDocument( FormatName, CurrentVersion, BookThemes.DisplayName( valid ), valid.Styles, Validated( palette ) ), DesignJson.Default.BookDesignDocument );
+        return JsonSerializer.Serialize( new BookDesignDocument( FormatName, CurrentVersion, BookThemes.DisplayName( valid ), valid.Styles, ValidatePalette( palette ) ), DesignJson.Default.BookDesignDocument );
     }
 
     /// <summary>Reads a design file into a new saved definition with a fresh identity, refusing another format, version or invalid styles.</summary>
@@ -53,7 +53,7 @@ public static partial class BookDesignFile
         }
 
         var design = BookThemes.Validate( new BookTheme( BookThemes.NewId(), document.Name, document.Styles ) );
-        return ( design, Validated( document.Palette ) );
+        return ( design, ValidatePalette( document.Palette ) );
     }
 
     /// <summary>Previews importing a parsed design into the book: a colliding name gets the first free numbered variant.</summary>
@@ -79,11 +79,9 @@ public static partial class BookDesignFile
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( design, palette ), protectedPaths,
             FormattingText.ChooseBookDesignDestination, FormattingText.TheBookDesignFileMustUseADifferentPath, ct );
 
-    private static bool IsHexColor( string color ) => color is [ '#', .. var digits ] && digits.Length is 3 or 6 && digits.All( Uri.IsHexDigit );
+    internal static bool IsHexColor( string color ) => color is [ '#', .. var digits ] && digits.Length is 3 or 6 && digits.All( Uri.IsHexDigit );
 
-    internal static BookDesignPalette? ValidatePalette( BookDesignPalette? palette ) => Validated( palette );
-
-    private static BookDesignPalette? Validated( BookDesignPalette? palette )
+    internal static BookDesignPalette? ValidatePalette( BookDesignPalette? palette )
     {
         if ( palette is null )
             return null;

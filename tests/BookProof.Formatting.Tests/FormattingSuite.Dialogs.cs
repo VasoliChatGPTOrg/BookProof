@@ -84,6 +84,32 @@ public sealed partial class FormattingSuite
         Assert.True( closed is [ "Other" ], "The prompt did not close with the trimmed name" );
     }
 
+    // Issue #256 (d3df3b68, "Save and apply a named custom book palette with validation"): a name that only differs in case or
+    // in a compatible spelling is taken. #704 gave the editor the rule of the storage, which refused such a name only on saving.
+    // A text box reports its text in a later job, so the check runs the queued jobs before it reads the button.
+    [ AvaloniaFact( DisplayName = "The palette editor refuses a compatible spelling of a saved name before the save" ) ]
+    public void PaletteNameConflict()
+    {
+        BookPaletteDialog view = new( BookColorPresets.All[ 0 ].Colors, [ "House" ] );
+        var closed = Results( view );
+        var name = Named<TextBox>( view, "BookPaletteName" );
+        var apply = Named<Button>( view, "BookPaletteSave" );
+        name.Text = " Ｈouse ";
+        Dispatcher.UIThread.RunJobs();
+        Assert.False( apply.IsEnabled );
+
+        name.Text = "  Other ";
+        var paper = Named<TextBox>( view, "BookColor0" );
+        paper.Text = "#fff";
+        Dispatcher.UIThread.RunJobs();
+        Assert.False( apply.IsEnabled );
+        paper.Text = "#ffffff";
+        Dispatcher.UIThread.RunJobs();
+        Assert.True( apply.IsEnabled );
+        Click( apply );
+        Assert.True( closed is [ BookDesignPalette { Name: "Other" } ] );
+    }
+
     // Issue #218 (74f19d1a, "Direct editing ... must not mutate a shared named style"): only the checked properties
     // become the candidate of local overrides, an unsupported CSS value is refused with its reason, and the dialog
     // speaks the interface language (#649: from the module's own catalog). The check moved here from the application's

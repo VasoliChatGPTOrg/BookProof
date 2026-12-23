@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Collections;
 
 namespace Vipl.BookProof.PrintSetup;
 
@@ -51,14 +52,35 @@ public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<
         return number;
     }
 
+    /// <summary>
+    /// A field of a setting's choices. Where the setting takes any installed font family (#592, #688), the field offers them once its
+    /// list is opened, which is when they are looked for, and keeps the width its listed choices need, so that no name moves the ribbon.
+    /// </summary>
     private ComboBox PrintChoiceField( PrintSettingDefinition definition )
     {
+        var options = new AvaloniaList<ViewChoice<string>>( definition.Choices.Select( option => new ViewChoice<string>( option, PrintSettingText.Choice( definition, option ) ) ) );
         var choice = new ComboBox
         {
-            ItemsSource = definition.Choices.Select( option => new ViewChoice<string>( option, PrintSettingText.Choice( definition, option ) ) ).ToArray(),
+            ItemsSource = options,
             Classes = { StudioClasses.PrintFieldChoice }
         };
-        choice.AttachedToVisualTree += ( _, _ ) => FitChoice( choice );
+        choice.AttachedToVisualTree += ( _, _ ) =>
+        {
+            FitChoice( choice );
+            choice.MaxWidth = definition.OpenChoices ? choice.MinWidth : double.PositiveInfinity;
+        };
+        if ( definition.OpenChoices )
+        {
+            // Before the list shows, not once its popup reports itself open: the popup can do that after the first layout of the list.
+            choice.PropertyChanged += ( _, change ) =>
+            {
+                if ( change.Property == ComboBox.IsDropDownOpenProperty && choice.IsDropDownOpen )
+                {
+                    Offer( options, current().InstalledChoices( definition ) );
+                }
+            };
+        }
+
         choice.SelectionChanged += ( _, _ ) =>
         {
             if ( choice.SelectedItem is ViewChoice<string> chosen )
@@ -67,6 +89,13 @@ public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<
             }
         };
         return choice;
+    }
+
+    /// <summary>Adds the choices a field does not list yet; those it lists keep their place, so its selection stays.</summary>
+    private static void Offer( AvaloniaList<ViewChoice<string>> options, IEnumerable<ViewChoice<string>> offered )
+    {
+        var listed = options.Select( option => option.Value ).ToHashSet( StringComparer.Ordinal );
+        options.AddRange( offered.Where( option => listed.Add( option.Value ) ) );
     }
 
     /// <summary>States what a ribbon field reports; the value the field already shows states nothing, as in the inspector.</summary>
@@ -106,6 +135,11 @@ public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<
                         number.Value = shown.Number;
                         break;
                     case ComboBox choice:
+                        if ( definition.OpenChoices && choice.ItemsSource is AvaloniaList<ViewChoice<string>> options )
+                        {
+                            Offer( options, [ new( shown.Text, shown.Text ) ] );
+                        }
+
                         choice.SelectedItem = choice.Items.OfType<ViewChoice<string>>().FirstOrDefault( option => option.Value == shown.Text );
                         break;
                 }

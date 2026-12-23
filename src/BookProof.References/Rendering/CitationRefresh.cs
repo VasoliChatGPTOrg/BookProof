@@ -199,15 +199,15 @@ public static partial class CitationRefresh
 
         var scope = CitationScope.From( library, order );
         var rendering = scope.Render( choice, ct );
-        var documents = new Dictionary<string, RefreshedDocument>( StringComparer.Ordinal );
-        var citations = CitationRenderings( order, scope, choice, rendering, revision, Document, ct );
-        rendering = rendering with
+        var languages = new Dictionary<string, CslRendering>( StringComparer.Ordinal )
         {
-            Findings = [ .. citations.Renderings.SelectMany( entry => entry.Findings ).Distinct() ]
+            [ choice.LanguageAt( null ) ] = rendering
         };
+        var uniqueClusters = scope.Occurrences.Select( occurrence => occurrence.Id ).ToHashSet().Count == scope.Occurrences.Length;
+        var documents = new Dictionary<string, RefreshedDocument>( StringComparer.Ordinal );
         List<CitationRefreshKept> kept = [];
         var notes = new CitationNote?[ order.Citations.Length ];
-        var spans = GeneratedSpans( order, citations.Citations, Document, choice.Option.Style.IsNoteStyle, notes, kept, ct );
+        var spans = GeneratedSpans( order, RenderAt, Document, choice.Option.Style.IsNoteStyle, notes, kept, ct );
         var anchors = library.Occurrences.Select( occurrence => occurrence.Anchor ).ToArray();
         List<CitationRefreshChange> changes = [];
         List<TextChange> rewritten = [];
@@ -240,12 +240,7 @@ public static partial class CitationRefresh
         {
             var holder = Document( bibliography );
             var language = BibliographyGeneration.Language( choice, revision, holder.Elements );
-            var listed = citations.Languages.TryGetValue( language, out var known ) ? known : scope.Render( choice, language, ct );
-            rendering = rendering with
-            {
-                Findings = [ .. rendering.Findings.Concat( listed.Findings ).Distinct() ]
-            };
-            BibliographyGeneration.PlanRefresh( holder, listed, library.Bibliography, changes, kept );
+            BibliographyGeneration.PlanRefresh( holder, RenderIn( language ), library.Bibliography, changes, kept );
         }
 
         ImmutableArray<CitationRefreshDocument> edited = [ .. documents.Values.Where( document => document.Edits.Count > 0 ).Select( document => document.Edited() ) ];
@@ -256,7 +251,39 @@ public static partial class CitationRefresh
                 Anchor = anchors[ index ]
             } ) ]
         };
-        return new( library, snapshot, choice, rendering, order.LeftOut, [ .. changes ], [ .. kept ], edited, updated );
+        return new( library,
+            snapshot,
+            choice,
+            rendering with
+            {
+                Findings = [ .. languages.Values.SelectMany( entry => entry.Findings ).Distinct() ]
+            },
+            order.LeftOut,
+            [ .. changes ],
+            [ .. kept ],
+            edited,
+            updated );
+
+        CslRendering RenderIn( string language )
+        {
+            if ( !languages.TryGetValue( language, out var result ) )
+            {
+                result = scope.Render( choice, language, ct );
+                languages.Add( language, result );
+            }
+            return result;
+        }
+
+        CslRenderedCitation RenderAt( SourceElement? place, int index )
+        {
+            var rendered = RenderIn( choice.LanguageIn( place, revision ) ).Citations;
+            // Each language renders all clusters in reading order, including empty clusters.
+            if ( uniqueClusters )
+                return rendered[ index ];
+            // Keep rejecting duplicate IDs in an unchecked library as before.
+            var clusterId = scope.Occurrences[ index ].Id.ToString( "D" );
+            return rendered.Single( citation => citation.ClusterId == clusterId );
+        }
 
         RefreshedDocument Document( string path )
         {
@@ -269,45 +296,13 @@ public static partial class CitationRefresh
     }
 
     /// <summary>
-    /// The rendering of each citation in reading order, in the language at its place (<see cref="CitationStyleChoice.LanguageAt"/>),
-    /// which is its note reference for a citation in a footnote, and the renderings made: the book renders once per language, each
-    /// time with all its citations, as Add citation (#388) renders a new one, so a refresh right after an add finds the added text
-    /// current. <paramref name="rendering"/> is the rendering without a language, which serves the style's default language.
-    /// </summary>
-    private static ( CslRenderedCitation[] Citations, IEnumerable<CslRendering> Renderings, IReadOnlyDictionary<string, CslRendering> Languages ) CitationRenderings( CitationReadingOrder order, CitationScope scope,
-        CitationStyleChoice choice, CslRendering rendering, Book revision, Func<string, RefreshedDocument> document, CancellationToken ct )
-    {
-        var renderings = new Dictionary<string, CslRendering>( StringComparer.Ordinal )
-        {
-            [ choice.LanguageAt( null ) ] = rendering
-        };
-        var citations = new CslRenderedCitation[ order.Citations.Length ];
-        for ( var position = 0; position < citations.Length; position ++ )
-        {
-            var occurrence = order.Citations[ position ].Occurrence;
-            var source = document( occurrence.Anchor.Path );
-            var element = source.Element( occurrence.Anchor.ElementId );
-            var place = element is null ? null : CitationNotes.Of( source.Elements, element )?.Reference ?? element;
-            var language = choice.LanguageIn( place, revision );
-            if ( !renderings.TryGetValue( language, out var rendered ) )
-            {
-                rendered = scope.Render( choice, language, ct );
-                renderings[ language ] = rendered;
-            }
-            var clusterId = occurrence.Id.ToString( "D" );
-            citations[ position ] = rendered.Citations.Single( citation => citation.ClusterId == clusterId );
-        }
-        return ( citations, renderings.Values, renderings );
-    }
-
-    /// <summary>
     /// The generated citations whose rendering, form or note number changed, in reading order, with the footnote of each generated
     /// citation in <paramref name="notes"/>. Linked text whose rendering differs, a generated citation whose text was edited after it
     /// was generated, one the style renders empty, one inside the text of a linked citation and a footnote holding more than its
     /// citation are kept as written and reported instead. In a note style a note reference is renumbered unless it lies in linked text.
     /// </summary>
-    private static List<GeneratedSpan> GeneratedSpans( CitationReadingOrder order, CslRenderedCitation[] rendered, Func<string, RefreshedDocument> document,
-        bool noteStyle, CitationNote?[] notes, List<CitationRefreshKept> kept, CancellationToken ct )
+    private static List<GeneratedSpan> GeneratedSpans( CitationReadingOrder order, Func<SourceElement?, int, CslRenderedCitation> renderAt,
+        Func<string, RefreshedDocument> document, bool noteStyle, CitationNote?[] notes, List<CitationRefreshKept> kept, CancellationToken ct )
     {
         List<GeneratedSpan> spans = [];
         for ( var position = 1; position <= order.Citations.Length; position ++ )
@@ -315,7 +310,11 @@ public static partial class CitationRefresh
             ct.ThrowIfCancellationRequested();
             var citation = order.Citations[ position - 1 ];
             var anchor = citation.Occurrence.Anchor;
-            var output = rendered[ position - 1 ];
+            var source = document( anchor.Path );
+            var element = source.Element( anchor.ElementId );
+            var note = element is null ? null : CitationNotes.Of( source.Elements, element );
+            var place = note?.Reference ?? element;
+            var output = renderAt( place, position - 1 );
             if ( citation.Occurrence.Ownership == CitationOwnership.LinkedExisting )
             {
                 if ( output.Text != anchor.Text )
@@ -325,12 +324,8 @@ public static partial class CitationRefresh
                 continue;
             }
 
-            var source = document( anchor.Path );
-            var element = source.Element( anchor.ElementId );
             var text = element is null ? "" : source.Text( element );
-            var note = element is null ? null : CitationNotes.Of( source.Elements, element );
             notes[ position - 1 ] = note;
-            var place = note?.Reference ?? element;
             var insideLinked = place is not null && InsideLinkedText( order, source, citation, place, source.Text( place ) );
             var renumber = noteStyle && note is not null && !insideLinked && source.Text( note.Reference ) != CitationNotes.Label( position );
             Rewrite? rewrite = null;

@@ -57,7 +57,7 @@ public sealed class BibliographySettingsDialog : DialogView
             _heading,
             Pair( ReferenceUiText.BibliographyHeadingLevel, _level, ReferenceUiText.BibliographyPlacement, _placement ),
             Forms.Register( "BibliographySettingsFormat", WrappedText( CitationStyleText.Bibliography( style, styleProblem ) ) ),
-            DialogTitle( ReferenceUiText.BibliographySettingsPreview ),
+            DialogTitle( ControlsText.Preview ),
             _preview,
             new TextBlock
             {

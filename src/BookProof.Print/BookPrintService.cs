@@ -382,7 +382,10 @@ public static class BookPrintService
                     run.Baseline,
                     cursor.Next( run.ElementId ) ) )
                 .ToImmutableArray();
-            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs ) );
+            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs )
+            {
+                TextArea = new( page.PageArea.X, page.PageArea.Y, page.PageArea.Width, page.PageArea.Height )
+            } );
         }
         return pages.MoveToImmutable();
     }
@@ -415,6 +418,12 @@ public static class BookPrintService
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
+            if ( page.HasPrintBoxes )
+            {
+                // The file has the bleed for the print shop (#688), while a viewer and a printer still see the page at its trim.
+                target.SetPrintBoxes( page.BleedPoints, page.MarksPoints, showPageOnly: true );
+            }
+
             tags?.BeginPage( target );
             await document.PaintPageAsync( page.Index, target.Canvas );
             using ( tags?.OpenArtifact( target.Canvas ) )

@@ -66,7 +66,7 @@ public sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssTra
 
     protected override Control FirstField => _selector;
 
-    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( PreviewedRules );
+    protected override bool PreviewCurrent => MatchesPreviewRules( Preview.Rules.Rules );
 
     protected override string Summary => ElementSummary( AutomationText.CssRulesDryRunSummary, Preview, finding => finding.Overridden );
 

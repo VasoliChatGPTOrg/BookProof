@@ -200,8 +200,8 @@ public sealed class EditionComparisonWorkbench( EditingSession session, string? 
 
     public static string SourceName( ReferenceWitnessKind kind ) => kind switch
     {
-        ReferenceWitnessKind.Revision => ReferenceUiText.EditionComparisonRevision,
-        ReferenceWitnessKind.Original => ReferenceUiText.EditionComparisonOriginal,
+        ReferenceWitnessKind.Revision => ControlsText.Revision,
+        ReferenceWitnessKind.Original => ControlsText.Original,
         _ => ReferenceUiText.EditionComparisonScan
     };
 

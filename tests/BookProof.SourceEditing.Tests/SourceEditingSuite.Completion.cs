@@ -5,6 +5,50 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 public sealed partial class SourceEditingSuite
 {
+    // #704. Completion gathers the stored context from the other documents, in spine then auxiliary order.
+    [ Fact( DisplayName = "Completion captures classes anchors and styles in order and leaves the active document to its draft" ) ]
+    public async Task CapturesOtherDocumentsForCompletion()
+    {
+        const string active = "active.xhtml";
+        const string chapter = "chapter.xhtml";
+        const string notes = "notes.xhtml";
+        const string declared = ".declared {}";
+        const string file = ".file {}";
+        const string embedded = ".embedded {}";
+        const string appendix = ".appendix {}";
+        const string package = """
+            <package xmlns='http://www.idpf.org/2007/opf' version='3.0'>
+              <metadata/>
+              <manifest>
+                <item id='active' href='active.xhtml' media-type='application/xhtml+xml'/>
+                <item id='chapter' href='chapter.xhtml' media-type='application/xhtml+xml'/>
+                <item id='notes' href='notes.xhtml' media-type='application/xhtml+xml'/>
+                <item id='styles' href='declared.data' media-type='text/css'/>
+              </manifest>
+              <spine><itemref idref='active'/><itemref idref='chapter'/></spine>
+            </package>
+            """;
+        var book = await EpubBook( "completion.epub",
+            "package.opf",
+            new Dictionary<string, string>
+            {
+                [ "package.opf" ] = package,
+                [ active ] = XhtmlSource( "<style>.active {}</style><p id='active' class='active'>Active</p>" ),
+                [ chapter ] = XhtmlSource( $"<style>{embedded}</style><p id='first' class='shared lead'>Chapter</p><p id='again' class='lead'/>" ),
+                [ notes ] = XhtmlSource( $"<style>{appendix}</style><p id='last' class='shared Lead'>Notes</p>" ),
+                [ "declared.data" ] = declared,
+                [ "site.css" ] = file
+            } );
+        var profile = new ValidationProfile
+        {
+            AllowedClasses = ValidationProfile.Set( [ "profile", "shared" ] )
+        };
+        var catalog = SourceCompletionCatalog.Capture( book, profile, active );
+        Assert.True( catalog.Classes.SequenceEqual( [ .. profile.AllowedClasses, "lead", "Lead" ] ) );
+        Assert.True( catalog.Targets.SequenceEqual( [ new( chapter, "first" ), new( chapter, "again" ), new( notes, "last" ) ] ) );
+        Assert.True( catalog.Styles.SequenceEqual( [ declared, file, embedded, appendix ] ) );
+    }
+
     // The completion checks moved from the integrated Core suite (CoreSuite.SourceTransforms.cs and
     // CoreSuite.VocabularyCompletion.cs) together with the completion engine, which this package owns since the owner
     // direction of 2026-12-15 under #644 (a module owns its whole domain and its tests). The assertions are unchanged.

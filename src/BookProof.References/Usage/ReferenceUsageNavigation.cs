@@ -34,7 +34,7 @@ internal sealed class ReferenceUsageNavigation( Func<EditingSession?> currentSes
         bool Current()
         {
             ct.ThrowIfCancellationRequested();
-            return IsCurrent( target ) && session.ChangeVersion == version && ReferenceEquals( library, session.Project.Citations );
+            return ReferenceEquals( currentSession(), session ) && target.LibraryIsCurrent && session.ChangeVersion == version;
         }
 
         string? Stale() => ReferenceEquals( currentSession(), session ) ? ReferenceUiText.ReferenceUsageContextChanged : null;

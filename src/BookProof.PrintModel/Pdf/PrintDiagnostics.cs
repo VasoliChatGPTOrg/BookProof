@@ -128,7 +128,7 @@ public static partial class PrintDiagnostics
         ];
         if ( detail < PrintDiagnosticsDetail.Detailed )
             return Lines( [ .. lines ] );
-        lines.AddRange( inspection.Pages.Select( page => $"page {page.Index + 1} media:{Box( page.Media )} trim:{Box( page.Trim )} bleed:{Box( page.Bleed )}" ) );
+        lines.AddRange( inspection.Pages.Select( page => $"page {page.Index + 1} media:{Box( page.Media )} crop:{Box( page.Crop )} trim:{Box( page.Trim )} bleed:{Box( page.Bleed )}" ) );
         lines.AddRange( inspection.Images.Select( image => string.Create( CultureInfo.InvariantCulture,
             $"image {image.Object} page:{image.PageIndex + 1} pixels:{image.PixelWidth}x{image.PixelHeight} encoding:{image.Encoding} drawn:{image.WidthPoints:0.##}x{image.HeightPoints:0.##}pt ppi:{image.Resolution:0}" ) ) );
 
