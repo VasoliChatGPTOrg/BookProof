@@ -1,6 +1,6 @@
 {
   "scripts/module-plan.cjs": {
-    "blob": "1b3118ba3ade2bf9112c344f6db83da907dc0cba",
+    "blob": "c42eedc39dfaf48193a88d6abe23b01d19acfa8d",
     "previous": "1480791bd15392b69e0e9f0806b69b8b325869e5"
   },
   "scripts/semantic-impact.cjs": {
@@ -14,5 +14,9 @@
   "tools/BookProof.ModuleBuild/BindingSurface.cs": {
     "blob": "7c4c677bbaa5d8b2e104320baf31270ae05dd90e",
     "previous": "7f91f2ee49101ac292660b298300a97b8822c35d"
+  },
+  ".github/workflows/qodana.yml": {
+    "blob": "b10aa8dcaafb1971d7340ee554655850b0990b87",
+    "previous": "3c34ab04735c8497316a617dc662901d92b660c2"
   }
 }

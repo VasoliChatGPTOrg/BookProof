@@ -238,6 +238,12 @@ No platform job rebuilds a registered module from source. The integrated Inspect
 uses the filtered integration solution and the locked binary modules. Qodana and CodeQL use the same scoped source composition and gate platform builds.
 Periodic full-source review remains a separate regression check under #670.
 
+Both integrated and periodic Qodana scans start without a shared Rider index.
+On 23 December 2026, four snapshots used 9.19 GB of the 9.81 GB stored in GitHub Actions caches.
+Keeping these indexes per commit risks evicting module packages, symbol indexes and native test receipts.
+The scans still upload reports and enforce the same gates. Module-local analysis reuse remains keyed
+to verified compiler inputs and policy (#703).
+
 ### Module timings
 
 Open a module job's summary to distinguish a verified cache hit from a fresh run.

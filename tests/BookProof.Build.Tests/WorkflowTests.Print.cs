@@ -172,17 +172,21 @@ public sealed partial class WorkflowTests
         return Field( checkout[ "with" ], "submodules" );
     }
 
-    // #675. Run 2479 restored another composition's assembly index through the branch fallback.
+    // #675 and #703. Run 2479 restored another composition's index. Four later indexes used 9.19 GB.
+    // Always inspect the restored composition without reading or writing a shared Rider index.
     [ Fact ]
-    public void QodanaCacheFollowsVerifiedPackages()
+    public void QodanaScansVerifiedPackagesWithoutSharedIndexes()
     {
         var steps = Steps( Load( "qodana.yml" )[ "jobs" ][ "qodana" ] ).ToList();
         var scan = Assert.Single( steps, step => Field( step, "name" ) == "Qodana Scan" );
         var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );
         Assert.True( steps.IndexOf( restore ) < steps.IndexOf( scan ) );
-        var fallback = Field( scan[ "with" ], "additional-cache-key" );
-        Assert.Contains( "hashFiles('.bookproof/modules/feed/*.nupkg')", fallback, StringComparison.Ordinal );
-        Assert.Equal( fallback + "${{ github.sha }}", Field( scan[ "with" ], "primary-cache-key" ) );
+        var inputs = scan[ "with" ];
+        Assert.Equal( "false", Field( inputs, "use-caches" ) );
+        Assert.Null( Field( inputs, "primary-cache-key" ) );
+        Assert.Null( Field( inputs, "additional-cache-key" ) );
+        Assert.Equal( "true", Field( inputs, "upload-result" ) );
+        Assert.Equal( "false", Field( inputs, "pr-mode" ) );
     }
 
     // #522 and #667. Reusable Qodana keeps a complete source checkout unless the caller supplies Print.
