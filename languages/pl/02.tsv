@@ -1,0 +1,300 @@
+301	Identyfikator fragmentu jest niejednoznaczny w bieżącym docelowym kodzie źródłowym: {0}
+302	W bieżącym docelowym kodzie źródłowym brakuje identyfikatora fragmentu: {0}
+303	Ten zasób jest tylko do odczytu: {0}
+304	Kod źródłowy deklaruje kodowanie „{0}”, którego BookProof nie potrafi odczytać. Zapisz plik w UTF-8 lub zadeklaruj obsługiwane kodowanie. Niczego nie zaimportowano.
+305	Użyj jawnego lokalnego odwołania bez białych znaków na początku i na końcu.
+306	Element główny XHTML
+307	Składnia XHTML
+308	Składnia XML
+309	{0} Wiersz {1}, pozycja {2}.
+310	Tag początkowy „{0}” w wierszu {1}, pozycja {2}, nie pasuje do tagu końcowego „{3}”.
+311	Nieoczekiwany koniec pliku. Niezamknięte elementy: {0}.
+312	Nieoczekiwany koniec pliku podczas analizowania: {0}.
+313	Nieoczekiwany token „{0}”. Oczekiwany token to „{1}” lub „{2}”.
+314	Nieoczekiwany token „{0}”. Oczekiwany token to „{1}”.
+315	Nieoczekiwany token „{0}”. Oczekiwano białego znaku.
+316	Znak „{0}” o wartości szesnastkowej {1} jest niedozwolony w atrybucie.
+317	Znak „{0}” o wartości szesnastkowej {1} jest nieprawidłowy.
+318	Nazwa nie może zaczynać się od znaku „{0}” o wartości szesnastkowej {1}.
+319	Znak „{0}” o wartości szesnastkowej {1} nie może występować w nazwie.
+320	Ciąg „]]>” jest niedozwolony w danych znakowych.
+321	Nazwa atrybutu „{0}” się powtarza.
+322	Prefiks „{0}” nie został zadeklarowany.
+323	Odwołanie do niezadeklarowanej encji „{0}”.
+324	Wystąpił błąd podczas analizowania nazwy encji (EntityName).
+325	Nieprawidłowa składnia szesnastkowego odwołania do encji numerycznej.
+326	Nieprawidłowa składnia dziesiętnego odwołania do encji numerycznej.
+327	Istnieje więcej niż jeden element główny.
+328	Brakuje elementu głównego.
+329	Dane na poziomie głównym są nieprawidłowe.
+330	Nieoczekiwany tag końcowy.
+331	Niezamknięty literał znakowy.
+332	Komentarz XML nie może zawierać ciągu „--”, a znak „-” nie może być ostatni.
+333	Nieoczekiwana deklaracja XML. Deklaracja XML musi być pierwszym węzłem dokumentu i nie mogą jej poprzedzać białe znaki.
+334	Ze względów bezpieczeństwa definicja DTD jest zabroniona w tym dokumencie XML. Aby włączyć przetwarzanie DTD, ustaw właściwość DtdProcessing obiektu XmlReaderSettings na Parse i przekaż ustawienia do metody XmlReader.Create.
+335	Znak nieprawidłowy w podanym kodowaniu.
+336	Nieprawidłowa deklaracja przestrzeni nazw.
+337	Numer wersji „{0}” jest nieprawidłowy.
+338	Nie można uzyskać dostępu do pliku „{0}”, ponieważ używa go inny proces.
+339	Nie znaleziono pliku „{0}”.
+340	Nie znaleziono części ścieżki „{0}”.
+341	Odmowa dostępu do ścieżki „{0}”.
+342	Plik „{0}” już istnieje.
+343	Ścieżka „{0}” lub jeden z jej składników jest za długi.
+344	System plików tylko do odczytu: „{0}”
+345	Za mało miejsca na dysku dla „{0}”.
+346	Za mało miejsca na dysku.
+347	Nie można czytać poza końcem strumienia.
+348	Lokalny nagłówek pliku jest uszkodzony.
+349	Nie znaleziono rekordu końca katalogu centralnego.
+350	Suma kontrolna CRC32 wyodrębnionych danych nie zgadza się z wartością oczekiwaną z archiwum.
+351	Wpis archiwum skompresowano nieobsługiwaną metodą kompresji.
+352	Nieprawidłowy wzorzec „{0}” na pozycji {1}. {2}
+353	Za mało nawiasów „)”.
+354	Za dużo nawiasów „)”.
+355	Przed kwantyfikatorem „{0}” nic nie ma.
+356	Zagnieżdżony kwantyfikator „{0}”.
+357	Niezakończony zestaw [].
+358	Zakres [x-y] w odwrotnej kolejności.
+359	Klasy \\{0} nie można umieścić w zakresie znaków.
+360	Niedozwolone {{x,y}}, gdzie x > y.
+361	Kwantyfikatory i numery grup przechwytywania nie mogą przekraczać wartości Int32.MaxValue.
+362	Niedozwolony znak \\ na końcu wzorca.
+363	Nierozpoznana sekwencja ucieczki \\{0}.
+364	Za mało cyfr szesnastkowych lub są one nieprawidłowe.
+365	Nieznana właściwość „{0}”.
+366	Odwołanie do niezdefiniowanego numeru grupy {0}.
+367	Odwołanie do niezdefiniowanej nazwy grupy „{0}”.
+368	Nieprawidłowa nazwa grupy: nazwy grup muszą zaczynać się od znaku słowa.
+369	Nierozpoznana konstrukcja grupująca.
+370	Aparat wyrażeń regularnych przekroczył limit czasu podczas dopasowywania wzorca do ciągu wejściowego. Przyczyn może być wiele, między innymi bardzo duże dane wejściowe lub nadmierne nawroty spowodowane przez zagnieżdżone kwantyfikatory, odwołania wsteczne i inne czynniki.
+371	Nie można przekształcić bajtów {0} pod indeksem {1} z podanej strony kodowej na Unicode.
+372	Komunikat systemu: {0}
+373	Katalog centralny jest uszkodzony.
+374	Liczba wpisów oczekiwana w rekordzie końca katalogu centralnego nie zgadza się z liczbą wpisów w katalogu centralnym.
+375	Przesunięcie katalogu centralnego nie mieści się w typie Int64.
+376	Podzielone archiwa nie są obsługiwane.
+377	Zaszyfrowane wpisy wymagają hasła.
+378	Porównanie
+379	Wróć do edytora
+380	2 teksty
+381	3 teksty
+382	Źródła
+383	Przegląd zbiorczy
+384	Wybierz plik…
+385	Właściwości źródła
+386	Usuń źródło
+387	Oryginalny OCR
+388	Bieżący EPUB
+389	Zeskanowany PDF
+390	Porównanie stylów
+391	Struktura HTML
+392	Opcje różnic
+393	Pierwsza zmiana
+394	Ostatnia zmiana
+395	Wszystkie zmiany
+396	Potwierdzone
+397	Przywrócone
+398	Pominięte
+399	Stan zmiany
+400	Formatowanie
+401	Typy
+402	Widoczne zmiany
+403	Raport z przeglądu
+404	Zbiorczo
+405	Czytanie wiersz po wierszu
+406	Widoczne źródła odniesienia
+407	Pokaż oryginał jako odniesienie
+408	Pokaż zeskanowany PDF jako odniesienie
+409	Co najmniej jedno źródło odniesienia musi pozostać widoczne.
+410	Oryginał jest ukryty. Pozostaje dołączony, a porównanie się nie zmienia.
+411	Oryginał jest znów widoczny.
+412	Zeskanowany PDF jest ukryty. Pozostaje dołączony wraz z dopasowaniem do tekstu.
+413	Zeskanowany PDF jest widoczny.
+414	Dołącz oryginał, aby go pokazać.
+415	Dołącz zeskanowany PDF, aby go pokazać.
+416	Otwórz obszar roboczy porównania, aby wybrać widoczne źródła odniesienia.
+417	Anuluj
+418	Zasób układu musi być skończoną liczbą dodatnią: {0}
+419	Zamknij
+420	Dziedziczone
+421	Podgląd
+422	Zapisz
+423	Przejdź do
+424	Użycia wybranego stylu
+425	Importuj…
+426	{0} · {1}
+427	Zastosuj
+428	[spacja nierozdzielająca]
+429	Wybierz zamiany do zastosowania
+430	Pozycja w kodzie {0}: {1} · {2} → {3}
+431	Bieżący HTML
+432	Wstaw
+433	Język
+434	Nieokreślone
+435	Bieżąca sekcja
+436	Cała książka
+437	Eksportuj…
+438	Proponowane zmiany: {0}
+439	Zaznaczenie
+440	Wyrównaj do środka
+441	Wyrównaj do lewej
+442	Wyrównaj do prawej
+443	Zastosuj do szkiców
+444	Eksportuj EPUB
+445	Najpierw otwórz wersję poprawioną w formacie EPUB.
+446	Zmień nazwę
+447	Walidacja
+448	Wyrównanie
+449	Zmieniane pliki
+450	Błąd
+451	Ostrzeżenie
+452	kursywa
+453	Wklej z opcjami
+454	Oryginał
+455	Wersja poprawiona
+456	Szkic
+457	Do edycji
+458	Tylko do odczytu
+459	Przypisy dolne
+460	{0} · {1} · {2} · {3}
+461	Tekst
+462	{0} · {1} · {2}
+463	Pominięte nieprawidłowe szkice ({0})
+464	Opcje
+465	Zmiany
+466	Przenieś elementy
+467	Reguły przekształceń CSS
+468	Reguły przekształceń HTML
+469	Reguły przekształceń tekstu
+470	CSS
+471	Element
+472	Formatowanie
+473	Akapit
+474	Styl
+475	Typografia
+476	Więcej grup
+477	Następne elementy galerii
+478	Poprzednie elementy galerii
+479	Szerokość wcięcia w kolumnach
+480	Lewy margines
+481	Odstęp między wierszami
+482	Prawy margines
+483	{0} {1}
+484	Wył.
+485	Wł.
+486	{0} · {1}
+487	EPUB s. {0}
+488	Przegląd
+489	Każdy zasób HTML ma własny edytor i szkic. Zaznaczanie, pisanie, wklejanie i edycja akapitów pozostają w obrębie tego pliku. Łączenie i dzielenie plików EPUB wymaga osobnego polecenia strukturalnego i nie jest tu dostępne.
+490	Więcej kart
+491	Ciemny
+492	Jasny
+493	Spis treści
+494	nie wybrano książki
+495	Dopasuj szerokość
+496	Poprawki zastosowane w szkicu wersji poprawionej: {0}.
+497	Kod źródłowy, zaznaczenie lub profil zmieniły się, gdy poprawki były otwarte. Zachowano nowsze zmiany.
+498	Zaznacz odpowiadający obiekt w dokumencie.
+499	Bieżący XHTML
+500	Wł.
+501	Wył.
+502	Niezastosowane zmiany nie są uwzględnione.
+503	Wyszukaj wyraz w słowniku po kliknięciu
+504	Kliknij wyraz, aby wyszukać go w słowniku, lub naciśnij klawisz F2, aby edytować tekst.
+505	Po kliknięciu
+506	Język słownika
+507	Auto
+508	Wyszukaj wyraz w słowniku
+509	Wyszukuje wyraz w słownikach zaimportowanych dla jego języka. Odczytywane są tylko te pliki; wyraz jest wysyłany do wiktionary.org dopiero po naciśnięciu przycisku „Otwórz w Wikisłowniku”. Brak wyrazu w słowniku nie oznacza błędu. Dodawany słownik otrzymuje język z pola „Język”.
+510	Wyraz
+511	Wyszukaj
+512	Hasła
+513	Zaimportowane słowniki
+514	Dodaj słownik…
+515	Usuń słownik
+516	Hasła znalezione dla „{1}”: {0}.
+517	Żaden zaimportowany słownik tego języka nie zawiera „{0}”. Nie oznacza to, że wyraz jest błędny.
+518	Nie udało się sprawdzić wszystkich słowników.
+519	Nie zaimportowano słownika dla tego języka ({0}). Dodaj słownik StarDict, aby wyszukiwać wyrazy.
+520	nie ustawiono języka
+521	Wpisz wyraz lub umieść w nim kursor przed otwarciem wyszukiwania.
+522	{0} — {1} ({2})\n{3}
+523	dokładne
+524	inna wielkość liter
+525	forma wyrazu
+526	inne pismo
+527	{0} · {1} · hasła: {2}
+528	{0} — nie można odczytać: {1}
+529	Dodano słownik „{0}” (hasła: {1}).
+530	Usunięto {0} z listy słowników; pliki słownika pozostały nienaruszone.
+531	Wybrany słownik się zmienił. Przejrzyj zaktualizowaną listę i spróbuj ponownie.
+532	Nie udało się zapisać listy słowników.
+533	Importuj słownik StarDict (.ifo)
+534	Nie dodano słownika: {0}
+535	Otwórz w Wikisłowniku
+536	Otwiera stronę wyrazu na wiktionary.org w przeglądarce. Wyraz jest wysyłany dopiero po naciśnięciu tego przycisku.
+537	Otwarto w przeglądarce stronę wyrazu w witrynie {0}.
+538	Nie udało się otworzyć przeglądarki dla {0}; niczego nie wysłano.
+539	Wyszukaj wyraz w słowniku obok tekstu
+540	Wyróżnij
+541	Wyszukaj wyraz
+542	Ustawienia słownika
+543	Dodaj notatkę
+544	{0} · {1}
+545	Odczytywane są tylko zaimportowane słowniki. Wyraz jest wysyłany dopiero po otwarciu Wikisłownika.
+546	Słownik
+547	Edytuj ten akapit w widoku kodu, aby zachować jego kod znaczników XHTML.
+548	Zaznaczony akapit już nie istnieje.
+549	Zamiana nie może przekraczać granic plików XHTML. Zamień tekst w każdym pliku osobno.
+550	Strona EPUB {0}
+551	 · #{0}
+552	Najpierw otwórz edytowalną wersję poprawioną w formacie EPUB.
+553	Nakładające się lub nieprawidłowe zakresy zamiany w {0}
+554	Nakładające się zakresy wyświetlanego tekstu w {0}
+555	Podstawienia grup i kontekstu wyrażeń regularnych nie są obsługiwane w tekście zamiennika. Użyj dosłownego zamiennika bez $1, ${{name}}, $&, $$ i podobnej składni podstawień.
+556	Wyszukiwanie w wyświetlanym tekście
+557	Zamiana nie może rozdzielić znaku Unicode (wartości skalarnej). Zmień wyrażenie regularne tak, aby pasowało do pełnych znaków.
+558	Zamiana jest dostępna tylko dla edytowalnej treści wersji poprawionej.
+559	Najpierw wybierz wynik wyszukiwania w wersji poprawionej.
+560	Zakresu wyświetlanego tekstu nie można pewnie powiązać z kodem źródłowym. Uruchom wyszukiwanie ponownie.
+561	Wersja poprawiona się zmieniła. Ponownie wyświetl podgląd zamiany.
+562	Kod źródłowy się zmienił. Niczego nie zamieniono; wyświetl podgląd ponownie: {0}
+563	Kod źródłowy zmienił się od czasu wyszukiwania. Uruchom wyszukiwanie ponownie: {0}
+564	To dopasowanie w wyświetlanym tekście obejmuje wygenerowany separator albo nieobsługiwaną lub niepełną granicę tekstu. Zaznacz pełny tekst w obrębie jednego pliku i spróbuj ponownie.
+565	Aktywne źródło.
+566	{0} · {1} · {2} · {3}
+567	Pionowe linie kropkowane oznaczają treść bez odpowiednika. Poziome linie kropkowane oznaczają miejsce dodane w celu wyrównania pasującego tekstu.
+568	Obraz w książce
+569	Zobacz odwołanie do obrazu {0} w widoku kodu.
+570	Na tej stronie nie ma tekstu ani obrazu, na którym można umieścić pismo odręczne.
+571	Pismo odręczne na stronie
+572	Nie można wyświetlić {0}.
+573	Otwórz element <{0}> w widoku kodu, aby zobaczyć jego zawartość.
+574	Tekst akapitu
+575	Zakresy formatowania bezpośredniego: {0}
+576	Linijka widoku dokumentu w pikselach CSS
+577	Niezastosowany szkic.
+578	Kliknij miejsce, w którym chcesz pisać, lub naciśnij klawisz F2, aby edytować zaznaczony tekst.
+579	Zaznacz ten obraz, a następnie użyj polecenia wstawiania lub edycji obrazu, aby zmienić jego źródło i opis dla czytników ekranu.
+580	{0} · grubość {1} · szerokość {2} · {3} · glify: {4:N0}
+581	AaBbCc 0123 ĄąĆćĘꣳŻż
+582	pochyła
+583	prosta
+584	{0} × {1} pikseli
+585	Nieprawidłowy niezastosowany szkic.
+586	Brak podglądu dla tego rodzaju zasobu.
+587	Otwórz w widoku kodu
+588	Tekst można zaznaczać i kopiować. Tego źródła nie można zmieniać.
+589	Zmień szerokość kolumn źródeł {0} i {1}
+590	Zmień rozmiar okienek kodu i widoku wizualnego
+591	Zmień rozmiar dwóch widoków dokumentu
+592	Przeciągnij lub użyj klawiszy strzałek w lewo i w prawo, aby zmienić rozmiar. Klawisz Home lub dwukrotne kliknięcie wyrównuje okienka.
+593	Przeciągnij lub użyj klawiszy strzałek w górę i w dół, aby zmienić rozmiar. Klawisz Home lub dwukrotne kliknięcie wyrównuje okienka.
+594	Przeciągnij lub użyj klawiszy strzałek w lewo i w prawo, aby zmienić rozmiar. Klawisz Home lub dwukrotne kliknięcie wyrównuje wszystkie kolumny źródeł.
+595	{0} · {1}
+596	Brak podglądu: te bajty nie są czytelną czcionką.
+597	Brak podglądu: te bajty nie są czytelnym obrazem.
+598	Edycja zmienia szkic wersji poprawionej. Polecenia „Zastosuj”, „Zapisz” i „Eksportuj” nigdy nie zastępują pierwotnego źródła.
+599	Nieprawidłowy szkic
+600	Nieprawidłowy kod źródłowy

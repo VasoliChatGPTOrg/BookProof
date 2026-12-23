@@ -1,0 +1,314 @@
+Original	Прьвообразъ
+Revision	Исправленоѥ
+Draft	Прѣдъписъ
+Comparison	Съравьненіѥ
+Changes	Измѣненіꙗ
+Correction	Исправленіѥ
+Reviewed	Расмотрено
+Synchronization	Съвъкоупьнꙑи ходъ
+Code	Знаменіꙗ
+Design	Зракъ
+Split	Обоѥ
+Workspace	Дѣлалище
+Panels	Дъскꙑ
+Inspector	Съмотритель
+Recovery versions	Съпасении изводи
+Annotations	Приписаніꙗ
+Highlight	Освѣщеніѥ
+Bookmarks	Закладъкꙑ
+Ink	Чрьнило
+OCR	OCR
+Scan	Сънимъкъ
+Source coordinates	Мѣста въ изданіи
+Rules	Правила
+Dry run	Искоусъ
+Accept	Пріѩти
+Reject	Отъринѫти
+Soft hyphen	Мѧкъкаꙗ чрьтица
+Contents	Оглавленіѥ
+Index	Оуказатель
+Manifest	Опись
+Reading order (spine)	Чинъ чьтеніꙗ (spine)
+Page list	Съписъ страниць
+Page marker	Знамѧ страницѧ
+Page break	Прѣломъ страницѧ
+Metadata	Съвѣдѣніꙗ
+Resources	Вещи
+Anchor	Котъва
+Footnote	Нижьнии приписъ
+Endnote	Коньчьнꙑи приписъ
+Caption	Подъписаніѥ
+Heading	Надъписаніѥ
+Styles	Оутвари
+Theme	Одежда
+Proofing	Испꙑтаніѥ ѩзꙑка
+Spelling	Правописаніѥ
+Grammar	Граматикіꙗ
+Dictionary	Словьникъ
+Suggestion	Съвѣтъ
+Validation	Испꙑтаніѥ кънигъ
+Findings	Обрѣтеніꙗ
+Problems	Недооумѣніꙗ
+Citations	Съвѣдѣтельства
+Bibliography	Съписъ кънигъ
+References	Записи источьникъ
+Locator	Мѣсто
+Citation style	Оутварь съвѣдѣтельствъ
+edition	изданіѥ
+Print profile	Оуставъ печатьлѣніꙗ
+Preflight	Послѣдьнии испꙑтъ
+Imposition	Раскладъ страниць
+Signature 16	Тетрадь 16
+Bleed	Излишькъ
+Crop marks	Знамена отърѣза
+Gutter	Съшивьнꙑи край
+Creep per sheet	Отъходъ на листъ
+Running header	Врьхъ страницѧ
+Duplex	На обою страноу
+Booklet	Кънижица
+Hyphenation	Прѣносъ словесъ
+Minimum widow lines	Наимьнѥ строкъ вьдовиць
+Minimum orphan lines	Наимьнѥ строкъ сиротъ
+PDF outline / bookmarks	Очрьтаніѥ PDF / закладъкꙑ
+Transliteration	Прѣписаніѥ инѣми писменꙑ
+Accessibility	Достѫпьность
+Image without alternative text	Образъ безъ писаніꙗ въ ѥго мѣсто
+Text with too little contrast	Писаніѥ съ малꙑмь различіѥмь
+Language	Ѩзꙑкъ
+Open	Отврѣсти
+Save	Съхранити
+Save as	Съхранити ꙗко
+Close	Затворити
+Cancel	Оставити
+Apply	Съврьшити
+OK	Добрѣ
+Yes	Ей
+No	Ни
+Insert	Въложити
+Delete	Изгладити
+Remove	Отъѩти
+Replace	Прѣмѣнити
+Edit	Правити
+Add	Приложити
+Undo	Възвратити
+Redo	Пакꙑ сътворити
+Copy	Прѣписати
+Cut	Изрѣзати
+Paste	Прилѣпити
+Find	Обрѣсти
+Search	Искати
+Filter	Процѣдити
+Select	Избьрати
+Choose	Избьрати
+Show	Показати
+Hide	Съкрꙑти
+Move up	Прѣставити горѣ
+Move down	Прѣставити долоу
+Rename	Прѣименовати
+Discard	Отъврѣщи
+Restore	Въставити
+Reset	Въ начѧло
+Refresh	Обновити
+Update	Обновити
+Import	Вънести
+Export	Изнести
+Preview	Прѣдъзьрѣніѥ
+Print	Печатьлѣти
+Publish	Издати
+Run	Поустити
+Stop	Оуставити
+Continue	Продлъжити
+Retry	Пакꙑ искоусити
+Browse	Съглѧдати
+New	Новоѥ
+Duplicate	Оусоугоубити
+Merge	Съвъкоупити
+Undock	Отърѣшити
+Zoom	Приближеніѥ
+Settings	Оустроѥніѥ
+Preferences	Изволеніꙗ
+Options	Избори
+Default	Обꙑчьноѥ
+Custom	Своѥ
+Automatic	О себѣ
+None	Ничьтоже
+All	Вьсе
+Current	Нꙑнѣшьнеѥ
+Previous	Прѣждьнеѥ
+Next	Грѧдѫщеѥ
+First	Прьвоѥ
+Last	Послѣдьнеѥ
+File	Съвитъкъ
+Folder	Ковьчежьць
+Path	Пѫть
+Document	Грамота
+Book	Кънигꙑ
+Project	Дѣло
+Edition	Изданіѥ
+Chapter	Глава
+Section	Чѧсть
+Page	Страница
+Paragraph	Отъдѣлъ
+Sentence	Реченіѥ
+Word	Слово
+Character	Писмѧ
+Line	Строка
+Column	Стлъпъ
+Row	Рѧдъ
+Cell	Клѣтъка
+Table	Скрижаль
+List	Съписъ
+Image	Образъ
+Cover	Покровъ
+Link	Съвѫзъ
+Target	Мѣта
+Label	Назнаменаніѥ
+Note	Приписъ
+Marker	Знамѧ
+Selection	Избьраноѥ
+Caret	Писало
+Range	Прѣдѣлъ
+Block	Съставъ
+Element	Стоухіꙗ
+Attribute	Прилогъ
+Property	Своистьво
+Value	Цѣна
+Class	Разрѧдъ
+Tag	Знаменіѥ
+Selector	Избиратель
+Style sheet	Листъ оутвари
+Source	Источьникъ
+Text	Писаніѥ
+Font	Начрьтаніѥ
+Size	Мѣра
+Spacing	Отъстоꙗніѥ
+Margin	Край
+Indent	Отъстѫпъ
+Alignment	Оуравьненіѥ
+Colour	Шаръ
+Border	Ограда
+Layout	Расположеніѥ
+Panel	Дъска
+Tab	Двьрьца
+Window	Окъно
+Dialog	Бесѣда
+Ribbon	Поѩсъ
+Toolbar	Рѧдъ орѫдіи
+Status bar	Строка състоꙗніꙗ
+Button	Пѫгъвица
+Field	Поле
+Shortcut	Кратъкꙑи пѫть
+Command	Повелѣніѥ
+View	Видъ
+Theme	Одежда
+Light	Свѣтьло
+Dark	Тьмьно
+High contrast	Великоѥ различіѥ
+Error	Погрѣшеніѥ
+Warning	Прѣдъвѣщаніѥ
+Message	Вѣсть
+Valid	Право
+Invalid	Неправо
+Unsaved	Несъхранено
+Saved	Съхранено
+Applied	Съврьшено
+Pending	Чаѥмо
+Missing	Нѣстъ
+Empty	Поусто
+Unknown	Невѣдомо
+Available	Достѫпьно
+Unavailable	Недостѫпьно
+Read only	Тъкъмо чьтеніѥ
+Printer	Печатьникъ
+Paper	Хартіꙗ
+Sheet	Листъ
+Header	Врьхъ страницѧ
+Footer	Подъножіѥ
+Outline	Очрьтаніѥ
+Profile	Оуставъ
+Reader	Чьтьць
+Editor	Исправитель
+Author	Съписатель
+Title	Титьлъ
+Publisher	Издатель
+Year	Лѣто
+Language	Ѩзꙑкъ
+Library	Кънижьница
+Collection	Събьраніѥ
+Record	Запись
+Item	Оудъ
+Identifier	Познавьникъ
+API key	Ключь API
+Account	Личьнаꙗ запись
+Password	Таиноѥ слово
+Rule	Правило
+Pattern	Образьць
+Regular expression	Правильноѥ изреченіѥ
+Match	Съвъпаденіѥ
+Replacement	Прѣмѣна
+History	Дѣꙗніꙗ
+Version	Изводъ
+Backup	Запасьнꙑи прѣписъ
+Report	Повѣданіѥ
+Result	Плодъ
+Quotation marks	Знамена рѣчи
+Dash	Чрьта
+Superscript	Горьнеѥ писмѧ
+Subscript	Дольнеѥ писмѧ
+Bold	Тлъсто
+Italic	Косо
+Underline	Подъчрьтати
+! Commands	infinitive: Отврѣсти, Съхранити. A ribbon caption that is a noun in English is a noun
+! Address	a sentence that tells the reader what to do has the imperative of the second person singular: избери, отврьзи, съхрани, съврьши, въложи, прѣдъзьри, поусти, обрѧщи, прѣпиши, пріими, отъими
+! Letters	оу (never ѹ or у), ꙑ (never ы), ꙗ (never я), ѥ at the beginning of a word and after a vowel, е after a consonant, ѩ and ѭ after a vowel, щ and жд, ѧ and ѫ, і only before a vowel (пріѩти, измѣненіѥ, хартіꙗ), otherwise и. No accents, no titla, no ѡ, ѳ, ѯ
+! Jers	written in every etymological place: съвитъкъ, грамотъ, вьсе, вѣсть. Syllabic r and l: врьхъ, прьвъ, стлъпъ, плънъ
+! Long adjectives	uncontracted: -ꙑи, -аѥго, -оуѥмоу, -ꙑимь, -ѣѥмь; f. -аꙗ, -ꙑѩ, -ѣи, -ѫѭ (acc. and instr.); pl. m. -ии, f. -ꙑѩ, n. -аꙗ, gen. -ꙑихъ
+! Feminine nouns in -ца	страница, gen. страницѧ, dat. and loc. страници, acc. страницѫ, nom. and acc. pl. страницѧ, gen. pl. страниць, loc. pl. страницахъ; so двьрьца, пѫгъвица
+! Declension of terms	кънигꙑ is a plural: gen. кънигъ, loc. кънигахъ. съвитъкъ: loc. съвитъцѣ, pl. съвитъци, gen. pl. съвитъкъ, acc. pl. съвитъкꙑ. прилогъ: pl. прилози. вещь: gen. вещи, pl. вещи, gen. pl. вещіи. слово: gen. словесе, pl. словеса, gen. pl. словесъ. писмѧ: gen. писмене, pl. писмена. степень: gen. степене, pl. степене, gen. pl. степенъ. стоухіꙗ: gen. стоухіѩ, acc. стоухіѭ, pl. стоухіѩ, gen. pl. стоухіи
+! Names of views	Знаменіꙗ (Code), Зракъ (Design) and Обоѥ (Split) have a capital in a sentence: въ Знаменіихъ, въ Зрацѣ, въ Обоѥмь. In small letters знаменіꙗ means markup, знаменіѥ one tag
+! Original and Revision	small letters in a sentence: прьвообразъ, gen. прьвообраза; исправленоѥ, gen. исправленаѥго, dat. исправленоуѥмоу, loc. исправленѣѥмь
+! Quotation marks	«…». Colon, comma and semicolon without a space before them; ellipsis …
+! Number	the noun in the plural before the number, with a colon: Измѣненіꙗ: {0}. Грамотꙑ: {1}
+! Foreign words	EPUB, HTML, CSS, PDF, ID, XML stay in Latin letters without an ending and stand after a Slavonic noun: съвитъкъ EPUB, стоухіꙗ XHTML
+! What happened	passive participle with бꙑстъ or бꙑшѧ, or the aorist: Правило бꙑстъ приложено. Failure: не бꙑстъ, не може
+! One step that Undo reverses	ѥдинѣмь дѣꙗніѥмь; «Възвратити» възвращаѥтъ ѥ
+! The Original is never changed	Прьвообразъ николиже не измѣнꙗѥтъ сѧ
+! On / Off	Дѣѥтъ / Почиваѥтъ; turn on: поустити; turn off: оуставити
+! document of the book, content document	грамота съдрьжаніꙗ, pl. грамотꙑ съдрьжаніꙗ
+! content	съдрьжаніѥ
+! markup	знаменіꙗ
+! declaration, declared	изꙗвленіѥ, изꙗвлено
+! proposal, proposed	прѣдъложеніѥ, прѣдъложено
+! stage / plan / automation	степень / чинъ / самодѣиствіѥ
+! formatting	оукрашеніѥ
+! structure	строѥніѥ
+! typography	писменьство
+! boundary	межда
+! reference (in the text or the code)	оуказаніѥ
+! review	расмотреніѥ; расмотрити
+! status	състоꙗніѥ
+! tool	орѫдіѥ
+! letter / digit / number	боукꙑ (gen. боукъве) / чисмѧ / число
+! hyphen	чрьтица
+! clipboard	мошьна
+! browser	съглѧдатель
+! disk	хранилище
+! archive (zip)	ковьчегъ
+! network	мрѣжа
+! pixel	точька
+! click / press / drag	прикосни сѧ (dat.) / притисни / влѣци
+! kind, type	родъ
+! position	мѣсто
+! destination	мѣта
+! scope	область
+! wrap in an element / unwrap	обвити / развити
+! inline / block element	строчьнаꙗ стоухіꙗ / съставьнаꙗ стоухіꙗ
+! fragment	оукроухъ
+! syntax	съчиненіѥ
+! encoding	чинъ писменъ
+! punctuation	прѣпинаніѥ
+! group	съборъ
+! gallery	събьраніѥ
+! extension of a file name	коньць имене
+! comment	тлъкованіѥ
+! error text of the system	съставъ повѣдаѥтъ is wrong, write: повѣдано отъ сѫщаѥго строꙗ: {0}

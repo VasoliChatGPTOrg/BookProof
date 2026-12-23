@@ -1,0 +1,300 @@
+3001	Projekt zawiera powtórzony wpis archiwum: {0}
+3002	Projekt zawiera niekanoniczną ścieżkę archiwum: {0}
+3003	Projekt przekracza limit rozmiaru po dekompresji.
+3004	Manifest projektu zawiera powtórzone pole: {0}
+3005	Manifest projektu jest niezgodny lub uszkodzony w miejscu {0}. Projektu nie otwarto ani nie zmieniono.
+3006	Mapowanie stron projektu zawiera pustą kotwicę kalibracji. Projektu nie otwarto ani nie zmieniono.
+3007	Brakuje stanu recenzji projektu lub jest on nieprawidłowy (Options, Profile, Mapping lub Reviewed). Projektu nie otwarto ani nie zmieniono.
+3008	Profil walidacji projektu jest nieprawidłowy: {0} Projektu nie otwarto ani nie zmieniono.
+3009	Brakuje wersji projektu lub jest ona nieprawidłowa. BookProof obsługuje projekty w wersjach 1 i 2.
+3010	Wersja projektu {0} nie jest obsługiwana. Ten program BookProof obsługuje wersje 1 i 2. Otwórz projekt w zgodnej wersji BookProof; plik i bieżący obszar roboczy pozostają bez zmian.
+3011	Kod źródłowy zmienił się po wyświetleniu podglądu. Otwórz nowy podgląd przed zastosowaniem zmian.
+3012	Oryginał jest tylko do odczytu.
+3013	Manifest projektu musi być obiektem JSON.
+3014	Wersja poprawiona zmieniła się podczas stosowania szkiców; ponów próbę z bieżącą książką.
+3015	Wersja poprawiona musi być plikiem EPUB.
+3016	Sesja zmieniła się podczas przywracania historii. Bieżąca praca została zachowana.
+3017	Nieobsługiwane ustawienia dokowania; przywrócono bezpieczne ustawienia domyślne narzędzi. Zapisz kopię zgodności.
+3018	Nieobsługiwany zapisany układ obszaru roboczego; przywrócono dla niego bezpieczne ustawienia domyślne.
+3019	Nieobsługiwana wersja ustawień obszaru roboczego; przywrócono widoki domyślne.
+3020	Nie udało się w pełni przywrócić ustawień obszaru roboczego. Zapisz kopię zgodności pod inną nazwą pliku; oryginalny projekt musi pozostać bez zmian.
+3021	Włącz autokorektę wpisywanych wyrazów
+3022	Poprawiaj także przed wpisanym znakiem interpunkcyjnym
+3023	Wpisz po jednej regule w wierszu: język, wyraz źródłowy i zamiennik rozdzielone tabulatorami.
+3024	Te ustawienia dotyczą tego projektu i jego własnej listy zamienników.
+3025	Zachowuj wielkość liter przy dopasowywaniu wyrazu
+3026	Wbudowana diagnostyka OCR
+3027	Dostawca gramatyki jest niedostępny dla: {0}.
+3028	Przejrzyj każdą sugestię w kontekście, zanim zmienisz nieznane nazwy lub terminy.
+3029	Nie znaleziono wyrazów z mieszanymi alfabetami.
+3030	W tym zakresie nie znaleziono możliwych błędów OCR.
+3031	Nie ma zapisanych ani tymczasowych pominięć korekty.
+3032	{0} · {1} · {2} · {3}
+3033	Przejrzyj te możliwe błędy OCR w kontekście źródła.
+3034	Aby sprawdzać błędy OCR, włącz dostawcę OCR w opcjach korekty.
+3035	Możliwy podział wiersza z OCR
+3036	Możliwy podobny znak z innego alfabetu
+3037	Możliwy powtórzony tekst
+3038	Sprawdzenia wykonywane podczas korekty
+3039	Domyślny zakres sprawdzania
+3040	Ten słownik zawiera już ten termin dla wybranego języka.
+3041	Hasła do wyeksportowania: {0}.
+3042	Ten słownik nie ma haseł do wyeksportowania.
+3043	Duplikaty w pliku: {0}. Istniejące hasła: {1}. Nowe hasła: {2}.
+3044	Język {0} · {1} · hasła: {2}
+3045	Nowe hasło
+3046	Usuń hasło
+3047	Zakres słownika
+3048	Termin
+3049	Zapisz hasło
+3050	Wybierz pominięcie, aby znaleźć jego źródło lub je usunąć.
+3051	{0} · Hasła projektu: {1} · Hasła osobiste: {2}
+3052	Wybierz tagi języków, które ma obejmować automatyczna korekta w tym projekcie.
+3053	Ligatury prezentacyjne
+3054	Dostawca OCR
+3055	Pisownia i gramatyka są pomijane, gdy ich dostawcy są niedostępni.
+3056	Słowniki dostawcy są tylko do odczytu.
+3057	Wyłączone
+3058	{0} · {1}\n{2} → {3}
+3059	Wszystkie języki
+3060	Wybierz, które reguły diagnostyczne działają w tym projekcie dla wszystkich języków, a które dla konkretnego języka.
+3061	Możliwe błędy: {0}.
+3062	Sprawdzanie wybranego zakresu
+3063	Te preferencje są zapisywane w projekcie.
+3064	Usuń wszystkie pominięcia
+3065	Usuń wybrane pominięcie
+3066	Możliwe powtórzone fragmenty ({0})
+3067	Odrzuć uwagę
+3068	{0} · Pierwsza pozycja {1} · Pozycja powtórzenia {2}
+3069	Przejdź do pierwszego wystąpienia
+3070	Przejdź do powtórzonego fragmentu
+3071	Nie ma więcej uwag o powtórzeniach
+3072	Opcje autokorekty
+3073	Listy zamienników autokorekty
+3074	Sprawdź
+3075	Oczyść ligatury w zakresie
+3076	Gramatyka
+3077	Zarządzaj słownikami
+3078	Zarządzaj listą pominięć
+3079	Zarządzaj językami
+3080	Mieszane alfabety
+3081	Kontrola OCR
+3082	Błędy OCR
+3083	Słownik osobisty
+3084	Słownik projektu
+3085	Opcje korekty
+3086	Reguły korekty
+3087	Powtórzony tekst
+3088	Zamień wszystkie pasujące uwagi
+3089	Pisownia
+3090	{0} · Alfabety {1} · Sugestia {2} · Pozycja w źródle {3}
+3091	Brak pewnego zamiennika
+3092	Brak słownika pisowni dla: {0}. Umieść plik .bookproofdict dla tego języka w {1}.
+3093	Słowniki
+3094	Typografia
+3095	Filtruj uwagi
+3096	Pokazuje tylko uwagi, których tekst, uzasadnienie, plik lub sugestia zawiera ten tekst; polecenia poprzedniej i następnej uwagi działają na przefiltrowanej liście.
+3097	Ta uwaga nie ma automatycznego zamiennika.
+3098	{0} ({1})
+3099	{0} · znak {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Język {2}\n{3}\nSugestia: {4}
+3103	wiersz {0}, kolumna {1}
+3104	{0} · korekta jednej książki według słowników i reguł; nie jest potrzebna książka porównawcza.
+3105	Użyj polecenia „Sprawdź”, aby wypełnić listę problemów korekty bieżącej wersji poprawionej.
+3106	Zaakceptowane
+3107	Pominięte
+3108	Sugestie
+3109	Wybierz zamiennik dla wybranej uwagi i dla uwag, które do niej pasują.
+3110	Nie wybrano sugestii korekty
+3111	Panel problemów korekty
+3112	Nierozwiązane
+3113	Słownik osobisty zmienił się. Otwórz go ponownie przed zapisaniem zmian.
+3114	Problemy
+3115	Zastosowane zamiany korekty: {0}.
+3116	Zaakceptuj wszystkie sugestie z listy
+3117	Zamień według sugestii korekty
+3118	Kontekst źródłowy
+3119	Zaznaczony tekst
+3120	Importowana lista zamienników musi mieć kodowanie UTF-8.
+3121	Usunąć wszystkie pominięcia korekty z listy?
+3122	Usunąć to pominięcie korekty? {0}
+3123	Nie udało się znaleźć bieżącego miejsca źródłowego tego pominięcia.
+3124	Wyeksportowano słownik do {0}.
+3125	Zaimportowane hasła słownika: {0}.
+3126	Dodano termin do słownika.
+3127	Usunięte uwagi mogą pojawić się ponownie przy następnym sprawdzaniu.
+3128	{0} · {1} · {2} · {3}
+3129	Sesja · {0} · {1} w miejscu {2}
+3130	Popraw wpisany wyraz
+3131	Wybierz plik docelowy z rozszerzeniem .bookproofdict.
+3132	Zgodność podmiotu z orzeczeniem w „{0}”. Sugerowany czasownik: „{1}”.
+3133	Wybierz obsługiwany plik słownika BookProof.
+3134	Wybierz plik docelowy słownika inny niż projekt i jego pliki wejściowe.
+3135	Plik słownika jest pusty lub przekracza limit rozmiaru.
+3136	{0} → {1}
+3137	Zaznacz jeden termin w obrębie jednego języka.
+3138	„{0}” nie występuje w zainstalowanym słowniku pisowni.
+3139	Podwójna spacja
+3140	{0}: „{1}” → „{2}”
+3141	Brak twardej spacji przed znakiem interpunkcyjnym
+3142	Spacja przed znakiem interpunkcyjnym
+3143	Do tego filtra nie pasują żadne uwagi korekty.
+3144	Pominięto to wystąpienie w tej sesji.
+3145	Pominąć pasujące uwagi dla „{0}” w języku {1} w zakresie {2}?
+3146	Zapisano regułę pominięcia w tym projekcie.
+3147	Sprawdzanie na bieżąco zmienionego kodu źródłowego
+3148	Wyklucz ten zakres ze sprawdzania
+3149	Ten zakres jest wykluczony z korekty w tym projekcie.
+3150	Ten zakres znów podlega dziedziczonej korekcie.
+3151	Przywróć dziedziczoną korektę
+3152	Wyklucz zaznaczenie z korekty
+3153	Sprawdzanie na bieżąco jest wstrzymane, bo szkic jest nieprawidłowy.
+3154	Oczekiwanie na prawidłowy tekst wersji poprawionej do sprawdzenia.
+3155	Tę uwagę już zaakceptowano lub pominięto.
+3156	Oryginał i PDF są tylko do odczytu. Przejdź do uwagi w wersji poprawionej, aby ją poprawić lub pominąć.
+3157	Pomiń wszystkie
+3158	Pomiń raz
+3159	Najpierw wybierz uwagę korekty.
+3160	Na bieżąco
+3161	Poprzedni problem
+3162	Następny problem
+3163	Kontrola typografii
+3164	Przechodź między problemami korekty
+3165	Spis treści
+3166	Okładka
+3167	Autor
+3168	Szkice
+3169	Identyfikator
+3170	Wersja poprawiona
+3171	Tytuł
+3172	nieprawidłowe szkice: {0}; popraw je lub porzuć
+3173	wymieniony w dokumencie nawigacji
+3174	brak
+3175	zastosowano wszystkie zmiany
+3176	zmienione szkice: {0}; eksport je zastosuje
+3177	wyniki dotyczą zatwierdzonej wersji poprawionej, a nie zmienionych szkiców: {0}
+3178	błędy blokujące eksport: {0}
+3179	aktualne, bez błędów i ostrzeżeń
+3180	błędy: {0}; profil zezwala na eksport
+3181	niepowodzenie: {0}
+3182	jeszcze nie uruchomiono
+3183	nieaktualne; uruchom ponownie
+3184	aktualne, ostrzeżenia: {0}
+3185	Uwaga
+3186	Blokuje eksport
+3187	Gotowe
+3188	Eksport jest możliwy. Pozycje wymagające uwagi: {0}.
+3189	Eksport jest zablokowany. Pozycje blokujące: {0}.
+3190	Kontrole publikacji
+3191	Gotowość do publikacji
+3192	Co wersja poprawiona już ma i czego jeszcze wymaga jej eksport. Pozycje blokujące uniemożliwiają eksport EPUB; pozostałe warto sprawdzić przed publikacją. Niczego się tu nie zmienia.
+3193	Publikacja jest gotowa do eksportu.
+3194	{0} · {1}: {2}
+3195	Rozwiąż wybrane
+3196	Panel publikacji
+3197	{0} · {1} · rozdziały: {2}. Według zatwierdzonej wersji poprawionej; oczekujące szkice: {3}. {4}
+3198	Gotowość do publikacji: {0}
+3199	Publikacja
+3200	Publikowanie
+3201	Inspekcja wstępna
+3202	EPUBCheck
+3203	Druk / PDF
+3204	Eksport
+3205	Kolor
+3206	Niebieski
+3207	Zielony
+3208	Różowy
+3209	Żółty
+3210	Tekst z adnotacją: „{0}”
+3211	Notatka
+3212	Nazwa zakładki
+3213	Opuść czysty ekran
+3214	Narzędzia czytania
+3215	Przejdź do strony źródłowej
+3216	Podaj kolor jako #RRGGBB i grubość od {0} do {1}.
+3217	Nie udało się zapisać koloru i grubości.
+3218	Bursztynowy
+3219	Niebieski
+3220	Kolor jako #RRGGBB
+3221	Zielony
+3222	Czerwony
+3223	Narzędzie
+3224	Pismo odręczne ({0})
+3225	Marker
+3226	obraz
+3227	Otwarto pismo odręczne na „{0}”.
+3228	Pióro
+3229	Ołówek
+3230	Usunięto pismo odręczne z „{0}”; polecenie „Cofnij” je przywróci.
+3231	Tekst pod pismem odręcznym
+3232	Ustawienia pióra i markera
+3233	Grubość linii
+3234	Zmień nazwę zakładki
+3235	Zakładka zachowuje swoje miejsce w {0}. Pusta nazwa przywraca tekst z zakładki.
+3236	Dodaj notatkę
+3237	Pismo odręczne
+3238	Etykieta strony
+3239	Strony źródłowe
+3240	Książka nie ma listy stron; strony pochodzą z jej znaczników stron.
+3241	Strony pochodzą z listy stron książki.
+3242	Pozycje listy stron, które donikąd nie prowadzą i zostały pominięte: {0}.
+3243	Filtruj zakładki
+3244	Zakładki
+3245	Dodano adnotację do „{0}”; książka pozostaje bez zmian.
+3246	Tekst z adnotacją występuje kilka razy; zaznaczono najbliższe wystąpienie.
+3247	Zaktualizowano adnotację do „{0}”.
+3248	Szukaj w adnotacjach
+3249	Otwarto adnotację do „{0}”.
+3250	Usunięto adnotację do „{0}”.
+3251	Tekstu z adnotacją „{0}” nie ma już w {1}.
+3252	Dodano zakładkę: {0}
+3253	kilka dopasowań
+3254	Do „{0}” pasuje kilka miejsc w {1}; zaznaczono najbliższe, a zakładka pozostaje bez zmian.
+3255	{0}, z: {1}
+3256	{0} – {1} · {2}
+3257	{0} – {1}
+3258	brak tekstu
+3259	przeniesiona
+3260	Usunięto zakładkę: {0}
+3261	Zmieniono nazwę zakładki: {0}
+3262	Tekstu zakładki „{0}” nie ma już w {1}.
+3263	{0}%
+3264	Postęp czytania: {0}% książki · {1}
+3265	Postęp czytania: otwórz dokument z kolejności czytania
+3266	Dodaj zakładkę
+3267	Adnotacje
+3268	Edytuj adnotację
+3269	Przejdź do adnotacji
+3270	Przejdź do zakładki
+3271	Usuń adnotację
+3272	Usuń zakładkę
+3273	Pokaż adnotacje
+3274	Obszar roboczy jest znów widoczny.
+3275	Czysty ekran: przesuń wskaźnik do górnej krawędzi, aby pokazać wstążkę; Escape przywraca obszar roboczy.
+3276	Notatki na obu marginesach
+3277	Notatki na lewym marginesie
+3278	Bez marginesu notatek
+3279	Notatki na prawym marginesie
+3280	Marginesy notatek
+3281	Szerokość marginesu notatek
+3282	Kolumny
+3283	Automatyczne kolumny
+3284	Kolumny: {0}
+3285	Jedna kolumna
+3286	Dziel kolumny na stronach źródłowych
+3287	Najpierw wybierz kilka kolumn lub kolumny automatyczne.
+3288	Wstecz w spisie treści
+3289	Dalej w spisie treści
+3290	Wymaż pociągnięcia
+3291	Rysuj markerem
+3292	Rysuj piórem
+3293	Rysuj ołówkiem
+3294	Następna strona źródłowa
+3295	Poprzednia strona źródłowa
+3296	Początek książki
+3297	Koniec książki
+3298	Następny rozdział
+3299	Następny nagłówek
+3300	Następny ekran

@@ -1,0 +1,300 @@
+601	Vain luku · Virheellinen lähdekoodi
+602	{0} – tässä kirjassa
+603	{0} – yleinen CSS-perhe
+604	{0} – ei asennettu
+605	Vain aktiivinen kirjalähde. Näkymän pikselit ohjaavat lukunäkymän mittoja, eivät painettuja sivunumeroita tai vietävää CSS:ää.
+606	Käytä näkymää
+607	Kirjan fontti
+608	EPUB:n typografia
+609	Alamarginaali
+610	Keskitä
+611	Koodi Taiton yläpuolella
+612	Koodi- ja Jaettu-asetukset
+613	Koodi Taiton vieressä
+614	Koodin fonttikoko
+615	Koodin fonttikoko · aktiivinen resurssi
+616	Koodin koko (%) · kerrotaan asiakirjan zoomauksella
+617	Koodin koko prosentteina
+618	CSS-väri (#RRGGBB)
+619	Asiakirjanäkymän asetukset
+620	Kukin marginaali saa olla enintään 30 % paperin vastaavasta mitasta.
+621	Käytä XML/CSS-laskostusta
+622	Noudata kirjan CSS:ää
+623	Fontti
+624	Korosta vastaavat XML-tagit / CSS-sulkeet
+625	Sisennyksen sarakkeet · Tab / Vaihto+Tab muokkaa luonnosta
+626	Tasaa molemmat reunat
+627	Tasalevyinen
+628	Neutraali oikoluku
+629	Tämän resurssin valinnainen rivikartta. Siirry lähdekoodin riveillä napsauttamalla tai nuolinäppäimillä tekstiä muuttamatta.
+630	Paperin korkeus
+631	Paperin leveys
+632	Typografia
+633	Lukufontti
+634	Lukumarginaalit
+635	Tasalevyinen
+636	Lukija valitsee tekstin koon, välistyksen ja leveyden muuttamatta kirjasta tavuakaan.
+637	1 Alaviite ladotaan leipätekstiä pienemmällä.
+638	Toinen kappale näyttää kappaleiden välin ja sen, miten rivit katkeavat valitulla leveydellä ja tasauksella.
+639	Sivun mitta
+640	Päätteetön
+641	Seepia
+642	Päätteellinen
+643	Lukuasetukset
+644	Lukunäkymän zoomaus (%)
+645	Rivitä paperi ruudun leveyteen
+646	Uudelleenrivitys sovittaa tekstin ruutuun. Kiinteä paperin leveys sallii vaakasuuntaisen vierityksen. Koodilla ja PDF:llä on omat asettelunsa.
+647	Palauta paperi ja zoomaus
+648	Lukutyyli
+649	Päätteetön
+650	Päätteellinen
+651	Näytä sisennysviivat
+652	Näytä lähdekoodin yleiskuva
+653	Näytä lähdekoodin yleiskuva (rivikartta)
+654	Jaettu asettelu
+655	Jaettu asettelu · aktiivinen kirjalähde
+656	Ylämarginaali
+657	Tekstin enimmäisleveys (px)
+658	Käytä samaa fonttia, zoomausta ja palstan leveyttä molemmissa Taitto-ruuduissa. Pisteviivat marginaalissa merkitsevät sisältöä, jolla ei ole vastinetta. Tyhjä tila kohdistaa seuraavan luotettavan vastineen. Kirjan tyylit ja PDF säilyttävät omat asetuksensa.
+659	Fonttikoko (pt)
+660	Yhtenäisen typografian asetukset
+661	Yksiköt
+662	Sisennä välilyönneillä
+663	Näkymän pikselit
+664	Näkymäasetus: {0}
+665	Rivitä lähdekoodi
+666	Zoomaus
+667	Valinnan on pysyttävä yhdessä XHTML-resurssissa.
+668	Piirtäminen on käytössä: piirrä mihin tahansa sivulla Taitossa. Kun valitset työkalun uudelleen, voit taas valita tekstiä.
+669	Pyyhekumi on käytössä: pyyhi kokonaisia viivoja napsauttamalla niitä Taitossa tai vetämällä niiden yli. Lopeta valitsemalla pyyhekumi uudelleen.
+670	Piirtäminen ei ole käytössä; osoitin valitsee tekstiä.
+671	Tässä ei ole pyyhittävää musteviivaa.
+672	Musteviiva lisättiin; kirja ei muuttunut.
+673	Musteviiva pyyhittiin.
+674	Sulje toinen näkymä
+675	Toinen näkymä on suljettu.
+676	{0} näkyy saman luonnoksen toisessa näkymässä.
+677	Mitään asiakirjaa ei ole jaettu.
+678	Toinen näkymä
+679	Koodi
+680	Taitto
+681	Toinen näkymä: {0}
+682	Toinen näkymä: {0} {1}, sama luonnos
+683	Valitse jaettavaksi avoin kirjan asiakirja.
+684	Ladataan esikatselua…
+685	Esikatselu: {0}
+686	Valittu muutos löytyi · vain aktiivinen ruutu
+687	Valittu muutos löytyi · lukittu ryhmä
+688	Revision luonnokset säilytettiin; ota ne käyttöön tai hylkää ne ennen siirtymistä vahvistettuihin muutoksiin
+689	{0}: ei näkyvää tekstiankkuria
+690	PDF: tälle muutokselle ei löytynyt sivuankkuria
+691	{0}: valinta jatkuu tämän lähdealueen ulkopuolelle
+692	Kopioi valittu teksti
+693	Asiakirja muuttui toisessa näkymässä; avaa kappale uudelleen ennen muokkaamista.
+694	{0} · Esikatselu näyttää viimeisimmän kelvollisen XHTML:n. Korjaa lähdekoodin virheet, niin voit jatkaa muokkausta Taitossa.
+695	Alkuperäinen, vain luku · {0}. Valitse teksti ja kopioi se: {1} tai pikavalikko. Kirjan sisältöä ei voi muokata tässä.
+696	Valitse kappale
+697	Aktiivinen asiakirja.
+698	{0} · {1}
+699	Sulje {0}
+700	Sulje asiakirja
+701	Sulje {0}, asiakirja {1}
+702	Asiakirjan sulkeminen peruutettiin.
+703	Asiakirjan sulkeminen epäonnistui: {0}
+704	Sulje muut
+705	Suljettiin {0} · EPUB-resurssi säilyy
+706	Irrota
+707	Virheellinen käyttöön ottamaton luonnos. Korjaa lähdekoodi ennen käyttöönottoa, tallennusta tai vientiä.
+708	Suurenna editori
+709	Siirrä välilehti vasemmalle
+710	Siirrä välilehti oikealle
+711	{0} siirrettiin välilehden paikkaan {1} · luonnokset säilyivät
+712	Kiinnitetty.
+713	Vain luku. Valitse ja kopioi tekstiä.
+714	Näytä resursseissa
+715	Jaa alas
+716	Jaa oikealle
+717	{0} kiinnitettiin välilehtien alkuun
+718	{0} ei ole enää kiinnitettynä
+719	Asiakirja muuttui, kun sulkemiskysymys oli avoinna. Sulkeminen peruutettiin.
+720	Projektia ei tallennettu kokonaan. Asiakirja jää auki.
+721	Käyttöön ottamaton luonnos. Käytä päivittää kirjan; Tallenna tallentaa myös projektin.
+722	Poista välilehden kiinnitys
+723	Odota, että nykyinen asiakirja- tai tiedostotoiminto valmistuu.
+724	Muokattavissa. Ei käyttöön ottamatonta luonnosta.
+725	Taitto näyttää viimeisimmän kelvollisen XHTML:n · virheellinen koodi: {0}
+726	Virheellinen luonnos säilytetään. Taitto ei voi korvata sitä; korjaa Koodi tai hylkää luonnos.
+727	Päivitetään Taiton esikatselua…
+728	 · HTML-lisäasiakirja · lukemisjärjestyksen ulkopuolella
+729	 · Luvun raja
+730	Valitse asiakirja
+731	NYKYINEN EPUB
+732	Nykyinen EPUB
+733	Ei avointa asiakirjaa. Valitse resurssi Kirja-paneelista.
+734	Ei ladattu: {0}
+735	Avaa {0}
+736	ALKUPERÄINEN EPUB
+737	ALKUPERÄINEN OCR
+738	alkuperäinen
+739	Resurssin raja, {0}: {1}
+740	revisio
+741	 · Lähdeasiakirja
+742	Aktiivinen näkymä.
+743	 (aktiivinen)
+744	Näytä nykyinen resurssi lähdekoodina.
+745	Esikatsele kirja tuetulla typografialla ja väreillä. Koko XHTML ja CSS näkyvät Koodi- tai Jaettu-näkymässä. Kirjan skriptejä ei suoriteta Taitossa.
+746	 Valitse ensin HTML-resurssi.
+747	Näytä nykyisen HTML:n Koodi ja Taitto linkitettyinä.
+748	{0}-näkymä{1}
+749	{0}{1} Näkymän vaihto säilyttää luonnokset.{2}
+750	{0}: HTML-lähdekoodi ei ole käytettävissä ({1})
+751	{0}: lähin vastaava tekstiraja
+752	{0}: virheellinen Koodin luonnos säilytettiin
+753	Lohkojen rajat näkyvät Taitto- ja Jaettu-näkymässä.
+754	Sulje nykyinen asiakirjavälilehti
+755	Koodi- ja Jaettu-näkymien asetukset päivitettiin
+756	Koodinäkymä: HTML XML CSS
+757	Vertailu lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry muokkaukseen.
+758	Jatkuva asettelu
+759	Nykyinen HTML-tiedosto
+760	Taittonäkymä · XHTML-esikatselu
+761	Suora muotoilu näkyy Taitto- ja Jaettu-näkymässä.
+762	Asiakirjan paperi ja zoomaus palautettiin
+763	Asiakirjanäkymän asetukset päivitettiin · EPUB:n sisältö ei muuttunut
+764	Koko EPUB:n näkymä
+765	Muotoilumerkit
+766	Muotoilumerkit piilotettiin; kirjan sisältö ei muuttunut.
+767	Muotoilumerkit näytetään; kirjan sisältö ei muuttunut.
+768	Siirrä nykyinen asiakirjavälilehti vasemmalle
+769	Siirrä nykyinen asiakirjavälilehti oikealle
+770	Välilehteä voi siirtää vain kiinnittämättömien paikkojen välillä.
+771	Seuraava asiakirjavälilehti
+772	OCR-eromerkit näyttävät vertailun; siirry Vertailuun.
+773	OCR-eromerkit näkyvät Taitto- ja Jaettu-näkymässä.
+774	Avaa toinen asiakirja, niin voit vaihtaa välilehteä.
+775	Piilota sivunvaihdot
+776	Sivunvaihdot suorina viivoina
+777	Sivunvaihdot siksakviivoina
+778	Sivut
+779	Sivut ovat käytettävissä Taitto- ja Jaettu-näkymässä. Koodissa lähdekoodin rivit jatkuvat yhtenäisinä.
+780	Kiinnitä välilehti
+781	Edellinen asiakirjavälilehti
+782	Palauta asiakirjan paperi ja zoomaus
+783	Valitse ensin kirjalähde.
+784	Valitse ensin kirjan tekstimuotoinen resurssi.
+785	Valitse EPUB-lähde, jonka editoria tai asiakirjan esitystapaa haluat muuttaa. PDF:llä on omat sivusäätimensä.
+786	Valitse ensin kirjan HTML- tai XHTML-asiakirja.
+787	Valitse ensin kirjan HTML- tai XHTML-lähde.
+788	Valitse suljettavaksi avoin kirjan asiakirja.
+789	Valitse siirrettäväksi avoin kirjan asiakirja.
+790	Automaattinen rivitys
+791	Jaettu näkymä: Koodi ja Taitto
+792	Viivain on käytettävissä Taitto- ja Jaettu-näkymässä.
+793	Näytä tai piilota asiakirjan viivain
+794	Käytä kirjalähteessä Taitto- tai Jaettu-näkymää.
+795	Tyhjämerkit
+796	Tyhjämerkit piilotettiin; kirjan sisältö ei muuttunut.
+797	Tyhjämerkit näytetään; kirjan sisältö ei muuttunut.
+798	Esikatselukirjan tiedot puuttuvat.
+799	──── {0} · Luvun raja ────
+800	{0} näkyy omassa ikkunassaan.
+801	{0} on taas asiakirjaruudussa.
+802	{0} näkyy omassa ikkunassaan. Telakoi takaisin palauttaa sen tähän.
+803	Mikään asiakirja ei ole omassa ikkunassaan.
+804	Telakoi takaisin
+805	Palauta asiakirja ruutuun vetämällä se asiakirjavälilehtien päälle
+806	Valitse irrotettavaksi avoin kirjan asiakirja.
+807	{0} · {1}{2} · sijainti valittu
+808	Tällä elementillä ei ole näkyvää lohkoa Taitossa. Tutki sen lähdekoodia Koodissa.
+809	Linkitä Koodin ja Taiton vieritys tai poista linkitys
+810	Koodin ja Taiton vieritys on linkitetty tässä lähteessä
+811	Koodi ja Taitto vierivät toisistaan riippumatta tässä lähteessä
+812	Koodin ja Taiton näkymät voi linkittää kirjalähteen Jaettu-näkymässä.
+813	Koodi
+814	Taitto
+815	Asiakirjaa ei ole valittu
+816	Jaettu
+817	Valitse kopioitava tai leikattava teksti Koodissa tai Taitossa.
+818	Leikkaa tekstiä avaamalla kappale muokattavaksi tai käyttämällä Koodia.
+819	Valittu teksti leikattiin leikepöydälle.
+820	Valittu teksti kopioitiin leikepöydälle.
+821	Leikepöytä
+822	Sisältö
+823	Aloitus
+824	Sivumerkki
+825	Liitä pelkkänä tekstinä
+826	Liitä määräten…
+827	Muotoilusivellin
+828	Pienennä sisennystä
+829	Suurenna sisennystä
+830	Ennen…
+831	Jälkeen…
+832	Kappaleväli
+833	Lohkon ominaisuudet
+834	Päivitä valinnasta
+835	Aktiivinen tyyli
+836	Tyylivalikoima
+837	Muokkaa
+838	Etsi esiintymät
+839	Määritykset
+840	Yhdistä samanlaiset
+841	Korvaa
+842	Poista tarpeettomat
+843	Tyylin käyttö
+844	Optimointi
+845	Kirjasto
+846	Kirjan teemavalikoima
+847	Käytä teemaa
+848	Teeman ominaisuudet
+849	Teeman määritykset
+850	Tuo teema
+851	Vie teema
+852	Lisää taulukko…
+853	Leikepöydältä
+854	Unicode…
+855	Symboli
+856	Lisää merkki
+857	Automaattinen numerointi
+858	Käytä PDF-sivua…
+859	Linkit
+860	Tyylitoiminnot
+861	Luokkaluettelo
+862	{0} on jo tässä kirjassa.
+863	Uuden asiakirjan tiedostopäätteen on oltava .xhtml.
+864	NCX:ssä on oltava navigointikartta, ennen kuin siitä voi linkittää lähdeluettelolukuun.
+865	Kannen on oltava tässä kirjassa oleva JPEG-, PNG-, GIF-, WebP- tai SVG-kuva.
+866	Anna uudelle asiakirjalle nimi.
+867	Anna tiedostonimi ilman kansioita. Käytä kirjaimia, numeroita, yhdysmerkkejä, alaviivoja ja pisteitä.
+868	Anna painetun sivun nimiö.
+869	Anna kohdalle nimiö.
+870	Valitse asiakirja tai tunnusosa, johon kohta linkittää.
+871	Säilytä tiedostopääte {0}, jotta tiedoston tyyppi ei muutu.
+872	Avaa EPUB-revisio, niin voit lisätä, nimetä uudelleen, poistaa tai järjestellä sen tiedostoja.
+873	Avaa EPUB-revisio, niin voit muokata sen paketin metatietoja.
+874	Sivuluettelon lisääminen edellyttää navigointiasiakirjaa ja kirjaa, jossa ei vielä ole sivutusta.
+875	Sivua {0} ei voi ottaa käyttöön: {1}
+876	Sivu {0} on luettelossa useammin kuin kerran.
+877	Tiedoston {1} kohde #{0} ei ole sivumerkki.
+878	{0} on useamman kuin yhden sivun kohde.
+879	Osanvaihto sijoitetaan body-osan ylimmän tason lohkojen väliin tai lohkon alkuun tai loppuun niin, että molemmin puolin on sisältöä.
+880	Vie kohdistin kappaleeseen, otsikkoon tai muuhun lohkoon tai valitse useita lohkoja, jotka haluat siirtää toiseen asiakirjaan.
+881	Kohta {0} ({1}): {2}
+882	Kohta on yli yhden tason syvemmällä kuin edellinen kohta.
+883	Tiedostossa {1} ei ole elementtiä, jonka tunnus on {0}.
+884	{0}: otsikolla ”{1}” ei ole tunnusta, johon linkittää
+885	{0} ei ole sisältöasiakirja.
+886	{0} ei ole lukemisjärjestyksessä, joten lukijat eivät päädy siihen lukiessaan.
+887	Asiakirjaa {0} ei voi siirtää pidemmälle lukemisjärjestyksessä.
+888	Asiakirjalla {0} on mediapeite, joka lukee sen sisällön ääneen, joten sisältöä ei voi siirtää asiakirjaan, jolla ei ole kyseistä mediapeitettä.
+889	Asiakirjassa {0} ei ole body-osaa, johon sisällön voisi sijoittaa.
+890	{0} ei ole lukemisjärjestyksessä.
+891	{0} on lukemisjärjestyksen ensimmäinen asiakirja.
+892	{0} on lukemisjärjestyksen viimeinen asiakirja.
+893	{0} ei käytä resurssia {1}, jota asiakirjan {2} sisältö tarvitsee näyttääkseen samalta ja toimiakseen samoin. Lisää se sinne ensin.
+894	Asiakirjaan {0} on jäätävä vähintään yksi lohko. Jos haluat siirtää kaikki, yhdistä asiakirjat.
+895	Etuliite {0} tarkoittaa muuta asiakirjassa {1}, joten tätä sisältöä ei voi siirtää sinne.
+896	{0} kuuluu EPUB-säiliöön, eikä sitä voi nimetä uudelleen tai poistaa.
+897	Tiedostoon {0} viitataan edelleen (viittauksia: {1}), esimerkiksi tiedostosta {2}. Muuta tai poista viittaukset ensin.
+898	Kirjan tiedostot muuttuivat ennen toiminnon suorittamista. Yritä uudelleen.
+899	{0} on navigointiasiakirja, jonka EPUB 3 -kirja tarvitsee.
+900	Navigointiasiakirjassa ei ole toc-tyyppistä nav-elementtiä, jossa olisi kohtien luettelo.

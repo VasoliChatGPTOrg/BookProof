@@ -1,0 +1,282 @@
+Original	Բնօրինակ
+Revision	Խմբագրություն
+Draft	Սևագիր
+Comparison	Համեմատություն
+Changes	Փոփոխություններ
+Correction	Ուղղում
+Reviewed	Վերանայված
+Synchronization	Համաժամեցում
+Code	Կոդ
+Design	Դիզայն
+Split	Բաժանված
+Workspace	Աշխատատարածք
+Panels	Վահանակներ
+Inspector	Զննիչ
+Recovery versions	Վերականգնման տարբերակներ
+Annotations	Ծանոթագրություններ
+Highlight	Գունանշում
+Bookmarks	Էջանիշեր
+Ink	Թանաք
+OCR	OCR
+Scan	Սկան
+Source coordinates	Աղբյուրի կոորդինատներ
+Rules	Կանոններ
+Dry run	Փորձարկում
+Accept	Ընդունել
+Reject	Մերժել
+Soft hyphen	Փափուկ գծիկ
+Contents	Բովանդակություն
+Index	Առարկայական ցանկ
+Manifest	Մանիֆեստ
+Reading order (spine)	Ընթերցման կարգ (spine)
+Page list	Էջացանկ
+Page marker	Էջի նշիչ
+Page break	Էջի ընդհատում
+Metadata	Մետատվյալներ
+Resources	Ռեսուրսներ
+Anchor	Խարիսխ
+Footnote	Տողատակ
+Endnote	Վերջնանշում
+Caption	Մակագրություն
+Heading	Խորագիր
+Styles	Ոճեր
+Theme	Թեմա
+Proofing	Սրբագրում
+Spelling	Ուղղագրություն
+Grammar	Քերականություն
+Dictionary	Բառարան
+Suggestion	Առաջարկ
+Validation	Վավերացում
+Findings	Դիտողություններ
+Problems	Խնդիրներ
+Citations	Մեջբերումներ
+Bibliography	Մատենագիտություն
+References	Գրականություն
+Locator	Տեղորոշիչ
+Citation style	Մեջբերման ոճ
+edition	հրատարակություն
+Print profile	Տպման պրոֆիլ
+Preflight	Նախատպական ստուգում
+Imposition	Էջերի դասավորում
+Signature 16	Տետր 16
+Bleed	Կտրվող եզր
+Crop marks	Կտրման նշաններ
+Gutter	Կազմման լուսանցք
+Creep per sheet	Շեղում՝ ըստ թերթի
+Running header	Կրկնվող էջագլուխ
+Duplex	Երկկողմ տպում
+Booklet	Գրքույկ
+Hyphenation	Տողադարձ
+Minimum widow lines	Նվազագույն տողեր էջասկզբում
+Minimum orphan lines	Նվազագույն տողեր էջավերջում
+PDF outline / bookmarks	PDF-ի ուրվագիծ / էջանիշեր
+Transliteration	Տառադարձում
+Accessibility	Մատչելիություն
+Image without alternative text	Պատկեր՝ առանց այլընտրանքային տեքստի
+Text with too little contrast	Չափազանց ցածր կոնտրաստով տեքստ
+Language	Լեզու
+Open	Բացել
+Save	Պահել
+Save as	Պահել որպես
+Close	Փակել
+Cancel	Չեղարկել
+Apply	Կիրառել
+OK	Լավ
+Yes	Այո
+No	Ոչ
+Insert	Զետեղել
+Delete	Ջնջել
+Remove	Հեռացնել
+Replace	Փոխարինել
+Edit	Խմբագրել
+Add	Ավելացնել
+Undo	Հետարկել
+Redo	Վերարկել
+Copy	Պատճենել
+Cut	Կտրել
+Paste	Տեղադրել
+Find	Գտնել
+Search	Որոնել
+Filter	Զտել
+Select	Ընտրել
+Choose	Ընտրել
+Show	Ցուցադրել
+Hide	Թաքցնել
+Move up	Տեղափոխել վերև
+Move down	Տեղափոխել ներքև
+Rename	Վերանվանել
+Discard	Դեն նետել
+Restore	Վերականգնել
+Reset	Վերակայել
+Refresh	Թարմացնել
+Update	Թարմացնել
+Import	Ներմուծել
+Export	Արտահանել
+Preview	Նախադիտում
+Print	Տպել
+Publish	Հրապարակել
+Run	Գործարկել
+Stop	Կանգնեցնել
+Continue	Շարունակել
+Retry	Կրկին փորձել
+Browse	Զննել
+New	Նոր
+Duplicate	Կրկնօրինակել
+Merge	Միավորել
+Undock	Առանձնացնել
+Zoom	Մասշտաբ
+Settings	Կարգավորումներ
+Preferences	Նախապատվություններ
+Options	Ընտրանքներ
+Default	Կանխադրված
+Custom	Հատուկ
+Automatic	Ավտոմատ
+None	Չկա
+All	Բոլորը
+Current	Ընթացիկ
+Previous	Նախորդ
+Next	Հաջորդ
+First	Առաջին
+Last	Վերջին
+File	Ֆայլ
+Folder	Պանակ
+Path	Ուղի
+Document	Փաստաթուղթ
+Book	Գիրք
+Project	Նախագիծ
+Edition	Հրատարակություն
+Chapter	Գլուխ
+Section	Բաժին
+Page	Էջ
+Paragraph	Պարբերություն
+Sentence	Նախադասություն
+Word	Բառ
+Character	Նիշ
+Line	Տող
+Column	Սյունակ
+Row	Տող
+Cell	Բջիջ
+Table	Աղյուսակ
+List	Ցուցակ
+Image	Պատկեր
+Cover	Շապիկ
+Link	Հղում
+Target	Թիրախ
+Label	Պիտակ
+Note	Նշում
+Marker	Նշիչ
+Selection	Ընտրված հատված
+Caret	Կուրսոր
+Range	Տիրույթ
+Block	Բլոկ
+Element	Տարր
+Attribute	Ատրիբուտ
+Property	Հատկություն
+Value	Արժեք
+Class	Դաս
+Tag	Թեգ
+Selector	Ընտրիչ
+Style sheet	Ոճաթերթ
+Source	Աղբյուր
+Text	Տեքստ
+Font	Տառատեսակ
+Size	Չափ
+Spacing	Միջակայք
+Margin	Լուսանցք
+Indent	Նահանջ
+Alignment	Հավասարեցում
+Colour	Գույն
+Border	Եզրագիծ
+Layout	Դասավորություն
+Panel	Վահանակ
+Tab	Ներդիր
+Window	Պատուհան
+Dialog	Երկխոսության պատուհան
+Ribbon	Ժապավեն
+Toolbar	Գործիքագոտի
+Status bar	Կարգավիճակի գոտի
+Button	Կոճակ
+Field	Դաշտ
+Shortcut	Դյուրանցում
+Command	Հրաման
+View	Տեսք
+Theme	Թեմա
+Light	Բաց
+Dark	Մուգ
+High contrast	Բարձր կոնտրաստ
+Error	Սխալ
+Warning	Զգուշացում
+Message	Հաղորդագրություն
+Valid	Վավեր
+Invalid	Անվավեր
+Unsaved	Չպահված
+Saved	Պահված
+Applied	Կիրառված
+Pending	Սպասվող
+Missing	Բացակայող
+Empty	Դատարկ
+Unknown	Անհայտ
+Available	Հասանելի
+Unavailable	Անհասանելի
+Read only	Միայն կարդալու
+Printer	Տպիչ
+Paper	Թուղթ
+Sheet	Թերթ
+Header	Էջագլուխ
+Footer	Էջատակ
+Outline	Ուրվագիծ
+Profile	Պրոֆիլ
+Reader	Ընթերցող
+Editor	Խմբագրիչ
+Author	Հեղինակ
+Title	Վերնագիր
+Publisher	Հրատարակիչ
+Year	Տարեթիվ
+Language	Լեզու
+Library	Գրադարան
+Collection	Հավաքածու
+Record	Գրառում
+Item	Կետ
+Identifier	Նույնացուցիչ
+API key	API բանալի
+Account	Հաշիվ
+Password	Գաղտնաբառ
+Rule	Կանոն
+Pattern	Ձևանմուշ
+Regular expression	Կանոնավոր արտահայտություն
+Match	Համընկնում
+Replacement	Փոխարինում
+History	Պատմություն
+Version	Տարբերակ
+Backup	Պահուստային պատճեն
+Report	Հաշվետվություն
+Result	Արդյունք
+Quotation marks	Չակերտներ
+Dash	Անջատման գիծ
+Superscript	Վերին ինդեքս
+Subscript	Ստորին ինդեքս
+Bold	Թավ
+Italic	Շեղ
+Underline	Ընդգծված
+! commands	Commands, buttons and menu entries stand in the infinitive: Պահել, Բացել, Զետեղել աղյուսակ
+! address	The reader is addressed politely with the plural imperative in sentences: Ընտրեք, Բացեք; «դուք» in lower case, only where needed
+! what happened	Report results in the passive or with a participle: Փաստաթուղթը պահվեց։ Avoid «մենք»
+! quotation marks	«…»; no other marks
+! punctuation	Full stop ։ (U+0589). After a label and before a value or an explanation ՝ (U+055D) attached to the word, then a space: Սևագրեր՝ {0}։ No Latin colon and no semicolon in sentences; use ։ or a comma. The question mark ՞ (U+055E) stands on the stressed syllable of the word asked about, and the sentence ends with ։ Captions have no full stop
+! ellipsis	… directly after the word
+! numbers	A noun after a number stays in the singular: {0} փոփոխություն. This is right for 0, 1, 2, 5 and 21. A label before the number is in the plural: Փոփոխություններ՝ {0}
+! foreign words	Endings follow a hyphen: EPUB-ի, XHTML-ում, PDF-ը, Undo command: «Հետարկել». Names of commands are quoted in sentences: «Կիրառել»
+! arguments	Do not hang case endings on file names, documents and other free text; add a noun that takes the ending: {0} փաստաթղթում, «{0}» կանոնը
+! source	The HTML text of a document: սկզբնական կոդ; a file or book compared, or a cited work: աղբյուր
+! content	Contents (table of contents): Բովանդակություն; content of an element, file or clipboard: պարունակություն; content document: բովանդակային փաստաթուղթ
+! spine	ընթերցման կարգ
+! wrap / unwrap (element)	պարուրել / ապապարուրել
+! stage, plan, automation	փուլ, պլան, ավտոմատացում
+! original / revision as books	Բնօրինակ and Խմբագրություն with a capital letter where English has one, and otherwise small
+! review (verb, noun)	վերանայել, վերանայում
+! nested list, indent, outdent	ներդրված ցուցակ, մեծացնել նահանջը, փոքրացնել նահանջը
+! redock	ետ ամրացնել
+! pin / unpin	ամրակցել / ապամրակցել
+! pane	փեղկ
+! typography	տիպագրություն
+! formatting	ձևաչափում

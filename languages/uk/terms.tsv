@@ -1,0 +1,288 @@
+Original	Оригінал
+Revision	Редакція
+Draft	Чернетка
+Comparison	Порівняння
+Changes	Зміни
+Correction	Виправлення
+Reviewed	Розглянуто
+Synchronization	Синхронізація
+Code	Код
+Design	Конструктор
+Split	Поділ
+Workspace	Робочий простір
+Panels	Панелі
+Inspector	Інспектор
+Recovery versions	Версії для відновлення
+Annotations	Анотації
+Highlight	Підсвічення
+Bookmarks	Закладки
+Ink	Чорнило
+OCR	OCR
+Scan	Скан
+Source coordinates	Координати джерела
+Rules	Правила
+Dry run	Пробний запуск
+Accept	Прийняти
+Reject	Відхилити
+Soft hyphen	М’який перенос
+Contents	Зміст
+Index	Покажчик
+Manifest	Маніфест
+Reading order (spine)	Порядок читання (spine)
+Page list	Список сторінок
+Page marker	Маркер сторінки
+Page break	Розрив сторінки
+Metadata	Метадані
+Resources	Ресурси
+Anchor	Якір
+Footnote	Виноска
+Endnote	Кінцева виноска
+Caption	Підпис
+Heading	Заголовок
+Styles	Стилі
+Theme	Тема
+Proofing	Коректура
+Spelling	Орфографія
+Grammar	Граматика
+Dictionary	Словник
+Suggestion	Пропозиція
+Validation	Валідація
+Findings	Зауваження
+Problems	Проблеми
+Citations	Цитування
+Bibliography	Бібліографія
+References	Джерела
+Locator	Місце в джерелі
+Citation style	Стиль цитування
+edition	видання
+Print profile	Профіль друку
+Preflight	Передрукова перевірка
+Imposition	Спуск сторінок
+Signature 16	Зошит, 16 с.
+Bleed	Виліт
+Crop marks	Мітки обрізання
+Gutter	Корінцеве поле
+Creep per sheet	Зсув на аркуш
+Running header	Колонтитул
+Duplex	Двобічний друк
+Booklet	Брошура
+Hyphenation	Переноси
+Minimum widow lines	Мін. рядків угорі сторінки
+Minimum orphan lines	Мін. рядків унизу сторінки
+PDF outline / bookmarks	Структура / закладки PDF
+Transliteration	Транслітерація
+Accessibility	Доступність
+Image without alternative text	Зображення без альтернативного тексту
+Text with too little contrast	Текст із замалою контрастністю
+Language	Мова
+Open	Відкрити
+Save	Зберегти
+Save as	Зберегти як
+Close	Закрити
+Cancel	Скасувати
+Apply	Застосувати
+OK	OK
+Yes	Так
+No	Ні
+Insert	Вставити
+Delete	Видалити
+Remove	Вилучити
+Replace	Замінити
+Edit	Редагувати
+Add	Додати
+Undo	Відмінити
+Redo	Повторити
+Copy	Копіювати
+Cut	Вирізати
+Paste	Вставити
+Find	Знайти
+Search	Пошук
+Filter	Фільтр
+Select	Вибрати
+Choose	Вибрати
+Show	Показати
+Hide	Приховати
+Move up	Перемістити вгору
+Move down	Перемістити вниз
+Rename	Перейменувати
+Discard	Відкинути
+Restore	Відновити
+Reset	Скинути
+Refresh	Оновити
+Update	Оновити
+Import	Імпортувати
+Export	Експортувати
+Preview	Попередній перегляд
+Print	Друкувати
+Publish	Опублікувати
+Run	Запустити
+Stop	Зупинити
+Continue	Продовжити
+Retry	Повторити спробу
+Browse	Огляд
+New	Створити
+Duplicate	Дублювати
+Merge	Об’єднати
+Undock	Відокремити
+Zoom	Масштаб
+Settings	Налаштування
+Preferences	Налаштування
+Options	Параметри
+Default	За замовчуванням
+Custom	Власний
+Automatic	Автоматично
+None	Немає
+All	Усі
+Current	Поточний
+Previous	Попередній
+Next	Наступний
+First	Перший
+Last	Останній
+File	Файл
+Folder	Папка
+Path	Шлях
+Document	Документ
+Book	Книга
+Project	Проєкт
+Edition	Видання
+Chapter	Розділ
+Section	Секція
+Page	Сторінка
+Paragraph	Абзац
+Sentence	Речення
+Word	Слово
+Character	Символ
+Line	Рядок
+Column	Стовпець
+Row	Рядок
+Cell	Клітинка
+Table	Таблиця
+List	Список
+Image	Зображення
+Cover	Обкладинка
+Link	Посилання
+Target	Ціль
+Label	Мітка
+Note	Примітка
+Marker	Маркер
+Selection	Виділення
+Caret	Курсор
+Range	Діапазон
+Block	Блок
+Element	Елемент
+Attribute	Атрибут
+Property	Властивість
+Value	Значення
+Class	Клас
+Tag	Тег
+Selector	Селектор
+Style sheet	Таблиця стилів
+Source	Вихідний код
+Text	Текст
+Font	Шрифт
+Size	Розмір
+Spacing	Інтервал
+Margin	Поле
+Indent	Відступ
+Alignment	Вирівнювання
+Colour	Колір
+Border	Межа
+Layout	Макет
+Panel	Панель
+Tab	Вкладка
+Window	Вікно
+Dialog	Діалогове вікно
+Ribbon	Стрічка
+Toolbar	Панель інструментів
+Status bar	Рядок стану
+Button	Кнопка
+Field	Поле
+Shortcut	Сполучення клавіш
+Command	Команда
+View	Вигляд
+Theme	Тема
+Light	Світла
+Dark	Темна
+High contrast	Висока контрастність
+Error	Помилка
+Warning	Попередження
+Message	Повідомлення
+Valid	Коректний
+Invalid	Некоректний
+Unsaved	Не збережено
+Saved	Збережено
+Applied	Застосовано
+Pending	Очікує
+Missing	Відсутній
+Empty	Порожній
+Unknown	Невідомо
+Available	Доступний
+Unavailable	Недоступний
+Read only	Лише для читання
+Printer	Принтер
+Paper	Папір
+Sheet	Аркуш
+Header	Верхній колонтитул
+Footer	Нижній колонтитул
+Outline	Структура
+Profile	Профіль
+Reader	Читач
+Editor	Редактор
+Author	Автор
+Title	Назва
+Publisher	Видавець
+Year	Рік
+Language	Мова
+Library	Бібліотека
+Collection	Колекція
+Record	Запис
+Item	Елемент
+Identifier	Ідентифікатор
+API key	Ключ API
+Account	Обліковий запис
+Password	Пароль
+Rule	Правило
+Pattern	Шаблон
+Regular expression	Регулярний вираз
+Match	Збіг
+Replacement	Заміна
+History	Історія
+Version	Версія
+Backup	Резервна копія
+Report	Звіт
+Result	Результат
+Quotation marks	Лапки
+Dash	Тире
+Superscript	Верхній індекс
+Subscript	Нижній індекс
+Bold	Жирний
+Italic	Курсив
+Underline	Підкреслення
+!Commands	Infinitive: Зберегти, Відкрити, Вставити виноску. A group, tab or panel name is a noun: Друк, Імпорт, Експорт, Вставлення, Редагування
+!Undo / Cancel	Undo = Відмінити, Cancel = Скасувати, never mixed
+!Delete / Remove	Delete = Видалити (destroys), Remove = Вилучити (takes out of a list or a place)
+!Address	Polite plural without a pronoun: Виберіть файл. Where a pronoun is needed: ви, ваш, in lower case
+!State messages	Impersonal: Збережено, Застосовано, Не вдалося відкрити файл {0}. Not possible = Неможливо …
+!Numbers	Noun in the genitive plural before the number: Чернеток: {0}, Помилок: {0}, Змін: {0}. With a numeral after a name: сторінка {0}, рядок {0}
+!Quotation marks	«…», inside them „…“
+!Apostrophe	’ (U+2019): ім’я, об’єкт, м’який
+!Dash	Spaced em dash — in sentences; ranges with – without spaces
+!Colon and percent	No space before a colon; {0}% as in English
+!Foreign words	EPUB, PDF, HTML, CSS, OCR, BookProof, Zotero take no endings; put a noun before them: файл EPUB, у форматі PDF, стиль CSS
+!Source	HTML text of a document = вихідний код; a cited work = джерело; the origin of a file or value = джерело
+!Side	One of the two books = сторона; of the paper = бік
+!Title / Heading / Header	Title of a work = назва; heading in the text = заголовок; page header = верхній колонтитул
+!Select	Select text = виділити; select or choose from a list = вибрати
+!Default	Captions: За замовчуванням; as an adjective: стандартний
+!Reader	A person = читач; a program = програма для читання
+!Stale	Outdated results = застарілі
+!Spelling	Orthography of 2019: проєкт, not проект
+!Reviewed	Mark as reviewed = Позначити як розглянуте
+!Page break / marker	Marker of a printed page = маркер сторінки, page break = розрив сторінки
+!Panes	Pane = панель; split view = поділ
+!Pin / Undock	Pin tab = Закріпити вкладку, Unpin = Відкріпити; Undock, Float = Відокремити; Redock, Dock = Повернути
+!Committed	Committed revision or content (already applied) = застосована редакція, застосований вміст
+!Book design	Look of the book = дизайн книги; the Design view = Конструктор
+!Inline / named / direct	Inline formatting = рядкове форматування; inline styles = вбудовані стилі; named style = іменований стиль; direct formatting = пряме форматування
+!Stage, spine, content document	Етап; spine (не відмінюється) or порядок читання; документ вмісту
+!Undo hint	Undo reverses it = Це можна відмінити; Undo is available = Можна відмінити

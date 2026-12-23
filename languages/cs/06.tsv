@@ -1,0 +1,300 @@
+1501	Náhled oprav
+1502	Navržené opravy: {0}
+1503	Náhled oprav neodpovídá aktuálnímu konceptu zdroje.
+1504	Náhled oprav nelze zobrazit: {0}
+1505	Před použitím zobrazte náhled aktuálního nastavení.
+1506	Rozsah oprav
+1507	Odrážka
+1508	Kódový bod Unicode
+1509	Znak copyrightu
+1510	Výpustka
+1511	Řecké velké omega
+1512	Znak odstavce
+1513	Šipka vpravo
+1514	Hledat symboly
+1515	Znak paragrafu
+1516	Znak ochranné známky
+1517	{0} ({1})
+1518	Na tyto uživatelské styly neodkazuje žádné XHTML, vložené SVG ani vložená šablona stylů knihy. Odeberou se jen zaškrtnuté styly, a to v jednom kroku, který lze vrátit příkazem Zpět.
+1519	Odebrané nepoužité styly: {0}; příkaz Zpět je obnoví.
+1520	Odkazy v souboru {0} se nepodařilo přečíst a mohou tyto styly stále používat. Styly zůstanou, pokud je nezaškrtnete.
+1521	Aktualizuje všechny odstavce s tímto stylem. Export používá znovupoužitelnou třídu CSS.
+1522	Aktualizovat pojmenovaný styl
+1523	Aktualizovat {0} podle výběru
+1524	Použít na knihu
+1525	Dostupné motivy knihy
+1526	Zvýrazňující
+1527	Nadpisy
+1528	Pro každou roli zadejte šestimístnou šestnáctkovou barvu.
+1529	Odkazy
+1530	Pozadí stránky
+1531	Základní text
+1532	Barvy knihy {0} byly použity; později použité vzhledy je zachovají.
+1533	Vzhled {0} byl exportován do souboru {1}.
+1534	Název „{0}“ se již používá, proto bude vzhled importován jako „{1}“.
+1535	Soubor neobsahuje paletu.
+1536	Paleta: {0}
+1537	Vzhled „{0}“ (styly: {1}) se uloží jako nová definice; styly použité v knize se nezmění.
+1538	Vzhled {0} byl importován.
+1539	Vzhled byl přejmenován na {0}.
+1540	Název palety
+1541	Náhled barev knihy
+1542	Motiv knihy byl použit na pojmenované styly EPUB. Místní formátování a importované autorské CSS zůstaly zachovány. Lze jej vrátit příkazem Zpět.
+1543	Uložený motiv knihy byl odebrán. Současné formátování textu se nezměnilo; příkaz Zpět motiv obnoví.
+1544	Název uložené sady stylů
+1545	Definice stylů v této sadě: {0}. Použitím se tyto sdílené definice aktualizují v celé knize; místní úpravy a importované CSS zůstanou.
+1546	Aktuální sada pojmenovaných stylů byla uložena do tohoto souboru EPUB. Lze ji vrátit příkazem Zpět.
+1547	Tyto motivy změní definice pojmenovaných stylů EPUB, teprve když některý použijete. Uložením se zachytí aktuální vlastní styly; odstranění uložené sady ponechá použité CSS nedotčené. Vzhled programu a předvolby čtení jsou samostatné.
+1548	Vlastní paleta knihy byla odebrána; barvy se řídí použitým vzhledem.
+1549	Vlastní paleta
+1550	Odstranit uložený motiv
+1551	Písmo textu
+1552	Základní text: {0}
+1553	Rozložení stránky
+1554	Barva papíru
+1555	Části vzhledu
+1556	Zvolte část knihy a nastavte její vlastní hodnoty. Prázdné pole ponechá vlastnost na knize; uložením se vzhled uchová, ale nepoužije.
+1557	Odsazení prvního řádku
+1558	Ukázkový odstavec
+1559	Kapitola I
+1560	1. Poznámka pod čarou
+1561	Citát
+1562	Vygenerované CSS
+1563	Importovat vzhled
+1564	Zdědit
+1565	{0} – kopie
+1566	Uložený motiv knihy
+1567	Nový styl
+1568	Původní vzhled knihy byl obnoven; úpravy textu provedené od té doby zůstaly zachovány.
+1569	Náhled vzhledu knihy
+1570	Uložit a použít
+1571	Uložit aktuální styly jako nový motiv
+1572	Barva textu
+1573	Tloušťka
+1574	Akademický
+1575	Paleta s tímto názvem již existuje.
+1576	Uložený motiv knihy s tímto názvem již existuje. Zvolte jiný název nebo dřívější uloženou sadu výslovně odstraňte.
+1577	Tento název již používá vestavěný vzhled.
+1578	Vestavěné motivy knihy nelze odstranit ani přepsat. Uložte místo toho aktuální styly jako nový motiv.
+1579	Zvolte pro vzhled knihy cílový soubor .bpdesign.
+1580	Klasický
+1581	Záznam původního vzhledu {0} je poškozen.
+1582	Katalog palet {0} je poškozen.
+1583	Katalog uložených motivů knihy je poškozen: {0}.
+1584	Motiv knihy musí mít platnou identitu, alespoň jeden styl a název; největší počet znaků názvu: {0}.
+1585	Motiv knihy obsahuje neplatné nebo opakované definice pojmenovaných stylů.
+1586	Literární
+1587	Minimalistický
+1588	Moderní
+1589	{0} ({1})
+1590	Technický
+1591	Kniha se změnila dříve, než byly její barvy použity; zvolte barvy znovu.
+1592	Soubor vzhledu knihy nelze přečíst.
+1593	Soubor vzhledu knihy musí mít jinou cestu než originál, revize, PDF nebo vstupní soubor projektu.
+1594	Paleta vzhledu musí mít název a pět šestnáctkových barev.
+1595	Od otevření knihy v programu BookProof nebyl použit žádný vzhled, proto není k dispozici původní vzhled k obnovení.
+1596	Kniha již používá barvy svého vzhledu.
+1597	Soubory vzhledu knihy verze {0} nejsou podporovány.
+1598	Zvolte nahrazující styl s jinou třídou.
+1599	Zvolte pro knihovnu stylů cílový soubor .bpstyles.
+1600	Zvolte ke sloučení alespoň jeden styl kromě zachovaného.
+1601	{0} ({1})
+1602	Žádný prvek ve zvoleném rozsahu nemůže nahrazující styl převzít.
+1603	Zvolte alespoň jeden styl k importu.
+1604	Styl {0} nelze tímto způsobem importovat; přidejte jej jako kopii nebo jej přeskočte.
+1605	Než nahradíte styl v dokumentu {0}, použijte nebo zahoďte jeho koncepty.
+1606	Knihovnu stylů nelze přečíst: musí obsahovat jednoznačně označené definice s podporovaným CSS.
+1607	Knihovna stylů musí mít jinou cestu než originál, revize, PDF nebo vstupní soubor projektu.
+1608	Tento BookProof čte knihovnu stylů verze 1, nikoli verze {0}.
+1609	Výběr nemá žádné vygenerované místní změny stylu, které by šlo přenést. Nejprve použijte místní formátování.
+1610	Pojmenovaný styl nemůže určit vlastnost {0} v dokumentu {1}, protože platí silnější autorské pravidlo. Žádné změny nebyly zapsány.
+1611	Zvolte jen vlastnosti nabízené v náhledu místního formátování.
+1612	Než cílový pojmenovaný styl aktualizujete, vyberte odstavce, které jej všechny používají.
+1613	{0} je třída vlastních šablon stylů knihy; přejmenujte ji přímo ve zdroji.
+1614	Odstranit lze jen nepoužité styly vytvořené v programu BookProof. Chcete-li spravovat samostatnou kopii importovaného stylu, duplikujte jej.
+1615	Tento styl se v knize stále používá. Než jej odstraníte, použijte na dané odstavce jiný styl.
+1616	Použití stylu nelze ověřit, protože na něj mohou odkazovat skripty nebo nečitelné XML.
+1617	{0}: {1}
+1618	zděděno: {0} z {1}
+1619	zadáno: {0}
+1620	Formátování odstavce
+1621	Importovat vzhled knihy
+1622	Styly
+1623	Vytvořit styl
+1624	Velikost písma
+1625	Řez písma
+1626	Upravit motiv
+1627	Nový motiv
+1628	Šablona stylů
+1629	Speciální znaky…
+1630	Vymazat formátování
+1631	Barvy
+1632	Upravit barvy
+1633	Použít barvy vzhledu
+1634	Zaměnitelné znaky
+1635	Cyrilice → latinka
+1636	Zrušit dělení slov
+1637	Latinka → cyrilice
+1638	Ligatury
+1639	Uvozovky
+1640	Transliterovat
+1641	Normalizace Unicode
+1642	Úprava mezer
+1643	použito: {0} {{ {1} }} · {2}:{3}
+1644	potlačeno: {0} {{ {1} }} · {2}:{3}
+1645	{0}, vypočteno {1}, zadáno {2} {3}
+1646	Otevřít pravidlo: {0}
+1647	Změnit styl…
+1648	Použít barvy
+1649	Použít barvy knihy
+1650	Zmenšit písmo
+1651	Zvětšit písmo
+1652	Kapitálky
+1653	Převést schválený opakující se vzor odstavce na styl
+1654	Odpovídající odstavce: {0}
+1655	Optimalizovaný styl
+1656	V tomto rozsahu nelze žádný opakující se vzor odstavce bezpečně převést na styl.
+1657	Zvolte platný rozsah a režim optimalizace.
+1658	Vyberte nabízený vzor a schvalte název jeho nového stylu.
+1659	Chcete-li přidat uvozovky, vyberte text uvnitř jednoho prvku nebo umístěte kurzor do základního textu.
+1660	Nadpis {0}
+1661	Vlastní
+1662	Upravit barvy knihy
+1663	Exportovat vzhled knihy
+1664	Přejmenovat vzhled knihy
+1665	Obnovit původní vzhled knihy
+1666	Konec stránky
+1667	Počítadlo tohoto seznamu překračuje podporovaný rozsah celých čísel. Zkontrolujte číslování v zobrazení Kód.
+1668	ID modulu je povinné.
+1669	Modul „{0}“ je zaregistrován dvakrát.
+1670	Cyklická závislost modulů: {0}.
+1671	Modul „{0}“ má prázdné nebo opakované ID závislosti.
+1672	Modul „{0}“ má prázdné nebo opakované ID schopnosti.
+1673	Modul „{0}“ vyžaduje vypnutý modul „{1}“.
+1674	Zaregistrujte každého účastníka pro „{0}“ se samostatným oborem pro každé zobrazení dokumentu.
+1675	Modul „{0}“ vyžaduje chybějící modul „{1}“.
+1676	Příkazy nemají obslužnou rutinu: {0}
+1677	Duplicitní příkaz: {0}
+1678	Čekající umístění příkazů jsou již implementována nebo se příkazy již neumisťují: {0}
+1679	Příkaz pro obsah musí mít identifikátor.
+1680	Příkaz pro obsah „{0}“ musí mít definici v katalogu příkazů.
+1681	Příkaz pro obsah „{0}“ musí deklarovat podporovanou schopnost zdroje.
+1682	Příkazu pro obsah „{0}“ chybí obslužná rutina pro povinnou schopnost zdroje.
+1683	Předpony příkazů „{0}“ a „{1}“ se překrývají.
+1684	Příkaz musí mít identifikátor.
+1685	V definicích příkazů se opakuje ID nebo klávesová zkratka: {0}
+1686	Modul umisťuje příkaz „{0}“ na plochu „{1}“, ale příkaz nebo plocha nejsou známy.
+1687	Moduly umisťují příkaz „{0}“ na plochu „{1}“ vícekrát.
+1688	Zvolte pro příkaz schopnost dokumentu.
+1689	Schopnost dokumentu „{0}“ si pro tento příkaz nárokuje více než jedna obslužná rutina.
+1690	Jakýkoli text
+1691	Struktura knihy
+1692	Regex .NET
+1693	Najít
+1694	Najít…
+1695	Aktuální dokument
+1696	 · blok {0}, text {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Možnosti hledání
+1699	Doslovné hledání zachovává přesné znaky Unicode. Volba Celé slovo považuje za znaky slova písmena, diakritická znaménka, číslice Unicode a podtržítko. Regulární výraz používá porovnávání .NET v UTF-16 nezávislé na jazykovém prostředí s víceřádkovými kotvami, bez implicitního jednořádkového režimu tečky a s časovým limitem {0} ms. Diakritika se neodstraňuje a nic se nenormalizuje. Změny používají vlastní filtr úryvků, který nerozlišuje velikost písmen.
+1700	surový zdroj včetně konceptů · otevře Kód
+1701	Surový zdroj
+1702	vykreslený text ke korektuře z platných zdrojů a konceptů · otevře aktivní editor (rozsah v Kódu může zahrnovat značkování)
+1703	Vykreslený text
+1704	Výsledky hledání
+1705	{0} · Výsledky: {1}{2} · {3}
+1706	Revize EPUB
+1707	{0} · {1} · {2} · Unicode, bez normalizace
+1708	 · {0}
+1709	 · přeskočené prostředky: {0}
+1710	 · shody, které přesahují hranice souborů či vygenerovaného textu nebo nemají spolehlivý rozsah ve zdroji: {0}
+1711	 · nečitelné prostředky: {0}
+1712	Nerozlišovat velikost písmen
+1713	Doslovně
+1714	Rozlišovat velikost písmen
+1715	Další výsledek
+1716	Náhled nahrazení
+1717	Náhled nahrazení všeho
+1718	Předchozí výsledek
+1719	Hledání v surovém zdroji prochází tagy, atributy a přesné znaky zdroje. Hledání ve vykresleném textu prochází viditelný text ke korektuře bez skrytého textu, tagů, skriptů a označení stránek a odkazů; při přechodu do zdroje může výběr zahrnout i značkování uvnitř textu.
+1720	Regulární výraz (.NET)
+1721	Nahradit…
+1722	Náhrada je doslovný text. Substituce zachycených skupin a kontextu z regulárních výrazů nejsou podporovány. Nahrazení ve vykresleném textu zachovává řádkovou strukturu a vložený text převádí na bezpečný zápis; surový zdroj musí zůstat platným XHTML.
+1723	Nástroje nahrazování
+1724	Zdroj revize
+1725	Akce
+1726	Vše
+1727	Soubory
+1728	Způsob hledání
+1729	Cíl hledání
+1730	Vyberte cíl hledání a zadejte text.
+1731	Vrátit nahrazení
+1732	Unicode · bez odstranění diakritiky a normalizace
+1733	Celé slovo
+1734	Sloupec
+1735	Přejít na řádek
+1736	Přejít na řádek zdroje
+1737	Řádek
+1738	Sloupec zdroje
+1739	Řádek zdroje
+1740	Všechny poznámky
+1741	Pomocné ·
+1742	{0}, kniha {1}{2}
+1743	Z nadpisů – kniha nemá obsah
+1744	{0} (cíl chybí)
+1745	Žádné odpovídající nadpisy.
+1746	Rozbalit vše
+1747	Sbalit vše
+1748	Rozbalit {0}
+1749	Sbalit {0}
+1750	Zobrazit aktuální kapitolu
+1751	Přejít na kapitolu nebo oddíl
+1752	Upravitelná revize
+1753	{0} · {1} · {2} · {3} · použité bajty: {4:N0}
+1754	Filtrovat obsah
+1755	Písma
+1756	Přejít na odkaz
+1757	Přejít na poznámku
+1758	Obrázky
+1759	V historii obsahu není žádné dřívější místo.
+1760	V historii obsahu není žádné pozdější místo.
+1761	V této knize není žádný dřívější nadpis.
+1762	V této knize není žádný další nadpis.
+1763	Poznámka v knize není
+1764	Odkaz nemá identifikátor
+1765	Na tuto poznámku nevede žádný odkaz
+1766	Poznámka bez odkazu
+1767	nepoužité koncepty nejsou uvedeny
+1768	Zobrazené poznámky
+1769	Zobrazené poznámky: {0} z {1} · s problémy: {2}
+1770	S problémy
+1771	Ostatní
+1772	Balíček a navigace
+1773	Označení tištěné stránky v EPUB: {0}. Není to stránka editoru ani fyzické pořadí stránky v PDF.\n{1} · řádek zdroje {2}
+1774	, jen pro čtení
+1775	 · Jen pro čtení
+1776	{0} ({1})
+1777	Vysvětlivky
+1778	Poznámky
+1779	Prostředky
+1780	Hledat v poznámkách
+1781	{0} · {1} · {2} · řádek zdroje {3} · {4}
+1782	{0}\n{1} · řádek zdroje {2}
+1783	Styly
+1784	Text
+1785	Úryvek použité změny
+1786	Změny · nejprve otevřete originál a revizi k porovnání.
+1787	Změny · Filtr: {0} · Výsledky: {1} · úryvky z porovnání použitého obsahu
+1788	Aktuální dokument · {0} · {1}
+1789	{0} · zadejte text. Hledání: {1} · {2}
+1790	Surový zdroj
+1791	Vykreslený text ke korektuře
+1792	Revize EPUB
+1793	Výsledky hledání se změnily; spusťte příkaz Najít znovu.
+1794	Hledá se… · místní zpracování
+1795	{0} · {1} · shoda ve vykresleném textu · {2} · zdroj {3}:{4}
+1796	{0} · {1} · shoda ve zdroji {2}:{3}
+1797	Kniha se od hledání ve vykresleném textu změnila. Spusťte příkaz Najít znovu.
+1798	Zdroj se od tohoto hledání změnil. Spusťte příkaz Najít znovu.
+1799	Enter spustí vybraný příkaz · Esc zavře nabídku
+1800	Odpovídající příkazy

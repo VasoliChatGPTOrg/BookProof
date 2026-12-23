@@ -1,0 +1,300 @@
+4501	Megjelenítés
+4502	Oldaljelölők
+4503	Nincsenek módosított piszkozatok.
+4504	Az exportálást validálási hibák akadályozzák. Nyissa meg a Validálást a véglegesített revízió átnézéséhez.
+4505	A validálás sikertelen. A profil/bemenet javítása után futtassa a Validálást: {0}
+4506	Nézet
+4507	Várja meg az aktuális fájlírás végét.
+4508	Várja meg az EPUB exportálásának végét.
+4509	Várja meg a projekt mentésének végét.
+4510	Várja meg a jelentés exportálásának végét.
+4511	Várja meg a stílustár exportálásának végét.
+4512	Ez a kiadás nem tartalmazza ezt a munkaterületet.
+4513	A projekt megváltozott, amíg a megerősítés nyitva volt. Ismételje meg a műveletet.
+4514	Automatikus panelelrendezés
+4515	Automatikus panelelrendezés visszaállítva · eszköz megjelenítéséhez használja a Paneleket vagy a parancskeresést
+4516	Forrásoszlopok kiegyenlítése
+4517	Könyvböngésző panel
+4518	A könyv vázlata frissítve az aktuális piszkozatokból
+4519	Változások panel
+4520	Menüszalag összecsukása vagy kibontása
+4521	Összehasonlítás mód
+4522	Javítás panel
+4523	Aktív piszkozat elvetése
+4524	Munkaterület eszközeinek dokkolása, lebegtetése, rögzítése vagy elrejtése
+4525	Szerkesztés mód
+4526	Keresés az EPUB-ban panel
+4527	Ugrás a mentést vagy exportálást akadályozó hibára
+4528	Vizsgáló elrejtése
+4529	Vizsgáló panel
+4530	Összehasonlítás munkaterület mentett elrendezésének betöltése
+4531	Szerkesztés munkaterület mentett elrendezésének betöltése
+4532	Háromutas PDF-munkaterület mentett elrendezésének betöltése
+4533	Nincs újra végrehajtható szerkesztés az aktív piszkozatban; véglegesített tranzakció újbóli végrehajtása előtt alkalmazza vagy vesse el a piszkozatokat.
+4534	Nincs visszavonható szerkesztés az aktív piszkozatban; véglegesített tranzakció visszavonása előtt alkalmazza vagy vesse el a piszkozatokat.
+4535	Munkaterület-elrendezés használata vagy mentése előtt nyisson meg egy könyvforrást.
+4536	A Szerkesztés elrendezés használatához nyisson meg egy EPUB-ot.
+4537	A háromutas PDF-elrendezéshez nyissa meg az eredeti, a revízió és a PDF forrását.
+4538	PDF-igazítás panel
+4539	Aktív piszkozat vagy véglegesített tranzakció újbóli végrehajtása
+4540	Könyv vázlatának frissítése
+4541	Aktuális munkaterület-elrendezés visszaállítása alapértelmezettre
+4542	Forrásoszlopok átméretezése billentyűzettel
+4543	Aktuális EPUB-forrás eltávolítása
+4544	Eredeti OCR-forrás eltávolítása
+4545	Aktuális munkaterület-elrendezés mentése ebben a projektben
+4546	Előbb jelenítsen meg legalább két forrásoszlopot.
+4547	Az aktív erőforrásnak nincs elvethető piszkozata.
+4548	Háromutas PDF-összehasonlítás
+4549	Kétutas összehasonlítás
+4550	Aktív piszkozat vagy véglegesített tranzakció visszavonása
+4551	Validálás panel
+4552	Alapértelmezett elrendezés visszaállítva: {0} · a mentett helyek megmaradtak
+4553	 (alapértelmezett)
+4554	Elrendezés betöltve: {0}{1} · a piszkozatok és az olvasási pozíciók megmaradtak
+4555	Elrendezés tárolva ebben a projektben: {0} · a megőrzéséhez mentse a projektet
+4556	A(z) „{0}” elrendezés betöltve; a piszkozatok és az olvasási pozíciók megmaradtak
+4557	 (mentett)
+4558	Az elrendezések nem írhatók a beállítások közé; semmi sem változott
+4559	A(z) „{0}” elrendezés már nincs mentve
+4560	A(z) „{0}” elrendezés mentve a beállításokkal
+4561	Mentett elrendezések frissítve: {0}
+4562	Saját munkaterületek frissítve: {0}
+4563	Fájlírás befejezése a bezárás előtt…
+4564	Fájlírás van folyamatban. Az új szerkesztések nincsenek mentve.
+4565	Várja meg a dokumentum módosításának végét.
+4566	Vázlat frissítése
+4567	Eltávolítva a projektből: {0}; a változás megtartásához mentsen.
+4568	Az eredeti az oldalkalibrálásával együtt kikerül a projektből, az összehasonlítás és az átnézési döntések pedig érvényüket vesztik. A revízió és a lemezen lévő eredeti fájl nem változik.
+4569	A revízió a szerkesztési előzményeivel együtt kikerül a projektből, az összehasonlítás és az átnézési döntések pedig érvényüket vesztik. Az eredeti és a lemezen lévő EPUB-fájl nem változik; a szerkesztések megtartásához előbb exportáljon vagy mentsen.
+4570	A revízió {0} nem alkalmazott piszkozata elvész.
+4571	Könyv cseréje előtt várja meg a fájlírás végét.
+4572	EPUB szerkesztése · helyi feldolgozás
+4573	Alkalmazásmenü
+4574	Előbb mentsen vagy nyisson meg egy projektet.
+4575	Az előzmények megváltoztak, amíg az áttekintésük nyitva volt. Lépés kiválasztása előtt nyissa meg újra.
+4576	A helyreállítási verzió sérült, ezért nem állítható vissza.
+4577	Világos téma
+4578	Sötét téma
+4579	Grafit
+4580	Meleg világos
+4581	Rendszertéma
+4582	Sötét dokumentumpapír be- és kikapcsolása
+4583	Felület nyelve: rendszer
+4584	Felület nyelve: English
+4585	Felület nyelve: Srpski (latinica)
+4586	Felület nyelve: Српски (ћирилица)
+4587	{0}: {1}, piszkozat szerkesztése · közös előzmények a Kód és a Tervező nézetben · a véglegesített könyv nem változott
+4588	Újra végrehajtva
+4589	Visszavonva
+4590	Menüszalag összecsukása
+4591	{0} ({1})
+4592	Menüszalag kibontása
+4593	Nem hajtható végre: {0}: {1}
+4594	Váratlan hiba szakította meg ezt: {0}. A diagnosztikai jelentés mentve ide: {1}.
+4595	Váratlan hiba szakította meg ezt: {0}. A diagnosztikai jelentést nem sikerült menteni.
+4596	Elrendezés alaphelyzetbe
+4597	Elrendezések kezelése…
+4598	Munkaterületek kezelése…
+4599	Aktuális elrendezés mentése…
+4600	Munkaterület importálása…
+4601	Munkaterület exportálása…
+4602	Munkaterület és menüszalag testreszabása…
+4603	A piszkozatok megváltoztak, amíg a lista nyitva volt. Művelet kiválasztása előtt nyissa meg újra.
+4604	Futó műveletek megszakítása
+4605	Futó műveletek megszakítva · a munkaterület megtartja a megjelenített eredményeket
+4606	{0} (+{1})
+4607	BookProof-licencek és -közlemények
+4608	Saját munkaterület
+4609	{0} munkaterület exportálva ide: {1}.
+4610	Ez a munkaterület már nincs megőrizve.
+4611	Összehasonlítás
+4612	Másolás
+4613	Kivágás
+4614	EPUB
+4615	Szerkesztés
+4616	Fájl
+4617	Összes kijelölése
+4618	Forrás
+4619	Munkaterület
+4620	Felület nyelvének kiválasztása…
+4621	Keresés saját vagy angol név szerint
+4622	Rendszer ({0})
+4623	{0} · a felület {1} nyelven jelenik meg, nem saját fordításban
+4624	{0} · ezen az eszközön nincs betűtípus ehhez az íráshoz
+4625	Egyetlen elérhető nyelvnek sincs ilyen neve.
+4626	A módosítás azonnal érvénybe lép. A könyv, annak nyelve és a piszkozatok nem változnak.
+4627	A(z) „{0}” link olyan erőforrást vagy töredéket nevez meg, amely nincs a könyvben.
+4628	Hibás link
+4629	A pontos forrástag nem található; a tisztítás megszakítva.
+4630	Válasszon egy XHTML-elemet vagy az aktuális XHTML-dokumentumot.
+4631	Válassza a Nyelvi címke, az Öröklés vagy az Ismeretlen nyelv lehetőséget.
+4632	A tisztítás módosítaná a szövegtartalmat; a forrás megmaradt.
+4633	CSS-elemzés
+4634	A(z) „{0}” azonosító már használatban van ebben a dokumentumban.
+4635	Ismétlődő azonosító
+4636	A CSS nem formázható biztonságosan. A forrás megmaradt.
+4637	A formázás módosítaná az XML-tartalmat; a forrás megmaradt.
+4638	Nyelv öröklése
+4639	A nyelv szerkesztéséhez egyetlen XHTML-dokumentumgyökér szükséges.
+4640	{0}, forráseltolás: {1}
+4641	Jelöljön ki szöveget egyetlen támogatott bekezdésen belül. A meglévő oldaljelölők, jegyzetlinkek és a teljes, azonosítóval rendelkező elemek maradjanak a cserélt tartományon kívül.
+4642	Üres class attribútum eltávolítása (az attribútumszelektorok hatása változhat)
+4643	Ismétlődő osztálynevek eltávolítása (a pontos értékű szelektorok hatása változhat)
+4644	{0} átnevezése erre: {1} (szemantikai kiemelés; a CSS-szelektorok hatása változhat)
+4645	Nyelv beállítása
+4646	Tagattribútumok formázása
+4647	Az aktív profil ezen az elemen nem engedélyezi mindkét nyelvi attribútumot. Az Öröklés eltávolíthatja a meglévő nyelvi attribútumokat.
+4648	A dokumentumnyelv célja elavult.
+4649	A nyelvi cél már nem érhető el.
+4650	A forrás megváltozott. Nyissa meg újra a nyelvi párbeszédpanelt az aktuális célhoz.
+4651	Ismeretlen CSS-tulajdonság: „{0}”.
+4652	Az aktív profil által engedélyezett attribútum; az értékét külön adja meg
+4653	Attribútumnév
+4654	{0} értéke
+4655	Osztály az aktív profilból, a könyvből vagy a stíluslapból
+4656	Zárótag
+4657	At-szabály
+4658	CSS at-szabály; a bevezetőjét és a blokkját külön egészítse ki
+4659	Az aktív profil által engedélyezett elem
+4660	A könyvben használt azonosító
+4661	CSS-tulajdonság
+4662	CSS-tulajdonság vagy egyéni tulajdonság; az értékét külön adja meg
+4663	Helyi erőforrás
+4664	Szelektor
+4665	A tulajdonság által elfogadott kulcsszó
+4666	Egyéni tulajdonság
+4667	A könyv stíluslapjaiban deklarált egyéni tulajdonság
+4668	XHTML-tagnév; a tag többi részét külön egészítse ki
+4669	Elemnév
+4670	Azonosító az aktuális erőforrásban
+4671	Helyi EPUB-erőforrás vagy töredékcél
+4672	Nem használt azonosító az aktuális erőforrásban
+4673	A formátum által ehhez az elemhez meghatározott attribútum; az értékét külön adja meg
+4674	A formátum által itt engedélyezett elem; a tag többi részét külön egészítse ki
+4675	A formátum által ehhez az attribútumhoz meghatározott érték
+4676	CSS-blokk
+4677	Attribútum hozzáadása
+4678	Erre a célra és az ebben a fájlban lévő leszármazottaira vonatkozik. Az EPUB-csomag nyelve és a többi fájl nem változik.
+4679	Attribútumok alkalmazása
+4680	Nyelv alkalmazása a célra
+4681	Alkalmazás a célra
+4682	Módosíthatja, eltávolíthatja vagy hozzáadhatja az aktív profil által engedélyezett attribútumokat. A módosított azonosító minden rá mutató linkben és azonosítóhivatkozásban frissül; a használatban lévő azonosító nem távolítható el, és az azonosítók egyediek maradnak. Az alkalmazás a függő piszkozatokat ezzel a módosítással együtt, egyetlen visszavonható lépésben véglegesíti.
+4683	<{0}> attribútumai
+4684	BCP 47 nyelvi címke
+4685	Válasszon nyelvi beállítást.
+4686	HTML tisztítása · átnézés a piszkozat módosítása előtt
+4687	b/i átalakítása szemantikai strong/em elemmé
+4688	Aktuális HTML-dokumentum nyelve
+4689	Aktuális HTML-fájl
+4690	Aktuális XHTML-forrás
+4691	Nincs elég támpont a nyelv megállapításához.
+4692	{0} ({1}) · {2}
+4693	A nyelv azonosításához jelöljön ki hosszabb szövegrészt.
+4694	A kijelölés többféle írásrendszert tartalmaz.
+4695	Közepes megbízhatóság
+4696	Nagy megbízhatóság
+4697	Elem attribútumai
+4698	 #{0}
+4699	Elem nyelve
+4700	<{0}> elem
+4701	A meglévő lang és xml:lang eltér; nyelvi címke alkalmazásakor mindkettő a kiválasztott értéket kapja.
+4702	Öröklés a szülőtől
+4703	Örökölt XHTML-nyelv: {0}
+4704	A tartalom nyelvei
+4705	{0} · {1} szövegtartomány
+4706	Az elemen deklarálva
+4707	A tartalom több nyelvet használ.
+4708	EPUB-csomag metaadatai · {0}
+4709	{0} · Forráseltolás: {1} · Hossz: {2} · {3}
+4710	Nyelvi beállítás
+4711	Nyelvi címke
+4712	Nyelvi validálási hiba
+4713	Érték
+4714	nincs deklarálva
+4715	HTML-tisztítás előnézete
+4716	{0} javasolt szerkesztés · a szövegcsomópontok nem változnak · elemek eltávolítása vagy átrendezése nem történik. A class attribútumok és a kiemelő tagek módosíthatják a CSS-illesztést, az akadálymentességi szemantikát és a megjelenést. Nézze át alább a pontos forrást. A véglegesített EPUB a piszkozatok alkalmazásáig nem változik.
+4717	Javasolt XHTML-forrás
+4718	Eltávolítás
+4719	Üres class attribútumok eltávolítása
+4720	{0} eltávolítása
+4721	Ismétlődő osztálynevek eltávolítása
+4722	Eltávolítja a cél nyelvi attribútumait, és az örökölt nyelvet használja.
+4723	A könyv nyelvei
+4724	Nyelv felismerése
+4725	Szerb (cirill)
+4726	Szerb (latin)
+4727	A lang és az xml:lang attribútumot is beállítja ezen a célon. A nyelvi címke kis- és nagybetűi egységes alakot kapnak.
+4728	Mindkét nyelvi attribútumot üresre állítja, ezzel kifejezetten ismeretlennek jelöli a cél nyelvét.
+4729	{0}{1} · forrás: {2}:{3}
+4730	Alkalmazás előtt nézze át a változásokat. A szerzői stílusokat használó dokumentumok folyó szövege és más, térközökre érzékeny tartalom érintetlen marad.
+4731	Forrásformázás beállításai
+4732	Hosszú forrássorok tördelése
+4733	Behúzás tabulátorral
+4734	Kívánt sorszélesség oszlopban
+4735	{0} ({1} szerkesztés)
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Az aktív profil itt nem engedélyez nyelvi attribútumokat. Az Öröklés eltávolíthatja őket.
+4738	ismeretlen
+4739	Ismeretlen nyelv (üres attribútumok)
+4740	Előnézet használata piszkozatként
+4741	Hiányzik a beépített forrásnyelvtan: {0}
+4742	Kattintással kijelölhet egy forrássort. A Fel/Le, a Page Up/Page Down, a Home és az End a sorok között lép. A térkép nem a nyomtatott oldalak vagy a PDF térképe.
+4743	Forrásblokkok összecsukása
+4744	Kijelölt forrás másolása
+4745	Forrásblokkok kibontása
+4746	Összecsukás
+4747	Ugrás az XML-tag párjára
+4748	 · írásvédett
+4749	Erőforrás forrásának kiválasztása
+4750	A forrás összecsukása/párosítása nem érhető el: {0}
+4751	Attribútumok…
+4752	HTML-tisztítás előnézete…
+4753	XHTML kiegészítése…
+4754	Aktuális HTML-dokumentum nyelve…
+4755	Elem nyelve…
+4756	Keresés az aktuális forrásban…
+4757	{0} · {1}: {2}
+4758	Forrásattribútumok formázása
+4759	Ugrás sorra és oszlopra…
+4760	Ugrás a CSS-zárójel párjára
+4761	Helyi hivatkozás megnyitása
+4762	{0} · {1} · forrás áttekintése · {2} sor · kurzor: {3}. sor
+4763	Tartalmazó elem átnevezése…
+4764	Csere az aktuális forrásban…
+4765	Aktuális blokk összecsukása/kibontása
+4766	Tartalmazó szövegközi elem kibontása
+4767	Kijelölés közrefogása…
+4768	 · szintaktikai hiba: {0}. sor
+4769	Beillesztés
+4770	Célstílus követése
+4771	Beillesztési mód
+4772	Egyszerű szöveg
+4773	Vágólapszöveg előnézete
+4774	Az egyszerű szöveg a bekezdés stílusát használja. A támogatott formázás megtartja a szemantikai kiemelést és a biztonságos külső linkeket. A célstílus követése az aktuális szövegközi stílust tartja meg. A parancsfájlok, események, beágyazott objektumok, a vágólapról származó azonosítók és az importált CSS eltávolításra kerülnek. Egyetlen bekezdésbe illesszen be; a meglévő oldaljelölők, jegyzetlinkek és azonosítók védettek maradnak.
+4775	Támogatott formázás
+4776	Elem átnevezése
+4777	Átnevezi a forráskijelölést tartalmazó elemet. A szövegközi tagek más támogatott szövegközi taggé, a bekezdések és címsorok más bekezdés- vagy címsortaggé alakíthatók. Az azonosítók és minden attribútum megmarad. A CSS-illesztés és a szemantika változhat.
+4778	Forráselem átnevezése
+4779	Kijelölés közrefogása
+4780	Teljes szövegközi tartalmat fog közre az XHTML-törzsön belül. A szöveg és a meglévő jelölés megmarad. Az új szemantikai tag módosíthatja a formázást.
+4781	Forráskijelölés közrefogása
+4782	XHTML-tag
+4783	Utána
+4784	Utána · {0}
+4785	Előtte
+4786	Előtte · {0}
+4787	{0} egyezés · {1} fájl · Előtte / Utána · szó szerinti csereszöveg (reguláris behelyettesítés nélkül)\nA változások forráspiszkozatok maradnak. A csere visszavonása az egész köteget visszaállítja; a Piszkozatok alkalmazása véglegesíti.
+4788	Csere előnézete
+4789	Az összes cseréjéhez teljes eredménylista kell, levágás, kihagyott erőforrások, több fájlon átívelő vagy hozzárendelés nélküli egyezések nélkül. Szűkítse a keresést, és próbálja újra.
+4790	{0} egyezés cserélve a revízió {1} piszkozatfájljában · A csere visszavonása visszaállítja a köteget
+4791	A csereköteg visszavonva · a többi piszkozat megmaradt
+4792	Csere előtt futtassa a Keresést az aktuális munkamenetben.
+4793	{0} tisztító szerkesztés került az aktív piszkozatba · visszavonás: {1}
+4794	Helyi XHTML-javaslatok gyűjtése…
+4795	Aktuális HTML-dokumentum
+4796	A nyelv szerkesztése megszakítva.
+4797	A nyelvi cél megváltozott; jelölje ki az aktuális célt, és próbálja újra.
+4798	Nyelv frissítve az aktív piszkozatban: {0} · a Visszavonás visszaállítja
+4799	{0} · {1} helyi javaslat{2} · az Enter/Tab beszúrja, az Escape megszakítja
+4800	Nincs kijelölt tisztítási változás

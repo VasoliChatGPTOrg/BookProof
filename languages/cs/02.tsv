@@ -1,0 +1,300 @@
+301	ID fragmentu není v aktuálním cílovém zdroji jednoznačné: {0}
+302	ID fragmentu v aktuálním cílovém zdroji chybí: {0}
+303	Tento prostředek je jen pro čtení: {0}
+304	Zdroj deklaruje kódování „{0}“, které BookProof neumí přečíst. Uložte soubor v kódování UTF-8 nebo deklarujte podporované kódování. Nic nebylo importováno.
+305	Použijte výslovný místní odkaz bez prázdných znaků na začátku a na konci.
+306	Kořenový prvek XHTML
+307	Syntaxe XHTML
+308	Syntaxe XML
+309	{0} Řádek {1}, pozice {2}.
+310	Počáteční tag „{0}“ na řádku {1}, pozice {2}, neodpovídá koncovému tagu „{3}“.
+311	Neočekávaný konec souboru. Tyto prvky nejsou uzavřeny: {0}.
+312	Neočekávaný konec souboru při analýze: {0}.
+313	„{0}“ je neočekávaný token. Očekává se token „{1}“ nebo „{2}“.
+314	„{0}“ je neočekávaný token. Očekává se token „{1}“.
+315	„{0}“ je neočekávaný token. Očekává se prázdný znak.
+316	„{0}“, šestnáctková hodnota {1}, je v atributu neplatný znak.
+317	„{0}“, šestnáctková hodnota {1}, je neplatný znak.
+318	Název nemůže začínat znakem „{0}“, šestnáctková hodnota {1}.
+319	Znak „{0}“, šestnáctková hodnota {1}, nesmí být součástí názvu.
+320	„]]>“ není ve znakových datech povoleno.
+321	„{0}“ je duplicitní název atributu.
+322	„{0}“ je nedeklarovaná předpona.
+323	Odkaz na nedeklarovanou entitu „{0}“.
+324	Při analýze EntityName došlo k chybě.
+325	Neplatná syntaxe šestnáctkového číselného odkazu na entitu.
+326	Neplatná syntaxe desítkového číselného odkazu na entitu.
+327	Dokument obsahuje více kořenových prvků.
+328	Chybí kořenový prvek.
+329	Data na kořenové úrovni jsou neplatná.
+330	Neočekávaný koncový tag.
+331	Dokument obsahuje neuzavřený řetězcový literál.
+332	Komentář XML nesmí obsahovat „--“ a „-“ nesmí být jeho posledním znakem.
+333	Neočekávaná deklarace XML. Deklarace XML musí být prvním uzlem dokumentu a nesmějí jí předcházet žádné prázdné znaky.
+334	Z bezpečnostních důvodů je v tomto dokumentu XML zakázáno DTD. Chcete-li zpracování DTD povolit, nastavte vlastnost DtdProcessing objektu XmlReaderSettings na hodnotu Parse a předejte nastavení metodě XmlReader.Create.
+335	Neplatný znak v daném kódování.
+336	Neplatná deklarace jmenného prostoru.
+337	Číslo verze „{0}“ je neplatné.
+338	Proces nemá přístup k souboru „{0}“, protože jej používá jiný proces.
+339	Soubor „{0}“ nebyl nalezen.
+340	Část cesty „{0}“ nebyla nalezena.
+341	Přístup k cestě „{0}“ byl odepřen.
+342	Soubor „{0}“ již existuje.
+343	Cesta „{0}“ nebo některá její část je příliš dlouhá.
+344	Systém souborů je jen pro čtení: „{0}“
+345	Na disku není dost místa pro „{0}“.
+346	Na disku není dost místa.
+347	Za koncem datového proudu nelze číst.
+348	Místní hlavička souboru je poškozena.
+349	Záznam End of Central Directory nebyl nalezen.
+350	Kontrolní součet CRC32 rozbalených dat neodpovídá hodnotě uvedené v archivu.
+351	Položka archivu je komprimována nepodporovanou metodou.
+352	Neplatný vzor „{0}“ na pozici {1}. {2}
+353	Chybí pravá závorka „)“.
+354	Přebývá pravá závorka „)“.
+355	Před kvantifikátorem „{0}“ nic není.
+356	Vnořený kvantifikátor „{0}“.
+357	Neukončená množina [].
+358	Rozsah [x-y] je v opačném pořadí.
+359	Třídu \\{0} nelze zahrnout do rozsahu znaků.
+360	Neplatný zápis {{x,y}}, kde x > y.
+361	Čísla v kvantifikátorech a čísla zachycených skupin nesmějí být větší než Int32.MaxValue.
+362	Neplatný znak \\ na konci vzoru.
+363	Nerozpoznaná řídicí sekvence \\{0}.
+364	Nedostatečný počet šestnáctkových číslic nebo neplatné číslice.
+365	Neznámá vlastnost „{0}“.
+366	Odkaz na nedefinované číslo skupiny {0}.
+367	Odkaz na nedefinovaný název skupiny „{0}“.
+368	Neplatný název skupiny: název musí začínat písmenem, číslicí nebo podtržítkem.
+369	Nerozpoznaná konstrukce skupiny.
+370	Vypršel čas, který má modul regulárních výrazů na porovnání vzoru se vstupním řetězcem. Příčin může být mnoho, například velmi rozsáhlý vstup nebo nadměrné zpětné vyhledávání způsobené vnořenými kvantifikátory a zpětnými odkazy.
+371	Bajty {0} na indexu {1} nelze převést ze zadané znakové stránky do Unicode.
+372	Hlášení systému: {0}
+373	Centrální adresář archivu je poškozen.
+374	Počet položek uvedený v záznamu End Of Central Directory neodpovídá počtu položek v centrálním adresáři.
+375	Posun k centrálnímu adresáři se nevejde do typu Int64.
+376	Rozdělené a vícedílné archivy nejsou podporovány.
+377	Zašifrované položky vyžadují heslo.
+378	Porovnání
+379	Zpět do editoru
+380	Dvoucestné
+381	Třícestné
+382	Zdroje
+383	Hromadná kontrola
+384	Zvolit soubor…
+385	Vlastnosti zdroje
+386	Odebrat zdroj
+387	Původní OCR
+388	Aktuální EPUB
+389	Naskenované PDF
+390	Porovnání stylů
+391	Struktura HTML
+392	Možnosti rozdílů
+393	První změna
+394	Poslední změna
+395	Všechny změny
+396	Potvrzené
+397	Obnovené
+398	Přeskočené
+399	Stav změny
+400	Formátování
+401	Typy
+402	Viditelné změny
+403	Protokol o kontrole
+404	Dávka
+405	Čtení po řádcích
+406	Viditelné referenční zdroje
+407	Zobrazit referenční originál
+408	Zobrazit referenční naskenované PDF
+409	Ponechte viditelný alespoň jeden referenční zdroj.
+410	Originál je skrytý. Zůstává připojen a porovnání se nemění.
+411	Originál je opět zobrazen.
+412	Naskenované PDF je skryté. Zůstává připojeno i se svým zarovnáním.
+413	Naskenované PDF je zobrazeno.
+414	Chcete-li originál zobrazit, nejprve jej připojte.
+415	Chcete-li naskenované PDF zobrazit, nejprve je připojte.
+416	Viditelné referenční zdroje zvolíte v pracovním prostoru Porovnání.
+417	Zrušit
+418	Prostředek rozložení musí být konečné kladné číslo: {0}
+419	Zavřít
+420	Zděděno
+421	Náhled
+422	Uložit
+423	Přejít
+424	Použití vybraného stylu
+425	Importovat…
+426	{0} · {1}
+427	Použít
+428	[pevná mezera]
+429	Zvolte náhrady, které se mají použít
+430	Pozice ve zdroji {0}: {1} · {2} → {3}
+431	Aktuální HTML
+432	Vložit
+433	Jazyk
+434	Neurčeno
+435	Aktuální oddíl
+436	Celá kniha
+437	Exportovat…
+438	Navržené změny: {0}
+439	Výběr
+440	Zarovnat na střed
+441	Zarovnat vlevo
+442	Zarovnat vpravo
+443	Použít v konceptech
+444	Exportovat EPUB
+445	Nejprve otevřete revizi EPUB.
+446	Přejmenovat
+447	Validace
+448	Zarovnání
+449	Dotčené soubory
+450	Chyba
+451	Upozornění
+452	kurzíva
+453	Vložit s možnostmi
+454	Originál
+455	Revize
+456	Koncept
+457	Lze upravovat
+458	Jen pro čtení
+459	Poznámky pod čarou
+460	{0} · {1} · {2} · {3}
+461	Text
+462	{0} · {1} · {2}
+463	Vynechané neplatné koncepty ({0})
+464	Možnosti
+465	Změny
+466	Přesunout prvky
+467	Pravidla transformace CSS
+468	Pravidla transformace HTML
+469	Pravidla transformace textu
+470	CSS
+471	Prvek
+472	Formátování
+473	Odstavec
+474	Styl
+475	Typografie
+476	Další skupiny
+477	Další položky galerie
+478	Předchozí položky galerie
+479	Velikost odsazení ve sloupcích
+480	Levý okraj
+481	Řádkování
+482	Pravý okraj
+483	{0} {1}
+484	Vypnuto
+485	Zapnuto
+486	{0} · {1}
+487	EPUB s. {0}
+488	Kontrola
+489	Každý prostředek HTML má vlastní editor a koncept. Výběr, psaní, vkládání a úpravy odstavců zůstávají v rámci daného souboru. Spojení nebo rozdělení souborů EPUB vyžaduje samostatný strukturní příkaz a zde není k dispozici.
+490	Další karty
+491	Tmavý
+492	Světlý
+493	Obsah
+494	není vybrána kniha
+495	Přizpůsobit šířce
+496	Opravy použité v konceptu revize: {0}.
+497	Zatímco byly otevřeny opravy, změnil se zdroj, výběr nebo profil. Vaše novější úpravy zůstaly zachovány.
+498	Vyberte odpovídající objekt v dokumentu.
+499	Aktuální XHTML
+500	Zapnuto
+501	Vypnuto
+502	Nepoužité úpravy nejsou zahrnuty.
+503	Vyhledat slovo po kliknutí
+504	Kliknutím slovo vyhledáte, klávesou F2 začnete upravovat text.
+505	Po kliknutí
+506	Jazyk slovníku
+507	Auto
+508	Vyhledat slovo ve slovníku
+509	Vyhledá slovo ve slovnících importovaných pro jeho jazyk. Čtou se jen tyto soubory; na wiktionary.org se slovo odešle pouze tehdy, když stisknete Otevřít ve Wikislovníku. Slovo, které ve slovníku chybí, není chyba. Přidanému slovníku se přiřadí jazyk z pole Jazyk.
+510	Slovo
+511	Vyhledat
+512	Hesla
+513	Importované slovníky
+514	Přidat slovník…
+515	Odebrat slovník
+516	Počet hesel nalezených pro „{1}“: {0}.
+517	Žádný importovaný slovník tohoto jazyka slovo „{0}“ neobsahuje. To neznamená, že je slovo chybné.
+518	Při vyhledávání se nepodařilo zkontrolovat všechny slovníky.
+519	Pro tento jazyk ({0}) není importován žádný slovník. Chcete-li vyhledávat slova, přidejte slovník StarDict.
+520	jazyk není nastaven
+521	Napište slovo nebo před otevřením vyhledávání umístěte kurzor do slova.
+522	{0} – {1} ({2})\n{3}
+523	přesná shoda
+524	jiná velikost písmen
+525	tvar slova
+526	jiné písmo
+527	{0} · {1} · hesla: {2}
+528	{0} – nelze přečíst: {1}
+529	Slovník „{0}“ byl přidán (hesla: {1}).
+530	Slovník {0} byl odebrán ze seznamu; jeho soubory zůstaly beze změny.
+531	Vybraný slovník se změnil. Zkontrolujte aktualizovaný seznam a zkuste to znovu.
+532	Seznam slovníků se nepodařilo uložit.
+533	Importovat slovník StarDict (.ifo)
+534	Slovník nebyl přidán: {0}
+535	Otevřít ve Wikislovníku
+536	Otevře stránku slova na wiktionary.org ve vašem prohlížeči. Slovo se odešle jen po stisknutí tohoto tlačítka.
+537	Stránka slova na webu {0} byla otevřena v prohlížeči.
+538	Prohlížeč se pro {0} nepodařilo otevřít; nic nebylo odesláno.
+539	Vyhledat slovo vedle textu
+540	Zvýraznění
+541	Vyhledat slovo
+542	Nastavení slovníků
+543	Přidat poznámku
+544	{0} · {1}
+545	Čtou se jen importované slovníky. Slovo se odešle pouze tehdy, když otevřete Wikislovník.
+546	Slovník
+547	Upravte tento odstavec v zobrazení Kód, aby se zachovalo jeho značkování XHTML.
+548	Vybraný odstavec již neexistuje.
+549	Náhrada nemůže přesahovat hranice souborů XHTML. Nahrazujte v každém souboru zvlášť.
+550	Stránka EPUB {0}
+551	 · #{0}
+552	Nejprve otevřete upravitelnou revizi EPUB.
+553	Překrývající se nebo neplatné rozsahy náhrad v souboru {0}
+554	Překrývající se rozsahy vykresleného textu v souboru {0}
+555	Substituce zachycených skupin a kontextu z regulárních výrazů nejsou v textu náhrady podporovány. Použijte doslovnou náhradu bez $1, ${{name}}, $&, $$ a podobných zápisů.
+556	Hledání ve vykresleném textu
+557	Náhrada nemůže rozdělit skalární hodnotu Unicode. Upravte regulární výraz tak, aby odpovídal celým znakům.
+558	Nahrazovat lze jen v upravitelném obsahu revize.
+559	Nejprve vyberte výsledek hledání v revizi.
+560	Rozsah vykresleného textu nelze spolehlivě přiřadit ke zdroji. Spusťte příkaz Najít znovu.
+561	Revize se změnila. Zobrazte náhled nahrazení znovu.
+562	Zdroj se změnil. Nic nebylo nahrazeno; zobrazte náhled znovu: {0}
+563	Zdroj se od hledání změnil. Spusťte příkaz Najít znovu: {0}
+564	Tato shoda ve vykresleném textu zahrnuje vygenerovaný oddělovač nebo nepodporovanou či neúplnou hranici textu. Vyberte celý text v rámci jednoho souboru a zkuste to znovu.
+565	Aktivní zdroj.
+566	{0} · {1} · {2} · {3}
+567	Svislé tečkované čáry označují obsah bez protějšku. Vodorovné tečkované čáry označují místo přidané k zarovnání odpovídajícího textu.
+568	Obrázek knihy
+569	Odkaz na obrázek {0} najdete v zobrazení Kód.
+570	Na této stránce není text ani obrázek, k němuž by se dala připojit kresba perem.
+571	Kresba perem na stránce
+572	Nelze zobrazit: {0}.
+573	Chcete-li vidět obsah prvku <{0}>, otevřete jej v zobrazení Kód.
+574	Text odstavce
+575	Rozsahy s přímým formátováním: {0}
+576	Pravítko zobrazení dokumentu v pixelech CSS
+577	Nepoužitý koncept.
+578	Klikněte na místo, kde chcete psát, nebo upravte vybraný text klávesou F2.
+579	Vyberte tento obrázek a příkazem Vložit nebo upravit obrázek změňte jeho zdroj a popis pro přístupnost.
+580	{0} · tloušťka {1} · šířka {2} · {3} · glyfy: {4:N0}
+581	AaBbCc 0123 ČčĎďĚěŘřŠšŽž
+582	skloněné
+583	vzpřímené
+584	{0} × {1} px
+585	Neplatný nepoužitý koncept.
+586	Pro tento druh prostředku není náhled k dispozici.
+587	Otevřít v zobrazení Kód
+588	Text můžete vybírat a kopírovat. Tento zdroj nelze změnit.
+589	Změnit šířku sloupců zdrojů {0} a {1}
+590	Změnit velikost panelů Kód a Návrh
+591	Změnit velikost obou zobrazení dokumentu
+592	Velikost změníte tažením nebo klávesami se šipkami vlevo a vpravo. Klávesa Home nebo dvojité kliknutí panely vyrovná.
+593	Velikost změníte tažením nebo klávesami se šipkami nahoru a dolů. Klávesa Home nebo dvojité kliknutí panely vyrovná.
+594	Velikost změníte tažením nebo klávesami se šipkami vlevo a vpravo. Klávesa Home nebo dvojité kliknutí vyrovná všechny sloupce zdrojů.
+595	{0} · {1}
+596	Bez náhledu: tyto bajty nejsou čitelné písmo.
+597	Bez náhledu: tyto bajty nejsou čitelný obrázek.
+598	Úpravy mění koncept revize. Použití, uložení ani export nikdy nepřepíší původní zdroj.
+599	Neplatný koncept
+600	Neplatný zdroj

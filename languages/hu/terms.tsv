@@ -1,0 +1,284 @@
+Original	Eredeti
+Revision	Revízió
+Draft	Piszkozat
+Comparison	Összehasonlítás
+Changes	Változások
+Correction	Javítás
+Reviewed	Átnézve
+Synchronization	Szinkronizálás
+Code	Kód
+Design	Tervező
+Split	Osztott
+Workspace	Munkaterület
+Panels	Panelek
+Inspector	Vizsgáló
+Recovery versions	Helyreállítási verziók
+Annotations	Széljegyzetek
+Highlight	Kiemelés
+Bookmarks	Könyvjelzők
+Ink	Szabadkézi rajz
+OCR	OCR
+Scan	Szkennelt kép
+Source coordinates	Forráskoordináták
+Rules	Szabályok
+Dry run	Próbafuttatás
+Accept	Elfogadás
+Reject	Elutasítás
+Soft hyphen	Feltételes elválasztójel
+Contents	Tartalomjegyzék
+Index	Tárgymutató
+Manifest	Manifest
+Reading order (spine)	Olvasási sorrend (spine)
+Page list	Oldallista
+Page marker	Oldaljelölő
+Page break	Oldaltörés
+Metadata	Metaadatok
+Resources	Erőforrások
+Anchor	Horgony
+Footnote	Lábjegyzet
+Endnote	Végjegyzet
+Caption	Felirat
+Heading	Címsor
+Styles	Stílusok
+Theme	Téma
+Proofing	Nyelvi ellenőrzés
+Spelling	Helyesírás
+Grammar	Nyelvhelyesség
+Dictionary	Szótár
+Suggestion	Javaslat
+Validation	Validálás
+Findings	Észrevételek
+Problems	Problémák
+Citations	Hivatkozások
+Bibliography	Irodalomjegyzék
+References	Forrástételek
+Locator	Helymegjelölés
+Citation style	Hivatkozási stílus
+edition	kiadás
+Print profile	Nyomtatási profil
+Preflight	Nyomdai ellenőrzés
+Imposition	Kilövés
+Signature 16	16 oldalas ív
+Bleed	Kifutó
+Crop marks	Vágójelek
+Gutter	Kötésmargó
+Creep per sheet	Kúszás ívenként
+Running header	Élőfej
+Duplex	Kétoldalas
+Booklet	Füzet
+Hyphenation	Elválasztás
+Minimum widow lines	Fattyúsorok minimuma
+Minimum orphan lines	Árvasorok minimuma
+PDF outline / bookmarks	PDF-vázlat / könyvjelzők
+Transliteration	Átírás
+Accessibility	Akadálymentesség
+Image without alternative text	Kép helyettesítő szöveg nélkül
+Text with too little contrast	Túl kis kontrasztú szöveg
+Language	Nyelv
+Open	Megnyitás
+Save	Mentés
+Save as	Mentés másként
+Close	Bezárás
+Cancel	Mégse
+Apply	Alkalmazás
+OK	OK
+Yes	Igen
+No	Nem
+Insert	Beszúrás
+Delete	Törlés
+Remove	Eltávolítás
+Replace	Csere
+Edit	Szerkesztés
+Add	Hozzáadás
+Undo	Visszavonás
+Redo	Újra
+Copy	Másolás
+Cut	Kivágás
+Paste	Beillesztés
+Find	Keresés
+Search	Keresés
+Filter	Szűrő
+Select	Kijelölés
+Choose	Kiválasztás
+Show	Megjelenítés
+Hide	Elrejtés
+Move up	Feljebb
+Move down	Lejjebb
+Rename	Átnevezés
+Discard	Elvetés
+Restore	Visszaállítás
+Reset	Alaphelyzet
+Refresh	Frissítés
+Update	Frissítés
+Import	Importálás
+Export	Exportálás
+Preview	Előnézet
+Print	Nyomtatás
+Publish	Közzététel
+Run	Futtatás
+Stop	Leállítás
+Continue	Folytatás
+Retry	Újrapróbálás
+Browse	Tallózás
+New	Új
+Duplicate	Duplikálás
+Merge	Egyesítés
+Undock	Leválasztás
+Zoom	Nagyítás
+Settings	Beállítások
+Preferences	Beállítások
+Options	Beállítások
+Default	Alapértelmezett
+Custom	Egyéni
+Automatic	Automatikus
+None	Nincs
+All	Összes
+Current	Aktuális
+Previous	Előző
+Next	Következő
+First	Első
+Last	Utolsó
+File	Fájl
+Folder	Mappa
+Path	Elérési út
+Document	Dokumentum
+Book	Könyv
+Project	Projekt
+Edition	Kiadás
+Chapter	Fejezet
+Section	Szakasz
+Page	Oldal
+Paragraph	Bekezdés
+Sentence	Mondat
+Word	Szó
+Character	Karakter
+Line	Sor
+Column	Oszlop
+Row	Sor
+Cell	Cella
+Table	Táblázat
+List	Lista
+Image	Kép
+Cover	Borító
+Link	Link
+Target	Cél
+Label	Címke
+Note	Jegyzet
+Marker	Jelölő
+Selection	Kijelölés
+Caret	Kurzor
+Range	Tartomány
+Block	Blokk
+Element	Elem
+Attribute	Attribútum
+Property	Tulajdonság
+Value	Érték
+Class	Osztály
+Tag	Tag
+Selector	Szelektor
+Style sheet	Stíluslap
+Source	Forrás
+Text	Szöveg
+Font	Betűtípus
+Size	Méret
+Spacing	Térköz
+Margin	Margó
+Indent	Behúzás
+Alignment	Igazítás
+Colour	Szín
+Border	Szegély
+Layout	Elrendezés
+Panel	Panel
+Tab	Lap
+Window	Ablak
+Dialog	Párbeszédpanel
+Ribbon	Menüszalag
+Toolbar	Eszköztár
+Status bar	Állapotsor
+Button	Gomb
+Field	Mező
+Shortcut	Billentyűparancs
+Command	Parancs
+View	Nézet
+Theme	Téma
+Light	Világos
+Dark	Sötét
+High contrast	Kontrasztos
+Error	Hiba
+Warning	Figyelmeztetés
+Message	Üzenet
+Valid	Érvényes
+Invalid	Érvénytelen
+Unsaved	Nem mentett
+Saved	Mentve
+Applied	Alkalmazva
+Pending	Függőben
+Missing	Hiányzik
+Empty	Üres
+Unknown	Ismeretlen
+Available	Elérhető
+Unavailable	Nem érhető el
+Read only	Írásvédett
+Printer	Nyomtató
+Paper	Papír
+Sheet	Ív
+Header	Élőfej
+Footer	Élőláb
+Outline	Vázlat
+Profile	Profil
+Reader	Olvasó
+Editor	Szerkesztő
+Author	Szerző
+Title	Cím
+Publisher	Kiadó
+Year	Év
+Language	Nyelv
+Library	Könyvtár
+Collection	Gyűjtemény
+Record	Rekord
+Item	Tétel
+Identifier	Azonosító
+API key	API-kulcs
+Account	Fiók
+Password	Jelszó
+Rule	Szabály
+Pattern	Minta
+Regular expression	Reguláris kifejezés
+Match	Egyezés
+Replacement	Csere
+History	Előzmények
+Version	Verzió
+Backup	Biztonsági másolat
+Report	Jelentés
+Result	Eredmény
+Quotation marks	Idézőjelek
+Dash	Gondolatjel
+Superscript	Felső index
+Subscript	Alsó index
+Bold	Félkövér
+Italic	Dőlt
+Underline	Aláhúzott
+!commands	Commands and buttons are nouns: Mentés, Megnyitás, Fájl átnevezése (object with -ás/-ése). Never the imperative or the bare verb.
+!address	Sentences address the reader formally in the third person (Ön, without writing the word): Válasszon…, Jelölje ki…, Nyissa meg…
+!quotation marks	„…” outside, »…« inside. English '…' around an argument also becomes „…”.
+!numbers	The noun after a number stays singular, so {0} változás is right for every number; in summaries the plural noun and a colon: Változások: {0}.
+!arguments	Never join a suffix to an argument and do not put a bare a/az before one: use a(z) {0} or a noun after it ({0} fájl), or a colon.
+!ordinals	Stage {0}, Rule {0} and the like: {0}. fázis, {0}. szabály; line {0}, column {1}: {0}. sor, {1}. oszlop; page {0}: {0}. oldal.
+!abbreviations	Suffixes and compounds with a hyphen: EPUB-ban, EPUB-fájl, PDF-ben, XHTML-dokumentum, CSS-szabály, HTML-forrás, OCR-szöveg, ID → azonosító.
+!Original, Revision	Capital as the names of the two sides: az Eredeti, a Revízió; lower case where English has lower case (a revízió).
+!Design, Code, Split	In sentences with the word nézet: a Tervező nézetben, a Kód nézetben, az Osztott nézetben.
+!book design	The saved look of a book (Book design) is könyvterv, a book theme is könyvtéma. Only the view is Tervező.
+!spine, content document, package	In sentences the spine is olvasási sorrend; content document: tartalomdokumentum; package: csomag; navigation document: navigációs dokumentum.
+!link, reference, citation	Link: link. Reference to a file, ID or note: hivatkozás. Citation in the text: hivatkozás. Records of cited works: forrástételek.
+!change	Noun: változás; the verb: módosít/módosul. Proposed change: javasolt változás.
+!match, finding, result	Search match: egyezés; finding: észrevétel; result: eredmény (search results: találatok).
+!committed	véglegesített (applied to the Revision, no longer a draft).
+!discard, reject, cancel	Discard: elvetés; reject: elutasítás; button Cancel: Mégse; canceled: megszakítva.
+!stage, plan	Stage of the automation: fázis; plan: terv; as one step: egy lépésben.
+!pane, tab, dock	Pane: ablaktábla; document tab: lap; float: lebegtetés; redock: visszadokkolás; pin: rögzítés.
+!stale	elavult.
+!review	Noun átnézés, verb átnéz; reviewed copy: átnézett példány.
+!validate, check, audit	Validate: validál; check: ellenőriz; accessibility audit: akadálymentességi vizsgálat.
+!en dash, em dash	En dash: félkvirtmínusz; em dash: kvirtmínusz; hyphen: kötőjel; nonbreaking space: nem törhető szóköz.
+!library of styles	stílustár.
+!caret	kurzor; the mouse pointer: egérmutató.

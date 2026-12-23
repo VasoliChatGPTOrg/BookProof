@@ -1,0 +1,300 @@
+601	Írásvédett · Érvénytelen forrás
+602	{0} — ebben a könyvben
+603	{0} — általános CSS-betűcsalád
+604	{0} — nincs telepítve
+605	Csak az aktív könyvforrás. A nézetképpontok az olvasási geometriát szabályozzák, nem a nyomtatott oldalszámokat vagy az exportált CSS-t.
+606	Nézet alkalmazása
+607	Könyv betűtípusa
+608	EPUB-tipográfia
+609	Alsó margó
+610	Középre
+611	Kód a Tervező felett
+612	A Kód és az Osztott nézet beállításai
+613	Kód a Tervező mellett
+614	Kód betűmérete
+615	Kód betűmérete · aktív erőforrás
+616	Kód méretaránya (%) · a dokumentumnagyítás szorzója
+617	Kód méretaránya százalékban
+618	CSS-szín (#RRGGBB)
+619	Dokumentumnézet beállításai
+620	Mindegyik margó a megfelelő papírméret legfeljebb 30%-a lehet.
+621	XML/CSS-összecsukás engedélyezése
+622	A könyv CSS-ének követése
+623	Betűtípus
+624	Összetartozó XML-tagek / CSS-zárójelek kiemelése
+625	Behúzási oszlopok · a Tab / Shift+Tab a piszkozatot szerkeszti
+626	Sorkizárt
+627	Rögzített szélességű
+628	Semleges korrektúranézet
+629	Választható sortérkép ehhez az erőforráshoz. Kattintással vagy a nyílbillentyűkkel a szöveg módosítása nélkül mozoghat a forrássorok között.
+630	Papírmagasság
+631	Papírszélesség
+632	Tipográfia
+633	Olvasási betűtípus
+634	Olvasási margók
+635	Rögzített szélességű
+636	Az olvasó úgy választja meg a szöveg méretét, térközeit és szélességét, hogy közben a könyv egyetlen bájtja sem változik.
+637	1 A lábjegyzet a törzsszövegnél kisebb betűvel jelenik meg.
+638	A második bekezdés a bekezdések közötti térközt mutatja, és azt, hogyan törnek a sorok a választott szélességnél és igazításnál.
+639	Az oldal mértéke
+640	Talpatlan
+641	Szépia
+642	Talpas
+643	Olvasási beállítások
+644	Olvasási nagyítás (%)
+645	Papír tördelése az ablaktábla szélességéhez
+646	Az újratördelés az ablaktáblán belül töri a szöveget. A rögzített papírszélesség vízszintes görgetést is lehetővé tesz. A Kód nézet és a PDF megtartja a saját elrendezését.
+647	Papír és nagyítás alaphelyzetbe
+648	Olvasási stílus
+649	Talpatlan
+650	Talpas
+651	Behúzási segédvonalak megjelenítése
+652	Forrásáttekintés megjelenítése
+653	Forrásáttekintés megjelenítése (sortérkép)
+654	Osztott elrendezés
+655	Osztott elrendezés · aktív könyvforrás
+656	Felső margó
+657	Legnagyobb szövegszélesség (px)
+658	Azonos betűtípust, nagyítást és oszlopszélességet használ mindkét Tervező ablaktáblában. A pontozott margó a pár nélküli tartalmat jelöli. A térközök a következő megbízható egyezést igazítják egymáshoz. A könyv stílusai és a PDF megtartják a saját beállításaikat.
+659	Betűméret (pt)
+660	Egységes tipográfia beállításai
+661	Mértékegységek
+662	Szóközök használata behúzáskor
+663	Nézetképpont
+664	{0} nézetbeállítás
+665	Forrássorok tördelése
+666	Nagyítás
+667	A kijelölésnek egyetlen XHTML-erőforráson belül kell maradnia.
+668	A rajzolás be van kapcsolva: a Tervező nézetben bárhová rajzolhat az oldalon. A szokásos szövegkijelöléshez válassza újra az eszközt.
+669	A radír be van kapcsolva: a Tervező nézetben kattintson egy vonásra, vagy húzza végig többön a teljes törlésükhöz. A befejezéshez válassza újra a radírt.
+670	A rajzolás ki van kapcsolva; az egérmutató szöveget jelöl ki.
+671	Itt nincs törölhető szabadkézi vonás.
+672	Egy szabadkézi vonás hozzáadva; a könyv nem módosult.
+673	Egy szabadkézi vonás törölve.
+674	Második nézet bezárása
+675	A második nézet bezárva.
+676	{0}: ugyanaz a piszkozat egy második nézetben is látható.
+677	Nincs osztott nézetű dokumentum.
+678	Második nézet
+679	Kód
+680	Tervező
+681	Második nézet: {0}
+682	Második nézet: {0} {1}, ugyanaz a piszkozat
+683	Jelöljön ki egy megnyitott könyvdokumentumot a nézet felosztásához.
+684	Előnézet betöltése…
+685	Előnézet: {0}
+686	A kijelölt változás megkeresve · csak az aktív ablaktáblában
+687	A kijelölt változás megkeresve · zárolt csoport
+688	A revízió piszkozatai megmaradtak; a véglegesített változások megkeresése előtt alkalmazza vagy vesse el őket
+689	{0}: nincs látható szöveghorgony
+690	PDF: ehhez a változáshoz nincs feloldott oldalhorgony
+691	{0}: a kijelölés túlnyúlik ezen a forrástartományon
+692	Kijelölt szöveg másolása
+693	A dokumentum egy másik nézetben módosult; szerkesztés előtt nyissa meg újra ezt a bekezdést.
+694	{0} · Az előnézet az utolsó érvényes XHTML-t mutatja. A Tervező nézetben való szerkesztés folytatásához javítsa a forrás hibáit.
+695	Írásvédett eredeti · {0}. Jelölje ki a szöveget, és másolja ezzel: {1}, vagy a helyi menüvel. A könyv tartalma itt nem szerkeszthető.
+696	Bekezdés kijelölése
+697	Aktív dokumentum.
+698	{0} · {1}
+699	{0} bezárása
+700	Dokumentum bezárása
+701	{0} dokumentum bezárása: {1}
+702	A dokumentum bezárása megszakítva.
+703	A dokumentum bezárása nem sikerült: {0}
+704	Többi bezárása
+705	{0} bezárva · az EPUB-erőforrás megmaradt
+706	Lebegtetés
+707	Érvénytelen, nem alkalmazott piszkozat. Alkalmazás, mentés vagy exportálás előtt javítsa a forrást.
+708	Szerkesztő teljes mérete
+709	Lap mozgatása balra
+710	Lap mozgatása jobbra
+711	{0} áthelyezve a(z) {1}. lapra · a piszkozatok megmaradtak
+712	Rögzítve.
+713	Írásvédett. Kijelölheti és másolhatja a szöveget.
+714	Megjelenítés az Erőforrásokban
+715	Osztás lefelé
+716	Osztás jobbra
+717	{0} rögzítve a lapjai elején
+718	{0} már nincs rögzítve
+719	A dokumentum módosult a bezárási kérdés közben. A bezárás megszakítva.
+720	A projekt mentése nem volt teljes. A dokumentum nyitva marad.
+721	Nem alkalmazott piszkozat. Az Alkalmazás frissíti a könyvet; a Mentés a projektet is elmenti.
+722	Lap rögzítésének feloldása
+723	Várja meg, amíg befejeződik az aktuális dokumentum- vagy fájlművelet.
+724	Szerkeszthető. Nincs nem alkalmazott piszkozat.
+725	A Tervező az utolsó érvényes XHTML-t mutatja · érvénytelen kód: {0}
+726	Az érvénytelen piszkozat megmarad. A Tervező nézet nem cserélheti le; javítsa a kódot, vagy kifejezetten vesse el a piszkozatot.
+727	A Tervező előnézetének frissítése…
+728	 · Kiegészítő HTML · az olvasási sorrenden kívül
+729	 · Fejezethatár
+730	Dokumentum kiválasztása
+731	AKTUÁLIS EPUB
+732	Aktuális EPUB
+733	Nincs megnyitott dokumentum. Válasszon egy erőforrást a Könyv panelen.
+734	Nincs betöltve: {0}
+735	{0} megnyitása
+736	EREDETI EPUB
+737	EREDETI OCR
+738	eredeti
+739	{0}, erőforráshatár: {1}
+740	revízió
+741	 · Forrásdokumentum
+742	Aktív nézet.
+743	 (aktív)
+744	Az aktuális erőforrás megjelenítése forráskódként.
+745	A könyv előnézete a támogatott tipográfiával és színekkel. A teljes XHTML-hez és CSS-hez nyissa meg a Kód vagy az Osztott nézetet. A könyv szkriptjei a Tervező nézetben nem futnak.
+746	 Előbb jelöljön ki egy HTML-erőforrást.
+747	Összekapcsolt Kód és Tervező nézet az aktuális HTML-hez.
+748	{0} nézet{1}
+749	{0}{1} A nézetváltás megőrzi a piszkozatokat.{2}
+750	{0}: a HTML-forrás nem érhető el ({1})
+751	{0}: a legközelebbi egyező szöveghatár
+752	{0}: érvénytelen kódpiszkozat megőrizve
+753	A blokkhatárok megjelenítéséhez váltson Tervező vagy Osztott nézetre.
+754	Aktuális dokumentumlap bezárása
+755	A Kód és az Osztott nézet beállításai frissítve
+756	Kód nézet: HTML XML CSS
+757	Az összehasonlítás teljes könyveket olvas, az XHTML-fájlok határain át. Ha csak az aktuális HTML-erőforrást szeretné látni, váltson a Szerkesztés munkaterületre.
+758	Folyamatos elrendezés
+759	Aktuális HTML-fájl
+760	Tervező nézet · XHTML-előnézet
+761	A közvetlen formázás megjelenítéséhez váltson Tervező vagy Osztott nézetre.
+762	A dokumentum papírja és nagyítása alaphelyzetbe állítva
+763	A dokumentumnézet beállításai frissítve · az EPUB tartalma nem módosult
+764	Teljes EPUB nézete
+765	Formázási jelek
+766	Formázási jelek elrejtve; a könyv tartalma nem módosult.
+767	Formázási jelek megjelenítve; a könyv tartalma nem módosult.
+768	Aktuális dokumentumlap mozgatása balra
+769	Aktuális dokumentumlap mozgatása jobbra
+770	Lap csak nem rögzített helyek között mozgatható.
+771	Következő dokumentumlap
+772	Az OCR-eltérések jelei az összehasonlítást mutatják; váltson az Összehasonlításra.
+773	Az OCR-eltérések jeleinek megjelenítéséhez váltson Tervező vagy Osztott nézetre.
+774	A lapok közötti váltáshoz nyisson meg egy másik dokumentumot.
+775	Oldaltörések elrejtése
+776	Oldaltörések egyszerű vonalként
+777	Oldaltörések cikcakkvonalként
+778	Oldalak
+779	Az oldalak a Tervező vagy az Osztott nézetben érhetők el. A Kód nézet folyamatos forrássorokat használ.
+780	Lap rögzítése
+781	Előző dokumentumlap
+782	A dokumentum papírjának és nagyításának alaphelyzetbe állítása
+783	Előbb jelöljön ki egy könyvforrást.
+784	Előbb jelöljön ki egy szöveges könyverőforrást.
+785	Jelöljön ki egy EPUB-forrást a szerkesztőjének vagy a dokumentum megjelenítésének módosításához. A PDF-nek saját oldalvezérlői vannak.
+786	Előbb jelöljön ki egy HTML/XHTML-könyvdokumentumot.
+787	Előbb jelöljön ki egy HTML/XHTML-könyvforrást.
+788	Jelölje ki a bezárni kívánt megnyitott könyvdokumentumot.
+789	Jelölje ki az átrendezni kívánt megnyitott könyvdokumentumot.
+790	Sortördelés
+791	Osztott nézet: Kód és Tervező
+792	A vonalzó a Tervező vagy az Osztott nézetben érhető el.
+793	Dokumentumvonalzó be/ki
+794	Használja a Tervező vagy az Osztott nézetet egy könyvforrásban.
+795	Üres karakterek
+796	Üres karakterek elrejtve; a könyv tartalma nem módosult.
+797	Üres karakterek megjelenítve; a könyv tartalma nem módosult.
+798	Hiányoznak az előnézeti könyv adatai.
+799	──── {0} · Fejezethatár ────
+800	{0} a saját ablakában látható.
+801	{0} ismét a dokumentum-ablaktáblában van.
+802	{0} a saját ablakában látható. A Visszadokkolás ide helyezi vissza.
+803	Egyetlen dokumentum sincs saját ablakban.
+804	Visszadokkolás
+805	Húzza a dokumentumlapokra, hogy a dokumentum visszakerüljön az ablaktáblába
+806	Jelölje ki a lebegtetni kívánt megnyitott könyvdokumentumot.
+807	{0} · {1}{2} · hely kijelölve
+808	Ennek az elemnek nincs látható blokkja a Tervező nézetben. A forrását a Kód nézetben tekintheti meg.
+809	Kód és Tervező összekapcsolt görgetése be/ki
+810	A Kód és a Tervező görgetése ennél a forrásnál összekapcsolva
+811	A Kód és a Tervező ennél a forrásnál egymástól függetlenül görgethető
+812	A Kód és a Tervező nézetablakának összekapcsolásához használja az Osztott nézetet egy könyvforrásban.
+813	Kód
+814	Tervező
+815	Nincs kijelölt dokumentum
+816	Osztott
+817	Másoláshoz vagy kivágáshoz jelöljön ki szöveget a Kód vagy a Tervező nézetben.
+818	Szöveg kivágásához nyissa meg a bekezdést szerkesztésre, vagy használja a Kód nézetet.
+819	A kijelölt szöveg kivágva a vágólapra.
+820	A kijelölt szöveg a vágólapra másolva.
+821	Vágólap
+822	Tartalom
+823	Kezdőlap
+824	Oldaljelölő
+825	Egyszerű szöveg beillesztése
+826	Irányított beillesztés…
+827	Formátummásoló
+828	Behúzás csökkentése
+829	Behúzás növelése
+830	Előtte…
+831	Utána…
+832	Bekezdésköz
+833	Blokk tulajdonságai
+834	Frissítés a kijelölésből
+835	Aktív stílus
+836	Stílusgyűjtemény
+837	Módosítás
+838	Előfordulások keresése
+839	Definíciók
+840	Hasonlók egyesítése
+841	Csere
+842	Nem használtak eltávolítása
+843	Stílushasználat
+844	Optimalizálás
+845	Könyvtár
+846	Könyvtémák gyűjteménye
+847	Téma alkalmazása
+848	Téma tulajdonságai
+849	Témadefiníciók
+850	Téma importálása
+851	Téma exportálása
+852	Táblázat beszúrása…
+853	Vágólapról
+854	Unicode…
+855	Szimbólum
+856	Jelölő beszúrása
+857	Automatikus növelés
+858	PDF-oldal használata…
+859	Linkek
+860	Stílusműveletek
+861	Osztályleltár
+862	{0} már létezik ebben a könyvben.
+863	Az új dokumentumnak .xhtml kiterjesztésűnek kell lennie.
+864	Az NCX-nek navigációs térképet kell tartalmaznia, mielőtt az irodalomjegyzék fejezete linket kaphat belőle.
+865	A borító a könyvben lévő JPEG-, PNG-, GIF-, WebP- vagy SVG-kép lehet.
+866	Adjon címet az új dokumentumnak.
+867	Adjon meg egy fájlnevet mappa nélkül, betűkkel, számjegyekkel, kötőjelekkel, aláhúzásjelekkel és pontokkal.
+868	Adja meg a nyomtatott oldalszámot.
+869	Adjon címkét a bejegyzésnek.
+870	Válassza ki azt a dokumentumot vagy töredéket, amelyre a bejegyzés mutat.
+871	Hagyja meg a(z) {0} kiterjesztést, hogy a fájl megőrizze a típusát.
+872	Nyisson meg egy EPUB-revíziót a fájljainak hozzáadásához, átnevezéséhez, eltávolításához vagy átrendezéséhez.
+873	Nyisson meg egy EPUB-revíziót a csomag metaadatainak szerkesztéséhez.
+874	Oldallista hozzáadásához navigációs dokumentum és meglévő oldalszámozás nélküli könyv szükséges.
+875	A(z) {0}. oldal nem alkalmazható: {1}
+876	A(z) {0}. oldal többször szerepel a listában.
+877	#{0} itt: {1} nem oldaljelölő.
+878	{0} több oldalnak is célja.
+879	Szakasztörés a törzs legfelső szintű blokkjai közé, vagy egy ilyen blokk elejére vagy végére kerülhet, és mindkét oldalán tartalomnak kell lennie.
+880	Ha blokkokat szeretne másik dokumentumba áthelyezni, helyezze a kurzort egy bekezdésbe, címsorba vagy más blokkba, vagy jelöljön ki többet.
+881	{0}. bejegyzés ({1}): {2}
+882	A bejegyzés több mint egy szinttel mélyebb az előtte állónál.
+883	{1}: nincs {0} azonosítójú eleme.
+884	{0}: „{1}” nem rendelkezik azonosítóval, amelyre link mutathatna
+885	{0} nem tartalomdokumentum.
+886	{0} nincs az olvasási sorrendben, ezért az olvasók folyamatos olvasáskor nem érhetik el.
+887	{0} nem mozgatható tovább az olvasási sorrendben.
+888	{0} a tartalmát felolvasó médiaátfedéssel rendelkezik, ezért a tartalma nem helyezhető át olyan dokumentumba, amelyben nincs meg ez az átfedés.
+889	{0}: nincs tartalom befogadására alkalmas törzse.
+890	{0} nincs az olvasási sorrendben.
+891	{0} az első dokumentum az olvasási sorrendben.
+892	{0} az utolsó dokumentum az olvasási sorrendben.
+893	{0} nem használja ezt: {1}, pedig {2} tartalmának szüksége van rá, hogy ugyanúgy nézzen ki és működjön. Előbb adja hozzá ott.
+894	{0}: legalább egy blokknak benne kell maradnia. Az összes áthelyezéséhez egyesítse a dokumentumokat.
+895	A(z) {0} előtag mást jelent itt: {1}, ezért ez a tartalom nem helyezhető át oda.
+896	{0} az EPUB-tárolóhoz tartozik, ezért nem nevezhető át és nem távolítható el.
+897	{0}: még {1} hivatkozás mutat rá, például innen: {2}. Előbb módosítsa vagy távolítsa el ezeket.
+898	A könyv fájljai a művelet alkalmazása előtt módosultak. Próbálja újra.
+899	{0} a navigációs dokumentum, amelyre az EPUB 3-könyvnek szüksége van.
+900	A navigációs dokumentumban nincs bejegyzéslistát tartalmazó toc nav elem.

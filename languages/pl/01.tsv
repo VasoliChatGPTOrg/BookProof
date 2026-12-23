@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Niepokazane zmienione wiersze: {0}.
+5	Użyj w etapie
+6	Zaakceptowana · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Odrzucona · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Zmiana {0} reguły „{1}” w {2}: {3}. Obowiązująca wartość {4} przed zmianą: {5}; po zmianie: {6}.
+9	Zmiana {0} reguły „{1}” w {2}: {3}. Obowiązująca wartość {4} przed zmianą: {5}; po zmianie: {6}. Deklaracja z arkusza stylów oznaczona jako important zastępuje nową deklarację.
+10	{0} ({1})
+11	Operacje na stylu
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Proponowane zmiany: {0}. Wybrane elementy: {1}. Zmienione dokumenty: {2}. Zmiany zastąpione przez arkusz stylów: {3}.
+15	Reguły są wykonywane w podanej kolejności. Każda reguła zmienia atrybut style elementów wybranych przez jej selektor w dokumentach treści wersji poprawionej; żaden arkusz stylów nie jest edytowany i nic nie jest wczytywane ani uruchamiane. Przebieg próbny niczego nie zmienia; polecenie „Zastosuj” zapisuje zaakceptowane zmiany jako jeden krok, który można cofnąć. Oryginał nigdy nie jest zmieniany.
+16	Aktywny profil walidacji nie zezwala na style wbudowane, więc zastosowanie zmian zostanie odrzucone; najpierw zezwól na nie w profilu walidacji.
+17	atrybut style
+18	niezadeklarowane
+19	Zaakceptowana · {0}. {1} · {2} · {3}: {4} → {5}
+20	Nie można zaakceptować · {0}. {1} · {2} · {3}: link w {5} prowadzi do „{4}”
+21	Odrzucona · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operacja
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor lub XPath
+25	Proponowane zmiany: {0}. Wybrane elementy: {1}. Zmienione dokumenty: {2}. Zmiany, które uszkodziłyby link: {3}.
+26	Reguły są wykonywane w podanej kolejności. Każda reguła wybiera elementy w treści (body) dokumentów wersji poprawionej za pomocą selektora CSS lub wyrażenia XPath zaczynającego się od ukośnika (nazwy elementów mają prefiks h:), po czym zmienia ich nazwę, otacza je, usuwa ich otoczenie, usuwa je same lub zmienia jeden atrybut. Selektory odczytują dokumenty w stanie sprzed wykonania reguł. Skrypty, procedury obsługi zdarzeń, treści osadzone i odwołania zdalne są odrzucane, a zmiany, która uszkodziłaby link, nie można zaakceptować. Przebieg próbny niczego nie zmienia; polecenie „Zastosuj” zapisuje zaakceptowane zmiany jako jeden krok, który można cofnąć. Oryginał nigdy nie jest zmieniany.
+27	(usunięto)
+28	Miejsce docelowe
+29	Przenieś elementy wybrane przez selektor źródłowy przed jedyny element wybrany przez selektor docelowy w tym samym dokumencie, za niego lub do jego wnętrza. Można podać selektor CSS lub wyrażenie XPath zaczynające się od / lub (. Przebieg próbny niczego nie zmienia; identyfikatory są przenoszone razem z elementami, więc linki nadal działają.
+30	{0}: nie można przenieść {1}: {2}
+31	{0}: {1} → {2}; przenoszone identyfikatory: {3}
+32	Wiersze, z których i do których trafią przenoszone elementy
+33	brak
+34	Wyświetl podgląd, aby zobaczyć, co zostanie przeniesione.
+35	Selektor przenoszonych elementów nie wybiera niczego w książce.
+36	Położenie
+37	Za miejscem docelowym
+38	Przed miejscem docelowym
+39	Na początku miejsca docelowego
+40	Na końcu miejsca docelowego
+41	Planowane przeniesienia
+42	Elementy do przeniesienia: {0}, dokumenty: {1}.
+43	selektor miejsca docelowego wybiera więcej niż jeden element
+44	miejsce docelowe leży wewnątrz przenoszonego elementu
+45	miejsca docelowego nie ma w tym dokumencie
+46	miejsce docelowe nie dopuszcza tam tych elementów
+47	W jednym z dokumentów przeniesienie jest niemożliwe; nic nie można zapisać.
+48	Elementy do przeniesienia
+49	Zaakceptuj
+50	Zaakceptuj wszystkie
+51	Zaakceptowane: {0} z {1}.
+52	Zastosuj zaakceptowane zmiany
+53	Zaakceptowana · {0}. {1} · {2}: „{3}” → „{4}”
+54	Odrzucona · {0}. {1} · {2}: „{3}” → „{4}”
+55	zaakceptowana
+56	odrzucona
+57	Proponowane zmiany
+58	Kod źródłowy z zaakceptowanymi zmianami
+59	Kod źródłowy przed zmianami
+60	Zmiana {0} reguły „{1}” w {2}: {3}.
+61	Zmiana {0} reguły „{1}” w {2}: {3}. Odczytuje tekst zapisywany przez zmiany {4}, więc jest akceptowana tylko razem z nimi i pokazywana tam, gdzie leży ich pierwotny tekst.
+62	Wybierz zmianę, aby porównać kod źródłowy przed nią i po niej.
+63	Kod źródłowy w obecnej postaci
+64	Przebieg próbny
+65	{0} {1}
+66	Odmówiono przebiegu próbnego: {0}
+67	Uruchom przebieg próbny, aby zobaczyć listę zmian, które wprowadziłyby reguły. Nic się nie zmieni, dopóki ich nie zastosujesz.
+68	Wykonywanie reguł na kopiach wersji poprawionej…
+69	Wykonano tylko „{0}”; polecenie „Zastosuj” zapisze wyłącznie jej zaakceptowane zmiany.
+70	Wykonaj próbnie wybraną regułę
+71	Reguły zmieniły się po przebiegu próbnym. Uruchom go ponownie, aby zobaczyć listę zmian tych reguł.
+72	Proponowane zmiany: {0}. Dopasowania: {1}. Zmienione dokumenty: {2}. Pominięte puste dopasowania: {3}.
+73	↵
+74	Odrzuć
+75	Odrzuć wszystkie
+76	Dodaj regułę
+77	Reguła {0}
+78	Dokumenty odczytywane przez regułę
+79	Reguła jest włączona
+80	Dopasowanie
+81	Reguły
+82	Tekst dosłowny
+83	Uwzględnij wielkość liter
+84	Przenieś w dół
+85	Przenieś w górę
+86	Nazwa
+87	Nie ma jeszcze żadnych reguł. Dodaj regułę, aby rozpocząć.
+88	Znajdź
+89	Wyrażenie regularne
+90	Usuń regułę
+91	Zamień na
+92	{0}. {1}
+93	{0} · zmiany: {1}, dopasowania: {2}
+94	{0} (wyłączona)
+95	{0} (nie można wykonać)
+96	Zakres
+97	Wszystkie dokumenty treści
+98	Wybrane dokumenty
+99	Tylko całe wyrazy
+100	Eksportuj reguły
+101	Wyeksportowano reguły (liczba: {0}) do {1}.
+102	Reguły są wykonywane w podanej kolejności na tekście dokumentów treści wersji poprawionej, nigdy na kodzie znaczników. Przebieg próbny niczego nie zmienia; polecenie „Zastosuj” zapisuje zaakceptowane zmiany jako jeden krok, który można cofnąć. Oryginał nigdy nie jest zmieniany.
+103	Importuj reguły
+104	Zaimportowano reguły (liczba: {0}) z {1}; ponownie uruchom przebieg próbny.
+105	Nie wyeksportowano reguł: {0}
+106	Nie zaimportowano reguł: {0}
+107	⇥
+108	{0}. Przesłanki: {1}
+109	{0} · {1}
+110	duża pewność
+111	mała pewność
+112	średnia pewność
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Proponuje naprawy tekstu OCR we wszystkich dokumentach treści wersji poprawionej. Każda reguła jest wyłączona, dopóki jej nie włączysz, i proponuje zmianę tylko tam, gdzie przemawiają za nią przesłanki. Przypisy, linki i znaczące puste znaczniki są zachowywane. Podgląd odczytuje kopie wersji poprawionej i jej prawidłowych szkiców. Przejrzyj każdą propozycję wraz z przesłankami, a następnie zastosuj zaakceptowane jako jeden krok, który można cofnąć. Oryginał nigdy nie jest zmieniany.
+119	Zapis ASCII (stratny)
+120	Zapisuje litery ze znakami diakrytycznymi w ASCII, na przykład đ jako dj, a ß jako ss. Każda zmiana powoduje utratę informacji i ma ostrzeżenie; wyraz bez zapisu ASCII, na przykład zapisany cyrylicą, pozostaje bez zmian.
+121	{0} ⚠
+122	Serbska cyrylica na łacinkę
+123	Normalizuje tekst autora we wszystkich dokumentach treści wersji poprawionej, nigdy kod znaczników, atrybuty, komentarze, kod ani adresy. Podgląd odczytuje kopie wersji poprawionej i jej prawidłowych szkiców; przejrzyj każdą zmianę i zastosuj zaakceptowane jako jeden krok, który można cofnąć. Oryginał nigdy nie jest zmieniany.
+124	Normalizacja
+125	Serbska łacinka na cyrylicę
+126	Jest jednoznacznie zgodna z udokumentowanymi regułami.
+127	Zapisuje wszystkie cudzysłowy, wielokropki i myślniki w ASCII, na potrzeby systemów, które nie przyjmują niczego innego.
+128	Prosta interpunkcja
+129	Konwertuje całe wyrazy tekstu, którego językiem jest serbski. Tekst w innym języku, wyrazy obce, liczby rzymskie, kod i adresy pozostają bez zmian; niejednoznaczne lj, nj lub dž albo możliwa liczba rzymska są konwertowane z ostrzeżeniem.
+130	Zapisuje cudzysłowy, apostrofy, myślniki i wielokropki zgodnie z językiem danego tekstu: „…“ po serbsku, “…” po angielsku. Tekst bez określonego języka przyjmuje język książki; znak bez pary pozostaje bez zmian.
+131	Interpunkcja typograficzna
+132	Konwertuj też tekst bez zadeklarowanego języka
+133	Zmiana {0} ({1}) w {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: „{1}” · {2}
+136	Pozostawione bez zmian
+137	Podgląd
+138	Wyświetl podgląd, aby zobaczyć listę zmian. Nic się nie zmieni, dopóki nie zastosujesz zaakceptowanych.
+139	Odczytywanie kopii wersji poprawionej…
+140	Opcje zmieniły się po wyświetleniu podglądu. Wyświetl podgląd ponownie, aby zobaczyć listę zmian dla tych opcji.
+141	Proponowane zmiany: {0}. Zmienione dokumenty: {1}. Miejsca pozostawione bez zmian: {2}.
+142	Zachowaj ustawienia
+143	bez podziału
+144	podział strony przed
+145	od strony prawej
+146	od strony lewej
+147	 /
+148	Dopasowanie {0}: {1} w {2}, wiersz {3}, kolumna {4}, element <{5}>, kotwica #{6}. Kod źródłowy jest pokazany w obecnej postaci; książka nie jest zmieniana.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Wyświetl podgląd ustawień, aby zobaczyć, co do nich pasuje. Podgląd niczego nie zmienia.
+151	Ustawienia zmieniły się po wyświetleniu podglądu. Wyświetl podgląd ponownie, aby zobaczyć, co pasuje do tych ustawień.
+152	Pokazuje, gdzie wydruk znajduje początki rozdziałów, podziały stron, początek lektury, pierwszy obraz i pozycje spisu treści we wszystkich dokumentach z kolejności czytania wersji poprawionej. Podgląd odczytuje kopie wersji poprawionej i jej prawidłowych szkiców oraz podaje dla każdego dopasowania dokument, wiersz, kolumnę i element. W książce nic się nie zmienia: polecenie „Zachowaj ustawienia” zapisuje te ustawienia w profilu drukowania jako jeden krok, który można cofnąć w inspektorze. Oryginał nigdy nie jest zmieniany.
+153	Wykrywanie struktury
+154	Początek rozdziału ({0})
+155	Poziom spisu treści {0}
+156	Reguła podziału ({0})
+157	Pierwszy obraz, pominięty w druku: {0}
+158	Tu zaczyna się lektura
+159	linia powyżej, {0}
+160	Początki rozdziałów: {0}. Podziały stron: {1}. Pozycje spisu treści według poziomów: {2}. Nieodczytane dokumenty: {3}.
+161	Nieodczytane dokumenty
+162	Dodaj etap CSS
+163	Dodaj etap HTML
+164	Dodaj etap przenoszenia
+165	Dodaj etap tekstowy
+166	Zastosowano plan jako jeden krok. Etapy: {0}, dokumenty: {1}.
+167	Zastosuj wybrane etapy
+168	{0} (opiera się na odrzuconej zmianie)
+169	{0} (nowa)
+170	{0}. {1} · {2}: „{3}” → „{4}”
+171	;
+172	Dokumenty zmieniane przez plan
+173	Proponowane zmiany
+174	Po wcześniejszym odrzuceniu nie są już proponowane: {0}
+175	Plan wykonano ponownie. Zmiany zapisane: {0}, odrzucone: {1}, już nieproponowane: {2}.
+176	Zmienione wiersze wybranego dokumentu
+177	Wykonaj plan próbnie
+178	Anulowano przebieg próbny; nic się nie zmieniło.
+179	Nie można zastosować planu: {0}
+180	Plan się zmienił; przed zastosowaniem uruchom przebieg próbny.
+181	Etap {0} z {1}: {2}
+182	Rozpoczynanie przebiegu próbnego…
+183	Przebieg próbny: wykonane etapy: {0}, zmiany: {1}, dokumenty: {2}. Niczego jeszcze nie zastosowano.
+184	Edytuj reguły
+185	Eksportuj plan
+186	Importuj plan
+187	Przeniesienie
+188	Usuń etap
+189	{0}. {1}: zmiany {2}, dokumenty {3}
+190	{0}. {1}: odmowa — {2}
+191	{0}. {1}: nie wykonano
+192	Przebieg próbny według etapów
+193	Etap {0} obejmuje wszystkie dokumenty treści.
+194	Zachowano reguły etapu {0}; wykonaj plan ponownie.
+195	Etap {0} jest teraz wykonywany jako etap {1}.
+196	Etap {0} jest wyłączony.
+197	Etap {0} jest znów wykonywany.
+198	Usunięto etap {0} z planu.
+199	Wynik każdego etapu; zostaną zastosowane wybrane etapy
+200	{0}. {1} · {2} · reguły: {3}
+201	{0}. {1} · {2} · reguły: {3} · wyłączony
+202	Dokumenty objęte wybranym etapem (brak wyboru: wszystkie dokumenty treści)
+203	Etap {0} obejmuje wybrane dokumenty (liczba: {1}).
+204	Etapy planu
+205	Włącz lub wyłącz
+206	Zaakceptowane zmiany nie zmieniają żadnego dokumentu, więc niczego nie zapisano.
+207	Zastosowano zaakceptowane zmiany CSS ({0}) w dokumentach wersji poprawionej ({1}) jako jeden krok; można to cofnąć.
+208	Zastosowano zaakceptowane propozycje heurystyczne ({0}) w dokumentach wersji poprawionej ({1}) jako jeden krok; można to cofnąć.
+209	Zastosowano zaakceptowane zmiany HTML ({0}) w dokumentach wersji poprawionej ({1}) jako jeden krok; można to cofnąć.
+210	Przeniesione elementy: {0}, dokumenty: {1}.
+211	Zastosowano zaakceptowane zmiany normalizacyjne ({0}) w dokumentach wersji poprawionej ({1}) jako jeden krok; można to cofnąć.
+212	Projekt zmienił się podczas przeglądu struktury, więc nie zachowano ustawień.
+213	Zachowano ustawienia struktury w profilu drukowania; można to cofnąć w inspektorze. Książka nie została zmieniona.
+214	Profil drukowania zawiera już te ustawienia struktury, więc niczego nie zapisano.
+215	Zastosowano zaakceptowane zmiany z przekształceń ({0}) w dokumentach wersji poprawionej ({1}) jako jeden krok; można to cofnąć.
+216	Plan automatyzacji
+217	Wyeksportowano etapy (liczba: {0}) do {1}.
+218	Zaimportowano etapy (liczba: {0}) z {1}.
+219	Nie zaimportowano {0}: {1}
+220	Automatyzacja
+221	Plan
+222	Uruchom
+223	Plan automatyzacji nie ma jeszcze żadnych etapów.
+224	Trwa przebieg próbny planu.
+225	Najpierw uruchom przebieg próbny planu.
+226	Wybierz co najmniej jeden wykonany etap.
+227	Identyfikator {0} jest już używany w tym dokumencie.
+228	Nazwa kotwicy musi być prawidłowym identyfikatorem XML: najpierw litera lub podkreślenie, a potem litery, cyfry, łączniki, kropki lub podkreślenia.
+229	Wybierz niepusty obsługiwany element wbudowany, aby usunąć jego tagi.
+230	Wybierz obsługiwany element wbudowany do otoczenia tekstu.
+231	Wybierz zwykły tekst, obsługiwane formatowanie lub dopasowanie do stylu docelowego.
+232	Tekst w schowku zawiera znaki, których nie można zapisać w XHTML.
+233	Zawartość schowka przekracza limit wklejania. Wklej mniejsze zaznaczenie.
+234	Schowek nie zawiera obsługiwanego tekstu do wklejenia.
+235	Kod znaczników w schowku jest zbyt głęboko zagnieżdżony. Wklej zwykły tekst.
+236	Zaznaczonych bloków nie można edytować razem bez utraty ich struktury lub tożsamości.
+237	W widoku wizualnym nie można podzielić tego zaznaczenia ani wstawić w nim podziału wiersza.
+238	Tych bloków nie można połączyć bez utraty ich struktury lub atrybutów.
+239	Aby zwiększyć wcięcie pierwszego elementu, przed nim musi znajdować się inny element listy.
+240	Cel z fragmentem musi wskazywać istniejący identyfikator w zasobie XML.
+241	Linki mogą prowadzić do lokalnych zasobów książki lub jawnych adresów URL http, https, mailto i tel. Schematy wykonywalne i wszystkie inne są zablokowane.
+242	Podaj adres linku bez znaków sterujących oraz bez spacji na początku i na końcu.
+243	Ta lista zawiera elementy podrzędne inne niż elementy listy. Sprawdź jej strukturę w widoku kodu.
+244	Aby zmniejszyć wcięcie, zagnieżdżona lista musi być ostatnią zawartością elementu nadrzędnego. Sprawdź końcową zawartość w widoku kodu.
+245	Umieść kursor w tekście akapitu lub nagłówka, aby wstawić kotwicę.
+246	Umieść kursor wewnątrz elementu XHTML lub zaznacz jego zawartość.
+247	Umieść kursor wewnątrz elementu lub tagu XML.
+248	Umieść kursor w miejscu przerwy tematycznej, bez zaznaczenia.
+249	Aktywny profil walidacji nie zezwala na wklejaną strukturę.
+250	Zmień nazwę tagu zamykającego
+251	Zmień nazwę tagu otwierającego
+252	Nazwę można zmieniać w obrębie obsługiwanych tagów wbudowanych albo w obrębie tagów akapitu i nagłówka. Kontenery strukturalne i elementy obce wymagają edycji w kodzie źródłowym.
+253	Umieść kursor w elemencie treści dokumentu (body), aby edytować jego atrybuty.
+254	Zaznacz sąsiednie akapity lub elementy jednej listy XHTML.
+255	Zaznacz elementy listy, aby zwiększyć lub zmniejszyć wcięcie.
+256	Najpierw zaznacz w kodzie źródłowym zawartość do otoczenia.
+257	{0} występuje na liście dwa razy.
+258	{0} nie jest prawidłową nazwą ani wartością atrybutu.
+259	Element zmienił się przed zastosowaniem atrybutów. Otwórz atrybuty ponownie.
+260	Identyfikator {0} jest już używany w tym dokumencie.
+261	{0} nie jest prawidłowym identyfikatorem; identyfikator to nazwa XML bez spacji i dwukropków.
+262	Do {0} nadal prowadzą linki lub odwołania do identyfikatora (liczba: {1}); zmień je albo zmień nazwę identyfikatora.
+263	Przerwę tematyczną można wstawić w tekście akapitu albo między blokami treści lub sekcji, a nie wewnątrz nagłówków, list, tabel ani formatowania wbudowanego.
+264	Ten element zawiera bloki lub nieobsługiwaną zawartość; zmień jego nazwę w kodzie źródłowym.
+265	Otaczające tagi można usunąć tylko z obsługiwanej treści frazowej w zgodnym elemencie nadrzędnym.
+266	Usunięcie otaczających tagów usunęłoby atrybuty, takie jak identyfikatory, język, klasy lub odwołania. Najpierw zmień je w kodzie źródłowym.
+267	Otoczyć można tylko pełną treść frazową wewnątrz elementu body dokumentu XHTML; elementy blokowe i nieobsługiwane wymagają edycji w kodzie źródłowym.
+268	Dokument treści EPUB musi mieć element główny html w przestrzeni nazw XHTML.
+269	Tag XML jest niekompletny.
+270	Wybierz kolumnę w obrębie wybranego wiersza kodu źródłowego.
+271	Wybierz wiersz w obrębie bieżącego kodu źródłowego.
+272	Wybierz plik EPUB, HTML lub XHTML.
+273	Wybierz plik docelowy .epub dla przejrzanej kopii.
+274	Składnia CSS
+275	Dokument przekracza limit 64 MiB.
+276	Powtórzony zasób EPUB: {0}
+277	Powtórzony zasób: {0}
+278	Plik EPUB po rozpakowaniu przekracza limit rozmiaru.
+279	W kolejności czytania pliku EPUB nie ma czytelnych dokumentów XHTML.
+280	W pliku EPUB brakuje META-INF/container.xml.
+281	Brakuje pliku pakietu EPUB.
+282	Brakuje ścieżki pakietu EPUB.
+283	Kod źródłowy EPUB wymaga elementu głównego html w przestrzeni nazw XHTML.
+284	Eksport do EPUB wymaga wersji poprawionej w formacie EPUB.
+285	Eksport musi utworzyć osobną przejrzaną kopię. Wybierz ścieżkę inną niż ścieżki oryginału, wersji poprawionej, pliku PDF i projektu.
+286	Plik przekracza limit 512 MiB dla plików wejściowych.
+287	Nieprawidłowa bezwzględna ścieżka EPUB.
+288	Nieprawidłowa składnia CSS.
+289	Wiersz {0}, kolumna {1}: {2}
+290	{0}: {1}
+291	Brakuje dokumentu z kolejności czytania: {0}
+292	Można edytować tylko dokumenty treści HTML/XHTML.
+293	Można tu otwierać tylko odwołania do zasobów tej wczytanej książki.
+294	Cel odwołania nie jest zasobem tej wczytanej książki: {0}
+295	Tego zasobu nie można zarejestrować w manifeście EPUB wersji poprawionej.
+296	Zawartość zasobu musi zostać zainicjowana.
+297	Manifest zawiera sprzeczne wpisy tego zasobu. Przed edycją usuń sprzeczność w widoku kodu.
+298	Zasób już nie istnieje: {0}
+299	Ścieżka zasobu wychodzi poza książkę.
+300	Wybierz dokument treści HTML/XHTML.

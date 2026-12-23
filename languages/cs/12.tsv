@@ -1,0 +1,300 @@
+3301	Předchozí kapitola
+3302	Předchozí nadpis
+3303	Předchozí obrazovka
+3304	Kapitoly
+3305	Čistá obrazovka
+3306	Kreslit
+3307	Tok
+3308	Zvýraznění
+3309	Okraje
+3310	Navigace
+3311	Čtení
+3312	Kontrola
+3313	Zdrojové stránky
+3314	Značky v textu
+3315	Podtržení
+3316	Užší okraj pro poznámky
+3317	Širší okraj pro poznámky
+3318	Chcete-li přidat záložku, otevřete textový prostředek.
+3319	Toto je první kapitola knihy.
+3320	Toto je poslední kapitola knihy.
+3321	Nejprve otevřete zobrazení pro čtení některého dokumentu.
+3322	Vyberte záložku.
+3323	Vyberte anotaci.
+3324	Nejprve vyberte text, který chcete anotovat.
+3325	Dále v knize už není žádná zdrojová stránka.
+3326	Dříve v knize není žádná zdrojová stránka.
+3327	Tato kniha nemá seznam stránek ani značky stránek.
+3328	Stránky s označením {1}: {0}
+3329	Zdrojová stránka {0} · {1} z {2}
+3330	Zdrojové stránky se změnily; zvolte stránku znovu.
+3331	Bibliografie
+3332	Nadpis
+3333	Vloží citované a výslovně zahrnuté záznamy ve stylu {0} na místo kurzoru v dokumentu {1} jako jednu úpravu, kterou lze vrátit.
+3334	Položky: {0} · propojené citace: {1}
+3335	Vynechané propojené citace, protože jejich text už není v pořadí čtení knihy: {0}.
+3336	Položky
+3337	… a další položky: {0}.
+3338	Vložit bibliografii
+3339	Bibliografie vložena do konceptu. Počet položek: {0}.
+3340	Dokument nebo kurzor se změnil, zatímco byl dialog bibliografie otevřen, proto se nic nevložilo.
+3341	Vloží citované a výslovně zahrnuté záznamy ve stylu {0} za poslední blok dokumentu {1} jako jednu změnu, kterou lze vrátit.
+3342	Vloží citované a výslovně zahrnuté záznamy ve stylu {0} do nového dokumentu za dokument {1} jako jednu změnu, kterou lze vrátit.
+3343	Bibliografie vložena do dokumentu {1}. Počet položek: {0}.
+3344	Úroveň nadpisu
+3345	Nadpis {0}
+3346	Umístění
+3347	Na místo kurzoru
+3348	Na konec knihy
+3349	Do vlastního dokumentu
+3350	Tato nastavení se ukládají s projektem. Příkaz Aktualizovat citace použije změny na existující vytvořenou bibliografii a v témže kroku aktualizuje její citace.
+3351	Zahrnout i tyto necitované záznamy
+3352	Nejprve propojte citaci nebo vyberte záznamy v nastavení bibliografie.
+3353	Umístěte kurzor do kapitoly v pořadí čtení knihy, nebo zvolte jiné umístění v nastavení bibliografie.
+3354	Formát citací: {0}. {1} Určuje jej styl projektu {2}; chcete-li jej změnit, zvolte jiný styl v části Citační styl.
+3355	Citace se zapisují do poznámek pod čarou.
+3356	Citace zůstávají v textu.
+3357	Styl {0} nedefinuje bibliografii, proto se příkaz Vložit bibliografii odmítá, dokud je stylem projektu.
+3358	Umístění: {0}
+3359	Použít nastavení
+3360	Nastavení bibliografie jsou uložena v projektu. Kniha zůstává beze změny, dokud je nepoužije příkaz Vložit bibliografii nebo aktualizace citací.
+3361	Hledat styly
+3362	Citační styly
+3363	Hledání neodpovídá žádný styl.
+3364	Importovat soubor CSL…
+3365	Soubor stylu nelze použít: {0}
+3366	{0} (importováno)
+3367	{0} · styl projektu
+3368	Jazyk citací
+3369	Výchozí podle stylu
+3370	Angličtina (Spojené státy)
+3371	Srbština (latinka)
+3372	Srbština (cyrilice)
+3373	{0} · {1} · aktualizováno {2}
+3374	Dodávaný styl
+3375	Importováno z místního souboru a uchováno v projektu
+3376	autor–datum
+3377	autor
+3378	číselný
+3379	označení
+3380	poznámky
+3381	formát citací není uveden
+3382	Dodávaný styl se od zvolení v projektu změnil (uložená verze {0}). Opětovným použitím se uloží aktuální verze.
+3383	Náhled vykresluje všechny části stylu, které používá.
+3384	Co náhled podle svého hlášení nevykresluje (počet: {0}):
+3385	Chcete-li zobrazit náhled citací a bibliografie, zvolte styl.
+3386	Citace v knize (prvních {0} z {1})
+3387	Kniha zatím nemá propojené citace; bibliografie zobrazuje první záznamy knihovny.
+3388	Projekt nemá žádné reference pro náhled.
+3389	Tento styl nedefinuje bibliografii.
+3390	Náhled se nepodařilo vykreslit: {0}
+3391	Použít styl
+3392	Citační styl projektu je nyní {0}. Text citací v knize je beze změny.
+3393	Znovu vykreslí citace a bibliografii vytvořené programem BookProof ve stylu {0} ({1}) podle aktuálního pořadí čtení knihy, takže jejich čísla, pozice a přípony roků odpovídají knize. Text propojených citací a vytvořené citace, které jste upravili, zůstávají, jak jsou zapsány. Dokud aktualizaci nepoužijete, nic se nezmění; jde o jednu úpravu, kterou lze vrátit.
+3394	Změny: {0}; dokumenty: {1}.
+3395	Vytvořené citace a bibliografie už odpovídají stylu projektu a pořadí čtení knihy.
+3396	Citace {0} · {1}#{2}
+3397	Položka bibliografie {0} · {1}#{2}
+3398	Jazyk bibliografie · {0}#{1}
+3399	Nadpis bibliografie · {0}#{1}
+3400	Číslo poznámky citace {0} · {1}#{2}
+3401	Citace {0} se přesune do poznámky pod čarou · {1}#{2}
+3402	Citace {0} se přesune z poznámky pod čarou do textu · {1}#{2}
+3403	Před: {0}
+3404	Po: {0}
+3405	(žádné)
+3406	Ponecháno, jak je zapsáno
+3407	Všechny vytvořené citace i bibliografii lze aktualizovat.
+3408	Propojený text v {0}#{1} zůstává „{2}“; styl dává „{3}“.
+3409	Vytvořená citace v {0}#{1} byla upravena na „{2}“ a zůstává; styl dává „{3}“.
+3410	Vytvořená citace v {0}#{1} leží uvnitř textu propojené citace a zůstává „{2}“; styl dává „{3}“.
+3411	Styl nedává pro {0}#{1} žádný text, proto zůstává, jak je zapsáno.
+3412	Vytvořená bibliografie v {0}#{1} obsahuje kromě vytvořených položek i jiný obsah a zůstává, jak je zapsána.
+3413	Vytvořená bibliografie v {0}#{1} nezačíná nadpisem z prostého textu, proto její nadpis „{2}“ zůstává, jak je zapsán, místo uloženého „{3}“.
+3414	Poznámka pod čarou s vytvořenou citací v {0}#{1} obsahuje více než citaci „{2}“ a zůstává, jak je zapsána; styl dává v textu „{3}“.
+3415	Použít aktualizaci
+3416	Aktualizované citace a položky bibliografie: {0}; dokumenty: {1}.
+3417	Aktualizace mění revizi. Vyberte dokument revize; originál a PDF jsou jen pro čtení.
+3418	Import bibliografické knihovny je dostupný v aplikaci pro počítač.
+3419	Místní knihovna
+3420	Knihovna projektu
+3421	Zvolte cíl
+3422	Cíl importu
+3423	Záznamy: {0} · K importu: {1} · Duplicity: {2} · Konflikty: {3} · Neplatné: {4}. Importují se jen nové záznamy.
+3424	Importované bibliografické záznamy: {0}.
+3425	Místní knihovna se během otevřeného importu změnila. Chcete-li vidět aktuální záznamy, spusťte import znovu.
+3426	Místní bibliografickou knihovnu se nepodařilo přečíst.
+3427	Nejprve do projektu importujte bibliografickou knihovnu.
+3428	Text „{0}“ propojen beze změny. Počet záznamů: {1}.
+3429	Najít záznam
+3430	Bibliografické záznamy
+3431	Bez lokátoru
+3432	Lokátor
+3433	Hodnota lokátoru
+3434	Stránka
+3435	Kapitola
+3436	Oddíl
+3437	Odstavec
+3438	Svazek
+3439	Propojit
+3440	Text citace „{0}“ v dokumentu {1}. Text se nepřepisuje.
+3441	vydání {0}
+3442	V tomto projektu nejsou propojeny žádné citace.
+3443	Zrušit propojení
+3444	Citace ve výběru
+3445	Citace v tomto dokumentu
+3446	Všechny citace v knize
+3447	Zrušit propojení
+3448	Odeberou se jen propojení se záznamy knihovny. Text citací, bibliografie, poznámky, ID a záznamy zůstanou, jak jsou.
+3449	Propojení citací, která se odeberou: {0}.
+3450	Odebraná propojení citací: {0}; text je beze změny.
+3451	Citované záznamy v pořadí
+3452	Předpona
+3453	Přípona
+3454	Vynechat autora
+3455	Přesunout nahoru
+3456	Přesunout dolů
+3457	Odebrat
+3458	Přidat
+3459	Ve výběru není právě jedna propojená citace. Vyberte ji, nebo text propojte příkazem Propojit existující.
+3460	Citace „{0}“ aktualizována; text je beze změny. Počet citovaných záznamů: {1}.
+3461	Na místě kurzoru v dokumentu {0}. Citace se vykreslí v jazyce svého textu, „{1}“.
+3462	Vybraný text: „{0}“
+3463	Vybraný text
+3464	Ponechat a přidat citaci na místo kurzoru
+3465	Nahradit citací
+3466	Chcete-li vidět citaci, přidejte záznam.
+3467	Vložit
+3468	Během sestavování citace se změnil kurzor, koncept nebo knihovna. Nic nebylo vloženo; přidejte ji znovu.
+3469	Výběr, koncept nebo knihovna se změnily. Chcete-li citaci propojit, vyberte ji znovu.
+3470	Citace „{0}“ vložena do dokumentu {1}.
+3471	Záznamy z vlastní knihovny tohoto projektu. Z online knihovny se nic nečte. Dvojité kliknutí přejde na místo, které záznam cituje.
+3472	Záznamy: {0} · citované: {1} · necitované: {2} · citace: {3} · nenalezená místa: {4}
+3473	Zdroje
+3474	Místa, která zdroj citují
+3475	{0}. {1} – „{2}“
+3476	{0} · {1} {2}
+3477	{0} – „{1}“ – {2}
+3478	citovaný text už v knize není
+3479	citovaný text už nelze odlišit od stejného textu poblízku
+3480	citovaný text byl změněn
+3481	Přejít na citaci
+3482	Otevřena citace v dokumentu {0}.
+3483	Citaci se v aktuálním textu nepodařilo najít. Zkontrolujte zdroj a případné čekající úpravy.
+3484	Tento zdroj není v revizi citován.
+3485	Hledat ve zdrojích
+3486	Z {0}, knihovna {1}
+3487	Citace: {0}
+3488	Necitováno
+3489	Čtou se zdroje projektu…
+3490	Hledání neodpovídá žádný zdroj.
+3491	Citovat tento zdroj…
+3492	Upravit citaci…
+3493	Odebere propojení mezi citací a jejím zdrojem. Text knihy zůstane stejný.
+3494	Bibliografie
+3495	Vytvořená bibliografie je v dokumentu {0}.
+3496	Kniha nemá vytvořenou bibliografii.
+3497	Přejít na bibliografii
+3498	Otevřena bibliografie v dokumentu {0}.
+3499	Načtěte referenční značky z textové vrstvy skenu, každou porovnejte s její stránkou skenu a pak ji ověřte nebo opravte. Zjištěná a odvozená označení zůstávají nepotvrzená, dokud je neověříte; samotný sken se jen čte.
+3500	Referenční schéma
+3501	Nejprve definujte schéma skenu: název a předponu tištěnou před čísly (A, B), nebo žádnou předponu pro tištěná čísla stránek vydání.
+3502	Název schématu
+3503	Předpona značky
+3504	Definovat schéma
+3505	Importovat ze skenu
+3506	Ověřit
+3507	Opravit označení
+3508	Přidat na tuto stránku skenu
+3509	Označení
+3510	Zobrazit ve skenu a v textu
+3511	Souřadnice
+3512	Vybraná souřadnice
+3513	Souřadnice: {0} · zjištěné: {1}, odvozené: {2}, ověřené: {3}, bez původu: {4} · nejisté: {5} · neumístěné: {6}
+3514	zjištěno
+3515	odvozeno
+3516	ověřeno
+3517	bez původu
+3518	Stránka PDF {0}
+3519	tištěno {0}
+3520	tištěná stránka nepřečtena
+3521	žádná stránka skenu
+3522	z jiného skenu
+3523	přečteno jako „{0}“
+3524	přečteno také jako {0}
+3525	označení se opakuje
+3526	{0}: „{1}“
+3527	neumístěno v textu
+3528	místo v textu ztraceno
+3529	Importováno z {0}: přidané: {1}, již načtené: {2}, shodné s existujícími místy: {3}, v konfliktu s nimi: {4}, neumístěné: {5}.
+3530	Označení tohoto schématu nelze ve skenu odlišit od běžných čísel; přidejte je na jejich stránce skenu.
+3531	Sken nemá textovou vrstvu, ze které by šlo značky číst; přidejte označení na jejich stránce skenu.
+3532	Označení {0} je ověřeno podle skenu.
+3533	Označení {0} je opraveno a ověřeno.
+3534	Označení {0} je přidáno na stránku PDF {1}.
+3535	Schéma {0} je definováno.
+3536	„{0}“ není označení tohoto schématu.
+3537	Označení {0} je zobrazeno na stránce PDF {1}.
+3538	Kniha, sken nebo referenční systémy se změnily; nic nebylo zobrazeno.
+3539	Najděte kanonický odkaz, například A51, B75, 514a nebo A51–53, v referenčních schématech tohoto projektu. Lokátory vycházejí jen z textu: přelévání textu, písma, měřítko, zobrazení pro čtení ani tiskový profil je nemění a nejsou to ani značky zdrojových stránek knihy, ani vytvořená čísla tištěných stránek. Zkopírujte vybraný citát s jeho lokátorem, nebo exportujte kopii EPUB, která zobrazuje odkazy jednoho schématu.
+3540	Schéma
+3541	Všechna schémata
+3542	Lokátor
+3543	Najít
+3544	Výsledky
+3545	Zobrazit v textu
+3546	Citát
+3547	Kopírovat citát
+3548	Zobrazit odkazy na místě kurzoru ve stavovém řádku
+3549	Volba pro stavový řádek nebyla uchována: tento projekt obsahuje nastavení zobrazení odkazů z novější verze BookProof.
+3550	Zobrazit označení odkazů vedle textu v Kódu a Návrhu
+3551	Volba zobrazovat označení vedle textu nebyla uchována: tento projekt obsahuje nastavení zobrazení odkazů z novější verze BookProof.
+3552	Zapsat schéma i jako seznam stránek EPUB (jen stránkování jednoho zdrojového vydání)
+3553	Exportovat EPUB s odkazy…
+3554	Žádné zvolené referenční schéma nečte „{0}“ jako označení ani rozsah.
+3555	Nalezené: {0}, nejednoznačné: {1}, neúplné: {2}, neumístěné: {3}, chybějící: {4}.
+3556	{0} · {1} · nalezeno u „{2}“ v dokumentu {3}
+3557	{0} · {1} · nejednoznačné: {2} u „{3}“ v dokumentu {4}
+3558	{0} · {1} · neúplný rozsah: {2} u „{3}“ v dokumentu {4}
+3559	{0} · {1} · známé, ale neumístěné v textu ({2})
+3560	{0} · {1} · toto označení nemá žádná souřadnice
+3561	Ve výběru: {0}
+3562	Výběr neleží v žádné referenční souřadnici.
+3563	Nejprve definujte referenční schéma ve Zdrojových souřadnicích.
+3564	Kniha nebo její referenční systémy se změnily, zatímco byly lokátory otevřeny. Otevřete je znovu.
+3565	Zobrazeno {0} v dokumentu {1}.
+3566	„{0}“ ({1})
+3567	Chcete-li citovat text s jeho lokátorem, vyberte jej v revizi dříve, než otevřete lokátory.
+3568	Označení {0} se ve svém schématu opakuje nebo je nejisté; před citováním je zkontrolujte.
+3569	Výběr neleží v žádné souřadnici schématu {0}.
+3570	Žádné zvolené schéma nemá souřadnici, ve které výběr leží, proto není žádný lokátor ke kopírování.
+3571	Zkopírováno: {0}
+3572	Kopie EPUB exportována. Referenční značky schématu {1}: {0}, z toho v seznamu stránek: {2}. Projekt a jeho revize jsou beze změny.
+3573	Značky, které kniha už obsahuje, zůstaly a znovu se nezapsaly: {0}.
+3574	Vynechané souřadnice bez místa v textu: {0}; opakovaná nebo nejistá označení bez významu stránky: {1}; značky na začátku svého prvku: {2}.
+3575	Kniha už má seznam stránek nebo značky stránek, které zůstaly; odkazy jsou jen čitelné značky.
+3576	Schéma {0} je kanonické pro dílo, nikoli stránkování jednoho vydání, proto se seznam stránek nezapsal.
+3577	Kniha nemá navigační dokument, proto se seznam stránek nezapsal.
+3578	Porovnejte kanonický odkaz, například 1094a1 nebo A19, v revizi, originálu a skenu. Stejná označení jednoho schématu si odpovídají přímo; k jinému schématu vedou jen vámi potvrzené korespondence, nikdy podobnost textu. Chybějící, opakované, nejisté, vícenásobné a konfliktní shody se vypíší, neodhadují se. Zobrazení shody posune jen panel jejího zdroje.
+3579	Zdroje k porovnání
+3580	Sken
+3581	Porovnat
+3582	Zvolte alespoň jeden zdroj k porovnání.
+3583	Přesné: {0}, nejednoznačné: {1}, neúplné: {2}, neumístěné: {3}, chybějící: {4}, konfliktní: {5}.
+3584	Jednomu lokátoru odpovídá více lokátorů ve zdroji: {0}; zvolte místo.
+3585	„{0}“ není lokátor zvoleného schématu.
+3586	Zaznamenáno: {0} odpovídá {1}. Příkaz Zpět to odebere.
+3587	Korespondence {0} = {1} odebrána. Příkaz Zpět ji obnoví.
+3588	{0} ({1})
+3589	stejné označení
+3590	potvrzená korespondence: {0}
+3591	základ není uveden
+3592	(zahrnuje více nebo méně než porovnávaný lokátor)
+3593	u „{0}“ v dokumentu {1}
+3594	na stránkách skenu {0}–{1}
+3595	na stránce skenu {0}
+3596	přesně {0}
+3597	v konfliktu s porovnávaným lokátorem, nalezeno {0}
+3598	nejednoznačné: počet míst: {0}, žádné nezvoleno
+3599	neúplné: mez rozsahu není umístěna
+3600	známé, ale neumístěné v tomto zdroji

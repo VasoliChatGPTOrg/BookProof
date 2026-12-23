@@ -1,0 +1,272 @@
+Original	Ἀρχέτυπον
+Revision	Διόρθωσις
+Draft	Σχεδίασμα
+Comparison	Παραβολή
+Changes	Μεταβολαί
+Correction	Ἐπανόρθωμα
+Reviewed	Ἐξητασμένη
+Synchronization	Συνακολούθησις
+Code	Σήμανσις
+Design	Ὄψις
+Split	Διαίρεσις
+Workspace	Ἐργαστήριον
+Panels	Πλαίσια
+Inspector	Ἐπόπτης
+Recovery versions	Ἀντίγραφα σωτηρίας
+Annotations	Ὑπομνήματα
+Highlight	Ἐπίχρωσις
+Bookmarks	Μνημόσυνα
+Ink	Μέλαν
+OCR	OCR
+Scan	Ἀπεικόνισμα
+Source coordinates	Τόποι τῆς πηγῆς
+Rules	Κανόνες
+Dry run	Πεῖρα
+Accept	Ἐγκρῖναι
+Reject	Ἀποδοκιμάσαι
+Soft hyphen	Λανθάνουσα ὑφέν
+Contents	Περιεχόμενα
+Index	Πίναξ λέξεων
+Manifest	Ἀπογραφή
+Reading order (spine)	Τάξις ἀναγνώσεως (ῥάχις)
+Page list	Κατάλογος σελίδων
+Page marker	Σημεῖον σελίδος
+Page break	Τομὴ σελίδος
+Metadata	Τὰ περὶ βιβλίου
+Resources	Ἐφόδια
+Anchor	Ἄγκυρα
+Footnote	Ὑποσχόλιον
+Endnote	Ἐπισχόλιον
+Caption	Ὑπογραφή
+Heading	Κεφαλίς
+Styles	Τρόποι
+Theme	Κόσμησις
+Proofing	Ἔλεγχος λόγου
+Spelling	Ὀρθογραφία
+Grammar	Γραμματική
+Dictionary	Λεξικόν
+Suggestion	Συμβουλή
+Validation	Δοκιμασία
+Findings	Εὑρήματα
+Problems	Ἀπορίαι
+Citations	Μαρτυρίαι
+Bibliography	Κατάλογος βιβλίων
+References	Ἀναφοραί
+Locator	Χωρίον
+Citation style	Τρόπος μαρτυριῶν
+edition	ἔκδοσις
+Print profile	Σύνταγμα τυπώσεως
+Preflight	Ἔλεγχος πρὸ τυπώσεως
+Imposition	Διάθεσις σελίδων
+Signature 16	Τεῦχος 16
+Bleed	Ὑπεροχή
+Crop marks	Σημεῖα τομῆς
+Gutter	Χῶρος δέσεως
+Creep per sheet	Πρόβασις καθ’ ἕκαστον φύλλον
+Running header	Κεφαλὴ σελίδος
+Duplex	Ἀμφοτέρωθεν
+Booklet	Βιβλίδιον
+Hyphenation	Διαίρεσις λέξεων
+Minimum widow lines	Ἐλάχιστοι στίχοι ἐν ἀρχῇ σελίδος
+Minimum orphan lines	Ἐλάχιστοι στίχοι ἐν τέλει σελίδος
+PDF outline / bookmarks	Περιγραφή / μνημόσυνα τοῦ PDF
+Transliteration	Μεταγραμματισμός
+Accessibility	Τὸ εὐπρόσοδον
+Image without alternative text	Εἰκὼν ἄνευ τοῦ ἀντ’ αὐτῆς λόγου
+Text with too little contrast	Κείμενον λίαν μικρᾶς ἀντιθέσεως
+Language	Γλῶττα
+Open	Ἀνοῖξαι
+Save	Σῶσαι
+Save as	Σῶσαι ὡς
+Close	Κλεῖσαι
+Cancel	Ἀκυρῶσαι
+Apply	Ἐφαρμόσαι
+OK	Ἔστω
+Yes	Ναί
+No	Οὔ
+Insert	Ἐνθεῖναι
+Delete	Διαγράψαι
+Remove	Ἀφελεῖν
+Replace	Ἀνταλλάξαι
+Edit	Μεταγράψαι
+Add	Προσθεῖναι
+Undo	Ἀναλῦσαι
+Redo	Αὖθις ποιῆσαι
+Copy	Ἀντιγράψαι
+Cut	Ἐκτεμεῖν
+Paste	Κολλῆσαι
+Find	Εὑρεῖν
+Search	Ζητῆσαι
+Filter	Ἠθμός
+Select	Ἐκλέξασθαι
+Choose	Ἑλέσθαι
+Show	Δεῖξαι
+Hide	Κρύψαι
+Move up	Κινῆσαι ἄνω
+Move down	Κινῆσαι κάτω
+Rename	Μετονομάσαι
+Discard	Ἀποβαλεῖν
+Restore	Ἀποκαταστῆσαι
+Reset	Ἐπαναγαγεῖν
+Refresh	Ἀνανεώσασθαι
+Update	Ἀνακαινίσαι
+Import	Εἰσαγαγεῖν
+Export	Ἐξαγαγεῖν
+Preview	Πρόοψις
+Print	Τυπῶσαι
+Publish	Ἐκδοῦναι
+Run	Ἐκτελέσαι
+Stop	Παῦσαι
+Continue	Προϊέναι
+Retry	Αὖθις πειραθῆναι
+Browse	Ἀναζητῆσαι
+New	Νέον
+Duplicate	Διπλασιάσαι
+Merge	Ἑνῶσαι
+Undock	Ἀνορμίσαι
+Zoom	Μεγέθυνσις
+Settings	Διατάξεις
+Preferences	Προαιρέσεις
+Options	Αἱρέσεις
+Default	Εἰωθός
+Custom	Ἴδιον
+Automatic	Αὐτόματον
+None	Οὐδέν
+All	Πάντα
+Current	Παρόν
+Previous	Πρότερον
+Next	Ἑπόμενον
+First	Πρῶτον
+Last	Τελευταῖον
+File	Δέλτος
+Folder	Θήκη
+Path	Ὁδός
+Document	Σύγγραμμα
+Book	Βιβλίον
+Project	Ἔργον
+Edition	Ἔκδοσις
+Chapter	Κεφάλαιον
+Section	Τμῆμα
+Page	Σελίς
+Paragraph	Παράγραφος
+Sentence	Περίοδος
+Word	Λέξις
+Character	Χαρακτήρ
+Line	Στίχος
+Column	Στήλη
+Row	Στοῖχος
+Cell	Χώρα
+Table	Πίναξ
+List	Κατάλογος
+Image	Εἰκών
+Cover	Κάλυμμα
+Link	Σύνδεσμος
+Target	Σκοπός
+Label	Ἐπίγραμμα
+Note	Σχόλιον
+Marker	Σημεῖον
+Selection	Ἐκλογή
+Caret	Δρομεύς
+Range	Διάστημα
+Block	Πλίνθος
+Element	Στοιχεῖον
+Attribute	Γνώρισμα
+Property	Ἰδιότης
+Value	Ἀξία
+Class	Γένος
+Tag	Σήμαντρον
+Selector	Ἐκλογεύς
+Style sheet	Φύλλον τρόπων
+Source	Πηγή
+Text	Κείμενον
+Font	Γράμματα
+Size	Μέγεθος
+Spacing	Ἀπόστασις
+Margin	Κράσπεδον
+Indent	Εἰσοχή
+Alignment	Παράταξις
+Colour	Χρῶμα
+Border	Ὅρος
+Layout	Σχῆμα
+Panel	Πλαίσιον
+Tab	Πτυχή
+Window	Θυρίς
+Dialog	Διάλογος
+Ribbon	Ταινία
+Toolbar	Σειρὰ ὀργάνων
+Status bar	Σειρὰ καταστάσεως
+Button	Ὀμφάλιον
+Field	Πεδίον
+Shortcut	Ἀτραπός
+Command	Πρόσταγμα
+View	Θέα
+Light	Φωτεινή
+Dark	Σκοτεινή
+High contrast	Μεγάλη ἀντίθεσις
+Error	Σφάλμα
+Warning	Πρόρρησις
+Message	Ἀγγελία
+Valid	Δόκιμον
+Invalid	Ἀδόκιμον
+Unsaved	Μὴ σωθέν
+Saved	Σεσωσμένον
+Applied	Ἐφηρμοσμένον
+Pending	Μέλλον
+Missing	Ἀπόν
+Empty	Κενόν
+Unknown	Ἄγνωστον
+Available	Ἕτοιμον
+Unavailable	Οὐχ ἕτοιμον
+Read only	Μόνον εἰς ἀνάγνωσιν
+Printer	Τυπωτήρ
+Paper	Χάρτης
+Sheet	Φύλλον
+Header	Κεφαλή
+Footer	Πούς
+Outline	Περιγραφή
+Profile	Σύνταγμα
+Reader	Ἀναγνώστης
+Editor	Διορθωτής
+Author	Συγγραφεύς
+Title	Ἐπιγραφή
+Publisher	Ἐκδότης
+Year	Ἔτος
+Library	Βιβλιοθήκη
+Collection	Συλλογή
+Record	Ἀναγραφή
+Item	Μέρος
+Identifier	Σύμβολον
+API key	Κλεὶς API
+Account	Ἐγγραφή
+Password	Σύνθημα
+Rule	Κανών
+Pattern	Παράδειγμα
+Regular expression	Κανονικὴ ῥῆσις
+Match	Σύμπτωσις
+Replacement	Ἀντάλλαγμα
+History	Πεπραγμένα
+Version	Παραλλαγή
+Backup	Ἔφεδρον ἀντίγραφον
+Report	Ἀπαγγελία
+Result	Ἀποτέλεσμα
+Quotation marks	Διπλαῖ
+Dash	Παῦλα
+Superscript	Ἄνω γραφόμενον
+Subscript	Κάτω γραφόμενον
+Bold	Παχέα
+Italic	Πλάγια
+Underline	Γραμμὴ κάτωθεν
+!commands	Buttons, menu items and command names: aorist infinitive (σῶσαι, ἀνοῖξαι, ἐκλέξασθαι). Name the object in the accusative, without the article in captions (Σῶσαι ἔργον). Preview is always the noun Πρόοψις.
+!address	Instructions in sentences: second person singular, aorist imperative (ἄνοιξον, ἑλοῦ, ἔκλεξαι, θές, σῶσον, κροῦσον); prohibitions with μή + aorist subjunctive.
+!Attic	ττ not σσ (γλῶττα, φυλάττειν, ἐλάττων), ξύν never, σύν and μετά + genitive; neuter plural subject takes a singular verb (τὰ σχεδιάσματα σῴζεται); σῴζω with iota subscript in the present, σῶσαι without; purpose with ἵνα/ὅπως + subjunctive, conditions with ἐάν + subjunctive.
+!errors	What went wrong: aorist passive or οὐκ ἔστι/οὐκ ἔξεστι (Ἡ δέλτος οὐκ ἐσώθη), then what to do in the imperative. {0} was not X: …, the reason after ·
+!quotation marks	«…» without spaces; also for English '…' and “…”.
+!punctuation	Question mark ; (U+003B). English semicolon and colon inside a sentence: · (U+00B7) without a space before it. After a label and before a number or a value the colon : stays. Separators " · " and arrows stay as they are. Elision with ’ (U+2019).
+!accents	Oxytone words take the grave before a following word, also before {0} and Latin words (τὸ EPUB, ἡ παραβολὴ τοῦ); the acute stays before punctuation, before " · " and at the end.
+!numbers	Noun in the nominative plural, colon, number: Μεταβολαί: {0}. Never {0} before the noun.
+!foreign words	EPUB, PDF, HTML, XHTML, CSS, XML, OCR, ID, URL, byte are neuter and indeclinable, the case is shown by the article (τοῦ EPUB, ἐν τῷ XHTML).
+!Changes	μεταβολή is feminine, so states of a change are feminine: ἐγκεκριμένη, ἀποδεδοκιμασμένη, ἐξητασμένη. Drafts, documents and books are neuter, files (δέλτος) feminine, resources (ἐφόδιον) neuter.
+!Revision	The book is ἡ Διόρθωσις and Original τὸ Ἀρχέτυπον, with a capital as names of the two books; a single correction is ἐπανόρθωμα. "Revision EPUB": τὸ EPUB τῆς Διορθώσεως.
+!Code, Design, Split	As names of views with a capital: ἐν τῇ Σημάνσει, ἐν τῇ Ὄψει, ἐν τῇ Διαιρέσει. Markup in general: σήμανσις.
+!Font	In captions Γράμματα, in sentences τύπος γραμμάτων.
+!more words	click κροῦσον; press (a key) πίεσον; key πλῆκτρον; drag ἕλκειν; scroll κυλίνδειν; clipboard πινακίς; browser περιηγητής; pixel ψηφίς; whitespace κενά; hyphen ὑφέν (ἡ, indeclinable); markup σήμανσις; stage βαθμίς; plan βούλευμα; automation αὐτοματισμός; proposal, proposed προτεινόμενος; formatting μόρφωσις; typography τυπογραφία; review ἐξέτασις, ἐξετάσαι; batch ἀθρόος; evidence τεκμήρια; confidence πίστις; archive (zip) κιβωτός; encoding τρόπος γραφῆς; namespace χῶρος ὀνομάτων; root ῥίζα; reference ἀναφορά; description ἐξήγησις; ruler στάθμη; overview σύνοψις; pin προσηλῶσαι; unpin ἀφηλῶσαι; redock καθορμίσαι; one step μία πρᾶξις

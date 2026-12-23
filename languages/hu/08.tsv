@@ -1,0 +1,300 @@
+2401	Együtt a következővel
+2402	Nyomtatási sormagasság
+2403	Margósegédvonalak
+2404	Margók
+2405	PDF-linkek megjelölése
+2406	Metaadatok felülbírálása
+2407	Metaadatoldal
+2408	Következő nyomtatott oldal
+2409	A könyv szövegének normalizálása
+2410	Tájolás
+2411	Oldaltörési szabályok
+2412	Oldalszámozás
+2413	Oldaleltolások
+2414	Oldaltartomány
+2415	Speciális oldalbeállítás
+2416	Papírméret
+2417	Nyomtatási bekezdésbeállítások
+2418	PDF-formátum
+2419	PDF-beállítások
+2420	Nyomdai ellenőrzés
+2421	Előző nyomtatott oldal
+2422	Nyomtató kalibrálása
+2423	Nyomtatási profil
+2424	Nyomtatási profil duplikálása
+2425	Nyomtatási profil exportálása
+2426	Új nyomtatási profil
+2427	Nyomtatási profil mentése
+2428	Írásjelek normalizálása
+2429	Átalakítási beállítások alaphelyzetbe
+2430	Élőfej- és élőlábsablonok
+2431	Fejezet- és szakasztörések
+2432	Ív tájolása
+2433	Ívbeállítások
+2434	Ívméret
+2435	Forrásstílusok megőrzése
+2436	Nyomtatási térköz utána
+2437	Nyomtatási térköz előtte
+2438	Tartalomjegyzék felismerése
+2439	Tartalomjegyzék elhelyezése
+2440	Átírás
+2441	Sortörések megszüntetése
+2442	Oldalpárok
+2443	Logikai oldalak
+2444	Több oldal
+2445	Ív előnézete
+2446	Egyetlen oldal
+2447	Fattyú- és árvasorok kezelése
+2448	Utána: Revízió
+2449	Előtte: {0}
+2450	Eltérő oldalak: {0} / {1}
+2451	Nincs ebben a nyomatban
+2452	egyetlen oldal sem tér el
+2453	a megjelenített oldalak eltérnek
+2454	a megjelenített oldalak azonosak
+2455	{0}, eltér
+2456	Beágyazott borító · {0}
+2457	Csereborító előnézete
+2458	{0} × {1} px, {2}
+2459	Szabály hozzáadása
+2460	Él
+2461	Változások összevetése
+2462	Tartalomjegyzék
+2463	Borító
+2464	CSS
+2465	Kötőjelek törlése
+2466	Fejezetek
+2467	Címsorok
+2468	Behúzás
+2469	Betűtípus
+2470	Betűbeállítások
+2471	Méret
+2472	Élőláb
+2473	Élőfej
+2474	Heurisztika
+2475	Bekapcsolás
+2476	HTML
+2477	Elválasztás
+2478	Vizsgáló
+2479	Együtt tartás
+2480	Sormagasság
+2481	Metaadatok
+2482	Törések
+2483	Eltolások
+2484	Méret
+2485	Írásjelek
+2486	Sablonok
+2487	Szakaszok
+2488	Tájolás
+2489	Forrásstílusok
+2490	Szöveg
+2491	Felismerés
+2492	Elhelyezés
+2493	Átírás
+2494	Sorok egyesítése
+2495	Könyv · tömör
+2496	Könyv · tágas
+2497	Szegély nélküli
+2498	Alsó
+2499	Klasszikus kilencedek
+2500	Egyéni
+2501	Egyéni margók…
+2502	Az egyéni margók legfeljebb {0:0.###} {1} szélesek. A szélek szerkesztéséhez válasszon másik készletet.
+2503	Felül {0:0.###} · jobbra {1:0.###} · alul {2:0.###} · balra {3:0.###} {4}
+2504	{0:0.###} {1} minden oldalon
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Felül {0}/{4} · kívül {1}/{4} · alul {2}/{4} · belül {3}/{4} az oldalból
+2507	Felül {0:0.###} · kívül {1:0.###} · alul {2:0.###} · belül {3:0.###} {4}
+2508	Belső
+2509	Bal
+2510	{0} · {1}
+2511	{0} mm
+2512	Tükrözés szemközti oldalakon
+2513	Tükrözött könyv
+2514	Közepes
+2515	Keskeny
+2516	Normál
+2517	Felső / jobb vagy külső / alsó / bal vagy belső. Elnevezett szokások, nem papírszabványok: az első hat a Word margógyűjteményéből való.
+2518	Office 2003
+2519	Külső
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} az oldalból
+2521	Margókészletek
+2522	Jobb
+2523	Szakdolgozat · kötött
+2524	Felső
+2525	Széles
+2526	Tükrözött
+2527	Exportálva ide: {1}: oldalak: {0}.
+2528	Exportálva ide: {1}: ívek: {0}.
+2529	A PDF kiírása nem sikerült: {0}
+2530	Akadályozza a kimenetet: {0}
+2531	A könyv nyomathoz módosított blokkjai: {0} (szöveg: {1}, szerkezet: {2}, stílus: {3}).
+2532	Semmi sem akadályozza ezt a nyomatot.
+2533	A nyomdai ellenőrzés észrevételei
+2534	Mit tartalmaz ennek a revíziónak a nyomata az aktuális profillal, és mi az, amit nem lehetett a könyvben és a profilban megadott módon kinyomtatni. Semmi sem módosul.
+2535	A könyv szövege is kerüljön a diagnosztikába
+2536	Megjegyzés: {0}
+2537	A PDF exportálása a könyv oldalait írja ki.
+2538	A PDF exportálása a kilőtt ívoldalakat írja ki.
+2539	Kiírt oldalak: {0} ({1} / {2}).
+2540	Diagnosztika mentése…
+2541	Jelentés mentése…
+2542	Kiírt ívek: {0} ({1} / {2}).
+2543	{0} profil: {1} oldal {2} íven ({3} ívoldal).
+2544	A nyomat nyomdai ellenőrzése
+2545	Figyelmeztetés: {0}
+2546	A tényleges méret azt feltételezi, hogy a kijelző helyesen közli a képpontsűrűségét.
+2547	hátoldal
+2548	Észrevételek az elrendezéshez: {0}.
+2549	A hajtogatott ívekhez mindkét oldal szükséges, a profil azonban csak az egyik oldalra nyomtat.
+2550	előoldal
+2551	A nyomatnak nincsenek oldalai.
+2552	A nyomtatómargók nem hagynak nyomtatható területet az íven.
+2553	A nyomtatómargók, a nyomtatóeltolások és a vágójelek nem hagynak helyet az oldalaknak ezen az íven. Válasszon nagyobb ívet vagy kisebb margókat.
+2554	A margók nem hagynak helyet a szövegnek.
+2555	A nyomtatóeltolások az oldalakat és a kifutójukat az ív nyomtatómargójába tolják: az eltolásokkal az oldalaknak {0} × {1} mm kell, a nyomtatható terület azonban {2} × {3} mm. Csökkentse az eltolásokat vagy a nyomtatómargókat, vagy igazítsa az oldalakat az ívhez; tényleges méretnél nincs méretezés.
+2556	{0}. oldal, összesen: {1}
+2557	Egy oldal a kifutójával túlnyúlik az ív nyomtatható területén.
+2558	Az ívre nem férnek rá ezek az oldalak a saját méretükben: egy ívoldal oldalainak a kifutóval együtt {0} × {1} mm kell, az ív nyomtatható területe azonban {2} × {3} mm. Válasszon nagyobb ívet, ívoldalanként kevesebb oldalt, kisebb nyomtatómargókat vagy kisebb kifutót, vagy igazítsa az oldalakat az ívhez; tényleges méretnél nincs méretezés.
+2559	Nyomtatási előnézet előkészítése…
+2560	{0}%
+2561	Az ívoldalak nem jeleníthetők meg: egy ívoldal oldalainak a kifutóval együtt {0} × {1} mm kell, az ív nyomtatható területe azonban {2} × {3} mm.
+2562	{0}. ív, összesen: {1}, {2}
+2563	{0} oldalas hajtogatott ív nem állítható össze négyoldalas egész ívekből. Válasszon néggyel osztható számot.
+2564	A szöveg belenyúlik a nyomtató által nem nyomtatható szélbe, ha az oldalak saját méretű papírra kerülnek. Válasszon szélesebb margókat vagy nagyobb ívet.
+2565	A páratlan/páros eltolás az oldal szélén túlra tolja a szövegterületet.
+2566	A nyomat oldalai
+2567	Részleges előnézet · A teljes könyv előkészítése…
+2568	{0}, nincs a kimenetben
+2569	frissítés…
+2570	kimenet: oldalak: {0}
+2571	kimenet: ívek: {0}
+2572	kimenet: ez az oldal
+2573	kimenet: ez az ív
+2574	Könyvprofil
+2575	Metaadatok importálása OPF-fájlból…
+2576	Nyomtatási metaadatok importálva innen: {0}: {1}.
+2577	A nyomat nem tudja használni a következők értékét: {0}.
+2578	Igazítás
+2579	Hiányzó helyettesítő szöveg kitöltése a kép metaadataiból
+2580	Hátoldal eltolása vízszintesen
+2581	A nyomtató hátoldali kalibrálása: nyomtasson próbaívet, mérje meg, mennyire tér el a hátoldal az előoldaltól, és adja meg az ellentétes távolságot. A pozitív értékek a hátoldal nyomtatási állásában jobbra és lefelé mozgatnak.
+2582	Hátoldal eltolása függőlegesen
+2583	Kötési él
+2584	Üres sor beszúrása a bekezdések közé
+2585	Üres sor magassága
+2586	Fölösleges üres bekezdések eltávolítása
+2587	Kifutó
+2588	Törések beszúrása ezek elé (XPath)
+2589	Tallózás…
+2590	Fájl kiválasztása ehhez: {0}
+2591	Fejezetelválasztó
+2592	Fejezetek felismerése (XPath)
+2593	Hasábköz
+2594	Hasábok
+2595	A nyomatban: {0} em magas üres sor a bekezdések között
+2596	A nyomatban: a könyv saját sormagassága, a betűméret {0}-szorosa
+2597	A nyomatban: pontosan {0} pt sortávolság
+2598	A nyomatban: a sormagasság a betűméret {0}-szorosa, a minimumra növelve
+2599	A nyomatban: nincs térköz a bekezdések között
+2600	A nyomatban: a sormagasság a betűméret {0}-szorosa
+2601	A könyv rövidített deklarációi, amelyek megtartják a színüket, mert a nyomat nem bontja szét őket: {0}
+2602	A könyv sormagasságai, amelyek nem vethetők össze a minimummal, mert nem a betűmérethez viszonyítanak: {0}
+2603	A könyv saját szabályainak és stílusainak a minimumra növelt sormagasságai: {0}; a könyvben megmaradnak
+2604	A nyomatban: az egyes bekezdések előtti és utáni térköz
+2605	A könyv stílusattribútumai, amelyeket a nyomat kihagy: {0}; a könyvben megmaradnak
+2606	A nyomat nem használja, amíg ez be van kapcsolva: {0}
+2607	Példányszám
+2608	Borító képarányának megőrzése
+2609	A cserekép arányait megtartva illeszti a szövegterületre; kikapcsolva a kép kitölti a területet. A könyv saját borítóoldala a könyv stílusa szerint nyomtatódik.
+2610	Csereborítókép
+2611	PNG-, JPEG-, GIF- vagy WebP-fájl ezen a számítógépen, csak a nyomathoz: a profil az elérési útját őrzi meg, a kép sem a projektbe, sem az EPUB-ba nem másolódik be. A könyv saját borítóját a Könyvborító parancs módosítja a Közzététel munkaterületen.
+2612	Borító
+2613	Kúszás ívenként
+2614	Vágó- és hajtásjelek
+2615	Linkek megjelölése az előnézetben
+2616	Köztes átalakítási szakaszok megőrzése
+2617	Tömörítetlen PDF
+2618	OCR sorvégi kötőjeleinek javítása
+2619	Egyesíti a sorvégen kötőjellel kettévágott szavakat.
+2620	Formázatlan címsorok felismerése
+2621	A dokumentum @page margóinak használata
+2622	A könyv saját @page margói az elsődlegesek; a profil margói csak tartalékul szolgálnak.
+2623	Kétoldalas
+2624	Minden hivatkozott betűtípus beágyazása
+2625	Megadott betűcsalád beágyazása
+2626	A beágyazás a betűtípus licencétől függ.
+2627	A forrás karakterkódolása
+2628	Forrás importálásakor érvényes; egy megnyitott EPUB szövegét a program soha nem dekódolja újra.
+2629	Entitásos behúzások cseréje CSS-re
+2630	Pontos sormagasság (0 = automatikus)
+2631	Rövidített CSS kibontása a köztes kimenetben
+2632	További CSS (csak nyomtatáshoz)
+2633	Csak a nyomtatott kimenetre érvényes; a könyv stíluslapjai nem módosulnak.
+2634	Ismétlődő hamis margók eltávolítása
+2635	Alapértelmezett általános betűcsalád
+2636	Színek szűrése
+2637	Lebegő elemek szűrése
+2638	Betűtípus-deklarációk szűrése
+2639	Margók szűrése
+2640	Belső margók szűrése
+2641	Szövegtörzs betűtípusa
+2642	A betűtípus ligatúrái
+2643	Élőlábkészlet
+2644	Élőláb távolsága
+2645	Élőlábsablon
+2646	Lábjegyzetek számozása
+2647	Lábjegyzetek
+2648	Jegyzetek címsora
+2649	Előoldal eltolása vízszintesen
+2650	A nyomtató kalibrálása: a nyomtatási állásban elmozdítja minden ív előoldalát, hogy kiegyenlítse a nyomtató pontatlanságát. A pozitív értékek jobbra és lefelé mozgatnak.
+2651	Előoldal eltolása függőlegesen
+2652	Bevezető oldalak római számmal
+2653	Oldalak egymás mellett
+2654	Az N oldalas kilövés használja: hány oldal áll egymás mellett az ív egy-egy oldalán.
+2655	Oldalak egymás alatt
+2656	Az N oldalas kilövés használja: hány sorban állnak oldalak az ív egy-egy oldalán.
+2657	Kötésmargó
+2658	Kötésmargó helye
+2659	A Felül választás minden oldal felső margójához adja a kötésmargót a felső élükön kötött könyvekhez vagy tömbökhöz.
+2660	A nyomtató nem nyomtatható széle
+2661	Élőfejkészlet
+2662	Élőfej távolsága
+2663	Élőfejsablon
+2664	Heurisztikus feldolgozás bekapcsolása
+2665	Nyelvfüggő elválasztás
+2666	Kilövés
+2667	Első sor behúzása
+2668	Tárgymutató címsora
+2669	Annak a nyomtatott tárgymutatónak a címsora, amelynek nincs saját szakasza a könyvben, és az utolsó dokumentum után áll. A könyv szakaszában álló tárgymutató megtartja a szakasz címsorát. Ha nincs megadva, a címsor a tárgymutató szó a kimenet nyelvén. Üresen hagyva nem nyomtatódik címsor.
+2670	{0} a könyv CSS-éből
+2671	alapértelmezett: {0}
+2672	{0} a kimeneti eszközről
+2673	Bemeneti eszközprofil
+2674	Hogyan értelmezendők a forrás eszközfüggő mértékegységei.
+2675	Dőlt betűs minták felismerése
+2676	Unicode-ligatúrák megőrzése
+2677	Címsorok együtt tartása a következő bekezdéssel
+2678	Bekezdések egyben tartása
+2679	Sorköz
+2680	Elrendezési táblázatok kibontása
+2681	Az adattáblázatok kifejezett választás nélkül soha nem alakulnak folyó szöveggé.
+2682	Hosszú szavak törése
+2683	Margókészlet
+2684	A készletek szokások, nem papírszabványok. Ha módosít egy szélt, a margók egyénivé válnak. A kötésmargó a belső szélhez adódik hozzá, vagy a felsőhöz, ha a helye így van megadva.
+2685	Szerző felülbírálása
+2686	Üresen a könyv metaadatait örökli.
+2687	Szerző rendezési alakjának felülbírálása
+2688	Üresen a könyv metaadatait örökli.
+2689	Leírás felülbírálása
+2690	Üresen a könyv metaadatait örökli.
+2691	ISBN felülbírálása
+2692	Üresen a könyv metaadatait örökli.
+2693	Nyelv felülbírálása
+2694	Üresen a könyv metaadatait örökli. A PDF és a létrehozott címoldal nyelvét adja meg; a könyv szövegének tördelése és elválasztása a saját nyelvén történik.
+2695	Metaadatoldal beszúrása
+2696	Létrehozó program felülbírálása
+2697	Üresen a könyv metaadatait örökli.
+2698	Megjelenési dátum felülbírálása
+2699	Üresen a könyv metaadatait örökli. Dátum, például 2026-05-01, 2026-05 vagy 2026, amelyet a PDF létrehozási dátumként tüntet fel.
+2700	Kiadó felülbírálása

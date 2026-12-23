@@ -1,0 +1,300 @@
+1801	Brak pasujących poleceń
+1802	Szukaj według polecenia, panelu lub stylu…
+1803	Kategorie wyszukiwania
+1804	Szukaj poleceń
+1805	Szukaj wszędzie
+1806	Enter otwiera wybrany wynik · pasek kategorii zawęża wyniki · Esc zamyka
+1807	Brak pasujących wyników
+1808	Szukaj w tekście, poleceniach, nagłówkach, plikach i zmianach…
+1809	Wyniki wyszukiwania
+1810	Wyszukiwanie…
+1811	Tej fizycznej stronie odpowiada więcej niż jeden znacznik EPUB oryginału; nie wskazano jednoznacznego miejsca w źródle.
+1812	{0} – źródło: {1}. {2}
+1813	Odw. {0}
+1814	Odwołania kanoniczne w tym miejscu (niezależne od stron źródła i wydruku): {0}
+1815	{0} · ustalanie s. EPUB
+1816	Pozycja w EPUB niedostępna · nieprawidłowy kod
+1817	Pozycja w EPUB nieznana
+1818	Pozycja dotyczy ostatniego prawidłowego podglądu w widoku wizualnym; szkic kodu jest nieprawidłowy.
+1819	Wybrana fizyczna strona PDF: {0} z {1}; w trybie ręcznym może pozostać niezależna.
+1820	Tej fizycznej stronie nie odpowiada żaden znacznik EPUB oryginału.
+1821	W tym miejscu nie ma znacznika strony drukowanej EPUB.
+1822	Brak pozycji w książce.
+1823	Otwórz referencyjny plik PDF.
+1824	Drukowana etykieta EPUB oryginału: {0}; źródło: {1}; znacznik: {2}
+1825	Źródło oryginału: {0}; obsługiwany akapit/blok: {1}.
+1826	¶{0}
+1827	Akapit nieznany
+1828	S. EPUB niejednoznaczna
+1829	Nie wczytano PDF
+1830	S. EPUB bez przypisania
+1831	Strona PDF {0}/{1}
+1832	Fizyczny numer strony PDF: {0} z {1}. {2}
+1833	Nie udało się ustalić pozycji: {0}
+1834	Pozycja niedostępna
+1835	nieznana
+1836	Drukowana etykieta EPUB: {0}; znacznik: {1}.
+1837	Czytanie: {0}
+1838	Zaznacz tekst lub przejdź do obsługiwanego akapitu.
+1839	Szkic kodu źródłowego jest nieprawidłowy. Pozycje stron drukowanych nie są odgadywane z jego ostatniego prawidłowego podglądu.
+1840	W tej książce nie ma dalszych odwołań do przypisów.
+1841	W tej książce nie ma wcześniejszych odwołań do przypisów.
+1842	Odwołanie do przypisu {0} z {1}
+1843	przypisu nie ma w książce
+1844	Następny przypis
+1845	Poprzedni przypis
+1846	Pokaż przypisy
+1847	Spis treści książki
+1848	Popraw lub porzuć nieprawidłowy szkic kodu źródłowego, zanim przejdziesz do nagłówka. Konspekt opisuje ostatni prawidłowy podgląd.
+1849	Ten nagłówek zmienił się lub jest niejednoznaczny w bieżącym szkicu. Odświeżono konspekt książki; wybierz ponownie bieżący nagłówek.
+1850	Tej zmiany nie ma już na liście zmian; wyszukaj ponownie.
+1851	Ten wynik nie jest już dostępny; wyszukaj ponownie.
+1852	Wyszukiwanie nie powiodło się: {0}
+1853	Bieżący dokument · najpierw wybierz tekst książki w oryginale lub wersji poprawionej. W pliku PDF nie można wyszukiwać tekstu.
+1854	Ta edycja programu nie zawiera wyszukiwania.
+1855	EPUB wersji poprawionej · {0}
+1856	{0}: {1}
+1857	Nieprawidłowy szkic kodu źródłowego; wyszukiwanie w wyrenderowanym tekście jest niedostępne.
+1858	Wyszukiwanie w wyrenderowanym tekście wymaga treści HTML/XHTML.
+1859	EPUB wersji poprawionej · najpierw otwórz wersję poprawioną.
+1860	W tym widoku nie ma zamiany do cofnięcia.
+1861	{0} · {1} · wiersz {2}
+1862	wczytane książki
+1863	Aktywny profil walidacji nie dopuszcza takiej struktury przypisu dolnego.
+1864	Aktywny profil walidacji nie dopuszcza elementów potrzebnych do hasła indeksu.
+1865	Aby wstawić przypis dolny, umieść pojedynczy kursor w tekście akapitu, poza istniejącym linkiem.
+1866	Wersja poprawiona lub jej szkice zmieniły się podczas przygotowywania przypisu dolnego. Ponów próbę z bieżącym kodem źródłowym.
+1867	Do tego przypisu nie prowadzi żadne odwołanie. Najpierw dodaj prawidłowe odwołanie w widoku kodu.
+1868	Zaznacz prawidłowe odwołanie do przypisu, treść przypisu dolnego lub jego link powrotny.
+1869	Link przypisu dolnego musi prowadzić do niepowtarzalnego identyfikatora w lokalnym zasobie XHTML.
+1870	Wpisz etykietę odwołania, tekst przypisu dolnego i etykietę linku powrotnego.
+1871	W wersji poprawionej nie ma numerowanych odwołań do przypisów, które można przenumerować.
+1872	Zaznacz termin, który ma trafić do indeksu.
+1873	W książce nie oznaczono żadnego terminu indeksu.
+1874	Z modułem renderowania nie powiązano żadnego pliku PDF.
+1875	Nie można przydzielić pamięci na obraz PDF.
+1876	Nie można zdekodować obrazu strony PDF.
+1877	Wybierz drukowany znacznik EPUB bez przesuwania żadnego dokumentu. Polecenie „Ustaw / aktualizuj” zakotwicza go na bieżącej fizycznej stronie PDF.
+1878	Istniejące kotwice kalibracji PDF
+1879	Przesunięcie zastępcze
+1880	Uwzględnij PDF w grupie synchronizacji
+1881	Nie wczytano pliku PDF.
+1882	Nie wybrano strony źródłowej
+1883	Opcjonalny podgląd bieżącej fizycznej strony PDF, tylko do odczytu. Rozwiń, aby mieć mały podgląd pomocniczy, lub użyj porównania trzech źródeł, aby zobaczyć pełną kolumnę źródła.
+1884	Znacznik EPUB oryginału do kalibracji PDF
+1885	Źródłowy PDF
+1886	Podgląd źródłowego PDF
+1887	Fizyczna strona PDF
+1888	Wybierz istniejącą kotwicę, aby ją dostosować lub usunąć. Wybór nie zmienia pozycji w dokumentach.
+1889	Podaj wartości procentowe względem zeskanowanej strony, mierzone od jej lewego górnego rogu. To ręczne odniesienie, a nie OCR ani dowód zgodności tekstów.
+1890	Obszar odniesienia PDF
+1891	Prostokąt odniesienia · strona PDF {0}
+1892	Wysokość
+1893	{0} (%)
+1894	{0} – procent obrazu PDF
+1895	Szerokość
+1896	X
+1897	Y
+1898	Ustaw prostokąt odniesienia
+1899	Użyj niepustego prostokąta, który w całości mieści się na stronie.
+1900	Wyczyść prostokąt odniesienia
+1901	Ciągły widok PDF
+1902	Dopasuj stronę PDF
+1903	Następna strona PDF
+1904	Nie wczytano pliku PDF
+1905	Otwórz plik PDF ze skanem oryginału, aby porównać wszystkie trzy źródła.
+1906	Strona PDF
+1907	Strony PDF są wyświetlane w jednej ciągłej kolumnie.
+1908	Kolory nocne (tylko na ekranie)
+1909	/ {0}
+1910	Nie udało się wyrenderować strony PDF {0}. Aby spróbować ponownie, użyj polecenia „Wyrenderuj tę stronę PDF ponownie”.\n{1}
+1911	PDF jest wyświetlany po jednej stronie.
+1912	Poprzednia strona PDF
+1913	Renderowanie strony PDF {0}…
+1914	Ponów dla strony
+1915	Ustaw prostokąt odniesienia…
+1916	Powiększ PDF
+1917	Pomniejsz PDF
+1918	Wyczyść weryfikację z PDF
+1919	Usuń ręczną weryfikację ze stroną PDF {0}.
+1920	Zapisz wprost ręczne porównanie tej zatwierdzonej zmiany z widoczną stroną skanu. Nie oznacza to zaakceptowania wersji poprawionej.
+1921	Dopasuj stronę
+1922	Ustawiono ręczny prostokąt odniesienia PDF · nie zapisano weryfikacji
+1923	Zapisano ręczną weryfikację z PDF dla zmiany {0} · fizyczna strona PDF {1}
+1924	Brak obszaru odniesienia opartego na współrzędnych.
+1925	Najpierw otwórz plik PDF.
+1926	Kolory nocne PDF · tylko na ekranie · oryginalny PDF bez zmian
+1927	Przywrócono oryginalne kolory PDF · oryginalny PDF bez zmian
+1928	Wyczyszczono weryfikację z PDF
+1929	 {0}.
+1930	Nie wczytano pliku PDF. Otwórz skan źródłowy jako odniesienie tylko do odczytu.
+1931	Podgląd PDF tylko do odczytu · fizyczna strona {0} z {1}. {2}.
+1932	Brak prostokąta odniesienia.
+1933	Ręczny prostokąt odniesienia; nie zapisano weryfikacji.
+1934	{0} · strona PDF {1} z {2} · {3}
+1935	Podgląd PDF jest niedostępny.
+1936	Kolory nocne (tylko na ekranie; wyłącz, aby sprawdzić oryginalne kolory skanu)
+1937	Oryginalne kolory skanu
+1938	 Przerywany prostokąt wskazuje, gdzie odczytano pokazaną etykietę odwołania.
+1939	Ręczny prostokąt odniesienia. Nie oznacza on żadnej zmiany jako zweryfikowanej.
+1940	Nie udało się odczytać warstwy tekstowej PDF; skan synchronizuje się tylko według skalibrowanych znaczników stron.
+1941	Strona PDF {0}, tylko do odczytu.
+1942	Zmienił się plik PDF lub prostokąt jest nieprawidłowy. Zaznacz obszar odniesienia ponownie.
+1943	Zweryfikuj wybraną zmianę z PDF
+1944	Ustawione kotwice: {0}. Wybierz wiersz, aby dostosować lub usunąć kotwicę.
+1945	Przesunięcie zastępcze dla liczbowych etykiet EPUB
+1946	Brakujący lub niejednoznaczny znacznik oryginału · {0}
+1947	Nie ustawiono kotwic. Etykiety liczbowe używają przesunięcia zastępczego.
+1948	W tym miejscu lub przy tej zmianie nie ma znacznika strony źródłowej. Wybierz znacznik EPUB oryginału.
+1949	Nie udało się wyrenderować PDF: {0}
+1950	Z bieżącego miejsca oryginału / wybranej zmiany
+1951	EPUB s. {0} → PDF {1} · {2}{3}
+1952	 · niejednoznaczny znacznik
+1953	 · brakujący znacznik
+1954	 · poza PDF
+1955	Usuń tę ustawioną kalibrację; może zadziałać mapowanie zastępcze.
+1956	Usuń wszystkie ustawione kalibracje; liczbowe przesunięcie zastępcze zostanie zachowane.
+1957	Połącz wybrany znacznik EPUB z bieżącą fizyczną stroną PDF.
+1958	Na podstawie EPUB s. {0} · {1} → PDF {2}.
+1959	Bezpośrednio skalibrowana kotwica.
+1960	→ wymagana kalibracja
+1961	Różnica etykiet liczbowych względem skalibrowanej kotwicy.
+1962	Liczbowa etykieta EPUB + przesunięcie zastępcze {0:+0;-0;0}.
+1963	Kontynuacja kolejności znaczników od skalibrowanej kotwicy; drukowane etykiety nie są liczbami.
+1964	 · poza wczytanym plikiem PDF
+1965	→ Fizyczna strona PDF {0}
+1966	Brak jednoznacznego obowiązującego mapowania.
+1967	EPUB s. {0} · {1}
+1968	Brakujący znacznik · {0}
+1969	Fizyczna strona PDF do kalibracji
+1970	Plik PDF przekracza limit {0} MiB.
+1971	Plik PDF nie ma stron, które można odczytać.
+1972	Otwórz PDF
+1973	Zastąpiono plik PDF · zresetowano kalibrację dla nowego skanu
+1974	Usunięto zeskanowany PDF z projektu; zapisz projekt, aby zachować zmianę.
+1975	Usuń kotwicę
+1976	Skan, jego kalibracja stron, prostokąty i weryfikacje zostaną usunięte z projektu, a porównanie znów obejmie dwie książki. Obie książki i plik PDF na dysku pozostaną bez zmian.
+1977	Resetuj kotwice
+1978	Ustaw / aktualizuj kotwicę
+1979	Zweryfikuj wybraną zmianę
+1980	Zaczekaj na zakończenie zapisu pliku, zanim zastąpisz źródłowy PDF.
+1981	Zastosuj lub porzuć szkice wersji poprawionej, zanim zapiszesz weryfikację z PDF.
+1982	Kalibruj kotwicę strony PDF
+1983	Wyczyść prostokąt odniesienia PDF
+1984	Dopasuj szerokość PDF
+1985	Nie ma ustawionych kotwic do zresetowania.
+1986	Najpierw otwórz PDF oryginału.
+1987	Usuń kotwicę strony PDF
+1988	Wyrenderuj tę stronę PDF ponownie
+1989	Resetuj kotwice stron PDF
+1990	Najpierw wybierz zatwierdzoną zmianę.
+1991	Najpierw wybierz znacznik strony oryginału lub zmianę ze znaną stroną źródłową.
+1992	Najpierw wybierz jednoznaczny znacznik strony oryginału.
+1993	Ustaw prostokąt odniesienia PDF
+1994	Najpierw pokaż PDF oryginału w porównaniu trzech źródeł.
+1995	Pokaż ustaloną fizyczną stronę PDF wybranej zmiany albo najpierw skalibruj kotwicę jej strony.
+1996	Przełącz PDF na widok pojedynczej strony, aby ustawić lub wyczyścić prostokąt odniesienia.
+1997	Ten znacznik nie ma ustawionej kotwicy.
+1998	Przełącz ręczną weryfikację wybranej zmiany z PDF
+1999	Przełącz kolory nocne PDF (tylko na ekranie)
+2000	Zaczekaj, aż wybrana strona PDF zostanie wyrenderowana.
+2001	Usuń zeskanowany PDF
+2002	Przeniesienie z etapu „{0}” odrzucono w dokumencie {1}; sprawdź selektory i pozycję.
+2003	Plan automatyzacji ma zbyt wiele etapów (maks. liczba: {0}).
+2004	Etap „{0}” jest ograniczony do „{1}”, a to nie jest dokument z treścią tej książki.
+2005	Wybierz plik .bpautomation dla planu automatyzacji.
+2006	Wybierz plik .bprules dla reguł.
+2007	Zmiana stylu {0} opiera się na zmianie {1}, której nie zaakceptowano.
+2008	Reguła „{0}” nie ma operacji na stylach.
+2009	Reguła „{0}” nie ma selektora.
+2010	Reguła „{0}” ma operację na „{1}”, której nie można wykonać: nazwa właściwości jest nieprawidłowa albo wartość jest pusta, ma niesparowane znaki, prowadzi do zasobu zdalnego lub jest wykonywalna.
+2011	Reguła „{0}” ma selektor, którego nie można odczytać: {1}
+2012	Reguła „{0}” wybiera pseudoelement, który nie ma atrybutu style do zmiany.
+2013	Dokument nie jest poprawnie sformułowanym kodem XHTML, więc heurystyki go nie odczytały i pozostaje bez zmian.
+2014	Znacznik {0} jest krótki i może być też zwykłym tekstem.
+2015	Gwiazdki oznaczają też przypisy i ozdobniki.
+2016	Znacznik stoi między dwoma akapitami tekstu.
+2017	Puste akapity rozdzielają {0:P0} sąsiadujących akapitów w tym dokumencie.
+2018	Po bloku następuje tekst główny.
+2019	Blok jest złożony wielkimi literami.
+2020	{0} to przedrostek, który zwykle zachowuje łącznik.
+2021	Pusty akapit rozpoczyna lub kończy swoją sekcję.
+2022	Nie oznaczono jeszcze nagłówka tego rodzaju, więc przyjęto poziom {0}.
+2023	Następny blok zaczyna się od cyfry ({0}), która może też otwierać listę lub nowe zdanie.
+2024	Akapit nie zawiera tekstu ani innej treści.
+2025	Blok zawiera słowo nagłówka: {0}.
+2026	Nagłówki tego rodzaju mają już w książce poziom {0}.
+2027	Blok zawiera tylko numer rozdziału ({0}).
+2028	Forma z łącznikiem {0} występuje w innych miejscach książki (wystąpienia: {1}).
+2029	Forma z łącznikiem {0} nie występuje w innych miejscach książki.
+2030	Akapit zawiera podziały wierszy i może być wierszem wyrównanym spacjami.
+2031	Blok jest oddzielony od poprzedzającego tekstu.
+2032	Wyrazy {0} stoją między dwoma tekstowymi znacznikami kursywy.
+2033	Połączony wyraz {0} występuje w innych miejscach książki (wystąpienia: {1}).
+2034	Połączony wyraz {0} nie występuje w innych miejscach książki.
+2035	Wiersz kończy się łącznikiem w {0}.
+2036	Pierwszy blok osiąga {0:P0} mediany długości bloku; współczynnik łączenia wierszy wynosi {1:P0}.
+2037	Następny blok kontynuuje zdanie ({0}).
+2038	Sama liczba arabska może też być numerem strony, który OCR pozostawił w tekście.
+2039	Znacznik nie stoi między dwoma akapitami tekstu.
+2040	Blok następuje po tekście, którego zdanie nie jest zakończone.
+2041	Pierwszy blok kończy się bez zamknięcia zdania ({0}).
+2042	Pusty akapit sąsiaduje z innym pustym akapitem.
+2043	W dokumencie wcięto w ten sposób o {0} więcej akapitów (liczba: {1}).
+2044	W książce oznaczono w ten sposób znakiem {0} więcej fraz (liczba: {1}).
+2045	Akapit zawiera tylko znacznik przerwy między scenami {0}.
+2046	Pierwszy blok osiąga tylko {0:P0} mediany długości bloku, poniżej współczynnika łączenia wierszy {1:P0}.
+2047	Tylko ten akapit ma wcięcie {0}, co może być celowym wyrównaniem.
+2048	Tylko ta fraza jest oznaczona znakiem {0}, który może być zwykłym znakiem tekstu.
+2049	Nagłówek nadrzędny znajduje się w innym dokumencie, który może mieć własną numerację.
+2050	Nagłówek poziomu {0} podlega nagłówkowi poziomu {1} i pomija poziom.
+2051	Pojedynczy pusty akapit w tekście może oznaczać przerwę między scenami.
+2052	Pusty akapit ma własne formatowanie ({0}) i może być celowym odstępem.
+2053	Akapit zaczyna się od znaków odstępu (liczba: {0}) o łącznej szerokości {1}.
+2054	Jest zbyt mało bloków, aby porównać długości wierszy.
+2055	Pierwszy blok kończy się dwukropkiem, który może też wprowadzać nowy blok.
+2056	Złóż {0} kursywą bez znaczników
+2057	Połącz akapity rozdzielone przez OCR: {0}
+2058	Połącz rozdzielony wyraz {0}
+2059	Zachowaj łącznik w {0} i połącz rozdzielone części
+2060	Oznacz {0} jako nagłówek poziomu {1}
+2061	Zaakceptowane propozycje heurystyk nakładają się. Uruchom heurystyki ponownie.
+2062	Usuń pusty akapit
+2063	Zmień {0} na nagłówek poziomu {1}
+2064	Zamień wcięcie ze spacji na wcięcie CSS {0}
+2065	Zamień przerwę między scenami {0}
+2066	Zamiennik przerwy między scenami jest za długi lub zawiera znaki sterujące (maks. liczba znaków: {0}).
+2067	Nie można zapisać przeniesienia: odrzuca je dokument albo nic nie zostałoby przeniesione.
+2068	Zmiana {0} usunęłaby „{1}”, do którego prowadzi link w {2}. Najpierw zmień link albo pomiń tę zmianę.
+2069	Zmiana {0} dotyczy elementu, który wcześniej zmienia zmiana {1}; zaakceptuj także zmianę {1}.
+2070	Reguła „{0}” nie ma operacji, którą można wykonać. Wpisz nazwę elementu albo „rename to NAME”, „wrap in NAME”, „unwrap”, „remove”, „set NAME=VALUE” lub „unset NAME”; skrypty, procedury obsługi zdarzeń, treść osadzona i odwołania zdalne są odrzucane.
+2071	Po zaakceptowanych zmianach {0} nie byłby poprawnie sformułowany: {1}
+2072	Nie można odczytać zasobu nawigacji {0}. Napraw go przed zastosowaniem reguł HTML.
+2073	Przekształcenia elementów nie mogą zmienić dokumentu nawigacji {0}.
+2074	Nie udało się przygotować {0}: {1}
+2075	Nie można odczytać pliku planu automatyzacji.
+2076	Plan automatyzacji trzeba zapisać w innym pliku niż otwarta książka lub źródło.
+2077	To nie jest plik reguł przekształceń BookProof.
+2078	Plik reguł przekształceń jest za duży (maks. liczba znaków: {0}).
+2079	Reguły trzeba zapisać w innym pliku niż otwarta książka lub źródło.
+2080	Zmiana {0} odczytuje tekst, który zapisuje zmiana {1}. Zaakceptuj także zmianę {1} albo pomiń zmianę {0}.
+2081	Każdy dokument musi mieć własną ścieżkę.
+2082	Każda reguła przekształcenia musi mieć własny identyfikator z liter, cyfr, łączników lub podkreśleń (maks. liczba znaków: {0}).
+2083	Żadna reguła nie ma identyfikatora {0}
+2084	Wyrażenie regularne reguły „{0}” jest nieprawidłowe w pobliżu znaku {1}.
+2085	Reguła „{0}” dotyczy tylko wymienionych zasobów, ale żadnego nie wymienia.
+2086	Reguła przekształcenia musi mieć nazwę (maks. liczba znaków: {0}).
+2087	Reguła „{0}” nie ma tekstu do znalezienia.
+2088	Zamiennik reguły „{0}” zawiera znak, którego nie może zawierać tekst XHTML.
+2089	Reguła „{0}” wymienia {1}, a to nie jest dokument z treścią XHTML, który może zmienić.
+2090	Reguła „{0}” musi dotyczyć wszystkich dokumentów z treścią albo wymieniać różne ścieżki zasobów.
+2091	Reguła „{0}” rozdzieliłaby znak Unicode w {1}. Zmień wzorzec tak, aby dopasowywał całe znaki.
+2092	Wzorzec lub zamiennik reguły „{0}” jest za długi (maks. liczba znaków w każdym: {1}).
+2093	Reguła „{0}” działała zbyt długo na {1} i została zatrzymana. Uprość jej wyrażenie regularne.
+2094	Reguła „{0}” ma zbyt wiele dopasowań (limit: {1}). Zawęź jej wzorzec lub zakres.
+2095	Zamiennik reguły „{0}” używa „{1}”, czego nie można wypełnić. Użyj $1 lub ${{name}} dla grupy wzorca, $0 dla całego dopasowania i $$ dla znaku dolara.
+2096	Plik planu automatyzacji ma wersję {0}, której ten program nie odczytuje.
+2097	Ta wersja BookProof nie obsługuje reguł przekształceń „{0}”.
+2098	Pliki reguł przekształceń w wersji {0} nie są obsługiwane.
+2099	„{0}” nie jest poprawnie sformułowanym kodem XHTML i nie został przeszukany. Wiersz {1}, kolumna {2}: {3}
+2100	Wyrażenie XPath „{0}” zatrzymano w „{1}”: działało dłużej niż {2} ms w jednym dokumencie. Zawęź je, zanim zostanie użyte w wydruku.

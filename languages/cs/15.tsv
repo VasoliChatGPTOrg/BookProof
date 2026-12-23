@@ -1,0 +1,300 @@
+4201	Aktivní validační profil nepovoluje prvky kotvy a atributy href.
+4202	Aktivní validační profil nepovoluje prvky nebo atributy tabulky, které tento příkaz vyžaduje.
+4203	Aktivní validační profil nepovoluje tento prvek titulku.
+4204	Tento obrázek nebo tabulka má více titulků. Před úpravou titulku opravte kód XHTML.
+4205	Zvolte obrázek z prostředků této načtené knihy.
+4206	Schránka neobsahuje tabulku ani text oddělený tabulátory.
+4207	Zkopírovaná tabulka má sloučené buňky; zkopírujte tabulku bez buněk přes více řádků nebo sloupců.
+4208	Upravit metadata značky stránky
+4209	Rozměry obrázku musí být kladná celá čísla v pixelech, nebo prázdné pro automatickou velikost.
+4210	Importovaný obrázek nesmí překročit limit prostředku 64 MiB.
+4211	Zvolte obrázek PNG, JPEG, GIF nebo WebP.
+4212	Umístěte kurzor do odstavce textu nebo do nadpisu. Nová tabulka se vloží za tento blok.
+4213	Vyberte jeden stávající odkaz, který chcete upravit, nebo řádkový obsah bez odkazu. Vnořené a překrývající se odkazy nejsou podporovány.
+4214	Umístěte jeden kurzor do textu nebo vyberte stávající značku stránky.
+4215	Revize nebo její koncepty se během přípravy značky stránky změnily. Opakujte akci s aktuálním zdrojem.
+4216	ID značky musí být v dokumentu XHTML jedinečné.
+4217	Zadejte pro ID značky platný název XML bez mezer.
+4218	Zadejte popisek tištěné stránky.
+4219	Aktivní validační profil nepovoluje tuto úpravu značky stránky.
+4220	Vyberte obrázek nebo tabulku, jejichž titulek chcete upravit.
+4221	Vyberte text pro odkaz nebo umístěte kurzor dovnitř stávajícího odkazu.
+4222	Chcete-li rozdělit buňku, umístěte kurzor do buňky, která zabírá více řádků nebo sloupců.
+4223	Nejprve umístěte kurzor dovnitř jedné buňky tabulky.
+4224	Chcete-li sloučit buňky, vyberte text ve dvou nebo více buňkách jedné tabulky.
+4225	Zvolte kladné rozměry tabulky v rámci limitů pro řádky, sloupce a buňky a zrušte výběr, aby byl vidět jen kurzor.
+4226	Vybrané buňky se liší druhem, rozsahem nebo vazbami záhlaví; tabulka se nezměnila.
+4227	Sloučení vyžaduje obdélník celých buněk uvnitř jedné skupiny řádků; tabulka se nezměnila.
+4228	V tabulce musí zůstat aspoň jeden řádek a jeden sloupec.
+4229	Tato tabulka má nepodporovanou nebo neúplnou strukturu řádků, sloupců nebo sloučených buněk. Před použitím příkazů pro tabulky ji upravte v zobrazení Kód.
+4230	Kniha nemá žádný obrázek s titulkem.
+4231	Aktualizovat obrázek ve zdroji
+4232	Aktualizovat odkaz ve zdroji
+4233	Zdroj, výběr, koncepty cílů nebo profil se změnily. Otevřete editor odkazu znovu pro aktuální obsah.
+4234	Odkaz aktualizován v aktivním konceptu. Příkaz Zpět obnoví předchozí kód.
+4235	Zdroj, výběr, prostředky nebo validační profil se změnily. Otevřete editor obrázku znovu pro aktuální obsah.
+4236	Obrázek a manifest aktualizovány v jedné transakci. Příkaz Zpět obnoví předchozí kontrolní bod zdroje.
+4237	Atributy obrázku aktualizovány v aktivním konceptu. Příkaz Zpět obnoví předchozí kód.
+4238	Tabulka aktualizována v aktivním konceptu. Příkaz Zpět obnoví její předchozí obsah a strukturu.
+4239	Zdroj, výběr nebo validační profil se změnil. Otevřete editor tabulky znovu pro aktuální obsah.
+4240	Zarovnání obrázku použito.
+4241	Křížový odkaz na {0} přidán do konceptu.
+4242	Titulek použit.
+4243	Kniha nemá žádný obrázek s titulkem, takže není co vypsat.
+4244	Obrázky s titulkem, které se vypíšou v pořadí čtení: {0}.
+4245	Obrázky s titulkem, které se vypíšou v pořadí čtení: {0}. Bez jedinečného identifikátoru, a proto bez odkazu: {1}.
+4246	{0}. {1}  ({2})
+4247	Seznam obrázků vytvořen, položky: {0}.
+4248	Kontext značky stránky se změnil, zatímco byl editor otevřený. Vaše novější úpravy zůstaly zachovány.
+4249	Značka stránky aktualizována; text a mezery mezi slovy zachovány.
+4250	Zdroj nebo kurzor se během pojmenování kotvy změnil; nic se nevložilo.
+4251	Kotva {0} vložena do konceptu; nyní na ni mohou vést odkazy.
+4252	Odkaz na poznámku pod čarou odebrán.
+4253	Poznámky pod čarou přečíslovány, dokumenty: {0}.
+4254	Odebrat poznámku
+4255	Odstranit vybranou tabulku včetně řádků a titulku?
+4256	Struktura seznamu aktualizována ve společném konceptu. Změnu lze vrátit příkazem Zpět; do revize ji zapíše příkaz Použít.
+4257	Než použijete stránku PDF pro značku, otevřete naskenované PDF a kalibrujte jeho stránky.
+4258	Stránka PDF {0} nemá kalibrovaný tištěný popisek; než z ní vložíte značku, kalibrujte ji.
+4259	Stránce PDF {0} odpovídá více tištěných popisků; zvolte popisek v editoru značky.
+4260	Odebrat vybraný obrázek z tohoto dokumentu? Soubor obrázku v knize zůstane.
+4261	Odstranit tabulku
+4262	Vložit titulek
+4263	Seznam obrázků
+4264	Odebrat obrázek
+4265	Vybraný obrázek odebrán
+4266	Vybraná tabulka odstraněna
+4267	Tematický předěl vložen do konceptu; příkaz Zpět ho odebere i s případným rozdělením odstavce.
+4268	Seznam s odrážkami
+4269	Číslovaný seznam
+4270	Zvětšit odsazení položek seznamu
+4271	Zmenšit odsazení položek seznamu
+4272	Vysvětlivka
+4273	Tematický předěl
+4274	Automaticky zvyšovat tištěnou stránku
+4275	Použít stránku PDF pro značku
+4276	Měřítko aktivního zdroje
+4277	Obsah knihy se zpracovává místně
+4278	Vypočtený náhled
+4279	Kaskáda
+4280	Ukotvit dole
+4281	Ukotvit vlevo
+4282	Ukotvit vpravo
+4283	Ukotvené nástroje vyžadují obsah s ovládacím prvkem.
+4284	Přetažením kartu přesunete; přetažením mimo pracovní prostor ji uvolníte.
+4285	Uvolnit do samostatného okna
+4286	Skrýt panel
+4287	Skrýt panel (znovu otevřít v nabídce Zobrazení)
+4288	DOM
+4289	Neplatná nebo duplicitní položka stavového řádku {0}.
+4290	Místní zpracování
+4291	Přesunout, uvolnit nebo skrýt panel
+4292	Není vybrána žádná změna.
+4293	Možnosti ▾
+4294	Možnosti panelu {0}
+4295	Vypočtené autorské CSS pro výběr před použitím vlastního písma a měřítka pro čtení. Smíšené znamená, že vybrané odstavce mají různé hodnoty.
+4296	Připnout panel
+4297	Tisk
+4298	Čtení, úpravy, porovnání, validace a vykreslování PDF zpracovávají obsah knihy místně.
+4299	Resetovat měřítko
+4300	✓ Uloženo
+4301	Vyberte odstavec
+4302	Vyberte odstavec, jehož strukturu chcete prohlížet.
+4303	Vyberte odstavec, který chcete prohlížet nebo mu nastavit styl.
+4304	Sémantika
+4305	Náhled rozhraní · bez akcí s knihou · místní zpracování
+4306	Koncepty: {0}
+4307	Problémy: {0}
+4308	Zvětšit
+4309	Zmenšit
+4310	Přidat skupinu
+4311	Přidat kartu
+4312	Použít všechny koncepty zdrojů
+4313	Příkazy
+4314	Velikost příkazu
+4315	Jen ikona
+4316	Velký
+4317	Malý
+4318	Přizpůsobit pracovní prostor a pás karet
+4319	Rozhodnout později
+4320	Zahodit všechny verze
+4321	Značka konceptu znamená, že úpravy zdroje ještě nebyly použity. Příkaz Použít zapíše po validaci všechny nepoužité koncepty revize, včetně CSS a neaktivních karet. Příkaz Uložit zapíše projekt; Exportovat zapíše kopii revize. Použití konceptu projekt neuloží.
+4322	Otevřené zdroje revize
+4323	chyby syntaxe
+4324	bez chyb syntaxe
+4325	Duplikovat
+4326	Historie
+4327	žádný nepoužitý koncept
+4328	{0} · {1} · Zpět: {2} · Znovu: {3}
+4329	Koncept aktivního zdroje: {0}
+4330	Není k dispozici žádný krok historie.
+4331	koncept s chybami syntaxe
+4332	Historii použitých změn blokují nevyřešené koncepty.
+4333	Kód a Návrh sdílejí pro aktivní zdroj historii konceptu. Použité transakce revize sdílejí jednu omezenou historii Zpět/Znovu pro opravy, nahrazování a strukturální úpravy. Než budete historií použitých změn procházet, vyřešte všechny nepoužité koncepty.
+4334	Použitá transakce revize
+4335	k dispozici
+4336	není k dispozici
+4337	Transakce revize: Zpět {0}, Znovu {1} · uchováno {2:0.0} MiB · vyřazené starší kontrolní body: {3}.
+4338	koncept bez chyb syntaxe
+4339	Název rozložení
+4340	Rozložení uchovává panely, velikosti a zobrazení zdrojů. Ukládá se s vašimi předvolbami a lze ho použít v každém projektu.
+4341	Uložené rozložení s tímto názvem už existuje. Uložením ho nahradíte.
+4342	Toto je název vestavěného rozložení. Zvolte jiný název.
+4343	Tento název má jiné uložené rozložení.
+4344	Název je příliš dlouhý.
+4345	Přejmenujte, zkopírujte nebo odstraňte svá uložená rozložení. Vestavěná rozložení nelze změnit.
+4346	Správa rozložení
+4347	Správa pracovních prostorů
+4348	Přejmenujte, zkopírujte nebo odstraňte vlastní pracovní prostory. Vestavěné pracovní prostory nelze změnit.
+4349	Posunout dříve
+4350	Posunout později
+4351	Nová skupina
+4352	Nová karta
+4353	Žádné nepoužité koncepty. Použité změny projektu může být ještě třeba uložit.
+4354	Zatím nejsou uložena žádná rozložení. Přidáte je příkazem Uložit aktuální rozložení.
+4355	Zatím nemáte žádné vlastní pracovní prostory. Vytvoříte je příkazem Přizpůsobit pracovní prostor a pás karet.
+4356	Nebyly zjištěny žádné chyby syntaxe. Tento koncept je ještě třeba použít a aktivní validační profil ho musí povolit.
+4357	Otevřít vybraný koncept
+4358	{0} · {1} · {2}:{3}
+4359	Nepoužité koncepty: {0} · s chybami syntaxe: {1}
+4360	Nepoužité koncepty
+4361	Umístit do vybrané skupiny
+4362	Projekt uložen
+4363	Projekt obsahuje neuložené změny.
+4364	Obnovit neuloženou práci
+4365	BookProof se ukončil, aniž by tuto práci zavřel. Zvolte verzi, kterou chcete otevřít jako neuloženou práci; obnovení projekt neuloží a příkaz Uložit ho zapíše, až když ho sami použijete.
+4366	{0:g} · {1} · koncepty: {2} · neplatné: {3}
+4367	Verze pro obnovení
+4368	Znovu
+4369	Přejmenovat rozložení „{0}“
+4370	Obnovit vybranou verzi
+4371	Použít vybrané koncepty
+4372	Odstranit
+4373	Uložit aktuální rozložení
+4374	Hledat příkazy…
+4375	Vyberte platné koncepty zdrojů, které chcete použít. Nevybrané koncepty zůstanou nepoužité.
+4376	Zpět
+4377	Neznámý příkaz: {0}
+4378	Neuložený projekt
+4379	Název karty nebo skupiny
+4380	Název pracovního prostoru
+4381	Tento název už má jiný uchovaný pracovní prostor.
+4382	Otevřít na kartě
+4383	Vlastní karty, skupiny a příkazy
+4384	Vlastní karty
+4385	Vestavěné karty
+4386	Kde se karta zobrazuje
+4387	V záhlaví
+4388	V nabídce Další karty
+4389	Skrytá
+4390	Začít s prázdným
+4391	Resetovat karty
+4392	Resetovat karty znovu zobrazí karty vestavěného pracovního prostoru. Začít s prázdným odebere všechny karty. Obojí odebere i vaše vlastní karty a příkaz Zpět je vrátí.
+4393	Náhled vybrané karty na pásu karet
+4394	Obnovena verze z {0:g} · neuloženo · projekt zapíšete příkazem Uložit, až budete chtít
+4395	Verze pro obnovení zahozeny
+4396	Pracovní prostor {0} otevřen. Příkazy, které zde nejsou známé a zobrazují se jako nedostupné: {1}.
+4397	Pracovní prostor se nepodařilo uložit s předvolbami.
+4398	Import souboru {0} byl zrušen; uchované pracovní prostory se nezměnily.
+4399	Soubor {0} nebyl importován: {1}
+4400	Pracovní prostor {0} importován ze souboru {1}. Otevřete ho ve výběru pracovního prostoru.
+4401	Pracovní prostor {0} importován. Příkazy, které zde nejsou známé a zůstávají v definici nevyřešené, počet {1}: {2}.
+4402	Pracovní prostor {0} je uchován a otevřen. Koncepty, historie a pozice čtení se nezměnily.
+4403	Uložené rozložení v souboru {1} bylo importováno jako pracovní prostor {0}.
+4404	Pracovní prostor {0} otevřen. Koncepty, historie a pozice čtení se nezměnily.
+4405	Uvolnit
+4406	Skrýt
+4407	Panel {0} · {1}
+4408	Možnosti panelu
+4409	Připnout
+4410	Zobrazit
+4411	Odepnout
+4412	Export EPUB se nezdařil: {0}
+4413	Export zablokován: vyřešte chyby validace nebo výslovně změňte profil.
+4414	Projekt se nepodařilo uložit: {0}
+4415	Export slovníku se nezdařil.
+4416	Export protokolu se nezdařil: {0}
+4417	Zkontrolovaný EPUB exportován · projekt se ukládá zvlášť
+4418	Snímek zkontrolovaného EPUB exportován; novější změny zůstávají neuložené
+4419	Knihovna stylů nebyla zapsána; cíl ani kniha se nezměnily.
+4420	Validace se nezdařila: {0}
+4421	Před exportem počkejte na dokončení probíhajícího zápisu souboru.
+4422	Před uložením projektu počkejte na dokončení exportu EPUB.
+4423	Před uložením projektu počkejte na dokončení exportu protokolu.
+4424	Alt+
+4425	{0} nebo {1}
+4426	Ctrl+
+4427	 v zobrazení Kniha
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Měřítko: {0} · {1}
+4433	Vyberte knihu nebo PDF, u kterých chcete změnit měřítko.
+4434	Otevírání vstupu bylo zrušeno, protože se změnila aktuální relace nebo začal zápis souboru.
+4435	Projekt se během potvrzování náhrady PDF změnil. Otevřete PDF znovu.
+4436	Revize musí být EPUB. Aktuální relace se nezměnila.
+4437	Před otevřením jiného projektu počkejte na dokončení zápisu souboru.
+4438	Zavřít projekt
+4439	Předvolby zobrazení dokumentu…
+4440	Jazyk rozhraní
+4441	Aplikace
+4442	Uložení a export
+4443	Zdroje
+4444	Nový projekt
+4445	Otevřít EPUB
+4446	Otevřít originál knihy
+4447	Otevřít originál PDF
+4448	Otevřít projekt
+4449	Projekt
+4450	Vlastnosti projektu
+4451	Vrátit se k uloženému projektu
+4452	Uložit projekt
+4453	Uložit projekt jako…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Nastavení
+4457	{0}: {1}
+4458	Systém
+4459	Motiv
+4460	Projekt BookProof
+4461	Žádné nedávné položky
+4462	Nedávné soubory
+4463	Nedávné projekty
+4464	{0} panel {1}
+4465	 Uchovaná historie použitých změn: snímky {0}, {1} MiB; vyřazené starší snímky: {2}. Uchovává se vždy aspoň jeden snímek, i kdyby překročil limit velikosti.
+4466	zopakovat poslední použitou transakci knihy.
+4467	Zopakovat úpravu konceptu dokumentu
+4468	zopakovat úpravu konceptu aktivního prostředku · Kód a Návrh sdílejí jednu historii.
+4469	Zopakovat použitou transakci revize
+4470	Originál je jen pro čtení; nemá žádnou historii upravitelného konceptu.
+4471	vrátit poslední použitou transakci knihy.
+4472	Vrátit úpravu konceptu dokumentu
+4473	vrátit úpravu konceptu aktivního prostředku · Kód a Návrh sdílejí jednu historii.
+4474	Vrátit použitou transakci revize
+4475	Kompatibilní kopie
+4476	Uložte kompatibilní kopii pod jiným názvem souboru. Původní nastavení projektu je chráněno před přepsáním.
+4477	Použije platné koncepty, provede validaci a exportuje samostatnou zkontrolovanou kopii EPUB. Projekt se tím neuloží.
+4478	Exportuje se…
+4479	Poslední pokus se nezdařil: {0} Až budete připraveni, zkuste to znovu.
+4480	Nepoužité koncepty v projektu: {0}, z toho s chybami syntaxe: {1}. Prohlédnete je a přejdete na ně v seznamu Nepoužité koncepty. Příkaz Použít potvrdí změny zdroje; Uložit zapíše projekt.
+4481	{0} projekt
+4482	Uloží přenosný projekt a použije platné koncepty. Export je samostatná akce.
+4483	Projekt nemá žádné neuložené změny obsahu.
+4484	Zopakovat export
+4485	Zopakovat uložení
+4486	Uložení se nezdařilo
+4487	Ukládá se…
+4488	● Neuloženo
+4489	Vzhled
+4490	Než tuto knihu odeberete, použijte nebo zahoďte její koncepty.
+4491	použitím.
+4492	exportem.
+4493	uložením.
+4494	Dokument
+4495	Najít v EPUB
+4496	Opravte nebo zahoďte neplatný koncept v dokumentu {0} před {1}
+4497	Není k dispozici žádná blokující chyba zdroje ani validace.
+4498	Před uložením projektu otevřete knihu nebo zdrojové PDF.
+4499	Před exportem protokolu otevřete revizi a spusťte validaci.
+4500	Panely

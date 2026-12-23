@@ -1,0 +1,300 @@
+3601	v tomto zdroji bez shody
+3602	{0} · {1} · {2}: {3}
+3603	Souvztažnost
+3604	Potvrďte, že porovnávaný lokátor vybraného řádku označuje totéž místo jako lokátor jiného schématu téhož díla, a uveďte podklad, který jste ověřili. Lokátor ze schématu jiného díla se zaznamená jako paralela a uvádí se zvlášť.
+3605	Odpovídající schéma
+3606	Odpovídající lokátor
+3607	Podklad (konkordance, vydání, strana)
+3608	Potvrdit souvztažnost
+3609	Odebrat souvztažnost
+3610	Zobrazit v jeho panelu
+3611	Zobrazit v každém zdroji
+3612	Nejprve zvolte řádek porovnání.
+3613	Projekt se změnil, zatímco bylo otevřené porovnání vydání. Otevřete je znovu.
+3614	Zdroj {0} se od porovnání změnil a zůstal beze změny.
+3615	Zdroj {0} není zobrazený; shodu uvidíte, když zobrazíte jeho panel.
+3616	Zdroj {0} tam má nepoužitý koncept; nejprve ho použijte nebo zahoďte.
+3617	Zobrazuje se {0} ve zdroji {1}.
+3618	Aktivní validační profil nepovoluje prvek span a atribut ID, které citace potřebuje.
+3619	Aktivní validační profil nepovoluje kód poznámky, který potřebuje citace v poznámkovém stylu: prvky a, aside, p a span s atributy id, href, epub:type, role a xmlns:epub.
+3620	Kniha už obsahuje vytvořenou bibliografii v dokumentu {0} a může mít jen jednu. Než vytvoříte další, upravte ji nebo ji odeberte.
+3621	Tento dokument už obsahuje vytvořenou bibliografii a kniha může mít jen jednu. Než vytvoříte další, upravte ji nebo ji odeberte.
+3622	Bibliografie patří mezi bloky nebo na hranici odstavce, ne dovnitř nadpisu, seznamu, tabulky nebo řádkového prvku.
+3623	Kniha nemá žádné propojené citace ani výslovně zahrnuté záznamy. Propojte citaci nebo vyberte záznamy v nastavení bibliografie.
+3624	Styl vykreslí každý citovaný záznam jako prázdnou položku, proto se žádná bibliografie nevložila. Doplňte metadata záznamů nebo zvolte jiný styl.
+3625	Místo výběru textu umístěte kurzor tam, kam má bibliografie přijít.
+3626	Tento dokument zapisuje XHTML s předponou jmenného prostoru; bibliografii lze vložit jen do dokumentu, který používá výchozí jmenný prostor XHTML.
+3627	Kniha nemá v pořadí čtení žádný upravitelný dokument, do kterého by bylo možné bibliografii vložit.
+3628	Citační styl „{0}“ nedefinuje bibliografii. Zvolte styl s bibliografií.
+3629	Chcete-li přidat citaci, umístěte kurzor do textu odstavce nebo jiného textového bloku, mimo tag a odkaz.
+3630	Kurzor je uvnitř textu jiné citace. Umístěte ho před ni nebo za ni.
+3631	Tento dokument není v pořadí čtení knihy (spine), takže citace v něm by nebyla číslována ani uvedena v bibliografii. Přidejte citaci do dokumentu z pořadí čtení.
+3632	Před obnovením citací použijte nebo zahoďte koncept dokumentu {0}; obnovení tento dokument přepíše.
+3633	Kniha nemá v pořadí čtení žádné citace ani vytvořenou bibliografii, takže není co obnovit. Nejprve přidejte nebo propojte citace.
+3634	Kniha nebo její citace se po zobrazení náhledu změnily. Spusťte obnovení znovu a zkontrolujte aktuální změny.
+3635	Citační styl pro tyto záznamy nevykreslí žádný text. Zvolte jiné záznamy nebo doplňte jejich metadata.
+3636	Nahradit lze jen výběr uvnitř jednoho odstavce, který obsahuje celé řádkové prvky bez ID a žádný text citace. Přidejte citaci na místo kurzoru.
+3637	Citační styl projektu „{0}“ není v této instalaci BookProof k dispozici. Zvolte jiný styl; text citací v knize se nezměnil.
+3638	Importovaný citační styl projektu „{0}“ nelze přečíst: {1} Zvolte jiný styl; text citací v knize se nezměnil.
+3639	Rozlišení citací vyžaduje více vykreslení, než je povoleno (limit: {0}).
+3640	Citační styl nebo jazyková definice má příliš mnoho prvků (limit: {0}) nebo příliš hluboké vnoření (limit úrovní: {1}).
+3641	Bibliografická data obsahují ID položky „{0}“ více než jednou.
+3642	Položka „{0}“ se s tímto stylem vykreslí prázdná, protože jí chybí metadata.
+3643	Jazyku neodpovídá žádná citační jazyková definice: {0}.
+3644	Žádná citační jazyková definice neobsahuje výraz „{0}“; nic se nevykreslí.
+3645	Citace odkazuje na položku „{0}“, která není v bibliografických datech; vynechá se.
+3646	Řádek {1}: atribut stylu „{0}“ není podporován a nemá žádný účinek.
+3647	Řádek {1}: prvek stylu „{0}“ není podporován a nic nevykreslí.
+3648	Řádek {1}: nastavení stylu „{0}“ není podporováno; platí výchozí hodnota.
+3649	Další nálezy v citacích, které nejsou uvedeny: {0}.
+3650	Bibliografická data nejsou platný CSL JSON nebo některá položka nemá ID.
+3651	Bibliografická data jsou příliš velká (limit v bajtech: {0}).
+3652	Citační jazyková definice není správně utvořený soubor CSL locale.
+3653	Citační jazyková definice je příliš velká (limit znaků: {0}).
+3654	Citační styl potřebuje na jednu citaci nebo položku příliš mnoho kroků vykreslení (limit: {0}).
+3655	Toto je závislý citační styl. Nainstalujte jeho nadřazený styl ({0}) a zvolte ten.
+3656	Citační styl volá makra rekurzivně nebo v příliš hlubokém vnoření (limit úrovní: {0}).
+3657	Citační styl není správně utvořený styl CSL 1.0.
+3658	Citační styl je příliš velký (limit znaků: {0}).
+3659	Citační styl volá makro „{0}“, které nedefinuje.
+3660	Verze CSL „{0}“ není podporována; zvolte styl CSL 1.0.
+3661	Najednou nelze vykreslit tolik citovaných položek (limit: {0}).
+3662	Najednou nelze vykreslit tolik bibliografických položek (limit: {0}).
+3663	Souřadnice {0} se přidá u textu „{1}“ na stránce PDF {2}.
+3664	Import ze značek knihy: přidáno {0}, už zaznamenáno {1}, v souladu se stávajícími místy {2}, v rozporu s nimi {3}, neumístěno {4}, mimo popisky schématu {5}.
+3665	Rozsahy přidané bez konce, který nebylo možné ukotvit: {0}.
+3666	Referenční značky jiných schémat ({1}): {0}.
+3667	Tento text není načtený.
+3668	Umístěte kurzor do textu dokumentu z pořadí čtení, ne dovnitř tagu.
+3669	Za kurzorem v tomto dokumentu není žádný text.
+3670	Text za kurzorem není v žádném prvku s ID; nejprve přidejte odstavci ID.
+3671	ID prvku u kurzoru se opakuje, proto místo nelze ukotvit.
+3672	Popisky na stejném místě
+3673	Potvrdit vybraný pár
+3674	Na tomto místě není žádný jiný popisek
+3675	Potvrdit paralelu mezi díly
+3676	Odebrat paralelu
+3677	Zaznamenáno: {0} je paralelou k {1} v jiném díle. Příkaz Zpět záznam odebere.
+3678	Paralela mezi {0} a {1} byla odebrána. Příkaz Zpět ji obnoví.
+3679	{0} · paralelní místo k {1} v díle {2}: {3}
+3680	{0} = {1} (stejné místo)
+3681	Tyto popisky už nejsou na jednom místě nebo je souvztažnost už zaznamenaná.
+3682	Oba popisky jsou v textu na stejném místě.
+3683	obdélník na stránce skenu zaznamenán
+3684	Stránky bez textové vrstvy přečtené pomocí OCR: {0}; nepřečtené: {1}.
+3685	Tesseract OCR není nainstalován, takže stránky bez textové vrstvy nelze přečíst.
+3686	Jazyky OCR pro stránky bez textové vrstvy (kódy Tesseract, například deu+lat)
+3687	„{0}“ není seznam kódů jazyků Tesseract, například deu+lat; nic se neimportovalo.
+3688	Tesseract nemá trénovaná data pro tyto jazyky OCR: {0}. Nainstalujte je, nebo jazyky OCR změňte či vymažte; nic se neimportovalo.
+3689	Nejsou zadány žádné jazyky OCR, proto se stránky bez textové vrstvy nečetly.
+3690	Přidat u kurzoru
+3691	Importovat značky revize
+3692	Importovat značky originálu
+3693	Umístěte kurzor do textu dokumentu v zobrazení Kód nebo Návrh a otevřete zdrojové souřadnice znovu.
+3694	v originálu
+3695	Zadejte nadpis bibliografie; nejvyšší počet znaků: {0}.
+3696	Nadpis bibliografie nesmí obsahovat znaky, které jsou v XHTML neplatné.
+3697	Zvolte aspoň jeden záznam z bibliografické knihovny projektu.
+3698	Tento text už je propojen se stejnými záznamy.
+3699	Vybraný rozsah citace už neodpovídá revizi. Vyberte ho znovu.
+3700	Před změnou kotvy citace použijte nebo zahoďte úpravy jejího dokumentu.
+3701	Knihovna citací se změnila. Otevřete ji znovu a opakujte akci.
+3702	Knihovna citací obsahuje neplatné nebo nepodporované záznamy či kotvy.
+3703	Referenční systémy obsahují neplatná nebo nepodporovaná díla, zdroje, schémata, popisky nebo souřadnice.
+3704	Referenční systémy projektu mají chybný zápis v místě {0}.
+3705	Text referenční souřadnice už neodpovídá revizi. Vyberte ho znovu.
+3706	Před změnou kotvy referenční souřadnice použijte nebo zahoďte úpravy jejího dokumentu.
+3707	Počet různých porovnávaných textových pramenů musí být 1 až {0}.
+3708	Tato souvztažnost už je zaznamenaná.
+3709	Souvztažnost propojuje vydání jednoho díla. Zvolte lokátor ze schématu téhož díla.
+3710	Souvztažnost propojuje lokátory dvou různých schémat. Stejné popisky v jednom schématu už označují totéž místo.
+3711	Zvolte soubor BibTeX (.bib), RIS (.ris) nebo CSL JSON (.json).
+3712	Bibliografie obsahuje chybně zapsaná data nebo není v kódování UTF-8.
+3713	Popisek nelze v tomto referenčním schématu zapsat.
+3714	Vybraný dokument má nepoužitý koncept. Před citováním ho použijte nebo zahoďte, aby lokátor popisoval citovaný text.
+3715	Schéma nelze definovat: název musí být prostý text a předpona musí ponechat popisky čitelné.
+3716	Referenční schéma už není definováno. Otevřete zdrojové souřadnice znovu a opakujte akci.
+3717	Referenční schéma už v tomto projektu není definováno.
+3718	Referenční systémy se změnily. Otevřete je znovu a opakujte akci.
+3719	Vyberte text citace uvnitř jednoho odstavce tak, abyste nerozdělili tag.
+3720	Vyberte text k citování v dokumentu revize z pořadí čtení tak, abyste nerozdělili tag.
+3721	Referenční systémy projektu používají formát verze {0}; tento BookProof čte verzi {1}. Otevřete projekt v novější verzi BookProof.
+3722	Paralela propojuje místa dvou různých děl. Pro dvě schémata jednoho díla potvrďte souvztažnost.
+3723	Schválená dávka kontroly se změnila. Zobrazte znovu náhled jejího aktuálního rozsahu.
+3724	Vyberte pro tuto dávku kontroly zdrojový soubor.
+3725	Před kontrolou změny otevřete originál i revizi.
+3726	Relace se při opravě rozdílu změnila. Vaše rozpracované úpravy zůstaly zachovány; spusťte porovnání znovu.
+3727	Tato změna přesahuje hranice dokumentů XHTML. Upravte dotčené dokumenty samostatně.
+3728	Tato změna není aktuální; spusťte porovnání znovu.
+3729	Tato změna se týká jen vytvořených oddělovačů bloků. Upravte okolní text.
+3730	Přijmout tato rozhodnutí pro revizi
+3731	+
+3732	Všechny typy
+3733	Vše
+3734	Přidáno
+3735	Poznámky pod čarou
+3736	Možná chybějící slova
+3737	Konce tištěných stránek
+3738	Struktura odstavců
+3739	Interpunkce
+3740	Sémantická struktura
+3741	Styl
+3742	Text
+3743	Změněno
+3744	Shodný text má různé blokové tagy. Sémantická role se změnila; záměr autora je třeba ještě zkontrolovat.
+3745	Zdroj vložených stylů CSS se ve stejném prostředku liší. Výsledný vzhled může být shodný.
+3746	Poznámka pod čarou v revizi nemá protějšek v poznámkách ani v běžném textu originálu. Automatické párování je třeba zkontrolovat.
+3747	Poznámka pod čarou v originálu nemá protějšek v poznámkách ani v běžném textu revize. Automatické párování je třeba zkontrolovat.
+3748	Poznámka pod čarou se přesunula v rámci souboru nebo do jiného souboru; její protějšek se hledá podle textu a odkazu a případná změna jejího textu je uvedena zde. Automatické párování je třeba zkontrolovat.
+3749	Poznámka pod čarou z originálu je v revizi v běžném textu. Automatické párování je třeba zkontrolovat.
+3750	Běžný text originálu je v revizi poznámkou pod čarou. Automatické párování je třeba zkontrolovat.
+3751	Odkaz na spárovanou poznámku pod čarou stojí v jiném textu.
+3752	Odkaz na spárovanou poznámku pod čarou má jiné číslo nebo popisek.
+3753	Text spárované poznámky pod čarou se liší.
+3754	Ve shodném textu se liší sémantické tagy, jazyk, role nebo cíle odkazů. Jejich vztah a význam je třeba zkontrolovat.
+3755	V totožném textu se liší rozsah tučného písma, kurzívy, horního nebo dolního indexu.
+3756	Revize má konec tištěné stránky, který v originálu nemá protějšek. Automatické párování je třeba zkontrolovat.
+3757	Konec tištěné stránky z originálu nemá v revizi protějšek. Automatické párování je třeba zkontrolovat.
+3758	Spárovaný konec tištěné stránky stojí v jiném textu: přesunul se.
+3759	Spárovaný konec tištěné stránky má jiný popisek stránky.
+3760	Odstavce byly sloučeny: shodný text překračuje konec odstavce originálu uvnitř jednoho odstavce revize. Samotná hranice prostředku se nepočítá.
+3761	Odstavec byl rozdělen: shodný text překračuje konec odstavce revize uvnitř jednoho odstavce originálu. Samotná hranice prostředku se nepočítá.
+3762	V tomto úseku textu se liší jen interpunkce. Neplyne z toho, která verze je správná.
+3763	Kontrola poznámek nebo metadat našla rozdíl. Automatické párování a jeho význam je třeba zkontrolovat.
+3764	Ve shodném textu se liší třídy nebo deklarace vložených stylů. Výsledný vzhled může být shodný.
+3765	Zdrojový text CSS se liší. Výsledný vzhled může být shodný.
+3766	Text se liší. Příčinu a správnost je třeba zkontrolovat.
+3767	Slova se vyskytují jen na jedné straně. Možné vynechání je automatické doporučení; může jít i o záměrné přidání nebo odstranění.
+3768	{0} · {1}
+3769	{0} · změny: {1}
+3770	{0} · změna: {1}
+3771	 · řádek {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Originál: {0}\nRevize: {1}
+3774	Přehled změn. {0}
+3775	Kliknutím na značku najdete změnu.
+3776	V přehledu nejsou žádné viditelné změny.
+3777	Nahoře: originál. Dole: revize. Plné značky pokrývají změněný text; duté značky jsou místa vložení nebo odstranění. Obrysy spojují vybranou změnu. Šikmé značky jsou zkontrolované. Kliknutím na pruh vyberete nejbližší viditelnou změnu. Klávesy se šipkami procházejí změny v pořadí porovnání; Home/End přejde na první/poslední změnu; Enter se vrátí na vybranou změnu. Husté značky se mohou překrývat; klávesnicí projdete každou viditelnou změnu. Nepoužité koncepty nejsou zahrnuty.
+3778	{0} / {1} · {2}
+3779	Změna {0} z {1}: {2}; {3}.\nOriginál: {4}\nRevize: {5}
+3780	 · stránka {0}
+3781	{0} · {1} ¶ {2}
+3782	Čeká na kontrolu
+3783	Odebráno
+3784	Zkontrolováno
+3785	Přeskočeno
+3786	Typ změny
+3787	Zjištěný rozdíl
+3788	Doporučení – nutná kontrola
+3789	Typy změn a doklady
+3790	Přehled dokladů z použitého obsahu, jen pro čtení. Možná chybějící slova vyžadují kontrolu. Změny řádkového formátování a zdroje CSS nedokazují chybu vzhledu. Doklady o odstavcích nepřihlížejí k hranicím souborů. Text a struktura se řídí vybraným rozsahem porovnání; zahrnuty jsou i nálezy o stránkách, poznámkách a metadatech. Nepoužité koncepty nejsou zahrnuty.
+3791	Pozorování: {0} · rozsah textu: {1}
+3792	Neznámý prostředek
+3793	Porovnání popisuje aktuální použité zdroje.
+3794	Porovnání popisuje použité zdroje; revize má nepoužité koncepty, které se neporovnávaly.
+3795	 · použitý obsah / nepoužité koncepty
+3796	Použitý zdroj se změnil. Porovnání se aktualizuje při novém načtení.
+3797	 · neaktuální
+3798	V textu
+3799	Změny: 24
+3800	Zkontrolováno: 8 z 24
+3801	Zkontrolováno: 8
+3802	Hlavní text
+3803	Hlavní text + poznámky
+3804	Další změna
+3805	Další soubor
+3806	Bez kotvy v textu
+3807	Žádná pozorování tohoto typu.
+3808	Otevřít odkaz v originálu
+3809	Otevřít zdroj originálu
+3810	Otevřít odkaz v revizi
+3811	Otevřít zdroj revize
+3812	Čeká
+3813	Styl kurzívy
+3814	Chybějící slovo
+3815	Oprava OCR
+3816	Konec odstavce
+3817	Interpunkce
+3818	Předchozí změna
+3819	Předchozí soubor
+3820	−
+3821	Obnoveno podle textu originálu: {0}; už se neliší
+3822	Obnoveno
+3823	Viditelné úseky: {0}; nová rozhodnutí: {1}; už zkontrolované: {2}; soubory: {3}; vyloučené úseky: {4}.
+3824	Vyloučené nepoužité koncepty zdrojů: {0}. Příkaz Zpět se řídí pravidly společné historie konceptů a revize.
+3825	{0} · viditelné úseky: {1} · nová rozhodnutí: {2}
+3826	Soubory v této dávce
+3827	Zahrnuty jsou jen úseky v uvedených souborech, které odpovídají aktuálním filtrům změn. Tento rozsah nezávisí na viditelné části editoru. Přijetí ponechá text revize a zaznamená rozhodnutí, aniž by kopírovalo obsah zdroje. Celá dávka tvoří jeden krok zpět; příkaz Zpět vrátí jen její rozhodnutí a zachová pozdější rozhodnutí mimo dávku.
+3828	Rozsah: jen změny vybrané v seznamu Změny, které aktuální filtry zobrazují.
+3829	Rozsah: viditelné úseky ukotvené v souboru {0}. Text revize zůstane.
+3830	Náhled dávkových rozhodnutí pro revizi
+3831	Rozsah: fronta změn podle aktuálních filtrů ve všech uvedených souborech.
+3832	Kontrola celé knihy
+3833	Filtr kontroly
+3834	Zkontrolováno
+3835	Zkontrolováno: {0}
+3836	Zkontrolováno: {0} z {1}
+3837	Hledat změny…
+3838	Vedle sebe
+3839	Přeskočeno
+3840	Změna {0} z {1} · soubor {2} z {3}
+3841	Porovnává použité zdroje XHTML a CSS řádek po řádku, odděleně od porovnání textu. Soubory se párují podle cesty a dokumenty s různými názvy podle pořadí čtení. Čísla řádků patří ke každé straně zvlášť.
+3842	{0} · změny: {1}
+3843	Změněný soubor
+3844	Tento soubor nemá žádné změněné řádky.
+3845	Porovnání zdrojů
+3846	{0} (jen v revizi)
+3847	{0} → {1}
+3848	{0} (jen v originálu)
+3849	Změny: {0} z {1}{2}
+3850	Změna {0} · {1} · {2}
+3851	Oprava
+3852	Analyzují se typy použitých změn…
+3853	Porovnání se změnilo. Před přechodem na změnu otevřete typy změn znovu.
+3854	Porovnávaný obsah: {0} · použité zdroje
+3855	Možnosti porovnání
+3856	Porovnávaný obsah: {0}. Ignorovat prázdné znaky: {1}. Ignorovat měkké spojovníky: {2}. Skrytý text: {3}. Použité zdroje; nepoužité koncepty se neporovnávají. Volba Aktuální HTML / Celý EPUB řídí jen zobrazení dokumentu.
+3857	Možnosti porovnání aktualizovány · použité zdroje · koncepty zachovány
+3858	 · Vlastní
+3859	Rozdíly v textu nyní porovnávají {0}; použité zdroje a koncepty jsou zachovány.
+3860	znaky
+3861	slova
+3862	Vyloučeno
+3863	Poznámky pod čarou / vysvětlivky
+3864	Seskupit změny podle souboru
+3865	Ignorovat měkké spojovníky
+3866	Při porovnávání textu ignoruje měkké spojovníky U+00AD. Běžné spojovníky se dál porovnávají. Měkké spojovníky ve zdroji zůstanou zachovány.
+3867	Ignorovat prázdné znaky
+3868	Porovnává sémantické tokeny textu bez tokenů prázdných znaků. Hranice slov, velikost písmen, interpunkce a čísla se dál porovnávají. Text knihy ani exportované prázdné znaky se nemění.
+3869	Zahrnout skrytý text
+3870	Zahrne text skrytý podporovanými pravidly viditelnosti CSS a HTML. Skripty a kód stylů zůstávají vyloučeny; prostředky se nikdy nespouštějí ani nestahují.
+3871	Zahrnuto
+3872	Možnosti · Celý text
+3873	Možnosti · Poznámky
+3874	Sémantický text
+3875	Rozdíly zdroje
+3876	Textový obsah
+3877	Chcete-li prohlížet typy změn, otevřete originál a revizi.
+3878	Oprava byla použita v revizi.
+3879	Oprava se shoduje s revizí; kniha se nezměnila.
+3880	Text úseku z originálu byl obnoven v revizi.
+3881	Zpracovává se vybraná akce kontroly…
+3882	Zaznamenaná rozhodnutí pro revizi: {0}; už zkontrolované: {1}. Jeden příkaz Zpět vrátí rozhodnutí celé dávky.
+3883	Úseky z náhledu už jsou zkontrolované. Nepřidal se žádný nový krok zpět.
+3884	Filtr kontroly: {0}; hledání: {1}; rozsah textu: {2}.
+3885	žádné
+3886	Porovnávaný obsah: {0}. Změny v aktuální frontě: {1}. Tato dávka zahrnuje i změny skryté filtry fronty.
+3887	Text revize zůstal; rozhodnutí je zaznamenáno.
+3888	Tato změna v revizi už je zkontrolovaná.
+3889	Ručně ověřeno podle stránky PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Předchozí ověření podle PDF už pro tuto změnu nebo její kontext neplatí. Zkontrolujte sken a ověřte ji znovu.
+3891	{0}: {1}
+3892	Porovnání použitého obsahu · koncepty revize se nehledaly
+3893	Změna {0} · {1} · Použito
+3894	Ponechá text revize a označí změnu jako zkontrolovanou; nic se nikam nekopíruje.
+3895	Použít a další
+3896	Zapíše opravený text do revize a vybere další změnu (oprava → revize); originál se nikdy nemění.
+3897	{0} z {1}
+3898	Změna {0} z {1} · {2} · {3} · {4}
+3899	Označit jako čekající
+3900	Označit jako zkontrolované

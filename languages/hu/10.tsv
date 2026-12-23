@@ -1,0 +1,300 @@
+3001	A projekt ismétlődő archívumbejegyzést tartalmaz: {0}
+3002	A projekt nem kanonikus archívumbeli elérési utat tartalmaz: {0}
+3003	A projekt kicsomagolva meghaladja a méretkorlátot.
+3004	A projektmanifest ismétlődő mezőt tartalmaz: {0}
+3005	A projektmanifest nem kompatibilis vagy hibás itt: {0}. A projekt nem nyílt meg, és nem módosult.
+3006	A projekt oldalleképezése üres (null) kalibrációs horgonyt tartalmaz. A projekt nem nyílt meg, és nem módosult.
+3007	A projekt átnézési állapota hiányzik vagy érvénytelen (Options, Profile, Mapping vagy Reviewed). A projekt nem nyílt meg, és nem módosult.
+3008	A projekt validálási profilja érvénytelen: {0} A projekt nem nyílt meg, és nem módosult.
+3009	A projekt verziója hiányzik vagy érvénytelen. A BookProof az 1-es és a 2-es projektverziót támogatja.
+3010	A projekt {0} verziója nem támogatott. Ez a BookProof az 1-es és a 2-es verziót támogatja. Nyissa meg kompatibilis BookProof-verzióval; a fájl és a jelenlegi munkaterület változatlan.
+3011	A forrás az előnézet óta módosult. A szerkesztések alkalmazása előtt nyisson meg új előnézetet.
+3012	Az eredeti írásvédett.
+3013	A projektmanifestnek JSON-objektumnak kell lennie.
+3014	A revízió módosult a piszkozatok alkalmazása közben; próbálja újra a jelenlegi könyvvel.
+3015	A revíziónak EPUB-nak kell lennie.
+3016	A munkamenet módosult az előzmények visszaállítása közben. A jelenlegi munkája megmaradt.
+3017	Nem támogatott dokkolási beállítások; a biztonságos alapértékek visszaállítva. Mentsen kompatibilitási másolatot.
+3018	Nem támogatott mentett munkaterület-elrendezés; az elrendezés biztonságos alapértékei visszaállítva.
+3019	A munkaterület-beállítások verziója nem támogatott; az alapértelmezett nézetek visszaállítva.
+3020	A munkaterület-beállítások nem állíthatók vissza teljesen. Mentsen kompatibilitási másolatot más fájlnévvel; az eredeti projektnek változatlanul kell maradnia.
+3021	Automatikus javítás bekapcsolása a beírt szavakhoz
+3022	Javítás beírt írásjel előtt is
+3023	Soronként egy szabályt adjon meg: a nyelvet, a forrásszót és a cserét tabulátorral válassza el.
+3024	Ezek a beállítások erre a projektre és a saját cserelistájára érvényesek.
+3025	Kis- és nagybetűk megőrzése szó egyezésekor
+3026	Beépített OCR-diagnosztika
+3027	A nyelvhelyességi szolgáltató nem érhető el ehhez: {0}.
+3028	Ismeretlen nevek vagy kifejezések szerkesztése előtt nézze át az egyes javaslatokat a szövegkörnyezetükben.
+3029	Nincsenek vegyes írásrendszerű szavak.
+3030	Ebben a hatókörben nincs OCR-hibajelölt.
+3031	Nincsenek mentett vagy ideiglenes mellőzések.
+3032	{0} · {1} · {2} · {3}
+3033	Nézze át ezeket a lehetséges OCR-hibákat a forrás szövegkörnyezetében.
+3034	Az OCR-ellenőrzések futtatásához kapcsolja be az OCR-szolgáltatót a nyelvi ellenőrzés beállításaiban.
+3035	Lehetséges OCR-sortörés
+3036	Lehetséges hasonló alakú karakter másik írásrendszerből
+3037	Lehetséges megkettőzött szöveg
+3038	A nyelvi ellenőrzés futtatásakor végzett vizsgálatok
+3039	Az ellenőrzés alapértelmezett hatóköre
+3040	Ez a szótár már tartalmazza a kifejezést a kiválasztott nyelven.
+3041	Exportálandó bejegyzések: {0}.
+3042	Ebben a szótárban nincs exportálható bejegyzés.
+3043	Ismétlődések a fájlban: {0}. Meglévő bejegyzések: {1}. Új bejegyzések: {2}.
+3044	Nyelv: {0} · {1} · {2} bejegyzés
+3045	Új bejegyzés
+3046	Bejegyzés eltávolítása
+3047	A szótár hatóköre
+3048	Kifejezés
+3049	Bejegyzés mentése
+3050	Jelöljön ki egy mellőzést a forrása megkereséséhez vagy az eltávolításához.
+3051	{0} · Projektbejegyzések: {1} · Saját bejegyzések: {2}
+3052	Jelölje ki a projekt automatikus nyelvi ellenőrzésébe bevonandó nyelvi címkéket.
+3053	Megjelenítési ligatúrák
+3054	OCR-szolgáltató
+3055	A helyesírás és a nyelvhelyesség ellenőrzése kimarad, ha a szolgáltatójuk nem érhető el.
+3056	A szolgáltatók szótárai írásvédettek.
+3057	Kikapcsolva
+3058	{0} · {1}\n{2} → {3}
+3059	Minden nyelv
+3060	Válassza ki, mely diagnosztikai szabályok fussanak ebben a projektben minden nyelvhez vagy egy adott nyelvhez.
+3061	{0} diagnosztikai jelölt.
+3062	A kijelölt hatókör ellenőrzése
+3063	Ezek a beállítások a projekttel együtt mentődnek.
+3064	Összes mellőzés eltávolítása
+3065	Kijelölt mellőzés eltávolítása
+3066	Lehetséges ismétlődő szövegrészek ({0})
+3067	Észrevétel elvetése
+3068	{0} · Első pozíció: {1} · Ismétlés pozíciója: {2}
+3069	Ugrás az első előfordulásra
+3070	Ugrás az ismétlődő szövegrészre
+3071	Nincs több ismétlődési észrevétel
+3072	Automatikus javítás beállításai
+3073	Automatikus javítás cserelistái
+3074	Ellenőrzés
+3075	Ligatúrák javítása a hatókörben
+3076	Nyelvhelyesség
+3077	Szótárak kezelése
+3078	Mellőzési lista kezelése
+3079	Nyelvek kezelése
+3080	Vegyes ábécék
+3081	OCR-ellenőrzések
+3082	OCR-hibák
+3083	Saját szótár
+3084	Projektszótár
+3085	Nyelvi ellenőrzés beállításai
+3086	Nyelvi ellenőrzés szabályai
+3087	Ismétlődő szöveg
+3088	Minden egyező észrevétel cseréje
+3089	Helyesírás
+3090	{0} · Írásrendszerek: {1} · Javaslat: {2} · Forráspozíció: {3}
+3091	Nincs megbízható csere
+3092	Nincs helyesírási szótár ehhez: {0}. Helyezzen el egy .bookproofdict fájlt ehhez a nyelvhez itt: {1}.
+3093	Szótárak
+3094	Tipográfia
+3095	Észrevételek szűrése
+3096	Csak azokat az észrevételeket jeleníti meg, amelyek szövege, indoklása, fájlja vagy javaslata tartalmazza ezt a szöveget; az előző és a következő a szűrt listát követi.
+3097	Ehhez az észrevételhez nincs automatikus csere.
+3098	{0} ({1})
+3099	{0} · {1}. karakter
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Nyelv: {2}\n{3}\nJavaslat: {4}
+3103	{0}. sor, {1}. oszlop
+3104	{0} · egyetlen könyv nyelvi ellenőrzése szótárak és szabályok alapján; nincs szükség összehasonlító könyvre.
+3105	Futtassa az Ellenőrzés parancsot, hogy megjelenjenek a jelenlegi revízió nyelvi problémái.
+3106	Elfogadva
+3107	Mellőzve
+3108	Javaslatok
+3109	Válassza ki a kijelölt észrevételre és a vele egyezőkre alkalmazandó cserét.
+3110	Nincs kijelölt nyelvi javaslat
+3111	Nyelvi problémák panelje
+3112	Megoldatlan
+3113	A saját szótár módosult. A szerkesztések mentése előtt nyissa meg újra.
+3114	Problémák
+3115	Alkalmazott nyelvi cserék: {0}.
+3116	Minden felsorolt javaslat elfogadása
+3117	Csere a nyelvi javaslatra
+3118	Forrás szövegkörnyezete
+3119	Kijelölt szöveg
+3120	Az importált cserelistának UTF-8 kódolásúnak kell lennie.
+3121	Eltávolítja az összes felsorolt mellőzést?
+3122	Eltávolítja ezt a mellőzést? {0}
+3123	Ehhez a mellőzéshez nem található jelenlegi hely a forrásban.
+3124	Szótár exportálva ide: {0}.
+3125	Importált szótárbejegyzések: {0}.
+3126	A kifejezés bekerült a szótárba.
+3127	Az eltávolított észrevételek a következő ellenőrzéskor ismét megjelenhetnek.
+3128	{0} · {1} · {2} · {3}
+3129	Munkamenet · {0} · {1}, hely: {2}
+3130	Beírt szó javítása
+3131	Olyan célfájlt válasszon, amely .bookproofdict kiterjesztésre végződik.
+3132	Alany és állítmány egyeztetése itt: „{0}”. Javasolt ige: „{1}”.
+3133	Válasszon támogatott BookProof-szótárfájlt.
+3134	A szótár célfájlja nem lehet a projekt vagy valamelyik bemenete.
+3135	A szótárfájl üres vagy meghaladja a méretkorlátot.
+3136	{0} → {1}
+3137	Egyetlen kifejezést jelöljön ki egyetlen nyelven belül.
+3138	„{0}” nem szerepel a telepített helyesírási szótárban.
+3139	Dupla szóköz
+3140	{0}: „{1}” → „{2}”
+3141	Hiányzó nem törhető szóköz írásjel előtt
+3142	Szóköz írásjel előtt
+3143	Egyetlen nyelvi észrevétel sem felel meg ennek a szűrőnek.
+3144	Ez az előfordulás mellőzve ebben a munkamenetben.
+3145	Mellőzi a(z) „{0}” egyező észrevételeit? Nyelv: {1}, hatókör: {2}
+3146	A mellőzési szabály mentve ebbe a projektbe.
+3147	A módosított forrás élő ellenőrzése
+3148	Tartomány kizárása az ellenőrzésekből
+3149	Ez a tartomány ki van zárva a nyelvi ellenőrzésből ebben a projektben.
+3150	Ez a tartomány ismét az örökölt nyelvi ellenőrzést követi.
+3151	Örökölt nyelvi ellenőrzés visszaállítása
+3152	Kijelölés kizárása a nyelvi ellenőrzésből
+3153	Az élő ellenőrzés szünetel, mert a piszkozat érvénytelen.
+3154	Várakozás ellenőrizhető, érvényes revíziós szövegre.
+3155	Ez az észrevétel már el van fogadva vagy mellőzve van.
+3156	Az eredeti és a PDF írásvédett. A javításhoz vagy a mellőzéshez ugorjon az észrevételhez a revízióban.
+3157	Összes mellőzése
+3158	Mellőzés egyszer
+3159	Először jelöljön ki egy nyelvi észrevételt.
+3160	Élő ellenőrzés
+3161	Előző probléma
+3162	Következő probléma
+3163	Tipográfiai ellenőrzések
+3164	Navigálás a nyelvi problémák között
+3165	Tartalomjegyzék
+3166	Borító
+3167	Szerző
+3168	Piszkozatok
+3169	Azonosító
+3170	Revízió
+3171	Cím
+3172	érvénytelen piszkozatok: {0}; javítsa ki vagy vesse el őket
+3173	szerepel a navigációs dokumentumban
+3174	hiányzik
+3175	minden változás alkalmazva
+3176	módosított piszkozatok: {0}; az exportálás alkalmazza őket
+3177	az eredmények a véglegesített revízióra vonatkoznak, nem a módosított piszkozatokra: {0}
+3178	az exportálást akadályozó hibák: {0}
+3179	naprakész, hibák és figyelmeztetések nélkül
+3180	hibák: {0}; a profil engedélyezi az exportálást
+3181	sikertelen: {0}
+3182	még nem futott le
+3183	elavult; futtassa újra
+3184	naprakész, figyelmeztetések: {0}
+3185	Figyelmet igényel
+3186	Exportot akadályoz
+3187	Kész
+3188	Az exportálás lehetséges. Figyelmet igénylő tételek: {0}.
+3189	Az exportálás nem lehetséges. Akadályozó tételek: {0}.
+3190	Közzétételi ellenőrzések
+3191	Közzétételi készültség
+3192	Mi van meg a revízióban, és mi kell még az exportálásához. Az akadályozó tételek megállítják az EPUB exportálását; a többit érdemes megnézni a közzététel előtt. Itt semmi sem módosul.
+3193	A kiadvány készen áll az exportálásra.
+3194	{0} · {1}: {2}
+3195	Kijelölt rendezése
+3196	Kiadványpanel
+3197	{0} · {1} · {2} fejezet. A véglegesített revízió alapján; {3} piszkozat függőben. {4}
+3198	Közzétételi készültség: {0}
+3199	Kiadvány
+3200	Közzététel
+3201	Nyomdai ellenőrzés
+3202	EPUBCheck
+3203	Nyomtatás / PDF
+3204	Exportálás
+3205	Szín
+3206	Kék
+3207	Zöld
+3208	Rózsaszín
+3209	Sárga
+3210	Széljegyzetelt szöveg: „{0}”
+3211	Jegyzet
+3212	Könyvjelző neve
+3213	Kilépés a tiszta képernyőből
+3214	Olvasási eszközök
+3215	Ugrás a forrásoldalra
+3216	#RRGGBB alakú színt és {0} és {1} közötti szélességet adjon meg.
+3217	A szín és a szélesség mentése nem sikerült.
+3218	Borostyánsárga tinta
+3219	Kék tinta
+3220	Szín #RRGGBB alakban
+3221	Zöld tinta
+3222	Piros tinta
+3223	Eszköz
+3224	Szabadkézi rajz ({0})
+3225	Filctoll
+3226	kép
+3227	Megnyitva a szabadkézi rajz itt: „{0}”.
+3228	Toll
+3229	Ceruza
+3230	Eltávolítva a szabadkézi rajz innen: „{0}”; a Visszavonás visszahozza.
+3231	Szöveg a rajz alatt
+3232	Toll és filctoll beállításai
+3233	Vonalvastagság
+3234	Könyvjelző átnevezése
+3235	A könyvjelző megtartja a helyét itt: {0}. Az üres név a megjelölt szöveget állítja vissza.
+3236	Jegyzet hozzáadása
+3237	Szabadkézi rajz
+3238	Oldalcímke
+3239	Forrásoldalak
+3240	A könyvnek nincs oldallistája; az oldalak az oldaljelölőiből származnak.
+3241	Az oldalak a könyv oldallistájából származnak.
+3242	Az oldallista {0} bejegyzése sehová sem vezet, ezért nem szerepel itt.
+3243	Könyvjelzők szűrése
+3244	Könyvjelzők
+3245	Széljegyzet hozzáadva ehhez: „{0}”; a könyv változatlan.
+3246	A széljegyzetelt szöveg többször is előfordul; a legközelebbi előfordulás van kijelölve.
+3247	Frissítve a széljegyzet itt: „{0}”.
+3248	Keresés a széljegyzetekben
+3249	Megnyitva a széljegyzet itt: „{0}”.
+3250	Eltávolítva a széljegyzet innen: „{0}”.
+3251	A széljegyzetelt „{0}” szöveg már nincs meg itt: {1}.
+3252	Könyvjelző hozzáadva: {0}
+3253	több egyezés
+3254	Több hely is megfelel a(z) „{0}” könyvjelzőnek itt: {1}; a legközelebbi van kijelölve, a könyvjelző változatlan.
+3255	{0}, innen: {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	a szöveg hiányzik
+3259	áthelyezve
+3260	Könyvjelző eltávolítva: {0}
+3261	Könyvjelző átnevezve: {0}
+3262	A(z) „{0}” könyvjelzővel megjelölt szöveg már nincs meg itt: {1}.
+3263	{0}%
+3264	Olvasási előrehaladás: a könyv {0}%-a · {1}
+3265	Olvasási előrehaladás: nyisson meg egy dokumentumot az olvasási sorrendből
+3266	Könyvjelző hozzáadása
+3267	Széljegyzetek
+3268	Széljegyzet szerkesztése
+3269	Ugrás a széljegyzethez
+3270	Ugrás a könyvjelzőhöz
+3271	Széljegyzet eltávolítása
+3272	Könyvjelző eltávolítása
+3273	Széljegyzetek megjelenítése
+3274	A munkaterület ismét látható.
+3275	Tiszta képernyő: a menüszalaghoz vigye az egérmutatót a felső szélre; az Escape visszaállítja a munkaterületet.
+3276	Jegyzetek mindkét margón
+3277	Jegyzetek a bal margón
+3278	Nincs jegyzetmargó
+3279	Jegyzetek a jobb margón
+3280	Jegyzetmargók
+3281	Jegyzetmargó szélessége
+3282	Hasábok
+3283	Automatikus hasábok
+3284	{0} hasáb
+3285	Egy hasáb
+3286	Hasábtörés a forrásoldalaknál
+3287	Először válasszon több hasábot vagy automatikus hasábokat.
+3288	Vissza a tartalomjegyzékben
+3289	Előre a tartalomjegyzékben
+3290	Tollvonások törlése
+3291	Rajzolás filctollal
+3292	Rajzolás tollal
+3293	Rajzolás ceruzával
+3294	Következő forrásoldal
+3295	Előző forrásoldal
+3296	A könyv eleje
+3297	A könyv vége
+3298	Következő fejezet
+3299	Következő címsor
+3300	Következő képernyő

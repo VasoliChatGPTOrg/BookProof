@@ -1,0 +1,300 @@
+4801	Ebben a forráskörnyezetben nincs helyi XHTML-kiegészítés
+4802	Nyelvi cél beolvasása…
+4803	A forrásattribútumok már formázottak
+4804	 / {0}; a szűkítéshez gépeljen tovább
+4805	A forráskörnyezet megváltozott; kérje újra a kiegészítést.
+4806	A forrás vagy a környezet megváltozott, amíg a tisztítás előnézete nyitva volt; hozzon létre új előnézetet.
+4807	A forrás vagy a kijelölés megváltozott; próbálja újra a szerkezeti parancsot az aktuális kijelölésből.
+4808	A forrás, a profil vagy a kijelölés megváltozott; a nyelv szerkesztése nem lett alkalmazva.
+4809	A forrás szerkezete nem változott
+4810	A forrás szerkezete frissítve az aktív piszkozatban · visszavonás: {0}
+4811	A forrástagek attribútumai formázva · a szöveg térközei megmaradtak · visszavonás: {0}
+4812	A cél nyelve nem változott.
+4813	Az aktív validálási profil nem engedélyezi ezt: {0}. A hozzáadásához kifejezetten módosítsa a profilt.
+4814	A tisztítás előnézete nem felel meg ennek a piszkozatnak.
+4815	A kijelölt bekezdésnek nincs pontos célja a forrásban.
+4816	A kijelölt tartalom nem változott.
+4817	Szerkeszthető piszkozat
+4818	Írásvédett forrás. Jelölje ki és másolja a szöveget; a könyv tartalma itt nem szerkeszthető.
+4819	{0} forráskódja · {1} · {2}
+4820	{0} · {1} · {2}. forrássor · áttekintő navigáció
+4821	Véglegesített forrás
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Forrás szintaktikai diagnosztikája
+4825	Forráshibák és figyelmeztetések · jelöljön ki egyet a pontos tartomány megnyitásához. A piszkozat/véglegesített címke az ellenőrzött szöveget azonosítja; a profilellenőrzések külön maradnak.
+4826	Piszkozatok
+4827	HTML szerkesztése
+4828	Forrásszerkesztő
+4829	Kód és Osztott nézet beállításai…
+4830	Hiányzó szintaxisszín a forráshoz: {0}
+4831	A CSS-ben escape-elt URL-ekhez az erőforrást a Könyvben kell megkeresni.
+4832	Vigye a kurzort egy teljes CSS url(...) vagy idézőjeles @import hivatkozásba.
+4833	Vigye a kurzort egy teljes href, src, poster vagy data attribútumértékbe.
+4834	Vigye a kurzort egy helyi erőforrás-hivatkozás teljes értékébe.
+4835	A hivatkozás attribútuma ismétlődik; használjon egyértelmű hivatkozást.
+4836	Forrástag vagy zárójel párjának keresése…
+4837	Helyi forráshivatkozás feloldása…
+4838	A forrás vagy a kurzor megváltozott; próbálja újra a sorra ugrást az aktuális szerkesztőből.
+4839	{0} · {1} · forrás: {2}:{3}
+4840	A CSS-zárójelek indexelése elérte a régiókorlátot. Adjon meg pontos forráspozíciót.
+4841	Vigye a kurzort egy páros CSS-határolóra.
+4842	Páros CSS-zárójel
+4843	A forrás vagy a kurzor megváltozott; az ugrás a forrásbeli párra nem történt meg.
+4844	Önzáró tag · nincs külön zárótag
+4845	Páros XML-tag · {0}
+4846	A forrás vagy a kurzor megváltozott; az ugrás a hivatkozásra nem történt meg.
+4847	{0} · {1} · írásvédett erőforrás-metaadatok
+4848	A cél forrásának érvénytelen piszkozata van. Javítsa, mielőtt egy töredékre ugrik.
+4849	A forrás vagy a cél megváltozott; az ugrás a hivatkozásra nem történt meg.
+4850	{0} · {1}{2} · helyi hivatkozás megnyitva
+4851	Előbb jelölje ki az átalakítandó forrástartományt.
+4852	Formázás után is {1} oszlopnál hosszabb sorok: {0}.
+4853	Forrás sorhatárának formázása.
+4854	Az attribútumok módosítva, az átnevezett azonosítóra mutató összes hivatkozással együtt. A Visszavonás visszaállítja a módosítást.
+4855	A kijelölés megváltozott az attribútumok alkalmazása előtt.
+4856	Az attribútumok nem módosíthatók: {0}
+4857	Az attribútumok nem változtak.
+4858	A nyelv alkalmazva a kijelölt tartományra.
+4859	A könyv megváltozott. A navigáláshoz nyissa meg újra a nyelvek leltárát.
+4860	A forrásdiagnosztika nem nyitható meg: {0}
+4861	A forrásdiagnosztika elavult; jelölje ki az aktuális hibát.
+4862	{0} · {1} · forráshiba: {2}:{3}
+4863	A forrásnavigáció nem érhető el: {0}
+4864	Bekezdéstörés beszúrva.
+4865	Bekezdések egyesítve.
+4866	Sortörés beszúrva.
+4867	A kijelölt blokkok szerkesztve.
+4868	Kijelölt elem attribútumainak szerkesztése
+4869	Nincs forrásdiagnosztika itt: {0}.
+4870	XHTML-nevek, osztályok, azonosítók, linkek és erőforrások kiegészítése
+4871	Engedélyezze az összecsukást a Kód és Osztott nézet beállításaiban ehhez az XML-/CSS-erőforráshoz.
+4872	Keresés az aktuális nyers forrásban
+4873	Javítsa az aktív XHTML-piszkozatot, mielőtt módosítja a nyelvét.
+4874	Javítsa az érvénytelen forráspiszkozatot, mielőtt módosítja a szerkezetet.
+4875	Javítsa az érvénytelen forráspiszkozatot, mielőtt átalakítja.
+4876	Forrás formázása
+4877	XHTML-attribútumok formázása a szöveg módosítása nélkül
+4878	Ugrás az XML-tag vagy CSS-zárójel párjára
+4879	Ugrás a forrás sorára és oszlopára
+4880	A tagek párosításához XML- vagy XHTML-forrás szükséges.
+4881	Helyi forráshivatkozás megnyitása
+4882	Stíluslap forrásának megnyitása
+4883	HTML-tisztítás átalakításainak előnézete
+4884	Tartalmazó forrástag átnevezése
+4885	Csere az aktuális nyers forrásban
+4886	Előbb jelölje ki a revízió egyik bekezdését a Tervező vagy a Kód nézetben.
+4887	Jelölje ki a revízió egyik bekezdését a Tervező nézetben, vagy vigye a Kód nézet kurzorát egy elembe.
+4888	Előbb jelölje ki a revízió egyik írható XHTML-erőforrását.
+4889	Előbb jelölje ki a revízió írható XHTML-tartalmát a Kód vagy az Osztott nézetben.
+4890	Aktuális HTML-dokumentum nyelvének beállítása
+4891	Kijelölt XHTML-elem nyelvének beállítása
+4892	A forrás összecsukása éppen frissül; próbálja újra hamarosan.
+4893	Ennek a revíziónak nincs stíluslap-erőforrása.
+4894	Ebben a forrásban nincs teljes, többsoros, összecsukható régió.
+4895	Ez a forrás írásvédett. A vizsgálatához használja a Keresést; a cseréhez a revízió írható XHTML-forrása szükséges.
+4896	Aktuális forrásblokk összecsukása/kibontása
+4897	Tartalmazó szövegközi forráselem kibontása
+4898	Előbb használja a Kód vagy az Osztott nézetet a könyv egyik szöveges erőforrásában.
+4899	Forráskijelölés közrefogása szövegközi taggel
+4900	A forrás vagy a kijelölés megváltozott, amíg a beillesztési beállítások nyitva voltak. Az újabb szerkesztései megmaradtak.
+4901	A vágólap tartalma hozzáadva a Revízió piszkozatához.
+4902	Jelöljön ki egy XHTML-bekezdést a Tervező, a Kód vagy az Osztott nézetben.
+4903	Forrás validálása
+4904	Forrásművelet hatóköre
+4905	Kiegészítés gépelés közben
+4906	A kiegészítés tagek és attribútumok gépelése közben is megjelenik.
+4907	A kiegészítés csak kérésre jelenik meg.
+4908	Szövegközi formázás be- és kikapcsolása
+4909	Jelöljön ki támogatott XHTML-törzsszöveget a jelölés átvágása nélkül.
+4910	A kijelölés kettévág egy XML-karakterhivatkozást. Jelölje ki a teljes karaktert.
+4911	Adjon meg egy jól formált BCP 47 nyelvi címkét, például: sr-Latn, sr-Cyrl vagy en-GB. Üres nyelvi beállításhoz használja az Öröklés vagy az Ismeretlen lehetőséget.
+4912	A nyelvi címkék legfeljebb {0} karakteresek lehetnek.
+4913	Létrehozott formázási osztályok egységesítése
+4914	Zárótag eltávolítása
+4915	Nyitótag eltávolítása
+4916	Előbb jelölje ki a formázandó szöveget.
+4917	A kijelölés kettévág egy Unicode-karaktert.
+4918	A forráskijelölés elavult.
+4919	Ez a forrás alap-URI-t deklarál. Az erőforrásaihoz a Könyvben navigáljon; a relatív hivatkozások feloldása nem magától értetődő.
+4920	A(z) {0} StarDict-fájl hiányzik.
+4921	A(z) {0} StarDict-fájl nagyobb a támogatott {1} MB-nál.
+4922	A(z) {0} StarDict-fájl sérült.
+4923	Válassza ki a StarDict-szótár .ifo fájlját.
+4924	A(z) {0} nem StarDict-szótár információs fájlja.
+4925	A StarDict „{0}” verziója nem támogatott.
+4926	Az exportálási útvonal nem oldható fel: {0}
+4927	A fájl sérült: a(z) {0} hossza nem egyezik az archívumban megadottal.
+4928	A stílushoz egyetlen érvényes osztálynév szükséges.
+4929	Ez az osztály már egy másik elnevezett stílushoz tartozik.
+4930	Szövegtörzs
+4931	Nem alkalmazható: {0}, itt: {1}: a kijelölt tartalmat ez a deklaráció szabályozza: {2} ({3}). Módosítsa azt a szabályt, vagy válasszon másik értéket.
+4932	A közvetlen formázáshoz szerkeszthető Revízió-EPUB szükséges.
+4933	A kért érték ({0}, itt: {1}) nem oldható fel a támogatott CSS-modellben. Semmi sem változott.
+4934	A közvetlen formázás létrehozott stíluslapja („{0}”) a formázási parancsokon kívül módosult. A meglévő CSS-tartalma megmaradt.
+4935	A közvetlen formázás létrehozott stíluslapja („{0}”) sérült. További közvetlen formázás előtt javítsa a Kód nézetben, vagy állítsa vissza.
+4936	A közvetlen formázás stíluslapjának csatolása a könyv többi, head elembeli stílusa után.
+4937	Bekezdésstílus alkalmazása előtt javítsa az XHTML-piszkozatot.
+4938	{0}. szintű címsor
+4939	A Revízió megváltozott a kép importálása közben. Az aktuális könyv és a piszkozatok megmaradtak.
+4940	Az elnevezett stílusok csak a revízió EPUB-ját módosíthatják.
+4941	A(z) {0} dokumentumban XHTML head elem szükséges a stíluslap linkjéhez.
+4942	Kihagyva azok az átalakítások, amelyeknél a számított megjelenés nem lett volna megőrizhető.
+4943	Egyenértékű, szomszédos létrehozott span elemek egyesítése
+4944	Fölösleges létrehozott span elem eltávolítása
+4945	A nem használt szabályok megmaradtak, mert parancsfájlok vagy olvashatatlan XML hivatkozhat a létrehozott osztályokra.
+4946	Kihagyva: a forrás jelölése, a szerzői szelektorok, a feltételes szabályok vagy a nem támogatott CSS miatt a megjelenés azonossága nem igazolható megbízhatóan.
+4947	Létrehozott alap megosztása a vizuális félkövér vagy dőlt jelöléssel
+4948	Kép beszúrásához vigye a kurzort a szövegtörzsbe, az attribútumai szerkesztéséhez pedig jelöljön ki egy meglévő képet.
+4949	Idézet
+4950	Jelöljön ki egy XHTML-bekezdést.
+4951	Jelöljön ki legalább egy támogatott, értékkel rendelkező közvetlen formázási tulajdonságot.
+4952	Már van másik ilyen nevű stílus: {0}.
+4953	A stílushoz legfeljebb {0} karakteres név és állandó azonosító szükséges.
+4954	A támogatott CSS-modell nem tudta igazolni, hogy a helyi felülbírálások tisztítása után a megjelenés azonos marad. Nem történt véglegesített változás.
+4955	A kijelölt tartalom vagy az elnevezett stílus megváltozott a frissítés előkészítése közben. Tekintse meg újra az aktuális kijelölés előnézetét.
+4956	Alcím
+4957	A dokumentum megváltozott a stílus alkalmazása közben. A piszkozatok megmaradtak; jelölje ki a bekezdést, és próbálja újra.
+4958	Az elnevezett stílusok létrehozott stíluslapja a stílusszerkesztőn kívül módosult; a stílusok szerkesztése előtt őrizze meg és nézze át a forrásban: {0}
+4959	Az elnevezett stílus már nem létezik.
+4960	Az elnevezett stílusok katalógusa sérült: {0}
+4961	A bekezdés kijelölése elavult; jelölje ki újra.
+4962	A szöveg megváltozott a karakterformázás alkalmazása előtt. Jelölje ki újra.
+4963	Nem támogatott bekezdésstílus-tag.
+4964	Nem támogatott érték ({0}): {1}
+4965	Az aktív forráspiszkozat érvénytelen; javítsa, mielőtt a Kód nézetből igazít.
+4966	Zárolt szinkronizálás: navigálás követése
+4967	Kézi szinkronizálás: független pozíciók megtartása
+4968	Az aktív dokumentumban nincs szemantikai hely. Jelöljön ki szöveget, vagy görgessen egy bekezdéshez.
+4969	Szinkronizálás előtt nyisson meg egy dokumentumot minden kiválasztott könyvforrásban.
+4970	A kiválasztott források igazítva · a PDF összekapcsolása oldalhorgonyokat használ
+4971	A szinkronizáláshoz jelenítsen meg és töltsön be legalább két kiválasztott forrást.
+4972	PDF + Eredeti + Revízió
+4973	Eredeti + Revízió
+4974	Szinkroncsoport: Eredeti + Revízió
+4975	Szinkroncsoport: PDF + Eredeti
+4976	Szinkroncsoport: PDF + Eredeti + Revízió
+4977	Szinkroncsoport: PDF + Revízió
+4978	Zárolt – követi a navigálást
+4979	Kézi – igazítás kérésre
+4980	PDF: oldalkalibrálás szükséges
+4981	PDF: nincs oldaljelölő a forrásban
+4982	Eredeti: nincs egyértelmű szöveg- vagy oldalhorgony
+4983	Revízió: nincs egyértelmű szöveg- vagy oldalhorgony
+4984	Szinkronizálás most az aktív forrásból
+4985	PDF + Eredeti
+4986	PDF + Revízió
+4987	Szinkronizálás előkészítése ezekhez a könyvekhez…
+4988	PDF: a szkennelt kép szövegének egyik oldala sem egyezik ezzel a szövegrésszel
+4989	Finom szinkronizált görgetés
+4990	Görgetés szinkronizálása
+4991	Szinkronizálás
+4992	A szinkronizálás sikertelen: {0}
+4993	Az aktív ablaktábla nem tartozik a látható szinkroncsoporthoz.
+4994	Átnézett tipográfiai javítás alkalmazása
+4995	ASCII-írásmód
+4996	Veszteséges: az ASCII-írásmód olyan jeleket vagy betűket hagy el, amelyek belőle nem állíthatók vissza.
+4997	Változatlanul maradt: a szó olyan betűket tartalmaz, amelyeknek nincs ASCII-írásmódjuk.
+4998	Kanonikus Unicode-normalizálás
+4999	{0} · {1} → {2}
+5000	Megjelenítési ligatúra felbontása
+5001	Valószínű OCR-sortörés összevonása
+5002	A karakter beszúrásához vigyen egyetlen kurzort az XHTML-törzsszövegbe.
+5003	Egyszerű írásjelek
+5004	Változatlanul maradt: a szöveg nyelvének idézőjelei nem ismertek. Adja meg a nyelvet, vagy válassza az egyszerű írásjeleket.
+5005	Változatlanul maradt: ennek az idézőjelnek nincs párja, vagy nyitó és záró idézőjel is lehet.
+5006	Feltételes elválasztójel eltávolítása
+5007	Válasszon konkrét idézőjel-szabályt ehhez a nyelvhez.
+5008	A javítás hatóköréhez jelöljön ki szerzői szöveget, vagy válassza az aktuális HTML-erőforrást.
+5009	Szerb átírás
+5010	Kis- és nagybetűk módosítása
+5011	A szöveg nem módosítható, mert az XHTML nem jól formált: {0}. sor, {1}. oszlop. Semmi sem változott.
+5012	Változatlanul maradt: a módosításhoz a szövegen belüli jelölést is át kellene helyezni.
+5013	Ellenőrizze ezt a szót: egy előtag vége eshet a benne lévő lj, nj vagy dž belsejébe, amelyet a program egy betűként olvasott.
+5014	Változatlanul maradt: a szó a szerb ábécén kívüli karaktereket tartalmaz, például idegen szó, képlet vagy számjegyes név.
+5015	Ellenőrizze ezt a szót: római szám is lehet, amely latin betűs marad.
+5016	Az előnézet meghaladja a javítások korlátját. Jelöljön ki kisebb tartományt.
+5017	Gondolatjelként használt kötőjel
+5018	Egyenes aposztróf
+5019	Egyenes idézőjel
+5020	Három pont
+5021	Válasszon nem törhető szóközt vagy feltételes elválasztójelet.
+5022	Térközök egységesítése
+5023	Hiányzik egy mellékelt licenc.
+5024	Megjelenés: {0} · helyi feldolgozás
+5025	BookProof
+5026	A Tervező és az Osztott nézetben érhető el; a forráskód folyamatos.
+5027	Könyv
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	A mellékelt könyvek nem a várt szerkesztői eltéréseket adták.
+5032	A változások közti navigálás sikertelen: {0}
+5033	 · ellenőrzött forrás kijelölve
+5034	Nyers forrásnézet. A szemantikai változásokat a Változások nevezi meg; a látható eltérésjelekhez használja a Tervező vagy az Osztott nézetet.
+5035	A folyamatos szerkesztőnézetben nincs megjelenített ívszám.
+5036	Az erőforrás nem nyitható meg: {0}
+5037	Bemutató
+5038	A bemutató nem tölthető be: {0}
+5039	Bemutató betöltve · helyi feldolgozás
+5040	A Tervező és az Osztott nézet HTML-/XHTML-dokumentumokhoz érhető el. Ez az erőforrás a Kód nézetet használja.
+5041	A Tervező nézetben az Eredetiből eltávolított szöveg áthúzott, a Revízióba beszúrt szöveg aláhúzott. A szín további jelzés. A Változások a hozzáadott, eltávolított vagy módosult szöveget is megnevezi.
+5042	Elvetés
+5043	Piszkozat elvetése
+5044	Sötét dokumentumpapírt jelenít meg a könyv színeinek vagy a szkennelt PDF-nek a módosítása nélkül.
+5045	{0} · {1}
+5046	Dokumentumok
+5047	Ez a szerkesztett ablaktábla a piszkozatát vagy az utolsó érvényes előnézetet mutatja, a véglegesített eltérések jelei nélkül. Az Összehasonlítás és a Változások a véglegesített forrásokat használja.
+5048	Szerkeszthető · közös piszkozat
+5049	Betűtípusok
+5050	Súgó
+5051	HTML-FORRÁS
+5052	Képek
+5053	Vizsgáló
+5054	Vizsgáló elrejtve · a Panelek vagy a parancskeresés újra megjelenítheti
+5055	Felület nyelve: {0} · a BookProof következő indításakor lép érvénybe · a könyv nyelve nem változott
+5056	Érvénytelen Studio-konfiguráció. Az ablakméretek, a műveleti késleltetések és a PDF-megjelenítés/-gyorsítótár korlátai csak érvényes pozitív értékek lehetnek; az összevonási késleltetés nulla is lehet.
+5057	Nyelv…
+5058	Licencek és harmadik felek közleményei
+5059	Világos dokumentumpapír
+5060	Kapcsolt előnézet · szerkeszthető
+5061	Hiányzó beépített erőforrás: {0}
+5062	A natív PDF-/kép-/betűtípus-ellenőrzés sikertelen.
+5063	A natív SVG-megjelenítés ellenőrzése sikertelen.
+5064	A natív szövegformálás ellenőrzése sikertelen.
+5065	Nincs PDF
+5066	EPUB-szerkesztő
+5067	Stíluslap megnyitása
+5068	Megnyitva: {0}
+5069	Eredeti PDF
+5070	PDF
+5071	PDF-igazítás
+5072	PDF nagyítása
+5073	package.opf
+5074	PDF · {0} · Írásvédett · PDF-oldal: {1} / {2} · {3}
+5075	Háromutas PDF
+5076	BookProof · Tervelőnézet
+5077	A projekt pillanatképe mentve; az újabb változások nincsenek mentve
+5078	Írásvédett eredeti
+5079	A helyreállítási verzió nem írható: {0}
+5080	A helyreállítási verzió nem állítható vissza: {0}
+5081	Szerkesztőív: {0}/{1}
+5082	Megjelenített szerkesztőív: {0} / {1}; ez az oldalakra tördelés csak a nézetre vonatkozik.
+5083	Csere mentés nélkül
+5084	Forrás-PDF cseréje
+5085	A látható források átméretezése a szerkesztőik cseréje nélkül.
+5086	 · erőforrás megnyitva; nincs megadva pontos tartomány
+5087	REVÍZIÓ EPUB
+5088	Mentés másként
+5089	Projekt mentése, majd bezárás
+5090	Menti az aktuális projektet a folytatás előtt? A Mentés minden forráspiszkozatot tartalmaz. Az Elvetés a megnyitott és az inaktív fájlok összes nem alkalmazott forráspiszkozatát elveti. A Mégse megtartja az aktuális munkamenetet.
+5091	Menti az aktuális projektet a PDF cseréje előtt? A Csere mentés nélkül megtartja a könyv összes piszkozatát, de az új szkennelt képhez alaphelyzetbe állítja a kalibrálást és a PDF-ellenőrzést.
+5092	A könyvet a saját oldaljelölőinél nyomtatott oldalakra bontja; a jelölők nélküli könyv egyetlen ív marad
+5093	A nem kötelező vonalzó megjelenítése
+5094	 · az összecsukás/párosítás nem érhető el
+5095	Forrásoszlopok kiegyenlítve
+5096	 · legfeljebb {0} régió
+5097	A forrás összecsukása frissítve · a könyv szövege és a piszkozatok előzményei nem változtak{0}
+5098	{0} · {1} · Forrás: {2}:{3}
+5099	\nLegfeljebb {0} összecsukható régió és tag-/zárójelpár kerül indexelésre.
+5100	 · az összecsukás/kiemelés elérte a régiókorlátot

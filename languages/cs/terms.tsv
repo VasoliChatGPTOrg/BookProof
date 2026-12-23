@@ -1,0 +1,288 @@
+Original	Originál
+Revision	Revize
+Draft	Koncept
+Comparison	Porovnání
+Changes	Změny
+Correction	Oprava
+Reviewed	Zkontrolováno
+Synchronization	Synchronizace
+Code	Kód
+Design	Návrh
+Split	Rozdělení
+Workspace	Pracovní prostor
+Panels	Panely
+Inspector	Inspektor
+Recovery versions	Verze pro obnovení
+Annotations	Anotace
+Highlight	Zvýraznění
+Bookmarks	Záložky
+Ink	Kresba perem
+OCR	OCR
+Scan	Sken
+Source coordinates	Zdrojové souřadnice
+Rules	Pravidla
+Dry run	Zkušební běh
+Accept	Přijmout
+Reject	Odmítnout
+Soft hyphen	Měkký spojovník
+Contents	Obsah
+Index	Rejstřík
+Manifest	Manifest
+Reading order (spine)	Pořadí čtení (spine)
+Page list	Seznam stránek
+Page marker	Značka stránky
+Page break	Konec stránky
+Metadata	Metadata
+Resources	Prostředky
+Anchor	Kotva
+Footnote	Poznámka pod čarou
+Endnote	Vysvětlivka
+Caption	Titulek
+Heading	Nadpis
+Styles	Styly
+Theme	Motiv
+Proofing	Korektura
+Spelling	Pravopis
+Grammar	Gramatika
+Dictionary	Slovník
+Suggestion	Doporučení
+Validation	Validace
+Findings	Nálezy
+Problems	Problémy
+Citations	Citace
+Bibliography	Bibliografie
+References	Reference
+Locator	Lokátor
+Citation style	Citační styl
+edition	vydání
+Print profile	Tiskový profil
+Preflight	Kontrola před tiskem
+Imposition	Vyřazení stránek
+Signature 16	Složka 16
+Bleed	Spadávka
+Crop marks	Ořezové značky
+Gutter	Hřbetní okraj
+Creep per sheet	Posun na arch
+Running header	Živé záhlaví
+Duplex	Oboustranně
+Booklet	Brožura
+Hyphenation	Dělení slov
+Minimum widow lines	Min. řádků nahoře (vdova)
+Minimum orphan lines	Min. řádků dole (sirotek)
+PDF outline / bookmarks	Osnova PDF / záložky
+Transliteration	Transliterace
+Accessibility	Přístupnost
+Image without alternative text	Obrázek bez alternativního textu
+Text with too little contrast	Text s příliš nízkým kontrastem
+Language	Jazyk
+Open	Otevřít
+Save	Uložit
+Save as	Uložit jako
+Close	Zavřít
+Cancel	Zrušit
+Apply	Použít
+OK	OK
+Yes	Ano
+No	Ne
+Insert	Vložit
+Delete	Odstranit
+Remove	Odebrat
+Replace	Nahradit
+Edit	Upravit
+Add	Přidat
+Undo	Zpět
+Redo	Znovu
+Copy	Kopírovat
+Cut	Vyjmout
+Paste	Vložit
+Find	Najít
+Search	Hledat
+Filter	Filtr
+Select	Vybrat
+Choose	Zvolit
+Show	Zobrazit
+Hide	Skrýt
+Move up	Přesunout nahoru
+Move down	Přesunout dolů
+Rename	Přejmenovat
+Discard	Zahodit
+Restore	Obnovit
+Reset	Resetovat
+Refresh	Načíst znovu
+Update	Aktualizovat
+Import	Importovat
+Export	Exportovat
+Preview	Náhled
+Print	Tisk
+Publish	Publikovat
+Run	Spustit
+Stop	Zastavit
+Continue	Pokračovat
+Retry	Zkusit znovu
+Browse	Procházet
+New	Nový
+Duplicate	Duplikovat
+Merge	Sloučit
+Undock	Uvolnit
+Zoom	Měřítko
+Settings	Nastavení
+Preferences	Předvolby
+Options	Možnosti
+Default	Výchozí
+Custom	Vlastní
+Automatic	Automaticky
+None	Žádné
+All	Vše
+Current	Aktuální
+Previous	Předchozí
+Next	Další
+First	První
+Last	Poslední
+File	Soubor
+Folder	Složka
+Path	Cesta
+Document	Dokument
+Book	Kniha
+Project	Projekt
+Edition	Vydání
+Chapter	Kapitola
+Section	Oddíl
+Page	Stránka
+Paragraph	Odstavec
+Sentence	Věta
+Word	Slovo
+Character	Znak
+Line	Řádek
+Column	Sloupec
+Row	Řádek
+Cell	Buňka
+Table	Tabulka
+List	Seznam
+Image	Obrázek
+Cover	Obálka
+Link	Odkaz
+Target	Cíl
+Label	Popisek
+Note	Poznámka
+Marker	Značka
+Selection	Výběr
+Caret	Kurzor
+Range	Rozsah
+Block	Blok
+Element	Prvek
+Attribute	Atribut
+Property	Vlastnost
+Value	Hodnota
+Class	Třída
+Tag	Tag
+Selector	Selektor
+Style sheet	Šablona stylů
+Source	Zdroj
+Text	Text
+Font	Písmo
+Size	Velikost
+Spacing	Mezery
+Margin	Okraj
+Indent	Odsazení
+Alignment	Zarovnání
+Colour	Barva
+Border	Ohraničení
+Layout	Rozložení
+Panel	Panel
+Tab	Karta
+Window	Okno
+Dialog	Dialog
+Ribbon	Pás karet
+Toolbar	Panel nástrojů
+Status bar	Stavový řádek
+Button	Tlačítko
+Field	Pole
+Shortcut	Klávesová zkratka
+Command	Příkaz
+View	Zobrazení
+Theme	Motiv
+Light	Světlý
+Dark	Tmavý
+High contrast	Vysoký kontrast
+Error	Chyba
+Warning	Upozornění
+Message	Zpráva
+Valid	Platné
+Invalid	Neplatné
+Unsaved	Neuloženo
+Saved	Uloženo
+Applied	Použito
+Pending	Čeká
+Missing	Chybí
+Empty	Prázdné
+Unknown	Neznámé
+Available	Dostupné
+Unavailable	Nedostupné
+Read only	Jen pro čtení
+Printer	Tiskárna
+Paper	Papír
+Sheet	Arch
+Header	Záhlaví
+Footer	Zápatí
+Outline	Osnova
+Profile	Profil
+Reader	Čtenář
+Editor	Editor
+Author	Autor
+Title	Název
+Publisher	Nakladatel
+Year	Rok
+Language	Jazyk
+Library	Knihovna
+Collection	Kolekce
+Record	Záznam
+Item	Položka
+Identifier	Identifikátor
+API key	Klíč API
+Account	Účet
+Password	Heslo
+Rule	Pravidlo
+Pattern	Vzor
+Regular expression	Regulární výraz
+Match	Shoda
+Replacement	Náhrada
+History	Historie
+Version	Verze
+Backup	Záloha
+Report	Protokol
+Result	Výsledek
+Quotation marks	Uvozovky
+Dash	Pomlčka
+Superscript	Horní index
+Subscript	Dolní index
+Bold	Tučné
+Italic	Kurzíva
+Underline	Podtržení
+! Commands	Infinitive: Uložit, Vložit, Přijmout vše. Ribbon captions too. Instructions in sentences: imperative with vy in lower case (Zvolte…, Vyberte…, Spusťte…)
+! Undo in sentences	„Zpět“ is the name of the command: „Příkaz Zpět změnu vrátí.“ / „Lze vrátit příkazem Zpět.“ Undo step = krok zpět
+! Command names in sentences	Capitalised, without quotation marks, with the word příkaz where an ending is needed: příkazem Najít, příkaz Použít
+! Quotation marks	„…“, also for '…' in English messages; nested ‚…‘
+! Punctuation	Ellipsis is one character …; en dash with spaces – for an em dash; no space before : ; ! ?; a space before %
+! Numbers	Noun in the plural, colon, number: Změny: {0}; Chyby: {0}; in a sentence: Počet importovaných pravidel: {0}. Never {0} změn
+! Inserted names	A noun before the argument takes the ending: soubor {0}, v dokumentu {0}, styl {0}
+! Foreign words	EPUB, XHTML, CSS, OCR, PDF, ID do not take endings; put a noun beside them: soubor EPUB, v souboru EPUB, kód XHTML, styly CSS. Tag, manifest, selektor are declined
+! Capitals	Only the first word of a caption or title
+! Draft	koncept (nepoužitý koncept = unapplied draft; neplatný koncept = invalid draft)
+! Apply	Použít; for changes „použít změny“; committed = použitý (committed content = použitý obsah)
+! Review	Kontrola, zkontrolovat; the word Revize is only the Revision
+! Suggestion / proposed	Doporučení (finding); navržená změna (proposed change); Návrh is only the Design view
+! Book design	Vzhled knihy; theme of the program and saved book theme = motiv
+! Page	stránka everywhere, also of the printed edition; abbreviation s.
+! Spine	pořadí čtení; the word spine only in the glossary entry „Pořadí čtení (spine)“ and where the element is meant
+! Resource	prostředek, plural prostředky; Source = zdroj; HTML source of a document = zdrojový kód or zdroj
+! Reference	reference = record of a cited source; reference inside a file (href, ID) = odkaz
+! Reader	čtenář = person; čtečka = program or device
+! Marker / tag	značka = marker in the text; tag = HTML or XML tag
+! Float, Redock, Undock	Uvolnit (do okna), Ukotvit, Uvolnit
+! Pane / view	panel / zobrazení
+! Import, Export as nouns	Import, Export; as commands Importovat, Exportovat
+! Sheet of paper	arch; folded bundle = složka
+! Whitespace	Prázdné znaky; nonbreaking space = pevná mezera; line break = zalomení řádku
+! Section break	Konec oddílu
+! Stage (automation)	fáze; plan = plán
+! Print as a caption	Tisk; as a button in a dialog Vytisknout

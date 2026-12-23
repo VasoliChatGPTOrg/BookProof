@@ -1,0 +1,300 @@
+1201	Nálezy validace
+1202	Nevalidované koncepty vynechané z protokolu
+1203	Žádné nálezy validace.
+1204	Validováno {0:u} · Kontrolovaná verze projektu {1} · Exportováno z verze {2}
+1205	Výsledky validace použitého obsahu jsou zastaralé.
+1206	Chyby: {0} · Upozornění: {1}
+1207	Protokol o validaci BookProof
+1208	Validovat EPUB
+1209	Upravit validační profil…
+1210	Otevřít předchozí problém validace v seznamu
+1211	Otevřít další problém validace v seznamu
+1212	V seznamu nejsou žádné problémy validace. Spusťte validaci nebo zvolte jinou závažnost či kategorii.
+1213	V seznamu nejsou žádné nálezy přístupnosti. Spusťte kontrolu přístupnosti nebo změňte filtry.
+1214	Vypsat problémy validace všech závažností
+1215	Vypsat jen chyby validace
+1216	Vypsat jen upozornění validace
+1217	Vypsat jen doporučení validace
+1218	Spustit EPUBCheck
+1219	EPUBCheck není součástí tohoto sestavení. Interní kontroly BookProof nejsou EPUBCheck a nikdy neuvádějí jeho výsledek; před publikováním spusťte EPUBCheck samostatně.
+1220	Zrušit probíhající validaci
+1221	Žádná validace neprobíhá.
+1222	Použít zkopírované formátování znaků
+1223	Tučné
+1224	Motivy knihy
+1225	Vymazat přímé formátování znaků
+1226	Kopírovat formátování znaků
+1227	Nejprve zkopírujte formátování znaků z místa kurzoru nebo z výběru.
+1228	Vytvořit pojmenovaný styl
+1229	Odstranit styl
+1230	Vložit pevnou mezeru
+1231	Vložit měkký spojovník
+1232	Kurzíva
+1233	Změnit pojmenovaný styl
+1234	Do konceptu byla vložena pevná mezera.
+1235	Optimalizovat styly
+1236	Velikost písmen
+1237	Pomlčka
+1238	Druhy pomlček…
+1239	malá písmena
+1240	Páry uvozovek…
+1241	Velké první písmeno věty
+1242	Speciální znak
+1243	Dolní index
+1244	Horní index
+1245	VELKÁ PÍSMENA
+1246	Nejprve vyberte upravitelný odstavec revize.
+1247	Nejprve vyberte text, který chcete formátovat.
+1248	Do konceptu byl vložen měkký spojovník.
+1249	Přeškrtnutí
+1250	Typografické opravy
+1251	Podtržení
+1252	Aktualizovat styl podle výběru
+1253	Použít styl: {0}
+1254	Použít optimalizaci
+1255	Použít vlastnost: {0}
+1256	Použít na vybrané odstavce
+1257	Použít zkontrolované opravy
+1258	Spojit nastavená slova s následujícím slovem pevnou mezerou
+1259	Prázdná pole dědí hodnoty z knihy. Stávající vložené deklarace a pravidla !important mohou pojmenovaný styl potlačit.
+1260	Název vzhledu
+1261	Vínová
+1262	Klasický inkoust
+1263	Les
+1264	Monochromatická
+1265	Oceán
+1266	Kancelář
+1267	Pískovec
+1268	Břidlice
+1269	Kniha nebo její koncepty se změnily, když byl otevřen dialog stylu. Otevřete dialog znovu a zkontrolujte aktuální styly.
+1270	Vyhledat motivy…
+1271	Změnit…
+1272	{0}   {1} ({2})
+1273	Písmo bylo použito na vybraný text v revizi.
+1274	Písmo se nepodařilo použít: {0}
+1275	Znak vložen
+1276	Styly znaků
+1277	Zvolte barvu: {0}
+1278	Zvolte rodinu písem
+1279	Sbalit galerii
+1280	Černá
+1281	Tmavě modrá
+1282	Tmavě zelená
+1283	Tmavě červená
+1284	Šedá
+1285	Zkopírované formátování znaků bylo použito na vybraný text konceptu.
+1286	Vytvořit styl
+1287	Vytvořit vzhled knihy
+1288	Vytvořit styl z výběru
+1289	Dlouhá pomlčka
+1290	Pomlčka
+1291	Číslicová pomlčka
+1292	Vodorovná čára
+1293	Spojovník
+1294	Spojovník-minus
+1295	Znaménko minus
+1296	Pevný spojovník
+1297	Měkký spojovník
+1298	Dekorace
+1299	Zmenšit: {0}
+1300	Odstranit {0}
+1301	Na vybrané odstavce bylo použito přímé formátování.
+1302	Vybrané odstavce: {0}. Změní se jen zaškrtnuté vlastnosti. Nezaškrtnuté vlastnosti a sdílené pojmenované styly si ponechají stávající hodnoty. Kde je to nutné, zadejte délky CSS s jednotkami.
+1303	Výběr odstavců nebo jejich zdroj se změnil, když byl dialog otevřen. Otevřete formátování odstavce pro aktuální výběr znovu.
+1304	Duplikovat {0}…
+1305	Dlouhá pomlčka (—)
+1306	Pomlčka (–)
+1307	Anglické oblé uvozovky
+1308	Stávající styly si ponechávají svůj sémantický tag. Chcete-li jiný tag, vytvořte nový styl.
+1309	Rodina písem
+1310	Velikost (em, pt, px, %)
+1311	Najetím zobrazíte náhled · Kliknutím použijete
+1312	Francouzské uvozovky
+1313	Nadpis
+1314	Zvýraznění
+1315	Modrá
+1316	Zelená
+1317	Bez zvýraznění
+1318	Růžová
+1319	Žlutá
+1320	{0}\n\nID: {1}\nTřída: {2}
+1321	Zvětšit: {0}
+1322	Přímé formátování znaků bylo v aktivním konceptu vymazáno.
+1323	Formátování znaků zkopírováno. Vyberte cílový text a zvolte Použít zkopírované formátování znaků.
+1324	Formátování znaků ve sdíleném konceptu aktualizováno. Lze je vrátit příkazem Zpět; do knihy se zapíše příkazem Použít.
+1325	 · prvek {0}
+1326	Zadejte kódový bod Unicode, který lze uložit v XHTML.
+1327	[neviditelný]
+1328	Spojit pravděpodobná zalomení řádků z OCR
+1329	Ponechat stávající tag
+1330	Levé odsazení
+1331	Řádkování vybraných odstavců změněno · příkaz Zpět je obnoví
+1332	Dvojité
+1333	Jednoduché
+1334	Uvozovky dole a nahoře
+1335	Spravovat styly
+1336	Různé
+1337	{0} – různé: {1}
+1338	Změnit {0}…
+1339	Změnit styl
+1340	Nepoužitý pojmenovaný styl byl odstraněn. Lze jej vrátit příkazem Zpět.
+1341	Styl {0} byl aktualizován podle výběru. Nezávislé místní formátování zůstalo zachováno. Změnu lze vrátit příkazem Zpět.
+1342	 · bez pojmenované třídy
+1343	Není vybrán žádný odstavec.
+1344	Kniha nemá žádné nepoužité uživatelské styly.
+1345	Slova ke spojení, oddělená čárkami
+1346	NFC · Složit znaky
+1347	NFD · Rozložit znaky
+1348	Normalizovat rozloženou diakritiku (NFC)
+1349	Včetně pevných mezer
+1350	Ponechat pevné mezery
+1351	Volitelné doslovné náhrady, na každém řádku jedna: staré => nové. Pravidla se provádějí postupně a přesně rozlišují velikost písmen. Normalizace diakritiky chybějící znaménka nikdy neodhaduje.
+1352	Doslovné náhrady OCR
+1353	Po
+1354	Optimalizace stylů použita. Soubory: {0}. Lze ji vrátit příkazem Zpět.
+1355	Před
+1356	Šetrné vyčištění
+1357	Sjednotit vygenerované formátování
+1358	Celý EPUB
+1359	Zobrazí náhled vyčištění vygenerovaných stylů ve zvoleném rozsahu. Autorské styly, sémantika a text zůstanou zachovány. Nejisté případy se přeskočí. Režim refaktorování navrhuje pojmenované styly a vždy žádá o schválení.
+1360	Režim optimalizace
+1361	Připravuje se náhled optimalizace stylů…
+1362	Zkontrolujte přesné navržené změny zdroje. Příkaz Zrušit ponechá revizi beze změny. Příkaz Použít zapíše vše najednou; příkaz Zpět obnoví předchozí stav revize.
+1363	Návrhy refaktorování
+1364	Vyberte opakující se vzor odstavce a schvalte název jeho nového stylu. Náhled ukazuje společné CSS a přesné změny XHTML. Importované CSS zůstane nedotčeno. Použitím vznikne jediná vratná transakce.
+1365	Rozsah
+1366	Název schváleného stylu
+1367	Odebrané vlastnosti: {0} · Odebrané prvky span: {1} · Sloučené prvky span: {2} · Odebraná nepoužitá pravidla: {3} · Sjednocené vzory: {4} · Přeskočeno: {5}
+1368	Vybrané odstavce nyní ve stránkovaných čtečkách začínají na nové stránce; příkaz Zpět konec stránky odebere.
+1369	Vybrané odstavce zarovnány znovupoužitelnou třídou CSS · příkaz Zpět je obnoví
+1370	Změnu odstavce se nepodařilo použít: {0}
+1371	Styl odstavce použit · znovupoužitelné CSS · lze vrátit příkazem Zpět
+1372	Styly odstavců
+1373	Tag odstavce
+1374	Tag vybraných odstavců změněn · příkaz Zpět jej obnoví
+1375	Připravuje se náhled oprav…
+1376	Náhled oprav
+1377	Zděděno z {0}: {1}
+1378	Nastaveno přímo na tomto prvku (atribut style): {0}. Má přednost před styly prvku.
+1379	Nastavuje {0} v souboru {1}, řádek {2}: {3}
+1380	{0} … {1}   {2}
+1381	Uvozovky vloženy.
+1382	Druh uvozovek
+1383	Anglické dvojité
+1384	Anglické jednoduché
+1385	Francouzské
+1386	Dole a nahoře (středoevropské)
+1387	Dole a nahoře (srbské, německé)
+1388	Obrácené francouzské
+1389	Jednoduché francouzské
+1390	Rovné dvojité
+1391	Rovné jednoduché
+1392	Podle zvyklostí jazyka
+1393	Odebrat volitelné spojovníky
+1394	Odebrat měkké spojovníky
+1395	Odebrat
+1396	Přejmenovat vzhled
+1397	Vzhled si zachová svou identitu, styly i stav použití; barevná paleta knihy se nezmění.
+1398	Přejmenovat vzhled „{0}“
+1399	Přejmenovat {0}
+1400	Přejmenovat
+1401	Nový název mění jen to, jak BookProof styl zobrazuje. Jeho selektor {0} a všechny odkazy na něj v knize zůstanou beze změny.
+1402	Nahradit rovné uvozovky
+1403	Vzhled knihy
+1404	Vzhledy knihy
+1405	Vytvořit styl z výběru
+1406	Výchozí
+1407	Exportovat knihovnu stylů
+1408	Importovat knihovnu stylů
+1409	Sloučit podobné styly
+1410	Další styly
+1411	Další vzhledy knihy
+1412	Červená
+1413	Odebrat nepoužité styly
+1414	Nahradit styl
+1415	Pravé odsazení
+1416	Uložit aktuální vzhled jako motiv…
+1417	Uložit styl
+1418	Styl uložen: {0} · {1} · znovupoužitelné CSS
+1419	Vyberte odstavec v zobrazení Návrh nebo do něj umístěte kurzor v zobrazení Kód.
+1420	Nejprve vyberte odstavec v aktivním zdroji.
+1421	{0} · odstavec {1}{2}{3}
+1422	{0} · Vybrané odstavce: {1}
+1423	Vybraný text
+1424	[měkký spojovník]
+1425	Mezera za
+1426	Mezera před
+1427	Styl {0} se selektorem {1} byl vytvořen; použijte jej z galerie.
+1428	Vlastnosti deklarované tímto stylem: {0}. Zděděno z knihy: {1}.
+1429	Nový styl {0} vychází ze stylu {1}. Zaškrtněte místní vlastnosti, které má definovat; vybrané odstavce a ostatní styly se nezmění.
+1430	{0} – varianta
+1431	Importovat
+1432	Přidat
+1433	{0} – koliduje s {1}
+1434	Přidat jako kopii
+1435	Každá definice se ověří dříve, než se cokoli změní. Kolidující definice jsou předem nastaveny jako kopie s novou třídou, takže stávající styly zůstanou; volba Nahradit zachová stávající třídu a odkazy na ni. Import je jeden krok zpět.
+1436	Nahradit stávající definici
+1437	Přeskočit
+1438	Výskyty stylu {0}
+1439	Třídy
+1440	Účinek při prvním použití
+1441	Kniha nemá žádné třídy.
+1442	Najít výskyty…
+1443	Přejít na první použití
+1444	Všechny třídy knihy: odkud pocházejí, která pravidla je uvádějí, jak často se používají a co při prvním použití dělají.
+1445	Změnit definici…
+1446	Tuto třídu nedefinuje žádná šablona stylů knihy.
+1447	Katalog stylů neobsahuje pro tuto třídu žádný styl, proto se upravuje v její šabloně stylů.
+1448	Tuto třídu nemá žádný prvek, takže není k zobrazení žádný účinek.
+1449	Otevřít pravidlo
+1450	{0} otevřeno z přehledu tříd.
+1451	{0} obsahuje chybu nebo se od načtení tříd změnilo, proto nebylo nic otevřeno.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Čtou se třídy knihy…
+1454	{0} · použití: {1} · dokumenty: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · uvnitř {3}
+1457	Pravidla, která třídu uvádějí
+1458	Exportovat
+1459	Zaškrtnuté definice se zapíší se svými selektory, jednotkami a hodnotami CSS do verzované knihovny, kterou lze importovat do jiných knih. Kniha se nezmění.
+1460	Počet definic stylů exportovaných do souboru {1}: {0}.
+1461	Sloučit
+1462	Styly, které definují tentýž tag se stejnými vlastnostmi, jsou předem zaškrtnuté. Nadpisy, citáty a další role zůstanou oddělené, pokud je nezaškrtnete.
+1463	Styly, které se do něj sloučí
+1464	Odkazy převedené na zachovaný styl: {0}; definice odebrané z katalogu: {1}.
+1465	Zachovaný styl
+1466	Název
+1467	V této knize zatím není použit.
+1468	CSS knihy
+1469	Vestavěný styl
+1470	Přímé formátování
+1471	Pojmenovaný styl
+1472	Není definováno
+1473	{0} ¶
+1474	Náhled stylu
+1475	Styl byl přejmenován na {0}; jeho selektor {1} se nezměnil.
+1476	Odkazy na styl {1} byly nahrazeny stylem {2}, počet: {0}; příkaz Zpět je obnoví.
+1477	Nahradit
+1478	Aktuální dokument ({0})
+1479	U každého odpovídajícího prvku se změní jen třída zvoleného stylu. Ostatní třídy, vložené styly a místní úpravy zůstanou a nahrazení je jeden krok zpět.
+1480	Odpovídající prvky
+1481	Ponecháno: {0} · odstavec {1} · <{2}> {3} (nahrazující styl vyžaduje jiný tag)
+1482	Nahradit styl
+1483	Nahrazované odkazy: {0}; ponechané: {1}.
+1484	Stylem
+1485	{0} (aktuální styl používá {1})
+1486	Aktualizuje sdílený styl {0} ({1}) podle vybraných odstavců, počet: {2}. Počet prvků, které jej v celé knize používají: {3}. Přenesou se jen zaškrtnuté místní vlastnosti; pole s různými hodnotami vyžadují výslovnou hodnotu. Nezávislé místní úpravy zůstanou. Příkaz Zrušit ponechá knihu beze změny.
+1487	Kniha se změnila, když bylo otevřeno použití stylů; otevřete Použití stylů znovu.
+1488	{0} – odstavce, které jej používají: {1}
+1489	Počítá všechny prvky použitého obsahu knihy, které mají třídu daného stylu, včetně použití na řádku a prvků s více třídami. Odstavec bez třídy stylu používá výchozí styl svého tagu.
+1490	Tento styl se v knize nepoužívá.
+1491	{0} – použití: {1}
+1492	Otevřeno použití stylu v dokumentu {0}, odstavec {1}.
+1493	{0} · odstavec {1} · <{2}> {3}
+1494	Prvky, které jej v této knize používají: {0}; uložení změní všechny.
+1495	Počet definic stylů importovaných ze souboru {1}: {0}; příkaz Zpět je odebere.
+1496	Počet stylů sloučených do stylu {1}: {0}; převedené odkazy: {2}. Příkaz Zpět je obnoví.
+1497	Soud vkusu\nPojmenovaný styl zajistí jednotný vzhled knihy.
+1498	{0} → {1} · {2}
+1499	Změny se provedou až po náhledu a použití. Zvolte jazyk pro uvozovky, spojování slov a pravidla OCR; text označený jiným jazykem zůstane nedotčen. Text bez označení používá zvolený jazyk. Výchozí zvyklosti pro uvozovky má angličtina, srbština, němčina a francouzština. Kód, odkazy a značkování jsou chráněny.
+1500	Značka jazyka

@@ -1,0 +1,300 @@
+901	{0} on lukemisjärjestyksen ainoa asiakirja.
+902	Pakettiasiakirjassa ei ole {0}-elementtiä.
+903	Navigointiasiakirja muuttui, ennen kuin sivuluettelo otettiin käyttöön; avaa sivuluettelo uudelleen.
+904	page-list-navigoinnissa ei ole muokattavaa järjestettyä luetteloa.
+905	Navigointiasiakirja muuttui, ennen kuin sisällysluettelo otettiin käyttöön. Avaa Sisällys uudelleen.
+906	Tässä EPUB:ssä ei ole muokattavaa EPUB 3 -navigointiasiakirjaa.
+907	Anna tunniste; EPUB tarvitsee sellaisen.
+908	Anna nimi; EPUB tarvitsee sellaisen.
+909	”{0}” ei ole kelvollinen XML-tunnus.
+910	Tunnus {0} on käytössä useammalla kuin yhdellä kohteella.
+911	Kohdetta {0} ei voi ottaa käyttöön: {1}
+912	”{0}” ei ole mediatyyppi.
+913	Vain XHTML-kohde voi olla navigointiasiakirja.
+914	Vain yksi kohde voi olla navigointiasiakirja.
+915	Kohteella {0} ei ole yksittäistä muokattavaa arvoa; se säilytetään ennallaan.
+916	{0} ei voi olla tyhjä; BookProof säilyttää olemassa olevat metatiedot eikä poista niitä.
+917	Kohteessa {0} on merkkejä, joita XML ei voi sisältää.
+918	Vain PNG-, JPEG-, GIF- ja WebP-kuvat sekä TrueType-, OpenType-, WOFF- ja WOFF2-fontit voi korvata; tiedoston {0} tyyppi on {1}.
+919	Tiedostossa {0} ei ole elementtiä, jonka tunnus on ”{1}”.
+920	Tiedostoa {0} ei ole kirjassa.
+921	Tätä tiedostoa ei ole manifestissa.
+922	Lukemisjärjestyksen kohde {0} ei ole luettava XHTML-asiakirja.
+923	Lukemisjärjestyksessä on kohde ”{0}”, jota ei ole manifestissa.
+924	{0} on lukemisjärjestyksessä useammin kuin kerran.
+925	Käytössä oleva validointiprofiili ei salli metatietoa {0}.
+926	Paketti muuttui, ennen kuin manifestin muokkaus otettiin käyttöön; avaa manifesti uudelleen.
+927	Paketin metatiedot muuttuivat, ennen kuin muokkaus otettiin käyttöön. Avaa Metatiedot uudelleen.
+928	Pakettiasiakirjassa ei ole metadata-elementtiä.
+929	Korvaava tiedosto ei saa ylittää resurssin 64 MiB:n enimmäiskokoa.
+930	Korvaavan tiedoston muoto on {0}, mutta tiedoston {1} muoto on {2}. Valitse samanmuotoinen tiedosto, jotta viittaukset ja manifestin kohta pysyvät oikeina.
+931	Korvaavassa tiedostossa on samat tavut kuin tiedostossa {0}; mitään ei muutettu.
+932	Valitse korvaavaksi PNG-, JPEG-, GIF- tai WebP-kuva tai TrueType-, OpenType-, WOFF- tai WOFF2-fontti.
+933	Revisio muuttui, ennen kuin {0} korvattiin. Valitse korvaava tiedosto uudelleen.
+934	Lisää kohta
+935	Lisää sivu
+936	Käytä
+937	Käytä manifestia
+938	Käytä metatietoja
+939	Käytä sivuluetteloa
+940	Käytä sisällystä
+941	Sisältö linkkeineen siirrettiin asiakirjaan {0}. Kumoa siirtää sen takaisin.
+942	Valittu kuva saa EPUB:n kansiominaisuuden; sen muu käyttö tekstissä ja sen tavut eivät muutu.
+943	Kansikuva
+944	Kirjassa ei ole ilmoitettu kansikuvaa.
+945	Kirjan metatiedot
+946	Luo sivumerkeistä
+947	Nimiö
+948	Kohta {0}: {1}
+949	Kohde
+950	(ei nimiötä)
+951	{0}, taso {1}, {2}. {3}
+952	{0} · ennen edellistä kohtaa lukemisjärjestyksessä
+953	{0}
+954	{0} · lukemisjärjestys {1}
+955	Nykyinen kansi: {0}
+956	Nimi
+957	Asiakirjan {0} sisältö lisättiin asiakirjan {1} loppuun, ja kaikki linkit siihen seuraavat mukana. Kumoa erottaa ne taas.
+958	Muokkaa sisällysluetteloa
+959	Tiedostonimi
+960	Käytä kirjaimia, numeroita, yhdysmerkkejä, alaviivoja ja pisteitä. Uudelleen nimetty tiedosto pysyy kansiossaan ja säilyttää tiedostopäätteensä, ja kaikki linkit siihen päivitetään samalla.
+961	Tuo kuvatiedosto…
+962	Sisennä
+963	Muokkaa tunnuksia, mediatyyppejä ja ominaisuuksia. Muutettu tunnus korvataan lukemisjärjestyksessä ja paketin muissa viittauksissa. Resurssin href-arvo muuttuu, kun nimeät resurssin uudelleen.
+964	Tunnus
+965	Mediatyyppi
+966	Ominaisuudet
+967	Kohteita: {0}, ongelmallisia: {1}.
+968	Yhdistä valittu asiakirja seuraavaan
+969	Yhdistä seuraavaan asiakirjaan
+970	Tekijä
+971	Muutetut arvot kirjoitetaan pakettiin yhtenä toimintona, jonka voi kumota. Kaikki muut metatietoelementit, määritteet ja tarkenteet säilyvät, eikä mitään poisteta.
+972	Tunniste
+973	Säilytetty ennallaan: {0}
+974	Kieli (BCP 47)
+975	Nimi
+976	Siirrä seuraavaan asiakirjaan
+977	Siirrä edelliseen asiakirjaan
+978	Siirrä alas
+979	Siirrä ylös
+980	Siirrä valitut lohkot seuraavaan asiakirjaan
+981	Siirrä valitut lohkot edelliseen asiakirjaan
+982	Muut metatiedot
+983	Vähennä sisennystä
+984	Kukin rivi nimeää painetun sivun kerran ja linkittää sen sivumerkkiin lukemisjärjestyksessä. Sisällysluettelo ja lukemisjärjestys eivät muutu.
+985	Sivun nimiö
+986	Sivuja: {0}, ongelmallisia: {1}.
+987	Sivumerkin linkki
+988	Poista
+989	Poista
+990	Kirjan kansi
+991	Luo sisällysluettelo
+992	Manifesti
+993	Sivuluettelo
+994	Jaa ennen tätä lohkoa
+995	Jaa {0} ennen valittua lohkoa uuteen asiakirjaan
+996	Asiakirjan lohkot
+997	rikkinäisiä linkkejä: {0}
+998	Tiedoston {0} luonnoksessa on virhe. Näytetään sen viimeisin kelvollinen teksti.
+999	Paketin luonnosta ei voi lukea, joten näytetään käytössä oleva rakenne: {0}
+1000	kieli {0}
+1001	{0} tiedostossa {1}
+1002	Tiedoston linkit
+1003	Seuraava ongelma
+1004	Valitse asiakirja, niin näet sen lohkot.
+1005	Kirjassa ei ole sisällysluetteloa.
+1006	Mikään linkki ei yhdistä tätä tiedostoa toiseen.
+1007	lineaarisen lukemisjärjestyksen ulkopuolella
+1008	Avattiin {0}.
+1009	Rakenteen yleiskuva
+1010	Sisällysluettelo
+1011	Muokkaa manifestia
+1012	Revisiossa ei ole rakennesolmuja.
+1013	Siirry
+1014	Tiedostot (manifesti)
+1015	{0} – ongelma: {1}
+1016	Lukemisjärjestys (spine)
+1017	{0}. {1}
+1018	Sisällyksen kohtia: {0}; asiakirjoja lukemisjärjestyksessä: {1}; tiedostoja: {2}; ongelmia: {3}.
+1019	Rakenne
+1020	{0} on muuttunut lukemisen jälkeen, joten mitään ei avattu.
+1021	Luetaan kirjan rakennetta…
+1022	nimi ”{0}”
+1023	Käyttäjä: {0} ({1})
+1024	Käyttää: {0} ({1})
+1025	Sisällysluettelo
+1026	Kukin kohta linkittää lukemisjärjestyksen asiakirjaan tai johonkin sen otsikoista. Kohta voi olla enintään yhden tason syvemmällä kuin edellinen, ja kohdat, jotka ovat lukemisjärjestyksessä ennen edellistä, merkitään. Vain toc-luettelo kirjoitetaan uudelleen yhtenä toimintona, jonka voi kumota.
+1027	Mukaan otettavat otsikot
+1028	Kohdat luodaan otsikoista lukemisjärjestyksessä ja avataan sisällysluettelon editoriin tarkastettaviksi. Olemassa olevien kohtien nimiöt ja kelvolliset käsin lisätyt kohdat säilyvät; mitään ei kirjoiteta, ennen kuin otat ne käyttöön.
+1029	Otsikot 1–{0}
+1030	Käytä kantena
+1031	›
+1032	Muita elementtejä: {0}
+1033	Valitse {0}
+1034	Ota navigointiasiakirjan luonnos käyttöön tai hylkää se ennen sisällysluettelon muokkaamista.
+1035	Kanneksi asetettiin {0}.
+1036	Revisio muuttui kantta valittaessa; valitse kansi uudelleen.
+1037	Kantta ei voitu vaihtaa.
+1038	Manifesti päivitettiin. Muutettuja kohteita: {0}.
+1039	Manifestia ei voitu muuttaa.
+1040	Manifesti ei muuttunut.
+1041	Metatiedot
+1042	Metatiedot muutettiin. Kumoa palauttaa ne, ja Tallenna säilyttää muutoksen projektissa.
+1043	Metatietoja ei voitu muuttaa: {0}
+1044	Metatiedot eivät muuttuneet.
+1045	Avaa EPUB-revisio, jossa on navigointiasiakirja, niin voit muokata sen sisällysluetteloa.
+1046	Sivuluettelo otettiin käyttöön. Sivuja: {0}.
+1047	Sivuluetteloa ei voitu muuttaa.
+1048	Sivuluettelo ei muuttunut.
+1049	Sisällysluettelo muutettiin. Kumoa palauttaa sen, ja Tallenna säilyttää muutoksen projektissa.
+1050	Sisällysluetteloa ei voitu muuttaa: {0}
+1051	Sisällysluettelo ei muuttunut.
+1052	{0} Ohitettuja otsikoita ilman tunnusta: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nVahvistettuja tavuja: {5:N0}\n\n{6}
+1054	Vain PNG-, JPEG-, GIF- ja WebP-kuvat sekä TrueType-, OpenType-, WOFF- ja WOFF2-fontit voi korvata.
+1055	Alkuperäisen resurssit ovat vain luettavissa.
+1056	Korvaa {0}
+1057	Korvaaminen säilyttää tämän polun, siihen osoittavat viittaukset ja manifestin kohdan; Kumoa palauttaa aiemmat tavut.
+1058	Resurssia ei voitu korvata: {0}
+1059	{0} · {1} · resurssin metatiedot Tarkastimessa
+1060	{0} korvattiin (tavuja: {1:N0}); polku, viittaukset ja manifestin kohta eivät muuttuneet. Kumoa palauttaa aiemmat tavut.
+1061	Valitse Kirja-paneelista revision kuva tai fontti, jonka haluat korvata.
+1062	Lisää asiakirja
+1063	Etsi viittaukset
+1064	Siirrä aiemmaksi lukemisjärjestyksessä
+1065	Siirrä myöhemmäksi lukemisjärjestyksessä
+1066	Poista tiedosto
+1067	Nimeä tiedosto uudelleen
+1068	{0} lisättiin. Kumoa poistaa sen.
+1069	{0} siirrettiin lukemisjärjestyksessä. Kumoa siirtää sen takaisin.
+1070	Tiedostotoimintoa ei suoritettu: {0}
+1071	{0} ja sen kohta manifestissa poistettiin. Kumoa palauttaa ne.
+1072	{0} sai uuden nimen {1}, ja kaikki linkit siihen päivitettiin. Kumoa palauttaa vanhan nimen.
+1073	Uusi asiakirja
+1074	Jaa {0} kohdistimen kohdalta uuteen asiakirjaan
+1075	{0} jaettiin; loppuosa jatkuu asiakirjassa {1}, joka on lukemisjärjestyksessä seuraavana, ja linkit siirrettyihin tunnuksiin seuraavat mukana.
+1076	Lähdekoodi tai kohdistimen paikka muuttui uutta asiakirjaa nimettäessä; mitään ei jaettu.
+1077	Korvaa valittu kuva tai fontti
+1078	Avaa EPUB-revisio, niin voit muokata sen paketin metatietoja.
+1079	Ota pakettiasiakirjan luonnos käyttöön tai hylkää se ennen metatietojen muokkaamista.
+1080	Muokkaa kirjan metatietoja
+1081	Lisää asiakirja valitun jälkeen
+1082	Nimeä valittu tiedosto uudelleen
+1083	Poista valittu tiedosto
+1084	Siirrä valittu asiakirja aiemmaksi
+1085	Siirrä valittu asiakirja myöhemmäksi
+1086	Avaa EPUB-revisio, niin voit lisätä, nimetä uudelleen, poistaa tai järjestellä sen tiedostoja.
+1087	Valitse ensin revision tiedosto Kirja-paneelista.
+1088	Osanvaihto
+1089	Etsi viittaukset valittuun tiedostoon
+1090	Havainnot kertovat, mitä puuttuu ja mistä; kuvauksia ei keksitä. Kontrasti tarkistetaan kirjassa ilmoitetuista väreistä: teksti, jolla ei ole väriä, tulkitaan mustaksi ja sivu valkoiseksi. Tarkista silmämääräisesti teksti, joka on kuvan päällä tai läpikuultavan värinen.
+1091	Saavutettavuustarkistus: virheitä {0}, varoituksia {1}.
+1092	Sama otsikko toistuu samalla tasolla
+1093	Tyhjä otsikko
+1094	{0} · {1} · {2} · {3}
+1095	Kuva ilman vaihtoehtoista tekstiä
+1096	Linkki ilman tekstiä
+1097	Tekstin kontrasti on liian pieni
+1098	Paketissa ei ole ilmoitettu kirjan kieltä
+1099	Asiakirjassa ei ole ilmoitettu kieltä
+1100	Otsikko ohittaa tason
+1101	SVG ilman nimeä tai nimiötä
+1102	Taulukko ilman otsikkosoluja
+1103	Kaikki luokat
+1104	Kaikki vakavuudet
+1105	Salli tekstinsisäiset style-määritteet
+1106	Salli varmennetut luodut tyyliluokat
+1107	Määritteet
+1108	Luokat
+1109	CSS-ominaisuudet
+1110	Elementit
+1111	Metatiedot
+1112	Metatietojen ominaisuudet
+1113	Käytä profiilia
+1114	Estä vienti, kun validointi löytää virheitä
+1115	Vahvistettu revisio
+1116	Vahvistettu revisio + alkuperäisen semanttinen tarkistus
+1117	Tiedot
+1118	Luonnoksen analysointi epäonnistui. {0}
+1119	Luonnoksen esikatselu · muutoksia {0} · virheitä {1} · varoituksia {2}
+1120	Luonnoksen esikatselu · virheitä {0} · varoituksia {1}
+1121	Virhe
+1122	Virheet
+1123	Suodata validointiongelmat luokan mukaan
+1124	Suodata validointiongelmat vakavuuden mukaan
+1125	Ajantasainen
+1126	Vanhentunut
+1127	Luokka
+1128	Vakavuus
+1129	Tila
+1130	 · BookProofin sisäiset tarkistukset · EPUBCheckiä ei suoritettu
+1131	Ei saavutettavuushavaintoja kirjan XHTML:ssä.
+1132	Revisiota ei ole validoitu.
+1133	Revisiota ei ole validoitu
+1134	Avaa revisio, niin voit validoida sen.
+1135	Avaa valitun ongelman lähdekoodi
+1136	Avaa lähdekoodi
+1137	Kohdassa {1} oleva ”{0}” sisältää tyhjämerkkejä; kirjoita yksi nimi riville.
+1138	Revisiota ei ole vielä validoitu.
+1139	Saavutettavuustarkistus
+1140	Hae ongelmia
+1141	Suodata taulukkoa havainnon tekstin, säännön, vakavuuden, luokan, tilan tai lähdekoodin sijainnin mukaan.
+1142	Ehdotus
+1143	Ehdotukset
+1144	{0}. Valitse, niin vahvistettu sisältö validoidaan ja Validointi avautuu. Odottavat luonnokset säilyvät, eivätkä ne sisälly tähän tarkistukseen.
+1145	{0} · koko kirjaa koskeva havainto
+1146	{0} · projektin versio {1} · virheitä {2} · varoituksia {3}
+1147	Virheitä {0} · varoituksia {1}
+1148	Luonnoksia ei ole validoitu · viimeisin vahvistetun sisällön tarkistus: {0}
+1149	Luonnoksia ei ole validoitu
+1150	Validointi epäonnistui
+1151	Validointi epäonnistui · tuloksia ei ole · {0}
+1152	Validointi epäonnistui · tuloksia ei ole
+1153	CSS
+1154	Linkit ja tunnukset
+1155	Merkintäkoodi
+1156	Viitteet
+1157	Alkuperäisen tarkistus
+1158	Muut
+1159	Paketti
+1160	Sivut
+1161	 · Luonnoksia ei ole validoitu (odottavia {0}, virheellisiä {1})
+1162	Validointi: ei revisiota
+1163	Validointi odottaa
+1164	 · Luonnoksia ei ole validoitu (odottavia {0})
+1165	Virheitä {0} · varoituksia {1} · ehdotuksia {2}
+1166	Validointiongelmat
+1167	Vahvistetun sisällön virheet, varoitukset ja ehdotukset. Avaa tarkistettu lähdekoodi painamalla Enter tai kaksoisnapsauttamalla. Odottavat luonnokset säilyvät.
+1168	Validointiprofiili
+1169	Validointi ja Vie tarkistavat revision tätä profiilia vasten. Käyttöön otettu muutos kirjataan tähän projektiin ja tallennetaan sen mukana. Yksi nimi riville.
+1170	Sääntö: {0}
+1171	Validointi vanhentunut
+1172	 · Vanhentuneet tulokset; suorita Validointi
+1173	Vanhentuneet tulokset · suorita Validointi
+1174	Salli luokat, jotka tulevat BookProofin luomista ja muuttumattomista nimettyjen tyylien ja suoran muotoilun tyylitiedostoista. Niiden määrittelyissä on käytettävä tämän profiilin sallimia CSS-ominaisuuksia. Pelkkä luokan etuliite ei riitä hyväksyntään.
+1175	Varoitus
+1176	Varoitukset
+1177	Kirja on muuttunut tarkistuksen jälkeen; suorita tarkistus uudelleen.
+1178	Validointiongelmaa ei voitu avata: {0}
+1179	Tämä havainto koskee koko kirjaa, eikä sillä ole yhtä sijaintia lähdekoodissa. Tarkasta sen sääntö ja tiedot.
+1180	Validointiongelma on vanhentunut; suorita Validointi ja valitse ajantasainen havainto.
+1181	Validoitu lähdekoodi on muuttunut; suorita Validointi ennen siirtymistä tähän havaintoon.
+1182	Validointitulosta ei ole. Suorita ensin Validointi.
+1183	 · luonnokset jätetty pois
+1184	 · vanhentuneet vahvistetut tulokset merkitty
+1185	Validointiraportti vietiin HTML-muodossa
+1186	Validoinnin JSON-raportti vietiin · {0} · tallennettu projektin versio {1}{2}{3}
+1187	Validoinnin lähde tai tulos muuttui kohdetta valittaessa. Vie raportti uudelleen.
+1188	Validointiraportti vietiin tekstinä
+1189	{0} {1}. Tiedostoja ei kirjoitettu.
+1190	{0} {1}. Tiedostoja ei kirjoitettu; kaikki luonnokset odottavat edelleen.
+1191	{0} Tarkasta valittu koko kirjaa koskeva validointiongelma. Tiedostoja ei kirjoitettu.
+1192	Luonnos muuttui sen virhettä avattaessa. Tallenna tai vie uudelleen nykyisellä lähdekoodilla.
+1193	Vie HTML-validointiraportti
+1194	Vie tekstimuotoinen validointiraportti
+1195	Vie validoinnin tulos JSON-muodossa. Laajuus, versio, sijainnit, vanhentuneisuus ja pois jätetyt luonnokset ilmoitetaan. Vienti ei ota luonnoksia käyttöön eikä tallenna projektia.
+1196	Raportin vienti epäonnistui: {0} Yritä uudelleen, kun olet valmis.
+1197	Vie JSON-validointiraportti
+1198	Valitse validointiraportille JSON-, HTML- tai tekstikohde.
+1199	Raportin polku ei saa olla alkuperäisen, revision, PDF:n eikä projektin lähdetiedoston polku.
+1200	Vakavuus|Sääntö|Sijainti|Viesti|Tiedot

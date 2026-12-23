@@ -1,0 +1,279 @@
+Original	Alkuperäinen
+Revision	Revisio
+Draft	Luonnos
+Comparison	Vertailu
+Changes	Muutokset
+Correction	Korjaus
+Reviewed	Tarkastettu
+Synchronization	Synkronointi
+Code	Koodi
+Design	Taitto
+Split	Jaettu
+Workspace	Työtila
+Panels	Paneelit
+Inspector	Tarkastin
+Recovery versions	Palautusversiot
+Annotations	Merkinnät
+Highlight	Korostus
+Bookmarks	Kirjanmerkit
+Ink	Muste
+OCR	OCR
+Scan	Skannaus
+Source coordinates	Lähdekoordinaatit
+Rules	Säännöt
+Dry run	Koeajo
+Accept	Hyväksy
+Reject	Hylkää
+Soft hyphen	Tavutusvihje
+Contents	Sisällys
+Index	Hakemisto
+Manifest	Manifesti
+Reading order (spine)	Lukemisjärjestys (spine)
+Page list	Sivuluettelo
+Page marker	Sivumerkki
+Page break	Sivunvaihto
+Metadata	Metatiedot
+Resources	Resurssit
+Anchor	Ankkuri
+Footnote	Alaviite
+Endnote	Loppuviite
+Caption	Kuvateksti
+Heading	Otsikko
+Styles	Tyylit
+Theme	Teema
+Proofing	Oikoluku
+Spelling	Oikeinkirjoitus
+Grammar	Kielioppi
+Dictionary	Sanakirja
+Suggestion	Ehdotus
+Validation	Validointi
+Findings	Havainnot
+Problems	Ongelmat
+Citations	Lähdeviittaukset
+Bibliography	Lähdeluettelo
+References	Lähdetiedot
+Locator	Kohta lähteessä
+Citation style	Viittaustyyli
+edition	painos
+Print profile	Tulostusprofiili
+Preflight	Esitarkistus
+Imposition	Asemointi
+Signature 16	Taitearkki 16
+Bleed	Leikkuuvara
+Crop marks	Leikkuumerkit
+Gutter	Sidontavara
+Creep per sheet	Siirtymä arkkia kohti
+Running header	Juokseva otsikko
+Duplex	Kaksipuolinen
+Booklet	Vihkonen
+Hyphenation	Tavutus
+Minimum widow lines	Leskirivejä vähintään
+Minimum orphan lines	Orporivejä vähintään
+PDF outline / bookmarks	PDF-jäsennys / kirjanmerkit
+Transliteration	Translitterointi
+Accessibility	Saavutettavuus
+Image without alternative text	Kuva ilman vaihtoehtoista tekstiä
+Text with too little contrast	Tekstin kontrasti on liian pieni
+Language	Kieli
+Open	Avaa
+Save	Tallenna
+Save as	Tallenna nimellä
+Close	Sulje
+Cancel	Peruuta
+Apply	Käytä
+OK	OK
+Yes	Kyllä
+No	Ei
+Insert	Lisää
+Delete	Poista
+Remove	Poista
+Replace	Korvaa
+Edit	Muokkaa
+Add	Lisää
+Undo	Kumoa
+Redo	Tee uudelleen
+Copy	Kopioi
+Cut	Leikkaa
+Paste	Liitä
+Find	Etsi
+Search	Hae
+Filter	Suodata
+Select	Valitse
+Choose	Valitse
+Show	Näytä
+Hide	Piilota
+Move up	Siirrä ylös
+Move down	Siirrä alas
+Rename	Nimeä uudelleen
+Discard	Hylkää
+Restore	Palauta
+Reset	Palauta oletukset
+Refresh	Päivitä
+Update	Päivitä
+Import	Tuo
+Export	Vie
+Preview	Esikatselu
+Print	Tulosta
+Publish	Julkaise
+Run	Suorita
+Stop	Pysäytä
+Continue	Jatka
+Retry	Yritä uudelleen
+Browse	Selaa
+New	Uusi
+Duplicate	Monista
+Merge	Yhdistä
+Undock	Irrota
+Zoom	Zoomaus
+Settings	Asetukset
+Preferences	Asetukset
+Options	Valinnat
+Default	Oletus
+Custom	Mukautettu
+Automatic	Automaattinen
+None	Ei mitään
+All	Kaikki
+Current	Nykyinen
+Previous	Edellinen
+Next	Seuraava
+First	Ensimmäinen
+Last	Viimeinen
+File	Tiedosto
+Folder	Kansio
+Path	Polku
+Document	Asiakirja
+Book	Kirja
+Project	Projekti
+Edition	Painos
+Chapter	Luku
+Section	Osa
+Page	Sivu
+Paragraph	Kappale
+Sentence	Virke
+Word	Sana
+Character	Merkki
+Line	Rivi
+Column	Sarake
+Row	Rivi
+Cell	Solu
+Table	Taulukko
+List	Luettelo
+Image	Kuva
+Cover	Kansi
+Link	Linkki
+Target	Kohde
+Label	Nimiö
+Note	Viite
+Marker	Merkki
+Selection	Valinta
+Caret	Kohdistin
+Range	Alue
+Block	Lohko
+Element	Elementti
+Attribute	Määrite
+Property	Ominaisuus
+Value	Arvo
+Class	Luokka
+Tag	Tagi
+Selector	Valitsin
+Style sheet	Tyylitiedosto
+Source	Lähde
+Text	Teksti
+Font	Fontti
+Size	Koko
+Spacing	Välistys
+Margin	Marginaali
+Indent	Sisennys
+Alignment	Tasaus
+Colour	Väri
+Border	Reunaviiva
+Layout	Asettelu
+Panel	Paneeli
+Tab	Välilehti
+Window	Ikkuna
+Dialog	Valintaikkuna
+Ribbon	Valintanauha
+Toolbar	Työkalurivi
+Status bar	Tilarivi
+Button	Painike
+Field	Kenttä
+Shortcut	Pikanäppäin
+Command	Komento
+View	Näkymä
+Theme	Teema
+Light	Vaalea
+Dark	Tumma
+High contrast	Suuri kontrasti
+Error	Virhe
+Warning	Varoitus
+Message	Viesti
+Valid	Kelvollinen
+Invalid	Virheellinen
+Unsaved	Tallentamaton
+Saved	Tallennettu
+Applied	Otettu käyttöön
+Pending	Odottaa
+Missing	Puuttuu
+Empty	Tyhjä
+Unknown	Tuntematon
+Available	Käytettävissä
+Unavailable	Ei käytettävissä
+Read only	Vain luku
+Printer	Tulostin
+Paper	Paperi
+Sheet	Arkki
+Header	Ylätunniste
+Footer	Alatunniste
+Outline	Jäsennys
+Profile	Profiili
+Reader	Lukija
+Editor	Editori
+Author	Tekijä
+Title	Nimi
+Publisher	Kustantaja
+Year	Vuosi
+Language	Kieli
+Library	Kirjasto
+Collection	Kokoelma
+Record	Tietue
+Item	Kohde
+Identifier	Tunniste
+API key	API-avain
+Account	Tili
+Password	Salasana
+Rule	Sääntö
+Pattern	Malli
+Regular expression	Säännöllinen lauseke
+Match	Osuma
+Replacement	Korvaus
+History	Historia
+Version	Versio
+Backup	Varmuuskopio
+Report	Raportti
+Result	Tulos
+Quotation marks	Lainausmerkit
+Dash	Ajatusviiva
+Superscript	Yläindeksi
+Subscript	Alaindeksi
+Bold	Lihavointi
+Italic	Kursivointi
+Underline	Alleviivaus
+! Commands	Imperative, second person singular: Tallenna, Avaa, Vie. The reader is addressed only through the imperative; use the passive or the zero person elsewhere, never teititellä
+! Quotation marks	”…” on both sides, also where English has '…'. Range dash –, ellipsis …, space before % (30 %)
+! Number and noun	Noun in the partitive plural, colon, number: Luonnoksia: {0}. Inside a sentence in parentheses: Hyväksytyt muutokset ({0})
+! Names in arguments	Never add an ending to an argument. Put a noun before it and inflect that: tiedostoon {1}, tyylistä {0}
+! Abbreviations	A colon joins endings: EPUB:n, EPUB:ssä, PDF:ää, HTML:n, CSS:n. Prefer compounds: EPUB-kirja, PDF-tiedosto, CSS-sääntö, EPUB 3 -kirja
+! ID	Tunnus (XML ID = XML-tunnus); identifier = tunniste; tag = tagi
+! Original, Revision	Nouns in lower case inside sentences: alkuperäinen (alkuperäistä ei muuteta), revisio (revision, revisiota)
+! Apply	Button: Käytä. In sentences: ottaa käyttöön; unapplied draft = luonnos, jota ei ole otettu käyttöön, short: käyttöön ottamaton luonnos. Committed = vahvistettu
+! Undo	Button: Kumoa. “as one step that Undo reverses” = yhtenä toimintona, jonka voi kumota
+! Draft, change: Reject / Discard	Hylkää for both
+! Views	Koodi-, Taitto- ja Jaettu-näkymä; Koodissa, Taitossa; Vertailu
+! Source	A book, file or cited work: lähde. HTML text: lähdekoodi
+! Spine	In sentences: lukemisjärjestys. Only in the technical caption: Lukemisjärjestys (spine)
+! Notes	Footnotes and endnotes: viitteet, the mark in the text: viittaus. A reader's own note: muistiinpano
+! Caption	Of an image: kuvateksti. Of a table: taulukkoteksti
+! Edition	Printing of a cited work: painos
+! Stage of a plan	Vaihe; stale = vanhentunut; scope = laajuus; gallery = valikoima; book design = kirjan ulkoasu
+! Float, Redock, Pin	Irrota, Telakoi takaisin, Kiinnitä
+! Nonbreaking space	Sitova välilyönti

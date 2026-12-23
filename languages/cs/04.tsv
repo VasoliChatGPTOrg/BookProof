@@ -1,0 +1,300 @@
+901	{0} je jediný dokument v pořadí čtení.
+902	Dokument balíčku neobsahuje prvek {0}.
+903	Navigační dokument se změnil dříve, než byl seznam stránek použit; otevřete seznam stránek znovu.
+904	Navigace page-list neobsahuje uspořádaný seznam, který by šlo upravit.
+905	Navigační dokument se změnil dříve, než byl obsah použit. Otevřete Obsah znovu.
+906	Tento EPUB nemá navigační dokument EPUB 3, který by šlo upravit.
+907	Zadejte identifikátor; EPUB jej vyžaduje.
+908	Zadejte název; EPUB jej vyžaduje.
+909	„{0}“ není platné ID XML.
+910	ID {0} používá více než jedna položka.
+911	Položku {0} nelze použít: {1}
+912	„{0}“ není typ média.
+913	Navigačním dokumentem může být jen položka XHTML.
+914	Navigačním dokumentem může být jen jedna položka.
+915	{0} nemá jedinou hodnotu, kterou by šlo upravit; zůstává beze změny.
+916	Pole {0} nesmí být prázdné; BookProof stávající metadata zachovává a neodebírá je.
+917	{0} obsahuje znaky, které v XML nelze zapsat.
+918	Nahradit lze jen obrázky PNG, JPEG, GIF a WebP a písma TrueType, OpenType, WOFF a WOFF2; {0} je {1}.
+919	Soubor {0} neobsahuje prvek s ID „{1}“.
+920	Soubor {0} v knize není.
+921	Tento soubor není uveden v manifestu.
+922	Položka pořadí čtení {0} není čitelný dokument XHTML.
+923	Pořadí čtení uvádí položku „{0}“, která není v manifestu.
+924	Pořadí čtení uvádí položku {0} vícekrát.
+925	Aktivní validační profil nedovoluje metadata {0}.
+926	Balíček se změnil dříve, než byla úprava manifestu použita; otevřete manifest znovu.
+927	Metadata balíčku se změnila dříve, než byla úprava použita. Otevřete Metadata znovu.
+928	Dokument balíčku neobsahuje prvek metadata.
+929	Náhrada nesmí překročit limit prostředku 64 MiB.
+930	Náhrada je {0}, ale {1} je {2}. Zvolte soubor ve stejném formátu, aby odkazy a položka manifestu zůstaly správné.
+931	Náhrada má stejné bajty jako {0}; nic se nezměnilo.
+932	Jako náhradu zvolte obrázek PNG, JPEG, GIF nebo WebP či písmo TrueType, OpenType, WOFF nebo WOFF2.
+933	Revize se změnila dříve, než byl soubor {0} nahrazen. Zvolte náhradu znovu.
+934	Přidat položku
+935	Přidat stránku
+936	Použít
+937	Použít manifest
+938	Použít metadata
+939	Použít seznam stránek
+940	Použít obsah
+941	Obsah byl i s odkazy přesunut do dokumentu {0}. Příkaz Zpět jej vrátí.
+942	Zvolený obrázek získá vlastnost obálky EPUB; jeho další použití v textu ani jeho bajty se nezmění.
+943	Obrázek obálky
+944	Kniha neuvádí žádný obrázek obálky.
+945	Metadata knihy
+946	Sestavit ze značek stránek
+947	Popisek
+948	Položka {0}: {1}
+949	Cíl
+950	(bez popisku)
+951	{0}, úroveň {1}, {2}. {3}
+952	{0} · v pořadí čtení před předchozí položkou
+953	{0}
+954	{0} · pořadí čtení {1}
+955	Aktuální obálka: {0}
+956	Název
+957	Obsah dokumentu {0} byl připojen na konec dokumentu {1} a všechny odkazy na něj byly upraveny. Příkaz Zpět je opět oddělí.
+958	Upravit obsah
+959	Název souboru
+960	Použijte písmena, číslice, spojovníky, podtržítka a tečky. Přejmenovaný soubor zůstane ve své složce, zachová si příponu a všechny odkazy na něj se aktualizují v témže kroku.
+961	Importovat soubor obrázku…
+962	Zvětšit odsazení
+963	Upravte ID, typy médií a vlastnosti. Změněné ID se nahradí i v pořadí čtení a v dalších odkazech balíčku; chcete-li změnit href, přejmenujte prostředek.
+964	ID
+965	Typ média
+966	Vlastnosti
+967	Položky: {0}; s problémy: {1}.
+968	Sloučit vybraný dokument s následujícím
+969	Sloučit s dalším dokumentem
+970	Autor
+971	Změněné hodnoty se do balíčku zapíší jako jeden krok, který lze vrátit příkazem Zpět. Všechny ostatní prvky metadat, atributy a upřesnění zůstanou zachovány a nic se neodebere.
+972	Identifikátor
+973	Ponecháno beze změny: {0}
+974	Jazyk (BCP 47)
+975	Název
+976	Přesunout do dalšího dokumentu
+977	Přesunout do předchozího dokumentu
+978	Přesunout dolů
+979	Přesunout nahoru
+980	Přesunout vybrané bloky do dalšího dokumentu
+981	Přesunout vybrané bloky do předchozího dokumentu
+982	Ostatní metadata
+983	Zmenšit odsazení
+984	Každý řádek uvádí jednu tištěnou stránku a v pořadí čtení odkazuje na její značku. Obsah ani pořadí čtení se nemění.
+985	Označení stránky
+986	Stránky: {0}; s problémy: {1}.
+987	Odkaz na značku stránky
+988	Odebrat
+989	Odebrat
+990	Obálka knihy
+991	Vytvořit obsah
+992	Manifest
+993	Seznam stránek
+994	Rozdělit před tímto blokem
+995	Rozdělit dokument {0} před zvoleným blokem do nového dokumentu
+996	Bloky dokumentu
+997	nefunkční odkazy: {0}
+998	Koncept dokumentu {0} obsahuje chybu. Zobrazen je jeho poslední platný text.
+999	Koncept balíčku nelze přečíst, proto je zobrazena použitá struktura: {0}
+1000	jazyk {0}
+1001	{0} v dokumentu {1}
+1002	Odkazy souboru
+1003	Další problém
+1004	Zvolte dokument, jehož bloky chcete vidět.
+1005	Kniha nemá obsah.
+1006	Žádný odkaz nespojuje tento soubor s jiným.
+1007	mimo lineární pořadí čtení
+1008	Otevřeno: {0}.
+1009	Přehled struktury
+1010	Obsah
+1011	Upravit manifest
+1012	Revize nemá žádné uzly struktury.
+1013	Přejít
+1014	Soubory (manifest)
+1015	{0} – problém: {1}
+1016	Pořadí čtení (spine)
+1017	{0}. {1}
+1018	Položky obsahu: {0}; dokumenty v pořadí čtení: {1}; soubory: {2}; problémy: {3}.
+1019	Struktura
+1020	{0} se od načtení změnilo, proto nebylo nic otevřeno.
+1021	Čte se struktura knihy…
+1022	název „{0}“
+1023	Používá jej {0} ({1})
+1024	Používá {0} ({1})
+1025	Obsah
+1026	Každá položka odkazuje na dokument v pořadí čtení nebo na některý z jeho nadpisů. Položka smí být nejvýše o jednu úroveň hlouběji než položka před ní a položky, které v pořadí čtení předcházejí předchozí položce, jsou označeny. Přepíše se jen seznam toc, a to jako jeden krok, který lze vrátit příkazem Zpět.
+1027	Zahrnout nadpisy
+1028	Položky se tvoří z nadpisů podle pořadí čtení a otevřou se ke kontrole v editoru obsahu. Popisky stávajících položek a platné ručně zadané položky zůstanou; dokud změny nepoužijete, nic se nezapíše.
+1029	Nadpisy 1 až {0}
+1030	Použít jako obálku
+1031	›
+1032	Další prvky: {0}
+1033	Vybrat {0}
+1034	Než začnete upravovat obsah, použijte nebo zahoďte koncept navigačního dokumentu.
+1035	Obálka nastavena: {0}.
+1036	Revize se při volbě obálky změnila; zvolte obálku znovu.
+1037	Obálku se nepodařilo změnit.
+1038	Manifest aktualizován. Změněné položky: {0}.
+1039	Manifest se nepodařilo změnit.
+1040	Manifest se nezměnil.
+1041	Metadata
+1042	Metadata byla změněna. Příkaz Zpět změnu vrátí, příkaz Uložit ji zachová v projektu.
+1043	Metadata se nepodařilo změnit: {0}
+1044	Metadata se nezměnila.
+1045	Chcete-li upravit obsah, otevřete revizi EPUB s navigačním dokumentem.
+1046	Seznam stránek použit. Stránky: {0}.
+1047	Seznam stránek se nepodařilo změnit.
+1048	Seznam stránek se nezměnil.
+1049	Obsah knihy byl změněn. Příkaz Zpět změnu vrátí, příkaz Uložit ji zachová v projektu.
+1050	Obsah knihy se nepodařilo změnit: {0}
+1051	Obsah knihy se nezměnil.
+1052	{0} Přeskočené nadpisy bez ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nPoužité bajty: {5:N0}\n\n{6}
+1054	Nahradit lze jen obrázky PNG, JPEG, GIF a WebP a písma TrueType, OpenType, WOFF a WOFF2.
+1055	Prostředky originálu jsou jen pro čtení.
+1056	Nahradit {0}
+1057	Nahrazení zachová tuto cestu, odkazy na ni i položku manifestu; příkaz Zpět obnoví předchozí bajty.
+1058	Prostředek se nepodařilo nahradit: {0}
+1059	{0} · {1} · metadata prostředku v inspektoru
+1060	Prostředek {0} byl nahrazen, velikost v bajtech: {1:N0}; jeho cesta, odkazy a položka manifestu se nezměnily. Příkaz Zpět obnoví předchozí bajty.
+1061	V panelu Kniha vyberte obrázek nebo písmo revize, které chcete nahradit.
+1062	Přidat dokument
+1063	Najít odkazy
+1064	Posunout v pořadí čtení dopředu
+1065	Posunout v pořadí čtení dozadu
+1066	Odebrat soubor
+1067	Přejmenovat soubor
+1068	Dokument {0} byl přidán. Příkaz Zpět jej opět odebere.
+1069	Dokument {0} byl v pořadí čtení přesunut. Příkaz Zpět jej vrátí.
+1070	Operace se souborem nebyla použita: {0}
+1071	Soubor {0} byl odebrán i s položkou manifestu. Příkaz Zpět jej obnoví.
+1072	Soubor {0} byl přejmenován na {1} včetně všech odkazů na něj. Příkaz Zpět obnoví starý název.
+1073	Nový dokument
+1074	Rozdělit dokument {0} v místě kurzoru do nového dokumentu
+1075	Dokument {0} byl rozdělen; zbytek pokračuje v dokumentu {1}, který v pořadí čtení následuje, a odkazy na přesunutá ID vedou tam.
+1076	Při pojmenovávání nového dokumentu se změnil zdroj nebo kurzor; nic nebylo rozděleno.
+1077	Nahradit vybraný obrázek nebo písmo
+1078	Chcete-li upravit metadata balíčku, otevřete revizi EPUB.
+1079	Než začnete upravovat metadata, použijte nebo zahoďte koncept dokumentu balíčku.
+1080	Upravit metadata knihy
+1081	Přidat dokument za vybraný
+1082	Přejmenovat vybraný soubor
+1083	Odebrat vybraný soubor
+1084	Posunout vybraný dokument dopředu
+1085	Posunout vybraný dokument dozadu
+1086	Chcete-li soubory přidávat, přejmenovávat, odebírat nebo řadit, otevřete revizi EPUB.
+1087	Nejprve vyberte soubor revize v panelu Kniha.
+1088	Konec oddílu
+1089	Najít odkazy na vybraný soubor
+1090	Nálezy uvádějí, co chybí a kde; žádný popis se nevymýšlí. Kontrast se kontroluje u barev, které kniha uvádí; text bez barvy se považuje za černý, stránka za bílou. Text na obrázcích a v průhledných barvách zkontrolujte okem.
+1091	Kontrola přístupnosti. Chyby: {0}, upozornění: {1}.
+1092	Opakovaný nadpis na téže úrovni
+1093	Prázdný nadpis
+1094	{0} · {1} · {2} · {3}
+1095	Obrázek bez alternativního textu
+1096	Odkaz bez textu
+1097	Text s příliš nízkým kontrastem
+1098	Balíček neuvádí jazyk knihy
+1099	Dokument neuvádí jazyk
+1100	Nadpis přeskakuje úroveň
+1101	SVG bez názvu nebo popisku
+1102	Tabulka bez buněk záhlaví
+1103	Všechny kategorie
+1104	Všechny závažnosti
+1105	Povolit atributy vložených stylů
+1106	Povolit ověřené vygenerované třídy stylů
+1107	Atributy
+1108	Třídy
+1109	Vlastnosti CSS
+1110	Prvky
+1111	Metadata
+1112	Vlastnosti metadat
+1113	Použít profil
+1114	Blokovat export, dokud validace hlásí chyby
+1115	Použitá revize
+1116	Použitá revize + sémantická kontrola originálu
+1117	Podrobnosti
+1118	Analýza konceptu se nezdařila. {0}
+1119	Náhled konceptu · Změny: {0} · Chyby: {1} · Upozornění: {2}
+1120	Náhled konceptu · Chyby: {0} · Upozornění: {1}
+1121	Chyba
+1122	Chyby
+1123	Filtrovat problémy validace podle kategorie
+1124	Filtrovat problémy validace podle závažnosti
+1125	Aktuální
+1126	Zastaralé
+1127	Kategorie
+1128	Závažnost
+1129	Stav
+1130	 · Interní kontroly BookProof · EPUBCheck nespuštěn
+1131	V XHTML knihy nejsou žádné nálezy přístupnosti.
+1132	Žádná revize nebyla validována.
+1133	Žádná revize nebyla validována
+1134	Chcete-li spustit validaci, otevřete revizi.
+1135	Otevřít zdroj vybraného problému
+1136	Otevřít zdroj
+1137	„{0}“ v poli {1} obsahuje prázdné znaky; na každý řádek zapište jeden název.
+1138	Revize dosud nebyla validována.
+1139	Kontrola přístupnosti
+1140	Hledat problémy
+1141	Filtruje tabulku podle textu nálezu, pravidla, závažnosti, kategorie, stavu nebo místa ve zdroji.
+1142	Doporučení
+1143	Doporučení
+1144	{0}. Aktivací spustíte validaci použitého obsahu a otevřete Validaci. Čekající koncepty zůstanou zachovány a do této kontroly se nezahrnují.
+1145	{0} · nález pro celou knihu
+1146	{0} · Verze projektu {1} · Chyby: {2} · Upozornění: {3}
+1147	Chyby: {0} · Upozornění: {1}
+1148	Koncepty nevalidovány · poslední kontrola použitého obsahu: {0}
+1149	Koncepty nevalidovány
+1150	Validace se nezdařila
+1151	Validace se nezdařila · výsledky nejsou k dispozici · {0}
+1152	Validace se nezdařila · výsledky nejsou k dispozici
+1153	CSS
+1154	Odkazy a ID
+1155	Značkování
+1156	Poznámky
+1157	Kontrola originálu
+1158	Ostatní
+1159	Balíček
+1160	Stránky
+1161	 · Koncepty nevalidovány (čekající: {0}, neplatné: {1})
+1162	Validace: žádná revize
+1163	Validace čeká
+1164	 · Koncepty nevalidovány (čekající: {0})
+1165	Chyby: {0} · Upozornění: {1} · Doporučení: {2}
+1166	Problémy validace
+1167	Chyby, upozornění a doporučení z použitého obsahu. Klávesou Enter nebo dvojitým kliknutím otevřete kontrolovaný zdroj. Čekající koncepty zůstanou zachovány.
+1168	Validační profil
+1169	Validace a Export kontrolují revizi podle tohoto profilu. Použitá změna se zaznamená v tomto projektu a uloží se s ním; na každý řádek jeden název.
+1170	Pravidlo: {0}
+1171	Validace je zastaralá
+1172	 · Zastaralé výsledky; spusťte validaci
+1173	Zastaralé výsledky · spusťte validaci
+1174	Povolí třídy z nezměněných šablon stylů, které BookProof vygeneroval pro pojmenované styly a přímé formátování. Jejich deklarace smějí používat jen vlastnosti CSS povolené tímto profilem. Samotná předpona třídy k povolení nestačí.
+1175	Upozornění
+1176	Upozornění
+1177	Kniha se po kontrole změnila; spusťte ji znovu.
+1178	Problém validace se nepodařilo otevřít: {0}
+1179	Tento nález se týká celé knihy a nemá jediné místo ve zdroji. Prohlédněte si jeho pravidlo a podrobnosti.
+1180	Problém validace je zastaralý; spusťte validaci a vyberte aktuální nález.
+1181	Validovaný zdroj se změnil; než na tento nález přejdete, spusťte validaci.
+1182	Není k dispozici žádný snímek validace. Nejprve spusťte validaci.
+1183	 · koncepty vynechány
+1184	 · zastaralé výsledky použitého obsahu označeny
+1185	Protokol o validaci exportován jako HTML
+1186	Protokol o validaci JSON exportován · {0} · zachycená verze projektu {1}{2}{3}
+1187	Při volbě cíle se změnil validovaný zdroj nebo výsledek. Exportujte protokol znovu.
+1188	Protokol o validaci exportován jako text
+1189	{0} {1}. Žádné soubory nebyly zapsány.
+1190	{0} {1}. Žádné soubory nebyly zapsány; všechny koncepty nadále čekají.
+1191	{0} Zkontrolujte vybraný problém validace celé knihy. Žádné soubory nebyly zapsány.
+1192	Při otevírání chyby se koncept změnil. Zopakujte uložení nebo export s aktuálním zdrojem.
+1193	Exportovat protokol o validaci HTML
+1194	Exportovat textový protokol o validaci
+1195	Exportuje zachycený snímek validace jako JSON; rozsah, verze, umístění, zastaralost a vynechané koncepty jsou v něm výslovně uvedeny. Koncepty se tím nepoužijí a projekt se neuloží.
+1196	Export protokolu se nezdařil: {0} Až budete moci, zkuste to znovu.
+1197	Exportovat protokol o validaci JSON
+1198	Zvolte pro protokol o validaci cílový soubor JSON, HTML nebo textový.
+1199	Protokol musí mít jinou cestu než originál, revize, PDF nebo vstupní soubor projektu.
+1200	Závažnost|Pravidlo|Umístění|Zpráva|Podrobnosti

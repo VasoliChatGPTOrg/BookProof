@@ -1,0 +1,300 @@
+2401	Svázat s následujícím
+2402	Výška řádku tisku
+2403	Vodítka okrajů
+2404	Okraje
+2405	Označit odkazy PDF
+2406	Vlastní metadata
+2407	Stránka s metadaty
+2408	Další tištěná stránka
+2409	Normalizovat text knihy
+2410	Orientace
+2411	Pravidla konců stránek
+2412	Číslování stránek
+2413	Posuny stránek
+2414	Rozsah stránek
+2415	Rozšířený vzhled stránky
+2416	Formát papíru
+2417	Nastavení odstavců tisku
+2418	Formát PDF
+2419	Možnosti PDF
+2420	Kontrola před tiskem
+2421	Předchozí tištěná stránka
+2422	Kalibrace tiskárny
+2423	Tiskový profil
+2424	Duplikovat tiskový profil
+2425	Exportovat tiskový profil
+2426	Nový tiskový profil
+2427	Uložit tiskový profil
+2428	Normalizace interpunkce
+2429	Resetovat možnosti převodu
+2430	Šablony záhlaví a zápatí
+2431	Konce kapitol a oddílů
+2432	Orientace archu
+2433	Nastavení archu
+2434	Formát archu
+2435	Zachovat styly zdroje
+2436	Mezera za odstavcem v tisku
+2437	Mezera před odstavcem v tisku
+2438	Rozpoznání obsahu
+2439	Umístění obsahu
+2440	Transliterace
+2441	Spojit řádky
+2442	Protilehlé stránky
+2443	Logické stránky
+2444	Více stránek
+2445	Náhled archu
+2446	Jedna stránka
+2447	Kontrola osamocených řádků
+2448	Po: Revize
+2449	Před: {0}
+2450	Odlišné stránky: {0} z {1}
+2451	Není v tomto tisku
+2452	žádná stránka se neliší
+2453	zobrazené stránky se liší
+2454	zobrazené stránky jsou stejné
+2455	{0}, liší se
+2456	Vložená obálka · {0}
+2457	Náhled náhradní obálky
+2458	{0} × {1} px, {2}
+2459	Přidat pravidlo
+2460	Hrana
+2461	Porovnat změny
+2462	Obsah
+2463	Obálka
+2464	CSS
+2465	Odebrat dělení
+2466	Kapitoly
+2467	Nadpisy
+2468	Odsazení
+2469	Písmo
+2470	Možnosti písma
+2471	Velikost
+2472	Zápatí
+2473	Záhlaví
+2474	Heuristika
+2475	Povolit
+2476	HTML
+2477	Dělení slov
+2478	Inspektor
+2479	Svázat s dalším
+2480	Výška řádku
+2481	Metadata
+2482	Konce
+2483	Posuny
+2484	Velikost
+2485	Interpunkce
+2486	Šablony
+2487	Oddíly
+2488	Orientace
+2489	Styly zdroje
+2490	Text
+2491	Rozpoznání
+2492	Umístění
+2493	Transliterovat
+2494	Spojit
+2495	Kniha · úsporné
+2496	Kniha · velkorysé
+2497	Bez okrajů
+2498	Dole
+2499	Klasické devítiny
+2500	Vlastní
+2501	Vlastní okraje…
+2502	Největší šířka vlastních okrajů je {0:0.###} {1}. Chcete-li upravit jednotlivé okraje, zvolte jinou předvolbu.
+2503	Nahoře {0:0.###} · vpravo {1:0.###} · dole {2:0.###} · vlevo {3:0.###} {4}
+2504	{0:0.###} {1} na každé straně
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Nahoře {0}/{4} · vně {1}/{4} · dole {2}/{4} · uvnitř {3}/{4} stránky
+2507	Nahoře {0:0.###} · vně {1:0.###} · dole {2:0.###} · uvnitř {3:0.###} {4}
+2508	Uvnitř
+2509	Vlevo
+2510	{0} · {1}
+2511	{0} mm
+2512	Zrcadlit na protilehlých stránkách
+2513	Zrcadlová kniha
+2514	Střední
+2515	Úzké
+2516	Normální
+2517	Nahoře / vpravo nebo vně / dole / vlevo nebo uvnitř. Pojmenované zvyklosti, nikoli normy papíru: prvních šest pochází z galerie okrajů aplikace Word.
+2518	Office 2003
+2519	Vně
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} stránky
+2521	Předvolby okrajů
+2522	Vpravo
+2523	Závěrečná práce · vázaná
+2524	Nahoře
+2525	Široké
+2526	Zrcadlové
+2527	Exportováno do {1}: stránky {0}.
+2528	Exportováno do {1}: archy {0}.
+2529	PDF nebylo zapsáno: {0}
+2530	Blokuje výstup: {0}
+2531	Bloky knihy změněné pro tisk: {0} (text {1}, struktura {2}, styl {3}).
+2532	Tomuto tisku nic nebrání.
+2533	Nálezy kontroly před tiskem
+2534	Co obsahuje tisk této revize s aktuálním profilem a co nebylo možné vytisknout tak, jak to uvádí kniha a profil. Nic se nemění.
+2535	Zahrnout do diagnostiky text knihy
+2536	Poznámka: {0}
+2537	Exportovat PDF zapíše stránky knihy.
+2538	Exportovat PDF zapíše strany archů s vyřazenými stránkami.
+2539	Zapsané stránky: {0} ({1} z {2}).
+2540	Uložit diagnostiku…
+2541	Uložit protokol…
+2542	Zapsané archy: {0} ({1} z {2}).
+2543	Profil {0}: stránky: {1}, archy: {2}, strany archů: {3}.
+2544	Kontrola před tiskem
+2545	Upozornění: {0}
+2546	Skutečná velikost předpokládá, že displej správně hlásí svou hustotu.
+2547	rub
+2548	Nálezy v rozložení: {0}.
+2549	Skládané archy potřebují obě strany, ale profil tiskne jen jednu.
+2550	líc
+2551	Tisk nemá žádné stránky.
+2552	Okraje tiskárny nenechávají na archu žádnou tisknutelnou oblast.
+2553	Okraje tiskárny, posuny tiskárny a ořezové značky nenechávají na tomto archu místo pro stránky. Zvolte větší arch nebo menší okraje.
+2554	Okraje nenechávají žádné místo pro text.
+2555	Posuny tiskárny přesouvají stránky a jejich spadávku do okraje tiskárny na archu: s posuny potřebují stránky {0} × {1} mm, ale tisknutelná oblast měří {2} × {3} mm. Zmenšete posuny nebo okraje tiskárny, nebo nastavte přizpůsobení stránek archu; při skutečné velikosti se nic nezmenšuje.
+2556	Stránka {0} z {1}
+2557	Stránka se spadávkou přesahuje tisknutelnou oblast archu.
+2558	Na arch se tyto stránky ve své velikosti nevejdou: stránky jedné strany potřebují se spadávkou {0} × {1} mm, ale tisknutelná oblast archu měří {2} × {3} mm. Zvolte větší arch, méně stránek na stranu, menší okraje tiskárny nebo menší spadávku, nebo nastavte přizpůsobení stránek archu; při skutečné velikosti se nic nezmenšuje.
+2559	Připravuje se náhled tisku…
+2560	{0} %
+2561	Strany archů nelze zobrazit: stránky jedné strany potřebují se spadávkou {0} × {1} mm, ale na arch se tiskne {2} × {3} mm.
+2562	Arch {0} z {1}, {2}
+2563	Složku o zadaném počtu stránek ({0}) nelze sestavit z celých skládaných archů po čtyřech stránkách. Zvolte násobek čtyř.
+2564	Pokud se stránky tisknou na papír své vlastní velikosti, zasahuje text do okraje, kam tiskárna nemůže tisknout. Zvolte širší okraje nebo větší arch.
+2565	Posun lichých/sudých stránek přesouvá oblast textu za okraj stránky.
+2566	Stránky tisku
+2567	Částečný náhled · Připravuje se celá kniha…
+2568	{0}, není ve výstupu
+2569	aktualizuje se…
+2570	výstup: stránky {0}
+2571	výstup: archy {0}
+2572	výstup: tato stránka
+2573	výstup: tento arch
+2574	Profil knihy
+2575	Importovat metadata ze souboru OPF…
+2576	Metadata tisku importována ze souboru {0}: {1}.
+2577	Tisk nemůže použít hodnotu: {0}.
+2578	Zarovnání
+2579	Doplnit chybějící alt z metadat obrázku
+2580	Posun rubu vodorovně
+2581	Kalibrace tiskárny pro rub: vytiskněte zkušební arch, změřte, o kolik je rub posunut proti líci, a zadejte opačnou vzdálenost. Kladné hodnoty posouvají doprava a dolů při pohledu na tištěný rub.
+2582	Posun rubu svisle
+2583	Hrana vazby
+2584	Vložit mezi odstavce prázdný řádek
+2585	Výška prázdného řádku
+2586	Odebrat nadbytečné prázdné odstavce
+2587	Spadávka
+2588	Vložit konce stránek před (XPath)
+2589	Procházet…
+2590	Zvolte soubor pro nastavení {0}
+2591	Oddělovač kapitol
+2592	Rozpoznat kapitoly (XPath)
+2593	Mezera mezi sloupci
+2594	Sloupce
+2595	V tisku: prázdný řádek {0} em mezi odstavci
+2596	V tisku: vlastní výška řádku knihy, {0} × velikost písma
+2597	V tisku: řádky ve vzdálenosti přesně {0} pt
+2598	V tisku: výška řádku {0} × velikost písma, zvýšená na minimum
+2599	V tisku: žádná mezera mezi odstavci
+2600	V tisku: výška řádku {0} × velikost písma
+2601	Zkrácené deklarace knihy, které si ponechají barvu, protože je tisk nerozkládá: {0}
+2602	Výšky řádku v knize neporovnané s minimem, protože nejsou relativní k velikosti písma: {0}
+2603	Výšky řádku ve vlastních pravidlech a stylech knihy zvýšené na minimum: {0}; v knize zůstávají
+2604	V tisku: mezera před každým odstavcem a za ním
+2605	Atributy style knihy, které tisk vynechává: {0}; v knize zůstávají
+2606	V tisku se nepoužije, dokud je zapnuto nastavení {0}
+2607	Kopie
+2608	Zachovat poměr stran obálky
+2609	Vejde náhradní obrázek do oblasti textu se zachovanými proporcemi; je-li vypnuto, obrázek oblast vyplní. Vlastní stránka s obálkou se tiskne podle stylů knihy.
+2610	Náhradní obrázek obálky
+2611	Soubor PNG, JPEG, GIF nebo WebP v tomto počítači, který se použije jen v tisku: profil si pamatuje jeho cestu a obrázek se nekopíruje ani do projektu, ani do souboru EPUB. Vlastní obálku knihy změníte příkazem Obálka knihy v pracovním prostoru Publikování.
+2612	Obálka
+2613	Posun na arch
+2614	Ořezové a skládací značky
+2615	Označit odkazy v náhledu
+2616	Ponechat mezilehlé fáze převodu
+2617	Nekomprimované PDF
+2618	Opravit spojovníky OCR na konci řádků
+2619	Spojí slova rozdělená spojovníkem na konci řádku.
+2620	Rozpoznat neformátované nadpisy
+2621	Použít okraje @page z dokumentu
+2622	Přednost mají vlastní okraje @page knihy; okraje profilu jsou záložní.
+2623	Oboustranně
+2624	Vložit všechna použitá písma
+2625	Vložit zadanou rodinu písem
+2626	Vložení závisí na licenci písma.
+2627	Kódování znaků zdroje
+2628	Použije se při importu zdroje; text otevřeného souboru EPUB se už znovu nedekóduje.
+2629	Nahradit odsazení entitami pomocí CSS
+2630	Přesná výška řádku (0 = automaticky)
+2631	Rozepsat zkrácené zápisy CSS v mezivýstupu
+2632	Další CSS (jen tisk)
+2633	Platí jen pro tištěný výstup; šablony stylů knihy se nemění.
+2634	Odebrat opakované falešné okraje
+2635	Výchozí obecná rodina
+2636	Filtrovat barvy
+2637	Filtrovat plovoucí prvky
+2638	Filtrovat deklarace písem
+2639	Filtrovat okraje
+2640	Filtrovat vnitřní okraje
+2641	Písmo textu
+2642	Ligatury při sazbě písma
+2643	Předvolba zápatí
+2644	Vzdálenost zápatí
+2645	Šablona zápatí
+2646	Číslování poznámek pod čarou
+2647	Poznámky pod čarou
+2648	Nadpis poznámek
+2649	Posun líce vodorovně
+2650	Kalibrace tiskárny: posune líc každého archu při tisku a vyrovná tak místo, kam jej tiskárna umísťuje. Kladné hodnoty posouvají doprava a dolů.
+2651	Posun líce svisle
+2652	Úvodní stránky římsky
+2653	Stránek vedle sebe
+2654	Používá vyřazení Mřížka stránek: kolik stránek stojí vedle sebe na každé straně archu.
+2655	Stránek pod sebou
+2656	Používá vyřazení Mřížka stránek: kolik řad stránek stojí na každé straně archu.
+2657	Hřbetní okraj pro vazbu
+2658	Umístění hřbetního okraje
+2659	Volba Nahoře přidá hřbetní okraj k hornímu okraji každé stránky, pro knihu nebo blok vázaný u horní hrany.
+2660	Netisknutelný okraj tiskárny
+2661	Předvolba záhlaví
+2662	Vzdálenost záhlaví
+2663	Šablona záhlaví
+2664	Povolit heuristické zpracování
+2665	Dělení slov podle jazyka
+2666	Vyřazení stránek
+2667	Odsazení prvního řádku
+2668	Nadpis rejstříku
+2669	Nadpis tištěného rejstříku, který v knize nemá vlastní oddíl a stojí za posledním dokumentem. Rejstřík v oddílu knihy si ponechá nadpis tohoto oddílu. Není-li nadpis nastaven, použije se slovo pro rejstřík v jazyce výstupu. Prázdné pole nevytiskne žádný nadpis.
+2670	{0} z CSS knihy
+2671	výchozí {0}
+2672	{0} z výstupního zařízení
+2673	Profil vstupního zařízení
+2674	Jak se vykládají jednotky zdroje závislé na zařízení.
+2675	Rozpoznat vzory kurzívy
+2676	Zachovat ligatury Unicode
+2677	Svázat nadpisy s dalším odstavcem
+2678	Svázat řádky odstavců
+2679	Řádkování
+2680	Linearizovat tabulky pro rozvržení
+2681	Datové tabulky se bez výslovné volby nikdy nezplošťují.
+2682	Dělit dlouhá slova
+2683	Předvolba okrajů
+2684	Předvolby jsou zvyklosti, nikoli normy papíru. Úpravou některého okraje se okraje změní na vlastní. Hřbetní okraj se přičítá k vnitřnímu okraji, nebo k hornímu, určuje-li to jeho umístění.
+2685	Vlastní autor
+2686	Prázdné pole převezme metadata knihy.
+2687	Vlastní řazení autora
+2688	Prázdné pole převezme metadata knihy.
+2689	Vlastní popis
+2690	Prázdné pole převezme metadata knihy.
+2691	Vlastní ISBN
+2692	Prázdné pole převezme metadata knihy.
+2693	Vlastní jazyk
+2694	Prázdné pole převezme metadata knihy. Určuje jazyk PDF a vytvořené titulní stránky; text knihy se sází a dělí podle svého vlastního jazyka.
+2695	Vložit stránku s metadaty
+2696	Vlastní producent
+2697	Prázdné pole převezme metadata knihy.
+2698	Vlastní datum vydání
+2699	Prázdné pole převezme metadata knihy. Datum ve tvaru 2026-05-01, 2026-05 nebo 2026, které PDF uvádí jako datum svého vytvoření.
+2700	Vlastní nakladatel

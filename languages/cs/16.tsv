@@ -1,0 +1,300 @@
+4501	Zobrazení
+4502	Značky stránek
+4503	Nejsou žádné změněné koncepty.
+4504	Export blokují chyby validace. Otevřete Validaci a zkontrolujte použitou revizi.
+4505	Validace se nezdařila. Opravte profil nebo vstup a spusťte ji znovu: {0}
+4506	Zobrazení
+4507	Počkejte na dokončení probíhajícího zápisu souboru.
+4508	Počkejte na dokončení exportu EPUB.
+4509	Počkejte na dokončení ukládání projektu.
+4510	Počkejte na dokončení exportu protokolu.
+4511	Počkejte na dokončení exportu knihovny stylů.
+4512	Toto vydání programu daný pracovní prostor neobsahuje.
+4513	Projekt se změnil, zatímco bylo potvrzení otevřené. Opakujte operaci.
+4514	Automatické rozložení panelů
+4515	Automatické rozložení panelů obnoveno · nástroj zobrazíte přes Panely nebo Hledat příkazy
+4516	Vyrovnat sloupce zdrojů
+4517	Panel průzkumníka knihy
+4518	Osnova knihy načtena znovu z aktuálních konceptů
+4519	Panel změn
+4520	Sbalit nebo rozbalit pás karet
+4521	Režim porovnání
+4522	Panel opravy
+4523	Zahodit aktivní koncept
+4524	Ukotvit, uvolnit, připnout nebo skrýt nástroje pracovního prostoru
+4525	Režim úprav
+4526	Panel Najít v EPUB
+4527	Přejít na chybu, která blokuje uložení nebo export
+4528	Skrýt Inspektor
+4529	Panel Inspektor
+4530	Načíst uložené rozložení prostoru Porovnání
+4531	Načíst uložené rozložení prostoru Úpravy
+4532	Načíst uložené rozložení trojcestného prostoru s PDF
+4533	V aktivním konceptu není žádná úprava, kterou lze zopakovat; před zopakováním použité transakce použijte nebo zahoďte koncepty.
+4534	V aktivním konceptu není žádná úprava, kterou lze vrátit; před vrácením použité transakce použijte nebo zahoďte koncepty.
+4535	Než použijete nebo uložíte rozložení pracovního prostoru, otevřete zdroj knihy.
+4536	Chcete-li použít rozložení Úpravy, otevřete EPUB.
+4537	Pro trojcestné rozložení s PDF otevřete originál, revizi a PDF.
+4538	Panel zarovnání PDF
+4539	Zopakovat aktivní koncept nebo použitou transakci
+4540	Načíst znovu osnovu knihy
+4541	Resetovat aktuální rozložení pracovního prostoru na výchozí
+4542	Změnit šířku sloupců zdrojů klávesnicí
+4543	Odebrat aktuální zdroj EPUB
+4544	Odebrat originální zdroj OCR
+4545	Uložit aktuální rozložení pracovního prostoru do tohoto projektu
+4546	Nejprve zobrazte aspoň dva sloupce zdrojů.
+4547	Aktivní prostředek nemá žádný koncept, který by šlo zahodit.
+4548	Trojcestné porovnání s PDF
+4549	Dvojcestné porovnání
+4550	Vrátit aktivní koncept nebo použitou transakci
+4551	Panel validace
+4552	Obnoveno výchozí rozložení {0} · uložená rozložení zachována
+4553	 (výchozí)
+4554	Načteno rozložení {0}{1} · koncepty a pozice čtení zachovány
+4555	Rozložení {0} uloženo do tohoto projektu · trvale ho zapíše příkaz Uložit projekt
+4556	Načteno rozložení „{0}“; koncepty a pozice čtení zachovány
+4557	 (uložené)
+4558	Rozložení se nepodařilo zapsat do předvoleb; nic se nezměnilo
+4559	Rozložení „{0}“ už není uložené
+4560	Rozložení „{0}“ uloženo s vašimi předvolbami
+4561	Uložená rozložení aktualizována: {0}
+4562	Vlastní pracovní prostory aktualizovány: {0}
+4563	Před zavřením se dokončuje zápis souboru…
+4564	Probíhá zápis souboru. Nové úpravy zůstávají neuložené.
+4565	Počkejte na dokončení změny dokumentu.
+4566	Načíst znovu osnovu
+4567	Z projektu odebráno: {0}; uložením změnu zachováte.
+4568	Originál se z projektu odebere i s kalibrací stránek a porovnání ani jeho zkontrolovaná rozhodnutí už nebudou platit. Revize a soubor originálu na disku se nezmění.
+4569	Revize se z projektu odebere i s historií úprav a porovnání ani jeho zkontrolovaná rozhodnutí už nebudou platit. Originál a soubor EPUB na disku se nezmění; chcete-li úpravy zachovat, nejprve je exportujte nebo uložte.
+4570	Nepoužité koncepty revize, které se zahodí: {0}.
+4571	Před nahrazením knihy počkejte na dokončení zápisu souboru.
+4572	Úpravy EPUB · místní zpracování
+4573	Nabídka aplikace
+4574	Nejprve uložte nebo otevřete projekt.
+4575	Historie se změnila, zatímco byl otevřený její přehled. Před volbou kroku ho otevřete znovu.
+4576	Verze pro obnovení je poškozená a nelze ji obnovit.
+4577	Světlý motiv
+4578	Tmavý motiv
+4579	Grafitový
+4580	Teplý světlý
+4581	Motiv systému
+4582	Přepnout tmavý papír dokumentu
+4583	Jazyk rozhraní: Systém
+4584	Jazyk rozhraní: English
+4585	Jazyk rozhraní: Srpski (latinica)
+4586	Jazyk rozhraní: Српски (ћирилица)
+4587	{0}: úprava konceptu {1} · společná historie Kódu a Návrhu · použitá kniha se nezměnila
+4588	Zopakováno
+4589	Vráceno
+4590	Sbalit pás karet
+4591	{0} ({1})
+4592	Rozbalit pás karet
+4593	Operaci nelze dokončit ({0}): {1}
+4594	Neočekávaná chyba přerušila tuto operaci: {0}. Diagnostický protokol byl uložen do souboru {1}.
+4595	Neočekávaná chyba přerušila tuto operaci: {0}. Diagnostický protokol se nepodařilo uložit.
+4596	Resetovat rozložení
+4597	Spravovat rozložení…
+4598	Spravovat pracovní prostory…
+4599	Uložit aktuální rozložení…
+4600	Importovat pracovní prostor…
+4601	Exportovat pracovní prostor…
+4602	Přizpůsobit pracovní prostor a pás karet…
+4603	Koncepty se změnily, zatímco byl seznam otevřený. Před volbou akce ho otevřete znovu.
+4604	Zrušit probíhající operace
+4605	Probíhající operace zrušeny · pracovní prostor ponechává zobrazené výsledky
+4606	{0} (+{1})
+4607	Licence a oznámení BookProof
+4608	Můj pracovní prostor
+4609	Pracovní prostor {0} exportován do souboru {1}.
+4610	Tento pracovní prostor už není uchován.
+4611	Porovnání
+4612	Kopírovat
+4613	Vyjmout
+4614	EPUB
+4615	Úpravy
+4616	Soubor
+4617	Vybrat vše
+4618	Zdroj
+4619	Pracovní prostor
+4620	Zvolit jazyk rozhraní…
+4621	Hledat podle vlastního nebo anglického názvu
+4622	Systém ({0})
+4623	{0} · zobrazí rozhraní v jazyce {1}, vlastní překlad nemá
+4624	{0} · toto zařízení nemá pro toto písmo žádný font
+4625	Žádný dostupný jazyk nemá tento název.
+4626	Změna se projeví okamžitě. Kniha, její jazyk a vaše koncepty zůstanou beze změny.
+4627	Odkaz „{0}“ uvádí prostředek nebo fragment, který v knize není.
+4628	Nefunkční odkaz
+4629	Přesný tag ve zdroji nelze najít; čištění bylo zrušeno.
+4630	Zvolte prvek XHTML nebo aktuální dokument XHTML.
+4631	Zvolte jazykový tag, dědění nebo neznámý jazyk.
+4632	Čištění by změnilo textový obsah; zdroj zůstal zachován.
+4633	Kontrola CSS
+4634	ID „{0}“ se v tomto dokumentu už používá.
+4635	Duplicitní ID
+4636	CSS nebylo možné bezpečně zformátovat. Zdroj zůstal zachován.
+4637	Formátování by změnilo obsah XML; zdroj zůstal zachován.
+4638	Zdědit jazyk
+4639	Úprava jazyka vyžaduje jediný kořen dokumentu XHTML.
+4640	{0} na pozici zdroje {1}
+4641	Vyberte text v jednom podporovaném odstavci. Stávající značky stránek, odkazy na poznámky a celé prvky s ID ponechte mimo nahrazovaný rozsah.
+4642	Odebrat prázdný atribut class (selektory atributů se mohou změnit)
+4643	Odebrat opakované tokeny tříd (selektory přesné hodnoty se mohou změnit)
+4644	Přejmenovat {0} na {1} (sémantické zdůraznění; selektory CSS se mohou změnit)
+4645	Nastavit jazyk
+4646	Zformátovat atributy tagů
+4647	Aktivní profil nepovoluje u tohoto prvku oba jazykové atributy. Volba Zdědit může stávající jazykové atributy odebrat.
+4648	Cíl jazyka dokumentu není aktuální.
+4649	Cíl jazyka už není k dispozici.
+4650	Zdroj se změnil. Otevřete dialog jazyka znovu pro aktuální cíl.
+4651	Neznámá vlastnost CSS „{0}“.
+4652	Atribut povolený aktivním profilem; hodnotu zadejte sami
+4653	Název atributu
+4654	Hodnota {0}
+4655	Třída z aktivního profilu, knihy nebo šablony stylů
+4656	Uzavírací tag
+4657	Pravidlo @
+4658	Pravidlo @ v CSS; úvodní část a blok doplňte sami
+4659	Prvek povolený aktivním profilem
+4660	ID použité v knize
+4661	Vlastnost CSS
+4662	Vlastnost CSS nebo vlastní vlastnost; hodnotu zadejte sami
+4663	Místní prostředek
+4664	Selektor
+4665	Klíčové slovo, které tato vlastnost přijímá
+4666	Vlastní vlastnost
+4667	Vlastní vlastnost deklarovaná v šablonách stylů knihy
+4668	Název tagu XHTML; zbytek zápisu tagu doplňte sami
+4669	Název prvku
+4670	ID v aktuálním prostředku
+4671	Místní prostředek EPUB nebo cílový fragment
+4672	Nepoužité ID v aktuálním prostředku
+4673	Atribut, který tento formát pro prvek definuje; hodnotu zadejte sami
+4674	Prvek, který zde tento formát povoluje; zbytek zápisu tagu doplňte sami
+4675	Hodnota, kterou tento formát pro atribut definuje
+4676	Blok CSS
+4677	Přidat atribut
+4678	Platí pro tento cíl a jeho potomky v tomto souboru. Jazyk balíčku EPUB a ostatní soubory se nezmění.
+4679	Použít atributy
+4680	Použít jazyk na cíl
+4681	Použít na cíl
+4682	Změňte, odeberte nebo přidejte atributy, které aktivní profil povoluje. Změněné ID se aktualizuje ve všech odkazech na něj; používané ID nelze odebrat a ID zůstávají jedinečná. Příkaz Použít zapíše nepoužité koncepty spolu s touto změnou jako jeden krok, který lze vrátit příkazem Zpět.
+4683	Atributy prvku <{0}>
+4684	Jazykový tag BCP 47
+4685	Zvolte nastavení jazyka.
+4686	Vyčistit HTML · kontrola před změnou konceptu
+4687	Převést b/i na sémantické strong/em
+4688	Jazyk aktuálního dokumentu HTML
+4689	Aktuální soubor HTML
+4690	Aktuální zdroj XHTML
+4691	K doporučení jazyka není dost dokladů.
+4692	{0} ({1}) · {2}
+4693	K rozpoznání jazyka vyberte delší úsek.
+4694	Výběr obsahuje více než jeden systém písma.
+4695	Střední jistota
+4696	Vysoká jistota
+4697	Atributy prvku
+4698	 #{0}
+4699	Jazyk prvku
+4700	Prvek <{0}>
+4701	Stávající lang a xml:lang se neshodují; použitím tagu nastavíte obojí na zvolenou hodnotu.
+4702	Zdědit z nadřazeného
+4703	Zděděný jazyk XHTML: {0}
+4704	Jazyky obsahu
+4705	{0} · textové rozsahy: {1}
+4706	Deklarováno na prvku
+4707	Obsah používá více jazyků.
+4708	Metadata balíčku EPUB · {0}
+4709	{0} · Pozice ve zdroji {1} · Délka {2} · {3}
+4710	Nastavení jazyka
+4711	Jazykový tag
+4712	Chyba validace jazyka
+4713	Hodnota
+4714	žádný deklarovaný
+4715	Náhled čištění HTML
+4716	Navržené úpravy: {0} · textové uzly se nemění · žádné prvky se neodebírají ani nepřesouvají. Atributy class a tagy zdůraznění mohou změnit shody CSS, sémantiku přístupnosti a vzhled. Zkontrolujte přesný zdroj níže. Použitý EPUB se nezmění, dokud nepoužijete koncepty.
+4717	Navržený zdroj XHTML
+4718	Odebrat
+4719	Odebrat prázdné atributy class
+4720	Odebrat {0}
+4721	Odebrat opakované tokeny tříd
+4722	Odebere jazykové atributy tohoto cíle a použije jeho zděděný jazyk.
+4723	Jazyky knihy
+4724	Rozpoznat jazyk
+4725	Srbština (cyrilice)
+4726	Srbština (latinka)
+4727	Nastaví na tomto cíli lang i xml:lang. Velikost písmen v jazykovém tagu se sjednotí.
+4728	Nastaví oba jazykové atributy na prázdnou hodnotu a tím výslovně označí jazyk tohoto cíle jako neznámý.
+4729	{0}{1} · zdroj {2}:{3}
+4730	Před použitím změny zkontrolujte. Souvislý text v dokumentech s autorskými styly a další obsah citlivý na prázdné znaky zůstane nedotčený.
+4731	Možnosti formátování zdroje
+4732	Zalamovat dlouhé řádky zdroje
+4733	Odsazovat tabulátory
+4734	Upřednostňovaná šířka řádku ve sloupcích
+4735	{0} (úpravy: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Aktivní profil zde nepovoluje jazykové atributy. Volba Zdědit je může odebrat.
+4738	neznámý
+4739	Neznámý jazyk (prázdné atributy)
+4740	Použít náhled jako koncept
+4741	Chybí přibalená gramatika zdroje: {0}
+4742	Kliknutím vyberete řádek zdroje. Řádky procházíte klávesami šipka nahoru/dolů, Page Up/Page Down, Home a End. Mapa neukazuje tištěné stránky ani stránky PDF.
+4743	Sbalit bloky zdroje
+4744	Kopírovat vybraný zdroj
+4745	Rozbalit bloky zdroje
+4746	Sbalování
+4747	Přejít na párový tag XML
+4748	 · jen pro čtení
+4749	Vybrat zdroj prostředku
+4750	Sbalování a párování ve zdroji není k dispozici: {0}
+4751	Atributy…
+4752	Náhled čištění HTML…
+4753	Dokončit XHTML…
+4754	Jazyk aktuálního dokumentu HTML…
+4755	Jazyk prvku…
+4756	Najít v aktuálním zdroji…
+4757	{0} · {1}: {2}
+4758	Zformátovat atributy zdroje
+4759	Přejít na řádek a sloupec…
+4760	Přejít na párovou závorku CSS
+4761	Otevřít místní odkaz
+4762	{0} · {1} · přehled zdroje · řádky: {2} · řádek kurzoru: {3}
+4763	Přejmenovat obklopující prvek…
+4764	Nahradit v aktuálním zdroji…
+4765	Přepnout sbalení aktuálního bloku
+4766	Odebrat obklopující řádkový prvek
+4767	Obalit výběr…
+4768	 · chyba syntaxe na řádku {0}
+4769	Vložit
+4770	Přizpůsobit stylu cíle
+4771	Režim vložení
+4772	Prostý text
+4773	Náhled textu ze schránky
+4774	Prostý text použije styl odstavce. Podporované formátování zachová sémantické zdůraznění a bezpečné externí odkazy. Přizpůsobení cíli zachová aktuální řádkový styl. Skripty, události, vložené objekty, ID ze schránky a importované CSS se odeberou. Vkládejte do jednoho odstavce; stávající značky stránek, odkazy na poznámky a ID zůstanou chráněny.
+4775	Podporované formátování
+4776	Přejmenovat prvek
+4777	Přejmenuje prvek, který obsahuje výběr ve zdroji. Řádkové tagy lze změnit na jiné podporované řádkové tagy; odstavce a nadpisy na jiné tagy odstavců a nadpisů. ID a všechny atributy zůstanou zachovány. Shody CSS a sémantika se mohou změnit.
+4778	Přejmenovat prvek ve zdroji
+4779	Obalit výběr
+4780	Obalí celý řádkový obsah uvnitř těla XHTML. Text a stávající kód zůstanou zachovány. Nový sémantický tag může změnit vzhled.
+4781	Obalit výběr ve zdroji
+4782	Tag XHTML
+4783	Po změně
+4784	Po změně · {0}
+4785	Před změnou
+4786	Před změnou · {0}
+4787	Shody: {0} · soubory: {1} · Před / Po · doslovný text náhrady (bez dosazování regulárních výrazů)\nZměny zůstanou v konceptech zdrojů. Vrácení nahrazení obnoví celou tuto dávku; zapíše ji příkaz Použít koncepty.
+4788	Náhled nahrazení
+4789	Nahrazení všeho vyžaduje úplné výsledky bez zkrácení, přeskočených prostředků a shod přes více souborů nebo bez určeného místa. Zužte hledání a zkuste to znovu.
+4790	Nahrazené shody: {0}, soubory konceptů revize: {1} · vrácení nahrazení obnoví celou dávku
+4791	Dávka nahrazení vrácena · ostatní koncepty zachovány
+4792	Před nahrazením spusťte v aktuální relaci příkaz Najít.
+4793	Úpravy čištění vložené do aktivního konceptu: {0} · {1} tuto úpravu vrátí
+4794	Shromažďují se místní možnosti dokončení XHTML…
+4795	Aktuální dokument HTML
+4796	Úprava jazyka zrušena.
+4797	Cíl jazyka se změnil; vyberte aktuální cíl a zkuste to znovu.
+4798	Jazyk aktualizován v aktivním konceptu: {0} · příkaz Zpět ho obnoví
+4799	{0} · místní možnosti dokončení: {1}{2} · Enter/Tab vloží, Escape zruší
+4800	Nejsou vybrány žádné změny čištění

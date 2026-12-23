@@ -1,0 +1,300 @@
+4801	V tomto místě zdroje nejsou žádné místní možnosti dokončení XHTML
+4802	Čte se cíl jazyka…
+4803	Atributy zdroje už jsou zformátované
+4804	 z {0}; dalším psaním výběr zúžíte
+4805	Kontext zdroje se změnil; vyžádejte dokončení znovu.
+4806	Zdroj nebo kontext se změnil, zatímco byl otevřený náhled čištění; vytvořte nový náhled.
+4807	Zdroj nebo výběr se změnil; zopakujte strukturální příkaz s aktuálním výběrem.
+4808	Zdroj, profil nebo výběr se změnil; úprava jazyka nebyla použita.
+4809	Struktura zdroje se nezměnila
+4810	Struktura zdroje aktualizována v aktivním konceptu · {0} tuto úpravu vrátí
+4811	Atributy tagů ve zdroji zformátovány · prázdné znaky textu zachovány · {0} tuto úpravu vrátí
+4812	Jazyk cíle se nezměnil.
+4813	Aktivní validační profil nepovoluje: {0}. Chcete-li tyto prvky přidat, výslovně změňte profil.
+4814	Náhled čištění neodpovídá tomuto konceptu.
+4815	Vybraný odstavec nemá přesný cíl ve zdroji.
+4816	Vybraný obsah se nezměnil.
+4817	Upravitelný koncept
+4818	Zdroj jen pro čtení. Text můžete vybrat a kopírovat; obsah knihy zde upravovat nelze.
+4819	Zdrojový kód {0} · {1} · {2}
+4820	{0} · {1} · řádek zdroje {2} · navigace v přehledu
+4821	Použitý zdroj
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnostika syntaxe zdroje
+4825	Chyby a upozornění ve zdroji · výběrem otevřete přesný rozsah. Popisky koncept/použito určují kontrolovaný text; kontroly podle profilu jsou oddělené.
+4826	Koncepty
+4827	Upravit HTML
+4828	Editor zdroje
+4829	Předvolby zobrazení Kód a Rozdělení…
+4830	Chybí barva syntaxe zdroje: {0}
+4831	Adresy URL se zápisem escape v CSS vyžadují výslovný přechod na prostředek v zobrazení Kniha.
+4832	Umístěte kurzor dovnitř úplného odkazu CSS url(...) nebo odkazu @import v uvozovkách.
+4833	Umístěte kurzor dovnitř úplné hodnoty atributu href, src, poster nebo data.
+4834	Umístěte kurzor dovnitř úplné hodnoty odkazu na místní prostředek.
+4835	Atribut odkazu je uveden dvakrát; použijte jednoznačný odkaz.
+4836	Hledá se párový tag nebo závorka ve zdroji…
+4837	Vyhodnocuje se místní odkaz ve zdroji…
+4838	Zdroj nebo kurzor se změnil; zopakujte přechod na řádek z aktuálního editoru.
+4839	{0} · {1} · zdroj {2}:{3}
+4840	Indexování závorek CSS dosáhlo limitu oblastí. Použijte přesné souřadnice ve zdroji.
+4841	Umístěte kurzor na párový oddělovač CSS.
+4842	Párová závorka CSS
+4843	Zdroj nebo kurzor se změnil; přechod na párové místo ve zdroji se neprovedl.
+4844	Samouzavírací tag · bez samostatného uzavíracího tagu
+4845	Párový tag XML · {0}
+4846	Zdroj nebo kurzor se změnil; přechod na odkaz se neprovedl.
+4847	{0} · {1} · metadata prostředku jen pro čtení
+4848	Cílový zdroj má neplatný koncept. Než přejdete na fragment, opravte ho.
+4849	Zdroj nebo cíl se změnil; přechod na odkaz se neprovedl.
+4850	{0} · {1}{2} · místní odkaz otevřen
+4851	Nejprve vyberte rozsah zdroje, který chcete převést.
+4852	Řádky delší i po formátování než povolená šířka (sloupce: {1}): {0}.
+4853	Zformátovat hranici řádku zdroje.
+4854	Atributy změněny včetně všech odkazů na přejmenované ID. Příkaz Zpět změnu vrátí.
+4855	Výběr se před použitím atributů změnil.
+4856	Atributy nebylo možné změnit: {0}
+4857	Atributy se nezměnily.
+4858	Jazyk použit na vybraný rozsah.
+4859	Kniha se změnila. Chcete-li přejít na místo, otevřete soupis jazyků znovu.
+4860	Diagnostiku zdroje nelze otevřít: {0}
+4861	Diagnostika zdroje není aktuální; vyberte aktuální chybu.
+4862	{0} · {1} · chyba zdroje {2}:{3}
+4863	Navigace ve zdroji není k dispozici: {0}
+4864	Konec odstavce vložen.
+4865	Odstavce spojeny.
+4866	Zalomení řádku vloženo.
+4867	Vybrané bloky upraveny.
+4868	Upravit atributy vybraného prvku
+4869	Žádná diagnostika zdroje v dokumentu {0}.
+4870	Dokončit názvy, třídy, ID, odkazy a prostředky XHTML
+4871	Zapněte pro tento prostředek XML/CSS sbalování v předvolbách zobrazení Kód a Rozdělení.
+4872	Najít v aktuálním nezpracovaném zdroji
+4873	Před změnou jazyka opravte aktivní koncept XHTML.
+4874	Před změnou struktury opravte neplatný koncept zdroje.
+4875	Před převodem opravte neplatný koncept zdroje.
+4876	Zformátovat zdroj
+4877	Zformátovat atributy XHTML beze změny textu
+4878	Přejít na párový tag XML nebo závorku CSS
+4879	Přejít na řádek a sloupec zdroje
+4880	Hledání párových tagů vyžaduje zdroj XML nebo XHTML.
+4881	Otevřít místní odkaz ve zdroji
+4882	Otevřít zdroj šablony stylů
+4883	Náhled úprav při čištění HTML
+4884	Přejmenovat obklopující tag ve zdroji
+4885	Nahradit v aktuálním nezpracovaném zdroji
+4886	Nejprve vyberte odstavec revize v zobrazení Návrh nebo Kód.
+4887	Vyberte odstavec revize v zobrazení Návrh nebo umístěte kurzor v zobrazení Kód do prvku.
+4888	Nejprve vyberte zapisovatelný prostředek XHTML revize.
+4889	Nejprve vyberte zapisovatelný kód XHTML revize v zobrazení Kód nebo Rozdělení.
+4890	Nastavit jazyk aktuálního dokumentu HTML
+4891	Nastavit jazyk vybraného prvku XHTML
+4892	Sbalování zdroje se aktualizuje; zkuste to za chvíli znovu.
+4893	Tato revize nemá žádnou šablonu stylů.
+4894	Tento zdroj nemá žádné úplné víceřádkové oblasti, které lze sbalit.
+4895	Tento zdroj je jen pro čtení. Prohledejte ho příkazem Najít; nahrazování vyžaduje zapisovatelný kód XHTML revize.
+4896	Přepnout sbalení aktuálního zdroje
+4897	Odebrat obklopující řádkový prvek ve zdroji
+4898	Nejprve použijte zobrazení Kód nebo Rozdělení v textovém prostředku knihy.
+4899	Obalit výběr ve zdroji řádkovým tagem
+4900	Zdroj nebo výběr se změnil, zatímco byly otevřené možnosti vložení. Vaše novější úpravy zůstaly zachovány.
+4901	Obsah schránky přidán do konceptu revize.
+4902	Vyberte odstavec XHTML v zobrazení Návrh, Kód nebo Rozdělení.
+4903	Validovat zdroj
+4904	Rozsah operace se zdrojem
+4905	Dokončovat při psaní
+4906	Dokončení se nabízí při psaní tagů a atributů.
+4907	Dokončení se nabízí jen na vyžádání.
+4908	Přepnout řádkové formátování
+4909	Vyberte podporovaný text těla XHTML tak, abyste nerozdělili kód.
+4910	Výběr rozděluje znakovou entitu XML. Vyberte celý znak.
+4911	Zadejte správně utvořený jazykový tag BCP 47, například sr-Latn, sr-Cyrl nebo en-GB. Pro prázdné nastavení jazyka použijte volbu Zdědit nebo Neznámý.
+4912	Nejvyšší počet znaků jazykového tagu: {0}.
+4913	Sjednotit vytvořené formátovací třídy
+4914	Odebrat uzavírací tag
+4915	Odebrat otevírací tag
+4916	Nejprve vyberte text, který chcete formátovat.
+4917	Výběr rozděluje znak Unicode.
+4918	Výběr ve zdroji není aktuální.
+4919	Tento zdroj deklaruje základní URI. Na jeho prostředky přejděte v zobrazení Kniha; relativní adresy se nevyhodnocují.
+4920	Soubor StarDict {0} chybí.
+4921	Soubor StarDict {0} je větší než podporovaných {1} MB.
+4922	Soubor StarDict {0} je poškozený.
+4923	Zvolte soubor .ifo slovníku StarDict.
+4924	{0} není informační soubor slovníku StarDict.
+4925	Verze StarDict „{0}“ není podporována.
+4926	Cestu pro export nelze vyhodnotit: {0}
+4927	Soubor je poškozený: délka položky {0} neodpovídá údaji v archivu.
+4928	Styl potřebuje jeden platný token třídy.
+4929	Tato třída už patří jinému pojmenovanému stylu.
+4930	Základní text
+4931	Vlastnost {0} nelze použít v dokumentu {1}: vybraný obsah řídí deklarace v {2} ({3}). Upravte toto pravidlo nebo zvolte jinou hodnotu.
+4932	Přímé formátování vyžaduje upravitelnou revizi EPUB.
+4933	Požadovanou hodnotu vlastnosti {0} v dokumentu {1} nelze v podporovaném modelu CSS vyhodnotit. Nic se nezměnilo.
+4934	Vytvořená šablona stylů přímého formátování „{0}“ byla změněna mimo příkazy formátování. Její stávající CSS zůstalo zachováno.
+4935	Vytvořená šablona stylů přímého formátování „{0}“ je poškozená. Než použijete další přímé formátování, opravte ji v zobrazení Kód nebo ji obnovte.
+4936	Připojit šablonu stylů přímého formátování za ostatní styly v hlavičce.
+4937	Před použitím stylu odstavce opravte koncept XHTML.
+4938	Nadpis {0}
+4939	Revize se během importu obrázku změnila. Vaše aktuální kniha a koncepty zůstaly zachovány.
+4940	Pojmenované styly mohou měnit jen EPUB revize.
+4941	Dokument {0} potřebuje hlavičku XHTML pro odkaz na šablonu stylů.
+4942	Přeskočeny úpravy, u kterých nebylo možné zachovat výsledný vzhled.
+4943	Sloučit rovnocenné sousední vytvořené prvky span
+4944	Odebrat nadbytečný vytvořený prvek span
+4945	Nepoužitá pravidla zůstala, protože na vytvořené třídy mohou odkazovat skripty nebo nečitelný kód XML.
+4946	Přeskočeno: kód zdroje, autorské selektory, podmíněná pravidla nebo nepodporované CSS neumožňují spolehlivě ověřit vzhled.
+4947	Sdílet vytvořený základ s vizuálním tučným písmem nebo kurzívou
+4948	Chcete-li vložit obrázek, umístěte kurzor do textu; chcete-li upravit atributy, vyberte stávající obrázek.
+4949	Citát
+4950	Vyberte odstavec XHTML.
+4951	Vyberte aspoň jednu podporovanou vlastnost přímého formátování s hodnotou.
+4952	Název {0} už má jiný styl.
+4953	Styl potřebuje stálé ID a název; nejvyšší počet znaků: {0}.
+4954	Podporovaný model CSS nemohl potvrdit, že po vyčištění místních odchylek zůstane vzhled stejný. Žádné změny nebyly použity.
+4955	Vybraný obsah nebo pojmenovaný styl se během přípravy aktualizace změnil. Zobrazte znovu náhled aktuálního výběru.
+4956	Podtitul
+4957	Dokument se během použití stylu změnil. Vaše koncepty zůstaly zachovány; vyberte odstavec a zkuste to znovu.
+4958	Vytvořená šablona pojmenovaných stylů byla změněna mimo editor stylů; než začnete styly upravovat, zachovejte ji a zkontrolujte ve zdroji: {0}
+4959	Pojmenovaný styl už neexistuje.
+4960	Katalog pojmenovaných stylů je poškozený: {0}
+4961	Výběr odstavce není aktuální; vyberte ho znovu.
+4962	Text se před použitím formátování znaků změnil. Vyberte ho znovu.
+4963	Nepodporovaný tag stylu odstavce.
+4964	Nepodporovaná hodnota {0}: {1}
+4965	Koncept aktivního zdroje je neplatný; před zarovnáním ze zobrazení Kód ho opravte.
+4966	Uzamčená synchronizace: sledovat navigaci
+4967	Ruční synchronizace: ponechat nezávislé pozice
+4968	V aktivním dokumentu není žádné sémantické místo. Vyberte text nebo se posuňte k odstavci.
+4969	Před synchronizací otevřete dokument v každém vybraném zdroji knihy.
+4970	Vybrané zdroje zarovnány · vazba na PDF používá kotvy stránek
+4971	K synchronizaci zobrazte a načtěte aspoň dva vybrané zdroje.
+4972	PDF + Originál + Revize
+4973	Originál + Revize
+4974	Synchronizovaná skupina: Originál + Revize
+4975	Synchronizovaná skupina: PDF + Originál
+4976	Synchronizovaná skupina: PDF + Originál + Revize
+4977	Synchronizovaná skupina: PDF + Revize
+4978	Uzamčeno – sledovat navigaci
+4979	Ručně – zarovnat na vyžádání
+4980	PDF: nutná kalibrace stránek
+4981	PDF: ve zdroji není značka stránky
+4982	Originál: žádná jednoznačná kotva textu/stránky
+4983	Revize: žádná jednoznačná kotva textu/stránky
+4984	Synchronizovat podle aktivního zdroje
+4985	PDF + Originál
+4986	PDF + Revize
+4987	Připravuje se synchronizace těchto knih…
+4988	PDF: tomuto místu neodpovídá text žádné stránky skenu
+4989	Plynulé synchronizované posouvání
+4990	Synchronizovat posouvání
+4991	Synchronizace
+4992	Synchronizace se nezdařila: {0}
+4993	Aktivní panel je mimo viditelnou synchronizovanou skupinu.
+4994	Použít zkontrolovanou typografickou opravu
+4995	Zápis v ASCII
+4996	Ztrátové: zápis v ASCII vypouští znaménka nebo písmena, která z něj nelze obnovit.
+4997	Ponecháno beze změny: slovo má písmena, která nelze zapsat v ASCII.
+4998	Kanonická normalizace Unicode
+4999	{0} · {1} → {2}
+5000	Rozepsat prezentační ligaturu
+5001	Spojit pravděpodobné zalomení řádku z OCR
+5002	Chcete-li vložit tento znak, umístěte jeden kurzor do textu těla XHTML.
+5003	Jednoduchá interpunkce
+5004	Ponecháno beze změny: uvozovky pro jazyk tohoto textu nejsou známy. Deklarujte jazyk nebo zvolte jednoduchou interpunkci.
+5005	Ponecháno beze změny: tato uvozovka nemá protějšek nebo by mohla citát otevírat i zavírat.
+5006	Odebrat měkký spojovník
+5007	Zvolte pro tento jazyk konkrétní zvyklost pro uvozovky.
+5008	Vyberte autorský text nebo zvolte jako rozsah oprav aktuální prostředek HTML.
+5009	Srbská transliterace
+5010	Změna velikosti písmen
+5011	Text nelze změnit, protože kód XHTML není správně utvořený na řádku {0} ve sloupci {1}. Nic se nezměnilo.
+5012	Ponecháno beze změny: změna by musela přesunout kód uvnitř tohoto textu.
+5013	Zkontrolujte toto slovo: uvnitř lj, nj nebo dž, které se četlo jako jedno písmeno, může končit předpona.
+5014	Ponecháno beze změny: slovo má znaky mimo srbskou abecedu, například cizí slovo, vzorec nebo název s číslicemi.
+5015	Zkontrolujte toto slovo: může jít o římskou číslici, která zůstává v latince.
+5016	Náhled překračuje limit oprav. Vyberte menší rozsah.
+5017	Spojovník použitý jako pomlčka
+5018	Rovný apostrof
+5019	Rovná uvozovka
+5020	Tři tečky
+5021	Zvolte pevnou mezeru nebo měkký spojovník.
+5022	Sjednotit prázdné znaky
+5023	Chybí přibalená licence.
+5024	Vzhled: {0} · místní zpracování
+5025	BookProof
+5026	Dostupné v zobrazení Návrh nebo Rozdělení; zdrojový kód je souvislý.
+5027	Kniha
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Přibalené knihy neposkytly očekávané redakční rozdíly.
+5032	Přechod na změnu se nezdařil: {0}
+5033	 · vybrán kontrolovaný zdroj
+5034	Zobrazení nezpracovaného zdroje. Sémantické změny jsou pojmenovány v panelu Změny; vyznačené rozdíly uvidíte v zobrazení Návrh nebo Rozdělení.
+5035	Souvislý text v editoru nemá číslo vykresleného archu.
+5036	Prostředek nelze otevřít: {0}
+5037	Ukázka
+5038	Ukázku nelze načíst: {0}
+5039	Ukázka načtena · místní zpracování
+5040	Návrh a Rozdělení jsou k dispozici pro dokumenty HTML/XHTML. Tento prostředek používá zobrazení Kód.
+5041	V zobrazení Návrh je odebraný text originálu přeškrtnutý a vložený text revize podtržený. Barva je doplňkové rozlišení. Panel Změny text také označuje jako přidaný, odebraný nebo změněný.
+5042	Zahodit
+5043	Zahodit tento koncept
+5044	Zobrazí tmavý papír dokumentu, aniž změní barvy knihy nebo sken PDF.
+5045	{0} · {1}
+5046	Dokumenty
+5047	Tento upravený panel zobrazuje svůj koncept nebo poslední platný náhled bez vyznačení použitých rozdílů. Porovnání a Změny používají použité zdroje.
+5048	Upravitelné · společný koncept
+5049	Písma
+5050	Nápověda
+5051	ZDROJ HTML
+5052	Obrázky
+5053	Inspektor
+5054	Inspektor skryt · znovu ho zobrazíte přes Panely nebo Hledat příkazy
+5055	Jazyk rozhraní: {0} · použije se při dalším spuštění BookProof · jazyk knihy se nezměnil
+5056	Neplatná konfigurace Studia. Rozměry okna, prodlevy operací a limity vykreslování a mezipaměti PDF musí být platné kladné hodnoty; prodlevy sloučení událostí mohou být nulové.
+5057	Jazyk…
+5058	Licence a oznámení třetích stran
+5059	Světlý papír dokumentu
+5060	Propojený náhled · upravitelný
+5061	Chybí přibalený prostředek: {0}
+5062	Ověření nativních součástí pro PDF, obrázky a písma se nezdařilo.
+5063	Ověření nativního vykreslování SVG se nezdařilo.
+5064	Ověření nativního tvarování textu se nezdařilo.
+5065	Žádné PDF
+5066	Editor EPUB
+5067	Otevřít šablonu stylů
+5068	Otevřeno: {0}
+5069	Originál PDF
+5070	PDF
+5071	Zarovnání PDF
+5072	Měřítko PDF
+5073	package.opf
+5074	PDF · {0} · Jen pro čtení · stránka PDF {1} z {2} · {3}
+5075	Trojcestné s PDF
+5076	BookProof · Náhled rozhraní
+5077	Snímek projektu uložen; novější změny zůstávají neuložené
+5078	Originál jen pro čtení
+5079	Verzi pro obnovení nelze zapsat: {0}
+5080	Verzi pro obnovení nelze obnovit: {0}
+5081	Arch editoru {0}/{1}
+5082	Vykreslený arch editoru: {0} z {1}; toto stránkování je jen pro zobrazení.
+5083	Nahradit bez uložení
+5084	Nahradit zdrojové PDF
+5085	Změní velikost viditelných zdrojů bez výměny jejich editorů.
+5086	 · prostředek otevřen; přesný rozsah nebyl uveden
+5087	REVIDOVANÝ EPUB
+5088	Uložit jako
+5089	Uložit projekt a zavřít
+5090	Uložit aktuální projekt před pokračováním? Uložení zahrne všechny koncepty zdrojů. Volba Zahodit zahodí všechny nepoužité koncepty v otevřených i neaktivních souborech. Volba Zrušit ponechá aktuální relaci.
+5091	Uložit aktuální projekt před nahrazením PDF? Nahrazení bez uložení ponechá všechny koncepty knihy, ale resetuje kalibraci a ověření podle PDF pro nový sken.
+5092	Rozdělí knihu na tištěné stránky podle jejích vlastních značek stránek; kniha bez značek zůstane jedním archem
+5093	Zobrazí volitelné pravítko
+5094	 · sbalování a párování není k dispozici
+5095	Sloupce zdrojů vyrovnány
+5096	 · omezeno, limit oblastí: {0}
+5097	Sbalení zdroje aktualizováno · text knihy a historie konceptu se nezměnily{0}
+5098	{0} · {1} · Zdroj {2}:{3}
+5099	\nNejvyšší počet indexovaných sbalitelných oblastí a párů tagů či závorek: {0}.
+5100	 · dosažen limit oblastí pro sbalování/zvýrazňování

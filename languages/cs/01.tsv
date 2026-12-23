@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Nezobrazené další změněné řádky: {0}.
+5	Použít ve fázi
+6	Přijato · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Odmítnuto · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Změna {0} pravidla „{1}“ v dokumentu {2} je {3}. Výsledná hodnota {4} před změnou: {5}; po změně: {6}.
+9	Změna {0} pravidla „{1}“ v dokumentu {2} je {3}. Výsledná hodnota {4} před změnou: {5}; po změně: {6}. Nová deklarace je potlačena deklarací v šabloně stylů označenou jako important.
+10	{0} ({1})
+11	Operace se styly
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Navržené změny: {0}. Vybrané prvky: {1}. Změněné dokumenty: {2}. Změny potlačené šablonou stylů: {3}.
+15	Pravidla se provádějí v uvedeném pořadí. Každé pravidlo mění atribut style prvků, které jeho selektor vybere v obsahových dokumentech revize; žádná šablona stylů se neupravuje a nic se nenačítá ani nespouští. Zkušební běh nic nezmění; příkaz Použít zapíše přijaté změny jako jeden krok, který lze vrátit příkazem Zpět. Originál se nikdy nemění.
+16	Aktivní validační profil nedovoluje vložené styly, proto bude použití změn odmítnuto; nejprve je ve validačním profilu povolte.
+17	atribut style
+18	není deklarováno
+19	Přijato · {0}. {1} · {2} · {3}: {4} → {5}
+20	Nelze přijmout · {0}. {1} · {2} · {3}: odkaz v dokumentu {5} vede na „{4}“
+21	Odmítnuto · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operace
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor nebo XPath
+25	Navržené změny: {0}. Vybrané prvky: {1}. Změněné dokumenty: {2}. Změny, které by porušily odkaz: {3}.
+26	Pravidla se provádějí v uvedeném pořadí. Každé pravidlo vybere prvky v těle obsahových dokumentů revize selektorem CSS nebo výrazem XPath, který začíná lomítkem (názvy prvků mají předponu h:), a přejmenuje je, obalí, rozbalí nebo odebere, případně změní jeden atribut. Selektory čtou dokumenty ve stavu před spuštěním všech pravidel. Skripty, obslužné rutiny událostí, vložený obsah a vzdálené odkazy se odmítají a změnu, která by porušila odkaz, nelze přijmout. Zkušební běh nic nezmění; příkaz Použít zapíše přijaté změny jako jeden krok, který lze vrátit příkazem Zpět. Originál se nikdy nemění.
+27	(odebráno)
+28	Cíl
+29	Přesune prvky vybrané zdrojovým selektorem před jediný prvek vybraný cílovým selektorem v témže dokumentu, za něj nebo do něj. Lze zadat selektor CSS nebo výraz XPath začínající znakem / nebo (. Zkušební běh nic nezmění; ID se přesouvají se svými prvky, takže odkazy zůstanou funkční.
+30	{0}: {1} nelze přesunout: {2}
+31	{0}: {1} → {2}; přesouvaná ID: {3}
+32	Řádky, z nichž se přesouvá a na něž se vkládá
+33	žádná
+34	Zobrazte náhled, abyste viděli, co se přesune.
+35	Selektor přesouvaných prvků v knize nic nevybírá.
+36	Umístění
+37	Za cíl
+38	Před cíl
+39	Na začátek cíle
+40	Na konec cíle
+41	Plánované přesuny
+42	Přesouvané prvky: {0}, dokumenty: {1}.
+43	cíl vybírá více než jeden prvek
+44	cíl leží uvnitř přesouvaného prvku
+45	cíl není v tomto dokumentu
+46	cíl na daném místě tyto prvky nepřipouští
+47	Některý dokument přesun nedovoluje; nic nelze zapsat.
+48	Přesouvané prvky
+49	Přijmout
+50	Přijmout vše
+51	Přijato: {0} z {1}.
+52	Použít přijaté změny
+53	Přijato · {0}. {1} · {2}: „{3}“ → „{4}“
+54	Odmítnuto · {0}. {1} · {2}: „{3}“ → „{4}“
+55	přijata
+56	odmítnuta
+57	Navržené změny
+58	Zdroj s přijatými změnami
+59	Zdroj před změnami
+60	Změna {0} pravidla „{1}“ v dokumentu {2} je {3}.
+61	Změna {0} pravidla „{1}“ v dokumentu {2} je {3}. Čte text, který zapisují změny {4}, proto ji lze přijmout jen s nimi a zobrazuje se tam, kde leží jejich původní text.
+62	Vyberte změnu a porovnejte její zdroj před ní a po ní.
+63	Zdroj v původní podobě
+64	Zkušební běh
+65	{0} {1}
+66	Zkušební běh byl odmítnut: {0}
+67	Spusťte zkušební běh, který vypíše změny navržené pravidly. Dokud je nepoužijete, nic se nezmění.
+68	Pravidla se spouštějí nad kopiemi revize…
+69	Spuštěno bylo jen pravidlo „{0}“; příkaz Použít zapíše pouze jeho přijaté změny.
+70	Zkušební běh vybraného pravidla
+71	Pravidla se po zkušebním běhu změnila. Spusťte jej znovu, aby se vypsaly změny podle současných pravidel.
+72	Navržené změny: {0}. Shody: {1}. Změněné dokumenty: {2}. Přeskočené prázdné shody: {3}.
+73	↵
+74	Odmítnout
+75	Odmítnout vše
+76	Přidat pravidlo
+77	Pravidlo {0}
+78	Dokumenty, které pravidlo čte
+79	Pravidlo je zapnuto
+80	Shoda
+81	Pravidla
+82	Doslovný text
+83	Rozlišovat velikost písmen
+84	Přesunout dolů
+85	Přesunout nahoru
+86	Název
+87	Zatím tu nejsou žádná pravidla. Začněte přidáním pravidla.
+88	Najít
+89	Regulární výraz
+90	Odebrat pravidlo
+91	Nahradit čím
+92	{0}. {1}
+93	{0} · změny: {1}, shody: {2}
+94	{0} (vypnuto)
+95	{0} (nelze spustit)
+96	Rozsah
+97	Všechny obsahové dokumenty
+98	Zvolené dokumenty
+99	Pouze celá slova
+100	Exportovat pravidla
+101	Počet pravidel exportovaných do souboru {1}: {0}.
+102	Pravidla se provádějí v uvedeném pořadí nad textem obsahových dokumentů revize, nikdy nad jejich značkováním. Zkušební běh nic nezmění; příkaz Použít zapíše přijaté změny jako jeden krok, který lze vrátit příkazem Zpět. Originál se nikdy nemění.
+103	Importovat pravidla
+104	Počet pravidel importovaných ze souboru {1}: {0}; spusťte zkušební běh znovu.
+105	Pravidla nebyla exportována: {0}
+106	Pravidla nebyla importována: {0}
+107	⇥
+108	{0}. Doklady: {1}
+109	{0} · {1}
+110	vysoká spolehlivost
+111	nízká spolehlivost
+112	střední spolehlivost
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Navrhuje opravy textu OCR ve všech obsahových dokumentech revize. Každé pravidlo je vypnuté, dokud je nezapnete, a změnu navrhuje jen tam, kde pro ni svědčí doklady. Poznámky, odkazy a významné prázdné značky zůstávají zachovány. Náhled čte kopie revize a jejích platných konceptů. Zkontrolujte každou navrženou změnu i s doklady a přijaté změny použijte jako jeden krok, který lze vrátit příkazem Zpět. Originál se nikdy nemění.
+119	Přepis do ASCII (ztrátový)
+120	Přepíše písmena s diakritikou do ASCII, například đ jako dj a ß jako ss. Každá změna ztrácí informaci a je označena upozorněním; slovo, které v ASCII zapsat nelze, například slovo v cyrilici, zůstane beze změny.
+121	{0} ⚠
+122	Srbská cyrilice do latinky
+123	Normalizuje autorský text všech obsahových dokumentů revize, nikdy však značkování, atributy, komentáře, kód ani adresy. Náhled čte kopie revize a jejích platných konceptů; zkontrolujte každou změnu a přijaté změny použijte jako jeden krok, který lze vrátit příkazem Zpět. Originál se nikdy nemění.
+124	Normalizace
+125	Srbská latinka do cyrilice
+126	Jednoznačně odpovídá popsaným pravidlům.
+127	Zapíše všechny uvozovky, výpustky a pomlčky v ASCII pro systémy, které nic jiného nepřijímají.
+128	Jednoduchá interpunkce
+129	Převádí celá slova textu, jehož jazykem je srbština. Text v jiném jazyce, cizí slova, římské číslice, kód a adresy zůstávají beze změny; nejednoznačné lj, nj nebo dž a možná římská číslice se převedou s upozorněním.
+130	Zapíše uvozovky, apostrofy, pomlčky a výpustky podle zvyklostí jazyka daného textu: „…“ v srbštině, “…” v angličtině. Text bez určeného jazyka se řídí jazykem knihy; znaménko bez protějšku zůstane beze změny.
+131	Typografická interpunkce
+132	Převést i text bez určeného jazyka
+133	Změna {0} ({1}) v dokumentu {2} je {3}. {4}
+134	{0} · {1}
+135	{0}: „{1}“ · {2}
+136	Ponecháno beze změny
+137	Náhled
+138	Zobrazte náhled, který změny vypíše. Dokud přijaté změny nepoužijete, nic se nezmění.
+139	Čtou se kopie revize…
+140	Možnosti se po zobrazení náhledu změnily. Zobrazte náhled znovu, aby se vypsaly změny podle současných možností.
+141	Navržené změny: {0}. Změněné dokumenty: {1}. Místa ponechaná beze změny: {2}.
+142	Uložit nastavení
+143	bez zalomení
+144	konec stránky před
+145	začíná na pravé stránce
+146	začíná na levé stránce
+147	 /
+148	Shoda {0}: {1} v dokumentu {2}, řádek {3}, sloupec {4}, prvek <{5}>, kotva #{6}. Zdroj je zobrazen v původní podobě; kniha se nemění.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Zobrazte náhled nastavení, abyste viděli, čemu odpovídá. Náhled nic nezmění.
+151	Nastavení se po zobrazení náhledu změnilo. Zobrazte náhled znovu, abyste viděli, čemu odpovídá současné nastavení.
+152	Ukazuje, kde tiskový výstup nachází začátky kapitol, konce stránek, začátek čtení, první obrázek a položky obsahu ve všech dokumentech pořadí čtení revize. Náhled čte kopie revize a jejích platných konceptů a u každé shody uvádí dokument, řádek, sloupec a prvek. V knize se nic nezmění: příkaz Uložit nastavení zapíše toto nastavení do tiskového profilu jako jeden krok, který lze vrátit příkazem Zpět v inspektoru. Originál se nikdy nemění.
+153	Rozpoznání struktury
+154	Začátek kapitoly ({0})
+155	Úroveň obsahu {0}
+156	Pravidlo zalomení ({0})
+157	První obrázek, vynechaný z tisku: {0}
+158	Zde začíná čtení
+159	linka nad, {0}
+160	Začátky kapitol: {0}. Konce stránek: {1}. Položky obsahu podle úrovní: {2}. Nepřečtené dokumenty: {3}.
+161	Nepřečtené dokumenty
+162	Přidat fázi CSS
+163	Přidat fázi HTML
+164	Přidat fázi přesunu
+165	Přidat fázi textu
+166	Plán byl použit jako jeden krok. Fáze: {0}, dokumenty: {1}.
+167	Použít zvolené fáze
+168	{0} (navazuje na odmítnutou změnu)
+169	{0} (nová)
+170	{0}. {1} · {2}: „{3}“ → „{4}“
+171	;
+172	Dokumenty, které plán mění
+173	Navržené změny
+174	Po dřívějším odmítnutí se již nenavrhuje: {0}
+175	Plán byl spuštěn znovu. Zapisované změny: {0}, odmítnuté: {1}, již nenavrhované: {2}.
+176	Změněné řádky zvoleného dokumentu
+177	Zkušební běh plánu
+178	Zkušební běh byl zrušen; nic se nezměnilo.
+179	Plán nelze použít: {0}
+180	Plán se změnil; než jej použijete, spusťte zkušební běh.
+181	Zkušební běh, fáze {0} z {1}: {2}
+182	Zkušební běh se spouští…
+183	Zkušební běh dokončen. Fáze: {0}, změny: {1}, dokumenty: {2}. Zatím nebylo nic použito.
+184	Upravit pravidla
+185	Exportovat plán
+186	Importovat plán
+187	Přesun
+188	Odebrat fázi
+189	{0}. {1}: změny {2}, dokumenty {3}
+190	{0}. {1}: odmítnuto – {2}
+191	{0}. {1}: nespuštěno
+192	Zkušební běh podle fází
+193	Fáze {0} se provádí ve všech obsahových dokumentech.
+194	Pravidla fáze {0} byla ponechána; spusťte plán znovu.
+195	Fáze {0} se nyní provádí jako fáze {1}.
+196	Fáze {0} je vypnuta.
+197	Fáze {0} se opět provádí.
+198	Fáze {0} byla z plánu odebrána.
+199	Co jednotlivé fáze provedly; použijí se zvolené fáze
+200	{0}. {1} · {2} · pravidla: {3}
+201	{0}. {1} · {2} · pravidla: {3} · vypnuto
+202	Dokumenty, v nichž se zvolená fáze provádí (bez výběru: všechny obsahové dokumenty)
+203	Fáze {0} se provádí ve zvolených dokumentech, počet: {1}.
+204	Fáze plánu
+205	Zapnout nebo vypnout
+206	Přijaté změny ponechávají všechny dokumenty v původním stavu, proto nebylo nic zapsáno.
+207	Přijaté změny CSS ({0}) byly v dokumentech revize ({1}) použity jako jeden krok; lze jej vrátit příkazem Zpět.
+208	Přijaté heuristické opravy ({0}) byly v dokumentech revize ({1}) použity jako jeden krok; lze jej vrátit příkazem Zpět.
+209	Přijaté změny HTML ({0}) byly v dokumentech revize ({1}) použity jako jeden krok; lze jej vrátit příkazem Zpět.
+210	Přesunuté prvky: {0}, dokumenty: {1}.
+211	Přijaté normalizační změny ({0}) byly v dokumentech revize ({1}) použity jako jeden krok; lze jej vrátit příkazem Zpět.
+212	Projekt se během kontroly struktury změnil, proto její nastavení nebylo uloženo.
+213	Nastavení struktury bylo uloženo do tiskového profilu; lze je vrátit příkazem Zpět v inspektoru. Kniha se nezměnila.
+214	Tiskový profil již toto nastavení struktury obsahuje, proto nebylo nic uloženo.
+215	Přijaté transformační změny ({0}) byly v dokumentech revize ({1}) použity jako jeden krok; lze jej vrátit příkazem Zpět.
+216	Plán automatizace
+217	Počet fází exportovaných do souboru {1}: {0}.
+218	Počet fází importovaných ze souboru {1}: {0}.
+219	Soubor {0} nebyl importován: {1}
+220	Automatizace
+221	Plán
+222	Spustit
+223	Plán automatizace zatím neobsahuje žádné fáze.
+224	Probíhá zkušební běh plánu.
+225	Nejprve spusťte zkušební běh plánu.
+226	Zvolte alespoň jednu fázi, která proběhla.
+227	ID {0} se v tomto dokumentu již používá.
+228	Název kotvy musí být platné ID XML: písmeno nebo podtržítko a za ním písmena, číslice, spojovníky, tečky nebo podtržítka.
+229	Zvolte neprázdný podporovaný řádkový prvek, který chcete rozbalit.
+230	Zvolte podporovaný řádkový obalující prvek.
+231	Zvolte prostý text, podporované formátování nebo přizpůsobení cílovému stylu.
+232	Text ve schránce obsahuje znaky, které nelze uložit v XHTML.
+233	Obsah schránky překračuje limit pro vložení. Vložte menší výběr.
+234	Schránka neobsahuje žádný podporovaný text, který by šlo vložit.
+235	Značkování ve schránce je příliš hluboko vnořené. Vložte místo něj prostý text.
+236	Vybrané bloky nelze upravovat společně, aniž by ztratily strukturu nebo identitu.
+237	Tento výběr nelze v zobrazení Návrh rozdělit ani do něj vložit zalomení řádku.
+238	Tyto bloky nelze spojit, aniž by ztratily strukturu nebo atributy.
+239	První položku nelze odsadit, protože před ní není žádná jiná položka seznamu.
+240	Cíl s fragmentem musí označovat existující ID v prostředku XML.
+241	Odkazy mohou vést na místní prostředky knihy nebo na úplné adresy URL se schématem http, https, mailto a tel. Spustitelná a jiná schémata URL jsou blokována.
+242	Zadejte odkaz bez mezer na začátku a na konci a bez řídicích znaků.
+243	Tento seznam obsahuje i jiné podřízené prvky než položky seznamu. Zkontrolujte jeho strukturu v zobrazení Kód.
+244	Odsazení lze zmenšit, jen je-li vnořený seznam posledním obsahem nadřazené položky. Zkontrolujte obsah za ním v zobrazení Kód.
+245	Chcete-li vložit kotvu, umístěte kurzor do textu odstavce nebo nadpisu.
+246	Umístěte kurzor dovnitř prvku XHTML nebo vyberte jeho obsah.
+247	Umístěte kurzor dovnitř prvku nebo tagu XML.
+248	Umístěte kurzor na místo, kam patří tematický předěl, a nic nevybírejte.
+249	Aktivní validační profil nedovoluje vkládanou strukturu.
+250	Přejmenovat koncový tag
+251	Přejmenovat počáteční tag
+252	Přejmenovávejte mezi podporovanými řádkovými tagy nebo mezi tagy odstavců a nadpisů. Strukturní kontejnery a cizí prvky je nutné upravit přímo ve zdroji.
+253	Chcete-li upravit atributy, umístěte kurzor do prvku v těle dokumentu.
+254	Vyberte sousední odstavce nebo položky jednoho seznamu XHTML.
+255	Vyberte položky seznamu, u nichž chcete zvětšit nebo zmenšit odsazení.
+256	Nejprve vyberte obsah zdroje, který chcete obalit.
+257	Atribut {0} je uveden dvakrát.
+258	{0} není platný název nebo hodnota atributu.
+259	Prvek se změnil dříve, než byly jeho atributy použity. Otevřete Atributy znovu.
+260	ID {0} se v tomto dokumentu již používá.
+261	{0} není platné ID; ID je název XML bez mezer a dvojteček.
+262	Na ID {0} stále vedou odkazy nebo odkazy podle ID, počet: {1}; změňte je nebo místo toho ID přejmenujte.
+263	Tematický předěl patří do textu odstavce nebo mezi bloky těla či oddílu, nikoli do nadpisů, seznamů, tabulek nebo formátovaného textu na řádku.
+264	Tento prvek obsahuje blokový nebo nepodporovaný obsah; přejmenujte jej přímo ve zdroji.
+265	Rozbalit lze jen podporovaný řádkový obsah ve slučitelném nadřazeném prvku.
+266	Rozbalením by se ztratily atributy, například ID, jazyk, třídy nebo odkazy. Nejprve je upravte přímo ve zdroji.
+267	Obalit lze jen úplný řádkový obsah v těle XHTML; blokové nebo nepodporované prvky je nutné upravit přímo ve zdroji.
+268	Obsahový dokument EPUB musí mít kořenový prvek html v jmenném prostoru XHTML.
+269	Tag XML je neúplný.
+270	Zvolte sloupec v rozsahu vybraného řádku zdroje.
+271	Zvolte řádek v rozsahu aktuálního zdroje.
+272	Zvolte soubor EPUB, HTML nebo XHTML.
+273	Zvolte cílový soubor .epub pro zkontrolovanou kopii.
+274	Syntaxe CSS
+275	Dokument překračuje limit 64 MiB.
+276	Duplicitní prostředek EPUB: {0}
+277	Duplicitní prostředek: {0}
+278	Soubor EPUB překračuje limit velikosti po rozbalení.
+279	Soubor EPUB nemá v pořadí čtení žádné čitelné dokumenty XHTML.
+280	V souboru EPUB chybí META-INF/container.xml.
+281	Chybí soubor balíčku EPUB.
+282	Chybí cesta k balíčku EPUB.
+283	Zdroj EPUB musí mít kořenový prvek html v jmenném prostoru XHTML.
+284	K exportu EPUB je nutná revize ve formátu EPUB.
+285	Export musí vytvořit samostatnou zkontrolovanou kopii. Zvolte jinou cestu, než mají originál, revize, PDF nebo vstupní soubor projektu.
+286	Soubor překračuje vstupní limit 512 MiB.
+287	Neplatná absolutní cesta EPUB.
+288	Neplatná syntaxe CSS.
+289	Řádek {0}, sloupec {1}: {2}
+290	{0}: {1}
+291	V pořadí čtení chybí dokument: {0}
+292	Upravovat lze jen obsahové dokumenty HTML/XHTML.
+293	Otevřít zde lze jen odkazy na prostředky této načtené knihy.
+294	Cíl odkazu není prostředkem této načtené knihy: {0}
+295	Tento prostředek nelze zaregistrovat v manifestu EPUB revize.
+296	Obsah prostředku musí být inicializován.
+297	Manifest obsahuje pro tento prostředek vzájemně si odporující záznamy. Před úpravami je opravte v zobrazení Kód.
+298	Prostředek již neexistuje: {0}
+299	Cesta k prostředku vede mimo knihu.
+300	Vyberte obsahový dokument HTML/XHTML.

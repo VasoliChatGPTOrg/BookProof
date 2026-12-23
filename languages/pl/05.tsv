@@ -1,0 +1,300 @@
+1201	Uwagi z walidacji
+1202	Szkice bez walidacji pominięte w raporcie
+1203	Brak uwag z walidacji.
+1204	Walidacja: {0:u} · sprawdzona wersja projektu {1} · wyeksportowano z wersji {2}
+1205	Wyniki walidacji zatwierdzonej treści są nieaktualne.
+1206	Błędy: {0} · Ostrzeżenia: {1}
+1207	Raport z walidacji BookProof
+1208	Waliduj EPUB
+1209	Edytuj profil walidacji…
+1210	Otwórz poprzedni problem walidacji z listy
+1211	Otwórz następny problem walidacji z listy
+1212	Lista problemów walidacji jest pusta. Uruchom walidację lub wybierz inną ważność albo kategorię.
+1213	Lista uwag dotyczących dostępności jest pusta. Uruchom audyt dostępności lub zmień filtry.
+1214	Pokaż problemy walidacji o każdej ważności
+1215	Pokaż tylko błędy walidacji
+1216	Pokaż tylko ostrzeżenia walidacji
+1217	Pokaż tylko sugestie walidacji
+1218	Uruchom EPUBCheck
+1219	Ta kompilacja nie zawiera programu EPUBCheck. Wewnętrzna kontrola BookProof nie jest programem EPUBCheck i nigdy nie podaje jego wyniku; przed publikacją uruchom EPUBCheck osobno.
+1220	Anuluj trwającą walidację
+1221	Żadna walidacja nie jest w toku.
+1222	Zastosuj skopiowane formatowanie znaków
+1223	Pogrubienie
+1224	Motywy książki
+1225	Wyczyść bezpośrednie formatowanie znaków
+1226	Kopiuj formatowanie znaków
+1227	Najpierw skopiuj formatowanie znaków z miejsca kursora lub z zaznaczenia.
+1228	Utwórz styl nazwany
+1229	Usuń styl
+1230	Wstaw spację nierozdzielającą
+1231	Wstaw miękki łącznik
+1232	Kursywa
+1233	Modyfikuj styl nazwany
+1234	Wstawiono spację nierozdzielającą w szkicu.
+1235	Optymalizuj style
+1236	Zmień wielkość liter
+1237	Myślnik
+1238	Rodzaje myślników…
+1239	małe litery
+1240	Pary cudzysłowów…
+1241	Jak w zdaniu
+1242	Znak specjalny
+1243	Indeks dolny
+1244	Indeks górny
+1245	WIELKIE LITERY
+1246	Najpierw zaznacz edytowalny akapit wersji poprawionej.
+1247	Najpierw zaznacz tekst do sformatowania.
+1248	Wstawiono miękki łącznik w szkicu.
+1249	Przekreślenie
+1250	Poprawki typograficzne
+1251	Podkreślenie
+1252	Aktualizuj styl z zaznaczenia
+1253	Zastosuj styl: {0}
+1254	Zastosuj optymalizację
+1255	Zastosuj właściwość: {0}
+1256	Zastosuj do zaznaczonych akapitów
+1257	Zastosuj przejrzane poprawki
+1258	Łącz skonfigurowane wyrazy z następnym wyrazem spacją nierozdzielającą
+1259	Puste pola dziedziczą wartości z książki. Istniejące deklaracje w elementach i reguły !important mogą zastępować styl nazwany.
+1260	Nazwa szaty graficznej
+1261	Burgund
+1262	Klasyczny atrament
+1263	Las
+1264	Monochromatyczna
+1265	Ocean
+1266	Biuro
+1267	Piaskowiec
+1268	Łupek
+1269	Książka lub jej szkice zmieniły się, gdy okno stylu było otwarte. Otwórz je ponownie, aby przejrzeć bieżące style.
+1270	Przeglądaj motywy…
+1271	Zmień…
+1272	{0}   {1} ({2})
+1273	Zastosowano czcionkę do zaznaczonego tekstu wersji poprawionej.
+1274	Nie udało się zastosować czcionki: {0}
+1275	Wstawiono znak
+1276	Style znaków
+1277	Wybierz kolor: {0}
+1278	Wybierz rodzinę czcionek
+1279	Zwiń galerię
+1280	Czarny
+1281	Ciemnoniebieski
+1282	Ciemnozielony
+1283	Ciemnoczerwony
+1284	Szary
+1285	Zastosowano skopiowane formatowanie znaków do zaznaczonego tekstu szkicu.
+1286	Utwórz styl
+1287	Utwórz szatę graficzną
+1288	Utwórz styl z zaznaczenia
+1289	Pauza
+1290	Półpauza
+1291	Kreska cyfrowa
+1292	Kreska pozioma
+1293	Łącznik
+1294	Łącznik-minus
+1295	Znak minus
+1296	Łącznik nierozdzielający
+1297	Miękki łącznik
+1298	Dekoracja
+1299	Zmniejsz: {0}
+1300	Usuń {0}
+1301	Zastosowano formatowanie bezpośrednie do zaznaczonych akapitów.
+1302	Zaznaczone akapity: {0}. Zmieniają się tylko włączone właściwości. Niewłączone właściwości i wspólne style nazwane zachowują swoje wartości. Długości CSS wpisuj z jednostkami, jeśli są wymagane.
+1303	Zaznaczenie akapitów lub ich kod źródłowy zmieniły się, gdy okno było otwarte. Otwórz ponownie formatowanie akapitu dla bieżącego zaznaczenia.
+1304	Duplikuj {0}…
+1305	Pauza (—)
+1306	Półpauza (–)
+1307	Angielskie drukarskie
+1308	Istniejące style zachowują swój tag semantyczny. Utwórz nowy styl, aby wybrać inny tag.
+1309	Rodzina czcionek
+1310	Rozmiar (em, pt, px, %)
+1311	Wskaż, aby zobaczyć podgląd · Kliknij, aby zastosować
+1312	Cudzysłowy ostrokątne
+1313	Nagłówek
+1314	Wyróżnienie
+1315	Niebieski
+1316	Zielony
+1317	Bez wyróżnienia
+1318	Różowy
+1319	Żółty
+1320	{0}\n\nID: {1}\nKlasa: {2}
+1321	Zwiększ: {0}
+1322	Wyczyszczono bezpośrednie formatowanie znaków w aktywnym szkicu.
+1323	Skopiowano formatowanie znaków. Zaznacz tekst docelowy i wybierz „Zastosuj skopiowane formatowanie znaków”.
+1324	Zaktualizowano formatowanie znaków we wspólnym szkicu. Można to cofnąć; zastosuj szkic, aby zatwierdzić zmianę.
+1325	 · element {0}
+1326	Podaj punkt kodowy Unicode, który można zapisać w XHTML.
+1327	[niewidoczny]
+1328	Połącz prawdopodobne podziały wierszy z OCR
+1329	Zachowaj istniejący tag
+1330	Lewe wcięcie
+1331	Zmieniono odstęp między wierszami w zaznaczonych akapitach · Można to cofnąć
+1332	Podwójny
+1333	Pojedynczy
+1334	Dolny/górny cudzysłów
+1335	Zarządzaj stylami
+1336	Różne
+1337	{0} — różne: {1}
+1338	Modyfikuj {0}…
+1339	Modyfikuj styl
+1340	Usunięto nieużywany styl nazwany. Można to cofnąć.
+1341	Zaktualizowano {0} z zaznaczenia. Niezależne formatowanie lokalne zostało zachowane. Można to cofnąć.
+1342	 · bez klasy nazwanej
+1343	Nie zaznaczono akapitu.
+1344	Książka nie ma nieużywanych stylów użytkownika.
+1345	Wyrazy do łączenia, rozdzielone przecinkami
+1346	NFC · Składaj znaki
+1347	NFD · Rozkładaj znaki
+1348	Normalizuj rozłożone znaki diakrytyczne (NFC)
+1349	Uwzględnij spacje nierozdzielające
+1350	Zachowaj spacje nierozdzielające
+1351	Opcjonalne dosłowne zamiany, po jednej w wierszu: stare => nowe. Reguły są wykonywane kolejno i dokładnie uwzględniają wielkość liter. Normalizacja znaków diakrytycznych nigdy nie zgaduje brakujących akcentów.
+1352	Dosłowne zamiany OCR
+1353	Po
+1354	Zastosowano optymalizację stylów. Pliki: {0}. Można to cofnąć.
+1355	Przed
+1356	Ostrożne czyszczenie
+1357	Skonsoliduj wygenerowane formatowanie
+1358	Cały EPUB
+1359	Wyświetl podgląd czyszczenia wygenerowanych stylów w wybranym zakresie. Style autora, semantyka i tekst są zachowywane. Niepewne przypadki są pomijane. Tryb refaktoryzacji proponuje style nazwane i zawsze prosi o zgodę.
+1360	Tryb optymalizacji
+1361	Przygotowywanie podglądu optymalizacji stylów…
+1362	Przejrzyj dokładne proponowane zmiany kodu źródłowego. Anulowanie pozostawia wersję poprawioną bez zmian. Zastosowanie zatwierdza całość naraz; cofnięcie przywraca poprzedni stan wersji poprawionej.
+1363	Sugestie refaktoryzacji
+1364	Wybierz powtarzający się wzorzec akapitu i zatwierdź nazwę jego nowego stylu. Podgląd pokazuje wspólny kod CSS i dokładne zmiany XHTML. Zaimportowany CSS pozostaje nienaruszony. Zastosowanie tworzy jedną operację, którą można cofnąć.
+1365	Zakres
+1366	Nazwa zatwierdzonego stylu
+1367	Usunięte właściwości: {0} · Usunięte elementy span: {1} · Scalone elementy span: {2} · Usunięte nieużywane reguły: {3} · Skonsolidowane wzorce: {4} · Pominięte: {5}
+1368	Zaznaczone akapity zaczynają się teraz od nowej strony w czytnikach ze stronicowaniem; można to cofnąć.
+1369	Wyrównano zaznaczone akapity za pomocą klasy CSS wielokrotnego użytku · Można to cofnąć
+1370	Nie udało się zastosować zmiany akapitu: {0}
+1371	Zastosowano styl akapitu · CSS wielokrotnego użytku · Można to cofnąć
+1372	Style akapitów
+1373	Tag akapitu
+1374	Zmieniono tag zaznaczonych akapitów · Można to cofnąć
+1375	Przygotowywanie podglądu poprawek…
+1376	Podgląd poprawek
+1377	Dziedziczone z {0}: {1}
+1378	Ustawione w samym elemencie (atrybut style): {0}. Zastępuje style elementu.
+1379	Ustawione przez {0} w {1}, wiersz {2}: {3}
+1380	{0} … {1}   {2}
+1381	Wstawiono cudzysłowy.
+1382	Konwencja cudzysłowów
+1383	Angielskie podwójne
+1384	Angielskie pojedyncze
+1385	Ostrokątne
+1386	Dolny i górny (Europa Środkowa)
+1387	Dolny i górny (serbski, niemiecki)
+1388	Odwrócone ostrokątne
+1389	Pojedyncze ostrokątne
+1390	Proste podwójne
+1391	Proste pojedyncze
+1392	Użyj konwencji języka
+1393	Usuń miękkie łączniki
+1394	Usuń ukryte miękkie łączniki
+1395	Usuń
+1396	Zmień nazwę szaty
+1397	Szata graficzna zachowuje tożsamość, style i stan zastosowania; paleta kolorów książki się nie zmienia.
+1398	Zmień nazwę szaty graficznej „{0}”
+1399	Zmień nazwę: {0}
+1400	Zmień nazwę
+1401	Nowa nazwa zmienia tylko sposób, w jaki BookProof wyświetla styl. Jego selektor {0} i wszystkie odwołania do niego w książce pozostają bez zmian.
+1402	Zamień proste cudzysłowy
+1403	Szata graficzna
+1404	Szaty graficzne
+1405	Utwórz styl z zaznaczenia
+1406	Domyślne
+1407	Eksportuj bibliotekę stylów
+1408	Importuj bibliotekę stylów
+1409	Scal podobne style
+1410	Więcej stylów
+1411	Więcej szat graficznych
+1412	Czerwony
+1413	Usuń nieużywane style
+1414	Zamień styl
+1415	Prawe wcięcie
+1416	Zapisz bieżącą szatę jako motyw…
+1417	Zapisz styl
+1418	Zapisano styl: {0} · {1} · CSS wielokrotnego użytku
+1419	Zaznacz akapit w widoku wizualnym lub umieść w nim kursor w widoku kodu.
+1420	Najpierw zaznacz akapit w aktywnym źródle.
+1421	{0} · akapit {1}{2}{3}
+1422	{0} · zaznaczone akapity: {1}
+1423	Zaznaczony tekst
+1424	[miękki łącznik]
+1425	Odstęp po
+1426	Odstęp przed
+1427	Utworzono styl {0} z selektorem {1}; zastosuj go z galerii.
+1428	Właściwości zadeklarowane przez ten styl: {0}. Dziedziczone z książki: {1}.
+1429	Nowy styl {0} powstaje na podstawie {1}. Włącz właściwości lokalne, które ma definiować; zaznaczone akapity i pozostałe style się nie zmienią.
+1430	{0} – wariant
+1431	Importuj
+1432	Dodaj
+1433	{0} — koliduje z {1}
+1434	Dodaj jako kopię
+1435	Każda definicja jest sprawdzana, zanim cokolwiek się zmieni. Kolidujące definicje są domyślnie dodawane jako kopie z nową klasą, więc istniejące style pozostają; zamiana zachowuje istniejącą klasę i jej odwołania. Import to jeden krok, który można cofnąć.
+1436	Zamień istniejącą definicję
+1437	Pomiń
+1438	Wystąpienia {0}
+1439	Klasy
+1440	Efekt przy pierwszym użyciu
+1441	Książka nie ma klas.
+1442	Znajdź wystąpienia…
+1443	Przejdź do pierwszego użycia
+1444	Wszystkie klasy książki: skąd pochodzą, jakie reguły je wymieniają, jak często są używane i jaki dają efekt przy pierwszym użyciu.
+1445	Modyfikuj definicję…
+1446	Żaden arkusz stylów książki nie definiuje tej klasy.
+1447	Katalog stylów nie ma stylu dla tej klasy, dlatego edytuje się ją w jej arkuszu stylów.
+1448	Żaden element nie ma tej klasy, więc nie ma efektu do pokazania.
+1449	Otwórz regułę
+1450	Otwarto {0} ze spisu klas.
+1451	{0} zawiera błąd lub zmienił się od czasu odczytu klas, więc niczego nie otwarto.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Odczytywanie klas książki…
+1454	{0} · użycia: {1} · dokumenty: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · wewnątrz {3}
+1457	Reguły wymieniające klasę
+1458	Eksportuj
+1459	Zaznaczone definicje są zapisywane z selektorami, jednostkami i wartościami CSS w bibliotece z numerem wersji, którą można zaimportować do innych książek. Książka się nie zmienia.
+1460	Wyeksportowano definicje stylów (liczba: {0}) do {1}.
+1461	Scal
+1462	Style, które definiują ten sam tag z tymi samymi właściwościami, są od razu zaznaczone. Nagłówki, cytaty i inne role pozostają osobne, dopóki ich nie zaznaczysz.
+1463	Style do scalenia z nim
+1464	Odwołania przenoszone do zachowanego stylu: {0}; definicje usuwane z katalogu: {1}.
+1465	Zachowany styl
+1466	Nazwa
+1467	Jeszcze nieużywany w tej książce.
+1468	CSS książki
+1469	Styl wbudowany
+1470	Formatowanie bezpośrednie
+1471	Styl nazwany
+1472	Niezdefiniowany
+1473	{0} ¶
+1474	Podgląd stylu
+1475	Zmieniono nazwę stylu na {0}; jego selektor {1} pozostał bez zmian.
+1476	Zamieniono odwołania (liczba: {0}) do {1} na {2}; można to cofnąć.
+1477	Zamień
+1478	Bieżący dokument ({0})
+1479	W każdym dopasowanym elemencie zmienia się tylko klasa wybranego stylu. Inne klasy, style w elementach i lokalne zastąpienia pozostają, a zamiana to jeden krok, który można cofnąć.
+1480	Dopasowane elementy
+1481	Bez zmian: {0} · akapit {1} · <{2}> {3} (styl zastępczy wymaga innego tagu)
+1482	Zamień styl
+1483	Odwołania do zamiany: {0}; pozostawione: {1}.
+1484	Na styl
+1485	{0} (bieżący styl używa {1})
+1486	Zaktualizuj wspólny styl {0} ({1}) na podstawie zaznaczonych akapitów (liczba: {2}). Elementy, które używają go w całej książce: {3}. Przejmowane są tylko włączone właściwości lokalne; pola z różnymi wartościami wymagają podania jednej. Niezależne lokalne zastąpienia pozostają. Anulowanie nie zmienia książki.
+1487	Książka zmieniła się, gdy użycie stylów było otwarte; otwórz je ponownie.
+1488	Akapity używające stylu {0}: {1}
+1489	Zlicza wszystkie elementy zatwierdzonej książki, które mają klasę danego stylu, łącznie z użyciami wewnątrz tekstu i elementami z kilkoma klasami. Akapit bez klasy stylu używa domyślnego stylu swojego tagu.
+1490	Ten styl nie jest używany w książce.
+1491	{0} — użycia: {1}
+1492	Otwarto użycie stylu w {0}, akapit {1}.
+1493	{0} · akapit {1} · <{2}> {3}
+1494	Elementy używające stylu w tej książce: {0}; zapisanie zmieni je wszystkie.
+1495	Zaimportowano definicje stylów (liczba: {0}) z {1}; można to cofnąć.
+1496	Scalono style (liczba: {0}) w {1}; przeniesione odwołania: {2}. Można to cofnąć.
+1497	Sąd smaku\nStyl nazwany zapewnia spójność książki.
+1498	{0} → {1} · {2}
+1499	Zmiany są wprowadzane dopiero po podglądzie i zastosowaniu. Wybierz język dla cudzysłowów, łączenia wyrazów i reguł OCR; tekst oznaczony innym językiem pozostaje nienaruszony. Tekst bez oznaczenia przyjmuje wybrany język. Angielski, serbski, niemiecki i francuski mają domyślne konwencje cudzysłowów. Kod, odwołania i kod znaczników są chronione.
+1500	Tag języka

@@ -1,0 +1,300 @@
+2701	Puste pole dziedziczy metadane książki.
+2702	Zastąp ocenę
+2703	Puste pole dziedziczy ocenę książki z Calibre. Gwiazdki od 0 do 5, na przykład 4.5.
+2704	Zastąp serię
+2705	Puste pole dziedziczy metadane książki.
+2706	Zastąp numer w serii
+2707	Puste pole dziedziczy metadane książki.
+2708	Zastąp tagi
+2709	Puste pole dziedziczy metadane książki.
+2710	Zastąp tytuł
+2711	Puste pole dziedziczy metadane książki.
+2712	Zastąp klucz sortowania tytułu
+2713	Puste pole dziedziczy metadane książki.
+2714	Minimalna wysokość wiersza
+2715	Rodzina o stałej szerokości
+2716	Rozmiar czcionki o stałej szerokości
+2717	Usuń odstępy między akapitami
+2718	Pierwszy drukowany numer
+2719	Przesunięcie nieparzyste / parzyste
+2720	Wartości dodatnie przesuwają strony nieparzyste w prawo, a parzyste w lewo.
+2721	wył.
+2722	wł.
+2723	Orientacja
+2724	Min. wierszy szewca
+2725	Dodatkowe właściwości CSS do usunięcia
+2726	Profil urządzenia wyjściowego
+2727	Zaawansowana mapa numerów stron
+2728	Jeden zapis w każdym wierszu lub między średnikami; # rozpoczyna komentarz. Numeracja według stron fizycznych: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Warianty: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Odbicie lustrzane: align = outside, inside lub center. Szablony mogą też zawierać {{physical}} i {{historical}}. Nic z mapy nie jest uruchamiane.
+2729	Format po obcięciu
+2730	Kompresuj plik wyjściowy
+2731	Zgodność pliku wyjściowego
+2732	Docelowe DPI obrazów (0 = oryginalne)
+2733	Jakość JPEG przepróbkowanych obrazów
+2734	Zachowaj hiperlinki
+2735	Konspekt / zakładki PDF
+2736	Czytelny pośredni kod znaczników
+2737	Tagowany PDF
+2738	Preferuj źródłowy obraz okładki
+2739	Po włączeniu obraz zastępczy jest drukowany tylko dla książki bez własnej strony okładki; po wyłączeniu zastępuje on stronę okładki książki.
+2740	Zachowaj źródłowe rozmiary czcionek
+2741	Utwórz drukowany indeks
+2742	Użyj wymiarów urządzenia wyjściowego
+2743	Dla pliku PDF przeznaczonego na urządzenie, a nie do druku na papierze.
+2744	Interpunkcja
+2745	Zakres stron
+2746	Własny zakres stron
+2747	Wybrane strony według numerów w podglądzie, od 1. Zapis 5-9, 12 oznacza strony od 5 do 9 i stronę 12, 20- oznacza stronę 20 i wszystkie następne, a -4 oznacza pierwsze cztery strony.
+2748	Co zapisuje polecenie „Eksportuj PDF”: wszystkie strony, stronę pokazaną w podglądzie lub strony z własnego zakresu. Układ i numery stron pozostają takie jak w całym wydruku. Przy druku na arkuszach zapisywany jest każdy arkusz z jedną z tych stron, z obu stron.
+2749	Usuń pierwszy obraz
+2750	Napraw kolejność poziomów nagłówków
+2751	Rodzina bezszeryfowa
+2752	Normalizuj przerwy między scenami
+2753	Zamiennik przerwy między scenami
+2754	Rodzina szeryfowa
+2755	Orientacja arkusza
+2756	Arkusz fizyczny
+2757	Rozmiar strony na arkuszu
+2758	Opcja „Dopasuj do arkusza” równomiernie powiększa lub pomniejsza strony, aby wypełnić obszar, który drukarka może zadrukować. Skalę podają widok arkusza i inspekcja wstępna. Przy rozmiarze rzeczywistym nic nie jest skalowane.
+2759	Liczba stron w składce
+2760	Używane dla własnej składki: wielokrotność czterech, bo każdy złożony arkusz mieści cztery strony.
+2761	Rozmiar podstawowy
+2762	Skala rozmiarów czcionek
+2763	Rozmiary odpowiadające logicznym stopniom czcionki.
+2764	Nienumerowane strony początkowe
+2765	Zachowaj style wbudowane źródła
+2766	reguła @page
+2767	reguła dla p
+2768	reguła dla html lub body
+2769	Odstęp po akapicie
+2770	Odstęp przed akapitem
+2771	Początkowe miejsce czytania (XPath)
+2772	Zmieniono z {0}
+2773	Wyklucza ustawienie „{0}”, które też jest włączone: w wydruku nie działa żadne z nich
+2774	W profilu ustawiono wprost wartość pustą lub zero; zastępuje {0}
+2775	Z CSS książki ({1}): {0}
+2776	Z urządzenia wyjściowego: {0}
+2777	Z kierunku stron książki: {0}
+2778	Dziedziczone (domyślnie {0})
+2779	Zmienia tylko sposób pokazywania wartości w interfejsie; wydruk tego nie używa
+2780	Ustawione w profilu; zastępuje {0} z CSS książki
+2781	Ustawione w profilu; zastępuje {0} z kierunku stron książki
+2782	Wartość {0} z profilu nie jest akceptowana i nie działa. {1}
+2783	Ustawione w profilu
+2784	Działa tylko, gdy włączono ustawienie „{0}”
+2785	Działa tylko, gdy ustawienie „{0}” ma wartość „{1}”
+2786	Z CSS książki: {0}, bo włączono ustawienie „{1}”. Wartość {2} z profilu nie obowiązuje.
+2787	Z urządzenia wyjściowego: {0}, bo włączono ustawienie „{1}”. Wartość {2} z profilu nie obowiązuje.
+2788	{0}: {1}. Zapisano w profilu drukowania; używa tego wydruk wersji poprawionej.
+2789	Osadzaj tylko podzbiory czcionek
+2790	Uwzględnij wykryte rozdziały
+2791	Zezwól na powtórzone etykiety o różnych celach
+2792	Wyklucz tytuły (wyrażenie regularne)
+2793	XPath poziomu 1
+2794	XPath poziomu 2
+2795	XPath poziomu 3
+2796	Maks. liczba zastępczych linków spisu treści
+2797	Źródło spisu treści
+2798	Spis treści do druku
+2799	Próg linków zastępczych
+2800	Nagłówek spisu treści
+2801	Transliteracja
+2802	Wyświetlane jednostki
+2803	Połącz złamane wiersze
+2804	Współczynnik łączenia wierszy
+2805	Poziom dziennika
+2806	Min. wierszy bękarta
+2807	CSS książki nie zawiera żadnego z tych ustawień wydruku.
+2808	CSS książki określa: {0}. Dziedziczy to każde ustawienie, którego nie określa profil.
+2809	Pominięto arkusze stylów przekraczające limit znaków ({1}): {0}.
+2810	Spis treści i indeks
+2811	Okładka i metadane
+2812	CSS i style
+2813	Diagnostyka
+2814	Czcionki
+2815	Heurystyki
+2816	Kategoria ustawień wydruku
+2817	Ustawienia strony
+2818	Akapity
+2819	Ustawienia PDF
+2820	Nagłówki i stopki stron
+2821	Arkusz i oprawa
+2822	Wykrywanie struktury
+2823	Normalizacja tekstu
+2824	Reguły przekształceń
+2825	Zmień: {0}
+2826	{0} ({1}): wartość {2} nie jest akceptowana, więc pole dziedziczy
+2827	{0}: ustawienie nieobsługiwane, zachowane bez zmian
+2828	Te pola nie mają tu wpływu i przy eksporcie są zapisywane bez zmian. Wybierz odrzuconą wartość, aby pokazać jej pole; Enter przenosi do niego.
+2829	Uwagi do profilu ({0})
+2830	Grupa ustawień wydruku
+2831	Zachowaj tę kategorię po otwarciu innej karty wstążki wydruku
+2832	Tylko zmienione ustawienia
+2833	Nie otwarto książki, więc ustawienia dziedziczą tylko z urządzenia i wartości domyślnych.
+2834	Żadne ustawienie wydruku nie pasuje.
+2835	Strony książki biegną od prawej do lewej, więc jest ona oprawiona przy prawej krawędzi, chyba że profil określa inną krawędź.
+2836	Ponów zmianę ustawienia wydruku
+2837	Ponów zmianę ustawienia wydruku: {0}
+2838	Resetuj kategorię
+2839	Resetuj: {0}
+2840	Resetuj grupę
+2841	Reguły przekształceń zapisane w profilu: {0}. Edytują je polecenia reguł tekstu, CSS i HTML (zgłoszenia #454–#456).
+2842	Znajdź ustawienie wydruku
+2843	Zapisano w profilu drukowania „{0}”. Wydruk wersji poprawionej jest składany z tymi ustawieniami, z wyjątkiem tych, przy których podano, że wydruk jeszcze ich nie stosuje.
+2844	Cofnij zmianę ustawienia wydruku
+2845	Cofnij zmianę ustawienia wydruku: {0}
+2846	{0}: nieobsługiwane, zachowane bez zmian
+2847	Miejsca bez strony: {0}.
+2848	Strony są drukowane w skali {0} %, aby zmieściły się na arkuszu.
+2849	Zapełnienie ostatniej składki – strony: {0} z {1}.
+2850	Części książki
+2851	Układ strony
+2852	Przygotowanie
+2853	Wydruk
+2854	Typografia
+2855	Normalizacja tekstu, heurystyki i wykrywanie struktury znów dziedziczą ustawienia.
+2856	Projekt używa zachowanego profilu drukowania „{0}”.
+2857	Nie udało się zapisać profilu drukowania.
+2858	Profil drukowania „{0}” jest kopią poprzedniego.
+2859	Profil drukowania „{0}” zachowano wśród własnych zestawów ustawień.
+2860	Profil drukowania
+2861	Nowy profil drukowania „{0}”: wszystkie ustawienia dziedziczą.
+2862	Nie zmieniono ustawienia „{0}”: {1}
+2863	Ustawienie „{0}” znajduje się w inspektorze ustawień wydruku.
+2864	Użyj profilu „{0}”
+2865	Przed: oryginał
+2866	Przed: profil sprzed „{0}”
+2867	Nie udało się utworzyć wydruku do porównania: {0}
+2868	Polecenie „{0}” wymaga oryginału lub ustawienia wydruku zmienionego w tym projekcie, aby było z czym porównać wydruk.
+2869	Nie ma z czym porównać wydruku: projekt nie ma oryginału ani wcześniejszego profilu.
+2870	Zapisano diagnostykę wydruku w {0}.
+2871	Nie zapisano diagnostyki wydruku: {0}
+2872	Składanie wydruku…
+2873	Zmieniła się książka, szkice, profil drukowania lub widok wydruku. Spróbuj ponownie.
+2874	Ostrzeżenia w inspekcji wstępnej: {0}.
+2875	Wyeksportowano PDF do {1}. Strony: {0}.
+2876	Wyeksportowano PDF do {1}. Strony arkuszy: {0}.
+2877	Nie udało się utworzyć podglądu wydruku: {0}
+2878	Drukowanie wymaga aplikacji na komputer; ta wersja nie ma silnika wydruku.
+2879	Zapisano raport z wydruku w {0}.
+2880	Nie zapisano raportu z wydruku: {0}
+2881	Osadzono {0} w profilu drukowania.
+2882	Nie udało się osadzić okładki. {0}
+2883	Osadź okładkę z pliku…
+2884	Wyeksportowano profil drukowania „{0}” do {1}.
+2885	Importuj plik profilu…
+2886	Zaimportowano profil drukowania „{0}” z {1}.
+2887	Nie udało się zaimportować {0}: {1}
+2888	Wydruk stosuje ustawienia PDF i diagnostyki z profilu: {0}.
+2889	Drukarka
+2890	Strony papieru
+2891	Papier
+2892	Skalowanie
+2893	Dopasuj do papieru
+2894	Drukuj
+2895	Brak dostępnej drukarki. Polecenie „Eksportuj PDF” zapisuje ten sam wydruk w pliku, który można wydrukować w dowolnym programie.
+2896	Sprawdzanie możliwości drukarki…
+2897	Jednostronnie
+2898	Dwustronnie, obrót wzdłuż długiej krawędzi
+2899	Dwustronnie, obrót wzdłuż krótkiej krawędzi
+2900	Jak strony, {0}
+2901	Papier w drukarce
+2902	Strony, {0}, są większe niż papier i przy rozmiarze rzeczywistym stracą krawędzie.
+2903	Strony, {0}, są mniejsze niż papier i zostaną wydrukowane na jego środku.
+2904	Ta drukarka pozostawia przy krawędziach {0} {2} pustego miejsca, więcej niż {1} {2} założone w profilu.
+2905	Ta drukarka nie odwraca papieru samodzielnie, więc drukuje po jednej stronie.
+2906	Poprzedni wydruk jest jeszcze wysyłany do drukarki.
+2907	Nie wydrukowano: {0}
+2908	Wysłano wydruk do: {0}.
+2909	Przekazano wydruk do okna drukowania tego urządzenia.
+2910	Składanie wydruku…
+2911	Wysyłanie wydruku…
+2912	Zatrzymano składanie wydruku. Rozpocznie się ponownie po następnej zmianie w książce lub profilu.
+2913	Żadna czcionka nie ma glifu dla „{0}” (U+{1}); na stronie widać w tym miejscu pusty prostokąt.
+2914	Profil wymaga PDF/UA-1, do czego potrzebny jest język tekstu, a nie podaje go ani książka, ani profil; plik jest tagowany, ale nie deklaruje zgodności z PDF/UA-1.
+2915	{0} Wydruk nie używa tego pliku czcionki z książki i składa jego tekst czcionką zastępczą.
+2916	Nie można użyć pliku czcionki „{0}” z książki: jest uszkodzony, zaszyfrowany lub w formacie, którego BookProof nie obsługuje. Wydruk składa jego tekst czcionką zastępczą.
+2917	Plik czcionki „{0}” z książki nie podaje praw do osadzania, które BookProof może odczytać. Wydruk używa go bez potwierdzenia, że licencja zezwala na osadzanie.
+2918	Pozycja spisu treści „{0}” nie prowadzi do żadnego miejsca w drukowanej książce; nie ma strony.
+2919	Filtr spisu treści „{0}” nie jest wyrażeniem regularnym, którego można użyć; nie pominięto żadnej pozycji.
+2920	Etykiety stron w drukowanym spisie treści nie ustabilizowały się: strony podane przy niektórych pozycjach mogą różnić się od stron, do których one prowadzą.
+2921	{0} zawiera już tekst Unicode; nie zastosowano do niego kodowania wejściowego {1}.
+2922	Nie można odczytać {0} jako {1}; do wydruku użyto kodowania zadeklarowanego w pliku.
+2923	Profil wyłącza osadzanie czcionek lub ich podzbiorów. Plik PDF mimo to zawiera podzbiory używanych czcionek.
+2924	Skala rozmiarów czcionek musi zawierać rozmiary w punktach, od najmniejszego (wymagana liczba: {0}). Użyto skali domyślnej.
+2925	Przypis dolny „{0}” z {1} jest wyższy niż dolna część strony, a wydruk nie może go podzielić, więc brakuje go w wydruku. Umieść przypisy dolne za rozdziałem, za książką lub tak jak w źródle.
+2926	Przypis dolny „{0}” w {1} wydrukowano na stronie PDF {2}. Pierwsze odwołanie do niego jest na stronie PDF {3}.
+2927	Dzielenie wyrazów jest włączone, ale część tekstu nie ma zadeklarowanego języka. Takie wyrazy są dzielone tylko w miejscach miękkich łączników.
+2928	Automatyczne dzielenie wyrazów nie znalazło miejsc podziału w sprawdzonych wyrazach dla języka {0}.
+2929	Termin „{0}” ma w indeksie wiele haseł (liczba: {1}); drukowany indeks łączy ich strony w jednym haśle.
+2930	Drukowany indeks jest włączony, ale w książce nie oznaczono żadnego terminu indeksu; indeks nie zostanie wydrukowany.
+2931	Hasło indeksu „{0}” wskazuje miejsce, którego nie ma w drukowanej książce; nie podano dla niego strony.
+2932	Hasło indeksu „{0}” ponownie wskazuje {1}, co robi już wcześniejszy lokalizator; drukowany indeks podaje tę stronę raz.
+2933	Hasło indeksu „{0}” wskazuje {1}, gdzie w książce nie oznaczono terminu indeksu; drukowany indeks pomija tę stronę.
+2934	Etykiety stron w drukowanym indeksie nie ustabilizowały się: strony podane przy niektórych hasłach mogą różnić się od stron ich terminów.
+2935	Książka nie ma sekcji indeksu; drukowany indeks znajduje się w osobnym dokumencie za ostatnim, pod nagłówkiem indeksu z profilu.
+2936	{0} Wydruk składa tekst tą zainstalowaną czcionką, a silnik nie może pominąć w pliku PDF czcionki, której używa. Przed rozpowszechnieniem pliku PDF wybierz inną czcionkę.
+2937	Plik PDF zawiera metadane XMP tylko wtedy, gdy podano datę publikacji, więc nie zapisano w nim tych pól: {0}.
+2938	PDF/A dopuszcza tylko zadeklarowane schematy metadanych, więc w pliku PDF nie zapisano tych pól: {0}.
+2939	Odwołanie do przypisu „{0}” w {1} nie prowadzi do żadnego przypisu drukowanej książki; jego link donikąd nie prowadzi.
+2940	Odwołanie do przypisu „{0}” w {1} prowadzi do identyfikatora, który powtarza się w dokumencie (elementy: {2}); wydruk łączy je z pierwszym z nich.
+2941	Język wydruku w profilu nie jest tagiem języka, takim jak „sr-Latn”. Użyto języka książki.
+2942	W profilu włączono zarówno „brak odstępów między akapitami”, jak i „pusty wiersz między akapitami”. Te ustawienia wykluczają się, więc żadne nie działa.
+2943	Wydruk nie stosuje ustawienia „{0}” zgodnie z profilem: ta wersja tego nie potrafi.
+2944	Reguły CSS w profilu drukowania wymagają zachowania stylów wbudowanych.
+2945	Heurystyki nie mogły odczytać {0}; dokument jest drukowany bez zmian.
+2946	Wcięcia ze spacji pozostają w wydruku bez zmian, bo nie udało się ustawić ich wcięcia CSS: {0}
+2947	Propozycje heurystyk zbyt niepewne, aby zastosować je w wydruku automatycznie: {0}; przejrzyj je poleceniem „Przetwarzanie heurystyczne”.
+2948	Tylko reguły tekstu w profilu drukowania obsługują wyrażenia regularne.
+2949	Reguła wydruku {0}
+2950	Nie zastosowano reguły wydruku {0}. {1}
+2951	Nagłówek strony lub stopka się nie mieści: na marginesie brakuje miejsca przy tej odległości albo tekst jest szerszy niż obszar tekstu.
+2952	Nagłówek strony lub stopka zawiera „{0}”, co nie jest symbolem zastępczym; drukuje się w tej postaci.
+2953	Deklaracje skrócone w {1} zachowane bez zmian, bo ich wartości nie można rozdzielić z całą pewnością: {0}.
+2954	Wysokości wierszy w {1}, których nie udało się porównać z minimalną wysokością wiersza i zachowano bez zmian: {0}.
+2955	Deklaracje skrócone w {1}, które zachowują kolor, bo filtr kolorów nie usuwa kolorów ze skrótów, których nie rozwija: {0}.
+2956	{0}, wiersze {1}
+2957	{0} nie używa tych samych arkuszy stylów co pierwszy dokument; w układzie wydruku każdy arkusz stylów dotyczy całej książki.
+2958	Układ wydruku nie może narysować obrazu {0}.
+2959	Układ wydruku nie może wczytać {0}; elementy, które się do tego odwołują, są drukowane bez tego zasobu.
+2960	Nie można zdekodować {0} zgodnie z zadeklarowanym kodowaniem; dokument nie jest drukowany.
+2961	{1} zawiera treść, której wydruk nie może złożyć zgodnie z zamysłem książki: <{0}>, {2}×. Porównaj wydrukowane strony z książką.
+2962	Wzór w {0} jest szerszy niż strona i zostaje przez nią ucięty.
+2963	Tekst „{0}” jest ucięty przez ramkę, w której się znajduje.
+2964	Układ wydruku nie stosuje atrybutów {1} elementu głównego lub elementu body w {0}.
+2965	Kolejność czytania zawiera {0}, ale w książce tego nie ma; dokument nie jest drukowany.
+2966	Zestaw marginesów „{0}” jest nieznany; strony używają marginesów „{1}”.
+2967	Przesunięcie stron nieparzystych i parzystych wysuwa tekst o {0:0.#} pt poza linię cięcia; ten margines ma w wydruku wartość zero.
+2968	Spis treści
+2969	Indeks
+2970	Przypisy
+2971	Wyrażenie początku czytania „{0}” nie wybiera żadnego elementu; plik PDF otwiera się na pierwszej stronie.
+2972	Tożsamość kotwicy kalibracji jest niejednoznaczna.
+2973	Przypis dolny {0}
+2974	Drukowana etykieta, która nie jest liczbą, wymaga kalibracji.
+2975	Mapowanie nie daje dodatniego fizycznego numeru strony PDF.
+2976	Przejście przez projekcję wymaga dokumentu.
+2977	Tożsamość znacznika źródłowego jest niejednoznaczna.
+2978	Brakuje znacznika źródłowego.
+2979	Przypis bez odwołania {0}
+2980	Zachowany załącznik projektu koliduje z bieżącym wpisem: {0}
+2981	W międzyczasie zmieniły się adnotacje; spróbuj ponownie.
+2982	Zastosuj lub porzuć szkice, zanim zastąpisz książkę.
+2983	Zastosuj lub porzuć szkice {0}, zanim cofniesz lub ponowisz zatwierdzone zmiany.
+2984	Bufor należy do innej sesji.
+2985	Zapisz kopię zgodności pod inną nazwą pliku. Oryginalny projekt jest chroniony przed zastąpieniem.
+2986	Popraw nieprawidłowe szkice kodu źródłowego, zanim zaczniesz edytować tę treść.
+2987	Konflikt szkicu w {0}; wczytaj ponownie lub porzuć szkic.
+2988	Historia szkicu nie odpowiada już kodowi źródłowemu.
+2989	{0} ma nieprawidłowy szkic. Popraw go lub porzuć, zanim wersja poprawiona się zmieni; prawidłowe szkice są zatwierdzane razem ze zmianą.
+2990	W międzyczasie zmieniło się pismo odręczne; spróbuj ponownie.
+2991	Nieprawidłowy manifest projektu.
+2992	Nieprawidłowe ustawienia obszaru roboczego; przywrócono widoki domyślne.
+2993	Brakująca książka: {0}
+2994	Po tej stronie porównania nie ma książki do usunięcia.
+2995	To nie jest projekt BookProof.
+2996	Najpierw otwórz książkę.
+2997	Najpierw otwórz EPUB wersji poprawionej.
+2998	Najpierw otwórz wersję poprawioną.
+2999	Zmieniła się wersja poprawiona, szkice lub profil. Ponownie wyświetl podgląd optymalizacji.
+3000	Zakres porównania w projekcie nie jest obsługiwany. Projektu nie otwarto ani nie zmieniono.

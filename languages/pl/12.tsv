@@ -1,0 +1,300 @@
+3301	Poprzedni rozdział
+3302	Poprzedni nagłówek
+3303	Poprzedni ekran
+3304	Rozdziały
+3305	Czysty ekran
+3306	Rysuj
+3307	Układ tekstu
+3308	Wyróżnij
+3309	Marginesy
+3310	Nawigacja
+3311	Czytanie
+3312	Recenzja
+3313	Strony źródłowe
+3314	Oznaczenia tekstu
+3315	Podkreśl
+3316	Węższy margines notatek
+3317	Szerszy margines notatek
+3318	Otwórz zasób tekstowy, aby dodać zakładkę.
+3319	To jest pierwszy rozdział książki.
+3320	To jest ostatni rozdział książki.
+3321	Najpierw otwórz dokument w widoku czytania.
+3322	Wybierz zakładkę.
+3323	Wybierz adnotację.
+3324	Najpierw zaznacz tekst, do którego chcesz dodać adnotację.
+3325	W książce nie ma dalszych stron źródłowych.
+3326	W książce nie ma wcześniejszych stron źródłowych.
+3327	Ta książka nie ma listy stron ani znaczników stron.
+3328	Strony z etykietą {1}: {0}
+3329	Strona źródłowa {0} · {1} z {2}
+3330	Strony źródłowe zmieniły się; wybierz stronę ponownie.
+3331	Bibliografia
+3332	Nagłówek
+3333	Wstawia pozycje cytowane i dołączone wprost, wyrenderowane w stylu {0}, w miejscu kursora w {1} jako jedną zmianę, którą można cofnąć.
+3334	Pozycje: {0} · połączone cytowania: {1}
+3335	Połączone cytowania pominięte, bo ich tekstu nie ma już w kolejności czytania książki: {0}.
+3336	Pozycje
+3337	… i więcej (pozostałe pozycje: {0}).
+3338	Wstaw bibliografię
+3339	Wstawiono bibliografię do szkicu. Pozycje: {0}.
+3340	Dokument lub kursor zmienił się, gdy okno bibliografii było otwarte, więc niczego nie wstawiono.
+3341	Wstawia pozycje cytowane i dołączone wprost, wyrenderowane w stylu {0}, po ostatnim bloku {1} jako jedną zmianę, którą można cofnąć.
+3342	Wstawia pozycje cytowane i dołączone wprost, wyrenderowane w stylu {0}, w nowym dokumencie po {1} jako jedną zmianę, którą można cofnąć.
+3343	Wstawiono bibliografię w {1}. Pozycje: {0}.
+3344	Poziom nagłówka
+3345	Nagłówek {0}
+3346	Położenie
+3347	W miejscu kursora
+3348	Na końcu książki
+3349	W osobnym dokumencie
+3350	Te ustawienia są zapisywane w projekcie. Użyj polecenia „Odśwież cytowania”, aby zastosować zmiany w istniejącej wygenerowanej bibliografii i w tym samym kroku zaktualizować jej cytowania.
+3351	Dołącz także te pozycje, jeśli nie są cytowane
+3352	Najpierw połącz cytowanie lub wybierz pozycje w ustawieniach bibliografii.
+3353	Umieść kursor w rozdziale należącym do kolejności czytania książki albo wybierz inne położenie w ustawieniach bibliografii.
+3354	Format cytowań: {0}. {1} Decyduje o tym styl projektu {2}; aby go zmienić, wybierz inny w „Styl cytowania”.
+3355	Cytowania trafiają do przypisów dolnych.
+3356	Cytowania pozostają w tekście.
+3357	Styl {0} nie definiuje bibliografii, więc polecenie „Wstaw bibliografię” nie działa, dopóki jest on stylem projektu.
+3358	Położenie: {0}
+3359	Użyj ustawień
+3360	Zapisano ustawienia bibliografii w projekcie. Książka pozostaje bez zmian, dopóki nie użyje ich polecenie „Wstaw bibliografię” lub „Odśwież”.
+3361	Szukaj stylów
+3362	Style cytowania
+3363	Do wyszukiwania nie pasuje żaden styl.
+3364	Importuj plik CSL…
+3365	Nie można użyć pliku stylu: {0}
+3366	{0} (zaimportowany)
+3367	{0} · styl projektu
+3368	Język cytowań
+3369	Domyślny dla stylu
+3370	angielski (Stany Zjednoczone)
+3371	serbski (alfabet łaciński)
+3372	serbski (cyrylica)
+3373	{0} · {1} · zaktualizowano {2}
+3374	Styl wbudowany
+3375	Zaimportowany z pliku lokalnego i przechowywany w projekcie
+3376	autor-data
+3377	autor
+3378	numeryczny
+3379	etykieta
+3380	przypisy
+3381	nie podano formatu cytowań
+3382	Wbudowany styl zmienił się od czasu wybrania go w projekcie (zapisana wersja: {0}). Ponowne użycie zapisze bieżącą wersję.
+3383	Podgląd renderuje wszystkie używane części stylu.
+3384	Elementy, których podgląd nie renderuje ({0}):
+3385	Wybierz styl, aby wyświetlić podgląd cytowań i bibliografii.
+3386	Cytowania w książce (pierwsze {0} z {1})
+3387	W książce nie ma jeszcze połączonych cytowań; bibliografia pokazuje pierwsze pozycje biblioteki.
+3388	W projekcie nie ma pozycji do pokazania w podglądzie.
+3389	Ten styl nie definiuje bibliografii.
+3390	Nie udało się wyrenderować podglądu: {0}
+3391	Użyj stylu
+3392	Styl cytowania projektu to teraz {0}. Tekst cytowań w książce pozostaje bez zmian.
+3393	Ponownie renderuje cytowania i bibliografię wygenerowane przez BookProof w stylu {0} ({1}), według bieżącej kolejności czytania książki, tak aby ich numery, pozycje i oznaczenia literowe przy roku odpowiadały książce. Tekst połączonych cytowań oraz ręcznie zmienione cytowania wygenerowane pozostają bez zmian. Nic się nie zmieni, dopóki nie zastosujesz odświeżenia, które jest jedną zmianą, którą można cofnąć.
+3394	Zmiany: {0}; dokumenty: {1}.
+3395	Wygenerowane cytowania i bibliografia są już zgodne ze stylem projektu i kolejnością czytania książki.
+3396	Cytowanie {0} · {1}#{2}
+3397	Pozycja bibliografii {0} · {1}#{2}
+3398	Język bibliografii · {0}#{1}
+3399	Nagłówek bibliografii · {0}#{1}
+3400	Numer przypisu cytowania {0} · {1}#{2}
+3401	Cytowanie {0} przechodzi do przypisu dolnego · {1}#{2}
+3402	Cytowanie {0} przechodzi z przypisu dolnego do tekstu · {1}#{2}
+3403	Przed: {0}
+3404	Po: {0}
+3405	(brak)
+3406	Zachowane bez zmian
+3407	Można odświeżyć wszystkie wygenerowane cytowania i bibliografię.
+3408	Połączony tekst w {0}#{1} pozostaje „{2}”; styl renderuje „{3}”.
+3409	Wygenerowane cytowanie w {0}#{1} zmieniono ręcznie na „{2}” i pozostaje ono bez zmian; styl renderuje „{3}”.
+3410	Wygenerowane cytowanie w {0}#{1} znajduje się wewnątrz tekstu połączonego cytowania i pozostaje „{2}”; styl renderuje „{3}”.
+3411	Styl nie renderuje tekstu dla {0}#{1}, więc to miejsce pozostaje bez zmian.
+3412	Wygenerowana bibliografia w {0}#{1} zawiera treść inną niż wygenerowane pozycje i pozostaje bez zmian.
+3413	Wygenerowana bibliografia w {0}#{1} nie zaczyna się od nagłówka ze zwykłym tekstem, więc jej nagłówek „{2}” pozostaje bez zmian zamiast zapisanego „{3}”.
+3414	Przypis dolny wygenerowanego cytowania w {0}#{1} zawiera więcej niż cytowanie „{2}” i pozostaje bez zmian; styl renderuje w tekście „{3}”.
+3415	Zastosuj odświeżenie
+3416	Odświeżone cytowania i pozycje bibliografii: {0}; dokumenty: {1}.
+3417	Odświeżanie zmienia wersję poprawioną. Wybierz dokument wersji poprawionej; oryginał i PDF są tylko do odczytu.
+3418	Import biblioteki bibliograficznej jest dostępny w aplikacji na komputer.
+3419	Biblioteka lokalna
+3420	Biblioteka projektu
+3421	Wybierz miejsce docelowe
+3422	Miejsce docelowe importu
+3423	Pozycje: {0} · Do importu: {1} · Duplikaty: {2} · Konflikty: {3} · Nieprawidłowe: {4}. Zaimportowane zostaną tylko nowe pozycje.
+3424	Zaimportowane pozycje bibliograficzne: {0}.
+3425	Biblioteka lokalna zmieniła się, gdy import był otwarty. Rozpocznij import ponownie, aby zobaczyć bieżące pozycje.
+3426	Nie udało się odczytać lokalnej biblioteki bibliograficznej.
+3427	Najpierw zaimportuj do projektu bibliotekę bibliograficzną.
+3428	Połączono „{0}” bez zmiany tekstu. Pozycje bibliograficzne: {1}.
+3429	Znajdź pozycję
+3430	Pozycje bibliograficzne
+3431	Bez lokalizatora
+3432	Lokalizator
+3433	Wartość lokalizatora
+3434	Strona
+3435	Rozdział
+3436	Sekcja
+3437	Akapit
+3438	Tom
+3439	Połącz
+3440	Tekst cytowania „{0}” w {1}. Tekst nie zostanie zmieniony.
+3441	wydanie {0}
+3442	W tym projekcie nie ma połączonych cytowań.
+3443	Rozłącz
+3444	Cytowania w zaznaczeniu
+3445	Cytowania w tym dokumencie
+3446	Wszystkie cytowania w książce
+3447	Rozłącz
+3448	Usuwane są tylko połączenia z pozycjami biblioteki. Tekst cytowań, bibliografia, przypisy, identyfikatory i pozycje pozostają bez zmian.
+3449	Połączenia cytowań do usunięcia: {0}.
+3450	Usunięte połączenia cytowań: {0}; tekst pozostaje bez zmian.
+3451	Cytowane pozycje, w kolejności
+3452	Przedrostek
+3453	Przyrostek
+3454	Pomiń autora
+3455	Przenieś w górę
+3456	Przenieś w dół
+3457	Usuń
+3458	Dodaj
+3459	W zaznaczeniu nie ma pojedynczego połączonego cytowania. Zaznacz je albo połącz tekst poleceniem „Połącz istniejące”.
+3460	Zaktualizowano „{0}”; tekst pozostaje bez zmian. Cytowane pozycje: {1}.
+3461	W miejscu kursora w {0}. Cytowanie jest renderowane w języku tekstu: „{1}”.
+3462	Zaznaczony tekst: „{0}”
+3463	Zaznaczony tekst
+3464	Zachowaj go i dodaj cytowanie w miejscu kursora
+3465	Zamień go na cytowanie
+3466	Dodaj pozycję, aby zobaczyć cytowanie.
+3467	Wstaw
+3468	Kursor, szkic lub biblioteka zmieniły się podczas tworzenia cytowania. Niczego nie wstawiono; dodaj cytowanie ponownie.
+3469	Zmieniło się zaznaczenie, szkic lub biblioteka. Zaznacz cytowanie ponownie, aby je połączyć.
+3470	Wstawiono cytowanie „{0}” w {1}.
+3471	Pozycje z własnej biblioteki tego projektu. Nic nie jest odczytywane z biblioteki internetowej. Dwukrotne kliknięcie przenosi do miejsca, w którym cytowano pozycję.
+3472	Pozycje: {0} · cytowane: {1} · niecytowane: {2} · cytowania: {3} · nieznalezione miejsca: {4}
+3473	Źródła
+3474	Miejsca, w których cytowano źródło
+3475	{0}. {1} – „{2}”
+3476	{0} · {1} {2}
+3477	{0} – „{1}” – {2}
+3478	cytowanego tekstu nie ma już w książce
+3479	cytowanego tekstu nie można już odróżnić od takiego samego tekstu w pobliżu
+3480	cytowany tekst zmieniono
+3481	Przejdź do cytowania
+3482	Otwarto cytowanie w {0}.
+3483	Nie udało się odnaleźć cytowania w bieżącym tekście. Sprawdź źródło i oczekujące zmiany.
+3484	Tego źródła nie cytowano w wersji poprawionej.
+3485	Szukaj źródeł
+3486	Z {0}, biblioteka {1}
+3487	Cytowania: {0}
+3488	Niecytowane
+3489	Odczytywanie źródeł projektu…
+3490	Do wyszukiwania nie pasuje żadne źródło.
+3491	Cytuj to źródło…
+3492	Edytuj cytowanie…
+3493	Usuwa połączenie między cytowaniem a jego źródłem. Tekst książki pozostaje bez zmian.
+3494	Bibliografia
+3495	Wygenerowana bibliografia znajduje się w {0}.
+3496	W książce nie ma wygenerowanej bibliografii.
+3497	Przejdź do bibliografii
+3498	Otwarto bibliografię w {0}.
+3499	Pobierz znaczniki odwołań z warstwy tekstowej skanu, porównaj każdy ze stroną skanu, a potem zweryfikuj go lub popraw. Etykiety odczytane i wywnioskowane pozostają niepotwierdzone, dopóki ich nie zweryfikujesz; sam skan jest tylko odczytywany.
+3500	Schemat odwołań
+3501	Najpierw zdefiniuj schemat dla skanu: nazwę i prefiks drukowany przed numerami (A, B) albo brak prefiksu dla drukowanych numerów stron wydania.
+3502	Nazwa schematu
+3503	Prefiks znacznika
+3504	Zdefiniuj schemat
+3505	Importuj ze skanu
+3506	Zweryfikuj
+3507	Popraw etykietę
+3508	Dodaj na tej stronie skanu
+3509	Etykieta
+3510	Pokaż w skanie i tekście
+3511	Współrzędne
+3512	Wybrana współrzędna
+3513	Współrzędne: {0}: odczytane: {1}, wywnioskowane: {2}, zweryfikowane: {3}, bez pochodzenia: {4} · niepewne: {5} · nieumieszczone: {6}
+3514	odczytana
+3515	wywnioskowana
+3516	zweryfikowana
+3517	bez pochodzenia
+3518	Strona PDF {0}
+3519	drukowana {0}
+3520	nie odczytano strony drukowanej
+3521	brak strony skanu
+3522	z innego skanu
+3523	odczytano jako „{0}”
+3524	odczytano też jako {0}
+3525	powtórzona etykieta
+3526	{0}: „{1}”
+3527	nieumieszczona w tekście
+3528	utracono miejsce w tekście
+3529	Import z {0}: dodane: {1}, już pobrane: {2}, zgodne z istniejącymi miejscami: {3}, sprzeczne z nimi: {4}, nieumieszczone: {5}.
+3530	Etykiet tego schematu nie można odróżnić w skanie od zwykłych liczb; dodaj je na ich stronie skanu.
+3531	Skan nie ma warstwy tekstowej, z której można odczytać znaczniki; dodaj etykiety na ich stronie skanu.
+3532	Zweryfikowano {0} ze skanem.
+3533	Poprawiono i zweryfikowano {0}.
+3534	Dodano {0} na stronie PDF {1}.
+3535	Zdefiniowano schemat {0}.
+3536	„{0}” nie jest etykietą tego schematu.
+3537	Pokazano {0} na stronie PDF {1}.
+3538	Zmieniła się książka, skan lub systemy odwołań; niczego nie pokazano.
+3539	Znajdź odwołanie kanoniczne, takie jak A51, B75, 514a lub A51–53, w schematach odwołań tego projektu. Lokalizatory pochodzą tylko z tekstu: nie zmieniają ich układ, czcionki, powiększenie, widok czytania ani profil drukowania i nie są one znacznikami stron źródłowych książki ani wygenerowanymi numerami stron wydruku. Skopiuj zaznaczony cytat z lokalizatorem albo wyeksportuj kopię EPUB, która pokazuje odwołania jednego schematu.
+3540	Schemat
+3541	Wszystkie schematy
+3542	Lokalizator
+3543	Znajdź
+3544	Wyniki
+3545	Pokaż w tekście
+3546	Cytat
+3547	Kopiuj cytat
+3548	Pokaż odwołania w miejscu kursora na pasku stanu
+3549	Nie zachowano wyboru dla paska stanu: ten projekt zawiera ustawienia widoku odwołań z nowszej wersji BookProof.
+3550	Pokaż etykiety odwołań obok tekstu w widoku kodu i wizualnym
+3551	Nie zachowano wyboru pokazywania etykiet obok tekstu: ten projekt zawiera ustawienia widoku odwołań z nowszej wersji BookProof.
+3552	Zapisz schemat także jako listę stron EPUB (tylko paginacja jednego wydania źródłowego)
+3553	Eksportuj EPUB z odwołaniami…
+3554	Żaden wybrany schemat odwołań nie odczytuje „{0}” jako etykiety ani zakresu.
+3555	Znalezione: {0}, niejednoznaczne: {1}, niepełne: {2}, nieumieszczone: {3}, brakujące: {4}.
+3556	{0} · {1} · znaleziono przy „{2}” w {3}
+3557	{0} · {1} · niejednoznaczne: {2} przy „{3}” w {4}
+3558	{0} · {1} · niepełny zakres: {2} przy „{3}” w {4}
+3559	{0} · {1} · znane, ale nieumieszczone w tekście ({2})
+3560	{0} · {1} · żadna współrzędna nie ma tej etykiety
+3561	W zaznaczeniu: {0}
+3562	Zaznaczenie nie leży w żadnej współrzędnej odwołań.
+3563	Najpierw zdefiniuj schemat odwołań w panelu „Współrzędne źródłowe”.
+3564	Książka lub jej systemy odwołań zmieniły się, gdy lokalizatory odwołań były otwarte. Otwórz je ponownie.
+3565	Pokazano {0} w {1}.
+3566	„{0}” ({1})
+3567	Aby zacytować tekst z lokalizatorem, zaznacz go w wersji poprawionej przed otwarciem lokalizatorów odwołań.
+3568	Etykieta {0} jest w swoim schemacie powtórzona lub niepewna; sprawdź ją przed cytowaniem.
+3569	Zaznaczenie nie leży w żadnej współrzędnej schematu {0}.
+3570	Żaden wybrany schemat nie ma współrzędnej obejmującej zaznaczenie, więc nie ma lokalizatora do skopiowania.
+3571	Skopiowano {0}
+3572	Wyeksportowano kopię EPUB. Znaczniki odwołań schematu {1}: {0}, w tym na liście stron: {2}. Projekt i jego wersja poprawiona pozostają bez zmian.
+3573	Znaczniki obecne już w książce, które zachowano i których nie zapisano ponownie: {0}.
+3574	Pominięte współrzędne bez miejsca w tekście: {0}; powtórzone lub niepewne etykiety bez semantyki strony: {1}; znaczniki umieszczone na początku elementu: {2}.
+3575	Książka ma już listę stron lub znaczniki stron, które zachowano; odwołania są tylko czytelnymi znacznikami.
+3576	Schemat {0} jest kanoniczny dla dzieła, a nie jest paginacją jednego wydania, więc nie zapisano listy stron.
+3577	Książka nie ma dokumentu nawigacji, więc nie zapisano listy stron.
+3578	Porównaj odwołanie kanoniczne, takie jak 1094a1 lub A19, w wersji poprawionej, oryginale i skanie. Równe etykiety jednego schematu pasują do siebie bezpośrednio; do innego schematu prowadzą tylko potwierdzone odpowiedniości, nigdy podobny tekst. Dopasowania brakujące, powtórzone, niepewne, jeden do wielu i sprzeczne są wymieniane, a nie odgadywane. Pokazanie dopasowania przesuwa tylko okienko jego źródła.
+3579	Źródła do porównania
+3580	Skan
+3581	Porównaj
+3582	Wybierz co najmniej jedno źródło do porównania.
+3583	Dokładne: {0}, niejednoznaczne: {1}, niepełne: {2}, nieumieszczone: {3}, brakujące: {4}, sprzeczne: {5}.
+3584	Jeden lokalizator odpowiada kilku w: {0}; wybierz miejsce.
+3585	„{0}” nie jest lokalizatorem wybranego schematu.
+3586	Zapisano: {0} odpowiada {1}. Polecenie „Cofnij” to usunie.
+3587	Usunięto odpowiedniość {0} = {1}. Polecenie „Cofnij” ją przywróci.
+3588	{0} ({1})
+3589	ta sama etykieta
+3590	potwierdzona odpowiedniość: {0}
+3591	nie podano podstawy
+3592	(obejmuje więcej lub mniej niż porównywany lokalizator)
+3593	przy „{0}” w {1}
+3594	na stronach skanu {0}–{1}
+3595	na stronie skanu {0}
+3596	dokładne {0}
+3597	sprzeczne z porównywanym lokalizatorem, znaleziono {0}
+3598	niejednoznaczne: miejsca: {0}, żadnego nie wybrano
+3599	niepełne: granica zakresu nie jest umieszczona
+3600	znane, ale nieumieszczone w tym źródle

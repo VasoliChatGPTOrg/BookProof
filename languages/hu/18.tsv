@@ -1,0 +1,300 @@
+5101	Kijelölt elem nyelve…
+5102	Kezdésként nyisson meg egy EPUB-ot
+5103	A BookProof emblémájának nincs vektoros útvonala.
+5104	A BookProof emblémájának a saját, 24 egységes nézetdobozát kell használnia.
+5105	A szerb felületi katalógus hiányzik ebből a buildből.
+5106	{0} · {1}\n\nEnnek a dokumentumnak nem alkalmazott piszkozata van. A Projekt mentése minden megnyitott piszkozatot tartalmaz. Az Elvetés csak ezt a piszkozatot érinti. A bezárás soha nem távolítja el az erőforrást az EPUB-ból.
+5107	Ez az észrevétel a véglegesített tartalomra vonatkozik; a forrásának függő piszkozata van. Alkalmazza vagy vesse el a piszkozatot, és futtassa a Validálást, vagy használja a forrás aktuális szintaktikai diagnosztikáját.
+5108	Kezeletlen, nem Exception típusú objektum: {0}
+5109	UTF-8
+5110	UTF-8 alkalmazáskor
+5111	Validálási profil módosítva · a validálás és az Exportálás ezt használja · a megtartásához mentse a projektet
+5112	Validálás: {0}
+5113	Várja meg az aktuális eszköz- vagy dokumentumművelet végét.
+5114	XHTML
+5115	A rendszer vágólapja nem érhető el.
+5116	Ez a parancs a kiválasztott forráshoz nem érhető el.
+5117	Csere…
+5118	A kép nem dekódolható.
+5119	Csak a nézetben látható segédjelek: · szóköz, → tabulátor, ° nem törhető szóköz, ¬ feltételes elválasztójel, ↵ sortörés, ¶ bekezdés vége. A másolás és az exportálás az eredeti szöveget tartja meg.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Felület nyelve: {0} · a megnyitott munkaterület már ezt használja · a könyv nyelve nem változott
+5123	Tag módosítása
+5124	Szöveg betűtípusa
+5125	Megnyitás…
+5126	Megszakítva · a munkaterületnek a következő frissítésig nincsenek új eredményei
+5127	Összehasonlítás és tördelés…
+5128	Validálás…
+5129	PDF-oldal megjelenítése…
+5130	Keresés…
+5131	a felület művelete
+5132	Keresés mindenhol (dupla Shift); csak parancsok: {0}
+5133	A könyv saját nyomtatottoldal-jelölőit (doc-pagebreak) mutatja az oldalcímkéikkel. A BookProof soha nem talál ki oldaltöréseket: jelölők nélküli könyvben egy sem látható.
+5134	A macOS karanténba helyezte a BookProof ezen aláíratlan példányát. Ha megbízik a forrásában, engedélyezi csak ennek a példánynak a megnyitását? [y/N]
+5135	Futtassa a BookProof.sh fájlt a Terminalban, hogy megnyitás előtt áttekintse és engedélyezze ezt a letöltött példányt.
+5136	A BookProof indítása megszakítva.
+5137	A macOS nem tudta engedélyezni a BookProof ezen példányát. Ellenőrizze, hogy módosíthatja-e a mappáját, majd futtassa újra a BookProof.sh fájlt.
+5138	A BookProof csomagjának fájlintegritás-ellenőrzése sikertelen. Nézze meg a fenti részleteket, majd töltsön le és bontson ki egy új példányt a hivatalos GitHub-kiadásból.
+5139	Alkalmazás témája
+5140	Kategória
+5141	{0} {1}
+5142	Validálási észrevételek kategóriánként: {0}
+5143	Minden kategória validálási problémáinak felsorolása
+5144	Csak e kategória validálási problémáinak felsorolása: {0}
+5145	Validálás megszakítva · az utolsó befejezett eredmény megmaradt
+5146	Piszkozatok ({0})
+5147	Ablak kis méretre állítása
+5148	Ablak teljes méretre állítása vagy visszaállítása
+5149	Ablak bezárása
+5150	Nyelv: {0}
+5151	Menüszalag
+5152	Nincs kijelölt szöveg
+5153	Aláhúzza a style attribútummal vagy létrehozott formázási osztállyal közvetlenül formázott szöveget, megkülönböztetve attól, amely csak elnevezett stílusokat örököl. A jelek soha nem kerülnek be a könyvbe.
+5154	Megjelöli az összehasonlított könyvek közt eltérő szöveget. A jelek kikapcsolása megtartja az összehasonlítást, a szűrőit és a kijelölt változást; a jelek soha nem kerülnek be a könyvbe.
+5155	Eltávolítja a projektből: {0}?
+5156	Rekordok frissítése a Zoteróból
+5157	Sormagasság
+5158	Válassza ki az eredeti könyvet vagy PDF-et, amellyel a revíziót összehasonlítja
+5159	Szerkesztés
+5160	Összehasonlítás
+5161	Olvasás
+5162	Nyomtatás / Tördelés
+5163	Szerkezet
+5164	Átnézés / Nyelvi ellenőrzés
+5165	Közzététel
+5166	Stílusok / Tipográfia
+5167	Forrástételek / Kutatás
+5168	Akadálymentesség
+5169	Automatizálás
+5170	Munkaterület-tervező
+5171	{0} munkaterület
+5172	A(z) {0} munkaterület már meg van nyitva.
+5173	A Keresés {1} helyet sorol fel, ahol a Revízió ezt megnevezi: {0}.
+5174	Érvénytelen vagy ismétlődő keresési kategória: {0}.
+5175	Érvénytelen vagy ismétlődő alkalmazásmenü-regisztráció: {0}.
+5176	Érvénytelen vagy ismétlődő menüszalag-regisztráció: {0}.
+5177	A munkaterület regisztrációja hiányzik, ismétlődik vagy érvénytelen: {0}.
+5178	Már van {0} nevű vagy azonos azonosítójú megőrzött munkaterület. Lecseréli, vagy sorszámozott néven mindkettőt megtartja?
+5179	Csere
+5180	Mindkettő megtartása
+5181	XHTML-neveket, attribútumokat, osztályokat, azonosítókat és linkeket kínál fel tag gépelése közben. Semmi sem kerül be, amíg nem választ javaslatot; a(z) {0}+Szóköz mindig javaslatokat kér.
+5182	Első indítás macOS rendszeren: futtassa a BookProof.sh fájlt a Terminalban. Ez a build nem rendelkezik Apple Developer ID-aláírással, és nincs hitelesítve az Apple-nél. A macOS sérültnek nevezheti az aláíratlan letöltött alkalmazást. Az indító ellenőrzi a csomag összes alkalmazásfájlját, majd kérdez, mielőtt csak erről a BookProof.app alkalmazásról eltávolítja a karantént. Csak olyan letöltést hagyjon jóvá, amelynek a forrásában megbízik. A jóváhagyás után a BookProof.app a szokásos módon nyitható meg.
+5183	Profil
+5184	Oldalbeállítás
+5185	Kötés
+5186	Oszlopok
+5187	Előnézet
+5188	Beállítások
+5189	Betűtípusok
+5190	Igazítás
+5191	Térköz
+5192	Szövegfolyam
+5193	CSS és stílusok
+5194	Szöveg
+5195	Heurisztika
+5196	Szerkezet
+5197	Átalakítás
+5198	Átnézés
+5199	Borító
+5200	Tartalom és mutató
+5201	Élőfej és élőláb
+5202	Kimenet
+5203	Ív és kötés
+5204	Kimeneti tartomány
+5205	Nyomdai ellenőrzés
+5206	Nyomtatás
+5207	Válasszon új borítóképet
+5208	Nyomtatási kép
+5209	Ez a kiadás nem tartalmaz forráskezelő eszközöket.
+5210	Ez a kiadás nem tartalmazza a Zoterót.
+5211	Érvénytelen vagy ismétlődő panelregisztráció: {0}.
+5212	Ez a panel nincs telepítve ebben a kiadásban.
+5213	Kiadások összehasonlítása
+5214	Bibliográfiai könyvtár importálása
+5215	Hivatkozási helymegjelölések
+5216	Felhasznált források
+5217	Hivatkozások és irodalomjegyzék frissítése
+5218	Forráskoordináták
+5219	Zotero-kapcsolat
+5220	Zotero webes API-kapcsolat
+5221	A(z) {0} felületi katalógusban nincs szöveg ezen a nyelven: {1}
+5222	Az EPUB 2 megköveteli, hogy a spine a manifest egyik NCX-elemére mutasson.
+5223	Az EPUB 2 NCX-fájljának legalább egy bejegyzést tartalmazó navigációs térképet kell tartalmaznia.
+5224	Az EPUB 2 nem támogatja ezeket az XHTML-elemeket: {0}.
+5225	Az EPUB 3 pontosan egy nav tulajdonságú manifestelemet követel meg.
+5226	Az EPUB 3 navigációs dokumentumának tartalmaznia kell egy toc navigációs elemet.
+5227	Ezekhez az EPUB-szabályokhoz érvényes OPF-csomag szükséges.
+5228	A kiválasztott szabályokhoz {0} verziójú csomag szükséges. Talált verzió: {1}.
+5229	Az importált stíluslapokat külön át kell nézni; a beágyazott erőforrások nem töltődnek le.
+5230	Egy CSS-beli URL a könyvön kívülre mutat.
+5231	{0}: a content/counter szabályokat a szöveges összevetéstől külön vizsgálja meg.
+5232	Metaadat: {0}
+5233	Módosult
+5234	Nincs visszamutató link erre a hivatkozásra.
+5235	Hiányzó href
+5236	(nincs azonosító)
+5237	Az oldalra nem lehet azonosítóval linket készíteni.
+5238	Adjon aria-label vagy title attribútumot az oldaljelölőhöz.
+5239	EREDETI JEGYZET\n{0}\n\nREVÍZIÓ JEGYZETE\n{1}
+5240	Csomag metaadatai
+5241	{0} · ellenőrizze a jelölő helyét
+5242	{0}: {1} jelölő. Megkülönböztetés dokumentum és azonosító alapján.
+5243	Hibás lábjegyzet-hivatkozás
+5244	Hibás belső link
+5245	A CSS tartalmat rejt el
+5246	CSS-importálás
+5247	CSS-értelmezés
+5248	Ismétlődő azonosító
+5249	EPUB-tartalom kompatibilitása
+5250	EPUB-navigáció
+5251	EPUB-csomag verziója
+5252	Eseménykezelő
+5253	Végrehajtható URL
+5254	Külső CSS-erőforrás
+5255	Külső erőforrás
+5256	Lábjegyzet hozzáadva
+5257	Lábjegyzet horgonyának környezete módosult
+5258	Lábjegyzetszövegek
+5259	Lábjegyzet címkéje módosult
+5260	Lábjegyzet áthelyezve
+5261	Lábjegyzet a folyó szövegbe került
+5262	Lábjegyzet kikerült a folyó szövegből
+5263	Lábjegyzet-hivatkozások
+5264	Lábjegyzet eltávolítva
+5265	Lábjegyzet szövege módosult
+5266	CSS által létrehozott tartalom
+5267	Rejtett tartalom
+5268	Importálás
+5269	Szövegközi stílus
+5270	Hiányzó visszamutató lábjegyzetlink
+5271	Hiányzó stíluslap
+5272	Oldal környezete módosult
+5273	Hiányzó oldalazonosító
+5274	Oldalcímke módosult
+5275	Hiányzó oldalcímke
+5276	Az oldallista célja nem oldaljelölő
+5277	Oldaljelölő hozzáadva
+5278	Oldaljelölő eltávolítva
+5279	Ismétlődő oldalcímke
+5280	Nem jóváhagyott attribútum
+5281	Nem jóváhagyott osztály
+5282	Nem jóváhagyott CSS-tulajdonság
+5283	Nem jóváhagyott elem
+5284	Nem jóváhagyott metaadat
+5285	Hivatkozás nélküli lábjegyzet
+5286	ELŐTTE\n{0}\n\nUTÁNA\n{1}
+5287	Teljes könyv
+5288	Érvénytelen profil.
+5289	Az aktív validálási profil nem engedélyezi a másolt szövegközi jelöléseket.
+5290	{0} és további {1}
+5291	Az aktív validálási profil nem engedélyezi ezt: {0}. Szerkessze a piszkozatokat, vagy kifejezetten módosítsa a profilt; a piszkozatok megmaradtak.
+5292	E piszkozatok alkalmazása ezt a hibát okozná: {0}. Javítsa a piszkozatokat; ezek megmaradtak, a könyv pedig nem változott.
+5293	A validálási profilból hiányzik: {0}.
+5294	A másolt szövegközi formázás nem támogatott jelölést tartalmaz.
+5295	Minden cseresornak pontosan három, tabulátorral elválasztott oszlopból kell állnia.
+5296	A(z) {0} szóhoz ütköző cserék tartoznak ezen a nyelven: {1}.
+5297	Szabadkézi rajz hozzáadásához rajzoljon egy bekezdésre.
+5298	Adjon meg érvényes nyelvet, egy forrásszót és használható cserét.
+5299	A kötött szavak csak nem üres, szóköz nélküli egységek lehetnek.
+5300	Adjon meg egy nem üres, betűket tartalmazó kifejezést.
+5301	A tipográfiai javítás beállításai érvénytelenek.
+5302	Adjon meg nem üres, szó szerinti mintát és érvényes cserét ebben a formában: régi => új.
+5303	Az észrevétel nem kínálja fel ezt a cserét.
+5304	Előbb jelölje ki a széljegyzettel ellátandó szöveget.
+5305	Az előnézet előtt jelöljön ki legalább egy konkrét javítást.
+5306	Válasszon érvényes nyelvi címkét az idézőjelek, a szókötések vagy az OCR-hibák javításához.
+5307	A rendszer hitelesítőadat-tárolója elutasította vagy nem tudta teljesíteni a kérést.
+5308	A rendszer hitelesítőadat-tárolója nem válaszolt időben.
+5309	A hitelesítő adat neve 1–64 ASCII-betűből, számjegyből, kötőjelből, aláhúzásjelből vagy pontból állhat.
+5310	Ez a rendszer nem kínál biztonságos hitelesítőadat-tárolót, ezért a titkos adat nem lett megőrizve.
+5311	A forráskönyvtár olyan formában válaszolt, amelyet a BookProof nem tud olvasni.
+5312	Az asztali forráskönyvtár csak erről a számítógépről olvasható.
+5313	A forráskönyvtár alkalmazása nem válaszol ezen a számítógépen.
+5314	Saját könyvtár
+5315	Ez a szolgáltató nem kínál ilyen forráskönyvtárat.
+5316	A Zotero API-kulcs egyetlen könyvtárat sem olvashat.
+5317	A Zotero API-kulcs csak betűkből és számjegyekből áll.
+5318	A Zotero elutasította az API-kulcsot. A program nem küldi el újra, amíg érvényes kulccsal nem csatlakozik.
+5319	A Zotero várakozást kért a BookProoftól a következő kérés előtt. Próbálja újra néhány perc múlva.
+5320	A Zotero webes API nem érhető el. Ellenőrizze az internetkapcsolatot.
+5321	Csatlakozás
+5322	Leválasztás
+5323	Ellenőrzés újra
+5324	Zotero keresése ezen a számítógépen…
+5325	A Zotero fut, és a könyvtára olvasható.
+5326	A Zotero nem fut ezen a számítógépen.
+5327	Indítsa el a Zotero 7-es vagy újabb verzióját, majd ellenőrizze újra.
+5328	A Zotero fut, de más alkalmazásoknak nem engedi olvasni a könyvtárát.
+5329	A Zoteróban nyissa meg a beállításokat, válassza a speciális beállításokat, és kapcsolja be azt a lehetőséget, amely a számítógép más alkalmazásainak engedélyezi a kommunikációt a Zoteróval („Allow other applications on this computer to communicate with Zotero”), majd ellenőrizze újra.
+5330	A Zotero e verziója olyan módon válaszol, amelyet a BookProof nem tud olvasni.
+5331	Frissítse a Zoterót vagy a BookProofot, majd ellenőrizze újra.
+5332	A Zotero portján valami más válaszolt.
+5333	Zárja be a 23119-es portot használó programot, vagy indítsa újra a Zoterót, majd ellenőrizze újra.
+5334	A BookProof csak olvas az ezen a számítógépen lévő Zoteróból, és soha nem módosítja a könyvtárát. A leválasztás a projektben már meglévő összes rekordot és hivatkozást megtartja.
+5335	A Zotero csatlakoztatva.
+5336	A Zotero leválasztva; a mentett hivatkozások nem változtak.
+5337	A Zotero Desktop csak az asztali alkalmazásban csatlakoztatható.
+5338	Könyvtár
+5339	Gyűjtemény
+5340	Összes tétel
+5341	Keresés cím, alkotó, év vagy azonosító szerint
+5342	Több betöltése
+5343	Hozzáadás a projekthez
+5344	{0} hozzáadása a projekthez
+5345	Megjelenítve: {0} / {1} rekord.
+5346	A Zotero nem válaszol. Korábban beolvasott rekordok megjelenítve: {0} / {1}.
+5347	A Zotero nem válaszol, és egyetlen korábban beolvasott rekord sem egyezik.
+5348	Egyetlen rekord sem egyezik.
+5349	{0} · a projektben
+5350	Előbb csatlakoztassa a Zoterót.
+5351	A Zotero nem válaszol, és a könyvtárai még nincsenek beolvasva. Ellenőrizze a kapcsolatot.
+5352	{0} rekord hozzáadva a projekthez; már ott volt: {1}, a Zoteróban módosult, és a Zoteróból való frissítésre vár: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	A Zotero elutasította a kulcsot. Korábban beolvasott rekordok megjelenítve: {0} / {1}.
+5357	A Zotero várakozást kért a BookProoftól. Korábban beolvasott rekordok megjelenítve: {0} / {1}.
+5358	A Zotero most nem olvasható, és egyetlen korábban beolvasott rekord sem egyezik.
+5359	Hozzon létre a zotero.org/settings/keys címen olyan kulcsot, amely olvashatja a könyvtárát és azokat a csoportokat, amelyekből hivatkozik, majd illessze be ide. Írási hozzáférés nem szükséges.
+5360	Zotero API-kulcs
+5361	A Zotero API-kulcs csak betűkből és számjegyekből áll.
+5362	A kulcs olvasási jogainak lekérdezése a Zoterótól…
+5363	A Zotero webes API csatlakoztatva, felhasználó: {0}.
+5364	A Zotero elutasította ezt a kulcsot: hibás, visszavonták, vagy egyetlen könyvtárat sem olvashat. A program nem küldi el újra; csatlakozzon érvényes kulccsal.
+5365	A Zotero várakozást kért a BookProoftól a következő kérés előtt. A korábban beolvasott rekordok elérhetők maradnak; frissítsen néhány perc múlva.
+5366	A Zotero webes API nem érhető el. A korábban beolvasott rekordok elérhetők maradnak; frissítsen, ha helyreállt a kapcsolat.
+5367	A Zotero webes API olyan módon válaszolt, amelyet a BookProof nem tud olvasni.
+5368	A Zotero webes API nincs csatlakoztatva.
+5369	Kulcs megjegyzése ezen az eszközön
+5370	Ez az eszköz nem kínál a BookProofnak biztonságos hitelesítőadat-tárolót, ezért a program nem jegyzi meg a kulcsot: csak a BookProof bezárásáig őrzi meg, és soha nem írja lemezre.
+5371	A megjegyzett kulcs a leválasztásig a rendszer biztonságos hitelesítőadat-tárolójában (Credential Manager, Keychain vagy Secret Service) marad, és a program csak frissítéskor küldi el a Zoterónak. Egyébként a kulcs csak a BookProof bezárásáig marad meg.
+5372	Ebben a munkamenetben a secret-tool eszközön keresztül egyetlen Secret Service (például GNOME Keyring vagy KWallet) sem válaszol, ezért a program nem jegyzi meg a kulcsot: csak a BookProof bezárásáig őrzi meg, és soha nem írja lemezre.
+5373	A BookProof csak olvassa a Zotero-könyvtárait. Soha nem küld könyvszöveget, és soha nem módosítja a könyvtárát. A leválasztás eltávolítja a kulcsot, a projektben már meglévő összes rekordot és hivatkozást pedig megtartja.
+5374	Ezen az eszközön van megjegyzett Zotero webes API-kulcs. Frissítsen a vele való csatlakozáshoz.
+5375	A program a leválasztásig megjegyzi a kulcsot ezen az eszközön.
+5376	A rendszer hitelesítőadat-tárolója nem őrizte meg a kulcsot, ezért a program nem jegyzi meg, és az csak a BookProof bezárásáig marad meg.
+5377	A rendszer hitelesítőadat-tárolója nem adta ki a megjegyzett kulcsot, ezért semmi sem lett elküldve a Zoterónak. Engedélyezze a hozzáférést, és frissítsen újra, vagy csatlakozzon egy kulccsal.
+5378	A Zotero webes API leválasztva, de a rendszer hitelesítőadat-tárolója nem távolította el a kulcsot. A BookProof nem használja többé; távolítsa el ott a(z) „{0}” bejegyzést.
+5379	A Zotero webes API leválasztva, a kulcsa eltávolítva; a mentett hivatkozások nem változtak.
+5380	Nincs tárolt Zotero webes API-kulcs. Csatlakozzon egy kulccsal.
+5381	Előbb csatlakoztassa a Zotero webes API-t.
+5382	A Zotero webes API csak az asztali alkalmazásban csatlakoztatható.
+5383	A projektben nincs a Zoteróból beolvasott rekord.
+5384	A Zoteróban módosult: {0}; változatlan: {1}; már nincs a könyvtárában: {2}; nem beolvasott: {3}. A Frissítés csak a módosult rekordokat cseréli, egyetlen visszavonási lépésként, a többit a mentett állapotban hagyja.
+5385	Projekt rekordjai
+5386	Frissítés
+5387	{0} frissítése
+5388	módosult a Zoteróban: {0}
+5389	változatlan
+5390	már nincs a Zotero-könyvtárában; a mentett rekord megmarad
+5391	nem lett beolvasva, mert a könyvtára nem olvasható; a mentett rekord megmarad
+5392	A Zoteróból frissített rekordok: {0}; már nincs ott: {1}, nem beolvasott: {2}, mindkettő a mentett állapotban maradt. A Frissítés újra előállítja a hivatkozásokat.
+5393	típus
+5394	cím
+5395	dátum
+5396	kiadás
+5397	nyelv
+5398	befoglaló mű
+5399	alkotók
+5400	verzió

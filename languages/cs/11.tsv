@@ -1,0 +1,300 @@
+3001	Projekt obsahuje duplicitní položku archivu: {0}
+3002	Projekt obsahuje nekanonickou cestu v archivu: {0}
+3003	Projekt překračuje limit velikosti po dekompresi.
+3004	Manifest projektu obsahuje duplicitní pole: {0}
+3005	Manifest projektu je nekompatibilní nebo chybně utvořený v místě {0}. Projekt nebyl otevřen ani změněn.
+3006	Přiřazení stránek projektu obsahuje prázdnou kalibrační kotvu. Projekt nebyl otevřen ani změněn.
+3007	Stav kontroly projektu chybí nebo je neplatný (Options, Profile, Mapping nebo Reviewed). Projekt nebyl otevřen ani změněn.
+3008	Validační profil projektu je neplatný: {0} Projekt nebyl otevřen ani změněn.
+3009	Verze projektu chybí nebo je neplatná. BookProof podporuje projekty verze 1 a 2.
+3010	Verze projektu {0} není podporována. Tento BookProof podporuje verze 1 a 2. Otevřete projekt v kompatibilní verzi BookProof; soubor i aktuální pracovní prostor zůstávají beze změny.
+3011	Zdroj se po vytvoření náhledu změnil. Než úpravy použijete, otevřete nový náhled.
+3012	Originál je jen pro čtení.
+3013	Manifest projektu musí být objekt JSON.
+3014	Během používání konceptů se revize změnila; zkuste to znovu s aktuální knihou.
+3015	Revize musí být soubor EPUB.
+3016	Během obnovování historie se relace změnila. Vaše aktuální práce zůstala zachována.
+3017	Nepodporovaná nastavení ukotvení; byla obnovena bezpečná výchozí nastavení nástrojů. Uložte kompatibilní kopii.
+3018	Nepodporované uložené rozložení pracovního prostoru; pro toto rozložení bylo obnoveno bezpečné výchozí nastavení.
+3019	Nepodporovaná verze nastavení pracovního prostoru; byla obnovena výchozí zobrazení.
+3020	Nastavení pracovního prostoru se nepodařilo zcela obnovit. Uložte kompatibilní kopii pod jiným názvem souboru; původní projekt musí zůstat beze změny.
+3021	Povolit automatické opravy psaných slov
+3022	Opravovat i před napsanou interpunkcí
+3023	Na každý řádek zadejte jedno pravidlo: jazyk, zdrojové slovo a náhradu oddělené tabulátory.
+3024	Tato nastavení platí pro tento projekt a jeho výslovný seznam náhrad.
+3025	Při shodě slova zachovat velikost písmen
+3026	Vestavěná diagnostika OCR
+3027	Poskytovatel kontroly gramatiky není pro jazyk {0} dostupný.
+3028	Než upravíte neznámá jména nebo termíny, zkontrolujte každé doporučení v kontextu.
+3029	Nebyla nalezena žádná slova se smíšenými písmy.
+3030	V tomto rozsahu nebyly nalezeny žádné možné chyby OCR.
+3031	Nejsou žádné uložené ani dočasné výjimky korektury.
+3032	{0} · {1} · {2} · {3}
+3033	Zkontrolujte tyto možné chyby OCR v kontextu zdroje.
+3034	Chcete-li spustit kontroly OCR, povolte v možnostech korektury poskytovatele OCR.
+3035	Možné zalomení řádku z OCR
+3036	Možný podobný znak z jiného písma
+3037	Možný zdvojený text
+3038	Kontroly zahrnuté do korektury
+3039	Výchozí rozsah kontroly
+3040	Tento slovník už daný termín pro vybraný jazyk obsahuje.
+3041	Položky k exportu: {0}.
+3042	Tento slovník nemá žádné položky k exportu.
+3043	Duplicity v souboru: {0}. Existující položky: {1}. Nové položky: {2}.
+3044	Jazyk {0} · {1} · položky: {2}
+3045	Nová položka
+3046	Odebrat položku
+3047	Rozsah slovníku
+3048	Termín
+3049	Uložit položku
+3050	Vyberte výjimku, jejíž zdroj chcete najít nebo kterou chcete odebrat.
+3051	{0} · Položky projektu: {1} · Osobní položky: {2}
+3052	Vyberte jazykové tagy, které se mají v tomto projektu zahrnout do automatické korektury.
+3053	Prezentační ligatury
+3054	Poskytovatel OCR
+3055	Nejsou-li poskytovatelé pravopisu a gramatiky dostupní, tyto kontroly se přeskočí.
+3056	Slovníky poskytovatele jsou jen pro čtení.
+3057	Zakázáno
+3058	{0} · {1}\n{2} → {3}
+3059	Všechny jazyky
+3060	Zvolte, která diagnostická pravidla se v tomto projektu spouštějí pro všechny jazyky nebo pro určitý jazyk.
+3061	Možné nálezy diagnostiky: {0}.
+3062	Kontroluje se vybraný rozsah
+3063	Tyto předvolby se ukládají s projektem.
+3064	Odebrat všechny výjimky
+3065	Odebrat vybranou výjimku
+3066	Možné opakované pasáže ({0})
+3067	Zavřít nález
+3068	{0} · První pozice {1} · Opakovaná pozice {2}
+3069	Přejít na první výskyt
+3070	Přejít na opakovanou pasáž
+3071	Žádné další nálezy duplicit
+3072	Možnosti automatických oprav
+3073	Seznamy automatických oprav
+3074	Zkontrolovat
+3075	Vyčistit ligatury v rozsahu
+3076	Gramatika
+3077	Spravovat slovníky
+3078	Spravovat výjimky
+3079	Spravovat jazyky
+3080	Smíšené abecedy
+3081	Kontroly OCR
+3082	Chyby OCR
+3083	Osobní slovník
+3084	Slovník projektu
+3085	Možnosti korektury
+3086	Pravidla korektury
+3087	Opakovaný text
+3088	Nahradit všechny shodné nálezy
+3089	Pravopis
+3090	{0} · Písma {1} · Doporučení {2} · Pozice ve zdroji {3}
+3091	Žádná spolehlivá náhrada
+3092	Pro jazyk {0} není slovník pravopisu. Umístěte soubor .bookproofdict pro tento jazyk do {1}.
+3093	Slovníky
+3094	Typografie
+3095	Filtrovat nálezy
+3096	Zobrazí jen nálezy, jejichž text, doklad, soubor nebo doporučení obsahuje tento text; přechod na předchozí a další se řídí filtrovaným seznamem.
+3097	Tento nález nemá automatickou náhradu.
+3098	{0} ({1})
+3099	{0} · znak {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Jazyk {2}\n{3}\nDoporučení: {4}
+3103	řádek {0}, sloupec {1}
+3104	{0} · korektura jedné knihy podle slovníků a pravidel; srovnávací kniha není potřeba.
+3105	Chcete-li vypsat problémy korektury v aktuální revizi, spusťte příkaz Zkontrolovat.
+3106	Přijato
+3107	Ignorováno
+3108	Doporučení
+3109	Zvolte náhradu, která se použije na vybraný nález a na nálezy, které mu odpovídají.
+3110	Není vybráno žádné doporučení korektury
+3111	Panel problémů korektury
+3112	Nevyřešené
+3113	Osobní slovník se změnil. Než uložíte úpravy, otevřete jej znovu.
+3114	Problémy
+3115	Použité náhrady korektury: {0}.
+3116	Přijmout všechna uvedená doporučení
+3117	Nahradit podle doporučení korektury
+3118	Kontext zdroje
+3119	Vybraný text
+3120	Importovaný seznam náhrad musí být v kódování UTF-8.
+3121	Odebrat všechny uvedené výjimky korektury?
+3122	Odebrat tuto výjimku korektury? {0}
+3123	Pro tuto výjimku se nepodařilo najít aktuální místo ve zdroji.
+3124	Slovník exportován do {0}.
+3125	Importované položky slovníku: {0}.
+3126	Termín přidán do slovníku.
+3127	Odebrané nálezy se mohou při další kontrole znovu objevit.
+3128	{0} · {1} · {2} · {3}
+3129	Relace · {0} · {1} na pozici {2}
+3130	Opravit psané slovo
+3131	Zvolte cílový soubor s příponou .bookproofdict.
+3132	Shoda podmětu s přísudkem v „{0}“. Doporučené sloveso „{1}“.
+3133	Zvolte podporovaný soubor slovníku BookProof.
+3134	Zvolte pro slovník jiný cíl, než je projekt a jeho vstupní soubory.
+3135	Soubor slovníku je prázdný nebo překračuje limit velikosti.
+3136	{0} → {1}
+3137	Vyberte jeden termín v rámci jednoho jazyka.
+3138	Slovo „{0}“ v nainstalovaném slovníku pravopisu chybí.
+3139	Dvojitá mezera
+3140	{0}: „{1}“ → „{2}“
+3141	Chybějící pevná mezera před interpunkcí
+3142	Mezera před interpunkcí
+3143	Filtru neodpovídají žádné nálezy korektury.
+3144	Tento výskyt se v této relaci ignoruje.
+3145	Ignorovat nálezy odpovídající „{0}“ v {1} v rozsahu {2}?
+3146	Pravidlo výjimky bylo uloženo do tohoto projektu.
+3147	Průběžná kontrola změněného zdroje
+3148	Vyloučit tento rozsah z kontrol
+3149	Tento rozsah je v tomto projektu vyloučen z korektury.
+3150	Tento rozsah se opět řídí převzatým nastavením korektury.
+3151	Obnovit převzatou korekturu
+3152	Vyloučit výběr z korektury
+3153	Průběžná kontrola je pozastavena, protože koncept je neplatný.
+3154	Čeká se na platný text revize ke kontrole.
+3155	Tento nález už je přijat nebo ignorován.
+3156	Originál a PDF jsou jen pro čtení. Chcete-li nález opravit nebo ignorovat, přejděte na něj v revizi.
+3157	Ignorovat vše
+3158	Ignorovat jednou
+3159	Nejprve vyberte nález korektury.
+3160	Průběžná kontrola
+3161	Předchozí problém
+3162	Další problém
+3163	Kontroly typografie
+3164	Procházet problémy korektury
+3165	Obsah
+3166	Obálka
+3167	Autor
+3168	Koncepty
+3169	Identifikátor
+3170	Revize
+3171	Název
+3172	neplatné koncepty: {0}; opravte je nebo zahoďte
+3173	uvedeno v navigačním dokumentu
+3174	chybí
+3175	všechny změny jsou použity
+3176	změněné koncepty: {0}; export je použije
+3177	výsledky popisují použitou revizi, nikoli změněné koncepty: {0}
+3178	chyby, které blokují export: {0}
+3179	aktuální, bez chyb a upozornění
+3180	chyby: {0}; profil export dovoluje
+3181	nezdařilo se: {0}
+3182	zatím nespuštěno
+3183	zastaralé; spusťte znovu
+3184	aktuální, upozornění: {0}
+3185	Pozor
+3186	Blokuje export
+3187	Připraveno
+3188	Export je možný. Položky, které vyžadují pozornost: {0}.
+3189	Export je blokován. Blokující položky: {0}.
+3190	Kontroly publikace
+3191	Připravenost publikace
+3192	Co revize má a co její export ještě potřebuje. Blokující položky zastaví export EPUB; ostatní si zaslouží pohled před publikováním. Nic se zde nemění.
+3193	Publikace je připravena k exportu.
+3194	{0} · {1}: {2}
+3195	Vyřešit vybrané
+3196	Panel publikace
+3197	{0} · {1} · kapitoly: {2}. Zobrazeno z použité revize; čekající koncepty: {3}. {4}
+3198	Připravenost publikace: {0}
+3199	Publikace
+3200	Publikování
+3201	Kontrola před tiskem
+3202	EPUBCheck
+3203	Tisk / PDF
+3204	Export
+3205	Barva
+3206	Modrá
+3207	Zelená
+3208	Růžová
+3209	Žlutá
+3210	Anotovaný text: „{0}“
+3211	Poznámka
+3212	Název záložky
+3213	Opustit čistou obrazovku
+3214	Nástroje pro čtení
+3215	Přejít na zdrojovou stránku
+3216	Zadejte barvu ve tvaru #RRGGBB a šířku od {0} do {1}.
+3217	Barvu a šířku se nepodařilo uložit.
+3218	Jantarový inkoust
+3219	Modrý inkoust
+3220	Barva ve tvaru #RRGGBB
+3221	Zelený inkoust
+3222	Červený inkoust
+3223	Nástroj
+3224	Kresba perem ({0})
+3225	Zvýrazňovač
+3226	obrázek
+3227	Otevřena kresba perem u „{0}“.
+3228	Pero
+3229	Tužka
+3230	Kresba perem u „{0}“ odebrána; příkaz Zpět ji vrátí.
+3231	Text pod kresbou
+3232	Nastavení pera a zvýrazňovače
+3233	Šířka čáry
+3234	Přejmenovat záložku
+3235	Záložka si ponechá místo v dokumentu {0}. Prázdný název se vrátí k textu záložky.
+3236	Přidat poznámku
+3237	Kresba perem
+3238	Označení stránky
+3239	Zdrojové stránky
+3240	Kniha nemá seznam stránek; stránky pocházejí z jejích značek stránek.
+3241	Stránky pocházejí ze seznamu stránek knihy.
+3242	Položky seznamu stránek, které nikam nevedou a nejsou uvedeny: {0}.
+3243	Filtrovat záložky
+3244	Záložky
+3245	Anotace u „{0}“ přidána; kniha je beze změny.
+3246	Anotovaný text se vyskytuje vícekrát; je vybrán nejbližší výskyt.
+3247	Anotace u „{0}“ aktualizována.
+3248	Hledat v anotacích
+3249	Otevřena anotace u „{0}“.
+3250	Anotace u „{0}“ odebrána.
+3251	Anotovaný text „{0}“ už v dokumentu {1} není.
+3252	Záložka přidána: {0}
+3253	více shod
+3254	Záložce „{0}“ odpovídá v dokumentu {1} více míst; je vybráno nejbližší a záložka je beze změny.
+3255	{0}, z knihy {1}
+3256	{0} – {1} · {2}
+3257	{0} – {1}
+3258	text chybí
+3259	přesunuto
+3260	Záložka odebrána: {0}
+3261	Záložka přejmenována: {0}
+3262	Text záložky „{0}“ už v dokumentu {1} není.
+3263	{0} %
+3264	Průběh čtení: {0} % knihy · {1}
+3265	Průběh čtení: otevřete dokument z pořadí čtení
+3266	Přidat záložku
+3267	Anotace
+3268	Upravit anotaci
+3269	Přejít na anotaci
+3270	Přejít na záložku
+3271	Odebrat anotaci
+3272	Odebrat záložku
+3273	Zobrazit anotace
+3274	Pracovní prostor je opět zobrazen.
+3275	Čistá obrazovka: pás karet zobrazíte najetím ukazatele k hornímu okraji; Escape obnoví pracovní prostor.
+3276	Poznámky na obou okrajích
+3277	Poznámky na levém okraji
+3278	Bez okraje pro poznámky
+3279	Poznámky na pravém okraji
+3280	Okraje pro poznámky
+3281	Šířka okraje pro poznámky
+3282	Sloupce
+3283	Automatické sloupce
+3284	Sloupce: {0}
+3285	Jeden sloupec
+3286	Zalomit sloupce podle zdrojových stránek
+3287	Nejprve zvolte více sloupců nebo automatické sloupce.
+3288	V obsahu zpět
+3289	V obsahu vpřed
+3290	Vymazat tahy perem
+3291	Kreslit zvýrazňovačem
+3292	Kreslit perem
+3293	Kreslit tužkou
+3294	Další zdrojová stránka
+3295	Předchozí zdrojová stránka
+3296	Začátek knihy
+3297	Konec knihy
+3298	Další kapitola
+3299	Další nadpis
+3300	Další obrazovka

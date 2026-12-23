@@ -1,0 +1,286 @@
+Original	Оригинал
+Revision	Редакция
+Draft	Черновик
+Comparison	Сравнение
+Changes	Изменения
+Correction	Исправление
+Reviewed	Рассмотрено
+Synchronization	Синхронизация
+Code	Код
+Design	Макет
+Split	Разделение
+Workspace	Рабочая область
+Panels	Панели
+Inspector	Инспектор
+Recovery versions	Версии для восстановления
+Annotations	Аннотации
+Highlight	Подсветка
+Bookmarks	Закладки
+Ink	Чернила
+OCR	OCR
+Scan	Скан
+Source coordinates	Координаты источника
+Rules	Правила
+Dry run	Пробный запуск
+Accept	Принять
+Reject	Отклонить
+Soft hyphen	Мягкий перенос
+Contents	Оглавление
+Index	Указатель
+Manifest	Манифест
+Reading order (spine)	Порядок чтения (spine)
+Page list	Список страниц
+Page marker	Метка страницы
+Page break	Разрыв страницы
+Metadata	Метаданные
+Resources	Ресурсы
+Anchor	Якорь
+Footnote	Сноска
+Endnote	Концевая сноска
+Caption	Подпись
+Heading	Заголовок
+Styles	Стили
+Theme	Тема
+Proofing	Корректура
+Spelling	Орфография
+Grammar	Грамматика
+Dictionary	Словарь
+Suggestion	Рекомендация
+Validation	Проверка
+Findings	Замечания
+Problems	Проблемы
+Citations	Ссылки на источники
+Bibliography	Библиография
+References	Источники
+Locator	Место в источнике
+Citation style	Стиль цитирования
+edition	издание
+Print profile	Профиль печати
+Preflight	Предпечатная проверка
+Imposition	Спуск полос
+Signature 16	Тетрадь 16
+Bleed	Вылет
+Crop marks	Метки обреза
+Gutter	Переплет
+Creep per sheet	Сползание на лист
+Running header	Верхний колонтитул
+Duplex	Двусторонняя печать
+Booklet	Брошюра
+Hyphenation	Переносы
+Minimum widow lines	Минимум строк вверху страницы
+Minimum orphan lines	Минимум строк внизу страницы
+PDF outline / bookmarks	Структура / закладки PDF
+Transliteration	Транслитерация
+Accessibility	Доступность
+Image without alternative text	Изображение без замещающего текста
+Text with too little contrast	Текст с недостаточной контрастностью
+Language	Язык
+Open	Открыть
+Save	Сохранить
+Save as	Сохранить как
+Close	Закрыть
+Cancel	Отмена
+Apply	Применить
+OK	ОК
+Yes	Да
+No	Нет
+Insert	Вставить
+Delete	Удалить
+Remove	Удалить
+Replace	Заменить
+Edit	Изменить
+Add	Добавить
+Undo	Отменить
+Redo	Вернуть
+Copy	Копировать
+Cut	Вырезать
+Paste	Вставить
+Find	Найти
+Search	Поиск
+Filter	Фильтр
+Select	Выбрать
+Choose	Выбрать
+Show	Показать
+Hide	Скрыть
+Move up	Переместить вверх
+Move down	Переместить вниз
+Rename	Переименовать
+Discard	Отбросить
+Restore	Восстановить
+Reset	Сбросить
+Refresh	Обновить
+Update	Обновить
+Import	Импортировать
+Export	Экспортировать
+Preview	Предпросмотр
+Print	Печать
+Publish	Опубликовать
+Run	Запустить
+Stop	Остановить
+Continue	Продолжить
+Retry	Повторить
+Browse	Обзор
+New	Создать
+Duplicate	Дублировать
+Merge	Объединить
+Undock	Отсоединить
+Zoom	Масштаб
+Settings	Настройки
+Preferences	Настройки
+Options	Параметры
+Default	По умолчанию
+Custom	Особый
+Automatic	Автоматически
+None	Нет
+All	Все
+Current	Текущий
+Previous	Предыдущий
+Next	Следующий
+First	Первый
+Last	Последний
+File	Файл
+Folder	Папка
+Path	Путь
+Document	Документ
+Book	Книга
+Project	Проект
+Edition	Издание
+Chapter	Глава
+Section	Раздел
+Page	Страница
+Paragraph	Абзац
+Sentence	Предложение
+Word	Слово
+Character	Символ
+Line	Строка
+Column	Столбец
+Row	Строка
+Cell	Ячейка
+Table	Таблица
+List	Список
+Image	Изображение
+Cover	Обложка
+Link	Ссылка
+Target	Цель
+Label	Надпись
+Note	Примечание
+Marker	Метка
+Selection	Выделение
+Caret	Курсор
+Range	Диапазон
+Block	Блок
+Element	Элемент
+Attribute	Атрибут
+Property	Свойство
+Value	Значение
+Class	Класс
+Tag	Тег
+Selector	Селектор
+Style sheet	Таблица стилей
+Source	Исходный код
+Text	Текст
+Font	Шрифт
+Size	Размер
+Spacing	Интервал
+Margin	Поле
+Indent	Отступ
+Alignment	Выравнивание
+Colour	Цвет
+Border	Граница
+Layout	Компоновка
+Panel	Панель
+Tab	Вкладка
+Window	Окно
+Dialog	Диалоговое окно
+Ribbon	Лента
+Toolbar	Панель инструментов
+Status bar	Строка состояния
+Button	Кнопка
+Field	Поле
+Shortcut	Сочетание клавиш
+Command	Команда
+View	Вид
+Theme	Тема
+Light	Светлая
+Dark	Темная
+High contrast	Высокая контрастность
+Error	Ошибка
+Warning	Предупреждение
+Message	Сообщение
+Valid	Правильный
+Invalid	Недопустимый
+Unsaved	Не сохранено
+Saved	Сохранено
+Applied	Применено
+Pending	Ожидает
+Missing	Отсутствует
+Empty	Пусто
+Unknown	Неизвестно
+Available	Доступно
+Unavailable	Недоступно
+Read only	Только чтение
+Printer	Принтер
+Paper	Бумага
+Sheet	Лист
+Header	Верхний колонтитул
+Footer	Нижний колонтитул
+Outline	Структура
+Profile	Профиль
+Reader	Читатель
+Editor	Редактор
+Author	Автор
+Title	Название
+Publisher	Издательство
+Year	Год
+Language	Язык
+Library	Библиотека
+Collection	Коллекция
+Record	Запись
+Item	Элемент
+Identifier	Идентификатор
+API key	Ключ API
+Account	Учетная запись
+Password	Пароль
+Rule	Правило
+Pattern	Шаблон
+Regular expression	Регулярное выражение
+Match	Совпадение
+Replacement	Замена
+History	Журнал
+Version	Версия
+Backup	Резервная копия
+Report	Отчет
+Result	Результат
+Quotation marks	Кавычки
+Dash	Тире
+Superscript	Надстрочный
+Subscript	Подстрочный
+Bold	Полужирный
+Italic	Курсив
+Underline	Подчеркнутый
+! Команды и кнопки	Инфинитив совершенного вида: «Сохранить», «Открыть», «Добавить правило». Названия групп, вкладок и панелей — существительные: «Правила», «Проверка». Исключения: «Отмена» (Cancel), «Предпросмотр», «Печать», «Поиск».
+! Обращение	На «вы» со строчной буквы, указания в повелительном наклонении: «Выберите файл». Лишнее «пожалуйста» не пишем. О программе: «BookProof не может прочитать…».
+! Буква ё	Не пишем («отчет», «еще», «примененный»), кроме «всё», когда его можно спутать с «все».
+! Кавычки и знаки	«…», внутри них „…“. Тире « — » с пробелами, диапазон чисел через –. Многоточие одним знаком …. Перед % пробел не ставим.
+! Числа	Число после двоеточия, существительное в родительном падеже множественного числа: «Изменений: {0}», «Объединено стилей: {0}». Не «{0} изменений».
+! Иностранные слова	EPUB, PDF, CSS, XHTML, OCR, HTML не склоняем и не соединяем с окончанием: «файл EPUB», «в книге EPUB», «правила CSS», «документ XHTML», «EPUB редакции», «OCR оригинала». Не «EPUB-файл».
+! Команды в тексте	Название команды, вида и панели в предложении стоит в кавычках: нажмите «Применить», откройте вид «Код», в видах «Макет» и «Разделение», на панели «Проблемы».
+! Original, Revision в предложении	Со строчной буквы: «оригинал не изменяется», «черновик редакции».
+! one step that Undo reverses	«одним шагом, который можно отменить». «Undo is available» — «Действие можно отменить».
+! Source	HTML документа — «исходный код»; цитируемая работа и сравниваемый файл (OCR, EPUB, PDF) — «источник».
+! Link / Citation / Reference	Link — «ссылка»; Citation — «ссылка на источник»; запись Reference — «источник»; reference внутри книги (id, CSS, файл) — «ссылка».
+! Note	Сноски и концевые сноски книги вместе — «примечания»; собственная запись читателя — «заметка».
+! Design (вид) / book design	Вид документа — «Макет»; book design — «оформление книги»; book theme — «тема книги»; layout — «компоновка».
+! Validation / Review / Audit / Check	Validation, check — «проверка», validate — «проверить»; Review (вкладка, работа с изменениями) — «рецензирование»; audit — «аудит»; глагол review — «просмотреть».
+! Finding / Problem / Suggestion	«замечание» / «проблема» / «рекомендация». Suggestion никогда не «предложение»: это Sentence. Proposed change — «предлагаемое изменение».
+! Spine	В предложениях «порядок чтения»; слово spine только там, где в английском оно стоит в скобках.
+! Selection	Выделенный текст — «выделение», «выделенный фрагмент»; выбор файла или строки списка — «выбор». Select text — «выделить», select an item — «выбрать».
+! Label	«Надпись»; page label — «обозначение страницы» (бывает и римским числом).
+! Discard	О черновике — «отбросить», чтобы не путать с «отменить» (Undo).
+! Committed	«зафиксированный»; unapplied — «непримененный»; pending drafts — «ожидающие черновики».
+! Pane, panel	«панель»; workspace — «рабочая область».
+! Pin / Dock / Float	Pin tab — «закрепить вкладку», unpin — «открепить»; undock — «отсоединить», redock — «присоединить»; float — «в отдельное окно».
+! Wrap / Unwrap (элемент)	«заключить в элемент» / «снять обертку»; wrapper — «обертка».
+! Stage (план автоматизации)	«этап».
+! Synchronized panes, Locked group	«связанные панели», «связанная группа»; linked scrolling — «связанная прокрутка».
+! Case	Match case — «С учетом регистра»; uppercase — «прописные», lowercase — «строчные».

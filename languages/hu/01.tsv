@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	További {0} módosult sor nem látható.
+5	Használat a fázisban
+6	Elfogadva · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Elutasítva · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	{0}. változás („{1}” szabály, {2}): {3}. A(z) {4} tényleges értéke előtte: {5}; utána: {6}.
+9	{0}. változás („{1}” szabály, {2}): {3}. A(z) {4} tényleges értéke előtte: {5}; utána: {6}. Egy stíluslap important jelölésű deklarációja felülbírálja az új deklarációt.
+10	{0} ({1})
+11	Stílusműveletek
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Szelektor
+14	Javasolt változások: {0}. Kiválasztott elemek: {1}. Módosult dokumentumok: {2}. Stíluslap által felülbírált változások: {3}.
+15	A szabályok a felsorolás sorrendjében futnak. Mindegyik szabály a szelektorával kiválasztott elemek style attribútumát módosítja a Revízió tartalomdokumentumaiban; stíluslap nem módosul, és semmi sem töltődik be vagy fut le. A próbafuttatás semmit sem módosít; az Alkalmazás egyetlen, visszavonható lépésben írja be az elfogadott változásokat. Az Eredeti soha nem módosul.
+16	Az aktív validálási profil nem engedélyezi a beágyazott stílusokat, ezért az alkalmazás el lesz utasítva; előbb engedélyezze őket a validálási profilban.
+17	style attribútum
+18	nincs deklarálva
+19	Elfogadva · {0}. {1} · {2} · {3}: {4} → {5}
+20	Nem fogadható el · {0}. {1} · {2} · {3}: egy link itt: {5} erre mutat: „{4}”
+21	Elutasítva · {0}. {1} · {2} · {3}: {4} → {5}
+22	Művelet
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Szelektor vagy XPath
+25	Javasolt változások: {0}. Kiválasztott elemek: {1}. Módosult dokumentumok: {2}. Linket megszakító változások: {3}.
+26	A szabályok a felsorolás sorrendjében futnak. Mindegyik szabály a Revízió tartalomdokumentumainak törzsében választ ki elemeket CSS-szelektorral vagy perjellel kezdődő XPath-kifejezéssel (az elemnevek h: előtagot kapnak), majd átnevezi, becsomagolja, kicsomagolja vagy eltávolítja őket, vagy módosítja egy attribútumukat. A szelektorok a dokumentumoknak a szabályok futása előtti állapotát olvassák. A szkriptek, az eseménykezelők, a beágyazott tartalom és a távoli hivatkozások nem megengedettek, a linket megszakító változás pedig nem fogadható el. A próbafuttatás semmit sem módosít; az Alkalmazás egyetlen, visszavonható lépésben írja be az elfogadott változásokat. Az Eredeti soha nem módosul.
+27	(eltávolítva)
+28	Cél
+29	Áthelyezi a forrásszelektorral kiválasztott elemeket a célszelektorral kiválasztott egyetlen elem elé, mögé vagy belsejébe ugyanabban a dokumentumban. CSS-szelektor, illetve / vagy ( karakterrel kezdődő XPath-kifejezés adható meg. A próbafuttatás semmit sem módosít; az azonosítók az elemeikkel együtt mozognak, így a linkek továbbra is működnek.
+30	{0}: {1} nem helyezhető át: {2}
+31	{0}: {1} → {2}; áthelyeződő azonosítók: {3}
+32	Az áthelyezés kiinduló és beszúrási sorai
+33	nincs
+34	Az áthelyezendők megtekintéséhez futtassa az Előnézetet.
+35	Az áthelyezendő elemek megadása semmit sem választ ki a könyvben.
+36	Pozíció
+37	A cél után
+38	A cél elé
+39	A cél elejére
+40	A cél végére
+41	Tervezett áthelyezések
+42	{0} elem áthelyezése {1} dokumentumban.
+43	a cél több elemet is kiválaszt
+44	a cél egy áthelyezendő elemen belül van
+45	a cél nem található ebben a dokumentumban
+46	a cél azon a helyen nem fogadhatja be ezeket az elemeket
+47	Az áthelyezés az egyik dokumentumban nem lehetséges; semmi sem írható be.
+48	Áthelyezendő elemek
+49	Elfogadás
+50	Összes elfogadása
+51	Elfogadva: {0} / {1}.
+52	Elfogadott változások alkalmazása
+53	Elfogadva · {0}. {1} · {2}: „{3}” → „{4}”
+54	Elutasítva · {0}. {1} · {2}: „{3}” → „{4}”
+55	elfogadva
+56	elutasítva
+57	Javasolt változások
+58	Forrás az elfogadott változásokkal
+59	Eredeti állapotú forrás
+60	{0}. változás („{1}” szabály, {2}): {3}.
+61	{0}. változás („{1}” szabály, {2}): {3}. Olyan szöveget olvas, amelyet más változások ({4}) írnak, ezért csak velük együtt fogadható el, és az eredeti szövegük helyén látható.
+62	Jelöljön ki egy változást a korábbi és az új forrás összehasonlításához.
+63	Forrás változatlan formában
+64	Próbafuttatás
+65	{0} {1}
+66	A próbafuttatás nem hajtható végre: {0}
+67	Indítson próbafuttatást a szabályok által okozott változások listázásához. Semmi sem módosul, amíg nem alkalmazza őket.
+68	Szabályok futtatása a Revízió másolatain…
+69	Csak ez futott le: „{0}”; az Alkalmazás csak ennek az elfogadott változásait írja be.
+70	Kijelölt szabály próbafuttatása
+71	A szabályok a próbafuttatás után módosultak. Futtassa újra, hogy a jelenlegi szabályok változásait lássa.
+72	Javasolt változások: {0}. Egyezések: {1}. Módosult dokumentumok: {2}. Kihagyott üres egyezések: {3}.
+73	↵
+74	Elutasítás
+75	Összes elutasítása
+76	Szabály hozzáadása
+77	{0}. szabály
+78	A szabály által olvasott dokumentumok
+79	A szabály be van kapcsolva
+80	Egyezés
+81	Szabályok
+82	Szó szerinti szöveg
+83	Kis- és nagybetű
+84	Lejjebb
+85	Feljebb
+86	Név
+87	Még nincsenek szabályok. Kezdésként adjon hozzá egyet.
+88	Keresés
+89	Reguláris kifejezés
+90	Szabály eltávolítása
+91	Csere erre
+92	{0}. {1}
+93	{0} · változások: {1}, egyezések: {2}
+94	{0} (ki)
+95	{0} (nem futtatható)
+96	Hatókör
+97	Minden tartalomdokumentum
+98	Kiválasztott dokumentumok
+99	Csak egész szavak
+100	Szabályok exportálása
+101	{0} szabály exportálva ide: {1}.
+102	A szabályok a felsorolás sorrendjében futnak a Revízió tartalomdokumentumainak szövegén, a jelölésein soha. A próbafuttatás semmit sem módosít; az Alkalmazás egyetlen, visszavonható lépésben írja be az elfogadott változásokat. Az Eredeti soha nem módosul.
+103	Szabályok importálása
+104	{0} szabály importálva innen: {1}; indítsa el újra a próbafuttatást.
+105	A szabályok exportálása nem sikerült: {0}
+106	A szabályok importálása nem sikerült: {0}
+107	⇥
+108	{0}. Bizonyíték: {1}
+109	{0} · {1}
+110	nagy megbízhatóság
+111	kis megbízhatóság
+112	közepes megbízhatóság
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Javításokat javasol az OCR-szöveghez a Revízió minden tartalomdokumentumában. Mindegyik szabály ki van kapcsolva, amíg Ön be nem kapcsolja, és csak ott javasol változást, ahol azt bizonyíték támasztja alá. A jegyzetek, a linkek és a jelentéssel bíró üres jelölők megmaradnak. Az előnézet a Revízió és érvényes piszkozatai másolatát olvassa. Nézze át az egyes javaslatokat a bizonyítékukkal együtt, majd alkalmazza az elfogadottakat egyetlen, visszavonható lépésben. Az Eredeti soha nem módosul.
+119	ASCII-írásmód (veszteséges)
+120	ASCII-karakterekkel írja át a mellékjeles betűket, például đ helyett dj, ß helyett ss. Minden változás információvesztéssel jár, és figyelmeztetést kap; az ASCII-ben nem leírható szavak, például a cirill betűsek, változatlanok maradnak.
+121	{0} ⚠
+122	Szerb cirillről latinra
+123	Normalizálja a szerzői szöveget a Revízió minden tartalomdokumentumában; a jelöléseket, attribútumokat, megjegyzéseket, kódot és címeket soha. Az előnézet a Revízió és érvényes piszkozatai másolatát olvassa; nézze át az egyes változásokat, és alkalmazza az elfogadottakat egyetlen, visszavonható lépésben. Az Eredeti soha nem módosul.
+124	Normalizálás
+125	Szerb latinról cirillre
+126	Kétség nélkül követi a dokumentált szabályokat.
+127	Minden idézőjelet, hármaspontot és gondolatjelet ASCII-karakterekkel ír azokhoz a rendszerekhez, amelyek mást nem fogadnak el.
+128	Egyszerű írásjelek
+129	A szerb nyelvű szöveg egész szavait írja át. A más nyelvű szöveg, az idegen szavak, a római számok, a kód és a címek változatlanok maradnak; a kétértelmű lj, nj vagy dž, illetve a lehetséges római szám átírása figyelmeztetést kap.
+130	Az idézőjeleket, aposztrófokat, gondolatjeleket és hármaspontokat az adott szöveg nyelvének megfelelően írja: „…“ a szerbben, “…” az angolban. A nyelv nélküli szöveg a könyv nyelvét követi; a pár nélküli jel változatlan marad.
+131	Tipográfiai írásjelek
+132	A nyelvet nem deklaráló szöveg átírása is
+133	{0}. változás ({1}, {2}): {3}. {4}
+134	{0} · {1}
+135	{0}: „{1}” · {2}
+136	Változatlanul hagyva
+137	Előnézet
+138	A változások listázásához készítsen előnézetet. Semmi sem módosul, amíg nem alkalmazza az elfogadottakat.
+139	A Revízió másolatainak olvasása…
+140	A beállítások az előnézet után módosultak. Készítsen új előnézetet a jelenlegi beállítások változásainak listázásához.
+141	Javasolt változások: {0}. Módosult dokumentumok: {1}. Változatlanul hagyott helyek: {2}.
+142	Beállítások tárolása
+143	nincs törés
+144	oldaltörés előtte
+145	jobb oldalon kezdődik
+146	bal oldalon kezdődik
+147	 /
+148	{0}. egyezés: {1}, {2}, {3}. sor, {4}. oszlop, <{5}> elem, #{6} horgony. A forrás változatlan formában látható; a könyv nem módosul.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Készítsen előnézetet, hogy lássa, mire illeszkednek a beállítások. Az előnézet semmit sem módosít.
+151	A beállítások az előnézet után módosultak. Készítsen új előnézetet, hogy lássa, mire illeszkednek.
+152	Előnézetet ad arról, hogy a nyomtatott kimenet hol talál fejezetkezdeteket, oldaltöréseket, olvasási kezdőpontot, első képet és tartalomjegyzék-bejegyzéseket a Revízió olvasási sorrendjének minden dokumentumában. Az előnézet a Revízió és érvényes piszkozatai másolatát olvassa, és minden egyezést a dokumentumával, sorával, oszlopával és elemével együtt sorol fel. A könyvben semmi sem módosul: a Beállítások tárolása egyetlen lépésben a nyomtatási profilban őrzi meg ezeket a beállításokat, és ez a Vizsgáló Visszavonás parancsával visszavonható. Az Eredeti soha nem módosul.
+153	Szerkezetfelismerés
+154	Fejezetkezdet ({0})
+155	{0}. tartalomjegyzékszint
+156	Törési szabály ({0})
+157	A nyomtatásból kihagyott első kép: {0}
+158	Itt kezdődik az olvasás
+159	fenti vonal, {0}
+160	Fejezetkezdetek: {0}. Oldaltörések: {1}. Tartalomjegyzék-bejegyzések szintenként: {2}. Nem beolvasott dokumentumok: {3}.
+161	Nem beolvasott dokumentumok
+162	CSS-fázis hozzáadása
+163	HTML-fázis hozzáadása
+164	Áthelyezési fázis hozzáadása
+165	Szövegfázis hozzáadása
+166	A terv {0} fázisa egy lépésben alkalmazva {1} dokumentumra.
+167	Kiválasztott fázisok alkalmazása
+168	{0} (elutasított változásra épül)
+169	{0} (új)
+170	{0}. {1} · {2}: „{3}” → „{4}”
+171	;
+172	A terv által módosított dokumentumok
+173	Javasolt változások
+174	Korábbi elutasítás miatt már nem javasolt: {0}
+175	A terv újra lefutott: {0} változás beírva, {1} elutasítva, {2} már nem javasolt.
+176	A kiválasztott dokumentum módosult sorai
+177	Terv próbafuttatása
+178	A próbafuttatás megszakítva; semmi sem módosult.
+179	A terv nem alkalmazható: {0}
+180	A terv módosult; alkalmazás előtt indítson próbafuttatást.
+181	{0}/{1}. fázis: {2}
+182	Próbafuttatás indítása…
+183	Próbafuttatás: {0} fázis futott le, {1} változás {2} dokumentumban. Még semmi sincs alkalmazva.
+184	Szabályok szerkesztése
+185	Terv exportálása
+186	Terv importálása
+187	Áthelyezés
+188	Fázis eltávolítása
+189	{0}. {1}: változások: {2}, dokumentumok: {3}
+190	{0}. {1}: elutasítva — {2}
+191	{0}. {1}: nem futott le
+192	Próbafuttatás fázisonként
+193	A(z) {0}. fázis minden tartalomdokumentumon lefut.
+194	A(z) {0}. fázis szabályai megőrizve; futtassa újra a tervet.
+195	A(z) {0}. fázis mostantól {1}. fázisként fut.
+196	A(z) {0}. fázis ki van kapcsolva.
+197	A(z) {0}. fázis ismét fut.
+198	A(z) {0}. fázis eltávolítva a tervből.
+199	Az egyes fázisok eredménye; a kiválasztott fázisok lesznek alkalmazva
+200	{0}. {1} · {2} · szabályok: {3}
+201	{0}. {1} · {2} · szabályok: {3} · ki
+202	A kiválasztott fázis dokumentumai (ha nincs kiválasztva: minden tartalomdokumentum)
+203	A(z) {0}. fázis {1} kiválasztott dokumentumon fut.
+204	A terv fázisai
+205	Be- vagy kikapcsolás
+206	Az elfogadott változások minden dokumentumot változatlanul hagynak, ezért semmi sem lett beírva.
+207	Az elfogadott CSS-változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+208	Az elfogadott heurisztikus javaslatok ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+209	Az elfogadott HTML-változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+210	{0} elem áthelyezve {1} dokumentumban.
+211	Az elfogadott normalizálási változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+212	A projekt módosult a szerkezet átnézése közben, ezért a beállítások nem lettek tárolva.
+213	A szerkezeti beállítások tárolva a nyomtatási profilban; a Vizsgáló Visszavonás parancsával visszavonható. A könyv nem módosult.
+214	A nyomtatási profil már tartalmazza ezeket a szerkezeti beállításokat, ezért semmi sem lett tárolva.
+215	Az elfogadott átalakítási változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+216	Automatizálási terv
+217	{0} fázis exportálva ide: {1}.
+218	{0} fázis importálva innen: {1}.
+219	{0} importálása nem sikerült: {1}
+220	Automatizálás
+221	Terv
+222	Futtatás
+223	Az automatizálási tervnek még nincsenek fázisai.
+224	A terv próbafuttatása folyamatban van.
+225	Előbb indítsa el a terv próbafuttatását.
+226	Válasszon ki legalább egy lefutott fázist.
+227	A(z) {0} azonosító már használatban van ebben a dokumentumban.
+228	A horgony neve csak érvényes XML-azonosító lehet: betű vagy aláhúzásjel, majd betűk, számjegyek, kötőjelek, pontok vagy aláhúzásjelek.
+229	Válasszon ki egy nem üres, támogatott soron belüli elemet a kicsomagoláshoz.
+230	Válasszon egy támogatott soron belüli csomagolóelemet.
+231	Válasszon: egyszerű szöveg, támogatott formázás vagy a célstílus követése.
+232	A vágólap szövege olyan karaktereket tartalmaz, amelyek nem tárolhatók XHTML-ben.
+233	A vágólap tartalma meghaladja a beillesztési korlátot. Illesszen be kisebb kijelölést.
+234	A vágólapon nincs beilleszthető, támogatott szöveg.
+235	A vágólap jelölései túl mélyen vannak egymásba ágyazva. Illessze be egyszerű szövegként.
+236	A kijelölt blokkok nem szerkeszthetők együtt a szerkezetük vagy azonosságuk elvesztése nélkül.
+237	Ez a kijelölés a Tervező nézetben nem osztható fel, és nem kaphat sortörést.
+238	Ezek a blokkok nem egyesíthetők a szerkezetük vagy attribútumaik elvesztése nélkül.
+239	Az első elem csak akkor húzható be, ha listaelem áll előtte.
+240	A töredékcélnak egy XML-erőforrás létező azonosítójára kell mutatnia.
+241	A linkek a könyv helyi erőforrásaira vagy kiírt http, https, mailto és tel URL-címekre mutathatnak. A végrehajtható és egyéb URL-sémák le vannak tiltva.
+242	Olyan linkhivatkozást adjon meg, amelynek elején és végén nincs szóköz, és nem tartalmaz vezérlőkaraktert.
+243	Ez a lista listaelemeken kívül más gyermekelemeket is tartalmaz. Nézze át a szerkezetét a Kód nézetben.
+244	A behúzás csökkentéséhez a beágyazott listának a szülőelem utolsó tartalmának kell lennie. Nézze át az utána álló tartalmat a Kód nézetben.
+245	Horgony beszúrásához helyezze a kurzort bekezdés vagy címsor szövegébe.
+246	Helyezze a kurzort egy XHTML-elembe, vagy jelölje ki annak tartalmát.
+247	Helyezze a kurzort egy XML-elembe vagy tagbe.
+248	Helyezze a kurzort kijelölés nélkül oda, ahová a tematikus törés kerül.
+249	Az aktív validálási profil nem engedélyezi a beillesztett szerkezetet.
+250	Záró tag átnevezése
+251	Nyitó tag átnevezése
+252	Csak támogatott soron belüli tagek között, illetve bekezdés- és címsortagek között nevezhet át. A szerkezeti tárolókat és az idegen elemeket közvetlenül a forrásban kell szerkeszteni.
+253	Az attribútumok szerkesztéséhez helyezze a kurzort a dokumentumtörzs egyik elemébe.
+254	Jelöljön ki szomszédos bekezdéseket, vagy elemeket egyetlen XHTML-listában.
+255	Jelölje ki a listaelemeket a behúzásuk növeléséhez vagy csökkentéséhez.
+256	Előbb jelölje ki a becsomagolandó forrástartalmat.
+257	A(z) {0} kétszer szerepel.
+258	{0}: nem érvényes attribútumnév vagy -érték.
+259	Az elem az attribútumok alkalmazása előtt módosult. Nyissa meg újra az Attribútumokat.
+260	A(z) {0} azonosító már használatban van ebben a dokumentumban.
+261	{0}: nem érvényes azonosító; az azonosító szóköz és kettőspont nélküli XML-név.
+262	A(z) {0} azonosítóra még {1} link vagy azonosítóhivatkozás mutat; módosítsa azokat, vagy inkább nevezze át az azonosítót.
+263	Tematikus törés bekezdés szövegében, illetve a törzs vagy egy szakasz blokkjai között állhat, címsorban, listában, táblázatban vagy soron belüli formázásban nem.
+264	Ez az elem blokkot vagy nem támogatott tartalmat foglal magában; közvetlenül a forrásban nevezze át.
+265	Csak támogatott szövegközi tartalmat csomagoljon ki, kompatibilis szülőelemben.
+266	A kicsomagolás attribútumokat, például azonosítót, nyelvet, osztályt vagy hivatkozást távolítana el. Előbb szerkessze ezeket közvetlenül a forrásban.
+267	Csak teljes szövegközi tartalmat csomagoljon be az XHTML-törzsön belül; a blokkokat és a nem támogatott elemeket közvetlenül a forrásban kell szerkeszteni.
+268	Az EPUB tartalomdokumentumának az XHTML-névtérbe tartozó html gyökérelemmel kell rendelkeznie.
+269	Egy XML-tag hiányos.
+270	Válasszon egy oszlopot a kijelölt forrássoron belül.
+271	Válasszon egy sort az aktuális forráson belül.
+272	Válasszon EPUB-, HTML- vagy XHTML-fájlt.
+273	Válasszon .epub kiterjesztésű célfájlt az átnézett példánynak.
+274	CSS-szintaxis
+275	A dokumentum meghaladja a 64 MiB-os korlátot.
+276	Ismétlődő EPUB-erőforrás: {0}
+277	Ismétlődő erőforrás: {0}
+278	Az EPUB meghaladja a kicsomagolt méret korlátját.
+279	Az EPUB olvasási sorrendjében nincs olvasható XHTML-dokumentum.
+280	Az EPUB-ból hiányzik a META-INF/container.xml.
+281	Hiányzik az EPUB csomagfájlja.
+282	Hiányzik az EPUB csomagfájljának elérési útja.
+283	Az EPUB forrásának az XHTML-névtérbe tartozó html gyökérelemre van szüksége.
+284	Az EPUB exportálásához EPUB-revízió szükséges.
+285	Az exportálásnak külön átnézett példányt kell létrehoznia. Válasszon az eredetitől, a revíziótól, a PDF-től és a projekt bemeneti fájljától eltérő elérési utat.
+286	A fájl meghaladja az 512 MiB-os bemeneti korlátot.
+287	Érvénytelen abszolút EPUB-útvonal.
+288	Érvénytelen CSS-szintaxis.
+289	{0}. sor, {1}. oszlop: {2}
+290	{0}: {1}
+291	Az olvasási sorrend hiányzó dokumentuma: {0}
+292	Csak HTML/XHTML-tartalomdokumentumok szerkeszthetők.
+293	Itt csak a betöltött könyv erőforrásaira mutató hivatkozások nyithatók meg.
+294	A hivatkozás célja nem a betöltött könyv erőforrása: {0}
+295	Ez az erőforrás nem vehető fel a Revízió EPUB-manifestjébe.
+296	Az erőforrás tartalmát inicializálni kell.
+297	A manifestben ütköző bejegyzések vannak ehhez az erőforráshoz. Szerkesztés előtt oldja fel őket a Kód nézetben.
+298	Az erőforrás már nem létezik: {0}
+299	Az erőforrás elérési útja kimutat a könyvből.
+300	Jelöljön ki egy HTML/XHTML-tartalomdokumentumot.

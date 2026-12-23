@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Következő látható változás ({0})
+3903	Nincs kijelölt változás
+3904	Függőben
+3905	Előző látható változás ({0})
+3906	Az Eredeti szövegét a revízióba másolja (Eredeti → Revízió); az Eredeti soha nem változik.
+3907	Eredeti visszaállítása
+3908	Átnézve
+3909	Kód és Tervező görgetésének összekapcsolása
+3910	Összekapcsolja a látható területeket ezen a forráson belül. A beállítás módosítása mindkét pozíciót megőrzi.
+3911	Szinkron
+3912	{0} · {1}. {2}
+3913	A Szinkronizálás most az aktív ablaktáblához igazít. A kizárt ablaktáblák függetlenek maradnak.
+3914	Zárolt
+3915	Kézi
+3916	Szinkronizálás most
+3917	A kiválasztott forrásokat az aktív ablaktáblához igazítja.
+3918	Szinkronizálási beállítások
+3919	A=A
+3920	{0} változás · helyi feldolgozás
+3921	A kijelölt változásnak már nincs egyértelmű horgonya az eredetiben. Jelöljön ki egy aktuális változást.
+3922	A többi automatikusan követi a kiválasztott forrásban végzett navigálást.
+3923	A pozíciók függetlenek maradnak a Szinkronizálás most parancsig.
+3924	{0} szinkronizálás · {1}
+3925	Szinkroncsoport: {0} · a kizárt ablaktáblák függetlenek maradnak
+3926	A szinkronizált ablaktáblák finoman a vezető ablaktábla szövegrészéhez gördülnek.
+3927	A szinkronizált ablaktáblák azonnal a vezető ablaktábla szövegrészét mutatják.
+3928	{0} / {1} átnézve
+3929	Válasszon .json célfájlt az összehasonlítás átnézési jelentésének.
+3930	Az összehasonlítás átnézési jelentésének elérési útja nem egyezhet meg az eredeti, a revízió, a PDF vagy a projekt bemeneti fájljáéval.
+3931	Az összehasonlítás megváltozott a célhely kiválasztása közben; exportálja újra az átnézési jelentést.
+3932	Átnézési jelentés exportálva: {0} eltérés (eldöntetlen: {1}, átnézve: {2}, kihagyva: {3}, visszaállítva: {4}).
+3933	{0} forrásfájl eltér.
+3934	Az XHTML- és CSS-források azonosak.
+3935	Változás: 1 / 24 · OCR-javítás
+3936	Szövegablaktáblák felcserélése
+3937	Javítás alkalmazása és tovább
+3938	Láb- és végjegyzetek összehasonlítása
+3939	Főszöveg összehasonlítása
+3940	Főszöveg és lábjegyzetek összehasonlítása
+3941	Első látható változás
+3942	Utolsó látható változás
+3943	Egyetlen változás sem felel meg az aktuális szűrőknek.
+3944	A tartalom összehasonlításához nyisson meg egy eredetit és egy revíziót.
+3945	Eredeti szöveg visszaállítása a kijelölt változásnál
+3946	Előbb jelöljön ki egy látható változást.
+3947	Változások fájlonkénti csoportosításának be- és kikapcsolása
+3948	Feltételes elválasztójelek mellőzésének be- és kikapcsolása az összehasonlításban
+3949	Térközkarakterek mellőzésének be- és kikapcsolása az összehasonlításban
+3950	Rejtett szöveg figyelembevételének be- és kikapcsolása az összehasonlításban
+3951	Átnézett állapot váltása
+3952	XHTML- és CSS-források összehasonlítása
+3953	A források összehasonlításához nyisson meg egy Eredetit és egy revíziót.
+3954	Revízió elfogadása a kijelölt változásnál
+3955	A kijelölt fájl látható szövegrészeinek elfogadása…
+3956	A látható változások várólistájának elfogadása…
+3957	A hatókör előnézete előtt jelöljön ki egy forrásfájllal rendelkező látható változást.
+3958	Köteg elfogadása előtt alkalmazza a függőben lévő javítást, vagy állítsa vissza a Revízió szövegét.
+3959	Az összehasonlítás vagy a köteg hatóköre megváltozott. Nyissa meg újra a köteg előnézetét.
+3960	Szövegegység
+3961	Változás megerősítése
+3962	Kézi szerkesztés
+3963	Változás kihagyása
+3964	Jelölés eldöntetlenként
+3965	Kijelölt változások
+3966	Kijelölt változások átnézése
+3967	Összehasonlítás átnézési jelentése
+3968	{0}. változás kihagyva; nincs átnézve, és a könyvek nem változtak.
+3969	A kijelölt változáshoz nem tartozik törölhető döntés.
+3970	A(z) {0}. változás ismét eldöntetlen; a könyvek minden szerkesztést megtartanak.
+3971	Jelöljön ki egy vagy több változást a Változások listában; a Ctrl vagy a Shift bővíti a kijelölést.
+3972	Az átnézési jelentés exportálása előtt nyissa meg mindkét könyvet, és várja meg az összehasonlítás végét.
+3973	Egységes tipográfia
+3974	Nyissa meg az Összehasonlítást, hogy mindkét Tervező ablaktáblában egységes tipográfiát használjon.
+3975	Válasszon .bpworkspace fájlt a munkaterületnek.
+3976	{0} ({1})
+3977	A munkaterületfájl nem olvasható.
+3978	A munkaterületfájl hosszabb {0} karakternél.
+3979	A munkaterületfájl elérési útja nem egyezhet meg a megnyitott forrásokéval.
+3980	Legfeljebb {0} egyéni munkaterület tartható meg.
+3981	A(z) {0} verziójú munkaterületfájlok nem támogatottak.
+3982	A munkaterület többször is megnevezi ezt: {0}.
+3983	A munkaterület „{0}” bejegyzése érvénytelen.
+3984	A munkaterület egyetlen menüszalaglapot sem jelenít meg.
+3985	A munkaterület a(z) „{0}” lappal nyílik meg, amelyet nem jelenít meg.
+3986	A munkaterület elrendezése nem az adott munkatípushoz tartozik.
+3987	A munkaterületnek, a menüszalaglapnak és a csoportnak legfeljebb {0} karakteres névre van szüksége.
+3988	Piszkozatok alkalmazása
+3989	HTML tisztítása
+3990	Folyamatos
+3991	Sötét dokumentumpapír
+3992	Piszkozat elvetése
+3993	Teljes EPUB
+3994	Lábjegyzet
+3995	HTML
+3996	Kép
+3997	Link
+3998	Megjelenítés
+3999	Nyelvi ellenőrzés
+4000	Forrásoszlopok átméretezése…
+4001	Vonalzó
+4002	Méret
+4003	Szerkezet
+4004	Táblázat
+4005	Profil
+4006	Tartalomtétel
+4007	Forrástételek
+4008	Hiperhivatkozás
+4009	CSS szerkesztése
+4010	Teljes könyv
+4011	Forrás hatóköre
+4012	Kijelöltek alkalmazása
+4013	Összes alkalmazása
+4014	Tartalom szerk.
+4015	Olvasási sorrend
+4016	Könyv nyelve
+4017	Borító
+4018	Azonosítók
+4019	Csomag
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Jelentés exportálása
+4024	Ellenőrzés köre
+4025	Ellenőrzések
+4026	Kijelölés nyelve
+4027	Szó hozzáadása
+4028	Mellőzés
+4029	Cserelisták…
+4030	Automatikus javítás
+4031	OCR-hibák javítása
+4032	Tipográfia egységesítése
+4033	Tisztítás
+4034	Beállítások…
+4035	Szövegtisztítás
+4036	Előző probléma
+4037	Következő probléma
+4038	Észrevételek
+4039	Problémák
+4040	Súlyosság
+4041	Profilok
+4042	EPUBCheck
+4043	Összes hiba
+4044	OCR
+4045	Hibaszűrő
+4046	Oldalakra tördelt
+4047	Blokkhatárok
+4048	Közvetlen formázás
+4049	OCR-eltérések
+4050	Keresési panel
+4051	Keresés
+4052	További panelek
+4053	Szerkesztés
+4054	Forrásszerkesztés
+4055	Korrektúra
+4056	Teljes összehasonlítás
+4057	Elrendezésminta
+4058	Sor beszúrása
+4059	Sor törlése
+4060	Oszlop beszúrása
+4061	Oszlop törlése
+4062	Sorok és oszlopok
+4063	Cellatulajdonságok
+4064	Cellák
+4065	Fejlécsor
+4066	Táblázat tulajdonságai
+4067	Kép cseréje
+4068	Helyettesítő szöveg
+4069	Elrendezés
+4070	Ugrás a hivatkozásra
+4071	Újraszámozás
+4072	Hivatkozás szerk.
+4073	Link szerkesztése
+4074	Cél megnyitása
+4075	Piszkozat alkalmazása
+4076	Keresés a forrásban
+4077	Hivatkozások
+4078	Frissítés
+4079	Feliratok, mutató
+4080	Mutatótétel jelölése
+4081	Zotero
+4082	Csatlakozás
+4083	Rekordok frissítése
+4084	Webes API
+4085	Zotero webes API frissítése
+4086	Zotero webes API leválasztása
+4087	Összehasonlítás indítása
+4088	Munkaterület-elrendezések
+4089	{0} · aktuális
+4090	Háromutas összehasonlítás
+4091	Munkaterületek
+4092	{0} · aktuális
+4093	Munkaterület: {0}. Elrendezés: {1}.
+4094	Hivatkozás hozzáadása
+4095	Irodalomjegyzék
+4096	Irodalomjegyzék beállításai
+4097	Hivatkozási stílus
+4098	Hivatkozás szerkesztése
+4099	Meglévő összekapcsolása
+4100	Hivatkozások leválasztása
+4101	Zotero-könyvtár
+4102	Felvétel a mutatóba
+4103	Oszlop hozzáadása utána
+4104	Oszlop hozzáadása elé
+4105	Sor hozzáadása fölé
+4106	Sor hozzáadása alá
+4107	A horgony linkek célja lesz itt: {0}. Az azonosítójának egyedinek kell lennie a dokumentumban; a környező szöveg és a többi azonosító nem változik.
+4108	Horgony azonosítója
+4109	Lábjegyzet alkalmazása
+4110	Kép alkalmazása
+4111	Oldaljelölő alkalmazása
+4112	Válasszon képet ebből a könyvből
+4113	Első sor: {0}
+4114	Az első sor használata oszlopfejlécként
+4115	{0} sor × {1} oszlop
+4116	A kijelölt szöveg relatív belső hivatkozással kapcsolódik a kiválasztott célhoz; maga a szöveg nem változik.
+4117	Cél
+4118	{0} – {1}
+4119	Táblázatoszlop törlése
+4120	Táblázatsor törlése
+4121	Ábrafelirat szerkesztése
+4122	Táblázatfelirat szerkesztése
+4123	Visszamutató link címkéje
+4124	Lábjegyzet szövege
+4125	A jegyzethivatkozást, a szövegtörzset és a kölcsönös visszamutató linkeket együtt hozza létre vagy szerkeszti. Előbb az érvényes függő piszkozatok kerülnek alkalmazásra külön visszavonási lépésként. A meglévő szövegközi formázás és az azonosítók megmaradnak.
+4126	A számok az olvasási sorrendet követik; a többször hivatkozott jegyzet egyetlen számot tart meg, és ezt mutatják a visszamutató linkjei is. Törölje egy sor jelölését a címkéje megtartásához. A számjegy nélküli jelek soha nem változnak.
+4127	{0}: {1} → {2} ({3} visszamutató link)
+4128	{0} számozott hivatkozás olvasási sorrendben; {1} címke változik.
+4129	Hivatkozás címkéje
+4130	Hivatkozás: {0} · Jegyzet: {1} · Bejövő hivatkozások: {2}
+4131	Helyettesítő szöveg (díszítőképnél üres)
+4132	Leírás (title)
+4133	Válasszon meglévő képet, vagy importáljon PNG-, JPEG-, GIF- vagy WebP-fájlt. Adja meg a helyettesítő szöveget, igény szerint a méreteket és a title leírást. A már regisztrált képek a piszkozatok közös visszavonási előzményeit használják.
+4134	Magasság képpontban (üresen automatikus)
+4135	A kép importálása vagy regisztrálása frissíti az EPUB manifestjét, és külön visszavonási ellenőrzőpontként alkalmazza az érvényes függő piszkozatokat. Az érvénytelen piszkozatok megakadályozzák az importálást, és érintetlenek maradnak.
+4136	Szélesség képpontban (üresen automatikus)
+4137	Képfájl importálása
+4138	A mutató itt: {0} már {1} helymegjelöléssel sorolja fel ezt a kifejezést; ez az előfordulás lesz a következő.
+4139	A kifejezés új tételként kerül be a mutatóba itt: {0}.
+4140	Mutatókifejezés
+4141	Beszúrás
+4142	Táblázat beszúrása
+4143	Hivatkozás beszúrása
+4144	Lábjegyzet beszúrása vagy szerkesztése
+4145	Kép beszúrása vagy szerkesztése
+4146	Oldaljelölő beszúrása vagy szerkesztése
+4147	Táblázat beszúrása vagy szerkesztése
+4148	A könyvben nincs egyedi azonosítóval rendelkező címsor, ábra, táblázat vagy horgony.
+4149	Üres szemantikai jelölőt szúr be szóközök vagy látható szöveg hozzáadása nélkül. Szerkeszthető a nyomtatott címkéje és az egyedi XML-azonosítója. Az átnevezett helyi XML-linkek együtt frissülnek; az érvényes piszkozatok külön visszavonási lépést alkotnak.
+4150	Jelölő azonosítója (XML-név)
+4151	Nyomtatott oldal címkéje
+4152	Az aktív validálási profil nem engedélyezi az ehhez a lábjegyzethez szükséges elemeket vagy attribútumokat.
+4153	Az aktív validálási profil nem engedélyezi a forrás- és helyettesítőszöveg-attribútummal ellátott képelemeket.
+4154	Az aktív profil nem engedélyezi az ehhez az oldaljelölőhöz szükséges elemeket vagy attribútumokat.
+4155	Újraszámozás
+4156	Horgony
+4157	Kereszthivatkozás
+4158	Kép igazítása
+4159	Mutatótétel
+4160	Cellák egyesítése
+4161	Lábjegyzetek újraszámozása
+4162	Cella felosztása
+4163	Táblázat a vágólapról
+4164	Felirat
+4165	Oszlopok
+4166	A sorok, oszlopok, fejlécek és feliratok a piszkozatok közös visszavonási előzményeit használják. Az egyesített cellák tartalma, a sorcsoportok és a fejléc-hozzárendelések megmaradnak, ahol a cellák megmaradnak. Sor vagy oszlop törlésekor a csak hozzá tartozó cellák törlődnek. A nem támogatott szerkezetek a Kód nézetben továbbra is elérhetők.
+4167	Az első sor használata oszlopfejlécként
+4168	Vigye a kurzort egy bekezdésbe vagy címsorba. Az új szemantikai XHTML-táblázat utána kerül be.
+4169	Táblázatművelet
+4170	Sorok
+4171	Táblázat: {0} sor és {1} oszlop; a kijelölt cella kezdete: {2}. sor, {3}. oszlop.
+4172	Táblázat fejlécoszlopának be- és kikapcsolása
+4173	Táblázat fejlécsorának be- és kikapcsolása
+4174	Meglévő azonosítócélok az aktuális piszkozatokban
+4175	Link beszúrása vagy szerkesztése
+4176	Válasszon meglévő azonosítót, vagy adjon meg helyi könyvhivatkozást, illetve http, https, mailto vagy tel URL-t. A belső célok ellenőrzése az aktuális piszkozatok alapján történik. A módosítások a piszkozatok közös visszavonási előzményeit használják.
+4177	Link hivatkozása
+4178	#meglevo-id, fejezet.xhtml#meglevo-id vagy https://example.com
+4179	Az aktív validálási profil nem engedélyez új vagy módosított linkeket. Meglévő link eltávolítható, a szövege és a szerzői attribútumai megőrzésével.
+4180	Link eltávolítása
+4181	Végjegyzet beszúrva; a szövege itt található: {0}.
+4182	A lábjegyzet környezete megváltozott, amíg a szerkesztő nyitva volt. Az újabb szerkesztései megmaradtak.
+4183	A lábjegyzet hivatkozása, szövege és visszamutató linkjei frissítve.
+4184	„{0}” felvéve a mutatóba itt: {1}.
+4185	Mutató újra létrehozva: {0} tétel itt: {1}.
+4186	A mutató itt: {1} {0} tételt fog tartalmazni. Hozzáadott jelölt előfordulások: {2}; eltávolított, előfordulás nélküli helymegjelölések: {3}.
+4187	{0}  ({1})
+4188	Ugrás a helyre
+4189	Ez a tétel nem mutat jelölt helyre. Úgy marad, ahogy le van írva.
+4190	Tárgymutató
+4191	Ez a hely nem található a(z) {0} aktuális piszkozatában. Javítsa vagy alkalmazza a piszkozatot.
+4192	Jelölt helyek
+4193	Mutató beolvasása…
+4194	A mutató itt: {1} naprakész, és {0} tételt tartalmaz.
+4195	Mutatótételek
+4196	A könyvben nincs jelölt mutatókifejezés. Előbb jelöljön meg kifejezéseket a Mutatótétel jelölése paranccsal.
+4197	Eltávolítja a(z) {0} hivatkozást? Ez a jegyzet utolsó hivatkozása, ezért a jegyzet szövege is törlődik itt: {1}: „{2}”. A Visszavonás mindkettőt visszaállítja.
+4198	Eltávolítja a(z) {0} hivatkozást és a visszamutató linkjét? A jegyzet szövege megmarad a többi hivatkozása miatt (számuk: {1}).
+4199	Mutató beszúrása
+4200	Az aktív validálási profil nem engedélyezi a kért képelemet vagy attribútumokat.

@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Näyttämättä jääviä muuttuneita rivejä: {0}.
+5	Käytä vaiheessa
+6	Hyväksytty · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Hylätty · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Säännön ”{1}” muutos {0} asiakirjassa {2}: {3}. Voimassa oleva {4} ennen: {5}; jälkeen: {6}.
+9	Säännön ”{1}” muutos {0} asiakirjassa {2}: {3}. Voimassa oleva {4} ennen: {5}; jälkeen: {6}. Tyylitiedoston important-määrittely kumoaa uuden määrittelyn.
+10	{0} ({1})
+11	Tyylitoiminnot
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Valitsin
+14	Ehdotettuja muutoksia: {0}. Valittuja elementtejä: {1}. Muuttuvia asiakirjoja: {2}. Muutoksia, jotka tyylitiedosto kumoaa: {3}.
+15	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö muuttaa valitsimensa poimimien elementtien style-määritettä revision sisältöasiakirjoissa; tyylitiedostoja ei muokata eikä mitään ladata tai suoriteta. Koeajo ei muuta mitään. Käytä kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+16	Käytössä oleva validointiprofiili ei salli tekstinsisäisiä tyylejä, joten muutoksia ei voi ottaa käyttöön. Salli ne ensin validointiprofiilissa.
+17	style-määrite
+18	ei määritelty
+19	Hyväksytty · {0}. {1} · {2} · {3}: {4} → {5}
+20	Ei voi hyväksyä · {0}. {1} · {2} · {3}: tiedoston {5} linkki osoittaa kohteeseen ”{4}”
+21	Hylätty · {0}. {1} · {2} · {3}: {4} → {5}
+22	Toiminto
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Valitsin tai XPath
+25	Ehdotettuja muutoksia: {0}. Valittuja elementtejä: {1}. Muuttuvia asiakirjoja: {2}. Muutoksia, jotka katkaisisivat linkin: {3}.
+26	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Skriptit, tapahtumakäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+27	(poistettu)
+28	Kohde
+29	Siirrä lähdevalitsimen poimimat elementit kohdevalitsimen poimiman yhden elementin eteen, perään tai sisään samassa asiakirjassa. Valitsimeksi käy CSS-valitsin tai XPath-lauseke, jonka alussa on / tai (. Koeajo ei muuta mitään. Tunnukset siirtyvät elementtien mukana, joten linkit toimivat edelleen.
+30	{0}: elementtiä {1} ei voi siirtää: {2}
+31	{0}: {1} → {2}; siirtyvät tunnukset: {3}
+32	Rivit, joilta siirretään ja joille lisätään
+33	ei mitään
+34	Esikatselu näyttää, mitä siirtyisi.
+35	Siirrettävien elementtien valitsin ei poimi kirjasta mitään.
+36	Sijainti
+37	Kohteen perään
+38	Kohteen eteen
+39	Kohteen alkuun
+40	Kohteen loppuun
+41	Suunnitellut siirrot
+42	Siirtyviä elementtejä: {0}, asiakirjoja: {1}.
+43	kohdevalitsin poimii useamman kuin yhden elementin
+44	kohde on siirrettävän elementin sisällä
+45	kohdetta ei ole tässä asiakirjassa
+46	kohde ei salli näitä elementtejä kyseiseen paikkaan
+47	Siirto ei onnistu yhdessä asiakirjoista, joten mitään ei voi kirjoittaa.
+48	Siirrettävät elementit
+49	Hyväksy
+50	Hyväksy kaikki
+51	Hyväksyttyjä: {0}/{1}.
+52	Käytä hyväksyttyjä muutoksia
+53	Hyväksytty · {0}. {1} · {2}: ”{3}” → ”{4}”
+54	Hylätty · {0}. {1} · {2}: ”{3}” → ”{4}”
+55	hyväksytty
+56	hylätty
+57	Ehdotetut muutokset
+58	Lähdekoodi hyväksyttyine muutoksineen
+59	Lähdekoodi ennen
+60	Säännön ”{1}” muutos {0} asiakirjassa {2}: {3}.
+61	Säännön ”{1}” muutos {0} asiakirjassa {2}: {3}. Se lukee tekstiä, jonka muutokset {4} kirjoittavat, joten sen voi hyväksyä vain niiden kanssa, ja se näytetään niiden alkuperäisen tekstin kohdalla.
+62	Valitse muutos, niin voit verrata lähdekoodia ennen ja jälkeen.
+63	Lähdekoodi kirjoitetussa muodossa
+64	Koeajo
+65	{0} {1}
+66	Koeajoa ei voitu tehdä: {0}
+67	Tee koeajo, niin näet sääntöjen tekemät muutokset. Mikään ei muutu, ennen kuin otat muutokset käyttöön.
+68	Sääntöjä suoritetaan revision kopioille…
+69	Vain ”{0}” suoritettiin; Käytä kirjoittaa vain sen hyväksytyt muutokset.
+70	Koeaja valittu sääntö
+71	Säännöt ovat muuttuneet koeajon jälkeen. Tee koeajo uudelleen, niin näet näiden sääntöjen muutokset.
+72	Ehdotettuja muutoksia: {0}. Osumia: {1}. Muuttuvia asiakirjoja: {2}. Ohitettuja tyhjiä osumia: {3}.
+73	↵
+74	Hylkää
+75	Hylkää kaikki
+76	Lisää sääntö
+77	Sääntö {0}
+78	Säännön lukemat asiakirjat
+79	Sääntö on käytössä
+80	Haku
+81	Säännöt
+82	Sananmukainen teksti
+83	Sama kirjainkoko
+84	Siirrä alas
+85	Siirrä ylös
+86	Nimi
+87	Sääntöjä ei vielä ole. Aloita lisäämällä sääntö.
+88	Etsi
+89	Säännöllinen lauseke
+90	Poista sääntö
+91	Korvaava teksti
+92	{0}. {1}
+93	{0} · muutoksia: {1}, osumia: {2}
+94	{0} (ei käytössä)
+95	{0} (ei voi suorittaa)
+96	Laajuus
+97	Kaikki sisältöasiakirjat
+98	Valitut asiakirjat
+99	Vain kokonaiset sanat
+100	Vie säännöt
+101	Sääntöjä viety: {0}, tiedosto: {1}.
+102	Säännöt suoritetaan luettelon järjestyksessä revision sisältöasiakirjojen tekstiin, ei koskaan merkintäkoodiin. Koeajo ei muuta mitään. Käytä kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+103	Tuo säännöt
+104	Sääntöjä tuotu: {0}, tiedosto: {1}. Tee koeajo uudelleen.
+105	Sääntöjä ei viety: {0}
+106	Sääntöjä ei tuotu: {0}
+107	⇥
+108	{0}. Perusteet: {1}
+109	{0} · {1}
+110	suuri varmuus
+111	pieni varmuus
+112	kohtalainen varmuus
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Ehdottaa OCR-tekstin korjauksia revision kaikkiin sisältöasiakirjoihin. Kukin sääntö on poissa käytöstä, kunnes otat sen käyttöön, ja se ehdottaa muutosta vain, kun perusteet tukevat sitä. Viitteet, linkit ja merkitykselliset tyhjät merkit säilyvät. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista. Tarkasta jokainen ehdotus perusteineen ja ota hyväksytyt käyttöön yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+119	ASCII-kirjoitusasu (häviöllinen)
+120	Kirjoittaa tarkkeelliset kirjaimet ASCII-merkein, esimerkiksi đ → dj ja ß → ss. Jokaisessa muutoksessa katoaa tietoa, ja siitä varoitetaan. Sana, jolla ei ole ASCII-kirjoitusasua, kuten kyrillinen sana, jätetään ennalleen.
+121	{0} ⚠
+122	Serbian kyrillisistä latinalaisiin
+123	Normalisoi revision kaikkien sisältöasiakirjojen tekijäntekstin, ei koskaan merkintäkoodia, määritteitä, kommentteja, koodia tai osoitteita. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista. Tarkasta jokainen muutos ja ota hyväksytyt käyttöön yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+124	Normalisointi
+125	Serbian latinalaisista kyrillisiin
+126	Muutos noudattaa dokumentoituja sääntöjä yksiselitteisesti.
+127	Kirjoittaa kaikki lainausmerkit, ajatuspisteet ja viivat ASCII-merkein järjestelmille, jotka eivät hyväksy muuta.
+128	Yksinkertaiset välimerkit
+129	Muuntaa kokonaisia sanoja tekstistä, jonka kieli on serbia. Muunkielinen teksti, vieraat sanat, roomalaiset numerot, koodi ja osoitteet säilyvät ennallaan. Monitulkintainen lj, nj tai dž ja mahdollinen roomalainen numero muunnetaan, ja siitä varoitetaan.
+130	Kirjoittaa lainausmerkit, heittomerkit, viivat ja ajatuspisteet kunkin tekstin kielen mukaisesti: serbiassa „…“, englannissa “…”. Teksti, jolla ei ole kieltä, noudattaa kirjan kieltä. Pariton merkki jätetään ennalleen.
+131	Typografiset välimerkit
+132	Muunna myös teksti, jolle ei ole ilmoitettu kieltä
+133	Muutos {0} ({1}) asiakirjassa {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: ”{1}” · {2}
+136	Ennalleen jätetyt
+137	Esikatselu
+138	Esikatsele muutokset, niin näet ne luettelona. Mikään ei muutu, ennen kuin otat hyväksytyt käyttöön.
+139	Luetaan revision kopioita…
+140	Valinnat ovat muuttuneet esikatselun jälkeen. Esikatsele uudelleen, niin näet näiden valintojen muutokset.
+141	Ehdotettuja muutoksia: {0}. Muuttuvia asiakirjoja: {1}. Ennalleen jätettyjä kohtia: {2}.
+142	Tallenna asetukset
+143	ei vaihtoa
+144	sivunvaihto edellä
+145	alkaa oikeanpuoleiselta sivulta
+146	alkaa vasemmanpuoleiselta sivulta
+147	 /
+148	Osuma {0}: {1} tiedostossa {2}, rivi {3}, sarake {4}, elementti <{5}>, ankkuri #{6}. Lähdekoodi näytetään kirjoitetussa muodossa; kirjaa ei muuteta.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Esikatsele asetukset, niin näet, mihin ne osuvat. Esikatselu ei muuta mitään.
+151	Asetukset ovat muuttuneet esikatselun jälkeen. Esikatsele uudelleen, niin näet, mihin nämä asetukset osuvat.
+152	Esikatselee, mistä tulostus löytää lukujen alut, sivunvaihdot, lukemisen aloituskohdan, ensimmäisen kuvan ja sisällysluettelon kohdat revision lukemisjärjestyksen kaikista asiakirjoista. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista ja luettelee jokaisen osuman asiakirjan, rivin, sarakkeen ja elementin. Kirjassa ei muutu mikään: Tallenna asetukset säilyttää asetukset tulostusprofiilissa yhtenä toimintona, jonka voi kumota tarkastimen Kumoa-komennolla. Alkuperäistä ei koskaan muuteta.
+153	Rakenteen tunnistus
+154	Luvun alku ({0})
+155	Sisällyksen taso {0}
+156	Vaihtosääntö ({0})
+157	Ensimmäinen kuva, jätetty pois tulosteesta: {0}
+158	Lukeminen alkaa tästä
+159	yllä oleva sääntö, {0}
+160	Lukujen alkuja: {0}. Sivunvaihtoja: {1}. Sisällyksen kohtia tasoittain: {2}. Lukematta jääneitä asiakirjoja: {3}.
+161	Lukematta jääneet asiakirjat
+162	Lisää CSS-vaihe
+163	Lisää HTML-vaihe
+164	Lisää siirtovaihe
+165	Lisää tekstivaihe
+166	Suunnitelman vaiheet ({0}) otettiin käyttöön yhtenä toimintona. Asiakirjoja: {1}.
+167	Käytä valittuja vaiheita
+168	{0} (perustuu hylättyyn muutokseen)
+169	{0} (uusi)
+170	{0}. {1} · {2}: ”{3}” → ”{4}”
+171	;
+172	Suunnitelman muuttamat asiakirjat
+173	Ehdotetut muutokset
+174	Ei enää ehdoteta aiemman hylkäyksen jälkeen: {0}
+175	Suunnitelma suoritettiin uudelleen. Kirjoitettavia muutoksia: {0}, hylättyjä: {1}, ei enää ehdotettuja: {2}.
+176	Valitun asiakirjan muuttuneet rivit
+177	Koeaja suunnitelma
+178	Koeajo peruutettiin; mikään ei muuttunut.
+179	Suunnitelmaa ei voi ottaa käyttöön: {0}
+180	Suunnitelma on muuttunut. Tee koeajo ennen sen käyttöönottoa.
+181	Koeajon vaihe {0}/{1}: {2}
+182	Koeajo alkaa…
+183	Koeajo: suoritettuja vaiheita {0}, muutoksia {1}, asiakirjoja {2}. Mitään ei ole vielä otettu käyttöön.
+184	Muokkaa sääntöjä
+185	Vie suunnitelma
+186	Tuo suunnitelma
+187	Siirto
+188	Poista vaihe
+189	{0}. {1}: muutoksia {2}, asiakirjoja {3}
+190	{0}. {1}: torjuttu – {2}
+191	{0}. {1}: ei suoritettu
+192	Koeajo vaiheittain
+193	Vaihe {0} koskee kaikkia sisältöasiakirjoja.
+194	Vaiheen {0} säännöt säilytettiin; suorita suunnitelma uudelleen.
+195	Vaihe {0} on nyt vaihe {1}.
+196	Vaihe {0} on poistettu käytöstä.
+197	Vaihe {0} on taas käytössä.
+198	Vaihe {0} poistettiin suunnitelmasta.
+199	Vaiheiden tulokset; valitut vaiheet otetaan käyttöön
+200	{0}. {1} · {2} · sääntöjä: {3}
+201	{0}. {1} · {2} · sääntöjä: {3} · ei käytössä
+202	Asiakirjat, joita valittu vaihe koskee (ei valintaa: kaikki sisältöasiakirjat)
+203	Vaihe {0} koskee valittuja asiakirjoja ({1}).
+204	Suunnitelman vaiheet
+205	Ota käyttöön tai poista käytöstä
+206	Hyväksytyt muutokset jättävät kaikki asiakirjat ennalleen, joten mitään ei kirjoitettu.
+207	Hyväksytyt CSS-muutokset ({0}) otettiin käyttöön revision asiakirjoissa ({1}) yhtenä toimintona, jonka voi kumota.
+208	Hyväksytyt heuristiset ehdotukset ({0}) otettiin käyttöön revision asiakirjoissa ({1}) yhtenä toimintona, jonka voi kumota.
+209	Hyväksytyt HTML-muutokset ({0}) otettiin käyttöön revision asiakirjoissa ({1}) yhtenä toimintona, jonka voi kumota.
+210	Siirrettyjä elementtejä: {0}, asiakirjoja: {1}.
+211	Hyväksytyt normalisointimuutokset ({0}) otettiin käyttöön revision asiakirjoissa ({1}) yhtenä toimintona, jonka voi kumota.
+212	Projekti muuttui, kun rakenteen tarkastus oli avoinna, joten sen asetuksia ei tallennettu.
+213	Rakenneasetukset tallennettiin tulostusprofiiliin; ne voi kumota tarkastimen Kumoa-komennolla. Kirjaa ei muutettu.
+214	Tulostusprofiilissa on jo nämä rakenneasetukset, joten mitään ei tallennettu.
+215	Hyväksytyt muunnosmuutokset ({0}) otettiin käyttöön revision asiakirjoissa ({1}) yhtenä toimintona, jonka voi kumota.
+216	Automaatiosuunnitelma
+217	Vietyjä vaiheita: {0}, tiedosto: {1}.
+218	Tuotuja vaiheita: {0}, tiedosto: {1}.
+219	Tiedostoa {0} ei tuotu: {1}
+220	Automaatio
+221	Suunnitelma
+222	Suorita
+223	Automaatiosuunnitelmassa ei ole vielä vaiheita.
+224	Suunnitelman koeajo on käynnissä.
+225	Tee ensin suunnitelman koeajo.
+226	Valitse vähintään yksi suoritettu vaihe.
+227	Tunnus {0} on jo käytössä tässä asiakirjassa.
+228	Ankkurin nimen on oltava kelvollinen XML-tunnus: ensin kirjain tai alaviiva, sitten kirjaimia, numeroita, yhdysmerkkejä, pisteitä tai alaviivoja.
+229	Valitse purettavaksi ei-tyhjä, tuettu tekstinsisäinen elementti.
+230	Valitse tuettu tekstinsisäinen ympäröivä elementti.
+231	Valitse pelkkä teksti, tuettu muotoilu tai kohteen tyylin mukauttaminen.
+232	Leikepöydän tekstissä on merkkejä, joita ei voi tallentaa XHTML-muotoon.
+233	Leikepöydän sisältö ylittää liittämisen enimmäiskoon. Liitä pienempi valinta.
+234	Leikepöydällä ei ole tuettua tekstiä liitettäväksi.
+235	Leikepöydän merkintäkoodissa on liian monta sisäkkäistä tasoa. Liitä pelkkä teksti.
+236	Valittuja lohkoja ei voi muokata yhdessä menettämättä niiden rakennetta tai tunnuksia.
+237	Tätä valintaa ei voi jakaa tai rivittää Taitossa.
+238	Näitä lohkoja ei voi yhdistää menettämättä niiden rakennetta tai määritteitä.
+239	Ensimmäistä kohtaa voi sisentää vasta, kun sitä edeltää toinen luettelon kohta.
+240	Linkin tunnusosan on viitattava XML-resurssissa olevaan tunnukseen.
+241	Linkit voivat osoittaa kirjan omiin resursseihin tai http-, https-, mailto- ja tel-osoitteisiin. Suoritettavat ja muut osoitemuodot estetään.
+242	Kirjoita linkin viittaus ilman välilyöntejä alussa tai lopussa ja ilman ohjausmerkkejä.
+243	Luettelossa on muitakin alielementtejä kuin luettelon kohtia. Tarkasta sen rakenne Koodissa.
+244	Sisennystä voi vähentää vain, kun sisäkkäinen luettelo on yläkohtansa viimeinen sisältö. Tarkasta sen jälkeinen sisältö Koodissa.
+245	Lisää ankkuri viemällä kohdistin kappaleen tai otsikon tekstiin.
+246	Vie kohdistin XHTML-elementin sisään tai valitse sen sisältö.
+247	Vie kohdistin XML-elementin tai -tagin sisään.
+248	Vie kohdistin kohtaan, johon temaattinen katkos tulee, valitsematta mitään.
+249	Käytössä oleva validointiprofiili ei salli liitettyä rakennetta.
+250	Nimeä lopputagi uudelleen
+251	Nimeä alkutagi uudelleen
+252	Nimeä uudelleen vain tuettujen tekstinsisäisten tagien kesken tai kappale- ja otsikkotagien kesken. Rakenteelliset säiliöt ja vieraat elementit on muokattava lähdekoodissa.
+253	Vie kohdistin asiakirjan body-osan elementtiin, niin voit muokata sen määritteitä.
+254	Valitse peräkkäisiä kappaleita tai saman XHTML-luettelon kohtia.
+255	Valitse luettelon kohdat, joiden sisennystä muutetaan.
+256	Valitse ensin ympäröitävä lähdekoodi.
+257	{0} on luettelossa kahdesti.
+258	{0} ei ole kelvollinen määritteen nimi tai arvo.
+259	Elementti muuttui, ennen kuin sen määritteet otettiin käyttöön. Avaa Määritteet uudelleen.
+260	Tunnus {0} on jo käytössä tässä asiakirjassa.
+261	{0} ei ole kelvollinen tunnus. Tunnus on XML-nimi, jossa ei ole välilyöntejä eikä kaksoispisteitä.
+262	Tunnukseen {0} viitataan edelleen (linkkejä tai tunnusviittauksia: {1}). Muuta viittaukset tai nimeä tunnus uudelleen.
+263	Temaattinen katkos kuuluu kappaleen tekstiin tai body-osan tai osion lohkojen väliin, ei otsikoiden, luetteloiden, taulukoiden tai tekstinsisäisen muotoilun sisään.
+264	Tässä elementissä on lohkoja tai ei-tuettua sisältöä; nimeä se uudelleen lähdekoodissa.
+265	Pura vain tuettu tekstinsisäinen sisältö yhteensopivan yläelementin sisältä.
+266	Purkaminen poistaisi määritteitä, kuten tunnuksia, kielen, luokkia tai viittauksia. Muokkaa niitä ensin lähdekoodissa.
+267	Ympäröi vain kokonaista tekstinsisäistä sisältöä XHTML:n body-osassa. Lohkot ja ei-tuetut elementit on muokattava lähdekoodissa.
+268	EPUB:n sisältöasiakirjan juurielementin on oltava XHTML-nimiavaruuden html.
+269	XML-tagi on keskeneräinen.
+270	Valitse sarake valitulta lähdekoodin riviltä.
+271	Valitse rivi nykyisestä lähdekoodista.
+272	Valitse EPUB-, HTML- tai XHTML-tiedosto.
+273	Valitse tarkastetulle kopiolle .epub-kohdetiedosto.
+274	CSS-syntaksi
+275	Asiakirja ylittää 64 MiB:n enimmäiskoon.
+276	EPUB-resurssi on kahteen kertaan: {0}
+277	Resurssi on kahteen kertaan: {0}
+278	EPUB ylittää puretun koon enimmäisrajan.
+279	EPUB:n lukemisjärjestyksessä ei ole luettavia XHTML-asiakirjoja.
+280	EPUB:stä puuttuu META-INF/container.xml.
+281	EPUB:n pakettitiedosto puuttuu.
+282	EPUB:n pakettipolku puuttuu.
+283	EPUB:n lähdekoodin juurielementin on oltava XHTML-nimiavaruuden html.
+284	EPUB:n vienti edellyttää EPUB-revisiota.
+285	Viennin on luotava erillinen tarkastettu kopio. Valitse polku, joka ei ole alkuperäisen, revision, PDF:n eikä projektin lähdetiedoston polku.
+286	Tiedosto ylittää lähdetiedoston 512 MiB:n enimmäiskoon.
+287	Virheellinen absoluuttinen EPUB-polku.
+288	Virheellinen CSS-syntaksi.
+289	Rivi {0}, sarake {1}: {2}
+290	{0}: {1}
+291	Lukemisjärjestyksen asiakirja puuttuu: {0}
+292	Vain HTML- ja XHTML-sisältöasiakirjoja voi muokata.
+293	Tässä voi avata vain viittauksia tämän ladatun kirjan resursseihin.
+294	Viittauksen kohde ei ole tämän ladatun kirjan resurssi: {0}
+295	Tätä resurssia ei voi rekisteröidä revision EPUB-manifestiin.
+296	Resurssin sisältö on alustettava.
+297	Manifestissa on tälle resurssille ristiriitaisia rekisteröintejä. Korjaa ne Koodissa ennen resurssin muokkaamista.
+298	Resurssia ei enää ole: {0}
+299	Resurssin polku johtaa kirjan ulkopuolelle.
+300	Valitse HTML- tai XHTML-sisältöasiakirja.

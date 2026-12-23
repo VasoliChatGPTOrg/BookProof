@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Další viditelná změna ({0})
+3903	Není vybrána žádná změna
+3904	Čeká
+3905	Předchozí viditelná změna ({0})
+3906	Zkopíruje text originálu do revize (originál → revize); originál se nikdy nemění.
+3907	Obnovit originál
+3908	Zkontrolováno
+3909	Propojit posouvání zobrazení Kód a Návrh
+3910	Propojí viditelné části uvnitř tohoto zdroje. Změna této předvolby zachová obě pozice.
+3911	Synchronizace
+3912	{0} · {1}. {2}
+3913	Příkaz Synchronizovat zarovná zdroje podle aktivního panelu. Vyloučené panely zůstávají nezávislé.
+3914	Uzamčeno
+3915	Ručně
+3916	Synchronizovat
+3917	Zarovná vybrané zdroje podle aktivního panelu.
+3918	Možnosti synchronizace
+3919	A=A
+3920	Změny: {0} · místní zpracování
+3921	Vybraná změna už nemá jednoznačnou kotvu v originálu. Vyberte aktuální změnu.
+3922	Ostatní zdroje automaticky sledují pohyb ve vybraném zdroji.
+3923	Pozice zůstávají nezávislé, dokud nepoužijete příkaz Synchronizovat.
+3924	Synchronizace: {0} · {1}
+3925	Synchronizovaná skupina: {0} · vyloučené panely zůstávají nezávislé
+3926	Synchronizované panely se k místu vedoucího panelu plynule posunou.
+3927	Synchronizované panely zobrazí místo vedoucího panelu okamžitě.
+3928	Zkontrolováno: {0} / {1}
+3929	Zvolte pro protokol o kontrole porovnání cílový soubor .json.
+3930	Protokol o kontrole porovnání musí mít jinou cestu než originál, revize, PDF nebo projekt.
+3931	Porovnání se při volbě cíle změnilo; exportujte protokol o kontrole znovu.
+3932	Protokol o kontrole exportován; rozdíly: {0} (nevyřešené: {1}, zkontrolované: {2}, přeskočené: {3}, obnovené: {4}).
+3933	Lišící se zdrojové soubory: {0}.
+3934	Zdroje XHTML a CSS jsou totožné.
+3935	Změna 1 z 24 · Oprava OCR
+3936	Prohodit textové panely
+3937	Použít opravu a přejít na další
+3938	Porovnat poznámky pod čarou a vysvětlivky
+3939	Porovnat hlavní text
+3940	Porovnat hlavní text a poznámky pod čarou
+3941	První viditelná změna
+3942	Poslední viditelná změna
+3943	Aktuálním filtrům neodpovídají žádné změny.
+3944	Chcete-li porovnat obsah, otevřete originál a revizi.
+3945	Obnovit text originálu u vybrané změny
+3946	Nejprve vyberte viditelnou změnu.
+3947	Přepnout seskupení změn podle souboru
+3948	Přepnout ignorování měkkých spojovníků při porovnání
+3949	Přepnout ignorování prázdných znaků při porovnání
+3950	Přepnout zahrnutí skrytého textu do porovnání
+3951	Přepnout stav kontroly
+3952	Porovnat zdroje XHTML a CSS
+3953	Chcete-li porovnat zdroje, otevřete originál a revizi.
+3954	Přijmout revizi u vybrané změny
+3955	Přijmout viditelné úseky ve vybraném souboru…
+3956	Přijmout viditelnou frontu změn…
+3957	Před náhledem tohoto rozsahu vyberte viditelnou změnu se zdrojovým souborem.
+3958	Před přijetím dávky použijte čekající opravu nebo obnovte její text z revize.
+3959	Porovnání nebo rozsah dávky se změnily. Otevřete náhled dávky znovu.
+3960	Podrobnost textu
+3961	Potvrdit změnu
+3962	Upravit ručně
+3963	Přeskočit změnu
+3964	Označit jako nevyřešené
+3965	Vybrané změny
+3966	Zkontrolovat vybrané změny
+3967	Protokol o kontrole porovnání
+3968	Změna {0} přeskočena; zůstává nezkontrolovaná a knihy se nezměnily.
+3969	Vybraná změna nemá žádné rozhodnutí, které by šlo zrušit.
+3970	Změna {0} je opět nevyřešená; všechny úpravy v knihách zůstaly.
+3971	Vyberte jednu nebo více změn v seznamu Změny; klávesou Ctrl nebo Shift přidáte další k výběru.
+3972	Před exportem protokolu o kontrole otevřete obě knihy a počkejte na dokončení porovnání.
+3973	Jednotná typografie
+3974	Chcete-li použít jednotnou typografii v obou panelech Návrh, otevřete Porovnání.
+3975	Zvolte pro pracovní prostor soubor .bpworkspace.
+3976	{0} ({1})
+3977	Soubor pracovního prostoru nelze přečíst.
+3978	Soubor pracovního prostoru je příliš velký (limit znaků: {0}).
+3979	Soubor pracovního prostoru musí mít jinou cestu než otevřené zdroje.
+3980	Nejvyšší počet vlastních pracovních prostorů: {0}.
+3981	Soubory pracovního prostoru verze {0} nejsou podporovány.
+3982	Pracovní prostor uvádí položku {0} více než jednou.
+3983	Položka pracovního prostoru „{0}“ není platná.
+3984	Pracovní prostor nezobrazuje žádnou kartu pásu karet.
+3985	Pracovní prostor se otevírá na kartě „{0}“, kterou nezobrazuje.
+3986	Rozložení pracovního prostoru nepatří k jeho druhu práce.
+3987	Pracovní prostor, karta pásu karet nebo skupina musí mít název; nejvyšší počet znaků: {0}.
+3988	Použít koncepty
+3989	Vyčistit HTML
+3990	Souvisle
+3991	Tmavý papír dokumentu
+3992	Zahodit koncept
+3993	Celý EPUB
+3994	Poznámka pod čarou
+3995	HTML
+3996	Obrázek
+3997	Odkaz
+3998	Prezentace
+3999	Korektura
+4000	Změnit šířku sloupců zdrojů…
+4001	Pravítko
+4002	Velikost
+4003	Struktura
+4004	Tabulka
+4005	Profil
+4006	Položka obsahu
+4007	Reference
+4008	Hypertextový odkaz
+4009	Upravit CSS
+4010	Celá kniha
+4011	Rozsah zdroje
+4012	Použít vybrané
+4013	Použít vše
+4014	Upravit obsah
+4015	Pořadí čtení
+4016	Jazyk knihy
+4017	Obálka
+4018	Identifikátory
+4019	Balíček
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exportovat protokol
+4024	Rozsah kontroly
+4025	Kontroly
+4026	Jazyk výběru
+4027	Přidat slovo
+4028	Ignorovat
+4029	Seznamy náhrad…
+4030	Automatické opravy
+4031	Opravit chyby OCR
+4032	Sjednotit typografii
+4033	Čištění
+4034	Možnosti…
+4035	Čištění textu
+4036	Předchozí problém
+4037	Další problém
+4038	Nálezy
+4039	Problémy
+4040	Závažnost
+4041	Profily
+4042	EPUBCheck
+4043	Všechny problémy
+4044	OCR
+4045	Filtr problémů
+4046	Po stránkách
+4047	Hranice bloků
+4048	Přímé formátování
+4049	Rozdíly OCR
+4050	Panel hledání
+4051	Hledat
+4052	Další panely
+4053	Úpravy
+4054	Úpravy zdroje
+4055	Čtení korektur
+4056	Úplné porovnání
+4057	Předvolené rozložení
+4058	Vložit řádek
+4059	Odstranit řádek
+4060	Vložit sloupec
+4061	Odstranit sloupec
+4062	Řádky a sloupce
+4063	Vlastnosti buňky
+4064	Buňky
+4065	Řádek záhlaví
+4066	Vlastnosti tabulky
+4067	Nahradit obrázek
+4068	Alternativní text
+4069	Rozložení
+4070	Přejít na odkaz
+4071	Přečíslovat
+4072	Upravit odkaz
+4073	Upravit odkaz
+4074	Otevřít cíl
+4075	Použít koncept
+4076	Najít ve zdroji
+4077	Citace
+4078	Obnovit
+4079	Titulky a rejstřík
+4080	Označit heslo rejstříku
+4081	Zotero
+4082	Připojit
+4083	Aktualizovat záznamy
+4084	Webové API
+4085	Načíst znovu webové API Zotero
+4086	Odpojit webové API Zotero
+4087	Spustit porovnání
+4088	Rozložení prostoru
+4089	{0} · aktuální
+4090	Trojcestné porovnání
+4091	Pracovní prostory
+4092	{0} · aktuální
+4093	Pracovní prostor: {0}. Rozložení: {1}.
+4094	Přidat citaci
+4095	Bibliografie
+4096	Nastavení bibliografie
+4097	Citační styl
+4098	Upravit citaci
+4099	Propojit stávající
+4100	Zrušit propojení citací
+4101	Knihovna Zotero
+4102	Přidat do rejstříku
+4103	Přidat sloupec za
+4104	Přidat sloupec před
+4105	Přidat řádek nad
+4106	Přidat řádek pod
+4107	Kotva se stane cílem odkazů v dokumentu {0}. Její ID musí být v tomto dokumentu jedinečné; okolní text a ID se nezmění.
+4108	ID kotvy
+4109	Použít poznámku
+4110	Použít obrázek
+4111	Použít značku stránky
+4112	Zvolte obrázek v této knize
+4113	První řádek: {0}
+4114	Použít první řádek jako záhlaví sloupců
+4115	Řádky: {0} × sloupce: {1}
+4116	Vybraný text bude odkazovat na zvolený cíl relativním vnitřním odkazem; samotný text se nezmění.
+4117	Cíl
+4118	{0} – {1}
+4119	Odstranit sloupec tabulky
+4120	Odstranit řádek tabulky
+4121	Upravit titulek obrázku
+4122	Upravit titulek tabulky
+4123	Popisek zpětného odkazu
+4124	Text poznámky pod čarou
+4125	Vytvoří nebo upraví odkaz na poznámku, její text i vzájemné zpětné odkazy najednou. Platné nepoužité koncepty se nejprve použijí jako samostatný krok zpět. Stávající řádkové formátování a ID zůstanou zachovány.
+4126	Čísla se řídí pořadím čtení; poznámka s více odkazy má jedno číslo a její zpětné odkazy ho uvádějí. Zrušením zaškrtnutí řádku ponecháte jeho popisek. Symboly bez číslic se nikdy nemění.
+4127	{0}: {1} → {2} (zpětné odkazy: {3})
+4128	Číslované odkazy v pořadí čtení: {0}; změněné popisky: {1}.
+4129	Popisek odkazu
+4130	Odkaz: {0} · Poznámka: {1} · Příchozí odkazy: {2}
+4131	Alternativní text (u dekorativního obrázku prázdný)
+4132	Popis (title)
+4133	Zvolte stávající obrázek nebo importujte soubor PNG, JPEG, GIF či WebP. Nastavte alternativní text a podle potřeby rozměry a popis title. Stávající registrované obrázky používají společný koncept a jeho historii.
+4134	Výška v pixelech (prázdné = automaticky)
+4135	Import nebo registrace obrázku aktualizuje manifest EPUB a použije platné nepoužité koncepty jako samostatný kontrolní bod pro příkaz Zpět. Neplatné koncepty import zablokují a zůstanou nedotčené.
+4136	Šířka v pixelech (prázdné = automaticky)
+4137	Importovat soubor obrázku
+4138	Rejstřík v dokumentu {0} už toto heslo obsahuje, počet lokátorů: {1}; tento výskyt bude další.
+4139	Do rejstříku v dokumentu {0} se přidá nová položka pro toto heslo.
+4140	Heslo rejstříku
+4141	Vložit
+4142	Vložit tabulku
+4143	Vložit odkaz
+4144	Vložit nebo upravit poznámku pod čarou
+4145	Vložit nebo upravit obrázek
+4146	Vložit nebo upravit značku stránky
+4147	Vložit nebo upravit tabulku
+4148	Kniha nemá žádné nadpisy, obrázky, tabulky ani kotvy s jedinečným ID.
+4149	Vloží prázdnou sémantickou značku bez přidání mezer nebo viditelného textu. Upravte její tištěný popisek a jedinečné ID XML. Místní odkazy XML na přejmenované ID se aktualizují zároveň; platné koncepty tvoří samostatný krok zpět.
+4150	ID značky (název XML)
+4151	Popisek tištěné stránky
+4152	Aktivní validační profil nepovoluje prvky nebo atributy potřebné pro tuto poznámku pod čarou.
+4153	Aktivní validační profil nepovoluje obrázkové prvky s atributy zdroje a alternativního textu.
+4154	Aktivní profil nepovoluje prvky nebo atributy potřebné pro tuto značku stránky.
+4155	Přečíslovat
+4156	Kotva
+4157	Křížový odkaz
+4158	Zarovnání obrázku
+4159	Položka rejstříku
+4160	Sloučit buňky
+4161	Přečíslovat poznámky
+4162	Rozdělit buňku
+4163	Tabulka ze schránky
+4164	Titulek
+4165	Sloupce
+4166	Řádky, sloupce, záhlaví a titulky používají společnou historii konceptu. Obsah sloučených buněk, skupiny řádků a vazby záhlaví zůstanou zachovány, pokud zůstanou buňky. Odstranění řádku nebo sloupce odebere buňky, které patří jen k němu. Nepodporované struktury lze upravit v zobrazení Kód.
+4167	Použít první řádek jako záhlaví sloupců
+4168	Umístěte kurzor do odstavce nebo nadpisu. Nová sémantická tabulka XHTML se vloží za něj.
+4169	Operace s tabulkou
+4170	Řádky
+4171	Tabulka, řádky: {0}, sloupce: {1}; vybraná buňka začíná na řádku {2} ve sloupci {3}.
+4172	Přepnout sloupec záhlaví tabulky
+4173	Přepnout řádek záhlaví tabulky
+4174	Stávající cíle ID v aktuálních konceptech
+4175	Vložit nebo upravit odkaz
+4176	Zvolte stávající ID nebo zadejte místní odkaz v knize či adresu http, https, mailto nebo tel. Vnitřní cíle se ověřují podle aktuálních konceptů. Změny používají společný koncept a jeho historii.
+4177	Adresa odkazu
+4178	#stavajici-id, kapitola.xhtml#stavajici-id nebo https://example.com
+4179	Aktivní validační profil nepovoluje nové ani změněné odkazy. Stávající odkaz můžete odebrat a zachovat jeho text i autorské atributy.
+4180	Odebrat odkaz
+4181	Vysvětlivka vložena; její text je v dokumentu {0}.
+4182	Kontext poznámky pod čarou se změnil, zatímco byl editor otevřený. Vaše novější úpravy zůstaly zachovány.
+4183	Odkaz, text a zpětné odkazy poznámky pod čarou aktualizovány.
+4184	Heslo „{0}“ přidáno do rejstříku v dokumentu {1}.
+4185	Rejstřík v dokumentu {1} vytvořen znovu, položky: {0}.
+4186	Položky, které bude rejstřík v dokumentu {1} obsahovat: {0}. Přidané označené výskyty: {2}; odebrané lokátory bez výskytu: {3}.
+4187	{0}  ({1})
+4188	Přejít na místo
+4189	Tato položka neodkazuje na žádné označené místo. Zůstane tak, jak je zapsaná.
+4190	Rejstřík
+4191	Toto místo nelze v aktuálním konceptu dokumentu {0} najít. Opravte nebo použijte koncept.
+4192	Označená místa
+4193	Čte se rejstřík…
+4194	Rejstřík v dokumentu {1} je aktuální, položky: {0}.
+4195	Položky rejstříku
+4196	Kniha nemá žádné označené heslo rejstříku. Nejprve hesla označte příkazem Označit heslo rejstříku.
+4197	Odebrat odkaz {0}? Je to poslední odkaz na svou poznámku, proto se odstraní i text poznámky v dokumentu {1}: „{2}“. Příkaz Zpět obnoví obojí.
+4198	Odebrat odkaz {0} a jeho zpětný odkaz? Text poznámky zůstane pro další odkazy, jejich počet: {1}.
+4199	Vložit rejstřík
+4200	Aktivní validační profil nepovoluje požadovaný obrázkový prvek nebo jeho atributy.

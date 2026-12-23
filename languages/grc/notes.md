@@ -1,0 +1,96 @@
+# Ancient Greek (grc)
+
+## Orthography
+
+- Attic of the fourth century BC in the usual spelling of school editions: polytonic, iota subscript, movable nu before
+  vowels and at a pause, final ς, ττ instead of σσ (γλῶττα, φυλάττω).
+- Capitals carry breathing and accent before the letter (Ἀνοῖξαι). Headings are capitalized only in the first word.
+- Oxytones take the grave before a following word, also before a Latin word or an argument.
+- Punctuation: ; asks a question, · stands for the semicolon and the colon inside a sentence, : only after a label,
+  «…» for quotation, ’ for elision.
+- Commands stand in the aorist infinitive, instructions in the second person singular of the aorist imperative.
+- Abbreviations and formats (EPUB, PDF, CSS) stay in Latin letters, neuter and indeclinable.
+
+No native reader exists, and nobody has reviewed the text.
+
+## Words for modern things
+
+Ancient words in a transferred sense:
+
+| Word | Here | Ancient sense |
+| --- | --- | --- |
+| Ἀρχέτυπον | Original | model, first pattern |
+| Διόρθωσις | Revision | a scholar's corrected edition, as those of Homer |
+| Ἐπανόρθωμα | correction | setting right |
+| Σχεδίασμα | draft | what is made off-hand |
+| Παραβολή | comparison | placing side by side |
+| Ὄψις, Πρόοψις, Θέα | Design, preview, view | appearance, foreseeing, looking at |
+| Ἐργαστήριον | workspace | workshop |
+| Πλαίσιον | panel, pane | rectangular frame |
+| Ἐπόπτης | inspector | overseer |
+| Μνημόσυνον | bookmark | reminder |
+| Μέλαν | ink | writing ink |
+| Πεῖρα | dry run | trial |
+| Ἐγκρῖναι, Ἀποδοκιμάσαι | accept, reject | admit after examination, reject on scrutiny |
+| Ἀπογραφή | manifest | register, inventory |
+| Ῥάχις | spine | backbone |
+| Ἐφόδιον | resource | supplies |
+| Ὑπογραφή | caption | what is written below |
+| Κεφαλίς | heading | little head |
+| Κόσμησις | theme | arrangement, adornment |
+| Δοκιμασία, δόκιμος, ἀδόκιμος | validation, valid, invalid | the scrutiny of Athenian officials and its results |
+| Ἀπορία | problem | difficulty |
+| Μαρτυρία | citation | testimony |
+| Χωρίον | locator | place, passage |
+| Σύνταγμα | profile | what is put together in order |
+| Τεῦχος | signature (bundle of sheets) | case, volume |
+| Ὑπεροχή | bleed | projection |
+| Δέλτος | file | writing tablet |
+| Θήκη | folder | case, chest |
+| Σύγγραμμα | document | written composition |
+| Δρομεύς | caret | runner |
+| Πλίνθος | block | brick |
+| Χώρα | cell | square of a gaming board |
+| Γνώρισμα | attribute | mark by which a thing is known |
+| Σήμαντρον | tag | seal, mark |
+| Ἐκλογεύς | selector | one who selects or collects |
+| Κράσπεδον | margin | edge, hem |
+| Παράταξις | alignment | drawing up in line |
+| Πτυχή | tab | leaf of folding tablets |
+| Θυρίς | window | window |
+| Ταινία | ribbon | band |
+| Ὀμφάλιον | button | small boss |
+| Ἀτραπός | shortcut | short path |
+| Σύμβολον, Σύνθημα | identifier, password | token of recognition, watchword |
+| Ἐγγραφή | account | enrolment |
+| Κιβωτός | archive (zip) | chest |
+| Πινακίς | clipboard | small writing tablet |
+| Ψηφίς | pixel | small stone of a mosaic |
+| Περιηγητής | browser | guide |
+| Ἀνορμίσαι, Καθορμίσαι | undock, redock | put out from harbour, bring into harbour |
+| Προσηλῶσαι, Ἀφηλῶσαι | pin, unpin | nail to, unnail |
+| Διπλῆ | quotation mark | the critical sign > |
+| Παῦλα | dash | pause |
+| Στάθμη | ruler | carpenter's line |
+| Κυλίνδειν | scroll | roll |
+| Βαθμίς, Βούλευμα | stage, plan | step, resolution |
+| Ἀκίς | serif | point, barb |
+
+New or rare formations:
+
+| Word | Here | Formation |
+| --- | --- | --- |
+| Σήμανσις | Code, markup | σημαίνω + -σις, giving signs |
+| Συνακολούθησις | synchronization | συνακολουθέω + -σις, following along |
+| Ἀπεικόνισμα | scan | ἀπεικονίζω + -μα, what has been portrayed |
+| Ὑποσχόλιον | footnote | ὑπό + σχόλιον, comment below |
+| Ἐπισχόλιον | endnote | ἐπί + σχόλιον, comment added after |
+| Ἐπίχρωσις | highlight | ἐπιχρώννυμι + -σις, colouring over |
+| Τυπῶσαι, Τύπωσις | print, printing | τυπόω, to impress, for the press |
+| Τυπωτήρ | printer | τυπόω + -τήρ, the agent |
+| Τυπογραφία | typography | τύπος + -γραφία |
+| Μεταγραμματισμός | transliteration | μεταγραμματίζω + -μός, change of letters |
+| Μεγέθυνσις | zoom | μεγεθύνω + -σις, making large |
+| Κανονικὴ ῥῆσις | regular expression | an expression made by rule |
+| Ἰσοπλατῆ γράμματα | monospace | ἴσος + πλάτος, of equal width |
+| Ἑκκαιδεκαδικός | hexadecimal | ἑκκαίδεκα + -ικός, after δεκαδικός |

@@ -1,0 +1,300 @@
+1501	Podgląd poprawek
+1502	Proponowane poprawki: {0}
+1503	Podgląd poprawek nie odpowiada bieżącemu szkicowi kodu źródłowego.
+1504	Nie można wyświetlić podglądu poprawek: {0}
+1505	Przed zastosowaniem wyświetl podgląd bieżących ustawień.
+1506	Zakres poprawek
+1507	Punktor
+1508	Punkt kodowy Unicode
+1509	Znak praw autorskich
+1510	Wielokropek
+1511	Grecka wielka omega
+1512	Znak akapitu
+1513	Strzałka w prawo
+1514	Szukaj symboli
+1515	Znak paragrafu
+1516	Znak towarowy
+1517	{0} ({1})
+1518	Do tych stylów użytkownika nie odwołuje się żaden dokument XHTML, wbudowany kod SVG ani osadzony arkusz stylów książki. Usuwane są tylko zaznaczone style, w jednym kroku, który można cofnąć.
+1519	Usunięte nieużywane style: {0}. Można to cofnąć.
+1520	Nie udało się odczytać odwołań w {0}; mogą one nadal używać tych stylów. Style pozostaną, chyba że je zaznaczysz.
+1521	Aktualizuje wszystkie akapity używające tego stylu. Eksport używa klasy CSS wielokrotnego użytku.
+1522	Aktualizuj styl nazwany
+1523	Aktualizuj {0} zgodnie z zaznaczeniem
+1524	Zastosuj w książce
+1525	Dostępne motywy książki
+1526	Akcent
+1527	Nagłówki
+1528	Podaj sześciocyfrowy kolor szesnastkowy dla każdej roli.
+1529	Linki
+1530	Tło strony
+1531	Tekst główny
+1532	Zastosowano kolory książki {0}; szaty graficzne zastosowane później je zachowają.
+1533	Wyeksportowano szatę graficzną {0} do {1}.
+1534	Nazwa „{0}” jest już używana, więc szata graficzna zostanie zaimportowana jako „{1}”.
+1535	Plik nie zawiera palety.
+1536	Paleta: {0}
+1537	Szata graficzna „{0}” (style: {1}) zostanie zapisana jako nowa definicja; style zastosowane w książce się nie zmienią.
+1538	Zaimportowano szatę graficzną {0}.
+1539	Zmieniono nazwę szaty graficznej na {0}.
+1540	Nazwa palety
+1541	Podgląd kolorów książki
+1542	Zastosowano motyw książki do stylów nazwanych EPUB. Formatowanie lokalne i zaimportowany CSS autora zostały zachowane. Można to cofnąć.
+1543	Usunięto zapisany motyw książki. Bieżące formatowanie tekstu się nie zmieniło; można to cofnąć.
+1544	Nazwa zapisywanego zestawu stylów
+1545	Definicje stylów w tym zestawie: {0}. Zastosowanie aktualizuje te wspólne definicje w całej książce; lokalne zastąpienia i zaimportowany CSS pozostają.
+1546	Zapisano bieżący zestaw stylów nazwanych w tym pliku EPUB. Można to cofnąć.
+1547	Te motywy zmieniają definicje stylów nazwanych EPUB dopiero po zastosowaniu jednego z nich. Zapisanie utrwala bieżące własne style; usunięcie zapisanego zestawu nie narusza zastosowanego CSS. Wygląd aplikacji i preferencje czytania są osobne.
+1548	Usunięto własną paletę książki; kolory są zgodne z zastosowaną szatą graficzną.
+1549	Niestandardowa paleta
+1550	Usuń zapisany motyw
+1551	Czcionka tekstu głównego
+1552	Tekst główny: {0}
+1553	Układ strony
+1554	Kolor papieru
+1555	Części szaty graficznej
+1556	Wybierz część książki i ustaw jej własne wartości. Puste pole pozostawia właściwość książce; zapisanie przechowuje szatę graficzną bez jej stosowania.
+1557	Wcięcie pierwszego wiersza
+1558	Przykładowy akapit
+1559	Rozdział I
+1560	1. Przypis dolny
+1561	Cytat
+1562	Wygenerowany CSS
+1563	Importuj szatę
+1564	Dziedzicz
+1565	Kopia {0}
+1566	Zapisany motyw książki
+1567	Nowy styl
+1568	Przywrócono pierwotne style książki; późniejsze zmiany tekstu zostały zachowane.
+1569	Podgląd szaty graficznej
+1570	Zapisz i zastosuj
+1571	Zapisz bieżące style jako nowy motyw
+1572	Kolor tekstu
+1573	Grubość
+1574	Akademicki
+1575	Paleta o tej nazwie już istnieje.
+1576	Zapisany motyw książki ma już tę nazwę. Wybierz inną nazwę lub usuń wcześniejszy zapisany zestaw.
+1577	Wbudowana szata graficzna ma już tę nazwę.
+1578	Wbudowanych motywów książki nie można usuwać ani zastępować. Zapisz bieżące style jako nowy motyw.
+1579	Wybierz plik docelowy .bpdesign dla szaty graficznej.
+1580	Klasyczny
+1581	Zapis pierwotnej szaty graficznej {0} jest uszkodzony.
+1582	Katalog palet {0} jest uszkodzony.
+1583	Katalog zapisanych motywów książki jest uszkodzony: {0}.
+1584	Motyw książki musi mieć prawidłową tożsamość, co najmniej jeden styl i nazwę. Maksymalna długość nazwy w znakach: {0}.
+1585	Motyw książki zawiera nieprawidłowe lub powtórzone definicje stylów nazwanych.
+1586	Literacki
+1587	Minimalistyczny
+1588	Nowoczesny
+1589	{0} ({1})
+1590	Techniczny
+1591	Książka zmieniła się przed zastosowaniem kolorów; wybierz kolory ponownie.
+1592	Nie można odczytać pliku szaty graficznej.
+1593	Plik szaty graficznej musi mieć ścieżkę inną niż ścieżki oryginału, wersji poprawionej, pliku PDF i projektu.
+1594	Paleta szaty graficznej musi mieć nazwę i pięć kolorów szesnastkowych.
+1595	Od otwarcia książki w BookProof nie zastosowano żadnej szaty graficznej, więc nie ma pierwotnej do przywrócenia.
+1596	Książka używa już kolorów swojej szaty graficznej.
+1597	Pliki szaty graficznej w wersji {0} nie są obsługiwane.
+1598	Wybierz styl zastępczy z inną klasą.
+1599	Wybierz plik docelowy .bpstyles dla biblioteki stylów.
+1600	Wybierz do scalenia co najmniej jeden styl inny niż styl zachowywany.
+1601	{0} ({1})
+1602	Żaden element w wybranym zakresie nie może przyjąć stylu zastępczego.
+1603	Wybierz co najmniej jeden styl do zaimportowania.
+1604	{0} nie można zaimportować w ten sposób; dodaj kopię lub pomiń.
+1605	Zastosuj lub porzuć szkice {0}, zanim zamienisz tam styl.
+1606	Nie można odczytać biblioteki stylów: wymaga ona definicji o niepowtarzalnych identyfikatorach i z obsługiwanym CSS.
+1607	Biblioteka stylów musi mieć ścieżkę inną niż ścieżki oryginału, wersji poprawionej, pliku PDF i projektu.
+1608	Ten program BookProof odczytuje bibliotekę stylów w wersji 1, a nie w wersji {0}.
+1609	Zaznaczenie nie ma wygenerowanych lokalnych zmian stylu do przejęcia. Najpierw zastosuj formatowanie lokalne.
+1610	Styl nazwany nie może określić {0} w {1}, ponieważ obowiązuje silniejsza reguła autora. Nie zatwierdzono żadnych zmian.
+1611	Wybierz tylko właściwości zaproponowane w podglądzie formatowania lokalnego.
+1612	Przed aktualizacją stylu nazwanego zaznacz akapity, które wszystkie go używają.
+1613	{0} jest klasą z własnych arkuszy stylów książki; zmień nazwę klasy w kodzie źródłowym.
+1614	Można usuwać tylko nieużywane style utworzone w BookProof. Zduplikuj zaimportowany styl, aby zarządzać osobną kopią.
+1615	Ten styl jest nadal używany w książce. Przed usunięciem zastosuj do tych akapitów inny styl.
+1616	Nie można sprawdzić użycia stylu, dopóki mogą się do niego odwoływać skrypty lub nieczytelny kod XML.
+1617	{0}: {1}
+1618	{0} dziedziczone z {1}
+1619	określone {0}
+1620	Formatowanie akapitu
+1621	Importuj szatę graficzną
+1622	Style
+1623	Utwórz styl
+1624	Rozmiar czcionki
+1625	Styl czcionki
+1626	Edytuj motyw
+1627	Nowy motyw
+1628	Arkusz stylów
+1629	Znaki specjalne…
+1630	Wyczyść formatowanie
+1631	Kolory
+1632	Dostosuj kolory
+1633	Użyj kolorów szaty
+1634	Mylone znaki
+1635	Cyrylica → łacinka
+1636	Usuń dzielenie wyrazów
+1637	Łacinka → cyrylica
+1638	Ligatury
+1639	Cudzysłowy
+1640	Transliteruj
+1641	Normalizacja Unicode
+1642	Czyszczenie białych znaków
+1643	zastosowano: {0} {{ {1} }} · {2}:{3}
+1644	zastąpiono: {0} {{ {1} }} · {2}:{3}
+1645	{0}, obliczone {1}, określone {2} {3}
+1646	Otwórz regułę: {0}
+1647	Modyfikuj styl…
+1648	Zastosuj kolory
+1649	Zastosuj kolory książki
+1650	Zmniejsz rozmiar czcionki
+1651	Zwiększ rozmiar czcionki
+1652	Kapitaliki
+1653	Przejmij zatwierdzony powtarzający się wzorzec akapitu
+1654	Pasujące akapity: {0}
+1655	Zoptymalizowany styl
+1656	W tym zakresie nie ma powtarzającego się wzorca akapitu, który można bezpiecznie zamienić na styl.
+1657	Wybierz prawidłowy zakres i tryb optymalizacji.
+1658	Wybierz zaproponowany wzorzec i zatwierdź nazwę jego nowego stylu.
+1659	Zaznacz tekst wewnątrz jednego elementu lub umieść kursor w tekście głównym, aby dodać cudzysłów.
+1660	Nagłówek {0}
+1661	Niestandardowe
+1662	Dostosuj kolory książki
+1663	Eksportuj szatę graficzną
+1664	Zmień nazwę szaty graficznej
+1665	Przywróć pierwotną szatę graficzną
+1666	Podział strony
+1667	Licznik tej listy przekracza obsługiwany zakres liczb całkowitych. Sprawdź jej numerację w widoku kodu.
+1668	Identyfikator modułu jest wymagany.
+1669	Moduł „{0}” zarejestrowano dwa razy.
+1670	Cykl zależności modułów: {0}.
+1671	Moduł „{0}” ma pusty lub powtórzony identyfikator zależności.
+1672	Moduł „{0}” ma pusty lub powtórzony identyfikator funkcji.
+1673	Moduł „{0}” wymaga wyłączonego modułu „{1}”.
+1674	Zarejestruj każdego uczestnika dla „{0}” z osobnym zakresem na każdy widok dokumentu.
+1675	Moduł „{0}” wymaga brakującego modułu „{1}”.
+1676	Polecenia bez procedur obsługi: {0}
+1677	Powtórzone polecenie: {0}
+1678	Oczekujące miejsca poleceń są już zrealizowane lub nie są już używane: {0}
+1679	Polecenie dotyczące treści musi mieć identyfikator.
+1680	Polecenie dotyczące treści „{0}” musi mieć definicję w katalogu poleceń.
+1681	Polecenie dotyczące treści „{0}” musi deklarować obsługiwaną funkcję źródła.
+1682	W poleceniu dotyczącym treści „{0}” brakuje procedury obsługi wymaganej funkcji źródła.
+1683	Prefiksy poleceń „{0}” i „{1}” nakładają się.
+1684	Polecenie musi mieć identyfikator.
+1685	Definicje poleceń powtarzają identyfikator lub skrót: {0}
+1686	Moduł umieszcza polecenie „{0}” w „{1}”, ale polecenie lub to miejsce jest nieznane.
+1687	Moduły umieszczają polecenie „{0}” w „{1}” więcej niż raz.
+1688	Wybierz funkcję dokumentu dla polecenia.
+1689	Więcej niż jedna procedura obsługi zgłasza funkcję dokumentu „{0}” dla tego polecenia.
+1690	Dowolny tekst
+1691	Struktura książki
+1692	Wyrażenie regularne .NET
+1693	Znajdź
+1694	Znajdź…
+1695	Bieżący dokument
+1696	 · blok {0}, tekst {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Opcje wyszukiwania
+1699	Dopasowanie dosłowne zachowuje dokładne znaki Unicode. Opcja „Cały wyraz” uznaje za znaki wyrazu litery, znaki łączące i cyfry Unicode oraz podkreślenie. Wyrażenia regularne używają niezależnego od ustawień regionalnych dopasowania .NET UTF-16 z wielowierszowymi kotwicami; kropka domyślnie nie obejmuje końca wiersza, a limit czasu wynosi {0} ms. Akcenty nie są usuwane i nie jest wykonywana normalizacja. Zmiany mają własny filtr fragmentów, który nie rozróżnia wielkości liter.
+1700	surowy kod źródłowy ze szkicami · otwiera widok kodu
+1701	Surowy kod źródłowy
+1702	wyświetlany tekst do korekty z prawidłowych źródeł i szkiców · otwiera aktywny edytor (zakres kodu może obejmować znaczniki)
+1703	Wyświetlany tekst
+1704	Wyniki wyszukiwania
+1705	{0} · {1}wyniki: {2} · {3}
+1706	EPUB wersji poprawionej
+1707	{0} · {1} · {2} · Unicode, bez normalizacji
+1708	 · {0}
+1709	 · pominięte zasoby: {0}
+1710	 · dopasowania przekraczające granice plików lub wygenerowanego tekstu albo bez pewnego zakresu w kodzie: {0}
+1711	 · nieczytelne zasoby: {0}
+1712	Ignoruj wielkość liter
+1713	Dosłowne
+1714	Uwzględnij wielkość liter
+1715	Następny wynik
+1716	Podgląd zamiany
+1717	Podgląd zamiany wszystkich
+1718	Poprzedni wynik
+1719	Surowy kod źródłowy przeszukuje tagi, atrybuty i dokładne znaki kodu. Wyświetlany tekst przeszukuje widoczny tekst do korekty, bez ukrytego tekstu, tagów, skryptów oraz etykiet stron i odwołań; przejście do kodu źródłowego może obejmować znaczniki leżące pośrodku.
+1720	Wyrażenie regularne (.NET)
+1721	Zamień…
+1722	Zamiennik jest tekstem dosłownym. Podstawienia grup i kontekstu wyrażeń regularnych nie są obsługiwane. Zamiana w wyświetlanym tekście zachowuje strukturę elementów wbudowanych i koduje znaki specjalne we wstawianym tekście; surowy kod źródłowy musi pozostać prawidłowym XHTML.
+1723	Narzędzia zamiany
+1724	Kod źródłowy wersji poprawionej
+1725	Działania
+1726	Wszystkie
+1727	Pliki
+1728	Postać przeszukiwanego tekstu
+1729	Miejsce wyszukiwania
+1730	Wybierz miejsce wyszukiwania i wpisz tekst.
+1731	Cofnij zamianę
+1732	Unicode · bez usuwania akcentów i normalizacji
+1733	Cały wyraz
+1734	Kolumna
+1735	Przejdź do wiersza
+1736	Przejdź do wiersza kodu źródłowego
+1737	Wiersz
+1738	Kolumna kodu
+1739	Wiersz kodu
+1740	Wszystkie przypisy
+1741	Pomocniczy ·
+1742	Książka: {0} {1}{2}
+1743	Z nagłówków — książka nie ma spisu treści
+1744	{0} (brak celu)
+1745	Brak pasujących nagłówków.
+1746	Rozwiń wszystko
+1747	Zwiń wszystko
+1748	Rozwiń {0}
+1749	Zwiń {0}
+1750	Pokaż bieżący rozdział
+1751	Przejdź do rozdziału lub sekcji
+1752	Edytowalna wersja poprawiona
+1753	{0} · {1} · {2} · {3} · zatwierdzone bajty: {4:N0}
+1754	Filtruj spis treści
+1755	Czcionki
+1756	Przejdź do odsyłacza
+1757	Przejdź do przypisu
+1758	Obrazy
+1759	W historii spisu treści nie ma wcześniejszego miejsca.
+1760	W historii spisu treści nie ma późniejszego miejsca.
+1761	W tej książce nie ma wcześniejszego nagłówka.
+1762	W tej książce nie ma dalszego nagłówka.
+1763	Tego przypisu nie ma w książce
+1764	Odsyłacz nie ma identyfikatora
+1765	Do tego przypisu nie prowadzi żaden odsyłacz
+1766	Przypis bez odsyłacza
+1767	niezastosowane szkice nie są uwzględnione
+1768	Pokazywane przypisy
+1769	Pokazane przypisy: {0} z {1} · z problemami: {2}
+1770	Z problemami
+1771	Inne
+1772	Pakiet i nawigacja
+1773	Etykieta strony drukowanej w EPUB: {0}. Nie jest to arkusz edytora ani fizyczny numer strony PDF.\n{1} · wiersz kodu {2}
+1774	, tylko do odczytu
+1775	 · Tylko do odczytu
+1776	{0} ({1})
+1777	Przypisy końcowe
+1778	Przypisy
+1779	Zasoby
+1780	Szukaj w przypisach
+1781	{0} · {1} · {2} · wiersz kodu {3} · {4}
+1782	{0}\n{1} · wiersz kodu {2}
+1783	Style
+1784	Tekst
+1785	Fragment zatwierdzonej zmiany
+1786	Zmiany · najpierw otwórz oryginał i wersję poprawioną do porównania.
+1787	Zmiany · filtr {0} · wyniki: {1} · fragmenty zatwierdzonego porównania
+1788	Bieżący dokument · {0} · {1}
+1789	{0} · wpisz tekst. Wyszukiwanie: {1} · {2}
+1790	Surowy kod źródłowy
+1791	Wyświetlany tekst do korekty
+1792	EPUB wersji poprawionej
+1793	Wyniki wyszukiwania się zmieniły; uruchom wyszukiwanie ponownie.
+1794	Wyszukiwanie… · przetwarzanie lokalne
+1795	{0} · {1} · dopasowanie w wyświetlanym tekście · {2} · kod {3}:{4}
+1796	{0} · {1} · dopasowanie w kodzie źródłowym {2}:{3}
+1797	Książka zmieniła się od czasu wyszukiwania w wyświetlanym tekście. Uruchom wyszukiwanie ponownie.
+1798	Kod źródłowy zmienił się od czasu tego wyszukiwania. Uruchom wyszukiwanie ponownie.
+1799	Enter uruchamia wybrane polecenie · Esc zamyka
+1800	Pasujące polecenia

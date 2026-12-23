@@ -1,0 +1,300 @@
+2701	Prázdné pole převezme metadata knihy.
+2702	Vlastní hodnocení
+2703	Prázdné pole převezme hodnocení knihy z Calibre. Hvězdičky od 0 do 5, například 4.5.
+2704	Vlastní série
+2705	Prázdné pole převezme metadata knihy.
+2706	Vlastní pořadí v sérii
+2707	Prázdné pole převezme metadata knihy.
+2708	Vlastní štítky
+2709	Prázdné pole převezme metadata knihy.
+2710	Vlastní název
+2711	Prázdné pole převezme metadata knihy.
+2712	Vlastní řazení názvu
+2713	Prázdné pole převezme metadata knihy.
+2714	Nejmenší výška řádku
+2715	Neproporcionální rodina
+2716	Velikost neprop. písma
+2717	Odebrat mezery mezi odstavci
+2718	První tištěné číslo
+2719	Posun lichých/sudých
+2720	Kladné hodnoty posouvají liché stránky doprava a sudé doleva.
+2721	vypnuto
+2722	zapnuto
+2723	Orientace
+2724	Min. řádků dole (sirotek)
+2725	Další vlastnosti CSS k odebrání
+2726	Profil výstupního zařízení
+2727	Rozšířená mapa čísel stránek
+2728	Jeden příkaz na každém řádku nebo mezi středníky; # začíná komentář. Číslování podle fyzické stránky: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varianty: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Zrcadlení: align = outside, inside nebo center. Šablony mohou uvádět také {{physical}} a {{historical}}. Nic z mapy se nespouští.
+2729	Čistý formát
+2730	Komprimovat výstup
+2731	Shoda výstupu s normou
+2732	Cílové DPI obrázků (0 = původní)
+2733	Kvalita JPEG převzorkovaných obrázků
+2734	Zachovat hypertextové odkazy
+2735	Osnova PDF / záložky
+2736	Čitelný mezilehlý kód
+2737	Tagované PDF
+2738	Upřednostnit obálku zdroje
+2739	Je-li zapnuto, vytiskne se náhradní obrázek jen u knihy bez vlastní stránky s obálkou; je-li vypnuto, nahradí stránku s obálkou knihy.
+2740	Zachovat velikosti písma zdroje
+2741	Vytvořit tištěný rejstřík
+2742	Použít rozměry výstupního zařízení
+2743	Pro PDF určené pro zařízení, nikoli pro tisk na papír.
+2744	Interpunkce
+2745	Rozsah stránek
+2746	Vlastní rozsah stránek
+2747	Stránky výběru tak, jak je počítá náhled, od 1. Zápis 5-9, 12 zapíše stránky 5 až 9 a stránku 12, zápis 20- stránku 20 a vše za ní a zápis -4 první čtyři stránky.
+2748	Co zapíše příkaz Exportovat PDF: všechny stránky, stránku zobrazenou v náhledu, nebo stránky uvedené ve vlastním rozsahu stránek. Rozložení a čísla stránek zůstávají stejné jako v celém tisku. U archů je výstupem každý arch, který nese některou z těchto stránek, s oběma stranami.
+2749	Odebrat první obrázek
+2750	Opravit posloupnost úrovní nadpisů
+2751	Bezpatková rodina
+2752	Normalizovat předěly scén
+2753	Náhrada předělu scény
+2754	Patková rodina
+2755	Orientace archu
+2756	Fyzický arch
+2757	Velikost stránky na archu
+2758	Přizpůsobit archu rovnoměrně zvětší nebo zmenší stránky tak, aby vyplnily tisknutelnou oblast tiskárny. Měřítko uvádí zobrazení archu a kontrola před tiskem. Při skutečné velikosti se velikost nemění.
+2759	Stránek ve složce
+2760	Používá vlastní složka: násobek čtyř, protože každý složený arch nese čtyři stránky.
+2761	Základní velikost
+2762	Stupnice velikostí písma
+2763	Velikosti, na které se převádějí logické stupně písma.
+2764	Nečíslované úvodní stránky
+2765	Zachovat vložené styly zdroje
+2766	pravidlo @page
+2767	pravidlo pro p
+2768	pravidlo pro html nebo body
+2769	Mezera za odstavcem
+2770	Mezera před odstavcem
+2771	Počáteční místo čtení (XPath)
+2772	Změněno z {0}
+2773	Vylučuje se s nastavením {0}, které je také zapnuto: tisk nepoužije ani jedno
+2774	V profilu výslovně prázdné nebo nulové; nahrazuje {0}
+2775	Z CSS knihy ({1}): {0}
+2776	Z výstupního zařízení: {0}
+2777	Ze směru stránek knihy: {0}
+2778	Převzato (výchozí {0})
+2779	Mění jen to, jak rozhraní zobrazuje hodnoty; tisk to nepoužívá
+2780	Nastaveno v profilu; nahrazuje {0} z CSS knihy
+2781	Nastaveno v profilu; nahrazuje {0} ze směru stránek knihy
+2782	Hodnota profilu {0} není přijata a nemá žádný účinek. {1}
+2783	Nastaveno v profilu
+2784	Projeví se, jen když je zapnuto nastavení {0}
+2785	Projeví se, jen když má nastavení {0} hodnotu „{1}“
+2786	Z CSS knihy: {0}, protože je zapnuto „{1}“. Hodnota profilu {2} se nepoužije.
+2787	Z výstupního zařízení: {0}, protože je zapnuto „{1}“. Hodnota profilu {2} se nepoužije.
+2788	{0}: {1}. Uloženo v tiskovém profilu; tisk revize to používá.
+2789	Vkládat jen podmnožiny písem
+2790	Zahrnout rozpoznané kapitoly
+2791	Povolit stejné popisky s různými cíli
+2792	Vyloučit názvy (regex)
+2793	XPath úrovně 1
+2794	XPath úrovně 2
+2795	XPath úrovně 3
+2796	Nejvíce záložních odkazů obsahu
+2797	Zdroj obsahu
+2798	Tisknutelný obsah
+2799	Práh záložních odkazů
+2800	Nadpis obsahu
+2801	Transliterace
+2802	Zobrazené jednotky
+2803	Spojit zalomené řádky
+2804	Faktor spojování řádků
+2805	Úroveň protokolu
+2806	Min. řádků nahoře (vdova)
+2807	CSS knihy neuvádí žádné z těchto nastavení tisku.
+2808	CSS knihy uvádí: {0}. Nastavení, které profil neurčuje, je převezme.
+2809	Šablony stylů, které překračují povolený počet znaků ({1}), se nepoužijí: {0}.
+2810	Obsah a rejstřík
+2811	Obálka a metadata
+2812	CSS a styly
+2813	Diagnostika
+2814	Písma
+2815	Heuristika
+2816	Kategorie nastavení tisku
+2817	Vzhled stránky
+2818	Odstavce
+2819	Nastavení PDF
+2820	Záhlaví a zápatí
+2821	Arch a vazba
+2822	Rozpoznání struktury
+2823	Normalizace textu
+2824	Transformační pravidla
+2825	Změnit {0}
+2826	{0} ({1}): hodnota {2} není přijata, pole ji proto přebírá odjinud
+2827	{0}: nastavení není podporováno, ponecháno beze změny
+2828	Tato pole zde nemají žádný účinek a při exportu se zapíší beze změny. Výběrem odmítnuté hodnoty zobrazíte její pole; Enter na ně přejde.
+2829	Nálezy v profilu ({0})
+2830	Skupina nastavení tisku
+2831	Ponechat tuto kategorii, i když se otevře jiná karta tisku
+2832	Jen změněná nastavení
+2833	Není otevřena žádná kniha, proto se nastavení přebírají jen ze zařízení a z výchozích hodnot.
+2834	Neodpovídá žádné nastavení tisku.
+2835	Stránky knihy jdou zprava doleva, proto se váže u pravé hrany, pokud profil neurčí jinou.
+2836	Znovu provést změnu nastavení tisku
+2837	Znovu provést změnu nastavení tisku: {0}
+2838	Resetovat kategorii
+2839	Resetovat {0}
+2840	Resetovat skupinu
+2841	Transformační pravidla uložená v profilu: {0}. Upravují se příkazy pro pravidla textu, CSS a HTML (issues #454–#456).
+2842	Najít nastavení tisku
+2843	Uloženo v tiskovém profilu „{0}“. Tisk revize se rozvrhuje podle těchto nastavení kromě těch, u jejichž pole je uvedeno, že je tisk zatím nepoužívá.
+2844	Vrátit změnu nastavení tisku
+2845	Vrátit změnu nastavení tisku: {0}
+2846	{0}: není podporováno, ponecháno beze změny
+2847	Pozice bez stránky: {0}.
+2848	Aby se stránky vešly na arch, tisknou se na {0} % své velikosti.
+2849	Stránky v poslední složce: {0} z {1}.
+2850	Části knihy
+2851	Rozložení stránky
+2852	Příprava
+2853	Tiskový výstup
+2854	Typografie
+2855	Normalizace textu, heuristika a rozpoznání struktury opět přebírají výchozí hodnoty.
+2856	Projekt používá uchovaný tiskový profil „{0}“.
+2857	Tiskový profil se nepodařilo uložit.
+2858	Tiskový profil „{0}“ je kopií předchozího.
+2859	Tiskový profil „{0}“ je uchován mezi vašimi předvolbami.
+2860	Tiskový profil
+2861	Nový tiskový profil „{0}“: všechna nastavení se přebírají.
+2862	Nastavení {0} nebylo změněno: {1}
+2863	Nastavení {0} najdete v inspektoru nastavení tisku.
+2864	Použít profil „{0}“
+2865	Před: Originál
+2866	Před: profil před „{0}“
+2867	Tisk k porovnání se nepodařilo vytvořit: {0}
+2868	{0} potřebuje k porovnání tisku originál, nebo nastavení tisku změněné v tomto projektu.
+2869	Tisk není s čím porovnat: projekt nemá originál ani dřívější profil.
+2870	Diagnostika tisku uložena do {0}.
+2871	Diagnostika tisku nebyla uložena: {0}
+2872	Tisk se rozvrhuje…
+2873	Kniha, koncepty, tiskový profil nebo zobrazení tisku se změnily. Zkuste to znovu.
+2874	Upozornění v kontrole před tiskem: {0}.
+2875	PDF exportováno do {1}. Počet stránek: {0}.
+2876	PDF exportováno do {1}. Počet stran archů: {0}.
+2877	Náhled tisku se nepodařilo vytvořit: {0}
+2878	K tisku je nutná aplikace pro počítač; toto sestavení nemá tiskový modul.
+2879	Protokol o tisku uložen do {0}.
+2880	Protokol o tisku nebyl uložen: {0}
+2881	Obálka {0} vložena do tiskového profilu.
+2882	Obálku se nepodařilo vložit. {0}
+2883	Vložit obálku ze souboru…
+2884	Tiskový profil „{0}“ exportován do {1}.
+2885	Importovat soubor profilu…
+2886	Tiskový profil „{0}“ importován ze souboru {1}.
+2887	Soubor {0} se nepodařilo importovat: {1}
+2888	Tisk používá nastavení PDF a diagnostiky uvedená v profilu: {0}.
+2889	Tiskárna
+2890	Strany papíru
+2891	Papír
+2892	Změna velikosti
+2893	Přizpůsobit papíru
+2894	Vytisknout
+2895	Není zde dostupná žádná tiskárna. Exportovat PDF uloží stejný tisk do souboru, který vytiskne kterýkoli program.
+2896	Zjišťuje se, co tiskárna nabízí…
+2897	Jedna strana
+2898	Obě strany, otočit podél delší strany
+2899	Obě strany, otočit podél kratší strany
+2900	Jako stránky, {0}
+2901	Papír v tiskárně
+2902	Stránky, {0}, jsou větší než papír a při skutečné velikosti přijdou o okraje.
+2903	Stránky, {0}, jsou menší než papír a vytisknou se v jeho středu.
+2904	Tato tiskárna nechává podél okrajů prázdných {0} {2}, více než {1} {2}, s nimiž počítá profil.
+2905	Tato tiskárna papír sama neobrací, proto tiskne na jednu stranu.
+2906	Předchozí tisk se ještě odesílá do tiskárny.
+2907	Nevytištěno: {0}
+2908	Tisk byl odeslán do tiskárny {0}.
+2909	Tisk byl předán tiskovému dialogu tohoto zařízení.
+2910	Tisk se rozvrhuje…
+2911	Tisk se odesílá…
+2912	Rozvržení tisku bylo zastaveno. Znovu začne s další změnou knihy nebo profilu.
+2913	Žádné písmo nemá glyf pro „{0}“ (U+{1}); na stránce je místo něj prázdný rámeček.
+2914	Profil uvádí PDF/UA-1, které vyžaduje jazyk textu, ale neuvádí jej kniha ani profil; soubor je tagovaný, ale k PDF/UA-1 se nehlásí.
+2915	{0} Tisk tento soubor písma z knihy nepoužije a jeho text vysází náhradním písmem.
+2916	Soubor písma „{0}“ z knihy nelze použít: je poškozený, šifrovaný nebo druhu, který BookProof nepodporuje. Tisk jeho text vysází náhradním písmem.
+2917	Soubor písma „{0}“ z knihy neuvádí práva k vložení, která by BookProof dokázal přečíst. Tisk jej použije bez potvrzení, že licence vložení dovoluje.
+2918	Položka obsahu „{0}“ nevede na žádné místo v tištěné knize; nemá stránku.
+2919	Filtr obsahu „{0}“ není použitelný regulární výraz; žádná položka nebyla vynechána.
+2920	Označení stránek v tištěném obsahu se neustálila: stránky uvedené u některých položek se mohou lišit od stránek, na které vedou.
+2921	{0} už je text Unicode; vstupní kódování {1} se na něj nepoužije.
+2922	{0} nelze přečíst jako {1}; tiskne se podle vlastní deklarace.
+2923	Profil vypíná vkládání písem nebo jejich podmnožin. Do PDF se přesto vkládají podmnožiny použitých písem.
+2924	Stupnice velikostí písma musí uvádět velikosti v bodech od nejmenší; jejich počet: {0}. Použije se výchozí stupnice.
+2925	Poznámka pod čarou „{0}“ v dokumentu {1} je vyšší než místo u paty stránky a tisk ji nedokáže rozdělit, proto v tisku chybí. Umístěte poznámky pod čarou za kapitolu, za knihu nebo do místa odkazu.
+2926	Poznámka pod čarou „{0}“ v dokumentu {1} je vytištěna na stránce PDF {2}. První odkaz na ni je na stránce PDF {3}.
+2927	Dělení slov je zapnuto, ale část textu nemá deklarovaný jazyk. Tato slova se dělí jen tam, kde text obsahuje měkké spojovníky.
+2928	Automatické dělení slov nenašlo ve zkoušených slovech pro jazyk {0} žádná místa dělení.
+2929	Termín „{0}“ má v rejstříku více položek, počet: {1}; tištěný rejstřík spojí jejich stránky do jedné.
+2930	Tištěný rejstřík je zapnut, ale v knize není označen žádný termín rejstříku; rejstřík se nevytiskne.
+2931	Položka rejstříku „{0}“ uvádí místo, které v tištěné knize není; nemá tam stránku.
+2932	Položka rejstříku „{0}“ znovu odkazuje na {1}, což už uvádí dřívější lokátor; tištěný rejstřík uvede tuto stránku jednou.
+2933	Položka rejstříku „{0}“ odkazuje na {1}, kde v knize není označen žádný termín rejstříku; tištěný rejstřík tuto stránku vynechá.
+2934	Označení stránek v tištěném rejstříku se neustálila: stránky uvedené u některých položek se mohou lišit od stránek jejich termínů.
+2935	Kniha nemá oddíl rejstříku; tištěný rejstřík stojí ve vlastním dokumentu za posledním dokumentem, pod nadpisem rejstříku z profilu.
+2936	{0} Tisk tímto nainstalovaným písmem sází text a tiskový modul nemůže písmo, kterým kreslí, z PDF vynechat. Než budete PDF šířit, zvolte jiné písmo.
+2937	PDF uvádí metadata XMP jen s datem vydání, proto se do něj tato výstupní pole nezapíší: {0}.
+2938	PDF/A povoluje jen schémata metadat, která deklaruje, proto se do PDF tato výstupní pole nezapíší: {0}.
+2939	Odkaz na poznámku „{0}“ v dokumentu {1} nevede na žádnou poznámku tištěné knihy; jeho odkaz nikam nevede.
+2940	Odkaz na poznámku „{0}“ v dokumentu {1} vede na ID, které v jeho dokumentu nese více prvků, počet: {2}; tisk jej spojí s prvním z nich.
+2941	Jazyk výstupu v profilu není jazykový tag, například „sr-Latn“. Použije se jazyk knihy.
+2942	Profil zapíná jak „bez mezer mezi odstavci“, tak „prázdný řádek mezi odstavci“. Navzájem se vylučují, proto se nepoužije ani jedno.
+2943	Tisk nepoužije nastavení „{0}“ tak, jak je uvádí profil: tato verze to neumí.
+2944	Pravidla CSS v tiskovém profilu vyžadují zachování vložených stylů.
+2945	Heuristika nedokázala dokument {0} přečíst; tiskne se, jak je zapsán.
+2946	Odsazení mezerami zůstávají v tisku tak, jak jsou zapsána, protože jejich odsazení CSS se nepodařilo nastavit: {0}
+2947	Navržené změny heuristiky, které nejsou dost spolehlivé, aby se v tisku použily bez dohledu: {0}; zkontrolujte je příkazem Heuristické zpracování.
+2948	Regulární výrazy podporují v tiskovém profilu jen pravidla textu.
+2949	Pravidlo tisku {0}
+2950	Pravidlo tisku {0} nebylo použito. {1}
+2951	Záhlaví nebo zápatí se nevejde: okraj pro ně při dané vzdálenosti nemá místo, nebo je jejich text širší než oblast textu.
+2952	Záhlaví nebo zápatí uvádí „{0}“, což není zástupný symbol; vytiskne se, jak je zapsáno.
+2953	Zkrácené deklarace v {1} ponechané, jak jsou zapsány, protože jejich hodnotu nelze s jistotou rozložit: {0}.
+2954	Výšky řádku v {1}, které nebylo možné porovnat s nejmenší výškou řádku a zůstaly, jak jsou zapsány: {0}.
+2955	Zkrácené deklarace v {1}, které si ponechaly barvu, protože filtr barev neodebírá barvy ze zkrácených zápisů, které nerozepisuje: {0}.
+2956	{0}, řádky {1}
+2957	Dokument {0} neodkazuje na stejné šablony stylů jako první dokument; v rozvržení tisku platí každá šablona stylů pro celou knihu.
+2958	Rozvržení tisku nedokáže vykreslit obrázek {0}.
+2959	Rozvržení tisku nedokáže načíst {0}; co na to odkazuje, vytiskne se bez toho.
+2960	Dokument {0} nelze dekódovat podle kódování, které deklaruje; nevytiskne se.
+2961	{1} má obsah, který tisk nedokáže vysázet tak, jak jej kniha zamýšlí: <{0}>, {2}×. Porovnejte vytištěné stránky s knihou.
+2962	Vzorec v dokumentu {0} je širší než stránka, která jej ořízne.
+2963	Text „{0}“ ořízl rámeček, ve kterém stojí.
+2964	Rozvržení tisku nepoužije atributy {1} kořenového prvku nebo prvku body v dokumentu {0}.
+2965	Pořadí čtení uvádí dokument {0}, který kniha neobsahuje; nevytiskne se.
+2966	Předvolba okrajů „{0}“ není známa; stránky použijí okraje „{1}“.
+2967	Posun lichých/sudých stránek přesouvá text {0:0.#} pt za ořez; tento okraj se vytiskne jako nulový.
+2968	Obsah
+2969	Rejstřík
+2970	Poznámky
+2971	Výraz pro začátek čtení „{0}“ nevybírá žádný prvek; PDF se otevře na první stránce.
+2972	Totožnost kalibrační kotvy je nejednoznačná.
+2973	Poznámka pod čarou {0}
+2974	Nečíselné tištěné označení vyžaduje kalibraci.
+2975	Přiřazení nedává kladné fyzické pořadí stránky PDF.
+2976	Průchod projekcí vyžaduje dokument.
+2977	Totožnost zdrojové značky je nejednoznačná.
+2978	Zdrojová značka chybí.
+2979	Poznámka bez odkazu {0}
+2980	Uchovaná příloha projektu je v konfliktu s aktuální položkou: {0}
+2981	Anotace se mezitím změnily; zkuste to znovu.
+2982	Než nahradíte knihu, použijte nebo zahoďte koncepty.
+2983	Než použijete příkaz Zpět nebo Znovu na použité změny, použijte nebo zahoďte koncepty dokumentu {0}.
+2984	Vyrovnávací paměť patří jiné relaci.
+2985	Uložte kompatibilní kopii pod jiným názvem souboru. Původní projekt je chráněn před přepsáním.
+2986	Než upravíte tento obsah, opravte neplatné koncepty zdrojového kódu.
+2987	Konflikt konceptu v dokumentu {0}; načtěte koncept znovu, nebo jej zahoďte.
+2988	Historie konceptu už neodpovídá zdroji.
+2989	Dokument {0} má neplatný koncept. Opravte jej nebo zahoďte, než se revize změní; platné koncepty se použijí společně se změnou.
+2990	Kresba perem se mezitím změnila; zkuste to znovu.
+2991	Neplatný manifest projektu.
+2992	Neplatná nastavení pracovního prostoru; byla obnovena výchozí zobrazení.
+2993	Chybějící kniha: {0}
+2994	Na této straně není žádná kniha, kterou by šlo odebrat.
+2995	Nejde o projekt BookProof.
+2996	Nejprve otevřete knihu.
+2997	Nejprve otevřete revizi EPUB.
+2998	Nejprve otevřete revizi.
+2999	Revize, koncepty nebo profil se změnily. Zobrazte náhled optimalizace znovu.
+3000	Rozsah porovnání projektu není podporován. Projekt nebyl otevřen ani změněn.

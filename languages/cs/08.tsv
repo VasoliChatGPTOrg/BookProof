@@ -1,0 +1,300 @@
+2101	Výraz XPath „{0}“ počítá číslo, text nebo pravdivostní hodnotu, místo aby vybíral prvky.
+2102	„{0}“ není platný výraz XPath 1.0.
+2103	Nejvyšší počet znaků ve výrazu XPath: {0}.
+2104	Výraz XPath „{0}“ volá „{1}“, což není funkce XPath 1.0.
+2105	Výraz XPath „{0}“ překročil povolený počet odpovídajících prvků: {1} v jednom dokumentu nebo {2} v knize. Než jej výstup použije, zužte jej.
+2106	Výraz XPath „{0}“ překročil povolený počet různých regulárních výrazů: {1}. Než jej výstup použije, zužte jej.
+2107	Výraz XPath „{0}“ předává funkci re:test „{1}“ s příznaky „{2}“, což není regulární výraz s příznaky g a i.
+2108	Výraz XPath „{0}“ byl zastaven: regulární výraz „{1}“ běžel na jednom textu déle než {2} ms.
+2109	Výraz XPath „{0}“ používá předponu „{1}“, která není definována. Definované předpony: {2}.
+2110	Výraz XPath „{0}“ vybírá text, atributy nebo jiné uzly, které nejsou prvky.
+2111	Výraz XPath „{0}“ používá proměnnou „{1}“; rozpoznávání struktury nemá proměnné.
+2112	Pro diagnostiku tisku zvolte soubor .zip.
+2113	Pro tisk zvolte soubor .pdf.
+2114	Pro tiskový profil zvolte soubor .bpprint.
+2115	Pro protokol o tisku zvolte soubor .txt.
+2116	Náhradní obrázek obálky „{0}“ neexistuje. Tisk použije vlastní obálku knihy.
+2117	Náhradní obrázek obálky „{0}“ není zadán absolutní cestou. Tisk použije vlastní obálku knihy.
+2118	Náhradní obrázek obálky „{0}“ není obrázek PNG, JPEG, GIF ani WebP. Tisk použije vlastní obálku knihy.
+2119	Náhradní obrázek obálky „{0}“ je větší než {1} MB. Tisk použije vlastní obálku knihy.
+2120	Náhradní obrázek obálky „{0}“ nelze přečíst. Tisk použije vlastní obálku knihy.
+2121	Diagnostika tisku BookProof s textem knihy.\nTen, kdo tyto soubory uložil, se rozhodl zahrnout text knihy: nálezy, protokol a ponechané fáze obsahují to, co stojí v knize. Sdílejte je jen tam, kde se smí sdílet kniha.\n
+2122	Diagnostika tisku BookProof bez textu knihy.\nTyto soubory obsahují nastavení tisku, kontroly zapsaného PDF, jeho písma, rámečky stránek a obrázky a druhy nálezů. Volně psaná nastavení, vysvětlení nálezů, cesty dokumentů a text a hodnoty atributů ponechaných fází jsou vynechány nebo nahrazeny svou délkou v závorkách.\n
+2123	Rodina písem „{0}“ není nainstalována a kniha ji neobsahuje. Tisk použije náhradní písmo.
+2124	Licence písma „{0}“ nedovoluje vložení (OS/2 fsType {1}).
+2125	Licence písma „{0}“ dovoluje vložit jen celé písmo (OS/2 fsType {1}), ale do PDF se písma vkládají jen jako podmnožiny.
+2126	Licence písma „{0}“ dovoluje vložit jen bitmapy (OS/2 fsType {1}), ale do PDF se vkládají obrysy.
+2127	Soubor není dokument balíčku OPF.
+2128	Soubor OPF neuvádí žádná metadata, která by tisk použil.
+2129	CSS jen pro tisk, řádek {0}: @import se nepoužije, protože CSS jen pro tisk nenačítá žádnou další šablonu stylů.
+2130	CSS jen pro tisk obsahuje neuzavřený blok, řetězec, komentář nebo závorku; nepoužije se z něj nic.
+2131	CSS jen pro tisk, řádek {0}: „{1}“ se nepoužije, protože CSS jen pro tisk neodkazuje na žádný prostředek.
+2132	CSS jen pro tisk, řádek {0}: {1} se nepoužije. CSS jen pro tisk přijímá pravidla stylů, @media, @supports a @page.
+2133	CSS jen pro tisk, řádek {0}: „{1}“ se nepoužije, protože by mohlo spustit skript nebo skrývá hodnotu za únikovou sekvencí.
+2134	CSS jen pro tisk překračuje povolený počet znaků: {0}; nepoužije se z něj nic.
+2135	Mapa stránek, řádek {0}: „{1}“ není zarovnání; napište center, outside nebo inside.
+2136	Mapa stránek, řádek {0}: „{1}“ není označení první stránky: napište none, číslo do {2} nebo římskou číslici do {3}, případně po předponě; předpona před římskou číslicí nesmí končit písmenem.
+2137	Mapa stránek, řádek {0}: „{1}“ není rozsah stránek: fyzické stránky se počítají od 1 do {2} a rozsah nemůže skončit dříve, než začne.
+2138	Mapa stránek, řádek {0}: stránky {1} už čísluje dřívější řádek; tento rozsah se nepoužije.
+2139	Mapa stránek, řádek {0}: „{1}“ není rozsah stránek, varianta záhlaví nebo zápatí ani zarovnání; nepoužije se.
+2140	Mapa stránek, řádek {0}: „{1}“ opakuje, co uvádí dřívější řádek; nepoužije se.
+2141	Mapa stránek překračuje povolený počet příkazů: {0}; další příkazy se nepoužijí.
+2142	Profil uvádí PDF/UA-1, ale soubor se k němu nehlásí.
+2143	{0} × {1} mm
+2144	Soubor se hlásí k {0}, ale odporuje tomu: {1}
+2145	Profil uvádí {0}, ale soubor se hlásí k {1}.
+2146	Soubor se hlásí k {0}. Toto prohlášení pochází z tiskového modulu a zde bylo ověřeno jen podle výše uvedených požadavků; žádný nezávislý validátor, například veraPDF, soubor nekontroloval.
+2147	Obrázky tagovaného souboru bez alternativního textu: {0}; obrázky v knize potřebují alternativní text, který je popisuje.
+2148	Písmo {0} není do souboru vloženo; prohlížeč nebo tiskárna je nahradí vlastním písmem.
+2149	Písma v souboru: {0}, vložená: {1}, jako podmnožiny: {2}: {3}.
+2150	Nadpisy tagovaného souboru, které přeskakují úroveň: {0}.
+2151	Obrázek na stránce {0} se vytiskne v rozlišení {1} ppi ({2} × {3} px na ploše {4} × {5} mm), což je méně než {6} ppi uvedených v profilu: obrázek v knize má příliš málo pixelů.
+2152	Umístění obrázků v souboru: {0}; nejnižší rozlišení je {1} ppi; obrázky vykreslené menší, než odpovídá jejich pixelům, se převzorkují na: {2}.
+2153	nic, zůstávají tak, jak jsou v knize
+2154	nežádá prohlížeče, aby zobrazily jeho název.
+2155	některá písma nejsou vložena.
+2156	neuvádí jazyk.
+2157	neuvádí, že je jeho obsah označkován.
+2158	neuvádí výstupní záměr.
+2159	nemá strom struktury.
+2160	nemá metadata XMP.
+2161	Profil uvádí spadávku {0} mm, ale soubor nemá rámeček spadávky: jeho stránky končí na ořezu.
+2162	žádný
+2163	žádná shoda
+2164	Profil požaduje tagované PDF, ale soubor nemá strom struktury.
+2165	Stránky v souboru: {0}; rámeček média {1}, rámeček ořezu {2}, rámeček spadávky {3}.
+2166	Stránka {0} v souboru má rozměr {1}; profil uvádí {2} × {3} mm.
+2167	Tabulky tagovaného souboru bez buňky záhlaví: {0}.
+2168	Soubor je tagovaný; prvky struktury: {0} ({1}).
+2169	Vložená obálka potřebuje platný název souboru a podporovaný obrázek o velikosti nejvýše 1 MiB.
+2170	Datum vydání „{0}“ není datum ve tvaru 2026-05-01. PDF datum vydání neuvádí.
+2171	Vybrané stránky nejsou uvedeny. Zapište je do vlastního rozsahu stránek, například 5-9, 12 nebo 20-, nebo zvolte všechny stránky.
+2172	„{0}“ ve vlastním rozsahu stránek neoznačuje žádné stránky. Uveďte čísla a rozsahy stránek, například 5-9, 12 nebo 20-.
+2173	Vlastní rozsah stránek „{0}“ neoznačuje žádnou stránku tohoto tisku. Jeho poslední stránka je {1}.
+2174	Vlastní rozsah stránek „{0}“ přesahuje poslední stránku, {1}. Výstup touto stránkou končí.
+2175	Hodnocení „{0}“ není počet hvězdiček od 0 do {1}. PDF hodnocení neuvádí.
+2176	Profil obálku vynechává, proto se náhradní obrázek obálky nevytiskne.
+2177	Kniha má vlastní stránku s obálkou a profil jí dává přednost, proto se náhradní obrázek obálky nevytiskne. Chcete-li jej vytisknout, vypněte nastavení „Upřednostnit obálku zdroje“.
+2178	Profil místo obálky vytváří titulní stránku, proto se náhradní obrázek obálky nevytiskne.
+2179	Neznámé nastavení tisku: {0}
+2180	Nastavení tisku „{0}“ nepřijímá hodnotu {1}.
+2181	„{0}“ v seznamu vlastností CSS k odebrání není název vlastnosti; ignoruje se.
+2182	Popis
+2183	ISBN
+2184	Jazyk
+2185	Datum vydání
+2186	Nakladatel
+2187	Série
+2188	Strany vlastního formátu papíru musí měřit od {0} mm do {1} mm.
+2189	Diagnostiku tisku je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.
+2190	Tisk nemá žádné stránky k zápisu.
+2191	Zapsané PDF nelze znovu načíst a zkontrolovat jeho obsah.
+2192	PDF je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.
+2193	Soubor není tiskový profil BookProof.
+2194	Soubor tiskového profilu překračuje povolený počet znaků: {0}.
+2195	Tiskový profil je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.
+2196	Tiskový profil potřebuje název; nejvyšší počet znaků: {0}.
+2197	Transformační pravidla tiskového profilu nejsou platná.
+2198	Protokol o tisku je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.
+2199	Nejvyšší počet uchovaných tiskových profilů: {0}.
+2200	Soubory tiskového profilu verze {0} nejsou podporovány.
+2201	Každý vlastní okraj musí být od 0 do {0} mikrometrů.
+2202	Tento počítač nemá tiskovou službu.
+2203	Tiskárna tisk nepřijala: {0}
+2204	Neodpovídá.
+2205	Prohlížeč tisk nezobrazil. Povolte této stránce otevírat karty, nebo použijte Exportovat PDF a soubor vytiskněte.
+2206	{0} · {1} × {2} px při {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, bez pevné obrazovky
+2208	{0} ({1})
+2209	Přesunout
+2210	Jiný název: {0}.
+2211	Strany vlastního formátu mohou měřit {0:0.###} až {1:0.###} {2}.
+2212	Hledání „{0}“ neodpovídá žádný formát papíru. Rozměry můžete zadat níže.
+2213	Hledat A5, JIS, ANSI, obálku, rozměry…
+2214	{0} · katalog
+2215	Vlastní {0}
+2216	Architektonické (ARCH)
+2217	Knižní formáty
+2218	Kanada (CAN/CGSB)
+2219	Karty
+2220	Čína (GB/T 148)
+2221	Obálky (řada C, DL)
+2222	ISO, řada A
+2223	ISO, řada B
+2224	Neořezané archy ISO (RA, SRA)
+2225	Japonsko (JIS, řada B)
+2226	Severní Amerika
+2227	Fotografie
+2228	Švédsko (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	oborová zvyklost
+2232	obálka
+2233	historický
+2234	neořezaný
+2235	Vlastní rozměry…
+2236	Další formáty papíru…
+2237	Použít formát
+2238	×
+2239	Vlastní výška
+2240	Vlastní šířka
+2241	Oblíbený papír
+2242	Formát papíru
+2243	Najít papír podle názvu, normy nebo rozměru
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Oborová zvyklost, nikoli norma: tiskárny mohou řezat na mírně odlišné rozměry.
+2247	Vaše vlastní rozměry.
+2248	{0}, zrušená norma. Formát nadále stanoví {1}.
+2249	{0}, platná norma.
+2250	{0}, zrušená norma.
+2251	Obálka na dopisy, nikoli stránka knihy.
+2252	Neořezané archy, které se po tisku ořežou na menší formát.
+2253	Přidáno pro tisk
+2254	Připravený výstup
+2255	Zdroj
+2256	Porovnat v pracovním prostoru
+2257	změněné bloky: {0}
+2258	Výběr změny zobrazí její stránku. Enter nebo dvojité kliknutí otevře její zdroj v souboru EPUB.
+2259	Změna
+2260	Vynecháno z tisku
+2261	Žádný blok knihy nebyl pro tisk změněn. Typografie a nastavení stránky jsou vidět na stránkách.
+2262	Jen v tisku; EPUB zůstává, jak je
+2263	s. {0}
+2264	Změny se vypíší, až bude připraven celý tisk.
+2265	{0}. Zdroj: {1} Připravený výstup: {2}
+2266	[pevné mezery: {0}]
+2267	Struktura
+2268	Styl
+2269	Bloky knihy změněné pro tisk: {0}. EPUB zůstává, jak je.
+2270	Text
+2271	Změny při přípravě
+2272	2 na stranu
+2273	Skutečná velikost
+2274	Všechny stránky
+2275	ASCII (se ztrátou)
+2276	V místě odkazu
+2277	Začátek
+2278	U hřbetu
+2279	Název knihy
+2280	Brožura
+2281	Obojí
+2282	Dole na stránce
+2283	Na střed
+2284	Název kapitoly
+2285	cicero
+2286	cm
+2287	Průběžně
+2288	Aktuální stránka
+2289	Vlastní
+2290	Deklarované / automaticky
+2291	Podrobně
+2292	px zařízení
+2293	didot
+2294	Konec
+2295	Konec knihy
+2296	Konec kapitoly
+2297	Přizpůsobit archu
+2298	Vynutit pravidla XPath
+2299	Vytvořit z nadpisů
+2300	Vytvořená titulní stránka
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Do bloku
+2305	Na šířku
+2306	Vlevo
+2307	Delší strana
+2308	Ručně
+2309	mm
+2310	Mřížka stránek
+2311	Žádné
+2312	Normální
+2313	Vypnuto
+2314	Vynechat
+2315	Konec stránky
+2316	Číslo stránky
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Od začátku v každé kapitole
+2323	Prostá interpunkce
+2324	Na výšku
+2325	Zachovat
+2326	pt
+2327	Pravá stránka
+2328	Vpravo
+2329	Linka
+2330	Výběr
+2331	Postupně
+2332	Srbská cyrilice → latinka
+2333	Kratší strana
+2334	Složka 16
+2335	Složka 32
+2336	Vlastní složka
+2337	Typografická interpunkce
+2338	Jako v knize
+2339	Zdroj / existující
+2340	Nahoře
+2341	Trasování
+2342	Použít existující
+2343	UTF-16
+2344	UTF-8
+2345	Levá stránka
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Skutečná velikost
+2350	Přidat transformační pravidlo
+2351	Rozšířená nastavení PDF
+2352	Zarovnání tisku: na střed
+2353	Zarovnání tisku: do bloku
+2354	Zarovnání tisku: vlevo
+2355	Zarovnání tisku: vpravo
+2356	Všechna transformační pravidla
+2357	Hrana vazby
+2358	Spadávka a okraje tiskárny
+2359	Dělit dlouhá slova
+2360	Mezera mezi sloupci
+2361	Sloupce
+2362	Před a po
+2363	Porovnat změny při přípravě
+2364	Tištěný obsah
+2365	Protokol o převodu
+2366	Kopie
+2367	Obálka tisku
+2368	Režim obálky
+2369	Ořezové značky
+2370	CSS tisku
+2371	Odebrat spojovníky na konci řádků
+2372	Rozpoznat kapitoly
+2373	Rozpoznat nadpisy
+2374	Diagnostika převodu
+2375	Tisk
+2376	Oboustranně
+2377	Exportovat PDF
+2378	Odebrat falešné okraje
+2379	Filtrovat styly
+2380	První obrázek a alternativní text
+2381	Odsazení prvního řádku v tisku
+2382	Přizpůsobit stránku
+2383	Písmo tisku
+2384	Zvětšit písmo tisku
+2385	Stupnice, rodiny a vkládání písem
+2386	Zmenšit písmo tisku
+2387	Velikost písma tisku
+2388	Živé zápatí
+2389	Poznámky pod čarou v tisku
+2390	Hřbetní okraj
+2391	Živé záhlaví
+2392	Heuristické zpracování
+2393	Povolit heuristické zpracování
+2394	Dělení slov
+2395	Vyřazení stránek
+2396	Tištěný rejstřík
+2397	Vstupní kódování
+2398	Prohlédnout změny při přípravě
+2399	Inspektor nastavení tisku
+2400	Svázat řádky

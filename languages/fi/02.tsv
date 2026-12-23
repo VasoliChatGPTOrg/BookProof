@@ -1,0 +1,300 @@
+301	Tunnusosa on monitulkintainen kohteen nykyisessä lähdekoodissa: {0}
+302	Tunnusosa puuttuu kohteen nykyisestä lähdekoodista: {0}
+303	Tämä resurssi on vain luettavissa: {0}
+304	Lähdekoodissa ilmoitettu merkistökoodaus on ”{0}”, jota BookProof ei osaa lukea. Tallenna tiedosto UTF-8-muodossa tai ilmoita tuettu koodaus. Mitään ei tuotu.
+305	Käytä täsmällistä paikallista viittausta, jonka alussa tai lopussa ei ole tyhjämerkkejä.
+306	XHTML-juuri
+307	XHTML-syntaksi
+308	XML-syntaksi
+309	{0} Rivi {1}, kohta {2}.
+310	Alkutagi ”{0}” (rivi {1}, kohta {2}) ei vastaa lopputagia ”{3}”.
+311	Tiedosto päättyi odottamatta. Seuraavia elementtejä ei ole suljettu: {0}.
+312	Tiedosto päättyi odottamatta jäsennettäessä kohdetta {0}.
+313	”{0}” on odottamaton merkintä. Odotettu merkintä on ”{1}” tai ”{2}”.
+314	”{0}” on odottamaton merkintä. Odotettu merkintä on ”{1}”.
+315	”{0}” on odottamaton merkintä. Tähän odotetaan tyhjämerkkiä.
+316	”{0}”, heksadesimaaliarvo {1}, on virheellinen merkki määritteessä.
+317	”{0}”, heksadesimaaliarvo {1}, on virheellinen merkki.
+318	Nimi ei voi alkaa merkillä ”{0}”, heksadesimaaliarvo {1}.
+319	Merkki ”{0}”, heksadesimaaliarvo {1}, ei voi olla nimessä.
+320	”]]>” ei ole sallittu merkkidatassa.
+321	Määritteen nimi ”{0}” on kahteen kertaan.
+322	Etuliitettä ”{0}” ei ole määritelty.
+323	Viittaus määrittelemättömään entiteettiin ”{0}”.
+324	Virhe jäsennettäessä entiteetin nimeä (EntityName).
+325	Heksadesimaalisen numeroentiteettiviittauksen syntaksi on virheellinen.
+326	Desimaalisen numeroentiteettiviittauksen syntaksi on virheellinen.
+327	Juurielementtejä on useita.
+328	Juurielementti puuttuu.
+329	Juuritason data on virheellinen.
+330	Odottamaton lopputagi.
+331	Merkkijonoliteraalia ei ole suljettu.
+332	XML-kommentissa ei saa olla merkkejä ”--”, eikä ”-” saa olla sen viimeinen merkki.
+333	Odottamaton XML-esittely. XML-esittelyn on oltava asiakirjan ensimmäinen solmu, eikä sen edellä saa olla tyhjämerkkejä.
+334	DTD on tietoturvasyistä kielletty tässä XML-asiakirjassa. Jos haluat sallia DTD-käsittelyn, aseta XmlReaderSettings-luokan DtdProcessing-ominaisuuden arvoksi Parse ja välitä asetukset XmlReader.Create-metodille.
+335	Merkki on virheellinen annetussa merkistökoodauksessa.
+336	Virheellinen nimiavaruuden määrittely.
+337	Versionumero ”{0}” on virheellinen.
+338	Tiedostoa ”{0}” ei voi käyttää, koska se on toisen prosessin käytössä.
+339	Tiedostoa ”{0}” ei löytynyt.
+340	Osaa polusta ”{0}” ei löytynyt.
+341	Pääsy polkuun ”{0}” on estetty.
+342	Tiedosto ”{0}” on jo olemassa.
+343	Polku ”{0}” tai jokin sen osa on liian pitkä.
+344	Tiedostojärjestelmä on vain luettavissa: ”{0}”
+345	Levyllä ei ole tarpeeksi tilaa tiedostolle ”{0}”.
+346	Levyllä ei ole tarpeeksi tilaa.
+347	Tietovirran lopun jälkeen ei voi lukea.
+348	Paikallinen tiedosto-otsake on vioittunut.
+349	Keskushakemiston lopputietuetta (End of Central Directory) ei löytynyt.
+350	Puretun datan CRC32-tarkistussumma ei vastaa arkistossa olevaa arvoa.
+351	Arkiston tiedosto on pakattu menetelmällä, jota ei tueta.
+352	Virheellinen lauseke ”{0}”, sijainti {1}. {2}
+353	Merkkejä ) on liian vähän.
+354	Merkkejä ) on liian monta.
+355	Määrän ilmaisinta ”{0}” ei edellä mikään.
+356	Sisäkkäinen määrän ilmaisin ”{0}”.
+357	Joukkoa [] ei ole päätetty.
+358	Alue [x-y] on käänteisessä järjestyksessä.
+359	Merkkialueessa ei voi olla luokkaa \\{0}.
+360	Virheellinen {{x,y}}, jossa x > y.
+361	Määrän ilmaisimien ja sieppausryhmien numerot saavat olla enintään Int32.MaxValue.
+362	Lausekkeen lopussa on virheellinen \\.
+363	Tunnistamaton ohjaussarja \\{0}.
+364	Heksadesimaalinumeroita on liian vähän tai ne ovat virheellisiä.
+365	Tuntematon ominaisuus ”{0}”.
+366	Viittaus määrittelemättömään ryhmän numeroon {0}.
+367	Viittaus määrittelemättömään ryhmän nimeen ”{0}”.
+368	Virheellinen ryhmän nimi: nimen on alettava sanamerkillä.
+369	Tunnistamaton ryhmittelyrakenne.
+370	Säännöllisen lausekkeen aikaraja ylittyi, kun sitä sovitettiin tekstiin. Syynä voi olla esimerkiksi hyvin suuri teksti tai liiallinen peruuttaminen, jonka aiheuttavat sisäkkäiset määrän ilmaisimet, takaisinviittaukset tai muut tekijät.
+371	Tavuja {0} kohdassa {1} ei voi muuntaa annetusta koodisivusta Unicodeksi.
+372	Järjestelmän ilmoitus: {0}
+373	Keskushakemisto on vioittunut.
+374	Keskushakemiston lopputietueessa ilmoitettu kohteiden määrä ei vastaa keskushakemiston kohteiden määrää.
+375	Keskushakemiston sijainti ei mahdu Int64-arvoon.
+376	Moniosaisia arkistoja ei tueta.
+377	Salattujen kohteiden avaaminen vaatii salasanan.
+378	Vertailu
+379	Palaa editoriin
+380	2-suuntainen
+381	3-suuntainen
+382	Lähteet
+383	Joukkotarkastus
+384	Valitse tiedosto…
+385	Lähteen ominaisuudet
+386	Poista lähde
+387	Alkuperäinen OCR
+388	Nykyinen EPUB
+389	Skannattu PDF
+390	Tyylien vertailu
+391	HTML-rakenne
+392	Vertailun valinnat
+393	Ensimmäinen muutos
+394	Viimeinen muutos
+395	Kaikki muutokset
+396	Vahvistettu
+397	Palautettu
+398	Ohitettu
+399	Muutoksen tila
+400	Muotoilu
+401	Tyypit
+402	Näkyvät muutokset
+403	Tarkastusraportti
+404	Joukko
+405	Lukeminen rivi riviltä
+406	Näkyvät vertailulähteet
+407	Näytä alkuperäinen vertailulähteenä
+408	Näytä skannattu PDF vertailulähteenä
+409	Pidä vähintään yksi vertailulähde näkyvissä.
+410	Alkuperäinen on piilotettu. Se on edelleen liitettynä, eikä vertailu muutu.
+411	Alkuperäinen on taas näkyvissä.
+412	Skannattu PDF on piilotettu. Se on edelleen liitettynä kohdistuksineen.
+413	Skannattu PDF on näkyvissä.
+414	Liitä alkuperäinen, ennen kuin näytät sen.
+415	Liitä skannattu PDF, ennen kuin näytät sen.
+416	Valitse näkyvät vertailulähteet avaamalla Vertailu-työtila.
+417	Peruuta
+418	Asetteluresurssin on oltava äärellinen positiivinen luku: {0}
+419	Sulje
+420	Peritty
+421	Esikatselu
+422	Tallenna
+423	Siirry
+424	Valitun tyylin käyttökohdat
+425	Tuo…
+426	{0} · {1}
+427	Käytä
+428	[sitova välilyönti]
+429	Valitse tehtävät korvaukset
+430	Sijainti lähdekoodissa {0}: {1} · {2} → {3}
+431	Nykyinen HTML
+432	Lisää
+433	Kieli
+434	Määrittämätön
+435	Nykyinen osa
+436	Koko kirja
+437	Vie…
+438	Ehdotettuja muutoksia: {0}
+439	Valinta
+440	Keskitä
+441	Tasaa vasemmalle
+442	Tasaa oikealle
+443	Käytä luonnoksiin
+444	Vie EPUB
+445	Avaa ensin EPUB-revisio.
+446	Nimeä uudelleen
+447	Validointi
+448	Tasaus
+449	Muuttuvat tiedostot
+450	Virhe
+451	Varoitus
+452	kursiivi
+453	Liitä valinnoin
+454	Alkuperäinen
+455	Revisio
+456	Luonnos
+457	Muokattavissa
+458	Vain luku
+459	Alaviitteet
+460	{0} · {1} · {2} · {3}
+461	Teksti
+462	{0} · {1} · {2}
+463	Virheellisiä luonnoksia jätetty pois ({0})
+464	Valinnat
+465	Muutokset
+466	Siirrä elementtejä
+467	CSS-muunnossäännöt
+468	HTML-muunnossäännöt
+469	Tekstin muunnossäännöt
+470	CSS
+471	Elementti
+472	Muotoilu
+473	Kappale
+474	Tyyli
+475	Typografia
+476	Lisää ryhmiä
+477	Valikoiman seuraavat
+478	Valikoiman edelliset
+479	Sisennyksen koko sarakkeina
+480	Vasen marginaali
+481	Riviväli
+482	Oikea marginaali
+483	{0} {1}
+484	Ei käytössä
+485	Käytössä
+486	{0} · {1}
+487	EPUB s. {0}
+488	Tarkastus
+489	Jokaisella HTML-resurssilla on oma editorinsa ja luonnoksensa. Valinta, kirjoittaminen, liittäminen ja kappalemuutokset pysyvät samassa tiedostossa. EPUB-tiedostojen yhdistäminen tai jakaminen vaatii erillisen rakennekomennon, eikä se ole käytettävissä tässä.
+490	Lisää välilehtiä
+491	Tumma
+492	Vaalea
+493	Sisällys
+494	kirjaa ei ole valittu
+495	Sovita leveyteen
+496	Revision luonnokseen tehtyjä korjauksia: {0}.
+497	Lähdekoodi, valinta tai profiili muuttui, kun korjaukset olivat avoinna. Uudemmat muokkauksesi säilytettiin.
+498	Valitse vastaava kohde asiakirjasta.
+499	Nykyinen XHTML
+500	Käytössä
+501	Ei käytössä
+502	Käyttöön ottamattomat muokkaukset eivät sisälly tähän.
+503	Hae sana sanakirjasta napsautettaessa
+504	Hae sana sanakirjasta napsauttamalla sitä tai muokkaa tekstiä painamalla F2.
+505	Napsautettaessa
+506	Sanakirjan kieli
+507	Automaattinen
+508	Hae sana sanakirjasta
+509	Hakee sanan sen kielelle tuoduista sanakirjoista. Vain nämä tiedostot luetaan. Sana lähetetään wiktionary.org-sivustolle vain, kun valitset Avaa Wikisanakirjassa. Sanakirjasta puuttuva sana ei ole virhe. Lisättävän sanakirjan kieleksi tulee Kieli-kentän kieli.
+510	Sana
+511	Hae
+512	Artikkelit
+513	Tuodut sanakirjat
+514	Lisää sanakirja…
+515	Poista sanakirja
+516	Artikkeleita haulla ”{1}”: {0}.
+517	Sanaa ”{0}” ei ole missään tämän kielen tuodussa sanakirjassa. Se ei tee sanasta virhettä.
+518	Haku ei voinut tarkistaa kaikkia sanakirjoja.
+519	Tälle kielelle ({0}) ei ole tuotu sanakirjaa. Lisää StarDict-sanakirja, niin voit hakea sanoja.
+520	kieltä ei ole määritetty
+521	Kirjoita sana tai vie kohdistin sanaan ennen haun avaamista.
+522	{0} – {1} ({2})\n{3}
+523	täsmällinen
+524	eri kirjainkoko
+525	taivutusmuoto
+526	toinen kirjaimisto
+527	{0} · {1} · hakusanoja: {2}
+528	{0} – ei voi lukea: {1}
+529	Lisättiin sanakirja ”{0}” (hakusanoja: {1}).
+530	Sanakirja {0} poistettiin luettelosta; sen tiedostoihin ei koskettu.
+531	Valittu sanakirja on muuttunut. Tarkasta päivitetty luettelo ja yritä uudelleen.
+532	Sanakirjaluetteloa ei voitu tallentaa.
+533	Tuo StarDict-sanakirja (.ifo)
+534	Sanakirjaa ei lisätty: {0}
+535	Avaa Wikisanakirjassa
+536	Avaa sanan sivun wiktionary.org-sivustolla selaimessa. Sana lähetetään vain, kun painat tätä painiketta.
+537	Sanan sivu sivustolla {0} avattiin selaimessa.
+538	Selainta ei voitu avata sivustolle {0}; mitään ei lähetetty.
+539	Hae sana tekstin vieressä
+540	Korosta
+541	Hae sana
+542	Sanakirja-asetukset
+543	Lisää muistiinpano
+544	{0} · {1}
+545	Vain tuodut sanakirjat luetaan. Sana lähetetään vain, kun avaat Wikisanakirjan.
+546	Sanakirja
+547	Muokkaa tätä kappaletta Koodissa, jotta sen XHTML-koodi säilyy.
+548	Valittua kappaletta ei enää ole.
+549	Korvaus ei voi ylittää XHTML-tiedostojen rajoja. Tee korvaus kussakin tiedostossa erikseen.
+550	EPUB-sivu {0}
+551	 · #{0}
+552	Avaa ensin muokattavissa oleva EPUB-revisio.
+553	Päällekkäisiä tai virheellisiä korvausalueita tiedostossa {0}
+554	Päällekkäisiä näkyvän tekstin alueita tiedostossa {0}
+555	Säännöllisen lausekkeen sieppaus- ja kontekstikorvauksia ei tueta korvaavassa tekstissä. Käytä sananmukaista korvausta ilman merkintöjä $1, ${{name}}, $&, $$ tai vastaavia.
+556	Haku näkyvästä tekstistä
+557	Korvaus ei voi katkaista Unicode-merkkiä. Muuta säännöllistä lauseketta niin, että se osuu kokonaisiin merkkeihin.
+558	Korvata voi vain revision muokattavaa sisältöä.
+559	Valitse ensin hakutulos revisiosta.
+560	Näkyvän tekstin aluetta ei voi kohdistaa luotettavasti lähdekoodiin. Etsi uudelleen.
+561	Revisio on muuttunut. Esikatsele korvaus uudelleen.
+562	Lähdekoodi on muuttunut. Mitään ei korvattu; esikatsele uudelleen: {0}
+563	Lähdekoodi on muuttunut haun jälkeen. Etsi uudelleen: {0}
+564	Tämä näkyvän tekstin osuma sisältää luodun erottimen tai tekstirajan, jota ei tueta tai joka on osittainen. Valitse kokonaista tekstiä yhdestä tiedostosta ja yritä uudelleen.
+565	Aktiivinen lähde.
+566	{0} · {1} · {2} · {3}
+567	Pystysuorat pisteviivat merkitsevät sisältöä, jolla ei ole vastinetta. Vaakasuorat pisteviivat merkitsevät tilaa, joka on lisätty vastaavien tekstien kohdistamiseksi.
+568	Kirjan kuva
+569	Kuvan {0} viittaus näkyy Koodissa.
+570	Tällä sivulla ei ole tekstiä eikä kuvaa, johon muste voisi kiinnittyä.
+571	Muste sivulla
+572	Kohdetta {0} ei voi näyttää.
+573	Avaa <{0}>-elementti Koodissa, niin näet sen sisällön.
+574	Kappaleen teksti
+575	Suoria muotoiluja: {0}
+576	Asiakirjanäkymän viivain CSS-pikseleinä
+577	Käyttöön ottamaton luonnos.
+578	Napsauta kohtaa, johon haluat kirjoittaa, tai muokkaa valittua tekstiä painamalla F2.
+579	Valitse tämä kuva ja muuta sitten sen lähdettä ja saavutettavaa kuvausta kuvan lisäys- tai muokkauskomennolla.
+580	{0} · paksuus {1} · leveys {2} · {3} · glyfejä {4:N0}
+581	AaBbCc 0123 ÅåÄäÖöŠšŽž
+582	kalteva
+583	pysty
+584	{0} × {1} pikseliä
+585	Virheellinen käyttöön ottamaton luonnos.
+586	Tämäntyyppistä resurssia ei voi esikatsella.
+587	Avaa Koodissa
+588	Valitse ja kopioi tekstiä. Tätä lähdettä ei voi muuttaa.
+589	Muuta lähdesarakkeiden {0} ja {1} leveyttä
+590	Muuta Koodi- ja Taitto-ruutujen kokoa
+591	Muuta asiakirjan kahden näkymän kokoa
+592	Muuta kokoa vetämällä tai vasemmalla ja oikealla nuolinäppäimellä. Home tai kaksoisnapsautus tasaa ruudut.
+593	Muuta kokoa vetämällä tai ylä- ja alanuolinäppäimellä. Home tai kaksoisnapsautus tasaa ruudut.
+594	Muuta kokoa vetämällä tai vasemmalla ja oikealla nuolinäppäimellä. Home tai kaksoisnapsautus tasaa kaikki lähdesarakkeet.
+595	{0} · {1}
+596	Ei esikatselua: nämä tavut eivät ole luettava fontti.
+597	Ei esikatselua: nämä tavut eivät ole luettava kuva.
+598	Muokkaukset muuttavat revision luonnosta. Käytä, Tallenna ja Vie eivät koskaan korvaa alkuperäistä lähdettä.
+599	Virheellinen luonnos
+600	Virheellinen lähdekoodi

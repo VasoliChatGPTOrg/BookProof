@@ -1,0 +1,300 @@
+601	Jen pro čtení · Neplatný zdroj
+602	{0} – v této knize
+603	{0} – obecná rodina CSS
+604	{0} – není nainstalováno
+605	Pouze aktivní zdroj knihy. Pixely zobrazení určují rozměry při čtení, nikoli čísla tištěných stránek nebo exportované CSS.
+606	Použít zobrazení
+607	Písmo knihy
+608	Typografie EPUB
+609	Dolní okraj
+610	Na střed
+611	Kód nad Návrhem
+612	Předvolby zobrazení Kód a Rozdělení
+613	Kód vedle Návrhu
+614	Velikost písma kódu
+615	Velikost písma kódu · aktivní prostředek
+616	Měřítko kódu (%) · násobí měřítko dokumentu
+617	Měřítko kódu v procentech
+618	Barva CSS (#RRGGBB)
+619	Předvolby zobrazení dokumentu
+620	Každý okraj smí mít nejvýše 30 % příslušného rozměru papíru.
+621	Povolit sbalování XML/CSS
+622	Podle CSS knihy
+623	Písmo
+624	Zvýraznit párové tagy XML a závorky CSS
+625	Sloupce odsazení · klávesy Tab a Shift+Tab upravují koncept
+626	Do bloku
+627	Neproporcionální
+628	Neutrální korektura
+629	Volitelná mapa řádků tohoto prostředku. Kliknutím nebo klávesami se šipkami přejdete na řádky zdroje, aniž změníte text.
+630	Výška papíru
+631	Šířka papíru
+632	Typografie
+633	Písmo pro čtení
+634	Okraje pro čtení
+635	Neproporcionální
+636	Čtenář si volí velikost, mezery a šířku textu, aniž by v knize změnil jediný bajt.
+637	1 Poznámka pod čarou se sází menším písmem než základní text.
+638	Druhý odstavec ukazuje mezeru mezi odstavci a to, jak se řádky lámou při zvolené šířce a zarovnání.
+639	Míra stránky
+640	Bezpatkové
+641	Sépie
+642	Patkové
+643	Nastavení čtení
+644	Měřítko čtení (%)
+645	Přizpůsobit papír šířce panelu
+646	Přizpůsobení zalamuje text v rámci panelu. Pevná šířka papíru umožňuje vodorovné posouvání. Kód a PDF si ponechávají vlastní rozložení.
+647	Resetovat papír a měřítko
+648	Styl čtení
+649	Bezpatkové
+650	Patkové
+651	Zobrazit vodítka odsazení
+652	Zobrazit přehled zdroje
+653	Zobrazit přehled zdroje (mapa řádků)
+654	Rozložení rozdělení
+655	Rozložení rozdělení · aktivní zdroj knihy
+656	Horní okraj
+657	Největší šířka textu (px)
+658	Použije v obou panelech Návrh stejné písmo, měřítko a šířku sloupce. Tečkované okraje označují obsah bez protějšku. Mezery zarovnávají nejbližší spolehlivou shodu. Styly knihy a PDF si ponechávají vlastní nastavení.
+659	Velikost písma (b.)
+660	Nastavení jednotné typografie
+661	Jednotky
+662	K odsazení používat mezery
+663	Pixely zobrazení
+664	Předvolba zobrazení: {0}
+665	Zalamovat řádky zdroje
+666	Měřítko
+667	Tento výběr musí zůstat v jednom prostředku XHTML.
+668	Kreslení je zapnuto: kreslete kdekoli na stránce v zobrazení Návrh. Chcete-li opět běžně vybírat text, zvolte nástroj znovu.
+669	Guma je zapnuta: v zobrazení Návrh klikněte na tah nebo přetáhněte přes několik tahů a celé je vymažte. Gumu vypnete tím, že ji zvolíte znovu.
+670	Kreslení je vypnuto; ukazatel vybírá text.
+671	Není tu žádný tah perem, který by šlo vymazat.
+672	Byl přidán jeden tah perem; kniha se nezměnila.
+673	Byl vymazán jeden tah perem.
+674	Zavřít druhé zobrazení
+675	Druhé zobrazení je zavřeno.
+676	Dokument {0} je zobrazen v druhém zobrazení téhož konceptu.
+677	Žádný dokument není rozdělen.
+678	Druhé zobrazení
+679	Kód
+680	Návrh
+681	Druhé zobrazení: {0}
+682	Druhé zobrazení: {0} {1}, tentýž koncept
+683	Vyberte otevřený dokument knihy, který chcete rozdělit.
+684	Načítá se náhled…
+685	Náhled: {0}
+686	Vybraná změna nalezena · jen aktivní panel
+687	Vybraná změna nalezena · Uzamčená skupina
+688	Koncepty revize zachovány; před vyhledáním použitých změn je použijte nebo zahoďte
+689	{0}: žádná viditelná textová kotva
+690	PDF: pro tuto změnu není určena kotva stránky
+691	{0}: výběr pokračuje za tímto rozsahem zdroje
+692	Kopírovat vybraný text
+693	Dokument byl změněn v jiném zobrazení; před úpravami otevřete tento odstavec znovu.
+694	{0} · Náhled zobrazuje poslední platné XHTML. Chcete-li pokračovat v úpravách v zobrazení Návrh, opravte chyby zdroje.
+695	Originál jen pro čtení · {0}. Vybraný text zkopírujete pomocí {1} nebo z místní nabídky. Obsah knihy zde nelze upravovat.
+696	Vybrat odstavec
+697	Aktivní dokument.
+698	{0} · {1}
+699	Zavřít {0}
+700	Zavřít dokument
+701	Zavřít dokument {1} ({0})
+702	Zavření dokumentu bylo zrušeno.
+703	Dokument se nepodařilo zavřít: {0}
+704	Zavřít ostatní
+705	Zavřeno: {0} · prostředek EPUB zachován
+706	Uvolnit
+707	Neplatný nepoužitý koncept. Před použitím, uložením nebo exportem opravte zdroj.
+708	Maximalizovat editor
+709	Přesunout kartu vlevo
+710	Přesunout kartu vpravo
+711	Dokument {0} přesunut na kartu {1} · koncepty zachovány
+712	Připnuto.
+713	Jen pro čtení. Text můžete vybírat a kopírovat.
+714	Zobrazit v Prostředcích
+715	Rozdělit dolů
+716	Rozdělit vpravo
+717	Dokument {0} je připnut na začátek karet
+718	Dokument {0} již není připnut
+719	Dokument se změnil, když byl otevřen dotaz na zavření. Zavření bylo zrušeno.
+720	Projekt nebyl úplně uložen. Dokument zůstává otevřený.
+721	Nepoužitý koncept. Příkaz Použít aktualizuje knihu; příkaz Uložit navíc uloží projekt.
+722	Odepnout kartu
+723	Počkejte na dokončení probíhající operace s dokumentem nebo souborem.
+724	Lze upravovat. Žádný nepoužitý koncept.
+725	Návrh zobrazuje poslední platné XHTML · neplatný Kód: {0}
+726	Neplatný koncept je zachován. V zobrazení Návrh jej nelze nahradit; opravte Kód nebo koncept výslovně zahoďte.
+727	Aktualizuje se náhled zobrazení Návrh…
+728	 · Pomocné HTML · mimo pořadí čtení
+729	 · Hranice kapitoly
+730	Zvolte dokument
+731	AKTUÁLNÍ EPUB
+732	Aktuální EPUB
+733	Není otevřen žádný dokument. Zvolte prostředek v panelu Kniha.
+734	Není načteno: {0}
+735	Otevřít {0}
+736	PŮVODNÍ EPUB
+737	PŮVODNÍ OCR
+738	originál
+739	Hranice prostředku, {0}: {1}
+740	revize
+741	 · Zdrojový dokument
+742	Aktivní zobrazení.
+743	 (aktivní)
+744	Zobrazí aktuální prostředek jako zdrojový kód.
+745	Zobrazí náhled knihy s podporovanou typografií a barvami. Úplné XHTML a CSS najdete v zobrazení Kód nebo Rozdělení. Skripty knihy se v zobrazení Návrh nespouštějí.
+746	 Nejprve vyberte prostředek HTML.
+747	Zobrazí propojený Kód a Návrh aktuálního souboru HTML.
+748	Zobrazení {0}{1}
+749	{0}{1} Změny zobrazení zachovávají koncepty.{2}
+750	{0}: zdroj HTML není k dispozici ({1})
+751	{0}: nejbližší odpovídající hranice textu
+752	{0}: neplatný koncept kódu zachován
+753	Hranice bloků zobrazíte po přepnutí na Návrh nebo Rozdělení.
+754	Zavřít kartu aktuálního dokumentu
+755	Předvolby zobrazení Kód a Rozdělení aktualizovány
+756	Zobrazení Kód: HTML XML CSS
+757	Porovnání čte celé knihy napříč soubory XHTML. Chcete-li zobrazit jen aktuální prostředek HTML, přepněte na Úpravy.
+758	Souvislé rozložení
+759	Aktuální soubor HTML
+760	Zobrazení Návrh · náhled XHTML
+761	Přímé formátování zobrazíte po přepnutí na Návrh nebo Rozdělení.
+762	Papír a měřítko dokumentu resetovány
+763	Předvolby zobrazení dokumentu aktualizovány · obsah EPUB beze změny
+764	Zobrazení celého EPUB
+765	Formátovací značky
+766	Formátovací značky skryty; obsah knihy se nezměnil.
+767	Formátovací značky zobrazeny; obsah knihy se nezměnil.
+768	Přesunout kartu aktuálního dokumentu vlevo
+769	Přesunout kartu aktuálního dokumentu vpravo
+770	Kartu lze přesouvat jen mezi nepřipnutými pozicemi.
+771	Další karta dokumentu
+772	Značky rozdílů OCR ukazují porovnání; přepněte na Porovnání.
+773	Značky rozdílů OCR zobrazíte po přepnutí na Návrh nebo Rozdělení.
+774	Chcete-li přepínat karty, otevřete další dokument.
+775	Skrýt konce stránek
+776	Konce stránek jako rovné čáry
+777	Konce stránek jako klikaté čáry
+778	Stránky
+779	Stránky jsou k dispozici v zobrazení Návrh nebo Rozdělení. Kód používá souvislé řádky zdroje.
+780	Připnout kartu
+781	Předchozí karta dokumentu
+782	Resetovat papír a měřítko dokumentu
+783	Nejprve vyberte zdroj knihy.
+784	Nejprve vyberte textový prostředek knihy.
+785	Vyberte zdroj EPUB, jehož editor nebo vzhled dokumentu chcete změnit. PDF má vlastní ovládání stránek.
+786	Nejprve vyberte dokument knihy HTML/XHTML.
+787	Nejprve vyberte zdroj knihy HTML/XHTML.
+788	Vyberte otevřený dokument knihy, který chcete zavřít.
+789	Vyberte otevřený dokument knihy, jehož pořadí chcete změnit.
+790	Zalamování řádků
+791	Zobrazení Rozdělení: Kód a Návrh
+792	Pravítko je k dispozici v zobrazení Návrh nebo Rozdělení.
+793	Zapnout nebo vypnout pravítko dokumentu
+794	U zdroje knihy použijte Návrh nebo Rozdělení.
+795	Prázdné znaky
+796	Prázdné znaky skryty; obsah knihy se nezměnil.
+797	Prázdné znaky zobrazeny; obsah knihy se nezměnil.
+798	Chybí data knihy pro náhled.
+799	──── {0} · Hranice kapitoly ────
+800	Dokument {0} je zobrazen ve vlastním okně.
+801	Dokument {0} je zpět v panelu dokumentů.
+802	Dokument {0} je zobrazen ve vlastním okně. Příkaz Ukotvit jej vrátí sem.
+803	Žádný dokument není ve vlastním okně.
+804	Ukotvit
+805	Přetažením na karty dokumentů vrátíte dokument do panelu
+806	Vyberte otevřený dokument knihy, který chcete uvolnit do okna.
+807	{0} · {1}{2} · umístění vybráno
+808	Tento prvek nemá v zobrazení Návrh viditelný blok. Jeho zdroj si prohlédněte v zobrazení Kód.
+809	Zapnout nebo vypnout společné posouvání Kódu a Návrhu
+810	Kód a Návrh se u tohoto zdroje posouvají společně
+811	Kód a Návrh se u tohoto zdroje posouvají nezávisle
+812	Chcete-li propojit posouvání Kódu a Návrhu, použijte u zdroje knihy zobrazení Rozdělení.
+813	Kód
+814	Návrh
+815	Není vybrán dokument
+816	Rozdělení
+817	Vyberte v zobrazení Kód nebo Návrh text, který chcete kopírovat nebo vyjmout.
+818	Chcete-li text vyjmout, otevřete odstavec k úpravám nebo použijte Kód.
+819	Vybraný text byl vyjmut do schránky.
+820	Vybraný text byl zkopírován do schránky.
+821	Schránka
+822	Obsah
+823	Domů
+824	Značka stránky
+825	Vložit jako prostý text
+826	Vložit jinak…
+827	Kopírovat formát
+828	Zmenšit odsazení
+829	Zvětšit odsazení
+830	Před…
+831	Za…
+832	Mezery odstavce
+833	Vlastnosti bloku
+834	Aktualizovat podle výběru
+835	Aktivní styl
+836	Galerie stylů
+837	Změnit
+838	Najít výskyty
+839	Definice
+840	Sloučit podobné
+841	Nahradit
+842	Odebrat nepoužité
+843	Použití stylů
+844	Optimalizace
+845	Knihovna
+846	Galerie motivů knihy
+847	Použít motiv
+848	Vlastnosti motivu
+849	Definice motivu
+850	Importovat motiv
+851	Exportovat motiv
+852	Vložit tabulku…
+853	Ze schránky
+854	Unicode…
+855	Symbol
+856	Vložit značku
+857	Číslovat dál
+858	Použít stránku PDF…
+859	Odkazy
+860	Akce se styly
+861	Přehled tříd
+862	Soubor {0} již v této knize existuje.
+863	Nový dokument musí mít příponu .xhtml.
+864	Aby bylo možné odkázat na kapitolu s bibliografií, musí NCX obsahovat navigační mapu.
+865	Obálkou musí být obrázek JPEG, PNG, GIF, WebP nebo SVG z této knihy.
+866	Zadejte název nového dokumentu.
+867	Zadejte název souboru bez složek; použijte písmena, číslice, spojovníky, podtržítka a tečky.
+868	Zadejte označení tištěné stránky.
+869	Zadejte popisek položky.
+870	Zvolte dokument nebo fragment, na který položka odkazuje.
+871	Ponechte příponu {0}, aby soubor zůstal stejného typu.
+872	Chcete-li soubory přidávat, přejmenovávat, odebírat nebo řadit, otevřete revizi EPUB.
+873	Chcete-li upravit metadata balíčku, otevřete revizi EPUB.
+874	Seznam stránek lze přidat jen do knihy, která má navigační dokument a nemá dosud vyznačené stránky.
+875	Stránku {0} nelze použít: {1}
+876	Stránka {0} je uvedena vícekrát.
+877	#{0} v dokumentu {1} není značka stránky.
+878	Na cíl {0} odkazuje více než jedna stránka.
+879	Konec oddílu patří mezi bloky nejvyšší úrovně v těle dokumentu nebo na začátek či konec takového bloku; obsah musí být na obou stranách.
+880	Chcete-li bloky přesunout do jiného dokumentu, umístěte kurzor do odstavce, nadpisu či jiného bloku nebo jich vyberte několik.
+881	Položka {0} ({1}): {2}
+882	Položka je o více než jednu úroveň hlouběji než položka před ní.
+883	Dokument {1} neobsahuje prvek s ID {0}.
+884	{0}: „{1}“ nemá ID, na které by šlo odkázat
+885	{0} není obsahový dokument.
+886	Dokument {0} není v pořadí čtení, takže se k němu čtenář při postupném čtení nedostane.
+887	Dokument {0} nelze v pořadí čtení posunout dál.
+888	Dokument {0} má zvukový doprovod (media overlay), který předčítá jeho obsah, proto obsah nelze přesunout do dokumentu bez něj.
+889	Dokument {0} nemá tělo, které by mohlo obsah pojmout.
+890	Dokument {0} není v pořadí čtení.
+891	Dokument {0} je v pořadí čtení první.
+892	Dokument {0} je v pořadí čtení poslední.
+893	Dokument {0} nepoužívá {1}, což obsah dokumentu {2} potřebuje, aby vypadal a fungoval stejně. Nejprve to do něj přidejte.
+894	V dokumentu {0} musí zůstat alespoň jeden blok. Chcete-li přesunout všechny, dokumenty slučte.
+895	Předpona {0} má v dokumentu {1} jiný význam, proto tam tento obsah nelze přesunout.
+896	Soubor {0} patří ke kontejneru EPUB a nelze jej přejmenovat ani odebrat.
+897	Na soubor {0} stále vedou odkazy, počet: {1}, například z dokumentu {2}. Nejprve je změňte nebo odeberte.
+898	Soubory knihy se změnily dříve, než byla operace použita. Zkuste to znovu.
+899	{0} je navigační dokument, který kniha EPUB 3 vyžaduje.
+900	Navigační dokument neobsahuje prvek nav typu toc se seznamem položek.

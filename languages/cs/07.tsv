@@ -1,0 +1,300 @@
+1801	Žádné odpovídající příkazy
+1802	Hledat příkaz, panel nebo styl…
+1803	Kategorie hledání
+1804	Hledat příkazy
+1805	Hledat všude
+1806	Enter otevře vybraný výsledek · pruh kategorií výsledky zúží · Esc zavře okno
+1807	Žádné odpovídající výsledky
+1808	Hledat v textu, příkazech, nadpisech, souborech a změnách…
+1809	Výsledky hledání
+1810	Hledání…
+1811	Této fyzické stránce odpovídá více značek původního souboru EPUB; jednoznačné místo ve zdroji nelze určit.
+1812	Zdroj {0}: {1}. {2}
+1813	Odk. {0}
+1814	Kanonické odkazy na tomto místě (nezávislé na zdrojových a tiskových stránkách): {0}
+1815	{0} · určuje se s. EPUB
+1816	Pozice v EPUB není dostupná · neplatný Kód
+1817	Pozice v EPUB není známa
+1818	Pozice popisuje poslední platný náhled Návrhu; koncept v Kódu je neplatný.
+1819	Vybraná fyzická stránka PDF: {0} z {1}; v ručním režimu může zůstat nezávislá.
+1820	Této fyzické stránce neodpovídá žádná značka původního souboru EPUB.
+1821	Na tomto místě není značka tištěné stránky EPUB.
+1822	Žádná pozice v knize.
+1823	Otevřete referenční PDF.
+1824	Tištěné označení v původním souboru EPUB: {0}; zdroj: {1}; značka: {2}
+1825	Zdroj originálu: {0}; podporovaný odstavec/blok: {1}.
+1826	¶{0}
+1827	Neznámý odstavec
+1828	S. EPUB nejednoznačná
+1829	PDF není načteno
+1830	S. EPUB nepřiřazena
+1831	Stránka PDF {0}/{1}
+1832	Fyzické pořadí v PDF: {0} z {1}. {2}
+1833	Pozici se nepodařilo vyhledat: {0}
+1834	Pozice není dostupná
+1835	neznámé
+1836	Tištěné označení v EPUB: {0}; značka: {1}.
+1837	Čtení {0}
+1838	Vyberte text nebo přejděte na podporovaný odstavec.
+1839	Koncept zdrojového kódu je neplatný. Pozice tištěných stránek se z jeho posledního platného náhledu neodhadují.
+1840	Dále v knize už není žádný odkaz na poznámku.
+1841	Dříve v knize není žádný odkaz na poznámku.
+1842	Odkaz na poznámku {0} z {1}
+1843	poznámka v knize chybí
+1844	Další poznámka
+1845	Předchozí poznámka
+1846	Zobrazit poznámky
+1847	Obsah knihy
+1848	Než přejdete na nadpis, opravte nebo zahoďte neplatný koncept zdrojového kódu. Osnova popisuje poslední platný náhled.
+1849	Tento nadpis se v aktuálním konceptu změnil nebo je nejednoznačný. Osnova knihy byla načtena znovu; vyberte aktuální nadpis ještě jednou.
+1850	Změna už není v seznamu Změny; hledejte znovu.
+1851	Tento výsledek už není dostupný; hledejte znovu.
+1852	Hledání se nezdařilo: {0}
+1853	Aktuální dokument · nejprve vyberte zdroj knihy v originálu nebo revizi. V PDF nelze hledat text.
+1854	Tato edice programu neobsahuje příkaz Najít.
+1855	Revize EPUB · {0}
+1856	{0}: {1}
+1857	Neplatný koncept zdrojového kódu; hledání ve vykresleném textu není dostupné.
+1858	Hledání ve vykresleném textu vyžaduje obsah HTML/XHTML.
+1859	Revize EPUB · nejprve otevřete revizi.
+1860	V tomto zobrazení není žádné nahrazení, které by šlo vrátit.
+1861	{0} · {1} · řádek {2}
+1862	načtené knihy
+1863	Aktivní validační profil tuto strukturu poznámky pod čarou nepovoluje.
+1864	Aktivní validační profil nepovoluje prvky, které položka rejstříku potřebuje.
+1865	Chcete-li vložit poznámku pod čarou, umístěte jeden kurzor do textu odstavce mimo existující odkaz.
+1866	Během přípravy poznámky pod čarou se změnila revize nebo její koncepty. Zkuste to znovu s aktuálním zdrojem.
+1867	Na tuto poznámku nevede žádný odkaz. Nejprve přidejte v Kódu platný odkaz na poznámku.
+1868	Vyberte platný odkaz na poznámku, text poznámky pod čarou nebo zpětný odkaz.
+1869	Odkaz na poznámku pod čarou musí vést na jedinečné ID v místním prostředku XHTML.
+1870	Zadejte označení odkazu, text poznámky pod čarou a označení zpětného odkazu.
+1871	Revize neobsahuje žádné číslované odkazy na poznámky, které by šlo přečíslovat.
+1872	Vyberte termín, který chcete zařadit do rejstříku.
+1873	V knize není označen žádný termín rejstříku.
+1874	K vykreslovači není připojeno žádné PDF.
+1875	Pro zobrazení PDF nelze vyhradit paměť obrázku.
+1876	Obrázek stránky PDF nelze dekódovat.
+1877	Zvolte značku tištěné stránky EPUB, aniž se kterýkoli dokument posune. Příkaz Nastavit/aktualizovat ji ukotví k aktuální fyzické stránce PDF.
+1878	Existující kalibrační kotvy PDF
+1879	Záložní posun
+1880	Zahrnout PDF do synchronizace
+1881	Není načteno žádné PDF.
+1882	Není vybrána zdrojová stránka
+1883	Volitelný náhled aktuální fyzické stránky PDF jen pro čtení. Rozbalte jej jako malou předlohu, nebo použijte třícestné porovnání s celým sloupcem zdroje.
+1884	Značka původního souboru EPUB pro kalibraci PDF
+1885	Zdroj PDF
+1886	Náhled zdroje PDF
+1887	Fyzická stránka PDF
+1888	Vyberte existující kotvu, kterou chcete upravit nebo odebrat. Výběr zachová pozice všech dokumentů.
+1889	Zadejte procenta naskenované stránky měřená od jejího levého horního rohu. Jde o ruční odkaz, nikoli o OCR ani důkaz shody textu.
+1890	Referenční oblast PDF
+1891	Referenční obdélník · stránka PDF {0}
+1892	Výška
+1893	{0} (%)
+1894	{0} procent obrázku PDF
+1895	Šířka
+1896	X
+1897	Y
+1898	Nastavit referenční obdélník
+1899	Použijte neprázdný obdélník, který leží celý uvnitř stránky.
+1900	Vymazat referenční obdélník
+1901	Souvislé zobrazení PDF
+1902	Přizpůsobit stránku PDF
+1903	Další stránka PDF
+1904	Není načteno žádné PDF
+1905	Chcete-li porovnat všechny tři zdroje, otevřete původní naskenované PDF.
+1906	Stránka PDF
+1907	Stránky PDF jsou zobrazeny v jednom souvislém sloupci.
+1908	Noční barvy (jen zobrazení)
+1909	/ {0}
+1910	Stránku PDF {0} se nepodařilo vykreslit. Zkuste to znovu příkazem Vykreslit tuto stránku PDF znovu.\n{1}
+1911	PDF se zobrazuje po jednotlivých stránkách.
+1912	Předchozí stránka PDF
+1913	Vykresluje se stránka PDF {0}…
+1914	Zkusit stránku znovu
+1915	Nastavit referenční obdélník…
+1916	Zvětšit PDF
+1917	Zmenšit PDF
+1918	Vymazat ověření podle PDF
+1919	Odebere ruční ověření podle stránky PDF {0}.
+1920	Výslovně zaznamená, že jste tuto použitou změnu ručně porovnali s viditelnou stránkou skenu. Revize se tím nepřijímá.
+1921	Přizpůsobit stránku
+1922	Ruční referenční obdélník PDF nastaven · ověření nebylo zaznamenáno
+1923	Ruční ověření podle PDF zaznamenáno pro změnu {0} · fyzická stránka PDF {1}
+1924	Žádná referenční oblast se souřadnicemi.
+1925	Nejprve otevřete PDF.
+1926	Noční barvy PDF · jen zobrazení · původní PDF beze změny
+1927	Původní barvy PDF obnoveny · původní PDF beze změny
+1928	Ověření podle PDF vymazáno
+1929	 {0}.
+1930	Není načteno žádné PDF. Otevřete zdrojový sken jako předlohu jen pro čtení.
+1931	Náhled PDF jen pro čtení · fyzická stránka {0} z {1}. {2}.
+1932	Žádný referenční obdélník.
+1933	Ruční referenční obdélník; ověření nebylo zaznamenáno.
+1934	{0} · stránka PDF {1} z {2} · {3}
+1935	Náhled PDF není dostupný.
+1936	Noční barvy (jen zobrazení; chcete-li vidět původní barvy skenu, vypněte je)
+1937	Původní barvy skenu
+1938	 Čárkovaný obdélník označuje místo, kde bylo zobrazené označení přečteno.
+1939	Ruční referenční obdélník. Žádnou změnu neoznačuje za ověřenou.
+1940	Textovou vrstvu PDF se nepodařilo přečíst; sken se synchronizuje jen podle kalibrovaných značek stránek.
+1941	Stránka PDF {0} jen pro čtení.
+1942	PDF se změnilo nebo je obdélník neplatný. Vyberte referenční oblast znovu.
+1943	Ověřit vybranou změnu podle PDF
+1944	Výslovné kotvy: {0}. Vyberte řádek, který chcete upravit nebo odebrat.
+1945	Záložní posun pro číselná označení EPUB
+1946	Chybějící nebo nejednoznačná značka originálu · {0}
+1947	Žádné výslovné kotvy. Číselná označení používají záložní posun.
+1948	U tohoto místa nebo změny není značka zdrojové stránky. Zvolte značku původního souboru EPUB.
+1949	Vykreslení PDF se nezdařilo: {0}
+1950	Podle aktuálního místa v originálu / vybrané změny
+1951	S. EPUB {0} → PDF {1} · {2}{3}
+1952	 · nejednoznačná značka
+1953	 · chybějící značka
+1954	 · mimo PDF
+1955	Odebere tuto výslovnou kalibraci; může se použít záložní přiřazení.
+1956	Odebere všechny výslovné kalibrace; záložní číselný posun zůstane.
+1957	Spojí vybranou značku EPUB s aktuální fyzickou stránkou PDF.
+1958	Podle s. EPUB {0} · {1} → PDF {2}.
+1959	Přímo kalibrovaná kotva.
+1960	→ nutná kalibrace
+1961	Číselný rozdíl označení od kalibrované kotvy.
+1962	Číselné označení EPUB + záložní posun {0:+0;-0;0}.
+1963	Pokračování podle pořadí značek od kalibrované kotvy; tištěná označení nejsou číselná.
+1964	 · mimo načtené PDF
+1965	→ Fyzická stránka PDF {0}
+1966	Žádné jednoznačné platné přiřazení.
+1967	S. EPUB {0} · {1}
+1968	Chybějící značka · {0}
+1969	Fyzická stránka PDF pro kalibraci
+1970	PDF překračuje limit {0} MiB.
+1971	PDF nemá žádné čitelné stránky.
+1972	Otevřít PDF
+1973	PDF nahrazeno · kalibrace pro nový sken resetována
+1974	Naskenované PDF bylo z projektu odebráno; změnu zachováte uložením.
+1975	Odebrat kotvu
+1976	Sken, jeho kalibrace stránek, obdélníky a ověření se z projektu odeberou a porovnání se vrátí ke dvěma knihám. Obě knihy i soubor PDF na disku zůstanou beze změny.
+1977	Resetovat kotvy
+1978	Nastavit/aktualizovat kotvu
+1979	Ověřit vybranou změnu
+1980	Než nahradíte zdrojové PDF, počkejte na dokončení zápisu souboru.
+1981	Než zaznamenáte ověření podle PDF, použijte nebo zahoďte koncepty revize.
+1982	Kalibrovat kotvu stránky PDF
+1983	Vymazat referenční obdélník PDF
+1984	Přizpůsobit šířku PDF
+1985	Žádné výslovné kotvy k resetování.
+1986	Nejprve otevřete původní PDF.
+1987	Odebrat kotvu stránky PDF
+1988	Vykreslit tuto stránku PDF znovu
+1989	Resetovat kotvy stránek PDF
+1990	Nejprve vyberte použitou změnu.
+1991	Nejprve vyberte značku stránky originálu nebo změnu se známou zdrojovou stránkou.
+1992	Nejprve vyberte jednoznačnou značku stránky originálu.
+1993	Nastavit referenční obdélník PDF
+1994	Nejprve zobrazte původní PDF v třícestném porovnání.
+1995	Zobrazte fyzickou stránku PDF určenou pro vybranou změnu, nebo nejprve kalibrujte kotvu její stránky.
+1996	Chcete-li nastavit nebo vymazat referenční obdélník, přepněte PDF na zobrazení jedné stránky.
+1997	Tato značka nemá výslovnou kotvu.
+1998	Přepnout ruční ověření vybrané změny podle PDF
+1999	Přepnout noční barvy PDF (jen zobrazení)
+2000	Počkejte, až se vybraná stránka PDF úspěšně vykreslí.
+2001	Odebrat naskenované PDF
+2002	Přesun ve fázi „{0}“ byl v dokumentu {1} odmítnut; zkontrolujte její selektory a pozici.
+2003	Nejvyšší počet fází v plánu automatizace: {0}.
+2004	Fáze „{0}“ je omezena na „{1}“, což není dokument s obsahem knihy.
+2005	Pro plán automatizace zvolte soubor .bpautomation.
+2006	Pro pravidla zvolte soubor .bprules.
+2007	Změna stylu {0} navazuje na změnu {1}, která není přijata.
+2008	Pravidlo „{0}“ nemá žádnou operaci se styly.
+2009	Pravidlo „{0}“ nemá selektor.
+2010	Pravidlo „{0}“ má pro „{1}“ operaci, kterou nelze spustit: název vlastnosti není platný, nebo je hodnota prázdná, neuzavřená, vzdálená či spustitelná.
+2011	Pravidlo „{0}“ má selektor, který nelze přečíst: {1}
+2012	Pravidlo „{0}“ vybírá pseudoprvek, který nemá atribut style, jejž by šlo změnit.
+2013	Dokument není správně utvořené XHTML, proto jej heuristika nečetla a zůstává, jak je zapsán.
+2014	Značka {0} je krátká a může být i běžným textem.
+2015	Hvězdičky označují také poznámky a ozdoby.
+2016	Značka stojí mezi dvěma odstavci textu.
+2017	Prázdné odstavce oddělují {0:P0} sousedních odstavců v tomto dokumentu.
+2018	Za blokem následuje běžný text.
+2019	Blok je vysázen velkými písmeny.
+2020	{0} je předpona, která si obvykle ponechává spojovník.
+2021	Prázdný odstavec začíná nebo končí svůj oddíl.
+2022	Žádný nadpis tohoto druhu zatím není označen, proto je úroveň {0}.
+2023	Další blok začíná číslicí ({0}), která může uvozovat i seznam nebo novou větu.
+2024	Odstavec neobsahuje žádný text ani jiný obsah.
+2025	Blok pojmenovává nadpis: {0}.
+2026	Nadpisy tohoto druhu už v knize používají úroveň {0}.
+2027	Blok obsahuje jen číslo kapitoly ({0}).
+2028	Tvar se spojovníkem {0} se vyskytuje i jinde v knize (výskyty: {1}).
+2029	Tvar se spojovníkem {0} se jinde v knize nevyskytuje.
+2030	Odstavec obsahuje zalomení řádků a může jít o verše zarovnané mezerami.
+2031	Blok je oddělen od textu před sebou.
+2032	Slova {0} stojí mezi dvěma značkami kurzívy zapsanými prostým textem.
+2033	Spojené slovo {0} se vyskytuje i jinde v knize (výskyty: {1}).
+2034	Spojené slovo {0} se jinde v knize nevyskytuje.
+2035	Řádek končí spojovníkem ve tvaru {0}.
+2036	První blok dosahuje {0:P0} mediánu délky bloků; faktor spojování řádků je {1:P0}.
+2037	Další blok pokračuje ve větě ({0}).
+2038	Samotné arabské číslo může být i číslem stránky, které v textu ponechalo OCR.
+2039	Značka nestojí mezi dvěma odstavci textu.
+2040	Blok následuje po textu, jehož věta ještě není uzavřena.
+2041	První blok končí, aniž uzavírá svou větu ({0}).
+2042	Prázdný odstavec stojí vedle dalšího prázdného odstavce.
+2043	Takové odsazení o {0} má v dokumentu více odstavců, počet: {1}.
+2044	Takto označených výrazů pomocí {0} je v knize více, počet: {1}.
+2045	Odstavec obsahuje jen značku předělu scény {0}.
+2046	První blok dosahuje jen {0:P0} mediánu délky bloků, tedy méně než faktor spojování řádků {1:P0}.
+2047	O {0} je odsazen jen tento odstavec, může tedy jít o záměrné zarovnání.
+2048	Pomocí {0} je označen jen tento výraz, může tedy jít o skutečný znak.
+2049	Nadřazený nadpis je v jiném dokumentu, který může mít vlastní číslování.
+2050	Nadpis úrovně {0} spadá pod nadpis úrovně {1} a jednu úroveň přeskakuje.
+2051	Jeden prázdný odstavec mezi textem může označovat předěl scény.
+2052	Prázdný odstavec má vlastní formátování ({0}) a může být záměrnou mezerou.
+2053	Odstavec začíná znaky mezery (počet: {0}) o celkové šířce {1}.
+2054	Bloků je příliš málo na porovnání délky řádků.
+2055	První blok končí dvojtečkou, která může uvozovat i nový blok.
+2056	Vysázet {0} kurzívou bez značek
+2057	Spojit odstavce rozdělené při OCR: {0}
+2058	Spojit rozdělené slovo {0}
+2059	Ponechat spojovník ve tvaru {0} a spojit rozdělení
+2060	Označit {0} jako nadpis úrovně {1}
+2061	Přijaté navržené změny heuristiky se překrývají. Spusťte heuristiku znovu.
+2062	Odebrat prázdný odstavec
+2063	Změnit {0} na nadpis úrovně {1}
+2064	Nahradit odsazení mezerami odsazením CSS {0}
+2065	Nahradit předěl scény {0}
+2066	Nejvyšší počet znaků v náhradě předělu scény: {0}. Řídicí znaky nejsou povoleny.
+2067	Přesun nelze zapsat: některý dokument jej odmítá, nebo by se nic nepřesunulo.
+2068	Změna {0} by odstranila „{1}“, kam vede odkaz v dokumentu {2}. Nejprve změňte odkaz, nebo tuto změnu vynechte.
+2069	Změna {0} mění prvek, který nejprve mění změna {1}; přijměte i změnu {1}.
+2070	Pravidlo „{0}“ nemá operaci, kterou by mohlo spustit. Zapište název prvku nebo „rename to NAME“, „wrap in NAME“, „unwrap“, „remove“, „set NAME=VALUE“ či „unset NAME“; skripty, obsluhy událostí, vložený obsah a vzdálené odkazy se odmítají.
+2071	Po přijatých změnách by dokument {0} nebyl správně utvořený: {1}
+2072	Navigační prostředek {0} nelze přečíst. Než použijete pravidla HTML, opravte jej.
+2073	Transformace prvků nemohou měnit navigační dokument {0}.
+2074	Dokument {0} se nepodařilo připravit: {1}
+2075	Soubor plánu automatizace nelze přečíst.
+2076	Plán automatizace je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.
+2077	Soubor neobsahuje transformační pravidla BookProof.
+2078	Soubor transformačních pravidel překračuje povolený počet znaků: {0}.
+2079	Pravidla je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.
+2080	Změna {0} čte text, který zapisuje změna {1}. Přijměte i změnu {1}, nebo změnu {0} vynechte.
+2081	Každý dokument potřebuje vlastní cestu.
+2082	Každé transformační pravidlo potřebuje vlastní id z písmen, číslic, spojovníků nebo podtržítek; nejvyšší počet znaků: {0}.
+2083	Žádné pravidlo nemá id {0}
+2084	Regulární výraz pravidla „{0}“ není platný poblízku znaku {1}.
+2085	Pravidlo „{0}“ platí jen pro uvedené prostředky, žádné však neuvádí.
+2086	Transformační pravidlo potřebuje název; nejvyšší počet znaků: {0}.
+2087	Pravidlo „{0}“ nemá text, který by se měl hledat.
+2088	Náhrada pravidla „{0}“ obsahuje znak, který text XHTML nemůže obsahovat.
+2089	Pravidlo „{0}“ uvádí {1}, což není dokument XHTML s obsahem, který by mohlo měnit.
+2090	Pravidlo „{0}“ musí platit buď pro všechny dokumenty s obsahem, nebo uvádět různé cesty prostředků.
+2091	Pravidlo „{0}“ by v dokumentu {1} rozdělilo znak Unicode. Upravte vzor tak, aby odpovídal celým znakům.
+2092	Vzor i náhrada pravidla „{0}“ mohou mít jen omezenou délku; nejvyšší počet znaků: {1}.
+2093	Pravidlo „{0}“ běželo v dokumentu {1} příliš dlouho a bylo zastaveno. Zjednodušte jeho regulární výraz.
+2094	Pravidlo „{0}“ překročilo povolený počet shod: {1}. Zužte jeho vzor nebo rozsah.
+2095	Náhrada pravidla „{0}“ používá „{1}“, což nelze doplnit. Pro skupinu vzoru použijte $1 nebo ${{name}}, pro celou shodu $0 a pro znak dolaru $$.
+2096	Soubor plánu automatizace má verzi {0}, kterou tato aplikace nečte.
+2097	Tato verze BookProof nepodporuje transformační pravidla typu „{0}“.
+2098	Soubory transformačních pravidel verze {0} nejsou podporovány.
+2099	„{0}“ není správně utvořené XHTML a nebylo prohledáno. Řádek {1}, sloupec {2}: {3}
+2100	Výraz XPath „{0}“ byl v dokumentu „{1}“ zastaven: v jednom dokumentu běžel déle než {2} ms. Než jej výstup použije, zužte jej.

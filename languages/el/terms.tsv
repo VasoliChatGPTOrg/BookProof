@@ -1,0 +1,287 @@
+Original	Πρωτότυπο
+Revision	Αναθεώρηση
+Draft	Προσχέδιο
+Comparison	Σύγκριση
+Changes	Αλλαγές
+Correction	Διόρθωση
+Reviewed	Εξετασμένη
+Synchronization	Συγχρονισμός
+Code	Κώδικας
+Design	Σχεδίαση
+Split	Διαίρεση
+Workspace	Χώρος εργασίας
+Panels	Πλαίσια
+Inspector	Επιθεωρητής
+Recovery versions	Εκδόσεις ανάκτησης
+Annotations	Σχολιασμοί
+Highlight	Επισήμανση
+Bookmarks	Σελιδοδείκτες
+Ink	Μελάνι
+OCR	OCR
+Scan	Σάρωση
+Source coordinates	Συντεταγμένες πηγής
+Rules	Κανόνες
+Dry run	Δοκιμαστική εκτέλεση
+Accept	Αποδοχή
+Reject	Απόρριψη
+Soft hyphen	Προαιρετικό ενωτικό
+Contents	Περιεχόμενα
+Index	Ευρετήριο
+Manifest	Δηλωτικό
+Reading order (spine)	Σειρά ανάγνωσης (spine)
+Page list	Λίστα σελίδων
+Page marker	Σήμανση σελίδας
+Page break	Αλλαγή σελίδας
+Metadata	Μεταδεδομένα
+Resources	Πόροι
+Anchor	Άγκυρα
+Footnote	Υποσημείωση
+Endnote	Σημείωση τέλους
+Caption	Λεζάντα
+Heading	Επικεφαλίδα
+Styles	Στυλ
+Theme	Θέμα
+Proofing	Γλωσσικός έλεγχος
+Spelling	Ορθογραφία
+Grammar	Γραμματική
+Dictionary	Λεξικό
+Suggestion	Υπόδειξη
+Validation	Επικύρωση
+Findings	Ευρήματα
+Problems	Προβλήματα
+Citations	Παραπομπές
+Bibliography	Βιβλιογραφία
+References	Αναφορές
+Locator	Θέση στην πηγή
+Citation style	Στυλ παραπομπών
+edition	έκδοση
+Print profile	Προφίλ εκτύπωσης
+Preflight	Προέλεγχος
+Imposition	Μοντάζ σελίδων
+Signature 16	Δεκαεξασέλιδο
+Bleed	Ξεχείλισμα
+Crop marks	Σημάδια κοπής
+Gutter	Περιθώριο βιβλιοδεσίας
+Creep per sheet	Μετατόπιση ανά φύλλο
+Running header	Τρέχουσα κεφαλίδα
+Duplex	Διπλή όψη
+Booklet	Φυλλάδιο
+Hyphenation	Συλλαβισμός
+Minimum widow lines	Ελάχ. γραμμές στην αρχή σελίδας
+Minimum orphan lines	Ελάχ. γραμμές στο τέλος σελίδας
+PDF outline / bookmarks	Διάρθρωση / σελιδοδείκτες PDF
+Transliteration	Μεταγραμματισμός
+Accessibility	Προσβασιμότητα
+Image without alternative text	Εικόνα χωρίς εναλλακτικό κείμενο
+Text with too little contrast	Κείμενο με ανεπαρκή αντίθεση
+Language	Γλώσσα
+Open	Άνοιγμα
+Save	Αποθήκευση
+Save as	Αποθήκευση ως
+Close	Κλείσιμο
+Cancel	Ακύρωση
+Apply	Εφαρμογή
+OK	OK
+Yes	Ναι
+No	Όχι
+Insert	Εισαγωγή
+Delete	Διαγραφή
+Remove	Αφαίρεση
+Replace	Αντικατάσταση
+Edit	Επεξεργασία
+Add	Προσθήκη
+Undo	Αναίρεση
+Redo	Επανάληψη
+Copy	Αντιγραφή
+Cut	Αποκοπή
+Paste	Επικόλληση
+Find	Εύρεση
+Search	Αναζήτηση
+Filter	Φίλτρο
+Select	Επιλογή
+Choose	Επιλογή
+Show	Εμφάνιση
+Hide	Απόκρυψη
+Move up	Μετακίνηση πάνω
+Move down	Μετακίνηση κάτω
+Rename	Μετονομασία
+Discard	Απόρριψη
+Restore	Επαναφορά
+Reset	Επαναφορά
+Refresh	Ανανέωση
+Update	Ενημέρωση
+Import	Εισαγωγή
+Export	Εξαγωγή
+Preview	Προεπισκόπηση
+Print	Εκτύπωση
+Publish	Δημοσίευση
+Run	Εκτέλεση
+Stop	Διακοπή
+Continue	Συνέχεια
+Retry	Νέα προσπάθεια
+Browse	Περιήγηση
+New	Νέο
+Duplicate	Διπλότυπο
+Merge	Συγχώνευση
+Undock	Απόσπαση
+Zoom	Ζουμ
+Settings	Ρυθμίσεις
+Preferences	Προτιμήσεις
+Options	Επιλογές
+Default	Προεπιλογή
+Custom	Προσαρμοσμένο
+Automatic	Αυτόματο
+None	Κανένα
+All	Όλα
+Current	Τρέχον
+Previous	Προηγούμενο
+Next	Επόμενο
+First	Πρώτο
+Last	Τελευταίο
+File	Αρχείο
+Folder	Φάκελος
+Path	Διαδρομή
+Document	Έγγραφο
+Book	Βιβλίο
+Project	Έργο
+Edition	Έκδοση
+Chapter	Κεφάλαιο
+Section	Ενότητα
+Page	Σελίδα
+Paragraph	Παράγραφος
+Sentence	Πρόταση
+Word	Λέξη
+Character	Χαρακτήρας
+Line	Γραμμή
+Column	Στήλη
+Row	Γραμμή
+Cell	Κελί
+Table	Πίνακας
+List	Λίστα
+Image	Εικόνα
+Cover	Εξώφυλλο
+Link	Σύνδεσμος
+Target	Προορισμός
+Label	Ετικέτα
+Note	Σημείωση
+Marker	Σήμανση
+Selection	Επιλογή
+Caret	Δρομέας
+Range	Εύρος
+Block	Μπλοκ
+Element	Στοιχείο
+Attribute	Χαρακτηριστικό
+Property	Ιδιότητα
+Value	Τιμή
+Class	Κλάση
+Tag	Ετικέτα
+Selector	Επιλογέας
+Style sheet	Φύλλο στυλ
+Source	Πηγή
+Text	Κείμενο
+Font	Γραμματοσειρά
+Size	Μέγεθος
+Spacing	Απόσταση
+Margin	Περιθώριο
+Indent	Εσοχή
+Alignment	Στοίχιση
+Colour	Χρώμα
+Border	Περίγραμμα
+Layout	Διάταξη
+Panel	Πλαίσιο
+Tab	Καρτέλα
+Window	Παράθυρο
+Dialog	Παράθυρο διαλόγου
+Ribbon	Κορδέλα
+Toolbar	Γραμμή εργαλείων
+Status bar	Γραμμή κατάστασης
+Button	Κουμπί
+Field	Πεδίο
+Shortcut	Συντόμευση
+Command	Εντολή
+View	Προβολή
+Theme	Θέμα
+Light	Ανοιχτό
+Dark	Σκούρο
+High contrast	Υψηλή αντίθεση
+Error	Σφάλμα
+Warning	Προειδοποίηση
+Message	Μήνυμα
+Valid	Έγκυρο
+Invalid	Μη έγκυρο
+Unsaved	Μη αποθηκευμένο
+Saved	Αποθηκευμένο
+Applied	Εφαρμοσμένο
+Pending	Σε εκκρεμότητα
+Missing	Λείπει
+Empty	Κενό
+Unknown	Άγνωστο
+Available	Διαθέσιμο
+Unavailable	Μη διαθέσιμο
+Read only	Μόνο για ανάγνωση
+Printer	Εκτυπωτής
+Paper	Χαρτί
+Sheet	Φύλλο
+Header	Κεφαλίδα
+Footer	Υποσέλιδο
+Outline	Διάρθρωση
+Profile	Προφίλ
+Reader	Αναγνώστης
+Editor	Επεξεργαστής
+Author	Συγγραφέας
+Title	Τίτλος
+Publisher	Εκδότης
+Year	Έτος
+Language	Γλώσσα
+Library	Βιβλιοθήκη
+Collection	Συλλογή
+Record	Εγγραφή
+Item	Στοιχείο
+Identifier	Αναγνωριστικό
+API key	Κλειδί API
+Account	Λογαριασμός
+Password	Κωδικός πρόσβασης
+Rule	Κανόνας
+Pattern	Μοτίβο
+Regular expression	Κανονική έκφραση
+Match	Αντιστοιχία
+Replacement	Αντικατάσταση
+History	Ιστορικό
+Version	Έκδοση
+Backup	Αντίγραφο ασφαλείας
+Report	Έκθεση
+Result	Αποτέλεσμα
+Quotation marks	Εισαγωγικά
+Dash	Παύλα
+Superscript	Εκθέτης
+Subscript	Δείκτης
+Bold	Έντονα
+Italic	Πλάγια
+Underline	Υπογράμμιση
+! commands	Commands, buttons and captions are nouns: Αποθήκευση, Άνοιγμα αρχείου, Διαγραφή στυλ. Never an imperative on a button.
+! address	Sentences address the reader in the polite plural: Επιλέξτε, Ανοίξτε, το βιβλίο σας. Results in the passive or with a noun: Αποθηκεύτηκε, Δεν ήταν δυνατή η αποθήκευση.
+! quotation marks	«…» without inner spaces; inside them “…”. Straight '…' around an argument in English also becomes «…».
+! semicolon	The English semicolon becomes the ano teleia (·, U+00B7, no space before, one after) or a full stop. The sign ; is only the question mark.
+! ellipsis	One character … directly after the word.
+! capitals	Titles and captions: only the first letter is a capital. The two sides are written Πρωτότυπο and Αναθεώρηση, the views Κώδικας, Σχεδίαση, Διαίρεση, with a capital also inside a sentence; so are commands that are named (η Αναίρεση, η Εφαρμογή).
+! number and noun	Noun first, then the number: Αλλαγές: {0}. Σελίδες: {0}. Not {0} αλλαγές.
+! foreign words	EPUB, PDF, HTML, CSS, ID, OCR stay in Latin letters without endings and take a neuter article: το EPUB, τα EPUB, του PDF, το ID, τα ID. Exception: η OCR.
+! clipboard	Clipboard is Πρόχειρο, therefore Draft is never πρόχειρο but προσχέδιο.
+! Source	HTML text of a document: πηγαίος κώδικας (short: πηγή). Compared or cited work: πηγή. Source file: αρχείο προέλευσης.
+! Editor	The editing surface is επεξεργαστής; the person who edits a book is επιμελητής.
+! Review (verb, noun)	Εξέταση, εξετάστε. Check is έλεγχος, validate is επικύρωση.
+! committed	Already applied to the Revision: εφαρμοσμένος (εφαρμοσμένη Αναθεώρηση, εφαρμοσμένο περιεχόμενο).
+! stale	παρωχημένος
+! spine	In sentences: σειρά ανάγνωσης.
+! table of contents	πίνακας περιεχομένων
+! plan, stage	Automation: πλάνο, στάδιο
+! book design	The look of a book: σχέδιο βιβλίου (theme: θέμα). The view Design: Σχεδίαση.
+! inline	ενσωματωμένος (inline style: ενσωματωμένο στυλ); inline element: στοιχείο εντός γραμμής
+! direct formatting	άμεση μορφοποίηση; named style: επώνυμο στυλ
+! nonbreaking space	αδιάσπαστο διάστημα; whitespace: κενά διαστήματα
+! reference	In the bibliography, or a link to an ID or a file: αναφορά. A citation in the text: παραπομπή. Report is έκθεση, never αναφορά.
+! pane	πλαίσιο; tab: καρτέλα; dock again: επανένταξη; float, undock: απόσπαση
+! rendered text	εμφανιζόμενο κείμενο; raw source: ακατέργαστη πηγή
+! EPUB reader	The program or device: εφαρμογή ανάγνωσης. The person: αναγνώστης.
+! severity	σοβαρότητα; category: κατηγορία; finding: εύρημα
+! audit	έλεγχος; snapshot: στιγμιότυπο; transaction: ενέργεια

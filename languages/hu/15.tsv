@@ -1,0 +1,300 @@
+4201	Az aktív validálási profil nem engedélyezi a horgonyelemeket és a href attribútumokat.
+4202	Az aktív validálási profil nem engedélyezi a parancs által kért táblázatelemeket vagy attribútumokat.
+4203	Az aktív validálási profil nem engedélyezi ezt a feliratelemet.
+4204	Ennek az ábrának vagy táblázatnak több felirata van. A felirat szerkesztése előtt javítsa ki az XHTML-kódját.
+4205	Válasszon képerőforrást ebből a betöltött könyvből.
+4206	A vágólapon nincs táblázat vagy tabulátorral tagolt szöveg.
+4207	A másolt táblázat egyesített cellákat tartalmaz; olyan táblázatot másoljon, amelyben nincsenek több sorra vagy oszlopra kiterjedő cellák.
+4208	Oldaljelölő metaadatainak szerkesztése
+4209	A kép méretei csak pozitív egész képpontszámok lehetnek; automatikus méretezéshez hagyja üresen őket.
+4210	Az importált kép nem haladhatja meg a 64 MiB-os erőforráskorlátot.
+4211	Válasszon PNG-, JPEG-, GIF- vagy WebP-képet.
+4212	Vigye a kurzort egy szövegtörzsbeli bekezdésbe vagy címsorba. Az új táblázat e blokk után kerül be.
+4213	Szerkesztéshez jelöljön ki egy meglévő linket, vagy jelöljön ki link nélküli szövegközi tartalmat. Az egymásba ágyazott és az átfedő linkek nem támogatottak.
+4214	Vigyen egyetlen kurzort a szövegtörzsbe, vagy jelöljön ki egy meglévő oldaljelölőt.
+4215	A Revízió vagy a piszkozatai megváltoztak az oldaljelölő előkészítése közben. Próbálja újra az aktuális forrással.
+4216	A jelölő azonosítójának egyedinek kell lennie az XHTML-dokumentumában.
+4217	Adjon meg érvényes, szóköz nélküli XML-nevet a jelölő azonosítójának.
+4218	Adja meg a nyomtatott oldal címkéjét.
+4219	Az aktív validálási profil nem engedélyezi az oldaljelölő ilyen szerkesztését.
+4220	Jelöljön ki egy ábrát vagy táblázatot a feliratának szerkesztéséhez.
+4221	Jelölje ki a linkké alakítandó szöveget, vagy vigye a kurzort egy meglévő linkbe.
+4222	A felosztáshoz vigye a kurzort egy több sorra vagy oszlopra kiterjedő cellába.
+4223	Előbb vigye a kurzort egy táblázatcellába.
+4224	Az egyesítéshez jelöljön ki szöveget egy táblázat két vagy több celláján át.
+4225	Pozitív táblázatméreteket válasszon a támogatott sor-, oszlop- és cellakorlátokon belül, kijelölés nélküli beszúrási kurzorral.
+4226	A kijelölt cellák fejléctípusa, hatóköre vagy fejléc-hivatkozásai eltérnek; a táblázat nem változott.
+4227	Az egyesítéshez egyetlen sorcsoporton belüli, teljes cellákból álló téglalap szükséges; a táblázat nem változott.
+4228	A táblázatban legalább egy sornak és egy oszlopnak meg kell maradnia.
+4229	A táblázat sorainak, oszlopainak vagy cellakiterjedéseinek szerkezete nem támogatott vagy hiányos. A táblázatparancsok használata előtt szerkessze a Kód nézetben.
+4230	A könyvben nincs felirattal ellátott ábra.
+4231	Forráskép frissítése
+4232	Forráslink frissítése
+4233	A forrás, a kijelölés, a cél piszkozatai vagy a profil megváltozott. Nyissa meg újra a linkszerkesztőt az aktuális tartalomhoz.
+4234	A link frissítve az aktív piszkozatban. A Visszavonás visszaállítja a korábbi jelölést.
+4235	A forrás, a kijelölés, az erőforrások vagy a validálási profil megváltozott. Nyissa meg újra a képszerkesztőt az aktuális tartalomhoz.
+4236	A kép és a manifest egyetlen tranzakcióban frissült. A Visszavonás visszaállítja a forrás előző ellenőrzőpontját.
+4237	A képattribútumok frissítve az aktív piszkozatban. A Visszavonás visszaállítja a korábbi jelölést.
+4238	A táblázat frissítve az aktív piszkozatban. A Visszavonás visszaállítja a korábbi tartalmát és szerkezetét.
+4239	A forrás, a kijelölés vagy a validálási profil megváltozott. Nyissa meg újra a táblázatszerkesztőt az aktuális tartalomhoz.
+4240	A kép igazítása alkalmazva.
+4241	Kereszthivatkozás hozzáadva a piszkozathoz, célja: {0}.
+4242	A felirat alkalmazva.
+4243	A könyvben nincs felirattal ellátott ábra, ezért nincs mit felsorolni.
+4244	{0} feliratos ábra kerül a listába olvasási sorrendben.
+4245	{0} feliratos ábra kerül a listába olvasási sorrendben. Egyedi azonosító nélküli, ezért link nélkül felsorolt ábrák: {1}.
+4246	{0}. {1}  ({2})
+4247	{0} ábra jegyzéke létrehozva.
+4248	Az oldaljelölő környezete megváltozott, amíg a szerkesztő nyitva volt. Az újabb szerkesztései megmaradtak.
+4249	Az oldaljelölő frissítve; a szöveg és a szóközök megmaradtak.
+4250	A forrás vagy a kurzor megváltozott a horgony elnevezése közben; semmi sem lett beszúrva.
+4251	Horgony beszúrva a piszkozatba: {0}; mostantól linkek mutathatnak rá.
+4252	A lábjegyzet-hivatkozás eltávolítva.
+4253	Lábjegyzetek újraszámozva {0} dokumentumban.
+4254	Lábjegyzet eltávolítása
+4255	Törli a kijelölt táblázatot a soraival és a feliratával együtt?
+4256	A listaszerkezet frissítve a közös piszkozatban. A művelet visszavonható; a véglegesítéshez alkalmazza.
+4257	Mielőtt PDF-oldalt használna jelölőhöz, nyissa meg a szkennelt PDF-et, és kalibrálja az oldalait.
+4258	A(z) {0}. PDF-oldalnak nincs kalibrált nyomtatott címkéje; kalibrálja, mielőtt jelölőt szúr be róla.
+4259	Több nyomtatott címke is a(z) {0}. PDF-oldalhoz tartozik; válassza ki a címkét inkább a jelölőszerkesztőben.
+4260	Eltávolítja a kijelölt képet ebből a dokumentumból? A képfájl a könyvben marad.
+4261	Táblázat törlése
+4262	Felirat beszúrása
+4263	Ábrajegyzék
+4264	Kép eltávolítása
+4265	A kijelölt kép eltávolítva
+4266	A kijelölt táblázat törölve
+4267	Tematikus törés beszúrva a piszkozatba; a Visszavonás az esetleges bekezdésfelosztással együtt eltávolítja.
+4268	Felsorolás
+4269	Számozott lista
+4270	Listaelemek behúzásának növelése
+4271	Listaelemek behúzásának csökkentése
+4272	Végjegyzet
+4273	Tematikus törés
+4274	Nyomtatott oldalszám automatikus növelése
+4275	PDF-oldal használata jelölőhöz
+4276	Aktív forrás nagyítása
+4277	A könyv tartalmának feldolgozása helyben történik
+4278	Számított előnézet
+4279	Kaszkád
+4280	Dokkolás alulra
+4281	Dokkolás balra
+4282	Dokkolás jobbra
+4283	A dokkolt eszközökhöz vezérlőtartalom szükséges.
+4284	Húzással áthelyezheti ezt a lapot; a munkaterületen kívülre húzva lebegővé válik.
+4285	Lebegtetés külön ablakban
+4286	Panel elrejtése
+4287	Panel elrejtése (újra megnyitható a Nézet lapról)
+4288	DOM
+4289	Érvénytelen vagy ismétlődő állapotelem: {0}.
+4290	Helyi feldolgozás
+4291	Panel áthelyezése, lebegtetése vagy elrejtése
+4292	Nincs kijelölt változás.
+4293	Beállítások ▾
+4294	Panelbeállítások: {0}
+4295	A kijelölés számított szerzői CSS-értékei az olvasási betűtípus- és nagyítás-felülbírálások előtt. A Vegyes azt jelenti, hogy a kijelölt bekezdések értékei eltérnek.
+4296	Panel rögzítése
+4297	Nyomtatás
+4298	Az olvasás, a szerkesztés, az összehasonlítás, a validálás és a PDF-megjelenítés helyben dolgozza fel a könyv tartalmát.
+4299	Nagyítás alaphelyzetbe
+4300	✓ Mentve
+4301	Jelöljön ki egy bekezdést
+4302	Jelöljön ki egy bekezdést a szerkezetének vizsgálatához.
+4303	Jelöljön ki egy bekezdést a vizsgálatához vagy formázásához.
+4304	Szemantika
+4305	Tervelőnézet · nincsenek könyvműveletek · helyi feldolgozás
+4306	{0} piszkozat
+4307	{0} hiba
+4308	Nagyítás
+4309	Kicsinyítés
+4310	Csoport hozzáadása
+4311	Lap hozzáadása
+4312	Összes forráspiszkozat alkalmazása
+4313	Parancsok
+4314	Parancs mérete
+4315	Csak ikon
+4316	Nagy
+4317	Kicsi
+4318	Munkaterület és menüszalag testreszabása
+4319	Döntés később
+4320	Összes verzió elvetése
+4321	A piszkozatjelölő azt jelenti, hogy a forrás szerkesztései még nincsenek alkalmazva. Az Alkalmazás validálás után a Revízió minden függő piszkozatát véglegesíti, a CSS-t és az inaktív lapokat is. A Mentés a projektet írja ki, az Exportálás a Revízió másolatát. A piszkozat alkalmazása nem menti a projektet.
+4322	Revízió forrásainak megnyitása
+4323	szintaktikai hibák
+4324	nincs szintaktikai hiba
+4325	Duplikálás
+4326	Előzmények
+4327	nincs függő piszkozat
+4328	{0} · {1} · Visszavonás: {2} · Újra: {3}
+4329	Aktív forráspiszkozat: {0}
+4330	Nincs elérhető előzménylépés.
+4331	szintaktikai hibás piszkozat
+4332	A véglegesített előzményeket rendezetlen piszkozatok akadályozzák.
+4333	A Kód és a Tervező nézet közös piszkozat-előzményeket használ az aktív forráshoz. A Revízió véglegesített tranzakciói – a javítások, a cserék és a szerkezeti szerkesztések – egyetlen közös, korlátozott méretű visszavonási előzménylistában vannak. A véglegesített előzményekben való léptetés előtt rendezze az összes függő piszkozatot.
+4334	A Revízió véglegesített tranzakciója
+4335	elérhető
+4336	nem érhető el
+4337	A Revízió tranzakciói: {0} visszavonható, {1} újra végrehajtható · {2:0.0} MiB megőrizve · {3} régebbi ellenőrzőpont törölve.
+4338	szintaktikai hiba nélküli piszkozat
+4339	Elrendezés neve
+4340	Az elrendezés megőrzi a paneleket, a méreteket és a forrásnézeteket. A beállításokkal együtt mentődik, és minden projektben használható.
+4341	Ilyen nevű mentett elrendezés már van. A mentés lecseréli.
+4342	Ez egy beépített elrendezés neve. Válasszon másik nevet.
+4343	Egy másik mentett elrendezésnek is ez a neve.
+4344	A név túl hosszú.
+4345	Átnevezheti, másolhatja vagy törölheti a mentett elrendezéseit. A beépített elrendezések nem módosíthatók.
+4346	Elrendezések kezelése
+4347	Munkaterületek kezelése
+4348	Átnevezheti, másolhatja vagy törölheti a saját munkaterületeit. A beépített munkaterületek nem módosíthatók.
+4349	Áthelyezés előrébb
+4350	Áthelyezés hátrébb
+4351	Új csoport
+4352	Új lap
+4353	Nincs függő piszkozat. A véglegesített projektváltozásokat még menteni kellhet.
+4354	Még nincs mentett elrendezés. Az Aktuális elrendezés mentése paranccsal adhat hozzá egyet.
+4355	Még nincs saját munkaterülete. A Munkaterület és menüszalag testreszabása paranccsal hozhat létre egyet.
+4356	Nem található szintaktikai hiba. Ezt a piszkozatot még alkalmazni kell, és az aktív validálási profilnak engedélyeznie kell.
+4357	Kijelölt piszkozat megnyitása
+4358	{0} · {1} · {2}:{3}
+4359	{0} függő piszkozat · szintaktikai hibás: {1}
+4360	Függő piszkozatok
+4361	Elhelyezés a kijelölt csoportban
+4362	Projekt mentve
+4363	A projektnek nem mentett változásai vannak.
+4364	Nem mentett munka helyreállítása
+4365	A BookProof úgy állt le, hogy ez a munka nem lett bezárva. Válassza ki azt a verziót, amelyet nem mentett munkaként meg szeretne nyitni; a visszaállítás nem menti a projektet, a Mentés továbbra is csak akkor írja ki, amikor Ön kéri.
+4366	{0:g} · {1} · {2} piszkozat · érvénytelen: {3}
+4367	Helyreállítási verziók
+4368	Újra
+4369	„{0}” elrendezés átnevezése
+4370	Kijelölt verzió visszaállítása
+4371	Kijelölt piszkozatok alkalmazása
+4372	Törlés
+4373	Aktuális elrendezés mentése
+4374	Parancsok keresése…
+4375	Jelölje ki az alkalmazandó érvényes forráspiszkozatokat. A ki nem jelölt piszkozatok függőben maradnak.
+4376	Visszavonás
+4377	Ismeretlen parancs: {0}
+4378	Nem mentett projekt
+4379	Lap vagy csoport neve
+4380	Munkaterület neve
+4381	Egy másik megőrzött munkaterületnek már ez a neve.
+4382	Megnyitás ezzel
+4383	Saját lapok, csoportok és parancsok
+4384	Saját lapok
+4385	Beépített lapok
+4386	A lap megjelenítésének helye
+4387	A fejlécben
+4388	A További lapok alatt
+4389	Rejtett
+4390	Kezdés üresen
+4391	Lapok alaphelyzetbe
+4392	A Lapok alaphelyzetbe újra megjeleníti a beépített munkaterület lapjait. A Kezdés üresen minden lapot eltávolít. Mindkettő a saját lapokat is eltávolítja, a Visszavonás pedig visszahozza őket.
+4393	A kijelölt lap menüszalagjának előnézete
+4394	Helyreállított verzió: {0:g} · nem mentett · a Mentés akkor írja ki a projektet, amikor Ön kéri
+4395	A helyreállítási verziók elvetve
+4396	{0} munkaterület megnyitva. Itt ismeretlen, letiltva megjelenített parancsai: {1}.
+4397	A munkaterület nem tárolható a beállításokkal.
+4398	A(z) {0} importálása megszakítva; a megőrzött munkaterületek nem változtak.
+4399	A(z) {0} nem lett importálva: {1}
+4400	{0} munkaterület importálva innen: {1}. A munkaterület-választóból nyithatja meg.
+4401	{0} munkaterület importálva. {1} parancs itt ismeretlen, és feloldatlanul a definícióban marad: {2}.
+4402	A(z) {0} munkaterület megőrizve és megnyitva. A piszkozatok, az előzmények és az olvasási pozíciók nem változtak.
+4403	Az itt mentett elrendezés: {1} a(z) {0} munkaterületként lett importálva.
+4404	{0} munkaterület megnyitva. A piszkozatok, az előzmények és az olvasási pozíciók nem változtak.
+4405	Lebegtetés
+4406	Elrejtés
+4407	{0} panel · {1}
+4408	Panelbeállítások
+4409	Rögzítés
+4410	Megjelenítés
+4411	Feloldás
+4412	Az EPUB exportálása sikertelen: {0}
+4413	Exportálás letiltva: javítsa a validálási hibákat, vagy váltson kifejezetten másik profilra.
+4414	A projekt mentése sikertelen: {0}
+4415	A szótár exportálása sikertelen.
+4416	A jelentés exportálása sikertelen: {0}
+4417	Átnézett EPUB exportálva · a projekt mentése külön művelet
+4418	Az átnézett EPUB pillanatképe exportálva; az újabb változások nincsenek mentve
+4419	A stílustár nem lett kiírva; a célhely és a könyv nem változott.
+4420	A validálás sikertelen: {0}
+4421	Exportálás előtt várja meg az aktuális fájlírás végét.
+4422	A projekt mentése előtt várja meg az EPUB exportálásának végét.
+4423	A projekt mentése előtt várja meg a jelentés exportálásának végét.
+4424	Alt+
+4425	{0} vagy {1}
+4426	Ctrl+
+4427	 a Könyvben
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Nagyítás: {0} · {1}
+4433	Jelöljön ki egy könyvet vagy PDF-et a nagyításhoz.
+4434	A bemenet megnyitása megszakítva, mert az aktuális munkamenet megváltozott, vagy fájlírás kezdődött.
+4435	A projekt megváltozott a PDF cseréjének megerősítése közben. Nyissa meg újra.
+4436	A revízió csak EPUB lehet. Az aktuális munkamenet nem változott.
+4437	Másik projekt megnyitása előtt várja meg a fájlírás végét.
+4438	Projekt bezárása
+4439	Dokumentumnézet beállításai…
+4440	Felület nyelve
+4441	Alkalmazás
+4442	Mentés és exportálás
+4443	Források
+4444	Új projekt
+4445	EPUB megnyitása
+4446	Eredeti könyv megnyitása
+4447	Eredeti PDF megnyitása
+4448	Projekt megnyitása
+4449	Projekt
+4450	Projekt tulajdonságai
+4451	Visszatérés a mentett projekthez
+4452	Projekt mentése
+4453	Projekt mentése másként…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Beállítások
+4457	{0}: {1}
+4458	Rendszer
+4459	Téma
+4460	BookProof-projekt
+4461	Nincsenek legutóbbi elemek
+4462	Legutóbbi fájlok
+4463	Legutóbbi projektek
+4464	{0}: {1} panel
+4465	 Megőrzött véglegesített előzmények: {0} pillanatkép, {1} MiB; {2} régebbi pillanatkép törölve. Legalább egy pillanatkép megmarad, akkor is, ha túlméretes.
+4466	a könyv legutóbbi véglegesített tranzakciójának újbóli végrehajtása.
+4467	Dokumentumpiszkozat szerkesztésének újbóli végrehajtása
+4468	az aktív erőforrás piszkozatszerkesztésének újbóli végrehajtása · a Kód és a Tervező nézet közös előzményeivel.
+4469	A Revízió véglegesített tranzakciójának újbóli végrehajtása
+4470	Az eredeti írásvédett; nincsenek szerkeszthető piszkozat-előzményei.
+4471	a könyv legutóbbi véglegesített tranzakciójának visszavonása.
+4472	Dokumentumpiszkozat szerkesztésének visszavonása
+4473	az aktív erőforrás piszkozatszerkesztésének visszavonása · a Kód és a Tervező nézet közös előzményeivel.
+4474	A Revízió véglegesített tranzakciójának visszavonása
+4475	Kompatibilitási másolat
+4476	Kompatibilitási másolatot ment más fájlnéven. Az eredeti projekt beállításai védettek a felülírástól.
+4477	Alkalmazza az érvényes piszkozatokat, validál, és külön átnézett EPUB-másolatot exportál. A projektet nem menti.
+4478	Exportálás…
+4479	Az utolsó kísérlet sikertelen: {0} Próbálja újra, amikor készen áll.
+4480	A projektnek {0} függő piszkozata van, ebből szintaktikai hibás: {1}. Vizsgálatukhoz vagy a köztük való navigáláshoz nyissa meg a Függő piszkozatok párbeszédpanelt. Az Alkalmazás megerősíti a forrás változásait; a Mentés kiírja a projektet.
+4481	Projekt: {0}
+4482	Menti a hordozható projektet, és alkalmazza az érvényes piszkozatokat. Az exportálás külön művelet.
+4483	A projektnek nincsenek függő tartalmi változásai.
+4484	Exportálás újra
+4485	Mentés újra
+4486	A mentés sikertelen
+4487	Mentés…
+4488	● Nem mentett
+4489	Megjelenés
+4490	A könyv eltávolítása előtt alkalmazza vagy vesse el a piszkozatait.
+4491	alkalmazza a módosításokat.
+4492	exportál.
+4493	ment.
+4494	Dokumentum
+4495	Keresés az EPUB-ban
+4496	Javítsa vagy vesse el az érvénytelen piszkozatot itt: {0}, mielőtt {1}
+4497	Nincs elérhető akadályozó forrás- vagy validálási hiba.
+4498	A projekt mentése előtt nyisson meg egy könyvet vagy forrás-PDF-et.
+4499	A jelentés exportálása előtt nyisson meg egy revíziót, és futtassa a Validálást.
+4500	Panelek

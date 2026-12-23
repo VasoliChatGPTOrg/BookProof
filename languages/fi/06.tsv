@@ -1,0 +1,300 @@
+1501	Korjausten esikatselu
+1502	Ehdotettuja korjauksia: {0}
+1503	Korjausten esikatselu ei vastaa nykyistä lähdekoodin luonnosta.
+1504	Korjauksia ei voi esikatsella: {0}
+1505	Esikatsele nykyiset asetukset ennen käyttöönottoa.
+1506	Korjausten laajuus
+1507	Luettelomerkki
+1508	Unicode-koodipiste
+1509	Tekijänoikeusmerkki
+1510	Ajatuspisteet
+1511	Kreikan iso omega
+1512	Kappalemerkki
+1513	Nuoli oikealle
+1514	Hae symboleja
+1515	Pykälämerkki
+1516	Tavaramerkki
+1517	{0} ({1})
+1518	Mikään kirjan XHTML-tiedosto, upotettu SVG tai upotettu tyylitiedosto ei viittaa näihin omiin tyyleihin. Vain valitut tyylit poistetaan yhtenä toimintona, jonka voi kumota.
+1519	Poistettuja käyttämättömiä tyylejä: {0}; Kumoa palauttaa ne.
+1520	Tiedoston {0} viittauksia ei voitu lukea, ja se saattaa yhä käyttää näitä tyylejä. Ne säilytetään, ellet valitse niitä.
+1521	Päivitä kaikki tätä tyyliä käyttävät kappaleet. Vienti käyttää uudelleenkäytettävää CSS-luokkaa.
+1522	Päivitä nimetty tyyli
+1523	Päivitä {0} vastaamaan valintaa
+1524	Käytä kirjaan
+1525	Käytettävissä olevat kirjan teemat
+1526	Korosteväri
+1527	Otsikot
+1528	Anna kullekin roolille kuusinumeroinen heksadesimaaliväri.
+1529	Linkit
+1530	Sivun tausta
+1531	Leipäteksti
+1532	Kirjan värit {0} otettiin käyttöön; myöhemmin käyttöön otettavat ulkoasut säilyttävät ne.
+1533	Ulkoasu {0} vietiin tiedostoon {1}.
+1534	”{0}” on jo käytössä, joten ulkoasu tuodaan nimellä ”{1}”.
+1535	Tiedostossa ei ole palettia.
+1536	Paletti: {0}
+1537	Ulkoasu ”{0}” (tyylejä: {1}) tallennetaan uutena määrityksenä; kirjassa käytössä olevat tyylit eivät muutu.
+1538	Ulkoasu {0} tuotiin.
+1539	Ulkoasun uusi nimi on {0}.
+1540	Paletin nimi
+1541	Kirjan värien esikatselu
+1542	Kirjan teema otettiin käyttöön EPUB:n nimetyissä tyyleissä. Paikallinen muotoilu ja tuotu tekijän CSS säilytettiin. Muutoksen voi kumota.
+1543	Tallennettu kirjan teema poistettiin. Tekstin nykyinen muotoilu ei muuttunut; poiston voi kumota.
+1544	Tallennettavan tyylijoukon nimi
+1545	Tyylimäärityksiä tässä joukossa: {0}. Käyttöönotto päivittää nämä jaetut määritykset koko kirjassa; paikalliset ohitukset ja tuotu CSS säilyvät.
+1546	Nykyinen nimettyjen tyylien joukko tallennettiin tähän EPUB:hen. Muutoksen voi kumota.
+1547	Nämä teemat muuttavat EPUB:n nimettyjen tyylien määrityksiä vasta, kun otat teeman käyttöön. Tallenna ottaa talteen nykyiset omat tyylit; tallennetun joukon poistaminen ei muuta käytössä olevaa CSS:ää. Sovelluksen ulkoasu ja lukuasetukset ovat erillisiä.
+1548	Kirjan oma paletti poistettiin; värit noudattavat käytössä olevaa ulkoasua.
+1549	Mukautettu paletti
+1550	Poista tallennettu teema
+1551	Leipätekstin fontti
+1552	Leipäteksti: {0}
+1553	Sivun asettelu
+1554	Paperin väri
+1555	Ulkoasun osat
+1556	Valitse kirjan osa ja anna sille omat arvot. Tyhjä kenttä jättää ominaisuuden kirjan määritettäväksi; tallennus säilyttää ulkoasun ottamatta sitä käyttöön.
+1557	Ensimmäisen rivin sisennys
+1558	Mallikappale
+1559	Luku I
+1560	1. Alaviite
+1561	Lainaus
+1562	Luotu CSS
+1563	Tuo ulkoasu
+1564	Peri
+1565	{0}, kopio
+1566	Tallennettu kirjan teema
+1567	Uusi tyyli
+1568	Kirjan alkuperäinen muotoilu palautettiin; sen jälkeen tehdyt tekstimuutokset säilytettiin.
+1569	Esikatsele kirjan ulkoasu
+1570	Tallenna ja käytä
+1571	Tallenna nykyiset tyylit uudeksi teemaksi
+1572	Tekstin väri
+1573	Paksuus
+1574	Akateeminen
+1575	Samanniminen paletti on jo olemassa.
+1576	Tallennetulla kirjan teemalla on jo tämä nimi. Valitse toinen nimi tai poista ensin aiemmin tallennettu joukko.
+1577	Sisäinen ulkoasu käyttää jo tätä nimeä.
+1578	Sisäisiä kirjan teemoja ei voi poistaa tai korvata. Tallenna sen sijaan nykyiset tyylit uudeksi teemaksi.
+1579	Valitse kirjan ulkoasulle .bpdesign-kohdetiedosto.
+1580	Klassinen
+1581	Alkuperäisen ulkoasun tietue {0} on vioittunut.
+1582	Palettiluettelo {0} on vioittunut.
+1583	Tallennettujen kirjan teemojen luettelo on vioittunut: {0}.
+1584	Kirjan teema tarvitsee kelvollisen tunnisteen, vähintään yhden tyylin ja nimen, jossa on enintään {0} merkkiä.
+1585	Kirjan teemassa on virheellisiä tai toistuvia nimettyjen tyylien määrityksiä.
+1586	Kaunokirjallinen
+1587	Pelkistetty
+1588	Moderni
+1589	{0} ({1})
+1590	Tekninen
+1591	Kirja muuttui, ennen kuin sen värit otettiin käyttöön; valitse värit uudelleen.
+1592	Kirjan ulkoasutiedostoa ei voi lukea.
+1593	Kirjan ulkoasutiedoston polku ei saa olla alkuperäisen, revision, PDF:n eikä projektin lähdetiedoston polku.
+1594	Ulkoasun paletti tarvitsee nimen ja viisi heksadesimaaliväriä.
+1595	Mitään ulkoasua ei ole otettu käyttöön kirjan avaamisen jälkeen, joten palautettavaa alkuperäistä ulkoasua ei ole.
+1596	Kirja käyttää jo ulkoasunsa värejä.
+1597	Kirjan ulkoasutiedostojen versiota {0} ei tueta.
+1598	Valitse korvaava tyyli, jolla on toinen luokka.
+1599	Valitse tyylikirjastolle .bpstyles-kohdetiedosto.
+1600	Valitse vähintään yksi yhdistettävä tyyli säilyvän tyylin lisäksi.
+1601	{0} ({1})
+1602	Mikään valitun laajuuden elementti ei voi käyttää korvaavaa tyyliä.
+1603	Valitse vähintään yksi tuotava tyyli.
+1604	Tyyliä {0} ei voi tuoda näin; lisää se kopiona tai ohita se.
+1605	Ota tiedoston {0} luonnokset käyttöön tai hylkää ne, ennen kuin korvaat tyylin siinä.
+1606	Tyylikirjastoa ei voi lukea: siinä on oltava yksilöllisesti tunnistettuja määrityksiä, joiden CSS on tuettu.
+1607	Tyylikirjaston polku ei saa olla alkuperäisen, revision, PDF:n eikä projektin lähdetiedoston polku.
+1608	Tämä BookProof lukee tyylikirjaston versiota 1, ei versiota {0}.
+1609	Valinnassa ei ole luotuja paikallisia tyylimuutoksia, jotka voisi siirtää tyyliin. Tee ensin paikallinen muotoilu.
+1610	Nimetty tyyli ei voi määrätä ominaisuutta {0} kohteessa {1}, koska vahvempi tekijän sääntö on voimassa. Muutoksia ei vahvistettu.
+1611	Valitse vain ominaisuuksia, joita paikallisen muotoilun esikatselu tarjoaa.
+1612	Valitse kappaleita, jotka kaikki käyttävät päivitettävää nimettyä tyyliä.
+1613	{0} on kirjan omien tyylitiedostojen luokka; nimeä luokka uudelleen lähdekoodissa.
+1614	Vain BookProofissa luodut käyttämättömät tyylit voi poistaa. Jos haluat hallita erillistä kopiota, monista tuotu tyyli.
+1615	Tyyli on yhä käytössä kirjassa. Ota kyseisissä kappaleissa käyttöön toinen tyyli ennen sen poistamista.
+1616	Tyylin käyttöä ei voi varmistaa, koska skriptit tai lukukelvoton XML saattavat viitata siihen.
+1617	{0}: {1}
+1618	peritty {0} elementistä {1}
+1619	määritetty {0}
+1620	Kappaleen muotoilu
+1621	Tuo kirjan ulkoasu
+1622	Tyylit
+1623	Luo tyyli
+1624	Fonttikoko
+1625	Fonttityyli
+1626	Muokkaa teemaa
+1627	Uusi teema
+1628	Tyylitiedosto
+1629	Erikoismerkit…
+1630	Poista muotoilu
+1631	Värit
+1632	Mukauta värejä
+1633	Käytä ulkoasun värejä
+1634	Sekoitettavat merkit
+1635	Kyrilliset → latinalaiset
+1636	Poista tavutus
+1637	Latinalaiset → kyrilliset
+1638	Ligatuurit
+1639	Lainausmerkit
+1640	Translitteroi
+1641	Unicode-normalisointi
+1642	Tyhjämerkkien siivous
+1643	voimassa: {0} {{ {1} }} · {2}:{3}
+1644	kumottu: {0} {{ {1} }} · {2}:{3}
+1645	{0}, laskettu {1}, määritetty {2} {3}
+1646	Avaa sääntö: {0}
+1647	Muokkaa tyyliä…
+1648	Käytä värejä
+1649	Käytä kirjan värejä
+1650	Pienennä fonttikokoa
+1651	Suurenna fonttikokoa
+1652	Kapiteelit
+1653	Muuta hyväksytty toistuva kappalemalli tyyliksi
+1654	Vastaavia kappaleita: {0}
+1655	Optimoitu tyyli
+1656	Tässä laajuudessa mitään toistuvaa kappalemallia ei voi turvallisesti muuttaa tyyliksi.
+1657	Valitse kelvollinen optimoinnin laajuus ja tapa.
+1658	Valitse jokin tarjotuista malleista ja hyväksy sen uuden tyylin nimi.
+1659	Lisää lainausmerkit valitsemalla tekstiä yhden elementin sisältä tai viemällä kohdistin leipätekstiin.
+1660	Otsikko {0}
+1661	Mukautettu
+1662	Mukauta kirjan värejä
+1663	Vie kirjan ulkoasu
+1664	Nimeä kirjan ulkoasu uudelleen
+1665	Palauta kirjan alkuperäinen ulkoasu
+1666	Sivunvaihto
+1667	Tämän luettelon laskuri ylittää tuetun kokonaislukualueen. Tarkasta sen numerointi Koodissa.
+1668	Moduulin tunnus vaaditaan.
+1669	Moduuli ”{0}” on rekisteröity kahdesti.
+1670	Moduulien kehäriippuvuus: {0}.
+1671	Moduulilla ”{0}” on tyhjä tai toistuva riippuvuustunnus.
+1672	Moduulilla ”{0}” on tyhjä tai toistuva ominaisuustunnus.
+1673	Moduuli ”{0}” vaatii moduulin ”{1}”, joka ei ole käytössä.
+1674	Rekisteröi jokainen kohteen ”{0}” osallistuja omalla vaikutusalueellaan kutakin asiakirjanäkymää kohti.
+1675	Moduuli ”{0}” vaatii moduulin ”{1}”, joka puuttuu.
+1676	Komennoilta puuttuu käsittelijä: {0}
+1677	Komento on kahteen kertaan: {0}
+1678	Odottavat komentojen sijoitukset on toteutettu tai niitä ei enää ole: {0}
+1679	Sisältökomennolla on oltava tunniste.
+1680	Sisältökomennolla ”{0}” on oltava määritys komentoluettelossa.
+1681	Sisältökomennon ”{0}” on ilmoitettava tuettu lähteen ominaisuus.
+1682	Sisältökomennolta ”{0}” puuttuu käsittelijä vaaditulle lähteen ominaisuudelle.
+1683	Komentojen etuliitteet ”{0}” ja ”{1}” menevät päällekkäin.
+1684	Komennolla on oltava tunniste.
+1685	Komentojen määrityksissä toistuu tunnus tai pikanäppäin: {0}
+1686	Moduuli sijoittaa komennon ”{0}” kohtaan ”{1}”, mutta komento tai kohta on tuntematon.
+1687	Moduulit sijoittavat komennon ”{0}” useammin kuin kerran kohtaan ”{1}”.
+1688	Valitse komennolle asiakirjan ominaisuus.
+1689	Useampi kuin yksi käsittelijä vaatii asiakirjan ominaisuutta ”{0}” tälle komennolle.
+1690	Mikä tahansa teksti
+1691	Kirjan rakenne
+1692	.NET-lauseke
+1693	Etsi
+1694	Etsi…
+1695	Nykyinen asiakirja
+1696	 · lohko {0}, teksti {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Etsinnän valinnat
+1699	Sananmukainen haku säilyttää täsmälliset Unicode-merkit. Kokonaisen sanan haku pitää sanamerkkeinä Unicode-kirjaimia, tarkkeita, numeroita ja alaviivaa. Säännöllinen lauseke käyttää kulttuurista riippumatonta .NET:n UTF-16-hakua, jossa ankkurit ovat monirivisiä, piste ei osu rivinvaihtoon ja aikaraja on {0} ms. Tarkkeita ei poisteta eikä tekstiä normalisoida. Muutokset käyttää omaa otesuodatintaan, joka ei erota kirjainkokoa.
+1700	raaka lähdekoodi luonnoksineen · avautuu Koodissa
+1701	Raaka lähdekoodi
+1702	näkyvä oikolukuteksti kelvollisista lähteistä ja luonnoksista · avautuu aktiivisessa editorissa (Koodin alueessa voi olla merkintäkoodia)
+1703	Näkyvä teksti
+1704	Etsinnän tulokset
+1705	{0} · {1}Tuloksia: {2} · {3}
+1706	EPUB-revisio
+1707	{0} · {1} · {2} · Unicode, ei normalisointia
+1708	 · {0}
+1709	 · ohitettuja resursseja {0}
+1710	 · osumia, jotka ylittävät tiedoston tai luodun sisällön rajan tai joilla ei ole luotettavaa lähdealuetta: {0}
+1711	 · lukukelvottomia resursseja {0}
+1712	Ohita kirjainkoko
+1713	Sananmukainen
+1714	Sama kirjainkoko
+1715	Seuraava tulos
+1716	Esikatsele korvaus
+1717	Esikatsele kaikki korvaukset
+1718	Edellinen tulos
+1719	Haku raa’asta lähdekoodista kattaa tagit, määritteet ja lähdekoodin täsmälliset merkit. Haku näkyvästä tekstistä kattaa näkyvän oikolukutekstin ilman piilotettua tekstiä, tageja, skriptejä sekä sivu- ja viittausnimiöitä; lähdekoodiin siirryttäessä välissä voi olla merkintäkoodia.
+1720	Säännöllinen lauseke (.NET)
+1721	Korvaa…
+1722	Korvaava teksti on sananmukaista. Säännöllisen lausekkeen sieppaus- ja kontekstikorvauksia ei tueta. Korvaus näkyvässä tekstissä säilyttää tekstinsisäisen rakenteen ja koodaa lisätyn tekstin erikoismerkit; raa’an lähdekoodin on pysyttävä kelvollisena XHTML:nä.
+1723	Korvaustyökalut
+1724	Revision lähdekoodi
+1725	Toiminnot
+1726	Kaikki
+1727	Tiedostot
+1728	Haun esitysmuoto
+1729	Haun kohde
+1730	Valitse haun kohde ja kirjoita teksti.
+1731	Kumoa korvaus
+1732	Unicode · tarkkeita ei poisteta eikä tekstiä normalisoida
+1733	Kokonainen sana
+1734	Sarake
+1735	Siirry riville
+1736	Siirry lähdekoodin riville
+1737	Rivi
+1738	Lähdekoodin sarake
+1739	Lähdekoodin rivi
+1740	Kaikki viitteet
+1741	Lisäasiakirja ·
+1742	Kirja, {0}: {1}{2}
+1743	Otsikoista – kirjassa ei ole sisällysluetteloa
+1744	{0} (kohde puuttuu)
+1745	Ei vastaavia otsikoita.
+1746	Laajenna kaikki
+1747	Tiivistä kaikki
+1748	Laajenna {0}
+1749	Tiivistä {0}
+1750	Näytä nykyinen luku
+1751	Siirry lukuun tai osaan
+1752	Muokattava revisio
+1753	{0} · {1} · {2} · {3} · vahvistettuja tavuja {4:N0}
+1754	Suodata sisällystä
+1755	Fontit
+1756	Siirry viittaukseen
+1757	Siirry viitteeseen
+1758	Kuvat
+1759	Sisällyksen historiassa ei ole aiempaa paikkaa.
+1760	Sisällyksen historiassa ei ole myöhempää paikkaa.
+1761	Tässä kirjassa ei ole aiempaa otsikkoa.
+1762	Tässä kirjassa ei ole myöhempää otsikkoa.
+1763	Viitettä ei ole kirjassa
+1764	Viittauksella ei ole tunnistetta
+1765	Mikään viittaus ei johda tähän viitteeseen
+1766	Viite ilman viittausta
+1767	käyttöön ottamattomia luonnoksia ei luetella
+1768	Näytettävät viitteet
+1769	Näytettyjä viitteitä {0}/{1} · ongelmallisia {2}
+1770	Ongelmalliset
+1771	Muut
+1772	Paketti ja navigointi
+1773	Painetun sivun nimiö EPUB:ssä: {0}. Tämä ei ole editorin arkki eikä PDF:n fyysinen sivunumero.\n{1} · lähdekoodin rivi {2}
+1774	, vain luku
+1775	 · Vain luku
+1776	{0} ({1})
+1777	Loppuviitteet
+1778	Viitteet
+1779	Resurssit
+1780	Hae viitteitä
+1781	{0} · {1} · {2} · lähdekoodin rivi {3} · {4}
+1782	{0}\n{1} · lähdekoodin rivi {2}
+1783	Tyylit
+1784	Teksti
+1785	Vahvistetun muutoksen ote
+1786	Muutokset · avaa ensin vertailtaviksi alkuperäinen ja revisio.
+1787	Muutokset · suodatin {0} · tuloksia {1} · otteita vahvistetusta vertailusta
+1788	Nykyinen asiakirja · {0} · {1}
+1789	{0} · kirjoita teksti. Haku: {1} · {2}
+1790	Raaka lähdekoodi
+1791	Näkyvä oikolukuteksti
+1792	EPUB-revisio
+1793	Hakutulokset ovat muuttuneet; etsi uudelleen.
+1794	Haetaan… · käsitellään paikallisesti
+1795	{0} · {1} · osuma näkyvässä tekstissä · {2} · lähdekoodi {3}:{4}
+1796	{0} · {1} · osuma lähdekoodissa {2}:{3}
+1797	Kirja on muuttunut näkyvän tekstin haun jälkeen. Etsi uudelleen.
+1798	Lähdekoodi on muuttunut tämän haun jälkeen. Etsi uudelleen.
+1799	Enter suorittaa valitun komennon · Esc sulkee
+1800	Vastaavat komennot

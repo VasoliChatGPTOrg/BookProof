@@ -1,0 +1,300 @@
+2401	Razem z następnym
+2402	Wysokość wiersza w wydruku
+2403	Linie marginesów
+2404	Marginesy
+2405	Oznacz linki PDF
+2406	Zastąpienie metadanych
+2407	Strona metadanych
+2408	Następna strona wydruku
+2409	Normalizuj tekst książki
+2410	Orientacja
+2411	Reguły podziału stron
+2412	Numeracja stron
+2413	Przesunięcia stron
+2414	Zakres stron
+2415	Zaawansowane ustawienia strony
+2416	Rozmiar papieru
+2417	Ustawienia akapitu w wydruku
+2418	Format PDF
+2419	Opcje PDF
+2420	Inspekcja wstępna
+2421	Poprzednia strona wydruku
+2422	Kalibracja drukarki
+2423	Profil drukowania
+2424	Duplikuj profil drukowania
+2425	Eksportuj profil drukowania
+2426	Nowy profil drukowania
+2427	Zapisz profil drukowania
+2428	Normalizacja interpunkcji
+2429	Resetuj opcje konwersji
+2430	Szablony nagłówka i stopki
+2431	Podziały rozdziałów i sekcji
+2432	Orientacja arkusza
+2433	Ustawienia arkusza
+2434	Rozmiar arkusza
+2435	Zachowaj style źródłowe
+2436	Odstęp po w wydruku
+2437	Odstęp przed w wydruku
+2438	Wykrywanie spisu treści
+2439	Położenie spisu treści
+2440	Transliteracja
+2441	Połącz wiersze
+2442	Strony sąsiadujące
+2443	Strony logiczne
+2444	Wiele stron
+2445	Podgląd arkusza
+2446	Pojedyncza strona
+2447	Kontrola bękartów i szewców
+2448	Po: wersja poprawiona
+2449	Przed: {0}
+2450	Różniące się strony: {0} z {1}
+2451	Nie ma w tym wydruku
+2452	strony się nie różnią
+2453	pokazane strony się różnią
+2454	pokazane strony są takie same
+2455	{0}, różni się
+2456	Osadzona okładka · {0}
+2457	Podgląd zastępczej okładki
+2458	{0} × {1} px, {2}
+2459	Dodaj regułę
+2460	Krawędź
+2461	Porównaj zmiany
+2462	Spis treści
+2463	Okładka
+2464	CSS
+2465	Usuń łączniki
+2466	Rozdziały
+2467	Nagłówki
+2468	Wcięcie
+2469	Czcionka
+2470	Opcje czcionki
+2471	Rozmiar
+2472	Stopka
+2473	Nagłówek strony
+2474	Heurystyki
+2475	Włącz
+2476	HTML
+2477	Dzielenie wyrazów
+2478	Inspektor
+2479	Z następnym
+2480	Wys. wiersza
+2481	Metadane
+2482	Podziały
+2483	Przesunięcia
+2484	Rozmiar
+2485	Interpunkcja
+2486	Szablony
+2487	Sekcje
+2488	Orientacja
+2489	Style źródłowe
+2490	Tekst
+2491	Wykrywanie
+2492	Położenie
+2493	Transliteruj
+2494	Połącz
+2495	Książka · oszczędne
+2496	Książka · przestronne
+2497	Bez marginesów
+2498	Dolny
+2499	Klasyczny podział na dziewięć
+2500	Niestandardowe
+2501	Marginesy niestandardowe…
+2502	Marginesy niestandardowe mogą mieć najwyżej {0:0.###} {1}. Wybierz inny zestaw, aby edytować jego krawędzie.
+2503	Górny {0:0.###} · prawy {1:0.###} · dolny {2:0.###} · lewy {3:0.###} {4}
+2504	{0:0.###} {1} z każdej strony
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Górny {0}/{4} · zewnętrzny {1}/{4} · dolny {2}/{4} · wewnętrzny {3}/{4} strony
+2507	Górny {0:0.###} · zewnętrzny {1:0.###} · dolny {2:0.###} · wewnętrzny {3:0.###} {4}
+2508	Wewnętrzny
+2509	Lewy
+2510	{0} · {1}
+2511	{0} mm
+2512	Odbicie na stronach sąsiadujących
+2513	Książka z odbiciem
+2514	Umiarkowane
+2515	Wąskie
+2516	Normalne
+2517	Górny / prawy lub zewnętrzny / dolny / lewy lub wewnętrzny. To nazwane zwyczaje, a nie normy papieru: pierwszych sześć pochodzi z galerii marginesów programu Word.
+2518	Office 2003
+2519	Zewnętrzny
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} strony
+2521	Zestawy marginesów
+2522	Prawy
+2523	Praca dyplomowa · oprawiona
+2524	Górny
+2525	Szerokie
+2526	Lustrzane
+2527	Wyeksportowano do {1}: strony {0}.
+2528	Wyeksportowano do {1}: arkusze {0}.
+2529	Nie zapisano pliku PDF: {0}
+2530	Blokuje wydruk: {0}
+2531	Bloki książki zmienione na potrzeby wydruku: {0} (tekst: {1}, struktura: {2}, styl: {3}).
+2532	Nic nie stoi na przeszkodzie temu wydrukowi.
+2533	Uwagi z inspekcji wstępnej
+2534	Co zawiera wydruk tej wersji poprawionej z bieżącym profilem i czego nie udało się wydrukować zgodnie z książką i profilem. Niczego to nie zmienia.
+2535	Dołącz tekst książki do diagnostyki
+2536	Informacja: {0}
+2537	Polecenie „Eksportuj PDF” zapisuje strony książki.
+2538	Polecenie „Eksportuj PDF” zapisuje strony arkuszy po impozycji.
+2539	Zapisywane strony: {0} ({1} z {2}).
+2540	Zapisz diagnostykę…
+2541	Zapisz raport…
+2542	Zapisywane arkusze: {0} ({1} z {2}).
+2543	Profil {0}: strony: {1}, arkusze: {2} (strony arkuszy: {3}).
+2544	Inspekcja wstępna wydruku
+2545	Ostrzeżenie: {0}
+2546	Rozmiar rzeczywisty zakłada, że ekran prawidłowo podaje swoją gęstość.
+2547	tył
+2548	Uwagi do układu: {0}.
+2549	Składane arkusze wymagają obu stron, ale profil drukuje tylko jedną.
+2550	przód
+2551	Wydruk nie ma stron.
+2552	Marginesy drukarki nie pozostawiają na arkuszu obszaru do zadruku.
+2553	Marginesy drukarki, przesunięcia drukarki i znaczniki cięcia nie pozostawiają na tym arkuszu miejsca na strony. Wybierz większy arkusz lub mniejsze marginesy.
+2554	Marginesy nie pozostawiają miejsca na tekst.
+2555	Przesunięcia drukarki przenoszą strony i ich spad na margines drukarki na arkuszu: z przesunięciami strony wymagają {0} × {1} mm, a obszar do zadruku ma {2} × {3} mm. Zmniejsz przesunięcia lub marginesy drukarki albo dopasuj strony do arkusza; przy rozmiarze rzeczywistym nic nie jest skalowane.
+2556	Strona {0} z {1}
+2557	Strona ze spadem wykracza poza obszar arkusza do zadruku.
+2558	Te strony w swoim rozmiarze nie mieszczą się na arkuszu: strony po jednej stronie arkusza wymagają ze spadem {0} × {1} mm, a obszar arkusza do zadruku ma {2} × {3} mm. Wybierz większy arkusz, mniej stron na jednej stronie arkusza, mniejsze marginesy drukarki lub mniejszy spad albo dopasuj strony do arkusza; przy rozmiarze rzeczywistym nic nie jest skalowane.
+2559	Przygotowywanie podglądu wydruku…
+2560	{0} %
+2561	Nie można pokazać stron arkuszy: strony po jednej stronie arkusza wymagają ze spadem {0} × {1} mm, a obszar zadruku arkusza ma {2} × {3} mm.
+2562	Arkusz {0} z {1}, {2}
+2563	Składki o liczbie stron {0} nie można złożyć z całych arkuszy po cztery strony. Wybierz wielokrotność czterech.
+2564	Jeśli strony są drukowane na papierze o własnym rozmiarze, tekst sięga krawędzi, której drukarka nie może zadrukować. Wybierz szersze marginesy lub większy arkusz.
+2565	Przesunięcie stron nieparzystych i parzystych wysuwa obszar tekstu poza krawędź strony.
+2566	Strony wydruku
+2567	Podgląd częściowy · Przygotowywanie całej książki…
+2568	{0}, nie trafi do pliku
+2569	aktualizowanie…
+2570	do zapisu: strony {0}
+2571	do zapisu: arkusze {0}
+2572	do zapisu: ta strona
+2573	do zapisu: ten arkusz
+2574	Profil książki
+2575	Importuj metadane z pliku OPF…
+2576	Zaimportowano metadane wydruku z {0}: {1}.
+2577	Wydruk nie może użyć wartości: {0}.
+2578	Wyrównanie
+2579	Uzupełnij brakujący alt z metadanych obrazu
+2580	Przesunięcie tyłu w poziomie
+2581	Kalibracja druku tyłu: wydrukuj arkusz testowy, zmierz, o ile tył jest przesunięty względem przodu, i wpisz odległość przeciwną. Wartości dodatnie przesuwają w prawo i w dół, patrząc na drukowany tył.
+2582	Przesunięcie tyłu w pionie
+2583	Krawędź oprawy
+2584	Wstaw pusty wiersz między akapitami
+2585	Wysokość pustego wiersza
+2586	Usuń zbędne puste akapity
+2587	Spad
+2588	Wstaw podziały przed (XPath)
+2589	Przeglądaj…
+2590	Wybierz plik dla: {0}
+2591	Separator rozdziałów
+2592	Wykryj rozdziały (XPath)
+2593	Odstęp między kolumnami
+2594	Kolumny
+2595	W wydruku: pusty wiersz {0} em między akapitami
+2596	W wydruku: wysokość wiersza z książki, {0} × rozmiar czcionki
+2597	W wydruku: wiersze dokładnie co {0} pt
+2598	W wydruku: wysokość wiersza {0} × rozmiar czcionki, podniesiona do minimum
+2599	W wydruku: bez odstępów między akapitami
+2600	W wydruku: wysokość wiersza {0} × rozmiar czcionki
+2601	Deklaracje skrócone z książki, które zachowują kolor, bo wydruk ich nie rozdziela: {0}
+2602	Wysokości wierszy z książki nieporównane z minimum, bo nie zależą od rozmiaru czcionki: {0}
+2603	Wysokości wierszy z reguł i stylów książki podniesione do minimum: {0}; w książce pozostają bez zmian
+2604	W wydruku: odstęp przed każdym akapitem i po nim
+2605	Atrybuty style z książki pominięte w wydruku: {0}; w książce pozostają
+2606	Nieużywane w wydruku, gdy włączono ustawienie „{0}”
+2607	Kopie
+2608	Zachowaj proporcje okładki
+2609	Dopasowuje obraz zastępczy do obszaru tekstu z zachowaniem proporcji; po wyłączeniu obraz wypełnia cały obszar. Własna strona okładki książki jest drukowana według stylów książki.
+2610	Zastępczy obraz okładki
+2611	Plik PNG, JPEG, GIF lub WebP na tym komputerze, używany tylko w wydruku: profil przechowuje jego ścieżkę, a obraz nie jest kopiowany do projektu ani do pliku EPUB. Własną okładkę książki zmienia polecenie „Okładka książki” w obszarze roboczym „Publikowanie”.
+2612	Okładka
+2613	Wypychanie na arkusz
+2614	Znaczniki cięcia i składania
+2615	Oznacz linki w podglądzie
+2616	Zachowaj pośrednie etapy konwersji
+2617	Nieskompresowany PDF
+2618	Napraw łączniki OCR na końcach wierszy
+2619	Łączy wyrazy rozdzielone łącznikiem na końcu wiersza.
+2620	Wykryj niesformatowane nagłówki
+2621	Użyj marginesów @page z dokumentu
+2622	Pierwszeństwo mają marginesy @page z książki; marginesy z profilu są zastępcze.
+2623	Druk dwustronny
+2624	Osadź wszystkie używane czcionki
+2625	Osadź podaną rodzinę czcionek
+2626	Osadzanie zależy od licencji czcionki.
+2627	Kodowanie znaków źródła
+2628	Używane przy imporcie źródła; tekst otwartego pliku EPUB nigdy nie jest dekodowany ponownie.
+2629	Zamień wcięcia z encji na CSS
+2630	Dokładna wysokość wiersza (0 = automatycznie)
+2631	Rozwiń skróty CSS w wyniku pośrednim
+2632	Dodatkowy CSS (tylko do druku)
+2633	Dotyczy tylko wydruku; arkusze stylów książki pozostają bez zmian.
+2634	Usuń powtarzające się pozorne marginesy
+2635	Domyślna rodzina ogólna
+2636	Filtruj kolory
+2637	Filtruj elementy pływające
+2638	Filtruj deklaracje czcionek
+2639	Filtruj marginesy
+2640	Filtruj dopełnienie
+2641	Czcionka tekstu głównego
+2642	Ligatury z czcionki
+2643	Wzór stopki
+2644	Odległość stopki
+2645	Szablon stopki
+2646	Numeracja przypisów dolnych
+2647	Przypisy dolne
+2648	Nagłówek przypisów
+2649	Przesunięcie przodu w poziomie
+2650	Kalibracja drukarki: przesuwa przód każdego drukowanego arkusza, aby wyrównać błąd położenia druku. Wartości dodatnie przesuwają w prawo i w dół.
+2651	Przesunięcie przodu w pionie
+2652	Rzymska numeracja stron wstępnych
+2653	Strony w poziomie
+2654	Używane w impozycji z siatką N stron: ile stron stoi obok siebie na każdej stronie arkusza.
+2655	Strony w pionie
+2656	Używane w impozycji z siatką N stron: ile rzędów stron znajduje się na każdej stronie arkusza.
+2657	Margines na oprawę
+2658	Położenie marginesu na oprawę
+2659	Opcja „U góry” dodaje margines na oprawę do górnego marginesu każdej strony, dla książki lub bloku oprawionego wzdłuż górnej krawędzi.
+2660	Niedrukowalny margines drukarki
+2661	Wzór nagłówka strony
+2662	Odległość nagłówka strony
+2663	Szablon nagłówka strony
+2664	Włącz przetwarzanie heurystyczne
+2665	Dzielenie wyrazów według języka
+2666	Impozycja
+2667	Wcięcie pierwszego wiersza
+2668	Nagłówek indeksu
+2669	Nagłówek drukowanego indeksu, który nie ma w książce własnej sekcji i stoi za ostatnim dokumentem. Indeks w sekcji książki zachowuje nagłówek tej sekcji. Jeśli nagłówka nie ustawiono, jest nim słowo „indeks” w języku wydruku. Puste pole oznacza brak nagłówka.
+2670	{0} z CSS książki
+2671	domyślnie {0}
+2672	{0} z urządzenia wyjściowego
+2673	Profil urządzenia wejściowego
+2674	Sposób interpretowania jednostek źródła zależnych od urządzenia.
+2675	Rozpoznaj wzorce kursywy
+2676	Zachowaj ligatury Unicode
+2677	Trzymaj nagłówki z następnym akapitem
+2678	Nie dziel akapitów
+2679	Interlinia
+2680	Linearyzuj tabele układu
+2681	Tabele z danymi nigdy nie są spłaszczane bez wyraźnego wyboru.
+2682	Dziel długie wyrazy
+2683	Zestaw marginesów
+2684	Zestawy to zwyczaje, a nie normy papieru. Edycja krawędzi zmienia marginesy na niestandardowe. Margines na oprawę dodaje się do krawędzi wewnętrznej lub do górnej, jeśli wskazuje na nią jego położenie.
+2685	Zastąp autora
+2686	Puste pole dziedziczy metadane książki.
+2687	Zastąp klucz sortowania autora
+2688	Puste pole dziedziczy metadane książki.
+2689	Zastąp opis
+2690	Puste pole dziedziczy metadane książki.
+2691	Zastąp ISBN
+2692	Puste pole dziedziczy metadane książki.
+2693	Zastąp język
+2694	Puste pole dziedziczy metadane książki. Określa język pliku PDF i utworzonej strony tytułowej; tekst książki jest składany i dzielony według własnego języka.
+2695	Wstaw stronę metadanych
+2696	Zastąp producenta
+2697	Puste pole dziedziczy metadane książki.
+2698	Zastąp datę publikacji
+2699	Puste pole dziedziczy metadane książki. Data taka jak 2026-05-01, 2026-05 lub 2026, którą plik PDF podaje jako datę utworzenia.
+2700	Zastąp wydawcę

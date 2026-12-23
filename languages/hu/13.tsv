@@ -1,0 +1,300 @@
+3601	nincs egyezés ebben a forrásban
+3602	{0} · {1} · {2}: {3}
+3603	Megfeleltetés
+3604	Erősítse meg, hogy a kijelölt sor összehasonlított helymegjelölése ugyanazt a szövegrészt nevezi meg, mint a mű egy másik sémájának helymegjelölése, és adja meg az ellenőrzött alapot. Egy másik mű sémájának helymegjelölése párhuzamként, külön felsorolva kerül rögzítésre.
+3605	Megfelelő séma
+3606	Megfelelő helymegjelölés
+3607	Alap (konkordancia, kiadás, oldal)
+3608	Megfeleltetés megerősítése
+3609	Megfeleltetés eltávolítása
+3610	Megjelenítés az ablaktáblájában
+3611	Megjelenítés minden forrásban
+3612	Előbb válassza ki az összehasonlítás egyik sorát.
+3613	A projekt megváltozott, amíg a kiadások összehasonlítása nyitva volt. Nyissa meg újra.
+3614	A(z) {0} megváltozott az összehasonlítás óta, ezért érintetlen maradt.
+3615	A(z) {0} nem látható; az egyezés megtekintéséhez jelenítse meg az ablaktábláját.
+3616	A(z) {0} ezen a helyen függőben lévő piszkozatot tartalmaz; előbb alkalmazza vagy vesse el.
+3617	Megjelenítve: {0}, itt: {1}.
+3618	Az aktív validálási profil nem engedélyezi a hivatkozáshoz szükséges span elemet és ID attribútumot.
+3619	Az aktív validálási profil nem engedélyezi a jegyzetes stílusú hivatkozáshoz szükséges jelölést: az a, aside, p és span elemet az id, href, epub:type, role és xmlns:epub attribútummal.
+3620	A könyv már tartalmazza a létrehozott irodalomjegyzéket itt: {0}, és egy könyvben csak egy lehet. Szerkessze vagy távolítsa el, mielőtt újat hoz létre.
+3621	Ez a dokumentum már tartalmazza a létrehozott irodalomjegyzéket, és egy könyvben csak egy lehet. Szerkessze vagy távolítsa el, mielőtt újat hoz létre.
+3622	Az irodalomjegyzék helye blokkok között vagy bekezdéshatáron van, nem címsorban, listában, táblázatban vagy szövegközi elemben.
+3623	A könyvben nincs feloldott hivatkozás vagy kifejezetten felvett rekord. Kapcsoljon össze egy hivatkozást, vagy jelöljön ki rekordokat az Irodalomjegyzék beállításaiban.
+3624	A stílus minden hivatkozott rekordot üres tételként jelenít meg, ezért nem került be irodalomjegyzék. Egészítse ki a rekordok metaadatait, vagy válasszon másik stílust.
+3625	Szöveg kijelölése helyett vigye a kurzort oda, ahová az irodalomjegyzék kerül.
+3626	Ez a dokumentum névtér-előtaggal írja az XHTML-t; az irodalomjegyzék csak az alapértelmezett XHTML-névteret használó dokumentumba szúrható be.
+3627	A könyv olvasási sorrendjében nincs olyan szerkeszthető dokumentum, amely befogadhatná az irodalomjegyzéket.
+3628	A(z) „{0}” hivatkozási stílus nem határoz meg irodalomjegyzéket. Válasszon olyan stílust, amelyben van.
+3629	Hivatkozás hozzáadásához vigye a kurzort egy bekezdés vagy más szövegblokk szövegébe, tagen és linken kívülre.
+3630	A kurzor egy másik hivatkozás szövegében van. Vigye a hivatkozás elé vagy mögé.
+3631	Ez a dokumentum nem része a könyv olvasási sorrendjének (spine), ezért a benne lévő hivatkozás nem kapna számot, és az irodalomjegyzékbe sem kerülne be. Az olvasási sorrend egyik dokumentumában adja hozzá a hivatkozást.
+3632	A hivatkozások frissítése előtt alkalmazza vagy vesse el a(z) {0} piszkozatát; a frissítés átírja ezt a dokumentumot.
+3633	A könyv olvasási sorrendjében nincs hivatkozás, és létrehozott irodalomjegyzék sincs, ezért nincs mit frissíteni. Előbb adjon hozzá vagy kapcsoljon össze hivatkozásokat.
+3634	A könyv vagy a hivatkozásai megváltoztak a frissítés előnézete óta. Frissítsen újra az aktuális változások áttekintéséhez.
+3635	A hivatkozási stílus ezekhez a rekordokhoz nem hoz létre szöveget. Válasszon más rekordokat, vagy adja meg a metaadataikat.
+3636	Csak olyan, egyetlen bekezdésen belüli kijelölés cserélhető, amely azonosító nélküli, teljes szövegközi elemeket tartalmaz, hivatkozásszöveget pedig nem. A hivatkozást inkább a kurzornál adja hozzá.
+3637	A projekt „{0}” hivatkozási stílusa nem érhető el ebben a BookProofban. Válasszon másik stílust; a könyvben lévő hivatkozások szövege nem változott.
+3638	A projekt importált „{0}” hivatkozási stílusa nem olvasható: {1} Válasszon másik stílust; a könyvben lévő hivatkozások szövege nem változott.
+3639	A hivatkozások egyértelműsítéséhez több mint {0} hivatkozás-előállítás szükséges.
+3640	A hivatkozási stílus vagy nyelvi fájl több mint {0} elemet tartalmaz, vagy {1} szintnél mélyebben ágyazza egymásba őket.
+3641	A bibliográfiai adatok többször tartalmazzák a(z) „{0}” tételazonosítót.
+3642	A(z) „{0}” ezzel a stílussal üres, mert hiányoznak a metaadatai.
+3643	Egyetlen hivatkozási nyelvi fájl sem felel meg a nyelvnek: {0}.
+3644	Egyetlen hivatkozási nyelvi fájl sem határozza meg a(z) „{0}” kifejezést; nem jelenik meg semmi.
+3645	Egy hivatkozás a(z) „{0}” tételre utal, amely nincs a bibliográfiai adatok között; kimarad.
+3646	{1}. sor: a(z) „{0}” stílusattribútum nem támogatott, és nincs hatása.
+3647	{1}. sor: a(z) „{0}” stíluselem nem támogatott, és nem jelenít meg semmit.
+3648	{1}. sor: a(z) „{0}” stílusbeállítás nem támogatott; az alapértelmezés érvényes.
+3649	További {0} hivatkozási észrevétel nem szerepel a listában.
+3650	A bibliográfiai adatok nem érvényes CSL JSON-adatok, vagy valamelyik tételnek nincs azonosítója.
+3651	A bibliográfiai adatok mérete meghaladja a(z) {0} bájtot.
+3652	A hivatkozási nyelvi fájl nem jól formált CSL nyelvi fájl.
+3653	A hivatkozási nyelvi fájl hosszabb {0} karakternél.
+3654	A hivatkozási stílusnak egyetlen hivatkozáshoz vagy tételhez több mint {0} előállítási lépésre van szüksége.
+3655	Ez egy függő hivatkozási stílus. Telepítse a szülőstílusát ({0}), és azt válassza ki.
+3656	A hivatkozási stílus rekurzívan vagy {0} szintnél mélyebben hív meg makrókat.
+3657	A hivatkozási stílus nem jól formált CSL 1.0 stílus.
+3658	A hivatkozási stílus hosszabb {0} karakternél.
+3659	A hivatkozási stílus a(z) „{0}” makrót hívja meg, amelyet nem határoz meg.
+3660	A CSL „{0}” verziója nem támogatott; válasszon CSL 1.0 stílust.
+3661	Egyszerre legfeljebb {0} hivatkozott tétel jeleníthető meg.
+3662	Egyszerre legfeljebb {0} bibliográfiai tétel jeleníthető meg.
+3663	{0} hozzáadva itt: „{1}”, {2}. PDF-oldal.
+3664	Importálva a könyv jelölőiből: hozzáadva: {0}, már rögzítve: {1}, meglévő helyekkel egyezik: {2}, ütközik velük: {3}, nem elhelyezve: {4}, nem a séma címkéje: {5}.
+3665	Befejező hely nélkül hozzáadott tartományok: {0}; a végük nem volt lehorgonyozható.
+3666	Más sémákat megnevező hivatkozásjelölők: {0} ({1}).
+3667	Ez a szöveg nincs betöltve.
+3668	Vigye a kurzort az olvasási sorrend egyik dokumentumának szövegébe, ne egy tagbe.
+3669	Ebben a dokumentumban nincs szöveg a kurzor után.
+3670	A kurzor utáni szöveg nincs azonosítóval rendelkező elemben; előbb adjon azonosítót a bekezdésnek.
+3671	A kurzornál lévő elem azonosítója ismétlődik, ezért a hely nem horgonyozható le.
+3672	Címkék ugyanazon a helyen
+3673	Kijelölt pár megerősítése
+3674	Ezen a helyen nincs másik címke
+3675	Művek közti párhuzam megerősítése
+3676	Párhuzam eltávolítása
+3677	Rögzítve: {0} párhuzamos ezzel egy másik műben: {1}. A Visszavonás eltávolítja.
+3678	Párhuzam eltávolítva: {0} és {1}. A Visszavonás visszaállítja.
+3679	{0} · párhuzamos szövegrész: {1}, itt: {2}: {3}
+3680	{0} = {1} (ugyanaz a hely)
+3681	Ezek a címkék már nem ugyanazon a helyen állnak, vagy a megfeleltetés már rögzítve van.
+3682	Mindkét címke a szöveg ugyanazon helyén áll.
+3683	a szkennelt oldal téglalapja rögzítve
+3684	Az OCR {0} szövegréteg nélküli oldalt olvasott be; nem olvasható oldalak: {1}.
+3685	A Tesseract OCR nincs telepítve, ezért a szövegréteg nélküli oldalak nem olvashatók be.
+3686	OCR-nyelvek a szövegréteg nélküli oldalakhoz (Tesseract-kódok, például deu+lat)
+3687	A(z) „{0}” nem Tesseract-nyelvkódok listája, mint például a deu+lat; semmi sem lett importálva.
+3688	A Tesseracthoz nincsenek betanított adatok ezekhez az OCR-nyelvekhez: {0}. Telepítse az adatokat, illetve módosítsa vagy törölje az OCR-nyelveket; semmi sem lett importálva.
+3689	Nincs megadva OCR-nyelv, ezért a szövegréteg nélküli oldalak nem lettek beolvasva.
+3690	Hozzáadás a kurzornál
+3691	A revízió jelölőinek importálása
+3692	Az eredeti jelölőinek importálása
+3693	Vigye a kurzort egy dokumentum szövegébe a Kód vagy a Tervező nézetben, majd nyissa meg újra a forráskoordinátákat.
+3694	az eredetiben
+3695	Adjon meg egy legfeljebb {0} karakteres címet az irodalomjegyzéknek.
+3696	Az irodalomjegyzék címe nem tartalmazhat XHTML-ben érvénytelen karaktereket.
+3697	Válasszon legalább egy rekordot a projekt bibliográfiai könyvtárából.
+3698	Ez a szöveg már ugyanezekhez a rekordokhoz van kapcsolva.
+3699	A kijelölt hivatkozástartomány már nem egyezik a revízióval. Jelölje ki újra.
+3700	A hivatkozás horgonyának módosítása előtt alkalmazza vagy vesse el a dokumentumának szerkesztéseit.
+3701	A hivatkozási könyvtár megváltozott. Nyissa meg újra, és próbálkozzon ismét.
+3702	A hivatkozási könyvtár érvénytelen vagy nem támogatott rekordokat vagy horgonyokat tartalmaz.
+3703	A hivatkozási rendszerek érvénytelen vagy nem támogatott műveket, forrásokat, sémákat, címkéket vagy koordinátákat tartalmaznak.
+3704	A projekt hivatkozási rendszerei hibás formátumúak itt: {0}.
+3705	Egy hivatkozási koordináta szövege már nem egyezik a revízióval. Jelölje ki újra.
+3706	A hivatkozási koordináta horgonyának módosítása előtt alkalmazza vagy vesse el a dokumentumának szerkesztéseit.
+3707	Legalább egy, legfeljebb {0} különböző szövegtanút hasonlítson össze.
+3708	Ez a megfeleltetés már rögzítve van.
+3709	A megfeleltetés egyazon mű kiadásait kapcsolja össze. Válassza ugyanazon mű valamelyik sémájának helymegjelölését.
+3710	A megfeleltetés két különböző séma helymegjelöléseit kapcsolja össze. Egy sémán belül az egyforma címkék eleve ugyanazt a szövegrészt nevezik meg.
+3711	Válasszon BibTeX- (.bib), RIS- (.ris) vagy CSL JSON-fájlt (.json).
+3712	Az irodalomjegyzék hibás formátumú adatokat tartalmaz, vagy nem UTF-8 kódolású.
+3713	A címke nem írható fel ebben a hivatkozási sémában.
+3714	A kijelölt dokumentumnak függőben lévő piszkozata van. Idézés előtt alkalmazza vagy vesse el, hogy a helymegjelölés az idézett szövegre vonatkozzon.
+3715	A séma nem határozható meg: a neve csak egyszerű szöveg lehet, és az előtagjával a címkéinek olvashatónak kell maradniuk.
+3716	A hivatkozási séma már nem létezik. Nyissa meg újra a forráskoordinátákat, és próbálkozzon ismét.
+3717	A hivatkozási séma már nem létezik ebben a projektben.
+3718	A hivatkozási rendszerek megváltoztak. Nyissa meg őket újra, és próbálkozzon ismét.
+3719	Jelölje ki a hivatkozás szövegét egy bekezdésen belül, tag megbontása nélkül.
+3720	Jelölje ki az idézendő szöveget a revízió olvasási sorrendjének egyik dokumentumában, tag megbontása nélkül.
+3721	A projekt hivatkozási rendszerei a formátum {0} verzióját használják; ez a BookProof a(z) {1} verziót olvassa. Nyissa meg a projektet újabb BookProofban.
+3722	A párhuzam két különböző mű szövegrészeit kapcsolja össze. Egyazon mű két sémájához erősítsen meg inkább megfeleltetést.
+3723	A jóváhagyott átnézési köteg megváltozott. Tekintse meg újra az aktuális hatókör előnézetét.
+3724	Válasszon forrásfájlt ehhez az átnézési köteghez.
+3725	Változás átnézése előtt nyisson meg egy Eredetit és egy Revíziót.
+3726	A munkamenet megváltozott az eltérés javítása közben. Az aktuális munkája megmaradt; végezze el újra az összehasonlítást.
+3727	Ez a változás XHTML-dokumentumok határán ível át. Szerkessze külön az érintett dokumentumokat.
+3728	Ez a változás elavult; végezze el újra az összehasonlítást.
+3729	Ez a változás csak létrehozott blokkelválasztókat érint. Szerkessze inkább a környező szöveget.
+3730	A Revízióra vonatkozó döntések elfogadása
+3731	+
+3732	Összes típus
+3733	Összes
+3734	Hozzáadva
+3735	Lábjegyzetek
+3736	Esetleg hiányzó szavak
+3737	Nyomtatott oldaltörések
+3738	Bekezdésszerkezet
+3739	Írásjelek
+3740	Szemantikai szerkezet
+3741	Stílus
+3742	Szöveg
+3743	Módosult
+3744	Az egyező szöveg blokktagjei különböznek. A szemantikai szerep megváltozott; a szerzői szándékot át kell nézni.
+3745	A beágyazott CSS forrása ugyanabban az erőforrásban eltér. A számított vizuális hatása ettől még azonos lehet.
+3746	A Revízió egyik lábjegyzetének nincs párja az Eredeti jegyzeteiben vagy folyó szövegében. Az automatikus párosítást át kell nézni.
+3747	Az Eredeti egyik lábjegyzetének nincs párja a Revízió jegyzeteiben vagy folyó szövegében. Az automatikus párosítást át kell nézni.
+3748	Egy lábjegyzet a fájlján belül vagy másik fájlba került; a párját a szövege és a hivatkozása azonosítja, és itt látható a benne lévő minden szövegváltozás is. Az automatikus párosítást át kell nézni.
+3749	Az Eredeti egyik lábjegyzete a Revízió folyó szövegében áll. Az automatikus párosítást át kell nézni.
+3750	Az Eredeti folyó szövegének egy része a Revízióban lábjegyzet. Az automatikus párosítást át kell nézni.
+3751	Egy párosított lábjegyzet hivatkozása más szövegben áll.
+3752	Egy párosított lábjegyzet hivatkozásának más a száma vagy a címkéje.
+3753	Egy párosított lábjegyzet szövege eltér.
+3754	Az egyező szövegben eltérnek a szemantikai tagek, a nyelv, a szerepek vagy a linkek céljai. Megfelelésüket és jelentőségüket át kell nézni.
+3755	Az azonos, egyező szövegben eltér a félkövér, a dőlt, a felső vagy az alsó index kiterjedése.
+3756	A Revízióban olyan nyomtatott oldaltörés van, amelynek nincs párja az Eredetiben. Az automatikus egyeztetést át kell nézni.
+3757	Az Eredeti egyik nyomtatott oldaltörésének nincs párja a Revízióban. Az automatikus egyeztetést át kell nézni.
+3758	Egy egyeztetett nyomtatott oldaltörés más szövegben áll: a törés áthelyeződött.
+3759	Egy egyeztetett nyomtatott oldaltörésnek más az oldalcímkéje.
+3760	Bekezdések lettek egyesítve: az egyező szöveg a revízió egyetlen bekezdésén belül átível az eredeti egyik bekezdéshatárán. Az erőforráshatár önmagában nem számít.
+3761	Egy bekezdés fel lett osztva: az egyező szöveg az eredeti egyetlen bekezdésén belül átível a revízió egyik bekezdéshatárán. Az erőforráshatár önmagában nem számít.
+3762	Ebben a szövegrészben csak az írásjelek térnek el. Ebből nem derül ki, melyik változat a helyes.
+3763	A jegyzetek vagy a metaadatok vizsgálata eltérést talált. Az automatikus egyeztetést és az eltérés jelentőségét át kell nézni.
+3764	Az egyező szövegben eltérnek az osztályok vagy a szövegközi stílusok forrásdeklarációi. A számított vizuális hatásuk ettől még azonos lehet.
+3765	A CSS forrásszövege eltér. A számított vizuális hatása ettől még azonos lehet.
+3766	A szöveg eltér. Az okát és a helyességét át kell nézni.
+3767	Egyes szavak csak az egyik oldalon fordulnak elő. A lehetséges kihagyás automatikus javaslat; szándékos hozzáadás vagy törlés is lehet.
+3768	{0} · {1}
+3769	{0} · {1} változás
+3770	{0} · {1} változás
+3771	 · {0}. sor
+3772	{0} · {1}\n{2}\n{3}
+3773	Eredeti: {0}\nRevízió: {1}
+3774	Változások áttekintése. {0}
+3775	Válasszon egy jelet a változás megkereséséhez.
+3776	Az áttekintésben nincs látható változás.
+3777	Fent: Eredeti. Lent: Revízió. A kitöltött jelek módosult szöveget fednek, az üres jelek beszúrás vagy törlés horgonyai. A körvonalak a kijelölt változást kötik össze. Az átlós jelek az átnézett változások. Egy sávra kattintva a legközelebbi látható változás jelölhető ki. A nyílbillentyűk az összehasonlítás sorrendjében lépnek; a Home/End az első/utolsó változásra ugrik; az Enter visszatér a kijelölt változáshoz. A sűrű jelek átfedhetik egymást; a billentyűzettel minden látható változás elérhető. A függőben lévő piszkozatok nem szerepelnek.
+3778	{0} / {1} · {2}
+3779	Változás: {0} / {1}: {2}; {3}.\nEredeti: {4}\nRevízió: {5}
+3780	 · {0}. oldal
+3781	{0} · {1} ¶ {2}
+3782	Átnézésre vár
+3783	Eltávolítva
+3784	Átnézve
+3785	Kihagyva
+3786	Változás típusa
+3787	Észlelt eltérés
+3788	Javaslat – átnézendő
+3789	Változástípusok és bizonyítékok
+3790	A véglegesített bizonyítékok írásvédett áttekintése. Az esetleg hiányzó szavakat át kell nézni. A szövegközi formázás és a CSS-forrás változása nem bizonyít látható hibát. A bekezdésekre vonatkozó bizonyítékok nem veszik figyelembe a fájlhatárokat. A szöveg és a szerkezet az összehasonlítás kiválasztott hatókörét követi; az oldalakra, jegyzetekre és metaadatokra vonatkozó észrevételek is szerepelnek. A függőben lévő piszkozatok nem.
+3791	{0} megfigyelés · szöveg hatóköre: {1}
+3792	Ismeretlen erőforrás
+3793	Az összehasonlítás az aktuális véglegesített forrásokat írja le.
+3794	Az összehasonlítás a véglegesített forrásokat írja le; a revízió piszkozatai függőben vannak, és nem szerepelnek benne.
+3795	 · véglegesített / függő piszkozatok
+3796	A véglegesített forrás megváltozott. Az összehasonlítás frissítéskor újul meg.
+3797	 · elavult
+3798	Egyben
+3799	24 változás
+3800	8 / 24 átnézve
+3801	8 átnézve
+3802	Főszöveg
+3803	Főszöveg + lábjegyzetek
+3804	Következő változás
+3805	Következő fájl
+3806	Nincs szöveghorgony
+3807	Ebben a típusban nincs megfigyelés.
+3808	Eredeti hivatkozás megnyitása
+3809	Eredeti forrás megnyitása
+3810	Revízió hivatkozásának megnyitása
+3811	Revízió forrásának megnyitása
+3812	Függőben
+3813	Dőlt stílus
+3814	Hiányzó szó
+3815	OCR-javítás
+3816	Bekezdéstörés
+3817	Írásjelek
+3818	Előző változás
+3819	Előző fájl
+3820	−
+3821	Eredeti szövegre visszaállítva: {0}; ezek már nem térnek el
+3822	Visszaállítva
+3823	Látható szövegrészek: {0}; új döntések: {1}; már átnézve: {2}; fájlok: {3}; kizárt szövegrészek: {4}.
+3824	Kizárt függő forráspiszkozatok: {0}. A Visszavonás a piszkozatok és a Revízió közös előzményeinek szabályait követi.
+3825	{0} · látható szövegrészek: {1} · új döntések: {2}
+3826	A köteg fájljai
+3827	Csak a felsorolt fájlok azon szövegrészei szerepelnek, amelyek megfelelnek a Változások aktuális szűrőinek. Ez a hatókör független a szerkesztőben látható területtől. Az Elfogadás megtartja a Revízió szövegét, és a forrás tartalmának másolása nélkül rögzíti a döntéseket. Az egész köteg egyetlen véglegesített visszavonási lépés; a Visszavonás csak a köteg döntéseit állítja vissza, a kötegen kívüli későbbi döntéseket megőrzi.
+3828	Hatókör: csak a Változások listában kijelölt, az aktuális szűrőkkel látható változások.
+3829	Hatókör: az itt lehorgonyzott látható szövegrészek: {0}. A Revízió megmarad.
+3830	Revízióra vonatkozó kötegelt döntések előnézete
+3831	Hatókör: az aktuális szűrőknek megfelelő Változások várólista a felsorolt fájlokban.
+3832	Teljes könyv átnézése
+3833	Átnézési szűrő
+3834	Átnézve
+3835	{0} átnézve
+3836	{0} / {1} átnézve
+3837	Keresés a változásokban…
+3838	Egymás mellett
+3839	Kihagyva
+3840	Változás: {0} / {1} · fájl: {2} / {3}
+3841	A véglegesített XHTML- és CSS-forrásokat soronként, a szövegek összehasonlításától külön hasonlítja össze. A fájlok párosítása elérési út szerint történik, az eltérő nevű dokumentumoké az olvasási sorrend szerint. A sorszámok az egyes oldalakra vonatkoznak.
+3842	{0} · {1} változás
+3843	Módosult fájl
+3844	Ebben a fájlban nincs módosult sor.
+3845	Források összehasonlítása
+3846	{0} (csak a revízióban)
+3847	{0} → {1}
+3848	{0} (csak az Eredetiben)
+3849	{0} / {1} változás{2}
+3850	{0}. változás · {1} · {2}
+3851	Javítás
+3852	Véglegesített változástípusok elemzése…
+3853	Az összehasonlítás megváltozott. Navigálás előtt nyissa meg újra a változástípusokat.
+3854	Összehasonlított tartalom: {0} · véglegesített források
+3855	Összehasonlítási beállítások
+3856	Összehasonlított tartalom: {0}. Térközkarakterek mellőzése: {1}. Feltételes elválasztójelek mellőzése: {2}. Rejtett szöveg: {3}. Véglegesített források; a függőben lévő piszkozatok nem szerepelnek az összehasonlításban. Az Aktuális HTML / Teljes EPUB csak a dokumentumnézetet szabályozza.
+3857	Összehasonlítási beállítások frissítve · véglegesített források · a piszkozatok megmaradtak
+3858	 · Egyéni
+3859	A szövegeltérések összehasonlításának egysége: {0}; a véglegesített források és a piszkozatok megmaradtak.
+3860	karakterek
+3861	szavak
+3862	Kizárva
+3863	Láb- és végjegyzetek
+3864	Változások csoportosítása fájlonként
+3865	Feltételes elválasztójelek mellőzése
+3866	A szöveg összehasonlításakor figyelmen kívül hagyja az U+00AD feltételes elválasztójeleket. A szokásos kötőjelek továbbra is számítanak. A forrás feltételes elválasztójelei megmaradnak.
+3867	Térközkarakterek mellőzése
+3868	A szemantikai szövegegységeket térközök nélkül hasonlítja össze. A szóhatárok, a kis- és nagybetűk, az írásjelek és a számok továbbra is számítanak. A könyv szövege és az exportált térközök nem változnak.
+3869	Rejtett szöveggel együtt
+3870	A támogatott CSS- és HTML-láthatósági szabályokkal elrejtett szöveget is figyelembe veszi. A parancsfájlok és a stíluskód továbbra is kimaradnak; az erőforrások soha nem futnak le és nem töltődnek le.
+3871	Belefoglalva
+3872	Beállítások · Teljes szöveg
+3873	Beállítások · Jegyzetek
+3874	Szemantikai szöveg
+3875	Forráseltérések
+3876	Szövegtartalom
+3877	A változástípusok vizsgálatához nyisson meg egy Eredetit és egy Revíziót.
+3878	A javítás alkalmazva lett a Revízióra.
+3879	A javítás megegyezik a Revízióval; a könyv nem változott.
+3880	Az Eredeti szövegrésze visszakerült a Revízióba.
+3881	A kiválasztott átnézési művelet feldolgozása…
+3882	A Revízióra vonatkozó rögzített döntések: {0}; már átnézve: {1}. Egyetlen Visszavonás visszaállítja a köteg döntéseit.
+3883	Az előnézetben látott szövegrészek már át vannak nézve. Nem jött létre új visszavonási lépés.
+3884	Átnézési szűrő: {0}; keresés: {1}; szöveg hatóköre: {2}.
+3885	nincs
+3886	Összehasonlított tartalom: {0}. Az aktuális várólista {1} változást mutat. Ez a köteg a várólista szűrői által elrejtett változásokat is tartalmazza.
+3887	A Revízió megmaradt; az átnézési döntés rögzítve van.
+3888	A Revízió e változása már át van nézve.
+3889	Kézzel ellenőrizve a PDF alapján, {0}. oldal · {1:yyyy-MM-dd HH:mm} UTC
+3890	A korábbi PDF-ellenőrzés ennél a változásnál/környezetnél elavult. A szkennelt kép megtekintése után ellenőrizze újra.
+3891	{0}: {1}
+3892	Véglegesített összehasonlítás · a revízió piszkozatai nincsenek behatárolva
+3893	{0}. változás · {1} · Véglegesített
+3894	Megtartja a revízió szövegét, és átnézettként jelöli meg a változást; egyik irányban sem történik másolás.
+3895	Alkalmazás és tovább
+3896	Beírja a javított szöveget a revízióba, és kijelöli a következő változást (javítás → Revízió); az Eredeti soha nem változik.
+3897	{0} / {1}
+3898	Változás: {0} / {1} · {2} · {3} · {4}
+3899	Jelölés függőként
+3900	Jelölés átnézettként

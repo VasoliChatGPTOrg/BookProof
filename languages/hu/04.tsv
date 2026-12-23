@@ -1,0 +1,300 @@
+901	{0} az egyetlen dokumentum az olvasási sorrendben.
+902	A csomagdokumentumban nincs {0} elem.
+903	A navigációs dokumentum az oldallista alkalmazása előtt módosult; nyissa meg újra az oldallistát.
+904	A page-list navigációban nincs szerkeszthető rendezett lista.
+905	A navigációs dokumentum a tartalomjegyzék alkalmazása előtt módosult. Nyissa meg újra a Tartalomjegyzéket.
+906	Ebben az EPUB-ban nincs szerkeszthető EPUB 3 navigációs dokumentum.
+907	Adjon meg egy azonosítót; az EPUB-hoz kötelező.
+908	Adjon meg egy címet; az EPUB-hoz kötelező.
+909	„{0}”: nem érvényes XML-azonosító.
+910	A(z) {0} azonosítót több tétel is használja.
+911	{0} nem alkalmazható: {1}
+912	„{0}”: nem médiatípus.
+913	Csak XHTML-tétel lehet a navigációs dokumentum.
+914	Csak egy tétel lehet a navigációs dokumentum.
+915	{0}: nincs egyetlen szerkeszthető értéke; változatlanul megmarad.
+916	{0}: nem lehet üres; a BookProof megőrzi a meglévő metaadatokat, és nem távolítja el őket.
+917	{0}: XML-ben nem tárolható karaktereket tartalmaz.
+918	Csak PNG-, JPEG-, GIF- és WebP-képek, valamint TrueType, OpenType, WOFF és WOFF2 betűtípusok cserélhetők; {0} típusa: {1}.
+919	A(z) {0} fájlban nincs „{1}” azonosítójú elem.
+920	A(z) {0} fájl nincs a könyvben.
+921	A manifest nem tartalmazza ezt a fájlt.
+922	Az olvasási sorrend {0} tétele nem olvasható XHTML-dokumentum.
+923	Az olvasási sorrend megnevezi a(z) „{0}” tételt, amely a manifestben nem szerepel.
+924	{0} többször szerepel az olvasási sorrendben.
+925	Az aktív validálási profil nem engedélyezi ezt a metaadatot: {0}.
+926	A csomag a manifest szerkesztésének alkalmazása előtt módosult; nyissa meg újra a manifestet.
+927	A csomag metaadatai a szerkesztés alkalmazása előtt módosultak. Nyissa meg újra a Metaadatokat.
+928	A csomagdokumentumban nincs metadata elem.
+929	A csere nem haladhatja meg az erőforrások 64 MiB-os korlátját.
+930	A cserefájl típusa {0}, de {1} típusa {2}. Válasszon azonos formátumú fájlt, hogy a hivatkozásai és a manifestbejegyzése helyes maradjon.
+931	A csere bájtjai megegyeznek a következőével: {0}; semmi sem módosult.
+932	Cserének PNG-, JPEG-, GIF- vagy WebP-képet, illetve TrueType, OpenType, WOFF vagy WOFF2 betűtípust válasszon.
+933	A revízió módosult {0} cseréje előtt. Válassza ki újra a cserét.
+934	Bejegyzés hozzáadása
+935	Oldal hozzáadása
+936	Alkalmazás
+937	Manifest alkalmazása
+938	Metaadatok alkalmazása
+939	Oldallista alkalmazása
+940	Tartalomjegyzék alkalmazása
+941	A tartalom a linkjeivel együtt áthelyezve ide: {0}. A Visszavonás visszahelyezi.
+942	A kiválasztott kép megkapja az EPUB borítótulajdonságát; a szövegben való egyéb használatai és a bájtjai nem változnak.
+943	Borítókép
+944	A könyv nem nevez meg borítóképet.
+945	Könyv metaadatai
+946	Összeállítás oldaljelölőkből
+947	Címke
+948	{0}. bejegyzés: {1}
+949	Cél
+950	(nincs címke)
+951	{0}, {1}. szint, {2}. {3}
+952	{0} · az olvasási sorrendben az előző bejegyzés előtt áll
+953	{0}
+954	{0} · olvasási sorrend: {1}
+955	Aktuális borító: {0}
+956	Cím
+957	{0} tartalma hozzáadva a következő végéhez: {1}, és minden rá mutató link követi. A Visszavonás ismét szétválasztja őket.
+958	Tartalomjegyzék szerkesztése
+959	Fájlnév
+960	Betűket, számjegyeket, kötőjeleket, aláhúzásjeleket és pontokat használjon. Az átnevezett fájl a mappájában marad, megőrzi a kiterjesztését, és minden rá mutató link ugyanabban a lépésben frissül.
+961	Képfájl importálása…
+962	Behúzás
+963	Azonosítók, médiatípusok és tulajdonságok szerkesztése. A módosított azonosító az olvasási sorrendben és a csomag többi hivatkozásában is lecserélődik; a href módosításához nevezze át az erőforrást.
+964	Azonosító
+965	Médiatípus
+966	Tulajdonságok
+967	{0} tétel; {1} problémás.
+968	A kijelölt dokumentum egyesítése a következővel
+969	Egyesítés a következő dokumentummal
+970	Szerző
+971	A módosított értékek egyetlen, visszavonható lépésben kerülnek a csomagba. Minden más metaadatelem, attribútum és pontosítás megmarad, és semmi sem törlődik.
+972	Azonosító
+973	Változatlanul megőrizve: {0}
+974	Nyelv (BCP 47)
+975	Cím
+976	Áthelyezés a következő dokumentumba
+977	Áthelyezés az előző dokumentumba
+978	Lejjebb
+979	Feljebb
+980	A kijelölt blokkok áthelyezése a következő dokumentumba
+981	A kijelölt blokkok áthelyezése az előző dokumentumba
+982	Egyéb metaadatok
+983	Behúzás csökkentése
+984	Minden sor egyszer nevez meg egy nyomtatott oldalt, és az oldaljelölőjére mutat az olvasási sorrendben. A tartalomjegyzék és az olvasási sorrend nem változik.
+985	Oldalszám
+986	{0} oldal; {1} problémás.
+987	Oldaljelölő linkje
+988	Eltávolítás
+989	Eltávolítás
+990	Könyvborító
+991	Tartalomjegyzék készítése
+992	Manifest
+993	Oldallista
+994	Felosztás e blokk előtt
+995	{0} felosztása a kiválasztott blokk előtt, új dokumentumba
+996	A dokumentum blokkjai
+997	hibás linkek: {0}
+998	{0} piszkozatában hiba van. Az utolsó érvényes szövege látható.
+999	A csomag piszkozata nem olvasható, ezért az alkalmazott szerkezet látható: {0}
+1000	nyelv: {0}
+1001	{0} itt: {1}
+1002	A fájl linkjei
+1003	Következő probléma
+1004	Válasszon egy dokumentumot a blokkjai megtekintéséhez.
+1005	A könyvnek nincs tartalomjegyzéke.
+1006	Ezt a fájlt egyetlen link sem kapcsolja össze másikkal.
+1007	a lineáris olvasási sorrenden kívül
+1008	{0} megnyitva.
+1009	Szerkezet áttekintése
+1010	Tartalomjegyzék
+1011	Manifest szerkesztése
+1012	A revíziónak nincsenek szerkezeti csomópontjai.
+1013	Ugrás
+1014	Fájlok (manifest)
+1015	{0} — probléma: {1}
+1016	Olvasási sorrend (spine)
+1017	{0}. {1}
+1018	Tartalomjegyzék-bejegyzések: {0}; dokumentumok az olvasási sorrendben: {1}; fájlok: {2}; problémák: {3}.
+1019	Szerkezet
+1020	{0} a beolvasása óta módosult, ezért semmi sem nyílt meg.
+1021	A könyv szerkezetének beolvasása…
+1022	cím: „{0}”
+1023	Ez használja: {0} ({1})
+1024	Ezt használja: {0} ({1})
+1025	Tartalomjegyzék
+1026	Mindegyik bejegyzés az olvasási sorrend egyik dokumentumára vagy annak egy címsorára mutat. Egy bejegyzés legfeljebb egy szinttel lehet mélyebb az előtte állónál, és meg vannak jelölve azok, amelyek az olvasási sorrendben megelőzik az előző bejegyzést. Csak a toc lista íródik újra, egyetlen, visszavonható lépésben.
+1027	Címsorok bevonása
+1028	A bejegyzések a címsorokból készülnek az olvasási sorrend szerint, és átnézésre megnyílnak a tartalomjegyzék szerkesztőjében. A meglévő bejegyzések címkéi és az érvényes kézi bejegyzések megmaradnak; az alkalmazásig semmi sem íródik be.
+1029	Címsorok 1–{0}. szintig
+1030	Használat borítóként
+1031	›
+1032	További {0} elem
+1033	{0} kijelölése
+1034	A tartalomjegyzék szerkesztése előtt alkalmazza vagy vesse el a navigációs dokumentum piszkozatát.
+1035	Borító beállítva: {0}.
+1036	A revízió a borító kiválasztása közben módosult; válassza ki újra.
+1037	A borító módosítása nem sikerült.
+1038	Manifest frissítve: {0} tétel módosult.
+1039	A manifest módosítása nem sikerült.
+1040	A manifest nem változott.
+1041	Metaadatok
+1042	A metaadatok módosultak. A Visszavonás visszaállítja, a Mentés a projektben is megőrzi a változást.
+1043	A metaadatok módosítása nem sikerült: {0}
+1044	A metaadatok nem változtak.
+1045	Nyisson meg egy navigációs dokumentumot tartalmazó EPUB-revíziót a tartalomjegyzéke szerkesztéséhez.
+1046	Oldallista alkalmazva, {0} oldallal.
+1047	Az oldallista módosítása nem sikerült.
+1048	Az oldallista nem változott.
+1049	A tartalomjegyzék módosult. A Visszavonás visszaállítja, a Mentés a projektben is megőrzi a változást.
+1050	A tartalomjegyzék módosítása nem sikerült: {0}
+1051	A tartalomjegyzék nem változott.
+1052	{0} Azonosító nélküli, kihagyott címsorok: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} véglegesített bájt\n\n{6}
+1054	Csak PNG-, JPEG-, GIF- és WebP-képek, valamint TrueType, OpenType, WOFF és WOFF2 betűtípusok cserélhetők.
+1055	Az eredeti erőforrásai írásvédettek.
+1056	{0} cseréje
+1057	A csere megőrzi ezt az elérési utat, a hivatkozásait és a manifestbejegyzését; a Visszavonás visszaállítja a korábbi bájtokat.
+1058	Az erőforrás cseréje nem sikerült: {0}
+1059	{0} · {1} · az erőforrás metaadatai a Vizsgálóban
+1060	{0} lecserélve, {1:N0} bájt; az elérési útja, a hivatkozásai és a manifestbejegyzése nem változott. A Visszavonás visszaállítja a korábbi bájtokat.
+1061	Jelölje ki a revízió egyik képét vagy betűtípusát a Könyv panelen a cseréjéhez.
+1062	Dokumentum hozzáadása
+1063	Hivatkozások keresése
+1064	Előrébb az olvasási sorrendben
+1065	Hátrébb az olvasási sorrendben
+1066	Fájl eltávolítása
+1067	Fájl átnevezése
+1068	{0} hozzáadva. A Visszavonás ismét eltávolítja.
+1069	{0} áthelyezve az olvasási sorrendben. A Visszavonás visszahelyezi.
+1070	A fájlművelet nem lett alkalmazva: {0}
+1071	{0} a manifestbejegyzésével együtt eltávolítva. A Visszavonás visszaállítja.
+1072	{0} átnevezve erre: {1}, minden rá mutató linkkel együtt. A Visszavonás visszaállítja a régi nevet.
+1073	Új dokumentum
+1074	{0} felosztása a kurzornál, új dokumentumba
+1075	{0} felosztva; a folytatása itt van: {1}, az olvasási sorrendben utána, és az áthelyezett azonosítókra mutató linkek követik.
+1076	A forrás vagy a kurzor az új dokumentum elnevezése közben módosult; semmi sem lett felosztva.
+1077	A kijelölt kép vagy betűtípus cseréje
+1078	Nyisson meg egy EPUB-revíziót a csomag metaadatainak szerkesztéséhez.
+1079	A metaadatok szerkesztése előtt alkalmazza vagy vesse el a csomagdokumentum piszkozatát.
+1080	Könyv metaadatainak szerkesztése
+1081	Dokumentum hozzáadása a kijelölt után
+1082	A kijelölt fájl átnevezése
+1083	A kijelölt fájl eltávolítása
+1084	A kijelölt dokumentum előrébb mozgatása
+1085	A kijelölt dokumentum hátrébb mozgatása
+1086	Nyisson meg egy EPUB-revíziót a fájljainak hozzáadásához, átnevezéséhez, eltávolításához vagy átrendezéséhez.
+1087	Előbb jelölje ki a revízió egyik fájlját a Könyv panelen.
+1088	Szakasztörés
+1089	A kijelölt fájlra mutató hivatkozások keresése
+1090	Az észrevételek megnevezik, mi hiányzik és hol; leírást a program nem talál ki. A kontraszt ellenőrzése a könyvben megadott színekre terjed ki; a szín nélküli szöveg feketének, az oldal fehérnek számít. A képeken lévő és az áttetsző színű szöveget szemmel ellenőrizze.
+1091	Akadálymentességi vizsgálat: {0} hiba, {1} figyelmeztetés.
+1092	Ismétlődő címsor ugyanazon a szinten
+1093	Üres címsor
+1094	{0} · {1} · {2} · {3}
+1095	Kép helyettesítő szöveg nélkül
+1096	Link szöveg nélkül
+1097	Túl kis kontrasztú szöveg
+1098	A csomag nem deklarálja a könyv nyelvét
+1099	A dokumentum nem deklarál nyelvet
+1100	A címsor kihagy egy szintet
+1101	SVG cím vagy címke nélkül
+1102	Táblázat fejléccellák nélkül
+1103	Összes kategória
+1104	Összes súlyosság
+1105	Beágyazott style attribútumok engedélyezése
+1106	Ellenőrzött generált stílusosztályok engedélyezése
+1107	Attribútumok
+1108	Osztályok
+1109	CSS-tulajdonságok
+1110	Elemek
+1111	Metaadatok
+1112	Metaadat-tulajdonságok
+1113	Profil alkalmazása
+1114	Exportálás tiltása, amíg a validálás hibát jelez
+1115	Véglegesített revízió
+1116	Véglegesített revízió + az eredeti szemantikai vizsgálata
+1117	Részletek
+1118	A piszkozat elemzése nem sikerült. {0}
+1119	Piszkozat előnézete · {0} változás · {1} hiba · {2} figyelmeztetés
+1120	Piszkozat előnézete · {0} hiba · {1} figyelmeztetés
+1121	Hiba
+1122	Hibák
+1123	Validálási problémák szűrése kategória szerint
+1124	Validálási problémák szűrése súlyosság szerint
+1125	Aktuális
+1126	Elavult
+1127	Kategória
+1128	Súlyosság
+1129	Állapot
+1130	 · A BookProof belső ellenőrzései · az EPUBCheck nem futott
+1131	A könyv XHTML-jében nincs akadálymentességi észrevétel.
+1132	Nincs validált revízió.
+1133	Nincs validált revízió
+1134	A validáláshoz nyisson meg egy revíziót.
+1135	A kijelölt probléma forrásának megnyitása
+1136	Forrás megnyitása
+1137	„{0}” itt: {1} szóközt tartalmaz; soronként egy nevet írjon.
+1138	A revízió még nincs validálva.
+1139	Akadálymentességi vizsgálat
+1140	Keresés a problémákban
+1141	A táblázat szűrése az észrevétel szövege, szabálya, súlyossága, kategóriája, állapota vagy forráshelye szerint.
+1142	Javaslat
+1143	Javaslatok
+1144	{0}. Aktiválja a véglegesített tartalom validálásához és a Validálás megnyitásához. A függőben lévő piszkozatok megmaradnak, és nem szerepelnek ebben az ellenőrzésben.
+1145	{0} · az egész könyvre vonatkozó észrevétel
+1146	{0} · projektverzió: {1} · {2} hiba · {3} figyelmeztetés
+1147	{0} hiba · {1} figyelmeztetés
+1148	A piszkozatok nincsenek validálva · utolsó véglegesített ellenőrzés: {0}
+1149	Nem validált piszkozatok
+1150	A validálás nem sikerült
+1151	A validálás nem sikerült · nincs eredmény · {0}
+1152	A validálás nem sikerült · nincs eredmény
+1153	CSS
+1154	Linkek és azonosítók
+1155	Jelölések
+1156	Jegyzetek
+1157	Az eredeti vizsgálata
+1158	Egyéb
+1159	Csomag
+1160	Oldalak
+1161	 · Nem validált piszkozatok ({0} függőben, {1} érvénytelen)
+1162	Validálás: nincs revízió
+1163	Validálás függőben
+1164	 · Nem validált piszkozatok ({0} függőben)
+1165	{0} hiba · {1} figyelmeztetés · {2} javaslat
+1166	Validálási problémák
+1167	Hibák, figyelmeztetések és javaslatok a véglegesített tartalomhoz. Az ellenőrzött forrás megnyitásához nyomja le az Enter billentyűt, vagy kattintson duplán. A függőben lévő piszkozatok megmaradnak.
+1168	Validálási profil
+1169	A Validálás és az Exportálás ehhez a profilhoz méri a revíziót. Az alkalmazott változás bekerül ebbe a projektbe, és vele együtt mentődik; soronként egy nevet írjon.
+1170	Szabály: {0}
+1171	Elavult validálás
+1172	 · Elavult eredmények; futtassa a Validálást
+1173	Elavult eredmények · futtassa a Validálást
+1174	A BookProof által generált, változatlan stíluslapok (elnevezett stílusok és közvetlen formázás) osztályainak engedélyezése. A deklarációik csak a profilban engedélyezett CSS-tulajdonságokat használhatják. Az osztály előtagja önmagában nem jelent jóváhagyást.
+1175	Figyelmeztetés
+1176	Figyelmeztetések
+1177	A könyv a vizsgálat után módosult; futtassa újra.
+1178	A validálási probléma megnyitása nem sikerült: {0}
+1179	Ez az észrevétel az egész könyvre vonatkozik, nincs egyetlen forráshelye. Nézze át a szabályát és a részleteit.
+1180	A validálási probléma elavult; futtassa a Validálást, és jelölje ki az aktuális észrevételt.
+1181	A validált forrás módosult; futtassa a Validálást, mielőtt ehhez az észrevételhez ugrik.
+1182	Nincs elérhető validálási pillanatkép. Előbb futtassa a Validálást.
+1183	 · piszkozatok kihagyva
+1184	 · az elavult véglegesített eredmények megjelölve
+1185	A validálási jelentés exportálva HTML-ként
+1186	A validálási jelentés exportálva JSON-ként · {0} · rögzített projektverzió: {1}{2}{3}
+1187	A validálás forrása vagy eredménye a célfájl kiválasztása közben módosult. Exportálja újra a jelentést.
+1188	A validálási jelentés exportálva szövegként
+1189	{0} {1}. Egyetlen fájl sem lett kiírva.
+1190	{0} {1}. Egyetlen fájl sem lett kiírva; minden piszkozat függőben marad.
+1191	{0} Nézze át a kijelölt, az egész könyvre vonatkozó validálási problémát. Egyetlen fájl sem lett kiírva.
+1192	A piszkozat a hibája megnyitása közben módosult. Próbálja újra a mentést vagy az exportálást az aktuális forrással.
+1193	HTML validálási jelentés exportálása
+1194	Szöveges validálási jelentés exportálása
+1195	A rögzített validálási pillanatkép exportálása JSON-ként; a hatókör, a verzió, a helyek, az elavultság és a kihagyott piszkozatok külön szerepelnek benne. Ez nem alkalmazza a piszkozatokat, és nem menti a projektet.
+1196	A jelentés exportálása nem sikerült: {0} Próbálja újra, ha készen áll.
+1197	JSON validálási jelentés exportálása
+1198	Válasszon JSON-, HTML- vagy szöveges célfájlt a validálási jelentésnek.
+1199	A jelentésnek az eredetitől, a revíziótól, a PDF-től és a projekt bemeneti fájljától eltérő elérési utat kell használnia.
+1200	Súlyosság|Szabály|Hely|Üzenet|Részletek

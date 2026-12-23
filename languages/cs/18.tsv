@@ -1,0 +1,300 @@
+5101	Jazyk vybraného prvku…
+5102	Začněte otevřením souboru EPUB
+5103	Značka BookProof nemá vektorovou cestu.
+5104	Značka BookProof musí používat svůj kanonický rozměr zobrazení 24 jednotek.
+5105	V tomto sestavení chybí srbský katalog rozhraní.
+5106	{0} · {1}\n\nTento dokument má nepoužitý koncept. Uložení projektu zahrne všechny otevřené koncepty. Volba Zahodit se týká jen tohoto konceptu. Zavření nikdy neodebere prostředek z EPUB.
+5107	Tento nález popisuje použitý obsah; jeho zdroj má nepoužitý koncept. Koncept použijte nebo zahoďte a spusťte validaci, nebo použijte aktuální diagnostiku syntaxe zdroje.
+5108	Neošetřený objekt, který není typu Exception: {0}
+5109	UTF-8
+5110	UTF-8 při použití
+5111	Validační profil změněn · používá ho validace i export · uložením projektu ho zachováte
+5112	Validace: {0}
+5113	Počkejte na dokončení aktuální operace nástroje nebo dokumentu.
+5114	XHTML
+5115	Systémová schránka není k dispozici.
+5116	Tento příkaz není pro vybraný zdroj k dispozici.
+5117	Nahradit…
+5118	Obrázek nelze dekódovat.
+5119	Pomocné značky jen pro zobrazení: · mezera, → tabulátor, ° pevná mezera, ¬ měkký spojovník, ↵ zalomení řádku, ¶ konec odstavce. Při kopírování a exportu zůstane původní text.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Jazyk rozhraní: {0} · otevřený pracovní prostor ho už používá · jazyk knihy se nezměnil
+5123	Změnit tag
+5124	Písmo textu
+5125	Otevírá se…
+5126	Zrušeno · pracovní prostor nemá nové výsledky až do dalšího načtení
+5127	Porovnává se a rozvrhuje…
+5128	Probíhá validace…
+5129	Vykresluje se stránka PDF…
+5130	Hledá se…
+5131	akce rozhraní
+5132	Hledat všude (dvakrát Shift); jen příkazy: {0}
+5133	Vykreslí vlastní značky tištěných stránek knihy (doc-pagebreak) s popisky stránek. BookProof si konce stránek nikdy nevymýšlí: v knize bez značek nejsou žádné.
+5134	Systém macOS umístil tuto nepodepsanou kopii BookProof do karantény. Pokud jejímu zdroji důvěřujete, povolit otevření jen této kopie? [y/N]
+5135	Spusťte BookProof.sh v Terminálu, zkontrolujte staženou kopii a před otevřením ji povolte.
+5136	Spuštění BookProof zrušeno.
+5137	Systém macOS nemohl tuto kopii BookProof povolit. Zkontrolujte, zda můžete měnit její složku, a spusťte BookProof.sh znovu.
+5138	Kontrola integrity souborů balíčku BookProof se nezdařila. Přečtěte si podrobnosti výše a pak stáhněte a rozbalte novou kopii z oficiálního vydání na GitHubu.
+5139	Motiv aplikace
+5140	Kategorie
+5141	{0} {1}
+5142	Nálezy validace podle kategorie: {0}
+5143	Vypsat problémy validace všech kategorií
+5144	Vypsat jen problémy validace v kategorii {0}
+5145	Validace zrušena · poslední dokončený výsledek zůstává
+5146	Koncepty ({0})
+5147	Minimalizovat okno
+5148	Maximalizovat nebo obnovit okno
+5149	Zavřít okno
+5150	Jazyk {0}
+5151	Pás karet
+5152	Není vybrán žádný text
+5153	Podtrhne text formátovaný přímo, atributem style nebo vytvořenou formátovací třídou, na rozdíl od textu, který jen dědí pojmenované styly. Značky se do knihy nikdy nedostanou.
+5154	Vyznačí text, který se mezi porovnávanými knihami liší. Vypnutí značek zachová porovnání, jeho filtry i vybranou změnu; značky se do knihy nikdy nedostanou.
+5155	Odebrat z projektu: {0}?
+5156	Aktualizovat záznamy ze Zotera
+5157	Výška řádku
+5158	Zvolte originál knihy nebo PDF, se kterým se má revize porovnat
+5159	Úpravy
+5160	Porovnání
+5161	Čtení
+5162	Tisk / Sazba
+5163	Struktura
+5164	Kontrola / Korektura
+5165	Publikování
+5166	Styly / Typografie
+5167	Reference / Výzkum
+5168	Přístupnost
+5169	Automatizace
+5170	Návrhář prostorů
+5171	Pracovní prostor {0}
+5172	Pracovní prostor {0} už je otevřený.
+5173	Místa, kde revize uvádí {0}, vypsaná příkazem Najít: {1}.
+5174	Neplatná nebo duplicitní kategorie hledání {0}.
+5175	Neplatná nebo duplicitní registrace nabídky aplikace pro {0}.
+5176	Neplatná nebo duplicitní registrace pásu karet pro {0}.
+5177	Registrace pracovního prostoru {0} chybí, je duplicitní nebo neplatná.
+5178	Pracovní prostor s názvem {0} nebo se stejnou identitou už je uchován. Nahradit ho, nebo ponechat oba a přidat k názvu číslo?
+5179	Nahradit
+5180	Ponechat oba
+5181	Nabízí názvy, atributy, třídy, ID a odkazy XHTML při psaní tagu. Nic se nevloží, dokud nezvolíte některou možnost; {0}+mezerník možnosti vždy vyvolá.
+5182	První spuštění v systému macOS: spusťte BookProof.sh v Terminálu. Toto sestavení nemá podpis Apple Developer ID a není notarizované. macOS může nepodepsanou staženou aplikaci označit za poškozenou. Spouštěč zkontroluje všechny soubory aplikace v balíčku a pak se zeptá, zda má zrušit karanténu jen pro tuto aplikaci BookProof.app. Povolte jen soubor, jehož zdroji důvěřujete. Po povolení lze BookProof.app otevírat běžným způsobem.
+5183	Profil
+5184	Vzhled stránky
+5185	Vazba
+5186	Sloupce
+5187	Náhled
+5188	Nastavení
+5189	Písma
+5190	Zarovnání
+5191	Mezery
+5192	Tok textu
+5193	CSS a styly
+5194	Text
+5195	Heuristika
+5196	Struktura
+5197	Transformace
+5198	Kontrola
+5199	Obálka
+5200	Obsah a rejstřík
+5201	Záhlaví a zápatí
+5202	Výstup
+5203	Arch a vazba
+5204	Rozsah výstupu
+5205	Kontrola před tiskem
+5206	Tisk
+5207	Zvolte náhradní obrázek obálky
+5208	Náhled tisku
+5209	Toto vydání programu neobsahuje nástroje pro reference.
+5210	Toto vydání programu neobsahuje Zotero.
+5211	Neplatná nebo duplicitní registrace panelu pro {0}.
+5212	Tento panel není v tomto vydání programu nainstalován.
+5213	Porovnat vydání
+5214	Importovat bibliografickou knihovnu
+5215	Referenční lokátory
+5216	Použité zdroje
+5217	Obnovit citace a bibliografii
+5218	Zdrojové souřadnice
+5219	Připojení k Zoteru
+5220	Připojení k webovému API Zotero
+5221	Katalog rozhraní {0} nemá text v jazyce {1}
+5222	EPUB 2 vyžaduje, aby prvek spine odkazoval na položku NCX v manifestu.
+5223	NCX v EPUB 2 musí obsahovat navigační mapu s aspoň jednou položkou.
+5224	EPUB 2 nepodporuje tyto prvky XHTML: {0}.
+5225	EPUB 3 vyžaduje v manifestu právě jednu položku s vlastností nav.
+5226	Navigační dokument EPUB 3 musí obsahovat navigační prvek toc.
+5227	Tato pravidla EPUB vyžadují platný balíček OPF.
+5228	Vybraná pravidla vyžadují verzi balíčku {0}. Nalezena verze {1}.
+5229	Importované šablony stylů je třeba zkontrolovat samostatně; vnořené prostředky se nestahují.
+5230	Adresa URL v CSS vede mimo knihu.
+5231	{0}: pravidla content/counter zkontrolujte odděleně od porovnání textu.
+5232	Metadata: {0}
+5233	Změněno
+5234	Chybí odkaz zpět na toto místo.
+5235	Chybí href
+5236	(bez ID)
+5237	Na stránku nelze odkázat pomocí ID.
+5238	Přidejte ke značce stránky aria-label nebo title.
+5239	POZNÁMKA V ORIGINÁLU\n{0}\n\nPOZNÁMKA V REVIZI\n{1}
+5240	Metadata balíčku
+5241	{0} · ověřte pozici značky
+5242	{0}: počet značek {1}. Rozlišují se podle dokumentu a ID.
+5243	Nefunkční odkaz na poznámku pod čarou
+5244	Nefunkční vnitřní odkaz
+5245	CSS skrývá obsah
+5246	Import CSS
+5247	Analýza CSS
+5248	Duplicitní ID
+5249	Kompatibilita obsahu EPUB
+5250	Navigace EPUB
+5251	Verze balíčku EPUB
+5252	Obsluha události
+5253	Spustitelná adresa URL
+5254	Externí prostředek CSS
+5255	Externí prostředek
+5256	Poznámka pod čarou přidána
+5257	Kontext kotvy poznámky pod čarou změněn
+5258	Texty poznámek pod čarou
+5259	Popisek poznámky pod čarou změněn
+5260	Poznámka pod čarou přesunuta
+5261	Poznámka pod čarou přesunuta do běžného textu
+5262	Poznámka pod čarou vyňata z běžného textu
+5263	Odkazy na poznámky pod čarou
+5264	Poznámka pod čarou odebrána
+5265	Text poznámky pod čarou změněn
+5266	Obsah vytvořený pomocí CSS
+5267	Skrytý obsah
+5268	Import
+5269	Vložený styl
+5270	Chybí zpětný odkaz poznámky
+5271	Chybí šablona stylů
+5272	Kontext stránky změněn
+5273	Chybí ID stránky
+5274	Popisek stránky změněn
+5275	Chybí popisek stránky
+5276	Cíl v seznamu stránek není značka stránky
+5277	Značka stránky přidána
+5278	Značka stránky odebrána
+5279	Opakovaný popisek stránky
+5280	Neschválený atribut
+5281	Neschválená třída
+5282	Neschválená vlastnost CSS
+5283	Neschválený prvek
+5284	Neschválená metadata
+5285	Poznámka pod čarou bez odkazu
+5286	PŘED ZMĚNOU\n{0}\n\nPO ZMĚNĚ\n{1}
+5287	Celá kniha
+5288	Neplatný profil.
+5289	Aktivní validační profil nepovoluje zkopírované řádkové formátování.
+5290	{0} a další ({1})
+5291	Aktivní validační profil nepovoluje: {0}. Upravte koncepty nebo výslovně změňte profil; koncepty zůstávají zachovány.
+5292	Použití těchto konceptů by způsobilo: {0}. Opravte je; koncepty zůstávají zachovány a kniha se nezměnila.
+5293	Ve validačním profilu chybí {0}.
+5294	Zkopírované řádkové formátování obsahuje nepodporovanou značku.
+5295	Každý řádek náhrad musí mít přesně tři sloupce oddělené tabulátory.
+5296	Slovo {0} má pro {1} náhrady, které si odporují.
+5297	Kresbu přidáte kreslením na odstavec.
+5298	Zadejte platný jazyk, jedno zdrojové slovo a použitelnou náhradu.
+5299	Vázaná slova musí být neprázdné tokeny bez prázdných znaků.
+5300	Zadejte neprázdný výraz, který obsahuje písmena.
+5301	Nastavení typografických oprav je neplatné.
+5302	Zadejte neprázdný doslovný vzor a platnou náhradu ve tvaru staré => nové.
+5303	Nález tuto náhradu nenabízí.
+5304	Nejprve vyberte text, ke kterému chcete přidat anotaci.
+5305	Před zobrazením náhledu vyberte aspoň jednu konkrétní opravu.
+5306	Pro opravy uvozovek, vázání slov nebo OCR zvolte platný jazykový tag.
+5307	Systémové úložiště přihlašovacích údajů požadavek odmítlo nebo ho nedokázalo provést.
+5308	Systémové úložiště přihlašovacích údajů neodpovědělo včas.
+5309	Název přihlašovacího údaje se skládá z 1 až 64 písmen ASCII, číslic, spojovníků, podtržítek nebo teček.
+5310	Tento systém nenabízí zabezpečené úložiště přihlašovacích údajů, proto se tajný údaj neuchoval.
+5311	Knihovna referencí odpověděla ve formátu, který BookProof nečte.
+5312	Knihovna referencí v počítači se čte jen z tohoto počítače.
+5313	Aplikace knihovny referencí na tomto počítači neodpovídá.
+5314	Moje knihovna
+5315	Tento poskytovatel uvedenou knihovnu referencí nenabízí.
+5316	Klíč API Zotero nemá oprávnění číst žádnou knihovnu.
+5317	Klíč API Zotero se skládá jen z písmen a číslic.
+5318	Zotero odmítlo klíč API. Znovu se neodešle, dokud se nepřipojíte s platným klíčem.
+5319	Zotero požádalo BookProof, aby s dalším dotazem počkal. Zkuste to znovu za několik minut.
+5320	Webové API Zotero není dosažitelné. Zkontrolujte připojení k internetu.
+5321	Připojit
+5322	Odpojit
+5323	Zkontrolovat znovu
+5324	Hledá se Zotero na tomto počítači…
+5325	Zotero běží a jeho knihovnu lze číst.
+5326	Zotero na tomto počítači neběží.
+5327	Spusťte Zotero 7 nebo novější a zkontrolujte stav znovu.
+5328	Zotero běží, ale nedovoluje jiným aplikacím číst svou knihovnu.
+5329	V Zoteru otevřete Nastavení, zvolte Pokročilé a zapněte volbu „Allow other applications on this computer to communicate with Zotero“ (povolit komunikaci jiných aplikací na tomto počítači). Pak zkontrolujte stav znovu.
+5330	Tato verze Zotera odpovídá způsobem, který BookProof nečte.
+5331	Aktualizujte Zotero nebo BookProof a zkontrolujte stav znovu.
+5332	Na adrese, kde naslouchá Zotero, odpověděl jiný program.
+5333	Zavřete program, který používá port 23119, nebo restartujte Zotero a zkontrolujte stav znovu.
+5334	BookProof ze Zotera na tomto počítači jen čte a vaši knihovnu nikdy nemění. Po odpojení zůstanou v projektu všechny záznamy a citace, které v něm už jsou.
+5335	Zotero je připojeno.
+5336	Zotero je odpojeno; uložené citace se nezměnily.
+5337	Zotero Desktop lze připojit jen v aplikaci pro počítač.
+5338	Knihovna
+5339	Kolekce
+5340	Všechny položky
+5341	Hledat název, tvůrce, rok nebo identifikátor
+5342	Načíst další
+5343	Přidat do projektu
+5344	Přidat do projektu ({0})
+5345	Zobrazené záznamy: {0} z {1}.
+5346	Zotero neodpovídá. Zobrazené dříve načtené záznamy: {0} z {1}.
+5347	Zotero neodpovídá a žádný dříve načtený záznam nevyhovuje.
+5348	Žádný záznam nevyhovuje.
+5349	{0} · v projektu
+5350	Nejprve připojte Zotero.
+5351	Zotero neodpovídá a jeho knihovny ještě nebyly načteny. Zkontrolujte připojení.
+5352	Záznamy přidané do projektu: {0}; už obsažené: {1}; změněné v Zoteru a ponechané pro příkaz Aktualizovat ze Zotera: {2}.
+5353	Zotero Desktop
+5354	Zotero na webu
+5355	{0} ({1})
+5356	Zotero odmítlo klíč. Zobrazené dříve načtené záznamy: {0} z {1}.
+5357	Zotero požádalo BookProof o vyčkání. Zobrazené dříve načtené záznamy: {0} z {1}.
+5358	Zotero teď nelze číst a žádný dříve načtený záznam nevyhovuje.
+5359	Na adrese zotero.org/settings/keys vytvořte klíč, který smí číst vaši knihovnu a skupiny, ze kterých citujete, a vložte ho sem. Oprávnění k zápisu není potřeba.
+5360	Klíč API Zotero
+5361	Klíč API Zotero se skládá jen z písmen a číslic.
+5362	Zjišťuje se, co smí tento klíč v Zoteru číst…
+5363	Webové API Zotero je připojeno jako {0}.
+5364	Zotero tento klíč odmítlo: je chybný, zneplatněný nebo nesmí číst žádnou knihovnu. Znovu se neodešle; připojte se s platným klíčem.
+5365	Zotero požádalo BookProof, aby s dalším dotazem počkal. Dříve načtené záznamy zůstávají k dispozici; načtěte je znovu za několik minut.
+5366	Webové API Zotero není dosažitelné. Dříve načtené záznamy zůstávají k dispozici; načtěte je znovu, až bude připojení fungovat.
+5367	Webové API Zotero odpovědělo způsobem, který BookProof nečte.
+5368	Webové API Zotero není připojeno.
+5369	Zapamatovat klíč na tomto zařízení
+5370	Toto zařízení nenabízí programu BookProof zabezpečené úložiště přihlašovacích údajů, proto se klíč nezapamatuje: uchová se jen do zavření BookProof a nikdy se nezapíše na disk.
+5371	Zapamatovaný klíč se uchovává v zabezpečeném úložišti přihlašovacích údajů tohoto systému (Credential Manager, Keychain nebo Secret Service), dokud se neodpojíte, a do Zotera se odesílá, jen když načítáte data znovu. Jinak se klíč uchová jen do zavření BookProof.
+5372	V této relaci neodpovídá přes secret-tool žádná služba Secret Service (například GNOME Keyring nebo KWallet), proto se klíč nezapamatuje: uchová se jen do zavření BookProof a nikdy se nezapíše na disk.
+5373	BookProof vaše knihovny Zotero jen čte. Nikdy neodesílá text knihy a nikdy vaši knihovnu nemění. Odpojení odebere klíč a ponechá všechny záznamy a citace, které už v projektu jsou.
+5374	Klíč webového API Zotero je na tomto zařízení zapamatován. Připojíte se s ním příkazem Načíst znovu.
+5375	Klíč zůstane na tomto zařízení zapamatován, dokud se neodpojíte.
+5376	Systémové úložiště přihlašovacích údajů odmítlo klíč uchovat, proto se nezapamatuje a vydrží jen do zavření BookProof.
+5377	Systémové úložiště přihlašovacích údajů odmítlo vydat zapamatovaný klíč, proto se do Zotera nic neodeslalo. Povolte přístup a načtěte data znovu, nebo se připojte s klíčem.
+5378	Webové API Zotero je odpojeno, ale systémové úložiště přihlašovacích údajů odmítlo klíč odebrat. BookProof ho už nepoužije; odeberte tam položku „{0}“.
+5379	Webové API Zotero je odpojeno a jeho klíč odebrán; uložené citace se nezměnily.
+5380	Není uložen žádný klíč webového API Zotero. Připojte se s klíčem.
+5381	Nejprve připojte webové API Zotero.
+5382	Webové API Zotero lze připojit jen v aplikaci pro počítač.
+5383	Projekt nemá žádné záznamy načtené ze Zotera.
+5384	Změněné v Zoteru: {0}; nezměněné: {1}; už nejsou ve své knihovně: {2}; nenačtené: {3}. Aktualizace nahradí jen změněné záznamy jako jeden krok zpět a ostatní ponechá tak, jak jsou uložené.
+5385	Záznamy projektu
+5386	Aktualizovat
+5387	Aktualizovat ({0})
+5388	změněno v Zoteru: {0}
+5389	beze změny
+5390	už není ve své knihovně Zotero; uložený záznam zůstává
+5391	nenačteno, protože knihovnu nebylo možné přečíst; uložený záznam zůstává
+5392	Záznamy aktualizované ze Zotera: {0}; už tam nejsou: {1}, nenačtené: {2}, obojí ponecháno tak, jak je uloženo. Citace znovu vykreslíte příkazem Obnovit.
+5393	typ
+5394	název
+5395	datum
+5396	vydání
+5397	jazyk
+5398	nadřazené dílo
+5399	tvůrci
+5400	verze

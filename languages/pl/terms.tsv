@@ -1,0 +1,289 @@
+Original	Oryginał
+Revision	Wersja poprawiona
+Draft	Szkic
+Comparison	Porównanie
+Changes	Zmiany
+Correction	Poprawka
+Reviewed	Przejrzane
+Synchronization	Synchronizacja
+Code	Kod
+Design	Wizualny
+Split	Podzielony
+Workspace	Obszar roboczy
+Panels	Panele
+Inspector	Inspektor
+Recovery versions	Wersje odzyskiwania
+Annotations	Adnotacje
+Highlight	Wyróżnienie
+Bookmarks	Zakładki
+Ink	Pismo odręczne
+OCR	OCR
+Scan	Skan
+Source coordinates	Współrzędne źródłowe
+Rules	Reguły
+Dry run	Przebieg próbny
+Accept	Zaakceptuj
+Reject	Odrzuć
+Soft hyphen	Miękki łącznik
+Contents	Spis treści
+Index	Indeks
+Manifest	Manifest
+Reading order (spine)	Kolejność czytania (spine)
+Page list	Lista stron
+Page marker	Znacznik strony
+Page break	Podział strony
+Metadata	Metadane
+Resources	Zasoby
+Anchor	Kotwica
+Footnote	Przypis dolny
+Endnote	Przypis końcowy
+Caption	Podpis
+Heading	Nagłówek
+Styles	Style
+Theme	Motyw
+Proofing	Korekta
+Spelling	Pisownia
+Grammar	Gramatyka
+Dictionary	Słownik
+Suggestion	Sugestia
+Validation	Walidacja
+Findings	Uwagi
+Problems	Problemy
+Citations	Cytowania
+Bibliography	Bibliografia
+References	Literatura
+Locator	Lokalizator
+Citation style	Styl cytowania
+edition	wydanie
+Print profile	Profil drukowania
+Preflight	Inspekcja wstępna
+Imposition	Impozycja
+Signature 16	Składka 16-stronicowa
+Bleed	Spad
+Crop marks	Znaczniki cięcia
+Gutter	Margines na oprawę
+Creep per sheet	Wypychanie na arkusz
+Running header	Żywa pagina
+Duplex	Druk dwustronny
+Booklet	Broszura
+Hyphenation	Dzielenie wyrazów
+Minimum widow lines	Min. wierszy bękarta
+Minimum orphan lines	Min. wierszy szewca
+PDF outline / bookmarks	Konspekt / zakładki PDF
+Transliteration	Transliteracja
+Accessibility	Dostępność
+Image without alternative text	Obraz bez tekstu alternatywnego
+Text with too little contrast	Tekst o zbyt małym kontraście
+Language	Język
+Open	Otwórz
+Save	Zapisz
+Save as	Zapisz jako
+Close	Zamknij
+Cancel	Anuluj
+Apply	Zastosuj
+OK	OK
+Yes	Tak
+No	Nie
+Insert	Wstaw
+Delete	Usuń
+Remove	Usuń
+Replace	Zamień
+Edit	Edytuj
+Add	Dodaj
+Undo	Cofnij
+Redo	Ponów
+Copy	Kopiuj
+Cut	Wytnij
+Paste	Wklej
+Find	Znajdź
+Search	Szukaj
+Filter	Filtruj
+Select	Zaznacz
+Choose	Wybierz
+Show	Pokaż
+Hide	Ukryj
+Move up	Przenieś w górę
+Move down	Przenieś w dół
+Rename	Zmień nazwę
+Discard	Porzuć
+Restore	Przywróć
+Reset	Resetuj
+Refresh	Odśwież
+Update	Aktualizuj
+Import	Importuj
+Export	Eksportuj
+Preview	Podgląd
+Print	Drukuj
+Publish	Publikuj
+Run	Uruchom
+Stop	Zatrzymaj
+Continue	Kontynuuj
+Retry	Ponów próbę
+Browse	Przeglądaj
+New	Nowy
+Duplicate	Duplikuj
+Merge	Scal
+Undock	Oddokuj
+Zoom	Powiększenie
+Settings	Ustawienia
+Preferences	Preferencje
+Options	Opcje
+Default	Domyślne
+Custom	Niestandardowe
+Automatic	Automatycznie
+None	Brak
+All	Wszystkie
+Current	Bieżące
+Previous	Poprzednie
+Next	Następne
+First	Pierwsze
+Last	Ostatnie
+File	Plik
+Folder	Folder
+Path	Ścieżka
+Document	Dokument
+Book	Książka
+Project	Projekt
+Edition	Wydanie
+Chapter	Rozdział
+Section	Sekcja
+Page	Strona
+Paragraph	Akapit
+Sentence	Zdanie
+Word	Wyraz
+Character	Znak
+Line	Wiersz
+Column	Kolumna
+Row	Wiersz
+Cell	Komórka
+Table	Tabela
+List	Lista
+Image	Obraz
+Cover	Okładka
+Link	Link
+Target	Cel
+Label	Etykieta
+Note	Notatka
+Marker	Znacznik
+Selection	Zaznaczenie
+Caret	Kursor
+Range	Zakres
+Block	Blok
+Element	Element
+Attribute	Atrybut
+Property	Właściwość
+Value	Wartość
+Class	Klasa
+Tag	Tag
+Selector	Selektor
+Style sheet	Arkusz stylów
+Source	Źródło
+Text	Tekst
+Font	Czcionka
+Size	Rozmiar
+Spacing	Odstępy
+Margin	Margines
+Indent	Wcięcie
+Alignment	Wyrównanie
+Colour	Kolor
+Border	Obramowanie
+Layout	Układ
+Panel	Panel
+Tab	Karta
+Window	Okno
+Dialog	Okno dialogowe
+Ribbon	Wstążka
+Toolbar	Pasek narzędzi
+Status bar	Pasek stanu
+Button	Przycisk
+Field	Pole
+Shortcut	Skrót
+Command	Polecenie
+View	Widok
+Theme	Motyw
+Light	Jasny
+Dark	Ciemny
+High contrast	Duży kontrast
+Error	Błąd
+Warning	Ostrzeżenie
+Message	Komunikat
+Valid	Prawidłowe
+Invalid	Nieprawidłowe
+Unsaved	Niezapisane
+Saved	Zapisane
+Applied	Zastosowane
+Pending	Oczekujące
+Missing	Brakujące
+Empty	Puste
+Unknown	Nieznane
+Available	Dostępne
+Unavailable	Niedostępne
+Read only	Tylko do odczytu
+Printer	Drukarka
+Paper	Papier
+Sheet	Arkusz
+Header	Nagłówek strony
+Footer	Stopka
+Outline	Konspekt
+Profile	Profil
+Reader	Czytnik
+Editor	Edytor
+Author	Autor
+Title	Tytuł
+Publisher	Wydawca
+Year	Rok
+Language	Język
+Library	Biblioteka
+Collection	Kolekcja
+Record	Rekord
+Item	Element
+Identifier	Identyfikator
+API key	Klucz API
+Account	Konto
+Password	Hasło
+Rule	Reguła
+Pattern	Wzorzec
+Regular expression	Wyrażenie regularne
+Match	Dopasowanie
+Replacement	Zamiennik
+History	Historia
+Version	Wersja
+Backup	Kopia zapasowa
+Report	Raport
+Result	Wynik
+Quotation marks	Cudzysłowy
+Dash	Myślnik
+Superscript	Indeks górny
+Subscript	Indeks dolny
+Bold	Pogrubienie
+Italic	Kursywa
+Underline	Podkreślenie
+! Commands	2nd person singular imperative, perfective where usual: Zapisz, Otwórz, Zastosuj, Wybierz. Names of tools and panels are nouns: Podgląd, Walidacja
+! Address	the reader is addressed with the imperative (Wybierz plik) or impersonally (Nie można otworzyć pliku); never Pan/Pani, no capital Ty/Twój, no gendered past tense (not: zmieniłeś)
+! Status messages	impersonal past: Zapisano projekt. Zmieniono nazwę. Failures: Nie można…, Nie udało się…
+! Quotation marks	„…”, inside them «…»; dash with spaces: – ; ellipsis … without a space before it
+! Numbers	noun, colon, number: Szkice: {0}. Never {0} szkiców. In a sentence: „Zastosowano poprawki (liczba: {0})” or „Zastosowane poprawki: {0}”
+! Foreign words	put a Polish noun before the name so that it needs no ending: plik EPUB, pliku EPUB, dokument XHTML, arkusz CSS
+! Names of commands and views	in a sentence a command stands in quotation marks: Użyj polecenia „Zastosuj”. Undo reverses it = Można to cofnąć
+! Revision	wersja poprawiona, w wersji poprawionej; lower case inside a sentence; Original = oryginał
+! Design / Code / Split view	captions Wizualny, Kod, Podzielony (understood: widok); in sentences: w widoku wizualnym, w widoku kodu, w widoku podzielonym
+! Side (of the comparison)	strona porównania; where the two books are meant simply „oryginał lub wersja poprawiona”
+! Spine	kolejność czytania
+! Note	przypis when it belongs to the book (footnotes and endnotes together: przypisy), notatka when a reader or reviewer writes it
+! References	Literatura is the heading; one record is pozycja bibliograficzna; a reference to an ID or file is odwołanie
+! Source	kod źródłowy for the HTML text of a document; źródło for a cited work or one of the compared texts
+! Tag / marker / markup	tag; znacznik; kod znaczników
+! Draft	szkic; unapplied draft = niezastosowany szkic; discard = porzuć (reject a change = odrzuć)
+! Committed	zatwierdzony (text already applied to the revision)
+! Stale	nieaktualny
+! Select / choose	zaznacz for text and objects in a document, wybierz for a file, an option or an item of a list
+! Replace / replacement	zamień, zamiana (the act), zamiennik (the text or thing)
+! Book design / book theme	szata graficzna / motyw książki
+! Stylesheet	arkusz stylów; sheet of paper = arkusz
+! Nonbreaking space	spacja nierozdzielająca; nonbreaking hyphen = łącznik nierozdzielający
+! Em dash / en dash / hyphen	pauza / półpauza / łącznik
+! Undo step	jeden krok, który można cofnąć
+! Preview (verb)	wyświetl podgląd
+! Pane	okienko; panel = panel; dialog = okno dialogowe
+! Look up	wyszukaj w słowniku
+! Reading / reader	czytnik is the program or device, czytelnik the person

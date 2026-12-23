@@ -1,0 +1,300 @@
+1201	Validálási észrevételek
+1202	A jelentésből kihagyott, nem validált piszkozatok
+1203	Nincs validálási észrevétel.
+1204	Validálva: {0:u} · Ellenőrzött projektverzió: {1} · Exportálva a következő verzióból: {2}
+1205	A véglegesített validálási eredmények elavultak.
+1206	Hibák: {0} · Figyelmeztetések: {1}
+1207	BookProof validálási jelentés
+1208	EPUB validálása
+1209	Validálási profil szerkesztése…
+1210	A listában előző validálási probléma megnyitása
+1211	A listában következő validálási probléma megnyitása
+1212	A listában nincs validálási probléma. Futtassa a Validálást, vagy válasszon másik súlyosságot vagy kategóriát.
+1213	A listában nincs akadálymentességi észrevétel. Futtassa az akadálymentességi vizsgálatot, vagy módosítsa a szűrőket.
+1214	Bármilyen súlyosságú validálási probléma listázása
+1215	Csak a validálási hibák listázása
+1216	Csak a validálási figyelmeztetések listázása
+1217	Csak a validálási javaslatok listázása
+1218	EPUBCheck futtatása
+1219	Az EPUBCheck nem része ennek a kiadásnak. A BookProof belső ellenőrzései nem azonosak az EPUBCheckkel, és soha nem annak az eredményét közlik; közzététel előtt futtassa külön az EPUBChecket.
+1220	A futó validálás megszakítása
+1221	Nem fut validálás.
+1222	Másolt soron belüli formázás alkalmazása
+1223	Félkövér
+1224	Könyvtémák
+1225	Közvetlen soron belüli formázás törlése
+1226	Soron belüli formázás másolása
+1227	Előbb másolja a soron belüli formázást egy szövegkurzorról vagy kijelölésből.
+1228	Elnevezett stílus létrehozása
+1229	Stílus törlése
+1230	Nem törhető szóköz beszúrása
+1231	Feltételes elválasztójel beszúrása
+1232	Dőlt
+1233	Elnevezett stílus módosítása
+1234	Nem törhető szóköz beszúrva a piszkozatba.
+1235	Stílusok optimalizálása
+1236	Kis- és nagybetű
+1237	Gondolatjel
+1238	Gondolatjelek fajtái…
+1239	kisbetűs
+1240	Idézőjelpárok…
+1241	Mondatkezdő nagybetű
+1242	Különleges karakter
+1243	Alsó index
+1244	Felső index
+1245	NAGYBETŰS
+1246	Előbb jelöljön ki egy írható bekezdést a revízióban.
+1247	Előbb jelölje ki a formázandó szöveget.
+1248	Feltételes elválasztójel beszúrva a piszkozatba.
+1249	Áthúzott
+1250	Tipográfiai javítások
+1251	Aláhúzott
+1252	Stílus frissítése a kijelölésből
+1253	Stílus alkalmazása: {0}
+1254	Optimalizálás alkalmazása
+1255	Tulajdonság alkalmazása: {0}
+1256	Alkalmazás a kijelölt bekezdésekre
+1257	Átnézett javítások alkalmazása
+1258	A megadott szavak hozzákötése a következő szóhoz nem törhető szóközzel
+1259	Az üres mezők a könyvtől öröklik az értéküket. A meglévő beágyazott deklarációk és az !important szabályok felülbírálhatják az elnevezett stílust.
+1260	Terv neve
+1261	Burgundi
+1262	Klasszikus tinta
+1263	Erdő
+1264	Egyszínű
+1265	Óceán
+1266	Iroda
+1267	Homokkő
+1268	Pala
+1269	A könyv vagy a piszkozatai módosultak, amíg a stíluspárbeszédpanel nyitva volt. Az aktuális stílusok átnézéséhez nyissa meg újra a párbeszédpanelt.
+1270	Témák tallózása…
+1271	Módosítás…
+1272	{0}   {1} ({2})
+1273	A betűtípus alkalmazva a revízió kijelölt szövegére.
+1274	A betűtípus alkalmazása nem sikerült: {0}
+1275	Karakter beszúrva
+1276	Karakterstílusok
+1277	Szín kiválasztása: {0}
+1278	Betűcsalád kiválasztása
+1279	Gyűjtemény összecsukása
+1280	Fekete
+1281	Sötétkék
+1282	Sötétzöld
+1283	Sötétvörös
+1284	Szürke
+1285	A másolt soron belüli formázás alkalmazva a piszkozat kijelölt szövegére.
+1286	Stílus létrehozása
+1287	Könyvterv létrehozása
+1288	Stílus létrehozása a kijelölésből
+1289	Kvirtmínusz
+1290	Félkvirtmínusz
+1291	Számjegy széles vonás
+1292	Vízszintes vonal
+1293	Kötőjel
+1294	Kötőjel-mínusz
+1295	Mínuszjel
+1296	Nem törhető kötőjel
+1297	Feltételes elválasztójel
+1298	Díszítés
+1299	{0} csökkentése
+1300	{0} törlése
+1301	A közvetlen formázás alkalmazva a kijelölt bekezdésekre.
+1302	{0} kijelölt bekezdés. Csak a bejelölt tulajdonságok módosulnak. A be nem jelölt tulajdonságok és a közös elnevezett stílusok megőrzik az értékeiket. A CSS-hosszúságokat szükség esetén mértékegységgel adja meg.
+1303	A bekezdések kijelölése vagy forrása módosult, amíg a párbeszédpanel nyitva volt. Nyissa meg újra a bekezdésformázást az aktuális kijelöléshez.
+1304	{0} duplikálása…
+1305	Kvirtmínusz (—)
+1306	Félkvirtmínusz (–)
+1307	Angol tipográfiai idézőjelek
+1308	A meglévő stílusok megőrzik a szemantikai tagjüket. Másik tag választásához hozzon létre új stílust.
+1309	Betűcsalád
+1310	Méret (em, pt, px, %)
+1311	Rámutatás: előnézet · Kattintás: alkalmazás
+1312	Csúcsos idézőjelek
+1313	Címsor
+1314	Kiemelés
+1315	Kék
+1316	Zöld
+1317	Nincs kiemelés
+1318	Rózsaszín
+1319	Sárga
+1320	{0}\n\nAzonosító: {1}\nOsztály: {2}
+1321	{0} növelése
+1322	A közvetlen soron belüli formázás törölve az aktív piszkozatban.
+1323	A soron belüli formázás másolva. Jelölje ki a célszöveget, és válassza a Másolt soron belüli formázás alkalmazása parancsot.
+1324	A soron belüli formázás frissítve a közös piszkozatban. Visszavonható; véglegesítéséhez alkalmazza.
+1325	 · {0} elem
+1326	Adjon meg egy XHTML-ben tárolható Unicode-kódpontot.
+1327	[láthatatlan]
+1328	Valószínű OCR-sortörések összevonása
+1329	Meglévő tag megtartása
+1330	Bal behúzás
+1331	A kijelölt bekezdések sorköze módosítva · a Visszavonás visszaállítja
+1332	Dupla
+1333	Szimpla
+1334	Alsó/felső idézőjelek
+1335	Stílusok kezelése
+1336	Vegyes
+1337	{0} — vegyes: {1}
+1338	{0} módosítása…
+1339	Stílus módosítása
+1340	A nem használt elnevezett stílus törölve. Visszavonható.
+1341	{0} frissítve a kijelölésből. A független helyi formázás megmarad. Visszavonható.
+1342	 · nincs elnevezett osztály
+1343	Nincs kijelölt bekezdés.
+1344	A könyvben nincs nem használt felhasználói stílus.
+1345	A hozzákötendő szavak, vesszővel elválasztva
+1346	NFC · Karakterek összevonása
+1347	NFD · Karakterek felbontása
+1348	Felbontott mellékjelek normalizálása (NFC)
+1349	Nem törhető szóközökkel együtt
+1350	Nem törhető szóközök megtartása
+1351	Választható szó szerinti helyettesítések, soronként egy: régi => új. A szabályok sorrendben futnak, és pontosan megkülönböztetik a kis- és nagybetűket. A mellékjelek normalizálása soha nem találgat hiányzó ékezeteket.
+1352	Szó szerinti OCR-helyettesítések
+1353	Utána
+1354	A stílusoptimalizálás alkalmazva {0} fájlra. Visszavonható.
+1355	Előtte
+1356	Óvatos tisztítás
+1357	Generált formázás összevonása
+1358	Teljes EPUB
+1359	A generált stílusok tisztításának előnézete a választott hatókörben. A szerzői stílusok, a szemantika és a szöveg megmarad. A bizonytalan esetek kimaradnak. Az átalakítási mód elnevezett stílusokat javasol, és mindig jóváhagyást kér.
+1360	Optimalizálás módja
+1361	A stílusoptimalizálás előnézetének készítése…
+1362	Nézze át a forrás pontos javasolt változásait. A Mégse változatlanul hagyja a revíziót. Az Alkalmazás egyszerre véglegesít mindent; a Visszavonás visszaállítja az előző revíziót.
+1363	Átalakítási javaslatok
+1364	Jelöljön ki egy ismétlődő bekezdésmintát, és hagyja jóvá az új stílus nevét. Az előnézet a közös CSS-t és a pontos XHTML-változásokat mutatja. Az importált CSS érintetlen marad. Az alkalmazás egyetlen visszavonható műveletet hoz létre.
+1365	Hatókör
+1366	A jóváhagyott stílus neve
+1367	Eltávolított tulajdonságok: {0} · Eltávolított span elemek: {1} · Egyesített span elemek: {2} · Eltávolított nem használt szabályok: {3} · Összevont minták: {4} · Kihagyva: {5}
+1368	A kijelölt bekezdések mostantól új oldalt kezdenek az oldalakra tördelő olvasókban; a Visszavonás eltávolítja a törést.
+1369	A kijelölt bekezdések igazítva egy újrahasználható CSS-osztállyal · a Visszavonás visszaállítja őket
+1370	A bekezdés módosítása nem alkalmazható: {0}
+1371	Bekezdésstílus alkalmazva · újrahasználható CSS · visszavonható
+1372	Bekezdésstílusok
+1373	Bekezdés tagje
+1374	A kijelölt bekezdések tagje módosítva · a Visszavonás visszaállítja
+1375	A javítások előnézetének készítése…
+1376	Javítások előnézete
+1377	Öröklődik innen: {0}: {1}
+1378	Magán az elemen megadva (style attribútum): {0}. Felülbírálja az elem stílusait.
+1379	Megadja: {0} itt: {1}, {2}. sor: {3}
+1380	{0} … {1}   {2}
+1381	Idézőjelek beszúrva.
+1382	Idézőjel-szokás
+1383	Angol dupla
+1384	Angol szimpla
+1385	Csúcsos
+1386	Alsó-felső (közép-európai)
+1387	Alsó-felső (szerb, német)
+1388	Befelé mutató csúcsos
+1389	Szimpla csúcsos
+1390	Egyenes dupla
+1391	Egyenes szimpla
+1392	A nyelv szokásának követése
+1393	Feltételes elválasztójelek eltávolítása
+1394	Feltételes elválasztójelek eltávolítása
+1395	Eltávolítás
+1396	Terv átnevezése
+1397	A terv megőrzi az azonosságát, a stílusait és az alkalmazott állapotát; a könyv színpalettája nem változik.
+1398	„{0}” terv átnevezése
+1399	{0} átnevezése
+1400	Átnevezés
+1401	Az új név csak azt módosítja, hogyan jeleníti meg a BookProof a stílust. A szelektora ({0}) és a könyvben rá mutató minden hivatkozás változatlan marad.
+1402	Egyenes idézőjelek cseréje
+1403	Könyvterv
+1404	Könyvtervek
+1405	Stílus létrehozása a kijelölésből
+1406	Alapértelmezett
+1407	Stílustár exportálása
+1408	Stílustár importálása
+1409	Hasonló stílusok egyesítése
+1410	További stílusok
+1411	További könyvtervek
+1412	Vörös
+1413	Nem használt stílusok eltávolítása
+1414	Stílus cseréje
+1415	Jobb behúzás
+1416	Aktuális terv mentése témaként…
+1417	Stílus mentése
+1418	Stílus mentve: {0} · {1} · újrahasználható CSS
+1419	Jelöljön ki egy bekezdést a Tervező nézetben, vagy helyezze a Kód nézet kurzorát egy bekezdésbe.
+1420	Előbb jelöljön ki egy bekezdést az aktív forrásban.
+1421	{0} · {1}. bekezdés{2}{3}
+1422	{0} · {1} bekezdés kijelölve
+1423	Kijelölt szöveg
+1424	[feltételes elválasztójel]
+1425	Térköz utána
+1426	Térköz előtte
+1427	A(z) {0} stílus létrehozva, szelektora: {1}; a gyűjteményből alkalmazhatja.
+1428	A stílus által deklarált tulajdonságok: {0}. A könyvtől örökölve: {1}.
+1429	Az új {0} stílus kiindulópontja: {1}. Jelölje be azokat a helyi tulajdonságokat, amelyeket meg kell határoznia; a kijelölt bekezdések és a többi stílus nem változik.
+1430	{0} változat
+1431	Importálás
+1432	Hozzáadás
+1433	{0} — ütközik ezzel: {1}
+1434	Hozzáadás másolatként
+1435	Minden definíció ellenőrzésen esik át, mielőtt bármi módosulna. Az ütköző definíciók alapesetben új osztályú másolatok, így a meglévő stílusok megmaradnak; a Csere megtartja a meglévő osztályt és a hivatkozásait. Az importálás egyetlen visszavonható lépés.
+1436	A meglévő definíció cseréje
+1437	Kihagyás
+1438	{0} előfordulásai
+1439	Osztályok
+1440	Hatás az első használatnál
+1441	A könyvben nincsenek osztályok.
+1442	Előfordulások keresése…
+1443	Ugrás az első használathoz
+1444	A könyv minden osztálya: honnan származik, mely szabályok nevezik meg, milyen gyakran használják, és mi a hatása az első használatánál.
+1445	Definíció módosítása…
+1446	A könyv egyetlen stíluslapja sem definiálja ezt az osztályt.
+1447	A stíluskatalógusban nincs stílus ehhez az osztályhoz, ezért a stíluslapjában szerkeszthető.
+1448	Egyetlen elem sem viseli ezt az osztályt, ezért nincs megjeleníthető hatása.
+1449	Szabály megnyitása
+1450	{0} megnyitva az osztályleltárból.
+1451	{0} hibás, vagy módosult az osztályok beolvasása óta, ezért semmi sem nyílt meg.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	A könyv osztályainak beolvasása…
+1454	{0} · használat: {1} · dokumentumok: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · ezen belül: {3}
+1457	Az osztályt megnevező szabályok
+1458	Exportálás
+1459	A bejelölt definíciók a szelektoraikkal, mértékegységeikkel és CSS-értékeikkel együtt egy verziószámozott stílustárba kerülnek, amelyet más könyvek importálhatnak. A könyv nem módosul.
+1460	{0} stílusdefiníció exportálva ide: {1}.
+1461	Egyesítés
+1462	Az azonos taget azonos tulajdonságokkal definiáló stílusok alapesetben be vannak jelölve. A címsorok, idézetek és más szerepek különállók maradnak, hacsak be nem jelöli őket.
+1463	Az egyesítendő stílusok
+1464	{0} hivatkozás kerül át a megmaradó stílusra; {1} definíció kikerül a katalógusból.
+1465	Megmaradó stílus
+1466	Név
+1467	Ebben a könyvben még nincs használva.
+1468	A könyv CSS-e
+1469	Beépített stílus
+1470	Közvetlen formázás
+1471	Elnevezett stílus
+1472	Nincs definiálva
+1473	{0} ¶
+1474	Stílus előnézete
+1475	A stílus átnevezve erre: {0}; a szelektora ({1}) nem változott.
+1476	{0} hivatkozás lecserélve: {1} helyett {2}; a Visszavonás visszaállítja őket.
+1477	Csere
+1478	Aktuális dokumentum ({0})
+1479	Minden egyező elemen csak a kiválasztott stílus osztálya módosul. A többi osztály, a beágyazott stílusok és a helyi felülbírálások megmaradnak, és a csere egyetlen visszavonható lépés.
+1480	Egyező elemek
+1481	Megtartva: {0} · {1}. bekezdés · <{2}> {3} (a helyettesítő stílushoz másik tag szükséges)
+1482	Lecserélendő stílus
+1483	{0} hivatkozás lesz lecserélve; {1} megmarad.
+1484	Csere erre a stílusra
+1485	{0} (a jelenlegi stílusban: {1})
+1486	A közös {0} stílus ({1}) frissítése {2} kijelölt bekezdésből. A könyvben {3} elem használja. Csak a bejelölt helyi tulajdonságok kerülnek át; a vegyes mezőknél meg kell adni egy értéket. A független helyi felülbírálások megmaradnak. A Mégse változatlanul hagyja a könyvet.
+1487	A könyv módosult, amíg a stílushasználat nyitva volt; nyissa meg újra a Stílushasználatot.
+1488	{0}: {1} bekezdés használja
+1489	A véglegesített könyv minden olyan elemét számolja, amely az adott stílus osztályát viseli, a soron belüli használatokat és a több osztályú elemeket is. A stílusosztály nélküli bekezdés a tagje alapértelmezett stílusát használja.
+1490	Ez a stílus nincs használva a könyvben.
+1491	{0} — {1} használat
+1492	A stílus használata megnyitva itt: {0}, {1}. bekezdés.
+1493	{0} · {1}. bekezdés · <{2}> {3}
+1494	Ebben a könyvben {0} elem használja; a mentés mindegyiket módosítja.
+1495	{0} stílusdefiníció importálva innen: {1}; a Visszavonás eltávolítja őket.
+1496	{0} stílus egyesítve ebbe: {1}; {2} hivatkozás áthelyezve, a Visszavonás visszaállítja őket.
+1497	Az ízlésítélet\nAz elnevezett stílus egységessé teszi a könyvet.
+1498	{0} → {1} · {2}
+1499	A módosítások csak az Előnézet és az Alkalmazás után hajtódnak végre. Válasszon nyelvet az idézőjelek, a szavak összekötése és az OCR-szabályok számára; a más nyelvűként megjelölt szövegek érintetlenek maradnak. A jelöletlen szöveg a választott nyelvet használja. Az angol, a szerb, a német és a francia nyelvnek alapértelmezett idézőjel-szokása van. A kód, a hivatkozások és a jelölések védettek.
+1500	Nyelvkód

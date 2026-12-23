@@ -1,0 +1,300 @@
+4501	Wyświetlanie
+4502	Znaczniki stron
+4503	Nie ma zmienionych szkiców.
+4504	Eksport zablokowany przez błędy walidacji. Otwórz panel „Walidacja”, aby przejrzeć zatwierdzoną wersję poprawioną.
+4505	Walidacja nie powiodła się. Uruchom ją ponownie po poprawieniu profilu lub danych wejściowych: {0}
+4506	Widok
+4507	Poczekaj na zakończenie bieżącego zapisu pliku.
+4508	Poczekaj na zakończenie eksportu pliku EPUB.
+4509	Poczekaj na zakończenie zapisywania projektu.
+4510	Poczekaj na zakończenie eksportu raportu.
+4511	Poczekaj na zakończenie eksportu biblioteki stylów.
+4512	To wydanie programu nie zawiera tego obszaru roboczego.
+4513	Projekt zmienił się, gdy okno potwierdzenia było otwarte. Powtórz operację.
+4514	Automatyczny układ paneli
+4515	Przywrócono automatyczny układ paneli · aby pokazać narzędzie, użyj poleceń „Panele” lub „Szukaj poleceń”
+4516	Wyrównaj szerokość kolumn źródeł
+4517	Panel eksploratora książki
+4518	Odświeżono konspekt książki na podstawie bieżących szkiców
+4519	Panel zmian
+4520	Zwiń lub rozwiń wstążkę
+4521	Tryb porównania
+4522	Panel poprawki
+4523	Porzuć aktywny szkic
+4524	Zadokuj, oddokuj, przypnij lub ukryj narzędzia obszaru roboczego
+4525	Tryb edycji
+4526	Panel „Znajdź w EPUB”
+4527	Przejdź do błędu blokującego zapis lub eksport
+4528	Ukryj inspektora
+4529	Panel inspektora
+4530	Wczytaj zapisany układ obszaru porównania
+4531	Wczytaj zapisany układ obszaru edycji
+4532	Wczytaj zapisany układ trójstronny z PDF
+4533	Brak edycji aktywnego szkicu do ponowienia; przed ponowieniem zatwierdzonej transakcji zastosuj lub porzuć szkice.
+4534	Brak edycji aktywnego szkicu do cofnięcia; przed cofnięciem zatwierdzonej transakcji zastosuj lub porzuć szkice.
+4535	Przed użyciem lub zapisaniem układu obszaru roboczego otwórz książkę.
+4536	Otwórz plik EPUB, aby użyć układu edycji.
+4537	Otwórz oryginał, wersję poprawioną i plik PDF, aby użyć układu trójstronnego z PDF.
+4538	Panel dopasowania PDF
+4539	Ponów w aktywnym szkicu lub ponów zatwierdzoną transakcję
+4540	Odśwież konspekt książki
+4541	Przywróć domyślny układ bieżącego obszaru roboczego
+4542	Zmień szerokość kolumn źródeł z klawiatury
+4543	Usuń bieżące źródło EPUB
+4544	Usuń źródło oryginału OCR
+4545	Zapisz bieżący układ obszaru roboczego w tym projekcie
+4546	Najpierw pokaż co najmniej dwie kolumny źródeł.
+4547	Aktywny zasób nie ma szkicu do porzucenia.
+4548	Porównanie trójstronne z PDF
+4549	Porównanie dwustronne
+4550	Cofnij w aktywnym szkicu lub cofnij zatwierdzoną transakcję
+4551	Panel walidacji
+4552	Przywrócono układ domyślny: {0} · zapisane układy zachowano
+4553	 (domyślny)
+4554	Wczytano układ: {0}{1} · szkice i pozycje czytania zachowano
+4555	Układ zapamiętano w tym projekcie: {0} · zapisz projekt, aby go utrwalić
+4556	Wczytano układ „{0}”; szkice i pozycje czytania zachowano
+4557	 (zapisany)
+4558	Nie można było zapisać układów w preferencjach; nic nie zostało zmienione
+4559	Układ „{0}” nie jest już zapisany
+4560	Zapisano układ „{0}” w preferencjach
+4561	Zaktualizowano zapisane układy: {0}
+4562	Zaktualizowano własne obszary robocze: {0}
+4563	Kończenie zapisu pliku przed zamknięciem…
+4564	Trwa zapis pliku. Nowe edycje pozostają niezapisane.
+4565	Poczekaj na zakończenie zmiany dokumentu.
+4566	Odśwież konspekt
+4567	Usunięto z projektu: {0}. Zapisz projekt, aby zachować zmianę.
+4568	Oryginał zostanie usunięty z projektu razem z kalibracją stron, a porównanie i podjęte w nim decyzje przestaną obowiązywać. Wersja poprawiona i plik oryginału na dysku pozostaną niezmienione.
+4569	Wersja poprawiona zostanie usunięta z projektu razem z historią edycji, a porównanie i podjęte w nim decyzje przestaną obowiązywać. Oryginał i plik EPUB na dysku pozostaną niezmienione; aby zachować edycje, najpierw wyeksportuj książkę lub zapisz projekt.
+4570	Niezastosowane szkice wersji poprawionej, które zostaną porzucone: {0}.
+4571	Przed zamianą książki poczekaj na zakończenie zapisu pliku.
+4572	Edycja EPUB · przetwarzanie lokalne
+4573	Menu aplikacji
+4574	Najpierw zapisz lub otwórz projekt.
+4575	Historia zmieniła się, gdy jej przegląd był otwarty. Przed wybraniem kroku otwórz go ponownie.
+4576	Wersja odzyskiwania jest uszkodzona i nie można jej przywrócić.
+4577	Motyw jasny
+4578	Motyw ciemny
+4579	Grafitowy
+4580	Ciepły jasny
+4581	Motyw systemowy
+4582	Przełącz ciemny papier dokumentu
+4583	Język interfejsu: systemowy
+4584	Język interfejsu: English
+4585	Język interfejsu: Srpski (latinica)
+4586	Język interfejsu: Српски (ћирилица)
+4587	{0} edycję szkicu {1} · wspólna historia widoku kodu i wizualnego · zatwierdzona książka bez zmian
+4588	Ponowiono
+4589	Cofnięto
+4590	Zwiń wstążkę
+4591	{0} ({1})
+4592	Rozwiń wstążkę
+4593	Nie można wykonać polecenia „{0}”: {1}
+4594	Nieoczekiwany błąd przerwał działanie: {0}. Raport diagnostyczny zapisano w {1}.
+4595	Nieoczekiwany błąd przerwał działanie: {0}. Nie można było zapisać raportu diagnostycznego.
+4596	Resetuj układ
+4597	Zarządzaj układami…
+4598	Zarządzaj obszarami roboczymi…
+4599	Zapisz bieżący układ…
+4600	Importuj obszar roboczy…
+4601	Eksportuj obszar roboczy…
+4602	Dostosuj obszar roboczy i wstążkę…
+4603	Szkice zmieniły się, gdy lista była otwarta. Przed wybraniem działania otwórz ją ponownie.
+4604	Anuluj trwające operacje
+4605	Anulowano trwające operacje · obszar roboczy zachowuje pokazywane wyniki
+4606	{0} (+{1})
+4607	Licencje i informacje prawne BookProof
+4608	Mój obszar roboczy
+4609	Wyeksportowano obszar roboczy {0} do {1}.
+4610	Ten obszar roboczy nie jest już zachowany.
+4611	Porównanie
+4612	Kopiuj
+4613	Wytnij
+4614	EPUB
+4615	Edycja
+4616	Plik
+4617	Zaznacz wszystko
+4618	Źródło
+4619	Obszar roboczy
+4620	Wybierz język interfejsu…
+4621	Szukaj według nazwy własnej lub angielskiej
+4622	Systemowy ({0})
+4623	{0} · pokazuje interfejs w języku {1}, bez własnego tłumaczenia
+4624	{0} · to urządzenie nie ma czcionki dla tego pisma
+4625	Żaden dostępny język nie ma takiej nazwy.
+4626	Zmiana działa od razu. Książka, jej język i szkice pozostają bez zmian.
+4627	Link „{0}” wskazuje zasób lub fragment, którego nie ma w książce.
+4628	Uszkodzony link
+4629	Nie można odnaleźć dokładnego tagu w kodzie źródłowym; anulowano czyszczenie.
+4630	Wybierz element XHTML lub bieżący dokument XHTML.
+4631	Wybierz tag języka, dziedziczenie lub język nieznany.
+4632	Czyszczenie zmieniłoby treść tekstu; zachowano kod źródłowy.
+4633	Analiza CSS (lint)
+4634	ID „{0}” jest już używane w tym dokumencie.
+4635	Zduplikowane ID
+4636	Nie można było bezpiecznie sformatować kodu CSS. Zachowano kod źródłowy.
+4637	Formatowanie zmieniłoby treść XML; zachowano kod źródłowy.
+4638	Dziedzicz język
+4639	Edycja języka wymaga jednego elementu głównego dokumentu XHTML.
+4640	{0}, pozycja w kodzie źródłowym: {1}
+4641	Zaznacz tekst w jednym obsługiwanym akapicie. Istniejące znaczniki stron, linki przypisów i całe elementy z ID pozostaw poza zamienianym zakresem.
+4642	Usuń pusty atrybut class (selektory atrybutów mogą się zmienić)
+4643	Usuń powtórzone nazwy klas (selektory dokładnej wartości mogą się zmienić)
+4644	Zmień nazwę {0} na {1} (wyróżnienie semantyczne; selektory CSS mogą się zmienić)
+4645	Ustaw język
+4646	Formatuj atrybuty tagu
+4647	Aktywny profil nie dopuszcza obu atrybutów języka w tym elemencie. Dziedziczenie może usunąć istniejące atrybuty języka.
+4648	Cel języka dokumentu jest nieaktualny.
+4649	Cel języka nie jest już dostępny.
+4650	Kod źródłowy uległ zmianie. Otwórz okno języka ponownie dla bieżącego celu.
+4651	Nieznana właściwość CSS „{0}”.
+4652	Atrybut dopuszczony przez aktywny profil; wpisz jego wartość samodzielnie
+4653	Nazwa atrybutu
+4654	Wartość {0}
+4655	Klasa z aktywnego profilu, książki lub arkusza stylów
+4656	Tag zamykający
+4657	Reguła @
+4658	Reguła @ CSS; uzupełnij jej preludium i blok samodzielnie
+4659	Element dopuszczony przez aktywny profil
+4660	ID używane w książce
+4661	Właściwość CSS
+4662	Właściwość CSS lub właściwość niestandardowa; wpisz jej wartość samodzielnie
+4663	Zasób lokalny
+4664	Selektor
+4665	Słowo kluczowe akceptowane przez tę właściwość
+4666	Właściwość niestandardowa
+4667	Właściwość niestandardowa zadeklarowana w arkuszach stylów książki
+4668	Nazwa tagu XHTML; uzupełnij resztę składni tagu samodzielnie
+4669	Nazwa elementu
+4670	ID w bieżącym zasobie
+4671	Lokalny zasób EPUB lub docelowy fragment
+4672	Nieużywane ID w bieżącym zasobie
+4673	Atrybut zdefiniowany przez ten format dla elementu; wpisz jego wartość samodzielnie
+4674	Element dopuszczony tutaj przez ten format; uzupełnij resztę składni tagu samodzielnie
+4675	Wartość zdefiniowana przez ten format dla atrybutu
+4676	Blok CSS
+4677	Dodaj atrybut
+4678	Dotyczy tego celu i jego elementów potomnych w tym pliku. Język pakietu EPUB i inne pliki pozostają niezmienione.
+4679	Zastosuj atrybuty
+4680	Zastosuj język do celu
+4681	Zastosuj do celu
+4682	Zmień, usuń lub dodaj atrybuty dopuszczone przez aktywny profil. Zmienione ID jest aktualizowane we wszystkich linkach i odwołaniach do niego; używanego ID nie można usunąć, a każde ID pozostaje unikatowe. Zastosowanie zatwierdza oczekujące szkice razem z tą zmianą jako jeden krok, który można cofnąć.
+4683	Atrybuty elementu <{0}>
+4684	Tag języka BCP 47
+4685	Wybierz ustawienie języka.
+4686	Oczyść HTML · przegląd przed zmianą szkicu
+4687	Konwertuj b/i na semantyczne strong/em
+4688	Język bieżącego dokumentu HTML
+4689	Bieżący plik HTML
+4690	Bieżący kod źródłowy XHTML
+4691	Za mało danych, aby zaproponować język.
+4692	{0} ({1}) · {2}
+4693	Zaznacz dłuższy fragment, aby rozpoznać język.
+4694	Zaznaczenie zawiera więcej niż jeden system pisma.
+4695	Średnia pewność
+4696	Wysoka pewność
+4697	Atrybuty elementu
+4698	 #{0}
+4699	Język elementu
+4700	Element <{0}>
+4701	Istniejące atrybuty lang i xml:lang różnią się; zastosowanie tagu ustawi w obu wybraną wartość.
+4702	Dziedzicz z elementu nadrzędnego
+4703	Odziedziczony język XHTML: {0}
+4704	Języki treści
+4705	{0} · zakresy tekstu: {1}
+4706	Zadeklarowany w elemencie
+4707	Treść używa wielu języków.
+4708	Metadane pakietu EPUB · {0}
+4709	{0} · Pozycja w kodzie: {1} · Długość: {2} · {3}
+4710	Ustawienie języka
+4711	Tag języka
+4712	Błąd walidacji języka
+4713	Wartość
+4714	niezadeklarowany
+4715	Podgląd czyszczenia HTML
+4716	Proponowane edycje: {0} · węzły tekstowe bez zmian · żadne elementy nie są usuwane ani przestawiane. Atrybuty klas i tagi wyróżnienia mogą zmienić dopasowanie CSS, semantykę dostępności i wygląd. Przejrzyj poniżej dokładny kod źródłowy. Zatwierdzony plik EPUB pozostaje niezmieniony do czasu użycia polecenia „Zastosuj szkice”.
+4717	Proponowany kod źródłowy XHTML
+4718	Usuń
+4719	Usuń puste atrybuty class
+4720	Usuń {0}
+4721	Usuń powtórzone nazwy klas
+4722	Usuń atrybuty języka tego celu i użyj języka odziedziczonego.
+4723	Języki książki
+4724	Wykryj język
+4725	serbski (cyrylica)
+4726	serbski (alfabet łaciński)
+4727	Ustaw w tym celu atrybuty lang i xml:lang. Wielkość liter w tagu języka jest normalizowana.
+4728	Ustaw oba atrybuty języka jako puste, aby jawnie oznaczyć język tego celu jako nieznany.
+4729	{0}{1} · kod źródłowy {2}:{3}
+4730	Przejrzyj zmiany przed ich zastosowaniem. Proza w dokumentach ze stylami autora i inna treść wrażliwa na białe znaki pozostaje nienaruszona.
+4731	Opcje formatowania kodu źródłowego
+4732	Łam długie wiersze kodu
+4733	Wcięcia tabulatorami
+4734	Preferowana szerokość wiersza w kolumnach
+4735	{0} (edycje: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Aktywny profil nie dopuszcza tutaj atrybutów języka. Dziedziczenie może je usunąć.
+4738	nieznany
+4739	Język nieznany (puste atrybuty)
+4740	Użyj podglądu jako szkicu
+4741	Brakuje dołączonej gramatyki kodu źródłowego: {0}
+4742	Kliknij, aby zaznaczyć wiersz kodu. Klawisze strzałek w górę i w dół, Page Up, Page Down, Home i End przechodzą między wierszami. Mapa nie przedstawia stron drukowanych ani stron PDF.
+4743	Zwiń bloki kodu
+4744	Kopiuj zaznaczony kod
+4745	Rozwiń bloki kodu
+4746	Zwijanie
+4747	Przejdź do pasującego tagu XML
+4748	 · tylko do odczytu
+4749	Wybierz źródło zasobu
+4750	Zwijanie i dopasowywanie kodu niedostępne: {0}
+4751	Atrybuty…
+4752	Podgląd czyszczenia HTML…
+4753	Uzupełnij XHTML…
+4754	Język bieżącego dokumentu HTML…
+4755	Język elementu…
+4756	Znajdź w bieżącym źródle…
+4757	{0} · {1}: {2}
+4758	Formatuj atrybuty w kodzie
+4759	Przejdź do wiersza i kolumny…
+4760	Przejdź do pasującego nawiasu CSS
+4761	Otwórz lokalne odwołanie
+4762	{0} · {1} · mapa kodu · wiersze: {2} · wiersz kursora: {3}
+4763	Zmień nazwę elementu zawierającego…
+4764	Zamień w bieżącym źródle…
+4765	Przełącz zwinięcie bieżącego bloku
+4766	Usuń otaczający element wewnątrzwierszowy
+4767	Otocz zaznaczenie…
+4768	 · błąd składni w wierszu {0}
+4769	Wklej
+4770	Dopasuj styl celu
+4771	Tryb wklejania
+4772	Zwykły tekst
+4773	Podgląd tekstu ze schowka
+4774	Zwykły tekst przyjmuje styl akapitu. Obsługiwane formatowanie zachowuje wyróżnienia semantyczne i bezpieczne linki zewnętrzne. Dopasowanie do celu zachowuje bieżący styl znaków. Skrypty, zdarzenia, osadzone obiekty, ID ze schowka i importowany kod CSS są usuwane. Wklejaj w obrębie jednego akapitu; istniejące znaczniki stron, linki przypisów i ID są chronione.
+4775	Obsługiwane formatowanie
+4776	Zmień nazwę elementu
+4777	Zmień nazwę elementu zawierającego zaznaczenie w kodzie. Tagi wewnątrzwierszowe można zmienić na inne obsługiwane tagi wewnątrzwierszowe, a akapity i nagłówki na inne tagi akapitu lub nagłówka. ID i wszystkie atrybuty są zachowywane. Dopasowanie CSS i semantyka mogą się zmienić.
+4778	Zmień nazwę elementu w kodzie
+4779	Otocz zaznaczenie
+4780	Otocz pełną treść frazową w elemencie body dokumentu XHTML. Tekst i istniejący kod znaczników są zachowywane. Nowy tag semantyczny może zmienić wygląd.
+4781	Otocz zaznaczenie w kodzie
+4782	Tag XHTML
+4783	Po
+4784	Po · {0}
+4785	Przed
+4786	Przed · {0}
+4787	Dopasowania: {0} · pliki: {1} · Przed / Po · dosłowny tekst zamiennika (bez podstawiania wyrażeń regularnych)\nZmiany pozostają szkicami źródeł. Polecenie „Cofnij zamianę” przywraca całą tę grupę; polecenie „Zastosuj szkice” ją zatwierdza.
+4788	Podgląd zamiany
+4789	Zamiana wszystkich wymaga pełnych wyników: bez obcięcia, pominiętych zasobów oraz dopasowań obejmujących kilka plików lub bez pozycji w kodzie. Zawęź wyszukiwanie i spróbuj ponownie.
+4790	Zamienione dopasowania: {0} · pliki szkiców wersji poprawionej: {1} · polecenie „Cofnij zamianę” przywraca całą grupę
+4791	Cofnięto grupę zamian · inne szkice zachowano
+4792	Przed zamianą uruchom wyszukiwanie w bieżącej sesji.
+4793	Edycje czyszczenia wprowadzone do aktywnego szkicu: {0} · {1} cofa tę edycję
+4794	Zbieranie lokalnych sugestii XHTML…
+4795	Bieżący dokument HTML
+4796	Anulowano edycję języka.
+4797	Cel języka uległ zmianie; wybierz bieżący cel i spróbuj ponownie.
+4798	Zaktualizowano język w aktywnym szkicu: {0} · można to cofnąć
+4799	{0} · sugestie lokalne: {1}{2} · Enter/Tab wstawia, Escape anuluje
+4800	Nie wybrano żadnych zmian czyszczenia

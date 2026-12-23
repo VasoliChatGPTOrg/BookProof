@@ -1,0 +1,300 @@
+601	Tylko do odczytu · Nieprawidłowy kod źródłowy
+602	{0} — w tej książce
+603	{0} — ogólna rodzina CSS
+604	{0} — niezainstalowana
+605	Tylko aktywne źródło książki. Piksele widoku określają geometrię czytania, a nie etykiety stron drukowanych ani eksportowany kod CSS.
+606	Zastosuj widok
+607	Czcionka książki
+608	Typografia EPUB
+609	Dolny margines
+610	Do środka
+611	Kod nad widokiem wizualnym
+612	Preferencje widoku kodu i podzielonego
+613	Kod obok widoku wizualnego
+614	Rozmiar czcionki kodu
+615	Rozmiar czcionki kodu · aktywny zasób
+616	Skala kodu (%) · mnoży powiększenie dokumentu
+617	Skala kodu w procentach
+618	Kolor CSS (#RRGGBB)
+619	Preferencje widoku dokumentu
+620	Każdy margines może mieć najwyżej 30% odpowiedniego wymiaru papieru.
+621	Włącz zwijanie XML/CSS
+622	Zgodnie z CSS książki
+623	Czcionka
+624	Wyróżniaj pasujące tagi XML / nawiasy CSS
+625	Kolumny wcięcia · Tab / Shift+Tab zmienia szkic
+626	Wyjustuj
+627	Stałopozycyjna
+628	Neutralna korekta
+629	Opcjonalna mapa wierszy tego zasobu. Kliknij ją lub użyj klawiszy strzałek, aby przechodzić między wierszami kodu bez zmiany tekstu.
+630	Wysokość papieru
+631	Szerokość papieru
+632	Typografia
+633	Czcionka do czytania
+634	Marginesy czytania
+635	Stałopozycyjna
+636	Czytelnik wybiera rozmiar, odstępy i szerokość tekstu, nie zmieniając ani jednego bajtu książki.
+637	1 Przypis dolny jest składany mniejszą czcionką niż tekst główny.
+638	Drugi akapit pokazuje odstęp między akapitami oraz łamanie wierszy przy wybranej szerokości i wyrównaniu.
+639	Miara strony
+640	Bezszeryfowa
+641	Sepia
+642	Szeryfowa
+643	Ustawienia czytania
+644	Powiększenie czytania (%)
+645	Dopasuj papier do szerokości okienka
+646	Dopasowanie zawija tekst w obrębie okienka. Stała szerokość papieru umożliwia przewijanie w poziomie. Kod i PDF zachowują własne układy.
+647	Resetuj papier i powiększenie
+648	Styl czytania
+649	Bezszeryfowa
+650	Szeryfowa
+651	Pokaż linie wcięć
+652	Pokaż przegląd kodu źródłowego
+653	Pokaż przegląd kodu źródłowego (mapę wierszy)
+654	Układ podzielony
+655	Układ podzielony · aktywne źródło książki
+656	Górny margines
+657	Maksymalna szerokość tekstu (px)
+658	Używa tej samej czcionki, powiększenia i szerokości kolumny w obu okienkach widoku wizualnego. Kropkowane marginesy oznaczają treść bez odpowiednika. Odstępy wyrównują następne pewne dopasowanie. Style książki i PDF zachowują własne ustawienia.
+659	Rozmiar czcionki (pt)
+660	Ustawienia jednolitej typografii
+661	Jednostki
+662	Używaj spacji do wcięć
+663	Piksele widoku
+664	Preferencja widoku: {0}
+665	Zawijaj wiersze kodu
+666	Powiększenie
+667	To zaznaczenie musi pozostać w jednym zasobie XHTML.
+668	Rysowanie jest włączone: rysuj w dowolnym miejscu strony w widoku wizualnym. Wybierz narzędzie ponownie, aby jak zwykle zaznaczać tekst.
+669	Gumka jest włączona: kliknij pociągnięcie w widoku wizualnym lub przeciągnij po kilku, aby usunąć je w całości. Wybierz gumkę ponownie, aby zakończyć.
+670	Rysowanie jest wyłączone; wskaźnik zaznacza tekst.
+671	Nie ma tu żadnego pociągnięcia do wymazania.
+672	Dodano jedno pociągnięcie; książka się nie zmieniła.
+673	Wymazano jedno pociągnięcie.
+674	Zamknij drugi widok
+675	Drugi widok jest zamknięty.
+676	{0} jest widoczny w drugim widoku tego samego szkicu.
+677	Żaden dokument nie jest podzielony.
+678	Drugi widok
+679	Kod
+680	Wizualny
+681	Drugi widok: {0}
+682	Drugi widok: {0} {1}, ten sam szkic
+683	Wybierz otwarty dokument książki do podzielenia.
+684	Wczytywanie podglądu…
+685	Podgląd: {0}
+686	Znaleziono miejsce wybranej zmiany · tylko aktywne okienko
+687	Znaleziono miejsce wybranej zmiany · zablokowana grupa
+688	Zachowano szkice wersji poprawionej; zastosuj je lub porzuć przed przejściem do zatwierdzonych zmian
+689	{0}: brak widocznego punktu w tekście
+690	PDF: nie ustalono strony dla tej zmiany
+691	{0}: zaznaczenie wykracza poza ten zakres kodu źródłowego
+692	Kopiuj zaznaczony tekst
+693	Dokument zmieniono w innym widoku; przed edycją otwórz ten akapit ponownie.
+694	{0} · Podgląd pokazuje ostatni prawidłowy XHTML. Napraw błędy w kodzie, aby wrócić do edycji wizualnej.
+695	Oryginał tylko do odczytu · {0}. Zaznacz tekst, aby skopiować go za pomocą {1} lub menu kontekstowego. Treści książki nie można tu edytować.
+696	Zaznacz akapit
+697	Aktywny dokument.
+698	{0} · {1}
+699	Zamknij {0}
+700	Zamknij dokument
+701	Zamknij dokument {1} ({0})
+702	Anulowano zamykanie dokumentu.
+703	Nie udało się zamknąć dokumentu: {0}
+704	Zamknij pozostałe
+705	Zamknięto {0} · zasób EPUB zachowano
+706	Odłącz
+707	Nieprawidłowy niezastosowany szkic. Napraw kod źródłowy, zanim użyjesz poleceń „Zastosuj”, „Zapisz” lub „Eksportuj”.
+708	Maksymalizuj edytor
+709	Przenieś kartę w lewo
+710	Przenieś kartę w prawo
+711	Przeniesiono {0} na kartę {1} · szkice zachowano
+712	Przypięty.
+713	Tylko do odczytu. Tekst można zaznaczać i kopiować.
+714	Pokaż w zasobach
+715	Podziel w dół
+716	Podziel w prawo
+717	Przypięto {0} na początku kart
+718	Odpięto {0}
+719	Dokument zmienił się, gdy pytanie o zamknięcie było otwarte. Anulowano zamykanie.
+720	Projekt nie został w pełni zapisany. Dokument pozostaje otwarty.
+721	Niezastosowany szkic. Polecenie „Zastosuj” aktualizuje książkę; „Zapisz” utrwala także projekt.
+722	Odepnij kartę
+723	Poczekaj na zakończenie bieżącej operacji na dokumencie lub pliku.
+724	Do edycji. Brak niezastosowanego szkicu.
+725	Widok wizualny pokazuje ostatni prawidłowy XHTML · nieprawidłowy kod: {0}
+726	Nieprawidłowy szkic został zachowany. Widok wizualny nie może go zastąpić; napraw kod lub porzuć szkic.
+727	Aktualizowanie podglądu wizualnego…
+728	 · Pomocniczy HTML · poza kolejnością czytania
+729	 · Granica rozdziału
+730	Wybierz dokument
+731	BIEŻĄCY EPUB
+732	Bieżący EPUB
+733	Brak otwartego dokumentu. Wybierz zasób z książki.
+734	Nie wczytano: {0}
+735	Otwórz {0}
+736	ORYGINALNY EPUB
+737	ORYGINALNY OCR
+738	oryginał
+739	{0}, granica zasobu: {1}
+740	wersja poprawiona
+741	 · Dokument źródłowy
+742	Aktywny widok.
+743	 (aktywny)
+744	Pokaż bieżący zasób jako kod źródłowy.
+745	Wyświetl podgląd książki z obsługiwaną typografią i kolorami. Pełny kod XHTML i CSS zobaczysz w widoku kodu lub podzielonym. Skrypty książki nie działają w widoku wizualnym.
+746	 Najpierw wybierz zasób HTML.
+747	Pokaż powiązane widoki kodu i wizualny dla bieżącego pliku HTML.
+748	Widok: {0}{1}
+749	{0}{1} Zmiana widoku zachowuje szkice.{2}
+750	{0}: kod źródłowy HTML jest niedostępny ({1})
+751	{0}: najbliższa dopasowana granica tekstu
+752	{0}: zachowano nieprawidłowy szkic kodu
+753	Przełącz na widok wizualny lub podzielony, aby pokazać granice bloków.
+754	Zamknij kartę bieżącego dokumentu
+755	Zaktualizowano preferencje widoku kodu i podzielonego
+756	Widok kodu: HTML XML CSS
+757	Porównanie czyta całe książki niezależnie od granic plików XHTML. Przełącz na edycję, aby wyświetlić tylko bieżący zasób HTML.
+758	Układ ciągły
+759	Bieżący plik HTML
+760	Widok wizualny · podgląd XHTML
+761	Przełącz na widok wizualny lub podzielony, aby pokazać formatowanie bezpośrednie.
+762	Zresetowano papier i powiększenie dokumentu
+763	Zaktualizowano preferencje widoku dokumentu · treść EPUB się nie zmieniła
+764	Widok całego pliku EPUB
+765	Znaki formatowania
+766	Ukryto znaki formatowania; treść książki się nie zmieniła.
+767	Pokazano znaki formatowania; treść książki się nie zmieniła.
+768	Przenieś kartę bieżącego dokumentu w lewo
+769	Przenieś kartę bieżącego dokumentu w prawo
+770	Kartę można przenosić tylko między nieprzypiętymi kartami.
+771	Karta następnego dokumentu
+772	Znaczniki różnic OCR pokazują porównanie; przełącz na porównanie.
+773	Przełącz na widok wizualny lub podzielony, aby pokazać znaczniki różnic OCR.
+774	Otwórz inny dokument, aby przełączać karty.
+775	Ukryj podziały stron
+776	Podziały stron jako proste linie
+777	Podziały stron jako zygzaki
+778	Strony
+779	Strony są dostępne w widoku wizualnym i podzielonym. Widok kodu pokazuje wiersze w sposób ciągły.
+780	Przypnij kartę
+781	Karta poprzedniego dokumentu
+782	Resetuj papier i powiększenie dokumentu
+783	Najpierw wybierz źródło książki.
+784	Najpierw wybierz tekstowy zasób książki.
+785	Wybierz źródło EPUB, aby zmienić jego edytor lub sposób wyświetlania dokumentu. PDF ma własne ustawienia strony.
+786	Najpierw wybierz dokument HTML/XHTML książki.
+787	Najpierw wybierz źródło HTML/XHTML książki.
+788	Wybierz otwarty dokument książki do zamknięcia.
+789	Wybierz otwarty dokument książki, aby zmienić jego kolejność.
+790	Zawijanie wierszy
+791	Widok podzielony: kod i wizualny
+792	Linijka jest dostępna w widoku wizualnym i podzielonym.
+793	Pokaż lub ukryj linijkę dokumentu
+794	Użyj widoku wizualnego lub podzielonego w źródle książki.
+795	Białe znaki
+796	Ukryto białe znaki; treść książki się nie zmieniła.
+797	Pokazano białe znaki; treść książki się nie zmieniła.
+798	Brakuje danych książki do podglądu.
+799	──── {0} · Granica rozdziału ────
+800	{0} jest widoczny we własnym oknie.
+801	{0} jest z powrotem w okienku dokumentu.
+802	{0} jest widoczny we własnym oknie. Polecenie „Zadokuj” przywróci go tutaj.
+803	Żaden dokument nie jest we własnym oknie.
+804	Zadokuj
+805	Przeciągnij na karty dokumentów, aby przywrócić dokument do okienka
+806	Wybierz otwarty dokument książki do odłączenia.
+807	{0} · {1}{2} · zaznaczono miejsce
+808	Ten element nie ma widocznego bloku w widoku wizualnym. Sprawdź jego kod źródłowy w widoku kodu.
+809	Włącz lub wyłącz wspólne przewijanie kodu i widoku wizualnego
+810	Przewijanie kodu i widoku wizualnego jest połączone dla tego źródła
+811	Kod i widok wizualny przewijają się niezależnie dla tego źródła
+812	Użyj widoku podzielonego w źródle książki, aby połączyć przewijanie kodu i widoku wizualnego.
+813	Kod
+814	Wizualny
+815	Nie wybrano dokumentu
+816	Podzielony
+817	Zaznacz tekst w widoku kodu lub wizualnym, aby go skopiować lub wyciąć.
+818	Otwórz akapit do edycji lub użyj widoku kodu, aby wyciąć tekst.
+819	Wycięto zaznaczony tekst do schowka.
+820	Skopiowano zaznaczony tekst do schowka.
+821	Schowek
+822	Treść
+823	Główne
+824	Znacznik strony
+825	Wklej jako zwykły tekst
+826	Wklej specjalnie…
+827	Malarz formatów
+828	Zmniejsz wcięcie
+829	Zwiększ wcięcie
+830	Przed…
+831	Po…
+832	Odstępy akapitu
+833	Właściwości bloku
+834	Aktualizuj z zaznaczenia
+835	Aktywny styl
+836	Galeria stylów
+837	Modyfikuj
+838	Znajdź wystąpienia
+839	Definicje
+840	Scal podobne
+841	Zamień
+842	Usuń nieużywane
+843	Użycie stylów
+844	Optymalizacja
+845	Biblioteka
+846	Galeria motywów książki
+847	Zastosuj motyw
+848	Właściwości motywu
+849	Definicje motywu
+850	Importuj motyw
+851	Eksportuj motyw
+852	Wstaw tabelę…
+853	Ze schowka
+854	Unicode…
+855	Symbol
+856	Wstaw znacznik
+857	Numeruj kolejno
+858	Użyj strony PDF…
+859	Linki
+860	Działania na stylach
+861	Spis klas
+862	{0} już istnieje w tej książce.
+863	Nowy dokument musi mieć rozszerzenie .xhtml.
+864	Plik NCX musi zawierać mapę nawigacji, aby można było połączyć z nim rozdział z bibliografią.
+865	Okładka musi być obrazem JPEG, PNG, GIF, WebP lub SVG z tej książki.
+866	Podaj tytuł nowego dokumentu.
+867	Podaj nazwę pliku bez folderów, złożoną z liter, cyfr, łączników, podkreśleń i kropek.
+868	Podaj etykietę strony drukowanej.
+869	Podaj etykietę pozycji.
+870	Wybierz dokument lub fragment, do którego prowadzi pozycja.
+871	Zachowaj rozszerzenie {0}, aby plik zachował swój typ.
+872	Otwórz wersję poprawioną w formacie EPUB, aby dodawać i usuwać jej pliki, zmieniać ich nazwy lub kolejność.
+873	Otwórz wersję poprawioną w formacie EPUB, aby edytować metadane jej pakietu.
+874	Dodanie listy stron wymaga dokumentu nawigacyjnego i książki bez istniejącej paginacji.
+875	Nie można zastosować strony {0}: {1}
+876	Strona {0} występuje na liście więcej niż raz.
+877	#{0} w {1} nie jest znacznikiem strony.
+878	{0} jest celem więcej niż jednej strony.
+879	Podział sekcji można wstawić między blokami najwyższego poziomu treści albo na początku lub końcu takiego bloku, gdy po obu stronach jest zawartość.
+880	Umieść kursor w akapicie, nagłówku lub innym bloku albo zaznacz kilka bloków, aby przenieść je do innego dokumentu.
+881	Pozycja {0} ({1}): {2}
+882	Pozycja jest zagnieżdżona o więcej niż jeden poziom głębiej niż poprzednia.
+883	{1} nie zawiera elementu o identyfikatorze {0}.
+884	{0}: „{1}” nie ma identyfikatora, do którego można utworzyć link
+885	{0} nie jest dokumentem treści.
+886	{0} nie należy do kolejności czytania, więc czytelnicy nie dotrą do niego podczas lektury.
+887	{0} nie można przesunąć dalej w kolejności czytania.
+888	{0} ma nakładkę multimedialną, która odczytuje jego treść na głos, więc treści nie można przenieść do dokumentu bez tej nakładki.
+889	{0} nie ma elementu body, który mógłby pomieścić treść.
+890	{0} nie należy do kolejności czytania.
+891	{0} jest pierwszym dokumentem w kolejności czytania.
+892	{0} jest ostatnim dokumentem w kolejności czytania.
+893	{0} nie używa {1}, a jest to potrzebne, aby treść z {2} wyglądała i działała tak samo. Najpierw dodaj to w tym dokumencie.
+894	{0} musi zachować co najmniej jeden blok. Aby przenieść wszystkie, scal dokumenty.
+895	Prefiks {0} ma inne znaczenie w {1}, więc nie można tam przenieść tej treści.
+896	{0} należy do kontenera EPUB i nie można zmienić jego nazwy ani go usunąć.
+897	Liczba odwołań do {0}: {1}, na przykład z {2}. Najpierw zmień lub usuń te odwołania.
+898	Pliki książki zmieniły się przed zastosowaniem operacji. Spróbuj ponownie.
+899	{0} jest dokumentem nawigacyjnym, wymaganym w książce EPUB 3.
+900	Dokument nawigacyjny nie zawiera elementu nav typu toc z listą pozycji.

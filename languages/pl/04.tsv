@@ -1,0 +1,300 @@
+901	{0} jest jedynym dokumentem w kolejności czytania.
+902	Dokument pakietu nie zawiera elementu {0}.
+903	Dokument nawigacyjny zmienił się przed zastosowaniem listy stron; otwórz listę stron ponownie.
+904	Nawigacja page-list nie zawiera listy uporządkowanej do edycji.
+905	Dokument nawigacyjny zmienił się przed zastosowaniem spisu treści. Otwórz spis treści ponownie.
+906	Ten plik EPUB nie ma dokumentu nawigacyjnego EPUB 3 do edycji.
+907	Podaj identyfikator; EPUB go wymaga.
+908	Podaj tytuł; EPUB go wymaga.
+909	„{0}” nie jest prawidłowym identyfikatorem XML.
+910	Identyfikatora {0} używa więcej niż jeden element.
+911	Nie można zastosować {0}: {1}
+912	„{0}” nie jest typem multimediów.
+913	Dokumentem nawigacyjnym może być tylko element XHTML.
+914	Dokumentem nawigacyjnym może być tylko jeden element.
+915	{0} nie ma jednej wartości do edycji; pozostaje bez zmian.
+916	Pole {0} nie może być puste; BookProof zachowuje istniejące metadane zamiast je usuwać.
+917	{0} zawiera znaki, których nie można zapisać w XML.
+918	Można zamieniać tylko obrazy PNG, JPEG, GIF i WebP oraz czcionki TrueType, OpenType, WOFF i WOFF2; {0} to {1}.
+919	Plik {0} nie zawiera elementu o identyfikatorze „{1}”.
+920	Pliku {0} nie ma w książce.
+921	Manifest nie zawiera tego pliku.
+922	Element kolejności czytania {0} nie jest czytelnym dokumentem XHTML.
+923	Kolejność czytania wymienia element „{0}”, którego nie ma w manifeście.
+924	Kolejność czytania wymienia {0} więcej niż raz.
+925	Aktywny profil walidacji nie zezwala na metadane {0}.
+926	Pakiet zmienił się przed zastosowaniem zmian w manifeście; otwórz manifest ponownie.
+927	Metadane pakietu zmieniły się przed zastosowaniem edycji. Otwórz metadane ponownie.
+928	Dokument pakietu nie zawiera elementu metadata.
+929	Zamiennik nie może przekraczać limitu 64 MiB na zasób.
+930	Zamiennik ma format {0}, a {1} ma format {2}. Wybierz plik w tym samym formacie, aby odwołania i wpis w manifeście pozostały prawidłowe.
+931	Zamiennik ma te same bajty co {0}; niczego nie zmieniono.
+932	Jako zamiennik wybierz obraz PNG, JPEG, GIF lub WebP albo czcionkę TrueType, OpenType, WOFF lub WOFF2.
+933	Wersja poprawiona zmieniła się przed zamianą {0}. Wybierz zamiennik ponownie.
+934	Dodaj pozycję
+935	Dodaj stronę
+936	Zastosuj
+937	Zastosuj manifest
+938	Zastosuj metadane
+939	Zastosuj listę stron
+940	Zastosuj spis treści
+941	Przeniesiono treść do {0} razem z linkami. Można to cofnąć.
+942	Wybrany obraz otrzymuje właściwość okładki EPUB; jego inne użycia w tekście i jego bajty się nie zmieniają.
+943	Obraz okładki
+944	Książka nie wskazuje obrazu okładki.
+945	Metadane książki
+946	Utwórz ze znaczników stron
+947	Etykieta
+948	Pozycja {0}: {1}
+949	Cel
+950	(bez etykiety)
+951	{0}, poziom {1}, {2}. {3}
+952	{0} · przed poprzednią pozycją w kolejności czytania
+953	{0}
+954	{0} · nr w kolejności {1}
+955	Bieżąca okładka: {0}
+956	Tytuł
+957	Dodano treść {0} na końcu {1}; wszystkie linki do niej zostały zaktualizowane. Cofnięcie ponownie rozdzieli dokumenty.
+958	Edytuj spis treści
+959	Nazwa pliku
+960	Używaj liter, cyfr, łączników, podkreśleń i kropek. Plik o zmienionej nazwie pozostaje w swoim folderze i zachowuje rozszerzenie, a wszystkie linki do niego są aktualizowane w tym samym kroku.
+961	Importuj plik obrazu…
+962	Zwiększ wcięcie
+963	Edytuj identyfikatory, typy multimediów i właściwości. Zmieniony identyfikator jest zastępowany w kolejności czytania i innych odwołaniach pakietu; aby zmienić href zasobu, zmień jego nazwę.
+964	ID
+965	Typ multimediów
+966	Właściwości
+967	Elementy: {0}; z problemami: {1}.
+968	Scal wybrany dokument z następnym
+969	Scal z następnym dokumentem
+970	Autor
+971	Zmienione wartości są zapisywane w pakiecie jako jeden krok, który można cofnąć. Wszystkie inne elementy metadanych, atrybuty i uściślenia są zachowywane i nic nie jest usuwane.
+972	Identyfikator
+973	Pozostawiono bez zmian: {0}
+974	Język (BCP 47)
+975	Tytuł
+976	Przenieś do następnego dokumentu
+977	Przenieś do poprzedniego dokumentu
+978	Przenieś w dół
+979	Przenieś w górę
+980	Przenieś zaznaczone bloki do następnego dokumentu
+981	Przenieś zaznaczone bloki do poprzedniego dokumentu
+982	Inne metadane
+983	Zmniejsz wcięcie
+984	Każdy wiersz podaje jedną stronę drukowaną i prowadzi do jej znacznika w kolejności czytania. Spis treści i kolejność czytania się nie zmieniają.
+985	Etykieta strony
+986	Strony: {0}; z problemami: {1}.
+987	Link do znacznika strony
+988	Usuń
+989	Usuń
+990	Okładka książki
+991	Generuj spis
+992	Manifest
+993	Lista stron
+994	Podziel przed tym blokiem
+995	Podziel {0} przed wybranym blokiem, tworząc nowy dokument
+996	Bloki dokumentu
+997	uszkodzone linki: {0}
+998	Szkic {0} zawiera błąd. Pokazano jego ostatni prawidłowy tekst.
+999	Nie można odczytać szkicu pakietu, dlatego pokazano zastosowaną strukturę: {0}
+1000	język {0}
+1001	{0} w {1}
+1002	Linki pliku
+1003	Następny problem
+1004	Wybierz dokument, aby zobaczyć jego bloki.
+1005	Książka nie ma spisu treści.
+1006	Żaden link nie łączy tego pliku z innym.
+1007	poza liniową kolejnością czytania
+1008	Otwarto {0}.
+1009	Przegląd struktury
+1010	Spis treści
+1011	Edytuj manifest
+1012	Wersja poprawiona nie ma węzłów struktury.
+1013	Przejdź do
+1014	Pliki (manifest)
+1015	{0} — problem: {1}
+1016	Kolejność czytania (spine)
+1017	{0}. {1}
+1018	Pozycje spisu treści: {0}; dokumenty w kolejności czytania: {1}; pliki: {2}; problemy: {3}.
+1019	Struktura
+1020	{0} zmienił się od czasu odczytu, więc niczego nie otwarto.
+1021	Odczytywanie struktury książki…
+1022	tytuł „{0}”
+1023	Używany przez {0} ({1})
+1024	Używa {0} ({1})
+1025	Spis treści
+1026	Każda pozycja prowadzi do dokumentu z kolejności czytania lub do jednego z jego nagłówków. Pozycja może być zagnieżdżona najwyżej o jeden poziom głębiej niż poprzednia, a pozycje leżące przed poprzednią w kolejności czytania są oznaczone. Zapisywana na nowo jest tylko lista toc, jako jeden krok, który można cofnąć.
+1027	Uwzględnij nagłówki
+1028	Pozycje pochodzą z nagłówków w kolejności czytania i otwierają się do przejrzenia w edytorze spisu treści. Etykiety istniejących pozycji i prawidłowe pozycje dodane ręcznie pozostają; nic nie zostanie zapisane, dopóki nie zastosujesz zmian.
+1029	Nagłówki od 1 do {0}
+1030	Użyj jako okładki
+1031	›
+1032	Więcej elementów: {0}
+1033	Zaznacz {0}
+1034	Przed edycją spisu treści zastosuj lub porzuć szkic dokumentu nawigacyjnego.
+1035	Ustawiono okładkę: {0}.
+1036	Wersja poprawiona zmieniła się podczas wybierania okładki; wybierz ją ponownie.
+1037	Nie udało się zmienić okładki.
+1038	Zaktualizowano manifest. Zmienione elementy: {0}.
+1039	Nie udało się zmienić manifestu.
+1040	Manifest się nie zmienił.
+1041	Metadane
+1042	Zmieniono metadane. Zmianę można cofnąć, a polecenie „Zapisz” utrwali ją w projekcie.
+1043	Nie udało się zmienić metadanych: {0}
+1044	Metadane się nie zmieniły.
+1045	Otwórz wersję poprawioną EPUB z dokumentem nawigacyjnym, aby edytować jej spis treści.
+1046	Zastosowano listę stron. Strony: {0}.
+1047	Nie udało się zmienić listy stron.
+1048	Lista stron się nie zmieniła.
+1049	Zmieniono spis treści. Zmianę można cofnąć, a polecenie „Zapisz” utrwali ją w projekcie.
+1050	Nie udało się zmienić spisu treści: {0}
+1051	Spis treści się nie zmienił.
+1052	{0} Pominięte nagłówki bez identyfikatora: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nZatwierdzone bajty: {5:N0}\n\n{6}
+1054	Można zamieniać tylko obrazy PNG, JPEG, GIF i WebP oraz czcionki TrueType, OpenType, WOFF i WOFF2.
+1055	Zasoby oryginału są tylko do odczytu.
+1056	Zamień {0}
+1057	Zamiana zachowuje tę ścieżkę, jej odwołania i wpis w manifeście; cofnięcie przywraca poprzednie bajty.
+1058	Nie udało się zamienić zasobu: {0}
+1059	{0} · {1} · metadane zasobu w inspektorze
+1060	Zamieniono {0} (bajty: {1:N0}); ścieżka, odwołania i wpis w manifeście się nie zmieniły. Cofnięcie przywraca poprzednie bajty.
+1061	Wybierz w książce obraz lub czcionkę wersji poprawionej do zamiany.
+1062	Dodaj dokument
+1063	Znajdź odwołania
+1064	Przenieś wcześniej w kolejności czytania
+1065	Przenieś dalej w kolejności czytania
+1066	Usuń plik
+1067	Zmień nazwę pliku
+1068	Dodano {0}. Można to cofnąć.
+1069	Przeniesiono {0} w kolejności czytania. Można to cofnąć.
+1070	Nie zastosowano operacji na pliku: {0}
+1071	Usunięto {0} razem z wpisem w manifeście. Można to cofnąć.
+1072	Zmieniono nazwę {0} na {1} i zaktualizowano wszystkie linki. Cofnięcie przywraca starą nazwę.
+1073	Nowy dokument
+1074	Podziel {0} w miejscu kursora, tworząc nowy dokument
+1075	Podzielono {0}; dalszy ciąg znajduje się w {1}, następnym w kolejności czytania, a linki do przeniesionych identyfikatorów prowadzą do nowego miejsca.
+1076	Kod źródłowy lub położenie kursora zmieniły się podczas nadawania nazwy nowemu dokumentowi; niczego nie podzielono.
+1077	Zamień wybrany obraz lub czcionkę
+1078	Otwórz wersję poprawioną w formacie EPUB, aby edytować metadane jej pakietu.
+1079	Przed edycją metadanych zastosuj lub porzuć szkic dokumentu pakietu.
+1080	Edytuj metadane książki
+1081	Dodaj dokument za wybranym
+1082	Zmień nazwę wybranego pliku
+1083	Usuń wybrany plik
+1084	Przenieś wybrany dokument wcześniej
+1085	Przenieś wybrany dokument dalej
+1086	Otwórz wersję poprawioną w formacie EPUB, aby dodawać i usuwać jej pliki, zmieniać ich nazwy lub kolejność.
+1087	Najpierw wybierz w książce plik wersji poprawionej.
+1088	Podział sekcji
+1089	Znajdź odwołania do wybranego pliku
+1090	Uwagi wskazują, czego brakuje i gdzie; żadne opisy nie są wymyślane. Kontrast jest sprawdzany dla kolorów podanych w książce; tekst bez koloru jest uznawany za czarny, a strona za białą. Tekst na obrazach i w kolorach półprzezroczystych sprawdź wzrokowo.
+1091	Audyt dostępności: błędy: {0}, ostrzeżenia: {1}.
+1092	Powtórzony nagłówek tego samego poziomu
+1093	Pusty nagłówek
+1094	{0} · {1} · {2} · {3}
+1095	Obraz bez tekstu alternatywnego
+1096	Link bez tekstu
+1097	Tekst o zbyt małym kontraście
+1098	Pakiet nie deklaruje języka książki
+1099	Dokument nie deklaruje języka
+1100	Nagłówek pomija poziom
+1101	SVG bez tytułu lub etykiety
+1102	Tabela bez komórek nagłówka
+1103	Wszystkie kategorie
+1104	Wszystkie poziomy ważności
+1105	Zezwalaj na atrybuty style w elementach
+1106	Zezwalaj na zweryfikowane wygenerowane klasy stylów
+1107	Atrybuty
+1108	Klasy
+1109	Właściwości CSS
+1110	Elementy
+1111	Metadane
+1112	Właściwości metadanych
+1113	Zastosuj profil
+1114	Blokuj eksport, gdy walidacja zgłasza błędy
+1115	Zatwierdzona wersja poprawiona
+1116	Zatwierdzona wersja poprawiona + audyt semantyczny oryginału
+1117	Szczegóły
+1118	Analiza szkicu nie powiodła się. {0}
+1119	Podgląd szkicu · zmiany: {0} · błędy: {1} · ostrzeżenia: {2}
+1120	Podgląd szkicu · błędy: {0} · ostrzeżenia: {1}
+1121	Błąd
+1122	Błędy
+1123	Filtruj problemy walidacji według kategorii
+1124	Filtruj problemy walidacji według ważności
+1125	Aktualna
+1126	Nieaktualna
+1127	Kategoria
+1128	Ważność
+1129	Stan
+1130	 · wewnętrzna kontrola BookProof · nie uruchomiono EPUBCheck
+1131	Brak uwag dotyczących dostępności w kodzie XHTML książki.
+1132	Nie przeprowadzono walidacji wersji poprawionej.
+1133	Brak walidacji wersji poprawionej
+1134	Otwórz wersję poprawioną, aby przeprowadzić jej walidację.
+1135	Otwórz kod źródłowy wybranego problemu
+1136	Otwórz kod źródłowy
+1137	„{0}” w {1} zawiera białe znaki; wpisz po jednej nazwie w wierszu.
+1138	Nie przeprowadzono jeszcze walidacji wersji poprawionej.
+1139	Audyt dostępności
+1140	Szukaj problemów
+1141	Filtruj tabelę według tekstu uwagi, reguły, ważności, kategorii, stanu lub miejsca w kodzie źródłowym.
+1142	Sugestia
+1143	Sugestie
+1144	{0}. Kliknij, aby przeprowadzić walidację zatwierdzonej treści i otworzyć jej wyniki. Oczekujące szkice są zachowywane i nie są objęte tą kontrolą.
+1145	{0} · uwaga dotycząca całej książki
+1146	{0} · wersja projektu {1} · błędy: {2} · ostrzeżenia: {3}
+1147	Błędy: {0} · ostrzeżenia: {1}
+1148	Szkice bez walidacji · ostatnia kontrola zatwierdzonej treści: {0}
+1149	Szkice bez walidacji
+1150	Walidacja nie powiodła się
+1151	Walidacja nie powiodła się · wyniki niedostępne · {0}
+1152	Walidacja nie powiodła się · wyniki niedostępne
+1153	CSS
+1154	Linki i identyfikatory
+1155	Kod znaczników
+1156	Przypisy
+1157	Audyt oryginału
+1158	Inne
+1159	Pakiet
+1160	Strony
+1161	 · Szkice bez walidacji (oczekujące: {0}, nieprawidłowe: {1})
+1162	Walidacja: brak wersji poprawionej
+1163	Walidacja oczekuje
+1164	 · Szkice bez walidacji (oczekujące: {0})
+1165	Błędy: {0} · ostrzeżenia: {1} · sugestie: {2}
+1166	Problemy walidacji
+1167	Błędy, ostrzeżenia i sugestie dotyczące zatwierdzonej treści. Naciśnij klawisz Enter lub kliknij dwukrotnie, aby otworzyć sprawdzony kod źródłowy. Oczekujące szkice są zachowywane.
+1168	Profil walidacji
+1169	Walidacja i eksport sprawdzają wersję poprawioną według tego profilu. Zastosowana zmiana jest rejestrowana w tym projekcie i zapisywana razem z nim; po jednej nazwie w wierszu.
+1170	Reguła: {0}
+1171	Walidacja nieaktualna
+1172	 · Nieaktualne wyniki; uruchom walidację
+1173	Nieaktualne wyniki · uruchom walidację
+1174	Zezwala na klasy z niezmienionych arkuszy stylów wygenerowanych przez BookProof dla stylów nazwanych i formatowania bezpośredniego. Ich deklaracje muszą używać właściwości CSS dozwolonych w tym profilu. Sam prefiks klasy nie wystarcza.
+1175	Ostrzeżenie
+1176	Ostrzeżenia
+1177	Książka zmieniła się po audycie; przeprowadź go ponownie.
+1178	Nie udało się otworzyć problemu walidacji: {0}
+1179	To uwaga dotycząca całej książki, bez jednego miejsca w kodzie źródłowym. Zapoznaj się z jej regułą i szczegółami.
+1180	Problem walidacji jest nieaktualny; uruchom walidację i wybierz aktualną uwagę.
+1181	Sprawdzany kod źródłowy się zmienił; uruchom walidację, zanim przejdziesz do tej uwagi.
+1182	Brak dostępnego wyniku walidacji. Najpierw uruchom walidację.
+1183	 · bez szkiców
+1184	 · oznaczono nieaktualne wyniki zatwierdzonej treści
+1185	Wyeksportowano raport z walidacji w formacie HTML
+1186	Wyeksportowano raport z walidacji JSON · {0} · ujęta wersja projektu {1}{2}{3}
+1187	Kod źródłowy lub wynik walidacji zmienił się podczas wybierania miejsca docelowego. Wyeksportuj raport ponownie.
+1188	Wyeksportowano raport z walidacji w formacie tekstowym
+1189	{0} {1}. Nie zapisano żadnych plików.
+1190	{0} {1}. Nie zapisano żadnych plików; wszystkie szkice nadal oczekują.
+1191	{0} Zapoznaj się z wybranym problemem walidacji dotyczącym całej książki. Nie zapisano żadnych plików.
+1192	Szkic zmienił się podczas otwierania jego błędu. Ponów zapis lub eksport z bieżącym kodem źródłowym.
+1193	Eksportuj raport z walidacji HTML
+1194	Eksportuj raport z walidacji w formacie tekstowym
+1195	Eksportuje ujęty wynik walidacji w formacie JSON; zakres, wersja, miejsca, nieaktualność i pominięte szkice są jawnie podane. Nie stosuje szkiców ani nie zapisuje projektu.
+1196	Eksport raportu nie powiódł się: {0} Spróbuj ponownie w dogodnej chwili.
+1197	Eksportuj raport z walidacji JSON
+1198	Wybierz plik docelowy JSON, HTML lub tekstowy dla raportu z walidacji.
+1199	Raport musi mieć ścieżkę inną niż ścieżki oryginału, wersji poprawionej, pliku PDF i projektu.
+1200	Ważność|Reguła|Miejsce|Komunikat|Szczegóły

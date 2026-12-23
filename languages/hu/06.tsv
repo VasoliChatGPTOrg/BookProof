@@ -1,0 +1,300 @@
+1501	Javítás előnézete
+1502	Javasolt javítások: {0}
+1503	A javítás előnézete nem egyezik a forrás aktuális piszkozatával.
+1504	A javítások előnézete nem készíthető el: {0}
+1505	Alkalmazás előtt készítsen előnézetet az aktuális beállításokkal.
+1506	Javítás hatóköre
+1507	Felsorolásjel
+1508	Unicode-kódpont
+1509	Szerzői jogi jel
+1510	Hármaspont
+1511	Görög nagy omega
+1512	Bekezdésjel
+1513	Jobbra nyíl
+1514	Szimbólumok keresése
+1515	Paragrafusjel
+1516	Védjegy jele
+1517	{0} ({1})
+1518	Ezekre a felhasználói stílusokra a könyv egyetlen XHTML-je, beágyazott SVG-je vagy beágyazott stíluslapja sem hivatkozik. Csak a bejelölt stílusok törlődnek, egyetlen, visszavonható lépésben.
+1519	{0} nem használt stílus eltávolítva; a Visszavonás visszaállítja őket.
+1520	A hivatkozások itt nem olvashatók: {0}, és még használhatják ezeket a stílusokat. Megmaradnak, hacsak be nem jelöli őket.
+1521	Minden bekezdés frissítése, amely ezt a stílust használja. Az exportálás újrahasználható CSS-osztályt alkalmaz.
+1522	Elnevezett stílus frissítése
+1523	{0} frissítése a kijelölés alapján
+1524	Alkalmazás a könyvre
+1525	Elérhető könyvtémák
+1526	Kiemelőszín
+1527	Címsorok
+1528	Adjon meg minden szerephez hatjegyű hexadecimális színt.
+1529	Linkek
+1530	Oldalháttér
+1531	Törzsszöveg
+1532	A(z) {0} könyvszínek alkalmazva; a később alkalmazott tervek megtartják őket.
+1533	A(z) {0} terv exportálva ide: {1}.
+1534	„{0}” már foglalt, ezért a terv új néven lesz importálva: „{1}”.
+1535	A fájl nem tartalmaz palettát.
+1536	Paletta: {0}
+1537	A(z) „{0}” terv {1} stílussal új definícióként lesz mentve; a könyv alkalmazott stílusai nem módosulnak.
+1538	A(z) {0} terv importálva.
+1539	A terv átnevezve erre: {0}.
+1540	Paletta neve
+1541	Könyvszínek előnézete
+1542	A könyvtéma alkalmazva az EPUB elnevezett stílusaira. A helyi formázás és az importált szerzői CSS megmaradt. Visszavonható.
+1543	A mentett könyvtéma eltávolítva. A szöveg jelenlegi formázása nem változott; visszavonható.
+1544	A mentett stíluskészlet neve
+1545	Stílusdefiníciók ebben a készletben: {0}. Az alkalmazás az egész könyvben frissíti ezeket a közös definíciókat; a helyi felülbírálások és az importált CSS megmarad.
+1546	Az elnevezett stílusok jelenlegi készlete mentve ebbe az EPUB-ba. Visszavonható.
+1547	Ezek a témák csak alkalmazáskor módosítják az EPUB elnevezett stílusainak definícióit. A mentés a jelenlegi saját stílusokat rögzíti; egy mentett készlet törlése érintetlenül hagyja az alkalmazott CSS-t. A program megjelenése és az olvasási beállítások ettől függetlenek.
+1548	A könyv saját palettája eltávolítva; a színek az alkalmazott tervet követik.
+1549	Egyéni paletta
+1550	Mentett téma törlése
+1551	Törzsszöveg betűtípusa
+1552	Törzsszöveg: {0}
+1553	Oldalelrendezés
+1554	Papír színe
+1555	A terv részei
+1556	Válassza ki a könyv egyik részét, és adja meg a saját értékeit. Az üres mező a könyvre bízza a tulajdonságot; a mentés alkalmazás nélkül tárolja a tervet.
+1557	Első sor behúzása
+1558	Mintabekezdés
+1559	I. fejezet
+1560	1. Lábjegyzet
+1561	Egy idézet
+1562	Generált CSS
+1563	Terv importálása
+1564	Öröklés
+1565	{0} másolata
+1566	Mentett könyvtéma
+1567	Új stílus
+1568	A könyv eredeti stílusa visszaállítva; a szöveg azóta végzett szerkesztései megmaradtak.
+1569	Könyvterv előnézete
+1570	Mentés és alkalmazás
+1571	Jelenlegi stílusok mentése új témaként
+1572	Szövegszín
+1573	Vastagság
+1574	Tudományos
+1575	Már létezik ilyen nevű paletta.
+1576	Egy mentett könyvtémának már ez a neve. Válasszon másik nevet, vagy előbb törölje a korábbi mentett készletet.
+1577	Egy beépített terv már használja ezt a nevet.
+1578	A beépített könyvtémák nem törölhetők és nem írhatók felül. Mentse inkább új témaként a jelenlegi stílusokat.
+1579	Válasszon .bpdesign kiterjesztésű célfájlt a könyvtervnek.
+1580	Klasszikus
+1581	Az eredeti terv rekordja sérült: {0}.
+1582	A palettakatalógus sérült: {0}.
+1583	A mentett könyvtémák katalógusa sérült: {0}.
+1584	A könyvtémához érvényes azonosság, legalább egy stílus és legfeljebb {0} karakteres név szükséges.
+1585	A könyvtéma érvénytelen vagy ismétlődő elnevezettstílus-definíciókat tartalmaz.
+1586	Irodalmi
+1587	Minimalista
+1588	Modern
+1589	{0} ({1})
+1590	Műszaki
+1591	A könyv a színei alkalmazása előtt módosult; válassza ki újra a színeket.
+1592	A könyvterv fájlja nem olvasható.
+1593	A könyvterv fájljának az eredetitől, a revíziótól, a PDF-től és a projekt bemeneti fájljától eltérő elérési utat kell használnia.
+1594	A terv palettájához egy név és öt hexadecimális szín szükséges.
+1595	A könyv BookProofban való megnyitása óta egyetlen terv sem lett alkalmazva, ezért nincs visszaállítható eredeti terv.
+1596	A könyv már a terve színeit használja.
+1597	A(z) {0} verziójú könyvtervfájlok nem támogatottak.
+1598	Válasszon másik osztályú helyettesítő stílust.
+1599	Válasszon .bpstyles kiterjesztésű célfájlt a stílustárnak.
+1600	Válasszon ki a megmaradó stíluson kívül legalább egy egyesítendő stílust.
+1601	{0} ({1})
+1602	A választott hatókörben egyetlen elem sem kaphatja meg a helyettesítő stílust.
+1603	Válasszon ki legalább egy importálandó stílust.
+1604	{0} így nem importálható; adja hozzá másolatként, vagy hagyja ki.
+1605	A stílus cseréje előtt alkalmazza vagy vesse el a következő piszkozatait: {0}.
+1606	A stílustár nem olvasható: egyedi azonosítójú, támogatott CSS-t tartalmazó definíciók szükségesek hozzá.
+1607	A stílustárnak az eredetitől, a revíziótól, a PDF-től és a projekt bemeneti fájljától eltérő elérési utat kell használnia.
+1608	Ez a BookProof az 1-es verziójú stílustárakat olvassa, a(z) {0} verziójút nem.
+1609	A kijelölésben nincsenek stílusba átvehető generált helyi stílusváltozások. Előbb alkalmazzon helyi formázást.
+1610	Az elnevezett stílus nem határozhatja meg a(z) {0} tulajdonságot itt: {1}, mert egy erősebb szerzői szabály érvényes. Semmilyen változás nem lett véglegesítve.
+1611	Csak a helyi formázás előnézetében felkínált tulajdonságokat válasszon.
+1612	Frissítés előtt olyan bekezdéseket jelöljön ki, amelyek mind a cél elnevezett stílust használják.
+1613	{0} a könyv saját stíluslapjainak osztálya; az osztályt a forrásban nevezze át.
+1614	Csak a BookProofban létrehozott, nem használt stílusok törölhetők. Az importált stílust duplikálja, ha külön másolatot szeretne kezelni.
+1615	Ez a stílus még használatban van a könyvben. Törlés előtt alkalmazzon másik stílust az érintett bekezdésekre.
+1616	A stílus használata nem ellenőrizhető, amíg szkriptek vagy olvashatatlan XML hivatkozhat rá.
+1617	{0}: {1}
+1618	{0} örökölve innen: {1}
+1619	megadva: {0}
+1620	Bekezdésformázás
+1621	Könyvterv importálása
+1622	Stílusok
+1623	Stílus létrehozása
+1624	Betűméret
+1625	Betűstílus
+1626	Téma szerkesztése
+1627	Új téma
+1628	Stíluslap
+1629	Különleges karakterek…
+1630	Formázás törlése
+1631	Színek
+1632	Színek testreszabása
+1633	A terv színeinek használata
+1634	Összetéveszthető karakterek
+1635	Cirill → latin
+1636	Elválasztás megszüntetése
+1637	Latin → cirill
+1638	Ligatúrák
+1639	Idézőjelek
+1640	Átírás
+1641	Unicode-normalizálás
+1642	Szóközök tisztítása
+1643	alkalmazva: {0} {{ {1} }} · {2}:{3}
+1644	felülbírálva: {0} {{ {1} }} · {2}:{3}
+1645	{0}, számított érték: {1}, megadott érték: {2} {3}
+1646	A szabály megnyitása: {0}
+1647	Stílus módosítása…
+1648	Színek alkalmazása
+1649	Könyvszínek alkalmazása
+1650	Betűméret csökkentése
+1651	Betűméret növelése
+1652	Kiskapitális
+1653	Jóváhagyott ismétlődő bekezdésminta stílussá alakítása
+1654	{0} egyező bekezdés
+1655	Optimalizált stílus
+1656	Ebben a hatókörben egyetlen ismétlődő bekezdésminta sem alakítható biztonságosan stílussá.
+1657	Válasszon érvényes hatókört és módot az optimalizáláshoz.
+1658	Jelöljön ki egy felkínált mintát, és hagyja jóvá az új stílusának nevét.
+1659	Idézőjelek hozzáadásához jelöljön ki szöveget egyetlen elemen belül, vagy helyezze a kurzort a törzsszövegbe.
+1660	{0}. szintű címsor
+1661	Egyéni
+1662	Könyvszínek testreszabása
+1663	Könyvterv exportálása
+1664	Könyvterv átnevezése
+1665	Eredeti könyvterv visszaállítása
+1666	Oldaltörés
+1667	A lista számlálója meghaladja a támogatott egész számok tartományát. Nézze át a számozását a Kód nézetben.
+1668	A modulazonosító megadása kötelező.
+1669	A(z) „{0}” modul kétszer van regisztrálva.
+1670	Körkörös modulfüggőség: {0}.
+1671	A(z) „{0}” modul egyik függőségazonosítója üres vagy ismétlődik.
+1672	A(z) „{0}” modul egyik képességazonosítója üres vagy ismétlődik.
+1673	A(z) „{0}” modulnak a letiltott „{1}” modulra van szüksége.
+1674	A(z) „{0}” minden résztvevőjét dokumentumnézetenként külön hatókörrel regisztrálja.
+1675	A(z) „{0}” modulnak a hiányzó „{1}” modulra van szüksége.
+1676	Kezelő nélküli parancsok: {0}
+1677	Ismétlődő parancs: {0}
+1678	A függőben lévő parancselhelyezések már megvalósultak, vagy megszűntek: {0}
+1679	A tartalomparancsnak azonosítóval kell rendelkeznie.
+1680	A(z) „{0}” tartalomparancsnak definícióval kell rendelkeznie a parancskatalógusban.
+1681	A(z) „{0}” tartalomparancsnak támogatott forrásképességet kell deklarálnia.
+1682	A(z) „{0}” tartalomparancsnak nincs kezelője egy kötelező forrásképességhez.
+1683	A(z) „{0}” és „{1}” parancselőtagok átfedik egymást.
+1684	A parancsnak azonosítóval kell rendelkeznie.
+1685	A parancsdefiníciókban ismétlődik egy azonosító vagy billentyűparancs: {0}
+1686	Egy modul a(z) „{0}” parancsot ide helyezi: „{1}”, de a parancs vagy a felület ismeretlen.
+1687	A(z) „{0}” parancsot a modulok többször helyezik el itt: „{1}”.
+1688	Válasszon dokumentumképességet a parancshoz.
+1689	Ennél a parancsnál több kezelő is igényt tart a(z) „{0}” dokumentumképességre.
+1690	Bármilyen szöveg
+1691	Könyv szerkezete
+1692	.NET-regex
+1693	Keresés
+1694	Keresés…
+1695	Aktuális dokumentum
+1696	 · {0}. blokk, {1}. szöveg
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Keresési beállítások
+1699	A szó szerinti keresés pontosan megőrzi a Unicode-karaktereket. Az Egész szó a Unicode-betűket, jeleket, számokat és az aláhúzásjelet tekinti szókarakternek. A regex kultúrafüggetlen, UTF-16 alapú .NET-illesztést használ többsoros horgonyokkal, a pont alapesetben nem illeszkedik sortörésre, az időkorlát {0} ms. Az ékezetek nem törlődnek, és nincs normalizálás. A Változások saját, a kis- és nagybetűket nem megkülönböztető kivonatszűrőt használ.
+1700	nyers forrás a piszkozatokkal együtt · a Kód nézetet nyitja meg
+1701	Nyers forrás
+1702	megjelenített korrektúraszöveg az érvényes forrásokból/piszkozatokból · az aktív szerkesztőt nyitja meg (a kód tartománya jelöléseket is tartalmazhat)
+1703	Megjelenített szöveg
+1704	Keresési találatok
+1705	{0} · {1}{2} találat · {3}
+1706	EPUB-revízió
+1707	{0} · {1} · {2} · Unicode, normalizálás nélkül
+1708	 · {0}
+1709	 · {0} kihagyott erőforrás
+1710	 · {0} egyezés fájl- vagy generált határt lép át, vagy nincs megbízható forrástartománya
+1711	 · {0} olvashatatlan erőforrás
+1712	Kis- és nagybetű mindegy
+1713	Szó szerinti
+1714	Kis- és nagybetű
+1715	Következő találat
+1716	Csere előnézete
+1717	Összes csere előnézete
+1718	Előző találat
+1719	A nyers forrás a tageket, az attribútumokat és a forrás pontos karaktereit keresi. A megjelenített szöveg a látható korrektúraszövegben keres, a rejtett szöveg, a tagek, a szkriptek, valamint az oldal- és hivatkozáscímkék nélkül; a forrásbeli ugrás közbeeső jelöléseket is magában foglalhat.
+1720	Reguláris kifejezés (.NET)
+1721	Csere…
+1722	A csere szó szerinti szöveg. A reguláris kifejezések rögzítési és környezeti behelyettesítései nem támogatottak. A megjelenített szöveg cseréje megőrzi a soron belüli szerkezetet, és escape-eli a beszúrt szöveget; a nyers forrásnak érvényes XHTML-nek kell maradnia.
+1723	Csereeszközök
+1724	Revízió forrása
+1725	Műveletek
+1726	Összes
+1727	Fájlok
+1728	Keresett szövegforma
+1729	Keresés célja
+1730	Jelöljön ki egy keresési célt, és írjon be szöveget.
+1731	Csere visszavonása
+1732	Unicode · ékezettörlés és normalizálás nélkül
+1733	Egész szó
+1734	Oszlop
+1735	Ugrás sorra
+1736	Ugrás forrássorra
+1737	Sor
+1738	Forrásoszlop
+1739	Forrássor
+1740	Összes jegyzet
+1741	Kiegészítő ·
+1742	{0} könyv: {1}{2}
+1743	Címsorokból — a könyvnek nincs tartalomjegyzéke
+1744	{0} (hiányzó cél)
+1745	Nincs egyező címsor.
+1746	Összes kibontása
+1747	Összes összecsukása
+1748	{0} kibontása
+1749	{0} összecsukása
+1750	Aktuális fejezet megjelenítése
+1751	Ugrás fejezetre vagy szakaszra
+1752	Szerkeszthető revízió
+1753	{0} · {1} · {2} · {3} · {4:N0} véglegesített bájt
+1754	Tartalomjegyzék szűrése
+1755	Betűtípusok
+1756	Ugrás a hivatkozásra
+1757	Ugrás a jegyzetre
+1758	Képek
+1759	A tartalomjegyzék előzményeiben nincs korábbi hely.
+1760	A tartalomjegyzék előzményeiben nincs későbbi hely.
+1761	Ebben a könyvben nincs korábbi címsor.
+1762	Ebben a könyvben nincs későbbi címsor.
+1763	A jegyzet nincs a könyvben
+1764	A hivatkozásnak nincs azonosítója
+1765	Erre a jegyzetre nem mutat hivatkozás
+1766	Jegyzet hivatkozás nélkül
+1767	a nem alkalmazott piszkozatok nem szerepelnek a listában
+1768	Megjelenített jegyzetek
+1769	{0} / {1} jegyzet látható · {2} problémás
+1770	Problémás
+1771	Egyéb
+1772	Csomag és navigáció
+1773	Nyomtatott EPUB-oldalszám: {0}. Ez nem szerkesztői ív, és nem a PDF fizikai oldalindexe.\n{1} · {2}. forrássor
+1774	, írásvédett
+1775	 · Írásvédett
+1776	{0} ({1})
+1777	Végjegyzetek
+1778	Jegyzetek
+1779	Erőforrások
+1780	Keresés a jegyzetekben
+1781	{0} · {1} · {2} · {3}. forrássor · {4}
+1782	{0}\n{1} · {2}. forrássor
+1783	Stílusok
+1784	Szöveg
+1785	Véglegesített változás kivonata
+1786	Változások · az összehasonlításhoz előbb nyisson meg egy eredetit és egy revíziót.
+1787	Változások · szűrő: {0} · {1} találat · kivonatok a véglegesített összehasonlításból
+1788	Aktuális dokumentum · {0} · {1}
+1789	{0} · írjon be szöveget. Keresés: {1} · {2}
+1790	Nyers forrás
+1791	Megjelenített korrektúraszöveg
+1792	EPUB-revízió
+1793	A keresési találatok módosultak; futtassa újra a keresést.
+1794	Keresés… · helyi feldolgozás
+1795	{0} · {1} · egyezés a megjelenített szövegben · {2} · forrás: {3}:{4}
+1796	{0} · {1} · egyezés a forrásban: {2}:{3}
+1797	A könyv a megjelenített szöveg keresése óta módosult. Futtassa újra a keresést.
+1798	A forrás e keresés óta módosult. Futtassa újra a keresést.
+1799	Az Enter futtatja a kijelölt parancsot · az Esc bezárja az ablakot
+1800	Egyező parancsok
