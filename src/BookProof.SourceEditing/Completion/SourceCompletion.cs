@@ -23,13 +23,7 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
         {
             foreach ( var element in document.Dom.All )
             {
-                foreach ( var name in element.ClassList )
-                {
-                    if ( seen.Add( name ) )
-                    {
-                        classes.Add( name );
-                    }
-                }
+                classes.AddRange( element.ClassList.Where( seen.Add ) );
                 if ( element.Id is { Length: > 0 } id )
                 {
                     targets.Add( new( document.Path, id ) );

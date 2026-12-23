@@ -89,7 +89,7 @@ public sealed class CorrectionPanel
         _caption.Text = change is null ? ReviewText.NoSelectedChange2 : ControlsText.Format( ReviewText.ChangeOf,
             change.Number,
             count,
-            change.Category,
+            ChangeTypeText.Caption( change.Category ),
             ReviewStateLabel( reviewed ),
             ChangeTypeText.Scope( project.Options.Scope ) );
         if ( change is not null )

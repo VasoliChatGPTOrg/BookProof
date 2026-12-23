@@ -21,6 +21,20 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
+## 2026-12-23: #521, the foundation for 73 interface languages (runner Opus-5)
+
+- **Assignment.** Everything a language needs apart from its text, so that a language is only data. No translation was started.
+- **New.** `InterfaceLocales` registers the 73 languages and the Italian alias. The selector finds a language by its own or its
+  English name and offers only languages with text. The interface mirrors for right-to-left languages, while the book, its
+  source, scans and sketches do not. `InterfaceFonts` names the fonts of each script. `tools/BookProof.Catalogs` has `status`,
+  `missing`, `problems`, `export` and `import`. The macOS launcher takes its messages from every `UiText` catalog, and
+  `--language <tag> --capture-gui <folder>` renders the pictures in a language.
+- **Found and corrected.** After a live language change, later events read their text in the previous language, because the
+  culture was set only on the flow of the command. A change's kind stood in English in the correction panel.
+- **Limits.** .NET drops the private part of `la-x-…` and `bo-x-classic`, so their catalogs carry a variant (`la-CLASSIC`).
+  MSBuild needs one more target for 23 languages, which the design document holds. A browser has no system fonts. No expert
+  reviewed the names and scripts of the historical languages. Details: [localization](design/localization.md).
+
 ## Archive checkpoint — 2026-12-09
 
 All handover entries through the recorded 9 December snapshot have been transferred into their tracked GitHub issues. Verbatim archives: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641) (through 8 December) and [#685](https://github.com/VasoliChatGPTOrg/BookProof/issues/685) (9 December). Owner accepted the closure list; 28 delivered issues were closed, and residual acceptance is tracked in #686–#691 and existing open issues. Original snapshots remain in Git history.
@@ -77,6 +91,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Limits.** The page lists them. An element the book hides with `display: none` is reported too: the scan
   reads the source, and the layout gives lost media and a hidden element the same empty bounds.
 - **Not verified.** Windows, macOS and a real printer.
+
+## 2026-12-23 — Structure, Review and Publishing open for their purpose (#420)
+
+- **Assignment.** Runner Opus-3. The audit found the commands and panels of the three workspaces on main (#463, #464, #470, #600, #602).
+- **New.** Review opens with Contents, the annotations and, in front, the proofing findings. Publishing opens with the
+  Publication pane. The annotations pane has *Add note*, so a comment starts where the comments are listed.
+- **Check.** `PurposeWorkspacesShareOneSession` takes one session through the three workspaces with a valid and an invalid
+  draft, up to the exported book and back by Undo. The phone and tablet check of #421 also opens Review and Publishing.
+- **Limits.** Where a window has no room beside the text, the Publication pane waits behind its command (#467). The
+  mock-up's own Structure tab stays covered by the EPUB ribbon and the Structure pane. Real devices were not used.
 
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
 

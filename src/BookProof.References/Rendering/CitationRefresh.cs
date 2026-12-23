@@ -266,11 +266,10 @@ public static partial class CitationRefresh
 
         CslRendering RenderIn( string language )
         {
-            if ( !languages.TryGetValue( language, out var result ) )
-            {
-                result = scope.Render( choice, language, ct );
-                languages.Add( language, result );
-            }
+            if ( languages.TryGetValue( language, out var result ) )
+                return result;
+            result = scope.Render( choice, language, ct );
+            languages.Add( language, result );
             return result;
         }
 

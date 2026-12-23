@@ -134,4 +134,8 @@
   <Style Selector="Window.studio TextBlock.studio-source-diagnostics-heading">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Heading.Margin}" />
   </Style>
+  <!-- Source code runs from left to right in every interface language (#521). -->
+  <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface, editing|SourceOverview, Window.studio TextBox.studio-paste-preview, Window.studio TextBox.studio-replace-preview-before, Window.studio TextBox.studio-replace-preview-after">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
 </Styles>

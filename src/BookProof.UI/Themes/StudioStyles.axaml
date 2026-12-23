@@ -304,6 +304,8 @@
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#262626</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+      <!-- The direction of the interface language (#521), which the shell replaces for a right-to-left one. -->
+      <FlowDirection x:Key="Studio.Interface.Direction">LeftToRight</FlowDirection>
       <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
       <SolidColorBrush x:Key="Studio.Document.SepiaPaper">#F1E7CF</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.SepiaInk">#493D2C</SolidColorBrush>
@@ -338,6 +340,15 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Canvas}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
     <Setter Property="FontSize" Value="13" />
+    <Setter Property="FlowDirection" Value="{DynamicResource Studio.Interface.Direction}" />
+  </Style>
+  <!-- A shortcut such as Ctrl++ reads from left to right in every interface language (#521). -->
+  <Style Selector="MenuItem /template/ TextBlock#PART_InputGestureText">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
+  <!-- A menu keeps the direction of the interface where it opens over a left-to-right surface, such as the source (#521). -->
+  <Style Selector="PopupRoot, OverlayPopupHost">
+    <Setter Property="FlowDirection" Value="{DynamicResource Studio.Interface.Direction}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-muted">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />

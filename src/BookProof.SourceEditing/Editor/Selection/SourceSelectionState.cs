@@ -94,15 +94,11 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
     public ( string Path, string Text )[] ReadRevision( Book book, string? path = null )
     {
         var drafts = Session.Buffers.Where( buffer => buffer.Side == BookSide.Revision ).ToDictionary( buffer => buffer.Path, StringComparer.Ordinal );
-        List<( string Path, string Text )> sources = [];
-        foreach ( var document in book.AllDocuments.Where( document => path is null || document.Path == path ) )
-        {
-            var draft = drafts.GetValueOrDefault( document.Path );
-            if ( draft?.Error is null )
-            {
-                sources.Add( ( document.Path, draft?.Draft ?? document.Serialize() ) );
-            }
-        }
+        var sources = from document in book.AllDocuments
+                      where path is null || document.Path == path
+                      let draft = drafts.GetValueOrDefault( document.Path )
+                      where draft?.Error is null
+                      select ( document.Path, draft?.Draft ?? document.Serialize() );
         return [ .. sources ];
     }
 

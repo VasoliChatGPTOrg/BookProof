@@ -46,6 +46,7 @@
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindingsTable.HeaderInset}" />
   </Style>
   <Style Selector="Window.studio :is(Control).studio-findings-severity">
+    <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FindingsTable.SeverityWidth}" />
   </Style>
   <Style Selector="Window.studio :is(Control).studio-findings-category">
