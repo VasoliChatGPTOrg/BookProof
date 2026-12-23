@@ -250,6 +250,7 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
         var field = Forms.TextField( name, "", label );
         field.MaxLength = TransformRuleSet.MaximumTextLength;
         field.FontFamily = Mono;
+        field.FlowDirection = FlowDirection.LeftToRight;
         return field;
     }
 

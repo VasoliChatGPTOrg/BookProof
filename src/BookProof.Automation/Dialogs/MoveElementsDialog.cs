@@ -24,6 +24,7 @@ public sealed class MoveElementsDialog : DialogView
     private readonly SelectableTextBlock _locations = new()
     {
         FontFamily = Mono,
+        FlowDirection = FlowDirection.LeftToRight,
         TextWrapping = TextWrapping.Wrap
     };
     private readonly Button _apply;

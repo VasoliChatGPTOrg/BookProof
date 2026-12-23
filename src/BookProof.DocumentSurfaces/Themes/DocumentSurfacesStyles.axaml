@@ -192,4 +192,8 @@
   <Style Selector="Window.studio-reading-dialog StackPanel.studio-reading-sample">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ReadingDialog.SampleGap}" />
   </Style>
+  <!-- The book, its ruler and its guides keep their own direction in a right-to-left interface (#521). -->
+  <Style Selector="views|DocumentFlowPanel, views|DocumentRuler, Window.studio Border.studio-paper">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
 </Styles>

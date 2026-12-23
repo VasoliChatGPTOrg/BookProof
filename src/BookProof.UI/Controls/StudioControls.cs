@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Frozen;
 using System.Globalization;
 using System.Text.Json;
 using Avalonia.Automation;
@@ -333,6 +334,12 @@ public static class StudioControls
 
     public static void Place( Grid grid, Control control, int row, int col = 0 ) => grid.Children.Add( At( control, row, col ) );
 
+    /// <summary>
+    /// The icons that point along the reading direction and so turn round with a right-to-left interface (#521). Every other
+    /// icon shows a letter, an object or a property of the book, such as its alignment, and looks alike in both directions.
+    /// </summary>
+    private static readonly FrozenSet<string> ReadingDirectionIcons = FrozenSet.Create( "previous", "next", "undo", "redo", "chevron-left", "chevron-right", "apply-next" );
+
     public static Viewbox Glyph( string id, string? role = null )
     {
         if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
@@ -356,11 +363,16 @@ public static class StudioControls
             path.Classes.Add( StudioClasses.Prefixes.IconRole + role );
         }
 
-        return new Viewbox
+        var glyph = new Viewbox
         {
             Classes = { StudioClasses.Glyph },
             Child = path
         };
+        if ( !ReadingDirectionIcons.Contains( id ) )
+        {
+            glyph.FlowDirection = FlowDirection.LeftToRight;
+        }
+        return glyph;
     }
 
     public static StreamGeometry IconGeometry( string id ) => Icons.Value.Geometries.GetValueOrDefault( id, Icons.Value.Geometries[ "document" ] );

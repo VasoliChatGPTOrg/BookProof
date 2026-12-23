@@ -105,6 +105,7 @@ public sealed class StyleEditorDialog : DialogView
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = Mono,
+            FlowDirection = FlowDirection.LeftToRight,
             Classes = { StudioClasses.StyleEditorCssPreview },
             TextWrapping = TextWrapping.NoWrap
         } );

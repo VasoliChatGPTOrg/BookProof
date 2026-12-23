@@ -166,6 +166,7 @@ public sealed class StructureDetectionDialog : TransformReviewDialog<StructureDe
     {
         var field = Forms.TextField( name, expression, label );
         field.FontFamily = Mono;
+        field.FlowDirection = FlowDirection.LeftToRight;
         field.TextChanged += ( _, _ ) => SettingsChanged();
         return field;
     }

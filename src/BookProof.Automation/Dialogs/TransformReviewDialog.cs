@@ -225,7 +225,8 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
     private static SelectableTextBlock CompareText() => new()
     {
         TextWrapping = TextWrapping.Wrap,
-        FontFamily = Mono
+        FontFamily = Mono,
+        FlowDirection = FlowDirection.LeftToRight
     };
 
     /// <summary>Prepares what the dry run button runs: what the dialog shows, as a whole.</summary>

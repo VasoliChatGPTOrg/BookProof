@@ -252,6 +252,7 @@
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.StackGap}" />
   </Style>
   <Style Selector="Window.studio Border.studio-logo">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Title.BrandSize}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Title.BrandSize}" />
     <Setter Property="CornerRadius" Value="{DynamicResource Studio.Layout.Title.BrandRadius}" />

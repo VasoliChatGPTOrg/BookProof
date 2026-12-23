@@ -72,6 +72,7 @@ public sealed class DesignDefinitionDialog : DialogView
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = Mono,
+            FlowDirection = FlowDirection.LeftToRight,
             Classes = { StudioClasses.DesignRoleCss }
         }, FormattingText.GeneratedCSS );
         _error = Forms.Register( "DesignError", new TextBlock

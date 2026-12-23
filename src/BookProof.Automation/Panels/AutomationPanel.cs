@@ -78,6 +78,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         _automationComparison = RegisterControl( names, "StudioAutomationComparison", new SelectableTextBlock
         {
             FontFamily = Mono,
+            FlowDirection = FlowDirection.LeftToRight,
             TextWrapping = TextWrapping.NoWrap
         } );
         Describe( _automationComparison, AutomationText.AutomationComparison );

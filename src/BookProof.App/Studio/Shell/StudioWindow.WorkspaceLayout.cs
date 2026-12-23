@@ -194,6 +194,7 @@ public sealed partial class StudioWindow
             Announcer.Announce( AnnouncementTopic.Appearance, UiText.Format( UiText.AppearanceLocalProcessing, UiText.Caption( theme ) ) );
         },
             ChooseInterfaceLanguage,
+            SelectInterfaceLanguageAsync,
             async () =>
         {
             State.DarkPaper = !State.DarkPaper;

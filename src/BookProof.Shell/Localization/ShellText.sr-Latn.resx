@@ -1041,4 +1041,25 @@
   <data name="Workspace" xml:space="preserve">
     <value>Radni prostor</value>
   </data>
+  <data name="ChooseInterfaceLanguage" xml:space="preserve">
+    <value>Izaberi jezik interfejsa…</value>
+  </data>
+  <data name="SearchInterfaceLanguages" xml:space="preserve">
+    <value>Traži po izvornom ili engleskom imenu</value>
+  </data>
+  <data name="SystemInterfaceLanguageChoice" xml:space="preserve">
+    <value>Sistemski ({0})</value>
+  </data>
+  <data name="InterfaceLanguageAliasNote" xml:space="preserve">
+    <value>{0} · prikazuje interfejs na jeziku {1}, a ne sopstveni prevod</value>
+  </data>
+  <data name="InterfaceLanguageFontNote" xml:space="preserve">
+    <value>{0} · ovaj uređaj nema font za ovo pismo</value>
+  </data>
+  <data name="InterfaceLanguageNoMatch" xml:space="preserve">
+    <value>Nijedan dostupan jezik nema to ime.</value>
+  </data>
+  <data name="InterfaceLanguageScope" xml:space="preserve">
+    <value>Promena važi odmah. Knjiga, njen jezik i vaši nacrti ostaju kakvi jesu.</value>
+  </data>
 </root>

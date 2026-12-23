@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.PrintSetup.Themes.PrintSetupLayout">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:setup="using:Vipl.BookProof.PrintSetup" x:Class="Vipl.BookProof.PrintSetup.Themes.PrintSetupLayout">
   <!-- Both heads use these defaults even when the Print workspace is omitted. Keep the saved layout keys. -->
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.PrintPreflight.Width">720</x:Double>
@@ -167,5 +167,9 @@
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.PrintPreflight.Height}" />
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.PrintPreflight.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PrintPreflight.MinHeight}" />
+  </Style>
+  <!-- Printed sheets and their sketches show the paper, which no interface language mirrors (#521). -->
+  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport, setup|PaperSketch, setup|MarginSketch">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
   </Style>
 </Styles>

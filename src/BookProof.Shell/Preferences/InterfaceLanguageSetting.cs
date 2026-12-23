@@ -1,35 +1,35 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.Shell.Preferences;
 
 /// <summary>
-/// The language of BookProof's own interface. A book's language always comes from its documents. Serbian is the Latin script,
-/// as it was before Serbian Cyrillic was added (#521); members keep their saved numbers, so new ones go last.
-/// </summary>
-public enum InterfaceLanguage
-{
-    System, English, Serbian, SerbianCyrillic
-}
-
-/// <summary>
-/// Persists the interface language at one settings path and applies it to the interface culture. Number formatting, book
-/// language, validation of book content and saved book bytes do not depend on it. The main window is built after it applies;
-/// a changed choice hands the open workspace to a window built in the new language, so no window mixes two languages.
+/// Persists the interface language at one settings path and applies it to the interface culture, and the number and date
+/// formats that go with it to the formatting culture. Book language, validation of book content and saved book bytes do not
+/// depend on it. The main window is built after it applies; a changed choice hands the open workspace to a window built in
+/// the new language, so no window mixes two languages.
 /// </summary>
 public sealed class InterfaceLanguageSetting( string settingsPath )
 {
-    /// <summary>The operating system's interface culture as it was before any choice applied, which System returns to.</summary>
+    /// <summary>The operating system's cultures as they were before any choice applied, which System returns to.</summary>
     private CultureInfo SystemCulture { get; } = CultureInfo.CurrentUICulture;
+
+    private CultureInfo SystemFormatting { get; } = CultureInfo.CurrentCulture;
+
+    private static readonly Lazy<ImmutableArray<InterfaceLocale>> Shipped = new( () => [ .. InterfaceLocales.All.Where( HasCatalog ) ] );
 
     public const string EnglishTag = "en";
     public const string SerbianLatinTag = "sr-Latn-RS";
     public const string SerbianCyrillicTag = "sr-Cyrl-RS";
-    private const string SerbianLanguageCode = "sr";
-    private const string CyrillicScriptSubtag = "Cyrl";
-    private const string LatinScriptSubtag = "Latn";
 
-    private readonly PreferenceStore<InterfaceLanguage> _store = PreferenceStore.Choice( settingsPath, InterfaceLanguage.System, PreferenceJson.Default.InterfaceLanguage );
+    private readonly PreferenceStore<InterfaceLanguage> _store = new( settingsPath, InterfaceLanguage.System, PreferenceJson.Default.InterfaceLanguage );
+
+    /// <summary>
+    /// The registered languages this edition has text for. A language ships in every catalog or in none, which the build
+    /// checks, so the shell's own catalog speaks for all of them.
+    /// </summary>
+    public static ImmutableArray<InterfaceLocale> Available => Shipped.Value;
 
     public string SettingsPath => _store.FilePath;
 
@@ -38,50 +38,69 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
 
     public Task StartLoading() => _store.StartLoading();
 
+    /// <summary>Saves a choice; refuses a language without text, which would show English under another name.</summary>
     public void Choose( InterfaceLanguage language )
     {
-        PreferenceFile.Validate( language );
+        if ( language.Locale is { } locale && !Available.Contains( locale ) )
+        {
+            throw new ArgumentOutOfRangeException( nameof( language ), locale.Tag, null );
+        }
         _store.Write( language );
     }
 
     /// <summary>
-    /// The interface culture of a language. System keeps the operating system's interface language, shows Serbian in the script
-    /// it is written in there (<see cref="SystemSerbianTag"/>) and falls back to English for languages without a catalog.
+    /// The language the interface shows: the chosen one, or the one of the operating system, and English when this edition has
+    /// no text for it.
+    /// </summary>
+    public static InterfaceLocale Shown( InterfaceLanguage language, CultureInfo system ) =>
+        ( language.Locale ?? InterfaceLocales.ForCulture( system.Name ) ) is { } locale && Available.Contains( locale ) ? locale : InterfaceLocales.English;
+
+    /// <summary>
+    /// The interface culture of a language. System keeps the operating system's culture wherever it finds the right text
+    /// itself; Serbian, for example, needs the script that its name leaves open.
     /// </summary>
     public static CultureInfo Culture( InterfaceLanguage language, CultureInfo system )
     {
-        PreferenceFile.Validate( language );
-        return language switch
-        {
-            InterfaceLanguage.English => CultureInfo.GetCultureInfo( EnglishTag ),
-            InterfaceLanguage.Serbian => CultureInfo.GetCultureInfo( SerbianLatinTag ),
-            InterfaceLanguage.SerbianCyrillic => CultureInfo.GetCultureInfo( SerbianCyrillicTag ),
-            _ => system.TwoLetterISOLanguageName == SerbianLanguageCode ? CultureInfo.GetCultureInfo( SystemSerbianTag( system ) ) : system
-        };
+        var shown = Shown( language, system );
+        if ( language.Locale is not null )
+            return shown.InterfaceCulture;
+        return shown == InterfaceLocales.English || Finds( system, shown.InterfaceCulture ) ? system : shown.InterfaceCulture;
     }
 
-    /// <summary>
-    /// The Serbian catalog of a Serbian system culture: the script its name states (sr-Cyrl-RS, sr-Latn-ME), otherwise the script
-    /// of its name in its own language, since sr and sr-RS mean Cyrillic with ICU and Latin on Windows. Latin when neither tells.
-    /// </summary>
-    private static string SystemSerbianTag( CultureInfo system )
-    {
-        var subtags = system.Name.Split( '-' );
-        if ( subtags.Contains( CyrillicScriptSubtag, StringComparer.OrdinalIgnoreCase ) )
-            return SerbianCyrillicTag;
-        if ( subtags.Contains( LatinScriptSubtag, StringComparer.OrdinalIgnoreCase ) )
-            return SerbianLatinTag;
-        return system.NativeName.FirstOrDefault( char.IsLetter ) is >= '\u0400' and <= '\u04FF' ? SerbianCyrillicTag : SerbianLatinTag;
-    }
+    /// <summary>The culture of numbers and dates: the system's for System, otherwise the one that goes with the language.</summary>
+    public static CultureInfo Formatting( InterfaceLanguage language, CultureInfo system ) =>
+        language.Locale is null ? system : Shown( language, system ).FormattingCulture( system );
 
     /// <summary>The interface culture the saved language selects on this system.</summary>
     public CultureInfo SavedCulture => Culture( Saved, SystemCulture );
 
-    /// <summary>Applies the saved language to the interface culture of this process.</summary>
+    /// <summary>The language the saved choice shows on this system.</summary>
+    public InterfaceLocale ShownLocale => Shown( Saved, SystemCulture );
+
+    /// <summary>What the language selector starts from.</summary>
+    public InterfaceLanguageRequest Request => new( Saved, Shown( InterfaceLanguage.System, SystemCulture ), Available );
+
+    /// <summary>Applies the saved language to the cultures of this process and to the direction and font of the running application.</summary>
     public void Apply()
     {
-        var culture = SavedCulture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
-        CultureInfo.CurrentUICulture = culture;
+        CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture = SavedCulture;
+        CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = Formatting( Saved, SystemFormatting );
+        if ( Application.Current is { } application )
+        {
+            InterfacePresentation.Apply( application, ShownLocale );
+        }
+    }
+
+    private static bool HasCatalog( InterfaceLocale locale ) => locale == InterfaceLocales.English
+        || ShellText.Resources.GetResourceSet( CultureInfo.GetCultureInfo( locale.Catalog ), createIfNotExists: true, tryParents: false ) is not null;
+
+    private static bool Finds( CultureInfo culture, CultureInfo wanted )
+    {
+        for ( var parent = culture; parent.Name.Length > 0; parent = parent.Parent )
+        {
+            if ( parent.Equals( wanted ) )
+                return true;
+        }
+        return false;
     }
 }

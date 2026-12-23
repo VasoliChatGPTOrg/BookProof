@@ -64,6 +64,7 @@ public sealed class PdfContinuousView : IDisposable
 
         Viewport = new ScrollViewer
         {
+            FlowDirection = FlowDirection.LeftToRight,
             Content = column,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
