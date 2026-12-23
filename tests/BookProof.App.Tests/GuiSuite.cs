@@ -135,6 +135,9 @@ public abstract partial class GuiSuite : IDisposable
 
     private protected static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new CheckFailedException( "Missing control " + name );
 
+    /// <summary>A docked pane of the workspace, whose controls have names that start with <paramref name="name"/> (#599, #467).</summary>
+    private protected static PaneControls Pane( StudioWindow studio, string name ) => new( studio.FindControl<Control>, name, studio.WhenIdleAsync );
+
     private protected static Dictionary<string, byte[]> Snapshot( Book book ) => book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
 
     private protected static bool Preserved( Book book, Dictionary<string, byte[]> snapshot ) => snapshot.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) );

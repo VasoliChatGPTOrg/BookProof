@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Preferences;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Zotero.Presentation;
 
 namespace Vipl.BookProof.Zotero;
 
@@ -13,6 +15,9 @@ public sealed class ZoteroModule : IBookProofModule
         services.AddSingleton( provider => Desktop( SettingsFile( provider, ZoteroPreferenceJson.DesktopSettingsFile ) ) );
         services.AddSingleton( provider => Web( provider.GetRequiredService<ICredentialStore>(), SettingsFile( provider, ZoteroPreferenceJson.WebSettingsFile ) ) );
         services.AddSingleton<ReferenceProviders>();
+
+        // Without this module the Sources pane offers no online library (#467).
+        services.AddSingleton( new PanelPlacement( ReferencesModule.SourcesPane, ZoteroCommandState.Library, 5 ) );
     }
 
     public static ZoteroConnection Desktop( string path, Func<HttpMessageInvoker>? openTransport = null )

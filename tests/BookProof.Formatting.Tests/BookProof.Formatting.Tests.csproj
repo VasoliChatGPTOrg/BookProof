@@ -12,6 +12,7 @@
     <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <Compile Include="../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs" Link="StyleFixtureSuite.cs" />
     <Compile Include="../BookProof.SourceEditing.Tests/DesignSelectionHost.cs" Link="DesignSelectionHost.cs" />
     <BookProofModuleReference Include="BookProof.Module.Formatting" ProjectPath="../../src/BookProof.Formatting/BookProof.Formatting.csproj" />

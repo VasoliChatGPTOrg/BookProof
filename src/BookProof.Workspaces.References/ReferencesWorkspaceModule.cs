@@ -3,7 +3,10 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Workspaces.References;
 
-/// <summary>Contributes the references tools and optional Insert and Home tabs. It opens with the notes of the book beside the text (#421, #467).</summary>
+/// <summary>
+/// Contributes the references tools and optional Insert and Home tabs. It opens with the notes, the index and the sources of the book beside
+/// the text (#421, #467).
+/// </summary>
 public sealed class ReferencesWorkspaceModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.references" ) );
@@ -12,6 +15,6 @@ public sealed class ReferencesWorkspaceModule : IBookProofModule
         [ StudioRibbonTab.References, StudioRibbonTab.View ],
         [ StudioRibbonTab.Home, StudioRibbonTab.Insert ] )
     {
-        Panes = [ "notes" ]
+        Panes = [ "notes", "module-index", "module-sources" ]
     } );
 }

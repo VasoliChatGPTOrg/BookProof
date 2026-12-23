@@ -12,11 +12,17 @@ public sealed record CitationInsertChoice( ImmutableArray<CitationItem> Items, C
 /// </summary>
 public sealed class CitationInsertDialog : CitationDialog
 {
-    public CitationInsertDialog( string title, CitationInsertionContext context )
+    /// <summary>The Sources pane names the record that the citation cites from the start by its ID <paramref name="source"/> (#467).</summary>
+    public CitationInsertDialog( string title, CitationInsertionContext context, string? source = null )
     {
         Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
-        List<CitationItem> items = [];
+        List<CitationItem> items =
+        [
+            .. context.Records
+                .Where( record => source is not null && CslItemData.IdOf( record.Key ) == source )
+                .Select( record => new CitationItem( record.Key ) )
+        ];
         DialogOption<CitationPlacement>[] placements = context.ReplaceRefusal is null
             ? [ new( CitationPlacement.AtCaret, ReferenceUiText.CitationKeepSelection ), new( CitationPlacement.ReplaceSelection, ReferenceUiText.CitationReplaceSelection ) ]
             : [ new( CitationPlacement.AtCaret, ReferenceUiText.CitationKeepSelection ) ];

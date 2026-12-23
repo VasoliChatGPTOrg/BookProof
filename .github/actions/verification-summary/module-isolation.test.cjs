@@ -44,14 +44,14 @@ define('Projects', 'BookModel Core Generators Markup PortableStorage Projection 
 define('Proofing', 'BookModel Composition Core Findings Generators Markup PortableStorage Preferences Projects Ribbon.Contracts Ribbon.Session SourceModel Typography UI Validation WorkspaceModel');
 define('Publishing', 'BookModel Composition Core EpubNavigation Generators Markup Projects Ribbon.Contracts UI Validation WorkspaceModel');
 define('Reading', 'BookModel Composition Core DocumentSurfaces EpubNavigation Generators Markup Preferences Projects Ribbon.Contracts UI Validation WorkspaceModel');
-define('References', 'BlockEditing BookModel Composition Core DocumentModel EpubNavigation Generators Markup Preferences Projection Projects SourceModel UI Validation WorkspaceModel');
+define('References', 'BlockEditing BookModel Composition Core DocumentModel EpubNavigation Generators Markup Preferences Projection Projects Ribbon.Contracts SourceModel UI Validation WorkspaceModel');
 define('Review', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine Ribbon.Contracts Synchronization TextComparison UI Validation WorkspaceModel');
 define('TextComparison', 'BookModel Core Projection');
 define('ReviewEngine', 'BookModel Core Generators Markup Projection Projects TextComparison Validation WorkspaceModel');
 define('Ribbon', 'Composition Core Generators Markup Projects Ribbon.Contracts Ribbon.Session UI Validation WorkspaceModel');
 define('Ribbon.Contracts', 'Core Generators PortableStorage WorkspaceModel');
 define('Ribbon.Session', 'BookModel Core Projects SourceModel');
-define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel EpubNavigation Generators Markup Notes Projection Projects SourceModel StyleEngine UI Validation WorkspaceModel');
+define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel EpubNavigation Generators Markup Notes Projection Projects Ribbon.Contracts SourceModel StyleEngine UI Validation WorkspaceModel');
 define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projects Ribbon.Contracts Ribbon.Session UI Validation WorkspaceModel');
 define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
 define('SourceModel', 'BookModel Core Generators Markup');
@@ -61,7 +61,7 @@ define('Typography', 'BookModel Core DocumentModel Generators Markup SourceModel
 define('UI', 'Generators');
 define('Validation', 'BookModel Core Generators Markup Projection SourceModel');
 define('WorkspaceModel', 'BookModel Core Generators Markup PortableStorage SourceModel');
-define('Zotero', 'BookModel Composition Core Generators Markup Preferences Projects References UI Validation WorkspaceModel');
+define('Zotero', 'BookModel Composition Core Generators Markup Preferences Projects References Ribbon.Contracts UI Validation WorkspaceModel');
 define('Zotero.Desktop', 'Generators Zotero');
 
 // #647. Layouts depend on portable descriptors, never on another layout or its command implementation.

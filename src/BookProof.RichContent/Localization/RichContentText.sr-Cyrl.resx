@@ -265,6 +265,30 @@
   <data name="IndexPreviewLine" xml:space="preserve">
     <value>{0}  ({1})</value>
   </data>
+  <data name="IndexGoTo" xml:space="preserve">
+    <value>Иди на место</value>
+  </data>
+  <data name="IndexNoPlaces" xml:space="preserve">
+    <value>Ова одредница не упућује ни на једно означено место. Остаје онако како је написана.</value>
+  </data>
+  <data name="IndexPane" xml:space="preserve">
+    <value>Индекс</value>
+  </data>
+  <data name="IndexPlaceMissing" xml:space="preserve">
+    <value>Ово место није пронађено у тренутном нацрту документа {0}. Исправите или примените нацрт.</value>
+  </data>
+  <data name="IndexPlaces" xml:space="preserve">
+    <value>Означена места</value>
+  </data>
+  <data name="IndexReading" xml:space="preserve">
+    <value>Читање индекса…</value>
+  </data>
+  <data name="IndexSummary" xml:space="preserve">
+    <value>Индекс у {1} је ажуран и има {0} одредница.</value>
+  </data>
+  <data name="IndexTerms" xml:space="preserve">
+    <value>Одреднице индекса</value>
+  </data>
   <data name="NoIndexTerms" xml:space="preserve">
     <value>Књига нема означених одредница индекса. Најпре означите појмове командом „Означи одредницу индекса”.</value>
   </data>
