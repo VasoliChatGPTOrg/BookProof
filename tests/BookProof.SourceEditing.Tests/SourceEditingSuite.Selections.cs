@@ -159,6 +159,66 @@ public sealed partial class SourceEditingSuite
         Assert.False( selections.IsCurrent( target ) );
     }
 
+    // #623 ("Verify independent selection/scroll, Undo across views"). The Code beside a pane in Design takes the commands while the reader works there, and the result of a command is its selection.
+    [ Fact( DisplayName = "A Code view beside the pane takes the commands and their selection while the reader works in it" ) ]
+    public Task CodeBesidePane() => WithEditor( ( view, session ) =>
+    {
+        var buffer = session.Open( BookSide.Revision, Path );
+        var state = session.Workspace;
+        ( state.Mode, state.ActiveSide, state.ActivePath, state.Editor ) = ( WorkMode.Edit, buffer.Side, Path, EditorView.Design );
+        state.Split( buffer.Side, Path, DocumentSplitOrientation.Right );
+        var second = state.SplitOf( buffer.Side, Path )!.Second;
+        using var host = new DesignSelectionHost( session );
+        CheckCommands( inCode: false );
+        state.WorkIn( second );
+        CheckCommands( inCode: true );
+        host.SetContentSelection( buffer, new( buffer.Draft, 9, 4 ) );
+        Assert.True( second is { SelectionStart: 4, SelectionEnd: 9, Selection.Direction: SelectionDirection.Backward } && state.ViewFor( buffer.Side, Path ).Selection is null );
+        state.WorkIn( null );
+        CheckCommands( inCode: false );
+        return Task.CompletedTask;
+
+        void CheckCommands( bool inCode ) => Assert.Equal( ( inCode, inCode ), ( host.Selections.UsesCode, view.Router.Unavailable( SourceCompletionCommands.Complete ) is null ) );
+    } );
+
+    // #623 (as above). An edit in one view of a draft leaves the caret and the selection of the other at their text, in either direction. Undo and Redo of a format that takes the place of another one,
+    // or that spans paragraphs, change the markup on both sides of a text (#240: the format painter clears what it painted, also after Undo and Redo).
+    [ Fact( DisplayName = "A selection stays at its text when the draft changes before it, inside it, at its ends or behind it" ) ]
+    public void SelectionFollowsText()
+    {
+        const string text = "one two four";
+        CheckText( "zero one two four", "two" );
+        CheckText( "two four", "two" );
+        CheckText( "one two and four", "two" );
+        CheckText( "one or two four", "two" );
+        CheckText( "one twofold four", "two" );
+        CheckText( "one t-w-o four", "t-w-o" );
+        CheckText( "one ten four", "ten" );
+        CheckText( "one four", "" );
+        // Bold around the selected word, a list around the whole text, and Undo of both.
+        CheckText( "one <b>two</b> four", "two" );
+        CheckText( "<ul><li>one two four</li></ul>", "two" );
+        CheckMarkup( "one <u id='w'>two</u> four", "one <span id=\"w\"><b><i>two</i></b></span> four", "two", "two" );
+        CheckMarkup( "<p>one</p><p>two</p><p>four</p>", "<p><b>one</b></p><p><b>two</b></p><p><b>four</b></p>", "one</p><p>two", "one</b></p><p><b>two" );
+        Assert.True( new SourceSelection( 4, 4 ).Through( text, "one or two four" ) == new SourceSelection( 4, 4 ) );
+        Assert.True( new SourceSelection( 9, 9 ).Through( "one <u>two</u> four", "one <b><i>two</i></b> four" ) == new SourceSelection( 12, 12 ) );
+        return;
+
+        void CheckText( string changed, string selected ) => CheckMarkup( text, changed, "two", selected );
+
+        static void CheckMarkup( string before, string changed, string selected, string expected )
+        {
+            var ( start, end ) = ( before.IndexOf( selected, StringComparison.Ordinal ), before.IndexOf( selected, StringComparison.Ordinal ) + selected.Length );
+            foreach ( var selection in new SourceSelection[] { new( start, end ), new( end, start ) } )
+            {
+                var ( anchor, active ) = selection.Through( before, changed );
+                Assert.Equal( expected, changed[ Math.Min( anchor, active ) .. Math.Max( anchor, active ) ] );
+                Assert.True( anchor == active || anchor < active == selection.Anchor < selection.Active, "The selection changed its direction" );
+                Assert.True( anchor == active || new SourceSelection( anchor, active ).Through( changed, before ) == selection, "The way back leads elsewhere from: " + changed );
+            }
+        }
+    }
+
     // #654. Code and command snapshots must reconstruct the same anchor on either side of the caret.
     [ Fact( DisplayName = "Code keeps the direction of a selection and the location of an empty caret" ) ]
     public void KeepsCodeDirection()

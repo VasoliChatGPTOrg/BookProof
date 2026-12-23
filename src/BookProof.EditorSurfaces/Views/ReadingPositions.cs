@@ -49,9 +49,6 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         }
     }
 
-    /// <summary>Reading probes sit slightly below the top edge so a partly hidden first line is skipped.</summary>
-    private const double ReadingProbeFraction = .1;
-
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
     private int _viewportReadSequence;
@@ -203,31 +200,16 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             offset = editor.VerticalOffset;
         }
         var location = ( DocumentLocation ) editor.Tag!;
-        var buffer = Session.FindBuffer( side, location.Path );
-        if ( buffer is null )
+        if ( Session.FindBuffer( side, location.Path ) is not { } buffer )
             return null;
-        var height = Math.Max( 1, editor.TextArea.TextView.DefaultLineHeight );
-        var line = Math.Clamp( ( int ) ( offset / height ) + 1, 1, editor.Document.LineCount );
-        var view = State.ViewFor( side, buffer.Path );
-        view.SourceHorizontalOffset = editor.HorizontalOffset + ( outer?.Offset.X ?? 0 );
-        var sourceLine = editor.Document.GetLineByNumber( line );
+        State.ViewFor( side, buffer.Path ).SourceHorizontalOffset = editor.HorizontalOffset + ( outer?.Offset.X ?? 0 );
         var x = editor.HorizontalOffset;
         if ( outer?.Content is Control canvas && editor.TextArea.TextView.TranslatePoint( default, canvas ) is { } origin )
         {
             x += Math.Max( 0, outer.Offset.X - origin.X );
         }
 
-        var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * ReadingProbeFraction ) );
-        var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
-        var sourceLocation = Linked.SourceLocation( buffer, raw );
-        if ( sourceLocation.BlockIndex is not null || buffer.Error is not null || Session.BookFor( side )?.FindDocument( buffer.Path ) is null )
-            return new ReadingPosition( sourceLocation, offset % height / height );
-        var opening = Linked.SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
-        if ( opening is { } start )
-        {
-            sourceLocation = Linked.SourceLocation( buffer, start );
-        }
-        return new ReadingPosition( sourceLocation, offset % height / height );
+        return Linked.CodeReading( buffer, editor, new( x, offset ) );
     }
 
     /// <summary>

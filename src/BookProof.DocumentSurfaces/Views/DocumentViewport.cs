@@ -3,8 +3,8 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Stores one logical reading position and independent scroll anchors for the rendered and source views.</summary>
 public static class DocumentViewport
 {
-    // Reflow can report the same anchor again with a rounding difference in the fraction of the top line.
-    private const double UnmovedFraction = 1e-6;
+    /// <summary>Reflow and the offset of a line report the same anchor with a rounding difference in the fraction of the top line.</summary>
+    public const double UnmovedFraction = 1e-6;
 
     /// <summary>When leaving continuous reading, keep each synchronized pane on its visible chapter.</summary>
     public static void ChangeScope( EditingSession session, BookViewScope scope, IReadOnlyDictionary<BookSide, bool> reading )
@@ -67,16 +67,20 @@ public static class DocumentViewport
     /// <summary>Remember another chapter only in continuous reading, and only while that chapter still belongs to the book.</summary>
     public static ReadingPosition? Restore( WorkspaceState state, BookSide side, Book book, string active, EditorView renderer, bool independent = false )
     {
-        var view = state.ViewFor( side, Resource( state.ReadingResources ) );
-        var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
-        if ( !independent )
-            return reading;
-        var code = renderer == EditorView.Code;
-        var preference = state.ViewFor( side, Resource( code ? state.CodeReadingResources : state.DesignReadingResources ) );
-        return ( code ? preference.CodeReading : preference.DesignReading ) ?? reading;
+        var reading = LastPlace( state.ViewFor( side, Resource( state.ReadingResources ) ) );
+        return !independent ? reading :
+            OwnPlace( state.ViewFor( side, Resource( renderer == EditorView.Code ? state.CodeReadingResources : state.DesignReadingResources ) ), renderer ) ?? reading;
 
         string Resource( IReadOnlyDictionary<BookSide, string> resources ) =>
             state.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
             book.FindDocument( remembered ) is not null ? remembered : active;
     }
+
+    /// <summary>The place that a view of one document shows: its own where Code and Design scroll apart, otherwise the one that was read last.</summary>
+    public static ReadingPosition? PlaceIn( DocumentViewState view, EditorView renderer, bool independent = false ) =>
+        ( independent ? OwnPlace( view, renderer ) : null ) ?? LastPlace( view );
+
+    private static ReadingPosition? OwnPlace( DocumentViewState view, EditorView renderer ) => renderer == EditorView.Code ? view.CodeReading : view.DesignReading;
+
+    private static ReadingPosition? LastPlace( DocumentViewState view ) => view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
 }

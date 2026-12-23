@@ -85,6 +85,9 @@
   <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
     <value>Промени величину окана Кода и Дизајна</value>
   </data>
+  <data name="ResizeDocumentViews" xml:space="preserve">
+    <value>Промени величину два приказа документа</value>
+  </data>
   <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
     <value>Превуците или користите стрелице лево/десно да промените величину. Home или двоструки клик уравнотежује окна.</value>
   </data>
@@ -351,6 +354,9 @@
   </data>
   <data name="SecondViewDesign" xml:space="preserve">
     <value>Дизајн</value>
+  </data>
+  <data name="SecondViewShows" xml:space="preserve">
+    <value>Други приказ: {0}</value>
   </data>
   <data name="SecondViewIdentity" xml:space="preserve">
     <value>Други приказ: {0} {1}, исти нацрт</value>
@@ -720,6 +726,9 @@
   </data>
   <data name="RedockDocument" xml:space="preserve">
     <value>Врати у окно</value>
+  </data>
+  <data name="DragToRedock" xml:space="preserve">
+    <value>Превуците на картице докумената да вратите документ у окно</value>
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Изаберите отворен документ књиге који ће добити свој прозор.</value>

@@ -37,7 +37,8 @@ public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
     }
 
     internal static bool HasMarkupEditor( EditingSession session, Func<BookSide, string, bool> hasEditor ) =>
-        session.Workspace is { Editor: not EditorView.Design, ActivePath: { } path } && RevisionXhtml( session ) && hasEditor( BookSide.Revision, path );
+        session.Workspace is { ActivePath: { } path } state && ( state.Editor != EditorView.Design || state.ViewBeside( BookSide.Revision, path ) is not null ) &&
+        RevisionXhtml( session ) && hasEditor( BookSide.Revision, path );
 
     internal static bool RevisionXhtml( EditingSession session ) => session.Workspace.ActiveSide == BookSide.Revision &&
         session.Project.After?.FindDocument( session.Workspace.ActivePath ) is not null;

@@ -24,7 +24,11 @@ public sealed partial class StudioWindow
             SourceOffset = source.Offset ?? 0
         }, source.Length, () => State.Editor == EditorView.Code && current() ) )
             return;
-        Linked.RevealCodeCaret( source.Side, Views[ source.Side ].Editors[ source.Path ] );
+        if ( ActiveCode is { } code )
+        {
+            Linked.RevealCodeCaret( source.Side, code );
+        }
+
         var location = source.Offset.HasValue
             ? UiText.Format( UiText.AnalyzedSourcePosition, UiText.Caption( source.Side ), source.Path, source.Line, source.Column )
             : UiText.Format( UiText.AnalyzedResourcePosition, UiText.Caption( source.Side ), source.Path );

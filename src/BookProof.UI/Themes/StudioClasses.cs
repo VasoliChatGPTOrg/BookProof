@@ -384,6 +384,7 @@ public static class StudioClasses
     public const string SuccessCommand = "studio-success-command";
     public const string Surface = "studio-surface";
     public const string TabDragging = "studio-tab-dragging";
+    public const string TabDropMark = "studio-tab-drop-mark";
     public const string ThemeMiniature = "studio-theme-miniature";
     public const string ThemeTile = "studio-theme-tile";
     public const string TitleBar = "studio-title-bar";
