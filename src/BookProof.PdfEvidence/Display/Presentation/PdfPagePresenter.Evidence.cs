@@ -17,7 +17,7 @@ public sealed partial class PdfPagePresenter
             host.Command( "pdf-retry", PdfEvidenceText.RetryPage, "redo" ),
             host.Command( "open-pdf", PdfEvidenceText.OpenPDF, "pdf-source" ),
             host.ThreeWayCommand() );
-        inspector.Image.Bind( PdfReferenceImage.RegionBrushProperty, host.Theme.GetResourceObservable( "Studio.Accent" ) );
+        inspector.Image.Bind( PdfReferenceImage.RegionBrushProperty, inspector.Image.GetResourceObservable( "Studio.Accent" ) );
         inspector.Root.PropertyChanged += ( _, e ) =>
         {
             if ( e.Property == Expander.IsExpandedProperty )

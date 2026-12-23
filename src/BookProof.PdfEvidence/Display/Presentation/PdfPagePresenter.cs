@@ -157,7 +157,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
             Classes = { StudioClasses.PdfImage },
             IsVisible = Scan is { Rendering: false, RenderError: null }
         };
-        image.Bind( PdfReferenceImage.RegionBrushProperty, host.Theme.GetResourceObservable( "Studio.Accent" ) );
+        image.Bind( PdfReferenceImage.RegionBrushProperty, image.GetResourceObservable( "Studio.Accent" ) );
         var regionMenu = new ContextMenu();
         foreach ( var ( id, label ) in new[]
         {

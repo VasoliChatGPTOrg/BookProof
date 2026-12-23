@@ -11,7 +11,6 @@ public interface IPdfPageHost
     Comparison? Comparison { get; }
     bool ComparisonCurrent { get; }
     IReadOnlyList<PageMarker> BaselinePages { get; }
-    Control Theme { get; }
     bool Closed { get; }
     bool Writing { get; }
     bool Rendering { get; }

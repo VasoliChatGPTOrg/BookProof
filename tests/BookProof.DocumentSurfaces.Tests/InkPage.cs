@@ -50,7 +50,7 @@ internal sealed class InkPage : IDisposable
         Tools = new( () => Session, () => Brushes, Settle, Reports.Add );
         DocumentPresentation presentation = new();
         DesignTextRenderer renderer = new( Window, BookSide.Revision, false, null, presentation, Session.Workspace );
-        Flow = DocumentFlowRenderer.CreatePanel( Session.Workspace, null, presentation, renderer, Window );
+        Flow = DocumentFlowRenderer.CreatePanel( Session.Workspace, null, presentation, renderer );
         DocumentFlowRenderer pages = new( Flow, renderer, new( exception => throw new InvalidOperationException( "The page failed.", exception ) ) );
         Tools.Attach( Flow.InkLayer );
         Tools.Show( Flow.InkLayer, Document, renderer.TextScale( zoom ) );

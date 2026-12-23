@@ -30,7 +30,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var buffer = document.Buffer;
         var presentation = host.Reading.ApplyTo( State.PresentationFor( buffer.Side ) );
         var renderer = NewDesignRenderer( buffer.Side, presentation, null );
-        var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( buffer.Side ), presentation, renderer, host.Theme );
+        var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( buffer.Side ), presentation, renderer );
         DocumentFlowRenderer pages = new( flow, renderer, host.Events );
         pages.Append( document, State.ViewFor( buffer.Side, buffer.Path ).Zoom, document.Model.Blocks.Count >= host.Options.VirtualizationThreshold );
         var scroll = pages.CreateScrollViewer();
@@ -56,7 +56,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var uniform = host.ActiveUniformComparison;
         var presentation = uniform is null ? reading.ApplyTo( State.PresentationFor( side ) ) : UniformComparisonLayout.Paper( uniform );
         var renderer = NewDesignRenderer( side, presentation, uniform );
-        var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( side ), presentation, renderer, host.Theme,
+        var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( side ), presentation, renderer,
             uniform is null ? null : new( host.QueueUniformComparisonWidth ) );
         DocumentFlowRenderer pages = new( flow, renderer, host.Events );
         host.InkInput.Attach( flow.InkLayer );
