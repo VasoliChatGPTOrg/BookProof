@@ -159,6 +159,13 @@ repeat attempts skip that request. The request job only confirms dispatch.
 Check **BookProof checks** for the verification result and **BookProof
 applications** for the packaged binaries. This path cannot publish a release.
 
+The periodic CodeQL job traces the full solution, the SingleView tests and
+their host, and the browser, Android and iOS heads in separate databases.
+Each starts from source with a distinct code scanning category. The iOS
+target is the unsigned simulator. The platform scans run only as part of
+the quality review. Periodic Qodana and InspectCode still target the source
+solution, which excludes the platform heads and SingleView projects.
+
 ### Adding a capability
 
 1. Add the package project and its executable tests to the source solution.
