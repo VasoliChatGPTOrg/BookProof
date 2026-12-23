@@ -161,7 +161,9 @@ applications** for the packaged binaries. This path cannot publish a release.
 
 The periodic CodeQL job traces the full solution, the SingleView tests and
 their host, and the browser, Android and iOS heads in separate databases.
-Each starts from source with a distinct code scanning category. The iOS
+Each starts from source with a distinct code scanning category. The browser
+scan requires the managed assembly from the Compile target. The integration
+job publishes the linked WebAssembly site and runs its browser tests. The iOS
 target is the unsigned simulator. The platform scans run only as part of
 the quality review. Periodic Qodana and InspectCode still target the source
 solution, which excludes the platform heads and SingleView projects.
