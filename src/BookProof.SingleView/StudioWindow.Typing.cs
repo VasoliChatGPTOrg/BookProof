@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Issue #573: gives the height above the on-screen keyboard to the part of the workspace that takes the typing. The ribbon keeps only its tabs, and the
-    /// bottom tools and the status bar fold; a ribbon or a tool that has the focus stays. Nothing of it is saved, and everything returns with the height.
+    /// tools under the text and the status bar fold; a ribbon or a tool that has the focus stays. Nothing of it is saved, and everything returns with the height.
     /// </summary>
     internal void MakeRoomForTyping( bool needed )
     {
@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
     private void FoldForTyping()
     {
         RibbonInput.Folded = _typing && !Ribbon.IsKeyboardFocusWithin;
-        _panels.BottomFolded = _typing && !_document.Bottom.IsKeyboardFocusWithin;
+        _panels.ToolsFolded = _typing && !_document.Bottom.IsKeyboardFocusWithin && !LeftHost.IsKeyboardFocusWithin && !InspectorHost.IsKeyboardFocusWithin;
         _status.Root.IsVisible = !_typing && !CleanReading;
         ApplyResponsiveWorkspace();
     }
