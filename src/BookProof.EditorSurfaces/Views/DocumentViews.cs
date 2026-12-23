@@ -11,6 +11,7 @@ namespace Vipl.BookProof.EditorSurfaces;
 public sealed class DocumentViews
 {
     private readonly Dictionary<BookSide, BookPaneViews> _panes = Enum.GetValues<BookSide>().ToDictionary( side => side, _ => new BookPaneViews() );
+    private readonly Dictionary<DocumentViewState, TextEditor> _beside = [];
     private readonly List<IDisposable> _workspaceCleanup = [];
     private BookPaneViews? _buildingPane;
 
@@ -39,7 +40,18 @@ public sealed class DocumentViews
         }
     }
 
-    public bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => this[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path ) == editor;
+    public bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => this[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path ) == editor || _beside.ContainsValue( editor );
+
+    /// <summary>The Code editor of a draft in which the reader works: the one beside the pane once it had the keyboard last (#623), otherwise the one of the pane.</summary>
+    public TextEditor? CodeInUse( WorkspaceState state, SourceBuffer buffer ) =>
+        state.ViewBeside( buffer.Side, buffer.Path ) is { } beside ? _beside.GetValueOrDefault( beside ) : this[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path );
+
+    /// <summary>Adds the Code editor of a view beside the pane, until the owner of the view releases it.</summary>
+    internal void AddBeside( DocumentViewState view, TextEditor editor, Action<Action> releaseWith )
+    {
+        _beside[ view ] = editor;
+        releaseWith( () => _beside.Remove( view ) );
+    }
 
     /// <summary>Runs a cleanup when the current views are rebuilt or closed.</summary>
     public void Register( Action cleanup ) => Own( new Cleanup( cleanup ) );
@@ -135,6 +147,12 @@ public sealed class BookPaneViews
     public Book? Book { get; set; }
 
     public ContentControl? Host { get; private set; }
+
+    /// <summary>The second view of a split document (#623), which stands in the pane and has the keyboard for itself.</summary>
+    public Control? Second { get; set; }
+
+    /// <summary>Whether the pane's own views have the keyboard.</summary>
+    public bool HasKeyboard => Host is { IsKeyboardFocusWithin: true } && Second is not { IsKeyboardFocusWithin: true };
 
     public BookPaneHeader? Header { get; set; }
 

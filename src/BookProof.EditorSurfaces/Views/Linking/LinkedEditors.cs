@@ -23,6 +23,9 @@ public interface ILinkedEditorHost
 
     void RefreshSelection();
 
+    /// <summary>The paragraph and the status of the window follow the caret of the Code in which the reader works.</summary>
+    void FollowCaret( SourceBuffer buffer, int offset );
+
     void Moved( BookSide side, bool code );
 
     void Store( ReadingPosition reading, EditorView renderer, bool logical );

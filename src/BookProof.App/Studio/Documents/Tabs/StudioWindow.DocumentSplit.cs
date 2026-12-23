@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         {
             SourceEditorTheme.Attach( this, view, syntax, releaseWith );
             ApplyCodeGuides( view );
-            DraftHistory.Attach( view, buffer, EditorView.Code );
+            DraftHistory.Attach( view, buffer, null );
         }
     }
 
@@ -41,7 +41,15 @@ public sealed partial class StudioWindow
     {
         public Button CloseButton() => Window.IconCommand( DocumentPaneCommands.Close, DocumentSurfacesText.CloseSecondView, "close" );
 
-        public NativeCodeEditor CreateCodeView( SourceBuffer buffer, Action<Action> releaseWith ) => Window.SecondCodeView( buffer, releaseWith );
+        public NativeCodeEditor CreateCodeView( SourceBuffer buffer, Action<Action> releaseWith )
+        {
+            var view = Window.SecondCodeView( buffer, releaseWith );
+            // The view takes the commands with the keyboard, so nothing is left to activate.
+            releaseWith( Window.Shortcuts.AttachSource( view, () =>
+            {
+            } ).Dispose );
+            return view;
+        }
 
         public ( ScrollViewer Design, IDisposable? Viewport ) DrawDesign( RenderedDesignDocument document ) => Window.DesignView.RenderForReading( document );
 

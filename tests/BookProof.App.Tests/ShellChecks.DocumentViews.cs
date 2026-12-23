@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input.Platform;
+using Vipl.BookProof.EditorSurfaces;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -122,7 +124,7 @@ public sealed partial class ShellChecks
         view.Document.Insert( view.CaretOffset, "Newly written. " );
         ScrollTo( studio, view, 61 );
         ( window.Width, window.Height ) = ( window.MinWidth, window.MinHeight );
-        window.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
         SaveCapture( window, "floating-document.png" );
 
         // The window covers the beginning of the strip.
@@ -160,6 +162,115 @@ public sealed partial class ShellChecks
         bool Marked() => studio.GetVisualDescendants().OfType<Border>().Any( border => border is { IsVisible: true } && border.Classes.Contains( StudioClasses.TabDropMark ) );
     }
 
+    // #623 ("Verify independent selection/scroll, Undo across views"): what the reader does with the keyboard happens where the keyboard is. Beside a pane in Design, the shortcuts, paste, Undo and
+    // the ribbon act at the caret of the second view and leave the choice and the selection of the pane alone. After a click in the pane they act there again, and the caret of the second view stays
+    // at its text. The Design of the second view is for reading, so its keys change nothing.
+    [ AvaloniaFact( DisplayName = "Shortcuts, paste, Undo and the ribbon act in the view that has the keyboard, and an edit in one view leaves the caret of the other at its text" ) ]
+    public void CommandsActInTheViewInUse()
+    {
+        var studio = OpenLongDocument();
+        var draft = studio.Session.Open( BookSide.Revision, LongDocument );
+        var original = draft.Draft;
+        Pump( studio.Clipboard!.SetTextAsync( "Pasted. " ) );
+        ( ( ScriptedClipboard ) studio.ClipboardService ).Content = new( "Pasted. ", null );
+        Execute( studio, "view-design", "split-document-right" );
+        Assert.True( studio.State.Editor == EditorView.Design && SecondCode( studio ).Text == original );
+
+        PlaceCaret( SecondCode( studio ), 12 );
+        SecondCode( studio ).SelectionLength = "Paragraph".Length;
+        SecondCode( studio ).TextArea.Focus();
+        Press( Key.B, PhysicalKey.B, "b" );
+        Assert.True( draft.Draft == original.Replace( "Paragraph 12.", "<strong>Paragraph</strong> 12.", StringComparison.Ordinal ) && SecondCode( studio ).SelectedText == "Paragraph",
+            "Bold did not act on the word that is selected in the second view" );
+        CheckPane( "bold" );
+        Press( Key.Z, PhysicalKey.Z, "z" );
+        Assert.True( draft.Draft == original, "Undo in the second view did not take its edit back" );
+        CheckPane( "undo" );
+        PlaceCaret( SecondCode( studio ), 30 );
+        Press( Key.V, PhysicalKey.V, "v" );
+        Execute( studio, "paste" );
+        Settle( studio );
+        Assert.True( draft.Draft == original.Replace( "Paragraph 30.", "Pasted. Pasted. Paragraph 30.", StringComparison.Ordinal ), "The clipboard did not go to the caret of the second view" );
+        CheckPane( "paste" );
+
+        // The pane takes the commands back with a click, and what it writes above the caret of the second view moves that caret with its text.
+        PlaceCaret( SecondCode( studio ), 40 );
+        ClickParagraph( 3 );
+        Assert.True( studio.State.ViewBeside( BookSide.Revision, LongDocument ) is null && !SecondCode( studio ).TextArea.IsKeyboardFocusWithin, "The click did not return the keyboard to the pane" );
+        Press( Key.V, PhysicalKey.V, "v" );
+        Assert.True( Regex.Count( draft.Draft, "Pasted" ) == 3 && Line( 3 ).Contains( "Pasted", StringComparison.Ordinal ), "The clipboard did not go to the caret in the pane: " + Line( 3 ) );
+        var code = SecondCode( studio );
+        Assert.True( code.Text == draft.Draft && CaretParagraph( code ) == 40 && code.CaretOffset == code.Text.IndexOf( "Paragraph 40.", StringComparison.Ordinal ),
+            $"The second caret drifted into paragraph {CaretParagraph( code )}" );
+
+        ChooseSecondView( studio, EditorView.Design );
+        var written = draft.Draft;
+        var design = SecondDesign( studio );
+        ClickAt( studio, design.TranslatePoint( new( design.Bounds.Width / 2, design.Bounds.Height / 2 ), studio )!.Value );
+        Assert.True( design.IsKeyboardFocusWithin, "The page of the second view did not take the keyboard for copying" );
+        Press( Key.B, PhysicalKey.B, "b" );
+        Press( Key.V, PhysicalKey.V, "v" );
+        studio.KeyTextInput( "x" );
+        Settle( studio );
+        Assert.True( draft.Draft == written, "A key in the page of the second view changed the draft" );
+        studio.CloseTestSession();
+        return;
+
+        void Press( Key key, PhysicalKey physical, string text )
+        {
+            KeyStroke( studio, key, CommandKey, physical, text );
+            Pump( studio.WhenIdleAsync() );
+            Settle( studio );
+        }
+
+        void CheckPane( string command ) =>
+            Assert.True( studio.State.Editor == EditorView.Design && studio.State.ViewBeside( BookSide.Revision, LongDocument ) is not null && SecondCode( studio ).TextArea.IsKeyboardFocusWithin,
+                command + " changed the view of the pane or took the keyboard from the second view" );
+
+        void ClickParagraph( int number )
+        {
+            var text = studio.Views[ BookSide.Revision ].DesignScroll!.GetVisualDescendants().OfType<SelectableTextBlock>().First( block => ParagraphNumber( TextOf( block ) ) == number );
+            ClickAt( studio, text.TranslatePoint( new( text.Bounds.Width / 4, text.Bounds.Height / 2 ), studio )!.Value );
+            Settle( studio );
+        }
+
+        string Line( int number ) => draft.Draft.Split( '\n' ).Single( line => ParagraphNumber( line ) == number );
+    }
+
+    // #623 (as above, for the window of #579): the window of one chapter keeps its keys beside another chapter in the pane, and text of it that is found is selected there, where the
+    // commands then act.
+    [ AvaloniaFact( DisplayName = "In the window of a floating document Undo steps its own draft beside another chapter, and text that is found is shown and formatted there" ) ]
+    public void FloatingDocumentKeepsItsKeys()
+    {
+        var studio = OpenLongDocument();
+        var draft = studio.Session.Open( BookSide.Revision, LongDocument );
+        var original = draft.Draft;
+        Execute( studio, "view-code", "float-document" );
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Pump( studio.RefreshLiveAsync() );
+        Settle( studio );
+        var window = studio.FloatingDocumentWindow!;
+        var view = studio.FloatingDocumentView!;
+        view.TextArea.Focus();
+        PlaceCaret( view, 30 );
+        view.Document.Insert( view.CaretOffset, "Newly written. " );
+        KeyStroke( window, Key.Z, CommandKey, PhysicalKey.Z, "z" );
+        Pump( studio.WhenIdleAsync() );
+        Settle( studio );
+        Assert.True( draft.Draft == original && ReferenceEquals( view, studio.FloatingDocumentView ), "Undo in the window did not step its draft" );
+        Assert.True( studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "second.xhtml" ), "Undo in the window changed the chapter of the pane" );
+
+        RunFind( studio, "Paragraph 70.", 1 );
+        Execute( studio, "find-next" );
+        Settle( studio );
+        Assert.True( view.SelectedText == "Paragraph 70." && TopParagraph( view ) is > 30 and <= 70 && view.TextArea.IsKeyboardFocusWithin,
+            $"The window shows {TopParagraph( view )} with \"{view.SelectedText}\" selected: {studio.GlobalStatus.Text}" );
+        Execute( studio, "bold" );
+        Settle( studio );
+        Assert.True( draft.Draft == original.Replace( "Paragraph 70.", "<strong>Paragraph 70.</strong>", StringComparison.Ordinal ), "Bold did not act on the text that is selected in the window" );
+        studio.CloseTestSession();
+    }
+
     /// <summary>A revision whose first document has 90 paragraphs, one in each line of its source, shown alone in the pane.</summary>
     private StudioWindow OpenLongDocument()
     {
@@ -194,8 +305,7 @@ public sealed partial class ShellChecks
     private static void ScrollTo( StudioWindow studio, NativeCodeEditor code, int paragraph )
     {
         var line = code.Document.GetLineByOffset( code.Text.IndexOf( $"Paragraph {paragraph}.", StringComparison.Ordinal ) ).LineNumber;
-        code.ScrollToVerticalOffset( ( line - 1 ) * code.TextArea.TextView.DefaultLineHeight );
-        code.UpdateLayout();
+        BookPaneViews.ScrollNativeCode( code, y: ( line - 1 ) * code.TextArea.TextView.DefaultLineHeight );
         Settle( studio );
     }
 

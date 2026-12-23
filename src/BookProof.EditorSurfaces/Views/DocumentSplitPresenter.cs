@@ -1,3 +1,5 @@
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.EditorSurfaces;
@@ -40,6 +42,7 @@ public sealed class DocumentSplitPresenter( IDocumentSplitHost host )
     public Control Compose( Control first, SourceBuffer[] buffers )
     {
         var state = Session.Workspace;
+        first.AddHandler( InputElement.GotFocusEvent, ( _, _ ) => host.Linked.WorkInPane(), RoutingStrategies.Bubble, true );
         // In the entire-EPUB scope the pane shows every document; the second view is the active document's (#623).
         var buffer = buffers is [ var only ] ? only : buffers.FirstOrDefault( candidate => candidate.Side == state.ActiveSide && candidate.Path == state.ActivePath );
         if ( state.Mode != WorkMode.Edit || buffer is null || state.SplitOf( buffer.Side, buffer.Path ) is not { } split )
@@ -67,6 +70,7 @@ public sealed class DocumentSplitPresenter( IDocumentSplitHost host )
             StudioClasses.Markers.DocumentSplit,
             DocumentSurfacesText.ResizeDocumentViews );
         _shown = second;
+        host.Views[ buffer.Side ].Second = pane;
         host.Views.Own( layout );
         host.Views.Register( Release );
         return layout.Grid;
@@ -74,6 +78,7 @@ public sealed class DocumentSplitPresenter( IDocumentSplitHost host )
         void Release()
         {
             _focused |= pane.IsKeyboardFocusWithin;
+            host.Views[ buffer.Side ].Second = null;
             second.Dispose();
             if ( ReferenceEquals( _shown, second ) )
             {

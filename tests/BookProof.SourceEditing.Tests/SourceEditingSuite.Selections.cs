@@ -135,6 +135,53 @@ public sealed partial class SourceEditingSuite
         Assert.False( selections.IsCurrent( target ) );
     }
 
+    // #623 ("Verify independent selection/scroll, Undo across views"). The Code beside a pane in Design takes the commands while the reader works there, and the result of a command is its selection.
+    [ Fact( DisplayName = "A Code view beside the pane takes the commands and their selection while the reader works in it" ) ]
+    public async Task CodeBesidePane()
+    {
+        var session = await CodeSession();
+        var buffer = session.Open( BookSide.Revision, Path );
+        var state = session.Workspace;
+        ( state.Mode, state.ActiveSide, state.ActivePath, state.Editor ) = ( WorkMode.Edit, buffer.Side, Path, EditorView.Design );
+        state.Split( buffer.Side, Path, DocumentSplitOrientation.Right );
+        var second = state.SplitOf( buffer.Side, Path )!.Second;
+        using var host = new DesignSelectionHost( session );
+        Assert.False( host.Selections.UsesCode );
+        state.WorkIn( second );
+        Assert.True( host.Selections.UsesCode && SourceEditingSession.HasMarkupEditor( session, ( _, _ ) => true ) );
+        host.SetContentSelection( buffer, new( buffer.Draft, 9, 4 ) );
+        Assert.True( second is { SelectionStart: 4, SelectionEnd: 9, Selection.Direction: SelectionDirection.Backward } && state.ViewFor( buffer.Side, Path ).Selection is null );
+        state.WorkIn( null );
+        Assert.False( host.Selections.UsesCode || SourceEditingSession.HasMarkupEditor( session, ( _, _ ) => true ) );
+    }
+
+    // #623 (as above). An edit in one view of a draft leaves the caret and the selection of the other at their text, in either direction.
+    [ Fact( DisplayName = "A selection stays at its text when the draft changes before it, inside it, at its ends or behind it" ) ]
+    public void SelectionFollowsText()
+    {
+        const string text = "one two four";
+        Check( "zero one two four", "two" );
+        Check( "two four", "two" );
+        Check( "one two and four", "two" );
+        Check( "one or two four", "two" );
+        Check( "one twofold four", "two" );
+        Check( "one t-w-o four", "t-w-o" );
+        Check( "one ten four", "ten" );
+        Check( "one four", "" );
+        Assert.True( new SourceSelection( 4, 4 ).Through( text, "one or two four" ) == new SourceSelection( 4, 4 ) );
+        return;
+
+        void Check( string changed, string selected )
+        {
+            foreach ( var selection in new SourceSelection[] { new( 4, 7 ), new( 7, 4 ) } )
+            {
+                var ( anchor, active ) = selection.Through( text, changed );
+                Assert.Equal( selected, changed[ Math.Min( anchor, active ) .. Math.Max( anchor, active ) ] );
+                Assert.True( anchor == active || anchor < active == selection.Anchor < selection.Active, "The selection changed its direction" );
+            }
+        }
+    }
+
     // #654. Code and command snapshots must reconstruct the same anchor on either side of the caret.
     [ Fact( DisplayName = "Code keeps the direction of a selection and the location of an empty caret" ) ]
     public void KeepsCodeDirection()

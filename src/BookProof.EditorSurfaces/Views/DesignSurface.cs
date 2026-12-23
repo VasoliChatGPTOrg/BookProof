@@ -220,6 +220,8 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         view.Position = location;
         view.Selection = new( location, location );
         view.SelectionStart = view.SelectionEnd = offset;
+        // An image takes no keyboard, so the press alone says that the reader goes on here (#623).
+        host.Linked.WorkInPane();
         host.UpdateDocumentStatus();
     }
 

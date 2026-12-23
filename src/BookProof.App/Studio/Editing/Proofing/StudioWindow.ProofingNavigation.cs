@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
                 await SetActiveEditorAsync( EditorView.Code );
             }
             if ( !CurrentTarget() || Session.FindBuffer( BookSide.Revision, finding.Path ) is not { } source ||
-                !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )
+                Views.CodeInUse( State, source ) is not { } editor )
                 return;
             editor.TextArea.Focus();
             new SourceSelection( finding.Range.Offset, end ).Restore( editor );

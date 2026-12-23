@@ -20,6 +20,9 @@ public interface IDocumentSplitHost
     /// <summary>The pages of a document for reading, as the pane draws them, and what keeps their deferred paragraphs up to date.</summary>
     ( ScrollViewer Design, IDisposable? Viewport ) DrawDesign( RenderedDesignDocument document );
 
+    /// <summary>Makes the document that the reader works in the active one.</summary>
+    void ActivateBookSource( BookSide side, string path );
+
     /// <summary>Gives the keyboard to the first view when the pane is built.</summary>
     void FocusDocument();
 

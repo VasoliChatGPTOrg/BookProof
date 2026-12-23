@@ -36,6 +36,9 @@ internal sealed class SecondDocumentView : IDisposable
         if ( split.View != EditorView.Design )
         {
             Code = host.CreateCodeView( buffer, _release.Add );
+            // In the whole book the reader can have gone on in another document meanwhile.
+            Code.TextArea.GotFocus += ( _, _ ) => host.ActivateBookSource( buffer.Side, buffer.Path );
+            host.Linked.WorkBeside( buffer, Code, Place, _release.Add );
             Code.TextArea.TextView.ScrollOffsetChanged += ( _, _ ) => Follow( EditorView.Code );
             Lead( Code, EditorView.Code );
         }

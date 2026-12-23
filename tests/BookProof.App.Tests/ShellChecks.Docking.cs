@@ -327,7 +327,7 @@ public sealed partial class ShellChecks
         Execute( studio, "tool:float:find" );
         var window = dock.FloatingWindow( "find" )!;
         ( window.Width, window.Height ) = ( window.MinWidth, window.MinHeight );
-        window.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
         var name = window.GetVisualDescendants().OfType<TextBlock>().First( text => text.Classes.Contains( StudioClasses.DockTitle ) );
         foreach ( var aside in new Point[] { new( window.Bounds.Width - 10, window.Bounds.Height - 10 ), new( studio.Bounds.Width + 100, 300 ) } )
         {

@@ -29,6 +29,49 @@ public sealed partial class LinkedEditors
         }
     }
 
+    /// <summary>
+    /// The commands of a document act in such an editor once the reader works there (#623). Its caret and selection are remembered as they move, as those of the pane are.
+    /// </summary>
+    public void WorkBeside( SourceBuffer buffer, TextEditor editor, DocumentViewState view, Action<Action> releaseWith )
+    {
+        host.Views.AddBeside( view, editor, releaseWith );
+        editor.TextArea.GotFocus += ( _, _ ) =>
+        {
+            State.WorkIn( view );
+            Follow();
+        };
+        editor.TextArea.SelectionChanged += ( _, _ ) => Follow();
+        editor.TextArea.Caret.PositionChanged += ( _, _ ) => Follow();
+        // Typing moves the caret before the draft has the text.
+        buffer.Changed += FollowDraft;
+        releaseWith( () => buffer.Changed -= FollowDraft );
+        return;
+
+        void FollowDraft( object? sender, EventArgs args ) => Follow();
+
+        void Follow()
+        {
+            if ( host.Rendering || !ReferenceEquals( State.ViewBeside( buffer.Side, buffer.Path ), view ) || editor.Text != buffer.Draft )
+                return;
+            RememberSelection( buffer, editor, view );
+            if ( ReferenceEquals( Session.ActiveBuffer, buffer ) )
+            {
+                host.FollowCaret( buffer, editor.CaretOffset );
+            }
+        }
+    }
+
+    /// <summary>The reader goes on in the pane, so the commands act there again.</summary>
+    public void WorkInPane()
+    {
+        var left = Session.ActiveBuffer is { } active && State.ViewBeside( active.Side, active.Path ) is not null ? active : null;
+        State.WorkIn( null );
+        if ( left is null )
+            return;
+        var view = State.ViewFor( left.Side, left.Path );
+        host.FollowCaret( left, ResolveSourceOffset( left, view.Position, view.SelectionStart ) );
+    }
+
     /// <summary>The source place at the corner of a Code viewport, given in the text of its editor, with the share of the line that is above it.</summary>
     internal ReadingPosition CodeReading( SourceBuffer buffer, TextEditor editor, Point corner )
     {
@@ -72,7 +115,7 @@ public sealed partial class LinkedEditors
 
     private ( Control Target, Rect Area )? CodePlace( SourceBuffer buffer, int start, int end )
     {
-        if ( !host.Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
+        if ( host.Views.CodeInUse( State, buffer ) is not { } code )
             return null;
         var view = code.TextArea.TextView;
         var first = PointAt( start );

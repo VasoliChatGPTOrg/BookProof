@@ -14,8 +14,8 @@ public sealed partial class StudioWindow
 
     private SourceFolds? CurrentSourceFolds()
     {
-        var editor = Views[ State.ActiveSide ].Editors[ State.ActivePath! ];
-        var feature = CodeView.Tools.GetValueOrDefault( editor )?.Features;
+        // Only the Code of the pane has regions to fold.
+        var feature = ActiveCode is { } editor ? CodeView.Tools.GetValueOrDefault( editor )?.Features : null;
         return feature?.Manager is { } manager ? new( feature.HasCurrentAnalysis, manager.AllFoldings.Any(), feature.AnalysisError ) : null;
     }
 
