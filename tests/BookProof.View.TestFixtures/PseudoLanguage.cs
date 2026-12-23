@@ -23,6 +23,9 @@ public static partial class PseudoLanguage
     public const string Alias = "it";
     public const string AliasTarget = "la-x-vulgar";
 
+    /// <summary>A culture of no registered language, whose catalogs hold only every second entry.</summary>
+    public const string Partial = "fy";
+
     /// <summary>The culture name of the Vulgar Latin catalogs, because .NET drops the private part of the tag.</summary>
     private const string AliasCatalog = "la-VULGAR";
 
@@ -43,7 +46,7 @@ public static partial class PseudoLanguage
         if ( _installed )
             return;
         _installed = true;
-        AssemblyLoadContext.Default.Resolving += static ( context, name ) => name.CultureName is RightToLeft or AliasCatalog
+        AssemblyLoadContext.Default.Resolving += static ( context, name ) => name.CultureName is RightToLeft or AliasCatalog or Partial
             && name.Name is { } satellite && satellite.StartsWith( "BookProof", StringComparison.Ordinal ) && satellite.EndsWith( Extension, StringComparison.Ordinal )
             ? Loaded( context, context.LoadFromAssemblyName( new( satellite[ .. ^ Extension.Length ] ) ), name ) : null;
     }
@@ -103,7 +106,7 @@ public static partial class PseudoLanguage
         {
             using ( var reader = new ResourceReader( english ) )
             {
-                foreach ( DictionaryEntry entry in reader )
+                foreach ( DictionaryEntry entry in reader.Cast<DictionaryEntry>().Where( ( _, index ) => culture != Partial || index % 2 == 0 ) )
                 {
                     writer.AddResource( ( string ) entry.Key, Translate( ( string ) entry.Value!, culture ) );
                 }
