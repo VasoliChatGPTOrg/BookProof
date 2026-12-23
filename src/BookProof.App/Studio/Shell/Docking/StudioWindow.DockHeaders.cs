@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
             await Window.RefreshAfterStructureChangeAsync();
         }
 
-        public void ShowBottomTools() => Window.ShowBottomTools();
+        public void ShowTools( DockRegion region ) => Window.ShowTools( region );
 
         public void RegionsChanged()
         {
