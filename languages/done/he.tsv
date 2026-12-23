@@ -3,8 +3,8 @@ AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	שורות נוספות שהשתנו ואינן מוצגות: {0}.
 AutomationText.AutomationStageKeepRules	שימוש בשלב
-AutomationText.CssChangeAccepted	התקבל · {0}. {1} · {2} · {3} · {4}: {5} → {6}
-AutomationText.CssChangeRejected	נדחה · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+AutomationText.CssChangeAccepted	התקבל · {0}. {1} · {2} · {3} · {4}: {5} ← {6}
+AutomationText.CssChangeRejected	נדחה · {0}. {1} · {2} · {3} · {4}: {5} ← {6}
 AutomationText.CssCompareChange	שינוי {0} של הכלל "{1}" ב-{2}: {3}. {4} בפועל לפני: {5}; אחרי: {6}.
 AutomationText.CssCompareOverridden	שינוי {0} של הכלל "{1}" ב-{2}: {3}. {4} בפועל לפני: {5}; אחרי: {6}. הצהרה המסומנת important בגיליון סגנונות גוברת על ההצהרה החדשה.
 AutomationText.CssEffectiveValue	{0} ({1})
@@ -16,9 +16,9 @@ AutomationText.CssRulesHelp	הכללים מורצים לפי הסדר ברשימ
 AutomationText.CssRulesInlineStylesRefused	פרופיל האימות הפעיל אינו מתיר סגנונות מוטבעים, ולכן ההחלה תסורב; יש להתיר אותם תחילה בפרופיל האימות.
 AutomationText.CssSourceStyleAttribute	התכונה style
 AutomationText.CssValueNone	לא הוצהר
-AutomationText.HtmlChangeAccepted	התקבל · {0}. {1} · {2} · {3}: {4} → {5}
+AutomationText.HtmlChangeAccepted	התקבל · {0}. {1} · {2} · {3}: {4} ← {5}
 AutomationText.HtmlChangeBlocked	לא ניתן לקבל · {0}. {1} · {2} · {3}: קישור ב-{5} מצביע על "{4}"
-AutomationText.HtmlChangeRejected	נדחה · {0}. {1} · {2} · {3}: {4} → {5}
+AutomationText.HtmlChangeRejected	נדחה · {0}. {1} · {2} · {3}: {4} ← {5}
 AutomationText.HtmlRuleOperation	פעולה
 AutomationText.HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
 AutomationText.HtmlRuleSelector	סלקטור או XPath
@@ -28,7 +28,7 @@ AutomationText.HtmlTagsRemoved	(הוסר)
 AutomationText.MoveDestinationSelector	יעד
 AutomationText.MoveElementsHelp	העברת האלמנטים שסלקטור המקור בוחר אל מקום שלפני האלמנט היחיד שסלקטור היעד בוחר באותו מסמך, אחריו או בתוכו. אפשר להזין סלקטור CSS או ביטוי XPath שמתחיל ב-/ או ב-(. הרצת הניסיון אינה משנה דבר; המזהים עוברים עם האלמנטים שלהם, ולכן הקישורים ממשיכים לפעול.
 AutomationText.MoveFindingRefused	{0}: לא ניתן להעביר את {1}: {2}
-AutomationText.MoveFindingRow	{0}: {1} → {2}; מזהים שעוברים: {3}
+AutomationText.MoveFindingRow	{0}: {1} ← {2}; מזהים שעוברים: {3}
 AutomationText.MoveLocations	השורות שמהן מעבירים ושבהן מוסיפים
 AutomationText.MoveNoIds	ללא
 AutomationText.MoveNotPreviewed	יש להריץ תצוגה מקדימה כדי לראות מה יועבר.
@@ -50,8 +50,8 @@ AutomationText.TransformAccept	קבלה
 AutomationText.TransformAcceptAll	קבלת הכול
 AutomationText.TransformAcceptedCount	התקבלו: {0} מתוך {1}.
 AutomationText.TransformApply	החלת השינויים שהתקבלו
-AutomationText.TransformChangeAccepted	התקבל · {0}. {1} · {2}: "{3}" → "{4}"
-AutomationText.TransformChangeRejected	נדחה · {0}. {1} · {2}: "{3}" → "{4}"
+AutomationText.TransformChangeAccepted	התקבל · {0}. {1} · {2}: "{3}" ← "{4}"
+AutomationText.TransformChangeRejected	נדחה · {0}. {1} · {2}: "{3}" ← "{4}"
 AutomationText.TransformChangeStateAccepted	התקבל
 AutomationText.TransformChangeStateRejected	נדחה
 AutomationText.TransformChanges	שינויים מוצעים
@@ -167,7 +167,7 @@ AutomationText.AutomationApplied	שלבי התוכנית שהוחלו: {0}, על
 AutomationText.AutomationApply	החלת השלבים שנבחרו
 AutomationText.AutomationChangeBuildsOnRejected	{0} (מבוסס על שינוי שנדחה)
 AutomationText.AutomationChangeNew	{0} (חדש)
-AutomationText.AutomationChangeRow	{0}. {1} · {2}: "{3}" → "{4}"
+AutomationText.AutomationChangeRow	{0}. {1} · {2}: "{3}" ← "{4}"
 AutomationText.AutomationChangeSeparator	; 
 AutomationText.AutomationChangedDocuments	מסמכים שהתוכנית משנה
 AutomationText.AutomationChangesHeading	שינויים מוצעים
@@ -427,7 +427,7 @@ ControlsText.TwoPartDetail	{0} · {1}
 ControlsText.Apply	החלה
 ControlsText.NonbreakingSpaceMarker	[רווח קשיח]
 ControlsText.ChooseTextOccurrences	בחירת ההחלפות להחלה
-ControlsText.CleanupChangeRow	היסט בקוד המקור {0}: {1} · {2} → {3}
+ControlsText.CleanupChangeRow	היסט בקוד המקור {0}: {1} · {2} ← {3}
 ControlsText.CurrentHtml	HTML נוכחי
 ControlsText.Insert	הוספה
 ControlsText.Language	שפה
@@ -1495,7 +1495,7 @@ FormattingText.StyleUsedByElements	אלמנטים המשתמשים בו בספר
 FormattingText.StylesImported	הגדרות סגנון שיובאו מתוך {1}: {0}; "ביטול פעולה" מסיר אותן.
 FormattingText.StylesMerged	סגנונות שמוזגו לתוך {1}: {0}; הפניות שהועברו: {2}. "ביטול פעולה" משחזר אותם.
 FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	משפט הטעם\nסגנון בעל שם שומר על אחידות הספר.
-FormattingText.TypographyChangeRow	{0} → {1} · {2}
+FormattingText.TypographyChangeRow	{0} ← {1} · {2}
 FormattingText.TypographyCorrectionsHelp	השינויים מתבצעים רק אחרי "תצוגה מקדימה" ו"החלה". יש לבחור שפה עבור מירכאות, הצמדת מילים וכללי OCR; שפות מתויגות אחרות נשארות ללא שינוי. טקסט ללא תיוג משתמש בשפה שנבחרה. לאנגלית, סרבית, גרמנית וצרפתית יש סוג מירכאות כברירת מחדל. קוד, הפניות וסימון מוגנים.
 FormattingText.TypographyLanguage	תגית שפה
 FormattingText.TypographyPreview	תצוגה מקדימה של תיקונים
@@ -1632,9 +1632,9 @@ FormattingText.RibbonColors	צבעים
 FormattingText.RibbonCustomizeColors	התאמת צבעים
 FormattingText.RibbonUseDesignColors	שימוש בצבעי העיצוב
 FormattingText.RibbonConfusableCharacters	תווים דומים
-FormattingText.RibbonCyrillicLatin	קירילית → לטינית
+FormattingText.RibbonCyrillicLatin	קירילית ← לטינית
 FormattingText.RibbonDehyphenate	הסרת מיקוף
-FormattingText.RibbonLatinCyrillic	לטינית → קירילית
+FormattingText.RibbonLatinCyrillic	לטינית ← קירילית
 FormattingText.RibbonLigatures	ליגטורות
 FormattingText.RibbonQuotes	מירכאות
 FormattingText.RibbonTransliterate	תעתיק
@@ -1948,21 +1948,21 @@ PdfEvidenceText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset	אין עוג
 PdfEvidenceText.NoSourcePageMarkerAtThisLocationChangeChoose	אין סמן של עמוד במקור במיקום או בשינוי הזה. יש לבחור סמן ב-EPUB המקורי.
 PdfEvidenceText.PDFRenderingFailedMessage	עיבוד ה-PDF נכשל: {0}
 PdfEvidenceText.PdfAnchorFollowSelection	מהמיקום הנוכחי בנוסח המקורי / מהשינוי שנבחר
-PdfEvidenceText.PdfAnchorLabel	עמ' EPUB {0} → PDF {1} · {2}{3}
+PdfEvidenceText.PdfAnchorLabel	עמ' EPUB {0} ← PDF {1} · {2}{3}
 PdfEvidenceText.PdfAnchorMarkerAmbiguous	 · סמן לא חד-משמעי
 PdfEvidenceText.PdfAnchorMarkerMissing	 · סמן חסר
 PdfEvidenceText.PdfAnchorPageOutOfRange	 · מחוץ ל-PDF
 PdfEvidenceText.PdfAnchorRemoveHelp	הסרת הכיול המפורש הזה; ייתכן שיחול המיפוי החלופי.
 PdfEvidenceText.PdfAnchorResetHelp	הסרת כל הכיולים המפורשים; ההיסט החלופי המספרי נשמר.
 PdfEvidenceText.PdfAnchorSetHelp	קישור סמן ה-EPUB שנבחר לעמוד ה-PDF הפיזי הנוכחי.
-PdfEvidenceText.PdfMappingBasedOnAnchor	על בסיס עמ' EPUB {0} · {1} → PDF {2}.
+PdfEvidenceText.PdfMappingBasedOnAnchor	על בסיס עמ' EPUB {0} · {1} ← PDF {2}.
 PdfEvidenceText.PdfMappingExplicit	עוגן מכויל ישיר.
-PdfEvidenceText.PdfMappingNeedsCalibration	→ נדרש כיול
+PdfEvidenceText.PdfMappingNeedsCalibration	← נדרש כיול
 PdfEvidenceText.PdfMappingNumeric	הפרש בין התווית המספרית לבין העוגן המכויל.
 PdfEvidenceText.PdfMappingOffset	תווית EPUB מספרית + היסט חלופי {0:+0;-0;0}.
 PdfEvidenceText.PdfMappingOrdinal	המשך לפי סדר הסמנים מהעוגן המכויל; התוויות המודפסות אינן מספריות.
 PdfEvidenceText.PdfMappingOutOfRange	 · מחוץ ל-PDF הטעון
-PdfEvidenceText.PdfMappingPhysicalPage	→ עמוד PDF פיזי {0}
+PdfEvidenceText.PdfMappingPhysicalPage	← עמוד PDF פיזי {0}
 PdfEvidenceText.PdfMappingUnresolved	אין מיפוי תקף חד-משמעי.
 PdfEvidenceText.PdfMarkerLabel	עמ' EPUB {0} · {1}
 PdfEvidenceText.PdfMarkerMissing	סמן חסר · {0}
@@ -2329,7 +2329,7 @@ PrintSetupText.PrintChoiceRight	ימין
 PrintSetupText.PrintChoiceRule	קו
 PrintSetupText.PrintChoiceSelection	בחירה
 PrintSetupText.PrintChoiceSequential	רציף לאורך הספר
-PrintSetupText.PrintChoiceSerbianCyrillicLatin	סרבית קירילית → לטינית
+PrintSetupText.PrintChoiceSerbianCyrillicLatin	סרבית קירילית ← לטינית
 PrintSetupText.PrintChoiceShortEdge	צד קצר
 PrintSetupText.PrintChoiceSignature16	קונטרס 16
 PrintSetupText.PrintChoiceSignature32	קונטרס 32
@@ -3055,7 +3055,7 @@ ProofingText.ProofingOcrProvider	ספק OCR
 ProofingText.ProofingProviderAvailability	המערכת מדלגת על בדיקות איות ודקדוק כאשר הספקים שלהן אינם זמינים.
 ProofingText.ProofingProviderDictionariesReadOnly	מילוני הספק הם לקריאה בלבד.
 ProofingText.ProofingProviderDisabled	מושבת
-ProofingText.ProofingReplaceConfirmation	{0} · {1}\n{2} → {3}
+ProofingText.ProofingReplaceConfirmation	{0} · {1}\n{2} ← {3}
 ProofingText.ProofingRulesAllLanguages	כל השפות
 ProofingText.ProofingRulesHelp	יש לבחור אילו כללי אבחון יורצו בפרויקט הזה לכל השפות או לשפה מסוימת.
 ProofingText.ProofingRunCount	ממצאים אפשריים: {0}.
@@ -3133,11 +3133,11 @@ ProofingText.GrammarAgreement	התאם בין נושא לנשוא ב-"{0}". הפ
 ProofingText.InvalidProofingDictionaryFile	יש לבחור קובץ מילון נתמך של BookProof.
 ProofingText.ProofingDictionaryCannotReplaceInput	יש לבחור למילון יעד שונה מהפרויקט ומקובצי הקלט שלו.
 ProofingText.ProofingDictionaryFileSize	קובץ המילון ריק או חורג ממגבלת הגודל.
-ProofingText.ProofingTextProposal	{0} → {1}
+ProofingText.ProofingTextProposal	{0} ← {1}
 ProofingText.SelectOneProofingTerm	יש לבחור מונח אחד בשפה אחת.
 ProofingText.SpellingUnknownWord	"{0}" אינה מופיעה במילון האיות המותקן.
 ProofingText.TypographyDoubleSpace	רווח כפול
-ProofingText.TypographyFinding	{0}: "{1}" → "{2}"
+ProofingText.TypographyFinding	{0}: "{1}" ← "{2}"
 ProofingText.TypographyMissingHardSpace	חסר רווח קשיח לפני סימן פיסוק
 ProofingText.TypographySpaceBeforePunctuation	רווח לפני סימן פיסוק
 ProofingText.ProofingFilterEmpty	אין ממצאי הגהה שתואמים למסנן הזה.
@@ -3844,7 +3844,7 @@ ReviewText.SourceComparisonFileLabel	קובץ שהשתנה
 ReviewText.SourceComparisonNoChanges	בקובץ הזה אין שורות שהשתנו.
 ReviewText.SourceComparisonTitle	השוואת קוד מקור
 ReviewText.SourceFileAdded	{0} (רק בנוסח המתוקן)
-ReviewText.SourceFilePaired	{0} → {1}
+ReviewText.SourceFilePaired	{0} ← {1}
 ReviewText.SourceFileRemoved	{0} (רק בנוסח המקורי)
 ReviewText.VisibleChangeCount	שינויים: {0} מתוך {1}{2}
 ReviewText.FindChangeLocation	שינוי {0} · {1} · {2}
@@ -3893,7 +3893,7 @@ ReviewText.CommittedChangeDraftsExcluded	השוואת הקוד שהוחל · ט�
 ReviewText.CommittedChangeHeader	שינוי {0} · {1} · הוחל
 ReviewText.AcceptKeepsTheRevision	משאיר את טקסט הנוסח המתוקן ומסמן את השינוי כנבדק; דבר אינו מועתק לאף כיוון.
 ReviewText.ApplyNext	החלה ומעבר לבא
-ReviewText.ApplyWritesTheCorrectionIntoTheRevision	כותב את הטקסט המתוקן בנוסח המתוקן ובוחר את השינוי הבא (תיקון → נוסח מתוקן); הנוסח המקורי לעולם אינו משתנה.
+ReviewText.ApplyWritesTheCorrectionIntoTheRevision	כותב את הטקסט המתוקן בנוסח המתוקן ובוחר את השינוי הבא (תיקון ← נוסח מתוקן); הנוסח המקורי לעולם אינו משתנה.
 ReviewText.ChangeIndexTotal	{0} מתוך {1}
 ReviewText.ChangeOf	שינוי {0} מתוך {1} · {2} · {3} · {4}
 ReviewText.MarkPending	סימון כממתין
@@ -3903,7 +3903,7 @@ ReviewText.NextVisibleChange	השינוי הגלוי הבא ({0})
 ReviewText.NoSelectedChange2	לא נבחר שינוי
 ReviewText.Pending	ממתין
 ReviewText.PreviousVisibleChange	השינוי הגלוי הקודם ({0})
-ReviewText.RestoreCopiesTheOriginalIntoTheRevision	מעתיק את הטקסט המקורי אל הנוסח המתוקן (נוסח מקורי → נוסח מתוקן); הנוסח המקורי לעולם אינו משתנה.
+ReviewText.RestoreCopiesTheOriginalIntoTheRevision	מעתיק את הטקסט המקורי אל הנוסח המתוקן (נוסח מקורי ← נוסח מתוקן); הנוסח המקורי לעולם אינו משתנה.
 ReviewText.RestoreOriginal	שחזור הנוסח המקורי
 ReviewText.Reviewed	נבדק
 ReviewText.LinkCodeAndDesignScrolling	קישור הגלילה של הקוד והעיצוב
@@ -4124,7 +4124,7 @@ RichContentText.FootnoteBacklinkLabel	תווית קישור חזרה
 RichContentText.FootnoteBodyText	טקסט הערת השוליים
 RichContentText.FootnoteEditingHelp	יצירה או עריכה של ההפניה להערה, גוף ההערה וקישורי החזרה ההדדיים יחד. טיוטות ממתינות תקינות מוחלות תחילה כצעד נפרד של "ביטול פעולה". העיצוב בתוך השורה והמזהים הקיימים נשמרים.
 RichContentText.FootnoteNumberingHelp	המספרים עוקבים אחר סדר הקריאה של השדרה; הערה שיש אליה כמה הפניות שומרת על מספר אחד, וקישורי החזרה שלה מציגים אותו. ביטול הסימון בשורה משאיר את התווית שלה. סמלים ללא ספרות לעולם אינם משתנים.
-RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (קישורי חזרה: {3})
+RichContentText.FootnoteNumberingRow	{0}: {1} ← {2} (קישורי חזרה: {3})
 RichContentText.FootnoteNumberingSummary	הפניות ממוספרות בסדר הקריאה: {0}; תוויות שישתנו: {1}.
 RichContentText.FootnoteReferenceLabel	תווית ההפניה
 RichContentText.FootnoteTargetContext	הפניה: {0} · הערה: {1} · הפניות נכנסות: {2}
