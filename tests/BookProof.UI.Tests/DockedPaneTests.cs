@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Themes.Fluent;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Diagnostics;
@@ -160,6 +161,7 @@ public sealed class DockedPaneTests
         window.Dispose();
     }
 
+    // #463, #675. Exercise the row and the empty list area with one recognized mouse gesture each.
     [ AvaloniaFact( DisplayName = "A docked pane offers a command only for a chosen row that allows it, and a double click on that row starts it" ) ]
     public async Task OffersChosenRows()
     {
@@ -179,6 +181,7 @@ public sealed class DockedPaneTests
         lines.MinHeight = 200;
         view.UpdateLayout();
         DoubleClick( lines.ContainerFromIndex( 1 )! );
+        Assert.Equal( "two", window.Chosen( "Lines" ) );
         Assert.Equal( [ "one", "two" ], host.Started );
         DoubleClick( lines, lines.Bounds.Height - 4 );
         Assert.Equal( [ "one", "two" ], host.Started );
@@ -189,11 +192,20 @@ public sealed class DockedPaneTests
         void DoubleClick( Control target, double? top = null )
         {
             var point = target.TranslatePoint( new( 10, top ?? target.Bounds.Height / 2 ), view )!.Value;
-            foreach ( var _ in Enumerable.Range( 0, 2 ) )
+            // A busy runner can spend the double-click interval laying out the first selection.
+            // Stop at the first gesture even if the command failed to start.
+            var gestures = 0;
+            lines.AddHandler( InputElement.DoubleTappedEvent, Count, RoutingStrategies.Bubble, true );
+            for ( var click = 0; click < 20 && gestures == 0; click ++ )
             {
                 view.MouseDown( point, MouseButton.Left );
                 view.MouseUp( point, MouseButton.Left );
             }
+            lines.RemoveHandler( InputElement.DoubleTappedEvent, Count );
+            Assert.Equal( 1, gestures );
+            return;
+
+            void Count( object? sender, TappedEventArgs args ) => gestures ++;
         }
     }
 }
