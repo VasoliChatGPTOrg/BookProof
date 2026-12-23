@@ -6,11 +6,14 @@ using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Publishing.Tests;
 
-// #647, #430 and #470 preserve the publishing entry tab and shared validation (#600).
+// #647, #430 and #470 preserve the publishing entry tab and shared validation (#600). #420 opens the workspace with its publication pane.
 public sealed class PublishingTests() : WorkspaceTests( new PublishingWorkspaceModule(),
     new( WorkspaceKind.Publishing, WorkMode.Edit, StudioRibbonTab.Publishing,
         [ StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-        [ StudioRibbonTab.Proofing ] ) )
+        [ StudioRibbonTab.Proofing ] )
+    {
+        Panes = [ "publication" ]
+    } )
 {
     // #647 and #600. Extend 44dd63a6 with the V17 page and order from 9a429d0c.
     [ Fact ]
