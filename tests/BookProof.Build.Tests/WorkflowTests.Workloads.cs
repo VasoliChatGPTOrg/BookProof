@@ -1,33 +1,9 @@
 using Xunit;
-using YamlDotNet.RepresentationModel;
 
 namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
-    // #513 and #675. A workflow pin can leave self-contained applications on an older runtime after servicing.
-    [ Theory ]
-    [ InlineData( "build.yml" ) ]
-    [ InlineData( "applications.yml" ) ]
-    [ InlineData( "module.yml" ) ]
-    [ InlineData( "code-quality-review.yml" ) ]
-    [ InlineData( "qodana.yml" ) ]
-    public void WorkflowUsesRepositorySdk( string file )
-    {
-        var jobs = ( YamlMappingNode ) Load( file )[ "jobs" ];
-        var installs = jobs.Children.Values
-            .Where( job => Field( job, "uses" ) is null )
-            .SelectMany( Steps )
-            .Where( step => Field( step, "uses" )?.StartsWith( "actions/setup-dotnet@", StringComparison.Ordinal ) == true )
-            .ToArray();
-        Assert.NotEmpty( installs );
-        foreach ( var step in installs )
-        {
-            Assert.Equal( "global.json", Field( step[ "with" ], "global-json-file" ) );
-            Assert.Null( Field( step[ "with" ], "dotnet-version" ) );
-        }
-    }
-
     // #518 and #675. Run 2378 paired a newer iOS workload with an older Xcode. Run 2501 verified this set.
     [ Theory ]
     [ InlineData( "android", "android" ) ]

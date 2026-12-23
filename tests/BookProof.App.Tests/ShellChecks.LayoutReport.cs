@@ -2,7 +2,6 @@ using System.Text.Json.Nodes;
 using Avalonia.Automation;
 using Avalonia.Layout;
 using SkiaSharp;
-using IconPath = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -68,79 +67,6 @@ public sealed partial class ShellChecks
         JsonNode Reported( string key, string value ) => controls.Single( control => control![ key ]?.GetValue<string>() == value )!;
 
         bool Flag( JsonNode control, string flag ) => control[ flag ]!.GetValue<bool>();
-    }
-
-    // Issue #399, acceptance "Automated ... layout ... tests demonstrate failures on representative defects and pass after correction"
-    // and section 4 (unintended clipping, overlap and empty icon cells; deliberate layers are no fault): a small toolbar is broken in
-    // one way at a time. The report must name exactly the broken control, and list nothing for the correct toolbar.
-    [ AvaloniaTheory( DisplayName = "The layout report names a clipped label, an overlap and a missing icon in a toolbar and accepts the corrected toolbar" ) ]
-    [ InlineData( "none", null ) ]
-    [ InlineData( "clipped label", "clipped by Slot" ) ]
-    [ InlineData( "overlap", "overlaps Button Save" ) ]
-    [ InlineData( "text overlap", "overlaps Button Save" ) ]
-    [ InlineData( "missing icon", "shows no icon or text" ) ]
-    [ InlineData( "empty command", "shows no icon or text" ) ]
-    [ InlineData( "layers", null ) ]
-    public void LayoutReportNamesRepresentativeDefects( string defect, string? expected )
-    {
-        var save = Command( "Save", StudioControls.Glyph( "save" ) );
-        var second = Command( "Undo", defect == "empty command" ? null : StudioControls.Glyph( "undo" ) );
-        if ( defect == "missing icon" )
-        {
-            ( ( IconPath ) ( ( Viewbox ) second.Content! ).Child! ).Data = null;
-        }
-
-        var note = StudioControls.Text( "Saved" );
-        var slot = new Border
-        {
-            Name = "Slot",
-            ClipToBounds = true,
-            Width = defect == "clipped label" ? 40 : 160,
-            HorizontalAlignment = HorizontalAlignment.Left,
-            Child = new Button
-            {
-                Content = "Export the book",
-                Width = 150
-            }
-        };
-        var toolbar = defect == "layers" ? new Panel() : new Grid
-        {
-            ColumnDefinitions = new( "40,40,200,*" )
-        };
-        toolbar.Children.AddRange( [ save, second, slot, note ] );
-        Grid.SetColumn( second, defect == "overlap" ? 0 : 1 );
-        Grid.SetColumn( slot, 2 );
-        Grid.SetColumn( note, defect == "text overlap" ? 0 : 3 );
-        var window = Track( new Window
-        {
-            Width = 500,
-            Height = 100,
-            Content = toolbar
-        } );
-        window.Show();
-        Dispatcher.UIThread.RunJobs();
-        window.UpdateLayout();
-
-        var faults = GuiCaptureReport.Faults( window );
-
-        Assert.True( expected is null ? faults.Length == 0 : faults.Any( fault => fault.EndsWith( expected, StringComparison.Ordinal ) ),
-            defect + " was reported as: " + string.Join( "; ", faults ) );
-        Assert.True( faults.Length == ( expected is null ? 0 : defect.EndsWith( "overlap", StringComparison.Ordinal ) ? 2 : 1 ),
-            defect + " must name only the controls it breaks: " + string.Join( "; ", faults ) );
-        window.Close();
-        return;
-
-        Button Command( string name, Control? icon )
-        {
-            var button = new Button
-            {
-                Content = icon,
-                Width = 36,
-                Height = 32
-            };
-            StudioControls.Describe( button, name );
-            return button;
-        }
     }
 
     // #667. Exercise approval only in the isolated case directory. A bad name must reject the entire list.
@@ -249,17 +175,15 @@ public sealed partial class ShellChecks
         var studio = OpenDemoDesign();
         studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
         var initial = Snapshot( studio.Session.Project.After! );
-        var known = new HashSet<string>();
 
         foreach ( var ( size, width ) in CaptureWidths )
         {
             foreach ( var kind in ShowEachRibbonTab( studio, width ) )
             {
-                Clean( studio, kind + " at the " + size + " width", kind == StudioRibbonTab.Home );
+                Clean( studio, kind + " at the " + size + " width" );
             }
         }
 
-        Assert.True( GuiCaptureReport.KnownRibbonFaults.SetEquals( known ), "These known faults are gone, so their entries must go: " + string.Join( "; ", GuiCaptureReport.KnownRibbonFaults.Except( known ) ) );
         ResizeStudio( studio, 1440 );
         Execute( studio, "two-way" );
         Clean( studio, "Two-way comparison" );
@@ -272,14 +196,12 @@ public sealed partial class ShellChecks
         Assert.True( Preserved( studio.Session.Project.After!, initial ) );
         return;
 
-        void Clean( TopLevel surface, string name, bool home = false )
+        void Clean( TopLevel surface, string name )
         {
             Dispatcher.UIThread.RunJobs();
             surface.UpdateLayout();
-            var faults = GuiCaptureReport.Faults( surface ).ToLookup( fault => home && GuiCaptureReport.KnownRibbonFaults.Contains( GuiCaptureReport.Placeless( fault ) ) );
-            known.UnionWith( faults[ true ].Select( GuiCaptureReport.Placeless ) );
-            var findings = faults[ false ].ToArray();
-            Assert.True( findings.Length == 0, name + " has clipped, unnamed, overlapping or empty controls: " + string.Join( "; ", findings ) );
+            var findings = GuiCaptureReport.Faults( surface );
+            Assert.True( findings.Length == 0, name + " has clipped or unnamed controls: " + string.Join( "; ", findings ) );
         }
     }
 

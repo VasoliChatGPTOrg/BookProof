@@ -149,10 +149,10 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
 
 | Target | Head project | State on 2 December 2026 |
 |---|---|---|
-| Browser (WebAssembly) | `src/BookProof.Browser` | Built and smoke-tested by every full server run; a release run from main publishes it. Live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book and its scan) |
+| Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book and its scan) |
 | Android 12+ (arm64, x64) | `src/BookProof.Android` | The mobile workflow builds a debug-signed APK and checks startup on Android 12 AOSP (#575). |
 | iOS and iPadOS 17.0+ | `src/BookProof.iOS` | The simulator build passes on GitHub. PDFium 160.0.8193 requires iOS 17. The mobile workflow checks simulator startup on both form factors (#575); signed device execution remains in #518. |
-| HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#571](https://github.com/VasoliChatGPTOrg/BookProof/issues/571) (first filed as #401); never part of default builds |
+| HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
 
 ### What differs from the desktop
 
@@ -241,32 +241,6 @@ Each launches with `--demo`, checks that the app remains running, and publishes 
 and diagnostics as `BookProof-ios-simulator-smoke-iPhone` or `BookProof-ios-simulator-smoke-iPad`.
 Both must pass. The devices' edit and export workflow,
 document pickers, restart persistence and signed device builds remain open in #575.
-
-### Android without Google services and on Chinese devices (#399)
-
-BookProof uses no Google Play service, Google login or Google file provider. The same APK is meant for every
-Android 12+ device; there is no build of its own for a manufacturer.
-
-| System | State on 23 December 2026 |
-|---|---|
-| Android 12 AOSP, x64 emulator without Google Play services | Starts with the demo in every complete server run. Editing, export and the document picker are not exercised there (#575) |
-| Xiaomi MIUI and HyperOS | Untested, no device |
-| Oppo ColorOS, OnePlus OxygenOS and ColorOS | Untested, no device |
-| Vivo OriginOS and Funtouch OS | Untested, no device |
-| Honor MagicOS | Untested, no device |
-| Huawei EMUI and HarmonyOS releases that still run an APK | Untested, no device |
-| HarmonyOS NEXT and OpenHarmony | The APK does not run there. A native port is blocked (#571); the browser build is untested there |
-
-A result for a device belongs in #575 with its model, system version and build number.
-
-### The published browser site on 23 December 2026 (#399)
-
-The site served version 0.3.0.785 of 6 December (`628b4c82c`, stated in its `SOURCE.txt`), not today's main. The document
-workflow of that commit ran against the live address in local Chromium: an EPUB was opened, edited, undone, exported and
-reopened, and the 41-chapter book came back as an 86,754-byte EPUB. At 1440 × 900, on an iPad Pro 11 in both
-orientations and on a Pixel 7, each as emulated by Playwright, the demo started and the application menu opened by click or tap. Each visit made 232
-requests, all `GET` to the site's own origin and without a body. On the phone, texts of the status bar overlap in that version;
-#573 corrected this later. The next release run brings the site to the state of main.
 
 ### Mobile baseline and browser PDF verification (#691)
 
