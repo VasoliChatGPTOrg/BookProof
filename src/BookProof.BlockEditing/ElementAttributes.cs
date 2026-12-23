@@ -20,8 +20,6 @@ public sealed record AttributeTarget( string Path, int Start, string Element, Im
 public static class ElementAttributes
 {
     private const string NamespaceDeclaration = "xmlns";
-    /// <summary>Attributes whose value lists IDs in the same document.</summary>
-    public static readonly string[] IdListAttributes = [ "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-flowto", "headers", "for" ];
 
     /// <summary>One lexical replacement in a document source.</summary>
     private sealed record SourceEdit( int Start, int Length, string Text );
@@ -168,7 +166,7 @@ public static class ElementAttributes
                     {
                         yield return ( document.Path, new( attribute.ValueStart, attribute.ValueLength, SecurityElement.Escape( attribute.Value[ .. ( attribute.Value.IndexOf( '#' ) + 1 ) ] + replacement ) ) );
                     }
-                    else if ( document.Path == path && IdListAttributes.Contains( attribute.Name ) && attribute.Value.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Contains( id ) )
+                    else if ( document.Path == path && HtmlGrammar.IdListAttributes.Contains( attribute.Name ) && attribute.Value.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Contains( id ) )
                     {
                         var tokens = attribute.Value.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( token => token == id ? replacement : token ).Where( token => token.Length > 0 );
                         yield return ( document.Path, new( attribute.ValueStart, attribute.ValueLength, SecurityElement.Escape( string.Join( ' ', tokens ) ) ) );

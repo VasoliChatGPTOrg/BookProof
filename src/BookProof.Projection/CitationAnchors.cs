@@ -113,23 +113,55 @@ public static class CitationAnchors
         Resolve( revision, anchor ) is { Status: CitationAnchorStatus.Resolved } resolved && resolved.Path == anchor.Path && resolved.Start == anchor.Start;
 
     /// <summary>
-    /// After a rename or split from <paramref name="from"/> to <paramref name="to"/>, moves an anchor whose element left its saved
-    /// document and resolves in the target; null for an anchor that stays. The citation library and the reference systems (#606) share it.
+    /// Moves an anchor along with content that an edit took to another document (#463); null for an anchor that stays. The citation library
+    /// and the reference systems (#606) share it. An anchor goes with its element. When only its text moved, away from an element around
+    /// the chapter for instance, it goes to the innermost element with an ID that holds the text now.
     /// </summary>
-    public static Func<CitationAnchor, CitationAnchor?>? Relocation( Book revision, string from, string to )
+    /// <param name="revision">The book after the edit.</param>
+    /// <param name="move">The content that moved.</param>
+    /// <param name="before">The source it stood in.</param>
+    /// <param name="ct">Stops reading the sources.</param>
+    public static Func<CitationAnchor, CitationAnchor?>? Relocation( Book revision, ResourceMove move, string before, CancellationToken ct = default )
     {
-        if ( revision.Documents.FirstOrDefault( document => document.Path == to ) is not { } target )
+        if ( revision.Documents.FirstOrDefault( document => document.Path == move.To.Path ) is not { } target )
             return null;
 
-        var previous = revision.Documents.FirstOrDefault( document => document.Path == from );
-        return anchor => anchor.Path != from || previous?.Dom.GetElementById( anchor.ElementId ) is not null ||
-            ResolveIn( [ target ], anchor ) is not { Status: CitationAnchorStatus.Resolved, Start: { } start }
-                ? null
-                : anchor with
-                {
-                    Path = to,
-                    Start = start
-                };
+        var elements = SourceXml.ReadWellFormed( before, ct )
+            .Where( element => element.Id is not null )
+            .DistinctBy( element => element.Id )
+            .ToDictionary( element => element.Id!, StringComparer.Ordinal );
+        var after = move.Renames ? "" : revision.GetDocumentSource( target.Path );
+        var holder = SourceXml.ReadWellFormed( after, ct )
+            .Where( element => element.Id is not null && element.OpenEnd <= move.To.Start && move.To.Start <= element.CloseStart )
+            .MaxBy( element => element.Depth );
+        return anchor => anchor.Path != move.From.Path || elements.GetValueOrDefault( anchor.ElementId ) is not { } element ? null
+            : element.NameStart + element.Name.Length is var name && move.From.Holds( name, name + 1 ) ? WithElement( anchor )
+            : WithText( anchor, element );
+
+        CitationAnchor WithElement( CitationAnchor anchor )
+        {
+            var moved = anchor with
+            {
+                Path = target.Path,
+                ElementId = move.ChangedIds.GetValueOrDefault( anchor.ElementId, anchor.ElementId )
+            };
+            return ResolveIn( [ target ], moved ) is { Status: CitationAnchorStatus.Resolved, Start: { } start } ? moved with
+            {
+                Start = start
+            } : moved;
+        }
+
+        CitationAnchor? WithText( CitationAnchor anchor, SourceElement element )
+        {
+            if ( holder is null || element.OpenEnd > move.From.Start || move.From.Start >= element.CloseStart ||
+                LocateRange( anchor.Path, SourceText.Visible( before, element.OpenEnd, element.CloseStart ), anchor ).Start is not { } start )
+                return null;
+            var place = start - SourceText.Visible( before, element.OpenEnd, move.From.Start ).Length;
+            if ( place < 0 || place + anchor.Text.Length > SourceText.Visible( before, move.From.Start, Math.Min( move.From.End, element.CloseStart ) ).Length )
+                return null;
+            CitationAnchor moved = new( target.Path, holder.Id!, anchor.Text, SourceText.Visible( after, holder.OpenEnd, move.To.Start ).Length + place );
+            return ResolvesAsSaved( revision, moved ) ? moved : null;
+        }
     }
 
     private static CitationAnchorResolution? ResolveIn( IEnumerable<ContentDocument> documents, CitationAnchor anchor )

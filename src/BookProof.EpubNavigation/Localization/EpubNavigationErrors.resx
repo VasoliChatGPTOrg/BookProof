@@ -60,6 +60,9 @@
   <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
     <value>A section break goes between top-level blocks of the body, or at the start or end of one, with content on both sides.</value>
   </data>
+  <data name="SelectTheBlocksToMove" xml:space="preserve">
+    <value>Place the caret in a paragraph, heading or other block, or select several, to move them to another document.</value>
+  </data>
   <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
     <value>Entry {0} ({1}): {2}</value>
   </data>
@@ -81,8 +84,29 @@
   <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
     <value>{0} cannot move further in the spine.</value>
   </data>
+  <data name="TheDocumentHasAMediaOverlay" xml:space="preserve">
+    <value>{0} has a media overlay that reads its content aloud, so its content cannot move to a document without that overlay.</value>
+  </data>
+  <data name="TheDocumentHasNoBody" xml:space="preserve">
+    <value>{0} has no body that can hold content.</value>
+  </data>
   <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
     <value>{0} is not in the spine.</value>
+  </data>
+  <data name="TheDocumentIsTheFirst" xml:space="preserve">
+    <value>{0} is the first document in reading order.</value>
+  </data>
+  <data name="TheDocumentIsTheLast" xml:space="preserve">
+    <value>{0} is the last document in reading order.</value>
+  </data>
+  <data name="TheDocumentLacksWhatTheContentUses" xml:space="preserve">
+    <value>{0} does not use {1}, which the content of {2} needs to look and work the same. Add it there first.</value>
+  </data>
+  <data name="TheDocumentNeedsABlock" xml:space="preserve">
+    <value>{0} has to keep at least one block. Merge the documents to move all of them.</value>
+  </data>
+  <data name="TheDocumentsUseAPrefixDifferently" xml:space="preserve">
+    <value>The prefix {0} means something else in {1}, so this content cannot move there.</value>
   </data>
   <data name="TheFileBelongsToTheContainer" xml:space="preserve">
     <value>{0} belongs to the EPUB container and cannot be renamed or removed.</value>
