@@ -52,9 +52,12 @@ public sealed partial class PreparationSuite
             var path = Path.Combine( directory.FullName, "report.json" );
             await AutomationRunReports.WriteAsync( report, path, [], ct );
             var text = await File.ReadAllTextAsync( path, ct );
+            // #429 and #675. The file and in-memory export must implement the same versioned format.
+            Assert.Equal( AutomationRunReports.Serialize( report ), text );
             Assert.DoesNotContain( "private folder", text, StringComparison.Ordinal );
             using var json = System.Text.Json.JsonDocument.Parse( text );
             var root = json.RootElement;
+            Assert.Equal( AutomationRunReports.CurrentVersion, root.GetProperty( "version" ).GetInt32() );
             Assert.Equal( ( AutomationRunReports.FormatName, "book.epub" ), ( root.GetProperty( "format" ).GetString(), root.GetProperty( "book" ).GetString() ) );
             var stage = Assert.Single( root.GetProperty( "stages" ).EnumerateArray() );
             Assert.Equal( ( "Chain", "text", 3 ),
